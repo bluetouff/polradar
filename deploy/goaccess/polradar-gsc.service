@@ -1,0 +1,30 @@
+[Unit]
+Description=Recherche Google, rapport privé quotidien de Polradar
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=polradargsc
+Group=polradargsc
+ExecStart=/usr/bin/python3 -I @@GSC_LIB@@/gsc_collect.py
+LoadCredential=reader.json:@@CREDENTIAL@@
+StateDirectory=polradar-gsc
+StateDirectoryMode=0700
+ReadWritePaths=@@GSC_OUTPUT@@
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+LockPersonality=true
+RestrictSUIDSGID=true
+InaccessiblePaths=-@@APACHE@@ -@@STATS_LOG@@ -@@STATS_STATE@@ -@@MCP_STATE@@
+TimeoutStartSec=150
+MemoryMax=128M
