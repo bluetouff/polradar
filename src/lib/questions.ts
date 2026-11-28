@@ -345,15 +345,6 @@ const examinedDocuments: Record<
         'Chapitre 7, lutte contre la collecte abusive et les fuites de données. Le traitement des données personnelles est abordé sans régime spécial pour le ciblage publicitaire.',
     },
   ],
-  'numerique-recommandations': [
-    {
-      candidate: 'melenchon',
-      sourceId: 'lfi-numerique',
-      checked: '2026-11-26',
-      locator:
-        'Chapitre 7, passages sur les grandes plateformes, la modération et l’intelligence artificielle. Les modalités de classement des fils de recommandation ne sont pas précisées.',
-    },
-  ],
   'numerique-cloud-sensible': [
     {
       candidate: 'philippe',
@@ -581,6 +572,483 @@ const labels: Record<string, string> = {
     'Faut-il baisser ou supprimer la CSG sur les revenus du travail ?',
 };
 const additions = [
+  {
+    id: 'fiscalite-institutions-monetaires',
+    theme: 'fiscalite',
+    title:
+      'Comment organiser la politique monétaire et le financement du Trésor ?',
+    terms:
+      'Banque de France gouvernorat circuit Trésor avances contrôle des capitaux changes objectif inflation',
+    versions: [
+      'branco-voie-gouverneur-banque-france-elu-circuit-tresor-v1',
+      'branco-voie-controle-changes-capitaux-v1',
+      'branco-voie-relever-objectifs-inflation-v1',
+      'branco-lettre-juvin-devaluer-monnaie-v1',
+    ],
+  },
+  {
+    id: 'fiscalite-regulation-bancaire-financiere',
+    theme: 'fiscalite',
+    title: 'Comment encadrer les banques et les marchés financiers ?',
+    terms:
+      'banques dépôt affaires autorité marchés financiers frais bancaires finance fonds SWIFT séparation spéculation registre bénéficiaires',
+    versions: [
+      'branco-voie-renforcer-services-bancaires-gratuits-v1',
+      'branco-voie-reformer-mifid-ii-v1',
+      'branco-voie-alternative-swift-paiements-v1',
+      'branco-voie-separer-banques-depot-affaires-v1',
+      'branco-voie-fonds-regles-prudentielles-concurrence-v1',
+      'branco-voie-interdire-placement-speculatif-matieres-agricoles-v1',
+      'branco-voie-rattacher-amf-defenseur-peuples-v1',
+      'branco-voie-controle-frais-bancaires-plafonds-v1',
+    ],
+  },
+  {
+    id: 'fiscalite-declaration-comptabilite',
+    theme: 'fiscalite',
+    title: 'Comment organiser les déclarations et la comptabilité fiscales ?',
+    terms:
+      'démarches impôts comptabilité fiscale déclaration recettes dépenses virement identifiant',
+    versions: [
+      'branco-voie-service-public-comptabilite-v1',
+      'branco-voie-classification-fiscale-operations-bancaires-v1',
+      'branco-voie-identifiant-contribuable-paiements-v1',
+      'branco-voie-declarations-fiscales-sociales-integrees-v1',
+      'branco-voie-publication-revenus-fiscaux-v1',
+      'branco-voie-automatiser-collecte-tva-banques-v1',
+    ],
+  },
+  {
+    id: 'numerique-souverainete-industrielle',
+    theme: 'numerique',
+    title:
+      'Comment développer des capacités industrielles et des infrastructures numériques souveraines ?',
+    terms:
+      'souveraineté numérique télécoms semi-conducteurs stockage robots fonderie photonique standard composants',
+    versions: [
+      'branco-voie-exproprier-operateurs-telephonie-internet-v1',
+      'branco-voie-normalisation-numerique-capacites-nationales-v1',
+      'branco-voie-plan-independance-numerique-vingt-ans-v1',
+      'branco-voie-rearmement-telecoms-par-acquisitions-v1',
+      'branco-voie-creer-filiere-robotique-v1',
+      'branco-voie-plan-calcul-stmicro-riscv-v1',
+      'branco-voie-maitrise-composants-logiciels-intermediaires-v1',
+      'branco-voie-tsmc-filiere-euv-v1',
+      'branco-voie-poles-numeriques-toulouse-lorraine-v1',
+      'branco-stockage-souverain-v1',
+      'branco-corps-etat-logiciel-v1',
+      'branco-creer-un-corps-public-specialise-dans-les-telecommunications-v1',
+      'branco-reunir-les-reseaux-et-les-telecommunications-sous-un-operateur-unique-v1',
+      'branco-developper-avec-eutelsat-et-arianespace-une-offre-concurrente-de-starlink-v1',
+    ],
+  },
+  {
+    id: 'numerique-droits-et-plateformes',
+    theme: 'numerique',
+    title:
+      'Quels droits et quelles obligations pour les plateformes et les utilisateurs ?',
+    terms:
+      'droits des utilisateurs données interopérabilité plateforme transparence alternatives habeas corpus',
+    versions: [
+      'branco-voie-habeas-corpus-numerique-v1',
+      'branco-voie-reclamer-compensation-donnees-pour-llm-v1',
+      'branco-transparence-algorithmes-sociaux-v1',
+      'branco-interessement-donnees-personnelles-v1',
+      'branco-interop-plateformes-v1',
+    ],
+  },
+  {
+    id: 'securite-politiques-penales-procedure',
+    theme: 'securite',
+    title:
+      'Quelles garanties et règles pour les enquêtes et les procédures pénales ?',
+    terms:
+      'garde à vue prescription enquête juge magistrat poursuite preuve commission rogatoire audience procédure parquet publicité',
+    versions: [
+      'branco-voie-retablir-procedure-droit-commun-antiterrorisme-v1',
+      'branco-voie-normaliser-procedures-trafics-stupefiants-v1',
+      'branco-voie-renforcer-role-parties-instruction-prealable-v1',
+      'branco-voie-rapport-faits-criminels-juge-instruction-v1',
+      'branco-voie-fin-intime-conviction-magistrats-v1',
+      'branco-voie-interdire-conclusions-ecrites-penal-v1',
+      'branco-voie-publier-peines-casier-judiciaire-v1',
+      'branco-voie-sanctionner-violations-confidentialite-procedure-v1',
+      'branco-voie-autoriser-consultation-dossiers-penaux-apres-procedure-v1',
+      'branco-voie-lois-orientation-penale-cinq-ans-v1',
+      'branco-voie-prescription-trois-ans-delits-dix-ans-crimes-v1',
+      'branco-voie-retablir-instructions-individuelles-publier-v1',
+      'branco-voie-nullite-depassement-delais-interlocutoires-v1',
+      'branco-voie-limiter-constitution-partie-civile-v1',
+      'branco-voie-plafonner-garde-a-vue-v1',
+      'branco-voie-expertises-psy-double-aveugle-v1',
+      'branco-voie-proteger-mouvements-syndicaux-politiques-procedures-speciales-v1',
+      'branco-voie-sanctionner-calomnies-faux-temoignages-referes-v1',
+      'branco-voie-abroger-harcelement-infraction-autonome-v1',
+      'branco-voie-jury-citoyen-sanctions-violations-droits-parties-v1',
+      'branco-voie-garantir-droit-appel-judiciaire-v1',
+      'branco-voie-publier-dossiers-action-publique-affaires-signalees-v1',
+      'branco-voie-appel-defenseur-peuples-decisions-judiciaires-v1',
+    ],
+  },
+  {
+    id: 'europe-francophonie-cooperations',
+    theme: 'europe',
+    title: 'Quelles alliances et institutions pour la Francophonie ?',
+    terms:
+      'Francophonie Union Pays Francophones BRICS OIF coopération diplomatie',
+    versions: [
+      'branco-voie-creer-union-pays-francophones-v1',
+      'branco-voie-integrer-brics-union-francophone-v1',
+      'branco-voie-investir-francophonie-enseignement-recherche-v1',
+    ],
+  },
+  {
+    id: 'institutions-regulation-audiovisuel',
+    theme: 'institutions',
+    title:
+      'Comment réglementer les médias audiovisuels et les plateformes de vidéo ?',
+    terms:
+      'audiovisuel fréquences télévision diffusion arcom vidéo demande cinéma chronologie production',
+    versions: [
+      'branco-voie-obligations-production-diffusion-acteurs-etrangers-v1',
+      'branco-voie-reformer-arcom-sanction-presse-ecrite-v1',
+      'branco-voie-revoir-frequences-autorisation-vod-v1',
+      'branco-voie-reformer-chronologie-medias-v1',
+      'branco-voie-internaliser-production-audiovisuel-public-v1',
+    ],
+  },
+  {
+    id: 'logement-aides-et-attribution',
+    theme: 'logement',
+    title:
+      'Quelles aides au logement et quelles conditions d’attribution dans le parc social ?',
+    terms:
+      'APL aides personnelles logement locataire éligibilité attribution logement social délai bail HLM',
+    versions: [
+      'branco-voie-supprimer-aides-logement-et-dispositifs-action-logement-v1',
+      'branco-voie-etat-logement-social-attribution-un-an-et-bail-v1',
+    ],
+  },
+  {
+    id: 'climat-politique-energetique',
+    theme: 'climat',
+    title:
+      'Comment organiser les marchés, les infrastructures et les aides dans l’énergie ?',
+    terms:
+      'électricité marché européen soutien local renouvelables hydroélectricité stockage hydrocarbures mines',
+    versions: [
+      'branco-voie-conditionner-aides-energies-alternatives-fabrication-locale-v1',
+      'branco-voie-arreter-privatisation-hydroelectricite-v1',
+      'branco-voie-stocker-electricite-limiter-ecretement-v1',
+      'branco-voie-electrifier-derniers-usages-fossiles-v1',
+      'branco-voie-relancer-exploration-hydrocarbures-guyane-v1',
+      'branco-lettre-juvin-reorienter-investissements-electricite-v1',
+      'branco-lettre-juvin-reorienter-accords-hydrocarbures-v1',
+    ],
+  },
+  {
+    id: 'institutions-election-financement-campagnes',
+    theme: 'institutions',
+    title:
+      'Comment organiser les élections, les campagnes et leur financement ?',
+    terms:
+      'vote obligatoire blanc listes électorales parrainages présidentielle durée sondages compte campagne financement scrutin',
+    versions: [
+      'branco-voie-creer-conge-republicain-candidatures-v1',
+      'branco-voie-inscription-automatique-listes-et-vote-obligatoire-v1',
+      'branco-voie-banque-publique-financement-vie-politique-v1',
+      'branco-voie-prendre-en-compte-vote-blanc-et-nul-v1',
+      'branco-voie-parrainages-citoyens-plus-soutien-maires-v1',
+      'branco-voie-campagne-presidentielle-plus-longue-egalite-parole-v1',
+      'branco-voie-interdire-sondages-un-an-presidentielle-v1',
+      'branco-voie-institut-public-unique-sondages-v1',
+    ],
+  },
+  {
+    id: 'securite-politique-prostitution',
+    theme: 'securite',
+    title:
+      'Quelles règles pour la prostitution et la lutte contre le proxénétisme ?',
+    terms:
+      'prostitution maisons closes proxénétisme clients traite législation santé',
+    versions: ['branco-voie-referendum-statut-prostitution-options-v1'],
+  },
+  {
+    id: 'institutions-transparence-probite',
+    theme: 'institutions',
+    title:
+      'Comment contrôler la probité et la transparence des responsables publics ?',
+    terms:
+      "déclarations de patrimoine agendas conflits d'intérêts contrôle probité corruption enquêtes",
+    versions: [
+      'branco-voie-comite-poursuites-atteintes-biens-publics-v1',
+      'branco-voie-mettre-sous-sequestre-archives-communications-elus-v1',
+      'branco-voie-publier-agendas-gouvernement-elus-v1',
+    ],
+  },
+  {
+    id: 'agriculture-controles-exploitations',
+    theme: 'agriculture',
+    title:
+      'Comment contrôler les exploitations et instruire les projets agricoles ?',
+    terms:
+      'contrôles agricoles exploitation sanction présomption de bonne foi contentieux recours autorisation projet agricole',
+    versions: [
+      'retailleau-lr-agriculture-presomption-bonne-foi-controles-v1',
+      'retailleau-lr-agriculture-resserrer-recours-projets-agricoles-v1',
+    ],
+  },
+  {
+    id: 'agriculture-information-alimentaire',
+    theme: 'agriculture',
+    title:
+      'Quelles informations sur l’origine et la composition des aliments ?',
+    terms:
+      'étiquetage origine ingrédients composition dénomination alimentaire viande information consommateur',
+    versions: [
+      'retailleau-lr-agriculture-etiqueter-origine-ingredients-10-pour-cent-v1',
+      'retailleau-lr-agriculture-reserver-denominations-elevage-v1',
+    ],
+  },
+  {
+    id: 'agriculture-aides-pac',
+    theme: 'agriculture',
+    title:
+      'Comment répartir et verser les aides de la politique agricole commune ?',
+    terms:
+      'PAC aides directes forfait petits agriculteurs dégressivité hectares versement investissement plan stratégique national',
+    versions: [
+      'retailleau-lr-agriculture-relever-seuil-degressivite-aides-v1',
+      'retailleau-lr-agriculture-relever-forfait-petites-fermes-v1',
+      'retailleau-lr-agriculture-verser-aides-investissement-par-anticipation-v1',
+      'retailleau-lr-agriculture-fixer-objectifs-production-par-filiere-v1',
+    ],
+  },
+  {
+    id: 'travail-sante-au-travail',
+    theme: 'travail',
+    title: 'Quelles obligations de santé et de sécurité au travail ?',
+    terms:
+      'obligation sécurité prévention risques professionnels conditions travail obligation de moyens résultat employeur salariés',
+    versions: [
+      'retailleau-lr-industrie-obligation-moyens-securite-v1',
+      'retailleau-lr-normes-aligner-procedures-desamiantage-v1',
+      'retailleau-lr-normes-permettre-visites-embauche-medecine-ville-v1',
+      'retailleau-lr-normes-aligner-limites-exposition-poussieres-bois-v1',
+      'retailleau-lr-normes-geler-valeurs-limites-exposition-nationales-v1',
+      'retailleau-lr-normes-espacer-verification-equipements-pression-v1',
+      'retailleau-lr-normes-limiter-surtransposition-atex-v1',
+      'retailleau-lr-normes-libre-choix-centre-sante-travail-v1',
+      'retailleau-lr-normes-passeport-securite-quinze-jours-v1',
+    ],
+  },
+  {
+    id: 'logement-attribution-et-occupation',
+    theme: 'logement',
+    title:
+      'Comment attribuer les logements sociaux et organiser leur occupation ?',
+    terms:
+      'HLM attribution parc social Action Logement contingent préfectoral locataires occupation taille ménage mobilité parc social',
+    versions: [
+      'retailleau-lr-famille-ramener-contingent-action-logement-cinq-pour-cent-v1',
+      'retailleau-lr-famille-reexaminer-situation-locataires-hlm-cinq-ans-v1',
+      'retailleau-lr-famille-maintenir-loyer-metre-carre-plus-petit-hlm-v1',
+    ],
+  },
+  {
+    id: 'travail-obligations-effectif-entreprise',
+    theme: 'travail',
+    title:
+      'Quelles obligations pour les entreprises selon leur nombre de salariés ?',
+    terms:
+      'seuils effectifs salariés entreprises employeur CSE comité économique social base de données économiques BDESE déclaration seuil',
+    versions: [
+      'retailleau-lr-normes-simplifier-nombre-elus-cse-v1',
+      'retailleau-lr-normes-generaliser-tese-cesu-paie-tpe-v1',
+      'retailleau-lr-normes-unifier-calcul-effectifs-sur-douze-mois-v1',
+    ],
+  },
+  {
+    id: 'institutions-egalite-genre',
+    theme: 'institutions',
+    title:
+      'Comment prendre en compte l’égalité femmes-hommes dans les administrations et les budgets ?',
+    terms:
+      'titres féminisation documents officiels budgets genre égalité femmes hommes sexisme nom conjoint',
+    versions: [
+      'melenchon-feminisme-feminiser-titres-textes-officiels-v1',
+      'melenchon-feminisme-supprimer-categories-sexe-documents-officiels-v1',
+      'melenchon-feminisme-respect-choix-nom-femmes-mariees-v1',
+    ],
+  },
+  {
+    id: 'securite-prostitution-et-traite',
+    theme: 'securite',
+    title:
+      'Comment protéger les personnes exposées à la prostitution et à la traite ?',
+    terms:
+      'prostitution traite proxénétisme parcours de sortie AFIS accompagnement victimes',
+    versions: [
+      'melenchon-feminisme-renforcer-parcours-sortie-prostitution-v1',
+      'melenchon-feminisme-abroger-incriminations-entraide-prostitution-v1',
+      'melenchon-feminisme-former-soignants-violences-prostitution-v1',
+      'melenchon-feminisme-etendre-protection-victimes-proxenetisme-v1',
+    ],
+  },
+  {
+    id: 'sante-droits-reproductifs',
+    theme: 'sante',
+    title:
+      'Comment améliorer l’accès aux soins reproductifs et après la naissance ?',
+    terms:
+      'contraception gynécologie PMA congélation ovocytes post-partum grossesse accouchement endométriose syndrome SOPK',
+    versions: [
+      'melenchon-feminisme-soutenir-contraception-masculine-v1',
+      'melenchon-feminisme-prevenir-depression-postpartum-v1',
+      'melenchon-feminisme-autoriser-diagnostic-preimplantatoire-aneuploidies-v1',
+      'melenchon-feminisme-informer-congelation-ovocytes-v1',
+      'melenchon-feminisme-ouvrir-centres-publics-congelation-ovocytes-v1',
+      'melenchon-feminisme-recherche-gynecologie-endometriose-sopk-v1',
+      'melenchon-ruralites-consultations-pma-hopitaux-proximite-v1',
+    ],
+  },
+  {
+    id: 'securite-lutte-antiterroriste',
+    theme: 'securite',
+    title: 'Quelles règles et quels moyens pour lutter contre le terrorisme ?',
+    terms:
+      'lutte antiterroriste terrorisme financement état urgence libertés forces enquête',
+    versions: [
+      'melenchon-livre-financement-terrorisme-poursuites-v1',
+      'melenchon-livre-evaluer-et-abroger-dispositions-etat-urgence-v1',
+    ],
+  },
+  {
+    id: 'sante-prevention-pandemies',
+    theme: 'sante',
+    title: 'Comment se préparer aux épidémies et aux pandémies ?',
+    terms:
+      'pandémie épidémie préparation catastrophes naturelles santé publique',
+    versions: [
+      'melenchon-livre-reconnaitre-pandemies-catastrophes-naturelles-v1',
+    ],
+  },
+  {
+    id: 'institutions-politique-spatiale',
+    theme: 'institutions',
+    title: 'Quelle politique pour les activités spatiales ?',
+    terms:
+      'espace politique spatiale CNES satellites exploration traité Lune orbite',
+    versions: [
+      'melenchon-livre-confier-maitrise-oeuvre-spatiale-cnes-v1',
+      'melenchon-livre-participer-aux-missions-systeme-solaire-v1',
+      'melenchon-livre-ratifier-traite-lune-regles-non-appropriation-v1',
+      'melenchon-livre-planifier-transition-industrie-spatiale-v1',
+    ],
+  },
+  {
+    id: 'securite-violences-discriminatoires',
+    theme: 'securite',
+    title:
+      'Comment lutter contre les violences et discriminations liées au genre ou à l’orientation sexuelle ?',
+    terms:
+      'homophobie transphobie LGBT thérapies de conversion égalité non-discrimination',
+    versions: [
+      'melenchon-livre-appliquer-interdiction-therapies-conversion-v1',
+    ],
+  },
+  {
+    id: 'institutions-droit-vote',
+    theme: 'institutions',
+    title: 'Qui pourrait voter aux élections ?',
+    terms:
+      'droit de vote élections locales étrangers âge électeur vote scrutin citoyens',
+    versions: ['melenchon-livre-vote-etrangers-elections-locales-v1'],
+  },
+  {
+    id: 'institutions-commemorations',
+    theme: 'institutions',
+    title: 'Quelles dates et quels actes de commémoration ?',
+    terms:
+      'commémoration historique jours fériés mémoire reconnaissance esclavage',
+    versions: [
+      'melenchon-livre-faire-du-4-fevrier-jour-ferie-memoire-esclavage-v1',
+    ],
+  },
+  {
+    id: 'europe-francophonie',
+    theme: 'europe',
+    title: 'Quels projets pour la coopération francophone ?',
+    terms:
+      'francophonie francophone langue français médias audiovisuel culture coopération échanges',
+    versions: [
+      'melenchon-livre-renforcer-medias-audiovisuels-francophones-v1',
+      'melenchon-livre-recreer-scenes-culturelles-francophones-v1',
+    ],
+  },
+  {
+    id: 'social-lien-rural',
+    theme: 'social',
+    title: 'Comment lutter contre l’isolement en milieu rural ?',
+    terms:
+      'isolement solitude visites agriculteurs lieux intergénérationnels cafés associatifs campagnes',
+    versions: [
+      'melenchon-ruralites-redeployer-espaces-gratuite-v1',
+      'melenchon-ruralites-lieux-intergenerationnels-cafes-associatifs-v1',
+      'melenchon-visites-a-domicile-et-reseaux-voisinage-contre-isolement-rural-v1',
+    ],
+  },
+  {
+    id: 'education-maillage-rural',
+    theme: 'education',
+    title: 'Comment préserver l’offre scolaire dans les campagnes ?',
+    terms:
+      'ruralités classe unique trajet scolaire lycées écoles rurales carte scolaire fermetures',
+    versions: [
+      'melenchon-ruralites-diversifier-options-lycees-ruraux-v1',
+      'melenchon-maintenir-ecoles-rurales-classe-unique-v1',
+      'lisnard-classes-rurales-plusieurs-niveaux-v1',
+      'place-publique-freiner-fermetures-ecoles-rurales-v1',
+    ],
+  },
+  {
+    id: 'numerique-acces-internet',
+    theme: 'numerique',
+    title: 'Comment étendre l’accès à Internet et au réseau mobile ?',
+    terms: 'fibre couverture mobile réseau internet zones blanches accès Wi-Fi',
+    versions: [
+      'melenchon-ruralites-reseaux-mobiles-ruraux-controle-public-v1',
+      'dlf-mobile-zones-blanches-penalites-v1',
+      'melenchon-ouvrir-wifi-public-gratuit-ruralites-v1',
+    ],
+  },
+  {
+    id: 'travail-commerce-rural',
+    theme: 'travail',
+    title:
+      'Comment soutenir les commerces et l’activité économique dans les villages ?',
+    terms:
+      'commerces marchés villages campagnes ruralité grandes surfaces coworking proximité',
+    versions: [
+      'melenchon-ruralites-critere-zan-nouvelles-grandes-surfaces-v1',
+      'melenchon-ruralites-espaces-travail-partages-proximite-v1',
+      'melenchon-ruralites-marches-ruraux-priorite-producteurs-artisans-v1',
+      'melenchon-aider-installation-commerces-villages-v1',
+    ],
+  },
+  {
+    id: 'travail-tourisme-rural',
+    theme: 'travail',
+    title: 'Comment organiser le tourisme dans les campagnes ?',
+    terms:
+      'tourisme saisonniers auberges offices tourisme sites naturels ruralités',
+    versions: [
+      'melenchon-ruralites-offices-tourisme-mutualises-v1',
+      'melenchon-ruralites-logement-droits-travailleurs-saisonniers-v1',
+      'melenchon-ruralites-auberges-jeunesse-ruralites-v1',
+      'melenchon-ruralites-organiser-acces-sites-naturels-touristiques-v1',
+    ],
+  },
   {
     id: 'retraites-organisation-regimes-solidarite',
     theme: 'retraites',
@@ -2716,6 +3184,10 @@ const additionalAnswers: Record<string, string[]> = {
     'philippe-privilegier-heures-supplementaires-hausse-smic-novembre-v1',
   ],
   'travail-duree-travail': [
+    'branco-voie-aligner-temps-travail-fonction-publique-territoriale-v1',
+    'tondelier-livret-encadrer-heures-supplementaires-jeu-video-v1',
+    'tondelier-livret-experimenter-32-heures-quatre-jours-v1',
+    'tondelier-livret-compte-epargne-temps-universel-v1',
     'groupe-rn-france-entreprend-stabiliser-regime-heures-supplementaires-v1',
     'retailleau-lr-min-temps-partiel-24-heures-v1',
     'lisnard-majoration-heures-supplementaires-10-v1',
@@ -2727,6 +3199,7 @@ const additionalAnswers: Record<string, string[]> = {
     'ps-experimenter-la-semaine-de-quatre-jours-par-la-negociation-collective-v1',
   ],
   'climat-production-nucleaire': [
+    'branco-voie-orienter-petits-reacteurs-vers-amr-v1',
     'philippot-investir-nucleaire-hydroelectricite-v1',
     'groupe-rn-france-entreprend-nucleaire-filiere-smr-quatrieme-generation-v1',
     'lisnard-ne-recherche-laser-traitement-dechets-nucleaires-v1',
@@ -2744,6 +3217,9 @@ const additionalAnswers: Record<string, string[]> = {
     'groupe-rn-accroitre-production-nucleaire-2025-v1',
   ],
   'climat-prix-energie': [
+    'branco-voie-sortir-marche-europeen-electricite-v1',
+    'branco-voie-moduler-tarifs-energie-et-minimum-vital-v1',
+    'retailleau-lr-industrie-reduire-couts-acheminement-electricite-v1',
     'delmur-bonus-facture-economies-energie-v1',
     'groupe-rn-baisser-accise-carburants-en-crise-v1',
     'groupe-rn-energie-demander-taux-reduit-europeen-v1',
@@ -2782,6 +3258,11 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-fusionner-les-cotisations-sociales-et-la-csg-v1',
   ],
   'fiscalite-transmission-patrimoine': [
+    'branco-voie-reformer-droits-succession-grands-patrimoines-v1',
+    'branco-voie-calculer-droits-heritage-selon-fortune-heritiers-v1',
+    'branco-voie-exoneres-droits-partage-liquidation-heritage-v1',
+    'branco-voie-reformer-dutreil-plus-values-v1',
+    'branco-voie-taxer-transmission-grandes-fermes-v1',
     'retailleau-exonerer-temporairement-certains-dons-aux-jeunes-adultes-v1',
     'zemmour-successions-directes-v2',
     'attal-suite-maintenir-pacte-dutreil-v1',
@@ -2809,6 +3290,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-interdire-regularisation-apres-entree-clandestine-v1',
   ],
   'immigration-travail': [
+    'tondelier-livret-donner-droit-travail-attestation-asile-v1',
     'branco-immigration-reunir-programmes-attractivite-travailleurs-qualifies-v1',
     'delmur-maintien-emploi-sejour-v1',
     'place-publique-proposer-visas-travail-multi-entrees-accords-bilateraux-v1',
@@ -2869,6 +3351,9 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-guichet-installation-soignants-v1',
   ],
   'sante-remboursement-soins': [
+    'branco-voie-plafonner-reste-a-charge-sante-selon-revenu-patrimoine-v1',
+    'branco-voie-suivi-psychotherapeutique-gratuit-affections-severes-v1',
+    'roussel-secu-generaliser-tiers-payant-v1',
     'delmur-rembourser-suivi-psychologique-v1',
     'delmur-prise-en-charge-transitions-v1',
     'place-publique-mutualiser-systemes-information-remboursements-sante-v1',
@@ -2917,6 +3402,9 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-droit-initiative-referendum-v1',
   ],
   'europe-participation-union': [
+    'branco-voie-reinvestir-instances-europeennes-v1',
+    'branco-voie-agir-sur-instances-juridictions-europeennes-v1',
+    'branco-voie-union-peuples-europeens-v1',
     'delmur-sortie-union-europeenne-v1',
     'place-publique-accroitre-budget-ue-ressources-propres-v1',
     'place-publique-reconnaissance-transfrontaliere-filiations-unions-v1',
@@ -2950,6 +3438,10 @@ const additionalAnswers: Record<string, string[]> = {
     'dlf-logiciels-administrations-licences-gratuites-v1',
   ],
   'agriculture-remuneration-contrats': [
+    'branco-voie-prix-plancher-et-entree-agricoles-v1',
+    'branco-voie-minimum-vital-agriculture-non-industrielle-v1',
+    'retailleau-lr-agriculture-deployer-remunera-score-v1',
+    'retailleau-lr-agriculture-suivre-marges-et-renforcer-controles-v1',
     'delmur-revenu-agricole-crise-v1',
     'delmur-controle-pratiques-grande-distribution-agricole-v1',
     'groupe-rn-france-entreprend-indices-publics-prix-agroalimentaires-v1',
@@ -2968,6 +3460,11 @@ const additionalAnswers: Record<string, string[]> = {
     'dlf-prix-garantis-agricoles-v1',
   ],
   'agriculture-installation-fermes': [
+    'branco-voie-controler-transactions-foncier-agricole-v1',
+    'branco-voie-reforme-agraire-outre-mer-v1',
+    'retailleau-lr-agriculture-separer-portage-foncier-outil-v1',
+    'retailleau-lr-agriculture-soutenir-salariat-avant-reprise-v1',
+    'retailleau-lr-agriculture-lisser-references-reprises-huit-ans-v1',
     'delmur-aides-installation-jeunes-agriculteurs-v1',
     'lepen-faciliter-transmission-ferme-maintien-dix-ans-v1',
     'lepen-outremer-installation-agriculteurs-transformation-v1',
@@ -2981,6 +3478,7 @@ const additionalAnswers: Record<string, string[]> = {
     'dlf-reformer-safer-v1',
   ],
   'agriculture-cantines': [
+    'retailleau-lr-agriculture-refondre-criteres-marches-alimentaires-v1',
     'lepen-outremer-cantines-hopitaux-produits-locaux-v1',
     'saforcada-priorite-produits-francais-restauration-publique-v1',
     'groupe-rn-restauration-collective-criteres-locaux-v1',
@@ -3006,6 +3504,9 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-supprimer-article-55-de-la-loi-sru-v1',
   ],
   'logement-offre-bati': [
+    'branco-voie-abroger-elan-fusionner-operateurs-logement-v1',
+    'retailleau-lr-normes-permis-extension-seuil-quarante-metres-carres-v1',
+    'retailleau-lr-normes-supprimer-minimum-stationnement-reconversions-v1',
     'branco-logement-declaration-vacance-v1',
     'attal-suite-bureaux-vacants-logements-v1',
     'rn-androuet-decider-localement-projets-logement-social-v1',
@@ -3039,6 +3540,7 @@ const additionalAnswers: Record<string, string[]> = {
     'philippe-construire-quatre-millions-de-logements-en-dix-ans-v1',
   ],
   'salaires-enseignants': [
+    'roussel-jeunesse-degeler-indice-revaloriser-enseignants-v1',
     'pic-enseignants-progression-eleves-v1',
     'philippe-suite-evaluations-merite-professeurs-v1',
     'rn-bardella-revaloriser-salaires-enseignants-v1',
@@ -3072,6 +3574,7 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-abroger-parcoursup-etats-generaux-orientation-v1',
   ],
   'institutions-ecrire-constitution': [
+    'branco-voie-assemblee-constituante-proportionnelle-et-tirage-v1',
     'mlekuz-renouveler-constituants-apres-echec-referendum-v1',
     'saforcada-referendum-obligatoire-revision-souverainete-v1',
     'lisnard-reviser-constitution-directement-par-referendum-v1',
@@ -3084,6 +3587,9 @@ const additionalAnswers: Record<string, string[]> = {
     'mlekuz-constituante-apres-refus-v1',
   ],
   'institutions-contributions-citoyennes': [
+    'branco-voie-cahiers-doleance-initiative-legislative-v1',
+    'branco-voie-participation-elections-lois-par-outils-numeriques-v1',
+    'branco-voie-application-doleances-referendums-revocations-v1',
     'cheve-faire-presidence-intermediaire-citoyens-v1',
     'cheve-reexaminer-reglements-apres-remontee-v1',
     'mathieu-faire-valider-conclusions-conventions-par-referendum-v1',
@@ -3101,6 +3607,7 @@ const additionalAnswers: Record<string, string[]> = {
     'cheve-deposer-soutenir-avis-v1',
   ],
   'retraites-protection-revenus': [
+    'branco-lettre-juvin-plafonner-pensions-v1',
     'delmur-pension-minimale-v1',
     'philippe-maintenir-montant-pensions-v1',
     'tinland-indexation-pensions-reversion-v1',
@@ -3116,6 +3623,8 @@ const additionalAnswers: Record<string, string[]> = {
     'ps-garantir-85-du-smic-apres-une-carriere-entiere-dans-lagriculture-v1',
   ],
   'retraites-financement-regimes': [
+    'roussel-secu-refuser-retraites-points-capitalisation-v1',
+    'villepin-programme-proposition-162-v1',
     'lisnard-ne-laisser-choix-placement-cotisations-capitalisees-v1',
     'lisnard-ne-transition-capitalisation-huit-tranches-v1',
     'place-publique-haut-conseil-pilotage-retraites-paritarisme-v1',
@@ -3151,6 +3660,7 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-contrat-creches-privees-v1',
   ],
   'france-otan': [
+    'branco-voie-arreter-certifications-interoperabilite-systematique-otan-v1',
     'durif-sortir-de-lotan-sous-condition-v1',
     'tinland-otan-v1',
     'lepen-sortir-commandement-integre-otan-v1',
@@ -3230,6 +3740,8 @@ const additionalAnswers: Record<string, string[]> = {
     'riner-construire-places-prison-v3',
   ],
   'agriculture-ogm': [
+    'branco-voie-encadrer-nouvelles-techniques-genomiques-v1',
+    'retailleau-lr-agriculture-integrer-techniques-genomiques-v1',
     'rn-delegation-soutenir-cadre-europeen-ntg-v1',
     'tinland-interdire-ogm-v1',
     'lisnard-autoriser-ntg-v2',
@@ -3240,6 +3752,7 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-statut-collectivite-unique-v1',
   ],
   'mobilite-territoires': [
+    'melenchon-ruralites-mobilite-proximite-personnes-handicapees-v1',
     'delmur-transports-zones-mal-desservies-v1',
     'renaissance-climat-assurance-automobile-kilometre-v1',
     'groupe-rn-france-entreprend-ouvertures-sorties-autoroutieres-desenclaver-v1',
@@ -3288,6 +3801,9 @@ const additionalAnswers: Record<string, string[]> = {
     'polony-privilegier-acteurs-souverains-donnees-sante-v1',
   ],
   'agriculture-elevages': [
+    'branco-voie-produire-aliments-betail-localement-v1',
+    'branco-voie-fin-abattages-systematiques-difficultes-secondaires-v1',
+    'retailleau-lr-agriculture-reviser-seuils-icpe-elevages-v1',
     'delmur-soutien-elevages-transition-bien-etre-animal-v1',
     'markovic-autorite-inspection-elevages-abattoirs-v1',
     'markovic-visites-parlementaires-lieux-animaux-v1',
@@ -3310,6 +3826,30 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-moderniser-abattoirs-et-experimenter-unites-mobiles-v1',
   ],
   'travail-demarches-entreprises': [
+    'branco-voie-simplifier-urssaf-responsabilite-erreurs-v1',
+    'branco-voie-quotas-franchises-communes-v1',
+    'branco-voie-formulaire-factures-moins-cinq-mille-v1',
+    'branco-voie-delai-facture-trente-jours-v1',
+    'branco-voie-maisons-artisanat-commerce-services-partages-v1',
+    'branco-voie-guichet-sites-industriels-delais-v1',
+    'branco-voie-accompagnement-declarations-agricoles-v1',
+    'branco-voie-accelerer-permis-et-autorisations-agricoles-v1',
+    'branco-voie-interdire-franchises-restauration-internationales-v1',
+    'retailleau-lr-industrie-relever-seuil-cse-reduit-v1',
+    'retailleau-lr-industrie-supprimer-bdese-moins-250-v1',
+    'retailleau-lr-industrie-faire-voter-loi-annuelle-simplification-v1',
+    'retailleau-lr-industrie-autorite-veto-normes-economiques-v1',
+    'retailleau-lr-industrie-permettre-adaptations-locales-regles-v1',
+    'retailleau-lr-normes-elargir-guichet-environnemental-plateformes-v1',
+    'retailleau-lr-normes-fusionner-dpae-convocation-medecine-travail-v1',
+    'retailleau-lr-normes-remplacer-amende-premier-retard-droit-erreur-v1',
+    'retailleau-lr-normes-exclure-pme-et-eti-devoir-vigilance-v1',
+    'retailleau-lr-normes-supprimer-das2-tpe-pme-v1',
+    'retailleau-lr-normes-supprimer-releve-frais-generaux-2067-v1',
+    'retailleau-lr-normes-creer-mandat-fiscal-unique-v1',
+    'retailleau-lr-normes-delai-paiement-public-emission-facture-v1',
+    'retailleau-lr-normes-simplifier-options-fiscales-declaration-v1',
+    'retailleau-lr-normes-dematerialiser-enregistrement-cession-parts-v1',
     'delmur-simplifier-demarches-tpe-v1',
     'attal-suite-pause-controles-entreprises-ete-v1',
     'groupe-rn-france-entreprend-carence-cinq-ans-seuils-entreprises-v1',
@@ -3333,6 +3873,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-guichet-numerique-agriculteurs-v2',
   ],
   'numerique-enseignement-numerique': [
+    'groupe-rn-ia-enseigner-ia-du-primaire-au-superieur-v1',
     'ecologistes-former-les-eleves-a-lesprit-critique-et-a-la-sobriete-numerique-v1',
     'saforcada-instruction-numerique-ia-v1',
     'philippe-suite-outils-ia-preparation-correction-pour-enseignants-v1',
@@ -3348,6 +3889,8 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-former-eleves-usages-intelligence-artificielle-v1',
   ],
   'climat-eau-potable': [
+    'branco-voie-renationaliser-distribution-eau-v1',
+    'melenchon-livre-plan-urgence-acces-eau-mayotte-v1',
     'becht-donner-acces-a-leau-potable-a-tous-les-habitants-doutre-mer-dici-cinq-ans-v1',
     'batho-proteger-perimetres-captage-eau-v1',
     'place-publique-tarification-eau-aide-3-pourcent-v1',
@@ -3365,6 +3908,7 @@ const additionalAnswers: Record<string, string[]> = {
     'kazib-rendre-mandats-revocables-v1',
   ],
   'aide-ukraine': [
+    'branco-voie-arreter-livraisons-armes-ukraine-v1',
     'attal-nov28-saisir-avoirs-russes-geles-v1',
     'lalanne-cesser-envois-fonds-ukraine-v1',
   ],
@@ -3395,6 +3939,8 @@ const additionalAnswers: Record<string, string[]> = {
     'arthaud-sopposer-interdiction-voile-espace-public-v1',
   ],
   'travail-automatisation-intelligence-artificielle': [
+    'branco-voie-robotiser-grandes-exploitations-v1',
+    'tondelier-livret-avis-conforme-cse-deploiement-ia-v1',
     'melenchon-refuser-usage-impose-ia-generative-a-universite-v1',
     'retailleau-lr-observatoire-emplois-ia-bassins-v1',
     'lalanne-consulter-population-remplacement-travail-ia-v1',
@@ -3408,6 +3954,13 @@ const additionalAnswers: Record<string, string[]> = {
     'rohou-technologies-ia-efficaces-energie-foncier-v1',
   ],
   'institutions-controle-depense-publique': [
+    'branco-voie-defenseur-controle-execution-budget-v1',
+    'branco-voie-commissaire-plan-fonctions-cour-comptes-v1',
+    'branco-voie-tracer-depenses-publiques-blockchain-v1',
+    'branco-voie-reformer-centrales-achat-public-v1',
+    'branco-voie-supprimer-haut-conseil-finances-publiques-v1',
+    'branco-voie-fusionner-organismes-strategie-et-prevision-v1',
+    'branco-voie-creer-corps-controle-comptes-budget-tresor-v1',
     'delmur-publier-evolution-finances-publiques-v1',
     'rn-garraud-coordonner-enquetes-suspendre-paiements-en-cas-fraude-v1',
     'rn-garraud-tracer-fonds-ue-beneficiaires-finaux-v1',
@@ -3423,6 +3976,15 @@ const additionalAnswers: Record<string, string[]> = {
     'dubuisson-comites-suivi-reformes-v1',
   ],
   'institutions-liberte-medias': [
+    'branco-voie-juger-diffamation-trois-mois-referes-presse-v1',
+    'branco-voie-referendum-medias-cooperatifs-v1',
+    'branco-voie-etendre-prise-illegale-interets-medias-v1',
+    'tondelier-livret-modifier-composition-et-sanctions-arcom-v1',
+    'tondelier-livret-financer-durablement-audiovisuel-public-v1',
+    'tondelier-livret-interdire-chaines-opinion-tnt-v1',
+    'tondelier-livret-recreer-france-o-v1',
+    'tondelier-livret-adapter-soutiens-medias-outre-mer-v1',
+    'villepin-programme-proposition-31-v1',
     'place-publique-renforcer-pouvoirs-arcom-haine-medias-v1',
     'place-publique-creer-delit-desinformation-organisee-v1',
     'place-publique-taxer-geants-numeriques-financement-presse-v1',
@@ -3437,6 +3999,7 @@ const additionalAnswers: Record<string, string[]> = {
   ],
   'sante-aide-a-mourir': ['herlin-referendum-loi-euthanasie-v1'],
   'travail-conditions-aides-entreprises': [
+    'tondelier-livret-exonerations-cotisations-relever-bas-salaires-v1',
     'melenchon-conserver-chantiers-atlantique-propriete-publique-v1',
     'renaissance-climat-tiers-financement-economies-energie-entreprises-v1',
     'attal-suite-fonds-territoriaux-repreneurs-tpe-v1',
@@ -3456,6 +4019,9 @@ const additionalAnswers: Record<string, string[]> = {
     'collovati-dissolution-assemblee-2027-v1',
   ],
   'europe-cooperations-industrielles': [
+    'branco-voie-filieres-francophones-conception-recyclage-v1',
+    'branco-voie-union-politique-mediterraneenne-traites-v1',
+    'villepin-programme-proposition-250-v1',
     'groupe-rn-france-entreprend-euratom-cooperation-hydrogene-v1',
     'groupe-rn-france-entreprend-protection-extraterritorialite-entreprises-v1',
     'lisnard-ne-programmes-europeens-etats-volontaires-v1',
@@ -3473,11 +4039,23 @@ const additionalAnswers: Record<string, string[]> = {
     'dubuisson-ressources-competences-transferees-v1',
   ],
   'institutions-controle-constitutionnel': [
+    'branco-voie-controle-constitutionnel-en-pleniere-v1',
+    'branco-voie-controle-concret-precedents-v1',
+    'branco-voie-cassation-populaire-quorum-v1',
+    'branco-voie-retablir-refere-legislatif-v1',
+    'branco-voie-accelerer-lois-interpretatives-et-abrogatives-v1',
     'retailleau-clause-sauvegarde-traites-v1',
     'tinland-tirage-conseil-constitutionnel-cinq-courants-v1',
   ],
   'institutions-duree-mandat-presidentiel': ['rohou-retablir-septennat-v1'],
   'social-revenus-et-prestations': [
+    'branco-voie-regrouper-prestations-revenu-minimal-v1',
+    'branco-voie-rsa-automatique-et-sans-condition-v1',
+    'branco-voie-rsa-des-dix-huit-ans-v1',
+    'branco-voie-commissions-aides-accidents-vie-v1',
+    'branco-voie-supprimer-prime-activite-v1',
+    'branco-voie-droits-sociaux-rattaches-personne-v1',
+    'branco-voie-aides-tenir-compte-patrimoine-et-conditions-vie-v1',
     'attal-suite-allocation-sociale-unique-plafond-v1',
     'attal-suite-poursuivre-activite-rsa-v1',
     'groupe-rn-part-rsa-aah-reparation-degradations-v1',
@@ -3492,6 +4070,13 @@ const additionalAnswers: Record<string, string[]> = {
     'labib-cesser-imposer-trois-jours-carence-maladie-v1',
   ],
   'sante-organisation-hospitaliere': [
+    'branco-voie-interdire-prestations-conseil-structures-hospitalieres-v1',
+    'branco-voie-renforcer-pouvoirs-igas-v1',
+    'branco-voie-fusionner-organismes-gestion-sante-direction-ministere-v1',
+    'branco-voie-publier-couts-cliniques-et-obligations-service-public-v1',
+    'branco-voie-reformer-remuneration-soignants-fonction-hospitaliere-v1',
+    'branco-voie-renforcer-controles-caisse-pivot-cliniques-v1',
+    'roussel-secu-reprendre-personnels-mutuelles-v1',
     'delmur-lits-hopitaux-v1',
     'delmur-unites-convalescence-v1',
     'delmur-externaliser-gestion-administrative-hospitaliere-v1',
@@ -3503,11 +4088,15 @@ const additionalAnswers: Record<string, string[]> = {
     'delmur-medecine-complementaire-v1',
   ],
   'fiscalite-biens-et-credits-publics': [
+    'branco-voie-commissaire-plan-budget-quinquennal-v1',
+    'branco-voie-budgets-separer-assurance-solidarite-v1',
     'zemmour-augmenter-budgets-justice-defense-v1',
     'lepen-contre-budget-affecter-tsca-services-incendie-v1',
     'collovati-train-de-vie-elysee-v1',
   ],
   'logement-hebergement-precaire': [
+    'melenchon-feminisme-dalo-ordonnance-protection-v1',
+    'melenchon-feminisme-hebergement-urgence-victimes-proxenetisme-v1',
     'delmur-hebergement-urgence-v1',
     'delmur-accompagnement-acces-logement-sortie-rue-v1',
     'renaissance-regalien-hebergement-urgence-victimes-vss-v1',
@@ -3516,6 +4105,8 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-exclure-hebergement-urgence-etrangers-irreguliers-v1',
   ],
   'logement-foncier-et-quartiers': [
+    'branco-voie-reviser-zones-amenagement-urbanisme-v1',
+    'branco-voie-taxer-multipropriete-financer-renovation-v1',
     'place-publique-reguler-plus-fortement-meubles-tourisme-v1',
     'renaissance-regalien-expulsion-troubles-hlm-v1',
     'renaissance-climat-densification-villes-logements-v1',
@@ -3533,6 +4124,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-plafonner-contentieux-urbanisme-deux-ans-v1',
   ],
   'logement-performance-energetique': [
+    'tondelier-livret-avance-renovation-remboursee-revente-v1',
     'branco-logement-renovation-globale-v1',
     'place-publique-simplifier-normes-renovation-passoires-et-biosources-v1',
     'renaissance-climat-renovation-energetique-quartiers-v1',
@@ -3547,6 +4139,17 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-abf-faciliter-isolation-bati-ancien-v1',
   ],
   'climat-economie-circulaire': [
+    'branco-voie-interdire-contenants-plastique-et-instaurer-consigne-v1',
+    'retailleau-lr-agriculture-faciliter-valorisation-coproduits-v1',
+    'retailleau-lr-industrie-moratoire-surtransposition-agec-plastiques-pfas-v1',
+    'retailleau-lr-normes-reparabilite-aligner-espr-v1',
+    'retailleau-lr-normes-limiter-analyses-cycle-de-vie-v1',
+    'retailleau-lr-normes-harmoniser-suivi-emballages-v1',
+    'retailleau-lr-normes-sortie-statut-dechet-bois-v1',
+    'melenchon-livre-service-public-reemploi-v1',
+    'melenchon-livre-mailler-territoire-ateliers-recyclage-v1',
+    'melenchon-livre-interdire-usage-unique-ademe-v1',
+    'melenchon-livre-moratoire-incinerateurs-pfas-v1',
     'delmur-fin-plastique-jetable-v1',
     'delmur-don-invendus-alimentaires-v1',
     'delmur-interdire-degradation-volontaire-invendus-v1',
@@ -3571,10 +4174,26 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-differencier-contributions-recyclage-batiment-v1',
   ],
   'institutions-protection-patrimoine': [
+    'branco-voie-restaurer-patrimoine-historique-compagnons-v1',
+    'branco-voie-numeriser-archives-nationales-et-ouvrir-documents-v1',
+    'tondelier-livret-numeriser-archives-outre-mer-v1',
+    'tondelier-livret-ratifier-convention-faro-v1',
     'delmur-patrimoine-savoir-faire-v1',
     'melenchon-doubler-budget-entretien-monuments-v1',
   ],
   'travail-industrie-et-innovation': [
+    'branco-voie-controle-investissements-industriels-dirigeants-locaux-v1',
+    'branco-voie-reindustrialiser-filieres-integrees-v1',
+    'branco-voie-plateforme-made-in-france-exportations-v1',
+    'branco-voie-exproprier-cma-cgm-actifs-portuaires-v1',
+    'branco-voie-redirect-financements-startup-vers-recherche-industrie-v1',
+    'branco-voie-concours-agricoles-technologie-v1',
+    'retailleau-lr-industrie-faciliter-extension-sites-industriels-v1',
+    'retailleau-lr-normes-exclure-batiments-industriels-re2020-v1',
+    'groupe-rn-ia-poles-regionaux-excellence-v1',
+    'groupe-rn-ia-zones-franches-semi-conducteurs-v1',
+    'melenchon-livre-maillage-scieries-circuits-courts-v1',
+    'melenchon-livre-relocaliser-transformation-bois-encadrer-echanges-v1',
     'delmur-relocaliser-productions-essentielles-v1',
     'groupe-rn-france-entreprend-tourisme-hotellerie-restauration-independante-v1',
     'groupe-rn-france-entreprend-controler-investissements-etrangers-secteurs-strategiques-v1',
@@ -3604,6 +4223,8 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-outremer-attirer-concurrents-monopoles-v1',
   ],
   'climat-mobilite-collective': [
+    'branco-voie-credit-citoyen-transport-v1',
+    'branco-voie-financer-transports-collectifs-renforcer-pass-rail-v1',
     'place-publique-adapter-transports-collectifs-et-doux-outremer-v1',
     'renaissance-climat-covoiturage-quotidien-v1',
     'renaissance-climat-transport-scolaire-places-disponibles-v1',
@@ -3620,6 +4241,17 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-trajets-train-gratuits-jeunes-heures-creuses-v1',
   ],
   'climat-agriculture-ecologie': [
+    'branco-voie-reformer-labels-agricoles-hve-demeter-ab-v1',
+    'branco-voie-reformer-compensation-agricole-environnementale-v1',
+    'branco-voie-imposer-diagnostics-periodiques-sante-sols-v1',
+    'branco-voie-programmation-agroforesterie-v1',
+    'retailleau-lr-agriculture-evaluer-compenser-nouvelles-normes-v1',
+    'retailleau-lr-agriculture-remplacer-cible-uniforme-ecophyto-v1',
+    'retailleau-lr-agriculture-autoriser-certains-neonicotinoides-v1',
+    'retailleau-lr-agriculture-soutenir-volet-phytosanitaire-omnibus-v1',
+    'retailleau-lr-agriculture-encadrer-drones-agricoles-v1',
+    'retailleau-lr-agriculture-alleger-application-criteres-ecologiques-pac-v1',
+    'retailleau-lr-normes-supprimer-bcae-cinq-neuf-pac-v1',
     'delmur-alternatives-avant-interdiction-pesticides-v1',
     'delmur-revenu-vert-rural-v1',
     'renaissance-climat-contrats-transition-agricole-v1',
@@ -3633,6 +4265,10 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-aligner-zones-non-traitement-et-vente-conseil-v1',
   ],
   'travail-commande-publique': [
+    'branco-voie-marches-publics-accidents-travail-v1',
+    'branco-voie-reserver-appels-offres-entreprises-nationales-v1',
+    'branco-voie-renforcer-provenance-consommation-marches-publics-v1',
+    'tondelier-livret-exclure-marches-aides-discriminations-raciales-v1',
     'melenchon-introduire-criteres-ecologiques-sociaux-achats-universitaires-v1',
     'groupe-rn-france-entreprend-ouverture-commandes-tpe-pme-eti-v1',
     'groupe-rn-france-entreprend-garanties-sous-traitants-delais-et-propriete-v1',
@@ -3642,6 +4278,10 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-outremer-commande-publique-locale-v1',
   ],
   'sante-prevention': [
+    'branco-voie-taxer-et-limiter-composition-ultratransformes-v1',
+    'branco-voie-interdire-publicite-aliments-transformes-et-enfants-v1',
+    'branco-voie-auditer-vaccinations-obligatoires-v1',
+    'branco-voie-plan-prevention-et-interdiction-vente-detail-produits-psychoactifs-v1',
     'delmur-prime-medecins-resultats-patients-v1',
     'delmur-bilan-sante-deux-ans-v1',
     'melenchon-interdire-vetements-substances-dangereuses-v1',
@@ -3650,6 +4290,13 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-associer-buralistes-regles-vape-v1',
   ],
   'securite-enquetes-et-trafics': [
+    'branco-voie-renforcer-peines-parquets-financiers-v1',
+    'branco-voie-fusionner-services-lutte-corruption-v1',
+    'branco-voie-responsabiliser-armateurs-trafics-v1',
+    'branco-voie-renforcer-enquetes-narcotrafic-outre-mer-v1',
+    'branco-voie-referendum-depenalisation-ou-regime-exception-narcotrafic-v1',
+    'branco-voie-cibler-enquetes-proxenetisme-mineurs-et-jeunes-adultes-v1',
+    'melenchon-livre-renforcer-effectifs-corruption-criminalite-financiere-v1',
     'delmur-enquetes-financieres-saisie-avoirs-drogue-v1',
     'renaissance-regalien-controles-coordonnes-contrebande-v1',
     'renaissance-regalien-plateformes-cooperation-narcotrafic-v1',
@@ -3663,6 +4310,22 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-sanctions-trafic-tabac-v1',
   ],
   'europe-defense-moyens': [
+    'branco-voie-redeployer-presence-militaire-afrique-v1',
+    'branco-voie-pole-public-armement-v1',
+    'branco-voie-programme-renouvellement-chars-combat-v1',
+    'branco-voie-programme-helicopteres-tigre-iii-v1',
+    'branco-voie-souverainete-catapulte-pang-v1',
+    'branco-voie-sous-marins-propulsion-electrique-non-nucleaire-v1',
+    'branco-voie-relever-objectif-fregates-premier-rang-v1',
+    'branco-voie-retirer-projet-corvette-europeenne-v1',
+    'branco-voie-augmenter-capacite-industrielle-drones-v1',
+    'branco-voie-augmenter-flotte-avions-combat-ravitailleurs-v1',
+    'branco-voie-developper-avion-guet-aerien-v1',
+    'branco-voie-developper-defense-antibalistique-aquila-v1',
+    'branco-voie-quitter-programmes-mgcs-scaf-v1',
+    'branco-voie-plan-production-stockage-munitions-v1',
+    'branco-voie-renforcer-defense-civile-incendies-v1',
+    'villepin-programme-proposition-51-v1',
     'philippe-suite-production-achats-drones-tactiques-v1',
     'philippe-suite-plan-production-munitions-v1',
     'lepen-bardella-proteger-infrastructures-des-actions-hybrides-v1',
@@ -3676,6 +4339,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-reponse-proportionnee-operations-hostiles-v1',
   ],
   'climat-sources-electricite': [
+    'melenchon-livre-interdire-parcs-energetiques-coupes-rases-v1',
     'renaissance-climat-accelerer-solaire-eolien-offshore-v1',
     'renaissance-climat-delais-autorisations-solaire-eolien-v1',
     'renaissance-climat-appels-offres-stockage-reseau-v1',
@@ -3692,6 +4356,9 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-france-mediateur-russie-ukraine-v1',
   ],
   'institutions-demarches-et-recours': [
+    'branco-voie-etendre-silence-vaut-acquiescement-v1',
+    'branco-voie-renforcer-cada-reduire-secret-v1',
+    'roussel-congres-rendre-accessibles-services-publics-physique-numerique-v1',
     'place-publique-investissements-ia-services-publics-v1',
     'lisnard-attestation-nationalite-cni-passeport-v1',
     'lisnard-silence-vaut-accord-delais-opposables-v1',
@@ -3702,6 +4369,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-mediateur-dossiers-bloques-cinq-ans-v1',
   ],
   'education-financement-des-etudes': [
+    'branco-voie-mettre-fin-aides-publiques-cours-prives-v1',
     'branco-education-universite-gratuite-v1',
     'delmur-bourses-etudiants-filiere-artistique-v1',
     'melenchon-renforcer-representation-etudiants-personnels-crous-v1',
@@ -3716,6 +4384,17 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-frais-etudes-etudiants-etrangers-v1',
   ],
   'climat-pilotage-transition': [
+    'branco-voie-loi-organique-planification-industrie-energie-v1',
+    'branco-voie-compenser-depenses-menages-transition-v1',
+    'branco-voie-durcir-limites-artificialisation-recycler-friches-v1',
+    'branco-voie-supprimer-certificats-economies-energie-v1',
+    'branco-voie-structures-reprise-industries-polluantes-v1',
+    'branco-voie-noter-financements-ecologiques-banque-centrale-v1',
+    'tondelier-livret-guichet-aides-vulnerabilite-climatique-v1',
+    'villepin-programme-proposition-229-v1',
+    'villepin-programme-proposition-256-v1',
+    'melenchon-livre-restaurer-normes-participation-environnement-v1',
+    'melenchon-livre-arreter-subventions-aux-energies-fossiles-v1',
     'renaissance-climat-budget-cop-regionales-v1',
     'renaissance-climat-contrats-transition-territoriaux-v1',
     'renaissance-climat-planification-ecologique-2030-2040-v1',
@@ -3727,6 +4406,13 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-supprimer-ademe-v1',
   ],
   'climat-risques-naturels': [
+    'branco-voie-fonds-public-assurance-risques-climatiques-v1',
+    'branco-voie-interdire-construction-espaces-naturels-incendies-v1',
+    'tondelier-livret-caisse-climat-conseil-regions-v1',
+    'tondelier-livret-inclure-lieux-culturels-plan-adaptation-v1',
+    'tondelier-livret-couvrir-annulations-culture-meteo-v1',
+    'villepin-programme-proposition-214-v1',
+    'villepin-programme-proposition-251-v1',
     'renaissance-climat-plans-resilience-infrastructures-2030-v1',
     'place-publique-interdire-nouvelles-grandes-surfaces-v1',
     'place-publique-garantie-universelle-assurance-climatique-v1',
@@ -3741,11 +4427,15 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-connecter-ports-autoroutes-ferroviaires-v1',
   ],
   'climat-condition-animale': [
+    'melenchon-livre-haut-commissariat-condition-animale-v1',
     'place-publique-plan-animaux-compagnie-tracabilite-v1',
     'place-publique-interdire-elevage-fourrure-europe-v1',
     'lisnard-harmoniser-ovosexage-europe-v1',
   ],
   'climat-peche-aquaculture': [
+    'branco-voie-loi-peche-fin-chalutage-profond-v1',
+    'branco-voie-restructurer-pisciculture-vivriere-v1',
+    'branco-voie-financer-flottes-peche-regions-ultraperipheriques-v1',
     'melenchon-repos-biologique-zone-cotiere-peche-v1',
     'melenchon-interdire-chalutage-fonds-et-senne-demersale-v1',
     'melenchon-integrer-bien-etre-animal-politique-peche-v1',
@@ -3760,9 +4450,20 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-repartir-quotas-peche-artisanale-v1',
   ],
   'climat-protection-biodiversite': [
+    'branco-voie-charte-constitutionnelle-droit-vivant-v1',
+    'retailleau-lr-normes-restreindre-obligations-arbres-compensatoires-v1',
+    'melenchon-ruralites-encourager-forets-couvert-continu-v1',
     'place-publique-encadrer-achats-forets-financiers-v1',
   ],
   'travail-cotisations-salaires': [
+    'branco-voie-tva-sociale-non-essentiels-cotisations-v1',
+    'branco-voie-supprimer-exonerations-issues-cice-v1',
+    'tondelier-livret-augmenter-indemnites-stagiaires-apprentis-v1',
+    'tondelier-livret-conference-partage-valeur-ajoutee-v1',
+    'tondelier-livret-contribution-chomage-entreprises-interim-v1',
+    'tondelier-livret-presomption-salariat-plateformes-v1',
+    'tondelier-livret-relever-indemnites-licenciement-abusif-v1',
+    'melenchon-feminisme-heures-complementaires-taux-majoration-v1',
     'delmur-salaire-minimum-intermittents-v1',
     'delmur-prime-risque-travailleurs-v1',
     'renaissance-climat-forfait-mobilite-entreprises-cinquante-v1',
@@ -3771,6 +4472,15 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-refondre-forfait-social-v1',
   ],
   'travail-representation': [
+    'branco-voie-salaries-conseils-administration-v1',
+    'branco-voie-syndicalisation-obligatoire-fin-attributions-cse-v1',
+    'branco-voie-branches-filieres-cotisation-unique-v1',
+    'tondelier-livret-financer-adherer-syndicats-v1',
+    'tondelier-livret-ecouter-salaries-prevention-risques-v1',
+    'tondelier-livret-renforcer-representation-salaries-conseils-v1',
+    'tondelier-livret-commission-environnement-obligatoire-250-v1',
+    'tondelier-livret-accord-climat-bilan-carbone-500-v1',
+    'tondelier-livret-moyens-cse-transition-ecologique-v1',
     'groupe-rn-france-entreprend-faciliter-nouveaux-syndicats-candidatures-libres-v1',
     'groupe-rn-france-entreprend-controle-financier-syndicats-regles-partis-v1',
     'place-publique-administrateurs-salaries-des-100-v1',
@@ -3780,6 +4490,9 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-fin-subventions-syndicats-v1',
   ],
   'travail-acces-emploi': [
+    'branco-voie-service-public-emploi-formation-v1',
+    'tondelier-livret-index-senior-obligation-resultat-v1',
+    'tondelier-livret-perenniser-financements-insertion-economique-v1',
     'delmur-insertion-grande-precarite-v1',
     'groupe-rn-france-entreprend-priorite-nationale-recrutements-competence-egale-v1',
     'place-publique-cdi-insertion-harmonise-v1',
@@ -3787,6 +4500,13 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-retirer-mission-placement-france-travail-v1',
   ],
   'institutions-competences-territoires': [
+    'branco-voie-retirer-competences-culture-regions-departements-v1',
+    'branco-voie-commissaires-republique-maisons-peuple-departements-v1',
+    'branco-voie-tutelle-paris-urbanisme-et-scrutin-v1',
+    'villepin-programme-proposition-249-v1',
+    'villepin-programme-proposition-254-v1',
+    'villepin-programme-proposition-255-v1',
+    'melenchon-ruralites-departement-organisateur-services-publics-v1',
     'delmur-simplifier-relations-collectivites-v1',
     'lisnard-ne-transferer-missions-services-deconcentres-provinces-v1',
     'place-publique-elire-conseils-communautaires-suffrage-direct-v1',
@@ -3797,6 +4517,15 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-encadrer-externalisation-etat-cabinets-conseil-v1',
   ],
   'social-handicap-et-autonomie': [
+    'branco-voie-fusion-branches-baremes-dependance-v1',
+    'branco-voie-favoriser-logement-intergenerationnel-dependance-v1',
+    'branco-voie-financer-centres-ressources-autisme-v1',
+    'branco-voie-commissions-quinquennales-controle-affections-v1',
+    'roussel-secu-integrer-autonomie-assurance-maladie-v1',
+    'villepin-programme-proposition-130-v1',
+    'villepin-programme-proposition-139-v1',
+    'melenchon-livre-reseau-public-maisons-retraite-tarifs-harmonises-v1',
+    'melenchon-livre-ouvrir-places-ehpad-publics-v1',
     'delmur-aidants-handicap-emploi-demarches-v1',
     'delmur-aidants-remuneration-minimale-v1',
     'delmur-maisons-solidarite-grand-age-v1',
@@ -3812,6 +4541,24 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-avancer-credit-impot-adapter-logement-vieillissement-v1',
   ],
   'social-droits-familles-enfants': [
+    'branco-voie-municipaliser-aides-loisirs-familles-v1',
+    'branco-voie-avocat-enfant-place-mesure-educative-v1',
+    'branco-voie-publier-decrets-application-protection-enfance-v1',
+    'branco-voie-renforcer-intervention-familiale-alternative-placement-v1',
+    'branco-voie-fixer-taux-maximal-encadrement-enfants-proteges-v1',
+    'branco-voie-controler-ase-par-igas-et-controleur-prisons-v1',
+    'branco-voie-guide-unique-protection-enfance-v1',
+    'branco-voie-fusionner-institutions-et-structures-accueil-enfance-v1',
+    'branco-voie-informer-traitement-signalement-parquets-v1',
+    'branco-voie-pjj-enquetes-rapides-accueillants-enfants-v1',
+    'branco-voie-supprimer-projet-pour-enfant-v1',
+    'branco-voie-autoriser-et-controler-acces-metiers-enfance-v1',
+    'roussel-secu-allocation-des-premier-enfant-v1',
+    'roussel-secu-gestion-locale-fonds-caf-v1',
+    'tondelier-livret-proteger-enfants-tournages-culture-v1',
+    'retailleau-lr-famille-autoriser-suspension-revenu-familial-justice-v1',
+    'retailleau-lr-famille-verser-revenu-familial-dgfip-v1',
+    'melenchon-livre-office-autonomie-jeunes-v1',
     'delmur-protection-financiere-conjoint-victime-v1',
     'delmur-enfance-demande-rendez-vous-assistante-sociale-juge-v1',
     'place-publique-autodetermination-genre-parcours-transition-v1',
@@ -3826,6 +4573,31 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-reduire-changements-enfants-places-v1',
   ],
   'securite-police-et-controle': [
+    'branco-voie-transferer-effectifs-dgsi-police-judiciaire-v1',
+    'branco-voie-rattacher-dnpj-garde-sceaux-v1',
+    'branco-voie-declarations-interets-magistrats-forces-securite-v1',
+    'branco-voie-recreer-corps-investigation-police-v1',
+    'branco-voie-administratifs-et-retranscription-ia-police-v1',
+    'branco-voie-allonger-formation-police-departementale-v1',
+    'branco-voie-presence-policiere-points-fixes-v1',
+    'branco-voie-rattacher-gendarmerie-defense-renover-casernes-v1',
+    'branco-voie-revoir-protection-personnalites-v1',
+    'branco-voie-contraventionnaliser-outrage-preuve-materielle-v1',
+    'branco-voie-remplacer-bac-police-proximite-v1',
+    'branco-voie-evaluation-police-fin-primes-performance-v1',
+    'branco-voie-reformer-syndicalisme-police-v1',
+    'branco-voie-inspection-independante-forces-ordre-v1',
+    'branco-voie-maintien-ordre-unites-specialisees-v1',
+    'branco-voie-recepisse-controle-identite-matricule-v1',
+    'branco-voie-dissoudre-brav-m-v1',
+    'branco-voie-doubler-douaniers-objectifs-controles-v1',
+    'branco-voie-saisine-citoyenne-deontologie-police-v1',
+    'branco-voie-immobilier-police-conditions-garde-v1',
+    'branco-voie-radars-mobiles-accidentologie-v1',
+    'branco-voie-comite-poursuites-violences-politiques-v1',
+    'branco-voie-rattacher-dgse-quai-orsay-v1',
+    'melenchon-livre-interdire-armes-intermediaires-maintien-ordre-v1',
+    'melenchon-ruralites-ouvrir-brigades-gendarmerie-rurale-v1',
     'delmur-patrouilles-nocturnes-v1',
     'place-publique-supprimer-echelon-zonal-police-nationale-v1',
     'place-publique-reduire-charge-administrative-policiers-gendarmes-v1',
@@ -3858,6 +4630,15 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-convention-citoyenne-politique-drogues-v1',
   ],
   'securite-detention-et-peines': [
+    'branco-voie-indignite-nationale-dix-ans-v1',
+    'branco-voie-executer-peines-courtes-separer-condamnation-peine-v1',
+    'branco-voie-supprimer-retention-surete-v1',
+    'branco-voie-simplifier-reductions-peine-v1',
+    'branco-voie-adopter-plan-cellules-collectives-v1',
+    'branco-voie-augmenter-credits-centres-instruction-penitentiaire-v1',
+    'branco-voie-verifier-detentions-provisoires-visites-trimestrielles-v1',
+    'branco-voie-amnistie-et-commission-reparation-v1',
+    'branco-voie-retablir-grace-collective-v1',
     'delmur-sursis-infractions-graves-v1',
     'delmur-peine-mort-crimes-cites-programme-v1',
     'place-publique-adapter-peines-et-renover-prisons-contre-surpopulation-v1',
@@ -3875,6 +4656,8 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-supprimer-amenagements-automatiques-prison-v1',
   ],
   'institutions-services-outre-mer': [
+    'branco-voie-ecoles-forces-securite-outre-mer-v1',
+    'branco-voie-decentraliser-services-regaliens-outre-mer-v1',
     'delmur-acces-services-publics-outre-mer-v1',
     'delmur-drom-vie-chere-v1',
     'place-publique-combattre-concentrations-outremer-via-concurrence-v1',
@@ -3887,6 +4670,10 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-outremer-majorer-effort-etat-v1',
   ],
   'education-vie-scolaire': [
+    'branco-voie-reformer-remplacements-et-directions-secondaire-v1',
+    'branco-voie-presenter-programmes-et-methodes-parents-v1',
+    'branco-voie-ouvrir-etablissements-hors-temps-scolaire-v1',
+    'branco-voie-experimenter-autonomie-ecoles-perequation-v1',
     'delmur-victimes-harcelement-scolaire-v1',
     'delmur-devoirs-maison-v1',
     'delmur-sanctions-harcelement-scolaire-v1',
@@ -3914,10 +4701,13 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-financer-public-et-prive-selon-eleves-v1',
   ],
   'education-sport': [
+    'melenchon-feminisme-sport-feminin-pratique-encadrement-retransmission-v1',
     'melenchon-classes-de-mer-pour-chaque-eleve-v1',
     'place-publique-exonerer-premier-contrat-pro-sportives-parasport-v1',
   ],
   'securite-lutte-racisme': [
+    'roussel-congres-ineligibilite-delits-racistes-v1',
+    'melenchon-livre-generaliser-testing-discriminations-v1',
     'place-publique-former-parlementaires-antisemitisme-et-racismes-v1',
     'place-publique-preserver-protection-lieux-culturels-religieux-juifs-musulmans-v1',
     'place-publique-discriminations-formation-professions-service-public-v1',
@@ -3928,6 +4718,7 @@ const additionalAnswers: Record<string, string[]> = {
     'philippe-nov28-organiser-lintegration-autour-de-la-langue-francaise-du-travail-et-des-prin-v1',
   ],
   'immigration-entree-sejour': [
+    'branco-voie-asile-commission-citoyenne-combattants-liberte-v1',
     'branco-immigration-traiter-demandes-asile-niveau-consulaire-v1',
     'branco-immigration-creer-commissions-citoyennes-contentieux-etrangers-v1',
     'branco-immigration-supprimer-tribunaux-exception-lieux-arrivee-v1',
@@ -3951,6 +4742,16 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-augmenter-cout-visas-v1',
   ],
   'europe-solidarite-internationale': [
+    'branco-voie-ministre-france-etranger-absorber-afd-v1',
+    'branco-voie-conditionner-cooperation-bilaterale-accords-v1',
+    'branco-voie-actualiser-traites-cooperation-haiti-v1',
+    'branco-voie-reorienter-aide-multilaterale-cooperation-v1',
+    'branco-voie-accueil-dissidents-lanceurs-alerte-v1',
+    'roussel-congres-retrait-bases-francaises-afrique-v1',
+    'villepin-programme-proposition-99-v1',
+    'melenchon-feminisme-perenniser-fonds-organisations-feministes-v1',
+    'melenchon-feminisme-femmes-instances-internationales-diplomatie-v1',
+    'melenchon-livre-appuyer-restructuration-dettes-souveraines-v1',
     'place-publique-promouvoir-clause-europeenne-la-plus-favorisee-v1',
     'place-publique-interdire-pratiques-conversion-en-europe-v1',
     'place-publique-partenariat-codeveloppement-afrique-mediterranee-v1',
@@ -3960,6 +4761,11 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-fonds-europeen-organisations-feministes-v1',
   ],
   'institutions-associations-et-libertes': [
+    'branco-voie-interdire-appartenance-associations-anonymes-v1',
+    'branco-voie-referendum-laicite-ou-concordat-v1',
+    'retailleau-lr-agriculture-reformer-agrement-associations-environnementales-v1',
+    'melenchon-livre-abroger-contrat-engagement-republicain-v1',
+    'melenchon-ruralites-responsabilites-associatives-jeunes-v1',
     'renaissance-regalien-delit-entrisme-v1',
     'renaissance-regalien-declaration-financements-cultes-etranger-v1',
     'renaissance-regalien-dissolutions-associations-separatisme-v1',
@@ -3968,6 +4774,9 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-fin-subventions-associations-politisees-v1',
   ],
   'education-enseignements': [
+    'branco-voie-creer-lycees-etat-internats-excellence-v1',
+    'villepin-programme-proposition-201-v1',
+    'villepin-programme-proposition-203-v1',
     'delmur-pedagogie-montessori-primaire-v1',
     'delmur-apprendre-demarches-gestion-college-lycee-v1',
     'place-publique-developper-classes-cooperatives-a-lecole-v1',
@@ -3985,6 +4794,15 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-lecture-methode-syllabique-v1',
   ],
   'travail-agents-publics': [
+    'branco-voie-reformer-carrieres-fonctionnaires-categorie-a-v1',
+    'branco-voie-renforcer-obligations-mobilite-fonctionnaires-v1',
+    'branco-voie-abroger-dispositifs-exception-fonction-publique-v1',
+    'branco-voie-restreindre-protection-fonctionnelle-v1',
+    'branco-voie-ouvrir-grands-corps-aux-fonctionnaires-toutes-categories-v1',
+    'branco-voie-fusionner-corps-territoriaux-et-etat-v1',
+    'branco-voie-concours-acces-corps-presidence-deuxieme-niveau-v1',
+    'branco-voie-ministre-controler-carrieres-corps-v1',
+    'branco-voie-ouvrir-haute-fonction-publique-docteurs-v1',
     'melenchon-remplacer-primes-merite-superieur-par-grilles-v1',
     'melenchon-revaloriser-biatss-ita-categories-b-c-v1',
     'melenchon-indexer-salaire-contractuels-superieur-grade-equivalent-v1',
@@ -3996,6 +4814,33 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-non-remplacement-400000-departs-v1',
   ],
   'securite-organisation-justice': [
+    'branco-voie-prudhommes-tirage-au-sort-v1',
+    'branco-voie-absorber-csm-dans-defenseur-v1',
+    'branco-voie-haute-cour-jury-tirage-au-sort-v1',
+    'branco-voie-deleguer-fonctions-juridictionnelles-maires-v1',
+    'branco-voie-retablir-collegialite-penale-v1',
+    'branco-voie-magistrat-unique-professionnel-assises-correctionnelle-v1',
+    'branco-voie-affecter-magistrats-affaires-regles-transparentes-v1',
+    'branco-voie-comites-adjudication-affaires-signalees-v1',
+    'branco-voie-audiences-foraines-comparution-immediate-v1',
+    'branco-voie-justice-proximite-revoir-carte-judiciaire-v1',
+    'branco-voie-separer-parquet-crimes-humanite-antiterrorisme-v1',
+    'branco-voie-unite-gendarmerie-fautes-judiciaires-v1',
+    'branco-voie-bureau-public-defense-concours-v1',
+    'branco-voie-revaloriser-aide-juridictionnelle-v1',
+    'branco-voie-instaurer-numerus-clausus-avocats-v1',
+    'branco-voie-limiter-discipline-ordres-avocats-v1',
+    'branco-voie-identite-judiciaire-unique-v1',
+    'branco-voie-simplifier-procedure-civile-un-an-instance-v1',
+    'branco-voie-gratuit-procedures-civiles-courantes-v1',
+    'branco-voie-publier-evaluation-magistrats-consulter-justiciables-v1',
+    'branco-voie-jures-juridictions-administratives-v1',
+    'branco-voie-jurys-et-election-revocation-magistrats-constitution-v1',
+    'branco-voie-separer-siege-et-parquet-v1',
+    'branco-voie-tribunaux-populaires-specialises-transition-v1',
+    'melenchon-feminisme-aide-juridictionnelle-indivision-v1',
+    'melenchon-feminisme-renforcer-effectifs-justice-famille-v1',
+    'melenchon-livre-constitutionnaliser-droit-defense-limiter-visio-v1',
     'branco-unifier-les-juridictions-administratives-et-judiciaires-v1',
     'branco-fixer-un-delai-maximal-de-jugement-par-matiere-v1',
     'delmur-traiter-rapidement-infractions-graves-v1',
@@ -4030,6 +4875,17 @@ const additionalAnswers: Record<string, string[]> = {
     'attal-nov28-revoir-journees-scolaires-v1',
   ],
   'institutions-haute-administration': [
+    'branco-voie-controleurs-nationaux-ministeres-v1',
+    'branco-voie-encadrer-pantouflage-exceptions-v1',
+    'branco-voie-publier-declarations-conflits-interets-fonctionnaires-v1',
+    'branco-voie-rattacher-budget-presidence-v1',
+    'branco-voie-placer-temporairement-diplomatie-cnrs-culture-presidence-v1',
+    'branco-voie-reorganiser-administration-ministeres-etat-v1',
+    'branco-voie-renommer-justice-ministere-droit-v1',
+    'branco-voie-corps-presidence-fusion-carrieres-prefectorale-et-diplomatie-v1',
+    'branco-voie-reorganiser-lieux-presidence-gouvernement-v1',
+    'branco-voie-rattacher-inspections-generales-au-defenseur-v1',
+    'branco-voie-fusionner-corps-mines-industriels-v1',
     'attal-nov28-moins-d-echelons-chefs-de-terrain-v1',
     'lisnard-responsable-performance-premier-ministre-v1',
     'lisnard-revue-ministerielle-quarante-cinq-jours-v1',
@@ -4038,6 +4894,11 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-ia-fonctions-administratives-v1',
   ],
   'institutions-representation-publique': [
+    'branco-voie-college-defenseur-peuples-trente-six-membres-v1',
+    'branco-voie-avis-publics-defenseur-peuples-sur-lois-v1',
+    'branco-voie-trois-options-reorganisation-parlement-v1',
+    'branco-voie-reformer-elections-municipales-petites-communes-v1',
+    'branco-voie-conseil-executif-elus-locaux-cultes-v1',
     'attal-nov28-trois-cent-cinquante-deputes-v1',
     'renaissance-consacrer-10-du-temps-parlementaire-a-la-simplification-legislative-v1',
   ],
@@ -4058,6 +4919,9 @@ const additionalAnswers: Record<string, string[]> = {
     'attal-lci-privilegier-le-travail-dans-les-services-essentiels-pour-lattribution-de-no-v1',
   ],
   'securite-surveillance-et-urgence': [
+    'branco-voie-mettre-fin-vigipirate-v1',
+    'branco-voie-acces-dossiers-renseignement-secret-defense-v1',
+    'branco-voie-reduire-surveillance-fermer-fermes-trolls-v1',
     'delmur-videoprotection-zones-sensibles-v1',
     'renaissance-regalien-unite-anti-drone-v1',
     'renaissance-regalien-surveillance-dissolution-groupes-violents-v1',
@@ -4066,6 +4930,9 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-drones-identifier-auteurs-violences-v1',
   ],
   'education-acces-culture': [
+    'branco-voie-residences-artistiques-maisons-arts-v1',
+    'branco-voie-remplacer-demos-el-sistema-v1',
+    'melenchon-ruralites-espaces-jeunesse-rurale-weekend-vacances-v1',
     'delmur-augmenter-budget-rentree-pass-culture-v1',
     'delmur-acces-gratuit-musees-galeries-bibliotheques-v1',
     'delmur-culture-territoires-ruraux-populaires-v1',
@@ -4076,15 +4943,41 @@ const additionalAnswers: Record<string, string[]> = {
     'renaissance-prevoir-deux-visites-de-lieux-de-memoire-pendant-la-scolarite-v1',
   ],
   'travail-conges-evenements-familiaux': [
+    'tondelier-livret-conge-accueil-enfant-16-semaines-v1',
+    'melenchon-feminisme-maintenir-conge-maternite-deces-naissance-v1',
     'renaissance-instaurer-un-conge-de-naissance-de-six-mois-mieux-remunere-v1',
   ],
   'travail-egalite-professionnelle': [
+    'tondelier-livret-formation-antidiscrimination-50-salaries-v1',
+    'tondelier-livret-conditionner-allegements-egalite-salariale-v1',
+    'tondelier-livret-conge-menstruel-13-jours-v1',
+    'tondelier-livret-conge-sante-sexuelle-reproductive-v1',
+    'villepin-programme-proposition-185-v1',
+    'retailleau-lr-normes-retirer-penalite-automatique-index-egalite-v1',
+    'melenchon-feminisme-prevention-violences-negociations-collectives-v1',
+    'melenchon-feminisme-conge-demarches-victimes-violences-v1',
+    'melenchon-feminisme-proteger-salariees-represailles-v1',
+    'melenchon-feminisme-dispense-preavis-rupture-violences-v1',
+    'melenchon-feminisme-employeur-frais-justice-violences-travail-v1',
+    'melenchon-feminisme-protection-fonctionnelle-information-v1',
+    'melenchon-feminisme-amenagement-poste-victimes-violences-v1',
+    'melenchon-feminisme-referent-harcelement-seuil-50-v1',
+    'melenchon-feminisme-referent-violences-conjugales-v1',
+    'melenchon-feminisme-observatoire-egalite-entreprises-privees-v1',
+    'melenchon-feminisme-conference-soin-et-lien-v1',
+    'melenchon-feminisme-proteger-allaitement-travail-v1',
     'delmur-conge-menstruel-v1',
     'delmur-maintenir-remuneration-grossesse-cpam-v1',
     'place-publique-renforcer-transparence-ecarts-salaires-et-sanctions-v1',
     'renaissance-imposer-la-transparence-des-salaires-dans-les-offres-demploi-v1',
   ],
   'fiscalite-entreprises': [
+    'branco-voie-moratoire-fiscal-nouvelles-entreprises-v1',
+    'branco-voie-zones-franches-outre-mer-v1',
+    'villepin-programme-proposition-213-v1',
+    'retailleau-lr-industrie-suramortissement-equipements-industriels-v1',
+    'retailleau-lr-industrie-preserver-cir-et-controler-depenses-innovantes-v1',
+    'groupe-rn-ia-aider-pme-outils-ia-v1',
     'delmur-charges-petites-entreprises-v1',
     'place-publique-mecanisme-automatique-taxation-superprofits-v1',
     'groupe-rn-france-entreprend-reclasser-impots-production-comptes-publics-v1',
@@ -4099,12 +4992,17 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-exonerer-cfe-part-industrielle-v1',
   ],
   'fiscalite-patrimoine-et-revenus': [
+    'branco-voie-redistribution-hausse-imposition-dernier-decile-v1',
+    'branco-voie-defiscaliser-dons-associations-agreees-v1',
+    'branco-voie-taxation-universelle-v1',
+    'branco-voie-retablir-isf-precompte-succession-v1',
     'attal-suite-exoneration-plus-value-residences-secondaires-v1',
     'lisnard-ifi-imposition-valeur-usufruit-v1',
     'lisnard-interets-faibles-seuil-declaration-v1',
     'lepen-controle-transmission-baisse-tva-v1',
   ],
   'immigration-eloignement': [
+    'villepin-programme-proposition-53-v1',
     'delmur-executer-immediatement-oqtf-v1',
     'place-publique-mettre-fin-objectifs-chiffres-oqtf-v1',
     'renaissance-regalien-interdiction-territoire-delit-sejour-irregulier-v1',
@@ -4118,6 +5016,11 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-objectif-deux-millions-etrangers-en-moins-v1',
   ],
   'fiscalite-commerce': [
+    'branco-voie-droits-douane-charbon-v1',
+    'branco-voie-taxer-importations-distance-v1',
+    'branco-voie-droits-douane-informatique-criteres-v1',
+    'branco-voie-bloquer-negociations-libre-echange-v1',
+    'retailleau-lr-industrie-etendre-ajustement-carbone-produits-transformes-v1',
     'melenchon-inclure-importations-via-ports-etrangers-dans-mesures-douanieres-v1',
     'place-publique-interdire-produits-travail-force-deforestation-dans-ue-v1',
     'renaissance-climat-bouclier-carbone-produits-finis-export-v1',
@@ -4134,6 +5037,8 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-renoncer-interdiction-binationalite-v1',
   ],
   'travail-aides-cooperatives': [
+    'branco-voie-preemption-salaries-reprise-cooperative-v1',
+    'branco-voie-loi-programmation-cooperatives-v1',
     'melenchon-developper-armements-cooperatifs-peche-v1',
   ],
   'education-universites': [
@@ -4150,6 +5055,10 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-proposer-alliance-universitaire-mediterranee-v1',
   ],
   'education-recherche': [
+    'branco-voie-reformer-cnrs-principe-harnack-v1',
+    'branco-voie-fablabs-etat-universites-v1',
+    'branco-voie-refonder-academie-institut-college-france-v1',
+    'retailleau-lr-industrie-redeployer-postes-chercheurs-strategiques-v1',
     'melenchon-former-enseignement-pendant-doctorat-v1',
     'melenchon-plurialiser-encadrement-doctoral-v1',
     'melenchon-ouvrir-conge-recherche-apres-accueil-enfant-v1',
@@ -4169,6 +5078,31 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-lr-partenariats-recherche-industrie-ia-cifre-v1',
   ],
   'securite-violences-sexistes': [
+    'branco-voie-abroger-loi-schiappa-v1',
+    'branco-voie-plan-violences-sexuelles-et-conjugales-lgbt-v1',
+    'branco-voie-etatiser-foyers-femmes-victimes-violences-v1',
+    'branco-voie-etendre-pharos-violences-intrafamiliales-sexuelles-v1',
+    'roussel-congres-soutenir-loi-cadre-violences-sexuelles-v1',
+    'villepin-programme-proposition-182-v1',
+    'melenchon-feminisme-coordonner-statistiques-violences-v1',
+    'melenchon-feminisme-campagnes-permanentes-violences-v1',
+    'melenchon-feminisme-prevenir-harcelement-par-urbanisme-v1',
+    'melenchon-feminisme-statut-victime-sans-procedure-penale-v1',
+    'melenchon-feminisme-psychotraumatisme-prise-en-charge-victimes-v1',
+    'melenchon-feminisme-reduire-delai-audience-conjoint-violent-v1',
+    'melenchon-feminisme-telephones-grave-danger-bracelets-v1',
+    'melenchon-feminisme-renforcer-effectifs-3919-v1',
+    'melenchon-feminisme-aide-urgence-violences-seuil-pauvrete-v1',
+    'melenchon-feminisme-protection-signalement-et-victimes-excision-v1',
+    'melenchon-feminisme-faciliter-liquidation-patrimoine-victimes-v1',
+    'melenchon-feminisme-cellule-urgence-commissariat-victimes-v1',
+    'melenchon-feminisme-plainte-a-hopital-victimes-v1',
+    'melenchon-feminisme-formation-professionnels-psychotraumatisme-v1',
+    'melenchon-feminisme-interpretariat-plainte-femmes-etrangeres-v1',
+    'melenchon-feminisme-moyens-recours-unites-medico-judiciaires-v1',
+    'melenchon-feminisme-pole-violences-intrafamiliales-cour-appel-v1',
+    'melenchon-feminisme-reformer-indemnisation-vss-v1',
+    'melenchon-ruralites-referents-municipaux-discriminations-v1',
     'delmur-aide-protection-conjoint-victime-v1',
     'delmur-protection-victimes-conjugal-v1',
     'delmur-eviter-confrontation-victimes-agressions-v1',
@@ -4180,10 +5114,25 @@ const additionalAnswers: Record<string, string[]> = {
     'renaissance-regalien-ordonnances-protection-hors-couple-v1',
   ],
   'education-orientation-metiers': [
+    'villepin-programme-proposition-196-v1',
+    'melenchon-ruralites-forums-metiers-itinerants-ruraux-v1',
     'melenchon-transformer-but-en-licences-lut-v1',
     'place-publique-creer-suivi-academique-reforme-lycees-professionnels-v1',
   ],
   'travail-formation-professionnelle': [
+    'branco-voie-reformer-financement-formation-professionnelle-v1',
+    'branco-voie-plan-formation-metiers-industriels-v1',
+    'tondelier-livret-financer-cpf-travailleurs-handicapes-v1',
+    'tondelier-livret-conge-reconversion-universel-remunere-v1',
+    'tondelier-livret-abonder-cpf-formations-ecologiques-v1',
+    'retailleau-lr-agriculture-augmenter-effectifs-enseignement-technique-v1',
+    'retailleau-lr-agriculture-monter-en-volume-formations-veterinaires-agronomes-v1',
+    'retailleau-lr-agriculture-deployer-bachelor-agro-v1',
+    'retailleau-lr-industrie-partager-pilotage-formation-etat-partenaires-v1',
+    'retailleau-lr-industrie-aide-recrutement-preapprenti-6000-v1',
+    'groupe-rn-ia-former-salaries-reconvertir-metiers-automatisation-v1',
+    'melenchon-livre-formations-ecosystemes-essences-locales-v1',
+    'melenchon-ruralites-formations-renovation-du-cap-licence-v1',
     'melenchon-garantir-gratuite-formation-continue-equipement-v1',
     'melenchon-donner-priorite-organismes-formation-publics-v1',
     'melenchon-organiser-alternances-selon-interet-pedagogique-v1',
@@ -4200,10 +5149,13 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-developper-bail-reel-solidaire-a-grande-echelle-v1',
   ],
   'fiscalite-ecologique': [
+    'branco-voie-defiscaliser-circuits-courts-agricoles-v1',
+    'branco-voie-augmenter-taxe-terrains-nus-constructibles-v1',
     'place-publique-supprimer-niches-et-exemptions-fiscales-polluantes-v1',
     'renaissance-climat-experimenter-fiscalite-carbone-menages-v1',
   ],
   'fiscalite-depenses-publiques': [
+    'branco-voie-fusion-fonds-nationaux-tva-differenciee-v1',
     'delmur-rationaliser-achats-publics-v1',
     'delmur-fusionner-organismes-publics-juges-inutiles-v1',
     'place-publique-auditer-depense-avant-investissement-public-supplementaire-v1',
@@ -4221,16 +5173,21 @@ const additionalAnswers: Record<string, string[]> = {
     'renaissance-regalien-entretien-psychologique-jdc-v1',
   ],
   'securite-cybercriminalite': [
+    'branco-voie-separer-office-crimes-humanite-services-haine-en-ligne-v1',
+    'melenchon-feminisme-former-justice-police-cyberviolences-v1',
+    'melenchon-feminisme-criminaliser-deepfakes-sexuels-non-consentis-v1',
     'delmur-brigades-arnaques-internet-v1',
     'renaissance-regalien-commandement-cyber-enquetes-complexes-v1',
     'renaissance-regalien-former-policiers-cyber-ia-v1',
     'renaissance-regalien-reseau-europeen-cyber-enqueteurs-v1',
   ],
   'securite-reinsertion-prison': [
+    'melenchon-feminisme-stages-auteurs-violences-systematiques-v1',
     'delmur-doubler-travaux-interet-general-recidive-v1',
     'renaissance-regalien-officiers-controle-probation-v1',
   ],
   'numerique-recommandations': [
+    'melenchon-feminisme-limiter-recommandations-masculinistes-jeunes-v1',
     'renaissance-regalien-arcom-analyse-biais-plateformes-v1',
   ],
   'climat-mobilite-electrique': [
@@ -4250,19 +5207,36 @@ const additionalAnswers: Record<string, string[]> = {
     'groupe-rn-france-entreprend-brevet-orientation-voie-apres-troisieme-v1',
   ],
   'sante-industrie-produits-medicaux': [
+    'branco-voie-reformer-prescription-et-tarifs-medicaments-v1',
+    'branco-voie-reprimer-penalement-conflits-interets-laboratoires-v1',
     'reconquete-relocaliser-medicaments-essentiels-v1',
   ],
   'institutions-normes-evaluation': [
+    'branco-voie-abroger-normes-contraintes-pme-collectivites-v1',
     'reconquete-fin-surtransposition-normes-agricoles-v1',
     'groupe-rn-france-entreprend-consultation-entreprises-syndicats-reecriture-normes-v1',
     'rn-androuet-revoir-directives-oiseaux-habitats-v1',
     'knafo-tech-deux-regles-retirees-secteurs-strategiques-v1',
   ],
   'travail-sante-securite': [
+    'roussel-secu-faciliter-nouveaux-tableaux-maladies-pro-v1',
+    'roussel-secu-proteger-controleurs-carsat-v1',
+    'tondelier-livret-200-inspecteurs-travail-v1',
+    'tondelier-livret-augmenter-effectifs-medecine-travail-v1',
+    'tondelier-livret-reconnaitre-burn-out-maladie-professionnelle-v1',
+    'tondelier-livret-commissions-sante-securite-entreprise-v1',
+    'tondelier-livret-droit-retrait-canicule-vigilance-4-v1',
+    'tondelier-livret-proteger-travailleuses-enceintes-canicule-v1',
     'groupe-rn-france-entreprend-conference-accidents-travail-v1',
     'retailleau-lr-conseil-amont-inspection-travail-v1',
   ],
   'fiscalite-controle-impot': [
+    'branco-voie-delit-non-declaration-comptes-etrangers-v1',
+    'branco-voie-commissaire-comptes-dons-defiscalisation-v1',
+    'branco-voie-recompenser-signalements-fraude-fiscale-v1',
+    'branco-voie-abaisser-seuil-signalement-fraude-fiscale-v1',
+    'branco-voie-acces-universel-registre-beneficiaires-effectifs-v1',
+    'retailleau-lr-normes-alleger-piste-audit-tva-v1',
     'groupe-rn-france-entreprend-creer-ministere-lutte-fraudes-v1',
   ],
   'europe-politique-monetaire': [
@@ -4276,6 +5250,14 @@ const additionalAnswers: Record<string, string[]> = {
     'knafo-tech-cloud-eucs-niveau-eleve-secnumcloud-v1',
   ],
   'travail-indemnisation-chomage': [
+    'branco-voie-degressivite-chomage-et-caisse-professionnelle-v1',
+    'branco-voie-chomage-trois-mois-demission-v1',
+    'branco-voie-statut-social-commun-actifs-v1',
+    'tondelier-livret-assurance-chomage-artistes-auteurs-v1',
+    'tondelier-livret-statut-joueurs-esport-v1',
+    'tondelier-livret-indexer-allocations-chomage-v1',
+    'tondelier-livret-assurance-chomage-europeenne-v1',
+    'tondelier-livret-clause-conscience-tous-salaries-v1',
     'melenchon-indemniser-le-chomage-des-la-fin-du-contrat-v1',
     'ps-verser-automatiquement-lallocation-chomage-v1',
     'mikolajczak-social-allocation-chomage-v1',
@@ -4288,6 +5270,10 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-lr-doctrine-continuite-services-isolement-v1',
   ],
   'numerique-regulation-ia': [
+    'villepin-programme-proposition-93-v1',
+    'groupe-rn-ia-charte-mondiale-onu-v1',
+    'groupe-rn-ia-abroger-partiellement-ai-act-v1',
+    'groupe-rn-ia-derogation-rgpd-entrainement-ia-v1',
     'attal-regulation-internationale-ia-v1',
     'bonnal-allegement-reglement-europeen-ia-v1',
     'retailleau-lr-loi-execution-ia-derogations-limitees-v1',
@@ -4296,8 +5282,47 @@ const additionalAnswers: Record<string, string[]> = {
     'collovati-exonerer-de-cotisations-le-salaire-des-retraites-qui-travaillent-v1',
     'retailleau-lr-exoneration-seniors-trimestres-avant-age-v1',
   ],
-  'education-arts-et-culture': ['delmur-lieux-culturels-spectacle-vivant-v1'],
-  'climat-politique-agricole': ['delmur-delais-paiement-aides-agricoles-v1'],
+  'education-arts-et-culture': [
+    'branco-voie-soutenir-filiere-livre-taxes-affectees-v1',
+    'branco-voie-concours-culture-international-v1',
+    'branco-voie-commandes-publiques-artistiques-budget-dedie-v1',
+    'branco-voie-centre-national-photographie-v1',
+    'tondelier-livret-augmenter-budget-culture-v1',
+    'tondelier-livret-securiser-tresorerie-petites-structures-culturelles-v1',
+    'tondelier-livret-clause-conscience-edition-v1',
+    'tondelier-livret-financer-cinema-independant-streaming-v1',
+    'tondelier-livret-deplafonner-taxes-musique-v1',
+    'tondelier-livret-perequation-festivals-culture-v1',
+    'tondelier-livret-imposer-quotas-creation-streaming-v1',
+    'tondelier-livret-financer-accessibilite-oeuvres-culture-v1',
+    'tondelier-livret-encadrer-prix-etablissements-culture-v1',
+    'tondelier-livret-experimenter-ordonnances-artistiques-v1',
+    'tondelier-livret-soutenir-ecoles-artistiques-territoriales-v1',
+    'tondelier-livret-adapter-aides-audiovisuelles-outre-mer-v1',
+    'villepin-programme-proposition-248-v1',
+    'melenchon-feminisme-conditionner-aides-culture-diversite-v1',
+    'melenchon-ruralites-lieux-culturels-physiques-v1',
+    'melenchon-ruralites-fetes-populaires-ruralites-v1',
+    'delmur-lieux-culturels-spectacle-vivant-v1',
+  ],
+  'climat-politique-agricole': [
+    'branco-voie-sortir-pac-cadre-communautaire-v1',
+    'branco-voie-unifier-aides-agricoles-criteres-v1',
+    'branco-voie-aligner-assurance-agriculteurs-regime-general-v1',
+    'branco-voie-lier-aides-agricoles-main-oeuvre-v1',
+    'branco-voie-logistique-publique-appui-exploitations-v1',
+    'branco-voie-plafonner-aides-agricoles-par-actif-v1',
+    'branco-voie-supprimer-safer-et-autres-organismes-agricoles-v1',
+    'branco-voie-supprimer-contributions-obligatoires-agricoles-v1',
+    'branco-voie-imposer-controles-sanitaires-produits-agricoles-importes-v1',
+    'tondelier-livret-assurance-recolte-universelle-v1',
+    'retailleau-lr-agriculture-maintenir-gazole-et-negocier-biocarburants-v1',
+    'retailleau-lr-agriculture-simplifier-assiettes-msa-v1',
+    'melenchon-livre-ministere-production-alimentaire-v1',
+    'melenchon-livre-preserver-moyens-inao-v1',
+    'melenchon-ruralites-petits-ateliers-transformation-locale-v1',
+    'delmur-delais-paiement-aides-agricoles-v1',
+  ],
   'sante-urgences': [
     'delmur-premiers-secours-v1',
     'delmur-urgences-soins-vitaux-v1',
@@ -4306,17 +5331,104 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-creer-dispositifs-crise-psychiatrique-v1',
   ],
   'fiscalite-epargne': [
+    'branco-voie-obligations-citoyens-grands-investissements-v1',
+    'branco-voie-aligner-fiscalite-assurance-vie-v1',
     'melenchon-epargne-fiscalite-investissement-etranger-v1',
     'place-publique-label-epargne-entreprises-projets-europe-v1',
   ],
   'education-enseignement-professionnel': [
+    'branco-voie-formation-initiale-compagnons-et-maisons-rurales-v1',
+    'branco-voie-former-avocats-par-apprentissage-v1',
+    'villepin-programme-proposition-202-v1',
+    'melenchon-ruralites-centres-polytechniques-zones-sous-dotees-v1',
     'melenchon-augmenter-classes-lycees-professionnels-agricoles-publics-v1',
     'place-publique-creer-suivi-academique-reforme-lycees-professionnels-v1',
     'attal-suite-retablir-aides-apprentissage-v1',
     'dlf-moyens-lycees-professionnels-v1',
   ],
+  'travail-financement-entreprises': [
+    'branco-voie-banques-publiques-investissement-sectoriel-v1',
+    'branco-voie-caisse-depots-garantir-paiement-pme-v1',
+    'branco-voie-escompte-public-pme-v1',
+    'branco-voie-moratoire-dette-agriculteurs-v1',
+    'tondelier-livret-bonus-credit-impot-jeux-independants-v1',
+    'villepin-programme-proposition-233-v1',
+    'villepin-programme-proposition-238-v1',
+  ],
+  'institutions-services-mode-gestion': [
+    'branco-voie-reinternaliser-missions-services-publics-v1',
+    'branco-voie-agence-citoyenne-acces-batiments-publics-v1',
+    'branco-voie-ouvrir-quatre-mille-maisons-services-publics-v1',
+    'branco-voie-maisons-departementales-elus-etudiants-professions-v1',
+  ],
+  'institutions-fiscalite-locale': [
+    'branco-voie-reviser-evaluations-cadastrales-tous-trois-ans-v1',
+    'branco-voie-integrer-changements-sols-perequation-communale-v1',
+  ],
+  'securite-polices-territoriales': [
+    'branco-voie-municipaliser-police-nationale-v1',
+    'branco-voie-financer-garde-champetre-par-commune-v1',
+  ],
+  'europe-cooperation-ocean': [
+    'branco-voie-denoncer-accord-venezuela-ile-aves-v1',
+  ],
+  'securite-service-militaire': [
+    'branco-voie-referendum-service-national-obligatoire-v1',
+  ],
+  'climat-puits-carbone': ['branco-voie-plan-integre-foret-et-bois-v1'],
+  'climat-transport-maritime': [
+    'branco-voie-interdire-pavillons-complaisance-v1',
+    'branco-voie-moderniser-ports-position-europeenne-v1',
+  ],
+  'climat-aires-marines': ['branco-voie-lancer-plan-mer-national-v1'],
+  'climat-restrictions-publicite': [
+    'branco-voie-restreindre-publicite-espace-public-v1',
+  ],
+  'institutions-mandat-et-remuneration': [
+    'branco-voie-interdire-cumul-indemnite-emploi-elus-executifs-v1',
+    'branco-voie-tracer-patrimoine-elus-v1',
+  ],
+  'institutions-symboles-republique': [
+    'branco-voie-federation-francaise-langues-officielles-v1',
+    'branco-voie-ajouter-abeille-embleme-national-v1',
+  ],
+  'education-inclusion-scolaire': [
+    'branco-voie-generaliser-classes-delocalisees-handicap-v1',
+    'branco-voie-uniformiser-criteres-besoins-educatifs-particuliers-v1',
+    'branco-voie-supprimer-plusieurs-dispositifs-formalisation-accompagnement-scolaire-v1',
+    'villepin-programme-proposition-205-v1',
+  ],
+  'numerique-publicite': [
+    'tondelier-livret-interdire-profilage-publicitaire-mineurs-jeux-v1',
+  ],
+  'institutions-information-referendaire': [
+    'villepin-programme-proposition-17-v1',
+  ],
+  'retraites-organisation-regimes-solidarite': [
+    'villepin-programme-proposition-166-v1',
+    'villepin-programme-proposition-162-v1',
+  ],
+  'education-gouvernance-ecoles': ['villepin-programme-proposition-192-v1'],
+  'climat-ressource-en-eau': [
+    'retailleau-lr-agriculture-renforcer-representation-agences-eau-v1',
+    'retailleau-lr-agriculture-delais-opposables-stockage-eau-v1',
+    'melenchon-ruralites-prioriser-eau-domestique-et-nourriciere-v1',
+  ],
+  'europe-cooperation-climat': [
+    'melenchon-livre-cooperation-internationale-trafic-bois-v1',
+  ],
+  'securite-justice-mineurs': [
+    'melenchon-livre-recentrer-justice-mineurs-education-v1',
+  ],
+  'sante-protection-ivg': [
+    'melenchon-ruralites-consultations-itinerantes-ivg-v1',
+  ],
 };
 const scopedComplements: Record<string, Record<string, string>> = {
+  'salaires-enseignants': {
+    'branco-voie-revaloriser-professeurs-ecoles-baisser-effectifs-v1':
+      'Ce passage concerne les enseignants du primaire. Il associe la hausse des salaires à une baisse du nombre d’élèves sans détailler ses modalités.',
+  },
   'climat-restrictions-publicite': {
     'billetdoux-interdire-taxer-certaines-pratiques-publicites-v2':
       'Augustin Billetdoux évoque l’interdiction de certaines publicités. Il ne précise pas celles qui seraient visées.',
@@ -4338,6 +5450,10 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'La priorité dans les achats publics vise à garantir des débouchés aux producteurs. Le prix payé aux exploitations reste à préciser.',
   },
   'education-acces-etudes': {
+    'branco-voie-integrer-grandes-ecoles-poles-universitaires-v1':
+      'La mesure réorganise les établissements. Les règles générales de candidature sont présentées dans la proposition sur Parcoursup.',
+    'branco-voie-integrer-classes-preparatoires-universite-quotas-boursiers-v1':
+      'Les quotas de boursiers portent sur les filières sélectives qui remplaceraient les classes préparatoires.',
     'attal-nov28-parcoursup-outil-accompagnement-v1':
       'Le candidat maintient Parcoursup et propose d’améliorer l’accompagnement en amont des candidatures.',
     'labib-creer-places-universite-recrutements-batiments-v1':
@@ -4378,6 +5494,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le texte propose de regrouper plusieurs niveaux dans les classes rurales. Il ne fixe pas de nombre maximal d’élèves.',
   },
   'climat-production-nucleaire': {
+    'branco-voie-stocker-dechets-nucleaires-subsurface-v1':
+      'Le passage traite de la gestion des déchets liés au nucléaire.',
     'lepen-renegocier-prix-electricite-europe-v3':
       'Le tract prend pour base la production nucléaire et hydraulique française pour fixer le prix intérieur de l’électricité.',
     'lepen-relancer-euratom-reacteurs-francais-v1':
@@ -4434,6 +5552,12 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le prélèvement de 10 % figure dans une simulation de paie. Le document ne fixe pas le régime applicable à l’ensemble des revenus.',
   },
   'travail-duree-travail': {
+    'branco-voie-fixer-objectifs-heures-et-emploi-jeunes-v1':
+      'Les 1 800 heures sont un objectif par actif. Le passage ne modifie pas la durée légale du travail.',
+    'branco-voie-controler-temps-travail-hauts-fonctionnaires-v1':
+      'Le passage concerne le contrôle du temps de travail d’une catégorie d’agents, sans poser de durée générale.',
+    'tondelier-livret-compenser-coupures-horaires-v1':
+      'La proposition porte sur l’organisation et la compensation des horaires atypiques.',
     'arthaud-reduire-journees-cadences-canicule-v1':
       'Cette demande porte sur la journée pendant les périodes de fortes chaleurs, sans fixer une nouvelle durée hebdomadaire.',
     'groupe-rn-appliquer-35-heures-fonction-publique-territoriale-v1':
@@ -4504,6 +5628,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'La proposition porte sur les installations existantes. Elle aide à situer l’orientation du candidat sur ces équipements.',
   },
   'institutions-ecrire-constitution': {
+    'branco-voie-pouvoirs-requisitions-expropriations-nationalisations-v1':
+      'Cet alinéa porte sur le contenu du bloc de constitutionnalité. La procédure de rédaction figure dans une autre proposition.',
     'delmur-nouvelle-constitution-v1':
       'As de Cœur prévoit une nouvelle Constitution sans désigner dans ce passage l’instance qui la rédigerait.',
     'markovic-inscrire-protection-animaux-constitution-v1':
@@ -4518,6 +5644,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le candidat prévoit des contributions du public aux travaux. La composition de la convention est documentée dans une fiche distincte.',
   },
   'statuts-outre-mer': {
+    'villepin-programme-proposition-86-v1':
+      'Le candidat fixe une méthode de négociation en Nouvelle-Calédonie. Ce passage ne choisit pas un statut.',
     'lepen-outremer-priorite-economie-avant-statuts-v1':
       'Le passage fixe une priorité économique et sociale. Il ne donne pas la procédure permettant de choisir un statut.',
     'place-publique-reprendre-dialogue-nouvelle-caledonie-v1':
@@ -4572,6 +5700,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'La proposition concerne le partage des informations entre les professionnels qui interviennent dans les soins.',
   },
   'institutions-declenchement-referendum': {
+    'branco-voie-referendum-rupture-dans-six-mois-v1':
+      'Cette proposition fixe un calendrier de consultation au début du mandat. Elle ne modifie pas à elle seule les modalités de déclenchement d’un référendum.',
     'attal-nov28-reforme-institutionnelle-referendum-v1':
       'La proposition prévoit de soumettre au vote une réforme institutionnelle portée par l’exécutif.',
     'asselineau-referendum-sanctions-et-securite-v1':
@@ -4622,6 +5752,10 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le programme veut reprendre le contrôle public d’opérateurs et revenir sur la libéralisation. Il ne fixe pas de tarif dans ce passage.',
   },
   'logement-offre-bati': {
+    'branco-voie-droits-opposables-travail-logement-v1':
+      'Le passage porte sur la possibilité d’invoquer un droit au logement. Il ne prévoit pas de programme de construction ou de mobilisation de logements.',
+    'retailleau-lr-normes-seisme-etudes-zones-exposees-v1':
+      'La règle concerne les études préalables à certains projets de construction.',
     'attal-lci-creer-un-statut-fiscal-du-bailleur-prive-qui-favorise-linvestissement-locat-v1':
       'La fiscalité proposée vise à encourager les propriétaires privés à mettre des logements en location.',
     'rohou-fiscalite-materiaux-construction-economes-v1':
@@ -4640,6 +5774,14 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le manifeste détaille une participation en ligne aux consultations. Il ne fixe pas de droit d’initiative ni de seuil de déclenchement.',
   },
   'travail-demarches-entreprises': {
+    'branco-voie-ordres-professions-liberales-participation-citoyenne-v1':
+      'Cette mesure porte sur l’organisation des professions libérales et de leurs ordres.',
+    'retailleau-lr-industrie-limiter-extension-automatique-accords-branche-v1':
+      'La mesure porte sur la portée des accords collectifs et leurs effets pour les entreprises.',
+    'retailleau-lr-industrie-circonscrire-controle-juge-accords-v1':
+      'Le passage porte sur le contentieux des accords collectifs.',
+    'retailleau-lr-normes-autoriser-revente-perte-hors-soldes-v1':
+      'La proposition porte sur une règle de vente et non une démarche déclarative.',
     'saforcada-proposer-un-accord-type-participation-aux-pme-v1':
       'Le modèle et la déclaration en ligne simplifieraient un dispositif volontaire de participation pour les PME.',
   },
@@ -4656,6 +5798,10 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'L’audit concerne les recommandations qui orientent fortement l’accès aux œuvres culturelles.',
   },
   'europe-participation-union': {
+    'branco-voie-fin-regimes-exception-luxembourg-monaco-andorre-v1':
+      'Le passage concerne trois États européens. Il ne propose aucun changement de statut à l’égard de l’Union européenne dans cet alinéa.',
+    'retailleau-lr-industrie-creer-veille-reglementaire-bruxelles-v1':
+      'La cellule renforcerait le suivi des textes par la France. Elle ne modifierait pas le fonctionnement des institutions européennes.',
     'attal-nov28-retour-royaume-uni-union-europeenne-v1':
       'La proposition concerne les relations avec le Royaume-Uni et la création de coopérations entre États volontaires.',
     'asselineau-referendum-dispositions-constitutionnelles-sortie-ue-v1':
@@ -4696,6 +5842,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Benoît Mathieu demande de suivre les recommandations de la convention. Le passage ne choisit aucun horaire.',
   },
   'retraites-conditions-depart': {
+    'villepin-programme-proposition-162-v1':
+      'Le candidat propose de permettre à chacun de choisir son âge de départ selon ses points et l’espérance de vie par métier. Le passage ne fixe ni âge minimum ni durée de cotisation.',
     'delmur-penibilite-depart-v1':
       'Le texte prévoit un examen de la pénibilité et de la carrière. Il ne fixe aucun âge légal ni durée de cotisation pour le départ.',
     'delmur-autoriser-poursuite-activite-sans-age-limite-v1':
@@ -4764,16 +5912,26 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le passage concerne la réglementation environnementale des bâtiments neufs.',
   },
   'climat-sources-electricite': {
+    'roussel-congres-associer-usagers-gestion-service-energie-v1':
+      'Cette proposition organise la gouvernance de l’énergie. Elle ne fixe ni un mix de production ni un objectif de capacité.',
     'lepen-diversifier-sources-approvisionnement-energie-v1':
       'Le tract vise l’approvisionnement énergétique au sens large. Il ne détaille pas le futur bouquet électrique.',
     'lepen-investir-recherche-energies-futures-v1':
       'Le tract porte sur la recherche en énergie au sens large et ne prévoit pas de nouvelles capacités électriques chiffrées.',
   },
   'sante-protection-ivg': {
+    'melenchon-feminisme-interdire-habilitations-fondations-anti-ivg-v1':
+      'Cette proposition concerne les interventions de fondations dans les établissements scolaires.',
     'delmur-maintenir-ivg-recours-v1':
       'Le passage expose une position de principe. Il ne précise aucune mesure d’accès à l’IVG ni les critères juridiques de sa restriction.',
   },
   'sante-expositions-environnementales': {
+    'branco-voie-enqueter-scandales-sanitaires-v1':
+      'Ce passage prévoit des enquêtes et des poursuites. L’indemnisation des victimes est traitée dans d’autres propositions.',
+    'retailleau-lr-normes-supprimer-declaration-r-nano-v1':
+      'La proposition porte sur le suivi réglementaire des substances.',
+    'melenchon-livre-evaluation-sante-environnement-projets-et-lois-v1':
+      'La mesure concerne l’évaluation préventive des effets des projets et des textes sur la santé et l’environnement.',
     'delmur-surveiller-air-eau-sante-v1':
       'La surveillance concerne les sources d’exposition. Ce passage ne prévoit pas de prise en charge des personnes exposées.',
   },
@@ -4782,6 +5940,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le livret indique quels comportements l’État devrait favoriser, sans établir les règles d’une aide précise.',
   },
   'institutions-competences-territoires': {
+    'branco-voie-implanter-services-regaliens-centre-ville-v1':
+      'Ce passage traite de l’implantation des bâtiments publics, sans transférer de compétence entre collectivités.',
     'delmur-ruralite-commerces-proximite-v1':
       'Le passage donne une priorité pour les territoires ruraux. Il ne répartit pas les compétences entre les collectivités et l’État.',
   },
@@ -4794,24 +5954,146 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le texte propose un mécanisme de récompense pour les communes. Il ne désigne pas de nouvelle institution de contrôle des dépenses.',
   },
   'fiscalite-depenses-publiques': {
+    'branco-voie-supprimer-niches-mecenat-v1':
+      'Cette proposition touche une dépense fiscale plutôt qu’un poste de dépense budgétaire directe.',
     'delmur-financement-nouvelles-grandes-depenses-v1':
       'Le programme prévoit de rechercher un financement pour chaque grande dépense nouvelle. Il ne répartit pas l’effort de réduction entre les postes du budget.',
   },
   'travail-cotisations-salaires': {
+    'tondelier-livret-reunir-conventions-collectives-metiers-ecologiques-v1':
+      'Le passage vise les conventions collectives et les conditions de travail dans les filières de la transition.',
     'delmur-revenu-pompiers-volontaires-v1':
       'La mesure porte sur le revenu des sapeurs-pompiers volontaires. Le programme ne modifie pas un taux de cotisation ni le salaire des autres actifs.',
   },
   'travail-indemnisation-chomage': {
+    'tondelier-livret-assurance-chomage-climatique-v1':
+      'La mesure vise les interruptions d’activité dues à un aléa climatique précis.',
     'delmur-renforcer-controles-recherche-emploi-v1':
       'Le programme veut renforcer les contrôles sur la recherche d’emploi. Le passage ne précise aucun effet sur l’ouverture, la durée ou le montant des allocations.',
   },
   'climat-mobilite-electrique': {
+    'branco-voie-abolir-zones-faibles-emissions-v1':
+      'La proposition supprime un système de restriction de circulation, sans fixer de nouveau dispositif d’aide à la mobilité électrique.',
+    'retailleau-lr-industrie-appliquer-nouvelles-normes-auto-modeles-neufs-v1':
+      'La règle concerne l’ensemble des modèles automobiles et ne constitue pas une aide à l’électrique.',
     'delmur-aide-remplacement-vehicules-polluants-v1':
       'Le parti prévoit une aide pour remplacer les véhicules polluants. Le document ne réserve pas cette aide à l’achat d’un véhicule électrique.',
   },
   'securite-justice-mineurs': {
+    'branco-voie-plan-pedocriminalite-renseignement-protection-enfance-v1':
+      'Le passage porte sur la protection des mineurs victimes, sans modifier leur responsabilité pénale.',
     'delmur-prevention-precoce-delinquance-jeunes-v1':
       'Le programme prévoit une intervention avant le passage à l’acte. Ce passage ne précise pas de règle de procédure pénale pour les mineurs.',
+  },
+  'social-revenus-et-prestations': {
+    'branco-voie-fusion-organismes-protection-sociale-v1':
+      'Cette mesure modifie l’organisation des organismes gestionnaires. Les conditions d’accès aux prestations sont décrites dans des alinéas distincts.',
+    'roussel-secu-faire-participer-associations-aux-caisses-v1':
+      'La proposition concerne le pouvoir de décision au sein des caisses. Elle ne modifie ni les critères d’accès aux prestations ni leurs montants.',
+  },
+  'fiscalite-patrimoine-et-revenus': {
+    'branco-voie-tva-luxe-aliments-transformes-v1':
+      'Cette proposition porte sur la consommation. Elle ne modifie pas un barème d’impôt sur les revenus ou le patrimoine.',
+  },
+  'travail-agents-publics': {
+    'branco-voie-rattacher-dreets-direction-generale-travail-v1':
+      'Cette proposition réorganise les administrations chargées du travail. Elle ne modifie pas le statut des agents dans le passage cité.',
+  },
+  'travail-representation': {
+    'branco-voie-referendum-statuts-licenciement-preavis-v1':
+      'Le projet modifie les statuts et le licenciement. Il ne précise pas les attributions des représentants des salariés.',
+    'branco-voie-reformer-interim-controler-abus-v1':
+      'Le passage concerne surtout les règles de l’intérim et leur contrôle.',
+    'branco-voie-integrer-intermittence-reforme-interim-v1':
+      'Le passage concerne le régime de l’intermittence et les conditions de son usage.',
+    'tondelier-livret-separer-direction-conseil-surveillance-v1':
+      'Le passage vise la gouvernance des entreprises.',
+    'tondelier-livret-conseils-administration-representer-nature-v1':
+      'Le passage introduit une représentation environnementale dans la gouvernance des entreprises.',
+  },
+  'fiscalite-epargne': {
+    'branco-voie-taxer-transactions-financieres-v1':
+      'Le texte porte sur les transactions financières. Il ne décrit pas le régime des placements des ménages.',
+  },
+  'securite-police-et-controle': {
+    'branco-voie-restreindre-controle-technique-points-essentiels-v1':
+      'Le passage vise les obligations de contrôle technique. Il ne change pas directement le régime des contrôles exercés par les forces de l’ordre.',
+  },
+  'institutions-regulation-audiovisuel': {
+    'branco-voie-reduire-droits-patrimoniaux-auteurs-v1':
+      'Le passage éclaire la diffusion des œuvres sans définir une règle propre à l’audiovisuel.',
+  },
+  'logement-aides-et-attribution': {
+    'branco-voie-engager-politique-penale-bailleurs-publics-v1':
+      'Cette mesure vise la conduite des bailleurs publics. Elle ne définit pas un nouveau critère d’attribution.',
+  },
+  'institutions-revocation-elus': {
+    'branco-voie-soumettre-revocation-ministres-referendum-v1':
+      'Cet alinéa vise les ministres, dont la fonction ne découle pas d’une élection directe.',
+  },
+  'sante-prevention': {
+    'branco-voie-comite-poursuites-crise-covid-v1':
+      'Le passage prévoit des enquêtes sur la préparation et la gestion de la crise. Il ne décrit pas une nouvelle stratégie de prévention sanitaire.',
+  },
+  'sante-organisation-hospitaliere': {
+    'branco-voie-renforcer-controle-arrets-maladie-v1':
+      'Le passage relève du contrôle de l’assurance maladie et ne réorganise pas la prise en charge par les hôpitaux.',
+  },
+  'education-vie-scolaire': {
+    'branco-voie-democratiser-acces-installations-sportives-v1':
+      'Le passage concerne l’accès aux équipements sportifs en général et ne fixe pas de règle scolaire.',
+  },
+  'institutions-services-outre-mer': {
+    'roussel-congres-co-developpement-territoires-ultramarins-v1':
+      'Il s’agit de la capacité des territoires à coopérer avec leurs voisins. Le passage ne fixe pas de nouveaux services publics.',
+  },
+  'numerique-regulation-ia': {
+    'tondelier-livret-encadrer-ia-creation-auteurs-v1':
+      'Les mesures visent les œuvres et droits culturels. Le livret ne fixe pas le cadre de l’ensemble des systèmes d’IA.',
+  },
+  'numerique-services-publics': {
+    'tondelier-livret-limiter-visuels-ia-finances-publics-v1':
+      'La proposition concerne la communication et les visuels des organismes financés par des fonds publics.',
+  },
+  'climat-pilotage-transition': {
+    'tondelier-livret-mesurer-energie-cloud-gaming-v1':
+      'Le passage documente l’évaluation des impacts d’un usage numérique précis.',
+    'retailleau-lr-industrie-supprimer-principe-non-regression-v1':
+      'Le passage propose de retirer une règle générale. Il ne définit pas le pilotage d’un plan de transition.',
+  },
+  'travail-automatisation-intelligence-artificielle': {
+    'tondelier-livret-droit-non-surveillance-teletravail-v1':
+      'Le passage porte sur l’usage de la technologie pour surveiller les salariés à distance.',
+  },
+  'numerique-espaces-donnees': {
+    'retailleau-lr-agriculture-ouvrir-standards-donnees-agricoles-v1':
+      'Le livret cible les données des équipements et exploitations agricoles. Il ne précise pas les règles de partage entre administrations et entreprises.',
+  },
+  'securite-organisation-justice': {
+    'retailleau-lr-agriculture-restreindre-delit-favoritisme-v1':
+      'La proposition modifie la définition d’une infraction liée aux marchés publics. Elle ne porte pas sur l’organisation ou l’indépendance des juridictions.',
+  },
+  'logement-premier-achat': {
+    'retailleau-lr-famille-rendre-portables-prets-immobiliers-v1':
+      'Le transfert vise les ménages déjà emprunteurs qui déménagent.',
+  },
+  'travail-industrie-et-innovation': {
+    'retailleau-lr-normes-exclure-industrie-decompte-zan-v1':
+      'Le livret précise le traitement souhaité pour le foncier industriel.',
+  },
+  'travail-conges-evenements-familiaux': {
+    'retailleau-lr-normes-limiter-report-conges-acquis-maladie-v1':
+      'Le passage porte sur les congés acquis pendant l’arrêt maladie.',
+  },
+  'travail-sante-securite': {
+    'melenchon-feminisme-enquetes-cse-sur-signalements-v1':
+      'Cette mesure traite des risques liés aux violences sexistes et sexuelles sur le lieu de travail.',
+    'melenchon-feminisme-inscrire-violences-duerp-v1':
+      'Cette mesure traite des risques liés aux violences sexistes et sexuelles sur le lieu de travail.',
+  },
+  'travail-commerce-rural': {
+    'legendre-recreer-services-publics-ruraux-v1':
+      'Le programme évoque le retour de commerces de proximité parmi ses priorités pour les campagnes.',
   },
 };
 const searchTerms: Record<string, string> = {
@@ -4823,6 +6105,19 @@ const searchTerms: Record<string, string> = {
 };
 // These subject phrases identify a precise question. Search terms can be broader.
 export const questionAnswerAliases: Record<string, string[]> = {
+  'institutions-politique-spatiale': [
+    'politique spatiale',
+    'programme spatial',
+  ],
+  'numerique-acces-internet': [
+    'couverture mobile en zone rurale',
+    'zones blanches mobiles',
+  ],
+  'education-maillage-rural': [
+    'maintien des écoles rurales',
+    'fermetures d’écoles rurales',
+  ],
+  'securite-prostitution-et-traite': ['parcours de sortie de la prostitution'],
   'retraites-organisation-regimes-solidarite': [
     'fusion des caisses de retraite',
     'organisation des caisses de retraite',
