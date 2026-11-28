@@ -5374,7 +5374,7 @@
     "sourceId": "lisnard-destin",
     "perimeter": "Passages du chapitre « Être maître de notre destin » reliés à des propositions.",
     "unit": "passage",
-    "checked": "2026-11-25",
+    "checked": "2026-11-28",
     "units": [
       {
         "id": "passage-1",
@@ -5437,6 +5437,26 @@
         "id": "passage-12",
         "title": "Conditions des transferts européens",
         "measureIds": ["lisnard-conditionner-aide-cohesion-etat-droit"]
+      },
+      {
+        "id": "lisnard-ne-resultats-services-publics-indicateurs",
+        "title": "Publier des indicateurs de résultats pour rendre les services publics locaux plus responsables",
+        "measureIds": ["lisnard-ne-resultats-services-publics-indicateurs"]
+      },
+      {
+        "id": "lisnard-ne-delegation-prive-qualite-service-public",
+        "title": "Déléguer au secteur privé ou associatif des activités de service public lorsque la qualité est préservée",
+        "measureIds": ["lisnard-ne-delegation-prive-qualite-service-public"]
+      },
+      {
+        "id": "lisnard-ne-donnees-appui-decisions-publiques",
+        "title": "S’appuyer davantage sur les données pour orienter les décisions publiques",
+        "measureIds": ["lisnard-ne-donnees-appui-decisions-publiques"]
+      },
+      {
+        "id": "lisnard-ne-programmes-europeens-etats-volontaires",
+        "title": "Lancer des programmes européens communs avec les États volontaires",
+        "measureIds": ["lisnard-ne-programmes-europeens-etats-volontaires"]
       }
     ]
   },
@@ -5444,7 +5464,7 @@
     "sourceId": "lisnard-ambition",
     "perimeter": "Passages du chapitre « Réussir une nouvelle ambition française » reliés à des propositions.",
     "unit": "passage",
-    "checked": "2026-11-25",
+    "checked": "2026-11-28",
     "units": [
       {
         "id": "passage-1",
@@ -5527,6 +5547,89 @@
         "id": "passage-16",
         "title": "Immigration · Autorisations de travail",
         "measureIds": ["lisnard-quotas-immigration-secteurs-tension"]
+      },
+      {
+        "id": "lisnard-ne-etudier-part-locale-impot-societes",
+        "title": "Étudier une part locale de l’impôt sur les sociétés",
+        "measureIds": ["lisnard-ne-etudier-part-locale-impot-societes"]
+      },
+      {
+        "id": "lisnard-ne-structurer-clusters-industrie-recherche",
+        "title": "Mettre en réseau des pôles industriels et scientifiques locaux",
+        "measureIds": ["lisnard-ne-structurer-clusters-industrie-recherche"]
+      },
+      {
+        "id": "lisnard-ne-laisser-choix-placement-cotisations-capitalisees",
+        "title": "Laisser chaque cotisant choisir le support individuel de ses cotisations capitalisées",
+        "measureIds": [
+          "lisnard-ne-laisser-choix-placement-cotisations-capitalisees"
+        ]
+      },
+      {
+        "id": "lisnard-ne-transition-capitalisation-huit-tranches",
+        "title": "Mettre en œuvre le passage à une retraite partiellement capitalisée en tranches successives",
+        "measureIds": ["lisnard-ne-transition-capitalisation-huit-tranches"]
+      },
+      {
+        "id": "lisnard-ne-investir-structures-accueil-enfants",
+        "title": "Investir dans les structures d’accueil des enfants",
+        "measureIds": ["lisnard-ne-investir-structures-accueil-enfants"]
+      },
+      {
+        "id": "lisnard-ne-plan-police-nationale-dix-ans",
+        "title": "Déployer sur dix ans un plan de remise à niveau de la police nationale",
+        "measureIds": ["lisnard-ne-plan-police-nationale-dix-ans"]
+      },
+      {
+        "id": "lisnard-ne-secretariat-etat-securite-interieure",
+        "title": "Créer un secrétariat d’État à la Sécurité intérieure chargé de piloter les agences nationales et la police territoriale",
+        "measureIds": ["lisnard-ne-secretariat-etat-securite-interieure"]
+      },
+      {
+        "id": "lisnard-ne-police-territoriale-recrutement-externe",
+        "title": "Créer un corps de police territoriale doté de passerelles et d’un recrutement externe",
+        "measureIds": ["lisnard-ne-police-territoriale-recrutement-externe"]
+      },
+      {
+        "id": "lisnard-ne-corps-officiers-ministere-public-police-territoriale",
+        "title": "Confier à des officiers spécialisés de la police territoriale le rôle d’officier du ministère public",
+        "measureIds": [
+          "lisnard-ne-corps-officiers-ministere-public-police-territoriale"
+        ]
+      },
+      {
+        "id": "lisnard-ne-adapter-effectifs-greffe-charge",
+        "title": "Ajuster le nombre de greffiers à la charge de travail des tribunaux",
+        "measureIds": ["lisnard-ne-adapter-effectifs-greffe-charge"]
+      },
+      {
+        "id": "lisnard-ne-partenariats-collectivites-execution-petites-peines",
+        "title": "Associer les collectivités à l’exécution des petites peines",
+        "measureIds": [
+          "lisnard-ne-partenariats-collectivites-execution-petites-peines"
+        ]
+      },
+      {
+        "id": "lisnard-ne-ouvrir-carriere-magistrats-profils-exterieurs",
+        "title": "Diversifier le recrutement des magistrats et faciliter l’accès aux avocats expérimentés",
+        "measureIds": [
+          "lisnard-ne-ouvrir-carriere-magistrats-profils-exterieurs"
+        ]
+      },
+      {
+        "id": "lisnard-ne-objectifs-delais-jugement-sanctions",
+        "title": "Fixer des objectifs concrets de délai de jugement et d’exécution des sanctions",
+        "measureIds": ["lisnard-ne-objectifs-delais-jugement-sanctions"]
+      },
+      {
+        "id": "lisnard-ne-specialisation-durable-carriere-juges",
+        "title": "Permettre aux juges de se spécialiser plus durablement",
+        "measureIds": ["lisnard-ne-specialisation-durable-carriere-juges"]
+      },
+      {
+        "id": "lisnard-ne-etudier-delit-recel-secret-instruction",
+        "title": "Étudier un délit spécifique de recel de violation du secret de l’instruction",
+        "measureIds": ["lisnard-ne-etudier-delit-recel-secret-instruction"]
       }
     ]
   },
@@ -5534,7 +5637,7 @@
     "sourceId": "lisnard-civique",
     "perimeter": "Passages du chapitre « Générer un renouveau civique » reliés à des propositions.",
     "unit": "passage",
-    "checked": "2026-11-25",
+    "checked": "2026-11-28",
     "units": [
       {
         "id": "passage-1",
@@ -5557,6 +5660,63 @@
         "measureIds": [
           "lisnard-partager-recettes-fiscales-nationales-provinces"
         ]
+      },
+      {
+        "id": "lisnard-ne-renforcer-evaluer-francais-maths-langue",
+        "title": "Renforcer et évaluer individuellement les apprentissages en français, mathématiques et langue étrangère",
+        "measureIds": ["lisnard-ne-renforcer-evaluer-francais-maths-langue"]
+      },
+      {
+        "id": "lisnard-ne-education-culture-repertoire-grandes-oeuvres",
+        "title": "Structurer l’éducation artistique et culturelle autour d’un répertoire national d’œuvres",
+        "measureIds": [
+          "lisnard-ne-education-culture-repertoire-grandes-oeuvres"
+        ]
+      },
+      {
+        "id": "lisnard-ne-developper-bourses-sociales-merite-scolaires",
+        "title": "Développer les bourses sociales et au mérite pour accompagner le choix d’établissement",
+        "measureIds": [
+          "lisnard-ne-developper-bourses-sociales-merite-scolaires"
+        ]
+      },
+      {
+        "id": "lisnard-ne-coordonner-lycees-professionnels-centres-apprentissage",
+        "title": "Mettre en cohérence les lycées professionnels et les centres d’apprentissage",
+        "measureIds": [
+          "lisnard-ne-coordonner-lycees-professionnels-centres-apprentissage"
+        ]
+      },
+      {
+        "id": "lisnard-ne-transferer-missions-services-deconcentres-provinces",
+        "title": "Transférer aux provinces des missions aujourd’hui exercées par des administrations déconcentrées",
+        "measureIds": [
+          "lisnard-ne-transferer-missions-services-deconcentres-provinces"
+        ]
+      },
+      {
+        "id": "lisnard-ne-recherche-laser-traitement-dechets-nucleaires",
+        "title": "Soutenir la recherche sur les technologies laser appliquées au traitement des déchets nucléaires",
+        "measureIds": [
+          "lisnard-ne-recherche-laser-traitement-dechets-nucleaires"
+        ]
+      },
+      {
+        "id": "lisnard-ne-programme-international-fixation-carbone",
+        "title": "Engager la France dans un programme international de fixation du carbone",
+        "measureIds": ["lisnard-ne-programme-international-fixation-carbone"]
+      },
+      {
+        "id": "lisnard-ne-cooperation-reduction-emissions-pollutions-sources",
+        "title": "Proposer une coopération internationale ciblant les grandes sources de pollution",
+        "measureIds": [
+          "lisnard-ne-cooperation-reduction-emissions-pollutions-sources"
+        ]
+      },
+      {
+        "id": "lisnard-ne-developper-equipements-hydrogene-methanol",
+        "title": "Développer des filières industrielles de l’hydrogène et des piles à combustible",
+        "measureIds": ["lisnard-ne-developper-equipements-hydrogene-methanol"]
       }
     ]
   },
@@ -13004,6 +13164,297 @@
         "id": "place-publique-fonds-europeen-organisations-feministes",
         "title": "Créer un fonds européen de soutien aux organisations féministes dans le monde",
         "measureIds": ["place-publique-fonds-europeen-organisations-feministes"]
+      },
+      {
+        "id": "place-publique-coordonner-reperage-et-aide-domicile-personnes-agees-fragiles",
+        "title": "Organiser le repérage et l’accompagnement à domicile des personnes âgées fragiles",
+        "measureIds": [
+          "place-publique-coordonner-reperage-et-aide-domicile-personnes-agees-fragiles"
+        ]
+      },
+      {
+        "id": "place-publique-rendre-processus-electoraux-accessibles-handicap",
+        "title": "Rendre les bureaux de vote et les documents électoraux accessibles aux personnes handicapées",
+        "measureIds": [
+          "place-publique-rendre-processus-electoraux-accessibles-handicap"
+        ]
+      },
+      {
+        "id": "place-publique-inclure-toutes-formes-handicap-accessibilite-transports",
+        "title": "Adapter les transports collectifs à plusieurs formes de handicap",
+        "measureIds": [
+          "place-publique-inclure-toutes-formes-handicap-accessibilite-transports"
+        ]
+      },
+      {
+        "id": "place-publique-retablir-accessibilite-universelle-logements-neufs",
+        "title": "Rétablir l’obligation d’accessibilité universelle pour tous les logements neufs",
+        "measureIds": [
+          "place-publique-retablir-accessibilite-universelle-logements-neufs"
+        ]
+      },
+      {
+        "id": "place-publique-supprimer-echelon-zonal-police-nationale",
+        "title": "Supprimer l’échelon zonal de la police nationale",
+        "measureIds": [
+          "place-publique-supprimer-echelon-zonal-police-nationale"
+        ]
+      },
+      {
+        "id": "place-publique-reduire-charge-administrative-policiers-gendarmes",
+        "title": "Alléger les tâches administratives des policiers et des gendarmes",
+        "measureIds": [
+          "place-publique-reduire-charge-administrative-policiers-gendarmes"
+        ]
+      },
+      {
+        "id": "place-publique-lancer-plan-national-securite-routiere-priorites",
+        "title": "Lancer un plan national contre les comportements à risque sur la route",
+        "measureIds": [
+          "place-publique-lancer-plan-national-securite-routiere-priorites"
+        ]
+      },
+      {
+        "id": "place-publique-revoir-doctrine-francaise-maintien-ordre",
+        "title": "Revoir la doctrine française du maintien de l’ordre",
+        "measureIds": [
+          "place-publique-revoir-doctrine-francaise-maintien-ordre"
+        ]
+      },
+      {
+        "id": "place-publique-juger-en-france-djihadistes-rapatries",
+        "title": "Juger en France les djihadistes rapatriés",
+        "measureIds": ["place-publique-juger-en-france-djihadistes-rapatries"]
+      },
+      {
+        "id": "place-publique-traiter-infractions-quotidien-par-mediation-locale",
+        "title": "Traiter localement les délits mineurs et infractions du quotidien",
+        "measureIds": [
+          "place-publique-traiter-infractions-quotidien-par-mediation-locale"
+        ]
+      },
+      {
+        "id": "place-publique-adapter-peines-et-renover-prisons-contre-surpopulation",
+        "title": "Adapter les peines et rénover les prisons pour lutter contre la surpopulation carcérale",
+        "measureIds": [
+          "place-publique-adapter-peines-et-renover-prisons-contre-surpopulation"
+        ]
+      },
+      {
+        "id": "place-publique-augmenter-revaloriser-effectifs-justice-prisons",
+        "title": "Augmenter les effectifs judiciaires et pénitentiaires et revaloriser leurs emplois",
+        "measureIds": [
+          "place-publique-augmenter-revaloriser-effectifs-justice-prisons"
+        ]
+      },
+      {
+        "id": "place-publique-developper-bail-reel-solidaire-a-grande-echelle",
+        "title": "Développer le bail réel solidaire à grande échelle",
+        "measureIds": [
+          "place-publique-developper-bail-reel-solidaire-a-grande-echelle"
+        ]
+      },
+      {
+        "id": "place-publique-simplifier-normes-renovation-passoires-et-biosources",
+        "title": "Simplifier les normes de rénovation des passoires thermiques",
+        "measureIds": [
+          "place-publique-simplifier-normes-renovation-passoires-et-biosources"
+        ]
+      },
+      {
+        "id": "place-publique-reguler-plus-fortement-meubles-tourisme",
+        "title": "Renforcer la régulation des meublés touristiques",
+        "measureIds": ["place-publique-reguler-plus-fortement-meubles-tourisme"]
+      },
+      {
+        "id": "place-publique-combattre-concentrations-outremer-via-concurrence",
+        "title": "Mobiliser les autorités de concurrence contre les concentrations qui alimentent la vie chère outre-mer",
+        "measureIds": [
+          "place-publique-combattre-concentrations-outremer-via-concurrence"
+        ]
+      },
+      {
+        "id": "place-publique-adapter-transports-collectifs-et-doux-outremer",
+        "title": "Développer des transports collectifs adaptés aux outre-mer",
+        "measureIds": [
+          "place-publique-adapter-transports-collectifs-et-doux-outremer"
+        ]
+      },
+      {
+        "id": "place-publique-renforcer-infrastructures-et-abris-contre-catastrophes-outremer",
+        "title": "Mieux protéger les infrastructures et les populations des outre-mer contre les catastrophes",
+        "measureIds": [
+          "place-publique-renforcer-infrastructures-et-abris-contre-catastrophes-outremer"
+        ]
+      },
+      {
+        "id": "place-publique-freiner-fermetures-ecoles-rurales",
+        "title": "Freiner les fermetures d’écoles rurales",
+        "measureIds": ["place-publique-freiner-fermetures-ecoles-rurales"]
+      },
+      {
+        "id": "place-publique-creer-suivi-academique-reforme-lycees-professionnels",
+        "title": "Créer un comité académique de suivi de la réforme des lycées professionnels",
+        "measureIds": [
+          "place-publique-creer-suivi-academique-reforme-lycees-professionnels"
+        ]
+      },
+      {
+        "id": "place-publique-lancer-acte-iii-vie-lyceenne-collegienne",
+        "title": "Lancer un acte III de la vie lycéenne et collégienne",
+        "measureIds": [
+          "place-publique-lancer-acte-iii-vie-lyceenne-collegienne"
+        ]
+      },
+      {
+        "id": "place-publique-developper-classes-cooperatives-a-lecole",
+        "title": "Développer les classes coopératives et les projets collectifs à l’école",
+        "measureIds": [
+          "place-publique-developper-classes-cooperatives-a-lecole"
+        ]
+      },
+      {
+        "id": "place-publique-convoquer-convention-citoyenne-sur-ecole",
+        "title": "Organiser une convention citoyenne pour l’école",
+        "measureIds": [
+          "place-publique-convoquer-convention-citoyenne-sur-ecole"
+        ]
+      },
+      {
+        "id": "place-publique-appuyer-europe-definition-viol-consentement",
+        "title": "Défendre une définition européenne du viol fondée sur le consentement",
+        "measureIds": [
+          "place-publique-appuyer-europe-definition-viol-consentement"
+        ]
+      },
+      {
+        "id": "place-publique-promouvoir-clause-europeenne-la-plus-favorisee",
+        "title": "Défendre la clause de l’Européenne la plus favorisée dans l’Union",
+        "measureIds": [
+          "place-publique-promouvoir-clause-europeenne-la-plus-favorisee"
+        ]
+      },
+      {
+        "id": "place-publique-renforcer-transparence-ecarts-salaires-et-sanctions",
+        "title": "Rendre transparents les écarts de salaire entre femmes et hommes",
+        "measureIds": [
+          "place-publique-renforcer-transparence-ecarts-salaires-et-sanctions"
+        ]
+      },
+      {
+        "id": "place-publique-creer-reseau-centres-et-archives-lgbtqia",
+        "title": "Créer un réseau national de centres et d’archives LGBTQIA+",
+        "measureIds": [
+          "place-publique-creer-reseau-centres-et-archives-lgbtqia"
+        ]
+      },
+      {
+        "id": "place-publique-interdire-pratiques-conversion-en-europe",
+        "title": "Interdire les pratiques de conversion dans tous les États membres de l’Union",
+        "measureIds": [
+          "place-publique-interdire-pratiques-conversion-en-europe"
+        ]
+      },
+      {
+        "id": "place-publique-autodetermination-genre-parcours-transition",
+        "title": "Garantir le droit à l’autodétermination de genre",
+        "measureIds": [
+          "place-publique-autodetermination-genre-parcours-transition"
+        ]
+      },
+      {
+        "id": "place-publique-generaliser-recepisses-controle-identite",
+        "title": "Généraliser les récépissés de contrôle d’identité",
+        "measureIds": [
+          "place-publique-generaliser-recepisses-controle-identite"
+        ]
+      },
+      {
+        "id": "place-publique-renforcer-pouvoirs-arcom-haine-medias",
+        "title": "Renforcer les pouvoirs de l’Arcom contre la haine dans les médias",
+        "measureIds": ["place-publique-renforcer-pouvoirs-arcom-haine-medias"]
+      },
+      {
+        "id": "place-publique-former-parlementaires-antisemitisme-et-racismes",
+        "title": "Rendre obligatoire la formation des parlementaires à l’antisémitisme et aux racismes",
+        "measureIds": [
+          "place-publique-former-parlementaires-antisemitisme-et-racismes"
+        ]
+      },
+      {
+        "id": "place-publique-preserver-protection-lieux-culturels-religieux-juifs-musulmans",
+        "title": "Maintenir la protection des lieux culturels et religieux juifs et musulmans",
+        "measureIds": [
+          "place-publique-preserver-protection-lieux-culturels-religieux-juifs-musulmans"
+        ]
+      },
+      {
+        "id": "place-publique-proposer-visas-travail-multi-entrees-accords-bilateraux",
+        "title": "Négocier des visas à entrées multiples pour les travailleurs migrants",
+        "measureIds": [
+          "place-publique-proposer-visas-travail-multi-entrees-accords-bilateraux"
+        ]
+      },
+      {
+        "id": "place-publique-programmer-cours-francais-jusquau-niveau-a2",
+        "title": "Proposer des cours de français permettant d’atteindre le niveau A2",
+        "measureIds": [
+          "place-publique-programmer-cours-francais-jusquau-niveau-a2"
+        ]
+      },
+      {
+        "id": "place-publique-autoriser-travail-des-enregistrement-demande-asile",
+        "title": "Permettre l’accès au travail dès l’enregistrement de la demande d’asile",
+        "measureIds": [
+          "place-publique-autoriser-travail-des-enregistrement-demande-asile"
+        ]
+      },
+      {
+        "id": "place-publique-mettre-fin-objectifs-chiffres-oqtf",
+        "title": "Renoncer aux objectifs chiffrés pour les obligations de quitter le territoire",
+        "measureIds": ["place-publique-mettre-fin-objectifs-chiffres-oqtf"]
+      },
+      {
+        "id": "place-publique-partenariat-codeveloppement-afrique-mediterranee",
+        "title": "Construire un partenariat de développement avec l’Afrique et la Méditerranée",
+        "measureIds": [
+          "place-publique-partenariat-codeveloppement-afrique-mediterranee"
+        ]
+      },
+      {
+        "id": "place-publique-lancer-coalition-internationale-democratie-droits",
+        "title": "Lancer une coalition internationale pour la démocratie et les droits",
+        "measureIds": [
+          "place-publique-lancer-coalition-internationale-democratie-droits"
+        ]
+      },
+      {
+        "id": "place-publique-interdire-produits-travail-force-deforestation-dans-ue",
+        "title": "Exclure du marché européen les produits issus du travail forcé ou de la déforestation",
+        "measureIds": [
+          "place-publique-interdire-produits-travail-force-deforestation-dans-ue"
+        ]
+      },
+      {
+        "id": "place-publique-mecanisme-automatique-taxation-superprofits",
+        "title": "Instaurer un mécanisme automatique de taxation des superprofits",
+        "measureIds": [
+          "place-publique-mecanisme-automatique-taxation-superprofits"
+        ]
+      },
+      {
+        "id": "place-publique-supprimer-niches-et-exemptions-fiscales-polluantes",
+        "title": "Supprimer les niches fiscales polluantes et les exemptions injustifiées",
+        "measureIds": [
+          "place-publique-supprimer-niches-et-exemptions-fiscales-polluantes"
+        ]
+      },
+      {
+        "id": "place-publique-auditer-depense-avant-investissement-public-supplementaire",
+        "title": "Auditer la dépense existante avant chaque investissement public supplémentaire",
+        "measureIds": [
+          "place-publique-auditer-depense-avant-investissement-public-supplementaire"
+        ]
       }
     ]
   },
@@ -23224,6 +23675,311 @@
         "measureIds": [
           "renaissance-prevoir-deux-visites-de-lieux-de-memoire-pendant-la-scolarite"
         ]
+      },
+      {
+        "id": "renaissance-regalien-couvre-feu-numerique-adolescents",
+        "title": "Instaurer un couvre-feu numérique de 22 h à 8 h pour les 15–18 ans",
+        "measureIds": ["renaissance-regalien-couvre-feu-numerique-adolescents"]
+      },
+      {
+        "id": "renaissance-regalien-temps-reseaux-et-affichage-mineurs",
+        "title": "Limiter l’usage des réseaux sociaux des mineurs et prévoir un affichage en noir et blanc après 30 minutes",
+        "measureIds": [
+          "renaissance-regalien-temps-reseaux-et-affichage-mineurs"
+        ]
+      },
+      {
+        "id": "renaissance-regalien-addict-score-reseaux-sociaux",
+        "title": "Publier un indicateur du pouvoir addictif des plateformes",
+        "measureIds": ["renaissance-regalien-addict-score-reseaux-sociaux"]
+      },
+      {
+        "id": "renaissance-regalien-recentraliser-aide-sociale-enfance",
+        "title": "Recentrer l’aide sociale à l’enfance au niveau national",
+        "measureIds": [
+          "renaissance-regalien-recentraliser-aide-sociale-enfance"
+        ]
+      },
+      {
+        "id": "renaissance-regalien-entretien-psychologique-jdc",
+        "title": "Intégrer un entretien psychologique à la Journée défense et citoyenneté",
+        "measureIds": ["renaissance-regalien-entretien-psychologique-jdc"]
+      },
+      {
+        "id": "renaissance-regalien-unite-anti-drone",
+        "title": "Créer une unité de lutte contre les drones réunissant police et gendarmerie",
+        "measureIds": ["renaissance-regalien-unite-anti-drone"]
+      },
+      {
+        "id": "renaissance-regalien-recherche-technologique-securite",
+        "title": "Créer un centre de recherche technologique pour la sécurité intérieure",
+        "measureIds": ["renaissance-regalien-recherche-technologique-securite"]
+      },
+      {
+        "id": "renaissance-regalien-patrouilles-de-proximite",
+        "title": "Privilégier des patrouilles à pied, à vélo ou à cheval",
+        "measureIds": ["renaissance-regalien-patrouilles-de-proximite"]
+      },
+      {
+        "id": "renaissance-regalien-equipement-polices-municipales-fipd",
+        "title": "Accroître la dotation du FIPD pour aider à équiper les polices municipales",
+        "measureIds": [
+          "renaissance-regalien-equipement-polices-municipales-fipd"
+        ]
+      },
+      {
+        "id": "renaissance-regalien-filiere-police-municipale",
+        "title": "Ouvrir une concertation sur une filière territoriale de police municipale",
+        "measureIds": ["renaissance-regalien-filiere-police-municipale"]
+      },
+      {
+        "id": "renaissance-regalien-application-securite-privee",
+        "title": "Relier la sécurité privée et les forces de l’ordre par une application commune",
+        "measureIds": ["renaissance-regalien-application-securite-privee"]
+      },
+      {
+        "id": "renaissance-regalien-expulsion-troubles-hlm",
+        "title": "Accélérer certaines expulsions du logement social pour troubles de jouissance",
+        "measureIds": ["renaissance-regalien-expulsion-troubles-hlm"]
+      },
+      {
+        "id": "renaissance-regalien-controles-coordonnes-contrebande",
+        "title": "Multiplier les contrôles coordonnés contre les trafics aux points d’entrée",
+        "measureIds": ["renaissance-regalien-controles-coordonnes-contrebande"]
+      },
+      {
+        "id": "renaissance-regalien-plateformes-cooperation-narcotrafic",
+        "title": "Prévoir des sanctions contre les applications qui ne coopèrent pas contre le narcotrafic",
+        "measureIds": [
+          "renaissance-regalien-plateformes-cooperation-narcotrafic"
+        ]
+      },
+      {
+        "id": "renaissance-regalien-renforts-douaniers-ports",
+        "title": "Renforcer la surveillance douanière dans les ports exposés aux trafics",
+        "measureIds": ["renaissance-regalien-renforts-douaniers-ports"]
+      },
+      {
+        "id": "renaissance-regalien-commandement-cyber-enquetes-complexes",
+        "title": "Donner un rôle d’enquête opérationnel au Commandement cyber de l’Intérieur",
+        "measureIds": [
+          "renaissance-regalien-commandement-cyber-enquetes-complexes"
+        ]
+      },
+      {
+        "id": "renaissance-regalien-former-policiers-cyber-ia",
+        "title": "Former les policiers et gendarmes à la cybercriminalité et aux usages de l’IA",
+        "measureIds": ["renaissance-regalien-former-policiers-cyber-ia"]
+      },
+      {
+        "id": "renaissance-regalien-plans-locaux-cambriolages",
+        "title": "Organiser localement une réponse coordonnée aux cambriolages",
+        "measureIds": ["renaissance-regalien-plans-locaux-cambriolages"]
+      },
+      {
+        "id": "renaissance-regalien-internat-sur-demande-parents",
+        "title": "Mobiliser des places d’internat à la demande de parents d’adolescents en difficulté",
+        "measureIds": ["renaissance-regalien-internat-sur-demande-parents"]
+      },
+      {
+        "id": "renaissance-regalien-saisies-recouvrement-amendes",
+        "title": "Étendre les amendes forfaitaires délictuelles avec saisie pour le recouvrement",
+        "measureIds": ["renaissance-regalien-saisies-recouvrement-amendes"]
+      },
+      {
+        "id": "renaissance-regalien-quatre-familles-peines",
+        "title": "Regrouper les sanctions pénales en quatre familles avec des seuils minimaux",
+        "measureIds": ["renaissance-regalien-quatre-familles-peines"]
+      },
+      {
+        "id": "renaissance-regalien-specialisation-prisons",
+        "title": "Spécialiser les prisons selon la gravité des infractions et la dangerosité",
+        "measureIds": ["renaissance-regalien-specialisation-prisons"]
+      },
+      {
+        "id": "renaissance-regalien-protection-personnels-penitentiaires",
+        "title": "Prévoir un plan de protection des personnels pénitentiaires",
+        "measureIds": [
+          "renaissance-regalien-protection-personnels-penitentiaires"
+        ]
+      },
+      {
+        "id": "renaissance-regalien-officiers-controle-probation",
+        "title": "Charger des officiers de probation de contrôles aléatoires des peines alternatives",
+        "measureIds": ["renaissance-regalien-officiers-controle-probation"]
+      },
+      {
+        "id": "renaissance-regalien-liberation-contrainte-multirecidive",
+        "title": "Écarter la libération sous contrainte pour les personnes condamnées plus de deux fois",
+        "measureIds": [
+          "renaissance-regalien-liberation-contrainte-multirecidive"
+        ]
+      },
+      {
+        "id": "renaissance-regalien-reseau-europeen-cyber-enqueteurs",
+        "title": "Renforcer le réseau européen de cyber-enquêteurs",
+        "measureIds": ["renaissance-regalien-reseau-europeen-cyber-enqueteurs"]
+      },
+      {
+        "id": "renaissance-regalien-prescription-glissante-victimes-majeures",
+        "title": "Étendre la prescription glissante aux victimes majeures de violences sexuelles",
+        "measureIds": [
+          "renaissance-regalien-prescription-glissante-victimes-majeures"
+        ]
+      },
+      {
+        "id": "renaissance-regalien-cumul-circonstances-aggravantes-viol",
+        "title": "Permettre le cumul des circonstances aggravantes en matière de viol",
+        "measureIds": [
+          "renaissance-regalien-cumul-circonstances-aggravantes-viol"
+        ]
+      },
+      {
+        "id": "renaissance-regalien-ordonnances-protection-hors-couple",
+        "title": "Étendre les ordonnances de protection aux victimes hors du couple",
+        "measureIds": [
+          "renaissance-regalien-ordonnances-protection-hors-couple"
+        ]
+      },
+      {
+        "id": "renaissance-regalien-hebergement-urgence-victimes-vss",
+        "title": "Ouvrir davantage de places d’hébergement d’urgence pour les victimes de violences sexistes et sexuelles",
+        "measureIds": ["renaissance-regalien-hebergement-urgence-victimes-vss"]
+      },
+      {
+        "id": "renaissance-regalien-partenaires-sociaux-quotas-ofii",
+        "title": "Associer les partenaires sociaux à la définition des profils et quotas d’immigration de travail",
+        "measureIds": ["renaissance-regalien-partenaires-sociaux-quotas-ofii"]
+      },
+      {
+        "id": "renaissance-regalien-renouvellement-titres-travailleurs-reguliers",
+        "title": "Préparer en amont les dossiers de titre de séjour des travailleurs en situation régulière",
+        "measureIds": [
+          "renaissance-regalien-renouvellement-titres-travailleurs-reguliers"
+        ]
+      },
+      {
+        "id": "renaissance-regalien-controle-annuel-etudiants-etrangers",
+        "title": "Vérifier chaque année la réalité des études des titulaires d’un titre étudiant étranger",
+        "measureIds": [
+          "renaissance-regalien-controle-annuel-etudiants-etrangers"
+        ]
+      },
+      {
+        "id": "renaissance-regalien-delai-travail-demande-asile",
+        "title": "Différencier le délai d’accès au travail des demandeurs d’asile selon leur pays d’origine",
+        "measureIds": ["renaissance-regalien-delai-travail-demande-asile"]
+      },
+      {
+        "id": "renaissance-regalien-prestations-expiration-titre",
+        "title": "Arrêter le versement des prestations sociales à l’expiration du titre de séjour",
+        "measureIds": ["renaissance-regalien-prestations-expiration-titre"]
+      },
+      {
+        "id": "renaissance-regalien-interdiction-territoire-delit-sejour-irregulier",
+        "title": "Assortir d’une interdiction du territoire les condamnations pour délit en situation irrégulière",
+        "measureIds": [
+          "renaissance-regalien-interdiction-territoire-delit-sejour-irregulier"
+        ]
+      },
+      {
+        "id": "renaissance-regalien-retention-administrative-moyens",
+        "title": "Allonger la durée de rétention administrative et créer 3 000 places d’ici 2030",
+        "measureIds": ["renaissance-regalien-retention-administrative-moyens"]
+      },
+      {
+        "id": "renaissance-regalien-etats-majors-frontieres",
+        "title": "Créer des états-majors national et régionaux pour le contrôle des frontières",
+        "measureIds": ["renaissance-regalien-etats-majors-frontieres"]
+      },
+      {
+        "id": "renaissance-regalien-interdiction-gerance-travail-irregulier",
+        "title": "Prévoir une interdiction de gérance pour les employeurs de travailleurs sans titre",
+        "measureIds": [
+          "renaissance-regalien-interdiction-gerance-travail-irregulier"
+        ]
+      },
+      {
+        "id": "renaissance-regalien-ame-recommandations-evin-stefanini",
+        "title": "Reprendre les recommandations Évin–Stefanini pour réformer l’AME",
+        "measureIds": [
+          "renaissance-regalien-ame-recommandations-evin-stefanini"
+        ]
+      },
+      {
+        "id": "renaissance-regalien-transposer-pacte-europeen-asile",
+        "title": "Appliquer intégralement le pacte européen sur l’asile et la migration",
+        "measureIds": ["renaissance-regalien-transposer-pacte-europeen-asile"]
+      },
+      {
+        "id": "renaissance-regalien-delai-depart-volontaire-oqtf",
+        "title": "Réduire le délai de retour volontaire prévu par la directive européenne Retour",
+        "measureIds": ["renaissance-regalien-delai-depart-volontaire-oqtf"]
+      },
+      {
+        "id": "renaissance-regalien-partenariats-commerce-migration",
+        "title": "Négocier des partenariats européens liant commerce, développement et migration",
+        "measureIds": ["renaissance-regalien-partenariats-commerce-migration"]
+      },
+      {
+        "id": "renaissance-regalien-peines-passeurs-traite-humaine",
+        "title": "Aligner les sanctions contre les passeurs sur celles de la traite des êtres humains",
+        "measureIds": ["renaissance-regalien-peines-passeurs-traite-humaine"]
+      },
+      {
+        "id": "renaissance-regalien-cellules-appui-pedagogique-enseignants",
+        "title": "Mettre en place des cellules d’appui pédagogique pour les enseignants",
+        "measureIds": [
+          "renaissance-regalien-cellules-appui-pedagogique-enseignants"
+        ]
+      },
+      {
+        "id": "renaissance-regalien-plainte-employeur-agents-publics",
+        "title": "Permettre à l’employeur public de déposer plainte pour protéger un agent",
+        "measureIds": ["renaissance-regalien-plainte-employeur-agents-publics"]
+      },
+      {
+        "id": "renaissance-regalien-interdire-voile-mineures-espace-public",
+        "title": "Interdire le port du voile aux enfants dans l’espace public",
+        "measureIds": [
+          "renaissance-regalien-interdire-voile-mineures-espace-public"
+        ]
+      },
+      {
+        "id": "renaissance-regalien-delit-contrainte-voile",
+        "title": "Créer un délit de contrainte au port du voile",
+        "measureIds": ["renaissance-regalien-delit-contrainte-voile"]
+      },
+      {
+        "id": "renaissance-regalien-delit-entrisme",
+        "title": "Créer un délit d’entrisme en complément du délit de séparatisme",
+        "measureIds": ["renaissance-regalien-delit-entrisme"]
+      },
+      {
+        "id": "renaissance-regalien-declaration-financements-cultes-etranger",
+        "title": "Abaisser à 1 000 euros le seuil de déclaration des financements étrangers des cultes",
+        "measureIds": [
+          "renaissance-regalien-declaration-financements-cultes-etranger"
+        ]
+      },
+      {
+        "id": "renaissance-regalien-arcom-analyse-biais-plateformes",
+        "title": "Donner à l’Arcom les moyens d’analyser les algorithmes des réseaux sociaux",
+        "measureIds": ["renaissance-regalien-arcom-analyse-biais-plateformes"]
+      },
+      {
+        "id": "renaissance-regalien-dissolutions-associations-separatisme",
+        "title": "Accélérer la procédure de dissolution des associations dans les cas de séparatisme",
+        "measureIds": [
+          "renaissance-regalien-dissolutions-associations-separatisme"
+        ]
+      },
+      {
+        "id": "renaissance-regalien-surveillance-dissolution-groupes-violents",
+        "title": "Renforcer la surveillance et accélérer la dissolution de groupuscules d’ultradroite et d’ultragauche",
+        "measureIds": [
+          "renaissance-regalien-surveillance-dissolution-groupes-violents"
+        ]
       }
     ]
   },
@@ -23386,6 +24142,265 @@
         "measureIds": [
           "renaissance-autoriser-les-chercheurs-a-utiliser-les-ressources-universitaires-en-echang"
         ]
+      },
+      {
+        "id": "renaissance-climat-budget-cop-regionales",
+        "title": "Doter les COP régionales d’un budget propre et d’un mandat contractuel",
+        "measureIds": ["renaissance-climat-budget-cop-regionales"]
+      },
+      {
+        "id": "renaissance-climat-renovation-energetique-quartiers",
+        "title": "Expérimenter le pilotage local de MaPrimeRénov à l’échelle des quartiers",
+        "measureIds": ["renaissance-climat-renovation-energetique-quartiers"]
+      },
+      {
+        "id": "renaissance-climat-contrats-transition-territoriaux",
+        "title": "Généraliser les contrats territoriaux de transition et l’évaluation par des jurys citoyens",
+        "measureIds": ["renaissance-climat-contrats-transition-territoriaux"]
+      },
+      {
+        "id": "renaissance-climat-contrats-transition-agricole",
+        "title": "Organiser des contrats de transition entre agriculteurs, industriels et distributeurs",
+        "measureIds": ["renaissance-climat-contrats-transition-agricole"]
+      },
+      {
+        "id": "renaissance-climat-planification-ecologique-2030-2040",
+        "title": "Préparer une trajectoire de planification écologique pour 2030–2040",
+        "measureIds": ["renaissance-climat-planification-ecologique-2030-2040"]
+      },
+      {
+        "id": "renaissance-climat-ecoscore-consommation",
+        "title": "Afficher un écoscore sur les produits de grande consommation",
+        "measureIds": ["renaissance-climat-ecoscore-consommation"]
+      },
+      {
+        "id": "renaissance-climat-budget-climat-cinq-ans",
+        "title": "Programmer sur cinq ans les financements du climat et de l’énergie",
+        "measureIds": ["renaissance-climat-budget-climat-cinq-ans"]
+      },
+      {
+        "id": "renaissance-climat-loi-energie-climat-rectificative",
+        "title": "Présenter une loi rectificative en cas d’écart à la trajectoire carbone",
+        "measureIds": ["renaissance-climat-loi-energie-climat-rectificative"]
+      },
+      {
+        "id": "renaissance-climat-regles-budgetaires-ue-investissements-climat",
+        "title": "Distinguer les investissements climatiques dans les règles budgétaires européennes",
+        "measureIds": [
+          "renaissance-climat-regles-budgetaires-ue-investissements-climat"
+        ]
+      },
+      {
+        "id": "renaissance-climat-caisse-amortissement-dette-ecologique",
+        "title": "Centraliser les crédits nationaux de transition écologique dans un fonds",
+        "measureIds": [
+          "renaissance-climat-caisse-amortissement-dette-ecologique"
+        ]
+      },
+      {
+        "id": "renaissance-climat-experimenter-fiscalite-carbone-menages",
+        "title": "Explorer deux pistes de réforme de la fiscalité carbone des ménages",
+        "measureIds": [
+          "renaissance-climat-experimenter-fiscalite-carbone-menages"
+        ]
+      },
+      {
+        "id": "renaissance-climat-bouclier-carbone-produits-finis-export",
+        "title": "Étendre le mécanisme carbone aux produits finis et prévoir un crédit à l’exportation",
+        "measureIds": [
+          "renaissance-climat-bouclier-carbone-produits-finis-export"
+        ]
+      },
+      {
+        "id": "renaissance-climat-tva-vehicules-electriques-cinq-ans",
+        "title": "Ramener à 5,5 % la TVA des véhicules électriques pendant cinq ans",
+        "measureIds": ["renaissance-climat-tva-vehicules-electriques-cinq-ans"]
+      },
+      {
+        "id": "renaissance-climat-retrofit-reseau-garages",
+        "title": "Encadrer les prix du rétrofit et organiser un réseau de garages qualifiés",
+        "measureIds": ["renaissance-climat-retrofit-reseau-garages"]
+      },
+      {
+        "id": "renaissance-climat-aides-quadricycles-electriques",
+        "title": "Intégrer les quadricycles électriques aux aides pour véhicules propres",
+        "measureIds": ["renaissance-climat-aides-quadricycles-electriques"]
+      },
+      {
+        "id": "renaissance-climat-garages-solidaires-reconditionnement",
+        "title": "Déployer des garages solidaires pour reconditionner des véhicules donnés",
+        "measureIds": [
+          "renaissance-climat-garages-solidaires-reconditionnement"
+        ]
+      },
+      {
+        "id": "renaissance-climat-covoiturage-quotidien",
+        "title": "Développer les aires, les outils et les incitations au covoiturage quotidien",
+        "measureIds": ["renaissance-climat-covoiturage-quotidien"]
+      },
+      {
+        "id": "renaissance-climat-forfait-mobilite-entreprises-cinquante",
+        "title": "Rendre obligatoire le forfait mobilités durables dans les entreprises de plus de 50 salariés",
+        "measureIds": [
+          "renaissance-climat-forfait-mobilite-entreprises-cinquante"
+        ]
+      },
+      {
+        "id": "renaissance-climat-zones-faibles-emissions-volontaires",
+        "title": "Permettre aux collectivités volontaires de rétablir une zone à faibles émissions",
+        "measureIds": ["renaissance-climat-zones-faibles-emissions-volontaires"]
+      },
+      {
+        "id": "renaissance-climat-assurance-automobile-kilometre",
+        "title": "Faire de l’assurance automobile au kilomètre l’option par défaut",
+        "measureIds": ["renaissance-climat-assurance-automobile-kilometre"]
+      },
+      {
+        "id": "renaissance-climat-prix-kwh-bornes-recharge",
+        "title": "Imposer l’affichage du prix du kilowattheure sur les bornes de recharge",
+        "measureIds": ["renaissance-climat-prix-kwh-bornes-recharge"]
+      },
+      {
+        "id": "renaissance-climat-transport-scolaire-places-disponibles",
+        "title": "Ouvrir les places disponibles des cars scolaires à d’autres habitants",
+        "measureIds": [
+          "renaissance-climat-transport-scolaire-places-disponibles"
+        ]
+      },
+      {
+        "id": "renaissance-climat-bornes-autocars-tourisme",
+        "title": "Équiper les sites touristiques de bornes adaptées aux autocars électriques",
+        "measureIds": ["renaissance-climat-bornes-autocars-tourisme"]
+      },
+      {
+        "id": "renaissance-climat-flottes-autopartage-communes",
+        "title": "Soutenir la création de flottes d’autopartage communales",
+        "measureIds": ["renaissance-climat-flottes-autopartage-communes"]
+      },
+      {
+        "id": "renaissance-climat-stationnement-gares-ter-billet",
+        "title": "Intégrer le stationnement au tarif des transports près des gares TER",
+        "measureIds": ["renaissance-climat-stationnement-gares-ter-billet"]
+      },
+      {
+        "id": "renaissance-climat-cars-express-voies-reservees",
+        "title": "Développer les cars express et leur réserver des voies",
+        "measureIds": ["renaissance-climat-cars-express-voies-reservees"]
+      },
+      {
+        "id": "renaissance-climat-pistes-cyclables-departementales",
+        "title": "Aménager des pistes cyclables sécurisées sur des axes départementaux",
+        "measureIds": ["renaissance-climat-pistes-cyclables-departementales"]
+      },
+      {
+        "id": "renaissance-climat-transports-passagers-fluviaux-maritimes",
+        "title": "Soutenir les transports collectifs par voie fluviale ou maritime",
+        "measureIds": [
+          "renaissance-climat-transports-passagers-fluviaux-maritimes"
+        ]
+      },
+      {
+        "id": "renaissance-climat-titre-transport-unique-regional",
+        "title": "Généraliser un titre unique de transport par région",
+        "measureIds": ["renaissance-climat-titre-transport-unique-regional"]
+      },
+      {
+        "id": "renaissance-climat-plan-investissement-fret-fluvial",
+        "title": "Créer un plan d’investissement national pour le transport fluvial de marchandises",
+        "measureIds": ["renaissance-climat-plan-investissement-fret-fluvial"]
+      },
+      {
+        "id": "renaissance-climat-ecocontribution-chargeurs-fret",
+        "title": "Faire financer la transition des flottes logistiques par les donneurs d’ordre",
+        "measureIds": ["renaissance-climat-ecocontribution-chargeurs-fret"]
+      },
+      {
+        "id": "renaissance-climat-exploration-hydrogene-natif",
+        "title": "Soutenir la recherche et l’exploration de l’hydrogène natif",
+        "measureIds": ["renaissance-climat-exploration-hydrogene-natif"]
+      },
+      {
+        "id": "renaissance-climat-accelerer-solaire-eolien-offshore",
+        "title": "Mobiliser du foncier public pour le solaire et créer un guichet unique pour l’éolien en mer",
+        "measureIds": ["renaissance-climat-accelerer-solaire-eolien-offshore"]
+      },
+      {
+        "id": "renaissance-climat-delais-autorisations-solaire-eolien",
+        "title": "Regrouper les autorisations environnementales et limiter leurs délais pour le solaire et l’éolien",
+        "measureIds": ["renaissance-climat-delais-autorisations-solaire-eolien"]
+      },
+      {
+        "id": "renaissance-climat-appels-offres-stockage-reseau",
+        "title": "Lancer des appels d’offres pour associer production électrique et stockage",
+        "measureIds": ["renaissance-climat-appels-offres-stockage-reseau"]
+      },
+      {
+        "id": "renaissance-climat-electricite-locale-productions-parcs",
+        "title": "Réserver une part de la production électrique de certains parcs aux consommateurs voisins",
+        "measureIds": [
+          "renaissance-climat-electricite-locale-productions-parcs"
+        ]
+      },
+      {
+        "id": "renaissance-climat-tiers-financement-economies-energie-entreprises",
+        "title": "Avancer le coût des travaux d’efficacité énergétique des entreprises par des fonds mixtes",
+        "measureIds": [
+          "renaissance-climat-tiers-financement-economies-energie-entreprises"
+        ]
+      },
+      {
+        "id": "renaissance-climat-carburants-durables-aviation",
+        "title": "Coordonner une filière française de carburants d’aviation à partir de résidus agricoles",
+        "measureIds": ["renaissance-climat-carburants-durables-aviation"]
+      },
+      {
+        "id": "renaissance-climat-label-prairies-durables",
+        "title": "Créer un label « prairies durables » associé à des paiements environnementaux",
+        "measureIds": ["renaissance-climat-label-prairies-durables"]
+      },
+      {
+        "id": "renaissance-climat-plans-resilience-infrastructures-2030",
+        "title": "Prévoir des plans de résilience climatique pour les infrastructures stratégiques d’ici 2030",
+        "measureIds": [
+          "renaissance-climat-plans-resilience-infrastructures-2030"
+        ]
+      },
+      {
+        "id": "renaissance-climat-confort-ete-adaptation-bati",
+        "title": "Renforcer la prise en compte du confort d’été dans la rénovation thermique",
+        "measureIds": ["renaissance-climat-confort-ete-adaptation-bati"]
+      },
+      {
+        "id": "renaissance-climat-densification-villes-logements",
+        "title": "Créer des logements par surélévation et division de parcelles en zone urbaine",
+        "measureIds": ["renaissance-climat-densification-villes-logements"]
+      },
+      {
+        "id": "renaissance-climat-zones-commerciales-mixite",
+        "title": "Transformer les zones commerciales périphériques en quartiers mixtes",
+        "measureIds": ["renaissance-climat-zones-commerciales-mixite"]
+      },
+      {
+        "id": "renaissance-climat-materiaux-savoir-faire-locaux-bati",
+        "title": "Favoriser les matériaux locaux dans les projets de construction",
+        "measureIds": ["renaissance-climat-materiaux-savoir-faire-locaux-bati"]
+      },
+      {
+        "id": "renaissance-climat-logement-evolutif-intergenerationnel",
+        "title": "Soutenir l’habitat intergénérationnel et les logements modulables",
+        "measureIds": [
+          "renaissance-climat-logement-evolutif-intergenerationnel"
+        ]
+      },
+      {
+        "id": "renaissance-climat-entreprises-seconde-vie-tva",
+        "title": "Créer un label pour les entreprises de réparation et de reconditionnement",
+        "measureIds": ["renaissance-climat-entreprises-seconde-vie-tva"]
+      },
+      {
+        "id": "renaissance-climat-contrats-achat-matieres-recyclees",
+        "title": "Créer des contrats d’achat de matières recyclées avec un prix plancher",
+        "measureIds": ["renaissance-climat-contrats-achat-matieres-recyclees"]
       }
     ]
   },
@@ -25156,6 +26171,16 @@
         "id": "zemmour-knafo-fin-subventions-syndicats",
         "title": "Supprimer les subventions aux syndicats",
         "measureIds": ["zemmour-knafo-fin-subventions-syndicats"]
+      },
+      {
+        "id": "knafo-arreter-soutiens-renouvelables-intermittents",
+        "title": "Mettre fin aux soutiens publics aux renouvelables intermittents",
+        "measureIds": ["knafo-arreter-soutiens-renouvelables-intermittents"]
+      },
+      {
+        "id": "knafo-supprimer-agence-francaise-developpement",
+        "title": "Supprimer l’Agence française de développement",
+        "measureIds": ["knafo-supprimer-agence-francaise-developpement"]
       }
     ]
   },
@@ -25479,6 +26504,1985 @@
         "id": "lepen-europe-1",
         "title": "Refuser de nouveaux engagements financiers à l’Ukraine au-delà de ceux en cours",
         "measureIds": ["lepen-europe-1"]
+      }
+    ]
+  },
+  {
+    "sourceId": "lfi-plan-mer-2027-pdf",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "melenchon-flecher-recettes-ets-transport-maritime",
+        "title": "Affecter au moins 150 millions d’euros du marché carbone européen au transport maritime",
+        "measureIds": ["melenchon-flecher-recettes-ets-transport-maritime"]
+      },
+      {
+        "id": "melenchon-electrifier-quais-ports-2030",
+        "title": "Électrifier tous les quais des ports d’ici à 2030",
+        "measureIds": ["melenchon-electrifier-quais-ports-2030"]
+      },
+      {
+        "id": "melenchon-defendre-pavillon-francais-remorquage-lamanage",
+        "title": "Défendre le pavillon français pour le remorquage et le lamanage portuaires",
+        "measureIds": [
+          "melenchon-defendre-pavillon-francais-remorquage-lamanage"
+        ]
+      },
+      {
+        "id": "melenchon-plan-egalite-metiers-mer",
+        "title": "Adopter un plan d’égalité femmes-hommes dans les métiers de la mer",
+        "measureIds": ["melenchon-plan-egalite-metiers-mer"]
+      },
+      {
+        "id": "melenchon-preserver-et-evaluer-loi-littoral",
+        "title": "Maintenir la loi Littoral et évaluer son impact",
+        "measureIds": ["melenchon-preserver-et-evaluer-loi-littoral"]
+      },
+      {
+        "id": "melenchon-prioriser-logement-residents-littoral",
+        "title": "Donner la priorité au logement des résidents dans l’aménagement du littoral",
+        "measureIds": ["melenchon-prioriser-logement-residents-littoral"]
+      },
+      {
+        "id": "melenchon-fonds-national-erosion-cotiere",
+        "title": "Créer un fonds national contre l’érosion côtière",
+        "measureIds": ["melenchon-fonds-national-erosion-cotiere"]
+      },
+      {
+        "id": "melenchon-retablir-financement-conservatoire-du-littoral",
+        "title": "Rétablir les crédits supprimés au Conservatoire du littoral",
+        "measureIds": [
+          "melenchon-retablir-financement-conservatoire-du-littoral"
+        ]
+      },
+      {
+        "id": "melenchon-objectif-proteger-30-pourcent-espace-maritime",
+        "title": "Protéger 30 % de l’espace maritime français d’ici à 2030",
+        "measureIds": [
+          "melenchon-objectif-proteger-30-pourcent-espace-maritime"
+        ]
+      },
+      {
+        "id": "melenchon-evaluer-et-connecter-aires-marines-protegees",
+        "title": "Évaluer les aires marines protégées selon les activités autorisées et les relier",
+        "measureIds": ["melenchon-evaluer-et-connecter-aires-marines-protegees"]
+      },
+      {
+        "id": "melenchon-exclure-capture-et-industrie-reserves-marines",
+        "title": "Créer des réserves marines sans activité industrielle, extraction ni capture",
+        "measureIds": [
+          "melenchon-exclure-capture-et-industrie-reserves-marines"
+        ]
+      },
+      {
+        "id": "melenchon-creer-reserves-marines-clipperton-et-taaf",
+        "title": "Créer de grandes réserves marines à Clipperton et dans les Terres australes et antarctiques françaises",
+        "measureIds": ["melenchon-creer-reserves-marines-clipperton-et-taaf"]
+      },
+      {
+        "id": "melenchon-repos-biologique-zone-cotiere-peche",
+        "title": "Instaurer un repos biologique côtier pendant la reproduction de certains poissons",
+        "measureIds": ["melenchon-repos-biologique-zone-cotiere-peche"]
+      },
+      {
+        "id": "melenchon-limiter-trafic-aux-abords-aires-marines",
+        "title": "Limiter le trafic maritime aux abords de certaines aires fortement protégées",
+        "measureIds": ["melenchon-limiter-trafic-aux-abords-aires-marines"]
+      },
+      {
+        "id": "melenchon-interdire-ancrage-plaisance-habitats-sensibles",
+        "title": "Confirmer l’interdiction d’ancrer les navires de plaisance dans les habitats marins sensibles",
+        "measureIds": [
+          "melenchon-interdire-ancrage-plaisance-habitats-sensibles"
+        ]
+      },
+      {
+        "id": "melenchon-demander-zones-maritimes-vulnerables-omi",
+        "title": "Faire reconnaître des zones maritimes particulièrement vulnérables auprès de l’OMI",
+        "measureIds": ["melenchon-demander-zones-maritimes-vulnerables-omi"]
+      },
+      {
+        "id": "melenchon-proscrire-exploitation-sous-marine-arctique",
+        "title": "Étendre à l’Arctique l’interdiction de prospection et d’exploitation sous-marines",
+        "measureIds": ["melenchon-proscrire-exploitation-sous-marine-arctique"]
+      },
+      {
+        "id": "melenchon-appuyer-aires-protegees-arctique-ocean-austral",
+        "title": "Soutenir de nouvelles aires protégées en Arctique et dans l’océan Austral",
+        "measureIds": [
+          "melenchon-appuyer-aires-protegees-arctique-ocean-austral"
+        ]
+      },
+      {
+        "id": "melenchon-enceinte-internationale-conflits-arctique",
+        "title": "Ouvrir un espace international de dialogue sur l’Arctique",
+        "measureIds": ["melenchon-enceinte-internationale-conflits-arctique"]
+      },
+      {
+        "id": "melenchon-fonds-international-reconversion-activites-polluantes",
+        "title": "Créer un fonds international de reconversion des activités maritimes polluantes",
+        "measureIds": [
+          "melenchon-fonds-international-reconversion-activites-polluantes"
+        ]
+      },
+      {
+        "id": "melenchon-institut-ocean-universite-nations-unies",
+        "title": "Créer en France un Institut Océan de l’Université des Nations unies",
+        "measureIds": ["melenchon-institut-ocean-universite-nations-unies"]
+      },
+      {
+        "id": "melenchon-universite-francophone-metiers-de-la-mer",
+        "title": "Créer une université francophone des métiers de la mer",
+        "measureIds": ["melenchon-universite-francophone-metiers-de-la-mer"]
+      },
+      {
+        "id": "melenchon-renforcer-financement-ifremer",
+        "title": "Renforcer le financement de l’Ifremer",
+        "measureIds": ["melenchon-renforcer-financement-ifremer"]
+      },
+      {
+        "id": "melenchon-renover-outils-scientifiques-maritimes",
+        "title": "Entretenir et restaurer les installations de recherche maritime",
+        "measureIds": ["melenchon-renover-outils-scientifiques-maritimes"]
+      },
+      {
+        "id": "melenchon-soutenir-recherche-medicale-inserm-organismes-marins",
+        "title": "Soutenir les recherches médicales de l’Inserm sur les organismes marins",
+        "measureIds": [
+          "melenchon-soutenir-recherche-medicale-inserm-organismes-marins"
+        ]
+      },
+      {
+        "id": "melenchon-appuyer-reseau-balises-argo",
+        "title": "Soutenir les infrastructures de recherche maritime comme le réseau Argo",
+        "measureIds": ["melenchon-appuyer-reseau-balises-argo"]
+      },
+      {
+        "id": "melenchon-garantir-flotte-oceanographique-plein-temps",
+        "title": "Faire fonctionner à plein temps la Flotte océanographique française",
+        "measureIds": ["melenchon-garantir-flotte-oceanographique-plein-temps"]
+      },
+      {
+        "id": "melenchon-remplacer-atalante-par-navire-hybride",
+        "title": "Remplacer L’Atalante par un navire de recherche hybride à voile",
+        "measureIds": ["melenchon-remplacer-atalante-par-navire-hybride"]
+      },
+      {
+        "id": "melenchon-renouveler-engins-recherche-grands-fonds-2035",
+        "title": "Moderniser d’ici à 2035 les engins de recherche Nautile et Victor 6 000",
+        "measureIds": [
+          "melenchon-renouveler-engins-recherche-grands-fonds-2035"
+        ]
+      },
+      {
+        "id": "melenchon-residences-artistes-en-mer",
+        "title": "Ouvrir des résidences d’artistes dans des ports, des phares et des navires",
+        "measureIds": ["melenchon-residences-artistes-en-mer"]
+      },
+      {
+        "id": "melenchon-developper-decouverte-peche-tourisme",
+        "title": "Développer un tourisme de découverte de la pêche et des métiers de la mer",
+        "measureIds": ["melenchon-developper-decouverte-peche-tourisme"]
+      },
+      {
+        "id": "melenchon-ports-a-sec-cales-publiques-nettoyage",
+        "title": "Développer les ports à sec et les cales publiques pour nettoyer les coques",
+        "measureIds": ["melenchon-ports-a-sec-cales-publiques-nettoyage"]
+      },
+      {
+        "id": "melenchon-financer-renouvellement-sauvetage-snsm",
+        "title": "Garantir à la SNSM le renouvellement de ses navires et un pôle de formation",
+        "measureIds": ["melenchon-financer-renouvellement-sauvetage-snsm"]
+      },
+      {
+        "id": "melenchon-classes-de-mer-pour-chaque-eleve",
+        "title": "Développer les classes de mer pour initier chaque enfant aux activités maritimes",
+        "measureIds": ["melenchon-classes-de-mer-pour-chaque-eleve"]
+      },
+      {
+        "id": "melenchon-creer-erasmus-mer",
+        "title": "Créer un Erasmus de la mer",
+        "measureIds": ["melenchon-creer-erasmus-mer"]
+      },
+      {
+        "id": "melenchon-atteindre-45-gw-eolien-en-mer-2050",
+        "title": "Atteindre au moins 45 GW d’éolien en mer en 2050",
+        "measureIds": ["melenchon-atteindre-45-gw-eolien-en-mer-2050"]
+      },
+      {
+        "id": "melenchon-atteindre-5-gw-hydrolien-2050",
+        "title": "Viser 5 GW de puissance hydrolienne en 2050",
+        "measureIds": ["melenchon-atteindre-5-gw-hydrolien-2050"]
+      },
+      {
+        "id": "melenchon-actualiser-cartographie-maritime-dix-ans",
+        "title": "Actualiser tous les dix ans la cartographie de l’espace maritime",
+        "measureIds": ["melenchon-actualiser-cartographie-maritime-dix-ans"]
+      },
+      {
+        "id": "melenchon-independance-etudes-energies-marines",
+        "title": "Garantir l’indépendance des études préalables aux énergies marines",
+        "measureIds": ["melenchon-independance-etudes-energies-marines"]
+      },
+      {
+        "id": "melenchon-anticiper-etudes-etat-sites-energies-marines",
+        "title": "Confier à l’État des études sur les sites d’énergie marine avant leur attribution",
+        "measureIds": ["melenchon-anticiper-etudes-etat-sites-energies-marines"]
+      },
+      {
+        "id": "melenchon-energies-marines-adaptees-outre-mer",
+        "title": "Développer des programmes d’énergies marines adaptés aux outre-mer",
+        "measureIds": ["melenchon-energies-marines-adaptees-outre-mer"]
+      },
+      {
+        "id": "melenchon-projets-pilotes-energies-marines-et-stockage",
+        "title": "Soutenir des projets pilotes d’énergies marines et de stockage",
+        "measureIds": ["melenchon-projets-pilotes-energies-marines-et-stockage"]
+      },
+      {
+        "id": "melenchon-constituer-base-industrielle-energies-renouvelables",
+        "title": "Constituer une base industrielle et technologique des énergies renouvelables",
+        "measureIds": [
+          "melenchon-constituer-base-industrielle-energies-renouvelables"
+        ]
+      },
+      {
+        "id": "melenchon-interdire-chalutage-fonds-et-senne-demersale",
+        "title": "Interdire le chalutage des fonds marins et des engins de pêche peu sélectifs",
+        "measureIds": ["melenchon-interdire-chalutage-fonds-et-senne-demersale"]
+      },
+      {
+        "id": "melenchon-integrer-bien-etre-animal-politique-peche",
+        "title": "Intégrer le bien-être animal à la politique commune de la pêche",
+        "measureIds": ["melenchon-integrer-bien-etre-animal-politique-peche"]
+      },
+      {
+        "id": "melenchon-representer-artisans-comites-peches",
+        "title": "Revoir la composition des comités des pêches pour y représenter les artisans",
+        "measureIds": ["melenchon-representer-artisans-comites-peches"]
+      },
+      {
+        "id": "melenchon-accompagner-pecheurs-fermetures-temporaires",
+        "title": "Accompagner les pêcheurs touchés par les fermetures de zones",
+        "measureIds": ["melenchon-accompagner-pecheurs-fermetures-temporaires"]
+      },
+      {
+        "id": "melenchon-developper-armements-cooperatifs-peche",
+        "title": "Développer les armements coopératifs dans la pêche",
+        "measureIds": ["melenchon-developper-armements-cooperatifs-peche"]
+      },
+      {
+        "id": "melenchon-reparer-reemployer-tracer-engins-peche",
+        "title": "Créer un service de réparation et de réemploi des engins de pêche",
+        "measureIds": ["melenchon-reparer-reemployer-tracer-engins-peche"]
+      },
+      {
+        "id": "melenchon-encadrer-marges-distribution-produits-mer",
+        "title": "Encadrer les marges des distributeurs de produits de la mer",
+        "measureIds": ["melenchon-encadrer-marges-distribution-produits-mer"]
+      },
+      {
+        "id": "melenchon-lutter-peche-minotiere-pour-aquaculture",
+        "title": "Lutter contre la pêche destinée à produire des farines et huiles de poisson",
+        "measureIds": ["melenchon-lutter-peche-minotiere-pour-aquaculture"]
+      },
+      {
+        "id": "melenchon-aquaculture-pleine-mer-dans-parcs-emr",
+        "title": "Développer des zones d’aquaculture dans les parcs d’énergie marine",
+        "measureIds": ["melenchon-aquaculture-pleine-mer-dans-parcs-emr"]
+      },
+      {
+        "id": "melenchon-developper-aquaculture-ecologique-marais-littoraux",
+        "title": "Développer l’aquaculture écologique dans les marais littoraux",
+        "measureIds": [
+          "melenchon-developper-aquaculture-ecologique-marais-littoraux"
+        ]
+      },
+      {
+        "id": "melenchon-planifier-filiere-algues-pour-alimentation",
+        "title": "Planifier le développement d’une filière d’algues à faible impact",
+        "measureIds": ["melenchon-planifier-filiere-algues-pour-alimentation"]
+      },
+      {
+        "id": "melenchon-ouvrir-lignes-cargo-voile-ports-secondaires",
+        "title": "Ouvrir des lignes directes de fret à propulsion vélique",
+        "measureIds": ["melenchon-ouvrir-lignes-cargo-voile-ports-secondaires"]
+      },
+      {
+        "id": "melenchon-inclure-importations-via-ports-etrangers-dans-mesures-douanieres",
+        "title": "Appliquer le protectionnisme écologique aux importations via des ports étrangers",
+        "measureIds": [
+          "melenchon-inclure-importations-via-ports-etrangers-dans-mesures-douanieres"
+        ]
+      },
+      {
+        "id": "melenchon-plan-ecologique-zones-industrialo-portuaires",
+        "title": "Adopter un plan écologique pour les zones industrialo-portuaires",
+        "measureIds": ["melenchon-plan-ecologique-zones-industrialo-portuaires"]
+      },
+      {
+        "id": "melenchon-plan-national-fret-fluvial-portuaire-cabotage",
+        "title": "Coordonner le fret ferroviaire, fluvial et maritime dans un plan national",
+        "measureIds": [
+          "melenchon-plan-national-fret-fluvial-portuaire-cabotage"
+        ]
+      },
+      {
+        "id": "melenchon-renforcer-fret-ferroviaire-fluvial-axe-rhone",
+        "title": "Renforcer les connexions ferroviaires et fluviales des ports sur l’axe du Rhône",
+        "measureIds": ["melenchon-renforcer-fret-ferroviaire-fluvial-axe-rhone"]
+      },
+      {
+        "id": "melenchon-achever-chatiere-port-havre",
+        "title": "Achever le chenal fluvial dit « chatière » du port du Havre",
+        "measureIds": ["melenchon-achever-chatiere-port-havre"]
+      },
+      {
+        "id": "melenchon-axe-fret-ferroviaire-atlantique-manche",
+        "title": "Créer un axe ferroviaire de fret le long de l’Atlantique et de la Manche",
+        "measureIds": ["melenchon-axe-fret-ferroviaire-atlantique-manche"]
+      },
+      {
+        "id": "melenchon-conserver-chantiers-atlantique-propriete-publique",
+        "title": "Maintenir la propriété publique des Chantiers de l’Atlantique",
+        "measureIds": [
+          "melenchon-conserver-chantiers-atlantique-propriete-publique"
+        ]
+      },
+      {
+        "id": "melenchon-nationaliser-atelier-reparation-navale-brest",
+        "title": "Nationaliser l’atelier de réparation navale de Brest",
+        "measureIds": ["melenchon-nationaliser-atelier-reparation-navale-brest"]
+      },
+      {
+        "id": "melenchon-programme-conversion-navires-existants",
+        "title": "Mettre en place un programme de conversion des navires existants",
+        "measureIds": ["melenchon-programme-conversion-navires-existants"]
+      },
+      {
+        "id": "melenchon-conditionner-aides-navires-construction-france-et-decarbonation",
+        "title": "Conditionner les aides aux navires fabriqués en France et à la propulsion décarbonée",
+        "measureIds": [
+          "melenchon-conditionner-aides-navires-construction-france-et-decarbonation"
+        ]
+      },
+      {
+        "id": "melenchon-statut-intermittent-reparation-navale",
+        "title": "Créer un statut d’intermittent de la réparation navale",
+        "measureIds": ["melenchon-statut-intermittent-reparation-navale"]
+      },
+      {
+        "id": "melenchon-flotte-strategique-million-tonnes-sous-pavillon-francais",
+        "title": "Constituer une flotte stratégique d’environ un million de tonnes sous pavillon français",
+        "measureIds": [
+          "melenchon-flotte-strategique-million-tonnes-sous-pavillon-francais"
+        ]
+      },
+      {
+        "id": "melenchon-appliquer-convention-hong-kong-recyclage-navires",
+        "title": "Appliquer la convention de Hong Kong sur le recyclage des navires",
+        "measureIds": [
+          "melenchon-appliquer-convention-hong-kong-recyclage-navires"
+        ]
+      },
+      {
+        "id": "melenchon-prime-remplacement-navires-plus-30-ans",
+        "title": "Créer une prime au remplacement des navires de plus de trente ans",
+        "measureIds": ["melenchon-prime-remplacement-navires-plus-30-ans"]
+      },
+      {
+        "id": "melenchon-plan-enlevement-recyclage-epaves",
+        "title": "Créer un plan national de gestion des épaves",
+        "measureIds": ["melenchon-plan-enlevement-recyclage-epaves"]
+      },
+      {
+        "id": "melenchon-pavillon-francais-premier-registre-liaisons-financees",
+        "title": "Imposer le premier registre français pour les liaisons maritimes en délégation de service public",
+        "measureIds": [
+          "melenchon-pavillon-francais-premier-registre-liaisons-financees"
+        ]
+      },
+      {
+        "id": "melenchon-guichet-unique-pavillon-premier-registre",
+        "title": "Créer un guichet unique pour le pavillon français de premier registre",
+        "measureIds": ["melenchon-guichet-unique-pavillon-premier-registre"]
+      },
+      {
+        "id": "melenchon-reserver-cabotage-europeen-premier-registre",
+        "title": "Réserver le cabotage entre États de l’Union aux navires européens de premier registre",
+        "measureIds": ["melenchon-reserver-cabotage-europeen-premier-registre"]
+      },
+      {
+        "id": "melenchon-coordonner-controle-dreets-dirm-travail-maritime",
+        "title": "Renforcer les contrôles du travail maritime et la coordination DREETS–DIRM",
+        "measureIds": [
+          "melenchon-coordonner-controle-dreets-dirm-travail-maritime"
+        ]
+      },
+      {
+        "id": "melenchon-encadrer-recrutement-marins-etrangers",
+        "title": "Encadrer le recrutement de marins étrangers dans la pêche",
+        "measureIds": ["melenchon-encadrer-recrutement-marins-etrangers"]
+      }
+    ]
+  },
+  {
+    "sourceId": "lfi-plan-esr-2027-pdf",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "melenchon-supprimer-plateforme-monmaster",
+        "title": "Supprimer la plateforme MonMaster",
+        "measureIds": ["melenchon-supprimer-plateforme-monmaster"]
+      },
+      {
+        "id": "melenchon-reduire-taille-groupes-td-superieur",
+        "title": "Réduire le nombre d’étudiants par groupe de travaux dirigés",
+        "measureIds": ["melenchon-reduire-taille-groupes-td-superieur"]
+      },
+      {
+        "id": "melenchon-former-enseignement-pendant-doctorat",
+        "title": "Former les futurs enseignants-chercheurs à l’enseignement pendant le doctorat",
+        "measureIds": ["melenchon-former-enseignement-pendant-doctorat"]
+      },
+      {
+        "id": "melenchon-accelerer-amenagements-etudes-nouveaux-parents-aidants",
+        "title": "Accélérer les aménagements de scolarité pour les nouveaux parents et les aidants",
+        "measureIds": [
+          "melenchon-accelerer-amenagements-etudes-nouveaux-parents-aidants"
+        ]
+      },
+      {
+        "id": "melenchon-rendre-independants-signalements-violences-universite",
+        "title": "Rendre les dispositifs universitaires contre les violences indépendants des hiérarchies",
+        "measureIds": [
+          "melenchon-rendre-independants-signalements-violences-universite"
+        ]
+      },
+      {
+        "id": "melenchon-doter-etablissements-cellules-violences-personnels-permanents",
+        "title": "Doter chaque établissement du supérieur de personnels permanents contre les violences",
+        "measureIds": [
+          "melenchon-doter-etablissements-cellules-violences-personnels-permanents"
+        ]
+      },
+      {
+        "id": "melenchon-former-etudiants-et-personnels-violences-discriminations",
+        "title": "Rendre obligatoire la formation aux violences et discriminations dans le supérieur",
+        "measureIds": [
+          "melenchon-former-etudiants-et-personnels-violences-discriminations"
+        ]
+      },
+      {
+        "id": "melenchon-plurialiser-encadrement-doctoral",
+        "title": "Développer l’encadrement collectif des doctorants",
+        "measureIds": ["melenchon-plurialiser-encadrement-doctoral"]
+      },
+      {
+        "id": "melenchon-ouvrir-conge-recherche-apres-accueil-enfant",
+        "title": "Ouvrir un congé de recherche après un congé d’accueil d’un enfant",
+        "measureIds": ["melenchon-ouvrir-conge-recherche-apres-accueil-enfant"]
+      },
+      {
+        "id": "melenchon-remplacer-primes-merite-superieur-par-grilles",
+        "title": "Remplacer les rémunérations au mérite du supérieur par des grilles de rémunération",
+        "measureIds": [
+          "melenchon-remplacer-primes-merite-superieur-par-grilles"
+        ]
+      },
+      {
+        "id": "melenchon-revaloriser-biatss-ita-categories-b-c",
+        "title": "Revaloriser les catégories B et C des personnels administratifs et techniques du supérieur",
+        "measureIds": ["melenchon-revaloriser-biatss-ita-categories-b-c"]
+      },
+      {
+        "id": "melenchon-indexer-salaire-contractuels-superieur-grade-equivalent",
+        "title": "Aligner l’évolution du salaire des contractuels du supérieur sur celle des fonctionnaires",
+        "measureIds": [
+          "melenchon-indexer-salaire-contractuels-superieur-grade-equivalent"
+        ]
+      },
+      {
+        "id": "melenchon-rattrapage-remuneration-ater",
+        "title": "Prévoir un rattrapage de rémunération pour les attachés temporaires d’enseignement et de recherche",
+        "measureIds": ["melenchon-rattrapage-remuneration-ater"]
+      },
+      {
+        "id": "melenchon-plan-concours-promotion-administratifs-techniques-superieur",
+        "title": "Planifier les concours et promotions des personnels administratifs et techniques du supérieur",
+        "measureIds": [
+          "melenchon-plan-concours-promotion-administratifs-techniques-superieur"
+        ]
+      },
+      {
+        "id": "melenchon-plafonner-vacations-heures-complementaires-superieur",
+        "title": "Plafonner les vacations et heures complémentaires dans le supérieur",
+        "measureIds": [
+          "melenchon-plafonner-vacations-heures-complementaires-superieur"
+        ]
+      },
+      {
+        "id": "melenchon-introduire-criteres-ecologiques-sociaux-achats-universitaires",
+        "title": "Utiliser des critères éthiques, écologiques et sociaux pour les achats universitaires",
+        "measureIds": [
+          "melenchon-introduire-criteres-ecologiques-sociaux-achats-universitaires"
+        ]
+      },
+      {
+        "id": "melenchon-restreindre-zrr-secteurs-sensibles",
+        "title": "Revenir sur l’extension des zones à régime restrictif dans la recherche",
+        "measureIds": ["melenchon-restreindre-zrr-secteurs-sensibles"]
+      },
+      {
+        "id": "melenchon-mandat-unique-revocable-presidences-universite",
+        "title": "Limiter les présidences d’université à un mandat révocable",
+        "measureIds": [
+          "melenchon-mandat-unique-revocable-presidences-universite"
+        ]
+      },
+      {
+        "id": "melenchon-reformer-representation-universite-supprimer-prime-majoritaire",
+        "title": "Renforcer la représentation des étudiants et supprimer la prime majoritaire dans les universités",
+        "measureIds": [
+          "melenchon-reformer-representation-universite-supprimer-prime-majoritaire"
+        ]
+      },
+      {
+        "id": "melenchon-renforcer-representation-etudiants-personnels-crous",
+        "title": "Renforcer la représentation des étudiants et des personnels dans les Crous",
+        "measureIds": [
+          "melenchon-renforcer-representation-etudiants-personnels-crous"
+        ]
+      },
+      {
+        "id": "melenchon-evaluation-qualitative-carrieres-scientifiques",
+        "title": "Remplacer les critères bibliométriques par des évaluations qualitatives dans les carrières scientifiques",
+        "measureIds": [
+          "melenchon-evaluation-qualitative-carrieres-scientifiques"
+        ]
+      },
+      {
+        "id": "melenchon-conditionner-aides-revues-scientifiques-democratie-comites",
+        "title": "Conditionner les aides aux revues scientifiques à des règles démocratiques",
+        "measureIds": [
+          "melenchon-conditionner-aides-revues-scientifiques-democratie-comites"
+        ]
+      },
+      {
+        "id": "melenchon-refuser-usage-impose-ia-generative-a-universite",
+        "title": "Refuser l’usage imposé de l’IA générative dans le supérieur",
+        "measureIds": [
+          "melenchon-refuser-usage-impose-ia-generative-a-universite"
+        ]
+      },
+      {
+        "id": "melenchon-controler-qualite-finances-mixite-prive-superieur",
+        "title": "Conditionner les subventions au supérieur privé à des critères de qualité et de mixité",
+        "measureIds": [
+          "melenchon-controler-qualite-finances-mixite-prive-superieur"
+        ]
+      },
+      {
+        "id": "melenchon-referendum-fusions-universites-audit",
+        "title": "Soumettre les fusions d’établissements du supérieur à un référendum",
+        "measureIds": ["melenchon-referendum-fusions-universites-audit"]
+      },
+      {
+        "id": "melenchon-retirer-etablissements-superieur-classements-shanghai",
+        "title": "Retirer les établissements d’enseignement supérieur des classements internationaux de type Shanghai",
+        "measureIds": [
+          "melenchon-retirer-etablissements-superieur-classements-shanghai"
+        ]
+      },
+      {
+        "id": "melenchon-renforcer-antennes-universitaires-villes-moyennes-outre-mer",
+        "title": "Développer les antennes universitaires dans les villes moyennes et les outre-mer",
+        "measureIds": [
+          "melenchon-renforcer-antennes-universitaires-villes-moyennes-outre-mer"
+        ]
+      },
+      {
+        "id": "melenchon-transformer-but-en-licences-lut",
+        "title": "Transformer les BUT en licences LUT",
+        "measureIds": ["melenchon-transformer-but-en-licences-lut"]
+      },
+      {
+        "id": "melenchon-integrer-grandes-ecoles-publiques-et-prepas-au-systeme-universitaire",
+        "title": "Intégrer progressivement les grandes écoles publiques et les classes préparatoires au système universitaire",
+        "measureIds": [
+          "melenchon-integrer-grandes-ecoles-publiques-et-prepas-au-systeme-universitaire"
+        ]
+      },
+      {
+        "id": "melenchon-debattre-recrutement-national-cnu",
+        "title": "Ouvrir un débat sur le recrutement national des enseignants-chercheurs par le CNU",
+        "measureIds": ["melenchon-debattre-recrutement-national-cnu"]
+      },
+      {
+        "id": "melenchon-creer-section-cnu-economie-et-societe",
+        "title": "Créer une section « Économie et société » au Conseil national des universités",
+        "measureIds": ["melenchon-creer-section-cnu-economie-et-societe"]
+      },
+      {
+        "id": "melenchon-financer-programmes-publics-recherche-secteurs-avenir",
+        "title": "Financer des programmes de recherche publique dans des secteurs d’avenir",
+        "measureIds": [
+          "melenchon-financer-programmes-publics-recherche-secteurs-avenir"
+        ]
+      },
+      {
+        "id": "melenchon-creer-etablissement-public-industriel-ia",
+        "title": "Créer un établissement public industriel et commercial consacré à l’intelligence artificielle",
+        "measureIds": ["melenchon-creer-etablissement-public-industriel-ia"]
+      },
+      {
+        "id": "melenchon-garantir-gratuite-formation-continue-equipement",
+        "title": "Garantir la gratuité de la formation continue, équipements compris",
+        "measureIds": [
+          "melenchon-garantir-gratuite-formation-continue-equipement"
+        ]
+      },
+      {
+        "id": "melenchon-donner-priorite-organismes-formation-publics",
+        "title": "Donner la priorité aux organismes publics pour la formation continue",
+        "measureIds": ["melenchon-donner-priorite-organismes-formation-publics"]
+      },
+      {
+        "id": "melenchon-organiser-alternances-selon-interet-pedagogique",
+        "title": "Déterminer la place des stages et de l’alternance selon leur intérêt pédagogique",
+        "measureIds": [
+          "melenchon-organiser-alternances-selon-interet-pedagogique"
+        ]
+      },
+      {
+        "id": "melenchon-creer-conseil-national-qualification-professionnelle",
+        "title": "Créer un Conseil national de la qualification professionnelle",
+        "measureIds": [
+          "melenchon-creer-conseil-national-qualification-professionnelle"
+        ]
+      },
+      {
+        "id": "melenchon-confier-vae-centres-polytechniques-diplomes-etat",
+        "title": "Confier la validation des acquis aux centres polytechniques publics et aux établissements délivrant des diplômes d’État",
+        "measureIds": [
+          "melenchon-confier-vae-centres-polytechniques-diplomes-etat"
+        ]
+      },
+      {
+        "id": "melenchon-creer-passerelles-formation-pro-cap-bts-ingenieur",
+        "title": "Créer des passerelles du CAP aux formations de niveau BTS, licence professionnelle et ingénieur",
+        "measureIds": [
+          "melenchon-creer-passerelles-formation-pro-cap-bts-ingenieur"
+        ]
+      },
+      {
+        "id": "melenchon-ouvrir-cours-universitaires-tous-publics",
+        "title": "Inscrire le partage des savoirs avec le grand public dans les missions universitaires",
+        "measureIds": ["melenchon-ouvrir-cours-universitaires-tous-publics"]
+      },
+      {
+        "id": "melenchon-financer-recherches-associant-citoyens",
+        "title": "Soutenir les projets de recherche auxquels participent des citoyens",
+        "measureIds": ["melenchon-financer-recherches-associant-citoyens"]
+      },
+      {
+        "id": "melenchon-developper-centres-culture-scientifique-technique-industrielle",
+        "title": "Développer les centres de culture scientifique, technique et industrielle",
+        "measureIds": [
+          "melenchon-developper-centres-culture-scientifique-technique-industrielle"
+        ]
+      },
+      {
+        "id": "melenchon-exiger-doctorat-encadrement-politiques-scientifiques",
+        "title": "Exiger un doctorat pour l’encadrement des politiques scientifiques",
+        "measureIds": [
+          "melenchon-exiger-doctorat-encadrement-politiques-scientifiques"
+        ]
+      },
+      {
+        "id": "melenchon-associer-lycees-programmes-recherche",
+        "title": "Associer les lycées aux programmes de recherche",
+        "measureIds": ["melenchon-associer-lycees-programmes-recherche"]
+      },
+      {
+        "id": "melenchon-proposer-alliance-universitaire-mediterranee",
+        "title": "Proposer une alliance universitaire de la Méditerranée",
+        "measureIds": ["melenchon-proposer-alliance-universitaire-mediterranee"]
+      }
+    ]
+  },
+  {
+    "sourceId": "philippe-questions-reponses-ecoles-q-et-les-eleves-qui-maitrisent-deja-les-fondamentaux",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "philippe-suite-groupes-cinq-six-eleves",
+        "title": "Proposer des enseignements adaptés en groupes de cinq à six élèves",
+        "measureIds": ["philippe-suite-groupes-cinq-six-eleves"]
+      }
+    ]
+  },
+  {
+    "sourceId": "philippe-questions-reponses-ecoles-q-le-bac-a-t-il-encore-de-la-valeur-avec-plus-de-90-de-reussite",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "philippe-suite-devoirs-entrainement-bac-hors-parcoursup",
+        "title": "Multiplier les devoirs sur table d’entraînement au bac hors Parcoursup",
+        "measureIds": [
+          "philippe-suite-devoirs-entrainement-bac-hors-parcoursup"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "philippe-questions-reponses-ecoles-q-comment-ameliorer-le-niveau-en-langues-etrangeres",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "philippe-suite-langues-et-histoire-europeennes",
+        "title": "Renforcer l’apprentissage des langues et de l’histoire européennes",
+        "measureIds": ["philippe-suite-langues-et-histoire-europeennes"]
+      }
+    ]
+  },
+  {
+    "sourceId": "philippe-questions-reponses-ecoles-q-a-quoi-ressemblerait-la-journee-decole-ideale",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "philippe-suite-rythmes-savoirs-sport-culture",
+        "title": "Privilégier les savoirs le matin, le sport et la culture l’après-midi",
+        "measureIds": ["philippe-suite-rythmes-savoirs-sport-culture"]
+      }
+    ]
+  },
+  {
+    "sourceId": "philippe-questions-reponses-ecoles-q-le-college-unique-est-il-encore-adapte",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "philippe-suite-maintenir-cadre-commun-college",
+        "title": "Maintenir les programmes communs au collège en laissant adapter l’organisation",
+        "measureIds": ["philippe-suite-maintenir-cadre-commun-college"]
+      }
+    ]
+  },
+  {
+    "sourceId": "philippe-questions-reponses-ecoles-q-les-professeurs-seront-ils-evalues",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "philippe-suite-evaluations-merite-professeurs",
+        "title": "Envisager des évaluations plus fréquentes et une part de mérite dans la rémunération enseignante",
+        "measureIds": ["philippe-suite-evaluations-merite-professeurs"]
+      }
+    ]
+  },
+  {
+    "sourceId": "philippe-questions-reponses-ecoles-q-et-les-animateurs-les-atsem-les-aesh",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "philippe-suite-formation-detection-harcelement-enfants",
+        "title": "Former les adultes au contact des élèves à repérer le harcèlement",
+        "measureIds": ["philippe-suite-formation-detection-harcelement-enfants"]
+      }
+    ]
+  },
+  {
+    "sourceId": "philippe-questions-reponses-ecoles-q-quelle-place-pour-lia-a-lecole",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "philippe-suite-outils-ia-preparation-correction-pour-enseignants",
+        "title": "Développer des outils publics d’IA pour préparer les cours et corriger les devoirs",
+        "measureIds": [
+          "philippe-suite-outils-ia-preparation-correction-pour-enseignants"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "philippe-questions-reponses-ecoles-q-faut-il-raccourcir-les-vacances",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "philippe-suite-vacances-scolaires-toussaint-paques",
+        "title": "Envisager quelques jours de vacances en moins en échange de journées allégées",
+        "measureIds": ["philippe-suite-vacances-scolaires-toussaint-paques"]
+      }
+    ]
+  },
+  {
+    "sourceId": "philippe-questions-reponses-ecoles-q-faut-il-adapter-lecole-au-rechauffement-climatique",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "philippe-suite-horaires-ecoles-canicule",
+        "title": "Permettre une adaptation locale des horaires scolaires pendant les canicules",
+        "measureIds": ["philippe-suite-horaires-ecoles-canicule"]
+      }
+    ]
+  },
+  {
+    "sourceId": "philippe-questions-reponses-ecoles-q-que-repondez-vous-aux-lyceens-mobilises",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "philippe-suite-democratie-lyceenne",
+        "title": "Renforcer la participation des lycéens aux décisions de leur établissement",
+        "measureIds": ["philippe-suite-democratie-lyceenne"]
+      }
+    ]
+  },
+  {
+    "sourceId": "attal-campagne-audition-ffb-20261123",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "attal-suite-foncier-public-calendrier",
+        "title": "Fixer dès 2027 un calendrier d’accès au foncier public pour construire",
+        "measureIds": ["attal-suite-foncier-public-calendrier"]
+      },
+      {
+        "id": "attal-suite-bureaux-vacants-logements",
+        "title": "Accélérer la conversion de bureaux vacants en logements",
+        "measureIds": ["attal-suite-bureaux-vacants-logements"]
+      },
+      {
+        "id": "attal-suite-retablir-aides-apprentissage",
+        "title": "Rétablir le soutien à l’apprentissage et lutter contre les abus",
+        "measureIds": ["attal-suite-retablir-aides-apprentissage"]
+      }
+    ]
+  },
+  {
+    "sourceId": "attal-campagne-sud-ouest-20261111",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "attal-suite-exoneration-plus-value-residences-secondaires",
+        "title": "Exonérer pendant deux ans les plus-values de vente de résidences secondaires",
+        "measureIds": [
+          "attal-suite-exoneration-plus-value-residences-secondaires"
+        ]
+      },
+      {
+        "id": "attal-suite-maires-meubles-touristiques",
+        "title": "Permettre aux maires d’adapter les règles des meublés touristiques",
+        "measureIds": ["attal-suite-maires-meubles-touristiques"]
+      }
+    ]
+  },
+  {
+    "sourceId": "attal-campagne-lci-tpe-20261112",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "attal-suite-pause-controles-entreprises-ete",
+        "title": "Suspendre les nouveaux contrôles administratifs des entreprises en juillet et en août",
+        "measureIds": ["attal-suite-pause-controles-entreprises-ete"]
+      },
+      {
+        "id": "attal-suite-maintenir-pacte-dutreil",
+        "title": "Préserver le pacte Dutreil pour la transmission des entreprises",
+        "measureIds": ["attal-suite-maintenir-pacte-dutreil"]
+      },
+      {
+        "id": "attal-suite-fonds-territoriaux-repreneurs-tpe",
+        "title": "Développer des fonds territoriaux pour accompagner les repreneurs de petites entreprises",
+        "measureIds": ["attal-suite-fonds-territoriaux-repreneurs-tpe"]
+      },
+      {
+        "id": "attal-suite-garantie-bpifrance-credit-vendeur",
+        "title": "Élargir les garanties de Bpifrance aux reprises financées par crédit-vendeur",
+        "measureIds": ["attal-suite-garantie-bpifrance-credit-vendeur"]
+      },
+      {
+        "id": "attal-suite-allocation-sociale-unique-plafond",
+        "title": "Créer une allocation sociale unique plafonnée à 75 % du SMIC",
+        "measureIds": ["attal-suite-allocation-sociale-unique-plafond"]
+      },
+      {
+        "id": "attal-suite-poursuivre-activite-rsa",
+        "title": "Poursuivre le dispositif des 15 heures d’activité pour les bénéficiaires du RSA",
+        "measureIds": ["attal-suite-poursuivre-activite-rsa"]
+      }
+    ]
+  },
+  {
+    "sourceId": "philippe-campagne-france2-20261021",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "philippe-suite-associer-elus-preparation-manifestations",
+        "title": "Associer systématiquement les élus locaux à la préparation des manifestations",
+        "measureIds": [
+          "philippe-suite-associer-elus-preparation-manifestations"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "philippe-programme-3-edouard-philippe-veut-il-plus-de-drones-pour-l-armee",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "philippe-suite-production-achats-drones-tactiques",
+        "title": "Augmenter la production et les achats de drones tactiques",
+        "measureIds": ["philippe-suite-production-achats-drones-tactiques"]
+      }
+    ]
+  },
+  {
+    "sourceId": "philippe-programme-3-edouard-philippe-veut-il-produire-plus-d-obus-et-de-muniti",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "philippe-suite-plan-production-munitions",
+        "title": "Lancer un plan pour augmenter la production annuelle d’obus",
+        "measureIds": ["philippe-suite-plan-production-munitions"]
+      }
+    ]
+  },
+  {
+    "sourceId": "groupe-rn-crise-carburants-2026",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "groupe-rn-baisser-accise-carburants-en-crise",
+        "title": "Réduire temporairement l’accise sur les carburants de 16 centimes par litre",
+        "measureIds": ["groupe-rn-baisser-accise-carburants-en-crise"]
+      },
+      {
+        "id": "groupe-rn-energie-demander-taux-reduit-europeen",
+        "title": "Faire admettre l’énergie parmi les biens éligibles au taux réduit de TVA",
+        "measureIds": ["groupe-rn-energie-demander-taux-reduit-europeen"]
+      },
+      {
+        "id": "groupe-rn-stocks-petroliers-professionnels-prix-achat",
+        "title": "Vendre du carburant des stocks stratégiques à prix d’achat aux professionnels prioritaires",
+        "measureIds": ["groupe-rn-stocks-petroliers-professionnels-prix-achat"]
+      },
+      {
+        "id": "groupe-rn-etudier-gestion-etatique-stocks-petrole",
+        "title": "Étudier une gestion directe des stocks pétroliers par l’État",
+        "measureIds": ["groupe-rn-etudier-gestion-etatique-stocks-petrole"]
+      }
+    ]
+  },
+  {
+    "sourceId": "reconquete-tract-sante",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "reconquete-recruter-mille-medecins-salaries",
+        "title": "Recruter 1 000 médecins salariés par l’État dans les déserts médicaux",
+        "measureIds": ["reconquete-recruter-mille-medecins-salaries"]
+      },
+      {
+        "id": "reconquete-rouvrir-services-hospitaliers-proximite",
+        "title": "Rouvrir des services hospitaliers de proximité",
+        "measureIds": ["reconquete-rouvrir-services-hospitaliers-proximite"]
+      },
+      {
+        "id": "reconquete-recruter-quarante-mille-personnels-hospitaliers",
+        "title": "Recruter 40 000 agents supplémentaires à l’hôpital public",
+        "measureIds": [
+          "reconquete-recruter-quarante-mille-personnels-hospitaliers"
+        ]
+      },
+      {
+        "id": "reconquete-alleger-administratif-soignants",
+        "title": "Réduire le temps consacré aux formalités par les personnels hospitaliers",
+        "measureIds": ["reconquete-alleger-administratif-soignants"]
+      },
+      {
+        "id": "reconquete-modifier-tarification-activite-hopital",
+        "title": "Réviser la tarification à l’activité à l’hôpital",
+        "measureIds": ["reconquete-modifier-tarification-activite-hopital"]
+      },
+      {
+        "id": "reconquete-relocaliser-medicaments-essentiels",
+        "title": "Relocaliser en France la production des médicaments essentiels",
+        "measureIds": ["reconquete-relocaliser-medicaments-essentiels"]
+      }
+    ]
+  },
+  {
+    "sourceId": "reconquete-tract-mercosur",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "reconquete-rejeter-accord-mercosur",
+        "title": "Rejeter l’accord commercial UE–Mercosur",
+        "measureIds": ["reconquete-rejeter-accord-mercosur"]
+      },
+      {
+        "id": "reconquete-fin-surtransposition-normes-agricoles",
+        "title": "Mettre fin à la surtransposition des normes agricoles européennes",
+        "measureIds": ["reconquete-fin-surtransposition-normes-agricoles"]
+      }
+    ]
+  },
+  {
+    "sourceId": "groupe-rn-france-entreprend",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "groupe-rn-france-entreprend-reintegrer-rte-enedis-edf",
+        "title": "Réintégrer RTE et Enedis dans EDF",
+        "measureIds": ["groupe-rn-france-entreprend-reintegrer-rte-enedis-edf"]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-electricite-contrats-approvisionnement-voisins",
+        "title": "Conclure des contrats électriques de long terme avec les pays voisins",
+        "measureIds": [
+          "groupe-rn-france-entreprend-electricite-contrats-approvisionnement-voisins"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-nucleaire-filiere-smr-quatrieme-generation",
+        "title": "Lancer des filières de petits réacteurs et de réacteurs de quatrième génération",
+        "measureIds": [
+          "groupe-rn-france-entreprend-nucleaire-filiere-smr-quatrieme-generation"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-euratom-cooperation-hydrogene",
+        "title": "Ajouter une stratégie hydrogène à la coopération Euratom",
+        "measureIds": [
+          "groupe-rn-france-entreprend-euratom-cooperation-hydrogene"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-demonter-parcs-eoliens-patrimoine",
+        "title": "Démanteler certains parcs éoliens portant atteinte au patrimoine",
+        "measureIds": [
+          "groupe-rn-france-entreprend-demonter-parcs-eoliens-patrimoine"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-concessions-barrages-edf",
+        "title": "Maintenir les concessions hydroélectriques au sein d’EDF",
+        "measureIds": ["groupe-rn-france-entreprend-concessions-barrages-edf"]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-nouvelles-stations-hydrauliques-pompage",
+        "title": "Construire de nouvelles stations de stockage d’électricité par pompage",
+        "measureIds": [
+          "groupe-rn-france-entreprend-nouvelles-stations-hydrauliques-pompage"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-hydrogene-nucleaire-bassins-industriels",
+        "title": "Remplacer l’hydrogène d’origine fossile par de l’hydrogène produit à partir du nucléaire",
+        "measureIds": [
+          "groupe-rn-france-entreprend-hydrogene-nucleaire-bassins-industriels"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-reclasser-impots-production-comptes-publics",
+        "title": "Modifier la nomenclature des impôts de production",
+        "measureIds": [
+          "groupe-rn-france-entreprend-reclasser-impots-production-comptes-publics"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-brevet-orientation-voie-apres-troisieme",
+        "title": "Utiliser le brevet comme examen d’orientation après la troisième",
+        "measureIds": [
+          "groupe-rn-france-entreprend-brevet-orientation-voie-apres-troisieme"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-recentrer-aides-apprentissage-metiers-besoins",
+        "title": "Cibler les aides à l’apprentissage sur les filières qui recrutent",
+        "measureIds": [
+          "groupe-rn-france-entreprend-recentrer-aides-apprentissage-metiers-besoins"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-assises-formation-branches-professionnelles",
+        "title": "Organiser des assises de la formation professionnelle",
+        "measureIds": [
+          "groupe-rn-france-entreprend-assises-formation-branches-professionnelles"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-carence-cinq-ans-seuils-entreprises",
+        "title": "Généraliser le délai de cinq ans avant application des obligations liées aux seuils",
+        "measureIds": [
+          "groupe-rn-france-entreprend-carence-cinq-ans-seuils-entreprises"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-consultation-entreprises-syndicats-reecriture-normes",
+        "title": "Consulter entreprises et syndicats avant une révision des normes",
+        "measureIds": [
+          "groupe-rn-france-entreprend-consultation-entreprises-syndicats-reecriture-normes"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-simplifier-credit-impot-recherche-innovation",
+        "title": "Pérenniser et simplifier les crédits d’impôt recherche et innovation",
+        "measureIds": [
+          "groupe-rn-france-entreprend-simplifier-credit-impot-recherche-innovation"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-moderniser-laboratoires-recherche-publique",
+        "title": "Moderniser les laboratoires publics de recherche",
+        "measureIds": [
+          "groupe-rn-france-entreprend-moderniser-laboratoires-recherche-publique"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-revoir-evaluation-recherche-fondamentale",
+        "title": "Revoir l’évaluation et le financement par appels à projets de la recherche fondamentale",
+        "measureIds": [
+          "groupe-rn-france-entreprend-revoir-evaluation-recherche-fondamentale"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-ouverture-commandes-tpe-pme-eti",
+        "title": "Adapter les appels d’offres publics aux TPE, PME et ETI",
+        "measureIds": [
+          "groupe-rn-france-entreprend-ouverture-commandes-tpe-pme-eti"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-garanties-sous-traitants-delais-et-propriete",
+        "title": "Renforcer les protections des petits sous-traitants dans les marchés publics",
+        "measureIds": [
+          "groupe-rn-france-entreprend-garanties-sous-traitants-delais-et-propriete"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-exonerer-is-jeunes-createurs-entreprise",
+        "title": "Exonérer pendant cinq ans d’impôt sur les sociétés les entreprises créées par les moins de 30 ans",
+        "measureIds": [
+          "groupe-rn-france-entreprend-exonerer-is-jeunes-createurs-entreprise"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-tourisme-hotellerie-restauration-independante",
+        "title": "Soutenir la montée en gamme des hôtels et restaurants indépendants",
+        "measureIds": [
+          "groupe-rn-france-entreprend-tourisme-hotellerie-restauration-independante"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-plancher-conventionnel-au-smic",
+        "title": "Interdire les minima conventionnels de branche inférieurs au SMIC",
+        "measureIds": [
+          "groupe-rn-france-entreprend-plancher-conventionnel-au-smic"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-concerter-lissage-cotisations-sociales",
+        "title": "Organiser une conférence sociale pour lisser la hausse des cotisations",
+        "measureIds": [
+          "groupe-rn-france-entreprend-concerter-lissage-cotisations-sociales"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-priorite-nationale-recrutements-competence-egale",
+        "title": "Appliquer une préférence de nationalité française à compétence égale dans les recrutements",
+        "measureIds": [
+          "groupe-rn-france-entreprend-priorite-nationale-recrutements-competence-egale"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-poursuites-travail-etrangers-irreguliers",
+        "title": "Poursuivre systématiquement les employeurs de travailleurs étrangers en situation irrégulière",
+        "measureIds": [
+          "groupe-rn-france-entreprend-poursuites-travail-etrangers-irreguliers"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-stabiliser-regime-heures-supplementaires",
+        "title": "Maintenir les règles d’allègement fiscal et social des heures supplémentaires",
+        "measureIds": [
+          "groupe-rn-france-entreprend-stabiliser-regime-heures-supplementaires"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-conference-accidents-travail",
+        "title": "Réunir une conférence sociale sur les accidents du travail",
+        "measureIds": [
+          "groupe-rn-france-entreprend-conference-accidents-travail"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-faciliter-nouveaux-syndicats-candidatures-libres",
+        "title": "Faciliter la création de syndicats et ouvrir les candidatures libres",
+        "measureIds": [
+          "groupe-rn-france-entreprend-faciliter-nouveaux-syndicats-candidatures-libres"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-controle-financier-syndicats-regles-partis",
+        "title": "Appliquer aux syndicats les règles de contrôle financier des partis politiques",
+        "measureIds": [
+          "groupe-rn-france-entreprend-controle-financier-syndicats-regles-partis"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-objectifs-personnels-non-enseignants",
+        "title": "Ramener la part de personnels non enseignants de 23 % à 18 %",
+        "measureIds": [
+          "groupe-rn-france-entreprend-objectifs-personnels-non-enseignants"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-creer-ministere-lutte-fraudes",
+        "title": "Créer un ministère chargé des fraudes fiscales, sociales et économiques",
+        "measureIds": [
+          "groupe-rn-france-entreprend-creer-ministere-lutte-fraudes"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-renforcer-douane-conformite-marchandises",
+        "title": "Renforcer les effectifs douaniers chargés de vérifier la conformité des importations",
+        "measureIds": [
+          "groupe-rn-france-entreprend-renforcer-douane-conformite-marchandises"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-responsabilite-distributeurs-conformite-importations",
+        "title": "Rendre le distributeur final responsable de la conformité des produits importés",
+        "measureIds": [
+          "groupe-rn-france-entreprend-responsabilite-distributeurs-conformite-importations"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-ouvertures-sorties-autoroutieres-desenclaver",
+        "title": "Créer des sorties d’autoroute pour désenclaver certaines zones",
+        "measureIds": [
+          "groupe-rn-france-entreprend-ouvertures-sorties-autoroutieres-desenclaver"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-taxer-profits-exceptionnels-33-pourcent",
+        "title": "Taxer à 33 % les profits exceptionnels liés à une crise",
+        "measureIds": [
+          "groupe-rn-france-entreprend-taxer-profits-exceptionnels-33-pourcent"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-controler-investissements-etrangers-secteurs-strategiques",
+        "title": "Renforcer le contrôle des prises de participation étrangères stratégiques",
+        "measureIds": [
+          "groupe-rn-france-entreprend-controler-investissements-etrangers-secteurs-strategiques"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-protection-extraterritorialite-entreprises",
+        "title": "Charger la diplomatie et le renseignement de protéger les entreprises du droit extraterritorial",
+        "measureIds": [
+          "groupe-rn-france-entreprend-protection-extraterritorialite-entreprises"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-indices-publics-prix-agroalimentaires",
+        "title": "Permettre à l’État de participer à la construction d’indices de prix agricoles garantis",
+        "measureIds": [
+          "groupe-rn-france-entreprend-indices-publics-prix-agroalimentaires"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-mandat-bce-plein-emploi-productivite",
+        "title": "Ajouter le plein emploi et la productivité au mandat de la BCE",
+        "measureIds": [
+          "groupe-rn-france-entreprend-mandat-bce-plein-emploi-productivite"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-politique-monetaire-projets-strategiques",
+        "title": "Négocier des outils monétaires européens adaptés aux investissements de long terme",
+        "measureIds": [
+          "groupe-rn-france-entreprend-politique-monetaire-projets-strategiques"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-impot-minimal-societes-25-pourcent",
+        "title": "Proposer un taux minimal d’impôt sur les sociétés de 25 % à l’OCDE et dans l’UE",
+        "measureIds": [
+          "groupe-rn-france-entreprend-impot-minimal-societes-25-pourcent"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "bardella-discours-orleans-2026",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "rn-bardella-interdire-manifestation-personnes-dangereuses",
+        "title": "Interdire aux personnes réputées dangereuses de participer aux manifestations",
+        "measureIds": [
+          "rn-bardella-interdire-manifestation-personnes-dangereuses"
+        ]
+      },
+      {
+        "id": "rn-bardella-sanctionner-participation-attroupement-violent",
+        "title": "Sanctionner la seule participation à un attroupement violent",
+        "measureIds": [
+          "rn-bardella-sanctionner-participation-attroupement-violent"
+        ]
+      },
+      {
+        "id": "rn-bardella-demander-classement-milices-ultragauche",
+        "title": "Demander le classement d’organisations violentes d’ultragauche comme terroristes",
+        "measureIds": ["rn-bardella-demander-classement-milices-ultragauche"]
+      },
+      {
+        "id": "rn-bardella-revaloriser-salaires-enseignants",
+        "title": "Revaloriser la rémunération des professeurs",
+        "measureIds": ["rn-bardella-revaloriser-salaires-enseignants"]
+      },
+      {
+        "id": "rn-bardella-instaurer-tenue-unique-vouvoiement-ecole",
+        "title": "Instaurer une tenue unique et le vouvoiement à l’école",
+        "measureIds": ["rn-bardella-instaurer-tenue-unique-vouvoiement-ecole"]
+      },
+      {
+        "id": "rn-bardella-mettre-ecart-eleves-perturbateurs",
+        "title": "Écarter systématiquement de la classe les élèves perturbateurs",
+        "measureIds": ["rn-bardella-mettre-ecart-eleves-perturbateurs"]
+      },
+      {
+        "id": "rn-bardella-interdiction-portables-etablissements-scolaires",
+        "title": "Faire respecter l’interdiction des portables dans les établissements scolaires",
+        "measureIds": [
+          "rn-bardella-interdiction-portables-etablissements-scolaires"
+        ]
+      },
+      {
+        "id": "rn-bardella-recentrer-primaire-savoirs-fondamentaux",
+        "title": "Recentrer l’école primaire sur la lecture, l’écriture et le calcul",
+        "measureIds": ["rn-bardella-recentrer-primaire-savoirs-fondamentaux"]
+      },
+      {
+        "id": "rn-bardella-revenir-reforme-lycee",
+        "title": "Revenir sur la réforme du lycée menée sous Emmanuel Macron",
+        "measureIds": ["rn-bardella-revenir-reforme-lycee"]
+      },
+      {
+        "id": "groupe-rn-indemnisation-degradations-plainte",
+        "title": "Exiger une plainte avant l’indemnisation assurantielle des dégradations volontaires",
+        "measureIds": ["groupe-rn-indemnisation-degradations-plainte"]
+      },
+      {
+        "id": "groupe-rn-degradations-recours-auteurs-condamnes",
+        "title": "Obliger l’assureur ou le fonds à se retourner contre l’auteur condamné des dégradations",
+        "measureIds": ["groupe-rn-degradations-recours-auteurs-condamnes"]
+      },
+      {
+        "id": "groupe-rn-part-rsa-aah-reparation-degradations",
+        "title": "Permettre de saisir jusqu’à 10 % du RSA ou de l’AAH pour réparer des dégradations volontaires",
+        "measureIds": ["groupe-rn-part-rsa-aah-reparation-degradations"]
+      }
+    ]
+  },
+  {
+    "sourceId": "rn-androuet-omnibus-viii-2026",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "rn-androuet-decider-localement-projets-logement-social",
+        "title": "Laisser aux autorités nationales et locales le choix des projets stratégiques de logement social",
+        "measureIds": ["rn-androuet-decider-localement-projets-logement-social"]
+      },
+      {
+        "id": "rn-androuet-revoir-directives-oiseaux-habitats",
+        "title": "Soutenir la révision des directives Oiseaux et Habitats pour faciliter certains projets",
+        "measureIds": ["rn-androuet-revoir-directives-oiseaux-habitats"]
+      }
+    ]
+  },
+  {
+    "sourceId": "rn-rouge-ptom-20261120",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "rn-rouge-forum-annuel-ptom",
+        "title": "Organiser chaque année un forum des pays et territoires d’outre-mer associés à l’UE",
+        "measureIds": ["rn-rouge-forum-annuel-ptom"]
+      }
+    ]
+  },
+  {
+    "sourceId": "knafo-projet-souverainete-technologique-recommandations",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "knafo-tech-fonds-prives-tech-europeenne",
+        "title": "Encourager les investisseurs privés à financer les entreprises technologiques européennes",
+        "measureIds": ["knafo-tech-fonds-prives-tech-europeenne"]
+      },
+      {
+        "id": "knafo-tech-marches-strategiques-entreprises-europeennes",
+        "title": "Permettre de réserver des marchés publics stratégiques à des entreprises européennes",
+        "measureIds": [
+          "knafo-tech-marches-strategiques-entreprises-europeennes"
+        ]
+      },
+      {
+        "id": "knafo-tech-cloud-eucs-niveau-eleve-secnumcloud",
+        "title": "Aligner le niveau élevé de la certification cloud européenne sur SecNumCloud",
+        "measureIds": ["knafo-tech-cloud-eucs-niveau-eleve-secnumcloud"]
+      },
+      {
+        "id": "knafo-tech-mobiliser-assurances-retraites-investissements-tech",
+        "title": "Alléger les règles prudentielles pour faciliter les investissements dans les technologies stratégiques",
+        "measureIds": [
+          "knafo-tech-mobiliser-assurances-retraites-investissements-tech"
+        ]
+      },
+      {
+        "id": "knafo-tech-deux-regles-retirees-secteurs-strategiques",
+        "title": "Retirer deux réglementations européennes pour chaque nouvelle règle dans les secteurs stratégiques",
+        "measureIds": ["knafo-tech-deux-regles-retirees-secteurs-strategiques"]
+      },
+      {
+        "id": "knafo-tech-reformer-ordre-merite-electricite",
+        "title": "Mettre fin à l’ordre de mérite sur le marché européen de l’électricité",
+        "measureIds": ["knafo-tech-reformer-ordre-merite-electricite"]
+      }
+    ]
+  },
+  {
+    "sourceId": "knafo-projet-souverainete-technologique-resolution",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "knafo-tech-mutualiser-infrastructures-5g",
+        "title": "Faciliter la mutualisation des infrastructures 5G par les opérateurs",
+        "measureIds": ["knafo-tech-mutualiser-infrastructures-5g"]
+      },
+      {
+        "id": "knafo-tech-inclure-fusions-strategiques-piiec",
+        "title": "Inclure les fusions stratégiques dans le cadre des projets importants d’intérêt européen commun",
+        "measureIds": ["knafo-tech-inclure-fusions-strategiques-piiec"]
+      }
+    ]
+  },
+  {
+    "sourceId": "assemblee-nationale-ppl-17-3299",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "groupe-rn-indemnisation-degradations-plainte",
+        "title": "Exiger une plainte avant l’indemnisation assurantielle des dégradations volontaires",
+        "measureIds": ["groupe-rn-indemnisation-degradations-plainte"]
+      },
+      {
+        "id": "groupe-rn-degradations-recours-auteurs-condamnes",
+        "title": "Obliger l’assureur ou le fonds à se retourner contre l’auteur condamné des dégradations",
+        "measureIds": ["groupe-rn-degradations-recours-auteurs-condamnes"]
+      },
+      {
+        "id": "groupe-rn-part-rsa-aah-reparation-degradations",
+        "title": "Permettre de saisir jusqu’à 10 % du RSA ou de l’AAH pour réparer des dégradations volontaires",
+        "measureIds": ["groupe-rn-part-rsa-aah-reparation-degradations"]
+      }
+    ]
+  },
+  {
+    "sourceId": "mlp-campagne-deplacements-2026",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "lepen-preciser-etiquetage-origine-produits",
+        "title": "Préciser l’origine des produits sur leur étiquetage",
+        "measureIds": ["lepen-preciser-etiquetage-origine-produits"]
+      },
+      {
+        "id": "lepen-faciliter-transmission-ferme-maintien-dix-ans",
+        "title": "Faciliter la transmission des exploitations qui restent en activité dix ans",
+        "measureIds": ["lepen-faciliter-transmission-ferme-maintien-dix-ans"]
+      }
+    ]
+  },
+  {
+    "sourceId": "mlp-bardella-protection-infrastructures-20260919",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "lepen-bardella-proteger-infrastructures-des-actions-hybrides",
+        "title": "Renforcer la protection des infrastructures et des entreprises de défense face aux actions hybrides",
+        "measureIds": [
+          "lepen-bardella-proteger-infrastructures-des-actions-hybrides"
+        ]
+      },
+      {
+        "id": "lepen-bardella-reponse-proportionnee-actions-hostiles",
+        "title": "Répondre de façon proportionnée aux opérations hostiles sur le sol français",
+        "measureIds": ["lepen-bardella-reponse-proportionnee-actions-hostiles"]
+      }
+    ]
+  },
+  {
+    "sourceId": "mlp-tract-energie-septembre-2026",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "lepen-diversifier-sources-approvisionnement-energie",
+        "title": "Diversifier les sources d’approvisionnement en énergie",
+        "measureIds": ["lepen-diversifier-sources-approvisionnement-energie"]
+      },
+      {
+        "id": "lepen-investir-recherche-energies-futures",
+        "title": "Investir dans la recherche sur les nouvelles sources d’énergie",
+        "measureIds": ["lepen-investir-recherche-energies-futures"]
+      }
+    ]
+  },
+  {
+    "sourceId": "rn-garraud-global-europe-20261125",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "rn-garraud-suspendre-aides-ue-refus-cooperation-migratoire",
+        "title": "Permettre la suspension de l’aide européenne aux pays qui refusent de coopérer sur l’immigration irrégulière",
+        "measureIds": [
+          "rn-garraud-suspendre-aides-ue-refus-cooperation-migratoire"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "rn-garraud-budget-europeen-antifraude-20261124",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "rn-garraud-coordonner-enquetes-suspendre-paiements-en-cas-fraude",
+        "title": "Mieux coordonner les enquêtes et suspendre les paiements européens en cas de soupçon de fraude",
+        "measureIds": [
+          "rn-garraud-coordonner-enquetes-suspendre-paiements-en-cas-fraude"
+        ]
+      },
+      {
+        "id": "rn-garraud-tracer-fonds-ue-beneficiaires-finaux",
+        "title": "Suivre les financements de l’Union jusqu’aux bénéficiaires qui réalisent les opérations",
+        "measureIds": ["rn-garraud-tracer-fonds-ue-beneficiaires-finaux"]
+      }
+    ]
+  },
+  {
+    "sourceId": "rn-schengen-3119-journee-reservee",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "groupe-rn-schengen-controler-entree-ressortissants-pays-tiers",
+        "title": "Contrôler l’entrée des ressortissants de pays tiers aux frontières intérieures de Schengen",
+        "measureIds": [
+          "groupe-rn-schengen-controler-entree-ressortissants-pays-tiers"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "rn-petition-conditions-immigration",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "groupe-rn-schengen-controler-entree-ressortissants-pays-tiers",
+        "title": "Contrôler l’entrée des ressortissants de pays tiers aux frontières intérieures de Schengen",
+        "measureIds": [
+          "groupe-rn-schengen-controler-entree-ressortissants-pays-tiers"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-livret-education",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-rh-enseignants-rectorats",
+        "title": "Confier aux rectorats un suivi individualisé des enseignants",
+        "measureIds": ["retailleau-lr-rh-enseignants-rectorats"]
+      },
+      {
+        "id": "retailleau-lr-missions-enseignants-presence",
+        "title": "Associer la rémunération de missions supplémentaires à davantage de présence dans l’établissement",
+        "measureIds": ["retailleau-lr-missions-enseignants-presence"]
+      },
+      {
+        "id": "retailleau-lr-concours-academiques-sauf-agregation",
+        "title": "Organiser par académie les concours enseignants après la licence",
+        "measureIds": ["retailleau-lr-concours-academiques-sauf-agregation"]
+      },
+      {
+        "id": "retailleau-lr-ecole-normale-professorat-academie",
+        "title": "Installer une école de formation des professeurs dans chaque académie",
+        "measureIds": ["retailleau-lr-ecole-normale-professorat-academie"]
+      },
+      {
+        "id": "retailleau-lr-recrutement-ecole-professionnels-experience",
+        "title": "Ouvrir une seconde voie de recrutement aux professionnels en reconversion",
+        "measureIds": [
+          "retailleau-lr-recrutement-ecole-professionnels-experience"
+        ]
+      },
+      {
+        "id": "retailleau-lr-formation-continue-second-degre",
+        "title": "Rendre obligatoire la formation continue dans le second degré",
+        "measureIds": ["retailleau-lr-formation-continue-second-degre"]
+      },
+      {
+        "id": "retailleau-lr-classe-culture-budget-ecole",
+        "title": "Doter chaque établissement scolaire d’un budget pour une classe culture",
+        "measureIds": ["retailleau-lr-classe-culture-budget-ecole"]
+      },
+      {
+        "id": "retailleau-lr-regrouper-ecoles-autour-college",
+        "title": "Regrouper plusieurs écoles autour d’un collège dans un projet commun",
+        "measureIds": ["retailleau-lr-regrouper-ecoles-autour-college"]
+      },
+      {
+        "id": "retailleau-lr-cours-college-cinquante-minutes",
+        "title": "Permettre aux collèges volontaires de ramener les cours à cinquante minutes",
+        "measureIds": ["retailleau-lr-cours-college-cinquante-minutes"]
+      },
+      {
+        "id": "retailleau-lr-transfert-lycees-professionnels-regions",
+        "title": "Confier les lycées professionnels aux régions et les rapprocher des centres d’apprentissage",
+        "measureIds": ["retailleau-lr-transfert-lycees-professionnels-regions"]
+      },
+      {
+        "id": "retailleau-lr-passage-entreprise-diplomes-professionnels",
+        "title": "Généraliser le passage en entreprise pour les diplômes professionnels",
+        "measureIds": [
+          "retailleau-lr-passage-entreprise-diplomes-professionnels"
+        ]
+      },
+      {
+        "id": "retailleau-lr-pas-exposition-directe-ia-avant-lycee",
+        "title": "Reporter au lycée l’exposition directe des élèves à l’intelligence artificielle",
+        "measureIds": ["retailleau-lr-pas-exposition-directe-ia-avant-lycee"]
+      },
+      {
+        "id": "retailleau-lr-cahier-charges-editeurs-scolaires",
+        "title": "Imposer aux éditeurs scolaires un cahier des charges pour les manuels et contenus numériques",
+        "measureIds": ["retailleau-lr-cahier-charges-editeurs-scolaires"]
+      },
+      {
+        "id": "retailleau-lr-parcours-numerique-cycles-scolaires",
+        "title": "Prévoir un parcours d’apprentissage du numérique à chaque cycle scolaire",
+        "measureIds": ["retailleau-lr-parcours-numerique-cycles-scolaires"]
+      },
+      {
+        "id": "retailleau-lr-suppression-conseil-superieur-programmes",
+        "title": "Supprimer le Conseil supérieur des programmes et élargir l’adaptation locale des enseignements",
+        "measureIds": ["retailleau-lr-suppression-conseil-superieur-programmes"]
+      },
+      {
+        "id": "retailleau-lr-certification-publique-ecoles",
+        "title": "Faire certifier publiquement les établissements publics et privés sous contrat",
+        "measureIds": ["retailleau-lr-certification-publique-ecoles"]
+      },
+      {
+        "id": "retailleau-lr-resultats-baccalaureat-orientation",
+        "title": "Intégrer les résultats du baccalauréat au processus d’orientation",
+        "measureIds": ["retailleau-lr-resultats-baccalaureat-orientation"]
+      },
+      {
+        "id": "retailleau-lr-choix-universites-criteres-transparents",
+        "title": "Permettre aux universités de choisir leurs étudiants selon des critères publiés",
+        "measureIds": ["retailleau-lr-choix-universites-criteres-transparents"]
+      },
+      {
+        "id": "retailleau-lr-reinstaurer-remises-prix-ecoles",
+        "title": "Rétablir la distribution des prix au collège et au lycée",
+        "measureIds": ["retailleau-lr-reinstaurer-remises-prix-ecoles"]
+      },
+      {
+        "id": "retailleau-lr-education-prioritaire-contrats-cinq-ans",
+        "title": "Étendre l’éducation prioritaire aux territoires ruraux et contractualiser les moyens",
+        "measureIds": ["retailleau-lr-education-prioritaire-contrats-cinq-ans"]
+      },
+      {
+        "id": "retailleau-lr-ouverture-classes-dys-autisme",
+        "title": "Permettre d’ouvrir une classe adaptée aux élèves dys ou autistes",
+        "measureIds": ["retailleau-lr-ouverture-classes-dys-autisme"]
+      },
+      {
+        "id": "retailleau-lr-unites-medico-sociales-dans-ecoles",
+        "title": "Réinstaller dans les écoles des unités d’enseignement du secteur médico-social",
+        "measureIds": ["retailleau-lr-unites-medico-sociales-dans-ecoles"]
+      },
+      {
+        "id": "retailleau-lr-dernier-mot-professeurs-conseil-classe",
+        "title": "Redonner aux professeurs le dernier mot en conseil de classe",
+        "measureIds": ["retailleau-lr-dernier-mot-professeurs-conseil-classe"]
+      },
+      {
+        "id": "retailleau-lr-telephone-interdit-jusquau-lycee",
+        "title": "Interdire le téléphone dans les établissements jusqu’à la fin du lycée",
+        "measureIds": ["retailleau-lr-telephone-interdit-jusquau-lycee"]
+      },
+      {
+        "id": "retailleau-lr-conseils-droits-familles-communes-5000",
+        "title": "Imposer un conseil des droits et devoirs des familles aux communes de plus de 5 000 habitants",
+        "measureIds": ["retailleau-lr-conseils-droits-familles-communes-5000"]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-livret-ia",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-espaces-souverains-donnees-sectoriels",
+        "title": "Créer des espaces souverains pour partager des données sectorielles",
+        "measureIds": ["retailleau-lr-espaces-souverains-donnees-sectoriels"]
+      },
+      {
+        "id": "retailleau-lr-eurodatas-espaces-sectoriels",
+        "title": "Rassembler les espaces de données sectoriels sous EuroDatas",
+        "measureIds": ["retailleau-lr-eurodatas-espaces-sectoriels"]
+      },
+      {
+        "id": "retailleau-lr-abonder-cpf-ia-sans-employeur",
+        "title": "Abonder le compte formation pour les actifs sans employeur capable de cofinancer",
+        "measureIds": ["retailleau-lr-abonder-cpf-ia-sans-employeur"]
+      },
+      {
+        "id": "retailleau-lr-bourses-excellence-ia-informatique",
+        "title": "Ouvrir des bourses d’excellence et des cursus renforcés pour les futurs spécialistes de l’IA",
+        "measureIds": ["retailleau-lr-bourses-excellence-ia-informatique"]
+      },
+      {
+        "id": "retailleau-lr-ia-tous-cursus-superieurs",
+        "title": "Introduire un socle d’intelligence artificielle adapté à chaque cursus du supérieur",
+        "measureIds": ["retailleau-lr-ia-tous-cursus-superieurs"]
+      },
+      {
+        "id": "retailleau-lr-tronc-commun-scientifique-algorithmique",
+        "title": "Renforcer le tronc commun des formations scientifiques en algorithmique et données",
+        "measureIds": ["retailleau-lr-tronc-commun-scientifique-algorithmique"]
+      },
+      {
+        "id": "retailleau-lr-partenariats-recherche-industrie-ia-cifre",
+        "title": "Développer les doctorats en entreprise et les laboratoires communs sur l’IA",
+        "measureIds": [
+          "retailleau-lr-partenariats-recherche-industrie-ia-cifre"
+        ]
+      },
+      {
+        "id": "retailleau-lr-tripler-effort-formation-transitions-ia",
+        "title": "Tripler sur le quinquennat l’effort de formation consacré aux actifs en transition",
+        "measureIds": ["retailleau-lr-tripler-effort-formation-transitions-ia"]
+      },
+      {
+        "id": "retailleau-lr-suspendre-indemnite-refus-offre-apres-reconversion",
+        "title": "Suspendre l’indemnisation en cas de refus d’une offre correspondant à la reconversion",
+        "measureIds": [
+          "retailleau-lr-suspendre-indemnite-refus-offre-apres-reconversion"
+        ]
+      },
+      {
+        "id": "retailleau-lr-observatoire-emplois-ia-bassins",
+        "title": "Créer un observatoire de l’emploi face aux transformations liées à l’IA",
+        "measureIds": ["retailleau-lr-observatoire-emplois-ia-bassins"]
+      },
+      {
+        "id": "retailleau-lr-visa-talents-tech-delais",
+        "title": "Délivrer un visa Talents Tech en quelques semaines",
+        "measureIds": ["retailleau-lr-visa-talents-tech-delais"]
+      },
+      {
+        "id": "retailleau-lr-epargne-longue-ia-bpifrance",
+        "title": "Réorienter une part de l’épargne longue vers le financement du capital des entreprises technologiques",
+        "measureIds": ["retailleau-lr-epargne-longue-ia-bpifrance"]
+      },
+      {
+        "id": "retailleau-lr-utiliser-ia-instruction-controles-publics",
+        "title": "Donner la priorité à l’IA dans l’instruction des dossiers et certaines tâches de gestion",
+        "measureIds": [
+          "retailleau-lr-utiliser-ia-instruction-controles-publics"
+        ]
+      },
+      {
+        "id": "retailleau-lr-ministere-plein-exercice-ia",
+        "title": "Créer un ministère chargé de l’intelligence artificielle",
+        "measureIds": ["retailleau-lr-ministere-plein-exercice-ia"]
+      },
+      {
+        "id": "retailleau-lr-budget-numerique-interministeriel",
+        "title": "Centraliser un budget de transformation numérique au service des ministères",
+        "measureIds": ["retailleau-lr-budget-numerique-interministeriel"]
+      },
+      {
+        "id": "retailleau-lr-doctrine-continuite-services-isolement",
+        "title": "Prévoir la continuité des services critiques en cas d’isolement du réseau",
+        "measureIds": ["retailleau-lr-doctrine-continuite-services-isolement"]
+      },
+      {
+        "id": "retailleau-lr-encadrer-video-intelligente-securite-secours",
+        "title": "Autoriser la vision automatisée pour des usages de sécurité et de secours définis",
+        "measureIds": [
+          "retailleau-lr-encadrer-video-intelligente-securite-secours"
+        ]
+      },
+      {
+        "id": "retailleau-lr-loi-execution-ia-derogations-limitees",
+        "title": "Prévoir une loi de déploiement de l’IA avec des dérogations de démarrage",
+        "measureIds": ["retailleau-lr-loi-execution-ia-derogations-limitees"]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-livret-travail-gagnant",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-min-temps-partiel-24-heures",
+        "title": "Supprimer le minimum légal de 24 heures hebdomadaires pour le temps partiel",
+        "measureIds": ["retailleau-lr-min-temps-partiel-24-heures"]
+      },
+      {
+        "id": "retailleau-lr-exoneration-seniors-trimestres-avant-age",
+        "title": "Exonérer de cotisations retraite et chômage certains salariés ayant tous leurs trimestres avant l’âge légal",
+        "measureIds": ["retailleau-lr-exoneration-seniors-trimestres-avant-age"]
+      },
+      {
+        "id": "retailleau-lr-indemnisation-ruptures-six-mois",
+        "title": "Limiter à six mois le chômage versé après une rupture conventionnelle",
+        "measureIds": ["retailleau-lr-indemnisation-ruptures-six-mois"]
+      },
+      {
+        "id": "retailleau-lr-base-salaire-francais-transfrontaliers",
+        "title": "Calculer le chômage des travailleurs frontaliers sur un salaire français équivalent",
+        "measureIds": ["retailleau-lr-base-salaire-francais-transfrontaliers"]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-livret-famille",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-autorisation-microcreche-entreprise-six-mois",
+        "title": "Faire délivrer l’autorisation d’ouverture d’une micro-crèche en entreprise en moins de six mois",
+        "measureIds": [
+          "retailleau-lr-autorisation-microcreche-entreprise-six-mois"
+        ]
+      },
+      {
+        "id": "retailleau-lr-priorite-hlm-professionnels-petite-enfance",
+        "title": "Donner aux professionnels de la petite enfance un accès prioritaire au logement social près de leur travail",
+        "measureIds": [
+          "retailleau-lr-priorite-hlm-professionnels-petite-enfance"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-livret-industrie",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-charge-preuve-administration-controle",
+        "title": "Faire porter l’essentiel de la charge de la preuve sur l’administration lors des contrôles",
+        "measureIds": ["retailleau-lr-charge-preuve-administration-controle"]
+      },
+      {
+        "id": "retailleau-lr-conseil-amont-inspection-travail",
+        "title": "Demander à l’inspection du travail de conseiller les entreprises en amont",
+        "measureIds": ["retailleau-lr-conseil-amont-inspection-travail"]
+      },
+      {
+        "id": "retailleau-lr-stabilite-fiscalite-produit-cinq-ans",
+        "title": "Garantir cinq ans de stabilité après la baisse annoncée de la fiscalité des entreprises",
+        "measureIds": ["retailleau-lr-stabilite-fiscalite-produit-cinq-ans"]
       }
     ]
   }
