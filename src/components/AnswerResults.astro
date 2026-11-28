@@ -48,6 +48,7 @@ const { queryId, catalogueId } = Astro.props;
     max-inline-size: 56rem;
     min-inline-size: 0;
     margin-block-start: 1.2rem;
+    scroll-margin-block-start: 1rem;
     overflow-wrap: anywhere;
   }
   .answer-header {
@@ -65,7 +66,6 @@ const { queryId, catalogueId } = Astro.props;
   }
   #answer-title {
     margin: 0;
-    scroll-margin-block: 1.25rem;
     font-family: var(--serif);
     font-size: clamp(1.25rem, 2.5vw, 1.6rem);
     line-height: 1.23;
