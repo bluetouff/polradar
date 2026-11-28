@@ -12,7 +12,7 @@ SEGMENT_FILL = {
     'Plus grand segment gzip (octets)', 'Plus grand segment TAR (octets)', 'Plus grand segment (fichiers)',
 }
 SEGMENTED_CAPACITY = SEGMENT_FILL | {
-    'Segments', 'Index statique de recherche (octets)', 'Plus grand fichier hors index de recherche (octets)',
+    'Segments', 'Index statique de recherche (octets)', 'Plus grand fichier courant (octets)', 'Dossiers éditoriaux (octets)',
 }
 
 
@@ -26,7 +26,7 @@ def measure(raw, expected_sha=None):
         for count, member in enumerate(bundle, 1):
             if count > budget.members:
                 raise ValueError('Trop de membres pour le profil de publication')
-            if member.size < 0 or member.size > DEPLOY['MAX_FILE']:
+            if member.size < 0 or member.size > DEPLOY['file_limit'](member.name, partitioned=budget.partitioned):
                 raise ValueError('Membre au-delà du plafond')
             if largest is None or member.size > largest.size:
                 largest = member
@@ -47,7 +47,7 @@ def measure(raw, expected_sha=None):
             ('Archive gzip (octets)', len(raw), budget.compressed),
             ('TAR complet (octets)', expanded, budget.expanded),
             ('Fichiers', count, budget.members),
-            ('Plus grand fichier (octets)', largest.size, DEPLOY['MAX_FILE']),
+            ('Plus grand fichier (octets)', largest.size, DEPLOY['file_limit'](largest.name, partitioned=budget.partitioned)),
         ],
         largest.name,
         [(name, counts[name], size) for name, size in groups.most_common()],

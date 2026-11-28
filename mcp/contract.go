@@ -133,7 +133,7 @@ func toolOutput(name string) map[string]any {
 	case "polradar_methodologie":
 		data = fields(map[string]string{"url": "string", "dates": "string", "attribution": "string", "votes": "string"})
 	case "polradar_corpus":
-		data = fields(map[string]string{"campagne": "integer", "parti": "integer", "orientations": "integer", "archives": "integer", "sources": "integer", "themes": "array", "contratsCollections": "object", "versionTransportCorpus": "integer"})
+		data = fields(map[string]string{"campagne": "integer", "parti": "integer", "orientations": "integer", "archives": "integer", "sources": "integer", "themes": "array", "contratsCollections": "object", "versionTransportCorpus": "integer", "limiteDossiersOctets": "integer"})
 	case "polradar_candidates":
 		data = fields(map[string]string{"candidatures": "array"})
 	case "polradar_search":

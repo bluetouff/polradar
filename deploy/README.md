@@ -32,6 +32,8 @@ python3 "$HOME/.local/share/polradar/pull-release.py"
 
 L’installateur préserve les lignes existantes de la crontab. Au format historique, le déployeur accepte un TAR de 256 Mio décompressés, en-têtes et bourrage compris. L’archive gzip est limitée à 36 Mio, le nombre de fichiers à 10 000 et chaque fichier à 10 Mio. La décompression se fait par blocs dans un fichier temporaire privé. Pour mettre à jour le déployeur, exécuter `python3 -I install-user.py --update-only` depuis la copie privée des deux scripts vérifiés. Cette opération est indépendante des publications du site et se vérifie avec les tests `tests/deploy/`.
 
+Le format partitionné accepte 96 Mio compressés et 768 Mio de TAR. Dans les formats partitionné et segmenté, le fichier `api/dossiers.json` dispose de son propre plafond de 16 Mio. Pour un dossier qui dépasse la limite des anciennes versions du MCP (8 Mio), la bascule exige la capacité annoncée par le service actif dans `donnees.limiteDossiersOctets`.
+
 Au premier déploiement, le dossier d’origine est conservé dans le répertoire privé, puis remplacé par un lien vers la version validée. Aux suivants, le remplacement du lien est atomique. Le test local utilise HTTPS, le nom de domaine attendu et la vérification normale du certificat. Un échec restaure le dossier ou le lien précédent.
 
 ## Vérifier la publication

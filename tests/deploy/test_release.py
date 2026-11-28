@@ -234,6 +234,49 @@ class DeploymentTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, error):
                     deployment.extract_static(partitioned_release(corpus, mutate), Path(temporary), SHA)
 
+    def test_only_partitioned_dossiers_have_the_dedicated_file_limit(self):
+        payload = b'{}' + b' ' * 8190
+        with (
+            patch.object(deployment, 'MAX_FILE', 4096),
+            patch.object(deployment, 'PARTITIONED_DOSSIERS_LIMIT', len(payload)),
+            tempfile.TemporaryDirectory() as temporary,
+        ):
+            base = Path(temporary)
+            allowed = base / 'allowed'
+            allowed.mkdir()
+            packed = partitioned_release(b'{}', leading=True, additional=((deployment.DOSSIERS, payload),))
+            deployment.extract_static(packed, allowed, SHA)
+            self.assertEqual((allowed / deployment.DOSSIERS).read_bytes(), payload)
+            rejected = (
+                archive(((deployment.DOSSIERS, payload),)),
+                partitioned_release(b'{}', leading=True, additional=((deployment.DOSSIERS, payload + b' '),)),
+                partitioned_release(b'{}', leading=True, additional=(('api/other.json', payload),)),
+            )
+            for index, bundle in enumerate(rejected):
+                staging = base / str(index)
+                staging.mkdir()
+                with self.assertRaisesRegex(ValueError, 'Static file too large'):
+                    deployment.extract_static(bundle, staging, SHA)
+                self.assertEqual(list(staging.iterdir()), [])
+
+    def test_dossiers_size_must_be_supported_before_and_after_activation(self):
+        response = {'donnees': {'versionTransportCorpus': 1},
+                    'revisionDuSite': SHA, 'revisionDuService': 'b' * 40, 'sansResultat': False}
+        legacy = deployment.LEGACY_MCP_DOSSIERS_LIMIT
+        with patch.object(deployment, 'local_request', side_effect=lambda *_: json.dumps(response)):
+            self.assertEqual(deployment.partition_reader_revision(legacy), SHA)
+            for value in (None, True, str(legacy + 1), legacy):
+                response['donnees']['limiteDossiersOctets'] = value
+                with self.assertRaisesRegex(ValueError, 'cannot read the larger dossiers'):
+                    deployment.partition_reader_revision(legacy + 1)
+            response['donnees']['limiteDossiersOctets'] = legacy + 1
+            self.assertEqual(deployment.partition_reader_revision(legacy + 1), SHA)
+            with patch.object(deployment, 'check_live'):
+                deployment.check_live_partitioned(SHA, dossiers_size=legacy + 1)
+                response['revisionDuSite'] = 'c' * 40
+                with self.assertRaisesRegex(ValueError, 'different edition'):
+                    deployment.check_live_partitioned(SHA, dossiers_size=legacy + 1)
+
     def test_partitioned_release_needs_staging_disk_before_extraction(self):
         with tempfile.TemporaryDirectory() as temporary, patch.object(
             deployment.shutil, 'disk_usage', return_value=SimpleNamespace(free=0),
