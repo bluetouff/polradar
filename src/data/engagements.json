@@ -94,7 +94,10 @@
       "lfi-investissement-auto-pdf",
       "lfi-investissement-textile-pdf",
       "lfi-plan-mer-2027-pdf",
-      "lfi-plan-esr-2027-pdf"
+      "lfi-plan-esr-2027-pdf",
+      "lfi-plan-feminisme-2027-pdf",
+      "lfi-2027-biodiversite",
+      "lfi-plan-ruralites-2027-pdf"
     ],
     "scope": "campagne",
     "edition": "L’Avenir en commun 2027",
@@ -293,7 +296,9 @@
       "lfi-investissement-btp-pdf",
       "lfi-investissement-auto-pdf",
       "lfi-investissement-textile-pdf",
-      "lfi-plan-mer-2027-pdf"
+      "lfi-plan-mer-2027-pdf",
+      "melenchon-programme-9",
+      "lfi-plan-ruralites-2027-pdf"
     ],
     "scope": "campagne",
     "edition": "L’Avenir en commun 2027",
@@ -396,7 +401,9 @@
       "melenchon-programme-19",
       "melenchon-programme-20",
       "lfi-investissement-textile-pdf",
-      "lfi-plan-mer-2027-pdf"
+      "lfi-plan-mer-2027-pdf",
+      "lfi-plan-feminisme-2027-pdf",
+      "lfi-plan-ruralites-2027-pdf"
     ],
     "scope": "campagne",
     "edition": "L’Avenir en commun 2027",
@@ -500,7 +507,9 @@
       "lfi-ruralites-plan-2027",
       "lfi-investissement-auto-pdf",
       "lfi-plan-mer-2027-pdf",
-      "lfi-plan-esr-2027-pdf"
+      "lfi-plan-esr-2027-pdf",
+      "lfi-plan-feminisme-2027-pdf",
+      "lfi-plan-ruralites-2027-pdf"
     ],
     "scope": "campagne",
     "edition": "L’Avenir en commun 2027",
@@ -613,7 +622,9 @@
       "melenchon-ruralite",
       "lfi-pauvrete-pdf",
       "lfi-ruralites-plan-2027",
-      "lfi-investissement-btp-pdf"
+      "lfi-investissement-btp-pdf",
+      "lfi-plan-feminisme-2027-pdf",
+      "lfi-plan-ruralites-2027-pdf"
     ],
     "scope": "campagne",
     "edition": "L’Avenir en commun 2027",
@@ -708,7 +719,9 @@
       "lfi-enfance-pdf",
       "lfi-pauvrete-pdf",
       "lfi-2027-conditions-elevage",
-      "melenchon-programme-23"
+      "melenchon-programme-23",
+      "lfi-plan-feminisme-2027-pdf",
+      "lfi-plan-ruralites-2027-pdf"
     ],
     "scope": "campagne",
     "edition": "L’Avenir en commun 2027",
@@ -3883,7 +3896,11 @@
       "Ouvrir une chaîne de télévision méditerranéenne multilingue",
       "Organiser la reconnaissance réciproque des diplômes entre pays francophones"
     ],
-    "sources": ["branco-projet", "branco-voie-pdf"],
+    "sources": [
+      "branco-projet",
+      "branco-voie-pdf",
+      "branco-lettre-juvin-septembre-2026"
+    ],
     "scope": "campagne",
     "edition": "La Voie, projet présidentiel 2027",
     "note": "Première sélection du projet publié par Les Ruches.",
@@ -5458,7 +5475,7 @@
       "Mettre progressivement fin aux élevages en cage",
       "Décontaminer les sols pollués par le chlordécone"
     ],
-    "sources": ["branco-voie-pdf"],
+    "sources": ["branco-voie-pdf", "branco-lettre-juvin-septembre-2026"],
     "scope": "campagne",
     "edition": "La Voie, projet présidentiel 2027",
     "note": "",
@@ -6407,7 +6424,9 @@
       "lfi-school",
       "lfi-investissement-btp-pdf",
       "lci-restos-20261116-3833",
-      "lfi-plan-mer-2027-pdf"
+      "lfi-plan-mer-2027-pdf",
+      "lfi-plan-feminisme-2027-pdf",
+      "lfi-plan-ruralites-2027-pdf"
     ],
     "scope": "campagne",
     "edition": "L’Avenir en commun 2027",
@@ -7471,7 +7490,11 @@
       "Changer le régime fiscal du mécénat d’entreprise",
       "Fonder un correctif de l’impôt sur les sociétés sur le chiffre d’affaires"
     ],
-    "sources": ["groupe-rn-contre-budget-2027", "groupe-rn-france-entreprend"],
+    "sources": [
+      "groupe-rn-contre-budget-2027",
+      "groupe-rn-france-entreprend",
+      "groupe-rn-livret-enjeux-ia"
+    ],
     "scope": "parti",
     "partyAuthor": "Groupe Rassemblement national",
     "edition": "Contre-budget parlementaire 2027, dossier d’octobre 2026",
@@ -7528,7 +7551,8 @@
     "sources": [
       "groupe-rn-contre-budget-2027",
       "an-rn-aesh-amendement-5",
-      "groupe-rn-france-entreprend"
+      "groupe-rn-france-entreprend",
+      "groupe-rn-livret-enjeux-ia"
     ],
     "scope": "parti",
     "partyAuthor": "Groupe Rassemblement national",
@@ -9351,7 +9375,10 @@
       "Accorder le droit du sol aux enfants nés en France quelle que soit la situation des parents",
       "Ouvrir de nouvelles voies légales de migration vers l’Union européenne"
     ],
-    "sources": ["ecologistes-projet-2027-pdf"],
+    "sources": [
+      "ecologistes-projet-2027-pdf",
+      "ecologistes-livret-travail-2026"
+    ],
     "scope": "parti",
     "edition": "Programme des Écologistes de juillet 2026",
     "note": "",
@@ -9601,7 +9628,10 @@
       "Admettre les animaux de compagnie dans les hébergements d’urgence",
       "Financer des expériences de sécurité sociale de l’alimentation"
     ],
-    "sources": ["ecologistes-projet-2027-pdf"],
+    "sources": [
+      "ecologistes-projet-2027-pdf",
+      "ecologistes-livret-culture-2026"
+    ],
     "scope": "parti",
     "edition": "Programme des Écologistes de juillet 2026",
     "note": "",
@@ -9631,7 +9661,11 @@
       "Programmer les investissements climatiques jusqu’en 2050",
       "Revoir les taxes sur l’électricité et le gaz"
     ],
-    "sources": ["ecologistes-projet-2027-pdf"],
+    "sources": [
+      "ecologistes-projet-2027-pdf",
+      "ecologistes-livret-etat-providence-2026",
+      "ecologistes-livret-culture-2026"
+    ],
     "scope": "parti",
     "edition": "Programme des Écologistes de juillet 2026",
     "note": "",
@@ -9712,7 +9746,8 @@
     ],
     "sources": [
       "ecologistes-narcotrafic-chiffrement",
-      "ecologistes-projet-2027-pdf"
+      "ecologistes-projet-2027-pdf",
+      "ecologistes-livret-culture-2026"
     ],
     "scope": "parti",
     "edition": "Documents des Écologistes de 2025 et 2026",
@@ -9779,7 +9814,8 @@
       "villepin-chapitre-163",
       "villepin-chapitre-186",
       "villepin-chapitre-231",
-      "villepin-chapitre-243"
+      "villepin-chapitre-243",
+      "villepin-chapitre-206"
     ],
     "scope": "campagne",
     "edition": "Réussir à nouveau · présidentielle 2027",
@@ -9944,7 +9980,8 @@
       "villepin-chapitre-180",
       "villepin-chapitre-186",
       "villepin-chapitre-231",
-      "villepin-chapitre-243"
+      "villepin-chapitre-243",
+      "villepin-chapitre-251"
     ],
     "scope": "campagne",
     "edition": "Réussir à nouveau · présidentielle 2027",
@@ -10232,7 +10269,11 @@
       "Supprimer la subvention d’équilibre à France compétences",
       "Appliquer les 35 heures dans la fonction publique territoriale"
     ],
-    "sources": ["groupe-rn-contre-budget-2027", "groupe-rn-france-entreprend"],
+    "sources": [
+      "groupe-rn-contre-budget-2027",
+      "groupe-rn-france-entreprend",
+      "groupe-rn-livret-enjeux-ia"
+    ],
     "scope": "parti",
     "edition": "Contre-budget 2027 du groupe RN à l’Assemblée nationale",
     "note": "",
@@ -10311,7 +10352,8 @@
       "villepin-chapitre-13",
       "villepin-chapitre-141",
       "villepin-chapitre-163",
-      "villepin-programme-reconciliation-agricole"
+      "villepin-programme-reconciliation-agricole",
+      "villepin-chapitre-180"
     ],
     "scope": "campagne",
     "edition": "Réussir à nouveau · présidentielle 2027",
@@ -10805,7 +10847,9 @@
       "lfi-tax",
       "lfi-enfance-pdf",
       "lfi-plan-mer-2027-pdf",
-      "lfi-plan-esr-2027-pdf"
+      "lfi-plan-esr-2027-pdf",
+      "lfi-plan-feminisme-2027-pdf",
+      "lfi-plan-ruralites-2027-pdf"
     ],
     "scope": "campagne",
     "edition": "Campagne présidentielle 2027",
@@ -11546,7 +11590,7 @@
       "Plafonner les aides au gazole agricole et au chauffage au gaz des serres",
       "Financer les médias citoyens par une taxe sur les fournisseurs d’accès"
     ],
-    "sources": ["branco-voie-pdf"],
+    "sources": ["branco-voie-pdf", "branco-lettre-juvin-septembre-2026"],
     "checked": "2026-11-24",
     "history": [
       {
@@ -11927,7 +11971,12 @@
       "retailleau-presentation-agriculture",
       "lr-livret-ia",
       "lr-livret-travail-gagnant",
-      "lr-livret-industrie"
+      "lr-livret-industrie",
+      "lr-note-50-normes-p2",
+      "lr-note-50-normes-p3",
+      "lr-note-50-normes-p4",
+      "lr-note-50-normes-p5",
+      "lr-note-50-normes-p6"
     ],
     "checked": "2026-11-24",
     "history": [
@@ -11950,7 +11999,13 @@
     "bullets": [
       "Découper les marchés des cantines pour permettre aux producteurs de répondre"
     ],
-    "sources": ["lr-rearmer-agriculture"],
+    "sources": [
+      "lr-rearmer-agriculture",
+      "lr-livret-industrie",
+      "lr-note-50-normes-p2",
+      "lr-note-50-normes-p3",
+      "lr-note-50-normes-p6"
+    ],
     "checked": "2026-11-24",
     "history": [
       {
@@ -12232,7 +12287,8 @@
       "villepin-chapitre-4",
       "villepin-chapitre-6",
       "villepin-chapitre-87",
-      "villepin-chapitre-93"
+      "villepin-chapitre-93",
+      "villepin-chapitre-251"
     ],
     "scope": "campagne",
     "edition": "Réussir à nouveau · présidentielle 2027",
@@ -12854,7 +12910,10 @@
       "Viser la disparition du chauffage au fioul en 2032",
       "Aider les personnes âgées qui souhaitent changer pour un logement moins grand"
     ],
-    "sources": ["ecologistes-projet-2027-pdf"],
+    "sources": [
+      "ecologistes-projet-2027-pdf",
+      "ecologistes-livret-etat-providence-2026"
+    ],
     "scope": "parti",
     "edition": "Projet 2027 des Écologistes",
     "note": "",
@@ -12908,7 +12967,12 @@
       "Indexer le point d’indice de la fonction publique sur l’inflation",
       "Garantir une sécurité sociale professionnelle aux travailleurs touchés par la transition écologique"
     ],
-    "sources": ["ecologistes-projet-2027-pdf"],
+    "sources": [
+      "ecologistes-projet-2027-pdf",
+      "ecologistes-livret-etat-providence-2026",
+      "ecologistes-livret-culture-2026",
+      "ecologistes-livret-travail-2026"
+    ],
     "scope": "parti",
     "edition": "Projet 2027 des Écologistes",
     "note": "",
@@ -12935,7 +12999,10 @@
       "Déployer un service public de l’orientation dans toutes les voies du lycée",
       "Former les élèves à l’esprit critique et à la sobriété numérique"
     ],
-    "sources": ["ecologistes-projet-2027-pdf"],
+    "sources": [
+      "ecologistes-projet-2027-pdf",
+      "ecologistes-livret-culture-2026"
+    ],
     "scope": "parti",
     "edition": "Projet 2027 des Écologistes",
     "note": "",
@@ -12962,7 +13029,10 @@
       "Programmer les finances publiques de la transition sur 2027-2032",
       "Différencier les taux de TVA selon les effets des produits sur la santé et l’environnement"
     ],
-    "sources": ["ecologistes-projet-2027-pdf"],
+    "sources": [
+      "ecologistes-projet-2027-pdf",
+      "ecologistes-livret-culture-2026"
+    ],
     "scope": "parti",
     "edition": "Projet 2027 des Écologistes",
     "note": "",
@@ -13056,7 +13126,9 @@
       "melenchon-programme-16",
       "melenchon-programme-8",
       "lfi-numerique",
-      "lfi-plan-mer-2027-pdf"
+      "lfi-plan-mer-2027-pdf",
+      "lfi-plan-feminisme-2027-pdf",
+      "lfi-2027-biodiversite"
     ],
     "scope": "campagne",
     "edition": "L’Avenir en commun · présidentielle 2027",
@@ -13341,7 +13413,7 @@
     "theme": "retraites",
     "title": "Retraites · Dominique de Villepin",
     "bullets": ["Prévoir un an de concertation sur la réforme des retraites"],
-    "sources": ["villepin-chapitre-153"],
+    "sources": ["villepin-chapitre-153", "villepin-chapitre-163"],
     "scope": "campagne",
     "edition": "Réussir à nouveau · présidentielle 2027",
     "note": "",
@@ -19438,7 +19510,11 @@
       "Supprimer les établissements publics de coopération intercommunale et les métropoles",
       "Réduire la dotation de l’audiovisuel public puis privatiser une partie du secteur"
     ],
-    "sources": ["groupe-rn-contre-budget-2027", "groupe-rn-france-entreprend"],
+    "sources": [
+      "groupe-rn-contre-budget-2027",
+      "groupe-rn-france-entreprend",
+      "groupe-rn-livret-enjeux-ia"
+    ],
     "scope": "parti",
     "edition": "Contre-budget 2027 des députés du Rassemblement national",
     "note": "",
@@ -23521,7 +23597,12 @@
     "theme": "education",
     "title": "Éducation",
     "bullets": ["Confier aux rectorats un suivi individualisé des enseignants"],
-    "sources": ["lr-livret-education", "lr-livret-ia"],
+    "sources": [
+      "lr-livret-education",
+      "lr-livret-ia",
+      "lr-rearmer-agriculture",
+      "lr-livret-industrie"
+    ],
     "scope": "parti",
     "edition": "Présidentielle 2027",
     "note": "Chaque fiche indique le passage et la provenance de sa proposition.",
@@ -23543,7 +23624,11 @@
     "bullets": [
       "Imposer un conseil des droits et devoirs des familles aux communes de plus de 5 000 habitants"
     ],
-    "sources": ["lr-livret-education", "lr-livret-famille"],
+    "sources": [
+      "lr-livret-education",
+      "lr-livret-famille",
+      "lr-rearmer-agriculture"
+    ],
     "scope": "parti",
     "edition": "Présidentielle 2027",
     "note": "Chaque fiche indique le passage et la provenance de sa proposition.",
@@ -23565,7 +23650,11 @@
     "bullets": [
       "Créer des espaces souverains pour partager des données sectorielles"
     ],
-    "sources": ["lr-livret-ia"],
+    "sources": [
+      "lr-livret-ia",
+      "lr-rearmer-agriculture",
+      "lr-livret-industrie"
+    ],
     "scope": "parti",
     "edition": "Présidentielle 2027",
     "note": "Chaque fiche indique le passage et la provenance de sa proposition.",
@@ -23607,7 +23696,7 @@
     "bullets": [
       "Autoriser la vision automatisée pour des usages de sécurité et de secours définis"
     ],
-    "sources": ["lr-livret-ia"],
+    "sources": ["lr-livret-ia", "lr-rearmer-agriculture"],
     "scope": "parti",
     "edition": "Présidentielle 2027",
     "note": "Chaque fiche indique le passage et la provenance de sa proposition.",
@@ -23651,7 +23740,11 @@
     "bullets": [
       "Donner aux professionnels de la petite enfance un accès prioritaire au logement social près de leur travail"
     ],
-    "sources": ["lr-livret-famille"],
+    "sources": [
+      "lr-livret-famille",
+      "lr-note-50-normes-p2",
+      "lr-note-50-normes-p3"
+    ],
     "scope": "parti",
     "edition": "Présidentielle 2027",
     "note": "Chaque fiche indique le passage et la provenance de sa proposition.",
@@ -23673,7 +23766,7 @@
     "bullets": [
       "Garantir cinq ans de stabilité après la baisse annoncée de la fiscalité des entreprises"
     ],
-    "sources": ["lr-livret-industrie"],
+    "sources": ["lr-livret-industrie", "lr-note-50-normes-p5"],
     "scope": "parti",
     "edition": "Présidentielle 2027",
     "note": "Chaque fiche indique le passage et la provenance de sa proposition.",
@@ -23695,7 +23788,7 @@
     "bullets": [
       "Aligner les régimes de retraite et prendre en compte l’espérance de vie par catégorie"
     ],
-    "sources": ["branco-voie-pdf"],
+    "sources": ["branco-voie-pdf", "branco-lettre-juvin-septembre-2026"],
     "scope": "campagne",
     "edition": "Présidentielle 2027",
     "note": "Chaque fiche indique le passage et la provenance de sa proposition.",
@@ -23728,5 +23821,27 @@
         "summary": "Ajout de propositions vérifiées et de leurs passages."
       }
     ]
+  },
+  {
+    "id": "retailleau-document-europe-parti",
+    "candidate": "retailleau",
+    "theme": "europe",
+    "title": "Europe & monde",
+    "bullets": [
+      "Créer à Bruxelles une cellule de veille sur la réglementation européenne"
+    ],
+    "sources": ["lr-livret-industrie"],
+    "scope": "parti",
+    "edition": "Présidentielle 2027",
+    "note": "Chaque fiche indique le passage et la provenance de sa proposition.",
+    "checked": "2026-11-28",
+    "history": [
+      {
+        "date": "2026-11-28",
+        "event": "Documentation",
+        "summary": "Ajout de propositions vérifiées et de leurs passages."
+      }
+    ],
+    "partyAuthor": "Les Républicains"
   }
 ]
