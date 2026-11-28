@@ -26,7 +26,12 @@ func (h localTransport) RoundTrip(req *http.Request) (*http.Response, error) {
 }
 
 func TestPublishedSDK(t *testing.T) {
-	h := handler(&store{root: publishedSite(t)}, openUsage(t.TempDir(), time.Now()))
+	data := &store{root: publishedSite(t)}
+	// The client deadline covers the protocol exchanges. The snapshot load has its own test.
+	if _, err := data.load(); err != nil {
+		t.Fatal(err)
+	}
+	h := handler(data, openUsage(t.TempDir(), time.Now()))
 	for _, version := range []string{"2025-11-25", "2026-07-28"} {
 		t.Run(version, func(t *testing.T) {
 			ctx, cancel := context.WithTimeout(t.Context(), 10*time.Second)
