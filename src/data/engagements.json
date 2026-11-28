@@ -6345,7 +6345,8 @@
       "ps-projet-2027-securites",
       "ps-projet-refaire-societe",
       "ps-projet-2027-vivre-libres",
-      "ps-projet-2027-egalite"
+      "ps-projet-2027-egalite",
+      "ps-programme-2"
     ],
     "scope": "parti",
     "partyAuthor": "Parti socialiste",
@@ -13660,7 +13661,8 @@
       "ps-projet-agriculture-nature",
       "ps-projet-2027-vivre-libres",
       "ps-projet-2027-egalite",
-      "ps-projet-2027-securites"
+      "ps-projet-2027-securites",
+      "ps-programme-2"
     ],
     "scope": "parti",
     "edition": "Projet du Parti socialiste adopté le 25 juin 2026",
@@ -25363,6 +25365,254 @@
     "title": "Immigration",
     "bullets": ["Aider les familles étrangères à s’installer et à s’intégrer"],
     "sources": ["darboux-programme-2027"],
+    "scope": "campagne",
+    "edition": "Présidentielle 2027",
+    "note": "Chaque fiche indique le passage et la provenance de sa proposition.",
+    "checked": "2026-11-28",
+    "history": [
+      {
+        "date": "2026-11-28",
+        "event": "Documentation",
+        "summary": "Ajout de propositions vérifiées et de leurs passages."
+      }
+    ]
+  },
+  {
+    "id": "hatchikian-document-europe-campagne",
+    "candidate": "hatchikian",
+    "theme": "europe",
+    "title": "Europe & monde",
+    "bullets": [
+      "Notifier le retrait de l’Union européenne dès le début du mandat"
+    ],
+    "sources": ["hatchikian-programme-politique-2027"],
+    "scope": "campagne",
+    "edition": "Présidentielle 2027",
+    "note": "Chaque fiche indique le passage et la provenance de sa proposition.",
+    "checked": "2026-11-28",
+    "history": [
+      {
+        "date": "2026-11-28",
+        "event": "Documentation",
+        "summary": "Ajout de propositions vérifiées et de leurs passages."
+      }
+    ]
+  },
+  {
+    "id": "hatchikian-document-fiscalite-campagne",
+    "candidate": "hatchikian",
+    "theme": "fiscalite",
+    "title": "Fiscalité & budget",
+    "bullets": [
+      "Fixer par une loi annuelle les objectifs de déficit, de dette et d’investissement"
+    ],
+    "sources": ["hatchikian-programme-politique-2027"],
+    "scope": "campagne",
+    "edition": "Présidentielle 2027",
+    "note": "Chaque fiche indique le passage et la provenance de sa proposition.",
+    "checked": "2026-11-28",
+    "history": [
+      {
+        "date": "2026-11-28",
+        "event": "Documentation",
+        "summary": "Ajout de propositions vérifiées et de leurs passages."
+      }
+    ]
+  },
+  {
+    "id": "hatchikian-document-climat-campagne",
+    "candidate": "hatchikian",
+    "theme": "climat",
+    "title": "Climat & énergie",
+    "bullets": [
+      "Remplacer la PAC par un dispositif national financé par un fonds agricole souverain"
+    ],
+    "sources": ["hatchikian-programme-politique-2027"],
+    "scope": "campagne",
+    "edition": "Présidentielle 2027",
+    "note": "Chaque fiche indique le passage et la provenance de sa proposition.",
+    "checked": "2026-11-28",
+    "history": [
+      {
+        "date": "2026-11-28",
+        "event": "Documentation",
+        "summary": "Ajout de propositions vérifiées et de leurs passages."
+      }
+    ]
+  },
+  {
+    "id": "hatchikian-document-education-campagne",
+    "candidate": "hatchikian",
+    "theme": "education",
+    "title": "Éducation",
+    "bullets": [
+      "Créer un programme national de recherche après la sortie d’Horizon Europe"
+    ],
+    "sources": ["hatchikian-programme-politique-2027"],
+    "scope": "campagne",
+    "edition": "Présidentielle 2027",
+    "note": "Chaque fiche indique le passage et la provenance de sa proposition.",
+    "checked": "2026-11-28",
+    "history": [
+      {
+        "date": "2026-11-28",
+        "event": "Documentation",
+        "summary": "Ajout de propositions vérifiées et de leurs passages."
+      }
+    ]
+  },
+  {
+    "id": "hatchikian-document-immigration-campagne",
+    "candidate": "hatchikian",
+    "theme": "immigration",
+    "title": "Immigration",
+    "bullets": [
+      "Recruter 10 000 agents des douanes, 3 000 policiers aux frontières et 2 000 techniciens"
+    ],
+    "sources": ["hatchikian-programme-politique-2027"],
+    "scope": "campagne",
+    "edition": "Présidentielle 2027",
+    "note": "Chaque fiche indique le passage et la provenance de sa proposition.",
+    "checked": "2026-11-28",
+    "history": [
+      {
+        "date": "2026-11-28",
+        "event": "Documentation",
+        "summary": "Ajout de propositions vérifiées et de leurs passages."
+      }
+    ]
+  },
+  {
+    "id": "hatchikian-document-institutions-campagne",
+    "candidate": "hatchikian",
+    "theme": "institutions",
+    "title": "Institutions",
+    "bullets": [
+      "Créer un service national volontaire de défense et de résilience"
+    ],
+    "sources": ["hatchikian-programme-politique-2027"],
+    "scope": "campagne",
+    "edition": "Présidentielle 2027",
+    "note": "Chaque fiche indique le passage et la provenance de sa proposition.",
+    "checked": "2026-11-28",
+    "history": [
+      {
+        "date": "2026-11-28",
+        "event": "Documentation",
+        "summary": "Ajout de propositions vérifiées et de leurs passages."
+      }
+    ]
+  },
+  {
+    "id": "hatchikian-document-travail-campagne",
+    "candidate": "hatchikian",
+    "theme": "travail",
+    "title": "Travail & salaires",
+    "bullets": ["Créer un fonds souverain industriel pour les relocalisations"],
+    "sources": ["hatchikian-programme-politique-2027"],
+    "scope": "campagne",
+    "edition": "Présidentielle 2027",
+    "note": "Chaque fiche indique le passage et la provenance de sa proposition.",
+    "checked": "2026-11-28",
+    "history": [
+      {
+        "date": "2026-11-28",
+        "event": "Documentation",
+        "summary": "Ajout de propositions vérifiées et de leurs passages."
+      }
+    ]
+  },
+  {
+    "id": "hatchikian-document-sante-campagne",
+    "candidate": "hatchikian",
+    "theme": "sante",
+    "title": "Santé",
+    "bullets": [
+      "Créer une agence publique du médicament et de la recherche médicale"
+    ],
+    "sources": ["hatchikian-programme-politique-2027"],
+    "scope": "campagne",
+    "edition": "Présidentielle 2027",
+    "note": "Chaque fiche indique le passage et la provenance de sa proposition.",
+    "checked": "2026-11-28",
+    "history": [
+      {
+        "date": "2026-11-28",
+        "event": "Documentation",
+        "summary": "Ajout de propositions vérifiées et de leurs passages."
+      }
+    ]
+  },
+  {
+    "id": "hatchikian-document-social-campagne",
+    "candidate": "hatchikian",
+    "theme": "social",
+    "title": "Protection sociale",
+    "bullets": [
+      "Redistribuer une partie des dividendes d’entreprises publiques aux citoyens"
+    ],
+    "sources": ["hatchikian-programme-politique-2027"],
+    "scope": "campagne",
+    "edition": "Présidentielle 2027",
+    "note": "Chaque fiche indique le passage et la provenance de sa proposition.",
+    "checked": "2026-11-28",
+    "history": [
+      {
+        "date": "2026-11-28",
+        "event": "Documentation",
+        "summary": "Ajout de propositions vérifiées et de leurs passages."
+      }
+    ]
+  },
+  {
+    "id": "hatchikian-document-retraites-campagne",
+    "candidate": "hatchikian",
+    "theme": "retraites",
+    "title": "Retraites",
+    "bullets": [
+      "Interdire certains placements financiers aux caisses de retraite complémentaire"
+    ],
+    "sources": ["hatchikian-programme-politique-2027"],
+    "scope": "campagne",
+    "edition": "Présidentielle 2027",
+    "note": "Chaque fiche indique le passage et la provenance de sa proposition.",
+    "checked": "2026-11-28",
+    "history": [
+      {
+        "date": "2026-11-28",
+        "event": "Documentation",
+        "summary": "Ajout de propositions vérifiées et de leurs passages."
+      }
+    ]
+  },
+  {
+    "id": "hatchikian-document-securite-campagne",
+    "candidate": "hatchikian",
+    "theme": "securite",
+    "title": "Sécurité & justice",
+    "bullets": ["Sanctionner la fraude financière par dix ans d’inéligibilité"],
+    "sources": ["hatchikian-programme-politique-2027"],
+    "scope": "campagne",
+    "edition": "Présidentielle 2027",
+    "note": "Chaque fiche indique le passage et la provenance de sa proposition.",
+    "checked": "2026-11-28",
+    "history": [
+      {
+        "date": "2026-11-28",
+        "event": "Documentation",
+        "summary": "Ajout de propositions vérifiées et de leurs passages."
+      }
+    ]
+  },
+  {
+    "id": "hatchikian-document-logement-campagne",
+    "candidate": "hatchikian",
+    "theme": "logement",
+    "title": "Logement",
+    "bullets": [
+      "Rénover un million de logements anciens par an pendant dix ans"
+    ],
+    "sources": ["hatchikian-programme-politique-2027"],
     "scope": "campagne",
     "edition": "Présidentielle 2027",
     "note": "Chaque fiche indique le passage et la provenance de sa proposition.",
