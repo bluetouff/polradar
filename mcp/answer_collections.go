@@ -536,27 +536,39 @@ func economyPeriod(question string) string {
 	return answerYear.FindString(question)
 }
 
+func economyMetadataFields(text string) (unit, frequency bool) {
+	return answerHas(text, "unite", "unites"),
+		answerHas(text, "frequence", "periodicite", "quel rythme", "rythme de publication", "a quelle cadence")
+}
+
 func (c *snapshot) answerEconomy(result *documentaryAnswer, question, topic string) error {
 	rows, err := c.answerRecords("economie")
 	if err != nil {
 		return err
 	}
 	period := economyPeriod(question)
+	unitRequested, frequencyRequested := economyMetadataFields(topic)
 	topic = withoutAnswerDates(question, topic)
-	topic = strings.ReplaceAll(topic, normalize(period), " ")
-	topic = answerPeriodInText.ReplaceAllStringFunc(topic, func(text string) string {
-		if economyPeriod(text) == period {
-			return " "
-		}
-		return text
-	})
+	if period != "" {
+		topic = strings.ReplaceAll(topic, normalize(period), " ")
+		topic = answerPeriodInText.ReplaceAllStringFunc(topic, func(text string) string {
+			if economyPeriod(text) == period {
+				return " "
+			}
+			return text
+		})
+	}
 	topic = strings.Join(strings.Fields(topic), " ")
 	selected := answerChoose(rows, topic)
 	if len(selected) == 1 {
 		row := selected[0]
 		terms := indexedTerms(row.str("id") + " " + row.str("title"))
+		framing := "dernier derniere actuel actuelle evolution courbe graphique taux indicateur indicateurs eurostat chiffre valeur pourcentage points t1 t2 t3 t4 emploi perimetre"
+		if unitRequested || frequencyRequested {
+			framing += " unite unites frequence periodicite rythme cadence serie publiee publication vient source"
+		}
 		if slices.ContainsFunc(answerTerms(topic), func(term string) bool {
-			return !terms[term] && !answerHas("dernier derniere actuel actuelle evolution courbe graphique taux indicateur indicateurs eurostat chiffre valeur pourcentage points t1 t2 t3 t4 emploi perimetre", term)
+			return !terms[term] && !answerHas(framing, term)
 		}) {
 			selected = nil
 		}
@@ -578,6 +590,10 @@ func (c *snapshot) answerEconomy(result *documentaryAnswer, question, topic stri
 	}
 	if row.str("dataset") != "" {
 		item.addSource(answerSource{ID: row.str("dataset"), Document: "Eurostat · " + item.Title, URL: answerDocumentURL(table.Table), Passage: row.str("dataset")})
+	}
+	if unitRequested || frequencyRequested {
+		answerSeriesMetadata(result, item, row, unitRequested, frequencyRequested)
+		return nil
 	}
 	switch {
 	case period == "":
@@ -612,6 +628,31 @@ func (c *snapshot) answerEconomy(result *documentaryAnswer, question, topic stri
 	result.Results = append(result.Results, item)
 	result.finish(1, "La valeur est celle de cette édition de la série, pour l’unité et la période indiquées.")
 	return nil
+}
+
+func answerSeriesMetadata(result *documentaryAnswer, item answerItem, row record, unitRequested, frequencyRequested bool) {
+	result.Coverage.URL, result.Title = item.URL, item.Title
+	result.Links = append(result.Links, answerLink{"Voir la série et le graphique", item.URL})
+	item.Status = "serie"
+	requested := 0
+	if unitRequested {
+		requested++
+		if unit := row.str("unit"); unit != "" && len(item.Sources) != 0 {
+			item.Facts = append(item.Facts, answerFact{Label: "Unité", Value: unit, Basis: item.Summary, SourceID: item.Sources[0].ID})
+		}
+	}
+	if frequencyRequested {
+		requested++
+		frequency := map[string]string{"M": "mensuelle", "Q": "trimestrielle", "A": "annuelle"}[row.str("frequency")]
+		if frequency != "" && len(item.Sources) != 0 {
+			item.Facts = append(item.Facts, answerFact{Label: "Fréquence", Value: frequency, SourceID: item.Sources[0].ID})
+		}
+	}
+	result.Results = append(result.Results, item)
+	result.finish(1, "L’unité et la fréquence suivent les métadonnées de la série publiée.")
+	if len(item.Facts) < requested {
+		result.describe("partiel", "metadonnee_absente", "La série est identifiée. Une métadonnée demandée manque dans cette édition.")
+	}
 }
 
 func addObservation(item *answerItem, value []string, row record) {

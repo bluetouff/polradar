@@ -150,6 +150,21 @@ const selection = catalogue<SearchEntry>({
     return article;
   },
 });
+const queryInput = form.querySelector<HTMLInputElement>('#search-query')!;
+for (const button of discovery.querySelectorAll<HTMLButtonElement>(
+  '[data-search-example]',
+)) {
+  button
+    .closest('li')
+    ?.querySelector<HTMLElement>('[data-example-fallback]')
+    ?.setAttribute('hidden', '');
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    queryInput.value = button.dataset.searchExample ?? '';
+    queryInput.focus({ preventScroll: true });
+    form.requestSubmit();
+  });
+}
 if (initialQuery) requestAnswer(new URLSearchParams({ q: initialQuery }));
 async function exportSelection(format: 'csv' | 'json') {
   try {

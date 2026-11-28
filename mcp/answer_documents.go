@@ -861,42 +861,82 @@ func answerLegalTopicMatches(topic string, row record) bool {
 	})
 }
 
+func asksPublishedVerificationValue(text string) bool {
+	return answerHas(text, "declaration", "affirmation") &&
+		answerHas(text, "taux officiel", "chiffre officiel", "montant officiel", "valeur officielle", "chiffre publie", "valeur publiee")
+}
+
 func (c *snapshot) answerVerification(result *documentaryAnswer, question string) error {
 	rows, err := c.answerRecords("verifications")
 	if err != nil {
 		return err
 	}
 	text := normalize(question)
+	observedOnly := asksPublishedVerificationValue(text)
+	var selected []record
 	for _, row := range rows {
-		quote, id := normalize(row.str("quote")), row.str("id")
-		if !answerHas(text, quote, normalize(id)) {
-			continue
+		if answerHas(text, normalize(row.str("quote")), normalize(row.str("id"))) {
+			selected = append(selected, row)
 		}
-		item := newAnswerItem(id, row.str("title"), result.Coverage.URL)
-		item.Summary, item.Author, item.Status = row.str("context"), row.str("speaker"), row.str("assessment")
-		item.Date, item.Kind = row.str("date"), "publication"
-		for _, k := range []string{"statement", "reference"} {
-			var ref record
-			if json.Unmarshal(row[k], &ref) != nil {
+	}
+	if len(selected) == 0 && observedOnly {
+		// Resolve the speaker and subject before surfacing a value. Natural wording
+		// can locate a published check, but it cannot create a new verification.
+		terms := answerTerms(text)
+		terms = slices.DeleteFunc(terms, func(term string) bool {
+			return answerHas("declaration affirmation taux chiffre montant valeur officiel officielle affiche publiee", term)
+		})
+		for _, row := range rows {
+			name, _, _ := strings.Cut(row.str("speaker"), " · ")
+			if !answerHas(text, normalize(name)) {
 				continue
 			}
-			s := answerSource{ID: id + "-" + k, Document: ref.str("title"), URL: answerDocumentURL(ref.str("url")), Publication: ref.str("date"), Passage: row.str("period")}
-			if k == "statement" {
-				s.Passage = row.str("quote")
+			keys := indexedTerms(name + " " + row.str("title") + " " + row.str("period"))
+			if slices.ContainsFunc(terms, func(term string) bool { return !keys[term] }) {
+				continue
 			}
-			item.addSource(s)
-		}
-		if len(item.Sources) == 2 {
-			for _, field := range []struct{ key, label, reference string }{{"claimed", "Valeur déclarée", "statement"}, {"observed", "Valeur publiée", "reference"}} {
-				if value := row.str(field.key); value != "" {
-					item.Facts = append(item.Facts, answerFact{Label: field.label, Value: value, Unit: row.str("unit"), Period: row.str("period"), SourceID: id + "-" + field.reference})
-				}
+			subject, speaker := indexedTerms(row.str("title")), indexedTerms(name)
+			if slices.ContainsFunc(terms, func(term string) bool { return subject[term] && !speaker[term] }) {
+				selected = append(selected, row)
 			}
 		}
-		result.Results = append(result.Results, item)
-		result.finish(1, "Cette déclaration a fait l’objet d’un rapprochement documenté. Le périmètre et les sources figurent dans la fiche.")
+	}
+	if len(selected) > 1 {
+		result.describe("ambigu", "declaration_a_preciser", "Plusieurs relevés correspondent. Indiquez la déclaration ou son identifiant.")
 		return nil
 	}
-	result.describe("hors-perimetre", "affirmation_non_examinee", "Aucune vérification publiée ne correspond à cette formulation. Donnez l’identifiant d’une vérification ou la déclaration exacte.")
+	if len(selected) == 0 {
+		result.describe("hors-perimetre", "affirmation_non_examinee", "Aucune vérification publiée ne correspond à cette formulation. Donnez l’identifiant d’une vérification ou la déclaration exacte.")
+		return nil
+	}
+	row := selected[0]
+	id := row.str("id")
+	item := newAnswerItem(id, row.str("title"), result.Coverage.URL)
+	item.Summary, item.Author, item.Status = answerText(row.str("context"), 720), row.str("speaker"), row.str("assessment")
+	item.Date, item.Kind = row.str("date"), "publication"
+	for _, key := range []string{"statement", "reference"} {
+		var ref record
+		if json.Unmarshal(row[key], &ref) != nil {
+			continue
+		}
+		source := answerSource{ID: id + "-" + key, Document: ref.str("title"), URL: answerDocumentURL(ref.str("url")), Publication: ref.str("date"), Passage: row.str("period")}
+		if key == "statement" {
+			source.Passage = row.str("quote")
+		}
+		item.addSource(source)
+	}
+	if len(item.Sources) == 2 {
+		if value := row.str("claimed"); value != "" && !observedOnly {
+			item.Facts = append(item.Facts, answerFact{Label: "Valeur déclarée", Value: value, Unit: row.str("unit"), Period: row.str("period"), SourceID: id + "-statement"})
+		}
+		if value := row.str("observed"); value != "" {
+			item.Facts = append(item.Facts, answerFact{Label: "Valeur publiée", Value: value, Unit: row.str("unit"), Period: row.str("period"), SourceID: id + "-reference"})
+		}
+	}
+	result.Results = append(result.Results, item)
+	result.finish(1, "Cette déclaration a fait l’objet d’un rapprochement documenté. Le périmètre et les sources figurent dans la fiche.")
+	if observedOnly && len(item.Facts) == 0 {
+		result.describe("partiel", "valeur_officielle_indisponible", "Le relevé est identifié. La valeur officielle ou sa source manque dans cette édition.")
+	}
 	return nil
 }

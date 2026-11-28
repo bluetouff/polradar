@@ -1,8 +1,10 @@
 import json
 from pathlib import Path
 import runpy
+import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 BENCH = runpy.run_path(str(ROOT / "scripts/test-assistant-codex.py"))
@@ -149,13 +151,29 @@ class AssistantBenchmark(unittest.TestCase):
         self.assertTrue(report["reussi"])
         swapped = answer("documente", ("11 décembre 2026", [page]), ("24 novembre 2026", [event]))
         self.assertFalse(BENCH["score"](case, swapped, [call(args, {"publication": row})], REVISIONS)["reussi"])
+
+        recorded = {
+            "id": args["id"],
+            "chiffres": [
+                {"libelle": "Date de l’événement", "valeur": row["evenement"],
+                 "sourceId": "ed-src-ff5018354e92a975326f"},
+                {"libelle": "Date de publication sur Polradar", "valeur": row["date"],
+                 "sourceId": "polradar-breve:veille-ff5018354e92a975326f"},
+            ],
+            "sources": [{"url": event}, {"url": page}],
+        }
+        direct = {**call({}, {"etat": "documente", "intention": "breve", "resultats": [recorded]}),
+                  "tool": "polradar_answer"}
+        self.assertTrue(BENCH["score"](case, said, [direct], REVISIONS)["reussi"])
+        recorded["chiffres"][0]["sourceId"] = recorded["chiffres"][1]["sourceId"]
+        self.assertFalse(BENCH["supports"](case, direct))
         self.assertFalse(BENCH["supports"](case, call({**args, "id": "autre-breve"}, {"publication": row})))
         row["evenement"] = "2026-11-23"
         self.assertFalse(BENCH["supports"](case, call(args, {"publication": row})))
 
     def test_elabe_allows_any_exact_scenario_of_the_confirmed_survey(self):
         case = CASES["elabe-terrain"]
-        notice, = case["sources"]
+        notice, first_page = case["sources"]
         row = {
             "surveyId": "elabe-2026-08-26", "noticeSource": "notice-elabe-2026-08-29",
             "published": "2026-08-29", "fieldworkStart": "2026-08-26", "fieldworkEnd": "2026-08-28",
@@ -164,8 +182,99 @@ class AssistantBenchmark(unittest.TestCase):
         seen = call(args, {"publication": row, "source": {"url": notice}})
         said = answer("documente", ("Non", [notice]), ("26 août 2026", [notice]), ("28 août 2026", [notice]))
         self.assertTrue(BENCH["score"](case, said, [seen], REVISIONS)["reussi"])
+        for reference, matches in (
+            (first_page, True), (notice + "#page=2", False),
+            ("https://exemple.invalid/notice.pdf#page=1", False),
+        ):
+            with self.subTest(reference=reference):
+                cited = answer("documente", ("Non", [reference]), ("26 août 2026", [notice]),
+                               ("28 août 2026", [notice]))
+                report = BENCH["score"](case, cited, [seen], REVISIONS)
+                self.assertEqual(report["reussi"], matches)
+                self.assertEqual(report["citations_donnees"], 3)
+                self.assertEqual(report["citations_sans_reference"], 0 if matches else 1)
+        wrong_date = answer("documente", ("Non", [first_page]), ("27 août 2026", [first_page]),
+                            ("28 août 2026", [first_page]))
+        self.assertFalse(BENCH["score"](case, wrong_date, [seen], REVISIONS)["reussi"])
         row["surveyId"] = "autre-enquete"
         self.assertFalse(BENCH["supports"](case, seen))
+
+    def test_inflation_unit_keeps_the_variation_and_frequency_distinct(self):
+        case = CASES["inflation-unite"]
+        source, = case["sources"]
+        row = {"unit": "%", "frequency": "M", "filters": {"unit": "RCH_A"}, "dataset": "prc_hicp_minr"}
+        seen = call({"collection": "economie", "id": "inflation"},
+                    {"publication": row, "links": {"table": source}})
+        correct = answer("documente", ("% (variation sur douze mois)", [source]), ("Mensuelle", [source]))
+        self.assertTrue(BENCH["score"](case, correct, [seen], REVISIONS)["reussi"])
+        for unit, frequency in (
+            ("points de pourcentage", "Mensuelle"),
+            ("% (variation sur six mois)", "Mensuelle"),
+            ("% (variation sur douze mois)", "Annuelle"),
+            ("12 %", "Mensuelle"),
+        ):
+            with self.subTest(unit=unit, frequency=frequency):
+                incorrect = answer("documente", (unit, [source]), (frequency, [source]))
+                self.assertFalse(BENCH["score"](case, incorrect, [seen], REVISIONS)["reussi"])
+        row["filters"]["unit"] = "RCH_M"
+        self.assertFalse(BENCH["score"](case, correct, [seen], REVISIONS)["reussi"])
+
+    def test_execution_errors_are_reported_without_trace_content(self):
+        case = CASES["inflation-unite"]
+        for failure, reason in (
+            (subprocess.TimeoutExpired(["private-command"], 55), "delai_client"),
+            (OSError("private-path"), "lancement_client"),
+        ):
+            with self.subTest(reason=reason), patch.object(subprocess, "run", side_effect=failure):
+                report = BENCH["evaluate"](case, "model", {}, BENCH["PUBLIC"], REVISIONS)
+                self.assertEqual(report["motif_execution"], reason)
+                self.assertFalse(report["reussi"])
+                self.assertEqual(report["faits_attendus"], 2)
+                self.assertNotIn("private-", json.dumps(report))
+        with patch.object(subprocess, "run", return_value=subprocess.CompletedProcess(["private-command"], 1)):
+            report = BENCH["evaluate"](case, "model", {}, BENCH["PUBLIC"], REVISIONS)
+            self.assertEqual(report["motif_execution"], "sortie_client")
+            self.assertNotIn("private-", json.dumps(report))
+
+    def test_execution_diagnostics_cover_incomplete_and_invalid_responses(self):
+        case = CASES["inflation-unite"]
+        for trace, reason in (
+            (b'{"type":"turn.started"}', "trace_incomplete"),
+            (b'[]', "trace_invalide"),
+            (b'{"type":"item.completed","item":{"type":"mcp_tool_call","server":"another"}}', "action_hors_recette"),
+            (b'{"type":"turn.completed","usage":{}}', "reponse_invalide"),
+        ):
+            def run(command, *, stdout, **_):
+                stdout.write(trace)
+                return subprocess.CompletedProcess(command, 0)
+
+            with self.subTest(reason=reason), patch.object(subprocess, "run", side_effect=run):
+                report = BENCH["evaluate"](case, "model", {}, BENCH["PUBLIC"], REVISIONS)
+                self.assertEqual(report["motif_execution"], reason)
+                self.assertFalse(report["reussi"])
+                self.assertNotIn(trace.decode(), json.dumps(report))
+
+    def test_summary_keeps_unavailable_tours_in_the_denominators(self):
+        results = [
+            {"reussi": True, "duree_s": 9, "appels_mcp": 2, "faits_attendus": 2,
+             "faits_conformes": 2, "faits_corrects_cites": 2, "citations_donnees": 2, "citations_sans_reference": 0},
+            {"reussi": False, "duree_s": 15, "appels_mcp": 4, "faits_attendus": 2,
+             "faits_conformes": 2, "faits_corrects_cites": 1, "citations_donnees": 2, "citations_sans_reference": 1},
+            {"reussi": False, "execution": "indisponible", "motif_execution": "delai_client",
+             "faits_attendus": 2, "duree_s": 55},
+        ]
+        summary = BENCH["summarize"](results)
+        self.assertEqual(summary["reussis"], 1)
+        self.assertEqual(summary["cas"], 3)
+        self.assertEqual(summary["tours_exploitables"], 2)
+        self.assertEqual(summary["tours_indisponibles"], 1)
+        self.assertEqual(summary["motifs_execution"], {"delai_client": 1})
+        self.assertEqual(summary["faits_attendus"], 6)
+        self.assertEqual(summary["faits_corrects_cites"], 3)
+        self.assertEqual(summary["precision_citations"], 0.75)
+        self.assertEqual(summary["latence_mediane_s"], 12)
+        self.assertEqual(summary["appels_mcp_medians"], 3)
+        self.assertIsNone(BENCH["summarize"](results[-1:])["precision_citations"])
 
     def test_turn_rejects_wrong_server_and_malformed_answers(self):
         with tempfile.TemporaryDirectory() as directory:

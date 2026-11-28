@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import { questions, questionThemes } from '../lib/questions';
+import { questionThemes } from '../lib/questions';
 import { candidates } from '../lib/data';
 import { searchKinds } from '../lib/search-kinds';
 import { searchEntries } from '../lib/search';
@@ -20,13 +20,23 @@ const range = pageRange(current.length, page);
 const years = [...new Set(entries.map((entry) => entry.year).filter(Boolean))]
   .sort()
   .reverse();
-const examples = questions.filter(({ id }) =>
-  [
-    'retraites-conditions-depart',
-    'soins-de-proximite',
-    'fiscalite-csg-salaires',
-  ].includes(id),
-);
+const examples = [
+  {
+    question: 'Que proposent les candidats sur les retraites ?',
+    href: '/questions/retraites-conditions-depart/',
+    icon: 'exchange',
+  },
+  {
+    question: 'Quel est le droit en vigueur sur le chiffrement ?',
+    href: '/numerique/ce-qui-changerait/',
+    icon: 'source',
+  },
+  {
+    question: 'Quel est l’objet du scrutin n° 9916 sur la cybersécurité ?',
+    href: '/votes/recherche/',
+    icon: 'vote',
+  },
+];
 const recent = current
   .filter((entry) => entry.type === 'source' && entry.date)
   .sort(
@@ -51,7 +61,7 @@ const recent = current
         maxlength="200"
         type="search"
         name="q"
-        placeholder="Ex. prix de l’électricité ou que proposent les candidats ?"
+        placeholder="Ex. âge légal de départ"
         autocomplete="off"
         aria-describedby="search-privacy"
       />
@@ -111,7 +121,7 @@ const recent = current
       </div>
     </details>
   </form>
-  <AnswerResults />
+  <AnswerResults queryId="search-query" catalogueId="resultats" />
   <section
     id="search-discovery"
     class="search-discovery"
@@ -121,13 +131,18 @@ const recent = current
     <div>
       <h2 id="search-discovery-title">Des questions pour commencer</h2>
       <ul class="search-examples">
-        {examples.map(({ title, href }) => (
+        {examples.map(({ question, href, icon }) => (
           <li>
-            <a href={href}>
-              <Icon name="exchange" />
-              {title}
+            <a href={href} data-example-fallback>
+              <Icon name={icon} />
+              <span>{question}</span>
               <span aria-hidden="true">↗</span>
             </a>
+            <button type="button" data-search-example={question} hidden>
+              <Icon name={icon} />
+              <span>{question}</span>
+              <Icon name="arrow" />
+            </button>
           </li>
         ))}
       </ul>
@@ -255,8 +270,14 @@ const recent = current
 <style>
   .search-workbench {
     max-width: 56rem;
-    padding-top: 0;
-    border: 0;
+    margin-block-start: 0.9rem;
+    padding: clamp(0.75rem, 2vw, 1.15rem);
+    border: 1px solid var(--line);
+    border-radius: var(--surface-radius);
+    background: var(--sheet);
+  }
+  .search-workbench .reader-options {
+    margin-block-end: 0;
   }
   .query-caption {
     display: block;
@@ -266,6 +287,7 @@ const recent = current
   }
   .query-line input {
     flex: 1;
+    min-inline-size: 0;
     min-height: 3rem;
     font: 1rem var(--sans);
   }
@@ -300,6 +322,7 @@ const recent = current
     margin: 0;
   }
   .search-examples a,
+  .search-examples button,
   .discovery-topics a,
   .search-links a,
   .search-links :global(button) {
@@ -308,10 +331,23 @@ const recent = current
     gap: 0.45rem;
     min-height: var(--target-size);
   }
-  .search-examples a {
-    padding-block: 0.35rem;
+  .search-examples :is(a, button) {
+    inline-size: 100%;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.65rem;
+    padding: 0.55rem 0.2rem;
+    border: 0;
     border-block-end: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    text-align: start;
     text-decoration-thickness: 1px;
+    line-height: 1.45;
+  }
+  .search-examples button:hover {
+    background: var(--light);
+    text-decoration: underline;
   }
   .search-links {
     display: flex;

@@ -341,3 +341,125 @@ test('les liens du catalogue gardent le parcours utilisable sans JavaScript', as
     await context.close();
   }
 });
+
+test('un exemple demande une réponse en un seul geste et garde le catalogue accessible', async ({
+  page,
+}) => {
+  const question = 'Que proposent les candidats sur les retraites ?';
+  const posted: unknown[] = [];
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.route('**/api/v1/reponse', async (route) => {
+    posted.push(route.request().postDataJSON());
+    await route.fulfill({
+      json: {
+        versionContrat: 1,
+        revisionDuSite: revision,
+        donnees: {
+          intention: 'proposition',
+          etat: 'partiel',
+          titre: 'Retraites dans les programmes',
+          explication: 'Une partie des propositions indexées est affichée.',
+          couverture: { total: 6, perimetre: 'Mesures sur les retraites' },
+          resultats: [
+            {
+              titre: 'Abroger la réforme des retraites de 2023',
+              url: '/mesures/place-publique-abroger-reforme-retraites-2023/',
+            },
+          ],
+        },
+      },
+    });
+  });
+  await page.goto('/recherche/');
+  const query = page.getByRole('searchbox');
+  const example = page.getByRole('button', { name: question });
+  await example.focus();
+  await example.press('Enter');
+  await expect(query).toHaveValue(question);
+  await expect(
+    page.getByRole('heading', { name: 'Retraites dans les programmes' }),
+  ).toBeFocused();
+  await expect(
+    page.getByText('Réponse partielle', { exact: true }),
+  ).toBeVisible();
+  expect(posted).toEqual([{ question }]);
+  await page
+    .getByRole('button', { name: 'Voir les résultats du catalogue' })
+    .click();
+  await expect(page.locator('#resultats')).toBeFocused();
+  await expect(page.locator('#search-results')).toContainText(/retraites/i);
+  await page.getByRole('button', { name: 'Modifier la question' }).click();
+  await expect(query).toBeFocused();
+  await expect(page).toHaveURL(/\/recherche\/$/);
+});
+
+test('la preuve d’une date ouvre la source associée sans réinitialiser la recherche', async ({
+  page,
+}) => {
+  const question =
+    'Quand a lieu la réunion publique à Lille avec Selma Labib ?';
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.route('**/api/v1/reponse', (route) =>
+    route.fulfill({
+      json: {
+        versionContrat: 1,
+        revisionDuSite: revision,
+        donnees: {
+          intention: 'breve',
+          etat: 'documente',
+          titre: 'Brèves de campagne',
+          resultats: [
+            {
+              titre:
+                'Réunion publique à Lille, avec Selma Labib et Gaël Quirante',
+              url: '/breves/veille-ff5018354e92a975326f/',
+              sources: [
+                {
+                  id: 'breve',
+                  document: 'Brève Polradar',
+                  url: 'https://polradar.fr/breves/veille-ff5018354e92a975326f/',
+                },
+                {
+                  id: 'annonce',
+                  document: 'Annonce de la réunion',
+                  url: 'https://npa-revolutionnaires.org/articles/reunion-publique-a-lille-avec-selma-labib-et-gael-quirante',
+                  passage: 'Vendredi 11 décembre à 19 h',
+                },
+              ],
+              chiffres: [
+                {
+                  libelle: 'Date de l’événement',
+                  valeur: '2026-12-11',
+                  sourceId: 'annonce',
+                },
+              ],
+            },
+          ],
+        },
+      },
+    }),
+  );
+  await page.goto('/recherche/');
+  const input = page.getByRole('searchbox');
+  await input.fill(question);
+  await input.press('Enter');
+  const panel = page.locator('#answer-panel');
+  await expect(panel.locator('time[datetime="2026-12-11"]')).toHaveText(
+    '11 décembre 2026',
+  );
+  await expect(page.getByText('Vendredi 11 décembre à 19 h')).toBeHidden();
+  const proof = panel.getByRole('button', {
+    name: 'Voir la source : Date de l’événement',
+  });
+  await proof.focus();
+  await proof.press('Enter');
+  await expect(panel.locator('#answer-source-0-1')).toBeFocused();
+  await expect(
+    panel.getByRole('link', { name: /Annonce de la réunion/ }),
+  ).toBeVisible();
+  await expect(input).toHaveValue(question);
+  await expect(page).toHaveURL(/\/recherche\/$/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    360,
+  );
+});

@@ -97,6 +97,7 @@ type documentaryAnswer struct {
 type answerRoute struct{ title, scope, path, action string }
 
 var answerRoutes = map[string]answerRoute{
+	"breve":        {"Brèves de campagne", "Dates et sources des brèves publiées par Polradar", "/breves/", "Consulter les brèves de campagne"},
 	"proposition":  {"Propositions documentées", "Fiches courantes de campagne, de parti et d’orientation", "/recherche/", "Consulter le catalogue des propositions"},
 	"comparaison":  {"Comparer des propositions", "Questions et positions documentées dans la grille comparative", "/comparer/", "Ouvrir le comparateur"},
 	"source":       {"Sources et passages", "Sources associées aux fiches et catalogue documentaire", "/sources/", "Consulter le catalogue des sources"},
@@ -276,10 +277,12 @@ func answerIntent(text string, people []candidate, ballot string) string {
 	switch {
 	case answerHas(text, "qui va gagner", "qui gagnera", "qui sera elu", "prevoir le vainqueur", "predire le vainqueur"):
 		return "inconnue"
-	case answerHas(text, "verifie", "verifier", "est ce vrai", "est il vrai", "affirmation"):
+	case asksPublishedVerificationValue(text) || answerHas(text, "verifie", "verifier", "est ce vrai", "est il vrai", "affirmation"):
 		return "verification"
 	case answerHas(text, "simuler", "simulation", "simulateur"):
 		return "simulation"
+	case asksBrief(text) && ballot == "":
+		return "breve"
 	case ballot != "" || answerHas(text, "scrutin", "scrutins", "a vote", "ont vote", "quels votes"):
 		return "scrutin"
 	case answerHas(text, "sondage", "sondages", "scenarios", "terrain") || answerHas(text, "opinionway", "ifop", "ipsos"):
@@ -333,6 +336,8 @@ func (c *snapshot) answer(a answerArgs) (any, bool, error) {
 	switch intent {
 	case "proposition", "source":
 		err = c.answerProposals(&result, a.Question, topic, people)
+	case "breve":
+		err = c.answerBriefs(&result, a.Question, topic, people)
 	case "comparaison":
 		err = c.answerComparison(&result, topic, people, a.Question)
 	case "scrutin":
