@@ -140,10 +140,9 @@ jobs:
           name: validated-site
           path: artifacts
       - id: provenance
-        if: ${{ hashFiles('artifacts/site-segments.json') != '' }}
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
-          subject-path: artifacts/site-segments.json
+          subject-path: ${{ hashFiles('artifacts/site-segments.json') != '' && 'artifacts/site-segments.json' || 'artifacts/site.tar.gz' }}
       - name: Publish once per commit
         working-directory: artifacts
         env:
@@ -154,15 +153,19 @@ jobs:
         run: |
           set -euo pipefail
           if [[ -f site-segments.json ]]; then
-            cp -- "$ATTESTATION" site-segments.sigstore.json
-            gh attestation verify site-segments.json --bundle site-segments.sigstore.json \
-              --repo "$GH_REPO" --signer-workflow "$GH_REPO/.github/workflows/site.yml" \
-              --source-ref refs/heads/main --source-digest "$SOURCE_SHA" --deny-self-hosted-runners
-            site_assets=(site-segments.json site-segments.sigstore.json site-segment-*.tar.gz)
+            subject=site-segments.json
+            bundle=site-segments.sigstore.json
+            site_assets=("$subject" "$bundle" site-segment-*.tar.gz)
           else
             sha256sum --check site.sha256
-            site_assets=(site.tar.gz site.sha256)
+            subject=site.tar.gz
+            bundle=site.sigstore.json
+            site_assets=("$subject" "$bundle" site.sha256)
           fi
+          cp -- "$ATTESTATION" "$bundle"
+          gh attestation verify "$subject" --bundle "$bundle" \
+            --repo "$GH_REPO" --signer-workflow "$GH_REPO/.github/workflows/site.yml" \
+            --source-ref refs/heads/main --source-digest "$SOURCE_SHA" --deny-self-hosted-runners
           sha256sum --check polradar-goaccess.sha256
           sha256sum --check corpus-v1.sha256
           node --input-type=module -e "import { checkPollPublication } from '../src/lib/poll-publication.mjs'; checkPollPublication();"

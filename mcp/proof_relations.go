@@ -16,9 +16,10 @@ type documentaryNode struct {
 }
 
 type documentaryGraph struct {
-	relations []json.RawMessage
-	byID      map[string]int
-	byNode    map[string][]int
+	relations       []json.RawMessage
+	byID            map[string]int
+	byNode          map[string][]int
+	lawPublications []int
 }
 
 func collectionIDLimit(name string) int {
@@ -68,6 +69,9 @@ func (c *snapshot) proofGraph(file string) (*documentaryGraph, error) {
 			return nil, invalidCorpus
 		}
 		graph.byID[id] = i
+		if target.Type == "droit-en-vigueur" && relation.str("type") == "comparaison-droit" {
+			graph.lawPublications = append(graph.lawPublications, i)
+		}
 		nodes := [4]string{origin.ID, target.ID, origin.measureAlias(), target.measureAlias()}
 		for position, node := range nodes {
 			if node != "" && !slices.Contains(nodes[:position], node) {
