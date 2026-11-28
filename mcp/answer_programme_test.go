@@ -71,6 +71,11 @@ func TestPublishedProgrammesCandidatsPrioritaires(t *testing.T) {
 		{"Que propose David Lisnard pour libérer le foncier public ?", "lisnard", "lisnard-densifier-liberer-foncier-public", "lisnard-entretien-logement-2025"},
 		{"Que propose Raphaël Glucksmann sur les salaires des enseignants ?", "glucksmann", "glucksmann-revaloriser-salaire-enseignants-10-25", "glucksmann-franc-jeu-salaires-2026"},
 		{"Que propose Édouard Philippe pour l’installation des médecins ?", "philippe", "philippe-reguler-installation-medecins-si-echec", "philippe-sante-2026"},
+		{"Les 400 000 logements par an de Nicolas Dupont-Aignan incluent-ils les maisons à un euro ?", "dupont-aignan", "dupont-aignan-objectif-400000-logements-renoves-construits", "dupont-aignan-pap-novembre-2026-objectif-400000-logements-renoves-construits"},
+		{"Quel critère de durée de travail Fabien Roussel soutient-il pour régulariser les travailleurs sans papiers ?", "roussel", "roussel-regle-six-mois-travail-titre-sejour", "roussel-lci-novembre-2026-regle-six-mois-travail-titre-sejour"},
+		{"Que propose Raphaël Glucksmann pour former les jeunes à l’intelligence artificielle ?", "glucksmann", "glucksmann-former-jeunes-utilisation-ia", "glucksmann-20261102-video-522"},
+		{"Quelle durée du travail annuelle Bruno Retailleau propose-t-il pour la fonction publique ?", "retailleau", "retailleau-video-1623-heures-fonction-publique", "retailleau-video-au1v0vvornu-3979"},
+		{"Que propose David Lisnard pour l’éveil musical des enfants ?", "lisnard", "lisnard-video-projet-national-eveil-musical", "lisnard-video-yybwoq-pzzo-2568"},
 	} {
 		t.Run(row.person, func(t *testing.T) {
 			result := answerThroughTransports(t, h, row.question, corpus.commit)
