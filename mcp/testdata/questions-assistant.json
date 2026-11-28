@@ -301,6 +301,34 @@
             "/auteur": "Jean-Luc Mélenchon",
             "/beneficiaires": "Les élèves, en priorité en maternelle et dans les réseaux d’éducation prioritaire."
           }
+        },
+        {
+          "outil": "polradar_answer",
+          "arguments": {},
+          "attendus": {
+            "/etat": "documente",
+            "/intention": "proposition",
+            "/resultats/0": {
+              "id": "melenchon-education-2",
+              "versionId": "melenchon-education-2-v3",
+              "auteur": "Jean-Luc Mélenchon",
+              "url": "https://polradar.fr/mesures/melenchon-education-2/#version-3"
+            },
+            "/resultats/0/chiffres/*": {
+              "libelle": "Bénéficiaires",
+              "valeur": "Les élèves, en priorité en maternelle et dans les réseaux d’éducation prioritaire.",
+              "sourceId": "polradar-fiche:melenchon-education-2"
+            },
+            "/resultats/0/sources/*": {
+              "id": "polradar-fiche:melenchon-education-2",
+              "url": "https://polradar.fr/mesures/melenchon-education-2/#version-3"
+            },
+            "/resultats/0/sources/0": {
+              "id": "lfi-school",
+              "passage": "Chapitre 2, « Reconstruire une école globale pour l’égalité et l’émancipation », point sur le nombre d’élèves par classe",
+              "url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre2#:~:text=R%C3%A9duire%20partout%20les%20effectifs%20par%20classe"
+            }
+          }
         }
       ]
     },

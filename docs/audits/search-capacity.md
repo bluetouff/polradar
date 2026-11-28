@@ -1,0 +1,107 @@
+# Capacité de recherche, publication et MCP
+
+Relevé du 28 novembre 2026. Les requêtes publiques ont observé le site `830c631` et le service MCP `b526d49`. Le profil de publication et les simulations de recherche utilisent la recette `5eb1a86`, avec 9 560 entrées et le même SHA-256 pour l’index de recherche que le site public observé. [Révisions servies](https://polradar.fr/api/v1/corpus) · [État de référence](next-level-baseline.md)
+
+## Le coût de recherche se voit déjà au premier usage
+
+Le formulaire charge l’index général au premier filtrage qui le nécessite. Il vérifie le SHA-256 annoncé dans le HTML avant de décoder le JSON. Les filtres et les frappes suivantes utilisent ce même index. Le traitement s’effectue sur le fil principal du navigateur. La première recherche non vide calcule les jetons des fiches traversées et les garde dans une `WeakMap`. Les suivantes repartent des entrées, filtrent, évaluent les correspondances et trient les résultats avant d’en afficher 12. Une question validée peut aussi appeler la réponse documentaire Go. [Formulaire](../../src/scripts/search.ts) · [Catalogue](../../src/scripts/catalogue.ts) · [Recherche lexicale](../../src/lib/features.mjs) · [Vérification des données](../../src/scripts/ui.ts)
+
+En Chromium à 390 × 844, une session neuve n’a émis aucun appel API au chargement. La saisie de « retraites » a déclenché un seul GET de l’index. Son corps pesait **6 524 664 octets** avant et après décodage. La requête annonçait la prise en charge de la compression. La réponse observée donnait cette longueur et aucun `Content-Encoding`. Sur les mêmes octets, gzip au niveau 6 produit **1 004 760 octets** localement. Le rapport de taille montre la marge de transport. La lecture et le calcul des jetons gardent leur coût même avec un transport compressé. [Index public](https://polradar.fr/api/recherche.json)
+
+|         Entrées | Index brut | Décodage JSON médian | Premier filtrage médian | Filtrage à chaud p50 / p95 |
+| --------------: | ---------: | -------------------: | ----------------------: | -------------------------: |
+|   9 560 réelles |    6,52 Mo |               9,7 ms |                  320 ms |               10,6 / 28 ms |
+| 20 000 simulées |   13,81 Mo |              28,2 ms |                  618 ms |             16,6 / 63,3 ms |
+| 50 000 simulées |   34,79 Mo |              52,5 ms |                1 377 ms |              45,1 / 123 ms |
+
+Mesure sur macOS arm64, Node 26.11.1 et le vrai `filterEntries`. Les volumes simulés répètent les lignes dans l’ordre et distinguent les identifiants et URL des copies. Leurs titres, textes et facettes restent identiques. Quatre décodages recréent les objets pour les mesures à froid sur « retraites ». Les 42 mesures chaudes alternent sept requêtes courtes, naturelles, absentes et à préfixe. Les percentiles utilisent le rang supérieur. Le test isole le coût CPU du filtrage et le décodage JSON. Le réseau, le hachage, le rendu et les performances sur téléphone réel restent à mesurer. La duplication donne un ordre de grandeur du coût à volume croissant, avec la distribution de vocabulaire de l’édition connue.
+
+## Le TAR devance les plafonds d’indexation
+
+| Ressource de la recette                 |             Taille |            Plafond | Occupation |
+| --------------------------------------- | -----------------: | -----------------: | ---------: |
+| TAR décompressé                         | 443 760 640 octets | 536 870 912 octets |     82,7 % |
+| Archive gzip                            |  52 037 692 octets |  67 108 864 octets |     77,5 % |
+| Fichiers                                |             12 589 |             20 000 |     62,9 % |
+| Plus grand membre, `api/recherche.json` |   6 524 664 octets |  10 485 760 octets |     62,2 % |
+| Corpus MCP reconstitué                  |  15 375 488 octets |  67 108 864 octets |     22,9 % |
+
+Le premier plafond d’archive à préparer est le TAR. Les 6 963 pages directes observées sous `mesures/` occupent en moyenne 24 431 octets TAR par page, en incluant l’en-tête et l’arrondi. En gardant cette moyenne et les autres surfaces constantes, environ **515 pages supplémentaires** atteignent le seuil d’action existant de 85 %. Environ **3 811 pages** consomment la marge jusqu’au plafond. Leur ajout réel entraîne aussi des mises à jour de listes, d’index et d’exports. Pour l’index JSON seul, son poids moyen actuel l’amène au plafond de 10 Mio vers **15 360 entrées**. [Budgets et contrôles de publication](../capacite-publication.md) · [Limites du déployeur](../../deploy/pull-release.py)
+
+Le bloc `mesures/` représente 184,9 Mo de contenu. Les 794 pages et fichiers sous `recherche/` en représentent 31,9 Mo. Le lot suivant doit comparer le coût d’un repli statique plus compact avec celui de paquets de groupes immuables reliés par un manifeste signé ou attesté. Il faut conserver les URL existantes, les liens HTML, la vérification intégrale et la bascule atomique. Un suivi CI des octets TAR par famille permettra de vérifier les gains. [Production de l’archive](../../scripts/package-release.py)
+
+## MCP et relations à grande échelle
+
+Le cœur Go charge un instantané par édition et précalcule un index lexical par fiche. Une requête filtrée parcourt toujours les mesures, trie les correspondances et applique la pagination. Les sorties sont bornées à 25 fiches en recherche standard et 5 en mode preuves. Le chargement des relations crée une table de correspondance pour leur identifiant. Une recherche par identifiant de fiche, question ou version parcourt encore les arêtes. Le graphe de recette occupe 2,45 Mo sur son plafond de 8 Mio. L’index parlementaire occupe 4,15 Mo sur 6 Mio et son lecteur borne aussi le nombre d’actes à 18 000. [Recherche Go](../../mcp/corpus.go) · [Graphe de preuve](../../mcp/proof_relations.go) · [Index parlementaire](../../mcp/parlement_recherche.go)
+
+Le test `TestLocalSnapshotFootprint` a réussi en partant de deux archives réelles extraites, `2684877` et `5eb1a86`, avec `GOMEMLIMIT=136MiB`. Sur macOS, 64 recherches avec huit lecteurs ont donné **98 448 Kio RSS**, puis **152 656 Kio** avec les deux éditions en mémoire au changement de révision. Ce dernier relevé représente environ 149 Mio. L’unité Zen fixe `MemoryMax=192M`. Le relevé local appelle une recette à deux éditions sous le même cgroup Linux dès que la croissance consomme cette marge. [Test de bascule](../../mcp/footprint_test.go) · [Unité systemd](../../mcp/deploy/polradar-mcp.service)
+
+Conserver les fiches, documents, versions et preuves comme objets d’identifiant stable. Un index inverse Go peut distribuer les candidats par terme, thème et auteur et des listes d’adjacence peuvent retrouver directement les relations incidentes à une fiche, une question ou une version. Le classement final et les citations restent déterministes et épinglés à l’édition de la requête. Le besoin d’un moteur sémantique se mesure ensuite sur les échecs résiduels du banc indépendant.
+
+## Signaux SEO
+
+La recette contient **10 275 URL distinctes** dans son sitemap général de **1 221 150 octets**. Le build rend les pages et liens en HTML, met les canoniques et remplit `lastmod` quand une date éditoriale est disponible. Les listes interactives de recherche sont hors sitemap, marquées `noindex,follow`, et `robots.txt` exclut `/recherche/`. La règle robots empêche Googlebot de lire la balise sur ces URL. Les fiches canoniques doivent rester découvrables dans les chemins HTML de thèmes, candidatures et documents, ainsi que dans le sitemap. [Sitemap public](https://polradar.fr/sitemap.xml) · [Règles publiques](https://polradar.fr/robots.txt) · [Limites des sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) · [Lecture de noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing)
+
+À cette taille, Google recommande de surveiller le crawl si de nombreuses pages changent rapidement et de se concentrer sur les URL uniques. Les signaux publics établissent les possibilités de découverte et les règles déclarées. La couverture réelle se contrôle via Indexation des pages, Statistiques d’exploration et un échantillon d’URL inspectées dans Search Console. [Budget d’exploration selon Google](https://developers.google.com/crawling/docs/crawl-budget)
+
+## Décision pour le prochain palier
+
+1. **À l’approche de 85 % du TAR**. Mettre une recette de croissance en CI qui multiplie ensemble pages, index et relations. Suivre les groupes qui grossissent. Comparer les gains du repli statique et des groupes de publication sur le même inventaire d’URL.
+2. **Recherche Web**. Générer un index inversé versionné à la construction. Le manifeste épingle l’édition et les empreintes, les blocs de termes et facettes sélectionnent des identifiants, un Worker classe la sélection et les notices utiles viennent par blocs compacts. Les mots restent saisis et évalués dans le navigateur. Les documents et preuves détaillées gardent leurs URL stables. Avant généralisation, comparer au moteur actuel sur l’intégralité du banc lexical et un jeu indépendant. À 50 000 entrées, viser un p95 CPU d’au plus 50 ms à chaud sur le profil de recette, moins de 500 Kio compressés pour une recherche simple sur un cache vide, et aucun blocage du fil principal supérieur à 50 ms imputable au filtrage.
+3. **MCP et relations**. Publier les mesures p95 et de mémoire avec huit lecteurs, une rotation entre deux éditions et des graphes plus denses. Employer les index de candidats ou d’adjacence dès qu’un test de croissance montre une hausse régulière des temps de requête. Pour décider d’une montée de capacité, exiger une bascule validée sous 85 % du plafond mémoire Linux et avec la parité des faits et des références.
+
+La garde du lot évite de filtrer les anciennes frappes à réception de l’index. Un essai Chromium instrumenté retarde le chargement et déclenche douze saisies. Le catalogue appelait le filtre douze fois auparavant et l’appelle une fois sur la saisie finale avec le correctif. La migration pourra avancer par famille et garder le chemin existant comme repli jusqu’à la parité. L’index par termes donne au navigateur un moyen de charger peu de données pour une recherche transverse. Partitionner le seul JSON par thème multiplierait les lectures dès qu’une requête traverse les thèmes.
+
+## Reproduction des mesures locales
+
+Depuis le worktree, construire l’édition souhaitée avec `npm run build`. Les mesures ci-dessus utilisent les fichiers de la recette `5eb1a86`. Le test de filtrage n’écrit aucun fichier et conserve les volumes simulés en mémoire.
+
+```sh
+node --expose-gc --input-type=module <<'JS'
+import { readFileSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
+import { filterEntries } from './src/lib/features.mjs';
+
+const raw = readFileSync('dist/api/recherche.json', 'utf8');
+const base = JSON.parse(raw);
+const queries = [
+  'retraites', 'logement', 'Référendum constituant',
+  'Qui propose de supprimer la CSG sur les salaires ?',
+  'effectifs par classe', 'privacy termes absents du corpus xyzvvx', 'écolog',
+];
+const percentile = (values, p) =>
+  [...values].sort((a, b) => a - b)[Math.ceil(values.length * p) - 1];
+console.log({ raw: Buffer.byteLength(raw), gzip: gzipSync(raw).length });
+for (const size of [base.length, 20000, 50000]) {
+  const index = size === base.length ? raw : JSON.stringify(Array.from({ length: size }, (_, i) => {
+    const row = base[i % base.length];
+    const copy = Math.floor(i / base.length);
+    return copy ? { ...row, id: row.id + ':bench:' + copy, url: row.url + '#bench-' + copy } : row;
+  }));
+  const parse = [], cold = [], warm = [];
+  let rows;
+  for (let i = 0; i < 4; i++) {
+    rows = undefined;
+    globalThis.gc();
+    let start = performance.now();
+    rows = JSON.parse(index);
+    parse.push(performance.now() - start);
+    start = performance.now();
+    filterEntries(rows, { q: 'retraites' });
+    cold.push(performance.now() - start);
+  }
+  for (const q of queries) filterEntries(rows, { q });
+  for (let i = 0; i < 6; i++) for (const q of queries) {
+    const start = performance.now();
+    filterEntries(rows, { q });
+    warm.push(performance.now() - start);
+  }
+  console.log({
+    size, bytes: Buffer.byteLength(index), parseP50: percentile(parse, .5),
+    coldP50: percentile(cold, .5), warmP50: percentile(warm, .5), warmP95: percentile(warm, .95),
+  });
+}
+JS
+```
+
+Après extraction contrôlée de deux archives et définition de `POLRADAR_PREVIOUS_SITE` et `POLRADAR_TEST_SITE` vers leurs répertoires, `GOMEMLIMIT=136MiB go -C mcp test -run '^TestLocalSnapshotFootprint$' -count=1 -v` mesure les phases de chargement, huit lecteurs et la rotation. Le plafond mémoire est à vérifier séparément sur Linux avec le cgroup du service. [Recette de croissance des archives](../capacite-publication.md#recette-isolée)

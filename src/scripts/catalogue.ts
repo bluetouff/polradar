@@ -109,8 +109,9 @@ export function catalogue<T>({
     try {
       const useInitial =
         !filters.size && pageRange(initialTotal, page).page === initial;
-      const filtered = useInitial ? null : select(await all(), filters);
+      const entries = useInitial ? null : await all();
       if (ticket !== generation) return;
+      const filtered = entries === null ? null : select(entries, filters);
       const range = pageRange(filtered?.length ?? initialTotal, page);
       results.replaceChildren(
         ...(filtered
