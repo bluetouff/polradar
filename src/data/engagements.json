@@ -2398,7 +2398,10 @@
       "retailleau-projet-2027-009",
       "retailleau-projet-2027-010",
       "retailleau-projet-2027-020",
-      "retailleau-projet-2027-045"
+      "retailleau-projet-2027-045",
+      "retailleau-programme-detail-n19",
+      "retailleau-programme-detail-n20",
+      "retailleau-programme-detail-n22"
     ],
     "scope": "campagne",
     "edition": "Campagne 2027",
@@ -2454,7 +2457,8 @@
       "retailleau-mesure-51",
       "retailleau-mesure-107",
       "retailleau-livret-immigration-2026",
-      "retailleau-projet-2027-003"
+      "retailleau-projet-2027-003",
+      "retailleau-projet-2027-039"
     ],
     "scope": "campagne",
     "edition": "Campagne 2027",
@@ -3597,7 +3601,9 @@
       "retailleau-projet-2027-026",
       "retailleau-projet-2027-029",
       "retailleau-ffb-2026-136",
-      "retailleau-ffb-2026-166"
+      "retailleau-ffb-2026-166",
+      "retailleau-programme-detail-n78",
+      "retailleau-programme-detail-n62"
     ],
     "scope": "campagne",
     "edition": "Campagne présidentielle 2027",
@@ -7437,7 +7443,7 @@
       "Mutualiser les achats hospitaliers et réduire les hospitalisations évitables",
       "Supprimer les salles de consommation à moindre risque"
     ],
-    "sources": ["groupe-rn-contre-budget-2027"],
+    "sources": ["groupe-rn-contre-budget-2027", "groupe-rn-france-entreprend"],
     "scope": "parti",
     "partyAuthor": "Groupe Rassemblement national",
     "edition": "Contre-budget parlementaire 2027, dossier d’octobre 2026",
@@ -9377,7 +9383,8 @@
     ],
     "sources": [
       "ecologistes-projet-2027-pdf",
-      "ecologistes-livret-travail-2026"
+      "ecologistes-livret-travail-2026",
+      "eco-enfance-pdf"
     ],
     "scope": "parti",
     "edition": "Programme des Écologistes de juillet 2026",
@@ -9630,7 +9637,8 @@
     ],
     "sources": [
       "ecologistes-projet-2027-pdf",
-      "ecologistes-livret-culture-2026"
+      "ecologistes-livret-culture-2026",
+      "eco-enfance-pdf"
     ],
     "scope": "parti",
     "edition": "Programme des Écologistes de juillet 2026",
@@ -9664,7 +9672,8 @@
     "sources": [
       "ecologistes-projet-2027-pdf",
       "ecologistes-livret-etat-providence-2026",
-      "ecologistes-livret-culture-2026"
+      "ecologistes-livret-culture-2026",
+      "ecologistes-livret-littoral-2026"
     ],
     "scope": "parti",
     "edition": "Programme des Écologistes de juillet 2026",
@@ -9747,7 +9756,8 @@
     "sources": [
       "ecologistes-narcotrafic-chiffrement",
       "ecologistes-projet-2027-pdf",
-      "ecologistes-livret-culture-2026"
+      "ecologistes-livret-culture-2026",
+      "eco-enfance-pdf"
     ],
     "scope": "parti",
     "edition": "Documents des Écologistes de 2025 et 2026",
@@ -11976,7 +11986,26 @@
       "lr-note-50-normes-p3",
       "lr-note-50-normes-p4",
       "lr-note-50-normes-p5",
-      "lr-note-50-normes-p6"
+      "lr-note-50-normes-p6",
+      "lr-note-commande-p3",
+      "lr-note-commande-p4",
+      "lr-note-commande-p8",
+      "lr-note-commande-p9",
+      "lr-note-foncier-p4",
+      "lr-note-foncier-p6",
+      "lr-note-formation-p12",
+      "lr-note-formation-p13",
+      "lr-note-formation-p15",
+      "lr-note-formation-p16",
+      "lr-note-code-p4",
+      "lr-note-code-p8",
+      "lr-note-code-p14",
+      "lr-note-code-p18",
+      "lr-note-fonds-p3",
+      "lr-note-fonds-p4",
+      "lr-note-fonds-p5",
+      "lr-note-fonds-p6",
+      "lr-note-foncier-p30"
     ],
     "checked": "2026-11-24",
     "history": [
@@ -12004,7 +12033,13 @@
       "lr-livret-industrie",
       "lr-note-50-normes-p2",
       "lr-note-50-normes-p3",
-      "lr-note-50-normes-p6"
+      "lr-note-50-normes-p6",
+      "lr-note-commande-p4",
+      "lr-note-foncier-p3",
+      "lr-note-fonds-p3",
+      "lr-note-foncier-p26",
+      "lr-note-energie-p2",
+      "lr-note-energie-p4"
     ],
     "checked": "2026-11-24",
     "history": [
@@ -12883,7 +12918,10 @@
       "Prioriser les usages des matières premières critiques",
       "Réviser les contraintes budgétaires du pacte de stabilité européen"
     ],
-    "sources": ["ecologistes-projet-2027-pdf"],
+    "sources": [
+      "ecologistes-projet-2027-pdf",
+      "ecologistes-livret-littoral-2026"
+    ],
     "scope": "parti",
     "edition": "Projet 2027 des Écologistes",
     "note": "",
@@ -12912,7 +12950,9 @@
     ],
     "sources": [
       "ecologistes-projet-2027-pdf",
-      "ecologistes-livret-etat-providence-2026"
+      "ecologistes-livret-etat-providence-2026",
+      "ecologistes-livret-littoral-2026",
+      "eco-enfance-pdf"
     ],
     "scope": "parti",
     "edition": "Projet 2027 des Écologistes",
@@ -12940,7 +12980,7 @@
       "Interdire les PFAS et les perturbateurs endocriniens par étapes",
       "Financer des recherches indépendantes sur les substances toxiques"
     ],
-    "sources": ["ecologistes-projet-2027-pdf"],
+    "sources": ["ecologistes-projet-2027-pdf", "eco-enfance-pdf"],
     "scope": "parti",
     "edition": "Projet 2027 des Écologistes",
     "note": "",
@@ -12971,7 +13011,8 @@
       "ecologistes-projet-2027-pdf",
       "ecologistes-livret-etat-providence-2026",
       "ecologistes-livret-culture-2026",
-      "ecologistes-livret-travail-2026"
+      "ecologistes-livret-travail-2026",
+      "ecologistes-livret-littoral-2026"
     ],
     "scope": "parti",
     "edition": "Projet 2027 des Écologistes",
@@ -13001,7 +13042,9 @@
     ],
     "sources": [
       "ecologistes-projet-2027-pdf",
-      "ecologistes-livret-culture-2026"
+      "ecologistes-livret-culture-2026",
+      "ecologistes-livret-littoral-2026",
+      "eco-enfance-pdf"
     ],
     "scope": "parti",
     "edition": "Projet 2027 des Écologistes",
@@ -13031,7 +13074,8 @@
     ],
     "sources": [
       "ecologistes-projet-2027-pdf",
-      "ecologistes-livret-culture-2026"
+      "ecologistes-livret-culture-2026",
+      "eco-enfance-pdf"
     ],
     "scope": "parti",
     "edition": "Projet 2027 des Écologistes",
@@ -13081,7 +13125,7 @@
       "Allonger la formation des policiers",
       "Interdire la reconnaissance faciale dans la vidéosurveillance"
     ],
-    "sources": ["ecologistes-projet-2027-pdf"],
+    "sources": ["ecologistes-projet-2027-pdf", "eco-enfance-pdf"],
     "scope": "parti",
     "edition": "Projet 2027 des Écologistes",
     "note": "",
@@ -14576,7 +14620,9 @@
       "saforcada-charte-souverainete-populaire",
       "saforcada-charte-souverainete-culturelle",
       "saforcada-charte-francophonie",
-      "saforcada-charte-sports"
+      "saforcada-charte-sports",
+      "saforcada-charte-souverainete-nationale",
+      "saforcada-charte-defense"
     ],
     "scope": "campagne",
     "edition": "Programme 2027 de David Saforcada",
@@ -14620,7 +14666,10 @@
       "saforcada-charte-souverainete-agricole",
       "saforcada-charte-france-mer",
       "saforcada-charte-souverainete-culturelle",
-      "saforcada-charte-francophonie"
+      "saforcada-charte-francophonie",
+      "saforcada-charte-souverainete-nationale",
+      "saforcada-charte-defense",
+      "saforcada-charte-sante"
     ],
     "scope": "campagne",
     "edition": "Programme 2027 de David Saforcada",
@@ -15490,7 +15539,8 @@
       "saforcada-charte-france-mer",
       "saforcada-charte-souverainete-culturelle",
       "saforcada-charte-francophonie",
-      "saforcada-charte-sports"
+      "saforcada-charte-sports",
+      "saforcada-charte-defense"
     ],
     "scope": "campagne",
     "edition": "Programme de David Saforcada",
@@ -15538,7 +15588,8 @@
       "saforcada-charte-france-mer",
       "saforcada-charte-souverainete-culturelle",
       "saforcada-charte-francophonie",
-      "saforcada-charte-sports"
+      "saforcada-charte-sports",
+      "saforcada-charte-defense"
     ],
     "scope": "campagne",
     "edition": "Chartes nationales de David Saforcada",
@@ -15629,7 +15680,9 @@
       "saforcada-chartes-nationales",
       "saforcada-charte-sante",
       "saforcada-charte-souverainete-agricole",
-      "saforcada-charte-sports"
+      "saforcada-charte-sports",
+      "saforcada-charte-defense",
+      "saforcada-charte-famille"
     ],
     "scope": "campagne",
     "edition": "Chartes nationales de David Saforcada",
@@ -15663,7 +15716,8 @@
     ],
     "sources": [
       "saforcada-chartes-nationales",
-      "saforcada-charte-droits-devoirs"
+      "saforcada-charte-droits-devoirs",
+      "saforcada-charte-souverainete-nationale"
     ],
     "scope": "campagne",
     "edition": "Chartes nationales de David Saforcada",
@@ -17326,7 +17380,10 @@
       "Offrir une formation de reconversion aux salariés affectés par le réseau autonome",
       "Racheter et reconvertir des usines automobiles pour fabriquer la flotte publique"
     ],
-    "sources": ["revillon-apreval-manifeste"],
+    "sources": [
+      "revillon-apreval-manifeste",
+      "revillon-apreval-manifeste-notes-diapo-88"
+    ],
     "scope": "campagne",
     "edition": "Présidentielle 2027",
     "note": "Le manifeste soumet les propositions au débat puis au vote des citoyens via ODANIE.",
@@ -17388,7 +17445,10 @@
       "Tester le réseau de véhicules autonomes dans des villes pilotes",
       "Prévoir des marchés de quartier avec des étals mobiles autonomes"
     ],
-    "sources": ["revillon-apreval-manifeste"],
+    "sources": [
+      "revillon-apreval-manifeste",
+      "revillon-apreval-manifeste-notes-diapo-134"
+    ],
     "scope": "campagne",
     "edition": "Présidentielle 2027",
     "note": "Le manifeste soumet les propositions au débat puis au vote des citoyens via ODANIE.",
@@ -17575,7 +17635,11 @@
       "Éviter de redemander les informations déjà détenues par l’administration",
       "Publier des délais administratifs opposables et maintenir un accès humain"
     ],
-    "sources": ["saforcada-charte-handicap", "saforcada-charte-etat"],
+    "sources": [
+      "saforcada-charte-handicap",
+      "saforcada-charte-etat",
+      "saforcada-charte-jeunesses"
+    ],
     "scope": "parti",
     "edition": "Présidentielle 2027",
     "note": "",
@@ -17601,7 +17665,11 @@
       "Créer un fonds national de mobilité des jeunes",
       "Déployer des permanences itinérantes des missions locales"
     ],
-    "sources": ["saforcada-charte-handicap", "saforcada-charte-jeunesses"],
+    "sources": [
+      "saforcada-charte-handicap",
+      "saforcada-charte-jeunesses",
+      "saforcada-charte-etat"
+    ],
     "scope": "parti",
     "edition": "Présidentielle 2027",
     "note": "",
@@ -21778,7 +21846,9 @@
       "saforcada-charte-droits-devoirs",
       "saforcada-charte-france-mer",
       "saforcada-charte-souverainete-culturelle",
-      "saforcada-charte-sports"
+      "saforcada-charte-sports",
+      "saforcada-charte-souverainete-nationale",
+      "saforcada-charte-famille"
     ],
     "scope": "campagne",
     "edition": "Charte des droits et des devoirs (août 2026)",
@@ -21800,7 +21870,11 @@
     "bullets": [
       "Programmer la construction, la réhabilitation et la remise sur le marché des logements vacants"
     ],
-    "sources": ["saforcada-charte-pauperisme", "saforcada-charte-france-mer"],
+    "sources": [
+      "saforcada-charte-pauperisme",
+      "saforcada-charte-france-mer",
+      "saforcada-charte-famille"
+    ],
     "scope": "campagne",
     "edition": "Charte de l’Extinction du paupérisme et du Progrès (août 2026)",
     "note": "",
@@ -23601,7 +23675,18 @@
       "lr-livret-education",
       "lr-livret-ia",
       "lr-rearmer-agriculture",
-      "lr-livret-industrie"
+      "lr-livret-industrie",
+      "lr-note-formation-p6",
+      "lr-note-formation-p8",
+      "lr-note-formation-p11",
+      "lr-note-recherche-p10",
+      "lr-note-recherche-p11",
+      "lr-note-recherche-p12",
+      "lr-note-recherche-p16",
+      "lr-note-recherche-p18",
+      "lr-note-recherche-p19",
+      "lr-note-recherche-p21",
+      "lr-note-recherche-p7"
     ],
     "scope": "parti",
     "edition": "Présidentielle 2027",
@@ -23627,7 +23712,9 @@
     "sources": [
       "lr-livret-education",
       "lr-livret-famille",
-      "lr-rearmer-agriculture"
+      "lr-rearmer-agriculture",
+      "lr-note-formation-p4",
+      "lr-note-formation-p6"
     ],
     "scope": "parti",
     "edition": "Présidentielle 2027",
@@ -23653,7 +23740,18 @@
     "sources": [
       "lr-livret-ia",
       "lr-rearmer-agriculture",
-      "lr-livret-industrie"
+      "lr-livret-industrie",
+      "lr-note-commande-p6",
+      "lr-note-commande-p7",
+      "lr-note-commande-p9",
+      "lr-note-regles-p3",
+      "lr-note-regles-p5",
+      "lr-note-regles-p7",
+      "lr-note-regles-p8",
+      "lr-note-regles-p9",
+      "lr-note-regles-p10",
+      "lr-note-regles-p11",
+      "lr-note-regles-p12"
     ],
     "scope": "parti",
     "edition": "Présidentielle 2027",
@@ -23674,7 +23772,7 @@
     "theme": "immigration",
     "title": "Immigration",
     "bullets": ["Délivrer un visa Talents Tech en quelques semaines"],
-    "sources": ["lr-livret-ia"],
+    "sources": ["lr-livret-ia", "lr-note-formation-p7"],
     "scope": "parti",
     "edition": "Présidentielle 2027",
     "note": "Chaque fiche indique le passage et la provenance de sa proposition.",
@@ -23718,7 +23816,13 @@
     "bullets": [
       "Exonérer de cotisations retraite et chômage certains salariés ayant tous leurs trimestres avant l’âge légal"
     ],
-    "sources": ["lr-livret-travail-gagnant"],
+    "sources": [
+      "lr-livret-travail-gagnant",
+      "lr-note-epargne-p3",
+      "lr-note-epargne-p6",
+      "lr-note-epargne-p4",
+      "lr-note-epargne-p5"
+    ],
     "scope": "parti",
     "edition": "Présidentielle 2027",
     "note": "Chaque fiche indique le passage et la provenance de sa proposition.",
@@ -23766,7 +23870,15 @@
     "bullets": [
       "Garantir cinq ans de stabilité après la baisse annoncée de la fiscalité des entreprises"
     ],
-    "sources": ["lr-livret-industrie", "lr-note-50-normes-p5"],
+    "sources": [
+      "lr-livret-industrie",
+      "lr-note-50-normes-p5",
+      "lr-note-foncier-p2",
+      "lr-note-foncier-p30",
+      "lr-note-epargne-p11",
+      "lr-note-epargne-p12",
+      "lr-note-epargne-p13"
+    ],
     "scope": "parti",
     "edition": "Présidentielle 2027",
     "note": "Chaque fiche indique le passage et la provenance de sa proposition.",
@@ -23830,7 +23942,7 @@
     "bullets": [
       "Créer à Bruxelles une cellule de veille sur la réglementation européenne"
     ],
-    "sources": ["lr-livret-industrie"],
+    "sources": ["lr-livret-industrie", "lr-note-commande-p3"],
     "scope": "parti",
     "edition": "Présidentielle 2027",
     "note": "Chaque fiche indique le passage et la provenance de sa proposition.",
@@ -23843,5 +23955,134 @@
       }
     ],
     "partyAuthor": "Les Républicains"
+  },
+  {
+    "id": "saforcada-document-education-parti",
+    "candidate": "saforcada",
+    "theme": "education",
+    "title": "Éducation",
+    "bullets": [
+      "Organiser la journée scolaire autour d’une fin des cours et de l’accompagnement vers 16 h 30"
+    ],
+    "sources": ["saforcada-charte-jeunesses", "saforcada-charte-handicap"],
+    "scope": "parti",
+    "edition": "Présidentielle 2027",
+    "note": "Chaque fiche indique le passage et la provenance de sa proposition.",
+    "checked": "2026-11-28",
+    "history": [
+      {
+        "date": "2026-11-28",
+        "event": "Documentation",
+        "summary": "Ajout de propositions vérifiées et de leurs passages."
+      }
+    ],
+    "partyAuthor": "L’Appel au Peuple"
+  },
+  {
+    "id": "saforcada-document-securite-parti",
+    "candidate": "saforcada",
+    "theme": "securite",
+    "title": "Sécurité & justice",
+    "bullets": [
+      "Créer des parcours de remobilisation intensive pour les mineurs en risque de délinquance"
+    ],
+    "sources": ["saforcada-charte-jeunesses"],
+    "scope": "parti",
+    "edition": "Présidentielle 2027",
+    "note": "Chaque fiche indique le passage et la provenance de sa proposition.",
+    "checked": "2026-11-28",
+    "history": [
+      {
+        "date": "2026-11-28",
+        "event": "Documentation",
+        "summary": "Ajout de propositions vérifiées et de leurs passages."
+      }
+    ],
+    "partyAuthor": "L’Appel au Peuple"
+  },
+  {
+    "id": "saforcada-document-retraites-parti",
+    "candidate": "saforcada",
+    "theme": "retraites",
+    "title": "Retraites",
+    "bullets": [
+      "Mieux prendre en compte les périodes d’aide intensive pour la retraite des aidants"
+    ],
+    "sources": ["saforcada-charte-handicap"],
+    "scope": "parti",
+    "edition": "Présidentielle 2027",
+    "note": "Chaque fiche indique le passage et la provenance de sa proposition.",
+    "checked": "2026-11-28",
+    "history": [
+      {
+        "date": "2026-11-28",
+        "event": "Documentation",
+        "summary": "Ajout de propositions vérifiées et de leurs passages."
+      }
+    ],
+    "partyAuthor": "L’Appel au Peuple"
+  },
+  {
+    "id": "dupont-aignan-document-social-campagne",
+    "candidate": "dupont-aignan",
+    "theme": "social",
+    "title": "Protection sociale",
+    "bullets": [
+      "Créer un congé parental optionnel de 360 jours partagé entre les parents"
+    ],
+    "sources": ["nda-cahier-rouge-novembre"],
+    "scope": "campagne",
+    "edition": "Présidentielle 2027",
+    "note": "Chaque fiche indique le passage et la provenance de sa proposition.",
+    "checked": "2026-11-28",
+    "history": [
+      {
+        "date": "2026-11-28",
+        "event": "Documentation",
+        "summary": "Ajout de propositions vérifiées et de leurs passages."
+      }
+    ]
+  },
+  {
+    "id": "dupont-aignan-document-education-campagne",
+    "candidate": "dupont-aignan",
+    "theme": "education",
+    "title": "Éducation",
+    "bullets": [
+      "Ouvrir un crédit d’études ou de formation aux jeunes sortis tôt de l’école"
+    ],
+    "sources": ["nda-cahier-rouge-novembre"],
+    "scope": "campagne",
+    "edition": "Présidentielle 2027",
+    "note": "Chaque fiche indique le passage et la provenance de sa proposition.",
+    "checked": "2026-11-28",
+    "history": [
+      {
+        "date": "2026-11-28",
+        "event": "Documentation",
+        "summary": "Ajout de propositions vérifiées et de leurs passages."
+      }
+    ]
+  },
+  {
+    "id": "dupont-aignan-document-sante-campagne",
+    "candidate": "dupont-aignan",
+    "theme": "sante",
+    "title": "Santé",
+    "bullets": [
+      "Proposer une bourse de médecine contre cinq ans d’installation en zone sous-dotée"
+    ],
+    "sources": ["nda-cahier-rouge-novembre"],
+    "scope": "campagne",
+    "edition": "Présidentielle 2027",
+    "note": "Chaque fiche indique le passage et la provenance de sa proposition.",
+    "checked": "2026-11-28",
+    "history": [
+      {
+        "date": "2026-11-28",
+        "event": "Documentation",
+        "summary": "Ajout de propositions vérifiées et de leurs passages."
+      }
+    ]
   }
 ]

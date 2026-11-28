@@ -3752,8 +3752,8 @@
   {
     "sourceId": "revillon-apreval-manifeste",
     "unit": "section",
-    "checked": "2026-11-26",
-    "perimeter": "Manifeste illustré de Rémi Revillon d’Apreval · 175 pages relues",
+    "checked": "2026-11-28",
+    "perimeter": "Manifeste illustré de Rémi Revillon d’Apreval · 175 pages relues Des passages supplémentaires sont détaillés ci-dessous.",
     "units": [
       {
         "id": "ouverture",
@@ -3912,6 +3912,44 @@
         "title": "Conclusion · p. 175",
         "measureIds": [],
         "review": "sans-engagement-precis"
+      },
+      {
+        "id": "integration-2026-11-28-page-37",
+        "title": "Passages relus · p. 37",
+        "measureIds": [
+          "revillon-apreval-options-vote-oui-non-ou-echelle",
+          "revillon-apreval-visualiser-publiquement-chaines-de-soutien"
+        ]
+      },
+      {
+        "id": "integration-2026-11-28-page-98",
+        "title": "Passages relus · p. 98",
+        "measureIds": [
+          "revillon-apreval-soumettre-aussi-projet-societe-global-au-vote"
+        ]
+      },
+      {
+        "id": "integration-2026-11-28-page-51",
+        "title": "Passages relus · p. 51",
+        "measureIds": [
+          "revillon-apreval-enseigner-logique-programmation-et-modelisation-dans-parcours-ia",
+          "revillon-apreval-prevoir-deux-a-trois-heures-etude-quotidienne-avec-tuteur-ia"
+        ]
+      },
+      {
+        "id": "integration-2026-11-28-page-88",
+        "title": "Passages relus · p. 88",
+        "measureIds": [
+          "revillon-apreval-horizon-service-civique-universel-apres-automatisation"
+        ]
+      },
+      {
+        "id": "integration-2026-11-28-page-134",
+        "title": "Passages relus · p. 134",
+        "measureIds": [
+          "revillon-apreval-financer-flotte-autonome-par-emprunt-abonnement-et-taxe",
+          "revillon-apreval-soumettre-reseau-tres-haute-vitesse-a-vote-separe"
+        ]
       }
     ]
   },
@@ -4113,7 +4151,7 @@
   {
     "sourceId": "saforcada-charte-famille",
     "unit": "passage",
-    "checked": "2026-11-25",
+    "checked": "2026-11-28",
     "perimeter": "Passages vérifiés du document portant sur les décisions référencées ci-dessous.",
     "units": [
       {
@@ -4144,13 +4182,90 @@
         "id": "passage-4",
         "title": "Pacte intergénérationnel · p. 11",
         "measureIds": ["saforcada-pacte-intergenerationnel-local"]
+      },
+      {
+        "id": "saforcada-charte-associer-parents-decisions-services-publics",
+        "title": "Associer les parents aux décisions des services publics concernant leur enfant",
+        "measureIds": [
+          "saforcada-charte-associer-parents-decisions-services-publics"
+        ]
+      },
+      {
+        "id": "saforcada-charte-entendre-enfant-selon-age",
+        "title": "Entendre les enfants dans les décisions qui les concernent",
+        "measureIds": ["saforcada-charte-entendre-enfant-selon-age"]
+      },
+      {
+        "id": "saforcada-charte-recours-aides-familiales-sanction",
+        "title": "Ouvrir un recours contre les décisions individuelles sur les aides familiales",
+        "measureIds": ["saforcada-charte-recours-aides-familiales-sanction"]
+      },
+      {
+        "id": "saforcada-charte-evaluer-effet-reformes-natalite",
+        "title": "Évaluer l’effet des grandes réformes sur les familles et la natalité",
+        "measureIds": ["saforcada-charte-evaluer-effet-reformes-natalite"]
+      },
+      {
+        "id": "saforcada-charte-majorations-aides-entree-adolescence",
+        "title": "Avancer les majorations d’aides familiales liées à l’âge",
+        "measureIds": ["saforcada-charte-majorations-aides-entree-adolescence"]
+      },
+      {
+        "id": "saforcada-charte-faciliter-mutation-logement-apres-naissance",
+        "title": "Faciliter l’accès à un logement plus grand à l’arrivée d’un enfant",
+        "measureIds": [
+          "saforcada-charte-faciliter-mutation-logement-apres-naissance"
+        ]
+      },
+      {
+        "id": "saforcada-charte-accords-entreprise-horaires-familles",
+        "title": "Encourager les accords d’entreprise qui aident les salariés à concilier travail et famille",
+        "measureIds": ["saforcada-charte-accords-entreprise-horaires-familles"]
+      },
+      {
+        "id": "saforcada-charte-tarification-sociale-services-parents-isoles",
+        "title": "Renforcer la tarification sociale des services pour les parents isolés",
+        "measureIds": [
+          "saforcada-charte-tarification-sociale-services-parents-isoles"
+        ]
+      },
+      {
+        "id": "saforcada-charte-accelerer-justice-familiale-et-mediation-sure",
+        "title": "Accélérer les décisions de justice familiale et encadrer la médiation",
+        "measureIds": [
+          "saforcada-charte-accelerer-justice-familiale-et-mediation-sure"
+        ]
+      },
+      {
+        "id": "saforcada-charte-soutien-parental-usages-numeriques",
+        "title": "Accompagner les familles face aux risques numériques pour les enfants",
+        "measureIds": ["saforcada-charte-soutien-parental-usages-numeriques"]
+      },
+      {
+        "id": "saforcada-charte-stabiliser-placement-fratries-et-proches",
+        "title": "Limiter les changements de lieu ou d’école pendant un placement",
+        "measureIds": [
+          "saforcada-charte-stabiliser-placement-fratries-et-proches"
+        ]
+      },
+      {
+        "id": "saforcada-charte-encadrement-pma-et-interdiction-gpa",
+        "title": "Maintenir l’interdiction de la GPA et réexaminer régulièrement les règles de la PMA",
+        "measureIds": ["saforcada-charte-encadrement-pma-et-interdiction-gpa"]
+      },
+      {
+        "id": "saforcada-charte-evaluation-annuelle-politique-familiale",
+        "title": "Soumettre la politique familiale à une stratégie votée et évaluée publiquement",
+        "measureIds": [
+          "saforcada-charte-evaluation-annuelle-politique-familiale"
+        ]
       }
     ]
   },
   {
     "sourceId": "saforcada-charte-sante",
     "unit": "passage",
-    "checked": "2026-11-25",
+    "checked": "2026-11-28",
     "perimeter": "Passages vérifiés du document portant sur les décisions référencées ci-dessous.",
     "units": [
       {
@@ -4180,13 +4295,186 @@
           "saforcada-contrats-capacite-medicaments",
           "saforcada-contrats-sante-outre-mer"
         ]
+      },
+      {
+        "id": "saforcada-charte-droits-patients-et-representants",
+        "title": "Associer les patients et leurs représentants à l’organisation des soins",
+        "measureIds": ["saforcada-charte-droits-patients-et-representants"]
+      },
+      {
+        "id": "saforcada-charte-conditions-soutien-maisons-sante-pluriprofessionnelles",
+        "title": "Conditionner le soutien aux maisons de santé à leur offre de soins",
+        "measureIds": [
+          "saforcada-charte-conditions-soutien-maisons-sante-pluriprofessionnelles"
+        ]
+      },
+      {
+        "id": "saforcada-charte-rapprocher-specialistes-et-soins-dentaires",
+        "title": "Rapprocher les spécialistes par des consultations avancées et des équipes mobiles",
+        "measureIds": [
+          "saforcada-charte-rapprocher-specialistes-et-soins-dentaires"
+        ]
+      },
+      {
+        "id": "saforcada-charte-telemedecine-complement-soins-locaux",
+        "title": "Encadrer la télémédecine comme complément aux soins de proximité",
+        "measureIds": ["saforcada-charte-telemedecine-complement-soins-locaux"]
+      },
+      {
+        "id": "saforcada-charte-chaine-soins-non-programmes-urgences",
+        "title": "Fixer des délais et distances d’accès aux urgences par territoire",
+        "measureIds": ["saforcada-charte-chaine-soins-non-programmes-urgences"]
+      },
+      {
+        "id": "saforcada-charte-cooperation-hopitaux-proximite-et-specialises",
+        "title": "Organiser les parcours entre hôpitaux de proximité et centres spécialisés",
+        "measureIds": [
+          "saforcada-charte-cooperation-hopitaux-proximite-et-specialises"
+        ]
+      },
+      {
+        "id": "saforcada-charte-rouvrir-lits-equipes-completes",
+        "title": "Rouvrir des lits avec les recrutements et les équipes nécessaires",
+        "measureIds": ["saforcada-charte-rouvrir-lits-equipes-completes"]
+      },
+      {
+        "id": "saforcada-charte-remplacer-tout-t2a-financement-mixte",
+        "title": "Financer l’hôpital par une dotation et une part liée à l’activité",
+        "measureIds": ["saforcada-charte-remplacer-tout-t2a-financement-mixte"]
+      },
+      {
+        "id": "saforcada-charte-donner-voix-soignants-usagers-gouvernance-hopital",
+        "title": "Associer les équipes et les usagers aux décisions hospitalières",
+        "measureIds": [
+          "saforcada-charte-donner-voix-soignants-usagers-gouvernance-hopital"
+        ]
+      },
+      {
+        "id": "saforcada-charte-stages-soignants-territoires-et-postes-partages",
+        "title": "Financer des stages de santé dans les territoires et faciliter les postes partagés",
+        "measureIds": [
+          "saforcada-charte-stages-soignants-territoires-et-postes-partages"
+        ]
+      },
+      {
+        "id": "saforcada-charte-reconnaitre-contraintes-services-soins",
+        "title": "Mieux reconnaître les gardes et rendre les horaires hospitaliers prévisibles",
+        "measureIds": [
+          "saforcada-charte-reconnaitre-contraintes-services-soins"
+        ]
+      },
+      {
+        "id": "saforcada-charte-partage-taches-cliniques-certifie",
+        "title": "Conditionner le partage des tâches de soin à des qualifications vérifiées",
+        "measureIds": ["saforcada-charte-partage-taches-cliniques-certifie"]
+      },
+      {
+        "id": "saforcada-charte-proteger-professionnels-sante-apres-violence",
+        "title": "Accélérer la protection des soignants victimes de violences",
+        "measureIds": [
+          "saforcada-charte-proteger-professionnels-sante-apres-violence"
+        ]
+      },
+      {
+        "id": "saforcada-charte-parcours-sante-mille-premiers-jours",
+        "title": "Coordonner le suivi de santé pendant les mille premiers jours",
+        "measureIds": ["saforcada-charte-parcours-sante-mille-premiers-jours"]
+      },
+      {
+        "id": "saforcada-charte-renforcer-equipes-de-sante-scolaire",
+        "title": "Renforcer les équipes de santé scolaire pour dépister et suivre les troubles",
+        "measureIds": ["saforcada-charte-renforcer-equipes-de-sante-scolaire"]
+      },
+      {
+        "id": "saforcada-charte-parcours-coordonnes-maladies-chroniques",
+        "title": "Coordonner prévention, dépistage et suivi pour les maladies chroniques",
+        "measureIds": [
+          "saforcada-charte-parcours-coordonnes-maladies-chroniques"
+        ]
+      },
+      {
+        "id": "saforcada-charte-suivi-apres-tentative-suicide",
+        "title": "Assurer un suivi après une tentative de suicide",
+        "measureIds": ["saforcada-charte-suivi-apres-tentative-suicide"]
+      },
+      {
+        "id": "saforcada-charte-reduction-des-risques-addictions",
+        "title": "Associer soins et réduction des risques dans la lutte contre les addictions",
+        "measureIds": ["saforcada-charte-reduction-des-risques-addictions"]
+      },
+      {
+        "id": "saforcada-charte-amenager-consultations-handicap",
+        "title": "Adapter les consultations aux besoins des personnes handicapées",
+        "measureIds": ["saforcada-charte-amenager-consultations-handicap"]
+      },
+      {
+        "id": "saforcada-charte-publier-effectifs-et-fonds-publics-ehpad",
+        "title": "Publier les effectifs et l’usage des fonds publics dans les Ehpad",
+        "measureIds": [
+          "saforcada-charte-publier-effectifs-et-fonds-publics-ehpad"
+        ]
+      },
+      {
+        "id": "saforcada-charte-hebergement-souverain-recherche-donnees-sante",
+        "title": "Héberger les données de santé dans un cadre souverain et contrôlé",
+        "measureIds": [
+          "saforcada-charte-hebergement-souverain-recherche-donnees-sante"
+        ]
+      },
+      {
+        "id": "saforcada-charte-controle-humain-decisions-ia-medicale",
+        "title": "Imposer une supervision humaine pour l’IA utilisée dans les décisions de soin",
+        "measureIds": ["saforcada-charte-controle-humain-decisions-ia-medicale"]
+      },
+      {
+        "id": "saforcada-charte-obligations-cyber-et-continuite-soins",
+        "title": "Fixer des règles de cybersécurité et de continuité aux acteurs de la santé",
+        "measureIds": ["saforcada-charte-obligations-cyber-et-continuite-soins"]
+      },
+      {
+        "id": "saforcada-charte-evaluer-franchises-et-tiers-payant-cible",
+        "title": "Évaluer les franchises et cibler le tiers payant",
+        "measureIds": [
+          "saforcada-charte-evaluer-franchises-et-tiers-payant-cible"
+        ]
+      },
+      {
+        "id": "saforcada-charte-reduire-actes-redondants-medicaments-equivalents",
+        "title": "Réduire les examens redondants et privilégier les médicaments équivalents",
+        "measureIds": [
+          "saforcada-charte-reduire-actes-redondants-medicaments-equivalents"
+        ]
+      },
+      {
+        "id": "saforcada-charte-controles-cibles-fraude-et-droit-erreur",
+        "title": "Cibler les fraudes à l’Assurance maladie et préserver le droit à l’erreur",
+        "measureIds": [
+          "saforcada-charte-controles-cibles-fraude-et-droit-erreur"
+        ]
+      },
+      {
+        "id": "saforcada-charte-equipes-renfort-soins-outre-mer",
+        "title": "Renforcer les formations locales et les renforts médicaux outre-mer",
+        "measureIds": ["saforcada-charte-equipes-renfort-soins-outre-mer"]
+      },
+      {
+        "id": "saforcada-charte-exercices-crises-sanitaires-et-controle-parlementaire",
+        "title": "Tester la préparation aux crises sanitaires et soumettre les restrictions au Parlement",
+        "measureIds": [
+          "saforcada-charte-exercices-crises-sanitaires-et-controle-parlementaire"
+        ]
+      },
+      {
+        "id": "saforcada-charte-cooperation-sanitaire-francophonie",
+        "title": "Développer des formations et partenariats hospitaliers dans la francophonie",
+        "measureIds": ["saforcada-charte-cooperation-sanitaire-francophonie"]
       }
     ]
   },
   {
     "sourceId": "saforcada-charte-instruction",
     "unit": "passage",
-    "checked": "2026-11-25",
+    "checked": "2026-11-28",
     "perimeter": "Passages vérifiés du document portant sur les décisions référencées ci-dessous.",
     "units": [
       {
@@ -4214,6 +4502,193 @@
         "id": "passage-3",
         "title": "Formation continue · p. 12",
         "measureIds": ["saforcada-cours-soir-savoirs-de-base"]
+      },
+      {
+        "id": "saforcada-charte-rendre-visible-cout-horaire-missions-scolaires",
+        "title": "Évaluer le temps scolaire et les moyens mobilisés par chaque nouvelle mission de l’école",
+        "measureIds": [
+          "saforcada-charte-rendre-visible-cout-horaire-missions-scolaires"
+        ]
+      },
+      {
+        "id": "saforcada-charte-inspection-enseignants-soutien-formation",
+        "title": "Donner à l’inspection une mission d’appui et de formation des enseignants",
+        "measureIds": [
+          "saforcada-charte-inspection-enseignants-soutien-formation"
+        ]
+      },
+      {
+        "id": "saforcada-charte-evaluations-courtes-debut-et-fin-etapes",
+        "title": "Évaluer les acquis aux étapes essentielles pour déclencher un soutien immédiat",
+        "measureIds": [
+          "saforcada-charte-evaluations-courtes-debut-et-fin-etapes"
+        ]
+      },
+      {
+        "id": "saforcada-charte-redoublement-cible-apres-soutien",
+        "title": "Autoriser un redoublement ciblé après soutien et échange avec la famille",
+        "measureIds": ["saforcada-charte-redoublement-cible-apres-soutien"]
+      },
+      {
+        "id": "saforcada-charte-depister-troubles-et-developper-langage-maternelle",
+        "title": "Donner la priorité au langage oral en maternelle et repérer tôt les troubles",
+        "measureIds": [
+          "saforcada-charte-depister-troubles-et-developper-langage-maternelle"
+        ]
+      },
+      {
+        "id": "saforcada-charte-travaux-pratiques-au-coeur-enseignement-sciences",
+        "title": "Redonner une place centrale aux travaux pratiques dans l’enseignement des sciences",
+        "measureIds": [
+          "saforcada-charte-travaux-pratiques-au-coeur-enseignement-sciences"
+        ]
+      },
+      {
+        "id": "saforcada-charte-enseignement-chronologique-histoire-france",
+        "title": "Enseigner l’histoire de France selon une progression chronologique",
+        "measureIds": [
+          "saforcada-charte-enseignement-chronologique-histoire-france"
+        ]
+      },
+      {
+        "id": "saforcada-charte-enseignement-geographie-lieux-vecus-et-cartes",
+        "title": "Apprendre à lire cartes et données du territoire vécu au monde",
+        "measureIds": [
+          "saforcada-charte-enseignement-geographie-lieux-vecus-et-cartes"
+        ]
+      },
+      {
+        "id": "saforcada-charte-maintenir-cours-lors-retrait-temporaire-eleve",
+        "title": "Organiser un retrait temporaire de classe avec du travail scolaire et un suivi éducatif",
+        "measureIds": [
+          "saforcada-charte-maintenir-cours-lors-retrait-temporaire-eleve"
+        ]
+      },
+      {
+        "id": "saforcada-charte-laicite-organisation-scolaire-et-liberte-conscience",
+        "title": "Garantir la liberté de conscience et la neutralité dans l’organisation de l’école publique",
+        "measureIds": [
+          "saforcada-charte-laicite-organisation-scolaire-et-liberte-conscience"
+        ]
+      },
+      {
+        "id": "saforcada-charte-protocoles-scolaires-violences-maintien-instruction",
+        "title": "Prévoir un protocole contre les violences scolaires et maintenir l’instruction en cas d’exclusion",
+        "measureIds": [
+          "saforcada-charte-protocoles-scolaires-violences-maintien-instruction"
+        ]
+      },
+      {
+        "id": "saforcada-charte-carte-honorabilite-intervenants-periscolaires",
+        "title": "Contrôler au moins tous les trois ans l’honorabilité des intervenants périscolaires",
+        "measureIds": [
+          "saforcada-charte-carte-honorabilite-intervenants-periscolaires"
+        ]
+      },
+      {
+        "id": "saforcada-charte-semestres-passerelles-changer-dominante-college",
+        "title": "Ouvrir des semestres passerelles pour changer de dominante ou reprendre des études générales",
+        "measureIds": [
+          "saforcada-charte-semestres-passerelles-changer-dominante-college"
+        ]
+      },
+      {
+        "id": "saforcada-charte-moderniser-plateaux-voie-technologique",
+        "title": "Moderniser les ateliers et laboratoires de la voie technologique",
+        "measureIds": [
+          "saforcada-charte-moderniser-plateaux-voie-technologique"
+        ]
+      },
+      {
+        "id": "saforcada-charte-lier-carte-lycees-professionnels-besoins-durables",
+        "title": "Revoir la carte des lycées professionnels selon les besoins durables des bassins d’emploi",
+        "measureIds": [
+          "saforcada-charte-lier-carte-lycees-professionnels-besoins-durables"
+        ]
+      },
+      {
+        "id": "saforcada-charte-campus-metiers-communs-et-resultats-publics",
+        "title": "Créer des campus des métiers associant établissements, laboratoires, entreprises et services publics",
+        "measureIds": [
+          "saforcada-charte-campus-metiers-communs-et-resultats-publics"
+        ]
+      },
+      {
+        "id": "saforcada-charte-instruction-medias-sources-primaires-et-liberte-expression",
+        "title": "Enseigner la vérification de l’information, le droit de la presse et la liberté d’expression",
+        "measureIds": [
+          "saforcada-charte-instruction-medias-sources-primaires-et-liberte-expression"
+        ]
+      },
+      {
+        "id": "saforcada-charte-interdire-decisions-scolaires-par-algorithme-opaque-seul",
+        "title": "Écarter les décisions scolaires prises par le seul effet d’un algorithme opaque",
+        "measureIds": [
+          "saforcada-charte-interdire-decisions-scolaires-par-algorithme-opaque-seul"
+        ]
+      },
+      {
+        "id": "saforcada-charte-outils-educatifs-souverains-et-protection-mineurs",
+        "title": "Soutenir des outils éducatifs souverains et limiter la dépendance à un fournisseur unique",
+        "measureIds": [
+          "saforcada-charte-outils-educatifs-souverains-et-protection-mineurs"
+        ]
+      },
+      {
+        "id": "saforcada-charte-revaloriser-carriere-enseignants-et-postes-exigeants",
+        "title": "Revaloriser la carrière des enseignants et accompagner les affectations difficiles",
+        "measureIds": [
+          "saforcada-charte-revaloriser-carriere-enseignants-et-postes-exigeants"
+        ]
+      },
+      {
+        "id": "saforcada-charte-entree-progressive-metier-enseignant-formation",
+        "title": "Prévoir une prise de responsabilité progressive et du tutorat pour les nouveaux professeurs",
+        "measureIds": [
+          "saforcada-charte-entree-progressive-metier-enseignant-formation"
+        ]
+      },
+      {
+        "id": "saforcada-charte-supprimer-procedures-repetitives-et-appui-directions-ecoles",
+        "title": "Supprimer les démarches scolaires redondantes et donner un appui aux directions",
+        "measureIds": [
+          "saforcada-charte-supprimer-procedures-repetitives-et-appui-directions-ecoles"
+        ]
+      },
+      {
+        "id": "saforcada-charte-confier-organisation-scolaire-locale-departements",
+        "title": "Confier l’organisation scolaire locale aux services départementaux",
+        "measureIds": [
+          "saforcada-charte-confier-organisation-scolaire-locale-departements"
+        ]
+      },
+      {
+        "id": "saforcada-charte-internats-publics-projet-et-diversite-sociale",
+        "title": "Développer des internats publics pour les élèves dont le domicile ou le trajet limite les possibilités",
+        "measureIds": [
+          "saforcada-charte-internats-publics-projet-et-diversite-sociale"
+        ]
+      },
+      {
+        "id": "saforcada-charte-afficher-couts-resultats-et-debouches-formations",
+        "title": "Rendre accessibles les coûts, les attendus et les débouchés de chaque formation supérieure",
+        "measureIds": [
+          "saforcada-charte-afficher-couts-resultats-et-debouches-formations"
+        ]
+      },
+      {
+        "id": "saforcada-charte-augmenter-capacites-enseignement-superieur-secteurs-strategiques",
+        "title": "Renforcer les capacités d’accueil du supérieur dans les secteurs stratégiques",
+        "measureIds": [
+          "saforcada-charte-augmenter-capacites-enseignement-superieur-secteurs-strategiques"
+        ]
+      },
+      {
+        "id": "saforcada-charte-instruction-civique-deliberation-et-decision-collective",
+        "title": "Faire pratiquer la délibération en classe dans l’enseignement civique",
+        "measureIds": [
+          "saforcada-charte-instruction-civique-deliberation-et-decision-collective"
+        ]
       }
     ]
   },
@@ -4254,7 +4729,7 @@
   {
     "sourceId": "saforcada-charte-handicap",
     "unit": "passage",
-    "checked": "2026-11-25",
+    "checked": "2026-11-28",
     "perimeter": "Passages vérifiés du document portant sur les décisions référencées ci-dessous.",
     "units": [
       {
@@ -4272,13 +4747,102 @@
           "saforcada-accessibilite-vote-documents-electoraux",
           "saforcada-reconversion-apres-handicap"
         ]
+      },
+      {
+        "id": "saforcada-charte-evaluer-handicaps-invisibles-et-rendre-effectifs-droits-durables",
+        "title": "Former les équipes aux handicaps invisibles et rendre effectifs les droits accordés sans limitation de durée",
+        "measureIds": [
+          "saforcada-charte-evaluer-handicaps-invisibles-et-rendre-effectifs-droits-durables"
+        ]
+      },
+      {
+        "id": "saforcada-charte-repere-precoce-handicap-interlocuteur-famille",
+        "title": "Renforcer le repérage précoce du handicap et désigner un interlocuteur pour les familles",
+        "measureIds": [
+          "saforcada-charte-repere-precoce-handicap-interlocuteur-famille"
+        ]
+      },
+      {
+        "id": "saforcada-charte-individualiser-parcours-scolaire-handicap",
+        "title": "Préparer un projet de scolarisation individualisé et évalué avec l’enfant et ses proches",
+        "measureIds": [
+          "saforcada-charte-individualiser-parcours-scolaire-handicap"
+        ]
+      },
+      {
+        "id": "saforcada-charte-revaloriser-conditions-et-carrieres-aesh",
+        "title": "Renforcer la formation, la rémunération et les perspectives de carrière des AESH",
+        "measureIds": [
+          "saforcada-charte-revaloriser-conditions-et-carrieres-aesh"
+        ]
+      },
+      {
+        "id": "saforcada-charte-coordonner-transition-vers-age-adulte-handicap",
+        "title": "Préparer dès l’adolescence la continuité de l’accompagnement vers l’âge adulte",
+        "measureIds": [
+          "saforcada-charte-coordonner-transition-vers-age-adulte-handicap"
+        ]
+      },
+      {
+        "id": "saforcada-charte-financer-adaptations-et-passerelles-emploi-handicap",
+        "title": "Faciliter les aménagements de poste et les passerelles vers l’emploi ordinaire",
+        "measureIds": [
+          "saforcada-charte-financer-adaptations-et-passerelles-emploi-handicap"
+        ]
+      },
+      {
+        "id": "saforcada-charte-etendre-participation-economique-travailleurs-handicapes",
+        "title": "Rendre accessibles les dispositifs d’intéressement et de participation aux travailleurs handicapés",
+        "measureIds": [
+          "saforcada-charte-etendre-participation-economique-travailleurs-handicapes"
+        ]
+      },
+      {
+        "id": "saforcada-charte-developper-repit-et-conges-aidants",
+        "title": "Développer le répit et améliorer les droits à congé et à indemnisation des aidants",
+        "measureIds": ["saforcada-charte-developper-repit-et-conges-aidants"]
+      },
+      {
+        "id": "saforcada-charte-prendre-en-compte-aide-intensive-retraite",
+        "title": "Mieux prendre en compte les périodes d’aide intensive pour la retraite des aidants",
+        "measureIds": [
+          "saforcada-charte-prendre-en-compte-aide-intensive-retraite"
+        ]
+      },
+      {
+        "id": "saforcada-charte-simplifier-financement-adaptation-logement-handicap",
+        "title": "Simplifier les financements de l’adaptation du logement et des aides techniques",
+        "measureIds": [
+          "saforcada-charte-simplifier-financement-adaptation-logement-handicap"
+        ]
+      },
+      {
+        "id": "saforcada-charte-etudier-aide-ciblee-reste-a-vivre-handicap-lourd",
+        "title": "Étudier une aide complémentaire pour le reste à vivre en cas de handicap lourd",
+        "measureIds": [
+          "saforcada-charte-etudier-aide-ciblee-reste-a-vivre-handicap-lourd"
+        ]
+      },
+      {
+        "id": "saforcada-charte-garantir-continuite-accompagnement-indisponibilite-aidant",
+        "title": "Préparer un plan de continuité lorsque l’aidant d’un adulte lourdement handicapé devient indisponible",
+        "measureIds": [
+          "saforcada-charte-garantir-continuite-accompagnement-indisponibilite-aidant"
+        ]
+      },
+      {
+        "id": "saforcada-charte-confier-coordination-handicap-departements",
+        "title": "Confier aux départements la coordination des parcours de handicap qui relèvent de leurs compétences",
+        "measureIds": [
+          "saforcada-charte-confier-coordination-handicap-departements"
+        ]
       }
     ]
   },
   {
     "sourceId": "saforcada-charte-jeunesses",
     "unit": "passage",
-    "checked": "2026-11-25",
+    "checked": "2026-11-28",
     "perimeter": "Passages vérifiés du document portant sur les décisions référencées ci-dessous.",
     "units": [
       {
@@ -4299,6 +4863,86 @@
         "id": "passage-3",
         "title": "Logement et accès aux services · p. 6",
         "measureIds": ["saforcada-permanences-itinerantes-missions-locales"]
+      },
+      {
+        "id": "saforcada-charte-viser-fin-journee-enseignement-vers-seize-heures-trente",
+        "title": "Organiser la journée scolaire autour d’une fin des cours et de l’accompagnement vers 16 h 30",
+        "measureIds": [
+          "saforcada-charte-viser-fin-journee-enseignement-vers-seize-heures-trente"
+        ]
+      },
+      {
+        "id": "saforcada-charte-garantir-acces-stages-emplois-sans-discrimination-adresse",
+        "title": "Faire respecter l’égalité d’accès aux stages et à l’emploi pour les jeunes des quartiers populaires",
+        "measureIds": [
+          "saforcada-charte-garantir-acces-stages-emplois-sans-discrimination-adresse"
+        ]
+      },
+      {
+        "id": "saforcada-charte-parcours-intensifs-remobilisation-mineurs",
+        "title": "Créer des parcours de remobilisation intensive pour les mineurs en risque de délinquance",
+        "measureIds": [
+          "saforcada-charte-parcours-intensifs-remobilisation-mineurs"
+        ]
+      },
+      {
+        "id": "saforcada-charte-etudier-repartition-besoins-intensifs-francais-par-classe",
+        "title": "Étudier une répartition scolaire limitant la concentration des besoins intensifs en français",
+        "measureIds": [
+          "saforcada-charte-etudier-repartition-besoins-intensifs-francais-par-classe"
+        ]
+      },
+      {
+        "id": "saforcada-charte-cours-francais-gratuits-pour-parents",
+        "title": "Renforcer l’accès des parents à des cours de français gratuits",
+        "measureIds": ["saforcada-charte-cours-francais-gratuits-pour-parents"]
+      },
+      {
+        "id": "saforcada-charte-accompagnement-francais-langue-seconde-eleves",
+        "title": "Évaluer rapidement les besoins linguistiques des élèves et renforcer le français langue seconde",
+        "measureIds": [
+          "saforcada-charte-accompagnement-francais-langue-seconde-eleves"
+        ]
+      },
+      {
+        "id": "saforcada-charte-territorialiser-formation-metiers-zones-rurales",
+        "title": "Faire identifier les besoins en formation professionnelle avec les entreprises et les établissements locaux",
+        "measureIds": [
+          "saforcada-charte-territorialiser-formation-metiers-zones-rurales"
+        ]
+      },
+      {
+        "id": "saforcada-charte-recentrer-service-civique-et-parcours-territoriaux",
+        "title": "Recentrer le service civique et développer des parcours locaux d’engagement volontaire",
+        "measureIds": [
+          "saforcada-charte-recentrer-service-civique-et-parcours-territoriaux"
+        ]
+      },
+      {
+        "id": "saforcada-charte-echanges-jeunesses-entre-territoires",
+        "title": "Organiser des échanges entre jeunes de territoires différents",
+        "measureIds": ["saforcada-charte-echanges-jeunesses-entre-territoires"]
+      },
+      {
+        "id": "saforcada-charte-financer-associations-selon-services-jeunes",
+        "title": "Conditionner le financement associatif pour la jeunesse à des services vérifiables",
+        "measureIds": [
+          "saforcada-charte-financer-associations-selon-services-jeunes"
+        ]
+      },
+      {
+        "id": "saforcada-charte-programmes-locaux-formation-et-mobilite-jeunesses-outre-mer",
+        "title": "Adapter les formations et les programmes de jeunesse aux activités des territoires ultramarins",
+        "measureIds": [
+          "saforcada-charte-programmes-locaux-formation-et-mobilite-jeunesses-outre-mer"
+        ]
+      },
+      {
+        "id": "saforcada-charte-diagnostics-departementaux-besoins-jeunesses",
+        "title": "Demander à chaque département un diagnostic des besoins de sa jeunesse",
+        "measureIds": [
+          "saforcada-charte-diagnostics-departementaux-besoins-jeunesses"
+        ]
       }
     ]
   },
@@ -4331,7 +4975,7 @@
   {
     "sourceId": "saforcada-charte-etat",
     "unit": "passage",
-    "checked": "2026-11-25",
+    "checked": "2026-11-28",
     "perimeter": "Passages vérifiés du document portant sur les décisions référencées ci-dessous.",
     "units": [
       {
@@ -4354,6 +4998,178 @@
         "measureIds": [
           "saforcada-administration-information-fournie-une-fois",
           "saforcada-delais-opposables-acces-physique"
+        ]
+      },
+      {
+        "id": "saforcada-charte-langage-clair-et-aide-demarches",
+        "title": "Imposer des procédures en langage clair et un accompagnement si nécessaire",
+        "measureIds": ["saforcada-charte-langage-clair-et-aide-demarches"]
+      },
+      {
+        "id": "saforcada-charte-examiner-missions-avant-reductions-effectifs",
+        "title": "Examiner les missions et les besoins locaux avant de fixer des suppressions de postes",
+        "measureIds": [
+          "saforcada-charte-examiner-missions-avant-reductions-effectifs"
+        ]
+      },
+      {
+        "id": "saforcada-charte-identifier-responsable-et-budget-politiques-publiques",
+        "title": "Désigner pour chaque politique publique une autorité responsable et ses moyens",
+        "measureIds": [
+          "saforcada-charte-identifier-responsable-et-budget-politiques-publiques"
+        ]
+      },
+      {
+        "id": "saforcada-charte-fiche-impact-nouvelles-normes",
+        "title": "Assortir chaque projet de norme d’une fiche d’impact",
+        "measureIds": ["saforcada-charte-fiche-impact-nouvelles-normes"]
+      },
+      {
+        "id": "saforcada-charte-loi-annuelle-simplification-et-clause-caducite",
+        "title": "Voter une loi annuelle de simplification et prévoir des dates d’évaluation des normes",
+        "measureIds": [
+          "saforcada-charte-loi-annuelle-simplification-et-clause-caducite"
+        ]
+      },
+      {
+        "id": "saforcada-charte-reexaminer-normes-europeennes-et-surtransposition",
+        "title": "Réexaminer les normes issues du droit européen et les surtranspositions",
+        "measureIds": [
+          "saforcada-charte-reexaminer-normes-europeennes-et-surtransposition"
+        ]
+      },
+      {
+        "id": "saforcada-charte-publier-cartographie-missions-administratives",
+        "title": "Publier une cartographie des missions et responsabilités administratives",
+        "measureIds": [
+          "saforcada-charte-publier-cartographie-missions-administratives"
+        ]
+      },
+      {
+        "id": "saforcada-charte-designer-autorite-principale-procedures-concurrentes",
+        "title": "Désigner une autorité principale lorsque plusieurs organismes traitent le même dossier",
+        "measureIds": [
+          "saforcada-charte-designer-autorite-principale-procedures-concurrentes"
+        ]
+      },
+      {
+        "id": "saforcada-charte-reexaminer-periodiquement-agences-et-operateurs",
+        "title": "Évaluer régulièrement les agences et opérateurs publics et réorganiser ceux sans valeur ajoutée établie",
+        "measureIds": [
+          "saforcada-charte-reexaminer-periodiquement-agences-et-operateurs"
+        ]
+      },
+      {
+        "id": "saforcada-charte-limiter-duree-comites-consultatifs",
+        "title": "Limiter dans le temps les comités et commissions consultatifs",
+        "measureIds": ["saforcada-charte-limiter-duree-comites-consultatifs"]
+      },
+      {
+        "id": "saforcada-charte-encadrer-recours-cabinets-conseil",
+        "title": "Rendre le recours aux cabinets de conseil exceptionnel, motivé et public",
+        "measureIds": ["saforcada-charte-encadrer-recours-cabinets-conseil"]
+      },
+      {
+        "id": "saforcada-charte-confier-solidarites-et-ingenierie-departements",
+        "title": "Faire du département l’échelon de référence pour les solidarités et l’appui aux communes",
+        "measureIds": [
+          "saforcada-charte-confier-solidarites-et-ingenierie-departements"
+        ]
+      },
+      {
+        "id": "saforcada-charte-recentrer-regions-sur-planification-investissements",
+        "title": "Recentrer les régions sur la planification et les investissements interterritoriaux",
+        "measureIds": [
+          "saforcada-charte-recentrer-regions-sur-planification-investissements"
+        ]
+      },
+      {
+        "id": "saforcada-charte-renforcer-derogations-prefectorales-encadrees",
+        "title": "Donner au préfet un droit de dérogation encadré lorsque l’application d’une règle est disproportionnée",
+        "measureIds": [
+          "saforcada-charte-renforcer-derogations-prefectorales-encadrees"
+        ]
+      },
+      {
+        "id": "saforcada-charte-dossier-unique-interlocuteur-demarches",
+        "title": "Prévoir un dossier unique et un référent pour les démarches importantes",
+        "measureIds": [
+          "saforcada-charte-dossier-unique-interlocuteur-demarches"
+        ]
+      },
+      {
+        "id": "saforcada-charte-tester-effets-normes-tpe-pme",
+        "title": "Soumettre les nouvelles obligations à un test TPE-PME",
+        "measureIds": ["saforcada-charte-tester-effets-normes-tpe-pme"]
+      },
+      {
+        "id": "saforcada-charte-test-commune-suspendre-texte-avis-defavorable",
+        "title": "Soumettre les textes visant les collectivités à un test Commune",
+        "measureIds": [
+          "saforcada-charte-test-commune-suspendre-texte-avis-defavorable"
+        ]
+      },
+      {
+        "id": "saforcada-charte-ingenierie-publique-departement-communes",
+        "title": "Mettre une ingénierie publique départementale à disposition des communes",
+        "measureIds": [
+          "saforcada-charte-ingenierie-publique-departement-communes"
+        ]
+      },
+      {
+        "id": "saforcada-charte-former-et-redeployer-agents-en-cas-suppression-doublons",
+        "title": "Proposer une formation et un redéploiement aux agents concernés par la suppression d’un doublon",
+        "measureIds": [
+          "saforcada-charte-former-et-redeployer-agents-en-cas-suppression-doublons"
+        ]
+      },
+      {
+        "id": "saforcada-charte-donner-autonomie-agents-traitement-courant",
+        "title": "Donner aux agents davantage d’autonomie dans le traitement des situations courantes",
+        "measureIds": [
+          "saforcada-charte-donner-autonomie-agents-traitement-courant"
+        ]
+      },
+      {
+        "id": "saforcada-charte-lettres-mission-et-evaluation-responsables-administratifs",
+        "title": "Fixer des objectifs et des délais aux responsables dans des lettres de mission",
+        "measureIds": [
+          "saforcada-charte-lettres-mission-et-evaluation-responsables-administratifs"
+        ]
+      },
+      {
+        "id": "saforcada-charte-outils-numeriques-publics-communs-et-interoperables",
+        "title": "Développer des outils numériques publics communs et interopérables",
+        "measureIds": [
+          "saforcada-charte-outils-numeriques-publics-communs-et-interoperables"
+        ]
+      },
+      {
+        "id": "saforcada-charte-interdire-decisions-administratives-ia-seule",
+        "title": "Empêcher l’IA de décider seule d’une sanction ou d’un refus de droit",
+        "measureIds": [
+          "saforcada-charte-interdire-decisions-administratives-ia-seule"
+        ]
+      },
+      {
+        "id": "saforcada-charte-publier-indicateurs-annuels-simplification",
+        "title": "Publier un tableau de bord annuel de la simplification par ministère et territoire",
+        "measureIds": [
+          "saforcada-charte-publier-indicateurs-annuels-simplification"
+        ]
+      },
+      {
+        "id": "saforcada-charte-evaluer-economies-simplification-cour-comptes",
+        "title": "Faire évaluer par la Cour des comptes les économies et résultats de la simplification",
+        "measureIds": [
+          "saforcada-charte-evaluer-economies-simplification-cour-comptes"
+        ]
+      },
+      {
+        "id": "saforcada-charte-signaler-procedures-inutiles-et-corriger-reformes",
+        "title": "Permettre aux usagers, agents, entreprises et élus de signaler des procédures inutiles",
+        "measureIds": [
+          "saforcada-charte-signaler-procedures-inutiles-et-corriger-reformes"
         ]
       }
     ]
@@ -25997,6 +26813,11 @@
         "id": "retailleau-reaffecter-heures-educations-transversales",
         "title": "Réaffecter des heures d’enseignements transversaux aux matières fondamentales",
         "measureIds": ["retailleau-reaffecter-heures-educations-transversales"]
+      },
+      {
+        "id": "retailleau-campagne-vacances-quatorze-semaines",
+        "title": "Ramener les vacances scolaires de seize à quatorze semaines",
+        "measureIds": ["retailleau-campagne-vacances-quatorze-semaines"]
       }
     ]
   },
@@ -26143,6 +26964,16 @@
         "id": "retailleau-etendre-ptz-primo-accedants-sans-zonage",
         "title": "Ouvrir le prêt à taux zéro à tous les primo-accédants",
         "measureIds": ["retailleau-etendre-ptz-primo-accedants-sans-zonage"]
+      },
+      {
+        "id": "retailleau-campagne-caisse-depots-prendre-interets-ptz",
+        "title": "Faire financer les intérêts du prêt à taux zéro par la Caisse des dépôts",
+        "measureIds": ["retailleau-campagne-caisse-depots-prendre-interets-ptz"]
+      },
+      {
+        "id": "retailleau-campagne-deployer-brs-location-accession",
+        "title": "Compléter le prêt à taux zéro par le bail réel solidaire et la location-accession",
+        "measureIds": ["retailleau-campagne-deployer-brs-location-accession"]
       }
     ]
   },
@@ -26187,6 +27018,13 @@
         "id": "retailleau-eteindre-programmes-grands-mal-evalues",
         "title": "Supprimer les dépenses d’intervention mal évaluées de plus de 500 millions d’euros",
         "measureIds": ["retailleau-eteindre-programmes-grands-mal-evalues"]
+      },
+      {
+        "id": "retailleau-campagne-supprimer-ou-reintegrer-agences-operateurs",
+        "title": "Supprimer ou réintégrer des agences et opérateurs de l’État",
+        "measureIds": [
+          "retailleau-campagne-supprimer-ou-reintegrer-agences-operateurs"
+        ]
       }
     ]
   },
@@ -28971,6 +29809,41 @@
         "measureIds": [
           "groupe-rn-france-entreprend-impot-minimal-societes-25-pourcent"
         ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-etudiants-salaries-complement-etat",
+        "title": "Verser un complément de salaire aux étudiants français qui travaillent",
+        "measureIds": [
+          "groupe-rn-france-entreprend-etudiants-salaries-complement-etat"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-commande-publique-lieu-activite-critere",
+        "title": "Inscrire le lieu d’activité de l’entreprise parmi les critères des marchés publics",
+        "measureIds": [
+          "groupe-rn-france-entreprend-commande-publique-lieu-activite-critere"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-fonds-souverain-rendement-minimal-garantie-capital",
+        "title": "Garantir le capital et un rendement minimum aux souscripteurs du fonds souverain",
+        "measureIds": [
+          "groupe-rn-france-entreprend-fonds-souverain-rendement-minimal-garantie-capital"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-hopitaux-cible-10-part-administratifs",
+        "title": "Ramener la part des postes administratifs à 10 % dans les hôpitaux",
+        "measureIds": [
+          "groupe-rn-france-entreprend-hopitaux-cible-10-part-administratifs"
+        ]
+      },
+      {
+        "id": "groupe-rn-france-entreprend-infrastructures-numeriques-repartir-activites",
+        "title": "Investir dans les infrastructures numériques pour répartir l’activité sur le territoire",
+        "measureIds": [
+          "groupe-rn-france-entreprend-infrastructures-numeriques-repartir-activites"
+        ]
       }
     ]
   },
@@ -31716,6 +32589,2355 @@
         "title": "Organiser l’accès aux sites naturels fragiles très fréquentés",
         "measureIds": [
           "melenchon-ruralites-organiser-acces-sites-naturels-touristiques"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "ecologistes-livret-littoral-2026",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "tondelier-livret-limiter-locations-touristiques-littoral",
+        "title": "Permettre de limiter à 90 jours la location touristique d’une résidence principale sur le littoral tendu",
+        "measureIds": [
+          "tondelier-livret-limiter-locations-touristiques-littoral"
+        ]
+      },
+      {
+        "id": "tondelier-livret-parcours-citoyen-mer",
+        "title": "Créer un parcours citoyen de la mer pour chaque élève",
+        "measureIds": ["tondelier-livret-parcours-citoyen-mer"]
+      },
+      {
+        "id": "tondelier-livret-ouvrir-conseils-maritimes-facade",
+        "title": "Élargir la composition des conseils maritimes de façade",
+        "measureIds": ["tondelier-livret-ouvrir-conseils-maritimes-facade"]
+      },
+      {
+        "id": "tondelier-livret-repartir-acces-ressources-peche",
+        "title": "Répartir l’accès aux ressources de pêche en favorisant les pratiques les plus durables",
+        "measureIds": ["tondelier-livret-repartir-acces-ressources-peche"]
+      },
+      {
+        "id": "tondelier-livret-faciliter-installation-jeunes-pecheurs",
+        "title": "Faciliter l’installation des jeunes pêcheurs et la transmission de leurs entreprises",
+        "measureIds": [
+          "tondelier-livret-faciliter-installation-jeunes-pecheurs"
+        ]
+      },
+      {
+        "id": "tondelier-livret-orienter-aides-aquaculture-vers-regeneration",
+        "title": "Orienter les soutiens à l’aquaculture vers les productions qui préservent les milieux",
+        "measureIds": [
+          "tondelier-livret-orienter-aides-aquaculture-vers-regeneration"
+        ]
+      },
+      {
+        "id": "tondelier-livret-organiser-circuits-produits-peche-francaise",
+        "title": "Organiser des débouchés pour les produits de la pêche française jusque dans l’intérieur du pays",
+        "measureIds": [
+          "tondelier-livret-organiser-circuits-produits-peche-francaise"
+        ]
+      },
+      {
+        "id": "tondelier-livret-interdire-importations-peche-sous-normes",
+        "title": "Interdire les importations de produits de la pêche sous les normes européennes",
+        "measureIds": [
+          "tondelier-livret-interdire-importations-peche-sous-normes"
+        ]
+      },
+      {
+        "id": "tondelier-livret-strategie-emplois-competences-mer",
+        "title": "Créer une stratégie nationale des emplois et des compétences maritimes",
+        "measureIds": ["tondelier-livret-strategie-emplois-competences-mer"]
+      },
+      {
+        "id": "tondelier-livret-moderniser-electrifier-quais-climat",
+        "title": "Moderniser les ports et électrifier les quais quand cela est pertinent",
+        "measureIds": ["tondelier-livret-moderniser-electrifier-quais-climat"]
+      },
+      {
+        "id": "tondelier-livret-filiere-transport-propulsion-vent",
+        "title": "Structurer une filière française de propulsion maritime par le vent",
+        "measureIds": ["tondelier-livret-filiere-transport-propulsion-vent"]
+      },
+      {
+        "id": "tondelier-livret-planifier-energies-mer-investissement-local",
+        "title": "Ouvrir les projets d’énergie marine à l’investissement citoyen et territorial",
+        "measureIds": [
+          "tondelier-livret-planifier-energies-mer-investissement-local"
+        ]
+      },
+      {
+        "id": "tondelier-livret-gerer-frequentation-touristique-cotes",
+        "title": "Donner aux collectivités la capacité d’organiser la fréquentation touristique du littoral",
+        "measureIds": ["tondelier-livret-gerer-frequentation-touristique-cotes"]
+      },
+      {
+        "id": "tondelier-livret-restaurer-habitats-cotiers-adaptation",
+        "title": "Privilégier la restauration des milieux naturels pour adapter les côtes",
+        "measureIds": ["tondelier-livret-restaurer-habitats-cotiers-adaptation"]
+      },
+      {
+        "id": "tondelier-livret-fonds-adaptation-collectivites-littoral",
+        "title": "Créer un fonds national d’adaptation du littoral pour les collectivités",
+        "measureIds": [
+          "tondelier-livret-fonds-adaptation-collectivites-littoral"
+        ]
+      },
+      {
+        "id": "tondelier-livret-reviser-loi-littoral-construction",
+        "title": "Réviser la loi Littoral pour rendre plus strictes les règles de construction sur la bande côtière",
+        "measureIds": ["tondelier-livret-reviser-loi-littoral-construction"]
+      },
+      {
+        "id": "tondelier-livret-mettre-a-lessai-droits-propres-ecosystemes-marins",
+        "title": "Expérimenter des droits propres pour des écosystèmes côtiers ou marins",
+        "measureIds": [
+          "tondelier-livret-mettre-a-lessai-droits-propres-ecosystemes-marins"
+        ]
+      },
+      {
+        "id": "tondelier-livret-observation-ocean-climat-cryosphere",
+        "title": "Garantir les moyens de la recherche sur l’océan et les régions polaires",
+        "measureIds": ["tondelier-livret-observation-ocean-climat-cryosphere"]
+      },
+      {
+        "id": "tondelier-livret-campus-mer-toutes-facades",
+        "title": "Créer des Campus de la Mer sur les façades maritimes et dans les grands bassins ultramarins",
+        "measureIds": ["tondelier-livret-campus-mer-toutes-facades"]
+      },
+      {
+        "id": "tondelier-livret-promouvoir-protection-littoral-europe",
+        "title": "Porter une politique européenne de protection et d’adaptation des littoraux",
+        "measureIds": ["tondelier-livret-promouvoir-protection-littoral-europe"]
+      }
+    ]
+  },
+  {
+    "sourceId": "ecologistes-projet-2027-pdf",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "ecologistes-programme-prioriser-logiciels-libres-ia-souveraines",
+        "title": "Privilégier les logiciels libres et les IA souveraines dans les services publics",
+        "measureIds": [
+          "ecologistes-programme-prioriser-logiciels-libres-ia-souveraines"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-clarifier-competences-territoriales",
+        "title": "Élargir et clarifier les compétences des collectivités",
+        "measureIds": [
+          "ecologistes-programme-clarifier-competences-territoriales"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-constituer-part-contribution-climat-collectivites",
+        "title": "Verser une part de la contribution climat-énergie aux collectivités aux plans climatiques ambitieux",
+        "measureIds": [
+          "ecologistes-programme-constituer-part-contribution-climat-collectivites"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-assouplir-aides-etat-services-publics",
+        "title": "Réformer les règles européennes de concurrence applicables aux services publics",
+        "measureIds": [
+          "ecologistes-programme-assouplir-aides-etat-services-publics"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-relever-salaires-recherche-publique",
+        "title": "Augmenter de 10 % les salaires des personnels de recherche publique la première année",
+        "measureIds": [
+          "ecologistes-programme-relever-salaires-recherche-publique"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-statut-jeunes-chercheurs",
+        "title": "Créer un statut du jeune chercheur",
+        "measureIds": ["ecologistes-programme-statut-jeunes-chercheurs"]
+      },
+      {
+        "id": "ecologistes-programme-proteger-libertes-academiques",
+        "title": "Mieux protéger les personnels de recherche contre les atteintes à la liberté académique",
+        "measureIds": ["ecologistes-programme-proteger-libertes-academiques"]
+      },
+      {
+        "id": "ecologistes-programme-ouvrir-recherche-et-licences",
+        "title": "Développer l’accès ouvert à la recherche et permettre aux chercheurs d’en choisir les usages",
+        "measureIds": ["ecologistes-programme-ouvrir-recherche-et-licences"]
+      },
+      {
+        "id": "ecologistes-programme-creer-haut-comite-recherche",
+        "title": "Créer un haut comité de la recherche scientifique à partir du CNESER",
+        "measureIds": ["ecologistes-programme-creer-haut-comite-recherche"]
+      },
+      {
+        "id": "ecologistes-programme-partager-royalties-brevets-laboratoires",
+        "title": "Attribuer les brevets aux laboratoires ou universités et garantir une part de redevances aux inventeurs",
+        "measureIds": [
+          "ecologistes-programme-partager-royalties-brevets-laboratoires"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-creer-dix-instituts-carnot",
+        "title": "Créer dix instituts Carnot dans des secteurs stratégiques",
+        "measureIds": ["ecologistes-programme-creer-dix-instituts-carnot"]
+      },
+      {
+        "id": "ecologistes-programme-verdir-credit-impot-recherche",
+        "title": "Réorienter le crédit d’impôt recherche vers les projets durables des PME et ETI",
+        "measureIds": ["ecologistes-programme-verdir-credit-impot-recherche"]
+      },
+      {
+        "id": "ecologistes-programme-doubler-financement-europeen-recherche",
+        "title": "Doubler le financement européen de la recherche scientifique et technique",
+        "measureIds": [
+          "ecologistes-programme-doubler-financement-europeen-recherche"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-limiter-secret-affaires-enquetes-presse",
+        "title": "Faire cesser l’usage du secret des affaires comme obstacle aux enquêtes journalistiques",
+        "measureIds": [
+          "ecologistes-programme-limiter-secret-affaires-enquetes-presse"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-valider-dirigeants-france-televisions-radio-france-parlement",
+        "title": "Soumettre les nominations à la tête de France Télévisions et de Radio France au Parlement",
+        "measureIds": [
+          "ecologistes-programme-valider-dirigeants-france-televisions-radio-france-parlement"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-donner-arcep-role-alerte-environnementale",
+        "title": "Donner à l’Arcep un devoir d’alerte sur les impacts environnementaux des réseaux",
+        "measureIds": [
+          "ecologistes-programme-donner-arcep-role-alerte-environnementale"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-donner-redactions-droit-agrement-nomination",
+        "title": "Donner aux journalistes un droit d’agrément sur la nomination de leur direction de rédaction",
+        "measureIds": [
+          "ecologistes-programme-donner-redactions-droit-agrement-nomination"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-accroitre-soutien-radio-locale",
+        "title": "Augmenter les moyens du fonds de soutien aux radios locales",
+        "measureIds": ["ecologistes-programme-accroitre-soutien-radio-locale"]
+      },
+      {
+        "id": "ecologistes-programme-attribuer-aides-automatiques-medias-independants",
+        "title": "Créer un fonds d’aides aux médias indépendants en fonction de la rédaction et des abonnements",
+        "measureIds": [
+          "ecologistes-programme-attribuer-aides-automatiques-medias-independants"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-publier-algorithmes-redressement-sondages",
+        "title": "Permettre à la Commission des sondages de publier les algorithmes de redressement",
+        "measureIds": [
+          "ecologistes-programme-publier-algorithmes-redressement-sondages"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-appuyer-negociations-ukraine-frontieres-1991",
+        "title": "Soutenir les négociations de l’Ukraine sur la base de ses frontières reconnues en 1991",
+        "measureIds": [
+          "ecologistes-programme-appuyer-negociations-ukraine-frontieres-1991"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-poursuivre-aide-militaire-ukraine",
+        "title": "Poursuivre l’aide militaire à l’Ukraine",
+        "measureIds": [
+          "ecologistes-programme-poursuivre-aide-militaire-ukraine"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-appliquer-mandats-cpi-crimes-ukraine",
+        "title": "Plaider pour l’exécution des mandats de la Cour pénale internationale relatifs à l’Ukraine",
+        "measureIds": [
+          "ecologistes-programme-appliquer-mandats-cpi-crimes-ukraine"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-affecter-avoirs-russes-geles-reparations-ukraine",
+        "title": "Affecter les avoirs russes gelés aux réparations de guerre et au remboursement du prêt européen",
+        "measureIds": [
+          "ecologistes-programme-affecter-avoirs-russes-geles-reparations-ukraine"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-garanties-securite-ukraine-coalition-europeenne",
+        "title": "Offrir à l’Ukraine des garanties de sécurité dans un cadre de coopération européenne",
+        "measureIds": [
+          "ecologistes-programme-garanties-securite-ukraine-coalition-europeenne"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-creer-coalition-verte-ue-et-partenaires",
+        "title": "Créer une coalition verte entre l’Union européenne et des pays partenaires",
+        "measureIds": [
+          "ecologistes-programme-creer-coalition-verte-ue-et-partenaires"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-associer-parlement-priorites-diplomatiques",
+        "title": "Renforcer le rôle du Parlement et du Gouvernement dans les choix diplomatiques",
+        "measureIds": [
+          "ecologistes-programme-associer-parlement-priorites-diplomatiques"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-defendre-conventions-internationales-protection-civils",
+        "title": "Défendre l’application des conventions internationales qui protègent les civils",
+        "measureIds": [
+          "ecologistes-programme-defendre-conventions-internationales-protection-civils"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-embargo-armes-destinees-soudan",
+        "title": "Instaurer un embargo strict sur les armes destinées au Soudan",
+        "measureIds": ["ecologistes-programme-embargo-armes-destinees-soudan"]
+      },
+      {
+        "id": "ecologistes-programme-soutenir-taiwan-politiquement",
+        "title": "Soutenir Taïwan politiquement et diplomatiquement",
+        "measureIds": ["ecologistes-programme-soutenir-taiwan-politiquement"]
+      },
+      {
+        "id": "ecologistes-programme-suspendre-accord-ue-israel-produits-colonies",
+        "title": "Suspendre l’accord d’association entre l’Union européenne et Israël et interdire les produits des colonies",
+        "measureIds": [
+          "ecologistes-programme-suspendre-accord-ue-israel-produits-colonies"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-embargo-armes-materiels-double-usage-israel",
+        "title": "Instaurer un embargo sur les armes et les biens à double usage livrés à Israël",
+        "measureIds": [
+          "ecologistes-programme-embargo-armes-materiels-double-usage-israel"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-soutenir-mandats-cpi-hamas-gouvernement-israel",
+        "title": "Soutenir les poursuites de la Cour pénale internationale concernant le Hamas et des dirigeants israéliens",
+        "measureIds": [
+          "ecologistes-programme-soutenir-mandats-cpi-hamas-gouvernement-israel"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-defendre-souverainetes-liban-syrie",
+        "title": "Défendre la souveraineté du Liban et de la Syrie",
+        "measureIds": [
+          "ecologistes-programme-defendre-souverainetes-liban-syrie"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-objectif-trente-pourcent-logements-sociaux",
+        "title": "Fixer un objectif de 30 % de logements sociaux d’ici 2035 dans les communes les plus tendues",
+        "measureIds": [
+          "ecologistes-programme-objectif-trente-pourcent-logements-sociaux"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-dpe-confort-ete",
+        "title": "Ajouter un indicateur de confort d’été au diagnostic de performance énergétique",
+        "measureIds": ["ecologistes-programme-dpe-confort-ete"]
+      },
+      {
+        "id": "ecologistes-programme-maintenir-echeances-location-logements-f-et-e",
+        "title": "Maintenir les échéances de 2028 et 2034 pour la remise en location des logements F et E",
+        "measureIds": [
+          "ecologistes-programme-maintenir-echeances-location-logements-f-et-e"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-former-filiere-batiment-renovation-durable",
+        "title": "Adapter la formation des artisans à la construction et à la rénovation écologiques",
+        "measureIds": [
+          "ecologistes-programme-former-filiere-batiment-renovation-durable"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-prix-planchers-et-transparence-agricole",
+        "title": "Fixer des prix planchers et afficher la répartition des marges sur les produits alimentaires",
+        "measureIds": [
+          "ecologistes-programme-prix-planchers-et-transparence-agricole"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-dotation-nouvel-agriculteur-sans-age",
+        "title": "Créer une dotation d’installation agricole sans condition d’âge",
+        "measureIds": [
+          "ecologistes-programme-dotation-nouvel-agriculteur-sans-age"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-encadrer-centrales-achats-europeennes",
+        "title": "Encadrer le recours aux centrales d’achat européennes pour les entreprises qui s’approvisionnent en France",
+        "measureIds": [
+          "ecologistes-programme-encadrer-centrales-achats-europeennes"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-financer-cohabitation-pastoralisme-predateurs",
+        "title": "Renforcer le soutien au pastoralisme et à la coexistence avec les grands prédateurs",
+        "measureIds": [
+          "ecologistes-programme-financer-cohabitation-pastoralisme-predateurs"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-faciliter-remplacement-conges-agricoles",
+        "title": "Faciliter le remplacement des agriculteurs pour qu’ils puissent prendre des congés",
+        "measureIds": [
+          "ecologistes-programme-faciliter-remplacement-conges-agricoles"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-attribuer-aides-pac-selon-emplois",
+        "title": "Attribuer les aides de la PAC selon le nombre d’actifs plutôt que la surface",
+        "measureIds": [
+          "ecologistes-programme-attribuer-aides-pac-selon-emplois"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-interdire-nouvelles-techniques-genomiques",
+        "title": "Interdire les nouveaux OGM au niveau européen",
+        "measureIds": [
+          "ecologistes-programme-interdire-nouvelles-techniques-genomiques"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-reprimer-dumping-commerce-en-ligne",
+        "title": "Mieux contrôler et sanctionner les infractions fiscales dans le commerce en ligne",
+        "measureIds": [
+          "ecologistes-programme-reprimer-dumping-commerce-en-ligne"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-refuser-ratification-accord-mercosur",
+        "title": "Refuser de ratifier l’accord avec le Mercosur",
+        "measureIds": [
+          "ecologistes-programme-refuser-ratification-accord-mercosur"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-deux-tranches-fiscalite-successions",
+        "title": "Ajouter deux tranches dans un barème progressif unique des successions",
+        "measureIds": [
+          "ecologistes-programme-deux-tranches-fiscalite-successions"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-relever-taxe-services-numeriques-cinq",
+        "title": "Porter la taxe sur les services numériques de 3 % à 5 % dans le programme fiscal",
+        "measureIds": [
+          "ecologistes-programme-relever-taxe-services-numeriques-cinq"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-taxer-superprofits-petrogazier-et-maritime",
+        "title": "Créer une taxe exceptionnelle sur les superprofits pétrogaziers et maritimes",
+        "measureIds": [
+          "ecologistes-programme-taxer-superprofits-petrogazier-et-maritime"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-fixer-malus-poids-1300-1600",
+        "title": "Fixer le seuil du malus poids à 1 300 kg pour les véhicules thermiques et 1 600 kg pour les électriques",
+        "measureIds": ["ecologistes-programme-fixer-malus-poids-1300-1600"]
+      },
+      {
+        "id": "ecologistes-programme-taxer-bouteilles-plastique",
+        "title": "Taxer les bouteilles en plastique",
+        "measureIds": ["ecologistes-programme-taxer-bouteilles-plastique"]
+      },
+      {
+        "id": "ecologistes-programme-supprimer-abattement-fiscal-retraites",
+        "title": "Supprimer l’abattement fiscal de 10 % pour les retraités",
+        "measureIds": [
+          "ecologistes-programme-supprimer-abattement-fiscal-retraites"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-taux-minimum-multinationales-via-onu",
+        "title": "Défendre un taux minimum mondial de 25 % pour les multinationales",
+        "measureIds": [
+          "ecologistes-programme-taux-minimum-multinationales-via-onu"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-rendre-csg-progressive-augmenter-un-point",
+        "title": "Rendre la CSG progressive et l’augmenter d’un point",
+        "measureIds": [
+          "ecologistes-programme-rendre-csg-progressive-augmenter-un-point"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-sous-indexer-plus-hautes-pensions",
+        "title": "Sous-indexer les pensions de retraite les plus élevées",
+        "measureIds": [
+          "ecologistes-programme-sous-indexer-plus-hautes-pensions"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-affecter-droits-succession-branche-autonomie",
+        "title": "Affecter une partie des droits de succession à la branche autonomie",
+        "measureIds": [
+          "ecologistes-programme-affecter-droits-succession-branche-autonomie"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-apprentissages-pratiques-et-ecologie-ecole",
+        "title": "Enseigner l’écologie et des savoir-faire pratiques de la maternelle au lycée",
+        "measureIds": [
+          "ecologistes-programme-apprentissages-pratiques-et-ecologie-ecole"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-maintenir-college-unique-inclusif",
+        "title": "Conserver un collège unique accueillant tous les élèves",
+        "measureIds": [
+          "ecologistes-programme-maintenir-college-unique-inclusif"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-retablir-bac-professionnel-quatre-ans",
+        "title": "Rétablir le baccalauréat professionnel en quatre ans",
+        "measureIds": [
+          "ecologistes-programme-retablir-bac-professionnel-quatre-ans"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-tuteur-enseignants-trois-premieres-annees",
+        "title": "Garantir un tuteur expérimenté pendant les trois premières années d’enseignement",
+        "measureIds": [
+          "ecologistes-programme-tuteur-enseignants-trois-premieres-annees"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-postes-academie-harcelement-scolaire",
+        "title": "Créer des postes spécialisés contre le harcèlement dans chaque académie",
+        "measureIds": [
+          "ecologistes-programme-postes-academie-harcelement-scolaire"
+        ]
+      },
+      {
+        "id": "ecologistes-programme-financer-durablement-universites",
+        "title": "Financer des recrutements pérennes et la rénovation des universités publiques",
+        "measureIds": ["ecologistes-programme-financer-durablement-universites"]
+      }
+    ]
+  },
+  {
+    "sourceId": "eco-enfance-pdf",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "tondelier-livret-heures-dediees-vie-affective-et-sexuelle",
+        "title": "Réserver des heures à l’éducation à la vie affective, relationnelle et sexuelle",
+        "measureIds": [
+          "tondelier-livret-heures-dediees-vie-affective-et-sexuelle"
+        ]
+      },
+      {
+        "id": "tondelier-livret-formation-continue-violences-enfants",
+        "title": "Former les professionnels au repérage des violences faites aux enfants tout au long de leur carrière",
+        "measureIds": ["tondelier-livret-formation-continue-violences-enfants"]
+      },
+      {
+        "id": "tondelier-livret-etendre-attestation-honorabilite-contacts-enfants",
+        "title": "Étendre l’attestation d’honorabilité à tous les professionnels et bénévoles en contact régulier avec des enfants",
+        "measureIds": [
+          "tondelier-livret-etendre-attestation-honorabilite-contacts-enfants"
+        ]
+      },
+      {
+        "id": "tondelier-livret-visites-inopinees-parlementaires-structures-enfants",
+        "title": "Donner aux parlementaires un droit de visite inopiné dans les structures d’accueil d’enfants",
+        "measureIds": [
+          "tondelier-livret-visites-inopinees-parlementaires-structures-enfants"
+        ]
+      },
+      {
+        "id": "tondelier-livret-fixer-responsabilite-penale-14-ans",
+        "title": "Fixer l’âge de la responsabilité pénale à 14 ans",
+        "measureIds": ["tondelier-livret-fixer-responsabilite-penale-14-ans"]
+      },
+      {
+        "id": "tondelier-livret-statut-parent-protecteur-violences-familiales",
+        "title": "Créer un statut de parent protecteur lorsqu’un enfant dénonce des violences",
+        "measureIds": [
+          "tondelier-livret-statut-parent-protecteur-violences-familiales"
+        ]
+      },
+      {
+        "id": "tondelier-livret-creer-maisons-familles-mille-jours",
+        "title": "Créer des maisons des familles accessibles dès la grossesse",
+        "measureIds": ["tondelier-livret-creer-maisons-familles-mille-jours"]
+      },
+      {
+        "id": "tondelier-livret-experimenter-creches-sociales",
+        "title": "Expérimenter des crèches sociales avec un accompagnement renforcé des familles fragiles",
+        "measureIds": ["tondelier-livret-experimenter-creches-sociales"]
+      },
+      {
+        "id": "tondelier-livret-defiscaliser-pensions-alimentaires-parent",
+        "title": "Défiscaliser les pensions alimentaires perçues dans la limite d’un plafond par enfant",
+        "measureIds": [
+          "tondelier-livret-defiscaliser-pensions-alimentaires-parent"
+        ]
+      },
+      {
+        "id": "tondelier-livret-ramener-delais-justice-familiale-trois-six-mois",
+        "title": "Viser un délai de trois à six mois pour les décisions de justice familiale",
+        "measureIds": [
+          "tondelier-livret-ramener-delais-justice-familiale-trois-six-mois"
+        ]
+      },
+      {
+        "id": "tondelier-livret-accompagner-sortants-ase-jusqua-25-ans",
+        "title": "Accompagner jusqu’à 25 ans les jeunes qui sortent de l’ASE sans soutien familial",
+        "measureIds": [
+          "tondelier-livret-accompagner-sortants-ase-jusqua-25-ans"
+        ]
+      },
+      {
+        "id": "tondelier-livret-presumer-minorite-accueil-mineurs-isoles",
+        "title": "Présumer la minorité et mettre à l’abri pendant les recours sur l’évaluation de l’âge",
+        "measureIds": [
+          "tondelier-livret-presumer-minorite-accueil-mineurs-isoles"
+        ]
+      },
+      {
+        "id": "tondelier-livret-10000-places-hebergement-urgence-enfants",
+        "title": "Créer immédiatement 10 000 places d’hébergement d’urgence pour les enfants pris en charge",
+        "measureIds": [
+          "tondelier-livret-10000-places-hebergement-urgence-enfants"
+        ]
+      },
+      {
+        "id": "tondelier-livret-developper-parcours-logement-intermediation",
+        "title": "Développer la location par des associations pour loger les familles en difficulté",
+        "measureIds": [
+          "tondelier-livret-developper-parcours-logement-intermediation"
+        ]
+      },
+      {
+        "id": "tondelier-livret-mettre-fin-retention-enfants-mayotte",
+        "title": "Mettre fin au placement d’enfants en rétention administrative à Mayotte",
+        "measureIds": ["tondelier-livret-mettre-fin-retention-enfants-mayotte"]
+      },
+      {
+        "id": "tondelier-livret-doubler-salles-audition-melanie",
+        "title": "Doubler les salles Mélanie pour recueillir la parole des enfants",
+        "measureIds": ["tondelier-livret-doubler-salles-audition-melanie"]
+      },
+      {
+        "id": "tondelier-livret-perenniser-financement-119",
+        "title": "Assurer un financement durable du 119",
+        "measureIds": ["tondelier-livret-perenniser-financement-119"]
+      },
+      {
+        "id": "tondelier-livret-sanction-plateformes-profit-exploitation-mineur",
+        "title": "Sanctionner les plateformes qui tirent profit de l’exploitation sexuelle de mineurs",
+        "measureIds": [
+          "tondelier-livret-sanction-plateformes-profit-exploitation-mineur"
+        ]
+      },
+      {
+        "id": "tondelier-livret-rembourser-soins-psychotrauma-sans-plainte",
+        "title": "Rembourser intégralement les soins liés à un psychotraumatisme sans exiger de plainte préalable",
+        "measureIds": [
+          "tondelier-livret-rembourser-soins-psychotrauma-sans-plainte"
+        ]
+      },
+      {
+        "id": "tondelier-livret-interdire-publicite-repas-sucres-sales-21h",
+        "title": "Interdire avant 21 h la publicité télévisée pour les produits sucrés, salés et les sodas",
+        "measureIds": [
+          "tondelier-livret-interdire-publicite-repas-sucres-sales-21h"
+        ]
+      },
+      {
+        "id": "tondelier-livret-limiter-design-addictif-en-ligne-mineurs",
+        "title": "Interdire certaines techniques de design addictif et protéger les comptes des jeunes par défaut",
+        "measureIds": [
+          "tondelier-livret-limiter-design-addictif-en-ligne-mineurs"
+        ]
+      },
+      {
+        "id": "tondelier-livret-interdire-ecrans-ecole-moins-six-ans",
+        "title": "Interdire les écrans à l’école avant six ans",
+        "measureIds": ["tondelier-livret-interdire-ecrans-ecole-moins-six-ans"]
+      },
+      {
+        "id": "tondelier-livret-fonds-perequation-protection-enfance-departements",
+        "title": "Créer un fonds de péréquation entre départements pour les politiques de l’enfance et de la famille",
+        "measureIds": [
+          "tondelier-livret-fonds-perequation-protection-enfance-departements"
+        ]
+      },
+      {
+        "id": "tondelier-livret-projets-educatifs-territoriaux-obligatoires",
+        "title": "Rendre obligatoires les projets éducatifs territoriaux",
+        "measureIds": [
+          "tondelier-livret-projets-educatifs-territoriaux-obligatoires"
+        ]
+      },
+      {
+        "id": "tondelier-livret-soutenir-formation-atsem",
+        "title": "Soutenir les collectivités pour former tous les agents spécialisés des écoles maternelles",
+        "measureIds": ["tondelier-livret-soutenir-formation-atsem"]
+      },
+      {
+        "id": "tondelier-livret-fixer-taux-minimum-encadrement-protection-enfance",
+        "title": "Fixer un taux d’encadrement minimal dans chaque structure de protection de l’enfance",
+        "measureIds": [
+          "tondelier-livret-fixer-taux-minimum-encadrement-protection-enfance"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-commande-p3",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-commande-anticiper-rendre-visibles-achats",
+        "title": "Publier plus tôt les besoins d’achat stratégique des administrations",
+        "measureIds": [
+          "retailleau-lr-commande-anticiper-rendre-visibles-achats"
+        ]
+      },
+      {
+        "id": "retailleau-lr-commande-reciprocite-pays-tiers",
+        "title": "Opposer la réciprocité aux offres de pays tiers dans les marchés publics",
+        "measureIds": ["retailleau-lr-commande-reciprocite-pays-tiers"]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-commande-p4",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-commande-repositionner-centrales-numeriques",
+        "title": "Donner une mission industrielle et numérique aux centrales d’achat nationales",
+        "measureIds": [
+          "retailleau-lr-commande-repositionner-centrales-numeriques"
+        ]
+      },
+      {
+        "id": "retailleau-lr-commande-criteres-durabilite-et-maintenance",
+        "title": "Donner plus de poids à la durabilité et à la maintenance dans les marchés publics",
+        "measureIds": [
+          "retailleau-lr-commande-criteres-durabilite-et-maintenance"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-commande-p6",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-commande-mission-achats-premier-ministre",
+        "title": "Placer une mission nationale de coordination des achats auprès du Premier ministre",
+        "measureIds": ["retailleau-lr-commande-mission-achats-premier-ministre"]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-commande-p7",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-commande-garder-expertise-achat-en-interne",
+        "title": "Renforcer les compétences des acheteurs publics au sein des administrations",
+        "measureIds": [
+          "retailleau-lr-commande-garder-expertise-achat-en-interne"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-commande-p8",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-commande-elargir-negociation-petits-marches",
+        "title": "Ouvrir davantage de petits marchés publics à la négociation",
+        "measureIds": [
+          "retailleau-lr-commande-elargir-negociation-petits-marches"
+        ]
+      },
+      {
+        "id": "retailleau-lr-commande-hausser-avance-tresorerie-pme",
+        "title": "Augmenter les avances versées aux PME dans les marchés publics",
+        "measureIds": ["retailleau-lr-commande-hausser-avance-tresorerie-pme"]
+      },
+      {
+        "id": "retailleau-lr-commande-revoir-garanties-et-chiffre-affaires",
+        "title": "Revoir les exigences financières imposées aux entreprises candidates aux marchés publics",
+        "measureIds": [
+          "retailleau-lr-commande-revoir-garanties-et-chiffre-affaires"
+        ]
+      },
+      {
+        "id": "retailleau-lr-commande-passeport-fiscal-social-pme",
+        "title": "Créer un passeport fiscal et social pour répondre aux marchés publics",
+        "measureIds": ["retailleau-lr-commande-passeport-fiscal-social-pme"]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-commande-p9",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-commande-professionnaliser-commissions-appel-offres",
+        "title": "Professionnaliser les commissions d’appel d’offres et habiliter les assistants à maîtrise d’ouvrage",
+        "measureIds": [
+          "retailleau-lr-commande-professionnaliser-commissions-appel-offres"
+        ]
+      },
+      {
+        "id": "retailleau-lr-commande-notifier-marches-pertinents-entreprises",
+        "title": "Notifier aux entreprises les marchés publics qui leur correspondent",
+        "measureIds": [
+          "retailleau-lr-commande-notifier-marches-pertinents-entreprises"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-foncier-p2",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-foncier-bonus-malus-requalification-friches",
+        "title": "Créer un malus sur les friches et un bonus pour leur dépollution",
+        "measureIds": [
+          "retailleau-lr-foncier-bonus-malus-requalification-friches"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-foncier-p3",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-foncier-reconnaitre-interet-public-friches",
+        "title": "Ouvrir des dérogations environnementales et d’urbanisme pour réutiliser les friches",
+        "measureIds": [
+          "retailleau-lr-foncier-reconnaitre-interet-public-friches"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-foncier-p4",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-foncier-portage-societes-regionales-et-nationale",
+        "title": "Créer des sociétés foncières régionales et nationale pour l’industrie",
+        "measureIds": [
+          "retailleau-lr-foncier-portage-societes-regionales-et-nationale"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-foncier-p6",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-foncier-objectifs-friches-et-extensions",
+        "title": "Mobiliser 15 000 hectares de friches et 10 000 pour les extensions industrielles",
+        "measureIds": ["retailleau-lr-foncier-objectifs-friches-et-extensions"]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-formation-p4",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-formation-moins-25-prestations-activite",
+        "title": "Conditionner les prestations des jeunes au travail, à la formation ou à un service",
+        "measureIds": ["retailleau-lr-formation-moins-25-prestations-activite"]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-formation-p6",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-formation-missions-locales-apres-brevet",
+        "title": "Faire passer tous les jeunes par la mission locale après le brevet",
+        "measureIds": ["retailleau-lr-formation-missions-locales-apres-brevet"]
+      },
+      {
+        "id": "retailleau-lr-formation-internats-insertion-decrocheurs",
+        "title": "Proposer des internats d’insertion aux jeunes décrocheurs les plus fragiles",
+        "measureIds": [
+          "retailleau-lr-formation-internats-insertion-decrocheurs"
+        ]
+      },
+      {
+        "id": "retailleau-lr-formation-revenu-engagement-assiduite",
+        "title": "Créer un revenu d’engagement et de formation conditionné à l’assiduité",
+        "measureIds": ["retailleau-lr-formation-revenu-engagement-assiduite"]
+      },
+      {
+        "id": "retailleau-lr-formation-dossier-numerique-suivi-45-jours",
+        "title": "Créer un dossier numérique de suivi pour chaque jeune après le brevet",
+        "measureIds": [
+          "retailleau-lr-formation-dossier-numerique-suivi-45-jours"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-formation-p7",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-formation-emploi-propose-jeunes-avant-visa",
+        "title": "Proposer le poste aux jeunes accompagnés avant de délivrer un visa de travail",
+        "measureIds": [
+          "retailleau-lr-formation-emploi-propose-jeunes-avant-visa"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-formation-p8",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-formation-college-immersions-et-entretiens",
+        "title": "Instaurer des immersions et des entretiens d’orientation dès le collège",
+        "measureIds": [
+          "retailleau-lr-formation-college-immersions-et-entretiens"
+        ]
+      },
+      {
+        "id": "retailleau-lr-formation-brevet-aptitudes-affectation",
+        "title": "Utiliser un brevet d’orientation pour décider de l’affectation après la troisième",
+        "measureIds": ["retailleau-lr-formation-brevet-aptitudes-affectation"]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-formation-p11",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-formation-vae-six-mois-formateurs",
+        "title": "Créer une VAE de six mois pour les futurs formateurs et maîtres d’apprentissage",
+        "measureIds": ["retailleau-lr-formation-vae-six-mois-formateurs"]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-formation-p12",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-formation-debat-parlementaire-competences",
+        "title": "Organiser un débat parlementaire annuel sur les compétences avant le budget",
+        "measureIds": [
+          "retailleau-lr-formation-debat-parlementaire-competences"
+        ]
+      },
+      {
+        "id": "retailleau-lr-formation-carte-opposable-besoins-regions",
+        "title": "Publier tous les deux ans une carte régionale des besoins en compétences",
+        "measureIds": [
+          "retailleau-lr-formation-carte-opposable-besoins-regions"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-formation-p13",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-formation-barreme-national-couts-formation",
+        "title": "Limiter les écarts de coût des formations par rapport à un barème national",
+        "measureIds": [
+          "retailleau-lr-formation-barreme-national-couts-formation"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-formation-p15",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-formation-ecarter-permis-legers-cpf",
+        "title": "Sortir les permis de conduire légers du financement de droit commun par le CPF",
+        "measureIds": ["retailleau-lr-formation-ecarter-permis-legers-cpf"]
+      },
+      {
+        "id": "retailleau-lr-formation-moduler-cpf-selon-cofinancement",
+        "title": "Diviser par deux les droits CPF mobilisables pour une formation choisie seul",
+        "measureIds": [
+          "retailleau-lr-formation-moduler-cpf-selon-cofinancement"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-formation-p16",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-formation-reorienter-credits-preparations-emploi",
+        "title": "Redéployer des crédits vers les reconversions préparées avec les entreprises",
+        "measureIds": [
+          "retailleau-lr-formation-reorienter-credits-preparations-emploi"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-code-p4",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-code-autoriser-application-unilaterale-accord-branche",
+        "title": "Permettre à l’employeur d’appliquer seul un accord validé par la fédération patronale de branche",
+        "measureIds": [
+          "retailleau-lr-code-autoriser-application-unilaterale-accord-branche"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-code-p8",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-code-socle-licenciement-arret-maladie",
+        "title": "Prévoir un licenciement lorsque l’arrêt de travail désorganise l’entreprise ou impose un remplacement",
+        "measureIds": ["retailleau-lr-code-socle-licenciement-arret-maladie"]
+      },
+      {
+        "id": "retailleau-lr-code-socle-inaptitude-sauf-origine-professionnelle",
+        "title": "Faire de l’inaptitude constatée par le médecin du travail un motif de licenciement",
+        "measureIds": [
+          "retailleau-lr-code-socle-inaptitude-sauf-origine-professionnelle"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-code-p14",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-code-proces-verbal-apres-negociation-infructueuse",
+        "title": "Déposer un procès-verbal lorsque la négociation avec les salariés échoue",
+        "measureIds": [
+          "retailleau-lr-code-proces-verbal-apres-negociation-infructueuse"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-code-p18",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-code-convention-branche-commune-dans-groupe",
+        "title": "Permettre à un groupe d’adopter une convention de branche commune à toutes ses entreprises",
+        "measureIds": [
+          "retailleau-lr-code-convention-branche-commune-dans-groupe"
+        ]
+      },
+      {
+        "id": "retailleau-lr-code-accord-collectif-contrat-individuel",
+        "title": "Faire prévaloir l’accord collectif sur le contrat avec des garanties pour les éléments essentiels",
+        "measureIds": ["retailleau-lr-code-accord-collectif-contrat-individuel"]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-recherche-p10",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-recherche-tutelles-sectorielles-organismes",
+        "title": "Rattacher plusieurs organismes de recherche à des ministères sectoriels",
+        "measureIds": [
+          "retailleau-lr-recherche-tutelles-sectorielles-organismes"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-recherche-p11",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-recherche-ajouter-evaluation-economique-hceres",
+        "title": "Ajouter un volet économique et industriel à l’évaluation de la recherche par le Hcéres",
+        "measureIds": [
+          "retailleau-lr-recherche-ajouter-evaluation-economique-hceres"
+        ]
+      },
+      {
+        "id": "retailleau-lr-recherche-ministere-industrie-espace-innovation",
+        "title": "Confier le portefeuille Espace et Innovation au ministre de l’Industrie",
+        "measureIds": [
+          "retailleau-lr-recherche-ministere-industrie-espace-innovation"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-recherche-p12",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-recherche-reorganiser-operateurs-innovation",
+        "title": "Réorganiser les opérateurs publics d’innovation autour de trois pôles spécialisés",
+        "measureIds": [
+          "retailleau-lr-recherche-reorganiser-operateurs-innovation"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-recherche-p16",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-recherche-ouvrir-mobilite-chercheurs-entreprises",
+        "title": "Ouvrir la mobilité des chercheurs publics à toute entreprise française innovante",
+        "measureIds": [
+          "retailleau-lr-recherche-ouvrir-mobilite-chercheurs-entreprises"
+        ]
+      },
+      {
+        "id": "retailleau-lr-recherche-creer-position-agent-innovateur",
+        "title": "Créer une position d’agent-innovateur pour partager son temps entre recherche publique et entreprise",
+        "measureIds": [
+          "retailleau-lr-recherche-creer-position-agent-innovateur"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-recherche-p18",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-recherche-relever-financement-instituts-carnot",
+        "title": "Porter progressivement à 300 millions d’euros l’abondement des instituts Carnot",
+        "measureIds": [
+          "retailleau-lr-recherche-relever-financement-instituts-carnot"
+        ]
+      },
+      {
+        "id": "retailleau-lr-recherche-consacrer-3-pour-cent-budget-aux-jeunes-entreprises",
+        "title": "Expérimenter un financement des jeunes entreprises innovantes par les organismes de recherche",
+        "measureIds": [
+          "retailleau-lr-recherche-consacrer-3-pour-cent-budget-aux-jeunes-entreprises"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-recherche-p19",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-recherche-conditionner-labex-a-partenariats",
+        "title": "Conditionner le renouvellement des Labex aux partenariats industriels et à la création d’entreprises",
+        "measureIds": [
+          "retailleau-lr-recherche-conditionner-labex-a-partenariats"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-recherche-p21",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-recherche-augmenter-remuneration-debut-recherche-strategique",
+        "title": "Viser une hausse d’au moins 30 % des rémunérations de début de carrière scientifique dans les secteurs stratégiques",
+        "measureIds": [
+          "retailleau-lr-recherche-augmenter-remuneration-debut-recherche-strategique"
+        ]
+      },
+      {
+        "id": "retailleau-lr-recherche-contrats-cibles-chercheurs-experimentes",
+        "title": "Créer des contrats dédiés pour les chercheurs expérimentés exposés à la concurrence internationale",
+        "measureIds": [
+          "retailleau-lr-recherche-contrats-cibles-chercheurs-experimentes"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-recherche-p7",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-recherche-piloter-retours-horizon-sgae",
+        "title": "Confier au SGAE le pilotage de l’accès français aux financements Horizon Europe",
+        "measureIds": ["retailleau-lr-recherche-piloter-retours-horizon-sgae"]
+      },
+      {
+        "id": "retailleau-lr-recherche-recherche-prioriser-demandes-europeennes",
+        "title": "Examiner d’abord les financements européens de recherche dans certains secteurs stratégiques",
+        "measureIds": [
+          "retailleau-lr-recherche-recherche-prioriser-demandes-europeennes"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-fonds-p3",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-fonds-plafonner-concours-public-investissements",
+        "title": "Plafonner à 20 % les aides cumulées aux investissements du Fonds France Production",
+        "measureIds": [
+          "retailleau-lr-fonds-plafonner-concours-public-investissements"
+        ]
+      },
+      {
+        "id": "retailleau-lr-fonds-dissoudre-agence-bio",
+        "title": "Dissoudre l’Agence Bio et transférer ses missions restantes à FranceAgriMer",
+        "measureIds": ["retailleau-lr-fonds-dissoudre-agence-bio"]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-fonds-p4",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-fonds-confier-regions-gestion-fonds",
+        "title": "Confier aux régions la gestion du Fonds France Production",
+        "measureIds": ["retailleau-lr-fonds-confier-regions-gestion-fonds"]
+      },
+      {
+        "id": "retailleau-lr-fonds-financer-ingenierie-amont-projets",
+        "title": "Financer la préparation des projets industriels et agricoles par le Fonds France Production",
+        "measureIds": ["retailleau-lr-fonds-financer-ingenierie-amont-projets"]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-fonds-p5",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-fonds-dates-decision-et-controle-legalite",
+        "title": "Fixer des délais d’instruction et de contrôle pour le Fonds France Production",
+        "measureIds": [
+          "retailleau-lr-fonds-dates-decision-et-controle-legalite"
+        ]
+      },
+      {
+        "id": "retailleau-lr-fonds-avancer-credit-europeen-aide-region",
+        "title": "Faire avancer par la région les aides du Fonds France Production après une décision favorable",
+        "measureIds": [
+          "retailleau-lr-fonds-avancer-credit-europeen-aide-region"
+        ]
+      },
+      {
+        "id": "retailleau-lr-fonds-bonifier-aides-territoires-industrie",
+        "title": "Bonifier l’aide du Fonds France Production dans les Territoires d’industrie",
+        "measureIds": [
+          "retailleau-lr-fonds-bonifier-aides-territoires-industrie"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-fonds-p6",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-fonds-auditer-fonds-redistribuer-enveloppes",
+        "title": "Auditer le Fonds France Production chaque année et redistribuer les enveloppes selon les résultats",
+        "measureIds": [
+          "retailleau-lr-fonds-auditer-fonds-redistribuer-enveloppes"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-foncier-p30",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-foncier-mutualiser-expertise-depollution",
+        "title": "Mutualiser l’expertise du Cerema et des établissements fonciers pour dépolluer les friches",
+        "measureIds": ["retailleau-lr-foncier-mutualiser-expertise-depollution"]
+      },
+      {
+        "id": "retailleau-lr-foncier-orienter-tse-vers-foncier-economique",
+        "title": "Consacrer au moins 80 % de la taxe spéciale d’équipement des EPF au foncier économique",
+        "measureIds": [
+          "retailleau-lr-foncier-orienter-tse-vers-foncier-economique"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-foncier-p26",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-foncier-exempter-extension-inventaires-hors-espace-sensible",
+        "title": "Exempter les petites extensions industrielles de certains inventaires préalables",
+        "measureIds": [
+          "retailleau-lr-foncier-exempter-extension-inventaires-hors-espace-sensible"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-epargne-p3",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-epargne-cotisation-amorcage-un-pour-cent",
+        "title": "Financer le compte individuel de retraite par une cotisation de 1 % du salaire brut",
+        "measureIds": ["retailleau-lr-epargne-cotisation-amorcage-un-pour-cent"]
+      },
+      {
+        "id": "retailleau-lr-epargne-transfert-sans-prelevement-compte-individuel",
+        "title": "Autoriser les transferts sans prélèvement vers le compte d’épargne retraite individuel",
+        "measureIds": [
+          "retailleau-lr-epargne-transfert-sans-prelevement-compte-individuel"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-epargne-p6",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-epargne-eteindre-plans-collectifs-hors-actionnariat",
+        "title": "Mettre progressivement fin aux plans d’épargne d’entreprise et de retraite collective",
+        "measureIds": [
+          "retailleau-lr-epargne-eteindre-plans-collectifs-hors-actionnariat"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-epargne-p4",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-epargne-plateforme-paritaire-epargne-retraite",
+        "title": "Confier la gestion administrative des comptes d’épargne retraite à une organisation paritaire",
+        "measureIds": [
+          "retailleau-lr-epargne-plateforme-paritaire-epargne-retraite"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-epargne-p5",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-epargne-sous-indexation-retraites-elevees",
+        "title": "Revaloriser les 60 % de pensions de répartition les plus élevées en dessous de l’inflation",
+        "measureIds": [
+          "retailleau-lr-epargne-sous-indexation-retraites-elevees"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-epargne-p11",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-epargne-livret-a-plafond-15300",
+        "title": "Ramener à 15 300 € le plafond de versement du Livret A",
+        "measureIds": ["retailleau-lr-epargne-livret-a-plafond-15300"]
+      },
+      {
+        "id": "retailleau-lr-epargne-arreter-ouvrir-alimenter-autres-livrets",
+        "title": "Arrêter les nouvelles ouvertures et les versements sur plusieurs livrets réglementés",
+        "measureIds": [
+          "retailleau-lr-epargne-arreter-ouvrir-alimenter-autres-livrets"
+        ]
+      },
+      {
+        "id": "retailleau-lr-epargne-taxer-interets-livrets-reglementes",
+        "title": "Supprimer l’exonération fiscale et sociale des intérêts des livrets réglementés",
+        "measureIds": [
+          "retailleau-lr-epargne-taxer-interets-livrets-reglementes"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-epargne-p12",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-epargne-assurance-vie-avantage-fiscal-successions",
+        "title": "Supprimer l’abattement successoral pour les nouveaux contrats d’assurance-vie",
+        "measureIds": [
+          "retailleau-lr-epargne-assurance-vie-avantage-fiscal-successions"
+        ]
+      },
+      {
+        "id": "retailleau-lr-epargne-portabilite-assurance-vie",
+        "title": "Autoriser le transfert de l’assurance-vie d’un assureur à l’autre",
+        "measureIds": ["retailleau-lr-epargne-portabilite-assurance-vie"]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-epargne-p13",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-epargne-supprimer-plafonds-versement-pea",
+        "title": "Supprimer les plafonds de versement du PEA",
+        "measureIds": ["retailleau-lr-epargne-supprimer-plafonds-versement-pea"]
+      },
+      {
+        "id": "retailleau-lr-epargne-ouvrir-plusieurs-pea-et-aux-mineurs",
+        "title": "Autoriser plusieurs PEA par personne et permettre aux mineurs d’en ouvrir un",
+        "measureIds": [
+          "retailleau-lr-epargne-ouvrir-plusieurs-pea-et-aux-mineurs"
+        ]
+      },
+      {
+        "id": "retailleau-lr-epargne-eteindre-pea-pme-pea-jeune",
+        "title": "Mettre en extinction le PEA-PME et le PEA jeune",
+        "measureIds": ["retailleau-lr-epargne-eteindre-pea-pme-pea-jeune"]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-regles-p3",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-regles-duree-maximale-normes-economiques",
+        "title": "Limiter à dix ans la durée de certaines dispositions législatives à impact économique",
+        "measureIds": ["retailleau-lr-regles-duree-maximale-normes-economiques"]
+      },
+      {
+        "id": "retailleau-lr-regles-etudes-impact-opposables-plans-execution",
+        "title": "Rendre obligatoires et publics l’étude d’impact et le plan d’exécution des projets de loi",
+        "measureIds": [
+          "retailleau-lr-regles-etudes-impact-opposables-plans-execution"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-regles-p5",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-regles-evaluation-independante-etudes-impact",
+        "title": "Faire contrôler les études d’impact par un organisme indépendant",
+        "measureIds": [
+          "retailleau-lr-regles-evaluation-independante-etudes-impact"
+        ]
+      },
+      {
+        "id": "retailleau-lr-regles-phases-pilotes-bilan-cinq-ans",
+        "title": "Expérimenter les grandes réformes et les évaluer au plus tard cinq ans après leur adoption",
+        "measureIds": ["retailleau-lr-regles-phases-pilotes-bilan-cinq-ans"]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-regles-p7",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-regles-filiere-juristes-rediger-normes",
+        "title": "Créer une filière de juristes spécialisés dans la rédaction et l’évaluation des normes",
+        "measureIds": ["retailleau-lr-regles-filiere-juristes-rediger-normes"]
+      },
+      {
+        "id": "retailleau-lr-regles-commissions-reforme-avant-projets-publics",
+        "title": "Confier la préparation des grandes réformes à des commissions temporaires",
+        "measureIds": [
+          "retailleau-lr-regles-commissions-reforme-avant-projets-publics"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-regles-p8",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-regles-redeployer-agents-vers-controle-accompagnement",
+        "title": "Redéployer vers le contrôle et le conseil la moitié des agents libérés par la réorganisation normative",
+        "measureIds": [
+          "retailleau-lr-regles-redeployer-agents-vers-controle-accompagnement"
+        ]
+      },
+      {
+        "id": "retailleau-lr-regles-elargir-rescrit-opposable",
+        "title": "Étendre le rescrit opposable à de nouveaux domaines",
+        "measureIds": ["retailleau-lr-regles-elargir-rescrit-opposable"]
+      },
+      {
+        "id": "retailleau-lr-regles-certificats-conformite-administrative",
+        "title": "Créer des certificats de conformité administrative pour les entreprises",
+        "measureIds": [
+          "retailleau-lr-regles-certificats-conformite-administrative"
+        ]
+      },
+      {
+        "id": "retailleau-lr-regles-coffre-fort-numerique-administrations",
+        "title": "Rassembler dans un coffre-fort numérique les données déjà transmises par les entreprises",
+        "measureIds": [
+          "retailleau-lr-regles-coffre-fort-numerique-administrations"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-regles-p9",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-regles-inventorier-surtranspositions-europeennes",
+        "title": "Inventorier en six mois les règles françaises qui vont au-delà des directives européennes",
+        "measureIds": [
+          "retailleau-lr-regles-inventorier-surtranspositions-europeennes"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-regles-p10",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-regles-abroger-surtranspositions-loi-unique",
+        "title": "Regrouper dans une loi unique les abrogations de surtranspositions européennes",
+        "measureIds": [
+          "retailleau-lr-regles-abroger-surtranspositions-loi-unique"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-regles-p11",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-regles-reclasser-dispositions-techniques-par-decret",
+        "title": "Reclasser dans le domaine réglementaire des dispositions techniques inscrites dans la loi",
+        "measureIds": [
+          "retailleau-lr-regles-reclasser-dispositions-techniques-par-decret"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-regles-p12",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-regles-autodeclaration-conformite-controles-cibles",
+        "title": "Permettre aux entreprises de déclarer leur conformité avant des contrôles ciblés",
+        "measureIds": [
+          "retailleau-lr-regles-autodeclaration-conformite-controles-cibles"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-energie-p2",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-energie-siege-industrie-conseil-edf",
+        "title": "Réserver un siège à un représentant de l’industrie au conseil d’administration d’EDF",
+        "measureIds": ["retailleau-lr-energie-siege-industrie-conseil-edf"]
+      },
+      {
+        "id": "retailleau-lr-energie-production-nucleaire-400-twh",
+        "title": "Fixer à EDF une cible annuelle de production nucléaire de 400 TWh",
+        "measureIds": ["retailleau-lr-energie-production-nucleaire-400-twh"]
+      }
+    ]
+  },
+  {
+    "sourceId": "lr-note-energie-p4",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-lr-energie-reseaux-limiter-couts-rte-enedis",
+        "title": "Freiner les coûts de réseau en imposant une discipline budgétaire à RTE et Enedis",
+        "measureIds": ["retailleau-lr-energie-reseaux-limiter-couts-rte-enedis"]
+      }
+    ]
+  },
+  {
+    "sourceId": "retailleau-programme-detail-n19",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-campagne-remise-niveau-difficultes-detectees",
+        "title": "Prévoir une remise à niveau dès qu’une évaluation détecte une difficulté scolaire",
+        "measureIds": [
+          "retailleau-campagne-remise-niveau-difficultes-detectees"
+        ]
+      },
+      {
+        "id": "retailleau-campagne-lancer-programme-detection-talents",
+        "title": "Lancer un programme national de détection des talents scolaires",
+        "measureIds": ["retailleau-campagne-lancer-programme-detection-talents"]
+      }
+    ]
+  },
+  {
+    "sourceId": "retailleau-programme-detail-n20",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-campagne-restaurer-prerogatives-conseils-discipline",
+        "title": "Restaurer les prérogatives des conseils de discipline",
+        "measureIds": [
+          "retailleau-campagne-restaurer-prerogatives-conseils-discipline"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "retailleau-programme-detail-n22",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-campagne-interdiction-definitive-activite-contact-enfants",
+        "title": "Interdire définitivement les activités au contact d’enfants après une condamnation pour violence sexuelle sur mineur",
+        "measureIds": [
+          "retailleau-campagne-interdiction-definitive-activite-contact-enfants"
+        ]
+      },
+      {
+        "id": "retailleau-campagne-former-annuellement-adultes-reperage-violences",
+        "title": "Former chaque année les adultes au repérage des violences sur les enfants",
+        "measureIds": [
+          "retailleau-campagne-former-annuellement-adultes-reperage-violences"
+        ]
+      },
+      {
+        "id": "retailleau-campagne-referent-protection-enfance-structure",
+        "title": "Désigner un référent protection de l’enfance formé dans chaque école et structure concernée",
+        "measureIds": [
+          "retailleau-campagne-referent-protection-enfance-structure"
+        ]
+      },
+      {
+        "id": "retailleau-campagne-eviter-face-a-face-isole-enfant-adulte",
+        "title": "Prévoir des locaux qui évitent qu’un adulte reste seul avec un enfant hors de vue",
+        "measureIds": [
+          "retailleau-campagne-eviter-face-a-face-isole-enfant-adulte"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "retailleau-programme-detail-n78",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-campagne-transfert-credit-entre-logements-familles",
+        "title": "Obliger les banques à autoriser le transfert d’un prêt immobilier d’un logement à un autre",
+        "measureIds": [
+          "retailleau-campagne-transfert-credit-entre-logements-familles"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "retailleau-programme-detail-n62",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-campagne-densification-douce-zones-detendues",
+        "title": "Faciliter la densification dans les zones où la pression immobilière est moindre",
+        "measureIds": [
+          "retailleau-campagne-densification-douce-zones-detendues"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "saforcada-charte-souverainete-nationale",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "saforcada-charte-traites-clauses-revision-retrait",
+        "title": "Préciser le contrôle, le financement et les conditions de retrait dans les accords durables",
+        "measureIds": ["saforcada-charte-traites-clauses-revision-retrait"]
+      },
+      {
+        "id": "saforcada-charte-controle-constitutionnel-traites-regaliens",
+        "title": "Rendre systématique le contrôle constitutionnel de certains traités avant ratification",
+        "measureIds": [
+          "saforcada-charte-controle-constitutionnel-traites-regaliens"
+        ]
+      },
+      {
+        "id": "saforcada-charte-reecrire-article-55-hierarchie-traites",
+        "title": "Réviser l’article 55 de la Constitution pour modifier les effets des traités en droit interne",
+        "measureIds": [
+          "saforcada-charte-reecrire-article-55-hierarchie-traites"
+        ]
+      },
+      {
+        "id": "saforcada-charte-approbation-populaire-transferts-souverainete",
+        "title": "Soumettre au peuple tout nouveau transfert d’une compétence essentielle de souveraineté",
+        "measureIds": [
+          "saforcada-charte-approbation-populaire-transferts-souverainete"
+        ]
+      },
+      {
+        "id": "saforcada-charte-inventorier-traites-dans-six-mois",
+        "title": "Publier sous six mois un inventaire des engagements limitant l’autonomie de décision française",
+        "measureIds": ["saforcada-charte-inventorier-traites-dans-six-mois"]
+      },
+      {
+        "id": "saforcada-charte-controler-clauses-arbitrage-international",
+        "title": "Examiner les clauses d’arbitrage et de sanction avant ratification",
+        "measureIds": [
+          "saforcada-charte-controler-clauses-arbitrage-international"
+        ]
+      },
+      {
+        "id": "saforcada-charte-proteger-personnes-et-donnees-lois-extraterritoriales",
+        "title": "Renforcer la protection contre les demandes et sanctions extraterritoriales",
+        "measureIds": [
+          "saforcada-charte-proteger-personnes-et-donnees-lois-extraterritoriales"
+        ]
+      },
+      {
+        "id": "saforcada-charte-mandat-renegociation-union-europeenne",
+        "title": "Proposer une refondation de l’Union européenne autour des États",
+        "measureIds": ["saforcada-charte-mandat-renegociation-union-europeenne"]
+      },
+      {
+        "id": "saforcada-charte-limiter-un-an-negociations-refondation-ue",
+        "title": "Limiter à un an la négociation sur la refondation de l’Union",
+        "measureIds": [
+          "saforcada-charte-limiter-un-an-negociations-refondation-ue"
+        ]
+      },
+      {
+        "id": "saforcada-charte-referendum-refondation-ou-retrait-union",
+        "title": "Faire trancher par référendum l’accord européen ou l’autorisation de retrait",
+        "measureIds": [
+          "saforcada-charte-referendum-refondation-ou-retrait-union"
+        ]
+      },
+      {
+        "id": "saforcada-charte-accord-transition-si-retrait-union",
+        "title": "Préparer un accord de transition si le retrait de l’Union est décidé",
+        "measureIds": ["saforcada-charte-accord-transition-si-retrait-union"]
+      },
+      {
+        "id": "saforcada-charte-traites-cooperations-europeennes-projets",
+        "title": "Proposer aux pays européens un traité de coopération par projets",
+        "measureIds": [
+          "saforcada-charte-traites-cooperations-europeennes-projets"
+        ]
+      },
+      {
+        "id": "saforcada-charte-derogation-schengen-controles-permanents",
+        "title": "Demander une dérogation à Schengen pour rétablir le contrôle permanent aux frontières",
+        "measureIds": [
+          "saforcada-charte-derogation-schengen-controles-permanents"
+        ]
+      },
+      {
+        "id": "saforcada-charte-refuser-integration-armee-europeenne",
+        "title": "Refuser une armée et une dissuasion européennes intégrées",
+        "measureIds": ["saforcada-charte-refuser-integration-armee-europeenne"]
+      },
+      {
+        "id": "saforcada-charte-tenir-cartographie-unique-frontieres",
+        "title": "Tenir à jour une cartographie nationale unique des frontières",
+        "measureIds": ["saforcada-charte-tenir-cartographie-unique-frontieres"]
+      },
+      {
+        "id": "saforcada-charte-chaine-unique-controle-frontieres",
+        "title": "Organiser une chaîne unique de responsabilité pour le contrôle des frontières",
+        "measureIds": ["saforcada-charte-chaine-unique-controle-frontieres"]
+      },
+      {
+        "id": "saforcada-charte-plans-continuite-crise-par-territoire",
+        "title": "Établir et tester un plan de continuité dans chaque territoire",
+        "measureIds": ["saforcada-charte-plans-continuite-crise-par-territoire"]
+      },
+      {
+        "id": "saforcada-charte-garantir-autorite-francaise-en-coalition",
+        "title": "Maintenir le contrôle français de l’engagement des forces dans toute coalition",
+        "measureIds": [
+          "saforcada-charte-garantir-autorite-francaise-en-coalition"
+        ]
+      },
+      {
+        "id": "saforcada-charte-conserver-dissuasion-nationale",
+        "title": "Maintenir une dissuasion nucléaire sous décision exclusivement nationale",
+        "measureIds": ["saforcada-charte-conserver-dissuasion-nationale"]
+      },
+      {
+        "id": "saforcada-charte-conditions-interventions-militaires-exterieures",
+        "title": "Conditionner les interventions extérieures à un objectif politique et à une stratégie de sortie",
+        "measureIds": [
+          "saforcada-charte-conditions-interventions-militaires-exterieures"
+        ]
+      },
+      {
+        "id": "saforcada-charte-preserver-renseignement-autonome",
+        "title": "Préserver des capacités nationales autonomes de renseignement",
+        "measureIds": ["saforcada-charte-preserver-renseignement-autonome"]
+      },
+      {
+        "id": "saforcada-charte-maitriser-hebergement-donnees-regaliennes",
+        "title": "Garantir une maîtrise française de l’hébergement des données régaliennes",
+        "measureIds": [
+          "saforcada-charte-maitriser-hebergement-donnees-regaliennes"
+        ]
+      },
+      {
+        "id": "saforcada-charte-conserver-publiques-fonctions-regaliennes",
+        "title": "Réserver aux autorités françaises les décisions et responsabilités régaliennes",
+        "measureIds": [
+          "saforcada-charte-conserver-publiques-fonctions-regaliennes"
+        ]
+      },
+      {
+        "id": "saforcada-charte-maintenir-reseau-consulaire-diplomatique-universel",
+        "title": "Maintenir un réseau diplomatique et consulaire à vocation mondiale",
+        "measureIds": [
+          "saforcada-charte-maintenir-reseau-consulaire-diplomatique-universel"
+        ]
+      },
+      {
+        "id": "saforcada-charte-conserver-siege-francais-veto-onu",
+        "title": "Conserver le siège permanent français et le droit de veto au Conseil de sécurité",
+        "measureIds": ["saforcada-charte-conserver-siege-francais-veto-onu"]
+      },
+      {
+        "id": "saforcada-charte-evaluer-reciprocite-accords-internationaux",
+        "title": "Évaluer périodiquement la réciprocité des principaux traités",
+        "measureIds": [
+          "saforcada-charte-evaluer-reciprocite-accords-internationaux"
+        ]
+      },
+      {
+        "id": "saforcada-charte-maintenir-plans-consulaires-et-assistance",
+        "title": "Maintenir des plans consulaires de crise et soutenir les Français soumis à des pressions abusives",
+        "measureIds": [
+          "saforcada-charte-maintenir-plans-consulaires-et-assistance"
+        ]
+      },
+      {
+        "id": "saforcada-charte-analyser-souverainete-textes-et-contrats-publics",
+        "title": "Soumettre les textes et contrats publics critiques à une analyse de souveraineté",
+        "measureIds": [
+          "saforcada-charte-analyser-souverainete-textes-et-contrats-publics"
+        ]
+      },
+      {
+        "id": "saforcada-charte-rapport-annuel-souverainete-debat",
+        "title": "Soumettre chaque année au Parlement un rapport sur la souveraineté nationale",
+        "measureIds": ["saforcada-charte-rapport-annuel-souverainete-debat"]
+      }
+    ]
+  },
+  {
+    "sourceId": "saforcada-charte-defense",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "saforcada-charte-objectifs-resilience-politiques-critiques-defense",
+        "title": "Inclure des objectifs de résilience dans les politiques publiques critiques pour la défense",
+        "measureIds": [
+          "saforcada-charte-objectifs-resilience-politiques-critiques-defense"
+        ]
+      },
+      {
+        "id": "saforcada-charte-loi-programmation-defense-2028",
+        "title": "Adopter une nouvelle loi de programmation militaire en 2028",
+        "measureIds": ["saforcada-charte-loi-programmation-defense-2028"]
+      },
+      {
+        "id": "saforcada-charte-armee-complete-capacites-permanentes",
+        "title": "Programmer des capacités militaires capables de durer et d’assurer leurs relèves",
+        "measureIds": ["saforcada-charte-armee-complete-capacites-permanentes"]
+      },
+      {
+        "id": "saforcada-charte-seuils-pluriannuels-stocks-defense",
+        "title": "Fixer des seuils pluriannuels de stocks pour la défense",
+        "measureIds": ["saforcada-charte-seuils-pluriannuels-stocks-defense"]
+      },
+      {
+        "id": "saforcada-charte-contractualiser-disponibilite-materiels-militaires",
+        "title": "Fixer des objectifs de disponibilité dans les contrats de maintenance militaire",
+        "measureIds": [
+          "saforcada-charte-contractualiser-disponibilite-materiels-militaires"
+        ]
+      },
+      {
+        "id": "saforcada-charte-planifier-mobilisation-economie-defense",
+        "title": "Planifier en permanence les moyens civils et industriels mobilisables pour la défense",
+        "measureIds": [
+          "saforcada-charte-planifier-mobilisation-economie-defense"
+        ]
+      },
+      {
+        "id": "saforcada-charte-moderniser-leclerc-successeur-maitrise-francaise",
+        "title": "Agrandir et moderniser le parc Leclerc et confier son successeur à une maîtrise d’œuvre française",
+        "measureIds": [
+          "saforcada-charte-moderniser-leclerc-successeur-maitrise-francaise"
+        ]
+      },
+      {
+        "id": "saforcada-charte-renforcer-aviation-legere-acquerir-transport-lourd",
+        "title": "Renforcer l’aviation légère de l’armée de Terre et acquérir des hélicoptères de transport lourd",
+        "measureIds": [
+          "saforcada-charte-renforcer-aviation-legere-acquerir-transport-lourd"
+        ]
+      },
+      {
+        "id": "saforcada-charte-renforcer-logistique-genie-et-sante-armees",
+        "title": "Renforcer la logistique, le génie et la santé des armées",
+        "measureIds": [
+          "saforcada-charte-renforcer-logistique-genie-et-sante-armees"
+        ]
+      },
+      {
+        "id": "saforcada-charte-presences-navales-permanentes-cinq-espaces",
+        "title": "Organiser la présence permanente de la Marine autour de cinq espaces",
+        "measureIds": [
+          "saforcada-charte-presences-navales-permanentes-cinq-espaces"
+        ]
+      },
+      {
+        "id": "saforcada-charte-deux-porte-avions-quatre-pha",
+        "title": "Programmer deux porte-avions et quatre porte-hélicoptères amphibies",
+        "measureIds": ["saforcada-charte-deux-porte-avions-quatre-pha"]
+      },
+      {
+        "id": "saforcada-charte-renforcer-flotte-escorte-patrouille-et-ravitaillement",
+        "title": "Renforcer les flottes d’escorte, de patrouille et de ravitaillement",
+        "measureIds": [
+          "saforcada-charte-renforcer-flotte-escorte-patrouille-et-ravitaillement"
+        ]
+      },
+      {
+        "id": "saforcada-charte-programmer-surveillance-fonds-marins-robotique",
+        "title": "Développer la robotique navale et la protection des infrastructures sous-marines",
+        "measureIds": [
+          "saforcada-charte-programmer-surveillance-fonds-marins-robotique"
+        ]
+      },
+      {
+        "id": "saforcada-charte-renforcer-forces-permanentes-outre-mer",
+        "title": "Renforcer les forces permanentes de souveraineté dans les outre-mer",
+        "measureIds": [
+          "saforcada-charte-renforcer-forces-permanentes-outre-mer"
+        ]
+      },
+      {
+        "id": "saforcada-charte-augmenter-rafale-successeur-maitrise-francaise",
+        "title": "Augmenter la flotte de Rafale et placer le programme de succession sous maîtrise française",
+        "measureIds": [
+          "saforcada-charte-augmenter-rafale-successeur-maitrise-francaise"
+        ]
+      },
+      {
+        "id": "saforcada-charte-acquerir-avion-leger-appui",
+        "title": "Étudier puis acquérir un avion léger d’attaque et d’appui",
+        "measureIds": ["saforcada-charte-acquerir-avion-leger-appui"]
+      },
+      {
+        "id": "saforcada-charte-garantir-transport-strategique-lourd",
+        "title": "Renforcer le transport et le ravitaillement aériens et garantir une capacité de transport très lourd",
+        "measureIds": ["saforcada-charte-garantir-transport-strategique-lourd"]
+      },
+      {
+        "id": "saforcada-charte-renforcer-defense-aerienne-antimissile",
+        "title": "Mettre en place un bouclier aérien et antimissile et renforcer les moyens existants",
+        "measureIds": [
+          "saforcada-charte-renforcer-defense-aerienne-antimissile"
+        ]
+      },
+      {
+        "id": "saforcada-charte-assurer-acces-autonome-espace-et-surveillance",
+        "title": "Garantir un accès autonome à l’espace et des moyens français de surveillance et de communication",
+        "measureIds": [
+          "saforcada-charte-assurer-acces-autonome-espace-et-surveillance"
+        ]
+      },
+      {
+        "id": "saforcada-charte-deux-echelons-reserve-militaire",
+        "title": "Organiser la réserve militaire en deux échelons",
+        "measureIds": ["saforcada-charte-deux-echelons-reserve-militaire"]
+      },
+      {
+        "id": "saforcada-charte-service-militaire-volontaire-dix-mois",
+        "title": "Proposer un service militaire volontaire avec une durée cible de dix mois",
+        "measureIds": ["saforcada-charte-service-militaire-volontaire-dix-mois"]
+      },
+      {
+        "id": "saforcada-charte-gendarmerie-pivot-defense-territoire",
+        "title": "Faire de la gendarmerie le pivot territorial de la défense opérationnelle du territoire",
+        "measureIds": ["saforcada-charte-gendarmerie-pivot-defense-territoire"]
+      },
+      {
+        "id": "saforcada-charte-compenser-employeurs-reservistes",
+        "title": "Compenser les employeurs qui libèrent leurs réservistes au-delà du minimum légal",
+        "measureIds": ["saforcada-charte-compenser-employeurs-reservistes"]
+      },
+      {
+        "id": "saforcada-charte-proteger-entreprises-strategiques-defense",
+        "title": "Protéger les entreprises et savoir-faire stratégiques de la défense",
+        "measureIds": [
+          "saforcada-charte-proteger-entreprises-strategiques-defense"
+        ]
+      },
+      {
+        "id": "saforcada-charte-imposer-reversibilite-cooperations-armement",
+        "title": "Conditionner les coopérations d’armement à leur autonomie industrielle et à l’absence de veto",
+        "measureIds": [
+          "saforcada-charte-imposer-reversibilite-cooperations-armement"
+        ]
+      },
+      {
+        "id": "saforcada-charte-renforcer-cyberdefense-militaire",
+        "title": "Renforcer les personnels et la préparation du commandement de la cyberdéfense",
+        "measureIds": ["saforcada-charte-renforcer-cyberdefense-militaire"]
+      },
+      {
+        "id": "saforcada-charte-organiser-partage-renseignement-entre-services",
+        "title": "Organiser le partage d’informations entre les services de renseignement",
+        "measureIds": [
+          "saforcada-charte-organiser-partage-renseignement-entre-services"
+        ]
+      },
+      {
+        "id": "saforcada-charte-conditions-autorisation-exportations-armement",
+        "title": "Conditionner les exportations d’armement à des critères juridiques et stratégiques",
+        "measureIds": [
+          "saforcada-charte-conditions-autorisation-exportations-armement"
+        ]
+      },
+      {
+        "id": "saforcada-charte-ameliorer-solde-carrieres-et-accompagnement-familles-militaires",
+        "title": "Adapter les rémunérations et carrières militaires aux contraintes de service",
+        "measureIds": [
+          "saforcada-charte-ameliorer-solde-carrieres-et-accompagnement-familles-militaires"
+        ]
+      },
+      {
+        "id": "saforcada-charte-referent-reconversion-et-soins-blesses-militaires",
+        "title": "Créer un parcours continu de soins et de reconversion avec un référent pour les militaires blessés",
+        "measureIds": [
+          "saforcada-charte-referent-reconversion-et-soins-blesses-militaires"
+        ]
+      },
+      {
+        "id": "saforcada-charte-ouvrir-preparations-militaires-volontaires-lycees-universites",
+        "title": "Proposer des préparations militaires volontaires dans les établissements d’enseignement",
+        "measureIds": [
+          "saforcada-charte-ouvrir-preparations-militaires-volontaires-lycees-universites"
+        ]
+      },
+      {
+        "id": "saforcada-charte-rapport-annuel-parlement-preparation-militaire",
+        "title": "Présenter au Parlement un rapport annuel de préparation militaire",
+        "measureIds": [
+          "saforcada-charte-rapport-annuel-parlement-preparation-militaire"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "nda-cahier-rouge-novembre",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "dupont-aignan-cahier-supprimer-subventions-associations",
+        "title": "Supprimer certaines subventions aux associations",
+        "measureIds": [
+          "dupont-aignan-cahier-supprimer-subventions-associations"
+        ]
+      },
+      {
+        "id": "dupont-aignan-cahier-incitation-part-salaries-capital",
+        "title": "Réduire l’impôt sur les sociétés en fonction de la part du capital détenue par les salariés",
+        "measureIds": ["dupont-aignan-cahier-incitation-part-salaries-capital"]
+      },
+      {
+        "id": "dupont-aignan-cahier-fonds-desendettement-agricole",
+        "title": "Créer un fonds de désendettement agricole",
+        "measureIds": ["dupont-aignan-cahier-fonds-desendettement-agricole"]
+      },
+      {
+        "id": "dupont-aignan-cahier-baisser-cotisations-sociales-agricoles",
+        "title": "Baisser les cotisations sociales des exploitations agricoles",
+        "measureIds": [
+          "dupont-aignan-cahier-baisser-cotisations-sociales-agricoles"
+        ]
+      },
+      {
+        "id": "dupont-aignan-cahier-doubler-plafonds-donation",
+        "title": "Doubler les plafonds d’exonération des donations et diviser les délais par deux",
+        "measureIds": ["dupont-aignan-cahier-doubler-plafonds-donation"]
+      },
+      {
+        "id": "dupont-aignan-cahier-doubler-budget-renseignement",
+        "title": "Doubler le budget consacré au renseignement",
+        "measureIds": ["dupont-aignan-cahier-doubler-budget-renseignement"]
+      },
+      {
+        "id": "dupont-aignan-cahier-conge-parental-optionnel-360-jours",
+        "title": "Créer un congé parental optionnel de 360 jours partagé entre les parents",
+        "measureIds": [
+          "dupont-aignan-cahier-conge-parental-optionnel-360-jours"
+        ]
+      },
+      {
+        "id": "dupont-aignan-cahier-credit-etudes-sortis-ecole",
+        "title": "Ouvrir un crédit d’études ou de formation aux jeunes sortis tôt de l’école",
+        "measureIds": ["dupont-aignan-cahier-credit-etudes-sortis-ecole"]
+      },
+      {
+        "id": "dupont-aignan-cahier-bourses-etudiants-francais",
+        "title": "Augmenter le nombre d’étudiants français boursiers",
+        "measureIds": ["dupont-aignan-cahier-bourses-etudiants-francais"]
+      },
+      {
+        "id": "dupont-aignan-cahier-allegement-csg-crds-expatries",
+        "title": "Alléger la CSG et la CRDS pour les Français de l’étranger",
+        "measureIds": ["dupont-aignan-cahier-allegement-csg-crds-expatries"]
+      },
+      {
+        "id": "dupont-aignan-cahier-bourse-medecins-cinq-ans",
+        "title": "Proposer une bourse de médecine contre cinq ans d’installation en zone sous-dotée",
+        "measureIds": ["dupont-aignan-cahier-bourse-medecins-cinq-ans"]
+      },
+      {
+        "id": "dupont-aignan-cahier-revaloriser-aah-cent-euros",
+        "title": "Revaloriser l’allocation aux adultes handicapés de 100 euros",
+        "measureIds": ["dupont-aignan-cahier-revaloriser-aah-cent-euros"]
+      },
+      {
+        "id": "dupont-aignan-cahier-hausse-salaires-professeurs-soutien",
+        "title": "Relever de 20 % le salaire des professeurs et majorer la hausse en cas de soutien scolaire",
+        "measureIds": [
+          "dupont-aignan-cahier-hausse-salaires-professeurs-soutien"
+        ]
+      },
+      {
+        "id": "dupont-aignan-cahier-tva-adaptation-logement-age",
+        "title": "Baisser la TVA sur les travaux d’adaptation du logement des personnes âgées",
+        "measureIds": ["dupont-aignan-cahier-tva-adaptation-logement-age"]
+      }
+    ]
+  },
+  {
+    "sourceId": "revillon-apreval-manifeste-notes-diapo-88",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "revillon-apreval-horizon-service-civique-universel-apres-automatisation",
+        "title": "Envisager à terme un service civique universel d’une journée par semaine",
+        "measureIds": [
+          "revillon-apreval-horizon-service-civique-universel-apres-automatisation"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "revillon-apreval-manifeste-notes-diapo-134",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "revillon-apreval-financer-flotte-autonome-par-emprunt-abonnement-et-taxe",
+        "title": "Financer le réseau de véhicules partagés par emprunt, abonnement et recettes fiscales",
+        "measureIds": [
+          "revillon-apreval-financer-flotte-autonome-par-emprunt-abonnement-et-taxe"
+        ]
+      },
+      {
+        "id": "revillon-apreval-soumettre-reseau-tres-haute-vitesse-a-vote-separe",
+        "title": "Soumettre le réseau longue distance à très haute vitesse à un chiffrage et un vote séparés",
+        "measureIds": [
+          "revillon-apreval-soumettre-reseau-tres-haute-vitesse-a-vote-separe"
         ]
       }
     ]
