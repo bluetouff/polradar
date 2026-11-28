@@ -9964,6 +9964,7 @@ export const questionAnswerAliases: Record<string, string[]> = {
     'liberté d’expression en ligne',
     'modération des contenus',
     'censure sur internet',
+    'numérique et la liberté d’expression',
   ],
   'institutions-politique-spatiale': [
     'politique spatiale',
