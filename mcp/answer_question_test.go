@@ -79,6 +79,9 @@ func TestPublishedAnswerQuestionDossiers(t *testing.T) {
 					tc.version = "lepen-europe-1-v3"
 					tc.source = "lepen-conference-outremer-20261127-3528"
 				}
+				if index, ok := c.byID["batho-installation-medecins-centres-sante"]; tc.candidate == "batho" && ok && c.Measures[index].Revision == 2 {
+					tc.version = "batho-installation-medecins-centres-sante-v2"
+				}
 				if _, ok := c.byID["riner-encourager-plaintes-victimes-racisme"]; tc.candidate == "riner" && ok {
 					tc.version = "riner-interroger-consequences-aide-ukraine-v2"
 				}

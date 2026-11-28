@@ -42,7 +42,11 @@ export const debateEvidence = measures
     );
     return version.snapshot.sourceRefs.flatMap((ref, index) => {
       const source = sourceById(ref.sourceId);
-      if (!source.originalFormat) return [];
+      if (
+        source.originalFormat !== 'entretien' &&
+        source.originalFormat !== 'debat'
+      )
+        return [];
       const event = identified.get(source.id);
       return [
         {
