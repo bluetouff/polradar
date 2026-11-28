@@ -3480,7 +3480,6 @@ const additionalAnswers: Record<string, string[]> = {
   'fiscalite-transmission-patrimoine': [
     'ecologistes-programme-deux-tranches-fiscalite-successions-v1',
     'ecologistes-programme-affecter-droits-succession-branche-autonomie-v1',
-    'dupont-aignan-cahier-doubler-plafonds-donation-v1',
     'branco-voie-reformer-droits-succession-grands-patrimoines-v1',
     'branco-voie-calculer-droits-heritage-selon-fortune-heritiers-v1',
     'branco-voie-exoneres-droits-partage-liquidation-heritage-v1',
@@ -6327,6 +6326,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le logiciel libre est prévu comme base d’un pôle public du numérique. Le passage ne détaille pas les règles d’achat de logiciels pour les administrations.',
   },
   'fiscalite-transmission-patrimoine': {
+    'dupont-aignan-cahier-reduire-delais-donation-v1':
+      'Le passage porte sur le délai à respecter pour bénéficier de l’exonération des donations.',
     'saforcada-faciliter-transmission-entreprises-productives-v1':
       'Cette mesure facilite la transmission des entreprises productives. Le passage ne fixe pas de barème général de succession.',
   },
