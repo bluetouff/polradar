@@ -90,7 +90,8 @@ jobs:
           if [[ -f "$RUNNER_TEMP/contrat-site/site-segments.json" ]]; then
             site="$RUNNER_TEMP/contrat-site/site-segments.json"
           fi
-          python3 scripts/test-mcp-release.py "$site"
+          # Site already ran the full published-corpus suite on this exact artifact.
+          python3 scripts/test-mcp-release.py --smoke "$site"
       - name: Préparer les paquets sans identifiants
         run: |
           set -euo pipefail

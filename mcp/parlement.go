@@ -4,7 +4,9 @@ import (
 	"encoding/json"
 	"path/filepath"
 	"regexp"
+	"sort"
 	"strconv"
+	"sync"
 	"time"
 )
 
@@ -25,12 +27,18 @@ type parliamentIndex struct {
 	Personnes               map[string]record
 	Mandats                 map[string]record
 	Groupes                 map[string]record
+	lotEnds                 []int
 }
 type parliamentCache struct {
 	search *actIndex
 	index  *parliamentIndex
-	month  string
+	month  *parliamentRollMonth
+}
+
+type parliamentRollMonth struct {
+	period string
 	rows   []record
+	byID   func() map[string]int
 }
 
 func (c *snapshot) rollIndex() (*parliamentIndex, error) {
@@ -45,12 +53,14 @@ func (c *snapshot) rollIndex() (*parliamentIndex, error) {
 	}
 	total := 0
 	previous := ""
+	index.lotEnds = make([]int, 0, len(index.Lots))
 	for _, m := range index.Lots {
 		if _, e := time.Parse("2006-01", m.Mois); e != nil || previous != "" && m.Mois >= previous || m.Nombre < 1 || m.Nombre > 2000 || len(m.Plages) == 0 {
 			return nil, invalidCorpus
 		}
 		previous = m.Mois
 		total += m.Nombre
+		index.lotEnds = append(index.lotEnds, total)
 	}
 	if total != index.Scrutins {
 		return nil, invalidCorpus
@@ -59,13 +69,13 @@ func (c *snapshot) rollIndex() (*parliamentIndex, error) {
 	return &index, nil
 }
 
-// One immutable month stays in memory. Parallel requests retain their own slice
+// One month stays in memory. Parallel requests retain their own month
 // if another reader replaces the entry while their response is assembled.
-func (c *snapshot) rollMonth(m parliamentMonth) ([]record, error) {
+func (c *snapshot) rollMonth(m parliamentMonth) (*parliamentRollMonth, error) {
 	c.extraMu.Lock()
 	defer c.extraMu.Unlock()
-	if c.parliament.month == m.Mois {
-		return c.parliament.rows, nil
+	if current := c.parliament.month; current != nil && current.period == m.Mois {
+		return current, nil
 	}
 	var part struct {
 		Version  int
@@ -75,9 +85,24 @@ func (c *snapshot) rollMonth(m parliamentMonth) ([]record, error) {
 	if readData(filepath.Join(c.root, "api", "parlement", m.Mois+".json"), 2<<20, &part) != nil || part.Version != dataMajor || part.Mois != m.Mois || len(part.Scrutins) != m.Nombre {
 		return nil, invalidCorpus
 	}
-	c.parliament.month = m.Mois
-	c.parliament.rows = part.Scrutins
-	return part.Scrutins, nil
+	rows := part.Scrutins
+	current := &parliamentRollMonth{
+		period: m.Mois,
+		rows:   rows,
+		byID: sync.OnceValue(func() map[string]int {
+			ids := make(map[string]int, len(rows))
+			for i, row := range rows {
+				id := row.str("id")
+				// Preserve the first matching row in a lot.
+				if _, seen := ids[id]; id != "" && !seen {
+					ids[id] = i
+				}
+			}
+			return ids
+		}),
+	}
+	c.parliament.month = current
+	return current, nil
 }
 
 func (c *snapshot) parliamentaryData(a dataArgs) (any, bool, error) {
@@ -105,37 +130,37 @@ func (c *snapshot) parliamentaryData(a dataArgs) (any, bool, error) {
 			if !possible {
 				continue
 			}
-			rows, e := c.rollMonth(m)
+			month, e := c.rollMonth(m)
 			if e != nil {
 				return nil, false, e
 			}
-			for _, b := range rows {
-				if b.str("id") != a.ID {
-					continue
-				}
-				var people []struct{ Candidat, Mandat, Groupe string }
-				if e = json.Unmarshal(b["positions"], &people); e != nil || len(people) == 0 {
+			pos, found := month.byID()[a.ID]
+			if !found {
+				continue
+			}
+			b := month.rows[pos]
+			var people []struct{ Candidat, Mandat, Groupe string }
+			if e = json.Unmarshal(b["positions"], &people); e != nil || len(people) == 0 {
+				return nil, false, invalidCorpus
+			}
+			names, mandates, groups := map[string]record{}, map[string]record{}, map[string]record{}
+			for _, p := range people {
+				n, nOK := index.Personnes[p.Candidat]
+				mandate, mOK := index.Mandats[p.Mandat]
+				if !nOK || !mOK || mandate.str("acteur") != n.str("id") {
 					return nil, false, invalidCorpus
 				}
-				names, mandates, groups := map[string]record{}, map[string]record{}, map[string]record{}
-				for _, p := range people {
-					n, nOK := index.Personnes[p.Candidat]
-					mandate, mOK := index.Mandats[p.Mandat]
-					if !nOK || !mOK || mandate.str("acteur") != n.str("id") {
+				names[p.Candidat] = n
+				mandates[p.Mandat] = mandate
+				if p.Groupe != "" {
+					g, ok := index.Groupes[p.Groupe]
+					if !ok {
 						return nil, false, invalidCorpus
 					}
-					names[p.Candidat] = n
-					mandates[p.Mandat] = mandate
-					if p.Groupe != "" {
-						g, ok := index.Groupes[p.Groupe]
-						if !ok {
-							return nil, false, invalidCorpus
-						}
-						groups[p.Groupe] = g
-					}
+					groups[p.Groupe] = g
 				}
-				return map[string]any{"collection": a.Collection, "publication": b, "rubrique": pageURL, "personnes": names, "mandats": mandates, "groupes": groups, "jeuVerifieLe": index.Consultation, "licenceSource": index.LicenceSource}, false, nil
 			}
+			return map[string]any{"collection": a.Collection, "publication": b, "rubrique": pageURL, "personnes": names, "mandats": mandates, "groupes": groups, "jeuVerifieLe": index.Consultation, "licenceSource": index.LicenceSource}, false, nil
 		}
 		if term == 17 && index.ScrutinsSupplementaires > 0 {
 			return c.supplementaryAct(a.ID, index)
@@ -143,22 +168,20 @@ func (c *snapshot) parliamentaryData(a dataArgs) (any, bool, error) {
 		return missing, true, nil
 	}
 	start := min(a.Offset, index.Scrutins)
+	first := sort.SearchInts(index.lotEnds, start+1)
 	skip := start
+	if first > 0 {
+		skip -= index.lotEnds[first-1]
+	}
 	publications := make([]map[string]string, 0, publicationPageSize)
-	for _, m := range index.Lots {
-		if skip >= m.Nombre {
-			skip -= m.Nombre
-			continue
-		}
-		rows, e := c.rollMonth(m)
+	for _, m := range index.Lots[first:] {
+		month, e := c.rollMonth(m)
 		if e != nil {
 			return nil, false, e
 		}
-		for _, b := range rows[skip:] {
+		end := min(len(month.rows), skip+publicationPageSize-len(publications))
+		for _, b := range month.rows[skip:end] {
 			publications = append(publications, map[string]string{"id": b.str("id"), "titre": b.str("objet"), "date": b.str("date")})
-			if len(publications) == publicationPageSize {
-				break
-			}
 		}
 		skip = 0
 		if len(publications) == publicationPageSize {
