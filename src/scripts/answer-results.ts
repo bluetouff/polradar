@@ -315,7 +315,7 @@ export function documentaryAnswer() {
     panel.hidden = false;
     if (focus) {
       heading.focus({ preventScroll: true });
-      heading.scrollIntoView({ block: 'start' });
+      panel.scrollIntoView({ block: 'start' });
     }
     retry.hidden = state !== 'indisponible';
   }
