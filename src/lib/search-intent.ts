@@ -17,16 +17,22 @@ for (const opener of [
   'simulez',
   'expliquer',
   'expliquez',
+  'donne',
+  'donnez',
+  'indique',
+  'indiquez',
+  'precise',
+  'precisez',
 ])
   openers.add(opener);
 
 export function isDocumentaryQuestion(query: string) {
   const input = normalize(query);
-  const start = input.match(/^[a-z]+/)?.[0];
-  return Boolean(
-    input.endsWith('?') ||
-    (start && openers.has(start) && /[\s'’]/u.test(input)),
-  );
+  if (input.includes('?')) return true;
+  return input.split(/[.!] +/u).some((sentence) => {
+    const start = sentence.match(/^(?:(?:a|de|dans|pour|sur) )?([a-z]+)/u)?.[1];
+    return Boolean(start && openers.has(start) && /[\s'’]/u.test(sentence));
+  });
 }
 
 export function documentaryKeywords(query: string) {
