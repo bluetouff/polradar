@@ -258,6 +258,13 @@ const examinedDocuments: Record<
   ],
   'retraites-regimes-particuliers': [
     {
+      candidate: 'delmur',
+      sourceId: 'delmur-programme-2027-livret',
+      checked: '2026-11-28',
+      locator:
+        'p. 18, Retraites, pénibilité et équilibre entre les carrières. Le chapitre ne prévoit aucune réforme des régimes spéciaux.',
+    },
+    {
       candidate: 'lepen',
       sourceId: 'lepen-retraites-document-24-novembre',
       checked: '2026-11-26',
@@ -444,6 +451,78 @@ const examinedDocuments: Record<
         'Pacte européen de puissance numérique, infrastructures et zones d’accélération. Le traitement des contrats de sortie et de la migration entre hébergeurs reste à préciser.',
     },
   ],
+  'aide-ukraine': [
+    {
+      candidate: 'delmur',
+      sourceId: 'delmur-programme-2027-livret',
+      checked: '2026-11-28',
+      locator:
+        'p. 23, Défense, armées, Europe et politique internationale. Le chapitre ne traite pas de l’aide française à l’Ukraine.',
+    },
+  ],
+  'europe-negociation-ukraine': [
+    {
+      candidate: 'delmur',
+      sourceId: 'delmur-programme-2027-livret',
+      checked: '2026-11-28',
+      locator:
+        'p. 23, Diplomatie et Relations internationales. Le chapitre ne mentionne ni la guerre en Ukraine ni une proposition de négociation.',
+    },
+  ],
+  'france-otan': [
+    {
+      candidate: 'delmur',
+      sourceId: 'delmur-programme-2027-livret',
+      checked: '2026-11-28',
+      locator:
+        'p. 23, Défense nationale et Relations internationales. Le chapitre donne des objectifs d’indépendance mais ne précise aucune position sur la participation à l’OTAN.',
+    },
+  ],
+  'retraites-financement-regimes': [
+    {
+      candidate: 'delmur',
+      sourceId: 'delmur-programme-2027-livret',
+      checked: '2026-11-28',
+      locator:
+        'p. 18, Retraites, pénibilité et équilibre entre les carrières. Le chapitre traite de la pénibilité, du droit de continuer son activité et de la pension minimale sans proposition de mode de financement.',
+    },
+  ],
+  'retraites-pension-de-reversion': [
+    {
+      candidate: 'delmur',
+      sourceId: 'delmur-programme-2027-livret',
+      checked: '2026-11-28',
+      locator:
+        'p. 18, Retraites, pénibilité et équilibre entre les carrières. Le chapitre ne traite pas des pensions de réversion.',
+    },
+  ],
+  'climat-production-nucleaire': [
+    {
+      candidate: 'delmur',
+      sourceId: 'delmur-programme-2027-livret',
+      checked: '2026-11-28',
+      locator:
+        'p. 18–20, Énergie et écologie. Le parti annonce un tarif social et un bonus d’économie d’énergie. Aucune option de production nucléaire n’est décrite.',
+    },
+  ],
+  'travail-duree-travail': [
+    {
+      candidate: 'delmur',
+      sourceId: 'delmur-programme-2027-livret',
+      checked: '2026-11-28',
+      locator:
+        'p. 19–20, Revenus des travailleurs et Chômage. Le programme propose une prime de risque et un revenu pour les pompiers volontaires. Il ne fixe pas de durée générale du travail dans ces chapitres.',
+    },
+  ],
+  'europe-accord-mercosur': [
+    {
+      candidate: 'delmur',
+      sourceId: 'delmur-programme-2027-livret',
+      checked: '2026-11-28',
+      locator:
+        'p. 22–23, Commerce extérieur, Europe et souveraineté. Le document n’énonce aucune position sur l’accord UE–Mercosur.',
+    },
+  ],
 };
 const labels: Record<string, string> = {
   'soins-de-proximite': 'Comment rapprocher les soins des habitants ?',
@@ -502,6 +581,19 @@ const labels: Record<string, string> = {
     'Faut-il baisser ou supprimer la CSG sur les revenus du travail ?',
 };
 const additions = [
+  {
+    id: 'retraites-organisation-regimes-solidarite',
+    theme: 'retraites',
+    title:
+      'Comment organiser les régimes de retraite et financer la solidarité ?',
+    terms:
+      'caisses de retraite régime public privé solidarité nationale part non contributive non assurantielle cotisations fusion harmonisation financement pensions',
+    versions: [
+      'branco-retraites-aligner-regimes-et-taux-de-retour-v1',
+      'branco-retraites-rendre-visible-part-solidarite-v1',
+      'branco-retraites-fusionner-caisses-publiques-et-privees-v1',
+    ],
+  },
   {
     id: 'climat-littoraux',
     theme: 'climat',
@@ -2613,6 +2705,7 @@ const additionalAnswers: Record<string, string[]> = {
     'bonnal-taux-plein-retraite-41-annuites-v1',
   ],
   'travail-salaire-minimum': [
+    'asselineau-revaloriser-salaire-minimum-premiers-jours-v1',
     'groupe-rn-france-entreprend-plancher-conventionnel-au-smic-v1',
     'saforcada-renegocier-grilles-branches-rattrapees-smic-v1',
     'lepen-geler-cotisations-hausses-volontaires-salaires-v1',
@@ -2634,6 +2727,7 @@ const additionalAnswers: Record<string, string[]> = {
     'ps-experimenter-la-semaine-de-quatre-jours-par-la-negociation-collective-v1',
   ],
   'climat-production-nucleaire': [
+    'philippot-investir-nucleaire-hydroelectricite-v1',
     'groupe-rn-france-entreprend-nucleaire-filiere-smr-quatrieme-generation-v1',
     'lisnard-ne-recherche-laser-traitement-dechets-nucleaires-v1',
     'renaissance-lancer-un-plan-pour-produire-industriellement-des-petits-reacteurs-nucleair-v1',
@@ -2650,6 +2744,7 @@ const additionalAnswers: Record<string, string[]> = {
     'groupe-rn-accroitre-production-nucleaire-2025-v1',
   ],
   'climat-prix-energie': [
+    'delmur-bonus-facture-economies-energie-v1',
     'groupe-rn-baisser-accise-carburants-en-crise-v1',
     'groupe-rn-energie-demander-taux-reduit-europeen-v1',
     'groupe-rn-stocks-petroliers-professionnels-prix-achat-v1',
@@ -2687,6 +2782,8 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-fusionner-les-cotisations-sociales-et-la-csg-v1',
   ],
   'fiscalite-transmission-patrimoine': [
+    'retailleau-exonerer-temporairement-certains-dons-aux-jeunes-adultes-v1',
+    'zemmour-successions-directes-v2',
     'attal-suite-maintenir-pacte-dutreil-v1',
     'attal-nov28-faciliter-donations-v1',
     'lepen-contre-budget-reformer-donations-grands-parents-v1',
@@ -2704,6 +2801,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-ramener-taux-marginal-succession-20-v1',
   ],
   'regularisation-sejour': [
+    'branco-immigration-conditionner-regularisation-a-integration-et-service-v1',
     'attal-nov28-schengen-aucune-regularisation-massive-seul-v1',
     'roussel-congres-regulariser-familles-enfants-scolarises-v1',
     'labib-regulariser-tous-les-sans-papiers-v1',
@@ -2711,6 +2809,8 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-interdire-regularisation-apres-entree-clandestine-v1',
   ],
   'immigration-travail': [
+    'branco-immigration-reunir-programmes-attractivite-travailleurs-qualifies-v1',
+    'delmur-maintien-emploi-sejour-v1',
     'place-publique-proposer-visas-travail-multi-entrees-accords-bilateraux-v1',
     'place-publique-autoriser-travail-des-enregistrement-demande-asile-v1',
     'renaissance-regalien-partenaires-sociaux-quotas-ofii-v1',
@@ -2731,6 +2831,7 @@ const additionalAnswers: Record<string, string[]> = {
     'groupe-rn-creer-une-taxe-a-lembauche-dun-salarie-extra-europeen-v2',
   ],
   'soins-de-proximite': [
+    'delmur-maisons-sante-cantons-v1',
     'reconquete-rouvrir-services-hospitaliers-proximite-v1',
     'place-publique-former-soignants-hopitaux-non-universitaires-v1',
     'lisnard-statut-cabinet-telemedecine-exclusive-v1',
@@ -2755,6 +2856,8 @@ const additionalAnswers: Record<string, string[]> = {
     'patriotes-centres-soins-non-vitaux-v2',
   ],
   'sante-installation-medecins': [
+    'delmur-inciter-installation-medecins-zones-sous-dotees-v1',
+    'delmur-maisons-sante-cantons-v1',
     'reconquete-recruter-mille-medecins-salaries-v1',
     'marchal-inciter-specialistes-zones-sous-dotees-v1',
     'philippe-reguler-installation-medecins-si-echec-v1',
@@ -2766,6 +2869,8 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-guichet-installation-soignants-v1',
   ],
   'sante-remboursement-soins': [
+    'delmur-rembourser-suivi-psychologique-v1',
+    'delmur-prise-en-charge-transitions-v1',
     'place-publique-mutualiser-systemes-information-remboursements-sante-v1',
     'lepen-contre-budget-rendre-carte-vitale-biometrique-v1',
     'lepen-contre-budget-detecter-fraude-factures-sante-v1',
@@ -2812,6 +2917,7 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-droit-initiative-referendum-v1',
   ],
   'europe-participation-union': [
+    'delmur-sortie-union-europeenne-v1',
     'place-publique-accroitre-budget-ue-ressources-propres-v1',
     'place-publique-reconnaissance-transfrontaliere-filiations-unions-v1',
     'attal-nov28-etats-unis-d-europe-v1',
@@ -2844,6 +2950,8 @@ const additionalAnswers: Record<string, string[]> = {
     'dlf-logiciels-administrations-licences-gratuites-v1',
   ],
   'agriculture-remuneration-contrats': [
+    'delmur-revenu-agricole-crise-v1',
+    'delmur-controle-pratiques-grande-distribution-agricole-v1',
     'groupe-rn-france-entreprend-indices-publics-prix-agroalimentaires-v1',
     'place-publique-autorite-europeenne-prix-alimentaires-v1',
     'retailleau-negociations-commerciales-date-butoir-decembre-v1',
@@ -2860,6 +2968,7 @@ const additionalAnswers: Record<string, string[]> = {
     'dlf-prix-garantis-agricoles-v1',
   ],
   'agriculture-installation-fermes': [
+    'delmur-aides-installation-jeunes-agriculteurs-v1',
     'lepen-faciliter-transmission-ferme-maintien-dix-ans-v1',
     'lepen-outremer-installation-agriculteurs-transformation-v1',
     'saforcada-diagnostic-guichet-installation-transmission-agricole-v1',
@@ -2897,6 +3006,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-supprimer-article-55-de-la-loi-sru-v1',
   ],
   'logement-offre-bati': [
+    'branco-logement-declaration-vacance-v1',
     'attal-suite-bureaux-vacants-logements-v1',
     'rn-androuet-decider-localement-projets-logement-social-v1',
     'melenchon-convertir-locaux-vacants-en-logements-v1',
@@ -2929,6 +3039,7 @@ const additionalAnswers: Record<string, string[]> = {
     'philippe-construire-quatre-millions-de-logements-en-dix-ans-v1',
   ],
   'salaires-enseignants': [
+    'pic-enseignants-progression-eleves-v1',
     'philippe-suite-evaluations-merite-professeurs-v1',
     'rn-bardella-revaloriser-salaires-enseignants-v1',
     'retailleau-lr-missions-enseignants-presence-v1',
@@ -2990,6 +3101,7 @@ const additionalAnswers: Record<string, string[]> = {
     'cheve-deposer-soutenir-avis-v1',
   ],
   'retraites-protection-revenus': [
+    'delmur-pension-minimale-v1',
     'philippe-maintenir-montant-pensions-v1',
     'tinland-indexation-pensions-reversion-v1',
     'glucksmann-revaloriser-petites-pensions-carrieres-hachees-v1',
@@ -3063,6 +3175,8 @@ const additionalAnswers: Record<string, string[]> = {
     'roussel-ouvrir-des-departs-anticipes-pour-les-metiers-penibles-et-les-carrieres-longue-v1',
   ],
   'climat-avenir-eolien': [
+    'renaissance-climat-accelerer-solaire-eolien-offshore-v1',
+    'renaissance-climat-delais-autorisations-solaire-eolien-v1',
     'melenchon-atteindre-45-gw-eolien-en-mer-2050-v1',
     'groupe-rn-france-entreprend-demonter-parcs-eoliens-patrimoine-v1',
     'knafo-arreter-soutiens-renouvelables-intermittents-v1',
@@ -3077,6 +3191,7 @@ const additionalAnswers: Record<string, string[]> = {
     'groupe-rn-moratoire-eolien-et-solaire-2025-v1',
   ],
   'regroupement-familial': [
+    'branco-immigration-conditionner-regroupement-familial-v1',
     'retailleau-verifier-etat-civil-regroupement-pays-liste-v1',
     'saforcada-suspendre-puis-durcir-regroupement-familial-v1',
     'rn-supprimer-regroupement-familial-v1',
@@ -3094,6 +3209,7 @@ const additionalAnswers: Record<string, string[]> = {
     'dlf-aesh-temps-plein-v1',
   ],
   'parents-isoles': [
+    'delmur-aide-foyers-monoparentaux-v1',
     'attal-nov28-versement-automatique-pensions-v1',
     'philippe-social-1-v4',
     'delmur-pension-alimentaire-salaire-v1',
@@ -3124,6 +3240,7 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-statut-collectivite-unique-v1',
   ],
   'mobilite-territoires': [
+    'delmur-transports-zones-mal-desservies-v1',
     'renaissance-climat-assurance-automobile-kilometre-v1',
     'groupe-rn-france-entreprend-ouvertures-sorties-autoroutieres-desenclaver-v1',
     'roussel-mobilites-autocars-peu-polluants-ruralite-v1',
@@ -3171,6 +3288,7 @@ const additionalAnswers: Record<string, string[]> = {
     'polony-privilegier-acteurs-souverains-donnees-sante-v1',
   ],
   'agriculture-elevages': [
+    'delmur-soutien-elevages-transition-bien-etre-animal-v1',
     'markovic-autorite-inspection-elevages-abattoirs-v1',
     'markovic-visites-parlementaires-lieux-animaux-v1',
     'markovic-abaisser-seuils-declaration-elevages-v1',
@@ -3192,6 +3310,7 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-moderniser-abattoirs-et-experimenter-unites-mobiles-v1',
   ],
   'travail-demarches-entreprises': [
+    'delmur-simplifier-demarches-tpe-v1',
     'attal-suite-pause-controles-entreprises-ete-v1',
     'groupe-rn-france-entreprend-carence-cinq-ans-seuils-entreprises-v1',
     'retailleau-lr-charge-preuve-administration-controle-v1',
@@ -3214,6 +3333,8 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-guichet-numerique-agriculteurs-v2',
   ],
   'numerique-enseignement-numerique': [
+    'ecologistes-former-les-eleves-a-lesprit-critique-et-a-la-sobriete-numerique-v1',
+    'saforcada-instruction-numerique-ia-v1',
     'philippe-suite-outils-ia-preparation-correction-pour-enseignants-v1',
     'retailleau-lr-pas-exposition-directe-ia-avant-lycee-v1',
     'retailleau-lr-cahier-charges-editeurs-scolaires-v1',
@@ -3227,6 +3348,8 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-former-eleves-usages-intelligence-artificielle-v1',
   ],
   'climat-eau-potable': [
+    'becht-donner-acces-a-leau-potable-a-tous-les-habitants-doutre-mer-dici-cinq-ans-v1',
+    'batho-proteger-perimetres-captage-eau-v1',
     'place-publique-tarification-eau-aide-3-pourcent-v1',
     'lepen-outremer-plan-eau-infrastructures-v1',
     'asselineau-soutenir-acces-eau-guadeloupe-v1',
@@ -3246,6 +3369,9 @@ const additionalAnswers: Record<string, string[]> = {
     'lalanne-cesser-envois-fonds-ukraine-v1',
   ],
   'europe-accord-mercosur': [
+    'ps-exiger-des-pays-exportateurs-la-preuve-du-respect-des-normes-de-production-v1',
+    'saforcada-refuser-nouveaux-traites-generaux-libre-echange-v1',
+    'lepen-rejeter-accord-ue-mercosur-cournon-v1',
     'reconquete-rejeter-accord-mercosur-v1',
     'legendre-critiquer-accord-mercosur-v1',
     'lassalle-demander-opposition-france-mercosur-v1',
@@ -3262,6 +3388,7 @@ const additionalAnswers: Record<string, string[]> = {
     'markovic-renforcer-controle-procedures-experimentation-animale-v1',
   ],
   'institutions-voile-espace-public': [
+    'delmur-interdire-signes-religieux-sauf-croix-discrete-v1',
     'renaissance-regalien-interdire-voile-mineures-espace-public-v1',
     'renaissance-regalien-delit-contrainte-voile-v1',
     'collovati-signes-religieux-espace-public-v1',
@@ -3281,6 +3408,7 @@ const additionalAnswers: Record<string, string[]> = {
     'rohou-technologies-ia-efficaces-energie-foncier-v1',
   ],
   'institutions-controle-depense-publique': [
+    'delmur-publier-evolution-finances-publiques-v1',
     'rn-garraud-coordonner-enquetes-suspendre-paiements-en-cas-fraude-v1',
     'rn-garraud-tracer-fonds-ue-beneficiaires-finaux-v1',
     'lisnard-ne-resultats-services-publics-indicateurs-v1',
@@ -3337,6 +3465,7 @@ const additionalAnswers: Record<string, string[]> = {
     'herlin-scaf-cooperation-alliance-v1',
   ],
   'institutions-finances-communes': [
+    'delmur-recompenser-communes-depenses-budgetaires-v1',
     'retailleau-attribuer-tva-logements-neufs-communes-v1',
     'lepen-contre-budget-revoir-remboursement-fctva-v1',
     'lepen-contre-budget-rebudgetiser-tva-des-regions-et-epci-v1',
@@ -3363,6 +3492,9 @@ const additionalAnswers: Record<string, string[]> = {
     'labib-cesser-imposer-trois-jours-carence-maladie-v1',
   ],
   'sante-organisation-hospitaliere': [
+    'delmur-lits-hopitaux-v1',
+    'delmur-unites-convalescence-v1',
+    'delmur-externaliser-gestion-administrative-hospitaliere-v1',
     'reconquete-recruter-quarante-mille-personnels-hospitaliers-v1',
     'reconquete-alleger-administratif-soignants-v1',
     'reconquete-modifier-tarification-activite-hopital-v1',
@@ -3376,6 +3508,8 @@ const additionalAnswers: Record<string, string[]> = {
     'collovati-train-de-vie-elysee-v1',
   ],
   'logement-hebergement-precaire': [
+    'delmur-hebergement-urgence-v1',
+    'delmur-accompagnement-acces-logement-sortie-rue-v1',
     'renaissance-regalien-hebergement-urgence-victimes-vss-v1',
     'melenchon-10-mille-logements-hebergement-urgence-v1',
     'glucksmann-generaliser-logement-abord-sans-abri-v1',
@@ -3399,6 +3533,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-plafonner-contentieux-urbanisme-deux-ans-v1',
   ],
   'logement-performance-energetique': [
+    'branco-logement-renovation-globale-v1',
     'place-publique-simplifier-normes-renovation-passoires-et-biosources-v1',
     'renaissance-climat-renovation-energetique-quartiers-v1',
     'renaissance-climat-confort-ete-adaptation-bati-v1',
@@ -3412,6 +3547,9 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-abf-faciliter-isolation-bati-ancien-v1',
   ],
   'climat-economie-circulaire': [
+    'delmur-fin-plastique-jetable-v1',
+    'delmur-don-invendus-alimentaires-v1',
+    'delmur-interdire-degradation-volontaire-invendus-v1',
     'melenchon-appliquer-convention-hong-kong-recyclage-navires-v1',
     'melenchon-plan-enlevement-recyclage-epaves-v1',
     'renaissance-climat-ecoscore-consommation-v1',
@@ -3433,9 +3571,11 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-differencier-contributions-recyclage-batiment-v1',
   ],
   'institutions-protection-patrimoine': [
+    'delmur-patrimoine-savoir-faire-v1',
     'melenchon-doubler-budget-entretien-monuments-v1',
   ],
   'travail-industrie-et-innovation': [
+    'delmur-relocaliser-productions-essentielles-v1',
     'groupe-rn-france-entreprend-tourisme-hotellerie-restauration-independante-v1',
     'groupe-rn-france-entreprend-controler-investissements-etrangers-secteurs-strategiques-v1',
     'knafo-tech-fonds-prives-tech-europeenne-v1',
@@ -3480,6 +3620,8 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-trajets-train-gratuits-jeunes-heures-creuses-v1',
   ],
   'climat-agriculture-ecologie': [
+    'delmur-alternatives-avant-interdiction-pesticides-v1',
+    'delmur-revenu-vert-rural-v1',
     'renaissance-climat-contrats-transition-agricole-v1',
     'renaissance-climat-label-prairies-durables-v1',
     'melenchon-lin-40-mille-hectares-additionnels-bio-v1',
@@ -3500,12 +3642,15 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-outremer-commande-publique-locale-v1',
   ],
   'sante-prevention': [
+    'delmur-prime-medecins-resultats-patients-v1',
+    'delmur-bilan-sante-deux-ans-v1',
     'melenchon-interdire-vetements-substances-dangereuses-v1',
     'place-publique-financement-prevention-sante-hors-ondam-annuel-v1',
     'lisnard-supprimer-certificat-sport-loisir-v1',
     'lepen-associer-buralistes-regles-vape-v1',
   ],
   'securite-enquetes-et-trafics': [
+    'delmur-enquetes-financieres-saisie-avoirs-drogue-v1',
     'renaissance-regalien-controles-coordonnes-contrebande-v1',
     'renaissance-regalien-plateformes-cooperation-narcotrafic-v1',
     'renaissance-regalien-renforts-douaniers-ports-v1',
@@ -3557,6 +3702,8 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-mediateur-dossiers-bloques-cinq-ans-v1',
   ],
   'education-financement-des-etudes': [
+    'branco-education-universite-gratuite-v1',
+    'delmur-bourses-etudiants-filiere-artistique-v1',
     'melenchon-renforcer-representation-etudiants-personnels-crous-v1',
     'retailleau-lr-bourses-excellence-ia-informatique-v1',
     'lisnard-ne-developper-bourses-sociales-merite-scolaires-v1',
@@ -3616,6 +3763,8 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-encadrer-achats-forets-financiers-v1',
   ],
   'travail-cotisations-salaires': [
+    'delmur-salaire-minimum-intermittents-v1',
+    'delmur-prime-risque-travailleurs-v1',
     'renaissance-climat-forfait-mobilite-entreprises-cinquante-v1',
     'groupe-rn-france-entreprend-concerter-lissage-cotisations-sociales-v1',
     'place-publique-indexer-point-indice-fonction-publique-inflation-v1',
@@ -3631,12 +3780,14 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-fin-subventions-syndicats-v1',
   ],
   'travail-acces-emploi': [
+    'delmur-insertion-grande-precarite-v1',
     'groupe-rn-france-entreprend-priorite-nationale-recrutements-competence-egale-v1',
     'place-publique-cdi-insertion-harmonise-v1',
     'place-publique-guichet-territorial-france-travail-v1',
     'zemmour-knafo-retirer-mission-placement-france-travail-v1',
   ],
   'institutions-competences-territoires': [
+    'delmur-simplifier-relations-collectivites-v1',
     'lisnard-ne-transferer-missions-services-deconcentres-provinces-v1',
     'place-publique-elire-conseils-communautaires-suffrage-direct-v1',
     'zemmour-fusionner-departements-regions-provinces-v1',
@@ -3646,6 +3797,10 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-encadrer-externalisation-etat-cabinets-conseil-v1',
   ],
   'social-handicap-et-autonomie': [
+    'delmur-aidants-handicap-emploi-demarches-v1',
+    'delmur-aidants-remuneration-minimale-v1',
+    'delmur-maisons-solidarite-grand-age-v1',
+    'delmur-prise-en-charge-travaux-domicile-handicap-v1',
     'place-publique-coordonner-reperage-et-aide-domicile-personnes-agees-fragiles-v1',
     'place-publique-rendre-processus-electoraux-accessibles-handicap-v1',
     'place-publique-inclure-toutes-formes-handicap-accessibilite-transports-v1',
@@ -3657,6 +3812,8 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-avancer-credit-impot-adapter-logement-vieillissement-v1',
   ],
   'social-droits-familles-enfants': [
+    'delmur-protection-financiere-conjoint-victime-v1',
+    'delmur-enfance-demande-rendez-vous-assistante-sociale-juge-v1',
     'place-publique-autodetermination-genre-parcours-transition-v1',
     'renaissance-regalien-recentraliser-aide-sociale-enfance-v1',
     'retailleau-lr-conseils-droits-familles-communes-5000-v1',
@@ -3669,6 +3826,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-reduire-changements-enfants-places-v1',
   ],
   'securite-police-et-controle': [
+    'delmur-patrouilles-nocturnes-v1',
     'place-publique-supprimer-echelon-zonal-police-nationale-v1',
     'place-publique-reduire-charge-administrative-policiers-gendarmes-v1',
     'place-publique-lancer-plan-national-securite-routiere-priorites-v1',
@@ -3700,6 +3858,8 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-convention-citoyenne-politique-drogues-v1',
   ],
   'securite-detention-et-peines': [
+    'delmur-sursis-infractions-graves-v1',
+    'delmur-peine-mort-crimes-cites-programme-v1',
     'place-publique-adapter-peines-et-renover-prisons-contre-surpopulation-v1',
     'renaissance-regalien-saisies-recouvrement-amendes-v1',
     'renaissance-regalien-quatre-familles-peines-v1',
@@ -3715,6 +3875,8 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-supprimer-amenagements-automatiques-prison-v1',
   ],
   'institutions-services-outre-mer': [
+    'delmur-acces-services-publics-outre-mer-v1',
+    'delmur-drom-vie-chere-v1',
     'place-publique-combattre-concentrations-outremer-via-concurrence-v1',
     'place-publique-renforcer-infrastructures-et-abris-contre-catastrophes-outremer-v1',
     'rn-rouge-forum-annuel-ptom-v1',
@@ -3725,6 +3887,11 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-outremer-majorer-effort-etat-v1',
   ],
   'education-vie-scolaire': [
+    'delmur-victimes-harcelement-scolaire-v1',
+    'delmur-devoirs-maison-v1',
+    'delmur-sanctions-harcelement-scolaire-v1',
+    'delmur-uniforme-materiel-v1',
+    'delmur-college-lycee-non-mixtes-v1',
     'place-publique-freiner-fermetures-ecoles-rurales-v1',
     'place-publique-lancer-acte-iii-vie-lyceenne-collegienne-v1',
     'place-publique-convoquer-convention-citoyenne-sur-ecole-v1',
@@ -3761,6 +3928,12 @@ const additionalAnswers: Record<string, string[]> = {
     'philippe-nov28-organiser-lintegration-autour-de-la-langue-francaise-du-travail-et-des-prin-v1',
   ],
   'immigration-entree-sejour': [
+    'branco-immigration-traiter-demandes-asile-niveau-consulaire-v1',
+    'branco-immigration-creer-commissions-citoyennes-contentieux-etrangers-v1',
+    'branco-immigration-supprimer-tribunaux-exception-lieux-arrivee-v1',
+    'branco-immigration-renforcer-moyens-administratifs-demandes-migratoires-v1',
+    'branco-immigration-creer-asile-deux-niveaux-v1',
+    'delmur-casier-pays-origine-v2',
     'renaissance-regalien-renouvellement-titres-travailleurs-reguliers-v1',
     'renaissance-regalien-controle-annuel-etudiants-etrangers-v1',
     'renaissance-regalien-prestations-expiration-titre-v1',
@@ -3795,6 +3968,8 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-fin-subventions-associations-politisees-v1',
   ],
   'education-enseignements': [
+    'delmur-pedagogie-montessori-primaire-v1',
+    'delmur-apprendre-demarches-gestion-college-lycee-v1',
     'place-publique-developper-classes-cooperatives-a-lecole-v1',
     'renaissance-regalien-cellules-appui-pedagogique-enseignants-v1',
     'philippe-suite-langues-et-histoire-europeennes-v1',
@@ -3821,6 +3996,9 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-non-remplacement-400000-departs-v1',
   ],
   'securite-organisation-justice': [
+    'branco-unifier-les-juridictions-administratives-et-judiciaires-v1',
+    'branco-fixer-un-delai-maximal-de-jugement-par-matiere-v1',
+    'delmur-traiter-rapidement-infractions-graves-v1',
     'place-publique-juger-en-france-djihadistes-rapatries-v1',
     'place-publique-traiter-infractions-quotidien-par-mediation-locale-v1',
     'place-publique-augmenter-revaloriser-effectifs-justice-prisons-v1',
@@ -3844,6 +4022,8 @@ const additionalAnswers: Record<string, string[]> = {
     'attal-nov28-supprimer-salons-du-chiot-v1',
   ],
   'education-rythmes-scolaires': [
+    'delmur-cours-le-matin-v1',
+    'delmur-raccourcir-vacances-ete-v1',
     'philippe-suite-rythmes-savoirs-sport-culture-v1',
     'philippe-suite-vacances-scolaires-toussaint-paques-v1',
     'philippe-suite-horaires-ecoles-canicule-v1',
@@ -3865,6 +4045,9 @@ const additionalAnswers: Record<string, string[]> = {
     'attal-nov28-mois-engagement-civique-jeunes-v1',
   ],
   'numerique-reseaux-sociaux-identification': [
+    'place-publique-numerique-acces-reseaux-sociaux-v1',
+    'ps-verifier-lidentite-en-ligne-sans-la-communiquer-aux-plateformes-v1',
+    'philippe-reecrire-loi-reseaux-sociaux-moins-quinze-ans-v1',
     'renaissance-regalien-couvre-feu-numerique-adolescents-v1',
     'renaissance-regalien-temps-reseaux-et-affichage-mineurs-v1',
     'renaissance-regalien-addict-score-reseaux-sociaux-v1',
@@ -3875,6 +4058,7 @@ const additionalAnswers: Record<string, string[]> = {
     'attal-lci-privilegier-le-travail-dans-les-services-essentiels-pour-lattribution-de-no-v1',
   ],
   'securite-surveillance-et-urgence': [
+    'delmur-videoprotection-zones-sensibles-v1',
     'renaissance-regalien-unite-anti-drone-v1',
     'renaissance-regalien-surveillance-dissolution-groupes-violents-v1',
     'renaissance-etendre-lexperimentation-de-videoprotection-algorithmique-des-jeux-olympiqu-v1',
@@ -3882,6 +4066,9 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-drones-identifier-auteurs-violences-v1',
   ],
   'education-acces-culture': [
+    'delmur-augmenter-budget-rentree-pass-culture-v1',
+    'delmur-acces-gratuit-musees-galeries-bibliotheques-v1',
+    'delmur-culture-territoires-ruraux-populaires-v1',
     'melenchon-residences-artistes-en-mer-v1',
     'place-publique-creer-reseau-centres-et-archives-lgbtqia-v1',
     'retailleau-lr-classe-culture-budget-ecole-v1',
@@ -3892,10 +4079,13 @@ const additionalAnswers: Record<string, string[]> = {
     'renaissance-instaurer-un-conge-de-naissance-de-six-mois-mieux-remunere-v1',
   ],
   'travail-egalite-professionnelle': [
+    'delmur-conge-menstruel-v1',
+    'delmur-maintenir-remuneration-grossesse-cpam-v1',
     'place-publique-renforcer-transparence-ecarts-salaires-et-sanctions-v1',
     'renaissance-imposer-la-transparence-des-salaires-dans-les-offres-demploi-v1',
   ],
   'fiscalite-entreprises': [
+    'delmur-charges-petites-entreprises-v1',
     'place-publique-mecanisme-automatique-taxation-superprofits-v1',
     'groupe-rn-france-entreprend-reclasser-impots-production-comptes-publics-v1',
     'groupe-rn-france-entreprend-simplifier-credit-impot-recherche-innovation-v1',
@@ -3915,6 +4105,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-controle-transmission-baisse-tva-v1',
   ],
   'immigration-eloignement': [
+    'delmur-executer-immediatement-oqtf-v1',
     'place-publique-mettre-fin-objectifs-chiffres-oqtf-v1',
     'renaissance-regalien-interdiction-territoire-delit-sejour-irregulier-v1',
     'renaissance-regalien-retention-administrative-moyens-v1',
@@ -3978,6 +4169,9 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-lr-partenariats-recherche-industrie-ia-cifre-v1',
   ],
   'securite-violences-sexistes': [
+    'delmur-aide-protection-conjoint-victime-v1',
+    'delmur-protection-victimes-conjugal-v1',
+    'delmur-eviter-confrontation-victimes-agressions-v1',
     'melenchon-rendre-independants-signalements-violences-universite-v1',
     'melenchon-doter-etablissements-cellules-violences-personnels-permanents-v1',
     'place-publique-appuyer-europe-definition-viol-consentement-v1',
@@ -4010,19 +4204,30 @@ const additionalAnswers: Record<string, string[]> = {
     'renaissance-climat-experimenter-fiscalite-carbone-menages-v1',
   ],
   'fiscalite-depenses-publiques': [
+    'delmur-rationaliser-achats-publics-v1',
+    'delmur-fusionner-organismes-publics-juges-inutiles-v1',
     'place-publique-auditer-depense-avant-investissement-public-supplementaire-v1',
     'renaissance-climat-regles-budgetaires-ue-investissements-climat-v1',
     'renaissance-climat-caisse-amortissement-dette-ecologique-v1',
   ],
   'sante-sante-mentale': [
+    'delmur-rembourser-suivi-psychologique-v1',
+    'delmur-controles-sante-mentale-semestriels-v1',
+    'philippe-bilans-sante-mentale-six-douze-v1',
+    'lisnard-sante-strategie-sante-mentale-v1',
+    'melenchon-recruter-davantage-de-psychologues-dans-les-universites-v2',
+    'melenchon-lits-pedopsychiatrie-360-v1',
+    'villepin-proposer-aux-jeunes-des-rendez-vous-de-sante-mentale-a-des-ages-cles-v1',
     'renaissance-regalien-entretien-psychologique-jdc-v1',
   ],
   'securite-cybercriminalite': [
+    'delmur-brigades-arnaques-internet-v1',
     'renaissance-regalien-commandement-cyber-enquetes-complexes-v1',
     'renaissance-regalien-former-policiers-cyber-ia-v1',
     'renaissance-regalien-reseau-europeen-cyber-enqueteurs-v1',
   ],
   'securite-reinsertion-prison': [
+    'delmur-doubler-travaux-interet-general-recidive-v1',
     'renaissance-regalien-officiers-controle-probation-v1',
   ],
   'numerique-recommandations': [
@@ -4040,6 +4245,7 @@ const additionalAnswers: Record<string, string[]> = {
     'renaissance-climat-contrats-achat-matieres-recyclees-v1',
   ],
   'education-evaluation-diplomes': [
+    'delmur-evaluation-controle-continu-v1',
     'philippe-suite-devoirs-entrainement-bac-hors-parcoursup-v1',
     'groupe-rn-france-entreprend-brevet-orientation-voie-apres-troisieme-v1',
   ],
@@ -4070,6 +4276,10 @@ const additionalAnswers: Record<string, string[]> = {
     'knafo-tech-cloud-eucs-niveau-eleve-secnumcloud-v1',
   ],
   'travail-indemnisation-chomage': [
+    'melenchon-indemniser-le-chomage-des-la-fin-du-contrat-v1',
+    'ps-verser-automatiquement-lallocation-chomage-v1',
+    'mikolajczak-social-allocation-chomage-v1',
+    'bonnal-indemnisation-chomage-plus-stricte-v1',
     'retailleau-lr-suspendre-indemnite-refus-offre-apres-reconversion-v1',
     'retailleau-lr-indemnisation-ruptures-six-mois-v1',
     'retailleau-lr-base-salaire-francais-transfrontaliers-v1',
@@ -4078,10 +4288,32 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-lr-doctrine-continuite-services-isolement-v1',
   ],
   'numerique-regulation-ia': [
+    'attal-regulation-internationale-ia-v1',
+    'bonnal-allegement-reglement-europeen-ia-v1',
     'retailleau-lr-loi-execution-ia-derogations-limitees-v1',
   ],
   'retraites-cumul-emploi': [
+    'collovati-exonerer-de-cotisations-le-salaire-des-retraites-qui-travaillent-v1',
     'retailleau-lr-exoneration-seniors-trimestres-avant-age-v1',
+  ],
+  'education-arts-et-culture': ['delmur-lieux-culturels-spectacle-vivant-v1'],
+  'climat-politique-agricole': ['delmur-delais-paiement-aides-agricoles-v1'],
+  'sante-urgences': [
+    'delmur-premiers-secours-v1',
+    'delmur-urgences-soins-vitaux-v1',
+    'ps-urgences-psychiatriques-v1',
+    'reconquete-rouvrir-services-hospitaliers-proximite-v1',
+    'melenchon-creer-dispositifs-crise-psychiatrique-v1',
+  ],
+  'fiscalite-epargne': [
+    'melenchon-epargne-fiscalite-investissement-etranger-v1',
+    'place-publique-label-epargne-entreprises-projets-europe-v1',
+  ],
+  'education-enseignement-professionnel': [
+    'melenchon-augmenter-classes-lycees-professionnels-agricoles-publics-v1',
+    'place-publique-creer-suivi-academique-reforme-lycees-professionnels-v1',
+    'attal-suite-retablir-aides-apprentissage-v1',
+    'dlf-moyens-lycees-professionnels-v1',
   ],
 };
 const scopedComplements: Record<string, Record<string, string>> = {
@@ -4272,6 +4504,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'La proposition porte sur les installations existantes. Elle aide à situer l’orientation du candidat sur ces équipements.',
   },
   'institutions-ecrire-constitution': {
+    'delmur-nouvelle-constitution-v1':
+      'As de Cœur prévoit une nouvelle Constitution sans désigner dans ce passage l’instance qui la rédigerait.',
     'markovic-inscrire-protection-animaux-constitution-v1':
       'Mira Markovic propose d’inscrire la protection animale dans la Constitution. Le discours ne précise pas qui conduirait la révision ni selon quelle procédure.',
     'mlekuz-autoriser-constituante-proposer-lois-reglements-v1':
@@ -4304,6 +4538,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'La candidate met en cause la charge du dispositif. Elle ne précise pas dans cet échange ce qu’elle changerait dans ses conditions.',
   },
   'sante-aide-a-mourir': {
+    'delmur-aide-a-mourir-consentement-v1':
+      'L’orientation ne précise ni conditions d’éligibilité ni modifications législatives.',
     'asselineau-consulter-francais-referendum-euthanasie-v1':
       'François Asselineau évoque un référendum. Le passage documente une consultation des électeurs.',
     'attal-soutenir-le-droit-a-l-aide-a-mourir-v1':
@@ -4460,6 +4696,10 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Benoît Mathieu demande de suivre les recommandations de la convention. Le passage ne choisit aucun horaire.',
   },
   'retraites-conditions-depart': {
+    'delmur-penibilite-depart-v1':
+      'Le texte prévoit un examen de la pénibilité et de la carrière. Il ne fixe aucun âge légal ni durée de cotisation pour le départ.',
+    'delmur-autoriser-poursuite-activite-sans-age-limite-v1':
+      'Le programme veut permettre de poursuivre son activité sans âge limite. Il ne fixe ni âge légal d’ouverture des droits ni durée de cotisation.',
     'mathieu-confier-debat-retraites-citoyens-tires-au-sort-v1':
       'Benoît Mathieu propose de faire délibérer des citoyens tirés au sort. Il ne décide ni de l’âge de départ ni du montant des pensions.',
   },
@@ -4486,6 +4726,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le passage porte sur l’accès aux réseaux sociaux pendant des troubles graves.',
   },
   'retraites-protection-revenus': {
+    'branco-retraites-supprimer-abattement-fiscal-10-pour-cent-v1':
+      'La mesure porte sur la fiscalité des pensions. Le texte ne fixe pas de nouveau montant brut de pension.',
     'collovati-retraite-bon-comportement-v1':
       'La proposition porte sur les droits supplémentaires acquis selon un critère de comportement.',
   },
@@ -4510,6 +4752,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le passage concerne les normes d’assainissement non collectif.',
   },
   'immigration-eloignement': {
+    'branco-immigration-reduire-retention-et-prevoir-tig-infractions-sejour-v1':
+      'La proposition modifie la durée de rétention administrative et le traitement des infractions au séjour. Le passage ne fixe pas de règle d’exécution des OQTF.',
     'lisnard-tester-centres-retention-administrative-etranger-v1':
       'Le candidat propose de tester des centres de rétention hors du territoire.',
     'zemmour-gouvernement-dix-ministeres-v1':
@@ -4525,6 +4769,50 @@ const scopedComplements: Record<string, Record<string, string>> = {
     'lepen-investir-recherche-energies-futures-v1':
       'Le tract porte sur la recherche en énergie au sens large et ne prévoit pas de nouvelles capacités électriques chiffrées.',
   },
+  'sante-protection-ivg': {
+    'delmur-maintenir-ivg-recours-v1':
+      'Le passage expose une position de principe. Il ne précise aucune mesure d’accès à l’IVG ni les critères juridiques de sa restriction.',
+  },
+  'sante-expositions-environnementales': {
+    'delmur-surveiller-air-eau-sante-v1':
+      'La surveillance concerne les sources d’exposition. Ce passage ne prévoit pas de prise en charge des personnes exposées.',
+  },
+  'travail-conditions-aides-entreprises': {
+    'delmur-condition-investissement-emploi-france-v1':
+      'Le livret indique quels comportements l’État devrait favoriser, sans établir les règles d’une aide précise.',
+  },
+  'institutions-competences-territoires': {
+    'delmur-ruralite-commerces-proximite-v1':
+      'Le passage donne une priorité pour les territoires ruraux. Il ne répartit pas les compétences entre les collectivités et l’État.',
+  },
+  'logement-hebergement-precaire': {
+    'delmur-interdire-mobilier-anti-sdf-v1':
+      'La mesure porte sur l’usage de l’espace public par les personnes sans abri. Elle ne précise ni le nombre de places ni les modalités d’hébergement.',
+  },
+  'institutions-controle-depense-publique': {
+    'delmur-recompenser-communes-depenses-budgetaires-v1':
+      'Le texte propose un mécanisme de récompense pour les communes. Il ne désigne pas de nouvelle institution de contrôle des dépenses.',
+  },
+  'fiscalite-depenses-publiques': {
+    'delmur-financement-nouvelles-grandes-depenses-v1':
+      'Le programme prévoit de rechercher un financement pour chaque grande dépense nouvelle. Il ne répartit pas l’effort de réduction entre les postes du budget.',
+  },
+  'travail-cotisations-salaires': {
+    'delmur-revenu-pompiers-volontaires-v1':
+      'La mesure porte sur le revenu des sapeurs-pompiers volontaires. Le programme ne modifie pas un taux de cotisation ni le salaire des autres actifs.',
+  },
+  'travail-indemnisation-chomage': {
+    'delmur-renforcer-controles-recherche-emploi-v1':
+      'Le programme veut renforcer les contrôles sur la recherche d’emploi. Le passage ne précise aucun effet sur l’ouverture, la durée ou le montant des allocations.',
+  },
+  'climat-mobilite-electrique': {
+    'delmur-aide-remplacement-vehicules-polluants-v1':
+      'Le parti prévoit une aide pour remplacer les véhicules polluants. Le document ne réserve pas cette aide à l’achat d’un véhicule électrique.',
+  },
+  'securite-justice-mineurs': {
+    'delmur-prevention-precoce-delinquance-jeunes-v1':
+      'Le programme prévoit une intervention avant le passage à l’acte. Ce passage ne précise pas de règle de procédure pénale pour les mineurs.',
+  },
 };
 const searchTerms: Record<string, string> = {
   'logement-obligations-parc-social': 'logement social communes loi SRU',
@@ -4535,6 +4823,11 @@ const searchTerms: Record<string, string> = {
 };
 // These subject phrases identify a precise question. Search terms can be broader.
 export const questionAnswerAliases: Record<string, string[]> = {
+  'retraites-organisation-regimes-solidarite': [
+    'fusion des caisses de retraite',
+    'organisation des caisses de retraite',
+    'part des retraites financée par la solidarité nationale',
+  ],
   'climat-restrictions-publicite': [
     'publicité et écologie',
     'interdiction de certaines publicités',

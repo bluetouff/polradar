@@ -862,9 +862,9 @@
   },
   {
     "sourceId": "branco-voie-pdf",
-    "perimeter": "Pages 36 à 45 du programme La Voie. Relecture de l’instruction, de la santé, du handicap et de la protection de l’enfance.",
+    "perimeter": "Programme La Voie, pages 21–22, 30, 36–45 et 55. Relecture des passages sur l’immigration, les retraites, l’instruction, la santé, le handicap et la protection de l’enfance.",
     "unit": "section",
-    "checked": "2026-11-25",
+    "checked": "2026-11-28",
     "units": [
       {
         "id": "1-linstruction-superieur",
@@ -1010,6 +1010,37 @@
           "branco-protection-enfance-outre-mer",
           "branco-reforme-justice-affaires-familiales",
           "branco-soins-psychiques-victimes-sexuelles"
+        ]
+      },
+      {
+        "id": "immigration-21-22",
+        "title": "L’Intérieur · droit des étrangers (p. 21–22)",
+        "measureIds": [
+          "branco-immigration-conditionner-regularisation-a-integration-et-service",
+          "branco-immigration-conditionner-regroupement-familial",
+          "branco-immigration-traiter-demandes-asile-niveau-consulaire",
+          "branco-immigration-reunir-programmes-attractivite-travailleurs-qualifies",
+          "branco-immigration-reduire-retention-et-prevoir-tig-infractions-sejour",
+          "branco-immigration-creer-commissions-citoyennes-contentieux-etrangers",
+          "branco-immigration-supprimer-tribunaux-exception-lieux-arrivee",
+          "branco-immigration-renforcer-moyens-administratifs-demandes-migratoires",
+          "branco-immigration-creer-asile-deux-niveaux"
+        ]
+      },
+      {
+        "id": "retraites-travail-30",
+        "title": "L’Économie · travail et retraites (p. 30)",
+        "measureIds": [
+          "branco-retraites-aligner-regimes-et-taux-de-retour",
+          "branco-retraites-rendre-visible-part-solidarite",
+          "branco-retraites-supprimer-abattement-fiscal-10-pour-cent"
+        ]
+      },
+      {
+        "id": "retraites-administration-55",
+        "title": "L’Administration et le Politique · caisses de retraite (p. 55)",
+        "measureIds": [
+          "branco-retraites-fusionner-caisses-publiques-et-privees"
         ]
       }
     ]
@@ -15155,6 +15186,106 @@
         "id": "delmur-accompagnement-eleves-difficulte",
         "title": "Aider les élèves du primaire en difficulté et ceux en avance",
         "measureIds": ["delmur-accompagnement-eleves-difficulte"]
+      },
+      {
+        "id": "delmur-maintenir-ivg-recours",
+        "title": "Présenter l’IVG comme un recours dans certaines situations",
+        "measureIds": ["delmur-maintenir-ivg-recours"]
+      },
+      {
+        "id": "delmur-aide-a-mourir-consentement",
+        "title": "Faire du consentement une condition de l’aide à mourir",
+        "measureIds": ["delmur-aide-a-mourir-consentement"]
+      },
+      {
+        "id": "delmur-prime-medecins-resultats-patients",
+        "title": "Créer une prime liée à l’état de santé des patients suivis",
+        "measureIds": ["delmur-prime-medecins-resultats-patients"]
+      },
+      {
+        "id": "delmur-surveiller-air-eau-sante",
+        "title": "Surveiller la qualité de l’air et de l’eau dans le cadre de la santé environnementale",
+        "measureIds": ["delmur-surveiller-air-eau-sante"]
+      },
+      {
+        "id": "delmur-simplifier-demarches-tpe",
+        "title": "Simplifier les démarches administratives des entreprises",
+        "measureIds": ["delmur-simplifier-demarches-tpe"]
+      },
+      {
+        "id": "delmur-relocaliser-productions-essentielles",
+        "title": "Relocaliser en France des productions essentielles et soutenir les usines",
+        "measureIds": ["delmur-relocaliser-productions-essentielles"]
+      },
+      {
+        "id": "delmur-condition-investissement-emploi-france",
+        "title": "Favoriser les entreprises qui investissent et créent de l’emploi en France",
+        "measureIds": ["delmur-condition-investissement-emploi-france"]
+      },
+      {
+        "id": "delmur-rationaliser-achats-publics",
+        "title": "Rationaliser les achats publics",
+        "measureIds": ["delmur-rationaliser-achats-publics"]
+      },
+      {
+        "id": "delmur-publier-evolution-finances-publiques",
+        "title": "Publier l’évolution des finances publiques",
+        "measureIds": ["delmur-publier-evolution-finances-publiques"]
+      },
+      {
+        "id": "delmur-simplifier-relations-collectivites",
+        "title": "Simplifier les relations entre l’État et les collectivités",
+        "measureIds": ["delmur-simplifier-relations-collectivites"]
+      },
+      {
+        "id": "delmur-ruralite-commerces-proximite",
+        "title": "Soutenir les commerces et les activités de proximité dans les territoires ruraux",
+        "measureIds": ["delmur-ruralite-commerces-proximite"]
+      },
+      {
+        "id": "delmur-acces-services-publics-outre-mer",
+        "title": "Améliorer l’accès aux soins, au logement et aux services publics outre-mer",
+        "measureIds": ["delmur-acces-services-publics-outre-mer"]
+      },
+      {
+        "id": "delmur-victimes-harcelement-scolaire",
+        "title": "Accompagner les victimes de harcèlement scolaire",
+        "measureIds": ["delmur-victimes-harcelement-scolaire"]
+      },
+      {
+        "id": "delmur-aide-protection-conjoint-victime",
+        "title": "Prendre en charge l’accompagnement psychologique et juridique après des violences conjugales",
+        "measureIds": ["delmur-aide-protection-conjoint-victime"]
+      },
+      {
+        "id": "delmur-protection-financiere-conjoint-victime",
+        "title": "Protéger financièrement le conjoint dépendant en cas de violences ou d’abus graves",
+        "measureIds": ["delmur-protection-financiere-conjoint-victime"]
+      },
+      {
+        "id": "delmur-aidants-handicap-emploi-demarches",
+        "title": "Accompagner les démarches et l’accès à l’emploi des personnes handicapées",
+        "measureIds": ["delmur-aidants-handicap-emploi-demarches"]
+      },
+      {
+        "id": "delmur-lieux-culturels-spectacle-vivant",
+        "title": "Préserver et mieux entretenir les lieux du spectacle vivant",
+        "measureIds": ["delmur-lieux-culturels-spectacle-vivant"]
+      },
+      {
+        "id": "delmur-soutien-elevages-transition-bien-etre-animal",
+        "title": "Accompagner les éleveurs qui améliorent le bien-être animal",
+        "measureIds": ["delmur-soutien-elevages-transition-bien-etre-animal"]
+      },
+      {
+        "id": "delmur-delais-paiement-aides-agricoles",
+        "title": "Raccourcir les délais de paiement des aides agricoles",
+        "measureIds": ["delmur-delais-paiement-aides-agricoles"]
+      },
+      {
+        "id": "delmur-traiter-rapidement-infractions-graves",
+        "title": "Réduire les délais judiciaires et mieux exécuter les décisions",
+        "measureIds": ["delmur-traiter-rapidement-infractions-graves"]
       }
     ]
   },
@@ -28064,6 +28195,11 @@
         "id": "lepen-faciliter-transmission-ferme-maintien-dix-ans",
         "title": "Faciliter la transmission des exploitations qui restent en activité dix ans",
         "measureIds": ["lepen-faciliter-transmission-ferme-maintien-dix-ans"]
+      },
+      {
+        "id": "lepen-rejeter-accord-ue-mercosur-cournon",
+        "title": "Rejeter l’accord commercial entre l’Union européenne et le Mercosur",
+        "measureIds": ["lepen-rejeter-accord-ue-mercosur-cournon"]
       }
     ]
   },
@@ -28483,6 +28619,32 @@
         "id": "retailleau-lr-stabilite-fiscalite-produit-cinq-ans",
         "title": "Garantir cinq ans de stabilité après la baisse annoncée de la fiscalité des entreprises",
         "measureIds": ["retailleau-lr-stabilite-fiscalite-produit-cinq-ans"]
+      }
+    ]
+  },
+  {
+    "sourceId": "delmur-programme-2027-chapitres",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "delmur-aide-a-mourir-consentement",
+        "title": "Faire du consentement une condition de l’aide à mourir",
+        "measureIds": ["delmur-aide-a-mourir-consentement"]
+      }
+    ]
+  },
+  {
+    "sourceId": "zemmour-priorites-actifs",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "zemmour-successions-directes",
+        "title": "Supprimer les droits de succession",
+        "measureIds": ["zemmour-successions-directes"]
       }
     ]
   }

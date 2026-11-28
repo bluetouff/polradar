@@ -174,6 +174,32 @@ test('une position nouvellement reliée se retrouve depuis la candidature et le 
   );
 });
 
+test('les fiches sur les retraites restent accessibles depuis la question sur l’âge de départ', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/comparer/#comparaison?c=branco%2Cdelmur');
+  const branco = page.locator('#comparaison-branco');
+  const delmur = page.locator('#comparaison-delmur');
+  const measure = branco.locator(
+    'a[href^="/mesures/branco-retraites-fusionner-caisses-publiques-et-privees/"]',
+  );
+  await expect(measure.first()).toBeVisible();
+  await expect(
+    delmur.locator('a[href^="/mesures/delmur-pension-minimale/"]').first(),
+  ).toBeVisible();
+  await page
+    .locator('#compare-question')
+    .selectOption('retraites-conditions-depart');
+  await expect(branco.getByText('Position non documentée')).toBeVisible();
+  await expect(measure).toHaveCount(0);
+  await branco
+    .getByRole('link', { name: 'Voir les propositions du thème « Retraites »' })
+    .click();
+  await expect(measure.first()).toBeVisible();
+  await expect(delmur).toBeVisible();
+});
+
 test('la fiche Tinland relie le portrait, le programme et le référendum à leurs sources', async ({
   page,
 }) => {

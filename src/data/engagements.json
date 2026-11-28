@@ -3066,7 +3066,8 @@
       "lepen-renaissance-europeenne-bruxelles-20261014",
       "lepen-conference-outremer-20261127-3332",
       "lepen-conference-outremer-20261127-3528",
-      "mlp-bardella-protection-infrastructures-20260919"
+      "mlp-bardella-protection-infrastructures-20260919",
+      "mlp-campagne-deplacements-2026"
     ],
     "scope": "campagne",
     "edition": "Communiqué du 19 novembre 2026",
@@ -15202,7 +15203,10 @@
       "Proposer un bilan de santé gratuit tous les deux ans",
       "Supprimer le remboursement des transitions de genre"
     ],
-    "sources": ["delmur-programme-2027-livret"],
+    "sources": [
+      "delmur-programme-2027-livret",
+      "delmur-programme-2027-chapitres"
+    ],
     "scope": "parti",
     "edition": "Programme 2027 d’As de Cœur",
     "partyAuthor": "Parti As de Cœur",
@@ -23682,5 +23686,47 @@
       }
     ],
     "partyAuthor": "Les Républicains"
+  },
+  {
+    "id": "branco-document-retraites-campagne",
+    "candidate": "branco",
+    "theme": "retraites",
+    "title": "Retraites",
+    "bullets": [
+      "Aligner les régimes de retraite et prendre en compte l’espérance de vie par catégorie"
+    ],
+    "sources": ["branco-voie-pdf"],
+    "scope": "campagne",
+    "edition": "Présidentielle 2027",
+    "note": "Chaque fiche indique le passage et la provenance de sa proposition.",
+    "checked": "2026-11-28",
+    "history": [
+      {
+        "date": "2026-11-28",
+        "event": "Documentation",
+        "summary": "Ajout de propositions vérifiées et de leurs passages."
+      }
+    ]
+  },
+  {
+    "id": "branco-document-immigration-campagne",
+    "candidate": "branco",
+    "theme": "immigration",
+    "title": "Immigration",
+    "bullets": [
+      "Fixer des critères d’intégration et des obligations de service pour la régularisation"
+    ],
+    "sources": ["branco-voie-pdf"],
+    "scope": "campagne",
+    "edition": "Présidentielle 2027",
+    "note": "Chaque fiche indique le passage et la provenance de sa proposition.",
+    "checked": "2026-11-28",
+    "history": [
+      {
+        "date": "2026-11-28",
+        "event": "Documentation",
+        "summary": "Ajout de propositions vérifiées et de leurs passages."
+      }
+    ]
   }
 ]

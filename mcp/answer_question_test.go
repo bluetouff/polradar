@@ -139,3 +139,46 @@ func TestPublishedAnswerOutreMerTravel(t *testing.T) {
 		expectComparisonFields(t, got.Data, map[string]any{"/etat": "sans-resultat", "/resultats": []any{}})
 	})
 }
+
+func TestPublishedAnswerBrancoRetirement(t *testing.T) {
+	data := &store{root: publishedSite(t)}
+	c, err := data.load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	const fusion = "branco-retraites-fusionner-caisses-publiques-et-privees"
+	if _, ok := c.byID[fusion]; !ok {
+		t.Skip("édition antérieure à la relecture des retraites")
+	}
+	h := handler(data, openUsage(t.TempDir(), time.Now()))
+
+	got := answerThroughTransports(t, h, "Que propose Juan Branco sur la fusion des caisses de retraite ?", c.commit)
+	expectComparisonFields(t, got.Data, map[string]any{
+		"/etat":           "documente",
+		"/couverture/url": site + "/questions/retraites-organisation-regimes-solidarite/#candidat-branco",
+	})
+	raw, _ := answerAt(got.Data, "/resultats")
+	results, ok := raw.([]any)
+	if !ok {
+		t.Fatal("liste des propositions absente")
+	}
+	var found bool
+	for _, result := range results {
+		if id, _ := answerAt(result, "/id"); id == fusion {
+			found = true
+			expectComparisonFields(t, result, map[string]any{
+				"/auteur":        "Juan Branco",
+				"/sources/0/url": "https://ruches.org/projet-1784217879253.pdf#page=55",
+			})
+		}
+	}
+	if !found {
+		t.Fatal("proposition de fusion des caisses absente")
+	}
+
+	age := answerThroughTransports(t, h, "Que propose Juan Branco sur la question retraites-conditions-depart ?", c.commit)
+	expectComparisonFields(t, age.Data, map[string]any{
+		"/etat":      "sans-resultat",
+		"/resultats": []any{},
+	})
+}
