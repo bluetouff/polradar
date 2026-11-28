@@ -199,6 +199,57 @@ class AssistantBenchmark(unittest.TestCase):
         row["surveyId"] = "autre-enquete"
         self.assertFalse(BENCH["supports"](case, seen))
 
+    def test_classes_answer_requires_the_versioned_beneficiaries_and_source_passage(self):
+        case = CASES["classes-priorites"]
+        identifier = "melenchon-education-2"
+        page = "https://polradar.fr/mesures/melenchon-education-2/#version-3"
+        chapter = ("https://melenchon2027.fr/programme/livre/"
+                   "le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre2")
+        passage = {
+            "id": "lfi-school",
+            "url": chapter + "#:~:text=R%C3%A9duire%20partout%20les%20effectifs%20par%20classe",
+            "passage": "Chapitre 2, « Reconstruire une école globale pour l’égalité et l’émancipation », point sur le nombre d’élèves par classe",
+        }
+        edition = {"id": "polradar-fiche:" + identifier, "url": page}
+        beneficiaries = {
+            "libelle": "Bénéficiaires",
+            "valeur": "Les élèves, en priorité en maternelle et dans les réseaux d’éducation prioritaire.",
+            "sourceId": edition["id"],
+        }
+        item = {
+            "id": identifier, "versionId": identifier + "-v3", "url": page,
+            "auteur": "Jean-Luc Mélenchon",
+            "chiffres": [{"libelle": "Repère européen", "valeur": "19"}, beneficiaries],
+            "sources": [passage, edition],
+        }
+        direct = {
+            **call({"question": case["question"]},
+                   {"etat": "documente", "intention": "proposition", "resultats": [item]}),
+            "tool": "polradar_answer",
+        }
+        text = answer("documente", ("maternelle", [page]),
+                      ("réseaux d’éducation prioritaire (REP)", [passage["url"]]))
+        report = BENCH["score"](case, text, [direct], REVISIONS)
+        self.assertTrue(report["reussi"])
+        self.assertEqual(report["faits_corrects_cites"], 2)
+        for altered in (
+            {"id": "autre-mesure"},
+            {"versionId": identifier + "-v2"},
+            {"auteur": "Parti socialiste"},
+            {"url": page.replace("#version-3", "#version-2")},
+            {"sources": [passage]},
+            {"sources": [edition]},
+            {"sources": [{**passage, "url": chapter + "#:~:text=choc%20des%20savoirs"}, edition]},
+            {"sources": [{**passage, "passage": "Même section, point sur l’abrogation du « choc des savoirs »"}, edition]},
+            {"chiffres": []},
+            {"chiffres": [{**beneficiaries, "sourceId": "lfi-school"}]},
+            {"chiffres": [{**beneficiaries, "valeur": "Les élèves de maternelle."}]},
+        ):
+            with self.subTest(altered=altered), patch.dict(item, altered):
+                report = BENCH["score"](case, text, [direct], REVISIONS)
+                self.assertFalse(report["outil_et_parametres"])
+                self.assertFalse(report["reussi"])
+
     def test_inflation_unit_keeps_the_variation_and_frequency_distinct(self):
         case = CASES["inflation-unite"]
         source, = case["sources"]

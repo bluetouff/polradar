@@ -335,6 +335,10 @@ func (c *snapshot) answer(a answerArgs) (any, bool, error) {
 	var err error
 	switch intent {
 	case "proposition", "source":
+		if handled, lookupErr := c.answerFicheFields(&result, a.Question); handled {
+			err = lookupErr
+			break
+		}
 		err = c.answerProposals(&result, a.Question, topic, people)
 	case "breve":
 		err = c.answerBriefs(&result, a.Question, topic, people)
@@ -354,6 +358,10 @@ func (c *snapshot) answer(a answerArgs) (any, bool, error) {
 		err = c.answerVerification(&result, a.Question)
 	case "territoire", "financement":
 		if intent == "financement" {
+			if handled, lookupErr := c.answerFicheFields(&result, a.Question); handled {
+				err = lookupErr
+				break
+			}
 			if m, ok := c.requestedMeasure(a.Question); ok {
 				c.answerMeasureFunding(&result, m)
 				break
