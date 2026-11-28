@@ -33,6 +33,23 @@ const collections = [
     title: 'Propositions modifiées',
     rows: edition.measures.filter((row) => row.before),
   },
+].filter(({ rows }) => rows.length > 0);
+const hasAgenda = edition.surveys.length > 0 || edition.meetings.length > 0;
+const contents = [
+  { id: 'edition-briefs', label: 'Brèves de campagne' },
+  ...(edition.documents.length
+    ? [{ id: 'programmes', label: 'Documents de programme' }]
+    : []),
+  ...collections.map(({ id, title }) => ({ id, label: title })),
+  ...(hasAgenda
+    ? [{ id: 'sondages-agenda', label: 'Sondages et agenda' }]
+    : []),
+  ...(edition.deadlines.length
+    ? [{ id: 'echeances', label: 'Dates du scrutin' }]
+    : []),
+  ...(edition.passages.length
+    ? [{ id: 'edition-checks', label: 'Vérification des sources' }]
+    : []),
 ];
 ---
 
@@ -62,7 +79,26 @@ const collections = [
       </a>
     </nav>
   </header>
-  <section class="edition-briefs" aria-labelledby="edition-briefs-title">
+  {contents.length > 1 && (
+    <nav class="edition-sections" aria-label="Dans cette édition">
+      <ul role="list">
+        {contents.map(({ id, label }) => (
+          <li>
+            <a href={'#' + id}>
+              <span>{label}</span>
+              <Icon name="arrow" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )}
+  <section
+    class="edition-briefs"
+    id="edition-briefs"
+    aria-labelledby="edition-briefs-title"
+    tabindex="-1"
+  >
     <h2 id="edition-briefs-title" class="reading-meta">
       Brèves de campagne
     </h2>
@@ -73,7 +109,7 @@ const collections = [
     )}
   </section>
   {edition.documents.length > 0 && (
-    <section class="day-facts" id="programmes">
+    <section class="day-facts" id="programmes" tabindex="-1">
       <h2 class="reading-meta">Documents de programme publiés</h2>
       <ul role="list">
         {edition.documents.map((doc) => (
@@ -86,33 +122,31 @@ const collections = [
       </ul>
     </section>
   )}
-  {collections
-    .filter(({ rows }) => rows.length)
-    .map(({ id, title, rows }) => (
-      <section class="day-facts" id={id}>
-        <h2 class="reading-meta">{title}</h2>
-        <ul role="list">
-          {rows.slice(0, 5).map((measure) => (
-            <li>
-              <a href={measure.href}>{measure.title}</a>{' '}
-              {measure.author && <span>· {measure.author}</span>}{' '}
-              {measure.after?.sources[0] && (
-                <a href={measure.after.sources[0].url} rel="noreferrer">
-                  Document d’origine ↗
-                </a>
-              )}
-            </li>
-          ))}
-        </ul>
-        {rows.length > 5 && (
-          <a href="/mises-a-jour/">
-            {rows.length} fiches dans le journal des mises à jour
-          </a>
-        )}
-      </section>
-    ))}
-  {(edition.surveys.length > 0 || edition.meetings.length > 0) && (
-    <section class="day-facts" id="sondages-agenda">
+  {collections.map(({ id, title, rows }) => (
+    <section class="day-facts" id={id} tabindex="-1">
+      <h2 class="reading-meta">{title}</h2>
+      <ul role="list">
+        {rows.slice(0, 5).map((measure) => (
+          <li>
+            <a href={measure.href}>{measure.title}</a>{' '}
+            {measure.author && <span>· {measure.author}</span>}{' '}
+            {measure.after?.sources[0] && (
+              <a href={measure.after.sources[0].url} rel="noreferrer">
+                Document d’origine ↗
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+      {rows.length > 5 && (
+        <a href="/mises-a-jour/">
+          {rows.length} fiches dans le journal des mises à jour
+        </a>
+      )}
+    </section>
+  ))}
+  {hasAgenda && (
+    <section class="day-facts" id="sondages-agenda" tabindex="-1">
       <h2 class="reading-meta">Sondages et agenda du jour</h2>
       <ul role="list">
         {edition.surveys.map((p) => (
@@ -135,7 +169,7 @@ const collections = [
     </section>
   )}
   {edition.deadlines.length > 0 && (
-    <section class="day-facts" id="echeances">
+    <section class="day-facts" id="echeances" tabindex="-1">
       <h2 class="reading-meta">Prochaines dates du scrutin</h2>
       <ul role="list">
         {edition.deadlines.map((event) => (
@@ -152,7 +186,7 @@ const collections = [
   )}
   {edition.passages.length > 0 && (
     <section class="day-facts" aria-labelledby="edition-checks">
-      <h2 id="edition-checks" class="reading-meta">
+      <h2 id="edition-checks" class="reading-meta" tabindex="-1">
         Vérification des sources
       </h2>
       {edition.passages.length > 1 && edition.access.checked > 0 && (
@@ -293,7 +327,14 @@ const collections = [
     min-width: 0;
     padding-inline-end: 0.45rem;
     font-size: clamp(1.5rem, 2.2vw, 1.75rem);
-    text-wrap: pretty;
+    text-wrap: balance;
+  }
+  .edition-header h1::before {
+    display: block;
+    inline-size: 1.6rem;
+    margin-block-end: 0.55rem;
+    border-block-start: 2px solid #addfd9;
+    content: '';
   }
   .edition-header time {
     color: #addfd9;
@@ -320,6 +361,52 @@ const collections = [
   }
   .edition-actions a:focus-visible {
     outline-color: #addfd9;
+  }
+  .edition-sections {
+    margin-block-end: clamp(1.1rem, 2.6vw, 1.9rem);
+  }
+  .edition-sections ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    gap: 0.3rem;
+    margin: 0;
+    padding: 0;
+  }
+  .edition-sections li {
+    min-inline-size: 0;
+    list-style: none;
+  }
+  .edition-sections a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.35rem;
+    block-size: 100%;
+    min-block-size: var(--target-size);
+    padding: 0.42rem 0.58rem;
+    border: 1px solid var(--line);
+    border-radius: var(--surface-radius);
+    background: var(--sheet);
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 620;
+    line-height: 1.28;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+  .edition-sections a:hover {
+    background: var(--light);
+    text-decoration: underline;
+  }
+  .edition-sections :global(.icon) {
+    inline-size: 0.9rem;
+    block-size: 0.9rem;
+    rotate: 90deg;
+  }
+  .edition-briefs,
+  .day-facts,
+  #edition-checks {
+    scroll-margin-block-start: 1rem;
   }
   .edition-briefs h2 {
     margin-block-end: 0.65rem;
@@ -423,7 +510,8 @@ const collections = [
     .edition-header time {
       color: inherit;
     }
-    .edition-actions {
+    .edition-actions,
+    .edition-sections {
       display: none;
     }
   }

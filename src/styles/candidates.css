@@ -156,16 +156,30 @@
 }
 .registry-heading h1 {
   font-size: 28px;
-  display: flex;
-  align-items: center;
-  gap: 15px;
 }
-.registry-heading h1 > span {
-  font: 12px var(--mono);
-  background: var(--ink);
-  color: var(--paper);
-  padding: 7px 10px;
-  border-radius: 50%;
+.registry-title-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.42rem clamp(0.6rem, 1.7vw, 1.35rem);
+}
+.registry-count {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.13rem 0.42rem;
+  min-width: 0;
+  margin: 0;
+  padding-inline-start: 0.62rem;
+  border-inline-start: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+.registry-count strong {
+  color: var(--ink);
+  font: 400 1.26rem/1 var(--serif);
+  font-variant-numeric: tabular-nums;
 }
 .registry-heading > div > p:last-child {
   font-size: 13px;
@@ -202,11 +216,16 @@
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   gap: 12px 22px;
   margin-bottom: 18px;
+  padding: clamp(0.65rem, 1.5vw, 1rem);
+  border: 1px solid var(--line);
+  border-radius: var(--surface-radius);
+  background: var(--sheet);
 }
 .registry-controls label {
   display: grid;
   gap: 6px;
-  font-size: 11px;
+  font-size: 0.82rem;
+  font-weight: 600;
 }
 .registry-controls input,
 .registry-controls select {
@@ -309,8 +328,10 @@
   padding: 0.8rem var(--inset) 0;
 }
 .person-title h2 {
-  font: 610 clamp(0.98rem, 1.45vw, 1.15rem)/1.2 var(--sans);
+  font: 400 clamp(1.05rem, 1.5vw, 1.23rem)/1.2 var(--serif);
   letter-spacing: -0.025em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 .person-party {
   margin: 0.3rem 0;
@@ -408,6 +429,7 @@
   margin: 0.25rem 0 0.55rem;
   font-size: clamp(1.5rem, 2.1vw, 1.75rem);
   line-height: 1.15;
+  text-wrap: balance;
 }
 .profile-status {
   display: inline-block;
@@ -441,6 +463,29 @@
   color: var(--accent);
   font-size: 0.86rem;
   font-weight: 600;
+}
+.profile-primary-jumps {
+  gap: 0.32rem 0.75rem;
+  padding-block: 0.42rem;
+  border-block-start: 0;
+}
+.profile-primary-jumps .profile-primary-jump {
+  gap: 0.55rem;
+  padding-inline: 0.66rem;
+  border: 1px solid var(--line);
+  border-radius: 0.42rem 0.18rem 0.42rem 0.42rem;
+  background: var(--light);
+  text-decoration: none;
+}
+.profile-primary-jump .icon {
+  flex: none;
+  inline-size: 0.88rem;
+  block-size: 0.88rem;
+  rotate: 90deg;
+}
+.profile-primary-jump:is(:hover, :focus-visible) span {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
 }
 .profile-intro {
   grid-area: intro;
@@ -518,7 +563,7 @@
 .profile-figures dd {
   grid-area: 1 / 1;
   margin: 0;
-  font: 500 clamp(1.35rem, 2.3vw, 1.9rem)/1.1 var(--sans);
+  font: 400 clamp(1.35rem, 2.3vw, 1.9rem)/1.1 var(--serif);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.045em;
   white-space: nowrap;
@@ -681,7 +726,8 @@
   width: 1.2rem;
 }
 .candidate-theme-heading h3 {
-  font-size: 1.07rem;
+  font: 400 1.16rem/1.25 var(--serif);
+  text-wrap: balance;
 }
 .candidate-theme-heading span {
   order: 1;

@@ -7,8 +7,10 @@ import {
   communeLink,
 } from '../lib/communes.mjs';
 import {
+  aplPage,
   aplTerritoryLabel,
   sruFacts,
+  sruPage,
   type Sru,
 } from '../lib/dossiers-territoriaux';
 import { renderAplResult } from './apl-result';
@@ -35,6 +37,13 @@ function start(root: HTMLElement) {
     '[data-apl-unavailable]',
   );
   const copy = root.querySelector<HTMLButtonElement>('[data-copy]');
+  const share = root.querySelector<HTMLButtonElement>('[data-share-commune]');
+  const shareStatus = root.querySelector<HTMLElement>('[data-share-status]');
+  const shareFallback = root.querySelector<HTMLElement>(
+    '[data-share-fallback]',
+  );
+  const shareUrl = shareFallback?.querySelector('input');
+  let selectedCode = '75056';
   const contextArea = root.querySelector<HTMLElement>('[data-local-context]');
   const extra =
     contextArea && root.dataset.crossApl
@@ -76,7 +85,7 @@ function start(root: HTMLElement) {
     feedback.textContent =
       'Chargement impossible. Vous pouvez relancer la recherche ou consulter le fichier officiel.';
   }
-  async function show(code: string) {
+  async function show(code: string, reveal?: 'focus' | 'scroll') {
     const seq = ++sequence;
     clear();
     try {
@@ -138,12 +147,19 @@ function start(root: HTMLElement) {
           textarea.value = sruEmbedCode(entry.name, code, record);
         }
       }
+      selectedCode = code;
+      if (shareStatus) shareStatus.textContent = '';
+      if (shareFallback) shareFallback.hidden = true;
       result.hidden = false;
       input.value = entry.name;
       feedback.textContent =
         aplCard || sruCard
           ? ''
           : 'Résultats affichés pour ' + entry.name + ' (' + code + ').';
+      if (reveal && location.hash === communeLink(code)) {
+        if (reveal === 'focus') place.focus({ preventScroll: true });
+        result.scrollIntoView({ block: 'start' });
+      }
     } catch {
       if (seq === sequence) {
         result.hidden = true;
@@ -153,6 +169,11 @@ function start(root: HTMLElement) {
   }
   function choose(entry: Commune) {
     const hash = communeLink(entry.code);
+    if (share) {
+      if (location.hash !== hash) history.pushState(null, '', hash);
+      void show(entry.code, 'focus');
+      return;
+    }
     if (location.hash !== hash) location.hash = hash;
     else void show(entry.code);
     input.focus();
@@ -216,12 +237,38 @@ function start(root: HTMLElement) {
     }
   });
   if (copy) copy.hidden = false;
+  if (share && shareStatus && shareFallback && shareUrl) {
+    share.hidden = false;
+    share.addEventListener('click', async () => {
+      const code = selectedCode;
+      const url = new URL(aplCard ? aplPage : sruPage, location.origin);
+      url.hash = communeLink(code);
+      shareStatus.textContent = '';
+      shareFallback.hidden = true;
+      try {
+        await navigator.clipboard.writeText(url.href);
+        if (code === selectedCode) shareStatus.textContent = 'Lien copié.';
+      } catch {
+        if (code !== selectedCode) return;
+        shareUrl.value = url.href;
+        shareFallback.hidden = false;
+        shareUrl.focus();
+        shareUrl.select();
+      }
+    });
+  }
   window.addEventListener('hashchange', () => {
     const code = parseCommuneLink(location.hash);
     if (code) void show(code);
     else if (!location.hash) void show('75056');
   });
   const initial = parseCommuneLink(location.hash);
-  if (initial) void show(initial);
+  const navigation = performance.getEntriesByType('navigation')[0] as
+    PerformanceNavigationTiming | undefined;
+  if (initial)
+    void show(
+      initial,
+      share && navigation?.type !== 'back_forward' ? 'scroll' : undefined,
+    );
 }
 document.querySelectorAll<HTMLElement>('[data-territory]').forEach(start);

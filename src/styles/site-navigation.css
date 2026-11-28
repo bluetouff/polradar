@@ -235,6 +235,18 @@
   background: var(--light);
   text-decoration: underline;
 }
+.site-directory a[aria-current='page'] {
+  position: relative;
+}
+.site-directory a[aria-current='page']::before {
+  position: absolute;
+  inset-block: 0.4rem;
+  inset-inline-start: 0.08rem;
+  border-inline-start: 2px solid currentColor;
+  border-radius: 1rem;
+  content: '';
+  pointer-events: none;
+}
 .publication-header .site-directory a:focus-visible {
   outline-color: var(--blue);
   outline-offset: -3px;

@@ -78,8 +78,28 @@
     background: none;
     box-shadow: none;
   }
+  main
+    > :is(.page-title, .registry-heading, .divergence-heading):not(
+      .editorial-corner
+    ) {
+    position: relative;
+  }
+  main
+    > :is(.page-title, .registry-heading, .divergence-heading):not(
+      .editorial-corner
+    )::after {
+    position: absolute;
+    inset-block-end: -1px;
+    inset-inline-start: 0;
+    inline-size: clamp(1.4rem, 4vw, 2.5rem);
+    border-block-start: 2px solid var(--accent);
+    content: '';
+    pointer-events: none;
+  }
   main > .page-title .feature-emblem {
     border-color: var(--line);
+    border-radius: var(--surface-radius) 0.18rem var(--surface-radius)
+      var(--surface-radius);
     color: var(--accent);
     background: var(--light);
   }
@@ -88,13 +108,26 @@
     font-size: 0.98rem;
     line-height: 1.5;
   }
-  main > .article-title h1,
+  main > :is(.page-title, .registry-heading, .divergence-heading) h1,
+  main > .q-intro:not(.q-dossier-heading) h1,
   .brief-reading > header h1,
   .editorial-heading h1 {
     font-family: var(--serif);
+    font-size: clamp(1.5rem, 2.2vw, 1.75rem);
     font-weight: 400;
     letter-spacing: -0.025em;
     line-height: 1.2;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  main .register-heading > h2,
+  main :is(.article-layout, .brief-reading) .prose h2,
+  .publication-footer .footer-columns h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    letter-spacing: -0.016em;
+    line-height: 1.25;
+    text-wrap: balance;
   }
   .editorial-corner {
     position: relative;
@@ -128,18 +161,29 @@
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 0 1.15rem;
-    border-block-end: 1px solid var(--line);
+    gap: 0.3rem;
+    padding: 0.35rem;
+    border: 1px solid var(--line);
+    border-radius: var(--surface-radius);
     margin-bottom: 0.9rem;
+    background: var(--sheet);
   }
   .reading-links a {
     display: inline-flex;
     align-items: center;
     min-height: var(--target-size);
     gap: 0.4rem;
+    padding-inline: 0.6rem;
+    border-radius: 0.36rem;
     color: var(--accent);
     font-size: 0.9rem;
     font-weight: 620;
+    text-underline-offset: 0.18em;
+    overflow-wrap: anywhere;
+  }
+  .reading-links a:hover,
+  .reading-links a:focus-visible {
+    background: var(--light);
   }
   .footer-anchor {
     display: block;

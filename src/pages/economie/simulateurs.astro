@@ -76,21 +76,26 @@ const panels = [
   }
 >
   <header class="daily-hero">
-    <span class="daily-hero-icon">
-      <Icon name="fiscalite" />
-    </span>
     <div>
-      <h1>Mon quotidien</h1>
+      <div class="daily-hero-title">
+        <span class="daily-hero-icon" aria-hidden="true">
+          <Icon name="fiscalite" />
+        </span>
+        <h1>Mon quotidien</h1>
+      </div>
       <p>
         {directory.length} outils pour calculer vos revenus, vos dépenses et vos
         droits, et retrouver les propositions qui les concernent.
       </p>
-      <nav aria-label="Catégories des simulateurs">
-        {panels.map((panel) => (
-          <a href={'#daily-' + panel.id}>{panel.label}</a>
-        ))}
-      </nav>
     </div>
+    <nav aria-label="Catégories des simulateurs">
+      {panels.map((panel) => (
+        <a href={'#daily-' + panel.id}>
+          <span>{panel.label}</span>
+          <Icon name="arrow" />
+        </a>
+      ))}
+    </nav>
   </header>
 
   <div class="daily-directory">
@@ -100,7 +105,9 @@ const panels = [
         data-group={panel.id}
         aria-labelledby={'daily-' + panel.id}
       >
-        <h2 id={'daily-' + panel.id}>{panel.label}</h2>
+        <h2 id={'daily-' + panel.id} tabindex="-1">
+          {panel.label}
+        </h2>
         <div class="daily-tools">
           {panel.tools.map((entry) => (
             <a
@@ -108,7 +115,7 @@ const panels = [
               data-simulator-card={entry.id}
               href={entry.href}
             >
-              <span class="daily-icon">
+              <span class="daily-icon" aria-hidden="true">
                 <Icon name={entry.icon} />
               </span>
               <span class="daily-tool-text">
@@ -144,44 +151,71 @@ const panels = [
 
 <style>
   .daily-hero {
-    display: flex;
-    align-items: flex-start;
-    gap: clamp(0.75rem, 2vw, 1.4rem);
-    padding: clamp(1rem, 3vw, 2.2rem);
-    margin-block-end: 1.75rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 17rem);
+    align-items: center;
+    gap: clamp(0.75rem, 3vw, 2.25rem);
+    padding: clamp(1rem, 2.5vw, 1.65rem);
+    margin-block-end: 1.4rem;
     border: 1px solid #315b66;
-    border-radius: 1.05rem;
+    border-radius: var(--surface-radius) var(--surface-radius)
+      var(--surface-radius) 0.2rem;
     background:
       radial-gradient(ellipse at 100% 110%, #3975759e, transparent 65%),
       linear-gradient(112deg, #122936, #16434b);
     color: #f0fafb;
   }
+  .daily-hero-title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
   .daily-hero h1 {
-    font-size: clamp(1.75rem, 3vw, 2.45rem);
+    min-inline-size: 0;
     margin: 0;
+    font: 400 clamp(1.5rem, 2.2vw, 1.75rem) / 1.2 var(--serif);
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
   }
   .daily-hero p {
-    max-width: 58ch;
-    margin: 0.45rem 0 0;
+    max-inline-size: 58ch;
+    margin: 0.58rem 0 0;
     color: #d7eaee;
+    line-height: 1.52;
   }
   .daily-hero nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-    margin-block-start: 0.85rem;
+    display: grid;
+    min-inline-size: 0;
+    padding-inline-start: 0.78rem;
+    border-inline-start: 1px solid #839fa7;
   }
   .daily-hero nav a {
-    padding: 0.4rem 0.65rem;
-    border: 1px solid #839fa7;
-    border-radius: 0.48rem;
-    background: #cce7e419;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-block-size: var(--target-size, 2.75rem);
+    padding: 0.38rem 0.5rem;
+    border-radius: 0.28rem;
     color: #f3fbfc;
     font-size: 0.86rem;
-    text-underline-offset: 0.19em;
+    font-weight: 620;
+    line-height: 1.35;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .daily-hero nav a > :global(.icon) {
+    flex: none;
+    inline-size: 0.9rem;
+    block-size: 0.9rem;
+    color: #c4f1e9;
+    rotate: 90deg;
   }
   .daily-hero nav a:hover {
     background: #cce7e43b;
+    text-decoration: underline;
+    text-underline-offset: 0.19em;
   }
   .daily-hero nav a:focus-visible {
     outline-color: #f0fafb;
@@ -190,16 +224,16 @@ const panels = [
     display: grid;
     place-items: center;
     flex: none;
-    height: clamp(2.15rem, 4vw, 3rem);
-    width: clamp(2.15rem, 4vw, 3rem);
+    block-size: 1.85rem;
+    inline-size: 1.85rem;
     border: 1px solid #83a9af;
-    border-radius: 0.75rem;
+    border-radius: 0.44rem 0.44rem 0.44rem 0.16rem;
     background: #cce7e419;
     color: #c4f1e9;
   }
-  .daily-hero-icon :global(svg) {
-    width: 60%;
-    height: 60%;
+  .daily-hero-icon :global(.icon) {
+    inline-size: 1rem;
+    block-size: 1rem;
   }
   .daily-directory {
     display: grid;
@@ -221,7 +255,8 @@ const panels = [
   }
   .daily-group h2 {
     margin: 0.75rem 0 0.6rem;
-    font-size: clamp(1.13rem, 3vw, 1.35rem);
+    font: 400 clamp(1.15rem, 2.4vw, 1.35rem) / 1.28 var(--serif);
+    text-wrap: balance;
   }
   .daily-tools {
     display: grid;
@@ -255,7 +290,7 @@ const panels = [
     text-decoration: underline;
     text-underline-offset: 0.18em;
   }
-  .daily-tool > :global(svg) {
+  .daily-tool > :global(.icon) {
     margin-block-start: 0.7rem;
     color: var(--daily-accent);
     width: 1rem;
@@ -270,7 +305,7 @@ const panels = [
     color: var(--daily-accent);
     border-radius: 0.65rem;
   }
-  .daily-icon :global(svg) {
+  .daily-icon :global(.icon) {
     inline-size: 1.25rem;
     block-size: 1.25rem;
   }
@@ -314,6 +349,16 @@ const panels = [
   @media (max-width: 900px) {
     .daily-tools {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 38em) {
+    .daily-hero {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .daily-hero nav {
+      padding: 0.25rem 0 0;
+      border-inline-start: 0;
+      border-block-start: 1px solid #839fa7;
     }
   }
   @media (max-width: 570px) {

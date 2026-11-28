@@ -63,23 +63,27 @@ let categoryOffset = 0;
   section="/campagne/"
   description="Annonces de candidature, publications de programmes, meetings et enquêtes d’opinion, avec leurs dates et leurs sources."
 >
-  <header class="page-title feature-title">
+  <header class="page-title feature-title campaign-title">
     <span class="feature-emblem">
       <Icon name="historique" />
     </span>
     <div>
       <h1>Chronologie de la campagne</h1>
       <p>Candidatures, programmes, meetings et sondages.</p>
-      <a href="/agenda/" class="inline-action">
-        Carte et agenda des rendez-vous ↗
-      </a>
     </div>
   </header>
-  <p class="campaign-brief-link">
-    <a class="inline-action" href="/breves/">
-      Lire les brèves de campagne ↗
+  <nav class="campaign-destinations" aria-label="Explorer la campagne">
+    <a href="/agenda/">
+      <Icon name="map-pin" />
+      <span>Carte et agenda des rendez-vous</span>
+      <Icon name="arrow" />
     </a>
-  </p>
+    <a href="/breves/">
+      <Icon name="source" />
+      <span>Lire les brèves de campagne</span>
+      <Icon name="arrow" />
+    </a>
+  </nav>
   <div class="campaign-overview">
     <section
       class="campaign-activity"

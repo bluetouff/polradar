@@ -10,6 +10,9 @@ const path = Astro.url.pathname;
 const mobileSections = primaryNavigation.filter(
   ({ url }) => !mobilePrimaryIcons.has(url),
 );
+const currentFamily =
+  directorySections.find(({ links }) => links.some(({ url }) => url === path))
+    ?.id ?? 'pro';
 const categories = [
   { id: 'pro', shortLabel: 'Outils pro' },
   ...directorySections,
@@ -36,7 +39,7 @@ const categories = [
             id={'explorer-' + id}
             name="explorer-section"
             value={id}
-            checked={id === 'pro'}
+            checked={id === currentFamily}
             aria-controls={'explorer-panel-' + id}
           />
           <span>{shortLabel}</span>

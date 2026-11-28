@@ -1,5 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+
+const topics = {
+  attribution: 'Attribution des propositions',
+  precision: 'Mesures et orientations',
+  archives: 'Archives de 2022',
+  couverture: 'Thèmes non renseignés',
+  chiffrages: 'Unités et périodes des chiffrages',
+  historique: 'Historique des fiches',
+  veille: 'Détection des changements',
+  sondages: 'Scénarios et échantillons',
+  dates: 'Dates et flux RSS',
+  marches: 'Prix des contrats et intentions de vote',
+};
 ---
 
 <Base title="Méthode">
@@ -10,10 +24,26 @@ import Base from '../layouts/Base.astro';
       modifications.
     </p>
   </header>
+  <details class="method-index">
+    <summary>
+      <Icon name="mesures" />
+      <span>Choisir un sujet de méthode</span>
+      <Icon name="chevron" class="method-chevron" />
+    </summary>
+    <nav aria-label="Sections de la méthode">
+      <ul role="list">
+        {Object.entries(topics).map(([id, title]) => (
+          <li>
+            <a href={'#' + id}>{title}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </details>
   <div class="method-grid">
-    <article class="panel">
+    <article class="panel" id="attribution" tabindex="-1">
       <p class="eyebrow">01 · ATTRIBUTION</p>
-      <h2>Attribution des propositions</h2>
+      <h2>{topics.attribution}</h2>
       <p>
         Une page de campagne permet de documenter ce que propose son auteur.
         Elle ne valide pas les résultats économiques ou sociaux qu’il en attend.
@@ -21,45 +51,45 @@ import Base from '../layouts/Base.astro';
         hypothèses.
       </p>
     </article>
-    <article class="panel">
+    <article class="panel" id="precision" tabindex="-1">
       <p class="eyebrow">02 · NIVEAU DE PRÉCISION</p>
-      <h2>Mesures et orientations</h2>
+      <h2>{topics.precision}</h2>
       <p>
         Les fiches identifient les engagements de campagne, les projets
         collectifs de parti et les orientations générales. Un document seulement
         repéré ne devient pas une mesure détaillée par déduction.
       </p>
     </article>
-    <article class="panel">
+    <article class="panel" id="archives" tabindex="-1">
       <p class="eyebrow">03 · MILLÉSIME</p>
-      <h2>Archives de 2022</h2>
+      <h2>{topics.archives}</h2>
       <p>
         Les propositions de 2022 disposent d’un marquage distinct et sont
         exclues de la comparaison par défaut. La déclaration d’une candidature
         pour 2027 ne confirme pas à elle seule tout un ancien programme.
       </p>
     </article>
-    <article class="panel">
+    <article class="panel" id="couverture" tabindex="-1">
       <p class="eyebrow">04 · PÉRIMÈTRE</p>
-      <h2>Thèmes non renseignés</h2>
+      <h2>{topics.couverture}</h2>
       <p>
         « À documenter » décrit le corpus Polradar. Cette mention n’établit ni
         l’absence de position ni le silence d’une candidature. Le nombre de
         fiches n’est pas un classement de qualité des programmes.
       </p>
     </article>
-    <article class="panel">
+    <article class="panel" id="chiffrages" tabindex="-1">
       <p class="eyebrow">05 · CHIFFRAGES</p>
-      <h2>Unités et périodes des chiffrages</h2>
+      <h2>{topics.chiffrages}</h2>
       <p>
         Brut et net, coût annuel et cumul sur un mandat, stock et flux : les
         chiffres restent attachés à leurs définitions. Aucun total budgétaire
         n’est fabriqué à partir de mesures aux périmètres incompatibles.
       </p>
     </article>
-    <article class="panel">
+    <article class="panel" id="historique" tabindex="-1">
       <p class="eyebrow">06 · HISTORIQUE</p>
-      <h2>Historique des fiches</h2>
+      <h2>{topics.historique}</h2>
       <p>
         Chaque mesure conserve ses versions complètes. L’historique distingue la
         reprise du corpus initial, les précisions éditoriales, les corrections
@@ -68,9 +98,9 @@ import Base from '../layouts/Base.astro';
         suppression ou la réécriture d’une version déjà intégrée.
       </p>
     </article>
-    <article class="panel">
+    <article class="panel" id="veille" tabindex="-1">
       <p class="eyebrow">07 · VEILLE</p>
-      <h2>Détection des changements</h2>
+      <h2>{topics.veille}</h2>
       <p>
         Un relevé quotidien compare le texte normalisé des pages de campagne et
         de parti, ainsi que le catalogue des notices de sondages, à un relevé
@@ -80,9 +110,9 @@ import Base from '../layouts/Base.astro';
         changement politique.
       </p>
     </article>
-    <article class="panel">
+    <article class="panel" id="sondages" tabindex="-1">
       <p class="eyebrow">08 · SONDAGES</p>
-      <h2>Scénarios et échantillons</h2>
+      <h2>{topics.sondages}</h2>
       <p>
         Chaque enquête conserve son institut, son commanditaire, sa période de
         terrain, son tour, les candidatures testées et la notice utilisée. Les
@@ -92,9 +122,9 @@ import Base from '../layouts/Base.astro';
         utile absent reste non renseigné.
       </p>
     </article>
-    <article class="panel">
+    <article class="panel" id="dates" tabindex="-1">
       <p class="eyebrow">09 · DATES</p>
-      <h2>Dates et flux RSS</h2>
+      <h2>{topics.dates}</h2>
       <p>
         Publication du document, consultation éditoriale, relevé technique et
         enregistrement d’une version sont conservés séparément. Les heures
@@ -102,9 +132,9 @@ import Base from '../layouts/Base.astro';
         restent datées au jour ; aucune heure n’est inventée pour les flux RSS.
       </p>
     </article>
-    <article class="panel">
+    <article class="panel" id="marches" tabindex="-1">
       <p class="eyebrow">10 · MARCHÉS PRÉDICTIFS</p>
-      <h2>Prix des contrats et intentions de vote</h2>
+      <h2>{topics.marches}</h2>
       <p>
         Les relevés Polymarket et Kalshi portent sur le vainqueur de l’élection.
         Ils affichent le milieu des meilleures offres achat et vente, avec leur
@@ -113,7 +143,9 @@ import Base from '../layouts/Base.astro';
         plateforme. Ces probabilités implicites de marché restent séparées des
         pourcentages d’intention de vote.
       </p>
-      <a href="/marches-predictifs/">Consulter les marchés ↗</a>
+      <a class="method-related" href="/marches-predictifs/">
+        Consulter les marchés ↗
+      </a>
     </article>
   </div>
   <div class="notice section-space" id="signaler-erreur">
@@ -127,20 +159,91 @@ import Base from '../layouts/Base.astro';
 </Base>
 
 <style>
+  .method-index {
+    margin-block: 0 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--surface-radius);
+    background: var(--sheet);
+  }
+  .method-index summary {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.6rem;
+    min-block-size: var(--target-size, 2.75rem);
+    padding: 0.45rem 0.7rem;
+    color: var(--accent);
+    font-weight: 650;
+    line-height: 1.3;
+    list-style: none;
+    cursor: pointer;
+  }
+  .method-index summary::-webkit-details-marker {
+    display: none;
+  }
+  .method-index summary :global(.icon) {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+  .method-index[open] summary :global(.method-chevron) {
+    rotate: 180deg;
+  }
+  .method-index ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: 0 0.6rem;
+    padding: 0 0.7rem 0.55rem;
+    margin: 0;
+    list-style: none;
+  }
+  .method-index a {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--target-size, 2.75rem);
+    padding-block: 0.35rem;
+    border-block-start: 1px solid var(--line);
+    color: var(--accent);
+    font-size: 0.88rem;
+    line-height: 1.35;
+    text-underline-offset: 0.16em;
+    overflow-wrap: anywhere;
+  }
   .method-grid {
     gap: 0.65rem;
   }
   .method-grid > .panel {
     padding: clamp(1rem, 2.2vw, 1.65rem);
+    scroll-margin-block-start: 1rem;
+  }
+  .method-grid > .panel > h2 {
+    font: 400 clamp(1.15rem, 1.7vw, 1.32rem) / 1.3 var(--serif);
+    text-wrap: balance;
+  }
+  .method-grid > .panel > p:not(.eyebrow) {
+    max-inline-size: 68ch;
+    font-size: 0.93rem;
+    line-height: 1.58;
+  }
+  .method-related {
+    grid-column: 2;
+    justify-self: start;
+    align-content: center;
+    min-block-size: var(--target-size, 2.75rem);
+    color: var(--accent);
   }
   @media (max-width: 640px) {
     .method-grid > .panel {
       grid-template-columns: minmax(0, 1fr);
       gap: 0.45rem;
     }
-    .method-grid > .panel > :is(.eyebrow, h2, p) {
+    .method-grid > .panel > :is(.eyebrow, h2, p, .method-related) {
       grid-column: 1;
       grid-row: auto;
+    }
+  }
+  @media print {
+    .method-index {
+      display: none;
     }
   }
 </style>

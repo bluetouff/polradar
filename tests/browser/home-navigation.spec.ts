@@ -120,6 +120,37 @@ test('les sujets et les outils professionnels restent accessibles sans JavaScrip
   }
 });
 
+test('Explorer ouvre la famille de la page actuelle sans JavaScript à 320 × 568', async ({
+  browser,
+  baseURL,
+}) => {
+  const page = await browser.newPage({
+    baseURL,
+    javaScriptEnabled: false,
+    viewport: { width: 320, height: 568 },
+  });
+  try {
+    await page.goto('/economie/finances-publiques/');
+    const disclosure = page.locator('.site-directory summary');
+    await disclosure.focus();
+    await page.keyboard.press('Enter');
+    const panel = page.getByRole('navigation', { name: 'Rubriques et outils' });
+    await expect(panel.getByRole('radio', { name: 'Économie' })).toBeChecked();
+    const current = panel.getByRole('link', {
+      name: 'Comptes publics de référence',
+    });
+    await expect(current).toBeVisible();
+    await expect(current).toHaveAttribute('aria-current', 'page');
+    expect(
+      await panel.evaluate(
+        (element) => element.scrollHeight - element.clientHeight,
+      ),
+    ).toBeLessThanOrEqual(1);
+  } finally {
+    await page.close();
+  }
+});
+
 test('le menu Explorer donne accès aux liens du pied de page sans répéter la barre principale', async ({
   page,
 }) => {

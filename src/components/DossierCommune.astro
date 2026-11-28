@@ -1,5 +1,6 @@
 ---
 import AplResult from './AplResult.astro';
+import Icon from './Icon.astro';
 import SruResult from './SruResult.astro';
 import TerritoryContext from './TerritoryContext.astro';
 import annuaireUrl from '../data/territoires/annuaire.json?url';
@@ -22,6 +23,7 @@ interface Props {
 }
 const { mode, crosswalk = false, sruSummary = false } = Astro.props;
 const housing = mode === 'sru';
+const dossier = !housing || sruSummary;
 const ExportPanel = sruSummary ? 'details' : 'figure';
 const ExportCaption = sruSummary ? 'p' : 'figcaption';
 const initial = sruRows['75056'];
@@ -32,6 +34,8 @@ const sampleUrl = sruImageUrl(sample.svg);
 
 <section
   class="territory-lookup"
+  id={dossier ? 'donnees-communales' : undefined}
+  tabindex={dossier ? -1 : undefined}
   data-territory={mode}
   data-names={annuaireUrl}
   data-values={housing ? sruUrl : aplUrl}
@@ -62,42 +66,74 @@ const sampleUrl = sruImageUrl(sample.svg);
   </form>
   <p class="terrain-note" role="status" data-feedback></p>
   <div class:list={['terrain-result', housing && !sruSummary && 'has-figure']}>
-    <div
-      role={!housing || sruSummary ? 'status' : undefined}
-      aria-atomic={!housing || sruSummary ? 'true' : undefined}
-    >
-      <h3 data-place>
-        Paris <small>75056</small>
-      </h3>
-      {sruSummary && <SruResult row={initial} />}
-      {housing ? (
-        <dl class="terrain-details" data-facts>
-          {sruFacts(initial, !sruSummary).map(([name, val]) => (
-            <div>
-              <dt>{name}</dt>
-              <dd>{val}</dd>
-            </div>
-          ))}
-        </dl>
-      ) : (
+    <div>
+      <div class:list={{ 'territory-result-heading': dossier }}>
+        <h3
+          id={dossier ? 'commune-result-name' : undefined}
+          tabindex={dossier ? -1 : undefined}
+          data-place
+        >
+          Paris <small>75056</small>
+        </h3>
+        {dossier && (
+          <button
+            class="territory-share"
+            type="button"
+            hidden
+            data-share-commune
+          >
+            <Icon name="share" /> Copier le lien
+          </button>
+        )}
+      </div>
+      {dossier && (
         <>
-          <AplResult value={initialApl} />
           <p
-            class="terrain-note"
-            data-apl-territory
-            hidden={initialApl === undefined}
-          >
-            {aplTerritoryLabel('75056')}
-          </p>
-          <p
-            class="terrain-map-value terrain-map-outside"
-            data-apl-unavailable
-            hidden={initialApl !== undefined}
-          >
-            Aucune observation DREES pour ce code.
-          </p>
+            class="terrain-note territory-share-status"
+            role="status"
+            data-share-status
+          ></p>
+          <div class="territory-share-field" hidden data-share-fallback>
+            <label for="territory-share-url">Lien de la commune</label>
+            <input id="territory-share-url" type="url" readonly />
+          </div>
         </>
       )}
+      <div
+        role={dossier ? 'status' : undefined}
+        aria-atomic={dossier ? 'true' : undefined}
+        aria-labelledby={dossier ? 'commune-result-name' : undefined}
+      >
+        {sruSummary && <SruResult row={initial} />}
+        {housing ? (
+          <dl class="terrain-details" data-facts>
+            {sruFacts(initial, !sruSummary).map(([name, val]) => (
+              <div>
+                <dt>{name}</dt>
+                <dd>{val}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : (
+          <>
+            <AplResult value={initialApl} />
+            <p
+              class="terrain-note"
+              data-apl-territory
+              hidden={initialApl === undefined}
+            >
+              {aplTerritoryLabel('75056')}
+            </p>
+            <p
+              class="terrain-map-value terrain-map-outside"
+              data-apl-unavailable
+              hidden={initialApl !== undefined}
+            >
+              Aucune observation DREES pour ce code.
+            </p>
+          </>
+        )}
+      </div>
     </div>
     {housing && (
       <ExportPanel data-local-figure>

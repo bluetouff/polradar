@@ -6,6 +6,151 @@ import candidateRows from '../../src/data/candidates.json' with { type: 'json' }
 const candidates = candidateRows.filter((candidate) => !candidate.withdrawnOn);
 const csgDossiers = 9;
 
+test('le repère de couverture mène aux dossiers examinés au clavier à 320 × 568', async ({
+  browser,
+  baseURL,
+}) => {
+  const page = await browser.newPage({
+    baseURL,
+    javaScriptEnabled: false,
+    viewport: { width: 320, height: 568 },
+  });
+  try {
+    await page.goto('/questions/sante-installation-medecins/');
+    const header = page.locator('.q-dossier-heading');
+    const coverage = header.getByRole('link', {
+      name: /avec une réponse sourcée sur .* candidats suivis/,
+    });
+    await expect(header.getByRole('heading', { level: 1 })).toBeInViewport();
+    await expect(coverage).toBeInViewport();
+    await expect(coverage.locator('.q-dossier-ratio')).toHaveText(
+      new RegExp('^\\s*\\d+\\s*/\\s*' + candidates.length + '\\s*$'),
+    );
+    await expect(page.locator('a[href="#couverture"]')).toHaveCount(1);
+    await coverage.press('Enter');
+    await expect(page).toHaveURL(/#couverture$/);
+    await expect(page.locator('#couverture')).toBeFocused();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(320);
+  } finally {
+    await page.close();
+  }
+});
+
+test('les raccourcis territoriaux atteignent la carte, la recherche ou les réponses au clavier à 320 × 568', async ({
+  browser,
+  baseURL,
+}) => {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    viewport: { width: 320, height: 568 },
+  });
+  try {
+    const page = await context.newPage();
+    for (const [id, links] of [
+      [
+        'sante-installation-medecins',
+        [
+          ['Chercher ma commune', 'donnees-communales'],
+          ['Carte des soins', 'carte-soins'],
+          ['Réponses des candidats', 'reponses'],
+        ],
+      ],
+      [
+        'logement-obligations-parc-social',
+        [
+          ['Chercher ma commune', 'donnees-communales'],
+          ['Réponses des candidats', 'reponses'],
+        ],
+      ],
+    ] as const) {
+      await page.goto(new URL('/questions/' + id + '/', baseURL).href);
+      const nav = page.getByRole('navigation', { name: 'Dans ce dossier' });
+      await expect(nav.getByRole('link')).toHaveCount(links.length);
+      for (const [label, target] of links) {
+        const link = nav.getByRole('link', { name: label, exact: true });
+        expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+        await link.focus();
+        await link.press('Enter');
+        await expect(page).toHaveURL(new RegExp('#' + target + '$'));
+        await expect(page.locator('#' + target)).toBeFocused();
+      }
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBe(320);
+    }
+  } finally {
+    await context.close();
+  }
+});
+
+test('le choix du candidat mène à sa réponse au clavier et sans JavaScript sur petit écran', async ({
+  browser,
+  baseURL,
+}) => {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    viewport: { width: 320, height: 568 },
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto(
+      new URL('/questions/sante-installation-medecins/', baseURL).href,
+    );
+    const index = page.locator('#choisir-candidat');
+    const choices = page.getByRole('navigation', {
+      name: 'Candidats dans cette question',
+    });
+    await expect(choices).toBeHidden();
+    const shortcut = page
+      .getByRole('navigation', { name: 'Dans ce dossier' })
+      .getByRole('link', { name: 'Réponses des candidats' });
+    await shortcut.focus();
+    await shortcut.press('Enter');
+    await expect(page.locator('#reponses')).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(index).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(choices).toBeVisible();
+    expect(
+      await choices
+        .getByRole('link')
+        .evaluateAll((links) => links.map((link) => link.getAttribute('href'))),
+    ).toEqual(
+      await page
+        .locator('.q-answer')
+        .evaluateAll((answers) => answers.map((answer) => '#' + answer.id)),
+    );
+    const candidate = choices.getByRole('link', { name: 'Marine Tondelier' });
+    expect((await candidate.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    await candidate.focus();
+    await candidate.press('Enter');
+    await expect(page).toHaveURL(/#candidat-tondelier$/);
+    const answer = page.locator('#candidat-tondelier');
+    await expect(answer).toBeFocused();
+    await expect(answer).toBeInViewport();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(320);
+    const back = answer.getByRole('link', {
+      name: 'Choisir un autre candidat',
+      exact: true,
+    });
+    await back.focus();
+    await back.press('Enter');
+    await expect(page).toHaveURL(/#choisir-candidat$/);
+    await expect(index).toBeFocused();
+    await expect(choices).toBeVisible();
+
+    await page.goto(new URL('/questions/numerique-courtiers/', baseURL).href);
+    await expect(page.locator('.q-answer')).toHaveCount(1);
+    await expect(index).toHaveCount(0);
+  } finally {
+    await context.close();
+  }
+});
+
 test('la recherche CSG, les documents examinés et les absences sont distincts', async ({
   page,
 }) => {

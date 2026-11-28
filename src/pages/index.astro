@@ -314,7 +314,8 @@ const register = [
   }
   .choice-icon {
     border: 1px solid #b8ceca;
-    border-radius: 50%;
+    border-radius: var(--surface-radius) 0.18rem var(--surface-radius)
+      var(--surface-radius);
   }
   .dossier-icon {
     border-radius: 0.7rem;
@@ -427,8 +428,9 @@ const register = [
     height: 1.35rem;
   }
   .cover-register strong {
+    font-family: var(--serif);
     font-size: clamp(1.25rem, 2vw, 1.65rem);
-    font-weight: 630;
+    font-weight: 400;
     color: var(--accent);
     font-variant-numeric: tabular-nums;
   }
@@ -512,8 +514,8 @@ const register = [
     line-height: 1.45;
   }
   .dossier-copy strong {
-    font-size: 1.02rem;
-    line-height: 1.28;
+    font: 400 1.12rem / 1.25 var(--serif);
+    text-wrap: balance;
   }
   .theme-register :global(.theme-track) {
     fill: #dce4e0;
