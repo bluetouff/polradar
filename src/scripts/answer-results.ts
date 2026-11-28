@@ -123,12 +123,24 @@ function renderSource(source: Record<string, unknown>, id: string) {
   return proof;
 }
 
-function renderResult(entry: Record<string, unknown>, index: number) {
+function renderResult(
+  entry: Record<string, unknown>,
+  index: number,
+  titleInHeader: boolean,
+) {
   const row = el('li', undefined, 'answer-result');
-  const title = text(entry.titre);
-  const h3 = el('h3');
-  h3.append(documentLink(title, entry.url) ?? title);
-  row.append(h3);
+  if (titleInHeader) {
+    const link = documentLink('Lire la fiche', entry.url);
+    if (link) {
+      link.classList.add('answer-result-link');
+      row.append(link);
+    }
+  } else {
+    const title = text(entry.titre);
+    const h3 = el('h3');
+    h3.append(documentLink(title, entry.url) ?? title);
+    row.append(h3);
+  }
   const recorded = dayText(entry.date);
   const meta = [
     text(entry.auteur),
@@ -327,13 +339,21 @@ export function documentaryAnswer() {
     const status = labelFor(statusTitles, state);
     if (!status || !Array.isArray(answer.resultats))
       throw Error('Structure inconnue');
-    const title = labelFor(detailTitles, answer.motif) || status;
     const items = rows(answer.resultats).filter((entry) => text(entry.titre));
+    const title =
+      ((state === 'documente' || (state === 'partiel' && items.length > 0)) &&
+        text(answer.titre)) ||
+      labelFor(detailTitles, answer.motif) ||
+      status;
     panel.dataset.layout =
       answer.intention === 'comparaison' && items.length === 2
         ? 'comparison'
         : 'list';
-    results.replaceChildren(...items.map(renderResult));
+    results.replaceChildren(
+      ...items.map((entry, index) =>
+        renderResult(entry, index, items.length === 1 && entry.titre === title),
+      ),
+    );
     correction.hidden = !items.length;
     for (const target of rows(answer.liens)) {
       const label = text(target.libelle);
@@ -374,13 +394,7 @@ export function documentaryAnswer() {
     const index = documentLink('Consulter le périmètre', extent.url);
     if (index) scope.append(index);
     coverage.hidden = !scope.childElementCount;
-    present(
-      ((state === 'documente' || (state === 'partiel' && items.length > 0)) &&
-        text(answer.titre)) ||
-        title,
-      text(answer.explication),
-      state,
-    );
+    present(title, text(answer.explication), state);
   }
 
   function clear() {
