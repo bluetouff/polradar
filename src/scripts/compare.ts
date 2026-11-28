@@ -160,6 +160,11 @@ function start() {
     const questionPath = subject
       ? '/questions/' + subject.value + '/'
       : '/questions/';
+    const subjectTheme = subject
+      ? Array.from(themeSelect.options).find(
+          (option) => option.value === subject.dataset.theme,
+        )
+      : undefined;
     themeSelect.disabled = Boolean(subject);
     themeSelect.parentElement!.hidden = Boolean(subject);
     archives.disabled = Boolean(subject);
@@ -188,6 +193,11 @@ function start() {
     if (active.length) query.set('c', active.join(','));
     if (count > 2 && active.length < count) query.set('count', String(count));
     if (archives.checked) query.set('archives', '1');
+    const themeQuery = new URLSearchParams(query);
+    if (subjectTheme) {
+      themeQuery.set('theme', subjectTheme.value);
+      themeQuery.delete('archives');
+    }
     const detailQuery = query.toString();
     questionDetail.href =
       questionPath +
@@ -396,6 +406,24 @@ function start() {
             );
             body.append(details, el('p', review.locator));
           }
+        }
+        if (
+          subjectTheme &&
+          data.measures.some(
+            (measure) =>
+              measure.candidate === id &&
+              measure.theme === subjectTheme.value &&
+              measure.scope !== 'archive',
+          )
+        ) {
+          const details = el('p');
+          details.append(
+            anchor(
+              `Voir les propositions du thème « ${subjectTheme.text} »`,
+              '/comparer/' + selectionFragment + themeQuery.toString(),
+            ),
+          );
+          body.append(details);
         }
       }
       for (const { measure, version, justification } of extra) {
