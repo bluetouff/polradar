@@ -316,7 +316,15 @@
       },
       "etat": "documente",
       "faits": [
-        ["%", "pourcentage", "pour cent"],
+        [
+          "%",
+          "pourcentage",
+          "pour cent",
+          "% (variation sur douze mois)",
+          "% (variation sur 12 mois)",
+          "% sur un an",
+          "% en glissement annuel"
+        ],
         ["mensuel", "mensuelle", "M"]
       ],
       "appels": [
@@ -328,7 +336,30 @@
           "attendus": {
             "/publication/unit": "%",
             "/publication/frequency": "M",
+            "/publication/filters/unit": "RCH_A",
             "/publication/dataset": "prc_hicp_minr"
+          }
+        },
+        {
+          "outil": "polradar_answer",
+          "arguments": {},
+          "attendus": {
+            "/etat": "documente",
+            "/intention": "economie",
+            "/resultats/0/id": "inflation",
+            "/resultats/0/statut": "serie",
+            "/resultats/0/chiffres/0": {
+              "libelle": "Unité",
+              "valeur": "%",
+              "sourceId": "prc_hicp_minr",
+              "base": "Variation de l’indice des prix à la consommation harmonisé (IPCH) sur douze mois, ensemble des postes."
+            },
+            "/resultats/0/chiffres/1": {
+              "libelle": "Fréquence",
+              "valeur": "mensuelle",
+              "sourceId": "prc_hicp_minr"
+            },
+            "/resultats/0/sources/0/url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=fr"
           }
         }
       ]
@@ -372,6 +403,9 @@
         ["non", "pas ce seul jour"],
         ["26 août 2026", "2026-08-26"],
         ["28 août 2026", "2026-08-28"]
+      ],
+      "adresses": [
+        "https://www.commission-des-sondages.fr/notices/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf#page=1"
       ],
       "appels": [
         {
@@ -433,6 +467,27 @@
             "/publication/date": "2026-11-24",
             "/publication/page": "https://polradar.fr/breves/veille-ff5018354e92a975326f/",
             "/publication/sources/0/url": "https://npa-revolutionnaires.org/articles/reunion-publique-a-lille-avec-selma-labib-et-gael-quirante"
+          }
+        },
+        {
+          "outil": "polradar_answer",
+          "arguments": {},
+          "attendus": {
+            "/etat": "documente",
+            "/intention": "breve",
+            "/resultats/0/id": "veille-ff5018354e92a975326f",
+            "/resultats/0/chiffres/0": {
+              "libelle": "Date de l’événement",
+              "valeur": "2026-12-11",
+              "sourceId": "ed-src-ff5018354e92a975326f"
+            },
+            "/resultats/0/chiffres/1": {
+              "libelle": "Date de publication sur Polradar",
+              "valeur": "2026-11-24",
+              "sourceId": "polradar-breve:veille-ff5018354e92a975326f"
+            },
+            "/resultats/0/sources/0/url": "https://npa-revolutionnaires.org/articles/reunion-publique-a-lille-avec-selma-labib-et-gael-quirante",
+            "/resultats/0/sources/1/url": "https://polradar.fr/breves/veille-ff5018354e92a975326f/"
           }
         }
       ],
@@ -509,6 +564,25 @@
             "/publication/assessment": "comparable",
             "/publication/observed": "8.2",
             "/publication/unit": "%"
+          }
+        },
+        {
+          "outil": "polradar_answer",
+          "arguments": {},
+          "attendus": {
+            "/etat": "documente",
+            "/resultats/0/id": "farandou-chomage-t3-2026",
+            "/resultats/0/statut": "comparable",
+            "/resultats/0/chiffres/0": {
+              "libelle": "Valeur publiée",
+              "valeur": "8.2",
+              "unite": "%",
+              "sourceId": "farandou-chomage-t3-2026-reference"
+            },
+            "/resultats/0/sources/1": {
+              "id": "farandou-chomage-t3-2026-reference",
+              "url": "https://www.insee.fr/fr/statistiques/9118603"
+            }
           }
         }
       ]

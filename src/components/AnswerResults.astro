@@ -1,7 +1,34 @@
+---
+interface Props {
+  queryId: string;
+  catalogueId?: string;
+}
+const { queryId, catalogueId } = Astro.props;
+---
+
 <p id="answer-progress" role="status" class="answer-help"></p>
-<section id="answer-panel" aria-labelledby="answer-title" hidden>
-  <h2 id="answer-title" tabindex="-1"></h2>
-  <p id="answer-explanation"></p>
+<section
+  id="answer-panel"
+  aria-labelledby="answer-title"
+  data-query-id={queryId}
+  data-catalogue-id={catalogueId}
+  hidden
+>
+  <header class="answer-header">
+    <p id="answer-status" hidden></p>
+    <h2 id="answer-title" tabindex="-1"></h2>
+    <p id="answer-explanation"></p>
+  </header>
+  <div class="answer-actions" role="group" aria-label="Poursuivre la recherche">
+    <button id="answer-refine" type="button">
+      Modifier la question
+    </button>
+    {catalogueId && (
+      <button id="answer-catalogue" type="button" aria-controls={catalogueId}>
+        Voir les résultats du catalogue
+      </button>
+    )}
+  </div>
   <ol id="answer-results"></ol>
   <nav id="answer-paths" aria-label="Approfondir la réponse" hidden></nav>
   <details id="answer-coverage" hidden>
@@ -18,56 +45,129 @@
 
 <style>
   #answer-panel {
-    margin-block-start: 1.3rem;
-    padding-block-start: 1.1rem;
-    border-block-start: 1px solid var(--line);
+    max-inline-size: 56rem;
+    min-inline-size: 0;
+    margin-block-start: 1.2rem;
+    overflow-wrap: anywhere;
+  }
+  .answer-header {
+    padding: clamp(0.8rem, 2.2vw, 1.25rem);
+    border: 1px solid var(--line);
+    border-inline-start: 3px solid var(--accent);
+    border-radius: var(--surface-radius);
+    background: var(--sheet);
+  }
+  #answer-status {
+    margin: 0 0 0.2rem;
+    color: var(--accent);
+    font-size: 0.88rem;
+    font-weight: 700;
   }
   #answer-title {
+    margin: 0;
     scroll-margin-block: 1.25rem;
+    font-family: var(--serif);
+    font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+    line-height: 1.23;
   }
   #answer-explanation {
-    margin-block-start: 0.25rem;
+    max-inline-size: 70ch;
+    margin: 0.4rem 0 0;
+    color: var(--muted);
+  }
+  #answer-explanation:empty {
+    display: none;
+  }
+  .answer-actions,
+  #answer-paths {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 1.1rem;
+  }
+  .answer-actions > button,
+  #answer-results :global(.answer-fact-source),
+  #answer-results :global(.answer-proof-action) {
+    min-height: var(--target-size);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 620;
+    text-align: start;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
   }
   #answer-results {
+    margin: 0 0 0.7rem;
     padding: 0;
     list-style: none;
   }
   #answer-results :global(.answer-result) {
-    padding-block: 1.1rem;
-    border-block-end: 1px solid var(--line);
+    min-inline-size: 0;
+    padding-block: 1rem;
+    border-block: 1px solid var(--line);
+  }
+  #answer-results :global(.answer-result + .answer-result) {
+    border-block-start: 0;
+  }
+  #answer-results :global(.answer-result h3) {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.35;
   }
   #answer-results :global(.answer-result p) {
-    margin-block-start: 0.3rem;
+    max-inline-size: 70ch;
+    margin-block: 0.3rem 0;
   }
-  #answer-results :global(.answer-meta) {
+  #answer-results :global(.answer-meta),
+  #answer-results :global(.answer-fact-context) {
     color: var(--muted);
-    font-size: 0.88rem;
+    font-size: 0.9rem;
   }
   #answer-results :global(.answer-relation) {
-    font-size: 0.88rem;
+    font-size: 0.9rem;
   }
   #answer-results :global(.answer-numbers) {
-    margin-block: 0.65rem;
-    margin-inline: 0;
+    margin: 0.8rem 0;
   }
-  #answer-results :global(.answer-numbers dt) {
+  #answer-results :global(.answer-fact) {
+    padding: 0.55rem 0.7rem;
+    border-block-start: 1px solid var(--line);
+    background: var(--light);
+  }
+  #answer-results :global(.answer-fact:last-child) {
+    border-block-end: 1px solid var(--line);
+  }
+  #answer-results :global(.answer-fact dt) {
+    color: var(--muted);
+    font-size: 0.9rem;
     font-weight: 620;
   }
-  #answer-results :global(.answer-numbers dd) {
-    margin: 0 0 0.45rem;
+  #answer-results :global(.answer-fact dd) {
+    margin: 0;
     font-variant-numeric: tabular-nums;
+  }
+  #answer-results :global(.answer-fact-value) {
+    font-size: 1.1rem;
+  }
+  #answer-results :global(.answer-fact-context) {
+    display: block;
   }
   #answer-results :global(.answer-source) {
     margin-block: 0.65rem;
     padding-inline-start: 0.8rem;
-    border-inline-start: 2px solid var(--line);
+    border-inline-start: 2px solid var(--accent);
+    scroll-margin-block: 1rem;
   }
-  #answer-results :global(.answer-proof-action),
+  #answer-results :global(.answer-source:focus) {
+    outline: 2px solid var(--accent);
+    outline-offset: 0.2rem;
+  }
   #answer-results :global(.answer-source > a),
-  #answer-results :global(.answer-proof-list summary),
-  #answer-correction,
   #answer-paths :global(a),
-  #answer-coverage summary {
+  #answer-correction {
     display: inline-flex;
     align-items: center;
   }
@@ -77,27 +177,16 @@
     padding-block: 0.55rem;
     font-weight: 620;
   }
-  #answer-results :global(.answer-proof-action),
   #answer-results :global(.answer-source > a),
-  #answer-results :global(.answer-proof-list summary) {
-    min-height: var(--target-size, 44px);
-  }
-  #answer-results :global(.answer-proof-action) {
-    padding-inline: 0;
-    border: 0;
-    background: transparent;
-    color: inherit;
-    text-decoration: underline;
-    font-size: 0.9rem;
+  #answer-results :global(.answer-proof-list summary),
+  #answer-paths :global(a),
+  #answer-coverage summary,
+  #answer-correction,
+  #answer-retry {
+    min-height: var(--target-size);
   }
   #answer-results :global(.answer-copy-status) {
     margin-inline-start: 0.6rem;
-  }
-  #answer-paths {
-    margin-top: 0.55rem;
-  }
-  #answer-coverage {
-    margin-top: 0.55rem;
   }
   #answer-scope :global(p) {
     margin-block-end: 0.4rem;
@@ -110,21 +199,19 @@
   .answer-help:empty {
     margin: 0;
   }
-  #answer-panel {
-    max-inline-size: 56rem;
-    min-inline-size: 0;
-    overflow-wrap: anywhere;
-  }
-  #answer-paths {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.55rem 1rem;
-  }
-  #answer-paths :global(a),
-  #answer-correction,
-  #answer-coverage summary,
-  #answer-retry {
-    min-height: var(--target-size, 44px);
+  @media (min-width: 768px) {
+    #answer-panel[data-layout='comparison'] #answer-results {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-block: 1px solid var(--line);
+    }
+    #answer-panel[data-layout='comparison'] :global(.answer-result) {
+      padding: 1rem;
+      border: 0;
+    }
+    #answer-panel[data-layout='comparison']
+      :global(.answer-result + .answer-result) {
+      border-inline-start: 1px solid var(--line);
+    }
   }
 </style>

@@ -1,8 +1,9 @@
 """Évaluer des questions libres avec Codex sur le MCP public ou de recette."""
 
 import argparse
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date
+from datetime import date, datetime, timezone
 import hashlib
 import json
 import os
@@ -20,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = runpy.run_path(str(ROOT / "scripts/test-client-codex.py"))["PUBLIC"]
 SERVER = "polradar_recette"
 FIXTURES = ROOT / "mcp/testdata"
+TURN_TIMEOUT = 55
 PROMPT = """Réponds en français à la question à partir du seul serveur MCP Polradar. Donne une ligne de faits par élément demandé. Dans chaque champ « valeur », écris seulement la valeur courte, comme dans une cellule de tableau, sans sujet, verbe, titre ni commentaire. Conserve les seuils et unités. Dans « citations », donne l’adresse HTTPS brute d’un document fourni par l’outil, de préférence la source originale, sans lien Markdown ni paramètre ajouté. Si le registre ne couvre pas la donnée demandée, utilise le statut « indisponible » et donne une seule valeur décrivant ce manque avec l’adresse du registre.
 
 """
@@ -41,6 +43,12 @@ SCHEMA = {
         "faits": {"type": "array", "items": FACT},
     },
 }
+
+
+class TurnFailure(ValueError):
+    def __init__(self, reason):
+        super().__init__(reason)
+        self.reason = reason
 
 
 def normal(value):
@@ -235,13 +243,14 @@ def score(case, answer, calls, revisions):
     if per_fact:
         cited_sources = set().union(*per_fact)
     expected = [{normal(value) for value in group} for group in case["faits"]]
-    facts_ok = citations_ok = extra_facts = bad_citations = 0
+    facts_ok = citations_ok = extra_facts = bad_citations = total_citations = 0
     for fact in answer["faits"]:
         value = normal(fact["valeur"])
         found = next((i for i, choices in enumerate(expected) if value in choices), None)
         if found is None and expected and case.get("motif") and coverage_reason(value, case["motif"]):
             found = 0
         citations = [address(link) for link in fact["citations"]]
+        total_citations += len(citations)
         allowed = per_fact[found] if per_fact and found is not None else cited_sources
         wrong = sum(source not in allowed for source in citations)
         bad_citations += wrong
@@ -265,6 +274,7 @@ def score(case, answer, calls, revisions):
         "faits_conformes": facts_ok,
         "faits_corrects_cites": citations_ok,
         "faits_hors_reference": extra_facts,
+        "citations_donnees": total_citations,
         "citations_sans_reference": bad_citations,
         "absence_presentee_comme_fait": absent_as_known,
         "reussi": bool(evidence and revisions_ok and status_ok and not expected and not extra_facts
@@ -285,16 +295,23 @@ def read_turn(path):
         raise ValueError("Trace locale trop volumineuse.")
     for line in path.read_bytes().splitlines():
         message = json.loads(line)
+        if not isinstance(message, dict):
+            raise ValueError("Événement Codex mal formé.")
         if message.get("type") == "turn.completed":
-            usage = message["usage"]
+            usage = message.get("usage")
         if message.get("type") != "item.completed":
             continue
-        item = message["item"]
-        if item["type"] == "agent_message":
+        item = message.get("item")
+        if not isinstance(item, dict):
+            raise ValueError("Élément de trace Codex mal formé.")
+        if item.get("type") == "agent_message":
             continue
-        if item["type"] != "mcp_tool_call" or item["server"] != SERVER:
-            raise ValueError("Action hors du serveur MCP de la recette.")
+        if item.get("type") != "mcp_tool_call" or item.get("server") != SERVER:
+            raise TurnFailure("action_hors_recette")
         result = item.get("result") or {}
+        if (not isinstance(item.get("tool"), str) or not isinstance(item.get("arguments"), dict)
+                or not isinstance(result, dict)):
+            raise ValueError("Appel MCP mal formé.")
         calls.append({
             "tool": item["tool"],
             "arguments": item["arguments"],
@@ -302,7 +319,7 @@ def read_turn(path):
             "result_bytes": len(json.dumps(result, ensure_ascii=False, separators=(",", ":")).encode()),
         })
     if not isinstance(usage, dict):
-        raise ValueError("Tour Codex incomplet.")
+        raise TurnFailure("trace_incomplete")
     return calls, {
         key: usage[key] for key in ("input_tokens", "cached_input_tokens", "output_tokens")
         if type(usage.get(key)) is int
@@ -345,15 +362,70 @@ def turn(question, model, env, endpoint=PUBLIC):
             "--output-schema", str(schema), "--output-last-message", str(output), "-",
         ]
         start = time.monotonic()
-        with events.open("wb") as trace:
-            process = subprocess.run(command, input=PROMPT + question, text=True, cwd=work,
-                                     env=env, stdout=trace, stderr=subprocess.DEVNULL, timeout=55)
+        try:
+            with events.open("wb") as trace:
+                process = subprocess.run(command, input=PROMPT + question, text=True, cwd=work, env=env,
+                                         stdout=trace, stderr=subprocess.DEVNULL, timeout=TURN_TIMEOUT)
+        except subprocess.TimeoutExpired:
+            raise TurnFailure("delai_client") from None
+        except OSError:
+            raise TurnFailure("lancement_client") from None
         elapsed = time.monotonic() - start
         if process.returncode:
-            raise ValueError("Le tour Codex n’a pas livré de réponse exploitable.")
-        answer = read_answer(output)
-        calls, usage = read_turn(events)
+            raise TurnFailure("sortie_client")
+        try:
+            calls, usage = read_turn(events)
+        except TurnFailure:
+            raise
+        except (OSError, ValueError):
+            raise TurnFailure("trace_invalide") from None
+        try:
+            answer = read_answer(output)
+        except (OSError, ValueError):
+            raise TurnFailure("reponse_invalide") from None
         return answer, calls, usage, round(elapsed, 3)
+
+
+def evaluate(case, model, env, endpoint, revisions):
+    start = time.monotonic()
+    try:
+        answer, calls, usage, elapsed = turn(case["question"], model, env, endpoint)
+        result = score(case, answer, calls, revisions)
+        result.update(
+            appels_mcp=len(calls), outils=sorted({call["tool"] for call in calls}),
+            octets_resultats_mcp=sum(call["result_bytes"] for call in calls),
+            duree_s=elapsed, jetons=usage,
+        )
+    except (OSError, ValueError, KeyError, TypeError) as failure:
+        result = {
+            "execution": "tour indisponible ou résultat illisible",
+            "motif_execution": failure.reason if isinstance(failure, TurnFailure) else "resultat_illisible",
+            "duree_s": round(time.monotonic() - start, 3), "faits_attendus": len(case["faits"]),
+            "reussi": False,
+        }
+    result["cas"] = case["id"]
+    if "famille" in case:
+        result["famille"] = case["famille"]
+    return result
+
+
+def summarize(results):
+    exploitable = [row for row in results if "execution" not in row]
+    totals = {
+        key: sum(row.get(key, 0) for row in results)
+        for key in ("faits_attendus", "faits_conformes", "faits_corrects_cites",
+                    "citations_donnees", "citations_sans_reference")
+    }
+    citations = totals["citations_donnees"]
+    return {
+        "reussis": sum(row["reussi"] for row in results), "cas": len(results),
+        "latence_mediane_s": statistics.median(row["duree_s"] for row in exploitable) if exploitable else None,
+        "appels_mcp_medians": statistics.median(row["appels_mcp"] for row in exploitable) if exploitable else None,
+        "tours_exploitables": len(exploitable), "tours_indisponibles": len(results) - len(exploitable),
+        "motifs_execution": dict(sorted(Counter(row["motif_execution"] for row in results if "execution" in row).items())),
+        **totals,
+        "precision_citations": (citations - totals["citations_sans_reference"]) / citations if citations else None,
+    }
 
 
 def main():
@@ -387,34 +459,26 @@ def main():
         parser.error("Aucune session ChatGPT existante n’a été reconnue.")
     cli = subprocess.check_output(["codex", "--version"], env=env, text=True,
                                   stderr=subprocess.DEVNULL, timeout=12).strip()
-    print(json.dumps({"cli": cli, "modele": args.modele, "site": revisions[0], "service": revisions[1],
-                      "jeu": args.jeu, "jeu_sha256": hashlib.sha256(path.read_bytes()).hexdigest()}), flush=True)
-
-    def evaluate(case):
-        try:
-            answer, calls, usage, elapsed = turn(case["question"], args.modele, env, args.url)
-            result = score(case, answer, calls, revisions)
-            result.update(
-                appels_mcp=len(calls), outils=sorted({call["tool"] for call in calls}),
-                octets_resultats_mcp=sum(call["result_bytes"] for call in calls),
-                duree_s=elapsed, jetons=usage,
-            )
-        except (subprocess.SubprocessError, OSError, ValueError, KeyError, TypeError):
-            result = {"execution": "tour indisponible ou résultat illisible", "reussi": False}
-        result["cas"] = case["id"]
-        if "famille" in case:
-            result["famille"] = case["famille"]
-        return result
+    header = {
+        "cli": cli, "modele": args.modele, "site": revisions[0], "service": revisions[1],
+        "jeu": args.jeu, "jeu_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        "bareme_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "observe_le": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "surface": "recette" if loopback else "production", "parallele": args.parallele,
+        "delai_tour_s": TURN_TIMEOUT,
+    }
+    if args.jeu == "regression":
+        header["references_sha256"] = hashlib.sha256((FIXTURES / "questions-documentaires.json").read_bytes()).hexdigest()
+    print(json.dumps(header), flush=True)
 
     results = []
     with ThreadPoolExecutor(max_workers=args.parallele) as workers:
-        for result in workers.map(evaluate, selected):
+        for result in workers.map(lambda case: evaluate(case, args.modele, env, args.url, revisions), selected):
             results.append(result)
             print(json.dumps(result, ensure_ascii=False), flush=True)
-    times = [result["duree_s"] for result in results if "duree_s" in result]
-    passed = sum(result["reussi"] for result in results)
-    print(json.dumps({"reussis": passed, "cas": len(results), "latence_mediane_s": statistics.median(times) if times else None}))
-    return 0 if passed == len(results) else 1
+    summary = summarize(results)
+    print(json.dumps(summary))
+    return 0 if summary["reussis"] == len(results) else 1
 
 
 if __name__ == "__main__":

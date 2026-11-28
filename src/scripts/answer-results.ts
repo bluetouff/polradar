@@ -1,4 +1,5 @@
 import { isPublicSourceUrl } from '../lib/source-url.mjs';
+import { focusResults } from './pager';
 import { anchor, date, el, number } from './ui';
 
 const site = 'https://polradar.fr';
@@ -91,9 +92,12 @@ function renderSource(source: Record<string, unknown>, id: string) {
   proof.append(link ?? el('strong', title));
   if (passage) proof.append(el('p', passage));
   const published = dayText(source.publication);
+  const year = text(source.anneePublication);
   const checked = dayText(source.consultation);
   const dates = [
-    published && 'Publié le ' + published,
+    published
+      ? 'Publié le ' + published
+      : /^\d{4}$/.test(year) && 'Publié en ' + year,
     checked && 'Consulté le ' + checked,
   ].filter(Boolean);
   if (dates.length) proof.append(el('p', dates.join(' · '), 'answer-meta'));
@@ -175,29 +179,48 @@ function renderResult(entry: Record<string, unknown>, index: number) {
   if (figures.length) {
     const list = el('dl', undefined, 'answer-numbers');
     for (const figure of figures) {
-      const value = [text(figure.valeur), text(figure.unite)]
+      const fact = el('div', undefined, 'answer-fact');
+      const unit = text(figure.unite);
+      const raw = text(figure.valeur);
+      const day = unit ? raw : dayText(raw);
+      const reading = el('dd');
+      const value = el('strong', undefined, 'answer-fact-value');
+      if (day !== raw) {
+        const dateValue = el('time', day);
+        dateValue.dateTime = raw;
+        value.append(dateValue);
+      } else value.textContent = [raw, unit].filter(Boolean).join(' ');
+      reading.append(value);
+      const context = [text(figure.periode), text(figure.base)]
         .filter(Boolean)
-        .join(' ');
-      const reading = el(
-        'dd',
-        [value, text(figure.periode), text(figure.base)]
-          .filter(Boolean)
-          .join(' · '),
-      );
+        .join(' · ');
+      if (context) reading.append(el('span', context, 'answer-fact-context'));
       const sourceID = text(figure.sourceId);
       const references = sourceID
         ? proofs.filter(({ id }) => id === sourceID)
         : [];
       if (references.length === 1) {
         const proof = references[0].element;
-        const link = anchor('Source du chiffre', '#' + proof.id);
-        link.addEventListener('click', () => {
+        const sourceButton = el(
+          'button',
+          'Voir la source',
+          'answer-fact-source',
+        );
+        sourceButton.type = 'button';
+        sourceButton.setAttribute('aria-controls', proof.id);
+        sourceButton.setAttribute(
+          'aria-label',
+          'Voir la source : ' + text(figure.libelle),
+        );
+        sourceButton.addEventListener('click', () => {
           const details = proof.closest<HTMLDetailsElement>('details');
           if (details) details.open = true;
+          focusResults(proof);
         });
-        reading.append(' · ', link);
+        reading.append(sourceButton);
       }
-      list.append(el('dt', text(figure.libelle)), reading);
+      fact.append(el('dt', text(figure.libelle)), reading);
+      list.append(fact);
     }
     row.append(list);
   }
@@ -259,6 +282,15 @@ export function documentaryAnswer() {
   const notice = document.querySelector<HTMLElement>('#answer-progress')!;
   const panel = document.querySelector<HTMLElement>('#answer-panel')!;
   const heading = document.querySelector<HTMLElement>('#answer-title')!;
+  const statusLabel = document.querySelector<HTMLElement>('#answer-status')!;
+  const question = document.getElementById(panel.dataset.queryId ?? '');
+  const catalogue = document.getElementById(panel.dataset.catalogueId ?? '');
+  document.querySelector('#answer-refine')?.addEventListener('click', () => {
+    question?.focus();
+  });
+  document.querySelector('#answer-catalogue')?.addEventListener('click', () => {
+    if (catalogue && !catalogue.hidden) focusResults(catalogue);
+  });
   const explanation = document.querySelector<HTMLElement>(
     '#answer-explanation',
   )!;
@@ -277,6 +309,8 @@ export function documentaryAnswer() {
   function present(title: string, detail: string, state: string) {
     heading.textContent = title;
     explanation.textContent = detail;
+    statusLabel.textContent = statusTitles.partiel;
+    statusLabel.hidden = state !== 'partiel' || title === statusTitles.partiel;
     panel.dataset.state = state;
     panel.hidden = false;
     if (focus) {
@@ -295,6 +329,10 @@ export function documentaryAnswer() {
       throw Error('Structure inconnue');
     const title = labelFor(detailTitles, answer.motif) || status;
     const items = rows(answer.resultats).filter((entry) => text(entry.titre));
+    panel.dataset.layout =
+      answer.intention === 'comparaison' && items.length === 2
+        ? 'comparison'
+        : 'list';
     results.replaceChildren(...items.map(renderResult));
     correction.hidden = !items.length;
     for (const target of rows(answer.liens)) {
@@ -350,6 +388,7 @@ export function documentaryAnswer() {
     active = undefined;
     last = '';
     panel.hidden = true;
+    delete panel.dataset.layout;
     retry.hidden = true;
     notice.textContent = '';
     results.replaceChildren();
