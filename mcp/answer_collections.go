@@ -108,8 +108,8 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 		return err
 	}
 	if actCoverage(index, a) == "periode-hors-registre" {
-		result.Coverage.URL = parliamentaryArchiveIndex
-		result.Links = []answerLink{{"Vérifier la période dans l’index des archives", parliamentaryArchiveIndex}}
+		result.Coverage.URL = parliamentaryArchivePage
+		result.Links = []answerLink{{"Index des périodes couvertes par le registre", parliamentaryArchiveIndex}}
 		result.describe("hors-perimetre", "periode_hors_registre", "Date hors couverture du registre pour cette institution.")
 		return nil
 	}
