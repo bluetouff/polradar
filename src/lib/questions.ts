@@ -9331,6 +9331,14 @@ export const questionAnswerAliases: Record<string, string[]> = {
     'ia et emploi',
     'automatisation du travail',
     'remplacement du travail par l’ia',
+    'veut-elle interdire les licenciements économiques fondés uniquement sur l’automatisation',
+    'interdire les licenciements dus à l’automatisation',
+    'licenciement économique lié à l’automatisation',
+  ],
+  'fiscalite-remboursement-tva-menages': [
+    'rembourser une partie de la TVA aux ménages',
+    'restitution partielle de TVA aux particuliers',
+    'remboursement de TVA pour les ménages',
   ],
   'europe-accord-mercosur': [
     'accord avec le Mercosur',
