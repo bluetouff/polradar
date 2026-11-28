@@ -573,6 +573,267 @@ const labels: Record<string, string> = {
 };
 const additions = [
   {
+    id: 'fiscalite-controle-flux-capitaux',
+    theme: 'fiscalite',
+    title: 'Comment encadrer les transferts et investissements de capitaux ?',
+    terms:
+      'flux transferts capitaux investissements étrangers sorties contrôle financier spéculation',
+    versions: [
+      'hatchikian-enregistrement-transferts-etranger-50000-francs-v1',
+      'hatchikian-taxer-sorties-non-productives-capitaux-v1',
+      'hatchikian-quotas-temporaires-sorties-capitaux-v1',
+      'hatchikian-creer-autorite-investissements-etrangers-strategiques-v1',
+    ],
+  },
+  {
+    id: 'institutions-nationalisations-secteurs-strategiques',
+    theme: 'institutions',
+    title: 'Quels secteurs et entreprises placer sous contrôle public ?',
+    terms:
+      'nationaliser nationalisation participation publique entreprises secteurs stratégiques propriété contrôle',
+    versions: [
+      'hatchikian-classer-actifs-par-niveau-controle-public-v1',
+      'hatchikian-financer-nationalisations-par-monnaie-ou-obligations-v1',
+      'hatchikian-indemniser-actionnaires-nationalisation-valeur-comptable-v1',
+      'hatchikian-agence-nationale-gestion-actifs-strategiques-v1',
+      'hatchikian-nationaliser-groupes-energie-et-reseaux-v1',
+      'hatchikian-ports-aeroports-sous-controle-public-v1',
+      'hatchikian-etat-majoritaire-orange-operateurs-infrastructures-v1',
+      'hatchikian-nationaliser-hopitaux-reference-pharmacie-vitale-v1',
+    ],
+  },
+  {
+    id: 'europe-arbitrages-commerciaux',
+    theme: 'europe',
+    title:
+      'Comment régler les différends internationaux entre États et investisseurs ?',
+    terms:
+      'traité arbitrage investisseur juridiction différend tribunal arbitrage privé investissement nationalisation',
+    versions: [
+      'hatchikian-juridictions-francaises-ou-commissions-arbitrage-nationalisations-v1',
+    ],
+  },
+  {
+    id: 'europe-organisation-mondiale-commerce',
+    theme: 'europe',
+    title:
+      'Quelle place donner à la France dans l’Organisation mondiale du commerce ?',
+    terms:
+      'OMC organisation mondiale commerce accords multilatéraux retrait droits douane protection marché',
+    versions: ['hatchikian-retirer-france-omc-v1'],
+  },
+  {
+    id: 'travail-contrats-precarite',
+    theme: 'travail',
+    title: 'Comment encadrer les contrats courts ?',
+    terms:
+      'CDD contrat durée déterminée CDI emploi contrats courts emploi précarité',
+    versions: ['hatchikian-convertir-contrats-courts-cdi-v1'],
+  },
+  {
+    id: 'europe-cooperation-sante',
+    theme: 'europe',
+    title: 'Quelles coopérations internationales mener en matière de santé ?',
+    terms:
+      'OMS organisation mondiale de la santé traité pandémie coopération internationale bilatérale santé',
+    versions: ['hatchikian-retirer-france-oms-v1'],
+  },
+  {
+    id: 'numerique-mecanismes-addictifs',
+    theme: 'numerique',
+    title:
+      'Quelles règles pour les mécanismes addictifs dans les jeux, réseaux et applications ?',
+    terms:
+      'jeu vidéo réseaux sociaux récompenses addiction notifications boîtes à butin loot boxes',
+    versions: [
+      'hatchikian-interdire-services-numeriques-mecanismes-addictifs-v1',
+    ],
+  },
+  {
+    id: 'numerique-temps-ecran-mineurs',
+    theme: 'numerique',
+    title: 'Comment encadrer le temps d’écran des mineurs ?',
+    terms:
+      'temps écran enfants mineurs limites usage santé prévention numérique',
+    versions: ['hatchikian-encadrer-temps-ecran-mineurs-v1'],
+  },
+  {
+    id: 'sante-vaccination-organisation',
+    theme: 'sante',
+    title: 'Comment organiser la vaccination ?',
+    terms:
+      'vaccination obligations calendrier vaccinal commission scientifique pédiatrique enfants prévention',
+    versions: ['hatchikian-reexaminer-calendrier-vaccinal-pediatrique-v1'],
+  },
+  {
+    id: 'sante-gouvernance-sanitaire',
+    theme: 'sante',
+    title: 'Comment organiser la décision et l’expertise en santé publique ?',
+    terms:
+      'veille sanitaire santé publique agences institut expert prévention expertise indépendante',
+    versions: [
+      'hatchikian-institut-national-sante-publique-francais-v1',
+      'hatchikian-mettre-fin-financement-prive-agences-sanitaires-v1',
+      'hatchikian-publier-conflits-interets-etudes-publiques-v1',
+    ],
+  },
+  {
+    id: 'education-financement-prive',
+    theme: 'education',
+    title: 'Comment financer l’enseignement privé sous contrat ?',
+    terms:
+      'éducation école enseignement privé sous contrat financement public enseignants subvention salaire',
+    versions: ['hatchikian-fin-financement-prive-sous-contrat-v1'],
+  },
+  {
+    id: 'institutions-agences-autorites',
+    theme: 'institutions',
+    title:
+      'Quelles agences et autorités publiques conserver, fusionner ou supprimer ?',
+    terms:
+      'agence état autorité administrative indépendante agence publique fusion fermeture suppression audit consultation transfert missions',
+    versions: [
+      'hatchikian-audit-agences-cour-comptes-citoyens-v1',
+      'hatchikian-supprimer-hatvp-cour-des-comptes-v1',
+      'hatchikian-dgfip-tresor-mutualisation-v1',
+    ],
+  },
+  {
+    id: 'agriculture-regles-abattage',
+    theme: 'agriculture',
+    title: 'Quelles règles pour l’abattage des animaux ?',
+    terms: 'bien être animal abattage étourdissement préalable abattoir label',
+    versions: [
+      'hatchikian-installations-abattage-etourdissement-label-tracable-v1',
+    ],
+  },
+  {
+    id: 'numerique-conservation-connexion',
+    theme: 'numerique',
+    title: 'Quelles données de connexion conserver et pour combien de temps ?',
+    terms:
+      'conservation générale connexions journaux opérateurs Internet métadonnées données Internet principe durée',
+    versions: [
+      'hatchikian-supprimer-obligation-conservation-generalisee-donnees-internet-v1',
+    ],
+  },
+  {
+    id: 'securite-controles-routiers',
+    theme: 'securite',
+    title:
+      'Comment contrôler la vitesse sur les routes et traiter les contraventions ?',
+    terms:
+      'sécurité routière radars vitesse contrôle routier ANTAI contraventions amendes forces ordre',
+    versions: [
+      'hatchikian-remplacer-radars-automatiques-controles-humains-v1',
+      'hatchikian-dissoudre-antai-transfert-ministere-interieur-v1',
+    ],
+  },
+  {
+    id: 'securite-fichiers-et-effacement',
+    theme: 'securite',
+    title:
+      'Quelles règles pour les fichiers policiers et l’effacement des données ?',
+    terms:
+      'fichiers police biométrie TAJ TES FNAEG effacement fichiers politiques',
+    versions: [
+      'hatchikian-supprimer-fichier-central-tes-puce-stockage-local-v1',
+      'hatchikian-effacer-taj-apres-non-lieu-ou-relaxe-v1',
+      'hatchikian-limiter-fnaeg-crimes-graves-v1',
+      'hatchikian-supprimer-fichages-s-g-j-v1',
+    ],
+  },
+  {
+    id: 'numerique-compteurs-connectes',
+    theme: 'numerique',
+    title: 'Les usagers pourraient-ils refuser un compteur connecté ?',
+    terms:
+      'Linky Gazpar compteur connecté droit au refus volontariat données consommation',
+    versions: ['hatchikian-permettre-refus-compteurs-linky-gazpar-v1'],
+  },
+  {
+    id: 'fiscalite-acces-argent-liquide',
+    theme: 'fiscalite',
+    title: 'Quelles garanties pour les paiements en espèces ?',
+    terms:
+      'argent liquide cash espèces paiements billets monnaie acceptation droit',
+    versions: ['hatchikian-proteger-especes-constitution-et-acceptation-v1'],
+  },
+  {
+    id: 'institutions-publicite-presence-elus',
+    theme: 'institutions',
+    title: 'Comment publier l’activité et la présence des élus ?',
+    terms:
+      'publication présence temps parlement vote absent citoyen données ouvertes',
+    versions: [
+      'hatchikian-publier-presence-elus-et-sanctionner-absences-v1',
+      'hatchikian-rapports-trimestriels-votes-et-activite-elus-v1',
+    ],
+  },
+  {
+    id: 'education-instruction-en-famille',
+    theme: 'education',
+    title: 'Quelles règles pour l’instruction en famille ?',
+    terms:
+      'instruction en famille IEF instruction à domicile déclaration autorisation contrôle pédagogique',
+    versions: [
+      'hatchikian-ief-declaration-annuelle-controle-biennal-v1',
+      'hatchikian-ief-garantie-constitutionnelle-v1',
+      'hatchikian-ief-liberte-methodes-evaluation-v1',
+    ],
+  },
+  {
+    id: 'institutions-organisation-scrutin',
+    theme: 'institutions',
+    title: 'Comment organiser le vote et le dépouillement des élections ?',
+    terms:
+      'scrutin bureau vote blanc résultat dépouillement surveillance machine à voter vote électronique papier urne recomptage bulletins',
+    versions: [
+      'hatchikian-retour-bulletin-papier-depouillement-v1',
+      'hatchikian-resultats-locaux-portail-national-v1',
+      'hatchikian-observateurs-citoyens-scrutins-v1',
+      'hatchikian-vote-blanc-rejouer-election-v1',
+      'hatchikian-recomptage-local-demande-citoyenne-v1',
+      'hatchikian-conserver-bulletins-vote-un-an-v1',
+    ],
+  },
+  {
+    id: 'institutions-information-electorale',
+    theme: 'institutions',
+    title:
+      'Quelles règles pour les sondages et le financement pendant la campagne électorale ?',
+    terms:
+      'sondage méthode publication campagne élection présidentielle plafond dépenses financement transparence cabinets',
+    versions: [
+      'hatchikian-publier-methodologie-sondages-v1',
+      'hatchikian-plafond-campagne-presidentielle-deux-millions-v1',
+      'hatchikian-campagnes-interdire-conseil-etranger-v1',
+    ],
+  },
+  {
+    id: 'europe-justice-internationale',
+    theme: 'europe',
+    title: 'Comment prévenir, enquêter et juger les crimes internationaux ?',
+    terms:
+      'justice internationale CPI CIJ crimes de guerre crimes contre humanité enquêteurs Eurojust Europol ONU violences sexuelles victimes soutien',
+    versions: [
+      'ps-international-doubler-effectifs-enqueteurs-internationaux-v1',
+      'ps-international-ouvrir-centres-violences-sexuelles-guerre-v1',
+      'ps-augmenter-la-contribution-francaise-aux-deux-cours-internationales-de-la-haye-v1',
+      'ps-international-aider-procureurs-documenter-crimes-guerre-v1',
+      'ps-international-financer-execution-arrets-cij-v1',
+    ],
+  },
+  {
+    id: 'europe-indo-pacifique',
+    theme: 'europe',
+    title:
+      'Quelle stratégie pour la France et l’Union européenne dans l’Indo-Pacifique ?',
+    terms:
+      'Indo Pacifique indo-pacifique coopération Etats insulaires territoires ultramarins Chine Australie désescalade diplomatie',
+    versions: ['ps-international-construire-strategie-indo-pacifique-v1'],
+  },
+  {
     id: 'climat-transition-carburants',
     theme: 'climat',
     title: 'Quels carburants de substitution développer ?',
@@ -4157,6 +4418,7 @@ const additionalAnswers: Record<string, string[]> = {
     'bonnal-taux-plein-retraite-41-annuites-v1',
   ],
   'travail-salaire-minimum': [
+    'hatchikian-salaire-minimum-independance-v1',
     'darboux-augmenter-progressivement-smic-v1',
     'asselineau-revaloriser-salaire-minimum-premiers-jours-v1',
     'groupe-rn-france-entreprend-plancher-conventionnel-au-smic-v1',
@@ -4186,6 +4448,8 @@ const additionalAnswers: Record<string, string[]> = {
     'ps-experimenter-la-semaine-de-quatre-jours-par-la-negociation-collective-v1',
   ],
   'climat-production-nucleaire': [
+    'hatchikian-relancer-astrid-et-epr-nouvelle-generation-v1',
+    'hatchikian-nucleaire-2040-epr2-thorium-v1',
     'branco-voie-orienter-petits-reacteurs-vers-amr-v1',
     'philippot-investir-nucleaire-hydroelectricite-v1',
     'groupe-rn-france-entreprend-nucleaire-filiere-smr-quatrieme-generation-v1',
@@ -4256,6 +4520,8 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-fusionner-les-cotisations-sociales-et-la-csg-v1',
   ],
   'fiscalite-transmission-patrimoine': [
+    'hatchikian-succession-art-10-v1',
+    'hatchikian-transmission-artisanat-exoneration-credit-v1',
     'retailleau-2026-baisser-droits-succession-quinquennat-v1',
     'attal-complement-gel-droit-successions-v1',
     'ecologistes-programme-deux-tranches-fiscalite-successions-v1',
@@ -4321,6 +4587,8 @@ const additionalAnswers: Record<string, string[]> = {
     'groupe-rn-creer-une-taxe-a-lembauche-dun-salarie-extra-europeen-v2',
   ],
   'soins-de-proximite': [
+    'hatchikian-investir-petits-hopitaux-proximite-v1',
+    'hatchikian-maisons-sante-proximite-financement-v1',
     'becht-chapitre-6-renforcer-infirmiers-pratique-avancee-v1',
     'melenchon-plan-etudiants-projets-sante-publique-v1',
     'melenchon-plan-mon-espace-sante-rendez-vous-v1',
@@ -4411,6 +4679,8 @@ const additionalAnswers: Record<string, string[]> = {
     'branco-remboursement-psychologues-examen-national-v1',
   ],
   'institutions-declenchement-referendum': [
+    'hatchikian-ric-communal-departemental-v1',
+    'hatchikian-ric-legislatif-500000-v1',
     'darboux-consultations-obligatoires-decisions-locales-v1',
     'darboux-limiter-referendum-presidentiel-v1',
     'darboux-referendum-citoyen-legislatif-abrogation-revocation-v1',
@@ -4445,6 +4715,13 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-droit-initiative-referendum-v1',
   ],
   'europe-participation-union': [
+    'hatchikian-notifier-retrait-ue-article-50-v1',
+    'hatchikian-maintenir-puis-reviser-normes-ue-par-trimestres-v1',
+    'hatchikian-delegation-interministerielle-retrait-ue-v1',
+    'hatchikian-primaute-droit-francais-apres-retrait-v1',
+    'hatchikian-accord-retrait-cooperation-technique-europe-v1',
+    'hatchikian-informer-citoyens-droits-pendant-sortie-ue-v1',
+    'hatchikian-publier-indicateurs-trimestriels-sortie-ue-v1',
     'darboux-socle-droit-social-minimum-europe-v1',
     'darboux-renforcer-pouvoirs-parlement-transparence-ue-v1',
     'darboux-europe-engagement-dans-constitution-v1',
@@ -4509,6 +4786,7 @@ const additionalAnswers: Record<string, string[]> = {
     'dlf-referendum-appartenance-ue-v1',
   ],
   'institutions-logiciels-publics': [
+    'hatchikian-numerique-souverain-universites-v1',
     'dlf-logiciels-administrations-licences-gratuites-v1',
   ],
   'agriculture-remuneration-contrats': [
@@ -4541,6 +4819,8 @@ const additionalAnswers: Record<string, string[]> = {
     'dlf-prix-garantis-agricoles-v1',
   ],
   'agriculture-installation-fermes': [
+    'hatchikian-fonds-national-installation-attribution-terres-friches-v1',
+    'hatchikian-alleger-fiscalite-premieres-annees-exploitation-v1',
     'villepin-chronique-demi-million-exploitations-2035-v1',
     'villepin-chronique-concentrer-aides-premieres-annees-agricoles-v1',
     'villepin-chronique-reformer-election-chambres-agriculture-v1',
@@ -4579,6 +4859,8 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-cantines-bio-local-option-vegetarienne-v1',
   ],
   'logement-obligations-parc-social': [
+    'hatchikian-abroger-quotas-logements-sociaux-et-amendes-sru-v1',
+    'hatchikian-soumettre-tout-projet-logement-social-referendum-communal-v1',
     'ecologistes-programme-objectif-trente-pourcent-logements-sociaux-v1',
     'retailleau-lr-priorite-hlm-professionnels-petite-enfance-v1',
     'glucksmann-maintenir-obligations-logement-social-sru-v1',
@@ -4593,6 +4875,10 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-supprimer-article-55-de-la-loi-sru-v1',
   ],
   'logement-offre-bati': [
+    'hatchikian-fonds-financer-logements-volontaires-communes-v1',
+    'hatchikian-valider-permis-au-dela-delai-legal-v1',
+    'hatchikian-construire-million-maisons-accession-v1',
+    'hatchikian-reseau-usines-prefabrication-logement-v1',
     'roussel-construire-400000-a-500000-logements-par-an-v1',
     'roussel-consacrer-cinq-milliards-bailleurs-sociaux-construire-rehabiliter-ffb-v1',
     'tondelier-solitude-colocations-et-residences-intergenerationnelles-parc-public-v1',
@@ -4634,6 +4920,8 @@ const additionalAnswers: Record<string, string[]> = {
     'philippe-construire-quatre-millions-de-logements-en-dix-ans-v1',
   ],
   'salaires-enseignants': [
+    'hatchikian-salaires-enseignants-20-v1',
+    'hatchikian-salaires-enseignants-chercheurs-20-v1',
     'ncho-salaires-professeurs-debut-v1',
     'dupont-aignan-cahier-hausse-salaires-professeurs-soutien-v1',
     'roussel-jeunesse-degeler-indice-revaloriser-enseignants-v1',
@@ -4652,6 +4940,8 @@ const additionalAnswers: Record<string, string[]> = {
     'branco-salaires-enseignants-debut-carriere-v1',
   ],
   'education-acces-etudes': [
+    'hatchikian-admission-universites-examen-national-v1',
+    'hatchikian-donner-priorite-etudiants-francais-filiere-v1',
     'roussel-publier-statistiques-refus-admission-superieur-v1',
     'retailleau-afp-20261127-selection-entree-universite-v1',
     'retailleau-afp-20261127-remplacer-parcoursup-plateforme-transparente-v1',
@@ -4694,6 +4984,7 @@ const additionalAnswers: Record<string, string[]> = {
     'mlekuz-constituante-apres-refus-v1',
   ],
   'institutions-contributions-citoyennes': [
+    'hatchikian-plateforme-participation-citoyenne-hebergee-france-v1',
     'darboux-plateforme-participation-nationale-v1',
     'darboux-petition-contraignante-v1',
     'darboux-conventions-citoyennes-v1',
@@ -4723,6 +5014,10 @@ const additionalAnswers: Record<string, string[]> = {
     'cheve-deposer-soutenir-avis-v1',
   ],
   'retraites-protection-revenus': [
+    'hatchikian-aide-nationale-dignite-retraites-v1',
+    'hatchikian-aide-urgence-cotisation-insuffisante-v1',
+    'hatchikian-creer-minimum-contributif-senior-v1',
+    'hatchikian-reaffecter-aides-retraites-familiales-v1',
     'ecologistes-programme-sous-indexer-plus-hautes-pensions-v1',
     'saforcada-charte-prendre-en-compte-aide-intensive-retraite-v1',
     'branco-lettre-juvin-plafonner-pensions-v1',
@@ -4741,6 +5036,8 @@ const additionalAnswers: Record<string, string[]> = {
     'ps-garantir-85-du-smic-apres-une-carriere-entiere-dans-lagriculture-v1',
   ],
   'retraites-financement-regimes': [
+    'hatchikian-interdire-certains-placements-caisses-complementaires-v1',
+    'hatchikian-orienter-reserves-retraite-vers-logement-infrastructures-v1',
     'lisnard-nov26-fonds-souverain-option-epargne-retraite-v1',
     'saforcada-charte-simplifier-articuler-epargne-entreprise-et-retraite-collective-v1',
     'retailleau-lr-epargne-eteindre-plans-collectifs-hors-actionnariat-v1',
@@ -4771,6 +5068,7 @@ const additionalAnswers: Record<string, string[]> = {
     'philippe-donner-aux-maires-la-decision-sur-lencadrement-des-loyers-v1',
   ],
   'social-garde-jeunes-enfants': [
+    'hatchikian-renforcer-reseau-creches-publiques-v1',
     'darboux-developper-structures-accueil-petite-enfance-v1',
     'darboux-garde-enfants-gratuite-v1',
     'renaissance-economie-developper-creches-familiales-v1',
@@ -4789,6 +5087,7 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-contrat-creches-privees-v1',
   ],
   'france-otan': [
+    'hatchikian-notifier-retrait-otan-v1',
     'branco-voie-arreter-certifications-interoperabilite-systematique-otan-v1',
     'durif-sortir-de-lotan-sous-condition-v1',
     'tinland-otan-v1',
@@ -4801,6 +5100,7 @@ const additionalAnswers: Record<string, string[]> = {
     'legendre-maintenir-renforcer-alliances-dont-otan-v1',
   ],
   'retraites-regimes-particuliers': [
+    'hatchikian-aligner-retraites-parlementaires-regime-general-v1',
     'attal-lci-remplacer-les-regimes-distincts-de-retraite-par-des-regles-communes-v1',
     'lisnard-mettre-fin-regimes-speciaux-v1',
     'marchal-agir-regimes-speciaux-pensions-hautes-v1',
@@ -4816,6 +5116,7 @@ const additionalAnswers: Record<string, string[]> = {
     'roussel-ouvrir-des-departs-anticipes-pour-les-metiers-penibles-et-les-carrieres-longue-v1',
   ],
   'climat-avenir-eolien': [
+    'hatchikian-supprimer-subventions-grands-parcs-eoliens-solaires-v1',
     'saforcada-charte-soumettre-projets-eoliens-utilite-et-acceptabilite-locale-v1',
     'renaissance-climat-accelerer-solaire-eolien-offshore-v1',
     'renaissance-climat-delais-autorisations-solaire-eolien-v1',
@@ -4833,6 +5134,7 @@ const additionalAnswers: Record<string, string[]> = {
     'groupe-rn-moratoire-eolien-et-solaire-2025-v1',
   ],
   'regroupement-familial': [
+    'hatchikian-supprimer-entree-automatique-familiale-humanitaire-v1',
     'branco-immigration-conditionner-regroupement-familial-v1',
     'retailleau-verifier-etat-civil-regroupement-pays-liste-v1',
     'saforcada-suspendre-puis-durcir-regroupement-familial-v1',
@@ -4913,6 +5215,8 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-plan-rail-trains-legers-ruraux-v1',
   ],
   'numerique-demarches-en-ligne': [
+    'hatchikian-numeriser-integralement-demarches-2028-v1',
+    'hatchikian-supprimer-usage-obligatoire-franceconnect-identite-numerique-v1',
     'becht-livre-arrivee-demarches-en-ligne-15-minutes-v1',
     'lisnard-dossier-conforme-format-delai-correction-v1',
     'lisnard-rendre-opposable-donnees-une-fois-v1',
@@ -4924,6 +5228,7 @@ const additionalAnswers: Record<string, string[]> = {
     'ecologistes-garantir-un-accueil-physique-de-service-public-a-quinze-minutes-v1',
   ],
   'immigration-droit-sol': [
+    'hatchikian-nationalite-automatique-filiation-demande-majorite-v1',
     'collovati-nationalite-enfants-parents-etrangers-v1',
     'saforcada-maintenir-droit-sol-avec-demarche-volontaire-v1',
     'roussel-congres-maintenir-droit-sol-et-asile-v1',
@@ -4947,6 +5252,7 @@ const additionalAnswers: Record<string, string[]> = {
     'glucksmann-reduire-eleves-classes-du-primaire-v1',
   ],
   'numerique-hebergement-sante': [
+    'hatchikian-separer-hebergement-donnees-sante-v1',
     'saforcada-charte-hebergement-souverain-recherche-donnees-sante-v1',
     'lisnard-cadre-souverain-hebergement-donnees-sante-v1',
     'polony-privilegier-acteurs-souverains-donnees-sante-v1',
@@ -4984,6 +5290,11 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-moderniser-abattoirs-et-experimenter-unites-mobiles-v1',
   ],
   'travail-demarches-entreprises': [
+    'hatchikian-guichet-unique-export-v1',
+    'hatchikian-reduire-formulaires-petites-entreprises-v1',
+    'hatchikian-guichet-entreprise-france-v1',
+    'hatchikian-fusionner-urssaf-dgfip-v1',
+    'hatchikian-supprimer-majorations-automatiques-independants-v1',
     'ncho-formalites-petites-entreprises-v1',
     'lisnard-nov26-report-obligation-facturation-electronique-v1',
     'renaissance-economie-diviser-obligations-declaratives-pme-v1',
@@ -5037,6 +5348,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-guichet-numerique-agriculteurs-v2',
   ],
   'numerique-enseignement-numerique': [
+    'hatchikian-enseigner-hygiene-numerique-protection-donnees-v1',
     'darboux-enseigner-competences-numeriques-des-primaire-v1',
     'tondelier-livret-interdire-ecrans-ecole-moins-six-ans-v1',
     'revillon-apreval-enseigner-logique-programmation-et-modelisation-dans-parcours-ia-v1',
@@ -5056,6 +5368,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-former-eleves-usages-intelligence-artificielle-v1',
   ],
   'climat-eau-potable': [
+    'hatchikian-gestion-publique-societe-nationale-eau-v1',
     'ncho-plan-eau-potable-v1',
     'tondelier-sante-environnementale-pfas-eau-potable-v1',
     'lepen-rn-declencher-plan-orsec-eau-potable-mayotte-v1',
@@ -5074,6 +5387,9 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-ne-pas-repercuter-dette-eau-investissements-v1',
   ],
   'institutions-revocation-elus': [
+    'hatchikian-revoquer-maires-presidents-departement-v1',
+    'hatchikian-suspendre-mandat-apres-trois-avertissements-v1',
+    'hatchikian-revoquer-elus-activite-privee-cachee-v1',
     'asselineau-envisager-referendum-revocatoire-president-v1',
     'kazib-rendre-mandats-revocables-v1',
   ],
@@ -5087,6 +5403,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lalanne-cesser-envois-fonds-ukraine-v1',
   ],
   'europe-accord-mercosur': [
+    'hatchikian-cesser-application-ceta-accord-mercosur-v1',
     'ncho-moratoire-mercosur-v1',
     'saforcada-charte-demander-suspension-immediate-volet-commercial-mercosur-v1',
     'ecologistes-programme-refuser-ratification-accord-mercosur-v1',
@@ -5137,6 +5454,20 @@ const additionalAnswers: Record<string, string[]> = {
     'rohou-technologies-ia-efficaces-energie-foncier-v1',
   ],
   'institutions-controle-depense-publique': [
+    'hatchikian-bilan-annuel-public-entreprises-etat-v1',
+    'hatchikian-publier-remunerations-publiques-plus-5000-francs-v1',
+    'hatchikian-publication-frais-elus-et-cabinets-commissariat-v1',
+    'hatchikian-audit-obligatoire-contrats-publics-10-millions-francs-v1',
+    'hatchikian-publier-financements-et-depenses-v1',
+    'hatchikian-registre-financement-politique-v1',
+    'hatchikian-auditer-annuellement-performance-publique-v1',
+    'hatchikian-bilan-annuel-maires-presidents-departement-v1',
+    'hatchikian-cour-des-comptes-parlement-v1',
+    'hatchikian-fonds-audit-prealable-contrats-publics-v1',
+    'hatchikian-sanctionner-fraude-indemnites-avec-remboursement-et-ineligibilite-v1',
+    'hatchikian-publier-patrimoines-revenus-elus-nationaux-v1',
+    'hatchikian-publier-tableaux-budgetaires-communes-standardises-v1',
+    'hatchikian-supprimer-hatvp-cour-des-comptes-v1',
     'darboux-publication-finances-publiques-v1',
     'villepin-chronique-garantir-independance-enquetes-sanctions-hcfp-v1',
     'villepin-chronique-renforcer-controles-sanctions-cour-des-comptes-v1',
@@ -5166,6 +5497,12 @@ const additionalAnswers: Record<string, string[]> = {
     'dubuisson-comites-suivi-reformes-v1',
   ],
   'institutions-liberte-medias': [
+    'hatchikian-fin-aides-medias-prives-v1',
+    'hatchikian-supprimer-emissions-debat-partisanes-v1',
+    'hatchikian-obligation-pluralite-audiovisuel-public-v1',
+    'hatchikian-sanctions-medias-desinformation-v1',
+    'hatchikian-responsabilite-penale-medias-desinformation-v1',
+    'hatchikian-conseil-superieur-peuple-information-v1',
     'darboux-independance-medias-v1',
     'ps-societe-financer-audiovisuel-public-contribution-progressive-revenus-v1',
     'ps-societe-conditionner-aides-medias-independance-editoriale-v1',
@@ -5241,6 +5578,7 @@ const additionalAnswers: Record<string, string[]> = {
     'collovati-dissolution-assemblee-2027-v1',
   ],
   'europe-cooperations-industrielles': [
+    'hatchikian-espace-economique-francophone-v1',
     'darboux-creer-champions-industriels-europeens-v1',
     'darboux-europe-budget-investissement-v1',
     'villepin-chronique-regles-concurrence-champions-europeens-v1',
@@ -5271,6 +5609,10 @@ const additionalAnswers: Record<string, string[]> = {
     'herlin-scaf-cooperation-alliance-v1',
   ],
   'institutions-finances-communes': [
+    'hatchikian-dotations-etat-verser-directement-communes-v1',
+    'hatchikian-budget-participatif-5-communes-v1',
+    'hatchikian-fonds-compenser-communes-exoneration-taxe-fonciere-v1',
+    'hatchikian-reserver-perequation-renforcee-communes-rigueur-fiscale-v1',
     'becht-livre-fin-appels-projets-collectivites-v1',
     'retailleau-comptes-encadrer-fonctionnement-grandes-collectivites-v1',
     'retailleau-comptes-certifier-comptes-collectivites-v1',
@@ -5304,6 +5646,15 @@ const additionalAnswers: Record<string, string[]> = {
     'rohou-retablir-septennat-v1',
   ],
   'social-revenus-et-prestations': [
+    'hatchikian-revenu-souverainete-dividendes-entreprises-publiques-v1',
+    'hatchikian-maintien-aides-retour-emploi-v1',
+    'hatchikian-croiser-fichiers-fiscaux-sociaux-v1',
+    'hatchikian-carte-sociale-biometrique-v1',
+    'hatchikian-versement-aides-domicile-fiscal-v1',
+    'hatchikian-conditionner-prestations-etrangers-cinq-ans-cotisations-v1',
+    'hatchikian-retirer-avantages-gratuits-familles-vivant-allocations-v1',
+    'hatchikian-plafonner-cumuls-aspa-apl-v1',
+    'hatchikian-participation-transports-cantines-cumul-aides-v1',
     'ncho-alignement-prestations-outre-mer-v1',
     'ncho-contrepartie-rsa-v1',
     'darboux-revenu-dignite-v1',
@@ -5340,6 +5691,11 @@ const additionalAnswers: Record<string, string[]> = {
     'labib-cesser-imposer-trois-jours-carence-maladie-v1',
   ],
   'sante-organisation-hospitaliere': [
+    'hatchikian-rouvrir-20000-lits-cinq-ans-v1',
+    'hatchikian-hopitaux-dotation-globale-t2a-v1',
+    'hatchikian-annuler-dettes-hospitalieres-v1',
+    'hatchikian-fin-financement-cliniques-lucratives-v1',
+    'hatchikian-remplacer-has-evaluation-medicale-v1',
     'ncho-parcours-medecins-diplomes-hors-ue-v1',
     'roussel-financer-protection-sociale-hospitaliere-plfss-2027-v1',
     'melenchon-plan-ambulatoire-psychiatrie-v1',
@@ -5378,6 +5734,10 @@ const additionalAnswers: Record<string, string[]> = {
     'delmur-medecine-complementaire-v1',
   ],
   'fiscalite-biens-et-credits-publics': [
+    'hatchikian-reduire-parc-immobilier-etat-dix-pour-cent-v1',
+    'hatchikian-centraliser-tresorerie-etat-banque-france-v1',
+    'hatchikian-reexaminer-privatisations-trente-ans-v1',
+    'hatchikian-nationaliser-sans-indemnite-entreprises-cession-jugee-illegitime-v1',
     'darboux-budget-participatif-national-v1',
     'darboux-outre-mer-reallouer-depenses-apres-independance-v1',
     'melenchon-programme-evaluer-faveurs-fiscales-privatisations-cessions-v1',
@@ -5389,6 +5749,7 @@ const additionalAnswers: Record<string, string[]> = {
     'collovati-train-de-vie-elysee-v1',
   ],
   'logement-hebergement-precaire': [
+    'hatchikian-arreter-requisitions-hotels-migrants-reaffecter-credits-v1',
     'ps-societe-objectifs-minimums-hebergement-urgence-communes-v1',
     'retailleau-lr-logement-duree-hebergement-urgence-18-mois-v1',
     'kazib-ouvrir-hebergements-urgence-sans-condition-plainte-v1',
@@ -5428,6 +5789,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-plafonner-contentieux-urbanisme-deux-ans-v1',
   ],
   'logement-performance-energetique': [
+    'hatchikian-renover-million-logements-anciens-annuels-v1',
     'ncho-isolation-logements-v1',
     'roussel-renover-un-million-logements-par-an-v1',
     'melenchon-programme-creer-service-public-renovation-energetique-v1',
@@ -5507,6 +5869,14 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-differencier-contributions-recyclage-batiment-v1',
   ],
   'institutions-protection-patrimoine': [
+    'hatchikian-francais-communications-plateformes-v1',
+    'hatchikian-conseil-national-langue-francaise-v1',
+    'hatchikian-musee-national-histoire-france-v1',
+    'hatchikian-bibliotheque-historique-numerique-v1',
+    'hatchikian-fonds-patrimoine-francais-cinq-milliards-v1',
+    'hatchikian-francais-obligatoire-communications-contrats-v1',
+    'hatchikian-observatoire-langue-francaise-medias-publicite-universites-v1',
+    'hatchikian-fonds-securiser-monuments-et-lieux-de-culte-selon-menace-v1',
     'darboux-preserver-langues-regionales-patrimoines-locaux-v1',
     'darboux-outre-mer-multilinguisme-apres-independance-v1',
     'villepin-chronique-fondations-territoriales-patrimoine-culture-v1',
@@ -5523,6 +5893,14 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-doubler-budget-entretien-monuments-v1',
   ],
   'travail-industrie-et-innovation': [
+    'hatchikian-creer-label-produit-souverain-francais-v1',
+    'hatchikian-fonds-moderniser-entreprises-nationalisees-v1',
+    'hatchikian-plans-decennaux-trente-filieres-strategiques-v1',
+    'hatchikian-haut-commissariat-production-v1',
+    'hatchikian-site-industriel-strategique-par-departement-v1',
+    'hatchikian-zones-industrielles-souveraines-v1',
+    'hatchikian-fabrication-nationale-composants-energie-v1',
+    'hatchikian-soutenir-filiere-atos-bull-serveurs-calcul-ia-v1',
     'ncho-modernisation-petites-entreprises-v1',
     'darboux-innovation-recherche-investissement-national-v1',
     'renaissance-economie-installer-prefets-dedies-reindustrialisation-v1',
@@ -5634,6 +6012,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-aligner-zones-non-traitement-et-vente-conseil-v1',
   ],
   'travail-commande-publique': [
+    'hatchikian-commander-public-80-pour-cent-entreprises-francaises-francophones-v1',
     'melenchon-programme-reserver-part-marches-publics-productions-locales-v1',
     'renaissance-economie-reserver-marches-signataires-omc-v1',
     'renaissance-economie-publier-part-achats-francais-v1',
@@ -5654,6 +6033,8 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-outremer-commande-publique-locale-v1',
   ],
   'sante-prevention': [
+    'hatchikian-fusion-ansm-sante-publique-france-v1',
+    'hatchikian-institut-medecine-integrative-evaluation-v1',
     'ps-egalite-acces-gratuit-structures-mille-jours-v1',
     'ps-securites-rendez-vous-prevention-55-75-ans-v1',
     'melenchon-plan-prevention-canicule-troubles-psychiques-handicap-v1',
@@ -5692,6 +6073,9 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-associer-buralistes-regles-vape-v1',
   ],
   'securite-enquetes-et-trafics': [
+    'hatchikian-ase-dossiers-enfants-disparus-v1',
+    'hatchikian-service-national-pedocriminalite-v1',
+    'hatchikian-signalement-anonyme-pedocriminalite-v1',
     'ps-securites-affecter-avoirs-trafiquants-prevention-addictions-v1',
     'ps-securites-renseignement-dedie-criminalite-organisee-v1',
     'ps-securites-proteger-repentis-narcotrafic-v1',
@@ -5720,6 +6104,11 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-sanctions-trafic-tabac-v1',
   ],
   'europe-defense-moyens': [
+    'hatchikian-agence-defense-souveraine-regroupement-v1',
+    'hatchikian-defense-budget-3-pib-six-ans-v1',
+    'hatchikian-recruter-50000-postes-defense-cinq-ans-v1',
+    'hatchikian-fusion-ihedn-inhesj-institut-souverainete-v1',
+    'hatchikian-integrer-agence-innovation-defense-dga-v1',
     'darboux-maintenir-dissuasion-nucleaire-francaise-v1',
     'roussel-refuser-hausse-defense-7-milliards-plf2027-v1',
     'villepin-chronique-planifier-besoins-defense-2035-2050-v1',
@@ -5786,6 +6175,8 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-reponse-proportionnee-operations-hostiles-v1',
   ],
   'climat-sources-electricite': [
+    'hatchikian-plan-hydraulique-renover-tous-barrages-v1',
+    'hatchikian-solaire-hydraulique-500000-installations-v1',
     'darboux-investir-solaire-eolien-hydroelectricite-2035-v1',
     'tondelier-montagne-maintenir-propriete-exploitation-publiques-barrages-v1',
     'retailleau-lr-electricite-remettre-etude-step-redenat-v1',
@@ -5821,6 +6212,11 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-france-mediateur-russie-ukraine-v1',
   ],
   'institutions-demarches-et-recours': [
+    'hatchikian-reduire-procedures-internes-administration-30-v1',
+    'hatchikian-service-public-departemental-unifie-v1',
+    'hatchikian-guichet-physique-obligatoire-canton-v1',
+    'hatchikian-interpretes-langue-signes-services-publics-v1',
+    'hatchikian-defenseur-droits-mediateur-v1',
     'ps-societe-sanctionner-retards-aides-droits-non-respectes-v1',
     'villepin-chronique-simplifier-les-codes-avec-juristes-et-citoyens-v1',
     'renaissance-economie-plafonner-delais-procedures-administratives-v1',
@@ -5870,6 +6266,8 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-frais-etudes-etudiants-etrangers-v1',
   ],
   'climat-pilotage-transition': [
+    'hatchikian-supprimer-ademe-transferer-missions-v1',
+    'hatchikian-supprimer-haut-conseil-climat-v1',
     'darboux-filiers-hydrogene-renovation-captage-v1',
     'darboux-chambre-futur-v1',
     'darboux-evaluation-environnementale-politiques-v1',
@@ -5945,6 +6343,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-mayotte-reconstruction-indemnisation-chido-v1',
   ],
   'climat-transports-marchandises': [
+    'hatchikian-nationaliser-fret-ferroviaire-v1',
     'melenchon-programme-raccorder-obligatoirement-plates-formes-logistiques-au-rail-v1',
     'attal-complement-electrifier-poids-lourds-v1',
     'saforcada-charte-conditionner-restrictions-circulation-transports-et-derogations-v1',
@@ -5993,6 +6392,8 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-repartir-quotas-peche-artisanale-v1',
   ],
   'climat-protection-biodiversite': [
+    'hatchikian-creer-fonds-biodiversite-un-milliard-v1',
+    'hatchikian-deux-arbres-replantes-pour-un-abattu-v1',
     'darboux-ecocide-constitution-v1',
     'darboux-europe-biodiversite-transfrontaliere-v1',
     'tondelier-montagne-personnalite-juridique-glaciers-v1',
@@ -6009,6 +6410,10 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-encadrer-achats-forets-financiers-v1',
   ],
   'travail-cotisations-salaires': [
+    'hatchikian-baisser-charges-pme-bas-salaires-v1',
+    'hatchikian-limite-salaires-rapport-15-v1',
+    'hatchikian-cotisations-independants-moins-cinq-dix-points-v1',
+    'hatchikian-suspendre-cotisations-independants-en-cas-crise-v1',
     'ncho-charges-petites-entreprises-v1',
     'renaissance-economie-reformer-allegements-sociaux-exposition-concurrence-v1',
     'renaissance-economie-etendre-partage-valeur-entreprises-moins-10-salaries-v1',
@@ -6033,6 +6438,7 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-refondre-forfait-social-v1',
   ],
   'travail-representation': [
+    'hatchikian-conseil-etat-salaries-citoyens-entreprises-publiques-v1',
     'darboux-concertation-reformes-travail-v1',
     'darboux-salaries-conseils-entreprises-v1',
     'melenchon-programme-retablir-principe-faveur-accords-collectifs-v1',
@@ -6062,6 +6468,8 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-fin-subventions-syndicats-v1',
   ],
   'travail-acces-emploi': [
+    'hatchikian-plan-500000-emplois-productifs-v1',
+    'hatchikian-fusionner-france-travail-missions-locales-v1',
     'ncho-emploi-jeunes-outre-mer-v1',
     'darboux-creer-500000-emplois-verts-2030-v1',
     'darboux-insertion-jeunes-entreprises-associations-v1',
@@ -6082,6 +6490,12 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-retirer-mission-placement-france-travail-v1',
   ],
   'institutions-competences-territoires': [
+    'hatchikian-supprimer-niveau-regional-administratif-v1',
+    'hatchikian-reduire-30-intercommunalites-syndicats-mixtes-v1',
+    'hatchikian-regrouper-ddt-dreal-ars-direction-departementale-v1',
+    'hatchikian-prefet-coordinateur-unique-v1',
+    'hatchikian-supprimer-tutelle-prefectorale-communes-v1',
+    'hatchikian-supprimer-elus-intercommunaux-non-elus-au-suffrage-direct-v1',
     'darboux-transferer-competences-education-sante-logement-transports-v1',
     'darboux-droit-experimentation-legislative-regions-v1',
     'darboux-subsidiarite-constitution-v1',
@@ -6130,6 +6544,15 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-encadrer-externalisation-etat-cabinets-conseil-v1',
   ],
   'social-handicap-et-autonomie': [
+    'hatchikian-gratuit-hebergement-ehpad-v1',
+    'hatchikian-recruter-286000-ehpad-v1',
+    'hatchikian-interdire-dividendes-ehpad-fonds-publics-v1',
+    'hatchikian-supprimer-ticket-moderateur-dependance-ehpad-v1',
+    'hatchikian-inspection-nationale-dignite-aines-v1',
+    'hatchikian-salaires-ehpad-15-trois-ans-v1',
+    'hatchikian-former-personnel-ehpad-bientraitance-v1',
+    'hatchikian-visites-ehpad-sept-jours-v1',
+    'hatchikian-notation-annuelle-ehpad-familles-v1',
     'ncho-ehpad-publics-v1',
     'ps-securites-inclure-aide-seniors-missions-poste-v1',
     'ps-securites-financer-colocations-seniors-intermediation-v1',
@@ -6179,6 +6602,18 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-avancer-credit-impot-adapter-logement-vieillissement-v1',
   ],
   'social-droits-familles-enfants': [
+    'hatchikian-auditer-ase-creer-corps-enqueteurs-independants-v1',
+    'hatchikian-ase-placement-exceptionnel-v1',
+    'hatchikian-ase-familles-dabord-v1',
+    'hatchikian-ase-jury-independant-v1',
+    'hatchikian-ase-fin-financement-foyers-lucratifs-v1',
+    'hatchikian-ase-haute-autorite-enfance-v1',
+    'hatchikian-ase-videosurveillance-foyers-v1',
+    'hatchikian-ase-casier-encadrants-v1',
+    'hatchikian-ase-avocat-enfant-place-v1',
+    'hatchikian-soutien-victimes-pedocriminalite-v1',
+    'hatchikian-allocations-premier-enfant-130-v1',
+    'hatchikian-supprimer-cheques-vacances-caf-loisirs-v1',
     'ncho-refondre-aide-sociale-enfance-v1',
     'darboux-renforcer-allocations-familiales-v1',
     'darboux-ameliorer-conges-parentaux-v1',
@@ -6319,6 +6754,11 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-convention-citoyenne-politique-drogues-v1',
   ],
   'securite-detention-et-peines': [
+    'hatchikian-retablir-crime-haute-trahison-pour-dirigeants-v1',
+    'hatchikian-ecarter-amenagements-peine-condamnes-etat-v1',
+    'hatchikian-remboursement-fonds-detournes-condition-liberation-v1',
+    'hatchikian-referendum-peine-mort-crimes-pedocriminels-v1',
+    'hatchikian-peines-minimales-pedocriminalite-v1',
     'darboux-alternatives-prison-infractions-mineures-v1',
     'equinoxe-campagne-travail-interet-general-reparation-casse-v1',
     'branco-voie-aligner-criteres-detention-provisoire-delits-v1',
@@ -6378,6 +6818,11 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-outremer-majorer-effort-etat-v1',
   ],
   'education-vie-scolaire': [
+    'hatchikian-encadrer-partenariats-ecoles-laboratoires-v1',
+    'hatchikian-interdire-transferts-imposes-eleves-v1',
+    'hatchikian-sanctions-pressions-ideologiques-ecole-v1',
+    'hatchikian-protection-enseignants-agresses-v1',
+    'hatchikian-service-ecoute-parents-education-v1',
     'ncho-renovation-audit-ecoles-v1',
     'ncho-equipes-ecoute-harcelement-v1',
     'ncho-moratoire-fermetures-classes-v1',
@@ -6467,6 +6912,10 @@ const additionalAnswers: Record<string, string[]> = {
     'philippe-nov28-organiser-lintegration-autour-de-la-langue-francaise-du-travail-et-des-prin-v1',
   ],
   'immigration-entree-sejour': [
+    'hatchikian-retrait-schengen-controles-systematiques-v1',
+    'hatchikian-ministere-souverainete-territoriale-v1',
+    'hatchikian-zones-attente-asile-consulats-ambassades-v1',
+    'hatchikian-suspendre-immigration-puis-reouvrir-selon-qualifications-v1',
     'darboux-garantir-asile-refugies-persecutions-conflits-v1',
     'retailleau-afp-20261127-viser-200000-etudiants-etrangers-v1',
     'becht-chapitre-7-titre-permanent-etudiants-diplomes-v1',
@@ -6500,6 +6949,14 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-augmenter-cout-visas-v1',
   ],
   'europe-solidarite-internationale': [
+    'hatchikian-force-francophone-secours-reconstruction-v1',
+    'hatchikian-institut-formation-ambassadeurs-v1',
+    'hatchikian-budget-alliances-francaises-institut-francais-v1',
+    'hatchikian-reduire-aide-developpement-v1',
+    'hatchikian-recentrer-afd-france-outre-mer-v1',
+    'ps-international-statut-protecteur-otages-etat-v1',
+    'ps-international-jumelages-collectivites-cooperation-internationale-v1',
+    'ps-international-france-cinq-premiers-donateurs-onu-femmes-v1',
     'ncho-partenariats-pays-africains-v1',
     'darboux-orienter-aide-developpement-projets-definis-en-afrique-v1',
     'darboux-reseau-ecoles-instituts-a-etranger-v1',
@@ -6555,6 +7012,10 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-fonds-europeen-organisations-feministes-v1',
   ],
   'institutions-associations-et-libertes': [
+    'hatchikian-subventions-associations-interventions-scolaires-v1',
+    'hatchikian-fin-aides-ong-hors-france-v1',
+    'hatchikian-controler-financements-etrangers-ong-v1',
+    'hatchikian-etendre-dissolution-organisations-influence-v1',
     'equinoxe-detail-valoriser-benevolat-volontariat-v1',
     'becht-chapitre-7-regles-tenues-religieuses-espace-public-v1',
     'tondelier-controle-juridictionnel-liberte-associative-v1',
@@ -6573,6 +7034,15 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-fin-subventions-associations-politisees-v1',
   ],
   'education-enseignements': [
+    'hatchikian-education-sante-prevention-alimentation-v1',
+    'hatchikian-supprimer-obligation-instruction-v1',
+    'hatchikian-savoirs-fondamentaux-programmes-v1',
+    'hatchikian-methode-syllabique-obligatoire-v1',
+    'hatchikian-encadrer-enseignements-genre-v1',
+    'hatchikian-stabilite-programmes-dix-ans-v1',
+    'hatchikian-cours-logique-culture-histoire-superieur-v1',
+    'hatchikian-programmes-histoire-chrono-v1',
+    'hatchikian-limiter-contenus-sexuels-ideologiques-quinze-ans-v1',
     'darboux-renforcer-fondamentaux-et-pensee-critique-v1',
     'darboux-bourses-mentorat-eleves-defavorises-v1',
     'darboux-accompagnement-personnalise-primaire-v1',
@@ -6623,6 +7093,11 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-lecture-methode-syllabique-v1',
   ],
   'travail-agents-publics': [
+    'hatchikian-plafonner-salaires-publics-6000-francs-v1',
+    'hatchikian-reduire-effectifs-administratifs-centraux-25-pour-cent-v1',
+    'hatchikian-former-agents-ethique-numerique-v1',
+    'hatchikian-redeployer-effectifs-territoires-sous-dotes-v1',
+    'hatchikian-reduire-postes-administratifs-non-essentiels-v1',
     'roussel-prevoyance-protection-sociale-fonction-publique-hospitaliere-v1',
     'melenchon-programme-titulariser-precaires-trois-fonctions-publiques-v1',
     'roussel-services-publics-titulariser-contractuels-v1',
@@ -6650,6 +7125,19 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-non-remplacement-400000-departs-v1',
   ],
   'securite-organisation-justice': [
+    'hatchikian-haute-cour-souverainete-v1',
+    'hatchikian-cour-nationale-anticorruption-v1',
+    'hatchikian-publier-delais-decisions-corruption-v1',
+    'hatchikian-observatoire-justice-ethique-v1',
+    'hatchikian-dematerialiser-simplifier-tribunaux-administratifs-v1',
+    'hatchikian-chambres-specialisees-contentieux-migratoire-v1',
+    'hatchikian-supprimer-immunite-poursuites-trahison-corruption-crimes-graves-v1',
+    'hatchikian-retransmettre-proces-publics-exceptes-mineurs-v1',
+    'hatchikian-declassifier-archives-etat-depuis-1945-v1',
+    'hatchikian-reexaminer-affaires-pedocriminalite-depuis-1980-v1',
+    'hatchikian-fonds-victimes-saisies-judiciaires-v1',
+    'hatchikian-proteger-temoins-pedocriminalite-v1',
+    'hatchikian-delit-avantage-public-affiliation-maconnique-v1',
     'darboux-nomination-magistrats-pairs-v1',
     'darboux-autonomie-conseil-magistrature-v1',
     'darboux-procureur-general-nation-v1',
@@ -6748,6 +7236,17 @@ const additionalAnswers: Record<string, string[]> = {
     'attal-nov28-revoir-journees-scolaires-v1',
   ],
   'institutions-haute-administration': [
+    'hatchikian-gouvernement-douze-ministres-suppression-secretariats-etat-v1',
+    'hatchikian-reduire-moitie-effectifs-cabinets-politiques-v1',
+    'hatchikian-fusionner-30-pour-cent-services-administratifs-regionaux-v1',
+    'hatchikian-supprimer-ou-fusionner-400-agences-publiques-v1',
+    'hatchikian-interdire-pantouflage-dix-ans-v1',
+    'hatchikian-audit-integrite-avant-nomination-v1',
+    'hatchikian-fusion-insp-ecoles-service-public-v1',
+    'hatchikian-fusionner-reseaux-consulaires-supprimer-taxes-affectees-v1',
+    'hatchikian-declarer-appartenances-societes-initatiques-v1',
+    'hatchikian-incompatibilite-fonctions-appartenance-loge-v1',
+    'hatchikian-audit-influence-loges-institutions-v1',
     'retailleau-comptes-reduire-effectifs-support-operateurs-departs-contrats-v1',
     'branco-voie-nommer-conseiller-politique-cabinets-ministeriels-v1',
     'branco-voie-remplacer-directeurs-administration-prefets-nommes-depuis-juillet-2024-v1',
@@ -6777,6 +7276,7 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-ia-fonctions-administratives-v1',
   ],
   'institutions-representation-publique': [
+    'hatchikian-supprimer-senat-assemblee-unique-350-deputes-v1',
     'darboux-regime-parlementaire-president-arbitrage-v1',
     'darboux-remplacer-senat-chambre-des-regions-v1',
     'darboux-instaurer-mode-scrutin-proportionnel-v1',
@@ -6880,6 +7380,10 @@ const additionalAnswers: Record<string, string[]> = {
     'renaissance-imposer-la-transparence-des-salaires-dans-les-offres-demploi-v1',
   ],
   'fiscalite-entreprises': [
+    'hatchikian-incitations-fiscales-production-biens-strategiques-v1',
+    'hatchikian-interdire-dividendes-prives-activites-interet-general-v1',
+    'hatchikian-baisser-fiscalite-energie-producteurs-v1',
+    'ps-international-taxer-multinationales-lieux-profits-v1',
     'ncho-impot-benefices-reinvestis-v1',
     'darboux-taxer-multinationales-au-niveau-europeen-v1',
     'villepin-chronique-assiette-is-franco-allemande-v1',
@@ -6909,6 +7413,10 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-exonerer-cfe-part-industrielle-v1',
   ],
   'fiscalite-patrimoine-et-revenus': [
+    'hatchikian-plafond-impot-revenu-quatre-tranches-40-v1',
+    'hatchikian-contribution-actions-milliardaires-5-v1',
+    'hatchikian-impot-art-1-v1',
+    'hatchikian-plus-value-art-20-v1',
     'darboux-impot-progressif-revenus-capital-travail-v1',
     'villepin-chronique-preserver-quotient-familial-v1',
     'ps-egalite-livret-etat-epargne-jeunes-v1',
@@ -6924,6 +7432,9 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-controle-transmission-baisse-tva-v1',
   ],
   'immigration-eloignement': [
+    'hatchikian-executer-oqtf-trois-mois-v1',
+    'hatchikian-accords-retour-sanctions-etats-refus-v1',
+    'hatchikian-expulsion-automatique-condamnation-penale-v1',
     'pic-referendum-priorites-eloignement-v1',
     'melenchon-plan-retablir-droit-commun-enfants-outre-mer-v1',
     'saforcada-charte-mettre-en-oeuvre-decisions-eloignement-sous-controle-juge-v1',
@@ -6942,6 +7453,12 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-objectif-deux-millions-etrangers-en-moins-v1',
   ],
   'fiscalite-commerce': [
+    'hatchikian-systeme-douanier-unifie-files-vertes-v1',
+    'hatchikian-tarifs-douaniers-miroirs-v1',
+    'hatchikian-certifier-origine-conformite-importations-v1',
+    'hatchikian-interdire-importations-travail-force-deforestation-v1',
+    'hatchikian-interdire-importations-alimentaires-standards-nationaux-v1',
+    'hatchikian-interdire-aliments-ultra-transformes-importes-v1',
     'villepin-chronique-extension-macb-produits-agricoles-v1',
     'renaissance-economie-normes-ecologiques-minimales-produits-importes-v1',
     'renaissance-economie-procedures-antidumping-plus-rapides-v1',
@@ -6974,6 +7491,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-renoncer-interdiction-binationalite-v1',
   ],
   'travail-aides-cooperatives': [
+    'hatchikian-cooperatives-departementales-transformation-producteurs-v1',
     'darboux-soutien-cooperatives-ess-v1',
     'melenchon-programme-droit-preemption-reprise-entreprise-cooperative-salaries-v1',
     'place-publique-developper-scic-energie-commerce-local-v1',
@@ -6982,6 +7500,9 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-developper-armements-cooperatifs-peche-v1',
   ],
   'education-universites': [
+    'hatchikian-evaluation-independante-filieres-v1',
+    'hatchikian-plan-moderniser-universites-v1',
+    'hatchikian-ecoles-specialisees-souveraines-v1',
     'melenchon-programme-mettre-fin-partenariats-universitaires-impliques-crimes-v1',
     'ps-egalite-universites-filieres-selectives-v1',
     'renaissance-economie-generaliser-gouvernance-etablissement-public-experimental-volontaires-v1',
@@ -7001,6 +7522,14 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-proposer-alliance-universitaire-mediterranee-v1',
   ],
   'education-recherche': [
+    'hatchikian-programme-national-successeur-horizon-europe-v1',
+    'hatchikian-recherche-effets-psychologiques-reseaux-v1',
+    'hatchikian-recherche-langue-signes-v1',
+    'hatchikian-conseil-recherche-souverainete-v1',
+    'hatchikian-financements-recherche-budget-15-pib-v1',
+    'hatchikian-retour-chercheurs-expatries-v1',
+    'hatchikian-poles-entreprises-universites-v1',
+    'hatchikian-fin-aides-recherches-privees-commerciales-v1',
     'darboux-outre-mer-laboratoires-communs-v1',
     'ps-societe-politique-interne-protection-liberte-academique-v1',
     'melenchon-programme-favoriser-acces-libre-revues-scientifiques-francophones-v1',
@@ -7105,6 +7634,7 @@ const additionalAnswers: Record<string, string[]> = {
     'renaissance-regalien-ordonnances-protection-hors-couple-v1',
   ],
   'education-orientation-metiers': [
+    'hatchikian-pilotage-commun-cned-onisep-v1',
     'darboux-partenariats-ecoles-universites-entreprises-v1',
     'equinoxe-detail-stages-ateliers-metiers-manuels-v1',
     'equinoxe-detail-presentation-metiers-sante-lycee-v1',
@@ -7182,6 +7712,7 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-developper-bail-reel-solidaire-a-grande-echelle-v1',
   ],
   'fiscalite-ecologique': [
+    'hatchikian-taxe-compensatoire-carbone-importations-v1',
     'darboux-incitations-fiscales-entreprises-ecoresponsables-v1',
     'tondelier-sante-environnementale-taxe-recherche-environnementale-v1',
     'tondelier-sante-environnementale-redevance-phytopharmaceutiques-phosphates-v1',
@@ -7265,6 +7796,7 @@ const additionalAnswers: Record<string, string[]> = {
     'renaissance-climat-contrats-achat-matieres-recyclees-v1',
   ],
   'education-evaluation-diplomes': [
+    'hatchikian-evaluations-nationales-annuelles-v1',
     'villepin-chronique-evaluations-nationales-chaque-fin-annee-v1',
     'villepin-chronique-certifications-competences-individualisees-v1',
     'equinoxe-campagne-certificat-etudes-passage-niveau-v1',
@@ -7277,6 +7809,11 @@ const additionalAnswers: Record<string, string[]> = {
     'groupe-rn-france-entreprend-brevet-orientation-voie-apres-troisieme-v1',
   ],
   'sante-industrie-produits-medicaux': [
+    'hatchikian-agence-publique-medicament-recherche-v1',
+    'hatchikian-plan-medicament-usines-brevets-stock-v1',
+    'hatchikian-rendre-publics-effets-indesirables-v1',
+    'hatchikian-creer-centre-public-production-chimiotherapies-generiques-v1',
+    'hatchikian-negocier-prix-traitements-vitaux-pole-public-v1',
     'melenchon-plan-vente-medicaments-unite-v1',
     'melenchon-plan-reserve-strategique-medicaments-v1',
     'melenchon-plan-conditionner-aides-recherche-vaccins-medicaments-v1',
@@ -7349,6 +7886,7 @@ const additionalAnswers: Record<string, string[]> = {
     'groupe-rn-france-entreprend-creer-ministere-lutte-fraudes-v1',
   ],
   'europe-politique-monetaire': [
+    'hatchikian-refuser-euro-numerique-programmable-v1',
     'darboux-mandat-bce-plein-emploi-transition-v1',
     'patriotes-projet-franc-flottement-controle-v1',
     'patriotes-projet-nouveau-franc-loi-monetaire-initiale-v1',
@@ -7361,6 +7899,8 @@ const additionalAnswers: Record<string, string[]> = {
     'knafo-tech-marches-strategiques-entreprises-europeennes-v1',
   ],
   'numerique-cloud-sensible': [
+    'hatchikian-heberger-donnees-etat-collectivites-france-v1',
+    'hatchikian-deployer-cloud-public-libre-auditable-reversible-v1',
     'villepin-chronique-cloud-europeen-confiance-v1',
     'saforcada-charte-maitriser-hebergement-donnees-regaliennes-v1',
     'knafo-tech-cloud-eucs-niveau-eleve-secnumcloud-v1',
@@ -7410,6 +7950,10 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-lr-exoneration-seniors-trimestres-avant-age-v1',
   ],
   'education-arts-et-culture': [
+    'hatchikian-priorite-culture-francophone-audiovisuel-v1',
+    'hatchikian-supprimer-centre-national-cinema-v1',
+    'hatchikian-soutenir-enseignement-et-programmes-cultures-regionales-v1',
+    'hatchikian-reorienter-aides-culture-artistes-locaux-independants-v1',
     'ps-societe-taxe-amazon-soutenir-livre-librairies-v1',
     'ps-societe-supprimer-tarification-dynamique-culture-sport-v1',
     'villepin-chronique-delegation-industries-culturelles-v1',
@@ -7467,6 +8011,10 @@ const additionalAnswers: Record<string, string[]> = {
     'delmur-lieux-culturels-spectacle-vivant-v1',
   ],
   'climat-politique-agricole': [
+    'hatchikian-pac-nationale-fonds-souverain-agricole-v1',
+    'hatchikian-allegements-exploitations-familiales-v1',
+    'hatchikian-relancer-ble-ancien-semences-paysannes-v1',
+    'hatchikian-reseau-ferme-france-production-departementale-v1',
     'ncho-pac-fermes-familiales-v1',
     'darboux-subventionner-exploitations-agricoles-biologiques-v1',
     'equinoxe-campagne-calculer-aides-pac-main-oeuvre-v1',
@@ -7517,6 +8065,7 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-creer-dispositifs-crise-psychiatrique-v1',
   ],
   'fiscalite-epargne': [
+    'hatchikian-fonds-participation-populaire-entreprises-publiques-v1',
     'lisnard-afer-maintenir-fiscalite-assurance-vie-v1',
     'lisnard-afer-assouplir-pea-v1',
     'lisnard-afer-rapprocher-fiscalite-actions-et-creances-etat-v1',
@@ -7535,6 +8084,8 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-label-epargne-entreprises-projets-europe-v1',
   ],
   'education-enseignement-professionnel': [
+    'hatchikian-rouvrir-ecoles-metiers-lycees-techniques-v1',
+    'hatchikian-primes-formation-statut-apprenti-v1',
     'darboux-passerelles-apprentissage-filiere-technique-superieur-v1',
     'roussel-equiper-les-ateliers-des-lycees-professionnels-v1',
     'retailleau-tf1-preapprentissage-classe-quatrieme-v1',
@@ -7554,6 +8105,9 @@ const additionalAnswers: Record<string, string[]> = {
     'dlf-moyens-lycees-professionnels-v1',
   ],
   'travail-financement-entreprises': [
+    'hatchikian-fonds-souverain-relocalisations-industrielles-v1',
+    'hatchikian-banque-etat-financement-investissement-v1',
+    'hatchikian-credit-productif-taux-preferentiel-v1',
     'darboux-creer-fonds-investissement-locaux-innovation-v1',
     'equinoxe-detail-caisse-credit-pme-industrielles-v1',
     'melenchon-programme-rencherir-credit-entreprises-comptabilite-carbone-accord-paris-v1',
@@ -7580,6 +8134,11 @@ const additionalAnswers: Record<string, string[]> = {
     'branco-voie-maisons-departementales-elus-etudiants-professions-v1',
   ],
   'institutions-fiscalite-locale': [
+    'hatchikian-repartir-foncier-taxe-economique-tva-v1',
+    'hatchikian-compensation-tresor-territoires-v1',
+    'hatchikian-exonerer-taxe-fonciere-residence-principale-sous-quatre-mille-couple-v1',
+    'hatchikian-plafonner-impots-locaux-deux-pour-cent-revenu-net-v1',
+    'hatchikian-geler-hausses-taxe-fonciere-au-dela-inflation-v1',
     'darboux-fiscalite-propre-moduler-impots-regions-v1',
     'darboux-perequation-fiscale-regionale-v1',
     'ps-societe-creer-contribution-territoriale-universelle-v1',
@@ -7626,6 +8185,18 @@ const additionalAnswers: Record<string, string[]> = {
     'branco-voie-restreindre-publicite-espace-public-v1',
   ],
   'institutions-mandat-et-remuneration': [
+    'hatchikian-fixer-indemnite-parlementaire-6000-francs-v1',
+    'hatchikian-supprimer-retraites-a-vie-avantages-anciens-elus-v1',
+    'hatchikian-limiter-immunite-parlementaire-v1',
+    'hatchikian-candidature-elective-casier-vierge-v1',
+    'hatchikian-interdire-emplois-familiaux-elus-v1',
+    'hatchikian-limiter-mandats-remuneres-v1',
+    'hatchikian-anciens-presidents-declaration-patrimoine-v1',
+    'hatchikian-formation-ethique-ministres-elus-v1',
+    'hatchikian-plafonner-elus-locaux-remuneres-habitant-v1',
+    'hatchikian-exiger-casier-vierge-candidats-et-responsables-publics-v1',
+    'hatchikian-interdire-cumul-mandats-politique-et-conseils-publics-v1',
+    'hatchikian-interdire-conseil-et-lobbying-aux-elus-et-hauts-fonctionnaires-v1',
     'darboux-mandats-legislatifs-trois-ans-et-demi-v1',
     'darboux-cumul-mandats-temps-v1',
     'ps-societe-empecher-ministres-ineligibles-v1',
@@ -7639,6 +8210,9 @@ const additionalAnswers: Record<string, string[]> = {
     'branco-voie-ajouter-abeille-embleme-national-v1',
   ],
   'education-inclusion-scolaire': [
+    'hatchikian-langue-signes-enseignement-v1',
+    'hatchikian-institut-langue-signes-v1',
+    'hatchikian-emission-educative-langue-signes-v1',
     'ps-egalite-diagnostic-precoce-troubles-neurodeveloppement-v1',
     'ps-egalite-augmenter-places-ime-itep-v1',
     'ps-egalite-inclure-handicap-periscolaire-v1',
@@ -7661,6 +8235,10 @@ const additionalAnswers: Record<string, string[]> = {
     'villepin-programme-proposition-17-v1',
   ],
   'retraites-organisation-regimes-solidarite': [
+    'hatchikian-auditer-et-publier-placements-caisses-retraite-v1',
+    'hatchikian-sanctionner-placements-interdits-caisses-retraite-v1',
+    'hatchikian-comite-investissement-retraites-representants-v1',
+    'hatchikian-supprimer-aspa-seule-residence-v1',
     'ncho-retraite-elus-regime-general-v1',
     'villepin-chronique-interoperabilite-retraites-carrieres-europe-v1',
     'place-publique-faciliter-acces-emploi-pour-accroitre-nombre-cotisants-v1',
@@ -7668,6 +8246,13 @@ const additionalAnswers: Record<string, string[]> = {
     'villepin-programme-proposition-162-v1',
   ],
   'education-gouvernance-ecoles': [
+    'hatchikian-instruction-nationale-mission-v1',
+    'hatchikian-unifier-programmes-nationaux-v1',
+    'hatchikian-commission-manuels-scolaires-v1',
+    'hatchikian-primes-directions-discipline-v1',
+    'hatchikian-supprimer-conseil-superieur-programmes-v1',
+    'hatchikian-haut-conseil-neutralite-educative-v1',
+    'hatchikian-consentement-parents-decisions-educatives-v1',
     'retailleau-tf1-sortir-college-unique-v1',
     'villepin-chronique-direction-ecole-autorite-periscolaire-v1',
     'villepin-chronique-delai-reformes-scolaires-deux-ans-v1',
@@ -7754,6 +8339,8 @@ const additionalAnswers: Record<string, string[]> = {
     'tondelier-livret-campus-mer-toutes-facades-v1',
   ],
   'numerique-services-publics': [
+    'hatchikian-hebergement-donnees-electorales-france-v1',
+    'hatchikian-numeriser-integralement-demarches-2028-v1',
     'ncho-presence-humaine-services-v1',
     'villepin-chronique-corps-specialistes-ia-administration-v1',
     'becht-chapitre-6-dossier-medical-partage-coordination-v1',
@@ -7764,6 +8351,11 @@ const additionalAnswers: Record<string, string[]> = {
     'ecologistes-programme-prioriser-logiciels-libres-ia-souveraines-v1',
   ],
   'education-recrutement-enseignants': [
+    'hatchikian-formation-enseignants-pedagogie-langue-histoire-v1',
+    'hatchikian-logement-jeunes-enseignants-mobilite-v1',
+    'hatchikian-instructeurs-zones-difficulte-v1',
+    'hatchikian-enseignants-langue-signes-capes-v1',
+    'hatchikian-financements-prives-reaffecter-ecoles-v1',
     'ncho-recrutement-professeurs-v1',
     'villepin-chronique-bafa-formation-contre-violences-v1',
     'villepin-chronique-mobilite-professionnelle-enseignants-v1',
@@ -7776,6 +8368,7 @@ const additionalAnswers: Record<string, string[]> = {
     'saforcada-charte-entree-progressive-metier-enseignant-formation-v1',
   ],
   'numerique-decisions-automatisees': [
+    'hatchikian-interdire-credit-social-constitution-v1',
     'saforcada-charte-interdire-decisions-administratives-ia-seule-v1',
     'saforcada-charte-interdire-decisions-scolaires-par-algorithme-opaque-seul-v1',
   ],
@@ -7859,11 +8452,15 @@ const additionalAnswers: Record<string, string[]> = {
     'tondelier-sante-environnementale-arcom-sante-desinformation-v1',
   ],
   'sante-droits-des-patients': [
+    'hatchikian-constitutionnaliser-consentement-medical-v1',
+    'hatchikian-interdire-discriminations-sanitaires-v1',
+    'hatchikian-recherche-mineurs-benefice-direct-v1',
     'melenchon-plan-consentement-revocable-actes-medicaux-v1',
     'tondelier-sante-environnementale-associations-usagers-ars-prefectures-v1',
     'tondelier-sante-reproductive-consentement-soins-obstetricaux-v1',
   ],
   'securite-politiques-penales-procedure': [
+    'hatchikian-ineligibilite-fraude-financiere-v1',
     'tondelier-police-judiciaire-sous-procureurs-v1',
     'tondelier-aide-victimes-procedure-penale-v1',
     'tondelier-sante-environnementale-criminalite-environnementale-directive-v1',
@@ -7902,6 +8499,7 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-lr-logement-surloyer-solidarite-premier-euro-depassement-v1',
   ],
   'logement-protection-contre-squats': [
+    'hatchikian-loi-expulsion-immediate-squats-v1',
     'retailleau-lr-logement-suspendre-eau-electricite-occupation-illegale-v1',
   ],
   'institutions-droit-vote': ['tondelier-vote-blanc-sieges-tirage-sort-v1'],
@@ -7922,6 +8520,10 @@ const additionalAnswers: Record<string, string[]> = {
     'tondelier-autoriser-aeration-nocturne-creches-ecoles-v1',
   ],
   'sante-conditions-des-soignants': [
+    'hatchikian-reintegrer-soignants-suspendus-v1',
+    'hatchikian-proteger-prescription-pressions-conseil-ethique-v1',
+    'hatchikian-recruter-60000-soignants-trois-ans-v1',
+    'hatchikian-revaloriser-personnels-hopitaux-v1',
     'melenchon-plan-repos-compensateurs-gardes-astreintes-v1',
     'melenchon-plan-contrats-soignants-ratios-minimaux-v1',
     'melenchon-plan-indexation-tarifs-infirmiers-inflation-v1',
@@ -8022,7 +8624,44 @@ const additionalAnswers: Record<string, string[]> = {
   ],
   'travail-emploi-outre-mer': ['darboux-outre-mer-poles-technologiques-v1'],
   'europe-francophonie-cooperations': [
+    'ps-international-remplacer-accords-tutelle-afrique-francophone-v1',
     'darboux-outre-mer-campus-et-echanges-v1',
+  ],
+  'securite-protection-temoins-alertes': [
+    'hatchikian-statut-lanceurs-alerte-constitution-v1',
+    'hatchikian-fonds-temoins-publics-v1',
+    'hatchikian-saisine-citoyenne-abus-gestion-v1',
+  ],
+  'fiscalite-regles-nouveaux-impots': [
+    'hatchikian-supprimer-plus-400-niches-fiscales-v1',
+  ],
+  'fiscalite-transactions-financieres': ['hatchikian-ttf-elargie-2-v1'],
+  'numerique-vie-privee-donnees': [
+    'hatchikian-restreindre-fichiers-croises-v1',
+    'hatchikian-autorisation-judiciaire-donnees-biometriques-v1',
+    'hatchikian-acces-correction-effacement-donnees-etat-v1',
+    'hatchikian-autorite-nationale-protection-numerique-v1',
+  ],
+  'numerique-videosurveillance': [
+    'hatchikian-encadrer-cameras-intelligentes-reconnaissance-faciale-v1',
+    'hatchikian-retirer-cameras-publiques-hors-aeroports-sites-militaires-v1',
+  ],
+  'numerique-liberte-expression-moderation': [
+    'hatchikian-charte-liberte-numerique-constitution-v1',
+    'hatchikian-sanctionner-censure-politique-plateformes-v1',
+  ],
+  'institutions-parrainages-presidentiels': [
+    'hatchikian-parrainage-presidentielle-100000-electeurs-v1',
+  ],
+  'numerique-identite-numerique': [
+    'hatchikian-interdire-identifiant-numerique-central-v1',
+  ],
+  'numerique-transferts-internationaux': [
+    'hatchikian-interdire-delegation-donnees-prive-etranger-v1',
+  ],
+  'europe-israel-palestine': [
+    'ps-international-sanctionner-ministres-netanyahou-v1',
+    'ps-international-renforcer-institutions-palestiniennes-v1',
   ],
 };
 const scopedComplements: Record<string, Record<string, string>> = {
@@ -8339,6 +8978,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'La proposition concerne le partage des informations entre les professionnels qui interviennent dans les soins.',
   },
   'institutions-declenchement-referendum': {
+    'hatchikian-referendum-national-reorganisation-territoriale-v1':
+      'Il s’agit d’un référendum prévu pour ce projet territorial. Le passage ne reprend pas les règles de déclenchement des référendums nationaux.',
     'branco-voie-referendum-rupture-dans-six-mois-v1':
       'Cette proposition fixe un calendrier de consultation au début du mandat. Elle ne modifie pas à elle seule les modalités de déclenchement d’un référendum.',
     'attal-nov28-reforme-institutionnelle-referendum-v1':
@@ -8387,6 +9028,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Cette mesure facilite la transmission des entreprises productives. Le passage ne fixe pas de barème général de succession.',
   },
   'climat-prix-energie': {
+    'hatchikian-supprimer-cheque-energie-v1':
+      'La suppression du chèque modifie les aides aux ménages. La baisse annoncée des prix dépend de la renationalisation.',
     'ncho-carburant-120-v1':
       'Objectif de prix à la pompe après une baisse des taxes sur le carburant. La mesure ne fixe aucun tarif de gaz ou d’électricité.',
     'darboux-sortir-marche-europeen-energie-v1':
@@ -8525,6 +9168,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Benoît Mathieu demande de suivre les recommandations de la convention. Le passage ne choisit aucun horaire.',
   },
   'retraites-conditions-depart': {
+    'hatchikian-retraites-planchers-cotisation-v1':
+      'Deux seuils différents sont indiqués dans deux sous-sections du même chapitre.',
     'villepin-programme-proposition-162-v1':
       'Le candidat propose de permettre à chacun de choisir son âge de départ selon ses points et l’espérance de vie par métier. Le passage ne fixe ni âge minimum ni durée de cotisation.',
     'delmur-penibilite-depart-v1':
@@ -8557,10 +9202,16 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le passage propose d’examiner les difficultés financières des universités et de la recherche avant de fixer les moyens.',
   },
   'numerique-centres-de-calcul': {
+    'hatchikian-groupe-national-du-numerique-cloud-centres-donnees-v1':
+      'Le programme définit un opérateur public, sans fixer de norme environnementale ou technique.',
     'dubuisson-datacenters-souverains-outre-mer-v1':
       'Le texte traite de souveraineté et d’implantation des centres de données, notamment outre-mer.',
   },
   'institutions-liberte-medias': {
+    'hatchikian-fusion-audiovisuel-public-spi-v1':
+      'Le texte ne précise pas le statut de la mission patrimoniale de l’INA après la fusion.',
+    'hatchikian-temps-parole-candidats-medias-v1':
+      'Le programme ne désigne pas l’autorité de remplacement pour le contrôle des chaînes privées.',
     'ps-societe-interdire-controle-instituts-sondages-grands-groupes-prives-v1':
       'Le texte porte sur l’indépendance des instituts de sondage.',
     'becht-livre-developper-medias-publics-etranger-v1':
@@ -8595,6 +9246,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'L’accompagnement vise les personnes victimes de publications sexuelles sans consentement, dont les hypertrucages.',
   },
   'immigration-entree-sejour': {
+    'hatchikian-recruter-douanes-police-frontieres-techniciens-v1':
+      'Cette mesure concerne les moyens des contrôles aux frontières.',
     'tondelier-transfert-tutelle-ofpra-v1':
       'La proposition porte sur l’organisation administrative de l’asile.',
     'philippe-nov28-mettre-fin-a-ce-que-le-programme-appelle-lasile-a-vie-v1':
@@ -8635,6 +9288,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le passage concerne la réglementation environnementale des bâtiments neufs.',
   },
   'climat-sources-electricite': {
+    'hatchikian-biogaz-forestier-agricole-chauffage-communes-rurales-v1':
+      'La piste porte sur le chauffage des communes rurales.',
     'saforcada-charte-developper-chaleur-locale-et-moderniser-hydraulique-v1':
       'L’hydraulique fournit de l’électricité. Les autres techniques de cette mesure relèvent surtout de la production de chaleur.',
     'roussel-congres-associer-usagers-gestion-service-energie-v1':
@@ -8677,18 +9332,26 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'La mesure porte sur l’usage de l’espace public par les personnes sans abri. Elle ne précise ni le nombre de places ni les modalités d’hébergement.',
   },
   'institutions-controle-depense-publique': {
+    'hatchikian-registre-public-condamnations-haute-trahison-v1':
+      'Ce projet relève de la transparence sur les sanctions et restitutions.',
     'saforcada-charte-rapport-annuel-souverainete-debat-v1':
       'Ce rapport éclaire le contrôle des capacités et des engagements. Le financement détaillé relève d’un document distinct.',
     'delmur-recompenser-communes-depenses-budgetaires-v1':
       'Le texte propose un mécanisme de récompense pour les communes. Il ne désigne pas de nouvelle institution de contrôle des dépenses.',
   },
   'fiscalite-depenses-publiques': {
+    'hatchikian-loi-annuelle-souverainete-budgetaire-v1':
+      'Le programme définit une procédure budgétaire. Il ne fixe pas ici de réduction chiffrée.',
+    'hatchikian-budget-audiovisuel-public-25-v1':
+      'Plafond annoncé pour le service public de l’information ; le programme ne présente pas de trajectoire détaillée de dépenses.',
     'branco-voie-supprimer-niches-mecenat-v1':
       'Cette proposition touche une dépense fiscale plutôt qu’un poste de dépense budgétaire directe.',
     'delmur-financement-nouvelles-grandes-depenses-v1':
       'Le programme prévoit de rechercher un financement pour chaque grande dépense nouvelle. Il ne répartit pas l’effort de réduction entre les postes du budget.',
   },
   'travail-cotisations-salaires': {
+    'hatchikian-plafonner-remuneration-dirigeants-entreprises-publiques-v1':
+      'La mesure vise la rémunération des dirigeants des entreprises publiques.',
     'roussel-pcf-garantir-emplois-salaires-arcelormittal-dunkerque-v1':
       'Cette exigence de rémunération vise les salariés touchés par l’arrêt de la cokerie.',
     'tondelier-livret-reunir-conventions-collectives-metiers-ecologiques-v1':
@@ -8823,6 +9486,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Les mesures visent les œuvres et droits culturels. Le livret ne fixe pas le cadre de l’ensemble des systèmes d’IA.',
   },
   'numerique-services-publics': {
+    'hatchikian-agence-numerique-souverain-fusion-v1':
+      'La relation entre l’agence du chapitre 22 et la haute autorité du chapitre 41 n’est pas détaillée.',
     'tondelier-livret-limiter-visuels-ia-finances-publics-v1':
       'La proposition concerne la communication et les visuels des organismes financés par des fonds publics.',
   },
@@ -8893,6 +9558,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le programme évoque le retour de commerces de proximité parmi ses priorités pour les campagnes.',
   },
   'logement-regulation-loyers': {
+    'hatchikian-logement-social-sanctions-incivilites-v1':
+      'Le passage traite du maintien dans le parc social, pas du montant des loyers.',
     'tondelier-livret-limiter-locations-touristiques-littoral-v1':
       'La mesure encadre la disponibilité des logements en zone littorale tendue.',
   },
@@ -8905,6 +9572,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le parcours porte sur le contenu scolaire et les séjours éducatifs liés à la mer.',
   },
   'travail-commande-publique': {
+    'hatchikian-office-national-centraliser-achats-publics-v1':
+      'Le projet concerne l’organisation des marchés publics.',
     'retailleau-lr-commande-anticiper-rendre-visibles-achats-v1':
       'Cette proposition porte sur la programmation des achats.',
     'retailleau-lr-commande-mission-achats-premier-ministre-v1':
@@ -8977,10 +9646,14 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le cahier place cette enveloppe dans le volet régalien sans en détailler la répartition par service.',
   },
   'institutions-service-civique-obligatoire': {
+    'hatchikian-service-national-defense-volontaire-v1':
+      'Le programme décrit un dispositif volontaire.',
     'revillon-apreval-horizon-service-civique-universel-apres-automatisation-v1':
       'Le manifeste présente un horizon lié à l’automatisation. Il ne précise pas si ce service serait obligatoire.',
   },
   'climat-mobilite-collective': {
+    'hatchikian-sncf-unifiee-desendettee-publique-v1':
+      'Le projet porte sur l’organisation du groupe ferroviaire.',
     'kazib-travail-armement-v1':
       'Le passage propose d’affecter des crédits militaires aux services publics, dont des transports collectifs gratuits.',
     'labib-contester-ouverture-concurrence-bus-ile-de-france-v1':
@@ -9077,6 +9750,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Cette disposition vise la publication des avis plutôt que les règles d’accès à la haute fonction publique.',
   },
   'social-droits-familles-enfants': {
+    'hatchikian-plafonner-aides-trois-enfants-v1':
+      'Le chapitre donne un principe de plafonnement et présente des cas qui varient selon l’activité.',
     'melenchon-plan-consulter-enfants-amenagement-espaces-quils-frequentent-v1':
       'La mesure précise la place des enfants dans les décisions publiques qui les concernent.',
     'tondelier-fonds-100-millions-caisses-alimentaires-v1':
@@ -9087,6 +9762,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'La taxe est proposée au titre du financement de mesures alimentaires et sanitaires.',
   },
   'europe-solidarite-internationale': {
+    'hatchikian-retrait-fmi-banque-mondiale-v1':
+      'Retrait d’institutions de financement international ; le texte ne détaille pas les procédures de retrait.',
     'bouamrane-confier-liens-diplomatiques-fonctionnaires-binationaux-v1':
       'La proposition porte sur les relations bilatérales et le rôle des agents publics dans leur mise en œuvre.',
     'kazib-reparer-crimes-lies-domination-francaise-v1':
@@ -9129,6 +9806,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Il s’agit d’un mécanisme d’approvisionnement destiné à limiter la hausse des prix en période de crise.',
   },
   'education-recrutement-enseignants': {
+    'hatchikian-charte-neutralite-enseignants-v1':
+      'Engagement de neutralité attaché à l’entrée dans la fonction publique ; la charte ne précise pas de mode de recrutement.',
     'darboux-revaloriser-remuneration-et-formation-enseignants-v1':
       'La formation continue est précisée. Le passage ne fixe pas de mode de recrutement.',
     'philippe-complement-permettre-mobilite-carriere-enseignants-v1':
@@ -9153,6 +9832,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le passage concerne le risque associé aux garanties personnelles dans le financement d’une entreprise.',
   },
   'institutions-demarches-et-recours': {
+    'hatchikian-traduction-langue-signes-debats-publics-v1':
+      'Obligation de traduction des communications et des débats, au-delà des seules démarches administratives.',
     'becht-livre-formation-fonctionnaires-obligation-resultat-v1':
       'Le passage décrit la formation des agents et les obligations des services publics.',
     'renaissance-economie-limiter-mots-reglementaires-v1':
@@ -9205,6 +9886,26 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Cartographie des métiers et besoins destinée à préparer les recrutements du parcours d’immigration économique.',
     'darboux-accords-quotas-formation-travail-v1':
       'Piste de négociation avec les pays partenaires, sans quota national arrêté.',
+  },
+  'fiscalite-epargne-monnaie': {
+    'hatchikian-separer-franc-interieur-franc-international-v1':
+      'Cette fiche décrit l’organisation du change. Le passage ne fixe pas de garantie pour les dépôts des particuliers.',
+  },
+  'climat-matieres-premieres-recyclage': {
+    'hatchikian-compagnie-nationale-hydrocarbures-minerais-v1':
+      'La mesure concerne l’exploitation de ressources nationales, dont les minerais.',
+  },
+  'institutions-protection-patrimoine': {
+    'hatchikian-fonds-restauration-patrimoine-immobilier-v1':
+      'Les pages 71 et 101 donnent des noms différents au fonds et n’expliquent pas leur articulation. Le taux de 0,5 % concerne le premier volet seulement.',
+  },
+  'climat-puits-carbone': {
+    'hatchikian-interdire-export-bois-brut-non-transforme-v1':
+      'La proposition concerne la transformation du bois et les filières forestières. Le passage ne chiffre pas d’effet sur le stockage de carbone.',
+  },
+  'securite-detention-et-peines': {
+    'hatchikian-prescription-crimes-sexuels-mineurs-v1':
+      'Le texte n’explique pas l’articulation entre l’absence de prescription et le délai de quarante ans.',
   },
 };
 const searchTerms: Record<string, string> = {
