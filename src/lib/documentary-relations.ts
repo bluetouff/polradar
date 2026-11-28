@@ -6,7 +6,12 @@ import { voteCases } from './votes-data';
 import { questions, type QuestionProposalRelation } from './questions';
 
 export type DocumentaryNode = { id: string; type: string; url: string };
-type Reference = { id: string; url: string; passage: string };
+type Reference = {
+  id: string;
+  url: string;
+  passage: string;
+  publication?: string;
+};
 const endOfLifeQuestion = 'sante-aide-a-mourir';
 const endOfLifeLaw = 'loi-2026-794';
 const endOfLifeBallot = 'VTANR5L17V8280';
@@ -94,6 +99,7 @@ function buildRelations() {
         id: endOfLifeLaw,
         url: lawUrl,
         passage: 'Journal officiel du 19 août 2026 · articles 2 et 4',
+        publication: '2026-08-19',
       },
     ],
   });

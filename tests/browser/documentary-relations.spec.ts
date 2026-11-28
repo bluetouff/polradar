@@ -79,6 +79,18 @@ test('les relations publiées conservent les références, la date et la version
   );
   expect(relations).toContainEqual(
     expect.objectContaining({
+      id: 'comparaison-droit:sante-aide-a-mourir:loi-2026-794',
+      date: { type: 'promulgation', value: '2026-08-18' },
+      sources: [
+        expect.objectContaining({
+          url: 'https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054706877',
+          publication: '2026-08-19',
+        }),
+      ],
+    }),
+  );
+  expect(relations).toContainEqual(
+    expect.objectContaining({
       type: 'poste-budgetaire',
       date: expect.objectContaining({ type: 'relecture' }),
       sources: expect.arrayContaining([

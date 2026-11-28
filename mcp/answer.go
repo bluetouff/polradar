@@ -165,6 +165,7 @@ var (
 	answerID       = regexp.MustCompile(`\b[a-z0-9]+(?:-[a-z0-9]+)+\b`)
 	answerBallot   = regexp.MustCompile(`(?i)\b(?:VTANR5L(?:15|16|17)V[1-9][0-9]{0,5}|MTG-PL-[0-9]{4}-[0-9]{2}-[0-9]{2}-DEC-[1-9][0-9]{0,7})\b`)
 	answerISODate  = regexp.MustCompile(`\b[0-9]{4}-[0-9]{2}-[0-9]{2}\b`)
+	answerISOWords = regexp.MustCompile(`\b[0-9]{4} [0-9]{2} [0-9]{2}\b`)
 	answerLongDate = regexp.MustCompile(`\b([0-9]{1,2})(?:er)? ([a-z]+) ([0-9]{4})\b`)
 	answerVersion  = regexp.MustCompile(`\bversion[- ]([1-9][0-9]{0,5})\b`)
 	answerQuote    = regexp.MustCompile(`«([^»]+)»|"([^"]+)"`)
@@ -283,11 +284,16 @@ func answerIntent(text string, people []candidate, ballot string) string {
 		return "simulation"
 	case asksBrief(text) && ballot == "":
 		return "breve"
+	case asksLawPublication(text):
+		return "juridique"
 	case ballot != "" || answerHas(text, "scrutin", "scrutins", "a vote", "ont vote", "quels votes") ||
+		answerHas(text, "senat", "parlement europeen") && answerHas(text, "archive", "archives", "releve") &&
+			answerHas(text, "position", "positions", "vote", "votes", "seance") &&
+			(answerLongDate.MatchString(text) || answerISOWords.MatchString(text)) ||
 		answerHas(text, "parlement europeen") && answerEuropeanAmendment.MatchString(text) &&
 			answerHas(text, "voix", "adopte", "adoptee", "rejete", "rejetee"):
 		return "scrutin"
-	case answerHas(text, "sondage", "sondages", "scenarios", "terrain") || answerHas(text, "opinionway", "ifop", "ipsos"):
+	case answerHas(text, "sondage", "sondages", "scenarios", "terrain", "opinionway", "ifop", "ipsos") || asksNamedPollSample(text):
 		return "sondage"
 	case answerHas(text, "archive", "archives", "version", "evolution", "evolutions", "qu est ce qui a change", "qu est ce qui change", "ont change"):
 		return "historique"
@@ -353,7 +359,11 @@ func (c *snapshot) answer(a answerArgs) (any, bool, error) {
 	case "economie":
 		err = c.answerEconomy(&result, a.Question, topic)
 	case "juridique":
-		err = c.answerLaw(&result, topic)
+		if asksLawPublication(intentText) {
+			err = c.answerLawPublication(&result, a.Question, topic)
+		} else {
+			err = c.answerLaw(&result, topic)
+		}
 	case "historique":
 		err = c.answerHistory(&result, a.Question, topic, people)
 	case "verification":

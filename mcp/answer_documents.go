@@ -367,6 +367,10 @@ func (c *snapshot) answerComparison(result *documentaryAnswer, topic string, peo
 	explicit, requested, subject := c.comparisonSelection(question)
 	if requested != nil {
 		people, topic = explicit, subject
+	} else if len(people) == 2 {
+		if handled, err := c.answerSeparateProposals(result, question); handled || err != nil {
+			return err
+		}
 	}
 	coverage := &answerComparisonCoverage{Requested: requested, Identified: len(people)}
 	result.Coverage.Comparison = coverage
