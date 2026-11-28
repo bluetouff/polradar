@@ -573,6 +573,27 @@ const labels: Record<string, string> = {
 };
 const additions = [
   {
+    id: 'travail-independants-protection-patrimoine',
+    theme: 'travail',
+    title: 'Comment protéger le patrimoine des indépendants en difficulté ?',
+    terms:
+      'faillite indépendant travailleur non salarié dette sociale patrimoine personnel Urssaf',
+    versions: [
+      'retailleau-lci-proteger-patrimoine-independant-dette-sociale-v1',
+    ],
+  },
+  {
+    id: 'travail-statut-microentreprise',
+    theme: 'travail',
+    title: 'Quelles règles pour les micro-entreprises ?',
+    terms:
+      'micro entreprise microentreprise artisans autoentrepreneur statut embauche apprentissage garantie décennale',
+    versions: [
+      'retailleau-lci-appliquer-memes-regles-meme-metier-statuts-v1',
+      'retailleau-lci-reserver-microentreprise-demarrage-sans-embauche-v1',
+    ],
+  },
+  {
     id: 'fiscalite-controle-flux-capitaux',
     theme: 'fiscalite',
     title: 'Comment encadrer les transferts et investissements de capitaux ?',
@@ -2108,7 +2129,7 @@ const additions = [
       'seuils effectifs salariés entreprises employeur CSE comité économique social base de données économiques BDESE déclaration seuil',
     versions: [
       'retailleau-lr-normes-simplifier-nombre-elus-cse-v1',
-      'retailleau-lr-normes-generaliser-tese-cesu-paie-tpe-v1',
+      'retailleau-lr-normes-generaliser-tese-cesu-paie-tpe-v2',
       'retailleau-lr-normes-unifier-calcul-effectifs-sur-douze-mois-v1',
     ],
   },
@@ -4404,6 +4425,7 @@ interface Definition {
 }
 const additionalAnswers: Record<string, string[]> = {
   'retraites-conditions-depart': [
+    'retailleau-lci-indexer-age-retraite-esperance-de-vie-v1',
     'arthaud-retraites-tarbes-60-ans-37-5-annuites-v1',
     'zemmour-retraites-age-65-2032-v1',
     'herlin-retraite-choix-age-v1',
@@ -4468,6 +4490,8 @@ const additionalAnswers: Record<string, string[]> = {
     'groupe-rn-accroitre-production-nucleaire-2025-v1',
   ],
   'climat-prix-energie': [
+    'retailleau-lci-suspendre-cee-tant-que-carburants-chers-v1',
+    'retailleau-lci-baisser-electricite-equivalent-deux-mois-v1',
     'roussel-plafonner-carburants-1-euro-60-v1',
     'villepin-chronique-distribuer-cartes-chauffage-petites-communes-v1',
     'melenchon-plan-plafonner-marges-raffinage-carburants-v1',
@@ -4513,6 +4537,7 @@ const additionalAnswers: Record<string, string[]> = {
     'patriotes-quitter-le-marche-europeen-de-lelectricite-v2',
   ],
   'fiscalite-csg-salaires': [
+    'retailleau-lci-preserver-csg-crds-v1',
     'villepin-chronique-instaurer-taux-unique-csg-v1',
     'ecologistes-programme-rendre-csg-progressive-augmenter-un-point-v1',
     'saforcada-reduire-csg-salaires-deux-tranches-v2',
@@ -5290,6 +5315,7 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-moderniser-abattoirs-et-experimenter-unites-mobiles-v1',
   ],
   'travail-demarches-entreprises': [
+    'retailleau-lci-droit-erreur-entreprise-bonne-foi-v1',
     'hatchikian-guichet-unique-export-v1',
     'hatchikian-reduire-formulaires-petites-entreprises-v1',
     'hatchikian-guichet-entreprise-france-v1',
@@ -5310,7 +5336,7 @@ const additionalAnswers: Record<string, string[]> = {
     'branco-voie-accompagnement-declarations-agricoles-v1',
     'branco-voie-accelerer-permis-et-autorisations-agricoles-v1',
     'branco-voie-interdire-franchises-restauration-internationales-v1',
-    'retailleau-lr-industrie-relever-seuil-cse-reduit-v1',
+    'retailleau-lr-industrie-relever-seuil-cse-reduit-v2',
     'retailleau-lr-industrie-supprimer-bdese-moins-250-v1',
     'retailleau-lr-industrie-faire-voter-loi-annuelle-simplification-v1',
     'retailleau-lr-industrie-autorite-veto-normes-economiques-v1',
@@ -6435,7 +6461,7 @@ const additionalAnswers: Record<string, string[]> = {
     'renaissance-climat-forfait-mobilite-entreprises-cinquante-v1',
     'groupe-rn-france-entreprend-concerter-lissage-cotisations-sociales-v1',
     'place-publique-indexer-point-indice-fonction-publique-inflation-v1',
-    'retailleau-refondre-forfait-social-v1',
+    'retailleau-refondre-forfait-social-v2',
   ],
   'travail-representation': [
     'hatchikian-conseil-etat-salaries-citoyens-entreprises-publiques-v1',
@@ -6468,6 +6494,7 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-fin-subventions-syndicats-v1',
   ],
   'travail-acces-emploi': [
+    'retailleau-lci-concurrence-accompagnement-demandeurs-emploi-v1',
     'hatchikian-plan-500000-emplois-productifs-v1',
     'hatchikian-fusionner-france-travail-missions-locales-v1',
     'ncho-emploi-jeunes-outre-mer-v1',
@@ -6912,6 +6939,7 @@ const additionalAnswers: Record<string, string[]> = {
     'philippe-nov28-organiser-lintegration-autour-de-la-langue-francaise-du-travail-et-des-prin-v1',
   ],
   'immigration-entree-sejour': [
+    'lepen-lci-reims-depart-expiration-droits-chomage-travailleurs-etrangers-v1',
     'hatchikian-retrait-schengen-controles-systematiques-v1',
     'hatchikian-ministere-souverainete-territoriale-v1',
     'hatchikian-zones-attente-asile-consulats-ambassades-v1',
@@ -7380,6 +7408,8 @@ const additionalAnswers: Record<string, string[]> = {
     'renaissance-imposer-la-transparence-des-salaires-dans-les-offres-demploi-v1',
   ],
   'fiscalite-entreprises': [
+    'retailleau-lci-reserve-benefice-investissement-tpe-v1',
+    'retailleau-lci-taxe-fonciere-baux-commerciaux-v1',
     'hatchikian-incitations-fiscales-production-biens-strategiques-v1',
     'hatchikian-interdire-dividendes-prives-activites-interet-general-v1',
     'hatchikian-baisser-fiscalite-energie-producteurs-v1',
@@ -7656,6 +7686,8 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-creer-suivi-academique-reforme-lycees-professionnels-v1',
   ],
   'travail-formation-professionnelle': [
+    'retailleau-lci-formation-courte-avant-embauche-engagement-v1',
+    'retailleau-lci-remunerer-organismes-formation-selon-resultats-v1',
     'ps-egalite-revaloriser-personnels-petite-enfance-v1',
     'roussel-renforcer-formation-cybersecurite-travailleurs-v1',
     'equinoxe-detail-certifications-metiers-avenir-v1',
@@ -7712,6 +7744,7 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-developper-bail-reel-solidaire-a-grande-echelle-v1',
   ],
   'fiscalite-ecologique': [
+    'retailleau-lci-financer-transition-credit-impot-plutot-que-cee-v1',
     'hatchikian-taxe-compensatoire-carbone-importations-v1',
     'darboux-incitations-fiscales-entreprises-ecoresponsables-v1',
     'tondelier-sante-environnementale-taxe-recherche-environnementale-v1',
@@ -9284,7 +9317,7 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le passage précise le ministère auquel Éric Zemmour confierait cette politique.',
   },
   'logement-performance-energetique': {
-    'retailleau-reporter-paliers-re2020-2028-2031-v1':
+    'retailleau-reporter-paliers-re2020-2028-2031-v2':
       'Le passage concerne la réglementation environnementale des bâtiments neufs.',
   },
   'climat-sources-electricite': {
@@ -9340,6 +9373,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le texte propose un mécanisme de récompense pour les communes. Il ne désigne pas de nouvelle institution de contrôle des dépenses.',
   },
   'fiscalite-depenses-publiques': {
+    'retailleau-lci-collectif-budgetaire-ete-election-v1':
+      'Cette proposition précise le calendrier du premier ajustement budgétaire. La trajectoire de dépenses figure dans les mesures budgétaires du candidat.',
     'hatchikian-loi-annuelle-souverainete-budgetaire-v1':
       'Le programme définit une procédure budgétaire. Il ne fixe pas ici de réduction chiffrée.',
     'hatchikian-budget-audiovisuel-public-25-v1':
@@ -9906,6 +9941,14 @@ const scopedComplements: Record<string, Record<string, string>> = {
   'securite-detention-et-peines': {
     'hatchikian-prescription-crimes-sexuels-mineurs-v1':
       'Le texte n’explique pas l’articulation entre l’absence de prescription et le délai de quarante ans.',
+  },
+  'agriculture-controles-exploitations': {
+    'dupont-aignan-sauvetage-moratoire-normes-agricoles-ue-v1':
+      'Le moratoire concerne les obligations réglementaires des exploitants. La proposition ne précise pas ses effets sur les contrôles.',
+  },
+  'agriculture-aides-pac': {
+    'dupont-aignan-sauvetage-reduire-delais-versement-aides-v1':
+      'Le communiqué vise les aides agricoles sans préciser les dispositifs concernés.',
   },
 };
 const searchTerms: Record<string, string> = {
