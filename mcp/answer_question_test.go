@@ -105,3 +105,37 @@ func TestPublishedAnswerQuestionDossiers(t *testing.T) {
 		})
 	}
 }
+
+func TestPublishedAnswerOutreMerTravel(t *testing.T) {
+	data := &store{root: publishedSite(t)}
+	c, err := data.load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	const id = "lepen-outremer-aller-retour-hexagone"
+	at, ok := c.byID[id]
+	if !ok || c.Measures[at].Revision < 2 {
+		t.Skip("édition antérieure au dossier sur le prix des trajets")
+	}
+	h := handler(data, openUsage(t.TempDir(), time.Now()))
+	for _, question := range []string{
+		"Que propose Marine Le Pen pour les billets d’avion entre les outre-mer et l’Hexagone ?",
+		"Quel est le prix des billets d’avion entre les outre-mer et la métropole proposé par Marine Le Pen ?",
+	} {
+		t.Run(question, func(t *testing.T) {
+			got := answerThroughTransports(t, h, question, c.commit)
+			expectComparisonFields(t, got.Data, map[string]any{
+				"/etat":                               "documente",
+				"/couverture/url":                     site + "/questions/mobilite-prix-trajets-outre-mer/#candidat-lepen",
+				"/resultats/0/id":                     id,
+				"/resultats/0/versionId":              id + "-v2",
+				"/resultats/0/sources/0/id":           "lepen-conference-outremer-20261127-509",
+				"/resultats/0/relation/qualification": "reponse",
+			})
+		})
+	}
+	t.Run("trajet différent", func(t *testing.T) {
+		got := answerThroughTransports(t, h, "Que propose Marine Le Pen sur le prix des billets d’avion entre Paris et Lyon ?", c.commit)
+		expectComparisonFields(t, got.Data, map[string]any{"/etat": "sans-resultat", "/resultats": []any{}})
+	})
+}
