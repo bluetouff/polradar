@@ -4,7 +4,7 @@ import comptes from '../../src/data/comptes-presidentielle-2022.json' with { typ
 import candidateRows from '../../src/data/candidates.json' with { type: 'json' };
 
 const candidates = candidateRows.filter((candidate) => !candidate.withdrawnOn);
-const csgDossiers = 8;
+const csgDossiers = 9;
 
 test('la recherche CSG, les documents examinés et les absences sont distincts', async ({
   page,
@@ -39,6 +39,9 @@ test('la recherche CSG, les documents examinés et les absences sont distincts',
   );
   await expect(page.locator('.q-answer')).toHaveCount(csgDossiers);
   await expect(page.locator('#candidat-lisnard')).toContainText('6,6 %');
+  await expect(page.locator('#candidat-tondelier')).toContainText(
+    'Rendre la CSG progressive',
+  );
   await expect(page.locator('#candidat-bouamrane')).toContainText(
     'salaire médian',
   );
