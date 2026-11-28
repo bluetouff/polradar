@@ -7176,6 +7176,26 @@
         "measureIds": [
           "roussel-jeunesse-degeler-indice-revaloriser-enseignants"
         ]
+      },
+      {
+        "id": "roussel-guides-taille-classe-plan-jeunesse",
+        "title": "Réduire la taille des classes à 18–19 élèves au primaire, 22–23 au collège et 26–27 au lycée général et technologique",
+        "measureIds": ["roussel-guides-taille-classe-plan-jeunesse"]
+      },
+      {
+        "id": "roussel-remplacer-professeurs-absents-24h",
+        "title": "Remplacer les professeurs absents en 24 heures",
+        "measureIds": ["roussel-remplacer-professeurs-absents-24h"]
+      },
+      {
+        "id": "roussel-equiper-les-ateliers-des-lycees-professionnels",
+        "title": "Installer ou rénover les ateliers de formation dans les lycées professionnels",
+        "measureIds": ["roussel-equiper-les-ateliers-des-lycees-professionnels"]
+      },
+      {
+        "id": "roussel-publier-statistiques-refus-admission-superieur",
+        "title": "Publier les chiffres des refus d’admission dans le supérieur",
+        "measureIds": ["roussel-publier-statistiques-refus-admission-superieur"]
       }
     ]
   },
@@ -10783,7 +10803,7 @@
     "sourceId": "lepen-orleans-2026",
     "perimeter": "Passages vérifiés · Marine Le Pen · discours de campagne à Orléans",
     "unit": "passage",
-    "checked": "2026-11-26",
+    "checked": "2026-11-28",
     "units": [
       {
         "id": "relecture-2026-11-26-1",
@@ -10829,6 +10849,13 @@
         "title": "La présidence · contrôle du gouvernement",
         "measureIds": [
           "lepen-renforcer-controle-parlementaire-application-lois"
+        ]
+      },
+      {
+        "id": "lepen-inscrire-principe-communaute-nationale-constitution",
+        "title": "Inscrire le principe d’une communauté nationale unique dans la Constitution",
+        "measureIds": [
+          "lepen-inscrire-principe-communaute-nationale-constitution"
         ]
       }
     ]
@@ -43013,6 +43040,805 @@
         "title": "Ouvrir un revenu d’autonomie aux jeunes de 18 à 25 ans",
         "measureIds": [
           "ps-ouvrir-un-revenu-dautonomie-aux-jeunes-de-18-a-25-ans"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "ps-projet-2027-securites",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "ps-securites-leasing-electriques-occasion-zfe",
+        "title": "Inclure les véhicules électriques d’occasion dans le leasing social proposé pour les ménages concernés par les ZFE",
+        "measureIds": ["ps-securites-leasing-electriques-occasion-zfe"]
+      },
+      {
+        "id": "ps-securites-doubler-pistes-cyclables-2030",
+        "title": "Viser le doublement des pistes cyclables d’ici 2030 dans les zones les plus polluées",
+        "measureIds": ["ps-securites-doubler-pistes-cyclables-2030"]
+      },
+      {
+        "id": "ps-securites-interdire-plastiques-usage-unique-2030",
+        "title": "Interdire tous les plastiques à usage unique d’ici 2030",
+        "measureIds": ["ps-securites-interdire-plastiques-usage-unique-2030"]
+      },
+      {
+        "id": "ps-securites-taxer-emballages-non-recyclables-euro-kilo",
+        "title": "Taxer à un euro par kilo les emballages non recyclables",
+        "measureIds": [
+          "ps-securites-taxer-emballages-non-recyclables-euro-kilo"
+        ]
+      },
+      {
+        "id": "ps-securites-filtres-microplastiques-stations-epuration-2030",
+        "title": "Équiper toutes les stations d’épuration de filtres à microplastiques d’ici 2030",
+        "measureIds": [
+          "ps-securites-filtres-microplastiques-stations-epuration-2030"
+        ]
+      },
+      {
+        "id": "ps-securites-vegetaliser-zones-tampons-moitie-rivieres",
+        "title": "Créer des bandes végétalisées le long de la moitié des rivières d’ici 2030",
+        "measureIds": ["ps-securites-vegetaliser-zones-tampons-moitie-rivieres"]
+      },
+      {
+        "id": "ps-securites-interdire-epandage-boues-metaux-lourds",
+        "title": "Interdire l’épandage de boues industrielles contenant des métaux lourds",
+        "measureIds": ["ps-securites-interdire-epandage-boues-metaux-lourds"]
+      },
+      {
+        "id": "ps-securites-score-sante-substances-toxiques",
+        "title": "Afficher un score de santé sur plusieurs catégories de produits de consommation",
+        "measureIds": ["ps-securites-score-sante-substances-toxiques"]
+      },
+      {
+        "id": "ps-securites-interdire-perturbateurs-produits-vulnerables",
+        "title": "Interdire les perturbateurs endocriniens dans les produits destinés aux femmes enceintes, aux bébés et aux adolescents",
+        "measureIds": [
+          "ps-securites-interdire-perturbateurs-produits-vulnerables"
+        ]
+      },
+      {
+        "id": "ps-securites-registre-national-cancers-zones-exposees",
+        "title": "Créer un registre national des cancers et renforcer la surveillance dans les zones exposées",
+        "measureIds": ["ps-securites-registre-national-cancers-zones-exposees"]
+      },
+      {
+        "id": "ps-securites-depister-pfas-cartographie-contaminations",
+        "title": "Dépister les expositions aux PFAS et cartographier les zones contaminées",
+        "measureIds": ["ps-securites-depister-pfas-cartographie-contaminations"]
+      },
+      {
+        "id": "ps-securites-fonds-depollution-alternatives-pfas",
+        "title": "Créer un fonds public de dépollution et de développement d’alternatives aux PFAS",
+        "measureIds": ["ps-securites-fonds-depollution-alternatives-pfas"]
+      },
+      {
+        "id": "ps-securites-declaration-et-registre-emissions-pfas",
+        "title": "Imposer la déclaration des émissions de PFAS et les inscrire dans un registre public",
+        "measureIds": ["ps-securites-declaration-et-registre-emissions-pfas"]
+      },
+      {
+        "id": "ps-securites-publier-bilan-pollution-entreprises",
+        "title": "Obliger les entreprises à publier un bilan de leurs pollutions",
+        "measureIds": ["ps-securites-publier-bilan-pollution-entreprises"]
+      },
+      {
+        "id": "ps-securites-reconnaitre-maladies-expositions-toxiques-travail",
+        "title": "Reconnaître le lien entre certaines maladies et l’exposition professionnelle à des substances toxiques",
+        "measureIds": [
+          "ps-securites-reconnaitre-maladies-expositions-toxiques-travail"
+        ]
+      },
+      {
+        "id": "ps-securites-fonds-securite-climatique-dommages-non-assurables",
+        "title": "Créer un fonds de sécurité climatique couvrant les risques environnementaux",
+        "measureIds": [
+          "ps-securites-fonds-securite-climatique-dommages-non-assurables"
+        ]
+      },
+      {
+        "id": "ps-securites-fiscalite-carbone-progressive-fonds-securite",
+        "title": "Financer le fonds de sécurité climatique par une fiscalité carbone progressive",
+        "measureIds": [
+          "ps-securites-fiscalite-carbone-progressive-fonds-securite"
+        ]
+      },
+      {
+        "id": "ps-securites-adapter-priorite-ecoles-hopitaux-creches",
+        "title": "Adapter en priorité les établissements scolaires, de soins et d’accueil au dérèglement climatique",
+        "measureIds": ["ps-securites-adapter-priorite-ecoles-hopitaux-creches"]
+      },
+      {
+        "id": "ps-securites-reconnaitre-sargasses-catastrophe-naturelle",
+        "title": "Reconnaître les échouages de sargasses comme catastrophes naturelles",
+        "measureIds": [
+          "ps-securites-reconnaitre-sargasses-catastrophe-naturelle"
+        ]
+      },
+      {
+        "id": "ps-securites-rendez-vous-prevention-55-75-ans",
+        "title": "Créer des rendez-vous de prévention à 55 ans et à 75 ans",
+        "measureIds": ["ps-securites-rendez-vous-prevention-55-75-ans"]
+      },
+      {
+        "id": "ps-securites-inclure-aide-seniors-missions-poste",
+        "title": "Inclure l’aide aux personnes âgées dans les missions de service public de La Poste",
+        "measureIds": ["ps-securites-inclure-aide-seniors-missions-poste"]
+      },
+      {
+        "id": "ps-securites-financer-colocations-seniors-intermediation",
+        "title": "Financer les colocations de personnes âgées par l’intermédiation locative",
+        "measureIds": [
+          "ps-securites-financer-colocations-seniors-intermediation"
+        ]
+      },
+      {
+        "id": "ps-securites-etendre-ma-prime-adapt-logements-prives-sociaux",
+        "title": "Étendre MaPrimeAdapt’ aux logements privés et sociaux à plus grande échelle",
+        "measureIds": [
+          "ps-securites-etendre-ma-prime-adapt-logements-prives-sociaux"
+        ]
+      },
+      {
+        "id": "ps-securites-prescription-aides-techniques-ergotherapeutes",
+        "title": "Permettre aux ergothérapeutes de prescrire des aides techniques",
+        "measureIds": [
+          "ps-securites-prescription-aides-techniques-ergotherapeutes"
+        ]
+      },
+      {
+        "id": "ps-securites-maisons-departementales-guichet-autonomie",
+        "title": "Faire des maisons départementales de l’autonomie un guichet unique",
+        "measureIds": ["ps-securites-maisons-departementales-guichet-autonomie"]
+      },
+      {
+        "id": "ps-securites-tarif-socle-aide-domicile-et-reste-a-charge",
+        "title": "Fixer un tarif socle pour l’aide à domicile et réduire le reste à charge",
+        "measureIds": [
+          "ps-securites-tarif-socle-aide-domicile-et-reste-a-charge"
+        ]
+      },
+      {
+        "id": "ps-securites-places-accueil-temporaire-ehpad-repit",
+        "title": "Créer des possibilités d’accueil temporaire en EHPAD pour le répit des aidants",
+        "measureIds": ["ps-securites-places-accueil-temporaire-ehpad-repit"]
+      },
+      {
+        "id": "ps-securites-moduler-tarifs-ehpad-selon-revenus",
+        "title": "Moduler la tarification des EHPAD selon les revenus des résidents",
+        "measureIds": ["ps-securites-moduler-tarifs-ehpad-selon-revenus"]
+      },
+      {
+        "id": "ps-securites-statut-proche-aidant-droits-travail-repit",
+        "title": "Créer un statut pour les proches aidants",
+        "measureIds": ["ps-securites-statut-proche-aidant-droits-travail-repit"]
+      },
+      {
+        "id": "ps-securites-dotation-police-municipale-gardes-champetres",
+        "title": "Aider les communes qui souhaitent développer une police municipale",
+        "measureIds": [
+          "ps-securites-dotation-police-municipale-gardes-champetres"
+        ]
+      },
+      {
+        "id": "ps-securites-maintien-ordre-desescalade-libertes",
+        "title": "Réorienter le maintien de l’ordre vers la désescalade",
+        "measureIds": ["ps-securites-maintien-ordre-desescalade-libertes"]
+      },
+      {
+        "id": "ps-securites-modifier-loi-usage-armes-refus-obtemperer",
+        "title": "Réviser les conditions légales d’usage des armes lors d’un refus d’obtempérer",
+        "measureIds": ["ps-securites-modifier-loi-usage-armes-refus-obtemperer"]
+      },
+      {
+        "id": "ps-securites-revoir-indemnites-policiers-gendarmes",
+        "title": "Réformer les indemnités des policiers et gendarmes pour écarter la politique du chiffre",
+        "measureIds": ["ps-securites-revoir-indemnites-policiers-gendarmes"]
+      },
+      {
+        "id": "ps-securites-fonds-national-prevention-delinquance",
+        "title": "Créer un fonds national pour financer la prévention locale de la délinquance",
+        "measureIds": ["ps-securites-fonds-national-prevention-delinquance"]
+      },
+      {
+        "id": "ps-securites-affecter-avoirs-trafiquants-prevention-addictions",
+        "title": "Affecter les avoirs saisis des trafiquants à la prévention des addictions",
+        "measureIds": [
+          "ps-securites-affecter-avoirs-trafiquants-prevention-addictions"
+        ]
+      },
+      {
+        "id": "ps-securites-renseignement-dedie-criminalite-organisee",
+        "title": "Créer un service de renseignement consacré à la criminalité organisée",
+        "measureIds": ["ps-securites-renseignement-dedie-criminalite-organisee"]
+      },
+      {
+        "id": "ps-securites-proteger-repentis-narcotrafic",
+        "title": "Créer un dispositif de protection des personnes qui quittent un réseau de narcotrafic et coopèrent avec les autorités",
+        "measureIds": ["ps-securites-proteger-repentis-narcotrafic"]
+      },
+      {
+        "id": "ps-securites-reformer-aide-juridictionnelle-toute-procedure",
+        "title": "Réformer l’aide juridictionnelle pour garantir l’accès à la justice et à la défense à tous les stades",
+        "measureIds": [
+          "ps-securites-reformer-aide-juridictionnelle-toute-procedure"
+        ]
+      },
+      {
+        "id": "ps-securites-abroger-loi-attal-justice-mineurs-2025",
+        "title": "Abroger la loi Attal de 2025 sur la justice des mineurs",
+        "measureIds": ["ps-securites-abroger-loi-attal-justice-mineurs-2025"]
+      },
+      {
+        "id": "ps-securites-avis-conforme-csm-nomination-magistrats-parquet",
+        "title": "Soumettre la nomination de tous les magistrats du parquet à un avis conforme du CSM",
+        "measureIds": [
+          "ps-securites-avis-conforme-csm-nomination-magistrats-parquet"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "ps-projet-refaire-societe",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "ps-societe-rsa-automatique-inconditionnel",
+        "title": "Rendre le RSA automatique et inconditionnel",
+        "measureIds": ["ps-societe-rsa-automatique-inconditionnel"]
+      },
+      {
+        "id": "ps-societe-interdire-frais-bancaires-rsa-jeunes-precaires",
+        "title": "Interdire les frais bancaires pour les allocataires du RSA et les jeunes en situation de précarité",
+        "measureIds": [
+          "ps-societe-interdire-frais-bancaires-rsa-jeunes-precaires"
+        ]
+      },
+      {
+        "id": "ps-societe-interdire-credit-renouvelable",
+        "title": "Interdire le crédit renouvelable",
+        "measureIds": ["ps-societe-interdire-credit-renouvelable"]
+      },
+      {
+        "id": "ps-societe-objectifs-minimums-hebergement-urgence-communes",
+        "title": "Fixer des objectifs minimaux d’hébergement d’urgence aux communes ou intercommunalités",
+        "measureIds": [
+          "ps-societe-objectifs-minimums-hebergement-urgence-communes"
+        ]
+      },
+      {
+        "id": "ps-societe-sanctionner-retards-aides-droits-non-respectes",
+        "title": "Sanctionner les administrations qui versent en retard des aides dues ou méconnaissent les droits des usagers",
+        "measureIds": [
+          "ps-societe-sanctionner-retards-aides-droits-non-respectes"
+        ]
+      },
+      {
+        "id": "ps-societe-taxe-amazon-soutenir-livre-librairies",
+        "title": "Taxer Amazon pour soutenir le secteur du livre",
+        "measureIds": ["ps-societe-taxe-amazon-soutenir-livre-librairies"]
+      },
+      {
+        "id": "ps-societe-supprimer-tarification-dynamique-culture-sport",
+        "title": "Refuser les tarifs qui évoluent avec la demande dans la culture et le sport",
+        "measureIds": [
+          "ps-societe-supprimer-tarification-dynamique-culture-sport"
+        ]
+      },
+      {
+        "id": "ps-societe-presumer-entrainement-ia-oeuvres-droit-auteur",
+        "title": "Présumer l’usage d’œuvres protégées pour l’entraînement des plateformes d’IA",
+        "measureIds": [
+          "ps-societe-presumer-entrainement-ia-oeuvres-droit-auteur"
+        ]
+      },
+      {
+        "id": "ps-societe-imposer-etiquetage-contenus-generes-ia",
+        "title": "Imposer l’étiquetage des contenus générés par l’intelligence artificielle",
+        "measureIds": ["ps-societe-imposer-etiquetage-contenus-generes-ia"]
+      },
+      {
+        "id": "ps-societe-inscrire-un-pour-cent-sport-urbanisme",
+        "title": "Inscrire un « 1 % sport » dans le code de l’urbanisme",
+        "measureIds": ["ps-societe-inscrire-un-pour-cent-sport-urbanisme"]
+      },
+      {
+        "id": "ps-societe-conditionner-subventions-sport-diffusion-en-clair-femmes",
+        "title": "Conditionner les aides publiques aux événements sportifs à la diffusion en clair d’autant d’épreuves féminines",
+        "measureIds": [
+          "ps-societe-conditionner-subventions-sport-diffusion-en-clair-femmes"
+        ]
+      },
+      {
+        "id": "ps-societe-module-obligatoire-racisme-antisemitisme-islamophobie",
+        "title": "Rendre obligatoire un module de sensibilisation au racisme, à l’antisémitisme et à l’islamophobie",
+        "measureIds": [
+          "ps-societe-module-obligatoire-racisme-antisemitisme-islamophobie"
+        ]
+      },
+      {
+        "id": "ps-societe-elargir-actions-groupe-associations-discriminations",
+        "title": "Élargir l’accès aux actions de groupe pour les associations qui luttent contre les discriminations",
+        "measureIds": [
+          "ps-societe-elargir-actions-groupe-associations-discriminations"
+        ]
+      },
+      {
+        "id": "ps-societe-converger-prestations-sociales-mayotte",
+        "title": "Aligner les montants et conditions d’accès aux prestations sociales à Mayotte",
+        "measureIds": ["ps-societe-converger-prestations-sociales-mayotte"]
+      },
+      {
+        "id": "ps-societe-statut-protecteur-participants-tires-au-sort",
+        "title": "Donner un statut protecteur aux citoyens tirés au sort pour un dispositif délibératif public",
+        "measureIds": [
+          "ps-societe-statut-protecteur-participants-tires-au-sort"
+        ]
+      },
+      {
+        "id": "ps-societe-vote-par-correspondance-et-sur-trois-jours",
+        "title": "Autoriser le vote par correspondance et organiser le scrutin sur trois jours",
+        "measureIds": ["ps-societe-vote-par-correspondance-et-sur-trois-jours"]
+      },
+      {
+        "id": "ps-societe-abaisser-age-droit-vote-16-ans",
+        "title": "Abaisser l’âge du droit de vote à 16 ans",
+        "measureIds": ["ps-societe-abaisser-age-droit-vote-16-ans"]
+      },
+      {
+        "id": "ps-societe-ouvrir-vote-local-etrangers-extra-europeens",
+        "title": "Ouvrir le droit de vote aux étrangers extra-européens aux élections locales",
+        "measureIds": ["ps-societe-ouvrir-vote-local-etrangers-extra-europeens"]
+      },
+      {
+        "id": "ps-societe-invalider-scrutin-vote-blanc-majoritaire",
+        "title": "Annuler le résultat d’un scrutin si le vote blanc dépasse la moitié des suffrages exprimés",
+        "measureIds": ["ps-societe-invalider-scrutin-vote-blanc-majoritaire"]
+      },
+      {
+        "id": "ps-societe-parrainages-mixtes-250-elus-150000-citoyens",
+        "title": "Demander 250 parrainages d’élus et 150 000 parrainages citoyens pour la présidentielle",
+        "measureIds": ["ps-societe-parrainages-mixtes-250-elus-150000-citoyens"]
+      },
+      {
+        "id": "ps-societe-seuil-rip-un-million-signatures",
+        "title": "Abaisser à un million le nombre de signatures exigé pour le référendum d’initiative partagée",
+        "measureIds": ["ps-societe-seuil-rip-un-million-signatures"]
+      },
+      {
+        "id": "ps-societe-interdire-controle-instituts-sondages-grands-groupes-prives",
+        "title": "Interdire aux grands groupes privés de détenir des instituts de sondage",
+        "measureIds": [
+          "ps-societe-interdire-controle-instituts-sondages-grands-groupes-prives"
+        ]
+      },
+      {
+        "id": "ps-societe-remplacer-cese-conseil-societe-civile-150-citoyens",
+        "title": "Transformer le CESE en conseil de la société civile avec 150 citoyens tirés au sort",
+        "measureIds": [
+          "ps-societe-remplacer-cese-conseil-societe-civile-150-citoyens"
+        ]
+      },
+      {
+        "id": "ps-societe-droit-amendement-citoyen",
+        "title": "Créer un droit d’amendement citoyen",
+        "measureIds": ["ps-societe-droit-amendement-citoyen"]
+      },
+      {
+        "id": "ps-societe-debat-vote-resolution-avant-conseil-europeen",
+        "title": "Organiser un débat et un vote de résolution au Parlement avant chaque Conseil européen",
+        "measureIds": [
+          "ps-societe-debat-vote-resolution-avant-conseil-europeen"
+        ]
+      },
+      {
+        "id": "ps-societe-supprimer-cour-justice-republique",
+        "title": "Supprimer la Cour de justice de la République",
+        "measureIds": ["ps-societe-supprimer-cour-justice-republique"]
+      },
+      {
+        "id": "ps-societe-controle-parlementaire-constitution-etats-urgence",
+        "title": "Inscrire dans la Constitution un contrôle parlementaire renforcé des états d’urgence",
+        "measureIds": [
+          "ps-societe-controle-parlementaire-constitution-etats-urgence"
+        ]
+      },
+      {
+        "id": "ps-societe-empecher-ministres-ineligibles",
+        "title": "Interdire la nomination de ministres frappés d’une peine d’inéligibilité",
+        "measureIds": ["ps-societe-empecher-ministres-ineligibles"]
+      },
+      {
+        "id": "ps-societe-rendre-ineligibles-elus-condamnes-corruption",
+        "title": "Rendre inéligibles les élus condamnés pour corruption ou manquement à la probité",
+        "measureIds": [
+          "ps-societe-rendre-ineligibles-elus-condamnes-corruption"
+        ]
+      },
+      {
+        "id": "ps-societe-financer-audiovisuel-public-contribution-progressive-revenus",
+        "title": "Financer l’audiovisuel public par une contribution universelle et progressive selon les revenus",
+        "measureIds": [
+          "ps-societe-financer-audiovisuel-public-contribution-progressive-revenus"
+        ]
+      },
+      {
+        "id": "ps-societe-conditionner-aides-medias-independance-editoriale",
+        "title": "Conditionner les aides publiques aux médias à des garanties d’indépendance éditoriale",
+        "measureIds": [
+          "ps-societe-conditionner-aides-medias-independance-editoriale"
+        ]
+      },
+      {
+        "id": "ps-societe-delit-trafic-influence-matiere-presse",
+        "title": "Créer un délit de trafic d’influence dans la presse",
+        "measureIds": ["ps-societe-delit-trafic-influence-matiere-presse"]
+      },
+      {
+        "id": "ps-societe-conseils-presse-moitie-salaries-journalistes",
+        "title": "Réserver la moitié des sièges des conseils d’administration des entreprises de presse aux salariés",
+        "measureIds": [
+          "ps-societe-conseils-presse-moitie-salaries-journalistes"
+        ]
+      },
+      {
+        "id": "ps-societe-rendre-opposables-chartes-independance-redactions",
+        "title": "Rendre juridiquement opposables les chartes d’indépendance des rédactions",
+        "measureIds": [
+          "ps-societe-rendre-opposables-chartes-independance-redactions"
+        ]
+      },
+      {
+        "id": "ps-societe-arcom-resiliation-apres-trois-mises-en-demeure",
+        "title": "Permettre à l’Arcom de résilier la convention d’un média après trois mises en demeure en trois ans",
+        "measureIds": [
+          "ps-societe-arcom-resiliation-apres-trois-mises-en-demeure"
+        ]
+      },
+      {
+        "id": "ps-societe-politique-interne-protection-liberte-academique",
+        "title": "Imposer une politique de protection de la liberté académique dans les organismes de recherche",
+        "measureIds": [
+          "ps-societe-politique-interne-protection-liberte-academique"
+        ]
+      },
+      {
+        "id": "ps-societe-creer-contribution-territoriale-universelle",
+        "title": "Créer une contribution territoriale universelle pour financer les collectivités",
+        "measureIds": ["ps-societe-creer-contribution-territoriale-universelle"]
+      },
+      {
+        "id": "ps-societe-etendre-pouvoir-reglementaire-executifs-locaux",
+        "title": "Étendre le pouvoir réglementaire des exécutifs locaux",
+        "measureIds": [
+          "ps-societe-etendre-pouvoir-reglementaire-executifs-locaux"
+        ]
+      },
+      {
+        "id": "ps-societe-ratifier-charte-langues-regionales-et-modifier-constitution",
+        "title": "Ratifier la Charte européenne des langues régionales et modifier l’article 2 de la Constitution",
+        "measureIds": [
+          "ps-societe-ratifier-charte-langues-regionales-et-modifier-constitution"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "pcf-carburants-campagne-septembre-2026",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "roussel-plafonner-carburants-1-euro-60",
+        "title": "Bloquer le prix des carburants à 1,60 € le litre",
+        "measureIds": ["roussel-plafonner-carburants-1-euro-60"]
+      }
+    ]
+  },
+  {
+    "sourceId": "pcf-reponse-declaration-18-octobre-2026",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "roussel-plafonner-carburants-1-euro-60",
+        "title": "Bloquer le prix des carburants à 1,60 € le litre",
+        "measureIds": ["roussel-plafonner-carburants-1-euro-60"]
+      },
+      {
+        "id": "roussel-conference-sociale-organisations-jeunesse",
+        "title": "Associer les organisations de jeunesse à une conférence sociale avec des engagements chiffrés et datés",
+        "measureIds": ["roussel-conference-sociale-organisations-jeunesse"]
+      }
+    ]
+  },
+  {
+    "sourceId": "pcf-mobilisation-14-octobre-2026",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "roussel-refuser-hausse-defense-7-milliards-plf2027",
+        "title": "Refuser une hausse de 7 milliards d’euros du budget militaire pour 2027",
+        "measureIds": ["roussel-refuser-hausse-defense-7-milliards-plf2027"]
+      },
+      {
+        "id": "roussel-creer-200000-emplois-services-publics-industrie",
+        "title": "Créer 200 000 emplois dans les services publics et l’industrie",
+        "measureIds": [
+          "roussel-creer-200000-emplois-services-publics-industrie"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "pcf-protection-sociale-hospitaliere-2026",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "roussel-prevoyance-protection-sociale-fonction-publique-hospitaliere",
+        "title": "Intégrer des garanties immédiates de prévoyance à la protection complémentaire des agents hospitaliers",
+        "measureIds": [
+          "roussel-prevoyance-protection-sociale-fonction-publique-hospitaliere"
+        ]
+      },
+      {
+        "id": "roussel-financer-protection-sociale-hospitaliere-plfss-2027",
+        "title": "Financer nationalement la protection complémentaire des agents hospitaliers dans le PLFSS 2027",
+        "measureIds": [
+          "roussel-financer-protection-sociale-hospitaliere-plfss-2027"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "roussel-rtl-automobile-production-france-20261014",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "roussel-subventionner-vehicules-produits-et-assembles-en-france",
+        "title": "Réserver les subventions aux véhicules intégralement produits et assemblés en France",
+        "measureIds": [
+          "roussel-subventionner-vehicules-produits-et-assembles-en-france"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "roussel-pcf-chateaubriant-20261018",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "roussel-enquete-parlementaire-maintien-ordre-manifestations-automne-2026",
+        "title": "Ouvrir une enquête parlementaire sur les violences et le maintien de l’ordre lors des manifestations de l’automne 2026",
+        "measureIds": [
+          "roussel-enquete-parlementaire-maintien-ordre-manifestations-automne-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "pcf-securite-numerique",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "roussel-budget-securite-numerique-dix-pour-cent",
+        "title": "Porter à 10 % la part du budget consacrée à la sécurité dans les organisations défaillantes",
+        "measureIds": ["roussel-budget-securite-numerique-dix-pour-cent"]
+      },
+      {
+        "id": "roussel-renforcer-formation-cybersecurite-travailleurs",
+        "title": "Renforcer la formation des travailleurs à la cybersécurité",
+        "measureIds": ["roussel-renforcer-formation-cybersecurite-travailleurs"]
+      }
+    ]
+  },
+  {
+    "sourceId": "pcf-roussel-recherche-ia",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "roussel-soutenir-presomption-exploitation-oeuvres-par-ia",
+        "title": "Soutenir une présomption d’exploitation des contenus culturels par les fournisseurs d’IA",
+        "measureIds": [
+          "roussel-soutenir-presomption-exploitation-oeuvres-par-ia"
+        ]
+      },
+      {
+        "id": "roussel-former-les-enseignants-a-intelligence-artificielle",
+        "title": "Déployer une formation des enseignants à l’intelligence artificielle",
+        "measureIds": [
+          "roussel-former-les-enseignants-a-intelligence-artificielle"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "senat-presomption-contenus-culturels-ia-2025",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "roussel-soutenir-presomption-exploitation-oeuvres-par-ia",
+        "title": "Soutenir une présomption d’exploitation des contenus culturels par les fournisseurs d’IA",
+        "measureIds": [
+          "roussel-soutenir-presomption-exploitation-oeuvres-par-ia"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "villepin-chronique-paix",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "villepin-chronique-immunite-effective-membres-cpi",
+        "title": "Protéger les membres de la Cour pénale internationale par une immunité effective",
+        "measureIds": ["villepin-chronique-immunite-effective-membres-cpi"]
+      },
+      {
+        "id": "villepin-chronique-reformer-architecture-financiere-bretton-woods",
+        "title": "Réformer les institutions financières issues de Bretton Woods",
+        "measureIds": [
+          "villepin-chronique-reformer-architecture-financiere-bretton-woods"
+        ]
+      },
+      {
+        "id": "villepin-chronique-cadre-onu-sortie-impasse-a-gaza",
+        "title": "Confier à l’ONU et à son Conseil de sécurité une initiative pour Gaza",
+        "measureIds": ["villepin-chronique-cadre-onu-sortie-impasse-a-gaza"]
+      },
+      {
+        "id": "villepin-chronique-conditionner-clauses-favorables-accord-israel",
+        "title": "Conditionner le maintien des clauses favorables de l’accord d’association avec Israël",
+        "measureIds": [
+          "villepin-chronique-conditionner-clauses-favorables-accord-israel"
+        ]
+      },
+      {
+        "id": "villepin-chronique-defendre-cessez-feu-durable-ukraine",
+        "title": "Défendre avec les Européens un cessez-le-feu durable en Ukraine",
+        "measureIds": ["villepin-chronique-defendre-cessez-feu-durable-ukraine"]
+      },
+      {
+        "id": "villepin-chronique-renoncer-modeles-ia-hors-seuils-danger",
+        "title": "Empêcher le développement ou le déploiement de modèles d’IA dépassant des seuils de danger",
+        "measureIds": [
+          "villepin-chronique-renoncer-modeles-ia-hors-seuils-danger"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "villepin-chronique-paix-civile",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "villepin-chronique-etats-generaux-communes-six-mois",
+        "title": "Organiser des états généraux de la République dans chaque commune pendant six mois",
+        "measureIds": ["villepin-chronique-etats-generaux-communes-six-mois"]
+      },
+      {
+        "id": "villepin-chronique-accord-anticrise-entre-candidats",
+        "title": "Inviter les partis et candidats à une plateforme commune anticrise",
+        "measureIds": ["villepin-chronique-accord-anticrise-entre-candidats"]
+      },
+      {
+        "id": "villepin-chronique-plan-urgence-fonctionnement-lycees",
+        "title": "Lancer un plan d’urgence pour les emplois du temps, les remplacements et les bâtiments des lycées",
+        "measureIds": ["villepin-chronique-plan-urgence-fonctionnement-lycees"]
+      },
+      {
+        "id": "villepin-chronique-distribuer-cartes-chauffage-petites-communes",
+        "title": "Distribuer des cartes de chauffage dans les communes de moins de 3 500 habitants",
+        "measureIds": [
+          "villepin-chronique-distribuer-cartes-chauffage-petites-communes"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "retailleau-tf1-route-nationale-22-novembre",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-tf1-sortir-college-unique",
+        "title": "Sortir du collège unique",
+        "measureIds": ["retailleau-tf1-sortir-college-unique"]
+      },
+      {
+        "id": "retailleau-tf1-preapprentissage-classe-quatrieme",
+        "title": "Proposer le préapprentissage dès la classe de quatrième",
+        "measureIds": ["retailleau-tf1-preapprentissage-classe-quatrieme"]
+      },
+      {
+        "id": "retailleau-tf1-aide-embauche-apprenti-6000-tpe-pme",
+        "title": "Porter à 6 000 euros l’aide à l’embauche d’un apprenti dans les TPE et PME",
+        "measureIds": ["retailleau-tf1-aide-embauche-apprenti-6000-tpe-pme"]
+      }
+    ]
+  },
+  {
+    "sourceId": "retailleau-mesure-36",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-tf1-aide-embauche-apprenti-6000-tpe-pme",
+        "title": "Porter à 6 000 euros l’aide à l’embauche d’un apprenti dans les TPE et PME",
+        "measureIds": ["retailleau-tf1-aide-embauche-apprenti-6000-tpe-pme"]
+      }
+    ]
+  },
+  {
+    "sourceId": "retailleau-afp-enseignement-superieur-27-novembre",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-afp-20261127-selection-entree-universite",
+        "title": "Sélectionner les étudiants à l’entrée de la première année universitaire",
+        "measureIds": ["retailleau-afp-20261127-selection-entree-universite"]
+      },
+      {
+        "id": "retailleau-afp-20261127-remplacer-parcoursup-plateforme-transparente",
+        "title": "Remplacer Parcoursup par une plateforme d’admission aux critères transparents",
+        "measureIds": [
+          "retailleau-afp-20261127-remplacer-parcoursup-plateforme-transparente"
+        ]
+      },
+      {
+        "id": "retailleau-afp-20261127-annee-preparation-licence",
+        "title": "Proposer une année de préparation à la licence aux bacheliers les plus fragiles",
+        "measureIds": ["retailleau-afp-20261127-annee-preparation-licence"]
+      },
+      {
+        "id": "retailleau-afp-20261127-droits-inscription-1000-licence-2500-master",
+        "title": "Fixer les frais d’inscription à 1 000 € en licence et 2 500 € en master",
+        "measureIds": [
+          "retailleau-afp-20261127-droits-inscription-1000-licence-2500-master"
+        ]
+      },
+      {
+        "id": "retailleau-afp-20261127-reviser-bareme-bourses-classes-moyennes",
+        "title": "Réviser le barème des bourses étudiantes pour les classes moyennes",
+        "measureIds": [
+          "retailleau-afp-20261127-reviser-bareme-bourses-classes-moyennes"
+        ]
+      },
+      {
+        "id": "retailleau-afp-20261127-viser-200000-etudiants-etrangers",
+        "title": "Ramener le nombre d’étudiants étrangers à 200 000",
+        "measureIds": [
+          "retailleau-afp-20261127-viser-200000-etudiants-etrangers"
         ]
       }
     ]
