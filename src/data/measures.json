@@ -1554,9 +1554,9 @@
     "parentId": "retailleau-retraites",
     "candidate": "retailleau",
     "theme": "retraites",
-    "revision": 2,
+    "revision": 3,
     "title": "Ouverture des droits à 63 ans, taux plein à 65 ans",
-    "description": "Distinguer l’âge d’ouverture des droits et celui du taux plein garanti.",
+    "description": "Bruno Retailleau distingue l’ouverture des droits à partir de 63 ans et le taux plein garanti à 65 ans. Sur LCI, il annonce une décote de 7 % en cas de départ à 63 ans.",
     "beneficiaries": "Assurés concernés par le projet de réforme des retraites.",
     "timing": null,
     "financing": null,
@@ -1579,13 +1579,17 @@
     "amounts": [],
     "sourceRefs": [
       {
+        "sourceId": "retailleau-lci-patrons-youtube-3807",
+        "locator": "1:03:27–1:04:07, départ à 63 ans, décote et taux plein à 65 ans."
+      },
+      {
         "sourceId": "retailleau-pension",
         "locator": "Mesure 108, ouverture des droits et taux plein garanti"
       }
     ],
     "scope": "campagne",
     "edition": "Campagne 2027",
-    "checked": "2026-11-17"
+    "checked": "2026-11-28"
   },
   {
     "id": "retailleau-retraites-2",
@@ -4834,9 +4838,9 @@
     "parentId": "retailleau-fiscalite",
     "candidate": "retailleau",
     "theme": "fiscalite",
-    "revision": 1,
+    "revision": 2,
     "title": "Supprimer cent règles pénalisant les entreprises",
-    "description": "Abolir les cent règles présentées comme les plus pénalisantes pour les entreprises.",
+    "description": "Bruno Retailleau veut supprimer les cent règles qu’il présente comme les plus pénalisantes pour les entreprises. Sur LCI, il annonce une ordonnance dès la première semaine de son mandat.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
@@ -4844,13 +4848,17 @@
     "amounts": [],
     "sourceRefs": [
       {
+        "sourceId": "retailleau-lci-patrons-youtube-2438",
+        "locator": "40:38–40:51, calendrier et voie de suppression des cent règles."
+      },
+      {
         "sourceId": "retailleau-entreprises",
         "locator": "Mesure 30 : règles applicables aux entreprises"
       }
     ],
     "scope": "campagne",
     "edition": "Campagne présidentielle 2027",
-    "checked": "2026-11-17"
+    "checked": "2026-11-28"
   },
   {
     "id": "retailleau-education-voie-pro",
@@ -17724,7 +17732,7 @@
     "parentId": "retailleau-travail",
     "candidate": "retailleau",
     "theme": "travail",
-    "revision": 1,
+    "revision": 2,
     "title": "Supprimer les charges dès la première heure supplémentaire",
     "description": "Bruno Retailleau propose d’annuler les charges dès la première heure supplémentaire travaillée. Dans le débat, il avance un gain possible allant jusqu’à 300 € par mois.",
     "beneficiaries": null,
@@ -17734,13 +17742,17 @@
     "amounts": [],
     "sourceRefs": [
       {
+        "sourceId": "retailleau-lci-patrons-youtube-375",
+        "locator": "De 6:15 à 6:33. Absence de cotisations sociales pour le salarié et l’entreprise et d’impôt pour le salarié dès la première heure supplémentaire."
+      },
+      {
         "sourceId": "lci-restos-debat-16-novembre",
         "locator": "Direct du 16 novembre, 20 h 34 (heure de Paris), intervention de Bruno Retailleau."
       }
     ],
     "scope": "campagne",
     "edition": "Présidentielle 2027 · débat LCI et Restos du Cœur du 16 novembre 2026",
-    "checked": "2026-11-20"
+    "checked": "2026-11-28"
   },
   {
     "id": "lepen-minima-sociaux-inflation",
@@ -17770,9 +17782,9 @@
     "parentId": "lepen-travail-prises-de-position",
     "candidate": "lepen",
     "theme": "travail",
-    "revision": 2,
+    "revision": 3,
     "title": "Augmenter la rémunération des apprentis et l’aide aux employeurs",
-    "description": "Marine Le Pen souhaite revaloriser la rémunération des apprentis. Le 26 novembre à Reims, elle détaille une aide supplémentaire qu’elle partagerait à parts égales entre l’entreprise formatrice et l’apprenti ou l’alternant. Elle fonde son calcul sur le coût d’un lycéen ou d’un étudiant et module le montant selon l’âge. La période à laquelle s’appliquent les montants oraux reste à préciser.",
+    "description": "Marine Le Pen souhaite revaloriser la rémunération des apprentis. Le 25 novembre à Reims, elle détaille une aide supplémentaire qu’elle partagerait à parts égales entre l’entreprise formatrice et l’apprenti ou l’alternant. Elle fonde son calcul sur le coût d’un lycéen ou d’un étudiant et module le montant selon l’âge. La période à laquelle s’appliquent les montants oraux reste à préciser.",
     "beneficiaries": "Apprentis, alternants et entreprises formatrices.",
     "timing": null,
     "financing": null,
@@ -17780,17 +17792,21 @@
     "amounts": [],
     "sourceRefs": [
       {
-        "sourceId": "lci-restos-debat-16-novembre",
-        "locator": "Direct du 16 novembre, 21 h 41 (heure de Paris), intervention de Marine Le Pen."
-      },
-      {
         "sourceId": "lepen-u2p-reims-2026-aide-apprentis",
         "locator": "37:13 à 38:05 · Répartition de l’aide entre l’apprenti et l’employeur"
+      },
+      {
+        "sourceId": "lci-u2p-reims-direct-2026",
+        "locator": "Annonce par le diffuseur de l’émission du mercredi 25 novembre à 21 h."
+      },
+      {
+        "sourceId": "lci-restos-debat-16-novembre",
+        "locator": "Direct du 16 novembre, 21 h 41 (heure de Paris), intervention de Marine Le Pen."
       }
     ],
     "scope": "campagne",
     "edition": "Présidentielle 2027 · débat LCI et Restos du Cœur du 16 novembre 2026",
-    "checked": "2026-11-27"
+    "checked": "2026-11-28"
   },
   {
     "id": "lepen-prime-etudiante",
@@ -28942,9 +28958,9 @@
     "parentId": "groupe-rn-fiscalite",
     "candidate": "lepen",
     "theme": "fiscalite",
-    "revision": 3,
+    "revision": 4,
     "title": "Supprimer la cotisation foncière des entreprises",
-    "description": "Le contre-budget du groupe RN supprime la CFE dans son volet consacré aux impôts de production. Marine Le Pen confirme personnellement la suppression le 26 novembre à Reims. Elle chiffre le gain à 3 milliards d’euros pour les entreprises sans préciser la période de ce montant dans le passage.",
+    "description": "Le contre-budget du groupe RN supprime la CFE dans son volet consacré aux impôts de production. Marine Le Pen confirme personnellement la suppression le 25 novembre à Reims. Elle chiffre le gain à 3 milliards d’euros pour les entreprises sans préciser la période de ce montant dans le passage.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
@@ -28952,18 +28968,22 @@
     "amounts": [],
     "sourceRefs": [
       {
+        "sourceId": "lepen-u2p-reims-2026-cfe-impots-production",
+        "locator": "48:51 à 50:06 · Cotisation foncière et baisse annoncée des impôts de production"
+      },
+      {
+        "sourceId": "lci-u2p-reims-direct-2026",
+        "locator": "Annonce par le diffuseur de l’émission du mercredi 25 novembre à 21 h."
+      },
+      {
         "sourceId": "groupe-rn-contre-budget-2027",
         "locator": "PDF, page 12. Repère : Supprimer la cotisation foncière des entreprises.",
         "fragment": "page=12"
-      },
-      {
-        "sourceId": "lepen-u2p-reims-2026-cfe-impots-production",
-        "locator": "48:51 à 50:06 · Cotisation foncière et baisse annoncée des impôts de production"
       }
     ],
     "scope": "parti",
     "edition": "Contre-budget parlementaire 2027, dossier d’octobre 2026",
-    "checked": "2026-11-27",
+    "checked": "2026-11-28",
     "partyAuthor": "Groupe Rassemblement national"
   },
   {
@@ -31756,7 +31776,7 @@
     "parentId": "retailleau-travail",
     "candidate": "retailleau",
     "theme": "travail",
-    "revision": 1,
+    "revision": 2,
     "title": "Partager la baisse des cotisations entre salariés et employeurs",
     "description": "Sur les 30 milliards d’euros d’allégements annuels proposés, la moitié reviendrait aux salariés. Le candidat chiffre le gain au salaire médian à environ 500 euros nets par an.",
     "beneficiaries": null,
@@ -31766,13 +31786,17 @@
     "amounts": [],
     "sourceRefs": [
       {
+        "sourceId": "retailleau-lci-patrons-youtube-266",
+        "locator": "De 4:26 à 4:52. Baisse des cotisations des employeurs et des salariés, gain au salaire médian et montant global."
+      },
+      {
         "sourceId": "retailleau-mesure-24",
         "locator": "Mesure n° 24 du projet, rubrique « Travail »."
       }
     ],
     "scope": "campagne",
     "edition": "Projet présidentiel de Bruno Retailleau",
-    "checked": "2026-11-24"
+    "checked": "2026-11-28"
   },
   {
     "id": "retailleau-regrouper-trois-prestations-dans-un-revenu-dincitation-a-lactivite",
@@ -31802,7 +31826,7 @@
     "parentId": "retailleau-social-programme",
     "candidate": "retailleau",
     "theme": "social",
-    "revision": 1,
+    "revision": 2,
     "title": "Rassembler les aides non contributives sur un compte individuel",
     "description": "Le total serait soumis à un plafond national fixé à 70 % du SMIC par le projet.",
     "beneficiaries": null,
@@ -31812,20 +31836,24 @@
     "amounts": [],
     "sourceRefs": [
       {
+        "sourceId": "retailleau-lci-patrons-youtube-300",
+        "locator": "De 5:00 à 5:21. Plafond de 70 % du SMIC. Le passage ne détaille pas les prestations soumises au plafond."
+      },
+      {
         "sourceId": "retailleau-mesure-28",
         "locator": "Mesure n° 28 du projet, rubrique « Travail »."
       }
     ],
     "scope": "campagne",
     "edition": "Projet présidentiel de Bruno Retailleau",
-    "checked": "2026-11-24"
+    "checked": "2026-11-28"
   },
   {
     "id": "retailleau-mettre-fin-a-lindemnisation-apres-trois-offres-raisonnables-refusees",
     "parentId": "retailleau-travail",
     "candidate": "retailleau",
     "theme": "travail",
-    "revision": 1,
+    "revision": 2,
     "title": "Mettre fin à l’indemnisation après trois offres raisonnables refusées",
     "description": "La réforme de l’assurance chômage proposée modifierait aussi la prise en charge des ruptures conventionnelles.",
     "beneficiaries": null,
@@ -31835,13 +31863,17 @@
     "amounts": [],
     "sourceRefs": [
       {
+        "sourceId": "retailleau-lci-patrons-youtube-1779",
+        "locator": "De 29:39 à 30:56. Le débat évoque deux ou trois refus d’offres raisonnables. La fiche principale retient le seuil de trois du projet écrit."
+      },
+      {
         "sourceId": "retailleau-mesure-29",
         "locator": "Mesure n° 29 du projet, rubrique « Travail »."
       }
     ],
     "scope": "campagne",
     "edition": "Projet présidentiel de Bruno Retailleau",
-    "checked": "2026-11-24"
+    "checked": "2026-11-28"
   },
   {
     "id": "retailleau-chiffrer-le-cout-des-nouvelles-regles-pour-les-entreprises",
@@ -31871,7 +31903,7 @@
     "parentId": "retailleau-fiscalite",
     "candidate": "retailleau",
     "theme": "fiscalite",
-    "revision": 1,
+    "revision": 2,
     "title": "Reporter les droits sur la transmission d’une entreprise toujours en activité",
     "description": "Le montant des droits serait fixé lors de la transmission. Leur paiement interviendrait à la cession.",
     "beneficiaries": null,
@@ -31881,13 +31913,17 @@
     "amounts": [],
     "sourceRefs": [
       {
+        "sourceId": "retailleau-lci-patrons-youtube-4370",
+        "locator": "1:12:50–1:13:38, maintien du pacte Dutreil et paiement de l’impôt différé jusqu’à une cession."
+      },
+      {
         "sourceId": "retailleau-mesure-33",
         "locator": "Mesure n° 33 du projet, rubrique « Entreprises »."
       }
     ],
     "scope": "campagne",
     "edition": "Projet présidentiel de Bruno Retailleau",
-    "checked": "2026-11-24"
+    "checked": "2026-11-28"
   },
   {
     "id": "retailleau-reorienter-les-aides-a-lapprentissage-vers-les-filieres-prioritaires",
@@ -76569,15 +76605,23 @@
     "parentId": "lepen-programme-2027-fiscalite",
     "candidate": "lepen",
     "theme": "fiscalite",
-    "revision": 1,
-    "title": "Renforcer le pacte Dutreil",
-    "description": "La campagne annonce un renforcement de ce régime fiscal de transmission d’entreprise dans son plan de compétitivité.",
+    "revision": 2,
+    "title": "Exonérer entièrement la transmission d’une entreprise conservée dix ans",
+    "description": "Marine Le Pen annonce une exonération de 100 % au titre du pacte Dutreil. Elle la conditionne à la conservation de l’entreprise pendant les dix années suivantes, sans cession, fermeture ou délocalisation.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
     "metrics": [],
     "amounts": [],
     "sourceRefs": [
+      {
+        "sourceId": "lepen-u2p-reims-2026-6215",
+        "locator": "1:43:35–1:44:13, exonération de 100 % et maintien pendant dix ans."
+      },
+      {
+        "sourceId": "lci-u2p-reims-direct-2026",
+        "locator": "Annonce par le diffuseur de l’émission du mercredi 25 novembre à 21 h."
+      },
       {
         "sourceId": "lepen-plan-redressement-budgetaire-2026",
         "locator": "plan de redressement budgétaire · fiscalité",
@@ -76586,7 +76630,7 @@
     ],
     "scope": "campagne",
     "edition": "Campagne présidentielle 2027 · Marine Le Pen",
-    "checked": "2026-11-25"
+    "checked": "2026-11-28"
   },
   {
     "id": "philippe-creer-reserves-civiles-communales",
@@ -83715,7 +83759,7 @@
     "parentId": "retailleau-travail",
     "candidate": "retailleau",
     "theme": "travail",
-    "revision": 1,
+    "revision": 2,
     "title": "Laisser négocier les horaires de travail dans l’entreprise",
     "description": "Lors de son échange avec des entrepreneurs sur LCI, Bruno Retailleau propose de desserrer le cadre national des 35 heures pour que salariés et employeur négocient des horaires adaptés à leur activité.",
     "beneficiaries": null,
@@ -83725,13 +83769,17 @@
     "amounts": [],
     "sourceRefs": [
       {
+        "sourceId": "retailleau-lci-patrons-youtube-571",
+        "locator": "De 9:31 à 10:03. Aménagement des horaires par discussion entre salarié et employeur, après sortie du cadre des 35 heures."
+      },
+      {
         "sourceId": "retailleau-lci-patrons",
         "locator": "Échange sur le coût du travail et la négociation des horaires dans les entreprises"
       }
     ],
     "scope": "campagne",
     "edition": "Entretien de campagne du 20 novembre 2026",
-    "checked": "2026-11-25"
+    "checked": "2026-11-28"
   },
   {
     "id": "roussel-semaine-32-heures-horizon",
@@ -103864,9 +103912,9 @@
     "parentId": "lepen-programme-2027-fiscalite",
     "candidate": "lepen",
     "theme": "fiscalite",
-    "revision": 2,
+    "revision": 3,
     "title": "Baisser les impôts de production",
-    "description": "Le plan écrit présente une baisse de 20 milliards d’euros. À Reims, le 26 novembre, Marine Le Pen évoque 18 milliards d’euros pour la baisse des impôts de production, en citant la CFE, la CVAE et la C3S. L’intervention laisse à préciser la période et le périmètre qui expliqueraient l’écart entre les deux montants.",
+    "description": "Le plan écrit présente une baisse de 20 milliards d’euros. À Reims, le 25 novembre, Marine Le Pen évoque 18 milliards d’euros pour la baisse des impôts de production, en citant la CFE, la CVAE et la C3S. L’intervention laisse à préciser la période et le périmètre qui expliqueraient l’écart entre les deux montants.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
@@ -103874,18 +103922,22 @@
     "amounts": [],
     "sourceRefs": [
       {
+        "sourceId": "lepen-u2p-reims-2026-cfe-impots-production",
+        "locator": "48:51 à 50:06 · Cotisation foncière et baisse annoncée des impôts de production"
+      },
+      {
+        "sourceId": "lci-u2p-reims-direct-2026",
+        "locator": "Annonce par le diffuseur de l’émission du mercredi 25 novembre à 21 h."
+      },
+      {
         "sourceId": "lepen-plan-redressement-budgetaire-2026",
         "locator": "Compétitivité des entreprises",
         "fragment": ":~:text=20%20milliards%20de%20baisse%20des%20imp%C3%B4ts%20de%20production"
-      },
-      {
-        "sourceId": "lepen-u2p-reims-2026-cfe-impots-production",
-        "locator": "48:51 à 50:06 · Cotisation foncière et baisse annoncée des impôts de production"
       }
     ],
     "scope": "campagne",
     "edition": "Plan de redressement budgétaire du 6 octobre 2026",
-    "checked": "2026-11-27"
+    "checked": "2026-11-28"
   },
   {
     "id": "lepen-suramortissement-150-robotisation",
@@ -126360,7 +126412,7 @@
     "parentId": "lepen-programme-2027-education",
     "candidate": "lepen",
     "theme": "education",
-    "revision": 1,
+    "revision": 2,
     "title": "Ouvrir les voies professionnelle et technologique dès la 4e",
     "description": "Marine Le Pen propose un collège modulaire. Les filières professionnelles et technologiques seraient ouvertes à tous les élèves dès la classe de quatrième. Elle lie cette réforme à l’acquisition des apprentissages fondamentaux en amont.",
     "beneficiaries": "Élèves de collège à partir de la 4e.",
@@ -126375,15 +126427,15 @@
       }
     ],
     "scope": "campagne",
-    "edition": "Échange avec l’U2P à Reims, 26 novembre 2026",
-    "checked": "2026-11-27"
+    "edition": "Échange avec l’U2P à Reims, 25 novembre 2026",
+    "checked": "2026-11-28"
   },
   {
     "id": "lepen-limiter-aides-alternance-bac-plus-trois",
     "parentId": "lepen-travail-prises-de-position",
     "candidate": "lepen",
     "theme": "travail",
-    "revision": 1,
+    "revision": 2,
     "title": "Recentrer les aides à l’alternance jusqu’à bac + 3",
     "description": "Marine Le Pen veut limiter les aides à l’alternance au niveau bac + 3, inclus. Elle présente ce recentrage comme le financement du soutien supplémentaire aux apprentis et aux employeurs. Les dispositions applicables aux contrats en cours restent à préciser.",
     "beneficiaries": "Apprentis, alternants et entreprises formatrices.",
@@ -126398,15 +126450,15 @@
       }
     ],
     "scope": "campagne",
-    "edition": "Échange avec l’U2P à Reims, 26 novembre 2026",
-    "checked": "2026-11-27"
+    "edition": "Échange avec l’U2P à Reims, 25 novembre 2026",
+    "checked": "2026-11-28"
   },
   {
     "id": "lepen-instaurer-cinq-tranches-impot-sur-les-societes",
     "parentId": "lepen-programme-2027-fiscalite",
     "candidate": "lepen",
     "theme": "fiscalite",
-    "revision": 1,
+    "revision": 2,
     "title": "Créer un impôt sur les sociétés progressif en cinq tranches",
     "description": "Marine Le Pen veut remplacer le barème de l’impôt sur les sociétés par cinq tranches progressives pour alléger l’impôt des très petites entreprises. Dans l’échange qui suit, elle envisage une tranche supérieure au taux actuel et propose de supprimer la contribution exceptionnelle des grandes entreprises. Les taux et les seuils des cinq tranches restent à préciser.",
     "beneficiaries": "Entreprises assujetties à l’impôt sur les sociétés, avec un allégement recherché pour les TPE.",
@@ -126425,8 +126477,8 @@
       }
     ],
     "scope": "campagne",
-    "edition": "Échange avec l’U2P à Reims, 26 novembre 2026",
-    "checked": "2026-11-27"
+    "edition": "Échange avec l’U2P à Reims, 25 novembre 2026",
+    "checked": "2026-11-28"
   },
   {
     "id": "melenchon-revaloriser-salaires-personnels-creches",
@@ -168166,15 +168218,19 @@
     "candidate": "retailleau",
     "theme": "fiscalite",
     "parentId": "retailleau-fiscalite",
-    "revision": 1,
-    "title": "Refondre le forfait social",
-    "description": "Bruno Retailleau prévoit une refonte du forfait social parmi les baisses d’impôts et prélèvements annoncées pour les entreprises et l’évalue à 2,8 milliards d’euros dans ce document.",
+    "revision": 2,
+    "title": "Supprimer le forfait social sur la participation et l’intéressement",
+    "description": "Dans son projet, Bruno Retailleau chiffre la refonte du forfait social à 2,8 milliards d’euros. Sur LCI, il précise vouloir supprimer le prélèvement au taux de 20 % évoqué pour des sommes d’intéressement ou de participation, afin d’en favoriser le versement et l’épargne retraite.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
     "metrics": [],
     "amounts": [],
     "sourceRefs": [
+      {
+        "sourceId": "retailleau-lci-patrons-youtube-3954",
+        "locator": "1:05:54–1:06:21, suppression du forfait social au bénéfice de l’intéressement et de la participation."
+      },
       {
         "sourceId": "retailleau-projet-2027-019",
         "locator": "Section « L’engagement »"
@@ -169017,7 +169073,7 @@
     "candidate": "retailleau",
     "theme": "logement",
     "parentId": "retailleau-logement",
-    "revision": 1,
+    "revision": 2,
     "title": "Reporter les paliers de la réglementation environnementale des bâtiments de 2028 et 2031",
     "description": "Lors du grand oral du bâtiment, Bruno Retailleau annonce vouloir reporter les deux prochains paliers de la réglementation RE2020.",
     "beneficiaries": null,
@@ -169026,6 +169082,10 @@
     "metrics": [],
     "amounts": [],
     "sourceRefs": [
+      {
+        "sourceId": "retailleau-lci-patrons-youtube-2431",
+        "locator": "40:31–40:39, maintien de l’annonce sur les paliers RE2020 de 2028 et 2031."
+      },
       {
         "sourceId": "retailleau-ffb-2026-166",
         "locator": "2:46–2:56 · réponse de Bruno Retailleau"
@@ -198214,15 +198274,19 @@
     "candidate": "retailleau",
     "theme": "travail",
     "parentId": "lr-agriculture-foncier-contrats",
-    "revision": 1,
+    "revision": 2,
     "title": "Relever de 11 à 50 salariés le seuil de mise en place du CSE",
-    "description": "Le document prévoit de retirer le comité social et économique dans sa forme réduite pour les entreprises de 11 à 49 salariés, avec une exception possible par accord d’entreprise.",
+    "description": "La note des Républicains prévoit de retirer le comité social et économique dans sa forme réduite pour les entreprises de 11 à 49 salariés, avec une exception possible par accord d’entreprise. Sur LCI, Bruno Retailleau dit vouloir fixer à 50 salariés le seuil de mise en place d’un CSE.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
     "metrics": [],
     "amounts": [],
     "sourceRefs": [
+      {
+        "sourceId": "retailleau-lci-patrons-youtube-2450",
+        "locator": "40:50–41:05, seuils d’effectif et mise en place d’un comité social et économique à cinquante salariés."
+      },
       {
         "sourceId": "lr-livret-industrie",
         "locator": "p. 10, proposition 1, tableau des dix exemples, ligne 5.",
@@ -199192,15 +199256,19 @@
     "candidate": "retailleau",
     "theme": "travail",
     "parentId": "lr-agriculture-foncier-contrats",
-    "revision": 1,
+    "revision": 2,
     "title": "Généraliser le TESE ou le CESU comme déclaration et paiement pour les très petites entreprises",
-    "description": "La note vise les entreprises de moins de onze salariés et veut employer ces dispositifs comme mode unique de déclaration et de paiement libératoire.",
+    "description": "La note des Républicains vise les entreprises de moins de onze salariés et propose le TESE ou le CESU comme mode unique de déclaration et de paiement libératoire. Bruno Retailleau reprend personnellement l’idée sur LCI en proposant que l’Urssaf établisse les bulletins de ces très petites entreprises, sur le modèle du CESU.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
     "metrics": [],
     "amounts": [],
     "sourceRefs": [
+      {
+        "sourceId": "retailleau-lci-patrons-youtube-2465",
+        "locator": "41:05–41:58, bulletins de paie des entreprises de moins de onze salariés et comparaison avec le CESU."
+      },
       {
         "sourceId": "lr-note-50-normes-p4",
         "locator": "Page 4 du lecteur, mesure n° 30."
@@ -260501,5 +260569,465 @@
     "edition": "Projet du Parti socialiste · Pacifier le monde",
     "checked": "2026-11-28",
     "partyAuthor": "Parti socialiste"
+  },
+  {
+    "id": "retailleau-lci-suspendre-cee-tant-que-carburants-chers",
+    "candidate": "retailleau",
+    "theme": "climat",
+    "parentId": "retailleau-climat",
+    "revision": 1,
+    "title": "Suspendre les certificats d’économies d’énergie pendant la hausse des prix des carburants",
+    "description": "Bruno Retailleau propose une suspension temporaire des CEE en réponse à une question sur le coût des carburants. Il évoque environ 17 centimes par litre, sans fixer de prix déclencheur ni de durée.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "retailleau-lci-patrons-youtube-725",
+        "locator": "De 12:05 à 12:16. Début de sa réponse sur les prix de l’énergie."
+      },
+      {
+        "sourceId": "retailleau-lci-patrons",
+        "locator": "Replay original LCI. Début de sa réponse sur les prix de l’énergie."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "LCI · Les candidats face aux petits patrons, 20 novembre 2026",
+    "checked": "2026-11-28"
+  },
+  {
+    "id": "retailleau-lci-financer-transition-credit-impot-plutot-que-cee",
+    "candidate": "retailleau",
+    "theme": "climat",
+    "parentId": "retailleau-climat",
+    "revision": 1,
+    "title": "Recourir à un crédit d’impôt pour financer les économies d’énergie",
+    "description": "Bruno Retailleau dit préférer un crédit d’impôt, voté par le Parlement, au financement par les certificats d’économies d’énergie. Le passage ne fixe ni taux ni assiette.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "retailleau-lci-patrons-youtube-747",
+        "locator": "De 12:27 à 12:53. Réponse sur le financement de la transition après la question sur les CEE."
+      },
+      {
+        "sourceId": "retailleau-lci-patrons",
+        "locator": "Replay original LCI. Réponse sur le financement de la transition après la question sur les CEE."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "LCI · Les candidats face aux petits patrons, 20 novembre 2026",
+    "checked": "2026-11-28"
+  },
+  {
+    "id": "retailleau-lci-baisser-electricite-equivalent-deux-mois",
+    "candidate": "retailleau",
+    "theme": "climat",
+    "parentId": "retailleau-climat",
+    "revision": 1,
+    "title": "Réduire la facture d’électricité de l’équivalent de deux mois",
+    "description": "Bruno Retailleau avance ce montant pour les Français en parlant du prix de l’électricité. Le passage ne précise ni le calcul par foyer ou entreprise ni l’échéance.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "retailleau-lci-patrons-youtube-855",
+        "locator": "De 14:15 à 14:23. Fin de la réponse sur le coût de l’électricité."
+      },
+      {
+        "sourceId": "retailleau-lci-patrons",
+        "locator": "Replay original LCI. Fin de la réponse sur le coût de l’électricité."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "LCI · Les candidats face aux petits patrons, 20 novembre 2026",
+    "checked": "2026-11-28"
+  },
+  {
+    "id": "retailleau-lci-proteger-patrimoine-independant-dette-sociale",
+    "candidate": "retailleau",
+    "theme": "travail",
+    "parentId": "retailleau-travail",
+    "revision": 1,
+    "title": "Protéger le patrimoine personnel des indépendants après une faillite",
+    "description": "Bruno Retailleau veut changer les règles qui permettent, selon lui, de réclamer aux travailleurs non salariés des dettes sociales après la faillite de leur entreprise. Il propose de protéger leur patrimoine personnel sans préciser le véhicule juridique.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "retailleau-lci-patrons-youtube-1261",
+        "locator": "De 21:01 à 21:44. Réponse sur les faillites et les créances de l’Urssaf."
+      },
+      {
+        "sourceId": "retailleau-lci-patrons",
+        "locator": "Replay original LCI. Réponse sur les faillites et les créances de l’Urssaf."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "LCI · Les candidats face aux petits patrons, 20 novembre 2026",
+    "checked": "2026-11-28"
+  },
+  {
+    "id": "retailleau-lci-droit-erreur-entreprise-bonne-foi",
+    "candidate": "retailleau",
+    "theme": "travail",
+    "parentId": "retailleau-travail",
+    "revision": 1,
+    "title": "Permettre aux entreprises de régulariser les erreurs de bonne foi",
+    "description": "Bruno Retailleau veut permettre de corriger une erreur commise de bonne foi sans qu’elle soit traitée comme une fraude. Il présente ce principe dans sa réponse sur les contrôles administratifs.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "retailleau-lci-patrons-youtube-1364",
+        "locator": "De 22:44 à 22:58. Réponse sur le patrimoine et le traitement des erreurs."
+      },
+      {
+        "sourceId": "retailleau-lci-patrons",
+        "locator": "Replay original LCI. Réponse sur le patrimoine et le traitement des erreurs."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "LCI · Les candidats face aux petits patrons, 20 novembre 2026",
+    "checked": "2026-11-28"
+  },
+  {
+    "id": "retailleau-lci-preserver-csg-crds",
+    "candidate": "retailleau",
+    "theme": "fiscalite",
+    "parentId": "retailleau-fiscalite",
+    "revision": 1,
+    "title": "Maintenir la CSG et la CRDS",
+    "description": "En réponse à une piste de l’U2P sur la CSG, Bruno Retailleau dit vouloir préserver la CSG et la CRDS. Il privilégie une baisse des cotisations sociales sur le travail, qu’il chiffre à 30 milliards d’euros.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "retailleau-lci-patrons-youtube-1574",
+        "locator": "De 26:14 à 26:33. Réponse à Michel Picon sur les prélèvements du travail."
+      },
+      {
+        "sourceId": "retailleau-lci-patrons",
+        "locator": "Replay original LCI. Réponse à Michel Picon sur les prélèvements du travail."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "LCI · Les candidats face aux petits patrons, 20 novembre 2026",
+    "checked": "2026-11-28"
+  },
+  {
+    "id": "retailleau-lci-formation-courte-avant-embauche-engagement",
+    "candidate": "retailleau",
+    "theme": "travail",
+    "parentId": "retailleau-travail",
+    "revision": 1,
+    "title": "Financer une formation courte avant l’embauche en échange d’un engagement de recrutement",
+    "description": "Bruno Retailleau prévoit que l’employeur choisisse un demandeur d’emploi, même sans qualification adaptée, puis s’engage à le recruter au terme d’une formation. Il donne l’exemple d’un parcours d’environ 400 heures.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "retailleau-lci-patrons-youtube-1963",
+        "locator": "De 32:43 à 33:26. Réponse sur l’adéquation des formations aux recrutements."
+      },
+      {
+        "sourceId": "retailleau-lci-patrons",
+        "locator": "Replay original LCI. Réponse sur l’adéquation des formations aux recrutements."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "LCI · Les candidats face aux petits patrons, 20 novembre 2026",
+    "checked": "2026-11-28"
+  },
+  {
+    "id": "retailleau-lci-remunerer-organismes-formation-selon-resultats",
+    "candidate": "retailleau",
+    "theme": "travail",
+    "parentId": "retailleau-travail",
+    "revision": 1,
+    "title": "Rémunérer les organismes de formation selon leurs résultats",
+    "description": "Bruno Retailleau veut orienter la formation professionnelle vers les besoins des entreprises et conditionner la rémunération des organismes à leurs résultats. Il ne donne pas de barème dans cet échange.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "retailleau-lci-patrons-youtube-2047",
+        "locator": "De 34:07 à 34:25. Fin de sa réponse sur la formation professionnelle."
+      },
+      {
+        "sourceId": "retailleau-lci-patrons",
+        "locator": "Replay original LCI. Fin de sa réponse sur la formation professionnelle."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "LCI · Les candidats face aux petits patrons, 20 novembre 2026",
+    "checked": "2026-11-28"
+  },
+  {
+    "id": "retailleau-lci-concurrence-accompagnement-demandeurs-emploi",
+    "candidate": "retailleau",
+    "theme": "travail",
+    "parentId": "retailleau-travail",
+    "revision": 1,
+    "title": "Mettre en concurrence les acteurs qui accompagnent les demandeurs d’emploi",
+    "description": "Bruno Retailleau veut aussi rémunérer ces acteurs selon leurs résultats. Le passage ne précise ni les critères ni les structures auxquelles la règle s’appliquerait.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "retailleau-lci-patrons-youtube-2060",
+        "locator": "De 34:20 à 34:28. Fin de la réponse sur les résultats des acteurs de la formation et de l’emploi."
+      },
+      {
+        "sourceId": "retailleau-lci-patrons",
+        "locator": "Replay original LCI. Fin de la réponse sur les résultats des acteurs de la formation et de l’emploi."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "LCI · Les candidats face aux petits patrons, 20 novembre 2026",
+    "checked": "2026-11-28"
+  },
+  {
+    "id": "retailleau-lci-appliquer-memes-regles-meme-metier-statuts",
+    "candidate": "retailleau",
+    "theme": "travail",
+    "parentId": "retailleau-travail",
+    "revision": 1,
+    "title": "Appliquer les mêmes règles à un métier quel que soit le statut de l’entreprise",
+    "description": "Bruno Retailleau répond à une question sur les différences entre micro-entreprises et autres entreprises. Il donne l’exemple de la garantie décennale pour des travaux de couverture.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "retailleau-lci-patrons-youtube-2343",
+        "locator": "De 39:03 à 39:30. Réponse à Cécile Melaine sur l’équité entre les statuts."
+      },
+      {
+        "sourceId": "retailleau-lci-patrons",
+        "locator": "Replay original LCI. Réponse à Cécile Melaine sur l’équité entre les statuts."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "LCI · Les candidats face aux petits patrons, 20 novembre 2026",
+    "checked": "2026-11-28"
+  },
+  {
+    "id": "retailleau-lci-reserver-microentreprise-demarrage-sans-embauche",
+    "candidate": "retailleau",
+    "theme": "travail",
+    "parentId": "retailleau-travail",
+    "revision": 1,
+    "title": "Réserver le statut de micro-entreprise au démarrage sans embauche",
+    "description": "Bruno Retailleau veut que ce statut serve à lancer une activité et qu’il ne permette pas de recruter, y compris un apprenti. Il envisage le passage à une autre forme d’entreprise pour se développer et embaucher.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "retailleau-lci-patrons-youtube-2370",
+        "locator": "De 39:30 à 39:59. Suite de la réponse sur le rôle du statut de micro-entreprise."
+      },
+      {
+        "sourceId": "retailleau-lci-patrons",
+        "locator": "Replay original LCI. Suite de la réponse sur le rôle du statut de micro-entreprise."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "LCI · Les candidats face aux petits patrons, 20 novembre 2026",
+    "checked": "2026-11-28"
+  },
+  {
+    "id": "retailleau-lci-reserve-benefice-investissement-tpe",
+    "candidate": "retailleau",
+    "theme": "fiscalite",
+    "parentId": "retailleau-fiscalite",
+    "revision": 1,
+    "title": "Exonérer jusqu’à 20 % du bénéfice mis en réserve pour investir",
+    "description": "Pour les entreprises individuelles, Bruno Retailleau propose de laisser de côté une part du bénéfice sans la taxer, afin de financer un investissement. Il fixe cette part à 20 % et cite le renouvellement de l’outillage ou l’achat d’un véhicule utilitaire.",
+    "beneficiaries": "Entreprises individuelles qui mettent une part du bénéfice en réserve pour investir.",
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "retailleau-lci-patrons-youtube-3252",
+        "locator": "54:12–55:26, réserve pour l’investissement puis rappel du taux et de son usage."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Débat LCI–U2P du 20 novembre 2026",
+    "checked": "2026-11-28"
+  },
+  {
+    "id": "retailleau-lci-taxe-fonciere-baux-commerciaux",
+    "candidate": "retailleau",
+    "theme": "fiscalite",
+    "parentId": "retailleau-fiscalite",
+    "revision": 1,
+    "title": "Laisser la taxe foncière au propriétaire dans les baux commerciaux",
+    "description": "Bruno Retailleau veut empêcher les propriétaires de locaux commerciaux de répercuter la taxe foncière sur les commerçants qui les louent.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "retailleau-lci-patrons-youtube-3285",
+        "locator": "54:45–55:06, réponse sur la taxe foncière facturée aux commerçants locataires."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Débat LCI–U2P du 20 novembre 2026",
+    "checked": "2026-11-28"
+  },
+  {
+    "id": "retailleau-lci-indexer-age-retraite-esperance-de-vie",
+    "candidate": "retailleau",
+    "theme": "retraites",
+    "parentId": "retailleau-retraites",
+    "revision": 1,
+    "title": "Faire évoluer l’âge de départ à la retraite avec l’espérance de vie",
+    "description": "Après avoir rappelé sa cible de 65 ans pour le taux plein, Bruno Retailleau propose de fixer une règle qui ferait évoluer l’âge de départ à la retraite avec l’espérance de vie. Il donne l’exemple de quelques mois supplémentaires lorsque l’espérance de vie gagne un an, sans arrêter de coefficient.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "retailleau-lci-patrons-youtube-3717",
+        "locator": "1:01:57–1:02:50, évolution de l’âge de départ, avec référence à la Suède."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Débat LCI–U2P du 20 novembre 2026",
+    "checked": "2026-11-28"
+  },
+  {
+    "id": "retailleau-lci-collectif-budgetaire-ete-election",
+    "candidate": "retailleau",
+    "theme": "fiscalite",
+    "parentId": "retailleau-fiscalite",
+    "revision": 1,
+    "title": "Présenter un budget rectificatif dès l’été suivant l’élection",
+    "description": "Pour appliquer rapidement ses choix budgétaires et donner aux entreprises un cadre stable, Bruno Retailleau annonce un collectif budgétaire dès le premier été qui suivrait son élection.",
+    "beneficiaries": null,
+    "timing": "Dès l’été suivant l’élection présidentielle.",
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "retailleau-lci-patrons-youtube-3683",
+        "locator": "1:01:23–1:01:52, calendrier du collectif budgétaire et stabilité recherchée."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Débat LCI–U2P du 20 novembre 2026",
+    "checked": "2026-11-28"
+  },
+  {
+    "id": "dupont-aignan-sauvetage-moratoire-normes-agricoles-ue",
+    "candidate": "dupont-aignan",
+    "theme": "travail",
+    "parentId": "dupont-aignan-travail-presidentielle",
+    "revision": 1,
+    "title": "Instaurer un moratoire sur des normes européennes qui s’appliquent aux exploitations",
+    "description": "Nicolas Dupont-Aignan inclut dans son plan de sauvetage des exploitations un moratoire sur les normes administratives européennes qu’il juge contraignantes. Le communiqué ne précise ni les textes concernés ni la durée de la suspension.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "dupont-aignan-sauvetage-agriculture",
+        "locator": "Communiqué signé du 19 novembre, plan de sauvetage, troisième point de la liste.",
+        "fragment": ":~:text=Moratoire%20sur%20les%20normes"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Plan agricole du 19 novembre 2026",
+    "checked": "2026-11-28"
+  },
+  {
+    "id": "dupont-aignan-sauvetage-reduire-delais-versement-aides",
+    "candidate": "dupont-aignan",
+    "theme": "travail",
+    "parentId": "dupont-aignan-travail-presidentielle",
+    "revision": 1,
+    "title": "Accélérer le versement des aides agricoles",
+    "description": "Nicolas Dupont-Aignan propose de supprimer les délais de paiement qu’il juge inutiles dans son plan de soutien à la trésorerie des exploitations. Le communiqué ne fixe pas de délai cible.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "dupont-aignan-sauvetage-agriculture",
+        "locator": "Communiqué signé du 19 novembre, plan de sauvetage, quatrième point de la liste.",
+        "fragment": ":~:text=Versement%20rapide%20des%20aides%20agricoles"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Plan agricole du 19 novembre 2026",
+    "checked": "2026-11-28"
+  },
+  {
+    "id": "lepen-lci-reims-depart-expiration-droits-chomage-travailleurs-etrangers",
+    "candidate": "lepen",
+    "theme": "immigration",
+    "parentId": "lepen-campagne-2027-immigration",
+    "revision": 1,
+    "title": "Demander le départ de travailleurs étrangers sans emploi à la fin de leurs droits au chômage",
+    "description": "Marine Le Pen dit que les personnes venues en France pour travailler et qui perdent leur emploi continueraient à percevoir l’assurance chômage tant qu’elles ont des droits. Elle demande qu’elles repartent si elles restent sans emploi à l’issue de cette période et évoque la durée de présence en France sans fixer de seuil.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "lepen-u2p-reims-2026-1487",
+        "locator": "24:47–25:44, maintien de l’assurance chômage pendant les droits puis départ demandé à leur épuisement."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Débat LCI–U2P à Reims du 25 novembre 2026",
+    "checked": "2026-11-28"
   }
 ]
