@@ -18,7 +18,10 @@
     "statusSource": "upr",
     "programmeReview": {
       "checked": "2026-11-24",
-      "sources": ["asselineau-discours-rentree-2026", "upr"]
+      "sources": [
+        "asselineau-discours-rentree-2026",
+        "upr"
+      ]
     }
   },
   {
@@ -70,7 +73,9 @@
     "statusSource": "becht-projet-france",
     "programmeReview": {
       "checked": "2026-11-25",
-      "sources": ["becht-cinq-refondations"]
+      "sources": [
+        "becht-cinq-refondations"
+      ]
     }
   },
   {
@@ -137,7 +142,9 @@
     "statusSource": "branco-presentation",
     "programmeReview": {
       "checked": "2026-11-25",
-      "sources": ["branco-voie-pdf"]
+      "sources": [
+        "branco-voie-pdf"
+      ]
     }
   },
   {
@@ -185,7 +192,10 @@
     "statusSource": "dubuisson-declaration-2027",
     "programmeReview": {
       "checked": "2026-11-25",
-      "sources": ["dubuisson-projet-presidentiel", "dubuisson-ce-qui-change"]
+      "sources": [
+        "dubuisson-projet-presidentiel",
+        "dubuisson-ce-qui-change"
+      ]
     }
   },
   {
@@ -366,7 +376,9 @@
     "statusSource": "marchal-declaration-2027",
     "programmeReview": {
       "checked": "2026-11-25",
-      "sources": ["marchal-document-travail-2027"]
+      "sources": [
+        "marchal-document-travail-2027"
+      ]
     }
   },
   {
@@ -379,7 +391,10 @@
     "statusSource": "animaliste-markovic-2026",
     "programmeReview": {
       "checked": "2026-11-24",
-      "sources": ["markovic-entretien-tf1-2026", "animaliste-markovic-2026"]
+      "sources": [
+        "markovic-entretien-tf1-2026",
+        "animaliste-markovic-2026"
+      ]
     }
   },
   {
@@ -550,7 +565,10 @@
     "statusSource": "mei-candidat-rohou-2027",
     "programmeReview": {
       "checked": "2026-11-24",
-      "sources": ["rohou-entretien-tageblatt-2026", "rohou-tribune-energie"]
+      "sources": [
+        "rohou-entretien-tageblatt-2026",
+        "rohou-tribune-energie"
+      ]
     }
   },
   {
@@ -636,5 +654,35 @@
     "status": "Déclarée",
     "note": "Trois orientations exprimées les 16 et 17 novembre 2026 sont documentées. Les mesures de 2022 restent séparées.",
     "statusSource": "zemmour-status"
+  },
+  {
+    "id": "ncho",
+    "name": "Brigitte N’Cho",
+    "party": "La Révélation",
+    "color": "#8fa7b8",
+    "status": "Déclarée",
+    "note": "Brigitte N’Cho, coiffeuse et cheffe d’entreprise à Toulouse, a annoncé sa candidature à la présidentielle de 2027 en mai 2026. Elle mène campagne avec le mouvement La Révélation et sollicite des parrainages d’élus. Sa déclaration précède la validation des candidatures par le Conseil constitutionnel.",
+    "statusSource": "ncho-candidature-revelation-2027",
+    "programmeReview": {
+      "checked": "2026-11-28",
+      "sources": [
+        "ncho-programme-revelation-2027"
+      ]
+    }
+  },
+  {
+    "id": "darboux",
+    "name": "Éric Darboux",
+    "party": "Confluences",
+    "color": "#7968a3",
+    "status": "Déclarée",
+    "note": "Éric Darboux annonce dans son livret France 2027 sa candidature à la présidentielle au nom de Confluences, dont le site le présente comme président. La déclaration ne précise pas sa date.",
+    "statusSource": "darboux-programme-2027-declaration",
+    "programmeReview": {
+      "checked": "2026-11-28",
+      "sources": [
+        "darboux-programme-2027"
+      ]
+    }
   }
 ]
