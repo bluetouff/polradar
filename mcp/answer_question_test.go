@@ -85,6 +85,10 @@ func TestPublishedAnswerQuestionDossiers(t *testing.T) {
 				if _, ok := c.byID["riner-encourager-plaintes-victimes-racisme"]; tc.candidate == "riner" && ok {
 					tc.version = "riner-interroger-consequences-aide-ukraine-v2"
 				}
+				if index, ok := c.byID["riner-interroger-consequences-aide-ukraine"]; tc.candidate == "riner" && ok && c.Measures[index].Revision == 3 {
+					tc.version = "riner-interroger-consequences-aide-ukraine-v3"
+					tc.source = "riner-afp-tf1-2026-11-25"
+				}
 				if _, ok := c.byID["riner-contester-envoi-militaires-francais-ukraine"]; tc.candidate == "riner" && ok {
 					fields[resultPath+"/versionId"] = "riner-contester-envoi-militaires-francais-ukraine-v1"
 					fields[resultPath+"/relation/qualification"] = "complement"

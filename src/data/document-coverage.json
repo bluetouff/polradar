@@ -10857,6 +10857,26 @@
         "measureIds": [
           "lepen-inscrire-principe-communaute-nationale-constitution"
         ]
+      },
+      {
+        "id": "lepen-robotisation-ia-emplois-conditions-travail",
+        "title": "Orienter la robotisation et l’IA vers l’emploi et les conditions de travail",
+        "measureIds": ["lepen-robotisation-ia-emplois-conditions-travail"]
+      },
+      {
+        "id": "lepen-avancer-entree-jeunes-marche-travail",
+        "title": "Faire entrer les jeunes plus tôt sur le marché du travail",
+        "measureIds": ["lepen-avancer-entree-jeunes-marche-travail"]
+      },
+      {
+        "id": "lepen-reequilibrer-moyens-territoires-hors-metropoles",
+        "title": "Rééquilibrer les moyens vers les territoires hors des grandes métropoles",
+        "measureIds": ["lepen-reequilibrer-moyens-territoires-hors-metropoles"]
+      },
+      {
+        "id": "lepen-maintenir-siege-france-conseil-securite-onu",
+        "title": "Préserver le siège français au Conseil de sécurité de l’ONU",
+        "measureIds": ["lepen-maintenir-siege-france-conseil-securite-onu"]
       }
     ]
   },
@@ -18967,12 +18987,17 @@
     "sourceId": "riner-afp-tf1-2026-11-25",
     "perimeter": "Passages correspondant aux positions et propositions ajoutées.",
     "unit": "passage",
-    "checked": "2026-11-27",
+    "checked": "2026-11-28",
     "units": [
       {
         "id": "riner-discuter-ukraine-russie-fin-guerre",
         "title": "Discuter avec l’Ukraine et la Russie pour chercher une issue à la guerre",
         "measureIds": ["riner-discuter-ukraine-russie-fin-guerre"]
+      },
+      {
+        "id": "riner-interroger-consequences-aide-ukraine",
+        "title": "Contester le niveau de l’aide financière française à l’Ukraine",
+        "measureIds": ["riner-interroger-consequences-aide-ukraine"]
       }
     ]
   },
@@ -46161,6 +46186,1005 @@
         "id": "lepen-instaurer-cinq-tranches-impot-sur-les-societes",
         "title": "Créer un impôt sur les sociétés progressif en cinq tranches",
         "measureIds": ["lepen-instaurer-cinq-tranches-impot-sur-les-societes"]
+      }
+    ]
+  },
+  {
+    "sourceId": "villepin-entretien-lg9rigqwa50-1774s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "villepin-franceinfo-negocier-criteres-paix-avec-ukraine",
+        "title": "Définir avec l’Ukraine les conditions d’une paix",
+        "measureIds": [
+          "villepin-franceinfo-negocier-criteres-paix-avec-ukraine"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "philippe-entretien-rvbf25qv2y8-547s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "philippe-franceinfo-multiplier-evaluations-sans-ia",
+        "title": "Multiplier les évaluations en classe sans assistance de l’IA",
+        "measureIds": ["philippe-franceinfo-multiplier-evaluations-sans-ia"]
+      }
+    ]
+  },
+  {
+    "sourceId": "philippe-entretien-rvbf25qv2y8-2138s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "philippe-franceinfo-une-douzaine-de-ministeres",
+        "title": "Former un gouvernement d’environ douze ministères",
+        "measureIds": ["philippe-franceinfo-une-douzaine-de-ministeres"]
+      }
+    ]
+  },
+  {
+    "sourceId": "philippe-entretien-rvbf25qv2y8-2119s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "philippe-franceinfo-decentraliser-le-sport-ordinaire",
+        "title": "Envisager de confier le sport hors haut niveau aux collectivités",
+        "measureIds": ["philippe-franceinfo-decentraliser-le-sport-ordinaire"]
+      }
+    ]
+  },
+  {
+    "sourceId": "melenchon-entretien-8n6ojd3kzxm-780s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "melenchon-franceinfo-garantir-aux-lyceens-professionnels-un-revenu-des-16-ans",
+        "title": "Verser un revenu public aux élèves de la voie professionnelle dès 16 ans",
+        "measureIds": [
+          "melenchon-franceinfo-garantir-aux-lyceens-professionnels-un-revenu-des-16-ans"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "villepin-entretien-lg9rigqwa50-977s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "villepin-supprimer-progressivement-les-niches-fiscales-et-sociales",
+        "title": "Réexaminer les niches fiscales et sociales sur cinq ans",
+        "measureIds": [
+          "villepin-supprimer-progressivement-les-niches-fiscales-et-sociales"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "villepin-entretien-lg9rigqwa50-1386s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "villepin-presenter-les-priorites-du-mandat-devant-le-parlement-reuni-en-congres",
+        "title": "Présenter les priorités du mandat devant le Parlement réuni en Congrès",
+        "measureIds": [
+          "villepin-presenter-les-priorites-du-mandat-devant-le-parlement-reuni-en-congres"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "philippe-entretien-rvbf25qv2y8-662s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "philippe-orientation-tutorat-college",
+        "title": "Créer un service public de l’orientation dès le collège",
+        "measureIds": ["philippe-orientation-tutorat-college"]
+      }
+    ]
+  },
+  {
+    "sourceId": "melenchon-entretien-8n6ojd3kzxm-679s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "melenchon-retablir-le-bac-professionnel-en-quatre-ans",
+        "title": "Rétablir le bac professionnel en quatre ans",
+        "measureIds": ["melenchon-retablir-le-bac-professionnel-en-quatre-ans"]
+      }
+    ]
+  },
+  {
+    "sourceId": "melenchon-entretien-8n6ojd3kzxm-715s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "melenchon-creer-passerelles-formation-pro-cap-bts-ingenieur",
+        "title": "Créer des passerelles du CAP aux formations de niveau BTS, licence professionnelle et ingénieur",
+        "measureIds": [
+          "melenchon-creer-passerelles-formation-pro-cap-bts-ingenieur"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "melenchon-entretien-8n6ojd3kzxm-1773s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "melenchon-aesh-categorie-b",
+        "title": "Créer un corps de fonctionnaires de catégorie B pour les AESH",
+        "measureIds": ["melenchon-aesh-categorie-b"]
+      }
+    ]
+  },
+  {
+    "sourceId": "melenchon-entretien-8n6ojd3kzxm-2386s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "melenchon-pole-public-bancaire-assurance-bpi",
+        "title": "Créer un pôle public bancaire et de l’assurance et transformer la BPI",
+        "measureIds": ["melenchon-pole-public-bancaire-assurance-bpi"]
+      }
+    ]
+  },
+  {
+    "sourceId": "dupont-aignan-pap-novembre-2026-objectif-400000-logements-renoves-construits",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "dupont-aignan-objectif-400000-logements-renoves-construits",
+        "title": "Viser 400 000 logements par an en comptant aussi des réhabilitations",
+        "measureIds": [
+          "dupont-aignan-objectif-400000-logements-renoves-construits"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "dupont-aignan-pap-novembre-2026-retablir-datar",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "dupont-aignan-retablir-datar",
+        "title": "Rétablir la Délégation à l’aménagement du territoire",
+        "measureIds": ["dupont-aignan-retablir-datar"]
+      }
+    ]
+  },
+  {
+    "sourceId": "dupont-aignan-pap-novembre-2026-commission-professionnels-normes-construction",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "dupont-aignan-commission-professionnels-normes-construction",
+        "title": "Confier à des professionnels le réexamen des normes de construction",
+        "measureIds": [
+          "dupont-aignan-commission-professionnels-normes-construction"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "dupont-aignan-pap-novembre-2026-reticence-encadrement-loyers",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "dupont-aignan-reticence-encadrement-loyers",
+        "title": "Contester l’encadrement des loyers en réservant les modalités de sortie",
+        "measureIds": ["dupont-aignan-reticence-encadrement-loyers"]
+      }
+    ]
+  },
+  {
+    "sourceId": "dupont-aignan-pap-novembre-2026-supprimer-maprimerenov-aides-ciblees",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "dupont-aignan-supprimer-maprimerenov-aides-ciblees",
+        "title": "Remplacer MaPrimeRénov’ par des incitations fiscales ciblées",
+        "measureIds": ["dupont-aignan-supprimer-maprimerenov-aides-ciblees"]
+      }
+    ]
+  },
+  {
+    "sourceId": "dupont-aignan-pap-novembre-2026-vendre-logements-sociaux-locataires",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "dupont-aignan-vendre-logements-sociaux-locataires",
+        "title": "Favoriser la vente de logements sociaux à leurs occupants",
+        "measureIds": ["dupont-aignan-vendre-logements-sociaux-locataires"]
+      }
+    ]
+  },
+  {
+    "sourceId": "dupont-aignan-pap-novembre-2026-fonds-public-accidents-vie-accession",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "dupont-aignan-fonds-public-accidents-vie-accession",
+        "title": "Envisager un fonds public pour les accidents de la vie des accédants",
+        "measureIds": ["dupont-aignan-fonds-public-accidents-vie-accession"]
+      }
+    ]
+  },
+  {
+    "sourceId": "roussel-lci-novembre-2026-reformer-formation-maintien-ordre",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "roussel-reformer-formation-maintien-ordre",
+        "title": "Revoir le maintien de l’ordre et renforcer la formation des policiers",
+        "measureIds": ["roussel-reformer-formation-maintien-ordre"]
+      }
+    ]
+  },
+  {
+    "sourceId": "roussel-lci-novembre-2026-eviter-flashballs-grenades-contre-mineurs",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "roussel-eviter-flashballs-grenades-contre-mineurs",
+        "title": "Éviter l’usage des lanceurs de balles et des grenades assourdissantes contre les mineurs",
+        "measureIds": ["roussel-eviter-flashballs-grenades-contre-mineurs"]
+      }
+    ]
+  },
+  {
+    "sourceId": "roussel-lci-novembre-2026-priorite-equipement-defense-francaise",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "roussel-priorite-equipement-defense-francaise",
+        "title": "Privilégier l’équipement des armées françaises dans les commandes militaires",
+        "measureIds": ["roussel-priorite-equipement-defense-francaise"]
+      }
+    ]
+  },
+  {
+    "sourceId": "roussel-lci-novembre-2026-regle-six-mois-travail-titre-sejour",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "roussel-regle-six-mois-travail-titre-sejour",
+        "title": "Ouvrir une voie de régularisation après six mois de contrat sur deux ans",
+        "measureIds": ["roussel-regle-six-mois-travail-titre-sejour"]
+      }
+    ]
+  },
+  {
+    "sourceId": "roussel-lci-novembre-2026-faire-participer-france-europe-negociations-ukraine",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "roussel-faire-participer-france-europe-negociations-ukraine",
+        "title": "Faire participer la France et les Européens aux négociations sur l’Ukraine",
+        "measureIds": [
+          "roussel-faire-participer-france-europe-negociations-ukraine"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "roussel-lci-novembre-2026-doubler-production-electricite",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "roussel-doubler-production-electricite",
+        "title": "Doubler la production d’électricité en misant sur le nucléaire",
+        "measureIds": ["roussel-doubler-production-electricite"]
+      }
+    ]
+  },
+  {
+    "sourceId": "dupont-aignan-pap-novembre-2026-maisons-un-euro-modalites",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "dlf-maisons-un-euro",
+        "title": "Créer un dispositif de maisons à un euro dans les zones en déclin démographique",
+        "measureIds": ["dlf-maisons-un-euro"]
+      }
+    ]
+  },
+  {
+    "sourceId": "dupont-aignan-pap-novembre-2026-garantie-loyers-modalites",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "dlf-garantie-loyers-impayes",
+        "title": "Créer une garantie universelle contre les loyers impayés",
+        "measureIds": ["dlf-garantie-loyers-impayes"]
+      }
+    ]
+  },
+  {
+    "sourceId": "dupont-aignan-pap-novembre-2026-plus-value-modalites",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "dlf-plus-value-logement-dix-ans",
+        "title": "Ramener à dix ans le délai d’exonération des plus-values immobilières",
+        "measureIds": ["dlf-plus-value-logement-dix-ans"]
+      }
+    ]
+  },
+  {
+    "sourceId": "dupont-aignan-pap-novembre-2026-pret-taux-zero-modalites",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "dlf-pret-taux-zero-plafond",
+        "title": "Augmenter le plafond du prêt à taux zéro de 100 000 euros",
+        "measureIds": ["dlf-pret-taux-zero-plafond"]
+      }
+    ]
+  },
+  {
+    "sourceId": "dupont-aignan-pap-novembre-2026-pret-accession-duree",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "dlf-pret-accession-classes-moyennes",
+        "title": "Créer un prêt à taux préférentiel pour le premier achat des classes moyennes",
+        "measureIds": ["dlf-pret-accession-classes-moyennes"]
+      }
+    ]
+  },
+  {
+    "sourceId": "dupont-aignan-pap-novembre-2026-zan-construction-villages",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "dlf-zan-maisons-individuelles",
+        "title": "Supprimer l’objectif de zéro artificialisation nette dans sa forme actuelle",
+        "measureIds": ["dlf-zan-maisons-individuelles"]
+      }
+    ]
+  },
+  {
+    "sourceId": "dupont-aignan-pap-novembre-2026-meubles-touristiques-regulation",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "dlf-locations-touristiques-maires",
+        "title": "Revoir la fiscalité des meublés touristiques et donner davantage de pouvoirs aux maires",
+        "measureIds": ["dlf-locations-touristiques-maires"]
+      }
+    ]
+  },
+  {
+    "sourceId": "zemmour-20261116-video-234",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "zemmour-evaluation-resultats-ministres",
+        "title": "Évaluer les ministres sur leurs résultats et les remplacer si les objectifs ne sont pas atteints",
+        "measureIds": ["zemmour-evaluation-resultats-ministres"]
+      }
+    ]
+  },
+  {
+    "sourceId": "zemmour-20261116-video-858",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "zemmour-confier-equipe-pedagogique-chefs-etablissement",
+        "title": "Confier le choix de l’équipe pédagogique au chef d’établissement",
+        "measureIds": ["zemmour-confier-equipe-pedagogique-chefs-etablissement"]
+      }
+    ]
+  },
+  {
+    "sourceId": "zemmour-20261116-video-2040",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "zemmour-rendre-intercommunalites-facultatives",
+        "title": "Rendre facultative la participation des communes aux communautés de communes",
+        "measureIds": ["zemmour-rendre-intercommunalites-facultatives"]
+      }
+    ]
+  },
+  {
+    "sourceId": "zemmour-20261116-video-2128",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "zemmour-ramener-code-travail-cent-pages-avec-ia",
+        "title": "Ramener le Code du travail à une centaine de pages en s’aidant de l’IA",
+        "measureIds": ["zemmour-ramener-code-travail-cent-pages-avec-ia"]
+      }
+    ]
+  },
+  {
+    "sourceId": "zemmour-20261116-video-2535",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "zemmour-supprimer-impots-production",
+        "title": "Supprimer les impôts de production",
+        "measureIds": ["zemmour-supprimer-impots-production"]
+      }
+    ]
+  },
+  {
+    "sourceId": "zemmour-20261116-video-2540",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "zemmour-supprimer-surtranspositions-normes-europeennes-industrie",
+        "title": "Supprimer les exigences françaises supplémentaires lors de la transposition de normes européennes",
+        "measureIds": [
+          "zemmour-supprimer-surtranspositions-normes-europeennes-industrie"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "zemmour-20261116-video-2602",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "zemmour-relever-prix-vente-electricite-nucleaire-partenaires",
+        "title": "Relever le prix de vente de l’électricité nucléaire à des partenaires européens",
+        "measureIds": [
+          "zemmour-relever-prix-vente-electricite-nucleaire-partenaires"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "zemmour-20261116-video-2656",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "zemmour-reduire-delais-installation-usines",
+        "title": "Réduire les délais d’installation des usines",
+        "measureIds": ["zemmour-reduire-delais-installation-usines"]
+      }
+    ]
+  },
+  {
+    "sourceId": "zemmour-20261116-video-2709",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "zemmour-droits-douane-textiles-chinois",
+        "title": "Augmenter les droits de douane sur les textiles chinois",
+        "measureIds": ["zemmour-droits-douane-textiles-chinois"]
+      }
+    ]
+  },
+  {
+    "sourceId": "glucksmann-20261102-video-420",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "glucksmann-preparer-orientation-plus-tot",
+        "title": "Préparer l’orientation des élèves plus en amont",
+        "measureIds": ["glucksmann-preparer-orientation-plus-tot"]
+      }
+    ]
+  },
+  {
+    "sourceId": "glucksmann-20261102-video-522",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "glucksmann-former-jeunes-utilisation-ia",
+        "title": "Intégrer l’apprentissage de l’intelligence artificielle à la formation des jeunes",
+        "measureIds": ["glucksmann-former-jeunes-utilisation-ia"]
+      }
+    ]
+  },
+  {
+    "sourceId": "glucksmann-20261102-video-530",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "glucksmann-plan-europeen-investissement-ia-souveraine",
+        "title": "Lancer un plan d’investissement européen pour une IA souveraine",
+        "measureIds": ["glucksmann-plan-europeen-investissement-ia-souveraine"]
+      }
+    ]
+  },
+  {
+    "sourceId": "glucksmann-20261102-video-603",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "glucksmann-former-travailleurs-ia-toute-carriere",
+        "title": "Former les travailleurs à l’usage de l’IA tout au long de leur carrière",
+        "measureIds": ["glucksmann-former-travailleurs-ia-toute-carriere"]
+      }
+    ]
+  },
+  {
+    "sourceId": "glucksmann-20261102-video-1517",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "glucksmann-rendre-ineligibles-condamnes-injure-incitation-haine-raciale",
+        "title": "Rendre inéligibles les personnes condamnées pour injure ou incitation à la haine raciale",
+        "measureIds": [
+          "glucksmann-rendre-ineligibles-condamnes-injure-incitation-haine-raciale"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "glucksmann-20261102-video-1948",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "glucksmann-revoir-date-election-presidentielle-autour-premier-mai",
+        "title": "Revoir la date de la présidentielle pour éviter un second tour au lendemain du 1er mai",
+        "measureIds": [
+          "glucksmann-revoir-date-election-presidentielle-autour-premier-mai"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lepen-20261025-video-3238",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "lepen-robotisation-ia-emplois-conditions-travail",
+        "title": "Orienter la robotisation et l’IA vers l’emploi et les conditions de travail",
+        "measureIds": ["lepen-robotisation-ia-emplois-conditions-travail"]
+      }
+    ]
+  },
+  {
+    "sourceId": "lepen-20261025-video-3256",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "lepen-avancer-entree-jeunes-marche-travail",
+        "title": "Faire entrer les jeunes plus tôt sur le marché du travail",
+        "measureIds": ["lepen-avancer-entree-jeunes-marche-travail"]
+      }
+    ]
+  },
+  {
+    "sourceId": "lepen-20261025-video-3713",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "lepen-reequilibrer-moyens-territoires-hors-metropoles",
+        "title": "Rééquilibrer les moyens vers les territoires hors des grandes métropoles",
+        "measureIds": ["lepen-reequilibrer-moyens-territoires-hors-metropoles"]
+      }
+    ]
+  },
+  {
+    "sourceId": "lepen-20261025-video-5017",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "lepen-maintenir-siege-france-conseil-securite-onu",
+        "title": "Préserver le siège français au Conseil de sécurité de l’ONU",
+        "measureIds": ["lepen-maintenir-siege-france-conseil-securite-onu"]
+      }
+    ]
+  },
+  {
+    "sourceId": "zemmour-20261116-video-920",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "zemmour-renforcer-pouvoir-disciplinaire-etablissements",
+        "title": "Donner davantage de pouvoir disciplinaire aux équipes des établissements",
+        "measureIds": ["zemmour-renforcer-pouvoir-disciplinaire-etablissements"]
+      }
+    ]
+  },
+  {
+    "sourceId": "zemmour-20261116-video-216",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "zemmour-gouvernement-dix-ministeres",
+        "title": "Constituer un gouvernement d’environ dix ministères",
+        "measureIds": ["zemmour-gouvernement-dix-ministeres"]
+      }
+    ]
+  },
+  {
+    "sourceId": "zemmour-20261116-video-1414",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "zemmour-examens-chaque-cycle",
+        "title": "Instaurer des examens et renforcer la sélection pendant le parcours scolaire",
+        "measureIds": ["zemmour-examens-chaque-cycle"]
+      }
+    ]
+  },
+  {
+    "sourceId": "glucksmann-20261102-video-726",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "glucksmann-social-1",
+        "title": "Un chèque énergie renforcé",
+        "measureIds": ["glucksmann-social-1"]
+      }
+    ]
+  },
+  {
+    "sourceId": "glucks-livret",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "glucksmann-social-1",
+        "title": "Un chèque énergie renforcé",
+        "measureIds": ["glucksmann-social-1"]
+      }
+    ]
+  },
+  {
+    "sourceId": "attal-video-wy3pdb-tmju-885",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "attal-video-charge-administrative-quart",
+        "title": "Réduire d’un quart la charge administrative des entreprises",
+        "measureIds": ["attal-video-charge-administrative-quart"]
+      }
+    ]
+  },
+  {
+    "sourceId": "attal-video-wy3pdb-tmju-1574",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "attal-video-exonerations-jeunes-seniors",
+        "title": "Réorienter les exonérations de cotisations vers l’emploi des jeunes et des seniors",
+        "measureIds": ["attal-video-exonerations-jeunes-seniors"]
+      }
+    ]
+  },
+  {
+    "sourceId": "attal-video-wy3pdb-tmju-1753",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "attal-video-rattraper-retard-robotisation",
+        "title": "Rattraper en dix ans le retard français en robotisation industrielle",
+        "measureIds": ["attal-video-rattraper-retard-robotisation"]
+      }
+    ]
+  },
+  {
+    "sourceId": "attal-video-wy3pdb-tmju-1998",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "attal-video-inventaire-minier-fin-2027",
+        "title": "Poursuivre l’inventaire des ressources minières françaises d’ici fin 2027",
+        "measureIds": ["attal-video-inventaire-minier-fin-2027"]
+      }
+    ]
+  },
+  {
+    "sourceId": "attal-video-wy3pdb-tmju-2045",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "attal-video-aide-publique-concessions-minieres",
+        "title": "Conditionner une partie de l’aide au développement à l’accès à des concessions minières",
+        "measureIds": ["attal-video-aide-publique-concessions-minieres"]
+      }
+    ]
+  },
+  {
+    "sourceId": "attal-video-wy3pdb-tmju-2074",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "attal-video-cloud-logiciels-europeens",
+        "title": "Développer des capacités européennes de cloud souverain et de logiciels stratégiques",
+        "measureIds": ["attal-video-cloud-logiciels-europeens"]
+      }
+    ]
+  },
+  {
+    "sourceId": "attal-video-wy3pdb-tmju-2093",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "attal-video-systemes-paiement-europeens",
+        "title": "Construire des systèmes de paiement souverains au niveau européen",
+        "measureIds": ["attal-video-systemes-paiement-europeens"]
+      }
+    ]
+  },
+  {
+    "sourceId": "attal-video-wy3pdb-tmju-2271",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "attal-video-successeur-ariane-six",
+        "title": "Préparer le successeur d’Ariane 6 et mobiliser la commande publique",
+        "measureIds": ["attal-video-successeur-ariane-six"]
+      }
+    ]
+  },
+  {
+    "sourceId": "attal-video-wy3pdb-tmju-976",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "attal-video-union-marches-capitaux",
+        "title": "Accélérer l’union des marchés de capitaux entre pays européens",
+        "measureIds": ["attal-video-union-marches-capitaux"]
+      }
+    ]
+  },
+  {
+    "sourceId": "attal-video-wy3pdb-tmju-1020",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "attal-video-operateurs-telecoms-europeens",
+        "title": "Favoriser l’émergence de grands opérateurs européens de télécommunications",
+        "measureIds": ["attal-video-operateurs-telecoms-europeens"]
+      }
+    ]
+  },
+  {
+    "sourceId": "retailleau-video-au1v0vvornu-3979",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-video-1623-heures-fonction-publique",
+        "title": "Porter la durée de travail dans la fonction publique à 1 623 heures par an",
+        "measureIds": ["retailleau-video-1623-heures-fonction-publique"]
+      }
+    ]
+  },
+  {
+    "sourceId": "lisnard-video-yybwoq-pzzo-2568",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "lisnard-video-projet-national-eveil-musical",
+        "title": "Expérimenter à Cannes puis porter au niveau national un projet d’éveil des enfants par la musique",
+        "measureIds": ["lisnard-video-projet-national-eveil-musical"]
+      }
+    ]
+  },
+  {
+    "sourceId": "attal-video-wy3pdb-tmju-2235",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "attal-plan-france-2040",
+        "title": "Investir 200 milliards d’euros dans l’IA et le quantique d’ici à 2040",
+        "measureIds": ["attal-plan-france-2040"]
+      }
+    ]
+  },
+  {
+    "sourceId": "attal-video-wy3pdb-tmju-1685",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "attal-vingt-millions-salaries-ia",
+        "title": "Former 20 millions de salariés à l’intelligence artificielle d’ici 2030",
+        "measureIds": ["attal-vingt-millions-salaries-ia"]
+      }
+    ]
+  },
+  {
+    "sourceId": "retailleau-video-au1v0vvornu-3887",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-temps-de-travail-accord-entreprise",
+        "title": "Laisser négocier les horaires de travail dans l’entreprise",
+        "measureIds": ["retailleau-temps-de-travail-accord-entreprise"]
+      }
+    ]
+  },
+  {
+    "sourceId": "retailleau-video-au1v0vvornu-3812",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "retailleau-charges-premiere-heure-supplementaire",
+        "title": "Supprimer les charges dès la première heure supplémentaire",
+        "measureIds": ["retailleau-charges-premiere-heure-supplementaire"]
+      }
+    ]
+  },
+  {
+    "sourceId": "lisnard-video-yybwoq-pzzo-4234",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "lisnard-recruter-nouveaux-enseignants-sous-contrat",
+        "title": "Recruter les nouveaux enseignants sous contrat",
+        "measureIds": ["lisnard-recruter-nouveaux-enseignants-sous-contrat"]
+      }
+    ]
+  },
+  {
+    "sourceId": "riner-depeche-sport-sante-beziers-20261128",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "riner-activite-physique-contre-sedentarite-jeunes",
+        "title": "Promouvoir l’activité physique contre la sédentarité des jeunes",
+        "measureIds": ["riner-activite-physique-contre-sedentarite-jeunes"]
+      }
+    ]
+  },
+  {
+    "sourceId": "riner-figaro-prison-beziers-20261127",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-28",
+    "units": [
+      {
+        "id": "riner-construire-places-prison",
+        "title": "Construire des places de prison et améliorer les conditions de détention",
+        "measureIds": ["riner-construire-places-prison"]
       }
     ]
   }
