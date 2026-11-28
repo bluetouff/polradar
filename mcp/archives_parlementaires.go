@@ -8,7 +8,10 @@ import (
 	"time"
 )
 
-const parliamentaryArchiveIndex = site + "/api/parlement/archives/index.json"
+const (
+	parliamentaryArchivePage  = site + "/votes/archives/"
+	parliamentaryArchiveIndex = site + "/api/parlement/archives/index.json"
+)
 
 var senateID = regexp.MustCompile(`^senat-([0-9]{4})-[1-9][0-9]{0,5}$`)
 var euroID = regexp.MustCompile(`^MTG-PL-([0-9]{4}-[0-9]{2}-[0-9]{2})-DEC-[1-9][0-9]{0,7}$`)
@@ -199,7 +202,7 @@ func (c *snapshot) archivesData(a dataArgs) (any, bool, error) {
 			return nil, false, errFilter
 		}
 	}
-	result := map[string]any{"collection": a.Collection, "rubrique": site + "/votes/archives/", "jeuVerifieLe": ix.Consultation, "droitsSource": ix.DroitsSources[a.Collection], "periodes": periods, "index": parliamentaryArchiveIndex, "couverture": "periodes-consultees"}
+	result := map[string]any{"collection": a.Collection, "rubrique": parliamentaryArchivePage, "jeuVerifieLe": ix.Consultation, "droitsSource": ix.DroitsSources[a.Collection], "periodes": periods, "index": parliamentaryArchiveIndex, "couverture": "periodes-consultees"}
 	if period != "" {
 		result["periodeDemandee"] = period
 		if requested != nil {

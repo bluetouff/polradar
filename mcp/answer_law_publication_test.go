@@ -71,7 +71,7 @@ func TestPublishedLawPublicationAnswer(t *testing.T) {
 	}
 }
 
-func TestPublishedDatedSenateArchiveUsesCoverageIndex(t *testing.T) {
+func TestPublishedDatedArchiveUsesCoverageIndex(t *testing.T) {
 	c, err := (&store{root: publishedSite(t)}).load()
 	if err != nil {
 		t.Fatal(err)
@@ -79,6 +79,7 @@ func TestPublishedDatedSenateArchiveUsesCoverageIndex(t *testing.T) {
 	for _, question := range []string{
 		"Dans les archives de Polradar, quelle position le relevé du Sénat donne-t-il pour le 4 octobre 2021 ?",
 		"Dans les archives du Sénat, quelle position le relevé donne-t-il pour le 2021-10-04 ?",
+		"Quel vote individuel de Raphaël Glucksmann le registre Polradar indique-t-il pour le 18 mars 2024 au Parlement européen ?",
 	} {
 		got, _, err := c.answer(answerArgs{Question: question})
 		if err != nil {
@@ -86,7 +87,7 @@ func TestPublishedDatedSenateArchiveUsesCoverageIndex(t *testing.T) {
 		}
 		answer := got.(documentaryAnswer)
 		if answer.Intent != "scrutin" || answer.State != "hors-perimetre" || answer.Reason != "periode_hors_registre" ||
-			answer.Coverage.URL != parliamentaryArchiveIndex || len(answer.Results) != 0 ||
+			answer.Coverage.URL != parliamentaryArchivePage || len(answer.Results) != 0 ||
 			len(answer.Links) != 1 || answer.Links[0].URL != parliamentaryArchiveIndex {
 			t.Fatalf("%s : mauvais repère de couverture : %+v", question, answer)
 		}
