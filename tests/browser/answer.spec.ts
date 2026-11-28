@@ -397,7 +397,7 @@ test('la preuve d’une date ouvre la source associée sans réinitialiser la re
   page,
 }) => {
   const question =
-    'Quand a lieu la réunion publique à Lille avec Selma Labib ?';
+    'La brève sur la réunion à Lille avec Selma Labib et Gaël Quirante a deux dates. Donne séparément celle de l’événement et celle de la publication sur Polradar.';
   await page.setViewportSize({ width: 360, height: 800 });
   await page.route('**/api/v1/reponse', (route) =>
     route.fulfill({
