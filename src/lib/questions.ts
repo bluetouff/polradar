@@ -1650,6 +1650,19 @@ const additions = [
     ],
   },
   {
+    id: 'mobilite-prix-trajets-outre-mer',
+    theme: 'social',
+    title:
+      'Que proposent les candidats pour le prix des trajets entre les outre-mer et l’Hexagone ?',
+    terms:
+      'continuité territoriale mobilité ultramarine aller-retour tarifs billets avion déplacements vers la métropole',
+    versions: [
+      'lepen-outremer-aller-retour-hexagone-v2',
+      'dupont-aignan-diviser-par-deux-le-cout-des-deplacements-entre-les-outre-mer-et-lhexagone-v1',
+      'saforcada-plafonner-tarifs-continuite-territoriale-outre-mer-v1',
+    ],
+  },
+  {
     id: 'institutions-competences-territoires',
     theme: 'institutions',
     title:
@@ -3251,7 +3264,7 @@ const additionalAnswers: Record<string, string[]> = {
   ],
   'institutions-services-outre-mer': [
     'place-publique-flecher-octroi-mer-investissement-local-v1',
-    'lepen-outremer-aller-retour-hexagone-v1',
+    'lepen-outremer-aller-retour-hexagone-v2',
     'lepen-outremer-conseil-interministeriel-v1',
     'lepen-outremer-ministere-domaine-maritime-v1',
     'lepen-outremer-majorer-effort-etat-v1',
@@ -4069,6 +4082,15 @@ export const questionAnswerAliases: Record<string, string[]> = {
   'agriculture-elevages': ['élevage intensif', 'avenir de l’élevage'],
   'agriculture-ogm': ['OGM', 'nouvelles techniques génomiques'],
   'statuts-outre-mer': ['statut des outre-mer', 'statuts ultramarins'],
+  'mobilite-prix-trajets-outre-mer': [
+    'billets d’avion entre les outre-mer et l’Hexagone',
+    'billet d’avion entre les outre-mer et l’Hexagone',
+    'prix des billets d’avion entre les outre-mer et la métropole',
+    'prix des billets d’avion entre les outre-mer et l’Hexagone',
+    'billets d’avion outre-mer',
+    'continuité territoriale outre-mer',
+    'un aller-retour annuel vers l’Hexagone',
+  ],
   'mobilite-territoires': ['transports de proximité'],
   'climat-eau-potable': [
     'eau potable',
