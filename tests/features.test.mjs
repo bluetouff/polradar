@@ -23,6 +23,10 @@ import {
   safePreferences,
 } from '../src/lib/features.mjs';
 import { immutableHistoryErrors } from '../src/lib/history.mjs';
+import {
+  buildCompactSearch,
+  readCompactSearch,
+} from '../src/lib/search-inverted.mjs';
 
 test('la recherche locale retrouve une mesure au moyen de son sigle ou de sa formulation usuelle', () => {
   for (const [title, q] of [
@@ -675,4 +679,78 @@ test('la recherche retrouve les formulations ordinaires avec leur source dans le
     assert.ok(measure.sourceRefs[0].locator);
     assert.deepEqual(filterEntries([entry], { q }), [entry], q);
   }
+});
+
+test('l’index inversé conserve le classement, les archives et les corrections ambiguës', () => {
+  const rows = [
+    {
+      id: 'candidate',
+      type: 'candidat',
+      title: 'François Ruffin',
+      text: 'Candidature 2027',
+    },
+    {
+      id: 'mesure',
+      type: 'mesure',
+      title: 'Logement social',
+      text: 'Politique de logement et construction',
+      theme: 'logement',
+    },
+    {
+      id: 'archive',
+      type: 'mesure',
+      title: 'Mesure sur le logement',
+      text: 'Un programme archivé',
+      scope: 'archive',
+      theme: 'logement',
+      year: '2022',
+    },
+    {
+      id: 'question',
+      type: 'question',
+      title: 'Logement et construction',
+      text: 'Propositions sur les loyers',
+      theme: 'logement',
+    },
+    {
+      id: 'literal',
+      type: 'theme',
+      title: 'Opérateurs',
+      text: 'Le mot [logement] reste littéral.',
+    },
+    {
+      id: 'one',
+      type: 'dossier',
+      title: 'Accord social',
+      text: 'La signature',
+    },
+    {
+      id: 'two',
+      type: 'dossier',
+      title: 'Accord solennel',
+      text: 'L’adoption',
+    },
+  ];
+  const index = readCompactSearch(
+    JSON.parse(JSON.stringify(buildCompactSearch(rows))),
+  );
+  for (const filters of [
+    {},
+    { q: 'logem' },
+    { q: 'LOGEMENT ET CONSTRUCTI' },
+    { q: 'logemnet' },
+    { q: 'logement', theme: 'logement', archives: '1' },
+    { q: 'logement', archives: '1', year: '2022', type: 'mesure' },
+    { q: 'François ruffin' },
+    { q: '[logement]' },
+    { q: 'accord solial' },
+    { q: 'accord social' },
+    { q: 'absent sans trace' },
+  ])
+    assert.deepEqual(
+      index(filters),
+      filterEntries(rows, filters),
+      JSON.stringify(filters),
+    );
+  assert.throws(() => readCompactSearch({ version: 2 }), /Format d’index/);
 });

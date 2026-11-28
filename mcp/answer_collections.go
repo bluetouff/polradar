@@ -12,6 +12,8 @@ import (
 
 var answerBallotNumber = regexp.MustCompile(`\bscrutin (?:n |numero )?([1-9][0-9]{0,5})\b`)
 var answerSenateBudgetArticle = regexp.MustCompile(`\b(?:sur|de) l article ([1-9][0-9]{0,2}(?: bis| ter| quater)?) (?:du|de la) (?:budget rectificatif|(?:projet de )?loi de financement rectificative) de la securite sociale\b`)
+var answerEuropeanAmendment = regexp.MustCompile(`\b(?:amendement|amendements|am) (?:n |numero )?([1-9][0-9]{0,5})\b`)
+var amendmentAnswerNoise = wordSet("chiffre chiffres deux donne donnes donnez nombre nombres nominal nominaux rapport registre total")
 
 type answerVote struct {
 	Candidat   string
@@ -44,12 +46,30 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 	case answerHas(topic, "senat"):
 		a.Institution = "senat"
 		topic = strings.ReplaceAll(topic, "senat", " ")
+	case euroID.MatchString(ballot):
+		a.Institution = "parlement-europeen"
 	}
 	topic = withoutAnswerDates(question, topic)
 	num := ""
 	if match := answerBallotNumber.FindStringSubmatch(topic); match != nil {
 		num = match[1]
 		topic = answerBallotNumber.ReplaceAllString(topic, " ")
+	}
+	amendment := ""
+	if a.Institution == "parlement-europeen" {
+		matches := answerEuropeanAmendment.FindAllStringSubmatch(topic, 2)
+		if len(matches) > 1 {
+			result.describe("ambigu", "scrutin_a_preciser", "Indiquez l’amendement dont vous voulez le résultat.")
+			return nil
+		}
+		if len(matches) == 1 {
+			if len(dates) != 1 && ballot == "" {
+				result.describe("ambigu", "periode_a_preciser", "Indiquez la date du vote sur cet amendement.")
+				return nil
+			}
+			amendment = matches[0][1]
+			topic = answerEuropeanAmendment.ReplaceAllString(topic, " ")
+		}
 	}
 	articleTitle := ""
 	if a.Institution == "senat" && len(dates) == 1 && ballot == "" && num == "" &&
@@ -71,7 +91,8 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 	}
 	terms := []string{}
 	for _, term := range answerTerms(topic) {
-		if !answerHas("scrutin scrutins objet issue adopte adoptee adoption rejete rejetee position positionne seance enregistre nominatifs nominatif assemblee contre abstention abstentions abstenu abstenus abstenues releve indique delegation nombre votants exprimes suffrages voix majorite absolue favorables defavorables ete", term) {
+		if (amendment == "" || !amendmentAnswerNoise[term]) &&
+			!answerHas("scrutin scrutins objet issue adopte adoptee adoption rejete rejetee position positionne seance enregistre nominatifs nominatif assemblee contre abstention abstentions abstenu abstenus abstenues releve indique delegation nombre votants exprimes suffrages voix majorite absolue favorables defavorables ete", term) {
 			terms = append(terms, term)
 		}
 	}
@@ -116,6 +137,11 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 		if articleTitle != "" && !strings.HasPrefix(normalize(r.Titre)+" ", articleTitle) {
 			continue
 		}
+		if amendment != "" && !slices.ContainsFunc(answerEuropeanAmendment.FindAllStringSubmatch(r.text, -1), func(m []string) bool {
+			return m[1] == amendment
+		}) {
+			continue
+		}
 		total++
 		if len(result.Results) >= answerLimit {
 			continue
@@ -125,24 +151,20 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 		item.Author, item.Date, item.Status, item.Kind = labels[r.Institution], r.Date, "scrutin", "scrutin"
 		item.addSource(answerSource{ID: r.ID, Document: item.Author, URL: answerDocumentURL(r.Source), Passage: r.Titre})
 		if len(totals) > 0 || wantsDecision {
-			summary, err := c.answerRollRecord(r)
+			summary, err := c.answerRollSummary(r, &item)
 			if err != nil {
 				return err
 			}
-			var counts map[string]*int
-			if raw := summary["totaux"]; len(raw) > 0 && json.Unmarshal(raw, &counts) != nil {
-				return invalidCorpus
-			}
 			for _, field := range totals {
-				if count := counts[field.key]; count != nil && *count >= 0 {
-					item.Facts = append(item.Facts, answerFact{Label: field.label, Value: strconv.Itoa(*count), Period: r.Date, SourceID: r.ID})
+				if count := summary.counts[field.key]; count != nil && *count >= 0 {
+					item.Facts = append(item.Facts, answerFact{Label: field.label, Value: strconv.Itoa(*count), Period: r.Date, SourceID: summary.sourceID})
 				} else {
 					summaryMissing = true
 				}
 			}
 			if wantsDecision {
-				if decision := summary.str("decision"); decision != "" && len(item.Facts) < answerFactLimit {
-					item.Facts = append(item.Facts, answerFact{Label: "Issue du scrutin", Value: decision, Period: r.Date, SourceID: r.ID})
+				if summary.decision != "" && len(item.Facts) < answerFactLimit {
+					item.Facts = append(item.Facts, answerFact{Label: "Issue du scrutin", Value: summary.decision, Period: r.Date, SourceID: summary.sourceID})
 				} else {
 					summaryMissing = true
 				}
@@ -193,6 +215,8 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 		result.describe("ambigu", "numero_reutilise", "Plusieurs scrutins portent ce numéro. Indiquez la législature avec la date ou la référence officielle.")
 	case articleTitle != "" && total > 1:
 		result.describe("ambigu", "scrutin_a_preciser", "Plusieurs scrutins portent sur cet article à cette date. Indiquez la référence officielle.")
+	case amendment != "" && total > 1:
+		result.describe("ambigu", "scrutin_a_preciser", "Plusieurs textes portent un amendement de ce numéro à cette date. Indiquez le rapport ou la référence officielle.")
 	case namedVoteMissing:
 		result.describe("partiel", "votes_nominatifs_non_documentes", "Les scrutins sont documentés. Seuls les votes nominatifs présents dans le registre sont indiqués.")
 	case delegationMissing:
@@ -213,8 +237,64 @@ var voteAnswerFields = []voteAnswerField{
 	{"exprimes", "Suffrages exprimés", []string{"suffrages exprimes"}},
 	{"majorite", "Majorité absolue", []string{"majorite absolue"}},
 	{"pour", "Voix pour", []string{"voix pour", "votes pour", "voix favorables", "ont vote pour"}},
-	{"contre", "Voix contre", []string{"voix contre", "votes contre", "voix defavorables", "ont vote contre"}},
+	{"contre", "Voix contre", []string{"voix contre", "votes contre", "voix pour et contre", "votes pour et contre", "voix defavorables", "ont vote contre"}},
 	{"abstention", "Abstentions", []string{"abstentions", "se sont abstenus", "se sont abstenues"}},
+}
+
+type answerVoteSummary struct {
+	counts   map[string]*int
+	decision string
+	sourceID string
+}
+
+func (c *snapshot) answerRollSummary(act *actRow, item *answerItem) (answerVoteSummary, error) {
+	summary := answerVoteSummary{sourceID: act.ID}
+	if act.Institution != "parlement-europeen" || !euroID.MatchString(act.ID) {
+		row, err := c.answerRollRecord(act)
+		if err == nil && len(row["totaux"]) > 0 && json.Unmarshal(row["totaux"], &summary.counts) != nil {
+			err = invalidCorpus
+		}
+		summary.decision = row.str("decision")
+		return summary, err
+	}
+	if c.contract.major("parlement-europeen") == 0 {
+		return summary, nil
+	}
+	value, empty, err := c.publicData(dataArgs{Collection: "parlement-europeen", ID: act.ID})
+	if err != nil || empty {
+		return summary, err
+	}
+	row, ok := value.(map[string]any)["publication"].(record)
+	if !ok || row.str("id") != act.ID || row.str("date") != act.Date || row.str("source") != act.Source {
+		return summary, invalidCorpus
+	}
+	summary.decision = row.str("decision")
+	summary.counts = make(map[string]*int, 3)
+	for _, field := range [][2]string{{"pour", "pour"}, {"contre", "contre"}, {"abstention", "abstentions"}} {
+		if raw := row[field[1]]; len(raw) > 0 {
+			var count *int
+			if json.Unmarshal(raw, &count) != nil || count != nil && *count < 0 {
+				return summary, invalidCorpus
+			}
+			summary.counts[field[0]] = count
+		}
+	}
+	var minutes []string
+	if raw := row["procesVerbal"]; len(raw) > 0 && json.Unmarshal(raw, &minutes) != nil {
+		return summary, invalidCorpus
+	}
+	for _, raw := range minutes {
+		u, err := url.Parse(raw)
+		if err != nil || u.Scheme != "https" || u.Host != "data.europarl.europa.eu" || u.User != nil || u.RawQuery != "" || u.Fragment != "" {
+			continue
+		}
+		if id, ok := strings.CutPrefix(u.Path, "/eli/dl/doc/"); ok && documentaryNodeID.MatchString(id) && strings.Contains(id, "-RCV-ITM-") {
+			summary.sourceID = id
+			item.addSource(answerSource{ID: summary.sourceID, Document: "Procès-verbal du Parlement européen", URL: u.String(), Passage: act.Titre})
+			break
+		}
+	}
+	return summary, nil
 }
 
 func (c *snapshot) answerRollRecord(act *actRow) (record, error) {

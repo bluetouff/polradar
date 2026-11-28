@@ -8,6 +8,12 @@ import runpy
 import tempfile
 
 DEPLOY = runpy.run_path(pathlib.Path(__file__).resolve().parents[1] / 'deploy/pull-release.py')
+SEGMENT_FILL = {
+    'Plus grand segment gzip (octets)', 'Plus grand segment TAR (octets)', 'Plus grand segment (fichiers)',
+}
+SEGMENTED_CAPACITY = SEGMENT_FILL | {
+    'Segments', 'Index statique de recherche (octets)', 'Plus grand fichier hors index de recherche (octets)',
+}
 
 
 def measure(raw, expected_sha=None):
@@ -91,13 +97,16 @@ def growth(current, previous_path):
     lines = [f'Croissance depuis `{revision}`.', '', '| Limite | Variation |', '| --- | ---: |']
     for label, values in current['limits'].items():
         used = values['used']
+        if label in SEGMENTED_CAPACITY and label not in before:
+            continue  # This baseline was produced before the segmented profile.
         prior = before.get(label, {}).get('used')
-        if type(prior) is not int or prior <= 0:
+        if type(prior) is not int or prior < 0 or (prior == 0 and label not in SEGMENTED_CAPACITY):
             raise ValueError('Invalid previous capacity')
         delta = used - prior
-        if delta >= max(prior * 0.1, values['limit'] * 0.02):
-            print(f'::warning::{label}: hausse de {delta:,} ({delta / prior:.1%}) à examiner.')
-        lines.append(f'| {label} | {delta:+,} ({delta / prior:+.1%}) |')
+        change = f' ({delta / prior:+.1%})' if prior else ''
+        if label not in SEGMENT_FILL and delta >= max(prior * 0.1, values['limit'] * 0.02):
+            print(f'::warning::{label}: hausse de {delta:,}{change} à examiner.')
+        lines.append(f'| {label} | {delta:+,}{change} |')
     return '\n'.join(lines) + '\n'
 
 

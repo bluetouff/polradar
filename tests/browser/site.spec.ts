@@ -181,7 +181,7 @@ test('les graphiques séparent les seuils d’âge qui répondent à des règles
 test('la recherche ignore un index qui ne correspond pas à sa page', async ({
   page,
 }) => {
-  await page.route('**/api/recherche.json', (route) =>
+  await page.route(/\/api\/recherche(?:-compacte\.bin|\.json)$/, (route) =>
     route.fulfill({ json: [] }),
   );
   await page.goto('/recherche/');

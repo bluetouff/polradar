@@ -5,10 +5,77 @@ import (
 	"errors"
 	"net/http"
 	"net/url"
+	"os"
+	"path/filepath"
 	"reflect"
+	"slices"
+	"strconv"
 	"testing"
 	"time"
 )
+
+func TestProofRelationsNodeOrderAndAliases(t *testing.T) {
+	const commit = "0123456789abcdef0123456789abcdef01234567"
+	c := snapshot{commit: commit, root: t.TempDir()}
+	def := collections["relations"]
+	dir := filepath.Join(c.root, "api")
+	if err := os.Mkdir(dir, 0700); err != nil {
+		t.Fatal(err)
+	}
+	type edge struct {
+		ID     string          `json:"id"`
+		Origin documentaryNode `json:"origin"`
+		Target documentaryNode `json:"target"`
+	}
+	var relations []edge
+	for i := 0; i < publicationPageSize+1; i++ {
+		relations = append(relations, edge{
+			ID: "relation-" + strconv.Itoa(i), Origin: documentaryNode{ID: "fiche-v1", Type: "version"},
+			Target: documentaryNode{ID: "fiche-v2", Type: "version"},
+		})
+	}
+	relations = append(relations, edge{
+		ID: "relation-question", Origin: documentaryNode{ID: "question", Type: "question"},
+		Target: documentaryNode{ID: "fiche", Type: "mesure"},
+	})
+	body, err := json.Marshal(map[string]any{"version": dataMajor, "sourceCommit": commit, "relations": relations})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, def.file), body, 0600); err != nil {
+		t.Fatal(err)
+	}
+	for _, test := range []struct {
+		query string
+		total int
+		last  []string
+	}{
+		{"", len(relations), []string{"relation-15", "relation-question"}},
+		{"fiche", len(relations), []string{"relation-15", "relation-question"}},
+		{"fiche-v1", len(relations) - 1, []string{"relation-15"}},
+		{"fiche-v2", len(relations) - 1, []string{"relation-15"}},
+		{"question", 1, []string{"relation-question"}},
+		{"inconnue", 0, nil},
+	} {
+		offset := 0
+		if test.total > publicationPageSize {
+			offset = publicationPageSize
+		}
+		payload, empty, err := c.proofRelations(dataArgs{Collection: "relations", Query: test.query, Offset: offset}, def)
+		if err != nil || empty != (test.total == 0) {
+			t.Fatalf("Recherche de %q : vide=%v, erreur=%v", test.query, empty, err)
+		}
+		result := payload.(map[string]any)
+		rows := result["publications"].([]record)
+		ids := make([]string, 0, len(rows))
+		for _, row := range rows {
+			ids = append(ids, row.str("id"))
+		}
+		if rows == nil || result["total"] != test.total || !slices.Equal(ids, test.last) {
+			t.Errorf("Dernière page de %q : total=%v, relations=%v", test.query, result["total"], ids)
+		}
+	}
+}
 
 func TestPublishedProofRelations(t *testing.T) {
 	s := &store{root: publishedSite(t)}

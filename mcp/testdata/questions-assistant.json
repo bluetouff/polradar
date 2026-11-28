@@ -714,7 +714,8 @@
       ],
       "adresses": [
         "https://www.unenouvelleenergie.fr/david-lisnard-au-crayon-letat-providence-est-mort-il-faut-inventer-un-nouveau-modele/",
-        "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-reduire-les-depenses-publiques/"
+        "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-reduire-les-depenses-publiques/",
+        "https://polradar.fr/financements/#carte=lisnard-affectations"
       ]
     },
     {
@@ -800,6 +801,19 @@
         ["262", "262 voix", "262 voix pour"],
         ["351", "351 voix", "351 voix contre"]
       ],
+      "adresses": [
+        "https://data.europarl.europa.eu/eli/dl/doc/PV-9-2024-03-13-RCV-ITM-015"
+      ],
+      "sources_par_fait": [
+        [
+          "https://data.europarl.europa.eu/eli/dl/event/MTG-PL-2024-03-13-DEC-166377",
+          "https://data.europarl.europa.eu/eli/dl/doc/PV-9-2024-03-13-RCV-ITM-015"
+        ],
+        [
+          "https://data.europarl.europa.eu/eli/dl/event/MTG-PL-2024-03-13-DEC-166377",
+          "https://data.europarl.europa.eu/eli/dl/doc/PV-9-2024-03-13-RCV-ITM-015"
+        ]
+      ],
       "appels": [
         {
           "arguments": {
@@ -810,6 +824,27 @@
             "/publication/date": "2024-03-13",
             "/publication/pour": 262,
             "/publication/contre": 351
+          }
+        },
+        {
+          "outil": "polradar_answer",
+          "arguments": {},
+          "attendus": {
+            "/etat": "documente",
+            "/resultats/0/id": "MTG-PL-2024-03-13-DEC-166377",
+            "/resultats/0/chiffres/0": {
+              "libelle": "Voix pour",
+              "valeur": "262",
+              "periode": "2024-03-13",
+              "sourceId": "PV-9-2024-03-13-RCV-ITM-015"
+            },
+            "/resultats/0/chiffres/1": {
+              "libelle": "Voix contre",
+              "valeur": "351",
+              "periode": "2024-03-13",
+              "sourceId": "PV-9-2024-03-13-RCV-ITM-015"
+            },
+            "/resultats/0/sources/*/url": "https://data.europarl.europa.eu/eli/dl/doc/PV-9-2024-03-13-RCV-ITM-015"
           }
         }
       ]

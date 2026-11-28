@@ -1,5 +1,10 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { gzipSync } from 'node:zlib';
+import {
+  buildCompactSearch,
+  compactSearchPath,
+} from '../src/lib/search-inverted.mjs';
 import { sourceCommit } from './release-revision.mjs';
 import path from 'node:path';
 import { z } from 'astro/zod';
@@ -19,6 +24,16 @@ async function walk(dir) {
     )
   ).flat();
 }
+const compactSearch = process.env.POLRADAR_RECHERCHE_COMPACTE === '1';
+if (compactSearch) {
+  const rows = JSON.parse(
+    await readFile(path.join(root, 'api/recherche.json'), 'utf8'),
+  );
+  const bytes = gzipSync(JSON.stringify(buildCompactSearch(rows)), {
+    level: 9,
+  });
+  await writeFile(path.join(root, compactSearchPath), bytes);
+}
 const files = await walk(root);
 const known = new Set(files);
 known.add(path.join(root, 'build.json'));
@@ -30,6 +45,7 @@ const verifiedImages = new Set();
 const fingerprint = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const interactive = [
   ['recherche', 'api/recherche.json'],
+  ...(compactSearch ? [['recherche', compactSearchPath]] : []),
   ['sondages', 'data/enquetes.json'],
   ['suivi', 'data/choix-suivi.json'],
 ];
@@ -176,6 +192,8 @@ await writeFile(
   `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${sitemap.join('')}</urlset>\n`,
 );
 const surfaces = { ...hashes };
+// The optional capsule is covered by its page stamp and the release package.
+delete surfaces[compactSearchPath];
 for (const resource of [
   'index.html',
   'statistiques/index.html',

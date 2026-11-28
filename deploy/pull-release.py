@@ -4,6 +4,7 @@ import argparse
 from contextlib import contextmanager
 from datetime import datetime, timezone
 import fcntl
+from functools import partial
 import gzip
 import hashlib
 from http.client import HTTPException
@@ -28,7 +29,22 @@ MAX_FILES = 10000
 PARTITIONED_MAX_ARCHIVE = 64 * 1024 * 1024
 PARTITIONED_MAX_EXPANDED = 512 * 1024 * 1024
 PARTITIONED_MAX_FILES = 20000
+SEGMENT_MAX_ARCHIVE = 33 * 1024 * 1024
+SEGMENT_MAX_EXPANDED = 32 * 1024 * 1024
+SEGMENT_MAX_FILES = 4000
+SEGMENTED_MAX_ARCHIVE = 192 * 1024 * 1024
+SEGMENTED_MAX_EXPANDED = 1536 * 1024 * 1024
+SEGMENTED_MAX_FILES = 60000
+SEGMENTED_MAX_SEARCH = 24 * 1024 * 1024
+MAX_SEGMENTS = 192
+MAX_RELEASE_ASSETS = 208
+SEGMENTS_MANIFEST = 'site-segments.json'
+SEGMENTS_BUNDLE = 'site-segments.sigstore.json'
+MAX_SEGMENTS_MANIFEST = 128 * 1024
+MAX_SEGMENTS_BUNDLE = 4 * 1024 * 1024
+SEGMENT_ASSET_PREFIX = 'site-segment-'
 CORPUS = 'api/corpus.json'
+SEARCH_INDEX = 'api/recherche.json'
 CORPUS_PARTS_MANIFEST = 'api/corpus-parts.json'
 CORPUS_PARTS_PREFIX = 'api/corpus-parts/'
 MAX_CORPUS = 64 * 1024 * 1024
@@ -36,6 +52,9 @@ MAX_CORPUS_PART = 2 * 1024 * 1024
 MAX_CORPUS_PARTS = 128
 MAX_CORPUS_PARTS_MANIFEST = 32 * 1024
 EXTENSIONS = {'.html', '.css', '.js', '.json', '.xml', '.txt', '.svg', '.png', '.jpg', '.jpeg', '.webp', '.avif', '.ico', '.woff2'}
+STATIC_PATH_EXCEPTIONS = {'api/recherche-compacte.bin'}
+PATH_COMPONENT = re.compile(r'[A-Za-z0-9_][A-Za-z0-9_.-]{0,180}')
+REQUIRED_FILES = {'index.html', 'build.json', 'robots.txt', 'sitemap.xml'}
 HOSTS = {'api.github.com', 'github.com', 'release-assets.githubusercontent.com', 'objects.githubusercontent.com'}
 SHA = re.compile(r'[0-9a-f]{40}')
 FINGERPRINT = re.compile(r'[0-9a-f]{64}')
@@ -121,16 +140,20 @@ def archive_prefix(compressed, expected_sha):
 
 
 @contextmanager
-def bounded_tar(archive, *, expected_sha=None, staging=None):
+def bounded_tar(archive, *, expected_sha=None, staging=None, budget=None, expanded_bytes=None):
     """Check the complete gzip stream, including bytes after the TAR end markers."""
-    if len(archive) > PARTITIONED_MAX_ARCHIVE:
+    if len(archive) > (budget.compressed if budget else PARTITIONED_MAX_ARCHIVE):
         raise ValueError('Compressed archive too large')
     with gzip.GzipFile(fileobj=io.BytesIO(archive)) as compressed:
-        prefix, partitioned = archive_prefix(compressed, expected_sha)
-        budget = archive_budget(partitioned)
+        prefix = b''
+        if budget is None:
+            prefix, partitioned = archive_prefix(compressed, expected_sha)
+            budget = archive_budget(partitioned)
         if len(archive) > budget.compressed:
             raise ValueError('Compressed archive too large')
         ceiling, error = budget.expanded, 'Expanded archive too large'
+        if expanded_bytes is not None:
+            ceiling, error = expanded_bytes, 'Invalid segment expanded size'
         if staging is not None:
             # Keep space for the installed edition while the temporary TAR is still open.
             space = shutil.disk_usage(staging).free // 2
@@ -149,6 +172,8 @@ def bounded_tar(archive, *, expected_sha=None, staging=None):
                     raise ValueError(error)
                 expanded.write(chunk)
                 remaining -= len(chunk)
+            if expanded_bytes is not None and expanded.tell() != expanded_bytes:
+                raise ValueError('Invalid segment expanded size')
             expanded.seek(0)
             with tarfile.open(fileobj=expanded, mode='r:') as bundle:
                 yield bundle, budget
@@ -193,32 +218,31 @@ def parse_corpus_manifest(raw):
     return manifest
 
 
-def corpus_parts(bundle, members, expected_sha, digest):
-    fragments = {name for name in members if name.startswith(CORPUS_PARTS_PREFIX)}
-    if CORPUS_PARTS_MANIFEST not in members:
-        if fragments or CORPUS not in members:
+def corpus_parts(sizes, open_member, expected_sha, digest):
+    fragments = {name for name in sizes if name.startswith(CORPUS_PARTS_PREFIX)}
+    if CORPUS_PARTS_MANIFEST not in sizes:
+        if fragments or CORPUS not in sizes:
             raise ValueError('Incomplete corpus transport')
         return None
-    marker = members[CORPUS_PARTS_MANIFEST]
-    if CORPUS in members or not 0 < marker.size <= MAX_CORPUS_PARTS_MANIFEST:
+    if CORPUS in sizes or not 0 < sizes[CORPUS_PARTS_MANIFEST] <= MAX_CORPUS_PARTS_MANIFEST:
         raise ValueError('Invalid corpus transport')
-    with bundle.extractfile(marker) as raw:
+    with open_member(CORPUS_PARTS_MANIFEST) as raw:
         manifest = parse_corpus_manifest(raw.read())
     if manifest['sourceCommit'] != expected_sha or manifest['sha256'] != digest:
         raise ValueError('Corpus transport provenance mismatch')
     parts = manifest['partitions']
     if fragments != {part_name(i) for i in range(len(parts))}:
         raise ValueError('Unexpected corpus partition inventory')
-    if any(members[part_name(i)].size != part['bytes'] for i, part in enumerate(parts)):
+    if any(sizes[part_name(i)] != part['bytes'] for i, part in enumerate(parts)):
         raise ValueError('Invalid corpus partition size')
     return manifest
 
 
-def assemble_corpus(bundle, members, target, manifest):
+def assemble_corpus(open_member, target, manifest):
     digest = hashlib.sha256()
     with target.open('xb') as output:
         for i, part in enumerate(manifest['partitions']):
-            with bundle.extractfile(members[part_name(i)]) as source:
+            with open_member(part_name(i)) as source:
                 data = source.read()
             if len(data) != part['bytes'] or hashlib.sha256(data).hexdigest() != part['sha256']:
                 raise ValueError('Corpus partition checksum mismatch')
@@ -236,70 +260,66 @@ def digest_stream(stream):
     return checksum.hexdigest()
 
 
-def installed_space(members, parts, destination):
+def installed_space(sizes, destination):
     fs = os.statvfs(destination)
     block = fs.f_frsize or fs.f_bsize
     dirs = set()
-    sizes = []
-    for name, member in members.items():
-        if name.startswith(CORPUS_PARTS_PREFIX):
-            continue
-        sizes.append(member.size)
+    for name in sizes:
         dirs.update(PurePosixPath(name).parents)
-    if parts is not None:
-        sizes.append(parts['bytes'])
     dirs.discard(PurePosixPath('.'))
-    blocks = sum((size + block - 1) // block for size in sizes) + len(dirs)
+    blocks = sum((size + block - 1) // block for size in sizes.values()) + len(dirs)
     return blocks * block
 
 
-def extract_static(archive, destination, expected_sha):
-    """Never use extractall: reject traversal, links, executables and oversized data."""
-    if not SHA.fullmatch(expected_sha):
-        raise ValueError('Invalid source commit')
+def file_limit(name, *, segmented=False):
+    return SEGMENTED_MAX_SEARCH if segmented and name == SEARCH_INDEX else MAX_FILE
+
+
+def static_members(bundle, budget, previous=(), *, segmented=False):
     members = {}
     total = 0
-    with bounded_tar(archive, expected_sha=expected_sha, staging=destination) as (bundle, budget):
-        for member in bundle:
-            name = member.name
-            parts = PurePosixPath(name).parts
-            if not parts or name.startswith('/') or '\\' in name or any(not re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_.-]{0,180}', part) or part in ('.', '..') for part in name.split('/')):
-                raise ValueError('Unsafe archive path')
-            if name in members or len(members) >= budget.members:
-                raise ValueError('Duplicate path or too many files')
-            if member.type not in (tarfile.REGTYPE, tarfile.AREGTYPE) or member.mode & 0o111 or PurePosixPath(name).suffix.lower() not in EXTENSIONS:
-                raise ValueError('Non-static archive member')
-            total += member.size
-            if member.size < 0 or member.size > MAX_FILE or total > budget.expanded:
-                raise ValueError('Static file too large')
-            members[name] = member
-        required = {'index.html', 'build.json', 'robots.txt', 'sitemap.xml'}
-        if not required.issubset(members):
-            raise ValueError('Incomplete static release')
-        if members['build.json'].size > 8192:
-            raise ValueError('Build manifest too large')
-        with bundle.extractfile(members['build.json']) as raw:
-            manifest = json.load(raw, object_pairs_hook=unique_object)
-        if not isinstance(manifest, dict) or manifest.get('sourceCommit') != expected_sha or manifest.get('repository') != 'bluetouff/polradar':
-            raise ValueError('Build provenance mismatch')
-        hashes = surface_hashes(manifest)
-        parts = corpus_parts(bundle, members, expected_sha, hashes.get(CORPUS))
-        if shutil.disk_usage(destination).free < installed_space(members, parts, destination):
-            raise ValueError('Insufficient staging disk space')
-        for name, member in members.items():
-            if name.startswith(CORPUS_PARTS_PREFIX):
-                continue
-            target = destination / name
-            target.parent.mkdir(parents=True, exist_ok=True, mode=0o755)
-            with bundle.extractfile(member) as source, target.open('xb') as output:
-                shutil.copyfileobj(source, output, length=64 * 1024)
-            target.chmod(0o644)
-        if parts is not None:
-            assemble_corpus(bundle, members, destination / CORPUS, parts)
+    for member in bundle:
+        name = member.name
+        if any(not PATH_COMPONENT.fullmatch(part) for part in name.split('/')):
+            raise ValueError('Unsafe archive path')
+        if name in previous or name in members or len(members) >= budget.members:
+            raise ValueError('Duplicate path or too many files')
+        allowed = name in STATIC_PATH_EXCEPTIONS or PurePosixPath(name).suffix.lower() in EXTENSIONS
+        if member.type not in (tarfile.REGTYPE, tarfile.AREGTYPE) or member.mode & 0o111 or not allowed:
+            raise ValueError('Non-static archive member')
+        total += member.size
+        if member.size < 0 or member.size > file_limit(name, segmented=segmented) or total > budget.expanded:
+            raise ValueError('Static file too large')
+        members[name] = member
+    return members
+
+
+def validate_build(sizes, open_member, expected_sha):
+    if not REQUIRED_FILES.issubset(sizes):
+        raise ValueError('Incomplete static release')
+    if sizes['build.json'] > 8192:
+        raise ValueError('Build manifest too large')
+    with open_member('build.json') as raw:
+        manifest = json.load(raw, object_pairs_hook=unique_object)
+    if not isinstance(manifest, dict) or manifest.get('sourceCommit') != expected_sha or manifest.get('repository') != 'bluetouff/polradar':
+        raise ValueError('Build provenance mismatch')
+    return surface_hashes(manifest)
+
+
+def extract_members(names, open_member, destination):
+    for name in names:
+        target = destination / name
+        target.parent.mkdir(parents=True, exist_ok=True, mode=0o755)
+        with open_member(name) as source, target.open('xb') as output:
+            shutil.copyfileobj(source, output, length=64 * 1024)
+        target.chmod(0o644)
+
+
+def verify_surfaces(destination, sizes, hashes, parts):
     for name, digest in hashes.items():
         if name == CORPUS and parts is not None:
             continue  # The reconstructed bytes already match this exact digest.
-        if name not in members:
+        if name not in sizes:
             raise ValueError(f'Public surface missing: {name}')
         with (destination / name).open('rb') as stream:
             if digest_stream(stream) != digest:
@@ -309,7 +329,149 @@ def extract_static(archive, destination, expected_sha):
             directory.chmod(0o755)
 
 
-def check_live(sha):
+def extract_static(archive, destination, expected_sha):
+    """Never use extractall: reject traversal, links, executables and oversized data."""
+    if not SHA.fullmatch(expected_sha):
+        raise ValueError('Invalid source commit')
+    with bounded_tar(archive, expected_sha=expected_sha, staging=destination) as (bundle, budget):
+        members = static_members(bundle, budget)
+        sizes = {name: member.size for name, member in members.items()}
+
+        def open_member(name):
+            return bundle.extractfile(members[name])
+
+        hashes = validate_build(sizes, open_member, expected_sha)
+        parts = corpus_parts(sizes, open_member, expected_sha, hashes.get(CORPUS))
+        installed = {name: size for name, size in sizes.items() if not name.startswith(CORPUS_PARTS_PREFIX)}
+        if parts is not None:
+            installed[CORPUS] = parts['bytes']
+        if shutil.disk_usage(destination).free < installed_space(installed, destination):
+            raise ValueError('Insufficient staging disk space')
+        extract_members((name for name in installed if name != CORPUS or parts is None), open_member, destination)
+        if parts is not None:
+            assemble_corpus(open_member, destination / CORPUS, parts)
+    verify_surfaces(destination, sizes, hashes, parts)
+
+
+def segment_budget():
+    return ArchiveBudget(SEGMENT_MAX_ARCHIVE, SEGMENT_MAX_EXPANDED, SEGMENT_MAX_FILES)
+
+
+def segment_family(name):
+    return name.split('/', 1)[0] if '/' in name else ''
+
+
+def segment_name(family, index):
+    stem = f'dir-{family}' if family else 'root'
+    return f'{SEGMENT_ASSET_PREFIX}{stem}-{index:03d}.tar.gz'
+
+
+def parse_segments(raw, expected_sha):
+    if len(raw) > MAX_SEGMENTS_MANIFEST:
+        raise ValueError('Segments manifest too large')
+    manifest = json.loads(raw, object_pairs_hook=unique_object)
+    if (not SHA.fullmatch(expected_sha) or not isinstance(manifest, dict)
+            or set(manifest) != {'version', 'sourceCommit', 'segments'}
+            or type(manifest['version']) is not int or manifest['version'] != 1
+            or manifest['sourceCommit'] != expected_sha):
+        raise ValueError('Segments manifest provenance mismatch')
+    segments = manifest['segments']
+    if not isinstance(segments, list) or not 1 <= len(segments) <= MAX_SEGMENTS:
+        raise ValueError('Invalid segment count')
+    budget = segment_budget()
+    families = {}
+    for entry in segments:
+        if (not isinstance(entry, dict)
+                or set(entry) != {'file', 'family', 'sha256', 'bytes', 'expandedBytes', 'files'}):
+            raise ValueError('Invalid segment entry')
+        family = entry['family']
+        if not isinstance(family, str) or (family and not PATH_COMPONENT.fullmatch(family)):
+            raise ValueError('Invalid segment family')
+        index = families.get(family, 0)
+        families[family] = index + 1
+        if (entry['file'] != segment_name(family, index)
+                or not isinstance(entry['sha256'], str) or not FINGERPRINT.fullmatch(entry['sha256'])
+                or type(entry['bytes']) is not int or not 0 < entry['bytes'] <= budget.compressed
+                or type(entry['expandedBytes']) is not int or not 0 < entry['expandedBytes'] <= budget.expanded
+                or entry['expandedBytes'] % tarfile.BLOCKSIZE
+                or type(entry['files']) is not int or not 0 < entry['files'] <= budget.members):
+            raise ValueError('Invalid segment limits or identity')
+    if (sum(entry['bytes'] for entry in segments) > SEGMENTED_MAX_ARCHIVE
+            or sum(entry['expandedBytes'] for entry in segments) > SEGMENTED_MAX_EXPANDED
+            or sum(entry['files'] for entry in segments) > SEGMENTED_MAX_FILES):
+        raise ValueError('Aggregate segmented release too large')
+    return segments
+
+
+def verify_segment(entry, archive):
+    if len(archive) != entry['bytes'] or hashlib.sha256(archive).hexdigest() != entry['sha256']:
+        raise ValueError('Segment checksum or size mismatch')
+
+
+def extract_segmented(segments, destination, expected_sha, load_segment):
+    """Prepare one private edition, spooling only one bounded TAR at a time."""
+    sizes = {}
+    budget = segment_budget()
+    for entry in segments:
+        archive = load_segment(entry)
+        verify_segment(entry, archive)
+        with bounded_tar(archive, staging=destination, budget=budget, expanded_bytes=entry['expandedBytes']) as (bundle, _):
+            members = static_members(bundle, budget, sizes, segmented=True)
+            if len(members) != entry['files'] or any(segment_family(name) != entry['family'] for name in members):
+                raise ValueError('Segment membership mismatch')
+            current = {name: member.size for name, member in members.items()}
+            if shutil.disk_usage(destination).free < installed_space(current, destination):
+                raise ValueError('Insufficient staging disk space')
+
+            def open_tar_member(name):
+                return bundle.extractfile(members[name])
+
+            extract_members(current, open_tar_member, destination)
+            sizes.update(current)
+        del archive
+
+    def open_member(name):
+        return (destination / name).open('rb')
+
+    hashes = validate_build(sizes, open_member, expected_sha)
+    parts = corpus_parts(sizes, open_member, expected_sha, hashes.get(CORPUS))
+    if parts is not None:
+        required = installed_space({CORPUS: parts['bytes']}, destination)
+        if shutil.disk_usage(destination).free < required:
+            raise ValueError('Insufficient staging disk space for corpus assembly')
+        assemble_corpus(open_member, destination / CORPUS, parts)
+        for index in range(len(parts['partitions'])):
+            (destination / part_name(index)).unlink()
+        (destination / CORPUS_PARTS_PREFIX).rmdir()
+    verify_surfaces(destination, sizes, hashes, parts)
+
+
+def read_local_asset(path, limit):
+    """Read a bounded regular file without following a link or waiting on a pipe."""
+    with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), 'rb') as source:
+        info = os.fstat(source.fileno())
+        if not stat.S_ISREG(info.st_mode) or not 0 < info.st_size <= limit:
+            raise ValueError('Invalid local release asset')
+        raw = source.read(limit + 1)
+        if not 0 < len(raw) <= limit:
+            raise ValueError('Invalid local release asset size')
+        return raw
+
+
+def extract_release(path, destination, expected_sha):
+    """Read locally packaged outputs used by CI and growth rehearsals."""
+    if path.name == SEGMENTS_MANIFEST:
+        segments = parse_segments(read_local_asset(path, MAX_SEGMENTS_MANIFEST), expected_sha)
+
+        def load_segment(entry):
+            return read_local_asset(path.parent / entry['file'], entry['bytes'])
+
+        extract_segmented(segments, destination, expected_sha, load_segment)
+    else:
+        extract_static(read_local_asset(path, PARTITIONED_MAX_ARCHIVE), destination, expected_sha)
+
+
+def check_live(sha, *, segmented=False):
     """Check the local Apache TLS vhost, without disabling certificate validation."""
     marker = json.loads(local_request('build.json', 8192))
     if marker.get('sourceCommit') != sha:
@@ -317,9 +479,9 @@ def check_live(sha):
     hashes = surface_hashes(marker)
     if not hashes:
         local_request('', MAX_FILE)
-    for name in ('index.html', 'api/recherche.json', CORPUS, 'rss.xml') if hashes else ():
+    for name in ('index.html', SEARCH_INDEX, CORPUS, 'rss.xml') if hashes else ():
         path = name.removesuffix('index.html')
-        limit = MAX_CORPUS if name == CORPUS else MAX_FILE
+        limit = MAX_CORPUS if name == CORPUS else file_limit(name, segmented=segmented)
         with tempfile.TemporaryFile() as response:
             local_request(path, limit, response)
             response.seek(0)
@@ -348,8 +510,11 @@ def partition_reader_revision():
     return revision
 
 
-def check_live_partitioned(sha):
-    check_live(sha)
+def check_live_partitioned(sha, *, segmented=False):
+    if segmented:
+        check_live(sha, segmented=True)
+    else:
+        check_live(sha)
     if partition_reader_revision() != sha:
         raise ValueError('Live service reads a different edition')
 
@@ -481,12 +646,150 @@ def record_success(state, releases, sha):
     return rollback
 
 
+def has_segmented_assets(release):
+    return any(name in {SEGMENTS_MANIFEST, SEGMENTS_BUNDLE} or name.startswith(SEGMENT_ASSET_PREFIX)
+               for asset in release['assets'] if isinstance(name := asset.get('name'), str))
+
+
+def complete_release_assets(repository, release):
+    if len(release['assets']) < 100:
+        return release
+    release_id = release['id']
+    if type(release_id) is not int or release_id <= 0:
+        raise ValueError('Invalid release identity')
+    assets = []
+    for page in range(1, MAX_RELEASE_ASSETS // 100 + 2):
+        batch = api(repository, f'releases/{release_id}/assets?per_page=100&page={page}')
+        if not isinstance(batch, list) or len(batch) > 100:
+            raise ValueError('Invalid release asset page')
+        assets.extend(batch)
+        if len(assets) > MAX_RELEASE_ASSETS:
+            raise ValueError('Too many release assets')
+        if len(batch) < 100:
+            return {**release, 'assets': assets}
+    raise ValueError('Incomplete release asset inventory')
+
+
+def checked_asset(assets, base, name, limit):
+    matches = [asset for asset in assets if asset.get('name') == name]
+    if len(matches) != 1:
+        raise ValueError('Missing or duplicate release asset')
+    asset = matches[0]
+    size, digest = asset.get('size'), asset.get('digest')
+    if (asset.get('state') != 'uploaded' or type(size) is not int or not 0 < size <= limit
+            or asset.get('browser_download_url') != f'{base}/{name}'
+            or not isinstance(digest, str) or not re.fullmatch(r'sha256:[0-9a-f]{64}', digest)):
+        raise ValueError('Invalid release asset metadata')
+    return asset
+
+
+def checked_download(asset):
+    raw = download(asset['browser_download_url'], asset['size'])
+    if len(raw) != asset['size'] or 'sha256:' + hashlib.sha256(raw).hexdigest() != asset['digest']:
+        raise ValueError('GitHub asset checksum or size mismatch')
+    return raw
+
+
+def verify_site_attestation(raw, bundle, repository, sha):
+    with tempfile.TemporaryDirectory(prefix='polradar-attestation-') as directory:
+        manifest_path = Path(directory) / SEGMENTS_MANIFEST
+        bundle_path = Path(directory) / SEGMENTS_BUNDLE
+        manifest_path.write_bytes(raw)
+        bundle_path.write_bytes(bundle)
+        subprocess.run(
+            ['/usr/bin/gh', 'attestation', 'verify', str(manifest_path), '--bundle', str(bundle_path),
+             '--hostname', 'github.com', '--repo', repository,
+             '--signer-workflow', f'{repository}/.github/workflows/site.yml',
+             '--source-ref', 'refs/heads/main', '--source-digest', sha, '--deny-self-hosted-runners'],
+            stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            check=True, timeout=45,
+        )
+
+
+def verified_segments(repository, sha, release):
+    assets = release['assets']
+    names = {asset.get('name') for asset in assets}
+    if names & {'site.tar.gz', 'site.sha256'}:
+        raise ValueError('Mixed release transport formats')
+    base = f'https://github.com/{repository}/releases/download/site-{sha}'
+    raw = checked_download(checked_asset(assets, base, SEGMENTS_MANIFEST, MAX_SEGMENTS_MANIFEST))
+    segments = parse_segments(raw, sha)
+    bundle = checked_download(checked_asset(assets, base, SEGMENTS_BUNDLE, MAX_SEGMENTS_BUNDLE))
+    verify_site_attestation(raw, bundle, repository, sha)
+    declared = {entry['file'] for entry in segments}
+    if {name for name in names if isinstance(name, str) and name.startswith(SEGMENT_ASSET_PREFIX)} != declared:
+        raise ValueError('Unattested segment inventory')
+    locations = {}
+    for entry in segments:
+        name = entry['file']
+        asset = checked_asset(assets, base, name, SEGMENT_MAX_ARCHIVE)
+        if asset['size'] != entry['bytes'] or asset['digest'] != 'sha256:' + entry['sha256']:
+            raise ValueError('Attested segment metadata mismatch')
+        locations[name] = asset['browser_download_url']
+    return segments, locations
+
+
+def segment_cache(state, segments):
+    location = state / 'segment-cache'
+    try:
+        location.mkdir(mode=0o700, exist_ok=True)
+        info = location.lstat()
+        if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.geteuid() or info.st_mode & 0o077:
+            return None
+        wanted = {entry['sha256'] for entry in segments}
+        for item in location.iterdir():
+            if (FINGERPRINT.fullmatch(item.name) and item.name not in wanted) or item.name.startswith('.incoming-'):
+                item.unlink()
+        return location
+    except OSError:
+        return None
+
+
+def load_release_segment(entry, url, cache):
+    path = cache / entry['sha256'] if cache is not None else None
+    if path is not None:
+        try:
+            cached = read_local_asset(path, entry['bytes'])
+            verify_segment(entry, cached)
+            return cached
+        except (OSError, ValueError):
+            pass
+    raw = download(url, entry['bytes'])
+    verify_segment(entry, raw)
+    if path is not None:
+        try:
+            # Caching is opportunistic. Keep room for spooling, extraction and corpus assembly.
+            if shutil.disk_usage(cache).free >= 3 * entry['expandedBytes'] + MAX_CORPUS + len(raw):
+                fd, temporary = tempfile.mkstemp(prefix='.incoming-', dir=cache)
+                try:
+                    with os.fdopen(fd, 'wb') as output:
+                        output.write(raw)
+                    os.replace(temporary, path)
+                finally:
+                    Path(temporary).unlink(missing_ok=True)
+        except OSError:
+            pass
+    return raw
+
+
+def release_ref_matches(repository, sha):
+    tag = f'site-{sha}'
+    reference = api(repository, f'git/ref/tags/{tag}')
+    target = reference['object']
+    return (reference['ref'] == f'refs/tags/{tag}'
+            and target['type'] == 'commit' and target['sha'] == sha)
+
+
 def verified_archive(repository, sha):
     tag = f'site-{sha}'
     release = api(repository, f'releases/tags/{tag}')
     if (release.get('tag_name') != tag or release.get('target_commitish') != sha
             or release.get('draft') is not False or release.get('prerelease') is not False):
         return False
+    release = complete_release_assets(repository, release)
+    if has_segmented_assets(release):
+        verified_segments(repository, sha, release)
+        return release_ref_matches(repository, sha)
     digests = {}
     url = f'https://github.com/{repository}/releases/download/{tag}'
     for name, ceiling in (('site.tar.gz', PARTITIONED_MAX_ARCHIVE), ('site.sha256', 1024)):
@@ -505,10 +808,7 @@ def verified_archive(repository, sha):
     if (hashlib.sha256(checksum).hexdigest() != digests['site.sha256']
             or checksum.strip() != f"{digests['site.tar.gz']}  site.tar.gz".encode('ascii')):
         return False
-    reference = api(repository, f'git/ref/tags/{tag}')
-    target = reference['object']
-    return (reference['ref'] == f'refs/tags/{tag}'
-            and target['type'] == 'commit' and target['sha'] == sha)
+    return release_ref_matches(repository, sha)
 
 
 def mount_locations():
@@ -540,7 +840,7 @@ def prune_releases(repository, document_root, releases, sha, rollback):
             continue
         try:
             archived = verified_archive(repository, path.name)
-        except (OSError, HTTPException, ValueError, AttributeError, KeyError, TypeError):
+        except (OSError, HTTPException, ValueError, AttributeError, KeyError, TypeError, subprocess.SubprocessError):
             archived = False
         if not archived:
             print(f'Retention: kept {path.name}; GitHub archive could not be verified.', flush=True)
@@ -588,17 +888,25 @@ def synchronize(args):
         runs = api(args.repository, 'actions/workflows/site.yml/runs?branch=main&status=success&per_page=10')['workflow_runs']
         if not any(run['head_sha'] == sha and run['event'] == 'push' and run['conclusion'] == 'success' for run in runs):
             raise ValueError('Successful main workflow missing')
-        assets = {item['name']: item for item in release['assets']}
-        if not {'site.tar.gz', 'site.sha256'}.issubset(assets):
-            raise ValueError('Release assets missing')
-        if assets['site.tar.gz']['size'] > PARTITIONED_MAX_ARCHIVE or assets['site.sha256']['size'] > 1024:
-            raise ValueError('Release asset too large')
-        checksum = download(assets['site.sha256']['browser_download_url'], 1024).decode('ascii').strip()
-        if not re.fullmatch(r'[0-9a-f]{64}  site\.tar\.gz', checksum):
-            raise ValueError('Invalid checksum format')
-        archive = download(assets['site.tar.gz']['browser_download_url'], PARTITIONED_MAX_ARCHIVE)
-        if hashlib.sha256(archive).hexdigest() != checksum[:64]:
-            raise ValueError('Release checksum mismatch')
+        release = complete_release_assets(args.repository, release)
+        segmented = has_segmented_assets(release)
+        if segmented:
+            if release.get('target_commitish') != sha or not release_ref_matches(args.repository, sha):
+                raise ValueError('Release commit mismatch')
+            segments, locations = verified_segments(args.repository, sha, release)
+            cache = segment_cache(state, segments)
+        else:
+            assets = {item['name']: item for item in release['assets']}
+            if not {'site.tar.gz', 'site.sha256'}.issubset(assets):
+                raise ValueError('Release assets missing')
+            if assets['site.tar.gz']['size'] > PARTITIONED_MAX_ARCHIVE or assets['site.sha256']['size'] > 1024:
+                raise ValueError('Release asset too large')
+            checksum = download(assets['site.sha256']['browser_download_url'], 1024).decode('ascii').strip()
+            if not re.fullmatch(r'[0-9a-f]{64}  site\.tar\.gz', checksum):
+                raise ValueError('Invalid checksum format')
+            archive = download(assets['site.tar.gz']['browser_download_url'], PARTITIONED_MAX_ARCHIVE)
+            if hashlib.sha256(archive).hexdigest() != checksum[:64]:
+                raise ValueError('Release checksum mismatch')
         releases = Path(args.releases_root).absolute()
         releases.mkdir(parents=True, exist_ok=True, mode=0o755)
         releases.chmod(0o755)
@@ -608,7 +916,13 @@ def synchronize(args):
             raise ValueError('Release directory already exists; operator review required')
         temporary = Path(tempfile.mkdtemp(prefix='.incoming-', dir=releases))
         try:
-            extract_static(archive, temporary, sha)
+            if segmented:
+                def load_segment(entry):
+                    return load_release_segment(entry, locations[entry['file']], cache)
+
+                extract_segmented(segments, temporary, sha, load_segment)
+            else:
+                extract_static(archive, temporary, sha)
             temporary.chmod(0o755)
             needs_reader = (temporary / CORPUS).stat().st_size > MAX_FILE
             check_activation_window(document_root, temporary, state)
@@ -619,8 +933,11 @@ def synchronize(args):
                 if not current.is_file() or partition_reader_revision() != json.loads(current.read_text()).get('sourceCommit'):
                     raise ValueError('Active service reads a different edition')
             os.rename(temporary, target)
+            verify = check_live_partitioned if needs_reader else check_live
+            if segmented:
+                verify = partial(verify, segmented=True)
             try:
-                activate(document_root, target, state, sha, verify=check_live_partitioned if needs_reader else check_live)
+                activate(document_root, target, state, sha, verify=verify)
             except PublicationPaused:
                 # The window began between the two checks, before the symlink switch.
                 os.rename(target, temporary)

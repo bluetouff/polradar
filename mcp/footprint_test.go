@@ -18,15 +18,11 @@ func TestLocalSnapshotFootprint(t *testing.T) {
 		t.Skip("nécessite deux éditions réelles")
 	}
 	rss := func(stage string) {
-		raw, e := exec.Command("ps", "-o", "rss=", "-p", strconv.Itoa(os.Getpid())).Output()
+		kilobytes, e := residentMemory()
 		if e != nil {
 			t.Fatal(e)
 		}
-		kb, e := strconv.ParseInt(strings.TrimSpace(string(raw)), 10, 64)
-		if e != nil {
-			t.Fatal(e)
-		}
-		t.Logf("%s : %d Kio RSS", stage, kb)
+		t.Logf("%s : %d Kio RSS", stage, kilobytes)
 	}
 	link := filepath.Join(t.TempDir(), "site")
 	if e := os.Symlink(old, link); e != nil {
@@ -50,6 +46,7 @@ func TestLocalSnapshotFootprint(t *testing.T) {
 			{Collection: "parlement", ID: "VTANR5L16V3213"},
 			{Collection: "senat", ID: "senat-2022-233"},
 			{Collection: "parlement-europeen", ID: "MTG-PL-2024-03-13-DEC-166377"},
+			{Collection: "relations", Query: "retraites-conditions-depart"},
 		} {
 			if c.contract.major(a.Collection) == dataMajor {
 				if _, _, err := c.publicData(a); err != nil {
@@ -97,4 +94,27 @@ func TestLocalSnapshotFootprint(t *testing.T) {
 	rss("deux éditions en mémoire")
 	runtime.KeepAlive(c)
 	runtime.KeepAlive(newer)
+}
+
+func residentMemory() (int64, error) {
+	if runtime.GOOS == "linux" {
+		body, err := os.ReadFile("/proc/self/status")
+		if err != nil {
+			return 0, err
+		}
+		for line := range strings.Lines(string(body)) {
+			if value, ok := strings.CutPrefix(line, "VmRSS:"); ok {
+				fields := strings.Fields(value)
+				if len(fields) == 2 && fields[1] == "kB" {
+					return strconv.ParseInt(fields[0], 10, 64)
+				}
+			}
+		}
+		return 0, os.ErrInvalid
+	}
+	raw, err := exec.Command("ps", "-o", "rss=", "-p", strconv.Itoa(os.Getpid())).Output()
+	if err != nil {
+		return 0, err
+	}
+	return strconv.ParseInt(strings.TrimSpace(string(raw)), 10, 64)
 }

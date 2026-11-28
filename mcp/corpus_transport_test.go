@@ -112,6 +112,12 @@ func TestLocalCorpusGrowth(t *testing.T) {
 		len(current.Versions) != factor*expected("POLRADAR_GROWTH_VERSIONS") {
 		t.Fatal("Document counts differ from the growth fixture")
 	}
+	if os.Getenv("POLRADAR_GROWTH_RELATIONS") != "" {
+		graph, err := current.proofGraph("relations-documentaires.json")
+		if err != nil || len(graph.relations) != expected("POLRADAR_GROWTH_RELATIONS") {
+			t.Fatalf("Proof graph did not load the complete fixture: %v", err)
+		}
+	}
 	runtime.GC()
 	var stats runtime.MemStats
 	runtime.ReadMemStats(&stats)

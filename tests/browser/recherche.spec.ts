@@ -38,8 +38,14 @@ test('la recherche mobile charge son index au premier usage et maintient le focu
   await expect(
     page.getByRole('heading', { name: 'Documents récents' }),
   ).toBeVisible();
+  const compact = await page
+    .locator('meta[data-path="/api/recherche-compacte.bin"]')
+    .count();
+  const indexPath = compact
+    ? '/api/recherche-compacte.bin'
+    : '/api/recherche.json';
   const indexRequests = () =>
-    requests.filter(({ pathname }) => pathname === '/api/recherche.json');
+    requests.filter(({ pathname }) => pathname === indexPath);
   expect(indexRequests()).toHaveLength(0);
 
   await search.fill('soins de proximité');
@@ -59,10 +65,42 @@ test('la recherche mobile charge son index au premier usage et maintient le focu
   ).toBeVisible();
   expect(indexRequests()).toHaveLength(1);
   expect(indexRequests()[0].search).toBe('');
+  if (compact) {
+    expect(page.workers()).toHaveLength(1);
+    expect(
+      requests.some(({ pathname }) => pathname === '/api/recherche.json'),
+    ).toBe(false);
+  }
   expect(requests.filter(({ origin }) => origin !== testOrigin)).toEqual([]);
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
   ).toBe(true);
+});
+
+test('une édition compacte incohérente ramène au catalogue vérifié', async ({
+  page,
+}) => {
+  await page.route('**/api/recherche-compacte.bin', (route) =>
+    route.fulfill({
+      body: 'édition inattendue',
+      contentType: 'application/octet-stream',
+    }),
+  );
+  await page.goto('/recherche/');
+  test.skip(
+    !(await page
+      .locator('meta[data-path="/api/recherche-compacte.bin"]')
+      .count()),
+    'Le prototype Worker est activé en recette.',
+  );
+  const legacy = page.waitForRequest(
+    (request) => new URL(request.url()).pathname === '/api/recherche.json',
+  );
+  await page.getByRole('searchbox').fill('soins de proximité');
+  await expect(
+    page.locator('#search-results a[href="/questions/soins-de-proximite/"]'),
+  ).toBeVisible();
+  await legacy;
 });

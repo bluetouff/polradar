@@ -1,5 +1,11 @@
-import { pagePath, pageRange } from '../lib/pagination';
+import { pagePath, pageRange, type PageRange } from '../lib/pagination';
 import { bindPager, focusResults } from './pager';
+
+export interface CataloguePage<T> {
+  rows: T[];
+  range: PageRange;
+  types: [string, number][];
+}
 
 interface Options<T> {
   form: HTMLFormElement;
@@ -7,11 +13,15 @@ interface Options<T> {
   count: HTMLElement;
   load: () => Promise<T[]>;
   select: (rows: T[], filters: URLSearchParams) => T[];
+  loadPage?: (
+    filters: URLSearchParams,
+    page: string | number | null,
+  ) => Promise<CataloguePage<T>>;
   card: (item: T) => HTMLElement;
   noun?: string;
   empty?: () => Node;
   discovery?: HTMLElement;
-  onResults?: (rows: T[]) => void;
+  onResults?: (rows: T[], types?: [string, number][]) => void;
   onSubmit?: (filters: URLSearchParams) => boolean;
   onRestore?: () => void;
   localHistory?: boolean;
@@ -23,6 +33,7 @@ export function catalogue<T>({
   count,
   load,
   select,
+  loadPage,
   card,
   noun = 'résultat',
   empty,
@@ -109,15 +120,18 @@ export function catalogue<T>({
     try {
       const useInitial =
         !filters.size && pageRange(initialTotal, page).page === initial;
-      const entries = useInitial ? null : await all();
+      const compact =
+        !useInitial && loadPage
+          ? await loadPage(filters, page).catch(() => null)
+          : null;
+      if (ticket !== generation) return;
+      const entries = useInitial || compact ? null : await all();
       if (ticket !== generation) return;
       const filtered = entries === null ? null : select(entries, filters);
-      const range = pageRange(filtered?.length ?? initialTotal, page);
-      results.replaceChildren(
-        ...(filtered
-          ? filtered.slice(range.start, range.end).map(card)
-          : initialCards),
-      );
+      const range =
+        compact?.range ?? pageRange(filtered?.length ?? initialTotal, page);
+      const rows = compact?.rows ?? filtered?.slice(range.start, range.end);
+      results.replaceChildren(...(rows ? rows.map(card) : initialCards));
       if (!range.total) {
         const fallback = document.createElement('p');
         fallback.className = 'empty-results';
@@ -125,7 +139,7 @@ export function catalogue<T>({
         results.replaceChildren(empty?.() ?? fallback);
       }
       count.textContent = `${range.total} ${noun}${range.total > 1 ? 's' : ''}`;
-      onResults?.(filtered ?? []);
+      onResults?.(filtered ?? [], compact?.types);
       draw(range, (n) =>
         localHistory && filters.size
           ? base + '#resultats'

@@ -33,6 +33,48 @@ def answer(status, *facts):
 
 
 class AssistantBenchmark(unittest.TestCase):
+    def test_edition_checks_both_revisions(self):
+        check = BENCH["check_edition"]
+        edition = {"revisionDuSite": REVISIONS[0], "revisionDuService": REVISIONS[1]}
+        with patch.dict(check.__globals__, {"rpc": lambda *args, **kwargs: {"structuredContent": edition}}):
+            self.assertIsNone(check(BENCH["PUBLIC"], REVISIONS))
+            edition["revisionDuService"] = "3" * 40
+            self.assertEqual(check(BENCH["PUBLIC"], REVISIONS), "edition_changee")
+            del edition["revisionDuSite"]
+            self.assertEqual(check(BENCH["PUBLIC"], REVISIONS), "verification_edition_indisponible")
+
+    def test_turn_reports_edition_change_before_scoring_citations(self):
+        changed = call({}, {})
+        changed["envelope"]["revisionDuSite"] = "3" * 40
+        evaluate = BENCH["evaluate"]
+        with patch.dict(evaluate.__globals__, {"turn": lambda *args: (None, [changed], {}, 0)}):
+            report = evaluate(CASES["vote-cyber"], "test", {}, BENCH["PUBLIC"], REVISIONS)
+        self.assertEqual(report["motif_execution"], "edition_changee")
+        self.assertNotIn("citations_sans_reference", report)
+
+    def test_exact_vote_minutes_are_accepted_but_amendment_text_is_not(self):
+        case = CASES["amendement-eu-total"]
+        vote, minutes = case["sources_par_fait"][0]
+        amendment = case["sources"][1]
+        publication = {"date": "2024-03-13", "pour": 262, "contre": 351,
+                       "source": vote, "procesVerbal": [minutes], "textes": [amendment]}
+        seen = call(case["reference"]["arguments"], {"publication": publication})
+        correct = answer("documente", ("262", [minutes]), ("351", [minutes]))
+        self.assertTrue(BENCH["score"](case, correct, [seen], REVISIONS)["reussi"])
+        wrong = answer("documente", ("262", [amendment]), ("351", [minutes]))
+        self.assertFalse(BENCH["score"](case, wrong, [seen], REVISIONS)["reussi"])
+
+    def test_lisnard_accepts_only_the_observed_editorial_card(self):
+        case = CASES["affectation-lisnard-periodicite"]
+        primary, card = case["sources"][0], case["sources"][-1]
+        publication = {"entry": {"period": "annuel"}, "page": card,
+                       "sources": [{"id": "lisnard-repartition-2026", "url": primary}]}
+        seen = call(case["reference"]["arguments"], {"publication": publication})
+        correct = answer("documente", ("Par an à terme, avec montée en charge progressive", [primary, card]))
+        self.assertTrue(BENCH["score"](case, correct, [seen], REVISIONS)["reussi"])
+        publication["page"] = "https://polradar.fr/financements/#carte=autre"
+        self.assertFalse(BENCH["score"](case, correct, [seen], REVISIONS)["reussi"])
+
     def test_independent_bank_requires_each_facts_own_observed_document(self):
         candidates = BENCH["load_independent_cases"](
             ROOT / "mcp/testdata/questions-assistant-independant.json"
