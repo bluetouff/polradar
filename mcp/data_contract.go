@@ -9,7 +9,7 @@ import (
 
 const dataMajor = 1
 const corpusLimit = 10 << 20
-const dossiersLimit = 8 << 20
+const dossiersLimit = 16 << 20
 const territoriesLimit = 5 << 20
 
 var collectionNames = [...]string{"corpus", "dossiers", "territoires", "sondages", "comparaisons-sondages", "economie", "agenda", "budgets", "marches", "parlement", "sources", "droit", "verifications", "breves", "financements", "arcom", "graphiques", "senat", "parlement-europeen", "relations", "debats", "simulation-budgetaire"}
