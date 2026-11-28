@@ -152,3 +152,70 @@ La première recette locale a obtenu 15 réponses conformes sur 16. Le client es
 Un deuxième passage local a révélé un défaut de recherche du vote nominatif de Bruno Retailleau au Sénat. Le moteur rapproche désormais « budget rectificatif de la Sécurité sociale » de l’intitulé du scrutin sur l’article. Il vérifie l’institution, la date et le numéro de l’article. Les motions et amendements ont leur propre intitulé. Le barème accepte aussi la formulation « 18 mars 2024 hors couverture du registre » quand le relevé du Parlement européen confirme cette absence. [Scrutin du Sénat du 8 mars 2023](https://www.senat.fr/scrutin-public/2022/scr2022-233.html)
 
 Le rejeu final sur l’archive et le service de travail, construits sur `9745e0d` avec ces correctifs locaux, donne **16 réponses conformes sur 16** et **26 faits corrects et cités sur 26**. Les deux tours simultanés en recette donnent deux appels MCP médians et une durée médiane de 15,383 s. Le banc structuré valide les 208 cas de l’archive de travail et les 204 cas applicables à l’archive de compatibilité `abc3846`.
+
+### Relecture des deux passages publics après activation de e73efa5
+
+Le 27 novembre 2026, deux exécutions ont utilisé Codex CLI 0.169.1 et le modèle `gpt-6.2-sol`, avec le site `79c9487e2725aebf6672440f1d06f4127ad13b41` et le service `e73efa5b6aa36e72ec59f6e29558ee9768713757`. Les questions ont été posées une à une.
+
+| Passage | Barème au lancement | Après relecture des mêmes sorties | Faits exacts et cités après relecture | Tours indisponibles | Appels MCP médians | Durée médiane |
+| ------- | ------------------: | --------------------------------: | ------------------------------------: | ------------------: | -----------------: | ------------: |
+| 1       |               14/16 |                             15/16 |                                 25/26 |                   1 |                  2 |      14,042 s |
+| 2       |               15/16 |                             16/16 |                                 26/26 |                   0 |                  3 |      16,398 s |
+
+Le premier passage décrit l’IPCH comme un pourcentage de variation sur douze mois, publié chaque mois. Le barème accepte cette précision lorsque la série porte le filtre de variation annuelle `RCH_A`. Le second passage cite la page 1 de la notice Élabé, qui porte les dates de terrain et de diffusion. Le cas autorise désormais ce repère exact. Une autre page, une période de variation erronée ou une adresse sans preuve font encore échouer le cas. [Métadonnées IPCH d’Eurostat](https://ec.europa.eu/eurostat/cache/metadata/en/prc_hicp_esms.htm) · [Notice Élabé, page 1](https://www.commission-des-sondages.fr/notices/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf#page=1)
+
+La réévaluation utilise les réponses et preuves conservées pour les deux écarts de barème. Le tour indisponible du premier passage reste en échec et sa cause précise est inconnue. Les deux scores d’origine figurent dans le tableau.
+
+### Comparer un passage public à une recette
+
+| Jeu               | Questions | Familles | Assertions ou faits                    | Usage                                                                   |
+| ----------------- | --------: | -------: | -------------------------------------- | ----------------------------------------------------------------------- |
+| Documentaire      |       208 |       30 | Champs et références annotés par appel | Vérifier la réponse du moteur à paramètres fixes                        |
+| Régression libre  |        16 |       15 | 26 faits, dont 1 motif d’absence       | Mesurer la sélection d’outils, les valeurs et les preuves               |
+| Indépendant libre |       100 |       14 | 124 faits, dont 4 motifs d’absence     | Estimer la généralisation à des questions tenues à l’écart des réglages |
+
+Le jeu indépendant consacre 52 questions aux programmes et aux votes. Son résultat global décrit ce mélange. Les familles à un ou deux cas appellent une lecture par cas. Pour comparer deux services à périmètre constant, rejouer avec la même archive de données, les mêmes cas, le même barème, le même client et le même modèle. Utiliser un seul tour à la fois dans les deux environnements. Si les archives diffèrent, le résultat combine l’effet des données et celui du service.
+
+Les commandes suivantes s’exécutent depuis la racine du dépôt. Préciser l’endpoint `/api/mcp` du serveur de recette déjà accessible sur la boucle locale dans `POLRADAR_RECETTE_URL`.
+
+```sh
+prod=$(curl -fsS --max-time 10 https://polradar.fr/api/v1/corpus) &&
+python3 scripts/test-assistant-codex.py \
+  --jeu regression \
+  --revision "$(printf '%s' "$prod" | jq -er '.revisionDuSite')" \
+  --revision-service "$(printf '%s' "$prod" | jq -er '.revisionDuService')" \
+  > banc-production.jsonl
+
+recette=$(curl -fsS --max-time 10 "${POLRADAR_RECETTE_URL%/api/mcp}/api/v1/corpus") &&
+python3 scripts/test-assistant-codex.py \
+  --jeu regression \
+  --url "$POLRADAR_RECETTE_URL" \
+  --revision "$(printf '%s' "$recette" | jq -er '.revisionDuSite')" \
+  --revision-service "$(printf '%s' "$recette" | jq -er '.revisionDuService')" \
+  > banc-recette.jsonl
+```
+
+L’en-tête JSONL consigne l’heure UTC, les révisions, la surface, le client, le modèle, le délai de 55 s par tour et les empreintes du jeu, du barème et de sa référence documentaire pour la régression. Le bilan compte tous les cas et faits attendus, y compris ceux des tours indisponibles. Les médianes utilisent les tours exploitables. La précision des citations est la proportion d’adresses admises parmi les adresses fournies. Le nombre de faits exacts et cités mesure aussi l’exhaustivité des réponses.
+
+Les motifs d’exécution séparent le délai dépassé, un échec de lancement ou de sortie du client, une trace incomplète ou illisible, une action hors recette et une réponse illisible. Ils décrivent où le contrôle s’est interrompu. Le JSONL contient les codes et les mesures. Les réponses, traces et sorties d’erreur du client restent éphémères.
+
+### Mesure appariée du 28 novembre 2026
+
+Les deux passages ont utilisé l’édition de données `26848777017f19b253392e0c5a93ab049c5cfd18`, Codex CLI 0.171.0-alpha.13.2, le modèle `gpt-6.2-sol` et un seul tour à la fois. Le service de production était `b526d49`, celui de recette `acff58a`. Le jeu de recette ajoute deux chemins de preuve par `polradar_answer` pour l’inflation et le chômage. Les questions, valeurs, documents de référence et chemins historiques sont identiques. Les seize réponses publiques sont conformes selon les chemins déjà en place.
+
+| Surface    | Cas conformes | Faits exacts | Faits exacts et cités | Citations admises | Tours indisponibles | Appels MCP médians | Durée médiane |
+| ---------- | ------------: | -----------: | --------------------: | ----------------: | ------------------: | -----------------: | ------------: |
+| Production |         16/16 |        26/26 |                 26/26 |             27/27 |                   0 |                2,5 |      15,301 s |
+| Recette    |         15/16 |        26/26 |                 24/26 |             26/28 |                   0 |                  2 |      14,671 s |
+
+En recette, le tour sur les effectifs par classe donne les deux priorités exactes. Il cite le bon programme mais s’arrête sur la recherche sans le mode de preuves ni l’appel à la fiche. Un appel direct à la réponse documentaire pour cette question renvoie `sans-resultat` dans les deux versions. Le score conserve l’échec de récupération des preuves. [Fiche sur les effectifs par classe](https://polradar.fr/mesures/melenchon-education-2/#version-3)
+
+Dans ces deux passages, la question Farandou passe de six appels à deux et celle de Lille de trois à deux. La question sur l’unité et la fréquence de l’IPCH prend deux appels dans les deux passages. Les appels et durées mesurent un parcours de client par cas. L’agent choisit ses outils à chaque tour.
+
+### Sous-échantillon du jeu indépendant
+
+Avant le passage, cinq familles ont été retenues pour couvrir agenda, attributions, données manquantes, sondages et votes. Le premier identifiant lexical de chaque famille donne `agenda-premier-tour`, `pp-cir-recentrage`, `lacune-autorisation-fin-de-vie`, `poll-cluster-deux-bases` et `an-6319`. Les mêmes cas et le même barème ont été utilisés sur les deux surfaces.
+
+Le site public a servi `830c631` au dernier tour, `lacune-autorisation-fin-de-vie`. Le garde de révision a invalidé ce tour pour l’édition attendue. Les scores bruts sont 1/5 en production et 2/5 en recette. Sur les quatre paires à édition identique, la production obtient **1/4 et 2 faits exacts et cités sur 6**. La recette obtient **2/4 et 4 faits exacts et cités sur 6**. Chacune valide le scrutin. La recette valide aussi les deux effectifs Cluster17 et leurs références. Les deux passages échouent à ramener le passage attendu sur le crédit d’impôt recherche et la date du premier tour. [Cas du jeu indépendant](../mcp/testdata/questions-assistant-independant.json)
+
+Le passage compare quatre questions hors réglage. L’estimation de généralisation demande un passage complet sur le jeu indépendant à révision constante.

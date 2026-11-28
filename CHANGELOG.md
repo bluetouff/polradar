@@ -2,6 +2,12 @@
 
 Le journal des données rend compte de chaque collecte. Cette page consigne les modifications du code et de la méthode. [Journal quotidien des données](https://polradar.fr/mises-a-jour/)
 
+## 28 novembre 2026
+
+- **Recherche et lecture des preuves.** Les questions proposées ouvrent une réponse en un clic. Le statut partiel reste visible, chaque fait mène à sa preuve et le lecteur peut reprendre la question ou rejoindre le catalogue. Les comparaisons à deux entrées se lisent côte à côte sur les grands écrans. [Recette UX](docs/audits/ux-validation.md)
+- **Réponses documentaires.** Le service répond directement aux questions sur les dates des brèves, l’unité et la fréquence des séries et le chiffre officiel associé à une déclaration vérifiée. Chaque date ou valeur conserve sa source. [Bilan](docs/audits/next-level-results.md)
+- **Évaluation.** Le banc indique la paire de révisions, les empreintes du jeu et du barème, les tours exploitables et les citations par fait. Les repères Élabé et Eurostat ont été relus sur les pièces d’origine. [Banc MCP](docs/banc-documentaire-mcp.md)
+
 ## 23 novembre 2026
 
 - **Programmes de campagne.** Ajout de 25 fiches dans huit dossiers, dont les garanties proposées pour une assemblée constituante, les soins itinérants et l’accompagnement des élèves en situation de handicap. Cinq lignes du contre-budget du groupe RN renvoient à leur chiffrage pour 2027. Deux brèves documentent la tournée des maires de Benoît Mathieu et le cahier de doléances de Natacha Polony. [Questions](https://polradar.fr/questions/) · [Budgets](https://polradar.fr/budget-programmes/) · [Brèves](https://polradar.fr/breves/)
