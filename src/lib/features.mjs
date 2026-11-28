@@ -213,7 +213,7 @@ export function measureSearchText(measure, candidateName, themeLabel) {
     .join(' ');
 }
 const indexedWords = new WeakMap();
-function indexedEntry(row) {
+export function indexedSearchEntry(row) {
   const cached = indexedWords.get(row);
   if (cached?.originalTitle === row.title && cached?.originalText === row.text)
     return cached;
@@ -232,13 +232,20 @@ function indexedEntry(row) {
 
 function matchesWord(entry, word) {
   if (entry.words.has(word)) return true;
-  if (word.length < 4 || !/^[a-z]+$/.test(word) || wordForms.has(word))
-    return false;
+  if (!allowsSearchPrefix(word)) return false;
   for (const other of entry.words) if (other.startsWith(word)) return true;
   return false;
 }
 
-function oneTypo(word, other) {
+export function allowsSearchPrefix(word) {
+  return word.length >= 4 && /^[a-z]+$/.test(word) && !wordForms.has(word);
+}
+
+export function allowsSearchTypo(word) {
+  return /^[a-z]{5,32}$/.test(word);
+}
+
+export function oneTypo(word, other) {
   if (word === other || Math.abs(word.length - other.length) > 1) return false;
   const short = word.length <= other.length ? word : other;
   const long = word.length > other.length ? word : other;
@@ -271,24 +278,25 @@ function candidateSpelling(rows, tokens) {
   return candidates.length === 1 ? candidates : [];
 }
 
-/** @template T @param {T[]} entries @returns {T[]} */
-export function filterEntries(entries, filters) {
-  const selection = entries.filter(
-    (entry) =>
-      (!filters.candidate ||
-        entry.candidate === filters.candidate ||
-        entry.candidates?.includes(filters.candidate)) &&
-      (!filters.theme ||
-        entry.theme === filters.theme ||
-        entry.themes?.includes(filters.theme)) &&
-      (!filters.type || entry.type === filters.type) &&
-      (!filters.year || entry.year === filters.year) &&
-      (filters.scope
-        ? entry.scope === filters.scope
-        : filters.archives === '1' || entry.scope !== 'archive'),
+export function matchesSearchFilters(entry, filters) {
+  return (
+    (!filters.candidate ||
+      entry.candidate === filters.candidate ||
+      entry.candidates?.includes(filters.candidate)) &&
+    (!filters.theme ||
+      entry.theme === filters.theme ||
+      entry.themes?.includes(filters.theme)) &&
+    (!filters.type || entry.type === filters.type) &&
+    (!filters.year || entry.year === filters.year) &&
+    (filters.scope
+      ? entry.scope === filters.scope
+      : filters.archives === '1' || entry.scope !== 'archive')
   );
-  const input = normalize(filters.q || '').slice(0, 200);
-  if (!input) return selection;
+}
+
+export function parseSearchQuery(value) {
+  const input = normalize(value || '').slice(0, 200);
+  if (!input) return { input, query: '', tokens: [], literal: false };
   const question = questionOpeners.has(input.match(/^[a-z]+/)?.[0] ?? '');
   // Operator-like input and punctuation-only queries remain literal text.
   const literal = /[+*|[\]{}^$@\\]|[?!]\(/.test(input);
@@ -317,30 +325,60 @@ export function filterEntries(entries, filters) {
       ),
     ),
   ];
-  if (literal || !tokens.length)
+  return { input, query, tokens, literal: literal || !tokens.length };
+}
+
+export function scoreSearchRow(
+  type,
+  heading,
+  query,
+  count,
+  title,
+  exact,
+  complete,
+) {
+  const editorialMatch =
+    complete &&
+    count >= 2 &&
+    ((type === 'question' && title >= Math.min(2, count - 1)) ||
+      (type === 'dossier' && title === count));
+  return (
+    (count === 1 && type === 'theme' ? 2 : 0) +
+    title * 3 +
+    exact +
+    (editorialMatch ? 4 : 0) +
+    (heading === query ? 8 : heading.includes(query) ? 3 : 0)
+  );
+}
+
+/** @template T @param {T[]} entries @returns {T[]} */
+export function filterEntries(entries, filters) {
+  const selection = entries.filter((entry) =>
+    matchesSearchFilters(entry, filters),
+  );
+  const { input, query, tokens, literal } = parseSearchQuery(filters.q);
+  if (!input) return selection;
+  if (literal)
     return selection.filter((row) =>
       normalize(`${row.title} ${row.text}`).includes(input),
     );
   const ranked = [];
   const near = [];
   for (const row of selection) {
-    const entry = indexedEntry(row);
+    const entry = indexedSearchEntry(row);
     const missing = tokens.filter((word) => !matchesWord(entry, word));
     const titleMatches = tokens.filter((word) => entry.title.has(word)).length;
-    const editorialMatch =
-      missing.length === 0 &&
-      tokens.length >= 2 &&
-      ((row.type === 'question' &&
-        titleMatches >= Math.min(2, tokens.length - 1)) ||
-        (row.type === 'dossier' && titleMatches === tokens.length));
-    const score =
-      (tokens.length === 1 && row.type === 'theme' ? 2 : 0) +
-      titleMatches * 3 +
-      tokens.filter((word) => entry.words.has(word)).length +
-      (editorialMatch ? 4 : 0) +
-      (entry.heading === query ? 8 : entry.heading.includes(query) ? 3 : 0);
+    const score = scoreSearchRow(
+      row.type,
+      entry.heading,
+      query,
+      tokens.length,
+      titleMatches,
+      tokens.filter((word) => entry.words.has(word)).length,
+      !missing.length,
+    );
     if (!missing.length) ranked.push({ row, score });
-    else if (missing.length === 1 && /^[a-z]{5,32}$/.test(missing[0]))
+    else if (missing.length === 1 && allowsSearchTypo(missing[0]))
       near.push({ row, score, entry, word: missing[0] });
   }
   if (!ranked.length && !/[0-9]/.test(query)) {
@@ -350,7 +388,7 @@ export function filterEntries(entries, filters) {
     const corrections = new Map();
     for (const { row, score, entry, word } of near) {
       for (const other of entry.words) {
-        if (!/^[a-z]{5,32}$/.test(other) || !oneTypo(word, other)) continue;
+        if (!allowsSearchTypo(other) || !oneTypo(word, other)) continue;
         const key = word + ' ' + other;
         if (!corrections.has(key)) corrections.set(key, []);
         const matches = corrections.get(key);

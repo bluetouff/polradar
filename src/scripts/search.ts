@@ -1,4 +1,5 @@
 import { catalogue } from './catalogue';
+import { compactSearch } from './search-worker-client';
 import { documentaryAnswer } from './answer-results';
 import { takeSearchHandoff } from './search-handoff';
 import {
@@ -93,11 +94,13 @@ const selection = catalogue<SearchEntry>({
   initialQuery,
   onSubmit: requestAnswer,
   onRestore: answer.clear,
-  onResults(rows) {
+  onResults(rows, types) {
     toolbar.hidden = !discovery.hidden;
     saveButton.hidden = !savedParameters('search', searchView().state);
-    const totals = new Map<string, number>();
-    for (const { type } of rows) totals.set(type, (totals.get(type) ?? 0) + 1);
+    const totals = new Map<string, number>(types);
+    if (!types)
+      for (const { type } of rows)
+        totals.set(type, (totals.get(type) ?? 0) + 1);
     typeNav.replaceChildren();
     if (discovery.hidden && (totals.size > 1 || typeSelect.value)) {
       const options: [string, string][] = typeSelect.value
@@ -121,6 +124,7 @@ const selection = catalogue<SearchEntry>({
   },
   empty: () => empty.content.cloneNode(true),
   load: () => publicData<SearchEntry[]>('/api/recherche.json'),
+  loadPage: compactSearch(),
   select: (entries, params) =>
     filterEntries(entries, {
       ...Object.fromEntries(params),

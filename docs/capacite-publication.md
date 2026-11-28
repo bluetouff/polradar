@@ -1,5 +1,24 @@
 # Capacité de publication
 
+## Transport par segments
+
+Chaque famille correspond au premier répertoire d’une URL ou aux fichiers à la racine. Le paquet trie les chemins et coupe chaque famille avant de dépasser le budget d’un segment. Les archives gzip sont déterministes. Une famille inchangée garde les mêmes empreintes si le contenu des membres et leur découpage restent stables.
+
+| Budget          | Par segment | Édition complète |
+| --------------- | ----------: | ---------------: |
+| Gzip            |      33 Mio |          192 Mio |
+| TAR décompressé |      32 Mio |        1 536 Mio |
+| Membres         |       4 000 |           60 000 |
+| Segments        |             |              192 |
+
+Le plafond de 10 Mio par fichier s’applique à tous les chemins sauf `api/recherche.json`, limité à 24 Mio dans ce profil. Cette enveloppe prépare la croissance du site et borne la vérification HTTPS de l’index. Le plafond de 64 Mio du corpus reconstitué et les limites du service sont indépendants de ces budgets de transport.
+
+Le manifeste associe chaque segment à sa famille, à son empreinte SHA-256, à ses tailles gzip et TAR et à son nombre de fichiers. L’attestation lie l’inventaire complet au workflow de publication. Le déployeur extrait chaque segment dans la même édition privée et vérifie l’absence de doublons entre segments. Les fragments du corpus sont retirés après reconstitution. La bascule est effectuée après les contrôles de l’édition complète.
+
+La recette locale utilise `python3 scripts/package-release.py --format segmented` dans un dossier de construction disposant d’un `dist/` complet et d’un dossier `artifacts/` sans ancienne archive. Elle réextrait les segments et vérifie le corpus et les surfaces publiques. `site-capacity.json` fournit les maxima par segment et les totaux. Les seuils d’alerte portent sur le budget de l’édition et sur les fichiers soumis à un plafond propre. Un segment rempli déclenche la création d’un nouveau segment dans la même famille.
+
+La copie locale identifiée par `5eb1a866` dans `build.json` a été empaquetée puis réextraite avec 65 segments et 12 589 fichiers, pour 52 136 906 octets gzip et 444 149 760 octets TAR. Les segments couvrent 58 familles. Le plus gros segment décompressé pesait 33 546 240 octets. Le corpus reconstitué de 15 375 488 octets a gardé son empreinte.
+
 ## Recette locale du 27 novembre 2026
 
 L’archive du lot local sur la base `85ffdf8` utilise le transport partitionné. Le déployeur de recette a vérifié le manifeste et reconstitué l’export complet de 11 395 327 octets à partir de 18 partitions. Le plus grand membre du TAR est `api/recherche.json`. L’archive de données de 3 740 351 octets a été relue et rapprochée de ses 25 jeux annoncés.
@@ -104,3 +123,21 @@ Un second paquet double également les 4 689 pages individuelles de fiches et le
 Une projection à 5× des mêmes pages et entrées donne au moins 27 884 membres, un index de 18 019 000 octets et environ 548 Mo de TAR avec son bourrage. Ces quantités dépassent les plafonds agrandis du nombre de membres, de la taille individuelle et du TAR. La projection exclut la croissance des autres pages et des paginations. La recette à 5× du corpus mesure un autre périmètre, à pages et index constants.
 
 À 5×, un instantané a représenté 123 762 080 octets de tas Go vivant après collecte, avec `GOMEMLIMIT=136MiB`. Zen fixe aussi `MemoryMax=192M` pour le service. Deux instantanés de cette taille représenteraient environ 236 Mio de tas d’après la mesure d’un instantané. Le test de croissance porte sur le chargement local d’un seul instantané. Une rotation à cette échelle sous la limite systemd demande sa propre recette.
+
+## Croissance conjointe du site, de la recherche et des preuves
+
+La recette du 28 novembre 2026 part de l’édition publique `d230a4b`. Elle réplique des pages de mesure, leurs entrées de recherche, leurs versions et les relations qui les citent. Chaque copie utilise des identifiants et des routes propres. Les données simulées sont temporaires. Le scénario garde la distribution de texte des mesures d’origine et le reste du site à son volume publié.
+
+| Entrées de recherche | Versions | Relations | Index de recherche | Corpus reconstitué |  Graphe de preuve |
+| -------------------: | -------: | --------: | -----------------: | -----------------: | ----------------: |
+|       10 115 réelles |    7 842 |     3 006 |   6 941 958 octets |  16 336 804 octets |  3 113 819 octets |
+|      20 000 simulées |   18 395 |     6 942 |  14 429 226 octets |  34 973 253 octets |  7 384 091 octets |
+|      50 000 simulées |   49 979 |    19 022 |  37 615 512 octets |  91 854 468 octets | 20 717 946 octets |
+
+À 20 000 entrées, le transport segmenté a réextrait l’index, le corpus et le graphe avec leurs empreintes intactes. Le service Go a chargé 17 336 fiches, 18 395 versions et 6 942 relations. À 50 000, l’index dépasse 24 Mio, le corpus reconstitué dépasse 64 Mio et le graphe dépasse le plafond Go de 8 Mio. Le TAR cumulé est estimé à 1 580 173 824 octets avant le bourrage par segment.
+
+```sh
+python3 scripts/test-site-growth.py dist --verify-size 20000 --mcp
+```
+
+Sur Linux arm64 isolé avec le plafond de 192 Mio de Zen, la rotation des deux éditions réelles `1f18fdc` et `d230a4b` a chargé les dossiers, territoires, archives de vote et relations. Elle s’est terminée sans OOM. Le RSS du service a atteint 137 932 Kio avec deux éditions vivantes. Le cgroup a atteint 192 Mio au total, avec 15 événements au plafond. Cette mesure ne qualifie pas la rotation du corpus simulé à 20 000 ou 50 000 entrées.

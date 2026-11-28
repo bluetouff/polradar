@@ -17,6 +17,8 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: read
+    env:
+      POLRADAR_RECHERCHE_COMPACTE: ${{ github.event_name == 'push' && '0' || '1' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -51,6 +53,25 @@ jobs:
           HISTORY_BASE: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
         run: node scripts/check-history.mjs
       - run: npm run test:e2e
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: mcp/go.mod
+          cache-dependency-path: mcp/go.sum
+      - name: Comparer le prototype de recherche à l’index de référence
+        if: github.event_name != 'push'
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          node scripts/benchmark-recherche-compacte.mjs dist | tee artifacts/search-growth.json
+      - name: Mesurer la croissance des pages, de l’index et des relations
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          growth=()
+          if [[ "$GITHUB_EVENT_NAME" != 'push' ]]; then
+            growth=(--verify-size 20000 --mcp)
+          fi
+          python3 scripts/test-site-growth.py dist "${growth[@]}" | tee artifacts/site-growth.jsonl
       - name: Conserver les rendus validés de main
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.renders.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -74,20 +95,20 @@ jobs:
       - name: Construire l’archive du commit testé
         env:
           GSC_VERIFICATION_FILE: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && secrets.GSC_VERIFICATION_FILE || '' }}
-          SITE_TRANSPORT: ${{ vars.POLRADAR_SITE_TRANSPORT || 'legacy' }}
+          SITE_TRANSPORT: ${{ github.event_name == 'push' && (vars.POLRADAR_SITE_TRANSPORT || 'legacy') || 'segmented' }}
         run: |
           python3 scripts/package-release.py --format "$SITE_TRANSPORT"
           python3 scripts/package-stats.py
           python3 scripts/package-corpus.py
           node scripts/preparer-datagouv.mjs > artifacts/datagouv-documents.json
-      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-        with:
-          go-version-file: mcp/go.mod
-          cache-dependency-path: mcp/go.sum
       - name: Vérifier le contrat des données sur cette archive
         run: |
-          python3 scripts/test-mcp-release.py artifacts/site.tar.gz
-          python3 scripts/test-mcp-compatibility.py artifacts/site.tar.gz
+          site=artifacts/site.tar.gz
+          if [[ -f artifacts/site-segments.json ]]; then
+            site=artifacts/site-segments.json
+          fi
+          python3 scripts/test-mcp-release.py "$site"
+          python3 scripts/test-mcp-compatibility.py "$site"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: validated-site
@@ -103,6 +124,9 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: write
+      id-token: write
+      attestations: write
+      artifact-metadata: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -115,15 +139,30 @@ jobs:
         with:
           name: validated-site
           path: artifacts
+      - id: provenance
+        if: ${{ hashFiles('artifacts/site-segments.json') != '' }}
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: artifacts/site-segments.json
       - name: Publish once per commit
         working-directory: artifacts
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           SOURCE_SHA: ${{ github.sha }}
+          ATTESTATION: ${{ steps.provenance.outputs.bundle-path }}
         run: |
           set -euo pipefail
-          sha256sum --check site.sha256
+          if [[ -f site-segments.json ]]; then
+            cp -- "$ATTESTATION" site-segments.sigstore.json
+            gh attestation verify site-segments.json --bundle site-segments.sigstore.json \
+              --repo "$GH_REPO" --signer-workflow "$GH_REPO/.github/workflows/site.yml" \
+              --source-ref refs/heads/main --source-digest "$SOURCE_SHA" --deny-self-hosted-runners
+            site_assets=(site-segments.json site-segments.sigstore.json site-segment-*.tar.gz)
+          else
+            sha256sum --check site.sha256
+            site_assets=(site.tar.gz site.sha256)
+          fi
           sha256sum --check polradar-goaccess.sha256
           sha256sum --check corpus-v1.sha256
           node --input-type=module -e "import { checkPollPublication } from '../src/lib/poll-publication.mjs'; checkPollPublication();"
@@ -133,6 +172,6 @@ jobs:
             echo 'This commit already has a release; no asset is overwritten.'
             exit 0
           fi
-          gh release create "$tag" site.tar.gz site.sha256 site-capacity.json polradar-goaccess.tar.gz polradar-goaccess.sha256 corpus-v1.tar.gz corpus-v1.sha256 datagouv-documents.json \
+          gh release create "$tag" "${site_assets[@]}" site-capacity.json polradar-goaccess.tar.gz polradar-goaccess.sha256 corpus-v1.tar.gz corpus-v1.sha256 datagouv-documents.json \
             --target "$SOURCE_SHA" --title "Site ${SOURCE_SHA:0:12}" \
             --notes "Static site built and checked from commit ${SOURCE_SHA}." --latest

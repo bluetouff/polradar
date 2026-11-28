@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -101,6 +102,7 @@ type snapshot struct {
 	archives    archivesCache
 	proofs      *documentaryGraph
 	lexical     []lexicalRecord
+	searchIndex lexicalIndex
 	catalog
 	commit   string
 	root     string
@@ -186,6 +188,7 @@ func (s *store) load() (*snapshot, error) {
 	}
 	sort.Slice(c.Measures, func(i, j int) bool { return c.Measures[i].ID < c.Measures[j].ID })
 	c.lexical = make([]lexicalRecord, len(c.Measures))
+	c.searchIndex = newLexicalIndex()
 	for i, m := range c.Measures {
 		if _, exists := c.byID[m.ID]; exists || m.ID == "" || m.DisplayAuthor == "" || names[m.Candidate] == "" || themes[m.Theme] == "" || len(m.SourceRefs) == 0 {
 			return nil, invalidCorpus
@@ -197,17 +200,31 @@ func (s *store) load() (*snapshot, error) {
 		}
 		c.byID[m.ID] = i
 		c.lexical[i] = indexRecord(m, names[m.Candidate], themes[m.Theme])
+		c.searchIndex.add(uint32(i), c.lexical[i], m, c.people[m.Candidate].WithdrawnOn != "")
 	}
-	c.history = make(map[string][]edition)
+	c.searchIndex.terms = slices.Sorted(maps.Keys(c.searchIndex.postings))
 	for _, v := range c.Versions {
 		if _, ok := c.byID[v.MeasureID]; !ok || v.Number < 1 || len(v.Snapshot.SourceRefs) == 0 {
 			return nil, invalidCorpus
 		}
-		c.history[v.MeasureID] = append(c.history[v.MeasureID], v)
 	}
-	for id := range c.history {
-		list := c.history[id]
-		sort.Slice(list, func(i, j int) bool { return list[i].Number < list[j].Number })
+	sort.SliceStable(c.Versions, func(i, j int) bool {
+		a, b := &c.Versions[i], &c.Versions[j]
+		if a.MeasureID != b.MeasureID {
+			return a.MeasureID < b.MeasureID
+		}
+		return a.Number < b.Number
+	})
+	c.history = make(map[string][]edition, len(c.Measures))
+	for start := 0; start < len(c.Versions); {
+		id := c.Versions[start].MeasureID
+		end := start + 1
+		for end < len(c.Versions) && c.Versions[end].MeasureID == id {
+			end++
+		}
+		// Pages sharing the same immutable edition share this backing array as well.
+		c.history[id] = c.Versions[start:end:end]
+		start = end
 	}
 	s.release, s.current = root, c
 	return c, nil
@@ -339,7 +356,8 @@ func (c *snapshot) matchMeasures(a searchArgs) (any, bool, error) {
 	}
 	type hit struct{ index, rank int }
 	hits := []hit{}
-	for i, m := range c.Measures {
+	for i := range c.searchIndex.rows(a, terms, len(c.Measures)) {
+		m := c.Measures[i]
 		withdrawn := c.people[m.Candidate].WithdrawnOn != ""
 		if (a.CandidateStatus == "actives" && withdrawn) || (a.CandidateStatus == "retirees" && !withdrawn) {
 			continue

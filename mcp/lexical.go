@@ -3,6 +3,8 @@ package main
 import (
 	_ "embed"
 	"encoding/json"
+	"iter"
+	"maps"
 	"regexp"
 	"slices"
 	"sort"
@@ -157,7 +159,7 @@ func measureQuery(query string) string {
 
 type lexicalRecord struct {
 	title            string
-	titleTerms, body map[string]bool
+	titleTerms, body []string
 }
 
 func indexRecord(m measure, candidate, theme string) lexicalRecord {
@@ -189,7 +191,7 @@ func indexRecord(m measure, candidate, theme string) lexicalRecord {
 	if words["ter"] || strings.Contains(normalized, " fret ferroviaire ") || strings.Contains(normalized, " liaison ferroviaire ") {
 		words["transport"], words["ferroviaire"] = true, true
 	}
-	return lexicalRecord{title, indexedTerms(m.Title), words}
+	return lexicalRecord{title, slices.Sorted(maps.Keys(indexedTerms(m.Title))), slices.Sorted(maps.Keys(words))}
 }
 
 func lexicalPrefix(term string) bool {
@@ -201,24 +203,16 @@ func lexicalPrefix(term string) bool {
 func (r lexicalRecord) rank(query string, terms []string) (int, bool) {
 	score := 0
 	for _, term := range terms {
-		if r.titleTerms[term] {
+		if _, found := slices.BinarySearch(r.titleTerms, term); found {
 			score += 8
 			continue
 		}
-		if r.body[term] {
+		at, found := slices.BinarySearch(r.body, term)
+		if found {
 			score += 4
 			continue
 		}
-		found := false
-		if lexicalPrefix(term) {
-			for word := range r.body {
-				if strings.HasPrefix(word, term) {
-					found = true
-					break
-				}
-			}
-		}
-		if !found {
+		if !lexicalPrefix(term) || at == len(r.body) || !strings.HasPrefix(r.body[at], term) {
 			return 0, false
 		}
 		score++
@@ -231,4 +225,126 @@ func (r lexicalRecord) rank(query string, terms []string) (int, bool) {
 		}
 	}
 	return score, true
+}
+
+type lexicalPosting struct {
+	term string
+	rows []uint32
+}
+
+type lexicalIndex struct {
+	postings                   map[string]lexicalPosting
+	terms                      []string
+	candidates, themes, scopes map[string][]uint32
+	active, withdrawn          []uint32
+}
+
+func newLexicalIndex() lexicalIndex {
+	return lexicalIndex{
+		postings:   map[string]lexicalPosting{},
+		candidates: map[string][]uint32{},
+		themes:     map[string][]uint32{},
+		scopes:     map[string][]uint32{},
+	}
+}
+
+func (x *lexicalIndex) add(row uint32, r lexicalRecord, m measure, withdrawn bool) {
+	for _, field := range [][]string{r.titleTerms, r.body} {
+		for i, word := range field {
+			p, exists := x.postings[word]
+			if !exists {
+				// Keep a single spelling without retaining the source text behind the token.
+				p.term = strings.Clone(word)
+			}
+			if len(p.rows) == 0 || p.rows[len(p.rows)-1] != row {
+				p.rows = append(p.rows, row)
+				x.postings[p.term] = p
+			}
+			field[i] = p.term
+		}
+	}
+	x.candidates[m.Candidate] = append(x.candidates[m.Candidate], row)
+	x.themes[m.Theme] = append(x.themes[m.Theme], row)
+	x.scopes[m.Scope] = append(x.scopes[m.Scope], row)
+	if withdrawn {
+		x.withdrawn = append(x.withdrawn, row)
+	} else {
+		x.active = append(x.active, row)
+	}
+}
+
+func (x *lexicalIndex) termRows(term string, ceiling int) ([]uint32, bool) {
+	if !lexicalPrefix(term) {
+		return x.postings[term].rows, true
+	}
+	start, _ := slices.BinarySearch(x.terms, term)
+	end, count := start, 0
+	for end < len(x.terms) && strings.HasPrefix(x.terms[end], term) {
+		count += len(x.postings[x.terms[end]].rows)
+		if count >= ceiling {
+			// The existing candidate list is cheaper to verify than this prefix union.
+			return nil, false
+		}
+		end++
+	}
+	if end == start {
+		return nil, true
+	}
+	if end == start+1 {
+		return x.postings[x.terms[start]].rows, true
+	}
+	rows := make([]uint32, 0, count)
+	for _, word := range x.terms[start:end] {
+		rows = append(rows, x.postings[word].rows...)
+	}
+	slices.Sort(rows)
+	return slices.Compact(rows), true
+}
+
+func (x *lexicalIndex) rows(a searchArgs, terms []string, size int) iter.Seq[int] {
+	var shortlist []uint32
+	count := size
+	choose := func(rows []uint32) {
+		if len(rows) < count {
+			shortlist, count = rows, len(rows)
+		}
+	}
+	if a.Candidate != "" {
+		choose(x.candidates[a.Candidate])
+	}
+	if a.Theme != "" {
+		choose(x.themes[a.Theme])
+	}
+	if a.Scope != "" {
+		choose(x.scopes[a.Scope])
+	}
+	switch a.CandidateStatus {
+	case "actives":
+		choose(x.active)
+	case "retirees":
+		choose(x.withdrawn)
+	}
+	for _, term := range terms {
+		if count == 0 {
+			break
+		}
+		if rows, ok := x.termRows(term, count); ok {
+			choose(rows)
+		}
+	}
+	return func(yield func(int) bool) {
+		if count == size {
+			for i := range size {
+				if !yield(i) {
+					return
+				}
+			}
+		} else {
+			for _, row := range shortlist {
+				if !yield(int(row)) {
+					return
+				}
+			}
+		}
+	}
 }

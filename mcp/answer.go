@@ -163,7 +163,7 @@ func answerHas(text string, phrases ...string) bool {
 
 var (
 	answerID       = regexp.MustCompile(`\b[a-z0-9]+(?:-[a-z0-9]+)+\b`)
-	answerBallot   = regexp.MustCompile(`(?i)\bVTANR5L(?:15|16|17)V[1-9][0-9]{0,5}\b`)
+	answerBallot   = regexp.MustCompile(`(?i)\b(?:VTANR5L(?:15|16|17)V[1-9][0-9]{0,5}|MTG-PL-[0-9]{4}-[0-9]{2}-[0-9]{2}-DEC-[1-9][0-9]{0,7})\b`)
 	answerISODate  = regexp.MustCompile(`\b[0-9]{4}-[0-9]{2}-[0-9]{2}\b`)
 	answerLongDate = regexp.MustCompile(`\b([0-9]{1,2})(?:er)? ([a-z]+) ([0-9]{4})\b`)
 	answerVersion  = regexp.MustCompile(`\bversion[- ]([1-9][0-9]{0,5})\b`)
@@ -283,7 +283,9 @@ func answerIntent(text string, people []candidate, ballot string) string {
 		return "simulation"
 	case asksBrief(text) && ballot == "":
 		return "breve"
-	case ballot != "" || answerHas(text, "scrutin", "scrutins", "a vote", "ont vote", "quels votes"):
+	case ballot != "" || answerHas(text, "scrutin", "scrutins", "a vote", "ont vote", "quels votes") ||
+		answerHas(text, "parlement europeen") && answerEuropeanAmendment.MatchString(text) &&
+			answerHas(text, "voix", "adopte", "adoptee", "rejete", "rejetee"):
 		return "scrutin"
 	case answerHas(text, "sondage", "sondages", "scenarios", "terrain") || answerHas(text, "opinionway", "ifop", "ipsos"):
 		return "sondage"

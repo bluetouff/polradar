@@ -86,7 +86,11 @@ jobs:
           fi
           [[ "$SITE_RUN" =~ ^[0-9]+$ ]]
           gh run download "$SITE_RUN" --repo "$GITHUB_REPOSITORY" --name validated-site --dir "$RUNNER_TEMP/contrat-site"
-          python3 scripts/test-mcp-release.py "$RUNNER_TEMP/contrat-site/site.tar.gz"
+          site="$RUNNER_TEMP/contrat-site/site.tar.gz"
+          if [[ -f "$RUNNER_TEMP/contrat-site/site-segments.json" ]]; then
+            site="$RUNNER_TEMP/contrat-site/site-segments.json"
+          fi
+          python3 scripts/test-mcp-release.py "$site"
       - name: Préparer les paquets sans identifiants
         run: |
           set -euo pipefail

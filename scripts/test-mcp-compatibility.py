@@ -76,11 +76,10 @@ def main():
         else:
             old=DEPLOY['download']('https://github.com/bluetouff/polradar/releases/download/site-'+PREVIOUS_SITE+'/site.tar.gz',DEPLOY['MAX_ARCHIVE'])
         if hashlib.sha256(old).hexdigest()!=DIGEST: raise ValueError('Empreinte de la référence incorrecte')
-        if args.archive.stat().st_size > DEPLOY['PARTITIONED_MAX_ARCHIVE']: raise ValueError('Archive courante trop grande')
         head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
         for name in ('ancien','nouveau','service'): (base/name).mkdir()
         DEPLOY['extract_static'](old,base/'ancien',PREVIOUS_SITE)
-        DEPLOY['extract_static'](args.archive.read_bytes(),base/'nouveau',head)
+        DEPLOY['extract_release'](args.archive,base/'nouveau',head)
         previous_service(base/'service')
         print('Service courant sur édition précédente',flush=True)
         run(base/'ancien',ROOT/'mcp',PREVIOUS_SITE)

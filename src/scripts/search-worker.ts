@@ -1,0 +1,82 @@
+import { pageRange } from '../lib/pagination';
+import {
+  compactSearchPath,
+  readCompactSearch,
+} from '../lib/search-inverted.mjs';
+import type {
+  SearchWorkerRequest,
+  SearchWorkerResponse,
+} from './search-worker-client';
+
+const worker = self as unknown as Pick<
+  Worker,
+  'addEventListener' | 'postMessage'
+>;
+
+function limited(stream: ReadableStream<Uint8Array>, maxBytes: number) {
+  let loaded = 0;
+  return stream.pipeThrough(
+    new TransformStream<Uint8Array, Uint8Array>({
+      transform(chunk, controller) {
+        loaded += chunk.byteLength;
+        if (loaded > maxBytes) throw Error('Index compact trop volumineux');
+        controller.enqueue(chunk);
+      },
+    }),
+  );
+}
+
+async function load(fingerprint: string) {
+  const response = await fetch('/' + compactSearchPath, {
+    credentials: 'omit',
+    redirect: 'error',
+    referrerPolicy: 'no-referrer',
+  });
+  if (!response.ok || !response.body) throw Error('Index compact indisponible');
+  const bytes = await new Response(
+    limited(response.body, 10 * 1024 * 1024),
+  ).arrayBuffer();
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+  const hex = Array.from(digest, (byte) =>
+    byte.toString(16).padStart(2, '0'),
+  ).join('');
+  if (hex !== fingerprint) throw Error('Édition de recherche différente');
+  const stream = new Blob([bytes])
+    .stream()
+    .pipeThrough(new DecompressionStream('gzip'));
+  return readCompactSearch(
+    await new Response(limited(stream, 64 * 1024 * 1024)).json(),
+  );
+}
+
+let index: { fingerprint: string; ready: ReturnType<typeof load> } | undefined;
+worker.addEventListener(
+  'message',
+  async (event: MessageEvent<SearchWorkerRequest>) => {
+    const { id, filters, page, fingerprint } = event.data;
+    const reply: SearchWorkerResponse = { id, result: null };
+    try {
+      if (!index) index = { fingerprint, ready: load(fingerprint) };
+      if (index.fingerprint !== fingerprint)
+        throw Error('Édition de recherche différente');
+      const select = await index.ready;
+      const rows = select(filters);
+      const range = pageRange(rows.length, page);
+      const totals = new Map<string, number>();
+      for (const { type } of rows)
+        totals.set(type, (totals.get(type) ?? 0) + 1);
+      reply.result = {
+        rows: rows.slice(range.start, range.end).map((row) => ({
+          ...row,
+          text: row.text.slice(0, 221),
+          summary: row.summary?.slice(0, 221),
+        })),
+        range,
+        types: [...totals],
+      };
+    } catch {
+      // The page can fall back to the edition-checked public catalogue.
+    }
+    worker.postMessage(reply);
+  },
+);

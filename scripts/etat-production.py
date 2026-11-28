@@ -66,7 +66,7 @@ def fetch(address, envelope=None, extra=None, expected=200):
         raise ValueError(f"Réponse HTTP {exc.code}") from None
 
 
-def rpc(method, params, version=LEGACY, notify=False):
+def rpc(method, params, version=LEGACY, notify=False, *, endpoint=SITE + "/api/mcp"):
     headers = {"MCP-Protocol-Version": version}
     if version == CURRENT:
         headers["Mcp-Method"] = method
@@ -79,7 +79,7 @@ def rpc(method, params, version=LEGACY, notify=False):
     envelope = {"jsonrpc": "2.0", "method": method, "params": params}
     if not notify:
         envelope["id"] = 1
-    reply = fetch(SITE + "/api/mcp", envelope, headers, 202 if notify else 200)
+    reply = fetch(endpoint, envelope, headers, 202 if notify else 200)
     if notify:
         return None
     if reply.get("error"):

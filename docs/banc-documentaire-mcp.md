@@ -197,6 +197,8 @@ python3 scripts/test-assistant-codex.py \
 
 L’en-tête JSONL consigne l’heure UTC, les révisions, la surface, le client, le modèle, le délai de 55 s par tour et les empreintes du jeu, du barème et de sa référence documentaire pour la régression. Le bilan compte tous les cas et faits attendus, y compris ceux des tours indisponibles. Les médianes utilisent les tours exploitables. La précision des citations est la proportion d’adresses admises parmi les adresses fournies. Le nombre de faits exacts et cités mesure aussi l’exhaustivité des réponses.
 
+Le banc compare la paire de révisions annoncée par le MCP avant et après le passage, puis dans chaque enveloppe. Le client transmet la révision attendue aux outils compatibles. Une bascule ou l’impossibilité de confirmer l’édition produit un bilan `passage_valide: false` et le code de sortie 2. Reprendre les deux révisions servies avant de rejouer le jeu entier.
+
 Les motifs d’exécution séparent le délai dépassé, un échec de lancement ou de sortie du client, une trace incomplète ou illisible, une action hors recette et une réponse illisible. Ils décrivent où le contrôle s’est interrompu. Le JSONL contient les codes et les mesures. Les réponses, traces et sorties d’erreur du client restent éphémères.
 
 ### Mesure appariée du 28 novembre 2026

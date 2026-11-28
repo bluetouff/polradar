@@ -52,6 +52,27 @@ La recette contient **10 275 URL distinctes** dans son sitemap général de **1 
 
 La garde du lot évite de filtrer les anciennes frappes à réception de l’index. Un essai Chromium instrumenté retarde le chargement et déclenche douze saisies. Le catalogue appelait le filtre douze fois auparavant et l’appelle une fois sur la saisie finale avec le correctif. La migration pourra avancer par famille et garder le chemin existant comme repli jusqu’à la parité. L’index par termes donne au navigateur un moyen de charger peu de données pour une recherche transverse. Partitionner le seul JSON par thème multiplierait les lectures dès qu’une requête traverse les thèmes.
 
+## Prototype Web en recette
+
+`POLRADAR_RECHERCHE_COMPACTE=1 npm run build` produit un index inversé compressé et inscrit son empreinte SHA-256 dans chaque page de recherche. Un Worker local vérifie l’empreinte, décompresse l’index et calcule le classement, la taille des facettes et la page visible. Les listes associent les mots aux numéros de lignes avec un bit pour les correspondances dans les titres. Les expressions, les accents, le tri, les archives, les recherches littérales et les corrections restent soumis aux mêmes règles que le catalogue. Le rendu reçoit uniquement les lignes visibles. Les exports complets et la recherche en cas d’échec du Worker continuent d’utiliser le catalogue vérifié.
+
+Le navigateur charge une adresse fixe au premier filtrage. Aucun bloc n’est choisi en fonction du texte tapé. L’envoi d’une question documentaire reste déclenché par la validation du formulaire. Les résultats, le focus clavier et le catalogue HTML utilisent les mêmes composants. [Web Workers et réactivité](https://web.dev/articles/off-main-thread)
+
+`node scripts/benchmark-recherche-compacte.mjs dist` compare l’ordre de tous les résultats sur les 192 requêtes éditoriales et les 16 requêtes communes. Le profil mesure le poids gzip de l’artefact seul et le calcul sous Node, hors réseau, transfert des résultats au navigateur et rendu. Les échantillons à 10 000, 20 000 et 50 000 repartent de l’édition réelle. Quand le palier dépasse l’original, les copies portent des identifiants et liens distincts et un marqueur de simulation dans le texte.
+
+La comparaison sur l’archive publique `d230a4b` retrouve **208 classements identiques sur 208**. Le relevé suivant a été effectué sous Node 26.11.1, sur un Mac M3 après la fin du rendu Astro et de la recette de croissance. Le profil à 10 000 est un sous-échantillon de l’édition réelle.
+
+| Entrées         | JSON public brut | Prototype gzip | Filtrage à chaud p95, prototype | Filtrage à chaud p95, catalogue |
+| --------------- | ---------------: | -------------: | ------------------------------: | ------------------------------: |
+| 10 115 réelles  |          6,94 Mo |        1,43 Mo |                         2,94 ms |                        28,07 ms |
+| 10 000          |          6,89 Mo |        1,42 Mo |                         5,05 ms |                        40,83 ms |
+| 20 000 simulées |         14,42 Mo |        2,70 Mo |                        10,60 ms |                        81,02 ms |
+| 50 000 simulées |         37,00 Mo |        6,36 Mo |                        16,43 ms |                       227,51 ms |
+
+À 50 000 entrées, une mesure concurrente du rendu Astro et de la recette de croissance donnait 96,18 ms de p95 pour le prototype et 1 024,75 ms pour le catalogue. Le résultat à faible concurrence reste une mesure CPU locale.
+
+Le format conserve le texte en entier pour garantir les recherches littérales et la continuité des extraits. Les 500 Kio à froid restent un objectif de recette. Sur l’édition réelle à 10 115 entrées, encoder les écarts de ligne en entiers binaires fait gagner environ 40 Ko. Supprimer également les identifiants et dates des lignes ne ramène l’artefact qu’à 1,30 Mo. Pour un prochain essai, il faut mesurer la perte de rappel si le premier chargement se limite aux champs utiles à une recherche courante et réserver le chargement de notices complètes à une action explicite du lecteur. Le mode reste activé sur les builds de recette.
+
 ## Reproduction des mesures locales
 
 Depuis le worktree, construire l’édition souhaitée avec `npm run build`. Les mesures ci-dessus utilisent les fichiers de la recette `5eb1a86`. Le test de filtrage n’écrit aucun fichier et conserve les volumes simulés en mémoire.

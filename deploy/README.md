@@ -6,7 +6,7 @@
 
 Le [relevé de capacité](../docs/capacite-publication.md) donne les mesures de l’archive publiée, le coût de la croissance documentaire et les contrôles du transport partitionné.
 
-Aucun secret de serveur n’est stocké dans GitHub. Aucun runner GitHub n’entre sur le serveur. Le compte système récupère les deux fichiers d’une version publique, contrôle l’empreinte, le commit de `main`, le workflow `Site` réussi et le manifeste `build.json`. Les téléchargements et redirections restent limités à des domaines GitHub précis.
+Aucun secret de serveur n’est stocké dans GitHub. Aucun runner GitHub n’entre sur le serveur. Le compte système récupère les artefacts d’une version publique, contrôle les empreintes, le commit de `main`, le workflow `Site` réussi et le manifeste `build.json`. Les téléchargements et redirections des artefacts restent limités à des domaines GitHub précis.
 
 Le site ne reçoit ni dépôt Git, ni `node_modules`, ni outil de déploiement. Les archives n’acceptent que des fichiers statiques ordinaires, avec des limites de taille et de nombre. Le déploiement s’interrompt si un contrôle échoue.
 
@@ -53,6 +53,18 @@ Le nouveau paquet partitionné ouvre une enveloppe de 64 Mio gzip, 512 Mio TAR e
 
 Le TAR temporaire et la nouvelle édition sont préparés sur le système de fichiers de publication. La décompression utilise au maximum la moitié de l’espace disponible initialement. Puis l’inventaire permet d’estimer les blocs nécessaires à la nouvelle édition, dont le corpus reconstitué. L’espace disponible tient déjà compte des éditions conservées pour retour arrière. Une archive proche du plafond peut nécessiter environ 1 Gio encore libre pendant la préparation. [Mesures de capacité](../docs/capacite-publication.md)
 
+## Transport par segments
+
+Le profil `segmented` de `POLRADAR_SITE_TRANSPORT` s’utilise après qualification du déployeur mis à jour et de GitHub CLI, accessible au chemin `/usr/bin/gh`. Le paquet public contient le manifeste `site-segments.json`, son attestation `site-segments.sigstore.json` et les segments déclarés. Le déployeur vérifie l’attestation avec le bundle public et la lie au workflow `site.yml`, à `refs/heads/main`, au commit attendu et aux runners GitHub. [Vérification des attestations avec GitHub CLI](https://cli.github.com/manual/gh_attestation_verify)
+
+Le déployeur traite un segment à la fois. Il vérifie le SHA-256 et les tailles avant de préparer les fichiers dans un répertoire privé. Le cache local réutilise les gzip dont l’empreinte figure dans la nouvelle édition. Une empreinte est relue et recalculée à chaque réutilisation. Le cache est facultatif et limité aux segments déclarés par l’édition en cours de préparation.
+
+Une page de mesure embarque la révision de son édition pour sa copie hors ligne. Un changement de révision renouvelle donc ses segments HTML, même si le texte de la fiche est identique. Les groupes d’octets stables, comme les images inchangées, bénéficient de la réutilisation.
+
+Le déployeur reconstitue le corpus et vérifie les surfaces publiques avant de relire le commit de `main`. La publication conserve la bascule atomique, le contrôle HTTPS et le retour arrière. Il faut prévoir l’espace pour l’édition complète en préparation, un TAR temporaire d’au plus 32 Mio et, selon les segments, les fragments du corpus pendant sa reconstitution. Le cache occupe au plus 192 Mio dans le répertoire privé du déployeur. [Plafonds et recette locale](../docs/capacite-publication.md#transport-par-segments)
+
+Au-delà de 10 Mio de corpus reconstitué, le MCP compatible doit déjà lire l’édition active avant la bascule. Qualifier aussi la commande de vérification d’un bundle réel sous le compte du déployeur périodique, avec son environnement et son accès aux racines Sigstore. [Ordre d’activation du lecteur](#activer-le-transport-partitionné)
+
 ## Retour arrière
 
 Pour une correction ordinaire, restaurer le contenu souhaité dans Git puis publier un nouveau commit de `main`. Cette méthode conserve l’historique et utilise les contrôles habituels.
@@ -61,7 +73,7 @@ En incident, désactiver la seule ligne `# polradar-public-deploy` dans `crontab
 
 ## Exploitation et réglages Apache
 
-Après une bascule validée par les contrôles HTTPS, le déployeur conserve la version active et les deux dernières versions locales déployées avec succès. Sous le même verrou, il examine les copies plus anciennes. Il supprime une copie seulement si le tag GitHub pointe sur son commit et si les empreintes SHA-256 publiées par GitHub concordent avec le fichier `site.sha256` de cette version. Les copies non vérifiables sont conservées. Si deux versions de retour arrière sont indisponibles, la purge est reportée au prochain déploiement réussi. Les décisions figurent dans `deploy.log`.
+Après une bascule validée par les contrôles HTTPS, le déployeur conserve la version active et les deux dernières versions locales déployées avec succès. Sous le même verrou, il examine les copies plus anciennes. Il supprime une copie seulement si le tag GitHub pointe sur son commit et si les empreintes SHA-256 publiées par GitHub concordent avec celles du manifeste attesté ou, pour un paquet en un seul TAR, avec celles de `site.sha256`. Les copies non vérifiables sont conservées. Si deux versions de retour arrière sont indisponibles, la purge est reportée au prochain déploiement réussi. Les décisions figurent dans `deploy.log`.
 
 La configuration actuelle utilise `AllowOverride None`. Le site n’essaie pas de contourner ce réglage avec un `.htaccess`. La CSP est construite dans chaque document HTML. Les en-têtes Apache existants (HSTS, `nosniff`, protection de l’intégration en frame et restrictions de permissions) doivent être préservés.
 

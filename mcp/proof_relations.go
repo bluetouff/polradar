@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"path/filepath"
 	"regexp"
+	"slices"
 )
 
 var documentaryNodeID = regexp.MustCompile("^[a-zA-Z0-9]+(?:-[a-zA-Z0-9]+)*$")
@@ -14,15 +15,10 @@ type documentaryNode struct {
 	Type string `json:"type"`
 }
 
-type documentaryEdge struct {
-	relation record
-	origin   documentaryNode
-	target   documentaryNode
-}
-
 type documentaryGraph struct {
-	edges []documentaryEdge
-	byID  map[string]record
+	relations []json.RawMessage
+	byID      map[string]int
+	byNode    map[string][]int
 }
 
 func collectionIDLimit(name string) int {
@@ -32,8 +28,11 @@ func collectionIDLimit(name string) int {
 	return 160
 }
 
-func (n documentaryNode) matches(query string) bool {
-	return n.ID == query || (n.Type == "version" && snapshotID.ReplaceAllString(n.ID, "") == query)
+func (n documentaryNode) measureAlias() string {
+	if n.Type == "version" {
+		return snapshotID.ReplaceAllString(n.ID, "")
+	}
+	return ""
 }
 
 func (c *snapshot) proofGraph(file string) (*documentaryGraph, error) {
@@ -43,28 +42,38 @@ func (c *snapshot) proofGraph(file string) (*documentaryGraph, error) {
 		return c.proofs, nil
 	}
 	var export struct {
-		Version   int      `json:"version"`
-		Commit    string   `json:"sourceCommit"`
-		Relations []record `json:"relations"`
+		Version   int               `json:"version"`
+		Commit    string            `json:"sourceCommit"`
+		Relations []json.RawMessage `json:"relations"`
 	}
 	if readData(filepath.Join(c.root, "api", file), 8<<20, &export) != nil ||
 		export.Version != dataMajor || export.Commit != c.commit || export.Relations == nil {
 		return nil, invalidCorpus
 	}
 	graph := &documentaryGraph{
-		edges: make([]documentaryEdge, 0, len(export.Relations)),
-		byID:  make(map[string]record, len(export.Relations)),
+		relations: export.Relations,
+		byID:      make(map[string]int, len(export.Relations)),
+		byNode:    map[string][]int{},
 	}
-	for _, relation := range export.Relations {
-		id := relation.str("id")
-		edge := documentaryEdge{relation: relation}
-		if id == "" || len(id) > collectionIDLimit("relations") || graph.byID[id] != nil ||
-			json.Unmarshal(relation["origin"], &edge.origin) != nil || edge.origin.ID == "" ||
-			json.Unmarshal(relation["target"], &edge.target) != nil || edge.target.ID == "" {
+	for i, raw := range export.Relations {
+		var relation record
+		var origin, target documentaryNode
+		if json.Unmarshal(raw, &relation) != nil {
 			return nil, invalidCorpus
 		}
-		graph.edges = append(graph.edges, edge)
-		graph.byID[id] = relation
+		id := relation.str("id")
+		if _, duplicate := graph.byID[id]; duplicate || id == "" || len(id) > collectionIDLimit("relations") ||
+			json.Unmarshal(relation["origin"], &origin) != nil || origin.ID == "" ||
+			json.Unmarshal(relation["target"], &target) != nil || target.ID == "" {
+			return nil, invalidCorpus
+		}
+		graph.byID[id] = i
+		nodes := [4]string{origin.ID, target.ID, origin.measureAlias(), target.measureAlias()}
+		for position, node := range nodes {
+			if node != "" && !slices.Contains(nodes[:position], node) {
+				graph.byNode[node] = append(graph.byNode[node], i)
+			}
+		}
 	}
 	c.proofs = graph
 	return graph, nil
@@ -81,22 +90,36 @@ func (c *snapshot) proofRelations(a dataArgs, def collection) (any, bool, error)
 	}
 	base := site + "/api/" + def.file
 	if a.ID != "" {
-		if relation, exists := graph.byID[a.ID]; exists {
+		if i, exists := graph.byID[a.ID]; exists {
+			var relation record
+			if json.Unmarshal(graph.relations[i], &relation) != nil {
+				return nil, false, invalidCorpus
+			}
 			return map[string]any{"collection": a.Collection, "publication": relation, "rubrique": base}, false, nil
 		}
 		return map[string]any{"collection": a.Collection, "publication": nil}, true, nil
 	}
-	matches := make([]record, 0)
-	for _, edge := range graph.edges {
-		if a.Query == "" || edge.origin.matches(a.Query) || edge.target.matches(a.Query) {
-			matches = append(matches, edge.relation)
+	total := len(graph.relations)
+	var matches []int
+	if a.Query != "" {
+		matches = graph.byNode[a.Query]
+		total = len(matches)
+	}
+	start := min(a.Offset, total)
+	end := min(start+publicationPageSize, total)
+	rows := make([]record, end-start)
+	for i := start; i < end; i++ {
+		row := i
+		if a.Query != "" {
+			row = matches[i]
+		}
+		if json.Unmarshal(graph.relations[row], &rows[i-start]) != nil {
+			return nil, false, invalidCorpus
 		}
 	}
-	start := min(a.Offset, len(matches))
-	end := min(start+publicationPageSize, len(matches))
 	return map[string]any{
-		"collection": a.Collection, "total": len(matches), "offset": start,
-		"suivant":      nextPageOffset(start, end-start, len(matches)),
-		"publications": matches[start:end], "rubrique": base,
+		"collection": a.Collection, "total": total, "offset": start,
+		"suivant":      nextPageOffset(start, end-start, total),
+		"publications": rows, "rubrique": base,
 	}, start == end, nil
 }

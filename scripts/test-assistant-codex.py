@@ -19,6 +19,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = runpy.run_path(str(ROOT / "scripts/test-client-codex.py"))["PUBLIC"]
+rpc = runpy.run_path(str(ROOT / "scripts/etat-production.py"))["rpc"]
 SERVER = "polradar_recette"
 FIXTURES = ROOT / "mcp/testdata"
 TURN_TIMEOUT = 55
@@ -343,7 +344,17 @@ def read_answer(path):
     return answer
 
 
-def turn(question, model, env, endpoint=PUBLIC):
+def check_edition(endpoint, revisions):
+    try:
+        result = rpc("tools/call", {"name": "polradar_corpus", "arguments": {}}, endpoint=endpoint)
+        edition = result["structuredContent"]
+        current = (edition["revisionDuSite"], edition["revisionDuService"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return "verification_edition_indisponible"
+    return None if current == revisions else "edition_changee"
+
+
+def turn(question, model, env, endpoint, site_revision):
     with tempfile.TemporaryDirectory(prefix="polradar-assistant-") as work:
         directory = Path(work)
         schema, output, events = (directory / name for name in ("format.json", "reponse.json", "evenements.jsonl"))
@@ -361,10 +372,12 @@ def turn(question, model, env, endpoint=PUBLIC):
             "-c", f"mcp_servers={{ {SERVER}={{url={json.dumps(endpoint)}, required=true}} }}",
             "--output-schema", str(schema), "--output-last-message", str(output), "-",
         ]
+        prompt = (PROMPT + "Utilise la révision du site "
+                  + site_revision + " dans expectedRevision quand cet argument est disponible.\n\n")
         start = time.monotonic()
         try:
             with events.open("wb") as trace:
-                process = subprocess.run(command, input=PROMPT + question, text=True, cwd=work, env=env,
+                process = subprocess.run(command, input=prompt + question, text=True, cwd=work, env=env,
                                          stdout=trace, stderr=subprocess.DEVNULL, timeout=TURN_TIMEOUT)
         except subprocess.TimeoutExpired:
             raise TurnFailure("delai_client") from None
@@ -389,7 +402,10 @@ def turn(question, model, env, endpoint=PUBLIC):
 def evaluate(case, model, env, endpoint, revisions):
     start = time.monotonic()
     try:
-        answer, calls, usage, elapsed = turn(case["question"], model, env, endpoint)
+        answer, calls, usage, elapsed = turn(case["question"], model, env, endpoint, revisions[0])
+        if any((envelope["revisionDuSite"], envelope["revisionDuService"]) != revisions
+               for call in calls if (envelope := call["envelope"])):
+            raise TurnFailure("edition_changee")
         result = score(case, answer, calls, revisions)
         result.update(
             appels_mcp=len(calls), outils=sorted({call["tool"] for call in calls}),
@@ -471,12 +487,32 @@ def main():
         header["references_sha256"] = hashlib.sha256((FIXTURES / "questions-documentaires.json").read_bytes()).hexdigest()
     print(json.dumps(header), flush=True)
 
+    invalid = check_edition(args.url, revisions)
     results = []
-    with ThreadPoolExecutor(max_workers=args.parallele) as workers:
-        for result in workers.map(lambda case: evaluate(case, args.modele, env, args.url, revisions), selected):
-            results.append(result)
-            print(json.dumps(result, ensure_ascii=False), flush=True)
+    if not invalid:
+        def run(case):
+            return evaluate(case, args.modele, env, args.url, revisions)
+
+        def collect(evaluated):
+            for result in evaluated:
+                results.append(result)
+                print(json.dumps(result, ensure_ascii=False), flush=True)
+                if result.get("motif_execution") == "edition_changee":
+                    return "edition_changee"
+            return None
+
+        if loopback and args.parallele > 1:
+            with ThreadPoolExecutor(max_workers=args.parallele) as workers:
+                invalid = collect(workers.map(run, selected))
+        else:
+            invalid = collect(map(run, selected))
+        invalid = invalid or check_edition(args.url, revisions)
+    if invalid:
+        print(json.dumps({"passage_valide": False, "motif_execution": invalid,
+                          "cas_traites": len(results), "cas": len(selected)}))
+        return 2
     summary = summarize(results)
+    summary["passage_valide"] = True
     print(json.dumps(summary))
     return 0 if summary["reussis"] == len(results) else 1
 
