@@ -88,9 +88,14 @@ func TestPublishedBancDocumentaire(t *testing.T) {
 		if q.Outil == answerTool && !answerAvailable {
 			continue
 		}
-		// The compatibility archive predates the restored credit for the joint programme.
-		if c.commit == answerLegacyCommit && q.Outil == "polradar_measure" && q.Arguments["id"] == "lalanne-fiscalite-taxes-carburants" {
-			q.Attendus["/auteur"] = "Francis Lalanne"
+		// The compatibility archive predates the documentary credits for these measures.
+		if c.commit == answerLegacyCommit && q.Outil == "polradar_measure" {
+			switch q.Arguments["id"] {
+			case "lalanne-fiscalite-taxes-carburants":
+				q.Attendus["/auteur"] = "Francis Lalanne"
+			case "tondelier-sante-ordonnance-verte":
+				q.Attendus["/auteur"] = "Marine Tondelier"
+			}
 		}
 		// The pinned edition predates Billetdoux’s timestamped campaign citations.
 		if c.commit == answerLegacyCommit && q.Outil == "polradar_comparer" && q.Arguments["question"] == "fiscalite-transmission-patrimoine" {
