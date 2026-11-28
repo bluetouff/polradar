@@ -4,6 +4,8 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import DossierPaie from '../../components/DossierPaie.astro';
 import DossierTerritoire from '../../components/DossierTerritoire.astro';
+import QuestionAnswerIndex from '../../components/QuestionAnswerIndex.astro';
+import QuestionSources from '../../components/QuestionSources.astro';
 import EvidenceLinks from '../../components/EvidenceLinks.astro';
 import { relationsFor } from '../../lib/documentary-relations';
 import { healthMeasures } from '../../lib/dossiers-territoriaux';
@@ -49,6 +51,13 @@ const relatedCandidates = new Set(
   readings.map(({ candidate }) => candidate.id),
 );
 const covered = candidates.filter((c) => q.candidateIds.includes(c.id));
+const coverageLabel =
+  covered.length +
+  ' dossier' +
+  (covered.length === 1 ? '' : 's') +
+  ' avec une réponse sourcée sur ' +
+  candidates.length +
+  ' candidats suivis';
 const displayed = candidates.filter((c) => relatedCandidates.has(c.id));
 const missing = candidates.filter((c) => !relatedCandidates.has(c.id));
 const complementOnly = displayed.length - covered.length;
@@ -58,11 +67,12 @@ const proofNodes = [q.id, ...versionIds];
 const proofRelations = relationsFor(proofNodes).filter(
   ({ type }) => type !== 'question-proposition',
 );
-const hasDossier = [
-  'fiscalite-csg-salaires',
-  'logement-obligations-parc-social',
-  'sante-installation-medecins',
-].includes(q.id);
+const territory =
+  q.id === 'logement-obligations-parc-social'
+    ? 'sru'
+    : q.id === 'sante-installation-medecins'
+      ? 'apl'
+      : undefined;
 const votes = voteCases.filter((v) => ids.has(v.measureId));
 const tracks = proposalTracks.filter((v) =>
   v.measureIds.some((id) => ids.has(id)),
@@ -89,16 +99,47 @@ const checkLabels = {
     <span>/</span>
     <a href={'/questions/#' + t.id}>{t.label}</a>
   </nav>
-  <header class="q-intro">
-    <div>
-      <h1>{q.title}</h1>
-      <p>
-        {covered.length} dossier{covered.length === 1 ? '' : 's'} avec une
-        réponse sourcée sur {candidates.length} candidats suivis
-      </p>
-    </div>
-    <Icon name={t.icon} />
+  <header class="q-intro q-dossier-heading">
+    <h1>{q.title}</h1>
+    <a class="q-dossier-coverage" href="#couverture" aria-label={coverageLabel}>
+      <span class="q-dossier-ratio" aria-hidden="true">
+        <strong>{covered.length}</strong>
+        <span>/ {candidates.length}</span>
+      </span>
+      <span class="q-dossier-coverage-text">
+        Dossiers avec une réponse sourcée
+      </span>
+      <Icon name="arrow" />
+    </a>
   </header>
+  {territory && (
+    <nav
+      class:list={['q-local-nav', territory === 'apl' && 'has-map']}
+      aria-label="Dans ce dossier"
+    >
+      <a class="q-local-primary" href="#donnees-communales">
+        <span class="q-local-icon" aria-hidden="true">
+          <Icon name="map-pin" />
+        </span>
+        <span>Chercher ma commune</span>
+        <Icon name="arrow" class="q-local-arrow" />
+      </a>
+      {territory === 'apl' && (
+        <a href="#carte-soins">
+          <span class="q-local-icon" aria-hidden="true">
+            <Icon name="sante" />
+          </span>
+          <span>Carte des soins</span>
+        </a>
+      )}
+      <a href="#reponses">
+        <span class="q-local-icon" aria-hidden="true">
+          <Icon name="people" />
+        </span>
+        <span>Réponses des candidats</span>
+      </a>
+    </nav>
+  )}
   <nav class="q-related" aria-label="Explorer cette question">
     <a href={'/comparer/?question=' + q.id} data-compare-return>
       Comparer les candidats sur cette question ↗
@@ -119,150 +160,135 @@ const checkLabels = {
         Effets sur les ménages et les finances publiques ↗
       </a>
     )}
-    {hasDossier && <a href="#reponses">Aller aux réponses ↓</a>}
-    <a href="#couverture">Voir les dossiers examinés ↓</a>
+    {q.id === 'fiscalite-csg-salaires' && (
+      <a href="#reponses">Aller aux réponses ↓</a>
+    )}
     {proofRelations.length > 0 && <a href="#preuves">Dossier de preuves ↓</a>}
   </nav>
   {q.id === 'fiscalite-csg-salaires' && <DossierPaie />}
-  {q.id === 'logement-obligations-parc-social' && (
-    <DossierTerritoire mode="sru" />
-  )}
   {q.id === 'fiscalite-csg-salaires' && <CSGPaie />}
-  {q.id === 'sante-installation-medecins' && <DossierTerritoire mode="apl" />}
-  <div class="q-answers" id="reponses" tabindex="-1">
-    {displayed.map((c) => (
-      <article class="q-answer" id={'candidat-' + c.id}>
-        <header>
-          <Icon name="people" />
-          <h2>
-            <a href={'/candidats/' + c.id + '/'}>{c.name}</a>
-          </h2>
-        </header>
-        {readings
-          .filter((e) => e.candidate.id === c.id)
-          .map(({ measure, version, author, refs, relation }) => (
-            <section data-relation={relation.qualification}>
-              {relation.qualification === 'complement' && (
-                <p class="q-complement">
-                  <strong>Complément</strong> · {relation.justification}
+  {territory && <DossierTerritoire mode={territory} />}
+  <section id="reponses" aria-label="Réponses des candidats" tabindex="-1">
+    <QuestionAnswerIndex candidates={displayed} />
+    <div class="q-answers">
+      {displayed.map((c) => (
+        <article class="q-answer" id={'candidat-' + c.id} tabindex="-1">
+          <header>
+            <h2>
+              <a href={'/candidats/' + c.id + '/'}>{c.name}</a>
+            </h2>
+          </header>
+          {readings
+            .filter((e) => e.candidate.id === c.id)
+            .map(({ measure, version, author, refs, relation }) => (
+              <section data-relation={relation.qualification}>
+                {relation.qualification === 'complement' && (
+                  <p class="q-complement">
+                    <strong>Complément</strong> · {relation.justification}
+                  </p>
+                )}
+                <p class="q-byline">
+                  {scopes[version.snapshot.scope]}
+                  {version.snapshot.scope === 'parti' && ' · ' + author}
+                  {refs.some((r) => r.source.originalFormat) &&
+                    ' · Déclaration publique'}
                 </p>
-              )}
-              <p class="q-byline">
-                {scopes[version.snapshot.scope]}
-                {version.snapshot.scope === 'parti' && ' · ' + author}
-                {refs.some((r) => r.source.originalFormat) &&
-                  ' · Déclaration publique'}
-              </p>
-              <h3>
-                <a href={relation.target.url}>{version.snapshot.title}</a>
-              </h3>
-              {relation.statut === 'version-depassee' && (
-                <p class="q-stale">
-                  <strong>Version à relire</strong> · Passage cité dans la
-                  version {version.number}.{' '}
-                  <a
-                    href={
-                      '/mesures/' + measure.id + '/#version-' + measure.revision
-                    }
-                  >
-                    Lire la version {measure.revision} ↗
-                  </a>
-                </p>
-              )}
-              {!sameSentence(
-                version.snapshot.title,
-                version.snapshot.description,
-              ) && <p>{version.snapshot.description}</p>}
-              {q.id === 'fiscalite-csg-salaires' && (
-                <dl class="terrain-details">
-                  <div>
-                    <dt>Personnes concernées</dt>
-                    <dd>
-                      {version.snapshot.beneficiaries ??
-                        'Public non précisé dans le texte.'}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Calendrier</dt>
-                    <dd>{version.snapshot.timing ?? 'Date non précisée.'}</dd>
-                  </div>
-                  <div>
-                    <dt>Effet sur la paie</dt>
-                    <dd>{payrollReadings[measure.id]}</dd>
-                  </div>
-                  <div>
-                    <dt>Financement annoncé</dt>
-                    <dd>{version.snapshot.financing ?? 'À documenter.'}</dd>
-                  </div>
-                </dl>
-              )}
-              {q.id === 'sante-installation-medecins' &&
-                healthMeasures[measure.id] && (
+                <h3>
+                  <a href={relation.target.url}>{version.snapshot.title}</a>
+                </h3>
+                {relation.statut === 'version-depassee' && (
+                  <p class="q-stale">
+                    <strong>Version à relire</strong> · Passage cité dans la
+                    version {version.number}.{' '}
+                    <a
+                      href={
+                        '/mesures/' +
+                        measure.id +
+                        '/#version-' +
+                        measure.revision
+                      }
+                    >
+                      Lire la version {measure.revision} ↗
+                    </a>
+                  </p>
+                )}
+                {!sameSentence(
+                  version.snapshot.title,
+                  version.snapshot.description,
+                ) && <p>{version.snapshot.description}</p>}
+                {q.id === 'fiscalite-csg-salaires' && (
                   <dl class="terrain-details">
                     <div>
-                      <dt>Public concerné</dt>
-                      <dd>{healthMeasures[measure.id][0]}</dd>
-                    </div>
-                    <div>
-                      <dt>Décision et mise en œuvre</dt>
-                      <dd>{healthMeasures[measure.id][1]}</dd>
+                      <dt>Personnes concernées</dt>
+                      <dd>
+                        {version.snapshot.beneficiaries ??
+                          'Public non précisé dans le texte.'}
+                      </dd>
                     </div>
                     <div>
                       <dt>Calendrier</dt>
-                      <dd>
-                        {version.snapshot.timing ??
-                          'Date de mise en œuvre non précisée dans ce passage.'}
-                      </dd>
+                      <dd>{version.snapshot.timing ?? 'Date non précisée.'}</dd>
+                    </div>
+                    <div>
+                      <dt>Effet sur la paie</dt>
+                      <dd>{payrollReadings[measure.id]}</dd>
+                    </div>
+                    <div>
+                      <dt>Financement annoncé</dt>
+                      <dd>{version.snapshot.financing ?? 'À documenter.'}</dd>
                     </div>
                   </dl>
                 )}
-              {q.id === 'logement-obligations-parc-social' &&
-                version.snapshot.timing && (
-                  <p>
-                    <strong>Échéance annoncée</strong> ·{' '}
-                    {version.snapshot.timing}
-                  </p>
-                )}
-              <details class="q-citations">
-                <summary>Sources et dates ({refs.length})</summary>
-                {refs.map((ref, index) => {
-                  const check = latestSourceCheck(ref.sourceId);
-                  const reference = relation.sources[index];
-                  return (
-                    <div>
-                      <a href={reference.url} rel="noreferrer">
-                        {ref.source.title} ↗
-                      </a>
-                      <p>{reference.passage}</p>
-                      <small>
-                        {ref.source.published
-                          ? 'Publié le ' + formatDate(ref.source.published)
-                          : ref.source.publishedYear
-                            ? 'Publié en ' + ref.source.publishedYear
-                            : 'Date de publication non précisée'}{' '}
-                        · Consulté le {formatDate(ref.source.checked)}
-                      </small>
-                      <small>
-                        {check
-                          ? checkLabels[check.status] +
-                            ' au contrôle du ' +
-                            formatTimestamp(check.checkedAt)
-                          : ref.source.watch
-                            ? 'Contrôle de ce document indisponible dans le dernier rapport.'
-                            : 'Document hors veille quotidienne.'}
-                      </small>
-                    </div>
-                  );
-                })}
-              </details>
-            </section>
-          ))}
-      </article>
-    ))}
-  </div>
+                {q.id === 'sante-installation-medecins' &&
+                  healthMeasures[measure.id] && (
+                    <dl class="terrain-details">
+                      <div>
+                        <dt>Public concerné</dt>
+                        <dd>{healthMeasures[measure.id][0]}</dd>
+                      </div>
+                      <div>
+                        <dt>Décision et mise en œuvre</dt>
+                        <dd>{healthMeasures[measure.id][1]}</dd>
+                      </div>
+                      <div>
+                        <dt>Calendrier</dt>
+                        <dd>
+                          {version.snapshot.timing ??
+                            'Date de mise en œuvre non précisée dans ce passage.'}
+                        </dd>
+                      </div>
+                    </dl>
+                  )}
+                {q.id === 'logement-obligations-parc-social' &&
+                  version.snapshot.timing && (
+                    <p>
+                      <strong>Échéance annoncée</strong> ·{' '}
+                      {version.snapshot.timing}
+                    </p>
+                  )}
+                <QuestionSources {refs} sources={relation.sources} />
+              </section>
+            ))}
+          {displayed.length > 1 && (
+            <footer class="q-answer-navigation">
+              <a href="#choisir-candidat">
+                <Icon name="arrow" />
+                Choisir un autre candidat
+              </a>
+            </footer>
+          )}
+        </article>
+      ))}
+    </div>
+  </section>
   <EvidenceLinks relations={proofRelations} perspectives={proofNodes} />
-  <section class="q-coverage" id="couverture">
-    <h2>Couverture documentaire</h2>
+  <section
+    class="q-coverage"
+    id="couverture"
+    aria-labelledby="titre-couverture"
+    tabindex="-1"
+  >
+    <h2 id="titre-couverture">Couverture documentaire</h2>
     <p>
       {covered.length} dossier{covered.length === 1 ? '' : 's'} avec une
       proposition, une orientation ou un texte de parti qui répond à cette
@@ -383,12 +409,9 @@ const checkLabels = {
     font-weight: 650;
   }
   @media (max-width: 42rem) {
-    .q-related a,
-    .q-citations summary {
+    .q-related a {
       align-content: center;
       min-height: var(--target-size, 44px);
-    }
-    .q-related a {
       display: grid;
     }
   }

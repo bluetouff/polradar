@@ -2,6 +2,36 @@ import { expect, test } from '@playwright/test';
 
 test.use({ javaScriptEnabled: false });
 
+test('les sources ont une commande tactile et un parcours clavier à 320 × 568', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/questions/fiscalite-csg-salaires/');
+  const sources = page.locator('#candidat-attal details.q-citations').first();
+  const summary = sources.locator('summary');
+  const list = sources.locator('ol');
+  const first = list.locator('li').first();
+
+  await expect(summary).toContainText(/Sources et dates\s*\(\d+\)/);
+  expect((await summary.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  await expect(list).toBeHidden();
+  await summary.focus();
+  await page.keyboard.press('Enter');
+  await expect(list).toBeVisible();
+  await expect(first).toContainText('Consulté le');
+  await expect(first.locator('time[datetime]').first()).toBeVisible();
+  await page.keyboard.press('Tab');
+  await expect(first.getByRole('link')).toBeFocused();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
+  );
+
+  await summary.focus();
+  await page.keyboard.press('Space');
+  await expect(list).toBeHidden();
+  await expect(summary).toBeFocused();
+});
+
 test('une proposition sur le prix de l’électricité reste un complément sur le nucléaire', async ({
   page,
 }) => {

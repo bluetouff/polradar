@@ -1,3 +1,49 @@
+.campaign-title h1 {
+  font: 400 clamp(1.5rem, 2.4vw, 1.75rem) / 1.2 var(--serif);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.campaign-destinations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.4rem;
+  margin-block-end: 1rem;
+}
+.campaign-destinations a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.55rem;
+  min-block-size: var(--target-size);
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: var(--surface-radius);
+  background: var(--sheet);
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 620;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+.campaign-destinations a:first-child,
+.campaign-destinations a:hover {
+  background: var(--light);
+}
+.campaign-destinations a:hover span {
+  text-decoration: underline;
+}
+.campaign-destinations .icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+  color: var(--accent);
+}
+@media print {
+  .campaign-destinations {
+    display: none;
+  }
+}
+
 @layer components {
   .event-candidature {
     --event: #b5472e;
@@ -45,8 +91,9 @@
     margin-top: 12px;
   }
   .campaign-activity h2 strong {
-    font: 550 54px/1 var(--mono);
-    letter-spacing: -0.07em;
+    font: 400 clamp(2.6rem, 5vw, 3.375rem) / 1 var(--serif);
+    font-variant-numeric: lining-nums tabular-nums;
+    letter-spacing: -0.04em;
   }
   .campaign-activity h2 > span {
     max-width: 15ch;
@@ -239,7 +286,7 @@
     padding-bottom: 14px;
     border-bottom: 2px solid var(--ink);
     text-transform: capitalize;
-    font-size: 20px;
+    font: 400 1.3rem / 1.25 var(--serif);
   }
   .campaign-month > h2 > span {
     display: grid;

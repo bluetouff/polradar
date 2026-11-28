@@ -38,24 +38,29 @@ if (document.getElementById('sources-list')) {
       const card = el('article', undefined, 'source-card'),
         h = el('h2'),
         dl = el('dl');
-      h.append(external(s.title + ' ↗', s.url));
+      const sourceLink = external('', s.url);
+      const direction = el('span', '↗', 'source-open');
+      direction.setAttribute('aria-hidden', 'true');
+      sourceLink.append(el('span', s.title), direction);
+      h.append(sourceLink);
       for (const [label, value] of [
         ['Publication', s.published],
         ['Consultation', s.checked],
         ...(s.updated ? [['Mise à jour du document', s.updated]] : []),
       ]) {
         const div = el('div');
-        div.append(
-          el('dt', label!),
-          el(
-            'dd',
-            value
-              ? date(value)
-              : label === 'Publication' && s.publishedYear
-                ? s.publishedYear
-                : 'Date non indiquée',
-          ),
-        );
+        const dateValue = el('dd');
+        if (value) {
+          const timestamp = el('time', date(value));
+          timestamp.dateTime = value;
+          dateValue.append(timestamp);
+        } else {
+          dateValue.textContent =
+            label === 'Publication' && s.publishedYear
+              ? s.publishedYear
+              : 'Date non indiquée';
+        }
+        div.append(el('dt', label!), dateValue);
         if (label === 'Publication' && s.publicationReference)
           div.lastElementChild?.append(
             ' · ',

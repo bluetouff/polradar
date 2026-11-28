@@ -153,8 +153,11 @@ const candidateQuestions = questions.filter(
       </dl>
     </header>
   </div>
-  <nav class="profile-jumps" aria-label="Dans ce dossier">
-    <a href="#mesures-du-candidat">Mesures et orientations</a>
+  <nav class="profile-jumps profile-primary-jumps" aria-label="Dans ce dossier">
+    <a href="#mesures-du-candidat" class="profile-primary-jump">
+      <span>Mesures et orientations</span>
+      <Icon name="arrow" />
+    </a>
     {programmeReviews.length > 0 && (
       <a href="#programme-lecture">Relecture du programme</a>
     )}

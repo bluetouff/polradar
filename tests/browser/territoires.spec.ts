@@ -38,6 +38,7 @@ test('la recherche SRU affiche le statut et exporte la commune effectivement sé
   await input.press('Enter');
   await expect(page).toHaveURL(/#commune=97120$/);
   await expect(rate).toHaveText('121,87 %');
+  await expect(lookup.locator('[data-place]')).toBeFocused();
   await expect(status).toHaveText('Au-dessus de l’objectif');
   await expect(scale.locator('[data-sru-end]')).toHaveText('125 %');
   expect(Number(await fill.getAttribute('width'))).toBeGreaterThan(
@@ -80,6 +81,9 @@ test('la comparaison SRU distingue une exemption, une entrée au dispositif et u
   const rate = card.locator('[data-sru-rate]');
   await page.goto(housing + '#commune=13039');
   await expect(rate).toHaveText('20,18 %');
+  const place = page.locator('#commune-result-name');
+  await expect(place).toBeInViewport();
+  await expect(place).not.toBeFocused();
   await expect(status).toHaveText('Sous le seuil indiqué');
   await expect(card.locator('[data-sru-exemption]')).toBeVisible();
   await page.goto(housing + '#commune=40046');
@@ -170,6 +174,7 @@ test('la recherche communale actualise le chiffre et son palier sans débordemen
   };
   await find('28085');
   await expect(lookup.locator('[data-place]')).toContainText('Chartres');
+  await expect(lookup.locator('[data-place]')).toBeFocused();
   await expect(score).toHaveText('2,53');
   await expect(category).toHaveText('Accès faible · moins de 3');
   await expect(result.locator('.terrain-map-reference')).toHaveText(
@@ -200,6 +205,48 @@ test('la recherche communale actualise le chiffre et son palier sans débordemen
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(320);
+});
+test('le résultat communal se partage et conserve un lien sélectionnable si le presse-papiers échoue', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        async writeText(address: string) {
+          const root = document.documentElement;
+          if (root.dataset.rejectCopy === 'true') throw new Error('Refus');
+          root.dataset.copiedCommune = address;
+        },
+      },
+    });
+  });
+  await page.goto(health);
+  const lookup = page.locator('#donnees-communales');
+  const input = lookup.getByRole('searchbox');
+  await input.fill('28085');
+  await input.press('Enter');
+  const place = lookup.locator('[data-place]');
+  await expect(place).toContainText('Chartres');
+  const share = lookup.getByRole('button', { name: 'Copier le lien' });
+  const url = new URL(health + '#commune=28085', page.url()).href;
+  await share.click();
+  await expect(page.locator('html')).toHaveAttribute(
+    'data-copied-commune',
+    url,
+  );
+  await expect(lookup.locator('[data-share-status]')).toHaveText('Lien copié.');
+  await page.evaluate(() => {
+    document.documentElement.dataset.rejectCopy = 'true';
+  });
+  await share.click();
+  const fallback = lookup.getByLabel('Lien de la commune');
+  await expect(fallback).toHaveValue(url);
+  await expect(fallback).toBeFocused();
+  await page.goBack();
+  await expect(place).toContainText('Paris');
+  await expect(place).not.toBeFocused();
+  await expect(fallback).toBeHidden();
 });
 test('les exemples, la carte et les liens vers les fichiers restent disponibles sans JavaScript', async ({
   browser,

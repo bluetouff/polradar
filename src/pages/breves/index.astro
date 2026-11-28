@@ -53,16 +53,24 @@ const olderEditions = editions.slice(recentEditions.length);
     class:list={['brief-index-layout', { 'has-editions': editions.length > 0 }]}
   >
     {recentEditions.length > 0 && (
-      <nav class="brief-days" id="editions" aria-labelledby="brief-days-title">
+      <nav
+        class="brief-days"
+        id="editions"
+        aria-labelledby="brief-days-title"
+        tabindex="-1"
+      >
         <h2 id="brief-days-title" class="reading-meta">
           Éditions par date
         </h2>
         <ul class="brief-day-grid" role="list">
-          {recentEditions.map(({ day }) => {
+          {recentEditions.map(({ day }, index) => {
             const [date, ...monthAndYear] = formatDate(day).split(' ');
             return (
-              <li>
+              <li class:list={{ 'brief-day-latest': index === 0 }}>
                 <a href={'/breves/edition/' + day + '/'}>
+                  {index === 0 && (
+                    <span class="brief-day-label">Dernière édition</span>
+                  )}
                   <time datetime={day}>
                     <strong>{date}</strong>{' '}
                     <span>{monthAndYear.join(' ')}</span>
@@ -116,6 +124,14 @@ const olderEditions = editions.slice(recentEditions.length);
   }
   .brief-index-header h1 {
     font-size: clamp(1.5rem, 2.2vw, 1.75rem);
+    text-wrap: balance;
+  }
+  .brief-index-header h1::before {
+    display: block;
+    inline-size: 1.6rem;
+    margin-block-end: 0.55rem;
+    border-block-start: 2px solid #addfd9;
+    content: '';
   }
   .brief-index-header p {
     max-inline-size: 63ch;
@@ -169,6 +185,8 @@ const olderEditions = editions.slice(recentEditions.length);
   }
   .brief-days h2 {
     font-size: 1.12rem;
+    font-family: var(--serif);
+    font-weight: 400;
     margin-block-end: 0.65rem;
   }
   .brief-day-grid {
@@ -217,6 +235,31 @@ const olderEditions = editions.slice(recentEditions.length);
     font-size: 1.15rem;
     font-weight: 620;
     font-variant-numeric: tabular-nums;
+  }
+  .brief-day-latest {
+    grid-column: 1 / -1;
+  }
+  .brief-day-latest a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.25rem 0.5rem;
+    padding: 0.65rem 0.75rem 0.65rem 0.65rem;
+    border-inline-start: 2px solid var(--accent);
+  }
+  .brief-day-label {
+    grid-column: 1 / -1;
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.2;
+  }
+  .brief-day-latest time {
+    font-size: 0.86rem;
+  }
+  .brief-day-latest time strong {
+    display: inline;
+    margin-inline-end: 0.15rem;
+    font: 400 1.45rem / 1.05 var(--serif);
+    font-variant-numeric: lining-nums tabular-nums;
   }
   .brief-index-links :global(.icon),
   .brief-days :global(.icon) {

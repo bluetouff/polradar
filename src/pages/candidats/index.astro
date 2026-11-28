@@ -19,9 +19,13 @@ import '../../styles/candidates.css';
 >
   <header class="registry-heading">
     <div>
-      <h1>
-        Candidats <span>{activeCandidates.length}</span>
-      </h1>
+      <div class="registry-title-line">
+        <h1>Candidats</h1>
+        <p class="registry-count">
+          <strong>{activeCandidates.length}</strong>
+          <span>candidatures suivies</span>
+        </p>
+      </div>
       <p>
         Statut, propositions, programme et votes documentés pour chaque
         candidat.
