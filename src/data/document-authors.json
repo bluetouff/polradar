@@ -394,12 +394,14 @@
   "saforcada-charte-famille": {
     "author": "David Saforcada et L’Appel au Peuple",
     "locator": "Couverture du document, page 1. Édition datée de août 2026.",
-    "checked": "2026-11-25"
+    "checked": "2026-11-25",
+    "campaignAttribution": true
   },
   "saforcada-charte-sante": {
     "author": "David Saforcada et L’Appel au Peuple",
     "locator": "Couverture du document, page 1. Édition datée de août 2026.",
-    "checked": "2026-11-25"
+    "checked": "2026-11-25",
+    "campaignAttribution": true
   },
   "saforcada-charte-handicap": {
     "author": "L’Appel au Peuple",
@@ -409,7 +411,8 @@
   "saforcada-charte-instruction": {
     "author": "David Saforcada et L’Appel au Peuple",
     "locator": "Couverture du document, page 1. Édition datée de août 2026.",
-    "checked": "2026-11-25"
+    "checked": "2026-11-25",
+    "campaignAttribution": true
   },
   "saforcada-charte-ecologie": {
     "author": "David Saforcada et L’Appel au Peuple",
@@ -1183,6 +1186,299 @@
   "groupe-rn-livret-enjeux-ia": {
     "author": "Groupe Rassemblement national",
     "locator": "Dernière page, p. 20 : publication du Groupe Rassemblement National à l’Assemblée nationale.",
+    "checked": "2026-11-28"
+  },
+  "eco-enfance-pdf": {
+    "author": "Les Écologistes",
+    "locator": "Couverture et présentation du livret « Pour un pays à hauteur d’enfants » par Les Écologistes.",
+    "checked": "2026-11-28",
+    "campaignAttribution": true
+  },
+  "lr-note-commande-p3": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-commande-p4": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-commande-p6": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-commande-p7": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-commande-p8": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-commande-p9": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-foncier-p2": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-foncier-p3": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-foncier-p4": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-foncier-p6": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-formation-p4": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-formation-p6": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-formation-p7": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-formation-p8": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-formation-p11": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-formation-p12": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-formation-p13": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-formation-p15": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-formation-p16": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-code-p4": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-code-p8": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-code-p14": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-code-p18": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-recherche-p10": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-recherche-p11": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-recherche-p12": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-recherche-p16": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-recherche-p18": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-recherche-p19": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-recherche-p21": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-recherche-p7": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-fonds-p3": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-fonds-p4": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-fonds-p5": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-fonds-p6": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-foncier-p30": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-foncier-p26": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-epargne-p3": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-epargne-p6": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-epargne-p4": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-epargne-p5": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-epargne-p11": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-epargne-p12": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-epargne-p13": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-regles-p3": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-regles-p5": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-regles-p7": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-regles-p8": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-regles-p9": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-regles-p10": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-regles-p11": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-regles-p12": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-energie-p2": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "lr-note-energie-p4": {
+    "author": "Les Républicains",
+    "locator": "Note technique publiée et liée dans la rubrique « Produire plus pour vivre mieux » du site des Républicains.",
+    "checked": "2026-11-28"
+  },
+  "saforcada-charte-souverainete-nationale": {
+    "author": "David Saforcada et L’Appel au Peuple",
+    "locator": "Couverture, signatures et attribution du document.",
+    "checked": "2026-11-28",
+    "campaignAttribution": true
+  },
+  "saforcada-charte-defense": {
+    "author": "David Saforcada et L’Appel au Peuple",
+    "locator": "Couverture, signatures et attribution du document.",
+    "checked": "2026-11-28",
+    "campaignAttribution": true
+  },
+  "revillon-apreval-manifeste-notes": {
+    "author": "Rémi Revillon d’Apreval",
+    "locator": "Déclaration de candidature du 8 novembre 2026 et section « Le manifeste illustré ».",
     "checked": "2026-11-28"
   }
 }
