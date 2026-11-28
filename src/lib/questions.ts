@@ -573,6 +573,165 @@ const labels: Record<string, string> = {
 };
 const additions = [
   {
+    id: 'climat-transition-carburants',
+    theme: 'climat',
+    title: 'Quels carburants de substitution développer ?',
+    terms:
+      'carburants biogaz BioGNV biométhane gaz naturel véhicules transport routier biodiesel essence diesel bioéthanol',
+    versions: ['ncho-biognv-recyclage-agricole-v1'],
+  },
+  {
+    id: 'europe-diplomatie-moyen-orient',
+    theme: 'europe',
+    title: 'Quelle diplomatie française au Moyen-Orient ?',
+    terms:
+      'diplomatie Moyen-Orient neutralité relations coopération paix cessez-le-feu Proche-Orient',
+    versions: ['ncho-neutralite-moyen-orient-v1'],
+  },
+  {
+    id: 'institutions-parrainages-presidentiels',
+    theme: 'institutions',
+    title: 'Faut-il changer les règles des parrainages présidentiels ?',
+    terms:
+      'parrainage élection présidentielle signatures élus candidature indépendante partis accès au scrutin',
+    versions: ['ncho-parrainages-hors-parti-v1'],
+  },
+  {
+    id: 'logement-habitat-indigne',
+    theme: 'logement',
+    title:
+      'Comment lutter contre l’habitat indigne et les marchands de sommeil ?',
+    terms:
+      'logement insalubre indigne marchands de sommeil sanctions contrôle décence',
+    versions: ['ncho-sanctions-marchands-sommeil-v1'],
+  },
+  {
+    id: 'logement-logement-etudiant',
+    theme: 'logement',
+    title: 'Comment améliorer l’accès au logement étudiant ?',
+    terms:
+      'étudiants logement parc universitaire Crous garant garantie loyers résidences',
+    versions: [
+      'ncho-garantie-etat-logement-etudiant-v1',
+      'darboux-logements-etudiants-50000-v1',
+    ],
+  },
+  {
+    id: 'securite-violences-intrafamiliales',
+    theme: 'securite',
+    title:
+      'Quelle prise en charge pour les victimes de violences intrafamiliales ?',
+    terms:
+      'violence intrafamiliale domestique conjugale victimes famille violences femmes hommes enfants prise en charge',
+    versions: ['ncho-accompagner-victimes-violences-intrafamiliales-v1'],
+  },
+  {
+    id: 'fiscalite-remboursement-tva-menages',
+    theme: 'fiscalite',
+    title: 'Comment alléger la TVA payée par les ménages ?',
+    terms:
+      'TVA taxe valeur ajoutée ménages remboursement restituer annuel particuliers pouvoir achat',
+    versions: ['darboux-rembourser-partie-tva-particuliers-v1'],
+  },
+  {
+    id: 'fiscalite-objectifs-dette-publique',
+    theme: 'fiscalite',
+    title: 'Quels objectifs donner à la dette publique ?',
+    terms: 'dette publique désendettement PIB pourcentage échéance',
+    versions: ['darboux-ramener-dette-sous-100-pib-puis-60-v1'],
+  },
+  {
+    id: 'institutions-biens-communs',
+    theme: 'institutions',
+    title: 'Quels services et ressources protéger comme biens communs ?',
+    terms:
+      'biens communs inaliénables eau énergie santé éducation services publics propriété collective',
+    versions: ['darboux-rendre-inalienables-eau-energie-sante-education-v1'],
+  },
+  {
+    id: 'institutions-transparence-decisions-publiques',
+    theme: 'institutions',
+    title: 'Comment rendre les décisions publiques transparentes ?',
+    terms:
+      'données ouvertes open data transparence traçabilité décisions gouvernement rendre compte',
+    versions: ['darboux-donnees-ouvertes-tracabilite-v1'],
+  },
+  {
+    id: 'institutions-concertation-reformes',
+    theme: 'institutions',
+    title:
+      'Comment associer les acteurs du débat public à la préparation des réformes ?',
+    terms:
+      'conférence nationale concertation multi-partite réforme plan action',
+    versions: ['darboux-conference-pluripartite-v1'],
+  },
+  {
+    id: 'logement-droit-constitution',
+    theme: 'logement',
+    title: 'Quelle place pour le droit au logement dans la Constitution ?',
+    terms: 'droit logement constitution droit fondamental',
+    versions: ['darboux-garantir-droit-logement-v1'],
+  },
+  {
+    id: 'fiscalite-transactions-financieres',
+    theme: 'fiscalite',
+    title: 'Comment taxer les transactions financières ?',
+    terms: 'transactions financières taxe opérations financières marchés',
+    versions: ['darboux-taxer-transactions-financieres-v1'],
+  },
+  {
+    id: 'institutions-pouvoir-legislatif',
+    theme: 'institutions',
+    title:
+      'Comment répartir le pouvoir de faire la loi entre le gouvernement et le Parlement ?',
+    terms:
+      'loi pouvoir législatif ordonnances procédures législatives parlement exécutif',
+    versions: ['darboux-encadrer-ordonnances-v1'],
+  },
+  {
+    id: 'institutions-vote-blanc',
+    theme: 'institutions',
+    title: 'Comment compter les votes blancs ?',
+    terms: 'vote blanc suffrages exprimés comptabiliser reconnaissance',
+    versions: ['darboux-compter-vote-blanc-v1'],
+  },
+  {
+    id: 'numerique-vie-privee-donnees',
+    theme: 'numerique',
+    title:
+      'Comment protéger le droit à la vie privée et les données personnelles ?',
+    terms:
+      'données personnelles vie privée protection droit numérique collecte constitution',
+    versions: ['darboux-protection-donnees-constitution-v1'],
+  },
+  {
+    id: 'numerique-droit-deconnexion',
+    theme: 'numerique',
+    title: 'Quelles garanties donner au droit à la déconnexion numérique ?',
+    terms: 'déconnexion numérique travail horaires droit constitution santé',
+    versions: ['darboux-deconnexion-constitution-v1'],
+  },
+  {
+    id: 'social-protection-risques',
+    theme: 'social',
+    title: 'Quels risques la Sécurité sociale devrait-elle couvrir ?',
+    terms:
+      'assurance maladie sécurité sociale protection vieillesse logement formation dépendance soins intégrale universelle',
+    versions: ['darboux-securite-sociale-integrale-v1'],
+  },
+  {
+    id: 'europe-defense-commune',
+    theme: 'europe',
+    title: 'Comment organiser et financer une défense européenne commune ?',
+    terms:
+      'union européenne Europe coopération défense européenne armée budget commun géants du numérique consolidation industrie armement capacités militaires doctrine',
+    versions: [
+      'darboux-budget-europeen-defense-100-milliards-v1',
+      'darboux-fusion-forces-industrielles-defense-europe-v1',
+      'darboux-doctrine-defense-commune-europe-v1',
+    ],
+  },
+  {
     id: 'travail-statut-artistes',
     theme: 'travail',
     title:
@@ -3998,6 +4157,7 @@ const additionalAnswers: Record<string, string[]> = {
     'bonnal-taux-plein-retraite-41-annuites-v1',
   ],
   'travail-salaire-minimum': [
+    'darboux-augmenter-progressivement-smic-v1',
     'asselineau-revaloriser-salaire-minimum-premiers-jours-v1',
     'groupe-rn-france-entreprend-plancher-conventionnel-au-smic-v1',
     'saforcada-renegocier-grilles-branches-rattrapees-smic-v1',
@@ -4124,6 +4284,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-ramener-taux-marginal-succession-20-v1',
   ],
   'regularisation-sejour': [
+    'darboux-regulariser-travailleurs-sans-papiers-secteurs-essentiels-v1',
     'branco-immigration-conditionner-regularisation-a-integration-et-service-v1',
     'attal-nov28-schengen-aucune-regularisation-massive-seul-v1',
     'roussel-congres-regulariser-familles-enfants-scolarises-v1',
@@ -4132,6 +4293,9 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-interdire-regularisation-apres-entree-clandestine-v1',
   ],
   'immigration-travail': [
+    'darboux-selectionner-immigration-travail-besoins-et-capacite-v1',
+    'darboux-centres-formation-pays-partenaires-v1',
+    'darboux-visa-travail-certification-contrat-v1',
     'becht-chapitre-7-travail-legal-apres-integration-v1',
     'retailleau-lr-formation-emploi-propose-jeunes-avant-visa-v1',
     'tondelier-livret-donner-droit-travail-attestation-asile-v1',
@@ -4194,6 +4358,7 @@ const additionalAnswers: Record<string, string[]> = {
     'patriotes-centres-soins-non-vitaux-v2',
   ],
   'sante-installation-medecins': [
+    'ncho-medecins-salaries-service-public-v1',
     'villepin-synthese-developper-equipes-mobiles-sante-v1',
     'dupont-aignan-cahier-bourse-medecins-cinq-ans-v1',
     'delmur-inciter-installation-medecins-zones-sous-dotees-v1',
@@ -4209,6 +4374,7 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-guichet-installation-soignants-v1',
   ],
   'sante-remboursement-soins': [
+    'ncho-100-sante-dentaire-lourd-v1',
     'melenchon-plan-100-secu-soins-prescrits-v1',
     'melenchon-plan-renegocier-prix-soins-v1',
     'batho-ppl-deserts-medicaux-sans-majoration-medecin-traitant-v1',
@@ -4245,6 +4411,9 @@ const additionalAnswers: Record<string, string[]> = {
     'branco-remboursement-psychologues-examen-national-v1',
   ],
   'institutions-declenchement-referendum': [
+    'darboux-consultations-obligatoires-decisions-locales-v1',
+    'darboux-limiter-referendum-presidentiel-v1',
+    'darboux-referendum-citoyen-legislatif-abrogation-revocation-v1',
     'ps-societe-seuil-rip-un-million-signatures-v1',
     'becht-referendum-initiative-citoyenne-v2',
     'villepin-synthese-organiser-referendums-premier-dimanche-octobre-v1',
@@ -4276,6 +4445,15 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-droit-initiative-referendum-v1',
   ],
   'europe-participation-union': [
+    'darboux-socle-droit-social-minimum-europe-v1',
+    'darboux-renforcer-pouvoirs-parlement-transparence-ue-v1',
+    'darboux-europe-engagement-dans-constitution-v1',
+    'darboux-president-europeen-suffrage-universel-v1',
+    'darboux-europe-hybride-competences-v1',
+    'darboux-europe-cooperations-etats-volontaires-v1',
+    'darboux-parlement-europeen-bicameral-v1',
+    'darboux-executif-europeen-commission-conseil-v1',
+    'darboux-cour-constitutionnelle-europeenne-v1',
     'villepin-chronique-fonds-de-fonds-sectoriel-europe-v1',
     'villepin-chronique-communitariser-mecanisme-europeen-stabilite-v1',
     'villepin-chronique-responsabiliser-etats-controle-frontieres-schengen-v1',
@@ -4334,6 +4512,7 @@ const additionalAnswers: Record<string, string[]> = {
     'dlf-logiciels-administrations-licences-gratuites-v1',
   ],
   'agriculture-remuneration-contrats': [
+    'ncho-prix-planchers-agricoles-v1',
     'villepin-chronique-associations-producteurs-interlocuteurs-distributeurs-v1',
     'villepin-chronique-responsabilite-enseignes-centrales-achat-v1',
     'equinoxe-campagne-prix-eleveurs-marges-distribution-v1',
@@ -4455,6 +4634,7 @@ const additionalAnswers: Record<string, string[]> = {
     'philippe-construire-quatre-millions-de-logements-en-dix-ans-v1',
   ],
   'salaires-enseignants': [
+    'ncho-salaires-professeurs-debut-v1',
     'dupont-aignan-cahier-hausse-salaires-professeurs-soutien-v1',
     'roussel-jeunesse-degeler-indice-revaloriser-enseignants-v1',
     'pic-enseignants-progression-eleves-v1',
@@ -4498,6 +4678,7 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-abroger-parcoursup-etats-generaux-orientation-v1',
   ],
   'institutions-ecrire-constitution': [
+    'darboux-assemblee-constituante-mixte-v1',
     'egger-ratifier-toute-revision-constitutionnelle-par-referendum-v1',
     'egger-ecarter-vote-prealable-parlement-initiative-citoyenne-constitution-v1',
     'branco-voie-assemblee-constituante-proportionnelle-et-tirage-v1',
@@ -4513,6 +4694,9 @@ const additionalAnswers: Record<string, string[]> = {
     'mlekuz-constituante-apres-refus-v1',
   ],
   'institutions-contributions-citoyennes': [
+    'darboux-plateforme-participation-nationale-v1',
+    'darboux-petition-contraignante-v1',
+    'darboux-conventions-citoyennes-v1',
     'ps-societe-statut-protecteur-participants-tires-au-sort-v1',
     'ps-societe-remplacer-cese-conseil-societe-civile-150-citoyens-v1',
     'ps-societe-droit-amendement-citoyen-v1',
@@ -4587,6 +4771,8 @@ const additionalAnswers: Record<string, string[]> = {
     'philippe-donner-aux-maires-la-decision-sur-lencadrement-des-loyers-v1',
   ],
   'social-garde-jeunes-enfants': [
+    'darboux-developper-structures-accueil-petite-enfance-v1',
+    'darboux-garde-enfants-gratuite-v1',
     'renaissance-economie-developper-creches-familiales-v1',
     'branco-voie-developper-reseau-public-accueil-petite-enfance-v1',
     'kazib-proposer-creches-gratuites-dans-quartiers-v1',
@@ -4680,6 +4866,7 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-creer-statut-famille-monoparentale-v1',
   ],
   'places-prison': [
+    'darboux-nouveaux-etablissements-penitentiaires-v1',
     'renaissance-regalien-specialisation-prisons-v1',
     'renaissance-regalien-protection-personnels-penitentiaires-v1',
     'attal-nov28-prisons-operation-interet-national-v1',
@@ -4701,6 +4888,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-autoriser-ntg-v2',
   ],
   'statuts-outre-mer': [
+    'darboux-proposer-independance-ou-etat-associe-outre-mer-v1',
     'melenchon-programme-convoquer-conference-territoires-insulaires-eloignes-v1',
     'melenchon-programme-organiser-referendums-independance-nouvelle-caledonie-v1',
     'roussel-congres-autodetermination-outre-mer-v1',
@@ -4753,6 +4941,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-remplacer-ame-par-aide-medicale-urgence-v1',
   ],
   'education-eleves-par-classe': [
+    'ncho-maximum-20-eleves-v1',
     'roussel-guides-taille-classe-plan-jeunesse-v1',
     'philippe-suite-groupes-cinq-six-eleves-v1',
     'glucksmann-reduire-eleves-classes-du-primaire-v1',
@@ -4795,6 +4984,7 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-moderniser-abattoirs-et-experimenter-unites-mobiles-v1',
   ],
   'travail-demarches-entreprises': [
+    'ncho-formalites-petites-entreprises-v1',
     'lisnard-nov26-report-obligation-facturation-electronique-v1',
     'renaissance-economie-diviser-obligations-declaratives-pme-v1',
     'renaissance-economie-regime-auto-tpe-embauches-v1',
@@ -4847,6 +5037,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-guichet-numerique-agriculteurs-v2',
   ],
   'numerique-enseignement-numerique': [
+    'darboux-enseigner-competences-numeriques-des-primaire-v1',
     'tondelier-livret-interdire-ecrans-ecole-moins-six-ans-v1',
     'revillon-apreval-enseigner-logique-programmation-et-modelisation-dans-parcours-ia-v1',
     'groupe-rn-ia-enseigner-ia-du-primaire-au-superieur-v1',
@@ -4865,6 +5056,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-former-eleves-usages-intelligence-artificielle-v1',
   ],
   'climat-eau-potable': [
+    'ncho-plan-eau-potable-v1',
     'tondelier-sante-environnementale-pfas-eau-potable-v1',
     'lepen-rn-declencher-plan-orsec-eau-potable-mayotte-v1',
     'branco-voie-renationaliser-distribution-eau-v1',
@@ -4895,6 +5087,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lalanne-cesser-envois-fonds-ukraine-v1',
   ],
   'europe-accord-mercosur': [
+    'ncho-moratoire-mercosur-v1',
     'saforcada-charte-demander-suspension-immediate-volet-commercial-mercosur-v1',
     'ecologistes-programme-refuser-ratification-accord-mercosur-v1',
     'ps-exiger-des-pays-exportateurs-la-preuve-du-respect-des-normes-de-production-v1',
@@ -4923,6 +5116,7 @@ const additionalAnswers: Record<string, string[]> = {
     'arthaud-sopposer-interdiction-voile-espace-public-v1',
   ],
   'travail-automatisation-intelligence-artificielle': [
+    'ncho-licenciements-automatisation-v1',
     'renaissance-economie-debat-ia-preserver-secteurs-intervention-humaine-v1',
     'tondelier-sanction-algorithmique-recours-humain-v1',
     'tondelier-nego-syndicale-systemes-automatises-v1',
@@ -4943,6 +5137,7 @@ const additionalAnswers: Record<string, string[]> = {
     'rohou-technologies-ia-efficaces-energie-foncier-v1',
   ],
   'institutions-controle-depense-publique': [
+    'darboux-publication-finances-publiques-v1',
     'villepin-chronique-garantir-independance-enquetes-sanctions-hcfp-v1',
     'villepin-chronique-renforcer-controles-sanctions-cour-des-comptes-v1',
     'villepin-chronique-responsabilite-pecuniaire-comptables-publics-v1',
@@ -4971,6 +5166,7 @@ const additionalAnswers: Record<string, string[]> = {
     'dubuisson-comites-suivi-reformes-v1',
   ],
   'institutions-liberte-medias': [
+    'darboux-independance-medias-v1',
     'ps-societe-financer-audiovisuel-public-contribution-progressive-revenus-v1',
     'ps-societe-conditionner-aides-medias-independance-editoriale-v1',
     'ps-societe-delit-trafic-influence-matiere-presse-v1',
@@ -5013,6 +5209,7 @@ const additionalAnswers: Record<string, string[]> = {
     'herlin-referendum-loi-euthanasie-v1',
   ],
   'travail-conditions-aides-entreprises': [
+    'ncho-conditionner-aides-entreprises-v1',
     'roussel-subventionner-vehicules-produits-et-assembles-en-france-v1',
     'melenchon-programme-creer-commission-enquete-aides-publiques-entreprises-v1',
     'roussel-pcf-conditionner-aides-arcelormittal-maintenance-emploi-decarbonation-v1',
@@ -5040,9 +5237,12 @@ const additionalAnswers: Record<string, string[]> = {
     'collovati-supprimer-subventions-entreprises-v1',
   ],
   'institutions-dissolution-assemblee': [
+    'darboux-dissolution-unilaterale-v1',
     'collovati-dissolution-assemblee-2027-v1',
   ],
   'europe-cooperations-industrielles': [
+    'darboux-creer-champions-industriels-europeens-v1',
+    'darboux-europe-budget-investissement-v1',
     'villepin-chronique-regles-concurrence-champions-europeens-v1',
     'villepin-chronique-evaluation-strategique-accords-commerciaux-v1',
     'ps-international-cooperations-royaume-uni-canada-japon-v1',
@@ -5082,6 +5282,7 @@ const additionalAnswers: Record<string, string[]> = {
     'dubuisson-ressources-competences-transferees-v1',
   ],
   'institutions-controle-constitutionnel': [
+    'darboux-renforcer-juge-constitutionnel-v1',
     'villepin-chronique-juridiction-constitutionnelle-europeenne-droits-v1',
     'pic-controle-questions-referendum-avant-campagne-v1',
     'pic-nomination-juristes-cour-sans-executif-v1',
@@ -5098,10 +5299,14 @@ const additionalAnswers: Record<string, string[]> = {
     'tinland-tirage-conseil-constitutionnel-cinq-courants-v1',
   ],
   'institutions-duree-mandat-presidentiel': [
+    'darboux-retablir-septennat-presidentiel-v1',
     'tondelier-septennat-president-unique-v1',
     'rohou-retablir-septennat-v1',
   ],
   'social-revenus-et-prestations': [
+    'ncho-alignement-prestations-outre-mer-v1',
+    'ncho-contrepartie-rsa-v1',
+    'darboux-revenu-dignite-v1',
     'ps-societe-rsa-automatique-inconditionnel-v1',
     'melenchon-programme-gratuit-protections-periodiques-tout-age-v1',
     'melenchon-plan-appliquer-etat-garantie-autonomie-centralisee-v1',
@@ -5135,6 +5340,7 @@ const additionalAnswers: Record<string, string[]> = {
     'labib-cesser-imposer-trois-jours-carence-maladie-v1',
   ],
   'sante-organisation-hospitaliere': [
+    'ncho-parcours-medecins-diplomes-hors-ue-v1',
     'roussel-financer-protection-sociale-hospitaliere-plfss-2027-v1',
     'melenchon-plan-ambulatoire-psychiatrie-v1',
     'becht-harmoniser-pratiques-hopital-v2',
@@ -5172,6 +5378,8 @@ const additionalAnswers: Record<string, string[]> = {
     'delmur-medecine-complementaire-v1',
   ],
   'fiscalite-biens-et-credits-publics': [
+    'darboux-budget-participatif-national-v1',
+    'darboux-outre-mer-reallouer-depenses-apres-independance-v1',
     'melenchon-programme-evaluer-faveurs-fiscales-privatisations-cessions-v1',
     'melenchon-programme-revenir-privatisation-francaise-des-jeux-v1',
     'branco-voie-commissaire-plan-budget-quinquennal-v1',
@@ -5220,6 +5428,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-plafonner-contentieux-urbanisme-deux-ans-v1',
   ],
   'logement-performance-energetique': [
+    'ncho-isolation-logements-v1',
     'roussel-renover-un-million-logements-par-an-v1',
     'melenchon-programme-creer-service-public-renovation-energetique-v1',
     'melenchon-programme-ouvrir-guichet-public-proprietaires-renovation-v1',
@@ -5245,6 +5454,9 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-abf-faciliter-isolation-bati-ancien-v1',
   ],
   'climat-economie-circulaire': [
+    'ncho-chimie-biosourcee-plastique-v1',
+    'ncho-gaspillage-grande-distribution-v1',
+    'darboux-europe-normes-economie-circulaire-v1',
     'ps-securites-interdire-plastiques-usage-unique-2030-v1',
     'ps-securites-taxer-emballages-non-recyclables-euro-kilo-v1',
     'equinoxe-detail-ressourceries-et-recycleries-v1',
@@ -5295,6 +5507,8 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-differencier-contributions-recyclage-batiment-v1',
   ],
   'institutions-protection-patrimoine': [
+    'darboux-preserver-langues-regionales-patrimoines-locaux-v1',
+    'darboux-outre-mer-multilinguisme-apres-independance-v1',
     'villepin-chronique-fondations-territoriales-patrimoine-culture-v1',
     'villepin-chronique-restituer-oeuvres-spoliees-cooperations-musees-v1',
     'becht-livre-renover-securiser-musees-v1',
@@ -5309,6 +5523,8 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-doubler-budget-entretien-monuments-v1',
   ],
   'travail-industrie-et-innovation': [
+    'ncho-modernisation-petites-entreprises-v1',
+    'darboux-innovation-recherche-investissement-national-v1',
     'renaissance-economie-installer-prefets-dedies-reindustrialisation-v1',
     'roussel-pcf-nationaliser-arcelormittal-france-v1',
     'roussel-pcf-exiger-plan-chiffre-arcelormittal-dunkerque-v1',
@@ -5360,6 +5576,9 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-outremer-attirer-concurrents-monopoles-v1',
   ],
   'climat-mobilite-collective': [
+    'darboux-droit-mobilite-transports-collectifs-v1',
+    'darboux-transports-scolaires-gratuits-v1',
+    'darboux-transports-publics-gratuits-etudiants-v1',
     'ps-securites-doubler-pistes-cyclables-2030-v1',
     'tondelier-plans-mobilite-enfants-v1',
     'revillon-apreval-financer-flotte-autonome-par-emprunt-abonnement-et-taxe-v1',
@@ -5501,6 +5720,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-sanctions-trafic-tabac-v1',
   ],
   'europe-defense-moyens': [
+    'darboux-maintenir-dissuasion-nucleaire-francaise-v1',
     'roussel-refuser-hausse-defense-7-milliards-plf2027-v1',
     'villepin-chronique-planifier-besoins-defense-2035-2050-v1',
     'villepin-chronique-ouvrir-dialogue-dissuasion-france-europe-v1',
@@ -5566,6 +5786,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-reponse-proportionnee-operations-hostiles-v1',
   ],
   'climat-sources-electricite': [
+    'darboux-investir-solaire-eolien-hydroelectricite-2035-v1',
     'tondelier-montagne-maintenir-propriete-exploitation-publiques-barrages-v1',
     'retailleau-lr-electricite-remettre-etude-step-redenat-v1',
     'retailleau-lr-electricite-gestion-reservoirs-coordonnee-vallee-v1',
@@ -5620,6 +5841,9 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-mediateur-dossiers-bloques-cinq-ans-v1',
   ],
   'education-financement-des-etudes': [
+    'ncho-repas-crous-un-euro-v1',
+    'darboux-bourses-etudiants-classes-moyennes-v1',
+    'darboux-manuels-et-ressources-superieur-gratuits-v1',
     'retailleau-afp-20261127-droits-inscription-1000-licence-2500-master-v1',
     'retailleau-afp-20261127-reviser-bareme-bourses-classes-moyennes-v1',
     'villepin-chronique-semestre-europeen-propose-a-bac-plus-deux-v1',
@@ -5646,6 +5870,11 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-frais-etudes-etudiants-etrangers-v1',
   ],
   'climat-pilotage-transition': [
+    'darboux-filiers-hydrogene-renovation-captage-v1',
+    'darboux-chambre-futur-v1',
+    'darboux-evaluation-environnementale-politiques-v1',
+    'darboux-droit-environnement-sain-v1',
+    'darboux-planification-ecologique-constitution-v1',
     'ps-securites-fonds-depollution-alternatives-pfas-v1',
     'ps-securites-publier-bilan-pollution-entreprises-v1',
     'ps-securites-fonds-securite-climatique-dommages-non-assurables-v1',
@@ -5737,6 +5966,8 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-harmoniser-ovosexage-europe-v1',
   ],
   'climat-peche-aquaculture': [
+    'ncho-fonds-peche-artisanale-v1',
+    'ncho-part-peche-artisanale-v1',
     'tondelier-flottes-alternatives-chalutage-v1',
     'tondelier-preserver-regles-communes-peche-v1',
     'tondelier-dispositifs-concentration-poissons-v1',
@@ -5762,6 +5993,8 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-repartir-quotas-peche-artisanale-v1',
   ],
   'climat-protection-biodiversite': [
+    'darboux-ecocide-constitution-v1',
+    'darboux-europe-biodiversite-transfrontaliere-v1',
     'tondelier-montagne-personnalite-juridique-glaciers-v1',
     'tondelier-montagne-plans-sauvegarde-interdire-travaux-degradation-v1',
     'tondelier-montagne-proteger-espaces-apres-recul-glaces-v1',
@@ -5776,6 +6009,7 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-encadrer-achats-forets-financiers-v1',
   ],
   'travail-cotisations-salaires': [
+    'ncho-charges-petites-entreprises-v1',
     'renaissance-economie-reformer-allegements-sociaux-exposition-concurrence-v1',
     'renaissance-economie-etendre-partage-valeur-entreprises-moins-10-salaries-v1',
     'renaissance-economie-appliquer-revalorisations-segur-petite-enfance-medicosocial-v1',
@@ -5799,6 +6033,8 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-refondre-forfait-social-v1',
   ],
   'travail-representation': [
+    'darboux-concertation-reformes-travail-v1',
+    'darboux-salaries-conseils-entreprises-v1',
     'melenchon-programme-retablir-principe-faveur-accords-collectifs-v1',
     'villepin-synthese-retablir-chsct-delegues-personnel-v1',
     'villepin-synthese-reformer-financement-organisations-syndicales-v1',
@@ -5826,6 +6062,9 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-fin-subventions-syndicats-v1',
   ],
   'travail-acces-emploi': [
+    'ncho-emploi-jeunes-outre-mer-v1',
+    'darboux-creer-500000-emplois-verts-2030-v1',
+    'darboux-insertion-jeunes-entreprises-associations-v1',
     'roussel-creer-200000-emplois-services-publics-industrie-v1',
     'villepin-chronique-emplois-garantis-extinction-niches-v1',
     'ps-egalite-controler-obligation-emploi-handicap-v1',
@@ -5843,6 +6082,12 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-retirer-mission-placement-france-travail-v1',
   ],
   'institutions-competences-territoires': [
+    'darboux-transferer-competences-education-sante-logement-transports-v1',
+    'darboux-droit-experimentation-legislative-regions-v1',
+    'darboux-subsidiarite-constitution-v1',
+    'darboux-departements-coordonner-sante-solidarite-v1',
+    'darboux-pouvoir-legislatif-regions-v1',
+    'darboux-budgets-participatifs-locaux-obligatoires-v1',
     'ps-societe-etendre-pouvoir-reglementaire-executifs-locaux-v1',
     'equinoxe-detail-conventions-libres-communes-v1',
     'equinoxe-detail-chambre-communes-pays-v1',
@@ -5885,6 +6130,7 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-encadrer-externalisation-etat-cabinets-conseil-v1',
   ],
   'social-handicap-et-autonomie': [
+    'ncho-ehpad-publics-v1',
     'ps-securites-inclure-aide-seniors-missions-poste-v1',
     'ps-securites-financer-colocations-seniors-intermediation-v1',
     'ps-securites-etendre-ma-prime-adapt-logements-prives-sociaux-v1',
@@ -5933,6 +6179,10 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-avancer-credit-impot-adapter-logement-vieillissement-v1',
   ],
   'social-droits-familles-enfants': [
+    'ncho-refondre-aide-sociale-enfance-v1',
+    'darboux-renforcer-allocations-familiales-v1',
+    'darboux-ameliorer-conges-parentaux-v1',
+    'darboux-aide-parentalite-zones-delinquance-juvenile-v1',
     'ps-egalite-eloigner-auteur-violences-intrafamiliales-v1',
     'ps-egalite-sanctionner-violences-psychologiques-enfants-v1',
     'ps-egalite-protection-familiale-renforcee-residentielle-v1',
@@ -5993,6 +6243,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-reduire-changements-enfants-places-v1',
   ],
   'securite-police-et-controle': [
+    'darboux-forces-securite-repartition-territoriale-v1',
     'ps-securites-maintien-ordre-desescalade-libertes-v1',
     'ps-securites-modifier-loi-usage-armes-refus-obtemperer-v1',
     'ps-securites-revoir-indemnites-policiers-gendarmes-v1',
@@ -6068,6 +6319,7 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-convention-citoyenne-politique-drogues-v1',
   ],
   'securite-detention-et-peines': [
+    'darboux-alternatives-prison-infractions-mineures-v1',
     'equinoxe-campagne-travail-interet-general-reparation-casse-v1',
     'branco-voie-aligner-criteres-detention-provisoire-delits-v1',
     'patriotes-projet-sanctionner-premiere-infraction-v1',
@@ -6099,6 +6351,9 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-supprimer-amenagements-automatiques-prison-v1',
   ],
   'institutions-services-outre-mer': [
+    'ncho-monopoles-commerciaux-outre-mer-v1',
+    'darboux-investir-pour-transition-institutionnelle-outre-mer-v1',
+    'darboux-outre-mer-financer-infrastructures-apres-independance-v1',
     'ps-securites-reconnaitre-sargasses-catastrophe-naturelle-v1',
     'ps-societe-converger-prestations-sociales-mayotte-v1',
     'becht-livre-ports-aeroports-recherche-outre-mer-v1',
@@ -6123,6 +6378,10 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-outremer-majorer-effort-etat-v1',
   ],
   'education-vie-scolaire': [
+    'ncho-renovation-audit-ecoles-v1',
+    'ncho-equipes-ecoute-harcelement-v1',
+    'ncho-moratoire-fermetures-classes-v1',
+    'darboux-ecole-gratuite-fournitures-activites-v1',
     'roussel-remplacer-professeurs-absents-24h-v1',
     'villepin-chronique-responsabilites-assumees-eleves-v1',
     'villepin-chronique-semestre-civique-quinze-ans-v1',
@@ -6198,6 +6457,9 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-discriminations-formation-professions-service-public-v1',
   ],
   'immigration-accueil-integration': [
+    'darboux-cours-intensifs-francais-insertion-accueil-v1',
+    'darboux-accompagnement-installation-familles-etrangeres-v1',
+    'darboux-simplification-demarches-familles-professionnels-v1',
     'ps-international-visas-humanitaires-et-reinstallations-menaces-v1',
     'tondelier-livret-presumer-minorite-accueil-mineurs-isoles-v1',
     'place-publique-programmer-cours-francais-jusquau-niveau-a2-v1',
@@ -6205,6 +6467,7 @@ const additionalAnswers: Record<string, string[]> = {
     'philippe-nov28-organiser-lintegration-autour-de-la-langue-francaise-du-travail-et-des-prin-v1',
   ],
   'immigration-entree-sejour': [
+    'darboux-garantir-asile-refugies-persecutions-conflits-v1',
     'retailleau-afp-20261127-viser-200000-etudiants-etrangers-v1',
     'becht-chapitre-7-titre-permanent-etudiants-diplomes-v1',
     'tondelier-supprimer-retention-administrative-v1',
@@ -6237,6 +6500,9 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-augmenter-cout-visas-v1',
   ],
   'europe-solidarite-internationale': [
+    'ncho-partenariats-pays-africains-v1',
+    'darboux-orienter-aide-developpement-projets-definis-en-afrique-v1',
+    'darboux-reseau-ecoles-instituts-a-etranger-v1',
     'villepin-chronique-immunite-effective-membres-cpi-v1',
     'place-publique-position-defendre-droits-lgbtqia-par-diplomatie-v1',
     'ps-international-negocier-nucleaire-iran-sous-aiea-v1',
@@ -6307,6 +6573,15 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-fin-subventions-associations-politisees-v1',
   ],
   'education-enseignements': [
+    'darboux-renforcer-fondamentaux-et-pensee-critique-v1',
+    'darboux-bourses-mentorat-eleves-defavorises-v1',
+    'darboux-accompagnement-personnalise-primaire-v1',
+    'darboux-plan-national-education-citoyennete-medias-v1',
+    'darboux-filieres-internationales-ecoles-publiques-v1',
+    'darboux-education-civique-simulations-v1',
+    'darboux-education-civique-projets-collectifs-v1',
+    'darboux-education-civique-rencontres-professionnels-v1',
+    'darboux-education-civique-primaire-lycee-v1',
     'villepin-chronique-enseignant-referent-sixieme-cinquieme-v1',
     'villepin-chronique-histoire-art-analyse-images-college-v1',
     'villepin-chronique-voir-analyser-dix-films-college-v1',
@@ -6375,6 +6650,12 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-non-remplacement-400000-departs-v1',
   ],
   'securite-organisation-justice': [
+    'darboux-nomination-magistrats-pairs-v1',
+    'darboux-autonomie-conseil-magistrature-v1',
+    'darboux-procureur-general-nation-v1',
+    'darboux-sanctuariser-budget-justice-v1',
+    'darboux-delais-justice-ressources-humaines-v1',
+    'darboux-aide-juridictionnelle-procedures-accessibles-v1',
     'ps-securites-reformer-aide-juridictionnelle-toute-procedure-v1',
     'ps-securites-avis-conforme-csm-nomination-magistrats-parquet-v1',
     'ps-societe-elargir-actions-groupe-associations-discriminations-v1',
@@ -6496,6 +6777,10 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-ia-fonctions-administratives-v1',
   ],
   'institutions-representation-publique': [
+    'darboux-regime-parlementaire-president-arbitrage-v1',
+    'darboux-remplacer-senat-chambre-des-regions-v1',
+    'darboux-instaurer-mode-scrutin-proportionnel-v1',
+    'darboux-parite-elective-v1',
     'ps-societe-vote-par-correspondance-et-sur-trois-jours-v1',
     'ps-societe-ouvrir-vote-local-etrangers-extra-europeens-v1',
     'ps-societe-invalider-scrutin-vote-blanc-majoritaire-v1',
@@ -6535,6 +6820,7 @@ const additionalAnswers: Record<string, string[]> = {
     'attal-lci-privilegier-le-travail-dans-les-services-essentiels-pour-lattribution-de-no-v1',
   ],
   'securite-surveillance-et-urgence': [
+    'darboux-surveillance-espaces-publics-modernisation-v1',
     'ps-societe-controle-parlementaire-constitution-etats-urgence-v1',
     'tondelier-controle-pouvoirs-exceptionnels-v1',
     'branco-voie-mettre-fin-vigipirate-v1',
@@ -6594,6 +6880,8 @@ const additionalAnswers: Record<string, string[]> = {
     'renaissance-imposer-la-transparence-des-salaires-dans-les-offres-demploi-v1',
   ],
   'fiscalite-entreprises': [
+    'ncho-impot-benefices-reinvestis-v1',
+    'darboux-taxer-multinationales-au-niveau-europeen-v1',
     'villepin-chronique-assiette-is-franco-allemande-v1',
     'renaissance-economie-ramener-impots-production-sous-3-pourcent-valeur-ajoutee-v1',
     'renaissance-economie-explorer-pacte-choose-france-fiscalite-installations-v1',
@@ -6621,6 +6909,7 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-exonerer-cfe-part-industrielle-v1',
   ],
   'fiscalite-patrimoine-et-revenus': [
+    'darboux-impot-progressif-revenus-capital-travail-v1',
     'villepin-chronique-preserver-quotient-familial-v1',
     'ps-egalite-livret-etat-epargne-jeunes-v1',
     'ecologistes-programme-supprimer-abattement-fiscal-retraites-v1',
@@ -6685,6 +6974,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-renoncer-interdiction-binationalite-v1',
   ],
   'travail-aides-cooperatives': [
+    'darboux-soutien-cooperatives-ess-v1',
     'melenchon-programme-droit-preemption-reprise-entreprise-cooperative-salaries-v1',
     'place-publique-developper-scic-energie-commerce-local-v1',
     'branco-voie-preemption-salaries-reprise-cooperative-v1',
@@ -6711,6 +7001,7 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-proposer-alliance-universitaire-mediterranee-v1',
   ],
   'education-recherche': [
+    'darboux-outre-mer-laboratoires-communs-v1',
     'ps-societe-politique-interne-protection-liberte-academique-v1',
     'melenchon-programme-favoriser-acces-libre-revues-scientifiques-francophones-v1',
     'lisnard-nov26-agence-innovation-franco-europeenne-v1',
@@ -6814,6 +7105,7 @@ const additionalAnswers: Record<string, string[]> = {
     'renaissance-regalien-ordonnances-protection-hors-couple-v1',
   ],
   'education-orientation-metiers': [
+    'darboux-partenariats-ecoles-universites-entreprises-v1',
     'equinoxe-detail-stages-ateliers-metiers-manuels-v1',
     'equinoxe-detail-presentation-metiers-sante-lycee-v1',
     'renaissance-economie-conferences-definir-filieres-formation-prioritaires-v1',
@@ -6890,6 +7182,7 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-developper-bail-reel-solidaire-a-grande-echelle-v1',
   ],
   'fiscalite-ecologique': [
+    'darboux-incitations-fiscales-entreprises-ecoresponsables-v1',
     'tondelier-sante-environnementale-taxe-recherche-environnementale-v1',
     'tondelier-sante-environnementale-redevance-phytopharmaceutiques-phosphates-v1',
     'ecologistes-programme-taxer-superprofits-petrogazier-et-maritime-v1',
@@ -6947,6 +7240,7 @@ const additionalAnswers: Record<string, string[]> = {
     'renaissance-regalien-reseau-europeen-cyber-enqueteurs-v1',
   ],
   'securite-reinsertion-prison': [
+    'darboux-reinsertion-formation-professionnelle-detenus-v1',
     'melenchon-feminisme-stages-auteurs-violences-systematiques-v1',
     'delmur-doubler-travaux-interet-general-recidive-v1',
     'renaissance-regalien-officiers-controle-probation-v1',
@@ -7055,6 +7349,7 @@ const additionalAnswers: Record<string, string[]> = {
     'groupe-rn-france-entreprend-creer-ministere-lutte-fraudes-v1',
   ],
   'europe-politique-monetaire': [
+    'darboux-mandat-bce-plein-emploi-transition-v1',
     'patriotes-projet-franc-flottement-controle-v1',
     'patriotes-projet-nouveau-franc-loi-monetaire-initiale-v1',
     'groupe-rn-france-entreprend-mandat-bce-plein-emploi-productivite-v1',
@@ -7172,6 +7467,8 @@ const additionalAnswers: Record<string, string[]> = {
     'delmur-lieux-culturels-spectacle-vivant-v1',
   ],
   'climat-politique-agricole': [
+    'ncho-pac-fermes-familiales-v1',
+    'darboux-subventionner-exploitations-agricoles-biologiques-v1',
     'equinoxe-campagne-calculer-aides-pac-main-oeuvre-v1',
     'branco-voie-reviser-programmation-developpement-agricole-v1',
     'tondelier-montagne-majorer-aides-premiers-hectares-pastoraux-v1',
@@ -7238,6 +7535,7 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-label-epargne-entreprises-projets-europe-v1',
   ],
   'education-enseignement-professionnel': [
+    'darboux-passerelles-apprentissage-filiere-technique-superieur-v1',
     'roussel-equiper-les-ateliers-des-lycees-professionnels-v1',
     'retailleau-tf1-preapprentissage-classe-quatrieme-v1',
     'retailleau-tf1-aide-embauche-apprenti-6000-tpe-pme-v1',
@@ -7256,6 +7554,7 @@ const additionalAnswers: Record<string, string[]> = {
     'dlf-moyens-lycees-professionnels-v1',
   ],
   'travail-financement-entreprises': [
+    'darboux-creer-fonds-investissement-locaux-innovation-v1',
     'equinoxe-detail-caisse-credit-pme-industrielles-v1',
     'melenchon-programme-rencherir-credit-entreprises-comptabilite-carbone-accord-paris-v1',
     'branco-voie-taxer-retards-paiement-entreprises-defaillantes-v1',
@@ -7281,6 +7580,8 @@ const additionalAnswers: Record<string, string[]> = {
     'branco-voie-maisons-departementales-elus-etudiants-professions-v1',
   ],
   'institutions-fiscalite-locale': [
+    'darboux-fiscalite-propre-moduler-impots-regions-v1',
+    'darboux-perequation-fiscale-regionale-v1',
     'ps-societe-creer-contribution-territoriale-universelle-v1',
     'pic-financement-collectivites-hors-communes-v1',
     'pic-plancher-ressources-propres-communes-v1',
@@ -7325,6 +7626,8 @@ const additionalAnswers: Record<string, string[]> = {
     'branco-voie-restreindre-publicite-espace-public-v1',
   ],
   'institutions-mandat-et-remuneration': [
+    'darboux-mandats-legislatifs-trois-ans-et-demi-v1',
+    'darboux-cumul-mandats-temps-v1',
     'ps-societe-empecher-ministres-ineligibles-v1',
     'ps-societe-rendre-ineligibles-elus-condamnes-corruption-v1',
     'tondelier-livret-visites-inopinees-parlementaires-structures-enfants-v1',
@@ -7352,11 +7655,13 @@ const additionalAnswers: Record<string, string[]> = {
     'tondelier-livret-interdire-profilage-publicitaire-mineurs-jeux-v1',
   ],
   'institutions-information-referendaire': [
+    'darboux-education-populaire-constitution-v1',
     'tondelier-referendum-auditions-contradictoires-v1',
     'egger-garantir-campagne-contradictoire-referendum-constitutionnel-v1',
     'villepin-programme-proposition-17-v1',
   ],
   'retraites-organisation-regimes-solidarite': [
+    'ncho-retraite-elus-regime-general-v1',
     'villepin-chronique-interoperabilite-retraites-carrieres-europe-v1',
     'place-publique-faciliter-acces-emploi-pour-accroitre-nombre-cotisants-v1',
     'villepin-programme-proposition-166-v1',
@@ -7393,6 +7698,8 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-ruralites-prioriser-eau-domestique-et-nourriciere-v1',
   ],
   'europe-cooperation-climat': [
+    'darboux-renforcer-pacte-vert-solidarite-regions-v1',
+    'darboux-europe-plan-infrastructures-renouvelables-communes-v1',
     'villepin-chronique-agence-europeenne-souverainete-energetique-v1',
     'ps-international-proteger-defenseurs-environnement-droit-international-v1',
     'ps-international-reformer-litiges-investisseurs-etats-climat-v1',
@@ -7447,6 +7754,7 @@ const additionalAnswers: Record<string, string[]> = {
     'tondelier-livret-campus-mer-toutes-facades-v1',
   ],
   'numerique-services-publics': [
+    'ncho-presence-humaine-services-v1',
     'villepin-chronique-corps-specialistes-ia-administration-v1',
     'becht-chapitre-6-dossier-medical-partage-coordination-v1',
     'renaissance-economie-utiliser-ia-pour-deposer-et-verifier-demarches-v1',
@@ -7456,6 +7764,7 @@ const additionalAnswers: Record<string, string[]> = {
     'ecologistes-programme-prioriser-logiciels-libres-ia-souveraines-v1',
   ],
   'education-recrutement-enseignants': [
+    'ncho-recrutement-professeurs-v1',
     'villepin-chronique-bafa-formation-contre-violences-v1',
     'villepin-chronique-mobilite-professionnelle-enseignants-v1',
     'villepin-chronique-rendez-vous-enseignants-quinze-ans-v1',
@@ -7680,6 +7989,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-nov26-identifier-contenus-ia-v1',
   ],
   'fiscalite-tva-consommation': [
+    'ncho-tva-necessite-energie-v1',
     'villepin-chronique-conserver-tva-reduite-produits-essentiels-v1',
   ],
   'sante-prevention-suicide-addictions': [
@@ -7706,6 +8016,13 @@ const additionalAnswers: Record<string, string[]> = {
   ],
   'institutions-laicite-et-neutralite': [
     'lepen-inscrire-principe-communaute-nationale-constitution-v1',
+  ],
+  'travail-partage-participation-dividendes': [
+    'darboux-participation-travailleurs-decisions-benefices-v1',
+  ],
+  'travail-emploi-outre-mer': ['darboux-outre-mer-poles-technologiques-v1'],
+  'europe-francophonie-cooperations': [
+    'darboux-outre-mer-campus-et-echanges-v1',
   ],
 };
 const scopedComplements: Record<string, Record<string, string>> = {
@@ -7936,6 +8253,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'La proposition porte sur les installations existantes. Elle aide à situer l’orientation du candidat sur ces équipements.',
   },
   'institutions-ecrire-constitution': {
+    'darboux-securite-publique-principe-constitutionnel-v1':
+      'Disposition que le candidat souhaite inscrire dans la Constitution, sans indication sur l’organe qui la rédigerait.',
     'tondelier-inscrire-habitabilite-constitution-v1':
       'Le passage précise le contenu proposé pour la Constitution.',
     'mlekuz-voie-parlementaire-referendum-constituant-v1':
@@ -7960,6 +8279,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le candidat prévoit des contributions du public aux travaux. La composition de la convention est documentée dans une fiche distincte.',
   },
   'statuts-outre-mer': {
+    'darboux-outre-mer-accords-commerciaux-apres-independance-v1':
+      'Cette mesure concerne les accords qui suivraient un éventuel changement de statut.',
     'villepin-programme-proposition-86-v1':
       'Le candidat fixe une méthode de négociation en Nouvelle-Calédonie. Ce passage ne choisit pas un statut.',
     'lepen-outremer-priorite-economie-avant-statuts-v1':
@@ -8066,6 +8387,10 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Cette mesure facilite la transmission des entreprises productives. Le passage ne fixe pas de barème général de succession.',
   },
   'climat-prix-energie': {
+    'ncho-carburant-120-v1':
+      'Objectif de prix à la pompe après une baisse des taxes sur le carburant. La mesure ne fixe aucun tarif de gaz ou d’électricité.',
+    'darboux-sortir-marche-europeen-energie-v1':
+      'La proposition concerne l’organisation du marché; la page ne fixe aucun tarif.',
     'attal-complement-plan-prix-nucleaire-industrie-v1':
       'Les montants sont des cibles de campagne différenciées.',
     'renaissance-garantir-dix-ans-de-prix-industriels-de-lelectricite-autour-de-50-euros-par-v1':
@@ -8078,6 +8403,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le programme veut reprendre le contrôle public d’opérateurs et revenir sur la libéralisation. Il ne fixe pas de tarif dans ce passage.',
   },
   'logement-offre-bati': {
+    'ncho-ascenseurs-immeubles-neufs-v1':
+      'Règle de construction et d’accessibilité pour les immeubles neufs, sans objectif annoncé de production.',
     'branco-voie-supprimer-aides-logement-specifiques-agents-publics-v1':
       'La proposition concerne des aides et dispositifs spécifiques à certaines catégories d’agents.',
     'branco-voie-droits-opposables-travail-logement-v1':
@@ -8384,6 +8711,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le parti prévoit une aide pour remplacer les véhicules polluants. Le document ne réserve pas cette aide à l’achat d’un véhicule électrique.',
   },
   'securite-justice-mineurs': {
+    'darboux-mediation-sociale-quartiers-v1':
+      'La médiation proposée vise les conflits du quartier, y compris avant toute procédure pénale.',
     'saforcada-charte-parcours-intensifs-remobilisation-mineurs-v1':
       'Le passage vise l’accompagnement éducatif en amont. Il ne détermine ni procédure pénale ni nouvelle peine.',
     'branco-voie-plan-pedocriminalite-renseignement-protection-enfance-v1':
@@ -8408,6 +8737,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'La proposition concerne le pouvoir de décision au sein des caisses. Elle ne modifie ni les critères d’accès aux prestations ni leurs montants.',
   },
   'fiscalite-patrimoine-et-revenus': {
+    'darboux-contribution-hauts-patrimoines-superprofits-v1':
+      'La contribution viserait les très hauts patrimoines et les superprofits des grandes entreprises.',
     'branco-voie-tva-luxe-aliments-transformes-v1':
       'Cette proposition porte sur la consommation. Elle ne modifie pas un barème d’impôt sur les revenus ou le patrimoine.',
   },
@@ -8432,6 +8763,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le passage introduit une représentation environnementale dans la gouvernance des entreprises.',
   },
   'fiscalite-epargne': {
+    'darboux-reorienter-epargne-investissements-productifs-v1':
+      'Le passage indique un objectif d’allocation de l’épargne, sans engagement fiscal ou garantie précise.',
     'ps-societe-interdire-frais-bancaires-rsa-jeunes-precaires-v1':
       'Le passage porte sur les frais bancaires de certains ménages.',
     'ps-societe-interdire-credit-renouvelable-v1':
@@ -8440,6 +8773,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le texte porte sur les transactions financières. Il ne décrit pas le régime des placements des ménages.',
   },
   'securite-police-et-controle': {
+    'ncho-protection-automatique-agents-v1':
+      'La mesure couvre aussi pompiers et soignants. Le texte ne permet pas d’en déduire une règle particulière d’usage de la force ou de responsabilité.',
     'branco-voie-restreindre-controle-technique-points-essentiels-v1':
       'Le passage vise les obligations de contrôle technique. Il ne change pas directement le régime des contrôles exercés par les forces de l’ordre.',
   },
@@ -8530,6 +8865,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le transfert vise les ménages déjà emprunteurs qui déménagent.',
   },
   'travail-industrie-et-innovation': {
+    'darboux-plan-numerique-souverainete-europe-v1':
+      'Le texte place le plan numérique européen dans un ensemble de mesures sur la défense et l’autonomie stratégique.',
     'becht-livre-rayonnement-jeu-video-animation-v1':
       'Le programme désigne deux filières et un objectif d’influence culturelle. Il ne détaille pas les aides aux entreprises.',
     'retailleau-lr-normes-exclure-industrie-decompte-zan-v1':
@@ -8702,6 +9039,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Cette mesure concerne la vie quotidienne pendant la grossesse.',
   },
   'fiscalite-commerce': {
+    'darboux-exiger-normes-sociales-et-environnementales-commerce-europe-v1':
+      'Le livret donne les objectifs commerciaux, sans spécifier de régime de taxation ou de contrôle.',
     'melenchon-programme-appliquer-clause-sauvegarde-et-prix-minimum-aux-importations-v1':
       'Le passage détaille les conditions d’importation dans son volet agricole.',
     'saforcada-charte-viser-equilibre-commercial-hors-energie-v1':
@@ -8790,6 +9129,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Il s’agit d’un mécanisme d’approvisionnement destiné à limiter la hausse des prix en période de crise.',
   },
   'education-recrutement-enseignants': {
+    'darboux-revaloriser-remuneration-et-formation-enseignants-v1':
+      'La formation continue est précisée. Le passage ne fixe pas de mode de recrutement.',
     'philippe-complement-permettre-mobilite-carriere-enseignants-v1':
       'La fiche documente la diversification des parcours des enseignants en poste.',
   },
@@ -8846,6 +9187,24 @@ const scopedComplements: Record<string, Record<string, string>> = {
   'numerique-cybersecurite': {
     'roussel-budget-securite-numerique-dix-pour-cent-v1':
       'Il s’agit d’une exigence budgétaire pour les administrations et entreprises identifiées comme défaillantes.',
+  },
+  'europe-negociation-ukraine': {
+    'ncho-cessez-le-feu-conference-europe-est-v1':
+      'Le texte parle d’Europe de l’Est et n’indique pas le contenu d’une éventuelle aide à l’Ukraine.',
+  },
+  'education-recherche': {
+    'darboux-financer-recherche-nouvelles-technologies-agricoles-v1':
+      'Le passage situe les programmes de recherche dans le développement agricole.',
+  },
+  'europe-politique-monetaire': {
+    'darboux-financer-infrastructures-europe-par-euro-obligations-v1':
+      'Proposition de financement commun des investissements européens. Le passage ne confie pas explicitement l’émission à la BCE.',
+  },
+  'immigration-travail': {
+    'darboux-cartographie-travail-regions-branches-v1':
+      'Cartographie des métiers et besoins destinée à préparer les recrutements du parcours d’immigration économique.',
+    'darboux-accords-quotas-formation-travail-v1':
+      'Piste de négociation avec les pays partenaires, sans quota national arrêté.',
   },
 };
 const searchTerms: Record<string, string> = {
