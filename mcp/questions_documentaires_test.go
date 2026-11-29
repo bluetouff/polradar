@@ -111,6 +111,18 @@ func TestPublishedBancDocumentaire(t *testing.T) {
 				q.Attendus[path] = "arthaud-travail-smic-v1"
 			}
 		}
+		// The pinned edition predates Glucksmann's personal proposal on Parcoursup.
+		if c.commit == answerLegacyCommit && q.Outil == "polradar_comparer" && q.Arguments["question"] == "education-acces-etudes" {
+			const current = "/resultats/1/reponse/positions/2/"
+			const previous = "/resultats/1/reponse/positions/1/"
+			if q.Attendus[current+"versionId"] == "ps-education-parcoursup-v1" {
+				for _, field := range []string{"versionId", "author", "sources/0/url"} {
+					q.Attendus[previous+field] = q.Attendus[current+field]
+					delete(q.Attendus, current+field)
+				}
+				q.Champs = slices.DeleteFunc(q.Champs, func(path string) bool { return strings.HasPrefix(path, current) })
+			}
+		}
 		// The pinned archive exported the documentary date in evenement, including for announcements.
 		if c.commit == answerLegacyCommit && q.Outil == "polradar_donnees" && q.Arguments["collection"] == "breves" {
 			if date, found := q.Attendus["/publication/dateDocumentaire"]; found {

@@ -4,7 +4,7 @@ import comptes from '../../src/data/comptes-presidentielle-2022.json' with { typ
 import candidateRows from '../../src/data/candidates.json' with { type: 'json' };
 
 const candidates = candidateRows.filter((candidate) => !candidate.withdrawnOn);
-const csgDossiers = 10;
+const csgDossiers = 11;
 
 test('le repère de couverture mène aux dossiers examinés au clavier à 320 × 568', async ({
   browser,
@@ -144,6 +144,12 @@ test('le choix du candidat mène à sa réponse au clavier et sans JavaScript su
     await expect(choices).toBeVisible();
 
     await page.goto(new URL('/questions/numerique-courtiers/', baseURL).href);
+    await expect(page.locator('#candidat-glucksmann')).toContainText(
+      'Interdire la vente des données personnelles',
+    );
+    await page.goto(
+      new URL('/questions/numerique-reversibilite-cloud/', baseURL).href,
+    );
     await expect(page.locator('.q-answer')).toHaveCount(1);
     await expect(index).toHaveCount(0);
   } finally {
@@ -183,6 +189,9 @@ test('la recherche CSG, les documents examinés et les absences sont distincts',
     /\/questions\/fiscalite-csg-salaires\/#candidat-attal$/,
   );
   await expect(page.locator('.q-answer')).toHaveCount(csgDossiers);
+  await expect(page.locator('#candidat-roussel')).toContainText(
+    'Remplacer progressivement la CSG par des cotisations sociales',
+  );
   await expect(page.locator('#candidat-lisnard')).toContainText('6,6 %');
   await expect(page.locator('#candidat-retailleau')).toContainText(
     'Maintenir la CSG et la CRDS',
