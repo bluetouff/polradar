@@ -71,6 +71,44 @@ test('la fiche Bascuñana publie l’Agora à son adresse canonique et conserve 
   );
 });
 
+test('les deux rapprochements Lisnard conservent les anciennes adresses et leurs sources', async ({
+  page,
+  request,
+}) => {
+  const corpus = await (await request.get('/api/corpus.json')).json();
+  for (const [previous, id, scope, earlierSource, laterSource] of [
+    [
+      'lisnard-etablissements-disciplinaires-jeunes-delinquants',
+      'lisnard-creer-etablissements-disciplinaires-fermes',
+      'campagne',
+      'lisnard-interview-cnews-octobre-2026',
+      'ed-src-cf651445ed12afd7e2e2',
+    ],
+    [
+      'lisnard-nov29-partenariats-etats-places-detention',
+      'lisnard-tester-detention-transitoire-pays-partenaires',
+      'orientation',
+      'lisnard-video-sdilu6uwqts-1739',
+      'ed-src-cf651445ed12afd7e2e2',
+    ],
+  ]) {
+    await page.goto(`/mesures/${previous}/`);
+    await expect(page).toHaveURL(`${testOrigin}/mesures/${id}/`);
+    const canonical = corpus.measures.find(
+      (measure: { id: string }) => measure.id === id,
+    );
+    expect(canonical.scope).toBe(scope);
+    expect(
+      canonical.sourceRefs.map((ref: { sourceId: string }) => ref.sourceId),
+    ).toEqual(expect.arrayContaining([earlierSource, laterSource]));
+    expect(
+      corpus.measures.some(
+        (measure: { id: string }) => measure.id === previous,
+      ),
+    ).toBe(false);
+  }
+});
+
 test('les sélecteurs mobiles ouvrent les nouveaux dossiers et conservent le choix au retour', async ({
   page,
 }) => {

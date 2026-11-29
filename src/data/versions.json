@@ -330945,5 +330945,1046 @@
       "edition": "Campagne présidentielle 2027",
       "checked": "2026-11-29"
     }
+  },
+  {
+    "id": "lisnard-figaro-examiner-asile-dans-des-poles-hors-de-france-v1",
+    "measureId": "lisnard-figaro-examiner-asile-dans-des-poles-hors-de-france",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-11-29",
+    "recordedAt": "2026-11-29T01:53:41+01:00",
+    "summary": "Ajout à partir du passage indiqué dans la source.",
+    "snapshot": {
+      "title": "Tester des pôles d’examen des demandes d’asile à l’étranger",
+      "description": "David Lisnard veut expérimenter l’examen des demandes d’asile hors des frontières françaises. Il évoque les projets de plusieurs pays européens. Il ne désigne pas de pays d’accueil.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "ed-src-cf651445ed12afd7e2e2",
+          "locator": "Réponse au sujet de la régularisation et de l’asile, passage citant les expérimentations européennes."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Sécurité, immigration… David Lisnard révèle son programme présidentiel au Figaro Magazine",
+      "checked": "2026-11-29"
+    }
+  },
+  {
+    "id": "lisnard-figaro-reexaminer-decheance-binationaux-auteurs-delits-v1",
+    "measureId": "lisnard-figaro-reexaminer-decheance-binationaux-auteurs-delits",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-11-29",
+    "recordedAt": "2026-11-29T01:53:41+01:00",
+    "summary": "Ajout à partir du passage indiqué dans la source.",
+    "snapshot": {
+      "title": "Réexaminer la déchéance pour des binationaux auteurs de délits",
+      "description": "David Lisnard juge erroné d’abandonner un réexamen de la perte de nationalité pour les binationaux délinquants. Il ne détaille ni les délits concernés ni la procédure.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "ed-src-cf651445ed12afd7e2e2",
+          "locator": "Réponse au sujet de la régularisation, paragraphe sur la perte de nationalité."
+        }
+      ],
+      "scope": "orientation",
+      "edition": "Sécurité, immigration… David Lisnard révèle son programme présidentiel au Figaro Magazine",
+      "checked": "2026-11-29"
+    }
+  },
+  {
+    "id": "lisnard-figaro-envisager-referendum-article-11-malgre-opposition-v1",
+    "measureId": "lisnard-figaro-envisager-referendum-article-11-malgre-opposition",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-11-29",
+    "recordedAt": "2026-11-29T01:53:41+01:00",
+    "summary": "Ajout à partir du passage indiqué dans la source.",
+    "snapshot": {
+      "title": "Envisager un référendum au titre de l’article 11 malgré l’opposition du Conseil constitutionnel",
+      "description": "Interrogé sur un référendum constitutionnel relatif à l’immigration, David Lisnard envisage de le poursuivre en cas d’opposition du Conseil constitutionnel. Il évoque également, comme autre piste, un texte constituant.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "ed-src-cf651445ed12afd7e2e2",
+          "locator": "Réponse sur l’opposition du Conseil constitutionnel au recours à l’article 11."
+        }
+      ],
+      "scope": "orientation",
+      "edition": "Sécurité, immigration… David Lisnard révèle son programme présidentiel au Figaro Magazine",
+      "checked": "2026-11-29"
+    }
+  },
+  {
+    "id": "lisnard-figaro-faire-contribuer-certains-condamnes-aux-couts-de-detention-v1",
+    "measureId": "lisnard-figaro-faire-contribuer-certains-condamnes-aux-couts-de-detention",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-11-29",
+    "recordedAt": "2026-11-29T01:53:41+01:00",
+    "summary": "Ajout à partir du passage indiqué dans la source.",
+    "snapshot": {
+      "title": "Faire contribuer certains condamnés au coût de leur détention",
+      "description": "David Lisnard évoque le recours aux avoirs de condamnés dont le patrimoine a pu être reconstitué, dans le cadre de son projet concernant les places de prison. Il ne fixe ni barème ni modalité de prélèvement.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "ed-src-cf651445ed12afd7e2e2",
+          "locator": "Réponse sur les places de prison, avant la proposition d’accords avec des États partenaires."
+        }
+      ],
+      "scope": "orientation",
+      "edition": "Sécurité, immigration… David Lisnard révèle son programme présidentiel au Figaro Magazine",
+      "checked": "2026-11-29"
+    }
+  },
+  {
+    "id": "lisnard-carte-scolaire-financement-v2",
+    "measureId": "lisnard-carte-scolaire-financement",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-11-29",
+    "recordedAt": "2026-11-29T01:53:41+01:00",
+    "summary": "Précision du périmètre de la suppression de la carte scolaire.",
+    "snapshot": {
+      "title": "Supprimer la carte scolaire et financer l’établissement choisi",
+      "description": "Le financement public suivrait le choix des familles. Les établissements gagneraient en autonomie. Dans l’entretien republié le 27 novembre, David Lisnard précise qu’il vise la suppression de la sectorisation au moins en milieu urbain.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "ed-src-cf651445ed12afd7e2e2",
+          "locator": "Réponse sur les émeutes et l’intégration, passage sur la carte scolaire et le financement public."
+        },
+        {
+          "sourceId": "lisnard-crayon-2026",
+          "locator": "Section consacrée au travail, aux retraites et à l’école, passage sur la carte scolaire."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Entretien de David Lisnard au Crayon, octobre 2026",
+      "checked": "2026-11-29"
+    }
+  },
+  {
+    "id": "lisnard-creer-etablissements-disciplinaires-fermes-v2",
+    "measureId": "lisnard-creer-etablissements-disciplinaires-fermes",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-11-29",
+    "recordedAt": "2026-11-29T01:53:41+01:00",
+    "summary": "Regroupement des deux passages sur les établissements disciplinaires pour les mineurs délinquants.",
+    "snapshot": {
+      "title": "Créer un réseau d’établissements disciplinaires fermés pour les mineurs",
+      "description": "David Lisnard prévoit un réseau d’établissements disciplinaires fermés pour les mineurs délinquants. Il distingue dans son entretien de novembre cette réponse judiciaire des structures qu’il envisage pour certains élèves perturbateurs. Il ne chiffre pas le nombre de sites.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lisnard-interview-cnews-octobre-2026",
+          "locator": "Justice des mineurs",
+          "fragment": ":~:text=un%20r%C3%A9seau%20d%E2%80%99%C3%A9tablissements%20disciplinaires%20r%C3%A9ellement%20ferm%C3%A9s"
+        },
+        {
+          "sourceId": "ed-src-cf651445ed12afd7e2e2",
+          "locator": "Entretien de David Lisnard, question « Changer de braquet »"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Entretien Objectif Élysée 2027 du 27 octobre 2026",
+      "checked": "2026-11-29"
+    }
+  },
+  {
+    "id": "lisnard-tester-detention-transitoire-pays-partenaires-v2",
+    "measureId": "lisnard-tester-detention-transitoire-pays-partenaires",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-11-29",
+    "recordedAt": "2026-11-29T01:53:41+01:00",
+    "summary": "Réunion des passages d’octobre et de novembre sur les places de prison à l’étranger.",
+    "snapshot": {
+      "title": "Explorer un accord temporaire pour détenir certains condamnés à l’étranger",
+      "description": "David Lisnard suggère d’examiner des accords avec des pays volontaires comme les Pays-Bas, le temps de construire des places en France. Il évoque une contrepartie financière inférieure à 130 € par place et par jour.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "ed-src-cf651445ed12afd7e2e2",
+          "locator": "Entretien de David Lisnard, question « Mais construire des places de prison prend du temps »"
+        },
+        {
+          "sourceId": "lisnard-video-sdilu6uwqts-1739",
+          "locator": "28:59 à 29:10 · Coopérations avec des pays disposant de places de prison."
+        }
+      ],
+      "scope": "orientation",
+      "edition": "Sécurité, immigration… David Lisnard révèle son programme présidentiel au Figaro Magazine",
+      "checked": "2026-11-29"
+    }
+  },
+  {
+    "id": "place-publique-inscrire-automatiquement-electeurs-v1",
+    "measureId": "place-publique-inscrire-automatiquement-electeurs",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-11-29",
+    "recordedAt": "2026-11-29T01:53:41+01:00",
+    "summary": "Ajout à partir du passage indiqué dans la source.",
+    "snapshot": {
+      "title": "Généraliser l’inscription automatique sur les listes électorales",
+      "description": "Place publique propose de généraliser l’inscription automatique sur les listes électorales. Cette publication précise la procédure d’inscription dans le cadre d’un projet plus large sur la participation citoyenne.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "place-publique-urgence-democratique-20251022",
+          "locator": "Nos propositions concrètes, point 2 consacré aux citoyens, troisième puce, sur l’inscription électorale.",
+          "fragment": ":~:text=g%C3%A9n%C3%A9raliser%20l%E2%80%99inscription%20automatique%20sur%20les%20listes%20%C3%A9lectorales"
+        }
+      ],
+      "scope": "parti",
+      "edition": "Place publique · État d’urgence démocratique, propositions institutionnelles",
+      "checked": "2026-11-29",
+      "partyAuthor": "Place publique"
+    }
+  },
+  {
+    "id": "place-publique-loi-pluriannuelle-finances-locales-v1",
+    "measureId": "place-publique-loi-pluriannuelle-finances-locales",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-11-29",
+    "recordedAt": "2026-11-29T01:53:41+01:00",
+    "summary": "Ajout à partir du passage indiqué dans la source.",
+    "snapshot": {
+      "title": "Instaurer une loi pluriannuelle des finances locales",
+      "description": "Place publique propose une loi pluriannuelle consacrée aux finances des collectivités. Le passage en fait un levier de la démocratie locale, avec un renforcement du pouvoir fiscal des collectivités.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "place-publique-urgence-democratique-20251022",
+          "locator": "Nos propositions concrètes, point 2 consacré aux citoyens, quatrième puce, sur les finances locales.",
+          "fragment": ":~:text=une%20loi%20pluriannuelle%20des%20finances%20locales"
+        }
+      ],
+      "scope": "parti",
+      "edition": "Place publique · État d’urgence démocratique, propositions institutionnelles",
+      "checked": "2026-11-29",
+      "partyAuthor": "Place publique"
+    }
+  },
+  {
+    "id": "place-publique-renforcer-controle-parlement-application-lois-et-budget-v1",
+    "measureId": "place-publique-renforcer-controle-parlement-application-lois-et-budget",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-11-29",
+    "recordedAt": "2026-11-29T01:53:41+01:00",
+    "summary": "Ajout à partir du passage indiqué dans la source.",
+    "snapshot": {
+      "title": "Renforcer le contrôle du Parlement sur l’action du gouvernement",
+      "description": "Place publique propose de rendre le suivi des décrets d’application plus transparent, de renforcer l’évaluation du budget et d’élargir le droit d’enquête parlementaire.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "place-publique-urgence-democratique-20251022",
+          "locator": "Nos propositions concrètes, point 1 consacré aux institutions, deuxième puce, sur le contrôle parlementaire.",
+          "fragment": ":~:text=transparence%20sur%20les%20d%C3%A9crets%20d%E2%80%99application"
+        }
+      ],
+      "scope": "parti",
+      "edition": "Place publique · État d’urgence démocratique, propositions institutionnelles",
+      "checked": "2026-11-29",
+      "partyAuthor": "Place publique"
+    }
+  },
+  {
+    "id": "retailleau-lr-appliquer-reforme-assurance-chomage-juin-2024-v1",
+    "measureId": "retailleau-lr-appliquer-reforme-assurance-chomage-juin-2024",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-11-29",
+    "recordedAt": "2026-11-29T01:53:41+01:00",
+    "summary": "Ajout à partir du passage indiqué dans la source.",
+    "snapshot": {
+      "title": "Appliquer les règles de juin 2024 sur l’indemnisation du chômage",
+      "description": "Les Républicains veulent appliquer les règles que le livret présente comme élaborées en juin 2024. Le document prévoit un maximum de 15 mois au lieu de 18 dans le cadre qu’il décrit, une modulation selon la conjoncture, un accès plus tardif aux droits prolongés des seniors et des obligations de recherche renforcées.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lr-livret-travail-gagnant",
+          "locator": "Page 31, premier sous-titre de la proposition 5, sur la mise en œuvre des règles de juin 2024.",
+          "fragment": "page=31"
+        }
+      ],
+      "scope": "parti",
+      "edition": "Les Républicains · Le travail gagnant",
+      "checked": "2026-11-29",
+      "partyAuthor": "Les Républicains"
+    }
+  },
+  {
+    "id": "retailleau-lr-degressivite-et-rechargement-chomage-hauts-revenus-v1",
+    "measureId": "retailleau-lr-degressivite-et-rechargement-chomage-hauts-revenus",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-11-29",
+    "recordedAt": "2026-11-29T01:53:41+01:00",
+    "summary": "Ajout à partir du passage indiqué dans la source.",
+    "snapshot": {
+      "title": "Accélérer la dégressivité du chômage au-dessus de 3 000 euros nets et relever la durée de rechargement",
+      "description": "Les Républicains prévoient également un plafond à partir d’un niveau de revenu qu’ils ne fixent pas. Le livret envisage de porter la durée minimale nécessaire au rechargement des droits à neuf ou douze mois.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lr-livret-travail-gagnant",
+          "locator": "Page 33, proposition 5, sous-partie c sur les allocations des personnes aux revenus élevés, dernier paragraphe avant les exemples.",
+          "fragment": "page=33"
+        }
+      ],
+      "scope": "parti",
+      "edition": "Les Républicains · Le travail gagnant",
+      "checked": "2026-11-29",
+      "partyAuthor": "Les Républicains"
+    }
+  },
+  {
+    "id": "retailleau-lr-associer-regions-unedic-organiser-accompagnement-france-travail-v1",
+    "measureId": "retailleau-lr-associer-regions-unedic-organiser-accompagnement-france-travail",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-11-29",
+    "recordedAt": "2026-11-29T01:53:41+01:00",
+    "summary": "Ajout à partir du passage indiqué dans la source.",
+    "snapshot": {
+      "title": "Associer l’Unédic, les partenaires sociaux et les régions au pilotage de l’accompagnement de France Travail",
+      "description": "Les Républicains proposent de donner à ces acteurs un rôle dans la définition de l’accompagnement des demandeurs d’emploi, avec un partage des données.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lr-livret-travail-gagnant",
+          "locator": "Page 34, fin de la proposition 5, sous-titre sur la gouvernance du régime.",
+          "fragment": "page=34"
+        }
+      ],
+      "scope": "parti",
+      "edition": "Les Républicains · Le travail gagnant",
+      "checked": "2026-11-29",
+      "partyAuthor": "Les Républicains"
+    }
+  },
+  {
+    "id": "roussel-pcf-refuser-transfert-cotisations-vers-impot-maladie-famille-v1",
+    "measureId": "roussel-pcf-refuser-transfert-cotisations-vers-impot-maladie-famille",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-11-29",
+    "recordedAt": "2026-11-29T01:53:41+01:00",
+    "summary": "Ajout à partir du passage indiqué dans la source.",
+    "snapshot": {
+      "title": "S’opposer au transfert vers l’impôt du financement de la maladie et des prestations familiales",
+      "description": "Dans le bulletin de la commission du PCF, Nicole Grenier Mérico s’oppose au projet du Medef de réserver les cotisations aux retraites et aux accidents du travail et de financer principalement la maladie et la famille par l’impôt. Elle conteste le recours à une hausse de la TVA pour compenser une partie de ce transfert.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "pcf-cnsps-globule-rouge-plfss-2027",
+          "locator": "Page 2, article de Nicole Grenier Mérico, paragraphe qui détaille le projet du Medef, puis passage sur son financement par les ménages.",
+          "fragment": "page=2"
+        }
+      ],
+      "scope": "parti",
+      "edition": "PCF · Globule rouge, numéro spécial sur le PLFSS 2027",
+      "checked": "2026-11-29",
+      "partyAuthor": "Parti communiste français"
+    }
+  },
+  {
+    "id": "roussel-pcf-creer-service-public-aide-domicile-et-autonomie-v1",
+    "measureId": "roussel-pcf-creer-service-public-aide-domicile-et-autonomie",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-11-29",
+    "recordedAt": "2026-11-29T01:53:41+01:00",
+    "summary": "Ajout à partir du passage indiqué dans la source.",
+    "snapshot": {
+      "title": "Créer un service public national de l’autonomie qui assure l’aide à domicile",
+      "description": "Aurore Artigue défend au nom de la commission du PCF des établissements publics, un service public de l’aide à domicile et une prise en charge adaptée qui articule soins, prévention et accompagnement.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "pcf-cnsps-globule-rouge-plfss-2027",
+          "locator": "Page 8, article d’Aurore Artigue, sous-titre sur le service public de l’autonomie, paragraphe présentant l’offre à domicile et en établissement.",
+          "fragment": "page=8"
+        }
+      ],
+      "scope": "parti",
+      "edition": "PCF · Globule rouge, numéro spécial sur le PLFSS 2027",
+      "checked": "2026-11-29",
+      "partyAuthor": "Parti communiste français"
+    }
+  },
+  {
+    "id": "roussel-pcf-associer-familles-professionnels-gouvernance-autonomie-v1",
+    "measureId": "roussel-pcf-associer-familles-professionnels-gouvernance-autonomie",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-11-29",
+    "recordedAt": "2026-11-29T01:53:41+01:00",
+    "summary": "Ajout à partir du passage indiqué dans la source.",
+    "snapshot": {
+      "title": "Associer les personnes accompagnées, leurs familles et les professionnels aux décisions sur l’autonomie",
+      "description": "Pour le service public national de l’autonomie, Aurore Artigue demande que les personnes accompagnées, leurs proches et les professionnels participent aux décisions. Le bulletin ne précise pas leurs instances ni leurs compétences.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "pcf-cnsps-globule-rouge-plfss-2027",
+          "locator": "Page 8, article d’Aurore Artigue, paragraphe qui suit la présentation du service public, sur les emplois, les investissements et la participation.",
+          "fragment": "page=8"
+        }
+      ],
+      "scope": "parti",
+      "edition": "PCF · Globule rouge, numéro spécial sur le PLFSS 2027",
+      "checked": "2026-11-29",
+      "partyAuthor": "Parti communiste français"
+    }
+  },
+  {
+    "id": "roussel-pcf-refuser-attente-un-an-prestations-familiales-v1",
+    "measureId": "roussel-pcf-refuser-attente-un-an-prestations-familiales",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-11-29",
+    "recordedAt": "2026-11-29T01:53:41+01:00",
+    "summary": "Ajout à partir du passage indiqué dans la source.",
+    "snapshot": {
+      "title": "S’opposer à une condition d’un an de résidence pour les prestations familiales des étrangers",
+      "description": "Pour la commission du PCF, Serge Klopp conteste la condition minimale d’un an de résidence envisagée pour les étrangers dans le volet du projet de budget consacré aux prestations familiales.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "pcf-cnsps-globule-rouge-plfss-2027",
+          "locator": "Page 9, article de Serge Klopp sur les prestations familiales, paragraphe consacré au durcissement de la condition de résidence.",
+          "fragment": "page=9"
+        }
+      ],
+      "scope": "parti",
+      "edition": "PCF · Globule rouge, numéro spécial sur le PLFSS 2027",
+      "checked": "2026-11-29",
+      "partyAuthor": "Parti communiste français"
+    }
+  },
+  {
+    "id": "roussel-pcf-preserver-revalorisation-allocations-prime-activite-apl-v1",
+    "measureId": "roussel-pcf-preserver-revalorisation-allocations-prime-activite-apl",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-11-29",
+    "recordedAt": "2026-11-29T01:53:41+01:00",
+    "summary": "Ajout à partir du passage indiqué dans la source.",
+    "snapshot": {
+      "title": "Préserver la revalorisation des allocations familiales, de la prime d’activité et des APL au niveau de l’inflation",
+      "description": "Serge Klopp conteste dans le bulletin de la commission du PCF une revalorisation inférieure à l’inflation de ces trois prestations. Le passage porte sur leur pouvoir d’achat et ne propose pas de nouveau barème.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "pcf-cnsps-globule-rouge-plfss-2027",
+          "locator": "Page 9, article de Serge Klopp sur les prestations familiales, paragraphe consacré à leur sous-indexation et aux prestations touchées.",
+          "fragment": "page=9"
+        }
+      ],
+      "scope": "parti",
+      "edition": "PCF · Globule rouge, numéro spécial sur le PLFSS 2027",
+      "checked": "2026-11-29",
+      "partyAuthor": "Parti communiste français"
+    }
+  },
+  {
+    "id": "roussel-pcf-preserver-ars-et-majoration-familiale-ados-v1",
+    "measureId": "roussel-pcf-preserver-ars-et-majoration-familiale-ados",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-11-29",
+    "recordedAt": "2026-11-29T01:53:41+01:00",
+    "summary": "Ajout à partir du passage indiqué dans la source.",
+    "snapshot": {
+      "title": "S’opposer à la baisse de l’allocation de rentrée scolaire et au report de la majoration pour âge",
+      "description": "Dans le volet consacré aux prestations familiales, Serge Klopp conteste à la fois la diminution de l’allocation de rentrée scolaire et la poursuite du report de l’âge auquel les allocations familiales sont majorées.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "pcf-cnsps-globule-rouge-plfss-2027",
+          "locator": "Page 9, article de Serge Klopp, deux paragraphes successifs sur l’allocation de rentrée scolaire et la majoration pour âge.",
+          "fragment": "page=9"
+        }
+      ],
+      "scope": "parti",
+      "edition": "PCF · Globule rouge, numéro spécial sur le PLFSS 2027",
+      "checked": "2026-11-29",
+      "partyAuthor": "Parti communiste français"
+    }
+  },
+  {
+    "id": "place-publique-instaurer-proportionnelle-regions-flechage-departements-v1",
+    "measureId": "place-publique-instaurer-proportionnelle-regions-flechage-departements",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-11-29",
+    "recordedAt": "2026-11-29T01:53:41+01:00",
+    "summary": "Ajout à partir du passage indiqué dans la source.",
+    "snapshot": {
+      "title": "Instaurer la proportionnelle avec des listes régionales et un fléchage départemental",
+      "description": "Place publique veut instaurer immédiatement la proportionnelle. Le mouvement indique préférer des circonscriptions régionales et une identification des candidats par département.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "place-publique-urgence-democratique-20251022",
+          "locator": "Nos propositions concrètes. Point 1, troisième puce sur le scrutin proportionnel."
+        }
+      ],
+      "scope": "parti",
+      "edition": "Place publique · État d’urgence démocratique, propositions institutionnelles",
+      "checked": "2026-11-29",
+      "partyAuthor": "Place publique"
+    }
+  },
+  {
+    "id": "place-publique-ouvrir-vote-local-a-16-ans-v1",
+    "measureId": "place-publique-ouvrir-vote-local-a-16-ans",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-11-29",
+    "recordedAt": "2026-11-29T01:53:41+01:00",
+    "summary": "Ajout à partir du passage indiqué dans la source.",
+    "snapshot": {
+      "title": "Ouvrir le droit de vote à 16 ans aux élections locales",
+      "description": "Place publique propose d’élargir le corps électoral local aux jeunes de 16 et 17 ans.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "place-publique-urgence-democratique-20251022",
+          "locator": "Nos propositions concrètes. Point 2, troisième puce sur le corps électoral local et l’inscription électorale."
+        }
+      ],
+      "scope": "parti",
+      "edition": "Place publique · État d’urgence démocratique, propositions institutionnelles",
+      "checked": "2026-11-29",
+      "partyAuthor": "Place publique"
+    }
+  },
+  {
+    "id": "place-publique-ouvrir-vote-local-ressortissants-hors-ue-v1",
+    "measureId": "place-publique-ouvrir-vote-local-ressortissants-hors-ue",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-11-29",
+    "recordedAt": "2026-11-29T01:53:41+01:00",
+    "summary": "Ajout à partir du passage indiqué dans la source.",
+    "snapshot": {
+      "title": "Ouvrir le droit de vote aux ressortissants hors UE aux élections locales",
+      "description": "Place publique veut étendre ce droit de vote aux étrangers ressortissants de pays hors Union européenne. Le passage ne fixe pas de durée minimale de résidence.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "place-publique-urgence-democratique-20251022",
+          "locator": "Nos propositions concrètes. Point 2, troisième puce sur le corps électoral local et l’inscription électorale."
+        }
+      ],
+      "scope": "parti",
+      "edition": "Place publique · État d’urgence démocratique, propositions institutionnelles",
+      "checked": "2026-11-29",
+      "partyAuthor": "Place publique"
+    }
+  },
+  {
+    "id": "place-publique-renforcer-pouvoir-imposition-collectivites-v1",
+    "measureId": "place-publique-renforcer-pouvoir-imposition-collectivites",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-11-29",
+    "recordedAt": "2026-11-29T01:53:41+01:00",
+    "summary": "Ajout à partir du passage indiqué dans la source.",
+    "snapshot": {
+      "title": "Renforcer le pouvoir d’imposition des collectivités",
+      "description": "Place publique propose de renforcer la capacité des collectivités à lever l’impôt. Cette déclaration ne nomme ni taxe ni taux.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "place-publique-urgence-democratique-20251022",
+          "locator": "Nos propositions concrètes. Point 2, quatrième puce sur la démocratie locale."
+        }
+      ],
+      "scope": "parti",
+      "edition": "Place publique · État d’urgence démocratique, propositions institutionnelles",
+      "checked": "2026-11-29",
+      "partyAuthor": "Place publique"
+    }
+  },
+  {
+    "id": "place-publique-adopter-loi-clarification-competences-decentralisation-v1",
+    "measureId": "place-publique-adopter-loi-clarification-competences-decentralisation",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-11-29",
+    "recordedAt": "2026-11-29T01:53:41+01:00",
+    "summary": "Ajout à partir du passage indiqué dans la source.",
+    "snapshot": {
+      "title": "Clarifier les compétences des collectivités dans une loi de décentralisation",
+      "description": "Place publique défend une nouvelle loi de décentralisation pour clarifier la répartition des compétences entre les échelons territoriaux, après une concertation avec les élus et les habitants.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "place-publique-urgence-democratique-20251022",
+          "locator": "Nos propositions concrètes. Point 2, cinquième puce sur la décentralisation et la clarification des compétences."
+        }
+      ],
+      "scope": "parti",
+      "edition": "Place publique · État d’urgence démocratique, propositions institutionnelles",
+      "checked": "2026-11-29",
+      "partyAuthor": "Place publique"
+    }
+  },
+  {
+    "id": "retailleau-faire-diriger-hopital-par-medecin-v1",
+    "measureId": "retailleau-faire-diriger-hopital-par-medecin",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-11-29",
+    "recordedAt": "2026-11-29T01:53:41+01:00",
+    "summary": "Ajout à partir du passage indiqué dans la source.",
+    "snapshot": {
+      "title": "Confier la direction des hôpitaux à un médecin assisté d’un administrateur",
+      "description": "Bruno Retailleau propose de placer un médecin à la tête de l’hôpital avec l’appui d’un administrateur. Ce passage ne fixe pas la répartition précise de leurs responsabilités.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "retailleau-replay-qddkiq-x04a-1651s",
+          "locator": "27:31 à 27:44 · Réponse du candidat dans le replay."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "franceinfo · Nos services publics · Bruno Retailleau · 27:31",
+      "checked": "2026-11-29"
+    }
+  },
+  {
+    "id": "retailleau-alleger-taches-administratives-generalistes-ia-v1",
+    "measureId": "retailleau-alleger-taches-administratives-generalistes-ia",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-11-29",
+    "recordedAt": "2026-11-29T01:53:41+01:00",
+    "summary": "Ajout à partir du passage indiqué dans la source.",
+    "snapshot": {
+      "title": "Alléger les tâches administratives des médecins généralistes, notamment grâce à l’IA",
+      "description": "Bruno Retailleau veut simplifier les tâches administratives en médecine générale avec l’aide de l’intelligence artificielle. Il présente le temps libéré comme équivalent au travail de 6 000 médecins et souhaite le consacrer notamment aux patients sans médecin traitant. Il ne détaille pas son calcul dans cet entretien.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "retailleau-replay-qddkiq-x04a-1668s",
+          "locator": "27:48 à 28:11 · Réponse du candidat dans le replay."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "franceinfo · Nos services publics · Bruno Retailleau · 27:48",
+      "checked": "2026-11-29"
+    }
+  },
+  {
+    "id": "retailleau-reduire-postes-administratifs-augmenter-postes-soins-v1",
+    "measureId": "retailleau-reduire-postes-administratifs-augmenter-postes-soins",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-11-29",
+    "recordedAt": "2026-11-29T01:53:41+01:00",
+    "summary": "Ajout à partir du passage indiqué dans la source.",
+    "snapshot": {
+      "title": "Diminuer les postes administratifs et augmenter les postes de soins à l’hôpital",
+      "description": "Bruno Retailleau veut modifier la répartition des emplois hospitaliers en faveur du soin. Dans cet entretien, il ne fixe ni le nombre de postes concernés ni le calendrier de cette évolution.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "retailleau-replay-qddkiq-x04a-1750s",
+          "locator": "29:10 à 29:22 · Réponse du candidat dans le replay."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "franceinfo · Nos services publics · Bruno Retailleau · 29:10",
+      "checked": "2026-11-29"
+    }
+  },
+  {
+    "id": "retailleau-faciliter-reprise-exercice-medecins-retraites-v1",
+    "measureId": "retailleau-faciliter-reprise-exercice-medecins-retraites",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-11-29",
+    "recordedAt": "2026-11-29T01:53:41+01:00",
+    "summary": "Ajout à partir du passage indiqué dans la source.",
+    "snapshot": {
+      "title": "Faciliter la reprise d’activité des médecins retraités volontaires",
+      "description": "Bruno Retailleau veut simplifier les démarches qui freinent les médecins retraités souhaitant retravailler. Il ne précise ni les formalités visées ni un changement de cotisations dans ce passage.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "retailleau-replay-qddkiq-x04a-1765s",
+          "locator": "29:25 à 29:39 · Réponse du candidat dans le replay."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "franceinfo · Nos services publics · Bruno Retailleau · 29:25",
+      "checked": "2026-11-29"
+    }
+  },
+  {
+    "id": "retailleau-payer-deplacements-medecins-en-desert-medical-v1",
+    "measureId": "retailleau-payer-deplacements-medecins-en-desert-medical",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-11-29",
+    "recordedAt": "2026-11-29T01:53:41+01:00",
+    "summary": "Ajout à partir du passage indiqué dans la source.",
+    "snapshot": {
+      "title": "Prendre en charge les déplacements des médecins volontaires dans les déserts médicaux",
+      "description": "Bruno Retailleau propose de payer les frais de déplacement des médecins qui acceptent d’aller exercer dans une zone manquant de praticiens. L’entretien ne précise pas le barème de prise en charge.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "retailleau-replay-qddkiq-x04a-1781s",
+          "locator": "29:41 à 29:52 · Réponse du candidat dans le replay."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "franceinfo · Nos services publics · Bruno Retailleau · 29:41",
+      "checked": "2026-11-29"
+    }
+  },
+  {
+    "id": "retailleau-remunerer-acte-medecins-juniors-generalistes-v1",
+    "measureId": "retailleau-remunerer-acte-medecins-juniors-generalistes",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-11-29",
+    "recordedAt": "2026-11-29T01:53:41+01:00",
+    "summary": "Ajout à partir du passage indiqué dans la source.",
+    "snapshot": {
+      "title": "Rémunérer à l’acte les médecins juniors de dernière année en médecine générale",
+      "description": "Bruno Retailleau propose un paiement à l’acte pour les médecins juniors qui passent leur dernière année sur le terrain. Il évoque leur exercice dans les déserts médicaux et ne fixe pas de tarif dans cet entretien.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "retailleau-replay-qddkiq-x04a-1849s",
+          "locator": "30:49 à 31:17 · Réponse du candidat dans le replay."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "franceinfo · Nos services publics · Bruno Retailleau · 30:49",
+      "checked": "2026-11-29"
+    }
+  },
+  {
+    "id": "retailleau-confier-prevention-mutuelles-bonus-v1",
+    "measureId": "retailleau-confier-prevention-mutuelles-bonus",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-11-29",
+    "recordedAt": "2026-11-29T01:53:41+01:00",
+    "summary": "Ajout à partir du passage indiqué dans la source.",
+    "snapshot": {
+      "title": "Confier la prévention aux mutuelles et proposer un bonus sur la complémentaire",
+      "description": "Bruno Retailleau veut confier la prévention aux mutuelles et faire payer moins cher leur complémentaire aux personnes qui suivent les examens recommandés. Il donne l’exemple de certains antécédents familiaux, sans préciser le montant du bonus ni ses conditions générales.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "retailleau-replay-qddkiq-x04a-1879s",
+          "locator": "31:19 à 31:54 · Réponse du candidat dans le replay."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "franceinfo · Nos services publics · Bruno Retailleau · 31:19",
+      "checked": "2026-11-29"
+    }
+  },
+  {
+    "id": "retailleau-creer-quarante-mille-places-prison-v1",
+    "measureId": "retailleau-creer-quarante-mille-places-prison",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-11-29",
+    "recordedAt": "2026-11-29T01:53:41+01:00",
+    "summary": "Ajout à partir du passage indiqué dans la source.",
+    "snapshot": {
+      "title": "Construire 40 000 places de prison supplémentaires",
+      "description": "Bruno Retailleau annonce 40 000 places supplémentaires. Interrogé sur leur construction en cinq ans dans cette séquence, il confirme le type de places sans donner d’échéance explicite.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "retailleau-replay-qddkiq-x04a-1270s",
+          "locator": "21:10 à 21:35 · Réponse du candidat dans le replay."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "franceinfo · Nos services publics · Bruno Retailleau · 21:10",
+      "checked": "2026-11-29"
+    }
+  },
+  {
+    "id": "retailleau-consacrer-presque-deux-milliards-recrutements-justice-v1",
+    "measureId": "retailleau-consacrer-presque-deux-milliards-recrutements-justice",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-11-29",
+    "recordedAt": "2026-11-29T01:53:41+01:00",
+    "summary": "Ajout à partir du passage indiqué dans la source.",
+    "snapshot": {
+      "title": "Consacrer un peu moins de 2 milliards d’euros aux recrutements dans la justice",
+      "description": "Bruno Retailleau annonce cette enveloppe en répondant à une question sur les recrutements de magistrats. Plus tôt dans l’entretien, il cite des besoins en procureurs, juges d’instruction et greffiers. Le passage ne fixe ni la période de dépense ni le nombre de recrutements.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "retailleau-replay-qddkiq-x04a-1541s",
+          "locator": "25:41 à 25:49 · Réponse du candidat dans le replay."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "franceinfo · Nos services publics · Bruno Retailleau · 25:41",
+      "checked": "2026-11-29"
+    }
+  },
+  {
+    "id": "retailleau-rapprocher-fichiers-justice-police-gendarmerie-v1",
+    "measureId": "retailleau-rapprocher-fichiers-justice-police-gendarmerie",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-11-29",
+    "recordedAt": "2026-11-29T01:53:41+01:00",
+    "summary": "Ajout à partir du passage indiqué dans la source.",
+    "snapshot": {
+      "title": "Rapprocher Cassiopée et des fichiers de la police et de la gendarmerie",
+      "description": "Bruno Retailleau avance cette piste pour améliorer le suivi des dossiers judiciaires. Il évoque une alerte quand un nom apparaît de nouveau. Il ne précise ni les fichiers policiers concernés ni les règles d’accès et de durée de conservation.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "retailleau-replay-qddkiq-x04a-1563s",
+          "locator": "26:03 à 26:27 · Réponse du candidat dans le replay."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "franceinfo · Nos services publics · Bruno Retailleau · 26:03",
+      "checked": "2026-11-29"
+    }
+  },
+  {
+    "id": "retailleau-transferer-missions-ademe-regions-v1",
+    "measureId": "retailleau-transferer-missions-ademe-regions",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-11-29",
+    "recordedAt": "2026-11-29T01:53:41+01:00",
+    "summary": "Ajout à partir du passage indiqué dans la source.",
+    "snapshot": {
+      "title": "Confier aux régions les missions de l’Ademe",
+      "description": "Bruno Retailleau cite l’Ademe parmi les agences dont il veut réorganiser les missions. Il propose de les confier aux régions et affirme qu’elles disposent déjà de services d’achat et d’informatique. Le passage ne détaille pas la reprise des effectifs ou des budgets.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "retailleau-replay-qddkiq-x04a-2227s",
+          "locator": "37:07 à 37:32 · Réponse du candidat dans le replay."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "franceinfo · Nos services publics · Bruno Retailleau · 37:07",
+      "checked": "2026-11-29"
+    }
+  },
+  {
+    "id": "retailleau-primes-enseignants-affectations-difficiles-v1",
+    "measureId": "retailleau-primes-enseignants-affectations-difficiles",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-11-29",
+    "recordedAt": "2026-11-29T01:53:41+01:00",
+    "summary": "Ajout à partir du passage indiqué dans la source.",
+    "snapshot": {
+      "title": "Utiliser des primes pour faciliter les affectations enseignantes les plus difficiles",
+      "description": "Bruno Retailleau veut revoir la gestion des affectations pour tenir davantage compte de l’expérience et évoque des primes pour les postes aux conditions plus difficiles. Il ne précise pas de barème ni de critères dans cet entretien.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "retailleau-replay-qddkiq-x04a-743s",
+          "locator": "12:23 à 13:05 · Réponse du candidat dans le replay."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "franceinfo · Nos services publics · Bruno Retailleau · 12:23",
+      "checked": "2026-11-29"
+    }
+  },
+  {
+    "id": "zemmour-presomption-legitime-defense-policiers-v1",
+    "measureId": "zemmour-presomption-legitime-defense-policiers",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-11-29",
+    "recordedAt": "2026-11-29T01:53:41+01:00",
+    "summary": "Ajout à partir du passage indiqué dans la source.",
+    "snapshot": {
+      "title": "Instaurer une présomption de légitime défense pour les policiers",
+      "description": "Éric Zemmour réaffirme son soutien à une présomption de légitime défense pour les policiers. Il n’en précise ni le champ d’application ni la procédure dans cette réponse.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "zemmour-replay-zplssiix7mc-2023s",
+          "locator": "33:43 à 33:51 · Réponse du candidat dans le replay."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Éric Zemmour · CNews et Europe 1 · Objectif Élysée · Éric Zemmour · 33:43",
+      "checked": "2026-11-29"
+    }
   }
 ]

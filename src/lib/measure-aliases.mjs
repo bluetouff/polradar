@@ -4,4 +4,12 @@ export const measureAliases = new Map([
     'lepen-logement-renovation-ptz',
   ],
   ['pic-agora-7777', 'pic-agora-tirage-au-sort'],
+  [
+    'lisnard-etablissements-disciplinaires-jeunes-delinquants',
+    'lisnard-creer-etablissements-disciplinaires-fermes',
+  ],
+  [
+    'lisnard-nov29-partenariats-etats-places-detention',
+    'lisnard-tester-detention-transitoire-pays-partenaires',
+  ],
 ]);
