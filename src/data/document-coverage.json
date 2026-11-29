@@ -29979,7 +29979,7 @@
     "sourceId": "ed-src-cf651445ed12afd7e2e2",
     "perimeter": "Passages vérifiés dans la publication originale.",
     "unit": "passage",
-    "checked": "2026-11-28",
+    "checked": "2026-11-29",
     "units": [
       {
         "id": "lisnard-excuse-minorite-attenuation-20",
@@ -29989,9 +29989,7 @@
       {
         "id": "lisnard-etablissements-disciplinaires-jeunes-delinquants",
         "title": "Créer des établissements disciplinaires pour jeunes délinquants",
-        "measureIds": [
-          "lisnard-etablissements-disciplinaires-jeunes-delinquants"
-        ]
+        "measureIds": ["lisnard-creer-etablissements-disciplinaires-fermes"]
       },
       {
         "id": "lisnard-accueillir-eleves-perturbateurs-etablissements-disciplinaires",
@@ -30041,6 +30039,44 @@
         "id": "lisnard-conditionner-cooperation-readmission-algerie",
         "title": "Conditionner des volets de la coopération à la réadmission effective de ressortissants délinquants",
         "measureIds": ["lisnard-conditionner-cooperation-readmission-algerie"]
+      },
+      {
+        "id": "lisnard-figaro-examiner-asile-dans-des-poles-hors-de-france",
+        "title": "Tester des pôles d’examen des demandes d’asile à l’étranger",
+        "measureIds": [
+          "lisnard-figaro-examiner-asile-dans-des-poles-hors-de-france"
+        ]
+      },
+      {
+        "id": "lisnard-figaro-reexaminer-decheance-binationaux-auteurs-delits",
+        "title": "Réexaminer la déchéance pour des binationaux auteurs de délits",
+        "measureIds": [
+          "lisnard-figaro-reexaminer-decheance-binationaux-auteurs-delits"
+        ]
+      },
+      {
+        "id": "lisnard-figaro-envisager-referendum-article-11-malgre-opposition",
+        "title": "Envisager un référendum au titre de l’article 11 malgré l’opposition du Conseil constitutionnel",
+        "measureIds": [
+          "lisnard-figaro-envisager-referendum-article-11-malgre-opposition"
+        ]
+      },
+      {
+        "id": "lisnard-figaro-faire-contribuer-certains-condamnes-aux-couts-de-detention",
+        "title": "Faire contribuer certains condamnés au coût de leur détention",
+        "measureIds": [
+          "lisnard-figaro-faire-contribuer-certains-condamnes-aux-couts-de-detention"
+        ]
+      },
+      {
+        "id": "lisnard-carte-scolaire-financement",
+        "title": "Supprimer la carte scolaire et financer l’établissement choisi",
+        "measureIds": ["lisnard-carte-scolaire-financement"]
+      },
+      {
+        "id": "lisnard-creer-etablissements-disciplinaires-fermes",
+        "title": "Créer un réseau d’établissements disciplinaires fermés pour les mineurs",
+        "measureIds": ["lisnard-creer-etablissements-disciplinaires-fermes"]
       }
     ]
   },
@@ -33280,7 +33316,7 @@
     "sourceId": "lr-livret-travail-gagnant",
     "perimeter": "Passages vérifiés dans la publication originale.",
     "unit": "passage",
-    "checked": "2026-11-28",
+    "checked": "2026-11-29",
     "units": [
       {
         "id": "retailleau-lr-min-temps-partiel-24-heures",
@@ -33301,6 +33337,27 @@
         "id": "retailleau-lr-base-salaire-francais-transfrontaliers",
         "title": "Calculer le chômage des travailleurs frontaliers sur un salaire français équivalent",
         "measureIds": ["retailleau-lr-base-salaire-francais-transfrontaliers"]
+      },
+      {
+        "id": "retailleau-lr-appliquer-reforme-assurance-chomage-juin-2024",
+        "title": "Appliquer les règles de juin 2024 sur l’indemnisation du chômage",
+        "measureIds": [
+          "retailleau-lr-appliquer-reforme-assurance-chomage-juin-2024"
+        ]
+      },
+      {
+        "id": "retailleau-lr-degressivite-et-rechargement-chomage-hauts-revenus",
+        "title": "Accélérer la dégressivité du chômage au-dessus de 3 000 euros nets et relever la durée de rechargement",
+        "measureIds": [
+          "retailleau-lr-degressivite-et-rechargement-chomage-hauts-revenus"
+        ]
+      },
+      {
+        "id": "retailleau-lr-associer-regions-unedic-organiser-accompagnement-france-travail",
+        "title": "Associer l’Unédic, les partenaires sociaux et les régions au pilotage de l’accompagnement de France Travail",
+        "measureIds": [
+          "retailleau-lr-associer-regions-unedic-organiser-accompagnement-france-travail"
+        ]
       }
     ]
   },
@@ -48551,7 +48608,12 @@
       {
         "id": "lisnard-nov29-partenariats-etats-places-detention",
         "title": "Nouer des partenariats avec des États disposant de places de prison",
-        "measureIds": ["lisnard-nov29-partenariats-etats-places-detention"]
+        "measureIds": ["lisnard-tester-detention-transitoire-pays-partenaires"]
+      },
+      {
+        "id": "lisnard-tester-detention-transitoire-pays-partenaires",
+        "title": "Explorer un accord temporaire pour détenir certains condamnés à l’étranger",
+        "measureIds": ["lisnard-tester-detention-transitoire-pays-partenaires"]
       }
     ]
   },
@@ -51221,6 +51283,295 @@
         "id": "attal-travail-puissance-calcul",
         "title": "Viser 20 % de la puissance de calcul mondiale pour l’Europe",
         "measureIds": ["attal-travail-puissance-calcul"]
+      }
+    ]
+  },
+  {
+    "sourceId": "place-publique-urgence-democratique-20251022",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-29",
+    "units": [
+      {
+        "id": "place-publique-inscrire-automatiquement-electeurs",
+        "title": "Généraliser l’inscription automatique sur les listes électorales",
+        "measureIds": ["place-publique-inscrire-automatiquement-electeurs"]
+      },
+      {
+        "id": "place-publique-loi-pluriannuelle-finances-locales",
+        "title": "Instaurer une loi pluriannuelle des finances locales",
+        "measureIds": ["place-publique-loi-pluriannuelle-finances-locales"]
+      },
+      {
+        "id": "place-publique-renforcer-controle-parlement-application-lois-et-budget",
+        "title": "Renforcer le contrôle du Parlement sur l’action du gouvernement",
+        "measureIds": [
+          "place-publique-renforcer-controle-parlement-application-lois-et-budget"
+        ]
+      },
+      {
+        "id": "place-publique-instaurer-proportionnelle-regions-flechage-departements",
+        "title": "Instaurer la proportionnelle avec des listes régionales et un fléchage départemental",
+        "measureIds": [
+          "place-publique-instaurer-proportionnelle-regions-flechage-departements"
+        ]
+      },
+      {
+        "id": "place-publique-ouvrir-vote-local-a-16-ans",
+        "title": "Ouvrir le droit de vote à 16 ans aux élections locales",
+        "measureIds": ["place-publique-ouvrir-vote-local-a-16-ans"]
+      },
+      {
+        "id": "place-publique-ouvrir-vote-local-ressortissants-hors-ue",
+        "title": "Ouvrir le droit de vote aux ressortissants hors UE aux élections locales",
+        "measureIds": [
+          "place-publique-ouvrir-vote-local-ressortissants-hors-ue"
+        ]
+      },
+      {
+        "id": "place-publique-renforcer-pouvoir-imposition-collectivites",
+        "title": "Renforcer le pouvoir d’imposition des collectivités",
+        "measureIds": [
+          "place-publique-renforcer-pouvoir-imposition-collectivites"
+        ]
+      },
+      {
+        "id": "place-publique-adopter-loi-clarification-competences-decentralisation",
+        "title": "Clarifier les compétences des collectivités dans une loi de décentralisation",
+        "measureIds": [
+          "place-publique-adopter-loi-clarification-competences-decentralisation"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "pcf-cnsps-globule-rouge-plfss-2027",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-29",
+    "units": [
+      {
+        "id": "roussel-pcf-refuser-transfert-cotisations-vers-impot-maladie-famille",
+        "title": "S’opposer au transfert vers l’impôt du financement de la maladie et des prestations familiales",
+        "measureIds": [
+          "roussel-pcf-refuser-transfert-cotisations-vers-impot-maladie-famille"
+        ]
+      },
+      {
+        "id": "roussel-pcf-creer-service-public-aide-domicile-et-autonomie",
+        "title": "Créer un service public national de l’autonomie qui assure l’aide à domicile",
+        "measureIds": [
+          "roussel-pcf-creer-service-public-aide-domicile-et-autonomie"
+        ]
+      },
+      {
+        "id": "roussel-pcf-associer-familles-professionnels-gouvernance-autonomie",
+        "title": "Associer les personnes accompagnées, leurs familles et les professionnels aux décisions sur l’autonomie",
+        "measureIds": [
+          "roussel-pcf-associer-familles-professionnels-gouvernance-autonomie"
+        ]
+      },
+      {
+        "id": "roussel-pcf-refuser-attente-un-an-prestations-familiales",
+        "title": "S’opposer à une condition d’un an de résidence pour les prestations familiales des étrangers",
+        "measureIds": [
+          "roussel-pcf-refuser-attente-un-an-prestations-familiales"
+        ]
+      },
+      {
+        "id": "roussel-pcf-preserver-revalorisation-allocations-prime-activite-apl",
+        "title": "Préserver la revalorisation des allocations familiales, de la prime d’activité et des APL au niveau de l’inflation",
+        "measureIds": [
+          "roussel-pcf-preserver-revalorisation-allocations-prime-activite-apl"
+        ]
+      },
+      {
+        "id": "roussel-pcf-preserver-ars-et-majoration-familiale-ados",
+        "title": "S’opposer à la baisse de l’allocation de rentrée scolaire et au report de la majoration pour âge",
+        "measureIds": ["roussel-pcf-preserver-ars-et-majoration-familiale-ados"]
+      }
+    ]
+  },
+  {
+    "sourceId": "retailleau-replay-qddkiq-x04a-1651s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-29",
+    "units": [
+      {
+        "id": "retailleau-faire-diriger-hopital-par-medecin",
+        "title": "Confier la direction des hôpitaux à un médecin assisté d’un administrateur",
+        "measureIds": ["retailleau-faire-diriger-hopital-par-medecin"]
+      }
+    ]
+  },
+  {
+    "sourceId": "retailleau-replay-qddkiq-x04a-1668s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-29",
+    "units": [
+      {
+        "id": "retailleau-alleger-taches-administratives-generalistes-ia",
+        "title": "Alléger les tâches administratives des médecins généralistes, notamment grâce à l’IA",
+        "measureIds": [
+          "retailleau-alleger-taches-administratives-generalistes-ia"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "retailleau-replay-qddkiq-x04a-1750s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-29",
+    "units": [
+      {
+        "id": "retailleau-reduire-postes-administratifs-augmenter-postes-soins",
+        "title": "Diminuer les postes administratifs et augmenter les postes de soins à l’hôpital",
+        "measureIds": [
+          "retailleau-reduire-postes-administratifs-augmenter-postes-soins"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "retailleau-replay-qddkiq-x04a-1765s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-29",
+    "units": [
+      {
+        "id": "retailleau-faciliter-reprise-exercice-medecins-retraites",
+        "title": "Faciliter la reprise d’activité des médecins retraités volontaires",
+        "measureIds": [
+          "retailleau-faciliter-reprise-exercice-medecins-retraites"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "retailleau-replay-qddkiq-x04a-1781s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-29",
+    "units": [
+      {
+        "id": "retailleau-payer-deplacements-medecins-en-desert-medical",
+        "title": "Prendre en charge les déplacements des médecins volontaires dans les déserts médicaux",
+        "measureIds": [
+          "retailleau-payer-deplacements-medecins-en-desert-medical"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "retailleau-replay-qddkiq-x04a-1849s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-29",
+    "units": [
+      {
+        "id": "retailleau-remunerer-acte-medecins-juniors-generalistes",
+        "title": "Rémunérer à l’acte les médecins juniors de dernière année en médecine générale",
+        "measureIds": [
+          "retailleau-remunerer-acte-medecins-juniors-generalistes"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "retailleau-replay-qddkiq-x04a-1879s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-29",
+    "units": [
+      {
+        "id": "retailleau-confier-prevention-mutuelles-bonus",
+        "title": "Confier la prévention aux mutuelles et proposer un bonus sur la complémentaire",
+        "measureIds": ["retailleau-confier-prevention-mutuelles-bonus"]
+      }
+    ]
+  },
+  {
+    "sourceId": "retailleau-replay-qddkiq-x04a-1270s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-29",
+    "units": [
+      {
+        "id": "retailleau-creer-quarante-mille-places-prison",
+        "title": "Construire 40 000 places de prison supplémentaires",
+        "measureIds": ["retailleau-creer-quarante-mille-places-prison"]
+      }
+    ]
+  },
+  {
+    "sourceId": "retailleau-replay-qddkiq-x04a-1541s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-29",
+    "units": [
+      {
+        "id": "retailleau-consacrer-presque-deux-milliards-recrutements-justice",
+        "title": "Consacrer un peu moins de 2 milliards d’euros aux recrutements dans la justice",
+        "measureIds": [
+          "retailleau-consacrer-presque-deux-milliards-recrutements-justice"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "retailleau-replay-qddkiq-x04a-1563s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-29",
+    "units": [
+      {
+        "id": "retailleau-rapprocher-fichiers-justice-police-gendarmerie",
+        "title": "Rapprocher Cassiopée et des fichiers de la police et de la gendarmerie",
+        "measureIds": [
+          "retailleau-rapprocher-fichiers-justice-police-gendarmerie"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "retailleau-replay-qddkiq-x04a-2227s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-29",
+    "units": [
+      {
+        "id": "retailleau-transferer-missions-ademe-regions",
+        "title": "Confier aux régions les missions de l’Ademe",
+        "measureIds": ["retailleau-transferer-missions-ademe-regions"]
+      }
+    ]
+  },
+  {
+    "sourceId": "retailleau-replay-qddkiq-x04a-743s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-29",
+    "units": [
+      {
+        "id": "retailleau-primes-enseignants-affectations-difficiles",
+        "title": "Utiliser des primes pour faciliter les affectations enseignantes les plus difficiles",
+        "measureIds": ["retailleau-primes-enseignants-affectations-difficiles"]
+      }
+    ]
+  },
+  {
+    "sourceId": "zemmour-replay-zplssiix7mc-2023s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-29",
+    "units": [
+      {
+        "id": "zemmour-presomption-legitime-defense-policiers",
+        "title": "Instaurer une présomption de légitime défense pour les policiers",
+        "measureIds": ["zemmour-presomption-legitime-defense-policiers"]
       }
     ]
   }

@@ -1585,7 +1585,7 @@ const additions = [
     theme: 'immigration',
     title: 'Où et comment déposer une demande d’asile ?',
     terms:
-      'asile protection demande ambassade consulat frontière réfugié recours garanties',
+      'asile protection demande ambassade consulat frontière réfugié recours garanties pôles examen examiner étranger hors territoire',
     versions: ['saforcada-asile-ambassades-consulats-v2'],
   },
   {
@@ -2633,7 +2633,7 @@ const additions = [
       'attal-nov28-excuse-de-minorite-attenuee-v1',
       'attal-nov28-responsabilite-deux-parents-mineurs-v1',
       'lisnard-excuse-minorite-attenuation-20-v1',
-      'lisnard-etablissements-disciplinaires-jeunes-delinquants-v1',
+      'lisnard-creer-etablissements-disciplinaires-fermes-v2',
       'retailleau-courtes-peines-premier-delit-grave-mineurs-v1',
     ],
   },
@@ -4668,6 +4668,9 @@ const additionalAnswers: Record<string, string[]> = {
     'patriotes-centres-soins-non-vitaux-v2',
   ],
   'sante-installation-medecins': [
+    'retailleau-faciliter-reprise-exercice-medecins-retraites-v1',
+    'retailleau-payer-deplacements-medecins-en-desert-medical-v1',
+    'retailleau-remunerer-acte-medecins-juniors-generalistes-v1',
     'ncho-medecins-salaries-service-public-v1',
     'villepin-synthese-developper-equipes-mobiles-sante-v1',
     'dupont-aignan-cahier-bourse-medecins-cinq-ans-v1',
@@ -4973,6 +4976,7 @@ const additionalAnswers: Record<string, string[]> = {
     'philippe-construire-quatre-millions-de-logements-en-dix-ans-v1',
   ],
   'salaires-enseignants': [
+    'retailleau-primes-enseignants-affectations-difficiles-v1',
     'melenchon-livre-abroger-pacte-enseignant-v1',
     'hatchikian-salaires-enseignants-20-v1',
     'hatchikian-salaires-enseignants-chercheurs-20-v1',
@@ -5240,7 +5244,7 @@ const additionalAnswers: Record<string, string[]> = {
     'renaissance-regalien-specialisation-prisons-v1',
     'renaissance-regalien-protection-personnels-penitentiaires-v1',
     'attal-nov28-prisons-operation-interet-national-v1',
-    'lisnard-tester-detention-transitoire-pays-partenaires-v1',
+    'lisnard-tester-detention-transitoire-pays-partenaires-v2',
     'retailleau-faire-construire-places-prison-par-differents-acteurs-v1',
     'zemmour-prisons-100000-places-v2',
     'saforcada-construire-capacites-detention-et-separer-profils-v1',
@@ -5535,6 +5539,7 @@ const additionalAnswers: Record<string, string[]> = {
     'rohou-technologies-ia-efficaces-energie-foncier-v1',
   ],
   'institutions-controle-depense-publique': [
+    'place-publique-renforcer-controle-parlement-application-lois-et-budget-v1',
     'retailleau-nov29-evaluer-fonds-production-chambres-regionales-comptes-v1',
     'hatchikian-bilan-annuel-public-entreprises-etat-v1',
     'hatchikian-publier-remunerations-publiques-plus-5000-francs-v1',
@@ -5696,6 +5701,7 @@ const additionalAnswers: Record<string, string[]> = {
     'herlin-scaf-cooperation-alliance-v1',
   ],
   'institutions-finances-communes': [
+    'place-publique-loi-pluriannuelle-finances-locales-v1',
     'hatchikian-dotations-etat-verser-directement-communes-v1',
     'hatchikian-budget-participatif-5-communes-v1',
     'hatchikian-fonds-compenser-communes-exoneration-taxe-fonciere-v1',
@@ -5711,6 +5717,7 @@ const additionalAnswers: Record<string, string[]> = {
     'dubuisson-ressources-competences-transferees-v1',
   ],
   'institutions-controle-constitutionnel': [
+    'lisnard-figaro-envisager-referendum-article-11-malgre-opposition-v1',
     'melenchon-programme-faire-primer-protection-biens-communs-v1',
     'retailleau-nov29-soustraire-lois-referendaires-controle-juridictionnel-v1',
     'darboux-renforcer-juge-constitutionnel-v1',
@@ -5781,6 +5788,7 @@ const additionalAnswers: Record<string, string[]> = {
     'labib-cesser-imposer-trois-jours-carence-maladie-v1',
   ],
   'sante-organisation-hospitaliere': [
+    'retailleau-faire-diriger-hopital-par-medecin-v1',
     'melenchon-budget-2027-hausser-budget-hopitaux-3-milliards-v1',
     'hatchikian-rouvrir-20000-lits-cinq-ans-v1',
     'hatchikian-hopitaux-dotation-globale-t2a-v1',
@@ -6148,6 +6156,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-outremer-commande-publique-locale-v1',
   ],
   'sante-prevention': [
+    'retailleau-confier-prevention-mutuelles-bonus-v1',
     'villepin-campagne-prevention-sante-cardiovasculaire-femmes-v1',
     'hatchikian-fusion-ansm-sante-publique-france-v1',
     'hatchikian-institut-medecine-integrative-evaluation-v1',
@@ -6613,6 +6622,7 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-fin-subventions-syndicats-v1',
   ],
   'travail-acces-emploi': [
+    'retailleau-lr-associer-regions-unedic-organiser-accompagnement-france-travail-v1',
     'dupont-aignan-limoges-exonerer-cotisations-premier-emploi-v1',
     'attal-video-exonerations-jeunes-seniors-v1',
     'retailleau-lci-concurrence-accompagnement-demandeurs-emploi-v1',
@@ -6638,6 +6648,7 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-retirer-mission-placement-france-travail-v2',
   ],
   'institutions-competences-territoires': [
+    'place-publique-adopter-loi-clarification-competences-decentralisation-v1',
     'philippe-nov29-decentraliser-competences-logement-v1',
     'melenchon-livre-creer-ecoregions-pour-planification-v1',
     'melenchon-livre-viser-services-publics-15-30-minutes-v1',
@@ -6697,6 +6708,8 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-encadrer-externalisation-etat-cabinets-conseil-v1',
   ],
   'social-handicap-et-autonomie': [
+    'roussel-pcf-creer-service-public-aide-domicile-et-autonomie-v1',
+    'roussel-pcf-associer-familles-professionnels-gouvernance-autonomie-v1',
     'melenchon-livre-creer-service-public-dependance-personnes-agees-v1',
     'melenchon-livre-aah-au-niveau-du-smic-v1',
     'melenchon-livre-desinstitutionnalisation-gestion-handicap-v1',
@@ -6840,6 +6853,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-reduire-changements-enfants-places-v1',
   ],
   'securite-police-et-controle': [
+    'zemmour-presomption-legitime-defense-policiers-v1',
     'melenchon-livre-mettre-en-place-recepisse-controle-identite-v1',
     'villepin-deployer-strategie-conseils-locaux-securite-v1',
     'glucksmann-retablir-police-de-proximite-dans-quartiers-v1',
@@ -6921,6 +6935,8 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-convention-citoyenne-politique-drogues-v1',
   ],
   'securite-detention-et-peines': [
+    'lisnard-figaro-faire-contribuer-certains-condamnes-aux-couts-de-detention-v1',
+    'retailleau-creer-quarante-mille-places-prison-v1',
     'lisnard-nov29-cumuler-peines-crimes-graves-v1',
     'lisnard-nov29-perpetuite-reelle-saint-raphael-v1',
     'hatchikian-retablir-crime-haute-trahison-pour-dirigeants-v1',
@@ -7321,6 +7337,7 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-non-remplacement-400000-departs-v1',
   ],
   'securite-organisation-justice': [
+    'retailleau-consacrer-presque-deux-milliards-recrutements-justice-v1',
     'retailleau-nov29-referendum-loi-penale-v1',
     'lisnard-nov29-interdire-syndicat-magistrature-v1',
     'roussel-pcf-representer-salaries-territoires-tribunaux-economiques-v1',
@@ -7702,6 +7719,7 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-maintenir-libre-echange-loyal-etats-unis-v1',
   ],
   'immigration-nationalite': [
+    'lisnard-figaro-reexaminer-decheance-binationaux-auteurs-delits-v1',
     'retailleau-nov29-conserver-double-nationalite-v1',
     'zemmour-decheance-nationalite-binationaux-crimes-v1',
     'lepen-renoncer-interdiction-binationalite-v1',
@@ -8160,6 +8178,8 @@ const additionalAnswers: Record<string, string[]> = {
     'knafo-tech-cloud-eucs-niveau-eleve-secnumcloud-v1',
   ],
   'travail-indemnisation-chomage': [
+    'retailleau-lr-appliquer-reforme-assurance-chomage-juin-2024-v1',
+    'retailleau-lr-degressivite-et-rechargement-chomage-hauts-revenus-v1',
     'melenchon-livre-recalculer-indemnites-chomage-derniers-salaires-v1',
     'villepin-chronique-reassurance-europeenne-assurance-chomage-v1',
     'renaissance-economie-ouvrir-assurance-chomage-entrepreneurs-cotisants-v1',
@@ -8406,6 +8426,7 @@ const additionalAnswers: Record<string, string[]> = {
     'branco-voie-maisons-departementales-elus-etudiants-professions-v1',
   ],
   'institutions-fiscalite-locale': [
+    'place-publique-renforcer-pouvoir-imposition-collectivites-v1',
     'hatchikian-repartir-foncier-taxe-economique-tva-v1',
     'hatchikian-compensation-tresor-territoires-v1',
     'hatchikian-exonerer-taxe-fonciere-residence-principale-sous-quatre-mille-couple-v1',
@@ -8835,6 +8856,8 @@ const additionalAnswers: Record<string, string[]> = {
     'tondelier-autoriser-aeration-nocturne-creches-ecoles-v1',
   ],
   'sante-conditions-des-soignants': [
+    'retailleau-alleger-taches-administratives-generalistes-ia-v1',
+    'retailleau-reduire-postes-administratifs-augmenter-postes-soins-v1',
     'hatchikian-reintegrer-soignants-suspendus-v1',
     'hatchikian-proteger-prescription-pressions-conseil-ethique-v1',
     'hatchikian-recruter-60000-soignants-trois-ans-v1',
@@ -9034,6 +9057,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-nov29-restrictions-mineurs-pilotage-parents-plateformes-v1',
   ],
   'institutions-agences-autorites': [
+    'retailleau-transferer-missions-ademe-regions-v1',
     'philippe-nov29-reintegrer-agences-sous-autorite-ministres-v1',
     'zemmour-knafo-supprimer-organismes-consultatifs-v1',
   ],
@@ -9112,6 +9136,18 @@ const additionalAnswers: Record<string, string[]> = {
   ],
   'education-violences-protection-etablissements': [
     'lepen-jeunes-exclure-auteurs-agressions-scolaires-apres-16-v1',
+  ],
+  'immigration-procedure-asile': [
+    'lisnard-figaro-examiner-asile-dans-des-poles-hors-de-france-v1',
+  ],
+  'institutions-organisation-scrutin': [
+    'place-publique-inscrire-automatiquement-electeurs-v1',
+    'place-publique-instaurer-proportionnelle-regions-flechage-departements-v1',
+    'place-publique-ouvrir-vote-local-a-16-ans-v1',
+    'place-publique-ouvrir-vote-local-ressortissants-hors-ue-v1',
+  ],
+  'securite-fichiers-et-effacement': [
+    'retailleau-rapprocher-fichiers-justice-police-gendarmerie-v1',
   ],
 };
 const scopedComplements: Record<string, Record<string, string>> = {
@@ -9316,8 +9352,6 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le projet prévoit des objectifs nationaux et des contrats territoriaux. Le passage ne fixe pas de nouveau quota légal par commune.',
   },
   'places-prison': {
-    'lisnard-nov29-partenariats-etats-places-detention-v1':
-      'Le partenariat évoqué concerne des places déjà disponibles à l’étranger.',
     'roussel-congres-amenager-peines-et-suivre-probation-v1':
       'Le texte propose d’agir sur la surpopulation par l’aménagement des peines et le suivi en probation. Il ne se prononce pas ici sur la construction de places.',
     'melenchon-regulation-carcerale-contraignante-v1':
@@ -9864,6 +9898,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le programme prévoit une intervention avant le passage à l’acte. Ce passage ne précise pas de règle de procédure pénale pour les mineurs.',
   },
   'social-revenus-et-prestations': {
+    'roussel-pcf-preserver-revalorisation-allocations-prime-activite-apl-v1':
+      'Position de la commission du PCF sur la revalorisation prévue dans le projet de loi de financement de la Sécurité sociale pour 2027.',
     'renaissance-economie-complementaires-collectives-assurance-mobilite-v1':
       'Le dispositif relève des garanties collectives de protection sociale des salariés.',
     'retailleau-comptes-compenser-creances-fraude-prestations-v1':
@@ -10244,6 +10280,10 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Cette disposition vise la publication des avis plutôt que les règles d’accès à la haute fonction publique.',
   },
   'social-droits-familles-enfants': {
+    'roussel-pcf-refuser-attente-un-an-prestations-familiales-v1':
+      'Position de la commission du PCF sur une disposition du projet de loi de financement de la Sécurité sociale pour 2027.',
+    'roussel-pcf-preserver-ars-et-majoration-familiale-ados-v1':
+      'Position de la commission du PCF en réponse au projet de loi de financement de la Sécurité sociale pour 2027.',
     'hatchikian-plafonner-aides-trois-enfants-v1':
       'Le chapitre donne un principe de plafonnement et présente des cas qui varient selon l’activité.',
     'melenchon-plan-consulter-enfants-amenagement-espaces-quils-frequentent-v1':
@@ -10426,6 +10466,10 @@ const scopedComplements: Record<string, Record<string, string>> = {
   'institutions-normes-evaluation': {
     'glucksmann-limiter-ajouts-normes-europeennes-constructeurs-v1':
       'La déclaration donne un principe de transposition avec examen au cas par cas.',
+  },
+  'social-organisation-caisses-securite-sociale': {
+    'roussel-pcf-refuser-transfert-cotisations-vers-impot-maladie-famille-v1':
+      'Prise de position de la commission Santé et Protection sociale du PCF sur une proposition du Medef.',
   },
 };
 const searchTerms: Record<string, string> = {
@@ -10682,6 +10726,11 @@ export const questionAnswerAliases: Record<string, string[]> = {
   'immigration-travail': [
     'immigration de travail',
     'immigration professionnelle',
+  ],
+  'immigration-procedure-asile': [
+    'créer des pôles à l’étranger pour examiner les demandes d’asile',
+    'examiner les demandes d’asile à l’étranger',
+    'pôles d’examen des demandes d’asile hors de France',
   ],
   'institutions-declenchement-referendum': [
     'référendum d’initiative citoyenne',
