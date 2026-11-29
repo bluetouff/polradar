@@ -100,6 +100,9 @@ const everydayTool = everydayTools[theme.id];
         <a class="button primary" href={`/comparer/?theme=${theme.id}`}>
           Comparer les candidatures sur ce sujet ↗
         </a>
+        <a class="button" href={`/recherche/#type=mesure&theme=${theme.id}`}>
+          Rechercher dans ce thème
+        </a>
         <FollowButton kind="theme" id={theme.id} name={theme.label} />
       </div>
       {retirementOverview && (

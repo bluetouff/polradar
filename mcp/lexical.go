@@ -165,6 +165,7 @@ type lexicalRecord struct {
 func indexRecord(m measure, candidate, theme string) lexicalRecord {
 	title := strings.Join(lexicalTokens(m.Title), " ")
 	fields := []string{m.Title, m.Description, m.DisplayAuthor, candidate, theme}
+	fields = append(fields, m.DiscoveryTerms...)
 	if m.DigitalTopic != "" {
 		fields = append(fields, "numérique")
 	}
@@ -265,6 +266,9 @@ func (x *lexicalIndex) add(row uint32, r lexicalRecord, m measure, withdrawn boo
 	}
 	x.candidates[m.Candidate] = append(x.candidates[m.Candidate], row)
 	x.themes[m.Theme] = append(x.themes[m.Theme], row)
+	for _, theme := range m.SecondaryThemes {
+		x.themes[theme] = append(x.themes[theme], row)
+	}
 	x.scopes[m.Scope] = append(x.scopes[m.Scope], row)
 	if withdrawn {
 		x.withdrawn = append(x.withdrawn, row)

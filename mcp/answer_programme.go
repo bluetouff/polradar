@@ -48,11 +48,15 @@ func (c *snapshot) answerProgrammeTopic(result *documentaryAnswer, words string,
 	if digital && person.WithdrawnOn == "" {
 		return c.answerDigitalProgramme(result, person, detail, liberty)
 	}
-	for _, theme := range c.Themes {
-		if words != programmeWords(normalize(theme.Label)) && words != programmeWords(normalize(theme.ID)) {
+	themes := c.SearchThemes
+	if len(themes) == 0 {
+		themes = c.Themes
+	}
+	for _, subject := range themes {
+		if words != programmeWords(normalize(subject.Label)) && words != programmeWords(normalize(subject.ID)) {
 			continue
 		}
-		args := searchArgs{Theme: theme.ID, Candidate: person.ID, Limit: answerLimit}
+		args := searchArgs{Theme: subject.ID, Candidate: person.ID, Limit: answerLimit}
 		if person.ID == "" {
 			args.CandidateStatus = "actives"
 		}
@@ -61,13 +65,16 @@ func (c *snapshot) answerProgrammeTopic(result *documentaryAnswer, words string,
 			return true, err
 		}
 		page := data.(map[string]any)
-		result.Title = theme.Label + " dans les programmes"
-		result.Coverage.Scope = "Fiches courantes classées dans le thème « " + theme.Label + " »"
-		themeURL := site + "/themes/" + theme.ID + "/"
+		result.Title = subject.Label + " dans les programmes"
+		result.Coverage.Scope = "Fiches courantes rattachées au thème « " + subject.Label + " »"
+		themeURL := site + "/themes/" + subject.ID + "/"
+		if !slices.ContainsFunc(c.Themes, func(primary theme) bool { return primary.ID == subject.ID }) {
+			themeURL = site + "/recherche/#type=mesure&theme=" + subject.ID
+		}
 		result.Coverage.URL = themeURL
-		result.Links = []answerLink{{"Parcourir le thème " + theme.Label, themeURL}}
+		result.Links = []answerLink{{"Parcourir le thème " + subject.Label, themeURL}}
 		if person.ID != "" {
-			result.Title = theme.Label + " dans le dossier de " + person.Name
+			result.Title = subject.Label + " dans le dossier de " + person.Name
 			result.Coverage.Scope += " pour " + person.Name
 			candidateURL := site + "/candidats/" + person.ID + "/"
 			result.Links = append([]answerLink{{"Consulter le dossier de " + person.Name, candidateURL}}, result.Links...)

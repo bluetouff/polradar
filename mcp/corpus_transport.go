@@ -70,6 +70,8 @@ func decodeCatalog(decoder *json.Decoder, result *catalog) error {
 			result.Candidates, err = decodeCorpusArray[candidate](decoder)
 		case "themes":
 			result.Themes, err = decodeCorpusArray[theme](decoder)
+		case "searchThemes":
+			result.SearchThemes, err = decodeCorpusArray[theme](decoder)
 		case "sources":
 			result.Sources, err = decodeCorpusArray[source](decoder)
 		case "measures":

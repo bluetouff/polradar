@@ -15,6 +15,7 @@ import { relationsFor } from '../../lib/documentary-relations';
 import { budgetById, budgetIdsByMeasure } from '../../lib/visual-data';
 import { formatBudgetAmount } from '../../lib/campaign-visuals-view.mjs';
 import { questionsForMeasure } from '../../lib/questions';
+import { digitalTopicByMeasure, digitalTopics } from '../../lib/digital-data';
 import { proposalTracks } from '../../lib/proposal-data';
 import { voteCases } from '../../lib/votes-data';
 import '../../styles/measure-page.css';
@@ -62,12 +63,24 @@ const candidate = candidateById(measure.candidate),
   versions = measureVersions(measure.id);
 const versionIds = versions.map(({ id }) => id);
 const proofRelations = relationsFor(versionIds);
+const digitalTopic = digitalTopics.find(
+  ({ id }) => id === digitalTopicByMeasure.get(measure.id),
+);
 const related = [
   ...questionsForMeasure(measure.id).map((question) => ({
     href: question.href,
     label: question.title,
     icon: 'exchange',
   })),
+  ...(digitalTopic
+    ? [
+        {
+          href: `/numerique/${digitalTopic.id}/`,
+          label: digitalTopic.label,
+          icon: 'layers',
+        },
+      ]
+    : []),
   {
     href: `/comparer/?theme=${theme.id}&c=${candidate.id}`,
     label: 'Comparer sur ce thème',
