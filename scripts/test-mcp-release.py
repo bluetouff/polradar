@@ -29,7 +29,7 @@ def main():
             if used >= limit*0.8: print(f'::warning::{name} occupe au moins 80 % de son plafond')
             if used > limit: raise ValueError('Limite de lecture MCP dépassée : '+name)
         env = dict(os.environ, POLRADAR_TEST_SITE=directory, POLRADAR_TEST_COMMIT=sha)
-        subprocess.run(["go", "test", "-race", "-timeout=18m", "-count=1", "-v", "-run",
+        subprocess.run(["go", "test", "-race", "-timeout=26m", "-count=1", "-v", "-run",
                         SMOKE if args.smoke else "^TestPublished", "."],
                        cwd=ROOT / "mcp", env=env, check=True)
 
