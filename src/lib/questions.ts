@@ -132,13 +132,6 @@ const examinedDocuments: Record<
   ],
   'numerique-courtiers': [
     {
-      candidate: 'glucksmann',
-      sourceId: 'ps-projet-2027-vivre-libres',
-      checked: '2026-11-22',
-      locator:
-        'Le volet sur les plateformes encadre la publicité ciblée et les fils personnalisés.',
-    },
-    {
       candidate: 'melenchon',
       sourceId: 'lfi-numerique',
       checked: '2026-11-22',
@@ -354,15 +347,6 @@ const examinedDocuments: Record<
         'Volet intelligence artificielle. Il propose des capacités européennes de calcul et d’infrastructure sans préciser de qualification pour le cloud sensible de l’État.',
     },
   ],
-  'climat-prix-energie': [
-    {
-      candidate: 'lisnard',
-      sourceId: 'lisnard-entretien-ecologie-2026',
-      checked: '2026-11-27',
-      locator:
-        'Section sur le nucléaire et l’hydroélectricité. Elle vise une production compétitive et une évaluation du coût des investissements. Aucun tarif ni dispositif sur la facture n’est précisé.',
-    },
-  ],
   'climat-avenir-eolien': [
     {
       candidate: 'philippe',
@@ -572,6 +556,23 @@ const labels: Record<string, string> = {
     'Faut-il baisser ou supprimer la CSG sur les revenus du travail ?',
 };
 const additions = [
+  {
+    id: 'fiscalite-pole-public-bancaire',
+    theme: 'fiscalite',
+    title: 'Comment organiser un pôle public bancaire ?',
+    terms:
+      'pôle public bancaire conseil de coordination financement Bpifrance épargne SFIL conditions de prêt',
+    versions: [
+      'melenchon-pole-bancaire-prendre-des-participations-strategiques-v1',
+      'melenchon-pole-bancaire-acheter-des-obligations-v1',
+      'melenchon-pole-bancaire-equilibre-financier-et-activites-sans-recettes-v1',
+      'melenchon-pole-bancaire-renforcer-les-financements-de-la-sfil-v1',
+      'melenchon-pole-bancaire-doubler-les-financements-annuels-v1',
+      'melenchon-pole-bancaire-installer-un-conseil-de-coordination-v1',
+      'melenchon-pole-bancaire-renforcer-le-controle-parlementaire-v1',
+      'melenchon-pole-bancaire-rendre-financements-publics-et-decisions-motivees-v1',
+    ],
+  },
   {
     id: 'travail-independants-protection-patrimoine',
     theme: 'travail',
@@ -4258,7 +4259,7 @@ const additions = [
       'ps-prisons-renovation-construction-v1',
       'patriotes-nouvelles-places-prison-v1',
       'philippe-securite-2-v2',
-      'dupont-aignan-places-prison-quinquennat-v1',
+      'dupont-aignan-places-prison-quinquennat-v2',
       'lisnard-places-prison-v1',
       'groupe-rn-construction-places-prison-v1',
     ],
@@ -4297,7 +4298,7 @@ const additions = [
     title: 'Comment revaloriser les salaires des enseignants ?',
     terms: 'rémunération professeurs salaires éducation nationale',
     versions: [
-      'lisnard-education-salaires-v1',
+      'lisnard-education-salaires-v3',
       'attal-education-hausse-salaire-v2',
       'philippe-education-remuneration-v1',
       'ruffin-education-salaires-enseignants-v1',
@@ -4425,6 +4426,7 @@ interface Definition {
 }
 const additionalAnswers: Record<string, string[]> = {
   'retraites-conditions-depart': [
+    'glucksmann-prevoir-travail-plus-long-pour-carrieres-peu-penibles-v1',
     'retailleau-lci-indexer-age-retraite-esperance-de-vie-v1',
     'arthaud-retraites-tarbes-60-ans-37-5-annuites-v1',
     'zemmour-retraites-age-65-2032-v1',
@@ -4434,7 +4436,7 @@ const additionalAnswers: Record<string, string[]> = {
     'tinland-taux-plein-55-60-v1',
     'lepen-fixer-un-plancher-de-160-trimestres-v1',
     'revillon-apreval-retraite-socle-70-puis-85-ans-v2',
-    'lepen-cantonner-trimestres-chomage-v1',
+    'lepen-cantonner-trimestres-chomage-v2',
     'lepen-abroger-reforme-retraites-2023-en-2028-v1',
     'lisnard-age-legal-65-ans-43-ans-et-demi-cotisation-v2',
     'bonnal-taux-plein-retraite-41-annuites-v1',
@@ -4453,6 +4455,7 @@ const additionalAnswers: Record<string, string[]> = {
     'philippe-privilegier-heures-supplementaires-hausse-smic-novembre-v1',
   ],
   'travail-duree-travail': [
+    'melenchon-livre-supprimer-annualisation-contrainte-horaires-fractionnes-v1',
     'retailleau-video-1623-heures-fonction-publique-v1',
     'retailleau-temps-de-travail-accord-entreprise-v3',
     'melenchon-programme-convoquer-conference-partage-temps-et-technologies-v1',
@@ -4472,6 +4475,7 @@ const additionalAnswers: Record<string, string[]> = {
     'ps-experimenter-la-semaine-de-quatre-jours-par-la-negociation-collective-v1',
   ],
   'climat-production-nucleaire': [
+    'retailleau-nov29-fixer-horizon-exploitation-reacteurs-80-ans-v1',
     'hatchikian-relancer-astrid-et-epr-nouvelle-generation-v1',
     'hatchikian-nucleaire-2040-epr2-thorium-v1',
     'branco-voie-orienter-petits-reacteurs-vers-amr-v1',
@@ -4492,6 +4496,9 @@ const additionalAnswers: Record<string, string[]> = {
     'groupe-rn-accroitre-production-nucleaire-2025-v1',
   ],
   'climat-prix-energie': [
+    'lisnard-nov29-suspension-cee-carburants-six-mois-v1',
+    'melenchon-programme-revenir-sur-les-hausses-du-gaz-v1',
+    'melenchon-plafonner-marges-energie-notamment-gaz-v1',
     'retailleau-lci-suspendre-cee-tant-que-carburants-chers-v1',
     'retailleau-lci-baisser-electricite-equivalent-deux-mois-v1',
     'roussel-plafonner-carburants-1-euro-60-v1',
@@ -4539,6 +4546,7 @@ const additionalAnswers: Record<string, string[]> = {
     'patriotes-quitter-le-marche-europeen-de-lelectricite-v2',
   ],
   'fiscalite-csg-salaires': [
+    'roussel-pcf-remplacer-progressivement-csg-v1',
     'retailleau-lci-preserver-csg-crds-v1',
     'villepin-chronique-instaurer-taux-unique-csg-v1',
     'ecologistes-programme-rendre-csg-progressive-augmenter-un-point-v1',
@@ -4547,6 +4555,8 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-fusionner-les-cotisations-sociales-et-la-csg-v1',
   ],
   'fiscalite-transmission-patrimoine': [
+    'lepen-jeunes-abattement-parent-enfant-150000-v1',
+    'lepen-jeunes-proteger-maisons-famille-jusqua-850000-v1',
     'hatchikian-succession-art-10-v1',
     'hatchikian-transmission-artisanat-exoneration-credit-v1',
     'retailleau-2026-baisser-droits-succession-quinquennat-v1',
@@ -4587,6 +4597,9 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-interdire-regularisation-apres-entree-clandestine-v1',
   ],
   'immigration-travail': [
+    'lepen-ffb-retour-fin-contrat-travailleurs-hors-ue-v1',
+    'zemmour-septembre-contrats-courts-immigration-travail-v1',
+    'villepin-faire-priorite-emplois-femmes-immigrees-v1',
     'darboux-selectionner-immigration-travail-besoins-et-capacite-v1',
     'darboux-centres-formation-pays-partenaires-v1',
     'darboux-visa-travail-certification-contrat-v1',
@@ -4607,7 +4620,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-instaurer-carte-verte-a-la-francaise-v1',
     'dubuisson-immigration-choisie-filieres-v1',
     'saforcada-titre-probatoire-immigration-travail-3-6-mois-v1',
-    'lepen-taxe-embauche-extracommunautaires-v1',
+    'lepen-taxe-embauche-extracommunautaires-v2',
     'legendre-exiger-une-demande-prealable-a-lambassade-pour-limmigration-economique-v1',
     'bonnal-regularisation-cas-par-cas-metiers-en-tension-v1',
     'dupont-aignan-conditionner-limmigration-economique-au-niveau-du-chomage-v1',
@@ -4615,6 +4628,7 @@ const additionalAnswers: Record<string, string[]> = {
     'groupe-rn-creer-une-taxe-a-lembauche-dun-salarie-extra-europeen-v2',
   ],
   'soins-de-proximite': [
+    'melenchon-livre-retablir-permanence-soins-medecins-obligatoire-v1',
     'hatchikian-investir-petits-hopitaux-proximite-v1',
     'hatchikian-maisons-sante-proximite-financement-v1',
     'becht-chapitre-6-renforcer-infirmiers-pratique-avancee-v1',
@@ -4670,6 +4684,7 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-guichet-installation-soignants-v1',
   ],
   'sante-remboursement-soins': [
+    'villepin-clarifier-partage-assurance-maladie-complementaires-v1',
     'ncho-100-sante-dentaire-lourd-v1',
     'melenchon-plan-100-secu-soins-prescrits-v1',
     'melenchon-plan-renegocier-prix-soins-v1',
@@ -4731,7 +4746,7 @@ const additionalAnswers: Record<string, string[]> = {
     'rn-soutenir-referendum-initiative-citoyenne-v1',
     'philippe-referendum-cadre-articles-11-et-89-v1',
     'tinland-referendum-populaire-un-pour-cent-v1',
-    'lisnard-referendum-initiative-populaire-v1',
+    'lisnard-referendum-initiative-populaire-v2',
     'dubuisson-referendum-decisions-essentielles-v2',
     'saforcada-ric-local-v1',
     'pic-ric-toutes-matieres-v1',
@@ -4743,6 +4758,8 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-droit-initiative-referendum-v1',
   ],
   'europe-participation-union': [
+    'attal-nov29-convergence-assiettes-impots-europe-v1',
+    'villepin-reunir-conseil-europeen-extraordinaire-pacte-souverainete-v1',
     'hatchikian-notifier-retrait-ue-article-50-v1',
     'hatchikian-maintenir-puis-reviser-normes-ue-par-trimestres-v1',
     'hatchikian-delegation-interministerielle-retrait-ue-v1',
@@ -4903,13 +4920,20 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-supprimer-article-55-de-la-loi-sru-v1',
   ],
   'logement-offre-bati': [
+    'philippe-ffb-bailleurs-hlm-construire-marche-libre-v1',
+    'philippe-ffb-defiscaliser-transformation-bureaux-trois-ans-v1',
+    'philippe-ffb-envisager-taxe-bureaux-vacants-apres-delai-v1',
+    'roussel-ffb-guichet-anah-aides-batiment-v1',
+    'glucksmann-viser-420000-logements-neufs-v1',
+    'glucksmann-programmation-logement-construction-cinq-ans-v1',
+    'glucksmann-simplifier-regles-materiaux-biosources-construction-v1',
     'dupont-aignan-objectif-400000-logements-renoves-construits-v1',
     'hatchikian-fonds-financer-logements-volontaires-communes-v1',
     'hatchikian-valider-permis-au-dela-delai-legal-v1',
     'hatchikian-construire-million-maisons-accession-v1',
     'hatchikian-reseau-usines-prefabrication-logement-v1',
-    'roussel-construire-400000-a-500000-logements-par-an-v1',
-    'roussel-consacrer-cinq-milliards-bailleurs-sociaux-construire-rehabiliter-ffb-v1',
+    'roussel-construire-400000-a-500000-logements-par-an-v2',
+    'roussel-consacrer-cinq-milliards-bailleurs-sociaux-construire-rehabiliter-ffb-v2',
     'tondelier-solitude-colocations-et-residences-intergenerationnelles-parc-public-v1',
     'tondelier-montagne-renover-logements-touristiques-peu-occupes-v1',
     'tondelier-montagne-encadrer-hebergements-touristiques-residences-secondaires-v1',
@@ -4940,7 +4964,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-densifier-liberer-foncier-public-v1',
     'polony-logements-sociaux-intermediaires-foncier-public-outre-mer-v1',
     'roussel-logement-construction-v1',
-    'lepen-logement-foncier-public-v3',
+    'lepen-logement-foncier-public-v4',
     'becht-faciliter-la-reconversion-des-friches-et-des-bureaux-vacants-en-logements-v1',
     'tondelier-logement-logements-vacants-v1',
     'dlf-conversion-bureaux-plu-v1',
@@ -4949,6 +4973,7 @@ const additionalAnswers: Record<string, string[]> = {
     'philippe-construire-quatre-millions-de-logements-en-dix-ans-v1',
   ],
   'salaires-enseignants': [
+    'melenchon-livre-abroger-pacte-enseignant-v1',
     'hatchikian-salaires-enseignants-20-v1',
     'hatchikian-salaires-enseignants-chercheurs-20-v1',
     'ncho-salaires-professeurs-debut-v1',
@@ -4959,7 +4984,7 @@ const additionalAnswers: Record<string, string[]> = {
     'rn-bardella-revaloriser-salaires-enseignants-v1',
     'retailleau-lr-missions-enseignants-presence-v1',
     'melenchon-negocier-grilles-enseignants-rattraper-indice-v1',
-    'glucksmann-revaloriser-salaire-enseignants-10-25-v1',
+    'glucksmann-revaloriser-salaire-enseignants-10-25-v2',
     'polony-hausse-remuneration-enseignants-vingt-trente-v2',
     'mikolajczak-relever-le-salaire-des-professeurs-des-ecoles-de-200-euros-nets-par-mois-v1',
     'retailleau-relever-le-salaire-des-enseignants-en-debut-et-milieu-de-carriere-v1',
@@ -4969,6 +4994,10 @@ const additionalAnswers: Record<string, string[]> = {
     'branco-salaires-enseignants-debut-carriere-v1',
   ],
   'education-acces-etudes': [
+    'roussel-mjcf-creer-300000-places-superieur-v1',
+    'dupont-aignan-limoges-supprimer-parcoursup-v1',
+    'glucksmann-remplacer-parcoursup-regles-admission-v1',
+    'lepen-jeunes-remplacer-parcoursup-par-resultats-bac-v1',
     'hatchikian-admission-universites-examen-national-v1',
     'hatchikian-donner-priorite-etudiants-francais-filiere-v1',
     'roussel-publier-statistiques-refus-admission-superieur-v1',
@@ -4988,7 +5017,6 @@ const additionalAnswers: Record<string, string[]> = {
     'philippe-nov28-laisser-chaque-universite-definir-ses-propres-regles-de-selection-v1',
     'labib-garantir-place-master-apres-licence-v1',
 
-    'lepen-publier-criteres-admission-superieur-v1',
     'polony-reformer-parcoursup-transparence-v1',
     'lisnard-remplacer-parcoursup-orientation-v1',
     'philippe-conserver-ameliorer-parcoursup-orientation-v1',
@@ -4997,6 +5025,7 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-abroger-parcoursup-etats-generaux-orientation-v1',
   ],
   'institutions-ecrire-constitution': [
+    'lepen-reserver-revisions-constitutionnelles-referendum-v1',
     'darboux-assemblee-constituante-mixte-v1',
     'egger-ratifier-toute-revision-constitutionnelle-par-referendum-v1',
     'egger-ecarter-vote-prealable-parlement-initiative-citoyenne-constitution-v1',
@@ -5032,7 +5061,7 @@ const additionalAnswers: Record<string, string[]> = {
     'mathieu-convention-citoyenne-education-150-v1',
     'roussel-congres-convention-citoyenne-projet-loi-v1',
     'tinland-consultations-publiques-v1',
-    'lisnard-referendum-initiative-populaire-v1',
+    'lisnard-referendum-initiative-populaire-v2',
     'rn-soutenir-referendum-initiative-citoyenne-v1',
     'place-publique-droit-initiative-referendum-v1',
     'mathieu-consultations-territoires-v1',
@@ -5043,6 +5072,9 @@ const additionalAnswers: Record<string, string[]> = {
     'cheve-deposer-soutenir-avis-v1',
   ],
   'retraites-protection-revenus': [
+    'lisnard-nov29-fiscalite-pensions-abattement-dix-pour-cent-v1',
+    'melenchon-programme-reformer-protection-sociale-retraite-agricole-v1',
+    'retailleau-nov29-plafonner-ecart-pension-transition-reforme-retraites-v1',
     'hatchikian-aide-nationale-dignite-retraites-v1',
     'hatchikian-aide-urgence-cotisation-insuffisante-v1',
     'hatchikian-creer-minimum-contributif-senior-v1',
@@ -5061,10 +5093,14 @@ const additionalAnswers: Record<string, string[]> = {
     'attal-petites-retraites-inflation-v1',
     'dlf-regimes-retraite-agricole-v1',
     'lepen-retraites-indexation-cinq-ans-v2',
-    'lisnard-envisager-sous-indexation-certaines-pensions-si-deficit-persiste-v2',
+    'lisnard-envisager-sous-indexation-certaines-pensions-si-deficit-persiste-v4',
     'ps-garantir-85-du-smic-apres-une-carriere-entiere-dans-lagriculture-v1',
   ],
   'retraites-financement-regimes': [
+    'lisnard-nov29-capital-retraite-au-choix-v1',
+    'roussel-retraites-capitalisation-facultative-complement-v1',
+    'retailleau-nov29-doubler-cotisation-retraite-additionnelle-primes-agents-v1',
+    'lepen-reaffecter-cotisations-logement-formation-capitalisation-retraite-v1',
     'hatchikian-interdire-certains-placements-caisses-complementaires-v1',
     'hatchikian-orienter-reserves-retraite-vers-logement-infrastructures-v1',
     'lisnard-nov26-fonds-souverain-option-epargne-retraite-v1',
@@ -5088,6 +5124,7 @@ const additionalAnswers: Record<string, string[]> = {
     'philippe-plan-epargne-premier-emploi-v1',
   ],
   'logement-regulation-loyers': [
+    'roussel-novembre-geler-loyers-charges-hiver-v1',
     'dupont-aignan-reticence-encadrement-loyers-v1',
     'place-publique-extension-visale-public-duree-v1',
     'glucksmann-encadrer-loyers-zones-tendues-declaration-lci-v1',
@@ -5112,7 +5149,7 @@ const additionalAnswers: Record<string, string[]> = {
     'branco-rendre-opposable-le-droit-a-une-place-en-creche-v1',
     'villepin-planifier-les-places-daccueil-de-la-petite-enfance-par-territoire-v1',
     'dlf-places-creches-cinq-ans-v1',
-    'attal-social-professionnels-enfance-v1',
+    'attal-social-professionnels-enfance-v2',
     'glucksmann-soustraire-creches-ehpad-logique-marchande-v1',
     'place-publique-contrat-creches-privees-v1',
   ],
@@ -5164,6 +5201,7 @@ const additionalAnswers: Record<string, string[]> = {
     'groupe-rn-moratoire-eolien-et-solaire-2025-v1',
   ],
   'regroupement-familial': [
+    'lisnard-nov29-soumettre-regroupement-familial-referendum-v1',
     'hatchikian-supprimer-entree-automatique-familiale-humanitaire-v1',
     'branco-immigration-conditionner-regroupement-familial-v1',
     'retailleau-verifier-etat-civil-regroupement-pays-liste-v1',
@@ -5258,6 +5296,7 @@ const additionalAnswers: Record<string, string[]> = {
     'ecologistes-garantir-un-accueil-physique-de-service-public-a-quinze-minutes-v1',
   ],
   'immigration-droit-sol': [
+    'dupont-aignan-limoges-fin-droit-sol-v1',
     'hatchikian-nationalite-automatique-filiation-demande-majorite-v1',
     'collovati-nationalite-enfants-parents-etrangers-v1',
     'saforcada-maintenir-droit-sol-avec-demarche-volontaire-v1',
@@ -5288,6 +5327,7 @@ const additionalAnswers: Record<string, string[]> = {
     'polony-privilegier-acteurs-souverains-donnees-sante-v1',
   ],
   'agriculture-elevages': [
+    'melenchon-programme-interdire-fermes-usines-v1',
     'villepin-chronique-equipements-exploitations-export-v1',
     'equinoxe-campagne-eco-conditionnalite-herbe-plein-air-v1',
     'equinoxe-campagne-regles-proportionnees-petits-elevages-v1',
@@ -5381,6 +5421,8 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-guichet-numerique-agriculteurs-v2',
   ],
   'numerique-enseignement-numerique': [
+    'retailleau-nov29-scolarite-ia-college-lycee-v1',
+    'lepen-jeunes-creer-filiere-technologique-ia-robotique-v1',
     'glucksmann-former-jeunes-utilisation-ia-v1',
     'hatchikian-enseigner-hygiene-numerique-protection-donnees-v1',
     'darboux-enseigner-competences-numeriques-des-primaire-v1',
@@ -5402,6 +5444,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-former-eleves-usages-intelligence-artificielle-v1',
   ],
   'climat-eau-potable': [
+    'melenchon-livre-inscrire-droit-eau-assainissement-constitution-v1',
     'hatchikian-gestion-publique-societe-nationale-eau-v1',
     'ncho-plan-eau-potable-v1',
     'tondelier-sante-environnementale-pfas-eau-potable-v1',
@@ -5428,6 +5471,9 @@ const additionalAnswers: Record<string, string[]> = {
     'kazib-rendre-mandats-revocables-v1',
   ],
   'aide-ukraine': [
+    'retailleau-nov29-maintenir-aide-financiere-et-militaire-ukraine-v1',
+    'roussel-pcf-controler-usage-armes-livrees-ukraine-v1',
+    'glucksmann-confisquer-avoirs-publics-russes-pour-aider-ukraine-v1',
     'ps-international-saisir-avoirs-russes-aide-reconstruction-ukraine-v1',
     'ecologistes-programme-poursuivre-aide-militaire-ukraine-v1',
     'ecologistes-programme-affecter-avoirs-russes-geles-reparations-ukraine-v1',
@@ -5467,6 +5513,7 @@ const additionalAnswers: Record<string, string[]> = {
     'arthaud-sopposer-interdiction-voile-espace-public-v1',
   ],
   'travail-automatisation-intelligence-artificielle': [
+    'zemmour-septembre-investir-robotique-aide-personnes-agees-v1',
     'ncho-licenciements-automatisation-v1',
     'renaissance-economie-debat-ia-preserver-secteurs-intervention-humaine-v1',
     'tondelier-sanction-algorithmique-recours-humain-v1',
@@ -5488,6 +5535,7 @@ const additionalAnswers: Record<string, string[]> = {
     'rohou-technologies-ia-efficaces-energie-foncier-v1',
   ],
   'institutions-controle-depense-publique': [
+    'retailleau-nov29-evaluer-fonds-production-chambres-regionales-comptes-v1',
     'hatchikian-bilan-annuel-public-entreprises-etat-v1',
     'hatchikian-publier-remunerations-publiques-plus-5000-francs-v1',
     'hatchikian-publication-frais-elus-et-cabinets-commissariat-v1',
@@ -5531,6 +5579,9 @@ const additionalAnswers: Record<string, string[]> = {
     'dubuisson-comites-suivi-reformes-v1',
   ],
   'institutions-liberte-medias': [
+    'lisnard-nov29-refuser-label-information-public-v1',
+    'melenchon-livre-encadrer-concentration-medias-presse-reseaux-v1',
+    'glucksmann-lutter-contre-concentration-medias-grands-actionnaires-v1',
     'hatchikian-fin-aides-medias-prives-v1',
     'hatchikian-supprimer-emissions-debat-partisanes-v1',
     'hatchikian-obligation-pluralite-audiovisuel-public-v1',
@@ -5580,6 +5631,8 @@ const additionalAnswers: Record<string, string[]> = {
     'herlin-referendum-loi-euthanasie-v1',
   ],
   'travail-conditions-aides-entreprises': [
+    'roussel-pcf-rembourser-aides-si-entreprise-ne-tient-pas-engagements-v1',
+    'roussel-ffb-priorite-aides-tpe-pme-v1',
     'ncho-conditionner-aides-entreprises-v1',
     'roussel-subventionner-vehicules-produits-et-assembles-en-france-v1',
     'melenchon-programme-creer-commission-enquete-aides-publiques-entreprises-v1',
@@ -5658,6 +5711,8 @@ const additionalAnswers: Record<string, string[]> = {
     'dubuisson-ressources-competences-transferees-v1',
   ],
   'institutions-controle-constitutionnel': [
+    'melenchon-programme-faire-primer-protection-biens-communs-v1',
+    'retailleau-nov29-soustraire-lois-referendaires-controle-juridictionnel-v1',
     'darboux-renforcer-juge-constitutionnel-v1',
     'villepin-chronique-juridiction-constitutionnelle-europeenne-droits-v1',
     'pic-controle-questions-referendum-avant-campagne-v1',
@@ -5680,6 +5735,7 @@ const additionalAnswers: Record<string, string[]> = {
     'rohou-retablir-septennat-v1',
   ],
   'social-revenus-et-prestations': [
+    'dupont-aignan-limoges-supprimer-aides-non-contributives-etrangers-v1',
     'hatchikian-revenu-souverainete-dividendes-entreprises-publiques-v1',
     'hatchikian-maintien-aides-retour-emploi-v1',
     'hatchikian-croiser-fichiers-fiscaux-sociaux-v1',
@@ -5725,6 +5781,7 @@ const additionalAnswers: Record<string, string[]> = {
     'labib-cesser-imposer-trois-jours-carence-maladie-v1',
   ],
   'sante-organisation-hospitaliere': [
+    'melenchon-budget-2027-hausser-budget-hopitaux-3-milliards-v1',
     'hatchikian-rouvrir-20000-lits-cinq-ans-v1',
     'hatchikian-hopitaux-dotation-globale-t2a-v1',
     'hatchikian-annuler-dettes-hospitalieres-v1',
@@ -5783,6 +5840,9 @@ const additionalAnswers: Record<string, string[]> = {
     'collovati-train-de-vie-elysee-v1',
   ],
   'logement-hebergement-precaire': [
+    'melenchon-budget-2027-attribuer-3-milliards-au-logement-urgence-v1',
+    'melenchon-livre-zero-sans-abri-fin-quinquennat-v1',
+    'melenchon-livre-augmenter-accueil-sans-abri-logement-dabord-v1',
     'hatchikian-arreter-requisitions-hotels-migrants-reaffecter-credits-v1',
     'ps-societe-objectifs-minimums-hebergement-urgence-communes-v1',
     'retailleau-lr-logement-duree-hebergement-urgence-18-mois-v1',
@@ -5799,6 +5859,7 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-exclure-hebergement-urgence-etrangers-irreguliers-v1',
   ],
   'logement-foncier-et-quartiers': [
+    'melenchon-livre-remplacer-anru-office-logement-cadre-de-vie-v1',
     'equinoxe-detail-amenager-espaces-publics-rencontres-v1',
     'retailleau-lr-logement-qualifier-friches-logement-interet-public-majeur-v1',
     'retailleau-lr-logement-registre-national-friches-logement-v1',
@@ -5823,10 +5884,17 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-plafonner-contentieux-urbanisme-deux-ans-v1',
   ],
   'logement-performance-energetique': [
+    'melenchon-budget-2027-viser-700000-renovations-annuelles-v1',
+    'melenchon-programme-faire-appliquer-interdiction-location-passoires-v1',
+    'roussel-ffb-sortir-chauffage-gaz-fioul-v1',
+    'roussel-ffb-anah-emprunts-long-terme-v1',
+    'roussel-ffb-budget-dispositifs-habitat-10-milliards-v1',
+    'zemmour-septembre-supprimer-maprimerenov-avec-anah-v1',
+    'glucksmann-conserver-interdiction-location-passoires-thermiques-v1',
     'dupont-aignan-supprimer-maprimerenov-aides-ciblees-v1',
     'hatchikian-renover-million-logements-anciens-annuels-v1',
     'ncho-isolation-logements-v1',
-    'roussel-renover-un-million-logements-par-an-v1',
+    'roussel-renover-un-million-logements-par-an-v2',
     'melenchon-programme-creer-service-public-renovation-energetique-v1',
     'melenchon-programme-ouvrir-guichet-public-proprietaires-renovation-v1',
     'villepin-synthese-million-pompes-a-chaleur-v1',
@@ -5851,6 +5919,9 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-abf-faciliter-isolation-bati-ancien-v1',
   ],
   'climat-economie-circulaire': [
+    'philippe-ffb-revoir-responsabilite-producteurs-batiment-v1',
+    'melenchon-programme-rendre-obligatoires-reemploi-compostage-recyclage-v1',
+    'melenchon-programme-prioriser-reduction-dechets-filieres-producteurs-v1',
     'ncho-chimie-biosourcee-plastique-v1',
     'ncho-gaspillage-grande-distribution-v1',
     'darboux-europe-normes-economie-circulaire-v1',
@@ -5901,7 +5972,7 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-tripler-ressources-eco-organismes-fonds-reemploi-v1',
     'melenchon-200-mille-tonnes-recyclage-habillement-boucle-fermee-v1',
     'melenchon-collecte-tri-textile-soutien-par-tonne-v1',
-    'retailleau-differencier-contributions-recyclage-batiment-v1',
+    'retailleau-differencier-contributions-recyclage-batiment-v2',
   ],
   'institutions-protection-patrimoine': [
     'hatchikian-francais-communications-plateformes-v1',
@@ -5928,6 +5999,7 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-doubler-budget-entretien-monuments-v1',
   ],
   'travail-industrie-et-innovation': [
+    'glucksmann-declarer-urgence-industrielle-secteurs-menaces-par-concurrence-chinoise-v1',
     'zemmour-reduire-delais-installation-usines-v1',
     'attal-video-rattraper-retard-robotisation-v1',
     'attal-video-inventaire-minier-fin-2027-v1',
@@ -5992,6 +6064,8 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-outremer-attirer-concurrents-monopoles-v1',
   ],
   'climat-mobilite-collective': [
+    'melenchon-programme-relier-les-reseaux-train-bus-velo-v1',
+    'roussel-pcf-ratp-transport-secteur-strategique-hors-traites-v1',
     'darboux-droit-mobilite-transports-collectifs-v1',
     'darboux-transports-scolaires-gratuits-v1',
     'darboux-transports-publics-gratuits-etudiants-v1',
@@ -6016,6 +6090,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-trajets-train-gratuits-jeunes-heures-creuses-v1',
   ],
   'climat-agriculture-ecologie': [
+    'melenchon-livre-reduire-engrais-pesticides-interdire-plus-dangereux-v1',
     'ps-securites-interdire-epandage-boues-metaux-lourds-v1',
     'villepin-chronique-developper-legumineuses-engrais-v1',
     'villepin-chronique-baux-decarbonation-methanisation-v1',
@@ -6050,6 +6125,8 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-aligner-zones-non-traitement-et-vente-conseil-v1',
   ],
   'travail-commande-publique': [
+    'melenchon-programme-reviser-commande-publique-en-faveur-ess-v1',
+    'glucksmann-reserver-marches-publics-producteurs-europeens-v1',
     'hatchikian-commander-public-80-pour-cent-entreprises-francaises-francophones-v1',
     'melenchon-programme-reserver-part-marches-publics-productions-locales-v1',
     'renaissance-economie-reserver-marches-signataires-omc-v1',
@@ -6071,6 +6148,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-outremer-commande-publique-locale-v1',
   ],
   'sante-prevention': [
+    'villepin-campagne-prevention-sante-cardiovasculaire-femmes-v1',
     'hatchikian-fusion-ansm-sante-publique-france-v1',
     'hatchikian-institut-medecine-integrative-evaluation-v1',
     'ps-egalite-acces-gratuit-structures-mille-jours-v1',
@@ -6142,6 +6220,11 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-sanctions-trafic-tabac-v1',
   ],
   'europe-defense-moyens': [
+    'melenchon-programme-reduire-dependances-technologies-defense-v1',
+    'melenchon-programme-adapter-materiels-militaires-climat-v1',
+    'roussel-pcf-reformer-direction-generale-armement-v1',
+    'roussel-pcf-dualite-recherche-civile-militaire-v1',
+    'roussel-pcf-maintenir-dissuasion-francaise-v1',
     'roussel-priorite-equipement-defense-francaise-v1',
     'hatchikian-agence-defense-souveraine-regroupement-v1',
     'hatchikian-defense-budget-3-pib-six-ans-v1',
@@ -6214,6 +6297,8 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-reponse-proportionnee-operations-hostiles-v1',
   ],
   'climat-sources-electricite': [
+    'melenchon-planifier-implantation-renouvelables-selon-territoires-v1',
+    'melenchon-confier-gestion-barrages-quasi-regie-publique-v1',
     'roussel-doubler-production-electricite-v1',
     'hatchikian-plan-hydraulique-renover-tous-barrages-v1',
     'hatchikian-solaire-hydraulique-500000-installations-v1',
@@ -6242,6 +6327,7 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-investir-reseau-stockage-electrique-v1',
   ],
   'europe-negociation-ukraine': [
+    'glucksmann-ecarter-nouveau-referendum-donbass-occupe-v1',
     'villepin-franceinfo-negocier-criteres-paix-avec-ukraine-v1',
     'roussel-faire-participer-france-europe-negociations-ukraine-v1',
     'villepin-chronique-defendre-cessez-feu-durable-ukraine-v1',
@@ -6251,7 +6337,7 @@ const additionalAnswers: Record<string, string[]> = {
     'ecologistes-programme-appuyer-negociations-ukraine-frontieres-1991-v1',
     'ecologistes-programme-appliquer-mandats-cpi-crimes-ukraine-v1',
     'place-publique-interdire-importations-gaz-russe-v1',
-    'zemmour-france-mediateur-russie-ukraine-v1',
+    'zemmour-france-mediateur-russie-ukraine-v2',
   ],
   'institutions-demarches-et-recours': [
     'hatchikian-reduire-procedures-internes-administration-30-v1',
@@ -6279,6 +6365,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-mediateur-dossiers-bloques-cinq-ans-v1',
   ],
   'education-financement-des-etudes': [
+    'dupont-aignan-limoges-priorite-etudiants-francais-aides-universitaires-v1',
     'ncho-repas-crous-un-euro-v1',
     'darboux-bourses-etudiants-classes-moyennes-v1',
     'darboux-manuels-et-ressources-superieur-gratuits-v1',
@@ -6308,6 +6395,8 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-frais-etudes-etudiants-etrangers-v1',
   ],
   'climat-pilotage-transition': [
+    'melenchon-pole-bancaire-exclure-les-projets-polluants-v1',
+    'melenchon-livre-associer-communes-investissements-transition-v1',
     'hatchikian-supprimer-ademe-transferer-missions-v1',
     'hatchikian-supprimer-haut-conseil-climat-v1',
     'darboux-filiers-hydrogene-renovation-captage-v1',
@@ -6352,6 +6441,9 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-supprimer-ademe-v1',
   ],
   'climat-risques-naturels': [
+    'melenchon-programme-renover-infrastructures-climat-v1',
+    'roussel-enqueter-bilan-canicule-2026-v1',
+    'roussel-soutenir-collectivites-climatiser-lieux-publics-v1',
     'tondelier-cotisation-climatique-fonciere-catnat-v1',
     'tondelier-creer-reserve-civile-climatique-v1',
     'tondelier-inscrire-risque-incendie-documents-urbanisme-v1',
@@ -6385,6 +6477,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-mayotte-reconstruction-indemnisation-chido-v1',
   ],
   'climat-transports-marchandises': [
+    'roussel-pcf-investir-ports-et-infrastructures-ferroviaires-v1',
     'hatchikian-nationaliser-fret-ferroviaire-v1',
     'melenchon-programme-raccorder-obligatoirement-plates-formes-logistiques-au-rail-v1',
     'attal-complement-electrifier-poids-lourds-v1',
@@ -6396,6 +6489,7 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-connecter-ports-autoroutes-ferroviaires-v1',
   ],
   'climat-condition-animale': [
+    'melenchon-programme-interdire-loisirs-cruels-animaux-v1',
     'melenchon-programme-reduire-consommation-moyenne-proteines-animales-de-moitie-v1',
     'melenchon-programme-interdire-commerce-fourrure-et-elevage-a-cette-fin-v1',
     'tondelier-soins-veterinaires-faune-brulee-v1',
@@ -6434,6 +6528,8 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-repartir-quotas-peche-artisanale-v1',
   ],
   'climat-protection-biodiversite': [
+    'melenchon-livre-regeneration-naturelle-et-diversite-forets-v1',
+    'melenchon-livre-renforcer-etude-protection-biodiversite-outre-mer-v1',
     'hatchikian-creer-fonds-biodiversite-un-milliard-v1',
     'hatchikian-deux-arbres-replantes-pour-un-abattu-v1',
     'darboux-ecocide-constitution-v1',
@@ -6452,6 +6548,12 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-encadrer-achats-forets-financiers-v1',
   ],
   'travail-cotisations-salaires': [
+    'melenchon-budget-2027-achever-exonerations-au-dessus-de-deux-smic-v1',
+    'roussel-novembre-conference-hausse-generale-salaires-v1',
+    'lepen-lisser-cotisations-employeurs-au-dessus-smic-v1',
+    'lepen-maintenir-defiscalisation-heures-supplementaires-v1',
+    'lepen-aligner-obligations-transparence-salariale-sur-seuil-europeen-v1',
+    'lepen-cotisations-supplementaires-temps-partiel-sous-mi-temps-v1',
     'hatchikian-baisser-charges-pme-bas-salaires-v1',
     'hatchikian-limite-salaires-rapport-15-v1',
     'hatchikian-cotisations-independants-moins-cinq-dix-points-v1',
@@ -6480,6 +6582,7 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-refondre-forfait-social-v2',
   ],
   'travail-representation': [
+    'melenchon-programme-conference-salaires-conditions-par-branche-v1',
     'hatchikian-conseil-etat-salaries-citoyens-entreprises-publiques-v1',
     'darboux-concertation-reformes-travail-v1',
     'darboux-salaries-conseils-entreprises-v1',
@@ -6510,6 +6613,7 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-fin-subventions-syndicats-v1',
   ],
   'travail-acces-emploi': [
+    'dupont-aignan-limoges-exonerer-cotisations-premier-emploi-v1',
     'attal-video-exonerations-jeunes-seniors-v1',
     'retailleau-lci-concurrence-accompagnement-demandeurs-emploi-v1',
     'hatchikian-plan-500000-emplois-productifs-v1',
@@ -6531,9 +6635,13 @@ const additionalAnswers: Record<string, string[]> = {
     'groupe-rn-france-entreprend-priorite-nationale-recrutements-competence-egale-v1',
     'place-publique-cdi-insertion-harmonise-v1',
     'place-publique-guichet-territorial-france-travail-v1',
-    'zemmour-knafo-retirer-mission-placement-france-travail-v1',
+    'zemmour-knafo-retirer-mission-placement-france-travail-v2',
   ],
   'institutions-competences-territoires': [
+    'philippe-nov29-decentraliser-competences-logement-v1',
+    'melenchon-livre-creer-ecoregions-pour-planification-v1',
+    'melenchon-livre-viser-services-publics-15-30-minutes-v1',
+    'glucksmann-laisser-collectivites-simplifier-application-normes-v1',
     'zemmour-rendre-intercommunalites-facultatives-v1',
     'hatchikian-supprimer-niveau-regional-administratif-v1',
     'hatchikian-reduire-30-intercommunalites-syndicats-mixtes-v1',
@@ -6589,6 +6697,10 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-encadrer-externalisation-etat-cabinets-conseil-v1',
   ],
   'social-handicap-et-autonomie': [
+    'melenchon-livre-creer-service-public-dependance-personnes-agees-v1',
+    'melenchon-livre-aah-au-niveau-du-smic-v1',
+    'melenchon-livre-desinstitutionnalisation-gestion-handicap-v1',
+    'roussel-pcf-rembourser-dette-etat-autonomie-departements-v1',
     'hatchikian-gratuit-hebergement-ehpad-v1',
     'hatchikian-recruter-286000-ehpad-v1',
     'hatchikian-interdire-dividendes-ehpad-fonds-publics-v1',
@@ -6647,6 +6759,11 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-avancer-credit-impot-adapter-logement-vieillissement-v1',
   ],
   'social-droits-familles-enfants': [
+    'lepen-conditionner-certaines-aides-cinq-ans-travail-temps-plein-v1',
+    'villepin-renforcer-statut-parent-isole-v1',
+    'glucksmann-creer-statut-familles-monoparentales-garde-et-pensions-v1',
+    'lepen-reserver-allocations-familiales-citoyens-francais-v1',
+    'lepen-lcp-maintenir-mariage-pour-tous-v1',
     'hatchikian-auditer-ase-creer-corps-enqueteurs-independants-v1',
     'hatchikian-ase-placement-exceptionnel-v1',
     'hatchikian-ase-familles-dabord-v1',
@@ -6723,6 +6840,9 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-reduire-changements-enfants-places-v1',
   ],
   'securite-police-et-controle': [
+    'melenchon-livre-mettre-en-place-recepisse-controle-identite-v1',
+    'villepin-deployer-strategie-conseils-locaux-securite-v1',
+    'glucksmann-retablir-police-de-proximite-dans-quartiers-v1',
     'roussel-reformer-formation-maintien-ordre-v1',
     'roussel-eviter-flashballs-grenades-contre-mineurs-v1',
     'darboux-forces-securite-repartition-territoriale-v1',
@@ -6801,6 +6921,8 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-convention-citoyenne-politique-drogues-v1',
   ],
   'securite-detention-et-peines': [
+    'lisnard-nov29-cumuler-peines-crimes-graves-v1',
+    'lisnard-nov29-perpetuite-reelle-saint-raphael-v1',
     'hatchikian-retablir-crime-haute-trahison-pour-dirigeants-v1',
     'hatchikian-ecarter-amenagements-peine-condamnes-etat-v1',
     'hatchikian-remboursement-fonds-detournes-condition-liberation-v1',
@@ -6838,6 +6960,7 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-supprimer-amenagements-automatiques-prison-v1',
   ],
   'institutions-services-outre-mer': [
+    'melenchon-livre-plan-pluriannuel-services-publics-outre-mer-v1',
     'ncho-monopoles-commerciaux-outre-mer-v1',
     'darboux-investir-pour-transition-institutionnelle-outre-mer-v1',
     'darboux-outre-mer-financer-infrastructures-apres-independance-v1',
@@ -6865,6 +6988,9 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-outremer-majorer-effort-etat-v1',
   ],
   'education-vie-scolaire': [
+    'melenchon-livre-mettre-fin-experimentation-uniforme-v1',
+    'melenchon-livre-renforcer-vie-scolaire-sante-v1',
+    'melenchon-livre-adapter-bati-scolaire-aux-risques-v1',
     'hatchikian-encadrer-partenariats-ecoles-laboratoires-v1',
     'hatchikian-interdire-transferts-imposes-eleves-v1',
     'hatchikian-sanctions-pressions-ideologiques-ecole-v1',
@@ -6933,6 +7059,9 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-financer-public-et-prive-selon-eleves-v1',
   ],
   'education-sport': [
+    'melenchon-livre-gratuite-sport-priorite-personnes-pauvres-v1',
+    'melenchon-livre-association-sport-culture-ecoles-premier-degre-v1',
+    'riner-augmenter-sport-ecole-v1',
     'tondelier-soutenir-clubs-nautiques-proximite-v1',
     'tondelier-homophobie-sport-sanctions-clubs-v1',
     'melenchon-feminisme-sport-feminin-pratique-encadrement-retransmission-v1',
@@ -6940,6 +7069,9 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-exonerer-premier-contrat-pro-sportives-parasport-v1',
   ],
   'securite-lutte-racisme': [
+    'attal-nov29-testing-embauche-audits-algorithmes-v1',
+    'melenchon-livre-plan-racisme-budget-un-milliard-v1',
+    'melenchon-livre-creer-commissariat-egalite-observatoire-discriminations-v1',
     'glucksmann-rendre-ineligibles-condamnes-injure-incitation-haine-raciale-v1',
     'ps-societe-module-obligatoire-racisme-antisemitisme-islamophobie-v1',
     'tondelier-sante-reproductive-prevenir-discriminations-raciales-soins-v1',
@@ -6960,6 +7092,7 @@ const additionalAnswers: Record<string, string[]> = {
     'philippe-nov28-organiser-lintegration-autour-de-la-langue-francaise-du-travail-et-des-prin-v1',
   ],
   'immigration-entree-sejour': [
+    'lepen-reserver-libre-circulation-schengen-ressortissants-etats-v1',
     'lepen-lci-reims-depart-expiration-droits-chomage-travailleurs-etrangers-v1',
     'hatchikian-retrait-schengen-controles-systematiques-v1',
     'hatchikian-ministere-souverainete-territoriale-v1',
@@ -6998,6 +7131,10 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-augmenter-cout-visas-v1',
   ],
   'europe-solidarite-internationale': [
+    'roussel-pcf-conference-reforme-onu-san-francisco-v1',
+    'roussel-pcf-soutenir-autodetermination-sahara-occidental-v1',
+    'melenchon-proposer-front-pays-non-alignes-v1',
+    'lepen-convoquer-conference-internationale-dettes-publiques-privees-v1',
     'attal-video-aide-publique-concessions-minieres-v1',
     'hatchikian-force-francophone-secours-reconstruction-v1',
     'hatchikian-institut-formation-ambassadeurs-v1',
@@ -7080,10 +7217,17 @@ const additionalAnswers: Record<string, string[]> = {
     'renaissance-regalien-declaration-financements-cultes-etranger-v1',
     'renaissance-regalien-dissolutions-associations-separatisme-v1',
     'glucksmann-guichet-unique-demarches-associations-v1',
-    'lepen-subventions-associations-apolitiques-v1',
+    'lepen-subventions-associations-apolitiques-v2',
     'zemmour-knafo-fin-subventions-associations-politisees-v1',
   ],
   'education-enseignements': [
+    'melenchon-livre-garantir-acces-langues-options-ecole-v1',
+    'melenchon-livre-integrer-ecologie-programmes-enseignement-pratique-v1',
+    'melenchon-livre-aide-devoirs-gratuite-ecole-lycee-v1',
+    'melenchon-livre-financer-trois-seances-evars-v1',
+    'roussel-pcf-rendre-evars-effective-v1',
+    'zemmour-septembre-supprimer-contenus-education-sexuelle-v1',
+    'villepin-viser-20-points-pisa-mathematiques-lecture-v1',
     'philippe-franceinfo-multiplier-evaluations-sans-ia-v1',
     'hatchikian-education-sante-prevention-alimentation-v1',
     'hatchikian-supprimer-obligation-instruction-v1',
@@ -7144,6 +7288,7 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-lecture-methode-syllabique-v1',
   ],
   'travail-agents-publics': [
+    'roussel-pcf-garantir-au-moins-smic-agents-publics-v1',
     'hatchikian-plafonner-salaires-publics-6000-francs-v1',
     'hatchikian-reduire-effectifs-administratifs-centraux-25-pour-cent-v1',
     'hatchikian-former-agents-ethique-numerique-v1',
@@ -7151,8 +7296,8 @@ const additionalAnswers: Record<string, string[]> = {
     'hatchikian-reduire-postes-administratifs-non-essentiels-v1',
     'roussel-prevoyance-protection-sociale-fonction-publique-hospitaliere-v1',
     'melenchon-programme-titulariser-precaires-trois-fonctions-publiques-v1',
-    'roussel-services-publics-titulariser-contractuels-v1',
-    'roussel-services-publics-financer-formations-prerecrutement-v1',
+    'roussel-services-publics-titulariser-contractuels-v2',
+    'roussel-services-publics-financer-formations-prerecrutement-v2',
     'saforcada-charte-examiner-missions-avant-reductions-effectifs-v1',
     'saforcada-charte-former-et-redeployer-agents-en-cas-suppression-doublons-v1',
     'saforcada-charte-donner-autonomie-agents-traitement-courant-v1',
@@ -7176,6 +7321,10 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-non-remplacement-400000-departs-v1',
   ],
   'securite-organisation-justice': [
+    'retailleau-nov29-referendum-loi-penale-v1',
+    'lisnard-nov29-interdire-syndicat-magistrature-v1',
+    'roussel-pcf-representer-salaries-territoires-tribunaux-economiques-v1',
+    'glucksmann-retablir-financements-justice-v1',
     'hatchikian-haute-cour-souverainete-v1',
     'hatchikian-cour-nationale-anticorruption-v1',
     'hatchikian-publier-delais-decisions-corruption-v1',
@@ -7268,6 +7417,7 @@ const additionalAnswers: Record<string, string[]> = {
     'attal-nov28-supprimer-salons-du-chiot-v1',
   ],
   'education-rythmes-scolaires': [
+    'lisnard-nov29-fondamentaux-matin-culture-sport-apres-midi-v1',
     'villepin-chronique-plan-urgence-fonctionnement-lycees-v1',
     'villepin-chronique-apres-midi-savoirs-appliques-v1',
     'equinoxe-campagne-commencer-college-lycee-9h-v1',
@@ -7281,7 +7431,7 @@ const additionalAnswers: Record<string, string[]> = {
     'revillon-apreval-prevoir-deux-a-trois-heures-etude-quotidienne-avec-tuteur-ia-v1',
     'delmur-cours-le-matin-v1',
     'delmur-raccourcir-vacances-ete-v1',
-    'philippe-suite-rythmes-savoirs-sport-culture-v1',
+    'philippe-suite-rythmes-savoirs-sport-culture-v2',
     'philippe-suite-vacances-scolaires-toussaint-paques-v1',
     'philippe-suite-horaires-ecoles-canicule-v1',
     'attal-nov28-revoir-journees-scolaires-v1',
@@ -7354,6 +7504,7 @@ const additionalAnswers: Record<string, string[]> = {
     'renaissance-consacrer-10-du-temps-parlementaire-a-la-simplification-legislative-v1',
   ],
   'institutions-service-civique-obligatoire': [
+    'glucksmann-instaurer-service-civique-obligatoire-universel-v1',
     'saforcada-charte-recentrer-service-civique-et-parcours-territoriaux-v1',
     'attal-nov28-mois-engagement-civique-jeunes-v1',
   ],
@@ -7405,6 +7556,7 @@ const additionalAnswers: Record<string, string[]> = {
     'renaissance-instaurer-un-conge-de-naissance-de-six-mois-mieux-remunere-v1',
   ],
   'travail-egalite-professionnelle': [
+    'melenchon-livre-lutter-contre-temps-partiel-contraint-v1',
     'ps-egalite-inverser-preuve-discrimination-salariale-v1',
     'saforcada-charte-garantir-acces-stages-emplois-sans-discrimination-adresse-v1',
     'tondelier-livret-formation-antidiscrimination-50-salaries-v1',
@@ -7431,6 +7583,9 @@ const additionalAnswers: Record<string, string[]> = {
     'renaissance-imposer-la-transparence-des-salaires-dans-les-offres-demploi-v1',
   ],
   'fiscalite-entreprises': [
+    'melenchon-budget-2027-retablir-cvae-grandes-entreprises-v1',
+    'melenchon-budget-2027-reformer-impot-societes-v1',
+    'roussel-pcf-supprimer-credit-impot-recherche-v1',
     'zemmour-supprimer-impots-production-v1',
     'retailleau-lci-reserve-benefice-investissement-tpe-v1',
     'retailleau-lci-taxe-fonciere-baux-commerciaux-v1',
@@ -7467,6 +7622,7 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-exonerer-cfe-part-industrielle-v1',
   ],
   'fiscalite-patrimoine-et-revenus': [
+    'retailleau-nov29-rescrit-fiscal-rapide-gains-actionnariat-salarie-v1',
     'hatchikian-plafond-impot-revenu-quatre-tranches-40-v1',
     'hatchikian-contribution-actions-milliardaires-5-v1',
     'hatchikian-impot-art-1-v1',
@@ -7486,6 +7642,8 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-controle-transmission-baisse-tva-v1',
   ],
   'immigration-eloignement': [
+    'roussel-pcf-cesser-expulsions-femmes-exilees-v1',
+    'zemmour-septembre-pas-force-dediee-eloignements-v1',
     'hatchikian-executer-oqtf-trois-mois-v1',
     'hatchikian-accords-retour-sanctions-etats-refus-v1',
     'hatchikian-expulsion-automatique-condamnation-penale-v1',
@@ -7507,6 +7665,8 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-objectif-deux-millions-etrangers-en-moins-v1',
   ],
   'fiscalite-commerce': [
+    'melenchon-programme-mesures-antidumping-industries-strategiques-v1',
+    'glucksmann-imposer-normes-producteurs-europeens-produits-importes-v1',
     'zemmour-droits-douane-textiles-chinois-v1',
     'hatchikian-systeme-douanier-unifie-files-vertes-v1',
     'hatchikian-tarifs-douaniers-miroirs-v1',
@@ -7542,6 +7702,7 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-maintenir-libre-echange-loyal-etats-unis-v1',
   ],
   'immigration-nationalite': [
+    'retailleau-nov29-conserver-double-nationalite-v1',
     'zemmour-decheance-nationalite-binationaux-crimes-v1',
     'lepen-renoncer-interdiction-binationalite-v1',
   ],
@@ -7555,6 +7716,7 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-developper-armements-cooperatifs-peche-v1',
   ],
   'education-universites': [
+    'roussel-pcf-ouvrir-trois-cent-mille-places-superieur-public-v1',
     'hatchikian-evaluation-independante-filieres-v1',
     'hatchikian-plan-moderniser-universites-v1',
     'hatchikian-ecoles-specialisees-souveraines-v1',
@@ -7577,6 +7739,9 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-proposer-alliance-universitaire-mediterranee-v1',
   ],
   'education-recherche': [
+    'melenchon-livre-renforcer-recherche-quantique-publique-v1',
+    'roussel-pcf-refuser-tutelle-financiere-cnrs-v1',
+    'glucksmann-rattraper-retard-investissement-recherche-cinq-ans-v1',
     'hatchikian-programme-national-successeur-horizon-europe-v1',
     'hatchikian-recherche-effets-psychologiques-reseaux-v1',
     'hatchikian-recherche-langue-signes-v1',
@@ -7644,6 +7809,9 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-lr-partenariats-recherche-industrie-ia-cifre-v1',
   ],
   'securite-violences-sexistes': [
+    'melenchon-livre-loi-violences-sexistes-budget-trois-milliards-v1',
+    'roussel-pcf-renforcer-loi-lutte-prostitution-v1',
+    'roussel-pcf-augmenter-financements-associations-feministes-v1',
     'ps-egalite-lieux-accueil-vss-24h-departement-v1',
     'ps-egalite-fin-correctionnalisation-viols-v1',
     'ps-egalite-ineligibilite-obligatoire-violences-sexuelles-familiales-v1',
@@ -7657,7 +7825,7 @@ const additionalAnswers: Record<string, string[]> = {
     'branco-voie-plan-violences-sexuelles-et-conjugales-lgbt-v1',
     'branco-voie-etatiser-foyers-femmes-victimes-violences-v1',
     'branco-voie-etendre-pharos-violences-intrafamiliales-sexuelles-v1',
-    'roussel-congres-soutenir-loi-cadre-violences-sexuelles-v1',
+    'roussel-congres-soutenir-loi-cadre-violences-sexuelles-v2',
     'villepin-programme-proposition-182-v1',
     'melenchon-feminisme-coordonner-statistiques-violences-v1',
     'melenchon-feminisme-campagnes-permanentes-violences-v1',
@@ -7689,6 +7857,9 @@ const additionalAnswers: Record<string, string[]> = {
     'renaissance-regalien-ordonnances-protection-hors-couple-v1',
   ],
   'education-orientation-metiers': [
+    'melenchon-livre-orientation-droit-seconde-chance-v1',
+    'melenchon-livre-supprimer-stages-obligatoires-troisieme-seconde-v1',
+    'lepen-former-enseignants-aux-filieres-professionnelles-orientation-v1',
     'glucksmann-preparer-orientation-plus-tot-v1',
     'hatchikian-pilotage-commun-cned-onisep-v1',
     'darboux-partenariats-ecoles-universites-entreprises-v1',
@@ -7712,6 +7883,7 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-creer-suivi-academique-reforme-lycees-professionnels-v1',
   ],
   'travail-formation-professionnelle': [
+    'glucksmann-revoir-aides-apprentissage-batiment-deux-mois-v1',
     'attal-vingt-millions-salaries-ia-v2',
     'glucksmann-former-travailleurs-ia-toute-carriere-v1',
     'retailleau-lci-formation-courte-avant-embauche-engagement-v1',
@@ -7727,7 +7899,7 @@ const additionalAnswers: Record<string, string[]> = {
     'renaissance-economie-certifier-formations-management-et-associer-opco-v1',
     'renaissance-economie-poles-regionaux-competences-industries-v1',
     'melenchon-plan-formation-bafa-encadrement-animation-v1',
-    'attal-complement-formation-ia-tous-publics-v1',
+    'attal-complement-formation-ia-tous-publics-v2',
     'tondelier-montagne-fonds-transition-metiers-montagne-v1',
     'lepen-rn-maintenir-acces-cpf-permis-actifs-v1',
     'saforcada-charte-reconnaitre-maintien-remuneration-lors-passage-tuteur-industrie-v1',
@@ -7764,6 +7936,7 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-lr-tripler-effort-formation-transitions-ia-v1',
   ],
   'logement-premier-achat': [
+    'roussel-ffb-aide-pierre-primoaccedants-outre-mer-v1',
     'retailleau-lr-logement-confier-foncier-public-organismes-foncier-solidaire-v1',
     'retailleau-lr-logement-information-systematique-location-accession-v1',
     'retailleau-lr-logement-fonds-mutualisation-decote-achats-hlm-v1',
@@ -7786,6 +7959,10 @@ const additionalAnswers: Record<string, string[]> = {
     'renaissance-climat-experimenter-fiscalite-carbone-menages-v1',
   ],
   'fiscalite-depenses-publiques': [
+    'melenchon-budget-2027-restaurer-les-credits-services-publics-v1',
+    'attal-nov29-annee-blanche-depenses-etat-v1',
+    'zemmour-septembre-depenses-publiques-50-pourcent-pib-v1',
+    'lepen-viser-nouvelles-et-reconduction-depenses-ministre-comptes-v1',
     'villepin-synthese-soumettre-reforme-fiscale-referendum-blocage-v1',
     'villepin-synthese-conference-finances-publiques-avec-citoyens-v1',
     'melenchon-plan-compenser-revalorisation-point-indice-collectivites-v1',
@@ -7843,6 +8020,7 @@ const additionalAnswers: Record<string, string[]> = {
     'renaissance-regalien-arcom-analyse-biais-plateformes-v1',
   ],
   'climat-mobilite-electrique': [
+    'melenchon-programme-diffuser-voitures-electriques-legeres-v1',
     'ps-securites-leasing-electriques-occasion-zfe-v1',
     'renaissance-climat-tva-vehicules-electriques-cinq-ans-v1',
     'renaissance-climat-retrofit-reseau-garages-v1',
@@ -7857,6 +8035,10 @@ const additionalAnswers: Record<string, string[]> = {
     'renaissance-climat-contrats-achat-matieres-recyclees-v1',
   ],
   'education-evaluation-diplomes': [
+    'melenchon-livre-retablir-diplome-national-baccalaureat-v1',
+    'zemmour-examens-selectifs-progression-scolaire-v1',
+    'lepen-jeunes-supprimer-controle-continu-bac-v1',
+    'lepen-jeunes-avancer-bac-deuxieme-quinzaine-mai-v1',
     'philippe-franceinfo-multiplier-evaluations-sans-ia-v1',
     'hatchikian-evaluations-nationales-annuelles-v1',
     'villepin-chronique-evaluations-nationales-chaque-fin-annee-v1',
@@ -7871,6 +8053,10 @@ const additionalAnswers: Record<string, string[]> = {
     'groupe-rn-france-entreprend-brevet-orientation-voie-apres-troisieme-v1',
   ],
   'sante-industrie-produits-medicaux': [
+    'melenchon-livre-relancer-fabrication-medicaments-pharmacies-hospitalieres-v1',
+    'melenchon-livre-nationaliser-filiales-medicaments-critiques-v1',
+    'melenchon-livre-controler-prix-produits-sante-et-publier-couts-reels-v1',
+    'roussel-pcf-materiel-medical-pole-public-v1',
     'hatchikian-agence-publique-medicament-recherche-v1',
     'hatchikian-plan-medicament-usines-brevets-stock-v1',
     'hatchikian-rendre-publics-effets-indesirables-v1',
@@ -7886,6 +8072,9 @@ const additionalAnswers: Record<string, string[]> = {
     'reconquete-relocaliser-medicaments-essentiels-v1',
   ],
   'institutions-normes-evaluation': [
+    'attal-ref-etendre-procedures-rapides-exemple-notre-dame-v1',
+    'retailleau-ref-interdire-surtransposition-par-loi-organique-v1',
+    'lepen-donner-prefets-pouvoir-derogatoire-projets-industriels-v1',
     'dupont-aignan-commission-professionnels-normes-construction-v1',
     'zemmour-supprimer-surtranspositions-normes-europeennes-industrie-v1',
     'branco-voie-developper-alternatives-organes-normalisation-americains-v1',
@@ -7935,6 +8124,7 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-lr-conseil-amont-inspection-travail-v1',
   ],
   'fiscalite-controle-impot': [
+    'lepen-fixer-amende-minimale-au-dessus-prejudice-economique-v1',
     'melenchon-programme-permettre-justice-engager-poursuites-fraude-fiscale-v1',
     'retailleau-comptes-securiser-identite-et-controles-aleatoires-aides-v1',
     'retailleau-comptes-croiser-fichiers-fiscaux-ia-controles-transfrontaliers-v1',
@@ -7970,6 +8160,7 @@ const additionalAnswers: Record<string, string[]> = {
     'knafo-tech-cloud-eucs-niveau-eleve-secnumcloud-v1',
   ],
   'travail-indemnisation-chomage': [
+    'melenchon-livre-recalculer-indemnites-chomage-derniers-salaires-v1',
     'villepin-chronique-reassurance-europeenne-assurance-chomage-v1',
     'renaissance-economie-ouvrir-assurance-chomage-entrepreneurs-cotisants-v1',
     'branco-voie-degressivite-chomage-et-caisse-professionnelle-v1',
@@ -7989,6 +8180,7 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-lr-base-salaire-francais-transfrontaliers-v1',
   ],
   'numerique-cybersecurite': [
+    'melenchon-livre-plan-urgence-cryptographie-post-quantique-v1',
     'retailleau-lr-electricite-auditer-installations-critiques-et-remplacer-equipements-v1',
     'retailleau-lr-electricite-interdire-telegestion-fournisseurs-a-risque-v1',
     'retailleau-lr-electricite-marches-publics-electriques-criteres-securite-v1',
@@ -8014,6 +8206,7 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-lr-exoneration-seniors-trimestres-avant-age-v1',
   ],
   'education-arts-et-culture': [
+    'melenchon-livre-depenses-culture-un-pourcent-pib-v1',
     'lisnard-video-projet-national-eveil-musical-v1',
     'hatchikian-priorite-culture-francophone-audiovisuel-v1',
     'hatchikian-supprimer-centre-national-cinema-v1',
@@ -8076,6 +8269,8 @@ const additionalAnswers: Record<string, string[]> = {
     'delmur-lieux-culturels-spectacle-vivant-v1',
   ],
   'climat-politique-agricole': [
+    'melenchon-programme-viser-500000-emplois-agricoles-v1',
+    'melenchon-programme-developper-circuits-courts-agricoles-v1',
     'hatchikian-pac-nationale-fonds-souverain-agricole-v1',
     'hatchikian-allegements-exploitations-familiales-v1',
     'hatchikian-relancer-ble-ancien-semences-paysannes-v1',
@@ -8130,6 +8325,9 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-creer-dispositifs-crise-psychiatrique-v1',
   ],
   'fiscalite-epargne': [
+    'melenchon-pole-bancaire-centraliser-80-pour-cent-epargne-reglementee-v1',
+    'melenchon-pole-bancaire-porter-plafond-livret-a-a-30000-v1',
+    'melenchon-pole-bancaire-garantir-remuneration-livrets-pas-sous-inflation-v1',
     'hatchikian-fonds-participation-populaire-entreprises-publiques-v1',
     'lisnard-afer-maintenir-fiscalite-assurance-vie-v1',
     'lisnard-afer-assouplir-pea-v1',
@@ -8149,6 +8347,10 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-label-epargne-entreprises-projets-europe-v1',
   ],
   'education-enseignement-professionnel': [
+    'melenchon-livre-filiere-metiers-education-cap-bac-cinq-v1',
+    'roussel-mjcf-former-100000-ingenieurs-techniciens-par-an-v1',
+    'lepen-planifier-places-cfa-besoins-filiere-cinq-ans-v1',
+    'lepen-jeunes-relier-orientation-et-besoins-locaux-industrie-v1',
     'melenchon-franceinfo-garantir-aux-lyceens-professionnels-un-revenu-des-16-ans-v1',
     'hatchikian-rouvrir-ecoles-metiers-lycees-techniques-v1',
     'hatchikian-primes-formation-statut-apprenti-v1',
@@ -8171,6 +8373,9 @@ const additionalAnswers: Record<string, string[]> = {
     'dlf-moyens-lycees-professionnels-v1',
   ],
   'travail-financement-entreprises': [
+    'melenchon-pole-bancaire-moduler-les-prets-selon-le-projet-v1',
+    'melenchon-pole-bancaire-garantir-des-prets-bancaires-prives-v1',
+    'roussel-pcf-credit-tpe-pme-conditionne-taux-zero-v1',
     'hatchikian-fonds-souverain-relocalisations-industrielles-v1',
     'hatchikian-banque-etat-financement-investissement-v1',
     'hatchikian-credit-productif-taux-preferentiel-v1',
@@ -8193,6 +8398,7 @@ const additionalAnswers: Record<string, string[]> = {
     'villepin-programme-proposition-238-v1',
   ],
   'institutions-services-mode-gestion': [
+    'roussel-pcf-associer-agents-usagers-elus-projets-services-publics-v1',
     'branco-voie-requisitionner-batiments-locaux-accueil-services-publics-v1',
     'branco-voie-reinternaliser-missions-services-publics-v1',
     'branco-voie-agence-citoyenne-acces-batiments-publics-v1',
@@ -8217,12 +8423,14 @@ const additionalAnswers: Record<string, string[]> = {
     'branco-voie-integrer-changements-sols-perequation-communale-v1',
   ],
   'securite-polices-territoriales': [
+    'glucksmann-ne-pas-desarmer-policiers-municipaux-v1',
     'ps-securites-dotation-police-municipale-gardes-champetres-v1',
     'equinoxe-campagne-police-proximite-v1',
     'branco-voie-municipaliser-police-nationale-v1',
     'branco-voie-financer-garde-champetre-par-commune-v1',
   ],
   'europe-cooperation-ocean': [
+    'melenchon-programme-organiser-moyens-recherche-sous-marine-v1',
     'tondelier-proteger-mediterranee-extraction-v1',
     'tondelier-livret-promouvoir-protection-littoral-europe-v1',
     'branco-voie-denoncer-accord-venezuela-ile-aves-v1',
@@ -8276,6 +8484,10 @@ const additionalAnswers: Record<string, string[]> = {
     'branco-voie-ajouter-abeille-embleme-national-v1',
   ],
   'education-inclusion-scolaire': [
+    'melenchon-livre-developper-supports-adaptes-handicap-ecole-v1',
+    'melenchon-livre-sensibiliser-discriminations-handicap-formation-v1',
+    'melenchon-livre-coordonner-education-nationale-et-secteur-medico-social-v1',
+    'melenchon-livre-rendre-accessibles-locaux-transports-scolaires-handicap-v1',
     'hatchikian-langue-signes-enseignement-v1',
     'hatchikian-institut-langue-signes-v1',
     'hatchikian-emission-educative-langue-signes-v1',
@@ -8292,6 +8504,7 @@ const additionalAnswers: Record<string, string[]> = {
     'villepin-programme-proposition-205-v1',
   ],
   'numerique-publicite': [
+    'glucksmann-interdire-publicite-microciblee-plateformes-v1',
     'tondelier-livret-interdire-profilage-publicitaire-mineurs-jeux-v1',
   ],
   'institutions-information-referendaire': [
@@ -8301,6 +8514,9 @@ const additionalAnswers: Record<string, string[]> = {
     'villepin-programme-proposition-17-v1',
   ],
   'retraites-organisation-regimes-solidarite': [
+    'lepen-conserver-age-acces-minimum-vieillesse-65-ans-v1',
+    'villepin-prevoir-referendum-reforme-retraites-v1',
+    'glucksmann-confier-pilotage-retraites-partenaires-sociaux-v1',
     'hatchikian-auditer-et-publier-placements-caisses-retraite-v1',
     'hatchikian-sanctionner-placements-interdits-caisses-retraite-v1',
     'hatchikian-comite-investissement-retraites-representants-v1',
@@ -8312,6 +8528,12 @@ const additionalAnswers: Record<string, string[]> = {
     'villepin-programme-proposition-162-v1',
   ],
   'education-gouvernance-ecoles': [
+    'melenchon-livre-reviser-carte-education-prioritaire-v1',
+    'melenchon-livre-revoir-carte-scolaire-contre-segregation-v1',
+    'melenchon-livre-interdire-interventions-fondations-entreprises-ecole-v1',
+    'melenchon-livre-supprimer-evaluation-permanente-enseignants-v1',
+    'melenchon-livre-droits-reunion-association-lyceens-participation-v1',
+    'melenchon-livre-statut-parents-delegues-v1',
     'zemmour-confier-equipe-pedagogique-chefs-etablissement-v1',
     'hatchikian-instruction-nationale-mission-v1',
     'hatchikian-unifier-programmes-nationaux-v1',
@@ -8350,6 +8572,8 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-ruralites-prioriser-eau-domestique-et-nourriciere-v1',
   ],
   'europe-cooperation-climat': [
+    'melenchon-programme-prioriser-eau-cooperation-internationale-v1',
+    'melenchon-programme-cooperer-transferts-technologies-adaptation-v1',
     'darboux-renforcer-pacte-vert-solidarite-regions-v1',
     'darboux-europe-plan-infrastructures-renouvelables-communes-v1',
     'villepin-chronique-agence-europeenne-souverainete-energetique-v1',
@@ -8361,6 +8585,7 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-livre-cooperation-internationale-trafic-bois-v1',
   ],
   'securite-justice-mineurs': [
+    'lisnard-nov29-parents-mineurs-paiement-prejudice-v1',
     'ps-securites-abroger-loi-attal-justice-mineurs-2025-v1',
     'equinoxe-campagne-suivi-educatif-mineurs-interpelles-familles-v1',
     'melenchon-plan-rechercher-traite-mineurs-mis-en-cause-reseaux-v1',
@@ -8378,6 +8603,8 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-livre-recentrer-justice-mineurs-education-v1',
   ],
   'sante-protection-ivg': [
+    'melenchon-livre-ivg-contraception-charte-europeenne-v1',
+    'melenchon-livre-ivg-choix-methode-suppression-double-clause-conscience-v1',
     'tondelier-sante-reproductive-choix-methode-ivg-v1',
     'melenchon-ruralites-consultations-itinerantes-ivg-v1',
   ],
@@ -8396,6 +8623,7 @@ const additionalAnswers: Record<string, string[]> = {
     'tondelier-livret-strategie-emplois-competences-mer-v1',
   ],
   'climat-energies-marines': [
+    'melenchon-livre-planifier-usages-espace-marin-v1',
     'villepin-synthese-industrialiser-eolien-en-mer-v1',
     'retailleau-lr-electricite-raccordement-eolien-mer-charge-producteurs-v1',
     'tondelier-livret-planifier-energies-mer-investissement-local-v1',
@@ -8406,6 +8634,7 @@ const additionalAnswers: Record<string, string[]> = {
     'tondelier-livret-campus-mer-toutes-facades-v1',
   ],
   'numerique-services-publics': [
+    'glucksmann-confier-taches-administratives-hopital-police-ia-souveraine-v1',
     'hatchikian-hebergement-donnees-electorales-france-v1',
     'hatchikian-numeriser-integralement-demarches-2028-v1',
     'ncho-presence-humaine-services-v1',
@@ -8418,6 +8647,10 @@ const additionalAnswers: Record<string, string[]> = {
     'ecologistes-programme-prioriser-logiciels-libres-ia-souveraines-v1',
   ],
   'education-recrutement-enseignants': [
+    'melenchon-budget-2027-creer-10000-postes-dans-le-scolaire-v1',
+    'melenchon-livre-planifier-concours-et-pre-recruter-enseignants-v1',
+    'melenchon-livre-ecoles-universitaires-metiers-education-v1',
+    'melenchon-livre-titulariser-contractuels-education-nationale-v1',
     'lisnard-recruter-nouveaux-enseignants-sous-contrat-v3',
     'hatchikian-formation-enseignants-pedagogie-langue-histoire-v1',
     'hatchikian-logement-jeunes-enseignants-mobilite-v1',
@@ -8436,11 +8669,15 @@ const additionalAnswers: Record<string, string[]> = {
     'saforcada-charte-entree-progressive-metier-enseignant-formation-v1',
   ],
   'numerique-decisions-automatisees': [
+    'roussel-pcf-refuser-guidage-robotise-au-travail-v1',
     'hatchikian-interdire-credit-social-constitution-v1',
     'saforcada-charte-interdire-decisions-administratives-ia-seule-v1',
     'saforcada-charte-interdire-decisions-scolaires-par-algorithme-opaque-seul-v1',
   ],
   'education-maillage-rural': [
+    'melenchon-livre-etablissements-publics-quinze-minutes-v1',
+    'glucksmann-moratoire-fermetures-ecoles-rurales-sans-concertation-v1',
+    'glucksmann-eviter-ouvertures-classes-privees-fermetures-public-rural-v1',
     'glucksmann-ppj-limiter-regroupements-pedagogiques-ruraux-v1',
     'tondelier-montagne-moratoire-trois-ans-fermeture-classes-v1',
   ],
@@ -8488,6 +8725,8 @@ const additionalAnswers: Record<string, string[]> = {
     'tondelier-sante-environnementale-classes-neurotoxicite-pollinisateurs-v1',
   ],
   'travail-sante-au-travail': [
+    'melenchon-livre-conditions-travail-forestiers-v1',
+    'melenchon-livre-integrer-medecine-travail-service-public-sante-v1',
     'melenchon-plan-visite-annuelle-personnels-sante-v1',
     'melenchon-plan-tracer-expositions-travail-v1',
     'melenchon-plan-effectifs-120-remplacements-v1',
@@ -8510,6 +8749,8 @@ const additionalAnswers: Record<string, string[]> = {
     'patriotes-projet-interdire-charges-publiques-condamnation-corruption-v1',
   ],
   'institutions-regulation-audiovisuel': [
+    'glucksmann-fixer-budget-audiovisuel-public-cinq-ans-v1',
+    'glucksmann-donner-arcom-moyens-sanctionner-chaines-non-conformes-v1',
     'villepin-chronique-financement-creation-par-streaming-v1',
     'villepin-chronique-quota-programmation-culturelle-audiovisuel-public-v1',
     'villepin-chronique-culture-quotidienne-premiere-partie-soiree-v1',
@@ -8528,6 +8769,8 @@ const additionalAnswers: Record<string, string[]> = {
     'tondelier-sante-reproductive-consentement-soins-obstetricaux-v1',
   ],
   'securite-politiques-penales-procedure': [
+    'dupont-aignan-limoges-loi-anti-casseurs-v1',
+    'dupont-aignan-limoges-prison-ferme-multirecidive-v1',
     'hatchikian-ineligibilite-fraude-financiere-v1',
     'tondelier-police-judiciaire-sous-procureurs-v1',
     'tondelier-aide-victimes-procedure-penale-v1',
@@ -8542,6 +8785,7 @@ const additionalAnswers: Record<string, string[]> = {
     'tondelier-sante-reproductive-don-gametes-delais-v1',
   ],
   'sante-pma-gpa-bioethique': [
+    'melenchon-livre-constitution-non-marchandisation-corps-humain-v1',
     'tondelier-sante-reproductive-amp-marqueur-genre-v1',
     'tondelier-sante-reproductive-autoriser-dpi-a-v1',
     'tondelier-sante-reproductive-autoriser-ropa-v1',
@@ -8567,6 +8811,7 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-lr-logement-surloyer-solidarite-premier-euro-depassement-v1',
   ],
   'logement-protection-contre-squats': [
+    'lisnard-nov29-pouvoir-maires-expulsion-squat-trafic-v1',
     'hatchikian-loi-expulsion-immediate-squats-v1',
     'retailleau-lr-logement-suspendre-eau-electricite-occupation-illegale-v1',
   ],
@@ -8578,8 +8823,10 @@ const additionalAnswers: Record<string, string[]> = {
     'tondelier-traites-europe-limites-droits-sociaux-v1',
   ],
   'climat-renovation-batiments-publics': [
+    'melenchon-programme-rafraichir-etablissements-espaces-publics-v1',
+    'lepen-lcp-climatiser-ecoles-ehpad-hopitaux-v1',
     'ps-securites-adapter-priorite-ecoles-hopitaux-creches-v1',
-    'roussel-accorder-cinq-milliards-collectivites-renovation-batiments-publics-ffb-v1',
+    'roussel-accorder-cinq-milliards-collectivites-renovation-batiments-publics-ffb-v2',
     'retailleau-2026-equiper-ecoles-creches-hopitaux-ehpad-chaleur-v1',
     'retailleau-2026-lever-obstacles-mode-froid-pompes-chaleur-v1',
     'attal-complement-ecoles-adaptation-climat-cinq-ans-v1',
@@ -8607,9 +8854,11 @@ const additionalAnswers: Record<string, string[]> = {
     'tondelier-reserves-stablecoins-plafond-v1',
   ],
   'institutions-egalite-genre': [
+    'melenchon-livre-imposer-parite-institutions-syndicats-associations-v1',
     'tondelier-soutenir-actions-education-egalite-hommes-v1',
   ],
   'securite-violences-discriminatoires': [
+    'melenchon-livre-plan-contre-violences-lgbti-v1',
     'tondelier-former-accueil-discrimination-lgbt-v1',
   ],
   'logement-adapter-logement-famille': [
@@ -8637,12 +8886,17 @@ const additionalAnswers: Record<string, string[]> = {
     'dupont-aignan-financement-creer-label-participation-gaullienne-v1',
   ],
   'institutions-organisation-gouvernement': [
+    'retailleau-nov29-pilotage-gouvernemental-ia-v1',
     'philippe-franceinfo-une-douzaine-de-ministeres-v1',
     'zemmour-evaluation-resultats-ministres-v1',
     'villepin-synthese-dissoudre-assemblee-apres-cent-jours-sans-investiture-v1',
     'villepin-synthese-demander-vote-confiance-chaque-gouvernement-v1',
   ],
   'logement-financement-propriete': [
+    'attal-ffb-organisme-logement-relais-part-exconjoint-v1',
+    'glucksmann-renforcer-pret-a-taux-zero-acces-propriete-v1',
+    'glucksmann-developper-bail-reel-solidaire-acces-propriete-v1',
+    'glucksmann-relancer-accession-progressive-propriete-v1',
     'dupont-aignan-vendre-logements-sociaux-locataires-v1',
     'dupont-aignan-fonds-public-accidents-vie-accession-v1',
     'dupont-aignan-financement-supprimer-droits-mutation-premier-achat-v1',
@@ -8651,6 +8905,8 @@ const additionalAnswers: Record<string, string[]> = {
     'dupont-aignan-financement-affecter-produit-crds-dependance-v1',
   ],
   'numerique-droits-et-plateformes': [
+    'glucksmann-fermer-tiktok-x-si-regles-europeennes-inappliquees-v1',
+    'glucksmann-proposer-reseau-social-europeen-v1',
     'villepin-chronique-droits-cognitifs-preambule-constitution-v1',
     'villepin-chronique-droit-auteur-personne-physique-v1',
     'villepin-chronique-consentement-auteurs-entrainement-ia-v1',
@@ -8663,6 +8919,9 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-nov26-identifier-contenus-ia-v1',
   ],
   'fiscalite-tva-consommation': [
+    'roussel-ffb-tva-materiaux-biosources-v1',
+    'roussel-novembre-tva-energie-55-v1',
+    'lepen-passer-tva-zero-panier-alimentation-hygiene-v1',
     'ncho-tva-necessite-energie-v1',
     'villepin-chronique-conserver-tva-reduite-produits-essentiels-v1',
   ],
@@ -8678,9 +8937,14 @@ const additionalAnswers: Record<string, string[]> = {
     'ps-societe-abaisser-age-droit-vote-16-ans-v1',
   ],
   'fiscalite-institutions-monetaires': [
+    'melenchon-pole-bancaire-recourir-refinancement-bce-v1',
+    'melenchon-budget-2027-creer-programmes-de-rachat-souverain-v1',
+    'roussel-pcf-avance-100-milliards-services-publics-v1',
+    'lepen-demander-intervention-bce-cout-emprunt-etats-zone-euro-v1',
     'villepin-chronique-reformer-architecture-financiere-bretton-woods-v1',
   ],
   'europe-paix-israel-palestine': [
+    'melenchon-programme-relancer-diplomatie-paix-resolutions-onu-v1',
     'villepin-chronique-cadre-onu-sortie-impasse-a-gaza-v1',
     'villepin-chronique-conditionner-clauses-favorables-accord-israel-v1',
   ],
@@ -8707,8 +8971,15 @@ const additionalAnswers: Record<string, string[]> = {
   'fiscalite-regles-nouveaux-impots': [
     'hatchikian-supprimer-plus-400-niches-fiscales-v1',
   ],
-  'fiscalite-transactions-financieres': ['hatchikian-ttf-elargie-2-v1'],
+  'fiscalite-transactions-financieres': [
+    'melenchon-budget-2027-augmenter-taxes-sur-crypto-actifs-v1',
+    'melenchon-programme-instaurer-taxe-transactions-financieres-v1',
+    'hatchikian-ttf-elargie-2-v1',
+  ],
   'numerique-vie-privee-donnees': [
+    'melenchon-livre-former-protection-donnees-sensibles-v1',
+    'melenchon-livre-traitement-donnees-consentement-seul-v1',
+    'melenchon-livre-reduire-sous-traitance-traitement-donnees-v1',
     'hatchikian-restreindre-fichiers-croises-v1',
     'hatchikian-autorisation-judiciaire-donnees-biometriques-v1',
     'hatchikian-acces-correction-effacement-donnees-etat-v1',
@@ -8736,12 +9007,112 @@ const additionalAnswers: Record<string, string[]> = {
     'ps-international-renforcer-institutions-palestiniennes-v1',
   ],
   'numerique-souverainete-industrielle': [
-    'glucksmann-plan-europeen-investissement-ia-souveraine-v1',
+    'melenchon-livre-conditionner-aides-entreprises-quantiques-v1',
+    'glucksmann-plan-europeen-investissement-ia-souveraine-v2',
     'attal-video-cloud-logiciels-europeens-v1',
     'attal-video-operateurs-telecoms-europeens-v1',
   ],
   'europe-politique-spatiale': ['attal-video-successeur-ariane-six-v1'],
   'europe-marche-epargne': ['attal-video-union-marches-capitaux-v1'],
+  'fiscalite-objectifs-dette-publique': [
+    'melenchon-budget-2027-reduire-deficit-de-24-7-milliards-v1',
+  ],
+  'travail-statut-microentreprise': [
+    'philippe-ffb-limiter-duree-statut-autoentrepreneur-v1',
+  ],
+  'logement-criteres-attribution-social': [
+    'philippe-ffb-renforcer-maires-attribution-hlm-v1',
+  ],
+  'logement-urbanisme-et-permis': [
+    'attal-ffb-recrire-regles-construction-v1',
+    'roussel-ffb-adapter-normes-btp-outre-mer-v1',
+  ],
+  'institutions-transparence-decisions-publiques': [
+    'retailleau-nov29-publier-gains-ia-services-publics-v1',
+  ],
+  'numerique-temps-ecran-mineurs': [
+    'lisnard-nov29-restrictions-mineurs-pilotage-parents-plateformes-v1',
+  ],
+  'institutions-agences-autorites': [
+    'philippe-nov29-reintegrer-agences-sous-autorite-ministres-v1',
+    'zemmour-knafo-supprimer-organismes-consultatifs-v1',
+  ],
+  'europe-presence-diplomatique': [
+    'retailleau-nov29-normaliser-relations-france-algerie-v1',
+    'melenchon-programme-rejoindre-front-refus-diplomatie-v1',
+    'glucksmann-coordonner-position-europeenne-avant-negociations-trump-v1',
+  ],
+  'travail-vie-professionnelle-famille': [
+    'attal-semaine-quatre-jours-heures-mensuelles-v2',
+  ],
+  'education-financement-prive': [
+    'melenchon-livre-controle-direct-etat-ecoles-privees-sous-contrat-v1',
+    'melenchon-livre-supprimer-subventions-facultatives-investissement-ecoles-privees-v1',
+    'melenchon-livre-malus-financement-etablissements-prives-segregation-v1',
+  ],
+  'sante-indemnites-arrets-travail': [
+    'melenchon-livre-cesser-pressions-prescription-arrets-justifies-v1',
+  ],
+  'social-precarite-alimentaire': [
+    'melenchon-livre-experimenter-securite-sociale-alimentation-v1',
+    'roussel-novembre-bloquer-prix-alimentaires-v1',
+  ],
+  'securite-protection-enfance': [
+    'melenchon-livre-plan-violences-sexuelles-enfants-preconisations-ciivise-v1',
+    'villepin-parquet-national-violences-femmes-enfants-v1',
+  ],
+  'climat-souverainete-alimentaire': [
+    'melenchon-livre-viser-autosuffisance-alimentaire-outre-mer-v1',
+  ],
+  'travail-foncier-industriel': [
+    'lepen-ref-classer-implantations-industrielles-projets-majeurs-v1',
+    'lepen-ref-privilegier-reemploi-friches-industrielles-v1',
+    'attal-ref-dispenser-formalites-projets-emprises-industrielles-v1',
+  ],
+  'europe-defense-commune': [
+    'glucksmann-ref-lier-securite-europe-politique-commerciale-v1',
+    'zemmour-septembre-conserver-dissuasion-avancee-europe-v1',
+  ],
+  'sante-ehpad-qualite': ['roussel-pcf-empecher-privatisation-ehpad-v1'],
+  'travail-rupture-contrat': ['roussel-pcf-droit-preemption-collectivites-v1'],
+  'europe-diplomatie-moyen-orient': [
+    'roussel-sanctionner-francais-installant-colonies-israeliennes-v1',
+    'roussel-interdire-promotion-vente-installation-colonies-israeliennes-v1',
+    'lepen-ecarter-interdiction-survol-avions-americains-conflit-iran-v1',
+  ],
+  'europe-justice-internationale': [
+    'roussel-poursuivre-crimes-guerre-sans-distinction-nationalite-v1',
+  ],
+  'fiscalite-assurance-risque-emeutes': [
+    'dupont-aignan-refuser-taxe-assurances-degats-emeutes-v1',
+  ],
+  'sante-gouvernance-sanitaire': [
+    'dupont-aignan-encadrer-conflits-interets-pouvoir-public-industrie-pharmaceutique-v1',
+  ],
+  'sante-vaccination-organisation': [
+    'dupont-aignan-refuser-obligation-vaccination-hpv-v1',
+  ],
+  'institutions-pouvoir-legislatif': [
+    'roussel-pcf-debat-parlementaire-mission-ukraine-v1',
+  ],
+  'climat-stockage-electricite': [
+    'retailleau-nov29-augmenter-stockage-pompage-montezic-v1',
+  ],
+  'logement-impayes-et-expulsions': [
+    'lepen-maintenir-garantie-visale-financement-retraites-v1',
+  ],
+  'europe-indo-pacifique': [
+    'melenchon-maintenir-politique-chine-unique-dialogue-pekin-v1',
+  ],
+  'climat-politique-energetique': [
+    'melenchon-examiner-revision-contrats-producteurs-renouvelables-v1',
+  ],
+  'numerique-courtiers': [
+    'glucksmann-interdire-vente-donnees-personnelles-plateformes-v1',
+  ],
+  'education-violences-protection-etablissements': [
+    'lepen-jeunes-exclure-auteurs-agressions-scolaires-apres-16-v1',
+  ],
 };
 const scopedComplements: Record<string, Record<string, string>> = {
   'salaires-enseignants': {
@@ -8779,6 +9150,10 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'La priorité dans les achats publics vise à garantir des débouchés aux producteurs. Le prix payé aux exploitations reste à préciser.',
   },
   'education-acces-etudes': {
+    'lepen-publier-criteres-admission-superieur-v1':
+      'L’entretien du 15 octobre traite de la transparence des critères. La vidéo du 14 novembre précise le remplacement de Parcoursup.',
+    'lepen-jeunes-admission-commission-sans-affectation-v1':
+      'La commission proposée interviendrait après l’affectation initiale.',
     'branco-voie-integrer-grandes-ecoles-poles-universitaires-v1':
       'La mesure réorganise les établissements. Les règles générales de candidature sont présentées dans la proposition sur Parcoursup.',
     'branco-voie-integrer-classes-preparatoires-universite-quotas-boursiers-v1':
@@ -8851,6 +9226,12 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le guichet proposé par Renaissance vise les signalements des victimes de cyberattaques.',
   },
   'aide-ukraine': {
+    'lisnard-nov29-ukraine-distinguer-soutien-troupes-combat-v1':
+      'La déclaration précise le périmètre de l’aide. La livraison de matériel militaire figure dans une fiche distincte.',
+    'roussel-pcf-demander-retrait-militaires-francais-ukraine-v1':
+      'La demande porte sur le déploiement de militaires, et non sur la totalité de l’aide française.',
+    'lepen-poursuivre-formation-soldats-ukrainiens-materiel-francais-v1':
+      'La déclaration documente la formation au matériel et le maintien de l’aide humanitaire.',
     'patriotes-projet-porter-initiative-diplomatique-ukraine-moyen-orient-v1':
       'Le volet diplomatique est distinct de la proposition du parti d’arrêter les livraisons d’armes et les versements.',
     'asselineau-consulter-francais-referendum-soutien-ukraine-v1':
@@ -8935,6 +9316,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le projet prévoit des objectifs nationaux et des contrats territoriaux. Le passage ne fixe pas de nouveau quota légal par commune.',
   },
   'places-prison': {
+    'lisnard-nov29-partenariats-etats-places-detention-v1':
+      'Le partenariat évoqué concerne des places déjà disponibles à l’étranger.',
     'roussel-congres-amenager-peines-et-suivre-probation-v1':
       'Le texte propose d’agir sur la surpopulation par l’aménagement des peines et le suivi en probation. Il ne se prononce pas ici sur la construction de places.',
     'melenchon-regulation-carcerale-contraignante-v1':
@@ -9195,6 +9578,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'L’audit concerne les recommandations qui orientent fortement l’accès aux œuvres culturelles.',
   },
   'europe-participation-union': {
+    'melenchon-reexaminer-relation-franco-allemande-v1':
+      'La déclaration porte sur la relation avec l’Allemagne au sein de l’Union européenne.',
     'ps-societe-debat-vote-resolution-avant-conseil-europeen-v1':
       'La mesure organise le contrôle parlementaire sur la politique européenne et extérieure.',
     'tondelier-conseil-europe-etat-de-droit-v1':
@@ -9261,6 +9646,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Benoît Mathieu propose de faire délibérer des citoyens tirés au sort. Il ne décide ni de l’âge de départ ni du montant des pensions.',
   },
   'europe-cooperations-industrielles': {
+    'attal-nov29-droit-commun-europe-affaires-v1':
+      'Le candidat traite du cadre juridique commun aux entreprises et aux banques.',
     'melenchon-programme-reinvestir-cnuced-v1':
       'Le passage identifie l’enceinte dans laquelle le programme veut défendre sa politique de coopération économique.',
     'place-publique-surveiller-investissements-etrangers-secteurs-strategiques-v1':
@@ -9427,6 +9814,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le texte propose un mécanisme de récompense pour les communes. Il ne désigne pas de nouvelle institution de contrôle des dépenses.',
   },
   'fiscalite-depenses-publiques': {
+    'attal-nov29-collectif-budgetaire-debut-quinquennat-v1':
+      'La proposition porte sur le calendrier législatif de la trajectoire budgétaire.',
     'retailleau-lci-collectif-budgetaire-ete-election-v1':
       'Cette proposition précise le calendrier du premier ajustement budgétaire. La trajectoire de dépenses figure dans les mesures budgétaires du candidat.',
     'hatchikian-loi-annuelle-souverainete-budgetaire-v1':
@@ -9463,6 +9852,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le parti prévoit une aide pour remplacer les véhicules polluants. Le document ne réserve pas cette aide à l’achat d’un véhicule électrique.',
   },
   'securite-justice-mineurs': {
+    'lisnard-nov29-lever-excuse-minorite-pour-tous-crimes-v1':
+      'Cette déclaration du candidat vise tous les crimes. La fiche de programme du parti propose une inversion du principe dès 13 ans.',
     'darboux-mediation-sociale-quartiers-v1':
       'La médiation proposée vise les conflits du quartier, y compris avant toute procédure pénale.',
     'saforcada-charte-parcours-intensifs-remobilisation-mineurs-v1':
@@ -9555,6 +9946,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le passage relève du contrôle de l’assurance maladie et ne réorganise pas la prise en charge par les hôpitaux.',
   },
   'education-vie-scolaire': {
+    'glucksmann-relancer-colonies-vacances-v1':
+      'La déclaration concerne un dispositif de vacances et de vie collective pour les enfants.',
     'becht-chapitre-7-simplifier-encadrement-activites-jeunesse-v1':
       'Le passage porte sur l’accompagnement des jeunes hors de l’école.',
     'branco-voie-democratiser-acces-installations-sportives-v1':
@@ -9609,6 +10002,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le livret cible les données des équipements et exploitations agricoles. Il ne précise pas les règles de partage entre administrations et entreprises.',
   },
   'securite-organisation-justice': {
+    'philippe-nov29-simplifier-code-penal-v1':
+      'La proposition porte sur le contenu du droit pénal dans une discussion sur le fonctionnement de la justice.',
     'herlin-procedures-judiciaires-gestion-covid-v1':
       'Le programme demande des suites judiciaires sur la gestion sanitaire sans proposer de réorganisation de la justice.',
     'mlekuz-inviter-constituante-garantir-independance-justice-v1':
@@ -9721,10 +10116,16 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Cette mesure porte sur la coordination des secours en crise sanitaire.',
   },
   'education-enseignement-professionnel': {
+    'lepen-ouvrir-filieres-professionnelles-prepas-grandes-ecoles-v1':
+      'Le passage porte sur les parcours professionnels dans le supérieur.',
+    'attal-nov29-permis-apprentis-aide-financement-v1':
+      'L’aide vise la mobilité des apprentis.',
     'saforcada-charte-moderniser-plateaux-voie-technologique-v1':
       'La mesure vise la voie technologique et ses liens avec la formation aux métiers.',
   },
   'europe-defense-moyens': {
+    'melenchon-etudier-systemes-defense-complementaires-dissuasion-v1':
+      'La déclaration énonce une piste d’étude en complément de la dissuasion.',
     'melenchon-programme-refuser-infrastructures-logistiques-aux-belligerants-guerres-illegales-v1':
       'Le passage précise les moyens de soutien militaire et logistique que la France refuserait.',
     'asselineau-maintenir-dissuasion-strictement-nationale-v1':
@@ -10013,12 +10414,18 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le communiqué vise les aides agricoles sans préciser les dispositifs concernés.',
   },
   'institutions-organisation-scrutin': {
+    'lisnard-nov29-decaler-second-tour-apres-premier-mai-v1':
+      'La prise de parole porte sur le calendrier du scrutin.',
     'glucksmann-revoir-date-election-presidentielle-autour-premier-mai-v1':
       'La position porte sur le calendrier de la présidentielle.',
   },
   'europe-marche-epargne': {
     'attal-video-systemes-paiement-europeens-v1':
       'Le candidat traite des infrastructures de paiement dans le cadre de son projet économique européen.',
+  },
+  'institutions-normes-evaluation': {
+    'glucksmann-limiter-ajouts-normes-europeennes-constructeurs-v1':
+      'La déclaration donne un principe de transposition avec examen au cas par cas.',
   },
 };
 const searchTerms: Record<string, string> = {
@@ -10053,6 +10460,9 @@ export const questionAnswerAliases: Record<string, string[]> = {
     'fusion des caisses de retraite',
     'organisation des caisses de retraite',
     'part des retraites financée par la solidarité nationale',
+    'confier la gestion des retraites aux partenaires sociaux',
+    'pilotage des retraites par les partenaires sociaux',
+    'qui gérerait les caisses de retraite',
   ],
   'climat-restrictions-publicite': [
     'publicité et écologie',
@@ -10233,7 +10643,13 @@ export const questionAnswerAliases: Record<string, string[]> = {
     'production d’électricité nucléaire',
   ],
   'climat-avenir-eolien': ['nouvelles éoliennes', 'développement de l’éolien'],
-  'climat-prix-energie': ['prix de l’énergie', 'prix de l’électricité'],
+  'climat-prix-energie': [
+    'prix de l’énergie',
+    'prix de l’électricité',
+    'suspendre les CEE pendant six mois',
+    'certificats d’économies d’énergie sur les carburants',
+    'baisser le prix du carburant avec les CEE',
+  ],
   'sante-remboursement-soins': [
     'remboursement des soins',
     'reste à charge en santé',
@@ -10347,6 +10763,39 @@ export const questionAnswerAliases: Record<string, string[]> = {
   'education-arts-et-culture': [
     'éveil musical des enfants',
     'pour l’éveil musical des enfants',
+  ],
+  'fiscalite-tva-consommation': [
+    'TVA sur les matériaux biosourcés',
+    'TVA pour les matériaux biosourcés dans le bâtiment',
+    'taux de TVA sur les matériaux de construction biosourcés',
+  ],
+  'logement-performance-energetique': [
+    'supprimer MaPrimeRénov’ et l’Anah',
+    'MaPrimeRénov et l’Agence nationale de l’habitat',
+    'avenir de MaPrimeRénov et de l’Anah',
+  ],
+  'travail-foncier-industriel': [
+    'statut pour les nouvelles implantations industrielles',
+    'quel statut propose-t-elle pour les nouvelles implantations industrielles',
+    'projets d’intérêt national majeur pour les usines',
+    'statut des implantations industrielles',
+    'formalités pour les travaux sur une friche industrielle',
+  ],
+  'logement-financement-propriete': [
+    'crédit immobilier d’un ex-conjoint après une séparation',
+    'pour le crédit immobilier d’un ex-conjoint après une séparation',
+    'prendre le relais du crédit d’un ex-conjoint',
+    'financer le logement après une séparation',
+  ],
+  'education-sport': [
+    'sur le sport à l’école à Béziers',
+    'sport à l’école',
+    'augmenter le sport à l’école',
+    'plus de sport à l’école',
+  ],
+  'fiscalite-pole-public-bancaire': [
+    'pôle public bancaire',
+    'organisation du pôle public bancaire',
   ],
 };
 const definitions: Definition[] = [

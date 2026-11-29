@@ -52,6 +52,47 @@ func TestPublishedProgrammeNumeriqueBranco(t *testing.T) {
 	}
 }
 
+func TestPublishedProposalsWithSpecificWording(t *testing.T) {
+	data := &store{root: publishedSite(t)}
+	corpus, err := data.load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := corpus.byID["riner-augmenter-sport-ecole"]; !ok {
+		t.Skip("édition antérieure à la prise de parole de Béziers")
+	}
+	h := handler(data, openUsage(t.TempDir(), time.Now()))
+	for _, tc := range []struct{ question, measureID, author, sourceID string }{
+		{"Que propose Riner pour augmenter le sport à l’école ?", "riner-augmenter-sport-ecole", "Teddy Riner", "riner-parisien-beziers-sport-ecole-20261127"},
+		{"Quelle TVA sur les matériaux biosourcés propose Fabien Roussel ?", "roussel-ffb-tva-materiaux-biosources", "Fabien Roussel", "roussel-ffb-20261119-ffb-tva-materiaux-biosources"},
+		{"Que propose Gabriel Attal pour le crédit immobilier d’un ex-conjoint après une séparation ?", "attal-ffb-organisme-logement-relais-part-exconjoint", "Gabriel Attal", "ffb-20261119-attal-3796s"},
+		{"Quel statut Marine Le Pen propose-t-elle pour les nouvelles implantations industrielles ?", "lepen-ref-classer-implantations-industrielles-projets-majeurs", "Marine Le Pen", "ref2026-lepen-3708s"},
+	} {
+		t.Run(tc.measureID, func(t *testing.T) {
+			out := answerThroughTransports(t, h, tc.question, corpus.commit)
+			raw, err := json.Marshal(out.Data)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var answer documentaryAnswer
+			if err := json.Unmarshal(raw, &answer); err != nil {
+				t.Fatal(err)
+			}
+			for _, item := range answer.Results {
+				if item.ID != tc.measureID || item.Author != tc.author || item.Version == "" {
+					continue
+				}
+				for _, source := range item.Sources {
+					if source.ID == tc.sourceID && source.Passage != "" && strings.HasPrefix(source.URL, "https://") {
+						return
+					}
+				}
+			}
+			t.Fatalf("fiche ou citation absente pour %q (%s)", tc.question, answer.State)
+		})
+	}
+}
+
 func TestPublishedProgrammesCandidatsPrioritaires(t *testing.T) {
 	data := &store{root: publishedSite(t)}
 	corpus, err := data.load()
