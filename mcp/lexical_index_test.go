@@ -15,7 +15,7 @@ func TestLexicalIndexKeepsCandidates(t *testing.T) {
 		{body: []string{"prix"}},
 	}
 	measures := []measure{
-		{Candidate: "a", Theme: "transport", Scope: "campagne"},
+		{Candidate: "a", Theme: "transport", SecondaryThemes: []string{"numerique"}, Scope: "campagne"},
 		{Candidate: "b", Theme: "energie", Scope: "parti"},
 		{Candidate: "a", Theme: "energie", Scope: "archive"},
 		{Candidate: "b", Theme: "transport", Scope: "campagne"},
@@ -33,6 +33,7 @@ func TestLexicalIndexKeepsCandidates(t *testing.T) {
 		{"micro", searchArgs{}, []int{0, 1}},
 		{"micro hydrogene", searchArgs{}, []int{0, 1}},
 		{"micro", searchArgs{Theme: "energie"}, []int{1, 2}},
+		{"micro", searchArgs{Theme: "numerique"}, []int{0}},
 		{"hydrogene", searchArgs{}, []int{0, 2}},
 		{"hydrogene", searchArgs{Candidate: "inconnu"}, nil},
 		{"hydrogene", searchArgs{Scope: "archive"}, []int{2}},

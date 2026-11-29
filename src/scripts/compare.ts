@@ -33,6 +33,20 @@ interface QuestionReading {
   positions?: { label: string; versions: string[] }[];
   related?: { label: string; href: string };
 }
+function matchesTheme(
+  measure: {
+    theme: string;
+    secondaryThemes?: string[];
+    digitalTopic?: string;
+  },
+  theme: string,
+) {
+  return (
+    measure.theme === theme ||
+    measure.secondaryThemes?.includes(theme) ||
+    (theme === 'numerique' && Boolean(measure.digitalTopic))
+  );
+}
 const coverageLabels: Record<string, string> = {
   mesure: 'Proposition de campagne',
   declaration: 'Déclaration publique',
@@ -288,7 +302,7 @@ function start() {
       : data.measures.filter(
           (measure) =>
             active.includes(measure.candidate) &&
-            measure.theme === themeId &&
+            matchesTheme(measure, themeId) &&
             (measure.scope !== 'archive' || includeArchives),
         );
     const approaches = el('ul');
@@ -361,7 +375,7 @@ function start() {
         const old = data.measures.some(
           (measure) =>
             measure.candidate === id &&
-            measure.theme === themeId &&
+            matchesTheme(measure, themeId) &&
             measure.scope === 'archive',
         );
         body.append(
@@ -412,7 +426,7 @@ function start() {
           data.measures.some(
             (measure) =>
               measure.candidate === id &&
-              measure.theme === subjectTheme.value &&
+              matchesTheme(measure, subjectTheme.value) &&
               measure.scope !== 'archive',
           )
         ) {

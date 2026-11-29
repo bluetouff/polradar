@@ -4666,6 +4666,13 @@ const additionalAnswers: Record<string, string[]> = {
     'groupe-rn-supprimer-communautes-professionnelles-sante-v1',
     'lisnard-communautes-soignantes-echelle-anciens-cantons-v1',
     'patriotes-centres-soins-non-vitaux-v2',
+    'groupe-rn-acces-direct-specialistes-v1',
+    'lisnard-sante-acces-direct-v2',
+    'melenchon-pharmacies-publiques-communautaires-v1',
+    'melenchon-ipa-salaries-centres-sante-v1',
+    'zemmour-petites-infections-infirmiers-pharmaciens-v1',
+    'roussel-ess-centres-de-sante-cooperatifs-v1',
+    'dupont-aignan-organiser-des-consultations-itinerantes-vers-les-zones-sous-dotees-v1',
   ],
   'sante-installation-medecins': [
     'retailleau-faciliter-reprise-exercice-medecins-retraites-v1',
@@ -4685,6 +4692,7 @@ const additionalAnswers: Record<string, string[]> = {
     'dlf-bourse-medecins-zones-sous-dotees-v1',
     'branco-sante-implantation-medicale-v1',
     'melenchon-guichet-installation-soignants-v1',
+    'lisnard-sante-prelevements-cabinets-sous-denses-v1',
   ],
   'sante-remboursement-soins': [
     'villepin-clarifier-partage-assurance-maladie-complementaires-v1',
@@ -4723,6 +4731,12 @@ const additionalAnswers: Record<string, string[]> = {
     'branco-sante-assurance-unique-v1',
     'branco-remboursement-soins-dentaires-v1',
     'branco-remboursement-psychologues-examen-national-v1',
+    'melenchon-supprimer-franchises-medicales-v1',
+    'melenchon-mettre-fin-aux-depassements-dhonoraires-dans-le-secteur-conventionne-v1',
+    'melenchon-rembourser-integralement-les-soins-de-transition-v1',
+    'ps-maintenir-temporairement-le-remboursement-apres-le-depart-du-medecin-traitant-v1',
+    'villepin-rembourser-lactivite-physique-adaptee-prescrite-v1',
+    'dupont-aignan-retablir-le-remboursement-de-lhomeopathie-v1',
   ],
   'institutions-declenchement-referendum': [
     'hatchikian-ric-communal-departemental-v1',
@@ -5832,6 +5846,20 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-financement-global-pluriannuel-hopitaux-v1',
     'dubuisson-paiement-direct-medecins-v1',
     'delmur-medecine-complementaire-v1',
+    'groupe-rn-effectifs-administratifs-hopitaux-v1',
+    'groupe-rn-mutualiser-achats-hopitaux-reduire-hospitalisations-evitables-v1',
+    'melenchon-sante-financement-hopital-v1',
+    'melenchon-gouvernance-collegiale-hopitaux-v1',
+    'melenchon-reserve-lits-hopital-20-v1',
+    'lisnard-maires-conseils-hopitaux-v2',
+    'lisnard-contrats-locaux-autonomie-directions-hopitaux-v1',
+    'ps-confier-la-direction-de-chaque-hopital-public-a-un-binome-v1',
+    'philippe-hopitaux-recrutements-investissements-v1',
+    'philippe-publiques-qualite-hopitaux-cliniques-v1',
+    'villepin-permettre-aux-hopitaux-publics-volontaires-de-passer-au-statut-despic-v1',
+    'dupont-aignan-associer-a-parite-directions-et-soignants-a-la-gouvernance-de-lhopital-public-v1',
+    'dupont-aignan-remplacer-la-tarification-hospitaliere-a-lacte-par-un-financement-multicritere-v1',
+    'dupont-aignan-faire-reprendre-la-totalite-de-la-dette-hospitaliere-par-letat-v1',
   ],
   'fiscalite-biens-et-credits-publics': [
     'hatchikian-reduire-parc-immobilier-etat-dix-pour-cent-v1',
@@ -6197,6 +6225,10 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-financement-prevention-sante-hors-ondam-annuel-v1',
     'lisnard-supprimer-certificat-sport-loisir-v1',
     'lepen-associer-buralistes-regles-vape-v1',
+    'melenchon-lancer-un-plan-de-prevention-depistage-et-traitement-du-vih-v1',
+    'philippe-prevention-sante-femmes-v1',
+    'philippe-nutri-score-obligatoire-v1',
+    'villepin-prevention-depenses-v1',
   ],
   'securite-enquetes-et-trafics': [
     'hatchikian-ase-dossiers-enfants-disparus-v1',
@@ -8016,6 +8048,9 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-lits-pedopsychiatrie-360-v1',
     'villepin-proposer-aux-jeunes-des-rendez-vous-de-sante-mentale-a-des-ages-cles-v1',
     'renaissance-regalien-entretien-psychologique-jdc-v1',
+    'philippe-donner-acces-a-des-interlocuteurs-de-confiance-pour-la-sante-mentale-a-lecole-v1',
+    'melenchon-rembourser-la-psychotherapie-aux-moins-de-26-ans-v1',
+    'melenchon-plan-ouvrir-centres-medico-psycho-pedagogiques-v1',
   ],
   'securite-cybercriminalite': [
     'tondelier-livret-sanction-plateformes-profit-exploitation-mineur-v1',
@@ -8089,6 +8124,12 @@ const additionalAnswers: Record<string, string[]> = {
     'branco-voie-reformer-prescription-et-tarifs-medicaments-v1',
     'branco-voie-reprimer-penalement-conflits-interets-laboratoires-v1',
     'reconquete-relocaliser-medicaments-essentiels-v1',
+    'melenchon-interdire-la-publicite-sur-les-medicaments-et-les-visites-de-promotion-medica-v1',
+    'ps-relocaliser-la-production-de-generiques-dans-un-pole-commun-du-medicament-v1',
+    'philippe-medicaments-production-essais-v1',
+    'roussel-congres-pole-public-medicament-v1',
+    'dupont-aignan-rendre-publics-les-criteres-de-fixation-du-prix-des-medicaments-v1',
+    'dupont-aignan-fixer-un-seuil-national-de-fabrication-pour-certains-principes-actifs-strategi-v1',
   ],
   'institutions-normes-evaluation': [
     'attal-ref-etendre-procedures-rapides-exemple-notre-dame-v1',
@@ -8344,6 +8385,7 @@ const additionalAnswers: Record<string, string[]> = {
     'ps-urgences-psychiatriques-v1',
     'reconquete-rouvrir-services-hospitaliers-proximite-v1',
     'melenchon-creer-dispositifs-crise-psychiatrique-v1',
+    'philippe-former-population-premiers-secours-v1',
   ],
   'fiscalite-epargne': [
     'melenchon-pole-bancaire-centraliser-80-pour-cent-epargne-reglementee-v1',
@@ -8629,6 +8671,7 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-livre-ivg-choix-methode-suppression-double-clause-conscience-v1',
     'tondelier-sante-reproductive-choix-methode-ivg-v1',
     'melenchon-ruralites-consultations-itinerantes-ivg-v1',
+    'melenchon-garantir-avortement-ensemble-ue-v1',
   ],
   'climat-littoraux': [
     'tondelier-solutions-naturelles-protection-cotes-v1',
@@ -8729,6 +8772,9 @@ const additionalAnswers: Record<string, string[]> = {
     'tondelier-sante-reproductive-transport-et-hebergement-soins-reproductifs-v1',
     'tondelier-sante-reproductive-handicap-acces-reproductif-v1',
     'tondelier-sante-reproductive-financement-etat-pmi-v1',
+    'melenchon-organiser-un-service-public-de-prevention-perinatale-v1',
+    'ps-egalite-rendre-accueil-perinatal-accessible-handicap-v1',
+    'villepin-proposer-trois-rendez-vous-de-prevention-aux-futurs-et-jeunes-parents-v1',
   ],
   'sante-expositions-environnementales': [
     'ps-securites-score-sante-substances-toxiques-v1',
@@ -8745,6 +8791,9 @@ const additionalAnswers: Record<string, string[]> = {
     'tondelier-sante-environnementale-indemnisation-action-groupe-pollution-v1',
     'tondelier-sante-environnementale-evaluation-independante-reach-v1',
     'tondelier-sante-environnementale-classes-neurotoxicite-pollinisateurs-v1',
+    'melenchon-creer-un-fonds-pour-les-victimes-du-chlordecone-v1',
+    'melenchon-maladies-chroniques-pollutions-v1',
+    'melenchon-formation-maladies-environnementales-v1',
   ],
   'travail-sante-au-travail': [
     'melenchon-livre-conditions-travail-forestiers-v1',
@@ -8763,6 +8812,9 @@ const additionalAnswers: Record<string, string[]> = {
   ],
   'sante-prevention-pandemies': [
     'tondelier-sante-environnementale-reseau-alerte-medecins-veterinaires-v1',
+    'melenchon-requisitionner-la-production-de-materiel-sanitaire-en-cas-de-pandemie-v1',
+    'melenchon-etendre-licence-office-brevets-pandemies-v1',
+    'dupont-aignan-constituer-des-stocks-publics-permanents-dequipements-sanitaires-v1',
   ],
   'institutions-transparence-probite': [
     'retailleau-2026-ministres-rendre-compte-trimestriellement-v1',
@@ -8813,6 +8865,9 @@ const additionalAnswers: Record<string, string[]> = {
     'tondelier-sante-reproductive-autoriser-dpi-a-v1',
     'tondelier-sante-reproductive-autoriser-ropa-v1',
     'tondelier-sante-reproductive-autoriser-amp-post-mortem-v1',
+    'melenchon-ouvrir-davantage-de-centres-consacres-a-la-pma-v1',
+    'melenchon-organiser-a-lechelle-nationale-la-gestion-des-dons-de-gametes-v1',
+    'melenchon-feminisme-autoriser-diagnostic-preimplantatoire-aneuploidies-v1',
   ],
   'climat-hydrogene': [
     'saforcada-charte-reserver-hydrogene-bas-carbone-usages-difficiles-electrifier-v1',
@@ -8869,6 +8924,12 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-plan-indexation-tarifs-infirmiers-inflation-v1',
     'tondelier-recruter-7500-infirmiers-scolaires-v1',
     'place-publique-encourager-exercice-mixte-hopital-ville-v1',
+    'melenchon-revalorisation-salaires-soins-v1',
+    'melenchon-titulariser-contractuels-hopital-v1',
+    'lisnard-remuneration-responsabilites-soignants-v2',
+    'lisnard-passerelles-emploi-public-prive-v1',
+    'dupont-aignan-ameliorer-la-couverture-maternite-des-professionnelles-de-sante-v1',
+    'dupont-aignan-simplifier-et-dematerialiser-les-demarches-des-medecins-v1',
   ],
   'education-outils-numeriques-scolaires': [
     'tondelier-referents-numeriques-educatifs-v1',
@@ -8952,8 +9013,16 @@ const additionalAnswers: Record<string, string[]> = {
   ],
   'sante-prevention-suicide-addictions': [
     'melenchon-plan-soutien-centres-addictologie-equipes-mobiles-v1',
+    'groupe-rn-supprimer-salles-consommation-moindre-risque-v1',
+    'melenchon-salles-consommation-moindre-risque-v1',
+    'melenchon-financer-la-reduction-des-risques-dans-les-festivals-et-concerts-v1',
+    'ps-creer-un-plan-de-prise-en-charge-des-nouvelles-addictions-chez-les-jeunes-v1',
+    'philippe-prevention-addictions-v1',
   ],
-  'sante-ia-decision-clinique': ['melenchon-plan-transparence-ia-soins-v1'],
+  'sante-ia-decision-clinique': [
+    'melenchon-plan-transparence-ia-soins-v1',
+    'philippe-assistant-medical-ia-gratuit-v1',
+  ],
   'travail-reprise-entreprise-salaries': [
     'melenchon-programme-droit-preemption-reprise-entreprise-cooperative-salaries-v1',
     'roussel-ess-preemption-salaries-cooperative-v1',
@@ -9088,6 +9157,7 @@ const additionalAnswers: Record<string, string[]> = {
   ],
   'sante-indemnites-arrets-travail': [
     'melenchon-livre-cesser-pressions-prescription-arrets-justifies-v1',
+    'philippe-controler-arrets-maladie-sur-signalement-v1',
   ],
   'social-precarite-alimentaire': [
     'melenchon-livre-experimenter-securite-sociale-alimentation-v1',
@@ -9109,7 +9179,11 @@ const additionalAnswers: Record<string, string[]> = {
     'glucksmann-ref-lier-securite-europe-politique-commerciale-v1',
     'zemmour-septembre-conserver-dissuasion-avancee-europe-v1',
   ],
-  'sante-ehpad-qualite': ['roussel-pcf-empecher-privatisation-ehpad-v1'],
+  'sante-ehpad-qualite': [
+    'roussel-pcf-empecher-privatisation-ehpad-v1',
+    'melenchon-fixer-un-minimum-de-personnel-au-chevet-des-residents-en-ehpad-v1',
+    'dupont-aignan-augmenter-les-effectifs-daide-et-daccompagnement-dans-les-ehpad-v1',
+  ],
   'travail-rupture-contrat': ['roussel-pcf-droit-preemption-collectivites-v1'],
   'europe-diplomatie-moyen-orient': [
     'roussel-sanctionner-francais-installant-colonies-israeliennes-v1',
@@ -9124,9 +9198,15 @@ const additionalAnswers: Record<string, string[]> = {
   ],
   'sante-gouvernance-sanitaire': [
     'dupont-aignan-encadrer-conflits-interets-pouvoir-public-industrie-pharmaceutique-v1',
+    'zemmour-supprimer-agences-regionales-sante-v1',
+    'dupont-aignan-integrer-sante-publique-france-au-ministere-de-la-sante-v1',
   ],
   'sante-vaccination-organisation': [
     'dupont-aignan-refuser-obligation-vaccination-hpv-v1',
+    'philippe-vaccination-grippe-ehpad-v1',
+    'philippe-vaccination-papillomavirus-v1',
+    'ps-rendre-la-vaccination-obligatoire-pour-les-soignants-au-contact-de-personnes-fragile-v1',
+    'lisnard-ne-sante-vaccination-depistage-proximite-v1',
   ],
   'institutions-pouvoir-legislatif': [
     'roussel-pcf-debat-parlementaire-mission-ukraine-v1',
@@ -9160,6 +9240,10 @@ const additionalAnswers: Record<string, string[]> = {
   ],
   'securite-fichiers-et-effacement': [
     'retailleau-rapprocher-fichiers-justice-police-gendarmerie-v1',
+  ],
+  'sante-fraude-assurance-maladie': [
+    'lisnard-carte-vitale-biometrique-controle-fraudes-v1',
+    'lepen-contre-budget-detecter-fraude-factures-sante-v1',
   ],
 };
 const scopedComplements: Record<string, Record<string, string>> = {
@@ -9462,6 +9546,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'L’entretien date de janvier 2025 et précède l’adoption de la loi du 18 août 2026. Il documente une position dans le débat antérieur.',
     'saforcada-referendum-fin-de-vie-v1':
       'David Saforcada propose un débat et un référendum sur la fin de vie. La charte n’indique pas quelle modification apporter à la loi.',
+    'villepin-garantir-une-unite-de-soins-palliatifs-et-une-maison-daccompagnement-par-depart-v1':
+      'La proposition concerne l’accès territorial aux soins palliatifs et aux structures d’accompagnement. Elle ne précise pas de droit à l’aide à mourir.',
   },
   'mobilite-territoires': {
     'attal-nov28-leasing-electrique-premiere-ligne-v1':
@@ -10605,6 +10691,15 @@ export const questionAnswerAliases: Record<string, string[]> = {
     'expérimentation animale',
     'recherche sans expérimentation animale',
   ],
+  'sante-vaccination-organisation': [
+    'organisation de la vaccination',
+    'vaccination contre les papillomavirus',
+    'vaccination contre le papillomavirus',
+  ],
+  'sante-ia-decision-clinique': [
+    'ia dans les décisions de soin',
+    'intelligence artificielle dans les décisions de soin',
+  ],
   'institutions-voile-espace-public': [
     'voile dans l’espace public',
     'port du voile dans l’espace public',
@@ -11047,8 +11142,36 @@ export const questions = definitions.map((q) => {
 });
 if (new Set(questions.map((q) => q.id)).size !== questions.length)
   throw new Error('Identifiant de question dupliqué');
+
+type Question = (typeof questions)[number];
+const questionsByMeasure = new Map<string, Set<Question>>();
+const questionsByVersion = new Map<
+  string,
+  { measureId: string; questions: Set<Question> }
+>();
+for (const question of questions) {
+  for (const { measure, version } of [
+    ...question.entries,
+    ...question.complements,
+  ]) {
+    const measureQuestions =
+      questionsByMeasure.get(measure.id) ?? new Set<Question>();
+    measureQuestions.add(question);
+    questionsByMeasure.set(measure.id, measureQuestions);
+    const linked = questionsByVersion.get(version.id) ?? {
+      measureId: measure.id,
+      questions: new Set<Question>(),
+    };
+    linked.questions.add(question);
+    questionsByVersion.set(version.id, linked);
+  }
+}
+
 export function questionsForMeasure(id: string) {
-  return questions.filter((q) =>
-    [...q.entries, ...q.complements].some((e) => e.measure.id === id),
-  );
+  return [...(questionsByMeasure.get(id) ?? [])];
+}
+
+export function questionsForMeasureVersion(id: string, versionId: string) {
+  const linked = questionsByVersion.get(versionId);
+  return linked?.measureId === id ? [...linked.questions] : [];
 }

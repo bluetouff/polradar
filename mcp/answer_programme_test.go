@@ -52,6 +52,55 @@ func TestPublishedProgrammeNumeriqueBranco(t *testing.T) {
 	}
 }
 
+func TestPublishedMeasureDiscovery(t *testing.T) {
+	data := &store{root: publishedSite(t)}
+	corpus, err := data.load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(corpus.SearchThemes) == 0 {
+		t.Skip("édition antérieure aux thèmes transversaux")
+	}
+	for _, tc := range []struct{ candidate, theme, query, id string }{
+		{"zemmour", "numerique", "liberté d’expression", "zemmour-suppression-arcom"},
+		{"melenchon", "agriculture", "OGM", "melenchon-ogm-ntg"},
+	} {
+		value, empty, err := corpus.search(searchArgs{
+			Query: tc.query, Candidate: tc.candidate, Theme: tc.theme, Limit: maxSearchLimit,
+		})
+		if err != nil || empty {
+			t.Fatalf("recherche %s/%s : %v, %v", tc.candidate, tc.theme, value, err)
+		}
+		found := false
+		for _, row := range value.(map[string]any)["resultats"].([]map[string]any) {
+			if row["id"] == tc.id && row["theme"] != tc.theme && row["urlVersion"] != nil && row["source"] != nil {
+				found = true
+				break
+			}
+		}
+		if !found {
+			t.Errorf("la fiche %s doit conserver sa classification et sa citation dans le thème %s", tc.id, tc.theme)
+		}
+	}
+	h := handler(data, openUsage(t.TempDir(), time.Now()))
+	const question = "Que propose Édouard Philippe sur la vaccination contre les papillomavirus ?"
+	out := answerThroughTransports(t, h, question, corpus.commit)
+	raw, err := json.Marshal(out.Data)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var answer documentaryAnswer
+	if err := json.Unmarshal(raw, &answer); err != nil {
+		t.Fatal(err)
+	}
+	for _, item := range answer.Results {
+		if item.ID == "philippe-vaccination-papillomavirus" && item.Author == "Édouard Philippe" && item.Version != "" && len(item.Sources) > 0 && item.Sources[0].Passage != "" {
+			return
+		}
+	}
+	t.Fatalf("réponse sourcée introuvable pour %q : %+v", question, answer.Results)
+}
+
 func TestPublishedProposalsWithSpecificWording(t *testing.T) {
 	data := &store{root: publishedSite(t)}
 	corpus, err := data.load()

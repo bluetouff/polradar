@@ -49,26 +49,28 @@ type reference struct {
 	Fragment string `json:"fragment,omitempty"`
 }
 type measure struct {
-	ID             string            `json:"id"`
-	Title          string            `json:"title"`
-	Description    string            `json:"description"`
-	Candidate      string            `json:"candidate"`
-	DisplayAuthor  string            `json:"displayAuthor"`
-	Theme          string            `json:"theme"`
-	DigitalTopic   string            `json:"digitalTopic,omitempty"`
-	Scope          string            `json:"scope"`
-	Edition        string            `json:"edition"`
-	Checked        string            `json:"checked"`
-	Revision       int               `json:"revision"`
-	SourceRefs     []reference       `json:"sourceRefs"`
-	Metrics        []json.RawMessage `json:"metrics"`
-	Amounts        []json.RawMessage `json:"amounts"`
-	Beneficiaries  *string           `json:"beneficiaries"`
-	Timing         *string           `json:"timing"`
-	Financing      *string           `json:"financing"`
-	BudgetEntryIDs []string          `json:"budgetEntryIds"`
-	VoteCaseIDs    []string          `json:"voteCaseIds"`
-	EvolutionIDs   []string          `json:"evolutionIds"`
+	ID              string            `json:"id"`
+	Title           string            `json:"title"`
+	Description     string            `json:"description"`
+	Candidate       string            `json:"candidate"`
+	DisplayAuthor   string            `json:"displayAuthor"`
+	Theme           string            `json:"theme"`
+	SecondaryThemes []string          `json:"secondaryThemes,omitempty"`
+	DiscoveryTerms  []string          `json:"discoveryTerms,omitempty"`
+	DigitalTopic    string            `json:"digitalTopic,omitempty"`
+	Scope           string            `json:"scope"`
+	Edition         string            `json:"edition"`
+	Checked         string            `json:"checked"`
+	Revision        int               `json:"revision"`
+	SourceRefs      []reference       `json:"sourceRefs"`
+	Metrics         []json.RawMessage `json:"metrics"`
+	Amounts         []json.RawMessage `json:"amounts"`
+	Beneficiaries   *string           `json:"beneficiaries"`
+	Timing          *string           `json:"timing"`
+	Financing       *string           `json:"financing"`
+	BudgetEntryIDs  []string          `json:"budgetEntryIds"`
+	VoteCaseIDs     []string          `json:"voteCaseIds"`
+	EvolutionIDs    []string          `json:"evolutionIds"`
 }
 type edition struct {
 	ID        string  `json:"id"`
@@ -86,12 +88,13 @@ type catalog struct {
 		Updated string `json:"corpusUpdated"`
 		Edition string `json:"edition"`
 	} `json:"meta"`
-	Candidates []candidate
-	Themes     []theme
-	Sources    []source
-	Measures   []measure
-	Versions   []edition
-	Polls      []record
+	Candidates   []candidate
+	Themes       []theme
+	SearchThemes []theme `json:"searchThemes,omitempty"`
+	Sources      []source
+	Measures     []measure
+	Versions     []edition
+	Polls        []record
 }
 type snapshot struct {
 	contract    *dataContract
@@ -186,6 +189,13 @@ func (s *store) load() (*snapshot, error) {
 	for _, v := range c.Themes {
 		themes[v.ID] = v.Label
 	}
+	searchThemes := make(map[string]string, len(c.SearchThemes))
+	for _, v := range c.SearchThemes {
+		if v.ID == "" || v.Label == "" || searchThemes[v.ID] != "" {
+			return nil, invalidCorpus
+		}
+		searchThemes[v.ID] = v.Label
+	}
 	sort.Slice(c.Measures, func(i, j int) bool { return c.Measures[i].ID < c.Measures[j].ID })
 	c.lexical = make([]lexicalRecord, len(c.Measures))
 	c.searchIndex = newLexicalIndex()
@@ -197,6 +207,13 @@ func (s *store) load() (*snapshot, error) {
 			if _, ok := c.bySource[ref.SourceID]; !ok {
 				return nil, invalidCorpus
 			}
+		}
+		seenThemes := map[string]bool{m.Theme: true}
+		for _, secondary := range m.SecondaryThemes {
+			if searchThemes[secondary] == "" || seenThemes[secondary] {
+				return nil, invalidCorpus
+			}
+			seenThemes[secondary] = true
 		}
 		c.byID[m.ID] = i
 		c.lexical[i] = indexRecord(m, names[m.Candidate], themes[m.Theme])
@@ -256,7 +273,7 @@ func (c *snapshot) card(m measure) map[string]any {
 			break
 		}
 	}
-	return map[string]any{
+	row := map[string]any{
 		"id":                  m.ID,
 		"titre":               m.Title,
 		"auteur":              m.DisplayAuthor,
@@ -272,6 +289,10 @@ func (c *snapshot) card(m measure) map[string]any {
 		"urlVersion":          revision,
 		"source":              c.cited(m.SourceRefs[0]),
 	}
+	if len(m.SecondaryThemes) > 0 {
+		row["themesSecondaires"] = m.SecondaryThemes
+	}
+	return row
 }
 
 func nullable(s string) *string {
@@ -305,7 +326,7 @@ type searchArgs struct {
 	ExpectedRevision string `json:"expectedRevision,omitempty" jsonschema:"Révision du site renvoyée par la première page."`
 	Query            string `json:"query,omitempty" jsonschema:"Mots à rechercher ou question courte sur une proposition, jusqu’à 160 caractères."`
 	Candidate        string `json:"candidate,omitempty" jsonschema:"Identifiant de la candidature associée, à retrouver avec polradar_candidates."`
-	Theme            string `json:"theme,omitempty" jsonschema:"Identifiant d’un thème, disponible via polradar_corpus."`
+	Theme            string `json:"theme,omitempty" jsonschema:"Identifiant d’un thème principal ou secondaire, listé par polradar_corpus."`
 	Scope            string `json:"scope,omitempty" jsonschema:"campagne, parti, orientation ou archive. Les archives nécessitent une sélection explicite."`
 	Mode             string `json:"mode,omitempty" jsonschema:"preuves ajoute les conditions, montants et tous les passages cités dès la recherche."`
 	Offset           int    `json:"offset,omitempty" jsonschema:"Première ligne, à partir de zéro."`
@@ -362,7 +383,7 @@ func (c *snapshot) matchMeasures(a searchArgs) (any, bool, error) {
 		if (a.CandidateStatus == "actives" && withdrawn) || (a.CandidateStatus == "retirees" && !withdrawn) {
 			continue
 		}
-		if (a.Candidate != "" && a.Candidate != m.Candidate) || (a.Theme != "" && a.Theme != m.Theme) || (a.Scope == "" && m.Scope == "archive") || (a.Scope != "" && a.Scope != m.Scope) {
+		if (a.Candidate != "" && a.Candidate != m.Candidate) || (a.Theme != "" && a.Theme != m.Theme && !slices.Contains(m.SecondaryThemes, a.Theme)) || (a.Scope == "" && m.Scope == "archive") || (a.Scope != "" && a.Scope != m.Scope) {
 			continue
 		}
 		rank, ok := c.lexical[i].rank(query, terms)
@@ -489,5 +510,9 @@ func (c *snapshot) counts(_ struct{}) (any, bool, error) {
 	for _, m := range c.Measures {
 		n[m.Scope]++
 	}
-	return map[string]any{"campagne": n["campagne"], "parti": n["parti"], "orientations": n["orientation"], "archives": n["archive"], "editionDocumentaire": c.Meta.Edition, "sources": len(c.Sources), "themes": c.Themes, "contratsCollections": c.contract.status(), "versionTransportCorpus": corpusTransportVersion, "limiteDossiersOctets": dossiersLimit, "url": site + "/statistiques/"}, false, nil
+	data := map[string]any{"campagne": n["campagne"], "parti": n["parti"], "orientations": n["orientation"], "archives": n["archive"], "editionDocumentaire": c.Meta.Edition, "sources": len(c.Sources), "themes": c.Themes, "contratsCollections": c.contract.status(), "versionTransportCorpus": corpusTransportVersion, "limiteDossiersOctets": dossiersLimit, "url": site + "/statistiques/"}
+	if len(c.SearchThemes) > 0 {
+		data["themesRecherche"] = c.SearchThemes
+	}
+	return data, false, nil
 }

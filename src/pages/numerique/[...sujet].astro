@@ -82,6 +82,16 @@ const expressionCandidates = isExpression
           ? selection.example
           : `${digitalCount} fiches numériques dans les dossiers de ${digitalCandidates} candidats, projets de parti compris.`}
       </p>
+      {!selection && (
+        <div class="feature-actions">
+          <a class="button" href="/recherche/#type=mesure&theme=numerique">
+            Rechercher les propositions sur le numérique
+          </a>
+          <a class="button" href="/comparer/?theme=numerique">
+            Comparer les propositions sur le numérique
+          </a>
+        </div>
+      )}
     </div>
   </header>
   {isExpression ? (

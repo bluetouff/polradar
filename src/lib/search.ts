@@ -6,12 +6,12 @@ import { chambers, positionLabel, voteCasePath } from './legislative-votes.mjs';
 import { proposalTracks } from './proposal-data';
 import { agenda } from './visual-data';
 import { economy, statements } from './economy-data';
-import { candidateById, formatDate } from './data';
+import { candidateById, formatDate, themeById } from './data';
 import { campaignBriefs } from './briefs';
 import { questions } from './questions';
 import { measureSearchText, pollReferenceDate } from './features.mjs';
 import { householdSimulators } from './household-simulators.mjs';
-import { digitalTopicByMeasure } from './digital-data';
+import { measureDiscovery } from './measure-discovery';
 export interface SearchEntry {
   id: string;
   type: string;
@@ -146,17 +146,57 @@ async function buildSearchIndex(): Promise<SearchEntry[]> {
       .filter(({ scope }) => scope === 'campagne')
       .map(({ candidate }) => candidate),
   );
+  const sourceYears = new Map(
+    sources.map((source) => [source.id, publicationYear(source)]),
+  );
   const sourceYear = (ids: string[]) => {
     const years = [
-      ...new Set(
-        sources
-          .filter((source) => ids.includes(source.id))
-          .map(publicationYear)
-          .filter(Boolean),
-      ),
+      ...new Set(ids.map((id) => sourceYears.get(id) ?? '').filter(Boolean)),
     ];
     return years.length === 1 ? years[0] : '';
   };
+  const sourceFacets = new Map<
+    string,
+    { candidates: Set<string>; themes: Set<string> }
+  >();
+  const measureEntries = measures.map((measure): SearchEntry => {
+    const candidate = candidateById(measure.candidate);
+    const { themes: secondaryThemes, terms } = measureDiscovery(measure);
+    const sourceIds = measure.sourceRefs.map(({ sourceId }) => sourceId);
+    for (const id of sourceIds) {
+      let facets = sourceFacets.get(id);
+      if (!facets) {
+        facets = { candidates: new Set(), themes: new Set() };
+        sourceFacets.set(id, facets);
+      }
+      facets.candidates.add(measure.candidate);
+      facets.themes.add(measure.theme);
+      for (const theme of secondaryThemes) facets.themes.add(theme);
+    }
+    return {
+      id: `mesure-${measure.id}`,
+      type: 'mesure',
+      title: measure.title,
+      summary: measure.description,
+      text: [
+        measureSearchText(
+          measure,
+          candidate.name,
+          themeById(measure.theme).label,
+        ),
+        candidate.party,
+        ...terms,
+      ].join(' '),
+      url: `/mesures/${measure.id}/`,
+      candidate: measure.candidate,
+      author: attributionLabel(measure, candidate.name),
+      theme: measure.theme,
+      ...(secondaryThemes.length ? { themes: secondaryThemes } : {}),
+      year: sourceYear(sourceIds),
+      scope: measure.scope,
+      date: measure.checked,
+    };
+  });
   return [
     ...themes.map((theme) => ({
       id: `theme-${theme.id}`,
@@ -170,31 +210,7 @@ async function buildSearchIndex(): Promise<SearchEntry[]> {
       scope: '',
       date: '',
     })),
-    ...measures.map((measure) => {
-      const candidate = candidateById(measure.candidate);
-      return {
-        id: `mesure-${measure.id}`,
-        type: 'mesure',
-        title: measure.title,
-        summary: measure.description,
-        text:
-          measureSearchText(
-            measure,
-            candidate.name,
-            themes.find((t) => t.id === measure.theme)!.label,
-          ) +
-          ' ' +
-          candidate.party +
-          (digitalTopicByMeasure.has(measure.id) ? ' numérique' : ''),
-        url: `/mesures/${measure.id}/`,
-        candidate: measure.candidate,
-        author: attributionLabel(measure, candidate.name),
-        theme: measure.theme,
-        year: sourceYear(measure.sourceRefs.map((ref) => ref.sourceId)),
-        scope: measure.scope,
-        date: measure.checked,
-      };
-    }),
+    ...measureEntries,
     ...questions.map((q) => ({
       id: 'question-' + q.id,
       type: 'question',
@@ -331,9 +347,7 @@ async function buildSearchIndex(): Promise<SearchEntry[]> {
       date: article.data.published,
     })),
     ...sources.map((source) => {
-      const related = measures.filter((measure) =>
-        measure.sourceRefs.some((ref) => ref.sourceId === source.id),
-      );
+      const facets = sourceFacets.get(source.id);
       return {
         id: `source-${source.id}`,
         type: 'source',
@@ -343,14 +357,14 @@ async function buildSearchIndex(): Promise<SearchEntry[]> {
         candidate: '',
         candidates: [
           ...new Set([
-            ...related.map((m) => m.candidate),
+            ...(facets?.candidates ?? []),
             ...candidates
               .filter((c) => c.statusSource === source.id)
               .map((c) => c.id),
           ]),
         ],
         theme: '',
-        themes: [...new Set(related.map((m) => m.theme))],
+        themes: [...(facets?.themes ?? [])],
         year: publicationYear(source),
         scope: source.kind === 'archive' ? 'archive' : '',
         date: source.published || '',
@@ -376,7 +390,7 @@ async function buildSearchIndex(): Promise<SearchEntry[]> {
       title,
       text,
       candidate: '',
-      theme: '',
+      theme: url.startsWith('/numerique/') ? 'numerique' : '',
       year: '',
       scope: '',
       date: '',
