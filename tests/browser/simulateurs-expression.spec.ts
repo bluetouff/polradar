@@ -185,3 +185,88 @@ test('le thème expression montre le statut et le passage officiel du DSA', asyn
     page.getByRole('link', { name: /Déclaration de 1789/ }),
   ).toBeVisible();
 });
+
+test('un ancien lien de pagination retrouve les positions de Lisnard dans le dossier', async ({
+  page,
+  request,
+}) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto('/numerique/liberte-expression/?page=2');
+  const choice = page.getByLabel('Filtrer par candidature');
+  await choice.focus();
+  await choice.selectOption('lisnard');
+  await expect(choice).toBeFocused();
+  await expect(page).toHaveURL(/\?candidat=lisnard$/);
+  const cards = page.locator('[data-expression-group] article:visible');
+  const expected = [
+    'lisnard-nov26-identifier-contenus-ia',
+    'lisnard-nov29-refuser-label-information-public',
+    'lisnard-rejeter-controle-prealable-sanction-judiciaire-abus-expression',
+    'lisnard-refuser-regulation-influenceurs-arcom-seuil-audience',
+    'lisnard-supprimer-subventions-presse',
+  ];
+  for (const id of expected)
+    await expect(cards.locator(`h3 a[href="/mesures/${id}/"]`)).toBeVisible();
+  await expect(
+    page.locator(
+      '[data-expression-candidate]:not([data-expression-candidate="lisnard"]):visible',
+    ),
+  ).toHaveCount(0);
+  await expect(
+    cards
+      .filter({ hasText: 'Supprimer les subventions à la presse' })
+      .getByRole('link', { name: /Publication d’origine/ }),
+  ).toHaveAttribute('href', 'https://www.dailymotion.com/video/xapif4q');
+  await page.reload();
+  await expect(choice).toHaveValue('lisnard');
+  await expect(
+    cards.locator(`h3 a[href="/mesures/${expected[0]}/"]`),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(320);
+
+  const dossiers = await (await request.get('/api/dossiers.json')).json();
+  const expression = dossiers.digital.topics.find(
+    ({ id }: { id: string }) => id === 'liberte-expression',
+  );
+  expect(expression.measureIds).toEqual(
+    expect.arrayContaining([
+      ...expected,
+      'glucksmann-lutter-contre-concentration-medias-grands-actionnaires',
+      'zemmour-abroger-lois-pleven-gayssot',
+    ]),
+  );
+});
+
+test('les trois groupes de liberté d’expression restent accessibles sans JavaScript', async ({
+  browser,
+  baseURL,
+}) => {
+  const context = await browser.newContext({
+    baseURL,
+    javaScriptEnabled: false,
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto('/numerique/liberte-expression/?page=2#digital-garanties');
+    for (const name of [
+      'DSA et modération',
+      'Arcom et pluralisme',
+      'Droit de publier et de créer',
+    ])
+      await expect(
+        page.getByRole('heading', { name, exact: true }),
+      ).toBeVisible();
+    await expect(
+      page.getByRole('link', {
+        name: 'Identifier les contenus générés par l’intelligence artificielle',
+      }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole('link', { name: 'Supprimer les subventions à la presse' }),
+    ).toBeVisible();
+  } finally {
+    await context.close();
+  }
+});

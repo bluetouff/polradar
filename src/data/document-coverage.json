@@ -51574,5 +51574,77 @@
         "measureIds": ["zemmour-presomption-legitime-defense-policiers"]
       }
     ]
+  },
+  {
+    "sourceId": "lisnard-cnews-20260715-liberte-expression",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-29",
+    "units": [
+      {
+        "id": "lisnard-rejeter-controle-prealable-sanction-judiciaire-abus-expression",
+        "title": "Donner à la justice les moyens de sanctionner les abus de la liberté d’expression après publication",
+        "measureIds": [
+          "lisnard-rejeter-controle-prealable-sanction-judiciaire-abus-expression"
+        ]
+      },
+      {
+        "id": "lisnard-refuser-regulation-influenceurs-arcom-seuil-audience",
+        "title": "Rejeter la régulation directe de certains influenceurs par l’Arcom",
+        "measureIds": [
+          "lisnard-refuser-regulation-influenceurs-arcom-seuil-audience"
+        ]
+      },
+      {
+        "id": "lisnard-supprimer-subventions-presse",
+        "title": "Supprimer les subventions à la presse",
+        "measureIds": ["lisnard-supprimer-subventions-presse"]
+      }
+    ]
+  },
+  {
+    "sourceId": "lisnard-tribune-20251203-liberte-expression",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-29",
+    "units": [
+      {
+        "id": "lisnard-rejeter-controle-prealable-sanction-judiciaire-abus-expression",
+        "title": "Donner à la justice les moyens de sanctionner les abus de la liberté d’expression après publication",
+        "measureIds": [
+          "lisnard-rejeter-controle-prealable-sanction-judiciaire-abus-expression"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lisnard-nouvelle-energie-20260717-liberte-expression",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-29",
+    "units": [
+      {
+        "id": "lisnard-refuser-regulation-influenceurs-arcom-seuil-audience",
+        "title": "Rejeter la régulation directe de certains influenceurs par l’Arcom",
+        "measureIds": [
+          "lisnard-refuser-regulation-influenceurs-arcom-seuil-audience"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "senat-rapport-875-zones-grises-information-20260708",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-29",
+    "units": [
+      {
+        "id": "lisnard-refuser-regulation-influenceurs-arcom-seuil-audience",
+        "title": "Rejeter la régulation directe de certains influenceurs par l’Arcom",
+        "measureIds": [
+          "lisnard-refuser-regulation-influenceurs-arcom-seuil-audience"
+        ]
+      }
+    ]
   }
 ]
