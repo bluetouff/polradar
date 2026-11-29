@@ -7,21 +7,26 @@ interface Props {
   page?: number;
   base?: string;
   hidden?: boolean;
+  paginated?: boolean;
 }
-const { total, page = 1, base, hidden = false } = Astro.props;
+const { total, page = 1, base, hidden = false, paginated = true } = Astro.props;
 const range = pageRange(total, page);
 ---
 
-<div
-  hidden={hidden}
-  id="resultats"
-  tabindex="-1"
-  data-paged-results
-  data-base={base}
-  data-initial-page={range.page}
-  data-total={total}
->
-  <Pager range={range} base={base} />
+{paginated ? (
+  <div
+    hidden={hidden}
+    id="resultats"
+    tabindex="-1"
+    data-paged-results
+    data-base={base}
+    data-initial-page={range.page}
+    data-total={total}
+  >
+    <Pager range={range} base={base} />
+    <slot />
+    <Pager range={range} base={base} />
+  </div>
+) : (
   <slot />
-  <Pager range={range} base={base} />
-</div>
+)}

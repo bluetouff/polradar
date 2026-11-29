@@ -5584,6 +5584,7 @@ const additionalAnswers: Record<string, string[]> = {
     'dubuisson-comites-suivi-reformes-v1',
   ],
   'institutions-liberte-medias': [
+    'lisnard-supprimer-subventions-presse-v1',
     'lisnard-nov29-refuser-label-information-public-v1',
     'melenchon-livre-encadrer-concentration-medias-presse-reseaux-v1',
     'glucksmann-lutter-contre-concentration-medias-grands-actionnaires-v1',
@@ -8770,6 +8771,7 @@ const additionalAnswers: Record<string, string[]> = {
     'patriotes-projet-interdire-charges-publiques-condamnation-corruption-v1',
   ],
   'institutions-regulation-audiovisuel': [
+    'lisnard-refuser-regulation-influenceurs-arcom-seuil-audience-v1',
     'glucksmann-fixer-budget-audiovisuel-public-cinq-ans-v1',
     'glucksmann-donner-arcom-moyens-sanctionner-chaines-non-conformes-v1',
     'villepin-chronique-financement-creation-par-streaming-v1',
@@ -9013,6 +9015,16 @@ const additionalAnswers: Record<string, string[]> = {
     'hatchikian-retirer-cameras-publiques-hors-aeroports-sites-militaires-v1',
   ],
   'numerique-liberte-expression-moderation': [
+    'glucksmann-faire-appliquer-regles-aux-grandes-plateformes-v2',
+    'melenchon-contester-controle-discretionnaire-contenus-plateformes-v1',
+    'villepin-donner-a-larcom-le-pouvoir-de-suspendre-des-contenus-de-plateformes-v1',
+    'herlin-moderation-plateformes-v2',
+    'pic-moderation-contenu-compte-v1',
+    'philippot-liberte-expression-reglement-dsa-v1',
+    'renaissance-regalien-arcom-analyse-biais-plateformes-v1',
+    'ecologistes-obliger-les-reseaux-sociaux-a-moderer-les-contenus-racistes-et-negationniste-v1',
+    'place-publique-limiter-viralites-contenus-nocifs-reseaux-v1',
+    'lisnard-rejeter-controle-prealable-sanction-judiciaire-abus-expression-v1',
     'hatchikian-charte-liberte-numerique-constitution-v1',
     'hatchikian-sanctionner-censure-politique-plateformes-v1',
   ],
@@ -10482,6 +10494,8 @@ const searchTerms: Record<string, string> = {
 // These subject phrases identify a precise question. Search terms can be broader.
 export const questionAnswerAliases: Record<string, string[]> = {
   'numerique-liberte-expression-moderation': [
+    'liberté d’expression',
+    'contrôle préalable de la liberté d’expression',
     'liberté d’expression en ligne',
     'modération des contenus',
     'censure sur internet',

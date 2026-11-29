@@ -43,6 +43,13 @@ const regulatorySource =
 const maxCount = Math.max(
   ...digitalTopics.map(({ entries }) => entries.length),
 );
+const expressionCandidates = isExpression
+  ? [
+      ...new Map(
+        selection.entries.map(({ candidate }) => [candidate.id, candidate]),
+      ).values(),
+    ].sort((a, b) => a.name.localeCompare(b.name, 'fr'))
+  : [];
 ---
 
 <Base
@@ -79,9 +86,19 @@ const maxCount = Math.max(
   </header>
   {isExpression ? (
     <div class="expression-overview">
+      <form class="expression-filter" data-expression-filter hidden>
+        <label for="expression-candidate">Filtrer par candidature</label>
+        <select id="expression-candidate" name="candidat">
+          <option value="">Toutes les candidatures</option>
+          {expressionCandidates.map(({ id, name }) => (
+            <option value={id}>{name}</option>
+          ))}
+        </select>
+        <output data-expression-total />
+      </form>
       <nav aria-label="Comparer par sujet">
         {visible.map((group) => (
-          <a href={'#digital-' + group.id}>
+          <a href={'#digital-' + group.id} data-expression-anchor>
             <span>{group.label}</span>
             <small>{group.entries.length} fiches</small>
           </a>
@@ -212,22 +229,32 @@ const maxCount = Math.max(
       <section
         class="digital-dossier"
         data-topic={topic.id}
+        data-expression-group={isExpression ? true : undefined}
         aria-labelledby={`digital-${topic.id}`}
       >
         <header>
           <div>
             <h2 id={`digital-${topic.id}`}>{topic.label}</h2>
-            <p>
+            <p data-expression-coverage={isExpression ? true : undefined}>
               {topic.entries.length} fiches ·{' '}
               {new Set(topic.entries.map(({ candidate }) => candidate.id)).size}{' '}
               candidatures
             </p>
           </div>
         </header>
-        <PagedResults total={topic.entries.length}>
-          <div class="digital-measures" data-document-list>
+        <PagedResults total={topic.entries.length} paginated={!isExpression}>
+          <div
+            class="digital-measures"
+            data-document-list={isExpression ? undefined : true}
+          >
             {topic.entries.map(({ measure, candidate, source }) => (
-              <article class="digital-card" data-page-item>
+              <article
+                class="digital-card"
+                data-page-item
+                data-expression-candidate={
+                  isExpression ? candidate.id : undefined
+                }
+              >
                 <div class="digital-byline">
                   {collectiveLabel(measure) ? (
                     <strong>{collectiveLabel(measure)}</strong>
@@ -301,6 +328,61 @@ const maxCount = Math.max(
 </Base>
 
 <script src="../../scripts/document-pages.ts"></script>
+<script>
+  import { listFilters } from '../../scripts/pager';
+
+  const form = document.querySelector<HTMLFormElement>(
+    '[data-expression-filter]',
+  );
+  if (form) {
+    const select = form.querySelector('select')!;
+    const total = form.querySelector('output')!;
+    const anchors = [
+      ...document.querySelectorAll<HTMLAnchorElement>(
+        '[data-expression-anchor]',
+      ),
+    ];
+    const groups = [
+      ...document.querySelectorAll<HTMLElement>('[data-expression-group]'),
+    ].map((section) => ({
+      section,
+      cards: [
+        ...section.querySelectorAll<HTMLElement>('[data-expression-candidate]'),
+      ],
+      coverage: section.querySelector('[data-expression-coverage]')!,
+      anchor: anchors.find(
+        (anchor) =>
+          anchor.hash.slice(1) === section.getAttribute('aria-labelledby'),
+      )!,
+    }));
+    const labelledCount = (count: number, label: string) =>
+      `${count} ${label}${count === 1 ? '' : 's'}`;
+    const restore = listFilters(form, [[select, 'candidat']], () => {
+      let visible = 0;
+      for (const { section, cards, coverage, anchor } of groups) {
+        const candidatures = new Set<string>();
+        let count = 0;
+        for (const card of cards) {
+          const candidate = card.dataset.expressionCandidate!;
+          card.hidden = Boolean(select.value && candidate !== select.value);
+          if (card.hidden) continue;
+          count++;
+          candidatures.add(candidate);
+        }
+        section.hidden = anchor.hidden = count === 0;
+        anchor.querySelector('small')!.textContent = labelledCount(
+          count,
+          'fiche',
+        );
+        coverage.textContent = `${labelledCount(count, 'fiche')} · ${labelledCount(candidatures.size, 'candidature')}`;
+        visible += count;
+      }
+      total.textContent = labelledCount(visible, 'fiche');
+    });
+    window.addEventListener('popstate', restore);
+    restore();
+  }
+</script>
 
 <style>
   .expression-overview {
@@ -312,6 +394,28 @@ const maxCount = Math.max(
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.7rem;
+  }
+  .expression-filter {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.8rem;
+  }
+  .expression-filter label {
+    font-weight: 650;
+  }
+  .expression-filter select {
+    max-width: 100%;
+    min-height: 2.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--surface-radius);
+    padding-inline: 0.65rem;
+    background: var(--sheet);
+    color: var(--ink);
+  }
+  .expression-filter output {
+    font-size: 0.88rem;
+    color: var(--muted);
   }
   .expression-overview nav a {
     display: grid;

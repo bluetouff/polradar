@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { digitalMeasureIds } from '../src/lib/digital-topics.mjs';
 import {
   dateSchema,
   publicUrlSchema,
@@ -35,6 +36,21 @@ const changed = (fn) => {
 
 test('le corpus livré passe les contrôles', () =>
   assert.deepEqual(validateDataset(original), []));
+test('un dossier numérique structuré refuse les fiches orphelines', () => {
+  assert.deepEqual(digitalMeasureIds({ measures: ['fiche-a'] }), ['fiche-a']);
+  assert.deepEqual(digitalMeasureIds({ groups: [{ measures: ['fiche-b'] }] }), [
+    'fiche-b',
+  ]);
+  assert.throws(
+    () =>
+      digitalMeasureIds({
+        id: 'liberte-expression',
+        measures: ['fiche-a'],
+        groups: [{ measures: ['fiche-b'] }],
+      }),
+    /Fiches numériques sans groupe : liberte-expression/,
+  );
+});
 test('une revue de programme relie des sources distinctes à une date de consultation valide', () => {
   const candidate = original.candidates.find((item) => item.programmeReview);
   assert.ok(candidate);
