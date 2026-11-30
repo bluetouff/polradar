@@ -563,7 +563,7 @@ const additions = [
       'Faut-il consulter les Français sur la poursuite de l’aide à l’Ukraine ?',
     terms: 'consultation Français référendum continuation soutien aide Ukraine',
     versions: [
-      'riner-consulter-francais-poursuite-aide-ukraine-v1',
+      'riner-consulter-francais-poursuite-aide-ukraine-v2',
       'asselineau-consulter-francais-referendum-soutien-ukraine-v1',
     ],
   },
@@ -10182,8 +10182,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le guichet proposé par Renaissance vise les signalements des victimes de cyberattaques.',
   },
   'aide-ukraine': {
-    'riner-consulter-francais-poursuite-aide-ukraine-v1':
-      'Le candidat soumettrait la question aux Français. Le passage ne fixe pas les formes d’aide qu’il maintiendrait.',
+    'riner-consulter-francais-poursuite-aide-ukraine-v2':
+      'Le candidat consulterait les Français sur la poursuite du soutien financier et militaire. Il ne tranche pas sur le maintien de cette aide dans cet entretien.',
     'zemmour-france-mediateur-russie-ukraine-v2':
       'La déclaration porte sur une médiation et ne précise pas le sort de l’aide française.',
     'lisnard-nov29-ukraine-distinguer-soutien-troupes-combat-v1':
