@@ -46,6 +46,9 @@ import revillonApreval from '../assets/portraits/revillon-apreval.jpg';
 import saforcada from '../assets/portraits/saforcada.jpg';
 import marchal from '../assets/portraits/marchal.jpg';
 import tinland from '../assets/portraits/tinland.jpg';
+import ncho from '../assets/portraits/ncho.jpg';
+import darboux from '../assets/portraits/darboux.jpg';
+import hatchikian from '../assets/portraits/hatchikian.jpg';
 export const portraitAssets: Record<string, ImageMetadata> = {
   'arthaud.jpg': portrait0,
   'asselineau.jpg': portrait1,
@@ -94,4 +97,7 @@ export const portraitAssets: Record<string, ImageMetadata> = {
   'saforcada.jpg': saforcada,
   'marchal.jpg': marchal,
   'tinland.jpg': tinland,
+  'ncho.jpg': ncho,
+  'darboux.jpg': darboux,
+  'hatchikian.jpg': hatchikian,
 };

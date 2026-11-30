@@ -75,4 +75,21 @@ export const portraitLinks = {
     label: 'Portrait de Serge Tinland publié dans sa biographie',
     url: 'https://www.sergetinland2027.fr/biographie/',
   },
+  ncho: {
+    label: 'Entretien de Brigitte N’Cho dans La Dépêche du Midi',
+    url: 'https://www.ladepeche.fr/2026/07/29/coiffeuse-a-toulouse-brigitte-veut-devenir-presidente-de-la-republique-mes-enfants-mont-dit-que-cetait-peut-etre-la-crise-de-la-quarantaine-13487345.php',
+    sourceUrl:
+      'https://www.centpourcent.com/haute-garonne-une-coiffeuse-toulousaine-candidate-a-la-presidentielle-2027',
+  },
+  darboux: {
+    label: 'Déclaration de candidature signée Éric Darboux',
+    url: 'https://confluence-s.fr/wp-content/uploads/2026/02/LIVRET_DARBOUX-ERIC_A4.pdf#page=12',
+    sourceUrl: 'https://confluence-s.fr/',
+    contactNote: 'Le site de Confluences indique que ses droits sont réservés.',
+  },
+  hatchikian: {
+    label: 'Photographie de la rubrique « Qui suis-je ? »',
+    url: 'https://stephane-hatchikian.fr/',
+    contactNote: 'Le site de candidature indique que ses droits sont réservés.',
+  },
 };
