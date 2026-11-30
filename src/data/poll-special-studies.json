@@ -1,5 +1,824 @@
 [
   {
+    "downloadId": "2429",
+    "number": "10402",
+    "category": "opinion",
+    "title": "Bilan de l’action d’Emmanuel Macron et de Sébastien Lecornu",
+    "institute": "CSA",
+    "commissioner": "Le Journal du Dimanche",
+    "fieldworkStart": "2026-11-24",
+    "fieldworkEnd": "2026-11-25",
+    "population": "1 010 personnes de 18 ans et plus composant un échantillon national représentatif.",
+    "method": "Panel en ligne, quotas, redressement sociodémographique et sur le vote au premier tour de la présidentielle 2022.",
+    "methodPage": 2,
+    "pdfUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10402-pres-popularite-executif-csa-jdd-28-novembre.pdf",
+    "scope": "L’enquête mesure la satisfaction envers l’action du président de la République et du Premier ministre, évalués séparément.",
+    "publication": {
+      "label": "Date de diffusion déclarée par CSA",
+      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10402-pres-popularite-executif-csa-jdd-28-novembre.pdf#page=1",
+      "date": "2026-11-28"
+    },
+    "tables": [
+      {
+        "title": "Satisfaction envers l’action d’Emmanuel Macron",
+        "page": 8,
+        "question": "Les répondants sont-ils satisfaits de l’action d’Emmanuel Macron comme président de la République ?",
+        "base": "Ensemble des 1 010 adultes interrogés. Pourcentages redressés.",
+        "questionPage": 4,
+        "results": [
+          {
+            "label": "Satisfaits",
+            "percentage": 20
+          },
+          {
+            "label": "Insatisfaits",
+            "percentage": 79.8
+          },
+          {
+            "label": "Ne se prononcent pas",
+            "percentage": 0.2
+          }
+        ]
+      },
+      {
+        "title": "Satisfaction envers l’action de Sébastien Lecornu",
+        "page": 8,
+        "question": "Les répondants sont-ils satisfaits de l’action de Sébastien Lecornu comme Premier ministre ?",
+        "base": "Ensemble des 1 010 adultes interrogés. Pourcentages redressés.",
+        "questionPage": 4,
+        "results": [
+          {
+            "label": "Satisfaits",
+            "percentage": 27.2
+          },
+          {
+            "label": "Insatisfaits",
+            "percentage": 71.2
+          },
+          {
+            "label": "Ne se prononcent pas",
+            "percentage": 1.6
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "downloadId": "2425",
+    "number": "10401",
+    "category": "opinion",
+    "title": "David Lisnard et Édouard Philippe, image et préférence à droite et au centre",
+    "institute": "Odoxa",
+    "commissioner": "Le Figaro, avec Backbone",
+    "fieldworkStart": "2026-11-25",
+    "fieldworkEnd": "2026-11-26",
+    "population": "1 005 personnes représentatives de la population française âgée de 18 ans et plus.",
+    "method": "Questionnaire en ligne, échantillon par quotas et redressements sociodémographique et électoral.",
+    "methodPage": 1,
+    "pdfUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10401-pres-duel-e-philippe-d-lisnard-opinionway-26-novembre.pdf",
+    "scope": "L’enquête compare l’image des deux personnalités et leur capacité perçue à représenter la droite et le centre. La notice et le rapport identifient Odoxa comme institut.",
+    "publication": {
+      "label": "Résultats d’Odoxa",
+      "url": "https://www.odoxa.fr/sondage/david-lisnard-prend-lascendant-sur-edouard-philippe-dans-le-duel-pour-representer-la-droite-et-le-centre/",
+      "date": "2026-11-26",
+      "pdfUrl": "https://www.odoxa.fr/wp-content/uploads/2026/11/Odoxa-pour-Le-Figaro-et-Backbone-Duel-dimage-Edouard-Philippe-et-David-Lisnard.pdf"
+    },
+    "tables": [
+      {
+        "title": "Bonnes opinions sur David Lisnard et Édouard Philippe",
+        "page": 2,
+        "question": "Quelle opinion les répondants ont-ils de David Lisnard et d’Édouard Philippe ?",
+        "base": "Ensemble des 1 005 répondants, deux personnalités évaluées séparément.",
+        "resultPage": 11,
+        "note": "Somme des réponses très bonne et plutôt bonne selon le rapport.",
+        "results": [
+          {
+            "label": "David Lisnard",
+            "percentage": 41
+          },
+          {
+            "label": "Édouard Philippe",
+            "percentage": 33
+          }
+        ]
+      },
+      {
+        "title": "Meilleur représentant selon les sympathisants de droite modérée et du centre",
+        "page": 3,
+        "question": "Lequel de David Lisnard ou d’Édouard Philippe serait le meilleur candidat pour représenter la droite et le centre à la présidentielle ?",
+        "base": "Sympathisants de Renaissance, du MoDem, d’Horizons, de l’UDI, de LR et de Nouvelle Énergie.",
+        "resultPage": 18,
+        "results": [
+          {
+            "label": "David Lisnard",
+            "percentage": 56
+          },
+          {
+            "label": "Édouard Philippe",
+            "percentage": 43
+          },
+          {
+            "label": "Ne se prononcent pas",
+            "percentage": 1
+          }
+        ]
+      },
+      {
+        "title": "Meilleur représentant selon l’ensemble des répondants",
+        "page": 3,
+        "question": "Lequel de David Lisnard ou d’Édouard Philippe serait le meilleur candidat pour représenter la droite et le centre à la présidentielle ?",
+        "base": "Ensemble des 1 005 répondants.",
+        "resultPage": 18,
+        "results": [
+          {
+            "label": "David Lisnard",
+            "percentage": 48
+          },
+          {
+            "label": "Édouard Philippe",
+            "percentage": 41
+          },
+          {
+            "label": "Ne se prononcent pas",
+            "percentage": 11
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "downloadId": "2422",
+    "number": "10397",
+    "category": "opinion",
+    "title": "Opinions sur les personnalités politiques de novembre 2026",
+    "institute": "Ifop-Fiducial",
+    "commissioner": "Paris Match et Sud Radio",
+    "fieldworkStart": "2026-11-18",
+    "fieldworkEnd": "2026-11-21",
+    "population": "1 011 personnes représentatives de la population française âgée de 18 ans et plus.",
+    "method": "Entretiens téléphoniques, quotas et redressements sociodémographique, par diplôme et sur le vote au premier tour de la présidentielle 2022.",
+    "methodPage": 3,
+    "pdfUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10397-pres-tableau-de-bord-des-personnalites-ifop-24-novembre.pdf",
+    "scope": "Le tableau de bord mesure l’opinion sur 50 personnalités. Les répondants se prononcent sur chaque personne indépendamment.",
+    "publication": {
+      "label": "Publication de Sud Radio",
+      "url": "https://www.sudradio.fr/sud-radio/exclu-personnalites-preferees-teddy-riner-ecrase-tout-le-monde-sauf-michel-edouard-leclerc",
+      "date": "2026-11-24",
+      "pdfUrl": "https://www.ifopgroup.com/wp-content/uploads/2026/11/tableau-de-bord-des-personnalites-novembre-2026.pdf"
+    },
+    "tables": [
+      {
+        "title": "Bonnes opinions, rangs 1 à 25",
+        "page": 7,
+        "question": "Quelle opinion les personnes interrogées ont-elles de chaque personnalité ?",
+        "base": "Ensemble des 1 011 répondants. Cumul des opinions excellente et bonne, arrondi par l’institut.",
+        "resultPage": 7,
+        "note": "Pour les scores arrondis identiques, l’institut détermine l’ordre avec les décimales.",
+        "results": [
+          {
+            "label": "Michel-Édouard Leclerc",
+            "percentage": 52
+          },
+          {
+            "label": "Teddy Riner",
+            "percentage": 45
+          },
+          {
+            "label": "Christine Lagarde",
+            "percentage": 42
+          },
+          {
+            "label": "Jean-Louis Borloo",
+            "percentage": 42
+          },
+          {
+            "label": "François Hollande",
+            "percentage": 40
+          },
+          {
+            "label": "Dominique de Villepin",
+            "percentage": 39
+          },
+          {
+            "label": "Marine Le Pen",
+            "percentage": 38
+          },
+          {
+            "label": "Jordan Bardella",
+            "percentage": 38
+          },
+          {
+            "label": "Nicolas Sarkozy",
+            "percentage": 36
+          },
+          {
+            "label": "Ségolène Royal",
+            "percentage": 36
+          },
+          {
+            "label": "Sébastien Lecornu",
+            "percentage": 36
+          },
+          {
+            "label": "Robert Ménard",
+            "percentage": 36
+          },
+          {
+            "label": "Gérald Darmanin",
+            "percentage": 35
+          },
+          {
+            "label": "Bruno Retailleau",
+            "percentage": 35
+          },
+          {
+            "label": "Édouard Philippe",
+            "percentage": 35
+          },
+          {
+            "label": "Marion Maréchal",
+            "percentage": 34
+          },
+          {
+            "label": "Michel Barnier",
+            "percentage": 33
+          },
+          {
+            "label": "Fabien Roussel",
+            "percentage": 33
+          },
+          {
+            "label": "Éric Ciotti",
+            "percentage": 33
+          },
+          {
+            "label": "Natacha Polony",
+            "percentage": 33
+          },
+          {
+            "label": "Jean-Luc Mélenchon",
+            "percentage": 33
+          },
+          {
+            "label": "David Lisnard",
+            "percentage": 33
+          },
+          {
+            "label": "Sarah Knafo",
+            "percentage": 33
+          },
+          {
+            "label": "Xavier Bertrand",
+            "percentage": 33
+          },
+          {
+            "label": "Raphaël Glucksmann",
+            "percentage": 32
+          }
+        ]
+      },
+      {
+        "title": "Bonnes opinions, rangs 26 à 50",
+        "page": 7,
+        "question": "Quelle opinion les personnes interrogées ont-elles de chaque personnalité ?",
+        "base": "Ensemble des 1 011 répondants. Cumul des opinions excellente et bonne, arrondi par l’institut.",
+        "resultPage": 8,
+        "note": "Pour les scores arrondis identiques, l’institut détermine l’ordre avec les décimales.",
+        "results": [
+          {
+            "label": "François Ruffin",
+            "percentage": 32
+          },
+          {
+            "label": "Bernard Cazeneuve",
+            "percentage": 31
+          },
+          {
+            "label": "Valérie Pécresse",
+            "percentage": 31
+          },
+          {
+            "label": "Bally Bagayoko",
+            "percentage": 31
+          },
+          {
+            "label": "Gabriel Attal",
+            "percentage": 30
+          },
+          {
+            "label": "Thierry Breton",
+            "percentage": 30
+          },
+          {
+            "label": "Olivier Faure",
+            "percentage": 30
+          },
+          {
+            "label": "Élisabeth Borne",
+            "percentage": 29
+          },
+          {
+            "label": "Laurent Wauquiez",
+            "percentage": 29
+          },
+          {
+            "label": "Marine Tondelier",
+            "percentage": 29
+          },
+          {
+            "label": "Rima Hassan",
+            "percentage": 28
+          },
+          {
+            "label": "Hervé Morin",
+            "percentage": 28
+          },
+          {
+            "label": "François Bayrou",
+            "percentage": 28
+          },
+          {
+            "label": "Bruno Le Maire",
+            "percentage": 28
+          },
+          {
+            "label": "Manuel Bompard",
+            "percentage": 28
+          },
+          {
+            "label": "Sandrine Rousseau",
+            "percentage": 27
+          },
+          {
+            "label": "Rachida Dati",
+            "percentage": 27
+          },
+          {
+            "label": "Yannick Jadot",
+            "percentage": 26
+          },
+          {
+            "label": "Gérard Larcher",
+            "percentage": 25
+          },
+          {
+            "label": "Yaël Braun-Pivet",
+            "percentage": 25
+          },
+          {
+            "label": "Emmanuel Grégoire",
+            "percentage": 24
+          },
+          {
+            "label": "Aurore Bergé",
+            "percentage": 24
+          },
+          {
+            "label": "François-Xavier Bellamy",
+            "percentage": 23
+          },
+          {
+            "label": "Catherine Vautrin",
+            "percentage": 23
+          },
+          {
+            "label": "Jean-Noël Barrot",
+            "percentage": 23
+          }
+        ]
+      },
+      {
+        "title": "Opinion détaillée sur Teddy Riner",
+        "page": 7,
+        "question": "Quelle opinion les personnes interrogées ont-elles de Teddy Riner ?",
+        "base": "Ensemble des 1 011 répondants. Pourcentages arrondis par l’institut.",
+        "resultPage": 9,
+        "results": [
+          {
+            "label": "Bonne ou excellente opinion",
+            "percentage": 45
+          },
+          {
+            "label": "Mauvaise ou très mauvaise opinion",
+            "percentage": 47
+          },
+          {
+            "label": "Ne le connaissent pas suffisamment",
+            "percentage": 6
+          },
+          {
+            "label": "Ne se prononcent pas",
+            "percentage": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "downloadId": "2423",
+    "number": "10396",
+    "category": "opinion",
+    "title": "Adhésion des Françaises à dix propositions pour 2027",
+    "institute": "Ifop",
+    "commissioner": "Femmes d’Influence",
+    "fieldworkStart": "2026-11-04",
+    "fieldworkEnd": "2026-11-10",
+    "population": "1 279 femmes, échantillon indiqué comme représentatif par l’Ifop.",
+    "method": "Questionnaire en ligne, quotas et redressements sociodémographique et électoral. À la demande du commanditaire, le questionnaire ne proposait pas de réponse « Ne se prononce pas ».",
+    "methodPage": 2,
+    "pdfUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10396-pres-adhesion-des-femmes-aux-mesures-politiques-ifop-xx.pdf",
+    "scope": "Les répondantes évaluent séparément dix propositions. La notice mesure aussi la confiance accordée à une femme pour exercer la présidence de la République.",
+    "publication": {
+      "label": "Résultats de l’Ifop",
+      "url": "https://www.ifopgroup.com/article/les-priorites-des-francaises-pour-2027-quel-regard-sur-les-propositions-politiques-portees-par-des-femmes/",
+      "date": "2026-11-24",
+      "pdfUrl": "https://www.ifopgroup.com/wp-content/uploads/2026/11/ifop-pour-femmes-dinfluence.pdf"
+    },
+    "tables": [
+      {
+        "title": "Adhésion aux propositions, 1 à 6",
+        "page": 7,
+        "question": "Les répondantes se disent-elles favorables ou opposées à chacune des propositions présentées ?",
+        "base": "Ensemble des 1 279 répondantes. Cumul des réponses tout à fait et plutôt favorables, arrondi par l’Ifop.",
+        "resultPage": 4,
+        "results": [
+          {
+            "label": "Exécuter toutes les peines de prison ferme prononcées",
+            "percentage": 93
+          },
+          {
+            "label": "Soutenir toute la chaîne de production dans les secteurs essentiels pour renforcer l’indépendance de la France",
+            "percentage": 92
+          },
+          {
+            "label": "Augmenter le nombre d’infirmières dans les établissements scolaires",
+            "percentage": 91
+          },
+          {
+            "label": "Maintenir les avantages fiscaux des entreprises qui recrutent en alternance",
+            "percentage": 91
+          },
+          {
+            "label": "Imposer aux responsables politiques une période d’immersion en entreprise",
+            "percentage": 90
+          },
+          {
+            "label": "Garantir une intervention humaine dans les décisions et services utilisant l’IA",
+            "percentage": 87
+          }
+        ]
+      },
+      {
+        "title": "Adhésion aux propositions, 7 à 10",
+        "page": 8,
+        "question": "Les répondantes se disent-elles favorables ou opposées à chacune des propositions présentées ?",
+        "base": "Ensemble des 1 279 répondantes. Cumul des réponses tout à fait et plutôt favorables, arrondi par l’Ifop.",
+        "resultPage": 5,
+        "results": [
+          {
+            "label": "Garantir un conseil juridique indépendant à chacun des futurs conjoints",
+            "percentage": 84
+          },
+          {
+            "label": "Supprimer les frais de notaire en cas d’achat d’un logement neuf pour y habiter dans les douze mois suivant la vente d’un logement ancien",
+            "percentage": 80
+          },
+          {
+            "label": "Augmenter le temps consacré au sport à l’école",
+            "percentage": 78
+          },
+          {
+            "label": "Interdire la publicité pour les produits et services les plus émetteurs de gaz à effet de serre",
+            "percentage": 74
+          }
+        ]
+      },
+      {
+        "title": "Confiance accordée à une femme pour exercer la présidence",
+        "page": 6,
+        "question": "Les répondantes feraient-elles confiance à une femme pour exercer la présidence de la République ?",
+        "base": "Ensemble des 1 279 répondantes. Pourcentages redressés.",
+        "results": [
+          {
+            "label": "Plutôt confiance",
+            "percentage": 89.3
+          },
+          {
+            "label": "Plutôt pas confiance",
+            "percentage": 10.7
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "downloadId": "2419",
+    "number": "10395",
+    "category": "opinion",
+    "title": "Adhésion aux personnalités et préférences pour le prochain président",
+    "institute": "Odoxa",
+    "commissioner": "Public Sénat, la Presse Régionale et Le Nouvel Obs, avec Mascaret",
+    "fieldworkStart": "2026-11-18",
+    "fieldworkEnd": "2026-11-19",
+    "population": "1 005 personnes représentatives de la population française âgée de 18 ans et plus.",
+    "method": "Questionnaire en ligne, quotas et redressements sociodémographique et électoral.",
+    "methodPage": 1,
+    "pdfUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10395-pres-barometre-politique-odoxa-24-novembre.pdf",
+    "scope": "Le baromètre mesure le soutien ou la sympathie pour 25 personnalités. Il demande aussi qui les répondants préféreraient avoir comme président parmi deux noms, avec une réponse sans préférence.",
+    "publication": {
+      "label": "Résultats d’Odoxa",
+      "url": "https://www.odoxa.fr/sondage/philippe-seffondre-lisnard-decolle/",
+      "date": "2026-11-24",
+      "pdfUrl": "https://www.odoxa.fr/wp-content/uploads/2026/11/Barometre-Politique-Odoxa-Novembre-2026.pdf"
+    },
+    "tables": [
+      {
+        "title": "Soutien ou sympathie envers les personnalités",
+        "page": 2,
+        "question": "Les répondants soutiennent-ils chaque personnalité, éprouvent-ils de la sympathie ou de l’indifférence à son égard, ou la rejettent-ils ?",
+        "base": "Ensemble des 1 005 répondants. Cumul des réponses de soutien et de sympathie publié par Odoxa.",
+        "resultPage": 14,
+        "results": [
+          {
+            "label": "Marine Le Pen",
+            "percentage": 35
+          },
+          {
+            "label": "Jordan Bardella",
+            "percentage": 34
+          },
+          {
+            "label": "Teddy Riner",
+            "percentage": 27
+          },
+          {
+            "label": "David Lisnard",
+            "percentage": 26
+          },
+          {
+            "label": "Marion Maréchal",
+            "percentage": 25
+          },
+          {
+            "label": "Christine Lagarde",
+            "percentage": 24
+          },
+          {
+            "label": "François Hollande",
+            "percentage": 24
+          },
+          {
+            "label": "Raphaël Glucksmann",
+            "percentage": 23
+          },
+          {
+            "label": "Édouard Philippe",
+            "percentage": 23
+          },
+          {
+            "label": "Bruno Retailleau",
+            "percentage": 22
+          },
+          {
+            "label": "Sarah Knafo",
+            "percentage": 21
+          },
+          {
+            "label": "Gabriel Attal",
+            "percentage": 21
+          },
+          {
+            "label": "Gérald Darmanin",
+            "percentage": 20
+          },
+          {
+            "label": "Jean-Luc Mélenchon",
+            "percentage": 19
+          },
+          {
+            "label": "Éric Ciotti",
+            "percentage": 19
+          },
+          {
+            "label": "François Ruffin",
+            "percentage": 18
+          },
+          {
+            "label": "Dominique de Villepin",
+            "percentage": 18
+          },
+          {
+            "label": "Fabien Roussel",
+            "percentage": 17
+          },
+          {
+            "label": "Marine Tondelier",
+            "percentage": 16
+          },
+          {
+            "label": "Xavier Bertrand",
+            "percentage": 16
+          },
+          {
+            "label": "Natacha Polony",
+            "percentage": 16
+          },
+          {
+            "label": "Éric Zemmour",
+            "percentage": 15
+          },
+          {
+            "label": "Yaël Braun-Pivet",
+            "percentage": 14
+          },
+          {
+            "label": "Laurent Nuñez",
+            "percentage": 12
+          },
+          {
+            "label": "Gérard Larcher",
+            "percentage": 9
+          }
+        ]
+      },
+      {
+        "title": "Préférence entre Marine Le Pen et Jean-Luc Mélenchon",
+        "page": 3,
+        "question": "Qui les répondants préféreraient-ils avoir comme président entre Marine Le Pen et Jean-Luc Mélenchon ?",
+        "base": "Ensemble des 1 005 répondants. La question mesure une préférence entre deux noms.",
+        "resultPage": 21,
+        "results": [
+          {
+            "label": "Marine Le Pen",
+            "percentage": 40
+          },
+          {
+            "label": "Jean-Luc Mélenchon",
+            "percentage": 24
+          },
+          {
+            "label": "Pas plus l’un que l’autre",
+            "percentage": 34
+          },
+          {
+            "label": "Ne se prononcent pas",
+            "percentage": 2
+          }
+        ]
+      },
+      {
+        "title": "Préférence entre Marine Le Pen et Raphaël Glucksmann",
+        "page": 3,
+        "question": "Qui les répondants préféreraient-ils avoir comme président entre Marine Le Pen et Raphaël Glucksmann ?",
+        "base": "Ensemble des 1 005 répondants. La question mesure une préférence entre deux noms.",
+        "resultPage": 21,
+        "results": [
+          {
+            "label": "Marine Le Pen",
+            "percentage": 35
+          },
+          {
+            "label": "Raphaël Glucksmann",
+            "percentage": 33
+          },
+          {
+            "label": "Pas plus l’un que l’autre",
+            "percentage": 29
+          },
+          {
+            "label": "Ne se prononcent pas",
+            "percentage": 3
+          }
+        ]
+      },
+      {
+        "title": "Préférence entre Marine Le Pen et Gabriel Attal",
+        "page": 3,
+        "question": "Qui les répondants préféreraient-ils avoir comme président entre Marine Le Pen et Gabriel Attal ?",
+        "base": "Ensemble des 1 005 répondants. La question mesure une préférence entre deux noms.",
+        "resultPage": 21,
+        "results": [
+          {
+            "label": "Marine Le Pen",
+            "percentage": 34
+          },
+          {
+            "label": "Gabriel Attal",
+            "percentage": 32
+          },
+          {
+            "label": "Pas plus l’un que l’autre",
+            "percentage": 31
+          },
+          {
+            "label": "Ne se prononcent pas",
+            "percentage": 3
+          }
+        ]
+      },
+      {
+        "title": "Préférence entre Marine Le Pen et Teddy Riner",
+        "page": 3,
+        "question": "Qui les répondants préféreraient-ils avoir comme président entre Marine Le Pen et Teddy Riner ?",
+        "base": "Ensemble des 1 005 répondants. La question mesure une préférence entre deux noms.",
+        "resultPage": 21,
+        "results": [
+          {
+            "label": "Marine Le Pen",
+            "percentage": 35
+          },
+          {
+            "label": "Teddy Riner",
+            "percentage": 30
+          },
+          {
+            "label": "Pas plus l’un que l’autre",
+            "percentage": 32
+          },
+          {
+            "label": "Ne se prononcent pas",
+            "percentage": 3
+          }
+        ]
+      },
+      {
+        "title": "Préférence entre Marine Le Pen et Édouard Philippe",
+        "page": 3,
+        "question": "Qui les répondants préféreraient-ils avoir comme président entre Marine Le Pen et Édouard Philippe ?",
+        "base": "Ensemble des 1 005 répondants. La question mesure une préférence entre deux noms.",
+        "resultPage": 21,
+        "results": [
+          {
+            "label": "Marine Le Pen",
+            "percentage": 31
+          },
+          {
+            "label": "Édouard Philippe",
+            "percentage": 35
+          },
+          {
+            "label": "Pas plus l’un que l’autre",
+            "percentage": 31
+          },
+          {
+            "label": "Ne se prononcent pas",
+            "percentage": 3
+          }
+        ]
+      },
+      {
+        "title": "Préférence entre Marine Le Pen et David Lisnard",
+        "page": 3,
+        "question": "Qui les répondants préféreraient-ils avoir comme président entre Marine Le Pen et David Lisnard ?",
+        "base": "Ensemble des 1 005 répondants. La question mesure une préférence entre deux noms.",
+        "resultPage": 21,
+        "results": [
+          {
+            "label": "Marine Le Pen",
+            "percentage": 27
+          },
+          {
+            "label": "David Lisnard",
+            "percentage": 32
+          },
+          {
+            "label": "Pas plus l’un que l’autre",
+            "percentage": 38
+          },
+          {
+            "label": "Ne se prononcent pas",
+            "percentage": 3
+          }
+        ]
+      },
+      {
+        "title": "Préférence entre Marine Le Pen et Bruno Retailleau",
+        "page": 3,
+        "question": "Qui les répondants préféreraient-ils avoir comme président entre Marine Le Pen et Bruno Retailleau ?",
+        "base": "Ensemble des 1 005 répondants. La question mesure une préférence entre deux noms.",
+        "resultPage": 21,
+        "results": [
+          {
+            "label": "Marine Le Pen",
+            "percentage": 29
+          },
+          {
+            "label": "Bruno Retailleau",
+            "percentage": 26
+          },
+          {
+            "label": "Pas plus l’un que l’autre",
+            "percentage": 42
+          },
+          {
+            "label": "Ne se prononcent pas",
+            "percentage": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
     "downloadId": "2428",
     "number": "10403",
     "category": "opinion",

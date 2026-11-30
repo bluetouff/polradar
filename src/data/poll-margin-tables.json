@@ -82,6 +82,37 @@
           "margins": [1.8, 2.4, 3.0]
         }
       ]
+    },
+    {
+      "notice": "10404",
+      "institute": "Cluster17",
+      "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10404-pres-iv-cluster17-politico-30-novembre.pdf",
+      "page": 3,
+      "sha256": "d19d43de0e1d714f591d539bdd091e030c86fbfbb69eef475d306efbad523acc",
+      "confidence": null,
+      "description": "Effectifs utiles après redressement et pondération selon la probabilité de vote, pour les cinq hypothèses de premier tour testées pour Politico.",
+      "rows": [
+        {
+          "people": 995,
+          "margins": [1.9, 2.5, 3.1]
+        },
+        {
+          "people": 1014,
+          "margins": [1.8, 2.5, 3.1]
+        },
+        {
+          "people": 1031,
+          "margins": [1.8, 2.4, 3.1]
+        },
+        {
+          "people": 1065,
+          "margins": [1.8, 2.4, 3.0]
+        },
+        {
+          "people": 1092,
+          "margins": [1.8, 2.4, 3.0]
+        }
+      ]
     }
   ]
 }

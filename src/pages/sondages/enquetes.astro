@@ -98,20 +98,31 @@ const categories = [
                     {table.note && <p class="study-base">{table.note}</p>}
                     <div class="study-sources">
                       <a
-                        href={study.pdfUrl + '#page=' + table.page}
+                        href={
+                          (table.resultPage && study.publication?.pdfUrl
+                            ? study.publication.pdfUrl
+                            : study.pdfUrl) +
+                          '#page=' +
+                          (table.resultPage ?? table.page)
+                        }
                         rel="noreferrer"
                       >
-                        Résultats, p. {table.page}
+                        Résultats, p. {table.resultPage ?? table.page}
                       </a>
-                      {table.questionPage &&
-                        table.questionPage !== table.page && (
-                          <a
-                            href={study.pdfUrl + '#page=' + table.questionPage}
-                            rel="noreferrer"
-                          >
-                            Question, p. {table.questionPage}
-                          </a>
-                        )}
+                      {(table.resultPage ||
+                        (table.questionPage &&
+                          table.questionPage !== table.page)) && (
+                        <a
+                          href={
+                            study.pdfUrl +
+                            '#page=' +
+                            (table.questionPage ?? table.page)
+                          }
+                          rel="noreferrer"
+                        >
+                          Question, p. {table.questionPage ?? table.page}
+                        </a>
+                      )}
                     </div>
                   </div>
                 </details>

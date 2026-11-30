@@ -21,6 +21,7 @@ const table = z.strictObject({
   title: label,
   page,
   questionPage: page.optional(),
+  resultPage: page.optional(),
   question: label,
   base: label,
   note: label.optional(),
@@ -50,6 +51,12 @@ const study = z
         label,
         url: publicUrlSchema,
         date: dateSchema.optional(),
+        pdfUrl: publicUrlSchema
+          .refine((value) => {
+            const url = new URL(value);
+            return /\.pdf$/i.test(url.pathname) && !url.hash && !url.search;
+          })
+          .optional(),
       })
       .optional(),
     tables: z.array(table).min(1).max(100),
@@ -60,6 +67,12 @@ const study = z
       (!s.publication?.date || s.publication.date >= s.fieldworkEnd) &&
       new Set(s.tables.map((t) => t.title)).size === s.tables.length,
     'Dates ou tables de l’enquête incohérentes',
+  )
+  .refine(
+    (s) =>
+      s.tables.some((table) => table.resultPage !== undefined) ===
+      Boolean(s.publication?.pdfUrl),
+    'Rapport de résultats ou pagination manquante',
   );
 
 /** @param {unknown} raw @param {ReturnType<import('./poll-catalogue.mjs').catalogueCoverage>} notices */
