@@ -133,11 +133,13 @@
   },
   "2419": {
     "number": "10395",
-    "checked": "2026-11-24",
+    "checked": "2026-11-30",
     "sha256": "4ea47cd560b97cf4b49a42ca9bcaf252bd77393ac2f82ab08a45376a53971b40",
     "pages": [],
-    "reason": "Le questionnaire Odoxa mesure le jugement sur l’exécutif et l’adhésion à des personnalités. Il ne demande pas aux répondants pour qui ils voteraient.",
-    "scenarios": []
+    "scenarios": [],
+    "reason": "Le rapport Odoxa mesure des cotes d’adhésion et, dans une question distincte, des préférences entre deux personnalités avec une option de refus des deux. La notice consigne la méthode et les libellés.",
+    "evidencePages": [1, 2, 3],
+    "outsideSeries": true
   },
   "2376": {
     "number": "10351",
@@ -3961,12 +3963,13 @@
   },
   "2425": {
     "number": "10401",
-    "checked": "2026-11-27",
+    "checked": "2026-11-30",
     "sha256": "362d347beb79a014b0a736fb7ef5830ceeb2dffc1ba6ac15610635ad2586ea04",
     "pages": [],
     "scenarios": [],
-    "reason": "Le PDF identifie Odoxa pour Backbone et Le Figaro, malgré le libellé OpinionWay du catalogue. La question départage Philippe et Lisnard comme représentant de la droite et du centre. Elle ne mesure pas un vote présidentiel.",
-    "evidencePages": [1, 2, 3]
+    "reason": "La notice identifie Odoxa pour Le Figaro et Backbone. Le libellé du registre indique OpinionWay. Le rapport de l’institut publie les résultats sur l’image des deux personnalités et le choix d’un représentant de la droite et du centre.",
+    "evidencePages": [1, 2, 3],
+    "outsideSeries": true
   },
   "2421": {
     "number": "10398",
@@ -3996,6 +3999,66 @@
     "scenarios": [],
     "reason": "Question sur l’adhésion à quatre compositions possibles du gouvernement à l’issue de la présidentielle. Échantillon total de 1 033 personnes, base de 1 030 pour les résultats redressés de la page 9 du PDF (page 8 imprimée).",
     "evidencePages": [3, 4, 9],
+    "outsideSeries": true
+  },
+  "2430": {
+    "number": "10404",
+    "checked": "2026-11-30",
+    "sha256": "d19d43de0e1d714f591d539bdd091e030c86fbfbb69eef475d306efbad523acc",
+    "pages": [15, 16, 17, 18, 19],
+    "scenarios": [
+      {
+        "id": "cluster17-2026-11-30-10404-p15",
+        "page": 15
+      },
+      {
+        "id": "cluster17-2026-11-30-10404-p16",
+        "page": 16
+      },
+      {
+        "id": "cluster17-2026-11-30-10404-p17",
+        "page": 17
+      },
+      {
+        "id": "cluster17-2026-11-30-10404-p18",
+        "page": 18
+      },
+      {
+        "id": "cluster17-2026-11-30-10404-p19",
+        "page": 19
+      }
+    ],
+    "reason": "Cinq hypothèses de premier tour dans la colonne « Publié ». La notice distingue les inscrits, les répondants ayant exprimé une intention et les effectifs utiles après les redressements.",
+    "evidencePages": [2, 3, 5, 6, 7, 13, 15, 16, 17, 18, 19]
+  },
+  "2429": {
+    "number": "10402",
+    "checked": "2026-11-30",
+    "sha256": "e801a245f0eaf641d521af1fdeaf63e0af0ec68995fbc38d1eca86528a5ed1d2",
+    "pages": [],
+    "scenarios": [],
+    "reason": "Les deux questions portent sur la satisfaction envers l’action du président de la République et du Premier ministre. La notice publie les résultats redressés et les non-réponses.",
+    "evidencePages": [1, 2, 3, 4, 8],
+    "outsideSeries": true
+  },
+  "2422": {
+    "number": "10397",
+    "checked": "2026-11-30",
+    "sha256": "762d3a7d708d7c8a27ddf066fd95b29406b57f31ed122026c84eb93bbd0589ea",
+    "pages": [],
+    "scenarios": [],
+    "reason": "La notice donne la méthode, la question sur l’opinion et ses tableaux détaillés. Le rapport d’Ifop-Fiducial publie les totaux arrondis pour chaque personnalité.",
+    "evidencePages": [3, 4, 7],
+    "outsideSeries": true
+  },
+  "2423": {
+    "number": "10396",
+    "checked": "2026-11-30",
+    "sha256": "5c65cfc2762d68b1f21de05dbc6b1b71546afc6ea118ce31ba2c310cf9743b49",
+    "pages": [],
+    "scenarios": [],
+    "reason": "L’enquête mesure l’adhésion de femmes interrogées à chacune des propositions. La notice précise la base et l’absence de modalité neutre. Le rapport Ifop publie les agrégats arrondis.",
+    "evidencePages": [2, 5, 6, 7, 8],
     "outsideSeries": true
   }
 }

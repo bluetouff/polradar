@@ -24,10 +24,10 @@ test('Le baromètre Odoxa reste hors des intentions de vote, et une notice est e
       catalogueCoverage(snapshot, p, sources, audits).map((r) => [r.number, r]),
     );
   const all = byNumber(polls);
-  assert.equal(all.get('10395').status, 'non_pertinente');
+  assert.equal(all.get('10395').status, 'hors_series');
   assert.equal(all.get('10395').scenarios.length, 0);
   assert.equal(all.get('10392').status, 'integree');
-  for (const id of ['10382', '10371', '10384'])
+  for (const id of ['10382', '10371', '10384', '10404'])
     assert.equal(all.get(id).status, 'integree');
   assert.equal(
     byNumber(
@@ -118,6 +118,36 @@ test('Les enquêtes à périmètre particulier gardent leurs bases, leurs pages 
       },
     }),
   );
+});
+
+test('Un résultat publié hors de la notice conserve la page de la question et le lien vers le rapport', () => {
+  const coverage = catalogueCoverage(snapshot, polls, sources, audits);
+  const raw = read('poll-special-studies');
+  const report = raw.find((study) => study.number === '10401');
+  const table = report.tables[0];
+  assert.ok(table.resultPage > 0);
+  assert.match(
+    report.publication.pdfUrl,
+    /^https:\/\/www\.odoxa\.fr\/.+\.pdf$/,
+  );
+  for (const invalid of [
+    { ...report, publication: { ...report.publication, pdfUrl: undefined } },
+    {
+      ...report,
+      publication: { ...report.publication, pdfUrl: report.publication.url },
+    },
+    {
+      ...report,
+      tables: report.tables.map((row) => ({ ...row, resultPage: undefined })),
+    },
+  ]) {
+    assert.throws(() =>
+      documentedSpecialStudies(
+        raw.map((study) => (study === report ? invalid : study)),
+        coverage,
+      ),
+    );
+  }
 });
 test('Un échec conserve les notices et leur précédent succès ; les suppressions du catalogue sont visibles', () => {
   const when = new Date(

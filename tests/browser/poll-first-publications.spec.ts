@@ -98,6 +98,29 @@ test('les autres enquêtes se lisent sur mobile sans JavaScript et renvoient au 
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(360);
+
+    const imageStudy = specialStudies.find(
+      (entry: { number: string }) => entry.number === '10401',
+    );
+    const proof = imageStudy.tables[0];
+    await page.goto('/sondages/enquetes/#notice-' + imageStudy.downloadId);
+    const imagePanel = page.locator('#notice-' + imageStudy.downloadId);
+    const firstTable = imagePanel.locator('details').first();
+    await firstTable.locator('summary').press('Enter');
+    await expect(
+      firstTable.getByRole('link', {
+        name: 'Résultats, p. ' + proof.resultPage,
+      }),
+    ).toHaveAttribute(
+      'href',
+      imageStudy.publication.pdfUrl + '#page=' + proof.resultPage,
+    );
+    await expect(
+      firstTable.getByRole('link', { name: /^Question, p\./ }),
+    ).toHaveAttribute(
+      'href',
+      imageStudy.pdfUrl + '#page=' + (proof.questionPage ?? proof.page),
+    );
   } finally {
     await context.close();
   }
