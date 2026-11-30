@@ -15846,7 +15846,7 @@
     "sourceId": "place-publique-acte-i-pdf-officiel",
     "perimeter": "Passages des chantiers 12, 13, 20, 31, 33 et 38 sur les transports, l’élevage, les institutions, le logement, les outre-mer et la petite enfance.",
     "unit": "passage",
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "units": [
       {
         "id": "place-publique-convention-preparer-constituante",
@@ -16646,6 +16646,104 @@
         "id": "place-publique-encourager-exercice-mixte-hopital-ville",
         "title": "Faciliter les carrières entre l’hôpital et la médecine de ville",
         "measureIds": ["place-publique-encourager-exercice-mixte-hopital-ville"]
+      },
+      {
+        "id": "place-publique-guichets-uniques-jeunesse-accompagnement",
+        "title": "Créer un guichet jeunesse dans chaque territoire",
+        "measureIds": [
+          "place-publique-guichets-uniques-jeunesse-accompagnement"
+        ]
+      },
+      {
+        "id": "place-publique-guichets-securite-sociale-france-solidarite",
+        "title": "Créer des guichets de Sécurité sociale dans les maisons France Solidarité",
+        "measureIds": [
+          "place-publique-guichets-securite-sociale-france-solidarite"
+        ]
+      },
+      {
+        "id": "place-publique-creer-office-national-lutte-blanchiment",
+        "title": "Créer un office national de lutte contre le blanchiment",
+        "measureIds": ["place-publique-creer-office-national-lutte-blanchiment"]
+      },
+      {
+        "id": "place-publique-parquet-financier-europeen-blanchiment",
+        "title": "Créer un parquet financier européen pour lutter contre le blanchiment",
+        "measureIds": ["place-publique-parquet-financier-europeen-blanchiment"]
+      },
+      {
+        "id": "place-publique-deployer-tutorat-sur-temps-scolaire",
+        "title": "Développer le tutorat des élèves pendant le temps scolaire",
+        "measureIds": ["place-publique-deployer-tutorat-sur-temps-scolaire"]
+      },
+      {
+        "id": "place-publique-diversifier-noms-rues-memoire-colonisation",
+        "title": "Diversifier les noms de lieux publics et développer la coopération mémorielle",
+        "measureIds": [
+          "place-publique-diversifier-noms-rues-memoire-colonisation"
+        ]
+      },
+      {
+        "id": "place-publique-droit-auteur-accords-echange-exception-culturelle",
+        "title": "Exclure la culture des accords de libre-échange",
+        "measureIds": [
+          "place-publique-droit-auteur-accords-echange-exception-culturelle"
+        ]
+      },
+      {
+        "id": "place-publique-pacte-culturel-limiter-externalisations",
+        "title": "Limiter l’externalisation dans les établissements culturels",
+        "measureIds": ["place-publique-pacte-culturel-limiter-externalisations"]
+      },
+      {
+        "id": "place-publique-mettre-fin-derogations-lois-laicite",
+        "title": "Mettre progressivement fin aux régimes dérogatoires aux lois de laïcité",
+        "measureIds": ["place-publique-mettre-fin-derogations-lois-laicite"]
+      },
+      {
+        "id": "place-publique-renforcer-miviludes-pratiques-sectaires",
+        "title": "Renforcer les moyens et le champ d’action de la Miviludes",
+        "measureIds": ["place-publique-renforcer-miviludes-pratiques-sectaires"]
+      },
+      {
+        "id": "place-publique-etudier-rite-republicain-majorite",
+        "title": "Étudier un rite républicain universel au moment de la majorité",
+        "measureIds": ["place-publique-etudier-rite-republicain-majorite"]
+      },
+      {
+        "id": "place-publique-conditionner-renovation-equipements-sport-feminin-parasport",
+        "title": "Prendre en compte le sport féminin et le parasport dans la rénovation des équipements",
+        "measureIds": [
+          "place-publique-conditionner-renovation-equipements-sport-feminin-parasport"
+        ]
+      },
+      {
+        "id": "place-publique-pouvoirs-federations-sportives-transparence",
+        "title": "Conditionner de nouveaux pouvoirs des fédérations sportives à leur transparence",
+        "measureIds": [
+          "place-publique-pouvoirs-federations-sportives-transparence"
+        ]
+      },
+      {
+        "id": "place-publique-contraception-gratuite-protections-periodiques",
+        "title": "Assurer la gratuité de la contraception et rembourser les protections périodiques",
+        "measureIds": [
+          "place-publique-contraception-gratuite-protections-periodiques"
+        ]
+      },
+      {
+        "id": "place-publique-instaurer-conge-menstruel-et-teletravail",
+        "title": "Instaurer un congé menstruel et permettre le télétravail",
+        "measureIds": [
+          "place-publique-instaurer-conge-menstruel-et-teletravail"
+        ]
+      },
+      {
+        "id": "place-publique-renforcer-controle-education-vie-affective-sexuelle",
+        "title": "Vérifier la mise en œuvre de l’éducation à la vie affective, relationnelle et sexuelle",
+        "measureIds": [
+          "place-publique-renforcer-controle-education-vie-affective-sexuelle"
+        ]
       }
     ]
   },
@@ -33080,7 +33178,7 @@
     "sourceId": "lr-livret-education",
     "perimeter": "Passages vérifiés dans la publication originale.",
     "unit": "passage",
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "units": [
       {
         "id": "retailleau-lr-rh-enseignants-rectorats",
@@ -33210,6 +33308,44 @@
         "id": "retailleau-lr-conseils-droits-familles-communes-5000",
         "title": "Imposer un conseil des droits et devoirs des familles aux communes de plus de 5 000 habitants",
         "measureIds": ["retailleau-lr-conseils-droits-familles-communes-5000"]
+      },
+      {
+        "id": "retailleau-lr-deplacer-harceleur-ecole",
+        "title": "Déplacer l’élève auteur du harcèlement scolaire",
+        "measureIds": ["retailleau-lr-deplacer-harceleur-ecole"]
+      },
+      {
+        "id": "retailleau-lr-protection-juridique-professeurs-rectorats",
+        "title": "Créer un service de protection juridique des professeurs dans chaque rectorat",
+        "measureIds": [
+          "retailleau-lr-protection-juridique-professeurs-rectorats"
+        ]
+      },
+      {
+        "id": "retailleau-lr-conditionner-admission-contrat-familles",
+        "title": "Conditionner l’admission scolaire à un contrat signé par les familles",
+        "measureIds": ["retailleau-lr-conditionner-admission-contrat-familles"]
+      },
+      {
+        "id": "retailleau-lr-controler-adultes-contact-enfants-avant-et-apres-prise-poste",
+        "title": "Contrôler les adultes au contact des enfants avant leur prise de poste et pendant leur activité",
+        "measureIds": [
+          "retailleau-lr-controler-adultes-contact-enfants-avant-et-apres-prise-poste"
+        ]
+      },
+      {
+        "id": "retailleau-lr-donner-priorite-aux-femmes-animation-jeunes-enfants",
+        "title": "Donner la priorité aux femmes pour certains recrutements dans l’animation",
+        "measureIds": [
+          "retailleau-lr-donner-priorite-aux-femmes-animation-jeunes-enfants"
+        ]
+      },
+      {
+        "id": "retailleau-lr-amenager-locaux-visibles-protection-enfants",
+        "title": "Aménager les locaux pour éviter qu’un adulte soit seul hors de vue avec un enfant",
+        "measureIds": [
+          "retailleau-lr-amenager-locaux-visibles-protection-enfants"
+        ]
       }
     ]
   },
@@ -51837,6 +51973,712 @@
         "id": "lisnard-supprimer-redeployer-postes-publics-octobre",
         "title": "Réorganiser les postes administratifs et réduire les effectifs publics",
         "measureIds": ["lisnard-supprimer-redeployer-postes-publics-octobre"]
+      }
+    ]
+  },
+  {
+    "sourceId": "attal-campagne-saint-raphael-20261108",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "attal-parcoursup-mieux-motiver-refus-admission",
+        "title": "Mieux motiver les refus d’admission sur Parcoursup",
+        "measureIds": ["attal-parcoursup-mieux-motiver-refus-admission"]
+      }
+    ]
+  },
+  {
+    "sourceId": "attal-lci-replay-u2p-20261112-larochelle",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "attal-u2p-microentreprise-principale-artisanat-duree",
+        "title": "Étudier une limite de durée pour certaines activités artisanales exercées en micro-entreprise",
+        "measureIds": ["attal-u2p-microentreprise-principale-artisanat-duree"]
+      },
+      {
+        "id": "attal-u2p-controler-microentreprises-professions-reglementees",
+        "title": "Renforcer les contrôles des micro-entreprises dans les métiers réglementés",
+        "measureIds": [
+          "attal-u2p-controler-microentreprises-professions-reglementees"
+        ]
+      },
+      {
+        "id": "attal-u2p-etudier-plafond-taux-reduit-is-petites-entreprises",
+        "title": "Étudier un plafond plus élevé pour le taux réduit d’impôt sur les sociétés des petites entreprises",
+        "measureIds": [
+          "attal-u2p-etudier-plafond-taux-reduit-is-petites-entreprises"
+        ]
+      },
+      {
+        "id": "attal-u2p-accompagner-createurs-entreprise-modules-en-ligne",
+        "title": "Mieux ouvrir les formations en ligne à la création d’entreprise",
+        "measureIds": [
+          "attal-u2p-accompagner-createurs-entreprise-modules-en-ligne"
+        ]
+      },
+      {
+        "id": "attal-u2p-enseigner-principes-economie-entreprise-a-tous-eleves",
+        "title": "Enseigner à tous les élèves les bases du fonctionnement de l’économie et de l’entreprise",
+        "measureIds": [
+          "attal-u2p-enseigner-principes-economie-entreprise-a-tous-eleves"
+        ]
+      },
+      {
+        "id": "attal-u2p-utiliser-epargne-salariale-reprise-entreprise",
+        "title": "Permettre aux salariés d’utiliser leur épargne salariale pour reprendre leur entreprise",
+        "measureIds": [
+          "attal-u2p-utiliser-epargne-salariale-reprise-entreprise"
+        ]
+      },
+      {
+        "id": "attal-u2p-etudier-annee-blanche-is-reprise-entreprise",
+        "title": "Étudier une exonération d’impôt sur les sociétés la première année d’une reprise",
+        "measureIds": ["attal-u2p-etudier-annee-blanche-is-reprise-entreprise"]
+      },
+      {
+        "id": "attal-u2p-accompagner-elus-pour-developper-commerces-proximite",
+        "title": "Créer des programmes d’appui aux élus locaux pour développer les commerces",
+        "measureIds": [
+          "attal-u2p-accompagner-elus-pour-developper-commerces-proximite"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "attal-lci-verdun-20261128-droit-1995s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "attal-verdun-maintenir-droit-du-sol",
+        "title": "Écarter une modification du droit du sol",
+        "measureIds": ["attal-verdun-maintenir-droit-du-sol"]
+      }
+    ]
+  },
+  {
+    "sourceId": "attal-lci-verdun-20261128-adhesion-2447s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "attal-verdun-adhesion-ukraine-ue-programmes-par-etapes",
+        "title": "Faire entrer l’Ukraine dans l’Union européenne puis ouvrir ses programmes par étapes",
+        "measureIds": ["attal-verdun-adhesion-ukraine-ue-programmes-par-etapes"]
+      }
+    ]
+  },
+  {
+    "sourceId": "attal-lci-verdun-20261128-reserve-2642s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "attal-verdun-developper-reserves-militaires-service-volontaire",
+        "title": "Développer les réserves militaires en s’appuyant sur le service volontaire",
+        "measureIds": [
+          "attal-verdun-developper-reserves-militaires-service-volontaire"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "attal-lci-verdun-20261128-negociation-2760s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "attal-verdun-conditionner-entretien-poutine-ukraine-mandat-europeen",
+        "title": "Conditionner un entretien avec Vladimir Poutine à la coordination avec l’Ukraine et les Européens",
+        "measureIds": [
+          "attal-verdun-conditionner-entretien-poutine-ukraine-mandat-europeen"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "philippe-brevet-presidentiel-lcp-20261117",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "philippe-parcoursup-expliquer-decisions-dadmission-et-refus",
+        "title": "Mieux expliquer les décisions d’admission et les refus sur Parcoursup",
+        "measureIds": [
+          "philippe-parcoursup-expliquer-decisions-dadmission-et-refus"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "philippe-campagne-reprise-le-point-20261027",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "philippe-le-point-pointage-et-interdictions-administratives-avant-manifestations",
+        "title": "Prévoir des interdictions de paraître et des obligations de pointage avant des manifestations",
+        "measureIds": [
+          "philippe-le-point-pointage-et-interdictions-administratives-avant-manifestations"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "philippe-le-point-20261027-jeunesse",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "philippe-le-point-envisager-regulation-temporaire-reseaux-sociaux-violences",
+        "title": "Envisager une régulation temporaire des réseaux sociaux lors de violences",
+        "measureIds": [
+          "philippe-le-point-envisager-regulation-temporaire-reseaux-sociaux-violences"
+        ]
+      },
+      {
+        "id": "philippe-le-point-envisager-militaires-gardes-statiques",
+        "title": "Envisager de confier des gardes statiques aux militaires pour libérer des policiers et gendarmes",
+        "measureIds": [
+          "philippe-le-point-envisager-militaires-gardes-statiques"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "villepin-afp-conference-20261120-medias-4935s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "villepin-separer-finances-medias-decisions-redactionnelles",
+        "title": "Séparer la gouvernance financière des médias des décisions des rédactions",
+        "measureIds": [
+          "villepin-separer-finances-medias-decisions-redactionnelles"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "villepin-afp-conference-20261120-laicite-5156s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "villepin-reunir-commission-nationale-laicite",
+        "title": "Réunir une commission nationale sur la laïcité sur le modèle de la commission Stasi",
+        "measureIds": ["villepin-reunir-commission-nationale-laicite"]
+      }
+    ]
+  },
+  {
+    "sourceId": "villepin-afp-conference-20261120-iran-4668s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "villepin-negocier-feuille-route-iran-pays-golfe",
+        "title": "Préparer avec les États du Golfe et les Européens une feuille de route pour l’Iran",
+        "measureIds": ["villepin-negocier-feuille-route-iran-pays-golfe"]
+      }
+    ]
+  },
+  {
+    "sourceId": "dupont-aignan-pap-viser-75-pour-cent-menages-proprietaires-source",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "dupont-aignan-pap-viser-75-pour-cent-menages-proprietaires",
+        "title": "Viser une part de 75 % de propriétaires",
+        "measureIds": [
+          "dupont-aignan-pap-viser-75-pour-cent-menages-proprietaires"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "dupont-aignan-pap-associer-garantie-loyers-regles-expulsion-source",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "dupont-aignan-pap-associer-garantie-loyers-regles-expulsion",
+        "title": "Associer une garantie des loyers à des règles d’expulsion sécurisées",
+        "measureIds": [
+          "dupont-aignan-pap-associer-garantie-loyers-regles-expulsion"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "roussel-lci-envisager-non-cumul-indemnites-mandats-source",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "roussel-lci-envisager-non-cumul-indemnites-mandats",
+        "title": "Envisager le non-cumul de la rémunération de plusieurs mandats",
+        "measureIds": ["roussel-lci-envisager-non-cumul-indemnites-mandats"]
+      }
+    ]
+  },
+  {
+    "sourceId": "roussel-lci-vendre-electricite-cout-production-source",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "roussel-lci-vendre-electricite-cout-production",
+        "title": "Vendre l’électricité au coût de production",
+        "measureIds": ["roussel-lci-vendre-electricite-cout-production"]
+      }
+    ]
+  },
+  {
+    "sourceId": "roussel-lci-financer-nucleaire-sans-bailleurs-etrangers-source",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "roussel-lci-financer-nucleaire-sans-bailleurs-etrangers",
+        "title": "Financer le nucléaire français sans dépendre de bailleurs étrangers",
+        "measureIds": [
+          "roussel-lci-financer-nucleaire-sans-bailleurs-etrangers"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "melenchon-bourget-discours-programme-20261107",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "melenchon-bourget-urgence-sociale-bilan-assemblee",
+        "title": "Présenter à l’Assemblée un bilan après un état d’urgence sociale",
+        "measureIds": ["melenchon-bourget-urgence-sociale-bilan-assemblee"]
+      },
+      {
+        "id": "melenchon-bourget-etat-urgence-ecologique-requisitions-cata",
+        "title": "Créer un état d’urgence écologique en cas de catastrophe climatique",
+        "measureIds": [
+          "melenchon-bourget-etat-urgence-ecologique-requisitions-cata"
+        ]
+      },
+      {
+        "id": "melenchon-bourget-suspendre-equipements-etrangers-ia",
+        "title": "Prononcer un moratoire sur les équipements étrangers dans le volet IA",
+        "measureIds": ["melenchon-bourget-suspendre-equipements-etrangers-ia"]
+      },
+      {
+        "id": "melenchon-bourget-rejoindre-regulation-mondiale-ia",
+        "title": "Rejoindre une initiative internationale de régulation de l’intelligence artificielle",
+        "measureIds": ["melenchon-bourget-rejoindre-regulation-mondiale-ia"]
+      },
+      {
+        "id": "melenchon-bourget-moyen-orient-zone-sans-arme-nucleaire",
+        "title": "Défendre un Moyen-Orient sans armes nucléaires",
+        "measureIds": [
+          "melenchon-bourget-moyen-orient-zone-sans-arme-nucleaire"
+        ]
+      },
+      {
+        "id": "melenchon-bourget-desarmement-biologique-coalition-internationale",
+        "title": "Faire du désarmement biologique une priorité diplomatique française",
+        "measureIds": [
+          "melenchon-bourget-desarmement-biologique-coalition-internationale"
+        ]
+      },
+      {
+        "id": "melenchon-bourget-escorter-flottilles-civiles-gaza",
+        "title": "Envisager l’escorte de flottilles civiles vers Gaza",
+        "measureIds": ["melenchon-bourget-escorter-flottilles-civiles-gaza"]
+      }
+    ]
+  },
+  {
+    "sourceId": "nda-livret-economie-20261112",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "dupont-aignan-20261112-cibler-part-manufacturiere-pib",
+        "title": "Viser 15 % du PIB pour l’industrie manufacturière en dix ans",
+        "measureIds": ["dupont-aignan-20261112-cibler-part-manufacturiere-pib"]
+      },
+      {
+        "id": "dupont-aignan-20261112-relocaliser-un-million-emplois-creer-un-autre",
+        "title": "Relocaliser un million d’emplois et en créer un autre million",
+        "measureIds": [
+          "dupont-aignan-20261112-relocaliser-un-million-emplois-creer-un-autre"
+        ]
+      },
+      {
+        "id": "dupont-aignan-20261112-reduire-is-sieges-salaries-voix-deliberative",
+        "title": "Réduire l’impôt des sociétés qui donnent une voix délibérative aux salariés",
+        "measureIds": [
+          "dupont-aignan-20261112-reduire-is-sieges-salaries-voix-deliberative"
+        ]
+      },
+      {
+        "id": "dupont-aignan-20261112-retablir-commissariat-plan-nouvelles-filieres",
+        "title": "Rétablir un commissariat au Plan pour développer de nouvelles filières",
+        "measureIds": [
+          "dupont-aignan-20261112-retablir-commissariat-plan-nouvelles-filieres"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "roussel-pcf-lettre-loi-duplomb-20250825",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "roussel-lettre-duplomb-interdire-importation-acetamipride",
+        "title": "Interdire des importations agricoles issues de pays utilisant l’acétamipride",
+        "measureIds": [
+          "roussel-lettre-duplomb-interdire-importation-acetamipride"
+        ]
+      },
+      {
+        "id": "roussel-lettre-duplomb-prevention-territoriale-epidemies-elevage",
+        "title": "Mettre en place des stratégies territoriales de prévention des épidémies d’élevage",
+        "measureIds": [
+          "roussel-lettre-duplomb-prevention-territoriale-epidemies-elevage"
+        ]
+      },
+      {
+        "id": "roussel-lettre-duplomb-assurance-publique-risques-agricoles",
+        "title": "Créer un régime public d’assurance contre les risques agricoles",
+        "measureIds": [
+          "roussel-lettre-duplomb-assurance-publique-risques-agricoles"
+        ]
+      },
+      {
+        "id": "roussel-lettre-duplomb-activer-clauses-sauvegarde-importations",
+        "title": "Activer les clauses de sauvegarde en cas de concurrence agricole aux normes différentes",
+        "measureIds": [
+          "roussel-lettre-duplomb-activer-clauses-sauvegarde-importations"
+        ]
+      },
+      {
+        "id": "roussel-lettre-duplomb-obliger-origine-aliments-bruts-transformes",
+        "title": "Imposer la mention de l’origine sur les aliments bruts et transformés",
+        "measureIds": [
+          "roussel-lettre-duplomb-obliger-origine-aliments-bruts-transformes"
+        ]
+      },
+      {
+        "id": "roussel-lettre-duplomb-calendrier-saisonnier-importations",
+        "title": "Fixer des calendriers d’importation selon les saisons de production française",
+        "measureIds": [
+          "roussel-lettre-duplomb-calendrier-saisonnier-importations"
+        ]
+      },
+      {
+        "id": "roussel-lettre-duplomb-degressivite-aides-pac-premiers-hectares",
+        "title": "Plafonner les aides de la PAC et privilégier les premiers hectares",
+        "measureIds": [
+          "roussel-lettre-duplomb-degressivite-aides-pac-premiers-hectares"
+        ]
+      },
+      {
+        "id": "roussel-lettre-duplomb-prix-planchers-producteurs-offices-publics",
+        "title": "Charger des offices publics de fixer des prix planchers agricoles",
+        "measureIds": [
+          "roussel-lettre-duplomb-prix-planchers-producteurs-offices-publics"
+        ]
+      },
+      {
+        "id": "roussel-lettre-duplomb-soutien-financier-technique-agroecologie",
+        "title": "Financer et accompagner la transition agroécologique des exploitations",
+        "measureIds": [
+          "roussel-lettre-duplomb-soutien-financier-technique-agroecologie"
+        ]
+      },
+      {
+        "id": "roussel-lettre-duplomb-developper-service-public-veterinaire",
+        "title": "Développer l’Anses et construire un service public vétérinaire et sanitaire",
+        "measureIds": [
+          "roussel-lettre-duplomb-developper-service-public-veterinaire"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "groupe-rn-assemblee-demetro-20261126",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "groupe-rn-loi-cadre-demetropolisation",
+        "title": "Présenter une loi-cadre d’aménagement du territoire dans les premiers mois du mandat",
+        "measureIds": ["groupe-rn-loi-cadre-demetropolisation"]
+      },
+      {
+        "id": "groupe-rn-abolir-zones-faibles-emissions",
+        "title": "Abolir les zones à faibles émissions",
+        "measureIds": ["groupe-rn-abolir-zones-faibles-emissions"]
+      },
+      {
+        "id": "groupe-rn-moratoire-fermetures-lits-hopitaux",
+        "title": "Instaurer un moratoire sur la fermeture de lits d’hôpitaux",
+        "measureIds": ["groupe-rn-moratoire-fermetures-lits-hopitaux"]
+      },
+      {
+        "id": "groupe-rn-enrayer-fermetures-classes-villages",
+        "title": "Revoir les décisions de fermeture de classes dans les villages",
+        "measureIds": ["groupe-rn-enrayer-fermetures-classes-villages"]
+      },
+      {
+        "id": "groupe-rn-resorber-zones-blanches-campagnes",
+        "title": "Résorber les zones blanches dans les territoires ruraux",
+        "measureIds": ["groupe-rn-resorber-zones-blanches-campagnes"]
+      }
+    ]
+  },
+  {
+    "sourceId": "an-ppl-2970-supprimer-zfe-20260623",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "groupe-rn-abolir-zones-faibles-emissions",
+        "title": "Abolir les zones à faibles émissions",
+        "measureIds": ["groupe-rn-abolir-zones-faibles-emissions"]
+      }
+    ]
+  },
+  {
+    "sourceId": "zemmour-franceinfo-grand-enjeu-20261129-narcotrafic",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "zemmour-amende-5000-consommation-drogue-flagrant",
+        "title": "Fixer une amende de 5 000 € pour la consommation de drogue en flagrant délit",
+        "measureIds": ["zemmour-amende-5000-consommation-drogue-flagrant"]
+      },
+      {
+        "id": "zemmour-poursuivre-guetteurs-mineurs-trafic-drogue",
+        "title": "Poursuivre tous les participants aux trafics de drogue, y compris les guetteurs mineurs",
+        "measureIds": ["zemmour-poursuivre-guetteurs-mineurs-trafic-drogue"]
+      }
+    ]
+  },
+  {
+    "sourceId": "zemmour-franceinfo-grand-enjeu-20261129-chomage",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "zemmour-indemniser-deux-ans-salaries-fermeture-usine",
+        "title": "Indemniser pendant deux ans certains salariés dont l’usine ferme",
+        "measureIds": ["zemmour-indemniser-deux-ans-salaries-fermeture-usine"]
+      }
+    ]
+  },
+  {
+    "sourceId": "riner-consulter-francais-poursuite-aide-ukraine-video",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "riner-consulter-francais-poursuite-aide-ukraine",
+        "title": "Interroger les Français sur la poursuite du soutien à l’Ukraine",
+        "measureIds": ["riner-consulter-francais-poursuite-aide-ukraine"]
+      }
+    ]
+  },
+  {
+    "sourceId": "riner-smic-revalorisation-premiere-etape-video",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "riner-smic-revalorisation-premiere-etape",
+        "title": "Accueillir la hausse du SMIC de décembre comme une première étape",
+        "measureIds": ["riner-smic-revalorisation-premiere-etape"]
+      }
+    ]
+  },
+  {
+    "sourceId": "lisnard-instance-independante-evaluation-ecoles-video",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "lisnard-instance-independante-evaluation-ecoles",
+        "title": "Confier l’évaluation des écoles à une instance indépendante",
+        "measureIds": ["lisnard-instance-independante-evaluation-ecoles"]
+      }
+    ]
+  },
+  {
+    "sourceId": "lisnard-rendre-accessibles-evaluations-ecoles-trois-criteres-video",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "lisnard-rendre-accessibles-evaluations-ecoles-trois-criteres",
+        "title": "Rendre accessibles les évaluations des écoles selon trois critères",
+        "measureIds": [
+          "lisnard-rendre-accessibles-evaluations-ecoles-trois-criteres"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lisnard-evaluations-cm2-sixieme-troisieme-video",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "lisnard-evaluations-cm2-sixieme-troisieme",
+        "title": "Évaluer les élèves en CM2, en sixième et en troisième",
+        "measureIds": ["lisnard-evaluations-cm2-sixieme-troisieme"]
+      }
+    ]
+  },
+  {
+    "sourceId": "lisnard-retablir-notes-chiffrees-ecole-video",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "lisnard-retablir-notes-chiffrees-ecole",
+        "title": "Rétablir les notes chiffrées",
+        "measureIds": ["lisnard-retablir-notes-chiffrees-ecole"]
+      }
+    ]
+  },
+  {
+    "sourceId": "lisnard-faciliter-passerelles-enseignement-autres-metiers-video",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "lisnard-faciliter-passerelles-enseignement-autres-metiers",
+        "title": "Faciliter les passerelles entre l’enseignement et d’autres métiers",
+        "measureIds": [
+          "lisnard-faciliter-passerelles-enseignement-autres-metiers"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lisnard-specialise-enfants-handicapes-departements-video",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "lisnard-specialise-enfants-handicapes-departements",
+        "title": "Confier aux départements les établissements spécialisés pour certains élèves handicapés",
+        "measureIds": ["lisnard-specialise-enfants-handicapes-departements"]
+      }
+    ]
+  },
+  {
+    "sourceId": "lisnard-analyse-cout-avantages-eloignement-ecoles-video",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "lisnard-analyse-cout-avantages-eloignement-ecoles",
+        "title": "Évaluer les coûts et les avantages avant d’éloigner une école",
+        "measureIds": ["lisnard-analyse-cout-avantages-eloignement-ecoles"]
+      }
+    ]
+  },
+  {
+    "sourceId": "lisnard-evaluation-debat-national-ecole-video",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "lisnard-evaluation-debat-national-ecole",
+        "title": "Évaluer chaque année les résultats du système éducatif et en débattre",
+        "measureIds": ["lisnard-evaluation-debat-national-ecole"]
+      }
+    ]
+  },
+  {
+    "sourceId": "riner-france2-explications-missions-ukraine-20261129",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "riner-contester-envoi-militaires-francais-ukraine",
+        "title": "Mettre en question les missions de militaires français en Ukraine",
+        "measureIds": ["riner-contester-envoi-militaires-francais-ukraine"]
+      }
+    ]
+  },
+  {
+    "sourceId": "zemmour-franceinfo-grand-enjeu-20261129-age-retraite",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "zemmour-retraites-age-65-2032",
+        "title": "Relever l’âge légal de la retraite à 64 ans en 2032 puis à 65 ans en 2036",
+        "measureIds": ["zemmour-retraites-age-65-2032"]
+      }
+    ]
+  },
+  {
+    "sourceId": "retailleau-mesure-28",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "retailleau-rassembler-les-aides-non-contributives-sur-un-compte-individuel",
+        "title": "Rassembler les aides non contributives sur un compte individuel",
+        "measureIds": [
+          "retailleau-rassembler-les-aides-non-contributives-sur-un-compte-individuel"
+        ]
       }
     ]
   }
