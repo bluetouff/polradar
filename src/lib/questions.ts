@@ -644,6 +644,30 @@ const additions = [
     ],
   },
   {
+    id: 'education-notation-eleves',
+    theme: 'education',
+    title: 'Faut-il rétablir les notes chiffrées à l’école ?',
+    terms: 'notes chiffrées à l’école notation élèves évaluation compétences',
+    versions: [
+      'lisnard-retablir-notes-chiffrees-ecole-v1',
+      'retailleau-education-2-v1',
+      'dlf-notes-chiffrees-competences-livret-v1',
+    ],
+  },
+  {
+    id: 'logement-accession-propriete',
+    theme: 'logement',
+    title: 'Quels objectifs et quels leviers pour l’accès à la propriété ?',
+    terms:
+      'accession propriété logements propriétaires ménages devenir propriétaire achat immobilier',
+    versions: [
+      'dupont-aignan-pap-viser-75-pour-cent-menages-proprietaires-v1',
+      'glucksmann-renforcer-pret-a-taux-zero-acces-propriete-v1',
+      'glucksmann-developper-bail-reel-solidaire-acces-propriete-v1',
+      'bouamrane-baisser-tva-construction-accession-v1',
+    ],
+  },
+  {
     id: 'fiscalite-pole-public-bancaire',
     theme: 'fiscalite',
     title: 'Comment organiser un pôle public bancaire ?',
@@ -8381,8 +8405,8 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-instance-independante-evaluation-ecoles-v1',
     'lisnard-rendre-accessibles-evaluations-ecoles-trois-criteres-v1',
     'lisnard-evaluations-cm2-sixieme-troisieme-v1',
-    'lisnard-retablir-notes-chiffrees-ecole-v1',
     'lisnard-evaluation-debat-national-ecole-v1',
+    'lisnard-retablir-notes-chiffrees-ecole-v1',
     'melenchon-livre-retablir-diplome-national-baccalaureat-v1',
     'zemmour-examens-selectifs-progression-scolaire-v1',
     'lepen-jeunes-supprimer-controle-continu-bac-v1',
@@ -9403,7 +9427,6 @@ const additionalAnswers: Record<string, string[]> = {
     'villepin-synthese-demander-vote-confiance-chaque-gouvernement-v1',
   ],
   'logement-financement-propriete': [
-    'dupont-aignan-pap-viser-75-pour-cent-menages-proprietaires-v1',
     'philippe-exonerer-de-droits-de-mutation-le-premier-achat-immobilier-avant-35-ans-v1',
     'attal-ffb-organisme-logement-relais-part-exconjoint-v1',
     'glucksmann-renforcer-pret-a-taux-zero-acces-propriete-v1',
@@ -11870,7 +11893,10 @@ export const questionAnswerAliases: Record<string, string[]> = {
     'aide médicale de l’État',
     'aide médicale d’État',
   ],
-  'immigration-droit-sol': ['droit du sol'],
+  'immigration-droit-sol': [
+    'droit du sol',
+    'modifier l’accès à la nationalité par le droit du sol',
+  ],
   'education-eleves-par-classe': [
     'élèves par classe',
     'nombre d’élèves par classe',
@@ -11985,14 +12011,30 @@ export const questionAnswerAliases: Record<string, string[]> = {
     'propose une consultation sur le soutien à l’Ukraine',
   ],
   'education-evaluation-diplomes': [
-    'rétablir les notes chiffrées à l’école',
     'rendre publiques les évaluations des écoles',
   ],
   'climat-zones-faibles-emissions': [
     'supprimer les zones à faibles émissions',
     'abolir les ZFE',
+    'souhaite-t-elle supprimer les zones à faibles émissions',
   ],
   'institutions-lutte-derives-sectaires': ['renforcer la Miviludes'],
+  'education-notation-eleves': [
+    'rétablir les notes chiffrées à l’école',
+    'notation chiffrée des élèves',
+  ],
+  'institutions-mandat-et-remuneration': [
+    'rémunération des mandats',
+    'indemnités des élus',
+  ],
+  'logement-accession-propriete': [
+    'accès à la propriété',
+    'accession à la propriété',
+  ],
+  'numerique-regulation-ia': [
+    'réguler l’intelligence artificielle',
+    'réguler l’IA',
+  ],
   'travail-conge-menstruel': [
     'instaurer un congé menstruel',
     'créer un congé menstruel',
