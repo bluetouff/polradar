@@ -94,10 +94,24 @@ func TestPublishedAnswerQuestionDossiers(t *testing.T) {
 					tc.source = "riner-afp-tf1-2026-11-25"
 				}
 				if _, ok := c.byID["riner-contester-envoi-militaires-francais-ukraine"]; tc.candidate == "riner" && ok {
-					fields[resultPath+"/versionId"] = "riner-contester-envoi-militaires-francais-ukraine-v1"
+					missionVersion := "riner-contester-envoi-militaires-francais-ukraine-v1"
+					missionSource := "riner-larrouturou-salon-maires-2026-11-25"
+					if _, added := c.byID["riner-consulter-francais-poursuite-aide-ukraine"]; added {
+						fields["/resultats/0/versionId"] = "riner-consulter-francais-poursuite-aide-ukraine-v2"
+						fields["/resultats/0/relation/qualification"] = "complement"
+						fields["/resultats/0/sources/0/id"] = "riner-consulter-francais-poursuite-aide-ukraine-video"
+						missionVersion = "riner-contester-envoi-militaires-francais-ukraine-v2"
+						missionSource = "riner-france2-explications-missions-ukraine-20261129"
+						resultPath = "/resultats/1"
+					}
+					fields[resultPath+"/versionId"] = missionVersion
 					fields[resultPath+"/relation/qualification"] = "complement"
-					fields[resultPath+"/sources/0/id"] = "riner-larrouturou-salon-maires-2026-11-25"
-					resultPath = "/resultats/1"
+					fields[resultPath+"/sources/0/id"] = missionSource
+					if resultPath == "/resultats/1" {
+						resultPath = "/resultats/2"
+					} else {
+						resultPath = "/resultats/1"
+					}
 				}
 				fields[resultPath+"/candidatureAssociee"] = tc.candidate
 				fields[resultPath+"/versionId"] = tc.version
