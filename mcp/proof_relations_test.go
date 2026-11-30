@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
 	"net/http"
@@ -13,6 +14,56 @@ import (
 	"testing"
 	"time"
 )
+
+func TestProofRelationsReadLimit(t *testing.T) {
+	const commit = "0123456789abcdef0123456789abcdef01234567"
+	root := t.TempDir()
+	dir := filepath.Join(root, "api")
+	if err := os.Mkdir(dir, 0700); err != nil {
+		t.Fatal(err)
+	}
+	file := collections["relations"].file
+	path := filepath.Join(dir, file)
+	body := []byte(`{"version":` + strconv.Itoa(dataMajor) + `,"sourceCommit":"` + commit + `","relations":[{"id":"lien-fiche","origin":{"id":"question","type":"question"},"target":{"id":"fiche-v1","type":"version"}}]}`)
+	body = append(body, bytes.Repeat([]byte{' '}, relationsLimit-len(body))...)
+	if err := os.WriteFile(path, body, 0600); err != nil {
+		t.Fatal(err)
+	}
+	c := snapshot{root: root, commit: commit}
+	graph, err := c.proofGraph(file)
+	if err != nil || len(graph.byNode["fiche"]) != 1 {
+		t.Fatalf("Relation illisible à la taille maximale : %v", err)
+	}
+	if err := os.WriteFile(path, append(body, ' '), 0600); err != nil {
+		t.Fatal(err)
+	}
+	c = snapshot{root: root, commit: commit}
+	if _, err := c.proofGraph(file); !errors.Is(err, invalidCorpus) {
+		t.Fatalf("Le fichier trop volumineux doit rester indisponible : %v", err)
+	}
+}
+
+func TestProofRelationsRejectInvalidGraph(t *testing.T) {
+	const commit = "0123456789abcdef0123456789abcdef01234567"
+	header := `{"version":` + strconv.Itoa(dataMajor) + `,"sourceCommit":"` + commit + `"`
+	for _, tc := range []struct {
+		name string
+		body string
+	}{
+		{"wrong revision", `{"version":` + strconv.Itoa(dataMajor) + `,"sourceCommit":"other","relations":[]}`},
+		{"missing relations", header + `}`},
+		{"null relations", header + `,"relations":null}`},
+		{"truncated relations", header + `,"relations":[`},
+		{"duplicate relations", header + `,"relations":[],"relations":[]}`},
+		{"trailing value", header + `,"relations":[]}true`},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			if graph, err := decodeProofGraph(json.NewDecoder(bytes.NewBufferString(tc.body)), commit); graph != nil || !errors.Is(err, invalidCorpus) {
+				t.Fatalf("Document invalide accepté : %v", err)
+			}
+		})
+	}
+}
 
 func TestProofRelationsNodeOrderAndAliases(t *testing.T) {
 	const commit = "0123456789abcdef0123456789abcdef01234567"

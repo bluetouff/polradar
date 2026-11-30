@@ -101,7 +101,7 @@ def fixture(source, scratch, target, marker, search, corpus, graph, seeds, versi
     limits = {
         SEARCH: DEPLOY["file_limit"](SEARCH, segmented=True),
         CORPUS: DEPLOY["MAX_CORPUS"],
-        GRAPH: min(DEPLOY["MAX_FILE"], 8 << 20),
+        GRAPH: DEPLOY["file_limit"](GRAPH, segmented=True),
         "tarSegmenteEstime": DEPLOY["SEGMENTED_MAX_EXPANDED"],
         "fichiers": DEPLOY["SEGMENTED_MAX_FILES"],
     }

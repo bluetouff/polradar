@@ -95,7 +95,7 @@
     Record<(typeof errorOutcomes)[number][0], number>
   >;
   type Day = Counts & ErrorBreakdown & { date: string };
-  type Tool = Counts & { name: string };
+  type Tool = Counts & ErrorBreakdown & { name: string };
   const dayMs = 86400000;
   const number = new Intl.NumberFormat('fr-FR');
   const compact = new Intl.NumberFormat('fr-FR', { notation: 'compact' });
@@ -208,12 +208,15 @@
         seen.has(row.name)
       )
         return;
+      const breakdown = readErrorBreakdown(row);
+      if (!breakdown) return;
       seen.add(row.name);
       tools.push({
         name: row.name,
         success: row.success,
         empty: row.empty,
         error: row.error,
+        ...breakdown,
       });
     }
     const totals: Counts = { success: 0, empty: 0, error: 0 };
@@ -361,11 +364,31 @@
           pair.append(html('dt', status), html('dd', number.format(row[key])));
           breakdown.append(pair);
         }
+        const errors = html('dl');
+        for (const [label, count] of errorBreakdown(row)) {
+          const pair = html('div');
+          pair.append(html('dt', label), html('dd', number.format(count)));
+          errors.append(pair);
+        }
         detail.append(summary, breakdown);
+        if (errors.childElementCount) detail.append(errors);
         item.append(detail);
       }
       list.append(item);
     }
+  }
+
+  function errorBreakdown(counts: Counts & ErrorBreakdown) {
+    const rows: [string, number][] = [];
+    let remaining = counts.error;
+    for (const [key, label] of errorOutcomes) {
+      const count = counts[key] ?? 0;
+      if (!count) continue;
+      rows.push([label, count]);
+      remaining -= count;
+    }
+    if (remaining) rows.push(['Sans catégorie publiée', remaining]);
+    return rows;
   }
 
   async function loadReport(panel: HTMLElement) {
@@ -406,19 +429,14 @@
       const errorCounts = view.querySelector<HTMLElement>(
         '[data-error-counts]',
       )!;
-      let classified = 0;
-      for (const [key, label] of errorOutcomes) {
-        const count = days.reduce((sum, day) => sum + (day[key] ?? 0), 0);
-        if (!count) continue;
-        classified += count;
+      const errors: Counts & ErrorBreakdown = { ...totals };
+      for (const [key] of errorOutcomes) {
+        errors[key] = days.reduce((sum, day) => sum + (day[key] ?? 0), 0);
+      }
+      for (const [label, count] of errorBreakdown(errors)) {
         errorCounts.append(html('dt', label), html('dd', number.format(count)));
       }
-      if (classified) {
-        if (totals.error > classified)
-          errorCounts.append(
-            html('dt', 'Sans catégorie publiée'),
-            html('dd', number.format(totals.error - classified)),
-          );
+      if (errorCounts.childElementCount) {
         view.querySelector<HTMLElement>('[data-errors]')!.hidden = false;
       }
       const body =
