@@ -1330,5 +1330,47 @@
     "candidates": ["asselineau"],
     "sources": ["ed-src-f503e4dfca013db7b3be"],
     "publicationBrief": "2026-11-30"
+  },
+  {
+    "id": "riner-site-campagne-30-novembre",
+    "date": "2026-11-30",
+    "title": "Teddy Riner met en ligne son site et dix priorités de campagne",
+    "description": "La page de campagne présente des orientations sur les hôpitaux, le travail et la dette. Le candidat invite les internautes à proposer des idées.",
+    "kind": "past",
+    "category": "programme",
+    "dateKind": "publication",
+    "candidates": ["riner"],
+    "sources": [
+      "riner-campagne-lancement-20261130",
+      "riner-campagne-priorites-20261130"
+    ]
+  },
+  {
+    "id": "cluster17-politico-30-novembre",
+    "date": "2026-11-30",
+    "title": "Cluster17 publie cinq scénarios de premier tour pour Politico",
+    "description": "Les cinq hypothèses font varier les candidatures à droite et au centre. Le terrain a eu lieu du 24 au 26 novembre auprès de 1 640 adultes, dont 1 534 inscrits.",
+    "kind": "past",
+    "category": "sondage",
+    "dateKind": "publication",
+    "candidates": ["lepen", "melenchon", "lisnard", "philippe"],
+    "sources": [
+      "notice-commission-10404",
+      "cluster17-politico-rapport-2026-11-30"
+    ]
+  },
+  {
+    "id": "larcher-diner-droite-centre-30-novembre",
+    "date": "2026-11-30",
+    "title": "Gérard Larcher invite quatre candidats de la droite et du centre au Sénat",
+    "description": "Un dîner est prévu le 30 novembre avec Gabriel Attal, David Lisnard, Édouard Philippe et Bruno Retailleau pour discuter d’une méthode de départage.",
+    "kind": "announced",
+    "category": "candidature",
+    "dateKind": "evenement",
+    "candidates": ["attal", "lisnard", "philippe", "retailleau"],
+    "sources": [
+      "lcp-larcher-diner-droite-centre-20261130",
+      "bfmtv-larcher-methode-departage"
+    ]
   }
 ]
