@@ -2658,9 +2658,9 @@
   },
   {
     "sourceId": "dlf-affaires-europeennes",
-    "perimeter": "Sections du chapitre et engagements localisés dans cette relecture.",
+    "perimeter": "Sections du chapitre et engagements localisés dans cette relecture. Des passages supplémentaires sont détaillés ci-dessous.",
     "unit": "section",
-    "checked": "2026-11-25",
+    "checked": "2026-11-30",
     "units": [
       {
         "id": "1-nos-mesures",
@@ -2671,6 +2671,13 @@
           "dlf-retrait-dispositifs-surveillance-ue",
           "dlf-cooperation-europe-nations"
         ]
+      },
+      {
+        "id": "integration-2026-11-30-passages",
+        "title": "Autres passages relus dans cette source",
+        "measureIds": [
+          "dupont-aignan-programme-constitutionnaliser-argent-liquide"
+        ]
       }
     ]
   },
@@ -2678,7 +2685,7 @@
     "sourceId": "dlf-equilibre-territoire-monde-rural",
     "perimeter": "Sections du chapitre et engagements localisés dans cette relecture. Des passages supplémentaires sont détaillés ci-dessous.",
     "unit": "section",
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "units": [
       {
         "id": "1-mettre-fin-au-mille-feuille-territorial",
@@ -2728,6 +2735,11 @@
           "dupont-aignan-salon-deplacer-administrations-hors-metropoles",
           "dupont-aignan-salon-orienter-fiscalite-locale-concertation-elus"
         ]
+      },
+      {
+        "id": "integration-2026-11-30-passages",
+        "title": "Autres passages relus dans cette source",
+        "measureIds": ["dupont-aignan-programme-stopper-projets-eoliens"]
       }
     ]
   },
@@ -9639,9 +9651,9 @@
   },
   {
     "sourceId": "dlf-dependance-fin-de-vie",
-    "perimeter": "Passages relus et reliés aux propositions ci-dessous.",
+    "perimeter": "Passages relus et reliés aux propositions ci-dessous. Des passages supplémentaires sont détaillés ci-dessous.",
     "unit": "section",
-    "checked": "2026-11-25",
+    "checked": "2026-11-30",
     "units": [
       {
         "id": "complement-consolider-la-branche-dependance-de-la-securite-social",
@@ -9649,6 +9661,20 @@
         "measureIds": [
           "dupont-aignan-programmer-sur-plusieurs-annees-les-moyens-publics-de-la-dependance",
           "dupont-aignan-rendre-gratuite-la-formation-aux-metiers-du-grand-age-hors-frais-dinscription"
+        ]
+      },
+      {
+        "id": "integration-2026-11-30-passages",
+        "title": "Autres passages relus dans cette source",
+        "measureIds": [
+          "dupont-aignan-programme-creer-guichet-prefectoral-adaptation-logement",
+          "dupont-aignan-programme-prevenir-aggravation-perte-autonomie-domicile",
+          "dupont-aignan-programme-garantir-solution-accueil-ehpad",
+          "dupont-aignan-programme-plafonner-depenses-hebergement-autonomie-foyer-fiscal",
+          "dupont-aignan-programme-aide-hebergement-personnes-agees-hors-ash",
+          "dupont-aignan-programme-bouclier-autonomie-sejours-ehpad-quatre-ans",
+          "dupont-aignan-programme-etendre-dons-jours-repos-proches-aidants",
+          "dupont-aignan-programme-bilan-sante-annuel-proches-aidants"
         ]
       }
     ]
@@ -11624,7 +11650,7 @@
     "sourceId": "philippe-securite",
     "perimeter": "Les 7 entrées de la liste officielle des propositions phares et passages complémentaires relus",
     "unit": "passage",
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "units": [
       {
         "id": "phare-1",
@@ -11701,6 +11727,32 @@
         "title": "Écarter l’envoi de l’armée dans les quartiers pour lutter contre le narcotrafic",
         "measureIds": [
           "philippe-nov28-ecarter-lenvoi-de-larmee-dans-les-quartiers-pour-lutter-contre-le-narcotraf"
+        ]
+      },
+      {
+        "id": "philippe-securite-mobiliser-dgsi-contre-narcotrafic",
+        "title": "Mobiliser la DGSI contre les réseaux de narcotrafic",
+        "measureIds": ["philippe-securite-mobiliser-dgsi-contre-narcotrafic"]
+      },
+      {
+        "id": "philippe-securite-liste-europeenne-etats-refusant-cooperation-narcotrafic",
+        "title": "Établir une liste européenne des pays refusant de coopérer contre le narcotrafic",
+        "measureIds": [
+          "philippe-securite-liste-europeenne-etats-refusant-cooperation-narcotrafic"
+        ]
+      },
+      {
+        "id": "philippe-securite-controles-stupefiants-discotheques-festivals",
+        "title": "Organiser des opérations contre l’usage de stupéfiants dans les discothèques et les festivals",
+        "measureIds": [
+          "philippe-securite-controles-stupefiants-discotheques-festivals"
+        ]
+      },
+      {
+        "id": "philippe-orientation-combattre-freres-musulmans-organisations-affiliees",
+        "title": "Combattre les Frères musulmans et les organisations qui leur sont affiliées",
+        "measureIds": [
+          "philippe-orientation-combattre-freres-musulmans-organisations-affiliees"
         ]
       }
     ]
@@ -16743,6 +16795,25 @@
         "title": "Vérifier la mise en œuvre de l’éducation à la vie affective, relationnelle et sexuelle",
         "measureIds": [
           "place-publique-renforcer-controle-education-vie-affective-sexuelle"
+        ]
+      },
+      {
+        "id": "place-publique-acte-i-abroger-loi-immigration-2024",
+        "title": "Abroger la loi sur l’immigration de 2024",
+        "measureIds": ["place-publique-acte-i-abroger-loi-immigration-2024"]
+      },
+      {
+        "id": "place-publique-acte-i-faciliter-regularisation-travailleurs-sans-papiers",
+        "title": "Faciliter la régularisation des travailleurs sans papiers",
+        "measureIds": [
+          "place-publique-acte-i-faciliter-regularisation-travailleurs-sans-papiers"
+        ]
+      },
+      {
+        "id": "place-publique-acte-i-soutenir-interventions-associatives-discriminations-ecole",
+        "title": "Protéger et soutenir les interventions associatives sur les discriminations à l’école",
+        "measureIds": [
+          "place-publique-acte-i-soutenir-interventions-associatives-discriminations-ecole"
         ]
       }
     ]
@@ -30084,7 +30155,7 @@
     "sourceId": "ed-src-cf651445ed12afd7e2e2",
     "perimeter": "Passages vérifiés dans la publication originale.",
     "unit": "passage",
-    "checked": "2026-11-29",
+    "checked": "2026-11-30",
     "units": [
       {
         "id": "lisnard-excuse-minorite-attenuation-20",
@@ -30182,6 +30253,13 @@
         "id": "lisnard-creer-etablissements-disciplinaires-fermes",
         "title": "Créer un réseau d’établissements disciplinaires fermés pour les mineurs",
         "measureIds": ["lisnard-creer-etablissements-disciplinaires-fermes"]
+      },
+      {
+        "id": "lisnard-figaro-preserver-droit-manifester-lors-du-maintien-ordre",
+        "title": "Préserver le droit de manifester dans la réponse aux violences",
+        "measureIds": [
+          "lisnard-figaro-preserver-droit-manifester-lors-du-maintien-ordre"
+        ]
       }
     ]
   },
@@ -34657,7 +34735,7 @@
     "sourceId": "lr-rearmer-agriculture",
     "perimeter": "Passages vérifiés dans la publication originale.",
     "unit": "passage",
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "units": [
       {
         "id": "retailleau-lr-agriculture-evaluer-compenser-nouvelles-normes",
@@ -34879,6 +34957,32 @@
         "measureIds": [
           "retailleau-lr-agriculture-suivre-marges-et-renforcer-controles"
         ]
+      },
+      {
+        "id": "retailleau-lr-agriculture-gendarmerie-police-environnement-hors-chasse",
+        "title": "Confier à la gendarmerie la police de l’environnement hors chasse",
+        "measureIds": [
+          "retailleau-lr-agriculture-gendarmerie-police-environnement-hors-chasse"
+        ]
+      },
+      {
+        "id": "retailleau-lr-agriculture-centrales-achats-regles-europeennes-loyaute",
+        "title": "Étendre au niveau européen les règles de loyauté imposées aux centrales d’achat",
+        "measureIds": [
+          "retailleau-lr-agriculture-centrales-achats-regles-europeennes-loyaute"
+        ]
+      },
+      {
+        "id": "retailleau-lr-agriculture-reserver-moitie-controles-aux-importations",
+        "title": "Consacrer au moins la moitié des contrôles aux importations agricoles",
+        "measureIds": [
+          "retailleau-lr-agriculture-reserver-moitie-controles-aux-importations"
+        ]
+      },
+      {
+        "id": "retailleau-lr-agriculture-soutenir-conservation-sols",
+        "title": "Soutenir l’agriculture de conservation des sols et rémunérer des services environnementaux",
+        "measureIds": ["retailleau-lr-agriculture-soutenir-conservation-sols"]
       }
     ]
   },
@@ -42371,7 +42475,7 @@
     "sourceId": "nda-salon-maires-20261127",
     "perimeter": "Passages vérifiés dans la publication originale.",
     "unit": "passage",
-    "checked": "2026-11-28",
+    "checked": "2026-11-30",
     "units": [
       {
         "id": "dupont-aignan-salon-limiter-creation-collectivites-statut-particulier",
@@ -42393,6 +42497,11 @@
         "measureIds": [
           "dupont-aignan-salon-orienter-fiscalite-locale-concertation-elus"
         ]
+      },
+      {
+        "id": "dupont-aignan-programme-stopper-projets-eoliens",
+        "title": "Arrêter les projets éoliens",
+        "measureIds": ["dupont-aignan-programme-stopper-projets-eoliens"]
       }
     ]
   },
@@ -51967,12 +52076,19 @@
     "sourceId": "nouvelle-energie-lisnard-cavous-26-novembre",
     "perimeter": "Passages vérifiés dans la publication originale.",
     "unit": "passage",
-    "checked": "2026-11-29",
+    "checked": "2026-11-30",
     "units": [
       {
         "id": "lisnard-supprimer-redeployer-postes-publics-octobre",
         "title": "Réorganiser les postes administratifs et réduire les effectifs publics",
         "measureIds": ["lisnard-supprimer-redeployer-postes-publics-octobre"]
+      },
+      {
+        "id": "lisnard-cavous-affecter-economies-remuneration-agents-missions-essentielles",
+        "title": "Consacrer une partie des économies administratives à la rémunération des agents des missions essentielles",
+        "measureIds": [
+          "lisnard-cavous-affecter-economies-remuneration-agents-missions-essentielles"
+        ]
       }
     ]
   },
@@ -52046,6 +52162,21 @@
         "measureIds": [
           "attal-u2p-accompagner-elus-pour-developper-commerces-proximite"
         ]
+      },
+      {
+        "id": "attal-u2p-pilotage-retraites-base-partenaires-sociaux",
+        "title": "Confier aux partenaires sociaux le pilotage des retraites de base",
+        "measureIds": ["attal-u2p-pilotage-retraites-base-partenaires-sociaux"]
+      },
+      {
+        "id": "attal-u2p-annee-blanche-prestations-sociales",
+        "title": "Suspendre la revalorisation des prestations et allocations sociales pendant au moins un an",
+        "measureIds": ["attal-u2p-annee-blanche-prestations-sociales"]
+      },
+      {
+        "id": "attal-reforme-nominations-hautes-fonctions",
+        "title": "Réviser les règles de nomination aux hautes fonctions de l’État",
+        "measureIds": ["attal-reforme-nominations-hautes-fonctions"]
       }
     ]
   },
@@ -52679,6 +52810,462 @@
         "measureIds": [
           "retailleau-rassembler-les-aides-non-contributives-sur-un-compte-individuel"
         ]
+      }
+    ]
+  },
+  {
+    "sourceId": "riner-campagne-priorites-20261130",
+    "perimeter": "Les dix rubriques des engagements prioritaires et la lettre ouverte de la page d’accueil publiée le 30 novembre 2026.",
+    "unit": "rubrique",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "handicap",
+        "title": "Handicap et France inclusive",
+        "measureIds": ["riner-priorite-accompagnement-handicap"]
+      },
+      {
+        "id": "sante",
+        "title": "Santé & Territoires",
+        "measureIds": [
+          "riner-reinvestir-hopitaux-donner-moyens-soignants",
+          "riner-simplifier-acces-aux-soins"
+        ]
+      },
+      {
+        "id": "travail",
+        "title": "Dignité & Travail",
+        "measureIds": ["riner-salaire-net-brut"]
+      },
+      {
+        "id": "education",
+        "title": "Education & Avenir",
+        "measureIds": ["riner-reinvestir-infrastructures-scolaires"]
+      },
+      {
+        "id": "securite",
+        "title": "Sécurité, autorité et justice",
+        "measureIds": ["riner-donner-moyens-justice"]
+      },
+      {
+        "id": "dette",
+        "title": "Dette et fonctionnement de l’État",
+        "measureIds": [
+          "riner-reorienter-depenses-publiques",
+          "riner-simplifier-action-administrative"
+        ]
+      },
+      {
+        "id": "transition",
+        "title": "Transition écologique et croissance",
+        "measureIds": [],
+        "review": "sans-engagement-precis"
+      },
+      {
+        "id": "europe",
+        "title": "Une Europe puissante et unie",
+        "measureIds": ["riner-reduire-normes-europeennes-competitivite"]
+      },
+      {
+        "id": "souverainete",
+        "title": "Souveraineté",
+        "measureIds": ["riner-financer-dette-principalement-aupres-francais"]
+      },
+      {
+        "id": "sport-culture",
+        "title": "Sport et Culture",
+        "measureIds": ["riner-acces-sport-culture-associations"]
+      },
+      {
+        "id": "lettre",
+        "title": "Lettre ouverte",
+        "measureIds": ["riner-consulter-citoyens-decisions-quotidien"]
+      }
+    ]
+  },
+  {
+    "sourceId": "riner-campagne-monoparentalite",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "riner-adapter-institutions-contraintes-parents-solos",
+        "title": "Adapter l’organisation des institutions aux contraintes des parents solos",
+        "measureIds": ["riner-adapter-institutions-contraintes-parents-solos"]
+      }
+    ]
+  },
+  {
+    "sourceId": "riner-france2-transparence-aide-ukraine-replay",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "riner-rendre-transparent-usage-aide-financiere-ukraine",
+        "title": "Demander de la transparence sur l’usage de l’aide financière à l’Ukraine",
+        "measureIds": ["riner-rendre-transparent-usage-aide-financiere-ukraine"]
+      }
+    ]
+  },
+  {
+    "sourceId": "lisnard-franceinfo-20261125-cotisations-854s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "lisnard-franceinfo-augmenter-emploi-jeunes-50-65-retraites",
+        "title": "Augmenter l’emploi des jeunes et des 50 à 65 ans pour élargir la base des cotisations retraite",
+        "measureIds": [
+          "lisnard-franceinfo-augmenter-emploi-jeunes-50-65-retraites"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lisnard-franceinfo-20261125-code-travail-628s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "lisnard-franceinfo-reecrire-droit-travail-protections-lisibles",
+        "title": "Réécrire le Code du travail en conservant des protections lisibles",
+        "measureIds": [
+          "lisnard-franceinfo-reecrire-droit-travail-protections-lisibles"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "villepin-backseat-2026-2359s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "villepin-backseat-confier-les-inspections-police-au-conseil-etat",
+        "title": "Placer les inspections de la police sous l’autorité du Conseil d’État",
+        "measureIds": [
+          "villepin-backseat-confier-les-inspections-police-au-conseil-etat"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "villepin-backseat-2026-2187s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "villepin-backseat-laisser-manifestants-se-disperser-librement",
+        "title": "Permettre aux manifestants de se disperser librement et cibler les auteurs de violences",
+        "measureIds": [
+          "villepin-backseat-laisser-manifestants-se-disperser-librement"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "villepin-backseat-2026-2149s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "villepin-backseat-relier-interpellations-et-gardes-a-vue-au-travail-judiciaire",
+        "title": "Relier les interpellations et les gardes à vue au travail judiciaire lors des manifestations",
+        "measureIds": [
+          "villepin-backseat-relier-interpellations-et-gardes-a-vue-au-travail-judiciaire"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "villepin-backseat-2026-3070s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "villepin-backseat-consulter-ensemble-des-ukrainiens-en-cas-changement-territoire",
+        "title": "Défendre un vote de l’ensemble des Ukrainiens si un accord de paix modifie le territoire",
+        "measureIds": [
+          "villepin-backseat-consulter-ensemble-des-ukrainiens-en-cas-changement-territoire"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "villepin-tf1-lenglet-2026-5664s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "villepin-lenglet-coordonner-armements-et-interoperabilite-france-allemagne",
+        "title": "Renforcer la coopération franco-allemande sur les armements et l’interopérabilité",
+        "measureIds": [
+          "villepin-lenglet-coordonner-armements-et-interoperabilite-france-allemagne"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "lfi-campagne-droit-alimentation-novembre-2026",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "melenchon-alimentation-vendre-cent-produits-sains-prix-coutant",
+        "title": "Imposer la vente à prix coûtant de 100 produits sains en supermarché",
+        "measureIds": [
+          "melenchon-alimentation-vendre-cent-produits-sains-prix-coutant"
+        ]
+      },
+      {
+        "id": "melenchon-alimentation-reconnaitre-droit-alimentation-dans-loi",
+        "title": "Inscrire dans la loi le droit à une alimentation saine et choisie",
+        "measureIds": [
+          "melenchon-alimentation-reconnaitre-droit-alimentation-dans-loi"
+        ]
+      },
+      {
+        "id": "melenchon-alimentation-traiter-concentres-depollution-eaux-comme-dechets-dangereux",
+        "title": "Traiter les concentrés de dépollution de l’eau comme des déchets dangereux",
+        "measureIds": [
+          "melenchon-alimentation-traiter-concentres-depollution-eaux-comme-dechets-dangereux"
+        ]
+      },
+      {
+        "id": "melenchon-alimentation-renforcer-aides-agriculture-biologique",
+        "title": "Augmenter les aides à l’agriculture biologique",
+        "measureIds": [
+          "melenchon-alimentation-renforcer-aides-agriculture-biologique"
+        ]
+      },
+      {
+        "id": "melenchon-alimentation-augmenter-aides-couplees-proteines-vegetales-alimentation-humaine",
+        "title": "Relever les aides couplées de la PAC aux protéines végétales pour l’alimentation humaine",
+        "measureIds": [
+          "melenchon-alimentation-augmenter-aides-couplees-proteines-vegetales-alimentation-humaine"
+        ]
+      },
+      {
+        "id": "melenchon-alimentation-sortir-elevage-en-cages-en-2030",
+        "title": "Mettre fin à l’élevage en cages à l’horizon 2030",
+        "measureIds": ["melenchon-alimentation-sortir-elevage-en-cages-en-2030"]
+      },
+      {
+        "id": "melenchon-alimentation-obliger-etiquetage-modes-production-aliments-animaux",
+        "title": "Rendre obligatoire l’étiquetage des modes de production des aliments d’origine animale",
+        "measureIds": [
+          "melenchon-alimentation-obliger-etiquetage-modes-production-aliments-animaux"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "roussel-bfmtv-grand-oral-20261129",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "roussel-bfmtv-maintenir-aide-ukraine-jusquau-cessez-le-feu",
+        "title": "Maintenir l’aide à l’Ukraine au niveau existant jusqu’à un cessez-le-feu",
+        "measureIds": [
+          "roussel-bfmtv-maintenir-aide-ukraine-jusquau-cessez-le-feu"
+        ]
+      },
+      {
+        "id": "roussel-bfmtv-reguler-marges-transformation-distribution-alimentaire",
+        "title": "Réguler les marges dans la transformation et la distribution alimentaires",
+        "measureIds": [
+          "roussel-bfmtv-reguler-marges-transformation-distribution-alimentaire"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "roussel-campagne-nos-propositions",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "roussel-programme-baisser-gaz-electricite-trente-pour-cent",
+        "title": "Viser une baisse de 30 % du prix du gaz et de l’électricité",
+        "measureIds": [
+          "roussel-programme-baisser-gaz-electricite-trente-pour-cent"
+        ]
+      },
+      {
+        "id": "roussel-programme-limiter-marges-raffineurs-carburants",
+        "title": "Limiter les marges des raffineurs de carburants",
+        "measureIds": ["roussel-programme-limiter-marges-raffineurs-carburants"]
+      },
+      {
+        "id": "roussel-programme-construire-douze-petits-reacteurs-2050",
+        "title": "Construire douze petits réacteurs nucléaires d’ici 2050",
+        "measureIds": [
+          "roussel-programme-construire-douze-petits-reacteurs-2050"
+        ]
+      },
+      {
+        "id": "roussel-programme-sanctuariser-financement-france-televisions-radio-france",
+        "title": "Garantir durablement le financement de France Télévisions et de Radio France",
+        "measureIds": [
+          "roussel-programme-sanctuariser-financement-france-televisions-radio-france"
+        ]
+      },
+      {
+        "id": "roussel-programme-geler-budgets-militaires",
+        "title": "Geler les budgets militaires",
+        "measureIds": ["roussel-programme-geler-budgets-militaires"]
+      },
+      {
+        "id": "roussel-programme-creer-cent-mille-emplois-hopital-public",
+        "title": "Créer 100 000 emplois dans l’hôpital public",
+        "measureIds": [
+          "roussel-programme-creer-cent-mille-emplois-hopital-public"
+        ]
+      },
+      {
+        "id": "roussel-programme-remettre-un-million-logements-inoccupes",
+        "title": "Remettre un million de logements inoccupés sur le marché des résidences principales",
+        "measureIds": [
+          "roussel-programme-remettre-un-million-logements-inoccupes"
+        ]
+      },
+      {
+        "id": "roussel-programme-compenser-surfaces-locations-touristiques",
+        "title": "Compenser les surfaces louées aux touristes par autant de surface de logement",
+        "measureIds": [
+          "roussel-programme-compenser-surfaces-locations-touristiques"
+        ]
+      },
+      {
+        "id": "roussel-programme-creer-direction-police-proximite",
+        "title": "Créer une direction dédiée à la police de proximité",
+        "measureIds": ["roussel-programme-creer-direction-police-proximite"]
+      },
+      {
+        "id": "roussel-programme-interdire-delocalisations-entreprises-aidees",
+        "title": "Interdire les délocalisations aux entreprises soutenues par de l’argent public",
+        "measureIds": [
+          "roussel-programme-interdire-delocalisations-entreprises-aidees"
+        ]
+      },
+      {
+        "id": "roussel-programme-sortir-france-otan",
+        "title": "Faire sortir la France de l’OTAN",
+        "measureIds": ["roussel-programme-sortir-france-otan"]
+      }
+    ]
+  },
+  {
+    "sourceId": "glucksmann-tf1-route-nationale-20261129",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "glucksmann-route-nationale-rendre-marges-agroalimentaires-transparentes",
+        "title": "Rendre transparentes les marges entre le producteur agricole et le consommateur",
+        "measureIds": [
+          "glucksmann-route-nationale-rendre-marges-agroalimentaires-transparentes"
+        ]
+      },
+      {
+        "id": "glucksmann-route-nationale-soutenir-organisations-professionnelles-prix",
+        "title": "Soutenir les organisations professionnelles agricoles dans la fixation des prix",
+        "measureIds": [
+          "glucksmann-route-nationale-soutenir-organisations-professionnelles-prix"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "rn-tolassy-outremer-20261127-5717s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "rn-tolassy-affecter-part-tva-collectivites-outre-mer",
+        "title": "Affecter une part de TVA aux collectivités ultramarines dans la réforme de l’octroi de mer",
+        "measureIds": ["rn-tolassy-affecter-part-tva-collectivites-outre-mer"]
+      }
+    ]
+  },
+  {
+    "sourceId": "rn-tolassy-outremer-20261127-5818s",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "rn-tolassy-encadrer-vente-rachat-or-outre-mer",
+        "title": "Encadrer la vente et le rachat d’or dans les territoires ultramarins concernés",
+        "measureIds": ["rn-tolassy-encadrer-vente-rachat-or-outre-mer"]
+      }
+    ]
+  },
+  {
+    "sourceId": "zemmour-meeting-toulon-20261121-5251",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "zemmour-toulon-supprimer-centaine-agences-publiques",
+        "title": "Supprimer une centaine d’agences publiques",
+        "measureIds": ["zemmour-toulon-supprimer-centaine-agences-publiques"]
+      }
+    ]
+  },
+  {
+    "sourceId": "zemmour-va-plus-2026-11-20-2089",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "zemmour-interdire-voile-espace-public-sorties-sport",
+        "title": "Interdire le port du voile dans la rue, lors des sorties scolaires et dans le sport",
+        "measureIds": ["zemmour-interdire-voile-espace-public-sorties-sport"]
+      }
+    ]
+  },
+  {
+    "sourceId": "riner-declaration-personnelle-lycees-20261003",
+    "perimeter": "Passages vérifiés dans la publication originale.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "riner-sanctionner-auteurs-violences-lycees",
+        "title": "Identifier et sanctionner les auteurs des violences dans les lycées",
+        "measureIds": ["riner-sanctionner-auteurs-violences-lycees"]
+      }
+    ]
+  },
+  {
+    "sourceId": "riner-campagne-mentorat",
+    "perimeter": "Présentation et commentaire de l’action existante de l’Afev.",
+    "unit": "passage",
+    "checked": "2026-11-30",
+    "units": [
+      {
+        "id": "mentorat-afev",
+        "title": "Présentation du mentorat de l’Afev",
+        "review": "sans-engagement-precis",
+        "measureIds": []
       }
     ]
   }
