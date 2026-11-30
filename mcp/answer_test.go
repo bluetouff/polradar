@@ -446,6 +446,44 @@ func TestAnswerRecognizesDocumentaryPhrasing(t *testing.T) {
 	}
 }
 
+func TestAnswerFinancingIntentWithCandidate(t *testing.T) {
+	people := []candidate{{ID: "riner", Name: "Teddy Riner"}}
+	for _, tc := range []struct{ question, want string }{
+		{"Comment Teddy Riner veut-il financer la dette publique ?", "proposition"},
+		{"Comment Teddy Riner compte-t-il financer la dette publique ?", "proposition"},
+		{"Quel est le dernier indicateur de dette publique cité par Teddy Riner ?", "economie"},
+		{"Quel est le chiffrage du financement proposé par Teddy Riner ?", "financement"},
+	} {
+		if got := answerIntent(normalize(tc.question), people, ""); got != tc.want {
+			t.Errorf("%q : %s, attendu %s", tc.question, got, tc.want)
+		}
+	}
+}
+
+func TestPublishedAnswerRinerDebt(t *testing.T) {
+	c, err := (&store{root: publishedSite(t)}).load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	const id = "riner-financer-dette-principalement-aupres-francais"
+	if _, ok := c.byID[id]; !ok {
+		t.Skip("édition antérieure à la publication des priorités de Riner")
+	}
+	value, empty, err := c.answer(answerArgs{
+		Question:         "Comment Teddy Riner veut-il financer la dette publique ?",
+		ExpectedRevision: c.commit,
+	})
+	if err != nil || empty {
+		t.Fatalf("réponse indisponible : %v", err)
+	}
+	a := value.(documentaryAnswer)
+	if a.Intent != "proposition" || a.Results[0].ID != id ||
+		a.Results[0].Author != "Teddy Riner" || len(a.Results[0].Sources) == 0 ||
+		a.Results[0].Sources[0].ID != "riner-campagne-priorites-20261130" {
+		t.Fatalf("réponse ou citation inattendue : %+v", a)
+	}
+}
+
 func TestAnswerMeasureIdentifierDoesNotSetIntent(t *testing.T) {
 	root := fixture(t)
 	file := filepath.Join(root, "api", "corpus.json")

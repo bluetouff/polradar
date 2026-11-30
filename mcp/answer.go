@@ -308,7 +308,8 @@ func answerIntent(text string, people []candidate, ballot string) string {
 		return "juridique"
 	case asksSavingsHorizon(text) || answerHas(text, "financement", "financements", "chiffrage", "chiffrages", "cout de la mesure", "cout de cette mesure"):
 		return "financement"
-	case answerHas(text, "propose", "proposent", "proposition", "propositions", "programme", "programmes"):
+	case answerHas(text, "propose", "proposent", "proposition", "propositions", "programme", "programmes") ||
+		len(people) == 1 && answerHas(text, "financer") && answerHas(text, "veut", "compte", "entend", "souhaite", "envisage"):
 		return "proposition"
 	case answerHas(text, "vote", "votes", "votent") && !answerHas(text, "quel vote avant", "quel vote faudrait"):
 		return "scrutin"

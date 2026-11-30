@@ -60,6 +60,15 @@ test('le détail facultatif conserve une catégorie pour les erreurs non qualifi
             dataUnavailable: 1,
           },
         ],
+        tools: [
+          {
+            ...report.tools[0],
+            error: 3,
+            invalidArguments: 1,
+            dataUnavailable: 1,
+          },
+          ...report.tools.slice(1),
+        ],
       },
     }),
   );
@@ -76,6 +85,16 @@ test('le détail facultatif conserve une catégorie pour les erreurs non qualifi
     'Sans catégorie publiée',
   ]);
   await expect(list.locator('dd')).toHaveText(['1', '1', '1']);
+  const search = page.locator('[data-tools] details').filter({
+    hasText: 'Recherche dans le corpus',
+  });
+  await search.locator('summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(search.locator('dl').last().locator('dt')).toHaveText([
+    'Arguments invalides',
+    'Données indisponibles',
+    'Sans catégorie publiée',
+  ]);
   await expect(page.locator('[data-total]')).toHaveText('8');
 });
 

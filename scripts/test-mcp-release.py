@@ -23,8 +23,9 @@ def main():
         corpus_limit = deploy['MAX_CORPUS'] if (Path(directory) / deploy['CORPUS_PARTS_MANIFEST']).is_file() else deploy['MAX_FILE']
         for name, limit in [('corpus', corpus_limit),
                             ('dossiers', deploy['PARTITIONED_DOSSIERS_LIMIT']),
-                            ('territoires', 5 << 20)]:
-            used = (Path(directory)/'api'/(name+'.json')).stat().st_size
+                            ('territoires', 5 << 20),
+                            ('relations-documentaires', deploy['file_limit']('api/relations-documentaires.json'))]:
+            used = (Path(directory) / 'api' / (name + '.json')).stat().st_size
             print(f'{name}: {used} / {limit} octets ({used/limit:.1%})', flush=True)
             if used >= limit*0.8: print(f'::warning::{name} occupe au moins 80 % de son plafond')
             if used > limit: raise ValueError('Limite de lecture MCP dépassée : '+name)

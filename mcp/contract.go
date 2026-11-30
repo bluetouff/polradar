@@ -65,11 +65,31 @@ func toolInput[I any](name string) *jsonschema.Schema {
 		props["id"].MaxLength = jsonschema.Ptr(160)
 		props["version"].Minimum = jsonschema.Ptr(0.0)
 	case "polradar_donnees":
+		schema.Description = "Pour découvrir les entrées, envoyez d’abord la collection seule. Pour lire une entrée, reprenez son identifiant exact."
 		setEnum("collection", slices.Sorted(maps.Keys(collections))...)
 		setEnum("institution", append([]string{""}, actChambers...)...)
 		setEnum("nature", append([]string{""}, actNatures...)...)
 		setEnum("position", append([]string{""}, actPositions...)...)
+		queryCollections := append(slices.Collect(maps.Keys(collectionSearchFields)), "parlement", "relations")
+		slices.Sort(queryCollections)
+		props["query"].Description += " Utilisez query sans id, uniquement dans ces collections : " + strings.Join(queryCollections, ", ") + "."
 		props["query"].MaxLength = jsonschema.Ptr(maxSearchQueryLength)
+		props["id"].Description += " Avec id, omettez query, periode et les filtres parlementaires, et laissez offset à zéro."
+		props["offset"].Description += " Pour une page suivante, reprenez suivant sans le modifier et conservez expectedRevision."
+		props["periode"].Description += " Seulement pour les collections senat et parlement-europeen, sans id."
+		for _, key := range []string{"recherche", "candidat", "institution", "debut", "fin", "nature", "position", "theme"} {
+			props[key].Description += " Seulement dans la collection parlement, sans id ni periode."
+		}
+		schema.If = &jsonschema.Schema{
+			Required:   []string{"collection"},
+			Properties: map[string]*jsonschema.Schema{"collection": {Enum: []any{"relations"}}},
+		}
+		schema.Then = &jsonschema.Schema{
+			Properties: map[string]*jsonschema.Schema{"id": {MaxLength: jsonschema.Ptr(collectionIDLimit("relations"))}},
+		}
+		schema.Else = &jsonschema.Schema{
+			Properties: map[string]*jsonschema.Schema{"id": {MaxLength: jsonschema.Ptr(collectionIDLimit(""))}},
+		}
 	case "polradar_comparer":
 		props["candidates"].Type = "array"
 		props["candidates"].Types = nil
