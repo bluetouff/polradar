@@ -1,5 +1,124 @@
 [
   {
+    "scope": "annonces",
+    "checkedAt": "2026-11-30T19:54:26.960Z",
+    "collection": {
+      "run": "46320867520",
+      "attempt": 1
+    },
+    "candidates": [],
+    "sections": [
+      {
+        "id": "candidatures",
+        "status": "partiel",
+        "note": "5 sur 6 sources officielles accessibles.",
+        "sources": [
+          "cazeneuve-lettre",
+          "pp-home",
+          "attal-actualites-campagne",
+          "npar-campagne-presidentielle",
+          "reconquete-paroles",
+          "lo-actualites-presidentielle"
+        ],
+        "changes": []
+      },
+      {
+        "id": "agenda",
+        "status": "consulte",
+        "note": "6 sur 6 sources officielles accessibles.",
+        "sources": [
+          "agenda-kazib-paris",
+          "pcf-loos-avion-decembre",
+          "attal-actualites-campagne",
+          "npar-campagne-presidentielle",
+          "reconquete-paroles",
+          "lo-actualites-presidentielle"
+        ],
+        "changes": []
+      },
+      {
+        "id": "breves",
+        "status": "partiel",
+        "note": "6 sur 7 sources officielles accessibles.",
+        "sources": [
+          "cazeneuve-lettre",
+          "pp-home",
+          "attal-actualites-campagne",
+          "philippe-index",
+          "npar-campagne-presidentielle",
+          "reconquete-paroles",
+          "lo-actualites-presidentielle"
+        ],
+        "changes": [
+          {
+            "title": "Meeting de lancement de campagne de Selma Labib, conductrice de bus et candidate du NPA-R",
+            "path": "/breves/veille-7d49a1121076784e2934/"
+          }
+        ]
+      }
+    ],
+    "hosted": {
+      "run": "46500269130",
+      "attempt": 1,
+      "since": "2026-11-28",
+      "queries": [],
+      "checks": [
+        {
+          "id": "lo-actualites-presidentielle",
+          "ok": true,
+          "url": "https://www.lutte-ouvriere.org/portail/rubrique/presidentielle-2027-la-campagne-de-nathalie-arthaud.html"
+        },
+        {
+          "id": "attal-actualites-campagne",
+          "ok": true,
+          "url": "https://attalpresident.fr/actualites"
+        },
+        {
+          "id": "pp-home",
+          "ok": true,
+          "url": "https://place-publique.eu/"
+        },
+        {
+          "id": "npar-campagne-presidentielle",
+          "ok": true,
+          "url": "https://www.npa-revolutionnaires.org/campagnes-presidentielles"
+        },
+        {
+          "id": "philippe-index",
+          "ok": true,
+          "url": "https://www.edouardphilippe.fr/"
+        },
+        {
+          "id": "reconquete-paroles",
+          "ok": true,
+          "url": "https://www.parti-reconquete.fr/"
+        },
+        {
+          "id": "cazeneuve-lettre",
+          "ok": false,
+          "url": "https://www.la-convention.fr/lettre"
+        },
+        {
+          "id": "agenda-kazib-paris",
+          "ok": true,
+          "url": "https://www.revolutionpermanente.fr/Ceux-qui-font-tourner-le-pays-doivent-decider-meeting-le-21-novembre-a-Paris-avec-Anasse-Kazib"
+        },
+        {
+          "id": "pcf-loos-avion-decembre",
+          "ok": true,
+          "url": "https://loos.pcf.fr/?page_id=847"
+        }
+      ],
+      "publications": ["ed-src-7d49a1121076784e2934"],
+      "changes": [
+        {
+          "title": "Meeting de lancement de campagne de Selma Labib, conductrice de bus et candidate du NPA-R",
+          "path": "/breves/veille-7d49a1121076784e2934/"
+        }
+      ]
+    }
+  },
+  {
     "checkedAt": "2026-11-29T23:00:41.801Z",
     "collection": {
       "run": "46281657782",
