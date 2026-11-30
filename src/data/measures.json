@@ -15673,15 +15673,19 @@
     "parentId": "riner-travail",
     "candidate": "riner",
     "theme": "travail",
-    "revision": 1,
+    "revision": 2,
     "title": "Réduire l’écart entre salaire brut et salaire net",
-    "description": "Teddy Riner propose d’alléger les prélèvements sur les salaires. Il ne chiffre pas la baisse dans les passages publiés.",
+    "description": "Teddy Riner veut réduire l’écart entre le salaire brut et le salaire net. Son site de campagne confirme la baisse des charges sur les salaires parmi ses priorités. Il ne fixe ni taux ni modalités de compensation.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
     "metrics": [],
     "amounts": [],
     "sourceRefs": [
+      {
+        "sourceId": "riner-campagne-priorites-20261130",
+        "locator": "Accueil, « Nos engagements prioritaires », rubrique « Dignité & Travail »."
+      },
       {
         "sourceId": "riner-entretien-parisien-novembre",
         "locator": "Entretien du 9 novembre 2026, déclaration de candidature."
@@ -15693,7 +15697,7 @@
     ],
     "scope": "orientation",
     "edition": "Présidentielle 2027 · entretien de candidature de novembre 2026",
-    "checked": "2026-11-19"
+    "checked": "2026-11-30"
   },
   {
     "id": "riner-travail-volontaire",
@@ -18557,9 +18561,9 @@
     "parentId": "attal-institutions",
     "candidate": "attal",
     "theme": "institutions",
-    "revision": 1,
+    "revision": 2,
     "title": "Réviser les règles de nomination aux hautes fonctions de l’État",
-    "description": "Gabriel Attal propose de modifier les conditions de nomination aux postes de direction de l’État en vue de l’application des politiques publiques choisies par les électeurs.",
+    "description": "Gabriel Attal propose que le président nouvellement élu nomme à la tête des administrations des personnes chargées d’appliquer le programme sur lequel il a été élu. Il présente cette méthode comme une adaptation du « spoil system » américain. L’entretien ne fixe pas la liste des postes concernés.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
@@ -18567,13 +18571,17 @@
     "amounts": [],
     "sourceRefs": [
       {
+        "sourceId": "attal-lci-replay-u2p-20261112-larochelle",
+        "locator": "32:52 à 33:45 · réponse sur la réforme de l’administration et ses dirigeants."
+      },
+      {
         "sourceId": "attal-programme-reforme-nominations-hautes-fonctions",
         "locator": "Fiche officielle du programme, présentation de la mesure et modalités exposées dans le corps du texte."
       }
     ],
     "scope": "campagne",
     "edition": "Présidentielle 2027 · programme publié par Gabriel Attal",
-    "checked": "2026-11-20"
+    "checked": "2026-11-30"
   },
   {
     "id": "attal-plafond-dix-huit-mois-procedures",
@@ -118571,15 +118579,19 @@
     "parentId": "riner-sources-campagne-2027-fiscalite",
     "candidate": "riner",
     "theme": "fiscalite",
-    "revision": 1,
+    "revision": 2,
     "title": "Réduire certaines dépenses publiques et réorienter les moyens",
-    "description": "Dans son entretien de candidature du 9 novembre 2026, Teddy Riner fixe un objectif de réduction et de réaffectation des dépenses publiques. Il ne chiffre aucune économie et ne désigne aucun poste dans le passage cité.",
+    "description": "Teddy Riner veut stabiliser puis réduire la dette publique en réduisant certaines dépenses et en investissant mieux. Cette trajectoire figure dans les priorités publiées le 30 novembre, après une première déclaration sur la réorientation des dépenses le 9 novembre. Aucun poste, montant d’économie ou calendrier n’est précisé.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
     "metrics": [],
     "amounts": [],
     "sourceRefs": [
+      {
+        "sourceId": "riner-campagne-priorites-20261130",
+        "locator": "Accueil, « Nos engagements prioritaires », rubrique « Dette et fonctionnement de l’État »."
+      },
       {
         "sourceId": "riner-lcp-orientations-novembre",
         "locator": "Paragraphe commençant par « Retraites, budget, salaires, positionnement politique », propos tirés de l’entretien de candidature du 9 novembre 2026.",
@@ -118588,7 +118600,7 @@
     ],
     "scope": "orientation",
     "edition": "Présidentielle 2027 · prise de parole citée",
-    "checked": "2026-11-26"
+    "checked": "2026-11-30"
   },
   {
     "id": "bouamrane-baisser-csg-jusquau-salaire-median",
@@ -133760,15 +133772,19 @@
     "parentId": "riner-propositions-securite",
     "candidate": "riner",
     "theme": "securite",
-    "revision": 1,
+    "revision": 2,
     "title": "Identifier et sanctionner les auteurs des violences dans les lycées",
-    "description": "Dans une prise de position du début octobre citée par LCP, Teddy Riner demande que les auteurs des violences et des dégradations dans les lycées soient identifiés et sanctionnés. Il défend aussi l’écoute des difficultés des jeunes. Aucun type de sanction n’est précisé.",
+    "description": "Dans une publication du 3 octobre 2026, avant son annonce de candidature, Teddy Riner demande d’identifier et de sanctionner les auteurs des violences et dégradations dans les lycées. Il défend aussi l’écoute des difficultés des jeunes, sans proposer de nouvelle sanction.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
     "metrics": [],
     "amounts": [],
     "sourceRefs": [
+      {
+        "sourceId": "riner-declaration-personnelle-lycees-20261003",
+        "locator": "Publication personnelle du 3 octobre 2026, passage suivant le rappel des conséquences d’un incendie de lycée."
+      },
       {
         "sourceId": "riner-lcp-orientations-novembre",
         "locator": "Ne pas laisser la rue aux voyous · Prise de position d’octobre 2026",
@@ -133777,7 +133793,7 @@
     ],
     "scope": "orientation",
     "edition": "Premières orientations de Teddy Riner",
-    "checked": "2026-11-27"
+    "checked": "2026-11-30"
   },
   {
     "id": "riner-penibilite-reforme-retraites",
@@ -273979,6 +273995,1670 @@
     ],
     "scope": "campagne",
     "edition": "Destinée · Entretien de David Lisnard avec Anne Coffinier",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "riner-financer-dette-principalement-aupres-francais",
+    "candidate": "riner",
+    "theme": "fiscalite",
+    "parentId": "riner-sources-campagne-2027-fiscalite",
+    "revision": 1,
+    "title": "Financer la dette publique principalement auprès des Français",
+    "description": "Le site de campagne de Teddy Riner veut privilégier le financement de la dette auprès des Français. Il relie cette orientation à des investissements en défense, dans l’industrie, en cybersécurité et dans l’agriculture. Le texte ne précise ni l’instrument d’emprunt ni la part visée.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "riner-campagne-priorites-20261130",
+        "locator": "Accueil, « Nos engagements prioritaires », rubrique « Souveraineté »."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "La France qu’on veut · engagements prioritaires de Teddy Riner",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "riner-reinvestir-hopitaux-donner-moyens-soignants",
+    "candidate": "riner",
+    "theme": "sante",
+    "parentId": "riner-document-sante-orientation",
+    "revision": 1,
+    "title": "Réinvestir dans les hôpitaux et renforcer les moyens des soignants",
+    "description": "La campagne de Teddy Riner annonce vouloir réinvestir dans les hôpitaux et donner aux soignants des moyens suffisants. La présentation publique ne précise ni montant, ni objectif de recrutement, ni répartition des moyens.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "riner-campagne-priorites-20261130",
+        "locator": "Accueil, « Nos engagements prioritaires », rubrique « Santé & Territoires »."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "La France qu’on veut · engagements prioritaires de Teddy Riner",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "riner-simplifier-acces-aux-soins",
+    "candidate": "riner",
+    "theme": "sante",
+    "parentId": "riner-document-sante-orientation",
+    "revision": 1,
+    "title": "Simplifier l’accès aux soins et faire reculer les déserts médicaux",
+    "description": "Le site de campagne de Teddy Riner donne comme priorités la disparition des déserts médicaux et un accès plus simple aux soins. Le texte laisse ouverts les dispositifs territoriaux et les règles d’installation des médecins.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "riner-campagne-priorites-20261130",
+        "locator": "Accueil, « Nos engagements prioritaires », rubrique « Santé & Territoires »."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "La France qu’on veut · engagements prioritaires de Teddy Riner",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "riner-reinvestir-infrastructures-scolaires",
+    "candidate": "riner",
+    "theme": "education",
+    "parentId": "riner-propositions-education",
+    "revision": 1,
+    "title": "Réinvestir dans les infrastructures scolaires",
+    "description": "Le site de campagne de Teddy Riner annonce un réinvestissement dans l’enseignement et ses infrastructures et veut valoriser le travail des professeurs. Le texte n’indique ni enveloppe, ni calendrier, ni revalorisation salariale.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "riner-campagne-priorites-20261130",
+        "locator": "Accueil, « Nos engagements prioritaires », rubrique « Education & Avenir »."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "La France qu’on veut · engagements prioritaires de Teddy Riner",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "riner-priorite-accompagnement-handicap",
+    "candidate": "riner",
+    "theme": "social",
+    "parentId": "riner-document-social-orientation",
+    "revision": 1,
+    "title": "Faire de l’accompagnement du handicap une priorité",
+    "description": "Le site de campagne de Teddy Riner met en avant l’accompagnement et l’inclusion des personnes en situation de handicap. La présentation ne détaille aucune prestation, condition d’accès ou règle de financement.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "riner-campagne-priorites-20261130",
+        "locator": "Accueil, « Nos engagements prioritaires », rubrique « Handicap et France inclusive »."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "La France qu’on veut · engagements prioritaires de Teddy Riner",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "riner-donner-moyens-justice",
+    "candidate": "riner",
+    "theme": "securite",
+    "parentId": "riner-propositions-securite",
+    "revision": 1,
+    "title": "Donner à la justice les moyens d’agir",
+    "description": "Le site de campagne de Teddy Riner fait de l’efficacité de la justice une priorité et veut lui donner les moyens nécessaires. Il ne cite ni enveloppe, ni effectifs, ni réforme d’organisation pour cet objectif.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "riner-campagne-priorites-20261130",
+        "locator": "Accueil, « Nos engagements prioritaires », rubrique « Sécurité, autorité et justice »."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "La France qu’on veut · engagements prioritaires de Teddy Riner",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "riner-simplifier-action-administrative",
+    "candidate": "riner",
+    "theme": "institutions",
+    "parentId": "riner-campagne-2027-institutions",
+    "revision": 1,
+    "title": "Simplifier l’action administrative",
+    "description": "Le site de campagne de Teddy Riner annonce vouloir simplifier l’action administrative et la rendre plus efficace. Il ne désigne ni procédure ni service à modifier.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "riner-campagne-priorites-20261130",
+        "locator": "Accueil, « Nos engagements prioritaires », rubrique « Dette et fonctionnement de l’État »."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "La France qu’on veut · engagements prioritaires de Teddy Riner",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "riner-reduire-normes-europeennes-competitivite",
+    "candidate": "riner",
+    "theme": "europe",
+    "parentId": "riner-sources-campagne-2027-europe",
+    "revision": 1,
+    "title": "Réduire les normes jugées contraignantes pour l’État et les entreprises",
+    "description": "Le site de campagne de Teddy Riner veut renforcer la voix de la France dans les institutions européennes et réduire les normes qu’il juge pénalisantes pour l’action de l’État et la compétitivité des entreprises. Il ne dit pas à quel niveau les normes seraient modifiées.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "riner-campagne-priorites-20261130",
+        "locator": "Accueil, « Nos engagements prioritaires », rubrique « Une Europe puissante et unie »."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "La France qu’on veut · engagements prioritaires de Teddy Riner",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "riner-acces-sport-culture-associations",
+    "candidate": "riner",
+    "theme": "education",
+    "parentId": "riner-propositions-education",
+    "revision": 1,
+    "title": "Faciliter l’accès au sport et à la culture via les associations",
+    "description": "Le site de campagne de Teddy Riner propose de s’appuyer sur les associations pour faciliter l’accès de tous au sport et à la culture, dans tous les territoires. Aucun niveau de subvention ni dispositif précis n’est indiqué.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "riner-campagne-priorites-20261130",
+        "locator": "Accueil, « Nos engagements prioritaires », rubrique « Sport et Culture »."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "La France qu’on veut · engagements prioritaires de Teddy Riner",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "riner-consulter-citoyens-decisions-quotidien",
+    "candidate": "riner",
+    "theme": "institutions",
+    "parentId": "riner-campagne-2027-institutions",
+    "revision": 1,
+    "title": "Consulter les citoyens sur les décisions qui touchent leur quotidien",
+    "description": "Dans sa lettre ouverte, Teddy Riner s’engage à consulter les Français sur les décisions qui touchent leur quotidien. La lettre ne fixe ni forme de consultation, ni calendrier, ni portée juridique.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "riner-campagne-priorites-20261130",
+        "locator": "Accueil, « Lettre ouverte de Teddy Riner », paragraphe sur l’écoute, la consultation et la transparence."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "La France qu’on veut · engagements prioritaires de Teddy Riner",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "riner-adapter-institutions-contraintes-parents-solos",
+    "candidate": "riner",
+    "theme": "social",
+    "parentId": "riner-document-social-orientation",
+    "revision": 1,
+    "title": "Adapter l’organisation des institutions aux contraintes des parents solos",
+    "description": "Dans un texte publié par sa campagne à l’issue de rencontres avec des parents solos et des associations, Teddy Riner souhaite que les institutions facilitent le quotidien de ces familles. Le passage évoque notamment les difficultés de garde, sans annoncer de prestation ou mode de garde précis.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "riner-campagne-monoparentalite",
+        "locator": "Dernier paragraphe, propos attribués à Teddy Riner sur les contraintes des parents solos."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Campagne de Teddy Riner · Familles monoparentales",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "riner-rendre-transparent-usage-aide-financiere-ukraine",
+    "candidate": "riner",
+    "theme": "europe",
+    "parentId": "riner-sources-campagne-2027-europe",
+    "revision": 1,
+    "title": "Demander de la transparence sur l’usage de l’aide financière à l’Ukraine",
+    "description": "Au 20 heures de France 2 le 29 novembre, Teddy Riner demande de rendre plus clair l’usage des fonds français consacrés à l’Ukraine. Il ne précise ni contrôle nouveau, ni publication particulière, ni calendrier.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "riner-france2-transparence-aide-ukraine-replay",
+        "locator": "Rediffusion BFMTV, 55 min 21 s à 55 min 27 s. Teddy Riner demande de la transparence sur l’utilisation des fonds."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "BFMTV · extrait du 20 heures de France 2 sur l’aide à l’Ukraine",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "attal-u2p-pilotage-retraites-base-partenaires-sociaux",
+    "candidate": "attal",
+    "theme": "retraites",
+    "parentId": "attal-retraites",
+    "revision": 1,
+    "title": "Confier aux partenaires sociaux le pilotage des retraites de base",
+    "description": "Gabriel Attal veut que les syndicats et le patronat gèrent les paramètres du système de retraite, y compris pour les retraites de base. Il réserve aux responsables politiques la définition des fondements du système et cite les critères de pénibilité parmi les paramètres que les partenaires sociaux pourraient régler.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "attal-lci-replay-u2p-20261112-larochelle",
+        "locator": "1:17:26 à 1:20:15, puis 1:20:59 à 1:21:59 · pilotage des retraites de base et critères de pénibilité."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "LCI · Les candidats face aux petits patrons · Gabriel Attal à La Rochelle",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "attal-u2p-annee-blanche-prestations-sociales",
+    "candidate": "attal",
+    "theme": "fiscalite",
+    "parentId": "attal-fiscalite",
+    "revision": 1,
+    "title": "Suspendre la revalorisation des prestations et allocations sociales pendant au moins un an",
+    "description": "Gabriel Attal propose de ne pas revaloriser les prestations et allocations sociales pendant une année, éventuellement plusieurs. Il présente cette mesure comme une contribution à la réduction des dépenses sociales et l’étend à l’ensemble des bénéficiaires dans cet entretien.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "attal-lci-replay-u2p-20261112-larochelle",
+        "locator": "1:23:23 à 1:25:01 · réponse sur l’effort demandé aux bénéficiaires des prestations."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "LCI · Les candidats face aux petits patrons · Gabriel Attal à La Rochelle",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "lisnard-franceinfo-augmenter-emploi-jeunes-50-65-retraites",
+    "candidate": "lisnard",
+    "theme": "retraites",
+    "parentId": "lisnard-retraites-capitalisation",
+    "revision": 1,
+    "title": "Augmenter l’emploi des jeunes et des 50 à 65 ans pour élargir la base des cotisations retraite",
+    "description": "David Lisnard souhaite augmenter le taux d’emploi des jeunes et des personnes de 50 à 65 ans pour élargir la base des cotisations avant sa réforme du système de retraite. Dans cet entretien, il ne fixe ni cible chiffrée ni mesure d’emploi particulière pour atteindre cet objectif.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "lisnard-franceinfo-20261125-cotisations-854s",
+        "locator": "14:14 à 14:39 · emploi et assiette de cotisation avant la réforme du système."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "France 2 · Élysée 2027, l’invité du 20 h · David Lisnard",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "lisnard-franceinfo-reecrire-droit-travail-protections-lisibles",
+    "candidate": "lisnard",
+    "theme": "travail",
+    "parentId": "lisnard-campagne-2027-travail",
+    "revision": 1,
+    "title": "Réécrire le Code du travail en conservant des protections lisibles",
+    "description": "David Lisnard propose une réécriture du Code du travail pour réduire le nombre de règles et rendre compréhensibles les dispositions qui protègent les salariés. Dans l’entretien, il illustre la réforme par des formalités qu’il juge excessives et ne donne pas de liste des protections qui resteraient dans le code.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "lisnard-franceinfo-20261125-code-travail-628s",
+        "locator": "10:28 à 11:22 · échange sur la réécriture du Code du travail et les protections des salariés."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "France 2 · Élysée 2027, l’invité du 20 h · David Lisnard",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "lisnard-cavous-affecter-economies-remuneration-agents-missions-essentielles",
+    "candidate": "lisnard",
+    "theme": "travail",
+    "parentId": "lisnard-campagne-2027-travail",
+    "revision": 1,
+    "title": "Consacrer une partie des économies administratives à la rémunération des agents des missions essentielles",
+    "description": "Dans C à vous, David Lisnard veut utiliser une partie des économies issues de sa réorganisation administrative pour mieux rémunérer les agents publics qui exercent des missions qu’il juge essentielles. Il cite la sécurité, la justice, la santé et l’éducation parmi les priorités du redéploiement. Aucun montant ni barème n’est annoncé.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "nouvelle-energie-lisnard-cavous-26-novembre",
+        "locator": "Section « Réformer l’État pour renforcer les services publics », avant le passage au contrat de travail unique."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Nouvelle Énergie · Compte rendu de l’entretien de David Lisnard dans C à vous",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "lisnard-figaro-preserver-droit-manifester-lors-du-maintien-ordre",
+    "candidate": "lisnard",
+    "theme": "securite",
+    "parentId": "lisnard-securite-prison",
+    "revision": 1,
+    "title": "Préserver le droit de manifester dans la réponse aux violences",
+    "description": "David Lisnard refuse de restreindre le droit de manifester en raison de violences commises lors des rassemblements. Il défend une réponse concentrée sur leurs auteurs et souhaite que les forces de l’ordre restent contrôlées. L’entretien ne définit pas de nouvelle règle encadrant les manifestations.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "ed-src-cf651445ed12afd7e2e2",
+        "locator": "Entretien avec Carl Meeus, réponse à la question sur un référendum via l’article 11, passage sur l’État de droit et les manifestations."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Sécurité, immigration… David Lisnard révèle son programme présidentiel au Figaro Magazine",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "philippe-finances-moitie-effort-depenses-sociales",
+    "candidate": "philippe",
+    "theme": "fiscalite",
+    "parentId": "philippe-fiscalite",
+    "revision": 1,
+    "title": "Faire porter la moitié de l’effort de redressement sur les dépenses sociales",
+    "description": "Édouard Philippe prévoit que la moitié de l’effort annoncé provienne des dépenses sociales. Il vise les retraites, l’indemnisation du chômage et les arrêts maladie. Le volet ne chiffre pas séparément la contribution de chacun de ces trois postes dans ce passage.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "philippe-budget",
+        "locator": "Questions-réponses « Où Édouard Philippe va-t-il faire des économies ? »"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Édouard Philippe : finances publiques",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "philippe-securite-mobiliser-dgsi-contre-narcotrafic",
+    "candidate": "philippe",
+    "theme": "securite",
+    "parentId": "philippe-securite",
+    "revision": 1,
+    "title": "Mobiliser la DGSI contre les réseaux de narcotrafic",
+    "description": "Édouard Philippe veut mobiliser les services de renseignement, en citant la DGSI, pour s’attaquer aux réseaux de narcotrafic. Le volet ne détaille pas l’articulation de leurs missions avec celles des enquêteurs ou des douanes.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "philippe-securite",
+        "locator": "Questions-réponses « Que propose Édouard Philippe contre le trafic de drogue ? »"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Édouard Philippe : sécurité",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "philippe-securite-liste-europeenne-etats-refusant-cooperation-narcotrafic",
+    "candidate": "philippe",
+    "theme": "securite",
+    "parentId": "philippe-securite",
+    "revision": 1,
+    "title": "Établir une liste européenne des pays refusant de coopérer contre le narcotrafic",
+    "description": "Édouard Philippe veut faire inscrire sur une liste européenne les pays qui refusent de coopérer contre le trafic de drogue. Le passage ne précise ni les critères d’inscription ni les conséquences pour les États concernés.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "philippe-securite",
+        "locator": "Questions-réponses « Que propose Édouard Philippe contre le trafic de drogue ? », dernière phrase."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Édouard Philippe : sécurité",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "philippe-securite-controles-stupefiants-discotheques-festivals",
+    "candidate": "philippe",
+    "theme": "securite",
+    "parentId": "philippe-securite",
+    "revision": 1,
+    "title": "Organiser des opérations contre l’usage de stupéfiants dans les discothèques et les festivals",
+    "description": "Édouard Philippe propose des opérations dites « place nette » dans les boîtes de nuit et les festivals. La proposition vise les consommateurs. Le passage ne précise ni la fréquence ni les modalités de ces opérations.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "philippe-securite",
+        "locator": "Questions-réponses « Édouard Philippe veut-il punir les consommateurs de drogue ? »"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Édouard Philippe : sécurité",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "philippe-orientation-combattre-freres-musulmans-organisations-affiliees",
+    "candidate": "philippe",
+    "theme": "securite",
+    "parentId": "philippe-securite",
+    "revision": 1,
+    "title": "Combattre les Frères musulmans et les organisations qui leur sont affiliées",
+    "description": "Édouard Philippe désigne les Frères musulmans et les organisations qui leur sont affiliées dans sa politique contre l’islamisme. Son programme exprime un objectif politique, sans préciser les mesures juridiques envisagées ni désigner d’organisation affiliée.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "philippe-securite",
+        "locator": "Questions-réponses « Que propose Édouard Philippe contre l’islamisme ? »"
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Édouard Philippe : sécurité",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "villepin-backseat-confier-les-inspections-police-au-conseil-etat",
+    "candidate": "villepin",
+    "theme": "securite",
+    "parentId": "villepin-securite-alimentaire-numerique",
+    "revision": 1,
+    "title": "Placer les inspections de la police sous l’autorité du Conseil d’État",
+    "description": "Dominique de Villepin propose de retirer les inspections de la police du ministère de l’Intérieur et de les rattacher au Conseil d’État. Il souhaite étendre ce rattachement à l’ensemble des inspections de l’État.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "villepin-backseat-2026-2359s",
+        "locator": "39:19 à 40:40, réponse sur le rattachement des inspections de police."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Backseat · Villepin, le gauchiste ?",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "villepin-backseat-laisser-manifestants-se-disperser-librement",
+    "candidate": "villepin",
+    "theme": "securite",
+    "parentId": "villepin-securite-alimentaire-numerique",
+    "revision": 1,
+    "title": "Permettre aux manifestants de se disperser librement et cibler les auteurs de violences",
+    "description": "Dominique de Villepin critique la pratique de la nasse. Il demande que les manifestants puissent quitter librement le lieu de rassemblement et que le maintien de l’ordre cible les personnes qui commettent des actes répréhensibles.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "villepin-backseat-2026-2187s",
+        "locator": "36:27 à 37:12, réponse sur les nasses dans les manifestations."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Backseat · Villepin, le gauchiste ?",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "villepin-backseat-relier-interpellations-et-gardes-a-vue-au-travail-judiciaire",
+    "candidate": "villepin",
+    "theme": "securite",
+    "parentId": "villepin-securite-alimentaire-numerique",
+    "revision": 1,
+    "title": "Relier les interpellations et les gardes à vue au travail judiciaire lors des manifestations",
+    "description": "Dominique de Villepin demande que les interpellations et les gardes à vue soient justifiées individuellement et s’inscrivent dans un travail judiciaire. Il présente l’écart entre interpellations, gardes à vue et condamnations comme un motif de réexaminer le fonctionnement de la chaîne pénale.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "villepin-backseat-2026-2149s",
+        "locator": "35:49 à 36:27, réponse sur les interpellations et les gardes à vue."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Backseat · Villepin, le gauchiste ?",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "villepin-backseat-consulter-ensemble-des-ukrainiens-en-cas-changement-territoire",
+    "candidate": "villepin",
+    "theme": "europe",
+    "parentId": "villepin-europe-programme",
+    "revision": 1,
+    "title": "Défendre un vote de l’ensemble des Ukrainiens si un accord de paix modifie le territoire",
+    "description": "Interrogé sur un référendum limité aux habitants du Donbass, Dominique de Villepin le rejette en invoquant les déplacements de population et l’occupation russe. Si un plan de paix s’accompagne de changements territoriaux, il défend une consultation de l’ensemble des Ukrainiens.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "villepin-backseat-2026-3070s",
+        "locator": "51:10 à 52:39, question sur un éventuel référendum au Donbass."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Backseat · Villepin, le gauchiste ?",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "villepin-lenglet-coordonner-armements-et-interoperabilite-france-allemagne",
+    "candidate": "villepin",
+    "theme": "europe",
+    "parentId": "villepin-europe-programme",
+    "revision": 1,
+    "title": "Renforcer la coopération franco-allemande sur les armements et l’interopérabilité",
+    "description": "Dominique de Villepin défend une coopération militaire plus active entre la France et l’Allemagne. Il veut améliorer la capacité des armées européennes à opérer ensemble et répartir le pilotage des programmes d’armement selon les capacités et les industriels des pays participants.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "villepin-tf1-lenglet-2026-5664s",
+        "locator": "1:34:24 à 1:38:09, réponse sur le réarmement allemand et la coopération européenne."
+      }
+    ],
+    "scope": "orientation",
+    "edition": "TF1 Info · Dominique de Villepin face à François Lenglet",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "melenchon-alimentation-vendre-cent-produits-sains-prix-coutant",
+    "candidate": "melenchon",
+    "theme": "social",
+    "parentId": "melenchon-social",
+    "revision": 1,
+    "title": "Imposer la vente à prix coûtant de 100 produits sains en supermarché",
+    "description": "La France insoumise et la campagne de Jean-Luc Mélenchon soutiennent cette mesure du manifeste dans tous les supermarchés en France. La liste des 100 produits ne figure pas dans le texte.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "lfi-campagne-droit-alimentation-novembre-2026",
+        "locator": "Point 1, première phrase, sur la transparence des prix et l’encadrement des marges."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Campagne Mélenchon 2027 · Réponse de la France insoumise au manifeste pour garantir le droit à l’alimentation",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "melenchon-alimentation-reconnaitre-droit-alimentation-dans-loi",
+    "candidate": "melenchon",
+    "theme": "social",
+    "parentId": "melenchon-social",
+    "revision": 1,
+    "title": "Inscrire dans la loi le droit à une alimentation saine et choisie",
+    "description": "La campagne de Jean-Luc Mélenchon soutient la reconnaissance légale d’un droit à une alimentation saine, durable et choisie. Le communiqué ne précise pas la procédure pour faire valoir ce droit.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "lfi-campagne-droit-alimentation-novembre-2026",
+        "locator": "Point 2, première phrase, sur la reconnaissance légale du droit à l’alimentation."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Campagne Mélenchon 2027 · Réponse de la France insoumise au manifeste pour garantir le droit à l’alimentation",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "melenchon-alimentation-traiter-concentres-depollution-eaux-comme-dechets-dangereux",
+    "candidate": "melenchon",
+    "theme": "climat",
+    "parentId": "melenchon-climat",
+    "revision": 1,
+    "title": "Traiter les concentrés de dépollution de l’eau comme des déchets dangereux",
+    "description": "La campagne de Jean-Luc Mélenchon propose d’appliquer ce traitement aux résidus concentrés issus de la dépollution de l’eau. Elle cite notamment les PFAS, les pesticides, les microplastiques et les résidus de médicaments parmi les polluants à surveiller.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "lfi-campagne-droit-alimentation-novembre-2026",
+        "locator": "Point 5, premier paragraphe explicatif sur la qualité de l’eau du robinet."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Campagne Mélenchon 2027 · Réponse de la France insoumise au manifeste pour garantir le droit à l’alimentation",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "melenchon-alimentation-renforcer-aides-agriculture-biologique",
+    "candidate": "melenchon",
+    "theme": "climat",
+    "parentId": "melenchon-climat",
+    "revision": 1,
+    "title": "Augmenter les aides à l’agriculture biologique",
+    "description": "La campagne de Jean-Luc Mélenchon annonce une hausse importante du soutien à l’agriculture biologique. Ce passage ne fixe ni montant ni règle de répartition.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "lfi-campagne-droit-alimentation-novembre-2026",
+        "locator": "Point 7, premier paragraphe explicatif, dernière phrase."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Campagne Mélenchon 2027 · Réponse de la France insoumise au manifeste pour garantir le droit à l’alimentation",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "melenchon-alimentation-augmenter-aides-couplees-proteines-vegetales-alimentation-humaine",
+    "candidate": "melenchon",
+    "theme": "climat",
+    "parentId": "melenchon-climat",
+    "revision": 1,
+    "title": "Relever les aides couplées de la PAC aux protéines végétales pour l’alimentation humaine",
+    "description": "Le communiqué prévoit de renforcer les aides de la PAC qui dépendent de la production pour les protéines végétales destinées à l’alimentation humaine. Il cite les légumineuses et les plantes oléagineuses.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "lfi-campagne-droit-alimentation-novembre-2026",
+        "locator": "Point 8, premier paragraphe explicatif."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Campagne Mélenchon 2027 · Réponse de la France insoumise au manifeste pour garantir le droit à l’alimentation",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "melenchon-alimentation-sortir-elevage-en-cages-en-2030",
+    "candidate": "melenchon",
+    "theme": "climat",
+    "parentId": "melenchon-climat",
+    "revision": 1,
+    "title": "Mettre fin à l’élevage en cages à l’horizon 2030",
+    "description": "La campagne de Jean-Luc Mélenchon fixe l’échéance de 2030 pour la sortie de l’élevage en cages. Le communiqué prévoit aussi un accès quotidien au plein air pour tous les animaux dans les nouvelles exploitations.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "lfi-campagne-droit-alimentation-novembre-2026",
+        "locator": "Point 9, premier paragraphe explicatif."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Campagne Mélenchon 2027 · Réponse de la France insoumise au manifeste pour garantir le droit à l’alimentation",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "melenchon-alimentation-obliger-etiquetage-modes-production-aliments-animaux",
+    "candidate": "melenchon",
+    "theme": "climat",
+    "parentId": "melenchon-climat",
+    "revision": 1,
+    "title": "Rendre obligatoire l’étiquetage des modes de production des aliments d’origine animale",
+    "description": "La campagne de Jean-Luc Mélenchon soutient un étiquetage national pour l’ensemble des produits alimentaires d’origine animale. Le communiqué ne détaille pas les catégories qui figureraient sur l’étiquette.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "lfi-campagne-droit-alimentation-novembre-2026",
+        "locator": "Point 9, titre et dernier paragraphe explicatif."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Campagne Mélenchon 2027 · Réponse de la France insoumise au manifeste pour garantir le droit à l’alimentation",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "dupont-aignan-programme-constitutionnaliser-argent-liquide",
+    "candidate": "dupont-aignan",
+    "theme": "fiscalite",
+    "parentId": "dlf-fraudes-securite-sociale-dossier",
+    "revision": 1,
+    "title": "Inscrire la protection de l’argent liquide dans la Constitution",
+    "description": "Debout la France veut protéger les paiements en espèces afin de préserver l’anonymat des dépenses. Le point appartient au volet européen du parti.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "dlf-affaires-europeennes",
+        "locator": "Nos mesures, point 8, deuxième sous-point sur les espèces."
+      }
+    ],
+    "scope": "parti",
+    "edition": "Debout la France · Affaires européennes",
+    "checked": "2026-11-30",
+    "partyAuthor": "Debout la France"
+  },
+  {
+    "id": "dupont-aignan-programme-stopper-projets-eoliens",
+    "candidate": "dupont-aignan",
+    "theme": "climat",
+    "parentId": "dupont-aignan-document-climat-campagne",
+    "revision": 1,
+    "title": "Arrêter les projets éoliens",
+    "description": "Le programme territorial présenté par Nicolas Dupont-Aignan prévoit l’arrêt des projets éoliens et cite les campagnes et les littoraux. Le point porte sur les projets et s’ajoute à la proposition de supprimer les aides de la filière.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "dlf-equilibre-territoire-monde-rural",
+        "locator": "Nos 25 mesures, « Garantir l’égalité entre les ruraux et les urbains », point 25."
+      },
+      {
+        "sourceId": "nda-salon-maires-20261127",
+        "locator": "Annonce du 27 novembre présentant les propositions pour les territoires."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Debout la France · Équilibre du territoire",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "dupont-aignan-programme-creer-guichet-prefectoral-adaptation-logement",
+    "candidate": "dupont-aignan",
+    "theme": "social",
+    "parentId": "dlf-allocations-garde",
+    "revision": 1,
+    "title": "Ouvrir un guichet et un numéro vert pour les travaux d’adaptation des logements",
+    "description": "Debout la France prévoit un guichet en préfecture et un numéro vert pour orienter les plus de 65 ans qui souhaitent adapter leur logement afin de rester chez eux.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "dlf-dependance-fin-de-vie",
+        "locator": "« Favoriser le maintien à domicile des personnes âgées », point 1, premier sous-point."
+      }
+    ],
+    "scope": "parti",
+    "edition": "Debout la France · Dépendance et fin de vie",
+    "checked": "2026-11-30",
+    "partyAuthor": "Debout la France"
+  },
+  {
+    "id": "dupont-aignan-programme-prevenir-aggravation-perte-autonomie-domicile",
+    "candidate": "dupont-aignan",
+    "theme": "social",
+    "parentId": "dlf-allocations-garde",
+    "revision": 1,
+    "title": "Mettre en place un programme de prévention de la perte d’autonomie à domicile",
+    "description": "Debout la France propose d’observer des signes comme les chutes, la perte de mobilité ou les troubles du sommeil afin de déclencher des interventions, notamment en nutrition et en activité physique.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "dlf-dependance-fin-de-vie",
+        "locator": "« Favoriser le maintien à domicile des personnes âgées », point 1, troisième sous-point."
+      }
+    ],
+    "scope": "parti",
+    "edition": "Debout la France · Dépendance et fin de vie",
+    "checked": "2026-11-30",
+    "partyAuthor": "Debout la France"
+  },
+  {
+    "id": "dupont-aignan-programme-garantir-solution-accueil-ehpad",
+    "candidate": "dupont-aignan",
+    "theme": "social",
+    "parentId": "dlf-allocations-garde",
+    "revision": 1,
+    "title": "Garantir une solution d’hébergement quand l’accueil en établissement est nécessaire",
+    "description": "Debout la France propose de coordonner la recherche de places et le suivi. Il envisage de financer des places libres pour permettre des admissions rapides lorsque l’accueil en établissement est choisi ou nécessaire.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "dlf-dependance-fin-de-vie",
+        "locator": "« Doter les EHPAD des moyens de fonctionnement », point 3, introduction et premier sous-point."
+      }
+    ],
+    "scope": "parti",
+    "edition": "Debout la France · Dépendance et fin de vie",
+    "checked": "2026-11-30",
+    "partyAuthor": "Debout la France"
+  },
+  {
+    "id": "dupont-aignan-programme-plafonner-depenses-hebergement-autonomie-foyer-fiscal",
+    "candidate": "dupont-aignan",
+    "theme": "social",
+    "parentId": "dlf-allocations-garde",
+    "revision": 1,
+    "title": "Plafonner par foyer fiscal les dépenses d’hébergement liées à la perte d’autonomie",
+    "description": "Debout la France prévoit que des financements collectifs prennent le relais au-delà de ce plafond. Le passage ne fixe pas son montant.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "dlf-dependance-fin-de-vie",
+        "locator": "« Doter les EHPAD des moyens de fonctionnement », point 4, deuxième paragraphe."
+      }
+    ],
+    "scope": "parti",
+    "edition": "Debout la France · Dépendance et fin de vie",
+    "checked": "2026-11-30",
+    "partyAuthor": "Debout la France"
+  },
+  {
+    "id": "dupont-aignan-programme-aide-hebergement-personnes-agees-hors-ash",
+    "candidate": "dupont-aignan",
+    "theme": "social",
+    "parentId": "dlf-allocations-garde",
+    "revision": 1,
+    "title": "Créer une aide dégressive pour des personnes âgées exclues de l’aide sociale à l’hébergement",
+    "description": "Debout la France propose une prestation dont le document indique un montant de 300 euros, dégressif avec les ressources. Le point ne précise pas la périodicité de ce montant.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "dlf-dependance-fin-de-vie",
+        "locator": "« Doter les EHPAD des moyens de fonctionnement », point 4, premier sous-point."
+      }
+    ],
+    "scope": "parti",
+    "edition": "Debout la France · Dépendance et fin de vie",
+    "checked": "2026-11-30",
+    "partyAuthor": "Debout la France"
+  },
+  {
+    "id": "dupont-aignan-programme-bouclier-autonomie-sejours-ehpad-quatre-ans",
+    "candidate": "dupont-aignan",
+    "theme": "social",
+    "parentId": "dlf-allocations-garde",
+    "revision": 1,
+    "title": "Créer un soutien financier pour les séjours en Ehpad de plus de quatre ans",
+    "description": "Debout la France propose ce soutien pour les résidents de longue durée. Son texte évoque une aide moyenne de 740 euros par mois, sans donner de barème individuel.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "dlf-dependance-fin-de-vie",
+        "locator": "« Doter les EHPAD des moyens de fonctionnement », point 4, deuxième sous-point."
+      }
+    ],
+    "scope": "parti",
+    "edition": "Debout la France · Dépendance et fin de vie",
+    "checked": "2026-11-30",
+    "partyAuthor": "Debout la France"
+  },
+  {
+    "id": "dupont-aignan-programme-etendre-dons-jours-repos-proches-aidants",
+    "candidate": "dupont-aignan",
+    "theme": "social",
+    "parentId": "dlf-allocations-garde",
+    "revision": 1,
+    "title": "Étendre le don de jours de repos aux proches aidants",
+    "description": "Debout la France veut étendre le dispositif de don anonyme et sans contrepartie aux aidants de personnes âgées en perte d’autonomie ou de personnes en situation de handicap.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "dlf-dependance-fin-de-vie",
+        "locator": "« Valoriser et faciliter la vie des aidants », point 5, sous-point 2."
+      }
+    ],
+    "scope": "parti",
+    "edition": "Debout la France · Dépendance et fin de vie",
+    "checked": "2026-11-30",
+    "partyAuthor": "Debout la France"
+  },
+  {
+    "id": "dupont-aignan-programme-bilan-sante-annuel-proches-aidants",
+    "candidate": "dupont-aignan",
+    "theme": "sante",
+    "parentId": "dlf-projet-2027-sante",
+    "revision": 1,
+    "title": "Prendre en charge intégralement un bilan de santé annuel pour les aidants",
+    "description": "Debout la France propose une couverture à 100 % de ce bilan. Le parti prévoit aussi l’accès à un soutien psychologique selon les besoins.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "dlf-dependance-fin-de-vie",
+        "locator": "« Valoriser et faciliter la vie des aidants », point 5, sous-point 4."
+      }
+    ],
+    "scope": "parti",
+    "edition": "Debout la France · Dépendance et fin de vie",
+    "checked": "2026-11-30",
+    "partyAuthor": "Debout la France"
+  },
+  {
+    "id": "roussel-bfmtv-maintenir-aide-ukraine-jusquau-cessez-le-feu",
+    "candidate": "roussel",
+    "theme": "europe",
+    "parentId": "roussel-europe-palestine",
+    "revision": 1,
+    "title": "Maintenir l’aide à l’Ukraine au niveau existant jusqu’à un cessez-le-feu",
+    "description": "Fabien Roussel défend la poursuite du soutien à la résistance ukrainienne au niveau existant jusqu’à un accord de cessez-le-feu. Il refuse d’élargir les livraisons aux missiles ou aux armes capables de frapper à l’intérieur de la Russie.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "roussel-bfmtv-grand-oral-20261129",
+        "locator": "Diffusion du 29 novembre 2026. 18 min 55 s à 19 min 23 s, réponse sur le niveau de l’aide française et la nature des armes livrées."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "BFMTV · Le Grand Oral 2027 de Fabien Roussel",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "roussel-bfmtv-reguler-marges-transformation-distribution-alimentaire",
+    "candidate": "roussel",
+    "theme": "climat",
+    "parentId": "roussel-climat",
+    "revision": 1,
+    "title": "Réguler les marges dans la transformation et la distribution alimentaires",
+    "description": "Fabien Roussel prévoit une intervention de l’État sur les marges des transformateurs et des distributeurs. Il l’associe à un prix plancher pour les agriculteurs afin de protéger leur rémunération et de réduire le prix payé par les consommateurs.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "roussel-bfmtv-grand-oral-20261129",
+        "locator": "Diffusion du 29 novembre 2026. 22 min 15 s à 22 min 44 s, réponse sur la répartition de la valeur entre agriculteurs, transformateurs et distributeurs."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "BFMTV · Le Grand Oral 2027 de Fabien Roussel",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "roussel-programme-baisser-gaz-electricite-trente-pour-cent",
+    "candidate": "roussel",
+    "theme": "climat",
+    "parentId": "roussel-climat",
+    "revision": 1,
+    "title": "Viser une baisse de 30 % du prix du gaz et de l’électricité",
+    "description": "Fabien Roussel associe cet objectif à la sortie du marché européen de l’électricité et à une baisse de la TVA sur l’énergie. Le pôle public de l’énergie aurait pour mission de stabiliser les prix des ménages et des entreprises.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "roussel-campagne-nos-propositions",
+        "locator": "Rubrique « Diminution de 30 % des prix du gaz et de l’électricité »."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Fabien Roussel 2027 · Nos propositions",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "roussel-programme-limiter-marges-raffineurs-carburants",
+    "candidate": "roussel",
+    "theme": "climat",
+    "parentId": "roussel-climat",
+    "revision": 1,
+    "title": "Limiter les marges des raffineurs de carburants",
+    "description": "Fabien Roussel prévoit d’agir sur les marges du raffinage pour plafonner le prix du gazole et du sans-plomb à 1,60 € par litre. Le site de campagne cite TotalEnergies et ne donne pas de plafond chiffré pour la marge.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "roussel-campagne-nos-propositions",
+        "locator": "Rubrique « Plafonnement à 1,60 € du litre de carburant », dernier paragraphe."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Fabien Roussel 2027 · Nos propositions",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "roussel-programme-construire-douze-petits-reacteurs-2050",
+    "candidate": "roussel",
+    "theme": "climat",
+    "parentId": "roussel-climat",
+    "revision": 1,
+    "title": "Construire douze petits réacteurs nucléaires d’ici 2050",
+    "description": "Le site de campagne inclut douze petits réacteurs en complément des vingt EPR2 prévus à l’horizon 2050. Il situe leur construction dans le cadre d’un pôle public de l’énergie.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "roussel-campagne-nos-propositions",
+        "locator": "Rubrique « Doublement de la production d’électricité décarbonée d’ici 2050 », dernier paragraphe."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Fabien Roussel 2027 · Nos propositions",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "roussel-programme-sanctuariser-financement-france-televisions-radio-france",
+    "candidate": "roussel",
+    "theme": "institutions",
+    "parentId": "roussel-institutions",
+    "revision": 1,
+    "title": "Garantir durablement le financement de France Télévisions et de Radio France",
+    "description": "Fabien Roussel propose de relever le financement des deux groupes et de le garantir dans la durée. Il veut ainsi protéger leur indépendance vis-à-vis des décisions budgétaires annuelles.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "roussel-campagne-nos-propositions",
+        "locator": "Rubrique sur le budget et l’indépendance des médias publics."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Fabien Roussel 2027 · Nos propositions",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "roussel-programme-geler-budgets-militaires",
+    "candidate": "roussel",
+    "theme": "europe",
+    "parentId": "roussel-europe-palestine",
+    "revision": 1,
+    "title": "Geler les budgets militaires",
+    "description": "Fabien Roussel défend le gel des dépenses militaires face à la hausse de la programmation et à l’objectif fixé par l’OTAN. Le site de campagne ne donne ni durée ni base budgétaire chiffrée.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "roussel-campagne-nos-propositions",
+        "locator": "Rubrique « Gel des budgets militaires »."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Fabien Roussel 2027 · Nos propositions",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "roussel-programme-creer-cent-mille-emplois-hopital-public",
+    "candidate": "roussel",
+    "theme": "sante",
+    "parentId": "roussel-campagne-2027-sante",
+    "revision": 1,
+    "title": "Créer 100 000 emplois dans l’hôpital public",
+    "description": "La campagne de Fabien Roussel présente ces recrutements dans un plan de développement de l’hôpital public. Elle ne donne ni répartition par métier ni calendrier dans ce passage.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "roussel-campagne-nos-propositions",
+        "locator": "Rubrique « Recrutement de 100 000 personnels de santé »."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Fabien Roussel 2027 · Nos propositions",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "roussel-programme-remettre-un-million-logements-inoccupes",
+    "candidate": "roussel",
+    "theme": "logement",
+    "parentId": "roussel-logement",
+    "revision": 1,
+    "title": "Remettre un million de logements inoccupés sur le marché des résidences principales",
+    "description": "Fabien Roussel entend mobiliser les logements inoccupés pour les résidences principales. Il cite l’application du dispositif de réquisition et l’encadrement des locations touristiques.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "roussel-campagne-nos-propositions",
+        "locator": "Rubrique sur les logements inoccupés et les objectifs de production, deuxième paragraphe."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Fabien Roussel 2027 · Nos propositions",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "roussel-programme-compenser-surfaces-locations-touristiques",
+    "candidate": "roussel",
+    "theme": "logement",
+    "parentId": "roussel-logement",
+    "revision": 1,
+    "title": "Compenser les surfaces louées aux touristes par autant de surface de logement",
+    "description": "Fabien Roussel prévoit que dans les villes concernées, la création de surface de logement compense la surface consacrée à la location touristique. Le site de campagne ne précise pas quelles villes seraient soumises à cette règle.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "roussel-campagne-nos-propositions",
+        "locator": "Rubrique sur les logements inoccupés et les objectifs de production, passage sur l’encadrement des locations touristiques."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Fabien Roussel 2027 · Nos propositions",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "roussel-programme-creer-direction-police-proximite",
+    "candidate": "roussel",
+    "theme": "securite",
+    "parentId": "roussel-securite",
+    "revision": 1,
+    "title": "Créer une direction dédiée à la police de proximité",
+    "description": "La campagne de Fabien Roussel prévoit une direction propre au rétablissement de la police de proximité. Elle cherche à équilibrer les effectifs entre les agents qui débutent et ceux qui ont de l’expérience.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "roussel-campagne-nos-propositions",
+        "locator": "Rubrique « Rétablissement de la police de proximité », dernier paragraphe."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Fabien Roussel 2027 · Nos propositions",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "roussel-programme-interdire-delocalisations-entreprises-aidees",
+    "candidate": "roussel",
+    "theme": "travail",
+    "parentId": "roussel-travail",
+    "revision": 1,
+    "title": "Interdire les délocalisations aux entreprises soutenues par de l’argent public",
+    "description": "Fabien Roussel veut empêcher les délocalisations des entreprises recevant de l’argent public. Le site de campagne présente cette règle dans le volet de relance industrielle sans en détailler les instruments juridiques.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "roussel-campagne-nos-propositions",
+        "locator": "Rubrique « Doublement de la production industrielle », passage sur le retour des productions essentielles."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Fabien Roussel 2027 · Nos propositions",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "roussel-programme-sortir-france-otan",
+    "candidate": "roussel",
+    "theme": "europe",
+    "parentId": "roussel-europe-palestine",
+    "revision": 1,
+    "title": "Faire sortir la France de l’OTAN",
+    "description": "La campagne de Fabien Roussel prévoit la sortie de la France de l’OTAN. Le candidat défend une architecture européenne indépendante qui repose sur la coopération et la sécurité collective. La page ne fixe pas de calendrier.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "roussel-campagne-nos-propositions",
+        "locator": "Rubrique « Sortie de l’OTAN et arrêt de l’alignement sur les États-Unis »."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Fabien Roussel 2027 · Nos propositions",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "glucksmann-route-nationale-rendre-marges-agroalimentaires-transparentes",
+    "candidate": "glucksmann",
+    "theme": "climat",
+    "parentId": "glucksmann-climat",
+    "revision": 1,
+    "title": "Rendre transparentes les marges entre le producteur agricole et le consommateur",
+    "description": "Lors d’un échange avec des éleveurs laitiers dans la Loire, Raphaël Glucksmann propose de rendre visibles les marges de chaque intermédiaire de la filière. Il cite le cas de producteurs payés en dessous de leur coût de production alors que les prix à la consommation augmentent.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "glucksmann-tf1-route-nationale-20261129",
+        "locator": "Transcription de la vidéo, séquence dans l’exploitation laitière. Réponse de Raphaël Glucksmann après le passage sur le prix de vente du lait et avant le départ pour le bar-restaurant.",
+        "fragment": ":~:text=il%20faut%20faire%20la%20transparence%20sur%20ces%20marges"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "TF1 · Route Nationale avec Raphaël Glucksmann",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "glucksmann-route-nationale-soutenir-organisations-professionnelles-prix",
+    "candidate": "glucksmann",
+    "theme": "climat",
+    "parentId": "glucksmann-climat",
+    "revision": 1,
+    "title": "Soutenir les organisations professionnelles agricoles dans la fixation des prix",
+    "description": "Dans le même échange, Raphaël Glucksmann défend le soutien aux organisations professionnelles pour peser sur la fixation des prix agricoles. Il relie ce soutien à la politique agricole commune.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "glucksmann-tf1-route-nationale-20261129",
+        "locator": "Transcription de la vidéo, séquence dans l’exploitation laitière. Deuxième partie de la réponse sur le prix du lait, immédiatement avant la reprise de parole de l’éleveur.",
+        "fragment": ":~:text=soutienne%20les%20organisations%20professionnelles"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "TF1 · Route Nationale avec Raphaël Glucksmann",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "retailleau-lr-agriculture-gendarmerie-police-environnement-hors-chasse",
+    "candidate": "retailleau",
+    "theme": "climat",
+    "parentId": "lr-commandes-restauration-collective",
+    "revision": 1,
+    "title": "Confier à la gendarmerie la police de l’environnement hors chasse",
+    "description": "Les Républicains proposent de transférer à la gendarmerie nationale les missions de police de l’environnement qui ne relèvent pas de la chasse, dans le cadre de leur réorganisation des organismes de la biodiversité.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "lr-rearmer-agriculture",
+        "locator": "PDF p. 15, proposition 2, paragraphe sur la police de l’environnement.",
+        "fragment": "page=15"
+      }
+    ],
+    "scope": "parti",
+    "edition": "Les Républicains · Réarmer notre agriculture, livret de 36 pages",
+    "checked": "2026-11-30",
+    "partyAuthor": "Les Républicains"
+  },
+  {
+    "id": "retailleau-lr-agriculture-centrales-achats-regles-europeennes-loyaute",
+    "candidate": "retailleau",
+    "theme": "climat",
+    "parentId": "lr-commandes-restauration-collective",
+    "revision": 1,
+    "title": "Étendre au niveau européen les règles de loyauté imposées aux centrales d’achat",
+    "description": "Les Républicains veulent faire évoluer le droit européen pour que les centrales d’achat européennes ou internationales répondent aux mêmes exigences de transparence, de loyauté et de sanction que celles appliquées en France. Cette proposition vise à éviter le contournement des règles de négociation des prix agricoles.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "lr-rearmer-agriculture",
+        "locator": "PDF p. 34, proposition 10, suite de la section sur le contournement par les centrales d’achat européennes.",
+        "fragment": "page=34"
+      }
+    ],
+    "scope": "parti",
+    "edition": "Les Républicains · Réarmer notre agriculture, livret de 36 pages",
+    "checked": "2026-11-30",
+    "partyAuthor": "Les Républicains"
+  },
+  {
+    "id": "retailleau-lr-agriculture-reserver-moitie-controles-aux-importations",
+    "candidate": "retailleau",
+    "theme": "climat",
+    "parentId": "lr-commandes-restauration-collective",
+    "revision": 1,
+    "title": "Consacrer au moins la moitié des contrôles aux importations agricoles",
+    "description": "Les Républicains prévoient qu’au moins 50 % des contrôles menés par les administrations compétentes portent sur les importations, sans hausse d’effectifs. Ils privilégient les vérifications au point de vente et veulent remonter jusqu’à l’importateur en cas de non-conformité.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "lr-rearmer-agriculture",
+        "locator": "PDF p. 34, proposition 10, section « Assurer enfin la réciprocité aux frontières », dernier paragraphe.",
+        "fragment": "page=34"
+      }
+    ],
+    "scope": "parti",
+    "edition": "Les Républicains · Réarmer notre agriculture, livret de 36 pages",
+    "checked": "2026-11-30",
+    "partyAuthor": "Les Républicains"
+  },
+  {
+    "id": "retailleau-lr-agriculture-soutenir-conservation-sols",
+    "candidate": "retailleau",
+    "theme": "climat",
+    "parentId": "lr-commandes-restauration-collective",
+    "revision": 1,
+    "title": "Soutenir l’agriculture de conservation des sols et rémunérer des services environnementaux",
+    "description": "Les Républicains veulent soutenir les pratiques de conservation des sols. Ils citent notamment les paiements pour services environnementaux ou pour stockage du carbone parmi les revenus complémentaires envisagés pour les exploitants.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "lr-rearmer-agriculture",
+        "locator": "PDF p. 34, proposition 10, « Diversifier les revenus agricoles et sécuriser les débouchés », deuxième paragraphe.",
+        "fragment": "page=34"
+      }
+    ],
+    "scope": "parti",
+    "edition": "Les Républicains · Réarmer notre agriculture, livret de 36 pages",
+    "checked": "2026-11-30",
+    "partyAuthor": "Les Républicains"
+  },
+  {
+    "id": "place-publique-acte-i-abroger-loi-immigration-2024",
+    "candidate": "glucksmann",
+    "theme": "immigration",
+    "parentId": "glucksmann-parti-2027-immigration",
+    "revision": 1,
+    "title": "Abroger la loi sur l’immigration de 2024",
+    "description": "Place publique demande l’abrogation de cette loi dans son chantier sur l’accueil des étrangers et l’application du droit. La proposition vise la loi dans son ensemble.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "place-publique-acte-i-pdf-officiel",
+        "locator": "Acte I, PDF p. 82, chantier 41 « Mieux intégrer les étrangers et garantir l’application du droit », rubrique « Nous voulons ».",
+        "fragment": "page=82"
+      }
+    ],
+    "scope": "parti",
+    "edition": "Place publique · Acte I, texte intégral hébergé par le mouvement",
+    "checked": "2026-11-30",
+    "partyAuthor": "Place publique"
+  },
+  {
+    "id": "place-publique-acte-i-faciliter-regularisation-travailleurs-sans-papiers",
+    "candidate": "glucksmann",
+    "theme": "immigration",
+    "parentId": "glucksmann-parti-2027-immigration",
+    "revision": 1,
+    "title": "Faciliter la régularisation des travailleurs sans papiers",
+    "description": "Place publique propose de simplifier les démarches de régularisation pour les travailleurs sans titre de séjour. Le passage ne fixe ni durée minimale de travail ni critères détaillés.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "place-publique-acte-i-pdf-officiel",
+        "locator": "Acte I, PDF p. 82, chantier 41, paragraphe sur l’accueil des primo-arrivants et la régularisation.",
+        "fragment": "page=82"
+      }
+    ],
+    "scope": "parti",
+    "edition": "Place publique · Acte I, texte intégral hébergé par le mouvement",
+    "checked": "2026-11-30",
+    "partyAuthor": "Place publique"
+  },
+  {
+    "id": "place-publique-acte-i-soutenir-interventions-associatives-discriminations-ecole",
+    "candidate": "glucksmann",
+    "theme": "education",
+    "parentId": "place-publique-education-medias",
+    "revision": 1,
+    "title": "Protéger et soutenir les interventions associatives sur les discriminations à l’école",
+    "description": "Place publique propose de garantir un soutien public aux associations qui interviennent dans les établissements scolaires sur les discriminations, quelle qu’en soit la forme. Le texte ne précise pas le mode de financement.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "place-publique-acte-i-pdf-officiel",
+        "locator": "Acte I, PDF p. 80, chantier 40, rubrique « Nous voulons », paragraphe sur les interventions associatives.",
+        "fragment": "page=80"
+      }
+    ],
+    "scope": "parti",
+    "edition": "Place publique · Acte I, texte intégral hébergé par le mouvement",
+    "checked": "2026-11-30",
+    "partyAuthor": "Place publique"
+  },
+  {
+    "id": "rn-tolassy-affecter-part-tva-collectivites-outre-mer",
+    "candidate": "lepen",
+    "theme": "fiscalite",
+    "parentId": "lepen-document-fiscalite-parti-rodolphe-tolassy-rassemblement-national",
+    "revision": 1,
+    "title": "Affecter une part de TVA aux collectivités ultramarines dans la réforme de l’octroi de mer",
+    "description": "Rodolphe Tolassy présente une affectation d’une part de TVA aux collectivités ultramarines pour leur assurer des ressources dans le cadre de la réforme de l’octroi de mer. Il ne précise ni le taux ni la clé de répartition.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "rn-tolassy-outremer-20261127-5717s",
+        "locator": "57:17 à 57:33. Réponse de Rodolphe Tolassy après que Marine Le Pen lui passe la parole, passage sur les ressources des collectivités."
+      }
+    ],
+    "scope": "parti",
+    "edition": "Rassemblement national · Conférence de presse sur les outre-mer, Rodolphe Tolassy sur les recettes locales",
+    "checked": "2026-11-30",
+    "partyAuthor": "Rodolphe Tolassy · Rassemblement national"
+  },
+  {
+    "id": "rn-tolassy-encadrer-vente-rachat-or-outre-mer",
+    "candidate": "lepen",
+    "theme": "securite",
+    "parentId": "lepen-document-securite-parti-rodolphe-tolassy-rassemblement-national",
+    "revision": 1,
+    "title": "Encadrer la vente et le rachat d’or dans les territoires ultramarins concernés",
+    "description": "Rodolphe Tolassy propose d’agir sur la réglementation de la vente et du rachat d’or dans le volet sécurité du projet pour les outre-mer. Il associe cette initiative à la lutte contre les violences et ne détaille pas le dispositif.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "rn-tolassy-outremer-20261127-5818s",
+        "locator": "58:18 à 58:39. Suite de l’intervention de Rodolphe Tolassy, passage sur le commerce de l’or."
+      }
+    ],
+    "scope": "parti",
+    "edition": "Rassemblement national · Conférence de presse sur les outre-mer, Rodolphe Tolassy sur le commerce de l’or",
+    "checked": "2026-11-30",
+    "partyAuthor": "Rodolphe Tolassy · Rassemblement national"
+  },
+  {
+    "id": "zemmour-toulon-supprimer-centaine-agences-publiques",
+    "candidate": "zemmour",
+    "theme": "institutions",
+    "parentId": "zemmour-regulation-audiovisuelle",
+    "revision": 1,
+    "title": "Supprimer une centaine d’agences publiques",
+    "description": "Au meeting de Toulon, Éric Zemmour inclut la suppression d’environ cent agences publiques dans son plan d’économies. Le passage ne donne pas la liste des agences concernées ni le montant des économies propre à cette mesure.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "zemmour-meeting-toulon-20261121-5251",
+        "locator": "52:51 à 53:01. Éric Zemmour énumère les postes de son plan d’économies."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Éric Zemmour · Meeting de lancement à Toulon, passage sur les agences publiques",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "zemmour-interdire-voile-espace-public-sorties-sport",
+    "candidate": "zemmour",
+    "theme": "institutions",
+    "parentId": "zemmour-regulation-audiovisuelle",
+    "revision": 1,
+    "title": "Interdire le port du voile dans la rue, lors des sorties scolaires et dans le sport",
+    "description": "Dans son entretien à VA Plus, Éric Zemmour défend une restriction de l’expression religieuse dans l’espace public. Pour le voile, il cite la rue, les personnes qui accompagnent les sorties scolaires et le sport. Le passage ne décrit pas les modalités juridiques.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "zemmour-va-plus-2026-11-20-2089",
+        "locator": "34:49 à 37:00. Éric Zemmour répond sur l’assimilation et cite les lieux où il veut restreindre le port du voile."
+      }
+    ],
+    "scope": "campagne",
+    "edition": "VA Plus · Grand entretien avec Éric Zemmour, passage sur l’expression religieuse",
     "checked": "2026-11-30"
   }
 ]
