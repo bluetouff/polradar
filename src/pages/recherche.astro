@@ -14,7 +14,7 @@ interface Props {
   page?: number;
 }
 const { page = 1 } = Astro.props;
-if (process.env.POLRADAR_RECHERCHE_COMPACTE === '1')
+if (process.env.POLRADAR_RECHERCHE_COMPACTE !== '0')
   Astro.csp?.insertDirective("worker-src 'self'");
 const entries = await searchEntries();
 const current = entries.filter((entry) => entry.scope !== 'archive');

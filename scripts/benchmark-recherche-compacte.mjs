@@ -1,5 +1,6 @@
-import { deepStrictEqual } from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { deepStrictEqual, ok } from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
 import { cpus } from 'node:os';
 import { resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
@@ -7,10 +8,24 @@ import { gzipSync, gunzipSync } from 'node:zlib';
 import { filterEntries } from '../src/lib/features.mjs';
 import {
   buildCompactSearch,
+  compactSearchLimits,
+  compactSearchPath,
   readCompactSearch,
 } from '../src/lib/search-inverted.mjs';
 
 const root = resolve(process.argv[2] ?? 'dist');
+const realOnly = process.argv.includes('--real-only');
+const compactPath = resolve(root, compactSearchPath);
+const page = readFileSync(resolve(root, 'recherche/index.html'), 'utf8');
+const stamp = `<meta name="polradar-data" data-path="/${compactSearchPath}" content="`;
+const artifact = existsSync(compactPath) ? readFileSync(compactPath) : null;
+if (artifact) {
+  ok(artifact.length <= compactSearchLimits.compressed);
+  const digest = createHash('sha256').update(artifact).digest('hex');
+  ok(page.includes(stamp + digest + '">'), 'Empreinte compacte incohérente');
+} else {
+  ok(!page.includes(stamp), 'Index compact annoncé et absent');
+}
 const source = readFileSync(resolve(root, 'api/recherche.json'));
 const base = JSON.parse(source);
 const release = JSON.parse(readFileSync(resolve(root, 'build.json')));
@@ -69,11 +84,34 @@ function matches(select, rows, filters) {
 function profile(rows, original) {
   const legacyJson = JSON.stringify(rows);
   const legacy = time(() => JSON.parse(legacyJson));
-  const bytes = gzipSync(JSON.stringify(buildCompactSearch(rows)), {
-    level: 9,
+  const bytes =
+    (original && artifact) ||
+    gzipSync(JSON.stringify(buildCompactSearch(rows)), { level: 9 });
+  const expandedLimit =
+    original && artifact
+      ? { maxOutputLength: compactSearchLimits.expanded }
+      : undefined;
+  const loaded = time(() => {
+    const decoded = gunzipSync(bytes, expandedLimit);
+    const index = JSON.parse(decoded);
+    return { select: readCompactSearch(index), index, bytes: decoded.length };
   });
-  const loaded = time(() => readCompactSearch(JSON.parse(gunzipSync(bytes))));
-  const select = loaded.value;
+  const { select, index, bytes: expandedBytes } = loaded.value;
+  if (original) {
+    deepStrictEqual(
+      index.rows,
+      legacy.value,
+      'Les lignes de recherche ne correspondent pas',
+    );
+    if (artifact) ok(bytes.length < source.length);
+    else if (realOnly && process.env.POLRADAR_RECHERCHE_COMPACTE !== '0')
+      ok(
+        expandedBytes > compactSearchLimits.expanded ||
+          bytes.length > compactSearchLimits.compressed ||
+          bytes.length >= source.length,
+        'Index compact absent bien que sous les plafonds',
+      );
+  }
   const firstQuery = time(() => select(sampling[0])).ms;
   const originalFirst = time(() => filterEntries(legacy.value, sampling[0])).ms;
   for (const filters of original ? [...allQueries, ...sampling] : sampling)
@@ -90,6 +128,7 @@ function profile(rows, original) {
     entries: rows.length,
     original,
     compressedBytes: bytes.length,
+    expandedBytes,
     legacyBytes: Buffer.byteLength(legacyJson),
     legacyLoadMs: round(legacy.ms),
     legacyCompressedBytes: gzipSync(legacyJson, { level: 9 }).length,
@@ -102,7 +141,7 @@ function profile(rows, original) {
 }
 
 const real = profile(base, true);
-const simulated = [10000, 20000, 50000].map((size) =>
+const simulated = (realOnly ? [] : [10000, 20000, 50000]).map((size) =>
   profile(
     Array.from({ length: size }, (_, i) => {
       const row = base[i % base.length];
@@ -127,6 +166,7 @@ console.log(
         cpus()[0]?.model,
         process.version,
       ],
+      publishedArtifact: Boolean(artifact),
       referenceQueries: allQueries.length,
       sampleQueriesPerSimulatedVolume: sampling.length,
       targets: { coldBytes: 500 * 1024, warmP95Ms: 50 },

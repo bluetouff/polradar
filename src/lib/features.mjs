@@ -213,15 +213,30 @@ export function measureSearchText(measure, candidateName, themeLabel) {
     .join(' ');
 }
 const indexedWords = new WeakMap();
+function searchRowText(row) {
+  const { text, type, url } = row;
+  // The URL is already a separate field. Older editions repeated it in text.
+  return type === 'source' && url && !text.includes(url)
+    ? `${text} ${url}`
+    : text;
+}
+
 export function indexedSearchEntry(row) {
   const cached = indexedWords.get(row);
-  if (cached?.originalTitle === row.title && cached?.originalText === row.text)
+  if (
+    cached?.originalTitle === row.title &&
+    cached?.originalText === row.text &&
+    cached?.originalType === row.type &&
+    cached?.originalUrl === row.url
+  )
     return cached;
   const title = new Set(searchTokens(row.title, true));
-  const words = new Set([...title, ...searchTokens(row.text, true)]);
+  const words = new Set([...title, ...searchTokens(searchRowText(row), true)]);
   const result = {
     originalTitle: row.title,
     originalText: row.text,
+    originalType: row.type,
+    originalUrl: row.url,
     heading: normalize(row.title),
     title,
     words,
@@ -360,7 +375,7 @@ export function filterEntries(entries, filters) {
   if (!input) return selection;
   if (literal)
     return selection.filter((row) =>
-      normalize(`${row.title} ${row.text}`).includes(input),
+      normalize(`${row.title} ${searchRowText(row)}`).includes(input),
     );
   const ranked = [];
   const near = [];

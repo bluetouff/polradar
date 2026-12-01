@@ -1,5 +1,6 @@
 import { pageRange } from '../lib/pagination';
 import {
+  compactSearchLimits,
   compactSearchPath,
   readCompactSearch,
 } from '../lib/search-inverted.mjs';
@@ -34,7 +35,7 @@ async function load(fingerprint: string) {
   });
   if (!response.ok || !response.body) throw Error('Index compact indisponible');
   const bytes = await new Response(
-    limited(response.body, 10 * 1024 * 1024),
+    limited(response.body, compactSearchLimits.compressed),
   ).arrayBuffer();
   const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
   const hex = Array.from(digest, (byte) =>
@@ -45,7 +46,7 @@ async function load(fingerprint: string) {
     .stream()
     .pipeThrough(new DecompressionStream('gzip'));
   return readCompactSearch(
-    await new Response(limited(stream, 64 * 1024 * 1024)).json(),
+    await new Response(limited(stream, compactSearchLimits.expanded)).json(),
   );
 }
 
