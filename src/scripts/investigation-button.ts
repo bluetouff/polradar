@@ -19,6 +19,7 @@ const label = root.querySelector<HTMLLabelElement>(
 )!;
 const opener = root.querySelector<HTMLButtonElement>('#investigation-open')!;
 const submit = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+if (root.dataset.path === '/studio/') opener.disabled = true;
 const renderChoice = () => {
   title.hidden = label.hidden = Boolean(choice.value);
   title.disabled = title.hidden;
@@ -57,6 +58,8 @@ form.addEventListener('submit', async (event) => {
   submit.disabled = true;
   try {
     const path = root.dataset.path!;
+    if (path === '/studio/')
+      throw Error('Choisissez un graphique à enregistrer.');
     const comparison = '#comparaison?';
     let hash = /^#version-[1-9]\d*$/.test(location.hash) ? location.hash : '';
     if (path === '/comparer/' || location.hash.startsWith(comparison)) {

@@ -307,3 +307,54 @@ test('la fenêtre économique conserve les valeurs et drapeaux Eurostat de la s�
   expect(recent.rows).toEqual(original.rows.slice(-recent.rows.length));
   expect(recent.alt).toContain('12 derniers mois');
 });
+test('un dossier conserve la sélection précise du graphique du Studio', async ({
+  page,
+}) => {
+  await page.goto('/studio/#economie-inflation');
+  const add = page.locator('.studio-save').getByRole('button', {
+    name: 'Ajouter ce graphique à un dossier',
+  });
+  await add.click();
+  await page
+    .getByLabel('Nom du nouveau dossier')
+    .fill('Graphiques de conjoncture');
+  await page.getByRole('button', { name: 'Ajouter', exact: true }).click();
+  await expect(page.getByRole('dialog')).toContainText('Référence enregistrée');
+
+  await page.goto('/studio/#economie-inflation-periode-recente');
+  await add.click();
+  await page
+    .getByLabel('Dossier', { exact: true })
+    .selectOption({ label: 'Graphiques de conjoncture' });
+  await page.getByRole('button', { name: 'Ajouter', exact: true }).click();
+  await expect(page.getByRole('dialog')).toContainText('Référence enregistrée');
+  await page.getByRole('link', { name: 'Mes dossiers', exact: true }).click();
+  const links = page.locator('#investigation-references a');
+  await expect(links).toHaveCount(2);
+  await expect(links.nth(0)).toHaveAttribute(
+    'href',
+    '/studio/#economie-inflation',
+  );
+  await expect(links.nth(1)).toHaveAttribute(
+    'href',
+    '/studio/#economie-inflation-periode-recente',
+  );
+  await links.nth(1).click();
+  await expect(page.locator('#studio-item')).toHaveValue(
+    'economie-inflation-periode-recente',
+  );
+  await expect(page.locator('#studio-sources a').first()).toBeVisible();
+});
+
+test('un graphique indisponible ne peut pas être enregistré comme référence', async ({
+  page,
+}) => {
+  await page.route('**/studio/donnees/economie-inflation.json', (route) =>
+    route.fulfill({ status: 503 }),
+  );
+  await page.goto('/studio/#economie-inflation');
+  await expect(page.locator('#studio-status')).toContainText(
+    'Ce graphique est indisponible',
+  );
+  await expect(page.locator('#investigation-open')).toBeDisabled();
+});
