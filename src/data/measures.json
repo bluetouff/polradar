@@ -11030,13 +11030,21 @@
     "parentId": "philippe-travail",
     "candidate": "philippe",
     "theme": "travail",
-    "revision": 1,
+    "revision": 2,
     "title": "Cofinancer les infrastructures de calcul dans le plan Horizon 2050",
     "description": "Édouard Philippe propose un euro de financement public pour un euro privé. Le projet associe un fonds de capitalisation, la BEI et un livret pour financer des infrastructures de calcul louées aux opérateurs.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
-    "metrics": [],
+    "metrics": [
+      {
+        "key": "cofinancement-prive-par-euro-public",
+        "label": "Financement privé visé pour un euro public",
+        "value": 1,
+        "unit": "euro privé",
+        "sourceId": "philippe-ia"
+      }
+    ],
     "amounts": [],
     "sourceRefs": [
       {
@@ -11046,7 +11054,7 @@
     ],
     "scope": "campagne",
     "edition": "Campagne présidentielle 2027",
-    "checked": "2026-11-19"
+    "checked": "2026-12-01"
   },
   {
     "id": "branco-climat-nouveaux-reacteurs",
@@ -45977,13 +45985,21 @@
     "parentId": "philippe-social",
     "candidate": "philippe",
     "theme": "social",
-    "revision": 2,
+    "revision": 3,
     "title": "Cumuler intégralement l’AAH et les revenus du travail pendant un an après la reprise d’un emploi",
     "description": "Édouard Philippe propose que les revenus du travail ne réduisent pas l’allocation aux adultes handicapés pendant l’année qui suit la reprise d’un emploi.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
-    "metrics": [],
+    "metrics": [
+      {
+        "key": "duree-cumul-integral-aah-revenus-travail",
+        "label": "Durée du cumul intégral après la reprise d’un emploi",
+        "value": 1,
+        "unit": "an",
+        "sourceId": "philippe-programme-8"
+      }
+    ],
     "amounts": [],
     "sourceRefs": [
       {
@@ -45993,7 +46009,7 @@
     ],
     "scope": "campagne",
     "edition": "Croire en nous · programme présidentiel 2027",
-    "checked": "2026-11-25"
+    "checked": "2026-12-01"
   },
   {
     "id": "philippe-creer-100-000-logements-adaptes-partages-ou-inclusifs-dici-2035",
@@ -123256,13 +123272,21 @@
     "parentId": "philippe-sante-programme",
     "candidate": "philippe",
     "theme": "sante",
-    "revision": 1,
+    "revision": 2,
     "title": "Prévoir une semaine de consultations ou gardes en zone sous-dotée",
     "description": "Le candidat prévoit au moins une semaine par an pour tous les médecins, à proximité du lieu d’exercice, dès la première année du quinquennat y compris outre-mer. Il prévoit une sanction si l’obligation n’est pas respectée.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
-    "metrics": [],
+    "metrics": [
+      {
+        "key": "duree-minimale-solidarite-medecins",
+        "label": "Durée minimale de consultations ou gardes en zone sous-dotée par médecin",
+        "value": 1,
+        "unit": "semaine par an",
+        "sourceId": "philippe-sante-2026"
+      }
+    ],
     "amounts": [],
     "sourceRefs": [
       {
@@ -123273,7 +123297,7 @@
     ],
     "scope": "campagne",
     "edition": "Présidentielle 2027",
-    "checked": "2026-11-26"
+    "checked": "2026-12-01"
   },
   {
     "id": "philippe-reguler-installation-medecins-si-echec",
@@ -123328,13 +123352,35 @@
     "parentId": "philippe-sante-programme",
     "candidate": "philippe",
     "theme": "sante",
-    "revision": 1,
+    "revision": 2,
     "title": "Former 14 000 médecins par an et accroître les effectifs de soins",
     "description": "Le programme fixe cet objectif pendant le quinquennat et prévoit 20 000 assistants médicaux et 10 000 infirmiers en pratique avancée recrutés. Il veut répartir la formation selon les besoins territoriaux.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
-    "metrics": [],
+    "metrics": [
+      {
+        "key": "medecins-formes-par-an",
+        "label": "Objectif de formation pendant le quinquennat",
+        "value": 14000,
+        "unit": "médecins par an",
+        "sourceId": "philippe-sante-2026"
+      },
+      {
+        "key": "assistants-medicaux-recrutes",
+        "label": "Objectif de recrutement",
+        "value": 20000,
+        "unit": "assistants médicaux",
+        "sourceId": "philippe-sante-2026"
+      },
+      {
+        "key": "infirmiers-pratique-avancee-recrutes",
+        "label": "Objectif de recrutement",
+        "value": 10000,
+        "unit": "infirmiers en pratique avancée",
+        "sourceId": "philippe-sante-2026"
+      }
+    ],
     "amounts": [],
     "sourceRefs": [
       {
@@ -123345,7 +123391,7 @@
     ],
     "scope": "campagne",
     "edition": "Présidentielle 2027",
-    "checked": "2026-11-26"
+    "checked": "2026-12-01"
   },
   {
     "id": "philippe-renforcer-missions-infirmiers-pharmaciens",

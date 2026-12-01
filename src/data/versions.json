@@ -337225,5 +337225,161 @@
       "edition": "Présidentielle 2027 · programme publié par Gabriel Attal",
       "checked": "2026-11-30"
     }
+  },
+  {
+    "id": "philippe-travail-plan-horizon-2050-v2",
+    "measureId": "philippe-travail-plan-horizon-2050",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-01",
+    "recordedAt": "2026-12-01T11:11:38.851Z",
+    "summary": "Structure les valeurs annoncées dans le passage déjà référencé.",
+    "snapshot": {
+      "title": "Cofinancer les infrastructures de calcul dans le plan Horizon 2050",
+      "description": "Édouard Philippe propose un euro de financement public pour un euro privé. Le projet associe un fonds de capitalisation, la BEI et un livret pour financer des infrastructures de calcul louées aux opérateurs.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [
+        {
+          "key": "cofinancement-prive-par-euro-public",
+          "label": "Financement privé visé pour un euro public",
+          "value": 1,
+          "unit": "euro privé",
+          "sourceId": "philippe-ia"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "philippe-ia",
+          "locator": "Question « C’est quoi le plan Horizon 2050 ? »"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Campagne présidentielle 2027",
+      "checked": "2026-12-01"
+    }
+  },
+  {
+    "id": "philippe-cumuler-integralement-aah-et-salaire-pendant-un-an-a-la-reprise-demploi-v3",
+    "measureId": "philippe-cumuler-integralement-aah-et-salaire-pendant-un-an-a-la-reprise-demploi",
+    "number": 3,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-01",
+    "recordedAt": "2026-12-01T11:11:38.851Z",
+    "summary": "Structure les valeurs annoncées dans le passage déjà référencé.",
+    "snapshot": {
+      "title": "Cumuler intégralement l’AAH et les revenus du travail pendant un an après la reprise d’un emploi",
+      "description": "Édouard Philippe propose que les revenus du travail ne réduisent pas l’allocation aux adultes handicapés pendant l’année qui suit la reprise d’un emploi.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [
+        {
+          "key": "duree-cumul-integral-aah-revenus-travail",
+          "label": "Durée du cumul intégral après la reprise d’un emploi",
+          "value": 1,
+          "unit": "an",
+          "sourceId": "philippe-programme-8"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "philippe-programme-8",
+          "locator": "Rubrique « Handicap », question « Les personnes handicapées qui reprennent un emploi pourront-elles garder leur AAH ? »."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Croire en nous · programme présidentiel 2027",
+      "checked": "2026-12-01"
+    }
+  },
+  {
+    "id": "philippe-obligation-solidarite-medecins-v2",
+    "measureId": "philippe-obligation-solidarite-medecins",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-01",
+    "recordedAt": "2026-12-01T11:11:38.851Z",
+    "summary": "Structure les valeurs annoncées dans le passage déjà référencé.",
+    "snapshot": {
+      "title": "Prévoir une semaine de consultations ou gardes en zone sous-dotée",
+      "description": "Le candidat prévoit au moins une semaine par an pour tous les médecins, à proximité du lieu d’exercice, dès la première année du quinquennat y compris outre-mer. Il prévoit une sanction si l’obligation n’est pas respectée.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [
+        {
+          "key": "duree-minimale-solidarite-medecins",
+          "label": "Durée minimale de consultations ou gardes en zone sous-dotée par médecin",
+          "value": 1,
+          "unit": "semaine par an",
+          "sourceId": "philippe-sante-2026"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "philippe-sante-2026",
+          "locator": "Question sur l’obligation de solidarité des médecins",
+          "fragment": ":~:text=au%20moins%20une%20semaine%20par%20an"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Présidentielle 2027",
+      "checked": "2026-12-01"
+    }
+  },
+  {
+    "id": "philippe-former-medecins-assistants-infirmiers-v2",
+    "measureId": "philippe-former-medecins-assistants-infirmiers",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-01",
+    "recordedAt": "2026-12-01T11:11:38.851Z",
+    "summary": "Structure les valeurs annoncées dans le passage déjà référencé.",
+    "snapshot": {
+      "title": "Former 14 000 médecins par an et accroître les effectifs de soins",
+      "description": "Le programme fixe cet objectif pendant le quinquennat et prévoit 20 000 assistants médicaux et 10 000 infirmiers en pratique avancée recrutés. Il veut répartir la formation selon les besoins territoriaux.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [
+        {
+          "key": "medecins-formes-par-an",
+          "label": "Objectif de formation pendant le quinquennat",
+          "value": 14000,
+          "unit": "médecins par an",
+          "sourceId": "philippe-sante-2026"
+        },
+        {
+          "key": "assistants-medicaux-recrutes",
+          "label": "Objectif de recrutement",
+          "value": 20000,
+          "unit": "assistants médicaux",
+          "sourceId": "philippe-sante-2026"
+        },
+        {
+          "key": "infirmiers-pratique-avancee-recrutes",
+          "label": "Objectif de recrutement",
+          "value": 10000,
+          "unit": "infirmiers en pratique avancée",
+          "sourceId": "philippe-sante-2026"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "philippe-sante-2026",
+          "locator": "Question sur le nombre de médecins formés",
+          "fragment": ":~:text=14%20000%20m%C3%A9decins%20par%20an%20pendant%20le%20quinquennat"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Présidentielle 2027",
+      "checked": "2026-12-01"
+    }
   }
 ]
