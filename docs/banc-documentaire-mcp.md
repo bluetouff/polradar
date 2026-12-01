@@ -265,3 +265,9 @@ python3 scripts/test-assistant-codex.py \
   --revision 363dee5e8ad19613cfbd76a3a6dca308720e411a \
   --revision-service aa781444d09297c9f9ce7c37ab61053c6d337123
 ```
+
+### Recettes ciblées sur les mêmes pièces
+
+Le service `99e3eda` retrouve les huit fiches attendues sur huit formulations naturelles supplémentaires à partir de l’archive `363dee5`, contre zéro avec `409f7af`. Neuf contrôles sur neuf passent, contre cinq, en particulier sur l’auteur, la portée et les précisions insuffisantes. Le jeu distinct de seize questions conserve son score de 10/16 à ce stade. [Recette des formulations](../mcp/answer_programme_language_test.go)
+
+Le service `4080237` consulte le registre des signatures dans l’export du corpus quand une question vise un parti ou un groupe parlementaire. Il exige un passage associé à une signature documentée. Il demande une précision pour « RN » seul. Sur l’archive `363dee5`, les six cas positifs et les huit contrôles passent en REST et MCP. Le jeu distinct de seize questions passe de 10/16 à 13/16, avec trois questions encore non résolues. Le test collectif passe aussi avec le détecteur de courses de données. [Recette des signatures](../mcp/answer_collective_programme_test.go)

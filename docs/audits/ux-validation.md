@@ -81,3 +81,32 @@ La première recherche filtre l’index complet. Le serveur public a transféré
 
 - **P0.** Mesurer le transport et la latence de l’index à froid sur une configuration commune. Établir la parité et le coût de publication du mode compact. Rejouer les demandes libres sur le service final et vérifier leur citation des passages. Les mesures de terrain, les lecteurs d’écran et les essais avec des utilisateurs restent à réaliser.
 - **P1.** Continuer les recettes des parcours juridiques, des simulations, des déclarations et des dossiers existants. Examiner le stockage hors ligne et les intégrations sur ces parcours avant de les étendre.
+
+## Recette des parcours documentaires et des intégrations
+
+| Chantier du plan                      | Priorité | État de la recette                                                          |
+| ------------------------------------- | -------- | --------------------------------------------------------------------------- |
+| §15 · Droit en vigueur                | P0       | Navigation entre la version de la proposition, le dossier et le texte.      |
+| §16 · Journal des modifications       | P0       | Filtres par nature et candidature, datation et preuve de chaque changement. |
+| §17 et §18 · Économie et déclarations | P0 et P1 | Comparaison A/B sur comptes communs et distinction des périmètres.          |
+| §19 · Dossiers                        | P1       | Enregistrement et réouverture d’un graphique précis en local.               |
+| §20 et §22 · Lecture hors connexion   | P1 et P0 | Continuité entre deux éditions dans Chromium et WebKit mobiles.             |
+| §27 · Graphiques intégrables          | P1       | Crédits, licence et données vérifiés depuis une autre origine locale.       |
+
+### Droit en vigueur et journal des modifications
+
+Le parcours juridique rend visibles 69 rapprochements sur 65 fiches. Chaque rapprochement indique la version de la proposition, les références du dossier de droit et leur date de vérification. La fiche réserve une place aux modalités d’application lorsqu’elles sont annoncées. Le lien inverse ramène à la version et au rapprochement exacts. La recette passe à 320 px et sans JavaScript. [Tests du parcours](../../tests/browser/digital-law.spec.ts)
+
+Le journal des fiches filtre par nature de modification et dossier de candidature. Il conserve les libellés de changement de programme, de précision et de correction éditoriale. Il affiche la date du document lorsqu’elle est établie, celle de l’observation et celle de l’intégration. Chaque notice garde un lien vers sa version, sa source et, si elle existe, la comparaison avec la version précédente. La suite de 16 parcours sur `160870b` couvre aussi les dates historiques, leur archive et l’accès sans JavaScript. [Tests du journal](../../tests/browser/history-dates.spec.ts)
+
+### Économie, déclarations et dossiers d’enquête
+
+Deux scénarios budgétaires se calculent indépendamment sur les comptes de 2025 de l’ensemble des administrations publiques. Le formulaire donne les soldes en % du PIB et leur écart en points. Il retire le résultat et l’export dès que la saisie change. Le JSON d’un scénario seul garde sa structure. Les annonces de campagne sont consultables à côté du formulaire. [Comptes publics de référence](https://www.insee.fr/fr/statistiques/2381414) · [Calcul et tests](../../tests/national-budget.test.mjs)
+
+Le vérificateur de déclarations place la condition décisive avant les deux chiffres. Les sept cas dont le périmètre reste à préciser présentent la valeur institutionnelle comme un repère. Les cas comparables conservent leur écart et les 16 preuves exportées restent identiques. Dans le Studio, l’ajout au dossier enregistre le graphique choisi avec son lien, sa date affichée et la révision du site. La recette enregistre deux graphiques distincts, puis rouvre l’un d’eux. Le téléchargement de l’édition conserve son propre parcours. [Déclarations](../../tests/browser/economy.spec.ts) · [Studio et dossiers](../../tests/browser/studio.spec.ts)
+
+### Lecture hors connexion et publication de graphiques
+
+Sur deux éditions réellement construites (`99e3eda` et `a3db7c2`), Chromium et WebKit mobiles ont renouvelé le lecteur après un premier chargement interrompu. La copie et l’ancien lecteur restaient accessibles pendant cet échec. La construction donne au lecteur et au service worker une génération commune fondée sur l’empreinte de leurs ressources. Après activation, le cache ne contient que les trois ressources publiques du lecteur. L’effacement retire la copie et le cache tout en préservant les préférences Mon suivi. Les deux parcours ont émis zéro requête hors origine. L’installation sur l’écran d’accueil d’un téléphone physique reste à contrôler. [Test hors connexion](../../tests/browser/offline-measure.spec.ts) · [Test de mise à jour](../../tests/offline-reader.test.mjs)
+
+Les codes d’intégration de sondage, de série économique et d’exemple de CSG indiquent les crédits, la licence et le lien vers les données. Une vague figée renvoie à ses résultats et à sa notice. Pour une figure issue d’une série actualisée, le libellé identifie cette série. La recette hors origine utilise deux serveurs locaux distincts. Elle confirme une seule requête SVG pour l’image actualisée et aucune requête Polradar à l’affichage d’une image incorporée. Les liens JSON s’ouvrent sur action explicite et sans référent. Le catalogue et les jeux de données gardent leurs octets. [Recette des intégrations](../../tests/browser/data-embeds.spec.ts)
