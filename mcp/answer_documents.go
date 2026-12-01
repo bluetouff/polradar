@@ -241,6 +241,12 @@ func (c *snapshot) answerProposals(result *documentaryAnswer, question, topic st
 	if qualifier != "" {
 		return c.answerRefinedProgramme(result, person, programmeWords(naturalProgrammeTopic(topic, qualifier)), qualifier)
 	}
+	if person.ID != "" {
+		c.answerProgrammeMetrics(result, person, topic)
+		if len(result.Results) > 0 {
+			return nil
+		}
+	}
 	words := programmeWords(topic)
 	if words == "" && len(people) != 1 || utf8.RuneCountInString(words) > 160 {
 		result.describe("ambigu", "sujet_a_preciser", "Précisez le sujet, le nom de la candidature ou l’identifiant de la fiche.")

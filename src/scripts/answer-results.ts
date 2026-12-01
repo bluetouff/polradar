@@ -352,9 +352,28 @@ export function documentaryAnswer() {
     if (!status || !Array.isArray(answer.resultats))
       throw Error('Structure inconnue');
     const items = rows(answer.resultats).filter((entry) => text(entry.titre));
+    const absence = record(answer.absence);
+    const missingDocumentField =
+      state === 'sans-resultat' && absence.portee === 'document';
+    const missingRegistryEntry =
+      state === 'hors-perimetre' && absence.portee === 'registre';
+    const absenceProof =
+      text(absence.valeur) && (missingDocumentField || missingRegistryEntry)
+        ? documentLink(
+            missingDocumentField
+              ? 'Lire le document examiné'
+              : 'Voir la couverture du registre',
+            absence.urlSource,
+            true,
+          )
+        : null;
     const title =
       ((state === 'documente' || (state === 'partiel' && items.length > 0)) &&
         text(answer.titre)) ||
+      (absenceProof &&
+        (missingDocumentField
+          ? 'Précision absente du document'
+          : 'Donnée hors du registre')) ||
       labelFor(detailTitles, answer.motif) ||
       status;
     panel.dataset.layout =
@@ -367,10 +386,11 @@ export function documentaryAnswer() {
       ),
     );
     correction.hidden = !items.length;
+    if (absenceProof) paths.append(absenceProof);
     for (const target of rows(answer.liens)) {
       const label = text(target.libelle);
       const link = label && documentLink(label, target.url);
-      if (link) paths.append(link);
+      if (link && link.href !== absenceProof?.href) paths.append(link);
     }
     paths.hidden = !paths.childElementCount;
 
@@ -404,7 +424,7 @@ export function documentaryAnswer() {
       scope.append(edition);
     }
     const index = documentLink('Consulter le périmètre', extent.url);
-    if (index) scope.append(index);
+    if (index && index.href !== absenceProof?.href) scope.append(index);
     coverage.hidden = !scope.childElementCount;
     present(title, text(answer.explication), state);
   }

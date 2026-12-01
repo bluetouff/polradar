@@ -42,10 +42,11 @@ func TestPublishedEuropeanAmendmentAnswer(t *testing.T) {
 			continue
 		}
 		item := got.Results[0]
+		const minutesURL = "https://data.europarl.europa.eu/eli/dl/doc/" + minutes
 		if item.ID != vote || len(item.Sources) != 2 || item.Sources[1].ID != minutes ||
-			item.Sources[1].URL != "https://data.europarl.europa.eu/eli/dl/doc/"+minutes ||
-			len(item.Facts) != 2 || item.Facts[0] != (answerFact{Label: "Voix pour", Value: "262", Period: "2024-03-13", SourceID: minutes}) ||
-			item.Facts[1] != (answerFact{Label: "Voix contre", Value: "351", Period: "2024-03-13", SourceID: minutes}) {
+			item.Sources[1].URL != minutesURL ||
+			len(item.Facts) != 2 || item.Facts[0] != (answerFact{Label: "Voix pour", Value: "262", Period: "2024-03-13", SourceID: minutes, ValeurCitable: "262", URLSource: minutesURL}) ||
+			item.Facts[1] != (answerFact{Label: "Voix contre", Value: "351", Period: "2024-03-13", SourceID: minutes, ValeurCitable: "351", URLSource: minutesURL}) {
 			t.Errorf("%q : mauvais scrutin ou preuves absentes : %+v", test.question, item)
 		}
 	}

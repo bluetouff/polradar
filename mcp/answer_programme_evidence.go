@@ -20,7 +20,7 @@ func (c *snapshot) answerReviewedProgrammeGap(result *documentaryAnswer, topic s
 		if n, ok := c.byID["rn-soutenir-referendum-initiative-citoyenne"]; ok {
 			m := c.Measures[n]
 			if answerHas(normalize(m.Description), "ne precise ni le nombre de signatures") {
-				c.citeProgrammeGap(result, "rn-campagne-petition-ric", "Pétition « Pour le RIC »",
+				c.citeProgrammeGap(result, "rn-campagne-petition-ric", "Pétition « Pour le RIC »", "Nombre de signatures non précisé",
 					"Le formulaire « Pour le RIC », consulté le 1er décembre 2026, n’indique aucun nombre de signatures pour déclencher un référendum.")
 			}
 		}
@@ -32,16 +32,16 @@ func (c *snapshot) answerReviewedProgrammeGap(result *documentaryAnswer, topic s
 	switch {
 	case answerHas(topic, "volet energie", "programme energie") &&
 		answerHas(topic, "parc eolien", "parcs eoliens") && answerHas(topic, "combien", "nombre"):
-		c.citeProgrammeGap(result, "philippe-programme-5", "Volet énergie, question sur les énergies renouvelables",
+		c.citeProgrammeGap(result, "philippe-programme-5", "Volet énergie, question sur les énergies renouvelables", "Nombre de parcs éoliens non précisé",
 			"Le volet énergie consulté le 1er décembre 2026 prévoit de développer les renouvelables. Il n’indique aucun nombre de parcs éoliens.")
 	case answerHas(topic, "volet sante", "programme sante") &&
 		answerHas(topic, "fin de vie", "aide a mourir") && answerHas(topic, "article", "articles"):
-		c.citeProgrammeGap(result, "philippe-sante-2026", "Volet santé, propositions et questions-réponses",
+		c.citeProgrammeGap(result, "philippe-sante-2026", "Volet santé, propositions et questions-réponses", "Aucun article précisé",
 			"Le volet santé consulté le 1er décembre 2026 ne mentionne aucun article à réécrire concernant l’aide à mourir.")
 	}
 }
 
-func (c *snapshot) citeProgrammeGap(result *documentaryAnswer, sourceID, passage, explanation string) {
+func (c *snapshot) citeProgrammeGap(result *documentaryAnswer, sourceID, passage, value, explanation string) {
 	s, ok := c.bySource[sourceID]
 	if !ok || s.Checked > programmeGapReviewedOn || explanation == "" {
 		return
@@ -51,5 +51,6 @@ func (c *snapshot) citeProgrammeGap(result *documentaryAnswer, sourceID, passage
 		result.Coverage.Scope = passage
 		result.Links = []answerLink{{passage, url}}
 		result.describe("sans-resultat", "precision_absente_du_document", explanation)
+		result.citeAbsence("document", value, url)
 	}
 }
