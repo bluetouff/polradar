@@ -122,6 +122,7 @@ const recent = current
         </button>
       </div>
     </details>
+    <ul id="search-active-filters" aria-label="Filtres actifs" hidden></ul>
   </form>
   <AnswerResults queryId="search-query" catalogueId="resultats" />
   <section
@@ -215,11 +216,16 @@ const recent = current
   <template id="search-empty">
     <div class="empty-results search-empty">
       <h2>Aucun résultat</h2>
-      <p>
-        Vérifiez l’orthographe, essayez une recherche plus courte ou élargissez
-        les filtres.
-      </p>
+      <p>Vérifiez l’orthographe ou essayez une recherche plus courte.</p>
       <div>
+        <button
+          type="button"
+          class="button primary"
+          data-clear-search-filters
+          hidden
+        >
+          Retirer les filtres
+        </button>
         <button type="button" class="button" data-reset-search>
           Réinitialiser la recherche
         </button>
@@ -232,6 +238,15 @@ const recent = current
       {current.length} résultats
     </p>
     <div>
+      <button
+        type="button"
+        class="button small search-save"
+        id="search-save"
+        hidden
+      >
+        <Icon name="suivi" />
+        Enregistrer la recherche
+      </button>
       <button type="button" class="button small" id="export-csv">
         <Icon name="download" />
         CSV
@@ -242,9 +257,6 @@ const recent = current
       </button>
       <button type="button" class="button small" id="search-share">
         Copier le lien
-      </button>
-      <button type="button" class="button small" id="search-save" hidden>
-        Enregistrer la recherche
       </button>
     </div>
   </div>
@@ -276,7 +288,8 @@ const recent = current
     padding: clamp(0.75rem, 2vw, 1.15rem);
     border: 1px solid var(--line);
     border-radius: var(--surface-radius);
-    background: var(--sheet);
+    background: var(--panel-gradient);
+    box-shadow: inset 0 1px 0 #ffffffba;
   }
   .search-workbench .reader-options {
     margin-block-end: 0;
@@ -292,6 +305,7 @@ const recent = current
     min-inline-size: 0;
     min-height: 3rem;
     font: 1rem var(--sans);
+    background: var(--sheet);
   }
   .query-line button {
     min-height: 3rem;
@@ -305,8 +319,52 @@ const recent = current
     margin-block: 0.45rem 0.8rem;
     font-size: 0.85rem;
   }
+  #search-active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0;
+    margin: 0.6rem 0 0;
+    list-style: none;
+  }
+  #search-active-filters li {
+    min-width: 0;
+    max-width: 100%;
+  }
+  #search-active-filters :global(button) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: var(--target-size);
+    max-width: 100%;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--sheet);
+    color: var(--ink);
+    text-align: start;
+    overflow-wrap: anywhere;
+    font-size: 0.88rem;
+  }
+  #search-active-filters :global(button:hover) {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  #search-active-filters :global(button > span) {
+    font-size: 1.15rem;
+    line-height: 1;
+    color: var(--accent);
+  }
   .search-toolbar button {
     min-height: var(--target-size);
+  }
+  .search-toolbar .search-save {
+    border-color: var(--accent);
+    background: var(--light);
+    color: var(--accent);
+  }
+  .search-toolbar .search-save:hover {
+    background: var(--sheet);
   }
   .search-discovery {
     display: grid;

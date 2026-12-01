@@ -35,9 +35,21 @@ const discovery = document.querySelector<HTMLElement>('#search-discovery')!;
 const toolbar = document.querySelector<HTMLElement>('.search-toolbar')!;
 const typeNav = document.querySelector<HTMLElement>('#search-types')!;
 const typeSelect = form.querySelector<HTMLSelectElement>('[name=type]')!;
+const queryInput = form.querySelector<HTMLInputElement>('#search-query')!;
+const filterList = form.querySelector<HTMLElement>('#search-active-filters')!;
+const filterControls = [
+  ...options.querySelectorAll<HTMLSelectElement | HTMLInputElement>(
+    'select, input[type=checkbox]',
+  ),
+];
 const saveButton = document.querySelector<HTMLButtonElement>('#search-save')!;
 const answer = documentaryAnswer();
-const initialQuery = takeSearchHandoff();
+const handoff = takeSearchHandoff();
+const localQuery = new URLSearchParams(location.hash.slice(1))
+  .get('q-local')
+  ?.trim()
+  .slice(0, queryInput.maxLength);
+const initialQuery = handoff || localQuery;
 function requestAnswer(filters: URLSearchParams) {
   const query = filters.get('q')?.trim() ?? '';
   if (filters.size !== 1 || !isDocumentaryQuestion(query)) return false;
@@ -46,6 +58,40 @@ function requestAnswer(filters: URLSearchParams) {
 }
 form.addEventListener('input', () => answer.clear());
 form.addEventListener('reset', () => answer.clear());
+
+const activeFilters = () =>
+  filterControls.filter((control) =>
+    control instanceof HTMLSelectElement ? control.value : control.checked,
+  );
+function clearFilters(controls: ReturnType<typeof activeFilters>) {
+  for (const control of controls) {
+    if (control instanceof HTMLSelectElement) control.value = '';
+    else control.checked = false;
+  }
+  answer.clear();
+  controls[0]?.dispatchEvent(new Event('change', { bubbles: true }));
+  queryInput.focus();
+}
+function renderFilters() {
+  const chips = activeFilters().map((control) => {
+    const label =
+      control instanceof HTMLSelectElement
+        ? control.selectedOptions[0].text
+        : 'Archives 2022';
+    const item = el('li');
+    const button = el('button', label);
+    const close = el('span', '×');
+    close.setAttribute('aria-hidden', 'true');
+    button.append(close);
+    button.type = 'button';
+    button.setAttribute('aria-label', 'Retirer le filtre ' + label);
+    button.addEventListener('click', () => clearFilters([control]));
+    item.append(button);
+    return item;
+  });
+  filterList.replaceChildren(...chips);
+  filterList.hidden = !chips.length;
+}
 
 function searchView() {
   const state = new URLSearchParams();
@@ -77,13 +123,13 @@ saveButton.addEventListener('click', async () => {
   count.textContent = await saveView('search', state, title);
 });
 results.addEventListener('click', (event) => {
-  if (
-    !(event.target instanceof HTMLElement) ||
-    !event.target.closest('[data-reset-search]')
-  )
-    return;
-  form.reset();
-  form.querySelector<HTMLInputElement>('#search-query')?.focus();
+  if (!(event.target instanceof HTMLElement)) return;
+  if (event.target.closest('[data-clear-search-filters]')) {
+    clearFilters(activeFilters());
+  } else if (event.target.closest('[data-reset-search]')) {
+    form.reset();
+    queryInput.focus();
+  }
 });
 const selection = catalogue<SearchEntry>({
   form,
@@ -95,6 +141,7 @@ const selection = catalogue<SearchEntry>({
   onSubmit: requestAnswer,
   onRestore: answer.clear,
   onResults(rows, types) {
+    renderFilters();
     toolbar.hidden = !discovery.hidden;
     saveButton.hidden = !savedParameters('search', searchView().state);
     const totals = new Map<string, number>(types);
@@ -122,7 +169,13 @@ const selection = catalogue<SearchEntry>({
     }
     typeNav.hidden = !typeNav.childElementCount;
   },
-  empty: () => empty.content.cloneNode(true),
+  empty: () => {
+    const state = empty.content.cloneNode(true) as DocumentFragment;
+    state.querySelector<HTMLButtonElement>(
+      '[data-clear-search-filters]',
+    )!.hidden = !activeFilters().length;
+    return state;
+  },
   load: () => publicData<SearchEntry[]>('/api/recherche.json'),
   loadPage: compactSearch(),
   select: (entries, params) =>
@@ -154,7 +207,15 @@ const selection = catalogue<SearchEntry>({
     return article;
   },
 });
-const queryInput = form.querySelector<HTMLInputElement>('#search-query')!;
+const main = document.getElementById('contenu');
+document
+  .querySelector('a.skip-link[href="#contenu"]')
+  ?.addEventListener('click', (event) => {
+    if (!main || !searchView().state.size) return;
+    event.preventDefault();
+    main.focus({ preventScroll: true });
+    main.scrollIntoView({ block: 'start' });
+  });
 for (const button of discovery.querySelectorAll<HTMLButtonElement>(
   '[data-search-example]',
 )) {
@@ -169,7 +230,7 @@ for (const button of discovery.querySelectorAll<HTMLButtonElement>(
     form.requestSubmit();
   });
 }
-if (initialQuery) requestAnswer(new URLSearchParams({ q: initialQuery }));
+if (handoff) requestAnswer(new URLSearchParams({ q: handoff }));
 async function exportSelection(format: 'csv' | 'json') {
   try {
     const rows = await selection();

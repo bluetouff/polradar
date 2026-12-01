@@ -178,6 +178,18 @@ function renderResult(
       row.append(el('p', text(relation.justification), 'answer-meta'));
   }
   if (text(entry.resume)) row.append(el('p', text(entry.resume)));
+  for (const fact of rows(entry.biographie)) {
+    const source = record(fact.source);
+    const sentence = text(fact.texte);
+    const link = documentLink(text(source.document), source.url, true);
+    if (!sentence || !text(source.document) || !link) continue;
+    const paragraph = el('div', undefined, 'answer-biography');
+    const proof = el('p', undefined, 'answer-meta');
+    proof.append(link);
+    if (text(source.passage)) proof.append(' · ', text(source.passage));
+    paragraph.append(el('p', sentence), proof);
+    row.append(paragraph);
+  }
   const comparison = record(entry.comparaison);
   const comparisonState = labelFor(comparisonStates, comparison.etat);
   if (comparisonState) {

@@ -5,14 +5,30 @@ const paris = new Intl.DateTimeFormat('en-CA', {
   day: '2-digit',
 });
 export const followDay = (timestamp) => paris.format(timestamp);
-export function followWindow(now, hours) {
-  const start = now - hours * 3600000;
-  return { start, now, first: followDay(start), last: followDay(now) };
+/** @param {number} now @param {number} hours @param {number | null} since */
+export function followWindow(now, hours, since = null) {
+  const earliest = now - hours * 3600000;
+  const usesVisit = since !== null && since >= earliest && since <= now;
+  const start = usesVisit ? since : earliest;
+  return {
+    start,
+    now,
+    first: followDay(start),
+    last: followDay(now),
+    usesVisit,
+  };
 }
 export function withinWindow(row, period) {
-  if (!row.at) return row.day > period.first && row.day <= period.last;
+  if (!row.at)
+    return (
+      (period.usesVisit ? row.day >= period.first : row.day > period.first) &&
+      row.day <= period.last
+    );
   const stamp = Date.parse(row.at);
-  return stamp >= period.start && stamp <= period.now;
+  return (
+    (period.usesVisit ? stamp > period.start : stamp >= period.start) &&
+    stamp <= period.now
+  );
 }
 export function sharedChange(hash, dates) {
   const raw = new URLSearchParams(hash.replace(/^#/, '')).get('changement');

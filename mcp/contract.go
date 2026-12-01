@@ -138,6 +138,7 @@ func toolOutput(name string) map[string]any {
 		props["resultats"].MaxItems = jsonschema.Ptr(answerComparisonLimit)
 		props["resultats"].Items.Properties["sources"].MaxItems = jsonschema.Ptr(answerSourceLimit)
 		props["resultats"].Items.Properties["chiffres"].MaxItems = jsonschema.Ptr(answerFactLimit)
+		props["resultats"].Items.Properties["biographie"].MaxItems = jsonschema.Ptr(answerBiographyLimit)
 		comparison := props["resultats"].Items.Properties["comparaison"].Properties
 		comparison["etat"].Enum = []any{"position", "complement-seul", "non-documente"}
 		comparison["supplementaires"].MaxItems = jsonschema.Ptr(answerComparisonSupplementLimit)

@@ -53,6 +53,11 @@ type answerRelation struct {
 	VersionRule    string `json:"regleVersion"`
 }
 
+type answerBiographicalFact struct {
+	Text   string       `json:"texte"`
+	Source answerSource `json:"source"`
+}
+
 type answerItem struct {
 	ID         string                     `json:"id"`
 	Version    string                     `json:"versionId,omitempty"`
@@ -66,6 +71,7 @@ type answerItem struct {
 	URL        string                     `json:"url"`
 	Sources    []answerSource             `json:"sources"`
 	Facts      []answerFact               `json:"chiffres"`
+	Biography  []answerBiographicalFact   `json:"biographie,omitempty"`
 	Relation   *answerRelation            `json:"relation,omitempty"`
 	Comparison *answerCandidateComparison `json:"comparaison,omitempty"`
 }
@@ -98,6 +104,7 @@ type answerRoute struct{ title, scope, path, action string }
 
 var answerRoutes = map[string]answerRoute{
 	"breve":        {"Brèves de campagne", "Dates et sources des brèves publiées par Polradar", "/breves/", "Consulter les brèves de campagne"},
+	"candidature":  {"Candidatures suivies", "Parcours publics et statuts documentés par Polradar", "/candidats/", "Consulter les candidatures suivies"},
 	"proposition":  {"Propositions documentées", "Fiches courantes de campagne, de parti et d’orientation", "/recherche/", "Consulter le catalogue des propositions"},
 	"comparaison":  {"Comparer des propositions", "Questions et positions documentées dans la grille comparative", "/comparer/", "Ouvrir le comparateur"},
 	"source":       {"Sources et passages", "Sources associées aux fiches et catalogue documentaire", "/sources/", "Consulter le catalogue des sources"},
@@ -340,9 +347,14 @@ func (c *snapshot) answer(a answerArgs) (any, bool, error) {
 		}
 	}
 	intent := answerIntent(intentText, people, ballot)
+	if len(people) == 1 && (intent == "proposition" || intent == "source") && asksCandidateProfile(topic) {
+		intent = "candidature"
+	}
 	result := newDocumentaryAnswer(intent)
 	var err error
 	switch intent {
+	case "candidature":
+		c.answerCandidateProfile(&result, people[0], topic)
 	case "proposition", "source":
 		if handled, lookupErr := c.answerFicheFields(&result, a.Question); handled {
 			err = lookupErr

@@ -1,8 +1,11 @@
 import { expect, test } from '@playwright/test';
 import review from '../../src/data/digital-reviews.json' with { type: 'json' };
 import candidates from '../../src/data/candidates.json' with { type: 'json' };
-import history from '../../src/data/daily-updates.json' with { type: 'json' };
+import dailyUpdates from '../../src/data/daily-updates.json' with { type: 'json' };
 import editorial from '../../src/data/editorial-reviews.json' with { type: 'json' };
+import { dailyHistorySchema } from '../../src/lib/daily-updates.mjs';
+
+const history = dailyHistorySchema.parse(dailyUpdates);
 
 test('la revue numérique distingue les dossiers examinés et les textes gardent leur auteur', async ({
   page,

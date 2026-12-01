@@ -1,4 +1,4 @@
-import candidates from '../data/candidates.json';
+import candidateRows from '../data/candidates.json';
 import themes from '../data/themes.json';
 import sourceRows from '../data/sources.json';
 import documentAuthors from '../data/document-authors.json';
@@ -15,6 +15,7 @@ import versionRows from '../data/versions.json';
 import watchRows from '../data/watch.json';
 import { measureAliases } from './measure-aliases.mjs';
 import {
+  candidateSchema,
   sourceSchema,
   eventSchema,
   measureSchema,
@@ -25,6 +26,7 @@ import {
   validateDataset,
   validateFeatures,
 } from './schema.mjs';
+const candidates = candidateSchema.array().parse(candidateRows);
 const sources = sourceSchema.array().parse(sourceRows);
 const events = eventSchema.array().parse(eventRows);
 export const electionRounds = events

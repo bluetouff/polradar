@@ -1,5 +1,51 @@
 import { expect, test } from '@playwright/test';
 
+test('les filtres actifs se retirent au clavier sans perdre la requête', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  const q = 'suppression de la CSG';
+  await page.goto(
+    '/recherche/#' +
+      new URLSearchParams({ q, candidate: 'attal', type: 'territoire' }),
+  );
+  const query = page.getByRole('searchbox');
+  const filters = page.getByRole('list', { name: 'Filtres actifs' });
+  const empty = page.getByRole('heading', { name: 'Aucun résultat' });
+  await expect(empty).toBeVisible();
+  await page.getByRole('link', { name: 'Aller au contenu' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#contenu')).toBeFocused();
+  await expect(query).toHaveValue(q);
+  await expect(empty).toBeVisible();
+  await page.locator('#search-options summary').click();
+  const local = filters.getByRole('button', {
+    name: 'Retirer le filtre Données locales',
+  });
+  await local.focus();
+  await page.keyboard.press('Enter');
+  await expect(query).toBeFocused();
+  await expect(query).toHaveValue(q);
+  await expect(local).toHaveCount(0);
+  await expect(
+    filters.getByRole('button', { name: 'Retirer le filtre Gabriel Attal' }),
+  ).toBeVisible();
+  await expect(page.locator('#search-results')).toContainText('CSG');
+
+  await page.locator('#search-options summary').click();
+  await page.locator('select[name=type]').selectOption('territoire');
+  await expect(empty).toBeVisible();
+  await page
+    .getByRole('button', { name: 'Retirer les filtres', exact: true })
+    .click();
+  await expect(query).toHaveValue(q);
+  await expect(filters).toBeHidden();
+  await expect(page.locator('#search-results')).toContainText('CSG');
+  expect(
+    await page.locator('html').evaluate((node) => node.scrollWidth),
+  ).toBeLessThanOrEqual(320);
+});
+
 test('la recherche trouve les fiches dans leur thème transversal', async ({
   page,
   request,

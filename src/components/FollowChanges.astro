@@ -9,13 +9,14 @@ const { days, complete } = followJournal(dataset);
   id="depuis-hier"
   class="follow-changes"
   data-days={[...days.keys()].join(',')}
+  data-complete={String(complete)}
   aria-labelledby="since-title"
 >
   <header class="since-header">
     <div>
       <div class="since-heading">
         <Icon name="historique" />
-        <h2 id="since-title">Depuis hier</h2>
+        <h2 id="since-title">Changements récents</h2>
       </div>
       <p>
         Les mesures, rendez-vous et votes consignés dans Polradar pour votre
@@ -24,6 +25,10 @@ const { days, complete } = followJournal(dataset);
     </div>
     <fieldset>
       <legend>Période du suivi</legend>
+      <label id="since-visit-period" hidden>
+        <input type="radio" name="since-hours" value="visit" disabled />
+        Depuis votre dernière visite
+      </label>
       <label>
         <input type="radio" name="since-hours" value="24" checked />
         24 heures
@@ -50,6 +55,9 @@ const { days, complete } = followJournal(dataset);
     >
       Toute la campagne
     </button>
+    <a href="/mises-a-jour/#revue-editoriale">
+      Journal public des mises à jour
+    </a>
     <a href="#depuis-hier" id="since-return" hidden>
       Revenir à mon suivi
     </a>
@@ -62,13 +70,7 @@ const { days, complete } = followJournal(dataset);
     Afficher la suite
   </button>
   <noscript>
-    <p>
-      Le suivi personnalisé utilise JavaScript.{' '}
-      <a href="/mises-a-jour/#revue-editoriale">
-        Lire le journal public des mises à jour
-      </a>
-      .
-    </p>
+    <p>Le suivi personnalisé utilise JavaScript.</p>
   </noscript>
 </section>
 <style is:global>
@@ -109,6 +111,7 @@ const { days, complete } = followJournal(dataset);
     gap: 0.25rem;
     border: 0;
     margin: 0;
+    min-width: 0;
     padding: 0;
   }
   .since-header legend,
@@ -125,6 +128,7 @@ const { days, complete } = followJournal(dataset);
     border: 1px solid var(--line);
     padding: 0.38rem 0.58rem;
     border-radius: 0.38rem;
+    min-block-size: var(--target-size, 44px);
     cursor: pointer;
   }
   .since-header label:has(:checked) {
@@ -135,6 +139,7 @@ const { days, complete } = followJournal(dataset);
   .since-header input {
     width: 1rem;
     height: 1rem;
+    flex: none;
     accent-color: #196371;
   }
   #since-actions {

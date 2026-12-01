@@ -122,6 +122,18 @@ test('le suivi calcule 24 h et 7 jours glissants au passage à l’heure d’hiv
   assert.ok(withinWindow({ day: '2026-10-22', at: null }, week));
   assert.ok(!withinWindow({ day: week.first, at: null }, week));
   assert.equal(now - week.start, 7 * 86400000);
+  const recent = now - 60 * 60 * 1000;
+  const sinceVisit = followWindow(now, 168, recent);
+  assert.equal(sinceVisit.start, recent);
+  assert.equal(sinceVisit.usesVisit, true);
+  assert.ok(withinWindow({ day: sinceVisit.first, at: null }, sinceVisit));
+  assert.ok(!withinWindow({ day: '2026-10-24', at: null }, sinceVisit));
+  assert.ok(!withinWindow({ at: new Date(recent).toISOString() }, sinceVisit));
+  assert.ok(
+    withinWindow({ at: new Date(recent + 1).toISOString() }, sinceVisit),
+  );
+  assert.deepEqual(followWindow(now, 168, week.start - 1), week);
+  assert.deepEqual(followWindow(now, 168, now + 1), week);
   const dates = ['2026-10-25'];
   assert.deepEqual(sharedChange('#changement=2026-10-25:vote-exemple', dates), {
     day: dates[0],

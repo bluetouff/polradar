@@ -9,6 +9,87 @@ const programme =
 const locator =
   'Chapitre 2, « Reconstruire une école globale pour l’égalité et l’émancipation », point sur le nombre d’élèves par classe';
 
+test('la recherche rend le dossier et la source du statut accessibles directement', async ({
+  page,
+}) => {
+  const question = 'Biographie de Teddy Riner';
+  const url = '/candidats/riner/';
+  const proof = 'https://www.equipedefrance.com/athlete/teddy-riner';
+  const fact =
+    'Teddy Riner a remporté cinq titres olympiques jusqu’aux Jeux de Paris 2024.';
+  await page.route('**/api/v1/reponse', async (route) => {
+    expect(route.request().postDataJSON()).toEqual({ question });
+    await route.fulfill({
+      json: {
+        donnees: {
+          etat: 'documente',
+          intention: 'candidature',
+          titre: 'Teddy Riner',
+          resultats: [
+            {
+              id: 'riner',
+              titre: 'Teddy Riner',
+              statut: 'Déclarée',
+              url: 'https://polradar.fr' + url,
+              biographie: [
+                {
+                  texte: fact,
+                  source: {
+                    document: 'Équipe de France · Teddy Riner',
+                    url: proof,
+                    passage: 'Palmarès olympique',
+                  },
+                },
+              ],
+              sources: [
+                {
+                  id: 'riner-annonce-personnelle',
+                  document: 'Annonce de candidature',
+                  url: 'https://x.com/teddyriner/status/2119740524064322005',
+                },
+              ],
+            },
+          ],
+          liens: [
+            {
+              libelle: 'Voir la source du statut dans le dossier',
+              url: 'https://polradar.fr' + url + '#source-du-statut',
+            },
+          ],
+        },
+      },
+    });
+  });
+  await page.goto('/recherche/');
+  const query = page.getByRole('searchbox');
+  await query.fill(question);
+  await query.press('Enter');
+  const answer = page.locator('#answer-panel');
+  await expect(
+    answer.getByRole('heading', { name: 'Teddy Riner' }),
+  ).toBeFocused();
+  await expect(answer.getByText('Déclarée', { exact: true })).toBeVisible();
+  await expect(answer.getByText(fact, { exact: true })).toBeVisible();
+  await expect(
+    answer.getByRole('link', { name: /Équipe de France/ }),
+  ).toHaveAttribute('href', proof);
+  await expect(
+    answer.getByRole('link', { name: 'Lire la fiche' }),
+  ).toHaveAttribute('href', url);
+  await expect(
+    answer.getByRole('link', { name: /Annonce de candidature/ }),
+  ).toHaveAttribute(
+    'href',
+    'https://x.com/teddyriner/status/2119740524064322005',
+  );
+  await answer
+    .getByRole('link', { name: 'Voir la source du statut dans le dossier' })
+    .click();
+  await expect(
+    page.locator('#source-du-statut').getByRole('link').first(),
+  ).toBeVisible();
+});
+
 test('la demande explicite conserve le lien versionné et le passage vérifiable', async ({
   page,
   baseURL,

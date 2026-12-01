@@ -59,6 +59,17 @@ export const sourceSchema = z.object({
   watch: z.boolean().optional(),
   checked: dateSchema,
 });
+export const sourceRefSchema = z.object({
+  sourceId: idSchema,
+  locator: z.string().min(1).max(1000),
+  fragment: z
+    .string()
+    .max(500)
+    .regex(
+      /^(?:(?:page=|proposition-)[1-9]\d{0,3}|:~:text=(?:[A-Za-z0-9._~]|%[0-9A-F]{2})+)$/,
+    )
+    .optional(),
+});
 export const candidateSchema = z.object({
   id: idSchema,
   name: text,
@@ -67,6 +78,16 @@ export const candidateSchema = z.object({
   status: text,
   note: text,
   statusSource: idSchema,
+  biography: z
+    .array(
+      z.strictObject({
+        text: z.string().trim().min(1).max(360),
+        reference: sourceRefSchema,
+      }),
+    )
+    .min(1)
+    .max(3)
+    .optional(),
   programmeReview: z
     .object({
       checked: dateSchema,
@@ -180,17 +201,6 @@ export const pollSchema = z.object({
   uncertainty: text,
 });
 
-export const sourceRefSchema = z.object({
-  sourceId: idSchema,
-  locator: z.string().min(1).max(1000),
-  fragment: z
-    .string()
-    .max(500)
-    .regex(
-      /^(?:(?:page=|proposition-)[1-9]\d{0,3}|:~:text=(?:[A-Za-z0-9._~]|%[0-9A-F]{2})+)$/,
-    )
-    .optional(),
-});
 export const metricSchema = z.object({
   key: idSchema,
   label: text,
@@ -506,6 +516,12 @@ export function validateDataset(dataset) {
       errors.push(`${candidate.id}: retrait futur`);
     if (!sourceIds.has(candidate.statusSource))
       errors.push(`${candidate.id}: statut sans source existante`);
+    if (
+      candidate.biography?.some(
+        ({ reference }) => !sourceIds.has(reference.sourceId),
+      )
+    )
+      errors.push(`${candidate.id}: parcours sans source existante`);
     if (candidate.programmeReview) {
       const { checked, sources } = candidate.programmeReview;
       if (

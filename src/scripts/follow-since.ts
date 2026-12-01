@@ -8,6 +8,7 @@ import {
 import { el, anchor, corpus } from './ui';
 
 type Prefs = { candidates: string[]; themes: string[] };
+type Period = '24' | '168' | 'visit';
 function statePanel(side: 'before' | 'after', state: ChangeState | null) {
   const panel = el('section', undefined, 'change-side change-' + side);
   panel.append(el('h4', side === 'before' ? 'Avant' : 'Après'));
@@ -89,7 +90,10 @@ function changeCard(row: Change, names: Map<string, string>) {
   card.append(states, links);
   return card;
 }
-export function mountChangeFeed(names: Map<string, string>) {
+export function mountChangeFeed(
+  names: Map<string, string>,
+  recordVisit: () => void,
+) {
   let byVersion: Map<string, Change> | undefined;
   async function expand(entries: (Change | string)[], day: string) {
     const hasReferences = entries.some((entry) => typeof entry === 'string');
@@ -120,10 +124,13 @@ export function mountChangeFeed(names: Map<string, string>) {
     status = document.getElementById('since-status')!;
   const all = document.querySelector<HTMLButtonElement>('#since-all')!,
     more = document.querySelector<HTMLButtonElement>('#since-more')!,
-    back = document.getElementById('since-return')!;
+    back = document.getElementById('since-return')!,
+    visitOption = document.getElementById('since-visit-period')!,
+    inputs = root.querySelectorAll<HTMLInputElement>('input[name=since-hours]');
   const cache = new Map<string, Promise<Change[]>>();
-  let prefs: Prefs = { candidates: [], themes: [] },
-    period = 24,
+  let prefs: Prefs | undefined,
+    previousVisit: number | null = null,
+    period: Period = '24',
     limit = 6,
     generation = 0,
     everyone = false;
@@ -155,10 +162,23 @@ export function mountChangeFeed(names: Map<string, string>) {
     more.hidden = shown.length <= limit;
   }
   async function render() {
+    if (!prefs) return;
+    const { candidates, themes } = prefs;
     const turn = ++generation,
       shared = sharedChange(location.hash, dates);
-    const selection = prefs.candidates.length + prefs.themes.length;
-    const range = followWindow(Date.now(), period);
+    const selection = candidates.length + themes.length;
+    const now = Date.now();
+    const canUseVisit =
+      selection > 0 &&
+      previousVisit !== null &&
+      previousVisit <= now &&
+      !everyone;
+    const activePeriod = period === 'visit' && !canUseVisit ? '24' : period;
+    const visitRange = followWindow(now, 168, previousVisit);
+    const range =
+      activePeriod === 'visit'
+        ? visitRange
+        : followWindow(now, Number(activePeriod));
     cards.replaceChildren();
     shown = [];
     more.hidden = true;
@@ -166,10 +186,12 @@ export function mountChangeFeed(names: Map<string, string>) {
     all.hidden = Boolean(shared);
     all.setAttribute('aria-pressed', String(everyone));
     all.textContent = everyone ? 'Afficher mon suivi' : 'Toute la campagne';
-    for (const input of root.querySelectorAll<HTMLInputElement>(
-      'input[name=since-hours]',
-    ))
-      input.disabled = Boolean(shared);
+    visitOption.hidden = !canUseVisit;
+    for (const input of inputs) {
+      input.disabled =
+        Boolean(shared) || (input.value === 'visit' && !canUseVisit);
+      input.checked = input.value === activePeriod;
+    }
     if (shared && !shared.day) {
       status.textContent = 'Ce lien ne correspond à aucun changement publié.';
       return;
@@ -192,8 +214,8 @@ export function mountChangeFeed(names: Map<string, string>) {
             (row) =>
               withinWindow(row, range) &&
               (everyone ||
-                prefs.candidates.includes(row.candidate) ||
-                row.themes.some((t) => prefs.themes.includes(t))),
+                candidates.includes(row.candidate) ||
+                row.themes.some((t) => themes.includes(t))),
           );
       shown.sort(
         (a, b) =>
@@ -203,6 +225,17 @@ export function mountChangeFeed(names: Map<string, string>) {
           a.id.localeCompare(b.id),
       );
       const count = shown.length;
+      const includesUndatedHours =
+        range.usesVisit &&
+        shown.some((row) => row.day === range.first && !row.at);
+      const periodLabel =
+        activePeriod === 'visit'
+          ? range.usesVisit
+            ? ' depuis votre dernière visite.'
+            : ' sur les 7 derniers jours. Votre dernière visite est plus ancienne.'
+          : activePeriod === '24'
+            ? ' sur les dernières 24 heures.'
+            : ' sur les 7 derniers jours.';
       status.textContent = shared
         ? count
           ? 'Changement partagé.'
@@ -211,11 +244,18 @@ export function mountChangeFeed(names: Map<string, string>) {
             ? count + ' changement' + (count > 1 ? 's' : '')
             : 'Aucun changement') +
           (everyone ? ' pour toute la campagne' : ' dans votre sélection') +
-          ' sur ' +
-          (period === 24
-            ? 'les dernières 24 heures.'
-            : 'les 7 derniers jours.');
+          periodLabel +
+          (includesUndatedHours
+            ? ' Les éléments du jour de votre visite dont l’heure est inconnue sont inclus.'
+            : '');
       appendCards(0);
+      if (
+        !shared &&
+        !everyone &&
+        root.dataset.complete === 'true' &&
+        (previousVisit === null || range.start <= visitRange.start)
+      )
+        recordVisit();
     } catch {
       if (turn === generation)
         status.textContent =
@@ -232,11 +272,10 @@ export function mountChangeFeed(names: Map<string, string>) {
     limit += 6;
     appendCards(previous);
   });
-  for (const input of root.querySelectorAll<HTMLInputElement>(
-    'input[name=since-hours]',
-  ))
+  for (const input of inputs)
     input.addEventListener('change', () => {
-      period = input.value === '168' ? 168 : 24;
+      period =
+        input.value === '168' || input.value === 'visit' ? input.value : '24';
       limit = 6;
       void render();
     });
@@ -252,8 +291,15 @@ export function mountChangeFeed(names: Map<string, string>) {
   });
   if (location.hash.startsWith('#changement='))
     root.scrollIntoView({ block: 'start' });
-  return (value: Prefs) => {
+  return (value: Prefs, visit: number | null) => {
+    if (
+      !prefs &&
+      visit !== null &&
+      (value.candidates.length || value.themes.length)
+    )
+      period = 'visit';
     prefs = value;
+    previousVisit = visit;
     everyone = false;
     limit = 6;
     void render();

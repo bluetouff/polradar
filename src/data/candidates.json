@@ -6,7 +6,23 @@
     "color": "#8fa7b8",
     "status": "Déclarée",
     "note": "Candidature recensée dans le panorama de LCP actualisé le 14 novembre 2026.",
-    "statusSource": "lcp-candidatures-novembre"
+    "statusSource": "lcp-candidatures-novembre",
+    "biography": [
+      {
+        "text": "En 2017, Lutte ouvrière la présentait comme enseignante dans un lycée d’Aubervilliers.",
+        "reference": {
+          "sourceId": "parcours-arthaud-1",
+          "locator": "Premier paragraphe, sur son activité d’enseignante"
+        }
+      },
+      {
+        "text": "Elle s’est présentée à l’élection présidentielle de 2022.",
+        "reference": {
+          "sourceId": "parcours-arthaud-2",
+          "locator": "Résultats au premier tour, ligne Nathalie Arthaud"
+        }
+      }
+    ]
   },
   {
     "id": "asselineau",
@@ -19,7 +35,16 @@
     "programmeReview": {
       "checked": "2026-11-24",
       "sources": ["asselineau-discours-rentree-2026", "upr"]
-    }
+    },
+    "biography": [
+      {
+        "text": "François Asselineau a travaillé à l’Inspection générale des finances et a fondé l’Union populaire républicaine en 2007.",
+        "reference": {
+          "sourceId": "parcours-asselineau-1",
+          "locator": "Un parcours académique et administratif d’élite et La naissance de l’UPR et le combat pour le « Frexit »"
+        }
+      }
+    ]
   },
   {
     "id": "attal",
@@ -28,7 +53,16 @@
     "color": "#64b8ad",
     "status": "Déclarée",
     "note": "Programme construit autour de quatre chantiers et des dettes publique et écologique.",
-    "statusSource": "lcp"
+    "statusSource": "lcp",
+    "biography": [
+      {
+        "text": "Élu député des Hauts-de-Seine en 2017, Gabriel Attal a été ministre de l’Éducation nationale de juillet 2023 à janvier 2024, puis Premier ministre de janvier à septembre 2024.",
+        "reference": {
+          "sourceId": "parcours-attal-1",
+          "locator": "Biographie rapide"
+        }
+      }
+    ]
   },
   {
     "id": "bascunana",
@@ -49,7 +83,23 @@
         "pic-manifeste",
         "pic-journal"
       ]
-    }
+    },
+    "biography": [
+      {
+        "text": "Frédéric Bascuñana a lancé Monster France et a exercé des fonctions de direction chez Monster Worldwide, selon sa notice publiée par l’association EFFORST.",
+        "reference": {
+          "sourceId": "parcours-bascunana-1",
+          "locator": "Notice d’auteur, paragraphe « Frédéric Bascuñana en quelques mots »."
+        }
+      },
+      {
+        "text": "Le Pari de l’intelligence collective le présente comme son fondateur et comme rédacteur en chef du média Politoscope.",
+        "reference": {
+          "sourceId": "pic-presse",
+          "locator": "Section « Le fondateur », premier paragraphe."
+        }
+      }
+    ]
   },
   {
     "id": "batho",
@@ -58,7 +108,23 @@
     "color": "#8fa7b8",
     "status": "Investie par son parti",
     "note": "La 15ᵉ convention nationale de Génération Écologie a investi Delphine Batho pour l’élection présidentielle de 2027.",
-    "statusSource": "batho-investiture-ge"
+    "statusSource": "batho-investiture-ge",
+    "biography": [
+      {
+        "text": "Delphine Batho a été élue pour la première fois députée de la 2e circonscription des Deux-Sèvres en 2007.",
+        "reference": {
+          "sourceId": "parcours-batho-1",
+          "locator": "Fonctions à l’Assemblée nationale, rubrique Mandat, XIIIe législature"
+        }
+      },
+      {
+        "text": "Elle a été ministre de l’Écologie, du Développement durable et de l’Énergie de juin 2012 à juillet 2013.",
+        "reference": {
+          "sourceId": "parcours-batho-2",
+          "locator": "Gouvernement Ayrault II, ligne Delphine Batho"
+        }
+      }
+    ]
   },
   {
     "id": "becht",
@@ -71,7 +137,16 @@
     "programmeReview": {
       "checked": "2026-11-25",
       "sources": ["becht-cinq-refondations"]
-    }
+    },
+    "biography": [
+      {
+        "text": "Olivier Becht a été maire de Rixheim, puis élu député du Haut-Rhin en 2017. Il a occupé le poste de ministre délégué chargé du Commerce extérieur, de l’Attractivité et des Français de l’étranger de juillet 2022 à janvier 2024.",
+        "reference": {
+          "sourceId": "parcours-becht-1",
+          "locator": "Précédentes fonctions gouvernementales et Biographie, rubrique Parcours professionnel"
+        }
+      }
+    ]
   },
   {
     "id": "billetdoux",
@@ -87,7 +162,16 @@
         "billetdoux-declaration-2027",
         "billetdoux-declaration-linkedin"
       ]
-    }
+    },
+    "biography": [
+      {
+        "text": "Augustin Billetdoux a travaillé comme conseiller d’élu à l’Assemblée nationale au sein du groupe écologiste, selon sa notice d’auteur. Il a publié le roman Le Messie du peuple chauve en 2012.",
+        "reference": {
+          "sourceId": "parcours-billetdoux-1",
+          "locator": "Notice biographique, paragraphes sur son travail à l’Assemblée et son premier roman."
+        }
+      }
+    ]
   },
   {
     "id": "bonnal",
@@ -104,7 +188,16 @@
         "bonnal-notice-auteur",
         "bonnal-billet-frexit-2024"
       ]
-    }
+    },
+    "biography": [
+      {
+        "text": "Sébastien Bonnal est l’auteur du manifeste Un chemin. Sa notice chez Librinova indique qu’il a travaillé dans la banque d’entreprises et dans la fonction publique européenne, dans le domaine des assurances.",
+        "reference": {
+          "sourceId": "bonnal-notice-auteur",
+          "locator": "Section « Sébastien BONNAL », paragraphes sur son parcours et son manifeste."
+        }
+      }
+    ]
   },
   {
     "id": "bouamrane",
@@ -125,7 +218,16 @@
         "bouamrane-la-provence-tour-france-2026-07-18",
         "bouamrane-manifeste-2027"
       ]
-    }
+    },
+    "biography": [
+      {
+        "text": "Maire de Saint-Ouen-sur-Seine, Karim Bouamrane a conduit la liste arrivée en tête des élections municipales de mars 2026 dans la commune.",
+        "reference": {
+          "sourceId": "parcours-bouamrane-1",
+          "locator": "Premier paragraphe sur les résultats des élections municipales et signature du maire"
+        }
+      }
+    ]
   },
   {
     "id": "branco",
@@ -138,7 +240,16 @@
     "programmeReview": {
       "checked": "2026-11-25",
       "sources": ["branco-voie-pdf"]
-    }
+    },
+    "biography": [
+      {
+        "text": "Auteur de l’essai Crépuscule, Juan Branco a prêté serment au barreau de Paris en 2017, selon sa biographie de campagne.",
+        "reference": {
+          "sourceId": "branco-presentation",
+          "locator": "Introduction et entrée Barreau de Paris dans le parcours"
+        }
+      }
+    ]
   },
   {
     "id": "cheve",
@@ -155,7 +266,16 @@
         "cheve-remontee-citoyenne",
         "cheve-remontee-feuille-de-route"
       ]
-    }
+    },
+    "biography": [
+      {
+        "text": "Joël Chevé se présente comme masseur-kinésithérapeute et dirigeant de La France adulte dans une lettre publiée par son mouvement.",
+        "reference": {
+          "sourceId": "parcours-cheve-1",
+          "locator": "Page 4 du PDF, présentation « Qui suis-je ? »."
+        }
+      }
+    ]
   },
   {
     "id": "collovati",
@@ -164,7 +284,16 @@
     "color": "#8fa7b8",
     "status": "Déclarée",
     "note": "Le site de campagne présente des propositions thématiques en cours de développement, notamment sur le travail, les retraites et le logement.",
-    "statusSource": "collovati-projet-2027"
+    "statusSource": "collovati-projet-2027",
+    "biography": [
+      {
+        "text": "Christian Collovati indique avoir servi vingt-cinq ans dans la Marine nationale comme officier marinier et sous-marinier. Il dit avoir obtenu une licence de mathématiques à l’Université de Bretagne occidentale.",
+        "reference": {
+          "sourceId": "collovati-projet-2027",
+          "locator": "Section « Brève Biographie du candidat Christian Collovati »."
+        }
+      }
+    ]
   },
   {
     "id": "delmur",
@@ -173,7 +302,23 @@
     "color": "#8fa7b8",
     "status": "Déclarée",
     "note": "Le parti As de Cœur a officialisé le 5 septembre 2025 la candidature de sa présidente Mélody Delmur à l’élection de 2027.",
-    "statusSource": "delmur-candidature-as-de-coeur"
+    "statusSource": "delmur-candidature-as-de-coeur",
+    "biography": [
+      {
+        "text": "Mélody Delmur se présente comme actrice et réalisatrice dans un entretien accordé à Centre Presse Aveyron.",
+        "reference": {
+          "sourceId": "parcours-delmur-1",
+          "locator": "Dans les premiers paragraphes, déclaration de Mélody Delmur sur son parcours artistique."
+        }
+      },
+      {
+        "text": "Le parti As de Cœur présente Mélody Delmur comme sa présidente et sa secrétaire.",
+        "reference": {
+          "sourceId": "parcours-delmur-2",
+          "locator": "Section « Les représentants du Parti As de Cœur », ligne Mélody Delmur."
+        }
+      }
+    ]
   },
   {
     "id": "dubuisson",
@@ -186,7 +331,16 @@
     "programmeReview": {
       "checked": "2026-11-25",
       "sources": ["dubuisson-projet-presidentiel", "dubuisson-ce-qui-change"]
-    }
+    },
+    "biography": [
+      {
+        "text": "Emmanuel Dubuisson a cofondé Onoriskoza. En juin 2025, il a présenté au média uruguayen Caras y Caretas un projet de campus de formation en Uruguay, alors en phase exploratoire.",
+        "reference": {
+          "sourceId": "parcours-dubuisson-1",
+          "locator": "Présentation et section « Una visión forjada en la adversidad »."
+        }
+      }
+    ]
   },
   {
     "id": "dupont-aignan",
@@ -208,7 +362,16 @@
         "dlf-instruction-publique",
         "dlf-projet-ia"
       ]
-    }
+    },
+    "biography": [
+      {
+        "text": "Nicolas Dupont-Aignan a représenté la 8e circonscription de l’Essonne à l’Assemblée nationale de 1997 à 2024.",
+        "reference": {
+          "sourceId": "parcours-dupont-aignan-1",
+          "locator": "Fonctions à l’Assemblée nationale, rubrique Mandat, de la XIe à la XVIe législature"
+        }
+      }
+    ]
   },
   {
     "id": "durif",
@@ -217,7 +380,16 @@
     "color": "#8fa7b8",
     "status": "Déclarée",
     "note": "Les premiers axes du programme « Zéro Défaut » ont été publiés le 15 septembre 2026. Le site ELVITA indique que le programme complet est en rédaction.",
-    "statusSource": "durif-elvita-programme-2027"
+    "statusSource": "durif-elvita-programme-2027",
+    "biography": [
+      {
+        "text": "Sylvain Durif s’est fait connaître par ses interventions médiatiques à Bugarach en 2012. En décembre 2016, il a annoncé dans une vidéo son intention de se présenter à la présidentielle de 2017.",
+        "reference": {
+          "sourceId": "parcours-durif-1",
+          "locator": "Chapeau et deux premiers paragraphes."
+        }
+      }
+    ]
   },
   {
     "id": "egger",
@@ -226,7 +398,16 @@
     "color": "#8fa7b8",
     "status": "Déclarée",
     "note": "Candidature recensée dans le panorama de LCP actualisé le 14 novembre 2026.",
-    "statusSource": "lcp-candidatures-novembre"
+    "statusSource": "lcp-candidatures-novembre",
+    "biography": [
+      {
+        "text": "L’université Erasmus de Rotterdam présente Clara Egger comme enseignante-chercheuse en gouvernance mondiale. Ses recherches portent notamment sur les politiques de gestion des crises.",
+        "reference": {
+          "sourceId": "parcours-egger-1",
+          "locator": "Biography, premier paragraphe"
+        }
+      }
+    ]
   },
   {
     "id": "glucksmann",
@@ -248,7 +429,23 @@
         "ps-projet-refaire-societe",
         "ps-projet-agriculture-nature"
       ]
-    }
+    },
+    "biography": [
+      {
+        "text": "Essayiste et cofondateur de Place publique en 2018, Raphaël Glucksmann a été élu député européen en 2019, puis réélu en 2024.",
+        "reference": {
+          "sourceId": "parcours-glucksmann-1",
+          "locator": "Biographie, paragraphes sur la création de Place publique et les élections européennes de 2019 et 2024"
+        }
+      },
+      {
+        "text": "Au Parlement européen, Raphaël Glucksmann a présidé deux commissions spéciales sur les ingérences étrangères entre 2020 et 2023.",
+        "reference": {
+          "sourceId": "parcours-glucksmann-2",
+          "locator": "Rubrique « Chair », nominations des 23 septembre 2020 et 12 mai 2022."
+        }
+      }
+    ]
   },
   {
     "id": "herlin",
@@ -257,7 +454,23 @@
     "color": "#8fa7b8",
     "status": "Déclarée",
     "note": "Philippe Herlin a annoncé sa candidature le 1er mai 2026. Il publie sur son site un programme économique et un volet régalien.",
-    "statusSource": "herlin-declaration"
+    "statusSource": "herlin-declaration",
+    "biography": [
+      {
+        "text": "Philippe Herlin a soutenu en 2012 au Conservatoire national des arts et métiers une thèse de sciences de gestion sur le modèle classique de la finance.",
+        "reference": {
+          "sourceId": "parcours-herlin-1",
+          "locator": "Champs auteur, discipline, date de soutenance et établissement."
+        }
+      },
+      {
+        "text": "Il a publié aux Éditions Eyrolles plusieurs ouvrages sur les banques, le pouvoir d’achat et les cryptomonnaies.",
+        "reference": {
+          "sourceId": "parcours-herlin-2",
+          "locator": "Notice biographique et catalogue des livres de Philippe Herlin."
+        }
+      }
+    ]
   },
   {
     "id": "kazib",
@@ -266,7 +479,16 @@
     "color": "#8fa7b8",
     "status": "Déclarée",
     "note": "Candidature recensée dans le panorama de LCP actualisé le 14 novembre 2026.",
-    "statusSource": "lcp-candidatures-novembre"
+    "statusSource": "lcp-candidatures-novembre",
+    "biography": [
+      {
+        "text": "Révolution Permanente présente Anasse Kazib comme cheminot et militant syndical.",
+        "reference": {
+          "sourceId": "kazib-rp-editorial-lancement-20260601",
+          "locator": "Paragraphe commençant par « C’est tout cela que Anasse Kazib »"
+        }
+      }
+    ]
   },
   {
     "id": "labib",
@@ -275,7 +497,23 @@
     "color": "#8fa7b8",
     "status": "Déclarée",
     "note": "Candidature recensée dans le panorama de LCP actualisé le 14 novembre 2026.",
-    "statusSource": "lcp-candidatures-novembre"
+    "statusSource": "lcp-candidatures-novembre",
+    "biography": [
+      {
+        "text": "Selma Labib se présentait comme conductrice de bus sur le site de sa campagne pour les européennes de 2024.",
+        "reference": {
+          "sourceId": "parcours-labib-1",
+          "locator": "Présentation à la première personne, premier paragraphe"
+        }
+      },
+      {
+        "text": "Elle y a conduit la liste « Pour un monde sans frontières ni patrons, urgence révolution ! ».",
+        "reference": {
+          "sourceId": "parcours-labib-2",
+          "locator": "Liste des candidatures en France entière, première ligne"
+        }
+      }
+    ]
   },
   {
     "id": "lalanne",
@@ -284,7 +522,23 @@
     "color": "#8fa7b8",
     "status": "Déclarée",
     "note": "Le site de sa campagne publie un projet qui couvre notamment les institutions, la fiscalité et la place de la France en Europe.",
-    "statusSource": "lalanne-projet-2027"
+    "statusSource": "lalanne-projet-2027",
+    "biography": [
+      {
+        "text": "Francis Lalanne est auteur-compositeur-interprète de chanson française.",
+        "reference": {
+          "sourceId": "parcours-lalanne-1",
+          "locator": "Notice d’autorité, ligne consacrée à l’activité artistique."
+        }
+      },
+      {
+        "text": "Il a mené la liste Alliance jaune aux élections européennes de 2019.",
+        "reference": {
+          "sourceId": "parcours-lalanne-2",
+          "locator": "Page 4 du PDF, notice du compte de la liste « Alliance jaune, la révolte par le vote »."
+        }
+      }
+    ]
   },
   {
     "id": "lassalle",
@@ -301,7 +555,16 @@
         "lassalle-ici-bearn-juillet",
         "lassalle-profession-de-foi-2022"
       ]
-    }
+    },
+    "biography": [
+      {
+        "text": "Jean Lassalle a représenté la 4e circonscription des Pyrénées-Atlantiques à l’Assemblée nationale de 2002 à 2022.",
+        "reference": {
+          "sourceId": "parcours-lassalle-1",
+          "locator": "Fonctions à l’Assemblée nationale, rubrique Mandat, de la XIIe à la XVe législature"
+        }
+      }
+    ]
   },
   {
     "id": "legendre",
@@ -310,7 +573,23 @@
     "color": "#8fa7b8",
     "status": "Déclarée",
     "note": "Candidat du mouvement À nous maintenant. Son projet aborde les référendums, les finances publiques et la revitalisation des territoires.",
-    "statusSource": "legendre-projet-2027"
+    "statusSource": "legendre-projet-2027",
+    "biography": [
+      {
+        "text": "Jean-François Legendre est un ancien chef d’entreprise, selon le portrait que lui consacre Le Parisien.",
+        "reference": {
+          "sourceId": "parcours-legendre-1",
+          "locator": "Encadré « Jean-François Legendre », premier paragraphe."
+        }
+      },
+      {
+        "text": "Il porte le mouvement À nous maintenant et signe le manifeste qui présente son projet.",
+        "reference": {
+          "sourceId": "legendre-projet-2027",
+          "locator": "Sections « La stratégie » et « Jean-François Legendre »."
+        }
+      }
+    ]
   },
   {
     "id": "lepen",
@@ -332,7 +611,23 @@
         "rn-lettre-logement-2026",
         "groupe-rn-contre-budget-2027"
       ]
-    }
+    },
+    "biography": [
+      {
+        "text": "Marine Le Pen a été élue députée de la 11e circonscription du Pas-de-Calais en 2017, puis réélue en 2022 et en 2024.",
+        "reference": {
+          "sourceId": "parcours-lepen-1",
+          "locator": "Page 73, notice de Marine Le Pen"
+        }
+      },
+      {
+        "text": "Elle a atteint le second tour de l’élection présidentielle en 2022.",
+        "reference": {
+          "sourceId": "parcours-arthaud-2",
+          "locator": "Résultats au second tour, ligne Marine Le Pen"
+        }
+      }
+    ]
   },
   {
     "id": "lisnard",
@@ -354,7 +649,23 @@
         "lisnard-health",
         "nouvelle-energie-agriculture-2027"
       ]
-    }
+    },
+    "biography": [
+      {
+        "text": "David Lisnard a entamé son troisième mandat de maire de Cannes en mars 2026.",
+        "reference": {
+          "sourceId": "parcours-lisnard-1",
+          "locator": "Introduction, réélection et installation du Conseil municipal"
+        }
+      },
+      {
+        "text": "Il a été élu à la présidence de l’Association des maires de France en 2021.",
+        "reference": {
+          "sourceId": "parcours-lisnard-2",
+          "locator": "Résultats de l’élection à la présidence, communiqué du 17 novembre 2021"
+        }
+      }
+    ]
   },
   {
     "id": "marchal",
@@ -367,7 +678,16 @@
     "programmeReview": {
       "checked": "2026-11-25",
       "sources": ["marchal-document-travail-2027"]
-    }
+    },
+    "biography": [
+      {
+        "text": "Nicolas Marchal publie un document de travail pour la présidentielle de 2027, où il présente ses orientations sur les finances publiques et le rôle de l’État.",
+        "reference": {
+          "sourceId": "marchal-document-travail-2027",
+          "locator": "Page 1 du PDF, titre et sections « Vision » et « Finances et dette »."
+        }
+      }
+    ]
   },
   {
     "id": "markovic",
@@ -380,7 +700,23 @@
     "programmeReview": {
       "checked": "2026-11-24",
       "sources": ["markovic-entretien-tf1-2026", "animaliste-markovic-2026"]
-    }
+    },
+    "biography": [
+      {
+        "text": "Mira Markovic a cofondé le Parti animaliste en 2016.",
+        "reference": {
+          "sourceId": "animaliste-markovic-2026",
+          "locator": "Premier paragraphe biographique du communiqué du 2 octobre 2026."
+        }
+      },
+      {
+        "text": "En juillet 2020, elle reçoit sous le nom de Douchka Markovic la délégation à la condition animale auprès du maire du 18ᵉ arrondissement de Paris. L’arrêté la désigne aussi comme conseillère de Paris.",
+        "reference": {
+          "sourceId": "parcours-markovic-2",
+          "locator": "Page 68 du PDF, arrêté n° 18.2020.29, article premier."
+        }
+      }
+    ]
   },
   {
     "id": "mathieu",
@@ -389,7 +725,16 @@
     "color": "#8fa7b8",
     "status": "Déclarée",
     "note": "Propose une présidence de transition et une nouvelle Constitution rédigée par une convention citoyenne tirée au sort.",
-    "statusSource": "mathieu-projet-2027"
+    "statusSource": "mathieu-projet-2027",
+    "biography": [
+      {
+        "text": "Benoît Mathieu est ingénieur de formation et a enseigné. Il raconte sur son site avoir entrepris un tour de France à vélo pour rencontrer les maires.",
+        "reference": {
+          "sourceId": "mathieu-page-candidat",
+          "locator": "Présentation personnelle et section « Pourquoi un tour de France à vélo »."
+        }
+      }
+    ]
   },
   {
     "id": "melenchon",
@@ -411,7 +756,23 @@
         "lfi-climate",
         "melenchon-programme-16"
       ]
-    }
+    },
+    "biography": [
+      {
+        "text": "Jean-Luc Mélenchon a représenté l’Essonne au Sénat de 1986 à 2000, puis de 2004 à 2010.",
+        "reference": {
+          "sourceId": "parcours-melenchon-1",
+          "locator": "Rubrique Élection"
+        }
+      },
+      {
+        "text": "Il a ensuite siégé à l’Assemblée nationale comme député des Bouches-du-Rhône de 2017 à 2022.",
+        "reference": {
+          "sourceId": "parcours-melenchon-2",
+          "locator": "Fonctions à l’Assemblée nationale, rubrique Mandat, XVe législature"
+        }
+      }
+    ]
   },
   {
     "id": "mikolajczak",
@@ -420,7 +781,16 @@
     "color": "#8fa7b8",
     "status": "Déclarée",
     "note": "Candidature recensée dans le panorama de LCP actualisé le 14 novembre 2026.",
-    "statusSource": "lcp-candidatures-novembre"
+    "statusSource": "lcp-candidatures-novembre",
+    "biography": [
+      {
+        "text": "Ingénieur diplômé de l’ICAM de Lille, Antoine Mikolajczak a travaillé sur des projets locaux d’énergies renouvelables, selon Équinoxe. Le parti indique qu’il a ensuite animé son groupe local du 5ᵉ arrondissement de Paris.",
+        "reference": {
+          "sourceId": "parcours-mikolajczak-1",
+          "locator": "Paragraphes sur son diplôme, les projets d’énergie et son engagement local."
+        }
+      }
+    ]
   },
   {
     "id": "mlekuz",
@@ -429,7 +799,23 @@
     "color": "#8fa7b8",
     "status": "Déclarée",
     "note": "Porte le projet de Trajectoire pour une assemblée constituante tirée au sort et un référendum sur la nouvelle Constitution.",
-    "statusSource": "mlekuz-programme-2027"
+    "statusSource": "mlekuz-programme-2027",
+    "biography": [
+      {
+        "text": "Manolo Mlekuz raconte avoir milité au Parti socialiste, effectué un stage à La France insoumise puis participé à la campagne du Nouveau Front populaire en Seine-Saint-Denis.",
+        "reference": {
+          "sourceId": "parcours-mlekuz-1",
+          "locator": "Présentation de Manolo Mlekuz, premier paragraphe."
+        }
+      },
+      {
+        "text": "En 2026, il a entrepris une tournée auprès des maires pour recueillir des parrainages, suivie par BFMTV lors d’un rendez-vous près d’Orléans.",
+        "reference": {
+          "sourceId": "parcours-mlekuz-2",
+          "locator": "Description de la vidéo, paragraphe sur la tournée et le rendez-vous filmé."
+        }
+      }
+    ]
   },
   {
     "id": "philippe",
@@ -451,7 +837,16 @@
         "philippe-business",
         "philippe-budget"
       ]
-    }
+    },
+    "biography": [
+      {
+        "text": "Élu maire du Havre pour la première fois en 2010, Édouard Philippe a été Premier ministre de mai 2017 à juillet 2020.",
+        "reference": {
+          "sourceId": "parcours-philippe-1",
+          "locator": "Biographie, dates du mandat à Matignon et première élection au Havre"
+        }
+      }
+    ]
   },
   {
     "id": "philippot",
@@ -468,7 +863,16 @@
         "philippot-lettre-parrainage-2025",
         "philippot-tract-ukraine-defense"
       ]
-    }
+    },
+    "biography": [
+      {
+        "text": "Florian Philippot a siégé au Parlement européen de 2014 à 2019. Au cours de ce mandat, son affiliation nationale passe du Front national aux Patriotes en octobre 2017.",
+        "reference": {
+          "sourceId": "parcours-philippot-1",
+          "locator": "Partis nationaux"
+        }
+      }
+    ]
   },
   {
     "id": "platret",
@@ -477,7 +881,16 @@
     "color": "#8fa7b8",
     "status": "Déclarée",
     "note": "Gilles Platret a annoncé sa candidature en octobre 2026. Il a participé le 6 novembre à l’émission À vous de le dire de Sud Radio en qualité de candidat à la présidentielle.",
-    "statusSource": "platret-sudradio-2026-11-06"
+    "statusSource": "platret-sudradio-2026-11-06",
+    "biography": [
+      {
+        "text": "Gilles Platret a exercé la fonction de maire de Chalon-sur-Saône. Il a travaillé comme journaliste au Journal de Saône-et-Loire de 2003 à 2006.",
+        "reference": {
+          "sourceId": "parcours-platret-1",
+          "locator": "Expérience"
+        }
+      }
+    ]
   },
   {
     "id": "polony",
@@ -495,7 +908,23 @@
         "polony-cahier-doleances",
         "polony-declaration"
       ]
-    }
+    },
+    "biography": [
+      {
+        "text": "Natacha Polony a enseigné avant de devenir journaliste en 2002.",
+        "reference": {
+          "sourceId": "parcours-polony-1",
+          "locator": "Présentation de l’intervenante"
+        }
+      },
+      {
+        "text": "Elle a quitté la direction de la rédaction de Marianne en décembre 2024.",
+        "reference": {
+          "sourceId": "parcours-polony-2",
+          "locator": "Annonce du départ, 19 décembre 2024"
+        }
+      }
+    ]
   },
   {
     "id": "retailleau",
@@ -504,7 +933,16 @@
     "color": "#8c9cde",
     "status": "Investi par son parti",
     "note": "Projet détaillé par thème ; propositions sur les retraites et l’immigration désormais publiées.",
-    "statusSource": "retailleau-designation-lr"
+    "statusSource": "retailleau-designation-lr",
+    "biography": [
+      {
+        "text": "Bruno Retailleau a présidé le groupe Les Républicains au Sénat et le conseil régional des Pays de la Loire. Il a occupé le ministère de l’Intérieur en 2024 et en 2025.",
+        "reference": {
+          "sourceId": "parcours-retailleau-1",
+          "locator": "Fonctions et parcours"
+        }
+      }
+    ]
   },
   {
     "id": "revillon-apreval",
@@ -521,7 +959,16 @@
         "revillon-apreval-communique",
         "revillon-apreval-presentation-revodemo"
       ]
-    }
+    },
+    "biography": [
+      {
+        "text": "Rémi Revillon d’Apreval se présente comme le concepteur d’ODANIE, un outil de vote direct et de délégation révocable. Son site indique que le collectif citoyen REVODEMO soutient son initiative.",
+        "reference": {
+          "sourceId": "revillon-apreval-declaration",
+          "locator": "Présentation et déclaration du 8 novembre 2026"
+        }
+      }
+    ]
   },
   {
     "id": "riner",
@@ -543,7 +990,16 @@
         "riner-lcp-orientations-novembre",
         "riner-lci-ukraine-manche-2026-11-26"
       ]
-    }
+    },
+    "biography": [
+      {
+        "text": "Judoka des plus de 100 kg, Teddy Riner a remporté cinq titres olympiques jusqu’aux Jeux de Paris 2024, trois en individuel et deux en équipe mixte.",
+        "reference": {
+          "sourceId": "parcours-riner-1",
+          "locator": "En bref et Paris 2024"
+        }
+      }
+    ]
   },
   {
     "id": "rohou",
@@ -556,7 +1012,16 @@
     "programmeReview": {
       "checked": "2026-11-24",
       "sources": ["rohou-entretien-tageblatt-2026", "rohou-tribune-energie"]
-    }
+    },
+    "biography": [
+      {
+        "text": "Selon le Mouvement écologiste indépendant, Erwan Rohou est ingénieur de formation et a travaillé 25 ans à la SNCF. Le mouvement le présente aussi comme directeur de la maintenance du tramway au Luxembourg.",
+        "reference": {
+          "sourceId": "mei-candidat-rohou-2027",
+          "locator": "Parcours professionnel"
+        }
+      }
+    ]
   },
   {
     "id": "roussel",
@@ -573,7 +1038,23 @@
         "pcf-rhone-agents-publics-2026",
         "roussel-pacte-2026"
       ]
-    }
+    },
+    "biography": [
+      {
+        "text": "Fabien Roussel a été député du Nord de 2017 à 2024.",
+        "reference": {
+          "sourceId": "parcours-roussel-1",
+          "locator": "Mandats à l’Assemblée nationale"
+        }
+      },
+      {
+        "text": "Il a pris ses fonctions de secrétaire national du Parti communiste français en novembre 2018.",
+        "reference": {
+          "sourceId": "parcours-roussel-2",
+          "locator": "Premier paragraphe de la biographie"
+        }
+      }
+    ]
   },
   {
     "id": "ruffin",
@@ -583,7 +1064,23 @@
     "status": "Candidature retirée",
     "note": "François Ruffin a retiré sa candidature le 21 novembre 2026. Ce dossier conserve ses propositions et ses votes.",
     "statusSource": "ruffin-retrait-communique",
-    "withdrawnOn": "2026-11-21"
+    "withdrawnOn": "2026-11-21",
+    "biography": [
+      {
+        "text": "François Ruffin est député de la première circonscription de la Somme.",
+        "reference": {
+          "sourceId": "parcours-ruffin-1",
+          "locator": "Circonscription et mandat"
+        }
+      },
+      {
+        "text": "Il a fondé le journal Fakir et réalisé Merci Patron !, récompensé par le César du meilleur film documentaire en 2017.",
+        "reference": {
+          "sourceId": "parcours-ruffin-2",
+          "locator": "Synopsis, réalisation et palmarès"
+        }
+      }
+    ]
   },
   {
     "id": "saforcada",
@@ -592,7 +1089,16 @@
     "color": "#8fa7b8",
     "status": "Déclarée",
     "note": "David Saforcada sollicite les parrainages des élus pour sa candidature à la présidentielle de 2027.",
-    "statusSource": "saforcada-appel-aux-elus"
+    "statusSource": "saforcada-appel-aux-elus",
+    "biography": [
+      {
+        "text": "Sur son site, David Saforcada décrit un parcours qui l’a mené de l’armée au salariat, puis à la direction d’une entreprise.",
+        "reference": {
+          "sourceId": "parcours-saforcada-1",
+          "locator": "Premiers paragraphes du parcours"
+        }
+      }
+    ]
   },
   {
     "id": "tinland",
@@ -613,7 +1119,16 @@
         "tinland-constitution-1ere-republique-citoyenne",
         "tinland-gouvernement"
       ]
-    }
+    },
+    "biography": [
+      {
+        "text": "Serge Tinland indique avoir d’abord travaillé dans la plongée professionnelle, puis dans la formation aéronautique à l’Institut de formation aéronautique de la CCI Nice Côte d’Azur.",
+        "reference": {
+          "sourceId": "tinland-biographie",
+          "locator": "Biographie professionnelle et période 2007 à février 2020"
+        }
+      }
+    ]
   },
   {
     "id": "tondelier",
@@ -622,7 +1137,16 @@
     "color": "#8ec79b",
     "status": "Candidate en attente du vote des adhérents",
     "note": "Marine Tondelier a confirmé sa candidature le 19 novembre. Les adhérents écologistes doivent décider de leur stratégie présidentielle du 10 au 13 décembre 2026.",
-    "statusSource": "tondelier-maintien-novembre"
+    "statusSource": "tondelier-maintien-novembre",
+    "biography": [
+      {
+        "text": "Marine Tondelier siège au conseil régional des Hauts-de-France. Elle est secrétaire nationale des Écologistes.",
+        "reference": {
+          "sourceId": "parcours-tondelier-1",
+          "locator": "Fonctions régionales et autres fonctions"
+        }
+      }
+    ]
   },
   {
     "id": "villepin",
@@ -631,7 +1155,16 @@
     "color": "#709aa3",
     "status": "Déclarée",
     "note": "Déclaration de candidature à Paris le 20 novembre 2026. Le programme publié le même jour compte 258 propositions.",
-    "statusSource": "villepin-lettre"
+    "statusSource": "villepin-lettre",
+    "biography": [
+      {
+        "text": "Diplomate de carrière, Dominique de Villepin a été ministre des Affaires étrangères de 2002 à 2004, puis ministre de l’Intérieur. Il a été Premier ministre de mai 2005 à mai 2007.",
+        "reference": {
+          "sourceId": "parcours-villepin-1",
+          "locator": "Biographie et parcours"
+        }
+      }
+    ]
   },
   {
     "id": "zemmour",
@@ -640,7 +1173,23 @@
     "color": "#c6a28d",
     "status": "Déclarée",
     "note": "Trois orientations exprimées les 16 et 17 novembre 2026 sont documentées. Les mesures de 2022 restent séparées.",
-    "statusSource": "zemmour-status"
+    "statusSource": "zemmour-status",
+    "biography": [
+      {
+        "text": "Éric Zemmour est journaliste et écrivain.",
+        "reference": {
+          "sourceId": "parcours-zemmour-1",
+          "locator": "Notice d’autorité FRBNF12468111"
+        }
+      },
+      {
+        "text": "Il a obtenu 7,07 % des suffrages exprimés au premier tour de l’élection présidentielle de 2022.",
+        "reference": {
+          "sourceId": "parcours-arthaud-2",
+          "locator": "Résultats au premier tour, ligne Éric Zemmour"
+        }
+      }
+    ]
   },
   {
     "id": "ncho",
@@ -653,7 +1202,23 @@
     "programmeReview": {
       "checked": "2026-11-28",
       "sources": ["ncho-programme-revelation-2027"]
-    }
+    },
+    "biography": [
+      {
+        "text": "En 2020, Brigitte N’Cho proposait des coupes gratuites aux personnes en difficulté dans son salon de Saint-Sulpice-la-Pointe.",
+        "reference": {
+          "sourceId": "parcours-ncho-1",
+          "locator": "Section « Annonce sur Facebook », témoignages et service observé au salon."
+        }
+      },
+      {
+        "text": "Brigitte N’Cho exerce comme coiffeuse à Toulouse. Elle a créé le mouvement La Révélation, selon le portrait réalisé par 100% Radio.",
+        "reference": {
+          "sourceId": "parcours-ncho-2",
+          "locator": "Chapeau et premiers paragraphes, présentation de son métier et du mouvement."
+        }
+      }
+    ]
   },
   {
     "id": "darboux",
@@ -666,7 +1231,16 @@
     "programmeReview": {
       "checked": "2026-11-28",
       "sources": ["darboux-programme-2027"]
-    }
+    },
+    "biography": [
+      {
+        "text": "Confluences présente Éric Darboux comme le président de son conseil national. Il signe à ce titre les vœux de 2026 adressés aux adhérents.",
+        "reference": {
+          "sourceId": "darboux-confluences-accueil",
+          "locator": "Vœux de 2026 et signature"
+        }
+      }
+    ]
   },
   {
     "id": "hatchikian",
@@ -679,6 +1253,22 @@
     "programmeReview": {
       "checked": "2026-11-28",
       "sources": ["hatchikian-programme-politique-2027"]
-    }
+    },
+    "biography": [
+      {
+        "text": "Stéphane Hatchikian se présente comme technicien informatique de formation dans son programme.",
+        "reference": {
+          "sourceId": "hatchikian-programme-politique-2027",
+          "locator": "Page 1, « Qui je suis et pourquoi je me présente »"
+        }
+      },
+      {
+        "text": "Il présente sur son site un ouvrage intitulé Chroniques de la manipulation.",
+        "reference": {
+          "sourceId": "hatchikian-candidature-2027",
+          "locator": "Mon ouvrage"
+        }
+      }
+    ]
   }
 ]
