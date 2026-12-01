@@ -103,6 +103,7 @@ type documentaryAnswer struct {
 type answerRoute struct{ title, scope, path, action string }
 
 var answerRoutes = map[string]answerRoute{
+	"calendrier":   {"Dates annoncées de la présidentielle", "Calendrier général du scrutin et source de l’annonce", "/reperes/#dates-scrutin", "Consulter le calendrier électoral"},
 	"breve":        {"Brèves de campagne", "Dates et sources des brèves publiées par Polradar", "/breves/", "Consulter les brèves de campagne"},
 	"candidature":  {"Candidatures suivies", "Parcours publics et statuts documentés par Polradar", "/candidats/", "Consulter les candidatures suivies"},
 	"proposition":  {"Propositions documentées", "Fiches courantes de campagne, de parti et d’orientation", "/recherche/", "Consulter le catalogue des propositions"},
@@ -282,6 +283,7 @@ func asksSavingsHorizon(text string) bool {
 }
 
 func answerIntent(text string, people []candidate, ballot string) string {
+	poll := answerHas(text, "sondage", "sondages", "scenarios", "terrain", "opinionway", "ifop", "ipsos") || asksNamedPollSample(text)
 	switch {
 	case answerHas(text, "qui va gagner", "qui gagnera", "qui sera elu", "prevoir le vainqueur", "predire le vainqueur"):
 		return "inconnue"
@@ -291,6 +293,8 @@ func answerIntent(text string, people []candidate, ballot string) string {
 		return "simulation"
 	case asksBrief(text) && ballot == "":
 		return "breve"
+	case ballot == "" && len(people) == 0 && !poll && asksElectionDates(text):
+		return "calendrier"
 	case asksLawPublication(text):
 		return "juridique"
 	case ballot != "" || answerHas(text, "scrutin", "scrutins", "a vote", "ont vote", "quels votes") ||
@@ -300,7 +304,7 @@ func answerIntent(text string, people []candidate, ballot string) string {
 		answerHas(text, "parlement europeen") && answerEuropeanAmendment.MatchString(text) &&
 			answerHas(text, "voix", "adopte", "adoptee", "rejete", "rejetee"):
 		return "scrutin"
-	case answerHas(text, "sondage", "sondages", "scenarios", "terrain", "opinionway", "ifop", "ipsos") || asksNamedPollSample(text):
+	case poll:
 		return "sondage"
 	case answerHas(text, "archive", "archives", "version", "evolution", "evolutions", "qu est ce qui a change", "qu est ce qui change", "ont change"):
 		return "historique"
@@ -363,6 +367,8 @@ func (c *snapshot) answer(a answerArgs) (any, bool, error) {
 		err = c.answerProposals(&result, a.Question, topic, people)
 	case "breve":
 		err = c.answerBriefs(&result, a.Question, topic, people)
+	case "calendrier":
+		err = c.answerElectionDates(&result, a.Question)
 	case "comparaison":
 		err = c.answerComparison(&result, topic, people, a.Question)
 	case "scrutin":

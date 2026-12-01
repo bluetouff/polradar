@@ -30,7 +30,7 @@ var numberedVoteFields = strings.NewReplacer(
 	"total des votes pour et contre", "suffrages exprimes",
 )
 
-func validNumberedVoteDates(question string) bool {
+func validAnswerDates(question string) bool {
 	for _, date := range answerISODate.FindAllString(question, -1) {
 		if !dayOK(date) {
 			return false
@@ -90,7 +90,7 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 				return nil
 			}
 		}
-		if !validNumberedVoteDates(question) {
+		if !validAnswerDates(question) {
 			result.describe("ambigu", "date_scrutin_invalide", "Indiquez une date valide pour le scrutin demandé.")
 			return nil
 		}
