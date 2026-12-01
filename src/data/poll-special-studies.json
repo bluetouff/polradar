@@ -415,6 +415,301 @@
     ]
   },
   {
+    "downloadId": "2427",
+    "number": "10374",
+    "category": "opinion",
+    "title": "Perception de la présidentielle de 2027, des candidats et de sa couverture médiatique",
+    "institute": "YouGov",
+    "commissioner": "Linternaute.com",
+    "fieldworkStart": "2026-11-09",
+    "fieldworkEnd": "2026-11-12",
+    "population": "1 004 personnes de 18 ans et plus, représentatives de la population française selon la notice.",
+    "method": "Questionnaire en ligne sur le panel YouGov. Pondération selon le sexe, l’âge, la région, la taille d’agglomération, la catégorie socioprofessionnelle et les votes à la présidentielle de 2022.",
+    "methodPage": 4,
+    "pdfUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10374-pres-barometre-politique-yougov-linternaute-12-novembre.pdf",
+    "scope": "Le baromètre porte sur les perceptions des candidatures, les tensions dans l’entourage, la tenue de primaires et la confiance accordée aux chaînes d’information pendant la campagne.",
+    "publication": {
+      "label": "Baromètre publié par Linternaute.com",
+      "url": "https://www.linternaute.com/actualite/politique/11308293-ce-que-pensent-les-francais-des-candidats/"
+    },
+    "tables": [
+      {
+        "title": "Satisfaction à l’idée de voir élue une personnalité en lice ou pressentie",
+        "page": 13,
+        "questionPage": 8,
+        "question": "Parmi les personnalités qui se présentent ou pourraient le faire, au moins une susciterait-elle de la satisfaction en cas d’élection ?",
+        "base": "Ensemble des 1 004 adultes interrogés. Pourcentages redressés.",
+        "results": [
+          {
+            "label": "Oui, tout à fait",
+            "percentage": 34
+          },
+          {
+            "label": "Oui, plutôt",
+            "percentage": 27
+          },
+          {
+            "label": "Non, pas vraiment",
+            "percentage": 17
+          },
+          {
+            "label": "Non, pas du tout",
+            "percentage": 12
+          },
+          {
+            "label": "Ne savent pas",
+            "percentage": 10
+          }
+        ]
+      },
+      {
+        "title": "Tensions avec les proches au sujet de la présidentielle",
+        "page": 13,
+        "questionPage": 8,
+        "question": "Les répondants connaissent-ils des disputes ou des tensions avec leurs proches à propos de la présidentielle de 2027 ?",
+        "base": "Ensemble des 1 004 adultes interrogés. Pourcentages redressés.",
+        "results": [
+          {
+            "label": "Oui, très souvent",
+            "percentage": 6
+          },
+          {
+            "label": "Oui, assez souvent",
+            "percentage": 18
+          },
+          {
+            "label": "Non, rarement",
+            "percentage": 36
+          },
+          {
+            "label": "Non, jamais",
+            "percentage": 38
+          },
+          {
+            "label": "Ne savent pas",
+            "percentage": 2
+          }
+        ]
+      },
+      {
+        "title": "Stature présidentielle et représentation de la France à l’étranger",
+        "page": 14,
+        "questionPage": 9,
+        "question": "Quelles personnalités les répondants estiment-ils à la hauteur de la fonction et capables de bien représenter la France à l’étranger ?",
+        "base": "Ensemble des 1 004 adultes interrogés. Pourcentages redressés. Plusieurs réponses possibles.",
+        "results": [
+          {
+            "label": "Marine Le Pen",
+            "percentage": 29
+          },
+          {
+            "label": "Édouard Philippe",
+            "percentage": 16
+          },
+          {
+            "label": "Dominique de Villepin",
+            "percentage": 14
+          },
+          {
+            "label": "David Lisnard",
+            "percentage": 13
+          },
+          {
+            "label": "Jean-Luc Mélenchon",
+            "percentage": 13
+          },
+          {
+            "label": "Bruno Retailleau",
+            "percentage": 11
+          },
+          {
+            "label": "François Hollande",
+            "percentage": 10
+          },
+          {
+            "label": "Teddy Riner",
+            "percentage": 8
+          },
+          {
+            "label": "Gabriel Attal",
+            "percentage": 7
+          },
+          {
+            "label": "Raphaël Glucksmann",
+            "percentage": 8
+          },
+          {
+            "label": "Éric Zemmour",
+            "percentage": 6
+          },
+          {
+            "label": "Nicolas Dupont-Aignan",
+            "percentage": 5
+          },
+          {
+            "label": "Fabien Roussel",
+            "percentage": 3
+          },
+          {
+            "label": "Marine Tondelier",
+            "percentage": 4
+          },
+          {
+            "label": "Nathalie Arthaud",
+            "percentage": 2
+          },
+          {
+            "label": "Aucune des personnalités proposées",
+            "percentage": 28
+          }
+        ]
+      },
+      {
+        "title": "Une primaire avant la présidentielle",
+        "page": 17,
+        "questionPage": 10,
+        "question": "Pour quels blocs les répondants souhaitent-ils une primaire afin de désigner une candidature commune ?",
+        "base": "Ensemble des 1 004 adultes interrogés. Pourcentages redressés. Plusieurs réponses possibles.",
+        "results": [
+          {
+            "label": "Gauche",
+            "percentage": 20
+          },
+          {
+            "label": "Droite hors Rassemblement national et alliés",
+            "percentage": 18
+          },
+          {
+            "label": "Bloc central et droite",
+            "percentage": 21
+          },
+          {
+            "label": "Bloc central",
+            "percentage": 13
+          },
+          {
+            "label": "Aucune primaire",
+            "percentage": 23
+          },
+          {
+            "label": "Ne savent pas",
+            "percentage": 30
+          }
+        ]
+      },
+      {
+        "title": "Confiance envers Franceinfo",
+        "page": 18,
+        "questionPage": 11,
+        "question": "Les répondants font-ils confiance à Franceinfo pour suivre la campagne de 2027 ?",
+        "base": "Ensemble des 1 004 adultes interrogés. Pourcentages redressés.",
+        "note": "Totaux et arrondis tels que publiés par YouGov. Chaque chaîne est évaluée séparément.",
+        "results": [
+          {
+            "label": "Font confiance",
+            "percentage": 50
+          },
+          {
+            "label": "Ne font pas confiance",
+            "percentage": 36
+          },
+          {
+            "label": "Connaissance insuffisante de la chaîne pour se prononcer",
+            "percentage": 15
+          }
+        ]
+      },
+      {
+        "title": "Confiance envers BFMTV",
+        "page": 18,
+        "questionPage": 11,
+        "question": "Les répondants font-ils confiance à BFMTV pour suivre la campagne de 2027 ?",
+        "base": "Ensemble des 1 004 adultes interrogés. Pourcentages redressés.",
+        "note": "Totaux et arrondis tels que publiés par YouGov. Chaque chaîne est évaluée séparément.",
+        "results": [
+          {
+            "label": "Font confiance",
+            "percentage": 37
+          },
+          {
+            "label": "Ne font pas confiance",
+            "percentage": 54
+          },
+          {
+            "label": "Connaissance insuffisante de la chaîne pour se prononcer",
+            "percentage": 9
+          }
+        ]
+      },
+      {
+        "title": "Confiance envers LCI",
+        "page": 19,
+        "questionPage": 11,
+        "question": "Les répondants font-ils confiance à LCI pour suivre la campagne de 2027 ?",
+        "base": "Ensemble des 1 004 adultes interrogés. Pourcentages redressés.",
+        "note": "Totaux et arrondis tels que publiés par YouGov. Chaque chaîne est évaluée séparément.",
+        "results": [
+          {
+            "label": "Font confiance",
+            "percentage": 40
+          },
+          {
+            "label": "Ne font pas confiance",
+            "percentage": 42
+          },
+          {
+            "label": "Connaissance insuffisante de la chaîne pour se prononcer",
+            "percentage": 18
+          }
+        ]
+      },
+      {
+        "title": "Confiance envers CNews",
+        "page": 19,
+        "questionPage": 11,
+        "question": "Les répondants font-ils confiance à CNews pour suivre la campagne de 2027 ?",
+        "base": "Ensemble des 1 004 adultes interrogés. Pourcentages redressés.",
+        "note": "Totaux et arrondis tels que publiés par YouGov. Chaque chaîne est évaluée séparément.",
+        "results": [
+          {
+            "label": "Font confiance",
+            "percentage": 35
+          },
+          {
+            "label": "Ne font pas confiance",
+            "percentage": 53
+          },
+          {
+            "label": "Connaissance insuffisante de la chaîne pour se prononcer",
+            "percentage": 12
+          }
+        ]
+      },
+      {
+        "title": "Confiance envers France 24",
+        "page": 20,
+        "questionPage": 11,
+        "question": "Les répondants font-ils confiance à France 24 pour suivre la campagne de 2027 ?",
+        "base": "Ensemble des 1 004 adultes interrogés. Pourcentages redressés.",
+        "note": "Totaux et arrondis tels que publiés par YouGov. Chaque chaîne est évaluée séparément.",
+        "results": [
+          {
+            "label": "Font confiance",
+            "percentage": 39
+          },
+          {
+            "label": "Ne font pas confiance",
+            "percentage": 32
+          },
+          {
+            "label": "Connaissance insuffisante de la chaîne pour se prononcer",
+            "percentage": 29
+          }
+        ]
+      }
+    ]
+  },
+  {
     "downloadId": "2423",
     "number": "10396",
     "category": "opinion",

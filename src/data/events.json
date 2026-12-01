@@ -1396,5 +1396,73 @@
     "candidates": ["melenchon"],
     "sources": ["ed-src-719138c9d3e6eaa9d4b1"],
     "publicationBrief": "2026-12-01"
+  },
+  {
+    "id": "projet-accord-lfi-ecologistes",
+    "date": "2026-11-30",
+    "title": "LFI et Les Écologistes publient un projet d’accord autour de Jean-Luc Mélenchon",
+    "description": "Le projet prévoit une campagne présidentielle commune et reste soumis au vote des adhérents écologistes du 10 au 13 décembre.",
+    "kind": "past",
+    "category": "candidature",
+    "dateKind": "publication",
+    "candidates": ["melenchon", "tondelier"],
+    "sources": [
+      "lfi-communique-projet-coalition-20261130",
+      "ecologistes-projet-protocole-lfi-20261130"
+    ]
+  },
+  {
+    "id": "larcher-bilan-diner-droite-centre",
+    "date": "2026-11-30",
+    "title": "Le dîner chez Gérard Larcher se termine sans accord sur le départage",
+    "description": "Le président du Sénat fait état de divergences sur la méthode de sélection et sur la tenue de débats entre les quatre candidats.",
+    "kind": "past",
+    "category": "candidature",
+    "dateKind": "publication",
+    "candidates": ["attal", "lisnard", "philippe", "retailleau"],
+    "sources": [
+      "larcher-declaration-apres-diner-20261130",
+      "afp-larcher-apres-diner-20261201"
+    ]
+  },
+  {
+    "id": "riner-visite-carrieres-annulee",
+    "date": "2026-12-01",
+    "title": "Le maire de Carrières-sous-Poissy annule la visite de Teddy Riner",
+    "description": "Eddie Aït annonce aussi qu’il ne parrainera pas le candidat. Il invoque un désaccord sur le soutien à l’Ukraine.",
+    "kind": "past",
+    "category": "candidature",
+    "dateKind": "publication",
+    "candidates": ["riner"],
+    "sources": [
+      "ait-annulation-visite-riner-20261201",
+      "rtl-ait-annulation-visite-riner-20261201",
+      "riner-consulter-francais-poursuite-aide-ukraine-video"
+    ]
+  },
+  {
+    "id": "le-maire-candidature-debats-1-decembre",
+    "date": "2026-12-01",
+    "title": "Bruno Le Maire se dit non candidat et propose cinq débats à droite et au centre",
+    "description": "L’ancien ministre de l’Économie plaide sur LCI pour un accord sur un projet de gouvernement avant de choisir la personne qui le porterait.",
+    "kind": "past",
+    "category": "candidature",
+    "dateKind": "evenement",
+    "candidates": [],
+    "sources": [
+      "lci-le-maire-candidature-20261201",
+      "lemonde-le-maire-debats-20261201"
+    ]
+  },
+  {
+    "id": "scientifiques-climat-couverture-presidentielle-1-decembre",
+    "date": "2026-12-01",
+    "title": "Une lettre de scientifiques appelle les médias à traiter l’environnement dans la campagne",
+    "description": "La lettre publiée le 1er décembre demande aux rédactions d’interroger les candidats sur le climat et la biodiversité et de vérifier leurs affirmations.",
+    "kind": "past",
+    "category": "calendrier",
+    "dateKind": "publication",
+    "candidates": [],
+    "sources": ["expertise-climat-lettre-medias-20261201"]
   }
 ]
