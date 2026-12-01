@@ -25,6 +25,7 @@ func TestPublishedProgrammeMetricQuestions(t *testing.T) {
 		{"unité annuelle", "Combien de médecins par an Édouard Philippe envisage-t-il de former pendant le quinquennat ?", "philippe-former-medecins-assistants-infirmiers", []string{"14000"}},
 		{"ratio public privé", "Dans le plan Horizon 2050 d’Édouard Philippe, combien d’euros privés prévoit-il pour un euro public ?", "philippe-travail-plan-horizon-2050", []string{"1"}},
 		{"durée après reprise", "Quelle durée de cumul intégral de l’AAH et du salaire Édouard Philippe prévoit-il après la reprise d’un emploi ?", "philippe-cumuler-integralement-aah-et-salaire-pendant-un-an-a-la-reprise-demploi", []string{"1"}},
+		{"durée annuelle en zone sous-dotée", "Édouard Philippe veut faire intervenir des médecins dans les zones sous-dotées. Quelle durée minimale prévoit-il chaque année ?", "philippe-obligation-solidarite-medecins", []string{"1"}},
 	} {
 		t.Run(test.name, func(t *testing.T) {
 			out := answerThroughTransports(t, h, test.question, c.commit)
@@ -56,6 +57,7 @@ func TestPublishedProgrammeMetricQuestions(t *testing.T) {
 		"Combien d’assistants médicaux par an Édouard Philippe veut-il recruter ?",
 		"Combien d’assistants médicaux Édouard Philippe veut-il recruter en un an ?",
 		"Combien d’infirmiers en pratique avancée Édouard Philippe veut-il recruter par an pendant le quinquennat ?",
+		"Édouard Philippe veut faire intervenir des médecins dans les zones sous-dotées. Quelle durée minimale prévoit-il par mois ?",
 		"Dans le plan Horizon 2050 d’Édouard Philippe, combien d’euros privés prévoit-il pour deux euros publics ?",
 		"Dans le plan Horizon 2050 d’Édouard Philippe, combien d’euros publics prévoit-il pour un euro privé ?",
 		"Quelle durée de cumul intégral de l’AAH et du salaire Édouard Philippe prévoit-il après une démission ?",
