@@ -429,8 +429,12 @@ func (c *snapshot) answer(a answerArgs) (any, bool, error) {
 				break
 			}
 			if intent == "financement" && !asksFundingAmount(text) {
-				if words := qualitativeFundingWords(topic); words != "" {
+				subject := qualitativeFundingSubject(topic)
+				if words := programmeWords(subject); words != "" {
 					err = c.answerCandidateCommitment(&position, people[0], words, "financement")
+					if err == nil && len(position.Results) == 0 {
+						c.answerFundingAfterReform(&position, people[0], subject)
+					}
 					if err != nil || len(position.Results) > 0 {
 						result = position
 						break
