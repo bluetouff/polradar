@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/json"
+	"fmt"
 	"net/url"
 	"regexp"
 	"slices"
@@ -11,9 +12,39 @@ import (
 )
 
 var answerBallotNumber = regexp.MustCompile(`\bscrutin (?:n |numero )?([1-9][0-9]{0,5})\b`)
+var answerVoteDayMonth = regexp.MustCompile(`\b(?:du|le) ([0-9]{1,2})(?:er)? (janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)\b`)
+var answerVoteLegislature = regexp.MustCompile(`\b([1-9][0-9]?)\s*(?:e|eme)? legislature\b`)
 var answerSenateBudgetArticle = regexp.MustCompile(`\b(?:sur|de) l article ([1-9][0-9]{0,2}(?: bis| ter| quater)?) (?:du|de la) (?:budget rectificatif|(?:projet de )?loi de financement rectificative) de la securite sociale\b`)
 var answerEuropeanAmendment = regexp.MustCompile(`\b(?:amendement|amendements|am) (?:n |numero )?([1-9][0-9]{0,5})\b`)
 var amendmentAnswerNoise = wordSet("chiffre chiffres deux donne donnes donnez nombre nombres nominal nominaux rapport registre total")
+var numberedVoteNoise = wordSet("aussi cherche deputes eleve eu lors obtenu reunie reunies reunis relatif relative resultat se texte total y")
+var numberedVoteTopic = strings.NewReplacer(
+	" budget ", " finances ",
+	" aesh ", " accompagnants eleves handicap ",
+	" cmp ", " commission mixte paritaire ",
+	" reponse judiciaire ", " judiciaire ",
+)
+var numberedVoteFields = strings.NewReplacer(
+	"majorite absolue des suffrages exprimes", "majorite absolue",
+	"total des voix pour et contre", "suffrages exprimes",
+	"total des votes pour et contre", "suffrages exprimes",
+)
+
+func validNumberedVoteDates(question string) bool {
+	for _, date := range answerISODate.FindAllString(question, -1) {
+		if !dayOK(date) {
+			return false
+		}
+	}
+	for _, match := range answerLongDate.FindAllStringSubmatch(normalize(question), -1) {
+		month := slices.Index(answerMonths, match[2]) + 1
+		day, _ := strconv.Atoi(match[1])
+		if month > 0 && !dayOK(fmt.Sprintf("%s-%02d-%02d", match[3], month, day)) {
+			return false
+		}
+	}
+	return true
+}
 
 type answerVote struct {
 	Candidat   string
@@ -50,10 +81,42 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 		a.Institution = "parlement-europeen"
 	}
 	topic = withoutAnswerDates(question, topic)
-	num := ""
-	if match := answerBallotNumber.FindStringSubmatch(topic); match != nil {
-		num = match[1]
+	num, legislature, dayMonth := "", "", ""
+	if matches := answerBallotNumber.FindAllStringSubmatch(topic, -1); len(matches) > 0 {
+		num = matches[0][1]
+		for _, match := range matches[1:] {
+			if match[1] != num {
+				result.describe("ambigu", "scrutin_a_preciser", "Indiquez le numéro du scrutin à examiner.")
+				return nil
+			}
+		}
+		if !validNumberedVoteDates(question) {
+			result.describe("ambigu", "date_scrutin_invalide", "Indiquez une date valide pour le scrutin demandé.")
+			return nil
+		}
 		topic = answerBallotNumber.ReplaceAllString(topic, " ")
+		if matches := answerVoteLegislature.FindAllStringSubmatch(topic, -1); len(matches) > 0 {
+			legislature = "VTANR5L" + matches[0][1] + "V"
+			for _, match := range matches[1:] {
+				if match[1] != matches[0][1] {
+					result.describe("ambigu", "legislature_a_preciser", "Indiquez la législature du scrutin demandé.")
+					return nil
+				}
+			}
+			topic = answerVoteLegislature.ReplaceAllString(topic, " ")
+		}
+		if matches := answerVoteDayMonth.FindAllStringSubmatch(topic, -1); len(matches) > 0 {
+			for _, match := range matches {
+				day, _ := strconv.Atoi(match[1])
+				part := fmt.Sprintf("-%02d-%02d", slices.Index(answerMonths, match[2])+1, day)
+				if dayMonth != "" && part != dayMonth {
+					result.describe("ambigu", "periode_a_preciser", "Indiquez la date complète du scrutin demandé.")
+					return nil
+				}
+				dayMonth = part
+			}
+			topic = answerVoteDayMonth.ReplaceAllString(topic, " ")
+		}
 	}
 	amendment := ""
 	if a.Institution == "parlement-europeen" {
@@ -82,16 +145,26 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 	var totals []voteAnswerField
 	wantsDecision := false
 	if len(people) == 0 {
+		query := topic
+		if num != "" {
+			// These expressions name an aggregate, rather than the subject of the vote.
+			query = numberedVoteFields.Replace(query)
+		}
 		for _, field := range voteAnswerFields {
-			if answerHas(topic, field.terms...) {
+			if answerHas(query, field.terms...) {
 				totals = append(totals, field)
 			}
 		}
-		wantsDecision = answerHas(topic, "adopte", "adoptee", "rejete", "rejetee", "issue du vote", "issue du scrutin")
+		wantsDecision = answerHas(query, "adopte", "adoptee", "rejete", "rejetee", "issue du vote", "issue du scrutin") ||
+			num != "" && answerHas(query, "quel resultat", "quel est le resultat")
+	}
+	if num != "" {
+		topic = strings.Join(strings.Fields(numberedVoteTopic.Replace(" "+topic+" ")), " ")
 	}
 	terms := []string{}
 	for _, term := range answerTerms(topic) {
 		if (amendment == "" || !amendmentAnswerNoise[term]) &&
+			(num == "" || !numberedVoteNoise[term]) &&
 			!answerHas("scrutin scrutins objet issue adopte adoptee adoption rejete rejetee position positionne seance enregistre nominatifs nominatif assemblee contre abstention abstentions abstenu abstenus abstenues releve indique delegation nombre votants exprimes suffrages voix majorite absolue favorables defavorables ete", term) {
 			terms = append(terms, term)
 		}
@@ -120,7 +193,7 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 		}
 		a.Candidat = people[0].ID
 	}
-	if articleTitle != "" || ballot != "" || num != "" && a.Debut != "" && a.Debut == a.Fin && (len(totals) > 0 || wantsDecision) {
+	if articleTitle != "" || ballot != "" && num == "" {
 		terms = nil
 	}
 	total := 0
@@ -130,6 +203,7 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 	for i := range index.Actes {
 		r := &index.Actes[i]
 		if ballot != "" && r.ID != ballot || num != "" && !strings.HasSuffix(r.ID, "V"+num) ||
+			legislature != "" && !strings.HasPrefix(r.ID, legislature) || dayMonth != "" && !strings.HasSuffix(r.Date, dayMonth) ||
 			!matchAct(r, a, terms) {
 			continue
 		}
@@ -233,8 +307,8 @@ type voteAnswerField struct {
 }
 
 var voteAnswerFields = []voteAnswerField{
-	{"votants", "Nombre de votants", []string{"nombre de votants", "combien de votants"}},
-	{"exprimes", "Suffrages exprimés", []string{"suffrages exprimes"}},
+	{"votants", "Nombre de votants", []string{"nombre de votants", "combien de votants", "combien y a t il eu de votants"}},
+	{"exprimes", "Suffrages exprimés", []string{"suffrages exprimes", "suffrages ont ete exprimes"}},
 	{"majorite", "Majorité absolue", []string{"majorite absolue"}},
 	{"pour", "Voix pour", []string{"voix pour", "votes pour", "voix favorables", "ont vote pour"}},
 	{"contre", "Voix contre", []string{"voix contre", "votes contre", "voix pour et contre", "votes pour et contre", "voix defavorables", "ont vote contre"}},
