@@ -167,8 +167,8 @@
           "icon": "exchange",
           "rules": [
             {
-              "title": "Récupérer les données fournies",
-              "body": "Le RGPD permet de récupérer les données personnelles fournies lorsque le traitement est automatisé et repose sur le consentement ou un contrat. Le transfert direct est prévu s’il est techniquement possible, dans le respect des droits d’autrui.",
+              "title": "Droit à la portabilité des données",
+              "body": "Le RGPD permet de recevoir les données personnelles fournies dans un format structuré, couramment utilisé et lisible par machine, lorsque le traitement est automatisé et repose sur le consentement ou un contrat. Le transfert direct est prévu s’il est techniquement possible, dans le respect des droits d’autrui.",
               "refs": [
                 {
                   "sourceId": "eurlex-rgpd",
@@ -443,11 +443,21 @@
           "rules": [
             {
               "title": "Les plateformes doivent expliquer les principaux paramètres",
-              "body": "Le règlement européen sur les services numériques impose aux plateformes concernées d’expliquer leurs paramètres de recommandation. Les très grandes plateformes et les très grands moteurs doivent aussi proposer une option indépendante du profilage.",
+              "body": "Les plateformes qui utilisent des systèmes de recommandation doivent expliquer dans leurs conditions générales, en langage clair, les principaux paramètres de ces systèmes et les possibilités dont disposent les utilisateurs pour les modifier ou les influencer.",
               "refs": [
                 {
                   "sourceId": "eurlex-dsa",
-                  "label": "DSA, art. 27 et 38"
+                  "label": "DSA, art. 27 § 1"
+                }
+              ]
+            },
+            {
+              "title": "Une option de recommandation sans profilage",
+              "body": "Les très grandes plateformes et les très grands moteurs de recherche désignés doivent proposer, pour chacun de leurs systèmes de recommandation, au moins une option qui ne repose pas sur le profilage.",
+              "refs": [
+                {
+                  "sourceId": "eurlex-dsa",
+                  "label": "DSA, art. 38"
                 }
               ]
             }
