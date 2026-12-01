@@ -111,3 +111,56 @@ test('une édition compacte incohérente ramène au catalogue vérifié', async 
   await legacy;
   expect(await results.innerHTML()).toBe(compact);
 });
+
+test('au clavier sur mobile, un résultat mène à une référence précise', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/recherche/');
+  const search = page.getByRole('searchbox');
+  await search.fill('Revalorisation du salaire minimum 1 700 euros Mélenchon');
+  const result = page.locator(
+    '#search-results a[href="/mesures/melenchon-travail-1/"]',
+  );
+  await expect(result).toBeVisible();
+  await result.press('Enter');
+  await expect(page).toHaveURL(/\/mesures\/melenchon-travail-1\/$/);
+  const jump = page.getByRole('link', { name: 'Références', exact: true });
+  await jump.press('Enter');
+  await expect(page).toHaveURL(/#sources$/);
+  const references = page.getByRole('region', { name: 'Références' });
+  const source = references.getByRole('link').first();
+  await expect(source).toBeVisible();
+  await expect(source).toHaveAttribute(
+    'href',
+    'https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2',
+  );
+  await expect(references.locator('li p').first()).toHaveText(
+    'Section Augmenter les salaires, mesure clé',
+  );
+});
+
+test('le catalogue HTML reste accessible sans JavaScript', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  try {
+    const page = await context.newPage();
+    await page.goto(testOrigin + '/recherche/');
+    await expect(
+      page.getByRole('heading', { name: 'Catalogue sans JavaScript' }),
+    ).toBeVisible();
+    await page
+      .locator('a[href="/recherche/page/2/#resultats"]')
+      .first()
+      .press('Enter');
+    const link = page.locator('#search-results a[href^="/mesures/"]').first();
+    await expect(link).toBeVisible();
+    await link.press('Enter');
+    await expect(
+      page.getByRole('heading', { name: 'Références' }),
+    ).toBeVisible();
+  } finally {
+    await context.close();
+  }
+});

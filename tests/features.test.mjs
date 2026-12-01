@@ -25,7 +25,9 @@ import {
 import { immutableHistoryErrors } from '../src/lib/history.mjs';
 import {
   buildCompactSearch,
+  packSearchCatalogue,
   readCompactSearch,
+  unpackSearchCatalogue,
 } from '../src/lib/search-inverted.mjs';
 
 test('la recherche locale retrouve une mesure au moyen de son sigle ou de sa formulation usuelle', () => {
@@ -774,4 +776,48 @@ test('l’index inversé conserve le classement, les archives et les corrections
       JSON.stringify(filters),
     );
   assert.throws(() => readCompactSearch({ version: 2 }), /Format d’index/);
+});
+
+test('le catalogue compact restitue tous les champs et le texte littéral', () => {
+  const canonical = {
+    id: 'mesure-exemple',
+    type: 'mesure',
+    title: 'Les services de proximité',
+    summary: 'Ouvrir des guichets',
+    text: '👥 Mobilité. Ouvrir des guichets [année 2027]. Ouvrir des guichets.',
+    url: '/mesures/exemple/',
+    candidate: 'exemple',
+    author: 'Une candidature',
+    theme: 'institutions',
+    year: '2026',
+    scope: 'campagne',
+    date: '2026-12-01',
+  };
+  const rows = [
+    canonical,
+    {
+      ...canonical,
+      id: 'mesure-autre',
+      url: '/mesures/autre/',
+      summary: 'Un résumé rédigé séparément',
+    },
+    { ...canonical, id: 'mesure-fragment', url: '/mesures/fragment/#source' },
+    {
+      ...canonical,
+      id: 'mesure-multiple',
+      url: '/mesures/multiple/',
+      themes: ['institutions', 'travail'],
+    },
+  ];
+  const encoded = packSearchCatalogue(rows);
+  assert.ok(Array.isArray(encoded.rows[0]));
+  assert.ok(Array.isArray(encoded.rows[1]));
+  assert.ok(!Array.isArray(encoded.rows[2]));
+  assert.ok(!Array.isArray(encoded.rows[3]));
+  const decoded = unpackSearchCatalogue(JSON.parse(JSON.stringify(encoded)));
+  assert.deepEqual(decoded, rows);
+  const select = readCompactSearch(buildCompactSearch(decoded));
+  const filter = { q: '[année 2027]', candidate: 'exemple' };
+  assert.deepEqual(select(filter), filterEntries(rows, filter));
+  assert.throws(() => unpackSearchCatalogue({ version: 1 }), /Format d’index/);
 });

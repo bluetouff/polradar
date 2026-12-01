@@ -221,8 +221,8 @@ function searchRowText(row) {
     : text;
 }
 
-export function indexedSearchEntry(row) {
-  const cached = indexedWords.get(row);
+export function indexedSearchEntry(row, retain = true) {
+  const cached = retain ? indexedWords.get(row) : undefined;
   if (
     cached?.originalTitle === row.title &&
     cached?.originalText === row.text &&
@@ -241,7 +241,7 @@ export function indexedSearchEntry(row) {
     title,
     words,
   };
-  indexedWords.set(row, result);
+  if (retain) indexedWords.set(row, result);
   return result;
 }
 

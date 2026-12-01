@@ -10,7 +10,9 @@ import {
   buildCompactSearch,
   compactSearchLimits,
   compactSearchPath,
+  packSearchCatalogue,
   readCompactSearch,
+  unpackSearchCatalogue,
 } from '../src/lib/search-inverted.mjs';
 
 const root = resolve(process.argv[2] ?? 'dist');
@@ -86,14 +88,18 @@ function profile(rows, original) {
   const legacy = time(() => JSON.parse(legacyJson));
   const bytes =
     (original && artifact) ||
-    gzipSync(JSON.stringify(buildCompactSearch(rows)), { level: 9 });
+    gzipSync(JSON.stringify(packSearchCatalogue(rows)), { level: 9 });
   const expandedLimit =
     original && artifact
       ? { maxOutputLength: compactSearchLimits.expanded }
       : undefined;
   const loaded = time(() => {
     const decoded = gunzipSync(bytes, expandedLimit);
-    const index = JSON.parse(decoded);
+    const catalogue = JSON.parse(decoded);
+    const index =
+      catalogue.version === 1
+        ? catalogue
+        : buildCompactSearch(unpackSearchCatalogue(catalogue));
     return { select: readCompactSearch(index), index, bytes: decoded.length };
   });
   const { select, index, bytes: expandedBytes } = loaded.value;
