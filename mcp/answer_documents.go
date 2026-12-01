@@ -236,6 +236,10 @@ func (c *snapshot) answerProposals(result *documentaryAnswer, question, topic st
 		args.Candidate = people[0].ID
 		result.Coverage.Scope = "Fiches de campagne, de parti et d’orientation du dossier " + people[0].Name
 	}
+	return c.answerMatchedProposals(result, args)
+}
+
+func (c *snapshot) answerMatchedProposals(result *documentaryAnswer, args searchArgs) error {
 	data, _, err := c.matchMeasures(args)
 	if err != nil {
 		return err
