@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { createHash } from 'node:crypto';
+import { once } from 'node:events';
+import { createServer } from 'node:http';
 import { pollSchema } from '../../src/lib/schema.mjs';
 import pollRows from '../../src/data/polls.json' with { type: 'json' };
 import {
@@ -46,20 +48,62 @@ test('la vague affichée ouvre la bonne édition et la légende actualisée retr
   );
 });
 
-for (const [label, path, group] of [
-  ['sondage', '/sondages/integrer/' + historic.id + '/', 'sondages'],
-  ['indicateur', '/economie/croissance/', 'economie'],
+for (const { label, path, group, id, actualisee, figee } of [
+  {
+    label: 'sondage',
+    path: '/sondages/integrer/' + historic.id + '/',
+    group: 'sondages',
+    id: 'sondage-' + historic.id,
+    actualisee: 'Registre des enquêtes (JSON)',
+    figee: 'Données de cette vague (JSON)',
+  },
+  {
+    label: 'indicateur',
+    path: '/economie/croissance/',
+    group: 'economie',
+    id: 'economie-croissance',
+    actualisee: 'Série actualisée (JSON)',
+    figee: 'Série actualisée (JSON)',
+  },
+  {
+    label: 'graphique de paie',
+    path: '/questions/fiscalite-csg-salaires/',
+    group: 'fiscalite',
+    id: 'csg',
+    actualisee: 'Exemples de CSG actualisés (JSON)',
+    figee: 'Exemples de CSG actualisés (JSON)',
+  },
 ]) {
   test(
     label +
-      ' publié dans un article tiers sans script, référent ni requête pour la copie figée',
+      ' publié depuis une autre origine avec crédits et données sans référent',
     async ({ browser, request, baseURL }) => {
+      const origin = new URL(baseURL!).origin;
       const context = await browser.newContext({
         javaScriptEnabled: false,
         viewport: { width: 320, height: 780 },
       });
       const page = await context.newPage();
+      const articles = new Map<string, string>();
+      const publisher = createServer((incoming, response) => {
+        const snippet = articles.get(incoming.url ?? '');
+        if (!snippet) {
+          response.writeHead(404).end();
+          return;
+        }
+        response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+        response.end(
+          '<!DOCTYPE html><html lang="fr"><meta name="viewport" content="width=device-width"><title>Article</title><main>' +
+            snippet +
+            '</main></html>',
+        );
+      });
       try {
+        publisher.listen(0, 'localhost');
+        await once(publisher, 'listening');
+        const address = publisher.address();
+        if (!address || typeof address === 'string') throw Error('Port absent');
+        const pressOrigin = `http://localhost:${address.port}`;
         await page.goto(new URL(path, baseURL).href);
         const workbench = page.locator('#integrer');
         if (!((await workbench.getAttribute('open')) === ''))
@@ -77,49 +121,36 @@ for (const [label, path, group] of [
         const bytes = await downloaded.body();
         const digest = createHash('sha256').update(bytes).digest('hex');
         expect(download).toBe('/graphiques/editions/' + digest + '.svg');
-        const external = await context.newPage();
-        const requests: string[] = [];
-        await context.route(
-          'https://polradar.fr/graphiques/**',
-          async (route) => {
-            const headers = await route.request().allHeaders();
-            expect(headers.referer).toBeUndefined();
-            expect(headers.cookie).toBeUndefined();
-            requests.push(route.request().url());
-            const image = await request.get(
-              new URL(new URL(route.request().url()).pathname, baseURL).href,
-            );
-            expect(image.ok()).toBeTruthy();
-            await route.fulfill({
-              body: await image.body(),
-              contentType: 'image/svg+xml',
-            });
-          },
+        const index = await request.get('/api/documentation/graphiques.json');
+        expect(index.ok()).toBeTruthy();
+        const entry = (await index.json()).items.find(
+          (row: { id: string }) => row.id === id,
         );
-        const unexpected: string[] = [];
-        external.on('request', (r) => {
-          const url = new URL(r.url());
-          if (
-            url.protocol === 'https:' &&
-            !['journal.example', 'polradar.fr'].includes(url.hostname)
-          )
-            unexpected.push(url.href);
-        });
-        for (const [mode, snippet] of [
-          ['actualisee', live],
-          ['figee', frozen],
+        expect(entry.fige).toBe('https://polradar.fr' + download);
+        expect(entry.formatDonnees).toBe('application/json');
+        const evidencePath = new URL(entry.donnees).pathname;
+        const external = await context.newPage();
+        for (const [mode, snippet, dataLabel] of [
+          ['actualisee', live, actualisee],
+          ['figee', frozen, figee],
         ]) {
-          const article = 'https://journal.example/' + mode;
-          await external.route(article, (route) =>
-            route.fulfill({
-              contentType: 'text/html; charset=utf-8',
-              body:
-                '<!DOCTYPE html><html lang="fr"><meta name="viewport" content="width=device-width"><title>Article</title><main>' +
-                snippet +
-                '</main></html>',
-            }),
+          const article = '/' + mode;
+          // Point the generated Polradar URLs at the local preview. The browser
+          // still performs each request across two real, separate origins.
+          articles.set(
+            article,
+            snippet.replaceAll('https://polradar.fr/', origin + '/'),
           );
-          await external.goto(article);
+          const requests: string[] = [];
+          const onRequest = (r: { url(): string }) => requests.push(r.url());
+          external.on('request', onRequest);
+          const graphicResponse =
+            mode === 'actualisee'
+              ? external.waitForResponse(
+                  origin + new URL(entry.actualise).pathname,
+                )
+              : null;
+          await external.goto(pressOrigin + article);
           const img = external.locator('figure img');
           await expect
             .poll(() =>
@@ -130,22 +161,106 @@ for (const [label, path, group] of [
           await expect(
             external.locator('script, iframe, object, form'),
           ).toHaveCount(0);
+          await expect(img).toHaveAttribute('referrerpolicy', 'no-referrer');
+          await expect(
+            external.getByRole('link', { name: 'CC BY 4.0' }),
+          ).toHaveAttribute(
+            'href',
+            'https://creativecommons.org/licenses/by/4.0/',
+          );
+          await expect(
+            external.getByRole('link', {
+              name: 'Conditions des données et sources',
+            }),
+          ).toHaveAttribute('href', origin + '/licences/');
+          await expect(external.locator('figcaption')).toContainText(
+            'Graphique Polradar',
+          );
+          expect(
+            await external.evaluate(() => [
+              localStorage.length,
+              sessionStorage.length,
+            ]),
+          ).toEqual([0, 0]);
           if (mode === 'figee') {
             const uri = (await img.getAttribute('src'))!;
             expect(uri).toMatch(/^data:image\/svg\+xml;base64,/);
             expect(
               Buffer.from(uri.slice(uri.indexOf(',') + 1), 'base64'),
             ).toEqual(bytes);
-            expect(
-              await external.locator('figcaption a').count(),
-            ).toBeGreaterThan(1);
+            await expect(external.locator('figcaption')).toContainText(
+              entry.dateLabel,
+            );
+            for (const source of entry.sources) {
+              await expect(
+                external.getByRole('link', { name: source.label, exact: true }),
+              ).toHaveAttribute('href', source.url);
+            }
           }
-          expect(requests).toHaveLength(1);
-          expect(requests[0]).toContain('/graphiques/' + group + '/');
+          const posted = requests.filter(
+            (url) => new URL(url).origin !== pressOrigin,
+          );
+          if (graphicResponse) {
+            const image = await graphicResponse;
+            expect(image.ok()).toBeTruthy();
+            expect(image.headers()['content-type']).toContain('image/svg+xml');
+            expect(posted).toEqual([image.url()]);
+            const headers = await image.request().allHeaders();
+            expect(headers.referer).toBeUndefined();
+            expect(headers.cookie).toBeUndefined();
+          } else {
+            expect(posted).toEqual([]);
+          }
+          const dataPath =
+            group === 'sondages' && mode === 'actualisee'
+              ? '/data/enquetes.json'
+              : evidencePath;
+          const dataLink = external.getByRole('link', {
+            name: dataLabel,
+            exact: true,
+          });
+          await expect(dataLink).toHaveAttribute('href', origin + dataPath);
+          await expect(dataLink).toHaveAttribute('rel', 'noreferrer');
+          const [data] = await Promise.all([
+            external.waitForResponse(origin + dataPath),
+            dataLink.click(),
+          ]);
+          expect(data.ok()).toBeTruthy();
+          expect(data.headers()['content-type']).toContain('application/json');
+          const headers = await data.request().allHeaders();
+          expect(headers.referer).toBeUndefined();
+          expect(headers.cookie).toBeUndefined();
+          const json = await data.json();
+          if (dataPath === evidencePath) {
+            expect(json.graphic.sources).toEqual(entry.sources);
+            expect(json.graphic.dateLabel).toBe(entry.dateLabel);
+            expect(json.rights.work).toBe('CC BY 4.0');
+            expect(json.rows.length).toBeGreaterThan(0);
+            if (group === 'sondages') {
+              expect(json.rows[0].slice(3, 6)).toEqual([
+                historic.fieldworkStart,
+                historic.fieldworkEnd,
+                historic.published,
+              ]);
+              expect(json.rows[0][6]).toBe(entry.sources[0].url);
+              expect(json.rows[0][1]).toBe(historic.results[0].percentage);
+            }
+          } else {
+            expect(json.polls).toEqual(
+              expect.arrayContaining([
+                expect.objectContaining({ id: historic.id }),
+              ]),
+            );
+          }
+          expect(await context.cookies()).toEqual([]);
+          external.off('request', onRequest);
         }
-        expect(unexpected).toEqual([]);
       } finally {
         await context.close();
+        if (publisher.listening)
+          await new Promise<void>((resolve, reject) => {
+            publisher.close((error) => (error ? reject(error) : resolve()));
+          });
       }
     },
   );

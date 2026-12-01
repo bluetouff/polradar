@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { escapeHtml } from './social-image-view.mjs';
 import { meta } from './data';
 import { isPublicSourceUrl } from './source-url.mjs';
+import { studioRights } from './studio-rights';
 
 export interface Graphic {
   svg: string;
@@ -12,6 +13,11 @@ export interface Graphic {
   dateLabel: string;
   sources: { label: string; url: string }[];
   page: string;
+}
+
+export interface GraphicDataLink {
+  href: string;
+  label: string;
 }
 
 export function editionId(graphic: Graphic) {
@@ -35,6 +41,7 @@ export function publicationCode(
   livePage: string,
   liveAlt: string,
   frozen: boolean,
+  data: GraphicDataLink,
 ) {
   const image = frozen
     ? 'data:image/svg+xml;base64,' + Buffer.from(graphic.svg).toString('base64')
@@ -52,7 +59,21 @@ export function publicationCode(
     : [];
   const caption = [
     '<a href="' + page + '" rel="noreferrer">Polradar · données et méthode</a>',
+    '<a href="' +
+      httpsUrl(data.href, true) +
+      '" rel="noreferrer">' +
+      escapeHtml(data.label) +
+      '</a>',
     ...(frozen ? [escapeHtml(graphic.dateLabel), ...sources] : []),
+    'Graphique ' + escapeHtml(studioRights.author),
+    '<a href="' +
+      httpsUrl(studioRights.workUrl) +
+      '" rel="noreferrer">' +
+      escapeHtml(studioRights.work) +
+      '</a>',
+    '<a href="' +
+      httpsUrl(studioRights.policy, true) +
+      '" rel="noreferrer">Conditions des données et sources</a>',
   ].join(' · ');
   return (
     '<figure>\n  <img src="' +

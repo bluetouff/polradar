@@ -4,6 +4,7 @@ import {
   editionId,
   publicationCode,
   type Graphic,
+  type GraphicDataLink,
 } from '../lib/chart-publication';
 interface Props {
   edition: Graphic;
@@ -13,6 +14,8 @@ interface Props {
   liveAlt: string;
   liveDescription: string;
   filename: string;
+  editionData: GraphicDataLink;
+  liveData: GraphicDataLink;
   expanded?: boolean;
 }
 const {
@@ -23,6 +26,8 @@ const {
   liveAlt,
   liveDescription,
   filename,
+  editionData,
+  liveData,
   expanded,
 } = Astro.props;
 const preview = '/graphiques/editions/' + editionId(edition) + '.svg';
@@ -35,7 +40,7 @@ const modes = [
     width: latest.width,
     height: latest.height,
     alt: latest.alt,
-    code: publicationCode(latest, livePath, livePage, liveAlt, false),
+    code: publicationCode(latest, livePath, livePage, liveAlt, false, liveData),
   },
   {
     id: 'figee',
@@ -48,7 +53,14 @@ const modes = [
     width: edition.width,
     height: edition.height,
     alt: edition.alt,
-    code: publicationCode(edition, livePath, livePage, liveAlt, true),
+    code: publicationCode(
+      edition,
+      livePath,
+      livePage,
+      liveAlt,
+      true,
+      editionData,
+    ),
     download: { href: preview, filename },
   },
 ];
