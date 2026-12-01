@@ -457,7 +457,13 @@
               "refs": [
                 {
                   "sourceId": "eurlex-dsa",
-                  "label": "DSA, art. 38"
+                  "label": "DSA, art. 38",
+                  "fact": {
+                    "kind": "option",
+                    "label": "Option requise pour chaque système de recommandation",
+                    "value": "une option sans profilage",
+                    "basis": "Au moins une option par système, pour les très grandes plateformes et les très grands moteurs de recherche désignés."
+                  }
                 }
               ]
             }
@@ -642,7 +648,14 @@
               "refs": [
                 {
                   "sourceId": "eurlex-rgpd",
-                  "label": "RGPD, art. 33"
+                  "label": "RGPD, art. 33",
+                  "fact": {
+                    "kind": "delai",
+                    "label": "Délai visé à compter de la prise de connaissance",
+                    "value": "72",
+                    "unit": "heures",
+                    "basis": "Notifier l’autorité dans les meilleurs délais et, si possible, dans ce délai. Exception si un risque pour les droits et libertés est peu probable."
+                  }
                 }
               ]
             },
