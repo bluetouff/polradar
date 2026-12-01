@@ -28,17 +28,17 @@ func TestPublishedBriefAnswers(t *testing.T) {
 		{
 			"événement et publication", lilleQuestion,
 			"documente", lilleID, []answerFact{
-				{Label: "Date de l’événement", Value: "2026-12-11", SourceID: eventSource},
-				{Label: "Date de publication sur Polradar", Value: "2026-11-24", SourceID: "polradar-breve:" + lilleID},
+				{Label: "Date de l’événement", Value: "2026-12-11", SourceID: eventSource, ValeurCitable: "11 décembre 2026", URLSource: eventURL},
+				{Label: "Date de publication sur Polradar", Value: "2026-11-24", SourceID: "polradar-breve:" + lilleID, ValeurCitable: "24 novembre 2026", URLSource: publicationURL},
 			},
 		},
 		{
 			"date originale", "Quelle est la date de la source de la brève sur la réunion publique à Lille de Selma Labib ?",
-			"documente", lilleID, []answerFact{{Label: "Date de publication de la source", Value: "2026-11-23", SourceID: eventSource}},
+			"documente", lilleID, []answerFact{{Label: "Date de publication de la source", Value: "2026-11-23", SourceID: eventSource, ValeurCitable: "23 novembre 2026", URLSource: eventURL}},
 		},
 		{
 			"question naturelle sans nom de rubrique", "Quand est prévue la réunion publique de Selma Labib à Lille ?",
-			"documente", lilleID, []answerFact{{Label: "Date de l’événement", Value: "2026-12-11", SourceID: eventSource}},
+			"documente", lilleID, []answerFact{{Label: "Date de l’événement", Value: "2026-12-11", SourceID: eventSource, ValeurCitable: "11 décembre 2026", URLSource: eventURL}},
 		},
 		{
 			"publication sans date d’événement", "Quand a lieu le meeting de Jean-Luc Mélenchon à Montpellier dont parle la brève ?",
@@ -135,7 +135,7 @@ func TestBriefAnswerLegacyPublicationIsNotEvent(t *testing.T) {
 		t.Fatalf("réponse manquante : %v", err)
 	}
 	a := value.(documentaryAnswer)
-	want := answerFact{Label: "Date de publication sur Polradar", Value: "2026-01-02", SourceID: "polradar-breve:reunion-test"}
+	want := answerFact{Label: "Date de publication sur Polradar", Value: "2026-01-02", SourceID: "polradar-breve:reunion-test", ValeurCitable: "2 janvier 2026", URLSource: site + "/breves/reunion-test/"}
 	if a.State != "partiel" || a.Reason != "date_non_etablie" || len(a.Results) != 1 ||
 		!reflect.DeepEqual(a.Results[0].Facts, []answerFact{want}) {
 		t.Fatalf("dates non justifiées dans cette édition : %+v", a)

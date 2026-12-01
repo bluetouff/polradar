@@ -1,14 +1,20 @@
 package main
 
 import (
+	"fmt"
 	"regexp"
 	"slices"
 	"strings"
 )
 
-var programmeMetricQuestion = regexp.MustCompile(`\b(?:combien|quel montant|quel nombre|quelle duree|quel ratio)\b`)
-var programmeMetricNext = regexp.MustCompile(`\bet (?:combien|quel montant|quel nombre|quelle duree|quel ratio)\b`)
+const programmeMetricLead = `(?:combien|(?:quel(?: est le)?|quels) (?:montant|nombre|ratio|delais?|minimum|maximum|seuil|plafond|horizon)|(?:quelle|quelles) (?:duree|decote|somme|annee)|quels sont les delais)`
+
+var programmeMetricQuestion = regexp.MustCompile(`\b` + programmeMetricLead + `\b`)
+var programmeMetricNext = regexp.MustCompile(`\bet (?:a |en )?` + programmeMetricLead + `\b`)
 var programmeMetricPeriod = regexp.MustCompile(`\b(?:par |(?:en|sur) (?:un|une|[0-9]+) )(?:an|ans|annee|annees|trimestre|mois|semaine|semaines|jour|jours|heure|heures)\b`)
+
+var programmeMetricMonths = []string{"janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout", "septembre", "octobre", "novembre", "decembre"}
+var programmeMetricPublication = regexp.MustCompile(`\b(?:du |(?:presente|publie|paru) (?:le |en ))(?:([0-9]{1,2}) )?(` + strings.Join(programmeMetricMonths, "|") + `)(?: ((?:19|20)[0-9]{2}))?\b`)
 
 var programmeMetricPhrases = strings.NewReplacer(
 	" revenus salariaux ", " revenus du travail ",
@@ -16,6 +22,9 @@ var programmeMetricPhrases = strings.NewReplacer(
 	" chaque annee ", " par an ",
 	" faire intervenir des medecins ", " medecins ",
 	" zones sous dotees ", " zone sous dotee ",
+	" trajectoire budgetaire ", " plan budgetaire ",
+	" plan de redressement budgetaire ", " plan budgetaire ",
+	" au dela des ", " en plus des ",
 )
 
 var programmeMetricWords = map[string]string{
@@ -24,11 +33,16 @@ var programmeMetricWords = map[string]string{
 	"euros": "euro", "prives": "prive", "publics": "public",
 	"reprend": "reprise", "reprendre": "reprise", "salaire": "revenus du travail",
 	"annuellement": "par an", "minimale": "minimum", "minimal": "minimum",
+	"totale": "total", "delais": "delai",
+	"ajouter": "supplementaire", "supplementaires": "supplementaire",
+	"additionnel": "supplementaire", "additionnels": "supplementaire", "six": "6",
+	"prevus": "prevu",
 }
 
 // These words describe the reader's question, not a document's scope.
 var programmeMetricFraming = wordSet("combien montant nombre duree ratio temps pendant fixe fixer objectif volet permettrait touche " +
-	"envisage envisagee envisages prevues prevue")
+	"envisage envisagee envisages prevues prevue annonce annonces annoncee demande proposes proposees indique retient viser visee visees " +
+	"quels sont les somme fois")
 var programmeDurationUnits = wordSet("an ans annee annees mois semaine semaines jour jours heure heures minute minutes")
 
 func programmeMetricText(text string) string {
@@ -42,27 +56,39 @@ func programmeMetricText(text string) string {
 }
 
 type programmeMetricRequest struct {
-	terms, periods []string
-	duration       bool
-	financeUnit    string
+	terms, periods           []string
+	duration, horizon, money bool
+	financeUnit              string
+	publication              []string
+	sameMeasure              bool
 }
 
 func programmeMetricRequests(topic string) []programmeMetricRequest {
 	if !programmeMetricQuestion.MatchString(topic) || answerHas(topic, "parti", "formation politique", "groupe parlementaire", "contre budget") {
 		return nil
 	}
+	publication := programmeMetricPublication.FindStringSubmatch(topic)
+	if publication != nil {
+		topic = strings.Replace(topic, publication[0], " ", 1)
+	}
 	parts := []string{topic}
+	sharedDelay := false
 	if where := programmeMetricNext.FindAllStringIndex(topic, 2); len(where) > 0 {
 		if len(where) != 1 || !programmeMetricQuestion.MatchString(topic[:where[0][0]]) {
 			return nil
 		}
 		parts = []string{topic[:where[0][0]], topic[where[0][0]+3:]}
+	} else if answerHas(topic, "quels delais", "quels sont les delais") {
+		if first, second, found := strings.Cut(topic, " et pour "); found && !strings.Contains(second, " et pour ") {
+			parts, sharedDelay = []string{first, second}, true
+		}
 	}
 	requests := make([]programmeMetricRequest, 0, len(parts))
-	for _, part := range parts {
+	for i, part := range parts {
 		text := programmeMetricText(part)
-		terms := slices.DeleteFunc(answerTerms(text), func(word string) bool { return programmeMetricFraming[word] })
-		if len(terms) < 2 {
+		horizon := answerHas(text, "quel horizon", "quelle annee")
+		terms := slices.DeleteFunc(answerTerms(text), func(word string) bool { return programmeMetricFraming[word] || word == "delai" })
+		if len(terms) < 2 && !(horizon && i == 1) {
 			return nil
 		}
 		financeUnit := ""
@@ -75,11 +101,31 @@ func programmeMetricRequests(topic string) []programmeMetricRequest {
 		requests = append(requests, programmeMetricRequest{
 			terms:       terms,
 			periods:     programmeMetricPeriod.FindAllString(text, -1),
-			duration:    answerHas(text, "combien de temps", "quelle duree"),
+			duration:    sharedDelay || answerHas(text, "combien de temps", "quelle duree", "quel delai", "quel est le delai", "quels sont les delai"),
+			horizon:     horizon,
+			money:       answerHas(text, "quelle somme"),
 			financeUnit: financeUnit,
+			publication: publication,
+			sameMeasure: i == 1 && (sharedDelay || horizon && len(terms) < 2),
 		})
 	}
 	return requests
+}
+
+func (request programmeMetricRequest) sourceMatches(s answerSource, sourceID string) bool {
+	if s.ID != sourceID || s.URL == "" || s.Passage == "" {
+		return false
+	}
+	if date := request.publication; date != nil {
+		if !dayOK(s.Publication) {
+			return false
+		}
+		month := fmt.Sprintf("%02d", slices.Index(programmeMetricMonths, date[2])+1)
+		return s.Publication[5:7] == month &&
+			(date[1] == "" || strings.TrimPrefix(s.Publication[8:], "0") == strings.TrimPrefix(date[1], "0")) &&
+			(date[3] == "" || s.Publication[:4] == date[3])
+	}
+	return true
 }
 
 func programmeMetricFactText(fact answerFact) string {
@@ -104,8 +150,10 @@ func (request programmeMetricRequest) facts(item answerItem, language map[string
 		unit := programmeMetricText(fact.Unit)
 		first, _, _ := strings.Cut(unit, " ")
 		if request.duration && !programmeDurationUnits[first] ||
+			request.horizon && first != "annee" ||
+			request.money && !answerHas(unit, "euro") ||
 			request.financeUnit != "" && unit != request.financeUnit ||
-			!slices.ContainsFunc(item.Sources, func(s answerSource) bool { return s.ID == fact.SourceID && s.Passage != "" }) {
+			!slices.ContainsFunc(item.Sources, func(s answerSource) bool { return request.sourceMatches(s, fact.SourceID) }) {
 			continue
 		}
 		factText := programmeMetricFactText(fact)
@@ -122,7 +170,7 @@ func (request programmeMetricRequest) facts(item answerItem, language map[string
 				score++
 			}
 		}
-		if score == 0 || score < best {
+		if (score == 0 && !request.horizon) || score < best {
 			continue
 		}
 		if score > best {
@@ -147,13 +195,20 @@ func (c *snapshot) answerProgrammeMetrics(result *documentaryAnswer, person cand
 			continue
 		}
 		item := c.measureAnswer(m)
-		language := indexedTerms(programmeMetricText(item.Title + " " + item.Summary + " " + m.Theme))
+		text := item.Title + " " + item.Summary + " " + m.Theme + " " + m.Edition
+		if m.Timing != nil {
+			text += " " + *m.Timing
+		}
+		language := indexedTerms(programmeMetricText(text))
 		for _, fact := range item.Facts {
 			for word := range indexedTerms(programmeMetricFactText(fact)) {
 				language[word] = true
 			}
 		}
 		for i, request := range requests {
+			if request.sameMeasure && len(requests[0].facts(item, language)) != 1 {
+				continue
+			}
 			if facts := request.facts(item, language); len(facts) == 1 {
 				if items[i].ID != "" {
 					return
@@ -171,6 +226,13 @@ func (c *snapshot) answerProgrammeMetrics(result *documentaryAnswer, person cand
 			items[0].Facts = append(items[0].Facts, items[1].Facts[0])
 		}
 		items = items[:1]
+	}
+	for i := range items {
+		item := &items[i]
+		item.Summary = ""
+		item.Sources = slices.DeleteFunc(item.Sources, func(source answerSource) bool {
+			return !slices.ContainsFunc(item.Facts, func(fact answerFact) bool { return fact.SourceID == source.ID })
+		})
 	}
 	result.Results = items
 	result.Coverage.Scope = "Chiffres sourcés des propositions attribuées à " + person.Name

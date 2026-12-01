@@ -35,12 +35,14 @@ type answerSource struct {
 }
 
 type answerFact struct {
-	Label    string `json:"libelle"`
-	Value    string `json:"valeur"`
-	Unit     string `json:"unite,omitempty"`
-	Period   string `json:"periode,omitempty"`
-	Basis    string `json:"base,omitempty"`
-	SourceID string `json:"sourceId,omitempty"`
+	Label         string `json:"libelle"`
+	Value         string `json:"valeur"`
+	ValeurCitable string `json:"valeurCitable,omitempty" jsonschema:"Valeur et unité à reprendre avec les conditions du libellé et du contexte."`
+	URLSource     string `json:"urlSource,omitempty" jsonschema:"URL du document qui étaye ce fait. Conserver le repère du passage."`
+	Unit          string `json:"unite,omitempty"`
+	Period        string `json:"periode,omitempty"`
+	Basis         string `json:"base,omitempty"`
+	SourceID      string `json:"sourceId,omitempty"`
 }
 
 type answerRelation struct {
@@ -95,6 +97,7 @@ type documentaryAnswer struct {
 	Title       string         `json:"titre"`
 	Explanation string         `json:"explication"`
 	Reason      string         `json:"motif,omitempty"`
+	Absence     *answerAbsence `json:"absence,omitempty"`
 	Coverage    answerCoverage `json:"couverture"`
 	Results     []answerItem   `json:"resultats"`
 	Links       []answerLink   `json:"liens"`
@@ -421,6 +424,12 @@ func (c *snapshot) answer(a answerArgs) (any, bool, error) {
 					break
 				}
 			}
+			if len(people) == 1 {
+				c.answerProgrammeMetrics(&result, people[0], topic)
+				if len(result.Results) > 0 {
+					break
+				}
+			}
 		}
 		if len(people) == 1 && people[0].WithdrawnOn == "" {
 			position := newDocumentaryAnswer("proposition")
@@ -465,14 +474,12 @@ func (c *snapshot) answer(a answerArgs) (any, bool, error) {
 	if err != nil {
 		return nil, false, err
 	}
-	if len(people) == 1 && len(result.Results) == 0 && (intent == "proposition" || intent == "financement") {
-		c.answerProgrammeMetrics(&result, people[0], topic)
-	}
 	if result.Intent == "proposition" && result.State == "sans-resultat" {
 		c.answerReviewedProgrammeGap(&result, topic, people)
 	}
 	if result.State == "documente" && slices.ContainsFunc(result.Results, func(row answerItem) bool { return len(row.Sources) == 0 }) {
 		result.describe("partiel", "piece_non_disponible", "Une référence originale manque dans la réponse. La rubrique indique le périmètre des données disponibles.")
 	}
+	result.bindFactCitations()
 	return result, len(result.Results) == 0, nil
 }

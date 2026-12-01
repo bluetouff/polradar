@@ -239,6 +239,46 @@ test('la demande explicite conserve le lien versionné et le passage vérifiable
   expect(posted).toEqual([{ question: education }]);
 });
 
+test('une précision absente renvoie au document examiné au clavier', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  const source = 'https://www.edouardphilippe.fr/programme/energie';
+  await page.route('**/api/v1/reponse', async (route) => {
+    await route.fulfill({
+      json: {
+        donnees: {
+          etat: 'sans-resultat',
+          motif: 'precision_absente_du_document',
+          explication: 'Le programme ne donne aucun nombre de parcs éoliens.',
+          absence: {
+            portee: 'document',
+            valeur: 'Nombre de parcs éoliens non précisé',
+            urlSource: source,
+          },
+          resultats: [],
+          liens: [{ libelle: 'Volet énergie', url: source }],
+          couverture: { url: source },
+        },
+      },
+    });
+  });
+  await page.goto('/demander/');
+  const query = page.getByRole('searchbox');
+  await query.fill('Quel nombre de parcs éoliens dans le volet énergie ?');
+  await query.press('Enter');
+  const panel = page.locator('#answer-panel');
+  await expect(
+    panel.getByRole('heading', { name: 'Précision absente du document' }),
+  ).toBeFocused();
+  const proof = panel.getByRole('link', { name: /Lire le document examiné/ });
+  await expect(proof).toHaveAttribute('href', source);
+  await expect(proof).toHaveAttribute('rel', 'noopener noreferrer');
+  await page.keyboard.press('Tab');
+  await expect(proof).toBeFocused();
+  await expect(panel.locator('#answer-results li')).toHaveCount(0);
+});
+
 test('un manque documentaire puis une panne laissent une recherche locale utilisable', async ({
   page,
 }) => {

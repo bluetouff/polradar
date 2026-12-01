@@ -184,6 +184,7 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 		result.Coverage.URL = parliamentaryArchivePage
 		result.Links = []answerLink{{"Index des périodes couvertes par le registre", parliamentaryArchiveIndex}}
 		result.describe("hors-perimetre", "periode_hors_registre", "Date hors couverture du registre pour cette institution.")
+		result.citeAbsence("registre", "Date hors couverture", parliamentaryArchiveIndex)
 		return nil
 	}
 	if len(people) == 1 && ballot == "" && num == "" {

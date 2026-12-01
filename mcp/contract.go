@@ -132,6 +132,7 @@ func toolOutput(name string) map[string]any {
 		}
 		props := schema.Properties
 		props["etat"].Enum = []any{"documente", "partiel", "sans-resultat", "ambigu", "hors-perimetre"}
+		props["absence"].Properties["portee"].Enum = []any{"document", "registre"}
 		for _, intent := range slices.Sorted(maps.Keys(answerRoutes)) {
 			props["intention"].Enum = append(props["intention"].Enum, intent)
 		}

@@ -268,7 +268,7 @@ func TestPublishedAnswer(t *testing.T) {
 		{"Quel vote Bruno Retailleau a-t-il exprimé lors du scrutin du Sénat sur l’article 7 du budget rectificatif de la Sécurité sociale, le 8 mars 2023 ?", "scrutin", "documente", "senat-2022-233", func(t *testing.T, a documentaryAnswer) {
 			r := a.Results[0]
 			if len(a.Results) != 1 || *a.Coverage.Total != 1 || len(r.Facts) != 1 ||
-				r.Facts[0] != (answerFact{Label: "Bruno Retailleau", Value: "pour", Period: "2023-03-08", SourceID: r.ID}) ||
+				r.Facts[0] != (answerFact{Label: "Bruno Retailleau", Value: "pour", Period: "2023-03-08", SourceID: r.ID, ValeurCitable: "pour", URLSource: "https://www.senat.fr/scrutin-public/2022/scr2022-233.html"}) ||
 				len(r.Sources) != 1 || r.Sources[0].URL != "https://www.senat.fr/scrutin-public/2022/scr2022-233.html" {
 				t.Fatal(a)
 			}
@@ -302,9 +302,12 @@ func TestPublishedAnswer(t *testing.T) {
 		{"Le sondage Élabé publié le 2026-08-29 avait-il encore un terrain le 30 août 2026 ?", "sondage", "sans-resultat", "", nil},
 		{"Quel horizon temporel Polradar rattache-t-il aux économies annoncées dans l’affectation du programme de David Lisnard ?", "financement", "documente", "lisnard-affectations", func(t *testing.T, a documentaryAnswer) {
 			r := a.Results[0]
-			want := answerFact{Label: "Périodicité des économies annoncées", Value: "annuel", Period: "Par an à terme ; montée en charge progressive", SourceID: "lisnard-repartition-2026"}
+			if len(r.Sources) != 3 {
+				t.Fatal(r.Sources)
+			}
+			want := answerFact{Label: "Périodicité des économies annoncées", Value: "annuel", Period: "Par an à terme ; montée en charge progressive", SourceID: "lisnard-repartition-2026", ValeurCitable: "annuel", URLSource: r.Sources[0].URL}
 			if len(r.Facts) != 1 || r.Facts[0] != want || r.Person != "lisnard" || r.URL != site+"/financements/#carte=lisnard-affectations" || a.Coverage.URL != r.URL ||
-				len(r.Sources) != 3 || r.Sources[0].ID != want.SourceID || r.Sources[1].ID != "lisnard-crayon-2026" || r.Sources[2].ID != "lisnard-economies-annuelles-2026" {
+				r.Sources[0].ID != want.SourceID || r.Sources[1].ID != "lisnard-crayon-2026" || r.Sources[2].ID != "lisnard-economies-annuelles-2026" {
 				t.Fatal(a)
 			}
 		}},
@@ -333,7 +336,7 @@ func TestPublishedAnswer(t *testing.T) {
 		}},
 		{"Quel est actuellement le taux d’inflation harmonisée en France en octobre 2026 ?", "economie", "documente", "inflation", func(t *testing.T, a documentaryAnswer) {
 			r := a.Results[0]
-			want := answerFact{Label: r.Title, Value: "3.7", Unit: "%", Period: "2026-10", SourceID: "prc_hicp_minr"}
+			want := answerFact{Label: r.Title, Value: "3.7", Unit: "%", Period: "2026-10", SourceID: "prc_hicp_minr", ValeurCitable: "3,7 %", URLSource: r.Sources[0].URL}
 			if r.Facts[0] != want || !strings.Contains(r.Sources[0].URL, "prc_hicp_minr") {
 				t.Fatal(r)
 			}

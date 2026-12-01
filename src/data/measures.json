@@ -1257,23 +1257,32 @@
     "parentId": "philippe-fiscalite",
     "candidate": "philippe",
     "theme": "fiscalite",
-    "revision": 3,
+    "revision": 4,
     "title": "Déficit inférieur à 2,5 % en fin de quinquennat",
     "description": "Ramener le déficit public sous 2,5 % de la richesse nationale à la fin du quinquennat.",
     "beneficiaries": null,
     "timing": "Fin du quinquennat.",
     "financing": null,
-    "metrics": [],
+    "metrics": [
+      {
+        "key": "deficit-fin-quinquennat",
+        "label": "Seuil que le déficit public devrait rester strictement en dessous à la fin du quinquennat",
+        "value": 2.5,
+        "unit": "% du PIB",
+        "sourceId": "philippe-budget"
+      }
+    ],
     "amounts": [],
     "sourceRefs": [
       {
         "sourceId": "philippe-budget",
-        "locator": "Propositions phares et réponse sur le plan de réduction de la dette"
+        "locator": "Propositions phares, deuxième point, et première réponse sur la réduction de la dette",
+        "fragment": ":~:text=le%20d%C3%A9ficit%20sous%202%2C5%C2%A0%25%20de%20la%20richesse%20nationale%20%C3%A0%20la%20fin%20du%20quinquennat"
       }
     ],
     "scope": "campagne",
     "edition": "Campagne présidentielle 2027",
-    "checked": "2026-11-17"
+    "checked": "2026-12-01"
   },
   {
     "id": "philippe-fiscalite-2",
@@ -1309,7 +1318,7 @@
     "parentId": "philippe-climat",
     "candidate": "philippe",
     "theme": "climat",
-    "revision": 3,
+    "revision": 4,
     "title": "Relancer la filière nucléaire",
     "description": "Le programme prévoit de lancer huit EPR supplémentaires, soit quatorze nouveaux réacteurs avec les six que le candidat présente comme déjà prévus. Il prévoit également de développer les énergies renouvelables là où elles sont jugées efficaces.",
     "beneficiaries": null,
@@ -1318,8 +1327,15 @@
     "metrics": [
       {
         "key": "epr-supplementaires",
-        "label": "EPR supplémentaires proposés",
+        "label": "EPR supplémentaires à lancer en plus des 6 déjà prévus",
         "value": 8,
+        "unit": "réacteurs",
+        "sourceId": "philippe-programme-5"
+      },
+      {
+        "key": "epr-total",
+        "label": "Total des nouveaux réacteurs EPR, avec ceux déjà prévus",
+        "value": 14,
         "unit": "réacteurs",
         "sourceId": "philippe-programme-5"
       }
@@ -1327,17 +1343,18 @@
     "amounts": [],
     "sourceRefs": [
       {
-        "sourceId": "philippe-index",
-        "locator": "Dossier initial : Nucléaire et adaptation"
+        "sourceId": "philippe-programme-5",
+        "locator": "Question sur le nombre de réacteurs nucléaires, première phrase, ajout et total",
+        "fragment": ":~:text=8%20EPR%20suppl%C3%A9mentaires"
       },
       {
-        "sourceId": "philippe-programme-5",
-        "locator": "Énergie, première proposition phare et réponses sur les réacteurs et les énergies renouvelables."
+        "sourceId": "philippe-index",
+        "locator": "Dossier initial : Nucléaire et adaptation"
       }
     ],
     "scope": "campagne",
     "edition": "Campagne présidentielle 2027",
-    "checked": "2026-11-24"
+    "checked": "2026-12-01"
   },
   {
     "id": "philippe-climat-2",
@@ -11030,9 +11047,9 @@
     "parentId": "philippe-travail",
     "candidate": "philippe",
     "theme": "travail",
-    "revision": 2,
+    "revision": 3,
     "title": "Cofinancer les infrastructures de calcul dans le plan Horizon 2050",
-    "description": "Édouard Philippe propose un euro de financement public pour un euro privé. Le projet associe un fonds de capitalisation, la BEI et un livret pour financer des infrastructures de calcul louées aux opérateurs.",
+    "description": "Le plan Horizon 2050 prévoit un euro privé pour chaque euro public. Le projet associe un fonds de capitalisation, la BEI et un livret pour financer des infrastructures de calcul louées aux opérateurs.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
@@ -11049,7 +11066,8 @@
     "sourceRefs": [
       {
         "sourceId": "philippe-ia",
-        "locator": "Question « C’est quoi le plan Horizon 2050 ? »"
+        "locator": "Question sur le plan Horizon 2050, première phrase sur le principe du cofinancement",
+        "fragment": ":~:text=un%20euro%20public%20pour%20un%20euro%20priv%C3%A9"
       }
     ],
     "scope": "campagne",
@@ -45461,9 +45479,9 @@
     "parentId": "philippe-climat",
     "candidate": "philippe",
     "theme": "climat",
-    "revision": 1,
+    "revision": 2,
     "title": "Accorder la même aide à l’achat d’une voiture électrique neuve ou d’occasion",
-    "description": "Le montant de l’aide serait identique pour ces deux marchés.",
+    "description": "Édouard Philippe propose la même aide à l’achat d’une voiture électrique d’occasion que pour une voiture neuve. Ce passage du volet Énergie ne fixe pas de montant pour cette aide.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
@@ -45471,13 +45489,18 @@
     "amounts": [],
     "sourceRefs": [
       {
+        "sourceId": "philippe-programme-5",
+        "locator": "Question sur l’aide à l’achat d’une voiture électrique, première phrase",
+        "fragment": ":~:text=la%20m%C3%AAme%20aide%20pour%20l%E2%80%99achat%20d%E2%80%99une%20voiture%20%C3%A9lectrique%20d%E2%80%99occasion"
+      },
+      {
         "sourceId": "philippe-programme-1",
         "locator": "Rubrique « Adaptation climatique », question « Que propose Édouard Philippe pour aider à acheter une voiture électrique ? »."
       }
     ],
     "scope": "campagne",
     "edition": "Croire en nous · programme présidentiel 2027",
-    "checked": "2026-11-24"
+    "checked": "2026-12-01"
   },
   {
     "id": "philippe-limiter-les-exigences-agricoles-francaises-au-niveau-prevu-par-lunion-europeenn",
@@ -45927,27 +45950,39 @@
     "parentId": "philippe-social",
     "candidate": "philippe",
     "theme": "social",
-    "revision": 2,
+    "revision": 3,
     "title": "Fixer des délais de réponse aux maisons départementales du handicap",
     "description": "La maison départementale des personnes handicapées (MDPH) donnerait une première réponse sous deux mois, puis une décision définitive sous trois mois, sauf situation exceptionnellement complexe et motivée. La première réponse préciserait si le dossier est complet, son avancement et les prochaines étapes. Une solution d’accompagnement provisoire pourrait être recherchée quand la situation le justifie.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
-    "metrics": [],
+    "metrics": [
+      {
+        "key": "mdph-premiere-reponse",
+        "label": "Délai proposé pour la première réponse de la MDPH",
+        "value": 2,
+        "unit": "mois",
+        "sourceId": "philippe-programme-8"
+      },
+      {
+        "key": "mdph-decision-definitive",
+        "label": "Délai proposé pour la décision définitive de la MDPH, sauf situation exceptionnellement complexe et motivée",
+        "value": 3,
+        "unit": "mois",
+        "sourceId": "philippe-programme-8"
+      }
+    ],
     "amounts": [],
     "sourceRefs": [
       {
         "sourceId": "philippe-programme-8",
-        "locator": "Questions-réponses, « Dans quel délai la MDPH devra-t-elle répondre avec Édouard Philippe ? »."
-      },
-      {
-        "sourceId": "philippe-programme-8",
-        "locator": "Rubrique « Handicap », question « Dans quel délai la MDPH devra-t-elle répondre avec Édouard Philippe ? »."
+        "locator": "Question sur le délai de réponse de la MDPH, première phrase, délais et exception",
+        "fragment": ":~:text=une%20premi%C3%A8re%20r%C3%A9ponse%20de%20la%20MDPH%20sous%20deux%20mois%2C%20puis%20une%20d%C3%A9cision%20d%C3%A9finitive%20sous%20trois%20mois"
       }
     ],
     "scope": "campagne",
     "edition": "Croire en nous · programme présidentiel 2027",
-    "checked": "2026-11-28"
+    "checked": "2026-12-01"
   },
   {
     "id": "philippe-garantir-quinze-jours-de-repit-par-an-aux-aidants-les-plus-sollicites",
@@ -76190,24 +76225,46 @@
     "parentId": "lepen-retraites-2027",
     "candidate": "lepen",
     "theme": "retraites",
-    "revision": 1,
+    "revision": 2,
     "title": "Fixer un plancher de 160 trimestres et revoir la décote",
     "description": "Le projet exige au moins 160 trimestres pour liquider la pension et prévoit une décote de 2,5 % par trimestre manquant plafonnée à 50 %. Le résumé ne précise pas l’articulation de cette règle avec le maintien du taux plein automatique à 67 ans.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
-    "metrics": [],
+    "metrics": [
+      {
+        "key": "retraite-minimum-trimestres",
+        "label": "Minimum de trimestres pour liquider sa retraite",
+        "value": 160,
+        "unit": "trimestres",
+        "sourceId": "lepen-retraites-document-24-novembre"
+      },
+      {
+        "key": "decote-par-trimestre-manquant",
+        "label": "Taux de décote par trimestre de retraite manquant",
+        "value": 2.5,
+        "unit": "% par trimestre manquant",
+        "sourceId": "lepen-retraites-document-24-novembre"
+      },
+      {
+        "key": "decote-plafond-total",
+        "label": "Plafond de la décote totale de la retraite",
+        "value": 50,
+        "unit": "%",
+        "sourceId": "lepen-retraites-document-24-novembre"
+      }
+    ],
     "amounts": [],
     "sourceRefs": [
       {
         "sourceId": "lepen-retraites-document-24-novembre",
-        "locator": "présentation écrite de la réforme des retraites · premier emploi",
+        "locator": "Volet sur la répartition, dernier point de la liste « Pendant la vie active », seuil de liquidation et décote",
         "fragment": ":~:text=Il%20faudra%20au%20moins%20160%20trimestres%20pour%20liquider%20sa%20retraite"
       }
     ],
     "scope": "campagne",
     "edition": "Campagne présidentielle 2027 · Marine Le Pen",
-    "checked": "2026-11-25"
+    "checked": "2026-12-01"
   },
   {
     "id": "lepen-exonerer-cotisations-apres-tous-droits",
@@ -104087,13 +104144,21 @@
     "parentId": "lepen-programme-2027-fiscalite",
     "candidate": "lepen",
     "theme": "fiscalite",
-    "revision": 1,
+    "revision": 2,
     "title": "Viser l’équilibre primaire des comptes publics en 18 mois",
     "description": "Le plan vise ensuite un excédent primaire début 2029. Le solde primaire s’entend avant la charge des intérêts de la dette.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
-    "metrics": [],
+    "metrics": [
+      {
+        "key": "delai-equilibre-primaire",
+        "label": "Délai annoncé pour l’équilibre primaire des comptes publics, avant intérêts de la dette",
+        "value": 18,
+        "unit": "mois",
+        "sourceId": "lepen-plan-redressement-budgetaire-2026"
+      }
+    ],
     "amounts": [],
     "sourceRefs": [
       {
@@ -104104,31 +104169,46 @@
     ],
     "scope": "campagne",
     "edition": "Plan de redressement budgétaire du 6 octobre 2026",
-    "checked": "2026-11-26"
+    "checked": "2026-12-01"
   },
   {
     "id": "lepen-140-milliards-economies-nettes-2032",
     "parentId": "lepen-programme-2027-fiscalite",
     "candidate": "lepen",
     "theme": "fiscalite",
-    "revision": 1,
+    "revision": 2,
     "title": "Viser 140 milliards d’euros nets d’économies en 2032",
-    "description": "L’ajustement annoncé se mesure par rapport à l’exercice 2026. Le plan vise des dépenses publiques sous 50 % du PIB en 2032.",
+    "description": "Le plan de redressement budgétaire présenté le 6 octobre vise 140 milliards d’euros nets d’économies en 2032 par rapport à l’exercice 2026.",
     "beneficiaries": null,
-    "timing": null,
+    "timing": "En 2032, comparé à l’exercice 2026.",
     "financing": null,
-    "metrics": [],
+    "metrics": [
+      {
+        "key": "economies-nettes-objectifs-2032",
+        "label": "Économies nettes visées en 2032 par rapport à l’exercice 2026",
+        "value": 140,
+        "unit": "milliards d’euros",
+        "sourceId": "lepen-plan-redressement-budgetaire-2026"
+      },
+      {
+        "key": "horizon-economies-nettes",
+        "label": "Horizon de l’ajustement des économies nettes, par rapport à l’exercice 2026",
+        "value": 2032,
+        "unit": "année",
+        "sourceId": "lepen-plan-redressement-budgetaire-2026"
+      }
+    ],
     "amounts": [],
     "sourceRefs": [
       {
         "sourceId": "lepen-plan-redressement-budgetaire-2026",
-        "locator": "Objectifs chiffrés",
-        "fragment": ":~:text=Un%20ajustement%20de%20140%20milliards%20d%E2%80%99euros%20nets%20d%E2%80%99%C3%A9conomies%20en%202032"
+        "locator": "Objectifs chiffrés, deuxième point, économies nettes à l’horizon 2032, comparées à 2026",
+        "fragment": ":~:text=Un%20ajustement%20de%20140%20milliards%20d%E2%80%99euros%20nets%20d%E2%80%99%C3%A9conomies%20en%202032%20par%20rapport%20%C3%A0%20l%E2%80%99exercice%202026"
       }
     ],
     "scope": "campagne",
     "edition": "Plan de redressement budgétaire du 6 octobre 2026",
-    "checked": "2026-11-26"
+    "checked": "2026-12-01"
   },
   {
     "id": "lepen-baisser-impots-30-milliards-nets",
