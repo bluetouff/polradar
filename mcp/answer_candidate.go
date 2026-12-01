@@ -14,9 +14,22 @@ func asksCandidateProfile(topic string) bool {
 	case "qui est", "qui est le candidat", "qui est la candidate",
 		"fiche de", "la fiche de", "fiche candidat", "fiche candidate", "fiche de candidature de",
 		"donne moi la fiche de", "montre moi la fiche de", "ou trouver la fiche de",
-		"biographie de", "quelle est la biographie de", "parcours de", "quel est le parcours de",
-		"statut de la candidature de", "quel est le statut de la candidature de",
-		"quelle est la source du statut de la candidature de":
+		"biographie de", "quelle est la biographie de", "parcours de", "quel est le parcours de":
+		return true
+	default:
+		return asksCandidateStatus(topic)
+	}
+}
+
+func asksCandidateStatus(topic string) bool {
+	if rest, ok := strings.CutSuffix(topic, " d"); ok {
+		topic = rest + " de"
+	}
+	switch strings.TrimSuffix(topic, " a la presidentielle") {
+	case "statut de la candidature de", "quel est le statut de la candidature de",
+		"quelle est la source du statut de la candidature de",
+		"maintient il sa candidature", "maintient elle sa candidature", "est il toujours candidat", "est elle toujours candidate",
+		"a t il retire sa candidature", "a t elle retire sa candidature":
 		return true
 	default:
 		return false
@@ -31,7 +44,7 @@ func (c *snapshot) answerCandidateProfile(result *documentaryAnswer, person cand
 	result.Coverage.URL = href
 	result.Links = append([]answerLink{{"Consulter le dossier de " + person.Name, href}}, result.Links...)
 
-	if !strings.Contains(topic, "statut") {
+	if !asksCandidateStatus(topic) {
 		for _, fact := range person.Biography {
 			source := c.answerCitation(fact.Reference)
 			if strings.TrimSpace(fact.Text) == "" || source.ID == "" || source.URL == "" || source.Document == "" || source.Passage == "" {
