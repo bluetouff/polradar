@@ -54,6 +54,11 @@ type reference struct {
 	Locator  string `json:"locator"`
 	Fragment string `json:"fragment,omitempty"`
 }
+type documentAuthor struct {
+	Author  string `json:"author"`
+	Locator string `json:"locator"`
+}
+
 type measure struct {
 	ID              string            `json:"id"`
 	Title           string            `json:"title"`
@@ -94,13 +99,14 @@ type catalog struct {
 		Updated string `json:"corpusUpdated"`
 		Edition string `json:"edition"`
 	} `json:"meta"`
-	Candidates   []candidate
-	Themes       []theme
-	SearchThemes []theme `json:"searchThemes,omitempty"`
-	Sources      []source
-	Measures     []measure
-	Versions     []edition
-	Polls        []record
+	Candidates      []candidate
+	Themes          []theme
+	SearchThemes    []theme `json:"searchThemes,omitempty"`
+	Sources         []source
+	DocumentAuthors map[string]documentAuthor `json:"documentAuthors,omitempty"`
+	Measures        []measure
+	Versions        []edition
+	Polls           []record
 }
 type snapshot struct {
 	contract    *dataContract
@@ -347,6 +353,10 @@ func (c *snapshot) search(a searchArgs) (any, bool, error) {
 }
 
 func (c *snapshot) matchMeasures(a searchArgs) (any, bool, error) {
+	return c.matchMeasuresWhere(a, nil)
+}
+
+func (c *snapshot) matchMeasuresWhere(a searchArgs, keep func(measure) bool) (any, bool, error) {
 	if err := c.checkRevision(a.ExpectedRevision); err != nil {
 		return nil, false, err
 	}
@@ -393,7 +403,7 @@ func (c *snapshot) matchMeasures(a searchArgs) (any, bool, error) {
 			continue
 		}
 		rank, ok := c.lexical[i].rank(query, terms)
-		if ok {
+		if ok && (keep == nil || keep(m)) {
 			hits = append(hits, hit{i, rank})
 		}
 	}

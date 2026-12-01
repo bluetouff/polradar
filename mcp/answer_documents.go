@@ -198,6 +198,12 @@ func (c *snapshot) requestedMeasure(question string) (measure, bool) {
 }
 
 func (c *snapshot) answerProposals(result *documentaryAnswer, question, topic string, people []candidate) error {
+	if result.Intent == "proposition" {
+		if collective, ok := collectiveProgrammeQuestion(topic); ok &&
+			(len(people) == 0 || !c.collectiveProgrammeHasNamedCandidate(question)) {
+			return c.answerCollectiveProgramme(result, question, collective)
+		}
+	}
 	qualifier := ""
 	var person candidate
 	if result.Intent == "proposition" && len(people) == 1 && people[0].WithdrawnOn == "" {
