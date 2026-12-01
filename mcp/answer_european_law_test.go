@@ -1,6 +1,9 @@
 package main
 
 import (
+	"errors"
+	"os"
+	"path/filepath"
 	"slices"
 	"testing"
 	"time"
@@ -19,6 +22,43 @@ func TestCitedLawSections(t *testing.T) {
 		if got := citedLawSections(test.label); !slices.Equal(got, test.want) {
 			t.Errorf("%q : %v, attendu %v", test.label, got, test.want)
 		}
+	}
+}
+
+func TestEuropeanLawRulesCompatibility(t *testing.T) {
+	const question = "Que prévoit l’article 20 du RGPD ?"
+	for _, test := range []struct {
+		name, dossier string
+		invalid       bool
+	}{
+		{"retraite historique", `{"id":"retraite-regime-general","cohorts":[]}`, false},
+		{"regles absentes", `{"id":"portabilite"}`, true},
+		{"regles nulles", `{"id":"retraite-regime-general","rules":null}`, true},
+		{"regles vides", `{"id":"portabilite","rules":[]}`, true},
+		{"regles malformees", `{"id":"portabilite","rules":{}}`, true},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			root := t.TempDir()
+			dir := filepath.Join(root, "api", "documentation")
+			if err := os.MkdirAll(dir, 0700); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.WriteFile(filepath.Join(dir, "droit.json"), []byte(`{"items":[`+test.dossier+`]}`), 0600); err != nil {
+				t.Fatal(err)
+			}
+			c := snapshot{root: root, contract: &dataContract{Collections: map[string]int{"droit": dataMajor}}}
+			var answer documentaryAnswer
+			err := c.answerEuropeanLaw(&answer, question, normalize(question))
+			if test.invalid {
+				if !errors.Is(err, invalidCorpus) {
+					t.Fatalf("corpus invalide attendu, erreur obtenue : %v", err)
+				}
+				return
+			}
+			if err != nil || answer.State != "hors-perimetre" || answer.Reason != "article_non_documente" || len(answer.Results) != 0 {
+				t.Fatalf("absence de passage attendue, état %s, motif %s, erreur %v", answer.State, answer.Reason, err)
+			}
+		})
 	}
 }
 

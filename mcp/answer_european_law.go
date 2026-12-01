@@ -114,8 +114,13 @@ func (c *snapshot) answerEuropeanLaw(result *documentaryAnswer, question, topic 
 	var matches []candidateRule
 	best := 0
 	for _, row := range rows {
+		raw, hasRules := row["rules"]
+		if !hasRules && row.str("id") == "retraite-regime-general" {
+			// The historical pension dossier contains cohorts, but no list of rules.
+			continue
+		}
 		var rules []lawRule
-		if json.Unmarshal(row["rules"], &rules) != nil {
+		if json.Unmarshal(raw, &rules) != nil || len(rules) == 0 {
 			return invalidCorpus
 		}
 		for _, rule := range rules {
