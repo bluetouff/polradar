@@ -13,6 +13,35 @@ import { dateSchema } from '../src/lib/schema.mjs';
 import { socialImageFor } from '../src/lib/social-images.mjs';
 
 const root = path.resolve('dist');
+
+const readerDirectory = path.join(root, 'hors-ligne');
+const readerScripts = ['lecteur-v1.js', 'worker-v1.js'];
+const readerFiles = ['v1/index.html', 'lecteur-v1.css', ...readerScripts];
+const readerTemplates = await Promise.all(
+  readerFiles.map((file) =>
+    readFile(
+      path.join(
+        readerScripts.includes(file) ? 'public/hors-ligne' : readerDirectory,
+        file,
+      ),
+    ),
+  ),
+);
+const readerHash = createHash('sha256');
+for (const part of readerTemplates)
+  readerHash.update(String(part.length) + ':').update(part);
+const readerCache = 'polradar-lecteur-v2-' + readerHash.digest('hex');
+for (const file of readerScripts) {
+  const content = readerTemplates[readerFiles.indexOf(file)].toString('utf8');
+  const marker = "const cacheName = 'polradar-lecteur-v2';";
+  if (!content.includes(marker))
+    throw Error('Génération du lecteur hors ligne absente : ' + file);
+  await writeFile(
+    path.join(readerDirectory, file),
+    content.replace(marker, `const cacheName = '${readerCache}';`),
+  );
+}
+
 async function walk(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
   return (

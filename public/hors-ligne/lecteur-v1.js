@@ -1,7 +1,9 @@
 const readerPath = '/hors-ligne/v1/';
 const workerPath = '/hors-ligne/worker-v1.js';
 const scopePath = '/hors-ligne/';
-const cacheName = 'polradar-lecteur-v1';
+// La construction remplace cette valeur par l’empreinte commune du lecteur.
+const cacheName = 'polradar-lecteur-v2';
+const readerCache = /^polradar-lecteur-v[1-9][0-9]*(?:-[a-f0-9]{64})?$/;
 const key = 'polradar-fiche-hors-ligne-v1';
 const maxBytes = 48 * 1024;
 const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -127,7 +129,7 @@ function capture(panel) {
 
 async function activated(registration) {
   const worker =
-    registration.active ?? registration.installing ?? registration.waiting;
+    registration.installing ?? registration.waiting ?? registration.active;
   if (worker?.state === 'activated') return;
   if (!worker) throw Error('Lecteur indisponible');
   await new Promise((resolve, reject) => {
@@ -149,20 +151,40 @@ async function activated(registration) {
   });
 }
 
-async function shellReady() {
+async function readerCaches() {
+  return (await caches.keys()).filter((name) => readerCache.test(name));
+}
+
+async function shellReady(name = cacheName) {
   return (
-    await Promise.all(shell.map((path) => caches.match(path, { cacheName })))
+    await Promise.all(
+      shell.map((path) => caches.match(path, { cacheName: name })),
+    )
   ).every(Boolean);
 }
 
 async function prepareReader() {
   const scope = new URL(scopePath, location.origin).href;
   const existing = await navigator.serviceWorker.getRegistration(readerPath);
-  if (existing?.scope === scope && existing.active && !(await shellReady()))
-    await existing.unregister();
+  if (existing?.scope === scope && existing.active && !(await shellReady())) {
+    // Un lecteur précédent reste utilisable si son remplacement échoue.
+    const generations = await readerCaches();
+    const available = await Promise.all(
+      generations.map((name) => shellReady(name)),
+    );
+    if (!available.some(Boolean)) await existing.unregister();
+  }
   const registration = await navigator.serviceWorker.register(workerPath, {
     scope: scopePath,
+    updateViaCache: 'none',
   });
+  if (
+    registration.active &&
+    !(await shellReady()) &&
+    !registration.installing &&
+    !registration.waiting
+  )
+    await registration.update();
   await activated(registration);
   if (!(await shellReady())) throw Error('Lecteur incomplet');
 }
@@ -234,7 +256,10 @@ function setupReader(reader) {
   const render = async () => {
     const current = ++generation;
     const snapshot = await read();
-    const cacheExists = await caches.has(cacheName).catch(() => false);
+    const cacheExists = await readerCaches().then(
+      (names) => names.length > 0,
+      () => false,
+    );
     if (current !== generation) return;
     empty.hidden = Boolean(snapshot);
     record.hidden = !snapshot;
@@ -283,11 +308,13 @@ function setupReader(reader) {
     try {
       await navigator.locks.request(key, async () => {
         localStorage.removeItem(key);
-        await caches.delete(cacheName);
         const registration =
           await navigator.serviceWorker.getRegistration(readerPath);
         if (registration?.scope === new URL(scopePath, location.origin).href)
           await registration.unregister();
+        await Promise.all(
+          (await readerCaches()).map((name) => caches.delete(name)),
+        );
       });
       await render();
       empty.textContent = 'Copie et cache effacés de cet appareil.';
