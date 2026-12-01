@@ -320,6 +320,7 @@ test('un dossier conserve la sélection précise du graphique du Studio', async 
     .fill('Graphiques de conjoncture');
   await page.getByRole('button', { name: 'Ajouter', exact: true }).click();
   await expect(page.getByRole('dialog')).toContainText('Référence enregistrée');
+  await page.getByRole('button', { name: 'Fermer' }).click();
 
   await page.goto('/studio/#economie-inflation-periode-recente');
   await add.click();
