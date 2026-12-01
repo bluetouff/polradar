@@ -61,6 +61,86 @@ test('les déclarations distinguent concordance, révision et périmètre', asyn
   ).toBeLessThanOrEqual(320);
 });
 
+test('une déclaration au périmètre incertain expose sa condition avant les chiffres', async ({
+  page,
+  request,
+}) => {
+  await page.goto('/economie/declarations/');
+  const claim = page.getByRole('article', {
+    name: 'Part des dépenses publiques dans le PIB',
+  });
+  await claim
+    .getByRole('link', { name: 'Part des dépenses publiques dans le PIB' })
+    .press('Enter');
+  await expect(page).toHaveURL(/#lisnard-poids-depenses-publiques$/);
+  await expect(claim).toBeFocused();
+  await expect(claim.locator('.economy-result')).toHaveText(
+    'Périmètre à préciser',
+  );
+  await expect(
+    claim.getByRole('heading', { name: 'Conditions de comparaison' }),
+  ).toBeVisible();
+  expect(
+    await claim
+      .locator('blockquote, .economy-condition, .economy-values')
+      .evaluateAll((nodes) => nodes.map((node) => node.tagName)),
+  ).toEqual(['BLOCKQUOTE', 'DIV', 'DL']);
+  await expect(claim.locator('.economy-condition')).toContainText(
+    'sans indiquer l’exercice retenu',
+  );
+  await expect(claim.locator('.economy-values dt')).toHaveText([
+    'Chiffre cité',
+    'Repère statistique',
+  ]);
+  await expect(claim.locator('.economy-values dd').nth(0)).toContainText(
+    '57,5',
+  );
+  await expect(claim.locator('.economy-values dd').nth(1)).toContainText(
+    '57,3',
+  );
+
+  const comparable = page.locator('#labib-depenses-publiques-2019');
+  await expect(comparable.locator('.economy-values dt')).toHaveText([
+    'Chiffre cité',
+    'Chiffre de référence',
+    'Écart cité moins référence',
+  ]);
+  await expect(comparable.locator('.economy-values dd').last()).toContainText(
+    '0,1',
+  );
+
+  const download = page.getByRole('link', { name: 'Vérifications en JSON' });
+  await expect(download).toHaveAttribute(
+    'href',
+    '/api/documentation/verifications.json',
+  );
+  const response = await request.get('/api/documentation/verifications.json');
+  expect(response.ok()).toBe(true);
+  const exportRows = (await response.json()).items;
+  const exported = exportRows.find(
+    (row: { id: string }) => row.id === 'lisnard-poids-depenses-publiques',
+  );
+  expect(exported.result.delta).toBeNull();
+  expect(exported.statement.date).toBeNull();
+  expect(exported.reference.date).toBe('2026-08-28');
+  await expect(claim.locator('blockquote')).toHaveAttribute(
+    'cite',
+    exported.statement.url,
+  );
+  await expect(claim.locator('.economy-statement-source a')).toHaveAttribute(
+    'href',
+    exported.statement.url,
+  );
+  await expect(
+    claim
+      .locator('footer')
+      .getByRole('link', { name: /Insee · Dépenses et recettes publiques/ }),
+  ).toHaveAttribute('href', exported.reference.url);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(320);
+});
+
 test('les 18 cartes économiques gardent leurs graduations et le contraste sur leur surface réelle', async ({
   page,
 }) => {

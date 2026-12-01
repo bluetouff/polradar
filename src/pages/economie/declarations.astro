@@ -36,7 +36,8 @@ const cases = [...statements].sort((a, b) =>
     <div>
       <h1>Déclarations et chiffres publics</h1>
       <p>
-        Les chiffres cités et les statistiques publiées pour la même période.
+        Chaque vérification donne le passage cité, sa source et les conditions
+        de comparaison.
       </p>
     </div>
   </header>
@@ -48,6 +49,9 @@ const cases = [...statements].sort((a, b) =>
       <a href="/economie/declarations/" aria-current="page">
         <Icon name="exchange" /> Déclarations
       </a>
+      <a href="/api/documentation/verifications.json">
+        <Icon name="source" /> Vérifications en JSON
+      </a>
     </nav>
     <div class="economy-claims">
       {cases.map((row) => (
@@ -55,28 +59,37 @@ const cases = [...statements].sort((a, b) =>
           class="economy-claim"
           data-result={row.result.tone}
           id={row.id}
+          aria-labelledby={`${row.id}-titre`}
+          tabindex="-1"
         >
           <header>
             <div>
               <span>{row.speaker}</span>
-              <h2>
+              <h2 id={`${row.id}-titre`}>
                 <a href={`#${row.id}`}>{row.title}</a>
               </h2>
             </div>
             <span class="economy-result">{row.result.label}</span>
           </header>
-          <p class="economy-meta">
+          <p class="economy-meta">{row.period}</p>
+          <blockquote cite={row.statement.url}>« {row.quote} »</blockquote>
+          <p class="economy-meta economy-statement-source">
+            <a href={row.statement.url} rel="noreferrer">
+              {row.statement.title} ↗
+            </a>
+            {' · '}
             {row.statement.date ? (
               <time datetime={row.statement.date}>
                 {publicationDate(row.statement.date)}
               </time>
             ) : (
-              'Publication non datée'
+              'Date de publication à préciser'
             )}
-            {' · '}
-            {row.period}
           </p>
-          <blockquote>« {row.quote} »</blockquote>
+          <div class="economy-condition">
+            <h3>Conditions de comparaison</h3>
+            <p>{row.context}</p>
+          </div>
           <dl class="economy-values">
             <div>
               <dt>Chiffre cité</dt>
@@ -85,7 +98,11 @@ const cases = [...statements].sort((a, b) =>
               </dd>
             </div>
             <div>
-              <dt>Chiffre de référence</dt>
+              <dt>
+                {row.result.tone === 'scope'
+                  ? 'Repère statistique'
+                  : 'Chiffre de référence'}
+              </dt>
               <dd>
                 {printedNumber(row.observed)} <small>{row.unit}</small>
               </dd>
@@ -106,10 +123,8 @@ const cases = [...statements].sort((a, b) =>
               </div>
             )}
           </dl>
-          <p>{row.context}</p>
           <footer class="economy-links">
-            <a href={row.statement.url}>{row.statement.title} ↗</a>
-            <a href={row.reference.url}>
+            <a href={row.reference.url} rel="noreferrer">
               {row.reference.title}
               {row.reference.date &&
                 ` · ${publicationDate(row.reference.date)}`}{' '}
@@ -127,3 +142,21 @@ const cases = [...statements].sort((a, b) =>
     </div>
   </div>
 </Base>
+
+<style>
+  .economy-statement-source {
+    overflow-wrap: anywhere;
+  }
+  .economy-condition {
+    padding: 0.6rem 0.7rem;
+    border-inline-start: 3px solid var(--claim-color);
+    background: #edf2eb;
+  }
+  [data-result='scope'] .economy-condition {
+    background: #e7eef3;
+  }
+  .economy-condition h3 {
+    margin: 0 0 0.3rem;
+    font-size: 0.95rem;
+  }
+</style>
