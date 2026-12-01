@@ -129,6 +129,8 @@ func TestPublishedCandidateProfile(t *testing.T) {
 	for _, tc := range []struct{ question, person string }{
 		{"Qui est Riner ?", "riner"},
 		{"Quel est le statut de la candidature de François Ruffin ?", "ruffin"},
+		{"François Ruffin est-il toujours candidat à la présidentielle ?", "ruffin"},
+		{"François Ruffin a-t-il retiré sa candidature ?", "ruffin"},
 	} {
 		t.Run(tc.person, func(t *testing.T) {
 			person, ok := c.people[tc.person]
