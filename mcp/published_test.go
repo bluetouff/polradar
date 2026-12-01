@@ -101,6 +101,25 @@ func TestPublishedCorpus(t *testing.T) {
 			if c.contract.check(kind) != nil {
 				t.Skip("collection absente de cette édition")
 			}
+			// Check each detail through the normal reader. Bound concurrent
+			// detail reads to limit memory use under -race.
+			ids := make(chan string)
+			var details sync.WaitGroup
+			for range 2 {
+				details.Go(func() {
+					for id := range ids {
+						_, empty, err := c.publicData(dataArgs{Collection: kind, ID: id})
+						if err != nil || empty {
+							t.Errorf("identifiant %s illisible: %v", id, err)
+						}
+					}
+				})
+			}
+			defer func() {
+				close(ids)
+				details.Wait()
+			}()
+
 			seen := map[string]bool{}
 			total := -1
 			for offset := 0; offset == 0 || offset < total; offset += 15 {
@@ -130,10 +149,7 @@ func TestPublishedCorpus(t *testing.T) {
 						t.Fatal("identifiant vide ou en double", r.ID)
 					}
 					seen[r.ID] = true
-					_, empty, err := c.publicData(dataArgs{Collection: kind, ID: r.ID})
-					if err != nil || empty {
-						t.Errorf("identifiant %s illisible: %v", r.ID, err)
-					}
+					ids <- r.ID
 				}
 			}
 			if len(seen) != total {
