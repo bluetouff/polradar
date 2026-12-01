@@ -15,7 +15,7 @@ test('la proposition commune est visible une fois pour chaque sélection concern
     await expect(page.locator('.comparison-card')).toHaveCount(2);
     await expect(page.getByRole('heading', { name: label })).toHaveCount(1);
     const link = page.getByRole('link', { name: aid });
-    await expect(link).toHaveAttribute('href', `/mesures/${slug}/#sources`);
+    await expect(link).toHaveAttribute('href', `/mesures/${slug}/#version-1`);
     await expect(
       page.locator('.comparison-card').getByText(aid, { exact: true }),
     ).toHaveCount(0);
@@ -51,4 +51,39 @@ test('la question expose le projet et sa source en HTML sans JavaScript', async 
     section.getByRole('link', { name: /Projet de protocole d’accord/ }),
   ).toHaveAttribute('href', /\.pdf#page=13$/);
   await context.close();
+});
+
+test('l’export comparateur restitue une seule fois la version du projet', async ({
+  page,
+}) => {
+  await page.goto(
+    '/comparer/#comparaison?question=aide-ukraine&c=tondelier,lepen',
+  );
+  const exportButton = page.getByRole('button', { name: 'Exporter en JSON' });
+  await expect(exportButton).toBeEnabled();
+  const download = page.waitForEvent('download');
+  await exportButton.click();
+  const stream = await (await download).createReadStream();
+  const chunks: Buffer[] = [];
+  for await (const chunk of stream!) chunks.push(chunk);
+  const result = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+  expect(result.sharedProgramme).toBeUndefined();
+  const row = result.complements.filter(
+    ({ measure }: { measure: { id: string } }) => measure.id === slug,
+  );
+  expect(row).toHaveLength(1);
+  expect(row[0]).toMatchObject({
+    shared: true,
+    version: { id: `${slug}-v1` },
+    measure: {
+      partyAuthor: 'La France insoumise et Les Écologistes',
+      scope: 'parti',
+      sourceRefs: [
+        {
+          sourceId: 'ecologistes-projet-protocole-lfi-20261130',
+          fragment: 'page=13',
+        },
+      ],
+    },
+  });
 });
