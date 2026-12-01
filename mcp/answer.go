@@ -351,6 +351,13 @@ func (c *snapshot) answer(a answerArgs) (any, bool, error) {
 		}
 	}
 	intent := answerIntent(intentText, people, ballot)
+	plannedVote := ""
+	if intent == "scrutin" && len(people) == 1 && people[0].WithdrawnOn == "" {
+		plannedVote = plannedVoteKeyword(a.Question, text, ballot)
+		if plannedVote != "" {
+			intent = "proposition"
+		}
+	}
 	if len(people) == 1 && (intent == "proposition" || intent == "source") && asksCandidateProfile(topic) {
 		intent = "candidature"
 	}
@@ -360,6 +367,11 @@ func (c *snapshot) answer(a answerArgs) (any, bool, error) {
 	case "candidature":
 		c.answerCandidateProfile(&result, people[0], topic)
 	case "proposition", "source":
+		if plannedVote != "" {
+			words := programmeWords(plannedVoteQuestion.ReplaceAllString(topic, " "))
+			err = c.answerCandidateCommitment(&result, people[0], words, plannedVote)
+			break
+		}
 		if handled, lookupErr := c.answerFicheFields(&result, a.Question); handled {
 			err = lookupErr
 			break
@@ -409,6 +421,15 @@ func (c *snapshot) answer(a answerArgs) (any, bool, error) {
 			if found, lookupErr := c.answerCandidateQuestion(&position, topic, people[0]); found || lookupErr != nil {
 				result, err = position, lookupErr
 				break
+			}
+			if intent == "financement" && !asksFundingAmount(text) {
+				if words := qualitativeFundingWords(topic); words != "" {
+					err = c.answerCandidateCommitment(&position, people[0], words, "financement")
+					if err != nil || len(position.Results) > 0 {
+						result = position
+						break
+					}
+				}
 			}
 		}
 		if intent == "territoire" {
