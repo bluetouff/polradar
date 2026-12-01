@@ -12,6 +12,12 @@ import { saveView } from './saved-views';
 import { initializeCandidateSearch } from './compare-candidate-search';
 import { attributionLabel } from '../lib/attribution.mjs';
 import {
+  coalitionProjectDossiers,
+  coalitionProjectLabel,
+  coalitionProjectStatus,
+  isCoalitionProjectMeasure,
+} from '../lib/coalition-project';
+import {
   comparisonIds,
   comparisonSlots,
   maxComparisonCandidates,
@@ -266,16 +272,22 @@ function start() {
     );
     const selected = data.candidates.filter(({ id }) => active.includes(id));
     const measuresById = new Map(data.measures.map((m) => [m.id, m]));
+    const showCoalition = active.some((id) =>
+      coalitionProjectDossiers.includes(id),
+    );
     const complements = (reading?.complements ?? []).flatMap((complement) => {
       const version = versionsById.get(complement.versionId);
       const original = version && measuresById.get(version.measureId);
-      if (!version || !original || !active.includes(original.candidate))
+      if (!version || !original) return [];
+      const shared = isCoalitionProjectMeasure(version.snapshot);
+      if (shared ? !showCoalition : !active.includes(original.candidate))
         return [];
       const { id, parentId, candidate, theme, revision } = original;
       return [
         {
           justification: complement.justification,
           version,
+          shared,
           measure: {
             ...version.snapshot,
             id,
@@ -303,8 +315,36 @@ function start() {
           (measure) =>
             active.includes(measure.candidate) &&
             matchesTheme(measure, themeId) &&
+            !isCoalitionProjectMeasure(measure) &&
             (measure.scope !== 'archive' || includeArchives),
         );
+    const sharedProgramme = showCoalition
+      ? subject
+        ? complements
+            .filter(({ shared }) => shared)
+            .map(({ measure }) => measure)
+        : data.measures.filter(
+            (measure) =>
+              isCoalitionProjectMeasure(measure) &&
+              matchesTheme(measure, themeId),
+          )
+      : [];
+    if (sharedProgramme.length) {
+      const section = el('section'),
+        list = el('ul');
+      for (const measure of sharedProgramme) {
+        const item = el('li');
+        item.append(anchor(measure.title, `/mesures/${measure.id}/#sources`));
+        list.append(item);
+      }
+      section.append(
+        el('h3', coalitionProjectLabel),
+        el('p', coalitionProjectStatus),
+        list,
+      );
+      positions.append(section);
+      positions.hidden = false;
+    }
     const approaches = el('ul');
     for (const approach of reading?.positions ?? []) {
       const authors = new Set<string>();
@@ -338,7 +378,7 @@ function start() {
       const candidate = selected.find((candidate) => candidate.id === id)!,
         items = relevant.filter((measure) => measure.candidate === id);
       const extra = complements.filter(
-        ({ measure }) => measure.candidate === id,
+        ({ measure, shared }) => !shared && measure.candidate === id,
       );
       const card = el('article', undefined, 'comparison-card'),
         header = el('header');
@@ -475,9 +515,11 @@ function start() {
       metrics.append(anchor('Voir toutes les réponses', questionDetail.href));
     jumps.hidden = false;
     const sourceIds = new Set(
-      [...relevant, ...complements.map(({ measure }) => measure)].flatMap(
-        (item) => item.sourceRefs.map((ref) => ref.sourceId),
-      ),
+      [
+        ...relevant,
+        ...sharedProgramme,
+        ...complements.map(({ measure }) => measure),
+      ].flatMap((item) => item.sourceRefs.map((ref) => ref.sourceId)),
     );
     const reviews = (reading?.reviews ?? []).filter(({ candidate }) =>
       active.includes(candidate),
@@ -491,6 +533,7 @@ function start() {
         candidates: active,
         includeArchives,
         measures: relevant,
+        ...(sharedProgramme.length ? { sharedProgramme } : {}),
         sources: data.sources.filter((source) => sourceIds.has(source.id)),
         ...(subject
           ? {

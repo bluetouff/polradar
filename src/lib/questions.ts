@@ -10171,6 +10171,237 @@ const additionalAnswers: Record<string, string[]> = {
     'dupont-aignan-programme-constitutionnaliser-argent-liquide-v1',
   ],
 };
+const coalitionComplements: Record<string, Record<string, string>> = {
+  'climat-production-nucleaire': {
+    'projet-coalition-lfi-ecologistes-surement-nucleaire-irsn-cigeo-v1':
+      'Le projet prévoit la sortie du nucléaire, l’arrêt des nouveaux EPR2 et SMR et un moratoire sur Cigéo.',
+    'projet-coalition-lfi-ecologistes-transition-energetique-calendrier-v1':
+      'Le projet fixe à 2060 l’échéance du passage au tout renouvelable.',
+  },
+  'climat-risques-naturels': {
+    'projet-coalition-lfi-ecologistes-argiles-protection-logements-v1':
+      'Le texte prend pour exemple les dégâts causés aux maisons par le retrait-gonflement des argiles.',
+  },
+  'social-protection-risques': {
+    'projet-coalition-lfi-ecologistes-argiles-protection-logements-v1':
+      'Le texte envisage de mutualiser les risques climatiques, dont les dommages causés aux maisons par les mouvements d’argile.',
+  },
+  'climat-aires-marines': {
+    'projet-coalition-lfi-ecologistes-zones-sans-prelevement-aires-protegees-v1':
+      'Le projet prévoit des zones sans prélèvement dans les aires marines protégées et une protection stricte pour 10 % des espaces maritimes d’ici 2030.',
+  },
+  'climat-protection-biodiversite': {
+    'projet-coalition-lfi-ecologistes-zones-sans-prelevement-aires-protegees-v1':
+      'La mesure porte sur les aires marines et les fonds marins.',
+  },
+  'climat-renovation-batiments-publics': {
+    'projet-coalition-lfi-ecologistes-rafraichir-batiments-publics-v1':
+      'Le projet demande de végétaliser et rafraîchir notamment les hôpitaux, les crèches, les écoles et les Ehpad.',
+  },
+  'climat-agriculture-ecologie': {
+    'projet-coalition-lfi-ecologistes-interdire-pesticides-nommes-v1':
+      'L’acétamipride et le flupyradifurone sont les premières substances visées.',
+    'projet-coalition-lfi-ecologistes-revenu-plancher-exploitants-et-conversion-bio-v1':
+      'Le texte prévoit une aide à la conversion biologique et un revenu plancher pour les agriculteurs.',
+  },
+  'agriculture-remuneration-contrats': {
+    'projet-coalition-lfi-ecologistes-revenu-plancher-exploitants-et-conversion-bio-v1':
+      'Le projet vise un revenu plancher pour les agriculteurs. Ce passage n’en fixe pas le montant.',
+  },
+  'climat-responsabilite-pollution': {
+    'projet-coalition-lfi-ecologistes-interdiction-pfas-perturbateurs-endocriniens-v1':
+      'La proposition porte sur l’interdiction des substances au nom du principe de précaution.',
+  },
+  'fiscalite-pole-public-bancaire': {
+    'projet-coalition-lfi-ecologistes-prets-entreprises-emissions-v1':
+      'Le texte prévoit un pôle public bancaire alimenté par l’épargne réglementée pour financer notamment la baisse des émissions des PME et ETI.',
+  },
+  'securite-lutte-racisme': {
+    'projet-coalition-lfi-ecologistes-tests-discrimination-poles-specialises-v1':
+      'Le plan commun prévoit des tests de discrimination et des pôles spécialisés dans les services publics et les cours d’appel.',
+  },
+  'securite-violences-discriminatoires': {
+    'projet-coalition-lfi-ecologistes-tests-discrimination-poles-specialises-v1':
+      'Le texte prévoit des tests de discrimination pouvant entraîner des sanctions.',
+  },
+  'regularisation-sejour': {
+    'projet-coalition-lfi-ecologistes-regulariser-travailleurs-etudiants-parents-v1':
+      'Le projet de coalition élargit la piste de régularisation à trois publics explicitement cités.',
+  },
+  'immigration-travail': {
+    'projet-coalition-lfi-ecologistes-regulariser-travailleurs-etudiants-parents-v1':
+      'Le texte cite les travailleurs parmi les sans-papiers à régulariser.',
+  },
+  'immigration-aide-medicale-etat': {
+    'projet-coalition-lfi-ecologistes-regulariser-travailleurs-etudiants-parents-v1':
+      'Le projet prévoit de garantir aux personnes exilées l’accès à l’aide médicale de l’État.',
+  },
+  'immigration-droit-sol': {
+    'projet-coalition-lfi-ecologistes-regulariser-travailleurs-etudiants-parents-v1':
+      'Les deux formations proposent de rétablir le droit du sol. Le passage ne donne pas les conditions détaillées.',
+  },
+  'social-garde-jeunes-enfants': {
+    'projet-coalition-lfi-ecologistes-moratoire-creches-privees-lucratives-v1':
+      'Les formations proposent un service public de la petite enfance et veulent suspendre le développement des crèches privées lucratives.',
+  },
+  'retraites-conditions-depart': {
+    'projet-coalition-lfi-ecologistes-retraite-penibilite-carrieres-discontinues-v1':
+      'Le projet vise un départ à 60 ans avec 40 annuités et veut revoir le calcul des trimestres pour les parcours pénibles ou discontinus.',
+  },
+  'retraites-penibilite': {
+    'projet-coalition-lfi-ecologistes-retraite-penibilite-carrieres-discontinues-v1':
+      'Le projet demande une meilleure prise en compte de la pénibilité dans les trimestres de retraite.',
+  },
+  'travail-duree-travail': {
+    'projet-coalition-lfi-ecologistes-discussion-temps-travail-metiers-penibles-v1':
+      'Le projet rouvre la discussion sur la réduction des durées hebdomadaire et annuelle, avec une priorité aux métiers pénibles et en horaires décalés.',
+  },
+  'travail-sante-securite': {
+    'projet-coalition-lfi-ecologistes-code-travail-adaptation-chaleur-v1':
+      'Le passage propose d’adapter le code du travail aux fortes chaleurs et aux autres effets du changement climatique.',
+  },
+  'travail-egalite-professionnelle': {
+    'projet-coalition-lfi-ecologistes-conference-sociale-salaires-conditions-travail-v1':
+      'L’égalité salariale entre femmes et hommes figure à l’ordre du jour de la conférence sociale proposée.',
+  },
+  'social-lutte-solitude': {
+    'projet-coalition-lfi-ecologistes-solitude-preserver-cafes-espaces-publics-v1':
+      'Le projet cite les cafés, les espaces publics conviviaux et la réouverture de services publics comme leviers.',
+  },
+  'institutions-competences-territoires': {
+    'projet-coalition-lfi-ecologistes-ecoregions-reglementation-perequation-v1':
+      'Le projet attribuerait aux écorégions un pouvoir réglementaire encadré par une clause écologique et sociale.',
+    'projet-coalition-lfi-ecologistes-accueil-services-publics-15-minutes-v1':
+      'Le projet fixe un maximum de 15 minutes en voiture ou en transports en commun pour accéder à un accueil physique.',
+  },
+  'numerique-services-publics': {
+    'projet-coalition-lfi-ecologistes-accueil-services-publics-15-minutes-v1':
+      'Le projet prévoit des guichets physiques, avec un maximum de 15 minutes de trajet.',
+  },
+  'social-lien-rural': {
+    'projet-coalition-lfi-ecologistes-accueil-services-publics-15-minutes-v1':
+      'Le projet cite notamment les territoires ruraux pour le maillage des accueils physiques.',
+  },
+  'social-revenus-et-prestations': {
+    'projet-coalition-lfi-ecologistes-garantie-autonomie-jeunes-lycees-pro-v1':
+      'Le complément de revenu est prévu d’abord pour les jeunes à partir de 18 ans et les lycéens professionnels dès 16 ans.',
+  },
+  'education-acces-etudes': {
+    'projet-coalition-lfi-ecologistes-places-superieur-apres-parcoursup-monmaster-v1':
+      'Le projet associe la suppression de Parcoursup et de Mon Master à la création de places dans le supérieur.',
+  },
+  'sante-installation-medecins': {
+    'projet-coalition-lfi-ecologistes-generaliser-contrats-etudes-medicaux-v1':
+      'Régulation de l’installation et contrats d’études font partie des réponses communes proposées contre les déserts médicaux.',
+  },
+  'soins-de-proximite': {
+    'projet-coalition-lfi-ecologistes-generaliser-contrats-etudes-medicaux-v1':
+      'Le projet veut étendre les contrats d’études dans les filières médicales et paramédicales et faire participer tous les médecins à la permanence des soins.',
+  },
+  'institutions-liberte-medias': {
+    'projet-coalition-lfi-ecologistes-deconcentration-propriete-medias-culture-v1':
+      'La loi proposée porterait sur la déconcentration de la propriété dans les médias et les industries culturelles.',
+  },
+  'education-exception-culturelle': {
+    'projet-coalition-lfi-ecologistes-deconcentration-propriete-medias-culture-v1':
+      'Le projet lie la loi de déconcentration à la protection des droits d’auteur et de l’exception culturelle.',
+  },
+  'statuts-outre-mer': {
+    'projet-coalition-lfi-ecologistes-kanaky-proposer-association-apres-independance-v1':
+      'Le projet prévoit l’accession à l’indépendance avant tout éventuel accord d’association librement consenti.',
+    'projet-coalition-lfi-ecologistes-corse-autonomie-non-regression-v1':
+      'Le passage qui traite de la Corse prévoit aussi des discussions sur la forme juridique de chaque territoire ultramarin.',
+  },
+  'securite-police-et-controle': {
+    'projet-coalition-lfi-ecologistes-controle-toutes-forces-defenseur-droits-v1':
+      'La structure envisagée remplacerait les inspections de la police et de la gendarmerie nationales.',
+  },
+  'securite-polices-territoriales': {
+    'projet-coalition-lfi-ecologistes-controle-toutes-forces-defenseur-droits-v1':
+      'Le projet donne aussi à l’organisme compétence sur les polices municipales.',
+  },
+  'securite-enquetes-et-trafics': {
+    'projet-coalition-lfi-ecologistes-enquetes-financieres-et-cyber-reseaux-criminels-v1':
+      'Le renforcement des moyens financiers et numériques vise les organisateurs des réseaux criminels.',
+  },
+  'securite-organisation-justice': {
+    'projet-coalition-lfi-ecologistes-parquet-independant-et-modernisation-tribunaux-v1':
+      'Le projet lie indépendance du parquet, modernisation des tribunaux et moyens d’accès au droit.',
+  },
+  'europe-politique-monetaire': {
+    'projet-coalition-lfi-ecologistes-evolution-mandat-bce-plein-emploi-v1':
+      'Le projet veut intégrer le plein emploi, la transition et le bien-être social au mandat de la BCE.',
+    'projet-coalition-lfi-ecologistes-gel-dette-detenue-bce-v1':
+      'Le projet veut obtenir un gel des titres de dette publique détenus par la BCE.',
+  },
+  'fiscalite-objectifs-dette-publique': {
+    'projet-coalition-lfi-ecologistes-gel-dette-detenue-bce-v1':
+      'Le gel concerne seulement la dette détenue par la BCE. Le passage ne donne pas de durée.',
+  },
+  'europe-participation-union': {
+    'projet-coalition-lfi-ecologistes-adapter-droit-europeen-au-cas-par-cas-v1':
+      'Le projet prévoit de négocier des adaptations ou des dérogations avec la Commission et d’employer les clauses de sauvegarde.',
+  },
+  'europe-traite-souverainete': {
+    'projet-coalition-lfi-ecologistes-adapter-droit-europeen-au-cas-par-cas-v1':
+      'Le projet envisage des décisions temporaires dérogeant à certaines règles européennes, sous condition de respect de l’État de droit selon le texte.',
+  },
+  'france-otan': {
+    'projet-coalition-lfi-ecologistes-otan-autonomie-europeenne-vote-assemblee-v1':
+      'La sortie progressive commencerait par celle du commandement intégré. L’Assemblée doit se prononcer selon le texte.',
+  },
+  'europe-defense-commune': {
+    'projet-coalition-lfi-ecologistes-otan-autonomie-europeenne-vote-assemblee-v1':
+      'Le projet lie la sortie progressive de l’OTAN au développement de capacités autonomes avec les partenaires européens.',
+    'projet-coalition-lfi-ecologistes-criteres-souverainete-achats-defense-ue-v1':
+      'Le projet vise des partenariats volontaires et des conditions de souveraineté pour les achats européens.',
+  },
+  'europe-cooperations-industrielles': {
+    'projet-coalition-lfi-ecologistes-criteres-souverainete-achats-defense-ue-v1':
+      'Le périmètre de la condition d’achat est l’armement financé dans des programmes européens.',
+  },
+  'numerique-droits-et-plateformes': {
+    'projet-coalition-lfi-ecologistes-loi-libertes-numeriques-v1':
+      'Le texte prévoit une loi sur les libertés numériques et cite séparément la régulation des plateformes.',
+  },
+  'numerique-liberte-expression-moderation': {
+    'projet-coalition-lfi-ecologistes-loi-libertes-numeriques-v1':
+      'La loi annoncée n’est accompagnée d’aucune règle précise sur le retrait de contenus ou la modération.',
+  },
+  'numerique-centres-de-calcul': {
+    'projet-coalition-lfi-ecologistes-moratoire-centres-donnees-non-souverains-v1':
+      'Le projet vise les centres de données non souverains. Il ne donne pas de définition de la souveraineté dans ce passage.',
+  },
+  'numerique-souverainete-industrielle': {
+    'projet-coalition-lfi-ecologistes-moratoire-centres-donnees-non-souverains-v1':
+      'Le projet associe le moratoire à un plan sur le logiciel libre, les composants essentiels et les infrastructures décentralisées.',
+  },
+  'numerique-regulation-ia': {
+    'projet-coalition-lfi-ecologistes-onu-cadre-gouvernance-ia-v1':
+      'Le projet donne à l’ONU un rôle de coopération sur l’IA, sans proposer de règle technique particulière.',
+  },
+  'europe-israel-palestine': {
+    'projet-coalition-lfi-ecologistes-embargo-armes-biens-double-usage-israel-v1':
+      'L’embargo sur les armes et les biens à double usage serait complété par une suspension de l’accord UE–Israël.',
+  },
+  'europe-paix-israel-palestine': {
+    'projet-coalition-lfi-ecologistes-embargo-armes-biens-double-usage-israel-v1':
+      'Le projet associe l’embargo à la recherche d’un cessez-le-feu durable et à l’application des mesures de la Cour internationale de justice.',
+  },
+  'aide-ukraine': {
+    'projet-coalition-lfi-ecologistes-aide-financiere-militaire-civile-ukraine-v1':
+      'Le soutien français se poursuivrait tant que dure la guerre d’agression. Le projet cite l’aide financière et le matériel militaire et civil.',
+  },
+  'europe-negociation-ukraine': {
+    'projet-coalition-lfi-ecologistes-garanties-ukraine-casques-bleus-deminage-v1':
+      'Le projet prévoit que le peuple ukrainien fixe les modalités d’acceptation d’un accord de paix.',
+  },
+  'europe-indo-pacifique': {
+    'projet-coalition-lfi-ecologistes-taiwan-liberte-circulation-et-paix-v1':
+      'Le projet défend la liberté de circulation et le règlement pacifique dans le détroit de Taïwan.',
+  },
+};
+
 const scopedComplements: Record<string, Record<string, string>> = {
   'securite-violences-intrafamiliales': {
     'branco-voie-etendre-pharos-violences-intrafamiliales-sexuelles-v1':
@@ -12314,7 +12545,11 @@ export const questions = definitions.map((q) => {
   const href = '/questions/' + q.id + '/';
   const answers = new Set([...q.versions, ...(additionalAnswers[q.id] ?? [])]);
   const context = new Map(
-    Object.entries({ ...q.relatedByVersion, ...scopedComplements[q.id] }),
+    Object.entries({
+      ...q.relatedByVersion,
+      ...scopedComplements[q.id],
+      ...coalitionComplements[q.id],
+    }),
   );
   for (const versionId of context.keys()) {
     if (answers.has(versionId))
