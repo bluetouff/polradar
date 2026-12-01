@@ -275,6 +275,10 @@ test('une précision absente renvoie au document examiné au clavier', async ({
   await expect(proof).toHaveAttribute('href', source);
   await expect(proof).toHaveAttribute('rel', 'noopener noreferrer');
   await page.keyboard.press('Tab');
+  await expect(
+    panel.getByRole('button', { name: 'Modifier la question' }),
+  ).toBeFocused();
+  await page.keyboard.press('Tab');
   await expect(proof).toBeFocused();
   await expect(panel.locator('#answer-results li')).toHaveCount(0);
 });
