@@ -11,6 +11,10 @@ import {
 } from './features.mjs';
 
 export const compactSearchPath = 'api/recherche-compacte.bin';
+export const compactSearchLimits = {
+  compressed: 10 * 1024 * 1024,
+  expanded: 64 * 1024 * 1024,
+};
 const version = 1;
 
 /** @typedef {import('./search').SearchEntry} SearchEntry */

@@ -71,7 +71,25 @@ La comparaison sur l’archive publique `d230a4b` retrouve **208 classements ide
 
 À 50 000 entrées, une mesure concurrente du rendu Astro et de la recette de croissance donnait 96,18 ms de p95 pour le prototype et 1 024,75 ms pour le catalogue. Le résultat à faible concurrence reste une mesure CPU locale.
 
-Le format conserve le texte en entier pour garantir les recherches littérales et la continuité des extraits. Les 500 Kio à froid restent un objectif de recette. Sur l’édition réelle à 10 115 entrées, encoder les écarts de ligne en entiers binaires fait gagner environ 40 Ko. Supprimer également les identifiants et dates des lignes ne ramène l’artefact qu’à 1,30 Mo. Pour un prochain essai, il faut mesurer la perte de rappel si le premier chargement se limite aux champs utiles à une recherche courante et réserver le chargement de notices complètes à une action explicite du lecteur. Le mode reste activé sur les builds de recette.
+Le format conserve le texte en entier pour garantir les recherches littérales et la continuité des extraits. Les 500 Kio à froid restent un objectif de recette. Sur l’édition réelle à 10 115 entrées, encoder les écarts de ligne en entiers binaires fait gagner environ 40 Ko. Supprimer également les identifiants et dates des lignes ne ramène l’artefact qu’à 1,30 Mo. Pour un prochain essai, il faut mesurer la perte de rappel si le premier chargement se limite aux champs utiles à une recherche courante et réserver le chargement de notices complètes à une action explicite du lecteur. À cette étape, le mode restait limité aux builds de recette.
+
+## Recherche compacte par défaut, recette du 1er décembre 2026
+
+L’édition publique observée `c9f7f48` a transféré **10 466 894 octets** pour le catalogue JSON, sur un GET qui annonçait gzip et Brotli. La réponse Apache ne contenait aucun `Content-Encoding`. Le lot construit à partir de `aa78144` charge à la première recherche un index fixe de **2 133 086 octets**, pour 14 713 entrées. La baisse mesurée sur les fichiers de cette même recette est de **79,4 %** par rapport au catalogue brut. La taille concerne l’index seul. [Catalogue public observé](https://polradar.fr/api/recherche.json) · [Chargement et intégrité](../../src/scripts/search-worker.ts)
+
+| Mesure locale                         | Index compact | Catalogue de repli |
+| ------------------------------------- | ------------: | -----------------: |
+| Octets du fichier servi               |     2 133 086 |         10 336 506 |
+| Octets après décompression de l’index |    11 930 624 |         10 336 506 |
+| Filtrage chaud p95                    |       3,23 ms |           33,71 ms |
+
+Le p95 isole le classement sous Node 26.11.1 sur Mac M3, hors réseau et rendu. À titre de comparaison, gzip au niveau 9 ramène le catalogue de repli à **1 587 122 octets**. L’avantage de l’index compact sur le transfert concerne donc le catalogue servi brut. Le Worker garde le classement hors du fil principal et le but de **500 Kio** à froid reste à atteindre. [Banc de comparaison](../../scripts/benchmark-recherche-compacte.mjs)
+
+Le banc en mode `--real-only` vérifie le SHA-256 de l’artefact construit, l’égalité de ses lignes avec le catalogue et l’ordre de **218 requêtes**, dont 208 de référence. Les trois parcours Chromium ciblés ont réussi. À 320 px, l’index est chargé une fois depuis la même adresse, sans texte de recherche dans l’URL, et le focus reste accessible. Une réponse compacte d’une autre édition déclenche le catalogue dont l’empreinte est épinglée. Les cartes rendues sont alors identiques. [Banc navigateur](../../tests/browser/recherche.spec.ts)
+
+La construction conserve le fichier compact s’il tient dans **10 Mio compressés** et **64 Mio décodés** et réduit le transfert par rapport au catalogue brut. Le catalogue et les pages HTML restent accessibles si le Worker ou l’index est indisponible. `POLRADAR_RECHERCHE_COMPACTE=0` permet de construire une édition qui utilise directement le catalogue intégral. Les exports complets gardent leur accès au catalogue. Le champ `url` de 2 214 sources conserve l’adresse. Retirer la répétition de cette adresse dans `text` fait gagner **168 142 octets** dans le fichier brut. Le moteur tient toujours compte de l’adresse dans le classement et la recherche littérale. La marge de ce fichier est de **149 254 octets** sous le plafond de 10 Mio du transport partitionné. [Garde de construction](../../scripts/postbuild.mjs) · [Recherche lexicale](../../src/lib/features.mjs) · [Budgets](../capacite-publication.md)
+
+Les deux profils ont empaqueté puis réextrait le même répertoire de recette. Le profil partitionné utilise **82 345 675 octets gzip**, **718 387 200 octets de TAR** et **18 618 fichiers**. Les marges correspondantes sont de **18 317 621 octets**, **86 919 168 octets** et **1 382 fichiers**. Le plus grand membre reste `api/dossiers.json` à 15 118 506 octets sur 16 777 216. Le profil segmenté valide les mêmes données réparties en **72 segments**, pour **82 462 194 octets gzip** et **718 807 040 octets de TAR** cumulés. Dans les deux profils, l’index compact extrait garde les mêmes octets et la même empreinte. [Empaquetage et vérification](../../scripts/package-release.py)
 
 ## Reproduction des mesures locales
 

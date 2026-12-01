@@ -17,8 +17,6 @@ jobs:
     timeout-minutes: 40
     permissions:
       contents: read
-    env:
-      POLRADAR_RECHERCHE_COMPACTE: ${{ github.event_name == 'push' && '0' || '1' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -57,12 +55,15 @@ jobs:
         with:
           go-version-file: mcp/go.mod
           cache-dependency-path: mcp/go.sum
-      - name: Comparer le prototype de recherche à l’index de référence
-        if: github.event_name != 'push'
+      - name: Comparer l’index compact au catalogue de référence
         run: |
           set -euo pipefail
           mkdir -p artifacts
-          node scripts/benchmark-recherche-compacte.mjs dist | tee artifacts/search-growth.json
+          search=()
+          if [[ "$GITHUB_EVENT_NAME" == 'push' ]]; then
+            search=(--real-only)
+          fi
+          node scripts/benchmark-recherche-compacte.mjs dist "${search[@]}" | tee artifacts/search-growth.json
       - name: Mesurer la croissance des pages, de l’index et des relations
         run: |
           set -euo pipefail

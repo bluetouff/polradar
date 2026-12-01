@@ -363,7 +363,7 @@ async function buildSearchIndex(): Promise<SearchEntry[]> {
         id: `source-${source.id}`,
         type: 'source',
         title: source.title,
-        text: `${source.kind} ${source.url}`,
+        text: source.kind,
         url: source.url,
         candidate: '',
         candidates: [

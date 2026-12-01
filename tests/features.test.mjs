@@ -470,6 +470,27 @@ test('les facettes se combinent et ignorent casse et accents', () => {
   assert.equal(filterEntries(rows, { archives: '1' }).length, 2);
   assert.equal(filterEntries(rows, { candidate: 'inconnu' }).length, 0);
 });
+test('les adresses des sources restent recherchables sans être répétées dans le texte', () => {
+  const entry = {
+    type: 'source',
+    title: 'Rapport de séance',
+    text: 'institution',
+    url: 'https://exemple.fr/releve-commission?edition=a+b',
+  };
+  const older = { ...entry, text: entry.text + ' ' + entry.url };
+  for (const q of [
+    'releve commission',
+    'institution https://exemple.fr/releve-commission?edition=a+b',
+  ]) {
+    assert.deepEqual(filterEntries([entry], { q }), [entry]);
+    assert.deepEqual(filterEntries([older], { q }), [older]);
+  }
+  entry.url = 'https://exemple.fr/session-budgetaire';
+  assert.deepEqual(filterEntries([entry], { q: 'releve commission' }), []);
+  assert.deepEqual(filterEntries([entry], { q: 'session budgetaire' }), [
+    entry,
+  ]);
+});
 test('les exports CSV protègent les formules et préservent les URL externes', () => {
   for (const value of [
     '=SUM(A1:A2)',

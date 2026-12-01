@@ -82,25 +82,32 @@ test('la recherche mobile charge son index au premier usage et maintient le focu
 test('une édition compacte incohérente ramène au catalogue vérifié', async ({
   page,
 }) => {
+  await page.goto('/recherche/');
+  test.skip(
+    !(await page
+      .locator('meta[data-path="/api/recherche-compacte.bin"]')
+      .count()),
+    'L’édition utilise le catalogue intégral.',
+  );
+  const search = page.getByRole('searchbox');
+  const results = page.locator('#search-results');
+  const match = results.locator('a[href="/questions/soins-de-proximite/"]');
+  await search.fill('soins de proximité');
+  await expect(match).toBeVisible();
+  const compact = await results.innerHTML();
+
   await page.route('**/api/recherche-compacte.bin', (route) =>
     route.fulfill({
       body: 'édition inattendue',
       contentType: 'application/octet-stream',
     }),
   );
-  await page.goto('/recherche/');
-  test.skip(
-    !(await page
-      .locator('meta[data-path="/api/recherche-compacte.bin"]')
-      .count()),
-    'Le prototype Worker est activé en recette.',
-  );
+  await page.reload();
   const legacy = page.waitForRequest(
     (request) => new URL(request.url()).pathname === '/api/recherche.json',
   );
-  await page.getByRole('searchbox').fill('soins de proximité');
-  await expect(
-    page.locator('#search-results a[href="/questions/soins-de-proximite/"]'),
-  ).toBeVisible();
+  await search.fill('soins de proximité');
+  await expect(match).toBeVisible();
   await legacy;
+  expect(await results.innerHTML()).toBe(compact);
 });

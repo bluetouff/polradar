@@ -1,8 +1,9 @@
-import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import {
   buildCompactSearch,
+  compactSearchLimits,
   compactSearchPath,
 } from '../src/lib/search-inverted.mjs';
 import { sourceCommit } from './release-revision.mjs';
@@ -24,16 +25,29 @@ async function walk(dir) {
     )
   ).flat();
 }
-const compactSearch = process.env.POLRADAR_RECHERCHE_COMPACTE === '1';
-if (compactSearch) {
-  const rows = JSON.parse(
-    await readFile(path.join(root, 'api/recherche.json'), 'utf8'),
+let compactSearch = false;
+const compactPath = path.join(root, compactSearchPath);
+if (process.env.POLRADAR_RECHERCHE_COMPACTE !== '0') {
+  const reference = await readFile(path.join(root, 'api/recherche.json'));
+  const expanded = Buffer.from(
+    JSON.stringify(buildCompactSearch(JSON.parse(reference))),
   );
-  const bytes = gzipSync(JSON.stringify(buildCompactSearch(rows)), {
-    level: 9,
-  });
-  await writeFile(path.join(root, compactSearchPath), bytes);
+  if (expanded.length <= compactSearchLimits.expanded) {
+    const bytes = gzipSync(expanded, { level: 9 });
+    if (
+      bytes.length <= compactSearchLimits.compressed &&
+      bytes.length < reference.length
+    ) {
+      await writeFile(compactPath, bytes);
+      compactSearch = true;
+    }
+  }
+  if (!compactSearch)
+    console.warn(
+      'Index compact hors budget. Le catalogue intégral reste disponible.',
+    );
 }
+if (!compactSearch) await rm(compactPath, { force: true });
 const files = await walk(root);
 const known = new Set(files);
 known.add(path.join(root, 'build.json'));
