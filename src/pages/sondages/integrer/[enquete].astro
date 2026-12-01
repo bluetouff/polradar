@@ -4,6 +4,7 @@ import DataGraphicEmbed from '../../../components/DataGraphicEmbed.astro';
 import { polls, sources, formatDate } from '../../../lib/data';
 import { pollReferenceDate } from '../../../lib/features.mjs';
 import { pollGraphic, pollEmbeds } from '../../../lib/poll-graphic.mjs';
+import { studioDataPath } from '../../../lib/studio';
 export function getStaticPaths() {
   return pollEmbeds(polls).flatMap(({ id, waves, latest }) =>
     waves.map((wave: (typeof polls)[number]) => ({
@@ -71,6 +72,14 @@ const liveAlt =
     {livePage}
     {liveAlt}
     liveDescription="Affiche la dernière vague publiée pour cet institut, ce tour et cette hypothèse de candidatures."
+    editionData={{
+      href: studioDataPath({ id: 'sondages-' + wave.id }),
+      label: 'Données de cette vague (JSON)',
+    }}
+    liveData={{
+      href: '/data/enquetes.json',
+      label: 'Registre des enquêtes (JSON)',
+    }}
     filename={'polradar-' + wave.id + '.svg'}
     expanded
   />

@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import DataGraphicEmbed from '../../components/DataGraphicEmbed.astro';
 import { economyGraphic } from '../../lib/economy-graphic.mjs';
+import { studioDataPath } from '../../lib/studio';
 import EconomyCurve from '../../components/EconomyCurve.astro';
 import {
   economy,
@@ -42,6 +43,10 @@ const dateTime = new Intl.DateTimeFormat('fr-FR', {
 });
 const collected = dateTime.format(new Date(economyCollectedAt));
 const graphic = series && economyGraphic(economy, series.id);
+const seriesData = series && {
+  href: studioDataPath({ id: 'economie-' + series.id }),
+  label: 'Série actualisée (JSON)',
+};
 const flaggedLatest = series?.latest[2];
 ---
 
@@ -144,7 +149,7 @@ const flaggedLatest = series?.latest[2];
           </div>
         </section>
 
-        {graphic && (
+        {graphic && seriesData && (
           <DataGraphicEmbed
             edition={graphic}
             latest={graphic}
@@ -155,6 +160,8 @@ const flaggedLatest = series?.latest[2];
               ' en France. Série Eurostat, valeurs et sources dans la légende.'
             }
             liveDescription="La courbe intègre les nouvelles observations et les révisions publiées par Eurostat lors de la mise à jour de Polradar."
+            editionData={seriesData}
+            liveData={seriesData}
             filename={
               'polradar-' +
               series.id +

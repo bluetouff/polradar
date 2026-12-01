@@ -9,8 +9,13 @@ import {
   payrolls,
   euro,
 } from '../lib/csg-paie.mjs';
+import { studioDataPath } from '../lib/studio';
 const graphic = salaryGraphic();
 const example = payrolls[0];
+const salaryData = {
+  href: studioDataPath({ id: 'fiscalite-csg' }),
+  label: 'Exemples de CSG actualisés (JSON)',
+};
 ---
 
 <section class="terrain-panel" aria-labelledby="paie-titre">
@@ -80,6 +85,8 @@ const example = payrolls[0];
     livePage={salaryPage}
     liveAlt="CSG prélevée sur trois exemples de salaire brut selon le barème publié par Polradar."
     liveDescription="L’image reprend le dernier barème vérifié par Polradar."
+    editionData={salaryData}
+    liveData={salaryData}
     filename="polradar-csg-salaires-2026.svg"
   />
 </section>
