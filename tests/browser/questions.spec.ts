@@ -119,7 +119,7 @@ test('le choix du candidat mène à sa réponse au clavier et sans JavaScript su
         .evaluateAll((links) => links.map((link) => link.getAttribute('href'))),
     ).toEqual(
       await page
-        .locator('.q-answer')
+        .locator('#reponses > .q-answers > article.q-answer')
         .evaluateAll((answers) => answers.map((answer) => '#' + answer.id)),
     );
     const candidate = choices.getByRole('link', { name: 'Marine Tondelier' });
@@ -150,7 +150,9 @@ test('le choix du candidat mène à sa réponse au clavier et sans JavaScript su
     await page.goto(
       new URL('/questions/numerique-reversibilite-cloud/', baseURL).href,
     );
-    await expect(page.locator('.q-answer')).toHaveCount(1);
+    await expect(
+      page.locator('#reponses > .q-answers > article.q-answer'),
+    ).toHaveCount(1);
     await expect(index).toHaveCount(0);
   } finally {
     await context.close();
@@ -188,7 +190,9 @@ test('la recherche CSG, les documents examinés et les absences sont distincts',
   await expect(page).toHaveURL(
     /\/questions\/fiscalite-csg-salaires\/#candidat-attal$/,
   );
-  await expect(page.locator('.q-answer')).toHaveCount(csgDossiers);
+  await expect(
+    page.locator('#reponses > .q-answers > article.q-answer'),
+  ).toHaveCount(csgDossiers);
   await expect(page.locator('#candidat-roussel')).toContainText(
     'Remplacer progressivement la CSG par des cotisations sociales',
   );
