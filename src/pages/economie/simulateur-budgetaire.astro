@@ -56,13 +56,14 @@ const measureFormat = new Intl.NumberFormat('fr-FR', {
       class="balance-controls"
       id="national-budget"
       data-baseline={JSON.stringify(budget.values)}
+      data-year={budget.year}
       data-revision={nationalBudget.sourceCommit}
       hidden
     >
-      <h2>Votre scénario</h2>
+      <h2>Scénario A</h2>
       <p id="budget-unit" class="muted">
-        Saisissez deux variations entre −10 et +10 points de PIB. Une valeur
-        négative correspond à une baisse.
+        De −10 à +10 points de PIB. Les variations de recettes et de dépenses
+        s’appliquent ensemble dans chaque scénario.
       </p>
       <label for="delta-revenue">Variation des recettes</label>
       <input
@@ -86,6 +87,42 @@ const measureFormat = new Intl.NumberFormat('fr-FR', {
         required
         aria-describedby="budget-unit"
       />
+      <label class="balance-compare">
+        <input
+          type="checkbox"
+          id="budget-compare"
+          aria-controls="budget-scenario-b"
+        />
+        Ajouter un scénario à comparer
+      </label>
+      <fieldset id="budget-scenario-b" hidden disabled>
+        <legend>Scénario B</legend>
+        <p>
+          Les deux scénarios repartent séparément des comptes de {budget.year}.
+        </p>
+        <label for="delta-revenue-b">Variation de recettes</label>
+        <input
+          id="delta-revenue-b"
+          type="number"
+          min={-nationalBudgetModel.maxChange}
+          max={nationalBudgetModel.maxChange}
+          step="0.01"
+          value="0"
+          required
+          aria-describedby="budget-unit"
+        />
+        <label for="delta-spending-b">Variation de dépenses</label>
+        <input
+          id="delta-spending-b"
+          type="number"
+          min={-nationalBudgetModel.maxChange}
+          max={nationalBudgetModel.maxChange}
+          step="0.01"
+          value="0"
+          required
+          aria-describedby="budget-unit"
+        />
+      </fieldset>
       <button class="button primary" type="submit">
         Calculer l’effet sur le solde
       </button>
@@ -97,6 +134,7 @@ const measureFormat = new Intl.NumberFormat('fr-FR', {
         France · Toutes administrations publiques ·{' '}
         {statusLabels[budget.status]}
       </p>
+      <p>{nationalBudgetModel.assumption}</p>
       {(['revenue', 'spending'] as const).map((key) => (
         <div class="balance-flow">
           <h3>{key === 'revenue' ? 'Recettes' : 'Dépenses'}</h3>
@@ -109,32 +147,53 @@ const measureFormat = new Intl.NumberFormat('fr-FR', {
             value={budget.values[key]}
             aria-label={`${key === 'revenue' ? 'Recettes' : 'Dépenses'} de référence en pourcentage du PIB`}
           ></progress>
-          <div class="balance-scenario" hidden>
-            <p>
-              <span>Scénario</span>
-              <strong data-budget-value={key}></strong>
-            </p>
-            <progress
-              max="100"
-              data-budget-progress={key}
-              aria-label={`${key === 'revenue' ? 'Recettes' : 'Dépenses'} du scénario en pourcentage du PIB`}
-            ></progress>
-          </div>
+          {(['a', 'b'] as const).map((scenario) => (
+            <div
+              class="balance-scenario"
+              data-budget-scenario={scenario}
+              hidden
+            >
+              <p>
+                <span>Scénario {scenario.toUpperCase()}</span>
+                <strong data-budget-value={`${scenario}-${key}`}></strong>
+              </p>
+              <progress
+                max="100"
+                data-budget-progress={`${scenario}-${key}`}
+                aria-label={`${key === 'revenue' ? 'Recettes' : 'Dépenses'} du scénario ${scenario.toUpperCase()} en pourcentage du PIB`}
+              ></progress>
+            </div>
+          ))}
         </div>
       ))}
       <div class="balance-total">
         <span>Solde de référence</span>
         <strong>{measureFormat.format(-budget.values.deficit)} % du PIB</strong>
-        <span class="balance-scenario" hidden>
-          Solde du scénario
+        <span data-budget-scenario="a" hidden>
+          Solde du scénario A
         </span>
         <strong
-          class="balance-scenario"
+          data-budget-scenario="a"
           id="national-budget-result"
           hidden
         ></strong>
+        <span data-budget-scenario="b" hidden>
+          Solde du scénario B
+        </span>
+        <strong
+          data-budget-scenario="b"
+          id="national-budget-result-b"
+          hidden
+        ></strong>
+        <span data-budget-scenario="b" hidden>
+          Solde B moins solde A
+        </span>
+        <strong
+          data-budget-scenario="b"
+          id="national-budget-difference"
+          hidden
+        ></strong>
       </div>
-      <p>{nationalBudgetModel.assumption}</p>
       <a href={publicSource.url} rel="noreferrer">
         Tableau de l’Insee, publié le {formatDate(budget.published)} ↗
       </a>
@@ -149,9 +208,9 @@ const measureFormat = new Intl.NumberFormat('fr-FR', {
       <a href="/budget-programmes/">Schémas des financements ↗</a>
     </div>
     <p>
-      Les annonces gardent leur période, leur périmètre et leur attribution.
-      Pour les relier aux comptes publics, il faut notamment connaître leur
-      effet net sur la même année.
+      Les annonces gardent leur période, leur périmètre et leur attribution. Le
+      simulateur utilise uniquement les variations que vous saisissez en points
+      de PIB.
     </p>
     <form id="programme-amounts" class="balance-filters" hidden>
       <div>
@@ -228,6 +287,7 @@ const measureFormat = new Intl.NumberFormat('fr-FR', {
 </Base>
 <script>
   import {
+    nationalBudgetComparison,
     nationalBudgetModel,
     nationalBudgetScenario,
   } from '../../lib/national-budget.mjs';
@@ -235,16 +295,35 @@ const measureFormat = new Intl.NumberFormat('fr-FR', {
   const form = document.querySelector<HTMLFormElement>('#national-budget')!;
   const revenue = form.querySelector<HTMLInputElement>('#delta-revenue')!;
   const spending = form.querySelector<HTMLInputElement>('#delta-spending')!;
+  const compare = form.querySelector<HTMLInputElement>('#budget-compare')!;
+  const secondFields =
+    form.querySelector<HTMLFieldSetElement>('#budget-scenario-b')!;
+  const secondRevenue =
+    form.querySelector<HTMLInputElement>('#delta-revenue-b')!;
+  const secondSpending =
+    form.querySelector<HTMLInputElement>('#delta-spending-b')!;
   const status = document.querySelector('#budget-result-status')!;
   const exportButton =
     document.querySelector<HTMLButtonElement>('#budget-download')!;
   const estimate = document.querySelector('#national-budget-result')!;
+  const secondEstimate = document.querySelector('#national-budget-result-b')!;
+  const difference = document.querySelector('#national-budget-difference')!;
   const output = [
-    ...document.querySelectorAll<HTMLElement>('.balance-scenario'),
+    ...document.querySelectorAll<HTMLElement>('[data-budget-scenario]'),
   ];
   const baseline = JSON.parse(form.dataset.baseline!);
   const percent = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 });
+  const signed = new Intl.NumberFormat('fr-FR', {
+    maximumFractionDigits: 2,
+    signDisplay: 'exceptZero',
+  });
   let file = '';
+  function showSecondFields() {
+    secondFields.hidden = secondFields.disabled = !compare.checked;
+  }
+  showSecondFields();
+  compare.addEventListener('change', showSecondFields);
+
   form.addEventListener('input', () => {
     status.textContent = '';
     output.forEach((item) => {
@@ -259,21 +338,46 @@ const measureFormat = new Intl.NumberFormat('fr-FR', {
       revenue: revenue.valueAsNumber,
       spending: spending.valueAsNumber,
     };
-    const values = nationalBudgetScenario(baseline, changes);
+    const alternative = {
+      revenue: secondRevenue.valueAsNumber,
+      spending: secondSpending.valueAsNumber,
+    };
+    const comparison = compare.checked
+      ? nationalBudgetComparison(baseline, changes, alternative)
+      : null;
+    const values = compare.checked
+      ? comparison?.a
+      : nationalBudgetScenario(baseline, changes);
     if (!values) {
       status.textContent = 'Vérifiez les deux variations indiquées.';
       return;
     }
-    for (const kind of ['revenue', 'spending'] as const) {
-      document.querySelector(`[data-budget-value=${kind}]`)!.textContent =
-        percent.format(values[kind]) + ' % du PIB';
-      document.querySelector<HTMLProgressElement>(
-        `[data-budget-progress=${kind}]`,
-      )!.value = values[kind];
+    function showScenario(
+      slot: 'a' | 'b',
+      scenario: NonNullable<ReturnType<typeof nationalBudgetScenario>>,
+    ) {
+      for (const kind of ['revenue', 'spending'] as const) {
+        const key = `${slot}-${kind}`;
+        document.querySelector(`[data-budget-value=${key}]`)!.textContent =
+          percent.format(scenario[kind]) + ' % du PIB';
+        document.querySelector<HTMLProgressElement>(
+          `[data-budget-progress=${key}]`,
+        )!.value = scenario[kind];
+      }
     }
+    showScenario('a', values);
     estimate.textContent = percent.format(values.balance) + ' % du PIB';
+    if (comparison) {
+      showScenario('b', comparison.b);
+      secondEstimate.textContent =
+        percent.format(comparison.b.balance) + ' % du PIB';
+      const unit =
+        Math.abs(comparison.difference) < 2 ? 'point de PIB' : 'points de PIB';
+      difference.textContent =
+        signed.format(comparison.difference) + ' ' + unit;
+    }
     output.forEach((item) => {
-      item.hidden = false;
+      item.hidden = !comparison && item.dataset.budgetScenario === 'b';
     });
     file = JSON.stringify(
       {
@@ -285,12 +389,27 @@ const measureFormat = new Intl.NumberFormat('fr-FR', {
         resultUnit: nationalBudgetModel.resultUnit,
         assumption: nationalBudgetModel.assumption,
         baseline: '/api/simulation-budgetaire.json',
+        ...(comparison && {
+          comparison: {
+            mode: 'independent',
+            referenceYear: Number(form.dataset.year),
+            changes: alternative,
+            values: comparison.b,
+            balanceDifference: comparison.difference,
+            differenceUnit: nationalBudgetModel.unit,
+          },
+        }),
       },
       null,
       2,
     );
+    exportButton.textContent = comparison
+      ? 'Exporter les scénarios en JSON'
+      : 'Exporter le scénario en JSON';
     exportButton.hidden = false;
-    status.textContent = 'Solde du scénario : ' + estimate.textContent;
+    status.textContent = comparison
+      ? `Solde A ${estimate.textContent}. Solde B ${secondEstimate.textContent}. Écart ${difference.textContent}.`
+      : 'Solde du scénario A ' + estimate.textContent;
   });
   exportButton.addEventListener('click', () => {
     if (file)
@@ -345,9 +464,26 @@ const measureFormat = new Intl.NumberFormat('fr-FR', {
   .balance-chart h2 {
     margin: 0;
   }
-  .balance-controls :is(input, button),
+  .balance-controls :is(input[type='number'], button),
   #budget-download {
     min-height: 44px;
+  }
+  .balance-compare {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-block-size: 44px;
+  }
+  #budget-scenario-b:not([hidden]) {
+    display: grid;
+    gap: 0.45rem;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0.65rem;
+    border: 1px solid var(--line);
+  }
+  #budget-scenario-b legend {
+    font-weight: 650;
   }
   .balance-controls button {
     justify-self: start;
@@ -375,6 +511,9 @@ const measureFormat = new Intl.NumberFormat('fr-FR', {
   }
   .balance-scenario progress {
     accent-color: #206a55;
+  }
+  .balance-scenario[data-budget-scenario='b'] progress {
+    accent-color: #634c78;
   }
   .balance-total {
     padding: 0.65rem;
