@@ -2,11 +2,31 @@
 import PagedResults from '../components/PagedResults.astro';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import { measures, versions, candidates, formatDate } from '../lib/data';
+import {
+  measures,
+  versions,
+  candidates,
+  candidateById,
+  formatDate,
+  measureById,
+  sourceById,
+} from '../lib/data';
+import { historyRecordingDay } from '../lib/history-dates.mjs';
+import { versionKinds } from '../lib/labels';
+import { evolution } from '../lib/proposal-data';
 import { sourceCommit } from '../../scripts/release-revision.mjs';
 const updated = versions
   .filter((version) => version.kind !== 'import')
   .sort((a, b) => b.observedOn.localeCompare(a.observedOn));
+const journalCandidates = new Set(
+  updated.map((v) => measureById(v.measureId).candidate),
+);
+const journalKinds = Object.entries(versionKinds).filter(([kind]) =>
+  updated.some((version) => version.kind === kind),
+);
+const documentDates = new Map(
+  evolution.versionDocuments.map((link) => [link.versionId, link.date]),
+);
 ---
 
 <Base title="Historique des fiches" section="/historique/">
@@ -113,40 +133,117 @@ const updated = versions
       <p class="notice">Sélectionnez une fiche pour examiner ses versions.</p>
     </div>
   </section>
-  <section class="section-space">
+  <section
+    class="section-space"
+    id="journal-des-fiches"
+    aria-labelledby="journal-heading"
+  >
     <div class="register-heading">
-      <h2>Dernières modifications éditoriales</h2>
-      <span class="index-total">{updated.length}</span>
+      <h2 id="journal-heading">Journal des modifications</h2>
+      <span class="index-total" id="journal-total" role="status">
+        {updated.length} modifications
+      </span>
     </div>
+    <form
+      class="facet-filters"
+      id="journal-filters"
+      aria-labelledby="journal-heading"
+      hidden
+    >
+      <label>
+        Nature de la modification
+        <select name="nature">
+          <option value="">Toutes les modifications</option>
+          {journalKinds.map(([kind, label]) => (
+            <option value={kind}>{label}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Dossier de candidature
+        <select name="candidature">
+          <option value="">Toutes les candidatures</option>
+          {candidates
+            .filter((candidate) => journalCandidates.has(candidate.id))
+            .map((candidate) => (
+              <option value={candidate.id}>{candidate.name}</option>
+            ))}
+        </select>
+      </label>
+    </form>
     <PagedResults total={updated.length}>
-      <ol class="version-timeline" data-document-list>
+      <ol class="version-timeline" id="journal-modifications">
         {updated.map((version) => {
-          const measure = measures.find(
-            (item) => item.id === version.measureId,
-          )!;
+          const measure = measureById(version.measureId);
+          const measurePath = `/mesures/${measure.id}/`;
+          const author =
+            version.snapshot.partyAuthor ??
+            candidateById(measure.candidate).name;
+          const documentDay = documentDates.get(version.id);
+          const recordingDay = historyRecordingDay(version.recordedAt);
+          const reference = version.snapshot.sourceRefs[0];
+          const source = sourceById(reference.sourceId);
+          const sourceUrl = reference.fragment
+            ? source.url.split('#')[0] + '#' + reference.fragment
+            : source.url;
           return (
-            <li data-page-item>
+            <li
+              data-page-item
+              data-kind={version.kind}
+              data-candidate={measure.candidate}
+            >
               <span class="version-node" aria-hidden="true"></span>
               <div>
-                <time datetime={version.observedOn}>
-                  {formatDate(version.observedOn)}
-                </time>
+                <p class="journal-meta">
+                  <strong>{versionKinds[version.kind]}</strong> · {author}
+                </p>
                 <h3>
-                  <a
-                    href={`/historique/?mesure=${measure.id}&apres=${version.number}`}
-                  >
-                    {measure.title}
+                  <a href={`${measurePath}#version-${version.number}`}>
+                    {version.snapshot.title}
                   </a>
                 </h3>
-                <p>
-                  {
-                    candidates.find(
-                      (candidate) => candidate.id === measure.candidate,
-                    )!.name
-                  }{' '}
-                  · version {version.number}
-                </p>
                 <p>{version.summary}</p>
+                <ul class="journal-dates">
+                  {documentDay && (
+                    <li>
+                      Document du{' '}
+                      <time datetime={documentDay}>
+                        {formatDate(documentDay)}
+                      </time>
+                    </li>
+                  )}
+                  <li>
+                    Relevé le{' '}
+                    <time datetime={version.observedOn}>
+                      {formatDate(version.observedOn)}
+                    </time>
+                  </li>
+                  <li>
+                    {recordingDay ? (
+                      <>
+                        Intégré le{' '}
+                        <time datetime={version.recordedAt!}>
+                          {formatDate(recordingDay)}
+                        </time>
+                      </>
+                    ) : (
+                      'Date d’intégration inconnue'
+                    )}
+                  </li>
+                </ul>
+                <div class="journal-links">
+                  {version.number > 1 && (
+                    <a
+                      href={`/historique/?mesure=${measure.id}&avant=${version.number - 1}&apres=${version.number}#comparaison-historique`}
+                    >
+                      Comparer les versions {version.number - 1} et{' '}
+                      {version.number}
+                    </a>
+                  )}
+                  <a href={sourceUrl} title={reference.locator}>
+                    {source.title}
+                  </a>
+                </div>
               </div>
               <Icon name="historique" />
             </li>
@@ -156,5 +253,25 @@ const updated = versions
     </PagedResults>
   </section>
   <script src="../scripts/history.ts"></script>
-  <script src="../scripts/document-pages.ts"></script>
+  <script src="../scripts/history-journal.ts"></script>
 </Base>
+
+<style>
+  .journal-meta {
+    color: var(--muted);
+  }
+  .journal-dates,
+  .journal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+  }
+  .journal-dates {
+    padding: 0;
+    list-style: none;
+    font-size: 0.9rem;
+  }
+  .journal-links a {
+    overflow-wrap: anywhere;
+  }
+</style>

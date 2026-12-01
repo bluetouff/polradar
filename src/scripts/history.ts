@@ -6,6 +6,7 @@ import {
   validHistoryDate,
 } from '../lib/history-dates.mjs';
 import type { Measure, MeasureVersion } from '../lib/data';
+import { versionKinds } from '../lib/labels';
 const form = document.querySelector<HTMLFormElement>('#history-form')!,
   choice = document.querySelector<HTMLSelectElement>('#history-measure')!,
   mode = document.querySelector<HTMLSelectElement>('#history-mode')!,
@@ -52,12 +53,6 @@ function value(key: string, input: any) {
   if (key === 'checked') return date(input);
   return String(input);
 }
-const kind: Record<MeasureVersion['kind'], string> = {
-  import: 'Reprise du corpus',
-  enrichissement: 'Précisions éditoriales',
-  correction: 'Correction éditoriale',
-  programme: 'Évolution du programme',
-};
 const timestamp = new Intl.DateTimeFormat('fr-FR', {
   dateStyle: 'long',
   timeStyle: 'short',
@@ -87,7 +82,7 @@ function versionColumn(state: State, path: string, showValue: boolean) {
   const recording = version.recordedAt;
   side.append(
     el('span', `V${version.number}`, 'version-pill'),
-    el('span', kind[version.kind]),
+    el('span', versionKinds[version.kind]),
     el('p', `Observation du ${date(version.observedOn)}`),
     el(
       'p',
