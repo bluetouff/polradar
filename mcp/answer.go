@@ -465,6 +465,9 @@ func (c *snapshot) answer(a answerArgs) (any, bool, error) {
 	if err != nil {
 		return nil, false, err
 	}
+	if len(people) == 1 && len(result.Results) == 0 && (intent == "proposition" || intent == "financement") {
+		c.answerProgrammeMetrics(&result, people[0], topic)
+	}
 	if result.State == "documente" && slices.ContainsFunc(result.Results, func(row answerItem) bool { return len(row.Sources) == 0 }) {
 		result.describe("partiel", "piece_non_disponible", "Une référence originale manque dans la réponse. La rubrique indique le périmètre des données disponibles.")
 	}
