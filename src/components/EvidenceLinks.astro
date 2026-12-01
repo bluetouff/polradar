@@ -35,7 +35,7 @@ const groups = Object.entries(families)
   .filter(({ links }) => links.length);
 ---
 
-{groups.length > 0 && (
+{(groups.length > 0 || Astro.slots.has('default')) && (
   <section class="evidence-links" id="preuves" aria-labelledby="proof-title">
     <header class="proof-heading">
       <span class="proof-icon" aria-hidden="true">
@@ -46,6 +46,7 @@ const groups = Object.entries(families)
         Graphe documentaire en JSON
       </a>
     </header>
+    <slot />
     {groups.map(({ name, links }) => (
       <details class="reader-options" id={`preuve-${links[0].type}`}>
         <summary>

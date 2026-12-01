@@ -11,6 +11,7 @@ import Icon from '../../components/Icon.astro';
 import FollowButton from '../../components/FollowButton.astro';
 import MeasureVotes from '../../components/MeasureVotes.astro';
 import EvidenceLinks from '../../components/EvidenceLinks.astro';
+import MeasureLegalPath from '../../components/MeasureLegalPath.astro';
 import { relationsFor } from '../../lib/documentary-relations';
 import { budgetById, budgetIdsByMeasure } from '../../lib/visual-data';
 import { formatBudgetAmount } from '../../lib/campaign-visuals-view.mjs';
@@ -63,6 +64,21 @@ const candidate = candidateById(measure.candidate),
   versions = measureVersions(measure.id);
 const versionIds = versions.map(({ id }) => id);
 const proofRelations = relationsFor(versionIds);
+const legalPaths = versions
+  .toReversed()
+  .flatMap((version) =>
+    proofRelations
+      .filter(
+        (relation) =>
+          relation.type === 'comparaison-droit' &&
+          relation.origin.id === version.id &&
+          relation.date?.type === 'droit-verifie-le',
+      )
+      .map((relation) => ({ relation, version })),
+  );
+const otherProofRelations = proofRelations.filter(
+  (relation) => !legalPaths.some((path) => path.relation === relation),
+);
 const digitalTopic = digitalTopics.find(
   ({ id }) => id === digitalTopicByMeasure.get(measure.id),
 );
@@ -154,7 +170,12 @@ const related = [
           <a href="#sources">
             <Icon name="source" /> Références
           </a>
-          {proofRelations.length > 0 && (
+          {legalPaths.length > 0 && (
+            <a href="#preuve-comparaison-droit">
+              <Icon name="institutions" /> Parcours juridique
+            </a>
+          )}
+          {otherProofRelations.length > 0 && (
             <a href="#preuves">
               <Icon name="layers" /> Explorer le dossier de preuves
             </a>
@@ -333,7 +354,14 @@ const related = [
           })}
         </ul>
       </section>
-      <EvidenceLinks relations={proofRelations} perspectives={versionIds} />
+      {proofRelations.length > 0 && (
+        <EvidenceLinks
+          relations={otherProofRelations}
+          perspectives={versionIds}
+        >
+          {legalPaths.length > 0 && <MeasureLegalPath paths={legalPaths} />}
+        </EvidenceLinks>
+      )}
       <section class="measure-panel measure-versions">
         <div class="register-heading">
           <h2>Versions de la fiche</h2>
