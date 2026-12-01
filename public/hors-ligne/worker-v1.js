@@ -1,5 +1,7 @@
 /* Ce worker ne sert que les ressources versionnées du lecteur. */
-const cacheName = 'polradar-lecteur-v1';
+// La construction remplace cette valeur par l’empreinte commune du lecteur.
+const cacheName = 'polradar-lecteur-v2';
+const readerCache = /^polradar-lecteur-v[1-9][0-9]*(?:-[a-f0-9]{64})?$/;
 const budget = 64 * 1024;
 const assets = new Map([
   ['/hors-ligne/v1/', ['text/html']],
@@ -62,11 +64,26 @@ async function installReader() {
 }
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(installReader().then(() => self.skipWaiting()));
+  event.waitUntil(
+    installReader()
+      .catch(async (error) => {
+        await caches.delete(cacheName);
+        throw error;
+      })
+      .then(() => self.skipWaiting()),
+  );
 });
-self.addEventListener('activate', (event) =>
-  event.waitUntil(self.clients.claim()),
-);
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    (async () => {
+      const obsolete = (await caches.keys()).filter(
+        (name) => readerCache.test(name) && name !== cacheName,
+      );
+      await Promise.all(obsolete.map((name) => caches.delete(name)));
+      await self.clients.claim();
+    })(),
+  );
+});
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (

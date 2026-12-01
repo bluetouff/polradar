@@ -47,11 +47,19 @@ test('une fiche choisie reste lisible après réouverture hors connexion et peut
     ),
   ).toEqual(['/hors-ligne/']);
   expect(
-    await page.evaluate(async () =>
-      (await (await caches.open('polradar-lecteur-v1')).keys())
+    await page.evaluate(async () => {
+      const names = (await caches.keys()).filter((name) =>
+        name.startsWith('polradar-lecteur-'),
+      );
+      if (
+        names.length !== 1 ||
+        !/^polradar-lecteur-v2-[a-f0-9]{64}$/.test(names[0])
+      )
+        throw Error('Génération du lecteur hors ligne incorrecte.');
+      return (await (await caches.open(names[0])).keys())
         .map((item) => new URL(item.url).pathname)
-        .sort(),
-    ),
+        .sort();
+    }),
   ).toEqual([
     '/hors-ligne/lecteur-v1.css',
     '/hors-ligne/lecteur-v1.js',
