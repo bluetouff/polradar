@@ -2,9 +2,9 @@ import { readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import {
-  buildCompactSearch,
   compactSearchLimits,
   compactSearchPath,
+  packSearchCatalogue,
 } from '../src/lib/search-inverted.mjs';
 import { sourceCommit } from './release-revision.mjs';
 import path from 'node:path';
@@ -59,7 +59,7 @@ const compactPath = path.join(root, compactSearchPath);
 if (process.env.POLRADAR_RECHERCHE_COMPACTE !== '0') {
   const reference = await readFile(path.join(root, 'api/recherche.json'));
   const expanded = Buffer.from(
-    JSON.stringify(buildCompactSearch(JSON.parse(reference))),
+    JSON.stringify(packSearchCatalogue(JSON.parse(reference))),
   );
   if (expanded.length <= compactSearchLimits.expanded) {
     const bytes = gzipSync(expanded, { level: 9 });

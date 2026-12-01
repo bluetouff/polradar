@@ -16,14 +16,131 @@ export const compactSearchLimits = {
   expanded: 64 * 1024 * 1024,
 };
 const version = 1;
+const catalogueVersion = 2;
 
 /** @typedef {import('./search').SearchEntry} SearchEntry */
+/** @typedef {[string, string, string, string | [number, string], string, string, string, string, string, string]} PackedMeasure */
+const measureFields = new Set([
+  'id',
+  'type',
+  'title',
+  'summary',
+  'text',
+  'url',
+  'candidate',
+  'author',
+  'theme',
+  'year',
+  'scope',
+  'date',
+]);
+
+/** @param {SearchEntry[]} rows */
+export function packSearchCatalogue(rows) {
+  return {
+    version: catalogueVersion,
+    rows: rows.map((row) => {
+      const {
+        id,
+        type,
+        title,
+        summary,
+        text,
+        url,
+        candidate,
+        author,
+        theme,
+        year,
+        scope,
+        date,
+      } = row;
+      if (
+        type !== 'mesure' ||
+        !id.startsWith('mesure-') ||
+        summary === undefined ||
+        author === undefined
+      )
+        return row;
+      const slug = id.slice('mesure-'.length);
+      if (
+        url !== `/mesures/${slug}/` ||
+        Object.keys(row).some((field) => !measureFields.has(field))
+      )
+        return row;
+      // Canonical measures can recover their id and URL from the same slug.
+      // Keep the summary once when it is also a verbatim part of the text.
+      const offset = summary ? text.indexOf(summary) : -1;
+      /** @type {PackedMeasure} */
+      const measure = [
+        slug,
+        title,
+        summary,
+        offset < 0
+          ? text
+          : [
+              offset,
+              text.slice(0, offset) + text.slice(offset + summary.length),
+            ],
+        candidate,
+        author,
+        theme,
+        year,
+        scope,
+        date,
+      ];
+      return measure;
+    }),
+  };
+}
+
+/**
+ * @param {ReturnType<typeof packSearchCatalogue>} catalogue
+ * @returns {SearchEntry[]}
+ */
+export function unpackSearchCatalogue(catalogue) {
+  if (catalogue.version !== catalogueVersion || !Array.isArray(catalogue.rows))
+    throw Error('Format d’index inconnu');
+  return catalogue.rows.map((row) => {
+    if (!Array.isArray(row)) return row;
+    const [
+      slug,
+      title,
+      summary,
+      body,
+      candidate,
+      author,
+      theme,
+      year,
+      scope,
+      date,
+    ] = row;
+    const text =
+      typeof body === 'string'
+        ? body
+        : body[1].slice(0, body[0]) + summary + body[1].slice(body[0]);
+    return {
+      id: 'mesure-' + slug,
+      type: 'mesure',
+      title,
+      summary,
+      text,
+      url: `/mesures/${slug}/`,
+      candidate,
+      author,
+      theme,
+      year,
+      scope,
+      date,
+    };
+  });
+}
 
 /** @param {SearchEntry[]} rows */
 export function buildCompactSearch(rows) {
   const terms = new Map();
   rows.forEach((row, id) => {
-    const { title, words } = indexedSearchEntry(row);
+    // The postings supersede per-row word sets, so the Worker can release them.
+    const { title, words } = indexedSearchEntry(row, false);
     for (const word of words) {
       let term = terms.get(word);
       if (!term) {

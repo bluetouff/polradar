@@ -93,6 +93,22 @@ La construction conserve le fichier compact s’il tient dans **10 Mio compress�
 
 Les deux profils ont empaqueté puis réextrait le même répertoire de recette. Le profil partitionné utilise **82 345 675 octets gzip**, **718 387 200 octets de TAR** et **18 618 fichiers**. Les marges correspondantes sont de **18 317 621 octets**, **86 919 168 octets** et **1 382 fichiers**. Le plus grand membre reste `api/dossiers.json` à 15 118 506 octets sur 16 777 216. Le profil segmenté valide les mêmes données réparties en **72 segments**, pour **82 462 194 octets gzip** et **718 807 040 octets de TAR** cumulés. Dans les deux profils, l’index compact extrait garde les mêmes octets et la même empreinte. [Empaquetage et vérification](../../scripts/package-release.py)
 
+## Catalogue compact et trajet mobile vers une source
+
+Le format 2 transmet les lignes du catalogue sous gzip. Pour les fiches canoniques, l’identifiant et l’URL se déduisent du même slug et le résumé est stocké une fois lorsqu’il figure aussi dans le texte intégral. Le Worker restaure les champs avant de construire les listes de mots. Les règles de recherche et le repli HTML restent identiques. Une saisie non validée déclenche un seul GET anonyme, à l’adresse fixe de l’index, avec vérification SHA-256. [Format et classement](../../src/lib/search-inverted.mjs) · [Chargement et intégrité](../../src/scripts/search-worker.ts)
+
+| Recette sur les mêmes 14 732 entrées       | Index précalculé (`969e5cb`) | Catalogue compact |
+| ------------------------------------------ | ---------------------------: | ----------------: |
+| Index gzip                                 |             2 137 904 octets |  1 403 255 octets |
+| Index décompressé                          |            11 947 253 octets |  7 070 452 octets |
+| Transfert cumulé jusqu’au premier résultat |             2 257 075 octets |  1 522 693 octets |
+| Saisie → premier résultat visible          |                      11,57 s |            8,03 s |
+| Saisie → référence visible sur la fiche    |                      12,13 s |            8,44 s |
+
+Trois sessions neuves par build dans Chromium, viewport 390 × 844, CPU du contexte page ralenti ×4. Le serveur local impose 60 ms de latence et cadence chaque réponse à 1,6 Mbit/s, y compris le GET du Worker. Les octets sont ceux des corps HTTP servis avec gzip pour les ressources textuelles. Les médianes portent sur la recherche du SMIC à 1 700 euros puis l’ouverture au clavier de la fiche et de ses références. Les tests à 320 px couvrent aussi le focus, le refus d’une empreinte incohérente et la navigation HTML sans JavaScript. Le chapitre officiel contient le passage « Augmenter les salaires ». [Banc navigateur](../../tests/browser/recherche.spec.ts) · [Fiche et référence](https://polradar.fr/mesures/melenchon-travail-1/#sources) · [Chapitre du programme](https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2)
+
+La recette vérifie l’égalité de toutes les lignes et retrouve le même ordre de résultats pour les 218 requêtes du banc. Le transfert baisse de 34,4 % sur l’index. Le seuil de 500 Kio reste à atteindre avec la couverture intégrale et l’adresse fixe. Les temps proviennent d’une simulation Chromium sur Mac et les mesures de débit portent sur une réponse à la fois. [Banc de parité](../../scripts/benchmark-recherche-compacte.mjs)
+
 ## Reproduction des mesures locales
 
 Depuis le worktree, construire l’édition souhaitée avec `npm run build`. Les mesures ci-dessus utilisent les fichiers de la recette `5eb1a86`. Le test de filtrage n’écrit aucun fichier et conserve les volumes simulés en mémoire.

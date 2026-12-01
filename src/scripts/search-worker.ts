@@ -1,8 +1,10 @@
 import { pageRange } from '../lib/pagination';
 import {
+  buildCompactSearch,
   compactSearchLimits,
   compactSearchPath,
   readCompactSearch,
+  unpackSearchCatalogue,
 } from '../lib/search-inverted.mjs';
 import type {
   SearchWorkerRequest,
@@ -45,8 +47,11 @@ async function load(fingerprint: string) {
   const stream = new Blob([bytes])
     .stream()
     .pipeThrough(new DecompressionStream('gzip'));
+  const catalogue = await new Response(
+    limited(stream, compactSearchLimits.expanded),
+  ).json();
   return readCompactSearch(
-    await new Response(limited(stream, compactSearchLimits.expanded)).json(),
+    buildCompactSearch(unpackSearchCatalogue(catalogue)),
   );
 }
 
