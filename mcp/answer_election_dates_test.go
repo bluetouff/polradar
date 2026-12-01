@@ -72,8 +72,8 @@ func TestPublishedElectionDateAnswers(t *testing.T) {
 func TestElectionDateIntentBoundaries(t *testing.T) {
 	for _, tc := range []struct{ question, intent string }{
 		{"Quel jour l’Ifop a-t-il testé le premier tour de la présidentielle ?", "sondage"},
-		{"À quelle date se termine la période d’équité du temps de parole pour la présidentielle de 2027 ?", "proposition"},
-		{"Quel jour débute l’égalité du temps d’antenne pour le premier tour de la présidentielle ?", "proposition"},
+		{"À quelle date se termine la période d’équité du temps de parole pour la présidentielle de 2027 ?", "juridique"},
+		{"Quel jour débute l’égalité du temps d’antenne pour le premier tour de la présidentielle ?", "juridique"},
 		{"Quelle date est indiquée dans les archives pour le premier tour de la présidentielle ?", "historique"},
 		{"Quel jour a lieu le premier tour de la présidentielle américaine ?", "proposition"},
 		{"Quelle date a été annoncée pour le premier tour du scrutin présidentiel ?", "calendrier"},

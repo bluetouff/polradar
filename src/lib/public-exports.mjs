@@ -102,7 +102,13 @@ const datasets = [
       'Organisateurs des rendez-vous et calendrier électoral annoncé par le gouvernement.',
     limits:
       'Une invitation établit la programmation. La participation effective exige une source distincte.',
-    fields: ['events', 'cities', 'sourceChecks', 'electionRounds'],
+    fields: [
+      'events',
+      'cities',
+      'sourceChecks',
+      'electionRounds',
+      'electionMediaRules',
+    ],
   },
   {
     id: 'marches',

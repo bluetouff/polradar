@@ -198,7 +198,25 @@ func (c *snapshot) requestedMeasure(question string) (measure, bool) {
 }
 
 func (c *snapshot) answerProposals(result *documentaryAnswer, question, topic string, people []candidate) error {
+	qualifier := ""
+	var person candidate
+	if result.Intent == "proposition" && len(people) == 1 && people[0].WithdrawnOn == "" {
+		person = people[0]
+		qualifier = programmeAuthorQualifier(topic)
+	}
+	if qualifier == "ambigu" {
+		result.describe("ambigu", "auteur_a_preciser", "Précisez si vous cherchez une prise de position personnelle ou un document du parti.")
+		return nil
+	}
+	if qualifier == "parti" && strings.Contains(person.Party, "·") {
+		result.describe("ambigu", "parti_a_preciser", "Plusieurs formations sont associées à ce dossier. Précisez le nom du parti dont vous cherchez la proposition.")
+		return nil
+	}
 	if m, ok := c.requestedMeasure(question); ok {
+		if qualifier != "" && (m.Candidate != person.ID || !programmeAuthorMatches(m, person, qualifier)) {
+			result.describe("sans-resultat", "attribution_non_documentee", "La fiche désignée ne correspond pas à l’attribution demandée.")
+			return nil
+		}
 		result.Results = append(result.Results, c.measureAnswer(m))
 		result.finish(1, "La fiche indique l’auteur et le passage qui documente cette proposition.")
 		return nil
@@ -213,6 +231,9 @@ func (c *snapshot) answerProposals(result *documentaryAnswer, question, topic st
 				return nil
 			}
 		}
+	}
+	if qualifier != "" {
+		return c.answerRefinedProgramme(result, person, programmeWords(naturalProgrammeTopic(topic, qualifier)), qualifier)
 	}
 	words := programmeWords(topic)
 	if words == "" && len(people) != 1 || utf8.RuneCountInString(words) > 160 {
@@ -236,7 +257,23 @@ func (c *snapshot) answerProposals(result *documentaryAnswer, question, topic st
 		args.Candidate = people[0].ID
 		result.Coverage.Scope = "Fiches de campagne, de parti et d’orientation du dossier " + people[0].Name
 	}
-	return c.answerMatchedProposals(result, args)
+	if err := c.answerMatchedProposals(result, args); err != nil {
+		return err
+	}
+	if person.ID == "" || result.State != "sans-resultat" {
+		return nil
+	}
+	refinedTopic := naturalProgrammeTopic(topic, "")
+	if refinedTopic == topic {
+		return nil
+	}
+	if found, err := c.answerCandidateQuestion(result, refinedTopic, person); found || err != nil {
+		return err
+	}
+	if refinedWords := programmeWords(refinedTopic); refinedWords != words {
+		return c.answerRefinedProgramme(result, person, refinedWords, "")
+	}
+	return nil
 }
 
 func (c *snapshot) answerMatchedProposals(result *documentaryAnswer, args searchArgs) error {
@@ -824,10 +861,7 @@ func (c *snapshot) answerLaw(result *documentaryAnswer, topic string) error {
 		result.Coverage.URL = path
 		result.Links = append(result.Links, answerLink{"Lire le dossier et ses limites", path})
 	}
-	var rules []struct {
-		Title, Body string
-		Refs        []struct{ SourceID, Label, URL string }
-	}
+	var rules []lawRule
 	if json.Unmarshal(row["rules"], &rules) != nil || len(rules) == 0 {
 		result.describe("partiel", "regles_a_consulter", "La rubrique renvoie vers les règles, exceptions et références applicables.")
 		return nil

@@ -297,6 +297,8 @@ func answerIntent(text string, people []candidate, ballot string) string {
 		return "calendrier"
 	case asksLawPublication(text):
 		return "juridique"
+	case ballot == "" && len(people) == 0 && (asksEuropeanLaw(text) || asksElectionMediaRules(text)):
+		return "juridique"
 	case ballot != "" || answerHas(text, "scrutin", "scrutins", "a vote", "ont vote", "quels votes") ||
 		answerHas(text, "senat", "parlement europeen") && answerHas(text, "archive", "archives", "releve") &&
 			answerHas(text, "position", "positions", "vote", "votes", "seance") &&
@@ -392,6 +394,10 @@ func (c *snapshot) answer(a answerArgs) (any, bool, error) {
 	case "juridique":
 		if asksLawPublication(intentText) {
 			err = c.answerLawPublication(&result, a.Question, topic)
+		} else if asksElectionMediaRules(intentText) {
+			err = c.answerElectionMediaRules(&result, a.Question)
+		} else if asksEuropeanLaw(intentText) {
+			err = c.answerEuropeanLaw(&result, a.Question, topic)
 		} else {
 			err = c.answerLaw(&result, topic)
 		}
