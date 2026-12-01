@@ -542,14 +542,16 @@ test('le déficit corrigé conserve sa version précédente et ses dates', async
   await expect(page.locator('.page-title')).not.toContainText(
     'Programme du 12',
   );
-  await expect(
-    page
-      .locator('section')
-      .filter({
-        has: page.getByRole('heading', { name: 'Références', exact: true }),
-      })
-      .locator('.precise-sources'),
-  ).toContainText('Mise à jour du document : 16 novembre 2026');
+  const sources = page
+    .locator('section')
+    .filter({
+      has: page.getByRole('heading', { name: 'Références', exact: true }),
+    })
+    .locator('.precise-sources');
+  await expect(sources).toContainText(
+    'Mise à jour du document : 18 novembre 2026',
+  );
+  await expect(sources).toContainText('Source consultée le 1 décembre 2026');
   await page.goto('/historique/?mesure=philippe-fiscalite-1&avant=1&apres=2');
   await expect(page.locator('.diff-after').first()).toContainText('2,5 %');
   await expect(page.locator('.diff-before').first()).toContainText('2 %');
