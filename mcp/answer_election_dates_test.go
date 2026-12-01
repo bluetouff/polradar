@@ -7,7 +7,7 @@ import (
 )
 
 func TestPublishedElectionDateAnswers(t *testing.T) {
-	data := &store{root: publishedSite(t)}
+	data := publishedStore(t)
 	c, err := data.load()
 	if err != nil {
 		t.Fatal(err)

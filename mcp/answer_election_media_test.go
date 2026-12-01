@@ -7,7 +7,7 @@ import (
 )
 
 func TestPublishedElectionMediaRules(t *testing.T) {
-	data := &store{root: publishedSite(t)}
+	data := publishedStore(t)
 	corpus, err := data.load()
 	if err != nil {
 		t.Fatal(err)

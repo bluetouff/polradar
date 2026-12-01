@@ -8,7 +8,7 @@ import (
 )
 
 func TestPublishedProgrammeNumeriqueBranco(t *testing.T) {
-	corpus, err := (&store{root: publishedSite(t)}).load()
+	corpus, err := publishedStore(t).load()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -53,7 +53,7 @@ func TestPublishedProgrammeNumeriqueBranco(t *testing.T) {
 }
 
 func TestPublishedMeasureDiscovery(t *testing.T) {
-	data := &store{root: publishedSite(t)}
+	data := publishedStore(t)
 	corpus, err := data.load()
 	if err != nil {
 		t.Fatal(err)
@@ -102,7 +102,7 @@ func TestPublishedMeasureDiscovery(t *testing.T) {
 }
 
 func TestPublishedProposalsWithSpecificWording(t *testing.T) {
-	data := &store{root: publishedSite(t)}
+	data := publishedStore(t)
 	corpus, err := data.load()
 	if err != nil {
 		t.Fatal(err)
@@ -143,7 +143,7 @@ func TestPublishedProposalsWithSpecificWording(t *testing.T) {
 }
 
 func TestPublishedProgrammesCandidatsPrioritaires(t *testing.T) {
-	data := &store{root: publishedSite(t)}
+	data := publishedStore(t)
 	corpus, err := data.load()
 	if err != nil {
 		t.Fatal(err)

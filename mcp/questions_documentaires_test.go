@@ -48,7 +48,7 @@ func answerAt(value any, path string) (any, bool) {
 // This run invokes the actual MCP protocol handler in memory. The public HTTP
 // gateway's concurrency/rate policy is tested separately without public traffic.
 func TestPublishedBancDocumentaire(t *testing.T) {
-	data := &store{root: publishedSite(t)}
+	data := publishedStore(t)
 	c, e := data.load()
 	if e != nil {
 		t.Fatal(e)

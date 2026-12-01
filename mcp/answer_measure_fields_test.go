@@ -11,7 +11,7 @@ const classPrioritiesQuestion = "Dans la fiche de Jean-Luc Mélenchon sur les ef
 const classPrioritiesValue = "Les élèves, en priorité en maternelle et dans les réseaux d’éducation prioritaire."
 
 func TestPublishedMeasureFieldAnswers(t *testing.T) {
-	c, err := (&store{root: publishedSite(t)}).load()
+	c, err := publishedStore(t).load()
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -129,7 +129,7 @@ func TestProofRelationsNodeOrderAndAliases(t *testing.T) {
 }
 
 func TestPublishedProofRelations(t *testing.T) {
-	s := &store{root: publishedSite(t)}
+	s := publishedStore(t)
 	c, err := s.load()
 	if err != nil {
 		t.Fatal(err)

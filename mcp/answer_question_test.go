@@ -27,7 +27,7 @@ func TestAnswerQuestionKey(t *testing.T) {
 }
 
 func TestPublishedAnswerQuestionDossiers(t *testing.T) {
-	data := &store{root: publishedSite(t)}
+	data := publishedStore(t)
 	c, err := data.load()
 	if err != nil {
 		t.Fatal(err)
@@ -132,7 +132,7 @@ func TestPublishedAnswerQuestionDossiers(t *testing.T) {
 }
 
 func TestPublishedAnswerOutreMerTravel(t *testing.T) {
-	data := &store{root: publishedSite(t)}
+	data := publishedStore(t)
 	c, err := data.load()
 	if err != nil {
 		t.Fatal(err)
@@ -166,7 +166,7 @@ func TestPublishedAnswerOutreMerTravel(t *testing.T) {
 }
 
 func TestPublishedAnswerBrancoRetirement(t *testing.T) {
-	data := &store{root: publishedSite(t)}
+	data := publishedStore(t)
 	c, err := data.load()
 	if err != nil {
 		t.Fatal(err)

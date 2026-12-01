@@ -12,7 +12,7 @@ import (
 // Each question was annotated by reading the candidate's entire non-archive
 // theme and its cited document before running the engine. Three results maximum.
 func TestPublishedRechercheAnnotee(t *testing.T) {
-	c, err := (&store{root: publishedSite(t)}).load()
+	c, err := publishedStore(t).load()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -69,8 +69,9 @@ func TestPublishedRechercheAnnotee(t *testing.T) {
 }
 
 func TestPublishedRechercheQuestionsLibres(t *testing.T) {
-	root := publishedSite(t)
-	c, err := (&store{root: root}).load()
+	data := publishedStore(t)
+	root := data.root
+	c, err := data.load()
 	if err != nil {
 		t.Fatal(err)
 	}

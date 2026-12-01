@@ -6,7 +6,7 @@ import (
 )
 
 func TestPublishedSeparateBudgetProposals(t *testing.T) {
-	c, err := (&store{root: publishedSite(t)}).load()
+	c, err := publishedStore(t).load()
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -7,6 +7,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -26,7 +27,7 @@ func (h localTransport) RoundTrip(req *http.Request) (*http.Response, error) {
 }
 
 func TestPublishedSDK(t *testing.T) {
-	data := &store{root: publishedSite(t)}
+	data := publishedStore(t)
 	// The client deadline covers the protocol exchanges. The snapshot load has its own test.
 	if _, err := data.load(); err != nil {
 		t.Fatal(err)
@@ -65,18 +66,23 @@ func TestPublishedSDK(t *testing.T) {
 	}
 }
 
-func publishedSite(t *testing.T) string {
+// Each recipe runs against one verified, immutable archive. Share its parsed
+// snapshot across tests, while release-switch tests use their own fixtures.
+var publishedArchiveStore = sync.OnceValue(func() *store {
+	return &store{root: os.Getenv("POLRADAR_TEST_SITE")}
+})
+
+func publishedStore(t *testing.T) *store {
 	t.Helper()
-	root := os.Getenv("POLRADAR_TEST_SITE")
-	if root == "" {
+	data := publishedArchiveStore()
+	if data.root == "" {
 		t.Skip("archive vérifiée via scripts/test-mcp-release.py")
 	}
-	return root
+	return data
 }
 
 func TestPublishedCorpus(t *testing.T) {
-	root := publishedSite(t)
-	c, err := (&store{root: root}).load()
+	c, err := publishedStore(t).load()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -142,10 +148,10 @@ func TestPublishedCorpus(t *testing.T) {
 }
 
 func TestPublishedProtocols(t *testing.T) {
-	root := publishedSite(t)
+	data := publishedStore(t)
 	for _, version := range []string{"2025-11-25", "2026-07-28"} {
 		t.Run(version, func(t *testing.T) {
-			h := handler(&store{root: root}, openUsage(t.TempDir(), time.Now()))
+			h := handler(data, openUsage(t.TempDir(), time.Now()))
 			rpc := func(method string, params map[string]any, notify bool) map[string]any {
 				t.Helper()
 				hdr := map[string]string{"MCP-Protocol-Version": version}

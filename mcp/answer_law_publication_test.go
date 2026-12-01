@@ -23,7 +23,7 @@ func TestLawSourceDateRequiresPublicationEvidence(t *testing.T) {
 }
 
 func TestPublishedLawPublicationAnswer(t *testing.T) {
-	c, err := (&store{root: publishedSite(t)}).load()
+	c, err := publishedStore(t).load()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -72,7 +72,7 @@ func TestPublishedLawPublicationAnswer(t *testing.T) {
 }
 
 func TestPublishedDatedArchiveUsesCoverageIndex(t *testing.T) {
-	c, err := (&store{root: publishedSite(t)}).load()
+	c, err := publishedStore(t).load()
 	if err != nil {
 		t.Fatal(err)
 	}

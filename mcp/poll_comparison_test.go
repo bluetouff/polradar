@@ -39,8 +39,8 @@ func TestPollComparisonRejectsMixedEditions(t *testing.T) {
 }
 
 func TestPublishedPollComparisonParity(t *testing.T) {
-	root := publishedSite(t)
-	data := &store{root: root}
+	data := publishedStore(t)
+	root := data.root
 	c, err := data.load()
 	if err != nil {
 		t.Fatal(err)
