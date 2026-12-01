@@ -18,3 +18,10 @@ export const sourceIcons: Record<string, string> = {
   presse: 'source',
   archive: 'historique',
 };
+
+export const versionKinds = {
+  import: 'Reprise du corpus',
+  enrichissement: 'Précisions éditoriales',
+  correction: 'Correction éditoriale',
+  programme: 'Évolution du programme',
+};

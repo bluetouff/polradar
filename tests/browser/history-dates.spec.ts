@@ -112,7 +112,7 @@ test('l’historique conserve son journal si l’export ne correspond pas à la 
   );
   await expect(page.locator('#history-form')).toBeHidden();
   await expect(
-    page.getByRole('heading', { name: 'Dernières modifications éditoriales' }),
+    page.getByRole('heading', { name: 'Journal des modifications' }),
   ).toBeVisible();
 });
 
@@ -131,11 +131,45 @@ test('le journal historique reste accessible sans JavaScript', async ({
     await expect(page.locator('#history-form')).toBeHidden();
     await expect(
       page.getByRole('heading', {
-        name: 'Dernières modifications éditoriales',
+        name: 'Journal des modifications',
       }),
     ).toBeVisible();
     await expect(page.locator('.version-timeline a').first()).toBeVisible();
   } finally {
     await context.close();
   }
+});
+
+test('le journal sépare les modifications de programme des corrections et conserve les preuves', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto('/historique/#journal-des-fiches');
+  const journal = page.locator('#journal-des-fiches');
+  const kind = journal.getByLabel('Nature de la modification');
+  await kind.focus();
+  await kind.selectOption('programme');
+  await expect(kind).toBeFocused();
+  const entries = journal.locator('[data-page-item]:visible');
+  const first = entries.first();
+  await expect(first).toHaveAttribute('data-kind', 'programme');
+  await expect(first.getByText('Document du')).toBeVisible();
+  await expect(first.getByText('Relevé le')).toBeVisible();
+  await expect(first.getByText('Intégré le')).toBeVisible();
+  await expect(first.locator('a[href^="https://"]')).toBeVisible();
+  await expect(
+    first.getByRole('link', { name: /Comparer les versions/ }),
+  ).toHaveAttribute('href', /avant=\d+&apres=\d+/);
+  await expect(journal.locator('[data-kind="correction"]:visible')).toHaveCount(
+    0,
+  );
+  await expect(page).toHaveURL(/nature=programme/);
+  await page.reload();
+  await expect(kind).toHaveValue('programme');
+  await expect(first).toHaveAttribute('data-kind', 'programme');
+  await kind.selectOption('correction');
+  await expect(first).toHaveAttribute('data-kind', 'correction');
+  await expect(journal.locator('[data-kind="programme"]:visible')).toHaveCount(
+    0,
+  );
 });
