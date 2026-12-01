@@ -17,6 +17,13 @@ const family = input('family'),
   mode = input('mode'),
   caption = node<HTMLInputElement>('caption');
 const site = new URL(document.getElementById('studio')!.dataset.site!).origin;
+const investigation = document.querySelector<HTMLElement>(
+  '#investigation-action',
+);
+const investigationButton = investigation?.querySelector<HTMLButtonElement>(
+  '#investigation-open',
+);
+if (investigation) node('formats').parentElement?.append(investigation);
 const archives = 'sondages-archives';
 const institute = input('archive-institute');
 const liveOption = mode.querySelector<HTMLOptionElement>(
@@ -265,6 +272,12 @@ function renderSelection(data: Publication) {
   );
   node<HTMLAnchorElement>('page').href = data.pageUrl;
   updateTable(data);
+  if (investigation && investigationButton) {
+    investigation.dataset.path = '/studio/#' + encodeURIComponent(data.id);
+    investigation.dataset.title = `${data.graphic.title} · ${data.graphic.dateLabel}`;
+    investigationButton.textContent = 'Ajouter ce graphique à un dossier';
+    investigationButton.disabled = false;
+  }
 }
 async function select(id: string) {
   const choice = choices.get(id);
@@ -358,6 +371,10 @@ function clearSelection() {
   node<HTMLTextAreaElement>('code').value = '';
   node('copy').setAttribute('disabled', '');
   node('formats').hidden = true;
+  if (investigation && investigationButton) {
+    investigation.dataset.path = '/studio/';
+    investigationButton.disabled = true;
+  }
 }
 function showItems(subject: string, id = '') {
   family.value = subject;
