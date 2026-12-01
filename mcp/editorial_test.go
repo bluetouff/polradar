@@ -7,7 +7,7 @@ import (
 )
 
 func TestPublishedQuestionCoverage(t *testing.T) {
-	c, err := (&store{root: publishedSite(t)}).load()
+	c, err := publishedStore(t).load()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -71,7 +71,7 @@ func TestPublishedQuestionCoverage(t *testing.T) {
 	}
 }
 func TestPublishedLexical(t *testing.T) {
-	c, err := (&store{root: publishedSite(t)}).load()
+	c, err := publishedStore(t).load()
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -11,8 +11,9 @@ import (
 )
 
 func TestPublishedParity(t *testing.T) {
-	root := publishedSite(t)
-	c, err := (&store{root: root}).load()
+	data := publishedStore(t)
+	root := data.root
+	c, err := data.load()
 	if err != nil {
 		t.Fatal(err)
 	}

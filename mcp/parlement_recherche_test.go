@@ -13,11 +13,12 @@ import (
 )
 
 func TestPublishedActSearchRESTAndMCP(t *testing.T) {
-	root := publishedSite(t)
+	data := publishedStore(t)
+	root := data.root
 	if _, err := os.Stat(filepath.Join(root, "api", "parlement", "recherche.json")); os.IsNotExist(err) {
 		t.Skip("édition précédente du registre")
 	}
-	c, err := (&store{root: root}).load()
+	c, err := data.load()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -86,7 +87,7 @@ func TestPublishedActSearchRESTAndMCP(t *testing.T) {
 	if get(dataArgs{ID: "VTANR5L17V489"})["publication"].(map[string]any)["totaux"].(map[string]any)["contre"] != 162.0 {
 		t.Fatal("scrutin XVIIe historique")
 	}
-	h := handler(&store{root: root}, openUsage(t.TempDir(), time.Now()))
+	h := handler(data, openUsage(t.TempDir(), time.Now()))
 	mcpList := func(params map[string]any) map[string]any {
 		t.Helper()
 		res := runTool(h, "polradar_donnees", params)

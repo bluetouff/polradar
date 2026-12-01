@@ -12,7 +12,7 @@ import (
 )
 
 func TestPublishedArchivesParlementaires(t *testing.T) {
-	s := &store{root: publishedSite(t)}
+	s := publishedStore(t)
 	c, err := s.load()
 	if err != nil {
 		t.Fatal(err)

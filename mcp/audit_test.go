@@ -26,7 +26,7 @@ func decoded(t *testing.T, value any) map[string]any {
 }
 
 func TestPublishedChangeClassification(t *testing.T) {
-	c, err := (&store{root: publishedSite(t)}).load()
+	c, err := publishedStore(t).load()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -113,7 +113,7 @@ func TestPublishedChangeClassification(t *testing.T) {
 }
 
 func TestPublishedCurrentAndHistoricalContext(t *testing.T) {
-	c, e := (&store{root: publishedSite(t)}).load()
+	c, e := publishedStore(t).load()
 	if e != nil {
 		t.Fatal(e)
 	}

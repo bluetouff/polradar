@@ -47,7 +47,7 @@ func TestAnswerTransport(t *testing.T) {
 }
 
 func TestPublishedQuestionRelationAnswer(t *testing.T) {
-	data := &store{root: publishedSite(t)}
+	data := publishedStore(t)
 	c, err := data.load()
 	if err != nil {
 		t.Fatal(err)
@@ -92,7 +92,7 @@ func TestPublishedQuestionRelationAnswer(t *testing.T) {
 }
 
 func TestPublishedQuestionRelationCompatibility(t *testing.T) {
-	c, err := (&store{root: publishedSite(t)}).load()
+	c, err := publishedStore(t).load()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -189,7 +189,7 @@ func TestAnswerMissingData(t *testing.T) {
 const answerLegacyCommit = "abc3846fc6c17d7e894e6a0add20d0611c2328e6"
 
 func TestPublishedRetirementLawAnswer(t *testing.T) {
-	c, err := (&store{root: publishedSite(t)}).load()
+	c, err := publishedStore(t).load()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -227,7 +227,7 @@ func TestPublishedRetirementLawAnswer(t *testing.T) {
 }
 
 func TestPublishedAnswer(t *testing.T) {
-	data := &store{root: publishedSite(t)}
+	data := publishedStore(t)
 	c, err := data.load()
 	if err != nil {
 		t.Fatal(err)
@@ -461,7 +461,7 @@ func TestAnswerFinancingIntentWithCandidate(t *testing.T) {
 }
 
 func TestPublishedAnswerRinerDebt(t *testing.T) {
-	c, err := (&store{root: publishedSite(t)}).load()
+	c, err := publishedStore(t).load()
 	if err != nil {
 		t.Fatal(err)
 	}

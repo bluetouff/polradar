@@ -51,7 +51,7 @@ func expectComparisonFields(t *testing.T, payload any, fields map[string]any) {
 }
 
 func TestPublishedAnswerComparisonCandidateCoverage(t *testing.T) {
-	data := &store{root: publishedSite(t)}
+	data := publishedStore(t)
 	c, err := data.load()
 	if err != nil {
 		t.Fatal(err)
@@ -94,7 +94,7 @@ func TestPublishedAnswerComparisonCandidateCoverage(t *testing.T) {
 }
 
 func TestPublishedAnswerComparisonEvidence(t *testing.T) {
-	data := &store{root: publishedSite(t)}
+	data := publishedStore(t)
 	c, err := data.load()
 	if err != nil {
 		t.Fatal(err)
@@ -182,7 +182,7 @@ func TestPublishedAnswerComparisonEvidence(t *testing.T) {
 }
 
 func TestPublishedHistoricalComparatorPagination(t *testing.T) {
-	data := &store{root: publishedSite(t)}
+	data := publishedStore(t)
 	c, err := data.load()
 	if err != nil {
 		t.Fatal(err)
