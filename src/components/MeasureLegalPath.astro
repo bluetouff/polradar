@@ -1,0 +1,137 @@
+---
+import { formatDate, type MeasureVersion } from '../lib/data';
+import {
+  documentaryLabel,
+  type DocumentaryRelation,
+} from '../lib/documentary-relations';
+import { digitalLawProofAnchor } from '../lib/digital-law.mjs';
+
+interface Props {
+  paths: { relation: DocumentaryRelation; version: MeasureVersion }[];
+}
+const { paths } = Astro.props;
+---
+
+<section
+  class="measure-legal"
+  id="preuve-comparaison-droit"
+  aria-labelledby="titre-parcours-juridique"
+  tabindex="-1"
+>
+  <h3 id="titre-parcours-juridique">Parcours juridique</h3>
+  {paths.map(({ relation, version }) => {
+    const anchor = digitalLawProofAnchor(relation.target.id, version.id);
+    return (
+      <section id={anchor} aria-labelledby={anchor + '-titre'} tabindex="-1">
+        <h4 id={anchor + '-titre'}>{documentaryLabel(relation.target)}</h4>
+        <ol class="legal-steps">
+          <li>
+            <h5>Proposition sourcée</h5>
+            <p>{relation.justification}</p>
+            <a href={relation.origin.url}>
+              Version {version.number} de la fiche
+            </a>
+          </li>
+          <li>
+            <h5>Droit applicable</h5>
+            {relation.date && (
+              <p>
+                Vérifié le{' '}
+                <time datetime={relation.date.value}>
+                  {formatDate(relation.date.value)}
+                </time>
+                .
+              </p>
+            )}
+            <a href={relation.target.url + '#law-current'}>
+              Lire les règles applicables
+            </a>
+            <ul>
+              {relation.sources.map(({ url, passage }) => (
+                <li>
+                  <a href={url}>{passage} ↗</a>
+                </li>
+              ))}
+            </ul>
+          </li>
+          <li>
+            <h5>Mise en œuvre</h5>
+            {version.snapshot.timing || version.snapshot.financing ? (
+              <dl>
+                {version.snapshot.timing && (
+                  <div>
+                    <dt>Calendrier annoncé</dt>
+                    <dd>{version.snapshot.timing}</dd>
+                  </div>
+                )}
+                {version.snapshot.financing && (
+                  <div>
+                    <dt>Financement annoncé</dt>
+                    <dd>{version.snapshot.financing}</dd>
+                  </div>
+                )}
+              </dl>
+            ) : (
+              <p>Calendrier et financement à documenter pour cette version.</p>
+            )}
+            <p>Étapes institutionnelles et date d’effet à établir.</p>
+          </li>
+        </ol>
+      </section>
+    );
+  })}
+</section>
+
+<style>
+  .measure-legal,
+  .measure-legal > section {
+    scroll-margin-block-start: 1rem;
+  }
+  .measure-legal {
+    margin-block: 0.8rem 1rem;
+  }
+  .measure-legal h3,
+  .measure-legal h4,
+  .measure-legal h5 {
+    margin-block: 0 0.45rem;
+  }
+  .measure-legal h4 {
+    margin-block-start: 1rem;
+  }
+  .legal-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 0.55rem;
+    margin: 0;
+    padding: 0;
+    list-style-position: inside;
+  }
+  .legal-steps > li {
+    min-inline-size: 0;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--line);
+    border-block-start: 3px solid var(--accent);
+    background: var(--paper);
+  }
+  .legal-steps h5 {
+    display: inline;
+    font-size: 1rem;
+  }
+  .legal-steps p,
+  .legal-steps dl,
+  .legal-steps ul {
+    margin-block: 0.45rem;
+  }
+  .legal-steps :is(a, dd) {
+    overflow-wrap: anywhere;
+  }
+  .legal-steps dt {
+    font-weight: 650;
+  }
+  .legal-steps dd {
+    margin-inline-start: 0;
+  }
+  .legal-steps ul {
+    padding-inline-start: 1.15rem;
+  }
+</style>

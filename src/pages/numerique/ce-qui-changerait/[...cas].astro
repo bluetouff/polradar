@@ -7,6 +7,7 @@ import {
 } from '../../../lib/digital-law-data';
 import { formatDate, scopes } from '../../../lib/data';
 import { digitalComparePath } from '../../../lib/digital-comparison.mjs';
+import { digitalLawProofAnchor } from '../../../lib/digital-law.mjs';
 import '../../../styles/digital-law.css';
 
 export function getStaticPaths() {
@@ -123,6 +124,16 @@ const changeHeading = item.changes.length
                   <a href={change.detailHref}>
                     <Icon name="historique" />
                     Fiche datée
+                  </a>
+                  <a
+                    href={
+                      change.detailHref.split('#')[0] +
+                      '#' +
+                      digitalLawProofAnchor(item.id, change.versionId)
+                    }
+                  >
+                    <Icon name="institutions" />
+                    Parcours juridique
                   </a>
                 </footer>
               </article>

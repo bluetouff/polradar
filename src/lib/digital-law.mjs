@@ -61,6 +61,8 @@ export const digitalLawSchema = z.strictObject({
 export const digitalLawRoot = '/numerique/ce-qui-changerait/';
 export const digitalLawPath = (slug) =>
   slug ? `${digitalLawRoot}${slug}/` : digitalLawRoot;
+export const digitalLawProofAnchor = (caseId, versionId) =>
+  `parcours-${caseId}-${versionId}`;
 
 export function validateDigitalLaw(config, dataset, now = new Date()) {
   const errors = [];

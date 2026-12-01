@@ -120,3 +120,64 @@ test('le comparatif expose les six situations ajoutées et le calendrier de tran
     'transposition en cours',
   );
 });
+
+test('une mesure mène au texte en vigueur et à la version comparée au clavier', async ({
+  page,
+}) => {
+  const measure = '/mesures/tondelier-institutions-outils-chiffres/';
+  const section = '#preuve-comparaison-droit';
+  const exact =
+    '#parcours-outils-chiffres-tondelier-institutions-outils-chiffres-v1';
+  await page.goto(measure);
+  const local = page.getByRole('navigation', {
+    name: 'Accès dans cette fiche',
+  });
+  await local.getByRole('link', { name: 'Parcours juridique' }).press('Enter');
+  await expect(page).toHaveURL(new RegExp(measure + section + '$'));
+  const proof = page.locator(section);
+  await expect(proof).toBeFocused();
+  await expect(proof.locator('.legal-steps h5')).toHaveText([
+    'Proposition sourcée',
+    'Droit applicable',
+    'Mise en œuvre',
+  ]);
+  await expect(
+    proof.getByRole('link', { name: 'Version 1 de la fiche' }),
+  ).toHaveAttribute('href', measure + '#version-1');
+  await expect(proof.locator('time')).toHaveAttribute('datetime', '2026-11-23');
+  await expect(
+    proof.getByRole('link', { name: /LCEN, art. 30 I/ }),
+  ).toHaveAttribute(
+    'href',
+    'https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006421577/',
+  );
+  await expect(proof).toContainText(
+    'Étapes institutionnelles et date d’effet à établir.',
+  );
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(320);
+
+  await proof
+    .getByRole('link', { name: 'Lire les règles applicables' })
+    .press('Enter');
+  await expect(page).toHaveURL(/\/numerique\/ce-qui-changerait\/#law-current$/);
+  await expect(
+    page.getByRole('heading', { name: 'Droit en vigueur' }),
+  ).toBeVisible();
+  const proposal = page.locator('.law-change').filter({
+    has: page.getByRole('heading', {
+      name: 'Soutenir les outils libres et chiffrés',
+    }),
+  });
+  await proposal
+    .getByRole('link', { name: 'Parcours juridique' })
+    .press('Enter');
+  await expect(page).toHaveURL(new RegExp(measure + exact + '$'));
+  await expect(page.locator(exact)).toBeFocused();
+
+  await page.goto('/mesures/melenchon-travail-1/');
+  await expect(
+    local.getByRole('link', { name: 'Parcours juridique' }),
+  ).toHaveCount(0);
+});
