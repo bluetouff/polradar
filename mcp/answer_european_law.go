@@ -24,7 +24,11 @@ var lawParagraphQuestion = regexp.MustCompile(`\b(?:paragraphe ([1-9][0-9]?)|([1
 var lawArticleNumber = regexp.MustCompile(`^[1-9][0-9]{0,2}$`)
 var lawQuestionFraming = wordSet("article articles art paragraphe premier deuxieme troisieme quatrieme dsa rgpd dma reglement europeen general protection services numeriques marches droit droits disposition loi intitule nom obligation oblige impose interdit autorise prevu prevoit applicable contient type cadre donnees personnelles caractere personne terme")
 
-type lawReference struct{ SourceID, Label, URL string }
+type lawReference struct {
+	SourceID, Label, URL string
+	Fact                 *lawFact
+}
+type lawFact struct{ Kind, Label, Value, Unit, Basis string }
 
 type lawRule struct {
 	Title, Body string
@@ -32,6 +36,20 @@ type lawRule struct {
 }
 
 type lawSection struct{ article, paragraph string }
+
+func (ref lawReference) requestedFact(topic string) (answerFact, bool) {
+	if ref.Fact == nil || answerHas(topic, "quel article", "quel paragraphe",
+		"numero de l article", "numero d article", "numero du paragraphe") {
+		return answerFact{}, false
+	}
+	fact := ref.Fact
+	requestsOption := fact.Kind == "option" && answerHas(topic, "option", "options")
+	requestsDeadline := fact.Kind == "delai" && answerHas(topic, "delai", "combien de temps", "combien d heures")
+	if !requestsOption && !requestsDeadline {
+		return answerFact{}, false
+	}
+	return answerFact{Label: fact.Label, Value: fact.Value, Unit: fact.Unit, Basis: fact.Basis, SourceID: ref.SourceID}, true
+}
 
 func asksEuropeanLaw(text string) bool {
 	return slices.ContainsFunc(europeanLawSources, func(source europeanLawSource) bool { return answerHas(text, source.terms...) }) &&
@@ -172,7 +190,9 @@ func (c *snapshot) answerEuropeanLaw(result *documentaryAnswer, question, topic 
 	if len(item.Sources) != 1 {
 		return invalidCorpus
 	}
-	if len(match.sections) == 1 {
+	if fact, ok := match.ref.requestedFact(topic); ok {
+		item.Facts = append(item.Facts, fact)
+	} else if len(match.sections) == 1 {
 		loc := match.sections[0]
 		item.Facts = append(item.Facts, answerFact{Label: "Article cité", Value: "Article " + loc.article, SourceID: source.ID})
 		if loc.paragraph != "" {

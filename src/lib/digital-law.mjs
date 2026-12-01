@@ -2,7 +2,19 @@ import { z } from 'astro/zod';
 import { civilDateInParis, dateSchema, idSchema } from './schema.mjs';
 
 const text = z.string().trim().min(1).max(1200);
-const reference = z.strictObject({ sourceId: idSchema, label: text });
+const reference = z.strictObject({
+  sourceId: idSchema,
+  label: text,
+  fact: z
+    .strictObject({
+      kind: z.enum(['option', 'delai']),
+      label: z.string().trim().min(1).max(160),
+      value: z.string().trim().min(1).max(160),
+      unit: z.string().trim().min(1).max(32).optional(),
+      basis: z.string().trim().min(1).max(240),
+    })
+    .optional(),
+});
 const rule = z.strictObject({
   title: text,
   body: text,

@@ -105,3 +105,41 @@ func TestPublishedEuropeanLawAnswer(t *testing.T) {
 		}
 	}
 }
+
+func TestPublishedEuropeanLawFacts(t *testing.T) {
+	data := publishedStore(t)
+	c, err := data.load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if c.commit == answerLegacyCommit {
+		t.Skip("édition antérieure aux précisions juridiques structurées")
+	}
+	h := handler(data, openUsage(t.TempDir(), time.Now()))
+	for _, test := range []struct {
+		name, question, value, source string
+	}{
+		{"option", "Quelle option de recommandation les très grandes plateformes doivent-elles offrir d’après l’article 38 du DSA ?", "une option sans profilage", "https://eur-lex.europa.eu/eli/reg/2022/2065/oj?locale=fr"},
+		{"délai", "Dans quel délai doit-on notifier à l’autorité une violation de données personnelles selon l’article 33 du RGPD ?", "72 heures", "https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra"},
+		{"référence", "Quel article du DSA prévoit une option de recommandation sans profilage pour les très grandes plateformes ?", "Article 38", "https://eur-lex.europa.eu/eli/reg/2022/2065/oj?locale=fr"},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			out := answerThroughTransports(t, h, test.question, c.commit)
+			expectComparisonFields(t, out.Data, map[string]any{
+				"/etat": "documente", "/intention": "juridique",
+				"/resultats/0/chiffres/0/valeurCitable": test.value,
+				"/resultats/0/chiffres/0/urlSource":     test.source,
+				"/resultats/0/sources/0/url":            test.source,
+			})
+			if _, second := answerAt(out.Data, "/resultats/0/chiffres/1"); second {
+				t.Fatal("la réponse expose un fait supplémentaire")
+			}
+			if test.name == "délai" {
+				expectComparisonFields(t, out.Data, map[string]any{
+					"/resultats/0/chiffres/0/libelle": "Délai visé à compter de la prise de connaissance",
+					"/resultats/0/chiffres/0/base":    "Notifier l’autorité dans les meilleurs délais et, si possible, dans ce délai. Exception si un risque pour les droits et libertés est peu probable.",
+				})
+			}
+		})
+	}
+}
