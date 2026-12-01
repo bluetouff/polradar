@@ -225,3 +225,43 @@ Le passage compare quatre questions hors réglage. L’estimation de généralis
 ### Preuve versionnée des bénéficiaires
 
 Le cas des effectifs par classe accepte aussi une réponse directe de `polradar_answer`. Ce parcours exige la version 3 de la fiche attribuée à Jean-Luc Mélenchon, le champ « Bénéficiaires » dans son intégralité, son lien de preuve vers la fiche versionnée et le repère exact du passage sur les effectifs. Les deux parcours existants restent utilisables avec `polradar_search` en mode preuves ou `polradar_measure`. Le test vérifie que les bonnes valeurs citées restent insuffisantes lorsque la version, le passage ou la preuve liée au champ manque. [Fiche versionnée](https://polradar.fr/mesures/melenchon-education-2/#version-3) · [Passage du programme](https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre2#:~:text=R%C3%A9duire%20partout%20les%20effectifs%20par%20classe)
+
+## Scrutins numérotés et dates annoncées du scrutin présidentiel
+
+Sur l’archive vérifiée `363dee5`, le service `aa78144` conserve les 208 réponses conformes du banc structuré. La recette REST et MCP vérifie aussi le résultat et les chiffres tirés du relevé officiel pour treize numéros de scrutins. Un numéro réutilisé demande une date ou une législature. Les tests exercent les incompatibilités de sujet, de date et d’institution. [Recette des scrutins numérotés](../mcp/answer_numbered_votes_test.go)
+
+Le cas indépendant `an-8419` associe le numéro à une stratégie contre l’antisémitisme. Le compte rendu de l’Assemblée donne pour objet une stratégie de lutte contre les maladies cardio-neuro-vasculaires, avec 462 voix pour, zéro contre et zéro abstention. Le jeu reste versionné avec sa formulation d’origine. La recette de transport vérifie la réponse vide quand le sujet est incompatible et les chiffres du scrutin lorsque son objet est correct. [Scrutin officiel n° 8419](https://www.assemblee-nationale.fr/dyn/17/scrutins/8419)
+
+Le service `e7a6980` lit les dates annoncées dans l’export de l’agenda, à partir des mêmes entrées que la page du calendrier. Chaque fait indique la date du tour, le passage du compte rendu et la date de publication du document. La recette couvre les deux tours, une autre année, une date d’annonce incompatible, une date impossible, le vote anticipé dans certains territoires et la compatibilité avec une archive antérieure. [Calendrier et démarches](https://polradar.fr/reperes/#dates-scrutin) · [Annonce du Conseil des ministres](https://www.elysee.fr/emmanuel-macron/2026/07/01/compte-rendu-du-conseil-des-ministres-du-mercredi-1er-juillet-2026) · [Recette des dates](../mcp/answer_election_dates_test.go)
+
+Le service `294b55d` rattache certaines formulations sur un vote envisagé à la proposition qui le décrit. Il retrouve aussi les mécanismes de financement décrits dans un programme quand la demande porte sur leur fonctionnement. Cinq formulations nouvelles retrouvent leur fiche et leur preuve, contre zéro avant ce lot, sur la même archive `363dee5`. Les contrôles conservent le parcours parlementaire et les demandes de montants. Ils vérifient aussi l’attribution d’une proposition collective à Nouvelle Énergie. Une question plus longue sur le financement des écoles après la suppression de la carte scolaire reste sans réponse précise. [Recette des engagements](../mcp/answer_commitment_test.go)
+
+Le service `43f0803` retrouve aussi le statut et sa source à partir des questions sur le maintien ou le retrait d’une candidature. La recette vérifie ces deux formulations sur l’archive `e7a6980` et contrôle la présence de la date de retrait uniquement lorsqu’elle figure dans le registre. [Recette du statut](../mcp/answer_candidate_test.go)
+
+## Jeu indépendant du 1er décembre 2026
+
+Le client Codex CLI 0.171.0-alpha.13.2 avec `gpt-6.2-sol` a exécuté les 100 questions en français, à un tour simultané. Le site `363dee5` a été extrait et vérifié avant le passage. Le service `aa78144` et les deux révisions sont restés fixes. Le client a découvert les outils et choisi ses appels. L’empreinte du jeu est `9a983d0aa81a691806dc68e33e5fb6496a39f997c037afe53f323b06c50b52f7` et celle du barème `cafc18102573aa4c65fcf3a0be63ca33c7c487a924233d7fe3b04fce3eba9b98`. [Jeu indépendant](../mcp/testdata/questions-assistant-independant.json)
+
+| Mesure                                     | Résultat |
+| ------------------------------------------ | -------: |
+| Cas entièrement conformes                  |   51/100 |
+| Cas conformes hors annotation erronée 8419 |    51/99 |
+| Cas avec une pièce attendue retrouvée      |   86/100 |
+| Faits conformes                            |   79/124 |
+| Faits exacts et cités                      |   71/124 |
+| Citations admises                          |   99/128 |
+| Tours exploitables                         |   99/100 |
+| Durée médiane des tours exploitables       | 17,808 s |
+| Appels MCP médians                         |        4 |
+
+Les questions de programmes atteignent 15/31, les votes 16/21, les sondages 7/12, le droit 4/12 et les dates du scrutin 0/2. Le client reconnaît les quatre absences de données. Le barème invalide leurs citations. Un tour dépasse le délai du client de 55 s. Les chiffres mesurent cette combinaison de corpus, de service et de client. Les lots ultérieurs sur le calendrier, les engagements et le statut des candidatures ont leurs propres recettes sur archive.
+
+Pour reproduire le passage, utiliser la même archive, le même service en recette locale et le jeu de tests à la révision indiquée.
+
+```sh
+python3 scripts/test-assistant-codex.py \
+  --jeu independant \
+  --url "$POLRADAR_RECETTE_URL" \
+  --revision 363dee5e8ad19613cfbd76a3a6dca308720e411a \
+  --revision-service aa781444d09297c9f9ce7c37ab61053c6d337123
+```
