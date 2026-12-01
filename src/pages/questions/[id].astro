@@ -22,6 +22,11 @@ import {
   latestSourceCheck,
 } from '../../lib/questions';
 import { sameSentence } from '../../lib/measure-text';
+import {
+  coalitionProjectLabel,
+  coalitionProjectStatus,
+  isCoalitionProjectMeasure,
+} from '../../lib/coalition-project';
 import { voteCasePath } from '../../lib/legislative-votes.mjs';
 import { voteCases } from '../../lib/votes-data';
 import { proposalTracks } from '../../lib/proposal-data';
@@ -47,8 +52,14 @@ const payrollReadings: Record<string, string> = {
 };
 const t = questionThemes.find((x) => x.id === q.theme)!;
 const readings = [...q.entries, ...q.complements];
+const collectiveReadings = q.complements.filter(({ version }) =>
+  isCoalitionProjectMeasure(version.snapshot),
+);
+const candidateReadings = readings.filter(
+  ({ version }) => !isCoalitionProjectMeasure(version.snapshot),
+);
 const relatedCandidates = new Set(
-  readings.map(({ candidate }) => candidate.id),
+  candidateReadings.map(({ candidate }) => candidate.id),
 );
 const covered = candidates.filter((c) => q.candidateIds.includes(c.id));
 const coverageLabel =
@@ -168,6 +179,23 @@ const checkLabels = {
   {q.id === 'fiscalite-csg-salaires' && <DossierPaie />}
   {q.id === 'fiscalite-csg-salaires' && <CSGPaie />}
   {territory && <DossierTerritoire mode={territory} />}
+  {collectiveReadings.length > 0 && (
+    <section class="q-answer" aria-labelledby="projet-coalition">
+      <header>
+        <h2 id="projet-coalition">{coalitionProjectLabel}</h2>
+      </header>
+      <p>{coalitionProjectStatus}</p>
+      {collectiveReadings.map(({ version, refs, relation }) => (
+        <section data-relation={relation.qualification}>
+          <h3>
+            <a href={relation.target.url}>{version.snapshot.title}</a>
+          </h3>
+          <p>{relation.justification}</p>
+          <QuestionSources refs={refs} sources={relation.sources} />
+        </section>
+      ))}
+    </section>
+  )}
   <section id="reponses" aria-label="Réponses des candidats" tabindex="-1">
     <QuestionAnswerIndex candidates={displayed} />
     <div class="q-answers">
@@ -178,7 +206,7 @@ const checkLabels = {
               <a href={'/candidats/' + c.id + '/'}>{c.name}</a>
             </h2>
           </header>
-          {readings
+          {candidateReadings
             .filter((e) => e.candidate.id === c.id)
             .map(({ measure, version, author, refs, relation }) => (
               <section data-relation={relation.qualification}>
