@@ -38,3 +38,14 @@ export function nationalBudgetScenario(baseline, changes) {
     balance: (revenue - spending) / precision,
   };
 }
+
+export function nationalBudgetComparison(baseline, first, second) {
+  const a = nationalBudgetScenario(baseline, first);
+  const b = nationalBudgetScenario(baseline, second);
+  if (!a || !b) return null;
+  const { precision } = nationalBudgetModel;
+  const difference =
+    (Math.round(b.balance * precision) - Math.round(a.balance * precision)) /
+    precision;
+  return { a, b, difference };
+}

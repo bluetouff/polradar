@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { nationalBudgetScenario } from '../src/lib/national-budget.mjs';
+import {
+  nationalBudgetComparison,
+  nationalBudgetScenario,
+} from '../src/lib/national-budget.mjs';
 import budget from '../src/data/budget.json' with { type: 'json' };
 
 test('le budget de référence et les écarts conservent leur précision et leur signe', () => {
@@ -38,4 +41,30 @@ test('le calcul refuse une donnée manquante, une précision excessive et une va
     ),
     null,
   );
+});
+
+test('deux scénarios repartent des mêmes comptes et leur écart reste en points de PIB', () => {
+  const first = { revenue: 0.3, spending: -0.2 };
+  const second = { revenue: 0, spending: 0.5 };
+  assert.deepEqual(nationalBudgetComparison(budget.values, first, second), {
+    a: { revenue: 52.5, spending: 57.1, balance: -4.6 },
+    b: { revenue: 52.2, spending: 57.8, balance: -5.6 },
+    difference: -1,
+  });
+  assert.equal(
+    nationalBudgetComparison(budget.values, second, first).difference,
+    1,
+  );
+  assert.equal(
+    nationalBudgetComparison(budget.values, first, first).difference,
+    0,
+  );
+  assert.equal(
+    nationalBudgetComparison(budget.values, first, {
+      revenue: 0,
+      spending: 10.01,
+    }),
+    null,
+  );
+  assert.equal(nationalBudgetComparison(budget.values, first, null), null);
 });

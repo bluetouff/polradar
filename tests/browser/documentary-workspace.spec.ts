@@ -246,3 +246,100 @@ test('le scénario budgétaire donne le calcul publié avec son unité et affich
     320,
   );
 });
+
+test('deux scénarios budgétaires se comparent sans cumul et sans résultat périmé', async ({
+  page,
+  request,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/economie/simulateur-budgetaire/');
+  const reference = await (
+    await request.get('/api/simulation-budgetaire.json')
+  ).json();
+  const calculate = page.getByRole('button', {
+    name: 'Calculer l’effet sur le solde',
+  });
+  const a = page.locator('#national-budget-result');
+  const b = page.locator('#national-budget-result-b');
+  const change = page.locator('#national-budget-difference');
+  const compare = page.getByRole('checkbox', {
+    name: 'Ajouter un scénario à comparer',
+  });
+  const second = page.getByRole('group', { name: 'Scénario B' });
+  const exportA = page.getByRole('button', {
+    name: 'Exporter le scénario en JSON',
+    exact: true,
+  });
+  const exportBoth = page.getByRole('button', {
+    name: 'Exporter les scénarios en JSON',
+    exact: true,
+  });
+  const submissions: string[] = [];
+  page.on('request', (req) => {
+    if (req.method() !== 'GET') submissions.push(req.url());
+  });
+
+  await page.getByLabel('Variation des recettes').fill('0.3');
+  await page.getByLabel('Variation des dépenses').fill('-0.2');
+  await calculate.press('Enter');
+  await expect(a).toHaveText('-4,6 % du PIB');
+  await expect(b).toBeHidden();
+  const originalDownload = page.waitForEvent('download');
+  await exportA.click();
+  const firstExport = JSON.parse(
+    (await downloaded(await originalDownload)).toString('utf8'),
+  );
+  expect(firstExport).not.toHaveProperty('comparison');
+
+  await compare.press('Space');
+  await expect(compare).toBeChecked();
+  await expect(second).toContainText('comptes de ' + reference.items[0].year);
+  await second.getByLabel('Variation de dépenses').fill('0.5');
+  await calculate.press('Enter');
+  await expect(a).toHaveText('-4,6 % du PIB');
+  await expect(b).toHaveText('-5,6 % du PIB');
+  await expect(change).toHaveText('-1 point de PIB');
+  const bothDownload = page.waitForEvent('download');
+  await exportBoth.click();
+  const { comparison, ...first } = JSON.parse(
+    (await downloaded(await bothDownload)).toString('utf8'),
+  );
+  expect(first).toEqual(firstExport);
+  expect(comparison).toEqual({
+    mode: 'independent',
+    referenceYear: reference.items[0].year,
+    changes: reference.items[1].examples[1].changes,
+    values: reference.items[1].examples[1].values,
+    balanceDifference: -1,
+    differenceUnit: 'points de PIB',
+  });
+
+  const otherSpending = second.getByLabel('Variation de dépenses');
+  await otherSpending.fill('10.01');
+  await calculate.press('Enter');
+  expect(
+    await otherSpending.evaluate(
+      (input: HTMLInputElement) => input.validity.rangeOverflow,
+    ),
+  ).toBe(true);
+  await expect(b).toBeHidden();
+  await expect(change).toBeHidden();
+  await expect(exportBoth).toBeHidden();
+
+  await compare.press('Space');
+  await expect(compare).not.toBeChecked();
+  await expect(second).toBeHidden();
+  await calculate.press('Enter');
+  await expect(a).toBeVisible();
+  await expect(a).toHaveText('-4,6 % du PIB');
+  await expect(b).toBeHidden();
+  const finalDownload = page.waitForEvent('download');
+  await exportA.click();
+  expect(
+    JSON.parse((await downloaded(await finalDownload)).toString('utf8')),
+  ).toEqual(firstExport);
+  expect(submissions).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
+  );
+});
