@@ -4060,5 +4060,15 @@
     "reason": "L’enquête mesure l’adhésion de femmes interrogées à chacune des propositions. La notice précise la base et l’absence de modalité neutre. Le rapport Ifop publie les agrégats arrondis.",
     "evidencePages": [2, 5, 6, 7, 8],
     "outsideSeries": true
+  },
+  "2427": {
+    "number": "10374",
+    "checked": "2026-12-01",
+    "sha256": "6b19bfc0eccdf1117de652b231f4d49b007d37429a85c4e080cfd683322fbee5",
+    "pages": [],
+    "scenarios": [],
+    "evidencePages": [3, 4, 8, 9, 10, 11, 13, 14, 17, 18, 19, 20],
+    "reason": "YouGov mesure des opinions sur la présidentielle, des préférences sur les primaires et la confiance accordée aux chaînes d’information. La notice ne mesure pas d’intentions de vote.",
+    "outsideSeries": true
   }
 }
