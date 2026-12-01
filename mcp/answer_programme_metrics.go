@@ -14,6 +14,8 @@ var programmeMetricPhrases = strings.NewReplacer(
 	" revenus salariaux ", " revenus du travail ",
 	" garder integralement ", " cumul integral ", " cumuler integralement ", " cumul integral ",
 	" chaque annee ", " par an ",
+	" faire intervenir des medecins ", " medecins ",
+	" zones sous dotees ", " zone sous dotee ",
 )
 
 var programmeMetricWords = map[string]string{
