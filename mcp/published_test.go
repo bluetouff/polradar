@@ -43,8 +43,11 @@ func TestPublishedSDK(t *testing.T) {
 				t.Fatal(err)
 			}
 			defer session.Close()
-			if !strings.Contains(session.InitializeResult().Instructions, "données documentaires à citer") {
-				t.Fatal("La session doit préciser le rôle des textes documentaires")
+			instructions := session.InitializeResult().Instructions
+			for _, phrase := range []string{"données documentaires à citer", "sourceId", "l’URL complète", "les fragments et numéros de page", "le document examiné ou l’index de couverture"} {
+				if !strings.Contains(instructions, phrase) {
+					t.Errorf("Consigne documentaire absente de la session : %q", phrase)
+				}
 			}
 			list, err := session.ListTools(ctx, nil)
 			if err != nil || len(list.Tools) != len(toolNames) {
