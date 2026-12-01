@@ -266,6 +266,32 @@ python3 scripts/test-assistant-codex.py \
   --revision-service aa781444d09297c9f9ce7c37ab61053c6d337123
 ```
 
+### Second passage du jeu indépendant
+
+Le site et le service `99e3eda` ont été testés sur une archive reconstruite, extraite et vérifiée. Le client, son modèle, le jeu, le barème et le délai de 55 secondes sont identiques au premier passage. La révision du corpus diffère, notamment sur les références juridiques et l’agenda. Les écarts mesurent les deux configurations observées.
+
+| Mesure                                     | Premier passage | Second passage |
+| ------------------------------------------ | --------------: | -------------: |
+| Cas entièrement conformes                  |          51/100 |         55/100 |
+| Cas conformes hors annotation erronée 8419 |           51/99 |          55/99 |
+| Cas avec une pièce attendue retrouvée      |          86/100 |         88/100 |
+| Faits conformes                            |          79/124 |         85/124 |
+| Faits exacts et cités                      |          71/124 |         74/124 |
+| Citations admises                          |          99/128 |        103/130 |
+| Tours exploitables                         |          99/100 |        100/100 |
+| Durée médiane des tours exploitables       |        17,808 s |       16,657 s |
+| Appels MCP médians                         |               4 |              3 |
+
+Treize questions deviennent conformes et neuf cessent de l’être. Le droit passe de 4 à 9 sur 12, l’agenda de 0 à 1 sur 2 et l’économie de 2 à 3 sur 6. Les programmes passent de 15 à 13 sur 31 et les financements de 1 à 0 sur 1. Les votes restent à 16 sur 21, les sondages à 7 sur 12. Dans 33 des 45 échecs du second passage, le client avait retrouvé au moins une des pièces attendues. Les quatre absences sont reconnues. Aucune ne passe la vérification conjointe de la formulation et de la citation.
+
+```sh
+python3 scripts/test-assistant-codex.py \
+  --jeu independant \
+  --url "$POLRADAR_RECETTE_URL" \
+  --revision 99e3edacefda2ddc4ae4297c6d831fc579150163 \
+  --revision-service 99e3edacefda2ddc4ae4297c6d831fc579150163
+```
+
 ### Recettes ciblées sur les mêmes pièces
 
 Le service `99e3eda` retrouve les huit fiches attendues sur huit formulations naturelles supplémentaires à partir de l’archive `363dee5`, contre zéro avec `409f7af`. Neuf contrôles sur neuf passent, contre cinq, en particulier sur l’auteur, la portée et les précisions insuffisantes. Le jeu distinct de seize questions conserve son score de 10/16 à ce stade. [Recette des formulations](../mcp/answer_programme_language_test.go)
