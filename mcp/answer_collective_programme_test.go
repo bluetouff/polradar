@@ -81,3 +81,46 @@ func TestPublishedCollectiveProgrammeAttribution(t *testing.T) {
 		})
 	}
 }
+
+func TestPublishedCoalitionProjectAttribution(t *testing.T) {
+	data := publishedStore(t)
+	c, err := data.load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	const sourceID = "ecologistes-projet-protocole-lfi-20261130"
+	if _, ok := c.bySource[sourceID]; !ok {
+		t.Skip("édition antérieure au projet de coalition")
+	}
+	h := handler(data, openUsage(t.TempDir(), time.Now()))
+	for _, row := range []struct{ question, measure, fragment string }{
+		{"Que prévoit le projet d’accord entre LFI et Les Écologistes sur l’aide à l’Ukraine ?", "aide-financiere-militaire-civile-ukraine", "#page=13"},
+		{"Que contient le projet de coalition Les Écologistes et LFI sur le moratoire des centres de données non souverains ?", "moratoire-centres-donnees-non-souverains", "#page=12"},
+	} {
+		t.Run(row.measure, func(t *testing.T) {
+			response := answerThroughTransports(t, h, row.question, c.commit)
+			body, err := json.Marshal(response.Data)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var answer documentaryAnswer
+			if err := json.Unmarshal(body, &answer); err != nil {
+				t.Fatal(err)
+			}
+			for _, item := range answer.Results {
+				if item.Author != coalitionAuthor || item.Person != "" || item.Status != "parti" || !strings.Contains(item.Summary, "soumis au vote des adhérents écologistes") {
+					t.Errorf("projet collectif mal qualifié : %#v", item)
+				}
+			}
+			for _, item := range answer.Results {
+				if item.ID == "projet-coalition-lfi-ecologistes-"+row.measure && item.Version == item.ID+"-v1" &&
+					slices.ContainsFunc(item.Sources, func(source answerSource) bool {
+						return source.ID == sourceID && source.Passage != "" && strings.HasSuffix(source.URL, row.fragment)
+					}) {
+					return
+				}
+			}
+			t.Errorf("proposition ou page source absente : %s (%s : %s)", row.measure, answer.State, body)
+		})
+	}
+}

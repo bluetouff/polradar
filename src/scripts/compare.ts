@@ -334,7 +334,14 @@ function start() {
         list = el('ul');
       for (const measure of sharedProgramme) {
         const item = el('li');
-        item.append(anchor(measure.title, `/mesures/${measure.id}/#sources`));
+        const version = subject
+          ? complements.find((entry) => entry.measure.id === measure.id)
+              ?.version
+          : undefined;
+        const fragment = version ? `version-${version.number}` : 'sources';
+        item.append(
+          anchor(measure.title, `/mesures/${measure.id}/#${fragment}`),
+        );
         list.append(item);
       }
       section.append(
@@ -533,7 +540,7 @@ function start() {
         candidates: active,
         includeArchives,
         measures: relevant,
-        ...(sharedProgramme.length ? { sharedProgramme } : {}),
+        ...(!subject && sharedProgramme.length ? { sharedProgramme } : {}),
         sources: data.sources.filter((source) => sourceIds.has(source.id)),
         ...(subject
           ? {

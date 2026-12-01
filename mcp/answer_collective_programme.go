@@ -32,6 +32,17 @@ const collectiveProposalVerb = `(?:propose|prevoit|defend|recommande|preconise)`
 var collectiveVerbFirst = regexp.MustCompile(`^(?:que|qu est ce que) ` + collectiveProposalVerb + ` `)
 var collectiveAuthorFirst = regexp.MustCompile(`^` + collectiveProposalVerb + `(?: (?:t )?(?:il|elle))?\b`)
 var collectiveDocumentSuffix = regexp.MustCompile(`^(.+) dans (?:le|la) (projet|programme) (?:du|des|de la|de l|de) (.+)$`)
+
+const coalitionAuthor = "La France insoumise et Les Écologistes"
+const coalitionLFIName = `(?:lfi|(?:la )?france insoumise)`
+const coalitionEcologistsName = `(?:les )?ecologistes`
+const coalitionJointNames = `(?:` + coalitionLFIName + ` (?:et |avec )?` + coalitionEcologistsName + `|` + coalitionEcologistsName + ` (?:et |avec )?` + coalitionLFIName + `)`
+
+// Only the explicitly named common text resolves to the joint authors.
+var collectiveCoalitionProject = regexp.MustCompile(`^(?:(?:que|qu est ce que) (?:contient|prevoit|propose) )?` +
+	`(?:(?:le )?projet (?:de coalition|de protocole d accord|d accord)|l accord) (?:entre |de )?` +
+	coalitionJointNames + `(?: (?:sur|concernant|a propos de|pour) (.+))?$`)
+
 var collectiveCounterBudget = regexp.MustCompile(`^dans (?:son|le) (contre budget(?: [0-9]{4})?) (?:sur|pour) `)
 var collectiveAmountLead = regexp.MustCompile(`^quel(?: serait| est)? (?:le )?montant(?: (?:prevu|propose))? (?:du|des|de la|de l|de) `)
 
@@ -54,6 +65,13 @@ func splitCollectiveProgrammeAuthor(text string) (author, rest string, found boo
 }
 
 func collectiveProgrammeQuestion(topic string) (collectiveProgramme, bool) {
+	if match := collectiveCoalitionProject.FindStringSubmatch(topic); match != nil {
+		return collectiveProgramme{
+			author:   coalitionAuthor,
+			subject:  programmeWords(match[1]),
+			document: "projet de protocole d accord",
+		}, true
+	}
 	var q collectiveProgramme
 	switch {
 	case collectiveVerbFirst.MatchString(topic):
