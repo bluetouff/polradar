@@ -1,0 +1,212 @@
+package main
+
+import (
+	"encoding/json"
+	"regexp"
+	"strings"
+	"unicode/utf8"
+)
+
+type collectiveProgramme struct {
+	author, subject, document string
+	amount                    bool
+}
+
+// These expressions name distinct authors in the published source register.
+// The bare abbreviation RN does not distinguish the party from its deputies.
+var collectiveProgrammeNames = []struct{ name, author string }{
+	{"groupe du rassemblement national", "Groupe Rassemblement national"},
+	{"groupe rassemblement national", "Groupe Rassemblement national"},
+	{"parti du rassemblement national", "Rassemblement national"},
+	{"rassemblement national", "Rassemblement national"},
+	{"parti socialiste", "Parti socialiste"},
+	{"nouvelle energie", "Nouvelle Énergie"},
+	{"groupe rn", "Groupe Rassemblement national"},
+	{"parti rn", "Rassemblement national"},
+	{"ps", "Parti socialiste"},
+	{"rn", ""},
+}
+
+const collectiveProposalVerb = `(?:propose|prevoit|defend|recommande|preconise)`
+
+var collectiveVerbFirst = regexp.MustCompile(`^(?:que|qu est ce que) ` + collectiveProposalVerb + ` `)
+var collectiveAuthorFirst = regexp.MustCompile(`^` + collectiveProposalVerb + `(?: (?:t )?(?:il|elle))?\b`)
+var collectiveDocumentSuffix = regexp.MustCompile(`^(.+) dans (?:le|la) (projet|programme) (?:du|des|de la|de l|de) (.+)$`)
+var collectiveCounterBudget = regexp.MustCompile(`^dans (?:son|le) (contre budget(?: [0-9]{4})?) (?:sur|pour) `)
+var collectiveAmountLead = regexp.MustCompile(`^quel(?: serait| est)? (?:le )?montant(?: (?:prevu|propose))? (?:du|des|de la|de l|de) `)
+
+func splitCollectiveProgrammeAuthor(text string) (author, rest string, found bool) {
+	for _, article := range []string{"", "le ", "la ", "l "} {
+		trimmed, present := strings.CutPrefix(text, article)
+		if !present {
+			continue
+		}
+		for _, name := range collectiveProgrammeNames {
+			if trimmed == name.name {
+				return name.author, "", true
+			}
+			if rest, ok := strings.CutPrefix(trimmed, name.name+" "); ok {
+				return name.author, rest, true
+			}
+		}
+	}
+	return "", "", false
+}
+
+func collectiveProgrammeQuestion(topic string) (collectiveProgramme, bool) {
+	var q collectiveProgramme
+	switch {
+	case collectiveVerbFirst.MatchString(topic):
+		var ok bool
+		q.author, q.subject, ok = splitCollectiveProgrammeAuthor(collectiveVerbFirst.ReplaceAllString(topic, ""))
+		if !ok {
+			return q, false
+		}
+	default:
+		author, rest, found := splitCollectiveProgrammeAuthor(topic)
+		if found && collectiveAuthorFirst.MatchString(rest) {
+			q.author = author
+			q.subject = strings.TrimSpace(collectiveAuthorFirst.ReplaceAllString(rest, ""))
+		} else if frame := collectiveDocumentSuffix.FindStringSubmatch(topic); frame != nil {
+			var tail string
+			q.author, tail, found = splitCollectiveProgrammeAuthor(frame[3])
+			if !found || tail != "" {
+				return q, false
+			}
+			q.subject, q.document = frame[1], frame[2]
+		} else {
+			return q, false
+		}
+	}
+	if after, hasConjunction := strings.CutPrefix(q.subject, "et "); hasConjunction {
+		if _, _, other := splitCollectiveProgrammeAuthor(after); other {
+			q.author = ""
+		}
+	}
+	if frame := collectiveCounterBudget.FindStringSubmatch(q.subject); frame != nil {
+		q.document = frame[1]
+		q.subject = strings.TrimPrefix(q.subject, frame[0])
+	}
+	if frame := collectiveAmountLead.FindString(q.subject); frame != "" {
+		q.amount = true
+		q.subject = strings.TrimPrefix(q.subject, frame)
+	}
+	q.subject = programmeWords(q.subject)
+	return q, true
+}
+
+// A fiche identifier can contain a candidate alias without naming the candidate.
+func (c *snapshot) collectiveProgrammeHasNamedCandidate(question string) bool {
+	text := " " + normalize(question) + " "
+	for _, id := range answerID.FindAllString(strings.ToLower(question), -1) {
+		if _, known := c.byID[id]; known {
+			text = strings.ReplaceAll(text, " "+normalize(id)+" ", " ")
+		}
+	}
+	people, _ := c.answerCandidates(strings.TrimSpace(text))
+	return len(people) != 0
+}
+
+func (c *snapshot) qualifiedCollectiveMeasure(m measure, q collectiveProgramme) (measure, bool) {
+	author := normalize(q.author)
+	if m.Scope != "parti" || normalize(m.DisplayAuthor) != author {
+		return measure{}, false
+	}
+	var refs []reference
+	for _, ref := range m.SourceRefs {
+		signature := c.DocumentAuthors[ref.SourceID]
+		s := c.bySource[ref.SourceID]
+		if normalize(signature.Author) == author && signature.Locator != "" && ref.Locator != "" &&
+			answerDocumentURL(s.URL) != "" && (q.document == "" || answerHas(normalize(s.Title), q.document)) {
+			refs = append(refs, ref)
+		}
+	}
+	if len(refs) == 0 {
+		return measure{}, false
+	}
+	m.SourceRefs = refs
+	if q.amount {
+		terms := lexicalTerms(q.subject)
+		if len(terms) == 0 {
+			return measure{}, false
+		}
+		var amounts []json.RawMessage
+		for _, raw := range m.Amounts {
+			var witness struct {
+				Label, Basis, Period, Unit string
+				Value                      json.Number
+				SourceID                   string `json:"sourceId"`
+			}
+			if json.Unmarshal(raw, &witness) != nil || witness.Label == "" || witness.Value == "" {
+				continue
+			}
+			keys := indexedTerms(witness.Label + " " + witness.Basis + " " + witness.Period + " " + witness.Unit)
+			matches := true
+			for _, term := range terms {
+				matches = matches && keys[term]
+			}
+			if !matches {
+				continue
+			}
+			for _, ref := range refs {
+				if ref.SourceID == witness.SourceID {
+					amounts = append(amounts, raw)
+					break
+				}
+			}
+		}
+		if len(amounts) == 0 {
+			return measure{}, false
+		}
+		m.Amounts, m.Metrics = amounts, nil
+	}
+	return m, true
+}
+
+func (c *snapshot) answerCollectiveProgramme(result *documentaryAnswer, question string, q collectiveProgramme) error {
+	if q.author == "" {
+		result.describe("ambigu", "auteur_collectif_a_preciser", "Précisez le parti ou le groupe parlementaire dont vous cherchez la proposition.")
+		return nil
+	}
+	result.Coverage.Scope = "Propositions dans les documents signés par " + q.author
+	if q.document != "" {
+		result.Coverage.Scope += " · document « " + q.document + " »"
+	}
+	if m, ok := c.requestedMeasure(question); ok {
+		row, matched := c.qualifiedCollectiveMeasure(m, q)
+		if !matched {
+			result.finish(0, "")
+			return nil
+		}
+		c.appendCollectiveMeasure(result, row)
+		result.finish(1, "La fiche indique le passage et l’auteur du document cité.")
+		return nil
+	}
+	if q.subject == "" || utf8.RuneCountInString(q.subject) > maxSearchQueryLength {
+		result.describe("ambigu", "sujet_a_preciser", "Précisez le sujet de la proposition que vous souhaitez examiner.")
+		return nil
+	}
+	matches := map[string]measure{}
+	data, _, err := c.matchMeasuresWhere(searchArgs{Query: q.subject, Scope: "parti", Limit: answerLimit}, func(m measure) bool {
+		row, matched := c.qualifiedCollectiveMeasure(m, q)
+		if matched {
+			matches[m.ID] = row
+		}
+		return matched
+	})
+	if err != nil {
+		return err
+	}
+	page := data.(map[string]any)
+	for _, row := range page["resultats"].([]map[string]any) {
+		c.appendCollectiveMeasure(result, matches[row["id"].(string)])
+	}
+	result.finish(page["total"].(int), "Chaque fiche cite le passage du document signé par l’organisation.")
+	return nil
+}
+
+func (c *snapshot) appendCollectiveMeasure(result *documentaryAnswer, m measure) {
+	item := c.measureAnswer(m)
+	item.Person = ""
+	result.Results = append(result.Results, item)
+}

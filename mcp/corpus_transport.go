@@ -74,6 +74,8 @@ func decodeCatalog(decoder *json.Decoder, result *catalog) error {
 			result.SearchThemes, err = decodeCorpusArray[theme](decoder)
 		case "sources":
 			result.Sources, err = decodeCorpusArray[source](decoder)
+		case "documentAuthors":
+			err = decoder.Decode(&result.DocumentAuthors)
 		case "measures":
 			result.Measures, err = decodeCorpusArray[measure](decoder)
 		case "versions":
