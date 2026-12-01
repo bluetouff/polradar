@@ -96,12 +96,13 @@ const datasets = [
     id: 'agenda',
     title: 'Agenda de campagne',
     path: '/api/agenda.json',
-    description: 'Réunions, intervenants et lieux annoncés',
-    unit: 'Un rendez-vous documenté à la date indiquée.',
-    provenance: 'Organisateurs et références indiqués sur le rendez-vous.',
+    description: 'Réunions de campagne et dates annoncées de la présidentielle',
+    unit: 'Un rendez-vous de campagne ou un tour du scrutin.',
+    provenance:
+      'Organisateurs des rendez-vous et calendrier électoral annoncé par le gouvernement.',
     limits:
       'Une invitation établit la programmation. La participation effective exige une source distincte.',
-    fields: ['events', 'cities', 'sourceChecks'],
+    fields: ['events', 'cities', 'sourceChecks', 'electionRounds'],
   },
   {
     id: 'marches',
