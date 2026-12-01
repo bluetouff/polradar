@@ -51,6 +51,12 @@ const evolutionLink = proposalTracks.find((t) => t.candidate === candidate.id);
 const financingLink = financingMaps.find((m) => m.candidate === candidate.id);
 const votesLink = voteCases.find((v) => v.candidate === candidate.id);
 const statusSource = sourceById(candidate.statusSource);
+const biography = candidate.biography?.map(({ text, reference }) => {
+  const source = sourceById(reference.sourceId);
+  const url = new URL(source.url);
+  if (reference.fragment) url.hash = reference.fragment;
+  return { text, source, href: url.href, locator: reference.locator };
+});
 const programmeReviews = documents.flatMap((document) =>
   document.coverage && document.candidates.includes(candidate.id)
     ? [document.coverage]
@@ -158,6 +164,7 @@ const candidateQuestions = questions.filter(
       <span>Mesures et orientations</span>
       <Icon name="arrow" />
     </a>
+    {biography && <a href="#parcours">Parcours</a>}
     {programmeReviews.length > 0 && (
       <a href="#programme-lecture">Relecture du programme</a>
     )}
@@ -350,6 +357,26 @@ const candidateQuestions = questions.filter(
       )}
     </div>
     <aside class="profile-aside" aria-label="Parcourir le dossier">
+      {biography && (
+        <section
+          id="parcours"
+          class="profile-biography"
+          aria-labelledby="titre-parcours"
+        >
+          <h2 id="titre-parcours">Parcours</h2>
+          {biography.map(({ text, source, href, locator }) => (
+            <div>
+              <p>{text}</p>
+              <p class="profile-biography-source">
+                <a href={href} target="_blank" rel="noopener noreferrer">
+                  {source.title} ↗
+                </a>
+                <span>{locator}</span>
+              </p>
+            </div>
+          ))}
+        </section>
+      )}
       {documented.length > 0 && (
         <details class="profile-topic-index">
           <summary>

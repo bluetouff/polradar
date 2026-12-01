@@ -22,13 +22,19 @@ const site = "https://polradar.fr"
 var invalidCorpus = errors.New("Le corpus publié est indisponible.")
 var commitID = regexp.MustCompile("^[0-9a-f]{40}$")
 
+type biographicalFact struct {
+	Text      string    `json:"text"`
+	Reference reference `json:"reference"`
+}
+
 type candidate struct {
-	ID           string `json:"id"`
-	Name         string `json:"name"`
-	Party        string `json:"party"`
-	Status       string `json:"status"`
-	StatusSource string `json:"statusSource"`
-	WithdrawnOn  string `json:"withdrawnOn,omitempty"`
+	ID           string             `json:"id"`
+	Name         string             `json:"name"`
+	Party        string             `json:"party"`
+	Status       string             `json:"status"`
+	StatusSource string             `json:"statusSource"`
+	WithdrawnOn  string             `json:"withdrawnOn,omitempty"`
+	Biography    []biographicalFact `json:"biography,omitempty"`
 }
 type theme struct {
 	ID    string `json:"id"`

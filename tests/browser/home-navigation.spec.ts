@@ -1,5 +1,57 @@
 import { expect, test } from '@playwright/test';
 
+test('la recherche conserve la saisie si le stockage de session est bloqué', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'sessionStorage', {
+      get() {
+        throw new DOMException('Stockage bloqué', 'SecurityError');
+      },
+    });
+  });
+  const requests: string[] = [];
+  page.on('request', (request) => requests.push(request.url()));
+  const question = 'Que proposent les candidats sur la suppression de la CSG ?';
+  await page.goto('/');
+  const cover = page.getByRole('searchbox', {
+    name: 'Que voulez-vous comprendre ?',
+  });
+  await cover.fill(question);
+  await cover.press('Enter');
+  await expect(page).toHaveURL(/\/recherche\/$/);
+  await expect(page.getByRole('searchbox')).toHaveValue(question);
+  await expect(page.locator('#search-results')).toContainText('CSG');
+  expect(
+    requests.some((url) => new URL(url).pathname === '/api/v1/reponse'),
+  ).toBe(false);
+  expect(requests.every((url) => !new URL(url).searchParams.has('q'))).toBe(
+    true,
+  );
+});
+
+test('sans JavaScript, l’accueil mène au catalogue lisible', async ({
+  browser,
+  baseURL,
+}) => {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    viewport: { width: 320, height: 568 },
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto(new URL('/', baseURL).href);
+    await expect(page.locator('#cover-query')).toBeHidden();
+    await page.getByRole('link', { name: 'Parcourir le catalogue' }).click();
+    await expect(
+      page.getByRole('heading', { name: 'Catalogue sans JavaScript' }),
+    ).toBeVisible();
+  } finally {
+    await context.close();
+  }
+});
+
 test('les accès mobiles restent disponibles après défilement', async ({
   page,
 }) => {

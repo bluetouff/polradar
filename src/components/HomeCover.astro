@@ -45,6 +45,7 @@ const date = new Intl.DateTimeFormat('fr-FR', {
       class="cover-search"
       role="search"
       data-cover-search
+      hidden
     >
       <label for="cover-query">Que voulez-vous comprendre ?</label>
       <div>
@@ -54,22 +55,20 @@ const date = new Intl.DateTimeFormat('fr-FR', {
           maxlength="200"
           placeholder="Ex. âge légal de départ"
           autocomplete="off"
+          aria-describedby="cover-search-privacy"
           required
         />
         <button class="button primary" type="submit">
           <Icon name="search" /> Rechercher
         </button>
       </div>
+      <p class="cover-noscript" id="cover-search-privacy">
+        Une question complète est envoyée à Polradar quand vous la validez.
+      </p>
     </form>
-    <p class="cover-noscript">
-      Une question complète est envoyée à Polradar quand vous la validez.
-    </p>
-    <p class="cover-noscript" id="cover-search-unavailable" hidden>
-      Gardez votre saisie et <a href="/recherche/">ouvrez la recherche</a>.
-    </p>
     <noscript>
       <p class="cover-noscript">
-        Accédez aux sujets et aux votes via les liens ci-dessous.
+        <a href="/recherche/">Parcourir le catalogue</a>
       </p>
     </noscript>
     <nav class="cover-subjects" aria-label="Recherches suggérées">
@@ -124,11 +123,12 @@ const date = new Intl.DateTimeFormat('fr-FR', {
     if (handoffSearch(query)) {
       location.assign(form.action);
     } else {
-      document.querySelector<HTMLElement>('#cover-search-unavailable')!.hidden =
-        false;
-      input?.focus();
+      const target = new URL(form.action);
+      target.hash = new URLSearchParams({ 'q-local': query }).toString();
+      location.assign(target);
     }
   });
+  if (form) form.hidden = false;
 </script>
 <style>
   .election-cover {
@@ -302,6 +302,9 @@ const date = new Intl.DateTimeFormat('fr-FR', {
   .cover-intro .cover-noscript {
     margin: 0.55rem 0 0;
     font-size: 0.86rem;
+  }
+  .cover-noscript a {
+    color: #edf7f8;
   }
   .cover-calendar {
     container-type: inline-size;

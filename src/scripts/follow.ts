@@ -70,13 +70,17 @@ async function start() {
   );
   const app = document.querySelector('#follow-app');
   if (!buttons.length && !app) return;
+  const openedAt = Date.now();
   const status = document.querySelector<HTMLElement>('#follow-status');
   const clear = document.querySelector<HTMLButtonElement>('#follow-clear');
   let resetFollow: ((failed: boolean) => void) | undefined;
+  let clearing = false;
   if (app && clear) {
     const renderSavedViews = mountSavedViews(clear);
     clear.disabled = false;
     clear.addEventListener('click', async () => {
+      clearing = true;
+      clear.disabled = true;
       let failed = false;
       try {
         localStorage.removeItem(key);
@@ -89,6 +93,8 @@ async function start() {
         failed = true;
       }
       resetFollow?.(failed);
+      clearing = false;
+      clear.disabled = false;
       renderSavedViews();
       if (failed && status)
         status.textContent =
@@ -106,10 +112,14 @@ async function start() {
     available = false;
   }
   let prefs = safePreferences(raw, choices.candidates, choices.themes);
-  let previousVisit = prefs.lastVisit;
+  const visit = Date.parse(prefs.lastVisit ?? '');
+  let previousVisit = visit <= openedAt ? visit : null;
   let generation = 0;
   let updateFeed:
-    | ((preferences: { candidates: string[]; themes: string[] }) => void)
+    | ((
+        preferences: { candidates: string[]; themes: string[] },
+        visit: number | null,
+      ) => void)
     | undefined;
   if (app)
     void import('./follow-since')
@@ -122,8 +132,8 @@ async function start() {
               button.dataset.followName!,
             ]),
         );
-        updateFeed = mountChangeFeed(names);
-        updateFeed(prefs);
+        updateFeed = mountChangeFeed(names, recordVisit);
+        updateFeed(prefs, previousVisit);
       })
       .catch(() => {
         const notice = document.getElementById('since-status');
@@ -137,6 +147,31 @@ async function start() {
     } catch {
       available = false;
       return false;
+    }
+  }
+  function recordVisit() {
+    if (!available || clearing) return;
+    const lastVisit = new Date(openedAt).toISOString();
+    if (prefs.lastVisit === lastVisit) return;
+    try {
+      const stored = safePreferences(
+        localStorage.getItem(key) || '',
+        choices.candidates,
+        choices.themes,
+      );
+      for (const kind of ['candidates', 'themes'] as const) {
+        if (
+          stored[kind].length !== prefs[kind].length ||
+          !stored[kind].every((id: string) => prefs[kind].includes(id))
+        )
+          return;
+      }
+      const newerVisit = Date.parse(stored.lastVisit ?? '');
+      if (newerVisit >= openedAt && newerVisit <= Date.now()) return;
+      localStorage.setItem(key, JSON.stringify({ ...stored, lastVisit }));
+      prefs.lastVisit = lastVisit;
+    } catch {
+      available = false;
     }
   }
   async function render() {
@@ -160,7 +195,7 @@ async function start() {
       );
     }
     if (!app) return;
-    updateFeed?.(prefs);
+    updateFeed?.(prefs, previousVisit);
     const result = document.querySelector<HTMLElement>('#follow-results')!,
       feeds = document.querySelector<HTMLElement>('#follow-feeds')!;
     if (!prefs.candidates.length && !prefs.themes.length) {
@@ -192,14 +227,6 @@ async function start() {
         prefs.candidates.includes(measure.candidate) ||
         prefs.themes.includes(measure.theme),
     );
-    const selectedMeasureIds = new Set(rows.map(({ id }) => id));
-    const updates = data.versions.filter(
-      (version) =>
-        version.recordedAt &&
-        previousVisit &&
-        Date.parse(version.recordedAt) > Date.parse(previousVisit) &&
-        selectedMeasureIds.has(version.measureId),
-    );
     result.replaceChildren(
       ...rows.map((measure) => measureCard(measure, data, true)),
     );
@@ -224,11 +251,12 @@ async function start() {
     }
     if (status)
       status.textContent = available
-        ? `${rows.length} fiche${rows.length > 1 ? 's' : ''} dans votre suivi${previousVisit ? ` · ${updates.length} modification${updates.length > 1 ? 's' : ''} depuis votre dernière visite` : ''}`
+        ? `${rows.length} fiche${rows.length > 1 ? 's' : ''} dans votre suivi`
         : 'Le stockage local est indisponible. Votre sélection fonctionne pour cette page uniquement.';
   }
   for (const button of buttons)
     button.addEventListener('click', () => {
+      if (clearing) return;
       const kind =
           button.dataset.followKind === 'candidate' ? 'candidates' : 'themes',
         id = button.dataset.followId!;
@@ -245,10 +273,6 @@ async function start() {
     void render();
   };
   void render();
-  if (app && !location.hash.startsWith('#changement=')) {
-    prefs.lastVisit = new Date().toISOString();
-    if (!save()) void render();
-  }
 }
 start().catch(() => {
   document

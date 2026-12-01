@@ -306,7 +306,18 @@ async function buildSearchIndex(): Promise<SearchEntry[]> {
       id: `candidat-${candidate.id}`,
       type: 'candidat',
       title: candidate.name,
-      text: `${candidate.party} ${candidate.status} ${candidate.note}${candidate.programmeReview || withProgramme.has(candidate.id) ? ' Programme et propositions documentées.' : ''}`,
+      ...(candidate.biography ? { summary: candidate.biography[0].text } : {}),
+      text: [
+        candidate.party,
+        candidate.status,
+        candidate.note,
+        ...(candidate.biography ?? []).map(({ text }) => text),
+        candidate.programmeReview || withProgramme.has(candidate.id)
+          ? 'Programme et propositions documentées.'
+          : '',
+      ]
+        .filter(Boolean)
+        .join(' '),
       url: `/candidats/${candidate.id}/`,
       candidate: candidate.id,
       theme: '',
@@ -359,7 +370,13 @@ async function buildSearchIndex(): Promise<SearchEntry[]> {
           ...new Set([
             ...(facets?.candidates ?? []),
             ...candidates
-              .filter((c) => c.statusSource === source.id)
+              .filter(
+                (c) =>
+                  c.statusSource === source.id ||
+                  c.biography?.some(
+                    ({ reference }) => reference.sourceId === source.id,
+                  ),
+              )
               .map((c) => c.id),
           ]),
         ],

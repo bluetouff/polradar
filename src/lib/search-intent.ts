@@ -28,6 +28,7 @@ for (const opener of [
 
 export function isDocumentaryQuestion(query: string) {
   const input = normalize(query);
+  if (/^(?:biographie|parcours) (?:de |du |d['’])\S/u.test(input)) return true;
   if (input.includes('?')) return true;
   return input.split(/[.!] +/u).some((sentence) => {
     const start = sentence.match(/^(?:(?:a|de|dans|pour|sur) )?([a-z]+)/u)?.[1];

@@ -334,7 +334,9 @@ test('un refus d’écriture du stockage est signalé', async ({ page }) => {
     }),
   );
   await page.goto('/suivi/');
-  await expect(page.locator('#follow-status')).toContainText('indisponible');
+  await expect(page.locator('#follow-status')).toHaveText(
+    '0 fiche dans votre suivi',
+  );
   await page.locator('[data-follow-id=philippe]').click();
   await expect(page.locator('[data-follow-id=philippe]')).toContainText(
     'Suivi temporaire',
@@ -342,6 +344,7 @@ test('un refus d’écriture du stockage est signalé', async ({ page }) => {
   await expect(
     page.locator('#follow-results .measure-row').first(),
   ).toContainText('Philippe');
+  await expect(page.locator('#follow-status')).toContainText('indisponible');
 });
 
 test('un échec d’effacement est indiqué sans annoncer une suppression', async ({

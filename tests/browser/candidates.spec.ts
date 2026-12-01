@@ -6,8 +6,55 @@ import portraits from '../../src/data/portraits.json' with { type: 'json' };
 import reviewed from '../../src/data/portraits-reviewed.json' with { type: 'json' };
 import { createHash } from 'node:crypto';
 import positions from '../../src/data/divergence-positions.json' with { type: 'json' };
+import sources from '../../src/data/sources.json' with { type: 'json' };
 
 const active = candidateRows.filter((c) => !c.withdrawnOn);
+
+test('les parcours publics et les passages source restent lisibles sans JavaScript', async ({
+  browser,
+  request,
+}) => {
+  const search = await request.get('/api/recherche.json');
+  const index = (await search.json()) as { id: string; summary?: string }[];
+  for (const candidate of candidateRows) {
+    expect(candidate.biography.length, candidate.id).toBeGreaterThan(0);
+    expect(
+      index.find((row) => row.id === 'candidat-' + candidate.id)?.summary,
+    ).toBe(candidate.biography[0].text);
+  }
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    viewport: { width: 320, height: 568 },
+  });
+  try {
+    const page = await context.newPage();
+    for (const id of ['riner', 'markovic', 'ruffin']) {
+      const candidate = candidateRows.find((candidate) => candidate.id === id)!;
+      await page.goto(`${testOrigin}/candidats/${id}/#parcours`);
+      const section = page.getByRole('region', { name: 'Parcours' });
+      await expect(section).toBeVisible();
+      const citations = section.getByRole('link');
+      await expect(citations).toHaveCount(candidate.biography.length);
+      for (const [i, fact] of candidate.biography.entries()) {
+        const source = sources.find(
+          (source) => source.id === fact.reference.sourceId,
+        )!;
+        await expect(
+          section.getByText(fact.text, { exact: true }),
+        ).toBeVisible();
+        await expect(
+          section.getByText(fact.reference.locator, { exact: true }),
+        ).toBeVisible();
+        await expect(citations.nth(i)).toHaveAttribute('href', source.url);
+      }
+      expect(
+        await page.locator('html').evaluate((node) => node.scrollWidth),
+      ).toBeLessThanOrEqual(320);
+    }
+  } finally {
+    await context.close();
+  }
+});
 
 test('la galerie conserve toutes les candidatures et explore les fiches par thème', async ({
   page,

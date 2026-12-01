@@ -43,3 +43,41 @@ npm run test:e2e -- --workers=2 tests/browser/answer.spec.ts tests/browser/reche
 ```
 
 La suite utilise des réponses contrôlées pour les pannes et les états précis. Le parcours de Lille dans les captures a interrogé le serveur Go avec l’archive partitionnée de la branche. [Tests de parcours](../../tests/browser/answer.spec.ts) · [Bilan du lot](next-level-results.md)
+
+## Itération du 1er décembre 2026
+
+La référence publique du relevé est le site `d28fc86` avec le service `d08a2bd`. La recette locale part de `9a51527` et ajoute les changements d’interface et de corpus décrits ci-dessous. Le relevé concurrentiel du jour reprend un même cas de consultation pour cinq services. [Comparaison des services](next-level-competition.md)
+
+| Chantier du plan                   | Priorité | État de la recette | Situation observée et contrôle                                                                                                                                                                                                                                                                                  |
+| ---------------------------------- | -------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| §5 et §8 · Accueil et recherche    | P0       | Testé              | Le formulaire perdait la requête si le stockage de session était refusé. Le repli charge les résultats locaux et retire immédiatement le fragment temporaire. Sans JavaScript, l’accueil donne un lien utilisable vers le catalogue. Le test vérifie l’absence d’envoi de la question au serveur dans le repli. |
+| §7, §8 et §25 · Filtres et clavier | P0       | Testé              | Les filtres appliqués restent visibles après fermeture du panneau. Un filtre ou l’ensemble peuvent être retirés en conservant la requête. À 320 px, les tests exercent la sortie d’un résultat vide et le lien d’évitement sans effacer la recherche.                                                           |
+| §10, §11 et §14 · Parcours publics | P0       | Testé              | « Qui est Riner ? » renvoyait trois propositions dans l’édition de référence. Les fiches, le catalogue, REST et MCP lisent les mêmes notices. Chaque passage biographique conserve son document et son repère. Le statut électoral garde sa propre source.                                                      |
+| §16 et §22 · Reprise du suivi      | P1 et P0 | Testé              | Le journal personnel ouvre la période depuis la dernière visite réussie, sur sept jours au maximum. Une lecture publique, un lien partagé ou un chargement en échec ne déplacent pas le point de reprise. Les changements du jour sans heure précise s’affichent avec leur limite de précision.                 |
+
+Le corpus contient une notice courte pour chacune des 50 candidatures suivies ou archivées, avec 70 passages référencés. Pour Nicolas Marchal, seul le document public de campagne établit un élément de parcours dans cette édition. La notice ne déduit ni métier ni mandat. Les biographies déclaratives attribuent leurs éléments à leur auteur ou à la structure qui les publie.
+
+Les données sont dans `src/data/candidates.json` et `src/data/sources.json`. Le schéma commun vérifie les références. La fiche de candidature et le catalogue réutilisent ces données. `mcp/answer_candidate.go` les rend accessibles dans le résultat structuré existant, avec au plus trois passages. Les anciens corpus sans notice portent un résultat partiel lorsque la question demande un parcours.
+
+Les trois jeux agentiques existants contiennent 324 libellés de questions distincts au relevé, dont 208 contrôles structurés, 100 demandes libres indépendantes et 16 demandes libres de régression. La recette de parité biographique est distincte du score d’un assistant libre. [Jeux et barèmes](../banc-documentaire-mcp.md)
+
+Le moteur local a passé les 208 contrôles structurés sur l’archive partitionnée de cette recette. Les 50 questions de parcours ont été vérifiées en REST et en MCP. Pour chacune, les tests comparent la fiche, le texte de chaque passage et l’adresse de sa pièce. Les contrôles incluent le dossier d’une candidature retirée et la réponse partielle lorsque la preuve du statut manque. [Tests des parcours](../../mcp/answer_candidate_test.go) · [Test du banc structuré](../../mcp/questions_documentaires_test.go)
+
+### Avant et après
+
+Sur « suppression de la CSG », filtré sur Gabriel Attal et Données locales, les deux éditions rendent le même état vide et retrouvent deux résultats en retirant le type. À 390 px, la version publique exige de défiler jusqu’à la commande de type. Le bouton local est visible directement. Il garde la saisie et le candidat, puis remet le focus au champ. Le lien d’évitement conserve la sélection lorsqu’elle provient d’un lien partagé. [Avant à 390 px](captures/recherche-filtres-avant-2026-12-01.png) · [Après à 390 px](captures/recherche-filtres-apres-2026-12-01.png) · [Parcours sourcé à 390 px](captures/riner-parcours-2026-12-01.png)
+
+Chromium 159.0.8154.6 sur macOS arm64 a chargé l’accueil, la recherche, le suivi et la fiche Riner aux neuf largeurs de 320 à 1 920 px prévues par le plan, ainsi qu’en paysage à 844 × 390. Aucun des 40 cas locaux ni des 40 cas publics n’a présenté de débordement horizontal ou d’erreur JavaScript observée. Le lien d’évitement a déplacé le focus sur le contenu dans les 80 cas.
+
+La première recherche filtre l’index complet. Le serveur public a transféré 10 470 549 octets pour cet index, sans encodage. La prévisualisation a transféré 1 616 607 octets gzip pour sa version de l’index. L’écart d’encodage entre serveurs ne mesure pas un gain apporté par le code. L’entrée sans recherche n’a chargé aucun index dans les deux essais. Le banc catalogue donne 98/100 dans les deux éditions. « Référendum constituant » arrive au rang 13 et « Âge légal de départ à la retraite » au rang 6 dans les deux cas. Les 16 cas communs de recherche passent côté Web dans la recette locale.
+
+### Contrôles de livraison
+
+- `npm run validate` a validé les types, les 259 tests JavaScript, les 185 tests Python et le rendu de 17 124 pages avec les liens internes et la CSP.
+- La suite Chromium a passé 252 scénarios au premier passage. Parmi les 24 scénarios rejoués en série, 23 ont réussi. Le dernier a révélé que le parcours biographique repoussait les propositions sous le premier écran mobile. Après déplacement du parcours, les 21 tests de lecture et de candidatures rejoués ont réussi, y compris ce scénario. Un test de la suite initiale était explicitement ignoré.
+- Huit scénarios ciblés ont réussi sur WebKit après ce déplacement. La recette couvre notamment le clavier, la reprise privée du suivi, le repli sans JavaScript et les preuves biographiques.
+
+### Suite de la validation
+
+- **P0.** Mesurer le transport et la latence de l’index à froid sur une configuration commune. Établir la parité et le coût de publication du mode compact. Rejouer les demandes libres sur le service final et vérifier leur citation des passages. Les mesures de terrain, les lecteurs d’écran et les essais avec des utilisateurs restent à réaliser.
+- **P1.** Continuer les recettes des parcours juridiques, des simulations, des déclarations et des dossiers existants. Examiner le stockage hors ligne et les intégrations sur ces parcours avant de les étendre.

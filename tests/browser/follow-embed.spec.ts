@@ -126,6 +126,12 @@ test('le suivi part sans candidat, affiche un vrai changement et partage ses sou
   ).toHaveCount(0);
   expect(shardQueries).toEqual([]);
   expect(corpusDownloads).toBe(0);
+  expect(
+    await page.evaluate(() => localStorage.getItem('polradar.follow.v1')),
+  ).toBeNull();
+  await expect(
+    page.getByRole('link', { name: 'Journal public des mises à jour' }),
+  ).toBeVisible();
   await page.locator('[data-follow-id=kazib]').click();
   const entry = page
     .locator('#since-cards article')
@@ -174,6 +180,88 @@ test('le suivi part sans candidat, affiche un vrai changement et partage ses sou
   await recipient.getByRole('link', { name: 'Revenir à mon suivi' }).click();
   await expect(recipient.locator('#since-cards article')).toHaveCount(0);
   await clean.close();
+});
+
+test('Mon suivi reprend depuis la dernière visite et la conserve si le journal échoue', async ({
+  page,
+}) => {
+  const key = 'polradar.follow.v1';
+  const previous = '2026-11-22T17:15:00Z';
+  await page.clock.setFixedTime(snapshotDay);
+  await page.addInitScript(
+    ({ key, previous }) => {
+      if (!localStorage.getItem(key)) {
+        localStorage.setItem(
+          key,
+          JSON.stringify({
+            candidates: ['kazib'],
+            themes: [],
+            lastVisit: previous,
+          }),
+        );
+      }
+    },
+    { key, previous },
+  );
+  const savedVisit = () =>
+    page.evaluate(
+      (storageKey) => JSON.parse(localStorage.getItem(storageKey)!).lastVisit,
+      key,
+    );
+  const shard = '**/api/suivi/2026-11-22.json';
+  await page.route(shard, (route) => route.fulfill({ status: 503, body: '' }));
+  await page.goto('/suivi/');
+  const status = page.locator('#since-status');
+  const lastVisit = page.getByRole('radio', {
+    name: 'Depuis votre dernière visite',
+  });
+  await expect(lastVisit).toBeChecked();
+  await expect(status).toContainText('indisponible');
+  expect(await savedVisit()).toBe(previous);
+
+  await page.unroute(shard);
+  await page.reload();
+  await expect(lastVisit).toBeChecked();
+  await expect(status).toContainText('depuis votre dernière visite.');
+  await expect(
+    page.locator(`#since-cards a[href="${sharedMeeting}"]`),
+  ).toBeVisible();
+  await expect.poll(savedVisit).toBe(snapshotDay.toISOString());
+
+  await page.setViewportSize({ width: 360, height: 800 });
+  await lastVisit.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('radio', { name: '24 heures' })).toBeFocused();
+  await expect(page.getByRole('radio', { name: '24 heures' })).toBeChecked();
+  await expect(status).toContainText('24 heures');
+  expect(
+    await page
+      .locator('#depuis-hier')
+      .evaluate((el) => el.scrollWidth <= el.clientWidth),
+  ).toBe(true);
+});
+
+test('Mon suivi annonce la limite d’une semaine pour une visite plus ancienne', async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(snapshotDay);
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'polradar.follow.v1',
+      JSON.stringify({
+        candidates: ['kazib'],
+        themes: [],
+        lastVisit: '2026-11-13T19:55:00Z',
+      }),
+    );
+  });
+  await page.goto('/suivi/');
+  await expect(
+    page.getByRole('radio', { name: 'Depuis votre dernière visite' }),
+  ).toBeChecked();
+  await expect(page.locator('#since-status')).toContainText(
+    'sur les 7 derniers jours. Votre dernière visite est plus ancienne.',
+  );
 });
 
 test('le suivi hebdomadaire distingue séance et consignation, pagine et signale un journal indisponible', async ({
