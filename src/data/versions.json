@@ -348715,5 +348715,117 @@
       "amounts": [],
       "checked": "2026-12-02"
     }
+  },
+  {
+    "id": "mourguy-udg-envisager-retraite-points-plutot-annuites-v2",
+    "measureId": "mourguy-udg-envisager-retraite-points-plutot-annuites",
+    "number": 2,
+    "kind": "correction",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T18:04:58.721Z",
+    "summary": "Précise que 2003 date la mise en ligne de la piste de réflexion.",
+    "snapshot": {
+      "title": "Envisager une retraite par points à la place des annuités",
+      "description": "Le point 20 propose de passer des annuités aux points. Dans sa déclaration de candidature, Mourguy décrit le système par points comme une piste de réflexion présentée en ligne depuis 2003. Le texte ne fixe ni calendrier ni valeur du point.",
+      "sourceRefs": [
+        {
+          "sourceId": "mourguy-programme-presidentiel-2027-20",
+          "locator": "Point 20, « Protection sociale, retraites et logement ». Sous-partie « Les retraites », deuxième point des propositions."
+        },
+        {
+          "sourceId": "mourguy-declaration-candidature-2027",
+          "locator": "« Mon projet de société », passage « Les retraites », phrase sur le modèle suédois."
+        }
+      ],
+      "scope": "orientation",
+      "edition": "Programme présidentiel 2027 d’Alain Mourguy et de l’UDG",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "fauvergue-coordonner-polices-et-securite-privee-narcotrafic-v1",
+    "measureId": "fauvergue-coordonner-polices-et-securite-privee-narcotrafic",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T18:08:00.801Z",
+    "summary": "Ajout et attribution des orientations aux trois cosignataires de la tribune.",
+    "snapshot": {
+      "title": "Coordonner les polices et associer la sécurité privée dans la lutte contre le narcotrafic",
+      "description": "Dans une tribune cosignée avec Linda Kebbab et Bruno Pomart, Jean-Michel Fauvergue appelle l’État et les collectivités à agir ensemble contre le narcotrafic en mobilisant les forces de sécurité nationales et municipales et en associant les acteurs privés de la sécurité. Les auteurs visent le trafic de rue et les réseaux internationaux. Ils ne précisent pas quelles missions reviendraient aux acteurs privés.",
+      "sourceRefs": [
+        {
+          "sourceId": "fauvergue-tribune-strategie-narcotrafic-20251122",
+          "locator": "Paragraphe sur le renforcement de l’action policière, première partie de la stratégie proposée. Les auteurs décrivent la coordination État–collectivités et la mobilisation des acteurs publics et privés."
+        }
+      ],
+      "scope": "orientation",
+      "edition": "Tribune cosignée · La Tribune Dimanche, 22 novembre 2025",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "fauvergue-envisager-drones-ia-reconnaissance-faciale-narcotrafic-v1",
+    "measureId": "fauvergue-envisager-drones-ia-reconnaissance-faciale-narcotrafic",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T18:08:00.801Z",
+    "summary": "Ajout et attribution des orientations aux trois cosignataires de la tribune.",
+    "snapshot": {
+      "title": "Envisager l’usage de drones, de caméras, de l’IA et de la reconnaissance faciale contre le narcotrafic",
+      "description": "Dans une tribune cosignée avec Linda Kebbab et Bruno Pomart, Jean-Michel Fauvergue envisage des drones, des caméras embarquées, de l’intelligence artificielle et de la reconnaissance faciale pour renforcer l’action policière contre le narcotrafic. Les auteurs ne détaillent pas les conditions d’usage de ces outils.",
+      "sourceRefs": [
+        {
+          "sourceId": "fauvergue-tribune-strategie-narcotrafic-20251122",
+          "locator": "Paragraphe sur le renforcement de l’action policière, dernière phrase. Les cosignataires y énumèrent les technologies à envisager."
+        }
+      ],
+      "scope": "orientation",
+      "edition": "Tribune cosignée · La Tribune Dimanche, 22 novembre 2025",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "fauvergue-examiner-minima-peine-narcotrafic-v1",
+    "measureId": "fauvergue-examiner-minima-peine-narcotrafic",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T18:08:00.801Z",
+    "summary": "Ajout et attribution des orientations aux trois cosignataires de la tribune.",
+    "snapshot": {
+      "title": "Examiner des minima de peine pour certaines infractions dans la lutte contre le narcotrafic",
+      "description": "Dans une tribune cosignée avec Linda Kebbab et Bruno Pomart, Jean-Michel Fauvergue estime légitime d’examiner des minima de peine pour certaines infractions, en complément de l’action policière contre le narcotrafic. Les auteurs ne désignent pas les infractions visées et ne donnent aucun seuil de peine.",
+      "sourceRefs": [
+        {
+          "sourceId": "fauvergue-tribune-strategie-narcotrafic-20251122",
+          "locator": "Paragraphe sur la réponse judiciaire qui doit compléter la pression policière. La phrase évoque l’examen de minima pour certaines infractions."
+        }
+      ],
+      "scope": "orientation",
+      "edition": "Tribune cosignée · La Tribune Dimanche, 22 novembre 2025",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
   }
 ]
