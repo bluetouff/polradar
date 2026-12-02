@@ -306,3 +306,31 @@ test('la position de Fauvergue sur l’immigration de travail se retrouve avec s
   ).toBeVisible();
   await expect(sources).toContainText('17:32–17:42');
 });
+
+test('la relecture du programme Mourguy et les deux bases de calcul des pensions sont accessibles', async ({
+  page,
+}) => {
+  await page.goto('/candidats/mourguy/');
+  const review = page
+    .locator('.programme-reading details')
+    .filter({ hasText: 'Les 40 points du programme' });
+  await expect(review.locator('summary')).toContainText('40 relues');
+  await review.locator('summary').click();
+  await expect(review).toContainText('24 derniers mois');
+  await page.goto(
+    '/comparer/#comparaison?question=retraites-organisation-regimes-solidarite&c=mourguy,attal',
+  );
+  const card = page.locator('#comparaison-mourguy');
+  await expect(card).toContainText('24 derniers mois');
+  await expect(card).toContainText('dix dernières années');
+  await page.goto(
+    '/mesures/mourguy-udg-unifier-calcul-pensions-vingt-quatre-derniers-mois/#sources',
+  );
+  const sources = page.locator('[aria-labelledby="sources"]');
+  await expect(
+    sources.getByRole('link', { name: /Protection sociale/ }),
+  ).toBeVisible();
+  await expect(
+    sources.getByRole('link', { name: /Pourquoi je suis candidat/ }),
+  ).toBeVisible();
+});
