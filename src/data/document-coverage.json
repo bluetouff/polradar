@@ -53407,5 +53407,218 @@
         ]
       }
     ]
+  },
+  {
+    "sourceId": "polony-programme-handicap-2027",
+    "perimeter": "Les dix promesses du livret, relues dans leurs développements. Les fiches portent sur les dispositifs décrits dans les pages citées.",
+    "unit": "section",
+    "checked": "2026-12-02",
+    "units": [
+      {
+        "id": "section-1",
+        "title": "Scolarisation",
+        "measureIds": [
+          "polony-handicap-ouvrir-places-ulis-ime",
+          "polony-handicap-sport-adapte-ecole"
+        ]
+      },
+      {
+        "id": "section-2",
+        "title": "Statut et formation des AESH",
+        "measureIds": [
+          "polony-handicap-statut-aesh-categorie-b",
+          "polony-handicap-ecole-nationale-aesh"
+        ]
+      },
+      {
+        "id": "section-3",
+        "title": "Cumul salaire et AAH",
+        "measureIds": ["polony-handicap-cumul-aah-salaire"]
+      },
+      {
+        "id": "section-4",
+        "title": "Congé handicap",
+        "measureIds": ["polony-handicap-conge-indemnise-16-semaines"]
+      },
+      {
+        "id": "section-5",
+        "title": "Continuité et simplification des droits",
+        "measureIds": [
+          "polony-handicap-verser-aides-dossier-complet",
+          "polony-handicap-prolonger-droits-en-renouvellement",
+          "polony-handicap-harmoniser-droits-sans-limite",
+          "polony-handicap-passeport-autonomie"
+        ]
+      },
+      {
+        "id": "section-6",
+        "title": "Dépistage et accompagnement",
+        "measureIds": [
+          "polony-handicap-depistage-remboursement-integral",
+          "polony-handicap-plateformes-diagnostic-departements",
+          "polony-handicap-parcours-autisme-enfant-adulte",
+          "polony-handicap-reexaminer-seuils-incapacite"
+        ]
+      },
+      {
+        "id": "section-7",
+        "title": "Psychiatrie et continuité des soins",
+        "measureIds": [
+          "polony-psychiatrie-transition-jeunes-16-25-ans",
+          "polony-psychiatrie-remunerer-pairs-aidants",
+          "polony-psychiatrie-inciter-installation-zones-sous-dotees"
+        ]
+      },
+      {
+        "id": "section-8",
+        "title": "Aides techniques",
+        "measureIds": [
+          "polony-handicap-accelerer-livraison-fauteuils-equipements",
+          "polony-handicap-entretien-preventif-fauteuils"
+        ]
+      },
+      {
+        "id": "section-9",
+        "title": "Accessibilité",
+        "measureIds": [
+          "polony-handicap-rendre-gares-metros-accessibles",
+          "polony-handicap-fonds-accessibilite-communes"
+        ]
+      },
+      {
+        "id": "section-10",
+        "title": "Grand âge et aidants",
+        "measureIds": [
+          "polony-handicap-creer-places-vieillissement",
+          "polony-handicap-loi-programmation-grand-age",
+          "polony-repit-pour-aidants-familiaux"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "polony-programme-outre-mer-2027",
+    "perimeter": "Les chapitres du livret et le pacte détaillé. Les répétitions entre synthèse, chapitres et annexes sont indexées dans une seule fiche.",
+    "unit": "section",
+    "checked": "2026-12-02",
+    "units": [
+      {
+        "id": "section-1",
+        "title": "Géopolitique et souveraineté maritime",
+        "measureIds": [
+          "polony-outre-mer-entretien-naval-former-techniciens",
+          "polony-outre-mer-inventorier-ressources-marines",
+          "polony-outre-mer-conclure-accords-maritimes-regionaux",
+          "polony-loi-programmation-maritime"
+        ]
+      },
+      {
+        "id": "section-2",
+        "title": "Vie chère et monopoles",
+        "measureIds": [
+          "polony-outre-mer-aide-fret-produits-essentiels",
+          "polony-outre-mer-faciliter-exportations-hexagone",
+          "polony-octroi-mer-produits-sans-equivalent"
+        ]
+      },
+      {
+        "id": "section-3",
+        "title": "Agriculture et autonomie alimentaire",
+        "measureIds": [
+          "polony-outre-mer-moderniser-transformation-peche",
+          "polony-outre-mer-renforcer-filiere-agricole-locale"
+        ]
+      },
+      {
+        "id": "section-4",
+        "title": "École et formation",
+        "measureIds": [
+          "polony-outre-mer-lycees-pro-apprentissage-filiere-locale",
+          "polony-outre-mer-petits-dejeuners-scolaires"
+        ]
+      },
+      {
+        "id": "section-6",
+        "title": "Emploi et logement",
+        "measureIds": [
+          "polony-outre-mer-premier-cdi-experimentation",
+          "polony-outre-mer-alleger-cotisations-heures-supplementaires",
+          "polony-outre-mer-renover-logements-vacants"
+        ]
+      },
+      {
+        "id": "section-7",
+        "title": "Frontières et passeurs",
+        "measureIds": ["polony-mayotte-cooperation-passeurs-readmissions"]
+      },
+      {
+        "id": "section-8",
+        "title": "Engagements par territoire",
+        "measureIds": [
+          "polony-guyane-pole-biotechnologies-amazoniennes",
+          "polony-polynesie-accelerer-indemnisation-essais-nucleaires",
+          "polony-caledonie-auditer-dette-depenses-sociales"
+        ]
+      },
+      {
+        "id": "section-9",
+        "title": "Pacte national 2027–2037",
+        "measureIds": [
+          "polony-outre-mer-doter-contrats-developpement-productif",
+          "polony-outre-mer-reduire-surcouts-telecoms",
+          "polony-outre-mer-delais-paiement-publics-tresorerie",
+          "polony-fonds-production-ultramarine",
+          "polony-contrats-performance-reseaux-eau-outre-mer",
+          "polony-loi-rattrapage-outre-mer"
+        ]
+      },
+      {
+        "id": "section-10",
+        "title": "Santé, énergie et services publics",
+        "measureIds": [
+          "polony-outre-mer-renforcer-prevention-et-sante-maternelle",
+          "polony-outre-mer-geothermie-stockage-sortie-fioul",
+          "polony-antilles-guyane-scanners-saisies-narcotrafic"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "attal-campagne-unicancer-20261124",
+    "perimeter": "Les quatre sections du compte rendu de l’intervention de Gabriel Attal devant Unicancer.",
+    "unit": "section",
+    "checked": "2026-12-02",
+    "units": [
+      {
+        "id": "vaccination-et-fonds",
+        "title": "Vaccination contre les papillomavirus et fonds de prévention",
+        "measureIds": [
+          "attal-unicancer-vaccination-hpv-obligatoire",
+          "attal-unicancer-financer-fonds-prevention-par-taxes"
+        ]
+      },
+      {
+        "id": "depistage",
+        "title": "Dépistage précoce",
+        "measureIds": [
+          "attal-unicancer-contacter-personnes-sans-depistage",
+          "attal-unicancer-adapter-depistage-au-risque",
+          "attal-unicancer-depistage-poumon-scanner-faible-dose"
+        ]
+      },
+      {
+        "id": "essais-cliniques",
+        "title": "Accès aux traitements innovants",
+        "measureIds": ["attal-unicancer-guichet-unique-essais-cliniques"]
+      },
+      {
+        "id": "ia-et-donnees",
+        "title": "Intelligence artificielle et données de santé",
+        "measureIds": [
+          "attal-unicancer-compagnon-medical-ia",
+          "attal-unicancer-donnees-sante-chercheurs-trente-jours"
+        ]
+      }
+    ]
   }
 ]

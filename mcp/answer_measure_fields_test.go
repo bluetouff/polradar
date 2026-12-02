@@ -10,6 +10,39 @@ import (
 const classPrioritiesQuestion = "Dans la fiche de Jean-Luc Mélenchon sur les effectifs par classe, quelles sont les deux priorités indiquées pour la réduction du nombre d’élèves par classe ? Donne une valeur pour chacune."
 const classPrioritiesValue = "Les élèves, en priorité en maternelle et dans les réseaux d’éducation prioritaire."
 
+func TestPublishedSourcedCampaignProposals(t *testing.T) {
+	data := publishedStore(t)
+	c, err := data.load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if c.Meta.Edition < "2026-12-02" {
+		t.Skip("édition antérieure à ces fiches de campagne")
+	}
+	h := handler(data, openUsage(t.TempDir(), time.Now()))
+	for _, check := range []struct{ question, id, value, source string }{
+		{
+			"Combien de semaines durerait le congé handicap de Natacha Polony ?",
+			"polony-handicap-conge-indemnise-16-semaines", "16 semaines",
+			"https://www.npolony.fr/projet/handicap/programme-handicap.pdf#page=9",
+		},
+		{
+			"Sous combien de jours Gabriel Attal veut-il permettre aux chercheurs d’accéder aux données de santé ?",
+			"attal-unicancer-donnees-sante-chercheurs-trente-jours", "30 jours",
+			"https://attalpresident.fr/actualites/lutte-contre-le-cancer-gabriel-attal-veut-faire-de-la-france-un-pays-qui-protege-autant-quil-soigne#:~:text=leur%20h%C3%A9bergement%20en%20France",
+		},
+	} {
+		t.Run(check.id, func(t *testing.T) {
+			result := answerThroughTransports(t, h, check.question, c.commit)
+			expectComparisonFields(t, result.Data, map[string]any{
+				"/resultats/0/id":                       check.id,
+				"/resultats/0/chiffres/0/valeurCitable": check.value,
+				"/resultats/0/chiffres/0/urlSource":     check.source,
+			})
+		})
+	}
+}
+
 func TestPublishedMeasureFieldAnswers(t *testing.T) {
 	c, err := publishedStore(t).load()
 	if err != nil {
