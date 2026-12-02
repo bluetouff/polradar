@@ -164,6 +164,17 @@ test('le journal sépare les modifications de programme des corrections et conse
     0,
   );
   await expect(page).toHaveURL(/nature=programme/);
+  const prices = journal.locator('[data-page-item]').filter({
+    has: page.locator(
+      'a[href="/mesures/melenchon-prix-planchers-producteurs/#version-2"]',
+    ),
+  });
+  await expect(prices.locator('time[datetime="2026-11-30"]')).toHaveCount(1);
+  await expect(
+    prices.locator(
+      'a[href*="/reponse-de-la-france-insoumise-au-manifeste-pour-garantir-le-droit-a-lalimentation/"]',
+    ),
+  ).toHaveCount(1);
   await page.reload();
   await expect(kind).toHaveValue('programme');
   await expect(first).toHaveAttribute('data-kind', 'programme');
