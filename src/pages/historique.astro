@@ -24,8 +24,8 @@ const journalCandidates = new Set(
 const journalKinds = Object.entries(versionKinds).filter(([kind]) =>
   updated.some((version) => version.kind === kind),
 );
-const documentDates = new Map(
-  evolution.versionDocuments.map((link) => [link.versionId, link.date]),
+const documents = new Map(
+  evolution.versionDocuments.map((link) => [link.versionId, link]),
 );
 ---
 
@@ -179,9 +179,12 @@ const documentDates = new Map(
           const author =
             version.snapshot.partyAuthor ??
             candidateById(measure.candidate).name;
-          const documentDay = documentDates.get(version.id);
+          const document = documents.get(version.id);
           const recordingDay = historyRecordingDay(version.recordedAt);
-          const reference = version.snapshot.sourceRefs[0];
+          const reference =
+            version.snapshot.sourceRefs.find(
+              (ref) => ref.sourceId === document?.sourceId,
+            ) ?? version.snapshot.sourceRefs[0];
           const source = sourceById(reference.sourceId);
           const sourceUrl = reference.fragment
             ? source.url.split('#')[0] + '#' + reference.fragment
@@ -204,11 +207,11 @@ const documentDates = new Map(
                 </h3>
                 <p>{version.summary}</p>
                 <ul class="journal-dates">
-                  {documentDay && (
+                  {document && (
                     <li>
                       Document du{' '}
-                      <time datetime={documentDay}>
-                        {formatDate(documentDay)}
+                      <time datetime={document.date}>
+                        {formatDate(document.date)}
                       </time>
                     </li>
                   )}
