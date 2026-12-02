@@ -56,6 +56,29 @@ test('la relecture du programme Dubuisson relie le dossier, la recherche et le p
   );
 });
 
+test('le plan Handicap de Polony est relié à la recherche, au comparateur et au PDF', async ({
+  page,
+}) => {
+  const document =
+    'https://www.npolony.fr/projet/handicap/programme-handicap.pdf';
+  const leave = '/mesures/polony-handicap-conge-indemnise-16-semaines/';
+  await page.goto('/recherche/');
+  await page.getByRole('searchbox').fill('Natacha Polony congé handicap');
+  await page.locator(`#search-results a[href="${leave}"]`).click();
+  await expect(page.locator('.precise-sources a').first()).toHaveAttribute(
+    'href',
+    document + '#page=9',
+  );
+
+  await page.goto(
+    '/comparer/#comparaison?question=handicap-accompagnement-ecole&c=polony,melenchon',
+  );
+  await expect(page.locator('#comparaison-polony')).toContainText(
+    'Donner aux AESH un statut de fonctionnaire de catégorie B',
+  );
+  await expect(page.locator('#comparaison-melenchon')).toBeVisible();
+});
+
 test('réinitialiser la matrice restaure le total et retire le document de l’URL', async ({
   page,
   request,

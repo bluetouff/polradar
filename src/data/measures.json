@@ -24704,12 +24704,12 @@
     "parentId": "melenchon-travail",
     "candidate": "melenchon",
     "theme": "travail",
-    "revision": 1,
+    "revision": 2,
     "title": "Instaurer des prix planchers pour les agriculteurs",
-    "description": "Le programme de Jean-Luc Mélenchon veut garantir aux producteurs une rémunération minimale par un plancher sur le prix de leurs produits. Le chapitre ne fixe ni tarif par filière ni formule d’indexation.",
+    "description": "Le programme de Jean-Luc Mélenchon prévoit des prix planchers pour assurer une rémunération minimale aux producteurs. Dans son communiqué du 30 novembre 2026, La France insoumise propose de les fixer chaque année, par filière et par bassin de production, après une conférence sur les prix et dans la limite de volumes par actif agricole.",
     "scope": "campagne",
     "edition": "L’Avenir en commun 2027",
-    "checked": "2026-11-24",
+    "checked": "2026-12-02",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
@@ -24719,6 +24719,11 @@
       {
         "sourceId": "lfi-2027-conditions-elevage",
         "locator": "Chapitre 3, rubrique Souveraineté alimentaire et révolution agricole, point sur les prix rémunérateurs."
+      },
+      {
+        "sourceId": "lfi-campagne-droit-alimentation-novembre-2026",
+        "locator": "Point 12, deux paragraphes explicatifs.",
+        "fragment": ":~:text=Les%20prix%20r%C3%A9mun%C3%A9rateurs%20garantis"
       }
     ]
   },
@@ -81030,15 +81035,20 @@
     "parentId": "polony-fiscalite-production",
     "candidate": "polony",
     "theme": "fiscalite",
-    "revision": 1,
+    "revision": 2,
     "title": "Supprimer l’octroi de mer pour les biens sans équivalent réunionnais",
-    "description": "La candidate prévoit de conserver la taxe sur les importations qui concurrencent la production de l’île et de compenser intégralement le manque à gagner pour les collectivités.",
+    "description": "Natacha Polony propose de supprimer progressivement l’octroi de mer sur les importations sans équivalent local, en conservant la taxe lorsqu’elle protège des productions locales et en compensant les pertes de recettes des collectivités.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
     "metrics": [],
     "amounts": [],
     "sourceRefs": [
+      {
+        "sourceId": "polony-programme-outre-mer-2027",
+        "locator": "Page 36, section 5, octroi de mer.",
+        "fragment": "page=36"
+      },
       {
         "sourceId": "polony-zinfos-reunion-2026",
         "locator": "Octroi de mer",
@@ -81047,7 +81057,7 @@
     ],
     "scope": "campagne",
     "edition": "Campagne présidentielle 2027 · Natacha Polony",
-    "checked": "2026-11-25"
+    "checked": "2026-12-02"
   },
   {
     "id": "polony-observatoire-marges-distribution-outre-mer",
@@ -81154,15 +81164,28 @@
     "parentId": "polony-travail",
     "candidate": "polony",
     "theme": "travail",
-    "revision": 1,
+    "revision": 2,
     "title": "Créer un fonds pour la production ultramarine",
-    "description": "L’État, Bpifrance et les collectivités participeraient à un fonds destiné notamment à l’agroalimentaire, à la transformation des produits de la pêche et à la pharmacologie.",
+    "description": "Le programme prévoit un véhicule public avec l’État, Bpifrance et d’autres partenaires possibles. Il combinerait prises de participation, prêts de long terme et garanties. Le livret envisage une capacité d’intervention de 5 milliards d’euros sur dix ans, à expertiser.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
-    "metrics": [],
+    "metrics": [
+      {
+        "key": "hypothese-capacite-intervention",
+        "label": "Capacité d’intervention envisagée sur dix ans, à expertiser",
+        "value": 5,
+        "unit": "milliards d’euros",
+        "sourceId": "polony-programme-outre-mer-2027"
+      }
+    ],
     "amounts": [],
     "sourceRefs": [
+      {
+        "sourceId": "polony-programme-outre-mer-2027",
+        "locator": "Page 32, fonds souverain, architecture et capitalisation.",
+        "fragment": "page=32"
+      },
       {
         "sourceId": "polony-zinfos-reunion-2026",
         "locator": "Production ultramarine",
@@ -81171,22 +81194,35 @@
     ],
     "scope": "campagne",
     "edition": "Campagne présidentielle 2027 · Natacha Polony",
-    "checked": "2026-11-25"
+    "checked": "2026-12-02"
   },
   {
     "id": "polony-contrats-performance-reseaux-eau-outre-mer",
     "parentId": "polony-campagne-2027-climat",
     "candidate": "polony",
     "theme": "climat",
-    "revision": 1,
+    "revision": 2,
     "title": "Remettre en état les réseaux d’eau ultramarins par des contrats de performance",
-    "description": "Natacha Polony propose de commencer par les réseaux d’eau dans une loi de rattrapage qui fixerait des objectifs et échéances pour les services essentiels.",
+    "description": "Natacha Polony propose des contrats de performance pour les réseaux d’eau, avec un financement lié aux travaux vérifiés et à l’amélioration du service. Le livret fixe un objectif de rendement de 75 % à terme en Guadeloupe.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
-    "metrics": [],
+    "metrics": [
+      {
+        "key": "rendement-cible-guadeloupe",
+        "label": "Rendement visé à terme en Guadeloupe",
+        "value": 75,
+        "unit": "%",
+        "sourceId": "polony-programme-outre-mer-2027"
+      }
+    ],
     "amounts": [],
     "sourceRefs": [
+      {
+        "sourceId": "polony-programme-outre-mer-2027",
+        "locator": "Page 36, section 3, contrats de performance.",
+        "fragment": "page=36"
+      },
       {
         "sourceId": "polony-zinfos-reunion-2026",
         "locator": "Services essentiels et logement",
@@ -81195,7 +81231,7 @@
     ],
     "scope": "campagne",
     "edition": "Campagne présidentielle 2027 · Natacha Polony",
-    "checked": "2026-11-25"
+    "checked": "2026-12-02"
   },
   {
     "id": "polony-logements-sociaux-intermediaires-foncier-public-outre-mer",
@@ -86235,15 +86271,20 @@
     "parentId": "polony-campagne-2027-social",
     "candidate": "polony",
     "theme": "social",
-    "revision": 1,
+    "revision": 2,
     "title": "Développer des solutions de répit pour les aidants familiaux",
-    "description": "Le pacte présenté à la FESP prévoit un soutien accru aux proches qui accompagnent des personnes âgées ou dépendantes.",
+    "description": "Le pacte présenté à la FESP prévoit un soutien aux proches de personnes âgées ou dépendantes. Le plan Handicap précise qu’un droit au répit financé serait garanti aux aidants familiaux vieillissants.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
     "metrics": [],
     "amounts": [],
     "sourceRefs": [
+      {
+        "sourceId": "polony-programme-handicap-2027",
+        "locator": "Page 16, promesse 10, droit au répit.",
+        "fragment": "page=16"
+      },
       {
         "sourceId": "polony-grand-oral-domicile",
         "locator": "Vieillissement · Aidants familiaux",
@@ -86252,7 +86293,7 @@
     ],
     "scope": "campagne",
     "edition": "Grand Oral de la FESP sur les services à la personne",
-    "checked": "2026-11-25"
+    "checked": "2026-12-02"
   },
   {
     "id": "polony-tarif-reference-aide-domicile-30-euros",
@@ -126933,15 +126974,20 @@
     "parentId": "polony-campagne-2027-europe",
     "candidate": "polony",
     "theme": "europe",
-    "revision": 1,
+    "revision": 2,
     "title": "Programmer une présence navale permanente sur trois océans",
-    "description": "Elle propose une loi de programmation maritime de 2027 à 2037 pour garantir une présence navale permanente dans l’Atlantique, l’océan Indien et le Pacifique. L’entretien laisse ouverts les moyens affectés et le coût.",
+    "description": "Elle propose de maintenir des moyens de surveillance permanents dans les bassins Atlantique-Caraïbe-Guyane, Indien et Pacifique. Un contrat par bassin fixerait les cibles, avec publication annuelle des moyens et des indicateurs de résultat.",
     "beneficiaries": null,
-    "timing": null,
+    "timing": "Loi de programmation proposée pour 2027–2037.",
     "financing": null,
     "metrics": [],
     "amounts": [],
     "sourceRefs": [
+      {
+        "sourceId": "polony-programme-outre-mer-2027",
+        "locator": "Page 30, loi 2027–2037, contrat de présence par bassin.",
+        "fragment": "page=30"
+      },
       {
         "sourceId": "polony-zinfos-reunion-2026",
         "locator": "Section sur la loi de rattrapage · Déclaration sur la programmation maritime et la présence navale"
@@ -126949,16 +126995,16 @@
     ],
     "scope": "campagne",
     "edition": "Campagne présidentielle 2027 · Natacha Polony",
-    "checked": "2026-11-27"
+    "checked": "2026-12-02"
   },
   {
     "id": "polony-loi-rattrapage-outre-mer",
     "parentId": "polony-institutions",
     "candidate": "polony",
     "theme": "institutions",
-    "revision": 1,
+    "revision": 2,
     "title": "Fixer des objectifs de rattrapage pour les services publics ultramarins",
-    "description": "Elle propose une loi de rattrapage avec des objectifs et des échéances pour l’eau, l’assainissement, les soins, l’école, les transports et le logement. Elle donne la priorité à la remise en état des réseaux d’eau.",
+    "description": "Elle propose une loi de rattrapage avec des objectifs pour les services publics ultramarins et la priorité à l’eau. Le livret prévoit un inventaire technique par territoire, un contrôle indépendant des chantiers et une publication trimestrielle des réalisations.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
@@ -126966,13 +127012,18 @@
     "amounts": [],
     "sourceRefs": [
       {
+        "sourceId": "polony-programme-outre-mer-2027",
+        "locator": "Page 34, loi de rattrapage, calendrier et méthode.",
+        "fragment": "page=34"
+      },
+      {
         "sourceId": "polony-zinfos-reunion-2026",
         "locator": "Une loi de rattrapage qui commencerait par l’eau"
       }
     ],
     "scope": "campagne",
     "edition": "Campagne présidentielle 2027 · Natacha Polony",
-    "checked": "2026-11-27"
+    "checked": "2026-12-02"
   },
   {
     "id": "lepen-ouvrir-voies-professionnelle-technologique-des-la-quatrieme",
@@ -202212,9 +202263,9 @@
     "candidate": "melenchon",
     "theme": "climat",
     "parentId": "melenchon-climat",
-    "revision": 1,
+    "revision": 2,
     "title": "Créer un ministère de la Production alimentaire",
-    "description": "Le programme prévoit un ministère dédié dans le chapitre consacré à l’alimentation. Le passage ne détaille pas son organisation.",
+    "description": "Le programme prévoit un ministère de la Production alimentaire. Le communiqué de La France insoumise du 30 novembre 2026 indique qu’il remplacerait celui de l’Agriculture et travaillerait avec les écorégions pour planifier la transition agricole et alimentaire.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
@@ -202225,11 +202276,16 @@
         "sourceId": "lfi-health",
         "locator": "« En finir avec la malbouffe », Créer un ministère de la Production alimentaire (objet du point).",
         "fragment": ":~:text=Cr%C3%A9er%20un%20minist%C3%A8re%20de%20la%20Production%20alimentaire"
+      },
+      {
+        "sourceId": "lfi-campagne-droit-alimentation-novembre-2026",
+        "locator": "Point 11, deux paragraphes explicatifs.",
+        "fragment": ":~:text=remplacer%20le%20minist%C3%A8re%20de%20l%E2%80%99Agriculture"
       }
     ],
     "scope": "campagne",
     "edition": "L’Avenir en commun · édition présidentielle 2027",
-    "checked": "2026-11-28"
+    "checked": "2026-12-02"
   },
   {
     "id": "melenchon-livre-confier-maitrise-oeuvre-spatiale-cnes",
@@ -277121,5 +277177,1946 @@
     "edition": "Place publique · L’Acte I (2025)",
     "checked": "2026-12-02",
     "partyAuthor": "Place publique"
+  },
+  {
+    "id": "polony-handicap-ouvrir-places-ulis-ime",
+    "parentId": "polony-education",
+    "candidate": "polony",
+    "theme": "education",
+    "revision": 1,
+    "title": "Ouvrir des classes ULIS et des places en institut médico-éducatif",
+    "description": "Natacha Polony veut ouvrir des unités localisées pour l’inclusion scolaire et des places en institut médico-éducatif là où les besoins restent sans réponse. Elle prévoit aussi davantage d’accompagnants et l’adaptation des établissements.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-handicap-2027",
+        "locator": "Page 6, promesse 1, proposition.",
+        "fragment": "page=6"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Plan Handicap · Natacha Polony (version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-handicap-sport-adapte-ecole",
+    "parentId": "polony-education",
+    "candidate": "polony",
+    "theme": "education",
+    "revision": 1,
+    "title": "Adapter les équipements sportifs des écoles aux élèves handicapés",
+    "description": "Elle prévoit des équipements dans chaque école, la formation des professeurs d’éducation physique et sportive et des partenariats avec les clubs de sport adapté et de handisport.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-handicap-2027",
+        "locator": "Page 6, promesse 1, passage consacré au sport.",
+        "fragment": "page=6"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Plan Handicap · Natacha Polony (version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-handicap-statut-aesh-categorie-b",
+    "parentId": "polony-education",
+    "candidate": "polony",
+    "theme": "education",
+    "revision": 1,
+    "title": "Donner aux AESH un statut de fonctionnaire de catégorie B",
+    "description": "Natacha Polony soutient la création du corps de catégorie B adopté en première lecture à l’Assemblée le 29 octobre 2026 pour les accompagnants d’élèves en situation de handicap.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-handicap-2027",
+        "locator": "Page 7, promesse 2, passage sur le corps de catégorie B.",
+        "fragment": "page=7"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Plan Handicap · Natacha Polony (version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-handicap-ecole-nationale-aesh",
+    "parentId": "polony-education",
+    "candidate": "polony",
+    "theme": "education",
+    "revision": 1,
+    "title": "Créer une école nationale pour former les AESH",
+    "description": "La formation des accompagnants d’élèves en situation de handicap serait rémunérée et inclurait des stages pratiques et du tutorat.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-handicap-2027",
+        "locator": "Page 7, promesse 2, école nationale et modalités de formation.",
+        "fragment": "page=7"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Plan Handicap · Natacha Polony (version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-handicap-cumul-aah-salaire",
+    "parentId": "polony-campagne-2027-social",
+    "candidate": "polony",
+    "theme": "social",
+    "revision": 1,
+    "title": "Maintenir une partie de l’AAH quand son bénéficiaire travaille",
+    "description": "Une grille progressive fixerait le complément en fonction des dépenses restant à la charge de la personne du fait du handicap. Le principe vaudrait quels que soient ses revenus, son temps de travail ou son statut, notamment en ESAT.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-handicap-2027",
+        "locator": "Page 8, promesse 3, détail de la grille progressive.",
+        "fragment": "page=8"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Plan Handicap · Natacha Polony (version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-handicap-conge-indemnise-16-semaines",
+    "parentId": "polony-campagne-2027-social",
+    "candidate": "polony",
+    "theme": "social",
+    "revision": 1,
+    "title": "Créer un congé handicap indemnisé de 16 semaines",
+    "description": "Les deux parents et les proches aidants pourraient prendre ce congé. Il serait indemnisé en fonction du salaire dès le premier jour, renouvelable si nécessaire et assorti d’un droit au retour dans son emploi.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [
+      {
+        "key": "duree-conge-handicap",
+        "label": "Durée du congé handicap proposé",
+        "value": 16,
+        "unit": "semaines",
+        "sourceId": "polony-programme-handicap-2027"
+      }
+    ],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-handicap-2027",
+        "locator": "Page 9, promesse 4, proposition.",
+        "fragment": "page=9"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Plan Handicap · Natacha Polony (version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-handicap-verser-aides-dossier-complet",
+    "parentId": "polony-campagne-2027-social",
+    "candidate": "polony",
+    "theme": "social",
+    "revision": 1,
+    "title": "Verser les aides essentielles dès le dépôt d’un dossier de handicap complet",
+    "description": "Le versement interviendrait avant la décision, puis serait régularisé. Pour une erreur commise de bonne foi, le remboursement serait réparti dans le temps et proportionné.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-handicap-2027",
+        "locator": "Page 10, promesse 5, versement dès le dépôt.",
+        "fragment": "page=10"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Plan Handicap · Natacha Polony (version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-handicap-prolonger-droits-en-renouvellement",
+    "parentId": "polony-campagne-2027-social",
+    "candidate": "polony",
+    "theme": "social",
+    "revision": 1,
+    "title": "Prolonger les droits liés au handicap pendant l’instruction de leur renouvellement",
+    "description": "La prolongation serait automatique si la demande est déposée à temps. Le plan prévoit une échéance de réponse, un interlocuteur désigné et une voie d’urgence pour le logement, le travail, l’école et l’aide humaine.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-handicap-2027",
+        "locator": "Page 10, promesse 5, continuité des droits.",
+        "fragment": "page=10"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Plan Handicap · Natacha Polony (version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-handicap-harmoniser-droits-sans-limite",
+    "parentId": "polony-campagne-2027-social",
+    "candidate": "polony",
+    "theme": "social",
+    "revision": 1,
+    "title": "Appliquer partout les droits sans limite de durée en cas de handicap irréversible",
+    "description": "Natacha Polony demande une application uniforme des droits déjà prévus par les textes dans les MDPH. Les personnes pourraient demander un nouvel examen si leurs besoins changent.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-handicap-2027",
+        "locator": "Page 10, promesse 5, droits sans renouvellement.",
+        "fragment": "page=10"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Plan Handicap · Natacha Polony (version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-handicap-passeport-autonomie",
+    "parentId": "polony-campagne-2027-social",
+    "candidate": "polony",
+    "theme": "social",
+    "revision": 1,
+    "title": "Créer un passeport autonomie pour garder la trace des aides et adaptations",
+    "description": "Un document sécurisé regrouperait les droits en cours, les besoins reconnus et les adaptations nécessaires lors d’un passage entre l’école, la formation, le travail, le logement et le grand âge.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-handicap-2027",
+        "locator": "Page 10, promesse 5, passeport autonomie.",
+        "fragment": "page=10"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Plan Handicap · Natacha Polony (version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-handicap-depistage-remboursement-integral",
+    "parentId": "polony-medicaments-essentiels",
+    "candidate": "polony",
+    "theme": "sante",
+    "revision": 1,
+    "title": "Rembourser à 100 % les bilans de dépistage dès la suspicion d’un trouble",
+    "description": "La prise en charge interviendrait sans attendre la décision de la maison départementale des personnes handicapées. Le plan concerne notamment les troubles du neurodéveloppement.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [
+      {
+        "key": "prise-en-charge-bilan",
+        "label": "Part proposée du bilan de dépistage prise en charge",
+        "value": 100,
+        "unit": "%",
+        "sourceId": "polony-programme-handicap-2027"
+      }
+    ],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-handicap-2027",
+        "locator": "Page 12, promesse 6, prise en charge des bilans.",
+        "fragment": "page=12"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Plan Handicap · Natacha Polony (version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-handicap-plateformes-diagnostic-departements",
+    "parentId": "polony-medicaments-essentiels",
+    "candidate": "polony",
+    "theme": "sante",
+    "revision": 1,
+    "title": "Renforcer les plateformes de repérage et de diagnostic dans chaque département",
+    "description": "Le plan prévoit de recruter des professionnels du bilan et de former les médecins généralistes et les professionnels de la petite enfance au repérage précoce.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-handicap-2027",
+        "locator": "Page 12, promesse 6, plateformes et professionnels du bilan.",
+        "fragment": "page=12"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Plan Handicap · Natacha Polony (version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-handicap-parcours-autisme-enfant-adulte",
+    "parentId": "polony-campagne-2027-social",
+    "candidate": "polony",
+    "theme": "social",
+    "revision": 1,
+    "title": "Renforcer l’accompagnement des personnes autistes de la maternelle à l’âge adulte",
+    "description": "Le plan prévoit des places supplémentaires en unité d’enseignement maternelle autisme, puis des logements accompagnés et un soutien à l’emploi des adultes.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-handicap-2027",
+        "locator": "Page 12, promesse 6, accompagnement à chaque âge.",
+        "fragment": "page=12"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Plan Handicap · Natacha Polony (version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-handicap-reexaminer-seuils-incapacite",
+    "parentId": "polony-campagne-2027-social",
+    "candidate": "polony",
+    "theme": "social",
+    "revision": 1,
+    "title": "Réexaminer en priorité les dossiers proches des seuils d’incapacité",
+    "description": "Le plan prévoit de revoir les critères avec les personnes concernées pour améliorer la reconnaissance des handicaps invisibles.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-handicap-2027",
+        "locator": "Page 12, promesse 6, révision des critères d’évaluation.",
+        "fragment": "page=12"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Plan Handicap · Natacha Polony (version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-psychiatrie-transition-jeunes-16-25-ans",
+    "parentId": "polony-medicaments-essentiels",
+    "candidate": "polony",
+    "theme": "sante",
+    "revision": 1,
+    "title": "Coordonner les soins psychiatriques entre 16 et 25 ans",
+    "description": "La pédopsychiatrie et la psychiatrie adulte organiseraient des consultations communes avant le relais. Un référent suivrait chaque jeune et le dossier serait transmis systématiquement.",
+    "beneficiaries": "Jeunes de 16 à 25 ans suivis en psychiatrie.",
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-handicap-2027",
+        "locator": "Page 13, promesse 7, transition coordonnée.",
+        "fragment": "page=13"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Plan Handicap · Natacha Polony (version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-psychiatrie-remunerer-pairs-aidants",
+    "parentId": "polony-medicaments-essentiels",
+    "candidate": "polony",
+    "theme": "sante",
+    "revision": 1,
+    "title": "Former et rémunérer des pairs aidants en psychiatrie",
+    "description": "Des personnes ayant elles-mêmes vécu un trouble psychique accompagneraient d’autres patients dans leurs soins et leur réinsertion.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-handicap-2027",
+        "locator": "Page 13, promesse 7, pair-aidance.",
+        "fragment": "page=13"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Plan Handicap · Natacha Polony (version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-psychiatrie-inciter-installation-zones-sous-dotees",
+    "parentId": "polony-medicaments-essentiels",
+    "candidate": "polony",
+    "theme": "sante",
+    "revision": 1,
+    "title": "Inciter des psychiatres à s’installer dans les zones sous-dotées",
+    "description": "Le plan d’urgence prévoit bourses d’installation, primes territoriales et postes garantis aux jeunes psychiatres qui s’installent dans ces zones.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-handicap-2027",
+        "locator": "Page 13, promesse 7, plan contre les déserts psychiatriques.",
+        "fragment": "page=13"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Plan Handicap · Natacha Polony (version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-handicap-accelerer-livraison-fauteuils-equipements",
+    "parentId": "polony-medicaments-essentiels",
+    "candidate": "polony",
+    "theme": "sante",
+    "revision": 1,
+    "title": "Réduire les délais de prescription, d’essai et de livraison des aides techniques",
+    "description": "Une concertation avec les acteurs concernés viserait les fauteuils roulants, les appareils auditifs et les aides visuelles ou à la communication.",
+    "beneficiaries": null,
+    "timing": "Concertation dès le début du quinquennat.",
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-handicap-2027",
+        "locator": "Page 14, promesse 8, concertation sur les délais.",
+        "fragment": "page=14"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Plan Handicap · Natacha Polony (version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-handicap-entretien-preventif-fauteuils",
+    "parentId": "polony-medicaments-essentiels",
+    "candidate": "polony",
+    "theme": "sante",
+    "revision": 1,
+    "title": "Prévoir un carnet d’entretien et des contrôles périodiques pour les aides à la mobilité",
+    "description": "Une charte répartirait les responsabilités entre utilisateurs et professionnels. Le dépannage et le prêt d’un équipement adapté en cas de panne seraient des objectifs à discuter avec les acteurs.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-handicap-2027",
+        "locator": "Page 14, promesse 8, prévention des pannes.",
+        "fragment": "page=14"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Plan Handicap · Natacha Polony (version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-handicap-rendre-gares-metros-accessibles",
+    "parentId": "polony-campagne-2027-social",
+    "candidate": "polony",
+    "theme": "social",
+    "revision": 1,
+    "title": "Lancer un plan national pour rendre accessibles les gares et les métros",
+    "description": "Le plan « Transports pour tous » couvrirait les gares et les réseaux de métro du pays.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": "Financement partagé entre État, régions et grandes agglomérations.",
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-handicap-2027",
+        "locator": "Page 15, promesse 9, plan Transports pour tous.",
+        "fragment": "page=15"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Plan Handicap · Natacha Polony (version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-handicap-fonds-accessibilite-communes",
+    "parentId": "polony-campagne-2027-social",
+    "candidate": "polony",
+    "theme": "social",
+    "revision": 1,
+    "title": "Créer un fonds pour rendre accessibles les espaces et bâtiments publics",
+    "description": "Le fonds soutiendrait en priorité les collectivités rurales et les villes moyennes. Le programme évoque plusieurs centaines de millions d’euros.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-handicap-2027",
+        "locator": "Page 15, promesse 9, Fonds national handicap.",
+        "fragment": "page=15"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Plan Handicap · Natacha Polony (version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-handicap-creer-places-vieillissement",
+    "parentId": "polony-campagne-2027-social",
+    "candidate": "polony",
+    "theme": "social",
+    "revision": 1,
+    "title": "Créer des places dédiées aux personnes handicapées vieillissantes",
+    "description": "Natacha Polony prévoit des structures adaptées ainsi qu’une formation spécifique pour les personnels des EHPAD et des maisons de retraite. Elle prévoit aussi des équipements de mobilité pour faciliter le maintien à domicile.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-handicap-2027",
+        "locator": "Page 16, promesse 10, établissements et formation.",
+        "fragment": "page=16"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Plan Handicap · Natacha Polony (version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-handicap-loi-programmation-grand-age",
+    "parentId": "polony-campagne-2027-social",
+    "candidate": "polony",
+    "theme": "social",
+    "revision": 1,
+    "title": "Programmer sur dix ans les moyens consacrés au grand âge et à l’autonomie",
+    "description": "La loi inscrirait les engagements du plan sur les structures adaptées, l’accompagnement et les aidants.",
+    "beneficiaries": null,
+    "timing": "Adoption proposée dès la première année du quinquennat.",
+    "financing": null,
+    "metrics": [
+      {
+        "key": "duree-programmation",
+        "label": "Horizon des moyens prévus dans la loi de programmation",
+        "value": 10,
+        "unit": "ans",
+        "sourceId": "polony-programme-handicap-2027"
+      }
+    ],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-handicap-2027",
+        "locator": "Page 16, promesse 10, loi de programmation.",
+        "fragment": "page=16"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Plan Handicap · Natacha Polony (version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-outre-mer-entretien-naval-former-techniciens",
+    "parentId": "polony-travail",
+    "candidate": "polony",
+    "theme": "travail",
+    "revision": 1,
+    "title": "Développer les ateliers de maintenance navale dans les outre-mer",
+    "description": "Le programme prévoit des ateliers près des navires, la formation de soudeurs, mécaniciens, électroniciens et techniciens de drones, et des lots de marchés publics accessibles aux entreprises locales lorsque le droit le permet.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-outre-mer-2027",
+        "locator": "Page 31, loi de programmation maritime, disposition 2.",
+        "fragment": "page=31"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Programme Outre-mer · Natacha Polony (texte version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-outre-mer-inventorier-ressources-marines",
+    "parentId": "polony-campagne-2027-climat",
+    "candidate": "polony",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Cartographier les ressources marines et financer la recherche océanographique",
+    "description": "Avant toute décision d’exploitation, le texte demande de connaître les ressources minérales, biologiques et énergétiques et de fixer des conditions de consentement, d’impact environnemental et de répartition locale des retombées.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-outre-mer-2027",
+        "locator": "Page 31, loi de programmation maritime, disposition 4.",
+        "fragment": "page=31"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Programme Outre-mer · Natacha Polony (texte version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-outre-mer-conclure-accords-maritimes-regionaux",
+    "parentId": "polony-campagne-2027-europe",
+    "candidate": "polony",
+    "theme": "europe",
+    "revision": 1,
+    "title": "Conclure des accords de secours et de sûreté maritime avec les pays voisins",
+    "description": "Dans chacun des bassins ultramarins, ces accords couvriraient aussi la lutte contre les pollutions, la formation et le commerce.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-outre-mer-2027",
+        "locator": "Page 31, loi de programmation maritime, disposition 6.",
+        "fragment": "page=31"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Programme Outre-mer · Natacha Polony (texte version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-outre-mer-aide-fret-produits-essentiels",
+    "parentId": "polony-fiscalite-production",
+    "candidate": "polony",
+    "theme": "fiscalite",
+    "revision": 1,
+    "title": "Conditionner l’aide au fret des produits essentiels à une baisse effective des prix",
+    "description": "Natacha Polony propose de prendre en charge une partie du transport de produits essentiels entre l’Hexagone et les outre-mer, à condition que l’économie se traduise par des prix plus bas pour les consommateurs.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-outre-mer-2027",
+        "locator": "Page 37, section sur l’octroi de mer et la continuité territoriale.",
+        "fragment": "page=37"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Programme Outre-mer · Natacha Polony (texte version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-outre-mer-faciliter-exportations-hexagone",
+    "parentId": "polony-travail",
+    "candidate": "polony",
+    "theme": "travail",
+    "revision": 1,
+    "title": "Réduire les obstacles aux exportations ultramarines vers l’Hexagone",
+    "description": "La proposition vise les freins administratifs et logistiques à la vente des productions ultramarines, notamment agricoles et industrielles.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-outre-mer-2027",
+        "locator": "Page 37, section sur l’octroi de mer, facilitation des exportations.",
+        "fragment": "page=37"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Programme Outre-mer · Natacha Polony (texte version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-outre-mer-moderniser-transformation-peche",
+    "parentId": "polony-campagne-2027-climat",
+    "candidate": "polony",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Transformer davantage de produits de la pêche sur place dans les outre-mer",
+    "description": "La candidate propose de moderniser les débarcadères, les criées et les installations de froid et de transformation. Elle veut suivre la valeur ajoutée locale, développer la traçabilité et lutter contre la pêche illégale.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-outre-mer-2027",
+        "locator": "Page 31, loi de programmation maritime, disposition 3.",
+        "fragment": "page=31"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Programme Outre-mer · Natacha Polony (texte version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-outre-mer-renforcer-filiere-agricole-locale",
+    "parentId": "polony-travail",
+    "candidate": "polony",
+    "theme": "travail",
+    "revision": 1,
+    "title": "Soutenir la production et la transformation alimentaires ultramarines",
+    "description": "Le livret propose de protéger les terres agricoles, de soutenir l’irrigation et la transformation sur place et de donner davantage de place aux circuits courts et à la restauration collective.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-outre-mer-2027",
+        "locator": "Page 37, section 6, autonomie alimentaire.",
+        "fragment": "page=37"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Programme Outre-mer · Natacha Polony (texte version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-outre-mer-lycees-pro-apprentissage-filiere-locale",
+    "parentId": "polony-education",
+    "candidate": "polony",
+    "theme": "education",
+    "revision": 1,
+    "title": "Développer les lycées professionnels et l’apprentissage dans les outre-mer",
+    "description": "Les formations viseraient les métiers de l’eau, de la mer, de l’industrie, des soins et de la construction, en fonction des besoins sur place.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-outre-mer-2027",
+        "locator": "Page 37, section 6, formations et apprentissage.",
+        "fragment": "page=37"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Programme Outre-mer · Natacha Polony (texte version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-outre-mer-petits-dejeuners-scolaires",
+    "parentId": "polony-education",
+    "candidate": "polony",
+    "theme": "education",
+    "revision": 1,
+    "title": "Renforcer les petits-déjeuners à l’école dans les zones prioritaires d’outre-mer",
+    "description": "Le livret prévoit de renforcer la restauration scolaire et les petits-déjeuners dans les zones prioritaires.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-outre-mer-2027",
+        "locator": "Page 37, section 6, restauration scolaire.",
+        "fragment": "page=37"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Programme Outre-mer · Natacha Polony (texte version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-outre-mer-premier-cdi-experimentation",
+    "parentId": "polony-travail",
+    "candidate": "polony",
+    "theme": "travail",
+    "revision": 1,
+    "title": "Expérimenter un dispositif de premier CDI outre-mer",
+    "description": "Le programme annonce l’expérimentation d’un dispositif « premier CDI outre-mer » et un soutien au retour des diplômés.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-outre-mer-2027",
+        "locator": "Page 37, section 6, dispositif premier CDI outre-mer.",
+        "fragment": "page=37"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Programme Outre-mer · Natacha Polony (texte version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-outre-mer-alleger-cotisations-heures-supplementaires",
+    "parentId": "polony-travail",
+    "candidate": "polony",
+    "theme": "travail",
+    "revision": 1,
+    "title": "Alléger les cotisations sur certaines heures supplémentaires outre-mer",
+    "description": "La candidate prévoit une exonération ciblée des cotisations salariales et patronales au-delà d’un quota à définir. Le mécanisme respecterait les majorations et les durées maximales de travail, avec des règles contre les abus.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": "Compensation publique pour préserver les droits sociaux.",
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-outre-mer-2027",
+        "locator": "Page 21, complément sur les heures supplémentaires.",
+        "fragment": "page=21"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Programme Outre-mer · Natacha Polony (texte version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-outre-mer-renover-logements-vacants",
+    "parentId": "polony-campagne-2027-logement",
+    "candidate": "polony",
+    "theme": "logement",
+    "revision": 1,
+    "title": "Réhabiliter les logements vacants qui peuvent être habités outre-mer",
+    "description": "Le livret prévoit de remettre ces logements en usage et de faciliter les sorties d’indivision. Il prévoit aussi de rétablir les moyens du logement social à La Réunion.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-outre-mer-2027",
+        "locator": "Page 36, section 4, réhabilitation des logements vacants.",
+        "fragment": "page=36"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Programme Outre-mer · Natacha Polony (texte version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-mayotte-cooperation-passeurs-readmissions",
+    "parentId": "polony-campagne-2027-immigration",
+    "candidate": "polony",
+    "theme": "immigration",
+    "revision": 1,
+    "title": "Négocier des objectifs vérifiables contre les passeurs dans l’océan Indien",
+    "description": "La proposition prévoit de coopérer avec les Comores et Madagascar sur la lutte contre les filières, la réadmission dans le respect du droit et le développement régional. À Mayotte, elle lie surveillance maritime, moyens judiciaires et secours.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-outre-mer-2027",
+        "locator": "Page 23, complément, coopération avec les Comores et Madagascar.",
+        "fragment": "page=23"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Programme Outre-mer · Natacha Polony (texte version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-guyane-pole-biotechnologies-amazoniennes",
+    "parentId": "polony-travail",
+    "candidate": "polony",
+    "theme": "travail",
+    "revision": 1,
+    "title": "Créer un pôle de pharmacologie et de biotechnologies amazoniennes en Guyane",
+    "description": "Universités, laboratoires, communautés locales et entreprises participeraient à une filière de recherche et de transformation. Le texte prévoit le consentement, le partage des avantages et la protection des savoirs traditionnels.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-outre-mer-2027",
+        "locator": "Page 24, Guyane, filière de pharmacologie et de biotechnologies.",
+        "fragment": "page=24"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Programme Outre-mer · Natacha Polony (texte version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-polynesie-accelerer-indemnisation-essais-nucleaires",
+    "parentId": "polony-medicaments-essentiels",
+    "candidate": "polony",
+    "theme": "sante",
+    "revision": 1,
+    "title": "Accélérer l’indemnisation des victimes des essais nucléaires en Polynésie",
+    "description": "La proposition vise à simplifier l’indemnisation, financer le traitement des dossiers en attente et examiner le remboursement des soins payés par la Caisse de prévoyance sociale.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-outre-mer-2027",
+        "locator": "Page 40, Polynésie française, réparation des conséquences des essais.",
+        "fragment": "page=40"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Programme Outre-mer · Natacha Polony (texte version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-caledonie-auditer-dette-depenses-sociales",
+    "parentId": "polony-fiscalite-production",
+    "candidate": "polony",
+    "theme": "fiscalite",
+    "revision": 1,
+    "title": "Étudier une conversion en dotation de la dette calédonienne liée à certaines dépenses sociales",
+    "description": "Natacha Polony propose d’auditer les dettes liées à la crise et d’examiner la conversion conditionnelle de la part qui finance les dépenses sociales. Le maximum de 370 millions d’euros est une hypothèse de travail.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [
+      {
+        "key": "plafond-hypothese-conversion",
+        "label": "Plafond de conversion envisagé dans l’hypothèse de travail",
+        "value": 370,
+        "unit": "millions d’euros",
+        "sourceId": "polony-programme-outre-mer-2027"
+      }
+    ],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-outre-mer-2027",
+        "locator": "Page 40, Nouvelle-Calédonie, dette liée à la crise.",
+        "fragment": "page=40"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Programme Outre-mer · Natacha Polony (texte version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-outre-mer-doter-contrats-developpement-productif",
+    "parentId": "polony-travail",
+    "candidate": "polony",
+    "theme": "travail",
+    "revision": 1,
+    "title": "Négocier un contrat de développement productif de dix ans par territoire ultramarin",
+    "description": "Les élus et les acteurs économiques négocieraient le financement, les échéances, les indicateurs publics et une clause de révision. Chaque territoire choisirait les secteurs à développer.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-outre-mer-2027",
+        "locator": "Page 24, déclinaison territoriale, doctrine commune.",
+        "fragment": "page=24"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Programme Outre-mer · Natacha Polony (texte version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-outre-mer-reduire-surcouts-telecoms",
+    "parentId": "polony-institutions",
+    "candidate": "polony",
+    "theme": "institutions",
+    "revision": 1,
+    "title": "Faire converger les tarifs des télécommunications outre-mer vers ceux de l’Hexagone",
+    "description": "Le dispositif viserait les appels, les forfaits mobiles et Internet, dont les liaisons avec la Polynésie. Le livret prévoit de compenser les surcoûts réels et d’investir dans les câbles et réseaux.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-outre-mer-2027",
+        "locator": "Page 36, section 3, égalité tarifaire des communications.",
+        "fragment": "page=36"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Programme Outre-mer · Natacha Polony (texte version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-outre-mer-delais-paiement-publics-tresorerie",
+    "parentId": "polony-travail",
+    "candidate": "polony",
+    "theme": "travail",
+    "revision": 1,
+    "title": "Accélérer le paiement des entreprises par les hôpitaux et collectivités ultramarins",
+    "description": "Le programme prévoit des avances de trésorerie remboursables et des engagements de redressement pour réduire les délais de paiement.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-outre-mer-2027",
+        "locator": "Page 37, section 7, délais de paiement publics.",
+        "fragment": "page=37"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Programme Outre-mer · Natacha Polony (texte version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-outre-mer-renforcer-prevention-et-sante-maternelle",
+    "parentId": "polony-medicaments-essentiels",
+    "candidate": "polony",
+    "theme": "sante",
+    "revision": 1,
+    "title": "Déployer une stratégie de prévention et de soins adaptée aux outre-mer",
+    "description": "La stratégie couvre la prévention du diabète et de l’obésité, la santé maternelle et infantile, le dépistage des cancers et la santé mentale des jeunes. Elle prévoit de former des soignants sur place.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-outre-mer-2027",
+        "locator": "Page 37, section 6, stratégie de santé ultramarine.",
+        "fragment": "page=37"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Programme Outre-mer · Natacha Polony (texte version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-outre-mer-geothermie-stockage-sortie-fioul",
+    "parentId": "polony-campagne-2027-climat",
+    "candidate": "polony",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Réduire progressivement la production d’électricité au fioul dans les outre-mer",
+    "description": "Des plans sur dix ans développeraient le solaire, le stockage et la géothermie lorsque le potentiel est confirmé. La péréquation des tarifs électriques serait conservée.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-outre-mer-2027",
+        "locator": "Page 37, section 6, plans énergétiques territoriaux.",
+        "fragment": "page=37"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Programme Outre-mer · Natacha Polony (texte version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "polony-antilles-guyane-scanners-saisies-narcotrafic",
+    "parentId": "polony-engagements-securite-orientation",
+    "candidate": "polony",
+    "theme": "securite",
+    "revision": 1,
+    "title": "Renforcer les contrôles portuaires et affecter les biens confisqués au narcotrafic à des usages locaux",
+    "description": "Aux Antilles et en Guyane, la candidate propose davantage de scanners portuaires, de contrôles ciblés et de coopération judiciaire. Les biens saisis seraient destinés en priorité à des usages sociaux locaux.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "polony-programme-outre-mer-2027",
+        "locator": "Page 37, section 7, narcotrafic aux Antilles et en Guyane.",
+        "fragment": "page=37"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Programme Outre-mer · Natacha Polony (texte version 4)",
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "attal-unicancer-vaccination-hpv-obligatoire",
+    "parentId": "attal-sante-declaration-fin-de-vie-2026",
+    "candidate": "attal",
+    "theme": "sante",
+    "revision": 1,
+    "title": "Rendre obligatoire la vaccination contre les papillomavirus de 11 à 14 ans",
+    "description": "Devant Unicancer, Gabriel Attal propose de rendre cette vaccination obligatoire pour les filles comme pour les garçons entre 11 et 14 ans.",
+    "sourceRefs": [
+      {
+        "sourceId": "attal-campagne-unicancer-20261124",
+        "locator": "« Rendre obligatoire la vaccination contre les papillomavirus », paragraphe sur l’âge et les publics concernés.",
+        "fragment": ":~:text=entre%2011%20et%2014%20ans"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Intervention devant Unicancer · 24 novembre 2026",
+    "beneficiaries": "Filles et garçons de 11 à 14 ans.",
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "attal-unicancer-financer-fonds-prevention-par-taxes",
+    "parentId": "attal-sante-declaration-fin-de-vie-2026",
+    "candidate": "attal",
+    "theme": "sante",
+    "revision": 1,
+    "title": "Affecter 10 % des taxes sur le tabac et l’alcool à un fonds de prévention",
+    "description": "Gabriel Attal veut réserver 10 % des recettes de ces taxes à un fonds de prévention dont le financement serait garanti cinq ans. Il écarte la création d’un nouvel impôt pour cette mesure.",
+    "sourceRefs": [
+      {
+        "sourceId": "attal-campagne-unicancer-20261124",
+        "locator": "« Rendre obligatoire la vaccination contre les papillomavirus », dernier paragraphe, sur le fonds.",
+        "fragment": ":~:text=%C3%A0%20un%20fonds%20de%20pr%C3%A9vention"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Intervention devant Unicancer · 24 novembre 2026",
+    "beneficiaries": null,
+    "timing": "Financement garanti cinq ans.",
+    "financing": "Affectation de 10 % des recettes des taxes sur le tabac et l’alcool.",
+    "metrics": [
+      {
+        "key": "part-recettes-taxes",
+        "label": "Part des recettes des taxes sur le tabac et l’alcool affectée au fonds",
+        "value": 10,
+        "unit": "%",
+        "sourceId": "attal-campagne-unicancer-20261124"
+      }
+    ],
+    "amounts": [],
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "attal-unicancer-contacter-personnes-sans-depistage",
+    "parentId": "attal-sante-declaration-fin-de-vie-2026",
+    "candidate": "attal",
+    "theme": "sante",
+    "revision": 1,
+    "title": "Faire contacter les personnes qui n’ont pas réalisé leur dépistage",
+    "description": "Dans la stratégie contre le cancer, Gabriel Attal propose de charger les équipes de soins de proximité de contacter directement les personnes qui n’ont pas fait leur dépistage.",
+    "sourceRefs": [
+      {
+        "sourceId": "attal-campagne-unicancer-20261124",
+        "locator": "« Aller vers les Français pour dépister plus tôt », paragraphe sur les équipes de soins de proximité.",
+        "fragment": ":~:text=n%E2%80%99ont%20pas%20r%C3%A9alis%C3%A9%20leur%20d%C3%A9pistage"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Intervention devant Unicancer · 24 novembre 2026",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "attal-unicancer-adapter-depistage-au-risque",
+    "parentId": "attal-sante-declaration-fin-de-vie-2026",
+    "candidate": "attal",
+    "theme": "sante",
+    "revision": 1,
+    "title": "Adapter le dépistage du cancer au risque individuel",
+    "description": "Gabriel Attal propose de personnaliser les parcours de dépistage selon le niveau de risque de la personne, en allant au-delà du seul critère de l’âge.",
+    "sourceRefs": [
+      {
+        "sourceId": "attal-campagne-unicancer-20261124",
+        "locator": "« Aller vers les Français pour dépister plus tôt », dernier paragraphe, première proposition.",
+        "fragment": ":~:text=niveau%20de%20risque%20de%20chaque%20patient"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Intervention devant Unicancer · 24 novembre 2026",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "attal-unicancer-depistage-poumon-scanner-faible-dose",
+    "parentId": "attal-sante-declaration-fin-de-vie-2026",
+    "candidate": "attal",
+    "theme": "sante",
+    "revision": 1,
+    "title": "Généraliser le dépistage du cancer du poumon par scanner à faible dose",
+    "description": "Gabriel Attal fixe 2030 comme horizon pour généraliser ce dépistage. Le compte rendu ne précise pas les critères d’éligibilité.",
+    "sourceRefs": [
+      {
+        "sourceId": "attal-campagne-unicancer-20261124",
+        "locator": "« Aller vers les Français pour dépister plus tôt », dernier paragraphe, seconde proposition.",
+        "fragment": ":~:text=scanner%20%C3%A0%20faible%20dose"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Intervention devant Unicancer · 24 novembre 2026",
+    "beneficiaries": null,
+    "timing": "D’ici 2030.",
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "attal-unicancer-guichet-unique-essais-cliniques",
+    "parentId": "attal-sante-declaration-fin-de-vie-2026",
+    "candidate": "attal",
+    "theme": "sante",
+    "revision": 1,
+    "title": "Créer un guichet unique pour accélérer le lancement des essais cliniques",
+    "description": "Gabriel Attal veut ramener de 180 à 90 jours le délai d’inclusion du premier patient dans un essai clinique en France.",
+    "sourceRefs": [
+      {
+        "sourceId": "attal-campagne-unicancer-20261124",
+        "locator": "« Accélérer l’accès aux traitements innovants », paragraphe sur le délai d’inclusion du premier patient.",
+        "fragment": ":~:text=en%20le%20ramenant%20%C3%A0%2090%20jours"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Intervention devant Unicancer · 24 novembre 2026",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [
+      {
+        "key": "delai-cible-inclusion",
+        "label": "Délai visé pour l’inclusion du premier patient",
+        "value": 90,
+        "unit": "jours",
+        "sourceId": "attal-campagne-unicancer-20261124"
+      }
+    ],
+    "amounts": [],
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "attal-unicancer-compagnon-medical-ia",
+    "parentId": "attal-sante-declaration-fin-de-vie-2026",
+    "candidate": "attal",
+    "theme": "sante",
+    "revision": 1,
+    "title": "Proposer à tous un compagnon médical utilisant l’intelligence artificielle",
+    "description": "L’outil proposé par Gabriel Attal aiderait au suivi médical et rappellerait les échéances de dépistage. Il servirait aussi d’appui aux professionnels de santé, qui conserveraient leur rôle.",
+    "sourceRefs": [
+      {
+        "sourceId": "attal-campagne-unicancer-20261124",
+        "locator": "« Mettre l’intelligence artificielle au service des patients et des soignants », paragraphe sur le compagnon médical.",
+        "fragment": ":~:text=rappeler%20les%20%C3%A9ch%C3%A9ances%20de%20d%C3%A9pistage"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Intervention devant Unicancer · 24 novembre 2026",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "attal-unicancer-donnees-sante-chercheurs-trente-jours",
+    "parentId": "attal-sante-declaration-fin-de-vie-2026",
+    "candidate": "attal",
+    "theme": "sante",
+    "revision": 1,
+    "title": "Ouvrir aux chercheurs un accès aux données de santé sous 30 jours",
+    "description": "Gabriel Attal prévoit un hébergement des données en France et interdit leur utilisation à des fins commerciales ou par les assureurs dans le cadre de cette proposition.",
+    "sourceRefs": [
+      {
+        "sourceId": "attal-campagne-unicancer-20261124",
+        "locator": "« Mettre l’intelligence artificielle au service des patients et des soignants », dernier paragraphe, sur l’accès des chercheurs.",
+        "fragment": ":~:text=leur%20h%C3%A9bergement%20en%20France"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Intervention devant Unicancer · 24 novembre 2026",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [
+      {
+        "key": "delai-acces-donnees",
+        "label": "Délai annoncé pour l’accès des chercheurs aux données de santé",
+        "value": 30,
+        "unit": "jours",
+        "sourceId": "attal-campagne-unicancer-20261124"
+      }
+    ],
+    "amounts": [],
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "attal-ffb-adapter-filieres-lycees-professionnels",
+    "parentId": "attal-education",
+    "candidate": "attal",
+    "theme": "education",
+    "revision": 1,
+    "title": "Réorienter les filières des lycées professionnels vers les secteurs qui recrutent",
+    "description": "Gabriel Attal propose de fermer les filières offrant très peu de débouchés et d’en développer dans les secteurs qui recrutent. Il présente notamment cette mesure comme une réponse aux besoins d’embauche du bâtiment.",
+    "sourceRefs": [
+      {
+        "sourceId": "attal-campagne-audition-ffb-20261123",
+        "locator": "« Soutenir l’apprentissage et les métiers du bâtiment », dernier paragraphe consacré au lycée professionnel.",
+        "fragment": ":~:text=qui%20offrent%20tr%C3%A8s%20peu%20de%20d%C3%A9bouch%C3%A9s"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Audition Fédération française du bâtiment · 19 novembre 2026",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "attal-compte-individuel-droits-retraite",
+    "parentId": "attal-retraites",
+    "candidate": "attal",
+    "theme": "retraites",
+    "revision": 1,
+    "title": "Donner accès à un compte individuel de suivi des droits à la retraite",
+    "description": "Dans la refonte portée par Gabriel Attal, chacun pourrait consulter à tout moment les droits à pension qu’il a acquis.",
+    "sourceRefs": [
+      {
+        "sourceId": "renaissance-petition-retraite-systeme",
+        "locator": "« Plus simple et transparent », paragraphe consacré au compte individuel.",
+        "fragment": ":~:text=un%20compte%20individuel"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Renaissance · Bâtissons un nouveau modèle de retraite",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "attal-credit-impot-retraite-capitalisation-foyers-modestes",
+    "parentId": "attal-retraites",
+    "candidate": "attal",
+    "theme": "retraites",
+    "revision": 1,
+    "title": "Créer un crédit d’impôt pour les foyers modestes qui épargnent pour leur retraite",
+    "description": "Gabriel Attal propose d’accorder ce crédit aux foyers modestes qui épargnent par capitalisation. La source ne fixe ni montant ni plafond de revenu.",
+    "sourceRefs": [
+      {
+        "sourceId": "renaissance-petition-retraite-systeme",
+        "locator": "« Une capitalisation accessible à tous », premier tiret.",
+        "fragment": ":~:text=foyers%20modestes%20pratiquant%20la%20capitalisation"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Renaissance · Bâtissons un nouveau modèle de retraite",
+    "beneficiaries": "Foyers modestes qui épargnent par capitalisation.",
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "lisnard-intervenir-des-premieres-infractions-emeutes",
+    "parentId": "lisnard-securite-prison",
+    "candidate": "lisnard",
+    "theme": "securite",
+    "revision": 1,
+    "title": "Faire intervenir les forces de l’ordre dès les premières infractions lors d’émeutes",
+    "description": "David Lisnard propose de protéger les sites menacés, d’isoler les groupes violents et de procéder aux interpellations dès les premières infractions. Il veut des unités entraînées et disponibles pour agir en plusieurs lieux simultanément.",
+    "sourceRefs": [
+      {
+        "sourceId": "lisnard-figaro-technocratie-20261023",
+        "locator": "Première réponse, passage sur la doctrine d’intervention et la disponibilité des unités.",
+        "fragment": ":~:text=doctrine%20d%E2%80%99intervention%20imm%C3%A9diate%20et%20cibl%C3%A9e"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Entretien au Figaro Magazine · 23 octobre 2026",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "lisnard-prelever-aides-en-cas-insolvabilite-destructions",
+    "parentId": "lisnard-securite-prison",
+    "candidate": "lisnard",
+    "theme": "securite",
+    "revision": 1,
+    "title": "Permettre un prélèvement sur les aides sociales pour rembourser des destructions",
+    "description": "David Lisnard prévoit ce prélèvement en cas d’insolvabilité. Il le présente dans une proposition sur le remboursement des destructions par leurs auteurs et sur la responsabilité financière des parents d’auteurs mineurs. Le taux envisagé reste inconnu.",
+    "sourceRefs": [
+      {
+        "sourceId": "lisnard-figaro-technocratie-20261023",
+        "locator": "Première réponse, dernier paragraphe consacré au remboursement des destructions.",
+        "fragment": ":~:text=un%20pr%C3%A9l%C3%A8vement%20sur%20les%20aides%20sociales"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Entretien au Figaro Magazine · 23 octobre 2026",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "lisnard-commande-publique-champions-technologiques",
+    "parentId": "lisnard-campagne-2027-travail",
+    "candidate": "lisnard",
+    "theme": "travail",
+    "revision": 1,
+    "title": "Mobiliser la commande publique pour soutenir les entreprises technologiques",
+    "description": "David Lisnard entend simplifier et mobiliser les achats publics pour faire émerger des champions technologiques. L’entretien ne précise pas les modalités de sélection ou les montants.",
+    "sourceRefs": [
+      {
+        "sourceId": "lisnard-figaro-technocratie-20261023",
+        "locator": "Réponse sur la concurrence industrielle et technologique, deuxième paragraphe, passage sur les capitaux et la commande publique.",
+        "fragment": ":~:text=mobiliser%20la%20commande%20publique"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Entretien au Figaro Magazine · 23 octobre 2026",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "lisnard-marsily-maitriser-routeurs-modeles-ia",
+    "parentId": "lisnard-campagne-2027-travail",
+    "candidate": "lisnard",
+    "theme": "travail",
+    "revision": 1,
+    "title": "Maîtriser les outils qui aiguillent les requêtes vers les modèles d’IA",
+    "description": "David Lisnard présente la maîtrise des routeurs comme un enjeu d’indépendance. Ces outils orienteraient les requêtes vers différents modèles selon la performance, le coût ou la confidentialité. L’entretien ne précise pas de dispositif.",
+    "sourceRefs": [
+      {
+        "sourceId": "lisnard-figaro-technocratie-20261023",
+        "locator": "Réponse sur la concurrence industrielle et technologique, premier paragraphe.",
+        "fragment": ":~:text=des%20routeurs%20orienteront%20nos%20demandes"
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Entretien au Figaro Magazine · 23 octobre 2026",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "tondelier-livret-unifier-couverture-risques-residences-principales",
+    "parentId": "ecologistes-interdiction-ntg-dossier",
+    "candidate": "tondelier",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Créer une caisse nationale de sécurité climatique pour les résidences principales",
+    "description": "Les Écologistes proposent d’unifier la couverture des risques climatiques pour les résidences principales. La caisse intégrerait le Fonds Barnier, le fonds national d’adaptation du littoral et la couverture du risque de retrait-gonflement des argiles.",
+    "sourceRefs": [
+      {
+        "sourceId": "ecologistes-livret-etat-providence-2026",
+        "locator": "Pages 6–7, proposition 1 et éléments intégrés à la caisse.",
+        "fragment": "page=6"
+      }
+    ],
+    "scope": "parti",
+    "edition": "Pour un État-providence climatique · 24 novembre 2026",
+    "partyAuthor": "Les Écologistes",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "tondelier-livret-conge-reconversion-formation-certifiante",
+    "parentId": "les-ecologistes-travail-programme",
+    "candidate": "tondelier",
+    "theme": "travail",
+    "revision": 1,
+    "title": "Créer un congé de reconversion avec maintien de la rémunération",
+    "description": "Les Écologistes veulent permettre aux salariés et aux indépendants de suivre une formation longue et certifiante en maintenant leur rémunération. Pour les salariés, le droit serait opposable à l’employeur. Le congé remplacerait le projet de transition professionnelle.",
+    "sourceRefs": [
+      {
+        "sourceId": "ecologistes-livret-etat-providence-2026",
+        "locator": "Page 11, proposition 5, droit à une reconversion professionnelle.",
+        "fragment": "page=11"
+      }
+    ],
+    "scope": "parti",
+    "edition": "Pour un État-providence climatique · 24 novembre 2026",
+    "partyAuthor": "Les Écologistes",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "tondelier-livret-maintien-salaire-deux-ans-secteurs-climat",
+    "parentId": "les-ecologistes-travail-programme",
+    "candidate": "tondelier",
+    "theme": "travail",
+    "revision": 1,
+    "title": "Garantir deux ans de revenu après une perte d’emploi dans les secteurs les plus exposés au réchauffement",
+    "description": "Les Écologistes proposent de garantir un salaire équivalent pendant deux ans après la perte d’emploi dans les secteurs les plus exposés aux effets du réchauffement climatique. Le passage ne donne pas la liste des secteurs.",
+    "sourceRefs": [
+      {
+        "sourceId": "ecologistes-livret-etat-providence-2026",
+        "locator": "Page 11, proposition 5, droit à la continuité des revenus.",
+        "fragment": "page=11"
+      }
+    ],
+    "scope": "parti",
+    "edition": "Pour un État-providence climatique · 24 novembre 2026",
+    "partyAuthor": "Les Écologistes",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [
+      {
+        "key": "duree-continuite-revenu",
+        "label": "Durée de la continuité de revenu",
+        "value": 2,
+        "unit": "ans",
+        "sourceId": "ecologistes-livret-etat-providence-2026"
+      }
+    ],
+    "amounts": [],
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "tondelier-livret-gratuite-premiers-metres-cubes-eau",
+    "parentId": "ecologistes-interdiction-ntg-dossier",
+    "candidate": "tondelier",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Faciliter la gratuité des premiers mètres cubes d’eau",
+    "description": "Les Écologistes proposent de légiférer pour faciliter la gratuité des premiers mètres cubes d’eau potable et une tarification progressive selon le volume et différenciée selon l’usage. Le livret ne fixe pas le volume gratuit.",
+    "sourceRefs": [
+      {
+        "sourceId": "ecologistes-livret-etat-providence-2026",
+        "locator": "Page 20, proposition 11, premier point.",
+        "fragment": "page=20"
+      }
+    ],
+    "scope": "parti",
+    "edition": "Pour un État-providence climatique · 24 novembre 2026",
+    "partyAuthor": "Les Écologistes",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "tondelier-livret-proteger-captages-agriculture-bio",
+    "parentId": "ecologistes-interdiction-ntg-dossier",
+    "candidate": "tondelier",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Changer les pratiques agricoles autour des captages d’eau potable",
+    "description": "Les Écologistes proposent d’adapter les pratiques agricoles dans les aires d’alimentation des captages. Le livret cite la conversion au bio, l’interdiction des pesticides et engrais de synthèse et un accompagnement durable des exploitations, sur le modèle d’Eau de Paris.",
+    "sourceRefs": [
+      {
+        "sourceId": "ecologistes-livret-etat-providence-2026",
+        "locator": "Page 20, proposition 11, deuxième point.",
+        "fragment": "page=20"
+      }
+    ],
+    "scope": "parti",
+    "edition": "Pour un État-providence climatique · 24 novembre 2026",
+    "partyAuthor": "Les Écologistes",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "melenchon-alimentation-interdire-mutilations-elevage-intensif",
+    "parentId": "melenchon-climat",
+    "candidate": "melenchon",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Interdire immédiatement les mutilations citées dans l’élevage intensif",
+    "description": "La France insoumise et la campagne de Jean-Luc Mélenchon proposent d’interdire immédiatement des pratiques d’élevage qu’elles jugent cruelles. Le communiqué cite notamment l’épointage des becs, la coupe de la queue des moutons et l’écornage des veaux. Il prévoit d’appliquer les normes de production aux produits importés.",
+    "sourceRefs": [
+      {
+        "sourceId": "lfi-campagne-droit-alimentation-novembre-2026",
+        "locator": "Point 9, deuxième paragraphe de la réponse de la campagne.",
+        "fragment": ":~:text=Nous%20souhaitons%20sortir%20de%20l%E2%80%99%C3%A9levage%20intensif"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Campagne Mélenchon 2027 · Réponse de la France insoumise au manifeste pour garantir le droit à l’alimentation",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "roussel-campagne-conditionner-locations-touristiques-compensation-surface",
+    "parentId": "roussel-logement",
+    "candidate": "roussel",
+    "theme": "logement",
+    "revision": 1,
+    "title": "Compenser la surface des locations touristiques par des logements",
+    "description": "Dans les villes concernées par les locations touristiques, Fabien Roussel propose de créer une surface de logement équivalente à celle louée aux touristes. La campagne inscrit cette règle dans son objectif de remettre des logements inoccupés sur le marché des résidences principales.",
+    "sourceRefs": [
+      {
+        "sourceId": "roussel-campagne-nos-propositions",
+        "locator": "Rubrique « Remettre 1 million de logements inoccupés », deuxième paragraphe.",
+        "fragment": ":~:text=il%20faudrait%20cr%C3%A9er%20autant%20de%20surface%20de%20logement"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Fabien Roussel 2027 · Nos propositions",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "roussel-campagne-produire-200000-logements-sociaux-par-an",
+    "parentId": "roussel-logement",
+    "candidate": "roussel",
+    "theme": "logement",
+    "revision": 1,
+    "title": "Produire 200 000 logements sociaux par an",
+    "description": "Fabien Roussel fixe un objectif de deux millions de logements produits en cinq ans, dont 200 000 logements sociaux par an. Il propose de rétablir 15 milliards d’euros par an d’aides de l’État à la construction et de faire adopter une nouvelle loi SRU pour répartir les logements sociaux.",
+    "sourceRefs": [
+      {
+        "sourceId": "roussel-campagne-nos-propositions",
+        "locator": "Rubrique « Remettre 1 million de logements inoccupés », troisième paragraphe.",
+        "fragment": ":~:text=200%20000%20logements%20sociaux%20par%20an"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Fabien Roussel 2027 · Nos propositions",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [
+      {
+        "key": "logements-sociaux-par-an",
+        "label": "Production de logements sociaux visée",
+        "value": 200000,
+        "unit": "logements par an",
+        "sourceId": "roussel-campagne-nos-propositions"
+      }
+    ],
+    "amounts": [],
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "roussel-salon-flechage-commande-publique-produits-france-60",
+    "parentId": "roussel-fiscalite",
+    "candidate": "roussel",
+    "theme": "fiscalite",
+    "revision": 1,
+    "title": "Orienter 60 % de la commande publique vers les produits fabriqués en France",
+    "description": "Au Salon du Made in France, Fabien Roussel propose de flécher 60 % de la commande publique vers les produits fabriqués en France. Le compte rendu de campagne ne précise pas si le pourcentage porte sur la dépense ou le nombre de contrats.",
+    "sourceRefs": [
+      {
+        "sourceId": "roussel-campagne-salon-made-in-france-20261112",
+        "locator": "Actualités, compte rendu du déplacement du jeudi 12 novembre au Salon du Made in France.",
+        "fragment": ":~:text=60%25%20de%20la%20commande%20publique"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Déplacement au Salon du Made in France · 12 novembre 2026",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [
+      {
+        "key": "part-commande-publique-produite-france",
+        "label": "Part annoncée de la commande publique",
+        "value": 60,
+        "unit": "%",
+        "sourceId": "roussel-campagne-salon-made-in-france-20261112"
+      }
+    ],
+    "amounts": [],
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "ps-hes-vih-financer-associations-lutte-vih",
+    "parentId": "ps-hes-vih-20261201-dossier",
+    "candidate": "glucksmann",
+    "theme": "sante",
+    "revision": 1,
+    "title": "Garantir un financement pluriannuel des associations de lutte contre le VIH",
+    "description": "Le Parti socialiste et HES-LGBTI+ demandent de sécuriser sur plusieurs années le financement des associations de lutte contre le VIH et de santé communautaire.",
+    "sourceRefs": [
+      {
+        "sourceId": "ps-hes-vih-20261201",
+        "locator": "Nos engagements, premier point.",
+        "fragment": ":~:text=financement%20pluriannuel%20et%20s%C3%A9curis%C3%A9"
+      }
+    ],
+    "scope": "parti",
+    "edition": "Engagements du Parti socialiste et de HES-LGBTI+ pour lutter contre le VIH · 1er décembre 2026",
+    "partyAuthor": "Parti socialiste et HES-LGBTI+",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "ps-hes-vih-compenser-segur-associations-vih",
+    "parentId": "ps-hes-vih-20261201-dossier",
+    "candidate": "glucksmann",
+    "theme": "sante",
+    "revision": 1,
+    "title": "Compenser intégralement la prime Ségur des associations de lutte contre le VIH",
+    "description": "Le Parti socialiste et HES-LGBTI+ demandent que l’État compense intégralement la prime Ségur des salariés de ces associations dès le budget 2027.",
+    "sourceRefs": [
+      {
+        "sourceId": "ps-hes-vih-20261201",
+        "locator": "Nos engagements, premier point et contexte dans la section « Prévention ».",
+        "fragment": ":~:text=compensation%20int%C3%A9grale%20de%20la%20prime%20S%C3%A9gur"
+      }
+    ],
+    "scope": "parti",
+    "edition": "Engagements du Parti socialiste et de HES-LGBTI+ pour lutter contre le VIH · 1er décembre 2026",
+    "partyAuthor": "Parti socialiste et HES-LGBTI+",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "ps-hes-vih-rendre-lenacapavir-accessible-remboursement-integral",
+    "parentId": "ps-hes-vih-20261201-dossier",
+    "candidate": "glucksmann",
+    "theme": "sante",
+    "revision": 1,
+    "title": "Rendre le lénacapavir accessible en France et le prendre en charge à 100 %",
+    "description": "Le Parti socialiste et HES-LGBTI+ demandent l’accès à ce traitement de prévention du VIH à un prix qu’ils qualifient de juste et une prise en charge intégrale.",
+    "sourceRefs": [
+      {
+        "sourceId": "ps-hes-vih-20261201",
+        "locator": "Nos engagements, deuxième point.",
+        "fragment": ":~:text=l%E2%80%99acc%C3%A8s%20au%20l%C3%A9nacapavir%20en%20France"
+      }
+    ],
+    "scope": "parti",
+    "edition": "Engagements du Parti socialiste et de HES-LGBTI+ pour lutter contre le VIH · 1er décembre 2026",
+    "partyAuthor": "Parti socialiste et HES-LGBTI+",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "ps-hes-vih-deployer-prep-injectable-tout-territoire",
+    "parentId": "ps-hes-vih-20261201-dossier",
+    "candidate": "glucksmann",
+    "theme": "sante",
+    "revision": 1,
+    "title": "Déployer la PrEP injectable sur tout le territoire",
+    "description": "Le Parti socialiste et HES-LGBTI+ demandent d’étendre la disponibilité de la prévention injectable du VIH au-delà des grandes métropoles.",
+    "sourceRefs": [
+      {
+        "sourceId": "ps-hes-vih-20261201",
+        "locator": "Nos engagements, deuxième point.",
+        "fragment": ":~:text=d%C3%A9ploiement%20de%20la%20PrEP%20injectable%20sur%20tout%20le%20territoire"
+      }
+    ],
+    "scope": "parti",
+    "edition": "Engagements du Parti socialiste et de HES-LGBTI+ pour lutter contre le VIH · 1er décembre 2026",
+    "partyAuthor": "Parti socialiste et HES-LGBTI+",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "ps-hes-vih-perenniser-mon-test-ist",
+    "parentId": "ps-hes-vih-20261201-dossier",
+    "candidate": "glucksmann",
+    "theme": "sante",
+    "revision": 1,
+    "title": "Pérenniser le dispositif Mon test IST",
+    "description": "Le Parti socialiste et HES-LGBTI+ proposent de maintenir ce dispositif de dépistage. Le communiqué le présente comme un accès aux tests sans ordonnance ni avance de frais.",
+    "sourceRefs": [
+      {
+        "sourceId": "ps-hes-vih-20261201",
+        "locator": "Nos engagements, troisième point et rappel du dispositif dans la section « Dans le monde et en France ».",
+        "fragment": ":~:text=p%C3%A9rennisation%20de%20%C2%AB%20Mon%20test%20IST%20%C2%BB"
+      }
+    ],
+    "scope": "parti",
+    "edition": "Engagements du Parti socialiste et de HES-LGBTI+ pour lutter contre le VIH · 1er décembre 2026",
+    "partyAuthor": "Parti socialiste et HES-LGBTI+",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "ps-hes-vih-financer-centres-sante-sexuelle-feuille-route",
+    "parentId": "ps-hes-vih-20261201-dossier",
+    "candidate": "glucksmann",
+    "theme": "sante",
+    "revision": 1,
+    "title": "Financer les centres de santé sexuelle prévus par la feuille de route 2026–2030",
+    "description": "Le Parti socialiste et HES-LGBTI+ demandent le financement effectif des centres de santé sexuelle prévus par la stratégie nationale de santé sexuelle.",
+    "sourceRefs": [
+      {
+        "sourceId": "ps-hes-vih-20261201",
+        "locator": "Nos engagements, troisième point.",
+        "fragment": ":~:text=financement%20effectif%20des%20centres%20de%20sant%C3%A9%20sexuelle"
+      }
+    ],
+    "scope": "parti",
+    "edition": "Engagements du Parti socialiste et de HES-LGBTI+ pour lutter contre le VIH · 1er décembre 2026",
+    "partyAuthor": "Parti socialiste et HES-LGBTI+",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "ps-hes-vih-inscrire-campagne-vih-annuelle-budget-sante-publique",
+    "parentId": "ps-hes-vih-20261201-dossier",
+    "candidate": "glucksmann",
+    "theme": "sante",
+    "revision": 1,
+    "title": "Inscrire une campagne annuelle sur le VIH et la sérophobie au budget de Santé publique France",
+    "description": "Le Parti socialiste et HES-LGBTI+ demandent de garantir chaque année une campagne nationale de prévention du VIH et de lutte contre la sérophobie par un financement budgétaire récurrent.",
+    "sourceRefs": [
+      {
+        "sourceId": "ps-hes-vih-20261201",
+        "locator": "Nos engagements, quatrième point.",
+        "fragment": ":~:text=campagne%20nationale%20de%20pr%C3%A9vention%20et%20de%20lutte%20contre%20la%20s%C3%A9rophobie"
+      }
+    ],
+    "scope": "parti",
+    "edition": "Engagements du Parti socialiste et de HES-LGBTI+ pour lutter contre le VIH · 1er décembre 2026",
+    "partyAuthor": "Parti socialiste et HES-LGBTI+",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "checked": "2026-12-02"
+  },
+  {
+    "id": "ps-hes-vih-retablir-contribution-francaise-fonds-mondial",
+    "parentId": "ps-hes-vih-20261201-dossier",
+    "candidate": "glucksmann",
+    "theme": "sante",
+    "revision": 1,
+    "title": "Rétablir la contribution française au Fonds mondial de lutte contre le sida, la tuberculose et le paludisme",
+    "description": "Le Parti socialiste et HES-LGBTI+ demandent de rétablir la contribution française au niveau du cycle précédent, donné à 1,596 milliard d’euros. Ils comparent ce montant aux 660 millions d’euros annoncés pour 2026–2028.",
+    "sourceRefs": [
+      {
+        "sourceId": "ps-hes-vih-20261201",
+        "locator": "Fonds mondial : la France doit revenir sur sa décision, paragraphes sur la contribution et demande de rétablissement.",
+        "fragment": ":~:text=r%C3%A9tablir%20cette%20contribution%20au%20niveau%20du%20cycle%20pr%C3%A9c%C3%A9dent"
+      }
+    ],
+    "scope": "parti",
+    "edition": "Engagements du Parti socialiste et de HES-LGBTI+ pour lutter contre le VIH · 1er décembre 2026",
+    "partyAuthor": "Parti socialiste et HES-LGBTI+",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "checked": "2026-12-02"
   }
 ]

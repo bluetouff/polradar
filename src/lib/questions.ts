@@ -828,7 +828,10 @@ const additions = [
     title: 'Quelles coopérations internationales mener en matière de santé ?',
     terms:
       'OMS organisation mondiale de la santé traité pandémie coopération internationale bilatérale santé',
-    versions: ['hatchikian-retirer-france-oms-v1'],
+    versions: [
+      'hatchikian-retirer-france-oms-v1',
+      'ps-hes-vih-retablir-contribution-francaise-fonds-mondial-v1',
+    ],
   },
   {
     id: 'numerique-mecanismes-addictifs',
@@ -855,7 +858,10 @@ const additions = [
     title: 'Comment organiser la vaccination ?',
     terms:
       'vaccination obligations calendrier vaccinal commission scientifique pédiatrique enfants prévention',
-    versions: ['hatchikian-reexaminer-calendrier-vaccinal-pediatrique-v1'],
+    versions: [
+      'hatchikian-reexaminer-calendrier-vaccinal-pediatrique-v1',
+      'attal-unicancer-vaccination-hpv-obligatoire-v1',
+    ],
   },
   {
     id: 'sante-gouvernance-sanitaire',
@@ -1155,7 +1161,10 @@ const additions = [
       'Comment protéger le droit à la vie privée et les données personnelles ?',
     terms:
       'données personnelles vie privée protection droit numérique collecte constitution',
-    versions: ['darboux-protection-donnees-constitution-v1'],
+    versions: [
+      'darboux-protection-donnees-constitution-v1',
+      'attal-unicancer-donnees-sante-chercheurs-trente-jours-v1',
+    ],
   },
   {
     id: 'numerique-droit-deconnexion',
@@ -1408,6 +1417,7 @@ const additions = [
       'retailleau-lr-logement-permis-diviser-logements-zones-tendues-v1',
       'retailleau-lr-logement-substitution-prefet-interdiction-louer-indignite-v1',
       'retailleau-lr-logement-refuser-colocations-multiples-indignes-v1',
+      'roussel-campagne-conditionner-locations-touristiques-compensation-surface-v1',
     ],
   },
   {
@@ -1444,6 +1454,7 @@ const additions = [
     versions: [
       'retailleau-lr-logement-interdire-vente-a-perte-chaque-logement-social-v1',
       'retailleau-lr-logement-financer-hlm-foncieres-titres-subordonnes-v1',
+      'roussel-campagne-produire-200000-logements-sociaux-par-an-v1',
     ],
   },
   {
@@ -1464,7 +1475,18 @@ const additions = [
     title: 'Comment soutenir l’emploi et la formation dans les outre-mer ?',
     terms:
       'emploi local outre-mer formation professionnelle ultramarine industries ultramarines',
-    versions: ['patriotes-projet-outre-mer-formation-emploi-industries-v1'],
+    versions: [
+      'polony-outre-mer-delais-paiement-publics-tresorerie-v1',
+      'polony-outre-mer-doter-contrats-developpement-productif-v1',
+      'polony-guyane-pole-biotechnologies-amazoniennes-v1',
+      'polony-outre-mer-alleger-cotisations-heures-supplementaires-v1',
+      'polony-outre-mer-premier-cdi-experimentation-v1',
+      'polony-outre-mer-lycees-pro-apprentissage-filiere-locale-v1',
+      'polony-outre-mer-renforcer-filiere-agricole-locale-v1',
+      'polony-outre-mer-moderniser-transformation-peche-v1',
+      'polony-outre-mer-entretien-naval-former-techniciens-v1',
+      'patriotes-projet-outre-mer-formation-emploi-industries-v1',
+    ],
   },
   {
     id: 'fiscalite-tva-consommation',
@@ -1827,6 +1849,7 @@ const additions = [
     terms:
       'infrastructures numériques équipement rural territoires réseaux fibre investissement territoires desserte réseau couverture accès internet',
     versions: [
+      'polony-outre-mer-reduire-surcouts-telecoms-v1',
       'groupe-rn-france-entreprend-infrastructures-numeriques-repartir-activites-v1',
     ],
   },
@@ -1929,7 +1952,10 @@ const additions = [
     title: 'Quelles règles encadrent l’IA dans les décisions de soin ?',
     terms:
       'intelligence artificielle algorithmique diagnostic imagerie explicabilité',
-    versions: ['saforcada-charte-controle-humain-decisions-ia-medicale-v1'],
+    versions: [
+      'saforcada-charte-controle-humain-decisions-ia-medicale-v1',
+      'attal-unicancer-compagnon-medical-ia-v1',
+    ],
   },
   {
     id: 'sante-fraude-assurance-maladie',
@@ -2076,6 +2102,8 @@ const additions = [
       'branco-creer-un-corps-public-specialise-dans-les-telecommunications-v1',
       'branco-reunir-les-reseaux-et-les-telecommunications-sous-un-operateur-unique-v1',
       'branco-developper-avec-eutelsat-et-arianespace-une-offre-concurrente-de-starlink-v1',
+      'lisnard-commande-publique-champions-technologiques-v1',
+      'lisnard-marsily-maitriser-routeurs-modeles-ia-v1',
     ],
   },
   {
@@ -2453,6 +2481,7 @@ const additions = [
     title: 'Comment étendre l’accès à Internet et au réseau mobile ?',
     terms: 'fibre couverture mobile réseau internet zones blanches accès Wi-Fi',
     versions: [
+      'polony-outre-mer-reduire-surcouts-telecoms-v1',
       'melenchon-ruralites-reseaux-mobiles-ruraux-controle-public-v1',
       'dlf-mobile-zones-blanches-penalites-v1',
       'melenchon-ouvrir-wifi-public-gratuit-ruralites-v1',
@@ -2496,6 +2525,7 @@ const additions = [
       'branco-retraites-aligner-regimes-et-taux-de-retour-v1',
       'branco-retraites-rendre-visible-part-solidarite-v1',
       'branco-retraites-fusionner-caisses-publiques-et-privees-v1',
+      'attal-compte-individuel-droits-retraite-v1',
     ],
   },
   {
@@ -2651,6 +2681,7 @@ const additions = [
       'retailleau-lr-transfert-lycees-professionnels-regions-v1',
       'retailleau-lr-passage-entreprise-diplomes-professionnels-v1',
       'lisnard-ne-coordonner-lycees-professionnels-centres-apprentissage-v1',
+      'attal-ffb-adapter-filieres-lycees-professionnels-v1',
     ],
   },
   {
@@ -2662,6 +2693,8 @@ const additions = [
     versions: [
       'retailleau-lr-ouverture-classes-dys-autisme-v1',
       'retailleau-lr-unites-medico-sociales-dans-ecoles-v1',
+      'polony-handicap-ouvrir-places-ulis-ime-v1',
+      'polony-handicap-sport-adapte-ecole-v1',
     ],
   },
   {
@@ -2674,6 +2707,7 @@ const additions = [
     versions: [
       'retailleau-lr-espaces-souverains-donnees-sectoriels-v1',
       'retailleau-lr-eurodatas-espaces-sectoriels-v1',
+      'attal-unicancer-donnees-sante-chercheurs-trente-jours-v1',
     ],
   },
   {
@@ -2791,6 +2825,7 @@ const additions = [
       'attal-nov28-entrer-plus-tot-vie-active-v1',
       'attal-nov28-contrat-entreprise-lyceen-professionnel-v1',
       'attal-nov28-parcours-orientation-eleves-v1',
+      'attal-ffb-adapter-filieres-lycees-professionnels-v1',
     ],
   },
   {
@@ -2882,6 +2917,9 @@ const additions = [
     terms:
       'santé mentale des jeunes entretien psychologique consultation psychologique bilan psychologique',
     versions: [
+      'polony-psychiatrie-inciter-installation-zones-sous-dotees-v1',
+      'polony-psychiatrie-remunerer-pairs-aidants-v1',
+      'polony-psychiatrie-transition-jeunes-16-25-ans-v1',
       'renaissance-pouvoir-consulter-un-professionnel-de-sante-mentale-deux-fois-avant-ses-18-v1',
     ],
   },
@@ -2943,6 +2981,8 @@ const additions = [
       'renaissance-confier-la-gestion-des-laboratoires-universitaires-aux-universites-dimplant-v1',
       'renaissance-financer-les-petits-projets-de-recherche-directement-par-les-universites-ou-v1',
       'renaissance-autoriser-les-chercheurs-a-utiliser-les-ressources-universitaires-en-echang-v1',
+      'attal-unicancer-guichet-unique-essais-cliniques-v1',
+      'attal-unicancer-donnees-sante-chercheurs-trente-jours-v1',
     ],
   },
   {
@@ -3087,6 +3127,7 @@ const additions = [
       'zemmour-chomage-indemnisation-un-an-v1',
       'zemmour-chomage-trois-mois-travail-un-mois-indemnisation-v1',
       'zemmour-chomage-exclure-ruptures-conventionnelles-v1',
+      'tondelier-livret-maintien-salaire-deux-ans-secteurs-climat-v1',
     ],
   },
   {
@@ -3594,11 +3635,26 @@ const additions = [
     title: 'Quelles actions de prévention en santé ?',
     terms: 'prévention santé soins prévention dépistage addictions',
     versions: [
+      'polony-outre-mer-renforcer-prevention-et-sante-maternelle-v1',
+      'polony-handicap-plateformes-diagnostic-departements-v1',
+      'polony-handicap-depistage-remboursement-integral-v1',
       'delmur-bien-etre-ecole-travail-v1',
       'markovic-nutrition-formation-soignants-v1',
       'markovic-semaine-nationale-alimentation-vegetale-v1',
-
       'asselineau-dedommagement-chlordecone-antilles-v1',
+      'attal-unicancer-vaccination-hpv-obligatoire-v1',
+      'attal-unicancer-financer-fonds-prevention-par-taxes-v1',
+      'attal-unicancer-contacter-personnes-sans-depistage-v1',
+      'attal-unicancer-adapter-depistage-au-risque-v1',
+      'attal-unicancer-depistage-poumon-scanner-faible-dose-v1',
+      'attal-unicancer-compagnon-medical-ia-v1',
+      'ps-hes-vih-financer-associations-lutte-vih-v1',
+      'ps-hes-vih-compenser-segur-associations-vih-v1',
+      'ps-hes-vih-rendre-lenacapavir-accessible-remboursement-integral-v1',
+      'ps-hes-vih-deployer-prep-injectable-tout-territoire-v1',
+      'ps-hes-vih-perenniser-mon-test-ist-v1',
+      'ps-hes-vih-financer-centres-sante-sexuelle-feuille-route-v1',
+      'ps-hes-vih-inscrire-campagne-vih-annuelle-budget-sante-publique-v1',
     ],
   },
   {
@@ -3616,6 +3672,7 @@ const additions = [
       'bouamrane-augmenter-effectifs-police-v1',
       'collovati-proteger-sites-sensibles-v1',
       'herlin-armer-securite-privee-v1',
+      'lisnard-intervenir-des-premieres-infractions-emeutes-v1',
     ],
   },
   {
@@ -3715,6 +3772,21 @@ const additions = [
     terms:
       'handicap autonomie dépendance EHPAD vieillissement droits AAH accessibilité',
     versions: [
+      'polony-repit-pour-aidants-familiaux-v2',
+      'polony-handicap-loi-programmation-grand-age-v1',
+      'polony-handicap-creer-places-vieillissement-v1',
+      'polony-handicap-fonds-accessibilite-communes-v1',
+      'polony-handicap-rendre-gares-metros-accessibles-v1',
+      'polony-handicap-entretien-preventif-fauteuils-v1',
+      'polony-handicap-accelerer-livraison-fauteuils-equipements-v1',
+      'polony-handicap-reexaminer-seuils-incapacite-v1',
+      'polony-handicap-parcours-autisme-enfant-adulte-v1',
+      'polony-handicap-passeport-autonomie-v1',
+      'polony-handicap-harmoniser-droits-sans-limite-v1',
+      'polony-handicap-prolonger-droits-en-renouvellement-v1',
+      'polony-handicap-verser-aides-dossier-complet-v1',
+      'polony-handicap-conge-indemnise-16-semaines-v1',
+      'polony-handicap-cumul-aah-salaire-v1',
       'delmur-handicap-accessibilite-lieux-publics-v1',
       'delmur-aide-maintien-domicile-grand-age-v1',
       'markovic-assistant-animalier-diplome-credit-v1',
@@ -3728,6 +3800,7 @@ const additions = [
     terms:
       'salaires cotisations prélèvements brut net rémunération charges sociales',
     versions: [
+      'polony-outre-mer-alleger-cotisations-heures-supplementaires-v1',
       'riner-salaire-net-brut-v2',
       'tinland-remuneration-professionnelle-maximale-v1',
       'herlin-baisser-charges-salariales-v1',
@@ -3879,6 +3952,7 @@ const additions = [
     title: 'Quelles règles pour la pêche et l’aquaculture ?',
     terms: 'pêche aquaculture poissons écosystèmes filière maritime',
     versions: [
+      'polony-outre-mer-moderniser-transformation-peche-v1',
       'markovic-etourdissement-aquatique-v1',
       'markovic-interdire-concentration-poissons-appats-v1',
       'markovic-capture-transport-animaux-aquatiques-v1',
@@ -3895,6 +3969,16 @@ const additions = [
     terms:
       'services publics outre-mer Antilles Guyane sargasses Réunion archipels océan Indien',
     versions: [
+      'polony-loi-rattrapage-outre-mer-v2',
+      'polony-octroi-mer-produits-sans-equivalent-v2',
+      'polony-contrats-performance-reseaux-eau-outre-mer-v2',
+      'polony-outre-mer-geothermie-stockage-sortie-fioul-v1',
+      'polony-outre-mer-renforcer-prevention-et-sante-maternelle-v1',
+      'polony-outre-mer-reduire-surcouts-telecoms-v1',
+      'polony-outre-mer-renover-logements-vacants-v1',
+      'polony-outre-mer-petits-dejeuners-scolaires-v1',
+      'polony-outre-mer-faciliter-exportations-hexagone-v1',
+      'polony-outre-mer-aide-fret-produits-essentiels-v1',
       'tinland-favoriser-importations-provenance-locale-v1',
       'asselineau-renforcer-equipements-publics-guyane-v1',
       'asselineau-lutter-sargasses-antilles-v1',
@@ -3914,6 +3998,7 @@ const additions = [
     terms:
       'continuité territoriale mobilité ultramarine aller-retour tarifs billets avion déplacements vers la métropole',
     versions: [
+      'polony-plafonner-vols-reunion-residents-v1',
       'lepen-outremer-aller-retour-hexagone-v2',
       'dupont-aignan-diviser-par-deux-le-cout-des-deplacements-entre-les-outre-mer-et-lhexagone-v1',
       'saforcada-plafonner-tarifs-continuite-territoriale-outre-mer-v1',
@@ -3940,6 +4025,8 @@ const additions = [
     versions: [
       'markovic-commande-publique-bien-etre-animal-v1',
       'markovic-contrats-debouches-filieres-vegetales-v1',
+      'lisnard-commande-publique-champions-technologiques-v1',
+      'roussel-salon-flechage-commande-publique-produits-france-60-v1',
     ],
   },
   {
@@ -4349,7 +4436,7 @@ const additions = [
       'dupont-aignan-double-prix-fruits-legumes-v1',
       'lr-contrats-volumes-prix-agricoles-v1',
       'mei-contrats-eau-sols-agriculteurs-v1',
-      'melenchon-prix-planchers-producteurs-v1',
+      'melenchon-prix-planchers-producteurs-v2',
       'place-publique-regulation-revenus-agricoles-v1',
       'ps-prix-minimums-agricoles-v1',
       'villepin-contrats-prix-volumes-agricoles-v1',
@@ -4401,6 +4488,7 @@ const additions = [
       'markovic-climat-elevage-intensif-v1',
       'markovic-aider-reconversion-eleveurs-v3',
       'melenchon-normes-elevage-v1',
+      'melenchon-alimentation-interdire-mutilations-elevage-intensif-v1',
     ],
   },
   {
@@ -8817,7 +8905,7 @@ const additionalAnswers: Record<string, string[]> = {
     'tondelier-livret-assurance-recolte-universelle-v1',
     'retailleau-lr-agriculture-maintenir-gazole-et-negocier-biocarburants-v1',
     'retailleau-lr-agriculture-simplifier-assiettes-msa-v1',
-    'melenchon-livre-ministere-production-alimentaire-v1',
+    'melenchon-livre-ministere-production-alimentaire-v2',
     'melenchon-livre-preserver-moyens-inao-v1',
     'melenchon-ruralites-petits-ateliers-transformation-locale-v1',
     'delmur-delais-paiement-aides-agricoles-v1',
