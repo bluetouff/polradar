@@ -19,6 +19,11 @@ on:
         'tests/deploy/test_private_services.py',
       ]
   workflow_dispatch:
+    inputs:
+      site_run_id:
+        description: Identifiant du run Site réussi pour ce commit de main
+        required: false
+        type: string
 permissions: {}
 jobs:
   qualify:
@@ -77,14 +82,27 @@ jobs:
         if: github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
-          SITE_RUN: ${{ github.event.workflow_run.id }}
+          SITE_RUN: ${{ github.event.workflow_run.id || inputs.site_run_id }}
         shell: bash
         run: |
           set -euo pipefail
           if [[ -z "$SITE_RUN" ]]; then
             SITE_RUN="$(gh run list --workflow site.yml --branch main --commit "$GITHUB_SHA" --event push --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')"
           fi
-          [[ "$SITE_RUN" =~ ^[0-9]+$ ]]
+          if [[ ! "$SITE_RUN" =~ ^[1-9][0-9]*$ ]]; then
+            echo "::error::Indiquez l’identifiant numérique du run Site validé."
+            exit 1
+          fi
+          if ! gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SITE_RUN" | jq -e \
+              --arg sha "$GITHUB_SHA" --arg repo "$GITHUB_REPOSITORY" '
+                .path == ".github/workflows/site.yml"
+                and .event == "push" and .conclusion == "success"
+                and .head_branch == "main" and .head_sha == $sha
+                and .head_repository.full_name == $repo
+              ' >/dev/null; then
+            echo "::error::Le run indiqué doit être le run Site réussi du même commit sur main."
+            exit 1
+          fi
           gh run download "$SITE_RUN" --repo "$GITHUB_REPOSITORY" --name validated-site --dir "$RUNNER_TEMP/contrat-site"
           site="$RUNNER_TEMP/contrat-site/site.tar.gz"
           if [[ -f "$RUNNER_TEMP/contrat-site/site-segments.json" ]]; then
