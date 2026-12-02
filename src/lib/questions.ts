@@ -3787,6 +3787,9 @@ const additions = [
       'fauvergue-prevention-drogues-jeunes-associations-ecoles-v1',
       'fauvergue-unites-numeriques-stupefiants-v1',
       'fauvergue-specialiser-jugement-narcotrafic-v1',
+      'fauvergue-coordonner-polices-et-securite-privee-narcotrafic-v1',
+      'fauvergue-envisager-drones-ia-reconnaissance-faciale-narcotrafic-v1',
+      'fauvergue-examiner-minima-peine-narcotrafic-v1',
     ],
   },
   {
@@ -4448,10 +4451,11 @@ const additions = [
     theme: 'institutions',
     title: 'Faut-il interdire le port du voile dans l’espace public ?',
     terms: 'voile espace public libertés religieuses port interdiction',
-    versions: [
-      'platret-interdiction-voile-espace-public-v1',
-      'fauvergue-appliquer-interdiction-dissimuler-visage-espace-public-v1',
-    ],
+    versions: ['platret-interdiction-voile-espace-public-v1'],
+    relatedByVersion: {
+      'fauvergue-appliquer-interdiction-dissimuler-visage-espace-public-v1':
+        'Fauvergue demande d’appliquer la règle en vigueur sur la dissimulation du visage. Il cite le voile intégral comme exemple.',
+    },
   },
   {
     id: 'travail-automatisation-intelligence-artificielle',
@@ -9301,7 +9305,7 @@ const additionalAnswers: Record<string, string[]> = {
   ],
   'retraites-organisation-regimes-solidarite': [
     'mourguy-udg-unifier-calcul-pensions-vingt-quatre-derniers-mois-v1',
-    'mourguy-udg-envisager-retraite-points-plutot-annuites-v1',
+    'mourguy-udg-envisager-retraite-points-plutot-annuites-v2',
     'mourguy-udg-dix-dernieres-annees-calcul-pension-v2',
     'attal-u2p-pilotage-retraites-base-partenaires-sociaux-v1',
     'philippe-confier-la-gestion-des-retraites-aux-partenaires-sociaux-apres-le-retour-a-lequ-v1',
@@ -10675,6 +10679,10 @@ const coalitionComplements: Record<string, Record<string, string>> = {
 };
 
 const scopedComplements: Record<string, Record<string, string>> = {
+  'numerique-videosurveillance': {
+    'fauvergue-envisager-drones-ia-reconnaissance-faciale-narcotrafic-v1':
+      'La tribune envisage ces outils pour lutter contre le narcotrafic. Elle ne précise pas les conditions de leur autorisation.',
+  },
   'securite-violences-intrafamiliales': {
     'branco-voie-etendre-pharos-violences-intrafamiliales-sexuelles-v1':
       'La proposition étend le signalement à Pharos. La prise en charge après le signalement reste à documenter.',
@@ -11528,6 +11536,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le texte porte sur les transactions financières. Il ne décrit pas le régime des placements des ménages.',
   },
   'securite-police-et-controle': {
+    'fauvergue-coordonner-polices-et-securite-privee-narcotrafic-v1':
+      'La tribune demande une coordination des acteurs de la sécurité contre le narcotrafic. Elle ne détaille pas leurs missions respectives.',
     'lisnard-figaro-preserver-droit-manifester-lors-du-maintien-ordre-v1':
       'Le passage précise le périmètre des interventions souhaitées. Il ne fixe ni doctrine opérationnelle ni nouveau mode de contrôle des forces de l’ordre.',
     'villepin-backseat-laisser-manifestants-se-disperser-librement-v1':
@@ -11834,6 +11844,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'La disposition accompagne la conversion des territoires touristiques de montagne.',
   },
   'fiscalite-regulation-bancaire-financiere': {
+    'mourguy-udg-informer-citoyens-fonctionnement-marches-financiers-v1':
+      'Le programme vise l’information des citoyens sur les marchés. Il ne précise aucune règle de surveillance ou de fonctionnement des marchés.',
     'tondelier-sante-environnementale-comptabilite-care-et-dividendes-v1':
       'Le texte vise la comptabilité des entreprises.',
   },
@@ -12056,6 +12068,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'La proposition concerne la transformation du bois et les filières forestières. Le passage ne chiffre pas d’effet sur le stockage de carbone.',
   },
   'securite-detention-et-peines': {
+    'fauvergue-examiner-minima-peine-narcotrafic-v1':
+      'La tribune invite à examiner des minima de peine. Elle ne fixe ni seuil ni règle d’exécution.',
     'hatchikian-prescription-crimes-sexuels-mineurs-v1':
       'Le texte n’explique pas l’articulation entre l’absence de prescription et le délai de quarante ans.',
   },
@@ -12152,6 +12166,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'L’exonération annoncée vise les médecins retraités qui reprennent une activité.',
   },
   'social-handicap-et-autonomie': {
+    'mourguy-udg-retirer-point-stationnement-place-handicap-v1':
+      'La mesure vise le respect des places de stationnement réservées aux personnes handicapées.',
     'riner-priorite-accompagnement-handicap-v1':
       'Le texte fixe une priorité d’accompagnement. Les aides et leurs conditions restent à préciser.',
     'zemmour-septembre-investir-robotique-aide-personnes-agees-v1':

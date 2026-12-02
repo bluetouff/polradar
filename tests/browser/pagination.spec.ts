@@ -334,3 +334,21 @@ test('la relecture du programme Mourguy et les deux bases de calcul des pensions
     sources.getByRole('link', { name: /Pourquoi je suis candidat/ }),
   ).toBeVisible();
 });
+
+test('la règle sur la dissimulation du visage reste un complément à la question sur le port du voile', async ({
+  page,
+}) => {
+  await page.goto(
+    '/comparer/#comparaison?question=institutions-voile-espace-public&c=fauvergue,platret',
+  );
+  const card = page.locator('#comparaison-fauvergue');
+  await expect(card).toContainText('Compléments documentaires');
+  await expect(card).toContainText(
+    'la règle en vigueur sur la dissimulation du visage',
+  );
+  await expect(
+    card.locator(
+      'a[href^="/mesures/fauvergue-appliquer-interdiction-dissimuler-visage-espace-public/"]',
+    ),
+  ).toBeVisible();
+});
