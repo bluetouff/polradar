@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import { measureById } from '../../lib/data';
+import { measureAliases } from '../../lib/measure-aliases.mjs';
+
+const id = measureAliases.get(
+  'roussel-campagne-conditionner-locations-touristiques-compensation-surface',
+)!;
+const measure = measureById(id);
+const destination = `/mesures/${id}/`;
+---
+
+<Base
+  title={measure.title}
+  description="Les deux passages et leurs sources sont accessibles sur la même fiche."
+  canonicalPath={destination}
+  section="/mesures/"
+  noindex
+>
+  <meta slot="head" http-equiv="refresh" content={`0;url=${destination}`} />
+  <h1>{measure.title}</h1>
+  <p>
+    <a href={destination}>Consulter la proposition et ses sources</a>
+  </p>
+</Base>

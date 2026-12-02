@@ -11,6 +11,7 @@ SITE = "https://polradar.fr"
 GITHUB = "https://api.github.com/repos/bluetouff/polradar"
 SHA = re.compile(r"[a-f0-9]{40}")
 LIMIT = 3 * 1024 * 1024
+SURFACE_LIMITS_MIB = {"api/corpus.json": 64, "api/recherche.json": 24}
 SURFACES = (
     "index.html", "statistiques/index.html", "recherche/index.html", "comparer/index.html",
     "sondages/index.html", "api/corpus.json", "api/recherche.json", "api/exports-v1.json",
@@ -165,7 +166,7 @@ def verify_surfaces(marker, counts):
         with opener.open(Request(url, headers={"Cache-Control": "no-cache"}), timeout=15) as response:
             if response.status != 200 or response.geturl() != url:
                 raise ValueError(f"Surface publique indisponible : {path}")
-            limit = (64 if path == "api/corpus.json" else 10) * 1024 * 1024
+            limit = SURFACE_LIMITS_MIB.get(path, 10) * 1024 * 1024
             raw = response.read(limit + 1)
             if len(raw) > limit:
                 raise ValueError(f"Surface trop volumineuse : {path}")

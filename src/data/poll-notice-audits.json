@@ -4070,5 +4070,83 @@
     "evidencePages": [3, 4, 8, 9, 10, 11, 13, 14, 17, 18, 19, 20],
     "reason": "YouGov mesure des opinions sur la présidentielle, des préférences sur les primaires et la confiance accordée aux chaînes d’information. La notice ne mesure pas d’intentions de vote.",
     "outsideSeries": true
+  },
+  "2431": {
+    "number": "10405",
+    "checked": "2026-12-02",
+    "sha256": "ac0a402d915d2455f54a73931b2754e88fda3d45f741e06ee8bc78657cba02f4",
+    "pages": [9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22],
+    "scenarios": [
+      {
+        "id": "ifop-2026-12-01-10405-p9",
+        "page": 9
+      },
+      {
+        "id": "ifop-2026-12-01-10405-p10",
+        "page": 10
+      },
+      {
+        "id": "ifop-2026-12-01-10405-p12",
+        "page": 12
+      },
+      {
+        "id": "ifop-2026-12-01-10405-p13",
+        "page": 13
+      },
+      {
+        "id": "ifop-2026-12-01-10405-p14",
+        "page": 14
+      },
+      {
+        "id": "ifop-2026-12-01-10405-p15",
+        "page": 15
+      },
+      {
+        "id": "ifop-2026-12-01-10405-p16",
+        "page": 16
+      },
+      {
+        "id": "ifop-2026-12-01-10405-p17",
+        "page": 17
+      },
+      {
+        "id": "ifop-2026-12-01-10405-p18",
+        "page": 18
+      },
+      {
+        "id": "ifop-2026-12-01-10405-p19",
+        "page": 19
+      },
+      {
+        "id": "ifop-2026-12-01-10405-p20",
+        "page": 20
+      },
+      {
+        "id": "ifop-2026-12-01-10405-p21",
+        "page": 21
+      },
+      {
+        "id": "ifop-2026-12-01-10405-p22",
+        "page": 22
+      }
+    ],
+    "reason": "Sept hypothèses de premier tour et six duels de second tour. Les scores concordent avec le rapport Ifop. La notice livre l’effectif utile, les marges et les effectifs hors exprimés pour chaque hypothèse.",
+    "evidencePages": [
+      2, 3, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22
+    ]
+  },
+  "2432": {
+    "number": "10406",
+    "checked": "2026-12-02",
+    "sha256": "081a8d77aaa4fcde4c6f5ada10ffa02f233d725dfc44a33fa6d188620a14819b",
+    "pages": [10],
+    "scenarios": [
+      {
+        "id": "opinionway-2026-12-02-10406-p10",
+        "page": 10
+      }
+    ],
+    "reason": "Une hypothèse nationale de premier tour. Les scores et la part sans intention reprennent la colonne « Publié ». Le rapport OpinionWay détaille les sous-groupes par religion.",
+    "evidencePages": [2, 3, 4, 5, 10]
   }
 }

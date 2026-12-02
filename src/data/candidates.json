@@ -414,8 +414,8 @@
     "name": "Raphaël Glucksmann",
     "party": "Place publique · PS",
     "color": "#df9bb0",
-    "status": "Désignée par une primaire",
-    "note": "Désigné en octobre. Premier livret écologique présenté le 9 novembre.",
+    "status": "Désigné par une primaire",
+    "note": "Raphaël Glucksmann a été désigné candidat de la gauche socialiste et démocratique dès le premier tour de la primaire, le 11 octobre 2026. Il a présenté un premier livret écologique le 9 novembre.",
     "statusSource": "pp-primary",
     "programmeReview": {
       "checked": "2026-11-26",
@@ -908,7 +908,9 @@
         "polony-cahier-doleances",
         "polony-declaration",
         "polony-programme-handicap-2027",
-        "polony-programme-outre-mer-2027"
+        "polony-programme-outre-mer-2027",
+        "polony-projet-medecin",
+        "polony-projet-paysans"
       ]
     },
     "biography": [
@@ -1030,9 +1032,9 @@
     "name": "Fabien Roussel",
     "party": "Parti communiste français",
     "color": "#dc9594",
-    "status": "Investie par son parti",
+    "status": "Investi par son parti",
     "note": "Investi par le PCF en septembre, Fabien Roussel veut recruter dans les services publics et relever de 10 % le point d’indice des fonctionnaires dès le début du mandat.",
-    "statusSource": "pcf-status",
+    "statusSource": "pcf-investiture-roussel-20260906",
     "programmeReview": {
       "checked": "2026-11-24",
       "sources": [
@@ -1138,8 +1140,8 @@
     "party": "Les Écologistes",
     "color": "#8ec79b",
     "status": "Candidate en attente du vote des adhérents",
-    "note": "Marine Tondelier a confirmé sa candidature le 19 novembre. Les adhérents écologistes doivent décider de leur stratégie présidentielle du 10 au 13 décembre 2026.",
-    "statusSource": "tondelier-maintien-novembre",
+    "note": "Le projet d’accord présenté le 30 novembre 2026 par Les Écologistes et La France insoumise prévoit un soutien à la candidature de Jean-Luc Mélenchon. Les adhérents écologistes sont appelés à se prononcer du 10 au 13 décembre.",
+    "statusSource": "lfi-communique-projet-coalition-20261130",
     "biography": [
       {
         "text": "Marine Tondelier siège au conseil régional des Hauts-de-France. Elle est secrétaire nationale des Écologistes.",
@@ -1272,5 +1274,52 @@
         }
       }
     ]
+  },
+  {
+    "id": "fauvergue",
+    "name": "Jean-Michel Fauvergue",
+    "party": "Affiliation non renseignée",
+    "color": "#8fa7b8",
+    "status": "Déclarée",
+    "note": "Jean-Michel Fauvergue a confirmé sa candidature à la présidentielle de 2027 sur Europe 1 le 25 octobre 2025. Les évolutions de sa campagne depuis cette déclaration restent à documenter.",
+    "statusSource": "fauvergue-europe1-declaration-20251025",
+    "biography": [
+      {
+        "text": "Jean-Michel Fauvergue a dirigé le RAID, unité d’intervention de la Police nationale.",
+        "reference": {
+          "sourceId": "fauvergue-europe1-declaration-20251025",
+          "locator": "Présentation de l’invité par Europe 1, à partir de 00:28."
+        }
+      },
+      {
+        "text": "Il a été député de la 8ᵉ circonscription de Seine-et-Marne sous la XVe législature, qui s’est achevée en 2022.",
+        "reference": {
+          "sourceId": "parcours-fauvergue-assemblee",
+          "locator": "En-tête de la fiche du mandat et date de fin de la XVe législature."
+        }
+      }
+    ]
+  },
+  {
+    "id": "tonin",
+    "name": "Dominique Tonin",
+    "party": "Totale Démocratie",
+    "color": "#8fa7b8",
+    "status": "Déclarée",
+    "note": "Le site de Totale Démocratie présente Dominique Tonin comme candidat à l’élection présidentielle de 2027. La page ne précise pas la date de déclaration.",
+    "statusSource": "tonin-totale-democratie-candidature-2027",
+    "biography": [
+      {
+        "text": "Dominique Tonin a fondé le mouvement Totale Démocratie. Il se présente comme entrepreneur et retraité de la Police nationale.",
+        "reference": {
+          "sourceId": "tonin-totale-democratie-candidature-2027",
+          "locator": "Section « Qui est Dominique TONIN ? »"
+        }
+      }
+    ],
+    "programmeReview": {
+      "checked": "2026-12-02",
+      "sources": ["tonin-totale-democratie-programme-2027"]
+    }
   }
 ]
