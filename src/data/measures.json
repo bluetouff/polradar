@@ -45479,7 +45479,7 @@
     "parentId": "philippe-climat",
     "candidate": "philippe",
     "theme": "climat",
-    "revision": 2,
+    "revision": 3,
     "title": "Accorder la même aide à l’achat d’une voiture électrique neuve ou d’occasion",
     "description": "Édouard Philippe propose la même aide à l’achat d’une voiture électrique d’occasion que pour une voiture neuve. Ce passage du volet Énergie ne fixe pas de montant pour cette aide.",
     "beneficiaries": null,
@@ -45491,7 +45491,13 @@
       {
         "sourceId": "philippe-programme-5",
         "locator": "Question sur l’aide à l’achat d’une voiture électrique, première phrase",
-        "fragment": ":~:text=la%20m%C3%AAme%20aide%20pour%20l%E2%80%99achat%20d%E2%80%99une%20voiture%20%C3%A9lectrique%20d%E2%80%99occasion"
+        "fragment": ":~:text=la%20m%C3%AAme%20aide%20pour%20l%E2%80%99achat%20d%E2%80%99une%20voiture%20%C3%A9lectrique%20d%E2%80%99occasion",
+        "fact": {
+          "label": "Aide à l’achat d’une voiture électrique d’occasion",
+          "subject": "voiture électrique d’occasion",
+          "value": "la même aide",
+          "basis": "Le niveau annoncé est identique à celui de l’aide à l’achat d’une voiture électrique neuve."
+        }
       },
       {
         "sourceId": "philippe-programme-1",
@@ -104672,15 +104678,35 @@
     "parentId": "lisnard-economies-premiere-annee-regime-dossier",
     "candidate": "lisnard",
     "theme": "fiscalite",
-    "revision": 1,
+    "revision": 2,
     "title": "Baisser de 9,2 % à 6,6 % la CSG sur les revenus d’activité",
-    "description": "David Lisnard annonce ce taux pour les revenus d’activité afin d’augmenter les revenus nets. L’entretien ne définit pas les paramètres complets d’application.",
+    "description": "David Lisnard propose de faire passer la CSG sur les revenus d’activité de 9,2 % à 6,6 %. Le compte rendu publié par Nouvelle Énergie le 13 novembre reprend cette proposition du DLive du 10 novembre. Les conditions complètes d’application restent à préciser.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
-    "metrics": [],
+    "metrics": [
+      {
+        "key": "csg-revenus-activite-reference",
+        "label": "Taux de CSG sur les revenus d’activité pris comme point de départ",
+        "value": 9.2,
+        "unit": "%",
+        "sourceId": "lisnard-dlive-recap-2026-11-13"
+      },
+      {
+        "key": "csg-revenus-activite-cible",
+        "label": "Taux de CSG proposé sur les revenus d’activité",
+        "value": 6.6,
+        "unit": "%",
+        "sourceId": "lisnard-dlive-recap-2026-11-13"
+      }
+    ],
     "amounts": [],
     "sourceRefs": [
+      {
+        "sourceId": "lisnard-dlive-recap-2026-11-13",
+        "locator": "Section sur le pouvoir d’achat, la fiscalité et les retraites, paragraphe sur la baisse de la CSG pendant le DLive du 10 novembre.",
+        "fragment": ":~:text=de%209%2C2%20%25%20%C3%A0%206%2C6%20%25"
+      },
       {
         "sourceId": "lisnard-interview-cnews-octobre-2026",
         "locator": "Pouvoir d’achat",
@@ -104689,7 +104715,7 @@
     ],
     "scope": "campagne",
     "edition": "Entretien Objectif Élysée 2027 du 27 octobre 2026",
-    "checked": "2026-11-26"
+    "checked": "2026-12-02"
   },
   {
     "id": "lisnard-etablir-budgets-a-partir-de-zero",
@@ -109540,15 +109566,28 @@
     "parentId": "lisnard-climat-autoriser-ntg",
     "candidate": "lisnard",
     "theme": "climat",
-    "revision": 1,
+    "revision": 2,
     "beneficiaries": null,
     "timing": null,
     "financing": null,
-    "metrics": [],
+    "metrics": [
+      {
+        "key": "reacteurs-duree-exploitation-maximale",
+        "label": "Limite de durée d’exploitation proposée pour les réacteurs existants, sous contrôle de sûreté nucléaire",
+        "value": 60,
+        "unit": "ans",
+        "sourceId": "lisnard-entretien-ecologie-2026"
+      }
+    ],
     "amounts": [],
     "title": "Prolonger les réacteurs nucléaires jusqu’à 60 ans",
-    "description": "La prolongation est l’un des axes d’investissement nucléaire de Nouvelle Énergie.",
+    "description": "La prolongation est un axe du volet nucléaire de Nouvelle Énergie. Dans l’entretien sur l’énergie publié le 27 octobre, David Lisnard propose de prolonger les centrales existantes jusqu’à 60 ans sous le contrôle de l’autorité de sûreté nucléaire.",
     "sourceRefs": [
+      {
+        "sourceId": "lisnard-entretien-ecologie-2026",
+        "locator": "Section sur le nucléaire et l’hydroélectricité, deuxième paragraphe, durée pour les centrales existantes et contrôle de sûreté.",
+        "fragment": ":~:text=prolonger%20les%20centrales%20existantes%20jusqu%E2%80%99%C3%A0%2060%20ans"
+      },
       {
         "sourceId": "lisnard-civique",
         "locator": "Volet bas carbone, production nucléaire."
@@ -109557,7 +109596,7 @@
     "scope": "parti",
     "edition": "Projet de Nouvelle Énergie pour 2027",
     "partyAuthor": "Nouvelle Énergie",
-    "checked": "2026-11-26"
+    "checked": "2026-12-02"
   },
   {
     "id": "lisnard-nouveaux-epr-et-mini-reacteurs",
@@ -124010,7 +124049,7 @@
     "parentId": "lepen-retraites-2027",
     "candidate": "lepen",
     "theme": "retraites",
-    "revision": 1,
+    "revision": 2,
     "title": "Conserver le dispositif des carrières longues quand il est plus favorable",
     "description": "La candidate veut permettre de conserver le dispositif des carrières longues quand il est plus favorable que le calcul proposé à partir de l’âge du premier emploi. Le texte rapproche le début de carrière précoce et l’exercice d’un métier pénible.",
     "beneficiaries": null,
@@ -124022,7 +124061,13 @@
       {
         "sourceId": "lepen-retraites-document-24-novembre",
         "locator": "Le premier emploi devient un critère pour calculer votre retraite",
-        "fragment": ":~:text=lorsqu%E2%80%99il%20est%20plus%20favorable"
+        "fragment": ":~:text=lorsqu%E2%80%99il%20est%20plus%20favorable",
+        "fact": {
+          "label": "Condition de maintien du dispositif des carrières longues",
+          "subject": "carrières longues",
+          "value": "lorsqu’il est plus favorable",
+          "basis": "Le texte compare ce dispositif avec le calcul qui prend en compte l’âge du premier emploi."
+        }
       }
     ],
     "scope": "campagne",
@@ -126066,7 +126111,7 @@
     "parentId": "lepen-campagne-2027-institutions",
     "candidate": "lepen",
     "theme": "institutions",
-    "revision": 1,
+    "revision": 2,
     "title": "Laisser les communes choisir d’adhérer à une intercommunalité",
     "description": "Dans sa lettre aux maires, Marine Le Pen propose que les communes puissent choisir leur adhésion à une intercommunalité. La lettre laisse à préciser le transfert des compétences et les règles de sortie.",
     "beneficiaries": null,
@@ -126078,7 +126123,12 @@
       {
         "sourceId": "lepen-lettre-maires-novembre-2026",
         "locator": "Page 1, premier point, sur la liberté des communes.",
-        "fragment": "page=1"
+        "fragment": "page=1",
+        "fact": {
+          "label": "Liberté prévue au premier point de la lettre aux maires",
+          "subject": "intercommunalité",
+          "value": "adhésion facultative des communes"
+        }
       }
     ],
     "scope": "campagne",
@@ -163257,24 +163307,32 @@
     "candidate": "glucksmann",
     "theme": "travail",
     "parentId": "place-publique-alimentation-revenus",
-    "revision": 1,
+    "revision": 2,
     "title": "Renforcer la représentation des salariés dans les conseils d’administration à partir de 100 salariés",
     "description": "Le projet fixe ce seuil pour une présence accrue des représentants du personnel. Le passage ne précise pas le nombre de sièges.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
-    "metrics": [],
+    "metrics": [
+      {
+        "key": "seuil-effectif-representation-conseil-administration",
+        "label": "Effectif à partir duquel la représentation des salariés serait renforcée dans les conseils d’administration",
+        "value": 100,
+        "unit": "salariés",
+        "sourceId": "place-publique-acte-i-pdf-officiel"
+      }
+    ],
     "amounts": [],
     "sourceRefs": [
       {
         "sourceId": "place-publique-acte-i-pdf-officiel",
-        "locator": "Page 41, Chantier 17, Économie sociale et solidaire.",
+        "locator": "Page 41, chantier 17 sur la démocratisation du travail, proposition relative aux représentants des salariés dans les conseils d’administration.",
         "fragment": "page=41"
       }
     ],
     "scope": "parti",
     "edition": "Place publique · L’Acte I (2025)",
-    "checked": "2026-11-28",
+    "checked": "2026-12-02",
     "partyAuthor": "Place publique"
   },
   {
@@ -273990,9 +274048,9 @@
     "candidate": "lisnard",
     "theme": "education",
     "parentId": "lisnard-education-financement",
-    "revision": 1,
+    "revision": 2,
     "title": "Évaluer les élèves en CM2, en sixième et en troisième",
-    "description": "David Lisnard propose des examens d’évaluation à ces trois étapes de la scolarité. Il ne précise ni les épreuves ni l’usage des résultats pour le passage en classe supérieure.",
+    "description": "David Lisnard propose une évaluation en CM2 à l’école primaire, puis des évaluations en sixième et en troisième au collège. L’entretien ne précise ni les épreuves ni l’usage des résultats pour le passage en classe supérieure.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
@@ -274000,13 +274058,17 @@
     "amounts": [],
     "sourceRefs": [
       {
+        "sourceId": "lisnard-entretien-destinee-education",
+        "locator": "À la fin de la page, ouvrir la vidéo du podcast « Destinée » avec Anne Coffinier. De 21 min 00 s à 21 min 11 s, David Lisnard indique les trois niveaux concernés."
+      },
+      {
         "sourceId": "lisnard-evaluations-cm2-sixieme-troisieme-video",
         "locator": "21 min 00 s à 21 min 11 s · niveaux auxquels le candidat prévoit des évaluations."
       }
     ],
     "scope": "campagne",
     "edition": "Destinée · Entretien de David Lisnard avec Anne Coffinier",
-    "checked": "2026-11-30"
+    "checked": "2026-12-02"
   },
   {
     "id": "lisnard-retablir-notes-chiffrees-ecole",
@@ -277026,5 +277088,38 @@
     "edition": "Projet de coalition soumis au vote des adhérents écologistes du 10 au 13 décembre 2026",
     "checked": "2026-12-01",
     "partyAuthor": "La France insoumise et Les Écologistes"
+  },
+  {
+    "id": "place-publique-doubler-budget-horizon-europe",
+    "parentId": "glucksmann-parti-2027-europe",
+    "candidate": "glucksmann",
+    "theme": "europe",
+    "revision": 1,
+    "title": "Doubler le budget du programme de recherche Horizon Europe",
+    "description": "Place publique propose de multiplier par deux le budget d’Horizon Europe. L’Acte I cite le financement d’infrastructures de recherche, notamment en intelligence artificielle et en quantique, et un soutien accru aux collaborations entre universités européennes. Le passage ne donne ni montant en euros ni calendrier.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [
+      {
+        "key": "multiplicateur-budget-horizon-europe",
+        "label": "Facteur proposé pour le budget du programme de recherche Horizon Europe",
+        "value": 2,
+        "unit": "fois",
+        "sourceId": "place-publique-acte-i-pdf-officiel"
+      }
+    ],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "place-publique-acte-i-pdf-officiel",
+        "locator": "Page 24, chantier 9 consacré à la science et à la recherche, proposition sur le budget d’Horizon Europe.",
+        "fragment": "page=24"
+      }
+    ],
+    "scope": "parti",
+    "edition": "Place publique · L’Acte I (2025)",
+    "checked": "2026-12-02",
+    "partyAuthor": "Place publique"
   }
 ]

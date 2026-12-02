@@ -82,6 +82,64 @@ func TestPublishedCollectiveProgrammeAttribution(t *testing.T) {
 	}
 }
 
+func TestPublishedNamedCollectiveProgramme(t *testing.T) {
+	data := publishedStore(t)
+	c, err := data.load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	const sourceID = "place-publique-acte-i-pdf-officiel"
+	if _, ok := c.bySource[sourceID]; !ok {
+		t.Skip("édition antérieure à l’Acte I de Place publique")
+	}
+	h := handler(data, openUsage(t.TempDir(), time.Now()))
+	for _, question := range []string{
+		"Dans l’Acte I de Place publique, quel plafonnement du crédit d’impôt recherche est prévu ?",
+		"Que prévoit Place publique dans son Acte I sur le plafonnement du crédit d’impôt recherche ?",
+		"Pour quelles entreprises Place publique prévoit-il un plafonnement du crédit d’impôt recherche dans l’Acte I ?",
+	} {
+		t.Run(question, func(t *testing.T) {
+			answer := answerThroughTransports(t, h, question, c.commit)
+			expectComparisonFields(t, answer.Data, map[string]any{
+				"/etat":                     "documente",
+				"/resultats/0/id":           "place-publique-plafonner-credit-impot-recherche-grands-groupes",
+				"/resultats/0/auteur":       "Place publique",
+				"/resultats/0/statut":       "parti",
+				"/resultats/0/sources/0/id": sourceID,
+			})
+			if _, named := answerAt(answer.Data, "/resultats/0/candidatureAssociee"); named {
+				t.Fatal("texte collectif présenté comme un engagement personnel")
+			}
+		})
+	}
+	for _, question := range []string{
+		"Que prévoit Place publique dans son Acte II sur le plafonnement du crédit d’impôt recherche ?",
+		"Selon l’Acte I du Parti socialiste, quel plafonnement du crédit d’impôt recherche est prévu ?",
+	} {
+		t.Run(question, func(t *testing.T) {
+			answer := answerThroughTransports(t, h, question, c.commit)
+			expectComparisonFields(t, answer.Data, map[string]any{"/etat": "sans-resultat"})
+		})
+	}
+	if _, exists := c.byID["place-publique-doubler-budget-horizon-europe"]; exists {
+		for _, row := range []struct{ question, id, value, page string }{
+			{"Quel facteur Place publique prévoit-il pour le budget d’Horizon Europe dans son Acte I ?", "place-publique-doubler-budget-horizon-europe", "2 fois", "24"},
+			{"À partir de combien de salariés l’Acte I de Place publique prévoit-il de renforcer la représentation dans les conseils d’administration ?", "place-publique-administrateurs-salaries-des-100", "100 salariés", "41"},
+		} {
+			t.Run(row.id, func(t *testing.T) {
+				answer := answerThroughTransports(t, h, row.question, c.commit)
+				expectComparisonFields(t, answer.Data, map[string]any{
+					"/etat":                                 "documente",
+					"/resultats/0/id":                       row.id,
+					"/resultats/0/auteur":                   "Place publique",
+					"/resultats/0/chiffres/0/valeurCitable": row.value,
+					"/resultats/0/chiffres/0/urlSource":     c.bySource[sourceID].URL + "#page=" + row.page,
+				})
+			})
+		}
+	}
+}
+
 func TestPublishedCoalitionProjectAttribution(t *testing.T) {
 	data := publishedStore(t)
 	c, err := data.load()

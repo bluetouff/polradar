@@ -73,6 +73,40 @@ func TestPublishedProgrammeMetricQuestions(t *testing.T) {
 	}
 }
 
+func TestPublishedProgrammeAnnualRespite(t *testing.T) {
+	data := publishedStore(t)
+	c, err := data.load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	const id = "philippe-garantir-quinze-jours-de-repit-par-an-aux-aidants-les-plus-sollicites"
+	if _, ok := c.byID[id]; !ok {
+		t.Skip("édition antérieure à la proposition de répit")
+	}
+	h := handler(data, openUsage(t.TempDir(), time.Now()))
+	answer := answerThroughTransports(t, h, "Combien de jours de répit par an Édouard Philippe propose-t-il pour les proches aidants les plus sollicités ?", c.commit)
+	expectComparisonFields(t, answer.Data, map[string]any{
+		"/etat":                                 "documente",
+		"/resultats/0/id":                       id,
+		"/resultats/0/chiffres/0/valeur":        "15",
+		"/resultats/0/chiffres/0/unite":         "jours/an",
+		"/resultats/0/chiffres/0/valeurCitable": "15 jours par an",
+		"/resultats/0/chiffres/0/urlSource":     "https://www.edouardphilippe.fr/programme/handicap",
+	})
+	if _, ok := answerAt(answer.Data, "/resultats/0/chiffres/1"); ok {
+		t.Fatal("chiffre supplémentaire non demandé")
+	}
+	people, topic := c.answerCandidates(normalize("Combien de jours de répit par mois Édouard Philippe propose-t-il pour les proches aidants les plus sollicités ?"))
+	if len(people) != 1 {
+		t.Fatal("une candidature attendue")
+	}
+	result := newDocumentaryAnswer("proposition")
+	c.answerProgrammeMetrics(&result, people[0], topic)
+	if len(result.Results) != 0 {
+		t.Fatal("chiffre annuel présenté avec une périodicité mensuelle")
+	}
+}
+
 func TestPublishedStructuredProgrammeFacts(t *testing.T) {
 	data := publishedStore(t)
 	c, err := data.load()

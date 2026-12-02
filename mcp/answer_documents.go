@@ -84,7 +84,15 @@ func (c *snapshot) measureAnswer(m measure) answerItem {
 		item.Date, item.Kind = m.Checked, "consultation"
 	}
 	for _, ref := range m.SourceRefs {
-		item.addSource(c.answerCitation(ref))
+		source := c.answerCitation(ref)
+		item.addSource(source)
+		if ref.Fact == nil || len(item.Facts) == answerFactLimit {
+			continue
+		}
+		fact := ref.documentedFact(source.URL)
+		if fact != nil && answerFactURL(*fact, item.Sources) == fact.URLSource {
+			item.Facts = append(item.Facts, *fact)
+		}
 	}
 	for _, group := range [][]json.RawMessage{m.Metrics, m.Amounts} {
 		for _, raw := range group {
@@ -276,15 +284,17 @@ func (c *snapshot) answerProposals(result *documentaryAnswer, question, topic st
 		return nil
 	}
 	refinedTopic := naturalProgrammeTopic(topic, "")
-	if refinedTopic == topic {
-		return nil
+	if refinedTopic != topic {
+		if found, err := c.answerCandidateQuestion(result, refinedTopic, person); found || err != nil {
+			return err
+		}
+		if refinedWords := programmeWords(refinedTopic); refinedWords != words {
+			if err := c.answerRefinedProgramme(result, person, refinedWords, ""); err != nil || result.State != "sans-resultat" {
+				return err
+			}
+		}
 	}
-	if found, err := c.answerCandidateQuestion(result, refinedTopic, person); found || err != nil {
-		return err
-	}
-	if refinedWords := programmeWords(refinedTopic); refinedWords != words {
-		return c.answerRefinedProgramme(result, person, refinedWords, "")
-	}
+	c.answerProgrammePassage(result, person, topic)
 	return nil
 }
 

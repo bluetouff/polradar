@@ -53,7 +53,22 @@ type reference struct {
 	SourceID string `json:"sourceId"`
 	Locator  string `json:"locator"`
 	Fragment string `json:"fragment,omitempty"`
+	Fact     *struct {
+		Label, Value, Basis, Subject string
+	} `json:"fact,omitempty"`
 }
+
+func (ref reference) documentedFact(link string) *answerFact {
+	fact := ref.Fact
+	if fact == nil || fact.Label == "" || fact.Value == "" || ref.SourceID == "" || ref.Locator == "" || answerDocumentURL(link) == "" {
+		return nil
+	}
+	return &answerFact{
+		Label: fact.Label, Value: fact.Value, Basis: fact.Basis,
+		SourceID: ref.SourceID, ValeurCitable: fact.Value, URLSource: link,
+	}
+}
+
 type documentAuthor struct {
 	Author  string `json:"author"`
 	Locator string `json:"locator"`
@@ -265,7 +280,11 @@ func (c *snapshot) cited(ref reference) map[string]any {
 	if ref.Fragment != "" {
 		link = strings.SplitN(link, "#", 2)[0] + "#" + ref.Fragment
 	}
-	return map[string]any{"id": s.ID, "document": s.Title, "url": link, "passage": ref.Locator, "publication": s.Published, "anneePublication": s.PublishedYear, "justificatifPublication": s.PublicationReference, "consultation": s.Checked}
+	citation := map[string]any{"id": s.ID, "document": s.Title, "url": link, "passage": ref.Locator, "publication": s.Published, "anneePublication": s.PublishedYear, "justificatifPublication": s.PublicationReference, "consultation": s.Checked}
+	if fact := ref.documentedFact(link); fact != nil {
+		citation["fait"] = fact
+	}
+	return citation
 }
 
 func measureURL(id string, version int) string {

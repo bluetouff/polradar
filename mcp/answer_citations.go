@@ -24,12 +24,32 @@ func answerFactURL(fact answerFact, sources []answerSource) string {
 		if fact.SourceID != source.ID || answerDocumentURL(source.URL) == "" {
 			continue
 		}
+		if fact.URLSource != "" {
+			if fact.URLSource == source.URL {
+				return source.URL
+			}
+			continue
+		}
 		if citedURL != "" && citedURL != source.URL {
 			return ""
 		}
 		citedURL = source.URL
 	}
 	return citedURL
+}
+
+func answerExpandedUnit(unit string) string {
+	numerator, denominator, ok := strings.Cut(unit, "/")
+	numerator = strings.TrimSpace(numerator)
+	if !ok || numerator == "" {
+		return unit
+	}
+	switch denominator = strings.TrimSpace(denominator); denominator {
+	case "an", "mois", "trimestre", "semaine", "jour", "heure", "minute":
+		return numerator + " par " + denominator
+	default:
+		return unit
+	}
 }
 
 func answerCitationValue(fact answerFact) string {
@@ -60,7 +80,7 @@ func answerCitationValue(fact answerFact) string {
 		}
 		value = localized.String()
 	}
-	return value + " " + fact.Unit
+	return value + " " + answerExpandedUnit(fact.Unit)
 }
 
 func (answer *documentaryAnswer) bindFactCitations() {

@@ -197,6 +197,7 @@ function renderResult(
   }
   const proofs = rows(entry.sources).map((source, position) => ({
     id: text(source.id),
+    url: text(source.url),
     element: renderSource(source, `answer-source-${index}-${position}`),
   }));
   const figures = rows(entry.chiffres);
@@ -213,15 +214,21 @@ function renderResult(
         const dateValue = el('time', day);
         dateValue.dateTime = raw;
         value.append(dateValue);
-      } else value.textContent = [raw, unit].filter(Boolean).join(' ');
+      } else
+        value.textContent =
+          text(figure.valeurCitable) || [raw, unit].filter(Boolean).join(' ');
       reading.append(value);
       const context = [text(figure.periode), text(figure.base)]
         .filter(Boolean)
         .join(' · ');
       if (context) reading.append(el('span', context, 'answer-fact-context'));
       const sourceID = text(figure.sourceId);
+      const sourceURL = text(figure.urlSource);
       const references = sourceID
-        ? proofs.filter(({ id }) => id === sourceID)
+        ? proofs.filter(
+            ({ id, url }) =>
+              id === sourceID && (!sourceURL || url === sourceURL),
+          )
         : [];
       if (references.length === 1) {
         const proof = references[0].element;

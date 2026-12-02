@@ -588,3 +588,67 @@ test('la preuve d’une date ouvre la source associée sans réinitialiser la re
     360,
   );
 });
+
+test('un chiffre ouvre le bon passage quand un même document apparaît deux fois', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  const sourcePage = 'https://www.edouardphilippe.fr/programme/handicap';
+  await page.route('**/api/v1/reponse', (route) =>
+    route.fulfill({
+      json: {
+        donnees: {
+          etat: 'documente',
+          titre: 'Propositions documentées',
+          resultats: [
+            {
+              titre: 'Soutenir les aidants',
+              sources: [
+                {
+                  id: 'handicap',
+                  document: 'Droits des aidants',
+                  url: sourcePage + '#droits',
+                },
+                {
+                  id: 'handicap',
+                  document: 'Durée du répit',
+                  url: sourcePage + '#repit',
+                },
+              ],
+              chiffres: [
+                {
+                  libelle: 'Durée du répit',
+                  valeur: '15',
+                  unite: 'jours/an',
+                  valeurCitable: '15 jours par an',
+                  sourceId: 'handicap',
+                  urlSource: sourcePage + '#repit',
+                },
+              ],
+            },
+          ],
+        },
+      },
+    }),
+  );
+  await page.goto('/demander/');
+  const query = page.getByRole('searchbox');
+  await query.fill('Combien de jours de répit par an pour les aidants ?');
+  await query.press('Enter');
+  const panel = page.locator('#answer-panel');
+  await expect(
+    panel.getByText('15 jours par an', { exact: true }),
+  ).toBeVisible();
+  const proof = panel.getByRole('button', {
+    name: 'Voir la source : Durée du répit',
+  });
+  await proof.focus();
+  await proof.press('Enter');
+  await expect(panel.locator('#answer-source-0-1')).toBeFocused();
+  await expect(
+    panel.getByRole('link', { name: /Durée du répit/ }),
+  ).toHaveAttribute('href', sourcePage + '#repit');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
+  );
+});

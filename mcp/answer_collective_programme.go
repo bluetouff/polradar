@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/json"
 	"regexp"
+	"slices"
 	"strings"
 	"unicode/utf8"
 )
@@ -20,6 +21,7 @@ var collectiveProgrammeNames = []struct{ name, author string }{
 	{"parti du rassemblement national", "Rassemblement national"},
 	{"rassemblement national", "Rassemblement national"},
 	{"parti socialiste", "Parti socialiste"},
+	{"place publique", "Place publique"},
 	{"nouvelle energie", "Nouvelle Énergie"},
 	{"groupe rn", "Groupe Rassemblement national"},
 	{"parti rn", "Rassemblement national"},
@@ -32,6 +34,10 @@ const collectiveProposalVerb = `(?:propose|prevoit|defend|recommande|preconise)`
 var collectiveVerbFirst = regexp.MustCompile(`^(?:que|qu est ce que) ` + collectiveProposalVerb + ` `)
 var collectiveAuthorFirst = regexp.MustCompile(`^` + collectiveProposalVerb + `(?: (?:t )?(?:il|elle))?\b`)
 var collectiveDocumentSuffix = regexp.MustCompile(`^(.+) dans (?:le|la) (projet|programme) (?:du|des|de la|de l|de) (.+)$`)
+var collectiveActDocument = regexp.MustCompile(`\b(?:(?:dans|selon|d apres) )?(?:(?:l|son) )?(acte (?:[ivx]{1,5}|[1-9][0-9]?))\b`)
+var collectiveActOwner = regexp.MustCompile(`^(?:de|du|des) `)
+var collectiveInterrogation = regexp.MustCompile(`^(?:(?:a partir de|avec|de|par|pour|selon|sur) )?quel(?:le)?s? `)
+var collectiveActFraming = wordSet("acte categorie facteur modifier nombre chapitre section projet partir prevu prevue prevus prevues")
 
 const coalitionAuthor = "La France insoumise et Les Écologistes"
 const coalitionLFIName = `(?:lfi|(?:la )?france insoumise)`
@@ -64,6 +70,48 @@ func splitCollectiveProgrammeAuthor(text string) (author, rest string, found boo
 	return "", "", false
 }
 
+// A named act constrains both the signatory and the document searched.
+func collectiveActQuestion(topic string) (collectiveProgramme, bool) {
+	parts := collectiveActDocument.FindAllStringSubmatchIndex(topic, 2)
+	if len(parts) != 1 {
+		return collectiveProgramme{}, false
+	}
+	m := parts[0]
+	document := topic[m[2]:m[3]]
+	before, after := strings.TrimSpace(topic[:m[0]]), strings.TrimSpace(topic[m[1]:])
+	if prefix := collectiveActOwner.FindString(after); prefix != "" {
+		owner := strings.TrimPrefix(after, prefix)
+		if author, rest, found := splitCollectiveProgrammeAuthor(owner); found {
+			if other, joined := strings.CutPrefix(rest, "et "); joined {
+				if _, _, named := splitCollectiveProgrammeAuthor(other); named {
+					author = ""
+				}
+			}
+			return collectiveActSelection(author, document, before+" "+rest), true
+		}
+	}
+	question := strings.TrimSpace(before + " " + after)
+	if q, found := collectiveOrdinaryQuestion(question); found && q.document == "" {
+		act := collectiveActSelection(q.author, document, q.subject)
+		act.amount = q.amount
+		return act, true
+	}
+	if collectiveInterrogation.MatchString(question) {
+		for _, name := range collectiveProgrammeNames {
+			if lead, rest, found := strings.Cut(question, " "+name.name+" "); found && collectiveAuthorFirst.MatchString(rest) {
+				return collectiveActSelection(name.author, document, lead+" "+collectiveAuthorFirst.ReplaceAllString(rest, "")), true
+			}
+		}
+	}
+	return collectiveProgramme{}, false
+}
+
+func collectiveActSelection(author, document, subject string) collectiveProgramme {
+	terms := strings.Fields(programmeWords(subject))
+	terms = slices.DeleteFunc(terms, func(word string) bool { return collectiveActFraming[word] })
+	return collectiveProgramme{author: author, subject: strings.Join(terms, " "), document: document}
+}
+
 func collectiveProgrammeQuestion(topic string) (collectiveProgramme, bool) {
 	if match := collectiveCoalitionProject.FindStringSubmatch(topic); match != nil {
 		return collectiveProgramme{
@@ -72,6 +120,13 @@ func collectiveProgrammeQuestion(topic string) (collectiveProgramme, bool) {
 			document: "projet de protocole d accord",
 		}, true
 	}
+	if act, found := collectiveActQuestion(topic); found {
+		return act, true
+	}
+	return collectiveOrdinaryQuestion(topic)
+}
+
+func collectiveOrdinaryQuestion(topic string) (collectiveProgramme, bool) {
 	var q collectiveProgramme
 	switch {
 	case collectiveVerbFirst.MatchString(topic):
