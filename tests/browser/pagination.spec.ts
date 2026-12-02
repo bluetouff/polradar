@@ -300,10 +300,9 @@ test('la position de Fauvergue sur l’immigration de travail se retrouve avec s
   await expect(card).toContainText('Jean-Michel Fauvergue');
   await expect(card.locator(`a[href^="${path}"]`).first()).toBeVisible();
   await page.goto(path + '#sources');
+  const sources = page.locator('[aria-labelledby="sources"]');
   await expect(
-    page.locator(
-      '#sources a[href="https://www.dailymotion.com/video/x9so37a"]',
-    ),
+    sources.locator('a[href="https://www.dailymotion.com/video/x9so37a"]'),
   ).toBeVisible();
-  await expect(page.locator('#sources')).toContainText('17:32–17:42');
+  await expect(sources).toContainText('17:32–17:42');
 });
