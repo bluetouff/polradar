@@ -23089,15 +23089,21 @@
     "id": "lassalle-accord-mercosur-2026-dossier",
     "candidate": "lassalle",
     "theme": "europe",
-    "title": "Accord UE–Mercosur",
+    "title": "Union européenne et diplomatie",
     "scope": "orientation",
     "bullets": [
-      "Demander à la France d’exprimer son opposition à l’accord UE–Mercosur"
+      "Demander à la France d’exprimer son opposition à l’accord UE–Mercosur",
+      "Évoquer des discussions avec les deux parties au conflit israélo-palestinien",
+      "Préparer avec d’autres États une Europe des nations"
     ],
-    "sources": ["lassalle-retrouvailles-mercosur-2026"],
-    "edition": "Entretien publié sur la chaîne de Jean Lassalle, 7 novembre 2026",
+    "sources": [
+      "lassalle-retrouvailles-mercosur-2026",
+      "lassalle-tvl-bistro-libertes-20240221",
+      "lassalle-sud-radio-poulin-20250227"
+    ],
+    "edition": "Prises de parole de Jean Lassalle",
     "note": "",
-    "checked": "2026-11-27",
+    "checked": "2026-12-02",
     "history": [
       {
         "date": "2026-11-27",
@@ -26790,14 +26796,16 @@
       "fauvergue-osonslecourage-immigration-selective",
       "fauvergue-europe1-declaration-20251025",
       "fauvergue-lediplomate-20251026",
-      "fauvergue-osonslecourage-retours"
+      "fauvergue-osonslecourage-retours",
+      "fauvergue-fayard-extrait-numilog"
     ],
     "bullets": [
       "Sélectionner l’immigration de travail selon les besoins de main-d’œuvre et de compétences",
       "Éloigner plus rapidement les étrangers auteurs d’infractions",
       "Accélérer l’application des dispositifs européens de retour",
       "Renforcer le contrôle des frontières extérieures communes de l’Union européenne",
-      "Accélérer la mise en œuvre des missions de Frontex pour le renseignement et les retours"
+      "Accélérer la mise en œuvre des missions de Frontex pour le renseignement et les retours",
+      "Regretter l’abandon du projet de déchéance de nationalité visant les terroristes binationaux"
     ],
     "checked": "2026-12-02",
     "history": [
@@ -26812,7 +26820,7 @@
     "id": "fauvergue-prises-de-parole-securite",
     "candidate": "fauvergue",
     "theme": "securite",
-    "title": "Justice pénale et lutte contre les trafics",
+    "title": "Antiterrorisme, justice pénale et lutte contre les trafics",
     "scope": "orientation",
     "edition": "Prises de parole de Jean-Michel Fauvergue",
     "note": "Orientations formulées dans des entretiens et des prises de parole personnelles.",
@@ -26820,7 +26828,12 @@
       "fauvergue-sudradio-20260902",
       "fauvergue-europe1-declaration-20251025",
       "fauvergue-tribune-stupefiants-20250615",
-      "fauvergue-osonslecourage-stupefiants-20260528"
+      "fauvergue-osonslecourage-stupefiants-20260528",
+      "fauvergue-fayard-extrait-numilog",
+      "fauvergue-sudradio-20251027-essai",
+      "fauvergue-sudradio-20260512-maintien-ordre",
+      "fauvergue-europe1-20260727-renseignement",
+      "fauvergue-bfmtv-20261026-peines"
     ],
     "bullets": [
       "Réserver la garantie d’indépendance aux magistrats du siège",
@@ -26831,7 +26844,10 @@
       "Généraliser la confiscation des avoirs criminels liés aux stupéfiants",
       "Développer des unités spécialisées contre la vente de stupéfiants en ligne",
       "Mener des campagnes de prévention des drogues auprès des jeunes",
-      "Débattre de la légalisation du cannabis et la conditionner à la lutte contre les trafics"
+      "Débattre de la légalisation du cannabis et la conditionner à la lutte contre les trafics",
+      "Contester le retour en France d’adultes partis combattre et détenus en Syrie",
+      "Élaborer une stratégie antiterroriste de long terme entre sensibilités politiques",
+      "Confier le jugement des affaires de narcotrafic à des juridictions dédiées"
     ],
     "checked": "2026-12-02",
     "history": [
@@ -26850,9 +26866,13 @@
     "scope": "orientation",
     "edition": "Prises de parole de Jean-Michel Fauvergue",
     "note": "Orientations formulées dans des entretiens et des prises de parole personnelles.",
-    "sources": ["fauvergue-europe1-declaration-20251025"],
+    "sources": [
+      "fauvergue-europe1-declaration-20251025",
+      "fauvergue-fayard-extrait-numilog"
+    ],
     "bullets": [
-      "Former des majorités d’alliance à l’Assemblée en l’absence de majorité"
+      "Former des majorités d’alliance à l’Assemblée en l’absence de majorité",
+      "Appliquer l’interdiction de dissimuler le visage dans l’espace public"
     ],
     "checked": "2026-12-02",
     "history": [
@@ -27222,6 +27242,65 @@
         "date": "2026-12-02",
         "event": "Lecture du programme",
         "summary": "Lecture des sections officielles et relevé des propositions avec leurs passages."
+      }
+    ]
+  },
+  {
+    "id": "fauvergue-prises-de-parole-education",
+    "candidate": "fauvergue",
+    "theme": "education",
+    "title": "Laïcité à l’école",
+    "scope": "orientation",
+    "edition": "Prises de parole de Jean-Michel Fauvergue",
+    "note": "Orientations formulées dans son essai et ses prises de parole personnelles.",
+    "sources": ["fauvergue-fayard-extrait-numilog"],
+    "bullets": [
+      "Appliquer l’interdiction des signes religieux ostensibles dans les écoles publiques"
+    ],
+    "checked": "2026-12-02",
+    "history": [
+      {
+        "date": "2026-12-02",
+        "event": "Lecture de l’extrait",
+        "summary": "Repérage des orientations formulées dans le passage accessible."
+      }
+    ]
+  },
+  {
+    "id": "fauvergue-prises-de-parole-travail",
+    "candidate": "fauvergue",
+    "theme": "travail",
+    "title": "Rémunération du travail les jours fériés",
+    "scope": "orientation",
+    "edition": "Prises de parole de Jean-Michel Fauvergue",
+    "note": "Orientation formulée lors d’un débat consacré au travail les jours fériés.",
+    "sources": ["fauvergue-sudradio-20260406-travail-feries"],
+    "bullets": ["Compenser dans la rémunération les jours fériés travaillés"],
+    "checked": "2026-12-02",
+    "history": [
+      {
+        "date": "2026-12-02",
+        "event": "Lecture du débat",
+        "summary": "Repérage de la proposition et de son passage source."
+      }
+    ]
+  },
+  {
+    "id": "tonin-projet-2027-agriculture-orientation",
+    "candidate": "tonin",
+    "theme": "travail",
+    "title": "Production agricole française et importations",
+    "bullets": ["Production agricole française et importations"],
+    "sources": ["tonin-totale-democratie-programme-2027"],
+    "scope": "orientation",
+    "edition": "Le projet 2027 de Totale Démocratie",
+    "note": "",
+    "checked": "2026-12-02",
+    "history": [
+      {
+        "date": "2026-12-02",
+        "event": "Lecture des sources",
+        "summary": "Ajout après lecture de la source originale et vérification de l’attribution."
       }
     ]
   }
