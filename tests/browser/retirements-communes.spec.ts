@@ -32,11 +32,13 @@ test('le comparatif affiche chaque génération sans script et télécharge son 
   const response = await page.request.get(new URL(href, baseURL).href);
   expect(response.ok()).toBe(true);
   expect(response.headers()['content-type']).toContain('image/svg+xml');
-  expect(await response.text()).toContain('62 ans et 9 mois');
+  const svg = await response.text();
+  expect(svg).toContain('62 ans et 9 mois');
+  expect(svg).toContain('Édition du 2026-12-02 · droit vérifié le 2026-11-19');
   const download = page.waitForEvent('download');
   await graphic.click();
   expect((await download).suggestedFilename()).toBe(
-    'polradar-retraites-1963-mars-1965-2026-11-19.svg',
+    'polradar-retraites-1963-mars-1965-2026-12-02.svg',
   );
   await context.close();
 });
