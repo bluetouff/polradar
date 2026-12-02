@@ -204,6 +204,7 @@ const related = [
                 {metric.value.toLocaleString('fr-FR')}{' '}
                 <small>{metric.unit}</small>
               </strong>
+              {metric.condition && <p>{metric.condition}</p>}
             </div>
           ))}
           {measure.amounts.map((amount) => (
@@ -216,7 +217,16 @@ const related = [
                   {amount.unit} / {amount.period}
                 </small>
               </strong>
-              <p>{amount.basis === 'non-applicable' ? '' : amount.basis}</p>
+              {(amount.basis !== 'non-applicable' || amount.condition) && (
+                <p>
+                  {[
+                    amount.basis === 'non-applicable' ? '' : amount.basis,
+                    amount.condition,
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
+                </p>
+              )}
             </div>
           ))}
         </div>

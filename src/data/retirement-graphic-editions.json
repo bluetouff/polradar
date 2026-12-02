@@ -1,0 +1,223 @@
+[
+  {
+    "sourceCommit": "018c9a0291dbd9d39dade3f2e63b32da91b8bf65",
+    "editionOn": "2026-11-19",
+    "legal": {
+      "reviewedOn": "2026-11-19",
+      "effectiveFrom": "2026-09-01",
+      "sources": [
+        {
+          "label": "Code de la sécurité sociale · art. L. 161-17-2 et L. 161-17-3",
+          "url": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006073189/LEGISCTA000006194414/2026-06-15"
+        },
+        {
+          "label": "Code de la sécurité sociale · art. L. 351-8, 1°",
+          "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051289852/2026-01-14"
+        },
+        {
+          "label": "Assurance retraite · âge et durée d’assurance",
+          "url": "https://www.lassuranceretraite.fr/portail-info/home/actif/age-depart/age-depart-retraite.html"
+        }
+      ]
+    },
+    "programmes": [
+      {
+        "name": "Jean-Luc Mélenchon",
+        "values": [
+          {
+            "value": 720,
+            "text": "60 ans",
+            "source": {
+              "id": "lfi-social",
+              "title": "L’Avenir en commun : à chacun selon ses besoins",
+              "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1",
+              "kind": "campagne",
+              "published": null,
+              "checked": "2026-11-18"
+            }
+          },
+          {
+            "value": 160,
+            "text": "40 annuités",
+            "source": {
+              "id": "lfi-social",
+              "title": "L’Avenir en commun : à chacun selon ses besoins",
+              "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1",
+              "kind": "campagne",
+              "published": null,
+              "checked": "2026-11-18"
+            }
+          },
+          null
+        ],
+        "note": "Départ à taux plein à 60 ans avec 40 annuités de cotisation.",
+        "source": {
+          "id": "lfi-social",
+          "title": "L’Avenir en commun : à chacun selon ses besoins",
+          "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1",
+          "kind": "campagne",
+          "published": null,
+          "checked": "2026-11-18"
+        },
+        "versionId": "melenchon-retraites-1-v2",
+        "versionObservedOn": "2026-11-17",
+        "versionRecordedAt": "2026-11-17T10:30:24.785Z",
+        "versionChecked": "2026-11-17",
+        "versionLink": "/mesures/melenchon-retraites-1/#version-2"
+      },
+      {
+        "name": "Édouard Philippe",
+        "values": [
+          {
+            "value": 780,
+            "text": "65 ans",
+            "source": {
+              "id": "philippe-pension",
+              "title": "Édouard Philippe : retraites",
+              "url": "https://www.edouardphilippe.fr/programme/retraites",
+              "kind": "campagne",
+              "published": null,
+              "checked": "2026-11-18",
+              "updated": "2026-11-18"
+            }
+          },
+          {
+            "value": 180,
+            "text": "45 annuités",
+            "source": {
+              "id": "philippe-pension",
+              "title": "Édouard Philippe : retraites",
+              "url": "https://www.edouardphilippe.fr/programme/retraites",
+              "kind": "campagne",
+              "published": null,
+              "checked": "2026-11-18",
+              "updated": "2026-11-18"
+            }
+          },
+          null
+        ],
+        "note": "Relèvement progressif en moins de dix ans. Départs anticipés maintenus pour les carrières longues et certaines situations de santé.",
+        "source": {
+          "id": "philippe-pension",
+          "title": "Édouard Philippe : retraites",
+          "url": "https://www.edouardphilippe.fr/programme/retraites",
+          "kind": "campagne",
+          "published": null,
+          "checked": "2026-11-18",
+          "updated": "2026-11-18"
+        },
+        "versionId": "philippe-retraites-1-v3",
+        "versionObservedOn": "2026-11-17",
+        "versionRecordedAt": "2026-11-17T14:03:57.225004Z",
+        "versionChecked": "2026-11-17",
+        "versionLink": "/mesures/philippe-retraites-1/#version-3"
+      },
+      {
+        "name": "Bruno Retailleau",
+        "values": [
+          {
+            "value": 756,
+            "text": "63 ans",
+            "source": {
+              "id": "retailleau-pension",
+              "title": "Bruno Retailleau : retraites",
+              "url": "https://www.avecretailleau.fr/projet/theme/retraites",
+              "kind": "campagne",
+              "published": null,
+              "checked": "2026-11-17"
+            }
+          },
+          null,
+          {
+            "value": 780,
+            "text": "65 ans",
+            "source": {
+              "id": "retailleau-pension",
+              "title": "Bruno Retailleau : retraites",
+              "url": "https://www.avecretailleau.fr/projet/theme/retraites",
+              "kind": "campagne",
+              "published": null,
+              "checked": "2026-11-17"
+            }
+          }
+        ],
+        "note": "Taux plein à 65 ans quelle que soit la durée de cotisation. Le projet conserve la proratisation du montant selon la durée cotisée.",
+        "source": {
+          "id": "retailleau-pension",
+          "title": "Bruno Retailleau : retraites",
+          "url": "https://www.avecretailleau.fr/projet/theme/retraites",
+          "kind": "campagne",
+          "published": null,
+          "checked": "2026-11-17"
+        },
+        "detailSource": {
+          "label": "Mesure 108 · règles de départ et de calcul",
+          "url": "https://www.avecretailleau.fr/projet/mesure/d"
+        },
+        "versionId": "retailleau-retraites-1-v2",
+        "versionObservedOn": "2026-11-17",
+        "versionRecordedAt": "2026-11-17T10:30:24.785Z",
+        "versionChecked": "2026-11-17",
+        "versionLink": "/mesures/retailleau-retraites-1/#version-2"
+      }
+    ],
+    "cohorts": [
+      {
+        "id": "1961-septembre",
+        "label": "Sept. à déc. 1961",
+        "page": "/comparer/retraites/1961-septembre/",
+        "summary": "Âge de départ. Droit en vigueur, 62 ans et 3 mois. Jean-Luc Mélenchon, 60 ans. Édouard Philippe, 65 ans. Bruno Retailleau, 63 ans. Durée d’assurance ou de cotisation. Droit en vigueur, 169 trimestres. Jean-Luc Mélenchon, 40 annuités. Édouard Philippe, 45 annuités. Bruno Retailleau, Non précisé. Taux plein sans durée requise. Droit en vigueur, 67 ans. Jean-Luc Mélenchon, Non précisé. Édouard Philippe, Non précisé. Bruno Retailleau, 65 ans",
+        "sha256": "03df18792a8fd74c32830e95f63edd9a7237da2e02161f2d78fd4f4255df0b01"
+      },
+      {
+        "id": "1962",
+        "label": "1962",
+        "page": "/comparer/retraites/1962/",
+        "summary": "Âge de départ. Droit en vigueur, 62 ans et 6 mois. Jean-Luc Mélenchon, 60 ans. Édouard Philippe, 65 ans. Bruno Retailleau, 63 ans. Durée d’assurance ou de cotisation. Droit en vigueur, 169 trimestres. Jean-Luc Mélenchon, 40 annuités. Édouard Philippe, 45 annuités. Bruno Retailleau, Non précisé. Taux plein sans durée requise. Droit en vigueur, 67 ans. Jean-Luc Mélenchon, Non précisé. Édouard Philippe, Non précisé. Bruno Retailleau, 65 ans",
+        "sha256": "1f1ccdc497d4c6f8903bdbf6b0de160015dc67f40857cde009775ee1ff007c88"
+      },
+      {
+        "id": "1963-mars-1965",
+        "label": "Janv. 1963 à mars 1965",
+        "page": "/comparer/retraites/1963-mars-1965/",
+        "summary": "Âge de départ. Droit en vigueur, 62 ans et 9 mois. Jean-Luc Mélenchon, 60 ans. Édouard Philippe, 65 ans. Bruno Retailleau, 63 ans. Durée d’assurance ou de cotisation. Droit en vigueur, 170 trimestres. Jean-Luc Mélenchon, 40 annuités. Édouard Philippe, 45 annuités. Bruno Retailleau, Non précisé. Taux plein sans durée requise. Droit en vigueur, 67 ans. Jean-Luc Mélenchon, Non précisé. Édouard Philippe, Non précisé. Bruno Retailleau, 65 ans",
+        "sha256": "eefd9c4bf468585a12cf9b9966c19c98dc0f09ab56fb23c1ff2c121140a1b5d2"
+      },
+      {
+        "id": "1965-avril",
+        "label": "Avril à déc. 1965",
+        "page": "/comparer/retraites/1965-avril/",
+        "summary": "Âge de départ. Droit en vigueur, 63 ans. Jean-Luc Mélenchon, 60 ans. Édouard Philippe, 65 ans. Bruno Retailleau, 63 ans. Durée d’assurance ou de cotisation. Droit en vigueur, 171 trimestres. Jean-Luc Mélenchon, 40 annuités. Édouard Philippe, 45 annuités. Bruno Retailleau, Non précisé. Taux plein sans durée requise. Droit en vigueur, 67 ans. Jean-Luc Mélenchon, Non précisé. Édouard Philippe, Non précisé. Bruno Retailleau, 65 ans",
+        "sha256": "db11988e4b71479869c721c5370768b4d64abb9f62cb9a5cafb08bdb11988689"
+      },
+      {
+        "id": "1966",
+        "label": "1966",
+        "page": "/comparer/retraites/1966/",
+        "summary": "Âge de départ. Droit en vigueur, 63 ans et 3 mois. Jean-Luc Mélenchon, 60 ans. Édouard Philippe, 65 ans. Bruno Retailleau, 63 ans. Durée d’assurance ou de cotisation. Droit en vigueur, 172 trimestres. Jean-Luc Mélenchon, 40 annuités. Édouard Philippe, 45 annuités. Bruno Retailleau, Non précisé. Taux plein sans durée requise. Droit en vigueur, 67 ans. Jean-Luc Mélenchon, Non précisé. Édouard Philippe, Non précisé. Bruno Retailleau, 65 ans",
+        "sha256": "e949289a14c222b7e6b75ca98cafb1fc2ff20eaf730ba0e1e03fd4afa2302be7"
+      },
+      {
+        "id": "1967",
+        "label": "1967",
+        "page": "/comparer/retraites/1967/",
+        "summary": "Âge de départ. Droit en vigueur, 63 ans et 6 mois. Jean-Luc Mélenchon, 60 ans. Édouard Philippe, 65 ans. Bruno Retailleau, 63 ans. Durée d’assurance ou de cotisation. Droit en vigueur, 172 trimestres. Jean-Luc Mélenchon, 40 annuités. Édouard Philippe, 45 annuités. Bruno Retailleau, Non précisé. Taux plein sans durée requise. Droit en vigueur, 67 ans. Jean-Luc Mélenchon, Non précisé. Édouard Philippe, Non précisé. Bruno Retailleau, 65 ans",
+        "sha256": "8f8ca24ad9683e687914f946d4f277270f74da0cf1def0ce597f2c363720b798"
+      },
+      {
+        "id": "1968",
+        "label": "1968",
+        "page": "/comparer/retraites/1968/",
+        "summary": "Âge de départ. Droit en vigueur, 63 ans et 9 mois. Jean-Luc Mélenchon, 60 ans. Édouard Philippe, 65 ans. Bruno Retailleau, 63 ans. Durée d’assurance ou de cotisation. Droit en vigueur, 172 trimestres. Jean-Luc Mélenchon, 40 annuités. Édouard Philippe, 45 annuités. Bruno Retailleau, Non précisé. Taux plein sans durée requise. Droit en vigueur, 67 ans. Jean-Luc Mélenchon, Non précisé. Édouard Philippe, Non précisé. Bruno Retailleau, 65 ans",
+        "sha256": "37a694ccfc501267a0287544bee9b241de29706e98363e0ad571f5b126034389"
+      },
+      {
+        "id": "1969-et-apres",
+        "label": "1969 et après",
+        "page": "/comparer/retraites/",
+        "summary": "Âge de départ. Droit en vigueur, 64 ans. Jean-Luc Mélenchon, 60 ans. Édouard Philippe, 65 ans. Bruno Retailleau, 63 ans. Durée d’assurance ou de cotisation. Droit en vigueur, 172 trimestres. Jean-Luc Mélenchon, 40 annuités. Édouard Philippe, 45 annuités. Bruno Retailleau, Non précisé. Taux plein sans durée requise. Droit en vigueur, 67 ans. Jean-Luc Mélenchon, Non précisé. Édouard Philippe, Non précisé. Bruno Retailleau, 65 ans",
+        "sha256": "543fc7f2903aea971850c561742e2fc3e47d52dda3cb43d7db05d63dab9a936c"
+      }
+    ]
+  }
+]

@@ -1,11 +1,5 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
-import {
-  dataset,
-  formatDate,
-  polls,
-  sourceById,
-  sources,
-} from '../../../lib/data';
+import { formatDate, polls, sourceById, sources } from '../../../lib/data';
 import { campaignBriefs } from '../../../lib/briefs';
 import {
   digitalLawAsOf,
@@ -19,22 +13,16 @@ import {
   formatAge,
   retirementPath,
 } from '../../../lib/retirement-comparison.mjs';
-import { editionId, type Graphic } from '../../../lib/chart-publication';
+import { editionId } from '../../../lib/chart-publication';
 import {
   studioDataPath,
+  studioEmbedEdition,
   studioFamilies,
   studioItems,
 } from '../../../lib/studio';
-import { salaryGraphic } from '../../../lib/csg-paie.mjs';
-import { economyGraphic } from '../../../lib/economy-graphic.mjs';
 import {
-  pollGraphic,
-  pollGraphicSeriesId,
-} from '../../../lib/poll-graphic.mjs';
-import {
-  retirementCard,
+  archivedRetirement,
   liveGraphicPath,
-  frozenGraphicPath,
 } from '../../../lib/retirement-embed.mjs';
 
 const origin = 'https://polradar.fr';
@@ -45,16 +33,21 @@ const retirementEffectiveDate = formatDate(comparison.effectiveFrom).replace(
   /^1 /,
   '1er ',
 );
-const standardGraphic = (id: string, graphic: Graphic, live: string) => ({
-  id,
-  title: graphic.title,
-  description: graphic.alt,
-  dateLabel: graphic.dateLabel,
-  sources: graphic.sources,
-  page: url(graphic.page),
-  actualise: url(live),
-  fige: url('/graphiques/editions/' + editionId(graphic) + '.svg'),
-});
+function standardGraphic(id: string, studioId: string) {
+  const { frozen, live } = studioEmbedEdition(studioId);
+  const sha256 = editionId(frozen);
+  return {
+    id,
+    title: frozen.title,
+    description: frozen.alt,
+    dateLabel: frozen.dateLabel,
+    sources: frozen.sources,
+    page: url(frozen.page),
+    actualise: url(live),
+    fige: url('/graphiques/editions/' + sha256 + '.svg'),
+    editionFigee: { sha256, donneesDansSVG: 'metadata#studio-data' },
+  };
+}
 function studioLinks(item: (typeof studioItems)[number]) {
   return {
     famille: studioFamilies[item.family],
@@ -161,35 +154,31 @@ const collections = {
   }),
   graphiques: () => {
     const published = [
-      standardGraphic('csg', salaryGraphic(), '/graphiques/csg.svg'),
+      standardGraphic('csg', 'fiscalite-csg'),
       ...economy.map((s) =>
-        standardGraphic(
-          'economie-' + s.id,
-          economyGraphic(economy, s.id),
-          '/graphiques/economie/' + s.id + '.svg',
-        ),
+        standardGraphic('economie-' + s.id, 'economie-' + s.id),
       ),
       ...polls
         .filter((p) => !p.historicalImport)
-        .map((p) =>
-          standardGraphic(
-            'sondage-' + p.id,
-            pollGraphic(p, sources),
-            '/graphiques/sondages/' + pollGraphicSeriesId(p) + '.svg',
-          ),
-        ),
+        .map((p) => standardGraphic('sondage-' + p.id, 'sondages-' + p.id)),
       ...comparison.cohorts.map((c) => {
-        const card = retirementCard(comparison, c, dataset);
+        const archive = archivedRetirement(c.id);
         return {
           id: 'retraite-' + c.id,
-          title: 'Retraites · génération ' + c.label,
-          description: card.summary,
-          dateLabel: card.date,
-          sources: comparison.legalSources,
-          programmes: card.programmes,
-          page: url(card.page),
+          title: 'Retraites · génération ' + archive.label,
+          description: archive.summary,
+          dateLabel: archive.date,
+          sources: archive.legal.sources,
+          programmes: archive.programmes,
+          page: url(archive.page),
           actualise: url(liveGraphicPath(c.id)),
-          fige: url(frozenGraphicPath(card.svg)),
+          fige: url(archive.image),
+          editionFigee: {
+            date: archive.editionOn,
+            sourceCommit: archive.sourceCommit,
+            sha256: archive.sha256,
+            donneesDansSVG: 'metadata#polradar-edition',
+          },
         };
       }),
     ];

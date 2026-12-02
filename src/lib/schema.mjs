@@ -214,6 +214,7 @@ export const metricSchema = z.object({
   label: text,
   value: z.number(),
   unit: text,
+  condition: z.string().trim().min(1).max(500).optional(),
   sourceId: idSchema,
 });
 export const amountSchema = z.object({
@@ -222,6 +223,7 @@ export const amountSchema = z.object({
   unit: text,
   period: z.enum(['mois', 'an', 'mandat', 'ponctuel']),
   basis: z.enum(['brut', 'net', 'non-applicable']),
+  condition: z.string().trim().min(1).max(500).optional(),
   sourceId: idSchema,
 });
 export const measureSnapshotSchema = z.object({

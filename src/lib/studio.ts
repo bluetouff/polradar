@@ -1,6 +1,8 @@
+import { createHash } from 'node:crypto';
 import { creditStudioGraphic, studioRights } from './studio-rights';
 import type { Graphic } from './chart-publication';
 import { editionId } from './chart-publication';
+import { escapeXml } from './escape-html.mjs';
 import {
   candidates,
   candidateById,
@@ -21,9 +23,10 @@ import comparison from '../data/retirement-comparison.json';
 import {
   cardSize,
   liveGraphicPath,
-  retirementCard,
+  retirementEdition,
+  retirementSources,
 } from './retirement-embed.mjs';
-import { retirementComparison } from './retirement-comparison.mjs';
+import { sourceCommit } from '../../scripts/release-revision.mjs';
 import { legislativeVotes } from './votes-data';
 import { chambers } from './legislative-votes.mjs';
 import { studioCard } from './studio-card';
@@ -161,6 +164,7 @@ for (const series of pollEmbeds(polls)) {
       [
         'Candidat testé',
         'Intentions exprimées (%)',
+        'En dessous de (%)',
         'Hypothèse',
         'Début du terrain',
         'Fin du terrain',
@@ -170,6 +174,7 @@ for (const series of pollEmbeds(polls)) {
       wave.results.map((r: (typeof wave.results)[number]) => [
         r.name,
         r.percentage,
+        r.below ?? null,
         wave.scenario,
         wave.fieldworkStart,
         wave.fieldworkEnd,
@@ -183,30 +188,27 @@ for (const series of pollEmbeds(polls)) {
   }
 }
 for (const cohort of comparison.cohorts) {
-  const card = retirementCard(comparison, cohort, dataset);
-  const { panels, programmes } = retirementComparison(
+  const { metadata, svg } = retirementEdition(
     comparison,
     cohort,
     dataset,
+    sourceCommit,
   );
-  const references = [
-    ...comparison.legalSources,
-    ...programmes.map((p) => ({
-      label: p.name + ' · document comparé',
-      url: p.source.url,
-    })),
-  ];
+  const references = retirementSources(
+    metadata.legal.sources,
+    metadata.programmes,
+  ).map((source) => ({ ...source, url: new URL(source.url, meta.site).href }));
   publish(
     'retraites',
     cohort.id,
     'Naissance · ' + cohort.label,
     {
       ...cardSize,
-      svg: card.svg,
+      svg,
       title: 'Retraites · ' + cohort.label,
-      alt: card.summary,
-      dateLabel: card.date,
-      page: card.page,
+      alt: metadata.summary,
+      dateLabel: formatDate(metadata.editionOn),
+      page: metadata.page,
       sources: references,
     },
     [
@@ -214,15 +216,17 @@ for (const cohort of comparison.cohorts) {
       'Paramètre',
       'Règle ou programme',
       'Valeur documentée',
-      'Vérification',
+      'Vérification de la règle ou de la fiche',
     ],
-    panels.flatMap((panel) =>
-      panel.rows.map((r) => [
+    metadata.panels.flatMap((panel) =>
+      panel.rows.map((r, index) => [
         cohort.label,
         panel.label,
         r.name,
         r.text,
-        comparison.reviewedOn,
+        index === 0
+          ? metadata.legal.reviewedOn
+          : metadata.programmes[index - 1].versionChecked,
       ]),
     ),
     liveGraphicPath(cohort.id),
@@ -540,15 +544,45 @@ export function studioPublication(item: Item) {
 export function studioPublicationSvg(item: Item) {
   const publication = studioPublication(item);
   const { svg, ...graphic } = publication.graphic;
-  // A single local file supplies the drawing, its accessible table and its source references.
-  const data = JSON.stringify({ ...publication, graphic })
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;');
+  return withStudioData(svg, { ...publication, graphic });
+}
+
+function withStudioData(svg: string, data: object) {
   return (
     svg.slice(0, -'</svg>'.length) +
     '<metadata id="studio-data">' +
-    data +
+    escapeXml(JSON.stringify(data)) +
     '</metadata></svg>'
   );
+}
+
+export const studioEmbedEditions = new Map(
+  items
+    .filter((item) => !item.generated && item.family !== 'retraites')
+    .map(({ id, live, graphic: original, columns, rows }) => {
+      const { svg, ...graphic } = original;
+      const data = {
+        version: 1,
+        id,
+        graphic,
+        rights: studioRights,
+        columns,
+        rows,
+      };
+      const edition = createHash('sha256')
+        .update(svg)
+        .update(JSON.stringify(data))
+        .digest('hex');
+      const frozen = {
+        ...graphic,
+        svg: withStudioData(svg, { ...data, edition }),
+      };
+      return [id, { original, live, frozen }] as const;
+    }),
+);
+
+export function studioEmbedEdition(id: string) {
+  const edition = studioEmbedEditions.get(id);
+  if (!edition) throw new Error('Graphique intégrable inconnu : ' + id);
+  return edition;
 }

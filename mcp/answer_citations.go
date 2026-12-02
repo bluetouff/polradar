@@ -79,6 +79,9 @@ func answerCitationValue(fact answerFact) string {
 			localized.WriteString(parts[3])
 		}
 		value = localized.String()
+		if fact.Unit == "fois" && answerHas(normalize(fact.Label), "facteur", "multiplicateur") {
+			return "×" + value
+		}
 	}
 	return value + " " + answerExpandedUnit(fact.Unit)
 }

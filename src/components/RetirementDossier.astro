@@ -28,7 +28,7 @@ const bank = comparison.cohorts.map((cohort) => ({
   cohort,
   ...retirementComparison(comparison, cohort, dataset),
 }));
-const { cohort: example, panels, programmes } = bank.at(-1)!;
+const { cohort: example, panels, programmes, editionOn } = bank.at(-1)!;
 const svgData = (row: (typeof bank)[number]) =>
   Buffer.from(
     retirementSvg(
@@ -37,6 +37,7 @@ const svgData = (row: (typeof bank)[number]) =>
       row.programmes,
       new URL(retirementUrl(row.cohort.id), Astro.site).href,
       comparison.reviewedOn,
+      row.editionOn,
     ),
   ).toString('base64');
 const topics = questions.filter(({ theme }) => theme === 'retraites');
@@ -357,8 +358,8 @@ const percent = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 1 });
         </li>
       </ul>
       <p class="dossier-caption">
-        Droit et programmes du graphique consultés le{' '}
-        {formatDate(comparison.reviewedOn)}. Corpus du{' '}
+        Droit vérifié le {formatDate(comparison.reviewedOn)}. Édition du
+        graphique au {formatDate(editionOn)}. Corpus du{' '}
         {formatDate(dataset.meta.corpusUpdated)}.{' '}
         {sourceCommit && (
           <a href="/build.json">

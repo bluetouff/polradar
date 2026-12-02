@@ -123,6 +123,8 @@ func TestPublishedStructuredProgrammeFacts(t *testing.T) {
 		values                     []string
 	}{
 		{"délais MDPH", "Dans le volet handicap d’Édouard Philippe, quels délais pour la première réponse MDPH et pour la décision définitive ?", mdph, "philippe-programme-8", []string{"2 mois", "3 mois"}},
+		{"décision finale MDPH", "Quel délai Édouard Philippe fixe-t-il pour la décision finale dans son programme sur la MDPH ?", mdph, "philippe-programme-8", []string{"3 mois"}},
+		{"délai jusqu’à la décision", "Édouard Philippe fixerait un délai pour trancher un dossier à la MDPH. Quel délai court jusqu’à sa décision finale ?", mdph, "philippe-programme-8", []string{"3 mois"}},
 		{"ajout d’EPR", "Au-delà des 6 réacteurs EPR déjà prévus, combien de réacteurs supplémentaires Édouard Philippe propose-t-il ?", "philippe-climat-1", "philippe-programme-5", []string{"8 réacteurs"}},
 		{"minimum de liquidation", "Quel minimum de trimestres pour liquider sa retraite Marine Le Pen prévoit-elle dans le projet publié le 24 novembre 2026 ?", "lepen-fixer-un-plancher-de-160-trimestres", "lepen-retraites-document-24-novembre", []string{"160 trimestres"}},
 		{"taux et plafond de la décote", "Quelle décote par trimestre de retraite manquant Marine Le Pen retient-elle et quel plafond donne-t-elle pour la décote totale ?", "lepen-fixer-un-plancher-de-160-trimestres", "lepen-retraites-document-24-novembre", []string{"2.5 % par trimestre manquant", "50 %"}},
@@ -158,6 +160,7 @@ func TestPublishedStructuredProgrammeFacts(t *testing.T) {
 		})
 	}
 	for _, question := range []string{
+		"Quel délai Édouard Philippe fixe-t-il pour déposer un recours contre la décision finale de la MDPH ?",
 		"Combien de réacteurs EPR supplémentaires Édouard Philippe prévoit-il d’ajouter aux 9 déjà prévus ?",
 		"Quel minimum de trimestres Marine Le Pen retient-elle pour liquider sa retraite dans le projet présenté en novembre 2025 ?",
 		"Quelle décote annuelle par trimestre de retraite manquant Marine Le Pen prévoit-elle chaque année ?",

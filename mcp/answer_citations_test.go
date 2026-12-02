@@ -5,6 +5,19 @@ import (
 	"time"
 )
 
+func TestCitationDistinguishesFactorsFromOccurrences(t *testing.T) {
+	for _, tc := range []struct{ label, value, want string }{
+		{"Facteur d’augmentation", "2", "×2"},
+		{"Multiplicateur des recettes", "1.5", "×1,5"},
+		{"Nombre de renouvellements", "2", "2 fois"},
+	} {
+		got := answerCitationValue(answerFact{Label: tc.label, Value: tc.value, Unit: "fois"})
+		if got != tc.want {
+			t.Errorf("%s : %q, attendu %q", tc.label, got, tc.want)
+		}
+	}
+}
+
 func TestAnswerFactsBindOnlyTheirOwnSource(t *testing.T) {
 	const first = "https://example.org/programme#emploi"
 	const second = "https://example.org/programme#formation"

@@ -151,7 +151,7 @@ const flaggedLatest = series?.latest[2];
 
         {graphic && seriesData && (
           <DataGraphicEmbed
-            edition={graphic}
+            studioId={'economie-' + series.id}
             latest={graphic}
             livePath={'/graphiques/economie/' + series.id + '.svg'}
             livePage={graphic.page}

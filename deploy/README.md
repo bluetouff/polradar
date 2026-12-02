@@ -75,6 +75,8 @@ En incident, désactiver la seule ligne `# polradar-public-deploy` dans `crontab
 
 ## Exploitation et réglages Apache
 
+L’opérateur peut inclure `apache-search-compression.conf` dans le seul vhost HTTPS de Polradar. Le fragment requiert `mod_filter` et `mod_deflate` et cible l’export JSON statique de la recherche. Après `apache2ctl configtest` et rechargement, comparer les GET avec et sans `Accept-Encoding: gzip`. Vérifier `Content-Encoding: gzip`, `Vary: Accept-Encoding` et l’égalité des empreintes après décompression. [Documentation Apache](https://httpd.apache.org/docs/2.4/mod/mod_deflate.html)
+
 Après une bascule validée par les contrôles HTTPS, le déployeur conserve la version active et les deux dernières versions locales déployées avec succès. Sous le même verrou, il examine les copies plus anciennes. Il supprime une copie seulement si le tag GitHub pointe sur son commit et si les empreintes SHA-256 publiées par GitHub concordent avec celles du manifeste attesté ou, pour un paquet en un seul TAR, avec celles de `site.sha256`. Les copies non vérifiables sont conservées. Si deux versions de retour arrière sont indisponibles, la purge est reportée au prochain déploiement réussi. Les décisions figurent dans `deploy.log`.
 
 La configuration actuelle utilise `AllowOverride None`. Le site n’essaie pas de contourner ce réglage avec un `.htaccess`. La CSP est construite dans chaque document HTML. Les en-têtes Apache existants (HSTS, `nosniff`, protection de l’intégration en frame et restrictions de permissions) doivent être préservés.

@@ -1,34 +1,25 @@
 ---
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
 import comparison from '../data/retirement-comparison.json';
-import { dataset, meta } from '../lib/data';
+import { meta } from '../lib/data';
+import { retirementUrl } from '../lib/retirement-comparison.mjs';
 import GraphicWorkbench from './GraphicWorkbench.astro';
 import {
-  retirementCard,
+  archivedRetirement,
   liveGraphicPath,
-  frozenGraphicPath,
   retirementSnippet,
+  retirementSources,
 } from '../lib/retirement-embed.mjs';
 interface Props {
   cohort: (typeof comparison.cohorts)[number];
 }
 const { cohort } = Astro.props;
-const card = retirementCard(comparison, cohort, dataset);
-const page = new URL(card.page, meta.site).href;
-const live = liveGraphicPath(cohort.id),
-  archive = frozenGraphicPath(card.svg);
-const archived = existsSync(join('public', archive));
-const frozenImage = archived
-  ? new URL(archive, meta.site).href
-  : 'data:image/svg+xml;base64,' + Buffer.from(card.svg).toString('base64');
-const sources = [
-  ...comparison.legalSources,
-  ...card.programmes.map((p) => ({
-    label: p.name + ' · version comparée',
-    url: new URL(p.versionLink, meta.site).href,
-  })),
-];
+const archive = archivedRetirement(cohort.id);
+const page = new URL(retirementUrl(cohort.id), meta.site).href;
+const live = liveGraphicPath(cohort.id);
+const sources = retirementSources(
+  archive.legal.sources,
+  archive.programmes,
+).map((source) => ({ ...source, url: new URL(source.url, meta.site).href }));
 const modes = [
   {
     id: 'actualisee',
@@ -41,8 +32,8 @@ const modes = [
     id: 'figee',
     title: 'Version figée',
     description:
-      'Les valeurs et leurs références restent celles du ' + card.date + '.',
-    image: frozenImage,
+      'Les valeurs et leurs références restent celles du ' + archive.date + '.',
+    image: new URL(archive.image, meta.site).href,
   },
 ];
 ---
@@ -53,26 +44,26 @@ const modes = [
     ...mode,
     width: 480,
     height: 610,
-    preview: index === 0 ? live : archived ? archive : frozenImage,
+    preview: index === 0 ? live : archive.image,
     alt: 'Aperçu du graphique pour la génération ' + cohort.label,
     code: retirementSnippet({
       image: mode.image,
       page,
       cohort: cohort.label,
       frozen: index === 1,
-      date: card.date,
+      date: archive.date,
       sources,
-      summary: card.summary,
+      summary: archive.summary,
     }),
     download:
       index === 1
         ? {
-            href: archived ? archive : frozenImage,
+            href: archive.image,
             filename:
               'polradar-retraites-' +
               cohort.id +
               '-' +
-              comparison.reviewedOn +
+              archive.editionOn +
               '.svg',
           }
         : undefined,

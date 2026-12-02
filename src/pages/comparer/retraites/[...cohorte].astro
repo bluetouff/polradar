@@ -23,7 +23,7 @@ export function getStaticPaths() {
   }));
 }
 const { cohort } = Astro.props;
-const { programmes, panels } = retirementComparison(
+const { programmes, panels, editionOn } = retirementComparison(
   comparison,
   cohort,
   dataset,
@@ -51,7 +51,7 @@ const { programmes, panels } = retirementComparison(
     <a
       class="button primary retirement-download"
       href={`${retirementPath}${cohort.id}.svg`}
-      download={`polradar-retraites-${cohort.id}-${comparison.reviewedOn}.svg`}
+      download={`polradar-retraites-${cohort.id}-${editionOn}.svg`}
     >
       Télécharger le graphique <small>SVG</small>
     </a>

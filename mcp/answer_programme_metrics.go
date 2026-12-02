@@ -27,6 +27,9 @@ var programmeMetricPhrases = strings.NewReplacer(
 	" trajectoire budgetaire ", " plan budgetaire ",
 	" plan de redressement budgetaire ", " plan budgetaire ",
 	" au dela des ", " en plus des ",
+	" decision finale ", " decision definitive ",
+	" trancher un dossier ", " decision ",
+	" delai court jusqu a ", " delai pour ",
 )
 
 var programmeMetricWords = map[string]string{
@@ -44,7 +47,7 @@ var programmeMetricWords = map[string]string{
 }
 
 // These words describe the reader's question, not a document's scope.
-var programmeMetricFraming = wordSet("combien montant nombre duree ratio temps pendant fixe fixer objectif volet permettre permettrait touche " +
+var programmeMetricFraming = wordSet("combien montant nombre duree ratio temps pendant fixe fixer fixera fixerait objectif volet programme permettre permettrait touche " +
 	"envisage envisagee envisages prevues prevue annonce annonces annoncee demande proposes proposees indique retient viser visee visees " +
 	"quels sont les somme fois")
 var programmeDurationUnits = wordSet("an ans annee annees mois semaine semaines jour jours heure heures minute minutes")

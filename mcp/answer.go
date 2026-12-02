@@ -42,6 +42,7 @@ type answerFact struct {
 	Unit          string `json:"unite,omitempty"`
 	Period        string `json:"periode,omitempty"`
 	Basis         string `json:"base,omitempty"`
+	Condition     string `json:"condition,omitempty" jsonschema:"Condition ou exception documentée qui qualifie ce chiffre."`
 	SourceID      string `json:"sourceId,omitempty"`
 }
 
@@ -290,7 +291,8 @@ func answerIntent(text string, people []candidate, ballot string) string {
 	switch {
 	case answerHas(text, "qui va gagner", "qui gagnera", "qui sera elu", "prevoir le vainqueur", "predire le vainqueur"):
 		return "inconnue"
-	case asksPublishedVerificationValue(text) || answerHas(text, "verifie", "verifier", "est ce vrai", "est il vrai", "affirmation"):
+	case asksPublishedVerificationValue(text) || answerHas(text, "verifie", "verifier", "est ce vrai", "est il vrai", "affirmation") ||
+		len(people) <= 1 && asksVerificationParaphrase(text):
 		return "verification"
 	case answerHas(text, "simuler", "simulation", "simulateur"):
 		return "simulation"
@@ -302,7 +304,7 @@ func answerIntent(text string, people []candidate, ballot string) string {
 		return "juridique"
 	case ballot == "" && len(people) == 0 && (asksEuropeanLaw(text) || asksElectionMediaRules(text)):
 		return "juridique"
-	case ballot != "" || answerHas(text, "scrutin", "scrutins", "a vote", "ont vote", "quels votes") ||
+	case ballot != "" || answerHas(text, "scrutin", "scrutins", "a vote", "ont vote", "quels votes") || asksDatedVoteTotals(text) ||
 		answerHas(text, "senat", "parlement europeen") && answerHas(text, "archive", "archives", "releve") &&
 			answerHas(text, "position", "positions", "vote", "votes", "seance") &&
 			(answerLongDate.MatchString(text) || answerISOWords.MatchString(text)) ||

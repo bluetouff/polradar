@@ -816,6 +816,27 @@ test('le catalogue compact restitue tous les champs et le texte littéral', () =
   assert.ok(!Array.isArray(encoded.rows[3]));
   const decoded = unpackSearchCatalogue(JSON.parse(JSON.stringify(encoded)));
   assert.deepEqual(decoded, rows);
+  assert.ok(encoded.dictionary.includes('👥 Mobilité. '));
+  assert.deepEqual(
+    unpackSearchCatalogue({
+      version: 2,
+      rows: [
+        [
+          'exemple',
+          canonical.title,
+          canonical.summary,
+          [13, canonical.text.replace(canonical.summary, '')],
+          canonical.candidate,
+          canonical.author,
+          canonical.theme,
+          canonical.year,
+          canonical.scope,
+          canonical.date,
+        ],
+      ],
+    })[0],
+    canonical,
+  );
   const select = readCompactSearch(buildCompactSearch(decoded));
   const filter = { q: '[année 2027]', candidate: 'exemple' };
   assert.deepEqual(select(filter), filterEntries(rows, filter));

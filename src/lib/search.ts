@@ -10,7 +10,7 @@ import { candidateById, formatDate, themeById } from './data';
 import { campaignBriefs } from './briefs';
 import { questions } from './questions';
 import { measureSearchText, pollReferenceDate } from './features.mjs';
-import { householdSimulators } from './household-simulators.mjs';
+import { everydayTools } from './everyday-tools.mjs';
 import { measureDiscovery } from './measure-discovery';
 export interface SearchEntry {
   id: string;
@@ -29,12 +29,6 @@ export interface SearchEntry {
   date: string;
 }
 const readerEntries = [
-  ...householdSimulators.map((entry) => [
-    'simulateur',
-    '/economie/simulateurs/' + entry.id + '/',
-    entry.title,
-    entry.summary,
-  ]),
   [
     'repere',
     '/numerique/candidats/',
@@ -46,18 +40,6 @@ const readerEntries = [
     '/numerique/liberte-expression/',
     'Liberté d’expression',
     'Propositions sur le DSA, la modération des plateformes, la liberté de la presse, le pluralisme et l’Arcom.',
-  ],
-  [
-    'simulateur',
-    '/economie/simulateurs/',
-    'Simuler la CSG sur un salaire',
-    'Calcul de la contribution sociale généralisée à partir du salaire brut, avec les taux, l’assiette et la part déductible selon le barème en vigueur.',
-  ],
-  [
-    'simulateur',
-    '/economie/simulateurs/electricite/',
-    'Simuler les taxes sur l’électricité',
-    'Facture, consommation en kWh, TVA et accise selon les propositions.',
   ],
   [
     'simulateur',
@@ -399,6 +381,19 @@ async function buildSearchIndex(): Promise<SearchEntry[]> {
       year: pollReferenceDate(poll).slice(0, 4),
       scope: '',
       date: pollReferenceDate(poll),
+    })),
+    ...everydayTools.map(({ id, href, title, searchTerms, summary }) => ({
+      id: 'outil-economie-simulateurs-' + id,
+      type: 'simulateur',
+      url: href,
+      title,
+      text: summary + ' ' + searchTerms,
+      summary,
+      candidate: '',
+      theme: '',
+      year: '',
+      scope: '',
+      date: '',
     })),
     ...readerEntries.map(([type, url, title, text]) => ({
       id: 'outil' + url.replace(/[^a-z0-9]+/gi, '-').replace(/-$/, ''),

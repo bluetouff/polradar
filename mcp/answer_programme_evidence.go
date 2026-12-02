@@ -6,6 +6,19 @@ const programmeGapReviewedOn = "2026-12-01"
 
 var programmeGapYear = regexp.MustCompile(`\b(?:19|20)[0-9]{2}\b`)
 
+func asksRNPetitionThreshold(topic string) bool {
+	if !answerHas(topic, "rassemblement national", "rn") || !answerHas(topic, "petition", "formulaire") ||
+		answerHas(topic, "projet de loi", "proposition de loi") {
+		return false
+	}
+	signatures := answerHas(topic, "signature", "signatures", "signataires")
+	if signatures && answerHas(topic, "ric", "referendum d initiative citoyenne") {
+		return answerHas(topic, "seuil", "declencher", "declenchement", "exige", "exiges", "necessaire", "necessaires", "requis", "minimum")
+	}
+	return answerHas(topic, "seuil") && answerHas(topic, "initiative citoyenne", "initiative des citoyens") &&
+		answerHas(topic, "referendum") && !answerHas(topic, "participation", "resultat", "suffrages", "quorum")
+}
+
 // These checks concern a specific document as reviewed on the stated date.
 // They do not describe the rest of a candidate's programme or older versions.
 func (c *snapshot) answerReviewedProgrammeGap(result *documentaryAnswer, topic string, people []candidate) {
@@ -14,9 +27,7 @@ func (c *snapshot) answerReviewedProgrammeGap(result *documentaryAnswer, topic s
 			return
 		}
 	}
-	if len(people) == 0 && answerHas(topic, "rassemblement national") &&
-		answerHas(topic, "petition", "formulaire") && answerHas(topic, "ric", "referendum d initiative citoyenne") &&
-		answerHas(topic, "signature", "signatures") && answerHas(topic, "seuil", "nombre", "combien") {
+	if len(people) == 0 && asksRNPetitionThreshold(topic) {
 		if n, ok := c.byID["rn-soutenir-referendum-initiative-citoyenne"]; ok {
 			m := c.Measures[n]
 			if answerHas(normalize(m.Description), "ne precise ni le nombre de signatures") {

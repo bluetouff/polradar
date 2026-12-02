@@ -93,3 +93,56 @@ func TestPublishedPollSampleAnswers(t *testing.T) {
 		}
 	})
 }
+
+func TestPublishedPollSurveyMetadata(t *testing.T) {
+	c, err := publishedStore(t).load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if c.commit == answerLegacyCommit {
+		t.Skip("notices absentes de l’édition de compatibilité")
+	}
+	for _, tc := range []struct {
+		name, question, source string
+		facts                  [][2]string
+	}{
+		{
+			"commanditaires de la vague, une seule notice pour plusieurs scénarios",
+			"Qui a commandé le sondage Toluna Harris Interactive diffusé le 9 novembre 2026 ?",
+			"https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2381",
+			[][2]string{{"Commanditaire", "M6"}, {"Commanditaire", "RTL"}},
+		},
+		{
+			"fin du terrain demandé sans confondre le début ou la diffusion",
+			"Quel jour se termine le terrain de l’enquête Ifop pour Sud Radio publiée le 20 novembre 2026 ?",
+			"https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10392-pres-iv-ifop-sud-radio-20-novembre.pdf",
+			[][2]string{{"Fin du terrain", "2026-11-04"}},
+		},
+		{
+			"effectifs de deux périmètres, lien vers la notice de méthodologie",
+			"Dans le sondage cluster17-2026-11-11-lagarde, donne la base utile du scénario et l’effectif total de l’enquête.",
+			"https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2387",
+			[][2]string{{"Effectif total interrogé", "1242"}, {"Effectif utile de ce scénario", "883"}},
+		},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			raw, empty, err := c.answer(answerArgs{Question: tc.question, ExpectedRevision: c.commit})
+			if err != nil {
+				t.Fatal(err)
+			}
+			reply := raw.(documentaryAnswer)
+			if empty || reply.Intent != "sondage" || reply.State != "documente" || len(reply.Results) != 1 {
+				t.Fatalf("enquête non résolue : %+v", reply)
+			}
+			item := reply.Results[0]
+			if len(item.Facts) != len(tc.facts) {
+				t.Fatalf("faits inattendus : %+v", item.Facts)
+			}
+			for i, want := range tc.facts {
+				if got := item.Facts[i]; got.Label != want[0] || got.Value != want[1] || got.URLSource != tc.source || got.ValeurCitable == "" {
+					t.Errorf("fait %d inattendu : %+v", i, got)
+				}
+			}
+		})
+	}
+}

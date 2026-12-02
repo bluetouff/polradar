@@ -12,6 +12,9 @@ import {
 const polls = pollSchema.array().parse(pollRows);
 const historic = polls.find(({ id }) => id === 'elabe-2026-08-29-philippe')!;
 const series = pollGraphicSeriesId(historic);
+const thresholdWave = polls.find(
+  ({ id }) => id === 'opinionway-2026-11-26-10400-p12',
+)!;
 
 test('la vague affichée ouvre la bonne édition et la légende actualisée retrouve sa série', async ({
   page,
@@ -51,11 +54,11 @@ test('la vague affichée ouvre la bonne édition et la légende actualisée retr
 for (const { label, path, group, id, actualisee, figee } of [
   {
     label: 'sondage',
-    path: '/sondages/integrer/' + historic.id + '/',
+    path: '/sondages/integrer/' + thresholdWave.id + '/',
     group: 'sondages',
-    id: 'sondage-' + historic.id,
+    id: 'sondage-' + thresholdWave.id,
     actualisee: 'Registre des enquêtes (JSON)',
-    figee: 'Données de cette vague (JSON)',
+    figee: 'Données actualisées de cette vague (JSON)',
   },
   {
     label: 'indicateur',
@@ -127,6 +130,10 @@ for (const { label, path, group, id, actualisee, figee } of [
           (row: { id: string }) => row.id === id,
         );
         expect(entry.fige).toBe('https://polradar.fr' + download);
+        expect(entry.editionFigee).toEqual({
+          sha256: digest,
+          donneesDansSVG: 'metadata#studio-data',
+        });
         expect(entry.formatDonnees).toBe('application/json');
         const evidencePath = new URL(entry.donnees).pathname;
         const external = await context.newPage();
@@ -182,12 +189,25 @@ for (const { label, path, group, id, actualisee, figee } of [
               sessionStorage.length,
             ]),
           ).toEqual([0, 0]);
+          let archivedData;
           if (mode === 'figee') {
             const uri = (await img.getAttribute('src'))!;
             expect(uri).toMatch(/^data:image\/svg\+xml;base64,/);
             expect(
               Buffer.from(uri.slice(uri.indexOf(',') + 1), 'base64'),
             ).toEqual(bytes);
+            archivedData = await external.evaluate((source) => {
+              const doc = new DOMParser().parseFromString(
+                source,
+                'image/svg+xml',
+              );
+              const data = doc.querySelector('metadata#studio-data');
+              return JSON.parse(data!.textContent!);
+            }, bytes.toString());
+            expect(archivedData.version).toBe(1);
+            expect(archivedData.edition).toMatch(/^[a-f0-9]{64}$/);
+            expect(archivedData.graphic.sources).toEqual(entry.sources);
+            expect(archivedData.graphic.dateLabel).toBe(entry.dateLabel);
             await expect(external.locator('figcaption')).toContainText(
               entry.dateLabel,
             );
@@ -236,19 +256,32 @@ for (const { label, path, group, id, actualisee, figee } of [
             expect(json.graphic.dateLabel).toBe(entry.dateLabel);
             expect(json.rights.work).toBe('CC BY 4.0');
             expect(json.rows.length).toBeGreaterThan(0);
+            if (mode === 'figee') {
+              expect(archivedData.id).toBe(json.id);
+              expect(archivedData.columns).toEqual(json.columns);
+              expect(archivedData.rows).toEqual(json.rows);
+            }
             if (group === 'sondages') {
-              expect(json.rows[0].slice(3, 6)).toEqual([
-                historic.fieldworkStart,
-                historic.fieldworkEnd,
-                historic.published,
+              expect(json.rows[0].slice(4, 7)).toEqual([
+                thresholdWave.fieldworkStart,
+                thresholdWave.fieldworkEnd,
+                thresholdWave.published,
               ]);
-              expect(json.rows[0][6]).toBe(entry.sources[0].url);
-              expect(json.rows[0][1]).toBe(historic.results[0].percentage);
+              expect(json.rows[0][7]).toBe(
+                entry.sources[thresholdWave.resultSource ? 1 : 0].url,
+              );
+              expect(json.rows[0][1]).toBe(thresholdWave.results[0].percentage);
+              expect(json.columns[2]).toBe('En dessous de (%)');
+              expect(
+                json.rows
+                  .find(([name]: string[]) => name === 'Karim Bouamrane')
+                  .slice(1, 3),
+              ).toEqual([null, 1]);
             }
           } else {
             expect(json.polls).toEqual(
               expect.arrayContaining([
-                expect.objectContaining({ id: historic.id }),
+                expect.objectContaining({ id: thresholdWave.id }),
               ]),
             );
           }

@@ -81,7 +81,7 @@ test('les trois versions officielles distinguent durée de cotisation, âge cibl
     [
       '/mesures/melenchon-retraites-1/#version-2',
       '/mesures/philippe-retraites-1/#version-3',
-      '/mesures/retailleau-retraites-1/#version-4',
+      '/mesures/retailleau-retraites-1/#version-5',
     ],
   );
   const draft = structuredClone(retirement);

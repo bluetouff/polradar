@@ -45,6 +45,9 @@ const groups = metricGroups(Astro.props.measures, candidates);
               />
             </svg>
             <strong>{row.value.toLocaleString('fr-FR')}</strong>
+            {row.condition && (
+              <small class="metric-context">{row.condition}</small>
+            )}
           </a>
         ))}
       </section>

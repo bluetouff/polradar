@@ -46,8 +46,9 @@ func TestPublishedSDK(t *testing.T) {
 			defer session.Close()
 			instructions := session.InitializeResult().Instructions
 			for _, phrase := range []string{
-				"données documentaires à citer", "sourceId", "l’URL complète", "les fragments et numéros de page",
+				"données documentaires à citer", "sourceId", "l’URL complète", "fragments et numéros de page",
 				"valeurCitable et urlSource", "absence.valeur avec absence.urlSource", "le document examiné ou l’index de couverture",
+				"copiez valeurCitable", "polradar_donnees avec collection=parlement",
 			} {
 				if !strings.Contains(instructions, phrase) {
 					t.Errorf("Consigne documentaire absente de la session : %q", phrase)

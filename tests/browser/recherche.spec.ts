@@ -57,7 +57,9 @@ test('la recherche mobile charge son index au premier usage et maintient le focu
 
   await search.fill('Calculer la contribution sociale généralisée');
   await expect(
-    page.locator('#search-results a[href="/economie/simulateurs/"]'),
+    page.locator(
+      '#search-results a[href="/economie/simulateurs/#calculer-csg"]',
+    ),
   ).toBeVisible();
   await search.fill("C'est quoi le programme de branco sur le numérique ?");
   await expect(
@@ -77,6 +79,32 @@ test('la recherche mobile charge son index au premier usage et maintient le focu
       () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
   ).toBe(true);
+});
+
+test('les résultats mènent directement aux outils de paie et de retraite', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  for (const [question, href, heading] of [
+    [
+      'Calculer la CSG sur ma paie',
+      '/economie/simulateurs/#calculer-csg',
+      'Calculez la CSG sur votre salaire',
+    ],
+    [
+      'À quel âge puis-je partir à la retraite selon mon année de naissance ?',
+      '/economie/simulateurs/#sim-retraite',
+      'Retraite par génération',
+    ],
+  ]) {
+    await page.goto('/recherche/');
+    await page.getByRole('searchbox').fill(question);
+    const result = page.locator(`#search-results a[href="${href}"]`);
+    await expect(result).toHaveCount(1);
+    await result.press('Enter');
+    await expect(page).toHaveURL(href);
+    await expect(page.getByRole('heading', { name: heading })).toBeInViewport();
+  }
 });
 
 test('une édition compacte incohérente ramène au catalogue vérifié', async ({

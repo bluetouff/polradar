@@ -1589,33 +1589,67 @@
     "parentId": "retailleau-retraites",
     "candidate": "retailleau",
     "theme": "retraites",
-    "revision": 4,
+    "revision": 5,
     "title": "Ouverture des droits à 63 ans, taux plein à 65 ans",
     "description": "Bruno Retailleau ouvre le départ à 63 ans et fixe l’annulation de la décote à 65 ans. Le programme écrit prévoit une décote d’environ 7 % par année avant 65 ans, soit environ 14 % à 63 ans et 7 % à 64 ans. Il maintient la proratisation selon la durée cotisée. Dans l’entretien sur LCI, le candidat associe oralement un chiffre de 7 % au départ dès 63 ans, sans préciser qu’il s’agit d’un taux annuel.",
-    "beneficiaries": "Assurés concernés par le projet de réforme des retraites.",
-    "timing": null,
-    "financing": null,
+    "beneficiaries": "Salariés du privé et agents publics concernés par la réforme proposée.",
+    "timing": "Droit actuel pour les départs en 2027. En 2028, 2029 et 2030, écart de pension entre les deux calculs plafonné à 3 %, 6 % et 12 % en hausse comme en baisse. Pleine application prévue à partir de 2031.",
+    "financing": "La mesure 108 annonce près de 9 milliards d’euros à l’horizon 2032 pour la réforme des âges. La campagne présente ce gain sans hausse de cotisations. La fiche du programme ne précise pas s’il s’agit d’un montant annuel ou cumulé.",
     "metrics": [
       {
         "key": "age-depart",
         "label": "Âge d’ouverture des droits",
         "value": 63,
         "unit": "ans",
-        "sourceId": "retailleau-pension"
+        "sourceId": "retailleau-programme-mesure-108",
+        "condition": "Départ possible avec décote d’environ 7 % par année d’anticipation avant 65 ans. Environ 14 % à 63 ans selon le programme écrit."
       },
       {
         "key": "age-taux-plein",
         "label": "Âge du taux plein garanti",
         "value": 65,
         "unit": "ans",
-        "sourceId": "retailleau-pension"
+        "sourceId": "retailleau-programme-mesure-108",
+        "condition": "Annulation de la décote quelle que soit la durée cotisée ou validée. La proratisation du montant selon la durée cotisée reste applicable."
+      },
+      {
+        "key": "plafond-transition-2028",
+        "label": "Plafond transitoire en 2028",
+        "value": 3,
+        "unit": "%",
+        "condition": "Limite de l’écart entre les deux calculs de pension, en hausse comme en baisse.",
+        "sourceId": "retailleau-programme-mesure-108"
+      },
+      {
+        "key": "plafond-transition-2029",
+        "label": "Plafond transitoire en 2029",
+        "value": 6,
+        "unit": "%",
+        "condition": "Limite de l’écart entre les deux calculs de pension, en hausse comme en baisse.",
+        "sourceId": "retailleau-programme-mesure-108"
+      },
+      {
+        "key": "plafond-transition-2030",
+        "label": "Plafond transitoire en 2030",
+        "value": 12,
+        "unit": "%",
+        "condition": "Limite de l’écart entre les deux calculs de pension, en hausse comme en baisse.",
+        "sourceId": "retailleau-programme-mesure-108"
+      },
+      {
+        "key": "economies-reforme-ages-2032",
+        "label": "Gain annoncé à l’horizon 2032",
+        "value": 9,
+        "unit": "Md€",
+        "condition": "Ordre de grandeur annoncé par la campagne pour la réforme des âges, sans précision sur un montant annuel ou cumulé.",
+        "sourceId": "retailleau-programme-mesure-108"
       }
     ],
     "amounts": [],
     "sourceRefs": [
       {
         "sourceId": "retailleau-programme-mesure-108",
-        "locator": "Rubrique « Le financement », paragraphes sur la proratisation et le barème à 63, 64 et 65 ans."
+        "locator": "Mesure 108, « L’engagement » et « Le financement » : règle de calcul, barème de départ, plafonds de transition et annonce pour 2032."
       },
       {
         "sourceId": "retailleau-lci-patrons-youtube-3807",
@@ -1628,7 +1662,7 @@
     ],
     "scope": "campagne",
     "edition": "Campagne 2027",
-    "checked": "2026-11-29"
+    "checked": "2026-12-02"
   },
   {
     "id": "retailleau-retraites-2",

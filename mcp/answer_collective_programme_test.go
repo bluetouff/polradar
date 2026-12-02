@@ -123,7 +123,7 @@ func TestPublishedNamedCollectiveProgramme(t *testing.T) {
 	}
 	if _, exists := c.byID["place-publique-doubler-budget-horizon-europe"]; exists {
 		for _, row := range []struct{ question, id, value, page string }{
-			{"Quel facteur Place publique prévoit-il pour le budget d’Horizon Europe dans son Acte I ?", "place-publique-doubler-budget-horizon-europe", "2 fois", "24"},
+			{"Quel facteur Place publique prévoit-il pour le budget d’Horizon Europe dans son Acte I ?", "place-publique-doubler-budget-horizon-europe", "×2", "24"},
 			{"À partir de combien de salariés l’Acte I de Place publique prévoit-il de renforcer la représentation dans les conseils d’administration ?", "place-publique-administrateurs-salaries-des-100", "100 salariés", "41"},
 		} {
 			t.Run(row.id, func(t *testing.T) {

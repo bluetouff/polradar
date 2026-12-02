@@ -1,5 +1,6 @@
 ---
 import GraphicWorkbench from './GraphicWorkbench.astro';
+import { studioEmbedEdition } from '../lib/studio';
 import {
   editionId,
   publicationCode,
@@ -7,7 +8,7 @@ import {
   type GraphicDataLink,
 } from '../lib/chart-publication';
 interface Props {
-  edition: Graphic;
+  studioId: string;
   latest: Graphic;
   livePath: string;
   livePage: string;
@@ -19,7 +20,7 @@ interface Props {
   expanded?: boolean;
 }
 const {
-  edition,
+  studioId,
   latest,
   livePath,
   livePage,
@@ -30,7 +31,8 @@ const {
   liveData,
   expanded,
 } = Astro.props;
-const preview = '/graphiques/editions/' + editionId(edition) + '.svg';
+const { original, frozen } = studioEmbedEdition(studioId);
+const preview = '/graphiques/editions/' + editionId(frozen) + '.svg';
 const modes = [
   {
     id: 'actualisee',
@@ -47,14 +49,14 @@ const modes = [
     title: 'Version figée',
     description:
       'Édition du ' +
-      edition.dateLabel +
-      '. Le code contient l’image et ses références. Vous pouvez aussi télécharger le SVG et l’héberger sur votre site.',
+      frozen.dateLabel +
+      '. Le SVG contient le graphique, ses données et ses références. Vous pouvez le télécharger pour l’héberger sur votre site.',
     preview,
-    width: edition.width,
-    height: edition.height,
-    alt: edition.alt,
+    width: frozen.width,
+    height: frozen.height,
+    alt: frozen.alt,
     code: publicationCode(
-      edition,
+      frozen,
       livePath,
       livePage,
       liveAlt,
@@ -69,6 +71,6 @@ const modes = [
 <GraphicWorkbench
   {modes}
   {expanded}
-  selected={editionId(edition) === editionId(latest) ? 0 : 1}
+  selected={editionId(original) === editionId(latest) ? 0 : 1}
   intro="Copiez le HTML dans votre article. Le graphique fonctionne sans script ni traceur."
 />

@@ -4,74 +4,17 @@ import SalaryCalculator from '../../components/SalaryCalculator.astro';
 import Icon from '../../components/Icon.astro';
 import comparison from '../../data/retirement-comparison.json';
 import { retirementUrl } from '../../lib/retirement-comparison.mjs';
-import { householdSimulators } from '../../lib/household-simulators.mjs';
-
-const directory = [
-  ...householdSimulators.map((entry) => ({
-    ...entry,
-    href: '/economie/simulateurs/' + entry.id + '/',
-  })),
-  {
-    id: 'electricite',
-    title: 'Taxes sur l’électricité',
-    summary: 'Mesurer l’effet de la TVA et de l’accise sur vos kilowattheures.',
-    icon: 'climat',
-    href: '/economie/simulateurs/electricite/',
-  },
-  {
-    id: 'csg',
-    title: 'CSG sur le salaire',
-    summary: 'Calculer la contribution à partir d’un salaire brut mensuel.',
-    icon: 'fiscalite',
-    href: '#calculer-csg',
-  },
-  {
-    id: 'retraite',
-    title: 'Retraite par génération',
-    summary: 'Comparer l’âge de départ, les trimestres et le taux plein.',
-    icon: 'retraites',
-    href: '#sim-retraite',
-  },
-];
-const panels = [
-  {
-    id: 'revenus',
-    label: 'Salaire et travail',
-    topics: ['smic', 'csg', 'temps-de-travail', 'impot-sur-le-revenu'],
-  },
-  {
-    id: 'depenses',
-    label: 'Factures et logement',
-    topics: [
-      'electricite',
-      'carburants',
-      'loyers',
-      'premier-achat-immobilier',
-      'abonnement-transports',
-    ],
-  },
-  {
-    id: 'famille',
-    label: 'Famille, santé et retraite',
-    topics: [
-      'creche',
-      'allocations-familiales',
-      'successions',
-      'retraite',
-      'consultation-medicale',
-    ],
-  },
-].map((panel) => ({
-  ...panel,
-  tools: panel.topics.map((id) => directory.find((entry) => entry.id === id)!),
-}));
+import {
+  everydayToolGroups,
+  everydayTools,
+} from '../../lib/everyday-tools.mjs';
 ---
 
 <Base
   title="Mon quotidien · Simulateurs de Polradar"
   section="/economie/simulateurs/"
   description={
-    directory.length +
+    everydayTools.length +
     ' outils pour calculer vos revenus, votre impôt, vos dépenses et vos remboursements, et consulter les propositions sourcées.'
   }
 >
@@ -84,12 +27,12 @@ const panels = [
         <h1>Mon quotidien</h1>
       </div>
       <p>
-        {directory.length} outils pour calculer vos revenus, vos dépenses et vos
-        droits, et retrouver les propositions qui les concernent.
+        {everydayTools.length} outils pour calculer vos revenus, vos dépenses et
+        vos droits, et retrouver les propositions qui les concernent.
       </p>
     </div>
     <nav aria-label="Catégories des simulateurs">
-      {panels.map((panel) => (
+      {everydayToolGroups.map((panel) => (
         <a href={'#daily-' + panel.id}>
           <span>{panel.label}</span>
           <Icon name="arrow" />
@@ -99,7 +42,7 @@ const panels = [
   </header>
 
   <div class="daily-directory">
-    {panels.map((panel) => (
+    {everydayToolGroups.map((panel) => (
       <section
         class="daily-group"
         data-group={panel.id}
@@ -130,13 +73,15 @@ const panels = [
     ))}
   </div>
   <p class="daily-note">
-    <Icon name="chiffrement" /> Les valeurs saisies restent dans votre
+    <Icon name="chiffrement" /> Les montants saisis restent dans votre
     navigateur.
   </p>
 
   <SalaryCalculator />
   <section class="panel daily-retirement" aria-labelledby="sim-retraite">
-    <h2 id="sim-retraite">Retraite par génération</h2>
+    <h2 id="sim-retraite" tabindex="-1">
+      Retraite par génération
+    </h2>
     <p>
       Choisissez votre période de naissance pour comparer l’âge légal, les
       trimestres nécessaires et l’âge du taux plein dans le régime général.
@@ -253,6 +198,14 @@ const panels = [
     --daily-tint: #e1ecf2;
     --daily-accent: #284e68;
   }
+  .daily-group[data-group='avenir'] {
+    --daily-tint: #e9e9f1;
+    --daily-accent: #4a4968;
+  }
+  .daily-group h2,
+  .daily-retirement h2 {
+    scroll-margin-top: 1rem;
+  }
   .daily-group h2 {
     margin: 0.75rem 0 0.6rem;
     font: 400 clamp(1.15rem, 2.4vw, 1.35rem) / 1.28 var(--serif);
@@ -262,9 +215,6 @@ const panels = [
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.75rem;
-  }
-  .daily-group h2 {
-    scroll-margin-top: 1rem;
   }
   .daily-tool {
     min-width: 0;

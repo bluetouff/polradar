@@ -150,6 +150,8 @@ export function measureCard(
       el('b', number(metric.value)),
       document.createTextNode(` ${metric.unit}`),
     );
+    if (metric.condition)
+      span.append(el('small', metric.condition, 'measure-quantity-context'));
     quantities.append(span);
   });
   measure.amounts.forEach((amount) => {
@@ -160,6 +162,8 @@ export function measureCard(
         ` / ${amount.period} ${amount.basis === 'non-applicable' ? '' : amount.basis}`,
       ),
     );
+    if (amount.condition)
+      span.append(el('small', amount.condition, 'measure-quantity-context'));
     quantities.append(span);
   });
   const links = el('div', undefined, 'measure-links'),
@@ -204,7 +208,12 @@ export function renderMetricPlots(
     key: string;
     label: string;
     unit: string;
-    values: Array<{ name: string; value: number; measureId: string }>;
+    values: Array<{
+      name: string;
+      value: number;
+      measureId: string;
+      condition?: string;
+    }>;
   }>,
 ) {
   container.replaceChildren();
@@ -242,6 +251,8 @@ export function renderMetricPlots(
         }),
       );
       link.append(el('span', row.name), chart, el('strong', number(row.value)));
+      if (row.condition)
+        link.append(el('small', row.condition, 'metric-context'));
       panel.append(link);
     });
     container.append(panel);

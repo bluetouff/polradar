@@ -450,7 +450,7 @@ def main():
     parser.add_argument("--revision", required=True, help="commit à 40 caractères servi par le site")
     parser.add_argument("--revision-service", required=True, help="commit à 40 caractères servi par le MCP")
     parser.add_argument("--modele", default="gpt-6.2-sol")
-    parser.add_argument("--jeu", choices=("regression", "independant"), default="regression")
+    parser.add_argument("--jeu", choices=("regression", "independant", "generalisation"), default="regression")
     parser.add_argument("--cas", action="append")
     parser.add_argument("--parallele", type=int, choices=(1, 2), default=1,
                         help="nombre de tours simultanés, sur le serveur local seulement")
@@ -463,9 +463,9 @@ def main():
     revisions = (args.revision, args.revision_service)
     if any(not re.fullmatch(r"[0-9a-f]{40}", rev) for rev in revisions):
         parser.error("Les deux révisions doivent être des commits complets.")
-    path = FIXTURES / ("questions-assistant-independant.json" if args.jeu == "independant"
-                       else "questions-assistant.json")
-    cases = load_independent_cases(path) if args.jeu == "independant" else load_cases()
+    filename = "questions-assistant.json" if args.jeu == "regression" else f"questions-assistant-{args.jeu}.json"
+    path = FIXTURES / filename
+    cases = load_cases() if args.jeu == "regression" else load_independent_cases(path)
     if set(args.cas or ()) - {case["id"] for case in cases}:
         parser.error("Identifiant absent du jeu sélectionné.")
     selected = [case for case in cases if not args.cas or case["id"] in args.cas]

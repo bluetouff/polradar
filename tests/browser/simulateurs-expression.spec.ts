@@ -8,8 +8,25 @@ test('les quatorze outils sont accessibles depuis Mon quotidien sur mobile', asy
   await expect(
     page.getByRole('heading', { name: 'Mon quotidien' }),
   ).toBeVisible();
-  await expect(page.locator('[data-simulator-card]')).toHaveCount(14);
-  await page.getByRole('link', { name: /Droits de succession/ }).click();
+  const tools = page.locator('[data-simulator-card]');
+  await expect(tools).toHaveCount(14);
+  const destinations = await tools.evaluateAll((links) =>
+    links.map((link) => link.getAttribute('href')),
+  );
+  expect(new Set(destinations).size).toBe(14);
+  const category = page
+    .getByRole('navigation', { name: 'Catégories des simulateurs' })
+    .getByRole('link', { name: 'Préparer ma retraite ou une succession' });
+  await category.press('Enter');
+  await expect(page).toHaveURL(/#daily-avenir$/);
+  await expect(page.locator('#daily-avenir')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('[data-simulator-card="retraite"]')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(
+    page.locator('[data-simulator-card="successions"]'),
+  ).toBeFocused();
+  await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/economie\/simulateurs\/successions\/$/);
   await expect(
     page.getByRole('heading', { name: 'Droits de succession' }),

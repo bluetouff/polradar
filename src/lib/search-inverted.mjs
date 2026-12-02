@@ -16,10 +16,11 @@ export const compactSearchLimits = {
   expanded: 64 * 1024 * 1024,
 };
 const version = 1;
-const catalogueVersion = 2;
+const catalogueVersion = 3;
 
 /** @typedef {import('./search').SearchEntry} SearchEntry */
-/** @typedef {[string, string, string, string | [number, string], string, string, string, string, string, string]} PackedMeasure */
+/** @typedef {[string, string, string, string | [number, string], number, number, number, number, number, number]} PackedMeasure */
+/** @typedef {[string, string, string, string | [number, string], string, string, string, string, string, string]} LegacyPackedMeasure */
 const measureFields = new Set([
   'id',
   'type',
@@ -37,8 +38,22 @@ const measureFields = new Set([
 
 /** @param {SearchEntry[]} rows */
 export function packSearchCatalogue(rows) {
+  /** @type {string[]} */
+  const dictionary = [];
+  /** @type {Map<string, number>} */
+  const ids = new Map();
+  /** @param {string} value */
+  function intern(value) {
+    const existing = ids.get(value);
+    if (existing !== undefined) return existing;
+    const id = dictionary.length;
+    dictionary.push(value);
+    ids.set(value, id);
+    return id;
+  }
   return {
     version: catalogueVersion,
+    dictionary,
     rows: rows.map((row) => {
       const {
         id,
@@ -78,15 +93,15 @@ export function packSearchCatalogue(rows) {
         offset < 0
           ? text
           : [
-              offset,
-              text.slice(0, offset) + text.slice(offset + summary.length),
+              intern(text.slice(0, offset)),
+              text.slice(offset + summary.length),
             ],
-        candidate,
-        author,
-        theme,
-        year,
-        scope,
-        date,
+        intern(candidate),
+        intern(author),
+        intern(theme),
+        intern(year),
+        intern(scope),
+        intern(date),
       ];
       return measure;
     }),
@@ -94,12 +109,26 @@ export function packSearchCatalogue(rows) {
 }
 
 /**
- * @param {ReturnType<typeof packSearchCatalogue>} catalogue
+ * @param {{version:number,dictionary?:string[],rows:Array<SearchEntry|PackedMeasure|LegacyPackedMeasure>}} catalogue
  * @returns {SearchEntry[]}
  */
 export function unpackSearchCatalogue(catalogue) {
-  if (catalogue.version !== catalogueVersion || !Array.isArray(catalogue.rows))
+  const indexed = catalogue.version === catalogueVersion;
+  if (
+    (!indexed && catalogue.version !== 2) ||
+    !Array.isArray(catalogue.rows) ||
+    (indexed && !Array.isArray(catalogue.dictionary))
+  )
     throw Error('Format d’index inconnu');
+  /** @param {number|string} reference */
+  const field = (reference) => {
+    const value =
+      indexed && typeof reference === 'number'
+        ? catalogue.dictionary?.[reference]
+        : reference;
+    if (typeof value !== 'string') throw Error('Valeur d’index inconnue');
+    return value;
+  };
   return catalogue.rows.map((row) => {
     if (!Array.isArray(row)) return row;
     const [
@@ -117,7 +146,9 @@ export function unpackSearchCatalogue(catalogue) {
     const text =
       typeof body === 'string'
         ? body
-        : body[1].slice(0, body[0]) + summary + body[1].slice(body[0]);
+        : indexed
+          ? field(body[0]) + summary + body[1]
+          : body[1].slice(0, body[0]) + summary + body[1].slice(body[0]);
     return {
       id: 'mesure-' + slug,
       type: 'mesure',
@@ -125,12 +156,12 @@ export function unpackSearchCatalogue(catalogue) {
       summary,
       text,
       url: `/mesures/${slug}/`,
-      candidate,
-      author,
-      theme,
-      year,
-      scope,
-      date,
+      candidate: field(candidate),
+      author: field(author),
+      theme: field(theme),
+      year: field(year),
+      scope: field(scope),
+      date: field(date),
     };
   });
 }
