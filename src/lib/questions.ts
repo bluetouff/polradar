@@ -4670,7 +4670,7 @@ const additionalAnswers: Record<string, string[]> = {
     'attal-plan-messmer-2-v1',
     'villepin-poursuivre-le-programme-de-six-reacteurs-epr2-v1',
     'melenchon-fermer-les-centrales-nucleaires-et-arreter-les-epr2-v1',
-    'lisnard-prolonger-reacteurs-nucleaires-60-ans-v1',
+    'lisnard-prolonger-reacteurs-nucleaires-60-ans-v2',
     'lisnard-nouveaux-epr-et-mini-reacteurs-v1',
     'groupe-rn-accroitre-production-nucleaire-2025-v1',
     'saforcada-energie-parc-nucleaire-et-reseaux-v1',
@@ -4737,7 +4737,7 @@ const additionalAnswers: Record<string, string[]> = {
     'villepin-chronique-instaurer-taux-unique-csg-v1',
     'ecologistes-programme-rendre-csg-progressive-augmenter-un-point-v1',
     'saforcada-reduire-csg-salaires-deux-tranches-v2',
-    'lisnard-baisser-csg-revenus-activite-66-v1',
+    'lisnard-baisser-csg-revenus-activite-66-v2',
     'melenchon-fusionner-les-cotisations-sociales-et-la-csg-v1',
   ],
   'fiscalite-transmission-patrimoine': [
@@ -6954,7 +6954,7 @@ const additionalAnswers: Record<string, string[]> = {
     'tondelier-livret-moyens-cse-transition-ecologique-v1',
     'groupe-rn-france-entreprend-faciliter-nouveaux-syndicats-candidatures-libres-v1',
     'groupe-rn-france-entreprend-controle-financier-syndicats-regles-partis-v1',
-    'place-publique-administrateurs-salaries-des-100-v1',
+    'place-publique-administrateurs-salaries-des-100-v2',
     'place-publique-cheque-syndical-v1',
     'place-publique-priorite-accords-branche-v1',
     'retailleau-ouvrir-conclusion-accords-cse-referendum-v1',
@@ -6990,7 +6990,7 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-retirer-mission-placement-france-travail-v2',
   ],
   'institutions-competences-territoires': [
-    'lepen-rendre-adhesion-intercommunale-facultative-v1',
+    'lepen-rendre-adhesion-intercommunale-facultative-v2',
     'lepen-clarifier-competences-locales-place-commune-v1',
     'attal-big-bang-territorial-v1',
     'retailleau-transferer-missions-ademe-regions-v1',
@@ -8497,7 +8497,7 @@ const additionalAnswers: Record<string, string[]> = {
   'education-evaluation-diplomes': [
     'lisnard-instance-independante-evaluation-ecoles-v1',
     'lisnard-rendre-accessibles-evaluations-ecoles-trois-criteres-v1',
-    'lisnard-evaluations-cm2-sixieme-troisieme-v1',
+    'lisnard-evaluations-cm2-sixieme-troisieme-v2',
     'lisnard-evaluation-debat-national-ecole-v1',
     'lisnard-retablir-notes-chiffrees-ecole-v1',
     'melenchon-livre-retablir-diplome-national-baccalaureat-v1',
@@ -10512,7 +10512,7 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'La revendication porte sur tout revenu. Le communiqué ne fixe ni salaire horaire ni référence au SMIC.',
     'lisnard-exoneration-emploi-domicile-smic-v1':
       'L’exonération concerne les charges de l’employeur à domicile lorsque le salarié est payé au SMIC.',
-    'lisnard-baisser-csg-revenus-activite-66-v1':
+    'lisnard-baisser-csg-revenus-activite-66-v2':
       'La baisse de CSG viserait les revenus d’activité, dont les salaires au SMIC. La mesure ne modifie pas le salaire minimum.',
   },
   'numerique-acces-communications': {
@@ -10638,7 +10638,7 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le plan santé précise les contraintes à retenir pour calculer les droits à la retraite. Il ne définit pas les conditions d’âge d’un départ anticipé.',
     'melenchon-reconnaitre-penibilite-metiers-feminises-v1':
       'Le plan féministe énumère les facteurs à prendre en compte pour les métiers majoritairement exercés par des femmes. L’effet sur l’âge de départ n’est pas précisé.',
-    'lepen-preserver-carrieres-longues-plus-favorables-v1':
+    'lepen-preserver-carrieres-longues-plus-favorables-v2':
       'Le passage prévoit de conserver le dispositif des carrières longues quand il est plus favorable. Les critères d’un départ propre aux métiers pénibles ne sont pas détaillés.',
     'tinland-taux-plein-55-60-v1':
       'Le chapitre annonce des aménagements pour les métiers les plus pénibles. Il ne donne pas l’âge ni les critères propres à ces départs.',
