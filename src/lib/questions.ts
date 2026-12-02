@@ -38,15 +38,6 @@ const examinedDocuments: Record<
         'Chapitre 16, proposition 161. Le texte prévoit une concertation et ne fixe ni âge de départ ni durée de cotisation.',
     },
   ],
-  'soins-de-proximite': [
-    {
-      candidate: 'polony',
-      sourceId: 'polony-vision',
-      checked: '2026-11-23',
-      locator:
-        'Ma vision pour la France, passages sur l’hôpital et les services publics. Aucun dispositif d’accès local aux soins identifié dans ce texte.',
-    },
-  ],
   'mobilite-territoires': [
     {
       candidate: 'collovati',
@@ -1037,7 +1028,10 @@ const additions = [
     title: 'Quels carburants de substitution développer ?',
     terms:
       'carburants biogaz BioGNV biométhane gaz naturel véhicules transport routier biodiesel essence diesel bioéthanol',
-    versions: ['ncho-biognv-recyclage-agricole-v1'],
+    versions: [
+      'ncho-biognv-recyclage-agricole-v1',
+      'tondelier-tourisme-taxer-kerosene-aviation-v1',
+    ],
   },
   {
     id: 'europe-diplomatie-moyen-orient',
@@ -1350,6 +1344,7 @@ const additions = [
       'arrêts maladie arrêts de travail jour de carence indemnités journalières durée des arrêts prescription d’arrêts maladie contrôle des arrêts',
     versions: [
       'retailleau-comptes-trois-jours-carence-fonction-publique-v1',
+      'philippe-controler-arrets-maladie-sur-signalement-v1',
       'retailleau-comptes-reexaminer-arrets-maladie-trois-six-mois-v1',
       'retailleau-comptes-mettre-sous-accord-prealable-prescripteurs-atypiques-v1',
       'retailleau-comptes-encadrer-prescription-renouvellement-arrets-v1',
@@ -1417,7 +1412,7 @@ const additions = [
       'retailleau-lr-logement-permis-diviser-logements-zones-tendues-v1',
       'retailleau-lr-logement-substitution-prefet-interdiction-louer-indignite-v1',
       'retailleau-lr-logement-refuser-colocations-multiples-indignes-v1',
-      'roussel-campagne-conditionner-locations-touristiques-compensation-surface-v1',
+      'roussel-programme-compenser-surfaces-locations-touristiques-v2',
     ],
   },
   {
@@ -1482,7 +1477,7 @@ const additions = [
       'polony-outre-mer-alleger-cotisations-heures-supplementaires-v1',
       'polony-outre-mer-premier-cdi-experimentation-v1',
       'polony-outre-mer-lycees-pro-apprentissage-filiere-locale-v1',
-      'polony-outre-mer-renforcer-filiere-agricole-locale-v1',
+      'polony-outre-mer-renforcer-filiere-agricole-locale-v2',
       'polony-outre-mer-moderniser-transformation-peche-v1',
       'polony-outre-mer-entretien-naval-former-techniciens-v1',
       'patriotes-projet-outre-mer-formation-emploi-industries-v1',
@@ -1516,6 +1511,8 @@ const additions = [
     versions: [
       'place-publique-coordination-etat-departements-protection-enfance-v2',
       'glucksmann-place-publique-simplifier-circuit-signalement-enfance-v1',
+      'polony-projet-parquet-national-et-filiere-crimes-sexuels-v1',
+      'polony-projet-former-professionnels-protection-enfance-v1',
     ],
   },
   {
@@ -2260,6 +2257,7 @@ const additions = [
     versions: [
       'retailleau-lr-agriculture-presomption-bonne-foi-controles-v1',
       'retailleau-lr-agriculture-resserrer-recours-projets-agricoles-v1',
+      'polony-projet-guichet-unique-controles-coordonnes-agricoles-v1',
     ],
   },
   {
@@ -2286,6 +2284,7 @@ const additions = [
       'retailleau-lr-agriculture-relever-forfait-petites-fermes-v1',
       'retailleau-lr-agriculture-verser-aides-investissement-par-anticipation-v1',
       'retailleau-lr-agriculture-fixer-objectifs-production-par-filiere-v1',
+      'polony-projet-garantir-revenu-agricole-smic-v1',
     ],
   },
   {
@@ -2812,6 +2811,7 @@ const additions = [
     versions: [
       'attal-nov28-sanctuariser-budgets-regaliens-v1',
       'philippe-nov28-exiger-de-letat-et-des-collectivites-un-quart-de-leffort-de-redressement-an-v1',
+      'tonin-reduire-depenses-non-essentielles-avant-hausse-impots-v1',
     ],
   },
   {
@@ -2826,6 +2826,8 @@ const additions = [
       'attal-nov28-contrat-entreprise-lyceen-professionnel-v1',
       'attal-nov28-parcours-orientation-eleves-v1',
       'attal-ffb-adapter-filieres-lycees-professionnels-v1',
+      'polony-projet-decouvrir-technique-arts-fabrication-au-college-v1',
+      'polony-projet-rendre-secondaire-plus-souple-entre-filieres-v1',
     ],
   },
   {
@@ -2876,6 +2878,8 @@ const additions = [
       'attal-nov28-sanctions-alertes-secheresse-v1',
       'lisnard-entretien-ouvrages-seuils-vannes-v1',
       'lisnard-accelerer-autorisations-retenues-agricoles-v1',
+      'polony-reutiliser-stocker-eau-renover-reseaux-v2',
+      'polony-projet-securiser-eau-potable-prioritaire-v1',
     ],
   },
   {
@@ -2935,6 +2939,14 @@ const additions = [
       'renaissance-creer-des-centres-daccueil-permanent-pour-les-victimes-de-violences-sexuell-v1',
       'renaissance-donner-acces-a-un-avocat-de-permanence-des-le-depot-de-plainte-pour-certain-v1',
       'renaissance-informer-systematiquement-les-victimes-avant-la-liberation-de-lauteur-de-vi-v1',
+      'ps-loi-integrale-budget-trois-milliards-v1',
+      'ps-loi-integrale-reintroduire-protection-femmes-etrangeres-v1',
+      'ps-loi-integrale-creer-juridictions-specialisees-v1',
+      'ps-loi-integrale-entretiens-annuels-eleves-v1',
+      'ps-loi-integrale-certificats-honorabilite-mineurs-v1',
+      'ps-loi-integrale-conge-demarches-violences-v1',
+      'ps-loi-integrale-renforcer-unites-medico-judiciaires-v1',
+      'ps-loi-integrale-inclure-violences-economiques-definition-legale-v1',
     ],
   },
   {
@@ -3019,6 +3031,7 @@ const additions = [
     versions: [
       'melenchon-soutien-renovation-tertiaire-tpe-pme-v1',
       'melenchon-renovation-canicule-ecoles-ehpad-hopitaux-v1',
+      'polony-projet-adapter-batiments-chaleur-pompes-reversibles-v1',
     ],
   },
   {
@@ -3205,6 +3218,7 @@ const additions = [
       'markovic-transport-public-gratuit-chiens-chats-v1',
       'rohou-stationnements-peripherie-gratuits-v1',
       'dubuisson-ferroutage-hubs-multimodaux-v1',
+      'polony-projet-minimum-transport-collectif-bassin-vie-v1',
     ],
   },
   {
@@ -3241,6 +3255,8 @@ const additions = [
       'collovati-reducteurs-debit-batiments-v1',
       'collovati-canadair-production-v1',
       'dubuisson-urbanisme-bioclimatique-v1',
+      'polony-projet-renforcer-moyens-office-national-forets-v1',
+      'polony-projet-filiere-francaise-bombardiers-eau-v1',
     ],
   },
   {
@@ -3323,6 +3339,7 @@ const additions = [
       'rohou-interdire-cultures-ogm-v1',
       'legendre-circuits-courts-v1',
       'dubuisson-transformer-produits-agricoles-localement-v1',
+      'polony-projet-supprimer-deux-normes-agricoles-pour-une-v1',
     ],
   },
   {
@@ -3492,6 +3509,8 @@ const additions = [
       'asselineau-reduire-flotte-aerienne-presidentielle-v1',
       'dubuisson-fonds-souverain-financement-v1',
       'dubuisson-regle-constitutionnelle-equilibre-v1',
+      'tonin-auditer-dette-publique-v1',
+      'tonin-etudier-financement-banque-centrale-publique-v1',
     ],
   },
   {
@@ -3542,6 +3561,7 @@ const additions = [
       'collovati-remuneration-president-v1',
       'collovati-indemnites-parlementaires-v1',
       'collovati-remuneration-gouvernement-v1',
+      'tonin-mandat-unique-non-renouvelable-v1',
     ],
   },
   {
@@ -3561,6 +3581,10 @@ const additions = [
       'asselineau-diviser-par-deux-conseillers-departementaux-v1',
       'collovati-suppression-cese-ceser-v1',
       'collovati-deputes-etranger-v1',
+      'tonin-assemblee-300-volontaires-tires-au-sort-v1',
+      'tonin-interdire-groupes-et-symboles-partisans-v1',
+      'tonin-vote-parlementaire-secret-sans-abstention-v1',
+      'tonin-permettre-maires-agriculteurs-sieger-v1',
     ],
   },
   {
@@ -3623,10 +3647,10 @@ const additions = [
       'hôpital public ARS soignants organisation système de santé financement',
     versions: [
       'delmur-primes-soignants-bienveillance-v1',
-
       'asselineau-ecarter-suppressions-massives-postes-agents-front-v1',
       'collovati-suppression-ars-v1',
       'herlin-reduire-administratif-hopitaux-v1',
+      'polony-projet-reorienter-soins-non-urgents-hopital-v1',
     ],
   },
   {
@@ -3834,8 +3858,9 @@ const additions = [
       'markovic-brevets-organismes-vivants-v1',
       'rohou-tpe-pme-aide-perennite-v1',
       'collovati-acheter-produire-france-v1',
-
       'dubuisson-pole-excellence-investisseurs-v1',
+      'polony-projet-filiere-francaise-bombardiers-eau-v1',
+      'polony-projet-conditionner-investissements-etrangers-adaptation-climatique-v1',
     ],
   },
   {
@@ -3931,6 +3956,7 @@ const additions = [
     versions: [
       'dubuisson-registre-national-assurance-immatriculation-v1',
       'dubuisson-billetterie-logistique-controle-v1',
+      'polony-projet-porter-fret-ferroviaire-25-pour-cent-v1',
     ],
   },
   {
@@ -4018,6 +4044,20 @@ const additions = [
     ],
   },
   {
+    id: 'institutions-pilotage-tourisme',
+    theme: 'institutions',
+    title: 'Qui piloterait la politique nationale du tourisme ?',
+    terms:
+      'tourisme ministère du Tourisme comité interministériel Matignon Premier ministre gouvernance Atout France',
+    versions: [
+      'roussel-tourisme-ministere-plein-exercice-v1',
+      'attal-tourisme-ministere-plein-exercice-matignon-v1',
+      'lepen-tourisme-ministere-plein-exercice-v1',
+      'retailleau-tourisme-pilotage-matignon-v1',
+      'philippe-tourisme-comite-interministeriel-v1',
+    ],
+  },
+  {
     id: 'travail-commande-publique',
     theme: 'travail',
     title: 'Quels critères privilégier dans la commande publique ?',
@@ -4027,6 +4067,7 @@ const additions = [
       'markovic-contrats-debouches-filieres-vegetales-v1',
       'lisnard-commande-publique-champions-technologiques-v1',
       'roussel-salon-flechage-commande-publique-produits-france-60-v1',
+      'polony-commande-production-v3',
     ],
   },
   {
@@ -4395,6 +4436,7 @@ const additions = [
       'dlf-septennat-referendum-revocatoire-v1',
       'melenchon-institutions-2-v1',
       'pic-mandat-imperatif-revocable-v1',
+      'tonin-autoriser-revocation-elus-v1',
     ],
   },
   {
@@ -4441,6 +4483,7 @@ const additions = [
       'ps-prix-minimums-agricoles-v1',
       'villepin-contrats-prix-volumes-agricoles-v1',
       'villepin-statut-fermes-familiales-v1',
+      'polony-projet-garantir-revenu-agricole-smic-v1',
     ],
   },
   {
@@ -4905,6 +4948,7 @@ const additionalAnswers: Record<string, string[]> = {
   ],
   'soins-de-proximite': [
     'attal-elargir-contribution-professions-soins-proximite-v1',
+    'polony-projet-garantir-equipe-traitante-six-mois-v1',
     'melenchon-livre-retablir-permanence-soins-medecins-obligatoire-v1',
     'hatchikian-investir-petits-hopitaux-proximite-v1',
     'hatchikian-maisons-sante-proximite-financement-v1',
@@ -5018,6 +5062,7 @@ const additionalAnswers: Record<string, string[]> = {
   ],
   'institutions-declenchement-referendum': [
     'roussel-referendum-initiative-populaire-v1',
+    'tonin-initiative-parlementaire-referendums-majeurs-v1',
     'hatchikian-ric-communal-departemental-v1',
     'hatchikian-ric-legislatif-500000-v1',
     'darboux-consultations-obligatoires-decisions-locales-v1',
@@ -5196,7 +5241,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-outremer-cantines-hopitaux-produits-locaux-v1',
     'saforcada-priorite-produits-francais-restauration-publique-v1',
     'groupe-rn-restauration-collective-criteres-locaux-v1',
-    'polony-commande-production-v2',
+    'polony-commande-production-v3',
     'tinland-restauration-collective-locale-v1',
     'delmur-cantines-locales-bio-v1',
     'pic-prix-plancher-agricole-v1',
@@ -5806,7 +5851,7 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-financer-canalisations-eau-guadeloupe-v1',
     'melenchon-declencher-orsec-eau-plafonner-bouteilles-v1',
     'melenchon-ne-pas-repercuter-dette-eau-investissements-v1',
-    'polony-reutiliser-stocker-eau-renover-reseaux-v1',
+    'polony-reutiliser-stocker-eau-renover-reseaux-v2',
     'ecologistes-renover-les-reseaux-deau-en-particulier-outre-mer-v1',
     'batho-conseils-citoyens-eau-v1',
     'ps-rendre-les-pollueurs-legalement-redevables-des-couts-de-depollution-de-leau-v1',
@@ -10528,7 +10573,7 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Ce plafonnement cible les prix alimentaires et les marges des intermédiaires. Il complète les propositions sur la rémunération des producteurs.',
     'ecologistes-programme-faciliter-remplacement-conges-agricoles-v1':
       'La mesure concerne les conditions de travail et d’exercice des exploitants.',
-    'polony-commande-production-v2':
+    'polony-commande-production-v3':
       'La priorité dans les achats publics vise à garantir des débouchés aux producteurs. Le prix payé aux exploitations reste à préciser.',
   },
   'education-acces-etudes': {

@@ -39327,5 +39327,1029 @@
       "checked": "2026-11-30",
       "base": "Parmi les inscrits, 1 369 répondants ont exprimé une intention. L’effectif utile après redressement et pondération selon la probabilité de vote est de 1 014 personnes (notice, p. 2)."
     }
+  },
+  {
+    "id": "ifop-2026-12-01-10405-p9",
+    "institute": "Ifop",
+    "commissioner": "LCI, Le Figaro et Sud Radio",
+    "published": "2026-12-01",
+    "fieldworkStart": "2026-11-27",
+    "fieldworkEnd": "2026-11-30",
+    "sampleSize": 1820,
+    "registeredSample": 1694,
+    "usefulSample": 1089,
+    "round": "premier",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "population": "Inscrits certains d’aller voter et ayant exprimé une intention de vote.",
+    "method": "Questionnaire auto-administré en ligne, méthode des quotas et redressements sociodémographique et politique (notice, p. 2).",
+    "noticePage": 9,
+    "noIntention": null,
+    "margin": {
+      "min": 1.3,
+      "max": 2.7,
+      "confidence": 95
+    },
+    "scenario": "Premier tour · offre élargie",
+    "noticeSource": "notice-commission-10405",
+    "resultSource": "ifop-fiducial-rapport-2026-12-01",
+    "resultPage": 9,
+    "results": [
+      {
+        "id": "arthaud",
+        "name": "Nathalie Arthaud",
+        "percentage": 0.5
+      },
+      {
+        "id": "melenchon",
+        "name": "Jean-Luc Mélenchon",
+        "percentage": 17
+      },
+      {
+        "id": "roussel",
+        "name": "Fabien Roussel",
+        "percentage": 1.5
+      },
+      {
+        "id": "tondelier",
+        "name": "Marine Tondelier",
+        "percentage": 2
+      },
+      {
+        "id": "glucksmann",
+        "name": "Raphaël Glucksmann",
+        "percentage": 8
+      },
+      {
+        "id": "bouamrane",
+        "name": "Karim Bouamrane",
+        "percentage": null
+      },
+      {
+        "id": "attal",
+        "name": "Gabriel Attal",
+        "percentage": 3
+      },
+      {
+        "id": "philippe",
+        "name": "Édouard Philippe",
+        "percentage": 8
+      },
+      {
+        "id": "villepin",
+        "name": "Dominique de Villepin",
+        "percentage": 2
+      },
+      {
+        "id": "retailleau",
+        "name": "Bruno Retailleau",
+        "percentage": 3
+      },
+      {
+        "id": "lisnard",
+        "name": "David Lisnard",
+        "percentage": 15
+      },
+      {
+        "id": "dupont-aignan",
+        "name": "Nicolas Dupont-Aignan",
+        "percentage": 1.5
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 34
+      },
+      {
+        "id": "zemmour",
+        "name": "Éric Zemmour",
+        "percentage": 2
+      },
+      {
+        "id": "polony",
+        "name": "Natacha Polony",
+        "percentage": 1
+      },
+      {
+        "id": "riner",
+        "name": "Teddy Riner",
+        "percentage": 1.5
+      }
+    ],
+    "uncertainty": "La marge est celle que l’Ifop indique pour cette hypothèse. La notice dénombre 252 personnes sans réponse, 45 abstentions et 78 votes blancs ou nuls. La notice et le rapport affichent un tiret pour Karim Bouamrane, sans score chiffré.",
+    "surveyId": "ifop-2026-11-27",
+    "question": {
+      "status": "verifiee",
+      "wording": "Si dimanche prochain se déroulait le premier tour de l’élection présidentielle, pour lequel des candidats suivants y aurait-il le plus de chances que vous votiez ?",
+      "sourceId": "notice-commission-10405",
+      "page": 9,
+      "checked": "2026-12-02",
+      "base": "Suffrages exprimés parmi les inscrits certains d’aller voter. La notice indique 1 089 personnes dans cette base."
+    }
+  },
+  {
+    "id": "ifop-2026-12-01-10405-p10",
+    "institute": "Ifop",
+    "commissioner": "LCI, Le Figaro et Sud Radio",
+    "published": "2026-12-01",
+    "fieldworkStart": "2026-11-27",
+    "fieldworkEnd": "2026-11-30",
+    "sampleSize": 1820,
+    "registeredSample": 1694,
+    "usefulSample": 1096,
+    "round": "premier",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "population": "Inscrits certains d’aller voter et ayant exprimé une intention de vote.",
+    "method": "Questionnaire auto-administré en ligne, méthode des quotas et redressements sociodémographique et politique (notice, p. 2).",
+    "noticePage": 10,
+    "noIntention": null,
+    "margin": {
+      "min": 1.3,
+      "max": 2.7,
+      "confidence": 95
+    },
+    "scenario": "Premier tour · quatre candidats de la droite et du centre",
+    "noticeSource": "notice-commission-10405",
+    "resultSource": "ifop-fiducial-rapport-2026-12-01",
+    "resultPage": 10,
+    "results": [
+      {
+        "id": "arthaud",
+        "name": "Nathalie Arthaud",
+        "percentage": 0.5
+      },
+      {
+        "id": "melenchon",
+        "name": "Jean-Luc Mélenchon",
+        "percentage": 17.5
+      },
+      {
+        "id": "roussel",
+        "name": "Fabien Roussel",
+        "percentage": 2
+      },
+      {
+        "id": "tondelier",
+        "name": "Marine Tondelier",
+        "percentage": 2
+      },
+      {
+        "id": "glucksmann",
+        "name": "Raphaël Glucksmann",
+        "percentage": 8
+      },
+      {
+        "id": "attal",
+        "name": "Gabriel Attal",
+        "percentage": 3.5
+      },
+      {
+        "id": "philippe",
+        "name": "Édouard Philippe",
+        "percentage": 8
+      },
+      {
+        "id": "villepin",
+        "name": "Dominique de Villepin",
+        "percentage": 2
+      },
+      {
+        "id": "retailleau",
+        "name": "Bruno Retailleau",
+        "percentage": 3
+      },
+      {
+        "id": "lisnard",
+        "name": "David Lisnard",
+        "percentage": 15
+      },
+      {
+        "id": "dupont-aignan",
+        "name": "Nicolas Dupont-Aignan",
+        "percentage": 1.5
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 35
+      },
+      {
+        "id": "zemmour",
+        "name": "Éric Zemmour",
+        "percentage": 2
+      }
+    ],
+    "uncertainty": "La marge est celle que l’Ifop indique pour cette hypothèse. La notice dénombre 232 personnes sans réponse, 42 abstentions et 93 votes blancs ou nuls.",
+    "surveyId": "ifop-2026-11-27",
+    "question": {
+      "status": "verifiee",
+      "wording": "Si dimanche prochain se déroulait le premier tour de l’élection présidentielle, pour lequel des candidats suivants y aurait-il le plus de chances que vous votiez ?",
+      "sourceId": "notice-commission-10405",
+      "page": 10,
+      "checked": "2026-12-02",
+      "base": "Suffrages exprimés parmi les inscrits certains d’aller voter. La notice indique 1 096 personnes dans cette base."
+    }
+  },
+  {
+    "id": "ifop-2026-12-01-10405-p12",
+    "institute": "Ifop",
+    "commissioner": "LCI, Le Figaro et Sud Radio",
+    "published": "2026-12-01",
+    "fieldworkStart": "2026-11-27",
+    "fieldworkEnd": "2026-11-30",
+    "sampleSize": 1820,
+    "registeredSample": 1694,
+    "usefulSample": 1086,
+    "round": "premier",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "population": "Inscrits certains d’aller voter et ayant exprimé une intention de vote.",
+    "method": "Questionnaire auto-administré en ligne, méthode des quotas et redressements sociodémographique et politique (notice, p. 2).",
+    "noticePage": 12,
+    "noIntention": null,
+    "margin": {
+      "min": 1.3,
+      "max": 2.9,
+      "confidence": 95
+    },
+    "scenario": "Premier tour · Édouard Philippe et David Lisnard",
+    "noticeSource": "notice-commission-10405",
+    "resultSource": "ifop-fiducial-rapport-2026-12-01",
+    "resultPage": 12,
+    "results": [
+      {
+        "id": "arthaud",
+        "name": "Nathalie Arthaud",
+        "percentage": 0.5
+      },
+      {
+        "id": "melenchon",
+        "name": "Jean-Luc Mélenchon",
+        "percentage": 17.5
+      },
+      {
+        "id": "roussel",
+        "name": "Fabien Roussel",
+        "percentage": 2
+      },
+      {
+        "id": "tondelier",
+        "name": "Marine Tondelier",
+        "percentage": 2.5
+      },
+      {
+        "id": "glucksmann",
+        "name": "Raphaël Glucksmann",
+        "percentage": 9.5
+      },
+      {
+        "id": "philippe",
+        "name": "Édouard Philippe",
+        "percentage": 10
+      },
+      {
+        "id": "villepin",
+        "name": "Dominique de Villepin",
+        "percentage": 2
+      },
+      {
+        "id": "lisnard",
+        "name": "David Lisnard",
+        "percentage": 16.5
+      },
+      {
+        "id": "dupont-aignan",
+        "name": "Nicolas Dupont-Aignan",
+        "percentage": 1.5
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 36
+      },
+      {
+        "id": "zemmour",
+        "name": "Éric Zemmour",
+        "percentage": 2
+      }
+    ],
+    "uncertainty": "La marge est celle que l’Ifop indique pour cette hypothèse. La notice dénombre 239 personnes sans réponse, 49 abstentions et 96 votes blancs ou nuls.",
+    "surveyId": "ifop-2026-11-27",
+    "question": {
+      "status": "verifiee",
+      "wording": "Si dimanche prochain se déroulait le premier tour de l’élection présidentielle, pour lequel des candidats suivants y aurait-il le plus de chances que vous votiez ?",
+      "sourceId": "notice-commission-10405",
+      "page": 12,
+      "checked": "2026-12-02",
+      "base": "Suffrages exprimés parmi les inscrits certains d’aller voter. La notice indique 1 086 personnes dans cette base."
+    }
+  },
+  {
+    "id": "ifop-2026-12-01-10405-p13",
+    "institute": "Ifop",
+    "commissioner": "LCI, Le Figaro et Sud Radio",
+    "published": "2026-12-01",
+    "fieldworkStart": "2026-11-27",
+    "fieldworkEnd": "2026-11-30",
+    "sampleSize": 1820,
+    "registeredSample": 1694,
+    "usefulSample": 1013,
+    "round": "premier",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "population": "Inscrits certains d’aller voter et ayant exprimé une intention de vote.",
+    "method": "Questionnaire auto-administré en ligne, méthode des quotas et redressements sociodémographique et politique (notice, p. 2).",
+    "noticePage": 13,
+    "noIntention": null,
+    "margin": {
+      "min": 1.4,
+      "max": 3.0,
+      "confidence": 95
+    },
+    "scenario": "Premier tour · Gabriel Attal seul candidat de la droite et du centre",
+    "noticeSource": "notice-commission-10405",
+    "resultSource": "ifop-fiducial-rapport-2026-12-01",
+    "resultPage": 13,
+    "results": [
+      {
+        "id": "arthaud",
+        "name": "Nathalie Arthaud",
+        "percentage": 1.5
+      },
+      {
+        "id": "melenchon",
+        "name": "Jean-Luc Mélenchon",
+        "percentage": 20
+      },
+      {
+        "id": "roussel",
+        "name": "Fabien Roussel",
+        "percentage": 3.5
+      },
+      {
+        "id": "glucksmann",
+        "name": "Raphaël Glucksmann",
+        "percentage": 16
+      },
+      {
+        "id": "attal",
+        "name": "Gabriel Attal",
+        "percentage": 13
+      },
+      {
+        "id": "dupont-aignan",
+        "name": "Nicolas Dupont-Aignan",
+        "percentage": 3
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 39
+      },
+      {
+        "id": "zemmour",
+        "name": "Éric Zemmour",
+        "percentage": 4
+      }
+    ],
+    "uncertainty": "La marge est celle que l’Ifop indique pour cette hypothèse. La notice dénombre 259 personnes sans réponse, 64 abstentions et 167 votes blancs ou nuls.",
+    "surveyId": "ifop-2026-11-27",
+    "question": {
+      "status": "verifiee",
+      "wording": "Si dimanche prochain se déroulait le premier tour de l’élection présidentielle, pour lequel des candidats suivants y aurait-il le plus de chances que vous votiez ?",
+      "sourceId": "notice-commission-10405",
+      "page": 13,
+      "checked": "2026-12-02",
+      "base": "Suffrages exprimés parmi les inscrits certains d’aller voter. La notice indique 1 013 personnes dans cette base."
+    }
+  },
+  {
+    "id": "ifop-2026-12-01-10405-p14",
+    "institute": "Ifop",
+    "commissioner": "LCI, Le Figaro et Sud Radio",
+    "published": "2026-12-01",
+    "fieldworkStart": "2026-11-27",
+    "fieldworkEnd": "2026-11-30",
+    "sampleSize": 1820,
+    "registeredSample": 1694,
+    "usefulSample": 1036,
+    "round": "premier",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "population": "Inscrits certains d’aller voter et ayant exprimé une intention de vote.",
+    "method": "Questionnaire auto-administré en ligne, méthode des quotas et redressements sociodémographique et politique (notice, p. 2).",
+    "noticePage": 14,
+    "noIntention": null,
+    "margin": {
+      "min": 1.4,
+      "max": 3.0,
+      "confidence": 95
+    },
+    "scenario": "Premier tour · Édouard Philippe seul candidat de la droite et du centre",
+    "noticeSource": "notice-commission-10405",
+    "resultSource": "ifop-fiducial-rapport-2026-12-01",
+    "resultPage": 14,
+    "results": [
+      {
+        "id": "arthaud",
+        "name": "Nathalie Arthaud",
+        "percentage": 1
+      },
+      {
+        "id": "melenchon",
+        "name": "Jean-Luc Mélenchon",
+        "percentage": 20
+      },
+      {
+        "id": "roussel",
+        "name": "Fabien Roussel",
+        "percentage": 3
+      },
+      {
+        "id": "glucksmann",
+        "name": "Raphaël Glucksmann",
+        "percentage": 13
+      },
+      {
+        "id": "philippe",
+        "name": "Édouard Philippe",
+        "percentage": 19
+      },
+      {
+        "id": "dupont-aignan",
+        "name": "Nicolas Dupont-Aignan",
+        "percentage": 3.5
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 36
+      },
+      {
+        "id": "zemmour",
+        "name": "Éric Zemmour",
+        "percentage": 4.5
+      }
+    ],
+    "uncertainty": "La marge est celle que l’Ifop indique pour cette hypothèse. La notice dénombre 239 personnes sans réponse, 72 abstentions et 140 votes blancs ou nuls.",
+    "surveyId": "ifop-2026-11-27",
+    "question": {
+      "status": "verifiee",
+      "wording": "Si dimanche prochain se déroulait le premier tour de l’élection présidentielle, pour lequel des candidats suivants y aurait-il le plus de chances que vous votiez ?",
+      "sourceId": "notice-commission-10405",
+      "page": 14,
+      "checked": "2026-12-02",
+      "base": "Suffrages exprimés parmi les inscrits certains d’aller voter. La notice indique 1 036 personnes dans cette base."
+    }
+  },
+  {
+    "id": "ifop-2026-12-01-10405-p15",
+    "institute": "Ifop",
+    "commissioner": "LCI, Le Figaro et Sud Radio",
+    "published": "2026-12-01",
+    "fieldworkStart": "2026-11-27",
+    "fieldworkEnd": "2026-11-30",
+    "sampleSize": 1820,
+    "registeredSample": 1694,
+    "usefulSample": 1010,
+    "round": "premier",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "population": "Inscrits certains d’aller voter et ayant exprimé une intention de vote.",
+    "method": "Questionnaire auto-administré en ligne, méthode des quotas et redressements sociodémographique et politique (notice, p. 2).",
+    "noticePage": 15,
+    "noIntention": null,
+    "margin": {
+      "min": 1.4,
+      "max": 3.0,
+      "confidence": 95
+    },
+    "scenario": "Premier tour · Bruno Retailleau seul candidat de la droite et du centre",
+    "noticeSource": "notice-commission-10405",
+    "resultSource": "ifop-fiducial-rapport-2026-12-01",
+    "resultPage": 15,
+    "results": [
+      {
+        "id": "arthaud",
+        "name": "Nathalie Arthaud",
+        "percentage": 1
+      },
+      {
+        "id": "melenchon",
+        "name": "Jean-Luc Mélenchon",
+        "percentage": 21
+      },
+      {
+        "id": "roussel",
+        "name": "Fabien Roussel",
+        "percentage": 3.5
+      },
+      {
+        "id": "glucksmann",
+        "name": "Raphaël Glucksmann",
+        "percentage": 17
+      },
+      {
+        "id": "retailleau",
+        "name": "Bruno Retailleau",
+        "percentage": 13
+      },
+      {
+        "id": "dupont-aignan",
+        "name": "Nicolas Dupont-Aignan",
+        "percentage": 3.5
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 37
+      },
+      {
+        "id": "zemmour",
+        "name": "Éric Zemmour",
+        "percentage": 4
+      }
+    ],
+    "uncertainty": "La marge est celle que l’Ifop indique pour cette hypothèse. La notice dénombre 269 personnes sans réponse, 72 abstentions et 152 votes blancs ou nuls.",
+    "surveyId": "ifop-2026-11-27",
+    "question": {
+      "status": "verifiee",
+      "wording": "Si dimanche prochain se déroulait le premier tour de l’élection présidentielle, pour lequel des candidats suivants y aurait-il le plus de chances que vous votiez ?",
+      "sourceId": "notice-commission-10405",
+      "page": 15,
+      "checked": "2026-12-02",
+      "base": "Suffrages exprimés parmi les inscrits certains d’aller voter. La notice indique 1 010 personnes dans cette base."
+    }
+  },
+  {
+    "id": "ifop-2026-12-01-10405-p16",
+    "institute": "Ifop",
+    "commissioner": "LCI, Le Figaro et Sud Radio",
+    "published": "2026-12-01",
+    "fieldworkStart": "2026-11-27",
+    "fieldworkEnd": "2026-11-30",
+    "sampleSize": 1820,
+    "registeredSample": 1694,
+    "usefulSample": 1030,
+    "round": "premier",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "population": "Inscrits certains d’aller voter et ayant exprimé une intention de vote.",
+    "method": "Questionnaire auto-administré en ligne, méthode des quotas et redressements sociodémographique et politique (notice, p. 2).",
+    "noticePage": 16,
+    "noIntention": null,
+    "margin": {
+      "min": 1.4,
+      "max": 2.8,
+      "confidence": 95
+    },
+    "scenario": "Premier tour · David Lisnard seul candidat de la droite et du centre",
+    "noticeSource": "notice-commission-10405",
+    "resultSource": "ifop-fiducial-rapport-2026-12-01",
+    "resultPage": 16,
+    "results": [
+      {
+        "id": "arthaud",
+        "name": "Nathalie Arthaud",
+        "percentage": 1
+      },
+      {
+        "id": "melenchon",
+        "name": "Jean-Luc Mélenchon",
+        "percentage": 20
+      },
+      {
+        "id": "roussel",
+        "name": "Fabien Roussel",
+        "percentage": 3
+      },
+      {
+        "id": "glucksmann",
+        "name": "Raphaël Glucksmann",
+        "percentage": 14
+      },
+      {
+        "id": "lisnard",
+        "name": "David Lisnard",
+        "percentage": 22
+      },
+      {
+        "id": "dupont-aignan",
+        "name": "Nicolas Dupont-Aignan",
+        "percentage": 2.5
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 34
+      },
+      {
+        "id": "zemmour",
+        "name": "Éric Zemmour",
+        "percentage": 3.5
+      }
+    ],
+    "uncertainty": "La marge est celle que l’Ifop indique pour cette hypothèse. La notice dénombre 263 personnes sans réponse, 56 abstentions et 127 votes blancs ou nuls.",
+    "surveyId": "ifop-2026-11-27",
+    "question": {
+      "status": "verifiee",
+      "wording": "Si dimanche prochain se déroulait le premier tour de l’élection présidentielle, pour lequel des candidats suivants y aurait-il le plus de chances que vous votiez ?",
+      "sourceId": "notice-commission-10405",
+      "page": 16,
+      "checked": "2026-12-02",
+      "base": "Suffrages exprimés parmi les inscrits certains d’aller voter. La notice indique 1 030 personnes dans cette base."
+    }
+  },
+  {
+    "id": "ifop-2026-12-01-10405-p17",
+    "institute": "Ifop",
+    "commissioner": "LCI, Le Figaro et Sud Radio",
+    "published": "2026-12-01",
+    "fieldworkStart": "2026-11-27",
+    "fieldworkEnd": "2026-11-30",
+    "sampleSize": 1820,
+    "registeredSample": 1694,
+    "usefulSample": 912,
+    "round": "second",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "population": "Inscrits certains d’aller voter et ayant exprimé une intention de vote.",
+    "method": "Questionnaire auto-administré en ligne, méthode des quotas et redressements sociodémographique et politique (notice, p. 2).",
+    "noticePage": 17,
+    "noIntention": null,
+    "margin": {
+      "min": 3.0,
+      "max": 3.0,
+      "confidence": 95
+    },
+    "scenario": "Second tour · Jean-Luc Mélenchon face à Marine Le Pen",
+    "noticeSource": "notice-commission-10405",
+    "resultSource": "ifop-fiducial-rapport-2026-12-01",
+    "resultPage": 19,
+    "results": [
+      {
+        "id": "melenchon",
+        "name": "Jean-Luc Mélenchon",
+        "percentage": 32
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 68
+      }
+    ],
+    "uncertainty": "La marge est celle que l’Ifop indique pour cette hypothèse. La notice dénombre 139 personnes sans réponse, 113 abstentions et 342 votes blancs ou nuls.",
+    "surveyId": "ifop-2026-11-27",
+    "question": {
+      "status": "verifiee",
+      "wording": "Si dimanche prochain se déroulait le second tour de l’élection présidentielle, pour lequel des candidats suivants y aurait-il le plus de chances que vous votiez ?",
+      "sourceId": "notice-commission-10405",
+      "page": 17,
+      "checked": "2026-12-02",
+      "base": "Suffrages exprimés parmi les inscrits certains d’aller voter. La notice indique 912 personnes dans cette base."
+    }
+  },
+  {
+    "id": "ifop-2026-12-01-10405-p18",
+    "institute": "Ifop",
+    "commissioner": "LCI, Le Figaro et Sud Radio",
+    "published": "2026-12-01",
+    "fieldworkStart": "2026-11-27",
+    "fieldworkEnd": "2026-11-30",
+    "sampleSize": 1820,
+    "registeredSample": 1694,
+    "usefulSample": 1009,
+    "round": "second",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "population": "Inscrits certains d’aller voter et ayant exprimé une intention de vote.",
+    "method": "Questionnaire auto-administré en ligne, méthode des quotas et redressements sociodémographique et politique (notice, p. 2).",
+    "noticePage": 18,
+    "noIntention": null,
+    "margin": {
+      "min": 3.0,
+      "max": 3.0,
+      "confidence": 95
+    },
+    "scenario": "Second tour · Raphaël Glucksmann face à Marine Le Pen",
+    "noticeSource": "notice-commission-10405",
+    "resultSource": "ifop-fiducial-rapport-2026-12-01",
+    "resultPage": 20,
+    "results": [
+      {
+        "id": "glucksmann",
+        "name": "Raphaël Glucksmann",
+        "percentage": 41
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 59
+      }
+    ],
+    "uncertainty": "La marge est celle que l’Ifop indique pour cette hypothèse. La notice dénombre 151 personnes sans réponse, 78 abstentions et 242 votes blancs ou nuls.",
+    "surveyId": "ifop-2026-11-27",
+    "question": {
+      "status": "verifiee",
+      "wording": "Si dimanche prochain se déroulait le second tour de l’élection présidentielle, pour lequel des candidats suivants y aurait-il le plus de chances que vous votiez ?",
+      "sourceId": "notice-commission-10405",
+      "page": 18,
+      "checked": "2026-12-02",
+      "base": "Suffrages exprimés parmi les inscrits certains d’aller voter. La notice indique 1 009 personnes dans cette base."
+    }
+  },
+  {
+    "id": "ifop-2026-12-01-10405-p19",
+    "institute": "Ifop",
+    "commissioner": "LCI, Le Figaro et Sud Radio",
+    "published": "2026-12-01",
+    "fieldworkStart": "2026-11-27",
+    "fieldworkEnd": "2026-11-30",
+    "sampleSize": 1820,
+    "registeredSample": 1694,
+    "usefulSample": 959,
+    "round": "second",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "population": "Inscrits certains d’aller voter et ayant exprimé une intention de vote.",
+    "method": "Questionnaire auto-administré en ligne, méthode des quotas et redressements sociodémographique et politique (notice, p. 2).",
+    "noticePage": 19,
+    "noIntention": null,
+    "margin": {
+      "min": 3.0,
+      "max": 3.0,
+      "confidence": 95
+    },
+    "scenario": "Second tour · Gabriel Attal face à Marine Le Pen",
+    "noticeSource": "notice-commission-10405",
+    "resultSource": "ifop-fiducial-rapport-2026-12-01",
+    "resultPage": 21,
+    "results": [
+      {
+        "id": "attal",
+        "name": "Gabriel Attal",
+        "percentage": 40
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 60
+      }
+    ],
+    "uncertainty": "La marge est celle que l’Ifop indique pour cette hypothèse. La notice dénombre 148 personnes sans réponse, 88 abstentions et 291 votes blancs ou nuls.",
+    "surveyId": "ifop-2026-11-27",
+    "question": {
+      "status": "verifiee",
+      "wording": "Si dimanche prochain se déroulait le second tour de l’élection présidentielle, pour lequel des candidats suivants y aurait-il le plus de chances que vous votiez ?",
+      "sourceId": "notice-commission-10405",
+      "page": 19,
+      "checked": "2026-12-02",
+      "base": "Suffrages exprimés parmi les inscrits certains d’aller voter. La notice indique 959 personnes dans cette base."
+    }
+  },
+  {
+    "id": "ifop-2026-12-01-10405-p20",
+    "institute": "Ifop",
+    "commissioner": "LCI, Le Figaro et Sud Radio",
+    "published": "2026-12-01",
+    "fieldworkStart": "2026-11-27",
+    "fieldworkEnd": "2026-11-30",
+    "sampleSize": 1820,
+    "registeredSample": 1694,
+    "usefulSample": 978,
+    "round": "second",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "population": "Inscrits certains d’aller voter et ayant exprimé une intention de vote.",
+    "method": "Questionnaire auto-administré en ligne, méthode des quotas et redressements sociodémographique et politique (notice, p. 2).",
+    "noticePage": 20,
+    "noIntention": null,
+    "margin": {
+      "min": 3.0,
+      "max": 3.0,
+      "confidence": 95
+    },
+    "scenario": "Second tour · Édouard Philippe face à Marine Le Pen",
+    "noticeSource": "notice-commission-10405",
+    "resultSource": "ifop-fiducial-rapport-2026-12-01",
+    "resultPage": 22,
+    "results": [
+      {
+        "id": "philippe",
+        "name": "Édouard Philippe",
+        "percentage": 43
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 57
+      }
+    ],
+    "uncertainty": "La marge est celle que l’Ifop indique pour cette hypothèse. La notice dénombre 134 personnes sans réponse, 93 abstentions et 267 votes blancs ou nuls.",
+    "surveyId": "ifop-2026-11-27",
+    "question": {
+      "status": "verifiee",
+      "wording": "Si dimanche prochain se déroulait le second tour de l’élection présidentielle, pour lequel des candidats suivants y aurait-il le plus de chances que vous votiez ?",
+      "sourceId": "notice-commission-10405",
+      "page": 20,
+      "checked": "2026-12-02",
+      "base": "Suffrages exprimés parmi les inscrits certains d’aller voter. La notice indique 978 personnes dans cette base."
+    }
+  },
+  {
+    "id": "ifop-2026-12-01-10405-p21",
+    "institute": "Ifop",
+    "commissioner": "LCI, Le Figaro et Sud Radio",
+    "published": "2026-12-01",
+    "fieldworkStart": "2026-11-27",
+    "fieldworkEnd": "2026-11-30",
+    "sampleSize": 1820,
+    "registeredSample": 1694,
+    "usefulSample": 870,
+    "round": "second",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "population": "Inscrits certains d’aller voter et ayant exprimé une intention de vote.",
+    "method": "Questionnaire auto-administré en ligne, méthode des quotas et redressements sociodémographique et politique (notice, p. 2).",
+    "noticePage": 21,
+    "noIntention": null,
+    "margin": {
+      "min": 3.2,
+      "max": 3.2,
+      "confidence": 95
+    },
+    "scenario": "Second tour · Bruno Retailleau face à Marine Le Pen",
+    "noticeSource": "notice-commission-10405",
+    "resultSource": "ifop-fiducial-rapport-2026-12-01",
+    "resultPage": 23,
+    "results": [
+      {
+        "id": "retailleau",
+        "name": "Bruno Retailleau",
+        "percentage": 39
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 61
+      }
+    ],
+    "uncertainty": "La marge est celle que l’Ifop indique pour cette hypothèse. La notice dénombre 160 personnes sans réponse, 108 abstentions et 372 votes blancs ou nuls.",
+    "surveyId": "ifop-2026-11-27",
+    "question": {
+      "status": "verifiee",
+      "wording": "Si dimanche prochain se déroulait le second tour de l’élection présidentielle, pour lequel des candidats suivants y aurait-il le plus de chances que vous votiez ?",
+      "sourceId": "notice-commission-10405",
+      "page": 21,
+      "checked": "2026-12-02",
+      "base": "Suffrages exprimés parmi les inscrits certains d’aller voter. La notice indique 870 personnes dans cette base."
+    }
+  },
+  {
+    "id": "ifop-2026-12-01-10405-p22",
+    "institute": "Ifop",
+    "commissioner": "LCI, Le Figaro et Sud Radio",
+    "published": "2026-12-01",
+    "fieldworkStart": "2026-11-27",
+    "fieldworkEnd": "2026-11-30",
+    "sampleSize": 1820,
+    "registeredSample": 1694,
+    "usefulSample": 911,
+    "round": "second",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "population": "Inscrits certains d’aller voter et ayant exprimé une intention de vote.",
+    "method": "Questionnaire auto-administré en ligne, méthode des quotas et redressements sociodémographique et politique (notice, p. 2).",
+    "noticePage": 22,
+    "noIntention": null,
+    "margin": {
+      "min": 3.3,
+      "max": 3.3,
+      "confidence": 95
+    },
+    "scenario": "Second tour · David Lisnard face à Marine Le Pen",
+    "noticeSource": "notice-commission-10405",
+    "resultSource": "ifop-fiducial-rapport-2026-12-01",
+    "resultPage": 24,
+    "results": [
+      {
+        "id": "lisnard",
+        "name": "David Lisnard",
+        "percentage": 47
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 53
+      }
+    ],
+    "uncertainty": "La marge est celle que l’Ifop indique pour cette hypothèse. La notice dénombre 169 personnes sans réponse, 100 abstentions et 303 votes blancs ou nuls.",
+    "surveyId": "ifop-2026-11-27",
+    "question": {
+      "status": "verifiee",
+      "wording": "Si dimanche prochain se déroulait le second tour de l’élection présidentielle, pour lequel des candidats suivants y aurait-il le plus de chances que vous votiez ?",
+      "sourceId": "notice-commission-10405",
+      "page": 22,
+      "checked": "2026-12-02",
+      "base": "Suffrages exprimés parmi les inscrits certains d’aller voter. La notice indique 911 personnes dans cette base."
+    }
+  },
+  {
+    "id": "opinionway-2026-12-02-10406-p10",
+    "institute": "OpinionWay",
+    "commissioner": "RCF Notre Dame et La Vie",
+    "published": "2026-12-02",
+    "fieldworkStart": "2026-11-25",
+    "fieldworkEnd": "2026-11-26",
+    "sampleSize": 1020,
+    "registeredSample": 912,
+    "usefulSample": 578,
+    "round": "premier",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "population": "Inscrits certains d’aller voter et ayant exprimé une intention de vote.",
+    "method": "Questionnaire auto-administré en ligne, méthode des quotas. Les scores publiés reposent sur un redressement sociodémographique et politique (notice, p. 3).",
+    "noticePage": 10,
+    "noIntention": 15,
+    "noIntentionNote": "Part publiée sur l’ensemble des répondants après redressement sociodémographique (notice, p. 3).",
+    "margin": {
+      "min": 1.8,
+      "max": 3.8,
+      "confidence": null
+    },
+    "scenario": "Premier tour · avec Dominique de Villepin et Teddy Riner",
+    "noticeSource": "notice-commission-10406",
+    "resultSource": "opinionway-rcf-la-vie-rapport-2026-12-02",
+    "resultPage": 9,
+    "rounding": "unite",
+    "results": [
+      {
+        "id": "arthaud",
+        "name": "Nathalie Arthaud",
+        "percentage": 1
+      },
+      {
+        "id": "melenchon",
+        "name": "Jean-Luc Mélenchon",
+        "percentage": 16
+      },
+      {
+        "id": "roussel",
+        "name": "Fabien Roussel",
+        "percentage": 2
+      },
+      {
+        "id": "tondelier",
+        "name": "Marine Tondelier",
+        "percentage": 2
+      },
+      {
+        "id": "glucksmann",
+        "name": "Raphaël Glucksmann",
+        "percentage": 10
+      },
+      {
+        "id": "villepin",
+        "name": "Dominique de Villepin",
+        "percentage": 3
+      },
+      {
+        "id": "attal",
+        "name": "Gabriel Attal",
+        "percentage": 5
+      },
+      {
+        "id": "philippe",
+        "name": "Édouard Philippe",
+        "percentage": 7
+      },
+      {
+        "id": "riner",
+        "name": "Teddy Riner",
+        "percentage": 2
+      },
+      {
+        "id": "retailleau",
+        "name": "Bruno Retailleau",
+        "percentage": 4
+      },
+      {
+        "id": "lisnard",
+        "name": "David Lisnard",
+        "percentage": 11
+      },
+      {
+        "id": "dupont-aignan",
+        "name": "Nicolas Dupont-Aignan",
+        "percentage": 1
+      },
+      {
+        "id": "zemmour",
+        "name": "Éric Zemmour",
+        "percentage": 3
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 33
+      }
+    ],
+    "uncertainty": "Le rapport fournit la marge pour ce tableau (p. 9). La notice compte 632 inscrits certains de voter, dont 578 exprimés (p. 10). Le rapport présente aussi les résultats par religion (p. 11), dont certaines bases sont faibles.",
+    "surveyId": "opinionway-rcf-la-vie-2026-11-25",
+    "question": {
+      "status": "verifiee",
+      "wording": "Si le premier tour de l’élection présidentielle avait lieu dimanche prochain, pour lequel des candidats suivants y aurait-il le plus de chances que vous votiez ?",
+      "sourceId": "notice-commission-10406",
+      "page": 10,
+      "checked": "2026-12-02",
+      "base": "Inscrits ayant donné une note de 9 ou 10 sur 10 à la probabilité d’aller voter et exprimant une intention."
+    }
   }
 ]

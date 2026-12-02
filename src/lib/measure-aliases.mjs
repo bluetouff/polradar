@@ -12,4 +12,8 @@ export const measureAliases = new Map([
     'lisnard-nov29-partenariats-etats-places-detention',
     'lisnard-tester-detention-transitoire-pays-partenaires',
   ],
+  [
+    'roussel-campagne-conditionner-locations-touristiques-compensation-surface',
+    'roussel-programme-compenser-surfaces-locations-touristiques',
+  ],
 ]);

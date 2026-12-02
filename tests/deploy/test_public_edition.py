@@ -13,6 +13,23 @@ REVISION = 'a' * 40
 
 
 class PublicEditionTests(unittest.TestCase):
+    def verify_bodies(self, bodies):
+        def open_response(request, timeout):
+            name = request.full_url.removeprefix(public['SITE'] + '/')
+            response = io.BytesIO(bodies[name])
+            response.headers = {}
+            response.status = 200
+            response.geturl = lambda: request.full_url
+            return response
+
+        marker = {
+            'sourceCommit': REVISION,
+            'sha256': {path: hashlib.sha256(body).hexdigest() for path, body in bodies.items()},
+        }
+        with patch.dict(verify.__globals__, {'SURFACES': tuple(bodies)}):
+            with patch.object(public['opener'], 'open', open_response):
+                return verify(marker, {})
+
     def test_tool_probe_follows_the_running_binary_version(self):
         probes = public['service_probes']
         legacy = probes('1.5.0')
@@ -55,25 +72,10 @@ class PublicEditionTests(unittest.TestCase):
         survey_data = 'data/enquetes.json'
 
         def check():
-            bodies = {
+            return self.verify_bodies({
                 quality: json.dumps(health).encode(),
                 survey_data: json.dumps({'polls': polls}).encode(),
-            }
-
-            def open_response(request, timeout):
-                response = io.BytesIO(bodies[request.full_url.removeprefix(public['SITE'] + '/')])
-                response.headers = {}
-                response.status = 200
-                response.geturl = lambda: request.full_url
-                return response
-
-            marker = {
-                'sourceCommit': REVISION,
-                'sha256': {path: hashlib.sha256(body).hexdigest() for path, body in bodies.items()},
-            }
-            with patch.dict(verify.__globals__, {'SURFACES': tuple(bodies)}):
-                with patch.object(public['opener'], 'open', open_response):
-                    return verify(marker, {})
+            })
 
         self.assertEqual(set(check()), {quality, survey_data})
         health['polls']['documentedSurveys'] = 3
@@ -83,3 +85,23 @@ class PublicEditionTests(unittest.TestCase):
         health['sourceCommit'] = 'b' * 40
         with self.assertRaisesRegex(ValueError, 'une autre édition'):
             check()
+
+    def test_public_search_index_has_a_dedicated_size_limit(self):
+        mib = 1024 * 1024
+        for path, cap in (('api/recherche.json', 24 * mib), ('rss.xml', 10 * mib)):
+            for size in (cap, cap + 1):
+                with self.subTest(path=path, size=size):
+                    bodies = {
+                        path: b' ' * size,
+                        'data/enquetes.json': b'{"polls": []}',
+                        'api/qualite-documentaire.json': json.dumps({
+                            'sourceCommit': REVISION,
+                            'polls': {'observations': 0, 'documentedSurveys': 0,
+                                      'firstRound': 0, 'secondRound': 0},
+                        }).encode(),
+                    }
+                    if size == cap:
+                        self.assertEqual(self.verify_bodies(bodies)[path]['octets'], size)
+                    else:
+                        with self.assertRaisesRegex(ValueError, 'Surface trop volumineuse'):
+                            self.verify_bodies(bodies)

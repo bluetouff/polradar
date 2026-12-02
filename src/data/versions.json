@@ -341961,5 +341961,1493 @@
       "amounts": [],
       "checked": "2026-12-02"
     }
+  },
+  {
+    "id": "polony-projet-garantir-equipe-traitante-six-mois-v1",
+    "measureId": "polony-projet-garantir-equipe-traitante-six-mois",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:28:09.292Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Garantir un médecin ou une équipe traitante sous six mois aux patients fragiles",
+      "description": "Natacha Polony propose de garantir aux patients les plus fragiles un médecin ou une équipe traitante dans un délai maximal de six mois.",
+      "sourceRefs": [
+        {
+          "sourceId": "polony-projet-medecin",
+          "locator": "Un médecin ou une équipe traitante sous 6 mois · vidéo à 1:52",
+          "fragment": ":~:text=un%20m%C3%A9decin%20ou%20une%20%C3%A9quipe%20traitante%20sous%206%20mois"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Campagne 2027 · présentation des propos du 23 novembre 2026",
+      "beneficiaries": null,
+      "timing": "Au plus six mois pour les patients les plus fragiles.",
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "polony-projet-creer-labelliser-500-maisons-sante-v1",
+    "measureId": "polony-projet-creer-labelliser-500-maisons-sante",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:28:09.292Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Créer ou labelliser 500 maisons de santé",
+      "description": "Natacha Polony propose de créer ou de labelliser 500 maisons de santé dans le cadre de son plan pour l’accès aux soins de proximité.",
+      "sourceRefs": [
+        {
+          "sourceId": "polony-projet-medecin",
+          "locator": "500 maisons de santé · vidéo à 1:59",
+          "fragment": ":~:text=en%20cr%C3%A9ant%20ou%20labellisant%20500%20maisons%20de%20sant%C3%A9"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Campagne 2027 · présentation des propos du 23 novembre 2026",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "polony-projet-reorienter-soins-non-urgents-hopital-v1",
+    "measureId": "polony-projet-reorienter-soins-non-urgents-hopital",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:28:09.292Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Mieux orienter les soins non urgents et donner plus de temps aux soignants",
+      "description": "Natacha Polony propose de mieux orienter les soins non urgents pour soulager l’hôpital, de fidéliser les soignants et d’alléger leurs tâches administratives.",
+      "sourceRefs": [
+        {
+          "sourceId": "polony-projet-medecin",
+          "locator": "Redonner de l’air à l’hôpital public · vidéo à 2:04",
+          "fragment": ":~:text=mieux%20orienter%20les%20soins%20non%20urgents"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Campagne 2027 · présentation des propos du 23 novembre 2026",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "polony-projet-porter-fret-ferroviaire-25-pour-cent-v1",
+    "measureId": "polony-projet-porter-fret-ferroviaire-25-pour-cent",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:28:09.292Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Viser 25 % de marchandises transportées par le rail",
+      "description": "Natacha Polony fixe un objectif de 25 % pour le fret ferroviaire et propose d’investir au moins deux milliards d’euros supplémentaires dans les infrastructures et terminaux. Elle veut réserver des capacités au fret, développer les terminaux multimodaux et régénérer le réseau.",
+      "sourceRefs": [
+        {
+          "sourceId": "polony-projet-train",
+          "locator": "Faire passer le rail de 9 à 25 % des marchandises transportées · vidéo à 2:14",
+          "fragment": ":~:text=dans%20les%20infrastructures%20et%20les%20terminaux"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Campagne 2027 · présentation des propos du 17 novembre 2026",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": "Au moins deux milliards d’euros d’investissement supplémentaire annoncés, sans calendrier précisé dans le passage.",
+      "metrics": [
+        {
+          "key": "investissement-minimal-fret",
+          "label": "Investissement supplémentaire minimal dans les infrastructures et terminaux du fret ferroviaire",
+          "value": 2,
+          "unit": "milliards d’euros",
+          "sourceId": "polony-projet-train"
+        }
+      ],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "polony-projet-minimum-transport-collectif-bassin-vie-v1",
+    "measureId": "polony-projet-minimum-transport-collectif-bassin-vie",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:28:09.292Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Garantir un niveau minimal de transport collectif dans chaque bassin de vie",
+      "description": "Natacha Polony veut garantir un niveau minimal de transport collectif par bassin de vie, en organisant les lignes et les gares selon les besoins des habitants.",
+      "sourceRefs": [
+        {
+          "sourceId": "polony-projet-train",
+          "locator": "Dans chaque bassin de vie, un niveau minimal de transport collectif · vidéo à 2:26",
+          "fragment": ":~:text=un%20niveau%20minimal%20de%20transport%20collectif"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Campagne 2027 · présentation des propos du 17 novembre 2026",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "polony-projet-securiser-eau-potable-prioritaire-v1",
+    "measureId": "polony-projet-securiser-eau-potable-prioritaire",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:28:09.292Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Donner la priorité aux territoires qui subissent des coupures d’eau potable",
+      "description": "Dans sa stratégie de l’eau, Natacha Polony veut donner la priorité aux territoires où la continuité de l’accès à l’eau potable est déjà compromise. Elle évoque les coupures dans certains territoires ultramarins.",
+      "sourceRefs": [
+        {
+          "sourceId": "polony-projet-eau",
+          "locator": "Une priorité absolue · vidéo à 2:06",
+          "fragment": ":~:text=o%C3%B9%20l%E2%80%99acc%C3%A8s%20continu%20%C3%A0%20l%E2%80%99eau%20potable%20n%E2%80%99est%20d%C3%A9j%C3%A0%20plus%20garanti"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Campagne 2027 · présentation des propos du 19 novembre 2026",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "polony-projet-garantir-revenu-agricole-smic-v1",
+    "measureId": "polony-projet-garantir-revenu-agricole-smic",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:28:09.292Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Garantir au moins le SMIC de revenu aux agriculteurs travaillant à temps plein",
+      "description": "Natacha Polony propose une loi sur le revenu agricole minimum. Elle envisage de réorienter une partie des aides de la PAC vers un complément de revenu destiné aux exploitations familiales et aux petites et moyennes fermes.",
+      "sourceRefs": [
+        {
+          "sourceId": "polony-projet-paysans",
+          "locator": "Loi sur le revenu agricole minimum garanti · vidéo à 7:45",
+          "fragment": ":~:text=Une%20loi%20sur%20le%20revenu%20agricole%20minimum%20garanti"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Campagne 2027 · présentation des propos du 30 mai 2026",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "polony-projet-guichet-unique-controles-coordonnes-agricoles-v1",
+    "measureId": "polony-projet-guichet-unique-controles-coordonnes-agricoles",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:28:09.292Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Rassembler les démarches et coordonner les contrôles des exploitations agricoles",
+      "description": "Natacha Polony propose un guichet unique pour les démarches et des contrôles coordonnés. Elle fixe l’objectif de réduire de moitié le temps administratif des exploitants en cinq ans.",
+      "sourceRefs": [
+        {
+          "sourceId": "polony-projet-paysans",
+          "locator": "Simplification agricole · démarches et contrôles · vidéo à 8:31",
+          "fragment": ":~:text=contr%C3%B4les%20coordonn%C3%A9s%20uniques"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Campagne 2027 · présentation des propos du 30 mai 2026",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "polony-projet-supprimer-deux-normes-agricoles-pour-une-v1",
+    "measureId": "polony-projet-supprimer-deux-normes-agricoles-pour-une",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:28:09.292Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Supprimer deux normes agricoles à chaque nouvelle norme",
+      "description": "Natacha Polony propose, dans son plan de simplification agricole, de supprimer deux normes existantes à chaque création d’une nouvelle norme.",
+      "sourceRefs": [
+        {
+          "sourceId": "polony-projet-paysans",
+          "locator": "Simplification agricole · règle sur les nouvelles normes · vidéo à 8:31",
+          "fragment": ":~:text=deux%20anciennes%20doivent%20dispara%C3%AEtre"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Campagne 2027 · présentation des propos du 30 mai 2026",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "polony-projet-renforcer-moyens-office-national-forets-v1",
+    "measureId": "polony-projet-renforcer-moyens-office-national-forets",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:28:09.292Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Renforcer les moyens humains et financiers de l’Office national des forêts",
+      "description": "Natacha Polony propose d’augmenter les moyens de l’Office national des forêts dans un plan national de protection des forêts contre les incendies.",
+      "sourceRefs": [
+        {
+          "sourceId": "polony-projet-forets",
+          "locator": "Faire des forestiers une priorité nationale · vidéo à 6:32",
+          "fragment": ":~:text=Redonner%20des%20moyens%20humains%20et%20financiers%20%C3%A0%20l%E2%80%99Office%20national%20des%20for%C3%AAts"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Campagne 2027 · présentation des propos du 14 juillet 2026",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "polony-projet-filiere-francaise-bombardiers-eau-v1",
+    "measureId": "polony-projet-filiere-francaise-bombardiers-eau",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:28:09.292Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Construire une filière française de bombardiers d’eau",
+      "description": "Natacha Polony veut mobiliser l’industrie aéronautique française pour construire des bombardiers d’eau et constituer en France la première flotte de lutte contre les incendies en Europe.",
+      "sourceRefs": [
+        {
+          "sourceId": "polony-projet-forets",
+          "locator": "Filière française de bombardiers d’eau et objectif de flotte · vidéo à 6:40 puis 6:49",
+          "fragment": ":~:text=Une%20v%C3%A9ritable%20fili%C3%A8re%20fran%C3%A7aise%20de%20bombardiers%20d%E2%80%99eau"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Campagne 2027 · présentation des propos du 14 juillet 2026",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "polony-projet-adapter-batiments-chaleur-pompes-reversibles-v1",
+    "measureId": "polony-projet-adapter-batiments-chaleur-pompes-reversibles",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:28:09.292Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Adapter les bâtiments aux canicules avec des protections solaires et des pompes à chaleur réversibles",
+      "description": "Dans son plan contre la chaleur, Natacha Polony propose des vitrages à contrôle solaire, des protections extérieures, plus de végétation et des pompes à chaleur réversibles. Elle donne la priorité aux écoles, crèches, hôpitaux, Ehpad et logements sociaux.",
+      "sourceRefs": [
+        {
+          "sourceId": "polony-projet-canicules",
+          "locator": "Protéger les bâtiments, équiper et commencer par les plus exposés · vidéo de 3:30 à 4:24",
+          "fragment": ":~:text=Les%20priorit%C3%A9s%20absolues%20de%20ce%20grand%20plan%20national"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Campagne 2027 · présentation des propos du 22 juin 2026",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "polony-projet-conditionner-investissements-etrangers-adaptation-climatique-v1",
+    "measureId": "polony-projet-conditionner-investissements-etrangers-adaptation-climatique",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:28:09.292Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Conditionner certains investissements étrangers dans l’adaptation climatique à des activités en France",
+      "description": "Pour les investissements étrangers touchant des entreprises importantes de la filière d’adaptation à la chaleur, Natacha Polony veut que l’État exige des centres de recherche, des transferts de technologie, des unités de production et des emplois qualifiés en France.",
+      "sourceRefs": [
+        {
+          "sourceId": "polony-projet-canicules",
+          "locator": "Produire · investissements étrangers · vidéo à 3:09",
+          "fragment": ":~:text=L%E2%80%99adaptation%20climatique%20doit%20devenir%20un%20levier%20de%20r%C3%A9industrialisation."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Campagne 2027 · présentation des propos du 22 juin 2026",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "polony-projet-inventorier-infrastructures-prioriser-maintenance-v1",
+    "measureId": "polony-projet-inventorier-infrastructures-prioriser-maintenance",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:28:09.292Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Inventorier l’état des infrastructures et programmer dix ans de remise à niveau",
+      "description": "Natacha Polony veut recenser l’état des infrastructures, repérer les travaux critiques reportés puis engager un programme de remise à niveau sur dix ans. Elle cite les routes, le rail, les réseaux électriques et d’eau, les barrages et les bâtiments publics.",
+      "sourceRefs": [
+        {
+          "sourceId": "polony-projet-entretien",
+          "locator": "Un grand inventaire national puis un plan décennal · vidéo à 9:20 et 9:30",
+          "fragment": ":~:text=Un%20grand%20inventaire%20national%20de%20l%E2%80%99%C3%A9tat%20r%C3%A9el%20de%20nos%20infrastructures"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Campagne 2027 · présentation des propos du 23 août 2026",
+      "beneficiaries": null,
+      "timing": "Remise à niveau programmée sur dix ans.",
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "polony-projet-decouvrir-technique-arts-fabrication-au-college-v1",
+    "measureId": "polony-projet-decouvrir-technique-arts-fabrication-au-college",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:28:09.292Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Faire découvrir les arts et les savoir-faire techniques à tous les élèves du collège",
+      "description": "Natacha Polony veut que tous les élèves découvrent au collège les arts, la technique et la fabrication, aux côtés des sciences, des lettres, de l’histoire et des langues.",
+      "sourceRefs": [
+        {
+          "sourceId": "polony-projet-main",
+          "locator": "Découvrir · savoirs et savoir-faire · vidéo à 5:59",
+          "fragment": ":~:text=mais%20aussi%20la%20technique%2C%20les%20arts%2C%20la%20fabrication%2C%20le%20geste"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Campagne 2027 · présentation des propos du 4 septembre 2026",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "polony-projet-rendre-secondaire-plus-souple-entre-filieres-v1",
+    "measureId": "polony-projet-rendre-secondaire-plus-souple-entre-filieres",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:28:09.292Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Organiser un secondaire plus souple pour éviter l’orientation trop précoce en filière",
+      "description": "Natacha Polony propose de construire progressivement un enseignement secondaire où les élèves avancent à leur rythme et peuvent développer leurs aptitudes avant de se retrouver enfermés dans une filière.",
+      "sourceRefs": [
+        {
+          "sourceId": "polony-projet-main",
+          "locator": "Construire progressivement · vidéo à 6:31",
+          "fragment": ":~:text=Un%20enseignement%20secondaire%20plus%20int%C3%A9gr%C3%A9%2C%20plus%20souple"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Campagne 2027 · présentation des propos du 4 septembre 2026",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "polony-projet-parquet-national-et-filiere-crimes-sexuels-v1",
+    "measureId": "polony-projet-parquet-national-et-filiere-crimes-sexuels",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:28:09.292Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Créer un parquet national spécialisé et une filière judiciaire pour les crimes sexuels",
+      "description": "Dans sa présentation sur la protection de l’enfance, Natacha Polony propose une filière judiciaire pour les crimes sexuels, dotée de moyens propres, et un parquet national spécialisé chargé d’assurer un suivi cohérent sur le territoire.",
+      "sourceRefs": [
+        {
+          "sourceId": "polony-projet-enfants",
+          "locator": "Spécialiser la justice",
+          "fragment": ":~:text=une%20fili%C3%A8re%20judiciaire%20d%C3%A9di%C3%A9e%20aux%20crimes%20sexuels"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Campagne 2027 · présentation des propos du 6 juin 2026",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "polony-projet-former-professionnels-protection-enfance-v1",
+    "measureId": "polony-projet-former-professionnels-protection-enfance",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:28:09.292Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Former les professionnels à repérer les enfants en danger et à les écouter",
+      "description": "Natacha Polony propose de former policiers, magistrats, enseignants, personnels éducatifs et sociaux au repérage des signaux d’alerte, au recueil de la parole des victimes et au traitement des affaires.",
+      "sourceRefs": [
+        {
+          "sourceId": "polony-projet-enfants",
+          "locator": "Former les professionnels en première ligne",
+          "fragment": ":~:text=mieux%20d%C3%A9tecter%20les%20signaux%20d%E2%80%99alerte"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Campagne 2027 · présentation des propos du 6 juin 2026",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "roussel-tourisme-ministere-plein-exercice-v1",
+    "measureId": "roussel-tourisme-ministere-plein-exercice",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:28:09.292Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Créer un ministère du Tourisme de plein exercice",
+      "description": "Fabien Roussel propose de donner au tourisme un ministère disposant de moyens propres. Il cite l’appui de l’ingénierie touristique et d’une direction centrale.",
+      "sourceRefs": [
+        {
+          "sourceId": "grand-oral-tourisme-replay-20261201",
+          "locator": "Audition de Fabien Roussel, réponse sur le ministère et les moyens de l’État."
+        },
+        {
+          "sourceId": "echo-touristique-grand-oral-20261201",
+          "locator": "Section 2, « Quels moyens pour le tourisme ? »."
+        },
+        {
+          "sourceId": "le-monde-grand-oral-tourisme-20261202",
+          "locator": "Paragraphe sur la gouvernance du tourisme."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Grand Oral Tourisme · 1er décembre 2026",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "attal-tourisme-ministere-plein-exercice-matignon-v1",
+    "measureId": "attal-tourisme-ministere-plein-exercice-matignon",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:28:09.292Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Doter le tourisme d’un ministère de plein exercice rattaché à Matignon",
+      "description": "Gabriel Attal propose ce rattachement pour faciliter les arbitrages interministériels qui concernent le secteur.",
+      "sourceRefs": [
+        {
+          "sourceId": "grand-oral-tourisme-replay-20261201",
+          "locator": "Audition de Gabriel Attal, échange sur le gouvernement et le tourisme."
+        },
+        {
+          "sourceId": "echo-touristique-grand-oral-20261201",
+          "locator": "Section 4, « Gouvernance »."
+        },
+        {
+          "sourceId": "le-monde-grand-oral-tourisme-20261202",
+          "locator": "Paragraphe sur la gouvernance du tourisme."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Grand Oral Tourisme · 1er décembre 2026",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "lepen-tourisme-ministere-plein-exercice-v1",
+    "measureId": "lepen-tourisme-ministere-plein-exercice",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:28:09.292Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Créer un ministère du Tourisme de plein exercice",
+      "description": "Marine Le Pen propose un ministère du Tourisme parmi les quinze ministères envisagés. Elle veut réunir les acteurs du secteur autour du Premier ministre au moins deux fois par an.",
+      "sourceRefs": [
+        {
+          "sourceId": "grand-oral-tourisme-replay-20261201",
+          "locator": "Audition de Marine Le Pen, échange sur le ministère du Tourisme."
+        },
+        {
+          "sourceId": "echo-touristique-grand-oral-20261201",
+          "locator": "Section 6, « Sa vision »."
+        },
+        {
+          "sourceId": "le-monde-grand-oral-tourisme-20261202",
+          "locator": "Paragraphe sur la gouvernance du tourisme."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Grand Oral Tourisme · 1er décembre 2026",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "retailleau-tourisme-pilotage-matignon-v1",
+    "measureId": "retailleau-tourisme-pilotage-matignon",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:28:09.292Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Confier le pilotage du tourisme à Matignon",
+      "description": "Bruno Retailleau demande une implication du Premier ministre dans le pilotage de la politique du tourisme.",
+      "sourceRefs": [
+        {
+          "sourceId": "grand-oral-tourisme-replay-20261201",
+          "locator": "Audition de Bruno Retailleau, échange sur le ministère et la gouvernance interministérielle."
+        },
+        {
+          "sourceId": "echo-touristique-grand-oral-20261201",
+          "locator": "Section 3, « Un ministère plein et entier ? »."
+        },
+        {
+          "sourceId": "le-monde-grand-oral-tourisme-20261202",
+          "locator": "Paragraphe sur la gouvernance du tourisme."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Grand Oral Tourisme · 1er décembre 2026",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "philippe-tourisme-comite-interministeriel-v1",
+    "measureId": "philippe-tourisme-comite-interministeriel",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:28:09.292Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Réunir régulièrement le Comité interministériel du tourisme",
+      "description": "Édouard Philippe privilégie le Comité interministériel du tourisme sous la responsabilité du Premier ministre. Il propose d’y associer les acteurs du secteur.",
+      "sourceRefs": [
+        {
+          "sourceId": "grand-oral-tourisme-replay-20261201",
+          "locator": "Audition d’Édouard Philippe, échange sur le pilotage du tourisme."
+        },
+        {
+          "sourceId": "echo-touristique-grand-oral-20261201",
+          "locator": "Section 7, « Un ministre du tourisme de plein exercice ? »."
+        },
+        {
+          "sourceId": "le-monde-grand-oral-tourisme-20261202",
+          "locator": "Paragraphe sur la gouvernance du tourisme."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Grand Oral Tourisme · 1er décembre 2026",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "tondelier-tourisme-taxer-kerosene-aviation-v1",
+    "measureId": "tondelier-tourisme-taxer-kerosene-aviation",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:28:09.292Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Taxer le kérosène de l’aviation",
+      "description": "Marine Tondelier défend la taxation du kérosène dans le cadre de la réduction de l’empreinte climatique du tourisme. Elle juge peu élevée la taxe de solidarité française sur les billets d’avion par rapport aux taxes équivalentes aux Pays-Bas.",
+      "sourceRefs": [
+        {
+          "sourceId": "grand-oral-tourisme-replay-20261201",
+          "locator": "Audition de Marine Tondelier, échange sur la fiscalité du transport aérien."
+        },
+        {
+          "sourceId": "echo-touristique-grand-oral-20261201",
+          "locator": "Section 5, « Taxer davantage de l’aérien ? »."
+        },
+        {
+          "sourceId": "le-monde-grand-oral-tourisme-20261202",
+          "locator": "Section sur les émissions du secteur et l’adaptation au climat."
+        }
+      ],
+      "scope": "orientation",
+      "edition": "Grand Oral Tourisme · 1er décembre 2026",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "polony-commande-production-v3",
+    "measureId": "polony-commande-production",
+    "number": 3,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:28:51.475Z",
+    "summary": "Vérification d’un passage complémentaire et précision du périmètre.",
+    "snapshot": {
+      "title": "Donner la priorité à la production française dans la commande publique",
+      "description": "Natacha Polony veut donner la priorité à la production française dans les achats publics. Pour les produits agricoles, elle précise un ordre de priorité aux productions locales, françaises puis européennes. Elle cite les cantines publiques, les hôpitaux et les casernes et défend la priorité aux produits réunionnais dans les cantines de La Réunion.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "polony-inter-production-octobre",
+          "locator": "Compte rendu de l’entretien à France Inter, mesures sur la production."
+        },
+        {
+          "sourceId": "polony-food-2026-11-19-achats",
+          "locator": "28:43–29:15 · Achats publics de produits agricoles"
+        },
+        {
+          "sourceId": "polony-zinfos-reunion-2026",
+          "locator": "Question sur la priorité aux produits réunionnais dans les cantines publiques."
+        },
+        {
+          "sourceId": "polony-projet-paysans",
+          "locator": "Acheter français dans les cantines publiques · vidéo à 10:20",
+          "fragment": ":~:text=Acheter%20fran%C3%A7ais%20dans%20les%20cantines%20publiques"
+        }
+      ],
+      "scope": "orientation",
+      "edition": "Entretien de candidature du 14 octobre 2026",
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "polony-reutiliser-stocker-eau-renover-reseaux-v2",
+    "measureId": "polony-reutiliser-stocker-eau-renover-reseaux",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:28:51.475Z",
+    "summary": "Vérification d’un passage complémentaire et précision du périmètre.",
+    "snapshot": {
+      "title": "Rénover les réseaux d’eau, réutiliser les eaux grises et stocker selon les territoires",
+      "description": "Natacha Polony propose de réduire les fuites et de protéger les nappes et captages par bassin versant. Elle veut réutiliser l’eau lorsque c’est possible et adapter le stockage aux conditions locales.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "polony-food-2026-11-19-eau",
+          "locator": "52:20–52:52 · Réseaux, eaux grises et stockage"
+        },
+        {
+          "sourceId": "polony-projet-eau",
+          "locator": "Politique par bassin versant et stratégie de réutilisation · vidéo de 1:48 à 1:59",
+          "fragment": ":~:text=adapt%C3%A9e%20%C3%A0%20chaque%20bassin%20versant"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Campagne présidentielle 2027 · Natacha Polony",
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "polony-outre-mer-renforcer-filiere-agricole-locale-v2",
+    "measureId": "polony-outre-mer-renforcer-filiere-agricole-locale",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:28:51.475Z",
+    "summary": "Vérification d’un passage complémentaire et précision du périmètre.",
+    "snapshot": {
+      "title": "Soutenir la production et la transformation alimentaires ultramarines",
+      "description": "Natacha Polony propose de protéger les terres agricoles, de soutenir l’irrigation et de développer la transformation alimentaire sur place. Elle cite les conserveries, les ateliers, les labels ultramarins, les circuits courts et la restauration collective.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "polony-programme-outre-mer-2027",
+          "locator": "Page 37, section 6, autonomie alimentaire.",
+          "fragment": "page=37"
+        },
+        {
+          "sourceId": "polony-projet-paysans",
+          "locator": "Pour les outre-mer · transformer sur place · vidéo à 6:24",
+          "fragment": ":~:text=les%20conserveries%20locales"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Programme Outre-mer · Natacha Polony (texte version 4)",
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "roussel-programme-compenser-surfaces-locations-touristiques-v2",
+    "measureId": "roussel-programme-compenser-surfaces-locations-touristiques",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:28:51.475Z",
+    "summary": "Vérification d’un passage complémentaire et précision du périmètre.",
+    "snapshot": {
+      "title": "Compenser les surfaces louées aux touristes par autant de surface de logement",
+      "description": "Dans les villes concernées, Fabien Roussel veut compenser par une surface équivalente de logement toute surface consacrée à la location touristique. La campagne rattache cette proposition à son plan de remise sur le marché de logements inoccupés. Le passage ne donne pas la liste des villes.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "roussel-campagne-nos-propositions",
+          "locator": "Rubrique sur les logements inoccupés et les objectifs de production, passage sur l’encadrement des locations touristiques."
+        },
+        {
+          "sourceId": "roussel-campagne-nos-propositions",
+          "locator": "Rubrique « Remettre 1 million de logements inoccupés », deuxième paragraphe.",
+          "fragment": ":~:text=il%20faudrait%20cr%C3%A9er%20autant%20de%20surface%20de%20logement"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Fabien Roussel 2027 · Nos propositions",
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "ps-loi-integrale-budget-trois-milliards-v1",
+    "measureId": "ps-loi-integrale-budget-trois-milliards",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:29:27.908Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Inscrire 3 milliards d’euros au budget 2027 pour appliquer la loi intégrale contre les violences sexistes et sexuelles",
+      "description": "Le Parti socialiste demande une enveloppe de 3 milliards d’euros pour 2027. Il la destine à la justice, à la police, au repérage des violences, aux soins, à l’hébergement et à l’accompagnement.",
+      "sourceRefs": [
+        {
+          "sourceId": "ps-loi-integrale-violences-budget-20261125",
+          "locator": "Paragraphe sur le budget 2027 avant les quatre priorités.",
+          "fragment": ":~:text=3%20milliards%20d%E2%80%99euros%20dans%20le%20budget%202027"
+        }
+      ],
+      "scope": "parti",
+      "edition": "Parti socialiste · Loi intégrale contre les violences sexistes et sexuelles et budget 2027 · 25 novembre 2026",
+      "partyAuthor": "Parti socialiste",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [
+        {
+          "key": "budget-application-loi-2027",
+          "label": "Budget demandé pour 2027",
+          "value": 3,
+          "unit": "milliards d’euros",
+          "sourceId": "ps-loi-integrale-violences-budget-20261125"
+        }
+      ],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "ps-loi-integrale-reintroduire-protection-femmes-etrangeres-v1",
+    "measureId": "ps-loi-integrale-reintroduire-protection-femmes-etrangeres",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:29:27.908Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Réintroduire dans la loi intégrale des protections pour les femmes étrangères victimes de violences",
+      "description": "Le Parti socialiste demande que la discussion au Sénat rétablisse les protections des femmes étrangères victimes de violences. Le communiqué ne détaille pas les dispositions qu’il veut réintroduire.",
+      "sourceRefs": [
+        {
+          "sourceId": "ps-loi-integrale-violences-budget-20261125",
+          "locator": "Paragraphe sur l’examen au Sénat.",
+          "fragment": ":~:text=r%C3%A9introduire%20les%20dispositions%20essentielles%20%C3%A0%20la%20protection%20des%20femmes%20%C3%A9trang%C3%A8res"
+        },
+        {
+          "sourceId": "senat-26-045-violences-femmes-enfants",
+          "locator": "État d’avancement de la proposition de loi d’origine parlementaire."
+        }
+      ],
+      "scope": "parti",
+      "edition": "Parti socialiste · Loi intégrale contre les violences sexistes et sexuelles et budget 2027 · 25 novembre 2026",
+      "partyAuthor": "Parti socialiste",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "ps-loi-integrale-creer-juridictions-specialisees-v1",
+    "measureId": "ps-loi-integrale-creer-juridictions-specialisees",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:29:27.908Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Créer des juridictions spécialisées dans les violences sexistes et sexuelles",
+      "description": "Le Parti socialiste défend des juridictions spécialisées, des recrutements d’enquêteurs et une amélioration de l’aide juridictionnelle. Ces dispositions relèvent de son soutien au projet de loi intégrale et à son financement.",
+      "sourceRefs": [
+        {
+          "sourceId": "ps-loi-integrale-violences-budget-20261125",
+          "locator": "Avancées défendues et première priorité budgétaire.",
+          "fragment": ":~:text=cr%C3%A9ation%20des%20juridictions%20sp%C3%A9cialis%C3%A9es"
+        }
+      ],
+      "scope": "parti",
+      "edition": "Parti socialiste · Loi intégrale contre les violences sexistes et sexuelles et budget 2027 · 25 novembre 2026",
+      "partyAuthor": "Parti socialiste",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "ps-loi-integrale-entretiens-annuels-eleves-v1",
+    "measureId": "ps-loi-integrale-entretiens-annuels-eleves",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:29:27.908Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Organiser un entretien annuel avec chaque enfant scolarisé pour repérer les violences",
+      "description": "Le Parti socialiste fixe cet objectif de prévention pour les enfants scolarisés et demande une formation renforcée des personnels éducatifs.",
+      "sourceRefs": [
+        {
+          "sourceId": "ps-loi-integrale-violences-budget-20261125",
+          "locator": "Deuxième priorité budgétaire, prévention et repérage.",
+          "fragment": ":~:text=entretiens%20annuels%20pour%20chaque%20enfant%20scolaris%C3%A9"
+        }
+      ],
+      "scope": "parti",
+      "edition": "Parti socialiste · Loi intégrale contre les violences sexistes et sexuelles et budget 2027 · 25 novembre 2026",
+      "partyAuthor": "Parti socialiste",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "ps-loi-integrale-certificats-honorabilite-mineurs-v1",
+    "measureId": "ps-loi-integrale-certificats-honorabilite-mineurs",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:29:27.908Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Demander un certificat d’honorabilité à toute personne qui intervient auprès de mineurs",
+      "description": "Le Parti socialiste inscrit ces certificats dans les moyens de prévention et de repérage des violences sur les enfants.",
+      "sourceRefs": [
+        {
+          "sourceId": "ps-loi-integrale-violences-budget-20261125",
+          "locator": "Deuxième priorité budgétaire, prévention et repérage.",
+          "fragment": ":~:text=certificats%20d%E2%80%99honorabilit%C3%A9%20pour%20toutes%20les%20personnes"
+        }
+      ],
+      "scope": "parti",
+      "edition": "Parti socialiste · Loi intégrale contre les violences sexistes et sexuelles et budget 2027 · 25 novembre 2026",
+      "partyAuthor": "Parti socialiste",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "ps-loi-integrale-conge-demarches-violences-v1",
+    "measureId": "ps-loi-integrale-conge-demarches-violences",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:29:27.908Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Défendre un congé consacré aux démarches liées aux violences subies",
+      "description": "Le Parti socialiste veut conserver lors de l’examen au Sénat la disposition prévoyant un congé dédié aux démarches liées aux violences. Le communiqué ne précise pas la durée ni les conditions d’usage.",
+      "sourceRefs": [
+        {
+          "sourceId": "ps-loi-integrale-violences-budget-20261125",
+          "locator": "Liste des avancées défendues au Sénat.",
+          "fragment": ":~:text=un%20cong%C3%A9%20d%C3%A9di%C3%A9%20aux%20d%C3%A9marches%20li%C3%A9es%20aux%20violences%20subies"
+        },
+        {
+          "sourceId": "senat-26-045-violences-femmes-enfants",
+          "locator": "État d’avancement de la proposition de loi d’origine parlementaire."
+        }
+      ],
+      "scope": "parti",
+      "edition": "Parti socialiste · Loi intégrale contre les violences sexistes et sexuelles et budget 2027 · 25 novembre 2026",
+      "partyAuthor": "Parti socialiste",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "ps-loi-integrale-renforcer-unites-medico-judiciaires-v1",
+    "measureId": "ps-loi-integrale-renforcer-unites-medico-judiciaires",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:29:27.908Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Renforcer les unités médico-judiciaires pour la prise en charge des victimes",
+      "description": "Le Parti socialiste demande aussi de faciliter l’accès aux soins psychologiques et aux parcours de prise en charge spécialisés.",
+      "sourceRefs": [
+        {
+          "sourceId": "ps-loi-integrale-violences-budget-20261125",
+          "locator": "Troisième priorité budgétaire, soins aux victimes.",
+          "fragment": ":~:text=renforcement%20des%20unit%C3%A9s%20m%C3%A9dico%2Djudiciaires"
+        }
+      ],
+      "scope": "parti",
+      "edition": "Parti socialiste · Loi intégrale contre les violences sexistes et sexuelles et budget 2027 · 25 novembre 2026",
+      "partyAuthor": "Parti socialiste",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "ps-loi-integrale-inclure-violences-economiques-definition-legale-v1",
+    "measureId": "ps-loi-integrale-inclure-violences-economiques-definition-legale",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:29:27.908Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Inclure les violences économiques dans la définition légale des violences sexistes et sexuelles",
+      "description": "Le Parti socialiste soutient la définition incluant les violences économiques parmi les dispositions du texte adopté en première lecture à l’Assemblée et qu’il défend au Sénat.",
+      "sourceRefs": [
+        {
+          "sourceId": "ps-loi-integrale-violences-budget-20261125",
+          "locator": "Liste des avancées défendues au Sénat.",
+          "fragment": ":~:text=une%20d%C3%A9finition%20l%C3%A9gale%20des%20violences%20sexistes%20et%20sexuelles"
+        },
+        {
+          "sourceId": "senat-26-045-violences-femmes-enfants",
+          "locator": "État d’avancement de la proposition de loi d’origine parlementaire."
+        }
+      ],
+      "scope": "parti",
+      "edition": "Parti socialiste · Loi intégrale contre les violences sexistes et sexuelles et budget 2027 · 25 novembre 2026",
+      "partyAuthor": "Parti socialiste",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "tonin-assemblee-300-volontaires-tires-au-sort-v1",
+    "measureId": "tonin-assemblee-300-volontaires-tires-au-sort",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:32:05.144Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Remplacer l’Assemblée nationale et le Sénat par une assemblée d’environ 300 volontaires tirés au sort",
+      "description": "Le programme porté par Dominique Tonin prévoit de dissoudre les deux assemblées actuelles et de tirer au sort les membres de la nouvelle parmi des citoyens volontaires. Il prévoit leur formation et leur accompagnement ainsi qu’une obligation de présence.",
+      "sourceRefs": [
+        {
+          "sourceId": "tonin-totale-democratie-programme-2027",
+          "locator": "« Refonder entièrement l’Assemblée nationale » puis « Des citoyens tirés au sort sur volontariat ».",
+          "fragment": ":~:text=dissoudre%20l%E2%80%99Assembl%C3%A9e%20nationale%20et%20le%20S%C3%A9nat%20actuels"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Projet 2027 de Totale Démocratie, porté par Dominique Tonin",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [
+        {
+          "key": "effectif-approximatif-assemblee",
+          "label": "Effectif approximatif de la nouvelle assemblée",
+          "unit": "députés",
+          "value": 300,
+          "sourceId": "tonin-totale-democratie-programme-2027"
+        }
+      ],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "tonin-mandat-unique-non-renouvelable-v1",
+    "measureId": "tonin-mandat-unique-non-renouvelable",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:32:05.144Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Instaurer des mandats parlementaires uniques et non renouvelables",
+      "description": "Le projet fixe un mandat unique pour les membres de l’assemblée tirée au sort. Le passage ne donne pas la durée de ce mandat.",
+      "sourceRefs": [
+        {
+          "sourceId": "tonin-totale-democratie-programme-2027",
+          "locator": "« Refonder entièrement l’Assemblée nationale », liste des caractéristiques.",
+          "fragment": ":~:text=Mandat%20unique%2C%20non%20renouvelable"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Projet 2027 de Totale Démocratie, porté par Dominique Tonin",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "tonin-interdire-groupes-et-symboles-partisans-v1",
+    "measureId": "tonin-interdire-groupes-et-symboles-partisans",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:32:05.144Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Interdire les groupes politiques et les symboles partisans dans la nouvelle assemblée",
+      "description": "Le projet de Totale Démocratie prévoit une assemblée sans groupes politiques ni appartenance partisane affichée.",
+      "sourceRefs": [
+        {
+          "sourceId": "tonin-totale-democratie-programme-2027",
+          "locator": "« Refonder entièrement l’Assemblée nationale », liste des caractéristiques.",
+          "fragment": ":~:text=Interdiction%20des%20groupes%20politiques"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Projet 2027 de Totale Démocratie, porté par Dominique Tonin",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "tonin-vote-parlementaire-secret-sans-abstention-v1",
+    "measureId": "tonin-vote-parlementaire-secret-sans-abstention",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:32:05.144Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Instaurer un vote parlementaire secret par oui ou non",
+      "description": "Dans l’assemblée proposée, le vote se ferait à bulletin secret, avec deux choix et sans possibilité de s’abstenir.",
+      "sourceRefs": [
+        {
+          "sourceId": "tonin-totale-democratie-programme-2027",
+          "locator": "« Refonder entièrement l’Assemblée nationale », liste des caractéristiques.",
+          "fragment": ":~:text=Vote%20secret%20OUI%2FNON"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Projet 2027 de Totale Démocratie, porté par Dominique Tonin",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "tonin-interdire-lobbying-hemicycle-v1",
+    "measureId": "tonin-interdire-lobbying-hemicycle",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:32:05.144Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Interdire le lobbying dans l’hémicycle",
+      "description": "Le projet vise le lobbying dans la nouvelle assemblée. Le passage ne détaille pas les règles applicables aux contacts hors de l’hémicycle.",
+      "sourceRefs": [
+        {
+          "sourceId": "tonin-totale-democratie-programme-2027",
+          "locator": "« Refonder entièrement l’Assemblée nationale », liste des caractéristiques.",
+          "fragment": ":~:text=Interdiction%20de%20tout%20lobbying%20dans%20l%E2%80%99h%C3%A9micycle"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Projet 2027 de Totale Démocratie, porté par Dominique Tonin",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "tonin-initiative-parlementaire-referendums-majeurs-v1",
+    "measureId": "tonin-initiative-parlementaire-referendums-majeurs",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:32:05.144Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Donner aux députés l’initiative de référendums sur les grands sujets",
+      "description": "Le projet permettrait aux députés de soumettre des questions au référendum. Il cite la dette, l’immigration, la sécurité, l’Europe et la fiscalité. Pour l’immigration, il envisage, si nécessaire, de faire voter sur les volumes annuels, les conditions d’accueil et les obligations d’intégration.",
+      "sourceRefs": [
+        {
+          "sourceId": "tonin-totale-democratie-programme-2027",
+          "locator": "« Référendums & contrôle permanent ».",
+          "fragment": ":~:text=les%20d%C3%A9put%C3%A9s%20peuvent%20saisir%20directement%20le%20peuple%20par%20r%C3%A9f%C3%A9rendum"
+        },
+        {
+          "sourceId": "tonin-totale-democratie-programme-2027",
+          "locator": "« Une politique d’immigration claire et maîtrisée ».",
+          "fragment": ":~:text=vot%C3%A9s%20par%20le%20peuple%20par%20r%C3%A9f%C3%A9rendum%20si%20n%C3%A9cessaire"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Projet 2027 de Totale Démocratie, porté par Dominique Tonin",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "tonin-autoriser-revocation-elus-v1",
+    "measureId": "tonin-autoriser-revocation-elus",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:32:05.144Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Permettre aux citoyens de révoquer un élu",
+      "description": "Le programme porté par Dominique Tonin prévoit une révocation lorsque l’élu trahit ses engagements, selon les termes du projet. Il ne précise pas le seuil ni la procédure.",
+      "sourceRefs": [
+        {
+          "sourceId": "tonin-totale-democratie-programme-2027",
+          "locator": "« Référendums & contrôle permanent ».",
+          "fragment": ":~:text=Les%20citoyens%20peuvent%20r%C3%A9voquer%20un%20%C3%A9lu"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Projet 2027 de Totale Démocratie, porté par Dominique Tonin",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "tonin-fin-article-49-3-v1",
+    "measureId": "tonin-fin-article-49-3",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:32:05.144Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Mettre fin à l’usage de l’article 49.3",
+      "description": "Totale Démocratie présente la fin du 49.3 comme une conséquence de sa réforme de l’assemblée. Le texte ne donne pas le libellé de la révision constitutionnelle.",
+      "sourceRefs": [
+        {
+          "sourceId": "tonin-totale-democratie-programme-2027",
+          "locator": "« Refonder entièrement l’Assemblée nationale », encadré « Ce que cette réforme permet ».",
+          "fragment": ":~:text=Fin%20du%2049%2D3"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Projet 2027 de Totale Démocratie, porté par Dominique Tonin",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "tonin-permettre-maires-agriculteurs-sieger-v1",
+    "measureId": "tonin-permettre-maires-agriculteurs-sieger",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:32:05.144Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Permettre aux maires agriculteurs de siéger dans l’assemblée tirée au sort",
+      "description": "Le projet veut leur permettre de voter sur les lois qui les concernent directement. Il ne fixe aucun nombre de sièges réservés.",
+      "sourceRefs": [
+        {
+          "sourceId": "tonin-totale-democratie-programme-2027",
+          "locator": "« Redonner une voix forte à nos maires et à nos agriculteurs », deuxième point.",
+          "fragment": ":~:text=Permettre%20%C3%A0%20des%20maires%2Dagriculteurs%20de%20si%C3%A9ger"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Projet 2027 de Totale Démocratie, porté par Dominique Tonin",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "tonin-auditer-dette-publique-v1",
+    "measureId": "tonin-auditer-dette-publique",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:32:05.144Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Soumettre la dette publique à un audit démocratique",
+      "description": "Le projet prévoit d’examiner l’origine de la dette, notamment ce que Totale Démocratie qualifie de part spéculative. Il veut consulter les citoyens sur le remboursement, la restructuration ou le mode de financement.",
+      "sourceRefs": [
+        {
+          "sourceId": "tonin-totale-democratie-programme-2027",
+          "locator": "« Reprendre la main sur la finance », points sur l’audit et la consultation.",
+          "fragment": ":~:text=Audit%20d%C3%A9mocratique%20de%20la%20dette"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Projet 2027 de Totale Démocratie, porté par Dominique Tonin",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "tonin-etudier-financement-banque-centrale-publique-v1",
+    "measureId": "tonin-etudier-financement-banque-centrale-publique",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:32:05.144Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Étudier le financement de l’État par une banque centrale publique",
+      "description": "Totale Démocratie souhaite explorer un financement direct ou quasi-direct. Le projet ne fixe ni montant ni calendrier.",
+      "sourceRefs": [
+        {
+          "sourceId": "tonin-totale-democratie-programme-2027",
+          "locator": "« Reprendre la main sur la finance », deuxième point.",
+          "fragment": ":~:text=financement%20direct%20ou%20quasi%2Ddirect%20par%20une%20banque%20centrale%20publique"
+        }
+      ],
+      "scope": "orientation",
+      "edition": "Projet 2027 de Totale Démocratie, porté par Dominique Tonin",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "tonin-reduire-depenses-non-essentielles-avant-hausse-impots-v1",
+    "measureId": "tonin-reduire-depenses-non-essentielles-avant-hausse-impots",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:32:05.144Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Réduire les dépenses jugées non essentielles avant toute hausse d’impôt",
+      "description": "Le projet fixe un ordre de priorité budgétaire. Il cite les services publics, la santé, la retraite et la transition écologique comme dépenses utiles. Il ne chiffre pas la réduction envisagée.",
+      "sourceRefs": [
+        {
+          "sourceId": "tonin-totale-democratie-programme-2027",
+          "locator": "« Reprendre la main sur la finance », points sur la réduction et les priorités de dépense.",
+          "fragment": ":~:text=R%C3%A9duire%20d%E2%80%99abord%20les%20d%C3%A9penses%20non%20essentielles"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Projet 2027 de Totale Démocratie, porté par Dominique Tonin",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "tonin-associer-mairies-et-citoyens-lutte-narcotrafic-v1",
+    "measureId": "tonin-associer-mairies-et-citoyens-lutte-narcotrafic",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-02",
+    "recordedAt": "2026-12-02T14:32:05.144Z",
+    "summary": "Ajout après lecture de la source originale et vérification de l’attribution.",
+    "snapshot": {
+      "title": "Associer les mairies et les citoyens à la lutte contre le narcotrafic",
+      "description": "Le programme veut coordonner la lutte contre la délinquance et le narcotrafic avec les habitants, les mairies, les forces de l’ordre et les experts de terrain. Le passage ne définit pas la structure de coordination.",
+      "sourceRefs": [
+        {
+          "sourceId": "tonin-totale-democratie-programme-2027",
+          "locator": "« Renforcer la sécurité au quotidien ».",
+          "fragment": ":~:text=en%20associant%20citoyens%2C%20mairies%2C%20forces%20de%20l%E2%80%99ordre%20et%20experts%20du%20terrain"
+        }
+      ],
+      "scope": "orientation",
+      "edition": "Projet 2027 de Totale Démocratie, porté par Dominique Tonin",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-02"
+    }
   }
 ]
