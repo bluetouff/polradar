@@ -280,7 +280,7 @@ test('le contrôle indépendant du relevé de septembre conserve les secondes Ar
 test('inconnus, sommes impossibles et mois incomplets bloquent les relevés', () => {
   for (const mutate of [
     (d) => d.months.push(d.months[0]),
-    (d) => (d.months[0].month = '2026-11'),
+    (d) => (d.months[0].month = d.checked.slice(0, 7)),
     (d) => (d.months[0].services[0].totalSeconds = 1),
     (d) => (d.months[0].services[0].observations[0].seconds = -1),
     (d) => (d.months[0].sourceUrl = 'https://example.org/file.csv'),
