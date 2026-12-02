@@ -1281,7 +1281,7 @@
     "party": "Affiliation non renseignée",
     "color": "#8fa7b8",
     "status": "Déclarée",
-    "note": "Jean-Michel Fauvergue a confirmé sa candidature à la présidentielle de 2027 sur Europe 1 le 25 octobre 2025. Les évolutions de sa campagne depuis cette déclaration restent à documenter.",
+    "note": "Jean-Michel Fauvergue a confirmé sa candidature à la présidentielle de 2027 sur Europe 1 le 25 octobre 2025. Les positions documentées proviennent de ses entretiens et de ses publications personnelles.",
     "statusSource": "fauvergue-europe1-declaration-20251025",
     "biography": [
       {
@@ -1298,7 +1298,20 @@
           "locator": "En-tête de la fiche du mandat et date de fin de la XVe législature."
         }
       }
-    ]
+    ],
+    "programmeReview": {
+      "checked": "2026-12-02",
+      "sources": [
+        "fauvergue-europe1-declaration-20251025",
+        "fauvergue-lediplomate-20251026",
+        "fauvergue-sudradio-20260902",
+        "fauvergue-osonslecourage-retours",
+        "fauvergue-osonslecourage-immigration-selective",
+        "fauvergue-fayard-osons-le-courage",
+        "fauvergue-tribune-stupefiants-20250615",
+        "fauvergue-sudradio-ukraine-20251117"
+      ]
+    }
   },
   {
     "id": "tonin",
@@ -1320,6 +1333,31 @@
     "programmeReview": {
       "checked": "2026-12-02",
       "sources": ["tonin-totale-democratie-programme-2027"]
+    }
+  },
+  {
+    "id": "mourguy",
+    "name": "Alain Mourguy",
+    "party": "Union des gens de bon sens (UDG)",
+    "color": "#8fa7b8",
+    "status": "Déclarée",
+    "note": "L’UDG présente Alain Mourguy comme son candidat à l’élection présidentielle de 2027 et publie sa déclaration à la première personne. La date de l’annonce n’est pas précisée. Le programme présenté pour 2027 reprend aussi des passages rédigés pour des échéances plus anciennes.",
+    "statusSource": "mourguy-declaration-candidature-2027",
+    "biography": [
+      {
+        "text": "Alain Mourguy préside l’Union des gens de bon sens (UDG).",
+        "reference": {
+          "sourceId": "mourguy-udg-candidature-2027",
+          "locator": "Légende du portrait : Alain Mourguy, président UDG."
+        }
+      }
+    ],
+    "programmeReview": {
+      "checked": "2026-12-02",
+      "sources": [
+        "mourguy-programme-presidentiel-2027",
+        "mourguy-declaration-candidature-2027"
+      ]
     }
   }
 ]

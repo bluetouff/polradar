@@ -87,7 +87,7 @@ test('les filtres changent de page, reviennent au premier résultat et se restau
   await expect(page.locator('#measure-count')).toHaveText('0 résultat');
   await expect(page.locator(pager).first()).toBeHidden();
 });
-test('les candidatures distinguent les propositions documentées, les fiches sans proposition et les archives', async ({
+test('les candidatures distinguent les fiches récentes et les archives', async ({
   page,
 }) => {
   const withPersonalMaterial = new Set(
@@ -95,7 +95,7 @@ test('les candidatures distinguent les propositions documentées, les fiches san
   );
   expect(
     candidates.filter((c) => !withPersonalMaterial.has(c.id)).map((c) => c.id),
-  ).toEqual(['fauvergue']);
+  ).toEqual([]);
   await page.goto('/candidats/fauvergue/');
   await expect(
     page.getByRole('heading', { name: 'Jean-Michel Fauvergue' }),
@@ -103,12 +103,21 @@ test('les candidatures distinguent les propositions documentées, les fiches san
   await expect(
     page.locator('#source-du-statut').getByRole('link', { name: /^Europe 1/ }),
   ).toHaveAttribute('href', 'https://www.dailymotion.com/video/x9so37a');
+  const fauvergueMeasure = 'fauvergue-immigration-travail-et-talents';
   await expect(
-    page.getByText(
-      'Aucune proposition récente documentée pour cette candidature.',
-    ),
+    page.locator(`#theme-immigration a[href="/mesures/${fauvergueMeasure}/"]`),
   ).toBeVisible();
-  for (const id of ['lassalle', 'durif', 'billetdoux', 'riner', 'tonin']) {
+  await expect(
+    page.getByRole('heading', { name: 'Relecture du programme' }),
+  ).toBeVisible();
+  for (const id of [
+    'lassalle',
+    'durif',
+    'billetdoux',
+    'riner',
+    'tonin',
+    'fauvergue',
+  ]) {
     const records = current.filter((m) => m.candidate === id);
     await page.goto('/mesures/#candidate=' + id);
     await expect(page.locator('#measure-count')).toHaveText(
@@ -270,4 +279,31 @@ test('la recherche par année trouve la profession de foi et ses archives quand 
       Math.min(pageSize, archive.length - pageSize),
     );
   }
+});
+
+test('la position de Fauvergue sur l’immigration de travail se retrouve avec sa source', async ({
+  page,
+}) => {
+  const id = 'fauvergue-immigration-travail-et-talents';
+  const path = `/mesures/${id}/`;
+  const filters = new URLSearchParams({
+    q: 'immigration de travail',
+    candidate: 'fauvergue',
+    type: 'mesure',
+  });
+  await page.goto('/recherche/#' + filters);
+  await expect(page.locator(`#search-results a[href="${path}"]`)).toBeVisible();
+  await page.goto(
+    '/comparer/#comparaison?question=immigration-travail&c=fauvergue,attal',
+  );
+  const card = page.locator('#comparaison-fauvergue');
+  await expect(card).toContainText('Jean-Michel Fauvergue');
+  await expect(card.locator(`a[href^="${path}"]`).first()).toBeVisible();
+  await page.goto(path + '#sources');
+  await expect(
+    page.locator(
+      '#sources a[href="https://www.dailymotion.com/video/x9so37a"]',
+    ),
+  ).toBeVisible();
+  await expect(page.locator('#sources')).toContainText('17:32–17:42');
 });

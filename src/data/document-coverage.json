@@ -4080,8 +4080,8 @@
   {
     "sourceId": "mlekuz-programme-detaille",
     "unit": "passage",
-    "checked": "2026-11-28",
-    "perimeter": "Passages vérifiés du livre blanc de Démocratie Ouverte présenté comme programme détaillé sur le site Trajectoire.",
+    "checked": "2026-12-02",
+    "perimeter": "Livre blanc sur la transition constitutionnelle. Les détails de fonctionnement et les scénarios sont relus. La voie du changement de régime reste une option examinée par les auteurs.",
     "units": [
       {
         "id": "passage-1",
@@ -4257,6 +4257,16 @@
         "measureIds": [
           "mlekuz-inviter-constituante-garantir-independance-justice"
         ]
+      },
+      {
+        "id": "mlekuz-interdire-avantages-offerts-constituants",
+        "title": "Interdire aux constituants d’accepter des avantages liés à des tentatives d’influence",
+        "measureIds": ["mlekuz-interdire-avantages-offerts-constituants"]
+      },
+      {
+        "id": "mlekuz-constituante-apres-refus",
+        "title": "Reprendre la rédaction de la Constitution après un premier rejet par référendum",
+        "measureIds": ["mlekuz-constituante-apres-refus"]
       }
     ]
   },
@@ -18685,7 +18695,7 @@
     "sourceId": "cheve-rapport-faisabilite-2025",
     "perimeter": "Passages correspondant aux positions et propositions ajoutées.",
     "unit": "passage",
-    "checked": "2026-11-27",
+    "checked": "2026-12-02",
     "units": [
       {
         "id": "cheve-dimensionner-effectifs-remontee-citoyenne",
@@ -18713,6 +18723,16 @@
         "id": "cheve-estimer-cout-remontee-citoyenne",
         "title": "Estimer le coût de lancement et de fonctionnement de la Remontée citoyenne",
         "measureIds": ["cheve-estimer-cout-remontee-citoyenne"]
+      },
+      {
+        "id": "cheve-reponse-systematique-remontee-citoyenne",
+        "title": "Faire répondre l’État à chaque demande, proposition ou observation citoyenne",
+        "measureIds": ["cheve-reponse-systematique-remontee-citoyenne"]
+      },
+      {
+        "id": "cheve-prevoir-budget-plateforme-remontee-citoyenne",
+        "title": "Financer le développement et la maintenance de la plateforme de Remontée citoyenne",
+        "measureIds": ["cheve-prevoir-budget-plateforme-remontee-citoyenne"]
       }
     ]
   },
@@ -53884,6 +53904,656 @@
         "id": "tonin-associer-mairies-et-citoyens-lutte-narcotrafic",
         "title": "Associer les mairies et les citoyens à la lutte contre le narcotrafic",
         "measureIds": ["tonin-associer-mairies-et-citoyens-lutte-narcotrafic"]
+      },
+      {
+        "id": "tonin-confier-orientation-reorganisation-justice-citoyens",
+        "title": "Donner aux citoyens un rôle dans la réorganisation de la justice",
+        "measureIds": [
+          "tonin-confier-orientation-reorganisation-justice-citoyens"
+        ]
+      },
+      {
+        "id": "tonin-prevoir-mandat-unique-executif",
+        "title": "Prévoir un mandat unique pour le chef de l’État et les ministres",
+        "measureIds": ["tonin-prevoir-mandat-unique-executif"]
+      },
+      {
+        "id": "tonin-rendre-publics-votes-decisions-financements",
+        "title": "Rendre publics les votes, les décisions et les financements",
+        "measureIds": ["tonin-rendre-publics-votes-decisions-financements"]
+      }
+    ]
+  },
+  {
+    "sourceId": "fauvergue-europe1-declaration-20251025",
+    "perimeter": "Passages de l’entretien de déclaration sur la justice, le Parlement et l’immigration.",
+    "unit": "passage",
+    "checked": "2026-12-02",
+    "units": [
+      {
+        "id": "fauvergue-immigration-travail-et-talents",
+        "title": "Sélectionner l’immigration de travail selon les besoins de main-d’œuvre et de compétences",
+        "measureIds": ["fauvergue-immigration-travail-et-talents"]
+      },
+      {
+        "id": "fauvergue-eloigner-etrangers-auteurs-infractions",
+        "title": "Éloigner plus rapidement les étrangers auteurs d’infractions",
+        "measureIds": ["fauvergue-eloigner-etrangers-auteurs-infractions"]
+      },
+      {
+        "id": "fauvergue-renforcer-frontieres-exterieures-europeennes",
+        "title": "Renforcer le contrôle des frontières extérieures communes de l’Union européenne",
+        "measureIds": ["fauvergue-renforcer-frontieres-exterieures-europeennes"]
+      },
+      {
+        "id": "fauvergue-association-malfaiteurs-trafic-stupefiants",
+        "title": "Appliquer l’association de malfaiteurs aux bandes de trafiquants, guetteurs compris",
+        "measureIds": ["fauvergue-association-malfaiteurs-trafic-stupefiants"]
+      },
+      {
+        "id": "fauvergue-majorites-alliances-assemblee",
+        "title": "Former des majorités d’alliance à l’Assemblée en l’absence de majorité",
+        "measureIds": ["fauvergue-majorites-alliances-assemblee"]
+      },
+      {
+        "id": "declaration",
+        "title": "Déclaration de candidature",
+        "measureIds": [],
+        "review": "sans-engagement-precis"
+      }
+    ]
+  },
+  {
+    "sourceId": "fauvergue-lediplomate-20251026",
+    "perimeter": "Entretien sur l’essai, centré sur les réponses de l’auteur en matière d’immigration et de sécurité.",
+    "unit": "passage",
+    "checked": "2026-12-02",
+    "units": [
+      {
+        "id": "fauvergue-immigration-travail-et-talents",
+        "title": "Sélectionner l’immigration de travail selon les besoins de main-d’œuvre et de compétences",
+        "measureIds": ["fauvergue-immigration-travail-et-talents"]
+      },
+      {
+        "id": "fauvergue-eloigner-etrangers-auteurs-infractions",
+        "title": "Éloigner plus rapidement les étrangers auteurs d’infractions",
+        "measureIds": ["fauvergue-eloigner-etrangers-auteurs-infractions"]
+      },
+      {
+        "id": "fauvergue-accelerer-mise-en-oeuvre-frontex",
+        "title": "Accélérer la mise en œuvre des missions de Frontex pour le renseignement et les retours",
+        "measureIds": ["fauvergue-accelerer-mise-en-oeuvre-frontex"]
+      },
+      {
+        "id": "fauvergue-capacites-france-cooperation-europe-cyber",
+        "title": "Renforcer les capacités françaises et la coopération européenne face aux cyberattaques et à la désinformation",
+        "measureIds": ["fauvergue-capacites-france-cooperation-europe-cyber"]
+      },
+      {
+        "id": "courage",
+        "title": "Présentation de l’ouvrage et du courage en politique",
+        "measureIds": [],
+        "review": "sans-engagement-precis"
+      }
+    ]
+  },
+  {
+    "sourceId": "fauvergue-sudradio-20260902",
+    "perimeter": "Réponses citées par la rédaction dans la présentation du podcast de Sud Radio.",
+    "unit": "passage",
+    "checked": "2026-12-02",
+    "units": [
+      {
+        "id": "fauvergue-justice-independance-juges-siege",
+        "title": "Réserver la garantie d’indépendance aux magistrats du siège",
+        "measureIds": ["fauvergue-justice-independance-juges-siege"]
+      },
+      {
+        "id": "fauvergue-reponse-justice-des-premiere-infraction",
+        "title": "Apporter une réponse judiciaire dès la première infraction",
+        "measureIds": ["fauvergue-reponse-justice-des-premiere-infraction"]
+      },
+      {
+        "id": "diagnostic",
+        "title": "Diagnostic général sur la sécurité",
+        "measureIds": [],
+        "review": "sans-engagement-precis"
+      }
+    ]
+  },
+  {
+    "sourceId": "fauvergue-osonslecourage-retours",
+    "perimeter": "Publication personnelle et transcription vidéo sur les retours.",
+    "unit": "passage",
+    "checked": "2026-12-02",
+    "units": [
+      {
+        "id": "fauvergue-appliquer-dispositifs-europeens-retours",
+        "title": "Accélérer l’application des dispositifs européens de retour",
+        "measureIds": ["fauvergue-appliquer-dispositifs-europeens-retours"]
+      }
+    ]
+  },
+  {
+    "sourceId": "fauvergue-osonslecourage-immigration-selective",
+    "perimeter": "Publication personnelle et transcription vidéo sur la sélection à l’entrée et le travail.",
+    "unit": "passage",
+    "checked": "2026-12-02",
+    "units": [
+      {
+        "id": "fauvergue-immigration-travail-et-talents",
+        "title": "Sélectionner l’immigration de travail selon les besoins de main-d’œuvre et de compétences",
+        "measureIds": ["fauvergue-immigration-travail-et-talents"]
+      },
+      {
+        "id": "fauvergue-eloigner-etrangers-auteurs-infractions",
+        "title": "Éloigner plus rapidement les étrangers auteurs d’infractions",
+        "measureIds": ["fauvergue-eloigner-etrangers-auteurs-infractions"]
+      },
+      {
+        "id": "fauvergue-renforcer-frontieres-exterieures-europeennes",
+        "title": "Renforcer le contrôle des frontières extérieures communes de l’Union européenne",
+        "measureIds": ["fauvergue-renforcer-frontieres-exterieures-europeennes"]
+      }
+    ]
+  },
+  {
+    "sourceId": "fauvergue-fayard-osons-le-courage",
+    "perimeter": "Présentation publique de l’éditeur. Le texte intégral de l’essai reste à dépouiller.",
+    "unit": "passage",
+    "checked": "2026-12-02",
+    "units": [
+      {
+        "id": "notice",
+        "title": "Notice de l’éditeur",
+        "measureIds": [],
+        "review": "sans-engagement-precis"
+      },
+      {
+        "id": "essai",
+        "title": "Texte intégral du livre",
+        "measureIds": [],
+        "review": "a-examiner"
+      }
+    ]
+  },
+  {
+    "sourceId": "fauvergue-tribune-stupefiants-20250615",
+    "perimeter": "Les mesures avancées par Jean-Michel Fauvergue dans la tribune sur les stupéfiants.",
+    "unit": "passage",
+    "checked": "2026-12-02",
+    "units": [
+      {
+        "id": "fauvergue-generaliser-amendes-consommation-stupefiants",
+        "title": "Généraliser les amendes pénales forfaitaires pour l’usage de stupéfiants",
+        "measureIds": ["fauvergue-generaliser-amendes-consommation-stupefiants"]
+      },
+      {
+        "id": "fauvergue-poursuivre-operations-place-nette",
+        "title": "Poursuivre les opérations « place nette XXL » contre la revente de stupéfiants",
+        "measureIds": ["fauvergue-poursuivre-operations-place-nette"]
+      },
+      {
+        "id": "fauvergue-confisquer-avoirs-criminels-narcotrafic",
+        "title": "Généraliser la confiscation des avoirs criminels liés aux stupéfiants",
+        "measureIds": ["fauvergue-confisquer-avoirs-criminels-narcotrafic"]
+      },
+      {
+        "id": "fauvergue-unites-numeriques-stupefiants",
+        "title": "Développer des unités spécialisées contre la vente de stupéfiants en ligne",
+        "measureIds": ["fauvergue-unites-numeriques-stupefiants"]
+      },
+      {
+        "id": "fauvergue-prevention-drogues-jeunes-associations-ecoles",
+        "title": "Mener des campagnes de prévention des drogues auprès des jeunes",
+        "measureIds": [
+          "fauvergue-prevention-drogues-jeunes-associations-ecoles"
+        ]
+      },
+      {
+        "id": "fauvergue-debattre-legalisation-cannabis-apres-affaiblissement-trafics",
+        "title": "Débattre de la légalisation du cannabis et la conditionner à la lutte contre les trafics",
+        "measureIds": [
+          "fauvergue-debattre-legalisation-cannabis-apres-affaiblissement-trafics"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "fauvergue-sudradio-ukraine-20251117",
+    "perimeter": "Les prises de parole de Jean-Michel Fauvergue dans le débat consacré à la défense aérienne ukrainienne.",
+    "unit": "passage",
+    "checked": "2026-12-02",
+    "units": [
+      {
+        "id": "fauvergue-soutenir-defense-aerienne-ukraine",
+        "title": "Poursuivre le soutien européen à la défense aérienne et à l’aviation ukrainiennes",
+        "measureIds": ["fauvergue-soutenir-defense-aerienne-ukraine"]
+      }
+    ]
+  },
+  {
+    "sourceId": "platret-communique-securite-20261019",
+    "checked": "2026-12-02",
+    "perimeter": "Communiqué signé, les trois points de la liste des mesures demandées. Interdire les Frères musulmans et rompre les relations diplomatiques avec l’Iran figurent déjà au corpus.",
+    "unit": "passage",
+    "units": [
+      {
+        "id": "platret-interdire-france-insoumise",
+        "title": "Interdire La France insoumise",
+        "measureIds": ["platret-interdire-france-insoumise"]
+      },
+      {
+        "id": "platret-reexaminer-doctrine-emploi-force",
+        "title": "Réexaminer la doctrine d’emploi de la force",
+        "measureIds": ["platret-reexaminer-doctrine-emploi-force"]
+      },
+      {
+        "id": "platret-renforcer-moyens-securite-justice",
+        "title": "Doubler les budgets de la police et de la justice",
+        "measureIds": ["platret-renforcer-moyens-securite-justice"]
+      },
+      {
+        "id": "platret-renvoyer-ambassadeur-iran",
+        "title": "Demander le départ du personnel de l’ambassade d’Iran",
+        "measureIds": ["platret-renvoyer-ambassadeur-iran"]
+      }
+    ]
+  },
+  {
+    "sourceId": "fauvergue-osonslecourage-stupefiants-20260528",
+    "perimeter": "Passages sur les ressources de la police et de la justice et les conditions du débat sur les stupéfiants.",
+    "unit": "passage",
+    "checked": "2026-12-02",
+    "units": [
+      {
+        "id": "fauvergue-debattre-legalisation-cannabis-apres-affaiblissement-trafics",
+        "title": "Débattre de la légalisation du cannabis et la conditionner à la lutte contre les trafics",
+        "measureIds": [
+          "fauvergue-debattre-legalisation-cannabis-apres-affaiblissement-trafics"
+        ]
+      }
+    ]
+  },
+  {
+    "sourceId": "mathieu-tele-millevaches-20260820",
+    "checked": "2026-12-02",
+    "perimeter": "Présentation écrite du reportage. Les assemblées de quartier sont documentées ici. La convention et les référendums sont couverts par des sources plus détaillées. La vidéo reste à transcrire.",
+    "units": [
+      {
+        "id": "mathieu-evoquer-assemblees-populaires-quartier",
+        "title": "Évoquer la création d’assemblées populaires de quartier",
+        "measureIds": ["mathieu-evoquer-assemblees-populaires-quartier"]
+      }
+    ],
+    "unit": "passage"
+  },
+  {
+    "sourceId": "mourguy-programme-presidentiel-2027",
+    "perimeter": "Les 40 points du programme mis en ligne pour 2027. Certaines sections reproduisent des passages plus anciens ou datés.",
+    "unit": "point",
+    "checked": "2026-12-02",
+    "units": [
+      {
+        "id": "point-01",
+        "title": "Vote blanc et cumul des mandats",
+        "sourceId": "mourguy-programme-presidentiel-2027-01",
+        "measureIds": [
+          "mourguy-udg-vote-blanc-suffrages-exprimes",
+          "mourguy-udg-non-cumul-mandats",
+          "mourguy-udg-proportionnelle-totale"
+        ]
+      },
+      {
+        "id": "point-02",
+        "title": "Ministère des maires de petites communes",
+        "sourceId": "mourguy-programme-presidentiel-2027-02",
+        "measureIds": ["mourguy-udg-ministere-maires-petites-communes"]
+      },
+      {
+        "id": "point-03",
+        "title": "Référendum d’initiative populaire",
+        "sourceId": "mourguy-programme-presidentiel-2027-03",
+        "measureIds": [
+          "mourguy-udg-referendum-initiative-populaire",
+          "mourguy-udg-consultations-le-jour-presidentielle"
+        ]
+      },
+      {
+        "id": "point-04",
+        "title": "Vote à cinq points",
+        "sourceId": "mourguy-programme-presidentiel-2027-04",
+        "measureIds": [
+          "mourguy-udg-vote-cinq-points-premier-tour",
+          "mourguy-udg-bulletins-presidentielle-photo-braille"
+        ]
+      },
+      {
+        "id": "point-05",
+        "title": "Réforme de l’Assemblée nationale",
+        "sourceId": "mourguy-programme-presidentiel-2027-05",
+        "measureIds": ["mourguy-udg-quorum-deputes-vote-loi"],
+        "review": "a-completer"
+      },
+      {
+        "id": "point-06",
+        "title": "Article 49.3 de la Constitution",
+        "sourceId": "mourguy-programme-presidentiel-2027-06",
+        "measureIds": [
+          "mourguy-udg-supprimer-article-49-3",
+          "mourguy-udg-deux-amendements-par-depute-et-par-texte"
+        ]
+      },
+      {
+        "id": "point-07",
+        "title": "Contrôle des dépenses publiques",
+        "sourceId": "mourguy-programme-presidentiel-2027-07",
+        "measureIds": [
+          "mourguy-udg-controle-depenses-parlement",
+          "mourguy-udg-supprimer-conseils-departementaux"
+        ]
+      },
+      {
+        "id": "point-08",
+        "title": "Budget de la défense et dissuasion nucléaire",
+        "sourceId": "mourguy-programme-presidentiel-2027-08",
+        "measureIds": ["mourguy-udg-budget-europeen-defense-nucleaire"]
+      },
+      {
+        "id": "point-09",
+        "title": "Pouvoir de la Cour des comptes",
+        "sourceId": "mourguy-programme-presidentiel-2027-09",
+        "measureIds": ["mourguy-udg-pouvoir-judiciaire-cour-comptes"]
+      },
+      {
+        "id": "point-10",
+        "title": "Constitution de 1958 et Code Napoléon",
+        "sourceId": "mourguy-programme-presidentiel-2027-10",
+        "measureIds": [],
+        "review": "a-examiner"
+      },
+      {
+        "id": "point-11",
+        "title": "Sixième République",
+        "sourceId": "mourguy-programme-presidentiel-2027-11",
+        "measureIds": [
+          "mourguy-udg-debat-sixieme-republique",
+          "mourguy-udg-elire-premier-ministre-suffrage-universel"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "point-12",
+        "title": "Sénat",
+        "sourceId": "mourguy-programme-presidentiel-2027-12",
+        "measureIds": ["mourguy-udg-debat-election-senat"]
+      },
+      {
+        "id": "point-13",
+        "title": "Décentralisation",
+        "sourceId": "mourguy-programme-presidentiel-2027-13",
+        "measureIds": ["mourguy-udg-referendum-federation-regions"]
+      },
+      {
+        "id": "point-14",
+        "title": "Écologie et environnement",
+        "sourceId": "mourguy-programme-presidentiel-2027-14",
+        "measureIds": [
+          "mourguy-udg-moyens-ademe",
+          "mourguy-udg-renforcer-accord-sintra-dechets-mer"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "point-15",
+        "title": "Recherche",
+        "sourceId": "mourguy-programme-presidentiel-2027-15",
+        "measureIds": [],
+        "review": "a-examiner"
+      },
+      {
+        "id": "point-16",
+        "title": "Santé et Sécurité sociale",
+        "sourceId": "mourguy-programme-presidentiel-2027-16",
+        "measureIds": [
+          "mourguy-udg-moduler-forfait-hospitalier-revenus",
+          "mourguy-udg-budget-sante-besoins-previsionnels"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "point-17",
+        "title": "Handicap",
+        "sourceId": "mourguy-programme-presidentiel-2027-17",
+        "measureIds": [
+          "mourguy-udg-quota-emploi-handicap-plus-500-salaries",
+          "mourguy-udg-remunerer-aidants-quittant-travail"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "point-18",
+        "title": "Économie",
+        "sourceId": "mourguy-programme-presidentiel-2027-18",
+        "measureIds": [
+          "mourguy-udg-taxation-mouvements-capitaux",
+          "mourguy-udg-supprimer-conseils-departementaux",
+          "mourguy-udg-accord-regions-loi-finances"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "point-19",
+        "title": "Civisme et service civil",
+        "sourceId": "mourguy-programme-presidentiel-2027-19",
+        "measureIds": [
+          "mourguy-udg-enseigner-gestes-premiers-secours",
+          "mourguy-udg-service-civil-neuf-mois"
+        ]
+      },
+      {
+        "id": "point-20",
+        "title": "Protection sociale, retraites et logement",
+        "sourceId": "mourguy-programme-presidentiel-2027-20",
+        "measureIds": [
+          "mourguy-udg-volume-minimal-eau-electricite-gratuit",
+          "mourguy-udg-revenu-minimum-existence",
+          "mourguy-udg-aider-loyers-menages-menaces-expulsion"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "point-21",
+        "title": "Engagement politique",
+        "sourceId": "mourguy-programme-presidentiel-2027-21",
+        "measureIds": ["mourguy-udg-droits-retour-emploi-apres-mandat"]
+      },
+      {
+        "id": "point-22",
+        "title": "Parité",
+        "sourceId": "mourguy-programme-presidentiel-2027-22",
+        "measureIds": ["mourguy-udg-secretariat-etat-parite"]
+      },
+      {
+        "id": "point-23",
+        "title": "Éducation civique et enseignement",
+        "sourceId": "mourguy-programme-presidentiel-2027-23",
+        "measureIds": [
+          "mourguy-udg-esperanto-baccalaureat",
+          "mourguy-udg-etudier-textes-fondamentaux",
+          "mourguy-udg-prevention-alcool-drogues-tabac-scolarite",
+          "mourguy-udg-gestion-etat-colleges-lycees"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "point-24",
+        "title": "Condition animale",
+        "sourceId": "mourguy-programme-presidentiel-2027-24",
+        "measureIds": ["mourguy-udg-supprimer-spectacles-corrida"],
+        "review": "a-completer"
+      },
+      {
+        "id": "point-25",
+        "title": "Médiateur de la République",
+        "sourceId": "mourguy-programme-presidentiel-2027-25",
+        "measureIds": [],
+        "review": "a-examiner"
+      },
+      {
+        "id": "point-26",
+        "title": "Modernisation du vote",
+        "sourceId": "mourguy-programme-presidentiel-2027-26",
+        "measureIds": [],
+        "review": "a-examiner"
+      },
+      {
+        "id": "point-27",
+        "title": "Audiovisuel et accès à internet",
+        "sourceId": "mourguy-programme-presidentiel-2027-27",
+        "measureIds": [
+          "mourguy-udg-internet-rapide-prix-selon-revenu",
+          "mourguy-udg-ouvrir-medias-debats-citoyens"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "point-28",
+        "title": "Justice et sécurité",
+        "sourceId": "mourguy-programme-presidentiel-2027-28",
+        "measureIds": [
+          "mourguy-udg-separer-detenus-delits-non-violents",
+          "mourguy-udg-peines-substitution-premiere-infraction",
+          "mourguy-udg-permis-vie-alcool-accident-mortel",
+          "mourguy-udg-travaux-interet-general-indemnisation-victimes"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "point-29",
+        "title": "Commission de journalistes",
+        "sourceId": "mourguy-programme-presidentiel-2027-29",
+        "measureIds": [
+          "mourguy-udg-commission-journalistes-retention-information"
+        ]
+      },
+      {
+        "id": "point-30",
+        "title": "Europe, France et Turquie",
+        "sourceId": "mourguy-programme-presidentiel-2027-30",
+        "measureIds": ["mourguy-udg-reflexion-harmonisation-temps-travail"],
+        "review": "a-completer"
+      },
+      {
+        "id": "point-31",
+        "title": "Subventions européennes",
+        "sourceId": "mourguy-programme-presidentiel-2027-31",
+        "measureIds": ["mourguy-udg-controle-utilite-fonds-europeens"]
+      },
+      {
+        "id": "point-32",
+        "title": "Progrès social et exemples européens",
+        "sourceId": "mourguy-programme-presidentiel-2027-32",
+        "measureIds": [],
+        "review": "sans-engagement-precis"
+      },
+      {
+        "id": "point-33",
+        "title": "Respect du droit européen",
+        "sourceId": "mourguy-programme-presidentiel-2027-33",
+        "measureIds": [],
+        "review": "sans-engagement-precis"
+      },
+      {
+        "id": "point-34",
+        "title": "Politique internationale",
+        "sourceId": "mourguy-programme-presidentiel-2027-34",
+        "measureIds": [
+          "mourguy-udg-centre-europeen-recherche-hydrogene",
+          "mourguy-udg-raccourcir-delais-cour-penale-internationale"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "point-35",
+        "title": "Laïcité en 2027",
+        "sourceId": "mourguy-programme-presidentiel-2027-35",
+        "measureIds": [
+          "mourguy-udg-secretariat-etat-laicite",
+          "mourguy-udg-observatoire-independant-laicite"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "point-36",
+        "title": "Agriculture",
+        "sourceId": "mourguy-programme-presidentiel-2027-36",
+        "measureIds": ["mourguy-udg-reforme-participative-pac"],
+        "review": "a-completer"
+      },
+      {
+        "id": "point-37",
+        "title": "Pêche",
+        "sourceId": "mourguy-programme-presidentiel-2027-37",
+        "measureIds": [
+          "mourguy-udg-pause-peche-estuaires",
+          "mourguy-udg-frayeres-qualite-eau"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "point-38",
+        "title": "Mondialisation",
+        "sourceId": "mourguy-programme-presidentiel-2027-38",
+        "measureIds": [
+          "mourguy-udg-representation-pays-sud-fmi-banque-mondiale"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "point-39",
+        "title": "Immigration en 2027",
+        "sourceId": "mourguy-programme-presidentiel-2027-39",
+        "measureIds": [
+          "mourguy-udg-immigration-limitee-criteres",
+          "mourguy-udg-cantine-accessible-malgre-impayes"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "point-40",
+        "title": "Déclaration des droits de l’homme et Charte des Nations unies",
+        "sourceId": "mourguy-programme-presidentiel-2027-40",
+        "measureIds": [
+          "mourguy-udg-afficher-charte-europeenne-droits-fondamentaux"
+        ],
+        "review": "a-completer"
+      }
+    ]
+  },
+  {
+    "sourceId": "npar-quirante-meeting-20261128-discours",
+    "checked": "2026-12-02",
+    "perimeter": "Texte de l’intervention de Gaël Quirante. Le passage sur la suppression des deux plateformes est documenté. Les positions personnelles de Labib et Moreau sont traitées dans leurs fiches.",
+    "unit": "passage",
+    "units": [
+      {
+        "id": "labib-npar-supprimer-parcoursup-et-mon-master",
+        "title": "Demander la suppression de Parcoursup et de Mon Master",
+        "measureIds": ["labib-npar-supprimer-parcoursup-et-mon-master"]
+      }
+    ]
+  },
+  {
+    "sourceId": "tonin-totale-democratie-candidature-2027",
+    "checked": "2026-12-02",
+    "perimeter": "Présentation du mouvement, section sur l’organisation institutionnelle. Le mandat unique des députés et la formation des volontaires sont déjà documentés.",
+    "unit": "passage",
+    "units": [
+      {
+        "id": "tonin-rendre-publics-votes-decisions-financements",
+        "title": "Rendre publics les votes, les décisions et les financements",
+        "measureIds": ["tonin-rendre-publics-votes-decisions-financements"]
       }
     ]
   }
