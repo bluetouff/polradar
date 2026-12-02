@@ -12,6 +12,7 @@ const programmeMetricLead = `(?:combien|(?:quel(?: est le)?|quels) (?:montant|no
 var programmeMetricQuestion = regexp.MustCompile(`\b` + programmeMetricLead + `\b`)
 var programmeMetricNext = regexp.MustCompile(`\bet (?:a |en )?` + programmeMetricLead + `\b`)
 var programmeMetricPeriod = regexp.MustCompile(`\b(?:par |(?:en|sur) (?:un|une|[0-9]+) )(?:an|ans|annee|annees|trimestre|mois|semaine|semaines|jour|jours|heure|heures)\b`)
+var programmeMetricDuration = regexp.MustCompile(`\bcombien (?:de |d )(?:ans?|annees?|mois|semaines?|jours?|heures?|minutes?)\b`)
 
 var programmeMetricMonths = []string{"janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout", "septembre", "octobre", "novembre", "decembre"}
 var programmeMetricPublication = regexp.MustCompile(`\b(?:du |(?:presente|publie|paru) (?:le |en ))(?:([0-9]{1,2}) )?(` + strings.Join(programmeMetricMonths, "|") + `)(?: ((?:19|20)[0-9]{2}))?\b`)
@@ -31,7 +32,9 @@ var programmeMetricPhrases = strings.NewReplacer(
 var programmeMetricWords = map[string]string{
 	"former": "formation", "formes": "formation",
 	"recruter": "recrutement", "recrutes": "recrutement",
-	"euros": "euro", "prives": "prive", "publics": "public",
+	"dure": "duree", "durera": "duree", "durerait": "duree",
+	"acceder": "acces",
+	"euros":   "euro", "prives": "prive", "publics": "public",
 	"reprend": "reprise", "reprendre": "reprise", "salaire": "revenus du travail",
 	"annuellement": "par an", "minimale": "minimum", "minimal": "minimum",
 	"totale": "total", "delais": "delai",
@@ -41,7 +44,7 @@ var programmeMetricWords = map[string]string{
 }
 
 // These words describe the reader's question, not a document's scope.
-var programmeMetricFraming = wordSet("combien montant nombre duree ratio temps pendant fixe fixer objectif volet permettrait touche " +
+var programmeMetricFraming = wordSet("combien montant nombre duree ratio temps pendant fixe fixer objectif volet permettre permettrait touche " +
 	"envisage envisagee envisages prevues prevue annonce annonces annoncee demande proposes proposees indique retient viser visee visees " +
 	"quels sont les somme fois")
 var programmeDurationUnits = wordSet("an ans annee annees mois semaine semaines jour jours heure heures minute minutes")
@@ -102,7 +105,7 @@ func programmeMetricRequests(topic string) []programmeMetricRequest {
 		requests = append(requests, programmeMetricRequest{
 			terms:       terms,
 			periods:     programmeMetricPeriod.FindAllString(text, -1),
-			duration:    sharedDelay || answerHas(text, "combien de temps", "quelle duree", "quel delai", "quel est le delai", "quels sont les delai"),
+			duration:    sharedDelay || programmeMetricDuration.MatchString(text) || answerHas(text, "combien de temps", "quelle duree", "quel delai", "quel est le delai", "quels sont les delai"),
 			horizon:     horizon,
 			money:       answerHas(text, "quelle somme"),
 			financeUnit: financeUnit,
