@@ -167,6 +167,9 @@ func toolOutput(name string) map[string]any {
 		})
 		props := row["properties"].(map[string]any)
 		source := fields(map[string]string{"id": "string", "url": "string", "document": "string", "passage": "string"})
+		source["properties"].(map[string]any)["fait"] = fields(map[string]string{
+			"libelle": "string", "valeurCitable": "string", "urlSource": "string",
+		})
 		props["source"] = source
 		evidence := fields(map[string]string{
 			"description": "string", "chiffres": "array|null", "montants": "array|null",

@@ -17,6 +17,8 @@ func TestAnswerFactsBindOnlyTheirOwnSource(t *testing.T) {
 		{Value: "1250.50", Unit: "euros par an", SourceID: "emploi"},
 		{Value: "2027-02-02", SourceID: "formation"},
 		{Value: "2032", Unit: "année", SourceID: "formation"},
+		{Value: "autorisé", SourceID: "ambigue", URLSource: second},
+		{Value: "inconnu", SourceID: "emploi", URLSource: second},
 		{Value: "14", Unit: "places", SourceID: "ambigue"},
 		{Value: "40", Unit: "places"},
 	}
@@ -32,7 +34,10 @@ func TestAnswerFactsBindOnlyTheirOwnSource(t *testing.T) {
 	if a := facts[2]; a.ValeurCitable != "2032" || a.Unit != "année" || a.URLSource != second {
 		t.Fatalf("année civile mal rendue : %+v", a)
 	}
-	for _, a := range facts[3:] {
+	if a := facts[3]; a.ValeurCitable != "autorisé" || a.URLSource != second {
+		t.Fatalf("le passage explicite doit départager les liens du même document : %+v", a)
+	}
+	for _, a := range facts[4:] {
 		if a.ValeurCitable != "" || a.URLSource != "" {
 			t.Fatalf("citation attribuée à un passage non déterminé : %+v", a)
 		}

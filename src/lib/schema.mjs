@@ -69,6 +69,14 @@ export const sourceRefSchema = z.object({
       /^(?:(?:page=|proposition-)[1-9]\d{0,3}|:~:text=(?:[A-Za-z0-9._~]|%[0-9A-F]{2})+)$/,
     )
     .optional(),
+  fact: z
+    .strictObject({
+      label: z.string().trim().min(1).max(160),
+      subject: z.string().trim().min(1).max(100),
+      value: z.string().trim().min(1).max(160),
+      basis: z.string().trim().min(1).max(240).optional(),
+    })
+    .optional(),
 });
 export const candidateSchema = z.object({
   id: idSchema,

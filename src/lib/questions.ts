@@ -11752,6 +11752,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le texte parle d’Europe de l’Est et n’indique pas le contenu d’une éventuelle aide à l’Ukraine.',
   },
   'education-recherche': {
+    'place-publique-doubler-budget-horizon-europe-v1':
+      'L’Acte I propose de doubler le budget du programme européen de recherche Horizon Europe.',
     'darboux-financer-recherche-nouvelles-technologies-agricoles-v1':
       'Le passage situe les programmes de recherche dans le développement agricole.',
   },

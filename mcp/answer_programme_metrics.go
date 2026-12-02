@@ -20,6 +20,7 @@ var programmeMetricPhrases = strings.NewReplacer(
 	" revenus salariaux ", " revenus du travail ",
 	" garder integralement ", " cumul integral ", " cumuler integralement ", " cumul integral ",
 	" chaque annee ", " par an ",
+	" proches aidants ", " aidants ",
 	" faire intervenir des medecins ", " medecins ",
 	" zones sous dotees ", " zone sous dotee ",
 	" trajectoire budgetaire ", " plan budgetaire ",
@@ -129,7 +130,7 @@ func (request programmeMetricRequest) sourceMatches(s answerSource, sourceID str
 }
 
 func programmeMetricFactText(fact answerFact) string {
-	return programmeMetricText(fact.Label + " " + fact.Unit + " " + fact.Period + " " + fact.Basis)
+	return programmeMetricText(fact.Label + " " + answerExpandedUnit(fact.Unit) + " " + fact.Period + " " + fact.Basis)
 }
 
 func (request programmeMetricRequest) facts(item answerItem, language map[string]bool) []answerFact {
@@ -140,16 +141,16 @@ func (request programmeMetricRequest) facts(item answerItem, language map[string
 	}
 	unitTerms := map[string]bool{}
 	for _, fact := range item.Facts {
-		for word := range indexedTerms(programmeMetricText(fact.Unit)) {
+		for word := range indexedTerms(programmeMetricText(answerExpandedUnit(fact.Unit))) {
 			unitTerms[word] = true
 		}
 	}
 	var matches []answerFact
 	best := -1
 	for _, fact := range item.Facts {
-		unit := programmeMetricText(fact.Unit)
+		unit := programmeMetricText(answerExpandedUnit(fact.Unit))
 		first, _, _ := strings.Cut(unit, " ")
-		if request.duration && !programmeDurationUnits[first] ||
+		if fact.Unit == "" || request.duration && !programmeDurationUnits[first] ||
 			request.horizon && first != "annee" ||
 			request.money && !answerHas(unit, "euro") ||
 			request.financeUnit != "" && unit != request.financeUnit ||
