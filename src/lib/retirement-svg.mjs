@@ -4,7 +4,14 @@ const ink = '#173746';
 const small = 'font-size="13" fill="#526369"';
 const marks = ['#173746', '#9f4936', '#205d79', '#5e6642'];
 
-export function retirementSvg(cohort, panels, programmes, url, reviewed) {
+export function retirementSvg(
+  cohort,
+  panels,
+  programmes,
+  url,
+  reviewed,
+  editionOn = reviewed,
+) {
   const summary = panels
     .map(
       ({ label, rows }) =>
@@ -61,7 +68,7 @@ export function retirementSvg(cohort, panels, programmes, url, reviewed) {
   <path d="M34 144 H1244" stroke="${ink}" stroke-width="2"/>
   <g fill="${ink}" font-size="15" font-family="system-ui, sans-serif">
     <text x="34" y="48" font-weight="750" letter-spacing="2">POLRADAR</text>
-    <text x="1244" y="48" text-anchor="end" ${small}>Présidentielle 2027 · ${esc(reviewed)}</text>
+    <text x="1244" y="48" text-anchor="end" ${small}>Édition du ${esc(editionOn)} · droit vérifié le ${esc(reviewed)}</text>
     <text x="34" y="100" font-weight="760" font-size="37">Retraites · Ce qui changerait</text>
     <text x="34" y="127">Naissance · ${esc(cohort.label)}  /  Régime général, cas général, pensions prenant effet depuis le 1er septembre 2026</text>
     ${charts}

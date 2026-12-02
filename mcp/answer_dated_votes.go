@@ -1,0 +1,49 @@
+package main
+
+import "strings"
+
+var voteRequestNoise = wordSet("aussi abstenus abstenues abstention abstentions combien donnez deputes est elle etait eu ete " +
+	"exprimes face favorable favorables defavorable defavorables issue lors nombre obtenu obtenue passe passee portees rapporte resultat " +
+	"se sont suffrages texte total voix votants")
+
+var voteTopicForms = strings.NewReplacer(
+	" vote sur l ensemble ", " ensemble ",
+	" vote dans son ensemble ", " ensemble ",
+	" protection des mineurs ", " proteger les mineurs ",
+	" actualisation ", " actualisant ",
+	" creer ", " creant ",
+	" caledonien ", " caledonie ",
+)
+
+func asksDatedVoteTotals(topic string) bool {
+	if !answerLongDate.MatchString(topic) && !answerISOWords.MatchString(topic) && !answerVoteDayMonth.MatchString(topic) {
+		return false
+	}
+	return answerHas(topic, "voix pour", "voix contre", "votes pour", "votes contre", "voix favorables", "voix defavorables", "nombre de voix", "voix se sont portees", "suffrages exprimes", "se sont abstenus", "se sont abstenues", "votants", "abstentions", "ont vote pour", "ont vote contre") &&
+		answerHas(topic, "vote", "votes", "scrutin", "assemblee nationale", "assemblee", "senat", "parlement europeen")
+}
+
+func datedVoteSubject(topic string) (terms []string, wholeBill bool) {
+	text := voteTopicForms.Replace(numberedVoteTopic.Replace(" " + topic + " "))
+	wholeBill = answerHas(text, "ensemble", "projet de loi", "proposition de loi") &&
+		!answerHas(text, "motion", "amendement", "amendements", "article")
+	for _, term := range answerTerms(text) {
+		if !voteRequestNoise[term] && !answerHas("assemblee adopte adoptee rejete rejetee votants voix contre ete", term) {
+			terms = append(terms, term)
+		}
+	}
+	return terms, wholeBill
+}
+
+func matchesDatedVote(row *actRow, terms []string, wholeBill bool) bool {
+	if wholeBill && !strings.HasPrefix(row.text, "l ensemble ") {
+		return false
+	}
+	words := indexedTerms(row.text)
+	for _, term := range terms {
+		if !programmePassageTerm(words, term) {
+			return false
+		}
+	}
+	return len(terms) >= 2
+}

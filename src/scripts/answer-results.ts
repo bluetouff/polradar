@@ -218,7 +218,11 @@ function renderResult(
         value.textContent =
           text(figure.valeurCitable) || [raw, unit].filter(Boolean).join(' ');
       reading.append(value);
-      const context = [text(figure.periode), text(figure.base)]
+      const context = [
+        text(figure.periode),
+        text(figure.base),
+        text(figure.condition),
+      ]
         .filter(Boolean)
         .join(' · ');
       if (context) reading.append(el('span', context, 'answer-fact-context'));

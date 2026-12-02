@@ -17,6 +17,11 @@ func TestPublishedReviewedProgrammeGaps(t *testing.T) {
 	h := handler(data, openUsage(t.TempDir(), time.Now()))
 	for _, test := range []struct{ question, source string }{
 		{"La pétition du Rassemblement national en faveur du RIC indique-t-elle un seuil de signatures ?", "https://rassemblementnational.fr/"},
+		{"Quel seuil le formulaire du RN prévoit-il pour transformer une initiative citoyenne en référendum ?", "https://rassemblementnational.fr/"},
+		{"Combien de signataires exige la pétition du RN sur le RIC ?", "https://rassemblementnational.fr/"},
+		{"Combien de personnes ont signé la pétition du RN sur le RIC ?", ""},
+		{"La pétition du RN fixe-t-elle un seuil de participation au vote sur un référendum d’initiative citoyenne ?", ""},
+		{"Quel seuil le formulaire du RN pour un référendum d’initiative citoyenne fixait-il en 2025 ?", ""},
 		{"Quel nombre de parcs éoliens demande Édouard Philippe dans son volet énergie ?", "https://www.edouardphilippe.fr/programme/energie"},
 		{"Quel article concernant la fin de vie Édouard Philippe veut-il modifier dans son volet santé ?", "https://www.edouardphilippe.fr/programme/sante"},
 		{"Quel article concernant la fin de vie Édouard Philippe voulait-il modifier dans son volet santé en 2025 ?", ""},

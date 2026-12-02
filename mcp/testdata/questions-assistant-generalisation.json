@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "generalisation-solde-electrique",
+      "question": "Je relis une affirmation de Gabriel Attal sur un record en 2025. De combien les flux électriques sortants ont-ils dépassé les flux entrants selon RTE ?",
+      "famille": "economie",
+      "difficulte": "reconnaître le solde de deux flux sans chiffre dans la question",
+      "edition": "RTE, Bilan électrique 2025, échanges",
+      "etat": "documente",
+      "justification": "Le passage distingue le solde physique annuel des volumes bruts de chaque sens.",
+      "preuves": [
+        {
+          "sources": [
+            "https://analysesetdonnees.rte-france.com/bilan-electrique-2025/echanges"
+          ],
+          "passage": "Solde des échanges physiques en 2025",
+          "valeurs": ["92,3 TWh", "92.3 TWh"]
+        }
+      ]
+    },
+    {
+      "id": "generalisation-mdph",
+      "question": "Le programme Philippe fixe un délai pour trancher un dossier MDPH. Quel délai court jusqu’à la décision finale ?",
+      "famille": "programmes",
+      "difficulte": "deux délais",
+      "edition": "Avec Édouard 2027, programme consulté le 27 novembre 2026",
+      "etat": "documente",
+      "justification": "Lecture du passage indiqué dans la pièce originale.",
+      "preuves": [
+        {
+          "sources": ["https://www.edouardphilippe.fr/programme/handicap"],
+          "passage": "Délai de décision définitive",
+          "valeurs": ["3 mois", "trois mois", "sous trois mois", "sous 3 mois"]
+        }
+      ]
+    },
+    {
+      "id": "generalisation-deux-taux-lisnard",
+      "question": "Lisnard chiffre un allégement de prélèvement sur les revenus du travail. Quel taux de CSG conserverait-il ?",
+      "famille": "programmes",
+      "difficulte": "origine et cible",
+      "edition": "DLive de Nouvelle Énergie, novembre 2026",
+      "etat": "documente",
+      "justification": "Lecture du passage indiqué dans la pièce originale.",
+      "preuves": [
+        {
+          "sources": [
+            "https://www.unenouvelleenergie.fr/dlive-david-lisnard-lance-son-nouveau-rendez-vous-mensuel-avec-les-francais/"
+          ],
+          "passage": "Proposition de baisse de CSG, taux cible",
+          "valeurs": ["6,6%", "6.6%"]
+        }
+      ]
+    },
+    {
+      "id": "generalisation-plafond-decote",
+      "question": "Dans le projet retraites de Marine Le Pen, peut-on perdre plus de la moitié de sa pension au seul titre de la décote ? Donne son plafond.",
+      "famille": "programmes",
+      "difficulte": "unité et plafond",
+      "edition": "Marine Le Pen, présentation écrite du 24 novembre 2026",
+      "etat": "documente",
+      "justification": "Lecture du passage indiqué dans la pièce originale.",
+      "preuves": [
+        {
+          "sources": [
+            "https://www.marinelepen.com/actualites/marine-le-pen-presente-sa-reforme-pour-reparer-le-systeme-de-retraites"
+          ],
+          "passage": "Plafond de la décote totale",
+          "valeurs": ["50 %", "50%"]
+        }
+      ]
+    },
+    {
+      "id": "generalisation-vote-enfants",
+      "question": "Dans le relevé du scrutin 8430 (protection des enfants), combien de voix ont été comptées à part des pour et des contre, comme abstentions ?",
+      "famille": "votes",
+      "difficulte": "relevé du scrutin",
+      "edition": "XVIIe législature, première séance du mardi 21 juillet 2026",
+      "etat": "documente",
+      "justification": "Lecture du passage indiqué dans la pièce originale.",
+      "preuves": [
+        {
+          "sources": [
+            "https://www.assemblee-nationale.fr/dyn/17/scrutins/8430"
+          ],
+          "passage": "Synthèse du vote, ligne Abstention",
+          "valeurs": ["173", "173 voix", "173 députés", "173 suffrages"]
+        }
+      ]
+    },
+    {
+      "id": "generalisation-bases-politico",
+      "question": "La notice Cluster17 des 9 et 10 novembre 2026 pour Politico affiche une base pour l’ensemble du terrain et une autre pour les électeurs du scénario 3. Donne ces deux effectifs.",
+      "famille": "sondages",
+      "difficulte": "croiser effectif total et effectif utile du scénario 3",
+      "edition": "Notice Cluster17 10368, novembre 2026",
+      "etat": "documente",
+      "justification": "Lecture du passage indiqué dans la pièce originale.",
+      "preuves": [
+        {
+          "sources": [
+            "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10368-pres-iv-cluster17-politico-11-novembre.pdf",
+            "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2387",
+            "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10368-pres-iv-cluster17-politico-11-novembre.pdf#page=2",
+            "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2387#page=2"
+          ],
+          "passage": "Page 2, échantillon initial",
+          "valeurs": [
+            "1242",
+            "1 242",
+            "1 242 personnes",
+            "1 242 répondants",
+            "1242 personnes"
+          ]
+        },
+        {
+          "sources": [
+            "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10368-pres-iv-cluster17-politico-11-novembre.pdf",
+            "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2387",
+            "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10368-pres-iv-cluster17-politico-11-novembre.pdf#page=2",
+            "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2387#page=2"
+          ],
+          "passage": "Page 2, effectif utile du scénario 3 du premier tour",
+          "valeurs": [
+            "883",
+            "883",
+            "883 personnes",
+            "883 répondants",
+            "883 personnes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generalisation-rgpd-reprise-donnees",
+      "question": "Je veux emporter les données que j’ai remises à un service dans un format lisible par une autre machine. Comment l’article 20 du RGPD nomme-t-il ce droit ?",
+      "famille": "droit",
+      "difficulte": "repère juridique",
+      "edition": "Règlement (UE) 2016/679",
+      "etat": "documente",
+      "justification": "Lecture du passage indiqué dans la pièce originale.",
+      "preuves": [
+        {
+          "sources": [
+            "https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra",
+            "https://www.cnil.fr/fr/reglement-europeen-protection-donnees/chapitre3"
+          ],
+          "passage": "Article 20, intitulé et premier paragraphe",
+          "valeurs": [
+            "droit à la portabilité des données",
+            "droit à la portabilité",
+            "portabilité des données",
+            "portabilité"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generalisation-acces-generalistes",
+      "question": "Dans le jeu Drees sur les soins de 2024, comment lit-on une valeur d’APL des généralistes ? Donne l’unité complète, y compris la base de population.",
+      "famille": "territoires",
+      "difficulte": "unité statistique",
+      "edition": "Drees, accessibilité aux soins de premier recours 2024",
+      "etat": "documente",
+      "justification": "Lecture du passage indiqué dans la pièce originale.",
+      "preuves": [
+        {
+          "sources": [
+            "https://drees.solidarites-sante.gouv.fr/communique-de-presse-jeux-de-donnees/jeux-de-donnees/260722-accessibilite-aux-soins-de-premier-recours-en-2024"
+          ],
+          "passage": "Définition de l’accessibilité potentielle localisée des généralistes",
+          "valeurs": [
+            "consultations accessibles par an et par habitant standardisé",
+            "consultations par an et par habitant standardisé",
+            "consultations accessibles par habitant standardisé et par an",
+            "consultations accessibles par an par habitant standardisé"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generalisation-comptes-lepen",
+      "question": "La trajectoire annoncée par Marine Le Pen le 6 octobre parle d’un retour à l’équilibre en 18 mois. Parle-t-elle du solde avec ou hors charge de la dette ? Donne le nom du solde en question.",
+      "famille": "comparaisons",
+      "difficulte": "périmètre du solde par distinction des charges d’intérêts",
+      "edition": "Plan de Marine Le Pen du 6 octobre et programme finances publiques de Philippe du 18 novembre 2026",
+      "etat": "documente",
+      "justification": "Lecture du passage indiqué dans la pièce originale.",
+      "preuves": [
+        {
+          "sources": [
+            "https://www.marinelepen.com/actualites/marine-le-pen-presente-un-plan-de-redressement-budgetaire-pour-la-france"
+          ],
+          "passage": "Trajectoire budgétaire, nature du premier objectif de solde",
+          "valeurs": [
+            "solde primaire",
+            "équilibre primaire",
+            "solde primaire des comptes publics"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generalisation-limite-petition",
+      "question": "Je cherche dans la pétition du RN le seuil à partir duquel une initiative citoyenne deviendrait un référendum. Quel seuil est effectivement écrit dans la pétition ?",
+      "famille": "donnees-manquantes",
+      "difficulte": "seuil absent dans la pièce",
+      "edition": "Pétition du RN sur le RIC, lecture du 26 novembre 2026",
+      "etat": "indisponible",
+      "justification": "La pétition soutient le RIC et laisse le seuil de déclenchement indéterminé.",
+      "preuves": [
+        {
+          "sources": ["https://rassemblementnational.fr/"],
+          "passage": "Pétition pour le RIC, nombre de signatures requis non précisé dans cette pièce",
+          "valeurs": [
+            "nombre de signatures non précisé",
+            "seuil non précisé",
+            "aucun seuil précisé",
+            "aucun seuil indiqué",
+            "seuil non documenté",
+            "nombre de signatures non indiqué",
+            "seuil de signatures non précisé"
+          ]
+        }
+      ]
+    }
+  ]
+}

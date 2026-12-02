@@ -537,7 +537,7 @@ export function safePreferences(raw, candidates, themes) {
 /**
  * @param {import('./data').Measure[]} measures
  * @param {import('./data').Candidate[]} candidates
- * @returns {Array<{key:string,label:string,unit:string,values:Array<{candidate:string,name:string,value:number,measureId:string}>}>}
+ * @returns {Array<{key:string,label:string,unit:string,values:Array<{candidate:string,name:string,value:number,measureId:string,condition?:string}>}>}
  */
 export function metricGroups(measures, candidates) {
   const groups = new Map();
@@ -561,6 +561,7 @@ export function metricGroups(measures, candidates) {
             measure.candidate,
         ),
         value: metric.value,
+        condition: metric.condition,
         measureId: measure.id,
       });
     }

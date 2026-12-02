@@ -175,6 +175,13 @@
     font-size: 16px;
     font-weight: 650;
   }
+  .measure-quantity-context {
+    display: block;
+    max-inline-size: 45ch;
+    margin-block-start: 0.25rem;
+    font: 0.75rem/1.4 var(--sans);
+    overflow-wrap: anywhere;
+  }
   .measure-links {
     display: flex;
     align-items: center;
@@ -596,6 +603,12 @@
     text-align: right;
     font: 620 0.95rem/1.2 var(--sans);
     font-variant-numeric: tabular-nums;
+  }
+  .metric-context {
+    grid-column: 1 / -1;
+    color: var(--muted);
+    font: 0.75rem/1.4 var(--sans);
+    overflow-wrap: anywhere;
   }
   .metric-row > svg {
     width: 100%;

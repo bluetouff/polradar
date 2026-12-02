@@ -67,6 +67,9 @@ const portrait = showAuthor && !collective;
         {measure.metrics.map((metric) => (
           <span>
             <b>{metric.value.toLocaleString('fr-FR')}</b> {metric.unit}
+            {metric.condition && (
+              <small class="measure-quantity-context">{metric.condition}</small>
+            )}
           </span>
         ))}
         {measure.amounts.map((amount) => (
@@ -76,6 +79,9 @@ const portrait = showAuthor && !collective;
             </b>{' '}
             / {amount.period}{' '}
             {amount.basis === 'non-applicable' ? '' : amount.basis}
+            {amount.condition && (
+              <small class="measure-quantity-context">{amount.condition}</small>
+            )}
           </span>
         ))}
       </div>

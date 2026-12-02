@@ -66,7 +66,7 @@ const liveAlt =
     </div>
   </header>
   <DataGraphicEmbed
-    {edition}
+    studioId={'sondages-' + wave.id}
     latest={live}
     livePath={'/graphiques/sondages/' + id + '.svg'}
     {livePage}
@@ -74,7 +74,7 @@ const liveAlt =
     liveDescription="Affiche la dernière vague publiée pour cet institut, ce tour et cette hypothèse de candidatures."
     editionData={{
       href: studioDataPath({ id: 'sondages-' + wave.id }),
-      label: 'Données de cette vague (JSON)',
+      label: 'Données actualisées de cette vague (JSON)',
     }}
     liveData={{
       href: '/data/enquetes.json',

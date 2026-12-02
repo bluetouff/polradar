@@ -1,12 +1,37 @@
 package main
 
 import (
+	"cmp"
 	"slices"
 	"strings"
 )
 
 func programmePassageTerm(index map[string]bool, term string) bool {
 	return index[term] || len(term) >= 5 && (index[strings.TrimSuffix(term, "s")] || index[term+"s"])
+}
+
+type programmePassageKey struct {
+	subject, label               string
+	scope, edition, basis, value string
+}
+
+type programmePassage struct {
+	key     programmePassageKey
+	measure uint32
+	fact    answerFact
+	source  answerSource
+}
+
+func passageTextKey(text string) string {
+	// Preserve symbols such as inequalities and decimal separators.
+	return strings.ToLower(strings.Join(strings.Fields(text), " "))
+}
+
+func compareProgrammePassageKeys(a, b programmePassageKey) int {
+	return cmp.Or(cmp.Compare(strings.Count(b.subject, " "), strings.Count(a.subject, " ")),
+		cmp.Compare(a.subject, b.subject), cmp.Compare(a.label, b.label),
+		cmp.Compare(a.scope, b.scope), cmp.Compare(a.edition, b.edition),
+		cmp.Compare(a.basis, b.basis), cmp.Compare(a.value, b.value))
 }
 
 // After ordinary search, return an explicitly documented passage as partial
@@ -17,7 +42,7 @@ func (c *snapshot) answerProgrammePassage(result *documentaryAnswer, person cand
 		return
 	}
 	terms := indexedTerms(topic)
-	var selected answerItem
+	var passages []programmePassage
 	for _, index := range c.searchIndex.candidates[person.ID] {
 		m := c.Measures[index]
 		if !programmeAuthorMatches(m, person, "personnel") {
@@ -33,21 +58,136 @@ func (c *snapshot) answerProgrammePassage(result *documentaryAnswer, person cand
 			}
 			source := c.answerCitation(ref)
 			fact := ref.documentedFact(source.URL)
-			if fact == nil || source.Document == "" {
+			if fact == nil || source.ID == "" || source.Document == "" {
 				continue
 			}
-			if selected.ID != "" {
-				return
+			slices.Sort(subject)
+			edition := passageTextKey(m.Edition)
+			if edition == "" {
+				// Without an explicit edition, only compare passages on the same fiche.
+				edition = "fiche:" + m.ID
 			}
-			selected = c.measureAnswer(m)
-			selected.Sources = []answerSource{source}
-			selected.Facts = []answerFact{*fact}
-			selected.Summary = ""
+			passages = append(passages, programmePassage{
+				key: programmePassageKey{
+					subject: strings.Join(subject, " "), label: passageTextKey(fact.Label),
+					scope: m.Scope, edition: edition,
+					basis: passageTextKey(fact.Basis), value: passageTextKey(fact.Value),
+				},
+				measure: index, fact: *fact, source: source,
+			})
 		}
 	}
-	if selected.ID != "" {
-		result.Results = []answerItem{selected}
-		result.finish(1, "")
-		result.describe("partiel", "passage_pertinent", "Ce passage documente un élément de la question.")
+	if len(passages) == 0 {
+		return
 	}
+	slices.SortFunc(passages, func(a, b programmePassage) int {
+		return cmp.Or(compareProgrammePassageKeys(a.key, b.key),
+			cmp.Compare(c.Measures[a.measure].ID, c.Measures[b.measure].ID),
+			cmp.Compare(a.source.ID, b.source.ID), cmp.Compare(a.source.URL, b.source.URL),
+			cmp.Compare(a.source.Passage, b.source.Passage), cmp.Compare(a.fact.Value, b.fact.Value),
+			cmp.Compare(a.fact.Label, b.fact.Label), cmp.Compare(a.fact.Basis, b.fact.Basis))
+	})
+	var groups [][]programmePassage
+	for start := 0; start < len(passages); {
+		end := start + 1
+		for end < len(passages) && passages[end].key == passages[start].key {
+			end++
+		}
+		groups = append(groups, passages[start:end])
+		start = end
+	}
+	c.presentProgrammePassages(result, groups)
+}
+
+func (c *snapshot) presentProgrammePassages(result *documentaryAnswer, groups [][]programmePassage) {
+	const (
+		compatible = iota
+		differentContexts
+		contradictory
+	)
+	severity := compatible
+	var priority []int
+	for i := 1; i < len(groups); i++ {
+		a, b := groups[i-1][0].key, groups[i][0].key
+		if a.subject != b.subject || a.label != b.label || a.value == b.value && a.basis == b.basis {
+			continue
+		}
+		if a.scope == b.scope && a.edition == b.edition && a.basis == b.basis {
+			severity, priority = contradictory, []int{i - 1, i}
+			break
+		}
+		if severity == compatible {
+			severity, priority = differentContexts, []int{i - 1, i}
+		}
+	}
+	order := append(make([]int, 0, len(groups)), priority...)
+	matched := make(map[uint32]bool)
+	for i := range groups {
+		matched[groups[i][0].measure] = true
+		if !slices.Contains(priority, i) {
+			order = append(order, i)
+		}
+	}
+
+	items := make(map[uint32]int, answerLimit)
+	var selected []int
+	truncated := false
+	for _, i := range order {
+		proof := groups[i][0]
+		n, ok := items[proof.measure]
+		if !ok {
+			if len(result.Results) == answerLimit {
+				truncated = true
+				continue
+			}
+			m := c.Measures[proof.measure]
+			item := c.measureAnswer(m)
+			item.Facts, item.Sources = item.Facts[:0], item.Sources[:0]
+			item.Summary = ""
+			if severity != compatible && m.Edition != "" {
+				item.Summary = "Édition du document · " + m.Edition
+			}
+			n = len(result.Results)
+			items[proof.measure] = n
+			result.Results = append(result.Results, item)
+		}
+		item := &result.Results[n]
+		if len(item.Facts) == answerFactLimit ||
+			len(item.Sources) == answerSourceLimit && !slices.Contains(item.Sources, proof.source) {
+			truncated = true
+			continue
+		}
+		item.Facts = append(item.Facts, proof.fact)
+		item.addSource(proof.source)
+		selected = append(selected, i)
+	}
+	// Preserve the primary source of every returned fact before adding its
+	// corroborating passages to the bounded list of sources.
+	for _, i := range selected {
+		item := &result.Results[items[groups[i][0].measure]]
+		for _, proof := range groups[i][1:] {
+			if slices.Contains(item.Sources, proof.source) {
+				continue
+			}
+			if len(item.Sources) == answerSourceLimit {
+				truncated = true
+				break
+			}
+			item.addSource(proof.source)
+		}
+	}
+
+	total := len(matched)
+	result.Coverage.Total = &total
+	state, reason, explanation := "partiel", "passage_pertinent", "Les passages ci-dessous documentent des éléments de la question."
+	switch severity {
+	case contradictory:
+		state, reason, explanation = "ambigu", "passages_contradictoires", "Les passages divergent sur un même élément selon les informations de périmètre disponibles. Vérifiez les deux passages avant de retenir une valeur."
+	case differentContexts:
+		state, reason, explanation = "ambigu", "perimetres_a_preciser", "Des passages répondent au même élément avec des valeurs ou des conditions différentes selon le périmètre. Précisez l’édition, le statut ou la condition recherchée."
+	}
+	if truncated {
+		explanation += " La liste des faits ou des sources affichés est limitée."
+	}
+	result.describe(state, reason, explanation)
 }

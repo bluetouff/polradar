@@ -39,14 +39,20 @@ export function metricPosition(value, metric) {
   return (value - min) / (max - min);
 }
 
+/** @typedef {{id: string, title: string, url: string, checked: string}} ProgrammeSource */
+
 export function retirementComparison(data, cohort, dataset) {
   const law = [cohort.ageMonths, cohort.quarters, data.automaticAgeMonths];
   /** @type {Array<{
    *   name: string,
-   *   values: Array<{value: number, text: string} | null>,
+   *   values: Array<{value: number, text: string, source: ProgrammeSource} | null>,
    *   note: string,
-   *   source: {url: string},
+   *   source: ProgrammeSource,
    *   detailSource?: {label: string, url: string},
+   *   versionId: string,
+   *   versionObservedOn: string,
+   *   versionRecordedAt: string | null,
+   *   versionChecked: string,
    *   versionLink: string
    * }>} */
   const programmes = data.programmes.map((programme) => {
@@ -105,6 +111,10 @@ export function retirementComparison(data, cohort, dataset) {
       note: programme.note,
       source: values.find(Boolean).source,
       detailSource: programme.detailSource,
+      versionId: version.id,
+      versionObservedOn: version.observedOn,
+      versionRecordedAt: version.recordedAt ?? null,
+      versionChecked: version.snapshot.checked,
       versionLink: `/mesures/${measure.id}/#version-${version.number}`,
     };
   });
@@ -130,5 +140,15 @@ export function retirementComparison(data, cohort, dataset) {
       position: metricPosition(value * metric.multiplier, metric),
     })),
   }));
-  return { programmes, panels };
+  const editionOn = programmes.reduce(
+    (latest, p) =>
+      [
+        p.versionObservedOn,
+        p.versionRecordedAt?.slice(0, 10),
+        p.versionChecked,
+        ...p.values.map((value) => value?.source.checked),
+      ].reduce((date, value) => (value && value > date ? value : date), latest),
+    data.reviewedOn,
+  );
+  return { programmes, panels, editionOn };
 }

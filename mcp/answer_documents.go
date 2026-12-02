@@ -97,13 +97,13 @@ func (c *snapshot) measureAnswer(m measure) answerItem {
 	for _, group := range [][]json.RawMessage{m.Metrics, m.Amounts} {
 		for _, raw := range group {
 			var value struct {
-				Label, Unit, Period, Basis string
-				SourceID                   string `json:"sourceId"`
-				Value                      json.Number
+				Label, Unit, Period, Basis, Condition string
+				SourceID                              string `json:"sourceId"`
+				Value                                 json.Number
 			}
 			if json.Unmarshal(raw, &value) == nil && value.Value != "" && value.Label != "" && len(item.Facts) < answerFactLimit &&
 				slices.ContainsFunc(item.Sources, func(s answerSource) bool { return s.ID == value.SourceID }) {
-				item.Facts = append(item.Facts, answerFact{Label: value.Label, Value: value.Value.String(), Unit: value.Unit, Period: value.Period, Basis: value.Basis, SourceID: value.SourceID})
+				item.Facts = append(item.Facts, answerFact{Label: value.Label, Value: value.Value.String(), Unit: value.Unit, Period: value.Period, Basis: value.Basis, Condition: value.Condition, SourceID: value.SourceID})
 			}
 		}
 	}
@@ -450,6 +450,8 @@ func (c *snapshot) answerComparison(result *documentaryAnswer, topic string, peo
 	var selected []record
 	if exact := d.questionIndex[answerQuestionKey(topic)]; exact != nil {
 		selected = []record{exact}
+	} else if encryption := comparisonEncryptionSubject(topic, d.questionIndex); len(encryption) != 0 {
+		selected = encryption
 	} else {
 		selected = answerChoose(d.Questions, topic)
 	}
@@ -964,6 +966,9 @@ func (c *snapshot) answerVerification(result *documentaryAnswer, question string
 				selected = append(selected, row)
 			}
 		}
+	}
+	if len(selected) == 0 && !observedOnly {
+		selected = c.answerVerificationParaphrase(rows, question)
 	}
 	if len(selected) > 1 {
 		result.describe("ambigu", "declaration_a_preciser", "Plusieurs relevés correspondent. Indiquez la déclaration ou son identifiant.")

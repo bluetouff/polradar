@@ -18,7 +18,9 @@ test('un autre site affiche les deux codes HTML sans JavaScript, sans référent
   await page.goto(new URL('/comparer/retraites/1966/', baseURL).href);
   await page.locator('#integrer > summary').click();
   const actualisee = await page.locator('#code-actualisee').inputValue();
-  await page.getByText('Version figée', { exact: true }).click();
+  const frozenMode = page.getByText('Version figée', { exact: true });
+  await frozenMode.focus();
+  await page.keyboard.press('Enter');
   const figee = await page.locator('#code-figee').inputValue();
   const archivedPath = await page
     .getByRole('link', { name: 'Télécharger cette édition' })
@@ -80,7 +82,29 @@ test('un autre site affiche les deux codes HTML sans JavaScript, sans référent
       createHash('sha256').update(fixed.body).digest('hex') +
       '.svg',
   );
-  expect(live.body.equals(fixed.body)).toBe(true);
+  expect(live.body.equals(fixed.body)).toBe(false);
+  const metadata = await page.evaluate((source) => {
+    const doc = new DOMParser().parseFromString(source, 'image/svg+xml');
+    return JSON.parse(
+      doc.querySelector('metadata#polradar-edition')!.textContent!,
+    );
+  }, fixed.body.toString());
+  expect(metadata.editionOn).toBe('2026-11-19');
+  expect(metadata.legal.reviewedOn).toBe('2026-11-19');
+  expect(metadata.panels[0].rows[0].text).toBe('63 ans et 3 mois');
+  expect(figee).toContain('/mesures/retailleau-retraites-1/#version-2');
+  const result = await request.get('/api/documentation/graphiques.json');
+  expect(result.ok()).toBe(true);
+  const { items } = await result.json();
+  const documented = items.find(
+    (item: { id: string }) => item.id === 'retraite-1966',
+  );
+  expect(documented.fige).toBe(fixed.url);
+  expect(documented.dateLabel).toBe('19 novembre 2026');
+  expect(documented.editionFigee.sourceCommit).toBe(metadata.sourceCommit);
+  expect(documented.description).toBe(metadata.summary);
+  expect(documented.programmes).toEqual(metadata.programmes);
+  expect(documented.sources).toEqual(metadata.legal.sources);
   expect(fetched.map((r) => r.referrer)).toEqual([undefined, undefined]);
   expect(await context.cookies()).toEqual([]);
   await context.close();

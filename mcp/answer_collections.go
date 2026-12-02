@@ -90,10 +90,6 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 				return nil
 			}
 		}
-		if !validAnswerDates(question) {
-			result.describe("ambigu", "date_scrutin_invalide", "Indiquez une date valide pour le scrutin demandé.")
-			return nil
-		}
 		topic = answerBallotNumber.ReplaceAllString(topic, " ")
 		if matches := answerVoteLegislature.FindAllStringSubmatch(topic, -1); len(matches) > 0 {
 			legislature = "VTANR5L" + matches[0][1] + "V"
@@ -105,10 +101,20 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 			}
 			topic = answerVoteLegislature.ReplaceAllString(topic, " ")
 		}
+	}
+	if num != "" || asksDatedVoteTotals(normalize(question)) {
+		if !validAnswerDates(question) {
+			result.describe("ambigu", "date_scrutin_invalide", "Indiquez une date valide pour le scrutin demandé.")
+			return nil
+		}
 		if matches := answerVoteDayMonth.FindAllStringSubmatch(topic, -1); len(matches) > 0 {
 			for _, match := range matches {
 				day, _ := strconv.Atoi(match[1])
 				part := fmt.Sprintf("-%02d-%02d", slices.Index(answerMonths, match[2])+1, day)
+				if !dayOK("2000" + part) {
+					result.describe("ambigu", "date_scrutin_invalide", "Indiquez une date valide pour le scrutin demandé.")
+					return nil
+				}
 				if dayMonth != "" && part != dayMonth {
 					result.describe("ambigu", "periode_a_preciser", "Indiquez la date complète du scrutin demandé.")
 					return nil
@@ -155,7 +161,7 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 				totals = append(totals, field)
 			}
 		}
-		wantsDecision = answerHas(query, "adopte", "adoptee", "rejete", "rejetee", "issue du vote", "issue du scrutin") ||
+		wantsDecision = answerHas(query, "adopte", "adoptee", "rejete", "rejetee", "issue du vote", "issue du scrutin", "a t elle passe le vote", "a t il passe le vote") ||
 			num != "" && answerHas(query, "quel resultat", "quel est le resultat")
 	}
 	if num != "" {
@@ -197,6 +203,14 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 	if articleTitle != "" || ballot != "" && num == "" {
 		terms = nil
 	}
+	datedTotals := num == "" && ballot == "" && (len(dates) == 1 || dayMonth != "") &&
+		(len(totals) > 0 || wantsDecision) && (a.Institution == "" || a.Institution == "assemblee")
+	var subject []string
+	var wholeBill bool
+	if datedTotals {
+		subject, wholeBill = datedVoteSubject(topic)
+		terms = nil
+	}
 	total := 0
 	namedVoteMissing := false
 	delegationMissing := false
@@ -205,7 +219,7 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 		r := &index.Actes[i]
 		if ballot != "" && r.ID != ballot || num != "" && !strings.HasSuffix(r.ID, "V"+num) ||
 			legislature != "" && !strings.HasPrefix(r.ID, legislature) || dayMonth != "" && !strings.HasSuffix(r.Date, dayMonth) ||
-			!matchAct(r, a, terms) {
+			!matchAct(r, a, terms) || datedTotals && !matchesDatedVote(r, subject, wholeBill) {
 			continue
 		}
 		// A vote on the article itself is distinct from a motion or amendment that mentions it.
@@ -288,6 +302,8 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 	switch {
 	case num != "" && total > 1:
 		result.describe("ambigu", "numero_reutilise", "Plusieurs scrutins portent ce numéro. Indiquez la législature avec la date ou la référence officielle.")
+	case datedTotals && total > 1:
+		result.describe("ambigu", "scrutin_a_preciser", "Plusieurs scrutins correspondent à l’objet et à la date. Indiquez la référence officielle ou la disposition examinée.")
 	case articleTitle != "" && total > 1:
 		result.describe("ambigu", "scrutin_a_preciser", "Plusieurs scrutins portent sur cet article à cette date. Indiquez la référence officielle.")
 	case amendment != "" && total > 1:
@@ -311,7 +327,7 @@ var voteAnswerFields = []voteAnswerField{
 	{"votants", "Nombre de votants", []string{"nombre de votants", "combien de votants", "combien y a t il eu de votants"}},
 	{"exprimes", "Suffrages exprimés", []string{"suffrages exprimes", "suffrages ont ete exprimes"}},
 	{"majorite", "Majorité absolue", []string{"majorite absolue"}},
-	{"pour", "Voix pour", []string{"voix pour", "votes pour", "voix favorables", "ont vote pour"}},
+	{"pour", "Voix pour", []string{"voix pour", "votes pour", "voix favorables", "ont vote pour", "voix se sont portees pour"}},
 	{"contre", "Voix contre", []string{"voix contre", "votes contre", "voix pour et contre", "votes pour et contre", "voix defavorables", "ont vote contre"}},
 	{"abstention", "Abstentions", []string{"abstentions", "se sont abstenus", "se sont abstenues"}},
 }
@@ -508,10 +524,12 @@ func (c *snapshot) answerPolls(result *documentaryAnswer, question, topic string
 	selected := []record{}
 	totalSample, registeredSample := pollSampleFields(topic)
 	sampleRequested := totalSample || registeredSample
+	usefulRequested := answerHas(topic, "effectif utile", "base utile") ||
+		answerHas(topic, "effectif", "effectifs", "base", "bases") && answerHas(topic, "scenario", "scenarios")
 	sampleOnly := sampleRequested && len(people) == 0 &&
-		!answerHas(topic, "effectif utile", "scenario", "scenarios", "score", "resultat", "resultats")
+		!usefulRequested && !answerHas(topic, "scenario", "scenarios", "score", "resultat", "resultats")
 	var fieldwork pollFieldworkRange
-	if sampleRequested {
+	if sampleRequested || usefulRequested {
 		var valid bool
 		fieldwork, valid = requestedPollFieldwork(topic)
 		if !valid {
@@ -519,10 +537,14 @@ func (c *snapshot) answerPolls(result *documentaryAnswer, question, topic string
 			return nil
 		}
 	}
-	terrain := answerHas(topic, "terrain")
-	terrainDates := terrain && answerHas(topic, "date", "dates", "debut", "fin")
+	survey := requestedPollSurveyFields(topic)
+	terrainDates := survey.start || survey.end
+	terrain := terrainDates || answerHas(topic, "terrain")
 	terrainOnly := terrainDates && !sampleRequested && exact == "" && round == "" && page == "" && len(people) == 0 &&
 		!answerHas(topic, "scenario", "scenarios", "effectif", "echantillon", "score", "resultat", "resultats")
+	commissionersOnly := survey.commissioners && !sampleRequested && len(people) == 0 && !usefulRequested &&
+		!answerHas(topic, "scenario", "scenarios", "score", "resultat", "resultats")
+	surveyOnly := terrainOnly || sampleOnly || commissionersOnly
 	if len(dates) > 2 {
 		result.describe("ambigu", "terrain_a_preciser", "Précisez une date ou les deux dates du terrain à examiner.")
 		return nil
@@ -582,19 +604,22 @@ func (c *snapshot) answerPolls(result *documentaryAnswer, question, topic string
 		}
 		return x.str("id") < y.str("id")
 	})
-	if terrainOnly || sampleOnly {
-		seen := map[[7]string]bool{}
+	if surveyOnly {
+		seen := map[[8]string]bool{}
 		selected = slices.DeleteFunc(selected, func(row record) bool {
 			id := row.str("surveyId")
 			if id == "" {
 				return false
 			}
-			key := [7]string{id, row.str("noticeSource"), row.str("fieldworkStart"), row.str("fieldworkEnd"), row.str("published")}
+			key := [8]string{id, row.str("noticeSource"), row.str("fieldworkStart"), row.str("fieldworkEnd"), row.str("published")}
 			if totalSample {
 				key[5] = string(row["sampleSize"])
 			}
 			if registeredSample {
 				key[6] = string(row["registeredSample"])
+			}
+			if survey.commissioners {
+				key[7] = row.str("commissioner")
 			}
 			if seen[key] {
 				return true
@@ -603,57 +628,68 @@ func (c *snapshot) answerPolls(result *documentaryAnswer, question, topic string
 			return false
 		})
 	}
-	namedResultMissing, sampleMissing := false, false
+	namedResultMissing, sampleMissing, surveyMissing := false, false, false
 	for _, r := range selected[:min(answerLimit, len(selected))] {
 		id := r.str("id")
 		item := newAnswerItem(id, r.str("scenario"), result.Coverage.URL+"#"+(url.Values{"enquete": {id}}).Encode())
 		item.Author, item.Status = r.str("institute"), "scenario"
 		item.Date, item.Kind = r.str("published"), "publication"
 		item.Summary = answerText(r.str("population"), 720)
-		if terrainOnly || sampleOnly {
+		if surveyOnly {
 			label, status := "Terrain", "terrain"
 			if sampleOnly {
 				label, status = "Échantillon", "echantillon"
+			} else if commissionersOnly {
+				label, status = "Commanditaires", "enquete"
 			}
 			item.Title, item.Status, item.Summary = label+" de l’enquête "+item.Author, status, ""
-			if commissioner := r.str("commissioner"); commissioner != "" {
+			if commissioner := r.str("commissioner"); commissioner != "" && !survey.commissioners {
 				item.Title += " pour " + commissioner
 			}
 		}
 		id = r.str("noticeSource")
 		var n int
 		fragment, passage := "", ""
-		if sampleRequested && terrainDates {
-			passage = "Échantillon et dates de réalisation dans la notice de l’enquête"
-		} else if sampleOnly {
-			passage = "Présentation de l’échantillon dans la notice de l’enquête"
-		} else if terrainDates {
-			passage = "Dates de réalisation dans la notice de l’enquête"
+		if surveyOnly {
+			passage = "Présentation et méthodologie de l’enquête"
 		} else if json.Unmarshal(r["noticePage"], &n) == nil && n > 0 {
 			fragment, passage = "page="+strconv.Itoa(n), "Page "+strconv.Itoa(n)+" de la notice"
 		}
 		item.addSource(c.answerCitation(reference{SourceID: id, Locator: passage, Fragment: fragment}))
 		period := pollPeriod(r)
-		if sampleRequested {
-			var sampleSource string
+		metadataRequested := sampleRequested || usefulRequested || terrainDates || survey.commissioners
+		var surveySource string
+		if metadataRequested {
 			switch {
 			case fragment == "" && len(item.Sources) > 0:
-				sampleSource = id
+				surveySource = id
 			case fragment != "":
-				notice := c.answerCitation(reference{SourceID: id, Locator: "Présentation de l’échantillon dans la notice de l’enquête"})
+				notice := c.answerCitation(reference{SourceID: id, Locator: "Présentation et méthodologie de l’enquête"})
 				if notice.ID != "" && notice.URL != "" && notice.Document != "" {
-					notice.ID += ":echantillon"
+					notice.ID += ":enquete"
 					item.addSource(notice)
-					sampleSource = notice.ID
+					surveySource = notice.ID
 				}
 			}
-			missing := item.addPollSample(r, period, sampleSource, totalSample, registeredSample)
+		}
+		if sampleRequested {
+			missing := item.addPollSample(r, period, surveySource, totalSample, registeredSample)
 			sampleMissing = sampleMissing || missing
 		}
 		if len(item.Sources) > 0 {
 			var sample json.Number
-			if !terrainOnly && !sampleOnly && json.Unmarshal(r["usefulSample"], &sample) == nil && sample != "" {
-				item.Facts = append(item.Facts, answerFact{Label: "Effectif utile de ce scénario", Value: sample.String(), Unit: "personnes", Period: period, SourceID: id})
+			if !surveyOnly && json.Unmarshal(r["usefulSample"], &sample) == nil && sample != "" {
+				usefulSource := id
+				if usefulRequested {
+					usefulSource = surveySource
+				}
+				if usefulSource != "" {
+					item.Facts = append(item.Facts, answerFact{Label: "Effectif utile de ce scénario", Value: sample.String(), Unit: "personnes", Period: period, SourceID: usefulSource})
+				} else {
+					sampleMissing = true
+				}
+			} else if usefulRequested {
+				sampleMissing = true
 			}
 			var shares []struct {
 				ID         string
@@ -687,17 +723,9 @@ func (c *snapshot) answerPolls(result *documentaryAnswer, question, topic string
 				}
 			}
 			namedResultMissing = namedResultMissing || len(people) > found
-			if terrainDates {
-				for _, field := range []struct{ key, label string }{
-					{"fieldworkStart", "Début du terrain"},
-					{"fieldworkEnd", "Fin du terrain"},
-				} {
-					if date := r.str(field.key); date != "" && len(item.Facts) < answerFactLimit {
-						item.Facts = append(item.Facts, answerFact{Label: field.label, Value: date, SourceID: id})
-					}
-				}
-			}
 		}
+		missing := item.addPollSurveyFacts(r, survey, surveySource)
+		surveyMissing = surveyMissing || missing
 		result.Results = append(result.Results, item)
 	}
 	explanation := "Les valeurs se lisent avec le scénario, le terrain et la base d’enquête indiqués par la notice."
@@ -705,14 +733,18 @@ func (c *snapshot) answerPolls(result *documentaryAnswer, question, topic string
 		explanation = "Les dates de terrain sont données pour chaque enquête, avec la notice qui les documente."
 	} else if sampleOnly {
 		explanation = "Les effectifs se rapportent à l’enquête entière. La base utile varie selon les scénarios."
+	} else if commissionersOnly {
+		explanation = "Les commanditaires sont indiqués dans la notice de l’enquête."
 	}
 	result.finish(len(selected), explanation)
 	if namedResultMissing {
 		result.describe("partiel", "resultat_non_documente", "Une candidature demandée n’a pas de valeur documentée dans au moins un scénario affiché.")
 	} else if sampleMissing {
 		result.describe("partiel", "effectif_non_documente", "Au moins un effectif demandé manque dans la notice disponible.")
-	} else if sampleOnly && len(selected) > 1 {
-		result.describe("ambigu", "enquete_a_preciser", "Plusieurs relevés d’effectif correspondent à la demande. Précisez le terrain ou la notice.")
+	} else if surveyMissing {
+		result.describe("partiel", "metadonnees_non_documentees", "Au moins une information sur l’enquête manque dans la notice disponible.")
+	} else if (sampleOnly || commissionersOnly) && len(selected) > 1 {
+		result.describe("ambigu", "enquete_a_preciser", "Plusieurs enquêtes correspondent à la demande. Précisez le terrain ou la notice.")
 	} else if len(people) != 0 && len(selected) > 1 {
 		result.describe("ambigu", "scenario_a_preciser", "Plusieurs scénarios correspondent à la demande. Choisissez la notice ou la page avant d’interpréter un chiffre isolé.")
 	}

@@ -190,10 +190,8 @@ async function refresh() {
   const data = selection;
   if (!data) return;
   const [w, h] = dimensions(data);
-  const xml = new DOMParser().parseFromString(
-    data.graphic.svg,
-    'image/svg+xml',
-  );
+  const { svg: sourceSvg, ...graphic } = data.graphic;
+  const xml = new DOMParser().parseFromString(sourceSvg, 'image/svg+xml');
   const root = xml.documentElement;
   // Serialize passive SVG primitives from the site's renderer.
   const primitives = new Set([
@@ -233,6 +231,18 @@ async function refresh() {
   root.setAttribute('width', String(w));
   root.setAttribute('height', String(h));
   root.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+  const metadata = xml.createElementNS(root.namespaceURI, 'metadata');
+  metadata.id = 'studio-data';
+  metadata.textContent = JSON.stringify({
+    id: data.id,
+    edition: data.edition,
+    pageUrl: data.pageUrl,
+    graphic,
+    rights: data.rights,
+    columns: data.columns,
+    rows: data.rows,
+  });
+  root.append(metadata);
   const svg = new XMLSerializer().serializeToString(root);
   const image = await dataUri(new Blob([svg], { type: 'image/svg+xml' }));
   if (ticket !== rendering || selection !== data) return;

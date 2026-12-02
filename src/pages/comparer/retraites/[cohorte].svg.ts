@@ -15,14 +15,21 @@ export const getStaticPaths = (() =>
 
 export const GET: APIRoute = ({ props, site }) => {
   const { cohort } = props;
-  const { panels, programmes } = retirementComparison(
+  const { panels, programmes, editionOn } = retirementComparison(
     comparison,
     cohort,
     dataset,
   );
   const url = new URL(retirementUrl(cohort.id), site).href;
   return new Response(
-    retirementSvg(cohort, panels, programmes, url, comparison.reviewedOn),
+    retirementSvg(
+      cohort,
+      panels,
+      programmes,
+      url,
+      comparison.reviewedOn,
+      editionOn,
+    ),
     {
       headers: { 'Content-Type': 'image/svg+xml; charset=utf-8' },
     },

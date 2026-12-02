@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import editions from '../data/retirement-graphic-editions.json' with { type: 'json' };
 import { escapeHtml as esc } from './social-image-view.mjs';
 import {
   retirementComparison,
@@ -12,13 +13,13 @@ const dateFr = (day) =>
     timeZone: 'UTC',
   }).format(new Date(day + 'T12:00:00Z'));
 export const liveGraphicPath = (id) => '/graphiques/retraites/' + id + '.svg';
+export const archiveGraphicPath = (digest) =>
+  '/graphiques/retraites/editions/' + digest + '.svg';
 export const frozenGraphicPath = (svg) =>
-  '/graphiques/retraites/editions/' +
-  createHash('sha256').update(svg).digest('hex') +
-  '.svg';
+  archiveGraphicPath(createHash('sha256').update(svg).digest('hex'));
 
 export function retirementCard(comparison, cohort, dataset) {
-  const { panels, programmes } = retirementComparison(
+  const { panels, programmes, editionOn } = retirementComparison(
     comparison,
     cohort,
     dataset,
@@ -47,8 +48,22 @@ export function retirementCard(comparison, cohort, dataset) {
       return `<g><text x="24" y="${top + 14}" fill="#0c6372" font-size="20" font-weight="650">${esc(panel.label)}</text><g fill="#486572" font-size="13"><text x="210" y="${top + 32}" text-anchor="middle">${panel.ticks[0]}</text><text x="295" y="${top + 32}" text-anchor="middle">${panel.ticks.at(-1)} ${panel.id === 'duree' ? 'trim.' : 'ans'}</text></g>${rows}</g>`;
     })
     .join('\n');
+  const review = dateFr(comparison.reviewedOn);
+  const date = dateFr(editionOn);
+  const updated = editionOn !== comparison.reviewedOn;
+  const description =
+    'Édition du ' + date + '. Droit vérifié le ' + review + '.';
+  const footer = updated
+    ? [
+        'Régime général · droit vérifié le ' + review,
+        'Programmes · édition au ' + date,
+      ]
+    : [
+        'Régime général · vérifié le ' + review,
+        'Légifrance · Assurance retraite · programmes des candidats',
+      ];
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="610" viewBox="0 0 480 610" role="img" aria-labelledby="titre description">
-<title id="titre">Retraites · génération ${esc(cohort.label)}</title><desc id="description">${esc(summary)}. Droit et programmes consultés le ${esc(dateFr(comparison.reviewedOn))}.</desc>
+<title id="titre">Retraites · génération ${esc(cohort.label)}</title><desc id="description">${esc(summary)}. ${esc(description)}</desc>
 <defs><linearGradient id="entete" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#122b3e"/><stop offset="1" stop-color="#155462"/></linearGradient></defs>
 <rect width="480" height="610" rx="13" fill="#f4f9f9"/>
 <g font-family="system-ui, sans-serif" fill="#183846"><path d="M13 0h454q13 0 13 13v80H0V13Q0 0 13 0" fill="url(#entete)"/>
@@ -56,15 +71,73 @@ export function retirementCard(comparison, cohort, dataset) {
 <text x="55" y="32" fill="#d7eef0" font-size="16" letter-spacing="1.5">polradar</text>
 <text x="24" y="71" fill="white" font-size="28" font-weight="650">Retraites</text><text x="455" y="69" text-anchor="end" fill="#d7eef0" font-size="17">${esc(cohort.label)}</text>
 ${groups}
-<path d="M24 548h432" stroke="#a8c2c7"/><text x="24" y="572" font-size="16">Régime général · vérifié le ${esc(dateFr(comparison.reviewedOn))}</text>
-<text x="24" y="596" font-size="14" fill="#425f6a">Légifrance · Assurance retraite · programmes des candidats</text></g></svg>`;
+<path d="M24 548h432" stroke="#a8c2c7"/><text x="24" y="572" font-size="16">${esc(footer[0])}</text>
+<text x="24" y="596" font-size="14" fill="#425f6a">${esc(footer[1])}</text></g></svg>`;
   return {
     svg,
+    panels,
     programmes,
     summary,
-    date: dateFr(comparison.reviewedOn),
+    date,
+    editionOn,
     page: retirementUrl(cohort.id),
   };
+}
+
+export function retirementEdition(comparison, cohort, dataset, sourceCommit) {
+  const card = retirementCard(comparison, cohort, dataset);
+  const metadata = {
+    version: 1,
+    sourceCommit,
+    editionOn: card.editionOn,
+    cohort,
+    summary: card.summary,
+    page: card.page,
+    legal: {
+      reviewedOn: comparison.reviewedOn,
+      effectiveFrom: comparison.effectiveFrom,
+      sources: comparison.legalSources,
+    },
+    programmes: card.programmes,
+    panels: card.panels,
+  };
+  const svg =
+    card.svg.slice(0, -'</svg>'.length) +
+    '<metadata id="polradar-edition">' +
+    esc(JSON.stringify(metadata)) +
+    '</metadata></svg>';
+  return { metadata, svg };
+}
+
+export function archivedRetirement(cohortId) {
+  for (const edition of editions.toReversed()) {
+    const cohort = edition.cohorts.find(({ id }) => id === cohortId);
+    if (!cohort) continue;
+    return {
+      ...edition,
+      ...cohort,
+      date: dateFr(edition.editionOn),
+      image: archiveGraphicPath(cohort.sha256),
+    };
+  }
+  throw new Error('Graphique de retraites sans édition archivée : ' + cohortId);
+}
+
+export function retirementSources(legalSources, programmes) {
+  const references = [
+    ...legalSources,
+    ...programmes.flatMap((programme) => [
+      {
+        label: programme.name + ' · version comparée',
+        url: programme.versionLink,
+      },
+      ...programme.values.flatMap((value) =>
+        value ? [{ label: value.source.title, url: value.source.url }] : [],
+      ),
+      ...(programme.detailSource ? [programme.detailSource] : []),
+    ]),
+  ];
+  return [...new Map(references.map((s) => [s.url, s])).values()];
 }
 
 export function retirementSnippet({
@@ -83,15 +156,16 @@ export function retirementSnippet({
     (frozen
       ? summary + '. Édition du ' + date + '.'
       : 'Droit en vigueur et trois programmes. Tableau des valeurs et sources dans la légende.');
-  const links = frozen
-    ? sources
-        .map(
+  const caption = frozen
+    ? [
+        `<a href="${esc(image)}" rel="noreferrer">Polradar · édition du ${esc(date)}</a>`,
+        ...sources.map(
           (s) => `<a href="${esc(s.url)}" rel="noreferrer">${esc(s.label)}</a>`,
-        )
-        .join(' · ')
-    : '';
+        ),
+      ].join(' · ')
+    : `<a href="${esc(page)}#retirement-graph" rel="noreferrer">Polradar · tableau des valeurs</a> · <a href="${esc(page)}#retirement-references" rel="noreferrer">Sources</a>`;
   return `<figure>
   <img src="${esc(image)}" alt="${esc(text)}" width="480" height="610" style="max-width:100%;height:auto" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-  <figcaption><a href="${esc(page)}#retirement-graph" rel="noreferrer">Polradar · tableau des valeurs</a> · <a href="${esc(page)}#retirement-references" rel="noreferrer">Sources</a>${frozen ? ' · Édition du ' + esc(date) + '<br>' + links : ''}</figcaption>
+  <figcaption>${caption}</figcaption>
 </figure>`;
 }

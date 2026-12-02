@@ -4,7 +4,9 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import {
+  archivedRetirement,
   retirementCard,
+  retirementEdition,
   retirementSnippet,
   liveGraphicPath,
   frozenGraphicPath,
@@ -21,6 +23,7 @@ import {
   withinWindow,
   sharedChange,
 } from '../src/lib/follow-window.mjs';
+import { escapeHtml } from '../src/lib/escape-html.mjs';
 
 const read = (name) =>
   JSON.parse(
@@ -107,6 +110,68 @@ test('les noms restent du texte dans un graphique et son code à copier', () => 
     frozen: true,
   });
   assert.ok(code.includes('A &amp; B &lt; C &quot; D'));
+});
+test('l’édition du 19 novembre conserve les valeurs et leurs preuves après modification du corpus', () => {
+  const cohort = retirement.cohorts.find(({ id }) => id === '1969-et-apres');
+  const archived = structuredClone(archivedRetirement(cohort.id));
+  const path = new URL('../public' + archived.image, import.meta.url);
+  const original = readFileSync(path, 'utf8');
+  assert.equal(archived.editionOn, '2026-11-19');
+  const programme = archived.programmes.find((p) =>
+    p.versionId.startsWith('retailleau-retraites-1-'),
+  );
+  assert.equal(programme.versionId, 'retailleau-retraites-1-v2');
+  assert.ok(programme.versionRecordedAt < '2026-11-20');
+  assert.equal(programme.source.checked, '2026-11-17');
+  assert.equal(programme.values[0].text, '63 ans');
+  assert.equal(programme.values[2].text, '65 ans');
+  assert.ok(original.includes(escapeHtml(JSON.stringify(programme))));
+  assert.ok(original.includes(escapeHtml(JSON.stringify(archived.legal))));
+  assert.ok(original.includes(escapeHtml(JSON.stringify(archived.summary))));
+
+  const editable = retirement.programmes[0];
+  const version = structuredClone(
+    data.versions.find(({ id }) => id === editable.versionId),
+  );
+  const metric = version.snapshot.metrics.find(
+    ({ key }) => key === editable.metrics[0],
+  );
+  const sourceEdit = {
+    ...sources.get(metric.sourceId),
+    url: 'https://example.test/actualisation',
+  };
+  const amend = (sources, version) => ({
+    ...data,
+    sources: data.sources.map((s) => (s.id === sourceEdit.id ? sources : s)),
+    versions: data.versions.map((v) => (v.id === version.id ? version : v)),
+  });
+  const live = retirementEdition(retirement, cohort, data, sha);
+  const sourceOnly = retirementEdition(
+    retirement,
+    cohort,
+    amend(sourceEdit, version),
+    sha,
+  );
+  assert.equal(live.metadata.summary, sourceOnly.metadata.summary);
+  assert.notEqual(
+    frozenGraphicPath(live.svg),
+    frozenGraphicPath(sourceOnly.svg),
+  );
+  metric.value += 1;
+  version.recordedAt = '2030-01-02T11:00:00Z';
+  sourceEdit.checked = '2030-01-02';
+  const refreshed = retirementEdition(
+    retirement,
+    cohort,
+    amend(sourceEdit, version),
+    sha,
+  );
+  assert.equal(refreshed.metadata.editionOn, '2030-01-02');
+  assert.notEqual(live.metadata.summary, refreshed.metadata.summary);
+  assert.ok(refreshed.svg.includes(sourceEdit.url));
+  assert.deepEqual(archivedRetirement(cohort.id), archived);
+  assert.equal(readFileSync(path, 'utf8'), original);
+  assert.equal(frozenGraphicPath(original), archived.image);
 });
 test('le suivi calcule 24 h et 7 jours glissants au passage à l’heure d’hiver et garde les dates sans heure à leur précision', () => {
   const now = Date.parse('2026-10-25T23:30:00+01:00');

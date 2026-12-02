@@ -17,6 +17,7 @@ import {
 
 const root = resolve(process.argv[2] ?? 'dist');
 const realOnly = process.argv.includes('--real-only');
+const partitions = process.argv.includes('--partitions');
 const compactPath = resolve(root, compactSearchPath);
 const page = readFileSync(resolve(root, 'recherche/index.html'), 'utf8');
 const stamp = `<meta name="polradar-data" data-path="/${compactSearchPath}" content="`;
@@ -162,6 +163,47 @@ const simulated = (realOnly ? [] : [10000, 20000, 50000]).map((size) =>
     false,
   ),
 );
+function studyPartitions(rows) {
+  const groups = new Map();
+  for (const row of rows) {
+    if (!groups.has(row.type)) groups.set(row.type, []);
+    groups.get(row.type).push(row);
+  }
+  const results = [];
+  for (const [type, group] of groups) {
+    const compressedBytes = gzipSync(
+      JSON.stringify(packSearchCatalogue(group)),
+      { level: 9 },
+    ).length;
+    const samples = [...allQueries, ...sampling].map((filters) => ({
+      ...filters,
+      type,
+    }));
+    const mismatches = samples.flatMap((filters) => {
+      const expected = filterEntries(rows, filters).map(({ id }) => id);
+      const actual = filterEntries(group, filters).map(({ id }) => id);
+      return expected.length === actual.length &&
+        expected.every((id, i) => id === actual[i])
+        ? []
+        : [filters.q ?? ''];
+    });
+    results.push({
+      type,
+      entries: group.length,
+      compressedBytes,
+      cases: samples.length,
+      mismatches: mismatches.length,
+      examples: [...new Set(mismatches)].slice(0, 3),
+    });
+  }
+  return {
+    allCompressedBytes: results.reduce(
+      (sum, group) => sum + group.compressedBytes,
+      0,
+    ),
+    groups: results,
+  };
+}
 console.log(
   JSON.stringify(
     {
@@ -176,6 +218,7 @@ console.log(
       referenceQueries: allQueries.length,
       sampleQueriesPerSimulatedVolume: sampling.length,
       targets: { coldBytes: 500 * 1024, warmP95Ms: 50 },
+      ...(partitions ? { partitionsByType: studyPartitions(base) } : {}),
       volumes: [real, ...simulated],
     },
     null,

@@ -99,6 +99,17 @@ test('les archives de sondage sont filtrables et gardent les seuils publiés', a
   const svg = await readFile((await download.path())!, 'utf8');
   expect(svg).toContain('Moins de 1 %');
   expect(svg).toContain('CC BY 4.0');
+  const localEdition = await page.evaluate((source) => {
+    const doc = new DOMParser().parseFromString(source, 'image/svg+xml');
+    return JSON.parse(doc.querySelector('metadata#studio-data')!.textContent!);
+  }, svg);
+  expect(localEdition.id).toBe('sondages-archives-' + id);
+  expect(
+    localEdition.rows
+      .find(([name]: string[]) => name === 'Nathalie Arthaud')
+      .slice(1, 3),
+  ).toEqual([null, 1]);
+  expect(localEdition.graphic.sources[0].url).toMatch(/^https:\/\/.+#page=12$/);
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(376);
