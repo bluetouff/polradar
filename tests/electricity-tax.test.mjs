@@ -56,6 +56,27 @@ test('aucun abonnement ni substitution d’une valeur absente', () => {
     assert.equal(electricityComparison(6, n), null);
   assert.equal(electricityComparison(3, 2200), null);
 });
+test('la transmission reste une fraction du gain sur la facture de référence', () => {
+  const zero = electricityComparison(6, 2200, 0);
+  const half = electricityComparison(6, 2200, 50);
+  const full = electricityComparison(6, 2200, 100);
+  assert.deepEqual(
+    zero.alternatives.map((item) => item.difference),
+    [0, 0, 0],
+  );
+  assert.deepEqual(
+    half.alternatives.map((item) => item.difference),
+    [2453, 3668, 2660],
+  );
+  assert.deepEqual(
+    half.alternatives.map((item) => item.fullDifference),
+    full.alternatives.map((item) => item.difference),
+  );
+  assert.deepEqual(full, electricityComparison(6, 2200));
+  assert.equal(electricityComparison(6, 2200, -1), null);
+  assert.equal(electricityComparison(6, 2200, 101), null);
+  assert.equal(electricityComparison(6, 2200, NaN), null);
+});
 test('les trois signatures renvoient à la fiche et à son document source', () => {
   const rows = JSON.parse(
     readFileSync(new URL('../src/data/measures.json', import.meta.url)),

@@ -47,29 +47,42 @@ export const electricityPolicies = [
 // integer products safely below Number.MAX_SAFE_INTEGER.
 export const maxAnnualKwh = 1_000_000;
 
-export function electricityComparison(kva, kwh) {
+export function electricityComparison(kva, kwh, transmission = 100) {
   const profile = electricityProfiles.find((p) => p.kva === kva);
-  if (!profile || !Number.isSafeInteger(kwh) || kwh < 0 || kwh > maxAnnualKwh)
+  if (
+    !profile ||
+    !Number.isSafeInteger(kwh) ||
+    kwh < 0 ||
+    kwh > maxAnnualKwh ||
+    !Number.isInteger(transmission) ||
+    transmission < 0 ||
+    transmission > 100
+  )
     return null;
   const centsPerMwh = profile.centsPerMwh;
-  const current = Math.round((kwh * centsPerMwh) / 1000);
+  const reference = (kwh * centsPerMwh) / 1000;
+  const current = Math.round(reference);
   const alternatives = electricityPolicies.map((policy) => {
-    // Each proposal modifies exactly one tax on the original tariff.
-    // Accise is already in the VAT base. Replace it once before applying TVA.
-    const amount =
+    const fullAmount =
       'vatPermille' in policy
-        ? Math.round(
-            (kwh * centsPerMwh * (1000 + policy.vatPermille)) /
-              (1000 * (1000 + standardVatPermille)),
-          )
-        : Math.round(
-            (kwh *
-              (centsPerMwh * 1000 +
-                (policy.exciseCentsPerMwh - referenceExciseCentsPerMwh) *
-                  (1000 + standardVatPermille))) /
-              1_000_000,
-          );
-    return { measure: policy.measure, amount, difference: current - amount };
+        ? (kwh * centsPerMwh * (1000 + policy.vatPermille)) /
+          (1000 * (1000 + standardVatPermille))
+        : (kwh *
+            (centsPerMwh * 1000 +
+              (policy.exciseCentsPerMwh - referenceExciseCentsPerMwh) *
+                (1000 + standardVatPermille))) /
+          1_000_000;
+    // Keep the 100% comparator on the same before/after cent rounding.
+    // At partial transmission, round the hypothetical bill before showing the gap.
+    const amount = Math.round(
+      (reference * (100 - transmission) + fullAmount * transmission) / 100,
+    );
+    return {
+      measure: policy.measure,
+      amount,
+      difference: current - amount,
+      fullDifference: current - Math.round(fullAmount),
+    };
   });
   return { current, alternatives };
 }

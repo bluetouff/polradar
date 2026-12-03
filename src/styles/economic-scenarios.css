@@ -1,0 +1,209 @@
+.economic-scenario {
+  --scenario-ink: #143033;
+  --scenario-muted: #405c5c;
+  --scenario-line: #b7ccc6;
+  --scenario-teal: #16695f;
+  --scenario-trail: #cce4d9;
+  --scenario-paper: #faf9f2;
+  --scenario-pale: #edf3eb;
+  --scenario-amber: #7d461b;
+  color: var(--scenario-ink);
+}
+
+.economic-scenario [hidden] {
+  display: none !important;
+}
+
+.scenario-head {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(0.9rem, 3vw, 2rem);
+  border-radius: 0.9rem 0.9rem 0.9rem 0.28rem;
+  background:
+    radial-gradient(ellipse at 87% 90%, #286b61, transparent 63%),
+    linear-gradient(122deg, #0e252a 4%, #19393b 70%, #1b4e48);
+  color: #f1fbf4;
+}
+
+.scenario-head::before {
+  position: absolute;
+  z-index: -1;
+  inset: -65% -15% -84% 38%;
+  background: repeating-radial-gradient(
+    circle at 68% 60%,
+    transparent 0 34px,
+    #cdf9dc24 35px,
+    transparent 36px 50px
+  );
+  mask-image: linear-gradient(105deg, transparent 6%, #000 85%);
+  pointer-events: none;
+  content: '';
+}
+
+.scenario-head-inner {
+  display: grid;
+  gap: 0.9rem 1.6rem;
+  align-items: end;
+}
+
+.scenario-with-reference {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+}
+
+.scenario-parent {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-size, 2.75rem);
+  color: #c4eadf;
+  font-weight: 650;
+  text-underline-offset: 0.21em;
+}
+
+.scenario-head h1 {
+  color: inherit;
+  font-size: clamp(1.5rem, 3vw, 1.75rem);
+  font-weight: 750;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.scenario-head p {
+  margin: 0.4rem 0 0;
+  max-inline-size: 64ch;
+  color: #cde7de;
+}
+
+.scenario-reference {
+  display: grid;
+  gap: 0.22rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #b1e6d580;
+  border-radius: 0.7rem;
+  background: #193e3bd9;
+  color: #d3eee3;
+  font-size: 0.9rem;
+}
+
+.scenario-reference .scenario-number {
+  color: #f1fbf4;
+  font-size: clamp(1.6rem, 4vw, 2.55rem);
+  line-height: 1.05;
+}
+
+.scenario-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.5rem;
+  margin-block: 0.8rem 1.2rem;
+}
+
+.scenario-navigation > * {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.7rem;
+  min-block-size: var(--target-size, 2.75rem);
+  border: 1px solid var(--scenario-line);
+  border-radius: 0.4rem;
+  background: var(--scenario-paper);
+  color: var(--scenario-ink);
+  font-weight: 650;
+}
+
+.scenario-navigation [aria-current] {
+  border-color: #244e4a;
+  background: #193e3b;
+  color: #f1fbf4;
+}
+
+.scenario-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: clamp(0.9rem, 3vw, 1.6rem);
+  margin-block: 1rem;
+}
+
+.scenario-controls,
+.scenario-results,
+.scenario-figure {
+  min-inline-size: 0;
+  padding: clamp(0.8rem, 2.4vw, 1.35rem);
+  border: 1px solid var(--scenario-line);
+  border-radius: 0.75rem;
+  background: var(--scenario-paper);
+  color: var(--scenario-ink);
+}
+
+.scenario-controls {
+  background: var(--scenario-pale);
+}
+
+.scenario-controls :is(label, legend) {
+  font-weight: 650;
+}
+
+.scenario-controls :is(input, select) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: var(--target-size, 2.75rem);
+  accent-color: var(--scenario-teal);
+}
+
+.economic-scenario :is(h2, h3) {
+  margin-block-start: 0;
+}
+
+.scenario-number {
+  color: var(--scenario-teal);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.scenario-track {
+  display: block;
+  inline-size: 100%;
+  block-size: 0.65rem;
+  border-radius: 0.2rem;
+  overflow: hidden;
+  background: #e7ece5;
+  fill: var(--scenario-teal);
+}
+
+.scenario-track .scenario-cap {
+  fill: var(--scenario-trail);
+}
+
+.scenario-effect {
+  border-inline-start: 0.24rem solid var(--scenario-amber);
+  background: #f3eadc;
+  color: var(--scenario-ink);
+  margin-block: 1rem;
+  padding: 0.7rem 0.95rem;
+}
+
+.scenario-effect :is(h2, h3, strong, summary) {
+  color: var(--scenario-amber);
+}
+
+.scenario-detail {
+  margin-block: 1rem;
+  border-block-start: 1px solid var(--scenario-line);
+  padding-block-start: 0.55rem;
+}
+
+.scenario-detail summary {
+  color: var(--scenario-teal);
+  font-weight: 650;
+}
+
+.scenario-head :is(a, button):focus-visible {
+  outline-color: #f8d49d;
+}
+
+@media (max-width: 46rem) {
+  .scenario-columns,
+  .scenario-with-reference {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import EconomicScenario from '../../../components/EconomicScenario.astro';
 import Icon from '../../../components/Icon.astro';
 import RetirementBoard from '../../../components/RetirementBoard.astro';
 import RetirementEmbed from '../../../components/RetirementEmbed.astro';
@@ -7,6 +8,7 @@ import SimulatorProposals from '../../../components/SimulatorProposals.astro';
 import comparison from '../../../data/retirement-comparison.json';
 import { dataset, formatDate } from '../../../lib/data';
 import {
+  formatAge,
   retirementComparison,
   retirementPath,
   retirementUrl,
@@ -28,6 +30,22 @@ const { programmes, panels, editionOn } = retirementComparison(
   cohort,
   dataset,
 );
+const early1965 = comparison.cohorts.find(({ id }) => id === '1963-mars-1965')!;
+const late1965 = comparison.cohorts.find(({ id }) => id === '1965-avril')!;
+const pensionReference = 1800;
+const pensionExamples = [
+  { age: 63, pension: 1548 },
+  { age: 64, pension: 1674 },
+  { age: 65, pension: 1800 },
+];
+const euros = new Intl.NumberFormat('fr-FR', {
+  style: 'currency',
+  currency: 'EUR',
+  maximumFractionDigits: 0,
+});
+const retailleau = programmes.find(({ versionId }) =>
+  versionId.startsWith('retailleau-retraites-1-'),
+)!;
 ---
 
 <Base
@@ -38,65 +56,156 @@ const { programmes, panels, editionOn } = retirementComparison(
   <div class="breadcrumbs">
     <a href="/comparer/">Comparer</a>
     <span>/</span>
-    <span>Ce qui changerait</span>
+    <span>Retraites</span>
   </div>
-  <header class="page-title feature-title retirement-title">
-    <span class="feature-emblem">
-      <Icon name="retraites" />
-    </span>
-    <div>
-      <h1>Retraites · Ce qui changerait</h1>
-      <p>Trois programmes face aux règles du régime général.</p>
-    </div>
-    <a
-      class="button primary retirement-download"
-      href={`${retirementPath}${cohort.id}.svg`}
-      download={`polradar-retraites-${cohort.id}-${editionOn}.svg`}
-    >
-      Télécharger le graphique <small>SVG</small>
-    </a>
-  </header>
-  <nav class="feature-actions" aria-label="Approfondir les retraites">
-    <a class="button" href="/dossiers/retraites-ages-et-conditions/">
-      Règles, financement et votes ↗
-    </a>
-    <a class="button" href="/themes/retraites/">
-      Toutes les propositions sur les retraites ↗
-    </a>
-    <a class="button" href="/questions/retraites-conditions-depart/">
-      Âge de départ et durée de cotisation ↗
-    </a>
-    <a class="button" href="#autres-propositions-retraites">
-      Autres propositions de départ ↓
-    </a>
-  </nav>
-  <section class="retirement-cohorts" aria-labelledby="retirement-generation">
-    <div>
-      <h2 id="retirement-generation">Période de naissance</h2>
+  <EconomicScenario
+    topic="retraites"
+    title="Retraites · Ce qui changerait"
+    description="Comparez l’âge de départ, la durée de cotisation et le taux plein dans trois programmes de 2027."
+  >
+    <Fragment slot="reference">
+      <span>Âge légal · régime général</span>
+      <strong class="scenario-number">{formatAge(cohort.ageMonths)}</strong>
+      <span>
+        {cohort.label} · {cohort.quarters} trimestres pour le taux plein
+      </span>
+    </Fragment>
+
+    <section class="retirement-cohorts" aria-labelledby="retirement-generation">
+      <div>
+        <h2 id="retirement-generation">Période de naissance</h2>
+        <p>
+          Cas général, hors départs anticipés et dispositifs particuliers.
+          Règles pour les pensions prenant effet depuis le{' '}
+          {formatDate(comparison.effectiveFrom)}.
+        </p>
+      </div>
+      <ul>
+        {comparison.cohorts.map((option) => (
+          <li>
+            <a
+              href={retirementUrl(option.id)}
+              aria-current={option.id === cohort.id ? 'page' : undefined}
+            >
+              {option.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <RetirementBoard
+      cohort={cohort}
+      panels={panels}
+      programmes={programmes}
+      embed
+    />
+
+    <section class="scenario-effect retirement-cohort-effect">
+      <h2>Le seuil d’avril 1965</h2>
       <p>
-        Cas général · pensions prenant effet depuis le{' '}
-        {formatDate(comparison.effectiveFrom)}.
+        Une personne née en mars atteint l’âge légal à{' '}
+        <strong>{formatAge(early1965.ageMonths)}</strong> et doit réunir{' '}
+        <strong>{early1965.quarters} trimestres</strong> pour le taux plein à
+        cet âge. Pour une naissance en avril, ces seuils passent à{' '}
+        <strong>{formatAge(late1965.ageMonths)}</strong> et{' '}
+        <strong>{late1965.quarters} trimestres</strong>. Le calendrier
+        d’application par génération compte autant que l’âge visé par un
+        programme.
+        <a href={comparison.legalSources[0].url}>Code de la sécurité sociale</a>
       </p>
-    </div>
-    <ul>
-      {comparison.cohorts.map((option) => (
-        <li>
-          <a
-            href={retirementUrl(option.id)}
-            aria-current={option.id === cohort.id ? 'page' : undefined}
-          >
-            {option.label}
+    </section>
+
+    <section
+      class="retirement-scenario-detail"
+      aria-labelledby="retirement-pension-effect"
+    >
+      <div class="scenario-figure">
+        <h2 id="retirement-pension-effect">Ce que change l’âge choisi</h2>
+        <p>
+          Dans l’exemple de{' '}
+          <a href={retailleau.versionLink}>Bruno Retailleau</a>, la pension de
+          référence est de {euros.format(pensionReference)}. Voici les montants
+          donnés par la campagne selon l’âge de départ.
+        </p>
+        <dl class="retirement-pension-bars">
+          {pensionExamples.map(({ age, pension }) => (
+            <div>
+              <dt>{age} ans</dt>
+              <dd>
+                <meter
+                  min="0"
+                  max={pensionReference}
+                  value={pension}
+                  aria-hidden="true"
+                />
+                <strong>{euros.format(pension)}</strong>
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p>
+          Barème cible prévu à partir de 2031. Le projet applique une décote
+          avant 65 ans et conserve une règle de calcul proportionnelle à la
+          durée cotisée.
+          <a href={retailleau.source.url}>
+            Exemple et calendrier de la campagne
           </a>
-        </li>
-      ))}
-    </ul>
-  </section>
-  <RetirementBoard
-    cohort={cohort}
-    panels={panels}
-    programmes={programmes}
-    embed
-  />
+        </p>
+      </div>
+      <div class="scenario-figure">
+        <h2>Taux plein et montant de la pension</h2>
+        <p>
+          Dans le droit actuel, attendre 67 ans dispense de la décote dans le
+          cas général. La pension de base peut rester réduite au prorata des
+          trimestres validés dans le régime. Comparer les montants suppose de
+          connaître la carrière, les salaires et les droits en complémentaire.
+          <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F21552">
+            Calcul de la pension, Service Public
+          </a>
+        </p>
+        <h2>Effets sur les finances publiques</h2>
+        <p>
+          Bruno Retailleau annonce près de{' '}
+          <strong>9 Md€ à l’horizon 2032</strong>
+          pour sa réforme des âges. Le caractère annuel ou cumulé de ce montant
+          reste à préciser.
+          <a href={retailleau.source.url}>Chiffrage de la campagne</a>
+        </p>
+        <p>
+          L’Insee estime qu’au moins un tiers des économies de pension liées au
+          recul de 65 à 66 ans de l’âge d’annulation de la décote lors de la
+          réforme de 2010 a été compensé par des dépenses de chômage. Pour
+          chiffrer un projet actuel, il faut son calendrier par génération et
+          des hypothèses sur les départs, l’emploi et le chômage.
+          <a href="https://www.insee.fr/fr/statistiques/9158612">
+            Étude Insee du 24 novembre 2026
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <nav class="feature-actions" aria-label="Approfondir les retraites">
+      <a
+        class="button retirement-download"
+        href={`${retirementPath}${cohort.id}.svg`}
+        download={`polradar-retraites-${cohort.id}-${editionOn}.svg`}
+      >
+        Télécharger le graphique <small>SVG</small>
+      </a>
+      <a class="button" href="/dossiers/retraites-ages-et-conditions/">
+        Règles, financement et votes ↗
+      </a>
+      <a class="button" href="/themes/retraites/">
+        Toutes les propositions sur les retraites ↗
+      </a>
+      <a class="button" href="/questions/retraites-conditions-depart/">
+        Âge de départ et durée de cotisation ↗
+      </a>
+      <a class="button" href="#autres-propositions-retraites">
+        Autres propositions de départ ↓
+      </a>
+    </nav>
+  </EconomicScenario>
   <SimulatorProposals
     id="autres-propositions-retraites"
     heading="Autres propositions sur l’âge et la durée de cotisation"

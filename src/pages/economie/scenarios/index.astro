@@ -1,0 +1,132 @@
+---
+import Base from '../../../layouts/Base.astro';
+import EconomicScenario from '../../../components/EconomicScenario.astro';
+import Icon from '../../../components/Icon.astro';
+import { economicScenarios } from '../../../lib/economic-scenarios';
+---
+
+<Base
+  title="Scénarios économiques"
+  description="Comparez l’effet des propositions sur l’électricité, la CSG et les retraites. Retrouvez les hypothèses, les limites et les sources."
+  section="/economie/"
+  lastModified="2026-12-03"
+>
+  <nav class="breadcrumbs" aria-label="Fil d’Ariane">
+    <a href="/economie/">Économie</a>
+    <span aria-hidden="true">/</span>
+    <span>Scénarios économiques</span>
+  </nav>
+  <EconomicScenario
+    title="Scénarios économiques"
+    description="Comparez les propositions sur un même cas. Suivez le calcul, les conditions d’application et les effets à vérifier."
+  >
+    <ul class="scenario-directory" aria-label="Choisir un scénario">
+      {economicScenarios.map((scenario) => (
+        <li>
+          <a href={scenario.href}>
+            <span>
+              <strong>{scenario.label}</strong>
+              <span>{scenario.summary}</span>
+            </span>
+            <Icon name="arrow" />
+          </a>
+        </li>
+      ))}
+    </ul>
+    <section class="scenario-figure" aria-labelledby="scenario-method">
+      <h2 id="scenario-method">Comment lire les résultats</h2>
+      <dl class="scenario-methods">
+        <div>
+          <dt>Chiffrage annoncé</dt>
+          <dd>
+            Montant publié par le candidat ou le parti, avec son périmètre et sa
+            période.
+          </dd>
+        </div>
+        <div>
+          <dt>Effet mécanique</dt>
+          <dd>
+            Calcul sur un cas défini, avec les paramètres explicites de la
+            proposition et la même référence.
+          </dd>
+        </div>
+        <div>
+          <dt>Hypothèse</dt>
+          <dd>
+            Réglage de sensibilité, par exemple la part de la baisse fiscale
+            répercutée dans un prix.
+          </dd>
+        </div>
+        <div>
+          <dt>À chiffrer</dt>
+          <dd>
+            Donnée manquante précisée sur la page, par exemple le calendrier, le
+            barème ou le financement.
+          </dd>
+        </div>
+      </dl>
+      <p>
+        <a href="https://www.insee.fr/fr/information/2021951">
+          Insee · microsimulation Ines
+        </a>
+        ·{' '}
+        <a href="https://www.tresor.economie.gouv.fr/Articles/2019/12/17/tresor-eco-n-252-le-recours-a-la-modelisation-macroeconomique-dans-l-evaluation-des-politiques-publiques">
+          Trésor · évaluation macroéconomique
+        </a>
+      </p>
+    </section>
+    <nav class="scenario-navigation" aria-label="Poursuivre la comparaison">
+      <a href="/comparer/">Comparer les programmes</a>
+      <a href="/economie/simulateurs/">Mon quotidien</a>
+    </nav>
+  </EconomicScenario>
+</Base>
+
+<style>
+  .scenario-directory,
+  .scenario-methods {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 0.65rem;
+    padding: 0;
+  }
+  .scenario-directory {
+    list-style: none;
+    margin-block: 1rem;
+  }
+  .scenario-directory a {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    height: 100%;
+    padding: 0.85rem;
+    border: 1px solid var(--scenario-line);
+    border-radius: 0.72rem;
+    background: var(--scenario-pale);
+    color: var(--scenario-ink);
+    text-decoration: none;
+  }
+  .scenario-directory a:hover strong {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+  .scenario-directory a span span {
+    display: block;
+    margin-block-start: 0.25rem;
+    color: var(--scenario-muted);
+  }
+  .scenario-directory a :global(.icon) {
+    flex: none;
+  }
+  .scenario-methods > div {
+    padding-block-start: 0.5rem;
+    border-block-start: 1px solid var(--scenario-line);
+  }
+  .scenario-methods dt {
+    font-weight: 650;
+  }
+  .scenario-methods dd {
+    margin-inline-start: 0;
+  }
+</style>

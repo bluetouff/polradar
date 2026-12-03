@@ -1,0 +1,54 @@
+---
+import {
+  economicScenarios,
+  economicScenariosPath,
+} from '../lib/economic-scenarios';
+import '../styles/economic-scenarios.css';
+
+interface Props {
+  topic?: (typeof economicScenarios)[number]['id'];
+  title: string;
+  description: string;
+}
+
+const { topic, title, description } = Astro.props;
+const reference = Astro.slots.has('reference');
+---
+
+<div class="economic-scenario">
+  <header class="scenario-head">
+    {topic && (
+      <a class="scenario-parent" href={economicScenariosPath}>
+        Scénarios économiques
+      </a>
+    )}
+    <div
+      class:list={[
+        'scenario-head-inner',
+        { 'scenario-with-reference': reference },
+      ]}
+    >
+      <div>
+        <h1>{title}</h1>
+        <p>{description}</p>
+      </div>
+      {reference && (
+        <div class="scenario-reference">
+          <slot name="reference" />
+        </div>
+      )}
+    </div>
+  </header>
+  {topic && (
+    <nav class="scenario-navigation" aria-label="Scénarios économiques">
+      {economicScenarios.map((scenario) =>
+        scenario.id === topic ? (
+          <span aria-current="page">{scenario.label}</span>
+        ) : (
+          <a href={scenario.href}>{scenario.label}</a>
+        ),
+      )}
+    </nav>
+  )}
+  <slot />
+</div>

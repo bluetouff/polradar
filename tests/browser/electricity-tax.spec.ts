@@ -10,6 +10,13 @@ test('les taxes se calculent localement, au clavier et sur petit écran', async 
   });
   const out = page.locator('#energy-output');
   await expect(page.locator('#energy-base')).toHaveText(/440,22/);
+  const transmission = page.getByRole('slider', { name: /Part de la baisse/ });
+  await transmission.press('Home');
+  await expect(out.locator('[data-difference]').first()).toHaveText(/^0\s*€/);
+  await transmission.press('ArrowRight');
+  await expect(out.locator('[data-difference]').first()).toHaveText(/2,45/);
+  await transmission.press('End');
+  await expect(out.locator('[data-difference]').first()).toHaveText(/49,05/);
   await page.getByRole('button', { name: /4.000 kWh/ }).focus();
   await page.keyboard.press('Enter');
   await expect(volume).toHaveValue('4000');
@@ -30,11 +37,38 @@ test('les taxes se calculent localement, au clavier et sur petit écran', async 
   await expect(out).toBeVisible();
   await expect(page.locator('#energy-base')).toHaveText(/^0\s*€/);
   expect(requests).toEqual([]);
+  await page
+    .getByText('Finances publiques et financement', { exact: true })
+    .click();
+  await expect(
+    page.getByRole('link', { name: /Calcul du parti/ }),
+  ).toBeVisible();
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
   ).toBe(true);
+});
+test('le comparateur et Mon quotidien ouvrent les trois scénarios', async ({
+  page,
+}) => {
+  for (const route of ['/comparer/', '/economie/simulateurs/']) {
+    await page.goto(route);
+    await page
+      .getByRole('link', { name: 'Scénarios économiques', exact: true })
+      .click();
+    await expect(page).toHaveURL(/\/economie\/scenarios\/$/);
+    const subjects = page.getByRole('list', { name: 'Choisir un scénario' });
+    await expect(
+      subjects.getByRole('link', { name: /^Électricité/ }),
+    ).toHaveAttribute('href', path);
+    await expect(
+      subjects.getByRole('link', { name: /^CSG sur les salaires/ }),
+    ).toHaveAttribute('href', '/economie/scenarios/csg/');
+    await expect(
+      subjects.getByRole('link', { name: /^Retraites/ }),
+    ).toHaveAttribute('href', '/comparer/retraites/');
+  }
 });
 test('le résultat et ses sources sont lisibles sans JavaScript', async ({
   browser,
