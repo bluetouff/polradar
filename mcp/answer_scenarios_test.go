@@ -77,6 +77,45 @@ func TestScenarioQuantityAndBirths(t *testing.T) {
 	}
 }
 
+func TestPublishedLegacyRetirementCohort(t *testing.T) {
+	data := publishedStore(t)
+	c, err := data.load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if c.contract.major(economicScenarioCollection) != 0 || c.contract.major("droit") != dataMajor || c.commit == answerLegacyCommit {
+		t.Skip("édition hors de la période de compatibilité de la grille juridique")
+	}
+	h := handler(data, openUsage(t.TempDir(), time.Now()))
+	for _, question := range []string{
+		"Quel âge légal et combien de trimestres pour une personne née en 1964 ?",
+		"Quel âge légal et combien de trimestres pour une personne née en 1964 et un départ en 2027 ?",
+	} {
+		out := answerThroughTransports(t, h, question, c.commit)
+		expectComparisonFields(t, out.Data, map[string]any{
+			"/etat":                                 "documente",
+			"/intention":                            "juridique",
+			"/resultats/0/id":                       "retraite-1963-mars-1965",
+			"/resultats/0/date":                     "2026-09-01",
+			"/resultats/0/chiffres/0/valeurCitable": "62 ans et 9 mois",
+			"/resultats/0/chiffres/1/valeurCitable": "170 trimestres",
+			"/resultats/0/chiffres/0/urlSource":     "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006073189/LEGISCTA000006194414/2026-06-15",
+		})
+	}
+	for _, tc := range []struct{ question, state, reason string }{
+		{"Quel âge légal de départ à la retraite pour une personne née en 1965 ?", "ambigu", "cohorte_a_preciser"},
+		{"Quel âge légal de départ à la retraite pour une personne née en 1964 et un départ en 2026 ?", "ambigu", "date_effet_a_preciser"},
+		{"Quel âge légal de départ à la retraite pour une personne née en 1964 et un départ en 2025 ?", "hors-perimetre", "depart_anterieur_a_la_grille"},
+		{"Quel âge légal de retraite pour une personne née en 1964 avant le 1er septembre 2026 ?", "ambigu", "cohorte_a_preciser"},
+	} {
+		out := answerThroughTransports(t, h, tc.question, c.commit)
+		if !out.Empty {
+			t.Errorf("Une cohorte ou une date non résolue ne doit pas produire de seuil : %s", tc.question)
+		}
+		expectComparisonFields(t, out.Data, map[string]any{"/etat": tc.state, "/motif": tc.reason})
+	}
+}
+
 func TestPublishedEconomicScenarios(t *testing.T) {
 	data := publishedStore(t)
 	c, err := data.load()
