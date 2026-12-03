@@ -9,6 +9,10 @@
       "name": "François Asselineau"
     },
     {
+      "id": "attal",
+      "name": "Gabriel Attal"
+    },
+    {
       "id": "cheminade",
       "name": "Jacques Cheminade"
     },
@@ -61,8 +65,16 @@
       "name": "Jean-Luc Mélenchon"
     },
     {
+      "id": "mitterrand",
+      "name": "François Mitterrand"
+    },
+    {
       "id": "pecresse",
       "name": "Valérie Pécresse"
+    },
+    {
+      "id": "philippe",
+      "name": "Édouard Philippe"
     },
     {
       "id": "poutou",
@@ -400,9 +412,13 @@
         "debts": {
           "cents": 28825670,
           "passage": "Rubrique XII, sommes restant à rembourser."
+        },
+        "lifeInsurance": {
+          "cents": 330848,
+          "passage": "Rubrique V, valeur de rachat du contrat déclaré."
         }
       },
-      "comparable": ["bank"],
+      "comparable": ["bank", "lifeInsurance"],
       "dateKind": "signature",
       "published": "2017-06-16",
       "note": "Les différences de périmètre sur la nue-propriété et les meubles limitent la comparaison aux catégories homogènes."
@@ -425,12 +441,16 @@
         "debts": {
           "cents": 25529435,
           "passage": "Rubrique XI, sommes restant à rembourser."
+        },
+        "lifeInsurance": {
+          "cents": 355000,
+          "passage": "Rubrique III, valeur du contrat déclaré."
         }
       },
-      "comparable": ["bank"],
+      "comparable": ["bank", "lifeInsurance"],
       "dateKind": "signature",
       "published": "2012-05-11",
-      "note": "Une observation décrit le traitement de la nue-propriété. La comparaison porte sur les comptes et livrets déclarés."
+      "note": "Une observation décrit le traitement de la nue-propriété. La comparaison porte sur les comptes et livrets, ainsi que l’assurance-vie."
     },
     {
       "id": "jadot-presidentielle-2022",
@@ -913,9 +933,14 @@
         "label": "Journal officiel",
         "kind": "officielle"
       },
-      "amounts": {},
-      "comparable": [],
-      "note": "Les titres professionnels figurent dans la déclaration sans valeur chiffrée. Les engagements sont de nature et de périodicité différentes.",
+      "amounts": {
+        "lifeInsurance": {
+          "cents": 258403400,
+          "passage": "Rubrique III, somme des deux contrats valorisés au 31 décembre 2011 et au 17 février 2012."
+        }
+      },
+      "comparable": ["lifeInsurance"],
+      "note": "Le régime familial a changé entre les deux déclarations. La courbe suit la rubrique assurance-vie de chaque formulaire. Les titres professionnels restent sans valorisation explicite.",
       "dateKind": "signature",
       "published": "2012-03-24"
     },
@@ -946,6 +971,431 @@
       "comparable": ["property"],
       "election": 2022,
       "note": "La rubrique immobilière reprend les valeurs déclarées des parts détenues. Elle exclut les parts de SCI et les autres actifs."
+    },
+    {
+      "id": "chirac-presidentielle-1995",
+      "person": "chirac",
+      "label": "Candidature à la présidentielle de 1995",
+      "referenceDate": "1995-04-03",
+      "dateKind": "signature",
+      "published": "1995-05-14",
+      "source": {
+        "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000536444",
+        "label": "Journal officiel, annexe de la proclamation du 14 mai 1995",
+        "kind": "officielle"
+      },
+      "amounts": {
+        "property": {
+          "cents": 57701953,
+          "passage": "Rubrique I, trois biens propres ou communs estimés à 3 785 000 F au total. Conversion nominale à 6,55957 F pour 1 €.",
+          "source": {
+            "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A31998R2866",
+            "label": "Taux de conversion du franc, art. 1",
+            "kind": "officielle"
+          }
+        },
+        "bank": {
+          "cents": 7320835,
+          "passage": "Rubrique IV, somme des cinq soldes de biens communs relevés au 30 mars 1995, soit 480 215,32 F.",
+          "source": {
+            "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A31998R2866",
+            "label": "Taux de conversion du franc, art. 1",
+            "kind": "officielle"
+          }
+        }
+      },
+      "comparable": ["property", "bank"],
+      "note": "Les trois biens et le régime matrimonial sont identiques dans les déclarations de 1995 et de 2002."
+    },
+    {
+      "id": "mitterrand-fin-mandat-1995",
+      "person": "mitterrand",
+      "label": "Fin du mandat présidentiel",
+      "referenceDate": null,
+      "published": "1995-05-03",
+      "source": {
+        "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000187849",
+        "label": "Journal officiel",
+        "kind": "officielle"
+      },
+      "amounts": {
+        "bank": {
+          "cents": 3886505,
+          "passage": "Rubrique II.3, avoirs de 254 938 F. Le livret est valorisé au 1er janvier 1995 et le compte bancaire au 2 avril 1995.",
+          "source": {
+            "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A31998R2866",
+            "label": "Taux de conversion du franc, art. 1",
+            "kind": "officielle"
+          }
+        }
+      },
+      "comparable": [],
+      "note": "Le document présente les changements depuis 1988 et cite plusieurs évaluations historiques pour l’impôt sur la fortune. Le périmètre foncier a évolué."
+    },
+    {
+      "id": "mitterrand-presidentielle-1988",
+      "person": "mitterrand",
+      "label": "Candidature à la présidentielle de 1988",
+      "referenceDate": "1988-03-29",
+      "dateKind": "depot",
+      "published": "1988-05-12",
+      "source": {
+        "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000329069",
+        "label": "Journal officiel du 12 mai 1988, version papier numérisée",
+        "kind": "officielle"
+      },
+      "amounts": {},
+      "comparable": [],
+      "note": "La déclaration de 1995 confirme la date de remise au Conseil constitutionnel. La notice de 1988 renvoie au Journal officiel numérisé."
+    },
+    {
+      "id": "sarkozy-presidentielle-2007",
+      "person": "sarkozy",
+      "label": "Candidature à la présidentielle de 2007",
+      "referenceDate": "2007-03-17",
+      "dateKind": "signature",
+      "published": "2007-05-11",
+      "source": {
+        "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000464229",
+        "label": "Journal officiel",
+        "kind": "officielle"
+      },
+      "amounts": {
+        "lifeInsurance": {
+          "cents": 204216617,
+          "passage": "Rubrique III, somme des quatre contrats valorisés au 31 décembre 2006 et au 31 janvier 2007."
+        }
+      },
+      "comparable": ["lifeInsurance"]
+    },
+    {
+      "id": "attal-gouvernement-2020",
+      "person": "attal",
+      "label": "Porte-parole du Gouvernement",
+      "referenceDate": "2020-09-02",
+      "dateKind": "depot",
+      "source": {
+        "url": "https://web.archive.org/web/20210113185932id_/https://www.hatvp.fr/livraison/dossiers/attal-gabriel-dsp11095-gouvernement.pdf",
+        "label": "Formulaire gouvernemental de la HATVP",
+        "kind": "archive-hatvp"
+      },
+      "amounts": {
+        "assets": {
+          "cents": 145536800,
+          "passage": "Somme des actifs chiffrés dans les rubriques du formulaire (p. 3–4)."
+        },
+        "debts": {
+          "cents": 67000000,
+          "passage": "Rubrique XII, capital restant dû (p. 5)."
+        },
+        "bank": {
+          "cents": 7062500,
+          "passage": "Rubrique VI, somme des soldes déclarés (p. 4)."
+        },
+        "lifeInsurance": {
+          "cents": 138344300,
+          "passage": "Rubrique V, somme des assurances-vie déclarées (p. 3)."
+        }
+      },
+      "comparable": ["net", "bank", "lifeInsurance"]
+    },
+    {
+      "id": "attal-gouvernement-2022",
+      "person": "attal",
+      "label": "Ministre délégué chargé des comptes publics",
+      "referenceDate": "2022-06-28",
+      "dateKind": "depot",
+      "source": {
+        "url": "https://web.archive.org/web/20221206092447id_/https://www.hatvp.fr/livraison/dossiers/attal-gabriel-dsp22386-gouvernement.pdf",
+        "label": "Formulaire gouvernemental de la HATVP",
+        "kind": "archive-hatvp"
+      },
+      "amounts": {
+        "assets": {
+          "cents": 159476100,
+          "passage": "Somme des actifs chiffrés dans les rubriques du formulaire (p. 3–5)."
+        },
+        "debts": {
+          "cents": 67000000,
+          "passage": "Rubrique XII, capital restant dû (p. 6)."
+        },
+        "bank": {
+          "cents": 13157100,
+          "passage": "Rubrique VI, somme des soldes déclarés (p. 5)."
+        },
+        "lifeInsurance": {
+          "cents": 146199000,
+          "passage": "Rubrique V, somme des assurances-vie déclarées (p. 4)."
+        }
+      },
+      "comparable": ["net", "bank", "lifeInsurance"]
+    },
+    {
+      "id": "attal-gouvernement-modificative-2022",
+      "person": "attal",
+      "label": "Comptes publics · déclaration modificative",
+      "referenceDate": "2022-11-18",
+      "dateKind": "depot",
+      "source": {
+        "url": "https://web.archive.org/web/20221202214845id_/https://www.hatvp.fr/livraison/dossiers/attal-gabriel-dspm22387-gouvernement.pdf",
+        "label": "Formulaire gouvernemental de la HATVP",
+        "kind": "archive-hatvp"
+      },
+      "amounts": {
+        "assets": {
+          "cents": 159476100,
+          "passage": "Somme des actifs chiffrés dans les rubriques du formulaire (p. 3–5)."
+        },
+        "debts": {
+          "cents": 67000000,
+          "passage": "Rubrique XII, capital restant dû (p. 7)."
+        },
+        "bank": {
+          "cents": 13157100,
+          "passage": "Rubrique VI, somme des soldes déclarés (p. 5)."
+        },
+        "lifeInsurance": {
+          "cents": 146199000,
+          "passage": "Rubrique V, somme des assurances-vie déclarées (p. 4)."
+        }
+      },
+      "comparable": [],
+      "note": "Les montants des postes patrimoniaux reprennent ceux de la déclaration du 28 juin 2022. Cette version est conservée comme pièce de la série documentaire."
+    },
+    {
+      "id": "attal-gouvernement-fin-fonctions-2024",
+      "person": "attal",
+      "label": "Gouvernement · déclaration de fin de fonctions",
+      "referenceDate": "2024-03-08",
+      "dateKind": "depot",
+      "source": {
+        "url": "https://web.archive.org/web/20240708074542id_/https://www.hatvp.fr/livraison/dossiers/attal-gabriel-dspfm29059-gouvernement.pdf",
+        "label": "Formulaire gouvernemental de la HATVP",
+        "kind": "archive-hatvp"
+      },
+      "amounts": {
+        "assets": {
+          "cents": 173825100,
+          "passage": "Somme des actifs chiffrés dans les rubriques du formulaire (p. 2–5)."
+        },
+        "debts": {
+          "cents": 67000000,
+          "passage": "Rubrique XII, capital restant dû (p. 6)."
+        },
+        "bank": {
+          "cents": 4287400,
+          "passage": "Rubrique VI, somme des soldes déclarés (p. 4)."
+        },
+        "lifeInsurance": {
+          "cents": 151437700,
+          "passage": "Rubrique V, somme des assurances-vie déclarées (p. 3)."
+        }
+      },
+      "comparable": ["net", "bank", "lifeInsurance"],
+      "note": "La couverture fixe la fin de fonctions au 9 janvier 2024. Le 8 mars correspond au dépôt du formulaire, qui ne date pas individuellement les soldes."
+    },
+    {
+      "id": "attal-gouvernement-2018",
+      "person": "attal",
+      "label": "Secrétaire d’État · déclaration de 2018",
+      "referenceDate": "2018-12-15",
+      "dateKind": "depot",
+      "published": "2019-03-21",
+      "source": {
+        "url": "https://web.archive.org/web/20190715074346id_/https://www.hatvp.fr/livraison/merge/declarations.xml",
+        "label": "Données ouvertes HATVP, déclaration ministérielle de 2018 (XML)",
+        "kind": "archive-hatvp"
+      },
+      "amounts": {
+        "lifeInsurance": {
+          "cents": 91653800,
+          "passage": "Valeurs de rachat de deux contrats dans la rubrique assurances-vie. Déclaration identifiée dans le fichier XML par 99a78791-ae68-4c09-8cef-c5e262c3ddf4.",
+          "source": {
+            "url": "https://web.archive.org/web/20190715074411id_/https://www.hatvp.fr/livraison/opendata/liste.csv",
+            "label": "Liste HATVP archivée, dates des dépôts et publications",
+            "kind": "archive-hatvp"
+          }
+        }
+      },
+      "comparable": ["lifeInsurance"],
+      "note": "Ce point compare uniquement l’assurance-vie. Le formulaire comprend aussi des comptes et des dettes liés au mandat parlementaire."
+    },
+    {
+      "id": "philippe-gouvernement-juillet-2017",
+      "person": "philippe",
+      "label": "Premier ministre · déclaration initiale",
+      "referenceDate": "2017-07-09",
+      "dateKind": "depot",
+      "published": "2017-12-15",
+      "source": {
+        "url": "https://ec.ccm2.net/droit-finances.commentcamarche.net/download/files/philippe-edouard-dsp4977-gouvernement-PDF.pdf",
+        "label": "Formulaire ministériel de juillet 2017",
+        "kind": "copie-hatvp"
+      },
+      "amounts": {
+        "debts": {
+          "cents": 33628100,
+          "passage": "Rubrique XII, p. 6, capital restant dû sur le prêt déclaré.",
+          "source": {
+            "url": "https://web.archive.org/web/20190715074411id_/https://www.hatvp.fr/livraison/opendata/liste.csv",
+            "label": "Liste HATVP archivée, dates des dépôts et publications",
+            "kind": "archive-hatvp"
+          }
+        }
+      },
+      "comparable": ["debts"],
+      "note": "Ce passif concerne le formulaire gouvernemental. Le mandat de maire relève de règles de publicité distinctes."
+    },
+    {
+      "id": "philippe-gouvernement-decembre-2017",
+      "person": "philippe",
+      "label": "Premier ministre · déclaration modificative",
+      "referenceDate": "2017-12-15",
+      "dateKind": "depot",
+      "published": "2018-02-08",
+      "source": {
+        "url": "https://web.archive.org/web/20190607003220id_/https://www.hatvp.fr/fiche-nominative/?declarant=philippe-edouard",
+        "label": "Fiche gouvernementale HATVP en juin 2019",
+        "kind": "archive-hatvp"
+      },
+      "amounts": {
+        "debts": {
+          "cents": 61068100,
+          "passage": "Rubrique XII, somme des capitaux restant dus. Le formulaire ajoute un prêt immobilier souscrit en novembre 2017.",
+          "source": {
+            "url": "https://web.archive.org/web/20190715074411id_/https://www.hatvp.fr/livraison/opendata/liste.csv",
+            "label": "Liste HATVP archivée, dates des dépôts et publications",
+            "kind": "archive-hatvp"
+          }
+        }
+      },
+      "comparable": ["debts"],
+      "note": "L’assiette des valorisations immobilières reste ambiguë. La série porte sur le capital restant dû."
+    }
+  ],
+  "municipal": [
+    {
+      "office": "Maire de Cannes",
+      "since": "2026-03-21",
+      "election": "https://www.cannes.com/fr/index/actualites/annee-2026/mars/seance-d-installation-du-conseil-municipal-de-cannes.html",
+      "register": "https://www.hatvp.fr/fiche-nominative/?declarant=lisnard-david",
+      "interests": [
+        {
+          "date": "2024-06-13",
+          "label": "Déclaration modificative d’intérêts · conseil départemental des Alpes-Maritimes",
+          "url": "https://www.hatvp.fr/livraison/dossiers/lisnard-david-dim29314-departement-06.pdf"
+        }
+      ],
+      "id": "lisnard",
+      "name": "David Lisnard"
+    },
+    {
+      "office": "Maire du Havre",
+      "since": "2026-03-28",
+      "election": "https://lehavre.fr/actualites/toutes-les-actualites/edouard-philippe-elu-maire-du-havre",
+      "register": "https://www.hatvp.fr/fiche-nominative/?declarant=philippe-edouard",
+      "interests": [],
+      "id": "philippe",
+      "name": "Édouard Philippe"
+    },
+    {
+      "office": "Maire de Saint-Ouen-sur-Seine",
+      "since": "2026-03-28",
+      "election": "https://www.saint-ouen.fr/municipalite/le-maire-et-les-elus/le-maire-et-ses-adjoints/",
+      "register": "https://www.hatvp.fr/fiche-nominative/?declarant=bouamrane-karim-18983",
+      "interests": [
+        {
+          "date": "2025-03-26",
+          "label": "Déclaration modificative d’intérêts · conseil départemental de la Seine-Saint-Denis",
+          "url": "https://www.hatvp.fr/livraison/dossiers/bouamrane-karim-dim30508-departement-93.pdf"
+        }
+      ],
+      "id": "bouamrane",
+      "name": "Karim Bouamrane"
+    },
+    {
+      "id": "doucet",
+      "name": "Grégory Doucet",
+      "office": "Maire de Lyon",
+      "since": "2026-03-27",
+      "election": "https://www.lyon.fr/actualite/vie-municipale/election-du-maire-et-designation-des-adjoints",
+      "register": "https://www.hatvp.fr/fiche-nominative/?declarant=doucet-gregory-19663",
+      "interests": [
+        {
+          "date": "2026-06-07",
+          "label": "Déclaration d’intérêts · mandat municipal",
+          "url": "https://www.hatvp.fr/livraison/dossiers/doucet-gregory-di36307-commune-lyon.pdf"
+        }
+      ]
+    },
+    {
+      "id": "dumoulin",
+      "name": "Éric Dumoulin",
+      "office": "Maire de Chatou",
+      "since": "2026-03-21",
+      "election": "https://www.chatou.fr/wp-content/uploads/2026/03/Liste-des-deliberations-examinees-en-seance.pdf",
+      "register": "https://www.hatvp.fr/fiche-nominative/?declarant=dumoulin-eric",
+      "interests": [
+        {
+          "date": "2026-05-13",
+          "label": "Déclaration d’intérêts · mandat municipal",
+          "url": "https://www.hatvp.fr/livraison/dossiers/dumoulin-eric-di36311-commune-chatou.pdf"
+        },
+        {
+          "date": "2026-08-18",
+          "label": "Déclaration modificative d’intérêts · mandat municipal",
+          "url": "https://www.hatvp.fr/livraison/dossiers/dumoulin-eric-dim36312-commune-chatou.pdf"
+        }
+      ]
+    },
+    {
+      "id": "koenders",
+      "name": "Nathalie Koenders",
+      "office": "Maire de Dijon",
+      "since": "2026-03-28",
+      "election": "https://www.dijon.fr/actualites/a-dijon-lelection-du-maire-aura-lieu-samedi-28-mars/",
+      "register": "https://www.hatvp.fr/fiche-nominative/?declarant=koenders-nathalie",
+      "interests": [
+        {
+          "date": "2026-04-21",
+          "label": "Déclaration d’intérêts · mandat municipal",
+          "url": "https://www.hatvp.fr/livraison/dossiers/koenders-nathalie-di36328-commune-dijon.pdf"
+        },
+        {
+          "date": "2026-07-27",
+          "label": "Déclaration modificative d’intérêts · mandat municipal",
+          "url": "https://www.hatvp.fr/livraison/dossiers/koenders-nathalie-dim36329-commune-dijon.pdf"
+        }
+      ]
+    },
+    {
+      "id": "platret",
+      "name": "Gilles Platret",
+      "office": "Maire de Chalon-sur-Saône",
+      "since": "2026-03-21",
+      "election": "https://www.chalon.fr/fileadmin/PDF/Objectif_Chalon/04_2026_OBJECTIF_CHALON_60_AVRIL_MAI_JUIN-WEB.pdf#page=9",
+      "register": "https://www.hatvp.fr/fiche-nominative/?declarant=platret-gilles",
+      "interests": []
+    },
+    {
+      "id": "lai-kane-cheong",
+      "name": "Alexandre Laï-Kane-Chéong",
+      "office": "Maire de Sainte-Suzanne (La Réunion)",
+      "since": "2026-03-28",
+      "election": "https://ville-saintesuzanne.re/document-administrat/deliberations-du-conseil-municipal-du-28-avril-2026/",
+      "register": "https://www.hatvp.fr/fiche-nominative/?declarant=lai-kane-cheong-alexandre-31546",
+      "interests": [
+        {
+          "date": "2026-05-29",
+          "label": "Déclaration d’intérêts · mandat municipal",
+          "url": "https://www.hatvp.fr/livraison/dossiers/lai-kane-cheong-alexandre-di36113-commune-sainte-suzanne.pdf"
+        },
+        {
+          "date": "2026-08-20",
+          "label": "Déclaration modificative d’intérêts · mandat municipal",
+          "url": "https://www.hatvp.fr/livraison/dossiers/lai-kane-cheong-alexandre-dim36114-commune-sainte-suzanne.pdf"
+        }
+      ]
     }
   ]
 }

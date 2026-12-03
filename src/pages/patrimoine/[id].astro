@@ -86,6 +86,11 @@ const sourceKinds = {
             ],
             ['sci', row.amounts.sci?.cents, row.amounts.sci],
             ['bank', row.amounts.bank?.cents, row.amounts.bank],
+            [
+              'lifeInsurance',
+              row.amounts.lifeInsurance?.cents,
+              row.amounts.lifeInsurance,
+            ],
           ] as const;
           return (
             <li id={row.id} class="patrimoine-record">

@@ -1,7 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
+import { candidates } from '../../lib/data';
 import {
+  datePatrimoine,
   patrimoine,
   patrimoineProfiles,
   patrimoineUrl,
@@ -12,6 +14,7 @@ const byPerson = new Map(
   patrimoineProfiles.map((person) => [person.id, person]),
 );
 const names = new Map(patrimoine.people.map(({ id, name }) => [id, name]));
+const candidateIds = new Set(candidates.map(({ id }) => id));
 const profiles = [...patrimoineProfiles].sort(
   (a, b) =>
     Number(Boolean(b.series.length)) - Number(Boolean(a.series.length)) ||
@@ -33,30 +36,11 @@ const coverage = patrimoine.elections.map((election) => ({
       .map(({ person }) => person),
   ).size,
 }));
-const municipalChecks = [
-  {
-    name: 'David Lisnard',
-    candidate: 'lisnard',
-    mandate: 'Maire de Cannes · élu par le conseil municipal le 21 mars 2026',
-    election:
-      'https://www.cannes.com/fr/index/actualites/annee-2026/mars/seance-d-installation-du-conseil-municipal-de-cannes.html',
-    register: 'https://www.hatvp.fr/fiche-nominative/?declarant=lisnard-david',
-  },
-  {
-    name: 'Édouard Philippe',
-    candidate: 'philippe',
-    mandate: 'Maire du Havre · élu par le conseil municipal le 28 mars 2026',
-    election:
-      'https://lehavre.fr/actualites/toutes-les-actualites/edouard-philippe-elu-maire-du-havre',
-    register:
-      'https://www.hatvp.fr/fiche-nominative/?declarant=philippe-edouard',
-  },
-];
 ---
 
 <Base
   title="Patrimoine déclaré des candidats"
-  description="Retrouvez les déclarations de patrimoine des présidentielles de 2017 et 2022, les évolutions par personne et les règles de publicité des mandats locaux."
+  description="Consultez les déclarations de patrimoine des présidentielles de 2017 et 2022, les archives du Journal officiel, les évolutions par personne et les sources municipales."
   section="/patrimoine/"
 >
   <div class="patrimoine-page">
@@ -205,18 +189,36 @@ const municipalChecks = [
           </p>
         </article>
       </div>
-      <h3>Deux mandats municipaux vérifiés</h3>
+      <h3>Mandats municipaux et déclarations d’intérêts</h3>
+      <p class="patrimoine-source-links">
+        <a href="https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1?resource_id=2876a346-d50c-4911-934e-19ee07b0e503">
+          Dates d’entrée en fonction · Répertoire national des élus ↗
+        </a>
+      </p>
       <ul class="patrimoine-municipal">
-        {municipalChecks.map(
-          ({ name, candidate, mandate, election, register }) => (
-            <li id={`municipales-${candidate}`}>
-              <a href={`/candidats/${candidate}/`}>
+        {patrimoine.municipal.map(
+          ({ id, name, office, since, election, register, interests }) => (
+            <li id={`municipales-${id}`}>
+              {candidateIds.has(id) ? (
+                <a href={`/candidats/${id}/`}>
+                  <strong>{name}</strong>
+                </a>
+              ) : (
                 <strong>{name}</strong>
-              </a>
-              <span>{mandate}</span>
+              )}
+              <span>
+                {office} · conseil municipal du{' '}
+                <time datetime={since}>{datePatrimoine(since)}</time>
+              </span>
               <div class="patrimoine-source-links">
-                <a href={election}>Élection par le conseil municipal ↗</a>
+                <a href={election}>Source du mandat municipal ↗</a>
                 <a href={register}>Fiche HATVP ↗</a>
+                {interests.map(({ label, date, url }) => (
+                  <a href={url}>
+                    {label} ·{' '}
+                    <time datetime={date}>{datePatrimoine(date)}</time> ↗
+                  </a>
+                ))}
               </div>
             </li>
           ),
@@ -233,8 +235,9 @@ const municipalChecks = [
       </p>
       <ul>
         <li>
-          Les montants sont ceux renseignés aux dates documentées, en euros
-          courants. Une rubrique non chiffrée reste inconnue.
+          Les montants sont présentés en euros courants. Les montants publiés en
+          francs sont convertis au taux légal de 6,55957 F pour 1 €. Une
+          rubrique non chiffrée reste inconnue.
         </li>
         <li>
           Le patrimoine net correspond à l’actif moins les dettes quand les deux

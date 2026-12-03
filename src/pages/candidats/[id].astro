@@ -23,7 +23,11 @@ import { proposalTracks, financingMaps } from '../../lib/proposal-data';
 import { voteCasePath } from '../../lib/legislative-votes.mjs';
 import { voteCases } from '../../lib/votes-data';
 import { questions } from '../../lib/questions';
-import { patrimoineProfiles, patrimoineUrl } from '../../lib/patrimoine.mjs';
+import {
+  patrimoine,
+  patrimoineProfiles,
+  patrimoineUrl,
+} from '../../lib/patrimoine.mjs';
 import '../../styles/candidates.css';
 export function getStaticPaths() {
   return candidates.map((candidate) => ({
@@ -35,7 +39,9 @@ const { candidate } = Astro.props;
 const patrimoineProfile = patrimoineProfiles.find(
   ({ id }) => id === candidate.id,
 );
-const municipalPatrimoine = ['lisnard', 'philippe'].includes(candidate.id);
+const municipalPatrimoine = patrimoine.municipal.some(
+  ({ id }) => id === candidate.id,
+);
 const briefs = (await campaignBriefs()).filter((b) =>
   b.event.candidates.includes(candidate.id),
 );
@@ -173,10 +179,8 @@ const candidateQuestions = questions.filter(
     {patrimoineProfile && (
       <a href={patrimoineUrl(patrimoineProfile.id)}>Patrimoine déclaré</a>
     )}
-    {municipalPatrimoine && !patrimoineProfile && (
-      <a href={`/patrimoine/#municipales-${candidate.id}`}>
-        Déclarations du mandat municipal
-      </a>
+    {municipalPatrimoine && (
+      <a href={`/patrimoine/#municipales-${candidate.id}`}>Mandat municipal</a>
     )}
     {programmeReviews.length > 0 && (
       <a href="#programme-lecture">Relecture du programme</a>
