@@ -7,7 +7,7 @@ import { economicScenarios } from '../../../lib/economic-scenarios';
 
 <Base
   title="Scénarios économiques"
-  description="Comparez l’effet des propositions sur l’électricité, la CSG et les retraites. Retrouvez les hypothèses, les limites et les sources."
+  description="Comparez les trajectoires de dette publique, le barème de l’impôt, le solde public et les propositions sur l’électricité, la CSG et les retraites."
   section="/economie/"
   lastModified="2026-12-03"
 >
@@ -18,7 +18,7 @@ import { economicScenarios } from '../../../lib/economic-scenarios';
   </nav>
   <EconomicScenario
     title="Scénarios économiques"
-    description="Comparez les propositions sur un même cas. Suivez le calcul, les conditions d’application et les effets à vérifier."
+    description="Testez une trajectoire de dette, un changement de barème fiscal ou une proposition de campagne. Chaque scénario indique sa référence, ses hypothèses et ses sources."
   >
     <ul class="scenario-directory" aria-label="Choisir un scénario">
       {economicScenarios.map((scenario) => (
@@ -33,6 +33,22 @@ import { economicScenarios } from '../../../lib/economic-scenarios';
         </li>
       ))}
     </ul>
+    <section class="scenario-figure" aria-labelledby="scenario-programmes">
+      <h2 id="scenario-programmes">
+        Relier un scénario à une mesure de campagne
+      </h2>
+      <p>
+        Un montant annoncé peut correspondre à une économie annuelle, à une
+        recette ponctuelle ou à une enveloppe sur plusieurs années. Vérifiez la
+        période et le financement avant de reporter ce montant dans un calcul de
+        solde public ou de dette.
+      </p>
+      <nav class="scenario-navigation" aria-label="Sources des propositions">
+        <a href="/budget-programmes/">Chiffrages des programmes</a>
+        <a href="/themes/fiscalite/">Propositions fiscales</a>
+        <a href="/economie/finances-publiques/">Comptes publics de référence</a>
+      </nav>
+    </section>
     <section class="scenario-figure" aria-labelledby="scenario-method">
       <h2 id="scenario-method">Comment lire les résultats</h2>
       <dl class="scenario-methods">
@@ -118,6 +134,9 @@ import { economicScenarios } from '../../../lib/economic-scenarios';
   }
   .scenario-directory a :global(.icon) {
     flex: none;
+  }
+  .scenario-figure + .scenario-figure {
+    margin-block-start: 1rem;
   }
   .scenario-methods > div {
     padding-block-start: 0.5rem;

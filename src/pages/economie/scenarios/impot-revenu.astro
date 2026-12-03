@@ -1,0 +1,352 @@
+---
+import EconomicScenario from '../../../components/EconomicScenario.astro';
+import Base from '../../../layouts/Base.astro';
+import { euro } from '../../../lib/csg-paie.mjs';
+import {
+  compareIncomeTax,
+  incomeBrackets,
+  incomeTaxExamples,
+  incomeTaxLimit,
+  incomeTaxScenarios,
+  initialTaxableIncome,
+} from '../../../lib/income-tax-scenario.mjs';
+
+const title = 'Impôt sur le revenu et indexation du barème';
+const description =
+  'Comparez le gel des tranches et leur revalorisation pour une personne seule, à revenu net imposable identique.';
+const sources = {
+  brackets:
+    'https://bofip.impots.gouv.fr/bofip/2491-PGP.html/identifiant=BOI-IR-LIQ-20-10-20260407',
+  previous:
+    'https://bofip.impots.gouv.fr/bofip/2491-PGP.html/identifiant=BOI-IR-LIQ-20-10-20250414',
+  discount:
+    'https://bofip.impots.gouv.fr/bofip/2495-PGP.html/identifiant=BOI-IR-LIQ-20-20-30-20260407',
+  rounding:
+    'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006312658',
+  public: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F1419',
+  officialSimulator:
+    'https://www.service-public.gouv.fr/particuliers/vosdroits/R2740',
+};
+const initial = compareIncomeTax(initialTaxableIncome);
+const exampleRows = incomeTaxExamples.map((income) => ({
+  income,
+  amounts: compareIncomeTax(income),
+}));
+const money = (value: number) => euro(value * 100);
+const delta = (value: number) =>
+  value === 0
+    ? 'Aucun écart'
+    : (value > 0 ? '+' : '−') + money(Math.abs(value));
+---
+
+<Base {title} {description} section="/economie/">
+  <EconomicScenario topic="impot-revenu" {title} {description}>
+    <Fragment slot="reference">
+      <span>Impôt 2026 sur les revenus de 2025</span>
+      <strong class="scenario-number">+0,9 %</strong>
+      <span>Revalorisation des seuils votée dans la loi de finances</span>
+    </Fragment>
+
+    <div class="scenario-columns">
+      <section class="scenario-controls" aria-labelledby="tax-controls-title">
+        <h2 id="tax-controls-title">Revenu du foyer</h2>
+        <p id="tax-scope">
+          Une personne seule domiciliée fiscalement en France métropolitaine,
+          sans enfant et avec une part fiscale. Saisissez le montant annuel
+          après les déductions et abattements applicables.
+        </p>
+        <form id="tax-scenario-form" hidden>
+          <label for="taxable-income">Revenu net imposable 2025 (€)</label>
+          <div class="tax-form-controls">
+            <input
+              id="taxable-income"
+              type="number"
+              inputmode="numeric"
+              min="0"
+              max={incomeTaxLimit}
+              step="1"
+              value={initialTaxableIncome}
+              required
+              aria-describedby="tax-scope tax-range"
+            />
+            <button type="submit">Comparer</button>
+          </div>
+          <p id="tax-range">
+            De 0 à {money(incomeTaxLimit)}, en euros entiers.
+          </p>
+        </form>
+        <noscript>
+          <p>
+            Les montants ci-contre sont calculés pour{' '}
+            {money(initialTaxableIncome)}.
+          </p>
+        </noscript>
+      </section>
+
+      <section class="scenario-results" aria-labelledby="tax-comparison-title">
+        <h2 id="tax-comparison-title">Impôt annuel estimé</h2>
+        <p id="tax-comparison-income">
+          Pour {money(initialTaxableIncome)} de revenu net imposable
+        </p>
+        <dl class="tax-results">
+          {incomeTaxScenarios.map(({ key, title, detail }, index) => {
+            const amount = initial[index];
+            return (
+              <div class="tax-result" data-tax-result={key}>
+                <dt>
+                  <strong>{title}</strong>
+                  <small>{detail}</small>
+                </dt>
+                <dd>
+                  <strong class="scenario-number" data-tax-amount>
+                    {money(amount.collectible)}
+                  </strong>
+                  {index !== 0 && (
+                    <small data-tax-delta>
+                      {delta(amount.collectible - initial[0].collectible)} par
+                      rapport au barème voté
+                    </small>
+                  )}
+                </dd>
+              </div>
+            );
+          })}
+        </dl>
+        <p class="tax-scope-note">
+          Montant annuel après décote et seuil de recouvrement. Le calcul
+          suppose l’absence de réductions et de crédits d’impôt. Il couvre
+          uniquement l’impôt au barème, hors contributions spécifiques et
+          prélèvements sociaux.
+        </p>
+        <p id="tax-announcement" class="sr-only" role="status"></p>
+      </section>
+    </div>
+
+    <aside class="scenario-effect" aria-labelledby="tax-what-changes">
+      <h2 id="tax-what-changes">Ce que change l’indexation</h2>
+      <p>
+        Relever les seuils retarde le passage d’une fraction du revenu à une
+        tranche plus imposée. Les deux hypothèses partent des seuils des revenus
+        de 2024. Le gel les conserve. L’indexation à 2 % les relève et les
+        arrondit à l’euro. Les taux, les règles de décote et le seuil de
+        recouvrement de 2026 s’appliquent dans les trois calculs.
+      </p>
+    </aside>
+
+    <section class="scenario-detail" aria-labelledby="tax-examples-title">
+      <h2 id="tax-examples-title">Exemples pour une part fiscale</h2>
+      <table class="tax-table tax-examples">
+        <caption class="sr-only">
+          Impôt annuel estimé selon le revenu et les seuils des tranches
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Revenu imposable</th>
+            <th scope="col">Barème voté</th>
+            <th scope="col">Gel</th>
+            <th scope="col">+2 %</th>
+          </tr>
+        </thead>
+        <tbody>
+          {exampleRows.map(({ income, amounts }) => (
+            <tr>
+              <th scope="row">{money(income)}</th>
+              {amounts.map(({ collectible }) => (
+                <td>{money(collectible)}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="scenario-detail" aria-labelledby="tax-brackets-title">
+      <h2 id="tax-brackets-title">Barème voté en 2026</h2>
+      <table class="tax-table">
+        <caption class="sr-only">
+          Tranches des revenus 2025 pour une part fiscale
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Fraction du revenu</th>
+            <th scope="col">Taux</th>
+          </tr>
+        </thead>
+        <tbody>
+          {incomeBrackets.map(([upper, rate], index) => (
+            <tr>
+              <th scope="row">
+                {index === 0
+                  ? 'Jusqu’à ' + money(upper)
+                  : upper === Infinity
+                    ? 'Plus de ' + money(incomeBrackets[index - 1][0])
+                    : 'De ' +
+                      money(incomeBrackets[index - 1][0] + 1) +
+                      ' à ' +
+                      money(upper)}
+              </th>
+              <td>{rate} %</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p>
+        À {money(30_000)} de revenu imposable, seules les sommes au-dessus de
+        {money(29_579)} sont taxées à 30 %. Le calcul donne {euro(210_399)}
+        d’impôt brut, arrondi à {money(2_104)}.
+        <a href={sources.public}>Exemple de Service Public</a>
+      </p>
+    </section>
+
+    <details class="scenario-detail">
+      <summary>Sources et méthode du calcul</summary>
+      <p>
+        Les seuils applicables aux revenus de 2025 et leur revalorisation de 0,9
+        % proviennent du
+        <a href={sources.brackets}>BOFiP du 7 avril 2026</a>. Les seuils
+        utilisés pour illustrer le gel et l’indexation à 2 % sont ceux du
+        <a href={sources.previous}>BOFiP du 14 avril 2025</a>.
+      </p>
+      <p>
+        Chaque taux s’applique à sa tranche. L’impôt brut et la décote sont
+        arrondis à l’euro. Pour une personne seule, la décote correspond à la
+        différence positive entre 897 € et 45,25 % de l’impôt brut, dans la
+        limite de cet impôt. Une cotisation inférieure à 61 € avant crédits
+        d’impôt est dispensée de recouvrement. Par exemple, avec {money(17_370)}
+        de revenu imposable et le barème voté, la cotisation après décote est de{' '}
+        {money(25)} et le montant mis en recouvrement de {money(0)}.
+        <a href={sources.discount}>Règles de la décote</a> ·
+        <a href={sources.rounding}>Article 1657 du code général des impôts</a>
+      </p>
+    </details>
+    <p>
+      <a href="/economie/simulateurs/impot-sur-le-revenu/">
+        Calculer l’impôt brut au barème pour une ou deux parts
+      </a>{' '}
+      ·
+      <a href={sources.officialSimulator}>
+        Simulateur officiel des Finances publiques
+      </a>
+    </p>
+  </EconomicScenario>
+</Base>
+
+<script>
+  import { euro } from '../../../lib/csg-paie.mjs';
+  import { compareIncomeTax } from '../../../lib/income-tax-scenario.mjs';
+
+  const form = document.querySelector<HTMLFormElement>('#tax-scenario-form');
+  const input = document.querySelector<HTMLInputElement>('#taxable-income');
+  const incomeLabel = document.getElementById('tax-comparison-income');
+  const announcement = document.getElementById('tax-announcement');
+  const rows = [...document.querySelectorAll<HTMLElement>('[data-tax-result]')];
+  const money = (value: number) => euro(value * 100);
+
+  if (form && input && incomeLabel && announcement) {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!input.validity.valid) return;
+      const results = compareIncomeTax(input.valueAsNumber);
+      const income = money(input.valueAsNumber);
+      for (const [index, result] of results.entries()) {
+        const row = rows[index];
+        const amount = row?.querySelector('[data-tax-amount]');
+        const delta = row?.querySelector('[data-tax-delta]');
+        if (amount) amount.textContent = money(result.collectible);
+        if (delta) {
+          const difference = result.collectible - results[0].collectible;
+          const sign = difference > 0 ? '+' : '−';
+          delta.textContent =
+            (difference === 0
+              ? 'Aucun écart'
+              : sign + money(Math.abs(difference))) +
+            ' par rapport au barème voté';
+        }
+      }
+      incomeLabel.textContent = 'Pour ' + income + ' de revenu net imposable';
+      announcement.textContent =
+        'Pour ' +
+        income +
+        '. Barème voté ' +
+        money(results[0].collectible) +
+        ', gel ' +
+        money(results[1].collectible) +
+        ', indexation de 2 % ' +
+        money(results[2].collectible) +
+        '.';
+    });
+    form.hidden = false;
+  }
+</script>
+
+<style>
+  .tax-form-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-block-start: 0.3rem;
+  }
+
+  .tax-form-controls input {
+    inline-size: 9rem;
+  }
+
+  .tax-form-controls button {
+    min-block-size: var(--target-size, 2.75rem);
+  }
+
+  #tax-range,
+  .tax-scope-note,
+  .tax-result small {
+    color: var(--scenario-muted);
+    font-size: 0.88rem;
+  }
+
+  .tax-results {
+    margin-block: 0.65rem;
+    border-block-start: 1px solid var(--scenario-line);
+  }
+
+  .tax-result {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.5rem;
+    padding-block: 0.55rem;
+    border-block-end: 1px solid var(--scenario-line);
+  }
+
+  .tax-result small {
+    display: block;
+  }
+
+  .tax-result dd {
+    margin: 0;
+    text-align: end;
+    overflow-wrap: anywhere;
+  }
+
+  .tax-result .scenario-number {
+    font-size: clamp(1.05rem, 3vw, 1.4rem);
+  }
+
+  .tax-table {
+    inline-size: 100%;
+    max-inline-size: 42rem;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tax-table :is(th, td) {
+    padding: 0.45rem 0.25rem;
+    border-block-end: 1px solid var(--scenario-line);
+    text-align: start;
+  }
+
+  .tax-table :is(th, td):not(:first-child) {
+    text-align: end;
+  }
+
+  .tax-examples {
+    font-size: clamp(0.82rem, 2.8vw, 1rem);
+  }
+</style>
