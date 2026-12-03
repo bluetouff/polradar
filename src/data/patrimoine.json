@@ -1,0 +1,951 @@
+{
+  "people": [
+    {
+      "id": "arthaud",
+      "name": "Nathalie Arthaud"
+    },
+    {
+      "id": "asselineau",
+      "name": "François Asselineau"
+    },
+    {
+      "id": "cheminade",
+      "name": "Jacques Cheminade"
+    },
+    {
+      "id": "chirac",
+      "name": "Jacques Chirac"
+    },
+    {
+      "id": "dupont-aignan",
+      "name": "Nicolas Dupont-Aignan"
+    },
+    {
+      "id": "fillon",
+      "name": "François Fillon"
+    },
+    {
+      "id": "hamon",
+      "name": "Benoît Hamon"
+    },
+    {
+      "id": "hidalgo",
+      "name": "Anne Hidalgo"
+    },
+    {
+      "id": "hollande",
+      "name": "François Hollande"
+    },
+    {
+      "id": "jadot",
+      "name": "Yannick Jadot"
+    },
+    {
+      "id": "lassalle",
+      "name": "Jean Lassalle"
+    },
+    {
+      "id": "lecornu",
+      "name": "Sébastien Lecornu"
+    },
+    {
+      "id": "lepen",
+      "name": "Marine Le Pen"
+    },
+    {
+      "id": "macron",
+      "name": "Emmanuel Macron"
+    },
+    {
+      "id": "melenchon",
+      "name": "Jean-Luc Mélenchon"
+    },
+    {
+      "id": "pecresse",
+      "name": "Valérie Pécresse"
+    },
+    {
+      "id": "poutou",
+      "name": "Philippe Poutou"
+    },
+    {
+      "id": "roussel",
+      "name": "Fabien Roussel"
+    },
+    {
+      "id": "sarkozy",
+      "name": "Nicolas Sarkozy"
+    },
+    {
+      "id": "zemmour",
+      "name": "Éric Zemmour"
+    }
+  ],
+  "elections": [
+    {
+      "year": 2017,
+      "candidates": [
+        "dupont-aignan",
+        "lepen",
+        "macron",
+        "hamon",
+        "arthaud",
+        "poutou",
+        "cheminade",
+        "lassalle",
+        "melenchon",
+        "asselineau",
+        "fillon"
+      ],
+      "listUrl": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000034228036",
+      "publicationUrl": "https://www.hatvp.fr/presse/declarations-de-patrimoine-des-candidats-a-lelection-presidentielle/"
+    },
+    {
+      "year": 2022,
+      "candidates": [
+        "arthaud",
+        "roussel",
+        "macron",
+        "lassalle",
+        "lepen",
+        "zemmour",
+        "melenchon",
+        "hidalgo",
+        "jadot",
+        "pecresse",
+        "poutou",
+        "dupont-aignan"
+      ],
+      "listUrl": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000045309532",
+      "publicationUrl": "https://www.hatvp.fr/rapports_activite/rapport_2022/pdf/HATVP-RA2022-pages.pdf#page=69"
+    }
+  ],
+  "declarations": [
+    {
+      "id": "arthaud-presidentielle-2017",
+      "person": "arthaud",
+      "label": "Candidature à la présidentielle de 2017",
+      "referenceDate": "2017-01-01",
+      "source": {
+        "url": "https://web.archive.org/web/20170323134844id_/http://www.hatvp.fr/wordpress/wp-content/uploads/2017/03/HATVP_dec_pres_2017_Arthaud.pdf",
+        "label": "Formulaire patrimonial de la présidentielle 2017",
+        "kind": "archive-hatvp"
+      },
+      "amounts": {
+        "property": {
+          "cents": 12435000,
+          "passage": "Rubrique I p. 1 : bien évalué à 248 700 euros, acquis à deux à parts égales. Calcul Polradar de la moitié de la valeur déclarée."
+        },
+        "bank": {
+          "cents": 847094,
+          "passage": "Rubrique IV p. 2 : somme des quatre soldes déclarés au 8 mars 2017."
+        }
+      },
+      "comparable": ["property"],
+      "election": 2017,
+      "note": "Le formulaire de 2017 chiffre le bien entier et précise une détention à 50 %. Celui de 2022 chiffre directement la part détenue. Les soldes bancaires de 2017 sont arrêtés au 8 mars et ne sont pas inclus dans la courbe."
+    },
+    {
+      "id": "arthaud-presidentielle-2022",
+      "person": "arthaud",
+      "label": "Candidature à la présidentielle de 2022",
+      "referenceDate": "2022-01-01",
+      "source": {
+        "url": "https://web.archive.org/web/20220308160703id_/https://www.hatvp.fr/wordpress/wp-content/uploads/2022/03/DSP-Arthaud.pdf",
+        "label": "Formulaire patrimonial de la présidentielle 2022",
+        "kind": "archive-hatvp"
+      },
+      "amounts": {
+        "property": {
+          "cents": 17760000,
+          "passage": "Rubrique I, p. 3, valeur de la part de 50 % telle que déclarée."
+        },
+        "bank": {
+          "cents": 3778800,
+          "passage": "Rubrique VI, p. 6 du PDF. Somme des quatre soldes renseignés (7 048 + 2 175 + 13 783 + 14 782 €)."
+        },
+        "debts": {
+          "cents": 0,
+          "passage": "Rubrique XII, p. 9 du PDF. Mention « Néant »."
+        }
+      },
+      "comparable": ["property"],
+      "election": 2022,
+      "note": "La rubrique immobilière reprend les valeurs déclarées des parts détenues. Elle exclut les parts de SCI et les autres actifs.",
+      "published": "2022-03-08"
+    },
+    {
+      "id": "asselineau-presidentielle-2017",
+      "person": "asselineau",
+      "label": "Candidature à la présidentielle de 2017",
+      "referenceDate": "2017-01-01",
+      "source": {
+        "url": "https://web.archive.org/web/20170323140304id_/http://www.hatvp.fr/wordpress/wp-content/uploads/2017/03/HATVP_dec_pres_2017_Asselineau.pdf",
+        "label": "Formulaire patrimonial de la présidentielle 2017",
+        "kind": "archive-hatvp"
+      },
+      "amounts": {
+        "property": {
+          "cents": 134100000,
+          "passage": "Biens immobiliers, p. 1–2 : somme des cinq valeurs des droits détenus, dont deux quotes-parts chiffrées dans la déclaration."
+        }
+      },
+      "comparable": [],
+      "election": 2017
+    },
+    {
+      "id": "cheminade-presidentielle-2017",
+      "person": "cheminade",
+      "label": "Candidature à la présidentielle de 2017",
+      "referenceDate": "2017-01-01",
+      "source": {
+        "url": "https://web.archive.org/web/20170323140501id_/http://www.hatvp.fr/wordpress/wp-content/uploads/2017/03/HATVP_dec_pres_2017_Cheminade.pdf",
+        "label": "Formulaire patrimonial de la présidentielle 2017",
+        "kind": "archive-hatvp"
+      },
+      "amounts": {
+        "property": {
+          "cents": 42070000,
+          "passage": "Rubrique I p. 3 : valeur vénale inscrite pour le bien commun."
+        }
+      },
+      "comparable": [],
+      "election": 2017
+    },
+    {
+      "id": "chirac-fin-mandat-2007",
+      "person": "chirac",
+      "label": "Fin du mandat présidentiel",
+      "referenceDate": "2007-04-02",
+      "source": {
+        "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000241635",
+        "label": "Journal officiel",
+        "kind": "officielle"
+      },
+      "amounts": {
+        "property": {
+          "cents": 56000000,
+          "passage": "Rubrique I, somme des biens immobiliers déclarés."
+        },
+        "bank": {
+          "cents": 7414065,
+          "passage": "Rubrique IV, liquidités déclarées."
+        }
+      },
+      "comparable": ["property", "bank"],
+      "dateKind": "signature",
+      "note": "La première note du document indique qu’un bien est sorti du patrimoine par donation.",
+      "published": "2007-04-24"
+    },
+    {
+      "id": "chirac-presidente-2002",
+      "person": "chirac",
+      "label": "Candidature à la présidentielle de 2002",
+      "referenceDate": "2002-03-25",
+      "source": {
+        "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000778974",
+        "label": "Journal officiel",
+        "kind": "officielle"
+      },
+      "amounts": {
+        "property": {
+          "cents": 89380900,
+          "passage": "Rubrique I, somme des biens immobiliers déclarés."
+        },
+        "bank": {
+          "cents": 5146634,
+          "passage": "Rubrique IV, liquidités déclarées."
+        }
+      },
+      "comparable": ["property", "bank"],
+      "dateKind": "signature",
+      "note": "Les déclarations de 2002 et de 2007 indiquent le même régime matrimonial. La rubrique IV couvre les liquidités déclarées.",
+      "published": "2002-05-10"
+    },
+    {
+      "id": "dupont-aignan-presidentielle-2017",
+      "person": "dupont-aignan",
+      "label": "Candidature à la présidentielle de 2017",
+      "referenceDate": "2017-01-01",
+      "source": {
+        "url": "https://web.archive.org/web/20170323133704id_/http://www.hatvp.fr/wordpress/wp-content/uploads/2017/03/HATVP_dec_pres_2017_Dupont-Aignan.pdf",
+        "label": "Formulaire patrimonial de la présidentielle 2017",
+        "kind": "archive-hatvp"
+      },
+      "amounts": {
+        "property": {
+          "cents": 232900000,
+          "passage": "Rubrique I p. 3–4 : somme des sept valeurs vénales inscrites. Les quotes-parts ne sont pas renseignées séparément."
+        },
+        "communityProperty": {
+          "cents": 155500000,
+          "passage": "Rubrique I, p. 3–4, somme des deux biens en pleine propriété indiqués comme communs."
+        }
+      },
+      "comparable": ["communityProperty"],
+      "election": 2017,
+      "note": "Valeurs inscrites pour les biens communs et la nue-propriété. Quotes-parts laissées vides dans la déclaration de 2017. Le formulaire de 2022 indique des valeurs de parts. La comparaison de l’immobilier entre les deux dates reste indéterminée."
+    },
+    {
+      "id": "dupont-aignan-presidentielle-2022",
+      "person": "dupont-aignan",
+      "label": "Candidature à la présidentielle de 2022",
+      "referenceDate": "2022-01-01",
+      "source": {
+        "url": "https://web.archive.org/web/20220308160608id_/https://www.hatvp.fr/wordpress/wp-content/uploads/2022/03/DSP-Dupont-Aignan.pdf",
+        "label": "Formulaire patrimonial de la présidentielle 2022",
+        "kind": "archive-hatvp"
+      },
+      "amounts": {
+        "property": {
+          "cents": 216500000,
+          "passage": "Rubrique I, p. 3–4, somme des quatre valeurs déclarées."
+        },
+        "bank": {
+          "cents": 2681300,
+          "passage": "Rubrique VI, pp. 7–8 du PDF. Somme des sept soldes renseignés (−1 332 + 351 + 633 + 23 027 + 37 + 2 065 + 2 032 €), découvert inclus."
+        },
+        "debts": {
+          "cents": 19354300,
+          "passage": "Rubrique XII, pp. 11–12 du PDF. Somme des deux montants restant à rembourser (189 881 + 3 662 €)."
+        },
+        "communityProperty": {
+          "cents": 170000000,
+          "passage": "Rubrique I, p. 3–4, somme des deux biens indiqués comme biens de la communauté."
+        }
+      },
+      "comparable": ["property", "communityProperty"],
+      "election": 2022,
+      "note": "La rubrique immobilière reprend les valeurs déclarées des parts détenues. Elle exclut les parts de SCI et les autres actifs.",
+      "published": "2022-03-08"
+    },
+    {
+      "id": "fillon-presidentielle-2017",
+      "person": "fillon",
+      "label": "Candidature à la présidentielle de 2017",
+      "referenceDate": "2017-01-01",
+      "source": {
+        "url": "https://web.archive.org/web/20170323140246id_/http://www.hatvp.fr/wordpress/wp-content/uploads/2017/03/HATVP_dec_pres_2017_Fillon.pdf",
+        "label": "Formulaire patrimonial de la présidentielle 2017",
+        "kind": "archive-hatvp"
+      },
+      "amounts": {
+        "property": {
+          "cents": 92530000,
+          "passage": "Rubrique I p. 3 : somme des trois valeurs inscrites, dont deux droits en nue-propriété."
+        }
+      },
+      "comparable": [],
+      "election": 2017,
+      "note": "Somme des valeurs portées au formulaire. Application des quotes-parts incertaine pour les droits en nue-propriété."
+    },
+    {
+      "id": "hamon-presidentielle-2017",
+      "person": "hamon",
+      "label": "Candidature à la présidentielle de 2017",
+      "referenceDate": "2017-01-01",
+      "source": {
+        "url": "https://web.archive.org/web/20170323140423id_/http://www.hatvp.fr/wordpress/wp-content/uploads/2017/03/HATVP_dec_pres_2017_Hamon.pdf",
+        "label": "Formulaire patrimonial de la présidentielle 2017",
+        "kind": "archive-hatvp"
+      },
+      "amounts": {},
+      "comparable": [],
+      "election": 2017,
+      "note": "La valeur inscrite pour un bien détenu à 46,14 % correspond aussi au prix d’acquisition indiqué. La valeur de la part reste indéterminée."
+    },
+    {
+      "id": "hidalgo-presidentielle-2022",
+      "person": "hidalgo",
+      "label": "Candidature à la présidentielle de 2022",
+      "referenceDate": "2022-01-01",
+      "source": {
+        "url": "https://web.archive.org/web/20220308160608id_/https://www.hatvp.fr/wordpress/wp-content/uploads/2022/03/DSP-Hidalgo.pdf",
+        "label": "Formulaire patrimonial de la présidentielle 2022",
+        "kind": "archive-hatvp"
+      },
+      "amounts": {
+        "property": {
+          "cents": 72166300,
+          "passage": "Rubrique I, p. 3, somme des valeurs des deux parts."
+        },
+        "bank": {
+          "cents": 6092700,
+          "passage": "Rubrique VI, p. 6 du PDF. Somme des cinq quotes-parts indiquées dans le tableau. Les soldes se réfèrent au 31 décembre 2021, au 1er janvier et au 17 janvier 2022."
+        },
+        "debts": {
+          "cents": 20762800,
+          "passage": "Rubrique XII, p. 9 du PDF. Un seul capital restant dû. Le formulaire précise le montant pour la quote-part déclarée."
+        }
+      },
+      "comparable": [],
+      "election": 2022,
+      "note": "La note de la déclaration rattache une des valeurs à une estimation datée du 21 février 2022. La rubrique des comptes donne également plusieurs dates de solde."
+    },
+    {
+      "id": "hollande-fin-mandat-2017",
+      "person": "hollande",
+      "label": "Fin du mandat présidentiel",
+      "referenceDate": "2017-06-14",
+      "source": {
+        "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000034944642",
+        "label": "Journal officiel",
+        "kind": "officielle"
+      },
+      "amounts": {
+        "bank": {
+          "cents": 513827,
+          "passage": "Rubrique VI, somme des soldes déclarés hors assurance-vie."
+        },
+        "debts": {
+          "cents": 28825670,
+          "passage": "Rubrique XII, sommes restant à rembourser."
+        }
+      },
+      "comparable": ["bank"],
+      "dateKind": "signature",
+      "published": "2017-06-16",
+      "note": "Les différences de périmètre sur la nue-propriété et les meubles limitent la comparaison aux catégories homogènes."
+    },
+    {
+      "id": "hollande-presidentielle-2012",
+      "person": "hollande",
+      "label": "Candidature à la présidentielle de 2012",
+      "referenceDate": "2012-03-15",
+      "source": {
+        "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000025844022",
+        "label": "Journal officiel",
+        "kind": "officielle"
+      },
+      "amounts": {
+        "bank": {
+          "cents": 825958,
+          "passage": "Rubrique IV, somme des soldes déclarés hors assurance-vie."
+        },
+        "debts": {
+          "cents": 25529435,
+          "passage": "Rubrique XI, sommes restant à rembourser."
+        }
+      },
+      "comparable": ["bank"],
+      "dateKind": "signature",
+      "published": "2012-05-11",
+      "note": "Une observation décrit le traitement de la nue-propriété. La comparaison porte sur les comptes et livrets déclarés."
+    },
+    {
+      "id": "jadot-presidentielle-2022",
+      "person": "jadot",
+      "label": "Candidature à la présidentielle de 2022",
+      "referenceDate": "2022-01-01",
+      "source": {
+        "url": "https://web.archive.org/web/20220308160642id_/https://www.hatvp.fr/wordpress/wp-content/uploads/2022/03/DSP-Jadot.pdf",
+        "label": "Formulaire patrimonial de la présidentielle 2022",
+        "kind": "archive-hatvp"
+      },
+      "amounts": {
+        "property": {
+          "cents": 0,
+          "passage": "Rubrique I, p. 3, mention « Néant »."
+        },
+        "bank": {
+          "cents": 33773000,
+          "passage": "Rubrique VI, pp. 6–7 du PDF. Somme des cinq soldes renseignés."
+        },
+        "debts": {
+          "cents": 0,
+          "passage": "Rubrique XII, p. 10 du PDF. Mention « Néant »."
+        }
+      },
+      "comparable": ["property"],
+      "election": 2022,
+      "note": "La rubrique immobilière reprend les valeurs déclarées des parts détenues. Elle exclut les parts de SCI et les autres actifs."
+    },
+    {
+      "id": "lassalle-presidentielle-2017",
+      "person": "lassalle",
+      "label": "Candidature à la présidentielle de 2017",
+      "referenceDate": "2017-01-01",
+      "source": {
+        "url": "https://web.archive.org/web/20170323140606id_/http://www.hatvp.fr/wordpress/wp-content/uploads/2017/03/HATVP_dec_pres_2017_Lassalle.pdf",
+        "label": "Formulaire patrimonial de la présidentielle 2017",
+        "kind": "archive-hatvp"
+      },
+      "amounts": {
+        "property": {
+          "cents": 70500000,
+          "passage": "Rubrique I p. 3 : somme des quatre valeurs vénales inscrites. Le formulaire mentionne des biens communs à 50 %."
+        }
+      },
+      "comparable": [],
+      "election": 2017,
+      "note": "Somme des valeurs vénales inscrites. La déclaration de 2022 comporte une valorisation et une quote-part difficiles à rapprocher ; aucune courbe n’est établie."
+    },
+    {
+      "id": "lassalle-presidentielle-2022",
+      "person": "lassalle",
+      "label": "Candidature à la présidentielle de 2022",
+      "referenceDate": "2022-01-01",
+      "source": {
+        "url": "https://web.archive.org/web/20220327180648id_/https://www.hatvp.fr/wordpress/wp-content/uploads/2022/03/DSP-Lassalle.pdf",
+        "label": "Formulaire patrimonial de la présidentielle 2022",
+        "kind": "archive-hatvp"
+      },
+      "amounts": {
+        "bank": {
+          "cents": 3262700,
+          "passage": "Rubrique VI, pp. 7–8 du PDF. Somme des huit soldes renseignés, dont un nul."
+        },
+        "debts": {
+          "cents": 20263200,
+          "passage": "Rubrique XII, pp. 11–12 du PDF. Somme des cinq capitaux restant dus."
+        }
+      },
+      "comparable": [],
+      "election": 2022,
+      "note": "Une ligne de la rubrique I associe une valeur à une quote-part de 0 %. Le registre laisse le total immobilier indéterminé."
+    },
+    {
+      "id": "lecornu-gouvernement-2025-11",
+      "person": "lecornu",
+      "label": "Déclaration du Premier ministre",
+      "referenceDate": "2025-11-13",
+      "source": {
+        "url": "https://www.hatvp.fr/livraison/dossiers/lecornu-sebastien-dsp34791-gouvernement.pdf",
+        "label": "Formulaire publié par la HATVP",
+        "kind": "officielle"
+      },
+      "amounts": {
+        "assets": {
+          "cents": 103571200,
+          "passage": "Rubriques d’actifs, p. 2–5. Les soldes positifs sont dans l’actif."
+        },
+        "debts": {
+          "cents": 57390300,
+          "passage": "Capital restant dû, p. 6."
+        },
+        "bank": {
+          "cents": 792000,
+          "passage": "Rubrique des comptes et produits d’épargne, p. 4, soldes positifs."
+        }
+      },
+      "comparable": ["net"],
+      "dateKind": "signature",
+      "note": "Déclaration au titre de fonctions gouvernementales. Les trois états portent sur les biens propres et se comparent aux dates de signature."
+    },
+    {
+      "id": "lecornu-gouvernement-2026-02",
+      "person": "lecornu",
+      "label": "Déclaration modificative du Premier ministre",
+      "referenceDate": "2026-02-27",
+      "source": {
+        "url": "https://www.hatvp.fr/livraison/dossiers/lecornu-sebastien-dspm34792-gouvernement.pdf",
+        "label": "Formulaire publié par la HATVP",
+        "kind": "officielle"
+      },
+      "amounts": {
+        "assets": {
+          "cents": 104495800,
+          "passage": "Rubriques d’actifs, p. 2–5. Les soldes positifs sont dans l’actif."
+        },
+        "debts": {
+          "cents": 56493100,
+          "passage": "Capital restant dû, p. 6, augmenté du découvert de 559 €, p. 4."
+        },
+        "bank": {
+          "cents": 1716000,
+          "passage": "Rubrique des comptes et produits d’épargne, p. 4, soldes positifs."
+        }
+      },
+      "comparable": ["net"],
+      "dateKind": "signature",
+      "note": "Déclaration au titre de fonctions gouvernementales. Les trois états portent sur les biens propres et se comparent aux dates de signature."
+    },
+    {
+      "id": "lecornu-gouvernement-2026-06",
+      "person": "lecornu",
+      "label": "Déclaration modificative du Premier ministre",
+      "referenceDate": "2026-06-04",
+      "source": {
+        "url": "https://www.hatvp.fr/livraison/dossiers/lecornu-sebastien-dspm35256-gouvernement.pdf",
+        "label": "Formulaire publié par la HATVP",
+        "kind": "officielle"
+      },
+      "amounts": {
+        "assets": {
+          "cents": 104630500,
+          "passage": "Rubriques d’actifs, p. 2–5. Les soldes positifs sont dans l’actif."
+        },
+        "debts": {
+          "cents": 55535800,
+          "passage": "Capital restant dû, p. 6, augmenté du découvert de 559 €, p. 4."
+        },
+        "bank": {
+          "cents": 1850700,
+          "passage": "Rubrique des comptes et produits d’épargne, p. 4, soldes positifs."
+        }
+      },
+      "comparable": ["net"],
+      "dateKind": "signature",
+      "note": "Déclaration au titre de fonctions gouvernementales. Les trois états portent sur les biens propres et se comparent aux dates de signature."
+    },
+    {
+      "id": "lepen-presidentielle-2017",
+      "person": "lepen",
+      "label": "Candidature à la présidentielle de 2017",
+      "referenceDate": "2017-01-01",
+      "source": {
+        "url": "https://web.archive.org/web/20170323140546id_/http://www.hatvp.fr/wordpress/wp-content/uploads/2017/03/HATVP_dec_pres_2017_Le-Pen.pdf",
+        "label": "Formulaire patrimonial de la présidentielle 2017",
+        "kind": "archive-hatvp"
+      },
+      "amounts": {
+        "property": {
+          "cents": 26271300,
+          "passage": "Rubrique I p. 3 et annexes 1 et 2, p. 10–11 du PDF : quotes-parts déclarées de 67 852 et 194 861 euros."
+        },
+        "sci": {
+          "cents": 34911900,
+          "passage": "Rubrique II p. 3 et annexes 3 et 4, p. 12–13, somme des valeurs de parts."
+        }
+      },
+      "comparable": ["sci"],
+      "election": 2017,
+      "note": "L’immobilier détenu directement est relevé à part des parts de SCI. La différence de quote-part entre le tableau de 2022 et son annexe empêche une courbe sur ce poste."
+    },
+    {
+      "id": "lepen-presidentielle-2022",
+      "person": "lepen",
+      "label": "Candidature à la présidentielle de 2022",
+      "referenceDate": "2022-01-01",
+      "source": {
+        "url": "https://web.archive.org/web/20220308160634id_/https://www.hatvp.fr/wordpress/wp-content/uploads/2022/03/DSP-Le-Pen.pdf",
+        "label": "Formulaire patrimonial de la présidentielle 2022",
+        "kind": "archive-hatvp"
+      },
+      "amounts": {
+        "property": {
+          "cents": 67768400,
+          "passage": "Rubrique I, p. 3, somme des deux valeurs de parts inscrites au tableau."
+        },
+        "bank": {
+          "cents": 5298024,
+          "passage": "Rubrique VI, pp. 7–8 du PDF. Somme des trois soldes renseignés (26 048,47 + 1 139 + 25 792,77 €). La déclaration de 2017 présente un solde après déduction de prêts de campagne. Les deux valeurs sont relevées avec des périmètres distincts."
+        },
+        "debts": {
+          "cents": 1086968100,
+          "passage": "Rubrique XII, pp. 11–12 du PDF. Somme des trois montants restant à rembourser (2 906 + 175 000 + 10 691 775 €). Ce relevé comprend un prêt électoral de 10 691 775 €."
+        },
+        "sci": {
+          "cents": 61735000,
+          "passage": "Rubrique II-1, p. 4, somme des valeurs de parts. La participation répétée dans la rubrique suivante est comptée une seule fois."
+        }
+      },
+      "comparable": ["sci"],
+      "election": 2022,
+      "note": "Pour le deuxième bien, la quote-part de l’annexe diffère de celle du tableau. Le montant indiqué ici reprend les valeurs du tableau.",
+      "published": "2022-03-08"
+    },
+    {
+      "id": "macron-fin-mandat-2021",
+      "person": "macron",
+      "label": "Fin du premier mandat présidentiel",
+      "referenceDate": "2021-12-01",
+      "source": {
+        "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000044454045",
+        "label": "Journal officiel",
+        "kind": "officielle"
+      },
+      "amounts": {
+        "net": {
+          "cents": 54809600,
+          "passage": "Montant net retenu par la Haute Autorité à la fin du premier mandat.",
+          "source": {
+            "url": "https://www.hatvp.fr/wordpress/wp-content/uploads/2021/12/2021-230-Emmanuel-Macron_14122021.pdf#page=2",
+            "label": "Avis HATVP 2021-230, p. 2, § 5",
+            "kind": "officielle"
+          }
+        }
+      },
+      "comparable": ["net"],
+      "dateKind": "signature",
+      "published": "2021-12-09",
+      "note": "Le document est signé le 1er décembre. L’avis de la HATVP donne le montant net retenu pour cette fin de mandat."
+    },
+    {
+      "id": "macron-presidentielle-2017",
+      "person": "macron",
+      "label": "Candidature à la présidentielle de 2017",
+      "referenceDate": "2017-01-01",
+      "source": {
+        "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000034674118",
+        "label": "Déclaration publiée au Journal officiel",
+        "kind": "officielle"
+      },
+      "amounts": {
+        "net": {
+          "cents": 30965500,
+          "passage": "Montant net retenu pour la situation initiale dans l’avis de la Haute Autorité.",
+          "source": {
+            "url": "https://www.hatvp.fr/wordpress/wp-content/uploads/2021/12/2021-230-Emmanuel-Macron_14122021.pdf#page=2",
+            "label": "Avis HATVP 2021-230, p. 2, § 5",
+            "kind": "officielle"
+          }
+        },
+        "property": {
+          "cents": 0,
+          "passage": "Rubriques I et II du Journal officiel du 11 mai 2017 : aucune ligne d’immobilier détenu directement ni de parts de SCI."
+        }
+      },
+      "comparable": ["net"],
+      "election": 2017,
+      "note": "La courbe de patrimoine net reprend les deux points publiés dans l’avis de la HATVP sur le premier mandat."
+    },
+    {
+      "id": "macron-presidentielle-2022",
+      "person": "macron",
+      "label": "Candidature à la présidentielle de 2022",
+      "referenceDate": "2022-01-01",
+      "source": {
+        "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000045682754",
+        "label": "Déclaration publiée au Journal officiel",
+        "kind": "officielle"
+      },
+      "amounts": {
+        "property": {
+          "cents": 0,
+          "passage": "Rubrique I, p. 3, mention « Néant ». ",
+          "source": {
+            "url": "https://www.hatvp.fr/wordpress/wp-content/uploads/2022/04/DSP_EmmanuelMacron_accessible.pdf",
+            "label": "Version accessible de la HATVP",
+            "kind": "officielle"
+          }
+        },
+        "bank": {
+          "cents": 46954440,
+          "passage": "Rubrique VI, pp. 5–7 de la version accessible du PDF. Somme des soldes dans la rubrique des comptes et produits d’épargne.",
+          "source": {
+            "url": "https://www.hatvp.fr/wordpress/wp-content/uploads/2022/04/DSP_EmmanuelMacron_accessible.pdf",
+            "label": "Version accessible de la HATVP",
+            "kind": "officielle"
+          }
+        },
+        "debts": {
+          "cents": 12251534,
+          "passage": "Rubrique XII, p. 10 de la version accessible du PDF. Un seul capital restant dû.",
+          "source": {
+            "url": "https://www.hatvp.fr/wordpress/wp-content/uploads/2022/04/DSP_EmmanuelMacron_accessible.pdf",
+            "label": "Version accessible de la HATVP",
+            "kind": "officielle"
+          }
+        }
+      },
+      "comparable": ["bank", "property"],
+      "election": 2022,
+      "note": "Les postes repris ci-dessous sont documentés dans la version accessible. La série de patrimoine net contrôlée dans l’avis de la HATVP porte sur le premier mandat."
+    },
+    {
+      "id": "melenchon-presidentielle-2017",
+      "person": "melenchon",
+      "label": "Candidature à la présidentielle de 2017",
+      "referenceDate": "2017-01-01",
+      "source": {
+        "url": "https://web.archive.org/web/20170323135727id_/http://www.hatvp.fr/wordpress/wp-content/uploads/2017/03/HATVP_dec_pres_2017_Melenchon.pdf",
+        "label": "Formulaire patrimonial de la présidentielle 2017",
+        "kind": "archive-hatvp"
+      },
+      "amounts": {
+        "property": {
+          "cents": 102700000,
+          "passage": "Rubrique I, p. 2 du PDF : deux valeurs vénales de 837 000 et 190 000 euros."
+        },
+        "bank": {
+          "cents": 10421202,
+          "passage": "Rubrique VI, p. 8–9 du PDF : somme des six soldes déclarés."
+        },
+        "debts": {
+          "cents": 16572362,
+          "passage": "Rubrique XII, p. 15–16 du PDF : somme des trois montants restant à rembourser."
+        }
+      },
+      "comparable": ["property", "bank"],
+      "election": 2017,
+      "note": "La rubrique immobilière reprend les valeurs déclarées des parts détenues. Elle exclut les parts de SCI et les autres actifs."
+    },
+    {
+      "id": "melenchon-presidentielle-2022",
+      "person": "melenchon",
+      "label": "Candidature à la présidentielle de 2022",
+      "referenceDate": "2022-01-01",
+      "source": {
+        "url": "https://web.archive.org/web/20220308160657id_/https://www.hatvp.fr/wordpress/wp-content/uploads/2022/03/DSP-Melenchon.pdf",
+        "label": "Formulaire patrimonial de la présidentielle 2022",
+        "kind": "archive-hatvp"
+      },
+      "amounts": {
+        "property": {
+          "cents": 137000000,
+          "passage": "Rubrique I, p. 3, somme des deux valeurs déclarées en pleine propriété."
+        },
+        "bank": {
+          "cents": 9523600,
+          "passage": "Rubrique VI, p. 6 du PDF. Somme des cinq soldes renseignés (3 997 + 1 239 + 60 000 + 10 000 + 20 000 €). Le premier chiffre du troisième solde a été corrigé à la main."
+        },
+        "debts": {
+          "cents": 9914500,
+          "passage": "Rubrique XII, p. 9 du PDF. Un seul montant dans la colonne « Somme restant à rembourser »."
+        }
+      },
+      "comparable": ["property", "bank"],
+      "election": 2022,
+      "note": "La rubrique immobilière reprend les valeurs déclarées des parts détenues. Elle exclut les parts de SCI et les autres actifs.",
+      "published": "2022-03-08"
+    },
+    {
+      "id": "pecresse-presidentielle-2022",
+      "person": "pecresse",
+      "label": "Candidature à la présidentielle de 2022",
+      "referenceDate": "2022-01-01",
+      "source": {
+        "url": "https://web.archive.org/web/20220308160538id_/https://www.hatvp.fr/wordpress/wp-content/uploads/2022/03/DSP-Pecresse.pdf",
+        "label": "Formulaire patrimonial de la présidentielle 2022",
+        "kind": "archive-hatvp"
+      },
+      "amounts": {
+        "property": {
+          "cents": 417000000,
+          "passage": "Rubrique I, p. 3–4, somme des quatre valeurs déclarées."
+        },
+        "bank": {
+          "cents": 13909200,
+          "passage": "Rubrique VI, p. 8 du PDF. Somme des sept soldes renseignés."
+        },
+        "debts": {
+          "cents": 98479800,
+          "passage": "Rubrique XII, p. 12 du PDF. Somme du capital restant dû sur le prêt immobilier (811 049 €) et du solde fiscal déclaré (173 749 €, dû le 25 février 2022)."
+        }
+      },
+      "comparable": ["property"],
+      "election": 2022,
+      "note": "La rubrique immobilière reprend les valeurs déclarées des parts détenues. Elle exclut les parts de SCI et les autres actifs."
+    },
+    {
+      "id": "poutou-presidentielle-2017",
+      "person": "poutou",
+      "label": "Candidature à la présidentielle de 2017",
+      "referenceDate": "2017-01-01",
+      "source": {
+        "url": "https://web.archive.org/web/20170323140444id_/http://www.hatvp.fr/wordpress/wp-content/uploads/2017/03/HATVP_dec_pres_2017_Poutou.pdf",
+        "label": "Formulaire patrimonial de la présidentielle 2017",
+        "kind": "archive-hatvp"
+      },
+      "amounts": {
+        "property": {
+          "cents": 0,
+          "passage": "Rubrique I p. 2 du PDF : tableau de l’immobilier direct barré du signe néant."
+        }
+      },
+      "comparable": ["property"],
+      "election": 2017
+    },
+    {
+      "id": "poutou-presidentielle-2022",
+      "person": "poutou",
+      "label": "Candidature à la présidentielle de 2022",
+      "referenceDate": "2022-01-01",
+      "source": {
+        "url": "https://web.archive.org/web/20220308204546id_/https://www.hatvp.fr/wordpress/wp-content/uploads/2022/03/DSP-Poutou.pdf",
+        "label": "Formulaire patrimonial de la présidentielle 2022",
+        "kind": "archive-hatvp"
+      },
+      "amounts": {
+        "property": {
+          "cents": 0,
+          "passage": "Rubrique I, p. 2, aucune valeur inscrite et lignes marquées comme vides."
+        },
+        "bank": {
+          "cents": 9908930,
+          "passage": "Rubrique VI, p. 5 du PDF. Somme des quatre soldes renseignés."
+        },
+        "debts": {
+          "cents": 0,
+          "passage": "Rubrique XII, p. 9 du PDF. Aucun montant dû déclaré, signalé par le symbole ∅."
+        }
+      },
+      "comparable": ["property"],
+      "election": 2022,
+      "note": "La rubrique immobilière reprend les valeurs déclarées des parts détenues. Elle exclut les parts de SCI et les autres actifs."
+    },
+    {
+      "id": "roussel-presidentielle-2022",
+      "person": "roussel",
+      "label": "Candidature à la présidentielle de 2022",
+      "referenceDate": "2022-01-01",
+      "source": {
+        "url": "https://web.archive.org/web/20220308160610id_/https://www.hatvp.fr/wordpress/wp-content/uploads/2022/03/DSP-Roussel.pdf",
+        "label": "Formulaire patrimonial de la présidentielle 2022",
+        "kind": "archive-hatvp"
+      },
+      "amounts": {
+        "property": {
+          "cents": 30000000,
+          "passage": "Rubrique I, p. 3, somme des deux valeurs déclarées."
+        },
+        "bank": {
+          "cents": 1648432,
+          "passage": "Rubrique VI, pp. 6–7 du PDF. Somme des huit soldes renseignés, y compris les produits d’épargne et un découvert."
+        },
+        "debts": {
+          "cents": 9890226,
+          "passage": "Rubrique XII, pp. 10–11 du PDF. Somme des deux capitaux restant dus."
+        }
+      },
+      "comparable": ["property"],
+      "election": 2022,
+      "note": "La rubrique immobilière reprend les valeurs déclarées des parts détenues. Elle exclut les parts de SCI et les autres actifs."
+    },
+    {
+      "id": "sarkozy-fin-mandat-2012",
+      "person": "sarkozy",
+      "label": "Fin du mandat présidentiel",
+      "referenceDate": "2012-03-15",
+      "source": {
+        "url": "https://www.legifrance.gouv.fr/jorf/id/JORFARTI000025560416",
+        "label": "Journal officiel",
+        "kind": "officielle"
+      },
+      "amounts": {},
+      "comparable": [],
+      "note": "Les titres professionnels figurent dans la déclaration sans valeur chiffrée. Les engagements sont de nature et de périodicité différentes.",
+      "dateKind": "signature",
+      "published": "2012-03-24"
+    },
+    {
+      "id": "zemmour-presidentielle-2022",
+      "person": "zemmour",
+      "label": "Candidature à la présidentielle de 2022",
+      "referenceDate": "2022-01-01",
+      "source": {
+        "url": "https://web.archive.org/web/20220308160543id_/https://www.hatvp.fr/wordpress/wp-content/uploads/2022/03/DSP-Zemmour.pdf",
+        "label": "Formulaire patrimonial de la présidentielle 2022",
+        "kind": "archive-hatvp"
+      },
+      "amounts": {
+        "property": {
+          "cents": 288644000,
+          "passage": "Rubrique I, p. 3–4, somme des cinq valeurs déclarées."
+        },
+        "bank": {
+          "cents": 1358782,
+          "passage": "Rubrique VI, pp. 8–9 du PDF. Somme des trois soldes renseignés."
+        },
+        "debts": {
+          "cents": 63333044,
+          "passage": "Rubrique XII, pp. 12–14 du PDF. Somme des quatre capitaux restant dus."
+        }
+      },
+      "comparable": ["property"],
+      "election": 2022,
+      "note": "La rubrique immobilière reprend les valeurs déclarées des parts détenues. Elle exclut les parts de SCI et les autres actifs."
+    }
+  ]
+}

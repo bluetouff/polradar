@@ -55,6 +55,7 @@ import {
 } from '../src/lib/poll-catalogue.mjs';
 import { documentedSpecialStudies } from '../src/lib/poll-special-studies.mjs';
 import { validateBriefIllustrations } from './validate-brief-illustrations.mjs';
+import { validatePatrimoine } from '../src/lib/patrimoine.mjs';
 await validateBriefIllustrations();
 dailyHistorySchema.parse(
   JSON.parse(
@@ -218,6 +219,7 @@ const [series, economy, statements] = await Promise.all(
   ),
 );
 const errors = [
+  ...validatePatrimoine(),
   ...validateEconomy(
     seriesConfigSchema.parse(series),
     economySchema.parse(economy),

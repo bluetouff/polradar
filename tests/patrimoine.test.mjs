@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {
+  patrimoineNet,
+  patrimoineProfiles,
+  patrimoineSeries,
+  validatePatrimoine,
+} from '../src/lib/patrimoine.mjs';
+
+test('les montants et les déclarations renvoient à leur personne et au scrutin', () => {
+  assert.deepEqual(validatePatrimoine(), []);
+  const person = patrimoineProfiles.find(({ id }) => id === 'melenchon');
+  const property = person.series.find(({ key }) => key === 'property');
+  assert.deepEqual(
+    property.points.map(({ date, cents }) => [date, cents]),
+    [
+      ['2017-01-01', 102700000],
+      ['2022-01-01', 137000000],
+    ],
+  );
+});
+
+test('un passif manquant bloque le net et une valeur nulle reste un point', () => {
+  assert.equal(patrimoineNet({ assets: { cents: 100 } }), null);
+  assert.equal(
+    patrimoineNet({ assets: { cents: 100 }, debts: { cents: 137 } }),
+    -37,
+  );
+  const row = (id, referenceDate, cents) => ({
+    id,
+    referenceDate,
+    label: id,
+    comparable: ['property'],
+    amounts: { property: { cents } },
+  });
+  const observations = [
+    row('dernier', '2022-01-01', 200),
+    row('inconnu', '2020-01-01', undefined),
+    row('premier', '2017-01-01', 0),
+    row('date-inconnue', null, 300),
+  ];
+  assert.deepEqual(
+    patrimoineSeries(observations)[0].points.map(({ cents }) => cents),
+    [0, 200],
+  );
+  assert.deepEqual(
+    patrimoineSeries([...observations, row('duplicata', '2022-01-01', 400)]),
+    [],
+  );
+});

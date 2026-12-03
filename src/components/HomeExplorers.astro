@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import { airtime, programmeBudgets, agenda } from '../lib/visual-data';
+import { patrimoine } from '../lib/patrimoine.mjs';
 import '../styles/visuals.css';
 const month = new Intl.DateTimeFormat('fr-FR', {
   month: 'long',
@@ -37,6 +38,14 @@ const month = new Intl.DateTimeFormat('fr-FR', {
           {programmeBudgets.profiles.flatMap((p) => p.entries).length} montants
           sourcés
         </strong>
+      </div>
+    </a>
+    <a href="/patrimoine/">
+      <Icon name="source" />
+      <div>
+        <h3>Patrimoine déclaré ↗</h3>
+        <p>Archives électorales et évolutions par personne.</p>
+        <strong>{patrimoine.declarations.length} déclarations sourcées</strong>
       </div>
     </a>
     <a href="/agenda/">

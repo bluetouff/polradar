@@ -12,6 +12,7 @@ import { questions } from './questions';
 import { measureSearchText, pollReferenceDate } from './features.mjs';
 import { everydayTools } from './everyday-tools.mjs';
 import { measureDiscovery } from './measure-discovery';
+import { patrimoineProfiles, patrimoineUrl } from './patrimoine.mjs';
 export interface SearchEntry {
   id: string;
   type: string;
@@ -30,6 +31,12 @@ export interface SearchEntry {
   date: string;
 }
 const readerEntries = [
+  [
+    'repere',
+    '/patrimoine/',
+    'Patrimoine déclaré des candidats',
+    'Déclarations de situation patrimoniale de la HATVP. Présidentielles de 2017 et 2022, autres mandats et règles des élections municipales.',
+  ],
   [
     'repere',
     '/numerique/candidats/',
@@ -284,6 +291,19 @@ async function buildSearchIndex(): Promise<SearchEntry[]> {
       year: row.statement.date?.slice(0, 4) ?? '',
       scope: '',
       date: row.statement.date ?? '',
+    })),
+    ...patrimoineProfiles.map((person) => ({
+      id: `patrimoine-${person.id}`,
+      type: 'repere',
+      title: `Patrimoine déclaré de ${person.name}`,
+      summary: 'Déclarations, montants et passages des sources officielles.',
+      text: `Déclarations de situation patrimoniale HATVP ${person.declarations.map(({ label }) => label).join(' · ')}`,
+      url: patrimoineUrl(person.id),
+      candidate: candidates.some(({ id }) => id === person.id) ? person.id : '',
+      theme: '',
+      year: '',
+      scope: '',
+      date: person.declarations[0].referenceDate ?? '',
     })),
     ...candidates.map((candidate) => ({
       id: `candidat-${candidate.id}`,

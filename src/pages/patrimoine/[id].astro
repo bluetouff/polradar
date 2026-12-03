@@ -1,0 +1,157 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import PatrimoineChart from '../../components/PatrimoineChart.astro';
+import { candidates } from '../../lib/data';
+import {
+  datePatrimoine,
+  formatPatrimoine,
+  patrimoineDateLabels,
+  patrimoineMetric,
+  patrimoineNet,
+  patrimoineProfiles,
+} from '../../lib/patrimoine.mjs';
+import '../../styles/patrimoine.css';
+
+export function getStaticPaths() {
+  return patrimoineProfiles.map((person) => ({
+    params: { id: person.id },
+    props: { person },
+  }));
+}
+const { person } = Astro.props;
+const candidate = candidates.find(({ id }) => id === person.id);
+const sourceKinds = {
+  officielle: 'Publication officielle',
+  'archive-hatvp': 'Archive de la publication HATVP',
+  'copie-hatvp': 'Copie du formulaire publié par la HATVP',
+};
+---
+
+<Base
+  title={`Patrimoine déclaré de ${person.name}`}
+  description={`Déclarations et évolution du patrimoine de ${person.name}, avec les pièces originales et les dates de référence.`}
+  section="/patrimoine/"
+>
+  <div class="patrimoine-page">
+    <nav class="patrimoine-backlinks" aria-label="Retour au registre">
+      <a href="/patrimoine/">Patrimoine déclaré</a>
+      {candidate && <a href={`/candidats/${candidate.id}/`}>Fiche candidat</a>}
+    </nav>
+    <header class="patrimoine-heading">
+      <Icon name="source" />
+      <div>
+        <h1>Patrimoine déclaré de {person.name}</h1>
+        <p>
+          {person.declarations.length}{' '}
+          {person.declarations.length === 1
+            ? 'déclaration sourcée'
+            : 'déclarations sourcées'}
+        </p>
+      </div>
+    </header>
+    {person.series.length > 0 ? (
+      <section class="patrimoine-section" aria-labelledby="evolution">
+        <h2 id="evolution">Évolution des montants déclarés</h2>
+        <p>
+          Les points correspondent à la date de situation ou à la date portée
+          sur le formulaire. Le trait relie les observations.
+        </p>
+        <div class="patrimoine-charts">
+          {person.series.map((series) => (
+            <PatrimoineChart series={series} />
+          ))}
+        </div>
+      </section>
+    ) : (
+      <p class="patrimoine-note">
+        Une courbe demande deux montants comparables, chacun rattaché à une date
+        de référence.
+      </p>
+    )}
+    <section class="patrimoine-section" aria-labelledby="declarations">
+      <h2 id="declarations">Déclarations et sources</h2>
+      <ol class="patrimoine-records">
+        {person.declarations.map((row) => {
+          const net = patrimoineNet(row.amounts);
+          const metrics = [
+            ['assets', row.amounts.assets?.cents, row.amounts.assets],
+            ['debts', row.amounts.debts?.cents, row.amounts.debts],
+            ['net', net, row.amounts.net],
+            ['property', row.amounts.property?.cents, row.amounts.property],
+            [
+              'communityProperty',
+              row.amounts.communityProperty?.cents,
+              row.amounts.communityProperty,
+            ],
+            ['sci', row.amounts.sci?.cents, row.amounts.sci],
+            ['bank', row.amounts.bank?.cents, row.amounts.bank],
+          ] as const;
+          return (
+            <li id={row.id} class="patrimoine-record">
+              <header>
+                <h3>{row.label}</h3>
+                <p>
+                  {row.referenceDate ? (
+                    <>
+                      {patrimoineDateLabels[row.dateKind ?? 'situation']}{' '}
+                      <time datetime={row.referenceDate}>
+                        {datePatrimoine(row.referenceDate)}
+                      </time>
+                    </>
+                  ) : (
+                    'Date de référence non renseignée'
+                  )}
+                  {row.published && (
+                    <>
+                      {' '}
+                      · Document publié le{' '}
+                      <time datetime={row.published}>
+                        {datePatrimoine(row.published)}
+                      </time>
+                    </>
+                  )}
+                </p>
+              </header>
+              <dl class="patrimoine-values">
+                {metrics
+                  .filter(([, cents]) => cents !== null && cents !== undefined)
+                  .map(([field, cents, evidence]) => (
+                    <div>
+                      <dt>{patrimoineMetric[field]}</dt>
+                      <dd>
+                        <strong>{formatPatrimoine(cents!)}</strong>
+                        {evidence ? (
+                          <small>
+                            {evidence.passage}
+                            {evidence.source && (
+                              <>
+                                {' '}
+                                ·{' '}
+                                <a href={evidence.source.url}>
+                                  {evidence.source.label} ↗
+                                </a>
+                              </>
+                            )}
+                          </small>
+                        ) : (
+                          <small>
+                            Calcul Polradar à partir de l’actif et des dettes
+                            ci-dessus.
+                          </small>
+                        )}
+                      </dd>
+                    </div>
+                  ))}
+              </dl>
+              {row.note && <p class="patrimoine-record-note">{row.note}</p>}
+              <a class="inline-action" href={row.source.url}>
+                {sourceKinds[row.source.kind]} · {row.source.label} ↗
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  </div>
+</Base>
