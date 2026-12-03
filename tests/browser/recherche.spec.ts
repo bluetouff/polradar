@@ -140,6 +140,42 @@ test('une édition compacte incohérente ramène au catalogue vérifié', async 
   expect(await results.innerHTML()).toBe(compact);
 });
 
+test('un transfert interrompu réutilise un seul catalogue de secours', async ({
+  page,
+}) => {
+  const requests: string[] = [];
+  page.on('request', (request) => {
+    const url = new URL(request.url());
+    if (/^\/api\/recherche(?:-compacte\.bin|\.json)$/.test(url.pathname))
+      requests.push(url.pathname + url.search);
+  });
+  await page.route('**/api/recherche-compacte.bin', (route) =>
+    route.abort('connectionreset'),
+  );
+  await page.goto('/recherche/');
+  test.skip(
+    !(await page
+      .locator('meta[data-path="/api/recherche-compacte.bin"]')
+      .count()),
+    'L’édition utilise le catalogue intégral.',
+  );
+  const search = page.getByRole('searchbox');
+  await search.fill('soins de proximité');
+  await expect(
+    page.locator('#search-results a[href="/questions/soins-de-proximite/"]'),
+  ).toBeVisible();
+  await search.fill('Calculer la contribution sociale généralisée');
+  await expect(
+    page.locator(
+      '#search-results a[href="/economie/simulateurs/#calculer-csg"]',
+    ),
+  ).toBeVisible();
+  expect(requests).toEqual([
+    '/api/recherche-compacte.bin',
+    '/api/recherche.json',
+  ]);
+});
+
 test('au clavier sur mobile, un résultat mène à une référence précise', async ({
   page,
 }) => {

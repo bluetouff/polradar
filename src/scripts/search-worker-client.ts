@@ -9,10 +9,12 @@ export interface SearchWorkerRequest {
   filters: Record<string, string>;
   page: string | number | null;
 }
-export interface SearchWorkerResponse {
-  id: number;
-  result: CataloguePage<SearchEntry> | null;
-}
+export type SearchWorkerResponse =
+  | { id: number; progress: true }
+  | { id: number; result: CataloguePage<SearchEntry> | null };
+
+const idleLimit = 15000;
+const jobLimit = 60000;
 
 export function compactSearch() {
   const stamp = document.querySelector<HTMLMetaElement>(
@@ -30,6 +32,7 @@ export function compactSearch() {
   let disabled = false;
   let counter = 0;
   let watchdog: number;
+  let deadline = 0;
   type Job = {
     request: SearchWorkerRequest;
     resolve: (result: CataloguePage<SearchEntry>) => void;
@@ -46,11 +49,19 @@ export function compactSearch() {
     queued?.reject(failure);
     active = queued = undefined;
   }
+  function watch() {
+    window.clearTimeout(watchdog);
+    watchdog = window.setTimeout(
+      disable,
+      Math.max(0, Math.min(idleLimit, deadline - performance.now())),
+    );
+  }
   function run(job: Job) {
     active = job;
     try {
       worker.postMessage(job.request);
-      watchdog = window.setTimeout(disable, 15000);
+      deadline = performance.now() + jobLimit;
+      watch();
     } catch {
       disable();
     }
@@ -65,6 +76,10 @@ export function compactSearch() {
       'message',
       (event: MessageEvent<SearchWorkerResponse>) => {
         if (!active || event.data.id !== active.request.id) return;
+        if ('progress' in event.data) {
+          watch();
+          return;
+        }
         window.clearTimeout(watchdog);
         if (!event.data.result) {
           disable();

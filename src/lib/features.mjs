@@ -134,7 +134,7 @@ for (const [canonical, ...variants] of lexicon.expressions) {
 for (const variants of expressions.values())
   variants.sort((a, b) => b.words.length - a.words.length);
 
-function canonicalWords(words) {
+function canonicalWords(words, phrasesOnly = false) {
   const result = [];
   for (let i = 0; i < words.length;) {
     const phrase = expressions
@@ -146,7 +146,7 @@ function canonicalWords(words) {
       result.push(...phrase.target);
       i += phrase.words.length;
     } else {
-      result.push(words[i]);
+      if (!phrasesOnly) result.push(words[i]);
       i += 1;
     }
   }
@@ -164,8 +164,8 @@ const editorialTerms = [
   [/\b(pouvoir|cout) d['’]achat\b/g, '$1 achat'],
   [/\beuros?\b/g, '€'],
 ];
-function searchTokens(text, index = false) {
-  const original = normalize(text)
+function searchTokens(normalized, index = false) {
+  const original = normalized
     .replaceAll('œ', 'oe')
     .replaceAll('æ', 'ae')
     .replace(/\b\d{1,3}(?: \d{3})+\b/g, (number) => number.replaceAll(' ', ''));
@@ -186,9 +186,12 @@ function searchTokens(text, index = false) {
   )
     searchable += ' prix';
   const words = searchable.match(/[\p{L}\p{N}]+(?:[.,]\d+)?|[%€]/gu) || [];
-  const folded = canonicalWords(words);
-  return (index ? [...words, ...folded] : folded).map(
-    (word) => wordForms.get(word) ?? word.replace(/(\d),(\d)/g, '$1.$2'),
+  const folded = canonicalWords(words, index);
+  return Array.from(
+    index ? new Set(words.concat(folded)) : folded,
+    (word) =>
+      wordForms.get(word) ??
+      (word.includes(',') ? word.replace(/(\d),(\d)/g, '$1.$2') : word),
   );
 }
 /** @param {import('./data').Measure} measure */
@@ -230,14 +233,17 @@ export function indexedSearchEntry(row, retain = true) {
     cached?.originalUrl === row.url
   )
     return cached;
-  const title = new Set(searchTokens(row.title, true));
-  const words = new Set([...title, ...searchTokens(searchRowText(row), true)]);
+  const heading = normalize(row.title);
+  const title = new Set(searchTokens(heading, true));
+  const words = new Set(title);
+  for (const word of searchTokens(normalize(searchRowText(row)), true))
+    words.add(word);
   const result = {
     originalTitle: row.title,
     originalText: row.text,
     originalType: row.type,
     originalUrl: row.url,
-    heading: normalize(row.title),
+    heading,
     title,
     words,
   };
@@ -281,7 +287,7 @@ function candidateSpelling(rows, tokens) {
   const consonants = (word) => word.replace(/oua/g, 'wa');
   const candidates = rows.filter((row) => {
     if (row.type !== 'candidat') return false;
-    const name = searchTokens(row.title);
+    const name = searchTokens(normalize(row.title));
     if (name.length !== tokens.length) return false;
     const differences = tokens.filter((word, i) => word !== name[i]);
     return (
@@ -333,7 +339,7 @@ export function parseSearchQuery(value) {
     .trim();
   const tokens = [
     ...new Set(
-      searchTokens(query).filter(
+      searchTokens(normalize(query)).filter(
         (word) =>
           !grammaticalWords.has(word) &&
           (!question || !questionWords.has(word)),
