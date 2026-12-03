@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import SourceLinks from '../../components/SourceLinks.astro';
 import { candidateById, formatDate } from '../../lib/data';
 import { campaignBriefs } from '../../lib/briefs';
+import { briefIllustrationFor } from '../../lib/social-images.mjs';
 export async function getStaticPaths() {
   return (await campaignBriefs()).map((brief) => ({
     params: { id: brief.article.id },
@@ -12,6 +13,7 @@ export async function getStaticPaths() {
 }
 const { article, event, entry } = Astro.props.brief;
 const Content = entry ? (await render(entry)).Content : null;
+const illustration = briefIllustrationFor(Astro.url.pathname);
 ---
 
 <Base
@@ -24,7 +26,10 @@ const Content = entry ? (await render(entry)).Content : null;
     <a href="/breves/">Brèves de campagne</a>
   </nav>
   <article
-    class="brief-reading"
+    class:list={[
+      'brief-reading',
+      { 'with-illustration': Boolean(illustration) },
+    ]}
     itemscope
     itemtype={
       entry ? 'https://schema.org/NewsArticle' : 'https://schema.org/WebPage'
@@ -64,6 +69,17 @@ const Content = entry ? (await render(entry)).Content : null;
         {article.data.description}
       </p>
     </header>
+    {illustration && (
+      <img
+        class="brief-illustration"
+        src={illustration.src}
+        alt={illustration.alt}
+        width={840}
+        height={460}
+        decoding="async"
+        itemprop="image"
+      />
+    )}
     {entry?.data.reperes && (
       <section class="brief-dates" aria-label="Chronologie du dossier">
         <h2>Les dates du dossier</h2>
@@ -137,6 +153,15 @@ const Content = entry ? (await render(entry)).Content : null;
     margin: 0.85rem 0 1.25rem;
     font-size: 1.1rem;
     line-height: 1.55;
+  }
+  .with-illustration .brief-deck {
+    margin-block-end: 0.6rem;
+  }
+  .brief-illustration {
+    display: block;
+    inline-size: min(100%, 36rem);
+    block-size: auto;
+    margin: 0 auto 1.25rem;
   }
   .brief-reading .prose {
     max-width: 68ch;
