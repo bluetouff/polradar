@@ -12,4 +12,6 @@ Ne pas ajouter de dépendance si les primitives existantes suffisent. Vérifier 
 
 Exécuter les contrôles pertinents et inspecter le diff final. Ne pas affirmer qu’un test, un push ou une publication a réussi sans l’avoir constaté. Aucun secret ne doit apparaître dans le dépôt, les journaux ou les artefacts.
 
+Conserver les instructions internes et les rapports de travail dans `artifacts/`, ignoré par Git. Vérifier le diff indexé avant publication.
+
 Ne pas pousser, fusionner ou intervenir sur le serveur sans autorisation explicite de l’utilisateur. Les commandes privilégiées restent exécutées par l’opérateur.

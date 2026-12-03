@@ -22,3 +22,15 @@ __pycache__/
 *.tar.gz
 *.zip
 public/og/
+
+# Rapports et documents de travail locaux
+/AUDIT.md
+/docs/audits/
+/docs/audit-*.md
+/docs/competitive-audit.md
+/docs/contre-audit-*.md
+/docs/banc-documentaire-mcp.md
+/docs/etat-public-*.json
+/docs/feuille-de-route.md
+/docs/implementation-status.md
+/docs/refonte/*.md
