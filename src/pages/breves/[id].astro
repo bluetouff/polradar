@@ -58,7 +58,7 @@ const Content = entry ? (await render(entry)).Content : null;
               : 'Veille des publications officielles'}
           </span>
         </span>{' '}
-        · Publié le{' '}
+        · <span class="brief-date-prefix">Publié le </span>
         <time itemprop="datePublished" datetime={article.data.published}>
           {formatDate(article.data.published)}
         </time>
@@ -233,13 +233,20 @@ const Content = entry ? (await render(entry)).Content : null;
       font-size: 0.75rem;
       line-height: 1.4;
     }
+    .brief-date-prefix {
+      display: none;
+    }
     .brief-reading h1 {
       line-height: 1.1;
     }
     .brief-deck {
-      margin-block: 0.5rem;
-      font-size: 1rem;
+      margin-block: 0.4rem;
+      font-size: 0.9375rem;
       line-height: 1.35;
+    }
+    .brief-illustration {
+      inline-size: min(28%, 5rem);
+      margin-block-end: 0.35rem;
     }
     .brief-reading .prose {
       line-height: 1.45;
