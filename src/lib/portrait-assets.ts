@@ -33,6 +33,7 @@ import legendre from '../assets/portraits/legendre.jpg';
 import markovic from '../assets/portraits/markovic.jpg';
 import mikolajczak from '../assets/portraits/mikolajczak.jpg';
 import mlekuz from '../assets/portraits/mlekuz.jpg';
+import mourguy from '../assets/portraits/mourguy.jpg';
 import rohou from '../assets/portraits/rohou.jpg';
 import villepin from '../assets/portraits/villepin.jpg';
 import batho from '../assets/portraits/batho.jpg';
@@ -85,6 +86,7 @@ export const portraitAssets: Record<string, ImageMetadata> = {
   'markovic.jpg': markovic,
   'mikolajczak.jpg': mikolajczak,
   'mlekuz.jpg': mlekuz,
+  'mourguy.jpg': mourguy,
   'rohou.jpg': rohou,
   'villepin.jpg': villepin,
   'batho.jpg': batho,
