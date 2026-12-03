@@ -23,7 +23,7 @@ func (c *snapshot) appendRetrievalCollectionItems(emit func(retrievalItem)) {
 		item func(record)
 	}{
 		{"droit", func(row record) { c.appendRetrievalLaw(row, add) }},
-		{"economie", func(row record) { appendRetrievalSeries(row, add) }},
+		{"economie", func(row record) { appendRetrievalSeries(row, emit) }},
 		{"verifications", func(row record) {
 			page := site + collections["verifications"].page + "#" + url.PathEscape(row.str("id"))
 			item := verificationAnswerItem(row, page, false)
@@ -71,51 +71,9 @@ func (c *snapshot) appendRetrievalLaw(row record, add func(string, answerItem, .
 		return
 	}
 	for i, rule := range rules {
-		item := newAnswerItem(id+"-"+strconv.Itoa(i+1), rule.Title, page)
-		item.Status, item.Summary = "droit-en-vigueur", answerText(rule.Body, 720)
-		if dayOK(row.str("checked")) {
-			item.Date, item.Kind = row.str("checked"), "consultation"
-		}
-		for _, ref := range rule.Refs {
-			source := c.answerCitation(reference{SourceID: ref.SourceID, Locator: ref.Label})
-			source.URL = answerDocumentURL(ref.URL)
-			item.addSource(source)
-			if fact := ref.Fact; fact != nil && (fact.Kind == "option" || fact.Kind == "delai") && fact.Label != "" && fact.Value != "" && len(item.Facts) < answerFactLimit &&
-				answerFactURL(answerFact{SourceID: source.ID, URLSource: source.URL}, item.Sources) != "" {
-				item.Facts = append(item.Facts, answerFact{Label: fact.Label, Value: fact.Value, Unit: fact.Unit, Basis: fact.Basis, SourceID: source.ID, URLSource: source.URL})
-			}
-		}
+		item := c.lawRuleEvidence(id+"-"+strconv.Itoa(i+1), row, rule, lawReference.structuredFact, true)
 		add("droit", item, row.str("title"), row.str("question"), rule.Body)
 	}
-}
-
-func appendRetrievalSeries(row record, add func(string, answerItem, ...string)) {
-	id, code := row.str("id"), row.str("dataset")
-	if !documentaryNodeID.MatchString(id) || code == "" {
-		return
-	}
-	var links struct{ Table string }
-	if json.Unmarshal(row["links"], &links) != nil {
-		return
-	}
-	item := newAnswerItem(id, row.str("title"), site+"/economie/"+id+"/")
-	item.Author, item.Summary = "Eurostat", answerText(row.str("description"), 720)
-	item.addSource(answerSource{ID: code, Document: "Eurostat · " + item.Title, URL: answerDocumentURL(links.Table), Passage: code})
-	if len(item.Sources) == 0 {
-		return
-	}
-	result := newDocumentaryAnswer("economie")
-	answerSeriesMetadata(&result, item, row, true, true)
-	item = result.Results[0]
-	var latest []string
-	if json.Unmarshal(row["latest"], &latest) == nil {
-		previous := len(item.Facts)
-		addObservation(&item, latest, row)
-		if len(item.Facts) > previous {
-			item.Facts[previous].Label = "Dernière observation de cette édition · " + item.Title
-		}
-	}
-	add("economie", item, code, row.str("group"), row.str("unit"))
 }
 
 func (c *snapshot) appendRetrievalDebate(row record, add func(string, answerItem, ...string)) {
@@ -149,44 +107,28 @@ func (c *snapshot) appendRetrievalPollNotices(add func(string, answerItem, ...st
 	if c.contract.major("sondages") != dataMajor || c.pollNotices == nil {
 		return
 	}
-	seen := map[[9]string]bool{}
+	seen := map[[5]string]bool{}
 	for _, row := range c.Polls {
 		id := row.str("id")
 		audit := c.pollNotices.audits[id]
-		if !documentaryNodeID.MatchString(id) || audit.number == "" || row.str("institute") == "" ||
-			!audit.matchesSource(c.bySource[row.str("noticeSource")].URL) {
+		sourceID := row.str("noticeSource")
+		if !documentaryNodeID.MatchString(id) || audit.number == "" || row.str("institute") == "" || !audit.matchesSource(c.bySource[sourceID].URL) {
 			continue
 		}
-		institute := row.str("institute")
-		page := site + "/sondages/#" + (url.Values{"enquete": {id}}).Encode()
-		key := [9]string{audit.number, row.str("noticeSource"), row.str("surveyId"), row.str("fieldworkStart"), row.str("fieldworkEnd"),
-			row.str("commissioner"), string(row["sampleSize"]), string(row["registeredSample"]), string(row["firstPublication"])}
+		source := c.pollNoticeCitation(row, reference{SourceID: sourceID, Locator: "Notice de l’enquête"})
+		key := [5]string{audit.number, sourceID, row.str("surveyId"), row.str("fieldworkStart"), row.str("fieldworkEnd")}
 		if !seen[key] {
 			seen[key] = true
-			item := newAnswerItem(id+"-notice", "Notice "+audit.number+" · Enquête "+institute, page)
-			item.Author, item.Status = institute, "enquete"
-			item.Summary = answerText(row.str("population"), 720)
-			source := c.pollNoticeCitation(row, reference{SourceID: row.str("noticeSource"), Locator: "Présentation et méthodologie de l’enquête"})
+			item := retrievalPollNoticeItem(row, audit.number, "enquete")
 			item.addSource(source)
-			if len(item.Sources) != 0 {
-				c.addPollSurveyFacts(&item, row, pollSurveyFields{start: true, end: true, commissioners: true}, source.ID)
-				c.addPollSample(&item, row, pollPeriod(row), source.ID, true, true)
-				c.addPollFirstPublication(&item, row)
-				add("sondages", item, "Notice n° "+audit.number, row.str("commissioner"), row.str("fieldworkStart"), row.str("fieldworkEnd"), row.str("published"))
-			}
+			add("sondages", item, "Sondage", row.str("commissioner"), row.str("fieldworkStart"), row.str("fieldworkEnd"), row.str("published"))
 		}
-		var sample json.Number
-		if json.Unmarshal(row["usefulSample"], &sample) != nil || sample == "" {
-			continue
+		if c.pollPassageLocation(row, "usefulSample", string(row["usefulSample"])).page != 0 {
+			// A generic lexical match may locate a notice or scenario. Only the
+			// scoped poll selector can expose its fields and page citations.
+			item := retrievalPollNoticeItem(row, audit.number, "scenario")
+			item.addSource(source)
+			add("sondages", item, "Sondage", row.str("commissioner"))
 		}
-		source := c.pollPassageSource(row, "usefulSample", sample.String())
-		if source.URL == "" {
-			continue
-		}
-		item := newAnswerItem(id, "Notice "+audit.number+" · "+row.str("scenario"), page)
-		item.Author, item.Status = institute, "scenario"
-		item.addSource(source)
-		c.appendPollFact(&item, row, "usefulSample", source.ID, answerFact{Label: "Effectif utile de ce scénario", Value: sample.String(), Unit: "personnes", Period: pollPeriod(row)})
-		add("sondages", item, "Notice n° "+audit.number, row.str("scenario"), row.str("commissioner"))
 	}
 }

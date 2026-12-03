@@ -11,8 +11,9 @@ func programmePassageTerm(index map[string]bool, term string) bool {
 }
 
 type programmePassageKey struct {
-	subject, label               string
-	scope, edition, basis, value string
+	subject, label              string
+	scope, edition, basis, unit string
+	period, condition, value    string
 }
 
 type programmePassage struct {
@@ -31,7 +32,13 @@ func compareProgrammePassageKeys(a, b programmePassageKey) int {
 	return cmp.Or(cmp.Compare(strings.Count(b.subject, " "), strings.Count(a.subject, " ")),
 		cmp.Compare(a.subject, b.subject), cmp.Compare(a.label, b.label),
 		cmp.Compare(a.scope, b.scope), cmp.Compare(a.edition, b.edition),
-		cmp.Compare(a.basis, b.basis), cmp.Compare(a.value, b.value))
+		cmp.Compare(a.basis, b.basis), cmp.Compare(a.unit, b.unit),
+		cmp.Compare(a.period, b.period), cmp.Compare(a.condition, b.condition), cmp.Compare(a.value, b.value))
+}
+
+func (a programmePassageKey) sameContext(b programmePassageKey) bool {
+	return a.scope == b.scope && a.edition == b.edition && a.basis == b.basis &&
+		a.unit == b.unit && a.period == b.period && a.condition == b.condition
 }
 
 // After ordinary search, return an explicitly documented passage as partial
@@ -71,7 +78,8 @@ func (c *snapshot) answerProgrammePassage(result *documentaryAnswer, person cand
 				key: programmePassageKey{
 					subject: strings.Join(subject, " "), label: passageTextKey(fact.Label),
 					scope: m.Scope, edition: edition,
-					basis: passageTextKey(fact.Basis), value: passageTextKey(fact.Value),
+					basis: passageTextKey(fact.Basis), unit: passageTextKey(fact.Unit), period: passageTextKey(fact.Period),
+					condition: passageTextKey(fact.Condition), value: passageTextKey(fact.Value),
 				},
 				measure: index, fact: *fact, source: source,
 			})
@@ -109,10 +117,13 @@ func (c *snapshot) presentProgrammePassages(result *documentaryAnswer, groups []
 	var priority []int
 	for i := 1; i < len(groups); i++ {
 		a, b := groups[i-1][0].key, groups[i][0].key
-		if a.subject != b.subject || a.label != b.label || a.value == b.value && a.basis == b.basis {
+		if a.subject != b.subject || a.label != b.label {
 			continue
 		}
-		if a.scope == b.scope && a.edition == b.edition && a.basis == b.basis {
+		if a.sameContext(b) {
+			if a.value == b.value {
+				continue
+			}
 			severity, priority = contradictory, []int{i - 1, i}
 			break
 		}

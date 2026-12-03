@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -65,6 +66,15 @@ func TestRetrievalKeepsAttributionAndPassages(t *testing.T) {
 func TestCrossCollectionRetrievalThroughRESTAndMCP(t *testing.T) {
 	root := fixture(t)
 	api := filepath.Join(root, "api")
+	corpusPath := filepath.Join(api, "corpus.json")
+	corpus, err := os.ReadFile(corpusPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	withRule := strings.Replace(string(corpus), `"sources":[`, `"sources":[{"id":"article-ports","title":"Texte des ports","url":"https://example.org/droit/ports","checked":"2026-01-02"},`, 1)
+	if err := os.WriteFile(corpusPath, []byte(withRule), 0600); err != nil {
+		t.Fatal(err)
+	}
 	if err := os.Mkdir(filepath.Join(api, "documentation"), 0700); err != nil {
 		t.Fatal(err)
 	}
@@ -72,7 +82,7 @@ func TestCrossCollectionRetrievalThroughRESTAndMCP(t *testing.T) {
 		"contrat-donnees.json": `{"version":1,"collections":{"corpus":1,"droit":1}}`,
 		"documentation/droit.json": `{"items":[{"id":"ports-fluviaux","title":"Balisage des ports fluviaux","page":"/droit/ports/",
 			"rules":[{"title":"Balisage des ports fluviaux","body":"Les chenaux des ports fluviaux sont balisés.","refs":[
-				{"sourceId":"source","label":"Article sur le balisage","url":"https://example.org/droit/ports#balisage"}]}]}]}`,
+				{"sourceId":"article-ports","label":"Article sur le balisage","url":"https://example.org/droit/ports#balisage"}]}]}]}`,
 	} {
 		if err := os.WriteFile(filepath.Join(api, path), []byte(content), 0600); err != nil {
 			t.Fatal(err)
@@ -133,5 +143,53 @@ func TestCrossCollectionRetrievalKeepsClauseScope(t *testing.T) {
 	if len(items) != 2 || items[0].Person != "delorme" || items[1].Person != "martin" ||
 		len(items[0].Facts) != 0 || len(items[1].Facts) != 1 {
 		t.Fatalf("candidature ou portée temporelle d’un volet modifiée : %+v", items)
+	}
+}
+
+func TestRetrievalCombinesFactsAndTheirExactPassages(t *testing.T) {
+	index := makeRetrievalIndex(func(emit func(retrievalItem)) {
+		item := newAnswerItem("ports", "Rapport de balisage des ports fluviaux", site+"/recherche/")
+		for i, date := range []string{"2026-03-03", "2026-06-08"} {
+			url := []string{"https://example.org/ports#page=2", "https://example.org/ports#page=7"}[i]
+			item.addSource(answerSource{ID: "registre", Document: item.Title, URL: url})
+			item.Facts = append(item.Facts, answerFact{Value: "12", Unit: "ports", Label: "Ports balisés", Period: date, SourceID: "registre", URLSource: url})
+		}
+		emit(retrievalItem{collection: "droit", item: item})
+	})
+	topic := "balisage des ports fluviaux"
+	items := index.find([]retrievalQuery{{topic: topic, dates: []string{"2026-03-03"}}, {topic: topic, dates: []string{"2026-06-08"}}})
+	if len(items) != 1 || len(items[0].Facts) != 2 || items[0].Facts[0].URLSource != "https://example.org/ports#page=2" || items[0].Facts[1].URLSource != "https://example.org/ports#page=7" {
+		t.Fatalf("les deux faits doivent rester distincts, avec leurs pages : %+v", items)
+	}
+}
+
+func TestRetrievalSeriesProjectsTheRequestedObservation(t *testing.T) {
+	decode := func(raw string) record {
+		t.Helper()
+		var value record
+		if err := json.Unmarshal([]byte(raw), &value); err != nil {
+			t.Fatal(err)
+		}
+		return value
+	}
+	index := makeRetrievalIndex(func(emit func(retrievalItem)) {
+		appendRetrievalSeries(decode(`{"id":"ports-ratio","title":"Dépenses des ports en part du PIB","dataset":"test","unit":"% du PIB","frequency":"Q",
+			"links":{"table":"https://example.org/ratio"},"observations":[["2026-Q2","1.2","v"]],"latest":["2026-Q3","1.8","v"]}`), emit)
+		appendRetrievalSeries(decode(`{"id":"ports-valeur","title":"Dépenses des ports en valeur courante","dataset":"test","unit":"M€","frequency":"Q",
+			"links":{"table":"https://example.org/valeur"},"observations":[["2026-Q2","102","v"],["2026-Q3","150","v"]],"latest":["2026-Q3","150","v"]}`), emit)
+	})
+	question := "Dépenses des ports en millions d’euros au 2026-Q2"
+	items := index.find([]retrievalQuery{{question: question, topic: normalize(question)}})
+	if len(items) != 1 || items[0].ID != "ports-valeur" || len(items[0].Facts) != 1 {
+		t.Fatalf("une seule série du périmètre et une seule observation attendues : %+v", items)
+	}
+	fact := items[0].Facts[0]
+	if fact.Value != "102" || fact.Unit != "M€" || fact.Period != "2026-Q2" || fact.URLSource != "https://example.org/valeur" {
+		t.Fatalf("observation ou source incorrecte : %+v", fact)
+	}
+	question = strings.ReplaceAll(question, "2026-Q2", "2026-Q4")
+	items = index.find([]retrievalQuery{{question: question, topic: normalize(question)}})
+	if len(items) != 1 || len(items[0].Facts) != 0 {
+		t.Fatalf("une période absente ne doit pas recevoir la dernière observation : %+v", items)
 	}
 }

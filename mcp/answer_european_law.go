@@ -38,8 +38,7 @@ type lawRule struct {
 type lawSection struct{ article, paragraph string }
 
 func (ref lawReference) requestedFact(topic string) (answerFact, bool) {
-	if ref.Fact == nil || answerHas(topic, "quel article", "quel paragraphe",
-		"numero de l article", "numero d article", "numero du paragraphe") {
+	if ref.Fact == nil || asksLawReference(topic) {
 		return answerFact{}, false
 	}
 	fact := ref.Fact
@@ -48,7 +47,7 @@ func (ref lawReference) requestedFact(topic string) (answerFact, bool) {
 	if !requestsOption && !requestsDeadline {
 		return answerFact{}, false
 	}
-	return answerFact{Label: fact.Label, Value: fact.Value, Unit: fact.Unit, Basis: fact.Basis, SourceID: ref.SourceID}, true
+	return ref.structuredFact()
 }
 
 func asksEuropeanLaw(text string) bool {
@@ -182,21 +181,19 @@ func (c *snapshot) answerEuropeanLaw(result *documentaryAnswer, question, topic 
 	if path == "" {
 		return invalidCorpus
 	}
-	item := newAnswerItem(match.row.str("id"), match.rule.Title, path)
-	item.Summary, item.Status = answerText(match.rule.Body, 720), "droit-en-vigueur"
-	source := c.answerCitation(reference{SourceID: match.ref.SourceID, Locator: match.ref.Label})
-	source.URL = answerDocumentURL(match.ref.URL)
-	item.addSource(source)
+	match.rule.Refs = []lawReference{match.ref}
+	item := c.lawRuleEvidence(match.row.str("id"), match.row, match.rule, func(ref lawReference) (answerFact, bool) {
+		return ref.requestedFact(topic)
+	}, false)
 	if len(item.Sources) != 1 {
 		return invalidCorpus
 	}
-	if fact, ok := match.ref.requestedFact(topic); ok {
-		item.Facts = append(item.Facts, fact)
-	} else if len(match.sections) == 1 {
+	if len(item.Facts) == 0 && len(match.sections) == 1 {
 		loc := match.sections[0]
-		item.Facts = append(item.Facts, answerFact{Label: "Article cité", Value: "Article " + loc.article, SourceID: source.ID})
+		source := item.Sources[0]
+		item.Facts = append(item.Facts, answerFact{Label: "Article cité", Value: "Article " + loc.article, SourceID: source.ID, URLSource: source.URL})
 		if loc.paragraph != "" {
-			item.Facts = append(item.Facts, answerFact{Label: "Paragraphe cité", Value: "Paragraphe " + loc.paragraph, SourceID: source.ID})
+			item.Facts = append(item.Facts, answerFact{Label: "Paragraphe cité", Value: "Paragraphe " + loc.paragraph, SourceID: source.ID, URLSource: source.URL})
 		}
 	}
 	result.Coverage.URL = path

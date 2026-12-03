@@ -11,10 +11,11 @@ import (
 )
 
 type retrievalItem struct {
-	collection string
-	item       answerItem
-	text       string
-	expand     func(people []candidate, archive bool) []answerItem
+	collection  string
+	item        answerItem
+	text        string
+	expand      func(people []candidate, archive bool) []answerItem
+	selectFacts func(retrievalQuery, answerItem) answerItem
 }
 
 // Store the title match in the highest bit. The corpus size limit keeps the
@@ -48,7 +49,7 @@ func (cache *retrievalCache) find(c *snapshot, queries []retrievalQuery) []answe
 		})
 		cache.index = &index
 	}
-	return cache.index.find(queries)
+	return cache.index.findWithSelectors(queries, c.retrievePollNoticePieces)
 }
 
 func (cache *retrievalCache) retire() {
@@ -119,10 +120,11 @@ type retrievalScore struct {
 }
 
 type retrievalQuery struct {
-	topic   string
-	people  []candidate
-	archive bool
-	dates   []string
+	question string
+	topic    string
+	people   []candidate
+	archive  bool
+	dates    []string
 }
 
 func (index *retrievalIndex) rank(query retrievalQuery) []int {
@@ -202,8 +204,33 @@ func retrievalEndpoints(topic string) map[string]bool {
 }
 
 func (index *retrievalIndex) find(queries []retrievalQuery) []answerItem {
+	return index.findWithSelectors(queries, nil)
+}
+
+func (index *retrievalIndex) findWithSelectors(queries []retrievalQuery, exact func(string, retrievalQuery) ([]answerItem, bool)) []answerItem {
 	results := make([]answerItem, 0, answerLimit)
-	seen := map[string]bool{}
+	seen := map[string]int{}
+	add := func(item answerItem, limit int) {
+		if item.ID == "" {
+			return
+		}
+		item.Facts = slices.Clone(item.Facts)
+		bound := documentaryAnswer{Results: []answerItem{item}}
+		bound.bindFactCitations()
+		item = bound.Results[0]
+		key := "fiche:" + item.ID
+		if item.Version != "" {
+			key = "version:" + item.Version
+		}
+		if previous, ok := seen[key]; ok {
+			mergeRetrievedFacts(&results[previous], item)
+			return
+		}
+		if len(results) < limit {
+			seen[key] = len(results)
+			results = append(results, item)
+		}
+	}
 	// Give each distinct request a place before filling with near matches
 	// found from the whole question. A date or a candidate name on its own
 	// never forms a search request.
@@ -212,6 +239,14 @@ func (index *retrievalIndex) find(queries []retrievalQuery) []answerItem {
 		if i < len(queries)-1 {
 			limit = len(results) + 1
 		}
+		if exact != nil {
+			if items, scoped := exact(query.question, query); scoped {
+				for _, item := range items {
+					add(item, limit)
+				}
+				continue
+			}
+		}
 		for _, id := range index.rank(query) {
 			entry := index.items[id]
 			items := []answerItem{entry.item}
@@ -219,20 +254,16 @@ func (index *retrievalIndex) find(queries []retrievalQuery) []answerItem {
 				items = entry.expand(query.people, query.archive)
 			}
 			for _, item := range items {
-				key := "fiche:" + item.ID
-				if item.Version != "" {
-					key = "version:" + item.Version
-				}
-				if seen[key] {
-					continue
-				}
-				seen[key] = true
 				// A related document can be useful while its numbers refer to a
 				// different date. Keep the link and only return in-scope facts.
-				item.Facts = slices.DeleteFunc(slices.Clone(item.Facts), func(fact answerFact) bool {
-					return !query.matchesFactDate(item, fact)
-				})
-				results = append(results, item)
+				if entry.selectFacts != nil {
+					item = entry.selectFacts(query, item)
+				} else {
+					item.Facts = slices.DeleteFunc(slices.Clone(item.Facts), func(fact answerFact) bool {
+						return !query.matchesFactDate(item, fact)
+					})
+				}
+				add(item, limit)
 				if len(results) == limit {
 					break
 				}
@@ -241,11 +272,34 @@ func (index *retrievalIndex) find(queries []retrievalQuery) []answerItem {
 				break
 			}
 		}
-		if len(results) == answerLimit {
-			break
-		}
 	}
 	return results
+}
+
+func mergeRetrievedFacts(target *answerItem, other answerItem) {
+	if target.ID != other.ID || target.Version != other.Version || target.Person != other.Person ||
+		target.Status != other.Status || len(other.Facts) == 0 {
+		return
+	}
+	for _, fact := range other.Facts {
+		if len(target.Facts) == answerFactLimit || slices.Contains(target.Facts, fact) {
+			continue
+		}
+		url := answerFactURL(fact, other.Sources)
+		if url == "" {
+			continue
+		}
+		for _, source := range other.Sources {
+			if source.ID == fact.SourceID && source.URL == url {
+				target.Sources = slices.Clone(target.Sources)
+				target.addSource(source)
+				if answerFactURL(fact, target.Sources) == url {
+					target.Facts = append(slices.Clone(target.Facts), fact)
+				}
+				break
+			}
+		}
+	}
 }
 
 func (q retrievalQuery) matchesFactDate(item answerItem, fact answerFact) bool {
@@ -261,9 +315,13 @@ func (q retrievalQuery) matchesFactDate(item answerItem, fact answerFact) bool {
 var retrievalSentence = regexp.MustCompile(`[;!?]+|[.]\s+`)
 
 func (c *snapshot) retrievalQueries(question string, whole retrievalQuery) []retrievalQuery {
-	clauses := splitBundleQuestions(question)
-	if len(clauses) == 0 {
-		clauses = retrievalSentence.Split(question, answerLimit+1)
+	// An explicit question boundary outranks a comma between a document
+	// qualifier and its question.
+	clauses := slices.DeleteFunc(retrievalSentence.Split(question, answerLimit+1), func(clause string) bool {
+		return strings.TrimSpace(clause) == ""
+	})
+	if len(clauses) < 2 {
+		clauses = splitBundleQuestions(question)
 	}
 	var queries []retrievalQuery
 	for _, clause := range clauses {
@@ -277,7 +335,7 @@ func (c *snapshot) retrievalQueries(question string, whole retrievalQuery) []ret
 		if topic != whole.topic && len(retrievalTerms(topic)) >= 3 && !slices.ContainsFunc(queries, func(query retrievalQuery) bool {
 			return query.topic == topic && slices.EqualFunc(query.people, people, func(a, b candidate) bool { return a.ID == b.ID })
 		}) {
-			queries = append(queries, retrievalQuery{topic: topic, people: people, archive: asksRetrievalArchive(topic), dates: answerDates(clause)})
+			queries = append(queries, retrievalQuery{question: clause, topic: topic, people: people, archive: asksRetrievalArchive(topic), dates: answerDates(clause)})
 		}
 		if len(queries) == answerLimit-1 {
 			break
@@ -340,7 +398,7 @@ func (c *snapshot) recoverDocumentaryPieces(result *documentaryAnswer, question 
 		return
 	}
 	archive := result.Intent == "historique" || asksRetrievalArchive(text)
-	queries := c.retrievalQueries(question, retrievalQuery{topic: topic, people: people, archive: archive, dates: answerDates(question)})
+	queries := c.retrievalQueries(question, retrievalQuery{question: question, topic: topic, people: people, archive: archive, dates: answerDates(question)})
 	items := c.retrieval.find(c, queries)
 	if len(items) == 0 {
 		return

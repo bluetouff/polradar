@@ -945,17 +945,9 @@ func (c *snapshot) answerLaw(result *documentaryAnswer, topic string) error {
 	if answerHas(topic, "premier article", "article cite en premier", "en premier") {
 		limit = 1
 	}
+	selectFact := lawDossierFact(topic)
 	for i, rule := range rules[:min(len(rules), limit)] {
-		item := newAnswerItem(row.str("id")+"-"+strconv.Itoa(i+1), rule.Title, path)
-		item.Summary, item.Status = answerText(rule.Body, 720), "droit-en-vigueur"
-		if dayOK(row.str("checked")) {
-			item.Date, item.Kind = row.str("checked"), "consultation"
-		}
-		for _, r := range rule.Refs {
-			citation := c.answerCitation(reference{SourceID: r.SourceID, Locator: r.Label})
-			citation.URL = answerDocumentURL(r.URL)
-			item.addSource(citation)
-		}
+		item := c.lawRuleEvidence(row.str("id")+"-"+strconv.Itoa(i+1), row, rule, selectFact, true)
 		result.Results = append(result.Results, item)
 	}
 	total := len(rules)

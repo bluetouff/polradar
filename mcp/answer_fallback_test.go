@@ -17,6 +17,7 @@ func TestAnswerDocumentaryRouting(t *testing.T) {
 		t.Fatal(err)
 	}
 	proposal := strings.Replace(string(corpus), "Service public", "Inscription au registre associatif obligatoire selon le programme de test", 1)
+	proposal = strings.Replace(proposal, `"sources":[`, `"sources":[{"id":"article-registre","title":"Texte du registre","url":"https://example.org/droit/registre","checked":"2026-01-02"},`, 1)
 	if err := os.WriteFile(corpusPath, []byte(proposal), 0600); err != nil {
 		t.Fatal(err)
 	}
@@ -28,7 +29,7 @@ func TestAnswerDocumentaryRouting(t *testing.T) {
 		"documentation/droit.json": `{"items":[
 			{"id":"registre-associatif","title":"Inscription au registre associatif","page":"/droit/registre/",
 				"rules":[{"title":"Inscription","body":"L’inscription est obligatoire.","refs":[
-					{"sourceId":"source","label":"Article 2","url":"https://example.org/droit/registre#article-2"}]}]},
+					{"sourceId":"article-registre","label":"Article 2","url":"https://example.org/droit/registre#article-2"}]}]},
 			{"id":"gestion-forestiere","title":"Plan de gestion forestière","page":"/droit/foret/",
 				"rules":[{"title":"Plan de gestion","body":"Le dossier ne publie aucune référence."}]}
 		]}`,
