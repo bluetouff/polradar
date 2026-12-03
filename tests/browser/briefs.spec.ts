@@ -4,6 +4,74 @@ import events from '../../src/data/events.json' with { type: 'json' };
 import votes from '../../src/data/legislative-votes.json' with { type: 'json' };
 import evolution from '../../src/data/proposal-evolution.json' with { type: 'json' };
 import agenda from '../../src/data/campaign-agenda.json' with { type: 'json' };
+import briefIllustrations from '../../src/data/brief-illustrations.json' with { type: 'json' };
+
+test('une brève illustrée affiche son dessin et possède sa propre carte de partage', async ({
+  browser,
+  request,
+}) => {
+  const slug = 'polony-cahier-doleances-ferroviaire';
+  const descriptions: Record<string, string> = briefIllustrations;
+  const artPath = '/illustrations/breves/' + slug + '.png';
+  const cardPath = '/partage/breves/' + slug + '.png';
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    viewport: { width: 320, height: 800 },
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto(testOrigin + '/breves/' + slug + '/');
+    const illustration = page.locator('article > header + img');
+    await expect(illustration).toBeVisible();
+    await expect(illustration).toHaveAttribute('src', artPath);
+    await expect(illustration).toHaveAttribute('alt', descriptions[slug]);
+    await expect(illustration).toHaveJSProperty('naturalWidth', 840);
+    await expect(illustration).toHaveJSProperty('naturalHeight', 460);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(320);
+
+    const card = 'https://polradar.fr' + cardPath;
+    for (const selector of [
+      'meta[property="og:image"]',
+      'meta[property="og:image:secure_url"]',
+      'meta[name="twitter:image"]',
+    ]) {
+      await expect(page.locator(selector)).toHaveAttribute('content', card);
+    }
+    const title = await page.locator('article h1').innerText();
+    await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute(
+      'content',
+      title + ' · Polradar',
+    );
+    for (const selector of [
+      'meta[property="og:image:alt"]',
+      'meta[name="twitter:image:alt"]',
+    ]) {
+      await expect(page.locator(selector)).toHaveAttribute(
+        'content',
+        descriptions[slug],
+      );
+    }
+    await expect(
+      page.locator('meta[property="og:image:width"]'),
+    ).toHaveAttribute('content', '1200');
+    await expect(
+      page.locator('meta[property="og:image:height"]'),
+    ).toHaveAttribute('content', '630');
+    const response = await request.get(cardPath);
+    expect(response.ok()).toBe(true);
+    expect(response.headers()['content-type']).toContain('image/png');
+
+    await page.goto(testOrigin + '/breves/');
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      'content',
+      'https://polradar.fr/og/breves.png',
+    );
+  } finally {
+    await context.close();
+  }
+});
 
 test('la brève et son export distinguent les dates de l’annonce, du rendez-vous et de publication', async ({
   request,
