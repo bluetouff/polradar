@@ -1,10 +1,12 @@
+from contextlib import redirect_stdout
+from io import StringIO
 import json
 from pathlib import Path
 import runpy
 import subprocess
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[2]
 BENCH = runpy.run_path(str(ROOT / "scripts/test-assistant-codex.py"))
@@ -368,6 +370,123 @@ class AssistantBenchmark(unittest.TestCase):
         self.assertEqual(summary["latence_mediane_s"], 12)
         self.assertEqual(summary["appels_mcp_medians"], 3)
         self.assertIsNone(BENCH["summarize"](results[-1:])["precision_citations"])
+
+    def test_diagnostics_do_not_credit_a_value_from_the_wrong_source_or_drop_units(self):
+        source = "https://example.test/notice.pdf#page=12"
+        case = {"faits": [["3 mois"]], "sources": [source], "sources_par_fait": [[source]]}
+        report = BENCH["describe_call"]
+        row = call({"question": "private-question"}, {"etat": "documente", "resultats": [
+            {"sources": ["https://example.test/autre"]},
+            {"sources": [source], "chiffres": [
+                {"valeurCitable": "3 ans", "urlSource": source},
+                {"valeurCitable": "3 mois", "urlSource": "https://example.test/notice.pdf#page=13"},
+                {"valeurCitable": "3 mois", "urlSource": "https://example.test/notice.pdf"},
+            ]},
+        ]})
+        row["tool"] = "polradar_answer"
+        diagnostic = report(case, row, 2)
+        self.assertEqual(diagnostic, {"outil": "polradar_answer", "appel": "recu", "ordre_de_fin": 2,
+                                      "etat": "documente", "preuves": [
+                                          {"source_observee": True, "rang_source": 2, "fait_citable_exact": False}
+                                      ]})
+        row["envelope"]["donnees"]["resultats"][1]["chiffres"].append(
+            {"valeurCitable": "3 mois", "urlSource": source}
+        )
+        self.assertTrue(report(case, row)["preuves"][0]["fait_citable_exact"])
+        self.assertNotIn("private-question", json.dumps(diagnostic))
+        self.assertNotIn("example.test", json.dumps(diagnostic))
+
+    def test_diagnostics_distinguish_direct_answer_tool_path_and_model(self):
+        assess = BENCH["diagnostic_signal"]
+        missing = {"source_observee": False, "fait_citable_exact": False}
+        source = {"source_observee": True, "fait_citable_exact": False}
+        fact = {"source_observee": True, "fait_citable_exact": True}
+        result = {"reussi": False, "faits_attendus": 2, "parcours_outils": []}
+        direct = {"appel": "recu", "preuves": [missing, missing]}
+        self.assertEqual(assess(result, direct), "recuperation_a_verifier")
+        direct["preuves"] = [source, source]
+        self.assertEqual(assess(result, direct), "faits_de_la_reponse_directe_a_relire")
+        direct["preuves"] = [fact, fact]
+        self.assertEqual(assess(result, direct), "parcours_outils_a_verifier")
+        result["parcours_outils"] = [{"preuves": [fact, missing]}, {"preuves": [missing, fact]}]
+        self.assertEqual(assess(result, direct), "restitution_a_verifier")
+        result["execution"] = "reponse_invalide"
+        self.assertEqual(assess(result, direct), "tour_client_indisponible")
+
+    def test_diagnostics_keep_bounded_metadata_for_an_invalid_final_answer(self):
+        case = CASES["inflation-unite"]
+        attempted = call({"question": "private-question"}, {})
+        attempted.update(error=True, result_bytes=123)
+        evaluate = BENCH["evaluate"]
+        with patch.dict(evaluate.__globals__, {
+            "turn": lambda *args: (_ for _ in ()).throw(BENCH["TurnFailure"]("reponse_invalide", [attempted] * 30)),
+        }):
+            report = evaluate(case, "model", {}, BENCH["PUBLIC"], REVISIONS, diagnostics=True)
+        self.assertEqual(report["motif_execution"], "reponse_invalide")
+        self.assertEqual(len(report["parcours_outils"]), 24)
+        self.assertEqual(report["parcours_outils"][0],
+                         {"outil": "polradar_donnees", "appel": "erreur", "ordre_de_fin": 1})
+        self.assertNotIn("private-question", json.dumps(report))
+
+    def test_direct_probe_uses_exact_edition_and_rejects_mixed_revisions(self):
+        case = {"question": "Quel est le délai ?", "faits": [["3 mois"]],
+                "sources": ["https://example.test/notice"]}
+        direct = BENCH["direct_probe"]
+        response = call({}, {"etat": "documente", "resultats": [{"chiffres": [
+            {"valeurCitable": "3 mois", "urlSource": case["sources"][0]},
+        ]}]})["envelope"]
+        probe_rpc = Mock(return_value={"structuredContent": response})
+        with patch.dict(direct.__globals__, {"rpc": probe_rpc}):
+            self.assertTrue(direct(case, BENCH["PUBLIC"], REVISIONS)["preuves"][0]["fait_citable_exact"])
+            probe_rpc.assert_called_once_with("tools/call", {"name": "polradar_answer", "arguments": {
+                "question": case["question"], "expectedRevision": REVISIONS[0],
+            }}, endpoint=BENCH["PUBLIC"])
+            response["revisionDuService"] = "3" * 40
+            self.assertEqual(direct(case, BENCH["PUBLIC"], REVISIONS), {"appel": "edition_changee"})
+
+    def test_tools_fingerprint_keeps_tool_changes_and_ignores_list_order(self):
+        fingerprint = BENCH["tools_fingerprint"]
+        first = {"name": "premier", "inputSchema": {"required": []}}
+        second = {"name": "second", "inputSchema": {"required": []}}
+        probe = Mock(side_effect=[
+            {"tools": [first, second]}, {"tools": [second, first]},
+            {"tools": [first, {"name": "second", "inputSchema": {"required": ["id"]}}]},
+            {"tools": [first], "nextCursor": "suite"},
+        ])
+        with patch.dict(fingerprint.__globals__, {"rpc": probe}):
+            before = fingerprint(BENCH["PUBLIC"])
+            self.assertEqual(before, fingerprint(BENCH["PUBLIC"]))
+            self.assertNotEqual(before, fingerprint(BENCH["PUBLIC"]))
+            self.assertIsNone(fingerprint(BENCH["PUBLIC"]))
+
+    def test_direct_only_mode_uses_the_local_bank_without_starting_codex(self):
+        main = BENCH["main"]
+        response = call({}, {"etat": "documente", "resultats": []})["envelope"]
+        rpc = Mock(side_effect=[{"tools": [{"name": "polradar_answer"}]},
+                               {"structuredContent": response}, {"structuredContent": response},
+                               {"tools": [{"name": "polradar_answer"}]}, {"structuredContent": response}])
+        case = {
+            "id": "test-sonde", "question": "Quel est le délai de test ?",
+            "etat": "documente", "famille": "test", "difficulte": "unité",
+            "justification": "Vérifier la durée.", "edition": "première",
+            "preuves": [{"passage": "Dispositif", "valeurs": ["3 mois"], "sources": ["https://example.test/notice"]}],
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "jeu-local.json"
+            path.write_text(json.dumps({"version": 1, "questions": [case]}))
+            args = ["bench", "--sonde-seule", "--jeu", "independant", "--fichier", str(path),
+                    "--url", "http://127.0.0.1:8000/api/mcp",
+                    "--revision", REVISIONS[0], "--revision-service", REVISIONS[1]]
+            output = StringIO()
+            with patch("sys.argv", args), patch.dict(main.__globals__, {"rpc": rpc}), redirect_stdout(output):
+                with patch.object(subprocess, "run", side_effect=AssertionError("appel inattendu au client")):
+                    self.assertEqual(main(), 0)
+        records = [json.loads(line) for line in output.getvalue().splitlines()]
+        self.assertNotIn("modele", records[0])
+        self.assertTrue(records[-1]["passage_valide"])
+        self.assertEqual(records[-1]["cas_avec_tous_les_faits_citables_exacts"], 0)
+        self.assertNotIn("reussis", records[-1])
+        self.assertNotIn(case["question"], output.getvalue())
 
     def test_turn_rejects_wrong_server_and_malformed_answers(self):
         with tempfile.TemporaryDirectory() as directory:
