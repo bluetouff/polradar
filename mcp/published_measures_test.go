@@ -176,8 +176,7 @@ func TestPublishedMeasureCoverage(t *testing.T) {
 					t.Errorf("%s source %d : fait non prévu dans la fiche", m.ID, i+1)
 					continue
 				}
-			} else if f := got.Fact; f == nil || f.SourceID != ref.SourceID || f.URLSource != link ||
-				f.Label != ref.Fact.Label || f.Value != ref.Fact.Value || f.ValeurCitable != ref.Fact.Value || f.Basis != ref.Fact.Basis {
+			} else if want := ref.documentedFact(link); got.Fact == nil || want == nil || *got.Fact != *want {
 				t.Errorf("%s source %d : fait et citation associés incohérents", m.ID, i+1)
 				continue
 			}

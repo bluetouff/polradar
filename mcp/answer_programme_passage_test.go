@@ -19,6 +19,18 @@ func passageFixture(id, subject, label, value, basis string) reference {
 	}
 }
 
+func TestDocumentedReferenceFactKeepsScope(t *testing.T) {
+	ref := passageFixture("texte-exemple", "Aide municipale", "Aide mensuelle", "1250", "Part imposable")
+	ref.Fact.Unit, ref.Fact.Period = "euros par mois", "2026-Q3"
+	ref.Fact.Condition = "Uniquement après acceptation du dossier"
+	const url = "https://example.org/programme.pdf#page=1"
+	fact := ref.documentedFact(url)
+	if fact == nil || fact.ValeurCitable != "1\u202f250 euros par mois" || fact.Period != "2026-Q3" ||
+		fact.Condition != ref.Fact.Condition || fact.Basis != "Part imposable" || fact.URLSource != url {
+		t.Fatalf("fait ou périmètre perdu : %+v", fact)
+	}
+}
+
 func passageMeasure(id string, refs ...reference) measure {
 	return measure{
 		ID: id, Title: id, Description: "Le résumé complet dépasse le passage demandé.",
