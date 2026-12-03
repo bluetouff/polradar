@@ -134,6 +134,7 @@ type snapshot struct {
 	proofs       *documentaryGraph
 	lexical      []lexicalRecord
 	searchIndex  lexicalIndex
+	retrieval    retrievalCache
 	pollNotices  *pollNoticeCatalogue
 	pollPassages *pollPassageRegistry
 	catalog

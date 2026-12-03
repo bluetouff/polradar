@@ -245,6 +245,7 @@ func (c *snapshot) answerProposals(result *documentaryAnswer, question, topic st
 	if result.Intent == "proposition" {
 		if collective, ok := collectiveProgrammeQuestion(topic); ok &&
 			(len(people) == 0 || !c.collectiveProgrammeHasNamedCandidate(question)) {
+			result.specificScope = true
 			return c.answerCollectiveProgramme(result, question, collective)
 		}
 	}
@@ -283,6 +284,7 @@ func (c *snapshot) answerProposals(result *documentaryAnswer, question, topic st
 		}
 	}
 	if qualifier != "" {
+		result.specificScope = true
 		return c.answerRefinedProgramme(result, person, programmeWords(naturalProgrammeTopic(topic, qualifier)), qualifier)
 	}
 	if person.ID != "" {
@@ -1027,9 +1029,18 @@ func (c *snapshot) answerVerification(result *documentaryAnswer, question string
 		result.describe("hors-perimetre", "affirmation_non_examinee", "Aucune vérification publiée ne correspond à cette formulation. Donnez l’identifiant d’une vérification ou la déclaration exacte.")
 		return nil
 	}
-	row := selected[0]
+	item := verificationAnswerItem(selected[0], result.Coverage.URL, observedOnly)
+	result.Results = append(result.Results, item)
+	result.finish(1, "Cette déclaration a fait l’objet d’un rapprochement documenté. Le périmètre et les sources figurent dans la fiche.")
+	if observedOnly && len(item.Facts) == 0 {
+		result.describe("partiel", "valeur_officielle_indisponible", "Le relevé est identifié. La valeur officielle ou sa source manque dans cette édition.")
+	}
+	return nil
+}
+
+func verificationAnswerItem(row record, page string, observedOnly bool) answerItem {
 	id := row.str("id")
-	item := newAnswerItem(id, row.str("title"), result.Coverage.URL)
+	item := newAnswerItem(id, row.str("title"), page)
 	item.Summary, item.Author, item.Status = answerText(row.str("context"), 720), row.str("speaker"), row.str("assessment")
 	item.Date, item.Kind = row.str("date"), "publication"
 	for _, key := range []string{"statement", "reference"} {
@@ -1051,10 +1062,5 @@ func (c *snapshot) answerVerification(result *documentaryAnswer, question string
 			item.Facts = append(item.Facts, answerFact{Label: "Valeur publiée", Value: value, Unit: row.str("unit"), Period: row.str("period"), SourceID: id + "-reference"})
 		}
 	}
-	result.Results = append(result.Results, item)
-	result.finish(1, "Cette déclaration a fait l’objet d’un rapprochement documenté. Le périmètre et les sources figurent dans la fiche.")
-	if observedOnly && len(item.Facts) == 0 {
-		result.describe("partiel", "valeur_officielle_indisponible", "Le relevé est identifié. La valeur officielle ou sa source manque dans cette édition.")
-	}
-	return nil
+	return item
 }
