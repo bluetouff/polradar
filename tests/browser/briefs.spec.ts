@@ -21,7 +21,7 @@ test('une brève illustrée affiche son dessin et possède sa propre carte de pa
   try {
     const page = await context.newPage();
     await page.goto(testOrigin + '/breves/' + slug + '/');
-    const illustration = page.locator('article > header + img');
+    const illustration = page.locator('article .brief-body > img');
     await expect(illustration).toBeVisible();
     await expect(illustration).toHaveAttribute('src', artPath);
     await expect(illustration).toHaveAttribute('alt', descriptions[slug]);
@@ -68,6 +68,59 @@ test('une brève illustrée affiche son dessin et possède sa propre carte de pa
       'content',
       'https://polradar.fr/og/breves.png',
     );
+  } finally {
+    await context.close();
+  }
+});
+
+test('le premier paragraphe d’une brève tient à côté du dessin sans défilement', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  try {
+    const page = await context.newPage();
+    for (const width of [320, 1024]) {
+      await page.setViewportSize({ width, height: 568 });
+      await page.goto(testOrigin + '/breves/elabe-violence-climat-campagne/');
+      await page.evaluate(() => document.fonts.ready);
+      const layout = await page.locator('.brief-body').evaluate((body) => {
+        const image = body.querySelector('img')!;
+        const paragraph = body.querySelector('.prose p')!;
+        const range = document.createRange();
+        range.selectNodeContents(paragraph);
+        const lines = Array.from(range.getClientRects()).filter(
+          (line) => line.width > 0,
+        );
+        const firstLine = lines[0];
+        const visual = image.getBoundingClientRect();
+        const nav = document.querySelector('.site-navigation');
+        const viewportBottom =
+          nav && getComputedStyle(nav).position === 'fixed'
+            ? Math.min(window.innerHeight, nav.getBoundingClientRect().top)
+            : window.innerHeight;
+        return {
+          floating: getComputedStyle(image).float,
+          firstLineRight: firstLine.right,
+          firstLineTop: firstLine.top,
+          paragraphBottom: Math.max(...lines.map((line) => line.bottom)),
+          imageLeft: visual.left,
+          imageBottom: visual.bottom,
+          imageWidth: visual.width,
+          textWidth: body.getBoundingClientRect().width,
+          documentWidth: document.documentElement.scrollWidth,
+          scrollY: window.scrollY,
+          viewportBottom,
+        };
+      });
+      expect(layout.floating).toBe('right');
+      expect(layout.firstLineRight).toBeLessThan(layout.imageLeft);
+      expect(layout.firstLineTop).toBeLessThan(layout.imageBottom);
+      expect(layout.firstLineTop).toBeGreaterThanOrEqual(0);
+      expect(layout.paragraphBottom).toBeLessThanOrEqual(layout.viewportBottom);
+      expect(layout.imageWidth).toBeLessThanOrEqual(layout.textWidth * 0.35);
+      expect(layout.documentWidth).toBeLessThanOrEqual(width);
+      expect(layout.scrollY).toBe(0);
+    }
   } finally {
     await context.close();
   }
