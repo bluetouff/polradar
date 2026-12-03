@@ -21,7 +21,6 @@ import { pollReferenceDate } from './features.mjs';
 import { payrolls, salaryGraphic, salaryImage } from './csg-paie.mjs';
 import comparison from '../data/retirement-comparison.json';
 import {
-  cardSize,
   liveGraphicPath,
   retirementEdition,
   retirementSources,
@@ -203,7 +202,8 @@ for (const cohort of comparison.cohorts) {
     cohort.id,
     'Naissance · ' + cohort.label,
     {
-      ...cardSize,
+      width: 480,
+      height: metadata.height,
       svg,
       title: 'Retraites · ' + cohort.label,
       alt: metadata.summary,
@@ -217,8 +217,12 @@ for (const cohort of comparison.cohorts) {
       'Règle ou programme',
       'Valeur documentée',
       'Vérification de la règle ou de la fiche',
+      'Nature de la valeur',
+      'Condition',
+      'Calendrier annoncé',
+      'Source',
     ],
-    metadata.panels.flatMap((panel) =>
+    metadata.panels.flatMap((panel, metricIndex) =>
       panel.rows.map((r, index) => [
         cohort.label,
         panel.label,
@@ -227,6 +231,13 @@ for (const cohort of comparison.cohorts) {
         index === 0
           ? metadata.legal.reviewedOn
           : metadata.programmes[index - 1].versionChecked,
+        r.scope === 'droit' ? 'Règle générale' : 'Objectif de programme',
+        r.condition,
+        r.timing,
+        index === 0
+          ? metadata.legal.sources[0].url
+          : (metadata.programmes[index - 1].values[metricIndex]?.source.url ??
+            null),
       ]),
     ),
     liveGraphicPath(cohort.id),

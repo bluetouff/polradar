@@ -106,7 +106,7 @@ test('chaque SVG affiche les mêmes valeurs et échappe le texte', () => {
       `https://polradar.fr${retirementUrl(cohort.id)}`,
       retirement.reviewedOn,
     );
-    assert.match(svg, /viewBox="0 0 1280 785"/);
+    assert.match(svg, /viewBox="0 0 1280 \d+"/);
     assert.match(svg, /<desc id="desc">/);
     for (const panel of panels)
       for (const row of panel.rows) assert.ok(svg.includes(row.text));
@@ -131,6 +131,42 @@ test('chaque SVG affiche les mêmes valeurs et échappe le texte', () => {
     ),
     /Nord &amp; Sud &lt;Ouest&gt;/,
   );
+});
+
+test('les faits d’un programme conservent leurs conditions et leur calendrier au niveau du chiffre', () => {
+  const cohort = cohorts.get('1963-mars-1965');
+  const { panels, programmes } = retirementComparison(
+    retirement,
+    cohort,
+    dataset,
+  );
+  const written = dataset.versions.find(
+    ({ id }) => id === 'retailleau-retraites-1-v5',
+  );
+  assert.equal(panels[0].rows[0].scope, 'droit');
+  assert.equal(panels[0].rows[0].text, '62 ans et 9 mois');
+  assert.equal(panels[1].rows[0].text, '170 trimestres');
+  assert.equal(panels[2].rows[0].text, '67 ans');
+  for (const [panel, key, text] of [
+    [panels[0], 'age-depart', '63 ans'],
+    [panels[2], 'age-taux-plein', '65 ans'],
+  ]) {
+    const row = panel.rows.find(({ name }) => name === 'Bruno Retailleau');
+    const metric = written.snapshot.metrics.find((m) => m.key === key);
+    assert.equal(row.scope, 'campagne');
+    assert.equal(row.text, text);
+    assert.equal(row.condition, metric.condition);
+    assert.equal(row.timing, written.snapshot.timing);
+  }
+  const svg = retirementSvg(
+    cohort,
+    panels,
+    programmes,
+    '/',
+    retirement.reviewedOn,
+  );
+  assert.match(svg, /<text[^>]+>Droit actuel pour les départs en 2027\./);
+  assert.match(svg, /<text[^>]+>63 ans · Départ possible avec décote/);
 });
 
 test('les fichiers publics se réconcilient avec les deux totaux nationaux du ministère', () => {

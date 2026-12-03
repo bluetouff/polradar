@@ -52,6 +52,7 @@ const archivePaths = execFileSync(
     base,
     '--',
     'public/graphiques/retraites/editions',
+    'public/graphiques/editions',
   ],
   { encoding: 'utf8' },
 ).trim();

@@ -220,13 +220,23 @@ const percent = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 1 });
       </label>
       <p data-cohort-status role="status" class="dossier-caption"></p>
       <div data-cohort-result>
-        <RetirementBoard cohort={example} panels={panels} titleLevel="h3" />
+        <RetirementBoard
+          cohort={example}
+          panels={panels}
+          programmes={programmes}
+          titleLevel="h3"
+        />
       </div>
       {bank
         .filter(({ cohort }) => cohort.id !== example.id)
-        .map(({ cohort, panels }) => (
+        .map(({ cohort, panels, programmes }) => (
           <template data-cohort-template={cohort.id}>
-            <RetirementBoard cohort={cohort} panels={panels} titleLevel="h3" />
+            <RetirementBoard
+              cohort={cohort}
+              panels={panels}
+              programmes={programmes}
+              titleLevel="h3"
+            />
           </template>
         ))}
       <a
@@ -257,8 +267,8 @@ const percent = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 1 });
       <p>
         Le montant d’une pension et la date personnelle de départ exigent le
         relevé de carrière, les régimes concernés et les dispositifs
-        applicables. Le graphique indique les cibles des programmes dont le
-        calendrier reste à préciser.{' '}
+        applicables. Le graphique indique les cibles et les calendriers publiés
+        par les candidats.{' '}
         <a
           href="https://www.service-public.gouv.fr/particuliers/vosdroits/R64411"
           rel="noreferrer"

@@ -1,11 +1,12 @@
 ---
 import comparison from '../data/retirement-comparison.json';
-import { meta } from '../lib/data';
+import { dataset, meta } from '../lib/data';
 import { retirementUrl } from '../lib/retirement-comparison.mjs';
 import GraphicWorkbench from './GraphicWorkbench.astro';
 import {
   archivedRetirement,
   liveGraphicPath,
+  retirementCard,
   retirementSnippet,
   retirementSources,
 } from '../lib/retirement-embed.mjs';
@@ -14,6 +15,7 @@ interface Props {
 }
 const { cohort } = Astro.props;
 const archive = archivedRetirement(cohort.id);
+const actualisee = retirementCard(comparison, cohort, dataset);
 const page = new URL(retirementUrl(cohort.id), meta.site).href;
 const live = liveGraphicPath(cohort.id);
 const sources = retirementSources(
@@ -27,6 +29,7 @@ const modes = [
     description:
       'Le graphique reprend chaque nouvelle édition du comparatif pour cette génération.',
     image: new URL(live, meta.site).href,
+    height: actualisee.height,
   },
   {
     id: 'figee',
@@ -34,6 +37,7 @@ const modes = [
     description:
       'Les valeurs et leurs références restent celles du ' + archive.date + '.',
     image: new URL(archive.image, meta.site).href,
+    height: archive.height,
   },
 ];
 ---
@@ -43,7 +47,6 @@ const modes = [
   modes={modes.map((mode, index) => ({
     ...mode,
     width: 480,
-    height: 610,
     preview: index === 0 ? live : archive.image,
     alt: 'Aperçu du graphique pour la génération ' + cohort.label,
     code: retirementSnippet({
@@ -54,6 +57,7 @@ const modes = [
       date: archive.date,
       sources,
       summary: archive.summary,
+      height: mode.height,
     }),
     download:
       index === 1
