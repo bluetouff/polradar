@@ -24,6 +24,7 @@ export function GET() {
       relations: 1,
       debats: 1,
       'simulation-budgetaire': 1,
+      'scenarios-economiques': 1,
     },
   });
 }

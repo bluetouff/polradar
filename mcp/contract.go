@@ -12,7 +12,7 @@ import (
 // Advertise the bounds the tools already enforce, so clients can build valid arguments.
 func toolInput[I any](name string) *jsonschema.Schema {
 	switch name {
-	case answerTool, "polradar_search", "polradar_measure", "polradar_donnees",
+	case answerTool, scenarioTool, "polradar_search", "polradar_measure", "polradar_donnees",
 		"polradar_question", "polradar_comparer", "polradar_votes", "polradar_changements", "polradar_territoires":
 	default:
 		return nil
@@ -36,8 +36,25 @@ func toolInput[I any](name string) *jsonschema.Schema {
 	}
 	switch name {
 	case answerTool:
+		setEnum("format", "", "court", "dossier")
 		props["question"].MinLength = jsonschema.Ptr(1)
 		props["question"].MaxLength = jsonschema.Ptr(answerMaxQuestion)
+	case scenarioTool:
+		setEnum("scenario", "electricite", "csg", "retraites")
+		setEnum("mode", "", "calcul", "budget-annonce")
+		setEnum("candidat", "", "melenchon", "philippe", "retailleau")
+		for _, kva := range []int{6, 9} {
+			props["puissanceKva"].Enum = append(props["puissanceKva"].Enum, kva)
+		}
+		for _, salary := range []int{200000, 300000, 400000, 500000} {
+			props["salaireBrutMensuelCentimes"].Enum = append(props["salaireBrutMensuelCentimes"].Enum, salary)
+		}
+		props["consommationKwh"].Minimum = jsonschema.Ptr(0.0)
+		props["consommationKwh"].Maximum = jsonschema.Ptr(1_000_000.0)
+		props["transmissionPourcent"].Minimum = jsonschema.Ptr(0.0)
+		props["transmissionPourcent"].Maximum = jsonschema.Ptr(100.0)
+		props["cohortes"].MaxItems = jsonschema.Ptr(2)
+		props["cohortes"].UniqueItems = true
 	case "polradar_search":
 		schema.Description = "Renseignez au moins un filtre : query, candidate, theme, scope ou candidateStatus."
 		for _, key := range []string{"query", "candidate", "theme", "scope", "candidateStatus"} {
@@ -125,7 +142,7 @@ func toolOutput(name string) map[string]any {
 	absent := func(key string) map[string]any { return fields(map[string]string{key: "null"}) }
 	alternatives := func(items ...map[string]any) map[string]any { return map[string]any{"type": "object", "oneOf": items} }
 	switch name {
-	case answerTool:
+	case answerTool, scenarioTool:
 		schema, err := jsonschema.For[documentaryAnswer](nil)
 		if err != nil {
 			panic(err)
@@ -136,15 +153,26 @@ func toolOutput(name string) map[string]any {
 		for _, intent := range slices.Sorted(maps.Keys(answerRoutes)) {
 			props["intention"].Enum = append(props["intention"].Enum, intent)
 		}
-		props["resultats"].MaxItems = jsonschema.Ptr(answerComparisonLimit)
+		props["resultats"].MaxItems = jsonschema.Ptr(answerBundleItems)
+		props["volets"].MaxItems = jsonschema.Ptr(answerBundleParts)
+		part := props["volets"].Items.Properties
+		part["volet"].Enum = []any{"proposition", "scrutin", "juridique", "financement"}
+		part["candidatures"].MaxItems = jsonschema.Ptr(answerComparisonLimit)
+		part["indicesResultats"].MaxItems = jsonschema.Ptr(answerBundleItems)
+		part["indicesResultats"].Items.Minimum = jsonschema.Ptr(0.0)
+		part["indicesResultats"].Items.Maximum = jsonschema.Ptr(float64(answerBundleItems - 1))
 		props["resultats"].Items.Properties["sources"].MaxItems = jsonschema.Ptr(answerSourceLimit)
 		props["resultats"].Items.Properties["chiffres"].MaxItems = jsonschema.Ptr(answerFactLimit)
 		props["resultats"].Items.Properties["biographie"].MaxItems = jsonschema.Ptr(answerBiographyLimit)
 		comparison := props["resultats"].Items.Properties["comparaison"].Properties
 		comparison["etat"].Enum = []any{"position", "complement-seul", "non-documente"}
 		comparison["supplementaires"].MaxItems = jsonschema.Ptr(answerComparisonSupplementLimit)
-		schema.If = &jsonschema.Schema{Properties: map[string]*jsonschema.Schema{"intention": {Enum: []any{"comparaison"}}}}
-		schema.Else = &jsonschema.Schema{Properties: map[string]*jsonschema.Schema{"resultats": {MaxItems: jsonschema.Ptr(answerLimit)}}}
+		schema.If = &jsonschema.Schema{Properties: map[string]*jsonschema.Schema{"intention": {Enum: []any{"dossier"}}}}
+		schema.Else = &jsonschema.Schema{
+			If:   &jsonschema.Schema{Properties: map[string]*jsonschema.Schema{"intention": {Enum: []any{"comparaison", "historique"}}}},
+			Then: &jsonschema.Schema{Properties: map[string]*jsonschema.Schema{"resultats": {MaxItems: jsonschema.Ptr(answerComparisonLimit)}}},
+			Else: &jsonschema.Schema{Properties: map[string]*jsonschema.Schema{"resultats": {MaxItems: jsonschema.Ptr(answerLimit)}}},
+		}
 		data = schema
 	case "polradar_question", "polradar_comparer":
 		data = alternatives(fields(paged), absent("question"))

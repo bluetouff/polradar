@@ -82,6 +82,19 @@ const datasets = [
     fields: ['version', 'sourceCommit', 'items'],
   },
   {
+    id: 'scenarios-economiques',
+    title: 'Scénarios économiques des ménages',
+    path: '/api/scenarios-economiques.json',
+    description:
+      'Références, profils et calculs pour l’électricité, la CSG et les retraites',
+    unit: 'Centimes, kWh et pourcentages de transmission. Âges en mois et durées en trimestres.',
+    provenance:
+      'CRE, Service Public, droit en vigueur, documents de campagne et calcul Polradar.',
+    limits:
+      'Les hypothèses illustrent des effets mécaniques et des chiffrages annoncés distincts. Les paramètres et catégories de chaque simulation sont publiés.',
+    fields: ['version', 'sourceCommit', 'electricite', 'csg', 'retraites'],
+  },
+  {
     id: 'debats',
     title: 'Débats et entretiens',
     path: '/api/debats.json',

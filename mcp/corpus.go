@@ -124,15 +124,16 @@ type catalog struct {
 	Polls           []record
 }
 type snapshot struct {
-	contract    *dataContract
-	extraMu     sync.Mutex
-	editorial   *dossiers
-	territorial *territories
-	parliament  parliamentCache
-	archives    archivesCache
-	proofs      *documentaryGraph
-	lexical     []lexicalRecord
-	searchIndex lexicalIndex
+	contract     *dataContract
+	extraMu      sync.Mutex
+	publications publicationCache
+	editorial    *dossiers
+	territorial  *territories
+	parliament   parliamentCache
+	archives     archivesCache
+	proofs       *documentaryGraph
+	lexical      []lexicalRecord
+	searchIndex  lexicalIndex
 	catalog
 	commit   string
 	root     string

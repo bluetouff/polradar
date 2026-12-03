@@ -14,6 +14,15 @@ export const electricitySources = {
   excise:
     'https://www.cre.fr/actualites/toute-lactualite/la-cre-propose-une-evolution-du-niveau-moyen-des-tarifs-reglementes-de-vente-de-lelectricite-de-25-ttc-au-1er-aout-2026.html',
 };
+export const electricityReferenceDate = '2026-08-01';
+export const electricityBudget = {
+  author: 'Équinoxe',
+  year: 2027,
+  grossBillions: 4.6,
+  netBillions: 3.8,
+  source:
+    'https://parti-equinoxe.fr/wp-content/uploads/2026/11/Parti-Equinoxe-Contre-budget-2027.pdf#page=47',
+};
 const standardVatPermille = 200;
 const referenceExciseCentsPerMwh = 3062;
 export const electricityPolicies = [
@@ -47,6 +56,29 @@ export const electricityPolicies = [
 // integer products safely below Number.MAX_SAFE_INTEGER.
 export const maxAnnualKwh = 1_000_000;
 
+// Price numerators are expressed in cents/kWh, with a common denominator
+// for the reference and the alternative. Keep all intermediate values exact.
+export function electricityRate(profile, policy) {
+  const vat = 1000 + standardVatPermille;
+  if ('vatPermille' in policy)
+    return {
+      reference: profile.centsPerMwh * vat,
+      full: profile.centsPerMwh * (1000 + policy.vatPermille),
+      denominator: 1000 * vat,
+    };
+  return {
+    reference: profile.centsPerMwh * 1000,
+    full:
+      profile.centsPerMwh * 1000 +
+      (policy.exciseCentsPerMwh - referenceExciseCentsPerMwh) * vat,
+    denominator: 1_000_000,
+  };
+}
+
+function roundPrice(numerator, denominator) {
+  return Math.floor((numerator + denominator / 2) / denominator);
+}
+
 export function electricityComparison(kva, kwh, transmission = 100) {
   const profile = electricityProfiles.find((p) => p.kva === kva);
   if (
@@ -59,29 +91,19 @@ export function electricityComparison(kva, kwh, transmission = 100) {
     transmission > 100
   )
     return null;
-  const centsPerMwh = profile.centsPerMwh;
-  const reference = (kwh * centsPerMwh) / 1000;
-  const current = Math.round(reference);
+  const current = roundPrice(kwh * profile.centsPerMwh, 1000);
   const alternatives = electricityPolicies.map((policy) => {
-    const fullAmount =
-      'vatPermille' in policy
-        ? (kwh * centsPerMwh * (1000 + policy.vatPermille)) /
-          (1000 * (1000 + standardVatPermille))
-        : (kwh *
-            (centsPerMwh * 1000 +
-              (policy.exciseCentsPerMwh - referenceExciseCentsPerMwh) *
-                (1000 + standardVatPermille))) /
-          1_000_000;
-    // Keep the 100% comparator on the same before/after cent rounding.
+    const rate = electricityRate(profile, policy);
     // At partial transmission, round the hypothetical bill before showing the gap.
-    const amount = Math.round(
-      (reference * (100 - transmission) + fullAmount * transmission) / 100,
+    const amount = roundPrice(
+      kwh * (rate.reference * (100 - transmission) + rate.full * transmission),
+      rate.denominator * 100,
     );
     return {
       measure: policy.measure,
       amount,
       difference: current - amount,
-      fullDifference: current - Math.round(fullAmount),
+      fullDifference: current - roundPrice(kwh * rate.full, rate.denominator),
     };
   });
   return { current, alternatives };

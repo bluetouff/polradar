@@ -88,6 +88,9 @@ func TestPublishedBancDocumentaire(t *testing.T) {
 		if q.Outil == answerTool && !answerAvailable {
 			continue
 		}
+		if q.Outil == scenarioTool && c.contract.major("scenarios-economiques") == 0 {
+			continue
+		}
 		// The compatibility archive predates the documentary credits for these measures.
 		if c.commit == answerLegacyCommit && q.Outil == "polradar_measure" {
 			switch q.Arguments["id"] {
@@ -208,7 +211,7 @@ func TestPublishedBancDocumentaire(t *testing.T) {
 		t.Errorf("couverture insuffisante de %d familles et %d appels distincts", len(families), len(calls))
 	}
 	for _, name := range toolNames {
-		if name == answerTool && !answerAvailable {
+		if name == answerTool && !answerAvailable || name == scenarioTool && c.contract.major("scenarios-economiques") == 0 {
 			continue
 		}
 		if !tools[name] {

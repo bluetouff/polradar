@@ -25,7 +25,8 @@ SERVER = "polradar_recette"
 FIXTURES = ROOT / "mcp/testdata"
 TURN_TIMEOUT = 55
 ANSWER_TOOL = "polradar_answer"
-TOOLS = {*PROTOCOL["TOOLS"], ANSWER_TOOL}
+ANSWER_TOOLS = {ANSWER_TOOL, "polradar_scenario"}
+TOOLS = {*PROTOCOL["TOOLS"], *ANSWER_TOOLS}
 ANSWER_STATES = {"documente", "partiel", "sans-resultat", "ambigu", "hors-perimetre"}
 CALL_LIMIT = 24
 PROMPT = """Réponds en français à la question à partir du seul serveur MCP Polradar. Donne une ligne de faits par élément demandé. Dans chaque champ « valeur », écris seulement la valeur courte, comme dans une cellule de tableau, sans sujet, verbe, titre ni commentaire. Conserve les seuils et unités. Dans « citations », donne l’adresse HTTPS brute d’un document fourni par l’outil, de préférence la source originale, sans lien Markdown ni paramètre ajouté. Si le registre ne couvre pas la donnée demandée, utilise le statut « indisponible » et donne une seule valeur décrivant ce manque avec l’adresse du registre.
@@ -327,7 +328,7 @@ def describe_call(case, call, order=None):
     if status != "recu":
         return report
     state = data.get("etat")
-    if tool == ANSWER_TOOL and isinstance(state, str) and state in ANSWER_STATES:
+    if tool in ANSWER_TOOLS and isinstance(state, str) and state in ANSWER_STATES:
         report["etat"] = state
     results = data.get("resultats")
     ranked = [set(result_addresses(row)) for row in results] if isinstance(results, list) else []
