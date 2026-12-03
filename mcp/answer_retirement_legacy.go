@@ -9,10 +9,14 @@ import (
 
 var legacyRetirementDeparture = regexp.MustCompile(`\b(?:depart(?: a la retraite)?|partir|partirai|prise d effet(?: de la pension)?|retraite) (?:prevu |envisage )?en (20[0-9]{2})\b`)
 
+func outsideFrenchScope(text string) bool {
+	return answerHas(text, "belgique", "suisse", "luxembourg", "allemagne", "canada", "quebec", "royaume uni", "espagne", "italie", "portugal", "a l etranger", "hors de france")
+}
+
 func (c *snapshot) answerLegacyRetirementLaw(question, text string) (documentaryAnswer, bool, error) {
 	result := economicScenarioAnswer("retraites")
 	result.Intent = "juridique"
-	if answerHas(text, "belgique", "suisse", "luxembourg", "allemagne", "canada", "quebec", "royaume uni", "espagne", "italie", "portugal", "a l etranger", "hors de france") {
+	if outsideFrenchScope(text) {
 		result.describe("ambigu", "contexte_juridique_a_preciser", "Le tableau couvre le cas général du régime général français. Précisez le régime applicable.")
 		return result, true, nil
 	}

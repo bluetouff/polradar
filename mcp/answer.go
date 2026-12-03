@@ -94,17 +94,18 @@ type answerCoverage struct {
 }
 
 type documentaryAnswer struct {
-	HistoryAt   *answerHistoryAtDate `json:"historiqueDate,omitempty"`
-	State       string               `json:"etat"`
-	Intent      string               `json:"intention"`
-	Title       string               `json:"titre"`
-	Explanation string               `json:"explication"`
-	Reason      string               `json:"motif,omitempty"`
-	Absence     *answerAbsence       `json:"absence,omitempty"`
-	Coverage    answerCoverage       `json:"couverture"`
-	Results     []answerItem         `json:"resultats"`
-	Links       []answerLink         `json:"liens"`
-	Parts       []answerPart         `json:"volets,omitempty"`
+	HistoryAt     *answerHistoryAtDate `json:"historiqueDate,omitempty"`
+	State         string               `json:"etat"`
+	Intent        string               `json:"intention"`
+	Title         string               `json:"titre"`
+	Explanation   string               `json:"explication"`
+	Reason        string               `json:"motif,omitempty"`
+	Absence       *answerAbsence       `json:"absence,omitempty"`
+	Coverage      answerCoverage       `json:"couverture"`
+	Results       []answerItem         `json:"resultats"`
+	Links         []answerLink         `json:"liens"`
+	Parts         []answerPart         `json:"volets,omitempty"`
+	specificScope bool
 }
 
 type answerRoute struct{ title, scope, path, action string }
@@ -117,6 +118,7 @@ var answerRoutes = map[string]answerRoute{
 	"proposition":  {"Propositions documentées", "Fiches courantes de campagne, de parti et d’orientation", "/recherche/", "Consulter le catalogue des propositions"},
 	"comparaison":  {"Comparer des propositions", "Questions et positions documentées dans la grille comparative", "/comparer/", "Ouvrir le comparateur"},
 	"source":       {"Sources et passages", "Sources associées aux fiches et catalogue documentaire", "/sources/", "Consulter le catalogue des sources"},
+	"recherche":    {"Pièces documentaires retrouvées", "Pièces sourcées de plusieurs collections de l’édition", "/recherche/", "Ouvrir la recherche"},
 	"scrutin":      {"Scrutins et votes documentés", "Scrutins du registre parlementaire indexé", "/votes/recherche/", "Explorer le registre parlementaire"},
 	"sondage":      {"Scénarios de sondage", "Scénarios enregistrés et notices correspondantes", "/sondages/", "Lire les sondages par scénario"},
 	"economie":     {"Séries économiques", "Indicateurs économiques publiés", "/economie/", "Consulter les séries économiques"},
@@ -414,6 +416,7 @@ func (c *snapshot) answer(a answerArgs) (any, bool, error) {
 		if len(people) == 0 {
 			if answer, handled, lookupErr := c.answerNamedAgenda(a.Question, text); handled || lookupErr != nil {
 				result, err = answer, lookupErr
+				result.specificScope = true
 				break
 			}
 		}
@@ -514,6 +517,7 @@ func (c *snapshot) answer(a answerArgs) (any, bool, error) {
 	if result.Intent == "proposition" && result.State == "sans-resultat" {
 		c.answerReviewedProgrammeGap(&result, topic, people)
 	}
+	c.recoverDocumentaryPieces(&result, a.Question, people)
 	return finalizeAnswer(result, a.Format)
 }
 
