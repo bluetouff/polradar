@@ -440,6 +440,202 @@ footer {
 #referral-other .referral-table {
   margin-top: 16px;
 }
+
+#report[data-history] .metrics {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.history-context,
+.raw-heading {
+  color: #52646b;
+}
+.history-context {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  column-gap: 12px;
+  margin: 8px 0 -8px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.history-context p {
+  margin: 4px 0;
+}
+.history-context a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  color: #245c58;
+  font-weight: 650;
+  text-underline-offset: 0.2em;
+}
+#report[data-history][data-raw] .audience-grid {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+}
+#report[data-history]:not([data-raw]) .audience-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+.raw-heading {
+  margin: 28px 0 12px;
+}
+.raw-heading h2 {
+  margin: 0 0 2px;
+  color: #1c343e;
+}
+.annual-chart {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 5px 9px;
+  margin: 0;
+  color: #52646b;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.annual-scale,
+.annual-dates {
+  display: flex;
+  justify-content: space-between;
+}
+.annual-scale {
+  flex-direction: column;
+  text-align: end;
+}
+.annual-plot,
+.legend-unobserved::before {
+  background: repeating-linear-gradient(135deg, #fffdf8 0 4px, #e6ece5 4px 5px);
+}
+.annual-plot {
+  display: block;
+  width: 100%;
+  height: clamp(94px, 16vw, 168px);
+  border-block: 1px solid #cbd5cf;
+}
+.annual-observed {
+  fill: #e6ece5;
+}
+.annual-bar {
+  fill: #397d76;
+}
+.annual-zero {
+  fill: #52646b;
+}
+.annual-dates,
+.annual-legend {
+  grid-column: 2;
+}
+.annual-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin-top: 6px;
+}
+.annual-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.annual-legend span::before {
+  content: '';
+  inline-size: 11px;
+  block-size: 9px;
+  border: 1px solid #8daba9;
+  border-radius: 2px;
+}
+.legend-observed::before {
+  background: #e6ece5;
+  border-block-end-color: #397d76;
+}
+.date-details {
+  margin-top: 14px;
+  border-top: 1px solid #d7dfd9;
+}
+.date-details summary {
+  min-height: 44px;
+  padding-block: 10px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.date-details .select-field {
+  margin: 6px 0 12px;
+}
+.date-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.date-table th,
+.date-table td {
+  padding: 6px 0 6px 5px;
+  border-bottom: 1px solid #e1e6de;
+  text-align: right;
+  vertical-align: top;
+}
+.date-table th:first-child {
+  width: 29%;
+  padding-inline-start: 0;
+  text-align: left;
+}
+.date-table tbody th {
+  font-weight: 500;
+}
+.date-table .unobserved,
+#archive-empty {
+  color: #52646b;
+}
+.history-archives {
+  border-inline-start: 3px solid #397d76;
+}
+#archives-title {
+  scroll-margin-block-start: 20px;
+}
+#archive-empty {
+  margin: 0;
+  font-size: 13px;
+}
+@media (forced-colors: active) {
+  .annual-observed {
+    fill: GrayText;
+  }
+  .annual-bar,
+  .annual-zero {
+    fill: CanvasText;
+  }
+}
+@media (max-width: 850px) {
+  #report[data-history][data-raw] .audience-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 650px) {
+  #report[data-history] .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  #report[data-history] .metrics article {
+    padding: 10px;
+  }
+  #report[data-history] .metrics article:first-child {
+    grid-column: 1 / -1;
+  }
+  #report[data-history] .metrics strong {
+    font-size: clamp(16px, 6vw, 28px);
+    overflow-wrap: anywhere;
+  }
+  #report[data-history] .metrics article:first-child strong {
+    font-size: 28px;
+  }
+  #report[data-history] .chart-panel {
+    padding: 14px;
+  }
+  .annual-legend {
+    grid-column: 1 / -1;
+  }
+}
 #referral-other + .panel-note {
   margin: 14px 0 0;
 }

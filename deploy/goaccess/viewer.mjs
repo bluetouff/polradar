@@ -1,9 +1,20 @@
 const number = new Intl.NumberFormat('fr-FR');
-const dateLabel = (value) =>
-  new Intl.DateTimeFormat('fr-FR', {
-    dateStyle: 'short',
-    timeZone: 'Europe/Paris',
-  }).format(new Date(`${value}T12:00:00Z`));
+const compactNumber = new Intl.NumberFormat('fr-FR', { notation: 'compact' });
+const dayFormat = new Intl.DateTimeFormat('fr-FR', {
+  dateStyle: 'short',
+  timeZone: 'Europe/Paris',
+});
+const monthFormat = new Intl.DateTimeFormat('fr-FR', {
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'Europe/Paris',
+});
+const atNoon = (value) => new Date(`${value}T12:00:00Z`);
+const dateLabel = (value) => dayFormat.format(atNoon(value));
+const dayMs = 86400000;
+const historyLength = 365;
+const counts = ['hits', 'profiles', 'bytes'];
+const scopes = ['all', 'withoutKnownBots'];
 const make = (tag, text, className) => {
   const el = document.createElement(tag);
   if (text !== undefined) el.textContent = text;
@@ -18,8 +29,53 @@ const validCount = (v) => Number.isSafeInteger(v) && v >= 0;
 const validDate = (v) =>
   typeof v === 'string' &&
   /^\d{4}-\d{2}-\d{2}$/.test(v) &&
-  Number.isFinite(Date.parse(`${v}T12:00:00Z`)) &&
-  new Date(`${v}T12:00:00Z`).toISOString().slice(0, 10) === v;
+  Number.isFinite(atNoon(v).getTime()) &&
+  atNoon(v).toISOString().slice(0, 10) === v;
+function sumDays(days, scope) {
+  const total = { profiles: 0, hits: 0, bytes: 0 };
+  for (const day of days) {
+    for (const key of counts) total[key] += day[scope][key];
+  }
+  return total;
+}
+function validateHistory(history) {
+  if (
+    !validDate(history?.startDate) ||
+    !validDate(history.endDate) ||
+    atNoon(history.endDate) - atNoon(history.startDate) !==
+      (historyLength - 1) * dayMs ||
+    !Array.isArray(history.days) ||
+    history.days.length > historyLength ||
+    !Array.isArray(history.archived)
+  )
+    throw Error('Fenêtre annuelle invalide.');
+  for (const [rows, archived] of [
+    [history.days, false],
+    [history.archived, true],
+  ]) {
+    const dates = new Set();
+    for (const row of rows) {
+      if (
+        !validDate(row?.date) ||
+        dates.has(row.date) ||
+        row.date > history.endDate ||
+        row.date < history.startDate !== archived ||
+        !scopes.every(
+          (scope) =>
+            counts.every((key) => validCount(row[scope]?.[key])) &&
+            row[scope].profiles <= row[scope].hits,
+        ) ||
+        !counts.every((key) => row.withoutKnownBots[key] <= row.all[key])
+      )
+        throw Error('Observation annuelle ou archivée invalide.');
+      dates.add(row.date);
+    }
+  }
+  for (const scope of scopes) {
+    if (!Object.values(sumDays(history.days, scope)).every(validCount))
+      throw Error('Cumul annuel invalide.');
+  }
+}
 function validate(data) {
   if (
     data?.schemaVersion !== 1 ||
@@ -27,6 +83,7 @@ function validate(data) {
     !Number.isFinite(Date.parse(data.generatedAt))
   )
     throw Error('Format du rapport invalide.');
+  if (data.history !== undefined) validateHistory(data.history);
   if (data.status === 'waiting') return data;
   if (
     !validDate(data.firstDate) ||
@@ -171,85 +228,76 @@ function renderReferrals(view, period) {
   }
   return distinct;
 }
-function render() {
-  const data = snapshot;
-  const stale = Date.now() - Date.parse(data.generatedAt) > 35 * 60000;
-  feedback.textContent = stale
-    ? 'Ce rapport a plus de 35 minutes. Vérifier le service de génération avant de conclure sur le trafic récent.'
-    : data.status === 'waiting'
-      ? 'Collecte active : aucune requête analysable dans le journal dédié pour le moment.'
-      : '';
-  const period = !data.firstDate
-    ? 'Aucune période observée'
-    : data.firstDate === data.lastDate
-      ? `Le ${dateLabel(data.firstDate)}`
-      : `Du ${dateLabel(data.firstDate)} au ${dateLabel(data.lastDate)}`;
-  document.querySelector('#coverage').textContent = period;
-  document.querySelector('#generated-at').textContent =
-    `Généré le ${new Date(data.generatedAt).toLocaleString('fr-FR', { timeZone: 'Europe/Paris' })} (Paris)`;
-  report.hidden = data.status !== 'ready';
-  if (report.hidden) return;
-  const view = data[document.querySelector('#scope').value];
-  const sites = renderReferrals(view, period);
+const periodLabel = (first, last) =>
+  first === last
+    ? `Le ${dateLabel(first)}`
+    : `Du ${dateLabel(first)} au ${dateLabel(last)}`;
+const currentScope = () => document.querySelector('#scope').value;
+const currentMetric = () => document.querySelector('#daily-metric').value;
+const dateOrder = (a, b) => b.date.localeCompare(a.date);
+function renderMetrics({ profiles, hits, bytes }, profileNote, sites) {
   const metrics = document.querySelector('#metrics');
   metrics.replaceChildren();
-  for (const [label, value, note] of [
-    [
-      'Visiteurs uniques',
-      number.format(view.dailyProfiles),
-      data.firstDate === data.lastDate
-        ? `Uniques GoAccess du ${dateLabel(data.firstDate)}`
-        : 'Cumul des uniques journaliers sur la période',
-    ],
+  const cards = [
+    ['Visiteurs uniques', profiles, profileNote, number.format],
     [
       'Requêtes analysées',
-      number.format(view.requests),
+      hits,
       'Ressources et erreurs incluses',
+      number.format,
     ],
-    ['Sites référents', number.format(sites), 'Domaines externes recensés'],
     [
       'Données transférées',
-      byteLabel(view.bytes),
+      bytes,
       'Octets consignés dans les journaux',
+      byteLabel,
     ],
-  ]) {
+  ];
+  if (sites !== undefined)
+    cards.splice(2, 0, [
+      'Sites référents',
+      sites,
+      'Domaines externes recensés',
+      number.format,
+    ]);
+  for (const [label, value, note, format] of cards) {
     const card = make('article');
     card.append(
       make('span', label),
-      make('strong', value),
+      make('strong', value === null ? 'Indisponible' : format(value)),
       make('small', note),
     );
     metrics.append(card);
   }
+}
+function renderLegacyDaily(daily, metric) {
   const chart = document.querySelector('#daily-chart');
   chart.replaceChildren();
-  const daily = [...view.panels.visitors].sort((a, b) =>
-    a.label.localeCompare(b.label),
-  );
-  const metric = document.querySelector('#daily-metric').value;
   const unit = metric === 'profiles' ? 'visiteurs uniques' : 'requêtes';
-  document.querySelector('#daily-title').textContent =
-    metric === 'profiles' ? 'Visiteurs uniques par jour' : 'Requêtes par jour';
   if (!daily.length)
     chart.append(make('p', 'Aucune observation dans ce filtre.'));
   else {
     const max = Math.max(1, ...daily.map((r) => r[metric]));
     const grid = make('div', undefined, 'daily-bars');
-    daily.forEach((row) => {
-      const bar = make('div', undefined, 'day');
-      bar.append(
-        make('strong', number.format(row[metric])),
-        meter(
-          row[metric],
-          max,
-          `${dateLabel(row.label)} : ${number.format(row[metric])} ${unit}`,
-        ),
-        make('span', dateLabel(row.label)),
-      );
-      grid.append(bar);
-    });
+    [...daily]
+      .sort((a, b) => a.label.localeCompare(b.label))
+      .forEach((row) => {
+        const bar = make('div', undefined, 'day');
+        bar.append(
+          make('strong', number.format(row[metric])),
+          meter(
+            row[metric],
+            max,
+            `${dateLabel(row.label)} : ${number.format(row[metric])} ${unit}`,
+          ),
+          make('span', dateLabel(row.label)),
+        );
+        grid.append(bar);
+      });
     chart.append(grid);
   }
+}
+function renderRawPanels(view) {
   const panels = document.querySelector('#panels');
   panels.replaceChildren();
   for (const [key, title] of [
@@ -289,6 +337,229 @@ function render() {
     panels.append(section);
   }
 }
+function calendarRows(history) {
+  const observed = new Map(history.days.map((row) => [row.date, row]));
+  const start = atNoon(history.startDate).getTime();
+  // UTC noon supplies stable civil dates on both Paris time changes.
+  return Array.from({ length: historyLength }, (_, index) => {
+    const date = new Date(start + index * dayMs).toISOString().slice(0, 10);
+    return observed.get(date) ?? { date };
+  });
+}
+function svgElement(tag, attributes) {
+  const member = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [key, value] of Object.entries(attributes))
+    member.setAttribute(key, value);
+  return member;
+}
+function renderAnnualChart(history, scope, metric) {
+  const chart = document.querySelector('#daily-chart');
+  chart.replaceChildren();
+  if (!history.days.length) {
+    chart.append(make('p', 'Aucune observation pour les 365 derniers jours.'));
+    return;
+  }
+  const maximum = Math.max(0, ...history.days.map((row) => row[scope][metric]));
+  const figure = make('figure', undefined, 'annual-chart');
+  // The actual figures and missing days are available in the monthly table.
+  figure.setAttribute('aria-hidden', 'true');
+  const scale = make('div', undefined, 'annual-scale');
+  scale.append(make('span', compactNumber.format(maximum)), make('span', '0'));
+  const plot = svgElement('svg', {
+    viewBox: `0 0 ${historyLength} 100`,
+    preserveAspectRatio: 'none',
+    class: 'annual-plot',
+    focusable: 'false',
+  });
+  calendarRows(history).forEach((row, index) => {
+    const observed = row[scope];
+    if (!observed) return;
+    plot.append(
+      svgElement('rect', {
+        x: index,
+        y: 0,
+        width: 1,
+        height: 100,
+        class: 'annual-observed',
+      }),
+    );
+    const value = observed[metric];
+    const height = maximum > 0 ? Math.max(1, (100 * value) / maximum) : 1;
+    plot.append(
+      svgElement('rect', {
+        x: index + 0.1,
+        y: 100 - height,
+        width: 0.8,
+        height,
+        class: value === 0 ? 'annual-zero' : 'annual-bar',
+      }),
+    );
+  });
+  const dates = make('div', undefined, 'annual-dates');
+  dates.append(
+    make('span', dateLabel(history.startDate)),
+    make('span', dateLabel(history.endDate)),
+  );
+  const legend = make('figcaption', undefined, 'annual-legend');
+  legend.append(
+    make('span', 'Jour observé', 'legend-observed'),
+    make('span', 'Jour sans donnée', 'legend-unobserved'),
+  );
+  figure.append(scale, plot, dates, legend);
+  chart.append(figure);
+}
+function populateMonths(select, rows) {
+  const selected = select.value;
+  const months = [...new Set(rows.map(({ date }) => date.slice(0, 7)))];
+  select.replaceChildren();
+  for (const month of months) {
+    const option = make('option', monthFormat.format(atNoon(`${month}-01`)));
+    option.value = month;
+    select.append(option);
+  }
+  if (months.includes(selected)) select.value = selected;
+}
+function renderDateTable(target, rows, scope, month) {
+  const table = make('table', undefined, 'date-table');
+  table.setAttribute('aria-label', monthFormat.format(atNoon(`${month}-01`)));
+  const head = table.createTHead().insertRow();
+  for (const label of ['Date', 'Uniques', 'Requêtes', 'Volume']) {
+    const th = make('th', label);
+    th.scope = 'col';
+    head.append(th);
+  }
+  const body = table.createTBody();
+  for (const row of rows) {
+    if (!row.date.startsWith(month)) continue;
+    const line = body.insertRow();
+    const date = make('th');
+    date.scope = 'row';
+    const time = make('time', dateLabel(row.date));
+    time.dateTime = row.date;
+    date.append(time);
+    line.append(date);
+    const totals = row[scope];
+    if (totals) {
+      line.append(
+        make('td', number.format(totals.profiles)),
+        make('td', number.format(totals.hits)),
+        make('td', byteLabel(totals.bytes)),
+      );
+    } else {
+      const missing = make('td', 'Sans donnée', 'unobserved');
+      missing.colSpan = 3;
+      line.append(missing);
+    }
+  }
+  target.replaceChildren(table);
+}
+const dailyMonth = document.querySelector('#daily-month');
+const archiveMonth = document.querySelector('#archive-month');
+function renderDailyMonth() {
+  renderDateTable(
+    document.querySelector('#daily-values'),
+    calendarRows(snapshot.history).reverse(),
+    currentScope(),
+    dailyMonth.value,
+  );
+}
+function renderArchiveMonth() {
+  renderDateTable(
+    document.querySelector('#archive-values'),
+    [...snapshot.history.archived].sort(dateOrder),
+    currentScope(),
+    archiveMonth.value,
+  );
+}
+function renderHistory(history, scope) {
+  const total = history.days.length
+    ? sumDays(history.days, scope)
+    : { hits: null, profiles: null, bytes: null };
+  renderMetrics(total, 'Cumul des uniques journaliers observés');
+  const count = history.days.length;
+  const partialToday = history.days.some((row) => row.date === history.endDate)
+    ? ' · Le jour en cours est partiel.'
+    : '';
+  document.querySelector('#history-coverage').textContent =
+    `${number.format(count)} ${count === 1 ? 'jour observé' : 'jours observés'} sur 365${partialToday}`;
+  const dailyDetails = document.querySelector('#daily-details');
+  dailyDetails.hidden = !history.days.length;
+  if (!dailyDetails.hidden) {
+    populateMonths(dailyMonth, calendarRows(history).reverse());
+    renderDailyMonth();
+  }
+  const archived = [...history.archived].sort(dateOrder);
+  document.querySelector('#archive-empty').hidden = archived.length > 0;
+  document.querySelector('#archive-details').hidden = archived.length === 0;
+  document.querySelector('#archive-period').textContent = archived.length
+    ? periodLabel(archived.at(-1).date, archived[0].date)
+    : '';
+  if (archived.length) {
+    populateMonths(archiveMonth, archived);
+    renderArchiveMonth();
+  }
+}
+function renderDailyChart() {
+  const metric = currentMetric();
+  const scope = currentScope();
+  document.querySelector('#daily-title').textContent =
+    metric === 'profiles' ? 'Visiteurs uniques par jour' : 'Requêtes par jour';
+  if (snapshot.history) renderAnnualChart(snapshot.history, scope, metric);
+  else renderLegacyDaily(snapshot[scope].panels.visitors, metric);
+}
+function renderCurrentReferrals() {
+  const period = periodLabel(snapshot.firstDate, snapshot.lastDate);
+  return renderReferrals(
+    snapshot[currentScope()],
+    snapshot.history ? `Journaux disponibles · ${period}` : period,
+  );
+}
+function render() {
+  const data = snapshot;
+  const stale = Date.now() - Date.parse(data.generatedAt) > 35 * 60000;
+  const hasRaw = data.status === 'ready';
+  const history = data.history;
+  feedback.textContent = stale
+    ? 'Ce rapport a plus de 35 minutes. Vérifier le service de génération avant de conclure sur le trafic récent.'
+    : hasRaw
+      ? ''
+      : 'Collecte active : aucune requête analysable dans le journal dédié pour le moment.';
+  const period = hasRaw
+    ? periodLabel(data.firstDate, data.lastDate)
+    : 'Aucune période observée';
+  document.querySelector('#coverage').textContent = history
+    ? `365 jours · ${periodLabel(history.startDate, history.endDate)}`
+    : period;
+  document.querySelector('#generated-at').textContent =
+    `Généré le ${new Date(data.generatedAt).toLocaleString('fr-FR', { timeZone: 'Europe/Paris' })} (Paris)`;
+  report.hidden = !hasRaw && !history;
+  if (report.hidden) return;
+  report.toggleAttribute('data-history', !!history);
+  report.toggleAttribute('data-raw', hasRaw);
+  document.querySelector('#history-context').hidden = !history;
+  document.querySelector('#archives').hidden = !history;
+  document.querySelector('#referents').hidden = !hasRaw;
+  document.querySelector('#raw-heading').hidden = !history || !hasRaw;
+  document.querySelector('#panels').hidden = !hasRaw;
+  document.querySelector('#raw-period').textContent = period;
+  const scope = currentScope();
+  renderDailyChart();
+  if (history) renderHistory(history, scope);
+  else document.querySelector('#daily-details').hidden = true;
+  if (!hasRaw) return;
+  const view = data[scope];
+  const sites = renderCurrentReferrals();
+  renderRawPanels(view);
+  if (!history) {
+    renderMetrics(
+      { profiles: view.dailyProfiles, hits: view.requests, bytes: view.bytes },
+      data.firstDate === data.lastDate
+        ? `Uniques GoAccess du ${dateLabel(data.firstDate)}`
+        : 'Cumul des uniques journaliers sur la période',
+      sites,
+    );
+  }
+}
 async function load() {
   const button = document.querySelector('#refresh');
   button.disabled = true;
@@ -323,12 +594,14 @@ document.querySelector('#scope').addEventListener('change', () => {
   }
 });
 document.querySelector('#daily-metric').addEventListener('change', () => {
-  if (snapshot) render();
+  if (!report.hidden) renderDailyChart();
 });
 document.querySelector('#referral-more').addEventListener('click', () => {
   referralLimit += 20;
-  if (snapshot) render();
+  if (!report.hidden && snapshot.status === 'ready') renderCurrentReferrals();
 });
+dailyMonth.addEventListener('change', renderDailyMonth);
+archiveMonth.addEventListener('change', renderArchiveMonth);
 // A GoAccess-only installation has no Search Console report.
 const googleReport = document.getElementById('google-report');
 if (googleReport) {
