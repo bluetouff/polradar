@@ -3,6 +3,7 @@ package main
 import (
 	"cmp"
 	"math"
+	"regexp"
 	"slices"
 	"strings"
 	"sync"
@@ -13,16 +14,16 @@ type retrievalItem struct {
 	collection string
 	item       answerItem
 	text       string
+	expand     func(people []candidate, archive bool) []answerItem
 }
 
-type retrievalPosting struct {
-	doc   int
-	title bool
-}
+// Store the title match in the highest bit. The corpus size limit keeps the
+// document index well below the remaining 31 bits.
+const retrievalTitleBit uint32 = 1 << 31
 
 type retrievalIndex struct {
 	items    []retrievalItem
-	postings map[string][]retrievalPosting
+	postings map[string][]uint32
 }
 
 // Rebuilt with the immutable snapshot. The first fallback can load optional
@@ -34,12 +35,12 @@ type retrievalCache struct {
 
 func retrievalTerms(text string) []string {
 	return slices.DeleteFunc(canonicalWords(lexicalTokens(text)), func(word string) bool {
-		return len(word) < 2 || lexicon.stop[word] || lexicon.question[word] || answerNoise[word]
+		return len(word) < 2 || lexicon.stop[word] || lexicon.question[word] || answerNoise[word] || passageQuestionFraming[word]
 	})
 }
 
 func makeRetrievalIndex(collect func(func(retrievalItem))) retrievalIndex {
-	index := retrievalIndex{postings: map[string][]retrievalPosting{}}
+	index := retrievalIndex{postings: map[string][]uint32{}}
 	collect(func(entry retrievalItem) {
 		item := &entry.item
 		item.Sources = slices.DeleteFunc(slices.Clone(item.Sources), func(source answerSource) bool {
@@ -68,7 +69,11 @@ func makeRetrievalIndex(collect func(func(retrievalItem))) retrievalIndex {
 			return
 		}
 		for word := range words {
-			index.postings[word] = append(index.postings[word], retrievalPosting{len(index.items), title[word]})
+			posting := uint32(len(index.items))
+			if title[word] {
+				posting |= retrievalTitleBit
+			}
+			index.postings[word] = append(index.postings[word], posting)
 		}
 		// Keep the full text only for names that are not tied to a single dossier.
 		entry.text = ""
@@ -86,8 +91,15 @@ type retrievalScore struct {
 	title   float64
 }
 
-func (index *retrievalIndex) find(question string, people []candidate, archive, programme bool) []answerItem {
-	terms := retrievalTerms(question)
+type retrievalQuery struct {
+	topic   string
+	people  []candidate
+	archive bool
+	dates   []string
+}
+
+func (index *retrievalIndex) rank(query retrievalQuery) []int {
+	terms := retrievalTerms(query.topic)
 	slices.Sort(terms)
 	terms = slices.Compact(terms)
 	if len(terms) < 2 {
@@ -105,20 +117,22 @@ func (index *retrievalIndex) find(question string, people []candidate, archive, 
 		}
 		totalWeight += weight
 		for _, posting := range postings {
-			entry := scores[posting.doc]
+			id := int(posting &^ retrievalTitleBit)
+			entry := scores[id]
 			entry.matched++
 			entry.weight += weight
-			if posting.title {
+			if posting&retrievalTitleBit != 0 {
 				entry.title += weight
 			}
-			scores[posting.doc] = entry
+			scores[id] = entry
 		}
 	}
+	programme := answerHas(query.topic, "dans son programme", "dans leur programme", "dans le programme", "ses propositions")
 	var ranked []int
 	for id, score := range scores {
 		entry := index.items[id]
 		if score.matched < 2 || score.weight < totalWeight*0.46 || score.title == 0 && score.matched < 3 ||
-			entry.collection == "archives" && !archive || programme && !entry.isProgramme() || !entry.matchesPeople(people) {
+			entry.collection == "archives" && !entry.matchesArchive(query) || programme && !entry.isProgramme() || !entry.matchesPeople(query.people) {
 			continue
 		}
 		ranked = append(ranked, id)
@@ -135,23 +149,54 @@ func (index *retrievalIndex) find(question string, people []candidate, archive, 
 		if order := cmp.Compare(left.collection, right.collection); order != 0 {
 			return order
 		}
+		if order := cmp.Compare(left.item.Version, right.item.Version); order != 0 {
+			return order
+		}
 		return cmp.Compare(left.item.Sources[0].URL, right.item.Sources[0].URL)
 	})
+	return ranked
+}
 
+func (index *retrievalIndex) find(queries []retrievalQuery) []answerItem {
 	results := make([]answerItem, 0, answerLimit)
 	seen := map[string]bool{}
-	for _, id := range ranked {
-		item := index.items[id].item
-		key := item.ID
-		if item.Version != "" {
-			key = item.Version
+	// Give each distinct request a place before filling with near matches
+	// found from the whole question. A date or a candidate name on its own
+	// never forms a search request.
+	for i, query := range queries {
+		limit := answerLimit
+		if i < len(queries)-1 {
+			limit = len(results) + 1
 		}
-		if seen[key] {
-			continue
+		for _, id := range index.rank(query) {
+			entry := index.items[id]
+			items := []answerItem{entry.item}
+			if entry.expand != nil {
+				items = entry.expand(query.people, query.archive)
+			}
+			for _, item := range items {
+				key := "fiche:" + item.ID
+				if item.Version != "" {
+					key = "version:" + item.Version
+				}
+				if seen[key] {
+					continue
+				}
+				seen[key] = true
+				// A related document can be useful while its numbers refer to a
+				// different date. Keep the link and only return in-scope facts.
+				item.Facts = slices.DeleteFunc(slices.Clone(item.Facts), func(fact answerFact) bool {
+					return !query.matchesFactDate(item, fact)
+				})
+				results = append(results, item)
+				if len(results) == limit {
+					break
+				}
+			}
+			if len(results) == limit {
+				break
+			}
 		}
-		seen[key] = true
-		item.Facts = slices.Clone(item.Facts) // Citation binding mutates a response, never the index.
-		results = append(results, item)
 		if len(results) == answerLimit {
 			break
 		}
@@ -159,8 +204,53 @@ func (index *retrievalIndex) find(question string, people []candidate, archive, 
 	return results
 }
 
+func (q retrievalQuery) matchesFactDate(item answerItem, fact answerFact) bool {
+	for _, date := range q.dates {
+		if !strings.Contains(fact.Period, date) && fact.Value != date &&
+			(fact.Period != "" || item.Date != date || item.Kind == "consultation") {
+			return false
+		}
+	}
+	return true
+}
+
+var retrievalSentence = regexp.MustCompile(`[;!?]+|[.]\s+`)
+
+func (c *snapshot) retrievalQueries(question string, whole retrievalQuery) []retrievalQuery {
+	clauses := splitBundleQuestions(question)
+	if len(clauses) == 0 {
+		clauses = retrievalSentence.Split(question, answerLimit+1)
+	}
+	var queries []retrievalQuery
+	for _, clause := range clauses {
+		people, topic := c.answerCandidates(normalize(clause))
+		if len(people) == 0 && answerHas(topic, "son", "sa", "ses", "leur", "leurs", "il", "elle", "ils", "elles") {
+			people = whole.people
+		}
+		if topic != whole.topic && len(retrievalTerms(topic)) >= 3 && !slices.ContainsFunc(queries, func(query retrievalQuery) bool {
+			return query.topic == topic && slices.EqualFunc(query.people, people, func(a, b candidate) bool { return a.ID == b.ID })
+		}) {
+			queries = append(queries, retrievalQuery{topic: topic, people: people, archive: asksRetrievalArchive(topic), dates: answerDates(clause)})
+		}
+		if len(queries) == answerLimit-1 {
+			break
+		}
+	}
+	return append(queries, whole)
+}
+
+func asksRetrievalArchive(text string) bool {
+	return answerHas(text, "archive", "archives", "ancien programme")
+}
+
+func (entry retrievalItem) matchesArchive(query retrievalQuery) bool {
+	return query.archive || slices.ContainsFunc(query.people, func(person candidate) bool {
+		return person.WithdrawnOn != "" && entry.matchesPeople([]candidate{person})
+	})
+}
+
 func (entry retrievalItem) isProgramme() bool {
-	return entry.collection == "mesures" || entry.collection == "archives" && entry.item.Version != ""
+	return entry.collection == "mesures" || entry.collection == "questions" || entry.collection == "archives" && entry.item.Version != ""
 }
 
 func (entry retrievalItem) matchesPeople(people []candidate) bool {
@@ -202,20 +292,19 @@ func (c *snapshot) recoverDocumentaryPieces(result *documentaryAnswer, question 
 		// scenario as evidence for the requested condition, amount or date.
 		return
 	}
-	archive := result.Intent == "historique" || answerHas(text, "archive", "archives", "ancien programme") ||
-		slices.ContainsFunc(people, func(person candidate) bool { return person.WithdrawnOn != "" })
+	archive := result.Intent == "historique" || asksRetrievalArchive(text)
 	c.retrieval.once.Do(func() {
 		c.retrieval.index = makeRetrievalIndex(func(emit func(retrievalItem)) {
 			c.appendRetrievalProgrammeItems(emit)
 			c.appendRetrievalCollectionItems(emit)
+			c.appendRetrievalQuestionItems(emit)
 		})
 	})
-	programme := answerHas(text, "dans son programme", "dans leur programme", "dans le programme", "ses propositions")
-	items := c.retrieval.index.find(topic, people, archive, programme)
+	items := c.retrieval.index.find(c.retrievalQueries(question, retrievalQuery{topic: topic, people: people, archive: archive, dates: answerDates(question)}))
 	if len(items) == 0 {
 		return
 	}
 	*result = newDocumentaryAnswer("recherche")
 	result.Results = items
-	result.describe("partiel", "pieces_connexes", "Ces pièces correspondent à la demande. Chaque fait conserve son document et son contexte. La présence d’une pièce ne suffit pas à trancher la question entière.")
+	result.describe("partiel", "pieces_connexes", "Ces pièces portent sur les sujets retrouvés. Vérifiez la portée et les conditions de chacune avant d’en tirer une réponse.")
 }
