@@ -4,6 +4,7 @@ import { francePath, projectFrance } from './campaign-visuals-view.mjs';
 import { divergenceGroups } from './divergences.mjs';
 import { householdSimulators } from './household-simulators.mjs';
 import { digitalMeasureIds } from './digital-topics.mjs';
+import { briefIllustrationFor } from './brief-illustrations.mjs';
 import {
   electricityComparison,
   electricityPolicies,
@@ -20,7 +21,6 @@ if (
 const measures = read('measures'),
   candidates = read('candidates').filter((person) => !person.withdrawnOn),
   themes = read('themes');
-const briefIllustrations = read('brief-illustrations');
 const current = measures.filter((m) => m.scope !== 'archive');
 const sources = read('sources'),
   versions = read('versions'),
@@ -1109,19 +1109,6 @@ export const socialImages = defs.map(
     };
   },
 );
-export function briefIllustrationFor(pathname) {
-  const slug = /^\/breves\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/.exec(pathname)?.[1];
-  if (!slug || !Object.hasOwn(briefIllustrations, slug)) return;
-  const description = briefIllustrations[slug];
-  const alt = typeof description === 'string' ? description.trim() : '';
-  if (!alt) return;
-  return {
-    src: `/illustrations/breves/${slug}.png`,
-    url: `/partage/breves/${slug}.png`,
-    alt,
-  };
-}
-
 export function socialImageFor(pathname) {
   const path = pathname.endsWith('/') ? pathname : `${pathname}/`;
   return (

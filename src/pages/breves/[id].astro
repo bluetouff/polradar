@@ -4,16 +4,18 @@ import Base from '../../layouts/Base.astro';
 import SourceLinks from '../../components/SourceLinks.astro';
 import { candidateById, formatDate } from '../../lib/data';
 import { campaignBriefs } from '../../lib/briefs';
-import { briefIllustrationFor } from '../../lib/social-images.mjs';
+import {
+  briefIllustrationWidth,
+  briefIllustrationHeight,
+} from '../../lib/brief-illustrations.mjs';
 export async function getStaticPaths() {
   return (await campaignBriefs()).map((brief) => ({
     params: { id: brief.article.id },
     props: { brief },
   }));
 }
-const { article, event, entry } = Astro.props.brief;
+const { article, event, entry, illustration } = Astro.props.brief;
 const Content = entry ? (await render(entry)).Content : null;
-const illustration = briefIllustrationFor(Astro.url.pathname);
 ---
 
 <Base
@@ -26,10 +28,7 @@ const illustration = briefIllustrationFor(Astro.url.pathname);
     <a href="/breves/">Brèves de campagne</a>
   </nav>
   <article
-    class:list={[
-      'brief-reading',
-      { 'with-illustration': Boolean(illustration) },
-    ]}
+    class="brief-reading with-illustration"
     itemscope
     itemtype={
       entry ? 'https://schema.org/NewsArticle' : 'https://schema.org/WebPage'
@@ -69,17 +68,15 @@ const illustration = briefIllustrationFor(Astro.url.pathname);
         {article.data.description}
       </p>
     </header>
-    {illustration && (
-      <img
-        class="brief-illustration"
-        src={illustration.src}
-        alt={illustration.alt}
-        width={840}
-        height={460}
-        decoding="async"
-        itemprop="image"
-      />
-    )}
+    <img
+      class="brief-illustration"
+      src={illustration.src}
+      alt={illustration.alt}
+      width={briefIllustrationWidth}
+      height={briefIllustrationHeight}
+      decoding="async"
+      itemprop="image"
+    />
     {entry?.data.reperes && (
       <section class="brief-dates" aria-label="Chronologie du dossier">
         <h2>Les dates du dossier</h2>

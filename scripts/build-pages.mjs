@@ -253,6 +253,9 @@ if (
   measureRoutes.some((id) => !lstatSync(targetFor(id)).isFile())
 )
   throw Error('Inventaire des fiches incomplet');
+execFileSync(process.execPath, ['scripts/render-brief-social-images.mjs'], {
+  stdio: 'inherit',
+});
 execFileSync(process.execPath, ['scripts/postbuild.mjs'], { stdio: 'inherit' });
 const pages = Object.create(null);
 for (const id of ids) {

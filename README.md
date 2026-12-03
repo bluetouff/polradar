@@ -124,6 +124,8 @@ Le journal conserve une entrée par journée de Paris dans `src/data/editorial-r
 
 La collecte publique utilise uniquement des accès en lecture, sans service d’IA ni clé de recherche. Le job de publication reçoit un seul fichier JSON borné, vérifie son origine et ses références, puis valide le corpus. Seule la dernière étape utilise la clé d’écriture existante de l’environnement `polradar-data-publish`, limité à `main`. Le push déclenche le workflow habituel de construction et de déploiement.
 
+Les annonces retenues pour les brèves restent dans la chronologie et figurent dans l’artefact `editorial-pending-illustrations` jusqu’à leur parution. La rédaction prépare l’illustration et décide de la date de parution. Le build vérifie le dessin de chaque brève publiée et compose la carte de partage. Suivre la [procédure des brèves illustrées](CONTRIBUTING.md#brèves-illustrées).
+
 ## Mettre à jour le site
 
 1. Modifier les contenus ou le code dans une branche et ouvrir une pull request.

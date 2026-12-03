@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { integrate } from '../scripts/publish-editorial.mjs';
+import { integrate, pendingBriefs } from '../scripts/publish-editorial.mjs';
 import { editorialSections } from '../src/lib/editorial-reviews.mjs';
 const keys = Object.keys(editorialSections);
 const day = '2026-11-21',
@@ -84,6 +84,42 @@ test('un titre partisan sur une procédure reste à vérifier en rédaction', ()
   integrate(r, db, '1234', 1, now, config);
   assert.equal(db.events.length, 0);
   assert.ok(db.sources.some((s) => s.url === article.url));
+});
+
+test('la veille conserve une brève à illustrer sans annoncer une page publiée', () => {
+  const db = data();
+  const r = report();
+  integrate(r, db, '1234', 1, now, config);
+  const [event] = db.events;
+  const pending = {
+    id: event.id,
+    title: '« Meeting de campagne »',
+    source: 'https://campagne.example/meeting',
+  };
+  assert.equal(event.briefProposedOn, day);
+  assert.equal(event.publicationBrief, undefined);
+  assert.deepEqual(pendingBriefs(db.events, db.sources), [pending]);
+  const [review] = db.reviews;
+  const section = review.sections.find(({ id }) => id === 'breves');
+  assert.match(section.note, /Une brève attend son illustration\./);
+  assert.deepEqual(section.changes, []);
+  assert.ok(review.hosted.publications.includes(event.sources[0]));
+  assert.ok(
+    review.hosted.changes.some(({ path }) => path.startsWith('/agenda/')),
+  );
+  assert.ok(
+    review.hosted.changes.some(({ path }) => path.startsWith('/mesures/')),
+  );
+  assert.ok(
+    review.hosted.changes.every(({ path }) => !path.startsWith('/breves/')),
+  );
+
+  integrate(r, db, '1234', 2, now, config);
+  assert.equal(db.events.length, 1);
+  assert.deepEqual(pendingBriefs(db.events, db.sources), [pending]);
+  assert.deepEqual(pendingBriefs(db.events, db.sources.slice(0, 1)), []);
+  event.publicationBrief = day;
+  assert.deepEqual(pendingBriefs(db.events, db.sources), []);
 });
 
 test('la reprise conserve les ajouts, les versions et la revue signée du jour', () => {

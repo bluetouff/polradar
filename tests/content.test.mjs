@@ -36,6 +36,25 @@ const changed = (fn) => {
 
 test('le corpus livré passe les contrôles', () =>
   assert.deepEqual(validateDataset(original), []));
+test('la date proposée et la date de parution d’une brève respectent la chronologie', () => {
+  const { id, date } = original.events.find((event) => event.publicationBrief);
+  const withDates = (briefProposedOn, publicationBrief) =>
+    changed((data) => {
+      const event = data.events.find((row) => row.id === id);
+      Object.assign(event, { briefProposedOn, publicationBrief });
+    });
+  assert.deepEqual(withDates(date, undefined), []);
+  assert.ok(
+    withDates('2999-01-01', undefined).some((error) =>
+      error.startsWith(`${id}: date de proposition de brève`),
+    ),
+  );
+  assert.ok(
+    withDates(date, '2000-01-01').some((error) =>
+      error.startsWith(`${id}: date de brève`),
+    ),
+  );
+});
 test('un dossier numérique structuré refuse les fiches orphelines', () => {
   assert.deepEqual(digitalMeasureIds({ measures: ['fiche-a'] }), ['fiche-a']);
   assert.deepEqual(digitalMeasureIds({ groups: [{ measures: ['fiche-b'] }] }), [

@@ -142,6 +142,7 @@ export const eventSchema = z.object({
   ]),
   dateKind: z.enum(['evenement', 'publication', 'mise-a-jour']),
   eventDate: dateSchema.optional(),
+  briefProposedOn: dateSchema.optional(),
   publicationBrief: dateSchema.optional(),
   candidates: z.array(idSchema).max(40),
   sources: z.array(idSchema).min(1),
@@ -580,9 +581,18 @@ export function validateDataset(dataset) {
   }
   for (const event of dataset.events) {
     if (
+      event.briefProposedOn &&
+      (event.dateKind !== 'publication' ||
+        event.date > event.briefProposedOn ||
+        event.briefProposedOn > today)
+    )
+      errors.push(
+        `${event.id}: date de proposition de brève incompatible avec la publication d’origine`,
+      );
+    if (
       event.publicationBrief &&
       (event.dateKind !== 'publication' ||
-        event.date > event.publicationBrief ||
+        (event.briefProposedOn ?? event.date) > event.publicationBrief ||
         event.publicationBrief > today)
     )
       errors.push(

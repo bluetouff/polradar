@@ -1,7 +1,17 @@
 import { getCollection } from 'astro:content';
 import { events } from './data';
+import { briefIllustration } from './brief-illustrations.mjs';
 
 const byEvent = new Map(events.map((event) => [event.id, event]));
+
+function publishedIllustration(id: string) {
+  const illustration = briefIllustration(id);
+  if (!illustration)
+    throw new Error(
+      `Brève ${id} : préparer le dessin et son texte alternatif avec npm run brief:illustration avant publication.`,
+    );
+  return illustration;
+}
 
 export async function campaignBriefs() {
   const articles = await getCollection('breves', ({ data }) => !data.draft);
@@ -10,6 +20,7 @@ export async function campaignBriefs() {
     entry: article,
     event: byEvent.get(article.data.event)!,
     href: '/breves/' + article.id + '/',
+    illustration: publishedIllustration(article.id),
   }));
   const reported = events
     .filter(
@@ -21,6 +32,7 @@ export async function campaignBriefs() {
       entry: null,
       event,
       href: '/breves/' + event.id + '/',
+      illustration: publishedIllustration(event.id),
       article: {
         id: event.id,
         data: {

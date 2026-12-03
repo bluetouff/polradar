@@ -177,9 +177,26 @@ function recordBrief(db, article, ref, day) {
     dateKind: 'publication',
     candidates: article.candidates,
     sources: [ref.id],
-    publicationBrief: day,
+    briefProposedOn: day,
   });
-  return { title: article.title, path: '/breves/' + id + '/' };
+  return true;
+}
+
+export function pendingBriefs(events, sources) {
+  const sourcesById = new Map(sources.map((source) => [source.id, source]));
+  return events.flatMap((event) => {
+    if (!event.briefProposedOn || event.publicationBrief) return [];
+    const source = event.sources
+      .map((id) => sourcesById.get(id))
+      .find(
+        (source) =>
+          source &&
+          ['campagne', 'parti'].includes(source.kind) &&
+          event.id === 'veille-' + stamp(source.url),
+      );
+    if (!source) return [];
+    return [{ id: event.id, title: event.title, source: source.url }];
+  });
 }
 
 function recordMeeting(db, article, ref, day) {
@@ -396,6 +413,7 @@ export function integrate(
   const changes = Object.fromEntries(desks.map((k) => [k, []])),
     refs = new Set(),
     checks = new Map();
+  let newPendingBriefs = 0;
   for (const row of report.checks) {
     const source = db.sources.find((s) => s.id === row.source);
     if (
@@ -475,8 +493,7 @@ export function integrate(
       const ref = recordSource(db, source, a, day);
       if (a.date >= report.since) {
         refs.add(ref.id);
-        const brief = recordBrief(db, a, ref, day);
-        if (brief) changes.breves.push(brief);
+        if (recordBrief(db, a, ref, day)) newPendingBriefs++;
       }
       const meeting = recordMeeting(db, a, ref, day);
       if (meeting) changes.agenda.push(meeting);
@@ -495,6 +512,10 @@ export function integrate(
   const partial = new Set(
     report.checks.filter((c) => c.issues?.length).map((c) => c.source),
   );
+  const pendingNote =
+    newPendingBriefs === 1
+      ? 'Une brève attend son illustration.'
+      : `${newPendingBriefs} brèves attendent leur illustration.`;
   const sections = desks.map((id) => {
     const sources = checksForDesk(id),
       accessible = sources.filter((s) => checks.get(s)).length,
@@ -528,7 +549,8 @@ export function integrate(
     return {
       id,
       status: status === 'indisponible' && links.length ? 'partiel' : status,
-      note,
+      note:
+        id === 'breves' && newPendingBriefs ? `${note} ${pendingNote}` : note,
       sources,
       changes: links,
     };
@@ -640,6 +662,10 @@ async function main() {
         new URL(files[k] + '.json', data),
         JSON.stringify(db[k], null, 2) + '\n',
       );
+  await writeFile(
+    new URL('./breves-a-illustrer.json', target),
+    JSON.stringify(pendingBriefs(db.events, db.sources), null, 2) + '\n',
+  );
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
   main().catch((err) => {
