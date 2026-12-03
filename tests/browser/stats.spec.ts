@@ -32,6 +32,36 @@ const fixture = {
     panels: Object.fromEntries(Object.keys(panel).map((k) => [k, []])),
   },
 };
+const audienceDay = (
+  date: string,
+  hits: number,
+  profiles: number,
+  filteredHits = 0,
+  filteredProfiles = 0,
+) => ({
+  date,
+  all: { hits, profiles, bytes: hits * 20 },
+  withoutKnownBots: {
+    hits: filteredHits,
+    profiles: filteredProfiles,
+    bytes: filteredHits * 20,
+  },
+});
+const history = {
+  startDate: '2025-11-19',
+  endDate: '2026-11-18',
+  days: [
+    audienceDay('2026-03-29', 20, 7, 9, 3),
+    {
+      ...audienceDay('2026-11-18', 12, 1),
+      all: { hits: 12, profiles: 1, bytes: 100 },
+    },
+  ],
+  archived: [
+    audienceDay('2025-10-25', 42, 9, 37, 8),
+    audienceDay('2025-11-18', 22, 8, 21, 7),
+  ],
+};
 const policy =
   "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 test('le lecteur GoAccess fonctionne sous CSP stricte et garde les entrées de journal comme texte', async ({
@@ -237,9 +267,136 @@ test('un cumul incohérent ou une date dupliquée ne produit pas un nombre de vi
   }
 });
 
+test('365 jours glissants sur mobile, avec zéros observés, jours sans donnée et archives séparées', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  const cspErrors: string[] = [];
+  page.on('console', (message) => {
+    if (message.text().includes('Content Security Policy'))
+      cspErrors.push(message.text());
+  });
+  await statsFixture(page, { ...fixture, history });
+  await expect(page.locator('#coverage')).toHaveText(
+    '365 jours · Du 19/11/2025 au 18/11/2026',
+  );
+  await expect(page.locator('#history-coverage')).toContainText(
+    '2 jours observés sur 365',
+  );
+  await expect(page.locator('#metrics strong')).toHaveText([
+    '8',
+    '32',
+    '500 octets',
+  ]);
+  await expect(page.locator('#referral-summary')).toContainText(
+    'Journaux disponibles · Le 18/11/2026',
+  );
+  await expect(page.locator('#raw-period')).toHaveText('Le 18/11/2026');
+  await expect(page.locator('.annual-plot')).toBeVisible();
+  await expect(page.locator('.annual-observed')).toHaveCount(2);
+  await expect(page.locator('.annual-observed').last()).toHaveAttribute(
+    'x',
+    '364',
+  );
+
+  const daySummary = page.locator('#daily-details summary');
+  await daySummary.focus();
+  await daySummary.press('Enter');
+  await expect(
+    page.locator('#daily-values tbody tr').first().locator('td'),
+  ).toHaveText(['1', '12', '100 octets']);
+  await expect(
+    page.locator('#daily-values tbody tr').nth(1).locator('td'),
+  ).toHaveText('Sans donnée');
+  await page.locator('#scope').selectOption('withoutKnownBots');
+  await expect(page.locator('#metrics strong')).toHaveText([
+    '3',
+    '9',
+    '180 octets',
+  ]);
+  await expect(page.locator('.annual-zero')).toHaveCount(1);
+  await expect(
+    page.locator('#daily-values tbody tr').first().locator('td'),
+  ).toHaveText(['0', '0', '0 octets']);
+  await page.locator('#daily-month').selectOption('2026-03');
+  await expect(
+    page
+      .locator('#daily-values tbody tr')
+      .filter({ hasText: '29/03/2026' })
+      .locator('td'),
+  ).toHaveText(['3', '9', '180 octets']);
+  await page.locator('#daily-metric').selectOption('hits');
+  await expect(page.locator('#daily-title')).toHaveText('Requêtes par jour');
+  await expect(page.locator('#daily-month')).toHaveValue('2026-03');
+
+  const archiveLink = page.getByRole('link', { name: 'Archives d’audience' });
+  await archiveLink.focus();
+  await archiveLink.press('Enter');
+  await expect(page.locator('#archives-title')).toBeFocused();
+  const archive = page.locator('#archive-details summary');
+  await archive.focus();
+  await archive.press('Enter');
+  await expect(page.locator('#archive-month')).toHaveValue('2025-11');
+  await page.locator('#archive-month').selectOption('2025-10');
+  await expect(
+    page.locator('#archive-values tbody tr').locator('td'),
+  ).toHaveText(['8', '37', '740 octets']);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth + 1,
+    ),
+  ).toBe(true);
+  expect(cspErrors).toEqual([]);
+});
+
+test('les anciennes journées restent accessibles durant une période active sans journal', async ({
+  page,
+}) => {
+  await statsFixture(page, {
+    schemaVersion: 1,
+    status: 'waiting',
+    generatedAt: new Date().toISOString(),
+    all: null,
+    withoutKnownBots: null,
+    history: { ...history, days: [] },
+  });
+  await expect(page.locator('#metrics strong')).toHaveText([
+    'Indisponible',
+    'Indisponible',
+    'Indisponible',
+  ]);
+  await expect(page.locator('#referents')).toBeHidden();
+  await expect(page.locator('#raw-heading')).toBeHidden();
+  await expect(page.locator('#archives')).toBeVisible();
+  await page.locator('#archive-details summary').click();
+  await expect(page.locator('#archive-values time')).toHaveText('18/11/2025');
+});
+
+test('une observation située dans la mauvaise période est refusée', async ({
+  page,
+}) => {
+  await statsFixture(page, {
+    ...fixture,
+    history: { ...history, archived: [...history.archived, history.days[0]] },
+  });
+  await expect(page.locator('#feedback')).toContainText(
+    'Observation annuelle ou archivée invalide',
+  );
+  await expect(page.locator('#report')).toBeHidden();
+});
+
 async function statsFixture(
   page: import('@playwright/test').Page,
-  data: typeof fixture,
+  data:
+    | (typeof fixture & { history?: typeof history })
+    | {
+        schemaVersion: number;
+        status: 'waiting';
+        generatedAt: string;
+        all: null;
+        withoutKnownBots: null;
+        history: typeof history;
+      },
 ) {
   await page.route('**/stats-qa/**', async (route) => {
     const file =

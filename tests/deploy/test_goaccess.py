@@ -1,3 +1,4 @@
+from datetime import datetime, timezone
 import importlib.util
 import json
 from pathlib import Path
@@ -62,6 +63,22 @@ class GoAccessTests(unittest.TestCase):
             (logs/'access.log').symlink_to(root/'report.json')
             with self.assertRaises(ValueError):generator.generate(logs,root/'report.json',runtime)
 
+    def test_log_compression_or_rotation_during_capture_is_refused(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            logs = root / 'logs'
+            logs.mkdir()
+            live = logs / 'access.log'
+            live.write_text('fixture')
+            files = generator.access_logs(logs)
+            live.rename(logs / 'access.log.1')
+            live.write_text('after rotation')
+            with self.assertRaisesRegex(ValueError, 'rotated'):
+                generator.spool_logs(logs, files, root / 'spool')
+            (logs / 'access.log.1.gz').touch()
+            with self.assertRaisesRegex(ValueError, 'Unexpected access-log set'):
+                generator.access_logs(logs)
+
     def test_apache_patch_is_scoped_and_existing_routing_fails_before_change(self):
         original='<IfModule mod_ssl.c>\n<VirtualHost *:443>\nServerName polradar.fr\nDocumentRoot /var/www/html/polradar\n</VirtualHost>\n</IfModule>\n'
         changed=installer.patched_vhost(original)
@@ -87,6 +104,147 @@ class GoAccessTests(unittest.TestCase):
             (root/'manifest.json').write_text(json.dumps(manifest));installer.verify_bundle(root)
             (root/'generate.py').write_text('modified')
             with self.assertRaises(ValueError):installer.verify_bundle(root)
+
+
+class GoAccessHistoryTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name)
+        self.logs = root / 'logs'
+        self.runtime = root / 'run'
+        self.report = root / 'report.json'
+        self.logs.mkdir()
+        self.runtime.mkdir()
+        self.log = self.logs / 'access.log'
+        self.log.write_text(
+            '192.0.2.1 - - [30/Mar/2026:00:10:00 +0200] '
+            '"GET /chemin-prive HTTP/1.1" 200 240 '
+            '"https://example.org/referrer-private" "raw-test-user-agent"\n'
+        )
+        self.now = datetime(2026, 3, 29, 22, 30, tzinfo=timezone.utc)
+
+    def qualified(self, dates):
+        rows = [
+            {
+                'data': day.replace('-', ''),
+                'hits': {'count': hits},
+                'visitors': {'count': profiles},
+                'bytes': {'count': size},
+            }
+            for day, (hits, profiles, size) in dates.items()
+        ]
+        if not rows:
+            return {
+                'requests': 0,
+                'dailyProfiles': 0,
+                'bytes': 0,
+                'panels': {panel: [] for panel in generator.PANELS},
+            }
+        return generator.qualify({
+            'general': {
+                'valid_requests': sum(row['hits']['count'] for row in rows),
+                'unique_visitors': sum(row['visitors']['count'] for row in rows),
+            },
+            'visitors': {'data': rows},
+        })
+
+    def collect(self, all_dates, filtered_dates):
+        with patch.object(
+            generator,
+            'aggregate',
+            side_effect=[self.qualified(all_dates), self.qualified(filtered_dates)],
+        ):
+            return generator.generate(self.logs, self.report, self.runtime, now=self.now)
+
+    def test_calendar_window_excludes_older_days_and_archives_them_once(self):
+        result = self.collect(
+            {
+                '2025-03-30': (2, 1, 240),
+                '2025-03-31': (3, 2, 360),
+                '2026-03-30': (4, 3, 480),
+            },
+            {'2025-03-31': (1, 1, 120), '2026-03-30': (2, 1, 240)},
+        )
+        history = result['history']
+        self.assertEqual(history['startDate'], '2025-03-31')
+        self.assertEqual(history['endDate'], '2026-03-30')
+        self.assertEqual([row['date'] for row in history['days']], ['2025-03-31', '2026-03-30'])
+        self.assertEqual([row['date'] for row in history['archived']], ['2025-03-30'])
+        self.assertEqual(
+            history['archived'][0]['withoutKnownBots'],
+            {'hits': 0, 'profiles': 0, 'bytes': 0},
+        )
+
+        self.log.unlink()
+        self.now = datetime(2026, 3, 30, 22, 30, tzinfo=timezone.utc)
+        result = generator.generate(self.logs, self.report, self.runtime, now=self.now)
+        history = result['history']
+        self.assertEqual(history['startDate'], '2025-04-01')
+        self.assertEqual(history['endDate'], '2026-03-31')
+        self.assertEqual([row['date'] for row in history['days']], ['2026-03-30'])
+        self.assertEqual([row['date'] for row in history['archived']], ['2025-03-30', '2025-03-31'])
+        self.assertEqual(
+            generator.generate(self.logs, self.report, self.runtime, now=self.now)['history'],
+            history,
+        )
+
+    def test_rotation_and_retry_keep_the_most_complete_observation(self):
+        day = '2026-03-30'
+        first = self.collect({day: (12, 8, 1200)}, {day: (10, 6, 1000)})
+        expected = [{
+            'date': day,
+            'all': {'hits': 12, 'profiles': 8, 'bytes': 1200},
+            'withoutKnownBots': {'hits': 10, 'profiles': 6, 'bytes': 1000},
+        }]
+        self.assertEqual(first['history']['days'], expected)
+        self.assertEqual(
+            self.collect({day: (12, 8, 1200)}, {day: (10, 6, 1000)})['history']['days'],
+            expected,
+        )
+        self.assertEqual(
+            self.collect({day: (5, 4, 500)}, {day: (4, 3, 400)})['history']['days'],
+            expected,
+        )
+        newer = self.collect({day: (14, 9, 1400)}, {day: (11, 7, 1100)})
+        self.assertEqual(newer['history']['days'][0]['all'], {'hits': 14, 'profiles': 9, 'bytes': 1400})
+        self.assertEqual(newer['history']['days'][0]['withoutKnownBots'], {'hits': 11, 'profiles': 7, 'bytes': 1100})
+
+    def test_invalid_calendar_observations_keep_the_report_and_history(self):
+        day = '2026-03-30'
+        first = self.collect({day: (5, 4, 500)}, {day: (2, 1, 200)})
+        previous = self.report.read_bytes()
+        for all_dates, filtered_dates in [
+            ({'2026-03-31': (5, 4, 500)}, {}),
+            ({day: (5, 4, 500)}, {'2026-03-29': (2, 1, 200)}),
+            (
+                {'2026-03-29': (5, 4, 500), day: (2, 1, 200)},
+                {day: (3, 1, 200)},
+            ),
+        ]:
+            with self.subTest(all_dates=all_dates, filtered_dates=filtered_dates):
+                with self.assertRaises(ValueError):
+                    self.collect(all_dates, filtered_dates)
+                self.assertEqual(self.report.read_bytes(), previous)
+        self.log.unlink()
+        restored = generator.generate(self.logs, self.report, self.runtime, now=self.now)
+        self.assertEqual(restored['history'], first['history'])
+
+    def test_daily_storage_omits_raw_log_and_detailed_panel_identifiers(self):
+        view = self.qualified({'2026-03-30': (2, 1, 240)})
+        view['panels']['requests'] = [
+            {'label': '/chemin-prive', 'hits': 2, 'profiles': 1, 'bytes': 240},
+        ]
+        with patch.object(generator, 'aggregate', return_value=view):
+            report = generator.generate(self.logs, self.report, self.runtime, now=self.now)
+        private_dir = self.report.parent / 'history'
+        self.assertTrue((private_dir / 'daily.sqlite3').is_file())
+        self.assertEqual(private_dir.stat().st_mode & 0o777, 0o700)
+        stored = [path.read_bytes() for path in private_dir.iterdir() if path.is_file()]
+        stored.append(json.dumps(report['history']).encode())
+        for blob in stored:
+            for raw in [b'192.0.2.1', b'/chemin-prive', b'referrer-private', b'raw-test-user-agent']:
+                self.assertNotIn(raw, blob)
 
 
 class GoAccessUpdateTests(unittest.TestCase):

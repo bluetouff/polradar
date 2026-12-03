@@ -46,13 +46,19 @@
       </div>
       <p id="feedback" role="status" aria-live="polite"></p>
       <div id="report" hidden>
+        <div id="history-context" class="history-context" hidden>
+          <p id="history-coverage"></p>
+          <a href="#archives-title"
+            >Archives d’audience <span aria-hidden="true">↓</span></a
+          >
+        </div>
         <section
           id="metrics"
           class="metrics"
           aria-label="Indicateurs"
         ></section>
         <div class="audience-grid">
-          <section class="chart-panel">
+          <section class="chart-panel" aria-labelledby="daily-title">
             <div class="panel-heading">
               <h2 id="daily-title">Visiteurs uniques par jour</h2>
               <label class="select-field">
@@ -66,6 +72,16 @@
               </label>
             </div>
             <div id="daily-chart"></div>
+            <details id="daily-details" class="date-details" hidden>
+              <summary>Consulter les chiffres jour par jour</summary>
+              <label class="select-field">
+                Mois
+                <span class="select-control">
+                  <select id="daily-month"></select>
+                </span>
+              </label>
+              <div id="daily-values"></div>
+            </details>
           </section>
           <section class="chart-panel" id="referents">
             <h2>Sites référents</h2>
@@ -84,6 +100,36 @@
             </p>
           </section>
         </div>
+        <section
+          id="archives"
+          class="chart-panel history-archives"
+          aria-labelledby="archives-title"
+          hidden
+        >
+          <div class="panel-heading">
+            <h2 id="archives-title" tabindex="-1">Archives d’audience</h2>
+            <p id="archive-period" class="referral-period"></p>
+          </div>
+          <p class="panel-note">
+            Les observations antérieures à la période de 365 jours restent
+            consultables sous forme de totaux quotidiens.
+          </p>
+          <p id="archive-empty">Aucune journée archivée pour l’instant.</p>
+          <details id="archive-details" class="date-details" hidden>
+            <summary>Consulter les chiffres archivés</summary>
+            <label class="select-field">
+              Mois d’archive
+              <span class="select-control">
+                <select id="archive-month"></select>
+              </span>
+            </label>
+            <div id="archive-values"></div>
+          </details>
+        </section>
+        <div id="raw-heading" class="raw-heading" hidden>
+          <h2>Détails des journaux disponibles</h2>
+          <p id="raw-period" class="referral-period"></p>
+        </div>
         <div class="panels" id="panels"></div>
       </div>
       <noscript
@@ -97,8 +143,8 @@
         <p>
           GoAccess agrège les seuls journaux HTTPS dédiés à Polradar. La
           collecte commence à l’activation de ce journal. Le rapport est
-          recalculé toutes les 15 minutes à partir des fichiers encore
-          disponibles, avec 14 rotations quotidiennes conservées.
+          recalculé toutes les 15 minutes. Les sites référents, chemins et
+          autres détails sont limités aux journaux disponibles.
         </p>
         <p>
           Les requêtes incluent les ressources, les erreurs et les passages

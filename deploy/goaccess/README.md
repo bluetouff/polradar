@@ -26,9 +26,9 @@ Cette option remplace uniquement le lecteur HTML/CSS/JS et le collecteur Python.
 
 ## Indicateurs et référents
 
-Le premier indicateur affiche les visiteurs uniques GoAccess. Le graphique quotidien permet de choisir entre uniques et requêtes. GoAccess déduplique par IP, agent utilisateur et date ; un total sur plusieurs jours cumule les uniques journaliers. Le total est réconcilié avec `general.unique_visitors`, et les requêtes avec `general.valid_requests`. Les métriques absentes ou incohérentes provoquent un arrêt, sans chiffre de remplacement.
+Le suivi d’audience présente 365 jours civils glissants en heure de Paris, journée courante comprise. Le graphique quotidien permet de choisir entre uniques et requêtes. GoAccess déduplique par IP, agent utilisateur et date. Un total sur plusieurs jours cumule les uniques journaliers. Les sources sont réconciliées avec `general.unique_visitors` et `general.valid_requests`. Une date sans observation reste indisponible.
 
-Le tableau des sites référents affiche les domaines externes, avec les requêtes et les uniques journaliers propres à chaque site. Les uniques des domaines ne sont pas additionnés entre eux. Les liens de navigation interne et les référents non retenus sont regroupés dans un détail séparé. Toutes les lignes disponibles dans le relevé sont consultables par tranches de vingt. Un accès sans référent transmis ne permet pas de nommer un site d’origine.
+Le détail par chemin, référent, heure, navigateur et code HTTP porte sur la période des journaux disponibles. Le tableau des sites référents affiche les domaines externes, avec les requêtes et les uniques journaliers propres à chaque site. Les liens de navigation interne et les référents non retenus sont regroupés dans un détail séparé. Toutes les lignes disponibles dans le relevé sont consultables par tranches de vingt. Un accès sans référent transmis ne permet pas de nommer un site d’origine.
 
 La date Apache complète et son décalage UTC sont lus avec `%x` et `--datetime-format`, puis convertis vers `Europe/Paris`. L’ancien assemblage date/heure séparées décalait les heures observées ; la régénération relit les mêmes journaux avec le fuseau correct. Voir le [manuel officiel GoAccess](https://goaccess.io/man).
 
@@ -38,7 +38,11 @@ La date Apache complète et son décalage UTC sont lus avec `%x` et `--datetime-
 
 L’installateur applique explicitement les permissions des dossiers et du journal après leur création, y compris avec un `umask 077`.
 
-Le service `polradar-stats.service`, avec une identité sans connexion, lit les seuls journaux dédiés et ne peut écrire que dans son dossier de rapport. Le timer recalcule les agrégats toutes les 15 minutes. La rotation quotidienne garde 14 archives. Chaque génération relit l’ensemble disponible ; aucune restauration/persistance cumulative susceptible de doubler les comptes n’est utilisée. Le rapport garde les premières et dernières dates effectivement présentes. Un échec conserve le dernier rapport, dont l’ancienneté est signalée après 35 minutes.
+Le service `polradar-stats.service`, avec une identité sans connexion, lit les seuls journaux dédiés et ne peut écrire que dans son dossier de rapport. Le timer recalcule les agrégats toutes les 15 minutes. La rotation quotidienne garde 14 archives de journaux.
+
+La base privée `/var/lib/polradar-stats/history/daily.sqlite3` conserve une observation par jour, avec les requêtes, les uniques et les octets pour chaque filtre. Les lectures qui se recouvrent actualisent la même journée lorsque davantage de requêtes sont observées. Lorsqu’une journée sort de la fenêtre glissante, ses agrégats passent dans la table d’archives dans la même transaction. Ils restent consultables dans le tableau privé. La base elle-même reste hors des routes Apache.
+
+La première génération reprend les jours encore disponibles dans les journaux dédiés. L’historique s’allonge au fil de la collecte. Un échec conserve le dernier rapport, dont l’ancienneté est signalée après 35 minutes.
 
 Les IP, agents utilisateurs bruts, référents complets et paramètres d’URL sont exclus du JSON servi. Le filtre hors robots reconnus utilise un second passage du moteur GoAccess. Il ne mesure pas des personnes : les robots inconnus restent présents, et un même client peut produire plusieurs profils quotidiens.
 

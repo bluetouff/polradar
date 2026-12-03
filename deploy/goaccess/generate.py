@@ -1,20 +1,26 @@
 #!/usr/bin/env python3
-"""Rebuild two GoAccess aggregates from dedicated HTTPS logs. No persistence merge."""
-from datetime import datetime, timezone
+"""Rebuild private GoAccess reports and preserve qualified daily totals."""
+from contextlib import closing
+from datetime import datetime, timedelta, timezone
 import gzip
 import json
 import math
 import os
 from pathlib import Path
 import re
+import sqlite3
+import stat
 import subprocess
 import tempfile
+from zoneinfo import ZoneInfo
 
 LOG_DIR = Path('/var/log/polradar')
 REPORT = Path('/var/lib/polradar-stats/report.json')
 RUNTIME = Path('/run/polradar-stats')
 GOACCESS = '/usr/bin/goaccess'
 MAX_BYTES = 512 * 1024 * 1024
+PARIS = ZoneInfo('Europe/Paris')
+HISTORY_DAYS = 365
 PANELS = ('visitors', 'requests', 'static_requests', 'not_found', 'visit_time', 'referring_sites', 'browsers', 'status_codes')
 
 
@@ -89,26 +95,111 @@ def aggregate(spool, output, without_bots):
     return qualify(raw)
 
 
-def generate(log_dir=LOG_DIR, report=REPORT, runtime=RUNTIME):
-    os.umask(0o027)
-    files = sorted(p for p in log_dir.iterdir() if re.fullmatch(r'access\.log(?:\.\d+(?:\.gz)?)?', p.name))
-    if len(files) > 30 or any(p.is_symlink() or not p.is_file() for p in files):
+def access_logs(log_dir):
+    files = {}
+    slots = set()
+    for path in sorted(log_dir.iterdir()):
+        if not re.fullmatch(r'access\.log(?:\.\d+(?:\.gz)?)?', path.name):
+            continue
+        meta = path.lstat()
+        identity = (meta.st_dev, meta.st_ino)
+        slot = path.name.removesuffix('.gz')
+        if not stat.S_ISREG(meta.st_mode) or identity in files.values() or slot in slots:
+            raise ValueError('Unexpected access-log set')
+        files[path] = identity
+        slots.add(slot)
+    if len(files) > 30:
         raise ValueError('Unexpected access-log set')
-    payload = {'schemaVersion': 1, 'generatedAt': datetime.now(timezone.utc).isoformat(), 'engine': 'GoAccess', 'status': 'waiting', 'logFiles': len(files), 'all': None, 'withoutKnownBots': None}
-    with tempfile.TemporaryDirectory(dir=runtime, prefix='build-') as temporary:
-        directory = Path(temporary)
-        spool = directory / 'input.log'
-        size = 0
-        with spool.open('wb') as output:
-            for path in files:
-                opener = gzip.open if path.suffix == '.gz' else open
-                with opener(path, 'rb') as incoming:
+    return files
+
+
+def spool_logs(log_dir, files, spool):
+    size = 0
+    with spool.open('wb') as output:
+        for path, expected in files.items():
+            fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+            with os.fdopen(fd, 'rb') as raw:
+                opened = os.fstat(raw.fileno())
+                if not stat.S_ISREG(opened.st_mode) or (opened.st_dev, opened.st_ino) != expected:
+                    raise ValueError('Access logs rotated during collection')
+                incoming = gzip.GzipFile(fileobj=raw) if path.suffix == '.gz' else raw
+                with incoming:
                     while chunk := incoming.read(1024 * 1024):
                         size += len(chunk)
                         if size > MAX_BYTES:
                             raise ValueError('Access logs exceed the reviewed generation limit')
                         output.write(chunk)
-        if size:
+    if access_logs(log_dir) != files:
+        raise ValueError('Access logs rotated during collection')
+    return size
+
+
+def daily_observations(all_traffic, filtered, end):
+    if all_traffic is None:
+        return []
+    all_days = {row['label']: row for row in all_traffic['panels']['visitors']}
+    filtered_days = {row['label']: row for row in filtered['panels']['visitors']}
+    if any(day > end for day in all_days) or filtered_days.keys() - all_days.keys():
+        raise ValueError('Inconsistent coverage of daily observations')
+    observed = []
+    for day, row in all_days.items():
+        visible = {key: count(row[key]) for key in ('hits', 'profiles', 'bytes')}
+        filtered_row = filtered_days.get(day)
+        reduced = {key: count(filtered_row[key]) if filtered_row else 0 for key in visible}
+        if any(reduced[key] > visible[key] for key in reduced):
+            raise ValueError('Inconsistent crawler-filtered day')
+        totals = {'date': day, 'all': visible, 'withoutKnownBots': reduced}
+        observed.append((day, visible['hits'], json.dumps(totals)))
+    return observed
+
+
+def preserve_history(report, today, observed):
+    directory = report.parent / 'history'
+    directory.mkdir(mode=0o700, exist_ok=True)
+    meta = directory.lstat()
+    if not stat.S_ISDIR(meta.st_mode) or meta.st_uid != os.geteuid() or meta.st_mode & 0o077:
+        raise ValueError('Unsafe audience history directory')
+    database = directory / 'daily.sqlite3'
+    if database.exists() or database.is_symlink():
+        meta = database.lstat()
+        if not stat.S_ISREG(meta.st_mode) or meta.st_uid != os.geteuid() or meta.st_mode & 0o027:
+            raise ValueError('Unsafe audience history file')
+    start = (today - timedelta(days=HISTORY_DAYS - 1)).isoformat()
+    end = today.isoformat()
+    # One row per day. Keep the larger observation when the oldest
+    # days of the log window become partial or disappear during rotation.
+    upsert = (' ON CONFLICT(day) DO UPDATE SET hits=excluded.hits, payload=excluded.payload'
+              ' WHERE excluded.hits > hits')
+    with closing(sqlite3.connect(database)) as store, store:
+        store.execute('BEGIN IMMEDIATE')
+        store.execute('CREATE TABLE IF NOT EXISTS recent'
+                      ' (day TEXT PRIMARY KEY, hits INTEGER NOT NULL, payload TEXT NOT NULL)')
+        store.execute('CREATE TABLE IF NOT EXISTS archived'
+                      ' (day TEXT PRIMARY KEY, hits INTEGER NOT NULL, payload TEXT NOT NULL)')
+        store.executemany('INSERT INTO recent VALUES (?, ?, ?)' + upsert, observed)
+        store.execute('INSERT INTO archived SELECT * FROM recent WHERE day < ?' + upsert, (start,))
+        store.execute('DELETE FROM recent WHERE day < ?', (start,))
+        # Also accommodate a corrected server date without marking an archived
+        # observation missing inside the active window.
+        store.execute('INSERT INTO recent SELECT * FROM archived WHERE day >= ?' + upsert, (start,))
+        store.execute('DELETE FROM archived WHERE day >= ?', (start,))
+        recent_rows = store.execute('SELECT payload FROM recent WHERE day <= ? ORDER BY day', (end,))
+        days = [json.loads(payload) for (payload,) in recent_rows]
+        archived_rows = store.execute('SELECT payload FROM archived ORDER BY day')
+        archived = [json.loads(payload) for (payload,) in archived_rows]
+    return {'startDate': start, 'endDate': end, 'days': days, 'archived': archived}
+
+
+def generate(log_dir=LOG_DIR, report=REPORT, runtime=RUNTIME, *, now=None):
+    os.umask(0o027)
+    now = datetime.now(timezone.utc) if now is None else now
+    today = now.astimezone(PARIS).date()
+    files = access_logs(log_dir)
+    payload = {'schemaVersion': 1, 'generatedAt': now.isoformat(), 'engine': 'GoAccess', 'status': 'waiting', 'logFiles': len(files), 'all': None, 'withoutKnownBots': None}
+    with tempfile.TemporaryDirectory(dir=runtime, prefix='build-') as temporary:
+        directory = Path(temporary)
+        spool = directory / 'input.log'
+        if spool_logs(log_dir, files, spool):
             payload['all'] = aggregate(spool, directory / 'all.json', False)
             payload['withoutKnownBots'] = aggregate(spool, directory / 'filtered.json', True)
             if payload['withoutKnownBots']['requests'] > payload['all']['requests']:
@@ -116,13 +207,18 @@ def generate(log_dir=LOG_DIR, report=REPORT, runtime=RUNTIME):
             payload['status'] = 'ready'
             payload['firstDate'] = payload['all']['panels']['visitors'][0]['label']
             payload['lastDate'] = payload['all']['panels']['visitors'][-1]['label']
+        observed = daily_observations(payload['all'], payload['withoutKnownBots'], today.isoformat())
+        payload['history'] = preserve_history(report, today, observed)
         temporary_report = report.with_suffix('.tmp')
+        output = temporary_report.open('x', encoding='utf-8')
         try:
-            with temporary_report.open('x', encoding='utf-8') as output:
+            with output:
                 json.dump(payload, output, ensure_ascii=False, allow_nan=False, separators=(',', ':'))
                 output.write('\n')
                 output.flush()
                 os.fsync(output.fileno())
+            if temporary_report.stat().st_size > 20 * 1024 * 1024:
+                raise ValueError('Generated report exceeds its bound')
             os.replace(temporary_report, report)
         finally:
             temporary_report.unlink(missing_ok=True)
