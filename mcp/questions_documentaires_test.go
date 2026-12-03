@@ -25,6 +25,82 @@ type documentaryQuestion struct {
 	Identifiants []string
 }
 
+// The shared bank keeps the archived URL expected by the previous service.
+// Current answers may cite the same score page through a verified PDF URL.
+const documentaryPollPage = "/resultats/0/sources/0/url"
+
+func bindDocumentaryPollPage(c *snapshot, q *documentaryQuestion) {
+	archived, ok := q.Attendus[documentaryPollPage].(string)
+	if !ok || q.Outil != answerTool || q.Attendus["/intention"] != "sondage" {
+		return
+	}
+	for _, row := range c.Polls {
+		id, sourceID := row.str("id"), row.str("noticeSource")
+		if !slices.Contains(q.Identifiants, id) || !slices.Contains(q.Identifiants, sourceID) {
+			continue
+		}
+		page, err := strconv.Atoi(string(row["noticePage"]))
+		if err != nil || page < 1 {
+			continue
+		}
+		fragment := "#page=" + strconv.Itoa(page)
+		if archived != c.bySource[sourceID].URL+fragment {
+			continue
+		}
+		document := c.pollPassageDocument(row)
+		if document.notice == "" {
+			continue
+		}
+		if canonical := c.pollPassages.urls[document]; canonical != "" {
+			q.Attendus[documentaryPollPage] = canonical + fragment
+			for i, citation := range q.Sources {
+				if citation == archived {
+					q.Sources[i] = canonical + fragment
+				}
+			}
+			return
+		}
+	}
+}
+
+func TestDocumentaryPollPageKeepsTheArchivedContract(t *testing.T) {
+	const canonical = "https://www.commission-des-sondages.fr/files/notices/2026/novembre/12345-pres-iv-exemple.pdf"
+	const sourceID = "notice-essai"
+	const scenario = "essai-scenario-a"
+	digest := strings.Repeat("a", 64)
+	c := &snapshot{
+		catalog: catalog{Polls: []record{{
+			"id": json.RawMessage(`"essai-scenario-a"`), "noticeSource": json.RawMessage(`"notice-essai"`), "noticePage": json.RawMessage(`12`),
+		}}},
+		bySource: map[string]source{sourceID: {ID: sourceID, URL: pollProofURL}},
+		pollNotices: &pollNoticeCatalogue{audits: map[string]pollNoticeAudit{
+			scenario: {number: "12345", sha256: digest, url: pollProofURL},
+		}},
+		pollPassages: &pollPassageRegistry{urls: map[pollPassageDocument]string{
+			{notice: "12345", sourceID: sourceID, sha256: digest}: canonical,
+		}},
+	}
+	check := func(page, source string) {
+		t.Helper()
+		archived := pollProofURL + "#page=" + page
+		q := documentaryQuestion{
+			Outil: answerTool, Attendus: map[string]any{"/intention": "sondage", documentaryPollPage: archived},
+			Sources: []string{archived}, Identifiants: []string{scenario, sourceID},
+		}
+		bindDocumentaryPollPage(c, &q)
+		if want := source + "#page=" + page; q.Attendus[documentaryPollPage] != want || q.Sources[0] != want {
+			t.Fatalf("adresse exacte attendue %s, obtenue %v", want, q.Attendus[documentaryPollPage])
+		}
+	}
+	check("12", canonical)
+	check("13", pollProofURL)
+	c.pollNotices.audits[scenario] = pollNoticeAudit{number: "12345", sha256: strings.Repeat("b", 64), url: pollProofURL}
+	check("12", pollProofURL)
+	c.pollNotices.audits[scenario] = pollNoticeAudit{number: "12345", sha256: digest, url: pollProofURL}
+	c.pollPassages = nil
+	check("12", pollProofURL)
+}
+
 func answerAt(value any, path string) (any, bool) {
 	for _, s := range strings.Split(strings.TrimPrefix(path, "/"), "/") {
 		if obj, ok := value.(map[string]any); ok {
@@ -138,6 +214,7 @@ func TestPublishedBancDocumentaire(t *testing.T) {
 		if (collection == "senat" || collection == "parlement-europeen") && c.contract.major(collection) != dataMajor {
 			continue
 		}
+		bindDocumentaryPollPage(c, &q)
 		args, e := json.Marshal(q.Arguments)
 		if e != nil {
 			t.Fatal("arguments de référence", q.Question)

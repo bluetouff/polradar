@@ -660,6 +660,9 @@ func (c *snapshot) answerEconomicScenario(a answerArgs, text string) (documentar
 		if len(people) == 1 {
 			args.Candidate = people[0]
 		}
+		if !simulation && args.Candidate == "" && c.contract.major(economicScenarioCollection) == 0 && c.contract.major("droit") == dataMajor {
+			return c.answerLegacyRetirementLaw(a.Question, text)
+		}
 	default:
 		return documentaryAnswer{}, false, nil
 	}
