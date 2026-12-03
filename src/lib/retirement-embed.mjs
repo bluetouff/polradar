@@ -5,8 +5,9 @@ import {
   retirementComparison,
   retirementUrl,
 } from './retirement-comparison.mjs';
+import { retirementContextSvg, retirementSummary } from './retirement-svg.mjs';
 
-export const cardSize = { width: 480, height: 610 };
+const archivedCardHeight = 610;
 const dateFr = (day) =>
   new Intl.DateTimeFormat('fr-FR', {
     dateStyle: 'long',
@@ -24,12 +25,7 @@ export function retirementCard(comparison, cohort, dataset) {
     cohort,
     dataset,
   );
-  const summary = panels
-    .map(
-      (p) =>
-        p.label + '. ' + p.rows.map((r) => r.name + ', ' + r.text).join('. '),
-    )
-    .join('. ');
+  const summary = retirementSummary(panels, programmes);
   const groups = panels
     .map((panel, index) => {
       const top = 102 + index * 148;
@@ -62,21 +58,24 @@ export function retirementCard(comparison, cohort, dataset) {
         'Régime général · vérifié le ' + review,
         'Légifrance · Assurance retraite · programmes des candidats',
       ];
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="610" viewBox="0 0 480 610" role="img" aria-labelledby="titre description">
+  const notes = retirementContextSvg(programmes, { x: 24, y: 572, limit: 62 });
+  const height = archivedCardHeight + notes.height;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="${height}" viewBox="0 0 480 ${height}" role="img" aria-labelledby="titre description">
 <title id="titre">Retraites · génération ${esc(cohort.label)}</title><desc id="description">${esc(summary)}. ${esc(description)}</desc>
 <defs><linearGradient id="entete" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#122b3e"/><stop offset="1" stop-color="#155462"/></linearGradient></defs>
-<rect width="480" height="610" rx="13" fill="#f4f9f9"/>
+<rect width="480" height="${height}" rx="13" fill="#f4f9f9"/>
 <g font-family="system-ui, sans-serif" fill="#183846"><path d="M13 0h454q13 0 13 13v80H0V13Q0 0 13 0" fill="url(#entete)"/>
 <g fill="none" stroke="#89d6d7" stroke-width="2" stroke-linecap="round"><circle cx="36" cy="27" r="10"/><path d="M36 27l11-11"/></g>
 <text x="55" y="32" fill="#d7eef0" font-size="16" letter-spacing="1.5">polradar</text>
 <text x="24" y="71" fill="white" font-size="28" font-weight="650">Retraites</text><text x="455" y="69" text-anchor="end" fill="#d7eef0" font-size="17">${esc(cohort.label)}</text>
 ${groups}
-<path d="M24 548h432" stroke="#a8c2c7"/><text x="24" y="572" font-size="16">${esc(footer[0])}</text>
-<text x="24" y="596" font-size="14" fill="#425f6a">${esc(footer[1])}</text></g></svg>`;
+<path d="M24 548h432" stroke="#a8c2c7"/>${notes.svg}<text x="24" y="${572 + notes.height}" font-size="16">${esc(footer[0])}</text>
+<text x="24" y="${596 + notes.height}" font-size="14" fill="#425f6a">${esc(footer[1])}</text></g></svg>`;
   return {
     svg,
     panels,
     programmes,
+    height,
     summary,
     date,
     editionOn,
@@ -90,6 +89,7 @@ export function retirementEdition(comparison, cohort, dataset, sourceCommit) {
     version: 1,
     sourceCommit,
     editionOn: card.editionOn,
+    height: card.height,
     cohort,
     summary: card.summary,
     page: card.page,
@@ -116,6 +116,10 @@ export function archivedRetirement(cohortId) {
     return {
       ...edition,
       ...cohort,
+      height:
+        'height' in cohort && typeof cohort.height === 'number'
+          ? cohort.height
+          : archivedCardHeight,
       date: dateFr(edition.editionOn),
       image: archiveGraphicPath(cohort.sha256),
     };
@@ -148,6 +152,7 @@ export function retirementSnippet({
   date,
   sources,
   summary,
+  height = archivedCardHeight,
 }) {
   const text =
     'Retraites, génération ' +
@@ -164,8 +169,10 @@ export function retirementSnippet({
         ),
       ].join(' · ')
     : `<a href="${esc(page)}#retirement-graph" rel="noreferrer">Polradar · tableau des valeurs</a> · <a href="${esc(page)}#retirement-references" rel="noreferrer">Sources</a>`;
+  const imageHeight =
+    Number.isSafeInteger(height) && height > 0 ? height : archivedCardHeight;
   return `<figure>
-  <img src="${esc(image)}" alt="${esc(text)}" width="480" height="610" style="max-width:100%;height:auto" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+  <img src="${esc(image)}" alt="${esc(text)}" width="480" height="${imageHeight}" style="max-width:100%;height:auto" loading="lazy" decoding="async" referrerpolicy="no-referrer">
   <figcaption>${caption}</figcaption>
 </figure>`;
 }

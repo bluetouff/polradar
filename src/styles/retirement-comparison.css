@@ -143,6 +143,26 @@
   color: var(--mark);
   font-weight: 750;
 }
+.retirement-row .retirement-condition {
+  flex-basis: 100%;
+  margin-top: 0.3rem;
+  color: var(--ink);
+  font-weight: 450;
+}
+.retirement-calendars {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.85rem 0.25rem 0;
+  color: #e5eeeb;
+  font-size: 0.85rem;
+}
+.retirement-calendars a {
+  color: #fffdf8;
+  font-weight: 650;
+}
+.retirement-calendars dd {
+  margin: 0.15rem 0 0;
+}
 .retirement-row svg {
   width: 100%;
   height: 12px;

@@ -1,8 +1,41 @@
 import { escapeHtml as esc } from './social-image-view.mjs';
+import { wrapLabel } from './proposal-view.mjs';
+import { retirementContext } from './retirement-comparison.mjs';
 
 const ink = '#173746';
 const small = 'font-size="13" fill="#526369"';
 const marks = ['#173746', '#9f4936', '#205d79', '#5e6642'];
+
+export function retirementSummary(panels, programmes) {
+  const sections = panels.map(
+    ({ label, rows }) =>
+      `${label} : ${rows.map(({ name, text }) => `${name}, ${text}`).join('. ')}`,
+  );
+  return [
+    ...sections,
+    ...programmes.map((p) =>
+      [p.name, p.note, ...retirementContext(p)].join(' · '),
+    ),
+  ].join('. ');
+}
+
+export function retirementContextSvg(programmes, { x, y, limit }) {
+  const lines = programmes.flatMap((programme) => [
+    { text: programme.name, heading: true },
+    ...[programme.note, ...retirementContext(programme)].flatMap((text) =>
+      wrapLabel(text, limit).map((text) => ({ text, heading: false })),
+    ),
+  ]);
+  return {
+    height: lines.length * 19,
+    svg: lines
+      .map(
+        ({ text, heading }, index) =>
+          `<text x="${x}" y="${y + 19 * index}" ${small}${heading ? ' font-weight="700"' : ''}>${esc(text)}</text>`,
+      )
+      .join(''),
+  };
+}
 
 export function retirementSvg(
   cohort,
@@ -12,12 +45,7 @@ export function retirementSvg(
   reviewed,
   editionOn = reviewed,
 ) {
-  const summary = panels
-    .map(
-      ({ label, rows }) =>
-        `${label} : ${rows.map(({ name, text }) => `${name}, ${text}`).join('. ')}`,
-    )
-    .join('. ');
+  const summary = retirementSummary(panels, programmes);
   const charts = panels
     .map((panel, index) => {
       const start = 34 + index * 408;
@@ -55,16 +83,12 @@ export function retirementSvg(
     </g>`;
     })
     .join('');
-  const notes = programmes
-    .map(
-      ({ name, note }, index) =>
-        `<text x="34" y="${610 + 23 * index}" ${small}><tspan font-weight="700">${esc(name)}</tspan> · ${esc(note)}</text>`,
-    )
-    .join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="785" viewBox="0 0 1280 785" role="img" aria-labelledby="title desc">
+  const notes = retirementContextSvg(programmes, { x: 34, y: 610, limit: 126 });
+  const height = 715 + notes.height;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="${height}" viewBox="0 0 1280 ${height}" role="img" aria-labelledby="title desc">
   <title id="title">Ce qui changerait · Retraites · ${esc(cohort.label)}</title>
   <desc id="desc">${esc(summary)}</desc>
-  <rect width="1280" height="785" fill="#f1eee5"/>
+  <rect width="1280" height="${height}" fill="#f1eee5"/>
   <path d="M34 144 H1244" stroke="${ink}" stroke-width="2"/>
   <g fill="${ink}" font-size="15" font-family="system-ui, sans-serif">
     <text x="34" y="48" font-weight="750" letter-spacing="2">POLRADAR</text>
@@ -72,10 +96,10 @@ export function retirementSvg(
     <text x="34" y="100" font-weight="760" font-size="37">Retraites · Ce qui changerait</text>
     <text x="34" y="127">Naissance · ${esc(cohort.label)}  /  Régime général, cas général, pensions prenant effet depuis le 1er septembre 2026</text>
     ${charts}
-    ${notes}
-    <text x="34" y="688" ${small}>Une annuité est placée à quatre trimestres sur l’axe de durée. Le taux plein évite la décote, le montant peut rester proratisé.</text>
-    <text x="34" y="716" ${small}>Code de la sécurité sociale (art. L. 161-17-2, L. 161-17-3 et L. 351-8) et programmes officiels des trois candidats.</text>
-    <text x="34" y="755" font-weight="700">${esc(url)}</text>
+    ${notes.svg}
+    <text x="34" y="${618 + notes.height}" ${small}>Une annuité est placée à quatre trimestres sur l’axe de durée. Le taux plein évite la décote, le montant peut rester proratisé.</text>
+    <text x="34" y="${646 + notes.height}" ${small}>Code de la sécurité sociale (art. L. 161-17-2, L. 161-17-3 et L. 351-8) et programmes officiels des trois candidats.</text>
+    <text x="34" y="${685 + notes.height}" font-weight="700">${esc(url)}</text>
   </g>
 </svg>`;
 }

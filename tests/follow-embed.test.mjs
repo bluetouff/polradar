@@ -53,7 +53,11 @@ test('les deux intégrations reprennent les valeurs vérifiées de chaque géné
   for (const cohort of retirement.cohorts) {
     const card = retirementCard(retirement, cohort, data);
     const model = retirementComparison(retirement, cohort, data);
-    assert.match(card.svg, /viewBox="0 0 480 610"/);
+    assert.ok(card.svg.includes(`viewBox="0 0 480 ${card.height}"`));
+    assert.match(
+      card.svg,
+      /<text[^>]+>Droit actuel pour les départs en 2027\./,
+    );
     assert.doesNotMatch(
       card.svg,
       /<(?:script|foreignObject|image|iframe|style|use)\b|\b(?:href|onload)\s*=/i,

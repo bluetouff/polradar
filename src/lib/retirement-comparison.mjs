@@ -2,7 +2,7 @@ const metrics = [
   {
     id: 'depart',
     label: 'Âge de départ',
-    detail: 'Âge légal actuel et âges annoncés',
+    detail: 'Âge légal et objectifs des programmes',
     ticks: [60, 62, 64, 66, 68],
     multiplier: 12,
   },
@@ -45,8 +45,9 @@ export function retirementComparison(data, cohort, dataset) {
   const law = [cohort.ageMonths, cohort.quarters, data.automaticAgeMonths];
   /** @type {Array<{
    *   name: string,
-   *   values: Array<{value: number, text: string, source: ProgrammeSource} | null>,
+   *   values: Array<{value: number, text: string, condition: string | null, timing: string | null, source: ProgrammeSource} | null>,
    *   note: string,
+   *   timing: string | null,
    *   source: ProgrammeSource,
    *   detailSource?: {label: string, url: string},
    *   versionId: string,
@@ -97,18 +98,22 @@ export function retirementComparison(data, cohort, dataset) {
         )
       )
         throw new Error(`Source de campagne invalide : ${version.id} / ${key}`);
-      return index === 1
-        ? { value: metric.value * 4, text: `${metric.value} annuités`, source }
-        : {
-            value: metric.value * 12,
-            text: formatAge(metric.value * 12),
-            source,
-          };
+      return {
+        value: metric.value * (index === 1 ? 4 : 12),
+        text:
+          index === 1
+            ? `${metric.value} annuités`
+            : formatAge(metric.value * 12),
+        condition: metric.condition ?? null,
+        timing: version.snapshot.timing,
+        source,
+      };
     });
     return {
       name: candidate.name,
       values,
       note: programme.note,
+      timing: version.snapshot.timing,
       source: values.find(Boolean).source,
       detailSource: programme.detailSource,
       versionId: version.id,
@@ -125,10 +130,16 @@ export function retirementComparison(data, cohort, dataset) {
         name: 'Droit en vigueur',
         text: index === 1 ? `${law[index]} trimestres` : formatAge(law[index]),
         position: metricPosition(law[index], metric),
+        scope: 'droit',
+        condition: null,
+        timing: null,
       },
       ...programmes.map(({ name, values }) => ({
         name,
         text: values[index]?.text ?? 'Non précisé',
+        scope: 'campagne',
+        condition: values[index]?.condition ?? null,
+        timing: values[index]?.timing ?? null,
         position:
           values[index] === null
             ? null
@@ -151,4 +162,11 @@ export function retirementComparison(data, cohort, dataset) {
     data.reviewedOn,
   );
   return { programmes, panels, editionOn };
+}
+
+export function retirementContext(programme) {
+  const conditions = programme.values.flatMap((fact) =>
+    fact?.condition ? [`${fact.text} · ${fact.condition}`] : [],
+  );
+  return programme.timing ? [...conditions, programme.timing] : conditions;
 }

@@ -1,12 +1,13 @@
 import { test, expect } from '@playwright/test';
 
-test('le comparatif affiche chaque génération sans script et télécharge son graphique', async ({
+test('le comparatif montre les règles pour un départ en 2027 après une naissance en 1964', async ({
   browser,
   baseURL,
 }) => {
   const context = await browser.newContext({
     javaScriptEnabled: false,
     acceptDownloads: true,
+    viewport: { width: 320, height: 850 },
   });
   const page = await context.newPage();
   await page.goto(new URL('/comparer/', baseURL).href);
@@ -14,18 +15,65 @@ test('le comparatif affiche chaque génération sans script et télécharge son 
     .getByRole('link', { name: /Ce qui changerait · Retraites/ })
     .click();
   await expect(page.locator('#retirement-depart + p')).toHaveText(
-    'Âge légal actuel et âges annoncés',
+    'Âge légal et objectifs des programmes',
   );
   await expect(page.locator('.retirement-row-0').first()).toContainText(
     '64 ans',
   );
-  await page.getByRole('link', { name: 'Janv. 1963 à mars 1965' }).click();
+  const cohort = page.getByRole('link', { name: 'Janv. 1963 à mars 1965' });
+  await cohort.focus();
+  await expect(cohort).toBeFocused();
+  await cohort.press('Enter');
   await expect(page).toHaveURL(/1963-mars-1965\/$/);
   await expect(page.locator('.retirement-row-0').first()).toContainText(
     '62 ans et 9 mois',
   );
   await expect(page.locator('.retirement-row-0').nth(1)).toContainText(
     '170 trimestres',
+  );
+  const opening = page
+    .getByRole('region', { name: 'Âge de départ', exact: true })
+    .locator('.retirement-row')
+    .filter({ hasText: 'Bruno Retailleau' });
+  await expect(opening).toContainText('63 ans');
+  await expect(opening).toContainText('Environ 14 % à 63 ans');
+  const fullRate = page
+    .getByRole('region', { name: 'Taux plein sans durée requise', exact: true })
+    .locator('.retirement-row')
+    .filter({ hasText: 'Bruno Retailleau' });
+  await expect(fullRate).toContainText('65 ans');
+  await expect(fullRate).toContainText('proratisation');
+  const schedule = page
+    .locator('.retirement-calendars > div')
+    .filter({ hasText: 'Bruno Retailleau' });
+  await expect(schedule).toContainText('Droit actuel pour les départs en 2027');
+  await expect(schedule).toContainText(
+    'Pleine application prévue à partir de 2031',
+  );
+  expect(
+    await page
+      .locator('figure.retirement-board')
+      .evaluate((figure) => figure.scrollWidth <= figure.clientWidth),
+  ).toBe(true);
+  await expect(schedule.getByRole('link')).toHaveAttribute(
+    'href',
+    '/mesures/retailleau-retraites-1/#version-5',
+  );
+  const data = await page.request.get(
+    new URL('/studio/donnees/retraites-1963-mars-1965.json', baseURL).href,
+  );
+  expect(data.ok()).toBe(true);
+  const { columns, rows } = await data.json();
+  const openingRow = rows.find(
+    (row: unknown[]) =>
+      row[1] === 'Âge de départ' && row[2] === 'Bruno Retailleau',
+  );
+  expect(openingRow[columns.indexOf('Nature de la valeur')]).toBe(
+    'Objectif de programme',
+  );
+  expect(openingRow[columns.indexOf('Condition')]).toContain('Environ 14 %');
+  expect(openingRow[columns.indexOf('Calendrier annoncé')]).toContain(
+    'Droit actuel pour les départs en 2027',
   );
   const graphic = page.getByRole('link', { name: /Télécharger le graphique/ });
   const href = (await graphic.getAttribute('href'))!;
@@ -34,6 +82,7 @@ test('le comparatif affiche chaque génération sans script et télécharge son 
   expect(response.headers()['content-type']).toContain('image/svg+xml');
   const svg = await response.text();
   expect(svg).toContain('62 ans et 9 mois');
+  expect(svg).toContain('Droit actuel pour les départs en 2027');
   expect(svg).toContain('Édition du 2026-12-02 · droit vérifié le 2026-11-19');
   const download = page.waitForEvent('download');
   await graphic.click();

@@ -91,7 +91,12 @@ const { programmes, panels, editionOn } = retirementComparison(
       ))}
     </ul>
   </section>
-  <RetirementBoard cohort={cohort} panels={panels} embed />
+  <RetirementBoard
+    cohort={cohort}
+    panels={panels}
+    programmes={programmes}
+    embed
+  />
   <SimulatorProposals
     id="autres-propositions-retraites"
     heading="Autres propositions sur l’âge et la durée de cotisation"

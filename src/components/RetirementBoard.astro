@@ -6,12 +6,14 @@ import '../styles/retirement-comparison.css';
 interface Props {
   cohort: (typeof comparison.cohorts)[number];
   panels: ReturnType<typeof retirementComparison>['panels'];
+  programmes: ReturnType<typeof retirementComparison>['programmes'];
   embed?: boolean;
   titleLevel?: 'h2' | 'h3';
 }
 const {
   cohort,
   panels,
+  programmes,
   embed = false,
   titleLevel: PanelTitle = 'h2',
 } = Astro.props;
@@ -67,12 +69,29 @@ const {
                   )}
                 </svg>
               </dd>
+              {row.condition && (
+                <dd class="retirement-condition">{row.condition}</dd>
+              )}
             </div>
           ))}
         </dl>
       </section>
     ))}
   </div>
+  {programmes.some(({ timing }) => timing) && (
+    <dl class="retirement-calendars" aria-label="Calendrier des programmes">
+      {programmes
+        .filter(({ timing }) => timing)
+        .map((programme) => (
+          <div>
+            <dt>
+              <a href={programme.versionLink}>{programme.name}</a>
+            </dt>
+            <dd>{programme.timing}</dd>
+          </div>
+        ))}
+    </dl>
+  )}
   <p class="retirement-key">
     Une annuité est placée à quatre trimestres sur l’axe de durée. Le droit
     actuel indique la durée d’assurance requise pour le taux plein. Les
