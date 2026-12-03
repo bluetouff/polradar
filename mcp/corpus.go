@@ -276,7 +276,11 @@ func (s *store) load() (*snapshot, error) {
 		c.history[id] = c.Versions[start:end:end]
 		start = end
 	}
+	previous := s.current
 	s.release, s.current = root, c
+	if previous != nil {
+		previous.retrieval.retire()
+	}
 	return c, nil
 }
 

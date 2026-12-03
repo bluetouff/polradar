@@ -29,8 +29,34 @@ type retrievalIndex struct {
 // Rebuilt with the immutable snapshot. The first fallback can load optional
 // collections, and subsequent requests share only immutable entries.
 type retrievalCache struct {
-	once  sync.Once
-	index retrievalIndex
+	mu      sync.Mutex
+	retired bool
+	index   *retrievalIndex
+}
+
+func (cache *retrievalCache) find(c *snapshot, queries []retrievalQuery) []answerItem {
+	cache.mu.Lock()
+	defer cache.mu.Unlock()
+	if cache.retired {
+		return nil
+	}
+	if cache.index == nil {
+		index := makeRetrievalIndex(func(emit func(retrievalItem)) {
+			c.appendRetrievalProgrammeItems(emit)
+			c.appendRetrievalCollectionItems(emit)
+			c.appendRetrievalQuestionItems(emit)
+		})
+		cache.index = &index
+	}
+	return cache.index.find(queries)
+}
+
+func (cache *retrievalCache) retire() {
+	cache.mu.Lock()
+	defer cache.mu.Unlock()
+	// Waiting for the search lock also drains readers of the old index.
+	cache.retired = true
+	cache.index = nil
 }
 
 func retrievalTerms(text string) []string {
@@ -86,9 +112,10 @@ func makeRetrievalIndex(collect func(func(retrievalItem))) retrievalIndex {
 }
 
 type retrievalScore struct {
-	matched int
-	weight  float64
-	title   float64
+	matched   int
+	endpoints int
+	weight    float64
+	title     float64
 }
 
 type retrievalQuery struct {
@@ -106,6 +133,7 @@ func (index *retrievalIndex) rank(query retrievalQuery) []int {
 		return nil
 	}
 	scores := map[int]retrievalScore{}
+	required := retrievalEndpoints(query.topic)
 	var totalWeight float64
 	for _, term := range terms {
 		postings := index.postings[term]
@@ -120,6 +148,9 @@ func (index *retrievalIndex) rank(query retrievalQuery) []int {
 			id := int(posting &^ retrievalTitleBit)
 			entry := scores[id]
 			entry.matched++
+			if required[term] {
+				entry.endpoints++
+			}
 			entry.weight += weight
 			if posting&retrievalTitleBit != 0 {
 				entry.title += weight
@@ -131,7 +162,7 @@ func (index *retrievalIndex) rank(query retrievalQuery) []int {
 	var ranked []int
 	for id, score := range scores {
 		entry := index.items[id]
-		if score.matched < 2 || score.weight < totalWeight*0.46 || score.title == 0 && score.matched < 3 ||
+		if score.matched < 2 || score.endpoints != len(required) || score.weight < totalWeight*0.46 || score.title == 0 && score.matched < 3 ||
 			entry.collection == "archives" && !entry.matchesArchive(query) || programme && !entry.isProgramme() || !entry.matchesPeople(query.people) {
 			continue
 		}
@@ -155,6 +186,19 @@ func (index *retrievalIndex) rank(query retrievalQuery) []int {
 		return cmp.Compare(left.item.Sources[0].URL, right.item.Sources[0].URL)
 	})
 	return ranked
+}
+
+func retrievalEndpoints(topic string) map[string]bool {
+	_, interval, found := strings.Cut(" "+topic+" ", " entre ")
+	if !found {
+		return nil
+	}
+	start, end, pair := strings.Cut(interval, " et ")
+	a, b := retrievalTerms(start), retrievalTerms(end)
+	if !pair || len(a) == 0 || len(b) == 0 || len(a) > 4 || len(b) > 4 {
+		return nil
+	}
+	return tokenSet(append(a, b...))
 }
 
 func (index *retrievalIndex) find(queries []retrievalQuery) []answerItem {
@@ -225,6 +269,9 @@ func (c *snapshot) retrievalQueries(question string, whole retrievalQuery) []ret
 	for _, clause := range clauses {
 		people, topic := c.answerCandidates(normalize(clause))
 		if len(people) == 0 && answerHas(topic, "son", "sa", "ses", "leur", "leurs", "il", "elle", "ils", "elles") {
+			if len(whole.people) > 1 {
+				continue
+			}
 			people = whole.people
 		}
 		if topic != whole.topic && len(retrievalTerms(topic)) >= 3 && !slices.ContainsFunc(queries, func(query retrievalQuery) bool {
@@ -293,14 +340,8 @@ func (c *snapshot) recoverDocumentaryPieces(result *documentaryAnswer, question 
 		return
 	}
 	archive := result.Intent == "historique" || asksRetrievalArchive(text)
-	c.retrieval.once.Do(func() {
-		c.retrieval.index = makeRetrievalIndex(func(emit func(retrievalItem)) {
-			c.appendRetrievalProgrammeItems(emit)
-			c.appendRetrievalCollectionItems(emit)
-			c.appendRetrievalQuestionItems(emit)
-		})
-	})
-	items := c.retrieval.index.find(c.retrievalQueries(question, retrievalQuery{topic: topic, people: people, archive: archive, dates: answerDates(question)}))
+	queries := c.retrievalQueries(question, retrievalQuery{topic: topic, people: people, archive: archive, dates: answerDates(question)})
+	items := c.retrieval.find(c, queries)
 	if len(items) == 0 {
 		return
 	}
