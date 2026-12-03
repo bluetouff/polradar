@@ -160,6 +160,22 @@ test.describe('journal éditorial', () => {
     ).toBeLessThanOrEqual(320);
   });
 });
+test('les icônes de compatibilité sont accessibles à la racine', async ({
+  request,
+}) => {
+  for (const [url, signature] of [
+    ['/favicon.ico', '00000100'],
+    ['/apple-touch-icon.png', '89504e470d0a1a0a'],
+    ['/apple-touch-icon-precomposed.png', '89504e470d0a1a0a'],
+  ]) {
+    const response = await request.get(url);
+    expect(response.status(), url).toBe(200);
+    expect((await response.body()).toString('hex'), url).toMatch(
+      new RegExp(`^${signature}`),
+    );
+  }
+});
+
 test('lisibilité des encadrés et pictogrammes de partage', async ({ page }) => {
   for (const width of [320, 1440]) {
     await page.setViewportSize({ width, height: 900 });
