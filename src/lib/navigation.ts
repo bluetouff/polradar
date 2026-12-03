@@ -25,6 +25,7 @@ export const groups = [
     icon: 'people',
     links: [
       ['/candidats/', 'Fiches des candidats', 'people'],
+      ['/patrimoine/', 'Patrimoine déclaré', 'source'],
       ['/echiquier/', 'Échiquier politique', 'sondages'],
       ['/votes/', 'Propositions et votes passés', 'vote'],
       ['/evolution/', 'Évolution des propositions', 'historique'],
@@ -116,7 +117,13 @@ export const primaryNavigation = [
   {
     url: '/candidats/',
     label: 'Candidats',
-    sections: ['/candidats/', '/echiquier/', '/votes/', '/evolution/'],
+    sections: [
+      '/candidats/',
+      '/patrimoine/',
+      '/echiquier/',
+      '/votes/',
+      '/evolution/',
+    ],
   },
   {
     url: '/comparer/',

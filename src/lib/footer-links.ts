@@ -4,6 +4,7 @@ export const footerColumns = [
     icon: 'people',
     links: [
       ['/candidats/', 'Candidats'],
+      ['/patrimoine/', 'Patrimoine déclaré'],
       ['/mesures/', 'Mesures et orientations'],
       ['/themes/', 'Thèmes'],
       ['/numerique/', 'Propositions sur le numérique'],

@@ -1,0 +1,122 @@
+---
+import {
+  datePatrimoine,
+  formatPatrimoine,
+  patrimoineChartKeys,
+  patrimoineMetric,
+} from '../lib/patrimoine.mjs';
+interface Props {
+  series: {
+    key: (typeof patrimoineChartKeys)[number];
+    points: { id: string; date: string; label: string; cents: number }[];
+  };
+}
+const { series } = Astro.props;
+const { key, points } = series;
+const first = points[0];
+const last = points[points.length - 1];
+const stamp = (date: string) => Date.parse(date);
+const from = stamp(first.date);
+const to = stamp(last.date);
+const values = points.map(({ cents }: { cents: number }) => cents);
+const high = Math.max(0, ...values);
+const low = Math.min(0, ...values);
+const zero = high === 0 && low === 0;
+const range = Math.max(100, high - low);
+const step = 10 ** Math.floor(Math.log10(range / 2));
+const top = Math.ceil(high / step) * step || (low === 0 ? 100 : 0);
+const bottom = Math.floor(low / step) * step;
+const x = (date: string) => 62 + ((stamp(date) - from) / (to - from)) * 282;
+const y = (cents: number) =>
+  zero ? 74 : 16 + ((top - cents) / (top - bottom)) * 116;
+const ticks = zero
+  ? [0]
+  : [...new Set([top, Math.round((top + bottom) / 2), bottom, 0])];
+const compact = new Intl.NumberFormat('fr-FR', {
+  notation: 'compact',
+  style: 'currency',
+  currency: 'EUR',
+  maximumFractionDigits: 1,
+});
+const titleId = `patrimoine-graphique-${key}`;
+---
+
+<figure class="patrimoine-chart" aria-labelledby={titleId}>
+  <figcaption class="patrimoine-chart-caption">
+    <h3 id={titleId}>{patrimoineMetric[key]}</h3>
+    <p>{points.length} déclarations comparables · euros courants</p>
+  </figcaption>
+  <svg
+    viewBox="0 0 360 156"
+    width="360"
+    height="156"
+    class="patrimoine-plot"
+    aria-hidden="true"
+    focusable="false"
+  >
+    {ticks.map((cents) => (
+      <g>
+        <line
+          x1="62"
+          x2="344"
+          y1={y(cents)}
+          y2={y(cents)}
+          class="patrimoine-grid-line"
+        />
+        <text x="54" y={y(cents)} text-anchor="end" dominant-baseline="middle">
+          {compact.format(cents / 100)}
+        </text>
+      </g>
+    ))}
+    <polyline
+      class="patrimoine-line"
+      points={points
+        .map(
+          ({ date, cents }: { date: string; cents: number }) =>
+            `${x(date)},${y(cents)}`,
+        )
+        .join(' ')}
+    />
+    {points.map(({ date, cents }: { date: string; cents: number }) => (
+      <circle cx={x(date)} cy={y(cents)} r="4.25" class="patrimoine-dot" />
+    ))}
+    <text x="62" y="150">
+      {first.date.slice(0, 4)}
+    </text>
+    <text x="344" y="150" text-anchor="end">
+      {last.date.slice(0, 4)}
+    </text>
+  </svg>
+  <table class="patrimoine-observations">
+    <caption class="sr-only">Valeurs du graphique, en euros courants</caption>
+    <thead>
+      <tr>
+        <th scope="col">Date</th>
+        <th scope="col">Montant</th>
+      </tr>
+    </thead>
+    <tbody>
+      {points.map(
+        ({
+          id,
+          date,
+          label,
+          cents,
+        }: {
+          id: string;
+          date: string;
+          label: string;
+          cents: number;
+        }) => (
+          <tr>
+            <th scope="row">
+              <time datetime={date}>{datePatrimoine(date)}</time>
+              <a href={`#${id}`}>{label}</a>
+            </th>
+            <td>{formatPatrimoine(cents)}</td>
+          </tr>
+        ),
+      )}
+    </tbody>
+  </table>
+</figure>
