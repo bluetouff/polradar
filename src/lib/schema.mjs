@@ -75,6 +75,9 @@ export const sourceRefSchema = z.object({
       subject: z.string().trim().min(1).max(100),
       value: z.string().trim().min(1).max(160),
       basis: z.string().trim().min(1).max(240).optional(),
+      unit: z.string().trim().min(1).max(80).optional(),
+      period: z.string().trim().min(1).max(160).optional(),
+      condition: z.string().trim().min(1).max(320).optional(),
     })
     .optional(),
 });

@@ -13,7 +13,7 @@ var passageCandidate = candidate{ID: "exemple", Name: "Candidature exemple"}
 func passageFixture(id, subject, label, value, basis string) reference {
 	return reference{
 		SourceID: id, Locator: "Passage vérifié", Fragment: "page=1",
-		Fact: &struct{ Label, Value, Basis, Subject string }{
+		Fact: &sourceReferenceFact{
 			Subject: subject, Label: label, Value: value, Basis: basis,
 		},
 	}

@@ -29,7 +29,7 @@ func (c *snapshot) appendRetrievalProgrammeItems(emit func(retrievalItem)) {
 		documents[sourceID] = link
 	}
 
-	for _, m := range c.Measures {
+	for i, m := range c.Measures {
 		person := c.people[m.Candidate]
 		if person.ID == "" || m.ID == "" || strings.TrimSpace(m.DisplayAuthor) == "" {
 			continue
@@ -63,11 +63,19 @@ func (c *snapshot) appendRetrievalProgrammeItems(emit func(retrievalItem)) {
 		}
 		for _, ref := range m.SourceRefs {
 			associate(ref.SourceID, person.ID, collection != "archives")
+			if ref.Fact != nil && ref.Fact.Subject != "" && slices.ContainsFunc(item.Facts, func(fact answerFact) bool {
+				return fact.SourceID == ref.SourceID && fact.Label == ref.Fact.Label && fact.Value == ref.Fact.Value
+			}) {
+				text = append(text, ref.Fact.Subject)
+			}
 		}
 		for _, fact := range item.Facts {
 			text = append(text, fact.Value, fact.Unit, fact.Basis)
 		}
-		emit(retrievalItem{collection: collection, item: item, text: answerText(strings.Join(text, " "), retrievalProgrammeTextLimit)})
+		emit(retrievalItem{collection: collection, item: item, text: answerText(strings.Join(text, " "), retrievalProgrammeTextLimit),
+			selectFacts: func(query retrievalQuery, item answerItem) answerItem {
+				return selectRetrievalProgrammeFacts(query, item, c.Measures[i])
+			}})
 	}
 
 	authors := make(map[string]string, len(c.Candidates))
@@ -136,4 +144,21 @@ func (c *snapshot) appendRetrievalProgrammeItems(emit func(retrievalItem)) {
 		text := strings.Join([]string{item.Status, c.people[item.Person].Name}, " ")
 		emit(retrievalItem{collection: collection, item: item, text: answerText(text, retrievalProgrammeTextLimit)})
 	}
+}
+
+func selectRetrievalProgrammeFacts(query retrievalQuery, item answerItem, m measure) answerItem {
+	item.Facts = slices.DeleteFunc(slices.Clone(item.Facts), func(fact answerFact) bool {
+		return !query.matchesFactDate(item, fact)
+	})
+	fields := requestedFicheFields(query.topic)
+	if len(fields) == 0 || len(query.dates) != 0 || len(item.Facts) == answerFactLimit || len(item.Sources) == answerSourceLimit {
+		return item
+	}
+	facts, _ := editorialMeasureFacts(m, item, fields)
+	if len(facts) != 0 {
+		item.Sources = slices.Clone(item.Sources)
+		item.addSource(editorialMeasureSource(item))
+		item.Facts = append(item.Facts, facts[:min(len(facts), answerFactLimit-len(item.Facts))]...)
+	}
+	return item
 }

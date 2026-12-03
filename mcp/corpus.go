@@ -50,12 +50,15 @@ type source struct {
 	Checked              string  `json:"checked"`
 }
 type reference struct {
-	SourceID string `json:"sourceId"`
-	Locator  string `json:"locator"`
-	Fragment string `json:"fragment,omitempty"`
-	Fact     *struct {
-		Label, Value, Basis, Subject string
-	} `json:"fact,omitempty"`
+	SourceID string               `json:"sourceId"`
+	Locator  string               `json:"locator"`
+	Fragment string               `json:"fragment,omitempty"`
+	Fact     *sourceReferenceFact `json:"fact,omitempty"`
+}
+
+type sourceReferenceFact struct {
+	Label, Value, Basis, Subject string
+	Unit, Period, Condition      string
 }
 
 func (ref reference) documentedFact(link string) *answerFact {
@@ -63,10 +66,14 @@ func (ref reference) documentedFact(link string) *answerFact {
 	if fact == nil || fact.Label == "" || fact.Value == "" || ref.SourceID == "" || ref.Locator == "" || answerDocumentURL(link) == "" {
 		return nil
 	}
-	return &answerFact{
-		Label: fact.Label, Value: fact.Value, Basis: fact.Basis,
+	result := &answerFact{
+		Label: fact.Label, Value: fact.Value, Basis: fact.Basis, Unit: fact.Unit, Period: fact.Period, Condition: fact.Condition,
 		SourceID: ref.SourceID, ValeurCitable: fact.Value, URLSource: link,
 	}
+	if result.Unit != "" {
+		result.ValeurCitable = answerCitationValue(*result)
+	}
+	return result
 }
 
 type documentAuthor struct {

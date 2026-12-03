@@ -905,41 +905,21 @@ func (c *snapshot) answerEconomy(result *documentaryAnswer, question, topic stri
 		return nil
 	}
 	row := selected[0]
-	id := row.str("id")
-	item := newAnswerItem(id, row.str("title"), site+"/economie/"+id+"/")
-	item.Author, item.Status, item.Summary = "Eurostat", "observation", answerText(row.str("description"), 720)
-	var table struct{ Table string }
-	if json.Unmarshal(row["links"], &table) != nil {
-		return invalidCorpus
-	}
-	if row.str("dataset") != "" {
-		item.addSource(answerSource{ID: row.str("dataset"), Document: "Eurostat · " + item.Title, URL: answerDocumentURL(table.Table), Passage: row.str("dataset")})
+	item, err := economicSeriesItem(row)
+	if err != nil {
+		return err
 	}
 	if unitRequested || frequencyRequested {
 		answerSeriesMetadata(result, item, row, unitRequested, frequencyRequested)
 		return nil
 	}
-	switch {
-	case period == "":
-		var latest []string
-		if json.Unmarshal(row["latest"], &latest) == nil {
-			addObservation(&item, latest, row)
-		}
-	case len(period) == 4 && row.str("frequency") != "A":
+	if len(period) == 4 && row.str("frequency") != "A" {
 		result.describe("ambigu", "periode_a_preciser", "Sélectionnez le mois ou le trimestre à consulter pour cette série.")
 		result.Links = append(result.Links, answerLink{"Voir la série", item.URL})
 		return nil
-	default:
-		var values [][]string
-		if json.Unmarshal(row["observations"], &values) != nil {
-			return invalidCorpus
-		}
-		for _, value := range values {
-			if len(value) > 0 && value[0] == period {
-				addObservation(&item, value, row)
-				break
-			}
-		}
+	}
+	if err := addSeriesObservation(&item, row, period); err != nil {
+		return err
 	}
 	result.Coverage.URL = item.URL
 	result.Title = item.Title
@@ -951,6 +931,44 @@ func (c *snapshot) answerEconomy(result *documentaryAnswer, question, topic stri
 	}
 	result.Results = append(result.Results, item)
 	result.finish(1, "La valeur est celle de cette édition de la série, pour l’unité et la période indiquées.")
+	return nil
+}
+
+func economicSeriesItem(row record) (answerItem, error) {
+	id := row.str("id")
+	item := newAnswerItem(id, row.str("title"), site+"/economie/"+id+"/")
+	item.Author, item.Status, item.Summary = "Eurostat", "observation", answerText(row.str("description"), 720)
+	var table struct{ Table string }
+	if json.Unmarshal(row["links"], &table) != nil {
+		return answerItem{}, invalidCorpus
+	}
+	if code := row.str("dataset"); code != "" {
+		item.addSource(answerSource{ID: code, Document: "Eurostat · " + item.Title, URL: answerDocumentURL(table.Table), Passage: code})
+	}
+	return item, nil
+}
+
+func addSeriesObservation(item *answerItem, row record, period string) error {
+	if period == "" {
+		var latest []string
+		if json.Unmarshal(row["latest"], &latest) == nil {
+			addObservation(item, latest, row)
+		}
+		return nil
+	}
+	if len(period) == 4 && row.str("frequency") != "A" {
+		return nil
+	}
+	var values [][]string
+	if json.Unmarshal(row["observations"], &values) != nil {
+		return invalidCorpus
+	}
+	for _, value := range values {
+		if len(value) > 0 && value[0] == period {
+			addObservation(item, value, row)
+			return nil
+		}
+	}
 	return nil
 }
 

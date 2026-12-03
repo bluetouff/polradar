@@ -140,7 +140,28 @@ func (c *snapshot) answerFieldsFromMeasure(result *documentaryAnswer, m measure,
 
 	// These editorial fields belong to the whole fiche. The corpus does not
 	// assign each one to a specific passage among its original references.
-	fieldSourceID := "polradar-fiche:" + item.ID
+	facts, missing := editorialMeasureFacts(m, item, fields)
+	if len(facts) != 0 {
+		item.Sources = item.Sources[:min(len(item.Sources), answerSourceLimit-1)]
+		item.addSource(editorialMeasureSource(item))
+		item.Facts = facts
+	}
+	result.Results = append(result.Results, item)
+	result.finish(1, "Les champs demandés reprennent le texte de la fiche et ses références.")
+	if len(missing) != 0 {
+		result.describe("partiel", "champ_fiche_manquant", "La fiche est identifiée. Champs à préciser dans cette édition · "+strings.Join(missing, ", ")+".")
+	}
+}
+
+func editorialMeasureSource(item answerItem) answerSource {
+	return answerSource{
+		ID: "polradar-fiche:" + item.ID, Document: "Fiche Polradar · " + item.Title, URL: item.URL,
+		Passage: "Champs documentaires de la fiche", Consultation: item.Date,
+	}
+}
+
+func editorialMeasureFacts(m measure, item answerItem, fields []measureField) ([]answerFact, []string) {
+	var facts []answerFact
 	var missing []string
 	for _, field := range fields {
 		value := field.value(m)
@@ -148,18 +169,7 @@ func (c *snapshot) answerFieldsFromMeasure(result *documentaryAnswer, m measure,
 			missing = append(missing, field.label)
 			continue
 		}
-		item.Facts = append(item.Facts, answerFact{Label: field.label, Value: *value, SourceID: fieldSourceID})
+		facts = append(facts, answerFact{Label: field.label, Value: *value, SourceID: editorialMeasureSource(item).ID})
 	}
-	if len(item.Facts) != 0 {
-		item.Sources = item.Sources[:min(len(item.Sources), answerSourceLimit-1)]
-		item.addSource(answerSource{
-			ID: fieldSourceID, Document: "Fiche Polradar · " + item.Title, URL: item.URL,
-			Passage: "Champs documentaires de la fiche", Consultation: item.Date,
-		})
-	}
-	result.Results = append(result.Results, item)
-	result.finish(1, "Les champs demandés reprennent le texte de la fiche et ses références.")
-	if len(missing) != 0 {
-		result.describe("partiel", "champ_fiche_manquant", "La fiche est identifiée. Champs à préciser dans cette édition · "+strings.Join(missing, ", ")+".")
-	}
+	return facts, missing
 }
