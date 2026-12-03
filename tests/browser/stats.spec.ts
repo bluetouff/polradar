@@ -160,7 +160,15 @@ test('les uniques et les référents externes sont visibles ensemble sans additi
     'Visiteurs uniques par jour',
   );
   await expect(page.locator('#daily-chart strong')).toHaveText(['2', '3']);
-  await expect(page.locator('#referral-table thead')).toContainText('Uniques');
+  await expect(page.locator('#coverage')).toHaveText(
+    'Du 17/11/2026 au 18/11/2026',
+  );
+  await expect(page.locator('#referral-summary')).toHaveText(
+    'Du 17/11/2026 au 18/11/2026 · 2 domaines externes recensés',
+  );
+  await expect(page.locator('#referral-table thead')).toContainText(
+    'Uniques cumulés',
+  );
   await expect(page.locator('#referral-table tbody tr')).toHaveCount(2);
   await expect(
     page.locator('#referral-table tbody tr').first().locator('td'),

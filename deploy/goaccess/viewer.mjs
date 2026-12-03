@@ -110,7 +110,7 @@ function referralTable(rows) {
   const table = make('table', undefined, 'referral-table');
   const head = make('thead'),
     line = make('tr');
-  for (const label of ['Site', 'Requêtes', 'Uniques']) {
+  for (const label of ['Site', 'Requêtes', 'Uniques cumulés']) {
     const th = make('th', label);
     th.scope = 'col';
     line.append(th);
@@ -141,7 +141,7 @@ function referralTable(rows) {
   table.append(body);
   return table;
 }
-function renderReferrals(view) {
+function renderReferrals(view, period) {
   const external = view.panels.referring_sites
     .filter((r) => isDomain(r.label) && !isInternal(r.label))
     .sort((a, b) => b.hits - a.hits || a.label.localeCompare(b.label));
@@ -150,7 +150,7 @@ function renderReferrals(view) {
     .sort((a, b) => b.hits - a.hits);
   const distinct = new Set(external.map((r) => r.label.toLowerCase())).size;
   const summary = document.querySelector('#referral-summary');
-  summary.textContent = `${number.format(distinct)} ${distinct === 1 ? 'domaine externe recensé' : 'domaines externes recensés'} · uniques journaliers par site, sans les additionner entre sites.`;
+  summary.textContent = `${period} · ${number.format(distinct)} ${distinct === 1 ? 'domaine externe recensé' : 'domaines externes recensés'}`;
   const target = document.querySelector('#referral-table');
   target.replaceChildren();
   if (external.length)
@@ -179,12 +179,18 @@ function render() {
     : data.status === 'waiting'
       ? 'Collecte active : aucune requête analysable dans le journal dédié pour le moment.'
       : '';
-  document.querySelector('#coverage').textContent =
-    `${data.firstDate ? `Du ${dateLabel(data.firstDate)} au ${dateLabel(data.lastDate)} · ` : ''}Généré le ${new Date(data.generatedAt).toLocaleString('fr-FR', { timeZone: 'Europe/Paris' })} (Paris)`;
+  const period = !data.firstDate
+    ? 'Aucune période observée'
+    : data.firstDate === data.lastDate
+      ? `Le ${dateLabel(data.firstDate)}`
+      : `Du ${dateLabel(data.firstDate)} au ${dateLabel(data.lastDate)}`;
+  document.querySelector('#coverage').textContent = period;
+  document.querySelector('#generated-at').textContent =
+    `Généré le ${new Date(data.generatedAt).toLocaleString('fr-FR', { timeZone: 'Europe/Paris' })} (Paris)`;
   report.hidden = data.status !== 'ready';
   if (report.hidden) return;
   const view = data[document.querySelector('#scope').value];
-  const sites = renderReferrals(view);
+  const sites = renderReferrals(view, period);
   const metrics = document.querySelector('#metrics');
   metrics.replaceChildren();
   for (const [label, value, note] of [
