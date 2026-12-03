@@ -20,6 +20,7 @@ export interface SearchEntry {
   summary?: string;
   url: string;
   candidate: string;
+  withdrawnOn?: string;
   candidates?: string[];
   author?: string;
   theme: string;
@@ -302,6 +303,7 @@ async function buildSearchIndex(): Promise<SearchEntry[]> {
         .join(' '),
       url: `/candidats/${candidate.id}/`,
       candidate: candidate.id,
+      ...(candidate.withdrawnOn ? { withdrawnOn: candidate.withdrawnOn } : {}),
       theme: '',
       year: '',
       scope: '',
