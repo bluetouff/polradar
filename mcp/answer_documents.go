@@ -841,9 +841,16 @@ func (c *snapshot) answerRecords(collection string) ([]record, error) {
 	if err := c.contract.check(collection); err != nil {
 		return nil, err
 	}
+	if indexedCollection(collection) {
+		data, err := c.publishedCollection(collection, def, answerCollectionLimit)
+		if err != nil {
+			return nil, err
+		}
+		return data.rows, nil
+	}
 	var raw map[string]json.RawMessage
 	var rows []record
-	if readData(filepath.Join(c.root, "api", def.file), 2<<20, &raw) != nil || json.Unmarshal(raw[def.key], &rows) != nil || rows == nil {
+	if readData(filepath.Join(c.root, "api", def.file), answerCollectionLimit, &raw) != nil || json.Unmarshal(raw[def.key], &rows) != nil || rows == nil {
 		return nil, invalidCorpus
 	}
 	return rows, nil

@@ -21,6 +21,7 @@ const (
 type answerArgs struct {
 	Question         string `json:"question" jsonschema:"Question documentaire en français, jusqu’à 300 caractères."`
 	ExpectedRevision string `json:"expectedRevision,omitempty" jsonschema:"Révision du site attendue, si connue."`
+	Format           string `json:"format,omitempty" jsonschema:"court pour une réponse concise, dossier pour les détails."`
 }
 
 type answerSource struct {
@@ -93,20 +94,23 @@ type answerCoverage struct {
 }
 
 type documentaryAnswer struct {
-	State       string         `json:"etat"`
-	Intent      string         `json:"intention"`
-	Title       string         `json:"titre"`
-	Explanation string         `json:"explication"`
-	Reason      string         `json:"motif,omitempty"`
-	Absence     *answerAbsence `json:"absence,omitempty"`
-	Coverage    answerCoverage `json:"couverture"`
-	Results     []answerItem   `json:"resultats"`
-	Links       []answerLink   `json:"liens"`
+	HistoryAt   *answerHistoryAtDate `json:"historiqueDate,omitempty"`
+	State       string               `json:"etat"`
+	Intent      string               `json:"intention"`
+	Title       string               `json:"titre"`
+	Explanation string               `json:"explication"`
+	Reason      string               `json:"motif,omitempty"`
+	Absence     *answerAbsence       `json:"absence,omitempty"`
+	Coverage    answerCoverage       `json:"couverture"`
+	Results     []answerItem         `json:"resultats"`
+	Links       []answerLink         `json:"liens"`
+	Parts       []answerPart         `json:"volets,omitempty"`
 }
 
 type answerRoute struct{ title, scope, path, action string }
 
 var answerRoutes = map[string]answerRoute{
+	"dossier":      {"Dossier de preuves", "Volets demandés et pièces qui les documentent", "/questions/", "Explorer les questions documentées"},
 	"calendrier":   {"Dates annoncées de la présidentielle", "Calendrier général du scrutin et source de l’annonce", "/reperes/#dates-scrutin", "Consulter le calendrier électoral"},
 	"breve":        {"Brèves de campagne", "Dates et sources des brèves publiées par Polradar", "/breves/", "Consulter les brèves de campagne"},
 	"candidature":  {"Candidatures suivies", "Parcours publics et statuts documentés par Polradar", "/candidats/", "Consulter les candidatures suivies"},
@@ -158,7 +162,8 @@ func newAnswerItem(id, title, url string) answerItem {
 func validateAnswerArgs(a answerArgs) error {
 	if !utf8.ValidString(a.Question) || utf8.RuneCountInString(a.Question) > answerMaxQuestion ||
 		strings.IndexFunc(a.Question, unicode.IsControl) >= 0 || normalize(a.Question) == "" ||
-		a.ExpectedRevision != "" && !commitID.MatchString(a.ExpectedRevision) {
+		a.ExpectedRevision != "" && !commitID.MatchString(a.ExpectedRevision) ||
+		a.Format != "" && a.Format != "court" && a.Format != "dossier" {
 		return errFilter
 	}
 	return nil
@@ -304,7 +309,7 @@ func answerIntent(text string, people []candidate, ballot string) string {
 		return "juridique"
 	case ballot == "" && len(people) == 0 && (asksEuropeanLaw(text) || asksElectionMediaRules(text)):
 		return "juridique"
-	case ballot != "" || answerHas(text, "scrutin", "scrutins", "a vote", "ont vote", "quels votes") || asksDatedVoteTotals(text) ||
+	case ballot != "" || answerHas(text, "scrutin", "scrutins", "a vote", "ont vote", "quels votes", "vote nominatif", "votes nominatifs", "vote personnel") || asksDatedVoteTotals(text) ||
 		answerHas(text, "senat", "parlement europeen") && answerHas(text, "archive", "archives", "releve") &&
 			answerHas(text, "position", "positions", "vote", "votes", "seance") &&
 			(answerLongDate.MatchString(text) || answerISOWords.MatchString(text)) ||
@@ -348,6 +353,24 @@ func (c *snapshot) answer(a answerArgs) (any, bool, error) {
 		return nil, false, err
 	}
 	text := normalize(a.Question)
+	if result, handled, err := c.answerAsOf(a, text); handled || err != nil {
+		if err != nil {
+			return nil, false, err
+		}
+		return finalizeAnswer(result, a.Format)
+	}
+	if result, handled, err := c.answerBundle(a.Question); handled || err != nil {
+		if err != nil {
+			return nil, false, err
+		}
+		return finalizeAnswer(result, a.Format)
+	}
+	if result, handled, err := c.answerEconomicScenario(a, text); handled || err != nil {
+		if err != nil {
+			return nil, false, err
+		}
+		return finalizeAnswer(result, a.Format)
+	}
 	people, topic := c.answerCandidates(text)
 	ballot := strings.ToUpper(answerBallot.FindString(a.Question))
 	intentText := text
@@ -479,9 +502,16 @@ func (c *snapshot) answer(a answerArgs) (any, bool, error) {
 	if result.Intent == "proposition" && result.State == "sans-resultat" {
 		c.answerReviewedProgrammeGap(&result, topic, people)
 	}
+	return finalizeAnswer(result, a.Format)
+}
+
+func finalizeAnswer(result documentaryAnswer, format string) (any, bool, error) {
 	if result.State == "documente" && slices.ContainsFunc(result.Results, func(row answerItem) bool { return len(row.Sources) == 0 }) {
 		result.describe("partiel", "piece_non_disponible", "Une référence originale manque dans la réponse. La rubrique indique le périmètre des données disponibles.")
 	}
 	result.bindFactCitations()
+	if format == "court" {
+		result = compactDocumentaryAnswer(result)
+	}
 	return result, len(result.Results) == 0, nil
 }

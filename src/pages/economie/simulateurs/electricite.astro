@@ -5,6 +5,7 @@ import SimulatorProposals from '../../../components/SimulatorProposals.astro';
 import { sourceById } from '../../../lib/data';
 import { euro } from '../../../lib/csg-paie.mjs';
 import {
+  electricityBudget,
   electricityComparison,
   electricityProfiles,
   electricityPolicies,
@@ -22,8 +23,6 @@ const number = (n: number) => n.toLocaleString('fr-FR');
 const maxGain = Math.max(
   ...result.alternatives.map((item) => item.fullDifference),
 );
-const equinoxeBudget =
-  'https://parti-equinoxe.fr/wp-content/uploads/2026/11/Parti-Equinoxe-Contre-budget-2027.pdf#page=47';
 ---
 
 <Base
@@ -207,12 +206,16 @@ const equinoxeBudget =
         <div>
           <dt>Équinoxe · baisse de l’accise</dt>
           <dd>
-            <strong class="scenario-number">4,6 Md€</strong> de coût brut en
-            2027 annoncé par le parti pour les ménages et les entreprises. Le
-            parti estime 3,8 Md€ nets après effet sur l’activité. Il finance
-            l’enveloppe pouvoir d’achat par des prélèvements sur les patrimoines
-            et les hauts revenus.
-            <a href={equinoxeBudget}>Calcul du parti (PDF, p. 47)</a>
+            <strong class="scenario-number">
+              {number(electricityBudget.grossBillions)} Md€
+            </strong>{' '}
+            de coût brut en
+            {electricityBudget.year} annoncé par le parti pour les ménages et
+            les entreprises. Le parti estime{' '}
+            {number(electricityBudget.netBillions)} Md€ nets après effet sur
+            l’activité. Il finance l’enveloppe pouvoir d’achat par des
+            prélèvements sur les patrimoines et les hauts revenus.
+            <a href={electricityBudget.source}>Calcul du parti (PDF, p. 47)</a>
           </dd>
         </div>
         <div>

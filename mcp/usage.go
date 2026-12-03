@@ -12,9 +12,14 @@ import (
 )
 
 var legacyToolNames = []string{"polradar_search", "polradar_measure", "polradar_candidates", "polradar_corpus", "polradar_donnees", "polradar_question", "polradar_comparer", "polradar_votes", "polradar_changements", "polradar_territoires", "polradar_methodologie"}
-var toolNames = append([]string{answerTool}, legacyToolNames...)
 
-const answerUsageFilename = "usage-answer.json"
+const scenarioTool = "polradar_scenario"
+
+var toolNames = append([]string{answerTool, scenarioTool}, legacyToolNames...)
+var separateUsageFiles = map[string]string{
+	answerTool:   "usage-answer.json",
+	scenarioTool: "usage-scenario.json",
+}
 
 type counts struct {
 	Success          int64 `json:"success"`
@@ -113,27 +118,30 @@ func openUsage(dir string, now time.Time) *usage {
 	}
 	// Keep the v1.5 checkpoint readable after a rollback. The extra
 	// per-tool counts stay in their own file during that older service run.
-	answerPath := filepath.Join(dir, answerUsageFilename)
-	var extra usageFile
-	if err := readData(answerPath, 1<<18, &extra); err != nil {
-		if _, statErr := os.Stat(answerPath); !os.IsNotExist(statErr) {
-			u.unavailable = true
-		}
-		return u
-	}
-	if !validUsageFile(extra, []string{answerTool}) || extra.First < u.records.First {
-		u.unavailable = true
-		return u
-	}
 	earliest := dateKey(now.UTC().AddDate(0, 0, -29))
-	for day, items := range extra.Days {
-		if day < earliest {
-			continue
+	for name, filename := range separateUsageFiles {
+		path := filepath.Join(dir, filename)
+		var extra usageFile
+		if err := readData(path, 1<<18, &extra); err != nil {
+			if _, statErr := os.Stat(path); os.IsNotExist(statErr) {
+				continue
+			}
+			u.unavailable = true
+			return u
 		}
-		if u.records.Days[day] == nil {
-			u.records.Days[day] = map[string]counts{}
+		if !validUsageFile(extra, []string{name}) || extra.First < u.records.First {
+			u.unavailable = true
+			return u
 		}
-		u.records.Days[day][answerTool] = items[answerTool]
+		for day, items := range extra.Days {
+			if day < earliest {
+				continue
+			}
+			if u.records.Days[day] == nil {
+				u.records.Days[day] = map[string]counts{}
+			}
+			u.records.Days[day][name] = items[name]
+		}
 	}
 	return u
 }
@@ -171,12 +179,15 @@ func writeUsageFile(path string, records usageFile) error {
 
 func (u *usage) save() error {
 	legacy := usageFile{First: u.records.First, Days: map[string]map[string]counts{}}
-	extra := usageFile{First: u.records.First, Days: map[string]map[string]counts{}}
+	extra := map[string]usageFile{}
+	for name := range separateUsageFiles {
+		extra[name] = usageFile{First: u.records.First, Days: map[string]map[string]counts{}}
+	}
 	for day, items := range u.records.Days {
 		for name, count := range items {
 			selected := legacy.Days
-			if name == answerTool {
-				selected = extra.Days
+			if checkpoint, separate := extra[name]; separate {
+				selected = checkpoint.Days
 			}
 			if selected[day] == nil {
 				selected[day] = map[string]counts{}
@@ -187,8 +198,12 @@ func (u *usage) save() error {
 	if err := writeUsageFile(u.path, legacy); err != nil {
 		return err
 	}
-	if len(extra.Days) != 0 {
-		return writeUsageFile(filepath.Join(filepath.Dir(u.path), answerUsageFilename), extra)
+	for name, checkpoint := range extra {
+		if len(checkpoint.Days) != 0 {
+			if err := writeUsageFile(filepath.Join(filepath.Dir(u.path), separateUsageFiles[name]), checkpoint); err != nil {
+				return err
+			}
+		}
 	}
 	return nil
 }

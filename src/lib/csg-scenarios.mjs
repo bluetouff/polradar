@@ -2,6 +2,39 @@ import { csgExample } from './csg-paie.mjs';
 
 export const csgScenarioSalaries = [200000, 300000, 400000, 500000];
 
+export const csgScenarioSources = {
+  payroll: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F2302',
+  attal:
+    'https://attalpresident.fr/actualites/gabriel-attal-lci-restos-du-coeur-nouveau-modele-social',
+  salaryProgram: 'https://attalpresident.fr/programme/mesures/droit-au-brut',
+  appel:
+    'https://www.davidsaforcada.fr/_downloads/5b6c66d59b5d2db468bba8669f79bf22',
+  glucksmann:
+    'https://www.dna.fr/elections/2026/11/17/raphael-glucksmann-voter-jean-luc-melenchon-n-a-rien-d-utile-il-perdra-au-second-tour',
+};
+
+export const csgScenarioPolicies = /** @type {const} */ ([
+  {
+    key: 'attal',
+    author: 'Gabriel Attal',
+    title: 'Suppression de la CSG salariale',
+    status: 'Déclaration de campagne du 16 novembre 2026',
+    measure: '/mesures/attal-csg-salaires/',
+    source: csgScenarioSources.attal,
+    passage:
+      'Partie sur la rémunération du travail, suppression de la CSG sur les salaires',
+  },
+  {
+    key: 'appel',
+    author: 'L’Appel au Peuple',
+    title: 'Baisse progressive sur deux tranches',
+    status: 'Scénario de faisabilité du parti · septembre 2026',
+    measure: '/mesures/saforcada-reduire-csg-salaires-deux-tranches/',
+    source: csgScenarioSources.appel + '#page=4',
+    passage: 'Page 4 · Article 6',
+  },
+]);
+
 export function csgPolicyExample(gross) {
   const reference = csgExample(gross);
   const firstTranche = Math.min(gross, 250000);

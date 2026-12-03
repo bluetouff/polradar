@@ -6,6 +6,9 @@ var voteRequestNoise = wordSet("aussi abstenus abstenues abstention abstentions 
 	"exprimes face favorable favorables defavorable defavorables issue lors nombre obtenu obtenue passe passee portees rapporte resultat " +
 	"se sont suffrages texte total voix votants")
 
+var nominalRequestNoise = wordSet("an assemblee abstenu abstenue contre delegation donne donnez eu " +
+	"favorable defavorable ils elle elles lors nominatif nominatifs nominal personnel position pour releve scrutin seance vote")
+
 var voteTopicForms = strings.NewReplacer(
 	" vote sur l ensemble ", " ensemble ",
 	" vote dans son ensemble ", " ensemble ",
@@ -46,4 +49,15 @@ func matchesDatedVote(row *actRow, terms []string, wholeBill bool) bool {
 		}
 	}
 	return len(terms) >= 2
+}
+
+func datedNominalSubject(topic string) ([]string, bool) {
+	terms, _ := datedVoteSubject(topic)
+	filtered := terms[:0]
+	for _, term := range terms {
+		if !nominalRequestNoise[term] {
+			filtered = append(filtered, term)
+		}
+	}
+	return filtered, answerHas(topic, "ensemble", "texte entier")
 }

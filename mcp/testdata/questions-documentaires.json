@@ -4,6 +4,30 @@
   "conditions": "Révision du site identique, sources et identifiants documentés, tous les champs exigés présents et toutes les valeurs attendues exactes. Un résultat absent ou une erreur masquée fait échouer la question.",
   "questions": [
     {
+      "famille": "simulation",
+      "question": "Quel serait le gain de CSG avant impôt pour un salaire de 2 000 euros bruts ?",
+      "outil": "polradar_scenario",
+      "arguments": {
+        "scenario": "csg",
+        "salaireBrutMensuelCentimes": 200000
+      },
+      "attendus": {
+        "/etat": "documente",
+        "/intention": "simulation",
+        "/resultats/0/chiffres/0/valeur": "180.78",
+        "/resultats/0/chiffres/0/urlSource": "https://polradar.fr/economie/scenarios/csg/",
+        "/resultats/1/auteur": "L’Appel au Peuple",
+        "/resultats/1/chiffres/0/valeur": "90.39"
+      },
+      "champs": [
+        "/resultats/0/sources/0/passage",
+        "/resultats/1/chiffres/0/base"
+      ],
+      "sources": ["https://polradar.fr/economie/scenarios/csg/"],
+      "vide": false,
+      "identifiants": ["csg-attal", "csg-appel"]
+    },
+    {
       "famille": "reponse-documentaire",
       "question": "Quel est le passage source de melenchon-education-2 ?",
       "outil": "polradar_answer",

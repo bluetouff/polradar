@@ -151,10 +151,15 @@ func TestAnswerUsageRollback(t *testing.T) {
 	u := openUsage(dir, date)
 	u.record("polradar_search", counts{Success: 2}, date)
 	u.record(answerTool, counts{Empty: 1}, date)
+	u.record(scenarioTool, counts{Success: 1}, date)
 	if err := u.checkpoint(); err != nil {
 		t.Fatal(err)
 	}
 	legacyPath := filepath.Join(dir, "usage.json")
+	var extra usageFile
+	if err := readData(filepath.Join(dir, "usage-answer.json"), 1<<18, &extra); err != nil || !validUsageFile(extra, []string{answerTool}) {
+		t.Fatalf("compteurs lisibles par le service 1.6 : %+v %v", extra, err)
+	}
 	var legacy usageFile
 	if err := readData(legacyPath, 1<<18, &legacy); err != nil || !validUsageFile(legacy, legacyToolNames) ||
 		len(legacy.Days[day]) != 1 || legacy.Days[day]["polradar_search"].Success != 2 {
@@ -168,7 +173,8 @@ func TestAnswerUsageRollback(t *testing.T) {
 	resumed := openUsage(dir, date)
 	report, err := resumed.public(date)
 	if err != nil || len(report.Days) != 1 || len(report.Tools) != len(toolNames) ||
-		resumed.records.Days[day]["polradar_search"].Success != 3 || resumed.records.Days[day][answerTool].Empty != 1 {
+		resumed.records.Days[day]["polradar_search"].Success != 3 || resumed.records.Days[day][answerTool].Empty != 1 ||
+		resumed.records.Days[day][scenarioTool].Success != 1 {
 		t.Fatalf("agrégats restaurés : %+v %v", report, err)
 	}
 }

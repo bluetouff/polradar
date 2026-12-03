@@ -20,28 +20,56 @@
     {
       "id": "1961-septembre",
       "label": "Sept. à déc. 1961",
+      "birthFrom": "1961-09",
       "ageMonths": 747,
       "quarters": 169
     },
-    { "id": "1962", "label": "1962", "ageMonths": 750, "quarters": 169 },
+    {
+      "id": "1962",
+      "label": "1962",
+      "birthFrom": "1962-01",
+      "ageMonths": 750,
+      "quarters": 169
+    },
     {
       "id": "1963-mars-1965",
       "label": "Janv. 1963 à mars 1965",
+      "birthFrom": "1963-01",
       "ageMonths": 753,
       "quarters": 170
     },
     {
       "id": "1965-avril",
       "label": "Avril à déc. 1965",
+      "birthFrom": "1965-04",
       "ageMonths": 756,
       "quarters": 171
     },
-    { "id": "1966", "label": "1966", "ageMonths": 759, "quarters": 172 },
-    { "id": "1967", "label": "1967", "ageMonths": 762, "quarters": 172 },
-    { "id": "1968", "label": "1968", "ageMonths": 765, "quarters": 172 },
+    {
+      "id": "1966",
+      "label": "1966",
+      "birthFrom": "1966-01",
+      "ageMonths": 759,
+      "quarters": 172
+    },
+    {
+      "id": "1967",
+      "label": "1967",
+      "birthFrom": "1967-01",
+      "ageMonths": 762,
+      "quarters": 172
+    },
+    {
+      "id": "1968",
+      "label": "1968",
+      "birthFrom": "1968-01",
+      "ageMonths": 765,
+      "quarters": 172
+    },
     {
       "id": "1969-et-apres",
       "label": "1969 et après",
+      "birthFrom": "1969-01",
       "ageMonths": 768,
       "quarters": 172
     }

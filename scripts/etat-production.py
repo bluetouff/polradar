@@ -96,9 +96,13 @@ def rpc(method, params, version=LEGACY, notify=False, *, endpoint=SITE + "/api/m
 def service_probes(version):
     if not re.fullmatch(r"\d{1,6}\.\d{1,6}\.\d{1,6}", version):
         raise ValueError("Version de service inattendue")
-    if tuple(map(int, version.split("."))) >= (1, 6, 0):
-        return {**TOOLS, "polradar_answer": {"question": "Que propose Gabriel Attal sur la suppression de la CSG sur les salaires ?"}}
-    return TOOLS
+    revision = tuple(map(int, version.split(".")))
+    tools = dict(TOOLS)
+    if revision >= (1, 6, 0):
+        tools["polradar_answer"] = {"question": "Que propose Gabriel Attal sur la suppression de la CSG sur les salaires ?"}
+    if revision >= (1, 7, 0):
+        tools["polradar_scenario"] = {"scenario": "electricite", "puissanceKva": 6, "consommationKwh": 2200, "transmissionPourcent": 50}
+    return tools
 
 
 def advertised_tools(version, expected):

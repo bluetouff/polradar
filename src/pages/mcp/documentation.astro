@@ -109,6 +109,58 @@ const steps = [
         <code>sources</code>.
       </p>
     </section>
+    <section class="dev-note" aria-labelledby="dossiers-mcp">
+      <h2 id="dossiers-mcp">Croiser des preuves dans une réponse</h2>
+      <p>
+        À partir du service 1.7, essayez « Compare Marine Le Pen et Gabriel
+        Attal sur l’aide à mourir, et comment ont-ils voté au scrutin du 15
+        juillet 2026 ? Quel est le droit en vigueur ? ». Dans un dossier,
+        <code>volets</code> donne l’état de chaque demande et
+        <code>indicesResultats</code> désigne les pièces dans
+        <code>resultats</code>, à partir de zéro. Un montant manquant peut
+        coexister avec un vote documenté.
+      </p>
+      <p>
+        Avec <code>format: "court"</code>, la réponse privilégie le passage
+        principal et les citations des faits. Les liens de version ouvrent les
+        fiches avec toutes leurs sources. <code>format: "dossier"</code>
+        conserve les détails de la réponse documentaire.
+      </p>
+      <p>
+        Pour comparer une fiche à deux dates, indiquez son identifiant ou son
+        titre exact et les deux dates complètes. <code>historiqueDate</code>
+        décrit les versions que Polradar avait enregistrées à ces dates, en
+        heure de Paris. Utilisez les dates des pièces pour parler de leur
+        publication et les dates du registre pour parler de leur recensement.
+      </p>
+    </section>
+    <section class="dev-note" aria-labelledby="scenario-mcp">
+      <h2 id="scenario-mcp">Calculer un scénario économique</h2>
+      <p>
+        <code>polradar_scenario</code> (service 1.7) propose les
+        <a href="/economie/scenarios/">scénarios publiés</a> sur l’électricité,
+        la CSG et les retraites. Passez la <code>revisionDuSite</code> en
+        <code>expectedRevision</code> pour conserver la même édition.
+      </p>
+      <ul>
+        <li>
+          Électricité avec <code>scenario: "electricite"</code>,
+          <code>puissanceKva: 6</code>, <code>consommationKwh: 2200</code> et
+          <code>transmissionPourcent: 50</code>. Le mode
+          <code>budget-annonce</code> lit le chiffrage d’Équinoxe.
+        </li>
+        <li>
+          CSG avec <code>scenario: "csg"</code> et par exemple
+          <code>salaireBrutMensuelCentimes: 200000</code>. Le résultat donne
+          l’effet mécanique avant impôt et la variation du revenu imposable.
+        </li>
+        <li>
+          Retraites avec <code>scenario: "retraites"</code> et
+          <code>cohortes: ["1963-mars-1965", "1965-avril"]</code>. Consultez les
+          conditions et le calendrier d’application avant de citer.
+        </li>
+      </ul>
+    </section>
     <section class="dev-note">
       <h2>Diagnostiquer un appel</h2>
       <p>

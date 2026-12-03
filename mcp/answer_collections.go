@@ -55,6 +55,7 @@ type answerVote struct {
 func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic string, people []candidate, ballot string) error {
 	a := dataArgs{Nature: "vote", Collection: "parlement"}
 	asksDelegation := answerHas(topic, "delegation", "par delegation")
+	asksNominal := answerHas(topic, "vote nominatif", "votes nominatifs", "vote personnel")
 	if asksDelegation && len(people) == 0 {
 		result.describe("ambigu", "personne_a_preciser", "Indiquez le nom de la personne dont vous cherchez la délégation de vote.")
 		return nil
@@ -102,7 +103,7 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 			topic = answerVoteLegislature.ReplaceAllString(topic, " ")
 		}
 	}
-	if num != "" || asksDatedVoteTotals(normalize(question)) {
+	if num != "" || asksDatedVoteTotals(normalize(question)) || len(people) > 0 {
 		if !validAnswerDates(question) {
 			result.describe("ambigu", "date_scrutin_invalide", "Indiquez une date valide pour le scrutin demandé.")
 			return nil
@@ -207,9 +208,17 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 		(len(totals) > 0 || wantsDecision) && (a.Institution == "" || a.Institution == "assemblee")
 	var subject []string
 	var wholeBill bool
+	datedNominal := false
 	if datedTotals {
 		subject, wholeBill = datedVoteSubject(topic)
 		terms = nil
+	} else if num == "" && ballot == "" && len(dates) == 1 && len(people) > 0 && articleTitle == "" && amendment == "" &&
+		(a.Institution == "" || a.Institution == "assemblee") {
+		subject, wholeBill = datedNominalSubject(topic)
+		datedNominal = len(subject) >= 2
+		if datedNominal {
+			terms = nil
+		}
 	}
 	total := 0
 	namedVoteMissing := false
@@ -219,7 +228,7 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 		r := &index.Actes[i]
 		if ballot != "" && r.ID != ballot || num != "" && !strings.HasSuffix(r.ID, "V"+num) ||
 			legislature != "" && !strings.HasPrefix(r.ID, legislature) || dayMonth != "" && !strings.HasSuffix(r.Date, dayMonth) ||
-			!matchAct(r, a, terms) || datedTotals && !matchesDatedVote(r, subject, wholeBill) {
+			!matchAct(r, a, terms) || (datedTotals || datedNominal) && !matchesDatedVote(r, subject, wholeBill) {
 			continue
 		}
 		// A vote on the article itself is distinct from a motion or amendment that mentions it.
@@ -260,7 +269,7 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 			}
 		}
 		var positions map[string]answerVote
-		if asksDelegation {
+		if asksDelegation || asksNominal && ballotPattern.MatchString(r.ID) {
 			var err error
 			positions, err = c.answerRollPositions(r)
 			if err != nil {
@@ -275,13 +284,19 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 			}
 			for _, mention := range r.Mentions {
 				if mention[0] == person.ID && mention[2] == "vote" {
-					item.Facts = append(item.Facts, answerFact{Label: person.Name, Value: mention[1], Period: r.Date, SourceID: r.ID})
+					fact := answerFact{Label: person.Name, Value: mention[1], Period: r.Date, SourceID: r.ID}
 					foundVotes++
-					if position, ok := positions[person.ID]; ok && len(item.Facts) < answerFactLimit {
+					if position, ok := positions[person.ID]; ok {
 						if position.Vote != mention[1] {
 							return invalidCorpus
 						}
-						if position.Delegation != nil {
+						if asksNominal && position.Delegation != nil && *position.Delegation {
+							fact.Condition = "Vote par délégation"
+						}
+					}
+					item.Facts = append(item.Facts, fact)
+					if asksDelegation && len(item.Facts) < answerFactLimit {
+						if position, ok := positions[person.ID]; ok && position.Delegation != nil {
 							value := "non"
 							if *position.Delegation {
 								value = "oui"
@@ -302,7 +317,7 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 	switch {
 	case num != "" && total > 1:
 		result.describe("ambigu", "numero_reutilise", "Plusieurs scrutins portent ce numéro. Indiquez la législature avec la date ou la référence officielle.")
-	case datedTotals && total > 1:
+	case (datedTotals || datedNominal) && total > 1:
 		result.describe("ambigu", "scrutin_a_preciser", "Plusieurs scrutins correspondent à l’objet et à la date. Indiquez la référence officielle ou la disposition examinée.")
 	case articleTitle != "" && total > 1:
 		result.describe("ambigu", "scrutin_a_preciser", "Plusieurs scrutins portent sur cet article à cette date. Indiquez la référence officielle.")
