@@ -1,4 +1,5 @@
 import { euro } from './csg-paie.mjs';
+import { incomeBrackets, progressiveTax } from './income-tax-scenario.mjs';
 
 const servicePublic =
   'https://www.service-public.gouv.fr/particuliers/vosdroits/';
@@ -740,25 +741,6 @@ const brackets = [
   [1805677, 40],
   [Infinity, 45],
 ];
-
-const incomeBrackets = [
-  [11600, 0],
-  [29579, 11],
-  [84577, 30],
-  [181917, 41],
-  [Infinity, 45],
-];
-
-function progressiveTax(taxable, rates) {
-  let cents = 0;
-  let previous = 0;
-  for (const [upper, rate] of rates) {
-    cents += (Math.min(taxable, upper) - previous) * rate;
-    if (taxable <= upper) break;
-    previous = upper;
-  }
-  return cents;
-}
 
 const calculations = {
   'temps-de-travail': ({ weeks }, row) => weeks * row.value,

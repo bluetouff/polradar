@@ -49,7 +49,7 @@ test('les taxes se calculent localement, au clavier et sur petit écran', async 
     ),
   ).toBe(true);
 });
-test('le comparateur et Mon quotidien ouvrent les trois scénarios', async ({
+test('le comparateur et Mon quotidien ouvrent le répertoire des scénarios', async ({
   page,
 }) => {
   for (const route of ['/comparer/', '/economie/simulateurs/']) {
@@ -68,6 +68,15 @@ test('le comparateur et Mon quotidien ouvrent les trois scénarios', async ({
     await expect(
       subjects.getByRole('link', { name: /^Retraites/ }),
     ).toHaveAttribute('href', '/comparer/retraites/');
+    await expect(
+      subjects.getByRole('link', { name: /^Dette publique/ }),
+    ).toHaveAttribute('href', '/economie/scenarios/dette/');
+    await expect(
+      subjects.getByRole('link', { name: /^Impôt sur le revenu/ }),
+    ).toHaveAttribute('href', '/economie/scenarios/impot-revenu/');
+    await expect(
+      subjects.getByRole('link', { name: /^Recettes et dépenses publiques/ }),
+    ).toHaveAttribute('href', '/economie/simulateur-budgetaire/');
   }
 });
 test('le résultat et ses sources sont lisibles sans JavaScript', async ({
