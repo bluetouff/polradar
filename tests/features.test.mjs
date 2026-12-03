@@ -808,15 +808,65 @@ test('le catalogue compact restitue tous les champs et le texte littéral', () =
       url: '/mesures/multiple/',
       themes: ['institutions', 'travail'],
     },
+    {
+      ...canonical,
+      id: 'mesure-symboles',
+      url: '/mesures/symboles/',
+      title: 'Services \ue000 dans les territoires \uf000',
+      summary: 'Ouvrir des guichets \uefff au premier étage',
+    },
+    ...Array.from({ length: 10 }, (_, index) => ({
+      ...canonical,
+      id: 'mesure-guichets-' + index,
+      url: '/mesures/guichets-' + index + '/',
+    })),
   ];
   const encoded = packSearchCatalogue(rows);
   assert.ok(Array.isArray(encoded.rows[0]));
   assert.ok(Array.isArray(encoded.rows[1]));
   assert.ok(!Array.isArray(encoded.rows[2]));
-  assert.ok(!Array.isArray(encoded.rows[3]));
+  assert.ok(Array.isArray(encoded.rows[3]));
+  assert.ok(encoded.measures.words.includes('guichets'));
   const decoded = unpackSearchCatalogue(JSON.parse(JSON.stringify(encoded)));
   assert.deepEqual(decoded, rows);
   assert.ok(encoded.dictionary.includes('👥 Mobilité. '));
+  assert.deepEqual(
+    unpackSearchCatalogue({
+      version: 3,
+      dictionary: [
+        '👥 Mobilité. ',
+        canonical.candidate,
+        canonical.author,
+        canonical.theme,
+        canonical.year,
+        canonical.scope,
+        canonical.date,
+      ],
+      rows: [
+        [
+          'exemple',
+          canonical.title,
+          canonical.summary,
+          [0, ' [année 2027]. Ouvrir des guichets.'],
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+        ],
+      ],
+    }),
+    [canonical],
+  );
+  assert.throws(
+    () =>
+      unpackSearchCatalogue({
+        ...encoded,
+        measures: { ...encoded.measures, summaries: [] },
+      }),
+    /Colonnes d’index/,
+  );
   assert.deepEqual(
     unpackSearchCatalogue({
       version: 2,
