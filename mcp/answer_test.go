@@ -282,7 +282,7 @@ func TestPublishedAnswer(t *testing.T) {
 		{"Quel vote Bruno Retailleau a-t-il exprimé au Sénat sur l’article 999 du budget rectificatif de la Sécurité sociale le 8 mars 2023 ?", "scrutin", "sans-resultat", "", nil},
 		{"Quels scénarios OpinionWay CNEWS ont un terrain le 21 octobre 2026 ?", "sondage", "partiel", "opinionway-commission-10333-p12", func(t *testing.T, a documentaryAnswer) {
 			r := a.Results[0]
-			if *a.Coverage.Total != 4 || r.Sources[0].URL != "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2352#page=12" ||
+			if *a.Coverage.Total != 4 || r.Sources[0].URL != "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10333-pres-iv-opinionway-cnews-22-octobre.pdf#page=12" ||
 				r.Facts[0].Value != "680" || r.Facts[0].Period != "2026-10-21 – 2026-10-22" {
 				t.Fatal(a)
 			}
@@ -295,13 +295,13 @@ func TestPublishedAnswer(t *testing.T) {
 		{"Le terrain du sondage opinionway-commission-10333-p12 était-il le 21 septembre 2026 ?", "sondage", "sans-resultat", "", nil},
 		{"Sondage Élabé diffusé le 29 août 2026 : quelles sont les dates de début et de fin du terrain ?", "sondage", "documente", "elabe-2026-08-29-attal", func(t *testing.T, a documentaryAnswer) {
 			r := a.Results[0]
-			if len(a.Results) != 1 || *a.Coverage.Total != 1 || r.Status != "terrain" || r.Date != "2026-08-29" || len(r.Sources) != 1 ||
-				r.Sources[0].URL != "https://www.commission-des-sondages.fr/notices/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf" {
+			if len(a.Results) != 1 || *a.Coverage.Total != 1 || r.Status != "terrain" || r.Date != "2026-08-29" || len(r.Sources) != 2 ||
+				r.Sources[1].URL != "https://www.commission-des-sondages.fr/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf#page=1" {
 				t.Fatal(r)
 			}
 			if len(r.Facts) != 2 || r.Facts[0].Label != "Début du terrain" || r.Facts[0].Value != "2026-08-26" ||
 				r.Facts[1].Label != "Fin du terrain" || r.Facts[1].Value != "2026-08-28" ||
-				r.Facts[0].SourceID != r.Facts[1].SourceID || r.Facts[0].SourceID != r.Sources[0].ID {
+				r.Facts[0].URLSource != r.Sources[1].URL || r.Facts[1].URLSource != r.Sources[1].URL {
 				t.Fatal(r.Facts)
 			}
 		}},

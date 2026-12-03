@@ -83,31 +83,67 @@ func (c *snapshot) measureAnswer(m measure) answerItem {
 	if dayOK(m.Checked) {
 		item.Date, item.Kind = m.Checked, "consultation"
 	}
+	c.addMeasureEvidence(&item, m)
+	return item
+}
+
+// Resolve fact citations against the full set before limiting the response.
+// Otherwise a discarded passage can hide an ambiguity or leave a precise fact
+// without the passage that supports it.
+func (c *snapshot) addMeasureEvidence(item *answerItem, m measure) {
+	sources := make([]answerSource, 0, len(m.SourceRefs))
+	retain := func(fact answerFact, support answerSource) {
+		if len(item.Facts) == answerFactLimit || slices.Contains(item.Facts, fact) {
+			return
+		}
+		item.addSource(support)
+		if slices.Contains(item.Sources, support) {
+			item.Facts = append(item.Facts, fact)
+		}
+	}
 	for _, ref := range m.SourceRefs {
 		source := c.answerCitation(ref)
-		item.addSource(source)
-		if ref.Fact == nil || len(item.Facts) == answerFactLimit {
+		if source.ID == "" || source.URL == "" || source.Document == "" {
 			continue
 		}
-		fact := ref.documentedFact(source.URL)
-		if fact != nil && answerFactURL(*fact, item.Sources) == fact.URLSource {
-			item.Facts = append(item.Facts, *fact)
+		sources = append(sources, source)
+		if fact := ref.documentedFact(source.URL); fact != nil {
+			retain(*fact, source)
 		}
 	}
 	for _, group := range [][]json.RawMessage{m.Metrics, m.Amounts} {
 		for _, raw := range group {
+			if len(item.Facts) == answerFactLimit {
+				break
+			}
 			var value struct {
 				Label, Unit, Period, Basis, Condition string
 				SourceID                              string `json:"sourceId"`
 				Value                                 json.Number
 			}
-			if json.Unmarshal(raw, &value) == nil && value.Value != "" && value.Label != "" && len(item.Facts) < answerFactLimit &&
-				slices.ContainsFunc(item.Sources, func(s answerSource) bool { return s.ID == value.SourceID }) {
-				item.Facts = append(item.Facts, answerFact{Label: value.Label, Value: value.Value.String(), Unit: value.Unit, Period: value.Period, Basis: value.Basis, Condition: value.Condition, SourceID: value.SourceID})
+			if json.Unmarshal(raw, &value) != nil || value.Value == "" || value.Label == "" {
+				continue
+			}
+			fact := answerFact{Label: value.Label, Value: value.Value.String(), Unit: value.Unit, Period: value.Period, Basis: value.Basis, Condition: value.Condition, SourceID: value.SourceID}
+			at := slices.IndexFunc(sources, func(s answerSource) bool { return s.ID == value.SourceID })
+			if at < 0 {
+				continue
+			}
+			fact.URLSource = answerFactURL(fact, sources)
+			if fact.URLSource == "" {
+				// The metric identifies the document, while several passages
+				// remain possible. Cite the registered document URL.
+				support := c.answerCitation(reference{SourceID: value.SourceID})
+				fact.URLSource = support.URL
+				retain(fact, support)
+			} else {
+				retain(fact, sources[at])
 			}
 		}
 	}
-	return item
+	for _, source := range sources {
+		item.addSource(source)
+	}
 }
 
 func (c *snapshot) answerMeasureFunding(result *documentaryAnswer, m measure) {
@@ -250,6 +286,9 @@ func (c *snapshot) answerProposals(result *documentaryAnswer, question, topic st
 		return c.answerRefinedProgramme(result, person, programmeWords(naturalProgrammeTopic(topic, qualifier)), qualifier)
 	}
 	if person.ID != "" {
+		if c.answerSchoolAssessmentLevels(result, person, question, topic) {
+			return nil
+		}
 		c.answerProgrammeMetrics(result, person, topic)
 		if len(result.Results) > 0 {
 			return nil
@@ -295,6 +334,9 @@ func (c *snapshot) answerProposals(result *documentaryAnswer, question, topic st
 		}
 	}
 	c.answerProgrammePassage(result, person, topic)
+	if result.State == "sans-resultat" {
+		c.answerRelatedPersonalPassages(result, person, refinedTopic)
+	}
 	return nil
 }
 

@@ -134,6 +134,8 @@ type snapshot struct {
 	proofs       *documentaryGraph
 	lexical      []lexicalRecord
 	searchIndex  lexicalIndex
+	pollNotices  *pollNoticeCatalogue
+	pollPassages *pollPassageRegistry
 	catalog
 	commit   string
 	root     string
@@ -248,6 +250,8 @@ func (s *store) load() (*snapshot, error) {
 		c.searchIndex.add(uint32(i), c.lexical[i], m, c.people[m.Candidate].WithdrawnOn != "")
 	}
 	c.searchIndex.terms = slices.Sorted(maps.Keys(c.searchIndex.postings))
+	c.pollNotices = readPollNoticeCatalogue(c.root, c.commit)
+	c.pollPassages = pollSourcePassages
 	for _, v := range c.Versions {
 		if _, ok := c.byID[v.MeasureID]; !ok || v.Number < 1 || len(v.Snapshot.SourceRefs) == 0 {
 			return nil, invalidCorpus
