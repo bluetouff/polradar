@@ -1,5 +1,53 @@
 import { expect, test } from '@playwright/test';
 
+test('la recherche signale une candidature retirée et retrouve ses archives', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/recherche/#q=Karim+Bouamrane');
+  const results = page.locator('#search-results');
+  const profile = results.getByRole('article').filter({
+    has: page.getByRole('link', { name: 'Karim Bouamrane', exact: true }),
+  });
+  await expect(
+    profile.getByText('Candidature retirée', { exact: true }),
+  ).toBeVisible();
+  await page.locator('#search-options summary').press('Enter');
+  const candidate = page.getByRole('combobox', {
+    name: 'Candidat',
+    exact: true,
+  });
+  await expect(candidate.locator('option[value="bouamrane"]')).toHaveText(
+    'Karim Bouamrane · Candidature retirée',
+  );
+  await expect(candidate.locator('option[value="attal"]')).toHaveText(
+    'Gabriel Attal',
+  );
+
+  await page.goto('/recherche/#q=CSG&candidate=bouamrane&type=mesure');
+  const chip = page.getByRole('button', {
+    name: 'Retirer le filtre Karim Bouamrane · Candidature retirée',
+  });
+  await expect(chip).toBeVisible();
+  const measure = results.locator(
+    'a[href="/mesures/bouamrane-baisser-csg-jusquau-salaire-median/"]',
+  );
+  await expect(measure).toBeVisible();
+  expect(await page.locator('html').evaluate((node) => node.scrollWidth)).toBe(
+    320,
+  );
+
+  await page.goto('/recherche/#candidate=bouamrane&type=sondage');
+  const poll = results.locator(
+    'a[href="/sondages/#enquete=opinionway-2026-11-12-10371-p13"]',
+  );
+  await expect(poll).toBeVisible();
+  await poll.press('Enter');
+  await expect(page).toHaveURL(
+    '/sondages/#enquete=opinionway-2026-11-12-10371-p13',
+  );
+});
+
 test('les filtres actifs se retirent au clavier sans perdre la requête', async ({
   page,
 }) => {
