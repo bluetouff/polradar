@@ -271,12 +271,22 @@ test('365 jours glissants sur mobile, avec zéros observés, jours sans donnée 
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 568 });
+  await page.clock.setFixedTime(new Date('2026-11-17T23:15:00Z'));
   const cspErrors: string[] = [];
   page.on('console', (message) => {
     if (message.text().includes('Content Security Policy'))
       cspErrors.push(message.text());
   });
-  await statsFixture(page, { ...fixture, history });
+  await statsFixture(page, {
+    ...fixture,
+    generatedAt: '2026-11-17T23:08:00Z',
+    history,
+  });
+  const today = page.getByRole('region', { name: 'Aujourd’hui' });
+  await expect(today.locator('strong')).toHaveText(['1', '12', '100 octets']);
+  await expect(today.locator('#today-note')).toHaveText(
+    'Journée en cours · heure de Paris',
+  );
   await expect(page.locator('#coverage')).toHaveText(
     '365 jours · Du 19/11/2025 au 18/11/2026',
   );
@@ -309,6 +319,7 @@ test('365 jours glissants sur mobile, avec zéros observés, jours sans donnée 
     page.locator('#daily-values tbody tr').nth(1).locator('td'),
   ).toHaveText('Sans donnée');
   await page.locator('#scope').selectOption('withoutKnownBots');
+  await expect(today.locator('strong')).toHaveText(['0', '0', '0 octets']);
   await expect(page.locator('#metrics strong')).toHaveText([
     '3',
     '9',
@@ -347,6 +358,40 @@ test('365 jours glissants sur mobile, avec zéros observés, jours sans donnée 
     ),
   ).toBe(true);
   expect(cspErrors).toEqual([]);
+});
+
+test('les cartes du jour expirent à minuit à Paris, même si le rapport reste ouvert', async ({
+  page,
+}) => {
+  await page.clock.install({ time: new Date('2026-11-18T22:59:25Z') });
+  await page.clock.pauseAt(new Date('2026-11-18T22:59:30Z'));
+  await statsFixture(page, {
+    ...fixture,
+    generatedAt: '2026-11-18T21:59:00Z',
+    history,
+  });
+  await expect(page.locator('#today-metrics strong')).toHaveText([
+    '1',
+    '12',
+    '100 octets',
+  ]);
+  await expect(page.locator('#today-note')).toContainText(
+    'Dernier relevé disponible',
+  );
+  await page.clock.runFor(61000);
+  await expect(page.locator('#today-metrics strong')).toHaveText([
+    'Indisponible',
+    'Indisponible',
+    'Indisponible',
+  ]);
+  await expect(page.locator('#today-note')).toHaveText(
+    'Aucun relevé pour aujourd’hui',
+  );
+  await expect(page.locator('#metrics strong')).toHaveText([
+    '8',
+    '32',
+    '500 octets',
+  ]);
 });
 
 test('les anciennes journées restent accessibles durant une période active sans journal', async ({

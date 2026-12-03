@@ -4,6 +4,12 @@ const dayFormat = new Intl.DateTimeFormat('fr-FR', {
   dateStyle: 'short',
   timeZone: 'Europe/Paris',
 });
+const parisDate = new Intl.DateTimeFormat('fr-FR', {
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+  timeZone: 'Europe/Paris',
+});
 const monthFormat = new Intl.DateTimeFormat('fr-FR', {
   month: 'long',
   year: 'numeric',
@@ -23,6 +29,7 @@ const make = (tag, text, className) => {
 };
 let snapshot = null;
 let referralLimit = 20;
+let displayedDay;
 const feedback = document.querySelector('#feedback');
 const report = document.querySelector('#report');
 const validCount = (v) => Number.isSafeInteger(v) && v >= 0;
@@ -235,8 +242,14 @@ const periodLabel = (first, last) =>
 const currentScope = () => document.querySelector('#scope').value;
 const currentMetric = () => document.querySelector('#daily-metric').value;
 const dateOrder = (a, b) => b.date.localeCompare(a.date);
-function renderMetrics({ profiles, hits, bytes }, profileNote, sites) {
-  const metrics = document.querySelector('#metrics');
+function parisToday() {
+  const { year, month, day } = Object.fromEntries(
+    parisDate.formatToParts(new Date()).map(({ type, value }) => [type, value]),
+  );
+  return `${year}-${month}-${day}`;
+}
+function renderMetrics(metrics, totals, profileNote, sites) {
+  const { profiles, hits, bytes } = totals ?? {};
   metrics.replaceChildren();
   const cards = [
     ['Visiteurs uniques', profiles, profileNote, number.format],
@@ -262,13 +275,34 @@ function renderMetrics({ profiles, hits, bytes }, profileNote, sites) {
     ]);
   for (const [label, value, note, format] of cards) {
     const card = make('article');
-    card.append(
-      make('span', label),
-      make('strong', value === null ? 'Indisponible' : format(value)),
-      make('small', note),
-    );
+    const unavailable = value == null;
+    const figure = make('strong', unavailable ? 'Indisponible' : format(value));
+    figure.toggleAttribute('data-unavailable', unavailable);
+    card.append(make('span', label), figure);
+    if (profileNote) card.append(make('small', note));
     metrics.append(card);
   }
+}
+function observedDay(data, date, scope) {
+  if (data.history)
+    return data.history.days.find((row) => row.date === date)?.[scope];
+  if (!data.all.panels.visitors.some((row) => row.label === date)) return;
+  return (
+    data[scope].panels.visitors.find((row) => row.label === date) ?? {
+      hits: 0,
+      profiles: 0,
+      bytes: 0,
+    }
+  );
+}
+function renderToday(data, date, scope, stale) {
+  const day = observedDay(data, date, scope);
+  renderMetrics(document.querySelector('#today-metrics'), day);
+  document.querySelector('#today-note').textContent = day
+    ? stale
+      ? 'Dernier relevé disponible · journée partielle'
+      : 'Journée en cours · heure de Paris'
+    : 'Aucun relevé pour aujourd’hui';
 }
 function renderLegacyDaily(daily, metric) {
   const chart = document.querySelector('#daily-chart');
@@ -472,16 +506,11 @@ function renderArchiveMonth() {
   );
 }
 function renderHistory(history, scope) {
-  const total = history.days.length
-    ? sumDays(history.days, scope)
-    : { hits: null, profiles: null, bytes: null };
-  renderMetrics(total, 'Cumul des uniques journaliers observés');
+  const total = history.days.length ? sumDays(history.days, scope) : null;
+  renderMetrics(document.querySelector('#metrics'), total);
   const count = history.days.length;
-  const partialToday = history.days.some((row) => row.date === history.endDate)
-    ? ' · Le jour en cours est partiel.'
-    : '';
   document.querySelector('#history-coverage').textContent =
-    `${number.format(count)} ${count === 1 ? 'jour observé' : 'jours observés'} sur 365${partialToday}`;
+    `${number.format(count)} ${count === 1 ? 'jour observé' : 'jours observés'} sur 365`;
   const dailyDetails = document.querySelector('#daily-details');
   dailyDetails.hidden = !history.days.length;
   if (!dailyDetails.hidden) {
@@ -543,6 +572,12 @@ function render() {
   document.querySelector('#panels').hidden = !hasRaw;
   document.querySelector('#raw-period').textContent = period;
   const scope = currentScope();
+  displayedDay = parisToday();
+  renderToday(data, displayedDay, scope, stale);
+  document.querySelector('#period-title').textContent = history
+    ? 'Cumul sur 365 jours'
+    : 'Cumul de la période';
+  document.querySelector('#period-note').hidden = !history;
   renderDailyChart();
   if (history) renderHistory(history, scope);
   else document.querySelector('#daily-details').hidden = true;
@@ -552,6 +587,7 @@ function render() {
   renderRawPanels(view);
   if (!history) {
     renderMetrics(
+      document.querySelector('#metrics'),
       { profiles: view.dailyProfiles, hits: view.requests, bytes: view.bytes },
       data.firstDate === data.lastDate
         ? `Uniques GoAccess du ${dateLabel(data.firstDate)}`
@@ -602,6 +638,9 @@ document.querySelector('#referral-more').addEventListener('click', () => {
 });
 dailyMonth.addEventListener('change', renderDailyMonth);
 archiveMonth.addEventListener('change', renderArchiveMonth);
+setInterval(() => {
+  if (!report.hidden && parisToday() !== displayedDay) render();
+}, 60000);
 // A GoAccess-only installation has no Search Console report.
 const googleReport = document.getElementById('google-report');
 if (googleReport) {
