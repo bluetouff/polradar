@@ -17,3 +17,15 @@ Pour un sondage, conserver la notice et sa page, le terrain, la publication, la 
 Les articles utilisent les champs `title`, `description`, `category`, `published`, `updated`, `sources`, `themes`, `featured` et `draft`. Les identifiants de sources et de thèmes doivent déjà exister. Aucune donnée indisponible ne doit être remplacée par un chiffre plausible.
 
 Exécuter `npm run validate`, `npm run test:e2e` et `npm run security:audit` avant une fusion. Une contribution n’autorise pas à modifier les secrets, l’infrastructure ou les données de production.
+
+## Brèves illustrées
+
+1. Rédiger la brève dans `src/content/breves/<id>.md` avec `draft: true`, ou reprendre une annonce vérifiée dans `breves-a-illustrer.json`, fourni par l’artefact GitHub `editorial-pending-illustrations`. Utiliser l’identifiant public de la brève et lire la source originale avant de choisir le sujet du dessin.
+2. Créer avec ImageGen un croquis de reportage en paysage. Partir d’une situation, d’un portrait vérifiable ou d’un objet précis de la brève. Prendre le [dessin ferroviaire](public/illustrations/breves/polony-cahier-doleances-ferroviaire.png) comme référence pour le trait à la plume fine, les hachures manuelles et les zones laissées vides. Demander un PNG dont les traits sont de la seule couleur `#173746` et dont le fond est entièrement transparent. Réserver le dessin à l’illustration du sujet. Le titre et le logo sont composés séparément par le site.
+3. Relire le dessin, en particulier le sujet représenté, puis saisir un texte alternatif bref en français. Préparer l’image à afficher et son texte alternatif avec la commande ci-dessous.
+4. Passer le Markdown à `draft: false` quand le texte et l’image sont prêts. Pour publier la brève d’une annonce de veille, renseigner `publicationBrief` dans son entrée de `src/data/events.json` avec la date de parution à Paris. Conserver la date du document d’origine et la date de proposition `briefProposedOn`.
+5. Exécuter `npm run build`, puis contrôler la brève dans `dist/breves/<id>/` et la carte PNG dans `dist/partage/breves/<id>.png`. La carte mesure 1 200 × 630 et réunit le dessin, le titre intégral de la page et le petit logo Polradar. Une correction du titre est répercutée au prochain build. Inclure le PNG du dessin, le texte alternatif et le contenu publié dans la même contribution.
+
+```sh
+npm run brief:illustration -- id-de-la-breve "/chemin/vers/le-dessin.png" "Description du sujet représenté."
+```

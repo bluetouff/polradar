@@ -104,3 +104,10 @@ jobs:
         env:
           POLRADAR_DATA_PUSH_KEY: ${{ secrets.POLRADAR_DATA_PUSH_KEY }}
         run: bash scripts/push-published-data.sh
+      - name: Conserver les brèves à illustrer
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: editorial-pending-illustrations
+          path: artifacts/editorial/breves-a-illustrer.json
+          if-no-files-found: error
+          retention-days: 7

@@ -54,6 +54,8 @@ import {
   catalogueSchema,
 } from '../src/lib/poll-catalogue.mjs';
 import { documentedSpecialStudies } from '../src/lib/poll-special-studies.mjs';
+import { validateBriefIllustrations } from './validate-brief-illustrations.mjs';
+await validateBriefIllustrations();
 dailyHistorySchema.parse(
   JSON.parse(
     await readFile(

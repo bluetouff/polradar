@@ -19,6 +19,7 @@
     "test:e2e": "playwright test",
     "security:audit": "node scripts/audit-dependencies.mjs",
     "validate": "astro check && npm test && npm run build",
+    "brief:illustration": "node scripts/prepare-brief-illustration.mjs",
     "og:render": "node scripts/render-social-images.mjs",
     "predev": "npm run og:render"
   },

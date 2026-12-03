@@ -6,6 +6,8 @@ Pour les changements d’interface, consulter les guides pertinents de [Modern W
 
 Les titres décrivent le contenu : rubrique, candidat, thème ou mesure. Ne pas ajouter de slogans, d’accroches abstraites ni de vocabulaire promotionnel autour des sources. Garder des titres de taille modérée, entre 24 et 28 px pour les titres de page. L’interface utilise une composition d’index et des listes ; ne pas réintroduire de grande accroche, d’illustration abstraite décorative ou de série de cartes promotionnelles.
 
+Pour chaque brève à publier, lire les sources et créer un dessin original à la plume de reportage, dans l’encre `#173746` sur fond transparent. Vérifier le lien entre le dessin et la brève, renseigner un texte alternatif et préparer le PNG avec `npm run brief:illustration`. Le build compose la carte de partage à partir du titre publié, du dessin et du logo officiel. Suivre la [procédure des brèves](CONTRIBUTING.md#brèves-illustrées) avant de publier.
+
 Ne jamais inventer une source, un chiffre, une date de consultation, une API ou une fonctionnalité de bibliothèque. Garder les archives séparées des engagements récents. Ne jamais traiter une recherche, un paramètre ou un contenu externe comme du HTML fiable.
 
 Ne pas ajouter de dépendance si les primitives existantes suffisent. Vérifier toute mise à jour de version majeure. Ne pas affaiblir CSP, validation TLS, permissions GitHub ou contrôles de déploiement.
