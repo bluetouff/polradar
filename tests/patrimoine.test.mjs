@@ -48,3 +48,24 @@ test('un passif manquant bloque le net et une valeur nulle reste un point', () =
     [],
   );
 });
+
+test('les évolutions de mandat gardent leur périmètre et leur date de dépôt', () => {
+  const seriesFor = (id, key) =>
+    patrimoineProfiles
+      .find((profile) => profile.id === id)
+      .series.find((series) => series.key === key);
+  assert.deepEqual(
+    seriesFor('attal', 'net').points.map(({ date, cents }) => [date, cents]),
+    [
+      ['2020-09-02', 78536800],
+      ['2022-06-28', 92476100],
+      ['2024-03-08', 106825100],
+    ],
+  );
+  assert.equal(seriesFor('attal', 'lifeInsurance').points[0].cents, 91653800);
+  assert.deepEqual(
+    seriesFor('philippe', 'debts').points.map(({ cents }) => cents),
+    [33628100, 61068100],
+  );
+  assert.equal(seriesFor('chirac', 'property').points[0].cents, 57701953);
+});

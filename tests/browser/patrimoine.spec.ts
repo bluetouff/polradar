@@ -61,3 +61,32 @@ test('depuis l’accueil mobile, le patrimoine s’ouvre au clavier sans JavaScr
     await context.close();
   }
 });
+
+test('la fiche relie les déclarations gouvernementales et le mandat municipal à leurs sources', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/candidats/philippe/');
+  const navigation = page.getByRole('navigation', { name: 'Dans ce dossier' });
+  await expect(
+    navigation.getByRole('link', { name: 'Mandat municipal' }),
+  ).toHaveAttribute('href', '/patrimoine/#municipales-philippe');
+  await navigation.getByRole('link', { name: 'Patrimoine déclaré' }).click();
+  await expect(
+    page.getByRole('figure', { name: 'Dettes déclarées' }),
+  ).toContainText(/610\s681/);
+  await page.goto('/candidats/bouamrane/');
+  await page.getByRole('link', { name: 'Mandat municipal' }).press('Enter');
+  const municipal = page.locator('#municipales-bouamrane');
+  await expect(municipal).toContainText('Maire de Saint-Ouen-sur-Seine');
+  await expect(
+    municipal.getByRole('link', { name: /conseil départemental/ }),
+  ).toHaveAttribute('href', /dim30508-departement-93\.pdf$/);
+  const lyon = page.locator('#municipales-doucet');
+  await expect(
+    lyon.getByRole('link', { name: /mandat municipal · 7 juin 2026/ }),
+  ).toHaveAttribute('href', /di36307-commune-lyon\.pdf$/);
+  expect(await page.locator('html').evaluate((node) => node.scrollWidth)).toBe(
+    320,
+  );
+});

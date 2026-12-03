@@ -19,10 +19,12 @@ const amount = z.strictObject({
 });
 export const patrimoineChartKeys = /** @type {const} */ ([
   'net',
+  'debts',
   'property',
   'communityProperty',
   'sci',
   'bank',
+  'lifeInsurance',
 ]);
 const declaration = z.strictObject({
   id: slug,
@@ -37,6 +39,7 @@ const declaration = z.strictObject({
     assets: amount.optional(),
     debts: amount.optional(),
     bank: amount.optional(),
+    lifeInsurance: amount.optional(),
     property: amount.optional(),
     communityProperty: amount.optional(),
     sci: amount.optional(),
@@ -56,6 +59,19 @@ const patrimoineSchema = z.strictObject({
     }),
   ),
   declarations: z.array(declaration),
+  municipal: z.array(
+    z.strictObject({
+      id: slug,
+      name: text,
+      office: text,
+      since: z.iso.date(),
+      election: secureUrl,
+      register: secureUrl,
+      interests: z.array(
+        z.strictObject({ date: z.iso.date(), label: text, url: secureUrl }),
+      ),
+    }),
+  ),
 });
 
 export const patrimoine = patrimoineSchema.parse(data);
@@ -65,6 +81,7 @@ export const patrimoineMetric = {
   debts: 'Dettes déclarées',
   net: 'Patrimoine net déclaré',
   bank: 'Comptes et liquidités déclarés',
+  lifeInsurance: 'Assurances-vie déclarées',
   property: 'Immobilier détenu directement',
   communityProperty: 'Immobilier de la communauté déclaré',
   sci: 'Parts de sociétés civiles immobilières déclarées',
@@ -144,6 +161,8 @@ export function validatePatrimoine() {
   }
   if (!unique(patrimoine.declarations.map(({ id }) => id)))
     errors.push('Déclaration de patrimoine en double');
+  if (!unique(patrimoine.municipal.map(({ id }) => id)))
+    errors.push('Mandat municipal en double');
   for (const row of patrimoine.declarations) {
     if (
       !known.has(row.person) ||
