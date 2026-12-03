@@ -1,5 +1,562 @@
 [
   {
+    "downloadId": "2434",
+    "number": "10408",
+    "category": "opinion",
+    "title": "Les Français et les violences dans la campagne présidentielle et dans la rue",
+    "institute": "Elabe",
+    "commissioner": "BFMTV",
+    "fieldworkStart": "2026-12-01",
+    "fieldworkEnd": "2026-12-02",
+    "population": "1 004 personnes représentatives des résidents de France métropolitaine âgés d’au moins 18 ans.",
+    "method": "Questionnaire en ligne, méthode des quotas, redressement sociodémographique, professionnel et électoral, et selon le statut d’occupation du logement.",
+    "methodPage": 5,
+    "pdfUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/decembre/10408-pres-les-francais-et-les-violences-dans-la-campagne-electorale-et-dans-les-rues-elabe-3-decembre.pdf",
+    "scope": "L’enquête mesure la perception du climat social et du débat politique, les possibilités de débattre et le jugement sur les formes de mobilisation. Le questionnaire porte sur des opinions et des comportements déclarés.",
+    "publication": {
+      "label": "Résultats de l’institut Elabe",
+      "url": "https://elabe.fr/violences-campagne/",
+      "date": "2026-12-03"
+    },
+    "tables": [
+      {
+        "title": "Climat social et débat politique depuis le début de la campagne",
+        "page": 6,
+        "questionPage": 2,
+        "question": "Comment qualifiez-vous le climat social et le débat politique depuis le début de la campagne présidentielle ?",
+        "base": "Les 1 004 répondants. Colonne « Publié » de la notice.",
+        "results": [
+          {
+            "label": "Très apaisés",
+            "percentage": 1
+          },
+          {
+            "label": "Plutôt apaisés",
+            "percentage": 15
+          },
+          {
+            "label": "Plutôt violents",
+            "percentage": 58
+          },
+          {
+            "label": "Très violents",
+            "percentage": 26
+          },
+          {
+            "label": "Sans réponse",
+            "percentage": 0
+          }
+        ]
+      },
+      {
+        "title": "Comparaison avec les campagnes précédentes",
+        "page": 6,
+        "questionPage": 2,
+        "question": "Le climat social et le débat politique sont-ils plus apaisés ou plus violents que lors des campagnes précédentes ?",
+        "base": "Les 1 004 répondants. Colonne « Publié » de la notice.",
+        "results": [
+          {
+            "label": "Beaucoup plus apaisés",
+            "percentage": 1
+          },
+          {
+            "label": "Un peu plus apaisés",
+            "percentage": 5
+          },
+          {
+            "label": "Ni plus apaisés ni plus violents",
+            "percentage": 23
+          },
+          {
+            "label": "Un peu plus violents",
+            "percentage": 37
+          },
+          {
+            "label": "Beaucoup plus violents",
+            "percentage": 33
+          },
+          {
+            "label": "Sans réponse",
+            "percentage": 1
+          }
+        ]
+      },
+      {
+        "title": "Perception de la société française",
+        "page": 6,
+        "questionPage": 2,
+        "note": "Jusqu’à trois réponses classées. Chaque résultat est la part de citations.",
+        "question": "Quels adjectifs décrivent le mieux la société française aujourd’hui ?",
+        "base": "Les 1 004 répondants. Colonne « Publié » de la notice.",
+        "results": [
+          {
+            "label": "Apaisée",
+            "percentage": 2
+          },
+          {
+            "label": "Unie",
+            "percentage": 3
+          },
+          {
+            "label": "Solidaire",
+            "percentage": 10
+          },
+          {
+            "label": "Pacifique",
+            "percentage": 7
+          },
+          {
+            "label": "Tolérante",
+            "percentage": 8
+          },
+          {
+            "label": "Conflictuelle",
+            "percentage": 58
+          },
+          {
+            "label": "Divisée",
+            "percentage": 69
+          },
+          {
+            "label": "Individualiste",
+            "percentage": 46
+          },
+          {
+            "label": "Violente",
+            "percentage": 48
+          },
+          {
+            "label": "Intolérante",
+            "percentage": 33
+          }
+        ]
+      },
+      {
+        "title": "Possibilité de débattre de manière apaisée",
+        "page": 6,
+        "questionPage": 2,
+        "note": "Part des réponses affirmatives pour chaque lieu.",
+        "question": "Peut-on exprimer des opinions différentes et en débattre calmement dans chacun de ces espaces ?",
+        "base": "Les 1 004 répondants. Colonne « Publié » de la notice.",
+        "results": [
+          {
+            "label": "Médias",
+            "percentage": 23
+          },
+          {
+            "label": "Famille",
+            "percentage": 70
+          },
+          {
+            "label": "Amis",
+            "percentage": 70
+          },
+          {
+            "label": "Quartier ou voisinage",
+            "percentage": 43
+          },
+          {
+            "label": "Lieu de travail",
+            "percentage": 34
+          },
+          {
+            "label": "Réseaux sociaux",
+            "percentage": 20
+          }
+        ]
+      },
+      {
+        "title": "Efficacité perçue des moyens d’action",
+        "page": 7,
+        "questionPage": 3,
+        "note": "Total des réponses favorables à l’efficacité de chaque moyen, évalué indépendamment.",
+        "question": "Quels moyens d’action sont jugés efficaces pour faire évoluer les décisions politiques ?",
+        "base": "Les 1 004 répondants. Colonne « Publié » de la notice.",
+        "results": [
+          {
+            "label": "Voter à la présidentielle",
+            "percentage": 64
+          },
+          {
+            "label": "Interpeller un élu",
+            "percentage": 35
+          },
+          {
+            "label": "Signer une pétition",
+            "percentage": 33
+          },
+          {
+            "label": "Manifester pacifiquement",
+            "percentage": 42
+          },
+          {
+            "label": "Faire grève",
+            "percentage": 42
+          },
+          {
+            "label": "Bloquer des routes, transports ou lieux de production",
+            "percentage": 38
+          },
+          {
+            "label": "Se mobiliser sur les réseaux sociaux",
+            "percentage": 30
+          },
+          {
+            "label": "Participer à des actions violentes dans la rue",
+            "percentage": 17
+          }
+        ]
+      },
+      {
+        "title": "Disposition déclarée à la mobilisation",
+        "page": 7,
+        "questionPage": 3,
+        "question": "Seriez-vous prêt à vous révolter de manière violente contre la façon dont le pays est gouverné ?",
+        "base": "Les 1 004 répondants. Colonne « Publié » de la notice.",
+        "results": [
+          {
+            "label": "Pourrait se révolter violemment",
+            "percentage": 8
+          },
+          {
+            "label": "Pourrait se mobiliser sans violence",
+            "percentage": 58
+          },
+          {
+            "label": "Non",
+            "percentage": 33
+          },
+          {
+            "label": "Sans réponse",
+            "percentage": 1
+          }
+        ]
+      },
+      {
+        "title": "Jugement sur les actes violents pendant des mobilisations sociales",
+        "page": 7,
+        "questionPage": 3,
+        "question": "Quelle opinion vous paraît la plus proche de la vôtre sur les actes violents pendant des mobilisations sociales ?",
+        "base": "Les 1 004 répondants. Colonne « Publié » de la notice.",
+        "results": [
+          {
+            "label": "Peuvent être compréhensibles dans certaines situations",
+            "percentage": 22
+          },
+          {
+            "label": "Jamais acceptables pour exprimer une revendication",
+            "percentage": 77
+          },
+          {
+            "label": "Sans réponse",
+            "percentage": 1
+          }
+        ]
+      },
+      {
+        "title": "Préférence sur le rythme des changements",
+        "page": 7,
+        "questionPage": 3,
+        "question": "Préférez-vous des évolutions progressives ou des changements radicaux de la société et des lois ?",
+        "base": "Les 1 004 répondants. Colonne « Publié » de la notice.",
+        "results": [
+          {
+            "label": "Changements radicaux",
+            "percentage": 45
+          },
+          {
+            "label": "Évolutions progressives",
+            "percentage": 54
+          },
+          {
+            "label": "Sans réponse",
+            "percentage": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "downloadId": "2433",
+    "number": "10407",
+    "category": "opinion",
+    "title": "Baromètre politique de décembre 2026",
+    "institute": "Verian",
+    "commissioner": "Le Figaro Magazine",
+    "fieldworkStart": "2026-11-28",
+    "fieldworkEnd": "2026-11-29",
+    "population": "1 000 personnes représentatives de la population âgée de 18 ans et plus.",
+    "method": "Interrogation en ligne sur panel, quotas sur le sexe, l’âge, la profession et la région, puis redressement sociodémographique.",
+    "methodPage": 2,
+    "pdfUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/decembre/10407-pres-barometre-politique-verian-le-figaro-magazine-2-decembre.pdf",
+    "scope": "Le baromètre mesure la perception de l’évolution du pays, la confiance dans l’exécutif et le souhait de voir chaque personnalité jouer un rôle important. Mise en ligne par Verian le 2 décembre. Parution papier annoncée le 4 décembre.",
+    "publication": {
+      "label": "Résultats de l’institut Verian",
+      "url": "https://www.veriangroup.com/fr/news-and-insights/barom%C3%A8tre-politique-verian-pour-le-figaro-magazine-d%C3%A9cembre-2026",
+      "date": "2026-12-02"
+    },
+    "tables": [
+      {
+        "title": "Perception de l’évolution du pays",
+        "page": 3,
+        "questionPage": 5,
+        "note": "Les deux réponses affichées dans la synthèse de la notice.",
+        "question": "Avez-vous l’impression que la situation en France s’améliore ou se dégrade ?",
+        "base": "Ensemble des 1 000 répondants. Résultats redressés.",
+        "results": [
+          {
+            "label": "Les choses s’améliorent",
+            "percentage": 3
+          },
+          {
+            "label": "Les choses vont plus mal",
+            "percentage": 84
+          }
+        ]
+      },
+      {
+        "title": "Confiance dans Emmanuel Macron",
+        "page": 7,
+        "question": "Quel degré de confiance accordez-vous à Emmanuel Macron pour résoudre les problèmes actuels en France ?",
+        "base": "Ensemble des 1 000 répondants. Résultats redressés.",
+        "results": [
+          {
+            "label": "Tout à fait confiance",
+            "percentage": 2
+          },
+          {
+            "label": "Plutôt confiance",
+            "percentage": 10
+          },
+          {
+            "label": "Plutôt pas confiance",
+            "percentage": 21
+          },
+          {
+            "label": "Pas du tout confiance",
+            "percentage": 62
+          },
+          {
+            "label": "Sans opinion",
+            "percentage": 5
+          }
+        ]
+      },
+      {
+        "title": "Confiance dans Sébastien Lecornu",
+        "page": 11,
+        "question": "Quel degré de confiance accordez-vous à Sébastien Lecornu pour résoudre les problèmes actuels en France ?",
+        "base": "Ensemble des 1 000 répondants. Résultats redressés.",
+        "results": [
+          {
+            "label": "Tout à fait confiance",
+            "percentage": 4
+          },
+          {
+            "label": "Plutôt confiance",
+            "percentage": 15
+          },
+          {
+            "label": "Plutôt pas confiance",
+            "percentage": 24
+          },
+          {
+            "label": "Pas du tout confiance",
+            "percentage": 48
+          },
+          {
+            "label": "Sans opinion",
+            "percentage": 9
+          }
+        ]
+      },
+      {
+        "title": "Cotes d’avenir des personnalités (1/2)",
+        "page": 17,
+        "questionPage": 16,
+        "note": "Chaque personnalité est évaluée séparément. Les parts favorables peuvent se cumuler chez les mêmes répondants.",
+        "question": "Souhaitez-vous que chacune des personnalités suivantes joue un rôle important dans les mois et les années à venir ?",
+        "base": "Ensemble des 1 000 répondants. Résultats redressés.",
+        "results": [
+          {
+            "label": "Marine Le Pen",
+            "percentage": 41
+          },
+          {
+            "label": "Jordan Bardella",
+            "percentage": 40
+          },
+          {
+            "label": "David Lisnard",
+            "percentage": 32
+          },
+          {
+            "label": "Marion Maréchal",
+            "percentage": 27
+          },
+          {
+            "label": "Bruno Retailleau",
+            "percentage": 22
+          },
+          {
+            "label": "Édouard Philippe",
+            "percentage": 22
+          },
+          {
+            "label": "Éric Ciotti",
+            "percentage": 22
+          },
+          {
+            "label": "Robert Ménard",
+            "percentage": 21
+          },
+          {
+            "label": "Sarah Knafo",
+            "percentage": 21
+          },
+          {
+            "label": "Raphaël Glucksmann",
+            "percentage": 21
+          },
+          {
+            "label": "Christine Lagarde",
+            "percentage": 20
+          },
+          {
+            "label": "Gérald Darmanin",
+            "percentage": 20
+          },
+          {
+            "label": "Gabriel Attal",
+            "percentage": 19
+          },
+          {
+            "label": "François Hollande",
+            "percentage": 18
+          },
+          {
+            "label": "Jean-Luc Mélenchon",
+            "percentage": 17
+          },
+          {
+            "label": "Nicolas Sarkozy",
+            "percentage": 16
+          },
+          {
+            "label": "Xavier Bertrand",
+            "percentage": 15
+          },
+          {
+            "label": "François Ruffin",
+            "percentage": 15
+          },
+          {
+            "label": "Dominique de Villepin",
+            "percentage": 15
+          },
+          {
+            "label": "Éric Zemmour",
+            "percentage": 14
+          }
+        ]
+      },
+      {
+        "title": "Cotes d’avenir des personnalités (2/2)",
+        "page": 18,
+        "questionPage": 16,
+        "note": "Chaque personnalité est évaluée séparément. Les parts favorables peuvent se cumuler chez les mêmes répondants.",
+        "question": "Souhaitez-vous que chacune des personnalités suivantes joue un rôle important dans les mois et les années à venir ?",
+        "base": "Ensemble des 1 000 répondants. Résultats redressés.",
+        "results": [
+          {
+            "label": "Bernard Cazeneuve",
+            "percentage": 14
+          },
+          {
+            "label": "Nicolas Dupont-Aignan",
+            "percentage": 13
+          },
+          {
+            "label": "Fabien Roussel",
+            "percentage": 12
+          },
+          {
+            "label": "Teddy Riner",
+            "percentage": 12
+          },
+          {
+            "label": "Marine Tondelier",
+            "percentage": 12
+          },
+          {
+            "label": "Michel Barnier",
+            "percentage": 11
+          },
+          {
+            "label": "Valérie Pécresse",
+            "percentage": 11
+          },
+          {
+            "label": "Élisabeth Borne",
+            "percentage": 11
+          },
+          {
+            "label": "Yannick Jadot",
+            "percentage": 10
+          },
+          {
+            "label": "Bruno Le Maire",
+            "percentage": 10
+          },
+          {
+            "label": "Olivier Faure",
+            "percentage": 10
+          },
+          {
+            "label": "Yaël Braun-Pivet",
+            "percentage": 10
+          },
+          {
+            "label": "Laurent Wauquiez",
+            "percentage": 10
+          },
+          {
+            "label": "Gérard Larcher",
+            "percentage": 9
+          },
+          {
+            "label": "Ségolène Royal",
+            "percentage": 9
+          },
+          {
+            "label": "Manon Aubry",
+            "percentage": 9
+          },
+          {
+            "label": "François-Xavier Bellamy",
+            "percentage": 8
+          },
+          {
+            "label": "Manuel Bompard",
+            "percentage": 7
+          },
+          {
+            "label": "Mathilde Panot",
+            "percentage": 7
+          },
+          {
+            "label": "François Bayrou",
+            "percentage": 7
+          },
+          {
+            "label": "Aurore Bergé",
+            "percentage": 6
+          }
+        ]
+      }
+    ]
+  },
+  {
     "downloadId": "2429",
     "number": "10402",
     "category": "opinion",
