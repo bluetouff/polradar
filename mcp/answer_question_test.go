@@ -70,6 +70,10 @@ func TestPublishedAnswerQuestionDossiers(t *testing.T) {
 				"/etat":           tc.state,
 				"/couverture/url": "https://polradar.fr/questions/" + tc.dossier + "/" + anchor,
 			}
+			withdrawn := c.people[tc.candidate].WithdrawnOn != ""
+			if withdrawn {
+				fields["/couverture/url"] = site + "/recherche/"
+			}
 			if tc.motif != "" {
 				fields["/motif"] = tc.motif
 			}
@@ -115,8 +119,14 @@ func TestPublishedAnswerQuestionDossiers(t *testing.T) {
 				}
 				fields[resultPath+"/candidatureAssociee"] = tc.candidate
 				fields[resultPath+"/versionId"] = tc.version
-				fields[resultPath+"/relation/qualification"] = tc.qualification
-				fields[resultPath+"/relation/versionCitee"] = tc.version
+				if withdrawn {
+					if _, present := answerAt(got.Data, resultPath+"/relation"); present {
+						t.Error("une fiche de candidature retirée renvoie à un dossier de comparaison actif")
+					}
+				} else {
+					fields[resultPath+"/relation/qualification"] = tc.qualification
+					fields[resultPath+"/relation/versionCitee"] = tc.version
+				}
 				if tc.source != "" {
 					fields[resultPath+"/sources/0/id"] = tc.source
 				}

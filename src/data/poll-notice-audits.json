@@ -4148,5 +4148,25 @@
     ],
     "reason": "Une hypothèse nationale de premier tour. Les scores et la part sans intention reprennent la colonne « Publié ». Le rapport OpinionWay détaille les sous-groupes par religion.",
     "evidencePages": [2, 3, 4, 5, 10]
+  },
+  "2433": {
+    "number": "10407",
+    "checked": "2026-12-03",
+    "sha256": "4f5fed48c900828310fbecaca5f23eac8c000cd34e4c9e7e04176d8b708e90f9",
+    "pages": [],
+    "scenarios": [],
+    "reason": "Baromètre d’opinion sur l’évolution du pays, la confiance dans l’exécutif et les cotes d’avenir. La notice sépare les résultats avant redressement ; ceux-ci sont écartés.",
+    "evidencePages": [1, 2, 3, 5, 7, 11, 16, 17, 18],
+    "outsideSeries": true
+  },
+  "2434": {
+    "number": "10408",
+    "checked": "2026-12-03",
+    "sha256": "debe05cdd00c01403b486fe0a06ca00b3eb3f399dd332862745c0cca011e4507",
+    "pages": [],
+    "scenarios": [],
+    "reason": "Enquête d’opinion sur le climat de la campagne et les mobilisations. La notice renseigne le questionnaire et les résultats redressés, sans mesure d’intention de vote.",
+    "evidencePages": [1, 2, 3, 5, 6, 7],
+    "outsideSeries": true
   }
 }

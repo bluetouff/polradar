@@ -639,6 +639,56 @@
     "sources": ["riner-production-locale"]
   },
   {
+    "id": "logement-desaccord-cmp-2026-12-03",
+    "date": "2026-12-03",
+    "title": "Pas d’accord parlementaire sur le projet de loi logement",
+    "description": "Le Sénat enregistre le désaccord de la commission mixte paritaire. Le pouvoir d’opposition des maires à certaines attributions de logements sociaux a opposé les négociateurs.",
+    "kind": "past",
+    "category": "calendrier",
+    "dateKind": "publication",
+    "candidates": [],
+    "sources": [
+      "senat-logement-cmp-2026-12-03",
+      "lemonde-logement-cmp-2026-12-03"
+    ]
+  },
+  {
+    "id": "assemblee-resolution-cancer-sein-travail-2026-12-03",
+    "date": "2026-12-03",
+    "title": "L’Assemblée adopte une résolution sur le cancer du sein d’origine professionnelle",
+    "description": "Les députés invitent le Gouvernement à inscrire par décret le cancer du sein dans les tableaux de maladies professionnelles, en prenant en compte les expositions établies par la recherche.",
+    "kind": "past",
+    "category": "calendrier",
+    "dateKind": "evenement",
+    "candidates": [],
+    "sources": ["assemblee-cancer-sein-resolution-386"]
+  },
+  {
+    "id": "elabe-climat-campagne-2026-12-03",
+    "date": "2026-12-03",
+    "title": "Élabé mesure la perception de la violence dans la campagne",
+    "description": "L’enquête pour BFMTV interroge 1 004 adultes sur le climat social et le débat politique depuis le début de la campagne présidentielle.",
+    "kind": "past",
+    "category": "sondage",
+    "dateKind": "publication",
+    "candidates": [],
+    "sources": ["elabe-violences-campagne-2026-12-03"]
+  },
+  {
+    "id": "bouamrane-retrait-presidentielle",
+    "date": "2026-12-03",
+    "title": "Karim Bouamrane se retire et soutient Raphaël Glucksmann",
+    "description": "Sur BFMTV et RMC, le maire de Saint-Ouen-sur-Seine annonce qu’il retire sa candidature à la présidentielle de 2027 et apporte son soutien au candidat de Place publique et du PS.",
+    "kind": "past",
+    "category": "candidature",
+    "dateKind": "evenement",
+    "candidates": ["bouamrane", "glucksmann"],
+    "sources": [
+      "bouamrane-retrait-bfmtv-rmc-2026-12-03",
+      "lemonde-bouamrane-retrait-2026-12-03"
+    ]
+  },
+  {
     "id": "ruffin-retrait-presidentielle",
     "date": "2026-11-21",
     "title": "François Ruffin retire sa candidature à la présidentielle",
