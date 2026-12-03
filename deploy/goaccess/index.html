@@ -13,40 +13,38 @@
     <link rel="stylesheet" href="viewer.css" />
     <script type="module" src="viewer.mjs"></script>
   </head>
-  <body>
+  <body class="audience-report">
     <header>
       <a href="/">polradar<span>.</span></a>
-      <p>
-        GoAccess · Audience<br /><small>Rapport privé des journaux HTTPS</small>
-      </p>
+      <h1>Audience</h1>
     </header>
     <main>
-      <div class="heading">
-        <div>
-          <p class="kicker">EXPLOITATION / AUDIENCE</p>
-          <h1>Audience du site</h1>
+      <div class="report-toolbar">
+        <div class="report-period">
           <p id="coverage">Chargement des observations…</p>
+          <p id="generated-at"></p>
         </div>
-        <button type="button" id="refresh">Actualiser</button>
+        <div class="report-controls">
+          <label class="select-field">
+            Trafic affiché
+            <span class="select-control">
+              <select id="scope">
+                <option value="all">Toutes les requêtes</option>
+                <option value="withoutKnownBots">
+                  Hors robots reconnus par GoAccess
+                </option>
+              </select>
+            </span>
+          </label>
+          <nav id="google-report" aria-label="Rapports d’audience" hidden>
+            <a href="google.html"
+              >Recherche Google <span aria-hidden="true">↗</span></a
+            >
+          </nav>
+          <button type="button" id="refresh">Actualiser</button>
+        </div>
       </div>
-      <nav id="google-report" aria-label="Rapports d’audience" hidden>
-        <a href="google.html">Recherche Google · clics, requêtes et pages ↗</a>
-      </nav>
       <p id="feedback" role="status" aria-live="polite"></p>
-      <div class="toolbar">
-        <label
-          >Trafic affiché<select id="scope">
-            <option value="all">Toutes les requêtes</option>
-            <option value="withoutKnownBots">
-              Hors robots reconnus par GoAccess
-            </option>
-          </select></label
-        >
-        <p>
-          Le filtre s’applique aux visiteurs, aux requêtes et aux sites
-          référents.
-        </p>
-      </div>
       <div id="report" hidden>
         <section
           id="metrics"
@@ -57,18 +55,26 @@
           <section class="chart-panel">
             <div class="panel-heading">
               <h2 id="daily-title">Visiteurs uniques par jour</h2>
-              <label class="chart-control"
-                >Mesure<select id="daily-metric">
-                  <option value="profiles">Visiteurs uniques</option>
-                  <option value="hits">Requêtes</option>
-                </select></label
-              >
+              <label class="select-field">
+                Mesure
+                <span class="select-control">
+                  <select id="daily-metric">
+                    <option value="profiles">Visiteurs uniques</option>
+                    <option value="hits">Requêtes</option>
+                  </select>
+                </span>
+              </label>
             </div>
             <div id="daily-chart"></div>
           </section>
           <section class="chart-panel" id="referents">
             <h2>Sites référents</h2>
-            <p id="referral-summary" class="panel-note"></p>
+            <p id="referral-summary" class="referral-period"></p>
+            <p class="panel-note">
+              Les uniques sont comptés par site et par jour, puis cumulés. Un
+              même visiteur peut compter sur plusieurs jours ou pour plusieurs
+              sites.
+            </p>
             <div id="referral-table"></div>
             <button type="button" id="referral-more" hidden>Voir plus</button>
             <div id="referral-other"></div>
