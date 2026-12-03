@@ -495,6 +495,23 @@ func (c *snapshot) answerPolls(result *documentaryAnswer, question, topic string
 	if err := c.contract.check("sondages"); err != nil {
 		return err
 	}
+	var noticeScenarios map[string]bool
+	if matches := pollNoticeNumber.FindAllStringSubmatch(topic, -1); len(matches) > 0 {
+		number := matches[0][1]
+		if slices.ContainsFunc(matches, func(match []string) bool { return match[1] != number }) {
+			result.describe("ambigu", "notice_a_preciser", "Indiquez le numéro de la notice à examiner.")
+			return nil
+		}
+		if c.pollNotices == nil {
+			result.describe("partiel", "catalogue_notices_indisponible", "Le catalogue des notices de cette édition est indisponible. Essayez le nom de l’institut et les dates du terrain.")
+			return nil
+		}
+		noticeScenarios = c.pollNotices.scenarios[number]
+		if len(noticeScenarios) == 0 {
+			result.finish(0, "")
+			return nil
+		}
+	}
 	exact := ""
 	lowerQuestion := strings.ToLower(question)
 	requestedIDs := answerID.FindAllString(lowerQuestion, -1)
@@ -532,7 +549,7 @@ func (c *snapshot) answerPolls(result *documentaryAnswer, question, topic string
 	if match := answerNoticePage.FindStringSubmatch(topic); match != nil {
 		page = match[1]
 	}
-	if exact == "" && len(names) == 0 && len(dates) == 0 && publication == "" {
+	if exact == "" && noticeScenarios == nil && len(names) == 0 && len(dates) == 0 && publication == "" {
 		result.describe("ambigu", "sondage_a_preciser", "Indiquez un institut, une date de terrain ou la référence du scénario.")
 		return nil
 	}
@@ -542,11 +559,18 @@ func (c *snapshot) answerPolls(result *documentaryAnswer, question, topic string
 	} else if answerHas(topic, "second tour", "deuxieme tour") {
 		round = "second"
 	}
+	scenarioNumber, validScenario := requestedPollScenarioNumber(topic)
+	if !validScenario {
+		result.describe("ambigu", "scenario_a_preciser", "Indiquez un seul numéro de scénario.")
+		return nil
+	}
 	selected := []record{}
 	totalSample, registeredSample := pollSampleFields(topic)
+	allRegistered := asksWhetherAllRegistered(topic)
+	totalSample, registeredSample = totalSample || allRegistered, registeredSample || allRegistered
 	sampleRequested := totalSample || registeredSample
 	usefulRequested := answerHas(topic, "effectif utile", "base utile") ||
-		answerHas(topic, "effectif", "effectifs", "base", "bases") && answerHas(topic, "scenario", "scenarios")
+		answerHas(topic, "effectif", "effectifs", "base", "bases") && answerHas(topic, "scenario", "scenarios", "hypothese", "hypotheses")
 	sampleOnly := sampleRequested && len(people) == 0 &&
 		!usefulRequested && !answerHas(topic, "scenario", "scenarios", "score", "resultat", "resultats")
 	var fieldwork pollFieldworkRange
@@ -561,11 +585,11 @@ func (c *snapshot) answerPolls(result *documentaryAnswer, question, topic string
 	survey := requestedPollSurveyFields(topic)
 	terrainDates := survey.start || survey.end
 	terrain := terrainDates || answerHas(topic, "terrain")
-	terrainOnly := terrainDates && !sampleRequested && exact == "" && round == "" && page == "" && len(people) == 0 &&
+	terrainOnly := (terrainDates || survey.firstPublication) && !sampleRequested && exact == "" && round == "" && page == "" && len(people) == 0 &&
 		!answerHas(topic, "scenario", "scenarios", "effectif", "echantillon", "score", "resultat", "resultats")
 	commissionersOnly := survey.commissioners && !sampleRequested && len(people) == 0 && !usefulRequested &&
 		!answerHas(topic, "scenario", "scenarios", "score", "resultat", "resultats")
-	surveyOnly := terrainOnly || sampleOnly || commissionersOnly
+	surveyOnly := scenarioNumber == 0 && (terrainOnly || sampleOnly || commissionersOnly)
 	if len(dates) > 2 {
 		result.describe("ambigu", "terrain_a_preciser", "Précisez une date ou les deux dates du terrain à examiner.")
 		return nil
@@ -585,7 +609,8 @@ func (c *snapshot) answerPolls(result *documentaryAnswer, question, topic string
 		}
 	}
 	for _, r := range c.Polls {
-		if exact != "" && r.str("id") != exact || exact == "" && len(names) != 0 && !names[r.str("institute")] ||
+		if noticeScenarios != nil && !noticeScenarios[r.str("id")] ||
+			exact != "" && r.str("id") != exact || exact == "" && len(names) != 0 && !names[r.str("institute")] ||
 			commissioners[r.str("commissioner")] < bestCommissionerMatch || round != "" && r.str("round") != round ||
 			page != "" && string(r["noticePage"]) != page || publication != "" && r.str("published") != publication ||
 			!fieldwork.matches(r) {
@@ -609,6 +634,16 @@ func (c *snapshot) answerPolls(result *documentaryAnswer, question, topic string
 			selected = append(selected, r)
 		}
 	}
+	if scenarioNumber != 0 && len(selected) != 0 {
+		selected = slices.DeleteFunc(selected, func(row record) bool {
+			return c.pollPassageLocation(row, "usefulSample", string(row["usefulSample"])).scenarioNumber != scenarioNumber
+		})
+		if len(selected) == 0 {
+			result.finish(0, "")
+			result.describe("partiel", "scenario_non_documente", "Le lien avec ce numéro de scénario n’est pas vérifié. Indiquez la page de résultats ou l’identifiant du scénario.")
+			return nil
+		}
+	}
 	sort.Slice(selected, func(i, j int) bool {
 		x, y := selected[i], selected[j]
 		if x.str("published") != y.str("published") {
@@ -626,13 +661,13 @@ func (c *snapshot) answerPolls(result *documentaryAnswer, question, topic string
 		return x.str("id") < y.str("id")
 	})
 	if surveyOnly {
-		seen := map[[8]string]bool{}
+		seen := map[[9]string]bool{}
 		selected = slices.DeleteFunc(selected, func(row record) bool {
 			id := row.str("surveyId")
 			if id == "" {
 				return false
 			}
-			key := [8]string{id, row.str("noticeSource"), row.str("fieldworkStart"), row.str("fieldworkEnd"), row.str("published")}
+			key := [9]string{id, row.str("noticeSource"), row.str("fieldworkStart"), row.str("fieldworkEnd"), row.str("published")}
 			if totalSample {
 				key[5] = string(row["sampleSize"])
 			}
@@ -641,6 +676,9 @@ func (c *snapshot) answerPolls(result *documentaryAnswer, question, topic string
 			}
 			if survey.commissioners {
 				key[7] = row.str("commissioner")
+			}
+			if survey.firstPublication {
+				key[8] = string(row["firstPublication"])
 			}
 			if seen[key] {
 				return true
@@ -662,6 +700,8 @@ func (c *snapshot) answerPolls(result *documentaryAnswer, question, topic string
 				label, status = "Échantillon", "echantillon"
 			} else if commissionersOnly {
 				label, status = "Commanditaires", "enquete"
+			} else if survey.firstPublication {
+				label, status = "Dates", "enquete"
 			}
 			item.Title, item.Status, item.Summary = label+" de l’enquête "+item.Author, status, ""
 			if commissioner := r.str("commissioner"); commissioner != "" && !survey.commissioners {
@@ -676,16 +716,22 @@ func (c *snapshot) answerPolls(result *documentaryAnswer, question, topic string
 		} else if json.Unmarshal(r["noticePage"], &n) == nil && n > 0 {
 			fragment, passage = "page="+strconv.Itoa(n), "Page "+strconv.Itoa(n)+" de la notice"
 		}
-		item.addSource(c.answerCitation(reference{SourceID: id, Locator: passage, Fragment: fragment}))
+		item.addSource(c.pollNoticeCitation(r, reference{SourceID: id, Locator: passage, Fragment: fragment}))
 		period := pollPeriod(r)
-		metadataRequested := sampleRequested || usefulRequested || terrainDates || survey.commissioners
+		var sample json.Number
+		hasUsefulSample := !surveyOnly && json.Unmarshal(r["usefulSample"], &sample) == nil && sample != ""
+		metadataRequested := sampleRequested || usefulRequested || hasUsefulSample || terrainDates || survey.commissioners
 		var surveySource string
 		if metadataRequested {
 			switch {
 			case fragment == "" && len(item.Sources) > 0:
 				surveySource = id
 			case fragment != "":
-				notice := c.answerCitation(reference{SourceID: id, Locator: "Présentation et méthodologie de l’enquête"})
+				locator := "Présentation et méthodologie de l’enquête"
+				if hasUsefulSample || usefulRequested {
+					locator = "Notice de l’enquête"
+				}
+				notice := c.pollNoticeCitation(r, reference{SourceID: id, Locator: locator})
 				if notice.ID != "" && notice.URL != "" && notice.Document != "" {
 					notice.ID += ":enquete"
 					item.addSource(notice)
@@ -694,24 +740,22 @@ func (c *snapshot) answerPolls(result *documentaryAnswer, question, topic string
 			}
 		}
 		if sampleRequested {
-			missing := item.addPollSample(r, period, surveySource, totalSample, registeredSample)
+			missing := c.addPollSample(&item, r, period, surveySource, totalSample, registeredSample)
+			if allRegistered && !c.addAllRegistered(&item, r, period, surveySource) {
+				missing = true
+			}
 			sampleMissing = sampleMissing || missing
 		}
-		if len(item.Sources) > 0 {
-			var sample json.Number
-			if !surveyOnly && json.Unmarshal(r["usefulSample"], &sample) == nil && sample != "" {
-				usefulSource := id
-				if usefulRequested {
-					usefulSource = surveySource
-				}
-				if usefulSource != "" {
-					item.Facts = append(item.Facts, answerFact{Label: "Effectif utile de ce scénario", Value: sample.String(), Unit: "personnes", Period: period, SourceID: usefulSource})
-				} else {
-					sampleMissing = true
-				}
-			} else if usefulRequested {
-				sampleMissing = true
+		if hasUsefulSample {
+			if !c.appendPollFact(&item, r, "usefulSample", surveySource, answerFact{
+				Label: "Effectif utile de ce scénario", Value: sample.String(), Unit: "personnes", Period: period,
+			}) {
+				sampleMissing = sampleMissing || usefulRequested
 			}
+		} else if usefulRequested {
+			sampleMissing = true
+		}
+		if len(item.Sources) > 0 {
 			var shares []struct {
 				ID         string
 				Percentage *json.Number
@@ -745,12 +789,17 @@ func (c *snapshot) answerPolls(result *documentaryAnswer, question, topic string
 			}
 			namedResultMissing = namedResultMissing || len(people) > found
 		}
-		missing := item.addPollSurveyFacts(r, survey, surveySource)
+		missing := c.addPollSurveyFacts(&item, r, survey, surveySource)
+		if survey.firstPublication && !c.addPollFirstPublication(&item, r) {
+			missing = true
+		}
 		surveyMissing = surveyMissing || missing
 		result.Results = append(result.Results, item)
 	}
 	explanation := "Les valeurs se lisent avec le scénario, le terrain et la base d’enquête indiqués par la notice."
-	if terrainOnly {
+	if survey.firstPublication {
+		explanation = "La première publication vérifiée et les dates du terrain sont des informations distinctes dans la notice."
+	} else if terrainOnly {
 		explanation = "Les dates de terrain sont données pour chaque enquête, avec la notice qui les documente."
 	} else if sampleOnly {
 		explanation = "Les effectifs se rapportent à l’enquête entière. La base utile varie selon les scénarios."
@@ -764,9 +813,9 @@ func (c *snapshot) answerPolls(result *documentaryAnswer, question, topic string
 		result.describe("partiel", "effectif_non_documente", "Au moins un effectif demandé manque dans la notice disponible.")
 	} else if surveyMissing {
 		result.describe("partiel", "metadonnees_non_documentees", "Au moins une information sur l’enquête manque dans la notice disponible.")
-	} else if (sampleOnly || commissionersOnly) && len(selected) > 1 {
+	} else if (sampleOnly || commissionersOnly || survey.firstPublication && terrainOnly) && len(selected) > 1 {
 		result.describe("ambigu", "enquete_a_preciser", "Plusieurs enquêtes correspondent à la demande. Précisez le terrain ou la notice.")
-	} else if len(people) != 0 && len(selected) > 1 {
+	} else if (len(people) != 0 || scenarioNumber != 0) && len(selected) > 1 {
 		result.describe("ambigu", "scenario_a_preciser", "Plusieurs scénarios correspondent à la demande. Choisissez la notice ou la page avant d’interpréter un chiffre isolé.")
 	}
 	return nil
@@ -941,6 +990,9 @@ var answerCommuneCode = regexp.MustCompile(`(?i)\b(?:[0-9]{2}|2[ab])[0-9]{3}\b`)
 
 func (c *snapshot) answerTerritory(result *documentaryAnswer, question string) error {
 	codes := answerCommuneCode.FindAllString(question, -1)
+	if len(codes) == 0 && asksSRURateBasis(normalize(question)) {
+		return c.answerSRURateBasis(result)
+	}
 	if len(codes) != 1 {
 		result.describe("ambigu", "commune_a_preciser", "Indiquez le code Insee d’une commune. La rubrique permet aussi une recherche par nom.")
 		return nil

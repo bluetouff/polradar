@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/json"
+	"net/http"
 	"testing"
 	"time"
 )
@@ -56,12 +57,35 @@ func TestPublishedNumberedVoteAnswers(t *testing.T) {
 			}
 			for i, want := range tc.facts {
 				fact := item.Facts[i]
-				if fact.Label != want[0] || fact.Value != want[1] || fact.SourceID != id || fact.Period != item.Date {
+				if fact.Label != want[0] || fact.Value != want[1] || fact.ValeurCitable != want[1] || fact.URLSource != url || fact.SourceID != id || fact.Period != item.Date {
 					t.Errorf("fait %d : %+v, attendu %v", i, fact, want)
 				}
 			}
 		})
 	}
+	t.Run("totaux officiels distincts", func(t *testing.T) {
+		const id = "VTANR5L17V8427"
+		const url = "https://www.assemblee-nationale.fr/dyn/17/scrutins/8427"
+		rpc := runTool(h, "polradar_donnees", dataArgs{Collection: "parlement", ID: id, ExpectedRevision: c.commit})
+		var response struct {
+			Result struct {
+				IsError           bool
+				StructuredContent output
+			}
+		}
+		if rpc.Code != http.StatusOK || json.Unmarshal(rpc.Body.Bytes(), &response) != nil || response.Result.IsError || response.Result.StructuredContent.Commit != c.commit {
+			t.Fatalf("lecture du scrutin %s : HTTP %d", id, rpc.Code)
+		}
+		expectComparisonFields(t, response.Result.StructuredContent.Data, map[string]any{
+			"/publication/id":                id,
+			"/publication/source":            url,
+			"/publication/totaux/exprimes":   float64(520),
+			"/publication/totaux/votants":    float64(561),
+			"/publication/totaux/pour":       float64(296),
+			"/publication/totaux/contre":     float64(224),
+			"/publication/totaux/abstention": float64(41),
+		})
+	})
 	for _, tc := range []struct{ name, question, state, reason, id string }{
 		{"absent", "Combien de voix contre au scrutin 999999 ?", "sans-resultat", "aucune_correspondance", ""},
 		{"ambigu", "Combien de voix pour au scrutin numéro 1 ?", "ambigu", "numero_reutilise", ""},

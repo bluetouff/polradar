@@ -6,6 +6,11 @@ import (
 	"testing"
 )
 
+const (
+	ipsosOctobreNotice    = "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10338-pres-iv-ipsos-bva-le-parisien-24-octobre.pdf"
+	clusterNovembreNotice = "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10368-pres-iv-cluster17-politico-11-novembre.pdf"
+)
+
 func TestPublishedPollSampleAnswers(t *testing.T) {
 	c, err := publishedStore(t).load()
 	if err != nil {
@@ -21,13 +26,13 @@ func TestPublishedPollSampleAnswers(t *testing.T) {
 		{
 			"inscrits de l’enquête sans confondre la base utile",
 			"Combien d’inscrits ont été interrogés dans l’enquête Ipsos BVA pour Le Parisien des 21 et 22 octobre 2026 ?",
-			"2026-10-21 – 2026-10-22", "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2357", "documente",
+			"2026-10-21 – 2026-10-22", ipsosOctobreNotice, "documente",
 			[]string{"1500"},
 		},
 		{
 			"deux bases distinctes et terrain sans année dans la demande",
-			"Dans le Cluster17 pour Politico des 9 et 10 novembre, quels sont l’effectif total interrogé et le nombre d’inscrits sur les listes ?",
-			"2026-11-09 – 2026-11-10", "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2387", "documente",
+			"Dans le Cluster17 pour Politico entre le 9 et le 10 novembre, quels sont l’effectif total interrogé et le nombre d’inscrits sur les listes ?",
+			"2026-11-09 – 2026-11-10", clusterNovembreNotice, "documente",
 			[]string{"1242", "1164"},
 		},
 		{
@@ -57,13 +62,13 @@ func TestPublishedPollSampleAnswers(t *testing.T) {
 				t.Fatal(reply)
 			}
 			item := reply.Results[0]
-			if item.Status != "echantillon" || len(item.Sources) != 1 || item.Sources[0].URL != tc.notice {
+			if item.Status != "echantillon" || len(item.Sources) != 2 || item.Sources[0].URL != tc.notice || item.Sources[1].URL != tc.notice+"#page=2" {
 				t.Fatal(item)
 			}
 			values := []string{}
 			for _, fact := range item.Facts {
 				values = append(values, fact.Value)
-				if fact.SourceID != item.Sources[0].ID || fact.Period != tc.period || fact.Unit != "personnes" {
+				if fact.SourceID != item.Sources[1].ID || fact.URLSource != item.Sources[1].URL || fact.Period != tc.period || fact.Unit != "personnes" {
 					t.Fatal(fact)
 				}
 			}
@@ -85,11 +90,10 @@ func TestPublishedPollSampleAnswers(t *testing.T) {
 			t.Fatal(reply)
 		}
 		item := reply.Results[0]
-		if len(item.Facts) != 3 || len(item.Sources) != 2 ||
+		if len(item.Facts) != 3 || len(item.Sources) != 3 ||
 			item.Facts[0].Value != "1500" || item.Facts[1].Value != "1057" || item.Facts[2].Value != "0.5" ||
-			item.Facts[0].SourceID != item.Sources[1].ID || item.Facts[2].SourceID != item.Sources[0].ID ||
-			item.Sources[1].URL != "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2357" ||
-			item.Sources[0].URL != item.Sources[1].URL+"#page=11" {
+			item.Facts[0].URLSource != ipsosOctobreNotice+"#page=2" || item.Facts[1].URLSource != ipsosOctobreNotice ||
+			item.Facts[2].URLSource != ipsosOctobreNotice+"#page=11" {
 			t.Fatal(item)
 		}
 	})
@@ -110,19 +114,19 @@ func TestPublishedPollSurveyMetadata(t *testing.T) {
 		{
 			"commanditaires de la vague, une seule notice pour plusieurs scénarios",
 			"Qui a commandé le sondage Toluna Harris Interactive diffusé le 9 novembre 2026 ?",
-			"https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2381",
+			"https://www.commission-des-sondages.fr/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf#page=1",
 			[][2]string{{"Commanditaire", "M6"}, {"Commanditaire", "RTL"}},
 		},
 		{
 			"fin du terrain demandé sans confondre le début ou la diffusion",
 			"Quel jour se termine le terrain de l’enquête Ifop pour Sud Radio publiée le 20 novembre 2026 ?",
-			"https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10392-pres-iv-ifop-sud-radio-20-novembre.pdf",
+			"https://www.commission-des-sondages.fr/files/notices/2026/novembre/10392-pres-iv-ifop-sud-radio-20-novembre.pdf#page=3",
 			[][2]string{{"Fin du terrain", "2026-11-04"}},
 		},
 		{
 			"effectifs de deux périmètres, lien vers la notice de méthodologie",
 			"Dans le sondage cluster17-2026-11-11-lagarde, donne la base utile du scénario et l’effectif total de l’enquête.",
-			"https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2387",
+			clusterNovembreNotice + "#page=2",
 			[][2]string{{"Effectif total interrogé", "1242"}, {"Effectif utile de ce scénario", "883"}},
 		},
 	} {

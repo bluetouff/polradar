@@ -351,24 +351,31 @@ func (c *snapshot) territory(a territoryArgs) (any, bool, error) {
 	if !communeCode.MatchString(code) {
 		return nil, false, errFilter
 	}
-	if err := c.contract.check("territoires"); err != nil {
+	d, err := c.loadTerritories()
+	if err != nil {
 		return nil, false, err
+	}
+	name, ok := d.Names[code]
+	if !ok {
+		return map[string]any{"commune": nil}, true, nil
+	}
+	return map[string]any{"commune": name, "codeInsee": code, "inventaireSRU": d.SRU[code], "accessibiliteGeneralistes": d.APL[code], "definitions": d.Definitions}, false, nil
+}
+
+func (c *snapshot) loadTerritories() (*territories, error) {
+	if err := c.contract.check("territoires"); err != nil {
+		return nil, err
 	}
 	c.extraMu.Lock()
 	defer c.extraMu.Unlock()
 	if c.territorial == nil {
 		var d territories
 		if readData(filepath.Join(c.root, "api", "territoires.json"), territoriesLimit, &d) != nil || d.Names == nil || d.SRU == nil || d.APL == nil || d.Definitions == nil {
-			return nil, false, invalidCorpus
+			return nil, invalidCorpus
 		}
 		c.territorial = &d
 	}
-	d := c.territorial
-	name, ok := d.Names[code]
-	if !ok {
-		return map[string]any{"commune": nil}, true, nil
-	}
-	return map[string]any{"commune": name, "codeInsee": code, "inventaireSRU": d.SRU[code], "accessibiliteGeneralistes": d.APL[code], "definitions": d.Definitions}, false, nil
+	return c.territorial, nil
 }
 func (c *snapshot) methodology(_ struct{}) (any, bool, error) {
 	value := map[string]any{

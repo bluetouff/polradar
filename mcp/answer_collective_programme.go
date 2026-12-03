@@ -29,12 +29,22 @@ var collectiveProgrammeNames = []struct{ name, author string }{
 	{"rn", ""},
 }
 
+var collectiveNamePattern = func() *regexp.Regexp {
+	names := make([]string, 0, len(collectiveProgrammeNames))
+	for _, name := range collectiveProgrammeNames {
+		names = append(names, regexp.QuoteMeta(name.name))
+	}
+	return regexp.MustCompile(`\b(?:` + strings.Join(names, "|") + `)\b`)
+}()
+
 const collectiveProposalVerb = `(?:propose|prevoit|defend|recommande|preconise)`
 
 var collectiveVerbFirst = regexp.MustCompile(`^(?:que|qu est ce que) ` + collectiveProposalVerb + ` `)
+var collectiveNamedSubjectVerb = regexp.MustCompile(`^(?:` + collectiveProposalVerb + `|veut|souhaite|entend|designe|retient|choisit|privilegie|fait)(?: (?:t )?(?:il|elle))?\b`)
 var collectiveAuthorFirst = regexp.MustCompile(`^` + collectiveProposalVerb + `(?: (?:t )?(?:il|elle))?\b`)
 var collectiveDocumentSuffix = regexp.MustCompile(`^(.+) dans (?:le|la) (projet|programme) (?:du|des|de la|de l|de) (.+)$`)
 var collectiveActDocument = regexp.MustCompile(`\b(?:(?:dans|selon|d apres) )?(?:(?:l|son) )?(acte (?:[ivx]{1,5}|[1-9][0-9]?))\b`)
+var collectivePossessiveLead = regexp.MustCompile(`(?:^| )(?:de|du|des|de la|de l)$`)
 var collectiveActOwner = regexp.MustCompile(`^(?:de|du|des) `)
 var collectiveInterrogation = regexp.MustCompile(`^(?:(?:a partir de|avec|de|par|pour|selon|sur) )?quel(?:le)?s? `)
 var collectiveActFraming = wordSet("acte categorie facteur modifier nombre chapitre section projet partir prevu prevue prevus prevues")
@@ -137,9 +147,12 @@ func collectiveOrdinaryQuestion(topic string) (collectiveProgramme, bool) {
 		}
 	default:
 		author, rest, found := splitCollectiveProgrammeAuthor(topic)
-		if found && collectiveAuthorFirst.MatchString(rest) {
+		if found && collectiveNamedSubjectVerb.MatchString(rest) {
+			if subject, matched := collectiveInterrogativeSubject(topic); matched && subject.author == "" {
+				return collectiveProgramme{}, true
+			}
 			q.author = author
-			q.subject = strings.TrimSpace(collectiveAuthorFirst.ReplaceAllString(rest, ""))
+			q.subject = strings.TrimSpace(collectiveNamedSubjectVerb.ReplaceAllString(rest, ""))
 		} else if frame := collectiveDocumentSuffix.FindStringSubmatch(topic); frame != nil {
 			var tail string
 			q.author, tail, found = splitCollectiveProgrammeAuthor(frame[3])
@@ -147,6 +160,12 @@ func collectiveOrdinaryQuestion(topic string) (collectiveProgramme, bool) {
 				return q, false
 			}
 			q.subject, q.document = frame[1], frame[2]
+		} else if collectiveInterrogation.MatchString(topic) {
+			var matched bool
+			q, matched = collectiveInterrogativeSubject(topic)
+			if !matched {
+				return q, false
+			}
 		} else {
 			return q, false
 		}
@@ -166,6 +185,28 @@ func collectiveOrdinaryQuestion(topic string) (collectiveProgramme, bool) {
 	}
 	q.subject = programmeWords(q.subject)
 	return q, true
+}
+
+func collectiveInterrogativeSubject(topic string) (collectiveProgramme, bool) {
+	var q collectiveProgramme
+	for _, span := range collectiveNamePattern.FindAllStringIndex(topic, -1) {
+		lead := strings.TrimSpace(topic[:span[0]])
+		rest := strings.TrimSpace(topic[span[1]:])
+		author, _, _ := splitCollectiveProgrammeAuthor(topic[span[0]:span[1]])
+		verb := collectiveNamedSubjectVerb.FindString(rest)
+		if author == "" || collectivePossessiveLead.MatchString(lead) || verb == "" {
+			continue
+		}
+		if q.author != "" {
+			if q.author != author {
+				return collectiveProgramme{}, true
+			}
+			continue
+		}
+		q.author = author
+		q.subject = lead + " " + strings.TrimPrefix(rest, verb)
+	}
+	return q, q.author != ""
 }
 
 // A fiche identifier can contain a candidate alias without naming the candidate.
@@ -274,7 +315,14 @@ func (c *snapshot) answerCollectiveProgramme(result *documentaryAnswer, question
 	for _, row := range page["resultats"].([]map[string]any) {
 		c.appendCollectiveMeasure(result, matches[row["id"].(string)])
 	}
-	result.finish(page["total"].(int), "Chaque fiche cite le passage du document signé par l’organisation.")
+	total := page["total"].(int)
+	if total == 0 && !q.amount {
+		c.answerRelatedCollectivePassages(result, q)
+		if len(result.Results) > 0 {
+			return nil
+		}
+	}
+	result.finish(total, "Chaque fiche cite le passage du document signé par l’organisation.")
 	return nil
 }
 

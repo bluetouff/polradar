@@ -292,7 +292,7 @@ func asksSavingsHorizon(text string) bool {
 }
 
 func answerIntent(text string, people []candidate, ballot string) string {
-	poll := answerHas(text, "sondage", "sondages", "scenarios", "terrain", "opinionway", "ifop", "ipsos") || asksNamedPollSample(text)
+	poll := answerHas(text, "sondage", "sondages", "scenarios", "terrain", "opinionway", "ifop", "ipsos") || asksPollMetadata(text)
 	switch {
 	case answerHas(text, "qui va gagner", "qui gagnera", "qui sera elu", "prevoir le vainqueur", "predire le vainqueur"):
 		return "inconnue"
@@ -391,6 +391,11 @@ func (c *snapshot) answer(a answerArgs) (any, bool, error) {
 	if len(people) == 1 && (intent == "proposition" || intent == "source") && asksCandidateProfile(topic) {
 		intent = "candidature"
 	}
+	if len(people) == 0 && (intent == "proposition" || intent == "source") {
+		if result, documented := c.answerCurrentLaw(a.Question, text); documented {
+			return finalizeAnswer(result, a.Format)
+		}
+	}
 	result := newDocumentaryAnswer(intent)
 	var err error
 	switch intent {
@@ -405,6 +410,12 @@ func (c *snapshot) answer(a answerArgs) (any, bool, error) {
 		if handled, lookupErr := c.answerFicheFields(&result, a.Question); handled {
 			err = lookupErr
 			break
+		}
+		if len(people) == 0 {
+			if answer, handled, lookupErr := c.answerNamedAgenda(a.Question, text); handled || lookupErr != nil {
+				result, err = answer, lookupErr
+				break
+			}
 		}
 		err = c.answerProposals(&result, a.Question, topic, people)
 	case "breve":
@@ -499,6 +510,7 @@ func (c *snapshot) answer(a answerArgs) (any, bool, error) {
 	if err != nil {
 		return nil, false, err
 	}
+	c.answerOfficialVerification(&result, a.Question, intentText, people)
 	if result.Intent == "proposition" && result.State == "sans-resultat" {
 		c.answerReviewedProgrammeGap(&result, topic, people)
 	}

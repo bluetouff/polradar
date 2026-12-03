@@ -53,7 +53,7 @@ func bundleAxis(text string) string {
 	return ""
 }
 
-func (c *snapshot) bundleClauses(question string) []bundleClause {
+func splitBundleQuestions(question string) []string {
 	boundaries := bundleNextClause.FindAllStringSubmatchIndex(question, answerBundleParts)
 	if len(boundaries) == 0 || len(boundaries) >= answerBundleParts {
 		return nil
@@ -65,6 +65,10 @@ func (c *snapshot) bundleClauses(question string) []bundleClause {
 		start = boundary[2]
 	}
 	raw = append(raw, question[start:])
+	return raw
+}
+
+func (c *snapshot) bundleClauses(raw []string) []bundleClause {
 	seen := map[string]bool{}
 	clauses := make([]bundleClause, 0, len(raw))
 	var people []candidate
@@ -100,9 +104,13 @@ func (c *snapshot) bundleClauses(question string) []bundleClause {
 }
 
 func (c *snapshot) answerBundle(question string) (documentaryAnswer, bool, error) {
-	clauses := c.bundleClauses(question)
-	if len(clauses) == 0 {
+	raw := splitBundleQuestions(question)
+	if len(raw) == 0 {
 		return documentaryAnswer{}, false, nil
+	}
+	clauses := c.bundleClauses(raw)
+	if len(clauses) == 0 {
+		return c.answerIndependentLawAndProgramme(raw)
 	}
 	result := newDocumentaryAnswer("dossier")
 	result.Coverage.Limit = answerBundleItems
@@ -140,11 +148,15 @@ func (c *snapshot) answerBundle(question string) (documentaryAnswer, bool, error
 		}
 		result.appendBundlePart(clause, part)
 	}
-	result.finish(len(result.Results), "Chaque volet cite les pièces qu’il a retrouvées. Un rapprochement ne change ni l’objet d’un scrutin ni l’attribution d’une proposition.")
-	if slices.ContainsFunc(result.Parts, func(part answerPart) bool { return part.State != "documente" }) {
-		result.describe("partiel", "volets_incomplets", "Certains volets demandent une précision ou une pièce supplémentaire. Consultez leur état séparément.")
-	}
+	result.finishBundle()
 	return result, true, nil
+}
+
+func (a *documentaryAnswer) finishBundle() {
+	a.finish(len(a.Results), "Chaque volet cite les pièces qu’il a retrouvées. Un rapprochement ne change ni l’objet d’un scrutin ni l’attribution d’une proposition.")
+	if slices.ContainsFunc(a.Parts, func(part answerPart) bool { return part.State != "documente" }) {
+		a.describe("partiel", "volets_incomplets", "Certains volets demandent une précision ou une pièce supplémentaire. Consultez leur état séparément.")
+	}
 }
 
 func (a *documentaryAnswer) appendBundlePart(clause bundleClause, result documentaryAnswer) {
