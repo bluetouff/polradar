@@ -52,11 +52,30 @@
             >Archives d’audience <span aria-hidden="true">↓</span></a
           >
         </div>
-        <section
-          id="metrics"
-          class="metrics"
-          aria-label="Indicateurs"
-        ></section>
+        <div class="metrics-summary">
+          <section
+            id="today-summary"
+            class="metric-period"
+            aria-labelledby="today-title"
+          >
+            <header class="metric-period-heading">
+              <h2 id="today-title">Aujourd’hui</h2>
+              <p id="today-note"></p>
+            </header>
+            <div id="today-metrics" class="metrics"></div>
+          </section>
+          <section
+            id="period-summary"
+            class="metric-period"
+            aria-labelledby="period-title"
+          >
+            <header class="metric-period-heading">
+              <h2 id="period-title">Cumul sur 365 jours</h2>
+              <p id="period-note" hidden>Uniques cumulés jour par jour</p>
+            </header>
+            <div id="metrics" class="metrics"></div>
+          </section>
+        </div>
         <div class="audience-grid">
           <section class="chart-panel" aria-labelledby="daily-title">
             <div class="panel-heading">
