@@ -19,10 +19,15 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = runpy.run_path(str(ROOT / "scripts/test-client-codex.py"))["PUBLIC"]
-rpc = runpy.run_path(str(ROOT / "scripts/etat-production.py"))["rpc"]
+PROTOCOL = runpy.run_path(str(ROOT / "scripts/etat-production.py"))
+rpc = PROTOCOL["rpc"]
 SERVER = "polradar_recette"
 FIXTURES = ROOT / "mcp/testdata"
 TURN_TIMEOUT = 55
+ANSWER_TOOL = "polradar_answer"
+TOOLS = {*PROTOCOL["TOOLS"], ANSWER_TOOL}
+ANSWER_STATES = {"documente", "partiel", "sans-resultat", "ambigu", "hors-perimetre"}
+CALL_LIMIT = 24
 PROMPT = """Réponds en français à la question à partir du seul serveur MCP Polradar. Donne une ligne de faits par élément demandé. Dans chaque champ « valeur », écris seulement la valeur courte, comme dans une cellule de tableau, sans sujet, verbe, titre ni commentaire. Conserve les seuils et unités. Dans « citations », donne l’adresse HTTPS brute d’un document fourni par l’outil, de préférence la source originale, sans lien Markdown ni paramètre ajouté. Si le registre ne couvre pas la donnée demandée, utilise le statut « indisponible » et donne une seule valeur décrivant ce manque avec l’adresse du registre.
 
 """
@@ -47,9 +52,10 @@ SCHEMA = {
 
 
 class TurnFailure(ValueError):
-    def __init__(self, reason):
+    def __init__(self, reason, calls=()):
         super().__init__(reason)
         self.reason = reason
+        self.calls = calls
 
 
 def normal(value):
@@ -171,18 +177,31 @@ def load_cases():
     return cases["questions"]
 
 
+def read_independent_bank(path):
+    with path.open("rb") as source:
+        raw = source.read((2 << 20) + 1)
+    if len(raw) > 2 << 20:
+        raise ValueError("Jeu indépendant trop volumineux.")
+    return raw
+
+
 def load_independent_cases(path):
-    bank = json.loads(path.read_bytes())
+    return parse_independent_cases(read_independent_bank(path))
+
+
+def parse_independent_cases(raw):
+    bank = json.loads(raw)
     if bank["version"] != 1:
         raise ValueError("Version du jeu indépendant inconnue.")
     cases = bank["questions"]
-    if len({case["id"] for case in cases}) != len(cases) or len({
+    if not cases or len({case["id"] for case in cases}) != len(cases) or len({
         normal(case["question"]) for case in cases
     }) != len(cases):
         raise ValueError("Doublon dans le jeu indépendant.")
     for case in cases:
         proofs = case.pop("preuves")
         if (case["etat"] not in ("documente", "indisponible") or not 1 <= len(proofs) <= 8
+                or not 1 <= len(case["question"]) <= 300
                 or not case["famille"].strip() or not case["difficulte"].strip()
                 or not case["justification"].strip() or not case["edition"].strip()
                 or any(not proof["passage"].strip() or not proof["valeurs"] or not proof["sources"]
@@ -283,6 +302,139 @@ def score(case, answer, calls, revisions):
     }
 
 
+def visible_proofs(value):
+    """Find explicit citable value and source pairs. Free text needs human review."""
+    if isinstance(value, dict):
+        source = address(value.get("urlSource"))
+        raw = value.get("valeurCitable", value.get("valeur"))
+        if source and isinstance(raw, str):
+            yield normal(raw), source
+        for child in value.values():
+            yield from visible_proofs(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from visible_proofs(child)
+
+
+def describe_call(case, call, order=None):
+    tool = call["tool"] if call["tool"] in TOOLS else "autre"
+    envelope = call.get("envelope")
+    data = envelope.get("donnees") if isinstance(envelope, dict) else None
+    status = "erreur" if call.get("error") else "recu" if isinstance(data, dict) else "illisible"
+    report = {"outil": tool, "appel": status}
+    if order is not None:
+        report["ordre_de_fin"] = order
+    if status != "recu":
+        return report
+    state = data.get("etat")
+    if tool == ANSWER_TOOL and isinstance(state, str) and state in ANSWER_STATES:
+        report["etat"] = state
+    results = data.get("resultats")
+    ranked = [set(result_addresses(row)) for row in results] if isinstance(results, list) else []
+    seen = set(result_addresses(data))
+    proofs = list(visible_proofs(data))
+    expected_sources = case.get("sources_par_fait", [case["sources"]] * len(case["faits"]))
+    expected_values = case["faits"]
+    report["preuves"] = []
+    for values, links in zip(expected_values, expected_sources):
+        expected = {address(link) for link in links}
+        literals = {normal(value) for value in values}
+        report["preuves"].append({
+            "source_observee": bool(cited_by_tool(expected, seen, document_scope=True)),
+            "rang_source": next((index for index, row in enumerate(ranked, 1)
+                                 if cited_by_tool(expected, row, document_scope=True)), None),
+            "fait_citable_exact": any(
+                (value in literals or (case.get("motif") and coverage_reason(value, case["motif"])))
+                and source in cited_by_tool(expected, {source}, document_scope=True)
+                for value, source in proofs
+            ),
+        })
+    return report
+
+
+def direct_probe(case, endpoint, revisions):
+    try:
+        result = rpc("tools/call", {"name": ANSWER_TOOL, "arguments": {
+            "question": case["question"], "expectedRevision": revisions[0],
+        }}, endpoint=endpoint)
+        envelope = result["structuredContent"]
+        if (envelope["revisionDuSite"], envelope["revisionDuService"]) != revisions:
+            return {"appel": "edition_changee"}
+        return describe_call(case, {"tool": ANSWER_TOOL, "envelope": envelope})
+    except (OSError, ValueError, KeyError, TypeError):
+        return {"appel": "sonde_indisponible"}
+
+
+def tools_fingerprint(endpoint):
+    try:
+        inventory = rpc("tools/list", {}, endpoint=endpoint)
+        tools = inventory["tools"]
+        if inventory.get("nextCursor") or not tools:
+            return None
+        ordered = sorted(tools, key=lambda tool: tool["name"])
+        payload = json.dumps(ordered, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+        return hashlib.sha256(payload.encode()).hexdigest()
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def diagnostic_signal(result, probe):
+    """Suggest what to inspect next. Literal evidence is separate from semantic grading."""
+    if result["reussi"]:
+        return "aucun_ecart"
+    if "execution" in result:
+        return "tour_client_indisponible"
+    calls = result["parcours_outils"]
+    facts = range(result["faits_attendus"])
+
+    def covers(key, records):
+        return all(any(index < len(proofs) and proofs[index][key] for proofs in records)
+                   for index in facts)
+
+    if covers("fait_citable_exact", [call.get("preuves", []) for call in calls]):
+        return "restitution_a_verifier"
+    if probe.get("appel") != "recu":
+        return "sonde_directe_indisponible"
+    direct = [probe.get("preuves", [])]
+    if covers("fait_citable_exact", direct):
+        return "parcours_outils_a_verifier"
+    if covers("source_observee", direct):
+        return "faits_de_la_reponse_directe_a_relire"
+    if not any(proof["source_observee"] for report in [*calls, probe] for proof in report.get("preuves", [])):
+        return "recuperation_a_verifier"
+    return "preuves_partielles_a_relire"
+
+
+def run_probes(cases, endpoint, revisions, tools_before, evaluated=None):
+    states, signals = Counter(), Counter()
+    sources_complete = facts_complete = 0
+    for index, case in enumerate(cases):
+        probe = direct_probe(case, endpoint, revisions)
+        report = {"cas": case["id"], "sonde_directe": probe}
+        if evaluated is not None:
+            signal = diagnostic_signal(evaluated[index], probe)
+            report["signal"] = signal
+            signals[signal] += 1
+        print(json.dumps(report), flush=True)
+        states[probe["appel"]] += 1
+        proofs = probe.get("preuves", [])
+        if len(proofs) == len(case["faits"]):
+            sources_complete += all(proof["source_observee"] for proof in proofs)
+            facts_complete += all(proof["fait_citable_exact"] for proof in proofs)
+        if probe["appel"] == "edition_changee":
+            break
+    tools_after = tools_fingerprint(endpoint)
+    edition_stable = not states["edition_changee"] and check_edition(endpoint, revisions) is None
+    return {
+        "sondes": sum(states.values()), "etats_des_sondes": dict(sorted(states.items())),
+        "cas_avec_toutes_les_sources": sources_complete,
+        "cas_avec_tous_les_faits_citables_exacts": facts_complete,
+        "signaux_diagnostic": dict(sorted(signals.items())),
+        "outils_stables": tools_after == tools_before if tools_after and tools_before else None,
+        "edition_stable_pendant_les_sondes": edition_stable,
+    }
+
+
 def cli_environment():
     return {
         key: value for key, value in os.environ.items()
@@ -317,6 +469,8 @@ def read_turn(path):
             "tool": item["tool"],
             "arguments": item["arguments"],
             "envelope": result.get("structured_content"),
+            "error": bool(item.get("error")) or item.get("status") == "failed"
+                     or result.get("isError") is True or result.get("is_error") is True,
             "result_bytes": len(json.dumps(result, ensure_ascii=False, separators=(",", ":")).encode()),
         })
     if not isinstance(usage, dict):
@@ -395,17 +549,18 @@ def turn(question, model, env, endpoint, site_revision):
         try:
             answer = read_answer(output)
         except (OSError, ValueError):
-            raise TurnFailure("reponse_invalide") from None
+            raise TurnFailure("reponse_invalide", calls) from None
         return answer, calls, usage, round(elapsed, 3)
 
 
-def evaluate(case, model, env, endpoint, revisions):
+def evaluate(case, model, env, endpoint, revisions, *, diagnostics=False):
     start = time.monotonic()
+    calls = ()
     try:
         answer, calls, usage, elapsed = turn(case["question"], model, env, endpoint, revisions[0])
         if any((envelope["revisionDuSite"], envelope["revisionDuService"]) != revisions
                for call in calls if (envelope := call["envelope"])):
-            raise TurnFailure("edition_changee")
+            raise TurnFailure("edition_changee", calls)
         result = score(case, answer, calls, revisions)
         result.update(
             appels_mcp=len(calls), outils=sorted({call["tool"] for call in calls}),
@@ -419,6 +574,10 @@ def evaluate(case, model, env, endpoint, revisions):
             "duree_s": round(time.monotonic() - start, 3), "faits_attendus": len(case["faits"]),
             "reussi": False,
         }
+        calls = failure.calls if isinstance(failure, TurnFailure) else ()
+    if diagnostics:
+        result["parcours_outils"] = [describe_call(case, call, index)
+                                     for index, call in enumerate(calls[:CALL_LIMIT], 1)]
     result["cas"] = case["id"]
     if "famille" in case:
         result["famille"] = case["famille"]
@@ -451,6 +610,13 @@ def main():
     parser.add_argument("--revision-service", required=True, help="commit à 40 caractères servi par le MCP")
     parser.add_argument("--modele", default="gpt-6.2-sol")
     parser.add_argument("--jeu", choices=("regression", "independant", "generalisation"), default="regression")
+    parser.add_argument("--fichier", type=Path,
+                        help="jeu hors dépôt, composé de questions de test envoyées au modèle Codex")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--diagnostic", action="store_true",
+                      help="traces réduites des appels, puis sonde directe après le banc local")
+    mode.add_argument("--sonde-seule", action="store_true",
+                      help="interroger directement le MCP local sans appel au modèle")
     parser.add_argument("--cas", action="append")
     parser.add_argument("--parallele", type=int, choices=(1, 2), default=1,
                         help="nombre de tours simultanés, sur le serveur local seulement")
@@ -460,38 +626,64 @@ def main():
         parser.error("Adresse MCP de recette inattendue.")
     if args.parallele > 1 and not loopback:
         parser.error("Sur le service public, les questions sont posées une à une.")
+    if (args.diagnostic or args.sonde_seule or args.fichier) and not loopback:
+        parser.error("Le diagnostic et les jeux personnalisés sont réservés au serveur de recette local.")
     revisions = (args.revision, args.revision_service)
     if any(not re.fullmatch(r"[0-9a-f]{40}", rev) for rev in revisions):
         parser.error("Les deux révisions doivent être des commits complets.")
     filename = "questions-assistant.json" if args.jeu == "regression" else f"questions-assistant-{args.jeu}.json"
     path = FIXTURES / filename
-    cases = load_cases() if args.jeu == "regression" else load_independent_cases(path)
+    if args.fichier:
+        path = args.fichier.resolve()
+        if args.jeu == "regression" or path.is_relative_to(ROOT) or not path.is_file():
+            parser.error("Le fichier doit être un jeu indépendant ou de généralisation situé hors du dépôt.")
+    try:
+        if args.jeu == "regression":
+            raw, cases = path.read_bytes(), load_cases()
+        else:
+            raw = read_independent_bank(path)
+            cases = parse_independent_cases(raw)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        parser.error("Le jeu de recette est illisible ou ne respecte pas le format attendu.")
     if set(args.cas or ()) - {case["id"] for case in cases}:
         parser.error("Identifiant absent du jeu sélectionné.")
     selected = [case for case in cases if not args.cas or case["id"] in args.cas]
-    env = cli_environment()
-    auth = subprocess.run(["codex", "login", "status"], env=env, capture_output=True, text=True, timeout=12)
-    if auth.returncode or "chatgpt" not in (auth.stdout + auth.stderr).lower():
-        parser.error("Aucune session ChatGPT existante n’a été reconnue.")
-    cli = subprocess.check_output(["codex", "--version"], env=env, text=True,
-                                  stderr=subprocess.DEVNULL, timeout=12).strip()
     header = {
-        "cli": cli, "modele": args.modele, "site": revisions[0], "service": revisions[1],
-        "jeu": args.jeu, "jeu_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        "site": revisions[0], "service": revisions[1],
+        "jeu": args.jeu, "jeu_sha256": hashlib.sha256(raw).hexdigest(),
         "bareme_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "observe_le": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "surface": "recette" if loopback else "production", "parallele": args.parallele,
-        "delai_tour_s": TURN_TIMEOUT,
+        "surface": "recette" if loopback else "production",
     }
+    if not args.sonde_seule:
+        env = cli_environment()
+        auth = subprocess.run(["codex", "login", "status"], env=env, capture_output=True, text=True, timeout=12)
+        if auth.returncode or "chatgpt" not in (auth.stdout + auth.stderr).lower():
+            parser.error("Aucune session ChatGPT existante n’a été reconnue.")
+        cli = subprocess.check_output(["codex", "--version"], env=env, text=True,
+                                      stderr=subprocess.DEVNULL, timeout=12).strip()
+        header.update(cli=cli, modele=args.modele, parallele=args.parallele, delai_tour_s=TURN_TIMEOUT)
     if args.jeu == "regression":
         header["references_sha256"] = hashlib.sha256((FIXTURES / "questions-documentaires.json").read_bytes()).hexdigest()
+    if args.diagnostic or args.sonde_seule:
+        header.update(diagnostic=True, outils_sha256=tools_fingerprint(args.url))
+    if args.sonde_seule:
+        header["sonde_seule"] = True
     print(json.dumps(header), flush=True)
 
     invalid = check_edition(args.url, revisions)
+    if args.sonde_seule and not invalid:
+        summary = run_probes(selected, args.url, revisions, header["outils_sha256"])
+        summary["passage_valide"] = (
+            summary["edition_stable_pendant_les_sondes"] and summary["outils_stables"] is True
+            and summary["etats_des_sondes"].get("recu", 0) == len(selected)
+        )
+        print(json.dumps(summary))
+        return 0 if summary["passage_valide"] else 2
     results = []
     if not invalid:
         def run(case):
-            return evaluate(case, args.modele, env, args.url, revisions)
+            return evaluate(case, args.modele, env, args.url, revisions, diagnostics=args.diagnostic)
 
         def collect(evaluated):
             for result in evaluated:
@@ -513,6 +705,8 @@ def main():
         return 2
     summary = summarize(results)
     summary["passage_valide"] = True
+    if args.diagnostic:
+        summary["diagnostic"] = run_probes(selected, args.url, revisions, header["outils_sha256"], results)
     print(json.dumps(summary))
     return 0 if summary["reussis"] == len(results) else 1
 

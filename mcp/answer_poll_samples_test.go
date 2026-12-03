@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"slices"
 	"testing"
 )
@@ -141,6 +142,90 @@ func TestPublishedPollSurveyMetadata(t *testing.T) {
 			for i, want := range tc.facts {
 				if got := item.Facts[i]; got.Label != want[0] || got.Value != want[1] || got.URLSource != tc.source || got.ValeurCitable == "" {
 					t.Errorf("fait %d inattendu : %+v", i, got)
+				}
+			}
+		})
+	}
+}
+
+func TestPollAnswerKeepsDateRolesDistinct(t *testing.T) {
+	var poll record
+	if err := json.Unmarshal([]byte(`{
+		"id": "exemple-2026-04-04",
+		"institute": "Institut Exemple",
+		"scenario": "Scénario de test",
+		"published": "2026-04-04",
+		"fieldworkStart": "2026-04-01",
+		"fieldworkEnd": "2026-04-03",
+		"noticeSource": "notice-exemple",
+		"noticePage": 2
+	}`), &poll); err != nil {
+		t.Fatal(err)
+	}
+	const notice = "https://example.org/notice"
+	c := &snapshot{
+		catalog: catalog{Polls: []record{poll}},
+		bySource: map[string]source{
+			"notice-exemple": {ID: "notice-exemple", Title: "Notice de test", URL: notice},
+		},
+	}
+	for _, tc := range []struct {
+		name, question string
+		dates          []string
+	}{
+		{
+			"date comprise dans l’identifiant",
+			"À quelles dates s’est déroulé le terrain du sondage exemple-2026-04-04 ?",
+			[]string{"2026-04-01", "2026-04-03"},
+		},
+		{
+			"date de terrain ajoutée au scénario",
+			"Quelles sont les dates du terrain du sondage exemple-2026-04-04, en cours le 2026-04-02 ?",
+			[]string{"2026-04-01", "2026-04-03"},
+		},
+		{
+			"date ajoutée hors du terrain",
+			"Quelles sont les dates du terrain du sondage exemple-2026-04-04, en cours le 4 avril 2026 ?",
+			nil,
+		},
+		{
+			"une date de terrain ne vaut pas date de publication",
+			"Quelles dates de terrain pour les sondages de l’Institut Exemple publiés le 3 avril 2026 ?",
+			nil,
+		},
+		{
+			"publication au singulier",
+			"Quelles dates de terrain pour le sondage de l’Institut Exemple publié le 4 avril 2026 ?",
+			[]string{"2026-04-01", "2026-04-03"},
+		},
+		{
+			"publication et terrain distincts",
+			"Quelles dates pour le terrain des sondages de l’Institut Exemple diffusés le 4 avril 2026 dont le terrain comprend le 2 avril 2026 ?",
+			[]string{"2026-04-01", "2026-04-03"},
+		},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			raw, empty, err := c.answer(answerArgs{Question: tc.question})
+			if err != nil {
+				t.Fatal(err)
+			}
+			reply := raw.(documentaryAnswer)
+			if tc.dates == nil {
+				if !empty || reply.Intent != "sondage" || reply.State != "sans-resultat" {
+					t.Fatalf("filtre explicite perdu : %+v", reply)
+				}
+				return
+			}
+			if empty || reply.Intent != "sondage" || reply.State != "documente" || len(reply.Results) != 1 {
+				t.Fatalf("scénario non résolu : %+v", reply)
+			}
+			scenario := reply.Results[0]
+			if scenario.ID != "exemple-2026-04-04" || len(scenario.Facts) != len(tc.dates) {
+				t.Fatalf("scénario incorrect : %+v", scenario)
+			}
+			for i, fact := range scenario.Facts {
+				if fact.Value != tc.dates[i] || fact.URLSource != notice {
+					t.Errorf("date %d sans référence correcte : %+v", i, fact)
 				}
 			}
 		})

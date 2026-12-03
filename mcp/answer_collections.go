@@ -445,7 +445,7 @@ func withoutAnswerDates(question, text string) string {
 }
 
 var answerNoticePage = regexp.MustCompile(`\bpage ([1-9][0-9]{0,3})\b`)
-var answerPollPublication = regexp.MustCompile(`\b(?:publiee?|diffusee?) (?:le |du )?([0-9]{4} [0-9]{2} [0-9]{2}|[0-9]{1,2}(?:er)? [a-z]+ [0-9]{4})\b`)
+var answerPollPublication = regexp.MustCompile(`\b(?:publie|diffuse)e?s? (?:le |du )?([0-9]{4} [0-9]{2} [0-9]{2}|[0-9]{1,2}(?:er)? [a-z]+ [0-9]{4})\b`)
 
 func pollPublicationDate(topic string) string {
 	match := answerPollPublication.FindStringSubmatch(topic)
@@ -481,14 +481,20 @@ func (c *snapshot) answerPolls(result *documentaryAnswer, question, topic string
 		return err
 	}
 	exact := ""
-	requestedIDs := answerID.FindAllString(strings.ToLower(question), -1)
+	lowerQuestion := strings.ToLower(question)
+	requestedIDs := answerID.FindAllString(lowerQuestion, -1)
 	for _, r := range c.Polls {
 		if id := r.str("id"); slices.Contains(requestedIDs, id) {
 			exact = id
-			// Names in the scenario identifier locate the row without asking for those candidates' scores.
-			people, topic = c.answerCandidates(strings.TrimSpace(strings.ReplaceAll(
-				" "+normalize(question)+" ", " "+normalize(id)+" ", " ",
-			)))
+			// The scenario identifier locates the row. Its candidate names and date
+			// are independent of any scores or dates explicitly requested.
+			question = answerID.ReplaceAllStringFunc(lowerQuestion, func(token string) string {
+				if token == id {
+					return " "
+				}
+				return token
+			})
+			people, topic = c.answerCandidates(normalize(question))
 			break
 		}
 	}
