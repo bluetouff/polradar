@@ -1,6 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import Icon from '../../../components/Icon.astro';
+import EconomicScenario from '../../../components/EconomicScenario.astro';
 import SimulatorProposals from '../../../components/SimulatorProposals.astro';
 import { sourceById } from '../../../lib/data';
 import { euro } from '../../../lib/csg-paie.mjs';
@@ -12,231 +12,330 @@ import {
 } from '../../../lib/electricity-tax.mjs';
 
 const sample = electricityProfiles[0];
-const result = electricityComparison(sample.kva, sample.referenceKwh)!;
+const initialTransmission = 50;
+const result = electricityComparison(
+  sample.kva,
+  sample.referenceKwh,
+  initialTransmission,
+)!;
 const number = (n: number) => n.toLocaleString('fr-FR');
+const maxGain = Math.max(
+  ...result.alternatives.map((item) => item.fullDifference),
+);
+const equinoxeBudget =
+  'https://parti-equinoxe.fr/wp-content/uploads/2026/11/Parti-Equinoxe-Contre-budget-2027.pdf#page=47';
 ---
 
 <Base
   title="Simuler la TVA et l’accise sur votre consommation d’électricité"
   description="Calculez l’effet de trois propositions fiscales sur la part consommation au tarif Bleu. Deux cas de la CRE et vos kWh, hors abonnement."
   section="/economie/"
-  lastModified="2026-11-24"
+  lastModified="2026-12-03"
 >
   <nav class="breadcrumbs" aria-label="Fil d’Ariane">
     <a href="/economie/">Économie</a>
     <span aria-hidden="true">/</span>
     <a href="/economie/simulateurs/">Simulateurs</a>
   </nav>
-  <header class="page-title feature-title">
-    <span class="feature-emblem">
-      <Icon name="climat" />
-    </span>
-    <div>
-      <h1>L’effet des taxes sur votre consommation d’électricité</h1>
-      <p>
-        Comparez trois propositions sur les mêmes kilowattheures. Tarif Bleu,
-        option Base, en France métropolitaine continentale. Abonnement exclu.
-      </p>
-      <a href="#prix-electricite-propositions">
-        Autres propositions sur le prix de l’électricité ↓
-      </a>
-    </div>
-  </header>
+  <EconomicScenario
+    topic="electricite"
+    title="Électricité, trois mesures sur une facture"
+    description="Comparez trois baisses de taxe sur les mêmes kilowattheures. Tarif Bleu Base en France métropolitaine continentale."
+  >
+    <Fragment slot="reference">
+      <span>Coût annuel de référence</span>
+      <strong id="energy-base" class="scenario-number">
+        {euro(result.current)}
+      </strong>
+      <span>Consommation seule · Tarif du 1ᵉʳ août 2026</span>
+    </Fragment>
 
-  <section class="electric-lab" aria-labelledby="volume-title">
-    <div class="inputs">
-      <h2 id="volume-title">Votre consommation annuelle</h2>
-      <p>
-        Sur votre facture, relevez la puissance du contrat et les kWh consommés
-        sur douze mois.
-      </p>
-      <form id="energy-form" hidden aria-labelledby="volume-title">
-        <label for="power">Puissance souscrite</label>
-        <select id="power">
-          {electricityProfiles.map((profile) => (
-            <option value={profile.kva}>{profile.kva} kVA</option>
-          ))}
-        </select>
-        <label for="volume">Consommation en kWh par an</label>
-        <input
-          id="volume"
-          type="text"
-          inputmode="numeric"
-          autocomplete="off"
-          maxlength="12"
-          aria-describedby="energy-error"
-          value={String(sample.referenceKwh)}
-        />
-        <p id="energy-error" role="alert" hidden></p>
-        <button type="submit" class="button">
-          Comparer les taxes
-        </button>
-        <fieldset>
-          <legend>Deux cas types de la CRE</legend>
-          {electricityProfiles.map((profile) => (
-            <button type="button" data-example={profile.kva}>
-              {number(profile.referenceKwh)} kWh · {profile.kva} kVA
-            </button>
-          ))}
-        </fieldset>
-      </form>
-      <noscript>
+    <section
+      class="scenario-columns electric-lab"
+      aria-labelledby="volume-title"
+    >
+      <div class="scenario-controls inputs">
+        <h2 id="volume-title">Votre consommation annuelle</h2>
         <p>
-          L’exemple affiché correspond au cas type de 2 200 kWh et 6 kVA publié
-          par la CRE.
+          Sur votre facture, relevez la puissance du contrat et les kWh
+          consommés sur douze mois.
         </p>
-      </noscript>
-    </div>
-
-    <section class="bill" aria-labelledby="bill-title">
-      <header>
-        <h2 id="bill-title">Part consommation sur un an</h2>
-        <p id="energy-context" role="status" aria-live="polite">
-          {number(sample.referenceKwh)} kWh · {sample.kva} kVA · tarif du 1er
-          août 2026
-        </p>
-      </header>
-      <div id="energy-output">
-        <div class="baseline">
-          <div>
-            <strong>Au tarif de référence</strong>
-            <span>TVA à 20 % et accise à 30,62 €/MWh</span>
+        <form id="energy-form" hidden aria-labelledby="volume-title">
+          <label for="power">Puissance souscrite</label>
+          <select id="power">
+            {electricityProfiles.map((profile) => (
+              <option value={profile.kva}>{profile.kva} kVA</option>
+            ))}
+          </select>
+          <label for="volume">Consommation en kWh par an</label>
+          <input
+            id="volume"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            maxlength="12"
+            aria-describedby="energy-error"
+            value={String(sample.referenceKwh)}
+          />
+          <label for="transmission">
+            Part de la baisse de taxe retrouvée sur la facture
+            <strong id="energy-rate" class="scenario-number" aria-hidden="true">
+              {initialTransmission} %
+            </strong>
+          </label>
+          <input
+            type="range"
+            id="transmission"
+            min="0"
+            max="100"
+            step="5"
+            value={initialTransmission}
+            aria-valuetext={initialTransmission + ' pour cent'}
+            aria-describedby="energy-hypothesis"
+          />
+          <div class="energy-ends" aria-hidden="true">
+            <span>0 %</span>
+            <span>100 %</span>
           </div>
-          <strong id="energy-base">{euro(result.current)}</strong>
-        </div>
-        <svg
-          class="track baseline-track"
-          viewBox="0 0 100 4"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-          focusable="false"
-        >
-          <rect width="100" height="4" />
-        </svg>
-        <p class="legend">
-          Chaque ligne applique une seule proposition au tarif de référence.
-        </p>
-        <div class="scenarios">
-          {electricityPolicies.map((policy, index) => {
-            const item = result.alternatives[index];
-            return (
-              <article data-case={item.measure}>
-                <div class="bill-row">
-                  <div>
-                    <h3>{policy.author}</h3>
-                    <span>{policy.label}</span>
-                  </div>
-                  <div class="numbers">
-                    <strong data-amount>{euro(item.amount)}</strong>
-                    <small data-difference>
-                      {euro(item.difference)} de moins
-                    </small>
-                  </div>
-                </div>
-                <svg
-                  class="track"
-                  viewBox="0 0 100 4"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <rect class="whole" width="100" height="4" />
-                  <rect
-                    data-bar
-                    width={(100 * item.amount) / result.current}
-                    height="4"
-                  />
-                </svg>
-                <p class="status">
-                  {policy.status} ·{' '}
-                  <a href={'/mesures/' + policy.measure + '/'}>
-                    Fiche de la proposition
-                  </a>
-                </p>
-              </article>
-            );
-          })}
-        </div>
+          <p id="energy-hypothesis" class="energy-quiet">
+            Hypothèse de test. À 100 %, le prix avant la taxe modifiée reste
+            inchangé.
+          </p>
+          <p id="energy-error" role="alert" hidden></p>
+          <button type="submit" class="button">
+            Comparer les taxes
+          </button>
+          <fieldset>
+            <legend>Deux cas types de la CRE</legend>
+            {electricityProfiles.map((profile) => (
+              <button type="button" data-example={profile.kva}>
+                {number(profile.referenceKwh)} kWh · {profile.kva} kVA
+              </button>
+            ))}
+          </fieldset>
+        </form>
+        <noscript>
+          <p>
+            Exemple du profil CRE de 2 200 kWh et 6 kVA avec une transmission de{' '}
+            {initialTransmission} %.
+          </p>
+        </noscript>
       </div>
+
+      <section class="scenario-results bill" aria-labelledby="bill-title">
+        <header>
+          <h2 id="bill-title">Économie annuelle TTC</h2>
+          <p id="energy-context" role="status" aria-live="polite">
+            {number(sample.referenceKwh)} kWh · {sample.kva} kVA · tarif du 1er
+            août 2026 · hors abonnement · {initialTransmission} % de
+            transmission
+          </p>
+        </header>
+        <div id="energy-output">
+          <div class="energy-legend" aria-hidden="true">
+            <span>Hypothèse choisie</span>
+            <span>Baisse intégralement transmise</span>
+          </div>
+          <div class="scenarios">
+            {electricityPolicies.map((policy, index) => {
+              const item = result.alternatives[index];
+              return (
+                <article data-case={item.measure}>
+                  <div class="bill-row">
+                    <div>
+                      <h3>{policy.author}</h3>
+                      <span>{policy.label}</span>
+                    </div>
+                    <div class="numbers">
+                      <strong class="scenario-number" data-difference>
+                        {euro(item.difference)}
+                      </strong>
+                      <small>
+                        <span data-amount>{euro(item.amount)}</span> après
+                        baisse
+                      </small>
+                    </div>
+                  </div>
+                  <svg
+                    class="scenario-track"
+                    viewBox="0 0 100 4"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <rect
+                      class="scenario-cap"
+                      data-cap
+                      width={(100 * item.fullDifference) / maxGain}
+                      height="4"
+                    />
+                    <rect
+                      data-bar
+                      width={(100 * item.difference) / maxGain}
+                      height="4"
+                    />
+                  </svg>
+                  <p class="energy-quiet">
+                    <span data-full>{euro(item.fullDifference)}</span> à 100 % ·
+                    {policy.status} ·{' '}
+                    <a href={'/mesures/' + policy.measure + '/'}>
+                      Fiche de la proposition
+                    </a>
+                  </p>
+                </article>
+              );
+            })}
+          </div>
+          <div class="energy-ends" aria-hidden="true">
+            <span>0 €</span>
+            <span id="energy-limit">{euro(maxGain)}</span>
+          </div>
+        </div>
+      </section>
     </section>
-  </section>
-  <SimulatorProposals
-    id="prix-electricite-propositions"
-    heading="Autres propositions sur le prix de l’électricité"
-    positions={[
-      { measure: 'attal-stabilite-prix-electricite' },
-      { measure: 'dupont-aignan-climat-electricite' },
-      { measure: 'glucksmann-climat-prix-electricite' },
-      { measure: 'lepen-renegocier-prix-electricite-europe' },
-      { measure: 'ps-climat-tarifs-reglementes' },
-      {
-        measure:
-          'retailleau-stabiliser-le-prix-de-lelectricite-par-un-contrat-a-double-sens',
-      },
-    ]}
-  />
-  <section class="methods" aria-labelledby="calculation">
-    <h2 id="calculation">Comment lire les écarts</h2>
-    <p>
-      Le calcul garde le prix avant TVA et accise, la consommation et les autres
-      prélèvements constants. Il suppose que le fournisseur répercute
-      intégralement chaque changement. Le résultat porte sur l’électricité
-      consommée, hors abonnement, chèque énergie et impôts de remplacement.
-    </p>
-    <details>
-      <summary>Tarifs, méthode et documents d’origine</summary>
+    <aside class="scenario-effect" aria-labelledby="energy-incidence">
+      <h2 id="energy-incidence">Qui verrait la différence ?</h2>
       <p>
-        La CRE donne un prix TTC de 0,2001 €/kWh en 6 kVA et 0,1985 €/kWh en 9
-        kVA au 1er août 2026. Le calcul applique ce barème sur douze mois à
-        volume constant. Les volumes de 2 200 et de 4 000 kWh sont deux cas
-        types utilisés par le régulateur pour comparer les offres. En 9 kVA,
-        l’option Base reste réservée aux contrats existants.{' '}
-        <a href={electricitySources.tariffs}>Historique de la CRE</a> ·{' '}
-        <a href={electricitySources.csv}>Tarif Base (CSV)</a> ·{' '}
-        <a href={electricitySources.profiles}>
-          Cas types de la CRE, annexe méthodologique (PDF)
-        </a>{' '}
-        ·{' '}
-        <a href="https://particulier.edf.fr/content/dam/2-Actifs/Documents/Offres/Grille_prix_Tarif_Bleu.pdf">
-          Grille EDF au 1er août (PDF)
-        </a>
+        Pour un même tarif, le gain augmente en euros avec la consommation. Pour
+        mesurer l’effet selon le revenu, il faut croiser les consommations, les
+        contrats et les revenus des ménages.
       </p>
-      <p>
-        Pour changer la TVA, Polradar divise le prix TTC par 1,20 puis applique
-        le taux proposé. Pour changer l’accise, il corrige le prix TTC de la
-        différence d’accise, TVA comprise. Le prix au kWh conserve sa précision
-        jusqu’à l’arrondi final au centime.{' '}
-        <a href={electricitySources.vat}>
-          Service Public · TVA sur l’électricité
-        </a>{' '}
-        ·{' '}
-        <a href={electricitySources.excise}>
-          CRE · accise applicable au 1er août 2026
-        </a>
-      </p>
-      <p>
-        Équinoxe part d’une accise de 30,04 €/MWh et annonce 108 € d’économie
-        pour 5 000 kWh. Avec l’accise de 30,62 €/MWh publiée par la CRE et la
-        cible de 12,04 €/MWh du parti, Polradar obtient 111,48 € sur le même
-        volume.{' '}
-        <a href={sourceById('equinoxe-contre-budget-2027').url}>
-          Contre-budget d’Équinoxe
-        </a>
-      </p>
-      <p>
-        Selma Labib propose de remplacer la TVA par un impôt progressif. Son
-        texte ne donne pas le barème de cet impôt. L’amendement de Marine Le Pen
-        visait aussi le gaz, le fioul et les carburants. L’Assemblée l’a rejeté.{' '}
-        <a href={sourceById('labib-lettre-finances-2026').url}>
-          Lettre de Selma Labib
-        </a>{' '}
-        ·{' '}
-        <a href={sourceById('an-lepen-i635-tva-energies').url}>
-          Amendement I-635 et résultat à l’Assemblée
-        </a>
-      </p>
+    </aside>
+    <details class="scenario-detail">
+      <summary>Finances publiques et financement</summary>
+      <dl class="energy-budget">
+        <div>
+          <dt>Équinoxe · baisse de l’accise</dt>
+          <dd>
+            <strong class="scenario-number">4,6 Md€</strong> de coût brut en
+            2027 annoncé par le parti pour les ménages et les entreprises. Le
+            parti estime 3,8 Md€ nets après effet sur l’activité. Il finance
+            l’enveloppe pouvoir d’achat par des prélèvements sur les patrimoines
+            et les hauts revenus.
+            <a href={equinoxeBudget}>Calcul du parti (PDF, p. 47)</a>
+          </dd>
+        </div>
+        <div>
+          <dt>Marine Le Pen · TVA énergie</dt>
+          <dd>
+            <strong>Coût national à chiffrer.</strong> Le texte vise quatre
+            énergies. Il faut leurs assiettes éligibles pour chiffrer la perte
+            de recettes. L’exposé demande la levée du gage présenté comme de
+            pure forme.
+            <a href={sourceById('an-lepen-i635-tva-energies').url}>
+              Amendement rejeté
+            </a>
+          </dd>
+        </div>
+        <div>
+          <dt>Selma Labib · suppression et remplacement de la TVA</dt>
+          <dd>
+            <strong>Solde net à chiffrer.</strong> Le barème de l’impôt de
+            remplacement manque pour chiffrer ses recettes et l’effet net selon
+            le revenu.
+            <a href={sourceById('labib-lettre-finances-2026').url}>
+              Lettre de campagne
+            </a>
+          </dd>
+        </div>
+      </dl>
     </details>
-  </section>
+    <p>
+      <a href="/questions/climat-prix-energie/">
+        Comparer les propositions sur le prix de l’énergie
+      </a>
+    </p>
+    <SimulatorProposals
+      id="prix-electricite-propositions"
+      heading="Autres propositions sur le prix de l’électricité"
+      positions={[
+        { measure: 'attal-stabilite-prix-electricite' },
+        { measure: 'dupont-aignan-climat-electricite' },
+        { measure: 'glucksmann-climat-prix-electricite' },
+        { measure: 'lepen-renegocier-prix-electricite-europe' },
+        { measure: 'ps-climat-tarifs-reglementes' },
+        {
+          measure:
+            'retailleau-stabiliser-le-prix-de-lelectricite-par-un-contrat-a-double-sens',
+        },
+      ]}
+    />
+    <section class="scenario-figure methods" aria-labelledby="calculation">
+      <h2 id="calculation">Comment lire les écarts</h2>
+      <p>
+        La consommation reste fixe. À 100 %, le calcul isole la taxe modifiée
+        sans autre variation du prix. En dessous de 100 %, le curseur applique
+        une fraction de ce gain mécanique. Cette hypothèse ne prédit pas
+        l’évolution du tarif réglementé. L’abonnement, le chèque énergie et les
+        impôts de remplacement sont hors calcul.
+      </p>
+      <details>
+        <summary>Tarifs, méthode et documents d’origine</summary>
+        <p>
+          La CRE donne un prix TTC de 0,2001 €/kWh en 6 kVA et 0,1985 €/kWh en 9
+          kVA au 1er août 2026. Le calcul applique ce barème sur douze mois à
+          volume constant. Les volumes de 2 200 et de 4 000 kWh sont deux cas
+          types utilisés par le régulateur pour comparer les offres. En 9 kVA,
+          l’option Base reste réservée aux contrats existants.{' '}
+          <a href={electricitySources.tariffs}>Historique de la CRE</a> ·{' '}
+          <a href={electricitySources.csv}>Tarif Base (CSV)</a> ·{' '}
+          <a href={electricitySources.profiles}>
+            Cas types de la CRE, annexe méthodologique (PDF)
+          </a>{' '}
+          ·{' '}
+          <a href="https://particulier.edf.fr/content/dam/2-Actifs/Documents/Offres/Grille_prix_Tarif_Bleu.pdf">
+            Grille EDF au 1er août (PDF)
+          </a>
+        </p>
+        <p>
+          Pour changer la TVA, Polradar divise le prix TTC par 1,20 puis
+          applique le taux proposé. Pour changer l’accise, il corrige le prix
+          TTC de la différence d’accise, TVA comprise. Le prix au kWh conserve
+          sa précision jusqu’à l’arrondi de chaque facture au centime. Les
+          économies sont l’écart entre les factures arrondies.{' '}
+          <a href={electricitySources.vat}>
+            Service Public · TVA sur l’électricité
+          </a>{' '}
+          ·{' '}
+          <a href={electricitySources.excise}>
+            CRE · accise applicable au 1er août 2026
+          </a>
+        </p>
+        <p>
+          Si deux mesures modifiaient à la fois l’accise et la TVA, il faudrait
+          les recalculer ensemble. La TVA s’applique aussi à l’accise. À 2 200
+          kWh, l’association hypothétique de l’accise à 12,04 €/MWh et de la TVA
+          à 5,5 % donnerait 96,32 € d’économie avec transmission intégrale. La
+          somme des gains affichés séparément serait de 102,24 €.
+          <a href="/dossiers/electricite-tva-accise/">
+            Étude de la facture et des mesures
+          </a>
+        </p>
+        <p>
+          Équinoxe part d’une accise de 30,04 €/MWh et annonce 108 € d’économie
+          pour 5 000 kWh. Avec l’accise de 30,62 €/MWh publiée par la CRE et la
+          cible de 12,04 €/MWh du parti, Polradar obtient 111,48 € sur le même
+          volume.{' '}
+          <a href={sourceById('equinoxe-contre-budget-2027').url}>
+            Contre-budget d’Équinoxe
+          </a>
+        </p>
+        <p>
+          Selma Labib propose de remplacer la TVA par un impôt progressif. Son
+          texte ne donne pas le barème de cet impôt. L’amendement de Marine Le
+          Pen visait aussi le gaz, le fioul et les carburants. L’Assemblée l’a
+          rejeté.{' '}
+          <a href={sourceById('labib-lettre-finances-2026').url}>
+            Lettre de Selma Labib
+          </a>{' '}
+          ·{' '}
+          <a href={sourceById('an-lepen-i635-tva-energies').url}>
+            Amendement I-635 et résultat à l’Assemblée
+          </a>
+        </p>
+      </details>
+    </section>
+  </EconomicScenario>
 </Base>
 
 <script>
@@ -249,6 +348,9 @@ const number = (n: number) => n.toLocaleString('fr-FR');
   const form = document.querySelector<HTMLFormElement>('#energy-form')!;
   const power = form.querySelector<HTMLSelectElement>('#power')!;
   const volume = form.querySelector<HTMLInputElement>('#volume')!;
+  const transmission = form.querySelector<HTMLInputElement>('#transmission')!;
+  const selectedRate = document.getElementById('energy-rate')!;
+  const baseline = document.getElementById('energy-base')!;
   const error = form.querySelector<HTMLElement>('#energy-error')!;
   const context = document.getElementById('energy-context')!;
   const output = document.getElementById('energy-output')!;
@@ -257,7 +359,8 @@ const number = (n: number) => n.toLocaleString('fr-FR');
     const valid = /^(?:\d+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)$/u.test(text);
     const value = valid ? Number(text.replace(/[ \u00a0\u202f]/gu, '')) : NaN;
     const kva = Number(power.value);
-    const comparison = electricityComparison(kva, value);
+    const percent = transmission.valueAsNumber;
+    const comparison = electricityComparison(kva, value, percent);
     if (!comparison) {
       volume.setAttribute('aria-invalid', 'true');
       error.textContent =
@@ -266,45 +369,60 @@ const number = (n: number) => n.toLocaleString('fr-FR');
         ' kWh.';
       error.hidden = false;
       output.hidden = true;
+      baseline.textContent = '—';
       context.textContent = '';
       volume.focus();
       return;
     }
     error.hidden = true;
     volume.removeAttribute('aria-invalid');
-    document.getElementById('energy-base')!.textContent = euro(
-      comparison.current,
+    baseline.textContent = euro(comparison.current);
+    const cap = Math.max(
+      ...comparison.alternatives.map((item) => item.fullDifference),
     );
-    output
-      .querySelector('.baseline-track rect')!
-      .setAttribute('width', comparison.current ? '100' : '0');
+    document.getElementById('energy-limit')!.textContent = euro(cap);
     for (const item of comparison.alternatives) {
       const row = output.querySelector('[data-case="' + item.measure + '"]')!;
       row.querySelector('[data-amount]')!.textContent = euro(item.amount);
-      row.querySelector('[data-difference]')!.textContent =
-        euro(item.difference) + ' de moins';
+      row.querySelector('[data-difference]')!.textContent = euro(
+        item.difference,
+      );
+      row.querySelector('[data-full]')!.textContent = euro(item.fullDifference);
       row
-        .querySelector('[data-bar]')!
+        .querySelector('[data-cap]')!
         .setAttribute(
           'width',
-          String(
-            comparison.current ? (100 * item.amount) / comparison.current : 0,
-          ),
+          String(cap ? (100 * item.fullDifference) / cap : 0),
         );
+      row
+        .querySelector('[data-bar]')!
+        .setAttribute('width', String(cap ? (100 * item.difference) / cap : 0));
     }
     output.hidden = false;
     context.textContent =
       value.toLocaleString('fr-FR') +
       ' kWh · ' +
       kva +
-      ' kVA · tarif du 1er août 2026';
+      ' kVA · hors abonnement · ' +
+      percent +
+      ' % de transmission';
   }
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     render();
   });
-  form.addEventListener('input', () => {
+  form.addEventListener('input', (event) => {
+    if (event.target === transmission) {
+      selectedRate.textContent = transmission.value + ' %';
+      transmission.setAttribute(
+        'aria-valuetext',
+        transmission.value + ' pour cent',
+      );
+      if (!output.hidden) render();
+      return;
+    }
     output.hidden = true;
+    baseline.textContent = '—';
     error.hidden = true;
     volume.removeAttribute('aria-invalid');
     context.textContent = 'Validez pour afficher les montants.';
@@ -325,185 +443,146 @@ const number = (n: number) => n.toLocaleString('fr-FR');
 </script>
 
 <style>
-  .electric-lab {
-    display: grid;
-    grid-template-columns: minmax(15rem, 0.75fr) minmax(0, 1.25fr);
-    gap: clamp(1rem, 3vw, 2.5rem);
-    align-items: start;
-    margin: 1.25rem 0;
-  }
-  .inputs,
-  .bill,
-  .methods {
-    border: 1px solid #a6bec6;
-    border-radius: 0.9rem;
-    padding: clamp(1rem, 2vw, 1.65rem);
-    min-width: 0;
-  }
-  .inputs,
-  .methods {
-    background: #f5f9fa;
-    color: #19333f;
-  }
-  .inputs h2,
-  .bill h2,
-  .methods h2 {
-    font-size: 1.18rem;
-    line-height: 1.25;
-    margin: 0 0 0.55rem;
-  }
-  .inputs p,
-  .methods p {
-    line-height: 1.5;
-    max-width: 75ch;
-  }
   .inputs form {
     display: grid;
-    gap: 0.5rem;
-    margin-block: 1rem 0;
+    gap: 0.55rem;
   }
-  .inputs label,
-  .inputs legend {
-    font-weight: 650;
-  }
-  .inputs input,
-  .inputs select {
-    min-width: 0;
+
+  .inputs :is(select, input[type='text']) {
     width: 100%;
-    border: 1px solid #718b99;
+    border: 1px solid #718b86;
     border-radius: 0.45rem;
-    background: #fff;
+    background: var(--scenario-paper);
     color: inherit;
-    padding: 0.7rem;
+    padding: 0.55rem 0.7rem;
     font: inherit;
+    font-size: max(1rem, 16px);
   }
-  .inputs select {
-    appearance: auto;
-    margin-bottom: 0.4rem;
-    padding-inline-end: 2.5rem;
+
+  .inputs input[type='range'] {
+    width: 100%;
+    margin: -0.3rem 0;
   }
+
   .inputs .button {
     justify-self: start;
-    margin: 0.2rem 0;
   }
+
   .inputs fieldset {
     min-width: 0;
     border: 0;
-    border-top: 1px solid #b3c8ce;
-    padding: 0.75rem 0 0;
-    margin-top: 0.65rem;
+    border-top: 1px solid var(--scenario-line);
+    padding: 0.5rem 0 0;
+    margin: 0.4rem 0 0;
   }
-  .inputs legend {
-    padding-inline-end: 0.5rem;
-    font-size: 0.88rem;
-  }
+
   .inputs button[data-example] {
-    font: inherit;
+    min-block-size: var(--target-size, 2.75rem);
     margin: 0.15rem 0.2rem 0.15rem 0;
-    padding: 0.5rem 0.65rem;
-    color: #214758;
-    background: #e4eef0;
-    border: 1px solid #94b1ba;
-    border-radius: 0.45rem;
-    cursor: pointer;
+    padding: 0.35rem 0.6rem;
+    font: inherit;
+    color: var(--scenario-ink);
+    background: var(--scenario-paper);
+    border: 1px solid #718b86;
+    border-radius: 0.4rem;
   }
-  .bill {
-    background: linear-gradient(145deg, #102c38, #193e4b);
-    color: #f4fbff;
+
+  .bill header p,
+  .energy-quiet {
+    margin: 0.25rem 0;
+    font-size: 0.88rem;
+    color: var(--scenario-muted);
   }
-  .bill h2,
-  .bill h3,
-  .bill strong {
-    color: #f4fbff;
-  }
-  .bill p,
-  .bill span {
-    color: #cee2e7;
-  }
-  .bill header p {
-    margin: 0.15rem 0 0.9rem;
-    font-size: 0.9rem;
-  }
-  .baseline,
-  .bill-row {
+
+  .bill-row,
+  .energy-legend,
+  .energy-ends {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: baseline;
-    flex-wrap: wrap;
-    gap: 0.35rem 0.9rem;
+    gap: 0.25rem 0.75rem;
   }
-  .baseline span,
-  .bill-row span,
-  .numbers small {
-    display: block;
+
+  .energy-legend {
+    justify-content: flex-start;
+    padding-block: 0.65rem;
+    font-size: 0.85rem;
+    color: var(--scenario-muted);
   }
-  .baseline strong:last-child,
-  .numbers strong {
-    font-size: 1.25rem;
-    font-variant-numeric: tabular-nums;
+
+  .energy-legend span::before {
+    display: inline-block;
+    width: 0.8rem;
+    height: 0.42rem;
+    margin-inline-end: 0.3rem;
+    border-radius: 0.1rem;
+    background: var(--scenario-teal);
+    content: '';
   }
+
+  .energy-legend span + span::before {
+    background: var(--scenario-trail);
+  }
+
+  .energy-ends {
+    font-size: 0.8rem;
+    color: var(--scenario-muted);
+  }
+
   .bill-row h3 {
-    font-size: 1rem;
+    font-size: 1.03rem;
     margin: 0;
   }
+
   .numbers {
     text-align: end;
+    min-inline-size: 0;
   }
-  .numbers small {
-    color: #b9ede1;
-    font-variant-numeric: tabular-nums;
-  }
-  .bill .track {
+
+  .numbers strong {
+    font-size: clamp(1.15rem, 3vw, 1.45rem);
     display: block;
-    width: 100%;
-    height: 0.45rem;
-    border-radius: 1rem;
-    overflow: hidden;
-    fill: #9fdbd2;
-    margin: 0.5rem 0;
   }
-  .whole {
-    fill: #355663;
+
+  .scenario-track {
+    margin-block: 0.5rem;
   }
-  .bill .baseline-track {
-    fill: #e2e9eb;
-  }
+
   .bill article {
-    padding: 0.85rem 0;
-    border-top: 1px solid #486572;
+    padding: 0.7rem 0;
+    border-top: 1px solid var(--scenario-line);
   }
-  .bill article:last-child {
-    padding-bottom: 0;
+
+  .energy-budget {
+    display: grid;
+    gap: 0.75rem;
   }
-  .bill .legend,
-  .bill .status {
-    font-size: 0.84rem;
-    line-height: 1.45;
-    margin: 0.5rem 0;
+
+  .energy-budget > div {
+    border-block-start: 1px solid var(--scenario-line);
+    padding-block-start: 0.55rem;
   }
-  .bill .legend {
-    margin: 0.85rem 0;
+
+  .energy-budget dt {
+    font-weight: 700;
   }
-  .bill a {
-    color: #c5ecee;
-    text-decoration: underline;
-    text-underline-offset: 0.15em;
+
+  .energy-budget dd {
+    margin-inline-start: 0;
   }
-  .methods summary {
-    cursor: pointer;
-    font-weight: 650;
+
+  .methods p,
+  .scenario-effect p {
+    max-width: 78ch;
   }
-  .electric-lab [hidden] {
-    display: none;
-  }
+
   #energy-error {
     margin: 0;
     color: #8a3226;
   }
-  @media (max-width: 720px) {
-    .electric-lab {
-      grid-template-columns: minmax(0, 1fr);
-    }
+
+  @media (max-width: 28rem) {
     .numbers {
       text-align: start;
     }

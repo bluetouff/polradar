@@ -1,0 +1,331 @@
+---
+import EconomicScenario from '../../../components/EconomicScenario.astro';
+import Base from '../../../layouts/Base.astro';
+import { euro, salaryPage } from '../../../lib/csg-paie.mjs';
+import {
+  csgPolicyExample,
+  csgScenarioSalaries,
+} from '../../../lib/csg-scenarios.mjs';
+
+const initialGross = csgScenarioSalaries[0];
+const calculated = csgPolicyExample(initialGross);
+const title = 'La CSG sur le salaire';
+const description =
+  'Deux baisses de CSG sur un même salaire brut. Quel gain sur la paie et quel effet sur le revenu imposable ?';
+const sources = {
+  payroll: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F2302',
+  attal:
+    'https://attalpresident.fr/actualites/gabriel-attal-lci-restos-du-coeur-nouveau-modele-social',
+  salaryProgram: 'https://attalpresident.fr/programme/mesures/droit-au-brut',
+  appel:
+    'https://www.davidsaforcada.fr/_downloads/5b6c66d59b5d2db468bba8669f79bf22',
+  glucksmann:
+    'https://www.dna.fr/elections/2026/11/17/raphael-glucksmann-voter-jean-luc-melenchon-n-a-rien-d-utile-il-perdra-au-second-tour',
+};
+const scenarios = [
+  {
+    key: 'attal',
+    author: 'Gabriel Attal',
+    title: 'Suppression de la CSG salariale',
+    status: 'Déclaration de campagne du 16 novembre 2026',
+    measure: '/mesures/attal-csg-salaires/',
+    source: sources.attal,
+  },
+  {
+    key: 'appel',
+    author: 'L’Appel au Peuple',
+    title: 'Baisse progressive sur deux tranches',
+    status: 'Scénario de faisabilité du parti · septembre 2026',
+    measure: '/mesures/saforcada-reduire-csg-salaires-deux-tranches/',
+    source: sources.appel + '#page=4',
+  },
+] as const;
+---
+
+<Base {title} {description} section="/economie/">
+  <EconomicScenario topic="csg" {title} {description}>
+    <Fragment slot="reference">
+      <span>CSG mensuelle de référence</span>
+      <strong class="scenario-number" id="csg-scenario-reference">
+        {euro(calculated.reference.total)}
+      </strong>
+      <span>Salarié du privé · barème 2026</span>
+    </Fragment>
+
+    <div class="scenario-columns">
+      <section class="scenario-controls" aria-labelledby="csg-scenario-choice">
+        <h2 id="csg-scenario-choice">Votre scénario</h2>
+        <div id="csg-scenario-picker" hidden>
+          <label for="csg-scenario-gross">Salaire brut mensuel</label>
+          <select id="csg-scenario-gross">
+            {csgScenarioSalaries.map((gross) => (
+              <option value={gross}>{euro(gross)} bruts</option>
+            ))}
+          </select>
+        </div>
+        <p>
+          Douze paies identiques, hors primes et compléments. Votre choix reste
+          dans le navigateur.
+        </p>
+        <noscript>
+          <p>Exemple affiché pour un salaire de {euro(initialGross)} bruts.</p>
+        </noscript>
+      </section>
+
+      <section class="scenario-results" aria-labelledby="csg-scenario-results">
+        <h2 id="csg-scenario-results">
+          Gain mensuel avant impôt sur le revenu
+        </h2>
+        <p>Effet mécanique de la baisse de CSG, à salaire brut inchangé.</p>
+        <div id="csg-scenario-rows">
+          {scenarios.map((scenario) => {
+            const relief = calculated[scenario.key];
+            return (
+              <article class="csg-result" data-csg={scenario.key}>
+                <div class="csg-result-header">
+                  <div>
+                    <h3>{scenario.author}</h3>
+                    <p>{scenario.title}</p>
+                  </div>
+                  <strong class="scenario-number" data-csg-gain>
+                    +{euro(relief.total)}
+                  </strong>
+                </div>
+                <svg
+                  class="scenario-track csg-track"
+                  viewBox="0 0 50000 750"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <rect class="csg-track-base" width="50000" height="750" />
+                  <rect data-csg-bar width={relief.total} height="750" />
+                </svg>
+                <p class="csg-taxable">
+                  <strong data-csg-taxable>+{euro(relief.deducted)}</strong> de
+                  revenu imposable par mois si les règles de déductibilité
+                  restent inchangées.
+                </p>
+                <p class="csg-source">
+                  {scenario.status} · <a href={scenario.measure}>Fiche</a> ·{' '}
+                  <a href={scenario.source} rel="noreferrer">
+                    Source originale
+                  </a>
+                </p>
+              </article>
+            );
+          })}
+        </div>
+        <div class="csg-axis" aria-hidden="true">
+          <span>0 €</span>
+          <span>250 €</span>
+          <span>500 €</span>
+        </div>
+        <p id="csg-scenario-announcement" class="sr-only" role="status"></p>
+      </section>
+    </div>
+
+    <aside class="scenario-effect" aria-labelledby="csg-scenario-effect">
+      <h2 id="csg-scenario-effect">Pourquoi le gain après impôt peut varier</h2>
+      <p>
+        Une partie de la CSG est aujourd’hui déductible. Si elle baisse, la
+        déduction diminue et le revenu imposable augmente à règles inchangées.
+        L’impôt supplémentaire éventuel dépend du foyer. Pour L’Appel au Peuple,
+        le gain sur la paie plafonne à 4 000 € bruts dans cet exemple. Le projet
+        prévoit aussi un lissage annuel, utile lorsque la paie varie.
+      </p>
+    </aside>
+
+    <section class="scenario-detail" aria-labelledby="csg-scenario-finance">
+      <h2 id="csg-scenario-finance">Comptes publics et financement</h2>
+      <ul class="csg-budget">
+        <li class="scenario-figure">
+          <h3>Gabriel Attal</h3>
+          <p class="csg-budget-number">Coût de la seule CSG à chiffrer</p>
+          <p>
+            Le{' '}
+            <a href={sources.salaryProgram} rel="noreferrer">
+              Droit au brut
+            </a>
+            annonce 250 € de plus par mois à 2 200 € nets pour un ensemble de
+            baisses de prélèvements. Le compte rendu du 16 novembre annonce
+            jusqu’à 270 € pour ce projet.
+          </p>
+          <p>
+            Les économies annoncées portent notamment sur l’assurance chômage et
+            les indemnités journalières. Le montant dédié à la compensation de
+            la seule CSG reste à établir.
+          </p>
+        </li>
+        <li class="scenario-figure">
+          <h3>L’Appel au Peuple</h3>
+          <p class="csg-budget-number">
+            <strong>76,5 à 88 Md€</strong> sur cinq ans
+          </p>
+          <p>
+            <a href={sources.appel + '#page=6'} rel="noreferrer">
+              Coût provisoire estimé par le parti
+            </a>
+            . L’assiette et le rendement net de la contribution sur certains
+            produits importés restent à établir.
+          </p>
+          <p>
+            Le document prévoit un déploiement progressif ou d’autres ressources
+            si cette contribution est insuffisante.
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="scenario-detail" aria-labelledby="csg-scenario-other">
+      <h2 id="csg-scenario-other">L’annonce de Raphaël Glucksmann</h2>
+      <p>
+        Le candidat annonce 100 € par mois à 2 000 € <strong>nets</strong>
+        et propose de financer la baisse par la fiscalité des grandes
+        successions. Ce repère reprend sa déclaration et porte sur un salaire
+        net. Les deux calculs ci-dessus partent du brut. Pour établir une
+        comparaison au même brut, il faut le barème de baisse de CSG et préciser
+        le traitement de l’impôt et de la prime d’activité.
+      </p>
+      <p>
+        <a href={sources.glucksmann} rel="noreferrer">
+          Entretien du 17 novembre 2026
+        </a>
+        · <a href="/mesures/glucksmann-csg-salaires/">Fiche Polradar</a>
+      </p>
+    </section>
+
+    <details class="scenario-detail">
+      <summary>Sources et méthode du calcul</summary>
+      <p>
+        Le{' '}
+        <a href={sources.payroll} rel="noreferrer">
+          barème 2026 de Service Public
+        </a>
+        fixe, aux salaires illustrés ici, l’assiette à 98,25 % du brut. La CSG
+        se décompose en 6,8 points déductibles et 2,4 points non déductibles. Le
+        calcul arrondit chaque composante au centime.
+      </p>
+      <p>
+        La suppression retire toute la CSG sur ce salaire. Pour L’Appel au
+        Peuple, la baisse est de 50 % sur la fraction de brut jusqu’à 2 500 €,
+        puis de 25 % sur la fraction entre 2 500 € et 4 000 €. Le calcul
+        applique ces proportions aux deux composantes de CSG. La CRDS et les
+        autres cotisations sont inchangées dans les deux exemples.
+      </p>
+    </details>
+    <p>
+      <a href={salaryPage}>Comparer les propositions sur la CSG</a>·{' '}
+      <a href="/economie/simulateurs/#calculer-csg">
+        Calculer la CSG actuelle pour un autre salaire
+      </a>
+    </p>
+  </EconomicScenario>
+</Base>
+
+<script>
+  import { euro } from '../../../lib/csg-paie.mjs';
+  import {
+    csgPolicyExample,
+    csgScenarioSalaries,
+  } from '../../../lib/csg-scenarios.mjs';
+
+  const picker = document.getElementById('csg-scenario-picker');
+  const gross = document.querySelector<HTMLSelectElement>(
+    '#csg-scenario-gross',
+  );
+  const reference = document.getElementById('csg-scenario-reference');
+  const status = document.getElementById('csg-scenario-announcement');
+  const rows = [...document.querySelectorAll<HTMLElement>('[data-csg]')];
+
+  if (picker && gross && reference && status) {
+    gross.addEventListener('change', () => {
+      const salary = Number(gross.value);
+      if (!csgScenarioSalaries.includes(salary)) return;
+      const result = csgPolicyExample(salary);
+      reference.textContent = euro(result.reference.total);
+      for (const row of rows) {
+        const values =
+          row.dataset.csg === 'attal' ? result.attal : result.appel;
+        const gain = row.querySelector('[data-csg-gain]');
+        const taxable = row.querySelector('[data-csg-taxable]');
+        const bar = row.querySelector('[data-csg-bar]');
+        if (gain) gain.textContent = '+' + euro(values.total);
+        if (taxable) taxable.textContent = '+' + euro(values.deducted);
+        bar?.setAttribute('width', String(values.total));
+      }
+      status.textContent =
+        'Pour ' +
+        euro(salary) +
+        ' bruts. Gain avant impôt. Gabriel Attal ' +
+        euro(result.attal.total) +
+        '. L’Appel au Peuple ' +
+        euro(result.appel.total) +
+        '.';
+    });
+    picker.hidden = false;
+  }
+</script>
+
+<style>
+  .csg-result {
+    padding-block: 0.75rem;
+    border-block-start: 1px solid var(--line);
+  }
+  .csg-result-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .csg-result h3,
+  .csg-result p {
+    margin: 0;
+  }
+  .csg-result .scenario-number {
+    font-size: clamp(1.15rem, 3vw, 1.5rem);
+    white-space: nowrap;
+  }
+  .csg-track {
+    display: block;
+    width: 100%;
+    height: 0.64rem;
+    margin-block: 0.5rem;
+    border-radius: 0.2rem;
+    overflow: hidden;
+  }
+  .csg-track-base {
+    fill: currentColor;
+    opacity: 0.12;
+  }
+  .csg-taxable,
+  .csg-source,
+  .csg-axis {
+    font-size: 0.9rem;
+  }
+  .csg-source {
+    color: var(--muted);
+  }
+  .csg-axis {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    color: var(--muted);
+  }
+  .csg-budget {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 0.8rem;
+    padding: 0;
+    list-style: none;
+  }
+  .csg-budget p {
+    margin: 0.55rem 0 0;
+  }
+  .csg-budget-number {
+    color: var(--scenario-teal);
+    font-weight: 720;
+    font-size: clamp(1.05rem, 2.5vw, 1.4rem);
+  }
+</style>

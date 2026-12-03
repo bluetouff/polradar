@@ -6,6 +6,7 @@ import { questions, questionThemes } from '../lib/questions';
 import { positionDivergences } from '../lib/divergence-data';
 import { digitalLawRoot } from '../lib/digital-law.mjs';
 import { maxComparisonCandidates } from '../lib/compare-selection';
+import { economicScenariosPath } from '../lib/economic-scenarios';
 import { sourceCommit } from '../../scripts/release-revision.mjs';
 import '../styles/questions.css';
 
@@ -36,11 +37,18 @@ const positionsByQuestion = new Map(
         chiffres et les sources.
       </p>
     </div>
-    <a href="/divergences/" class="compare-hero-link">
-      <Icon name="exchange" />
-      Carte des divergences
-      <Icon name="arrow" />
-    </a>
+    <nav aria-label="Autres modes de comparaison">
+      <a href="/divergences/" class="compare-hero-link">
+        <Icon name="exchange" />
+        Carte des divergences
+        <Icon name="arrow" />
+      </a>
+      <a href={economicScenariosPath} class="compare-hero-link">
+        <Icon name="fiscalite" />
+        Scénarios économiques
+        <Icon name="arrow" />
+      </a>
+    </nav>
   </header>
   <form
     id="compare-form"
@@ -348,6 +356,11 @@ const positionsByQuestion = new Map(
   }
   .compare-hero > div {
     min-inline-size: 0;
+  }
+  .compare-hero nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
   }
   .compare-hero h1 {
     margin: 0;

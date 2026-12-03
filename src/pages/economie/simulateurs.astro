@@ -4,6 +4,7 @@ import SalaryCalculator from '../../components/SalaryCalculator.astro';
 import Icon from '../../components/Icon.astro';
 import comparison from '../../data/retirement-comparison.json';
 import { retirementUrl } from '../../lib/retirement-comparison.mjs';
+import { economicScenariosPath } from '../../lib/economic-scenarios';
 import {
   everydayToolGroups,
   everydayTools,
@@ -32,6 +33,10 @@ import {
       </p>
     </div>
     <nav aria-label="Catégories des simulateurs">
+      <a href={economicScenariosPath}>
+        <span>Scénarios économiques</span>
+        <Icon name="arrow" />
+      </a>
       {everydayToolGroups.map((panel) => (
         <a href={'#daily-' + panel.id}>
           <span>{panel.label}</span>

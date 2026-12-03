@@ -31,6 +31,26 @@ test('le comparatif montre les règles pour un départ en 2027 après une naissa
   await expect(page.locator('.retirement-row-0').nth(1)).toContainText(
     '170 trimestres',
   );
+  const threshold = page
+    .getByRole('heading', { name: 'Le seuil d’avril 1965' })
+    .locator('..');
+  await expect(threshold).toContainText('170 trimestres');
+  await expect(threshold).toContainText('171 trimestres');
+  const pension = page.getByRole('region', {
+    name: 'Ce que change l’âge choisi',
+  });
+  await expect(pension.locator('meter')).toHaveCount(3);
+  await expect(pension.locator('meter').first()).toHaveAttribute(
+    'value',
+    '1548',
+  );
+  await expect(pension).toContainText('Barème cible prévu à partir de 2031');
+  await expect(
+    pension.getByRole('link', { name: 'Étude Insee du 24 novembre 2026' }),
+  ).toHaveAttribute('href', 'https://www.insee.fr/fr/statistiques/9158612');
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(321);
   const opening = page
     .getByRole('region', { name: 'Âge de départ', exact: true })
     .locator('.retirement-row')

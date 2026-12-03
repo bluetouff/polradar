@@ -1,8 +1,4 @@
-.retirement-title {
-  align-items: center;
-}
 .retirement-download {
-  margin-inline-start: auto;
   gap: 0.6rem;
 }
 .retirement-download small {
@@ -29,7 +25,9 @@
   list-style: none;
 }
 .retirement-cohorts a {
-  display: block;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   padding: 0.45rem 0.62rem;
   border: 1px solid #b4c2be;
   background: #fffdf8;
@@ -212,6 +210,60 @@
   font-size: 0.85rem;
   padding-inline-start: 1rem;
 }
+.retirement-cohort-effect {
+  margin-block: 1.15rem;
+}
+.retirement-cohort-effect h2,
+.retirement-scenario-detail h2 {
+  font-size: 1.15rem;
+}
+.retirement-cohort-effect p,
+.retirement-scenario-detail p {
+  margin-block: 0.4rem 0;
+}
+.retirement-scenario-detail {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-block: 1.25rem;
+}
+.retirement-scenario-detail p + h2 {
+  margin-top: 1.1rem;
+}
+.retirement-pension-bars {
+  display: grid;
+  gap: 0.55rem;
+  margin-block: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.retirement-pension-bars > div {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 0.65rem;
+}
+.retirement-pension-bars dd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0;
+}
+.retirement-pension-bars meter {
+  display: block;
+  width: 100%;
+  height: 0.8rem;
+}
+.retirement-pension-bars meter::-webkit-meter-bar {
+  border: 0;
+  background: #d3e6df;
+}
+.retirement-pension-bars meter::-webkit-meter-optimum-value {
+  background: #21695f;
+}
+.retirement-pension-bars meter::-moz-meter-bar {
+  background: #21695f;
+}
 @media (max-width: 1000px) {
   .retirement-panels {
     grid-template-columns: 1fr;
@@ -222,10 +274,8 @@
   }
 }
 @media (max-width: 620px) {
-  .retirement-download {
-    margin-inline-start: 0;
-  }
-  .retirement-reference-grid {
+  .retirement-reference-grid,
+  .retirement-scenario-detail {
     grid-template-columns: 1fr;
   }
 }

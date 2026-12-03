@@ -156,6 +156,11 @@ const checkLabels = {
       Comparer les candidats sur cette question ↗
     </a>
     {q.related && <a href={q.related.href}>{q.related.label} ↗</a>}
+    {q.id === 'climat-prix-energie' && (
+      <a href="/economie/simulateurs/electricite/">
+        Simuler les propositions sur la facture ↗
+      </a>
+    )}
     {q.id === 'retraites-conditions-depart' && (
       <>
         <a href="/themes/retraites/">
@@ -172,7 +177,12 @@ const checkLabels = {
       </a>
     )}
     {q.id === 'fiscalite-csg-salaires' && (
-      <a href="#reponses">Aller aux réponses ↓</a>
+      <>
+        <a href="/economie/scenarios/csg/">
+          Simuler les propositions sur la CSG ↗
+        </a>
+        <a href="#reponses">Aller aux réponses ↓</a>
+      </>
     )}
     {proofRelations.length > 0 && <a href="#preuves">Dossier de preuves ↓</a>}
   </nav>
