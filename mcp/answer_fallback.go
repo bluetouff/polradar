@@ -47,12 +47,39 @@ func (c *snapshot) answerOfficialVerification(result *documentaryAnswer, questio
 	if result.Intent != "proposition" && result.Intent != "source" ||
 		result.State != "sans-resultat" || len(result.Results) != 0 || result.Absence != nil ||
 		len(people) != 1 || c.contract.major("verifications") != dataMajor ||
-		answerHas(text, "propose", "proposent", "proposition", "propositions", "programme", "programmes") ||
-		!answerHas(text, "chiffre officiel", "chiffres officiels", "statistique officielle", "statistiques officielles", "valeur officielle", "montant officiel") {
+		answerHas(text, "propose", "proposent", "proposition", "propositions", "programme", "programmes") {
 		return
 	}
+	lookup := question
+	explicit := answerHas(text, "chiffre officiel", "chiffres officiels", "statistique officielle", "statistiques officielles", "valeur officielle", "montant officiel")
+	if !explicit {
+		// When the initial route found nothing, a measured quantity can identify
+		// a published claim independently of the words used to ask for its source.
+		// A year or a bare number alone does not establish that claim.
+		quantities := verificationNumbers(question)
+		if len(quantities) == 0 {
+			return
+		}
+		rows, err := c.answerRecords("verifications")
+		if err != nil {
+			return
+		}
+		matched := c.answerVerificationParaphrase(rows, question)
+		if len(matched) != 1 {
+			return
+		}
+		unit := strings.Join(lexicalTokens(matched[0].str("unit")), " ")
+		if unit == "" || !answerHas(strings.Join(lexicalTokens(question), " "), unit) {
+			return
+		}
+		values := verificationNumbers(matched[0].str("claimed") + " " + matched[0].str("observed"))
+		if !slices.ContainsFunc(quantities, func(n string) bool { return slices.Contains(values, n) }) {
+			return
+		}
+		lookup = matched[0].str("id")
+	}
 	fallback := newDocumentaryAnswer("verification")
-	if err := c.answerVerification(&fallback, question); err != nil || fallback.State != "documente" || len(fallback.Results) != 1 {
+	if err := c.answerVerification(&fallback, lookup); err != nil || fallback.State != "documente" || len(fallback.Results) != 1 {
 		return
 	}
 	item := fallback.Results[0]
