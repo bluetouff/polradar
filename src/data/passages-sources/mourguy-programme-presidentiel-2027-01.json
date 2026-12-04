@@ -1,0 +1,51 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.udg.fr/programme-UDG-MOURGUY-election-presidentielle-2027.php",
+  "sha256Original": "2e1fe9a88fd4c691f33150b936106a9dd2e0694c5c3dbf4080205df085639497",
+  "passages": [
+    {
+      "texte": "LE \"NON-CUMUL DES MANDATS\", OBLIGATOIRE",
+      "repere": "Point 1, « Vote blanc et cumul des mandats ». Intertitre sur le non-cumul et paragraphe exposant la proposition.",
+      "fragment": ":~:text=LE%20%22NON-CUMUL%20DES%20MANDATS%22%2C%20OBLIGATOIRE"
+    },
+    {
+      "texte": "Une fois ce vote blanc reconnu, il sera alors juste de proposer une représentation parlementaire à la proportionnelle totale.",
+      "repere": "Point 1, « Vote blanc et cumul des mandats ». Paragraphe sur les conséquences de la reconnaissance du vote blanc.",
+      "fragment": ":~:text=Une%20fois%20ce%20vote%20blanc%20reconnu%2C%20il%20sera%20alors%20juste%20de%20proposer%20une%20repr%C3%A9sentation%20parlementaire%20%C3%A0%20la%20proportionnelle%20totale."
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "mourguy-udg-non-cumul-mandats",
+      "version": 2,
+      "repere": "Point 1, « Vote blanc et cumul des mandats ». Intertitre sur le non-cumul et paragraphe exposant la proposition.",
+      "ancreFiche": "",
+      "fragment": ":~:text=LE%20%22NON-CUMUL%20DES%20MANDATS%22%2C%20OBLIGATOIRE",
+      "empreinte": "be397de5881a5abf324dd6d23e3705f63ff9b439104a6a62670247eb63fc2e23",
+      "termes": ["cumul", "mandats", "non", "obligatoire"]
+    },
+    {
+      "fiche": "mourguy-udg-proportionnelle-totale",
+      "version": 2,
+      "repere": "Point 1, « Vote blanc et cumul des mandats ». Paragraphe sur les conséquences de la reconnaissance du vote blanc.",
+      "ancreFiche": "",
+      "fragment": ":~:text=Une%20fois%20ce%20vote%20blanc%20reconnu%2C%20il%20sera%20alors%20juste%20de%20proposer%20une%20repr%C3%A9sentation%20parlementaire%20%C3%A0%20la%20proportionnelle%20totale.",
+      "empreinte": "a0162d0e08678aa65062a16b66f9f66696cc531a492761c3a25e53b2e852ec5a",
+      "termes": [
+        "alors",
+        "blanc",
+        "fois",
+        "juste",
+        "parlementaire",
+        "proportionnelle",
+        "proposer",
+        "reconnu",
+        "représentation",
+        "sera",
+        "totale",
+        "vote"
+      ]
+    }
+  ]
+}

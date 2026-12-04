@@ -79,7 +79,9 @@ test('la fiche relie les déclarations gouvernementales et le mandat municipal �
     page.getByRole('figure', { name: 'Dettes déclarées' }),
   ).toHaveCount(0);
   await expect(page.locator('main')).toContainText(/610\s681/);
-  await expect(page.locator('main')).toContainText(/rattaché à une date\s+de référence/);
+  await expect(page.locator('main')).toContainText(
+    /rattaché à une date\s+de référence/,
+  );
   await expect(
     page.locator('main a[href*="hatvp.fr"]').first(),
   ).toHaveAttribute('href', /^https:\/\//);

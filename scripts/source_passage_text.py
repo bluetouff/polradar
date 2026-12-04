@@ -10,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 import unicodedata
-from urllib.parse import quote, unquote, urldefrag, urlsplit
+from urllib.parse import quote, unquote, urldefrag, urljoin, urlsplit
 
 WORD = re.compile(r"[^\W_]+", re.UNICODE)
 ID = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
@@ -42,6 +42,7 @@ class Publication(HTMLParser):
         self.pending = []
         self.segments = []
         self.skipped = 0
+        self.canonical = ''
 
     def flush(self):
         value = clean(''.join(self.pending))
@@ -49,10 +50,13 @@ class Publication(HTMLParser):
         if len(words(value)) >= 3:
             context = next((ident for _, _, ident in reversed(self.stack) if ident), '')
             primary = any(tag in ('main', 'article') for tag, _, _ in self.stack)
-            self.segments.append((0, value, context, primary))
+            prose = primary and any(tag in ('p','blockquote') for tag, _, _ in self.stack)
+            self.segments.append((0, value, context, primary, prose))
 
     def handle_starttag(self, tag, attrs):
         at = dict(attrs)
+        if tag=='link' and 'canonical' in (at.get('rel') or '').lower().split() and not self.canonical:
+            self.canonical = at.get('href') or ''
         hidden = tag in SKIP or 'hidden' in at or at.get('aria-hidden') == 'true' or tag == 'head'
         if tag in BLOCK_TAGS or hidden:
             self.flush()
@@ -101,7 +105,7 @@ def pdf_child():
         os.write(1, (json.dumps([i, content], ensure_ascii=False)+'\n').encode())
 
 
-def segments(path, mime):
+def segments(path, mime, document_url=''):
     with path.open('rb') as stream:
         is_pdf = stream.read(5) == b'%PDF-'
     if is_pdf:
@@ -111,7 +115,7 @@ def segments(path, mime):
             if output.tell() > MAX_TEXT * 2:
                 raise ValueError('Texte PDF hors limite')
             output.seek(0)
-            return [(page, clean(part), '', True) for line in output for page,text in [json.loads(line)]
+            return [(page, clean(part), '', True, True) for line in output for page,text in [json.loads(line)]
                     for part in re.split(r'\n[ \t]*\n', text) if len(words(part)) >= 3]
     if mime in ('text/html','application/xhtml+xml'):
         parser = Publication()
@@ -119,10 +123,19 @@ def segments(path, mime):
         charset = re.search(rb'''(?i)<meta\b[^>]{0,500}?charset\s*=\s*["']?([a-z0-9_-]+)''',raw[:4096])
         encoding = charset.group(1).lower() if charset else b'utf-8'
         supported = {b'utf-8':'utf-8-sig',b'utf8':'utf-8-sig',b'windows-1252':'cp1252',b'iso-8859-1':'iso-8859-1'}
-        parser.feed(raw.decode(supported.get(encoding, 'utf-8-sig'), errors='strict'))
+        try:
+            text = raw.decode(supported.get(encoding, 'utf-8-sig'), errors='strict')
+        except UnicodeDecodeError:
+            if charset:
+                raise
+            text = raw.decode('cp1252', errors='strict')
+        parser.feed(text)
         parser.close()
         parser.flush()
-        return parser.segments
+        canonical = urldefrag(urljoin(document_url, parser.canonical)).url
+        identified = bool(parser.canonical and document_url and
+                          unquote(canonical).rstrip('/') == unquote(document_url).rstrip('/'))
+        return [(p, v, a, primary, identified and prose) for p,v,a,primary,prose in parser.segments]
     if mime == 'text/plain':
         return [(0,clean(p),'') for p in re.split(r'\n\s*\n',path.read_text()) if len(words(p))>=3]
     return []
@@ -136,6 +149,7 @@ class Segment:
     tokens: list
     bounds: list
     primary: bool
+    identified: bool
 
 
 def distinct_terms(tokens):
@@ -151,7 +165,8 @@ class SourceText:
                 raise ValueError('Bloc de texte trop volumineux')
             tok = words(text)
             idx = len(self.blocks)
-            self.blocks.append(Segment(page,text,anchor,tok,[m.span() for m in WORD.finditer(text)],bool(flags and flags[0])))
+            self.blocks.append(Segment(page,text,anchor,tok,[m.span() for m in WORD.finditer(text)],
+                                       bool(flags and flags[0]), bool(len(flags)>1 and flags[1])))
             for term in set(tok):
                 self.postings[term].append(idx)
         self.size = sum(len(b.tokens) for b in self.blocks)
@@ -280,7 +295,7 @@ class SourceText:
                 continue
             observed = distinct_terms(block.tokens)
             overlap = observed & terms
-            if len(overlap)<2 and not block.primary or len(observed & subjects)<3:
+            if not block.identified and (len(overlap)<2 and not block.primary or len(observed & subjects)<3):
                 continue
             for start in range(0,len(block.tokens),MAX_MATCH_WORDS):
                 end=min(start+MAX_MATCH_WORDS,len(block.tokens))
@@ -290,7 +305,8 @@ class SourceText:
                 # page can establish document-level provenance independently
                 # of a translated or editorial title. Never bind this fallback
                 # to a specific claim on a fiche.
-                if end-start>=8 and len(window & subjects)>=3 and (window & overlap or block.primary):
+                matched = len(window & subjects)>=3 and (window & overlap or block.primary)
+                if end-start>=8 and (matched or block.identified and len(distinct_terms(window))>=7):
                     ranked.append((-score,i,start,end))
         seen=set()
         for _,i,start,end in sorted(ranked):
@@ -321,7 +337,7 @@ def extract_documents(docs, cache, output, report, stored, cache_paths, write_js
                 reason='support-sans-transcription-verifiee'
             else:
                 try:
-                    index=SourceText(segments(cache_paths(cache,url)[1],info['mime']))
+                    index=SourceText(segments(cache_paths(cache,url)[1],info['mime'],info.get('resolved') or url))
                     reason='aucune-correspondance-litterale'
                 except (ValueError,OSError,subprocess.SubprocessError,RecursionError):
                     reason='extraction-indisponible'

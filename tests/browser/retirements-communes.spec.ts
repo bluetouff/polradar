@@ -209,13 +209,11 @@ test('les propositions et leurs chiffres sourcés restent accessibles au clavier
       await expect(row).toContainText(age);
       await expect(row).toContainText(durationOrCondition);
       if (author === 'Anasse Kazib') {
-        const hardship = row
-          .locator('dl > div')
-          .filter({
-            has: page.getByText('Âge pour les métiers pénibles', {
-              exact: true,
-            }),
-          });
+        const hardship = row.locator('dl > div').filter({
+          has: page.getByText('Âge pour les métiers pénibles', {
+            exact: true,
+          }),
+        });
         await expect(hardship).toContainText('55 ans');
       }
       await expect(

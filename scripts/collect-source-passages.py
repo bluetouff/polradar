@@ -2,7 +2,7 @@
 import argparse
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 import hashlib
 import importlib.util
 import json
@@ -66,7 +66,7 @@ def cache_paths(cache, url):
 def input_digest(doc):
     # A new fiche version, edited locator or replacement document needs a
     # fresh match even when the publisher kept the same address.
-    raw = json.dumps(doc, sort_keys=True, ensure_ascii=False, separators=(',', ':'))
+    raw = json.dumps([1,doc], sort_keys=True, ensure_ascii=False, separators=(',', ':'))
     return digest(raw.encode())
 
 

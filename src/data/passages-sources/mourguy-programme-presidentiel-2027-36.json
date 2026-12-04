@@ -1,0 +1,48 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.udg.fr/programme-UDG-MOURGUY-election-presidentielle-2027.php",
+  "sha256Original": "2e1fe9a88fd4c691f33150b936106a9dd2e0694c5c3dbf4080205df085639497",
+  "passages": [
+    {
+      "texte": "une Commission Nationale des prix et des marges",
+      "repere": "Point 36, « Agriculture ». Après le passage sur la rémunération des exploitants, proposition de commission.",
+      "fragment": ":~:text=une%20Commission%20Nationale%20des%20prix%20et%20des%20marges"
+    },
+    {
+      "texte": "Seule une politique avec des accords préférentiels avec les pays du Sud pourra améliorer cette situation.",
+      "repere": "Point 36, « Agriculture ». Paragraphe opposant l’évolution des revenus des producteurs au Sud et au Nord.",
+      "fragment": ":~:text=Seule%20une%20politique%20avec%20des%20accords%20pr%C3%A9f%C3%A9rentiels%20avec%20les%20pays%20du%20Sud%20pourra%20am%C3%A9liorer%20cette%20situation."
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "mourguy-udg-commission-nationale-prix-marges-agricoles",
+      "version": 1,
+      "repere": "Point 36, « Agriculture ». Après le passage sur la rémunération des exploitants, proposition de commission.",
+      "ancreFiche": "",
+      "fragment": ":~:text=une%20Commission%20Nationale%20des%20prix%20et%20des%20marges",
+      "empreinte": "650b2004c428088230e7a15a741cff2de5e406215fa245baa7864acdda84b01e",
+      "termes": ["commission", "marges", "nationale", "prix"]
+    },
+    {
+      "fiche": "mourguy-udg-accords-agricoles-preferentiels-pays-du-sud",
+      "version": 1,
+      "repere": "Point 36, « Agriculture ». Paragraphe opposant l’évolution des revenus des producteurs au Sud et au Nord.",
+      "ancreFiche": "",
+      "fragment": ":~:text=Seule%20une%20politique%20avec%20des%20accords%20pr%C3%A9f%C3%A9rentiels%20avec%20les%20pays%20du%20Sud%20pourra%20am%C3%A9liorer%20cette%20situation.",
+      "empreinte": "7a424b60d5376288c106bbedd097902cdf702531ede812d0780036225cec5adb",
+      "termes": [
+        "accords",
+        "améliorer",
+        "pays",
+        "politique",
+        "pourra",
+        "préférentiels",
+        "seule",
+        "situation",
+        "sud"
+      ]
+    }
+  ]
+}

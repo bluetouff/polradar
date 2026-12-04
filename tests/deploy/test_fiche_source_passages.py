@@ -2,6 +2,7 @@ import datetime
 from pathlib import Path
 import runpy
 import sys
+import tempfile
 import unittest
 
 SCRIPTS = Path(__file__).resolve().parents[2] / 'scripts'
@@ -13,6 +14,16 @@ build = runpy.run_path(str(SCRIPTS / 'build-search-passages.py'))
 
 
 class FicheSourcePassages(unittest.TestCase):
+    def test_undecorated_western_html_and_canonical_paragraph(self):
+        body = '<html><head><link rel="canonical" href="/bulletin"></head><main><p>Le registre précise les conditions et les exceptions applicables à la récolte de l’année précédente.</p></main></html>'
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'source.html'
+            path.write_bytes(body.encode('cp1252'))
+            def excerpts(url):
+                src=passages.SourceText(passages.segments(path,'text/html',url))
+                return list(src.document_excerpts('Bulletin',[dict(title='Bilan trimestriel')]))
+            self.assertIn('récolte',excerpts('https://example.org/bulletin')[0]['texte'])
+            self.assertEqual(excerpts('https://example.org/autre'),[])
     def test_fragment_needs_one_occurrence_and_its_context(self):
         body = 'La salicorne mesure dix centimètres sauf en hiver.'
         blocks = [(1, 'Nord. '+body, ''), (2, 'Sud. '+body, '')]
@@ -58,7 +69,7 @@ class FicheSourcePassages(unittest.TestCase):
                                         ({(key[0],key[1],1,*key[3:]):match},['texte-editorial'])]:
             emitted=[]
             counts=build['measure_passages'](corpus,src,rows,lambda *a,**kw:emitted.append((a,kw)))
-            self.assertEqual(counts,(1,1))
+            self.assertEqual(counts,({'registre'},1))
             self.assertEqual([a[1] for a, _ in emitted],expected_natures)
             self.assertEqual(emitted[-1][1]['binding']['version'],'v2')
             self.assertEqual(emitted[-1][0][2], 'Rive ouest')
