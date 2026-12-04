@@ -41,6 +41,7 @@ func decodeAnswerArgs(body []byte) (answerArgs, error) {
 		"mode": &args.Mode, "format": &args.Format, "offset": &args.Offset,
 		"question": &args.Question, "expectedRevision": &args.ExpectedRevision, "constraints": &args.Constraints,
 		"requests": &args.Requests, "cursor": &args.Cursor,
+		"language": &args.Language, "include": &args.Include,
 	})
 	if err != nil {
 		return args, err

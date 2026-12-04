@@ -1,13 +1,48 @@
-// TTC cents per MWh from the CRE residential Base CSV, row starting 01/08/2026.
-// The regulator's reference volumes (2.2 and 4.0 MWh) are examples, not forecasts.
-export const electricityProfiles = [
-  { kva: 6, referenceKwh: 2200, centsPerMwh: 20010 },
-  { kva: 9, referenceKwh: 4000, centsPerMwh: 19850 },
+// TTC cents per MWh and per year from the CRE Base CSV, starting 01/08/2026.
+export const electricityCaseProfiles = [
+  {
+    kva: 6,
+    referenceKwh: 2200,
+    centsPerMwh: 20010,
+    annualSubscriptionCents: 19081,
+  },
+  {
+    kva: 9,
+    referenceKwh: 4000,
+    centsPerMwh: 19850,
+    annualSubscriptionCents: 23984,
+  },
 ];
+export const electricityProfiles = [
+  ...electricityCaseProfiles,
+  { kva: 3, centsPerMwh: 20010, annualSubscriptionCents: 14576 },
+  { kva: 12, centsPerMwh: 19850, annualSubscriptionCents: 28686 },
+  { kva: 15, centsPerMwh: 19850, annualSubscriptionCents: 33057 },
+];
+// The HC/HP CRE export provides the annual subscription with additional decimals.
+// Its fixed part is rounded once to the cent, before adding it to the variable part.
+export const electricityPeakOffPeakProfiles = [
+  [3, 14576],
+  [6, 19081],
+  [9, 23984],
+  [12, 28686],
+  [15, 33057],
+  [18, 37580],
+  [24, 47316],
+  [30, 56143],
+  [36, 65069],
+].map(([kva, annualSubscriptionCents]) => ({
+  kva,
+  annualSubscriptionCents,
+  centsPerMwh: 21420,
+  offPeakCentsPerMwh: 15890,
+}));
 export const electricitySources = {
   tariffs:
     'https://www.cre.fr/documents/open-data/historique-des-tarifs-reglementes-de-vente-delectricite-pour-les-consommateurs-residentiels.html',
   csv: 'https://www.cre.fr/fileadmin/Documents/Open_data/Marches_de_detail/Option_Base.csv',
+  peakOffPeakCsv:
+    'https://www.cre.fr/fileadmin/Documents/Open_data/Marches_de_detail/Option_HPHC.csv',
   profiles:
     'https://www.cre.fr/fileadmin/Documents/Rapports_et_etudes/2026/Rapport_Coherence_des_offres_2026.pdf',
   vat: 'https://entreprendre.service-public.gouv.fr/vosdroits/F37826',
@@ -83,12 +118,43 @@ export function electricityRate(profile, policy) {
   };
 }
 
-function roundPrice(numerator, denominator) {
-  return Math.floor((numerator + denominator / 2) / denominator);
+export function electricityCombinedRate(profile) {
+  const [excisePolicy, , vatPolicy] = electricityPolicies;
+  const exciseRate = electricityRate(profile, excisePolicy);
+  const referenceVatFactor = 1000 + standardVatPermille;
+  return {
+    reference: exciseRate.reference * referenceVatFactor,
+    full: exciseRate.full * (1000 + vatPolicy.vatPermille),
+    denominator: exciseRate.denominator * referenceVatFactor,
+  };
 }
 
-export function electricityComparison(kva, kwh, transmission = 100) {
-  const profile = electricityProfiles.find((p) => p.kva === kva);
+function electricityAmount(volumes, selectRate, transmission) {
+  let total = 0n;
+  let denominator = 1n;
+  for (const { volume, centsPerMwh } of volumes) {
+    const rate = selectRate({ centsPerMwh });
+    total +=
+      BigInt(volume) *
+      (BigInt(rate.reference) * BigInt(100 - transmission) +
+        BigInt(rate.full) * BigInt(transmission));
+    denominator = BigInt(rate.denominator) * 100n;
+  }
+  return Number((total + denominator / 2n) / denominator);
+}
+
+export function electricityComparison(
+  kva,
+  kwh,
+  transmission = 100,
+  {
+    offPeakKwh = /** @type {number | null} */ (null),
+    includeSubscription = false,
+  } = {},
+) {
+  const profiles =
+    offPeakKwh === null ? electricityProfiles : electricityPeakOffPeakProfiles;
+  const profile = profiles.find((p) => p.kva === kva);
   if (
     !profile ||
     !Number.isSafeInteger(kwh) ||
@@ -96,40 +162,59 @@ export function electricityComparison(kva, kwh, transmission = 100) {
     kwh > maxAnnualKwh ||
     !Number.isInteger(transmission) ||
     transmission < 0 ||
-    transmission > 100
+    transmission > 100 ||
+    (offPeakKwh !== null &&
+      (!Number.isSafeInteger(offPeakKwh) || offPeakKwh < 0 || offPeakKwh > kwh))
   )
     return null;
-  const current = roundPrice(kwh * profile.centsPerMwh, 1000);
+  const volumes = [
+    { volume: kwh - (offPeakKwh ?? 0), centsPerMwh: profile.centsPerMwh },
+  ];
+  if (offPeakKwh !== null && 'offPeakCentsPerMwh' in profile)
+    volumes.push({
+      volume: offPeakKwh,
+      centsPerMwh: profile.offPeakCentsPerMwh,
+    });
+  const subscription = includeSubscription
+    ? profile.annualSubscriptionCents
+    : 0;
+  const current =
+    electricityAmount(volumes, electricityCombinedRate, 0) + subscription;
   const alternatives = electricityPolicies.map((policy) => {
-    const rate = electricityRate(profile, policy);
     // At partial transmission, round the hypothetical bill before showing the gap.
-    const amount = roundPrice(
-      kwh * (rate.reference * (100 - transmission) + rate.full * transmission),
-      rate.denominator * 100,
-    );
+    const rate = (profile) => electricityRate(profile, policy);
+    const amount =
+      electricityAmount(volumes, rate, transmission) + subscription;
     return {
       measure: policy.measure,
       amount,
       difference: current - amount,
-      fullDifference: current - roundPrice(kwh * rate.full, rate.denominator),
+      fullDifference:
+        current - electricityAmount(volumes, rate, 100) - subscription,
     };
   });
-  return { current, alternatives };
+  const combined =
+    electricityAmount(volumes, electricityCombinedRate, transmission) +
+    subscription;
+  return {
+    current,
+    subscription,
+    alternatives,
+    combined,
+    combinedDifference: current - combined,
+  };
 }
 
 export function electricityMixedExample() {
-  const profile = electricityProfiles[0];
+  const profile = electricityCaseProfiles[0];
   const kwh = profile.referenceKwh;
-  const [excisePolicy, , vatPolicy] = electricityPolicies;
-  const { current, alternatives } = electricityComparison(profile.kva, kwh);
-  const rate = electricityRate(profile, excisePolicy);
-  const combined = roundPrice(
-    kwh * rate.full * (1000 + vatPolicy.vatPermille),
-    rate.denominator * (1000 + standardVatPermille),
+  const { combinedDifference, alternatives } = electricityComparison(
+    profile.kva,
+    kwh,
   );
   return {
     kwh,
-    combinedDifference: current - combined,
+    combinedDifference,
     separateDifferences:
       alternatives[0].fullDifference + alternatives[2].fullDifference,
   };

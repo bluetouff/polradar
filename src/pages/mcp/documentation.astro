@@ -67,7 +67,7 @@ const steps = [
       </ol>
     </section>
     <section class="dev-note" aria-labelledby="reponse">
-      <h2 id="reponse">Poser une question en français</h2>
+      <h2 id="reponse">Poser une question documentaire</h2>
       <p>
         Avec le service 1.6, <code>polradar_answer</code> prend une
         <code>question</code> de 300 caractères au maximum et un
@@ -99,6 +99,28 @@ const steps = [
         site. Chaque identifiant conserve son rang et son état dans la réponse.
         En cas d’erreur d’appel, <code>_meta["polradar.fr/erreur"]</code>{' '}
         indique le code et l’action de reprise.
+      </p>
+      <p>
+        Si le schéma annonce <code>language</code>, utilisez <code>en</code>{' '}
+        pour une question en anglais. Le champ <code>presentation</code> fournit
+        une aide de lecture en anglais. Les titres, citations et repères des
+        pièces conservent leur texte original.
+      </p>
+      <p>
+        Dans <code>polradar_donnees</code>, l’option <code>reads</code> regroupe
+        des lectures exactes de plusieurs collections. Utilisez{' '}
+        <code>mesures</code> pour une fiche, <code>catalogue</code> pour une
+        notice ou <code>preuves</code> pour les faits et passages d’une fiche.
+        Donnez <code>version</code> quand vous citez une version historique et
+        <code>expectedRevision</code> pour conserver l’édition de la recherche.
+        Chaque lecture indique son propre état.
+      </p>
+      <p>
+        Dans une question simple,{' '}
+        <code>include: ["funding", "currentLaw"]</code>
+        ajoute deux volets. Le financement part des versions trouvées. Le droit
+        en vigueur reprend les textes reliés à la question documentée. Si un
+        volet manque de pièces, son état l’indique.
       </p>
       <p>
         Demandez en une fois la date annoncée d’un événement et la date de
@@ -165,13 +187,20 @@ const steps = [
         et les deux numéros. <code>historiqueVersions</code> indique les champs
         modifiés. Les sources de chaque version figurent dans les résultats.
       </p>
+      <p>
+        Pour examiner un écart, comparez deux identifiants de document. Par
+        exemple, <code>lci-restos-debat-16-novembre</code> et{' '}
+        <code>attal-programme-droit-au-brut</code> permettent de distinguer le
+        gain maximal du gain au salaire médian.
+      </p>
     </section>
     <section class="dev-note" aria-labelledby="scenario-mcp">
       <h2 id="scenario-mcp">Calculer un scénario économique</h2>
       <p>
-        <code>polradar_scenario</code> (service 1.7) propose les
+        <code>polradar_scenario</code> propose les
         <a href="/economie/scenarios/">scénarios publiés</a> sur l’électricité,
-        la CSG et les retraites. Passez la <code>revisionDuSite</code> en
+        la CSG, les retraites et l’impôt sur le revenu. Passez la{' '}
+        <code>revisionDuSite</code> en
         <code>expectedRevision</code> pour conserver la même édition.
       </p>
       <ul>
@@ -182,6 +211,13 @@ const steps = [
           <code>budget-annonce</code> lit le chiffrage d’Équinoxe.
         </li>
         <li>
+          Renseignez <code>consommationHeuresCreusesKwh</code> pour le tarif
+          heures pleines et heures creuses. <code>inclureAbonnement</code>
+          ajoute la part fixe au tarif de référence. Le mode
+          <code>combinaison</code> illustre l’effet cumulé de l’accise et de la
+          TVA sur une assiette commune.
+        </li>
+        <li>
           CSG avec <code>scenario: "csg"</code> et par exemple
           <code>salaireBrutMensuelCentimes: 200000</code>. Le résultat donne
           l’effet mécanique avant impôt et la variation du revenu imposable.
@@ -190,6 +226,11 @@ const steps = [
           Retraites avec <code>scenario: "retraites"</code> et
           <code>cohortes: ["1963-mars-1965", "1965-avril"]</code>. Consultez les
           conditions et le calendrier d’application avant de citer.
+        </li>
+        <li>
+          Impôt sur le revenu avec <code>scenario: "impot-revenu"</code> et
+          <code>revenuNetImposableAnnuelEuros</code>. Le calcul applique le
+          barème 2026 aux revenus de 2025 pour une personne seule avec une part.
         </li>
       </ul>
     </section>

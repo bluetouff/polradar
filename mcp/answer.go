@@ -28,6 +28,8 @@ type answerArgs struct {
 	Constraints      *answerConstraints `json:"constraints,omitempty" jsonschema:"Contraintes structurées sur les résultats et leurs preuves."`
 	Requests         []answerRequest    `json:"requests,omitempty" jsonschema:"Deux à quatre questions indépendantes. Remplace question; mode et contraintes se renseignent par volet."`
 	Cursor           string             `json:"cursor,omitempty" jsonschema:"En mode recherche, debut demande un curseur. Continuez avec couverture.curseurSuivant et les mêmes paramètres, sans offset."`
+	Language         string             `json:"language,omitempty" jsonschema:"Set en for English questions and reading guidance; fr is the default. Sources remain in their original language."`
+	Include          []string           `json:"include,omitempty" jsonschema:"Ajouter funding et/ou currentLaw aux pièces documentaires. Sans pagination ni requests."`
 }
 
 type answerSource struct {
@@ -112,6 +114,7 @@ type answerCoverage struct {
 type documentaryAnswer struct {
 	HistoryAt       *answerHistoryAtDate            `json:"historiqueDate,omitempty"`
 	HistoryVersions *answerHistoryVersionComparison `json:"historiqueVersions,omitempty"`
+	Presentation    *englishAnswerPresentation      `json:"presentation,omitempty"`
 	State           string                          `json:"etat"`
 	Intent          string                          `json:"intention"`
 	Title           string                          `json:"titre"`
@@ -180,6 +183,12 @@ func newAnswerItem(id, title, url string) answerItem {
 }
 
 func validateAnswerArgs(a answerArgs) error {
+	if a.Language != "" && a.Language != "fr" && a.Language != "en" {
+		return errFilter
+	}
+	if a.Include != nil && !validAnswerInclude(a) {
+		return errFilter
+	}
 	if a.Requests != nil {
 		return validateAnswerBatch(a)
 	}
@@ -385,7 +394,8 @@ func (c *snapshot) answerContext(ctx context.Context, a answerArgs) (any, bool, 
 		return nil, false, err
 	}
 	if len(a.Requests) != 0 {
-		return c.answerBatch(ctx, a)
+		result, empty, err := c.answerBatch(ctx, a)
+		return presentAnswer(result, empty, err, a.Language)
 	}
 	offset := a.Offset
 	if a.Cursor != "" && a.Cursor != "debut" {
@@ -395,6 +405,27 @@ func (c *snapshot) answerContext(ctx context.Context, a answerArgs) (any, bool, 
 			return nil, false, err
 		}
 	}
+	resolved := a
+	if _, exact := c.catalogueQuestion(strings.TrimSpace(a.Question)); !exact {
+		if resolved.Language == "" && isEnglishQuestion(a.Question) {
+			resolved.Language = "en"
+		}
+		if resolved.Language == "en" {
+			resolved.Question = englishQuestion(a.Question)
+		}
+	}
+	value, empty, err := c.answerQuestionContext(ctx, resolved, offset)
+	if result, ok := value.(documentaryAnswer); ok && len(a.Include) != 0 {
+		value, empty, err = c.answerIncluded(ctx, resolved, result)
+	}
+	if result, ok := value.(documentaryAnswer); ok && a.Cursor != "" && result.Coverage.Next != nil {
+		result.Coverage.NextCursor = c.encodeAnswerCursor(a, *result.Coverage.Next)
+		value = result
+	}
+	return presentAnswer(value, empty, err, resolved.Language)
+}
+
+func (c *snapshot) answerQuestionContext(ctx context.Context, a answerArgs, offset int) (any, bool, error) {
 	subject := strings.TrimSpace(a.Question)
 	navigation := navigateToDocument.FindStringSubmatch(subject)
 	if navigation != nil {
@@ -405,12 +436,12 @@ func (c *snapshot) answerContext(ctx context.Context, a answerArgs) (any, bool, 
 		if err != nil {
 			return nil, false, err
 		}
-		if a.Cursor != "" && result.Coverage.Next != nil {
-			result.Coverage.NextCursor = c.encodeAnswerCursor(a, *result.Coverage.Next)
-		}
 		return finalizeAnswer(result, a.Format)
 	}
 	text := normalize(a.Question)
+	if result, handled := c.answerDocumentDivergences(a, text); handled {
+		return finalizeAnswer(result, a.Format)
+	}
 	if a.Constraints != nil && (a.Constraints.hasFilters() || a.Constraints.Edition != "") {
 		people, topic := c.answerCandidates(text)
 		intent := answerIntent(text, people, strings.ToUpper(answerBallot.FindString(a.Question)))

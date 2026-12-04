@@ -14,27 +14,36 @@ const economicScenarioExport = "/api/scenarios-economiques.json"
 const scenarioParametersMode = "parametres"
 const csgMaxGrossCents int64 = 1_602_000
 const retirementScenarioResultLimit = 7
+const electricityCombinationMode = "combinaison"
+const electricityMaxAnnualKwh int64 = 1_000_000
+
+var electricityPowers = [...]int64{3, 6, 9, 12, 15, 18, 24, 30, 36}
 
 const (
 	electricityScenarioPage = "/economie/simulateurs/electricite/"
 	csgScenarioPage         = "/economie/scenarios/csg/"
 	retirementScenarioPage  = "/comparer/retraites/"
+	incomeTaxScenarioPage   = "/economie/scenarios/impot-revenu/"
 )
 
 type economicScenarioArgs struct {
-	Scenario         string   `json:"scenario" jsonschema:"Scénario : electricite, csg ou retraites."`
-	KVA              *int64   `json:"puissanceKva,omitempty" jsonschema:"Électricité : puissance du contrat, 6 ou 9 kVA."`
-	KWh              *int64   `json:"consommationKwh,omitempty" jsonschema:"Électricité : consommation annuelle entière, de 0 à 1000000 kWh."`
-	Transmission     *int64   `json:"transmissionPourcent,omitempty" jsonschema:"Électricité : part de la baisse de taxe transmise, de 0 à 100 %."`
-	GrossCents       *int64   `json:"salaireBrutMensuelCentimes,omitempty" jsonschema:"CSG : salaire mensuel brut en centimes, sur douze paies identiques."`
-	Cohorts          []string `json:"cohortes,omitempty" jsonschema:"Retraites : un ou deux identifiants de cohorte publiés par le comparateur."`
-	Candidate        string   `json:"candidat,omitempty" jsonschema:"Retraites : identifiant d’une candidature parmi les positions publiées par le comparateur. Exclusif avec candidats."`
-	Candidates       []string `json:"candidats,omitempty" jsonschema:"Retraites : un ou deux identifiants de candidatures. Exclusif avec candidat."`
-	Mode             string   `json:"mode,omitempty" jsonschema:"calcul par défaut. parametres décrit le scénario sans données personnelles. budget-annonce donne le chiffrage 2027 d’Équinoxe."`
-	ExpectedRevision string   `json:"expectedRevision,omitempty" jsonschema:"Révision du site attendue, si connue."`
-	births           []string
-	referenceYear    string
-	departureYear    string
+	Scenario            string   `json:"scenario" jsonschema:"Scénario : electricite, csg, retraites ou impot-revenu."`
+	KVA                 *int64   `json:"puissanceKva,omitempty" jsonschema:"Électricité : puissance souscrite, dans les puissances publiées pour l’option tarifaire."`
+	KWh                 *int64   `json:"consommationKwh,omitempty" jsonschema:"Électricité : consommation annuelle entière, de 0 à 1000000 kWh."`
+	OffPeakKWh          *int64   `json:"consommationHeuresCreusesKwh,omitempty" jsonschema:"Électricité : kWh annuels en heures creuses compris dans consommationKwh. Si renseigné, sélectionne l’option Heures pleines/Heures creuses."`
+	IncludeSubscription *bool    `json:"inclureAbonnement,omitempty" jsonschema:"Électricité : ajouter l’abonnement annuel TTC de référence, identique avant et après la baisse simulée."`
+	Transmission        *int64   `json:"transmissionPourcent,omitempty" jsonschema:"Électricité : part de la baisse de taxe transmise, de 0 à 100 %."`
+	GrossCents          *int64   `json:"salaireBrutMensuelCentimes,omitempty" jsonschema:"CSG : salaire mensuel brut en centimes, sur douze paies identiques."`
+	IncomeEuros         *int64   `json:"revenuNetImposableAnnuelEuros,omitempty" jsonschema:"Impôt sur le revenu : revenu net imposable annuel en euros entiers, pour une personne seule avec une part."`
+	IncomeYear          *int64   `json:"anneeRevenus,omitempty" jsonschema:"Impôt sur le revenu : année des revenus, 2025 si omise."`
+	Cohorts             []string `json:"cohortes,omitempty" jsonschema:"Retraites : un ou deux identifiants de cohorte publiés par le comparateur."`
+	Candidate           string   `json:"candidat,omitempty" jsonschema:"Retraites : identifiant d’une candidature parmi les positions publiées par le comparateur. Exclusif avec candidats."`
+	Candidates          []string `json:"candidats,omitempty" jsonschema:"Retraites : un ou deux identifiants de candidatures. Exclusif avec candidat."`
+	Mode                string   `json:"mode,omitempty" jsonschema:"calcul par défaut. parametres décrit les entrées. Pour l’électricité, combinaison mêle deux mesures à titre illustratif et budget-annonce donne le chiffrage 2027 d’Équinoxe."`
+	ExpectedRevision    string   `json:"expectedRevision,omitempty" jsonschema:"Révision du site attendue, si connue."`
+	births              []string
+	referenceYear       string
+	departureYear       string
 }
 
 type economicScenarioData struct {
@@ -43,12 +52,26 @@ type economicScenarioData struct {
 	Electricite  electricityScenarioData
 	CSG          csgScenarioData
 	Retraites    retirementScenarioData
+	IncomeTax    *incomeTaxScenarioData `json:"impotRevenu"`
 }
 
 type electricityScenarioRate struct {
 	Reference   int64
 	Full        int64
 	Denominator int64
+}
+
+type electricityScenarioPrices struct {
+	CentsPerMwh  int64
+	Rates        []electricityScenarioRate
+	CombinedRate *electricityScenarioRate
+}
+
+type electricityScenarioProfile struct {
+	electricityScenarioPrices
+	KVA                     int64
+	AnnualSubscriptionCents *int64
+	OffPeak                 *electricityScenarioPrices
 }
 
 type scenarioProof struct {
@@ -63,23 +86,21 @@ func (p scenarioProof) citation() answerSource {
 }
 
 type electricityScenarioData struct {
-	Date         string
-	MaxAnnualKwh int64
-	Tariff       string
-	LegalSources struct{ VAT, Excise string }
-	Budget       struct {
+	Date              string
+	MaxAnnualKwh      int64
+	Tariff            string
+	PeakOffPeakTariff string
+	LegalSources      struct{ VAT, Excise string }
+	Budget            struct {
 		Author        string
 		Year          int
 		GrossBillions float64
 		NetBillions   float64
 		Source        string
 	}
-	Profiles []struct {
-		KVA         int64
-		CentsPerMwh int64
-		Rates       []electricityScenarioRate
-	}
-	Policies []struct {
+	Profiles            []electricityScenarioProfile
+	PeakOffPeakProfiles []electricityScenarioProfile
+	Policies            []struct {
 		scenarioProof
 		Author    string
 		Measure   string
@@ -182,11 +203,12 @@ type retirementScenarioTarget struct {
 
 func (a economicScenarioArgs) valid() bool {
 	if a.ExpectedRevision != "" && !commitID.MatchString(a.ExpectedRevision) ||
-		a.Mode != "" && a.Mode != "calcul" && a.Mode != "budget-annonce" && a.Mode != scenarioParametersMode {
+		a.Mode != "" && a.Mode != "calcul" && a.Mode != "budget-annonce" && a.Mode != scenarioParametersMode && a.Mode != electricityCombinationMode {
 		return false
 	}
-	if a.KVA != nil && *a.KVA != 6 && *a.KVA != 9 ||
-		a.KWh != nil && (*a.KWh < 0 || *a.KWh > 1_000_000) ||
+	if a.KVA != nil && !slices.Contains(electricityPowers[:], *a.KVA) ||
+		a.KWh != nil && (*a.KWh < 0 || *a.KWh > electricityMaxAnnualKwh) ||
+		a.OffPeakKWh != nil && (*a.OffPeakKWh < 0 || *a.OffPeakKWh > electricityMaxAnnualKwh || a.KWh != nil && *a.OffPeakKWh > *a.KWh) ||
 		a.Transmission != nil && (*a.Transmission < 0 || *a.Transmission > 100) {
 		return false
 	}
@@ -206,19 +228,25 @@ func (a economicScenarioArgs) valid() bool {
 			return false
 		}
 	}
-	electricityInputs := a.KVA != nil || a.KWh != nil || a.Transmission != nil
+	electricityInputs := a.KVA != nil || a.KWh != nil || a.Transmission != nil || a.OffPeakKWh != nil || a.IncludeSubscription != nil
+	incomeTaxInputs := a.IncomeEuros != nil || a.IncomeYear != nil
 	retirementInputs := len(a.Cohorts) != 0 || len(a.Candidates) != 0 || a.Candidate != ""
-	if a.Mode == scenarioParametersMode && (electricityInputs || a.GrossCents != nil || retirementInputs) {
+	if a.Mode == scenarioParametersMode && (electricityInputs || a.GrossCents != nil || retirementInputs || incomeTaxInputs) {
 		return false
 	}
 	switch a.Scenario {
 	case "electricite":
-		return a.GrossCents == nil && !retirementInputs &&
+		return a.GrossCents == nil && !retirementInputs && !incomeTaxInputs &&
 			(a.Mode != "budget-annonce" || !electricityInputs)
 	case "csg":
-		return !electricityInputs && !retirementInputs && a.Mode != "budget-annonce"
+		return !electricityInputs && !retirementInputs && !incomeTaxInputs && a.Mode != "budget-annonce" && a.Mode != electricityCombinationMode
 	case "retraites":
-		return !electricityInputs && a.GrossCents == nil && a.Mode != "budget-annonce"
+		return !electricityInputs && a.GrossCents == nil && !incomeTaxInputs && a.Mode != "budget-annonce" && a.Mode != electricityCombinationMode
+	case "impot-revenu":
+		return !electricityInputs && !retirementInputs && a.GrossCents == nil &&
+			a.Mode != "budget-annonce" && a.Mode != electricityCombinationMode &&
+			(a.IncomeEuros == nil || *a.IncomeEuros >= 0 && *a.IncomeEuros <= incomeTaxScenarioLimit) &&
+			(a.IncomeYear == nil || *a.IncomeYear >= 1900 && *a.IncomeYear <= 2099)
 	default:
 		return false
 	}
@@ -240,6 +268,10 @@ func economicScenarioAnswer(scenario string) documentaryAnswer {
 		result.Title = "Retraites par génération"
 		result.Coverage.Scope = "Cas général du régime général · âge légal, trimestres et annulation de la décote"
 		page = retirementScenarioPage
+	case "impot-revenu":
+		result.Title = "Impôt sur le revenu selon trois barèmes"
+		result.Coverage.Scope = "Personne seule avec une part fiscale · revenu net imposable · hors crédits et réductions"
+		page = incomeTaxScenarioPage
 	}
 	result.Coverage.URL = site + page
 	result.Links = []answerLink{{"Vérifier sur le comparateur", result.Coverage.URL}}
@@ -299,6 +331,14 @@ func (c *snapshot) calculateEconomicScenario(a economicScenarioArgs) (documentar
 		}
 	}
 	result.Links = append(result.Links, answerLink{"Lire le jeu versionné", site + economicScenarioExport})
+	if a.Scenario == "impot-revenu" {
+		if data.IncomeTax == nil {
+			result.describe("partiel", "scenario_absent_edition", "Cette édition ne publie pas les paramètres de l’impôt sur le revenu. Le simulateur Web indique le barème utilisé.")
+			return result, nil
+		}
+		err = data.IncomeTax.answer(&result, a)
+		return result, err
+	}
 	if a.Mode == scenarioParametersMode {
 		data.describeParameters(&result, a.Scenario)
 		return result, nil
@@ -337,10 +377,20 @@ func (d economicScenarioData) describeParameters(result *documentaryAnswer, scen
 			powers = append(powers, strconv.FormatInt(profile.KVA, 10))
 		}
 		item.Date = d.Electricite.Date
-		item.Summary = "Option Base, consommation seule. Le calcul déduit l’écart de facture à consommation constante avec la part de transmission choisie. Abonnement, chèque énergie et impôts de remplacement exclus. Le mode budget-annonce donne séparément le chiffrage publié par Équinoxe."
+		item.Summary = "Le calcul applique la part de transmission choisie à consommation constante. Le mode combinaison recalcule la TVA à 5,5 % après l’accise à 12,04 €/MWh. Le mode budget-annonce donne séparément le chiffrage publié par Équinoxe. Chèque énergie et impôts de remplacement hors calcul."
 		add("puissanceKva", strings.Join(powers, ", "), "kVA", "Puissance du contrat Base")
 		add("consommationKwh", "0 à "+strconv.FormatInt(d.Electricite.MaxAnnualKwh, 10), "kWh/an", "Valeur entière")
 		add("transmissionPourcent", "0 à 100", "%", "Valeur entière, part de baisse transmise à la facture")
+		if len(d.Electricite.PeakOffPeakProfiles) > 0 {
+			powers = powers[:0]
+			for _, profile := range d.Electricite.PeakOffPeakProfiles {
+				powers = append(powers, strconv.FormatInt(profile.KVA, 10))
+			}
+			add("consommationHeuresCreusesKwh", "0 à consommationKwh", "kWh/an", "Option Heures pleines/Heures creuses, puissances "+strings.Join(powers, ", ")+" kVA")
+		}
+		if slices.ContainsFunc(d.Electricite.Profiles, func(p electricityScenarioProfile) bool { return p.AnnualSubscriptionCents != nil }) {
+			add("inclureAbonnement", "true ou false", "", "Ajouter l’abonnement annuel TTC inchangé")
+		}
 	case "csg":
 		item.Date = d.CSG.Date
 		item.Summary = "CSG du secteur privé sur douze paies identiques, au brut. Les taux s’appliquent à l’assiette du barème. Le calcul distingue le gain mécanique et le revenu imposable supplémentaire. Impôt du foyer, prestations, primes et autres cotisations exclus."
@@ -401,42 +451,65 @@ func (d electricityScenarioData) answer(result *documentaryAnswer, a economicSce
 		return nil
 	}
 	if a.KVA == nil || a.KWh == nil || a.Transmission == nil {
-		result.describe("partiel", "hypotheses_a_preciser", "Indiquez la puissance (6 ou 9 kVA), la consommation annuelle en kWh et la part de la baisse transmise à la facture, entre 0 et 100 %.")
+		result.describe("partiel", "hypotheses_a_preciser", "Indiquez la puissance, la consommation annuelle en kWh et la part de la baisse de taxe transmise, entre 0 et 100 %. Pour l’option Heures pleines/Heures creuses, indiquez aussi les kWh en heures creuses.")
 		return nil
 	}
-	if !dayOK(d.Date) || answerDocumentURL(d.Tariff) == "" || d.MaxAnnualKwh < *a.KWh ||
-		len(d.Policies) == 0 || len(d.Policies) > answerLimit {
-		return invalidCorpus
+	profiles, tariff, option := d.Profiles, d.Tariff, "Base"
+	if a.OffPeakKWh != nil {
+		profiles, tariff, option = d.PeakOffPeakProfiles, d.PeakOffPeakTariff, "Heures pleines/Heures creuses"
 	}
-	index := slices.IndexFunc(d.Profiles, func(p struct {
-		KVA         int64
-		CentsPerMwh int64
-		Rates       []electricityScenarioRate
-	}) bool {
-		return p.KVA == *a.KVA
-	})
+	index := slices.IndexFunc(profiles, func(p electricityScenarioProfile) bool { return p.KVA == *a.KVA })
 	if index < 0 {
+		result.describe("hors-perimetre", "profil_absent_edition", "La puissance et l’option demandées ne figurent pas dans le barème de cette édition. Le mode paramètres indique les profils disponibles.")
+		return nil
+	}
+	if !dayOK(d.Date) || answerDocumentURL(tariff) == "" || d.MaxAnnualKwh < *a.KWh || len(d.Policies) == 0 || len(d.Policies) > answerLimit {
 		return invalidCorpus
 	}
-	profile := d.Profiles[index]
-	if profile.CentsPerMwh <= 0 || profile.CentsPerMwh > 1_000_000 || len(profile.Rates) != len(d.Policies) {
-		return invalidCorpus
-	}
-	gross := (*a.KWh*profile.CentsPerMwh + 500) / 1000
-	basis := fmt.Sprintf("%d kWh/an · %d kVA · %d %% de transmission · tarif du %s",
-		*a.KWh, *a.KVA, *a.Transmission, d.Date)
-	for i, policy := range d.Policies {
-		rate := profile.Rates[i]
-		if rate.Denominator <= 0 || rate.Denominator > 2_000_000 ||
-			rate.Reference <= 0 || rate.Reference > 2_000_000_000 ||
-			rate.Reference*1000 != profile.CentsPerMwh*rate.Denominator ||
-			rate.Full < 0 || rate.Full > rate.Reference ||
-			!documentaryNodeID.MatchString(policy.Measure) || policy.Author == "" || policy.Label == "" || policy.Status == "" {
+	profile := profiles[index]
+	volumes := []electricityScenarioVolume{{kwh: *a.KWh, prices: profile.electricityScenarioPrices}}
+	basis := fmt.Sprintf("%d kWh/an · %d kVA · %d %% de transmission · tarif du %s · %s",
+		*a.KWh, *a.KVA, *a.Transmission, d.Date, option)
+	if a.OffPeakKWh != nil {
+		if profile.OffPeak == nil {
 			return invalidCorpus
 		}
-		denominator := rate.Denominator * 100
-		transmission := *a.Transmission
-		after := (*a.KWh*(rate.Reference*(100-transmission)+rate.Full*transmission) + denominator/2) / denominator
+		volumes[0].kwh -= *a.OffPeakKWh
+		volumes = append(volumes, electricityScenarioVolume{kwh: *a.OffPeakKWh, prices: *profile.OffPeak})
+		basis += fmt.Sprintf(" · %d kWh en heures creuses", *a.OffPeakKWh)
+	}
+	fixed := int64(0)
+	includeSubscription := a.IncludeSubscription != nil && *a.IncludeSubscription
+	if includeSubscription {
+		if profile.AnnualSubscriptionCents == nil {
+			result.describe("partiel", "abonnement_absent_edition", "Cette édition ne publie pas l’abonnement annuel TTC du profil sélectionné.")
+			return nil
+		}
+		fixed = *profile.AnnualSubscriptionCents
+		if fixed <= 0 || fixed > 1_000_000 {
+			return invalidCorpus
+		}
+		basis += " · abonnement TTC inchangé"
+	}
+	result.Coverage.Scope = "Tarif Bleu " + option + " · France métropolitaine continentale · effet sur la consommation seule"
+	if a.Mode == electricityCombinationMode && profile.CombinedRate == nil {
+		result.describe("partiel", "combinaison_absente_edition", "Cette édition fournit les variantes isolées. Le lien du simulateur présente les hypothèses publiées.")
+		return nil
+	}
+	combined := a.Mode == electricityCombinationMode
+	count := len(d.Policies)
+	if combined {
+		count = 1
+		if len(d.Policies) != 3 {
+			return invalidCorpus
+		}
+	}
+	for i := 0; i < count; i++ {
+		gross, after, err := electricityScenarioBills(volumes, i, combined, *a.Transmission)
+		if err != nil {
+			return err
+		}
+		policy := d.Policies[i]
 		item := newAnswerItem(policy.Measure, policy.Label, measureURL(policy.Measure, policy.Revision))
 		item.Author, item.Status = policy.Author, policy.Status
 		item.Summary = "Simulation mécanique à consommation constante, hors abonnement, chèque énergie et impôts de remplacement."
@@ -444,26 +517,76 @@ func (d electricityScenarioData) answer(result *documentaryAnswer, a economicSce
 			item.Summary = policy.ScopeNote + " Consommation constante, hors chèque énergie et effets indirects."
 		}
 		item.addSource(policy.citation())
-		if len(item.Sources) != 1 || policy.Passage == "" {
+		if len(item.Sources) != 1 || policy.Passage == "" || !documentaryNodeID.MatchString(policy.Measure) || policy.Author == "" || policy.Label == "" || policy.Status == "" {
 			return invalidCorpus
 		}
-		item.addSource(answerSource{ID: "cre-tarif-bleu", Document: "CRE · tarifs réglementés résidentiels", URL: d.Tariff, Passage: "Option Base, tarif du " + d.Date})
+		if combined {
+			item.ID, item.Title, item.URL = "electricite-combinaison", "Accise à 12,04 €/MWh et TVA à 5,5 %", result.Coverage.URL
+			item.Author, item.Status = "Polradar", "Illustration de calcul"
+			item.Summary = "Association hypothétique de deux mesures distinctes. La TVA réduite s’applique après le changement d’accise. Le calcul conserve le même volume et exclut le chèque énergie, les impôts de remplacement et les effets indirects."
+			item.addSource(d.Policies[2].citation())
+			if len(item.Sources) != 2 || d.Policies[2].Passage == "" {
+				return invalidCorpus
+			}
+		}
+		label := "Consommation TTC"
+		if includeSubscription {
+			label = "Facture TTC avec abonnement inchangé"
+			item.Summary += " Le total ajoute " + strings.ReplaceAll(scenarioCents(fixed), ".", ",") + " € par an d’abonnement TTC, identique dans les deux montants."
+		}
+		item.addSource(answerSource{ID: "cre-tarif-bleu", Document: "CRE · tarifs réglementés résidentiels", URL: tariff, Passage: "Option " + option + ", tarif du " + d.Date})
+		item.addSource(answerSource{ID: calculation, Document: "Polradar · calcul de la facture", URL: result.Coverage.URL, Passage: "Économie annuelle TTC et méthode de calcul"})
 		if url := answerDocumentURL(d.LegalSources.VAT); url != "" {
 			item.addSource(answerSource{ID: "electricite-tva", Document: "Service Public · TVA sur l’électricité", URL: url, Passage: "Taux de TVA applicable à l’électricité"})
 		}
 		if url := answerDocumentURL(d.LegalSources.Excise); url != "" {
 			item.addSource(answerSource{ID: "electricite-accise", Document: "CRE · évolution des tarifs réglementés", URL: url, Passage: "Accise de référence"})
 		}
-		item.addSource(answerSource{ID: calculation, Document: "Polradar · calcul de la facture", URL: result.Coverage.URL, Passage: "Économie annuelle TTC et méthode de calcul"})
 		item.Facts = []answerFact{
-			scenarioAmount("Consommation TTC de référence", gross, "€/an", "un an", basis, calculation),
-			scenarioAmount("Consommation TTC après la baisse simulée", after, "€/an", "un an", basis, calculation),
+			scenarioAmount(label+" de référence", gross+fixed, "€/an", "un an", basis, calculation),
+			scenarioAmount(label+" après la baisse simulée", after+fixed, "€/an", "un an", basis, calculation),
 			scenarioAmount("Gain mécanique avant effets de bord", gross-after, "€/an", "un an", basis, calculation),
 		}
 		result.Results = append(result.Results, item)
 	}
-	result.finish(len(result.Results), "Calcul au centime sur la part consommation TTC. Les montants sur une facture ne chiffrent pas le coût pour les finances publiques. À tarif identique, la variation en euros dépend de la consommation.")
+	result.finish(len(result.Results), "Calcul au centime sur la consommation TTC et, si demandé, abonnement de référence inchangé. Le calcul porte sur la facture du ménage. Le chiffrage des finances publiques relève du mode budget-annonce.")
 	return nil
+}
+
+type electricityScenarioVolume struct {
+	kwh    int64
+	prices electricityScenarioPrices
+}
+
+func electricityScenarioBills(volumes []electricityScenarioVolume, policy int, combined bool, transmission int64) (gross, after int64, err error) {
+	var denominator int64
+	for _, volume := range volumes {
+		var rate electricityScenarioRate
+		if combined {
+			if volume.prices.CombinedRate == nil {
+				return 0, 0, invalidCorpus
+			}
+			rate = *volume.prices.CombinedRate
+		} else {
+			if len(volume.prices.Rates) <= policy {
+				return 0, 0, invalidCorpus
+			}
+			rate = volume.prices.Rates[policy]
+		}
+		// With at most one million kWh in total, the weighted numerator stays below 3e18.
+		if rate.Denominator <= 0 || rate.Denominator > 1_200_000_000 ||
+			rate.Reference <= 0 || rate.Reference > 30_000_000_000 ||
+			volume.prices.CentsPerMwh <= 0 || volume.prices.CentsPerMwh > 1_000_000 ||
+			rate.Reference*1000 != volume.prices.CentsPerMwh*rate.Denominator ||
+			rate.Full < 0 || rate.Full > rate.Reference ||
+			denominator != 0 && denominator != rate.Denominator*100 {
+			return 0, 0, invalidCorpus
+		}
+		denominator = rate.Denominator * 100
+		gross += volume.kwh * rate.Reference * 100
+		after += volume.kwh * (rate.Reference*(100-transmission) + rate.Full*transmission)
+	}
+	return (gross + denominator/2) / denominator, (after + denominator/2) / denominator, nil
 }
 
 func (f csgScenarioFormula) valid() bool {
@@ -725,6 +848,9 @@ var (
 	scenarioEnergyOtherPeriod = regexp.MustCompile(`\bkwh (?:(?:(?:par|chaque|sur) )?(?:(?:[0-9]+ )?(?:jours?|semaines?|mois|trimestres?|semestres?)|journaliers?|hebdomadaires?|mensuels?|trimestriels?|semestriels?)|sur (?:[2-9]|[1-9][0-9]+|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|plusieurs) ans)\b`)
 	scenarioSalaryOtherPeriod = regexp.MustCompile(`\b(?:bruts?|euros?|centimes?|salaire) (?:(?:par|chaque|sur) )?(?:(?:[0-9]+ )?(?:ans?|annees?|jours?|semaines?|trimestres?|semestres?)|annuels?|journaliers?|hebdomadaires?|trimestriels?|semestriels?)\b`)
 	scenarioReferenceYear     = regexp.MustCompile(`\b(?:tarif|bareme|reference)(?: (?:bleu|de reference|de csg))?(?: de| du)? (20[0-9]{2})\b`)
+	scenarioOffPeakUnit       = regexp.MustCompile(`(?i)kwh[\p{Zs}]+(?:en[\p{Zs}]+)?(?:heures[\p{Zs}]+creuses|hc)\b`)
+	scenarioPeakUnit          = regexp.MustCompile(`(?i)kwh[\p{Zs}]+(?:en[\p{Zs}]+)?(?:heures[\p{Zs}]+pleines|hp)\b`)
+	scenarioElectricityMonth  = regexp.MustCompile(`\b(?:tarif|bareme)(?: bleu)?(?: de| du)? (?:[0-9]{1,2}(?:er)? )?(janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre) (20[0-9]{2})\b`)
 )
 
 func scenarioBirths(text string) []string {
@@ -780,7 +906,17 @@ func (c *snapshot) answerEconomicScenario(a answerArgs, text string) (documentar
 		answerHas(text, "kwh") && answerHas(text, "gain", "economie", "economies", "baisse", "repercussion", "transmission", "tva", "accise")):
 		args.Scenario = "electricite"
 		power := scenarioQuantity(a.Question, scenarioKVA, false)
-		consumption := scenarioQuantity(a.Question, scenarioKWh, false)
+		consumption := scenarioQuantity(scenarioOffPeakUnit.ReplaceAllString(a.Question, "heures creuses"), scenarioKWh, false)
+		if answerHas(text, "heures creuses", "kwh hc", "kwh hp") {
+			offPeak := scenarioQuantity(a.Question, scenarioOffPeakUnit, false)
+			if offPeak.state == scenarioQuantityAbsent || scenarioPeakUnit.MatchString(a.Question) {
+				result := economicScenarioAnswer(args.Scenario)
+				result.describe("partiel", "repartition_a_preciser", "Indiquez le total annuel en kWh et, séparément, les kWh en heures creuses inclus dans ce total.")
+				return result, true, nil
+			}
+			args.OffPeakKWh = offPeak.valuePtr()
+			quantities = append(quantities, offPeak)
+		}
 		args.KVA, args.KWh = power.valuePtr(), consumption.valuePtr()
 		quantities = append(quantities, power, consumption)
 		incompatibleUnit = scenarioQuantity(a.Question, scenarioOtherEnergyUnit, false).state != scenarioQuantityAbsent
@@ -803,6 +939,19 @@ func (c *snapshot) answerEconomicScenario(a answerArgs, text string) (documentar
 		}
 		if answerHas(text, "equinoxe") && !slices.Contains(authors, "Équinoxe") {
 			authors = append(authors, "Équinoxe")
+		}
+		if answerHas(text, "avec abonnement", "abonnement compris", "abonnement inclus", "en incluant l abonnement") {
+			include := true
+			args.IncludeSubscription = &include
+		}
+		if answerHas(text, "accise") && answerHas(text, "tva") && answerHas(text, "combinaison", "combiner", "combine", "cumul", "cumuler", "cumule") {
+			if slices.Contains(authors, "Selma Labib") || answerHas(text, "suppression de la tva", "sans tva") {
+				result := economicScenarioAnswer(args.Scenario)
+				result.describe("hors-perimetre", "combinaison_non_publiee", "L’illustration publiée associe l’accise proposée par Équinoxe et la TVA à 5,5 % de l’amendement de Marine Le Pen.")
+				return result, true, nil
+			}
+			args.Mode = electricityCombinationMode
+			authors = nil
 		}
 	case answerHas(text, "csg") && (simulation ||
 		answerHas(text, "gain", "mensuel", "mensuelle", "impot", "paie") && answerHas(text, "brut", "bruts")):
@@ -893,7 +1042,8 @@ func (c *snapshot) answerEconomicScenario(a answerArgs, text string) (documentar
 			result.describe("hors-perimetre", "unite_incompatible", "Indiquez le profil dans les unités du scénario : kVA, kWh et pourcentage pour l’électricité, ou euros bruts mensuels pour la CSG.")
 			return result, true, nil
 		}
-		otherPeriod := args.Scenario == "electricite" && scenarioEnergyOtherPeriod.MatchString(text) ||
+		electricityPeriodText := normalize(scenarioOffPeakUnit.ReplaceAllString(a.Question, "kWh"))
+		otherPeriod := args.Scenario == "electricite" && scenarioEnergyOtherPeriod.MatchString(electricityPeriodText) ||
 			args.Scenario == "csg" && scenarioSalaryOtherPeriod.MatchString(normalize(strings.ReplaceAll(a.Question, "€", " euros ")))
 		if otherPeriod {
 			result := economicScenarioAnswer(args.Scenario)
@@ -901,6 +1051,16 @@ func (c *snapshot) answerEconomicScenario(a answerArgs, text string) (documentar
 			return result, true, nil
 		}
 		if args.Scenario == "electricite" || args.Scenario == "csg" {
+			if args.Scenario == "electricite" {
+				for _, match := range scenarioElectricityMonth.FindAllStringSubmatch(text, -1) {
+					if match[1] != "aout" {
+						result := economicScenarioAnswer(args.Scenario)
+						result.describe("partiel", "reference_hors_edition", "La simulation s’appuie sur le barème CRE du 1er août 2026. Le lien du scénario donne la période et les sources de référence.")
+						return result, true, nil
+					}
+					args.referenceYear = match[2]
+				}
+			}
 			for _, match := range scenarioReferenceYear.FindAllStringSubmatch(text, -1) {
 				if args.referenceYear == "" || args.referenceYear == match[1] {
 					args.referenceYear = match[1]

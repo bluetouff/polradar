@@ -25,14 +25,21 @@ func TestEconomicScenarioValidationAndOlderEdition(t *testing.T) {
 		t.Fatalf("révision discordante : %v", err)
 	}
 	for _, invalid := range []economicScenarioArgs{
-		{Scenario: "electricite", KVA: scenarioTestInt(12)},
+		{Scenario: "electricite", KVA: scenarioTestInt(7)},
 		{Scenario: "electricite", KWh: scenarioTestInt(-1)},
 		{Scenario: "electricite", KWh: scenarioTestInt(1_000_001)},
 		{Scenario: "electricite", Transmission: scenarioTestInt(101)},
 		{Scenario: "electricite", Mode: "budget-annonce", KWh: scenarioTestInt(2200)},
+		{Scenario: "electricite", KWh: scenarioTestInt(1000), OffPeakKWh: scenarioTestInt(1001)},
+		{Scenario: "electricite", OffPeakKWh: scenarioTestInt(-1)},
 		{Scenario: "csg", GrossCents: scenarioTestInt(-1)},
 		{Scenario: "csg", GrossCents: scenarioTestInt(csgMaxGrossCents + 1)},
 		{Scenario: "csg", Transmission: scenarioTestInt(50)},
+		{Scenario: "csg", Mode: electricityCombinationMode},
+		{Scenario: "csg", IncomeEuros: scenarioTestInt(30_000)},
+		{Scenario: "impot-revenu", IncomeEuros: scenarioTestInt(250_001)},
+		{Scenario: "impot-revenu", IncomeEuros: scenarioTestInt(-1)},
+		{Scenario: "impot-revenu", IncomeYear: scenarioTestInt(2999)},
 		{Scenario: "csg", Mode: scenarioParametersMode, GrossCents: scenarioTestInt(220000)},
 		{Scenario: "retraites", Cohorts: []string{"1962", "1966", "1967"}},
 		{Scenario: "retraites", Cohorts: []string{"1962", "1962"}},
@@ -145,6 +152,9 @@ func TestInvalidScenarioQuantitiesDoNotReachCalculation(t *testing.T) {
 		{"Simule l’électricité avec 6 kVA, 2 200 kWh et 101 % de transmission.", "hors-perimetre", "hypotheses_hors_plage"},
 		{electricity + "2 200 kWh par an et 2 200 kWh par mois.", "partiel", "periode_incompatible"},
 		{electricity + "2 200 kWh sur trois ans.", "partiel", "periode_incompatible"},
+		{"Simule l’électricité en heures creuses pour 2 000 kWh, 6 kVA et 50 % de transmission.", "partiel", "repartition_a_preciser"},
+		{"Simule l’électricité avec 6 kVA, 4 000 kWh dont 1 500 kWh en heures creuses par mois, à 50 % de transmission.", "partiel", "periode_incompatible"},
+		{"Simule l’électricité avec le tarif du 1er février 2026 pour 2 200 kWh en 6 kVA à 50 % de transmission.", "partiel", "reference_hors_edition"},
 		{"Simule la CSG pour 2 00 € bruts ou 2 000 euros mensuels.", "partiel", "quantite_invalide"},
 		{"Simule la CSG pour un salaire brut mensuel de 2 00 euros.", "partiel", "quantite_invalide"},
 		{"Simule la CSG pour un salaire brut de 2 000 € par an.", "partiel", "periode_incompatible"},
@@ -370,5 +380,140 @@ func TestPublishedEconomicScenarios(t *testing.T) {
 	} {
 		out := answerThroughTransports(t, h, trial.query, c.commit)
 		expectComparisonFields(t, out.Data, map[string]any{trial.path: trial.value})
+	}
+}
+
+func TestPublishedElectricityProfilesAndCombination(t *testing.T) {
+	data := publishedStore(t)
+	c, err := data.load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	scenarioData, err := c.economicScenarioData()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if scenarioData == nil {
+		t.Skip("édition antérieure aux scénarios économiques")
+	}
+	if len(scenarioData.Electricite.PeakOffPeakProfiles) == 0 {
+		legacy, err := c.calculateEconomicScenario(economicScenarioArgs{
+			Scenario: "electricite", Mode: electricityCombinationMode,
+			KVA: scenarioTestInt(6), KWh: scenarioTestInt(2200), Transmission: scenarioTestInt(100),
+		})
+		if err != nil || legacy.State != "partiel" || legacy.Reason != "combinaison_absente_edition" {
+			t.Fatalf("repli ancien corpus : %+v, %v", legacy, err)
+		}
+		return
+	}
+	h := handler(data, openUsage(t.TempDir(), time.Now()))
+	for _, trial := range []struct {
+		args map[string]any
+		want map[string]any
+	}{
+		{map[string]any{"scenario": "electricite", "mode": "combinaison", "puissanceKva": 6, "consommationKwh": 2200, "transmissionPourcent": 100}, map[string]any{
+			"/resultats/0/chiffres/2/valeurCitable": "96,32 € par an",
+			"/resultats/0/statut":                   "Illustration de calcul",
+		}},
+		{map[string]any{"scenario": "electricite", "mode": "combinaison", "puissanceKva": 36, "consommationKwh": 4000, "consommationHeuresCreusesKwh": 1500, "inclureAbonnement": true, "transmissionPourcent": 50}, map[string]any{
+			"/resultats/0/chiffres/0/valeurCitable": "1 424,54 € par an",
+			"/resultats/0/chiffres/1/valeurCitable": "1 338,58 € par an",
+			"/resultats/0/chiffres/2/valeurCitable": "85,96 € par an",
+		}},
+		{map[string]any{"scenario": "electricite", "puissanceKva": 6, "consommationKwh": 1000, "consommationHeuresCreusesKwh": 0, "transmissionPourcent": 0}, map[string]any{
+			"/resultats/0/chiffres/0/valeurCitable": "214,20 € par an",
+			"/resultats/0/chiffres/2/valeurCitable": "0,00 € par an",
+		}},
+	} {
+		response := runTool(h, scenarioTool, trial.args)
+		var wire struct {
+			Result struct {
+				StructuredContent output
+				IsError           bool
+			}
+		}
+		if response.Code != 200 || json.Unmarshal(response.Body.Bytes(), &wire) != nil || wire.Result.IsError || wire.Result.StructuredContent.Empty {
+			t.Fatalf("scénario MCP %v : %d %s", trial.args, response.Code, response.Body.String())
+		}
+		expectComparisonFields(t, wire.Result.StructuredContent.Data, trial.want)
+	}
+	out := answerThroughTransports(t, h, "Simule la combinaison accise et TVA sur l’électricité : 36 kVA, 4 000 kWh dont 1 500 kWh en heures creuses, 50 % de transmission et abonnement inclus.", c.commit)
+	expectComparisonFields(t, out.Data, map[string]any{
+		"/resultats/0/chiffres/0/valeurCitable": "1 424,54 € par an",
+		"/resultats/0/chiffres/2/valeurCitable": "85,96 € par an",
+	})
+}
+
+func TestPublishedIncomeTaxScenario(t *testing.T) {
+	data := publishedStore(t)
+	c, err := data.load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	scenarioData, err := c.economicScenarioData()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if scenarioData == nil {
+		t.Skip("édition antérieure aux scénarios économiques")
+	}
+	if scenarioData.IncomeTax == nil {
+		legacy, err := c.calculateEconomicScenario(economicScenarioArgs{Scenario: "impot-revenu", IncomeEuros: scenarioTestInt(30_000)})
+		if err != nil || legacy.State != "partiel" || legacy.Reason != "scenario_absent_edition" {
+			t.Fatalf("repli ancien corpus : %+v, %v", legacy, err)
+		}
+		return
+	}
+	for _, trial := range []struct {
+		income int64
+		want   [4]int64
+	}{
+		{0, [4]int64{0, 0, 0, 0}},
+		{11600, [4]int64{0, 0, 0, 0}},
+		{17370, [4]int64{635, 610, 25, 0}},
+		{17595, [4]int64{659, 599, 60, 0}},
+		{17596, [4]int64{660, 598, 62, 62}},
+		{20691, [4]int64{1000, 445, 555, 555}},
+		{250000, [4]int64{89024, 0, 89024, 89024}},
+	} {
+		gross, discount, net, collectible, err := scenarioData.IncomeTax.amounts(scenarioData.IncomeTax.Scenarios[0], trial.income)
+		if got := [4]int64{gross, discount, net, collectible}; err != nil || got != trial.want {
+			t.Errorf("revenu %d : %v, attendu %v, erreur %v", trial.income, got, trial.want, err)
+		}
+	}
+	h := handler(data, openUsage(t.TempDir(), time.Now()))
+	for _, trial := range []struct {
+		args map[string]any
+		want map[string]any
+	}{
+		{map[string]any{"scenario": "impot-revenu", "mode": "parametres"}, map[string]any{
+			"/resultats/0/date":              "2026-04-07",
+			"/resultats/0/chiffres/1/valeur": "2025",
+		}},
+		{map[string]any{"scenario": "impot-revenu", "revenuNetImposableAnnuelEuros": 30000, "anneeRevenus": 2025}, map[string]any{
+			"/resultats/0/chiffres/3/valeurCitable": "2 104 € par an",
+			"/resultats/1/chiffres/3/valeurCitable": "2 165 € par an",
+			"/resultats/2/chiffres/3/valeurCitable": "2 029 € par an",
+			"/resultats/0/chiffres/3/periode":       "Impôt 2026 sur les revenus 2025",
+		}},
+		{map[string]any{"scenario": "impot-revenu", "revenuNetImposableAnnuelEuros": 30000, "anneeRevenus": 2026}, map[string]any{
+			"/etat": "hors-perimetre", "/motif": "reference_hors_edition",
+		}},
+	} {
+		response := runTool(h, scenarioTool, trial.args)
+		var wire struct {
+			Result struct {
+				StructuredContent output
+				IsError           bool
+			}
+		}
+		if response.Code != 200 || json.Unmarshal(response.Body.Bytes(), &wire) != nil || wire.Result.IsError {
+			t.Fatalf("scénario MCP %v : %d %s", trial.args, response.Code, response.Body.String())
+		}
+		expectComparisonFields(t, wire.Result.StructuredContent.Data, trial.want)
+	}
+	question := "Calcule l’impôt sur le revenu pour 30 000 euros de revenu net imposable."
+	if _, handled, err := c.answerEconomicScenario(answerArgs{Question: question}, normalize(question)); handled || err != nil {
+		t.Fatalf("la question libre est redirigée vers le simulateur : traité=%v, erreur=%v", handled, err)
 	}
 }

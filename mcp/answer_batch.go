@@ -13,11 +13,12 @@ type answerRequest struct {
 	Question    string             `json:"question" jsonschema:"Question autonome, sans renvoi à un autre volet."`
 	Mode        string             `json:"mode,omitempty" jsonschema:"Utilisez recherche pour retrouver des pièces ou ouvrir un identifiant exact."`
 	Constraints *answerConstraints `json:"constraints,omitempty"`
+	Language    string             `json:"language,omitempty" jsonschema:"en or fr. If omitted, use the batch language."`
 }
 
 func (a *answerRequest) UnmarshalJSON(body []byte) error {
 	return decodeAnswerObject(body, false, map[string]any{
-		"id": &a.ID, "question": &a.Question, "mode": &a.Mode, "constraints": &a.Constraints,
+		"id": &a.ID, "question": &a.Question, "mode": &a.Mode, "constraints": &a.Constraints, "language": &a.Language,
 	})
 }
 
@@ -34,7 +35,7 @@ func validateAnswerBatch(a answerArgs) error {
 			return errFilter
 		}
 		seen[part.ID] = true
-		if err := validateAnswerArgs(answerArgs{Question: part.Question, Mode: part.Mode, Constraints: part.Constraints}); err != nil {
+		if err := validateAnswerArgs(answerArgs{Question: part.Question, Mode: part.Mode, Constraints: part.Constraints, Language: part.Language}); err != nil {
 			return err
 		}
 	}
@@ -47,9 +48,13 @@ func (c *snapshot) answerBatch(ctx context.Context, args answerArgs) (any, bool,
 	result := newDocumentaryAnswer("dossier")
 	result.Coverage.Limit = answerBundleItems
 	for _, request := range args.Requests {
+		language := request.Language
+		if language == "" {
+			language = args.Language
+		}
 		value, _, err := c.answerContext(budget, answerArgs{
 			Question: request.Question, Mode: request.Mode, Constraints: request.Constraints,
-			ExpectedRevision: args.ExpectedRevision, Format: args.Format,
+			ExpectedRevision: args.ExpectedRevision, Format: args.Format, Language: language,
 		})
 		if ctx.Err() != nil {
 			return nil, false, ctx.Err()
@@ -77,6 +82,9 @@ func (c *snapshot) answerBatch(ctx context.Context, args answerArgs) (any, bool,
 		volet := &result.Parts[len(result.Parts)-1]
 		volet.ID, volet.Constraints = request.ID, part.Constraints
 		volet.HistoryAt, volet.HistoryVersions = part.HistoryAt, part.HistoryVersions
+		if language == "en" || part.Presentation != nil {
+			volet.Presentation = englishPresentation(volet.Kind, volet.State, volet.Reason)
+		}
 	}
 	result.finishBundle()
 	// The underlying answers have already bound their sources and facts.

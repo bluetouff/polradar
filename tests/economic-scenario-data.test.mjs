@@ -7,6 +7,11 @@ import {
 } from '../src/lib/csg-scenarios.mjs';
 import { electricityComparison } from '../src/lib/electricity-tax.mjs';
 import { economicScenarioData } from '../src/lib/economic-scenario-data.mjs';
+import {
+  compareIncomeTax,
+  incomeTaxLimit,
+  incomeTaxReference,
+} from '../src/lib/income-tax-scenario.mjs';
 import { retirementTargetRows } from '../src/lib/retirement-comparison.mjs';
 
 const read = (name) =>
@@ -22,6 +27,54 @@ const dataset = Object.fromEntries(
 const revision = '5'.repeat(40);
 const retirement = read('retirement-comparison');
 const exported = economicScenarioData(revision, retirement, dataset);
+
+test('le barème annuel exporté conserve les seuils, la décote et le périmètre Web', () => {
+  const definition = exported.impotRevenu;
+  assert.equal(definition.date, incomeTaxReference.date);
+  assert.equal(definition.incomeYear, 2025);
+  assert.equal(definition.taxYear, 2026);
+  assert.equal(definition.maxIncomeEuros, incomeTaxLimit);
+  assert.deepEqual(definition.sources, incomeTaxReference.sources);
+  for (const taxable of [
+    0,
+    11600,
+    11601,
+    17595,
+    17596,
+    30000,
+    incomeTaxLimit,
+  ]) {
+    const collectible = definition.scenarios.map(({ brackets }) => {
+      let lower = 0;
+      let grossCents = 0;
+      for (const { upperEuros, ratePercent } of brackets) {
+        const upper = upperEuros ?? incomeTaxLimit;
+        grossCents +=
+          Math.max(0, Math.min(upper, taxable) - lower) * ratePercent;
+        lower = upper;
+      }
+      const gross = Math.floor((grossCents + 50) / 100);
+      const discount = Math.min(
+        gross,
+        Math.max(
+          0,
+          Math.floor(
+            (definition.discountEuros * 10000 -
+              gross * definition.discountRateBasisPoints +
+              5000) /
+              10000,
+          ),
+        ),
+      );
+      const net = gross - discount;
+      return net < definition.collectionFloorEuros ? 0 : net;
+    });
+    assert.deepEqual(
+      collectible,
+      compareIncomeTax(taxable).map((scenario) => scenario.collectible),
+    );
+  }
+});
 
 test('les coefficients publiés reproduisent la facture affichée au centime', () => {
   const { date, maxAnnualKwh, profiles, policies, budget } =
@@ -57,6 +110,38 @@ test('les coefficients publiés reproduisent la facture affichée au centime', (
   }
   assert.deepEqual([budget.grossBillions, budget.netBillions], [4.6, 3.8]);
   assert.match(budget.source, /#page=47$/);
+});
+
+test('le tarif combiné et les deux plages publiées reproduisent le scénario Web', () => {
+  const { peakOffPeakProfiles, peakOffPeakTariff } = exported.electricite;
+  assert.match(peakOffPeakTariff, /Option_HPHC\.csv$/);
+  for (const profile of peakOffPeakProfiles) {
+    for (const kwh of [0, 1, 1500, 4000, exported.electricite.maxAnnualKwh]) {
+      const offPeakKwh = Math.floor(kwh * 0.6);
+      for (const share of [0, 1, 50, 93, 100]) {
+        const total = [
+          [profile.combinedRate, kwh - offPeakKwh],
+          [profile.offPeak.combinedRate, offPeakKwh],
+        ].reduce(
+          (sum, [rate, volume]) =>
+            sum +
+            BigInt(volume) *
+              (BigInt(rate.reference) * BigInt(100 - share) +
+                BigInt(rate.full) * BigInt(share)),
+          0n,
+        );
+        const denominator = 100n * BigInt(profile.combinedRate.denominator);
+        const expected =
+          Number((total + denominator / 2n) / denominator) +
+          profile.annualSubscriptionCents;
+        const options = { offPeakKwh, includeSubscription: true };
+        assert.equal(
+          electricityComparison(profile.kva, kwh, share, options).combined,
+          expected,
+        );
+      }
+    }
+  }
 });
 
 test('les profils CSG et les générations conservent leurs valeurs Web et citations', () => {

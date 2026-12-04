@@ -56,6 +56,6 @@ func (c *snapshot) answerCursorMAC(a answerArgs, position []byte) []byte {
 	mac.Write(position)
 	// This tuple is part of the authenticated cursor format. It includes the
 	// original question because punctuation and quoted terms can affect ranking.
-	json.NewEncoder(mac).Encode([]any{c.commit, serviceCommit, a.Question, a.Mode, a.Format, a.Constraints})
+	json.NewEncoder(mac).Encode([]any{c.commit, serviceCommit, a.Question, a.Mode, a.Format, a.Language, a.Constraints})
 	return mac.Sum(nil)
 }

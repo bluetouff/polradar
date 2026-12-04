@@ -112,6 +112,7 @@ const answerMode = {
     'Recherche de pièces par mots ou identifiant du catalogue public.',
 };
 const answerPartId = { ...answerFilterId, maxLength: 40 };
+const answerLanguage = { ...str, enum: ['fr', 'en'] };
 const schemas = {
   MethodeComparativeSondages: object({
     fenetreJours: { ...count, minimum: 1, maximum: 366 },
@@ -133,6 +134,15 @@ const schemas = {
         },
         expectedRevision: revisionFilter.schema,
         constraints: ref('ContraintesDocumentaires'),
+        language: answerLanguage,
+        include: {
+          ...array({ ...str, enum: ['funding', 'currentLaw'] }),
+          minItems: 1,
+          maxItems: 2,
+          uniqueItems: true,
+          description:
+            'Ajoute le financement ou les textes reliés à la question. À utiliser sans pagination ni requests.',
+        },
         cursor: {
           ...str,
           pattern: '^(?:debut|[A-Za-z0-9_-]{48})$',
@@ -153,9 +163,11 @@ const schemas = {
     if: { required: ['requests'] },
     then: {
       not: {
-        anyOf: ['mode', 'offset', 'constraints', 'cursor'].map((key) => ({
-          required: [key],
-        })),
+        anyOf: ['mode', 'offset', 'constraints', 'cursor', 'include'].map(
+          (key) => ({
+            required: [key],
+          }),
+        ),
       },
     },
     additionalProperties: false,
@@ -167,6 +179,7 @@ const schemas = {
         question: answerQuestion,
         mode: answerMode,
         constraints: ref('ContraintesDocumentaires'),
+        language: answerLanguage,
       },
       ['id', 'question'],
     ),
@@ -296,6 +309,11 @@ const schemas = {
     ...str,
     enum: ['documente', 'partiel', 'sans-resultat', 'ambigu', 'hors-perimetre'],
   },
+  PresentationDocumentaire: object({
+    language: { const: 'en' },
+    title: str,
+    guidance: str,
+  }),
   AbsenceDocumentaire: object({
     portee: { ...str, enum: ['document', 'registre', 'série'] },
     valeur: str,
@@ -430,6 +448,7 @@ const schemas = {
   VoletDocumentaire: object(
     {
       id: answerPartId,
+      presentation: ref('PresentationDocumentaire'),
       volet: {
         ...str,
         enum: [
@@ -472,6 +491,7 @@ const schemas = {
   ReponseDocumentaire: {
     ...object(
       {
+        presentation: ref('PresentationDocumentaire'),
         etat: ref('EtatDocumentaire'),
         intention: {
           ...str,

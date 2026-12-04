@@ -1,5 +1,7 @@
 import {
   electricityBudget,
+  electricityCombinedRate,
+  electricityPeakOffPeakProfiles,
   electricityPolicies,
   electricityProfiles,
   electricityRate,
@@ -22,6 +24,12 @@ import {
   retirementUrl,
 } from './retirement-comparison.mjs';
 import { isPublicSourceUrl } from './source-url.mjs';
+import {
+  incomeTaxLimit,
+  incomeTaxReference,
+  incomeTaxRules,
+  incomeTaxScenarios,
+} from './income-tax-scenario.mjs';
 
 function proof(reference, source) {
   if (!reference?.locator || !source || !isPublicSourceUrl(source.url))
@@ -43,13 +51,35 @@ export function economicScenarioData(sourceCommit, retirement, dataset) {
   );
   const versionById = new Map(dataset.versions.map((v) => [v.id, v]));
   const sources = new Map(dataset.sources.map((s) => [s.id, s]));
+  const electricityRates = (profile) => ({
+    centsPerMwh: profile.centsPerMwh,
+    rates: electricityPolicies.map((policy) =>
+      electricityRate(profile, policy),
+    ),
+    combinedRate: electricityCombinedRate(profile),
+  });
   return {
     version: 1,
     sourceCommit,
+    impotRevenu: {
+      ...incomeTaxReference,
+      ...incomeTaxRules,
+      maxIncomeEuros: incomeTaxLimit,
+      scenarios: incomeTaxScenarios.map(({ key, title, detail, brackets }) => ({
+        key,
+        title,
+        detail,
+        brackets: brackets.map(([upper, rate]) => ({
+          upperEuros: Number.isFinite(upper) ? upper : null,
+          ratePercent: rate,
+        })),
+      })),
+    },
     electricite: {
       date: electricityReferenceDate,
       maxAnnualKwh,
       tariff: electricitySources.csv,
+      peakOffPeakTariff: electricitySources.peakOffPeakCsv,
       legalSources: {
         vat: electricitySources.vat,
         excise: electricitySources.excise,
@@ -57,9 +87,13 @@ export function economicScenarioData(sourceCommit, retirement, dataset) {
       budget: electricityBudget,
       profiles: electricityProfiles.map((profile) => ({
         ...profile,
-        rates: electricityPolicies.map((policy) =>
-          electricityRate(profile, policy),
-        ),
+        ...electricityRates(profile),
+      })),
+      peakOffPeakProfiles: electricityPeakOffPeakProfiles.map((profile) => ({
+        kva: profile.kva,
+        annualSubscriptionCents: profile.annualSubscriptionCents,
+        ...electricityRates(profile),
+        offPeak: electricityRates({ centsPerMwh: profile.offPeakCentsPerMwh }),
       })),
       policies: electricityPolicies.map((policy) => {
         const version = versionById.get(
