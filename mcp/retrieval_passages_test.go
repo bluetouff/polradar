@@ -42,6 +42,49 @@ func TestInflectedTermMatchesWithoutCountingTheSameRecordTwice(t *testing.T) {
 	}
 }
 
+func TestFichePassageMustBelongToItsVersionAndDocument(t *testing.T) {
+	root := fixture(t)
+	c, err := (&store{root: root}).load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	m := &c.Measures[c.byID["mesure"]]
+	m.Revision = 2
+	c.history[m.ID] = []edition{{ID: "fiche-v2", Number: 2}}
+	pos := 0
+	row := publishedPassage{Parent: "mesure-mesure", Nature: "citation-originale", Texte: "Les chenaux restent ouverts sauf en hiver.", Repere: "Section de test", URL: "https://example.org/programme#article", Document: "Document de test", Rattachement: &fichePassageBinding{Source: "source", Version: "fiche-v2", Position: &pos}}
+	item := newAnswerItem(row.Parent, m.Title, measureURL(m.ID, m.Revision))
+	if _, ok := c.boundPassage(row, &item); !ok || item.Version != "fiche-v2" || item.Passage.Source.ID != "source" || item.Passage.Source.URL != row.URL || item.Author != m.DisplayAuthor {
+		t.Fatalf("attribution : %+v", item)
+	}
+	idx := retrievalIndex{publicIDs: map[string]int{}}
+	idx.appendRankItem(retrievalItem{collection: "passages", item: item})
+	if !reflect.DeepEqual(idx.passages["source-source"], idx.passages[row.Parent]) || len(idx.passages[row.Parent]) != 1 {
+		t.Fatal("passage inaccessible depuis une de ses deux origines")
+	}
+	row.Rattachement.Version = "fiche-v1"
+	if _, ok := c.boundPassage(row, &item); ok {
+		t.Fatal("ancienne version appliquée à une fiche récente")
+	}
+	row.Rattachement.Version = "fiche-v2"
+	row.URL = "https://example.net/autre#article"
+	if _, ok := c.boundPassage(row, &item); ok {
+		t.Fatal("document étranger accepté")
+	}
+	row.URL = "https://example.org/programme#article"
+	pos = 1
+	if _, ok := c.boundPassage(row, &item); ok {
+		t.Fatal("renvoi inexistant accepté")
+	}
+	pos = 0
+	person := c.people[m.Candidate]
+	person.WithdrawnOn = "2026-01-03"
+	c.people[m.Candidate] = person
+	if _, ok := c.boundPassage(row, &item); !ok || item.Status != "archive" {
+		t.Fatal("candidature retirée présentée comme active")
+	}
+}
+
 func TestNewPassagesReachBothTransportsAndKeepTheirEdition(t *testing.T) {
 	root := fixture(t)
 	dir := filepath.Join(root, "api", "passages")

@@ -83,7 +83,7 @@ func TestPublishedCompiledIndexMatchesLive(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(compiled.items) != len(live.items) || !reflect.DeepEqual(compiled.postings, live.postings) || !reflect.DeepEqual(compiled.publicIDs, live.publicIDs) {
+	if len(compiled.items) != len(live.items) || !reflect.DeepEqual(compiled.postings, live.postings) || !reflect.DeepEqual(compiled.publicIDs, live.publicIDs) || !reflect.DeepEqual(compiled.passages, live.passages) {
 		t.Fatal("le build a changé les entrées ou le classement de recherche")
 	}
 	for i := range live.items {

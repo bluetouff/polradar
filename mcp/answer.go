@@ -400,6 +400,9 @@ func (c *snapshot) answerContext(ctx context.Context, a answerArgs) (any, bool, 
 		if handled, err := c.answerConstrained(&result, a, topic, people); err != nil {
 			return nil, false, err
 		} else if handled {
+			if err := c.answerLocatedPassages(&result, topic); err != nil {
+				return nil, false, err
+			}
 			return finalizeAnswer(result, a.Format)
 		}
 	}
@@ -577,6 +580,9 @@ func (c *snapshot) answerContext(ctx context.Context, a answerArgs) (any, bool, 
 				c.attachMeasurePassages(item, c.Measures[n], topic)
 			}
 		}
+	}
+	if err := c.answerLocatedPassages(&result, topic); err != nil {
+		return nil, false, err
 	}
 	return finalizeAnswer(result, a.Format)
 }
