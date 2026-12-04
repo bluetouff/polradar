@@ -59,7 +59,7 @@ export const sourceSchema = z.object({
   watch: z.boolean().optional(),
   checked: dateSchema,
 });
-export const sourceRefSchema = z.object({
+export const sourceRefSchema = z.strictObject({
   sourceId: idSchema,
   locator: z.string().min(1).max(1000),
   fragment: z
@@ -213,7 +213,7 @@ export const pollSchema = z.object({
   uncertainty: text,
 });
 
-export const metricSchema = z.object({
+export const metricSchema = z.strictObject({
   key: idSchema,
   label: text,
   value: z.number(),
@@ -221,7 +221,7 @@ export const metricSchema = z.object({
   condition: z.string().trim().min(1).max(500).optional(),
   sourceId: idSchema,
 });
-export const amountSchema = z.object({
+export const amountSchema = z.strictObject({
   label: text,
   value: z.number(),
   unit: text,
@@ -230,7 +230,15 @@ export const amountSchema = z.object({
   condition: z.string().trim().min(1).max(500).optional(),
   sourceId: idSchema,
 });
-export const measureSnapshotSchema = z.object({
+const measureReferenceSchema = sourceRefSchema.extend({
+  fields: z
+    .array(z.enum(['beneficiaries', 'timing', 'financing']))
+    .min(1)
+    .max(3)
+    .refine((fields) => new Set(fields).size === fields.length)
+    .optional(),
+});
+export const measureSnapshotSchema = z.strictObject({
   title: text,
   description: text,
   beneficiaries: z.string().max(2000).nullable(),
@@ -238,7 +246,7 @@ export const measureSnapshotSchema = z.object({
   financing: z.string().max(2000).nullable(),
   metrics: z.array(metricSchema),
   amounts: z.array(amountSchema),
-  sourceRefs: z.array(sourceRefSchema).min(1),
+  sourceRefs: z.array(measureReferenceSchema).min(1),
   scope: z.enum(['campagne', 'parti', 'orientation', 'archive']),
   partyAuthor: partyAuthorSchema.optional(),
   edition: text,
@@ -322,6 +330,20 @@ export function validateFeatures(dataset) {
   const sources = new Map(dataset.sources.map((s) => [s.id, s])),
     parents = new Map(dataset.engagements.map((e) => [e.id, e]));
   const measures = new Map(dataset.measures.map((m) => [m.id, m]));
+  function checkReferences(id, snapshot) {
+    const cited = new Set(snapshot.sourceRefs.map((ref) => ref.sourceId));
+    for (const ref of snapshot.sourceRefs) {
+      if (!sources.has(ref.sourceId)) errors.push(`${id}: source inconnue`);
+      for (const field of ref.fields ?? [])
+        if (!snapshot[field]?.trim())
+          errors.push(`${id}: passage affecté à un champ vide (${field})`);
+    }
+    for (const fact of [...snapshot.metrics, ...snapshot.amounts])
+      if (!cited.has(fact.sourceId))
+        errors.push(
+          `${id}: source du chiffre absente des références de la fiche (${fact.sourceId})`,
+        );
+  }
   for (const [alias, target] of measureAliases) {
     const canonical = measures.get(target);
     const retired = dataset.versions.filter(
@@ -360,13 +382,7 @@ export function validateFeatures(dataset) {
       errors.push(`${measure.id}: dossier parent incohérent`);
     if (measure.checked > today)
       errors.push(`${measure.id}: consultation future`);
-    for (const ref of [
-      ...measure.sourceRefs,
-      ...measure.metrics,
-      ...measure.amounts,
-    ])
-      if (!sources.has(ref.sourceId))
-        errors.push(`${measure.id}: source inconnue`);
+    checkReferences(measure.id, measure);
     if (measure.scope === 'archive' && !measure.edition.includes('2022'))
       errors.push(`${measure.id}: archive sans millésime`);
     if (measure.partyAuthor !== parent?.partyAuthor)
@@ -433,13 +449,7 @@ export function validateFeatures(dataset) {
         ))
     )
       errors.push(`${version.id}: auteur collectif sans document de parti`);
-    for (const ref of [
-      ...version.snapshot.sourceRefs,
-      ...version.snapshot.metrics,
-      ...version.snapshot.amounts,
-    ])
-      if (!sources.has(ref.sourceId))
-        errors.push(`${version.id}: source inconnue`);
+    checkReferences(version.id, version.snapshot);
   }
   for (const row of dataset.watch) {
     if (!sources.has(row.sourceId))

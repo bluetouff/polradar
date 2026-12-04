@@ -74,7 +74,7 @@ func (c *snapshot) appendRetrievalProgrammeItems(emit func(retrievalItem)) {
 		}
 		emit(retrievalItem{collection: collection, item: item, text: answerText(strings.Join(text, " "), retrievalProgrammeTextLimit), recipe: "mesure",
 			selectFacts: func(query retrievalQuery, item answerItem) answerItem {
-				return selectRetrievalProgrammeFacts(query, item, c.Measures[i])
+				return c.selectRetrievalProgrammeFacts(query, item, c.Measures[i])
 			}})
 	}
 
@@ -145,19 +145,15 @@ func (c *snapshot) appendRetrievalProgrammeItems(emit func(retrievalItem)) {
 	}
 }
 
-func selectRetrievalProgrammeFacts(query retrievalQuery, item answerItem, m measure) answerItem {
+func (c *snapshot) selectRetrievalProgrammeFacts(query retrievalQuery, item answerItem, m measure) answerItem {
 	item.Facts = slices.DeleteFunc(slices.Clone(item.Facts), func(fact answerFact) bool {
 		return !query.matchesFactDate(item, fact)
 	})
 	fields := requestedFicheFields(query.topic)
-	if len(fields) == 0 || len(query.dates) != 0 || len(item.Facts) == answerFactLimit || len(item.Sources) == answerSourceLimit {
+	if len(fields) == 0 || len(query.dates) != 0 || len(item.Facts) == answerFactLimit {
 		return item
 	}
-	facts, _ := editorialMeasureFacts(m, item, fields)
-	if len(facts) != 0 {
-		item.Sources = slices.Clone(item.Sources)
-		item.addSource(editorialMeasureSource(item))
-		item.Facts = append(item.Facts, facts[:min(len(facts), answerFactLimit-len(item.Facts))]...)
-	}
+	item.Sources = slices.Clone(item.Sources)
+	c.addEditorialMeasureFacts(&item, m, fields)
 	return item
 }

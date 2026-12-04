@@ -51,6 +51,7 @@ type source struct {
 	Checked              string  `json:"checked"`
 }
 type reference struct {
+	Fields   []string             `json:"fields,omitempty"`
 	SourceID string               `json:"sourceId"`
 	Locator  string               `json:"locator"`
 	Fragment string               `json:"fragment,omitempty"`
@@ -308,6 +309,9 @@ func (c *snapshot) cited(ref reference) map[string]any {
 		link = strings.SplitN(link, "#", 2)[0] + "#" + ref.Fragment
 	}
 	citation := map[string]any{"id": s.ID, "document": s.Title, "url": link, "passage": ref.Locator, "publication": s.Published, "anneePublication": s.PublishedYear, "justificatifPublication": s.PublicationReference, "consultation": s.Checked}
+	if len(ref.Fields) != 0 {
+		citation["fields"] = ref.Fields
+	}
 	if fact := ref.documentedFact(link); fact != nil {
 		citation["fait"] = fact
 	}

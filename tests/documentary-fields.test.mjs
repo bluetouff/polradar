@@ -44,6 +44,58 @@ const fiche = (sourceRefs, fields = {}) => ({
   ...fields,
 });
 
+test('un même chiffre reste distinct par unité, période et condition', () => {
+  const refs = [
+    { unit: '€', period: 'mois', condition: 'en zone rurale' },
+    { unit: '€', period: 'an', condition: 'en zone rurale' },
+    { unit: '%', period: 'an', condition: 'en zone rurale' },
+    { unit: '€', period: 'mois', condition: 'en zone urbaine' },
+  ].map((details) => {
+    const r = ref('Montant', '5');
+    return { ...r, fact: { ...r.fact, ...details } };
+  });
+  const run = (rows) => auditDocumentaryFields([fiche(rows)], sources);
+  const first = run(refs);
+  assert.deepEqual(run([...refs].reverse()), first);
+  assert.deepEqual(run([...refs, refs[0]]).aArbitrer, first.aArbitrer);
+  assert.equal(first.propositions.length, 0);
+  assert.equal(first.aArbitrer[0].lectures.length, 4);
+  assert.ok(
+    first.aArbitrer[0].lectures.every(
+      (r) => r.unite && r.periode && r.condition,
+    ),
+  );
+});
+
+test('compte séparément les champs renseignés et ceux associés à un passage', () => {
+  const r = {
+    sourceId: 'programme',
+    locator: 'Section A',
+    fields: ['beneficiaries'],
+  };
+  const values = {
+    beneficiaries: 'Locataires',
+    timing: '2029',
+    metrics: [{ sourceId: 'programme' }],
+  };
+  const report = auditDocumentaryFields(
+    [fiche([r], values), fiche([r, { ...r, locator: 'Section B' }], values)],
+    sources,
+  );
+  assert.deepEqual(report.couverture.beneficiaries, {
+    renseignes: 2,
+    avecRepereSource: 2,
+  });
+  assert.deepEqual(report.couverture.timing, {
+    renseignes: 2,
+    avecRepereSource: 0,
+  });
+  assert.deepEqual(report.couverture.metrics, {
+    renseignes: 2,
+    avecRepereSource: 1,
+  });
+});
+
 test('propose les cinq champs structurés en conservant les valeurs, le périmètre et leur preuve', () => {
   const measures = [
     fiche([

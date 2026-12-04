@@ -276518,10 +276518,10 @@
     "candidate": "melenchon",
     "theme": "social",
     "parentId": "melenchon-projet-coalition-lfi-ecologistes-social",
-    "revision": 2,
+    "revision": 3,
     "title": "Créer un complément de revenu pour les jeunes dès 18 ans et les lycéens professionnels dès 16 ans",
     "description": "Le projet veut compléter les revenus jusqu’à 1 337 euros par mois, référence retenue par le texte. Il prévoit d’abord les jeunes à partir de 18 ans et les élèves de lycée professionnel à partir de 16 ans. Le texte commun est soumis au vote des adhérents écologistes du 10 au 13 décembre 2026.",
-    "beneficiaries": null,
+    "beneficiaries": "La première phase concerne les jeunes dès 18 ans et les élèves de lycée professionnel dès 16 ans.",
     "timing": null,
     "financing": null,
     "metrics": [
@@ -276572,6 +276572,14 @@
           "unit": "ans",
           "condition": "Première phase du projet. L’accès à cet âge vise les élèves de lycée professionnel."
         }
+      },
+      {
+        "sourceId": "ecologistes-projet-protocole-lfi-20261130",
+        "locator": "Page 8, section 4, paragraphe sur la garantie d’autonomie, publics de la première phase.",
+        "fragment": "page=8",
+        "fields": [
+          "beneficiaries"
+        ]
       }
     ],
     "scope": "parti",

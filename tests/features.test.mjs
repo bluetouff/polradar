@@ -5,6 +5,8 @@ import {
   validateDataset,
   validateFeatures,
   metricSchema,
+  measureSchema,
+  measureSnapshotSchema,
   amountSchema,
   civilDateInParis,
 } from '../src/lib/schema.mjs';
@@ -221,6 +223,59 @@ test('les champs inconnus restent distincts des valeurs numériques', () => {
   const amount = original.measures.find((row) => row.amounts.length).amounts[0];
   for (const period of ['jour', 'cinq ans', ''])
     assert.equal(amountSchema.safeParse({ ...amount, period }).success, false);
+});
+
+test('les métadonnées des fiches et versions ne peuvent disparaître silencieusement', () => {
+  const snapshot = original.versions[0].snapshot;
+  assert.equal(
+    measureSchema.safeParse({
+      ...original.measures[0],
+      financng: 'Fonds public',
+    }).success,
+    false,
+  );
+  assert.equal(
+    measureSnapshotSchema.safeParse({ ...snapshot, deadLine: '2034' }).success,
+    false,
+  );
+  const source = snapshot.sourceRefs[0];
+  for (const bad of [
+    { field: ['timing'] },
+    { fields: ['unknown'] },
+    { fields: ['timing', 'timing'] },
+  ]) {
+    assert.equal(
+      measureSnapshotSchema.safeParse({
+        ...snapshot,
+        sourceRefs: [{ ...source, ...bad }],
+      }).success,
+      false,
+    );
+  }
+  assert.ok(
+    mutate((data) => {
+      const current = data.versions[0].snapshot;
+      current.timing = null;
+      current.sourceRefs[0].fields = ['timing'];
+    }).some((msg) => msg.includes('champ vide')),
+  );
+  assert.ok(
+    mutate((data) => {
+      const current = data.versions[0].snapshot;
+      const other = data.sources.find(
+        (s) => !current.sourceRefs.some((r) => s.id === r.sourceId),
+      );
+      current.metrics = [
+        {
+          key: 'duree',
+          label: 'Durée',
+          value: 1,
+          unit: 'an',
+          sourceId: other.id,
+        },
+      ];
+    }).some((msg) => msg.includes('absente des références')),
+  );
 });
 test('l’historique accepte seulement l’ajout de versions', () => {
   const previous = original.versions.slice(0, 2),

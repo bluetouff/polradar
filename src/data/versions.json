@@ -349114,5 +349114,83 @@
       "checked": "2026-12-04",
       "partyAuthor": "La France insoumise et Les Écologistes"
     }
+  },
+  {
+    "id": "projet-coalition-lfi-ecologistes-garantie-autonomie-jeunes-lycees-pro-v3",
+    "measureId": "projet-coalition-lfi-ecologistes-garantie-autonomie-jeunes-lycees-pro",
+    "number": 3,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-04",
+    "recordedAt": "2026-12-04T08:24:17.760Z",
+    "summary": "Précision des publics de la première phase d’après la page 8 du projet de protocole.",
+    "snapshot": {
+      "title": "Créer un complément de revenu pour les jeunes dès 18 ans et les lycéens professionnels dès 16 ans",
+      "description": "Le projet veut compléter les revenus jusqu’à 1 337 euros par mois, référence retenue par le texte. Il prévoit d’abord les jeunes à partir de 18 ans et les élèves de lycée professionnel à partir de 16 ans. Le texte commun est soumis au vote des adhérents écologistes du 10 au 13 décembre 2026.",
+      "beneficiaries": "La première phase concerne les jeunes dès 18 ans et les élèves de lycée professionnel dès 16 ans.",
+      "timing": null,
+      "financing": null,
+      "metrics": [
+        {
+          "key": "revenu-garanti",
+          "label": "Seuil mensuel visé pour la garantie d’autonomie",
+          "value": 1337,
+          "unit": "euros par mois",
+          "sourceId": "ecologistes-projet-protocole-lfi-20261130",
+          "condition": "Première phase proposée pour les jeunes dès 18 ans et les élèves de lycée professionnel dès 16 ans."
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "ecologistes-projet-protocole-lfi-20261130",
+          "locator": "Page 8, section 4, paragraphe sur l’enseignement professionnel et la garantie d’autonomie, phrase définissant le complément et le seuil mensuel.",
+          "fragment": "page=8",
+          "fact": {
+            "label": "Seuil mensuel visé pour la garantie d’autonomie",
+            "subject": "Garantie d’autonomie",
+            "value": "1337",
+            "unit": "euros par mois",
+            "basis": "Revenu total mensuel visé après complément, d’après le seuil retenu dans le projet.",
+            "condition": "Première phase proposée pour les jeunes dès 18 ans et les élèves de lycée professionnel dès 16 ans."
+          }
+        },
+        {
+          "sourceId": "ecologistes-projet-protocole-lfi-20261130",
+          "locator": "Page 8, section 4, paragraphe sur l’enseignement professionnel et la garantie d’autonomie, âge général prévu pour la première phase.",
+          "fragment": "page=8",
+          "fact": {
+            "label": "Âge minimal prévu pour les jeunes",
+            "subject": "Garantie d’autonomie des jeunes",
+            "value": "18",
+            "unit": "ans",
+            "condition": "Première phase du projet. Le texte prévoit un accès dès 16 ans pour les élèves de lycée professionnel."
+          }
+        },
+        {
+          "sourceId": "ecologistes-projet-protocole-lfi-20261130",
+          "locator": "Page 8, section 4, paragraphe sur l’enseignement professionnel et la garantie d’autonomie, âge prévu pour les élèves de lycée professionnel.",
+          "fragment": "page=8",
+          "fact": {
+            "label": "Âge minimal prévu pour les élèves de lycée professionnel",
+            "subject": "Garantie d’autonomie des lycéens professionnels",
+            "value": "16",
+            "unit": "ans",
+            "condition": "Première phase du projet. L’accès à cet âge vise les élèves de lycée professionnel."
+          }
+        },
+        {
+          "sourceId": "ecologistes-projet-protocole-lfi-20261130",
+          "locator": "Page 8, section 4, paragraphe sur la garantie d’autonomie, publics de la première phase.",
+          "fragment": "page=8",
+          "fields": [
+            "beneficiaries"
+          ]
+        }
+      ],
+      "scope": "parti",
+      "edition": "Projet de coalition soumis au vote des adhérents écologistes du 10 au 13 décembre 2026",
+      "checked": "2026-12-04",
+      "partyAuthor": "La France insoumise et Les Écologistes"
+    }
   }
 ]
