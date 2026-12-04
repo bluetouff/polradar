@@ -36,6 +36,7 @@ func toolInput[I any](name string) *jsonschema.Schema {
 	}
 	switch name {
 	case answerTool:
+		setEnum("mode", "", "recherche")
 		setEnum("format", "", "court", "dossier")
 		props["question"].MinLength = jsonschema.Ptr(1)
 		props["question"].MaxLength = jsonschema.Ptr(answerMaxQuestion)

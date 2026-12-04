@@ -42,6 +42,7 @@ type theme struct {
 }
 type source struct {
 	ID                   string  `json:"id"`
+	Kind                 string  `json:"kind"`
 	Title                string  `json:"title"`
 	URL                  string  `json:"url"`
 	Published            *string `json:"published"`
@@ -145,13 +146,13 @@ type snapshot struct {
 	pollNotices  *pollNoticeCatalogue
 	pollPassages *pollPassageRegistry
 	catalog
-	commit                                string
-	root                                  string
-	corpusDigest, compiledRetrievalDigest string
-	byID                                  map[string]int
-	bySource                              map[string]source
-	people                                map[string]candidate
-	history                               map[string][]edition
+	commit                                                    string
+	root                                                      string
+	corpusDigest, compiledRetrievalDigest, publicSearchDigest string
+	byID                                                      map[string]int
+	bySource                                                  map[string]source
+	people                                                    map[string]candidate
+	history                                                   map[string][]edition
 }
 type store struct {
 	root    string
@@ -204,6 +205,7 @@ func (s *store) load() (*snapshot, error) {
 		return s.current, nil
 	}
 	c := &snapshot{commit: marker.Commit, root: root, corpusDigest: marker.SHA256[corpusExport],
+		publicSearchDigest:      marker.SHA256[publicSearchPath],
 		compiledRetrievalDigest: marker.CompiledRetrieval, byID: map[string]int{}, bySource: map[string]source{}}
 	c.contract, err = loadContract(root)
 	if err != nil {

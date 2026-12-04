@@ -224,11 +224,22 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 	namedVoteMissing := false
 	delegationMissing := false
 	summaryMissing := false
+	var otherSubjects []answerLink
 	for i := range index.Actes {
 		r := &index.Actes[i]
 		if ballot != "" && r.ID != ballot || num != "" && !strings.HasSuffix(r.ID, "V"+num) ||
-			legislature != "" && !strings.HasPrefix(r.ID, legislature) || dayMonth != "" && !strings.HasSuffix(r.Date, dayMonth) ||
-			!matchAct(r, a, terms) || (datedTotals || datedNominal) && !matchesDatedVote(r, subject, wholeBill) {
+			legislature != "" && !strings.HasPrefix(r.ID, legislature) || dayMonth != "" && !strings.HasSuffix(r.Date, dayMonth) {
+			continue
+		}
+		if !matchAct(r, a, terms) {
+			if num != "" && len(terms) > 0 && len(people) == 0 && len(otherSubjects) < 2 && matchAct(r, a, nil) {
+				if href := answerDocumentURL(r.Source); href != "" {
+					otherSubjects = append(otherSubjects, answerLink{r.Titre, href})
+				}
+			}
+			continue
+		}
+		if (datedTotals || datedNominal) && !matchesDatedVote(r, subject, wholeBill) {
 			continue
 		}
 		// A vote on the article itself is distinct from a motion or amendment that mentions it.
@@ -315,6 +326,9 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 	}
 	result.finish(total, "Les résultats donnent l’objet du scrutin et son lien officiel.")
 	switch {
+	case total == 0 && len(otherSubjects) == 1:
+		result.Explanation = "Le registre associe ce numéro à « " + otherSubjects[0].Label + " ». Vérifiez l’intitulé du texte recherché."
+		result.Links = append(result.Links, otherSubjects[0])
 	case num != "" && total > 1:
 		result.describe("ambigu", "numero_reutilise", "Plusieurs scrutins portent ce numéro. Indiquez la législature avec la date ou la référence officielle.")
 	case (datedTotals || datedNominal) && total > 1:
@@ -835,6 +849,7 @@ func pollPeriod(r record) string {
 var (
 	answerMonthPeriod   = regexp.MustCompile(`\b[0-9]{4}-[0-9]{2}\b`)
 	answerQuarterPeriod = regexp.MustCompile(`(?i)\b([0-9]{4})-Q([1-4])\b`)
+	answerNamedQuarter  = regexp.MustCompile(`\b(premier|1er|deuxieme|second|2e|2eme|troisieme|3e|3eme|quatrieme|4e|4eme) trimestre (?:de |de l annee )?([0-9]{4})\b`)
 	answerPeriodInText  = regexp.MustCompile(`\b(?:t([1-4]) ([0-9]{4})|([a-z]+) ([0-9]{4}))\b`)
 	answerYear          = regexp.MustCompile(`\b[0-9]{4}\b`)
 )
@@ -845,6 +860,10 @@ func economyPeriod(question string) string {
 	}
 	if match := answerMonthPeriod.FindString(question); match != "" {
 		return match
+	}
+	if match := answerNamedQuarter.FindStringSubmatch(normalize(question)); match != nil {
+		order := map[string]string{"premier": "1", "1er": "1", "deuxieme": "2", "second": "2", "2e": "2", "2eme": "2", "troisieme": "3", "3e": "3", "3eme": "3", "quatrieme": "4", "4e": "4", "4eme": "4"}
+		return match[2] + "-Q" + order[match[1]]
 	}
 	for _, match := range answerPeriodInText.FindAllStringSubmatch(normalize(question), -1) {
 		if match[1] != "" {
@@ -897,6 +916,9 @@ func (c *snapshot) answerEconomy(result *documentaryAnswer, question, topic stri
 			selected = nil
 		}
 	}
+	if len(selected) != 1 && answerHas(normalize(question), "eurostat") {
+		selected = scopedEconomicSeries(rows, normalize(question))
+	}
 	if len(selected) != 1 {
 		result.describe("ambigu", "serie_a_preciser", "Précisez la série, l’unité et la période. Les indicateurs distinguent la France, les unités et les fréquences publiées.")
 		for _, row := range selected[:min(len(selected), answerLimit)] {
@@ -921,12 +943,16 @@ func (c *snapshot) answerEconomy(result *documentaryAnswer, question, topic stri
 	if err := addSeriesObservation(&item, row, period); err != nil {
 		return err
 	}
+	presentSeriesObservation(&item, normalize(question))
 	result.Coverage.URL = item.URL
 	result.Title = item.Title
 	result.Links = append(result.Links, answerLink{"Voir la série et le graphique", item.URL})
 	if len(item.Facts) == 0 {
 		result.Coverage.Total = new(int)
 		result.describe("sans-resultat", "observation_absente", "La série est documentée. Cette édition ne donne pas d’observation chiffrée pour la période demandée.")
+		if period != "" {
+			result.citeAbsence("série", "Observation absente pour "+period, item.URL)
+		}
 		return nil
 	}
 	result.Results = append(result.Results, item)

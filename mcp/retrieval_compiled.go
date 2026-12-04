@@ -21,7 +21,7 @@ import (
 const (
 	compiledRetrievalPath = "api/index-preuves.txt"
 	// Bump the format when changing the corpus-to-postings or recipe rules.
-	compiledRetrievalVersion  = 1
+	compiledRetrievalVersion  = 2
 	compiledRetrievalLimit    = 10 << 20 // Also fits the existing static archive reader.
 	compiledRetrievalExpanded = 32 << 20
 	compiledRetrievalLine     = 1 << 20
@@ -31,6 +31,7 @@ type compiledRetrievalHeader struct {
 	Version int    `json:"version"`
 	Site    string `json:"site"`
 	Corpus  string `json:"corpus"`
+	Search  string `json:"recherche,omitempty"`
 	Lexicon string `json:"lexicon"`
 	Items   int    `json:"items"`
 	Terms   int    `json:"terms"`
@@ -86,7 +87,7 @@ func unpackRetrievalPostings(packed []byte, count int) ([]uint32, error) {
 
 func (c *snapshot) writeCompiledRetrieval(w io.Writer, index retrievalIndex) error {
 	encoder := json.NewEncoder(w)
-	if err := encoder.Encode(compiledRetrievalHeader{compiledRetrievalVersion, c.commit, c.corpusDigest,
+	if err := encoder.Encode(compiledRetrievalHeader{compiledRetrievalVersion, c.commit, c.corpusDigest, c.publicSearchDigest,
 		retrievalLexiconDigest(), len(index.items), len(index.postings)}); err != nil {
 		return err
 	}
@@ -144,11 +145,11 @@ func (c *snapshot) readCompiledRetrievalIndex() (retrievalIndex, error) {
 	scan.Buffer(make([]byte, 16<<10), compiledRetrievalLine)
 	read := func(value any) bool { return scan.Scan() && json.Unmarshal(scan.Bytes(), value) == nil }
 	var header compiledRetrievalHeader
-	if !read(&header) || header.Version != compiledRetrievalVersion || header.Site != c.commit || header.Corpus != c.corpusDigest ||
+	if !read(&header) || header.Version != compiledRetrievalVersion || header.Site != c.commit || header.Corpus != c.corpusDigest || header.Search != c.publicSearchDigest ||
 		header.Lexicon != retrievalLexiconDigest() || header.Items <= 0 || header.Items > 100_000 || header.Terms <= 0 || header.Terms > 300_000 {
 		return retrievalIndex{}, invalidCorpus
 	}
-	index := retrievalIndex{postings: map[string][]uint32{}}
+	index := retrievalIndex{postings: map[string][]uint32{}, publicIDs: map[string]int{}}
 	for range header.Items {
 		var packed compiledRetrievalItem
 		if !read(&packed) {
@@ -162,7 +163,7 @@ func (c *snapshot) readCompiledRetrievalIndex() (retrievalIndex, error) {
 		if !c.bindCompiledRetrievalItem(&row) {
 			return retrievalIndex{}, invalidCorpus
 		}
-		index.items = append(index.items, row)
+		index.appendRankItem(row)
 	}
 	previous := ""
 	for range header.Terms {
@@ -271,7 +272,10 @@ func precompileRetrieval(root string) error {
 	if err != nil {
 		return fmt.Errorf("chargement du corpus pour précompiler les preuves : %w", err)
 	}
-	index := c.buildRetrievalIndex()
+	index, err := c.buildRetrievalIndex()
+	if err != nil {
+		return fmt.Errorf("lecture du catalogue public de recherche : %w", err)
+	}
 	checksum := sha256.New()
 	if err := writeRetrievalArtifact(filepath.Join(c.root, compiledRetrievalPath), func(file *os.File) error {
 		text := base64.NewEncoder(base64.StdEncoding, io.MultiWriter(file, checksum))

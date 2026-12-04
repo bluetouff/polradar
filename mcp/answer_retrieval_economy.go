@@ -2,8 +2,22 @@ package main
 
 import (
 	"encoding/json"
+	"math/big"
+	"regexp"
 	"strings"
 )
+
+var economicRequestWords = tokenSet(retrievalTerms("série Eurostat reprise Polradar montant France français française fin trimestre premier deuxième second troisième quatrième millions milliards euros arrondi arrondie arrondir décimale décimales dixième pourcentage points PIB valeur nominale courants donne indique exprime exprimé représente atteignait atteint"))
+var economicPeriodWord = regexp.MustCompile(`^(?:(?:19|20)[0-9]{2}|[qt][1-4])$`)
+
+func economicSubjectCovered(terms, title map[string]bool) bool {
+	for word := range terms {
+		if !title[word] && !economicRequestWords[word] && !economicPeriodWord.MatchString(word) {
+			return false
+		}
+	}
+	return true
+}
 
 func appendRetrievalSeries(row record, emit func(retrievalItem)) {
 	item, err := economicSeriesItem(row)
@@ -43,13 +57,73 @@ func selectRetrievalSeriesFacts(query retrievalQuery, item answerItem, row recor
 		return result.Results[0]
 	}
 	period := economyPeriod(query.question)
+	if row.str("unit") == "M€" && answerHas(query.topic, "en euros", "en millions d euros", "en milliards d euros") &&
+		!economicSubjectCovered(tokenSet(retrievalTerms(query.topic)), tokenSet(retrievalTerms(row.str("title")))) {
+		return item
+	}
 	if period != "" || answerHas(query.topic, "dernier", "derniere", "actuel", "actuelle", "derniere observation") {
 		addSeriesObservation(&item, row, period)
+		presentSeriesObservation(&item, query.topic)
 		if len(item.Facts) > 0 {
 			item.Status = "observation"
 		}
 	}
 	return item
+}
+
+// Match the subject in the requested unit when the publisher is explicit.
+func scopedEconomicSeries(rows []record, topic string) []record {
+	if outsideFrenchScope(topic) || !answerHas(topic, "en euros", "en millions d euros", "en milliards d euros", "en part du pib", "en pourcentage du pib", "en points de pib") {
+		return nil
+	}
+	terms := tokenSet(retrievalTerms(topic))
+	best := 2
+	var selected []record
+	for _, row := range rows {
+		if !seriesMatchesRequestedScope(topic, row) {
+			continue
+		}
+		title := tokenSet(retrievalTerms(row.str("title")))
+		matches := 0
+		for word := range title {
+			if terms[word] && !answerHas("part pib encours taux points valeur", word) {
+				matches++
+			}
+		}
+		if matches < best {
+			continue
+		}
+		if !economicSubjectCovered(terms, title) {
+			continue
+		}
+		if matches > best {
+			best, selected = matches, nil
+		}
+		selected = append(selected, row)
+	}
+	return selected
+}
+
+func presentSeriesObservation(item *answerItem, topic string) {
+	if len(item.Facts) != 1 || item.Facts[0].Unit != "M€" || !answerHas(topic, "en milliards d euros") {
+		return
+	}
+	fact := &item.Facts[0]
+	if !answerNumberParts.MatchString(fact.Value) {
+		return
+	}
+	number, ok := new(big.Rat).SetString(fact.Value)
+	if !ok {
+		return
+	}
+	_, decimals, _ := strings.Cut(fact.Value, ".")
+	number.Quo(number, big.NewRat(1000, 1))
+	value := strings.TrimRight(strings.TrimRight(number.FloatString(len(decimals)+3), "0"), ".")
+	if answerHas(topic, "une decimale", "au dixieme") {
+		value = number.FloatString(1)
+	}
+	fact.Basis = strings.TrimSpace(fact.Basis + " · Valeur publiée : " + fact.Value + " M€.")
+	fact.Value, fact.Unit = value, "milliards d’euros"
 }
 
 // Select compatible series before reading values. In particular a ratio to

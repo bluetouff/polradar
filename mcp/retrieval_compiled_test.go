@@ -61,7 +61,7 @@ func TestCompiledRetrievalRejectsCorruptIndexAndKeepsFallback(t *testing.T) {
 	if _, err := c.readCompiledRetrievalIndex(); err == nil {
 		t.Fatal("un index altéré doit être écarté")
 	}
-	if got := c.retrieval.find(c, query); !reflect.DeepEqual(got, expected) {
+	if got, err := c.retrieval.find(c, query); err != nil || !reflect.DeepEqual(got, expected) {
 		t.Fatalf("le lecteur de secours change la réponse : %+v / %+v", got, expected)
 	}
 }
@@ -78,8 +78,11 @@ func TestPublishedCompiledIndexMatchesLive(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	live := c.buildRetrievalIndex()
-	if len(compiled.items) != len(live.items) || !reflect.DeepEqual(compiled.postings, live.postings) {
+	live, err := c.buildRetrievalIndex()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(compiled.items) != len(live.items) || !reflect.DeepEqual(compiled.postings, live.postings) || !reflect.DeepEqual(compiled.publicIDs, live.publicIDs) {
 		t.Fatal("le build a changé les entrées ou le classement de recherche")
 	}
 	for _, query := range []retrievalQuery{
