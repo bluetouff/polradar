@@ -1,5 +1,24 @@
 [
   {
+    "run": "47448628160",
+    "attempt": 1,
+    "at": "2026-12-04T23:40:58.106Z",
+    "scope": "sondages",
+    "rows": [
+      {
+        "id": "sondages",
+        "checked": "2026-12-04T23:40:55Z",
+        "dataDate": "2026-11-30",
+        "lastChange": null,
+        "lastSuccessAt": "2026-12-03T08:53:24Z",
+        "status": "unavailable",
+        "changes": [],
+        "review": [],
+        "incidents": ["Index ou relevé indisponible"]
+      }
+    ]
+  },
+  {
     "run": "47367604915",
     "attempt": 1,
     "at": "2026-12-04T15:51:49.190Z",
