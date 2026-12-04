@@ -1,0 +1,89 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.unenouvelleenergie.fr/stop-a-lincompetence-et-a-la-pretention-dune-technocratie-depassee/",
+  "sha256Original": "b9b3f9f2b2f822c1728fa870611821d8ac3f4ce58099613e68e38d9374074341",
+  "passages": [
+    {
+      "texte": "doctrine d’intervention immédiate et ciblée",
+      "repere": "Première réponse, passage sur la doctrine d’intervention et la disponibilité des unités.",
+      "fragment": ":~:text=doctrine%20d%E2%80%99intervention%20imm%C3%A9diate%20et%20cibl%C3%A9e"
+    },
+    {
+      "texte": "Je proposerai qu’en cas d’insolvabilité, un prélèvement sur les aides sociales contribue au remboursement.",
+      "repere": "Première réponse, dernier paragraphe consacré au remboursement des destructions.",
+      "fragment": ":~:text=un%20pr%C3%A9l%C3%A8vement%20sur%20les%20aides%20sociales"
+    },
+    {
+      "texte": "mobiliser la commande publique",
+      "repere": "Réponse sur la concurrence industrielle et technologique, deuxième paragraphe, passage sur les capitaux et la commande publique.",
+      "fragment": ":~:text=mobiliser%20la%20commande%20publique"
+    },
+    {
+      "texte": "Demain, des routeurs orienteront nos demandes vers les différents modèles d’IA selon leur performance, leur coût ou la confidentialité des données.",
+      "repere": "Réponse sur la concurrence industrielle et technologique, premier paragraphe.",
+      "fragment": ":~:text=des%20routeurs%20orienteront%20nos%20demandes"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "lisnard-intervenir-des-premieres-infractions-emeutes",
+      "version": 1,
+      "repere": "Première réponse, passage sur la doctrine d’intervention et la disponibilité des unités.",
+      "ancreFiche": ":~:text=doctrine%20d%E2%80%99intervention%20imm%C3%A9diate%20et%20cibl%C3%A9e",
+      "fragment": ":~:text=doctrine%20d%E2%80%99intervention%20imm%C3%A9diate%20et%20cibl%C3%A9e",
+      "empreinte": "a45ec0061cba5427877ac08d8b8d99a9b05426f3c3f7feba6474074cbe87987d",
+      "termes": ["ciblée", "doctrine", "immédiate", "intervention"]
+    },
+    {
+      "fiche": "lisnard-prelever-aides-en-cas-insolvabilite-destructions",
+      "version": 1,
+      "repere": "Première réponse, dernier paragraphe consacré au remboursement des destructions.",
+      "ancreFiche": ":~:text=un%20pr%C3%A9l%C3%A8vement%20sur%20les%20aides%20sociales",
+      "fragment": ":~:text=un%20pr%C3%A9l%C3%A8vement%20sur%20les%20aides%20sociales",
+      "empreinte": "b576e38c8cfa6bef921c947bb32ae2baf06620f054e18a4fbb142855d854b19f",
+      "termes": [
+        "aides",
+        "cas",
+        "contribue",
+        "insolvabilité",
+        "proposerai",
+        "prélèvement",
+        "remboursement",
+        "sociales"
+      ]
+    },
+    {
+      "fiche": "lisnard-commande-publique-champions-technologiques",
+      "version": 1,
+      "repere": "Réponse sur la concurrence industrielle et technologique, deuxième paragraphe, passage sur les capitaux et la commande publique.",
+      "ancreFiche": ":~:text=mobiliser%20la%20commande%20publique",
+      "fragment": ":~:text=mobiliser%20la%20commande%20publique",
+      "empreinte": "7b56eb367de058c945118b908c80fc6b152f263230a6df23d53fa429d4726d71",
+      "termes": ["commande", "mobiliser", "publique"]
+    },
+    {
+      "fiche": "lisnard-marsily-maitriser-routeurs-modeles-ia",
+      "version": 1,
+      "repere": "Réponse sur la concurrence industrielle et technologique, premier paragraphe.",
+      "ancreFiche": ":~:text=des%20routeurs%20orienteront%20nos%20demandes",
+      "fragment": ":~:text=des%20routeurs%20orienteront%20nos%20demandes",
+      "empreinte": "2e32a6caded3497f5ae95b151e8a67464d8d36c80c556f0164ac548fc3cb20b8",
+      "termes": [
+        "confidentialité",
+        "coût",
+        "demain",
+        "demandes",
+        "différents",
+        "données",
+        "modèles",
+        "nos",
+        "orienteront",
+        "performance",
+        "routeurs",
+        "selon",
+        "vers"
+      ]
+    }
+  ]
+}

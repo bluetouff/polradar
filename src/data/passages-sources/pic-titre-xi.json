@@ -1,0 +1,38 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://pari-intelligence-collective.org/constitution/titre-xi-securite-defense-citoyen-garde/",
+  "sha256Original": "4845359409a771c69622598bb8176b5b92d62b5902437c0fc289f782e9f71852",
+  "passages": [
+    {
+      "texte": "1° De la décision et de la durée.",
+      "repere": "Titre XI, article 4, 1°, décision et durée.",
+      "fragment": ":~:text=De%20la%20d%C3%A9cision%20et%20de%20la%20dur%C3%A9e."
+    },
+    {
+      "texte": "2° Des interdictions.",
+      "repere": "Titre XI, article 4, 2°, motifs interdits.",
+      "fragment": ":~:text=Des%20interdictions."
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "pic-classification-secret-defense-delais-et-renouvellement",
+      "version": 1,
+      "repere": "Titre XI, article 4, 1°, décision et durée.",
+      "ancreFiche": ":~:text=De%20la%20d%C3%A9cision%20et%20de%20la%20dur%C3%A9e.",
+      "fragment": ":~:text=De%20la%20d%C3%A9cision%20et%20de%20la%20dur%C3%A9e.",
+      "empreinte": "fa75818e5952d4adf7f09438fa7d7d5ff010d095eef64f5803f6c37c7e6a96c3",
+      "termes": ["durée", "décision"]
+    },
+    {
+      "fiche": "pic-prohiber-classification-pour-masquer-faute",
+      "version": 1,
+      "repere": "Titre XI, article 4, 2°, motifs interdits.",
+      "ancreFiche": ":~:text=Des%20interdictions.",
+      "fragment": ":~:text=Des%20interdictions.",
+      "empreinte": "c21cf7a06915699a27109ae294cf93c9e3ff328a874e7161d4cdac412e618558",
+      "termes": ["interdictions"]
+    }
+  ]
+}

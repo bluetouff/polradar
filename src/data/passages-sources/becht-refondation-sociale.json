@@ -1,0 +1,93 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://becht2027.fr/projet-france/les-5-refondations/refondation-sociale/",
+  "sha256Original": "aa17095746a36d1930d09ae86555790e3744e46d0c38f18f1446f155da5cd20c",
+  "passages": [
+    {
+      "texte": "Ces lieux de vie seront accompagnés de Maisons de mentors, destinées aux jeunes en situation de décrochage scolaire, ou en perdition.",
+      "repere": "Faire de la Nation une famille pour tous",
+      "fragment": ":~:text=Maisons%20de%20mentors"
+    },
+    {
+      "texte": "Pour que l’enseignement redevienne un métier que l’on choisit, la formation des enseignants sera repensée, et leur salaire, revalorisé.",
+      "repere": "Faire de la Nation une famille pour tous",
+      "fragment": ":~:text=la%20formation%20des%20enseignants%20sera%20repens%C3%A9e"
+    },
+    {
+      "texte": "Ce seront des lieux locaux animés par les collectivités, sur la base du bénévolat.",
+      "repere": "Maisons de Vie",
+      "fragment": ":~:text=Ce%20seront%20des%20lieux%20locaux%20anim%C3%A9s%20par%20les%20collectivit%C3%A9s"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "becht-maisons-mentors-decrochage",
+      "version": 1,
+      "repere": "Faire de la Nation une famille pour tous",
+      "ancreFiche": ":~:text=Maisons%20de%20mentors",
+      "fragment": ":~:text=Maisons%20de%20mentors",
+      "empreinte": "a394347736a7990cc6d092850a48aa5d1048eca26a8ebc0f17c1747252792a83",
+      "termes": [
+        "accompagnés",
+        "destinées",
+        "décrochage",
+        "jeunes",
+        "lieux",
+        "maisons",
+        "mentors",
+        "perdition",
+        "scolaire",
+        "seront",
+        "situation",
+        "vie"
+      ]
+    },
+    {
+      "fiche": "becht-formation-remuneration-enseignants",
+      "version": 2,
+      "repere": "Faire de la Nation une famille pour tous",
+      "ancreFiche": ":~:text=la%20formation%20des%20enseignants%20sera%20repens%C3%A9e",
+      "fragment": ":~:text=la%20formation%20des%20enseignants%20sera%20repens%C3%A9e",
+      "empreinte": "d5c47450cdb2ac660b262bd3d90a6e24902c0a3ea690ed2151169a38bdb90ee8",
+      "termes": [
+        "choisit",
+        "enseignants",
+        "enseignement",
+        "formation",
+        "métier",
+        "redevienne",
+        "repensée",
+        "revalorisé",
+        "salaire",
+        "sera"
+      ]
+    },
+    {
+      "fiche": "becht-maisons-vie-intergenerationnelles",
+      "version": 1,
+      "repere": "Maisons de Vie",
+      "ancreFiche": ":~:text=Ce%20seront%20des%20lieux%20locaux%20anim%C3%A9s%20par%20les%20collectivit%C3%A9s",
+      "fragment": ":~:text=Ce%20seront%20des%20lieux%20locaux%20anim%C3%A9s%20par%20les%20collectivit%C3%A9s",
+      "empreinte": "15534b376d378dea8779ccb0530d2fb2610ed05108c59212bda912327953940d",
+      "termes": [
+        "animés",
+        "base",
+        "bénévolat",
+        "collectivités",
+        "lieux",
+        "locaux",
+        "seront"
+      ]
+    },
+    {
+      "fiche": "becht-accroitre-les-moyens-humains-et-financiers-de-lenseignement-superieur-et-de-la",
+      "version": 1,
+      "repere": "Faire de la Nation :une famille pour tous",
+      "ancreFiche": ":~:text=mesures%20en%20faveur%20de%20l%E2%80%99enseignement%20sup%C3%A9rieur%20et%20de%20la%20recherche",
+      "fragment": ":~:text=mesures%20en%20faveur%20de%20l%E2%80%99enseignement%20sup%C3%A9rieur%20et%20de%20la%20recherche",
+      "empreinte": "4734079af59408552af24bda4815e65b41ae2c935829174c005239242254e3e4",
+      "termes": ["enseignement", "faveur", "mesures", "recherche", "supérieur"]
+    }
+  ]
+}

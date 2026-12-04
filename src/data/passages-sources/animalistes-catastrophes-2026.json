@@ -1,0 +1,85 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://parti-animaliste.fr/news/communique-de-presse/lettre-ouverte-au-premier-ministre-au-ministre-de-linterieur-a-la-ministre-de-lagriculture-et-de-la-souverainete-alimentaire-et-a-la-ministre-de-la-transition-ecologique",
+  "sha256Original": "62e3cbd9510f043ce753eeae80f2bac25fe2a66d67ec9fe60c0554c148e35b1a",
+  "passages": [
+    {
+      "texte": "dans chaque département",
+      "repere": "Proposition · Mettre en place une coordination départementale pour les secours aux animaux",
+      "fragment": ":~:text=dans%20chaque%20d%C3%A9partement"
+    },
+    {
+      "texte": "l’élaboration de protocoles d’évacuation, d’accueil, de transport et de prise en charge des animaux lors des catastrophes ;",
+      "repere": "Proposition · Prévoir des protocoles d’évacuation et d’accueil des animaux en cas de catastrophe",
+      "fragment": ":~:text=protocoles%20d%E2%80%99%C3%A9vacuation"
+    },
+    {
+      "texte": "le développement de formations spécifiques pour les services de secours et les agents publics ;",
+      "repere": "Proposition · Former les services de secours à la prise en charge des animaux",
+      "fragment": ":~:text=d%C3%A9veloppement%20de%20formations%20sp%C3%A9cifiques"
+    },
+    {
+      "texte": "fonds national d’urgence",
+      "repere": "Proposition · Créer un fonds d’urgence pour les structures qui prennent en charge les animaux sinistrés",
+      "fragment": ":~:text=fonds%20national%20d%E2%80%99urgence"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "markovic-coordonner-secours-animaux-departements",
+      "version": 1,
+      "repere": "Proposition · Mettre en place une coordination départementale pour les secours aux animaux",
+      "ancreFiche": ":~:text=dans%20chaque%20d%C3%A9partement",
+      "fragment": ":~:text=dans%20chaque%20d%C3%A9partement",
+      "empreinte": "4e8aaf15a72599880a3fe6d5541e041361be21cc1df51af3e170afccfe85ac3e",
+      "termes": ["chaque", "département"]
+    },
+    {
+      "fiche": "markovic-protocoles-evacuation-secours-animaux",
+      "version": 1,
+      "repere": "Proposition · Prévoir des protocoles d’évacuation et d’accueil des animaux en cas de catastrophe",
+      "ancreFiche": ":~:text=protocoles%20d%E2%80%99%C3%A9vacuation",
+      "fragment": ":~:text=protocoles%20d%E2%80%99%C3%A9vacuation",
+      "empreinte": "c39c2991ac172bd3f5814d0c047fd757bc1a8001a1115827002da3128db0f304",
+      "termes": [
+        "accueil",
+        "animaux",
+        "catastrophes",
+        "charge",
+        "lors",
+        "prise",
+        "protocoles",
+        "transport",
+        "élaboration",
+        "évacuation"
+      ]
+    },
+    {
+      "fiche": "markovic-former-secours-protection-animaux-catastrophes",
+      "version": 1,
+      "repere": "Proposition · Former les services de secours à la prise en charge des animaux",
+      "ancreFiche": ":~:text=d%C3%A9veloppement%20de%20formations%20sp%C3%A9cifiques",
+      "fragment": ":~:text=d%C3%A9veloppement%20de%20formations%20sp%C3%A9cifiques",
+      "empreinte": "444cf2b9aa69386e3b85ca2e648e6aae0f83acc73d28c60ce0410cb0c0597078",
+      "termes": [
+        "agents",
+        "développement",
+        "formations",
+        "publics",
+        "secours",
+        "services",
+        "spécifiques"
+      ]
+    },
+    {
+      "fiche": "markovic-fonds-urgence-animaux-catastrophes",
+      "version": 1,
+      "repere": "Proposition · Créer un fonds d’urgence pour les structures qui prennent en charge les animaux sinistrés",
+      "ancreFiche": ":~:text=fonds%20national%20d%E2%80%99urgence",
+      "fragment": ":~:text=fonds%20national%20d%E2%80%99urgence",
+      "empreinte": "bcb886f3db43cb8b4908ba703c1174f0dfe5cf66a34c632fed93d525e7f98d6f",
+      "termes": ["fonds", "national", "urgence"]
+    }
+  ]
+}

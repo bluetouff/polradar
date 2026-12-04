@@ -96,7 +96,9 @@ def redirect_url(current, location, allowed_hosts):
     return result
 
 
-def fetch(url, allowed_hosts, *, with_url=False, timeout=45, conditional=None, response_meta=None, stream_pdf=False):
+def fetch(url, allowed_hosts, *, with_url=False, timeout=45, conditional=None, response_meta=None, stream_pdf=False, pdf_body_limit=LIMIT, permit=None):
+    if type(pdf_body_limit) is not int or not LIMIT <= pdf_body_limit <= LARGE_PDF_LIMIT:
+        raise ValueError('Limite PDF invalide')
     deadline = time.monotonic() + timeout
 
     def remaining():
@@ -107,6 +109,8 @@ def fetch(url, allowed_hosts, *, with_url=False, timeout=45, conditional=None, r
 
     for _ in range(5):
         parts = checked_url(url, allowed_hosts)
+        if permit is not None and not permit(url):
+            raise ValueError('URL exclue par les règles de collecte')
         if STATE.deferred(parts.hostname):
             if response_meta is not None:
                 response_meta['deferred'] = True
@@ -147,6 +151,8 @@ def fetch(url, allowed_hosts, *, with_url=False, timeout=45, conditional=None, r
                 if response.getheader('Content-Encoding', 'identity') not in ('identity', ''):
                     raise ValueError('Unexpected encoding')
                 limit = LARGE_PDF_LIMIT if stream_pdf and url in LARGE_PDF_URLS.values() else LIMIT
+                if not stream_pdf and content_type == 'application/pdf':
+                    limit = pdf_body_limit
                 if stream_pdf and (response_meta is None or content_type != 'application/pdf'):
                     raise ValueError('Expected a PDF')
                 length = response.getheader('Content-Length') or None

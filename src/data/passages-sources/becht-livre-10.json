@@ -1,0 +1,86 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://becht2027.fr/chapitre/partie-10/",
+  "sha256Original": "1042b7840732bd72a3e91f1acec7e1f0a1dad049fc2616a8a94073c8262288e5",
+  "passages": [
+    {
+      "texte": "le taux des impôts n’augmentera pas, mais ne baissera pas non plus",
+      "repere": "Ni hausse ni baisse d’impôt",
+      "fragment": ":~:text=le%20taux%20des%20imp%C3%B4ts%20n%E2%80%99augmentera%20pas%2C%20mais%20ne%20baissera%20pas%20non%20plus"
+    },
+    {
+      "texte": "Appliqué à hauteur de 3 %, il représente environ 50 milliards d’économies immédiates, soit le tiers du déficit supprimé d’un coup.",
+      "repere": "La méthode du rabot",
+      "fragment": ":~:text=Appliqu%C3%A9%20%C3%A0%20hauteur%20de%203%20%25%2C%20il%20repr%C3%A9sente%20environ%2050%20milliards"
+    },
+    {
+      "texte": "25 milliards, par une nouvelle organisation contre la criminalité économique",
+      "repere": "La méthode du rabot",
+      "fragment": ":~:text=25%20milliards%2C%20par%20une%20nouvelle%20organisation%20contre%20la%20criminalit%C3%A9%20%C3%A9conomique"
+    },
+    {
+      "texte": "revenir à l’équilibre en moins de 7 ans",
+      "repere": "La méthode du rabot",
+      "fragment": ":~:text=revenir%20%C3%A0%20l%E2%80%99%C3%A9quilibre%20en%20moins%20de%207%20ans"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "becht-maintenir-stables-les-taux-dimposition",
+      "version": 1,
+      "repere": "Ni hausse ni baisse d’impôt",
+      "ancreFiche": ":~:text=le%20taux%20des%20imp%C3%B4ts%20n%E2%80%99augmentera%20pas%2C%20mais%20ne%20baissera%20pas%20non%20plus",
+      "fragment": ":~:text=le%20taux%20des%20imp%C3%B4ts%20n%E2%80%99augmentera%20pas%2C%20mais%20ne%20baissera%20pas%20non%20plus",
+      "empreinte": "c03b95f9ab9e4bd26c51281874c8ce6f35ec1b5f87b42c80f0e02f24bac8752e",
+      "termes": ["augmentera", "baissera", "impôts", "mais", "non", "taux"]
+    },
+    {
+      "fiche": "becht-appliquer-au-depart-un-abattement-de-3-sur-toutes-les-depenses-publiques",
+      "version": 1,
+      "repere": "La méthode du rabot",
+      "ancreFiche": ":~:text=Appliqu%C3%A9%20%C3%A0%20hauteur%20de%203%20%25%2C%20il%20repr%C3%A9sente%20environ%2050%20milliards",
+      "fragment": ":~:text=Appliqu%C3%A9%20%C3%A0%20hauteur%20de%203%20%25%2C%20il%20repr%C3%A9sente%20environ%2050%20milliards",
+      "empreinte": "d1a3a8ad72e8e94a2b90e9ccaa556fcc726fedd8c056a4f01a6ba02401e9e238",
+      "termes": [
+        "appliqué",
+        "coup",
+        "déficit",
+        "environ",
+        "hauteur",
+        "immédiates",
+        "milliards",
+        "représente",
+        "soit",
+        "supprimé",
+        "tiers",
+        "économies"
+      ]
+    },
+    {
+      "fiche": "becht-reorganiser-la-lutte-contre-le-blanchiment-et-la-fraude-fiscale-et-sociale",
+      "version": 1,
+      "repere": "La méthode du rabot",
+      "ancreFiche": ":~:text=25%20milliards%2C%20par%20une%20nouvelle%20organisation%20contre%20la%20criminalit%C3%A9%20%C3%A9conomique",
+      "fragment": ":~:text=25%20milliards%2C%20par%20une%20nouvelle%20organisation%20contre%20la%20criminalit%C3%A9%20%C3%A9conomique",
+      "empreinte": "b20542349d113805d25473ff692b6fc904440c041675c13ac26e21acad895999",
+      "termes": [
+        "contre",
+        "criminalité",
+        "milliards",
+        "nouvelle",
+        "organisation",
+        "économique"
+      ]
+    },
+    {
+      "fiche": "becht-viser-lequilibre-budgetaire-en-moins-de-sept-ans",
+      "version": 1,
+      "repere": "La méthode du rabot",
+      "ancreFiche": ":~:text=revenir%20%C3%A0%20l%E2%80%99%C3%A9quilibre%20en%20moins%20de%207%20ans",
+      "fragment": ":~:text=revenir%20%C3%A0%20l%E2%80%99%C3%A9quilibre%20en%20moins%20de%207%20ans",
+      "empreinte": "4fd35e88790516ba7b3f5fd800774ba9656ab1fb4457b770303c80af1e156cf7",
+      "termes": ["ans", "moins", "revenir", "équilibre"]
+    }
+  ]
+}

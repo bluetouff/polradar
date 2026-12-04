@@ -1,0 +1,50 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.pcf.fr/les_lyceens_commencent_faire_plier_le_gouvernement_mais_le_compte_ny_est_pas",
+  "sha256Original": "f5e39866d737a1cc6bb291280f93818d0521f0328848c1c229901bcd2b95525f",
+  "passages": [
+    {
+      "texte": "Le Premier ministre n’annonce que 15 000 places supplémentaires, alors qu’il en faut 300 000 dans le service public.",
+      "repere": "Paragraphe opposant les 15 000 places annoncées à 300 000 places jugées nécessaires.",
+      "fragment": ":~:text=alors%20qu%E2%80%99il%20en%20faut%20300"
+    },
+    {
+      "texte": "La suppression du Crédit impôt recherche",
+      "repere": "Paragraphe fiscal de fin de communiqué consacré au crédit d’impôt recherche.",
+      "fragment": ":~:text=La%20suppression%20du%20Cr%C3%A9dit%20imp%C3%B4t%20recherche"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "roussel-pcf-ouvrir-trois-cent-mille-places-superieur-public",
+      "version": 1,
+      "repere": "Paragraphe opposant les 15 000 places annoncées à 300 000 places jugées nécessaires.",
+      "ancreFiche": ":~:text=alors%20qu%E2%80%99il%20en%20faut%20300",
+      "fragment": ":~:text=alors%20qu%E2%80%99il%20en%20faut%20300",
+      "empreinte": "064d9c86460ff3ab7f094cb2644cdbabbc1519964182f5b57d6e030a33e5ce69",
+      "termes": [
+        "000",
+        "300",
+        "alors",
+        "annonce",
+        "faut",
+        "ministre",
+        "places",
+        "premier",
+        "public",
+        "service",
+        "supplémentaires"
+      ]
+    },
+    {
+      "fiche": "roussel-pcf-supprimer-credit-impot-recherche",
+      "version": 1,
+      "repere": "Paragraphe fiscal de fin de communiqué consacré au crédit d’impôt recherche.",
+      "ancreFiche": ":~:text=La%20suppression%20du%20Cr%C3%A9dit%20imp%C3%B4t%20recherche",
+      "fragment": ":~:text=La%20suppression%20du%20Cr%C3%A9dit%20imp%C3%B4t%20recherche",
+      "empreinte": "747bb33ea59e21c03bb33542cc9f732507cf601eff1a04f281f9a9b64a8dfa59",
+      "termes": ["crédit", "impôt", "recherche", "suppression"]
+    }
+  ]
+}

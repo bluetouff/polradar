@@ -1,0 +1,84 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://action.place-publique.eu/actualite/13q42wkiDRW2ScIYsTNAeS/sortir-de-la-crise-10-propositions",
+  "sha256Original": "611c99ec04f9d4ae10da9ff672adf111f1f9ebb522d724099dce8d9b63188720",
+  "passages": [
+    {
+      "texte": "stages rémunérés 1000 €/mois",
+      "repere": "Jeunesse, montant proposé pour les stages.",
+      "fragment": ":~:text=stages%20r%C3%A9mun%C3%A9r%C3%A9s%201000%20%E2%82%AC%2Fmois"
+    },
+    {
+      "texte": "abrogation de parcoursup et lancement",
+      "repere": "Jeunesse, passage sur l’orientation.",
+      "fragment": ":~:text=abrogation%20de%20parcoursup%20et%20lancement"
+    },
+    {
+      "texte": "maintien des aides au logement",
+      "repere": "Jeunesse, volet aides au logement.",
+      "fragment": ":~:text=maintien%20des%20aides%20au%20logement"
+    },
+    {
+      "texte": "neutralisation de la viralité de",
+      "repere": "Esprit républicain et démocratie, passage sur les réseaux sociaux.",
+      "fragment": ":~:text=neutralisation%20de%20la%20viralit%C3%A9%20de"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "place-publique-remunerer-stages-1000-euros-mois",
+      "version": 2,
+      "repere": "Jeunesse, montant proposé pour les stages.",
+      "ancreFiche": ":~:text=stages%20r%C3%A9mun%C3%A9r%C3%A9s%201000%20%E2%82%AC%2Fmois",
+      "fragment": ":~:text=stages%20r%C3%A9mun%C3%A9r%C3%A9s%201000%20%E2%82%AC%2Fmois",
+      "empreinte": "ca29ec819eb770e5edc8f4a02c574a7b928bcff722b81706c56594e35ce25702",
+      "termes": ["1000", "mois", "rémunérés", "stages"]
+    },
+    {
+      "fiche": "place-publique-abroger-parcoursup-etats-generaux-orientation",
+      "version": 1,
+      "repere": "Jeunesse, passage sur l’orientation.",
+      "ancreFiche": ":~:text=abrogation%20de%20parcoursup%20et%20lancement",
+      "fragment": ":~:text=abrogation%20de%20parcoursup%20et%20lancement",
+      "empreinte": "d59fe319358ea7548ddf459ca515bd672bef1ba8c71e36d33c239fd5dbb49421",
+      "termes": ["abrogation", "lancement", "parcoursup"]
+    },
+    {
+      "fiche": "place-publique-maintenir-aides-logement-jeunes",
+      "version": 1,
+      "repere": "Jeunesse, volet aides au logement.",
+      "ancreFiche": ":~:text=maintien%20des%20aides%20au%20logement",
+      "fragment": ":~:text=maintien%20des%20aides%20au%20logement",
+      "empreinte": "94091e7ffbbfc4bbc21af844f4161f71f6ec42963f87457190f0ebdb8efc71ee",
+      "termes": ["aides", "logement", "maintien"]
+    },
+    {
+      "fiche": "place-publique-limiter-viralites-contenus-nocifs-reseaux",
+      "version": 1,
+      "repere": "Esprit républicain et démocratie, passage sur les réseaux sociaux.",
+      "ancreFiche": ":~:text=neutralisation%20de%20la%20viralit%C3%A9%20de",
+      "fragment": ":~:text=neutralisation%20de%20la%20viralit%C3%A9%20de",
+      "empreinte": "e72f14e478827d5f2f4fa1c11d2aedebe1387f3ebc22d0656fc29c54906e6f1f",
+      "termes": ["neutralisation", "viralité"]
+    },
+    {
+      "fiche": "place-publique-indemniser-victimes-privees-outil-travail",
+      "version": 1,
+      "repere": "Victimes, dernier point de la publication.",
+      "ancreFiche": ":~:text=Indemniser%20les%20victimes%20priv%C3%A9es%20de",
+      "fragment": ":~:text=Indemniser%20les%20victimes%20priv%C3%A9es%20de",
+      "empreinte": "048be6863c98ce8930ce47a176b7fa55d7347eb0de89dd575414c87f8653a44e",
+      "termes": ["indemniser", "outil", "privées", "travail", "victimes"]
+    },
+    {
+      "fiche": "place-publique-aide-urgence-energie-carburants",
+      "version": 1,
+      "repere": "Rubrique sur le pouvoir d’achat, fin de la deuxième puce.",
+      "ancreFiche": ":~:text=aide%20d%E2%80%99urgence%20face%20au%20prix%20des%20carburants%20et%20de%20l%E2%80%99%C3%A9nergie",
+      "fragment": ":~:text=aide%20d%E2%80%99urgence%20face%20au%20prix%20des%20carburants%20et%20de%20l%E2%80%99%C3%A9nergie",
+      "empreinte": "8c2232af8b1348890a94c2356ad75ea8f1a34d05f458e94e044ea6e6077b0661",
+      "termes": ["aide", "carburants", "face", "prix", "urgence", "énergie"]
+    }
+  ]
+}

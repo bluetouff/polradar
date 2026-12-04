@@ -1,0 +1,79 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.generationecologie.fr/2026/10/26/octobre-rose-sensibiliser-cest-bien-prevenir-et-pouvoir-se-soigner-cest-mieux/",
+  "sha256Original": "4ebca6fa69405a9135a8df4bf20d6c3781d9bca89cf2f28ec6eb36de0352dca8",
+  "passages": [
+    {
+      "texte": "pour le cancer du sein chez toutes les femmes",
+      "repere": "Ce que nous demandons, point 2 · texte signé Véronique Jeanneret",
+      "fragment": ":~:text=pour%20le%20cancer%20du%20sein%20chez%20toutes%20les%20femmes"
+    },
+    {
+      "texte": "Des moyens humains et matériels immédiats : l’embauche et l’installation de radiologues et de manipulateurs radio pour rouvrir l’accès aux examens.",
+      "repere": "Ce que nous demandons, point 3 · texte signé Véronique Jeanneret",
+      "fragment": ":~:text=l%E2%80%99embauche%20et%20l%E2%80%99installation%20de%20radiologues"
+    },
+    {
+      "texte": "s’assurent de la capacité d’accueil des structures",
+      "repere": "Ce que nous demandons, point 4 · texte signé Véronique Jeanneret",
+      "fragment": ":~:text=s%E2%80%99assurent%20de%20la%20capacit%C3%A9%20d%E2%80%99accueil%20des%20structures"
+    },
+    {
+      "texte": "les PFAS, en assurant une transition",
+      "repere": "Ce que nous demandons, point 1 · texte signé Véronique Jeanneret",
+      "fragment": ":~:text=les%20PFAS%2C%20en%20assurant%20une%20transition"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "batho-reconnaitre-cancer-sein-exposition-professionnelle",
+      "version": 1,
+      "repere": "Ce que nous demandons, point 2 · texte signé Véronique Jeanneret",
+      "ancreFiche": ":~:text=pour%20le%20cancer%20du%20sein%20chez%20toutes%20les%20femmes",
+      "fragment": ":~:text=pour%20le%20cancer%20du%20sein%20chez%20toutes%20les%20femmes",
+      "empreinte": "4513f2886c5cfa523a06a9cd6b69796a8fdc66d5aaa8c1775d84e96dcd7f1c0f",
+      "termes": ["cancer", "chez", "femmes", "sein", "toutes"]
+    },
+    {
+      "fiche": "batho-renforcer-radiologie-mammographies-territoires",
+      "version": 1,
+      "repere": "Ce que nous demandons, point 3 · texte signé Véronique Jeanneret",
+      "ancreFiche": ":~:text=l%E2%80%99embauche%20et%20l%E2%80%99installation%20de%20radiologues",
+      "fragment": ":~:text=l%E2%80%99embauche%20et%20l%E2%80%99installation%20de%20radiologues",
+      "empreinte": "9b1ad09f15843b86aafcfee8c3f3ac1bf8ae342ff3a71a5aba8e7b2314fa43db",
+      "termes": [
+        "accès",
+        "embauche",
+        "examens",
+        "humains",
+        "immédiats",
+        "installation",
+        "manipulateurs",
+        "matériels",
+        "moyens",
+        "radio",
+        "radiologues",
+        "rouvrir"
+      ]
+    },
+    {
+      "fiche": "batho-verifier-capacite-centres-avant-invitations-depistage",
+      "version": 1,
+      "repere": "Ce que nous demandons, point 4 · texte signé Véronique Jeanneret",
+      "ancreFiche": ":~:text=s%E2%80%99assurent%20de%20la%20capacit%C3%A9%20d%E2%80%99accueil%20des%20structures",
+      "fragment": ":~:text=s%E2%80%99assurent%20de%20la%20capacit%C3%A9%20d%E2%80%99accueil%20des%20structures",
+      "empreinte": "87ae2ad1763a51b53b9068cb8358acd5a4cf2f95bfd63ad685f0edc108221068",
+      "termes": ["accueil", "assurent", "capacité", "structures"]
+    },
+    {
+      "fiche": "batho-interdire-pfas-accompagner-productions",
+      "version": 1,
+      "repere": "Ce que nous demandons, point 1 · texte signé Véronique Jeanneret",
+      "ancreFiche": ":~:text=les%20PFAS%2C%20en%20assurant%20une%20transition",
+      "fragment": ":~:text=les%20PFAS%2C%20en%20assurant%20une%20transition",
+      "empreinte": "c240d331b9322e281584001c1e45a333f80779dd09e3c90eec8c96940547979e",
+      "termes": ["assurant", "pfas", "transition"]
+    }
+  ]
+}

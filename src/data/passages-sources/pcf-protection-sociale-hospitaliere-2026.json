@@ -1,0 +1,53 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.pcf.fr/psc_personnels_pas_variable_budgetaire",
+  "sha256Original": "436b8e3182504efc2239f5ac675c69edfdf8a2abb4fc3ccc3888eccdd21c0743",
+  "passages": [
+    {
+      "texte": "- l’intégration immédiate de garanties ambitieuses en matière de prévoyance ;",
+      "repere": "Deuxième demande dans la liste du Parti communiste français.",
+      "fragment": ":~:text=l%E2%80%99int%C3%A9gration%20imm%C3%A9diate%20de%20garanties%20ambitieuses%20en%20mati%C3%A8re%20de%20pr%C3%A9voyance"
+    },
+    {
+      "texte": "dans le PLFSS 2027 d’un financement national intégralement compensé aux établissements",
+      "repere": "Troisième demande dans la liste du Parti communiste français.",
+      "fragment": ":~:text=dans%20le%20PLFSS%202027%20d%E2%80%99un%20financement%20national%20int%C3%A9gralement%20compens%C3%A9%20aux%20%C3%A9tablissements"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "roussel-prevoyance-protection-sociale-fonction-publique-hospitaliere",
+      "version": 1,
+      "repere": "Deuxième demande dans la liste du Parti communiste français.",
+      "ancreFiche": ":~:text=l%E2%80%99int%C3%A9gration%20imm%C3%A9diate%20de%20garanties%20ambitieuses%20en%20mati%C3%A8re%20de%20pr%C3%A9voyance",
+      "fragment": ":~:text=l%E2%80%99int%C3%A9gration%20imm%C3%A9diate%20de%20garanties%20ambitieuses%20en%20mati%C3%A8re%20de%20pr%C3%A9voyance",
+      "empreinte": "c8ee307fe7eb0ca25d0715b5d09c79071bbcd9fb44b84ed930ac9b543629a9d7",
+      "termes": [
+        "ambitieuses",
+        "garanties",
+        "immédiate",
+        "intégration",
+        "matière",
+        "prévoyance"
+      ]
+    },
+    {
+      "fiche": "roussel-financer-protection-sociale-hospitaliere-plfss-2027",
+      "version": 1,
+      "repere": "Troisième demande dans la liste du Parti communiste français.",
+      "ancreFiche": ":~:text=dans%20le%20PLFSS%202027%20d%E2%80%99un%20financement%20national%20int%C3%A9gralement%20compens%C3%A9%20aux%20%C3%A9tablissements",
+      "fragment": ":~:text=dans%20le%20PLFSS%202027%20d%E2%80%99un%20financement%20national%20int%C3%A9gralement%20compens%C3%A9%20aux%20%C3%A9tablissements",
+      "empreinte": "89d6e609fe604e91ea1f0a1515f6458af2fa7d729b53581a359bfc5e785f64db",
+      "termes": [
+        "2027",
+        "compensé",
+        "financement",
+        "intégralement",
+        "national",
+        "plfss",
+        "établissements"
+      ]
+    }
+  ]
+}

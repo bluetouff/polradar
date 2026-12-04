@@ -1,0 +1,45 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.avecretailleau.fr/projet/mesure/encadrer-les-negociations-et-controler-les-importations",
+  "sha256Original": "1b7e4ffd6c5b9e2d3c0e2419d412fd74a4e7d3d299644ed2628014c7cb1c172f",
+  "passages": [
+    {
+      "texte": "S'opposer à l'intégration de l'Ukraine au marché agricole européen.",
+      "repere": "Section « L’engagement »",
+      "fragment": ":~:text=S%27opposer%20%C3%A0%20l%27int%C3%A9gration%20de%20l%27Ukraine%20au%20march%C3%A9%20agricole%20europ%C3%A9en."
+    },
+    {
+      "texte": "la part non négociable liée aux matières premières",
+      "repere": "Section « L’engagement »",
+      "fragment": ":~:text=la%20part%20non%20n%C3%A9gociable%20li%C3%A9e%20aux%20mati%C3%A8res%20premi%C3%A8res"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "retailleau-opposer-ukraine-marche-agricole",
+      "version": 1,
+      "repere": "Section « L’engagement »",
+      "ancreFiche": "",
+      "fragment": ":~:text=S%27opposer%20%C3%A0%20l%27int%C3%A9gration%20de%20l%27Ukraine%20au%20march%C3%A9%20agricole%20europ%C3%A9en.",
+      "empreinte": "6011b8a82945f933a251a6997ed44b730d261b3214c760a6be4e48b01a86721f",
+      "termes": [
+        "agricole",
+        "européen",
+        "intégration",
+        "marché",
+        "opposer",
+        "ukraine"
+      ]
+    },
+    {
+      "fiche": "retailleau-negociations-commerciales-date-butoir-decembre",
+      "version": 1,
+      "repere": "Section « L’engagement »",
+      "ancreFiche": "",
+      "fragment": ":~:text=la%20part%20non%20n%C3%A9gociable%20li%C3%A9e%20aux%20mati%C3%A8res%20premi%C3%A8res",
+      "empreinte": "7b36ddbeea2c47ce91a6493ce39ee0ea5c2287299c9586386b8e9cad853196ba",
+      "termes": ["liée", "matières", "non", "négociable", "part", "premières"]
+    }
+  ]
+}

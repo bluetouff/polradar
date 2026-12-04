@@ -1,0 +1,106 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.edouardphilippe.fr/questions-reponses/ecoles",
+  "sha256Original": "1f23aaa03409b8d7ad2c653575795223dbed1c90d1bf0e254c4a7ad1dda14543",
+  "passages": [
+    {
+      "texte": "L'orientation doit commencer bien avant la terminale, avec un accompagnement renforcé, par des professeurs formés et des étudiants volontaires.",
+      "repere": "L’orientation, la voie professionnelle et Parcoursup. Réponse « Faut-il réformer Parcoursup ? ».",
+      "fragment": ":~:text=L%E2%80%99orientation%20doit%20commencer%20bien%20avant%20la%20terminale"
+    },
+    {
+      "texte": "Il devra être réformé pour que les filières avec les moins bons taux d'insertion soient revues et que les filières scientifiques soient revalorisées.",
+      "repere": "L’orientation, la voie professionnelle et Parcoursup. Réponse « Faut-il réformer Parcoursup ? ».",
+      "fragment": ":~:text=les%20fili%C3%A8res%20avec%20les%20moins%20bons%20taux%20d%E2%80%99insertion"
+    },
+    {
+      "texte": "généralise l'alternance à l'université",
+      "repere": "L’orientation, la voie professionnelle et Parcoursup. Réponse sur les métiers manuels.",
+      "fragment": ":~:text=g%C3%A9n%C3%A9ralise%20l%E2%80%99alternance%20%C3%A0%20l%E2%80%99universit%C3%A9"
+    },
+    {
+      "texte": "aux gestes de premiers secours avant sa majorité",
+      "repere": "Réponse à « Faut-il adapter les programmes aux enjeux de demain ? ».",
+      "fragment": "q-faut-il-adapter-les-programmes-aux-enjeux-de-demain"
+    },
+    {
+      "texte": "Comment remplacer les professeurs absents ?",
+      "repere": "Réponse à « Comment remplacer les professeurs absents ? ».",
+      "fragment": "q-comment-remplacer-les-professeurs-absents"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "philippe-conserver-ameliorer-parcoursup-orientation",
+      "version": 1,
+      "repere": "L’orientation, la voie professionnelle et Parcoursup. Réponse « Faut-il réformer Parcoursup ? ».",
+      "ancreFiche": ":~:text=L%E2%80%99orientation%20doit%20commencer%20bien%20avant%20la%20terminale",
+      "fragment": ":~:text=L%E2%80%99orientation%20doit%20commencer%20bien%20avant%20la%20terminale",
+      "empreinte": "94b71abdad90975df739d6af319c5afd0b169270d7cefb3a2fe623f50e6381b0",
+      "termes": [
+        "accompagnement",
+        "avant",
+        "bien",
+        "commencer",
+        "doit",
+        "formés",
+        "orientation",
+        "professeurs",
+        "renforcé",
+        "terminale",
+        "volontaires",
+        "étudiants"
+      ]
+    },
+    {
+      "fiche": "philippe-revoir-filieres-superieur-moindre-insertion",
+      "version": 1,
+      "repere": "L’orientation, la voie professionnelle et Parcoursup. Réponse « Faut-il réformer Parcoursup ? ».",
+      "ancreFiche": ":~:text=les%20fili%C3%A8res%20avec%20les%20moins%20bons%20taux%20d%E2%80%99insertion",
+      "fragment": ":~:text=les%20fili%C3%A8res%20avec%20les%20moins%20bons%20taux%20d%E2%80%99insertion",
+      "empreinte": "d0f40613bdedea0605b9079e88f1b1d36cfa376c22189b87bbb5ea7e74a1d80b",
+      "termes": [
+        "bons",
+        "devra",
+        "filières",
+        "insertion",
+        "moins",
+        "revalorisées",
+        "revues",
+        "réformé",
+        "scientifiques",
+        "soient",
+        "taux",
+        "être"
+      ]
+    },
+    {
+      "fiche": "philippe-generaliser-alternance-universite",
+      "version": 1,
+      "repere": "L’orientation, la voie professionnelle et Parcoursup. Réponse sur les métiers manuels.",
+      "ancreFiche": ":~:text=g%C3%A9n%C3%A9ralise%20l%E2%80%99alternance%20%C3%A0%20l%E2%80%99universit%C3%A9",
+      "fragment": ":~:text=g%C3%A9n%C3%A9ralise%20l%E2%80%99alternance%20%C3%A0%20l%E2%80%99universit%C3%A9",
+      "empreinte": "481869006c1aab0fbcfef05781cb5514031e72509951937565f4d8055e4726aa",
+      "termes": ["alternance", "généralise", "université"]
+    },
+    {
+      "fiche": "philippe-complement-compter-premiers-secours-dans-parcoursup",
+      "version": 1,
+      "repere": "Réponse à « Faut-il adapter les programmes aux enjeux de demain ? ».",
+      "ancreFiche": "",
+      "fragment": "q-faut-il-adapter-les-programmes-aux-enjeux-de-demain",
+      "empreinte": "117fdc4650700e67f16f6b057c8c9e0e3a70ace62dd2d5a9d42886bdcee2e439",
+      "termes": ["avant", "gestes", "majorité", "premiers", "secours"]
+    },
+    {
+      "fiche": "philippe-complement-organiser-localement-remplacements-absents",
+      "version": 1,
+      "repere": "Réponse à « Comment remplacer les professeurs absents ? ».",
+      "ancreFiche": "",
+      "fragment": "q-comment-remplacer-les-professeurs-absents",
+      "empreinte": "5e689aa1403db722ae151c5290dfe7cbdf8bfc560e5e1d65ef91043c5a12d0e8",
+      "termes": ["absents", "comment", "professeurs", "remplacer"]
+    }
+  ]
+}

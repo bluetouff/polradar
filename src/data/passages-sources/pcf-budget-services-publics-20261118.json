@@ -1,0 +1,38 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.pcf.fr/1711_un_mois_de_mobilisation_et_toujours_memes_urgences",
+  "sha256Original": "f52fba62a957de4c0fa9cd30755ff2f949a0c894ab0a0599e2bb64b0cd487ce6",
+  "passages": [
+    {
+      "texte": "Le PCF propose que la Caisse des dépôts mobilise le crédit",
+      "repere": "Paragraphe sur la Caisse des dépôts et le crédit de la Banque centrale européenne.",
+      "fragment": ":~:text=Le%20PCF%20propose%20que%20la%20Caisse%20des%20d%C3%A9p%C3%B4ts%20mobilise%20le%20cr%C3%A9dit"
+    },
+    {
+      "texte": "Les salariés et leurs élus doivent pouvoir vérifier",
+      "repere": "Paragraphe suivant le montant des aides publiques aux entreprises, avant la proposition relative à la Caisse des dépôts.",
+      "fragment": ":~:text=Les%20salari%C3%A9s%20et%20leurs%20%C3%A9lus%20doivent%20pouvoir%20v%C3%A9rifier"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "roussel-pcf-avance-100-milliards-services-publics",
+      "version": 1,
+      "repere": "Paragraphe sur la Caisse des dépôts et le crédit de la Banque centrale européenne.",
+      "ancreFiche": ":~:text=Le%20PCF%20propose%20que%20la%20Caisse%20des%20d%C3%A9p%C3%B4ts%20mobilise%20le%20cr%C3%A9dit",
+      "fragment": ":~:text=Le%20PCF%20propose%20que%20la%20Caisse%20des%20d%C3%A9p%C3%B4ts%20mobilise%20le%20cr%C3%A9dit",
+      "empreinte": "df1ac2f282bdb174f7cf4d6f61f2d87f083b63ea45e91086253dd1ebaec07c8e",
+      "termes": ["caisse", "crédit", "dépôts", "mobilise", "pcf", "propose"]
+    },
+    {
+      "fiche": "roussel-pcf-rembourser-aides-si-entreprise-ne-tient-pas-engagements",
+      "version": 1,
+      "repere": "Paragraphe suivant le montant des aides publiques aux entreprises, avant la proposition relative à la Caisse des dépôts.",
+      "ancreFiche": ":~:text=Les%20salari%C3%A9s%20et%20leurs%20%C3%A9lus%20doivent%20pouvoir%20v%C3%A9rifier",
+      "fragment": ":~:text=Les%20salari%C3%A9s%20et%20leurs%20%C3%A9lus%20doivent%20pouvoir%20v%C3%A9rifier",
+      "empreinte": "396fed6cfeb5504bd094b0f0025b1db308a51494f17ba8f82d8d79f52576eb32",
+      "termes": ["doivent", "pouvoir", "salariés", "vérifier", "élus"]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://lafrancehumaniste.fr/programme/economie.html",
+  "sha256Original": "c5e4fa222bf9237f4a7be97cacbc8452945f76c6210f719444c5834352f8f85c",
+  "passages": [
+    {
+      "texte": "500 000 logements par an, coopératives de logement social et banque publique du logement, garantie locative universelle, justice du logement en trois mois.",
+      "repere": "Synthèse officielle « Projet économique », proposition 5.",
+      "fragment": ":~:text=justice%20du%20logement%20en%20trois%20mois"
+    },
+    {
+      "texte": "Verrouillé par la Constitution : majorité des trois cinquièmes pour créer un impôt ou une niche.",
+      "repere": "Synthèse officielle « Projet économique », proposition 7.",
+      "fragment": ":~:text=majorit%C3%A9%20des%20trois%20cinqui%C3%A8mes"
+    },
+    {
+      "texte": "1 million de voitures électriques en leasing social, 1 million de pompes à chaleur, dividende climatique.",
+      "repere": "Synthèse officielle « Projet économique », proposition 17.",
+      "fragment": ":~:text=1%20million%20de%20pompes%20%C3%A0%20chaleur"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "villepin-synthese-justice-logement-trois-mois",
+      "version": 1,
+      "repere": "Synthèse officielle « Projet économique », proposition 5.",
+      "ancreFiche": ":~:text=justice%20du%20logement%20en%20trois%20mois",
+      "fragment": ":~:text=justice%20du%20logement%20en%20trois%20mois",
+      "empreinte": "9cab5a5bc66767240acd5009d4d154e233c1c63e1f99bd32764e15339117efc5",
+      "termes": [
+        "000",
+        "500",
+        "banque",
+        "coopératives",
+        "garantie",
+        "justice",
+        "locative",
+        "logement",
+        "logements",
+        "mois",
+        "publique",
+        "social",
+        "trois",
+        "universelle"
+      ]
+    },
+    {
+      "fiche": "villepin-synthese-majorite-trois-cinquiemes-impots-niches",
+      "version": 1,
+      "repere": "Synthèse officielle « Projet économique », proposition 7.",
+      "ancreFiche": ":~:text=majorit%C3%A9%20des%20trois%20cinqui%C3%A8mes",
+      "fragment": ":~:text=majorit%C3%A9%20des%20trois%20cinqui%C3%A8mes",
+      "empreinte": "13af2003e1f6fe897b077748fd30baa09447596d0f591f96f0376ea211b62c61",
+      "termes": [
+        "cinquièmes",
+        "constitution",
+        "créer",
+        "impôt",
+        "majorité",
+        "niche",
+        "trois",
+        "verrouillé"
+      ]
+    },
+    {
+      "fiche": "villepin-synthese-million-pompes-a-chaleur",
+      "version": 1,
+      "repere": "Synthèse officielle « Projet économique », proposition 17.",
+      "ancreFiche": ":~:text=1%20million%20de%20pompes%20%C3%A0%20chaleur",
+      "fragment": ":~:text=1%20million%20de%20pompes%20%C3%A0%20chaleur",
+      "empreinte": "6a1512bd6ac2e8a020b52a186078928445e02a9668764bc61feb9746aada7f82",
+      "termes": [
+        "chaleur",
+        "climatique",
+        "dividende",
+        "leasing",
+        "million",
+        "pompes",
+        "social",
+        "voitures",
+        "électriques"
+      ]
+    }
+  ]
+}

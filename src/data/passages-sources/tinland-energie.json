@@ -1,0 +1,46 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.sergetinland2027.fr/energie/",
+  "sha256Original": "4b76cf207826e57cd21ccb6d643a5f9167f9ef97beb733dad26556afe05b5926",
+  "passages": [
+    {
+      "texte": "reprise du contrôle de l’énergie par l’état aux bénéfices du peuple de France !",
+      "repere": "Énergie · passage sur « rétablir le contrôle de l’état sur l’énergie et mettre fin à l’ouverture à la concurrence ».",
+      "fragment": ":~:text=reprise%20du%20contr%C3%B4le%20de%20l%E2%80%99%C3%A9nergie"
+    },
+    {
+      "texte": "Un total qui doit beaucoup à l’hydroélectricité.",
+      "repere": "Énergie · passage sur « accroître la production hydraulique, géothermique et issue de la biomasse ».",
+      "fragment": ":~:text=l%E2%80%99hydro%C3%A9lectricit%C3%A9"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "tinland-controle-public-energie",
+      "version": 1,
+      "repere": "Énergie · passage sur « rétablir le contrôle de l’état sur l’énergie et mettre fin à l’ouverture à la concurrence ».",
+      "ancreFiche": ":~:text=reprise%20du%20contr%C3%B4le%20de%20l%E2%80%99%C3%A9nergie",
+      "fragment": ":~:text=reprise%20du%20contr%C3%B4le%20de%20l%E2%80%99%C3%A9nergie",
+      "empreinte": "0ad8f99136aae0132d7e9269eb703b4e848435459217023c00291c1cb504af43",
+      "termes": [
+        "bénéfices",
+        "contrôle",
+        "france",
+        "peuple",
+        "reprise",
+        "énergie",
+        "état"
+      ]
+    },
+    {
+      "fiche": "tinland-mix-renouvelable",
+      "version": 1,
+      "repere": "Énergie · passage sur « accroître la production hydraulique, géothermique et issue de la biomasse ».",
+      "ancreFiche": ":~:text=l%E2%80%99hydro%C3%A9lectricit%C3%A9",
+      "fragment": ":~:text=l%E2%80%99hydro%C3%A9lectricit%C3%A9",
+      "empreinte": "e88164438af15b344a05dd2616eea89e2b3fe6cfbf16802d9667b25252e35cfd",
+      "termes": ["beaucoup", "doit", "hydroélectricité", "qui", "total"]
+    }
+  ]
+}

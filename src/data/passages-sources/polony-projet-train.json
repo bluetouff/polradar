@@ -1,0 +1,54 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.npolony.fr/projet/train",
+  "sha256Original": "cdc6b9e79f709ab7d26ea1a02e45acd948929a212d0509af970c62a590eda0ea",
+  "passages": [
+    {
+      "texte": "2 milliards« investir au moins 2 milliards d’euros supplémentaires dans les infrastructures et les terminaux »",
+      "repere": "Faire passer le rail de 9 à 25 % des marchandises transportées · vidéo à 2:14",
+      "fragment": ":~:text=dans%20les%20infrastructures%20et%20les%20terminaux"
+    },
+    {
+      "texte": "Dans chaque bassin de vie, un niveau minimal de transport collectif",
+      "repere": "Dans chaque bassin de vie, un niveau minimal de transport collectif · vidéo à 2:26",
+      "fragment": ":~:text=un%20niveau%20minimal%20de%20transport%20collectif"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "polony-projet-porter-fret-ferroviaire-25-pour-cent",
+      "version": 1,
+      "repere": "Faire passer le rail de 9 à 25 % des marchandises transportées · vidéo à 2:14",
+      "ancreFiche": ":~:text=dans%20les%20infrastructures%20et%20les%20terminaux",
+      "fragment": ":~:text=dans%20les%20infrastructures%20et%20les%20terminaux",
+      "empreinte": "73ea6074af5a8510cfbf031870fc745ac8a1ec74060a7fa04898d718c4f8ce02",
+      "termes": [
+        "euros",
+        "infrastructures",
+        "investir",
+        "milliards",
+        "moins",
+        "supplémentaires",
+        "terminaux"
+      ]
+    },
+    {
+      "fiche": "polony-projet-minimum-transport-collectif-bassin-vie",
+      "version": 1,
+      "repere": "Dans chaque bassin de vie, un niveau minimal de transport collectif · vidéo à 2:26",
+      "ancreFiche": ":~:text=un%20niveau%20minimal%20de%20transport%20collectif",
+      "fragment": ":~:text=un%20niveau%20minimal%20de%20transport%20collectif",
+      "empreinte": "253e9120a578ab91ad56fc94ce469f5096d5c67794b733f43c4742b982340d60",
+      "termes": [
+        "bassin",
+        "chaque",
+        "collectif",
+        "minimal",
+        "niveau",
+        "transport",
+        "vie"
+      ]
+    }
+  ]
+}

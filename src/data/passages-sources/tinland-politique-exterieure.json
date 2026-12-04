@@ -1,0 +1,73 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.sergetinland2027.fr/politique-exterieure/",
+  "sha256Original": "edcc28e2044ccd289806445ffc57ebcadb4ff265ab21a7db280007e25b77174c",
+  "passages": [
+    {
+      "texte": "Sortie immédiate du commandement militaire de l’OTAN",
+      "repere": "Politique extérieure · passage sur « sortir du commandement militaire de l’otan ».",
+      "fragment": ":~:text=commandement%20militaire"
+    },
+    {
+      "texte": "Retirer nos troupes sur l’ensemble des théâtres de guerre dans le monde",
+      "repere": "Politique extérieure · passage sur « retirer les troupes françaises des théâtres de guerre ».",
+      "fragment": ":~:text=Retirer%20nos%20troupes"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "tinland-otan",
+      "version": 1,
+      "repere": "Politique extérieure · passage sur « sortir du commandement militaire de l’otan ».",
+      "ancreFiche": ":~:text=commandement%20militaire",
+      "fragment": ":~:text=commandement%20militaire",
+      "empreinte": "f258c7004061108965ad092680bd59e2f8826cf9e98fb4147dcff0503a67b2c0",
+      "termes": ["commandement", "immédiate", "militaire", "otan", "sortie"]
+    },
+    {
+      "fiche": "tinland-retrait-theatres-guerre",
+      "version": 1,
+      "repere": "Politique extérieure · passage sur « retirer les troupes françaises des théâtres de guerre ».",
+      "ancreFiche": ":~:text=Retirer%20nos%20troupes",
+      "fragment": ":~:text=Retirer%20nos%20troupes",
+      "empreinte": "4448b419412644a6d22050542ee3968a0048b066d372a2c071340b4d7cc76c6a",
+      "termes": [
+        "ensemble",
+        "guerre",
+        "monde",
+        "nos",
+        "retirer",
+        "théâtres",
+        "troupes"
+      ]
+    },
+    {
+      "fiche": "tinland-traite-transatlantique",
+      "version": 1,
+      "repere": "Politique extérieure · passage sur « refuser le traité transatlantique et ses dispositions sur les investisseurs ».",
+      "ancreFiche": ":~:text=Non%2Dadh%C3%A9sion",
+      "fragment": ":~:text=Non%2Dadh%C3%A9sion",
+      "empreinte": "61ddb202b829413883c7e8ef977acc9b611808421c009cbd47cc669fc59f8d36",
+      "termes": ["adhésion", "non", "traité", "transatlantique"]
+    },
+    {
+      "fiche": "tinland-aide-developpement",
+      "version": 1,
+      "repere": "Politique extérieure · passage sur « accroître l’aide aux pays en difficulté ».",
+      "ancreFiche": ":~:text=Aide%20au%20d%C3%A9veloppement",
+      "fragment": ":~:text=Aide%20au%20d%C3%A9veloppement",
+      "empreinte": "73fbd66e816d92e05cac35df27f40d47409436fd95c5e1d8a28107f9c11cfa73",
+      "termes": ["afrique", "aide", "développement", "indépendance", "totale"]
+    },
+    {
+      "fiche": "tinland-reconnaissance-palestine",
+      "version": 1,
+      "repere": "Chapitre de politique extérieure, passage sur la Palestine",
+      "ancreFiche": ":~:text=Reconnaissance%20de%20l%E2%80%99%C3%A9tat%20palestinien",
+      "fragment": ":~:text=Reconnaissance%20de%20l%E2%80%99%C3%A9tat%20palestinien",
+      "empreinte": "ec3251edbf9fab62b919165e9e42ebacb88c744e5fabdd99a82828e72fc21f82",
+      "termes": ["palestinien", "reconnaissance", "état"]
+    }
+  ]
+}

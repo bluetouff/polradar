@@ -1,0 +1,47 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.revolutionpermanente.fr/Anasse-2027-en-finir-avec-les-politiciens-professionnels-des-elus-revocables-payes-comme-des",
+  "sha256Original": "41d3c19d830462c6d3e0120820746426978e97fea88825328dafb284bee93bcd",
+  "passages": [
+    {
+      "texte": "C’est pourquoi ces derniers doivent pouvoir révoquer leurs représentants à tout moment.",
+      "repere": "Article de Gregorio Oneto, section sur le programme institutionnel.",
+      "fragment": ":~:text=r%C3%A9voquer%20leurs%20repr%C3%A9sentants%20%C3%A0%20tout%20moment"
+    },
+    {
+      "texte": "payés au salaire médian",
+      "repere": "Article de Gregorio Oneto, section sur le programme institutionnel.",
+      "fragment": ":~:text=pay%C3%A9s%20au%20salaire%20m%C3%A9dian"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "kazib-rendre-mandats-revocables",
+      "version": 1,
+      "repere": "Article de Gregorio Oneto, section sur le programme institutionnel.",
+      "ancreFiche": ":~:text=r%C3%A9voquer%20leurs%20repr%C3%A9sentants%20%C3%A0%20tout%20moment",
+      "fragment": ":~:text=r%C3%A9voquer%20leurs%20repr%C3%A9sentants%20%C3%A0%20tout%20moment",
+      "empreinte": "5cfd6674e9d3248d1cbd0c7758ddc6c2d8df2d55a2f956b058dc03f1cf988858",
+      "termes": [
+        "derniers",
+        "doivent",
+        "moment",
+        "pourquoi",
+        "pouvoir",
+        "représentants",
+        "révoquer",
+        "tout"
+      ]
+    },
+    {
+      "fiche": "kazib-remunerer-elus-salaire-median",
+      "version": 1,
+      "repere": "Article de Gregorio Oneto, section sur le programme institutionnel.",
+      "ancreFiche": ":~:text=pay%C3%A9s%20au%20salaire%20m%C3%A9dian",
+      "fragment": ":~:text=pay%C3%A9s%20au%20salaire%20m%C3%A9dian",
+      "empreinte": "ec49ea44cdb3122739b314b5b002b01d02c4f44467e8a76645fdfee14fb7d2f6",
+      "termes": ["médian", "payés", "salaire"]
+    }
+  ]
+}

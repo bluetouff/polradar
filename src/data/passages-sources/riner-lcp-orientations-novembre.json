@@ -1,0 +1,82 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://lcp.fr/actualites/retraites-salaires-securite-que-propose-teddy-riner-pour-la-presidentielle-444935",
+  "sha256Original": "ea14babd7158bbb11ca91682fabe10ff7854af2f94e13efc91e396a7168d8785",
+  "passages": [
+    {
+      "texte": "Sur la question des salaires, Teddy Riner propose de réduire l'écart entre le salaire net et le salaire brut.",
+      "repere": "Article du 10 novembre, passage sur les salaires reprenant l’entretien.",
+      "fragment": ":~:text=Sur%20la%20question%20des%20salaires%2C%20Teddy%20Riner%20propose%20de%20r%C3%A9duire%20l%27%C3%A9cart%20entre%20le%20salaire%20net%20et%20le%20salaire%20brut."
+    },
+    {
+      "texte": "Le champion olympique estime que l'on doit \"savoir dépenser moins et réinjecter mieux\".",
+      "repere": "Paragraphe commençant par « Retraites, budget, salaires, positionnement politique », propos tirés de l’entretien de candidature du 9 novembre 2026.",
+      "fragment": ":~:text=savoir%20d%C3%A9penser%20moins%20et%20r%C3%A9injecter%20mieux"
+    },
+    {
+      "texte": "Les responsables doivent être identifiés et sanctionnés\", avait-il écrit sur X.",
+      "repere": "Ne pas laisser la rue aux voyous · Prise de position d’octobre 2026",
+      "fragment": ":~:text=Les%20responsables%20doivent%20%C3%AAtre%20identifi%C3%A9s%20et%20sanctionn%C3%A9s"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "riner-salaire-net-brut",
+      "version": 2,
+      "repere": "Article du 10 novembre, passage sur les salaires reprenant l’entretien.",
+      "ancreFiche": "",
+      "fragment": ":~:text=Sur%20la%20question%20des%20salaires%2C%20Teddy%20Riner%20propose%20de%20r%C3%A9duire%20l%27%C3%A9cart%20entre%20le%20salaire%20net%20et%20le%20salaire%20brut.",
+      "empreinte": "387630e97b4639285ba67b3a16af1c4df5e4f9fa74c58babbc98f40ffec3eaeb",
+      "termes": [
+        "brut",
+        "entre",
+        "net",
+        "propose",
+        "question",
+        "riner",
+        "réduire",
+        "salaire",
+        "salaires",
+        "teddy",
+        "écart"
+      ]
+    },
+    {
+      "fiche": "riner-reorienter-depenses-publiques",
+      "version": 2,
+      "repere": "Paragraphe commençant par « Retraites, budget, salaires, positionnement politique », propos tirés de l’entretien de candidature du 9 novembre 2026.",
+      "ancreFiche": ":~:text=savoir%20d%C3%A9penser%20moins%20et%20r%C3%A9injecter%20mieux",
+      "fragment": ":~:text=savoir%20d%C3%A9penser%20moins%20et%20r%C3%A9injecter%20mieux",
+      "empreinte": "93d8a6ba529149d8aef4d2c6426cffd3116828675f0bb194161545c314efaaed",
+      "termes": [
+        "champion",
+        "doit",
+        "dépenser",
+        "estime",
+        "mieux",
+        "moins",
+        "olympique",
+        "réinjecter",
+        "savoir"
+      ]
+    },
+    {
+      "fiche": "riner-sanctionner-auteurs-violences-lycees",
+      "version": 2,
+      "repere": "Ne pas laisser la rue aux voyous · Prise de position d’octobre 2026",
+      "ancreFiche": ":~:text=Les%20responsables%20doivent%20%C3%AAtre%20identifi%C3%A9s%20et%20sanctionn%C3%A9s",
+      "fragment": ":~:text=Les%20responsables%20doivent%20%C3%AAtre%20identifi%C3%A9s%20et%20sanctionn%C3%A9s",
+      "empreinte": "4f76046030c0074332082f51e44513a88ffe58cd3f5a468c8a093c8fd6c8542e",
+      "termes": [
+        "avait",
+        "doivent",
+        "identifiés",
+        "responsables",
+        "sanctionnés",
+        "écrit",
+        "être"
+      ]
+    }
+  ]
+}

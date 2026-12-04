@@ -1,0 +1,48 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.davidsaforcada.fr/mon-programme/les-chartes-nationales",
+  "sha256Original": "e518b70ea6692cd49901c99226d1a164743d3bf586859f96c6067a74bad1c2de",
+  "passages": [
+    {
+      "texte": "Charte propose d’associer progressivement les salariés aux résultats, au capital et aux décisions stratégiques",
+      "repere": "Charte de la participation",
+      "fragment": "jw-element-765053683"
+    },
+    {
+      "texte": "une agence française de projets avancés",
+      "repere": "Charte de la souveraineté économique",
+      "fragment": "jw-element-765048496"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "saforcada-participation-salaries-capital",
+      "version": 1,
+      "repere": "Charte de la participation",
+      "ancreFiche": "",
+      "fragment": "jw-element-765053683",
+      "empreinte": "0d343643af8b7ee5fe9404018da6e96a1ad4b8df93f29bd6e1b8d07ab475faef",
+      "termes": [
+        "associer",
+        "capital",
+        "charte",
+        "décisions",
+        "progressivement",
+        "propose",
+        "résultats",
+        "salariés",
+        "stratégiques"
+      ]
+    },
+    {
+      "fiche": "saforcada-agence-projets-avances",
+      "version": 1,
+      "repere": "Charte de la souveraineté économique",
+      "ancreFiche": "",
+      "fragment": "jw-element-765048496",
+      "empreinte": "024a68734fb9373b30e5c06139877a9f7c3711fc416dd27219217f89e53b0db5",
+      "termes": ["agence", "avancés", "française", "projets"]
+    }
+  ]
+}

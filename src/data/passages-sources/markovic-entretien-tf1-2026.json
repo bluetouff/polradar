@@ -1,0 +1,38 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.tf1info.fr/politique/elections/presidentielle/mira-markovic-candidate-du-parti-animaliste-a-l-election-presidentielle-nous-pensons-qu-etre-animaliste-c-est-le-futur-progres-social-2472996.html",
+  "sha256Original": "9b137c10de14c38d03a43ed0571f0039da97ab10b25d7b01c5ea63df291cf9b9",
+  "passages": [
+    {
+      "texte": "un statut juridique de \"personne non humaine",
+      "repere": "Réponse sur les changements de la cause animale en dix ans.",
+      "fragment": "mainid"
+    },
+    {
+      "texte": "un ministère de la Condition animale",
+      "repere": "Réponse sur les mesures incontournables, premier point.",
+      "fragment": "mainid"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "markovic-statut-animal",
+      "version": 3,
+      "repere": "Réponse sur les changements de la cause animale en dix ans.",
+      "ancreFiche": "",
+      "fragment": "mainid",
+      "empreinte": "fcaed9f0d8d61013d95cd39d38f7bedf93b0736da3deec9664d563922910db29",
+      "termes": ["humaine", "juridique", "non", "personne", "statut"]
+    },
+    {
+      "fiche": "markovic-ministere-condition-animale",
+      "version": 3,
+      "repere": "Réponse sur les mesures incontournables, premier point.",
+      "ancreFiche": "",
+      "fragment": "mainid",
+      "empreinte": "1ca6155b917ed43b6e28b5fcd48771fd7a036f4f34a7c58b40523e7bb072e1f7",
+      "termes": ["animale", "condition", "ministère"]
+    }
+  ]
+}

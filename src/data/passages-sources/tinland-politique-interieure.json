@@ -1,0 +1,48 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.sergetinland2027.fr/politique-interieure/",
+  "sha256Original": "7ad1ed1a3762de273ebf26c2176713f2f4a9cc9ca27efac9f972a0f0cbe5084e",
+  "passages": [
+    {
+      "texte": "Dissolution immédiate de l’Assemblée nationale",
+      "repere": "Politique intérieure · passage sur « dissoudre immédiatement l’assemblée nationale ».",
+      "fragment": ":~:text=Dissolution%20imm%C3%A9diate"
+    },
+    {
+      "texte": "Référendum afin que le peuple de France puisse s’exprimer librement sur la modernisation de sa constitution",
+      "repere": "Politique intérieure · passage sur « soumettre la modernisation de la constitution à référendum ».",
+      "fragment": ":~:text=modernisation%20de%20sa%20constitution"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "tinland-dissoudre-assemblee",
+      "version": 1,
+      "repere": "Politique intérieure · passage sur « dissoudre immédiatement l’assemblée nationale ».",
+      "ancreFiche": ":~:text=Dissolution%20imm%C3%A9diate",
+      "fragment": ":~:text=Dissolution%20imm%C3%A9diate",
+      "empreinte": "e3d90b4aaa4757427d82ef130ded938f0c7efc1109bdff8cf3e5cc3cff5e8e56",
+      "termes": ["assemblée", "dissolution", "immédiate", "nationale"]
+    },
+    {
+      "fiche": "tinland-referendum-constitution",
+      "version": 1,
+      "repere": "Politique intérieure · passage sur « soumettre la modernisation de la constitution à référendum ».",
+      "ancreFiche": ":~:text=modernisation%20de%20sa%20constitution",
+      "fragment": ":~:text=modernisation%20de%20sa%20constitution",
+      "empreinte": "a62799e29a312cecae14baca2c93ce9be8a8aca8e38981a0133392303583dd2b",
+      "termes": [
+        "afin",
+        "constitution",
+        "exprimer",
+        "france",
+        "librement",
+        "modernisation",
+        "peuple",
+        "puisse",
+        "référendum"
+      ]
+    }
+  ]
+}

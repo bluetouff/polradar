@@ -1,0 +1,45 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://pari-intelligence-collective.org/plan-souverainete-recouvree/rempart-retorsion/",
+  "sha256Original": "54141dc1cc178a3b981c7b9f1daa6874337a199d539b25217e3c0326839c820c",
+  "passages": [
+    {
+      "texte": "Des stocks stratégiques d’énergie, de médicaments et de composants essentiels",
+      "repere": "Volet « Le rempart », section « Ce que nous proposons ».",
+      "fragment": "post-17360"
+    },
+    {
+      "texte": "adhésion de la France, en son nom propre",
+      "repere": "Volet 3, jalons des deux premières années.",
+      "fragment": ":~:text=adh%C3%A9sion%20de%20la%20France%2C%20en%20son%20nom%20propre"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "pic-stocks-strategiques",
+      "version": 1,
+      "repere": "Volet « Le rempart », section « Ce que nous proposons ».",
+      "ancreFiche": "",
+      "fragment": "post-17360",
+      "empreinte": "90d7af4699d5a9680a2725bf7252e0978783128156d6969284479e7af43d6f88",
+      "termes": [
+        "composants",
+        "essentiels",
+        "médicaments",
+        "stocks",
+        "stratégiques",
+        "énergie"
+      ]
+    },
+    {
+      "fiche": "pic-adherer-accord-omc-marches-publics",
+      "version": 1,
+      "repere": "Volet 3, jalons des deux premières années.",
+      "ancreFiche": ":~:text=adh%C3%A9sion%20de%20la%20France%2C%20en%20son%20nom%20propre",
+      "fragment": ":~:text=adh%C3%A9sion%20de%20la%20France%2C%20en%20son%20nom%20propre",
+      "empreinte": "f2977c7cdf269bbbdaf6b33d9bf63637ec992ff0f63251803567644cd5bc794f",
+      "termes": ["adhésion", "france", "nom", "propre"]
+    }
+  ]
+}

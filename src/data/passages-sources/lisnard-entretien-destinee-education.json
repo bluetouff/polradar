@@ -1,0 +1,93 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.unenouvelleenergie.fr/david-lisnard-dans-le-podcast-destinee-faire-de-la-france-une-superpuissance-educative/",
+  "sha256Original": "ff5011deba24182a25d1fad7baacd1a66707bff68a354f29586baf0ca65c3a3b",
+  "passages": [
+    {
+      "texte": "développer les dispositifs ULIS",
+      "repere": "Section « Une école exigeante, accessible à tous et proche des familles ».",
+      "fragment": ":~:text=d%C3%A9velopper%20les%20dispositifs%20ULIS"
+    },
+    {
+      "texte": "à l’échelle des anciens cantons",
+      "repere": "Section « Une école exigeante, accessible à tous et proche des familles ».",
+      "fragment": ":~:text=%C3%A0%20l%E2%80%99%C3%A9chelle%20des%20anciens%20cantons"
+    },
+    {
+      "texte": "développer les classes à plusieurs niveaux",
+      "repere": "Section « Une école exigeante, accessible à tous et proche des familles ».",
+      "fragment": ":~:text=d%C3%A9velopper%20les%20classes%20%C3%A0%20plusieurs%20niveaux"
+    },
+    {
+      "texte": "Pour lui, l’école doit préparer les enfants à utiliser l’intelligence artificielle, à maîtriser ses usages et à orchestrer des agents IA.",
+      "repere": "Passage sur la formation aux usages de l’IA et les apprentissages sans écran.",
+      "fragment": ":~:text=l%E2%80%99%C3%A9cole%20doit%20pr%C3%A9parer%20les%20enfants%20%C3%A0%20utiliser%20l%E2%80%99intelligence%20artificielle"
+    },
+    {
+      "texte": "CM2, en sixième et en troisième",
+      "repere": "À la fin de la page, ouvrir la vidéo du podcast « Destinée » avec Anne Coffinier. De 21 min 00 s à 21 min 11 s, David Lisnard indique les trois niveaux concernés.",
+      "fragment": "contenu-principal"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "lisnard-developper-ulis",
+      "version": 1,
+      "repere": "Section « Une école exigeante, accessible à tous et proche des familles ».",
+      "ancreFiche": ":~:text=d%C3%A9velopper%20les%20dispositifs%20ULIS",
+      "fragment": ":~:text=d%C3%A9velopper%20les%20dispositifs%20ULIS",
+      "empreinte": "d1ca68e57bf0b212e4bcdf6aeeb48568c9f75a8ed52c32323c759a0df029b9a2",
+      "termes": ["dispositifs", "développer", "ulis"]
+    },
+    {
+      "fiche": "lisnard-ecoles-rurales-anciens-cantons",
+      "version": 1,
+      "repere": "Section « Une école exigeante, accessible à tous et proche des familles ».",
+      "ancreFiche": ":~:text=%C3%A0%20l%E2%80%99%C3%A9chelle%20des%20anciens%20cantons",
+      "fragment": ":~:text=%C3%A0%20l%E2%80%99%C3%A9chelle%20des%20anciens%20cantons",
+      "empreinte": "279376d6374520c1a9bacd3b3010807a11ab05ebdbabbe6ed182d8bdb36671d2",
+      "termes": ["anciens", "cantons", "échelle"]
+    },
+    {
+      "fiche": "lisnard-classes-rurales-plusieurs-niveaux",
+      "version": 1,
+      "repere": "Section « Une école exigeante, accessible à tous et proche des familles ».",
+      "ancreFiche": ":~:text=d%C3%A9velopper%20les%20classes%20%C3%A0%20plusieurs%20niveaux",
+      "fragment": ":~:text=d%C3%A9velopper%20les%20classes%20%C3%A0%20plusieurs%20niveaux",
+      "empreinte": "255a0f7cfc215865e065690d9164bac4a8d14b5a7ebdcb803e59f63026436bb3",
+      "termes": ["classes", "développer", "niveaux", "plusieurs"]
+    },
+    {
+      "fiche": "lisnard-former-eleves-usages-intelligence-artificielle",
+      "version": 1,
+      "repere": "Passage sur la formation aux usages de l’IA et les apprentissages sans écran.",
+      "ancreFiche": ":~:text=l%E2%80%99%C3%A9cole%20doit%20pr%C3%A9parer%20les%20enfants%20%C3%A0%20utiliser%20l%E2%80%99intelligence%20artificielle",
+      "fragment": ":~:text=l%E2%80%99%C3%A9cole%20doit%20pr%C3%A9parer%20les%20enfants%20%C3%A0%20utiliser%20l%E2%80%99intelligence%20artificielle",
+      "empreinte": "6ed61ee900c19c3f2b160afd85b0ec9f944ca0acb86d4d98cc862be90da72062",
+      "termes": [
+        "agents",
+        "artificielle",
+        "doit",
+        "enfants",
+        "intelligence",
+        "lui",
+        "maîtriser",
+        "orchestrer",
+        "préparer",
+        "usages",
+        "utiliser",
+        "école"
+      ]
+    },
+    {
+      "fiche": "lisnard-evaluations-cm2-sixieme-troisieme",
+      "version": 2,
+      "repere": "À la fin de la page, ouvrir la vidéo du podcast « Destinée » avec Anne Coffinier. De 21 min 00 s à 21 min 11 s, David Lisnard indique les trois niveaux concernés.",
+      "ancreFiche": "",
+      "fragment": "contenu-principal",
+      "empreinte": "c0921c7835a1f16383db7d388f19b44514e1be4091f65c47dc6aa1c9b77a3a3d",
+      "termes": ["cm2", "sixième", "troisième"]
+    }
+  ]
+}

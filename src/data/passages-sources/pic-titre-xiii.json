@@ -1,0 +1,38 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://pari-intelligence-collective.org/constitution/titre-xiii-trahison-nation-justice-exception/",
+  "sha256Original": "dd755f1cfe91868cec436ccfcdbdc0f453a3898dac5ef112e049f4f65dacba6e",
+  "passages": [
+    {
+      "texte": "commission de vérité instituée",
+      "repere": "Titre XIII, article 3 du projet constitutionnel.",
+      "fragment": ":~:text=commission%20de%20v%C3%A9rit%C3%A9%20institu%C3%A9e"
+    },
+    {
+      "texte": "rembourse à la collectivité publique",
+      "repere": "Titre XIII, article 6 du projet constitutionnel.",
+      "fragment": ":~:text=rembourse%20%C3%A0%20la%20collectivit%C3%A9%20publique"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "pic-commission-verite-sans-peine",
+      "version": 1,
+      "repere": "Titre XIII, article 3 du projet constitutionnel.",
+      "ancreFiche": ":~:text=commission%20de%20v%C3%A9rit%C3%A9%20institu%C3%A9e",
+      "fragment": ":~:text=commission%20de%20v%C3%A9rit%C3%A9%20institu%C3%A9e",
+      "empreinte": "a00b61ed64f8011d0189fa2bd0ec150e376b4337f36f2c790818b0c478f6a0f6",
+      "termes": ["commission", "instituée", "vérité"]
+    },
+    {
+      "fiche": "pic-rembourser-defense-condamnation-definitive",
+      "version": 1,
+      "repere": "Titre XIII, article 6 du projet constitutionnel.",
+      "ancreFiche": ":~:text=rembourse%20%C3%A0%20la%20collectivit%C3%A9%20publique",
+      "fragment": ":~:text=rembourse%20%C3%A0%20la%20collectivit%C3%A9%20publique",
+      "empreinte": "3d91b4b006d5a66e43c643861ee011b3416e95d5bd121a4971ceec830f16858a",
+      "termes": ["collectivité", "publique", "rembourse"]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.sergetinland2027.fr/spatial/",
+  "sha256Original": "a7d5a43aa3a6163e50dc52fd52c87043b36bbaccc1279944dc39b87738db8351",
+  "passages": [
+    {
+      "texte": "bourses d’études",
+      "repere": "Spatial · passage sur « développer l’enseignement des sciences spatiales et des bourses spécialisées ».",
+      "fragment": ":~:text=bourses%20d%E2%80%99%C3%A9tudes"
+    },
+    {
+      "texte": "Etablir le programme de colonisation de la Lune afin de pouvoir développer une industrie minière conséquente et permanente, aide directe à nos industries terrestres.",
+      "repere": "Spatial · passage sur « investir dans la recherche spatiale et préparer des missions durables vers la lune et mars ».",
+      "fragment": ":~:text=programme%20de%20colonisation%20de%20la%20Lune"
+    },
+    {
+      "texte": "recherche de la vie intelligente",
+      "repere": "Spatial · passage sur « créer un centre de recherche sur la vie extraterrestre ».",
+      "fragment": ":~:text=recherche%20de%20la%20vie%20intelligente"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "tinland-bourses-spatial",
+      "version": 1,
+      "repere": "Spatial · passage sur « développer l’enseignement des sciences spatiales et des bourses spécialisées ».",
+      "ancreFiche": ":~:text=bourses%20d%E2%80%99%C3%A9tudes",
+      "fragment": ":~:text=bourses%20d%E2%80%99%C3%A9tudes",
+      "empreinte": "aa82ef36e578e9af2480b55c1dd0ca23cdde31bf818a4da6ace9be8a808148a8",
+      "termes": ["bourses", "études"]
+    },
+    {
+      "fiche": "tinland-lune-mars",
+      "version": 1,
+      "repere": "Spatial · passage sur « investir dans la recherche spatiale et préparer des missions durables vers la lune et mars ».",
+      "ancreFiche": ":~:text=programme%20de%20colonisation%20de%20la%20Lune",
+      "fragment": ":~:text=programme%20de%20colonisation%20de%20la%20Lune",
+      "empreinte": "e3952f74a25a33d383cdb15ba4a25fdb4860533c48ae8224ed9e3f640b17b222",
+      "termes": [
+        "afin",
+        "aide",
+        "colonisation",
+        "conséquente",
+        "directe",
+        "développer",
+        "etablir",
+        "industrie",
+        "industries",
+        "lune",
+        "minière",
+        "nos",
+        "permanente",
+        "pouvoir",
+        "programme",
+        "terrestres"
+      ]
+    },
+    {
+      "fiche": "tinland-recherche-vie-extraterrestre",
+      "version": 1,
+      "repere": "Spatial · passage sur « créer un centre de recherche sur la vie extraterrestre ».",
+      "ancreFiche": ":~:text=recherche%20de%20la%20vie%20intelligente",
+      "fragment": ":~:text=recherche%20de%20la%20vie%20intelligente",
+      "empreinte": "7d1a2e1d0063d4e14db4ff564e40f0e2707c1d902fc9f3c37b989da05f6a392e",
+      "termes": ["intelligente", "recherche", "vie"]
+    }
+  ]
+}

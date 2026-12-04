@@ -1,0 +1,38 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.debout-la-france.fr/wp-content/uploads/2026/11/Programme-et-plan-de-financement-economique.pdf",
+  "sha256Original": "562593dcae22276a3358d94206df7e4549e28a869f94a6704313a940c0dfd276",
+  "passages": [
+    {
+      "texte": "Supprimer les droits de mutation pour les primo-accédants",
+      "repere": "PDF, page 13. Tableau « Récompenser le travail et augmenter le pouvoir d’achat », ligne primo-accédants.",
+      "fragment": "page=13"
+    },
+    {
+      "texte": "• Renforcer la Francophonie (1 Md/an) et consacrer 1% du budget à la culture.",
+      "repere": "PDF, page 14. État régalien, paragraphe sous le tableau sur la francophonie et la culture.",
+      "fragment": "page=14"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "dupont-aignan-financement-supprimer-droits-mutation-premier-achat",
+      "version": 1,
+      "repere": "PDF, page 13. Tableau « Récompenser le travail et augmenter le pouvoir d’achat », ligne primo-accédants.",
+      "ancreFiche": "page=13",
+      "fragment": "page=13",
+      "empreinte": "c0f0754702adfba7982e2b422637ee8426715735df4124936953a4351bdbe5c5",
+      "termes": ["accédants", "droits", "mutation", "primo", "supprimer"]
+    },
+    {
+      "fiche": "dupont-aignan-financement-consacrer-un-pour-cent-budget-culture",
+      "version": 1,
+      "repere": "PDF, page 14. État régalien, paragraphe sous le tableau sur la francophonie et la culture.",
+      "ancreFiche": "page=14",
+      "fragment": "page=14",
+      "empreinte": "68237ee7eec6c822409f80918049a3d48e1a581d3048accc7b5489933a24763d",
+      "termes": ["budget", "consacrer", "culture", "francophonie", "renforcer"]
+    }
+  ]
+}

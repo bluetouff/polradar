@@ -1,0 +1,38 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.marinelepen.com/actualites/protection-de-lenfance-a-moissac-marine-le-pen-annonce-une-grande-cause-nationale",
+  "sha256Original": "0909b6e96edaad55ea04cc6130331e418b7ae27bcc88dafc3ee413a5ffe071bb",
+  "passages": [
+    {
+      "texte": "les procédures seront davantage contradictoires",
+      "repere": "Section « L’Aide sociale à l’enfance devient l’Aide sociale à la Famille » · premier paragraphe",
+      "fragment": ":~:text=les%20proc%C3%A9dures%20seront%20davantage%20contradictoires"
+    },
+    {
+      "texte": "les changements incessants de foyer",
+      "repere": "Section « L’Aide sociale à l’enfance devient l’Aide sociale à la Famille » · deuxième paragraphe",
+      "fragment": ":~:text=les%20changements%20incessants%20de%20foyer"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "lepen-renforcer-contradictoire-placement-enfants",
+      "version": 1,
+      "repere": "Section « L’Aide sociale à l’enfance devient l’Aide sociale à la Famille » · premier paragraphe",
+      "ancreFiche": ":~:text=les%20proc%C3%A9dures%20seront%20davantage%20contradictoires",
+      "fragment": ":~:text=les%20proc%C3%A9dures%20seront%20davantage%20contradictoires",
+      "empreinte": "674e17ba067362042ce786acb2897d3aa05eec674e6a573a19ef40c40db7b3eb",
+      "termes": ["contradictoires", "davantage", "procédures", "seront"]
+    },
+    {
+      "fiche": "lepen-reduire-changements-enfants-places",
+      "version": 1,
+      "repere": "Section « L’Aide sociale à l’enfance devient l’Aide sociale à la Famille » · deuxième paragraphe",
+      "ancreFiche": ":~:text=les%20changements%20incessants%20de%20foyer",
+      "fragment": ":~:text=les%20changements%20incessants%20de%20foyer",
+      "empreinte": "f512b276dde59c6589375c2b5feb37d7ca9e5e3636d25aa6b6576c13861dc782",
+      "termes": ["changements", "foyer", "incessants"]
+    }
+  ]
+}

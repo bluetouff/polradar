@@ -1,0 +1,54 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.dupontaignan.fr/actualite/communique-plan-de-sauvetage-pour-notre-agriculture/",
+  "sha256Original": "a6b025682fc6d2b6ab791db15029ce7c490c6a3be59f34c5311571abb56f8565",
+  "passages": [
+    {
+      "texte": "Moratoire sur les normes bureaucratiques de l’UE pour cesser de leur compliquer la vie.",
+      "repere": "Communiqué signé du 19 novembre, plan de sauvetage, troisième point de la liste.",
+      "fragment": ":~:text=Moratoire%20sur%20les%20normes"
+    },
+    {
+      "texte": "Versement rapide des aides agricoles avec suppression des délais de paiement inutiles.",
+      "repere": "Communiqué signé du 19 novembre, plan de sauvetage, quatrième point de la liste.",
+      "fragment": ":~:text=Versement%20rapide%20des%20aides%20agricoles"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "dupont-aignan-sauvetage-moratoire-normes-agricoles-ue",
+      "version": 1,
+      "repere": "Communiqué signé du 19 novembre, plan de sauvetage, troisième point de la liste.",
+      "ancreFiche": ":~:text=Moratoire%20sur%20les%20normes",
+      "fragment": ":~:text=Moratoire%20sur%20les%20normes",
+      "empreinte": "a6c1b2376b8230f185f612230fba5c53e0722a5f9f05a130ae90d21861bfc6fa",
+      "termes": [
+        "bureaucratiques",
+        "cesser",
+        "compliquer",
+        "moratoire",
+        "normes",
+        "vie"
+      ]
+    },
+    {
+      "fiche": "dupont-aignan-sauvetage-reduire-delais-versement-aides",
+      "version": 1,
+      "repere": "Communiqué signé du 19 novembre, plan de sauvetage, quatrième point de la liste.",
+      "ancreFiche": ":~:text=Versement%20rapide%20des%20aides%20agricoles",
+      "fragment": ":~:text=Versement%20rapide%20des%20aides%20agricoles",
+      "empreinte": "54142d0c9102857717a2cc33127021fcb524ccb037cd4beea4b56a98c65e7598",
+      "termes": [
+        "agricoles",
+        "aides",
+        "délais",
+        "inutiles",
+        "paiement",
+        "rapide",
+        "suppression",
+        "versement"
+      ]
+    }
+  ]
+}

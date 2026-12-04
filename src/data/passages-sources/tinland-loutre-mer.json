@@ -1,0 +1,120 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.sergetinland2027.fr/loutre-mer/",
+  "sha256Original": "f04df933cebeb13bdd8f806da08040b57e97cd989a902df6a991fc0806f8a8ff",
+  "passages": [
+    {
+      "texte": "obtenir leur autonomie",
+      "repere": "Outre-mer · passage sur « accroître l’autonomie des territoires ultramarins ».",
+      "fragment": ":~:text=obtenir%20leur%20autonomie"
+    },
+    {
+      "texte": "Établir une politique agraire permettant le développement des petites fermes afin de pouvoir répondre efficacement à l’emploi des jeunes.",
+      "repere": "Outre-mer · passage sur « développer la production locale et les activités maritimes ultramarines ».",
+      "fragment": ":~:text=d%C3%A9veloppement%20des%20petites%20fermes"
+    },
+    {
+      "texte": "Restitution totale et immédiate",
+      "repere": "Outre-mer · passage sur « restituer les îles éparses à madagascar ».",
+      "fragment": ":~:text=Restitution%20totale%20et%20imm%C3%A9diate"
+    },
+    {
+      "texte": "reconduction du régime de l’octroi de mer",
+      "repere": "Outre-mer · passage sur « reconduire l’octroi de mer et agir sur les prix en outre-mer ».",
+      "fragment": ":~:text=reconduction%20du%20r%C3%A9gime%20de%20l%E2%80%99octroi%20de%20mer"
+    },
+    {
+      "texte": "Favoriser les importations locales et non-venantes de la métropole !",
+      "repere": "Passage sur la provenance des importations ultramarines",
+      "fragment": ":~:text=Favoriser%20les%20importations%20locales%20et%20non%2Dvenantes%20de%20la"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "tinland-autonomie-outre-mer",
+      "version": 1,
+      "repere": "Outre-mer · passage sur « accroître l’autonomie des territoires ultramarins ».",
+      "ancreFiche": ":~:text=obtenir%20leur%20autonomie",
+      "fragment": ":~:text=obtenir%20leur%20autonomie",
+      "empreinte": "57214f5b6762c3fa6b6e8d5f3cbf86f3a34e28baea3cd6f61d44df12a6939b6c",
+      "termes": ["autonomie", "obtenir"]
+    },
+    {
+      "fiche": "tinland-productions-ultramarines",
+      "version": 1,
+      "repere": "Outre-mer · passage sur « développer la production locale et les activités maritimes ultramarines ».",
+      "ancreFiche": ":~:text=d%C3%A9veloppement%20des%20petites%20fermes",
+      "fragment": ":~:text=d%C3%A9veloppement%20des%20petites%20fermes",
+      "empreinte": "525d4c3a10220e365f667c4bdcd3322b4401a360e5cac04c7840b1300b55d8ad",
+      "termes": [
+        "afin",
+        "agraire",
+        "développement",
+        "efficacement",
+        "emploi",
+        "fermes",
+        "jeunes",
+        "permettant",
+        "petites",
+        "politique",
+        "pouvoir",
+        "répondre",
+        "établir"
+      ]
+    },
+    {
+      "fiche": "tinland-iles-eparses-madagascar",
+      "version": 1,
+      "repere": "Outre-mer · passage sur « restituer les îles éparses à madagascar ».",
+      "ancreFiche": ":~:text=Restitution%20totale%20et%20imm%C3%A9diate",
+      "fragment": ":~:text=Restitution%20totale%20et%20imm%C3%A9diate",
+      "empreinte": "7bcda24fe807c0b9afd2dd5b59f48044798cf9d6654dd17145ad8efc88fff1a2",
+      "termes": ["immédiate", "restitution", "totale"]
+    },
+    {
+      "fiche": "tinland-octroi-mer-concurrence",
+      "version": 1,
+      "repere": "Outre-mer · passage sur « reconduire l’octroi de mer et agir sur les prix en outre-mer ».",
+      "ancreFiche": ":~:text=reconduction%20du%20r%C3%A9gime%20de%20l%E2%80%99octroi%20de%20mer",
+      "fragment": ":~:text=reconduction%20du%20r%C3%A9gime%20de%20l%E2%80%99octroi%20de%20mer",
+      "empreinte": "41380c9ac1da6ac16d819068780376aad39ef91b4f8d5720a69a3af7052bd9b6",
+      "termes": ["mer", "octroi", "reconduction", "régime"]
+    },
+    {
+      "fiche": "tinland-agents-publics-ultramarins",
+      "version": 1,
+      "repere": "Outre-mer · passage sur « renforcer les forces de l’ordre et privilégier des fonctionnaires établis outre-mer ».",
+      "ancreFiche": ":~:text=fonctionnaires%20ultra%2Dmarins%20permanents",
+      "fragment": ":~:text=fonctionnaires%20ultra%2Dmarins%20permanents",
+      "empreinte": "59daa3ee50ac7411213ebf84291bb21ce03059477d06eca8ecc4cbb0e3328a9e",
+      "termes": [
+        "fonctionnaires",
+        "marins",
+        "mise",
+        "métropole",
+        "non",
+        "permanents",
+        "place",
+        "provenant",
+        "ultra"
+      ]
+    },
+    {
+      "fiche": "tinland-favoriser-importations-provenance-locale",
+      "version": 1,
+      "repere": "Passage sur la provenance des importations ultramarines",
+      "ancreFiche": ":~:text=Favoriser%20les%20importations%20locales%20et%20non%2Dvenantes%20de%20la",
+      "fragment": ":~:text=Favoriser%20les%20importations%20locales%20et%20non%2Dvenantes%20de%20la",
+      "empreinte": "988ffe28f1c932ee1adeba242b6eaac0f6fe1ff31754f194506c34b88b49c704",
+      "termes": [
+        "favoriser",
+        "importations",
+        "locales",
+        "métropole",
+        "non",
+        "venantes"
+      ]
+    }
+  ]
+}

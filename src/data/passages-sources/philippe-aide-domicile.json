@@ -1,0 +1,45 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.fesp.fr/edouard-philippe-a-la-fesp-je-nenvisage-pas-de-toucher-au-credit-dimpot/",
+  "sha256Original": "0c2928eb3a484ce6d887fceb24c5191576d4b601d4f8494d9cfa05655c8866ce",
+  "passages": [
+    {
+      "texte": "mieux articuler les services du quotidien avec les besoins de soins",
+      "repere": "Vieillissement de la population : développer les solutions d’accompagnement à domicile",
+      "fragment": ":~:text=mieux%20articuler%20les%20services%20du%20quotidien%20avec%20les%20besoins%20de%20soins"
+    },
+    {
+      "texte": "le crédit d’impôt pour l’emploi d’un salarié à domicile",
+      "repere": "Crédit d’impôt, le paragraphe sur le taux et les bénéficiaires",
+      "fragment": ":~:text=le%20cr%C3%A9dit%20d%E2%80%99imp%C3%B4t%20pour%20l%E2%80%99emploi%20d%E2%80%99un%20salari%C3%A9%20%C3%A0%20domicile"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "philippe-mieux-coordonner-laide-a-domicile-et-les-soins",
+      "version": 1,
+      "repere": "Vieillissement de la population : développer les solutions d’accompagnement à domicile",
+      "ancreFiche": ":~:text=mieux%20articuler%20les%20services%20du%20quotidien%20avec%20les%20besoins%20de%20soins",
+      "fragment": ":~:text=mieux%20articuler%20les%20services%20du%20quotidien%20avec%20les%20besoins%20de%20soins",
+      "empreinte": "2fdee47bfae7352ec694490e5802c533653b26a03ba16cf9e42cb135e01a4350",
+      "termes": [
+        "articuler",
+        "besoins",
+        "mieux",
+        "quotidien",
+        "services",
+        "soins"
+      ]
+    },
+    {
+      "fiche": "philippe-nov28-maintenir-a-50-le-credit-dimpot-pour-lemploi-dun-salarie-a-domicile",
+      "version": 1,
+      "repere": "Crédit d’impôt, le paragraphe sur le taux et les bénéficiaires",
+      "ancreFiche": "",
+      "fragment": ":~:text=le%20cr%C3%A9dit%20d%E2%80%99imp%C3%B4t%20pour%20l%E2%80%99emploi%20d%E2%80%99un%20salari%C3%A9%20%C3%A0%20domicile",
+      "empreinte": "1f433a9042be1288200752c1b4489b7a4205f66301653e9d7f4eceb8cac65b5e",
+      "termes": ["crédit", "domicile", "emploi", "impôt", "salarié"]
+    }
+  ]
+}

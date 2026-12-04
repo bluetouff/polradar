@@ -1,0 +1,89 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.npolony.fr/projet/paysans",
+  "sha256Original": "1fa4c782a9b4b3d29745044c1f404d9e5f92150f53fb0e6472bf5dc56208dcef",
+  "passages": [
+    {
+      "texte": "Acheter français dans les cantines publiques",
+      "repere": "Acheter français dans les cantines publiques · vidéo à 10:20",
+      "fragment": ":~:text=Acheter%20fran%C3%A7ais%20dans%20les%20cantines%20publiques"
+    },
+    {
+      "texte": "les conserveries locales",
+      "repere": "Pour les outre-mer · transformer sur place · vidéo à 6:24",
+      "fragment": ":~:text=les%20conserveries%20locales"
+    },
+    {
+      "texte": "« Une loi sur le revenu agricole minimum garanti »",
+      "repere": "Loi sur le revenu agricole minimum garanti · vidéo à 7:45",
+      "fragment": ":~:text=Une%20loi%20sur%20le%20revenu%20agricole%20minimum%20garanti"
+    },
+    {
+      "texte": "des « contrôles coordonnés uniques »",
+      "repere": "Simplification agricole · démarches et contrôles · vidéo à 8:31",
+      "fragment": ":~:text=contr%C3%B4les%20coordonn%C3%A9s%20uniques"
+    },
+    {
+      "texte": "« Lorsqu’une nouvelle norme est créée, deux anciennes doivent disparaître.",
+      "repere": "Simplification agricole · règle sur les nouvelles normes · vidéo à 8:31",
+      "fragment": ":~:text=deux%20anciennes%20doivent%20dispara%C3%AEtre"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "polony-commande-production",
+      "version": 3,
+      "repere": "Acheter français dans les cantines publiques · vidéo à 10:20",
+      "ancreFiche": ":~:text=Acheter%20fran%C3%A7ais%20dans%20les%20cantines%20publiques",
+      "fragment": ":~:text=Acheter%20fran%C3%A7ais%20dans%20les%20cantines%20publiques",
+      "empreinte": "3554890939491846be8a95475c521df1ba8c710ab4da7ee628c342206b8e7731",
+      "termes": ["acheter", "cantines", "français", "publiques"]
+    },
+    {
+      "fiche": "polony-outre-mer-renforcer-filiere-agricole-locale",
+      "version": 2,
+      "repere": "Pour les outre-mer · transformer sur place · vidéo à 6:24",
+      "ancreFiche": ":~:text=les%20conserveries%20locales",
+      "fragment": ":~:text=les%20conserveries%20locales",
+      "empreinte": "769f32c457ddaed931a1af07256f1bc66b1612a3596601bf0722780c7a013bbf",
+      "termes": ["conserveries", "locales"]
+    },
+    {
+      "fiche": "polony-projet-garantir-revenu-agricole-smic",
+      "version": 1,
+      "repere": "Loi sur le revenu agricole minimum garanti · vidéo à 7:45",
+      "ancreFiche": ":~:text=Une%20loi%20sur%20le%20revenu%20agricole%20minimum%20garanti",
+      "fragment": ":~:text=Une%20loi%20sur%20le%20revenu%20agricole%20minimum%20garanti",
+      "empreinte": "6eafc9f009af7abd4c0f4453df442fca01c19fe5b4caa33572d5c0aba24d93b4",
+      "termes": ["agricole", "garanti", "loi", "minimum", "revenu"]
+    },
+    {
+      "fiche": "polony-projet-guichet-unique-controles-coordonnes-agricoles",
+      "version": 1,
+      "repere": "Simplification agricole · démarches et contrôles · vidéo à 8:31",
+      "ancreFiche": ":~:text=contr%C3%B4les%20coordonn%C3%A9s%20uniques",
+      "fragment": ":~:text=contr%C3%B4les%20coordonn%C3%A9s%20uniques",
+      "empreinte": "27d26c4d55095544e56b65eac8339e411c1c7a6409ad90ed14180510a3408308",
+      "termes": ["contrôles", "coordonnés", "uniques"]
+    },
+    {
+      "fiche": "polony-projet-supprimer-deux-normes-agricoles-pour-une",
+      "version": 1,
+      "repere": "Simplification agricole · règle sur les nouvelles normes · vidéo à 8:31",
+      "ancreFiche": ":~:text=deux%20anciennes%20doivent%20dispara%C3%AEtre",
+      "fragment": ":~:text=deux%20anciennes%20doivent%20dispara%C3%AEtre",
+      "empreinte": "15b5ba01d4353f42239e629c659903df8dc656005deb423f44ff783c65badaf0",
+      "termes": [
+        "anciennes",
+        "créée",
+        "deux",
+        "disparaître",
+        "doivent",
+        "lorsqu",
+        "norme",
+        "nouvelle"
+      ]
+    }
+  ]
+}

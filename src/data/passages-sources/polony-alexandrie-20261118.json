@@ -1,0 +1,38 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.npolony.fr/videos?v=gvH3tBA9F7M",
+  "sha256Original": "32f96b086449dbb64169d2036bd93d2f834a3a1b7d47f4eaf5ba992546a70fbf",
+  "passages": [
+    {
+      "texte": "• Garantir la continuité d’usage des objets connectés.",
+      "repere": "Programme Alexandrie, premier engagement",
+      "fragment": ":~:text=Garantir%20la%20continuit%C3%A9%20d%E2%80%99usage%20des%20objets%20connect%C3%A9s"
+    },
+    {
+      "texte": "• Préserver les jeux, les logiciels, leurs prototypes et leurs archives.",
+      "repere": "Programme Alexandrie, troisième engagement",
+      "fragment": ":~:text=Pr%C3%A9server%20les%20jeux%2C%20les%20logiciels%2C%20leurs%20prototypes%20et%20leurs%20archives"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "polony-garantir-continuite-objets-connectes",
+      "version": 1,
+      "repere": "Programme Alexandrie, premier engagement",
+      "ancreFiche": ":~:text=Garantir%20la%20continuit%C3%A9%20d%E2%80%99usage%20des%20objets%20connect%C3%A9s",
+      "fragment": ":~:text=Garantir%20la%20continuit%C3%A9%20d%E2%80%99usage%20des%20objets%20connect%C3%A9s",
+      "empreinte": "2fc3f210c50a5a69359b8163d312b68b126ab4f95827cc36e2f79ddc9f52d208",
+      "termes": ["connectés", "continuité", "garantir", "objets", "usage"]
+    },
+    {
+      "fiche": "polony-preserver-patrimoine-jeux-video-logiciels",
+      "version": 1,
+      "repere": "Programme Alexandrie, troisième engagement",
+      "ancreFiche": ":~:text=Pr%C3%A9server%20les%20jeux%2C%20les%20logiciels%2C%20leurs%20prototypes%20et%20leurs%20archives",
+      "fragment": ":~:text=Pr%C3%A9server%20les%20jeux%2C%20les%20logiciels%2C%20leurs%20prototypes%20et%20leurs%20archives",
+      "empreinte": "5f6a46b9c2978769cb22cb6a7f0c2b190c720c207b41867fa057f0e11c0a1aba",
+      "termes": ["archives", "jeux", "logiciels", "prototypes", "préserver"]
+    }
+  ]
+}

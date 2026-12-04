@@ -1,0 +1,50 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.avecretailleau.fr/projet/mesure/refaire-de-l-ecole-un-sanctuaire-restaurer-l-autorite-et",
+  "sha256Original": "a9bd53aa0ab4733dcdeb257d392685c80125907fcbcf5ddab3931fd36ff7a959",
+  "passages": [
+    {
+      "texte": "Toute condamnation pour violence sexuelle sur mineur entraînera l'interdiction définitive d'exercer au contact d'enfants.",
+      "repere": "Section « L’engagement », deuxième paragraphe.",
+      "fragment": ":~:text=Toute%20condamnation%20pour%20violence%20sexuelle%20sur%20mineur%20entra%C3%AEnera%20l%27interdiction%20d%C3%A9finitive%20d%27exercer%20au%20contact%20d%27enfants."
+    },
+    {
+      "texte": "un référent protection de l'enfance formé",
+      "repere": "Section « L’engagement », dernier paragraphe, passage sur les référents.",
+      "fragment": ":~:text=un%20r%C3%A9f%C3%A9rent%20protection%20de%20l%27enfance%20form%C3%A9"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "retailleau-campagne-interdiction-definitive-activite-contact-enfants",
+      "version": 1,
+      "repere": "Section « L’engagement », deuxième paragraphe.",
+      "ancreFiche": "",
+      "fragment": ":~:text=Toute%20condamnation%20pour%20violence%20sexuelle%20sur%20mineur%20entra%C3%AEnera%20l%27interdiction%20d%C3%A9finitive%20d%27exercer%20au%20contact%20d%27enfants.",
+      "empreinte": "dea2c03e9cf99f8a9330d6cc563afe8bb83a30cc6221bb56e297853b12c6765c",
+      "termes": [
+        "condamnation",
+        "contact",
+        "définitive",
+        "enfants",
+        "entraînera",
+        "exercer",
+        "interdiction",
+        "mineur",
+        "sexuelle",
+        "toute",
+        "violence"
+      ]
+    },
+    {
+      "fiche": "retailleau-campagne-referent-protection-enfance-structure",
+      "version": 1,
+      "repere": "Section « L’engagement », dernier paragraphe, passage sur les référents.",
+      "ancreFiche": "",
+      "fragment": ":~:text=un%20r%C3%A9f%C3%A9rent%20protection%20de%20l%27enfance%20form%C3%A9",
+      "empreinte": "e17f6e5b39427bdcc9d5bfaf49065b99913d630f1bc65e515fd285acfe8cb540",
+      "termes": ["enfance", "formé", "protection", "référent"]
+    }
+  ]
+}

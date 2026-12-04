@@ -1,0 +1,215 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.npolony.fr/projet/handicap/programme-handicap.pdf",
+  "sha256Original": "0f8052d16fd4cace76e06aa2bdd9b443b56ba231567642eedab100099eae37cb",
+  "passages": [
+    {
+      "texte": "Ouvrir des classes ULIS et des places en",
+      "repere": "Page 6, promesse 1, proposition.",
+      "fragment": "page=6"
+    },
+    {
+      "texte": "indemnisé en fonction du salaire dès le premier jour, renouvelable si nécessaire et assorti d",
+      "repere": "Page 9, promesse 4, proposition.",
+      "fragment": "page=9"
+    },
+    {
+      "texte": "Prendre en charge à 100 % les bilans dès la suspicion d’un trouble, sans attendre une décision de la MDPH.",
+      "repere": "Page 12, promesse 6, prise en charge des bilans.",
+      "fragment": "page=12"
+    },
+    {
+      "texte": "plateformes de repérage et de diagnostic",
+      "repere": "Page 12, promesse 6, plateformes et professionnels du bilan.",
+      "fragment": "page=12"
+    },
+    {
+      "texte": "d’enseignement maternelle autisme, puis des logements accompagnés et un",
+      "repere": "Page 12, promesse 6, accompagnement à chaque âge.",
+      "fragment": "page=12"
+    },
+    {
+      "texte": "réexaminer en priorité les dossiers proches des seuils",
+      "repere": "Page 12, promesse 6, révision des critères d’évaluation.",
+      "fragment": "page=12"
+    },
+    {
+      "texte": "des consultations communes avant le relais, un référent",
+      "repere": "Page 13, promesse 7, transition coordonnée.",
+      "fragment": "page=13"
+    },
+    {
+      "texte": "bourses d’installation, primes territoriales et postes garantis",
+      "repere": "Page 13, promesse 7, plan contre les déserts psychiatriques.",
+      "fragment": "page=13"
+    },
+    {
+      "texte": "réduire les délais de prescription, d’essai et de livraison des aides techniques",
+      "repere": "Page 14, promesse 8, concertation sur les délais.",
+      "fragment": "page=14"
+    },
+    {
+      "texte": "pour rendre accessibles les gares et les",
+      "repere": "Page 15, promesse 9, plan Transports pour tous.",
+      "fragment": "page=15"
+    },
+    {
+      "texte": "Créer des places dédiées aux personnes handicapées vieillissantes",
+      "repere": "Page 16, promesse 10, établissements et formation.",
+      "fragment": "page=16"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "polony-handicap-ouvrir-places-ulis-ime",
+      "version": 1,
+      "repere": "Page 6, promesse 1, proposition.",
+      "ancreFiche": "page=6",
+      "fragment": "page=6",
+      "empreinte": "32f25590a228a0cdb41c2828e7fcfc9154056a24aa6a0096aae8d2848d64f192",
+      "termes": ["classes", "ouvrir", "places", "ulis"]
+    },
+    {
+      "fiche": "polony-handicap-conge-indemnise-16-semaines",
+      "version": 1,
+      "repere": "Page 9, promesse 4, proposition.",
+      "ancreFiche": "page=9",
+      "fragment": "page=9",
+      "empreinte": "9e51369ae283ad3f44fe731f1dbb67f3b41f045f282bb47232523efebaf9798c",
+      "termes": [
+        "assorti",
+        "dès",
+        "fonction",
+        "indemnisé",
+        "jour",
+        "nécessaire",
+        "premier",
+        "renouvelable",
+        "salaire"
+      ]
+    },
+    {
+      "fiche": "polony-handicap-depistage-remboursement-integral",
+      "version": 1,
+      "repere": "Page 12, promesse 6, prise en charge des bilans.",
+      "ancreFiche": "page=12",
+      "fragment": "page=12",
+      "empreinte": "d1973461244262add49d2d4b23beee35a9085b7a93850887d8fb5966c24b2dcb",
+      "termes": [
+        "100",
+        "attendre",
+        "bilans",
+        "charge",
+        "dès",
+        "décision",
+        "mdph",
+        "prendre",
+        "sans",
+        "suspicion",
+        "trouble"
+      ]
+    },
+    {
+      "fiche": "polony-handicap-plateformes-diagnostic-departements",
+      "version": 1,
+      "repere": "Page 12, promesse 6, plateformes et professionnels du bilan.",
+      "ancreFiche": "page=12",
+      "fragment": "page=12",
+      "empreinte": "4f5a897b1aae5c6fad5a5d7650eb9e18d0b1dc3e04e09beed637478364e50f87",
+      "termes": ["diagnostic", "plateformes", "repérage"]
+    },
+    {
+      "fiche": "polony-handicap-parcours-autisme-enfant-adulte",
+      "version": 1,
+      "repere": "Page 12, promesse 6, accompagnement à chaque âge.",
+      "ancreFiche": "page=12",
+      "fragment": "page=12",
+      "empreinte": "da47dde0ba13957033321993612a39649a929a3bc25215d3e67308856f0c63bf",
+      "termes": [
+        "accompagnés",
+        "autisme",
+        "enseignement",
+        "logements",
+        "maternelle",
+        "puis"
+      ]
+    },
+    {
+      "fiche": "polony-handicap-reexaminer-seuils-incapacite",
+      "version": 1,
+      "repere": "Page 12, promesse 6, révision des critères d’évaluation.",
+      "ancreFiche": "page=12",
+      "fragment": "page=12",
+      "empreinte": "74805cb61a8d40b5b74051b49379a560f4cfcad38c02c3235f0f6918da7628de",
+      "termes": ["dossiers", "priorité", "proches", "réexaminer", "seuils"]
+    },
+    {
+      "fiche": "polony-psychiatrie-transition-jeunes-16-25-ans",
+      "version": 1,
+      "repere": "Page 13, promesse 7, transition coordonnée.",
+      "ancreFiche": "page=13",
+      "fragment": "page=13",
+      "empreinte": "04bf4bee3e12f31011b63690dcf96ec89957be5322bae16448162670dc7f7c70",
+      "termes": ["avant", "communes", "consultations", "relais", "référent"]
+    },
+    {
+      "fiche": "polony-psychiatrie-inciter-installation-zones-sous-dotees",
+      "version": 1,
+      "repere": "Page 13, promesse 7, plan contre les déserts psychiatriques.",
+      "ancreFiche": "page=13",
+      "fragment": "page=13",
+      "empreinte": "fdf62ec299dc2a1982eba12d586834829d645729f7f216421e80c3cd46135adc",
+      "termes": [
+        "bourses",
+        "garantis",
+        "installation",
+        "postes",
+        "primes",
+        "territoriales"
+      ]
+    },
+    {
+      "fiche": "polony-handicap-accelerer-livraison-fauteuils-equipements",
+      "version": 1,
+      "repere": "Page 14, promesse 8, concertation sur les délais.",
+      "ancreFiche": "page=14",
+      "fragment": "page=14",
+      "empreinte": "14c12b8d2011e4f6737e5a85fce5abce0a124763e9bd34f881717e453aa222de",
+      "termes": [
+        "aides",
+        "délais",
+        "essai",
+        "livraison",
+        "prescription",
+        "réduire",
+        "techniques"
+      ]
+    },
+    {
+      "fiche": "polony-handicap-rendre-gares-metros-accessibles",
+      "version": 1,
+      "repere": "Page 15, promesse 9, plan Transports pour tous.",
+      "ancreFiche": "page=15",
+      "fragment": "page=15",
+      "empreinte": "8ae829a8a7545555f67a7045fb47ebc3137946b9726a532bd545a6b46324fc4a",
+      "termes": ["accessibles", "gares", "rendre"]
+    },
+    {
+      "fiche": "polony-handicap-creer-places-vieillissement",
+      "version": 1,
+      "repere": "Page 16, promesse 10, établissements et formation.",
+      "ancreFiche": "page=16",
+      "fragment": "page=16",
+      "empreinte": "c6a9a405f8a0acbe68e12d7609edc81aaf635c703a3df0841e1b7944e261a43a",
+      "termes": [
+        "créer",
+        "dédiées",
+        "handicapées",
+        "personnes",
+        "places",
+        "vieillissantes"
+      ]
+    }
+  ]
+}

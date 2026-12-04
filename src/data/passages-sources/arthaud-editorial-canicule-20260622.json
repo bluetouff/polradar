@@ -1,0 +1,59 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.lutte-ouvriere.org/portail/editoriaux/nattendons-coup-chaud-imposons-conditions-195224.html",
+  "sha256Original": "cebba3cd94baedfafb82a17fdd96f7a8668b51da825728e19f1d0bf57a2e6964",
+  "passages": [
+    {
+      "texte": "Une mesure d’urgence serait au moins de réduire la journée de travail et baisser les cadences.",
+      "repere": "Éditorial signé du 22 juin, passage sur les mesures d’urgence",
+      "fragment": ":~:text=r%C3%A9duire%20la%20journ%C3%A9e%20de%20travail%20et%20baisser%20les%20cadences"
+    },
+    {
+      "texte": "Dans les ateliers transformés en bouilloires, il faut arracher des congés exceptionnels, payés par le patronat évidemment.",
+      "repere": "Éditorial signé du 22 juin, passage sur les ateliers",
+      "fragment": ":~:text=des%20cong%C3%A9s%20exceptionnels%2C%20pay%C3%A9s%20par%20le%20patronat"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "arthaud-reduire-journees-cadences-canicule",
+      "version": 1,
+      "repere": "Éditorial signé du 22 juin, passage sur les mesures d’urgence",
+      "ancreFiche": ":~:text=r%C3%A9duire%20la%20journ%C3%A9e%20de%20travail%20et%20baisser%20les%20cadences",
+      "fragment": ":~:text=r%C3%A9duire%20la%20journ%C3%A9e%20de%20travail%20et%20baisser%20les%20cadences",
+      "empreinte": "50e8984a03e01443423229add0adffa779ab1d5420b6a1511c404905661f29e3",
+      "termes": [
+        "baisser",
+        "cadences",
+        "journée",
+        "mesure",
+        "moins",
+        "réduire",
+        "serait",
+        "travail",
+        "urgence"
+      ]
+    },
+    {
+      "fiche": "arthaud-conges-exceptionnels-payes-episodes-canicule",
+      "version": 1,
+      "repere": "Éditorial signé du 22 juin, passage sur les ateliers",
+      "ancreFiche": ":~:text=des%20cong%C3%A9s%20exceptionnels%2C%20pay%C3%A9s%20par%20le%20patronat",
+      "fragment": ":~:text=des%20cong%C3%A9s%20exceptionnels%2C%20pay%C3%A9s%20par%20le%20patronat",
+      "empreinte": "2ea7306ff744349a2558d5d673664ee76d3de367837af5185ef66bbb4f7fb401",
+      "termes": [
+        "arracher",
+        "ateliers",
+        "bouilloires",
+        "congés",
+        "exceptionnels",
+        "faut",
+        "patronat",
+        "payés",
+        "transformés",
+        "évidemment"
+      ]
+    }
+  ]
+}

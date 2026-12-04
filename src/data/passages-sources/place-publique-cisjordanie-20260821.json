@@ -1,0 +1,63 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://place-publique.eu/posts/2i0gWFYaKIzY29qXbIwzpP/l-europe-doit-s-elever-contre-la-colonisation-israelienne",
+  "sha256Original": "7b0904d7ce7b7cf7c9c88e681ef9153fb6a4402b3a62d1f84d893fa7252831a3",
+  "passages": [
+    {
+      "texte": "Conditionner la coopération avec Israël au respect du droit international et suspendre l'accord d'association UE-Israël.",
+      "repere": "Appel de Place publique, premier point.",
+      "fragment": ":~:text=suspendre%20l%27accord%20d%27association"
+    },
+    {
+      "texte": "Sanctionner les acteurs de la colonisation illégale.",
+      "repere": "Appel de Place publique, deuxième point.",
+      "fragment": ":~:text=Sanctionner%20les%20acteurs"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "place-publique-position-suspendre-association-ue-israel",
+      "version": 1,
+      "repere": "Appel de Place publique, premier point.",
+      "ancreFiche": ":~:text=suspendre%20l%27accord%20d%27association",
+      "fragment": ":~:text=suspendre%20l%27accord%20d%27association",
+      "empreinte": "5557c663ea29f04934d1979bad80a2f21f56723f8a0f51c48be13cdcf747cd32",
+      "termes": [
+        "accord",
+        "association",
+        "conditionner",
+        "coopération",
+        "droit",
+        "international",
+        "israël",
+        "respect",
+        "suspendre"
+      ]
+    },
+    {
+      "fiche": "place-publique-position-sanctionner-acteurs-colonisation-en-cisjordanie",
+      "version": 1,
+      "repere": "Appel de Place publique, deuxième point.",
+      "ancreFiche": ":~:text=Sanctionner%20les%20acteurs",
+      "fragment": ":~:text=Sanctionner%20les%20acteurs",
+      "empreinte": "4591322f194ac1bb62a42e876065a94665ac1ff14e7ea9f3f6887f498429987f",
+      "termes": ["acteurs", "colonisation", "illégale", "sanctionner"]
+    },
+    {
+      "fiche": "place-publique-position-soutenir-presse-et-organisations-independantes",
+      "version": 1,
+      "repere": "Appel de Place publique, troisième point.",
+      "ancreFiche": ":~:text=Soutenir%20la%20libert%C3%A9%20de%20la%20presse",
+      "fragment": ":~:text=Soutenir%20la%20libert%C3%A9%20de%20la%20presse",
+      "empreinte": "9a318a59a705c348d7cd63c76af963ba3db8739f2dcd3fa57d320760fc26086f",
+      "termes": [
+        "indépendantes",
+        "liberté",
+        "organisations",
+        "presse",
+        "soutenir"
+      ]
+    }
+  ]
+}

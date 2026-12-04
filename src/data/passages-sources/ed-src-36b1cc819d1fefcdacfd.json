@@ -1,0 +1,56 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.edouardphilippe.fr/actualites/a-toulouse-edouard-philippe-defend-un-service-public-plus-simple-et-plus-proche",
+  "sha256Original": "374c57bc75f4999a133e4c9f80c36d11d9155327e01358109804a4db9db14589",
+  "passages": [
+    {
+      "texte": "L’objectif est de régler les démarches les plus simples en quelques secondes et de renvoyer des agents publics sur le terrain.",
+      "repere": "Intelligence artificielle et démarches courantes",
+      "fragment": ":~:text=de%20r%C3%A9gler%20les%20d%C3%A9marches%20les%20plus%20simples%20en%20quelques%20secondes"
+    },
+    {
+      "texte": "Ce nouveau programme s’adresse aux personnes seules ou âgées.",
+      "repere": "Programme de proximité présenté à Toulouse",
+      "fragment": ":~:text=Ce%20nouveau%20programme%20s%E2%80%99adresse%20aux%20personnes%20seules%20ou%20%C3%A2g%C3%A9es"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "philippe-deployer-un-plan-dutilisation-de-lia-dans-les-services-publics",
+      "version": 3,
+      "repere": "Intelligence artificielle et démarches courantes",
+      "ancreFiche": ":~:text=de%20r%C3%A9gler%20les%20d%C3%A9marches%20les%20plus%20simples%20en%20quelques%20secondes",
+      "fragment": ":~:text=de%20r%C3%A9gler%20les%20d%C3%A9marches%20les%20plus%20simples%20en%20quelques%20secondes",
+      "empreinte": "caa189301da201e5f099da9bd70962621e353c593b9fb58906f000237ea15927",
+      "termes": [
+        "agents",
+        "démarches",
+        "objectif",
+        "publics",
+        "quelques",
+        "renvoyer",
+        "régler",
+        "secondes",
+        "simples",
+        "terrain"
+      ]
+    },
+    {
+      "fiche": "philippe-creer-service-public-a-la-maison-pour-personnes-seules-ou-agees",
+      "version": 1,
+      "repere": "Programme de proximité présenté à Toulouse",
+      "ancreFiche": ":~:text=Ce%20nouveau%20programme%20s%E2%80%99adresse%20aux%20personnes%20seules%20ou%20%C3%A2g%C3%A9es",
+      "fragment": ":~:text=Ce%20nouveau%20programme%20s%E2%80%99adresse%20aux%20personnes%20seules%20ou%20%C3%A2g%C3%A9es",
+      "empreinte": "c39a3618ab7c84d3aa95daa38898654d4b326de4cdd6f4a21153b0d98db5596b",
+      "termes": [
+        "adresse",
+        "nouveau",
+        "personnes",
+        "programme",
+        "seules",
+        "âgées"
+      ]
+    }
+  ]
+}

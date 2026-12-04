@@ -1,0 +1,52 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.pcf.fr/la_france_ne_se_relevera_pas_en_sacrifiant_sa_jeunesse",
+  "sha256Original": "68e01acba43911a8e3f5cc4bd63537165d9b25a222544a422825c918eefd84bf",
+  "passages": [
+    {
+      "texte": "Nous en demandons 300 000.",
+      "repere": "Paragraphe comparant le nombre de places annoncé par le gouvernement et la demande du signataire.",
+      "fragment": ":~:text=Nous%20en%20demandons%20300%20000"
+    },
+    {
+      "texte": "Réindustrialiser le pays, même partiellement, exige de former au moins 100 000 ingénieurs et techniciens par an d’ici à 2035.",
+      "repere": "Paragraphe sur les besoins de formation associés à la réindustrialisation.",
+      "fragment": ":~:text=former%20au%20moins%20100%20000%20ing%C3%A9nieurs%20et%20techniciens%20par%20an%20d%E2%80%99ici%20%C3%A0%202035"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "roussel-mjcf-creer-300000-places-superieur",
+      "version": 1,
+      "repere": "Paragraphe comparant le nombre de places annoncé par le gouvernement et la demande du signataire.",
+      "ancreFiche": ":~:text=Nous%20en%20demandons%20300%20000",
+      "fragment": ":~:text=Nous%20en%20demandons%20300%20000",
+      "empreinte": "a9c3774423715aca55f081eea85c3315e78c5f4231236afd8e28a891f846824b",
+      "termes": ["000", "300", "demandons", "nous"]
+    },
+    {
+      "fiche": "roussel-mjcf-former-100000-ingenieurs-techniciens-par-an",
+      "version": 1,
+      "repere": "Paragraphe sur les besoins de formation associés à la réindustrialisation.",
+      "ancreFiche": ":~:text=former%20au%20moins%20100%20000%20ing%C3%A9nieurs%20et%20techniciens%20par%20an%20d%E2%80%99ici%20%C3%A0%202035",
+      "fragment": ":~:text=former%20au%20moins%20100%20000%20ing%C3%A9nieurs%20et%20techniciens%20par%20an%20d%E2%80%99ici%20%C3%A0%202035",
+      "empreinte": "58f46b9071eb788b840f311e0c9bf374185cfa56c17537e4d4c69a9ea4662ec9",
+      "termes": [
+        "000",
+        "100",
+        "2035",
+        "exige",
+        "former",
+        "ici",
+        "ingénieurs",
+        "moins",
+        "même",
+        "partiellement",
+        "pays",
+        "réindustrialiser",
+        "techniciens"
+      ]
+    }
+  ]
+}

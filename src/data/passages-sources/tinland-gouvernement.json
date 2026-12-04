@@ -1,0 +1,52 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.sergetinland2027.fr/gouvernement/",
+  "sha256Original": "8ea32625b5b5c3c5d629cfd7528ba29e0ff671a34cd08e3265419bc41c7ab724",
+  "passages": [
+    {
+      "texte": "Les membres du gouvernement seront choisis parmi une liste constitués par candidature libre venant du peuple et répartis par ministère.",
+      "repere": "Gouvernement participatif · passage sur « recruter les ministres par candidatures ouvertes et mandat d’un an ».",
+      "fragment": ":~:text=candidature%20libre%20venant%20du%20peuple"
+    },
+    {
+      "texte": "consultation systématique de l’ensemble",
+      "repere": "Gouvernement participatif · passage sur « consulter la population sur les projets et lois stratégiques ».",
+      "fragment": ":~:text=consultation%20syst%C3%A9matique%20de%20l%E2%80%99ensemble"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "tinland-gouvernement-participatif",
+      "version": 1,
+      "repere": "Gouvernement participatif · passage sur « recruter les ministres par candidatures ouvertes et mandat d’un an ».",
+      "ancreFiche": ":~:text=candidature%20libre%20venant%20du%20peuple",
+      "fragment": ":~:text=candidature%20libre%20venant%20du%20peuple",
+      "empreinte": "b1a4a9220eff706d7e4038b63e124e1f6997560d471a7b00558f941542abb346",
+      "termes": [
+        "candidature",
+        "choisis",
+        "constitués",
+        "gouvernement",
+        "libre",
+        "liste",
+        "membres",
+        "ministère",
+        "parmi",
+        "peuple",
+        "répartis",
+        "seront",
+        "venant"
+      ]
+    },
+    {
+      "fiche": "tinland-consultations-publiques",
+      "version": 1,
+      "repere": "Gouvernement participatif · passage sur « consulter la population sur les projets et lois stratégiques ».",
+      "ancreFiche": ":~:text=consultation%20syst%C3%A9matique%20de%20l%E2%80%99ensemble",
+      "fragment": ":~:text=consultation%20syst%C3%A9matique%20de%20l%E2%80%99ensemble",
+      "empreinte": "c46690412e80ee716d5fb80146a374a22ec5bcd3b1e2ce434c5e8f468a16c5a1",
+      "termes": ["consultation", "ensemble", "systématique"]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.marinelepen.com/materiel-de-campagne/4/telecharger",
+  "sha256Original": "f078e09fda2d0235c180ccda5d1c364b067f8ee875bfaaaf831a69e7ec4bf336",
+  "passages": [
+    {
+      "texte": "la majorité pénale à 16 ans",
+      "repere": "Page 2 du PDF. Mettre fin à l’impunité des mineurs, âge de la majorité pénale.",
+      "fragment": "page=2"
+    },
+    {
+      "texte": "la réparation par des travaux d’intérêt général",
+      "repere": "Page 2 du PDF. Faire payer les casseurs, réparation par travaux d’intérêt général.",
+      "fragment": "page=2"
+    },
+    {
+      "texte": "aménagements de peine pour les violences aggravées",
+      "repere": "Page 2 du PDF. Protéger les honnêtes gens, aménagement des peines.",
+      "fragment": "page=2"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "lepen-abaisser-majorite-penale-16-ans",
+      "version": 1,
+      "repere": "Page 2 du PDF. Mettre fin à l’impunité des mineurs, âge de la majorité pénale.",
+      "ancreFiche": "page=2",
+      "fragment": "page=2",
+      "empreinte": "0abb559918fae893a327306ff19f5739a993779e17c348b463a9f8b75e18fae8",
+      "termes": ["ans", "majorité", "pénale"]
+    },
+    {
+      "fiche": "lepen-systematiser-tig-reparation-degradations",
+      "version": 1,
+      "repere": "Page 2 du PDF. Faire payer les casseurs, réparation par travaux d’intérêt général.",
+      "ancreFiche": "page=2",
+      "fragment": "page=2",
+      "empreinte": "ea11f17637aa9822262350f6ddf022b406d859bbf0b570a939146db31ecf3995",
+      "termes": ["général", "intérêt", "réparation", "travaux"]
+    },
+    {
+      "fiche": "lepen-supprimer-amenagements-peine-violences-aggravees",
+      "version": 1,
+      "repere": "Page 2 du PDF. Protéger les honnêtes gens, aménagement des peines.",
+      "ancreFiche": "page=2",
+      "fragment": "page=2",
+      "empreinte": "eeedc14fc04780d3c8fa1a812baac3c34246ee67d22cc0e811d5ada893b60881",
+      "termes": ["aggravées", "aménagements", "peine", "violences"]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://marinelepen.com/actualites/discours-de-jordan-bardella-a-orleans",
+  "sha256Original": "de2b9766ef4fd3c3e02963c252388cf44d74d703aa8ede10c6a486c0285908bc",
+  "passages": [
+    {
+      "texte": "la seule participation à un attroupement violent",
+      "repere": "Paragraphe sur la responsabilité collective, avant le principe du casseur-payeur",
+      "fragment": "main-content"
+    },
+    {
+      "texte": "Comme chef du gouvernement, je demanderai le placement des milices d’ultra-gauche sur la liste des organisations terroristes.",
+      "repere": "Paragraphe après l’annonce sur les allocations familiales",
+      "fragment": "main-content"
+    },
+    {
+      "texte": "systématiquement à l’écart les élèves perturbateurs",
+      "repere": "Paragraphe sur l’autorité des professeurs, fin du passage",
+      "fragment": "main-content"
+    },
+    {
+      "texte": "Nous ferons respecter l’interdiction des téléphones portables dans les établissements scolaires, qui doivent demeurer des zones de sobriété numérique.",
+      "repere": "Paragraphe sur la sobriété numérique dans les établissements scolaires",
+      "fragment": "main-content"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "rn-bardella-sanctionner-participation-attroupement-violent",
+      "version": 1,
+      "repere": "Paragraphe sur la responsabilité collective, avant le principe du casseur-payeur",
+      "ancreFiche": "",
+      "fragment": "main-content",
+      "empreinte": "12c1cdc1a0cb1f008bc208359bf641b1460a731f1305928a9bed5b058e5bd241",
+      "termes": ["attroupement", "participation", "seule", "violent"]
+    },
+    {
+      "fiche": "rn-bardella-demander-classement-milices-ultragauche",
+      "version": 1,
+      "repere": "Paragraphe après l’annonce sur les allocations familiales",
+      "ancreFiche": "",
+      "fragment": "main-content",
+      "empreinte": "533e01ddbe6e1228af43c112b938a88a42d47847ba1238214e002ab971569f2e",
+      "termes": [
+        "chef",
+        "comme",
+        "demanderai",
+        "gauche",
+        "gouvernement",
+        "liste",
+        "milices",
+        "organisations",
+        "placement",
+        "terroristes",
+        "ultra"
+      ]
+    },
+    {
+      "fiche": "rn-bardella-mettre-ecart-eleves-perturbateurs",
+      "version": 1,
+      "repere": "Paragraphe sur l’autorité des professeurs, fin du passage",
+      "ancreFiche": "",
+      "fragment": "main-content",
+      "empreinte": "5f8ed7b0f53c6c05fa592c039eeaaebad942d2db79708cda8999710fd92b8e29",
+      "termes": ["perturbateurs", "systématiquement", "écart", "élèves"]
+    },
+    {
+      "fiche": "rn-bardella-interdiction-portables-etablissements-scolaires",
+      "version": 1,
+      "repere": "Paragraphe sur la sobriété numérique dans les établissements scolaires",
+      "ancreFiche": "",
+      "fragment": "main-content",
+      "empreinte": "6c12f82f5f5fdf562bd5a663600e2e2ef10d6ab517264000ee567682373e5c61",
+      "termes": [
+        "demeurer",
+        "doivent",
+        "ferons",
+        "interdiction",
+        "nous",
+        "numérique",
+        "portables",
+        "qui",
+        "respecter",
+        "scolaires",
+        "sobriété",
+        "téléphones",
+        "zones",
+        "établissements"
+      ]
+    }
+  ]
+}

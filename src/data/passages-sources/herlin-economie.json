@@ -1,0 +1,52 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.herlin27.fr/post/mon-d%C3%A9programme-%C3%A9conomique",
+  "sha256Original": "4c06a62af1518a44cbf04f57ec1599380bd7c8c0804d821e69ffd0b83616ff3c",
+  "passages": [
+    {
+      "texte": "un chèque (ou un logement social",
+      "repere": "Dépenses publiques, paragraphe sur le départ volontaire.",
+      "fragment": "viewer-3ccnz359"
+    },
+    {
+      "texte": "démanteler les éoliennes et panneaux solaires",
+      "repere": "Énergie, premier paragraphe.",
+      "fragment": "viewer-unbuy321"
+    },
+    {
+      "texte": "supprimer les impôts de production",
+      "repere": "Rubrique fiscalité, paragraphe énumérant les impôts.",
+      "fragment": "viewer-yz2iu373"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "herlin-departs-fonction-publique",
+      "version": 1,
+      "repere": "Dépenses publiques, paragraphe sur le départ volontaire.",
+      "ancreFiche": "",
+      "fragment": "viewer-3ccnz359",
+      "empreinte": "1452555a567e4d4e8b7c223bcbcd344d96ccb47afe9c2e75bd10fad3bfc8b137",
+      "termes": ["chèque", "logement", "social"]
+    },
+    {
+      "fiche": "herlin-demantelement-eolien-solaire",
+      "version": 1,
+      "repere": "Énergie, premier paragraphe.",
+      "ancreFiche": "",
+      "fragment": "viewer-unbuy321",
+      "empreinte": "2381c465557c4e3fcda733fa7e26293eb04ae23a2d5f0a464adcca75d64c92d7",
+      "termes": ["démanteler", "panneaux", "solaires", "éoliennes"]
+    },
+    {
+      "fiche": "herlin-suppression-impots-production",
+      "version": 2,
+      "repere": "Rubrique fiscalité, paragraphe énumérant les impôts.",
+      "ancreFiche": "",
+      "fragment": "viewer-yz2iu373",
+      "empreinte": "878c9d4d644a1d87f40cce0ea648cdf56170df6534f3b48981c55ffe866f8723",
+      "termes": ["impôts", "production", "supprimer"]
+    }
+  ]
+}

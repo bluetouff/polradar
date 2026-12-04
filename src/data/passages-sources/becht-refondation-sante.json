@@ -1,0 +1,174 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://becht2027.fr/projet-france/les-5-refondations/refondation-sante/",
+  "sha256Original": "62b0a213877835a392949d92c41f66c96fc0f759e080e9bde2870bcb807fe916",
+  "passages": [
+    {
+      "texte": "la carte Vitale à la carte d’identité",
+      "repere": "Section sur l’accès aux soins, dernier paragraphe sur France Identité.",
+      "fragment": "post-41"
+    },
+    {
+      "texte": "sous un même contrat d’objectifs",
+      "repere": "Une priorité régalienne",
+      "fragment": "post-41"
+    },
+    {
+      "texte": "Des cours d’hygiène et de santé seront dispensés",
+      "repere": "Un nouveau modèle de prévention",
+      "fragment": ":~:text=Des%20cours%20d%E2%80%99hygi%C3%A8ne%20et%20de%20sant%C3%A9%20seront%20dispens%C3%A9s"
+    },
+    {
+      "texte": "un médecin traitant et une pharmacie se trouvent à moins de trente minutes",
+      "repere": "Un accès facilité aux soins",
+      "fragment": ":~:text=un%20m%C3%A9decin%20traitant%20et%20une%20pharmacie%20se%20trouvent%20%C3%A0%20moins%20de%20trente%20minutes"
+    },
+    {
+      "texte": "former davantage de soignants, d’augmenter les quotas",
+      "repere": "Un accès facilité aux soins",
+      "fragment": ":~:text=former%20davantage%20de%20soignants%2C%20d%E2%80%99augmenter%20les%20quotas"
+    },
+    {
+      "texte": "à l’usage de drones pour les livraisons",
+      "repere": "Une réforme profonde de l’hôpital",
+      "fragment": ":~:text=%C3%A0%20l%E2%80%99usage%20de%20drones%20pour%20les%20livraisons"
+    },
+    {
+      "texte": "l’introduction de la sophrologie et de la méditation à l’école",
+      "repere": "Prévention à l’école",
+      "fragment": ":~:text=l%E2%80%99introduction%20de%20la%20sophrologie%20et%20de%20la%20m%C3%A9ditation%20%C3%A0%20l%E2%80%99%C3%A9cole"
+    },
+    {
+      "texte": "Nous veillerons également à éviter la surspécialisation",
+      "repere": "Réforme de l’hôpital",
+      "fragment": ":~:text=Nous%20veillerons%20%C3%A9galement%20%C3%A0%20%C3%A9viter%20la%20sursp%C3%A9cialisation"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "becht-carte-vitale-carte-identite",
+      "version": 1,
+      "repere": "Section sur l’accès aux soins, dernier paragraphe sur France Identité.",
+      "ancreFiche": "",
+      "fragment": "post-41",
+      "empreinte": "63c67f848e1c214368642ac421902514c3d3d289fac1744652fd8e292fc2ccfe",
+      "termes": ["carte", "identité", "vitale"]
+    },
+    {
+      "fiche": "becht-fusion-agences-sante",
+      "version": 1,
+      "repere": "Une priorité régalienne",
+      "ancreFiche": "",
+      "fragment": "post-41",
+      "empreinte": "7a2e6db8800b23a5939c696dfcb69bdbbdc6ee8238cad0d65684a309639cbf7d",
+      "termes": ["contrat", "même", "objectifs", "sous"]
+    },
+    {
+      "fiche": "becht-cours-hygiene-sante-ecole",
+      "version": 1,
+      "repere": "Un nouveau modèle de prévention",
+      "ancreFiche": ":~:text=Des%20cours%20d%E2%80%99hygi%C3%A8ne%20et%20de%20sant%C3%A9%20seront%20dispens%C3%A9s",
+      "fragment": ":~:text=Des%20cours%20d%E2%80%99hygi%C3%A8ne%20et%20de%20sant%C3%A9%20seront%20dispens%C3%A9s",
+      "empreinte": "44fdf6730f69a52545d37c8fcbe1ec28f96568bc5a814a00a257b20b0071e7b3",
+      "termes": ["cours", "dispensés", "hygiène", "santé", "seront"]
+    },
+    {
+      "fiche": "becht-seuils-acces-soins",
+      "version": 1,
+      "repere": "Un accès facilité aux soins",
+      "ancreFiche": ":~:text=un%20m%C3%A9decin%20traitant%20et%20une%20pharmacie%20se%20trouvent%20%C3%A0%20moins%20de%20trente%20minutes",
+      "fragment": ":~:text=un%20m%C3%A9decin%20traitant%20et%20une%20pharmacie%20se%20trouvent%20%C3%A0%20moins%20de%20trente%20minutes",
+      "empreinte": "0b42bc213ba853e93865c993c7e49babc2c28faa0eb68440088b65145ad70a58",
+      "termes": [
+        "minutes",
+        "moins",
+        "médecin",
+        "pharmacie",
+        "traitant",
+        "trente",
+        "trouvent"
+      ]
+    },
+    {
+      "fiche": "becht-formation-exercice-soignants",
+      "version": 1,
+      "repere": "Un accès facilité aux soins",
+      "ancreFiche": ":~:text=former%20davantage%20de%20soignants%2C%20d%E2%80%99augmenter%20les%20quotas",
+      "fragment": ":~:text=former%20davantage%20de%20soignants%2C%20d%E2%80%99augmenter%20les%20quotas",
+      "empreinte": "be23f578dd9adde5a7592b41c621f306abe654e598e5d9d5f6578bdf591ed67c",
+      "termes": ["augmenter", "davantage", "former", "quotas", "soignants"]
+    },
+    {
+      "fiche": "becht-drones-medicaments-urgences",
+      "version": 1,
+      "repere": "Une réforme profonde de l’hôpital",
+      "ancreFiche": ":~:text=%C3%A0%20l%E2%80%99usage%20de%20drones%20pour%20les%20livraisons",
+      "fragment": ":~:text=%C3%A0%20l%E2%80%99usage%20de%20drones%20pour%20les%20livraisons",
+      "empreinte": "179a0be21fd18075ea8e7799a4aa444f60d9fd584e14b8ba7f0e19ade7819c72",
+      "termes": ["drones", "livraisons", "usage"]
+    },
+    {
+      "fiche": "becht-sophrologie-meditation-ecole",
+      "version": 1,
+      "repere": "Prévention à l’école",
+      "ancreFiche": ":~:text=l%E2%80%99introduction%20de%20la%20sophrologie%20et%20de%20la%20m%C3%A9ditation%20%C3%A0%20l%E2%80%99%C3%A9cole",
+      "fragment": ":~:text=l%E2%80%99introduction%20de%20la%20sophrologie%20et%20de%20la%20m%C3%A9ditation%20%C3%A0%20l%E2%80%99%C3%A9cole",
+      "empreinte": "eba13ebdff96b1e12860efe246199fdd8c59a9d7debb39ed57d62c638e6b7e06",
+      "termes": ["introduction", "méditation", "sophrologie", "école"]
+    },
+    {
+      "fiche": "becht-harmoniser-pratiques-hopital",
+      "version": 2,
+      "repere": "Réforme de l’hôpital",
+      "ancreFiche": ":~:text=Nous%20harmoniserons%20les%20pratiques%20entre%20le%20public%20et%20le%20priv%C3%A9",
+      "fragment": ":~:text=Nous%20harmoniserons%20les%20pratiques%20entre%20le%20public%20et%20le%20priv%C3%A9",
+      "empreinte": "75f7d25e7f666fcd90550063b25bd0ac877d2f4854223ec2e8afa2613ecff551",
+      "termes": [
+        "entre",
+        "harmoniserons",
+        "nous",
+        "pratiques",
+        "privé",
+        "public"
+      ]
+    },
+    {
+      "fiche": "becht-polyvalence-specialites-medicales",
+      "version": 1,
+      "repere": "Réforme de l’hôpital",
+      "ancreFiche": ":~:text=Nous%20veillerons%20%C3%A9galement%20%C3%A0%20%C3%A9viter%20la%20sursp%C3%A9cialisation",
+      "fragment": ":~:text=Nous%20veillerons%20%C3%A9galement%20%C3%A0%20%C3%A9viter%20la%20sursp%C3%A9cialisation",
+      "empreinte": "242f37acb239379b9e3968190e3b331def999b4df31cfd7861e5379a61dea3fc",
+      "termes": [
+        "nous",
+        "surspécialisation",
+        "veillerons",
+        "également",
+        "éviter"
+      ]
+    },
+    {
+      "fiche": "becht-strategie-industrie-medicament",
+      "version": 1,
+      "repere": "Souveraineté sanitaire",
+      "ancreFiche": ":~:text=une%20v%C3%A9ritable%20politique%20industrielle%20du%20m%C3%A9dicament%20et%20du%20mat%C3%A9riel%20m%C3%A9dical%20sera%20engag%C3%A9e",
+      "fragment": ":~:text=une%20v%C3%A9ritable%20politique%20industrielle%20du%20m%C3%A9dicament%20et%20du%20mat%C3%A9riel%20m%C3%A9dical%20sera%20engag%C3%A9e",
+      "empreinte": "9d8459ad9795adfa3e66d7715bc9089a0db600a00fe9e007f955c4f2d0159519",
+      "termes": [
+        "enfin",
+        "engagée",
+        "industrielle",
+        "matériel",
+        "médical",
+        "médicament",
+        "politique",
+        "retrouver",
+        "sanitaire",
+        "sera",
+        "souveraineté",
+        "véritable"
+      ]
+    }
+  ]
+}

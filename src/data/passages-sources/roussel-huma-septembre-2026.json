@@ -1,0 +1,217 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.pcf.fr/fete_de_lhumanite_2026_discours_de_fabien_roussel",
+  "sha256Original": "b557525756526c14109e5ab055e9f36fd9af1a07a12e09dde4cb0e3f408c4aa7",
+  "passages": [
+    {
+      "texte": "Oui, nous rétablirons l'impôt de solidarité sur la fortune.",
+      "repere": "Fiscalité du patrimoine",
+      "fragment": ":~:text=nous%20r%C3%A9tablirons%20l%27imp%C3%B4t%20de%20solidarit%C3%A9%20sur%20la%20fortune"
+    },
+    {
+      "texte": "des cotisations sur les revenus financiers et sur les dividendes",
+      "repere": "Financement de la protection sociale",
+      "fragment": ":~:text=des%20cotisations%20sur%20les%20revenus%20financiers%20et%20sur%20les%20dividendes"
+    },
+    {
+      "texte": "nous exonérerons les héritages en dessous de 200 000",
+      "repere": "Fiscalité du patrimoine",
+      "fragment": ":~:text=nous%20exon%C3%A9rerons%20les%20h%C3%A9ritages%20en%20dessous%20de%20200%20000%20%E2%82%AC"
+    },
+    {
+      "texte": "Tous les partis seront tenus de présenter 50 % d'ouvriers, d'employés aux élections législatives et la démocratie s'en portera mieux.",
+      "repere": "Candidatures aux législatives",
+      "fragment": ":~:text=50%20%25%20d%27ouvriers%2C%20d%27employ%C3%A9s%20aux%20%C3%A9lections%20l%C3%A9gislatives"
+    },
+    {
+      "texte": "construire un grand pôle public bancaire",
+      "repere": "Banques et investissement",
+      "fragment": ":~:text=construire%20un%20grand%20p%C3%B4le%20public%20bancaire"
+    },
+    {
+      "texte": "autant de représentants de salariés que d'actionnaires",
+      "repere": "Démocratie dans les entreprises",
+      "fragment": ":~:text=autant%20de%20repr%C3%A9sentants%20de%20salari%C3%A9s%20que%20d%27actionnaires"
+    },
+    {
+      "texte": "Nous abrogerons la loi Travail, cette loi indigne, et nous rétablirons les CHSCT et les délégués du personnel.",
+      "repere": "Démocratie dans les entreprises",
+      "fragment": ":~:text=nous%20r%C3%A9tablirons%20les%20CHSCT"
+    },
+    {
+      "texte": "Faisons voter la loi intégrale avec tous les moyens qu'il faut pour la faire appliquer partout.",
+      "repere": "Protection face aux violences",
+      "fragment": ":~:text=Faisons%20voter%20la%20loi%20int%C3%A9grale"
+    },
+    {
+      "texte": "la sortie des énergies fossiles dans les quinze prochaines années",
+      "repere": "Énergie",
+      "fragment": ":~:text=la%20sortie%20des%20%C3%A9nergies%20fossiles%20dans%20les%20quinze%20prochaines%20ann%C3%A9es"
+    },
+    {
+      "texte": "prenne des sanctions fermes",
+      "repere": "Diplomatie",
+      "fragment": ":~:text=prenne%20des%20sanctions%20fermes"
+    },
+    {
+      "texte": "Emmanuel Macron a réussi à faire passer une loi pour qu'ils puissent négocier leurs amendes et ne pas passer par la case prison.",
+      "repere": "Fraude fiscale",
+      "fragment": ":~:text=ils%20puissent%20n%C3%A9gocier%20leurs%20amendes"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "roussel-fiscalite-isf",
+      "version": 2,
+      "repere": "Fiscalité du patrimoine",
+      "ancreFiche": ":~:text=nous%20r%C3%A9tablirons%20l%27imp%C3%B4t%20de%20solidarit%C3%A9%20sur%20la%20fortune",
+      "fragment": ":~:text=nous%20r%C3%A9tablirons%20l%27imp%C3%B4t%20de%20solidarit%C3%A9%20sur%20la%20fortune",
+      "empreinte": "ba7dc873c7ff30427b95d0bd7e17d5489812adf7f694d64c4f5bb6765d4938b8",
+      "termes": ["fortune", "impôt", "nous", "oui", "rétablirons", "solidarité"]
+    },
+    {
+      "fiche": "roussel-social-cotisations-dividendes",
+      "version": 2,
+      "repere": "Financement de la protection sociale",
+      "ancreFiche": ":~:text=des%20cotisations%20sur%20les%20revenus%20financiers%20et%20sur%20les%20dividendes",
+      "fragment": ":~:text=des%20cotisations%20sur%20les%20revenus%20financiers%20et%20sur%20les%20dividendes",
+      "empreinte": "b84a37a79adc6361a4e4d72aadf08d0d8ae776432178589c2744883fd838aa82",
+      "termes": ["cotisations", "dividendes", "financiers", "revenus"]
+    },
+    {
+      "fiche": "roussel-fiscalite-heritages",
+      "version": 2,
+      "repere": "Fiscalité du patrimoine",
+      "ancreFiche": ":~:text=nous%20exon%C3%A9rerons%20les%20h%C3%A9ritages%20en%20dessous%20de%20200%20000%20%E2%82%AC",
+      "fragment": ":~:text=nous%20exon%C3%A9rerons%20les%20h%C3%A9ritages%20en%20dessous%20de%20200%20000%20%E2%82%AC",
+      "empreinte": "1947f66e47a878708c2b3795c95090f87126c1e97887b5de9358a3f5b605fb10",
+      "termes": ["000", "200", "dessous", "exonérerons", "héritages", "nous"]
+    },
+    {
+      "fiche": "roussel-institutions-candidatures-populaires",
+      "version": 2,
+      "repere": "Candidatures aux législatives",
+      "ancreFiche": ":~:text=50%20%25%20d%27ouvriers%2C%20d%27employ%C3%A9s%20aux%20%C3%A9lections%20l%C3%A9gislatives",
+      "fragment": ":~:text=50%20%25%20d%27ouvriers%2C%20d%27employ%C3%A9s%20aux%20%C3%A9lections%20l%C3%A9gislatives",
+      "empreinte": "e39b698ace7c5c57c817212aaafe71791cfdb7d891a33d15caa8292736e70ca7",
+      "termes": [
+        "démocratie",
+        "employés",
+        "législatives",
+        "mieux",
+        "ouvriers",
+        "partis",
+        "portera",
+        "présenter",
+        "seront",
+        "tenus",
+        "tous",
+        "élections"
+      ]
+    },
+    {
+      "fiche": "roussel-pole-public-bancaire-prets-bonifies",
+      "version": 1,
+      "repere": "Banques et investissement",
+      "ancreFiche": ":~:text=construire%20un%20grand%20p%C3%B4le%20public%20bancaire",
+      "fragment": ":~:text=construire%20un%20grand%20p%C3%B4le%20public%20bancaire",
+      "empreinte": "89c2fcda69dabf9d2c04ea1b343d072989c1bea4f97816c5d281874b06821003",
+      "termes": ["bancaire", "construire", "grand", "public", "pôle"]
+    },
+    {
+      "fiche": "roussel-parite-salaries-actionnaires-conseils",
+      "version": 2,
+      "repere": "Démocratie dans les entreprises",
+      "ancreFiche": ":~:text=autant%20de%20repr%C3%A9sentants%20de%20salari%C3%A9s%20que%20d%27actionnaires",
+      "fragment": ":~:text=autant%20de%20repr%C3%A9sentants%20de%20salari%C3%A9s%20que%20d%27actionnaires",
+      "empreinte": "010cb595398148543034f0c4b6a8a605b0f18594ff7186c2a2be5659ad36cdd9",
+      "termes": ["actionnaires", "autant", "représentants", "salariés"]
+    },
+    {
+      "fiche": "roussel-retablir-chsct-delegues-personnel",
+      "version": 1,
+      "repere": "Démocratie dans les entreprises",
+      "ancreFiche": ":~:text=nous%20r%C3%A9tablirons%20les%20CHSCT",
+      "fragment": ":~:text=nous%20r%C3%A9tablirons%20les%20CHSCT",
+      "empreinte": "eed6cd7208b9f16887c37aa3e21931388b6b581406619e4377827ebb19b65fbd",
+      "termes": [
+        "abrogerons",
+        "chsct",
+        "délégués",
+        "indigne",
+        "loi",
+        "nous",
+        "personnel",
+        "rétablirons",
+        "travail"
+      ]
+    },
+    {
+      "fiche": "roussel-loi-integrale-violences-sexuelles",
+      "version": 1,
+      "repere": "Protection face aux violences",
+      "ancreFiche": ":~:text=Faisons%20voter%20la%20loi%20int%C3%A9grale",
+      "fragment": ":~:text=Faisons%20voter%20la%20loi%20int%C3%A9grale",
+      "empreinte": "64911205e4907c3e77ffdcfa57ee267bfd5ec12640551fbaa9cb1f1e176d940f",
+      "termes": [
+        "appliquer",
+        "faire",
+        "faisons",
+        "faut",
+        "intégrale",
+        "loi",
+        "moyens",
+        "partout",
+        "tous",
+        "voter"
+      ]
+    },
+    {
+      "fiche": "roussel-planifier-sortie-fossiles-quinze-ans",
+      "version": 1,
+      "repere": "Énergie",
+      "ancreFiche": ":~:text=la%20sortie%20des%20%C3%A9nergies%20fossiles%20dans%20les%20quinze%20prochaines%20ann%C3%A9es",
+      "fragment": ":~:text=la%20sortie%20des%20%C3%A9nergies%20fossiles%20dans%20les%20quinze%20prochaines%20ann%C3%A9es",
+      "empreinte": "7ce253b3487b3b948592e225b45823d0166fedf45c150f562ff5fc842ffffa14",
+      "termes": [
+        "années",
+        "fossiles",
+        "prochaines",
+        "quinze",
+        "sortie",
+        "énergies"
+      ]
+    },
+    {
+      "fiche": "roussel-sanctions-gouvernement-israel",
+      "version": 1,
+      "repere": "Diplomatie",
+      "ancreFiche": ":~:text=prenne%20des%20sanctions%20fermes",
+      "fragment": ":~:text=prenne%20des%20sanctions%20fermes",
+      "empreinte": "0ef0b4247920b3e3bb982eb26f5f52dccb6f704d58854f8e2a9aae02cf8e545a",
+      "termes": ["fermes", "prenne", "sanctions"]
+    },
+    {
+      "fiche": "roussel-remplacer-accords-evasion-fiscale",
+      "version": 1,
+      "repere": "Fraude fiscale",
+      "ancreFiche": ":~:text=ils%20puissent%20n%C3%A9gocier%20leurs%20amendes",
+      "fragment": ":~:text=ils%20puissent%20n%C3%A9gocier%20leurs%20amendes",
+      "empreinte": "0452a8caf13bbad297b555e9e83808163252ee47b2481ffa1871b6aa4086a0d7",
+      "termes": [
+        "amendes",
+        "case",
+        "emmanuel",
+        "faire",
+        "loi",
+        "macron",
+        "négocier",
+        "passer",
+        "prison",
+        "puissent",
+        "réussi"
+      ]
+    }
+  ]
+}

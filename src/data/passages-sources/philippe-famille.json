@@ -1,0 +1,108 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.edouardphilippe.fr/programme/famille",
+  "sha256Original": "944c06767f224c1754f2c3f7ef59e10c4e55196d16943939f436539ddecef170",
+  "passages": [
+    {
+      "texte": "Verser une allocation familiale de 350 € par mois dès le premier enfant.",
+      "repere": "Réponses sur le montant, la dégressivité et la fusion des aides",
+      "fragment": "contenu"
+    },
+    {
+      "texte": "Édouard Philippe veut-il supprimer l’impôt des parents de jeunes enfants ?",
+      "repere": "Réponse sur l’impôt des parents de jeunes enfants",
+      "fragment": "edouard-philippe-veut-il-supprimer-l-impot-des-parents-de"
+    },
+    {
+      "texte": "Édouard Philippe veut doubler les plafonds de donation du vivant aux enfants et aux petits-enfants pendant les trois premières années du quinquennat.",
+      "repere": "Réponse sur les donations",
+      "fragment": "edouard-philippe-va-t-il-faciliter-les-donations-aux-enfan-famille"
+    },
+    {
+      "texte": "Édouard Philippe veut lancer un plan Marshall pour la garde d’enfants.",
+      "repere": "Famille · garde des jeunes enfants",
+      "fragment": ":~:text=veut%20lancer%20un%20plan%20Marshall%20pour%20la%20garde%20d%E2%80%99enfants"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "philippe-social-1",
+      "version": 4,
+      "repere": "Réponses sur le montant, la dégressivité et la fusion des aides",
+      "ancreFiche": "",
+      "fragment": "contenu",
+      "empreinte": "4a0d055d016bd4cc7fb19cf9f33bf191a813eecf46fcadf5774343fb34cbf5aa",
+      "termes": [
+        "350",
+        "allocation",
+        "dès",
+        "enfant",
+        "familiale",
+        "mois",
+        "premier",
+        "verser"
+      ]
+    },
+    {
+      "fiche": "philippe-social-impot-jeunes-enfants",
+      "version": 1,
+      "repere": "Réponse sur l’impôt des parents de jeunes enfants",
+      "ancreFiche": "",
+      "fragment": "edouard-philippe-veut-il-supprimer-l-impot-des-parents-de",
+      "empreinte": "72093ef6c670f27476a056546eea8f520af88997e1ce440b41b63c82e56ba05c",
+      "termes": [
+        "enfants",
+        "impôt",
+        "jeunes",
+        "parents",
+        "philippe",
+        "supprimer",
+        "veut",
+        "édouard"
+      ]
+    },
+    {
+      "fiche": "philippe-social-donations",
+      "version": 1,
+      "repere": "Réponse sur les donations",
+      "ancreFiche": "",
+      "fragment": "edouard-philippe-va-t-il-faciliter-les-donations-aux-enfan-famille",
+      "empreinte": "1083e2b3b6031b43f2ddcdc8a545c5516f42d7fcbd2559ad68ab9421cea1eb9a",
+      "termes": [
+        "années",
+        "donation",
+        "doubler",
+        "enfants",
+        "pendant",
+        "petits",
+        "philippe",
+        "plafonds",
+        "premières",
+        "quinquennat",
+        "trois",
+        "veut",
+        "vivant",
+        "édouard"
+      ]
+    },
+    {
+      "fiche": "philippe-plan-garde-enfants",
+      "version": 1,
+      "repere": "Famille · garde des jeunes enfants",
+      "ancreFiche": ":~:text=veut%20lancer%20un%20plan%20Marshall%20pour%20la%20garde%20d%E2%80%99enfants",
+      "fragment": ":~:text=veut%20lancer%20un%20plan%20Marshall%20pour%20la%20garde%20d%E2%80%99enfants",
+      "empreinte": "56566386cba7481a941e0297e45e8c048fed88048e4f10e73433c32a339b2042",
+      "termes": [
+        "enfants",
+        "garde",
+        "lancer",
+        "marshall",
+        "philippe",
+        "plan",
+        "veut",
+        "édouard"
+      ]
+    }
+  ]
+}

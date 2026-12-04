@@ -1,0 +1,65 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://attalpresident.fr/actualites/gabriel-attal-debat-avec-les-francais-a-blois-et-a-bourges",
+  "sha256Original": "22523e1707aaefc799d7f036b0f5a82a3b112e2d13fc45d060d95f10a2eb51ad",
+  "passages": [
+    {
+      "texte": "On doit aller plus loin pour arriver à 20 000 formés dans les années qui viennent et faire en sorte qu'ils restent.",
+      "repere": "Section « Santé : former davantage de médecins et libérer du temps médical », phrases sur la formation et la liberté d’installation.",
+      "fragment": ":~:text=20%20000%20form%C3%A9s%20dans%20les%20ann%C3%A9es%20qui%20viennent"
+    },
+    {
+      "texte": "les infirmiers, les pharmaciens, les masseurs-kinésithérapeutes",
+      "repere": "Section « Santé : former davantage de médecins et libérer du temps médical », dernière phrase.",
+      "fragment": ":~:text=les%20infirmiers%2C%20les%20pharmaciens%2C%20les%20masseurs%2Dkin%C3%A9sith%C3%A9rapeutes"
+    },
+    {
+      "texte": "une garantie universelle des loyers",
+      "repere": "Section « Éducation : investir dans la jeunesse et restaurer l’autorité », paragraphe sur le logement des étudiants et des jeunes actifs.",
+      "fragment": ":~:text=une%20garantie%20universelle%20des%20loyers"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "attal-former-medecins-liberte-installation",
+      "version": 1,
+      "repere": "Section « Santé : former davantage de médecins et libérer du temps médical », phrases sur la formation et la liberté d’installation.",
+      "ancreFiche": ":~:text=20%20000%20form%C3%A9s%20dans%20les%20ann%C3%A9es%20qui%20viennent",
+      "fragment": ":~:text=20%20000%20form%C3%A9s%20dans%20les%20ann%C3%A9es%20qui%20viennent",
+      "empreinte": "715e835ddb898f409d2c6be7e680866075298600b9b1e3eda1d1323a7e59dca5",
+      "termes": [
+        "000",
+        "aller",
+        "années",
+        "arriver",
+        "doit",
+        "faire",
+        "formés",
+        "loin",
+        "qui",
+        "restent",
+        "sorte",
+        "viennent"
+      ]
+    },
+    {
+      "fiche": "attal-elargir-contribution-professions-soins-proximite",
+      "version": 1,
+      "repere": "Section « Santé : former davantage de médecins et libérer du temps médical », dernière phrase.",
+      "ancreFiche": ":~:text=les%20infirmiers%2C%20les%20pharmaciens%2C%20les%20masseurs%2Dkin%C3%A9sith%C3%A9rapeutes",
+      "fragment": ":~:text=les%20infirmiers%2C%20les%20pharmaciens%2C%20les%20masseurs%2Dkin%C3%A9sith%C3%A9rapeutes",
+      "empreinte": "8992116d39c151f5143cccd62b93cecc9c19fd446d7a21e5d80fbb7e40891db6",
+      "termes": ["infirmiers", "kinésithérapeutes", "masseurs", "pharmaciens"]
+    },
+    {
+      "fiche": "attal-garantie-loyers-residences-universitaires",
+      "version": 1,
+      "repere": "Section « Éducation : investir dans la jeunesse et restaurer l’autorité », paragraphe sur le logement des étudiants et des jeunes actifs.",
+      "ancreFiche": ":~:text=une%20garantie%20universelle%20des%20loyers",
+      "fragment": ":~:text=une%20garantie%20universelle%20des%20loyers",
+      "empreinte": "f2689d5935a93c6c2df47575d117182fd5cb3da2d642b2745431439d5078df25",
+      "termes": ["garantie", "loyers", "universelle"]
+    }
+  ]
+}

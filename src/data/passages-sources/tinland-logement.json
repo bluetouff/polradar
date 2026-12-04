@@ -1,0 +1,124 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.sergetinland2027.fr/logement/",
+  "sha256Original": "ea5bf67452e746079f7d7d90b9692575bec7f0ade5a70c609ed1b4a120d99c58",
+  "passages": [
+    {
+      "texte": "Construire 150 000 logements sociaux par an, tout en réhabilitant un minimum de 600 000 autres logements par année.",
+      "repere": "Logement · passage sur « construire 150 000 logements sociaux par an ».",
+      "fragment": ":~:text=150%20000%20logements%20sociaux"
+    },
+    {
+      "texte": "Encadrement strict des loyers afin que la part de celui-ci dans le revenu des ménages ne dépasse pas 15 %.",
+      "repere": "Logement · passage sur « plafonner la part du loyer à 15 % du revenu des ménages ».",
+      "fragment": ":~:text=Encadrement%20strict%20des%20loyers"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "tinland-construction-sociale",
+      "version": 1,
+      "repere": "Logement · passage sur « construire 150 000 logements sociaux par an ».",
+      "ancreFiche": ":~:text=150%20000%20logements%20sociaux",
+      "fragment": ":~:text=150%20000%20logements%20sociaux",
+      "empreinte": "750daf177b15fcff6c45a74c90f5dd31c26df5a44ce18371c78b9b541df73b35",
+      "termes": [
+        "000",
+        "150",
+        "600",
+        "année",
+        "autres",
+        "construire",
+        "logements",
+        "minimum",
+        "réhabilitant",
+        "sociaux",
+        "tout"
+      ]
+    },
+    {
+      "fiche": "tinland-rehabiliter-logements",
+      "version": 1,
+      "repere": "Logement · passage sur « réhabiliter au moins 600 000 logements par an ».",
+      "ancreFiche": ":~:text=600%20000%20autres%20logements",
+      "fragment": ":~:text=600%20000%20autres%20logements",
+      "empreinte": "750daf177b15fcff6c45a74c90f5dd31c26df5a44ce18371c78b9b541df73b35",
+      "termes": [
+        "000",
+        "150",
+        "600",
+        "année",
+        "autres",
+        "construire",
+        "logements",
+        "minimum",
+        "réhabilitant",
+        "sociaux",
+        "tout"
+      ]
+    },
+    {
+      "fiche": "tinland-mobiliser-logements-vides",
+      "version": 1,
+      "repere": "Logement · passage sur « mobiliser les logements vacants pour l’hébergement et le logement ».",
+      "ancreFiche": ":~:text=350%20000%20logements",
+      "fragment": ":~:text=350%20000%20logements",
+      "empreinte": "613951bca13fa760de8f51aa10dba6fb31f82cb07d3a754123bef935b29c9293",
+      "termes": [
+        "000",
+        "350",
+        "afin",
+        "dorme",
+        "débloquer",
+        "ensemble",
+        "français",
+        "inoccupés",
+        "jamais",
+        "logement",
+        "logements",
+        "personne",
+        "rue",
+        "suite",
+        "territoire"
+      ]
+    },
+    {
+      "fiche": "tinland-loyers-15-pour-cent",
+      "version": 1,
+      "repere": "Logement · passage sur « plafonner la part du loyer à 15 % du revenu des ménages ».",
+      "ancreFiche": ":~:text=Encadrement%20strict%20des%20loyers",
+      "fragment": ":~:text=Encadrement%20strict%20des%20loyers",
+      "empreinte": "5adf93d6249b55422cb328bf3569733d87426b3e6399e8d4e5331c1bb6c2910f",
+      "termes": [
+        "afin",
+        "celui",
+        "dépasse",
+        "encadrement",
+        "loyers",
+        "ménages",
+        "part",
+        "revenu",
+        "strict"
+      ]
+    },
+    {
+      "fiche": "tinland-maires-permis-logements-sociaux",
+      "version": 1,
+      "repere": "Logement · passage sur « aider les maires à consacrer 30 % des permis aux logements sociaux ».",
+      "ancreFiche": ":~:text=30%20%25%20des%20permis",
+      "fragment": ":~:text=30%20%25%20des%20permis",
+      "empreinte": "d7c8939b20e78c7031a62e681d5e1641895e9733c946315e9c805be9812657b8",
+      "termes": ["permis"]
+    },
+    {
+      "fiche": "tinland-sanctions-constructeurs",
+      "version": 1,
+      "repere": "Logement · passage sur « sanctionner les constructeurs qui ne respectent pas leurs engagements ».",
+      "ancreFiche": ":~:text=Sanctionner%20tr%C3%A8s%20fortement%20les%20promoteurs",
+      "fragment": ":~:text=Sanctionner%20tr%C3%A8s%20fortement%20les%20promoteurs",
+      "empreinte": "3e0729985939e871a4cff0411c84442fff457a99302c9adcbca93701a7c0b0c2",
+      "termes": ["fortement", "promoteurs", "sanctionner", "très"]
+    }
+  ]
+}

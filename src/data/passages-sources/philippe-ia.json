@@ -1,0 +1,135 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.edouardphilippe.fr/programme/intelligence-artificielle",
+  "sha256Original": "b661cb62dcfe5da08fa47a86b705b964ccd5113677c8f87a5fb041c02d0687b1",
+  "passages": [
+    {
+      "texte": "Un « droit à la reconversion » pour les métiers menacés.",
+      "repere": "Propositions phares, point 4",
+      "fragment": ":~:text=Un%20%C2%AB%20droit%20%C3%A0%20la%20reconversion%20%C2%BB%20pour%20les%20m%C3%A9tiers%20menac%C3%A9s."
+    },
+    {
+      "texte": "Édouard Philippe veut-il former plus d’ingénieurs ?",
+      "repere": "Questions-réponses, « Édouard Philippe veut-il former plus d’ingénieurs ? »",
+      "fragment": "edouard-philippe-veut-il-former-plus-d-ingenieurs-intelligence-artificielle"
+    },
+    {
+      "texte": "renforcer la responsabilité pénale des plateformes",
+      "repere": "Questions-réponses, protection des enfants face à l’intelligence artificielle",
+      "fragment": "edouard-philippe-veut-il-proteger-les-enfants-face-a-l-ia"
+    },
+    {
+      "texte": "investir dans des centres de protection cyber des administrations",
+      "repere": "Questions-réponses sur la cybersécurité et les ingérences",
+      "fragment": "que-propose-edouard-philippe-contre-les-cyberattaques-et-l"
+    },
+    {
+      "texte": "Édouard Philippe veut-il une IA européenne pour rivaliser avec ChatGPT ?",
+      "repere": "Rubrique « Intelligence artificielle », question « Édouard Philippe veut-il une IA européenne pour rivaliser avec ChatGPT ? ».",
+      "fragment": "edouard-philippe-veut-il-une-ia-europeenne-pour-rivaliser"
+    },
+    {
+      "texte": "Édouard Philippe va-t-il utiliser l’intelligence artificielle dans les services publics ?",
+      "repere": "Rubrique « Intelligence artificielle », question « Édouard Philippe va-t-il utiliser l’intelligence artificielle dans les services publics ? ».",
+      "fragment": "edouard-philippe-va-t-il-utiliser-l-intelligence-artificie"
+    },
+    {
+      "texte": "lutter contre la désinformation et les ingérences étrangères",
+      "repere": "Débat démocratique · intelligence artificielle",
+      "fragment": ":~:text=lutter%20contre%20la%20d%C3%A9sinformation%20et%20les%20ing%C3%A9rences%20%C3%A9trang%C3%A8res"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "philippe-travail-reconversion-ia",
+      "version": 2,
+      "repere": "Propositions phares, point 4",
+      "ancreFiche": ":~:text=Un%20%C2%AB%20droit%20%C3%A0%20la%20reconversion%20%C2%BB%20pour%20les%20m%C3%A9tiers%20menac%C3%A9s.",
+      "fragment": ":~:text=Un%20%C2%AB%20droit%20%C3%A0%20la%20reconversion%20%C2%BB%20pour%20les%20m%C3%A9tiers%20menac%C3%A9s.",
+      "empreinte": "078990c9a3fac59eb4563081e6cb260b649cfc03c571a9fce5c58b26b8913106",
+      "termes": ["droit", "menacés", "métiers", "reconversion"]
+    },
+    {
+      "fiche": "philippe-education-ingenieurs",
+      "version": 1,
+      "repere": "Questions-réponses, « Édouard Philippe veut-il former plus d’ingénieurs ? »",
+      "ancreFiche": "",
+      "fragment": "edouard-philippe-veut-il-former-plus-d-ingenieurs-intelligence-artificielle",
+      "empreinte": "fcf03fc13a5a1ba0e973df8ffc14a31c7548f60eccd02c7bb9654901aadf77ce",
+      "termes": ["former", "ingénieurs", "philippe", "veut", "édouard"]
+    },
+    {
+      "fiche": "philippe-securite-mineurs-contenus-ia",
+      "version": 1,
+      "repere": "Questions-réponses, protection des enfants face à l’intelligence artificielle",
+      "ancreFiche": "",
+      "fragment": "edouard-philippe-veut-il-proteger-les-enfants-face-a-l-ia",
+      "empreinte": "f004f56d6788f02747850f251b7ba831fdaa9201ad05df18269b5afa815cc2b1",
+      "termes": ["plateformes", "pénale", "renforcer", "responsabilité"]
+    },
+    {
+      "fiche": "philippe-securite-bouclier-cyber",
+      "version": 1,
+      "repere": "Questions-réponses sur la cybersécurité et les ingérences",
+      "ancreFiche": "",
+      "fragment": "que-propose-edouard-philippe-contre-les-cyberattaques-et-l",
+      "empreinte": "034c96e92a2d378070db46976a7453ddab0a2afd4d63244dcdfa64a60e79c5e7",
+      "termes": [
+        "administrations",
+        "centres",
+        "cyber",
+        "investir",
+        "protection"
+      ]
+    },
+    {
+      "fiche": "philippe-soutenir-le-developpement-dune-infrastructure-dia-europeenne",
+      "version": 1,
+      "repere": "Rubrique « Intelligence artificielle », question « Édouard Philippe veut-il une IA européenne pour rivaliser avec ChatGPT ? ».",
+      "ancreFiche": "",
+      "fragment": "edouard-philippe-veut-il-une-ia-europeenne-pour-rivaliser",
+      "empreinte": "375ac073b9b801992672efe9cfaddbf30c40e4bf61585381903295850c60a65b",
+      "termes": [
+        "chatgpt",
+        "européenne",
+        "philippe",
+        "rivaliser",
+        "veut",
+        "édouard"
+      ]
+    },
+    {
+      "fiche": "philippe-deployer-un-plan-dutilisation-de-lia-dans-les-services-publics",
+      "version": 3,
+      "repere": "Rubrique « Intelligence artificielle », question « Édouard Philippe va-t-il utiliser l’intelligence artificielle dans les services publics ? ».",
+      "ancreFiche": "",
+      "fragment": "edouard-philippe-va-t-il-utiliser-l-intelligence-artificie",
+      "empreinte": "d80a1f89356bf4ac316e63a8c4d137a83eced776b0c5d0bdac5224a0e0c7e025",
+      "termes": [
+        "artificielle",
+        "intelligence",
+        "philippe",
+        "publics",
+        "services",
+        "utiliser",
+        "édouard"
+      ]
+    },
+    {
+      "fiche": "philippe-lutter-desinformation-ingerences-etrangeres",
+      "version": 1,
+      "repere": "Débat démocratique · intelligence artificielle",
+      "ancreFiche": ":~:text=lutter%20contre%20la%20d%C3%A9sinformation%20et%20les%20ing%C3%A9rences%20%C3%A9trang%C3%A8res",
+      "fragment": ":~:text=lutter%20contre%20la%20d%C3%A9sinformation%20et%20les%20ing%C3%A9rences%20%C3%A9trang%C3%A8res",
+      "empreinte": "11999084c3c503fdf78ac6f7b62ec762a8c401768e84ba0fe65609e9bc236a10",
+      "termes": [
+        "contre",
+        "désinformation",
+        "ingérences",
+        "lutter",
+        "étrangères"
+      ]
+    }
+  ]
+}

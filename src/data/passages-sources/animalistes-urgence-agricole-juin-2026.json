@@ -1,0 +1,53 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://parti-animaliste.fr/news/communique-de-presse/loi-durgence-agricole-une-fuite-en-avant-qui-ne-protege-ni-les-agriculteurs-ni-les-animaux-ni-notre-souverainete",
+  "sha256Original": "d8b70e39485475493806648c36c2d5fea3f7a87637bf411d2cbb2434ee9ffdc1",
+  "passages": [
+    {
+      "texte": "La réduction de la dépendance aux importations servant à nourrir l’élevage intensif.",
+      "repere": "Proposition · Réduire la dépendance aux importations destinées à l’élevage intensif",
+      "fragment": ":~:text=La%20r%C3%A9duction%20de%20la%20d%C3%A9pendance%20aux%20importations"
+    },
+    {
+      "texte": "Le renforcement des moyens non létaux de protection des troupeaux.",
+      "repere": "Proposition · Renforcer les moyens non létaux de protection des troupeaux",
+      "fragment": ":~:text=moyens%20non%20l%C3%A9taux%20de%20protection"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "markovic-reduire-importations-alimentation-elevage-intensif",
+      "version": 1,
+      "repere": "Proposition · Réduire la dépendance aux importations destinées à l’élevage intensif",
+      "ancreFiche": ":~:text=La%20r%C3%A9duction%20de%20la%20d%C3%A9pendance%20aux%20importations",
+      "fragment": ":~:text=La%20r%C3%A9duction%20de%20la%20d%C3%A9pendance%20aux%20importations",
+      "empreinte": "3b168ed8f0b63a858f1c757abf54dd6d1d07d642bdefb32745fc68c55203f932",
+      "termes": [
+        "dépendance",
+        "importations",
+        "intensif",
+        "nourrir",
+        "réduction",
+        "servant",
+        "élevage"
+      ]
+    },
+    {
+      "fiche": "markovic-moyens-non-letaux-protection-troupeaux",
+      "version": 1,
+      "repere": "Proposition · Renforcer les moyens non létaux de protection des troupeaux",
+      "ancreFiche": ":~:text=moyens%20non%20l%C3%A9taux%20de%20protection",
+      "fragment": ":~:text=moyens%20non%20l%C3%A9taux%20de%20protection",
+      "empreinte": "deda046c184d7c202e00fa8a08b2478d6fac4454f0679f6ae3e3a5a5bb2dc4ca",
+      "termes": [
+        "létaux",
+        "moyens",
+        "non",
+        "protection",
+        "renforcement",
+        "troupeaux"
+      ]
+    }
+  ]
+}

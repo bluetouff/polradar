@@ -1,0 +1,110 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.budget2027.fr/",
+  "sha256Original": "3fa12a84c2f584516387933c5b0eb489253d4b46e55bf645b3da366c60f1aa35",
+  "passages": [
+    {
+      "texte": "Suppression de l’Agence nationale de l’habitat (Anah).",
+      "repere": "Le dossier, mesure n° 8",
+      "fragment": "dossier"
+    },
+    {
+      "texte": "Suppression de la mission de mise en relation entre l’offre et la demande d’emploi de France Travail.",
+      "repere": "Le dossier, mesure n° 10",
+      "fragment": "dossier"
+    },
+    {
+      "texte": "Fin de la gratuité des études pour les étudiants étrangers.",
+      "repere": "Le dossier, mesure n° 16",
+      "fragment": "dossier"
+    },
+    {
+      "texte": "Fin de l’engagement de soutien public aux énergies renouvelables intermittentes.",
+      "repere": "Mesure nº 6, section « Agences, structures et dispositifs publics »",
+      "fragment": "dossier"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "zemmour-knafo-supprimer-anah",
+      "version": 1,
+      "repere": "Le dossier, mesure n° 8",
+      "ancreFiche": "",
+      "fragment": "dossier",
+      "empreinte": "b0715e8f29d6e4f40ac014b0703c7210c09249e1170e68e5c5b76d1ec8336508",
+      "termes": ["agence", "anah", "habitat", "nationale", "suppression"]
+    },
+    {
+      "fiche": "zemmour-knafo-retirer-mission-placement-france-travail",
+      "version": 2,
+      "repere": "Le dossier, mesure n° 10",
+      "ancreFiche": "",
+      "fragment": "dossier",
+      "empreinte": "6494ff85b5a616fff2ee8d932718b42c6ec24981bb09ad4ccc80b9036945c287",
+      "termes": [
+        "demande",
+        "emploi",
+        "entre",
+        "france",
+        "mise",
+        "mission",
+        "offre",
+        "relation",
+        "suppression",
+        "travail"
+      ]
+    },
+    {
+      "fiche": "zemmour-knafo-frais-etudes-etudiants-etrangers",
+      "version": 1,
+      "repere": "Le dossier, mesure n° 16",
+      "ancreFiche": "",
+      "fragment": "dossier",
+      "empreinte": "0ff8bd6992a975c1c093726710c8618b5f922facd3168b323a4ec01d4757112a",
+      "termes": ["fin", "gratuité", "étrangers", "études", "étudiants"]
+    },
+    {
+      "fiche": "knafo-arreter-soutiens-renouvelables-intermittents",
+      "version": 1,
+      "repere": "Mesure nº 6, section « Agences, structures et dispositifs publics »",
+      "ancreFiche": "",
+      "fragment": "dossier",
+      "empreinte": "9749709b7f92c2866fb8c3ea48c53f481ad8fec1b6dea1c24231eb9d2638d32a",
+      "termes": [
+        "engagement",
+        "fin",
+        "intermittentes",
+        "public",
+        "renouvelables",
+        "soutien",
+        "énergies"
+      ]
+    },
+    {
+      "fiche": "knafo-supprimer-agence-francaise-developpement",
+      "version": 1,
+      "repere": "Mesure nº 14, section « Relations internationales et immigration »",
+      "ancreFiche": "",
+      "fragment": "dossier",
+      "empreinte": "08339f135ae05f0f5de90543110a03ac2a7f36e8eb5d6e8c86dad93eea1914f9",
+      "termes": [
+        "agence",
+        "aide",
+        "développement",
+        "française",
+        "publique",
+        "suppression"
+      ]
+    },
+    {
+      "fiche": "zemmour-knafo-supprimer-organismes-consultatifs",
+      "version": 1,
+      "repere": "Volet « Agences, structures et dispositifs publics », mesure 12.",
+      "ancreFiche": ":~:text=Conseil%20national%20du%20bruit%2C%20Haut%20Conseil%20%C3%A0%20l%E2%80%99%C3%A9galit%C3%A9",
+      "fragment": ":~:text=Conseil%20national%20du%20bruit%2C%20Haut%20Conseil%20%C3%A0%20l%E2%80%99%C3%A9galit%C3%A9",
+      "empreinte": "6c0e232c25b0af0d34df65300c92e98520cdf51bae2c0928329f0b13be130bf8",
+      "termes": ["bruit", "conseil", "haut", "national", "égalité"]
+    }
+  ]
+}

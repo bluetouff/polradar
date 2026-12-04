@@ -1,0 +1,120 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://lesecologistes.fr/document/2AcjE4uNcR8HVG7ZXes5ox/livret-etatprovidence.pdf",
+  "sha256Original": "daf14e770e464b7dce39269aa01d1931d17ec47e0eea0b012bf5aeba696663a8",
+  "passages": [
+    {
+      "texte": "toutes les fermes dès 20 % de pertes",
+      "repere": "Page 13, Proposition 6.",
+      "fragment": "page=13"
+    },
+    {
+      "texte": "des travaux de rénovation énergétique performante",
+      "repere": "Page 18, Proposition 8.",
+      "fragment": "page=18"
+    },
+    {
+      "texte": "Ces cotisations climatiques dépendraient de la valeur du bien, et du statut d’occupation (locataire, propriétaire occupant, propriétaire bailleur).",
+      "repere": "Page 7 du PDF, proposition 1, financement de la couverture des risques climatiques.",
+      "fragment": "page=7"
+    },
+    {
+      "texte": "Créer une caisse nationale de sécurité climatique pour",
+      "repere": "Pages 6–7, proposition 1 et éléments intégrés à la caisse.",
+      "fragment": "page=6"
+    },
+    {
+      "texte": "Ce droit serait opposable à l’employeur.",
+      "repere": "Page 11, proposition 5, droit à une reconversion professionnelle.",
+      "fragment": "page=11"
+    },
+    {
+      "texte": "la gratuité des premiers mètres cubes d’ eau",
+      "repere": "Page 20, proposition 11, premier point.",
+      "fragment": "page=20"
+    },
+    {
+      "texte": "les pratiques agricoles dans les aires d’alimentation des captages",
+      "repere": "Page 20, proposition 11, deuxième point.",
+      "fragment": "page=20"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "tondelier-livret-assurance-recolte-universelle",
+      "version": 1,
+      "repere": "Page 13, Proposition 6.",
+      "ancreFiche": "page=13",
+      "fragment": "page=13",
+      "empreinte": "dcf0c50c7c9ca21d526ac7f1deddc885a608be03ec91962c947b83f55f03af75",
+      "termes": ["dès", "fermes", "pertes", "toutes"]
+    },
+    {
+      "fiche": "tondelier-livret-avance-renovation-remboursee-revente",
+      "version": 1,
+      "repere": "Page 18, Proposition 8.",
+      "ancreFiche": "page=18",
+      "fragment": "page=18",
+      "empreinte": "4139f894f38e20771e9dc3cf517c9ee868eff3e75dbdff3042cadb9b592641cb",
+      "termes": ["performante", "rénovation", "travaux", "énergétique"]
+    },
+    {
+      "fiche": "tondelier-cotisation-climatique-fonciere-catnat",
+      "version": 1,
+      "repere": "Page 7 du PDF, proposition 1, financement de la couverture des risques climatiques.",
+      "ancreFiche": "page=7",
+      "fragment": "page=7",
+      "empreinte": "04e6624ced770665b9a7de0722f0f86bfb3e0723ec59caec3b955467dae92444",
+      "termes": [
+        "bailleur",
+        "bien",
+        "climatiques",
+        "cotisations",
+        "dépendraient",
+        "locataire",
+        "occupant",
+        "occupation",
+        "propriétaire",
+        "statut",
+        "valeur"
+      ]
+    },
+    {
+      "fiche": "tondelier-livret-unifier-couverture-risques-residences-principales",
+      "version": 1,
+      "repere": "Pages 6–7, proposition 1 et éléments intégrés à la caisse.",
+      "ancreFiche": "page=6",
+      "fragment": "page=6",
+      "empreinte": "54d7dc19e5fb236ab22b6bfb4e57f8ef13489dab3c89005e6d5edf5672722bd5",
+      "termes": ["caisse", "climatique", "créer", "nationale", "sécurité"]
+    },
+    {
+      "fiche": "tondelier-livret-conge-reconversion-formation-certifiante",
+      "version": 1,
+      "repere": "Page 11, proposition 5, droit à une reconversion professionnelle.",
+      "ancreFiche": "page=11",
+      "fragment": "page=11",
+      "empreinte": "d438798a7e3e56e5e4a8c9547c833d3ac28eb85d1d7cd7b1769c3deb983f06b7",
+      "termes": ["droit", "employeur", "opposable", "serait"]
+    },
+    {
+      "fiche": "tondelier-livret-gratuite-premiers-metres-cubes-eau",
+      "version": 1,
+      "repere": "Page 20, proposition 11, premier point.",
+      "ancreFiche": "page=20",
+      "fragment": "page=20",
+      "empreinte": "0bd07c7e7b3efec73cf00111c07a0d0548f3a73bd6262eaf7a8674580607bde5",
+      "termes": ["cubes", "eau", "gratuité", "mètres", "premiers"]
+    },
+    {
+      "fiche": "tondelier-livret-proteger-captages-agriculture-bio",
+      "version": 1,
+      "repere": "Page 20, proposition 11, deuxième point.",
+      "ancreFiche": "page=20",
+      "fragment": "page=20",
+      "empreinte": "02d7bcf9e62cd8a4ed9fa46bd21eb92a75fd9010dbeced53686b3f1cf9654867",
+      "termes": ["agricoles", "aires", "alimentation", "captages", "pratiques"]
+    }
+  ]
+}

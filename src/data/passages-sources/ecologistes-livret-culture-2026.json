@@ -1,0 +1,67 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://lesecologistes.fr/document/223EnUjIeoeI3ZxES9zZ3q/livret-culture.pdf",
+  "sha256Original": "f8197dd08894a66368cb399072f4c40009ebb8cf7b639f185a9ec1b505724fdb",
+  "passages": [
+    {
+      "texte": "objectifs de réduction des inégalités territoriales",
+      "repere": "Page 16 du PDF, faire à nouveau de la culture une priorité politique.",
+      "fragment": "page=16"
+    },
+    {
+      "texte": "Nous proposons de renommer le ministère : « le Ministère des libertés et des droits culturels ».",
+      "repere": "Page 17 du PDF, faire à nouveau de la culture une priorité politique.",
+      "fragment": "page=17"
+    },
+    {
+      "texte": "Renforcer le Fonds d’aide aux échanges artistiques et culturels",
+      "repere": "Page 25 du PDF, donner aux outre-mer les moyens de créer et de produire.",
+      "fragment": "page=25"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "tondelier-programmer-service-public-culture",
+      "version": 1,
+      "repere": "Page 16 du PDF, faire à nouveau de la culture une priorité politique.",
+      "ancreFiche": "page=16",
+      "fragment": "page=16",
+      "empreinte": "26257f8249e46aa0661b6211958b51572d02385987b76d9784905943d468a33d",
+      "termes": ["inégalités", "objectifs", "réduction", "territoriales"]
+    },
+    {
+      "fiche": "tondelier-renommer-ministere-culture",
+      "version": 1,
+      "repere": "Page 17 du PDF, faire à nouveau de la culture une priorité politique.",
+      "ancreFiche": "page=17",
+      "fragment": "page=17",
+      "empreinte": "2d0ab300e924d5a56a3ebf6cdc864df684c6784fbfa34a518c9fe727846f657e",
+      "termes": [
+        "culturels",
+        "droits",
+        "libertés",
+        "ministère",
+        "nous",
+        "proposons",
+        "renommer"
+      ]
+    },
+    {
+      "fiche": "tondelier-fonds-echanges-artistiques-outremer",
+      "version": 1,
+      "repere": "Page 25 du PDF, donner aux outre-mer les moyens de créer et de produire.",
+      "ancreFiche": "page=25",
+      "fragment": "page=25",
+      "empreinte": "ac23122de8a94617a52ddf2de3680dac3c39ab9b0db7e3bbe419e22088681563",
+      "termes": [
+        "aide",
+        "artistiques",
+        "culturels",
+        "fonds",
+        "renforcer",
+        "échanges"
+      ]
+    }
+  ]
+}

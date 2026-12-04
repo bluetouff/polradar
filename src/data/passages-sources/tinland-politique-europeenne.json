@@ -1,0 +1,91 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.sergetinland2027.fr/politique-europeenne/",
+  "sha256Original": "0185eb91638388485a1f14844c0254e78a40769e6ba224ada5d9bde19adb3800",
+  "passages": [
+    {
+      "texte": "Référendum sur la sortie immédiate ou non de l’Europe",
+      "repere": "Politique européenne · passage sur « organiser un référendum sur la sortie de l’union européenne ».",
+      "fragment": ":~:text=R%C3%A9f%C3%A9rendum%20sur%20la%20sortie"
+    },
+    {
+      "texte": "banques d’affaires et de crédit",
+      "repere": "Politique européenne · passage sur « séparer banques d’affaires et banques de crédit ».",
+      "fragment": ":~:text=banques%20d%E2%80%99affaires%20et%20de%20cr%C3%A9dit"
+    },
+    {
+      "texte": "directives européennes concernant les services publics",
+      "repere": "Politique européenne · passage sur « abroger des directives sur les services publics après un vote de sortie ».",
+      "fragment": ":~:text=directives%20europ%C3%A9ennes%20concernant%20les%20services%20publics"
+    },
+    {
+      "texte": "Si Oui par le peuple de",
+      "repere": "Politique européenne · passage sur « permettre à l’état d’emprunter directement à la banque de france ».",
+      "fragment": ":~:text=Si%20Oui%20par%20le%20peuple%20de"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "tinland-referendum-union-europeenne",
+      "version": 1,
+      "repere": "Politique européenne · passage sur « organiser un référendum sur la sortie de l’union européenne ».",
+      "ancreFiche": ":~:text=R%C3%A9f%C3%A9rendum%20sur%20la%20sortie",
+      "fragment": ":~:text=R%C3%A9f%C3%A9rendum%20sur%20la%20sortie",
+      "empreinte": "5a0d7ca97ad27f7abc757b42f17e974877c2f9849322fa7f958dfdf88f9913a6",
+      "termes": ["europe", "immédiate", "non", "référendum", "sortie"]
+    },
+    {
+      "fiche": "tinland-separer-banques",
+      "version": 1,
+      "repere": "Politique européenne · passage sur « séparer banques d’affaires et banques de crédit ».",
+      "ancreFiche": ":~:text=banques%20d%E2%80%99affaires%20et%20de%20cr%C3%A9dit",
+      "fragment": ":~:text=banques%20d%E2%80%99affaires%20et%20de%20cr%C3%A9dit",
+      "empreinte": "189fb6aaea3d468699d0e9dab1604c6880068d93b40a28a5deb0fafcf3acb070",
+      "termes": ["affaires", "banques", "crédit"]
+    },
+    {
+      "fiche": "tinland-gel-prix-salaires",
+      "version": 1,
+      "repere": "Politique européenne · passage sur « geler les prix et les salaires pendant un an si la sortie est approuvée ».",
+      "ancreFiche": ":~:text=Gel%20des%20prix%20et%20des%20salaires",
+      "fragment": ":~:text=Gel%20des%20prix%20et%20des%20salaires",
+      "empreinte": "b2e4278bc6919a071c5fafef045a320ffead9015d9dc5da324a0c2a19a84dde4",
+      "termes": [
+        "année",
+        "gel",
+        "mesures",
+        "nouvelles",
+        "prix",
+        "période",
+        "salaires",
+        "stabiliser",
+        "temps"
+      ]
+    },
+    {
+      "fiche": "tinland-directives-services-publics",
+      "version": 1,
+      "repere": "Politique européenne · passage sur « abroger des directives sur les services publics après un vote de sortie ».",
+      "ancreFiche": ":~:text=directives%20europ%C3%A9ennes%20concernant%20les%20services%20publics",
+      "fragment": ":~:text=directives%20europ%C3%A9ennes%20concernant%20les%20services%20publics",
+      "empreinte": "81575c6e1a7f89e5f27ce8be293d620cff09718b6c9a52ce6f4a5972d225eebc",
+      "termes": [
+        "concernant",
+        "directives",
+        "européennes",
+        "publics",
+        "services"
+      ]
+    },
+    {
+      "fiche": "tinland-emprunts-banque-france",
+      "version": 1,
+      "repere": "Politique européenne · passage sur « permettre à l’état d’emprunter directement à la banque de france ».",
+      "ancreFiche": ":~:text=Si%20Oui%20par%20le%20peuple%20de",
+      "fragment": ":~:text=Si%20Oui%20par%20le%20peuple%20de",
+      "empreinte": "3d0c76c2af9f09765182998d22d6525714d96f8438a7ea87cb82e7a3ae61a528",
+      "termes": ["oui", "peuple"]
+    }
+  ]
+}

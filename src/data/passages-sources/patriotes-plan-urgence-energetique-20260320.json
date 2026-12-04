@@ -1,0 +1,47 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://les-patriotes.fr/pour-ladoption-immediate-dun-plan-durgence-energetique-en-france-en-8-points/",
+  "sha256Original": "c2fd87262bdf795c3b6fcfb10954fbcdb9d237dd9d87890fc8cfc542e05c4593",
+  "passages": [
+    {
+      "texte": "Baisse immédiate des droits d’accise de 20 centimes par litre (sur les 60 à 70 centimes par litre, gazole ou essence)",
+      "repere": "Plan d’urgence · premier point, droits d’accise",
+      "fragment": ":~:text=Baisse%20imm%C3%A9diate%20des%20droits%20d%E2%80%99accise%20de%2020%20centimes%20par%20litre"
+    },
+    {
+      "texte": "Baisse de 20% à 5,5% de la TVA sur les carburants",
+      "repere": "Plan d’urgence · deuxième point, TVA sur les carburants",
+      "fragment": ":~:text=Baisse%20de%2020%25%20%C3%A0%205%2C5%25%20de%20la%20TVA%20sur%20les%20carburants"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "patriotes-reduire-accise-carburants-20-centimes",
+      "version": 1,
+      "repere": "Plan d’urgence · premier point, droits d’accise",
+      "ancreFiche": ":~:text=Baisse%20imm%C3%A9diate%20des%20droits%20d%E2%80%99accise%20de%2020%20centimes%20par%20litre",
+      "fragment": ":~:text=Baisse%20imm%C3%A9diate%20des%20droits%20d%E2%80%99accise%20de%2020%20centimes%20par%20litre",
+      "empreinte": "5016c7047a1a4a13819ed2c703609c7bc47d52e2471237fed80fa72a8d07f296",
+      "termes": [
+        "accise",
+        "baisse",
+        "centimes",
+        "droits",
+        "essence",
+        "gazole",
+        "immédiate",
+        "litre"
+      ]
+    },
+    {
+      "fiche": "patriotes-tva-carburants-55-sortie-ue",
+      "version": 1,
+      "repere": "Plan d’urgence · deuxième point, TVA sur les carburants",
+      "ancreFiche": ":~:text=Baisse%20de%2020%25%20%C3%A0%205%2C5%25%20de%20la%20TVA%20sur%20les%20carburants",
+      "fragment": ":~:text=Baisse%20de%2020%25%20%C3%A0%205%2C5%25%20de%20la%20TVA%20sur%20les%20carburants",
+      "empreinte": "544aab48e5db1eca3aab1e162c5ce71f05e1f466472125f12065b72e6eecf33c",
+      "termes": ["baisse", "carburants", "tva"]
+    }
+  ]
+}

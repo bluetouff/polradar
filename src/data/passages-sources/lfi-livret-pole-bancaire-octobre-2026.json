@@ -1,0 +1,38 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://melenchon2027.fr/wp-content/uploads/2026/10/DP-POLE-PUBLIC-BANCAIRE_ST.pdf",
+  "sha256Original": "1ae03f69ca4d5522c131f68e309fa44e815912c1031a436d73889d028db73259",
+  "passages": [
+    {
+      "texte": "à un fonds public de production",
+      "repere": "Page 14 · Premier paragraphe, modalités du Livret B.",
+      "fragment": "page=14"
+    },
+    {
+      "texte": "la Médiation du crédit de la Banque de France",
+      "repere": "Page 15 · Dernier paragraphe de la section sur la gouvernance.",
+      "fragment": "page=15"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "melenchon-creer-livret-epargne-production",
+      "version": 2,
+      "repere": "Page 14 · Premier paragraphe, modalités du Livret B.",
+      "ancreFiche": "page=14",
+      "fragment": "page=14",
+      "empreinte": "25e46e8250530d230208c4a90dc5fe5800b17dd0d75a1afaa98184ccea4b0e79",
+      "termes": ["fonds", "production", "public"]
+    },
+    {
+      "fiche": "melenchon-pole-bancaire-rendre-financements-publics-et-decisions-motivees",
+      "version": 1,
+      "repere": "Page 15 · Dernier paragraphe de la section sur la gouvernance.",
+      "ancreFiche": "page=15",
+      "fragment": "page=15",
+      "empreinte": "6f136830080e32ec2f03a5d70bed456c98dba82a4a4303001d3ff1bbd8aeb5aa",
+      "termes": ["banque", "crédit", "france", "médiation"]
+    }
+  ]
+}

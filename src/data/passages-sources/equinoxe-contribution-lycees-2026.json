@@ -1,0 +1,240 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://parti-equinoxe.fr/nos-reponses-aux-revendications-lyceennes/",
+  "sha256Original": "71f5a7ddce1f085684d1a722aead09aa49b7b3c54d21e71035b2a8d884f14a7a",
+  "passages": [
+    {
+      "texte": "Maintenir un budget et des effectifs constants de recrutement au sein de l’Éducation nationale, malgré la baisse démographique.",
+      "repere": "Manque de personnels éducatifs.",
+      "fragment": ":~:text=Maintenir%20un%20budget%20et%20des%20effectifs"
+    },
+    {
+      "texte": "Revoir le statut des AESH pour leur offrir des conditions de travail dignes et un salaire décent.",
+      "repere": "Manque de personnels éducatifs.",
+      "fragment": ":~:text=Revoir%20le%20statut%20des%20AESH"
+    },
+    {
+      "texte": "Rendre l’algorithme plus transparent",
+      "repere": "Stress lié à Parcoursup.",
+      "fragment": ":~:text=Rendre%20l%E2%80%99algorithme%20plus%20transparent"
+    },
+    {
+      "texte": "Rétablir le certificat d’études",
+      "repere": "Stress lié à Parcoursup.",
+      "fragment": ":~:text=R%C3%A9tablir%20le%20certificat%20d%E2%80%99%C3%A9tudes"
+    },
+    {
+      "texte": "Garantir une place dans l’enseignement supérieur à tous les bacheliers.",
+      "repere": "Stress lié à Parcoursup.",
+      "fragment": ":~:text=Garantir%20une%20place%20dans%20l%E2%80%99enseignement%20sup%C3%A9rieur"
+    },
+    {
+      "texte": "Réduire la demande sur les formations de l’enseignement supérieur général, en renforçant l’orientation vers les voies technologiques et professionnelles.",
+      "repere": "Stress lié à Parcoursup.",
+      "fragment": "post-16190"
+    },
+    {
+      "texte": "Revaloriser les CIO (centres d’information et d’orientation).",
+      "repere": "Stress lié à Parcoursup.",
+      "fragment": "post-16190"
+    },
+    {
+      "texte": "Décaler l’heure de début des cours à 9h au collège et au lycée.",
+      "repere": "Emplois du temps inadaptés.",
+      "fragment": ":~:text=D%C3%A9caler%20l%E2%80%99heure%20de%20d%C3%A9but%20des%20cours"
+    },
+    {
+      "texte": "En complément, nous proposons de réduire la durée des vacances d’été.",
+      "repere": "Emplois du temps inadaptés.",
+      "fragment": "post-16190"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "equinoxe-campagne-stabiliser-effectifs-education",
+      "version": 1,
+      "repere": "Manque de personnels éducatifs.",
+      "ancreFiche": ":~:text=Maintenir%20un%20budget%20et%20des%20effectifs",
+      "fragment": ":~:text=Maintenir%20un%20budget%20et%20des%20effectifs",
+      "empreinte": "9f375930a5c2cb9aeb68bfa002e021e5c8d8940189da78406249a1bdd20bdaae",
+      "termes": [
+        "baisse",
+        "budget",
+        "constants",
+        "démographique",
+        "effectifs",
+        "maintenir",
+        "malgré",
+        "nationale",
+        "recrutement",
+        "sein",
+        "éducation"
+      ]
+    },
+    {
+      "fiche": "equinoxe-campagne-revoir-statut-et-salaire-aesh",
+      "version": 1,
+      "repere": "Manque de personnels éducatifs.",
+      "ancreFiche": ":~:text=Revoir%20le%20statut%20des%20AESH",
+      "fragment": ":~:text=Revoir%20le%20statut%20des%20AESH",
+      "empreinte": "e956c670d86df9fd79c33bf6ee4a2ea7794f78aa56bf86a8e4e3d2bc8d7f80f9",
+      "termes": [
+        "aesh",
+        "conditions",
+        "dignes",
+        "décent",
+        "offrir",
+        "revoir",
+        "salaire",
+        "statut",
+        "travail"
+      ]
+    },
+    {
+      "fiche": "equinoxe-campagne-transparence-parcoursup-classement-voeux",
+      "version": 1,
+      "repere": "Stress lié à Parcoursup.",
+      "ancreFiche": ":~:text=Rendre%20l%E2%80%99algorithme%20plus%20transparent",
+      "fragment": ":~:text=Rendre%20l%E2%80%99algorithme%20plus%20transparent",
+      "empreinte": "425387265bc9567390d225690aec04f19b7ed7d56e015ed383351fc5851b860a",
+      "termes": ["algorithme", "rendre", "transparent"]
+    },
+    {
+      "fiche": "equinoxe-campagne-certificat-etudes-passage-niveau",
+      "version": 1,
+      "repere": "Stress lié à Parcoursup.",
+      "ancreFiche": ":~:text=R%C3%A9tablir%20le%20certificat%20d%E2%80%99%C3%A9tudes",
+      "fragment": ":~:text=R%C3%A9tablir%20le%20certificat%20d%E2%80%99%C3%A9tudes",
+      "empreinte": "667009c2bb2ae8f6740aa3fa68f23f491f8691826e3bb0a27d63f9eabb741510",
+      "termes": ["certificat", "rétablir", "études"]
+    },
+    {
+      "fiche": "equinoxe-campagne-garantir-place-superieur-bacheliers",
+      "version": 1,
+      "repere": "Stress lié à Parcoursup.",
+      "ancreFiche": ":~:text=Garantir%20une%20place%20dans%20l%E2%80%99enseignement%20sup%C3%A9rieur",
+      "fragment": ":~:text=Garantir%20une%20place%20dans%20l%E2%80%99enseignement%20sup%C3%A9rieur",
+      "empreinte": "2d4721c4a6751509716a2637adcb7373b198b8aca1af8be6d6299a19a9e8a433",
+      "termes": [
+        "bacheliers",
+        "enseignement",
+        "garantir",
+        "place",
+        "supérieur",
+        "tous"
+      ]
+    },
+    {
+      "fiche": "equinoxe-campagne-renforcer-orientation-voies-pro-techno",
+      "version": 1,
+      "repere": "Stress lié à Parcoursup.",
+      "ancreFiche": "",
+      "fragment": "post-16190",
+      "empreinte": "7f7d27ac574a88d5d4f85cc574db2c913c9b35d408508de1d9c6d1b431287e46",
+      "termes": [
+        "demande",
+        "enseignement",
+        "formations",
+        "général",
+        "orientation",
+        "professionnelles",
+        "renforçant",
+        "réduire",
+        "supérieur",
+        "technologiques",
+        "vers",
+        "voies"
+      ]
+    },
+    {
+      "fiche": "equinoxe-campagne-decharge-professeurs-principaux-terminales-cio",
+      "version": 1,
+      "repere": "Stress lié à Parcoursup.",
+      "ancreFiche": "",
+      "fragment": "post-16190",
+      "empreinte": "6cb6f64e6ceaf4fb07a9bb049279207087fe9439661b20f34306d2ac63e4104a",
+      "termes": ["centres", "cio", "information", "orientation", "revaloriser"]
+    },
+    {
+      "fiche": "equinoxe-campagne-commencer-college-lycee-9h",
+      "version": 1,
+      "repere": "Emplois du temps inadaptés.",
+      "ancreFiche": ":~:text=D%C3%A9caler%20l%E2%80%99heure%20de%20d%C3%A9but%20des%20cours",
+      "fragment": ":~:text=D%C3%A9caler%20l%E2%80%99heure%20de%20d%C3%A9but%20des%20cours",
+      "empreinte": "5c7d526dc03dea33e95414d5af54112a8a0ffeb15420de2f59c31916b15884c7",
+      "termes": ["collège", "cours", "début", "décaler", "heure", "lycée"]
+    },
+    {
+      "fiche": "equinoxe-campagne-calendrier-scolaire-deux-zones-ete",
+      "version": 1,
+      "repere": "Emplois du temps inadaptés.",
+      "ancreFiche": "",
+      "fragment": "post-16190",
+      "empreinte": "f91883a42b9ea01a9800d044602d8fe350302a31e68f4063d02a562b4b0ee896",
+      "termes": [
+        "complément",
+        "durée",
+        "nous",
+        "proposons",
+        "réduire",
+        "vacances",
+        "été"
+      ]
+    },
+    {
+      "fiche": "equinoxe-campagne-renover-sanitaire-bati-scolaire-guichet",
+      "version": 1,
+      "repere": "Bâtiments vétustes.",
+      "ancreFiche": "",
+      "fragment": "post-16190",
+      "empreinte": "5828b96471098cb5f7a904322f422dc8c106c15c5d8ecff23104af0997527085",
+      "termes": [
+        "bâti",
+        "engager",
+        "guichet",
+        "plan",
+        "priorisant",
+        "procédures",
+        "rénovation",
+        "sanitaires",
+        "scolaire",
+        "simplifiées",
+        "unique",
+        "urgence"
+      ]
+    },
+    {
+      "fiche": "equinoxe-campagne-secourisme-sante-mentale-ecole",
+      "version": 1,
+      "repere": "Santé mentale.",
+      "ancreFiche": "",
+      "fragment": "post-16190",
+      "empreinte": "6674498fac8e18008f9246862c2a70cc056ee826341aa91181beeb890712466e",
+      "termes": [
+        "adultes",
+        "deux",
+        "mentale",
+        "santé",
+        "secourisme",
+        "établissement"
+      ]
+    },
+    {
+      "fiche": "equinoxe-campagne-elargir-mon-soutien-psy",
+      "version": 1,
+      "repere": "Santé mentale.",
+      "ancreFiche": ":~:text=Rendre%20tous%20les%20psychologues%20accessibles",
+      "fragment": ":~:text=Rendre%20tous%20les%20psychologues%20accessibles",
+      "empreinte": "c4dba55eed73cca2a7e9a8c69d4d8e8d9142c6ddd7067015e3ceb221890eade7",
+      "termes": [
+        "accessibles",
+        "dispositif",
+        "offre",
+        "psychologues",
+        "rendre",
+        "tous"
+      ]
+    }
+  ]
+}

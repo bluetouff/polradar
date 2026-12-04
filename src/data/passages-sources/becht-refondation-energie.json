@@ -1,0 +1,83 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://becht2027.fr/projet-france/les-5-refondations/refondation-energie/",
+  "sha256Original": "019bb6f406b877f71efcb0306300bc85fd3e09cf8fb3ae075115521e38eb559b",
+  "passages": [
+    {
+      "texte": "un mix associant nucléaire, énergies renouvelables et nouvelles technologies de stockage",
+      "repere": "Une révolution énergétique",
+      "fragment": ":~:text=un%20mix%20associant%20nucl%C3%A9aire%2C%20%C3%A9nergies%20renouvelables%20et%20nouvelles%20technologies%20de%20stockage"
+    },
+    {
+      "texte": "C’est le sens du programme DEF-I-TECH",
+      "repere": "Une nouvelle économie de la Vie avec de grands défis",
+      "fragment": ":~:text=C%E2%80%99est%20le%20sens%20du%20programme%20DEF%2DI%2DTECH"
+    },
+    {
+      "texte": "la neutralité carbone en avance de phase par rapport aux objectifs européens",
+      "repere": "Carbone",
+      "fragment": ":~:text=la%20neutralit%C3%A9%20carbone%20en%20avance%20de%20phase%20par%20rapport%20aux%20objectifs%20europ%C3%A9ens"
+    },
+    {
+      "texte": "nous privilégierons l’économie de la vie",
+      "repere": "Une nouvelle économie de la Vie avec de grands défis",
+      "fragment": ":~:text=nous%20privil%C3%A9gierons%20l%E2%80%99%C3%A9conomie%20de%20la%20vie"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "becht-mix-nucleaire-renouvelables-stockage",
+      "version": 1,
+      "repere": "Une révolution énergétique",
+      "ancreFiche": ":~:text=un%20mix%20associant%20nucl%C3%A9aire%2C%20%C3%A9nergies%20renouvelables%20et%20nouvelles%20technologies%20de%20stockage",
+      "fragment": ":~:text=un%20mix%20associant%20nucl%C3%A9aire%2C%20%C3%A9nergies%20renouvelables%20et%20nouvelles%20technologies%20de%20stockage",
+      "empreinte": "3f0e1985cb4f6f74b6aadf0eecc35c5b0946373c8c5722df80cc607e3b22725c",
+      "termes": [
+        "associant",
+        "mix",
+        "nouvelles",
+        "nucléaire",
+        "renouvelables",
+        "stockage",
+        "technologies",
+        "énergies"
+      ]
+    },
+    {
+      "fiche": "becht-programme-def-i-tech",
+      "version": 1,
+      "repere": "Une nouvelle économie de la Vie avec de grands défis",
+      "ancreFiche": ":~:text=C%E2%80%99est%20le%20sens%20du%20programme%20DEF%2DI%2DTECH",
+      "fragment": ":~:text=C%E2%80%99est%20le%20sens%20du%20programme%20DEF%2DI%2DTECH",
+      "empreinte": "fa86afb4d6f38ccb2f8165a4312b4cec47ce1711f66649e6b98124a4c055c5ea",
+      "termes": ["def", "programme", "sens", "tech"]
+    },
+    {
+      "fiche": "becht-neutralite-carbone-avant-objectif-europeen",
+      "version": 1,
+      "repere": "Carbone",
+      "ancreFiche": ":~:text=la%20neutralit%C3%A9%20carbone%20en%20avance%20de%20phase%20par%20rapport%20aux%20objectifs%20europ%C3%A9ens",
+      "fragment": ":~:text=la%20neutralit%C3%A9%20carbone%20en%20avance%20de%20phase%20par%20rapport%20aux%20objectifs%20europ%C3%A9ens",
+      "empreinte": "bcd102a01ad68bcd87d95dae03d4b662e6014371682d955149964a5a6b205010",
+      "termes": [
+        "avance",
+        "carbone",
+        "européens",
+        "neutralité",
+        "objectifs",
+        "phase",
+        "rapport"
+      ]
+    },
+    {
+      "fiche": "becht-orienter-linvestissement-vers-les-filieres-de-leconomie-de-la-vie",
+      "version": 1,
+      "repere": "Une nouvelle économie de la Vie avec de grands défis",
+      "ancreFiche": ":~:text=nous%20privil%C3%A9gierons%20l%E2%80%99%C3%A9conomie%20de%20la%20vie",
+      "fragment": ":~:text=nous%20privil%C3%A9gierons%20l%E2%80%99%C3%A9conomie%20de%20la%20vie",
+      "empreinte": "af96cfb63ffd48be90ccc1c98cfee92164fc26606a22a348d8b72d81a4c2e80c",
+      "termes": ["nous", "privilégierons", "vie", "économie"]
+    }
+  ]
+}

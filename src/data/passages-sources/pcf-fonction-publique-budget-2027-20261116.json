@@ -1,0 +1,108 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.pcf.fr/fonction_publique_stop_au_massacre_du_service_public_et_du_traitement_des_agents",
+  "sha256Original": "3c4b50153b7f939ec03d384e6080d7a0e1859f30cad511e13136c5a5df2f1490",
+  "passages": [
+    {
+      "texte": "Recruter massivement, titulariser les contractuels et financer les formations dès le prérecrutement pour permettre aux agents de remplir leurs missions.",
+      "repere": "Troisième point, le PCF demande des titularisations et les associe au recrutement et à la formation.",
+      "fragment": ":~:text=titulariser%20les%20contractuels"
+    },
+    {
+      "texte": "Aucun agent public ne doit percevoir un salaire sous le smic.",
+      "repere": "Liste des demandes pour la fonction publique, deuxième point, après la proposition de revalorisation du point d’indice.",
+      "fragment": ":~:text=Aucun%20agent%20public%20ne%20doit%20percevoir%20un%20salaire%20sous%20le%20smic"
+    },
+    {
+      "texte": "Donner aux agent·es, aux usager·es et aux élu·es des pouvoirs pour définir ensemble les besoins et les projets de services publics.",
+      "repere": "Liste des demandes pour la fonction publique, dernier point consacré aux besoins et projets.",
+      "fragment": ":~:text=des%20pouvoirs%20pour%20d%C3%A9finir%20ensemble%20les%20besoins%20et%20les%20projets%20de%20services%20publics"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "roussel-services-publics-titulariser-contractuels",
+      "version": 2,
+      "repere": "Troisième point, le PCF demande des titularisations et les associe au recrutement et à la formation.",
+      "ancreFiche": ":~:text=titulariser%20les%20contractuels",
+      "fragment": ":~:text=titulariser%20les%20contractuels",
+      "empreinte": "5c0f9c197636755e20eb6e27ceb548b649e4eef0b78981745f52f2e964dc3c5d",
+      "termes": [
+        "agents",
+        "contractuels",
+        "dès",
+        "financer",
+        "formations",
+        "massivement",
+        "missions",
+        "permettre",
+        "prérecrutement",
+        "recruter",
+        "remplir",
+        "titulariser"
+      ]
+    },
+    {
+      "fiche": "roussel-services-publics-financer-formations-prerecrutement",
+      "version": 2,
+      "repere": "Troisième point, financement explicite des formations dès le prérecrutement.",
+      "ancreFiche": ":~:text=financer%20les%20formations%20d%C3%A8s%20le%20pr%C3%A9recrutement",
+      "fragment": ":~:text=financer%20les%20formations%20d%C3%A8s%20le%20pr%C3%A9recrutement",
+      "empreinte": "5c0f9c197636755e20eb6e27ceb548b649e4eef0b78981745f52f2e964dc3c5d",
+      "termes": [
+        "agents",
+        "contractuels",
+        "dès",
+        "financer",
+        "formations",
+        "massivement",
+        "missions",
+        "permettre",
+        "prérecrutement",
+        "recruter",
+        "remplir",
+        "titulariser"
+      ]
+    },
+    {
+      "fiche": "roussel-pcf-garantir-au-moins-smic-agents-publics",
+      "version": 1,
+      "repere": "Liste des demandes pour la fonction publique, deuxième point, après la proposition de revalorisation du point d’indice.",
+      "ancreFiche": ":~:text=Aucun%20agent%20public%20ne%20doit%20percevoir%20un%20salaire%20sous%20le%20smic",
+      "fragment": ":~:text=Aucun%20agent%20public%20ne%20doit%20percevoir%20un%20salaire%20sous%20le%20smic",
+      "empreinte": "4ccc5b300088f47e8d21c386ffd36c897bad2d28e454ff4a2d950d6424c10358",
+      "termes": [
+        "agent",
+        "aucun",
+        "doit",
+        "percevoir",
+        "public",
+        "salaire",
+        "smic",
+        "sous"
+      ]
+    },
+    {
+      "fiche": "roussel-pcf-associer-agents-usagers-elus-projets-services-publics",
+      "version": 1,
+      "repere": "Liste des demandes pour la fonction publique, dernier point consacré aux besoins et projets.",
+      "ancreFiche": ":~:text=des%20pouvoirs%20pour%20d%C3%A9finir%20ensemble%20les%20besoins%20et%20les%20projets%20de%20services%20publics",
+      "fragment": ":~:text=des%20pouvoirs%20pour%20d%C3%A9finir%20ensemble%20les%20besoins%20et%20les%20projets%20de%20services%20publics",
+      "empreinte": "d485dfbf2e3cdd16739aacbd8d424f463c8de256b4fa8c887a29d878d058987b",
+      "termes": [
+        "agent",
+        "besoins",
+        "donner",
+        "définir",
+        "ensemble",
+        "pouvoirs",
+        "projets",
+        "publics",
+        "services",
+        "usager",
+        "élu"
+      ]
+    }
+  ]
+}

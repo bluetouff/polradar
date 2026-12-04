@@ -1,0 +1,59 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://nouspresident.fr/education-une-ecole-de-tous-les-savoirs/",
+  "sha256Original": "094f66cf1d7ad301f2dd722f8dc04481af379e35d0c46ac001b238ca579cc47b",
+  "passages": [
+    {
+      "texte": "un semestre de formation générale et un semestre",
+      "repere": "Cahier 8 : Partie 2, proposition 2",
+      "fragment": ":~:text=un%20semestre%20de%20formation%20g%C3%A9n%C3%A9rale%20et%20un%20semestre"
+    },
+    {
+      "texte": "3 / Supprimer la mention du lycée d’origine dans le dossier des candidats.",
+      "repere": "Cahier 8 : Partie 2, proposition 4",
+      "fragment": ":~:text=3%20%2F%20Supprimer%20la%20mention%20du%20lyc%C3%A9e%20d%E2%80%99origine%20dans%20le%20dossier%20des%20candidats."
+    },
+    {
+      "texte": "formations aux métiers de l’éducation",
+      "repere": "Cahier 8 : Partie 3, proposition 1",
+      "fragment": ":~:text=formations%20aux%20m%C3%A9tiers%20de%20l%E2%80%99%C3%A9ducation"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "ruffin-education-voie-professionnelle",
+      "version": 2,
+      "repere": "Cahier 8 : Partie 2, proposition 2",
+      "ancreFiche": "",
+      "fragment": ":~:text=un%20semestre%20de%20formation%20g%C3%A9n%C3%A9rale%20et%20un%20semestre",
+      "empreinte": "df41b3da988c0198231698762f1be7dcd4cf83fc487dac3a6974597be541a039",
+      "termes": ["formation", "générale", "semestre"]
+    },
+    {
+      "fiche": "ruffin-education-parcoursup",
+      "version": 1,
+      "repere": "Cahier 8 : Partie 2, proposition 4",
+      "ancreFiche": "",
+      "fragment": ":~:text=3%20%2F%20Supprimer%20la%20mention%20du%20lyc%C3%A9e%20d%E2%80%99origine%20dans%20le%20dossier%20des%20candidats.",
+      "empreinte": "9894e61fb68a71a001568460b4b8a92b0209fc34e6a12556d7f1b605c24b2cf6",
+      "termes": [
+        "candidats",
+        "dossier",
+        "lycée",
+        "mention",
+        "origine",
+        "supprimer"
+      ]
+    },
+    {
+      "fiche": "ruffin-education-pedagogie",
+      "version": 2,
+      "repere": "Cahier 8 : Partie 3, proposition 1",
+      "ancreFiche": "",
+      "fragment": ":~:text=formations%20aux%20m%C3%A9tiers%20de%20l%E2%80%99%C3%A9ducation",
+      "empreinte": "b44abaf0499a6cfe6da73f9e94b2b420337fe860b785d7fe21377761249a1401",
+      "termes": ["formations", "métiers", "éducation"]
+    }
+  ]
+}

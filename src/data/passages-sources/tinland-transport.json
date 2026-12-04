@@ -1,0 +1,60 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.sergetinland2027.fr/transport/",
+  "sha256Original": "6cb0dc87991dbe12c03c32a62f8fbfc0b167e9e6df3449ecf70096e66393f575",
+  "passages": [
+    {
+      "texte": "Gratuité des transports publics en bus et en tramways.",
+      "repere": "Transports · passage sur « développer les lignes de bus et de tramway et les rendre gratuites ».",
+      "fragment": ":~:text=Gratuit%C3%A9%20des%20transports%20publics"
+    },
+    {
+      "texte": "Développer les bus hybrides.",
+      "repere": "Transports · passage sur « développer les bus hybrides et les véhicules électriques ».",
+      "fragment": ":~:text=bus%20hybrides"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "tinland-bus-tramways-gratuits",
+      "version": 1,
+      "repere": "Transports · passage sur « développer les lignes de bus et de tramway et les rendre gratuites ».",
+      "ancreFiche": ":~:text=Gratuit%C3%A9%20des%20transports%20publics",
+      "fragment": ":~:text=Gratuit%C3%A9%20des%20transports%20publics",
+      "empreinte": "6c96145e36e5a783a9a11d0c5c6fc575fe9bdce114e81ba3c0a69e4b1d7718a0",
+      "termes": ["bus", "gratuité", "publics", "tramways", "transports"]
+    },
+    {
+      "fiche": "tinland-covoiturage-parkings-relais",
+      "version": 1,
+      "repere": "Transports · passage sur « développer le covoiturage et les parkings en périphérie ».",
+      "ancreFiche": ":~:text=parkings%20en%20p%C3%A9riph%C3%A9rie",
+      "fragment": ":~:text=parkings%20en%20p%C3%A9riph%C3%A9rie",
+      "empreinte": "f21cbe1c4673436f6fbc6aa0a269d755c5be3d7558c39cf9457c8e56e7544af3",
+      "termes": [
+        "accès",
+        "centre",
+        "développer",
+        "interdire",
+        "limitant",
+        "parkings",
+        "périphérie",
+        "tout",
+        "ville",
+        "villes",
+        "voire",
+        "voitures"
+      ]
+    },
+    {
+      "fiche": "tinland-vehicules-moins-polluants",
+      "version": 1,
+      "repere": "Transports · passage sur « développer les bus hybrides et les véhicules électriques ».",
+      "ancreFiche": ":~:text=bus%20hybrides",
+      "fragment": ":~:text=bus%20hybrides",
+      "empreinte": "009ee2f21aa223f9f3b236b32ef180caf44b8ae291073e6f73f121d81cdb2e15",
+      "termes": ["bus", "développer", "hybrides"]
+    }
+  ]
+}

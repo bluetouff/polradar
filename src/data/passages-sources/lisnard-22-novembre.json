@@ -1,0 +1,152 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.unenouvelleenergie.fr/david-lisnard-sur-bfmtv-le-figaro-je-veux-faire-le-menage-au-sommet-de-letat/",
+  "sha256Original": "352ee3c4a9ad64e296a08dfc0540b8f418162233afbf703a69f43a41dbc2757a",
+  "passages": [
+    {
+      "texte": "24 resteraient consacrés à la répartition et 3 seraient orientés vers la capitalisation",
+      "repere": "Répartition et capitalisation",
+      "fragment": ":~:text=24%20resteraient%20consacr%C3%A9s%20%C3%A0%20la%20r%C3%A9partition%20et%203%20seraient%20orient%C3%A9s%20vers%20la%20capitalisation"
+    },
+    {
+      "texte": "la réduction nette des effectifs publics atteindrait, selon son objectif, 400 000 à 450 000 postes",
+      "repere": "Réorganisation des effectifs publics",
+      "fragment": ":~:text=la%20r%C3%A9duction%20nette%20des%20effectifs%20publics%20atteindrait%2C%20selon%20son%20objectif%2C%20400%20000%20%C3%A0%20450%20000%20postes"
+    },
+    {
+      "texte": "permettre aux chefs d'établissement de recruter leurs équipes",
+      "repere": "Recrutement des enseignants",
+      "fragment": ":~:text=permettre%20aux%20chefs%20d%27%C3%A9tablissement%20de%20recruter%20leurs%20%C3%A9quipes"
+    },
+    {
+      "texte": "contrat de travail unique, destiné à remplacer les actuels CDI et CDD",
+      "repere": "Contrat de travail unique",
+      "fragment": ":~:text=contrat%20de%20travail%20unique%2C%20destin%C3%A9%20%C3%A0%20remplacer%20les%20actuels%20CDI%20et%20CDD"
+    },
+    {
+      "texte": "porter l'âge légal de départ à 65 ans, avec 43 années et demie de cotisation",
+      "repere": "Âge légal et durée de cotisation",
+      "fragment": ":~:text=porter%20l%27%C3%A2ge%20l%C3%A9gal%20de%20d%C3%A9part%20%C3%A0%2065%20ans%2C%20avec%2043%20ann%C3%A9es%20et%20demie%20de%20cotisation"
+    },
+    {
+      "texte": "si les mesures principales ne suffisaient pas à rétablir l'équilibre",
+      "repere": "Hypothèse conditionnelle sur les retraites",
+      "fragment": ":~:text=si%20les%20mesures%20principales%20ne%20suffisaient%20pas%20%C3%A0%20r%C3%A9tablir%20l%27%C3%A9quilibre"
+    },
+    {
+      "texte": "le retour à l'anonymat des parrainages présidentiels",
+      "repere": "Parrainages présidentiels",
+      "fragment": ":~:text=le%20retour%20%C3%A0%20l%27anonymat%20des%20parrainages%20pr%C3%A9sidentiels"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "lisnard-etage-capitalisation",
+      "version": 5,
+      "repere": "Répartition et capitalisation",
+      "ancreFiche": ":~:text=24%20resteraient%20consacr%C3%A9s%20%C3%A0%20la%20r%C3%A9partition%20et%203%20seraient%20orient%C3%A9s%20vers%20la%20capitalisation",
+      "fragment": ":~:text=24%20resteraient%20consacr%C3%A9s%20%C3%A0%20la%20r%C3%A9partition%20et%203%20seraient%20orient%C3%A9s%20vers%20la%20capitalisation",
+      "empreinte": "dd1433d47b04451696fd4691cb11f6534f322b91d57a75802ddd32ea265994bf",
+      "termes": [
+        "capitalisation",
+        "consacrés",
+        "orientés",
+        "resteraient",
+        "répartition",
+        "seraient",
+        "vers"
+      ]
+    },
+    {
+      "fiche": "lisnard-supprimer-redeployer-postes-publics-octobre",
+      "version": 3,
+      "repere": "Réorganisation des effectifs publics",
+      "ancreFiche": ":~:text=la%20r%C3%A9duction%20nette%20des%20effectifs%20publics%20atteindrait%2C%20selon%20son%20objectif%2C%20400%20000%20%C3%A0%20450%20000%20postes",
+      "fragment": ":~:text=la%20r%C3%A9duction%20nette%20des%20effectifs%20publics%20atteindrait%2C%20selon%20son%20objectif%2C%20400%20000%20%C3%A0%20450%20000%20postes",
+      "empreinte": "cdce3cf4bccbfd7090c3bdd2830ea0451e7ec50a4b4f21339d7b61b140d15f08",
+      "termes": [
+        "000",
+        "400",
+        "450",
+        "atteindrait",
+        "effectifs",
+        "nette",
+        "objectif",
+        "postes",
+        "publics",
+        "réduction",
+        "selon"
+      ]
+    },
+    {
+      "fiche": "lisnard-recruter-nouveaux-enseignants-sous-contrat",
+      "version": 3,
+      "repere": "Recrutement des enseignants",
+      "ancreFiche": ":~:text=permettre%20aux%20chefs%20d%27%C3%A9tablissement%20de%20recruter%20leurs%20%C3%A9quipes",
+      "fragment": ":~:text=permettre%20aux%20chefs%20d%27%C3%A9tablissement%20de%20recruter%20leurs%20%C3%A9quipes",
+      "empreinte": "7f1b0b29d4af51db2d83554b3e302d71fe562859b546cf6a6af00ce7ea8e8895",
+      "termes": ["chefs", "permettre", "recruter", "équipes", "établissement"]
+    },
+    {
+      "fiche": "lisnard-remplacer-cdi-cdd-par-contrat-unique-a-droits-progressifs",
+      "version": 2,
+      "repere": "Contrat de travail unique",
+      "ancreFiche": ":~:text=contrat%20de%20travail%20unique%2C%20destin%C3%A9%20%C3%A0%20remplacer%20les%20actuels%20CDI%20et%20CDD",
+      "fragment": ":~:text=contrat%20de%20travail%20unique%2C%20destin%C3%A9%20%C3%A0%20remplacer%20les%20actuels%20CDI%20et%20CDD",
+      "empreinte": "a742cc14813a4f74dd54fc5d8b7f0db4cabc6b91025a132cc8c4d37f65c1b495",
+      "termes": [
+        "actuels",
+        "cdd",
+        "cdi",
+        "contrat",
+        "destiné",
+        "remplacer",
+        "travail",
+        "unique"
+      ]
+    },
+    {
+      "fiche": "lisnard-age-legal-65-ans-43-ans-et-demi-cotisation",
+      "version": 2,
+      "repere": "Âge légal et durée de cotisation",
+      "ancreFiche": ":~:text=porter%20l%27%C3%A2ge%20l%C3%A9gal%20de%20d%C3%A9part%20%C3%A0%2065%20ans%2C%20avec%2043%20ann%C3%A9es%20et%20demie%20de%20cotisation",
+      "fragment": ":~:text=porter%20l%27%C3%A2ge%20l%C3%A9gal%20de%20d%C3%A9part%20%C3%A0%2065%20ans%2C%20avec%2043%20ann%C3%A9es%20et%20demie%20de%20cotisation",
+      "empreinte": "920b832dfceb331a337007e0dd23baa43512d9a9ee6bcddf55eec357e9380516",
+      "termes": [
+        "années",
+        "ans",
+        "cotisation",
+        "demie",
+        "départ",
+        "légal",
+        "porter",
+        "âge"
+      ]
+    },
+    {
+      "fiche": "lisnard-envisager-sous-indexation-certaines-pensions-si-deficit-persiste",
+      "version": 4,
+      "repere": "Hypothèse conditionnelle sur les retraites",
+      "ancreFiche": ":~:text=si%20les%20mesures%20principales%20ne%20suffisaient%20pas%20%C3%A0%20r%C3%A9tablir%20l%27%C3%A9quilibre",
+      "fragment": ":~:text=si%20les%20mesures%20principales%20ne%20suffisaient%20pas%20%C3%A0%20r%C3%A9tablir%20l%27%C3%A9quilibre",
+      "empreinte": "8805c5ae92a6ef80cacdf943f8dc8136e11f62b8d3a2f094229bd62678810d70",
+      "termes": [
+        "mesures",
+        "principales",
+        "rétablir",
+        "suffisaient",
+        "équilibre"
+      ]
+    },
+    {
+      "fiche": "lisnard-retablir-anonymat-parrainages-presidentiels",
+      "version": 1,
+      "repere": "Parrainages présidentiels",
+      "ancreFiche": ":~:text=le%20retour%20%C3%A0%20l%27anonymat%20des%20parrainages%20pr%C3%A9sidentiels",
+      "fragment": ":~:text=le%20retour%20%C3%A0%20l%27anonymat%20des%20parrainages%20pr%C3%A9sidentiels",
+      "empreinte": "c008d93c1035813c57f863026f0b4acc2bc0731dd30bd18c88b9579750586af2",
+      "termes": ["anonymat", "parrainages", "présidentiels", "retour"]
+    }
+  ]
+}

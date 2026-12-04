@@ -1,0 +1,46 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://becht2027.fr/projet-france/les-5-refondations/refondation-democratique-territoriale/",
+  "sha256Original": "39809fe354f64d0e2e6ab95d157dcb52aaf438307bb2bb7146d9e28f4718cc8d",
+  "passages": [
+    {
+      "texte": "L’État financera, pour sa part, 10 milliards d’euros sur cinq ans",
+      "repere": "Un nouveau Pacte des territoires",
+      "fragment": ":~:text=L%E2%80%99%C3%89tat%20financera%2C%20pour%20sa%20part%2C%2010%20milliards%20d%E2%80%99euros%20sur%20cinq%20ans"
+    },
+    {
+      "texte": "assurer des services de proximité essentiels",
+      "repere": "Un nouveau Pactedes territoires",
+      "fragment": ":~:text=assurer%20des%20services%20de%20proximit%C3%A9%20essentiels"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "becht-dotation-investissement-territoires",
+      "version": 1,
+      "repere": "Un nouveau Pacte des territoires",
+      "ancreFiche": ":~:text=L%E2%80%99%C3%89tat%20financera%2C%20pour%20sa%20part%2C%2010%20milliards%20d%E2%80%99euros%20sur%20cinq%20ans",
+      "fragment": ":~:text=L%E2%80%99%C3%89tat%20financera%2C%20pour%20sa%20part%2C%2010%20milliards%20d%E2%80%99euros%20sur%20cinq%20ans",
+      "empreinte": "dacb16ff5fd876c8bb05ac4669afe4ff4cc88ec930904bf828694f49ee5a85e2",
+      "termes": [
+        "ans",
+        "cinq",
+        "euros",
+        "financera",
+        "milliards",
+        "part",
+        "état"
+      ]
+    },
+    {
+      "fiche": "becht-assurer-un-socle-de-services-de-proximite-hors-des-grandes-villes",
+      "version": 1,
+      "repere": "Un nouveau Pactedes territoires",
+      "ancreFiche": ":~:text=assurer%20des%20services%20de%20proximit%C3%A9%20essentiels",
+      "fragment": ":~:text=assurer%20des%20services%20de%20proximit%C3%A9%20essentiels",
+      "empreinte": "f4dfd42e10856cb393d5812ae778c3c7533d23bdcbc952f6a8f1d5075ed446c1",
+      "termes": ["assurer", "essentiels", "proximité", "services"]
+    }
+  ]
+}

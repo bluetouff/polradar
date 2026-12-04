@@ -1,0 +1,80 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://place-publique.eu/document/EC2P1GWu675utSaAUjqVG/nos-jeunesses-au-coeur-de-nos-combats.pdf",
+  "sha256Original": "3fca6c459022784de6a6a56c3352437b0b07035d4183514463acd9743d8d54ed",
+  "passages": [
+    {
+      "texte": "En second lieu, il est primordial de faire renaître le dialogue et l’échange au sein des écoles, collèges et lycées.",
+      "repere": "Page 2, reconnaissance des équipes et dialogue à l’école",
+      "fragment": "page=2"
+    },
+    {
+      "texte": "Nous proposons ainsi un plan massif d’investissement pour ouvrir des antennes universitaires dans des villes moyennes et développer le maillage des formations supérieures.",
+      "repere": "Page 3, maillage des formations supérieures",
+      "fragment": "page=3"
+    },
+    {
+      "texte": "produits sains, locaux, bio ou durables",
+      "repere": "Page 4, crédit alimentaire mensuel pour les 18–25 ans",
+      "fragment": "page=4"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "glucksmann-ppj-renforcer-democratie-scolaire",
+      "version": 1,
+      "repere": "Page 2, reconnaissance des équipes et dialogue à l’école",
+      "ancreFiche": "page=2",
+      "fragment": "page=2",
+      "empreinte": "b03d0b29d5af9dcfe1356cffd589e4d15fdfaaf48028b48c973c4106f2f781db",
+      "termes": [
+        "collèges",
+        "dialogue",
+        "faire",
+        "lieu",
+        "lycées",
+        "primordial",
+        "renaître",
+        "second",
+        "sein",
+        "échange",
+        "écoles"
+      ]
+    },
+    {
+      "fiche": "glucksmann-ppj-antennes-universitaires-villes-moyennes",
+      "version": 1,
+      "repere": "Page 3, maillage des formations supérieures",
+      "ancreFiche": "page=3",
+      "fragment": "page=3",
+      "empreinte": "5b122b41dbf27428821765798fac525ee51b939d1c7ce677f4f34e8870bf8598",
+      "termes": [
+        "ainsi",
+        "antennes",
+        "développer",
+        "formations",
+        "investissement",
+        "maillage",
+        "massif",
+        "moyennes",
+        "nous",
+        "ouvrir",
+        "plan",
+        "proposons",
+        "supérieures",
+        "universitaires",
+        "villes"
+      ]
+    },
+    {
+      "fiche": "glucksmann-ppj-credit-alimentaire-50-euros-jeunes",
+      "version": 1,
+      "repere": "Page 4, crédit alimentaire mensuel pour les 18–25 ans",
+      "ancreFiche": "page=4",
+      "fragment": "page=4",
+      "empreinte": "743fccfcf85cae195c4a88902fdaa24286d08efc62cc3304cf64001c4aa07189",
+      "termes": ["bio", "durables", "locaux", "produits", "sains"]
+    }
+  ]
+}

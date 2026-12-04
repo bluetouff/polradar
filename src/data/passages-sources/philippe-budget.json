@@ -1,0 +1,110 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.edouardphilippe.fr/programme/comptes-publics",
+  "sha256Original": "c574970d246e8045c14b7ba58bf86a73a7c380525e9add0bc23cba1b4e002fe5",
+  "passages": [
+    {
+      "texte": "la faire adopter par référendum dès le début du quinquennat",
+      "repere": "Questions sur la règle d’or et sur les nouveaux impôts.",
+      "fragment": ":~:text=la%20faire%20adopter%20par%20r%C3%A9f%C3%A9rendum%20d%C3%A8s%20le%20d%C3%A9but%20du%20quinquennat"
+    },
+    {
+      "texte": "de 30 % le nombre d’allocataires du RSA",
+      "repere": "Réponse sur les aides sociales",
+      "fragment": "edouard-philippe-va-t-il-baisser-les-aides-sociales"
+    },
+    {
+      "texte": "la privatisation de France Travail",
+      "repere": "Finances publiques, question sur la suppression d’agences de l’État.",
+      "fragment": ":~:text=la%20privatisation%20de%20France%20Travail"
+    },
+    {
+      "texte": "la suppression du CESE",
+      "repere": "Finances publiques, question sur la suppression d’agences de l’État.",
+      "fragment": ":~:text=la%20suppression%20du%20CESE"
+    },
+    {
+      "texte": "Dans sa stratégie de redressement, un quart de l’effort portera sur l’État et les collectivités locales.",
+      "repere": "Édouard Philippe va-t-il réduire les dépenses des collectivités locales ?",
+      "fragment": "edouard-philippe-va-t-il-reduire-les-depenses-des-collecti"
+    },
+    {
+      "texte": "Où Édouard Philippe va-t-il faire des économies ?",
+      "repere": "Questions-réponses « Où Édouard Philippe va-t-il faire des économies ? »",
+      "fragment": "ou-edouard-philippe-va-t-il-faire-des-economies"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "philippe-fiscalite-2",
+      "version": 4,
+      "repere": "Questions sur la règle d’or et sur les nouveaux impôts.",
+      "ancreFiche": ":~:text=la%20faire%20adopter%20par%20r%C3%A9f%C3%A9rendum%20d%C3%A8s%20le%20d%C3%A9but%20du%20quinquennat",
+      "fragment": ":~:text=la%20faire%20adopter%20par%20r%C3%A9f%C3%A9rendum%20d%C3%A8s%20le%20d%C3%A9but%20du%20quinquennat",
+      "empreinte": "b8d63e9ee69231d52320415b05d05918aa11f6dcf2bafdb5cc989c0597b848a7",
+      "termes": [
+        "adopter",
+        "dès",
+        "début",
+        "faire",
+        "quinquennat",
+        "référendum"
+      ]
+    },
+    {
+      "fiche": "philippe-social-rsa",
+      "version": 1,
+      "repere": "Réponse sur les aides sociales",
+      "ancreFiche": "",
+      "fragment": "edouard-philippe-va-t-il-baisser-les-aides-sociales",
+      "empreinte": "368b927c9dab5a4e63d27196ee23cb63aa8caf1e3dde6a5e0ff708e1413ea7ab",
+      "termes": ["allocataires", "nombre", "rsa"]
+    },
+    {
+      "fiche": "philippe-privatiser-france-travail",
+      "version": 1,
+      "repere": "Finances publiques, question sur la suppression d’agences de l’État.",
+      "ancreFiche": ":~:text=la%20privatisation%20de%20France%20Travail",
+      "fragment": ":~:text=la%20privatisation%20de%20France%20Travail",
+      "empreinte": "361b8178bac2477d1272713b3e90f511ba64a909c44ab06d2888630d365f25bc",
+      "termes": ["france", "privatisation", "travail"]
+    },
+    {
+      "fiche": "philippe-supprimer-cese",
+      "version": 1,
+      "repere": "Finances publiques, question sur la suppression d’agences de l’État.",
+      "ancreFiche": ":~:text=la%20suppression%20du%20CESE",
+      "fragment": ":~:text=la%20suppression%20du%20CESE",
+      "empreinte": "83fb13a303bdc3e6b9437b377ac3fdd49a5f9f5587c9c13ba43905bfa7741616",
+      "termes": ["cese", "suppression"]
+    },
+    {
+      "fiche": "philippe-nov28-exiger-de-letat-et-des-collectivites-un-quart-de-leffort-de-redressement-an",
+      "version": 1,
+      "repere": "Édouard Philippe va-t-il réduire les dépenses des collectivités locales ?",
+      "ancreFiche": "",
+      "fragment": "edouard-philippe-va-t-il-reduire-les-depenses-des-collecti",
+      "empreinte": "3c39289e8a0f86ed6559aca9dfd1e7500ab233435ff998a50b71b99859f961f2",
+      "termes": [
+        "collectivités",
+        "effort",
+        "locales",
+        "portera",
+        "quart",
+        "redressement",
+        "stratégie",
+        "état"
+      ]
+    },
+    {
+      "fiche": "philippe-finances-moitie-effort-depenses-sociales",
+      "version": 1,
+      "repere": "Questions-réponses « Où Édouard Philippe va-t-il faire des économies ? »",
+      "ancreFiche": "",
+      "fragment": "ou-edouard-philippe-va-t-il-faire-des-economies",
+      "empreinte": "1c5e44010a570a095557dd8e513420880f7051a2aba8888d44ef293bcfe3141b",
+      "termes": ["faire", "philippe", "économies", "édouard"]
+    }
+  ]
+}

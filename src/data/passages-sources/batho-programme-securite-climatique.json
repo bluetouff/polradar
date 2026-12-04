@@ -1,0 +1,118 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.delphinebatho.fr/priorites/la-securite-climatique-et-la-paix/",
+  "sha256Original": "8135773e415ef0d0d1abac21cd308d1b2b90dfec0c2863c541b0b94864da28bf",
+  "passages": [
+    {
+      "texte": "Organiser une sécurité sociale climatique collective",
+      "repere": "Premières propositions, section « Organiser une sécurité sociale climatique collective ».",
+      "fragment": "contenu"
+    },
+    {
+      "texte": "Je veux développer massivement la géothermie et l’autoconsommation collective pour se chauffer l’hiver autant que se rafraîchir l’été.",
+      "repere": "Premières propositions, paragraphe sur le chauffage et le rafraîchissement dans la section « Organiser une sécurité sociale climatique collective ».",
+      "fragment": "contenu"
+    },
+    {
+      "texte": "L’adaptation climatique doit assurer la robustesse des infrastructures et des services publics, à commencer par les écoles et les hôpitaux.",
+      "repere": "Adaptation des services publics",
+      "fragment": ":~:text=%C3%A0%20commencer%20par%20les%20%C3%A9coles%20et%20les%20h%C3%B4pitaux"
+    },
+    {
+      "texte": "La sobriété, le recyclage des métaux, la réparation, le réemploi, l’économie circulaire sont la clé.",
+      "repere": "Économie circulaire",
+      "fragment": ":~:text=le%20recyclage%20des%20m%C3%A9taux%2C%20la%20r%C3%A9paration%2C%20le%20r%C3%A9emploi"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "batho-securite-sociale-climatique",
+      "version": 1,
+      "repere": "Premières propositions, section « Organiser une sécurité sociale climatique collective ».",
+      "ancreFiche": "",
+      "fragment": "contenu",
+      "empreinte": "e326c01824706e38fa67e9ef24642f17e08fd6d86c6f5923af5f4775f0ae73a9",
+      "termes": ["climatique", "collective", "organiser", "sociale", "sécurité"]
+    },
+    {
+      "fiche": "batho-geothermie-autoconsommation",
+      "version": 1,
+      "repere": "Premières propositions, paragraphe sur le chauffage et le rafraîchissement dans la section « Organiser une sécurité sociale climatique collective ».",
+      "ancreFiche": "",
+      "fragment": "contenu",
+      "empreinte": "93b080725d077e8deddb13e28657539880d28693faffb1b2300aac378a925471",
+      "termes": [
+        "autant",
+        "autoconsommation",
+        "chauffer",
+        "collective",
+        "développer",
+        "géothermie",
+        "hiver",
+        "massivement",
+        "rafraîchir",
+        "veux",
+        "été"
+      ]
+    },
+    {
+      "fiche": "batho-ecoles-hopitaux-adaptation",
+      "version": 1,
+      "repere": "Adaptation des services publics",
+      "ancreFiche": ":~:text=%C3%A0%20commencer%20par%20les%20%C3%A9coles%20et%20les%20h%C3%B4pitaux",
+      "fragment": ":~:text=%C3%A0%20commencer%20par%20les%20%C3%A9coles%20et%20les%20h%C3%B4pitaux",
+      "empreinte": "acf77e3ef07131aa435dc363885a197384b3a84987b965d1006815971e4cb757",
+      "termes": [
+        "adaptation",
+        "assurer",
+        "climatique",
+        "commencer",
+        "doit",
+        "hôpitaux",
+        "infrastructures",
+        "publics",
+        "robustesse",
+        "services",
+        "écoles"
+      ]
+    },
+    {
+      "fiche": "batho-strategie-industrielle-reemploi",
+      "version": 1,
+      "repere": "Économie circulaire",
+      "ancreFiche": ":~:text=le%20recyclage%20des%20m%C3%A9taux%2C%20la%20r%C3%A9paration%2C%20le%20r%C3%A9emploi",
+      "fragment": ":~:text=le%20recyclage%20des%20m%C3%A9taux%2C%20la%20r%C3%A9paration%2C%20le%20r%C3%A9emploi",
+      "empreinte": "5f52fff040888d9d170dae3da9233831ec77fcc28fd974ea013dc13a3217c7b4",
+      "termes": [
+        "circulaire",
+        "clé",
+        "métaux",
+        "recyclage",
+        "réemploi",
+        "réparation",
+        "sobriété",
+        "sont",
+        "économie"
+      ]
+    },
+    {
+      "fiche": "batho-investir-dans-la-renovation-des-logements-pour-reduire-la-consommation-denergi",
+      "version": 1,
+      "repere": "Premières propositions",
+      "ancreFiche": ":~:text=par%20la%20r%C3%A9novation%20des%20logements",
+      "fragment": ":~:text=par%20la%20r%C3%A9novation%20des%20logements",
+      "empreinte": "45bf7d48815719eeca5ab5b729ebeb74993fab7f861477bd3e1f08222993af6f",
+      "termes": ["logements", "rénovation"]
+    },
+    {
+      "fiche": "batho-reduire-dependance-voiture",
+      "version": 1,
+      "repere": "Premières propositions, troisième volet sur l’inflation et la vie chère.",
+      "ancreFiche": ":~:text=r%C3%A9duisent%20la%20d%C3%A9pendance%20%C3%A0%20la%20voiture",
+      "fragment": ":~:text=r%C3%A9duisent%20la%20d%C3%A9pendance%20%C3%A0%20la%20voiture",
+      "empreinte": "7034c4d52dd188cd9ff6d9f094cf249b2ac4db812c83506cf3aa10f112fb6f91",
+      "termes": ["dépendance", "réduisent", "voiture"]
+    }
+  ]
+}

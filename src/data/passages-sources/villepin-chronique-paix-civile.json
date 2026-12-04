@@ -1,0 +1,52 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://lafrancehumaniste2027.com/articles/appel-paix-civile-sociale.html",
+  "sha256Original": "204fff583808fcb8016894dd058616029bcf3f3c00bc4db3d58f5299ee2016e4",
+  "passages": [
+    {
+      "texte": "pendant six mois",
+      "repere": "Développement de la chronique sur « pendant six mois ».",
+      "fragment": ":~:text=pendant%20six%20mois"
+    },
+    {
+      "texte": "simplification des emplois du temps",
+      "repere": "Développement de la chronique sur « simplification des emplois du temps ».",
+      "fragment": ":~:text=simplification%20des%20emplois%20du%20temps"
+    },
+    {
+      "texte": "cartes de chauffage",
+      "repere": "Développement de la chronique sur « cartes de chauffage ».",
+      "fragment": ":~:text=cartes%20de%20chauffage"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "villepin-chronique-etats-generaux-communes-six-mois",
+      "version": 1,
+      "repere": "Développement de la chronique sur « pendant six mois ».",
+      "ancreFiche": ":~:text=pendant%20six%20mois",
+      "fragment": ":~:text=pendant%20six%20mois",
+      "empreinte": "bb35b4bef624327397942c41afd78a7a107e3f680a1befb4fb402febf2f536e1",
+      "termes": ["mois", "pendant", "six"]
+    },
+    {
+      "fiche": "villepin-chronique-plan-urgence-fonctionnement-lycees",
+      "version": 1,
+      "repere": "Développement de la chronique sur « simplification des emplois du temps ».",
+      "ancreFiche": ":~:text=simplification%20des%20emplois%20du%20temps",
+      "fragment": ":~:text=simplification%20des%20emplois%20du%20temps",
+      "empreinte": "88bbb5dd709a58f869bba2270805441506248068155f63bcbd3d5470804d4371",
+      "termes": ["emplois", "simplification", "temps"]
+    },
+    {
+      "fiche": "villepin-chronique-distribuer-cartes-chauffage-petites-communes",
+      "version": 1,
+      "repere": "Développement de la chronique sur « cartes de chauffage ».",
+      "ancreFiche": ":~:text=cartes%20de%20chauffage",
+      "fragment": ":~:text=cartes%20de%20chauffage",
+      "empreinte": "c1ba8ee6405e3aa4e1e38b3cdd767dd7c6918f31190231fb6de627d04de8e008",
+      "termes": ["cartes", "chauffage"]
+    }
+  ]
+}

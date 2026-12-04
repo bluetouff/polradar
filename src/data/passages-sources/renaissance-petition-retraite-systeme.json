@@ -1,0 +1,57 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://parti-renaissance.fr/petitions/refonder-notre-systeme-de-retraite",
+  "sha256Original": "a95712392e40950e76e354302bfd4e694359bf3da2e5fdbcd9aff5a8574a00bf",
+  "passages": [
+    {
+      "texte": "Un compte individuel, consultable à tout moment, où chaque euro cotisé correspond à un euro de pension acquis.",
+      "repere": "« Plus simple et transparent », paragraphe consacré au compte individuel.",
+      "fragment": ":~:text=un%20compte%20individuel"
+    },
+    {
+      "texte": "- crédit d’impôt pour les foyers modestes pratiquant la capitalisation ;",
+      "repere": "« Une capitalisation accessible à tous », premier tiret.",
+      "fragment": ":~:text=foyers%20modestes%20pratiquant%20la%20capitalisation"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "attal-compte-individuel-droits-retraite",
+      "version": 1,
+      "repere": "« Plus simple et transparent », paragraphe consacré au compte individuel.",
+      "ancreFiche": ":~:text=un%20compte%20individuel",
+      "fragment": ":~:text=un%20compte%20individuel",
+      "empreinte": "5a4b8ca616e1482457aba6f4f73e056487bca356ea85bd1bb8b23250ad7d0f61",
+      "termes": [
+        "acquis",
+        "chaque",
+        "compte",
+        "consultable",
+        "correspond",
+        "cotisé",
+        "euro",
+        "individuel",
+        "moment",
+        "pension",
+        "tout"
+      ]
+    },
+    {
+      "fiche": "attal-credit-impot-retraite-capitalisation-foyers-modestes",
+      "version": 1,
+      "repere": "« Une capitalisation accessible à tous », premier tiret.",
+      "ancreFiche": ":~:text=foyers%20modestes%20pratiquant%20la%20capitalisation",
+      "fragment": ":~:text=foyers%20modestes%20pratiquant%20la%20capitalisation",
+      "empreinte": "fde95ef361de656c0644788474c02b8691249e5802bb9253ad7ab326f1492ce6",
+      "termes": [
+        "capitalisation",
+        "crédit",
+        "foyers",
+        "impôt",
+        "modestes",
+        "pratiquant"
+      ]
+    }
+  ]
+}

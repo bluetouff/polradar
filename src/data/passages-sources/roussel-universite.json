@@ -1,0 +1,191 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.pcf.fr/ue_26_discours_fr",
+  "sha256Original": "a7e961fd867e2be4456562464dd266b1d77e996e7947c58e8b34537408afca1b",
+  "passages": [
+    {
+      "texte": "avec une augmentation de tous les salaires",
+      "repere": "Discours d’août 2026, passage sur le SMIC et la hausse générale des salaires dès la rentrée.",
+      "fragment": ":~:text=avec%20une%20augmentation%20de%20tous%20les%20salaires"
+    },
+    {
+      "texte": "porter le SMIC à 1 700 € net",
+      "repere": "Revalorisation du salaire minimum",
+      "fragment": ":~:text=porter%20le%20SMIC%20%C3%A0%201%20700%20%E2%82%AC%20net"
+    },
+    {
+      "texte": "revalorisation immédiate de 30 % du point d'indice",
+      "repere": "Rémunération des agents publics",
+      "fragment": ":~:text=revalorisation%20imm%C3%A9diate%20de%2030%20%25%20du%20point%20d%27indice"
+    },
+    {
+      "texte": "installer 2 millions de pompes à chaleur par an",
+      "repere": "Transition énergétique · Chauffage",
+      "fragment": ":~:text=installer%202%20millions%20de%20pompes%20%C3%A0%20chaleur%20par%20an"
+    },
+    {
+      "texte": "la vente d'un million de véhicules électriques à bas coût",
+      "repere": "Transition énergétique · Automobile",
+      "fragment": ":~:text=la%20vente%20d%27un%20million%20de%20v%C3%A9hicules%20%C3%A9lectriques%20%C3%A0%20bas%20co%C3%BBt"
+    },
+    {
+      "texte": "Oui, il faut exiger une commission d'enquête sur ces chiffres, sur le bilan catastrophique de cet été et établir les responsabilités.",
+      "repere": "Discours de l’université d’été du PCF, passage après l’hommage aux sapeurs-pompiers.",
+      "fragment": ":~:text=il%20faut%20exiger%20une%20commission%20d%E2%80%99enqu%C3%AAte%20sur%20ces%20chiffres"
+    },
+    {
+      "texte": "Nous voulons un soutien massif aux collectivités qui sont en première ligne pour qu'elles puissent climatiser les lieux publics.",
+      "repere": "Passage présentant les mesures d’urgence climatiques à inscrire au budget.",
+      "fragment": ":~:text=pour%20qu%E2%80%99elles%20puissent%20climatiser%20les%20lieux%20publics"
+    },
+    {
+      "texte": "la France prenne rapidement des sanctions contre les ressortissants français",
+      "repere": "Passage sur les actes que devrait prendre la France après la reconnaissance de l’État de Palestine.",
+      "fragment": ":~:text=la%20France%20prenne%20rapidement%20des%20sanctions%20contre%20les%20ressortissants%20fran%C3%A7ais"
+    },
+    {
+      "texte": "interdise toute promotion, commercialisation des projets",
+      "repere": "Paragraphe qui suit la demande de sanctions contre les ressortissants français s’y installant.",
+      "fragment": ":~:text=interdise%20toute%20promotion%2C%20commercialisation%20des%20projets"
+    },
+    {
+      "texte": "en demandant leur traduction devant les tribunaux",
+      "repere": "Dernier point formulé après les mesures visant les colonies et les importations.",
+      "fragment": ":~:text=en%20demandant%20leur%20traduction%20devant%20les%20tribunaux"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "roussel-hausse-salaires-cinq-pourcent",
+      "version": 2,
+      "repere": "Discours d’août 2026, passage sur le SMIC et la hausse générale des salaires dès la rentrée.",
+      "ancreFiche": ":~:text=avec%20une%20augmentation%20de%20tous%20les%20salaires",
+      "fragment": ":~:text=avec%20une%20augmentation%20de%20tous%20les%20salaires",
+      "empreinte": "f11a748e2870339dfcbf6120d6e8417c85c492fc1b2629e416f5aa7cebfa531c",
+      "termes": ["augmentation", "salaires", "tous"]
+    },
+    {
+      "fiche": "roussel-smic-1700-net",
+      "version": 1,
+      "repere": "Revalorisation du salaire minimum",
+      "ancreFiche": ":~:text=porter%20le%20SMIC%20%C3%A0%201%20700%20%E2%82%AC%20net",
+      "fragment": ":~:text=porter%20le%20SMIC%20%C3%A0%201%20700%20%E2%82%AC%20net",
+      "empreinte": "f6fe98b3e8cf623878cb9be9056ddadecd1d6c334fdfa6384516044fbab4a295",
+      "termes": ["700", "net", "porter", "smic"]
+    },
+    {
+      "fiche": "roussel-point-indice-fonction-publique-30",
+      "version": 2,
+      "repere": "Rémunération des agents publics",
+      "ancreFiche": ":~:text=revalorisation%20imm%C3%A9diate%20de%2030%20%25%20du%20point%20d%27indice",
+      "fragment": ":~:text=revalorisation%20imm%C3%A9diate%20de%2030%20%25%20du%20point%20d%27indice",
+      "empreinte": "fcaa023e4acdd8c5bed7d86fab134904a1d4fa903c29d03adc6224dab0193bf1",
+      "termes": ["immédiate", "indice", "point", "revalorisation"]
+    },
+    {
+      "fiche": "roussel-pompes-chaleur-2-millions",
+      "version": 1,
+      "repere": "Transition énergétique · Chauffage",
+      "ancreFiche": ":~:text=installer%202%20millions%20de%20pompes%20%C3%A0%20chaleur%20par%20an",
+      "fragment": ":~:text=installer%202%20millions%20de%20pompes%20%C3%A0%20chaleur%20par%20an",
+      "empreinte": "d5eeedc52fce0f6dc6c0f1ade984a901c079ed6512c1830c0ca8f1b5efa95289",
+      "termes": ["chaleur", "installer", "millions", "pompes"]
+    },
+    {
+      "fiche": "roussel-voitures-electriques-abordables",
+      "version": 1,
+      "repere": "Transition énergétique · Automobile",
+      "ancreFiche": ":~:text=la%20vente%20d%27un%20million%20de%20v%C3%A9hicules%20%C3%A9lectriques%20%C3%A0%20bas%20co%C3%BBt",
+      "fragment": ":~:text=la%20vente%20d%27un%20million%20de%20v%C3%A9hicules%20%C3%A9lectriques%20%C3%A0%20bas%20co%C3%BBt",
+      "empreinte": "978e34f92904a72e50e90c776baa7e732c5ed691a8496c8e13baa220fb981bb8",
+      "termes": ["bas", "coût", "million", "vente", "véhicules", "électriques"]
+    },
+    {
+      "fiche": "roussel-enqueter-bilan-canicule-2026",
+      "version": 1,
+      "repere": "Discours de l’université d’été du PCF, passage après l’hommage aux sapeurs-pompiers.",
+      "ancreFiche": ":~:text=il%20faut%20exiger%20une%20commission%20d%E2%80%99enqu%C3%AAte%20sur%20ces%20chiffres",
+      "fragment": ":~:text=il%20faut%20exiger%20une%20commission%20d%E2%80%99enqu%C3%AAte%20sur%20ces%20chiffres",
+      "empreinte": "25022a0794ed7eb7266aae3b1c6a3611b959f419d0bb553510e2a4b3944b81f6",
+      "termes": [
+        "bilan",
+        "catastrophique",
+        "cet",
+        "chiffres",
+        "commission",
+        "enquête",
+        "exiger",
+        "faut",
+        "oui",
+        "responsabilités",
+        "établir",
+        "été"
+      ]
+    },
+    {
+      "fiche": "roussel-soutenir-collectivites-climatiser-lieux-publics",
+      "version": 1,
+      "repere": "Passage présentant les mesures d’urgence climatiques à inscrire au budget.",
+      "ancreFiche": ":~:text=pour%20qu%E2%80%99elles%20puissent%20climatiser%20les%20lieux%20publics",
+      "fragment": ":~:text=pour%20qu%E2%80%99elles%20puissent%20climatiser%20les%20lieux%20publics",
+      "empreinte": "5559fbe8a30f1099de2213b3ac90349bbad33a24397ee56d61516315d6555a9c",
+      "termes": [
+        "climatiser",
+        "collectivités",
+        "lieux",
+        "ligne",
+        "massif",
+        "nous",
+        "première",
+        "publics",
+        "puissent",
+        "qui",
+        "sont",
+        "soutien",
+        "voulons"
+      ]
+    },
+    {
+      "fiche": "roussel-sanctionner-francais-installant-colonies-israeliennes",
+      "version": 1,
+      "repere": "Passage sur les actes que devrait prendre la France après la reconnaissance de l’État de Palestine.",
+      "ancreFiche": ":~:text=la%20France%20prenne%20rapidement%20des%20sanctions%20contre%20les%20ressortissants%20fran%C3%A7ais",
+      "fragment": ":~:text=la%20France%20prenne%20rapidement%20des%20sanctions%20contre%20les%20ressortissants%20fran%C3%A7ais",
+      "empreinte": "a9a73716551712c700cdc21a8aed3e6e319b0654cd133ea1abbc502ae2634756",
+      "termes": [
+        "contre",
+        "france",
+        "français",
+        "prenne",
+        "rapidement",
+        "ressortissants",
+        "sanctions"
+      ]
+    },
+    {
+      "fiche": "roussel-interdire-promotion-vente-installation-colonies-israeliennes",
+      "version": 1,
+      "repere": "Paragraphe qui suit la demande de sanctions contre les ressortissants français s’y installant.",
+      "ancreFiche": ":~:text=interdise%20toute%20promotion%2C%20commercialisation%20des%20projets",
+      "fragment": ":~:text=interdise%20toute%20promotion%2C%20commercialisation%20des%20projets",
+      "empreinte": "0adb9cb012ffa6c0e6b8ccef687db7e6a0e7b7f67166ddd10f01368081417d7c",
+      "termes": [
+        "commercialisation",
+        "interdise",
+        "projets",
+        "promotion",
+        "toute"
+      ]
+    },
+    {
+      "fiche": "roussel-poursuivre-crimes-guerre-sans-distinction-nationalite",
+      "version": 1,
+      "repere": "Dernier point formulé après les mesures visant les colonies et les importations.",
+      "ancreFiche": ":~:text=en%20demandant%20leur%20traduction%20devant%20les%20tribunaux",
+      "fragment": ":~:text=en%20demandant%20leur%20traduction%20devant%20les%20tribunaux",
+      "empreinte": "d166a2bc2da57cf3ca6d1de7c4ae8d2ae27ee2eee537e29c3ce8631b76e57aa7",
+      "termes": ["demandant", "devant", "traduction", "tribunaux"]
+    }
+  ]
+}

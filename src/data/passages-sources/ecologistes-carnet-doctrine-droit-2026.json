@@ -1,0 +1,81 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://lesecologistes.fr/document/54OshCYSGZbO3ChAF0xLG1/carnetdoctrine-etatdedroit-v2.pdf",
+  "sha256Original": "0dfd58217f365d349eb1f1e1e4149b67b61d0906b6175f33994b293f22b721c3",
+  "passages": [
+    {
+      "texte": "soumettre les pouvoirs exceptionnels à un contrôle parlementaire",
+      "repere": "Page 20 du PDF, partager le pouvoir pour prévenir sa confiscation.",
+      "fragment": "page=20"
+    },
+    {
+      "texte": "de confier au Conseil supérieur de la magistrature un pouvoir décisif sur les nominations et la discipline",
+      "repere": "Page 21 du PDF, garantir l’indépendance des contre-pouvoirs institutionnels.",
+      "fragment": "page=21"
+    },
+    {
+      "texte": "de prévention des conflits d’intérêts",
+      "repere": "Page 21 du PDF, garantir l’indépendance des contre-pouvoirs institutionnels.",
+      "fragment": "page=21"
+    },
+    {
+      "texte": "les atteintes les plus graves à la liberté associative",
+      "repere": "Page 32 du PDF, soutenir l’autonomie de l’espace public.",
+      "fragment": "page=32"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "tondelier-controle-pouvoirs-exceptionnels",
+      "version": 1,
+      "repere": "Page 20 du PDF, partager le pouvoir pour prévenir sa confiscation.",
+      "ancreFiche": "page=20",
+      "fragment": "page=20",
+      "empreinte": "6b3659d3b89cec6a3b60ec63e1fc427794cb60dd20e000c8a9bef4ecc5cb98a3",
+      "termes": [
+        "contrôle",
+        "exceptionnels",
+        "parlementaire",
+        "pouvoirs",
+        "soumettre"
+      ]
+    },
+    {
+      "fiche": "tondelier-constitution-interdiction-instructions-parquet",
+      "version": 1,
+      "repere": "Page 21 du PDF, garantir l’indépendance des contre-pouvoirs institutionnels.",
+      "ancreFiche": "page=21",
+      "fragment": "page=21",
+      "empreinte": "54f30b6f7247f7ba0c9ae0f29d0de27daee7d74a0e7cf6d89f83c850cf6dae40",
+      "termes": [
+        "confier",
+        "conseil",
+        "discipline",
+        "décisif",
+        "magistrature",
+        "nominations",
+        "pouvoir",
+        "supérieur"
+      ]
+    },
+    {
+      "fiche": "tondelier-nomination-mandats-autorites-independantes",
+      "version": 1,
+      "repere": "Page 21 du PDF, garantir l’indépendance des contre-pouvoirs institutionnels.",
+      "ancreFiche": "page=21",
+      "fragment": "page=21",
+      "empreinte": "8620fb3a7728f609f83de687858bdc8ef652b5f821be0868a529e0b10fdd9515",
+      "termes": ["conflits", "intérêts", "prévention"]
+    },
+    {
+      "fiche": "tondelier-controle-juridictionnel-liberte-associative",
+      "version": 1,
+      "repere": "Page 32 du PDF, soutenir l’autonomie de l’espace public.",
+      "ancreFiche": "page=32",
+      "fragment": "page=32",
+      "empreinte": "5add7cc306fa535be01374c776b14702fdae60dc89e0ceed773e13f7e8b3f1d9",
+      "termes": ["associative", "atteintes", "graves", "liberté"]
+    }
+  ]
+}

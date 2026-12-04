@@ -1,0 +1,88 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://republicains.fr/wp-content/uploads/2026/07/LR_IA.pdf",
+  "sha256Original": "6c96e249cd3b988e80cef214c16a264265e14604b902fdc4a93ab4926bda0375",
+  "passages": [
+    {
+      "texte": "Le refus d’une offre correspondant aux qualifications acquises entraînera la suspension des indemnités : l’exigence est la contrepartie de la protection.",
+      "repere": "Page 13, passage sur suspendre l’indemnisation en cas de refus d’une offre correspondant à la reconversion",
+      "fragment": "page=13"
+    },
+    {
+      "texte": "Pour piloter cette transition de la manière la plus fine, nous créerons un Observatoire de l’emploi face à l’IA .",
+      "repere": "Page 13, passage sur créer un observatoire de l’emploi face aux transformations liées à l’IA",
+      "fragment": "page=13"
+    },
+    {
+      "texte": "des ingénieurs, chercheurs et entrepreneurs de haut niveau",
+      "repere": "Page 14, passage sur délivrer un visa Talents Tech en quelques semaines",
+      "fragment": "page=14"
+    },
+    {
+      "texte": "une part de l’épargne longue",
+      "repere": "Page 18, passage sur réorienter une part de l’épargne longue vers le financement du capital des entreprises technologiques",
+      "fragment": "page=18"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "retailleau-lr-suspendre-indemnite-refus-offre-apres-reconversion",
+      "version": 1,
+      "repere": "Page 13, passage sur suspendre l’indemnisation en cas de refus d’une offre correspondant à la reconversion",
+      "ancreFiche": "page=13",
+      "fragment": "page=13",
+      "empreinte": "045dfe4ab36438dd3d1b49a7248b1708e118e8ddea5293125995e4c4d68ab365",
+      "termes": [
+        "acquises",
+        "contrepartie",
+        "correspondant",
+        "entraînera",
+        "exigence",
+        "indemnités",
+        "offre",
+        "protection",
+        "qualifications",
+        "refus",
+        "suspension"
+      ]
+    },
+    {
+      "fiche": "retailleau-lr-observatoire-emplois-ia-bassins",
+      "version": 1,
+      "repere": "Page 13, passage sur créer un observatoire de l’emploi face aux transformations liées à l’IA",
+      "ancreFiche": "page=13",
+      "fragment": "page=13",
+      "empreinte": "6ed6779c729473b61e08fc5abc13351f33fbb64e48cb19a81830fb75fab960d1",
+      "termes": [
+        "créerons",
+        "emploi",
+        "face",
+        "fine",
+        "manière",
+        "nous",
+        "observatoire",
+        "piloter",
+        "transition"
+      ]
+    },
+    {
+      "fiche": "retailleau-lr-visa-talents-tech-delais",
+      "version": 1,
+      "repere": "Page 14, passage sur délivrer un visa Talents Tech en quelques semaines",
+      "ancreFiche": "page=14",
+      "fragment": "page=14",
+      "empreinte": "31a85251ae5e65a6b6fbe71c3ff018bbd47c56dd0f204a26299770f4fca1f8b7",
+      "termes": ["chercheurs", "entrepreneurs", "haut", "ingénieurs", "niveau"]
+    },
+    {
+      "fiche": "retailleau-lr-epargne-longue-ia-bpifrance",
+      "version": 1,
+      "repere": "Page 18, passage sur réorienter une part de l’épargne longue vers le financement du capital des entreprises technologiques",
+      "ancreFiche": "page=18",
+      "fragment": "page=18",
+      "empreinte": "7d1be03677bffda6cd11ded4f680df19d7f41e7d0d8f73a1110bbb87d42f976e",
+      "termes": ["longue", "part", "épargne"]
+    }
+  ]
+}

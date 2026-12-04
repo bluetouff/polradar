@@ -1,0 +1,172 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.marinelepen.com/actualites/liberer-la-construction-au-grand-oral-de-la-construction-marine-le-pen-presente-son-plan-pour-le-logement",
+  "sha256Original": "2723c6a715382e55d71c557421d3b749a46d8d41b5c13d5e51774255640c481e",
+  "passages": [
+    {
+      "texte": "« On supprime la loi SRU, on supprime la loi ZAN, on supprime les contraintes du DPE » Marine Le Pen",
+      "repere": "La libération des contraintes",
+      "fragment": ":~:text=On%20supprime%20la%20loi%20SRU"
+    },
+    {
+      "texte": "mettre à disposition des constructeurs",
+      "repere": "Sections sur le foncier et les bureaux vacants",
+      "fragment": ":~:text=mettre%20%C3%A0%20disposition%20des%20constructeurs"
+    },
+    {
+      "texte": "Le DPE restera un outil d’information mais ne permettra plus d’interdire la location.",
+      "repere": "La libération des contraintes",
+      "fragment": ":~:text=Le%20DPE%20restera%20un%20outil%20d%E2%80%99information"
+    },
+    {
+      "texte": "Une ambition : 100 000 logements sociaux par an.",
+      "repere": "Le foncier, nerf de la guerre",
+      "fragment": ":~:text=100%20000%20logements%20sociaux%20par%20an"
+    },
+    {
+      "texte": "l’établissement d’un critère de localisation renforcé dans la commande publique : une mesure positive pour l’emploi et pour la planète ;",
+      "repere": "Concurrence déloyale, priorité aux entreprises locales",
+      "fragment": ":~:text=crit%C3%A8re%20de%20localisation%20renforc%C3%A9"
+    },
+    {
+      "texte": "un maximum de trois rangs de sous-traitance.",
+      "repere": "Concurrence déloyale, priorité aux entreprises locales",
+      "fragment": ":~:text=trois%20rangs%20de%20sous%2Dtraitance"
+    },
+    {
+      "texte": "l’embauche d’un étranger extracommunautaire",
+      "repere": "Concurrence déloyale, dernier paragraphe",
+      "fragment": ":~:text=l%E2%80%99embauche%20d%E2%80%99un%20%C3%A9tranger%20extracommunautaire"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "lepen-logement-sru",
+      "version": 4,
+      "repere": "La libération des contraintes",
+      "ancreFiche": ":~:text=On%20supprime%20la%20loi%20SRU",
+      "fragment": ":~:text=On%20supprime%20la%20loi%20SRU",
+      "empreinte": "b63db378c22fc836936d7f31eb3c1a417babb60e8feee38e0bfee2d9b0fd42af",
+      "termes": [
+        "contraintes",
+        "dpe",
+        "loi",
+        "marine",
+        "pen",
+        "sru",
+        "supprime",
+        "zan"
+      ]
+    },
+    {
+      "fiche": "lepen-logement-foncier-public",
+      "version": 4,
+      "repere": "Sections sur le foncier et les bureaux vacants",
+      "ancreFiche": ":~:text=mettre%20%C3%A0%20disposition%20des%20constructeurs",
+      "fragment": ":~:text=mettre%20%C3%A0%20disposition%20des%20constructeurs",
+      "empreinte": "d9e4ab154354887641a078291677c9f4f87ba9f6896d3390646b6fa040e34637",
+      "termes": ["constructeurs", "disposition", "mettre"]
+    },
+    {
+      "fiche": "lepen-logement-zan",
+      "version": 4,
+      "repere": "La libération des contraintes",
+      "ancreFiche": ":~:text=on%20supprime%20la%20loi%20ZAN",
+      "fragment": ":~:text=on%20supprime%20la%20loi%20ZAN",
+      "empreinte": "b63db378c22fc836936d7f31eb3c1a417babb60e8feee38e0bfee2d9b0fd42af",
+      "termes": [
+        "contraintes",
+        "dpe",
+        "loi",
+        "marine",
+        "pen",
+        "sru",
+        "supprime",
+        "zan"
+      ]
+    },
+    {
+      "fiche": "lepen-retirer-contraintes-fondees-sur-dpe",
+      "version": 2,
+      "repere": "La libération des contraintes",
+      "ancreFiche": ":~:text=Le%20DPE%20restera%20un%20outil%20d%E2%80%99information",
+      "fragment": ":~:text=Le%20DPE%20restera%20un%20outil%20d%E2%80%99information",
+      "empreinte": "a228885eb4fe2152e8778cf77b3b5bb73a8ec58bb57c88d5f12d5749e137f48d",
+      "termes": [
+        "dpe",
+        "information",
+        "interdire",
+        "location",
+        "mais",
+        "outil",
+        "permettra",
+        "restera"
+      ]
+    },
+    {
+      "fiche": "lepen-objectif-cent-mille-logements-sociaux",
+      "version": 1,
+      "repere": "Le foncier, nerf de la guerre",
+      "ancreFiche": ":~:text=100%20000%20logements%20sociaux%20par%20an",
+      "fragment": ":~:text=100%20000%20logements%20sociaux%20par%20an",
+      "empreinte": "127f2623fa639e7c34e62784c3c8c7431a94b8ba7ac1f53afcc2e7c30d49c508",
+      "termes": ["000", "100", "ambition", "logements", "sociaux"]
+    },
+    {
+      "fiche": "lepen-preference-locale-commande-publique",
+      "version": 1,
+      "repere": "Concurrence déloyale, priorité aux entreprises locales",
+      "ancreFiche": ":~:text=crit%C3%A8re%20de%20localisation%20renforc%C3%A9",
+      "fragment": ":~:text=crit%C3%A8re%20de%20localisation%20renforc%C3%A9",
+      "empreinte": "12bbf038e4c30ae3c67fe5c369c51b6ae10f0793728b614f9e87ab7af5cb390a",
+      "termes": [
+        "commande",
+        "critère",
+        "emploi",
+        "localisation",
+        "mesure",
+        "planète",
+        "positive",
+        "publique",
+        "renforcé",
+        "établissement"
+      ]
+    },
+    {
+      "fiche": "lepen-trois-rangs-sous-traitance",
+      "version": 1,
+      "repere": "Concurrence déloyale, priorité aux entreprises locales",
+      "ancreFiche": ":~:text=trois%20rangs%20de%20sous%2Dtraitance",
+      "fragment": ":~:text=trois%20rangs%20de%20sous%2Dtraitance",
+      "empreinte": "b8f5eb5fc6b99f8f7cdc17fd74b71f72575dfed640a2ae67eccc7214eb14d33a",
+      "termes": ["maximum", "rangs", "sous", "traitance", "trois"]
+    },
+    {
+      "fiche": "lepen-controles-detachement-travail-illegal",
+      "version": 1,
+      "repere": "Concurrence déloyale, priorité aux entreprises locales",
+      "ancreFiche": ":~:text=contre%20le%20travail%20d%C3%A9tach%C3%A9%20abusif",
+      "fragment": ":~:text=contre%20le%20travail%20d%C3%A9tach%C3%A9%20abusif",
+      "empreinte": "33f676f269bcfeb90dea59e0982964d77f2329a18d9a78461f506f7e3dd5597a",
+      "termes": [
+        "abusif",
+        "contre",
+        "contrôles",
+        "détaché",
+        "illégal",
+        "réels",
+        "travail"
+      ]
+    },
+    {
+      "fiche": "lepen-taxe-embauche-extracommunautaires",
+      "version": 2,
+      "repere": "Concurrence déloyale, dernier paragraphe",
+      "ancreFiche": ":~:text=l%E2%80%99embauche%20d%E2%80%99un%20%C3%A9tranger%20extracommunautaire",
+      "fragment": ":~:text=l%E2%80%99embauche%20d%E2%80%99un%20%C3%A9tranger%20extracommunautaire",
+      "empreinte": "b5b96813b29f41c02964729d4a63cfa02e6212f274a2de49830719ca40a47d94",
+      "termes": ["embauche", "extracommunautaire", "étranger"]
+    }
+  ]
+}

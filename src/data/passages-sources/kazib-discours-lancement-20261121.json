@@ -1,0 +1,66 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.revolutionpermanente.fr/Vaincre-le-grand-patronat-ou-capituler-Anasse-Kazib-presente-sa-candidature-au-meeting-de-RP",
+  "sha256Original": "9b8cf8267e9c7f5d816470aaf3c24b45871abc7c0a3a6e181bad14168cf88384",
+  "passages": [
+    {
+      "texte": "Il faut exproprier les grandes banques et assurances, pour créer un monopole public du crédit, sous contrôle des travailleuses et travailleurs.",
+      "repere": "Discours d’Anasse Kazib, passage sur les banques et les assurances.",
+      "fragment": ":~:text=pour%20cr%C3%A9er%20un%20monopole%20public%20du%20cr%C3%A9dit"
+    },
+    {
+      "texte": "les kilomètres carrés de bureau inutilisés",
+      "repere": "Discours d’Anasse Kazib, passage sur les logements vides et les bureaux inutilisés.",
+      "fragment": ":~:text=les%20kilom%C3%A8tres%20carr%C3%A9s%20de%20bureau%20inutilis%C3%A9s"
+    },
+    {
+      "texte": "union des travailleurs et des peuples",
+      "repere": "Passage après les exemples de mobilisations en Italie, en Espagne et en Allemagne.",
+      "fragment": ":~:text=union%20des%20travailleurs%20et%20des%20peuples"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "kazib-monopole-public-credit-controle-travailleurs",
+      "version": 1,
+      "repere": "Discours d’Anasse Kazib, passage sur les banques et les assurances.",
+      "ancreFiche": ":~:text=pour%20cr%C3%A9er%20un%20monopole%20public%20du%20cr%C3%A9dit",
+      "fragment": ":~:text=pour%20cr%C3%A9er%20un%20monopole%20public%20du%20cr%C3%A9dit",
+      "empreinte": "1d9c847ebe805c68f37826e6a4552e8588c10a148377227e346c282ad3929ce2",
+      "termes": [
+        "assurances",
+        "banques",
+        "contrôle",
+        "crédit",
+        "créer",
+        "exproprier",
+        "faut",
+        "grandes",
+        "monopole",
+        "public",
+        "sous",
+        "travailleurs",
+        "travailleuses"
+      ]
+    },
+    {
+      "fiche": "kazib-mobiliser-bureaux-inutilises-logement",
+      "version": 1,
+      "repere": "Discours d’Anasse Kazib, passage sur les logements vides et les bureaux inutilisés.",
+      "ancreFiche": ":~:text=les%20kilom%C3%A8tres%20carr%C3%A9s%20de%20bureau%20inutilis%C3%A9s",
+      "fragment": ":~:text=les%20kilom%C3%A8tres%20carr%C3%A9s%20de%20bureau%20inutilis%C3%A9s",
+      "empreinte": "b33837b967c6db59301ae6871a70ade4c308556f1aea5940a6ede354641cce31",
+      "termes": ["bureau", "carrés", "inutilisés", "kilomètres"]
+    },
+    {
+      "fiche": "kazib-complement-union-europeenne-des-travailleurs",
+      "version": 1,
+      "repere": "Passage après les exemples de mobilisations en Italie, en Espagne et en Allemagne.",
+      "ancreFiche": "",
+      "fragment": ":~:text=union%20des%20travailleurs%20et%20des%20peuples",
+      "empreinte": "6861d6592ecb2ecc33579a60670e57818ac12b7b27ef89db9a90a127e68aa8ce",
+      "termes": ["peuples", "travailleurs", "union"]
+    }
+  ]
+}

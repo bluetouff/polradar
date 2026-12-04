@@ -1,0 +1,38 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.npolony.fr/projet/medecin",
+  "sha256Original": "0e65038574e182f0cf31ce45239bf25bc130f900c6bd7a69e4c75a7e3088d387",
+  "passages": [
+    {
+      "texte": "« en créant ou labellisant 500 maisons de santé »",
+      "repere": "500 maisons de santé · vidéo à 1:59",
+      "fragment": ":~:text=en%20cr%C3%A9ant%20ou%20labellisant%20500%20maisons%20de%20sant%C3%A9"
+    },
+    {
+      "texte": "« mieux orienter les soins non urgents »",
+      "repere": "Redonner de l’air à l’hôpital public · vidéo à 2:04",
+      "fragment": ":~:text=mieux%20orienter%20les%20soins%20non%20urgents"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "polony-projet-creer-labelliser-500-maisons-sante",
+      "version": 1,
+      "repere": "500 maisons de santé · vidéo à 1:59",
+      "ancreFiche": ":~:text=en%20cr%C3%A9ant%20ou%20labellisant%20500%20maisons%20de%20sant%C3%A9",
+      "fragment": ":~:text=en%20cr%C3%A9ant%20ou%20labellisant%20500%20maisons%20de%20sant%C3%A9",
+      "empreinte": "1ce0a3543e5ce7ea45e2063a152607a46e057977188135d3e680f13e1722dd15",
+      "termes": ["500", "créant", "labellisant", "maisons", "santé"]
+    },
+    {
+      "fiche": "polony-projet-reorienter-soins-non-urgents-hopital",
+      "version": 1,
+      "repere": "Redonner de l’air à l’hôpital public · vidéo à 2:04",
+      "ancreFiche": ":~:text=mieux%20orienter%20les%20soins%20non%20urgents",
+      "fragment": ":~:text=mieux%20orienter%20les%20soins%20non%20urgents",
+      "empreinte": "617350aea8e2cdceef756a86690e701bc0eacd2db200dc9b2a39cf29c343baff",
+      "termes": ["mieux", "non", "orienter", "soins", "urgents"]
+    }
+  ]
+}

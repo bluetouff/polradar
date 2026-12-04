@@ -1,0 +1,51 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://parti-equinoxe.fr/programme-2027/une-competence-un-echelon-un-budget/",
+  "sha256Original": "ad55bdaaa038c403d1f9c6afe7439efc0f554b97b7d628f8175ff1ca82f83944",
+  "passages": [
+    {
+      "texte": "Les communes s’associent désormais librement",
+      "repere": "« Nos propositions », intercommunalité par convention volontaire.",
+      "fragment": ":~:text=Les%20communes%20s%E2%80%99associent%20d%C3%A9sormais%20librement"
+    },
+    {
+      "texte": "Dans chaque pays, une chambre des élus réunit toutes les communes et vote les textes qui les touchent directement.",
+      "repere": "« Nos propositions », participation des communes à la chambre des élus.",
+      "fragment": ":~:text=Dans%20chaque%20pays%2C%20une%20chambre%20des%20%C3%A9lus"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "equinoxe-detail-conventions-libres-communes",
+      "version": 1,
+      "repere": "« Nos propositions », intercommunalité par convention volontaire.",
+      "ancreFiche": ":~:text=Les%20communes%20s%E2%80%99associent%20d%C3%A9sormais%20librement",
+      "fragment": ":~:text=Les%20communes%20s%E2%80%99associent%20d%C3%A9sormais%20librement",
+      "empreinte": "27cdf018b3afd0e8c9132f9e62aa44bbc91ce0cfbc62e4756ca805410c41e38b",
+      "termes": ["associent", "communes", "désormais", "librement"]
+    },
+    {
+      "fiche": "equinoxe-detail-chambre-communes-pays",
+      "version": 1,
+      "repere": "« Nos propositions », participation des communes à la chambre des élus.",
+      "ancreFiche": ":~:text=Dans%20chaque%20pays%2C%20une%20chambre%20des%20%C3%A9lus",
+      "fragment": ":~:text=Dans%20chaque%20pays%2C%20une%20chambre%20des%20%C3%A9lus",
+      "empreinte": "4e7af7c1571e124f127851a7b4ff2529cbeb8c6ea6c5257a9bff060f49c7e62f",
+      "termes": [
+        "chambre",
+        "chaque",
+        "communes",
+        "directement",
+        "pays",
+        "qui",
+        "réunit",
+        "textes",
+        "touchent",
+        "toutes",
+        "vote",
+        "élus"
+      ]
+    }
+  ]
+}

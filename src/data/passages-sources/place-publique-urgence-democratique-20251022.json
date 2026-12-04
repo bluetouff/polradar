@@ -1,0 +1,101 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://place-publique.eu/posts/1TRzmUsMmCenB0fdfA1G1d/etat-d-urgence-democratique-changeons-enfin-les-regles-du-jeu",
+  "sha256Original": "0ea8cdba5bb0c6f7ba87e94110d649a8038035128944d5d7a8785607d7faa2f6",
+  "passages": [
+    {
+      "texte": "généraliser l’inscription automatique sur les listes électorales",
+      "repere": "Nos propositions concrètes, point 2 consacré aux citoyens, troisième puce, sur l’inscription électorale.",
+      "fragment": ":~:text=g%C3%A9n%C3%A9raliser%20l%E2%80%99inscription%20automatique%20sur%20les%20listes%20%C3%A9lectorales"
+    },
+    {
+      "texte": "une loi pluriannuelle des finances locales",
+      "repere": "Nos propositions concrètes, point 2 consacré aux citoyens, quatrième puce, sur les finances locales.",
+      "fragment": ":~:text=une%20loi%20pluriannuelle%20des%20finances%20locales"
+    },
+    {
+      "texte": "Renforcer le contrôle du Parlement sur l’action gouvernementale : transparence sur les décrets d’application, évaluation rigoureuse du budget, droit d’enquête élargi…",
+      "repere": "Nos propositions concrètes, point 1 consacré aux institutions, deuxième puce, sur le contrôle parlementaire.",
+      "fragment": ":~:text=transparence%20sur%20les%20d%C3%A9crets%20d%E2%80%99application"
+    },
+    {
+      "texte": "Ouvrir le droit de vote à 16 ans",
+      "repere": "Nos propositions concrètes. Point 2, troisième puce sur le corps électoral local et l’inscription électorale.",
+      "fragment": ":~:text=Ouvrir%20le%20droit%20de%20vote%20%C3%A0%2016%20ans"
+    },
+    {
+      "texte": "le pouvoir d’imposition des collectivités",
+      "repere": "Nos propositions concrètes. Point 2, quatrième puce sur la démocratie locale.",
+      "fragment": ":~:text=le%20pouvoir%20d%E2%80%99imposition%20des%20collectivit%C3%A9s"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "place-publique-inscrire-automatiquement-electeurs",
+      "version": 1,
+      "repere": "Nos propositions concrètes, point 2 consacré aux citoyens, troisième puce, sur l’inscription électorale.",
+      "ancreFiche": ":~:text=g%C3%A9n%C3%A9raliser%20l%E2%80%99inscription%20automatique%20sur%20les%20listes%20%C3%A9lectorales",
+      "fragment": ":~:text=g%C3%A9n%C3%A9raliser%20l%E2%80%99inscription%20automatique%20sur%20les%20listes%20%C3%A9lectorales",
+      "empreinte": "2dc12fa278ba81da841ae99a3a4dedb5f4404d51bba3982c4ede555792223ea2",
+      "termes": [
+        "automatique",
+        "généraliser",
+        "inscription",
+        "listes",
+        "électorales"
+      ]
+    },
+    {
+      "fiche": "place-publique-loi-pluriannuelle-finances-locales",
+      "version": 1,
+      "repere": "Nos propositions concrètes, point 2 consacré aux citoyens, quatrième puce, sur les finances locales.",
+      "ancreFiche": ":~:text=une%20loi%20pluriannuelle%20des%20finances%20locales",
+      "fragment": ":~:text=une%20loi%20pluriannuelle%20des%20finances%20locales",
+      "empreinte": "038e976c10edbc0d5ba72fb9ecb32270f231afec7df3c1d05117c3e26f819b72",
+      "termes": ["finances", "locales", "loi", "pluriannuelle"]
+    },
+    {
+      "fiche": "place-publique-renforcer-controle-parlement-application-lois-et-budget",
+      "version": 1,
+      "repere": "Nos propositions concrètes, point 1 consacré aux institutions, deuxième puce, sur le contrôle parlementaire.",
+      "ancreFiche": ":~:text=transparence%20sur%20les%20d%C3%A9crets%20d%E2%80%99application",
+      "fragment": ":~:text=transparence%20sur%20les%20d%C3%A9crets%20d%E2%80%99application",
+      "empreinte": "fe964ac29a40dc90ac80ecf76c1ff263359b6a80cc127bfa1deb15de70d7a0f6",
+      "termes": [
+        "action",
+        "application",
+        "budget",
+        "contrôle",
+        "droit",
+        "décrets",
+        "enquête",
+        "gouvernementale",
+        "parlement",
+        "renforcer",
+        "rigoureuse",
+        "transparence",
+        "élargi",
+        "évaluation"
+      ]
+    },
+    {
+      "fiche": "place-publique-ouvrir-vote-local-a-16-ans",
+      "version": 1,
+      "repere": "Nos propositions concrètes. Point 2, troisième puce sur le corps électoral local et l’inscription électorale.",
+      "ancreFiche": "",
+      "fragment": ":~:text=Ouvrir%20le%20droit%20de%20vote%20%C3%A0%2016%20ans",
+      "empreinte": "0325099528d0e45b67597e2ea672c809ddfa48f91ed7ccaa438e563a50bcb37e",
+      "termes": ["ans", "droit", "ouvrir", "vote"]
+    },
+    {
+      "fiche": "place-publique-renforcer-pouvoir-imposition-collectivites",
+      "version": 1,
+      "repere": "Nos propositions concrètes. Point 2, quatrième puce sur la démocratie locale.",
+      "ancreFiche": "",
+      "fragment": ":~:text=le%20pouvoir%20d%E2%80%99imposition%20des%20collectivit%C3%A9s",
+      "empreinte": "48e134b2dbc601cff3731b94e0a71735226a17c7472d68336edfa9fad1cc8518",
+      "termes": ["collectivités", "imposition", "pouvoir"]
+    }
+  ]
+}

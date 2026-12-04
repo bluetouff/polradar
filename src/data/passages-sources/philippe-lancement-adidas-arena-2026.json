@@ -1,0 +1,47 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.edouardphilippe.fr/actualites/grand-meeting-edouard-philippe-adidas-arena",
+  "sha256Original": "9c9de588092d66ddcb1784573da1dfe03ec3b6dd48cf37c76eae6f3e70e1376c",
+  "passages": [
+    {
+      "texte": "construire une souveraineté européenne intégrale",
+      "repere": "Passage du discours sur l’Europe politique et la souveraineté européenne.",
+      "fragment": ":~:text=construire%20une%20souverainet%C3%A9%20europ%C3%A9enne%20int%C3%A9grale"
+    },
+    {
+      "texte": "les mêmes exigences environnementales que celles qui pèsent sur nos producteurs",
+      "repere": "Passage sur l’adaptation au changement climatique et les échanges commerciaux.",
+      "fragment": ":~:text=les%20m%C3%AAmes%20exigences%20environnementales%20que%20celles%20qui%20p%C3%A8sent%20sur%20nos%20producteurs"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "philippe-approfondir-cooperation-ue-domaines-strategiques",
+      "version": 1,
+      "repere": "Passage du discours sur l’Europe politique et la souveraineté européenne.",
+      "ancreFiche": ":~:text=construire%20une%20souverainet%C3%A9%20europ%C3%A9enne%20int%C3%A9grale",
+      "fragment": ":~:text=construire%20une%20souverainet%C3%A9%20europ%C3%A9enne%20int%C3%A9grale",
+      "empreinte": "0c2bbeb40aa9cdc965d7a3ec1ca7d2abcc7d1f47e9025021833a8c1ed30d575d",
+      "termes": ["construire", "européenne", "intégrale", "souveraineté"]
+    },
+    {
+      "fiche": "philippe-exigences-environnementales-importations",
+      "version": 1,
+      "repere": "Passage sur l’adaptation au changement climatique et les échanges commerciaux.",
+      "ancreFiche": ":~:text=les%20m%C3%AAmes%20exigences%20environnementales%20que%20celles%20qui%20p%C3%A8sent%20sur%20nos%20producteurs",
+      "fragment": ":~:text=les%20m%C3%AAmes%20exigences%20environnementales%20que%20celles%20qui%20p%C3%A8sent%20sur%20nos%20producteurs",
+      "empreinte": "5f2abc72d9ac2946d6238d78c3ac3f5d66e5c300a348ab719d2a5d7da066813e",
+      "termes": [
+        "celles",
+        "environnementales",
+        "exigences",
+        "mêmes",
+        "nos",
+        "producteurs",
+        "pèsent",
+        "qui"
+      ]
+    }
+  ]
+}
