@@ -44,6 +44,13 @@ const filterControls = [
 ];
 const saveButton = document.querySelector<HTMLButtonElement>('#search-save')!;
 const answer = documentaryAnswer();
+const passagesButton =
+  form.querySelector<HTMLButtonElement>('#search-passages')!;
+passagesButton.addEventListener('click', () => {
+  const query = queryInput.value.trim();
+  if (query) void answer.lookup(query, true, { mode: 'recherche' });
+  else queryInput.focus();
+});
 const handoff = takeSearchHandoff();
 const localQuery = new URLSearchParams(location.hash.slice(1))
   .get('q-local')
@@ -73,6 +80,7 @@ function clearFilters(controls: ReturnType<typeof activeFilters>) {
   queryInput.focus();
 }
 function renderFilters() {
+  passagesButton.hidden = activeFilters().length > 0;
   const chips = activeFilters().map((control) => {
     const label =
       control instanceof HTMLSelectElement

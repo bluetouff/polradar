@@ -100,7 +100,7 @@ const { record } = Astro.props;
                 </p>
               </div>
               <BallotChart ballot={ballot} />
-              <div class="vote-context">
+              <div class="vote-context" data-search-body>
                 <span>
                   {ballot.link.relation === 'texte-plus-large'
                     ? 'Portée plus large'

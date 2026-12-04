@@ -190,7 +190,12 @@ const checkLabels = {
   {q.id === 'fiscalite-csg-salaires' && <CSGPaie />}
   {territory && <DossierTerritoire mode={territory} />}
   {collectiveReadings.length > 0 && (
-    <section class="q-answer" aria-labelledby="projet-coalition">
+    <section
+      class="q-answer"
+      aria-labelledby="projet-coalition"
+      data-search-body
+      id="lecture-projet-coalition"
+    >
       <header>
         <h2 id="projet-coalition">{coalitionProjectLabel}</h2>
       </header>

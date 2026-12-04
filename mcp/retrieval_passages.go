@@ -1,0 +1,174 @@
+package main
+
+import (
+	"bufio"
+	"bytes"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"io"
+	"os"
+	"path/filepath"
+	"slices"
+	"strings"
+)
+
+// An excerpt and its attribution travel together, including in compact answers.
+type documentPassage struct {
+	Nature     string       `json:"nature"`
+	Text       string       `json:"texte"`
+	Source     answerSource `json:"source"`
+	References []answerLink `json:"references,omitempty"`
+}
+
+func passageFile(path, want string, limit int64) ([]byte, error) {
+	raw, err := hex.DecodeString(want)
+	if err != nil || len(raw) != sha256.Size {
+		return nil, invalidCorpus
+	}
+	info, err := os.Lstat(path)
+	if err != nil || !info.Mode().IsRegular() || info.Size() <= 0 || info.Size() > limit {
+		return nil, invalidCorpus
+	}
+	file, err := os.Open(path)
+	if err != nil {
+		return nil, invalidCorpus
+	}
+	defer file.Close()
+	data, err := io.ReadAll(io.LimitReader(file, limit+1))
+	hash := sha256.Sum256(data)
+	if err != nil || int64(len(data)) != info.Size() || !bytes.Equal(hash[:], raw) {
+		return nil, invalidCorpus
+	}
+	return data, nil
+}
+
+func (c *snapshot) addPublishedPassages(index *retrievalIndex) error {
+	if c.passagesDigest == "" {
+		return nil
+	} // Earlier editions predate the passage export.
+	dir := filepath.Join(c.root, "api", "passages")
+	data, err := passageFile(filepath.Join(dir, "catalogue.json"), c.passagesDigest, 64<<10)
+	if err != nil {
+		return err
+	}
+	var manifest struct {
+		Version, Passages int
+		Lots              []string
+		TextesIntegraux   map[string]struct{ Licence, SHA256Original string }
+	}
+	if json.Unmarshal(data, &manifest) != nil || manifest.Version != 1 || len(manifest.Lots) > 512 || manifest.Passages < 0 || manifest.Passages > 100_000-len(index.items) {
+		return invalidCorpus
+	}
+	count := 0
+	seen := map[string]bool{}
+	for _, digest := range manifest.Lots {
+		if len(digest) != 64 || seen[digest] {
+			return invalidCorpus
+		}
+		seen[digest] = true
+		data, err := passageFile(filepath.Join(dir, digest+".txt"), digest, 512<<10)
+		if err != nil {
+			return err
+		}
+		scan := bufio.NewScanner(bytes.NewReader(data))
+		for scan.Scan() {
+			var row struct {
+				Parent, Nature, Texte, Repere, URL, Document string
+				Archive                                      bool
+				References                                   []struct{ Document, URL string }
+			}
+			if json.Unmarshal(scan.Bytes(), &row) != nil {
+				return invalidCorpus
+			}
+			id, ok := index.publicIDs[row.Parent]
+			if !ok || row.Texte == "" || row.Repere == "" || row.Document == "" || answerDocumentURL(row.URL) == "" ||
+				row.Nature != "texte-editorial" && row.Nature != "citation-originale" || row.Nature == "texte-editorial" && answerPageURL(row.URL) == "" ||
+				count >= manifest.Passages {
+				return invalidCorpus
+			}
+			parent := index.items[id].item
+			item := newAnswerItem(row.Parent, parent.Title, parent.URL)
+			sourceID := row.Parent
+			if original, ok := strings.CutPrefix(row.Parent, "source-"); ok {
+				ref, exists := c.bySource[original]
+				if !exists || strings.SplitN(ref.URL, "#", 2)[0] != strings.SplitN(row.URL, "#", 2)[0] {
+					return invalidCorpus
+				}
+				sourceID = original
+				index.items[id].item.Content = "extraits"
+			}
+			source := answerSource{ID: sourceID, Document: row.Document, URL: row.URL, Passage: row.Repere}
+			item.Person, item.Author, item.Status = parent.Person, parent.Author, parent.Status
+			if row.Archive {
+				item.Status = "archive"
+			}
+			if row.Nature == "texte-editorial" {
+				item.Date, item.Kind = parent.Date, parent.Kind
+			}
+			item.Passage = &documentPassage{Nature: row.Nature, Text: row.Texte, Source: source}
+			for _, ref := range row.References {
+				if ref.Document == "" || answerDocumentURL(ref.URL) == "" {
+					return invalidCorpus
+				}
+				item.Passage.References = append(item.Passage.References, answerLink{ref.Document, ref.URL})
+			}
+			item.addSource(source)
+			index.add(retrievalItem{collection: "passages", item: item, text: c.people[item.Person].Name})
+			count++
+		}
+		if scan.Err() != nil {
+			return invalidCorpus
+		}
+	}
+	if count != manifest.Passages {
+		return invalidCorpus
+	}
+	for key, doc := range manifest.TextesIntegraux {
+		id, ok := index.publicIDs["source-"+key]
+		digest, err := hex.DecodeString(doc.SHA256Original)
+		if !ok || index.items[id].item.Content != "extraits" || err != nil || len(digest) != sha256.Size || answerDocumentURL(doc.Licence) == "" {
+			return invalidCorpus
+		}
+		index.items[id].item.Content = "texte-integral"
+	}
+	return nil
+}
+
+// Score the original, untruncated field values. An editorial field is linked to
+// the original only when its attribution was explicitly recorded by the editor.
+func (c *snapshot) measurePassage(item answerItem, m measure, query string) *documentPassage {
+	terms := tokenSet(retrievalTerms(query))
+	preferred := requestedFicheFields(query)
+	type field struct {
+		key, label string
+		value      *string
+	}
+	fields := []field{{"description", "Présentation", &m.Description}, {"beneficiaries", "Bénéficiaires", m.Beneficiaries}, {"timing", "Calendrier", m.Timing}, {"financing", "Financement", m.Financing}}
+	var result *documentPassage
+	best := -1
+	for _, f := range fields {
+		if f.value == nil || strings.TrimSpace(*f.value) == "" {
+			continue
+		}
+		score := 0
+		for word := range tokenSet(retrievalTerms(*f.value)) {
+			if terms[word] {
+				score++
+			}
+		}
+		if slices.ContainsFunc(preferred, func(w measureField) bool { return w.key == f.key }) {
+			score += len(terms) + 1
+		}
+		if score <= best {
+			continue
+		}
+		source := c.measureFieldSource(m, f.key)
+		if source.ID == "" {
+			source = editorialMeasureSource(item)
+			source.Passage = f.label
+		}
+		result, best = &documentPassage{Nature: "texte-editorial", Text: *f.value, Source: source}, score
+	}
+	return result
+}

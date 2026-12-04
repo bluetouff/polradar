@@ -55,13 +55,14 @@ func (c *snapshot) appendRetrievalProgrammeItems(emit func(retrievalItem)) {
 		item.Facts = slices.DeleteFunc(item.Facts, func(fact answerFact) bool {
 			return answerFactURL(fact, item.Sources) == ""
 		})
-		text := []string{person.Name, m.Edition, item.Status}
+		text := []string{person.Name, m.Edition, item.Status, m.Description}
 		for _, field := range []*string{m.Beneficiaries, m.Timing, m.Financing} {
 			if field != nil {
 				text = append(text, *field)
 			}
 		}
 		for _, ref := range m.SourceRefs {
+			text = append(text, ref.Locator)
 			associate(ref.SourceID, person.ID, collection != "archives")
 			if ref.Fact != nil && ref.Fact.Subject != "" && slices.ContainsFunc(item.Facts, func(fact answerFact) bool {
 				return fact.SourceID == ref.SourceID && fact.Label == ref.Fact.Label && fact.Value == ref.Fact.Value
@@ -72,7 +73,7 @@ func (c *snapshot) appendRetrievalProgrammeItems(emit func(retrievalItem)) {
 		for _, fact := range item.Facts {
 			text = append(text, fact.Value, fact.Unit, fact.Basis)
 		}
-		emit(retrievalItem{collection: collection, item: item, text: answerText(strings.Join(text, " "), retrievalProgrammeTextLimit), recipe: "mesure",
+		emit(retrievalItem{collection: collection, item: item, text: strings.Join(text, " "), recipe: "mesure",
 			selectFacts: func(query retrievalQuery, item answerItem) answerItem {
 				return c.selectRetrievalProgrammeFacts(query, item, c.Measures[i])
 			}})
@@ -124,6 +125,7 @@ func (c *snapshot) appendRetrievalProgrammeItems(emit func(retrievalItem)) {
 			link = retrievalProgrammeDocument{candidate: person.ID, current: person.WithdrawnOn == ""}
 		}
 		item := newAnswerItem(source.ID, source.Title, site+"/documents/")
+		item.Content = "notice-seule"
 		item.Author = author
 		item.addSource(c.answerCitation(reference{SourceID: source.ID, Locator: locator}))
 		if len(item.Sources) == 0 {
@@ -146,6 +148,7 @@ func (c *snapshot) appendRetrievalProgrammeItems(emit func(retrievalItem)) {
 }
 
 func (c *snapshot) selectRetrievalProgrammeFacts(query retrievalQuery, item answerItem, m measure) answerItem {
+	item.Passage = c.measurePassage(item, m, query.topic)
 	item.Facts = slices.DeleteFunc(slices.Clone(item.Facts), func(fact answerFact) bool {
 		return !query.matchesFactDate(item, fact)
 	})

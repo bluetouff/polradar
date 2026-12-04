@@ -116,6 +116,13 @@ const schemas = {
             'Recherche de pièces par mots ou identifiant du catalogue public.',
         },
         format: { type: 'string', enum: ['court', 'dossier'] },
+        offset: {
+          type: 'integer',
+          minimum: 0,
+          maximum: 100000,
+          description:
+            'Suite de la recherche dans la révision indiquée par expectedRevision.',
+        },
         expectedRevision: revisionFilter.schema,
       },
       ['question'],
@@ -210,6 +217,7 @@ const schemas = {
             'financement',
             'historique',
             'inconnue',
+            'recherche',
             'juridique',
             'proposition',
             'scrutin',
@@ -228,6 +236,8 @@ const schemas = {
             perimetre: str,
             total: nextOffset,
             limite: count,
+            suivant: count,
+            candidaturesSansResultatAttribue: array(str),
             url,
             comparaison: ref('CouvertureComparaisonDocumentaire'),
           },
@@ -243,6 +253,22 @@ const schemas = {
               candidatureAssociee: str,
               titre: str,
               resume: str,
+              contenuDisponible: {
+                ...str,
+                enum: ['extraits', 'texte-integral', 'notice-seule'],
+              },
+              passageIndexe: object(
+                {
+                  nature: {
+                    ...str,
+                    enum: ['texte-editorial', 'citation-originale'],
+                  },
+                  texte: str,
+                  source: ref('PreuveDocumentaire'),
+                  references: array(answerLink),
+                },
+                ['nature', 'texte', 'source'],
+              ),
               auteur: str,
               statut: str,
               date,

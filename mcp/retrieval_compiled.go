@@ -21,20 +21,21 @@ import (
 const (
 	compiledRetrievalPath = "api/index-preuves.txt"
 	// Bump the format when changing the corpus-to-postings or recipe rules.
-	compiledRetrievalVersion  = 2
+	compiledRetrievalVersion  = 3
 	compiledRetrievalLimit    = 10 << 20 // Also fits the existing static archive reader.
 	compiledRetrievalExpanded = 32 << 20
 	compiledRetrievalLine     = 1 << 20
 )
 
 type compiledRetrievalHeader struct {
-	Version int    `json:"version"`
-	Site    string `json:"site"`
-	Corpus  string `json:"corpus"`
-	Search  string `json:"recherche,omitempty"`
-	Lexicon string `json:"lexicon"`
-	Items   int    `json:"items"`
-	Terms   int    `json:"terms"`
+	Version  int    `json:"version"`
+	Site     string `json:"site"`
+	Corpus   string `json:"corpus"`
+	Search   string `json:"recherche,omitempty"`
+	Passages string `json:"passages,omitempty"`
+	Lexicon  string `json:"lexicon"`
+	Items    int    `json:"items"`
+	Terms    int    `json:"terms"`
 }
 
 type compiledRetrievalItem struct {
@@ -87,7 +88,7 @@ func unpackRetrievalPostings(packed []byte, count int) ([]uint32, error) {
 
 func (c *snapshot) writeCompiledRetrieval(w io.Writer, index retrievalIndex) error {
 	encoder := json.NewEncoder(w)
-	if err := encoder.Encode(compiledRetrievalHeader{compiledRetrievalVersion, c.commit, c.corpusDigest, c.publicSearchDigest,
+	if err := encoder.Encode(compiledRetrievalHeader{compiledRetrievalVersion, c.commit, c.corpusDigest, c.publicSearchDigest, c.passagesDigest,
 		retrievalLexiconDigest(), len(index.items), len(index.postings)}); err != nil {
 		return err
 	}
@@ -145,7 +146,7 @@ func (c *snapshot) readCompiledRetrievalIndex() (retrievalIndex, error) {
 	scan.Buffer(make([]byte, 16<<10), compiledRetrievalLine)
 	read := func(value any) bool { return scan.Scan() && json.Unmarshal(scan.Bytes(), value) == nil }
 	var header compiledRetrievalHeader
-	if !read(&header) || header.Version != compiledRetrievalVersion || header.Site != c.commit || header.Corpus != c.corpusDigest || header.Search != c.publicSearchDigest ||
+	if !read(&header) || header.Version != compiledRetrievalVersion || header.Site != c.commit || header.Corpus != c.corpusDigest || header.Search != c.publicSearchDigest || header.Passages != c.passagesDigest ||
 		header.Lexicon != retrievalLexiconDigest() || header.Items <= 0 || header.Items > 100_000 || header.Terms <= 0 || header.Terms > 300_000 {
 		return retrievalIndex{}, invalidCorpus
 	}

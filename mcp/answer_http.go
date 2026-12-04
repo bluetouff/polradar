@@ -45,10 +45,18 @@ func decodeAnswerArgs(body []byte) (answerArgs, error) {
 	for decoder.More() {
 		token, err := decoder.Token()
 		key, ok := token.(string)
-		if err != nil || !ok || fields[key] || key != "question" && key != "expectedRevision" && key != "format" && key != "mode" {
+		if err != nil || !ok || fields[key] || key != "question" && key != "expectedRevision" && key != "format" && key != "mode" && key != "offset" {
 			return args, errFilter
 		}
 		fields[key] = true
+		if key == "offset" {
+			var offset *int
+			if err := decoder.Decode(&offset); err != nil || offset == nil {
+				return args, errFilter
+			}
+			args.Offset = *offset
+			continue
+		}
 		token, err = decoder.Token()
 		value, ok := token.(string)
 		if err != nil || !ok {

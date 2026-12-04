@@ -184,22 +184,7 @@ func (c *snapshot) addEditorialMeasureFacts(item *answerItem, m measure, fields 
 		}
 		// Older fiches attribute the text to the fiche itself. A specific
 		// original passage is eligible only when the editor marked this field.
-		var source answerSource
-		var anchored bool
-		for _, ref := range m.SourceRefs {
-			if !slices.Contains(ref.Fields, field.key) || strings.TrimSpace(ref.Locator) == "" {
-				continue
-			}
-			s := c.answerCitation(ref)
-			hasAnchor := ref.Fragment != ""
-			if s.ID == "" || s.URL == "" || s.Document == "" {
-				continue
-			}
-			order := cmp.Or(strings.Compare(s.URL, source.URL), strings.Compare(s.Passage, source.Passage), strings.Compare(s.ID, source.ID))
-			if source.URL == "" || hasAnchor && !anchored || hasAnchor == anchored && order < 0 {
-				source, anchored = s, hasAnchor
-			}
-		}
+		source := c.measureFieldSource(m, field.key)
 		if source.ID == "" {
 			source = editorialMeasureSource(*item)
 		}
@@ -212,4 +197,24 @@ func (c *snapshot) addEditorialMeasureFacts(item *answerItem, m measure, fields 
 		}
 	}
 	return missing
+}
+
+func (c *snapshot) measureFieldSource(m measure, key string) answerSource {
+	var source answerSource
+	var anchored bool
+	for _, ref := range m.SourceRefs {
+		if !slices.Contains(ref.Fields, key) || strings.TrimSpace(ref.Locator) == "" {
+			continue
+		}
+		s := c.answerCitation(ref)
+		hasAnchor := ref.Fragment != ""
+		if s.ID == "" || s.URL == "" || s.Document == "" {
+			continue
+		}
+		order := cmp.Or(strings.Compare(s.URL, source.URL), strings.Compare(s.Passage, source.Passage), strings.Compare(s.ID, source.ID))
+		if source.URL == "" || hasAnchor && !anchored || hasAnchor == anchored && order < 0 {
+			source, anchored = s, hasAnchor
+		}
+	}
+	return source
 }

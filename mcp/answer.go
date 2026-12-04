@@ -19,6 +19,7 @@ const (
 )
 
 type answerArgs struct {
+	Offset           int    `json:"offset,omitempty" jsonschema:"Décalage renvoyé par couverture.suivant en mode recherche. Fournir expectedRevision pour continuer dans la même édition."`
 	Mode             string `json:"mode,omitempty" jsonschema:"recherche pour retrouver des documents par mots ou par identifiant du catalogue public."`
 	Question         string `json:"question" jsonschema:"Question documentaire en français, jusqu’à 300 caractères."`
 	ExpectedRevision string `json:"expectedRevision,omitempty" jsonschema:"Révision du site attendue, si connue."`
@@ -64,6 +65,8 @@ type answerBiographicalFact struct {
 }
 
 type answerItem struct {
+	Passage    *documentPassage           `json:"passageIndexe,omitempty"`
+	Content    string                     `json:"contenuDisponible,omitempty"`
 	ID         string                     `json:"id"`
 	Version    string                     `json:"versionId,omitempty"`
 	Person     string                     `json:"candidatureAssociee,omitempty"`
@@ -87,11 +90,13 @@ type answerLink struct {
 }
 
 type answerCoverage struct {
-	Scope      string                    `json:"perimetre"`
-	Total      *int                      `json:"total"`
-	Limit      int                       `json:"limite"`
-	URL        string                    `json:"url"`
-	Comparison *answerComparisonCoverage `json:"comparaison,omitempty"`
+	Next          *int                      `json:"suivant,omitempty"`
+	Unrepresented []string                  `json:"candidaturesSansResultatAttribue,omitempty"`
+	Scope         string                    `json:"perimetre"`
+	Total         *int                      `json:"total"`
+	Limit         int                       `json:"limite"`
+	URL           string                    `json:"url"`
+	Comparison    *answerComparisonCoverage `json:"comparaison,omitempty"`
 }
 
 type documentaryAnswer struct {
@@ -163,7 +168,8 @@ func newAnswerItem(id, title, url string) answerItem {
 }
 
 func validateAnswerArgs(a answerArgs) error {
-	if !utf8.ValidString(a.Question) || utf8.RuneCountInString(a.Question) > answerMaxQuestion ||
+	if a.Offset < 0 || a.Offset > 100_000 || a.Offset != 0 && (a.Mode != "recherche" || a.ExpectedRevision == "") ||
+		!utf8.ValidString(a.Question) || utf8.RuneCountInString(a.Question) > answerMaxQuestion ||
 		strings.IndexFunc(a.Question, unicode.IsControl) >= 0 || normalize(a.Question) == "" ||
 		a.ExpectedRevision != "" && !commitID.MatchString(a.ExpectedRevision) ||
 		a.Mode != "" && a.Mode != "recherche" || a.Format != "" && a.Format != "court" && a.Format != "dossier" {
@@ -361,7 +367,7 @@ func (c *snapshot) answer(a answerArgs) (any, bool, error) {
 		subject = strings.Trim(navigation[1], " \t«»\"?!.")
 	}
 	if key, exact := c.catalogueQuestion(subject); exact || a.Mode == "recherche" || navigation != nil {
-		result, err := c.discoverDocuments(subject, key, exact)
+		result, err := c.discoverDocumentPage(subject, key, exact, a.Offset)
 		if err != nil {
 			return nil, false, err
 		}
@@ -532,6 +538,14 @@ func (c *snapshot) answer(a answerArgs) (any, bool, error) {
 	}
 	if err := c.recoverDocumentaryPieces(&result, a.Question, people); err != nil {
 		return nil, false, err
+	}
+	if result.Intent == "proposition" {
+		for i := range result.Results {
+			item := &result.Results[i]
+			if n, ok := c.byID[item.ID]; ok && item.Passage == nil && item.Version != "" {
+				item.Passage = c.measurePassage(*item, c.Measures[n], topic)
+			}
+		}
 	}
 	return finalizeAnswer(result, a.Format)
 }
