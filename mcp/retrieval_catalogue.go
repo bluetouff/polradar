@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
@@ -166,14 +167,14 @@ func (c *snapshot) catalogueQuestion(question string) (string, bool) {
 	return key, ok && answerHas("mesure source question indicateur breve verification vote evenement agenda candidat dossier evolution sondage theme outil", kind)
 }
 
-func (c *snapshot) discoverDocumentPage(question, key string, exact bool, offset int) (documentaryAnswer, error) {
+func (c *snapshot) discoverDocumentPage(ctx context.Context, question, key string, exact bool, offset int) (documentaryAnswer, error) {
 	result := newDocumentaryAnswer("recherche")
 	people, topic := c.answerCandidates(normalize(question))
 	if exact {
 		people = nil
 	}
 	query := retrievalQuery{question: key, topic: topic, people: people, dates: answerDates(question), archive: asksRetrievalArchive(topic), discovery: true, exactID: exact}
-	err := c.retrieval.withIndex(c, func(index *retrievalIndex) {
+	err := c.retrieval.withIndex(ctx, c, func(index *retrievalIndex) {
 		ranked := index.rank(query)
 		var opening *documentPassage
 		if exact || len(ranked) == 1 && normalize(index.items[ranked[0]].item.Title) == normalize(question) {
@@ -239,14 +240,13 @@ func (c *snapshot) discoverDocumentPage(question, key string, exact bool, offset
 }
 
 func (index *retrievalIndex) distinctPassages(rows []int) []int {
-	type identity struct{ nature, url, text, person, status string }
-	seen := map[identity]bool{}
+	seen := map[passageIdentity]bool{}
 	return slices.DeleteFunc(rows, func(i int) bool {
 		item := index.items[i].item
 		if item.Passage == nil {
 			return false
 		}
-		key := identity{item.Passage.Nature, item.Passage.Source.URL, item.Passage.Text, item.Person, item.Status}
+		key := indexedPassageIdentity(item, *item.Passage)
 		if seen[key] {
 			return true
 		}

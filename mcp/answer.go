@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"regexp"
 	"slices"
 	"sort"
@@ -47,6 +48,9 @@ type answerFact struct {
 	Basis         string `json:"base,omitempty"`
 	Condition     string `json:"condition,omitempty" jsonschema:"Condition ou exception documentée qui qualifie ce chiffre."`
 	SourceID      string `json:"sourceId,omitempty"`
+	SourcePassage string `json:"repereSource,omitempty" jsonschema:"Repère exact du fait dans la source."`
+	SourceStatus  string `json:"etatPreuve,omitempty" jsonschema:"Motif pour lequel la preuve précise du fait n’a pas pu être attribuée."`
+	ClaimID       string `json:"affirmationId,omitempty"`
 }
 
 type answerRelation struct {
@@ -65,23 +69,25 @@ type answerBiographicalFact struct {
 }
 
 type answerItem struct {
-	Passage    *documentPassage           `json:"passageIndexe,omitempty"`
-	Content    string                     `json:"contenuDisponible,omitempty"`
-	ID         string                     `json:"id"`
-	Version    string                     `json:"versionId,omitempty"`
-	Person     string                     `json:"candidatureAssociee,omitempty"`
-	Title      string                     `json:"titre"`
-	Summary    string                     `json:"resume,omitempty"`
-	Author     string                     `json:"auteur,omitempty"`
-	Status     string                     `json:"statut,omitempty"`
-	Date       string                     `json:"date,omitempty"`
-	Kind       string                     `json:"typeDate,omitempty"`
-	URL        string                     `json:"url"`
-	Sources    []answerSource             `json:"sources"`
-	Facts      []answerFact               `json:"chiffres"`
-	Biography  []answerBiographicalFact   `json:"biographie,omitempty"`
-	Relation   *answerRelation            `json:"relation,omitempty"`
-	Comparison *answerCandidateComparison `json:"comparaison,omitempty"`
+	Passage           *documentPassage           `json:"passageIndexe,omitempty"`
+	Passages          []documentPassage          `json:"passagesComplementaires,omitempty"`
+	PassagesTruncated bool                       `json:"passagesTronques,omitempty"`
+	Content           string                     `json:"contenuDisponible,omitempty"`
+	ID                string                     `json:"id"`
+	Version           string                     `json:"versionId,omitempty"`
+	Person            string                     `json:"candidatureAssociee,omitempty"`
+	Title             string                     `json:"titre"`
+	Summary           string                     `json:"resume,omitempty"`
+	Author            string                     `json:"auteur,omitempty"`
+	Status            string                     `json:"statut,omitempty"`
+	Date              string                     `json:"date,omitempty"`
+	Kind              string                     `json:"typeDate,omitempty"`
+	URL               string                     `json:"url"`
+	Sources           []answerSource             `json:"sources"`
+	Facts             []answerFact               `json:"chiffres"`
+	Biography         []answerBiographicalFact   `json:"biographie,omitempty"`
+	Relation          *answerRelation            `json:"relation,omitempty"`
+	Comparison        *answerCandidateComparison `json:"comparaison,omitempty"`
 }
 
 type answerLink struct {
@@ -355,6 +361,13 @@ func answerIntent(text string, people []candidate, ballot string) string {
 }
 
 func (c *snapshot) answer(a answerArgs) (any, bool, error) {
+	return c.answerContext(context.Background(), a)
+}
+
+func (c *snapshot) answerContext(ctx context.Context, a answerArgs) (any, bool, error) {
+	if err := ctx.Err(); err != nil {
+		return nil, false, err
+	}
 	if err := validateAnswerArgs(a); err != nil {
 		return nil, false, err
 	}
@@ -367,7 +380,7 @@ func (c *snapshot) answer(a answerArgs) (any, bool, error) {
 		subject = strings.Trim(navigation[1], " \t«»\"?!.")
 	}
 	if key, exact := c.catalogueQuestion(subject); exact || a.Mode == "recherche" || navigation != nil {
-		result, err := c.discoverDocumentPage(subject, key, exact, a.Offset)
+		result, err := c.discoverDocumentPage(ctx, subject, key, exact, a.Offset)
 		if err != nil {
 			return nil, false, err
 		}
@@ -459,6 +472,8 @@ func (c *snapshot) answer(a answerArgs) (any, bool, error) {
 			err = c.answerElectionMediaRules(&result, a.Question)
 		} else if asksEuropeanLaw(intentText) {
 			err = c.answerEuropeanLaw(&result, a.Question, topic)
+		} else if asksDatedLawValidity(topic) {
+			result.describe("partiel", "date_droit_non_documentee", "Les dossiers décrivent les règles vérifiées aux dates qu’ils indiquent. Consultez la version du texte applicable à la date demandée.")
 		} else {
 			err = c.answerLaw(&result, topic)
 		}
@@ -536,7 +551,7 @@ func (c *snapshot) answer(a answerArgs) (any, bool, error) {
 	if result.Intent == "proposition" && result.State == "sans-resultat" {
 		c.answerReviewedProgrammeGap(&result, topic, people)
 	}
-	if err := c.recoverDocumentaryPieces(&result, a.Question, people); err != nil {
+	if err := c.recoverDocumentaryPiecesContext(ctx, &result, a.Question, people); err != nil {
 		return nil, false, err
 	}
 	if result.Intent == "proposition" {
@@ -551,6 +566,10 @@ func (c *snapshot) answer(a answerArgs) (any, bool, error) {
 }
 
 func finalizeAnswer(result documentaryAnswer, format string) (any, bool, error) {
+	result.Results = slices.Clone(result.Results)
+	result.Links = slices.Clone(result.Links)
+	// Bind against the original item sources before projecting reading links.
+	result.bindFactCitations()
 	for i := range result.Results {
 		item := &result.Results[i]
 		if p := item.Passage; p != nil {
@@ -568,9 +587,12 @@ func finalizeAnswer(result documentaryAnswer, format string) (any, bool, error) 
 	if result.State == "documente" && slices.ContainsFunc(result.Results, func(row answerItem) bool { return len(row.Sources) == 0 }) {
 		result.describe("partiel", "piece_non_disponible", "Une référence originale manque dans la réponse. La rubrique indique le périmètre des données disponibles.")
 	}
-	result.bindFactCitations()
+	result.qualifyFactSupport()
 	if format == "court" {
 		result = compactDocumentaryAnswer(result)
+	} else {
+		boundAnswerPassages(&result, answerSupplementBytes, answerSupplementTotalBytes)
+		result.Links = uniqueAnswerEntries(result.Links)
 	}
 	return result, len(result.Results) == 0, nil
 }

@@ -141,7 +141,7 @@ func serveData(w http.ResponseWriter, r *http.Request, data *store) {
 		apiError(w, r, 400, errFilter.Error())
 		return
 	}
-	c, err := data.load()
+	c, err := data.loadContext(r.Context())
 	if err != nil {
 		apiError(w, r, 503, err.Error())
 		return

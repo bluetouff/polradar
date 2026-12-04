@@ -150,7 +150,7 @@ func toolOutput(name string) map[string]any {
 		}
 		props := schema.Properties
 		props["etat"].Enum = []any{"documente", "partiel", "sans-resultat", "ambigu", "hors-perimetre"}
-		props["absence"].Properties["portee"].Enum = []any{"document", "registre"}
+		props["absence"].Properties["portee"].Enum = []any{"document", "registre", "série"}
 		for _, intent := range slices.Sorted(maps.Keys(answerRoutes)) {
 			props["intention"].Enum = append(props["intention"].Enum, intent)
 		}
@@ -164,6 +164,8 @@ func toolOutput(name string) map[string]any {
 		part["indicesResultats"].Items.Maximum = jsonschema.Ptr(float64(answerBundleItems - 1))
 		props["resultats"].Items.Properties["sources"].MaxItems = jsonschema.Ptr(answerSourceLimit)
 		props["resultats"].Items.Properties["chiffres"].MaxItems = jsonschema.Ptr(answerFactLimit)
+		props["resultats"].Items.Properties["passagesComplementaires"].MaxItems = jsonschema.Ptr(answerSupplementLimit)
+		props["resultats"].Items.Properties["chiffres"].Items.Properties["etatPreuve"].Enum = []any{"source_non_attribuee", "repere_ambigu"}
 		props["resultats"].Items.Properties["biographie"].MaxItems = jsonschema.Ptr(answerBiographyLimit)
 		comparison := props["resultats"].Items.Properties["comparaison"].Properties
 		comparison["etat"].Enum = []any{"position", "complement-seul", "non-documente"}

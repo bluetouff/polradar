@@ -57,6 +57,86 @@ func TestAnswerFactsBindOnlyTheirOwnSource(t *testing.T) {
 	}
 }
 
+func TestFactCitationsDistinguishLocatorsAtTheSameURL(t *testing.T) {
+	const url = "https://example.org/ports"
+	item := newAnswerItem("balisage", "Balisage des ports", measureURL("balisage", 1))
+	item.Sources = []answerSource{
+		{ID: "registre", URL: url, Passage: "Page 2"},
+		{ID: "registre", URL: url, Passage: "Page 7"},
+	}
+	item.Facts = []answerFact{
+		{Label: "Montant", Value: "3000", Unit: "euros", SourceID: "registre", URLSource: url},
+		{Label: "Montant", Value: "2700", Unit: "euros", SourceID: "registre", URLSource: url, SourcePassage: "Page 7"},
+	}
+	a := documentaryAnswer{Results: []answerItem{item}}
+	a.bindFactCitations()
+	// A second pass must not silently recover a different citation.
+	a.bindFactCitations()
+	first, second := a.Results[0].Facts[0], a.Results[0].Facts[1]
+	if first.SourceStatus != "repere_ambigu" || first.URLSource != "" || first.ValeurCitable != "" {
+		t.Fatalf("repère arbitrairement choisi : %+v", first)
+	}
+	if second.SourceStatus != "" || second.SourcePassage != "Page 7" || second.URLSource != url || second.ValeurCitable == "" {
+		t.Fatalf("repère explicite manquant : %+v", second)
+	}
+}
+
+func TestUnresolvedFactOnlyQualifiesItsOwnPart(t *testing.T) {
+	const url = "https://example.org/ports"
+	item := newAnswerItem("balisage", "Balisage des ports", measureURL("balisage", 1))
+	item.Sources = []answerSource{
+		{ID: "registre", URL: url, Passage: "Page 2"},
+		{ID: "registre", URL: url, Passage: "Page 7"},
+	}
+	item.Facts = []answerFact{{Label: "Montant", Value: "3000", Unit: "euros", SourceID: "registre", Condition: "année de démarrage"}}
+	valid := item
+	valid.Sources = item.Sources[:1]
+	single := newDocumentaryAnswer("source")
+	single.State, single.Results = "documente", []answerItem{item}
+	check := func(a documentaryAnswer) documentaryAnswer {
+		t.Helper()
+		wire, _, err := finalizeAnswer(a, "court")
+		if err != nil {
+			t.Fatal(err)
+		}
+		got := wire.(documentaryAnswer)
+		fact := got.Results[0].Facts[0]
+		if got.State != "partiel" || fact.SourceStatus != "repere_ambigu" || fact.ValeurCitable != "" ||
+			fact.URLSource != "" || fact.Value != "3000" || fact.Condition != "année de démarrage" {
+			t.Fatalf("qualification ou fait consultable perdu : %+v, %+v", got, fact)
+		}
+		return got
+	}
+	if got := check(single); got.Reason != "preuve_non_attribuee" {
+		t.Fatalf("motif du résultat manquant : %+v", got)
+	}
+	absent := valid
+	absent.Facts = []answerFact{{Label: "Montant", Value: "3000", SourceID: "autre-registre"}}
+	missing := single
+	missing.Results = []answerItem{absent}
+	wire, _, err := finalizeAnswer(missing, "dossier")
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := wire.(documentaryAnswer)
+	if fact := got.Results[0].Facts[0]; got.State != "partiel" || fact.SourceStatus != "source_non_attribuee" ||
+		fact.ValeurCitable != "" || fact.URLSource != "" || fact.Value != "3000" {
+		t.Fatalf("fait sans référence originale considéré comme citable : %+v", got)
+	}
+	bundle := newDocumentaryAnswer("dossier")
+	bundle.State, bundle.Results = "documente", []answerItem{item, valid}
+	bundle.Parts = []answerPart{
+		{Kind: "financement", State: "documente", Items: []int{0}},
+		{Kind: "juridique", State: "documente", Items: []int{1}},
+	}
+	result := check(bundle)
+	if result.Reason != "volets_incomplets" || result.Parts[0].State != "partiel" ||
+		result.Parts[0].Reason != "preuve_non_attribuee" || result.Parts[1].State != "documente" ||
+		result.Results[1].Facts[0].ValeurCitable == "" {
+		t.Fatalf("le volet indépendant a été modifié, ou le volet ambigu n’a pas été signalé : %+v", result)
+	}
+}
+
 func TestPublishedProgrammeFactsComeWithOriginalCitation(t *testing.T) {
 	data := publishedStore(t)
 	c, err := data.load()

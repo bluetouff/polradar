@@ -56,7 +56,10 @@ func selectRetrievalSeriesFacts(query retrievalQuery, item answerItem, row recor
 		answerSeriesMetadata(&result, item, row, unit, frequency)
 		return result.Results[0]
 	}
-	period := economyPeriod(query.question)
+	period, validPeriod := economicObservationPeriod(query.question)
+	if !validPeriod {
+		return item
+	}
 	if row.str("unit") == "M€" && answerHas(query.topic, "en euros", "en millions d euros", "en milliards d euros") &&
 		!economicSubjectCovered(tokenSet(retrievalTerms(query.topic)), tokenSet(retrievalTerms(row.str("title")))) {
 		return item

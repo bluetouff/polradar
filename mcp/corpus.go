@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"io"
@@ -70,7 +71,7 @@ func (ref reference) documentedFact(link string) *answerFact {
 	}
 	result := &answerFact{
 		Label: fact.Label, Value: fact.Value, Basis: fact.Basis, Unit: fact.Unit, Period: fact.Period, Condition: fact.Condition,
-		SourceID: ref.SourceID, ValeurCitable: fact.Value, URLSource: link,
+		SourceID: ref.SourceID, SourcePassage: ref.Locator, ValeurCitable: fact.Value, URLSource: link,
 	}
 	if result.Unit != "" {
 		result.ValeurCitable = answerCitationValue(*result)
@@ -157,11 +158,12 @@ type snapshot struct {
 	history                                                   map[string][]edition
 }
 type store struct {
-	root    string
-	build   bool
-	mu      sync.Mutex
-	current *snapshot
-	release string
+	root     string
+	build    bool
+	init     sync.Once
+	loadSlot chan struct{}
+	current  *snapshot
+	release  string
 }
 
 func readData(path string, limit int64, dest any) error {
@@ -188,8 +190,20 @@ func normalize(s string) string {
 }
 
 func (s *store) load() (*snapshot, error) {
-	s.mu.Lock()
-	defer s.mu.Unlock()
+	return s.loadContext(context.Background())
+}
+
+func (s *store) loadContext(ctx context.Context) (*snapshot, error) {
+	s.init.Do(func() { s.loadSlot = make(chan struct{}, 1) })
+	select {
+	case <-ctx.Done():
+		return nil, ctx.Err()
+	case s.loadSlot <- struct{}{}:
+		defer func() { <-s.loadSlot }()
+	}
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
 	// The site's deployer atomically swaps a symlink between immutable, validated releases.
 	root, err := filepath.EvalSymlinks(s.root)
 	if err != nil {
@@ -204,7 +218,7 @@ func (s *store) load() (*snapshot, error) {
 	if err := readData(filepath.Join(root, "build.json"), 4096, &marker); err != nil || !commitID.MatchString(marker.Commit) {
 		return nil, invalidCorpus
 	}
-	if s.current != nil && root == s.release && s.current.commit == marker.Commit {
+	if s.current != nil && root == s.release && s.current.commit == marker.Commit && !s.current.retrieval.isRetired() {
 		return s.current, nil
 	}
 	c := &snapshot{commit: marker.Commit, root: root, corpusDigest: marker.SHA256[corpusExport],
@@ -297,11 +311,15 @@ func (s *store) load() (*snapshot, error) {
 		c.history[id] = c.Versions[start:end:end]
 		start = end
 	}
-	previous := s.current
-	s.release, s.current = root, c
-	if previous != nil {
-		previous.retrieval.retire()
+	if err := ctx.Err(); err != nil {
+		return nil, err
 	}
+	if previous := s.current; previous != nil {
+		if err := previous.retrieval.retire(ctx); err != nil {
+			return nil, err
+		}
+	}
+	s.release, s.current = root, c
 	return c, nil
 }
 
@@ -377,7 +395,7 @@ func (c *snapshot) checkRevision(want string) error {
 	return nil
 }
 
-var errRevision = errors.New("La révision demandée diffère de celle du site. Recommencez la pagination.")
+var errRevision = errors.New("La révision du corpus a changé. Recommencez la recherche avec la révision actuelle.")
 
 const (
 	maxSearchQueryLength = 160

@@ -169,7 +169,6 @@ func TestReadersCanSearchTheSameEditionConcurrently(t *testing.T) {
 		}})
 	})
 	c.retrieval.index = &index
-	c.retrieval.workers = make(chan struct{}, 2)
 	for range 2 {
 		go func() { _, _ = c.retrieval.find(c, []retrievalQuery{{topic: "balisage des chenaux"}}) }()
 	}

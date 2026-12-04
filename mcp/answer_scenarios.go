@@ -507,50 +507,13 @@ func (d retirementScenarioData) cohortForBirth(birth string) string {
 	return find(birth)
 }
 
-const economicQuantityPattern = `(?:^|[^\pL\pN,.-−])([-−]?[0-9]+(?:[\p{Zs}][0-9]{3})*(?:[,.][0-9]{1,2})?)[\p{Zs}]*`
-
 var (
-	scenarioKVA               = regexp.MustCompile(`(?i)` + economicQuantityPattern + `kva\b`)
-	scenarioKWh               = regexp.MustCompile(`(?i)` + economicQuantityPattern + `kwh\b`)
-	scenarioPercent           = regexp.MustCompile(economicQuantityPattern + `%`)
-	scenarioGross             = regexp.MustCompile(`(?i)` + economicQuantityPattern + `(?:€|euros?\b)[\p{Zs}]*bruts?\b`)
-	scenarioEuro              = regexp.MustCompile(`(?i)` + economicQuantityPattern + `(?:€|euros?\b)`)
 	scenarioYear              = regexp.MustCompile(`\b(?:19[6-9][0-9]|20[0-9]{2})\b`)
 	scenarioBorn              = regexp.MustCompile(`\b(janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)(?: (19[6-9][0-9]|20[0-9]{2}))?\b`)
-	scenarioSpace             = regexp.MustCompile(`\p{Zs}`)
-	scenarioEnergyOtherPeriod = regexp.MustCompile(`\bkwh (?:(?:par|chaque) )?(?:jour|semaine|mois|trimestre|semestre|journaliers?|hebdomadaires?|mensuels?|trimestriels?|semestriels?)\b`)
-	scenarioSalaryOtherPeriod = regexp.MustCompile(`\b(?:bruts?|euros?|salaire) (?:(?:par|chaque) )?(?:an|annee|jour|semaine|trimestre|semestre|annuels?|journaliers?|hebdomadaires?|trimestriels?|semestriels?)\b`)
+	scenarioEnergyOtherPeriod = regexp.MustCompile(`\bkwh (?:(?:(?:par|chaque|sur) )?(?:(?:[0-9]+ )?(?:jours?|semaines?|mois|trimestres?|semestres?)|journaliers?|hebdomadaires?|mensuels?|trimestriels?|semestriels?)|sur (?:[2-9]|[1-9][0-9]+|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|plusieurs) ans)\b`)
+	scenarioSalaryOtherPeriod = regexp.MustCompile(`\b(?:bruts?|euros?|centimes?|salaire) (?:(?:par|chaque|sur) )?(?:(?:[0-9]+ )?(?:ans?|annees?|jours?|semaines?|trimestres?|semestres?)|annuels?|journaliers?|hebdomadaires?|trimestriels?|semestriels?)\b`)
 	scenarioReferenceYear     = regexp.MustCompile(`\b(?:tarif|bareme|reference)(?: (?:bleu|de reference|de csg))?(?: de| du)? (20[0-9]{2})\b`)
 )
-
-func scenarioQuantity(question string, pattern *regexp.Regexp, cents bool) *int64 {
-	matches := pattern.FindAllStringSubmatch(question, -1)
-	var value *int64
-	for _, match := range matches {
-		amount := scenarioSpace.ReplaceAllString(match[1], "")
-		if strings.HasPrefix(amount, "-") || strings.HasPrefix(amount, "−") {
-			return nil
-		}
-		whole, fraction, decimal := strings.Cut(strings.ReplaceAll(amount, ",", "."), ".")
-		n, err := strconv.ParseInt(whole, 10, 64)
-		if err != nil || n > 1_000_000 || decimal && !cents {
-			return nil
-		}
-		if cents {
-			fraction = (fraction + "00")[:2]
-			part, err := strconv.ParseInt(fraction, 10, 64)
-			if err != nil {
-				return nil
-			}
-			n = n*100 + part
-		}
-		if value != nil && *value != n {
-			return nil
-		}
-		value = &n
-	}
-	return value
-}
 
 func scenarioBirths(text string) []string {
 	years := slices.Compact(scenarioYear.FindAllString(text, -1))
@@ -590,6 +553,8 @@ func (c *snapshot) answerEconomicScenario(a answerArgs, text string) (documentar
 	var args economicScenarioArgs
 	args.ExpectedRevision = a.ExpectedRevision
 	var authors []string
+	var quantities []scenarioQuantityResult
+	var incompatibleUnit bool
 	simulation := answerHas(text, "simule", "simuler", "simulation", "calculer", "scenarios economiques")
 	switch {
 	case answerHas(text, "equinoxe") && answerHas(text, "accise") && answerHas(text, "electricite") &&
@@ -602,10 +567,15 @@ func (c *snapshot) answerEconomicScenario(a answerArgs, text string) (documentar
 	case answerHas(text, "electricite", "facture") && (simulation ||
 		answerHas(text, "kwh") && answerHas(text, "gain", "economie", "economies", "baisse", "repercussion", "transmission", "tva", "accise")):
 		args.Scenario = "electricite"
-		args.KVA = scenarioQuantity(a.Question, scenarioKVA, false)
-		args.KWh = scenarioQuantity(a.Question, scenarioKWh, false)
+		power := scenarioQuantity(a.Question, scenarioKVA, false)
+		consumption := scenarioQuantity(a.Question, scenarioKWh, false)
+		args.KVA, args.KWh = power.valuePtr(), consumption.valuePtr()
+		quantities = append(quantities, power, consumption)
+		incompatibleUnit = scenarioQuantity(a.Question, scenarioOtherEnergyUnit, false).state != scenarioQuantityAbsent
 		if answerHas(text, "transmission", "transmise", "transmis", "repercussion", "repercutee", "repercute") {
-			args.Transmission = scenarioQuantity(a.Question, scenarioPercent, false)
+			transmission := scenarioQuantity(a.Question, scenarioPercent, false)
+			args.Transmission = transmission.valuePtr()
+			quantities = append(quantities, transmission)
 		}
 		for _, person := range selectScenarioPeople(c, text) {
 			switch person {
@@ -625,10 +595,14 @@ func (c *snapshot) answerEconomicScenario(a answerArgs, text string) (documentar
 	case answerHas(text, "csg") && (simulation ||
 		answerHas(text, "gain", "mensuel", "mensuelle", "impot", "paie") && answerHas(text, "brut", "bruts")):
 		args.Scenario = "csg"
-		args.GrossCents = scenarioQuantity(a.Question, scenarioGross, true)
-		if args.GrossCents == nil && answerHas(text, "brut", "bruts") && !answerHas(text, "net", "nets") {
-			args.GrossCents = scenarioQuantity(a.Question, scenarioEuro, true)
+		gross := scenarioQuantity(a.Question, scenarioGross, true)
+		if gross.state == scenarioQuantityAbsent && answerHas(text, "brut", "bruts") && !answerHas(text, "net", "nets") {
+			gross = scenarioQuantity(a.Question, scenarioEuro, true)
 		}
+		args.GrossCents = gross.valuePtr()
+		quantities = append(quantities, gross)
+		incompatibleUnit = scenarioQuantity(a.Question, scenarioOtherMoneyUnit, true).state != scenarioQuantityAbsent ||
+			scenarioOtherMoneyPrefix.MatchString(a.Question)
 		for _, person := range selectScenarioPeople(c, text) {
 			switch person {
 			case "attal":
@@ -667,8 +641,32 @@ func (c *snapshot) answerEconomicScenario(a answerArgs, text string) (documentar
 		return documentaryAnswer{}, false, nil
 	}
 	if args.Mode != "budget-annonce" {
+		for _, quantity := range quantities {
+			var state, reason, message string
+			switch quantity.state {
+			case scenarioQuantityAmbiguous:
+				state, reason = "ambigu", "quantite_a_preciser"
+				message = "Indiquez une seule valeur par paramètre. Séparez les milliers par des espaces et les centimes par une virgule."
+			case scenarioQuantityInvalid:
+				state, reason = "partiel", "quantite_invalide"
+				message = "Vérifiez la notation du nombre. Indiquez une valeur entière pour les kVA, les kWh et le pourcentage, ou un salaire brut mensuel en euros et centimes."
+			case scenarioQuantityOutside:
+				state, reason = "hors-perimetre", "hypotheses_hors_plage"
+				message = "Les paramètres indiqués sortent du périmètre calculé. Le comparateur donne les profils et les limites disponibles."
+			default:
+				continue
+			}
+			result := economicScenarioAnswer(args.Scenario)
+			result.describe(state, reason, message)
+			return result, true, nil
+		}
+		if incompatibleUnit {
+			result := economicScenarioAnswer(args.Scenario)
+			result.describe("hors-perimetre", "unite_incompatible", "Indiquez le profil dans les unités du scénario : kVA, kWh et pourcentage pour l’électricité, ou euros bruts mensuels pour la CSG.")
+			return result, true, nil
+		}
 		otherPeriod := args.Scenario == "electricite" && scenarioEnergyOtherPeriod.MatchString(text) ||
-			args.Scenario == "csg" && scenarioSalaryOtherPeriod.MatchString(text)
+			args.Scenario == "csg" && scenarioSalaryOtherPeriod.MatchString(normalize(strings.ReplaceAll(a.Question, "€", " euros ")))
 		if otherPeriod {
 			result := economicScenarioAnswer(args.Scenario)
 			result.describe("partiel", "periode_incompatible", "Le scénario prend une consommation annuelle en kWh ou un salaire brut mensuel, selon le dispositif. Indiquez la valeur dans la période demandée.")
@@ -688,7 +686,7 @@ func (c *snapshot) answerEconomicScenario(a answerArgs, text string) (documentar
 	}
 	if !args.valid() {
 		result := economicScenarioAnswer(args.Scenario)
-		result.describe("ambigu", "hypotheses_hors_plage", "Les paramètres indiqués sortent du périmètre calculé. Le comparateur donne les profils et les limites disponibles.")
+		result.describe("hors-perimetre", "hypotheses_hors_plage", "Les paramètres indiqués sortent du périmètre calculé. Le comparateur donne les profils et les limites disponibles.")
 		return result, true, nil
 	}
 	result, err := c.calculateEconomicScenario(args)
