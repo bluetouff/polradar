@@ -38,6 +38,13 @@ const compact = new Intl.NumberFormat('fr-FR', {
   currency: 'EUR',
   maximumFractionDigits: 1,
 });
+const sameMonth = first.date.slice(0, 7) === last.date.slice(0, 7);
+const axisDate = new Intl.DateTimeFormat('fr-FR', {
+  year: 'numeric',
+  month: sameMonth ? '2-digit' : 'short',
+  ...(sameMonth ? { day: '2-digit' } : {}),
+  timeZone: 'UTC',
+});
 const titleId = `patrimoine-graphique-${key}`;
 ---
 
@@ -81,10 +88,10 @@ const titleId = `patrimoine-graphique-${key}`;
       <circle cx={x(date)} cy={y(cents)} r="4.25" class="patrimoine-dot" />
     ))}
     <text x="62" y="150">
-      {first.date.slice(0, 4)}
+      {axisDate.format(new Date(first.date))}
     </text>
     <text x="344" y="150" text-anchor="end">
-      {last.date.slice(0, 4)}
+      {axisDate.format(new Date(last.date))}
     </text>
   </svg>
   <table class="patrimoine-observations">

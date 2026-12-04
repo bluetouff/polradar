@@ -13,6 +13,10 @@
       "name": "Gabriel Attal"
     },
     {
+      "id": "becht",
+      "name": "Olivier Becht"
+    },
+    {
       "id": "cheminade",
       "name": "Jacques Cheminade"
     },
@@ -27,6 +31,10 @@
     {
       "id": "fillon",
       "name": "François Fillon"
+    },
+    {
+      "id": "forissier",
+      "name": "Nicolas Forissier"
     },
     {
       "id": "hamon",
@@ -79,6 +87,10 @@
     {
       "id": "poutou",
       "name": "Philippe Poutou"
+    },
+    {
+      "id": "retailleau",
+      "name": "Bruno Retailleau"
     },
     {
       "id": "roussel",
@@ -151,6 +163,10 @@
         "bank": {
           "cents": 847094,
           "passage": "Rubrique IV p. 2 : somme des quatre soldes déclarés au 8 mars 2017."
+        },
+        "debts": {
+          "cents": 700248,
+          "passage": "Rubrique du passif, p. 3, capital restant dû de l’emprunt signalé comme souscrit à deux."
         }
       },
       "comparable": ["property"],
@@ -626,9 +642,17 @@
         "sci": {
           "cents": 34911900,
           "passage": "Rubrique II p. 3 et annexes 3 et 4, p. 12–13, somme des valeurs de parts."
+        },
+        "debts": {
+          "cents": 541851426,
+          "passage": "Rubrique XII, p. 8, somme des capitaux restant dus sur trois lignes, dont deux prêts pour la présidentielle."
+        },
+        "campaignDebts": {
+          "cents": 541500000,
+          "passage": "Rubrique XII, p. 8, somme des deux capitaux restant dus sur les prêts pour la présidentielle. Ce poste est compris dans les dettes déclarées."
         }
       },
-      "comparable": ["sci"],
+      "comparable": ["sci", "campaignDebts"],
       "election": 2017,
       "note": "L’immobilier détenu directement est relevé à part des parts de SCI. La différence de quote-part entre le tableau de 2022 et son annexe empêche une courbe sur ce poste."
     },
@@ -658,9 +682,13 @@
         "sci": {
           "cents": 61735000,
           "passage": "Rubrique II-1, p. 4, somme des valeurs de parts. La participation répétée dans la rubrique suivante est comptée une seule fois."
+        },
+        "campaignDebts": {
+          "cents": 1069177500,
+          "passage": "Rubrique XII, pp. 11–12, capital restant dû de l’emprunt de campagne présidentielle. Ce poste est compris dans les dettes déclarées."
         }
       },
-      "comparable": ["sci"],
+      "comparable": ["sci", "campaignDebts"],
       "election": 2022,
       "note": "Pour le deuxième bien, la quote-part de l’annexe diffère de celle du tableau. Le montant indiqué ici reprend les valeurs du tableau.",
       "published": "2022-03-08"
@@ -862,9 +890,18 @@
         "property": {
           "cents": 0,
           "passage": "Rubrique I p. 2 du PDF : tableau de l’immobilier direct barré du signe néant."
+        },
+        "bank": {
+          "cents": 2266510,
+          "passage": "Rubrique VI, p. 8, somme des quatre soldes personnels, arrêtés au 28 février 2017.",
+          "observedAt": "2017-02-28"
+        },
+        "debts": {
+          "cents": 0,
+          "passage": "Rubrique XII, p. 14, mention de néant."
         }
       },
-      "comparable": ["property"],
+      "comparable": ["property", "bank"],
       "election": 2017
     },
     {
@@ -891,7 +928,7 @@
           "passage": "Rubrique XII, p. 9 du PDF. Aucun montant dû déclaré, signalé par le symbole ∅."
         }
       },
-      "comparable": ["property"],
+      "comparable": ["property", "bank"],
       "election": 2022,
       "note": "La rubrique immobilière reprend les valeurs déclarées des parts détenues. Elle exclut les parts de SCI et les autres actifs."
     },
@@ -1027,10 +1064,20 @@
             "label": "Taux de conversion du franc, art. 1",
             "kind": "officielle"
           }
+        },
+        "currentAccount": {
+          "cents": 3548769,
+          "passage": "Rubrique II.3, dernier relevé du compte au 2 avril 1995, 232 784 F. Ce solde est déjà compris dans les avoirs bancaires de la fiche.",
+          "source": {
+            "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A31998R2866",
+            "label": "Taux de conversion du franc, art. 1",
+            "kind": "officielle"
+          },
+          "observedAt": "1995-04-02"
         }
       },
-      "comparable": [],
-      "note": "Le document présente les changements depuis 1988 et cite plusieurs évaluations historiques pour l’impôt sur la fortune. Le périmètre foncier a évolué."
+      "comparable": ["currentAccount"],
+      "note": "La déclaration est présentée comme une mise à jour de celle de 1988. Le solde du compte courant est daté du 2 avril. Les valeurs foncières renvoient à des dates et à des périmètres différents."
     },
     {
       "id": "mitterrand-presidentielle-1988",
@@ -1041,12 +1088,23 @@
       "published": "1988-05-12",
       "source": {
         "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000329069",
-        "label": "Journal officiel du 12 mai 1988, version papier numérisée",
+        "label": "Journal officiel n° 111 du 12 mai 1988, p. 7044 (p. 12 du PDF)",
         "kind": "officielle"
       },
-      "amounts": {},
-      "comparable": [],
-      "note": "La déclaration de 1995 confirme la date de remise au Conseil constitutionnel. La notice de 1988 renvoie au Journal officiel numérisé."
+      "amounts": {
+        "currentAccount": {
+          "cents": 7376855,
+          "passage": "Page 7044, rubrique 2 « Créances, dépôts et dettes », solde au dernier relevé du 7 mars 1988 de 483 890 F.",
+          "source": {
+            "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A31998R2866",
+            "label": "Taux de conversion du franc, art. 1",
+            "kind": "officielle"
+          },
+          "observedAt": "1988-03-07"
+        }
+      },
+      "comparable": ["currentAccount"],
+      "note": "La date de dépôt est confirmée par la déclaration de 1995. Le fac-similé de 1988 indique aussi un livret d’environ 16 000 F. La courbe suit le compte courant déclaré, dont le solde est daté et chiffré dans chaque pièce."
     },
     {
       "id": "sarkozy-presidentielle-2007",
@@ -1271,6 +1329,185 @@
       },
       "comparable": ["debts"],
       "note": "L’assiette des valorisations immobilières reste ambiguë. La série porte sur le capital restant dû."
+    },
+    {
+      "id": "becht-gouvernement-juillet-2022",
+      "person": "becht",
+      "label": "Ministre délégué au commerce extérieur · déclaration initiale",
+      "referenceDate": "2022-07-17",
+      "dateKind": "depot",
+      "source": {
+        "url": "https://web.archive.org/web/20221203122806id_/https://www.hatvp.fr/livraison/dossiers/becht-olivier-dsp22398-gouvernement.pdf",
+        "label": "Formulaire gouvernemental de la HATVP",
+        "kind": "archive-hatvp"
+      },
+      "amounts": {
+        "property": {
+          "cents": 147900000,
+          "passage": "Rubrique I, p. 3, deux biens communs en pleine propriété (1 310 000 €), et la quote-part en nue-propriété valorisée à 169 000 €."
+        },
+        "bank": {
+          "cents": 5777900,
+          "passage": "Rubrique VI, p. 5, total des soldes déclarés couvrant des comptes de régimes et d’usages différents."
+        },
+        "debts": {
+          "cents": 60842800,
+          "passage": "Rubrique XII, p. 8, somme des capitaux restant à rembourser."
+        }
+      },
+      "comparable": ["property", "debts"],
+      "note": "Le passif comprend un prêt de 33 500 € pour les élections législatives."
+    },
+    {
+      "id": "becht-gouvernement-novembre-2022",
+      "person": "becht",
+      "label": "Ministre délégué au commerce extérieur · déclaration modificative",
+      "referenceDate": "2022-11-03",
+      "dateKind": "depot",
+      "source": {
+        "url": "https://web.archive.org/web/20221202214937id_/https://www.hatvp.fr/livraison/dossiers/becht-olivier-dspm22399-gouvernement.pdf",
+        "label": "Formulaire gouvernemental de la HATVP",
+        "kind": "archive-hatvp"
+      },
+      "amounts": {
+        "property": {
+          "cents": 147900000,
+          "passage": "Rubrique I, p. 3, deux biens communs en pleine propriété (1 310 000 €), et la quote-part en nue-propriété valorisée à 169 000 €."
+        },
+        "bank": {
+          "cents": 5690300,
+          "passage": "Rubrique VI, p. 5, total des soldes déclarés couvrant des comptes de régimes et d’usages différents."
+        },
+        "debts": {
+          "cents": 57170200,
+          "passage": "Rubrique XII, p. 7, somme des capitaux restant à rembourser."
+        }
+      },
+      "comparable": ["property", "debts"],
+      "note": "Le prêt de campagne des législatives ne figure plus dans ce formulaire."
+    },
+    {
+      "id": "becht-gouvernement-fin-fonctions-2024",
+      "person": "becht",
+      "label": "Gouvernement · déclaration de fin de fonctions",
+      "referenceDate": "2024-03-30",
+      "dateKind": "depot",
+      "source": {
+        "url": "https://web.archive.org/web/20240708095306id_/https://www.hatvp.fr/livraison/dossiers/becht-olivier-dspfm29027-gouvernement.pdf",
+        "label": "Formulaire gouvernemental de la HATVP",
+        "kind": "archive-hatvp"
+      },
+      "amounts": {
+        "property": {
+          "cents": 147900000,
+          "passage": "Rubrique I, p. 2, deux biens communs en pleine propriété (1 310 000 €), et la quote-part en nue-propriété valorisée à 169 000 €."
+        },
+        "bank": {
+          "cents": 3900500,
+          "passage": "Rubrique VI, p. 4, total des soldes déclarés couvrant des comptes de régimes et d’usages différents."
+        },
+        "debts": {
+          "cents": 50951500,
+          "passage": "Rubrique XII, p. 6, somme des capitaux restant à rembourser."
+        }
+      },
+      "comparable": ["property", "debts"],
+      "note": "Le formulaire indique une fin de fonctions le 11 janvier 2024."
+    },
+    {
+      "id": "retailleau-gouvernement-2025",
+      "person": "retailleau",
+      "label": "Ministre de l’Intérieur · déclaration modificative",
+      "referenceDate": "2025-02-22",
+      "dateKind": "depot",
+      "source": {
+        "url": "https://web.archive.org/web/20250721194104id_/https://www.hatvp.fr/livraison/dossiers/retailleau-bruno-dsp32961-gouvernement.pdf",
+        "label": "Formulaire gouvernemental de la HATVP",
+        "kind": "archive-hatvp"
+      },
+      "amounts": {
+        "bank": {
+          "cents": 33643100,
+          "passage": "Rubrique VI, p. 5, somme des neuf soldes figurant au formulaire."
+        },
+        "lifeInsurance": {
+          "cents": 17315000,
+          "passage": "Rubrique V, p. 4, somme des cinq valeurs de rachat."
+        },
+        "debts": {
+          "cents": 1176000,
+          "passage": "Rubrique XII, p. 8, capital restant dû."
+        }
+      },
+      "comparable": [],
+      "note": "Le formulaire associe des droits en pleine propriété et en usufruit, dont un bien indivis avec une assiette non précisée. La déclaration de fin de fonctions est répertoriée sans formulaire public retrouvé.",
+      "published": "2025-06-04"
+    },
+    {
+      "id": "forissier-gouvernement-2025",
+      "person": "forissier",
+      "label": "Ministre délégué au commerce extérieur · déclaration initiale",
+      "referenceDate": "2025-11-16",
+      "dateKind": "depot",
+      "source": {
+        "url": "https://www.hatvp.fr/livraison/dossiers/forissier-nicolas-dsp34890-gouvernement.pdf",
+        "label": "Formulaire gouvernemental de la HATVP",
+        "kind": "officielle"
+      },
+      "amounts": {
+        "property": {
+          "cents": 47250000,
+          "passage": "Rubrique I, p. 2, valeurs déclarées des trois droits immobiliers. Les droits et quotes-parts sont identiques dans les deux pièces."
+        },
+        "sci": {
+          "cents": 25688400,
+          "passage": "Rubrique II, p. 3, somme des valeurs déclarées des parts. La déclaration modificative révise une valorisation."
+        },
+        "bank": {
+          "cents": 126100,
+          "passage": "Rubrique VI, p. 5, somme des soldes déclarés."
+        },
+        "debts": {
+          "cents": 20403100,
+          "passage": "Rubrique XII, p. 8, somme des capitaux restant à rembourser."
+        }
+      },
+      "comparable": ["property", "debts"],
+      "note": "Déclaration déposée au titre de la fonction gouvernementale, avant l’entrée en fonction à la mairie de La Châtre le 22 mars 2026. Les pièces ne précisent pas la cause du changement de valeur des parts de SCI.",
+      "published": "2026-04-20"
+    },
+    {
+      "id": "forissier-gouvernement-2026",
+      "person": "forissier",
+      "label": "Ministre délégué au commerce extérieur · déclaration modificative",
+      "referenceDate": "2026-02-27",
+      "dateKind": "depot",
+      "source": {
+        "url": "https://www.hatvp.fr/livraison/dossiers/forissier-nicolas-dspm34891-gouvernement.pdf",
+        "label": "Formulaire gouvernemental de la HATVP",
+        "kind": "officielle"
+      },
+      "amounts": {
+        "property": {
+          "cents": 47250000,
+          "passage": "Rubrique I, p. 2, valeurs déclarées des trois droits immobiliers. Les droits et quotes-parts sont identiques dans les deux pièces."
+        },
+        "sci": {
+          "cents": 50200,
+          "passage": "Rubrique II, p. 3, somme des valeurs déclarées des parts. La déclaration modificative révise une valorisation."
+        },
+        "bank": {
+          "cents": 126100,
+          "passage": "Rubrique VI, p. 5, somme des soldes déclarés."
+        },
+        "debts": {
+          "cents": 23803100,
+          "passage": "Rubrique XII, p. 8, somme des capitaux restant à rembourser."
+        }
+      },
+      "comparable": ["property", "debts"],
+      "note": "Déclaration déposée au titre de la fonction gouvernementale, avant l’entrée en fonction à la mairie de La Châtre le 22 mars 2026. Les pièces ne précisent pas la cause du changement de valeur des parts de SCI.",
+      "published": "2026-04-21"
     }
   ],
   "municipal": [
@@ -1396,6 +1633,185 @@
           "url": "https://www.hatvp.fr/livraison/dossiers/lai-kane-cheong-alexandre-dim36114-commune-sainte-suzanne.pdf"
         }
       ]
+    },
+    {
+      "id": "olivier",
+      "name": "Aristide Olivier",
+      "office": "Maire de Caen",
+      "since": "2026-03-28",
+      "election": "https://caen.fr/node/84371",
+      "interests": [
+        {
+          "date": "2026-05-28",
+          "label": "Déclaration d’intérêts · mandat municipal",
+          "url": "https://www.hatvp.fr/livraison/dossiers/olivier-aristide-di36129-commune-caen.pdf"
+        },
+        {
+          "date": "2026-06-29",
+          "label": "Déclaration modificative d’intérêts · mandat municipal",
+          "url": "https://www.hatvp.fr/livraison/dossiers/olivier-aristide-dim36130-commune-caen.pdf"
+        }
+      ],
+      "register": "https://www.hatvp.fr/fiche-nominative/?declarant=olivier-aristide"
+    },
+    {
+      "id": "marquet",
+      "name": "Frédéric Marquet",
+      "office": "Maire de Mulhouse",
+      "since": "2026-03-27",
+      "election": "https://www.mulhouse.fr/wp-content/uploads/2026/03/4.Liste-des-deliberations-du-CM-du-27.03.2026.pdf#page=3",
+      "interests": [
+        {
+          "date": "2026-04-06",
+          "label": "Déclaration d’intérêts · mandat municipal",
+          "url": "https://www.hatvp.fr/livraison/dossiers/marquet-frederic-di36334-commune-mulhouse.pdf"
+        },
+        {
+          "date": "2026-09-16",
+          "label": "Déclaration modificative d’intérêts · mandat municipal",
+          "url": "https://www.hatvp.fr/livraison/dossiers/marquet-frederic-dim36336-commune-mulhouse.pdf"
+        }
+      ],
+      "register": "https://www.hatvp.fr/fiche-nominative/?declarant=marquet-frederic-30319"
+    },
+    {
+      "id": "bony",
+      "name": "Julien Bony",
+      "office": "Maire de Clermont-Ferrand",
+      "since": "2026-03-27",
+      "election": "https://clermont-ferrand.fr/sites/default/files/3%20Arrete%20urgent%20signe%20etat-civil%2027032026-tampon.pdf#page=2",
+      "interests": [
+        {
+          "date": "2026-05-10",
+          "label": "Déclaration d’intérêts · mandat municipal",
+          "url": "https://www.hatvp.fr/livraison/dossiers/bony-julien-di36183-commune-clermont-ferrand.pdf"
+        },
+        {
+          "date": "2026-07-28",
+          "label": "Déclaration modificative d’intérêts · mandat municipal",
+          "url": "https://www.hatvp.fr/livraison/dossiers/bony-julien-dim36184-commune-clermont-ferrand.pdf"
+        }
+      ],
+      "register": "https://www.hatvp.fr/fiche-nominative/?declarant=bony-julien-30362"
+    },
+    {
+      "id": "ruffin-laurence",
+      "name": "Laurence Ruffin",
+      "office": "Maire de Grenoble",
+      "since": "2026-03-27",
+      "election": "https://www.grenoble.fr/include/viewFile.php?idtf=53420&name=Liste+des+d%C3%A9lib%C3%A9rations+du+conseil+municipal+du+27+mars+2026#page=2",
+      "interests": [
+        {
+          "date": "2026-05-28",
+          "label": "Déclaration d’intérêts · mandat municipal",
+          "url": "https://www.hatvp.fr/livraison/dossiers/ruffin-laurence-di36354-commune-grenoble.pdf"
+        },
+        {
+          "date": "2026-09-20",
+          "label": "Déclaration modificative d’intérêts · mandat municipal",
+          "url": "https://www.hatvp.fr/livraison/dossiers/ruffin-laurence-dim36357-commune-grenoble.pdf"
+        }
+      ],
+      "register": "https://www.hatvp.fr/fiche-nominative/?declarant=ruffin-laurence-30363"
+    },
+    {
+      "id": "joissains",
+      "name": "Sophie Joissains",
+      "office": "Maire d’Aix-en-Provence",
+      "since": "2026-03-27",
+      "election": "https://www.aixenprovence.fr/Conseil-municipal-d-installation-Election-du-Maire-et-des-adjoints",
+      "interests": [
+        {
+          "date": "2026-05-26",
+          "label": "Déclaration d’intérêts · mandat municipal",
+          "url": "https://www.hatvp.fr/livraison/dossiers/joissains-sophie-di36109-commune-aix-en-provence.pdf"
+        }
+      ],
+      "register": "https://www.hatvp.fr/fiche-nominative/?declarant=joissains-sophie"
+    },
+    {
+      "id": "cazenave",
+      "name": "Thomas Cazenave",
+      "office": "Maire de Bordeaux",
+      "since": "2026-03-27",
+      "election": "https://seniorsreporters.bordeaux.fr/2026/05/02/thomas-cazenave-nouveau-maire-de-bordeaux/",
+      "interests": [
+        {
+          "date": "2026-04-11",
+          "label": "Déclaration d’intérêts · mandat municipal",
+          "url": "https://www.hatvp.fr/livraison/dossiers/cazenave-thomas-di36027-commune-bordeaux.pdf"
+        },
+        {
+          "date": "2026-06-16",
+          "label": "Déclaration modificative d’intérêts · mandat municipal",
+          "url": "https://www.hatvp.fr/livraison/dossiers/cazenave-thomas-dim36028-commune-bordeaux.pdf"
+        }
+      ],
+      "register": "https://www.hatvp.fr/fiche-nominative/?declarant=cazenave-thomas-1812"
+    },
+    {
+      "id": "bouget",
+      "name": "Vincent Bouget",
+      "office": "Maire de Nîmes",
+      "since": "2026-03-27",
+      "election": "https://www.nimes.fr/espace-presse/2026/conseil-municipal-dinstallation-plus-dun-millier-de-personnes-venu-assister-a-lelection-de-vincent-bouget-nouveau-maire-de-nimes",
+      "interests": [
+        {
+          "date": "2026-05-17",
+          "label": "Déclaration d’intérêts · mandat municipal",
+          "url": "https://www.hatvp.fr/livraison/dossiers/bouget-vincent-di36281-commune-nimes.pdf"
+        },
+        {
+          "date": "2026-09-23",
+          "label": "Déclaration modificative d’intérêts · mandat municipal",
+          "url": "https://www.hatvp.fr/livraison/dossiers/bouget-vincent-dim36282-commune-nimes.pdf"
+        }
+      ],
+      "register": "https://www.hatvp.fr/fiche-nominative/?declarant=bouget-vincent-22380"
+    },
+    {
+      "id": "falorni",
+      "name": "Olivier Falorni",
+      "office": "Maire de La Rochelle",
+      "since": "2026-03-28",
+      "election": "https://affichagelegal.larochelle.fr/conseil-municipal/deliberations-adoptees/-/recherche-avancee/proxy/0da5de22-320e-44f2-b5b5-e7484989719d/1.1/dcm280326_02_fixation_nbre_adjoints_adjoints_de_quartiers.pdf#page=1",
+      "interests": [
+        {
+          "date": "2026-06-01",
+          "label": "Déclaration d’intérêts · mandat municipal",
+          "url": "https://www.hatvp.fr/livraison/dossiers/falorni-olivier-di36094-commune-la-rochelle.pdf"
+        }
+      ],
+      "register": "https://www.hatvp.fr/fiche-nominative/?declarant=falorni-olivier"
+    },
+    {
+      "id": "forissier",
+      "name": "Nicolas Forissier",
+      "office": "Maire de La Châtre",
+      "since": "2026-03-22",
+      "election": "https://www.lachatre.fr/images/common/pdf/156/proces-verbal---cm--22.03.2026.pdf#page=3",
+      "interests": [],
+      "register": "https://www.hatvp.fr/fiche-nominative/?declarant=forissier-nicolas",
+      "publicationNote": "Les déclarations patrimoniales liées ici correspondent à sa fonction au gouvernement."
+    },
+    {
+      "id": "dupont-aignan",
+      "name": "Nicolas Dupont-Aignan",
+      "office": "Maire d’Yerres",
+      "since": "2026-03-22",
+      "election": "https://www.yerres.fr/les-actualites/retour-sur-le-conseil-municipal-dinstallation/",
+      "interests": [],
+      "register": "https://www.hatvp.fr/fiche-nominative/?declarant=dupont-aignan-nicolas",
+      "publicationNote": "Le registre de la HATVP indique une déclaration d’intérêts municipale déposée le 22 mai 2026 et en attente de publication au 4 décembre 2026."
+    },
+    {
+      "id": "roussel",
+      "name": "Fabien Roussel",
+      "office": "Maire de Saint-Amand-les-Eaux",
+      "since": "2026-03-22",
+      "election": "https://saint-amand-les-eaux.fr/sites/default/files/2026-04/pv_22.03.26.pdf#page=3",
+      "interests": [],
+      "publicationNote": "La déclaration patrimoniale liée ici correspond à sa candidature à la présidentielle de 2022."
     }
   ]
 }

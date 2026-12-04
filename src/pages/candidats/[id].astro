@@ -24,6 +24,7 @@ import { voteCasePath } from '../../lib/legislative-votes.mjs';
 import { voteCases } from '../../lib/votes-data';
 import { questions } from '../../lib/questions';
 import {
+  municipalPatrimoineUrl,
   patrimoine,
   patrimoineProfiles,
   patrimoineUrl,
@@ -180,7 +181,7 @@ const candidateQuestions = questions.filter(
       <a href={patrimoineUrl(patrimoineProfile.id)}>Patrimoine déclaré</a>
     )}
     {municipalPatrimoine && (
-      <a href={`/patrimoine/#municipales-${candidate.id}`}>Mandat municipal</a>
+      <a href={municipalPatrimoineUrl(candidate.id)}>Mandat municipal</a>
     )}
     {programmeReviews.length > 0 && (
       <a href="#programme-lecture">Relecture du programme</a>

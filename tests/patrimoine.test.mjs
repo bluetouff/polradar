@@ -26,6 +26,13 @@ test('un passif manquant bloque le net et une valeur nulle reste un point', () =
     patrimoineNet({ assets: { cents: 100 }, debts: { cents: 137 } }),
     -37,
   );
+  assert.equal(
+    patrimoineNet({
+      assets: { cents: 100, observedAt: '2022-01-01' },
+      debts: { cents: 137, observedAt: '2022-02-01' },
+    }),
+    null,
+  );
   const row = (id, referenceDate, cents) => ({
     id,
     referenceDate,
@@ -68,4 +75,24 @@ test('les évolutions de mandat gardent leur périmètre et leur date de dépôt
     [33628100, 61068100],
   );
   assert.equal(seriesFor('chirac', 'property').points[0].cents, 57701953);
+});
+
+test('les soldes datés et les prêts de campagne ont leurs propres séries', () => {
+  const pointsFor = (id, key) =>
+    patrimoineProfiles
+      .find((profile) => profile.id === id)
+      .series.find((series) => series.key === key)
+      .points.map(({ date, cents }) => [date, cents]);
+  assert.deepEqual(pointsFor('mitterrand', 'currentAccount'), [
+    ['1988-03-07', 7376855],
+    ['1995-04-02', 3548769],
+  ]);
+  assert.deepEqual(pointsFor('poutou', 'bank'), [
+    ['2017-02-28', 2266510],
+    ['2022-01-01', 9908930],
+  ]);
+  assert.deepEqual(pointsFor('lepen', 'campaignDebts'), [
+    ['2017-01-01', 541500000],
+    ['2022-01-01', 1069177500],
+  ]);
 });
