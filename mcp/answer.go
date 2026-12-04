@@ -574,7 +574,7 @@ func (c *snapshot) answerContext(ctx context.Context, a answerArgs) (any, bool, 
 		for i := range result.Results {
 			item := &result.Results[i]
 			if n, ok := c.byID[item.ID]; ok && item.Passage == nil && item.Version != "" {
-				item.Passage = c.measurePassage(*item, c.Measures[n], topic)
+				c.attachMeasurePassages(item, c.Measures[n], topic)
 			}
 		}
 	}
