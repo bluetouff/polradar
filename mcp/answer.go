@@ -551,6 +551,20 @@ func (c *snapshot) answer(a answerArgs) (any, bool, error) {
 }
 
 func finalizeAnswer(result documentaryAnswer, format string) (any, bool, error) {
+	for i := range result.Results {
+		item := &result.Results[i]
+		if p := item.Passage; p != nil {
+			// Existing clients read resume and sources. Keep that projection
+			// usable while preserving a long excerpt in its dedicated field.
+			if item.Summary == "" && len(p.Text) <= 2000 {
+				item.Summary = p.Text
+			}
+			item.Sources = slices.Clone(item.Sources)
+			for _, ref := range p.References {
+				item.addSource(answerSource{ID: p.Source.ID, Document: ref.Label, URL: ref.URL, Passage: p.Source.Passage})
+			}
+		}
+	}
 	if result.State == "documente" && slices.ContainsFunc(result.Results, func(row answerItem) bool { return len(row.Sources) == 0 }) {
 		result.describe("partiel", "piece_non_disponible", "Une référence originale manque dans la réponse. La rubrique indique le périmètre des données disponibles.")
 	}
