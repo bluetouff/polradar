@@ -8,9 +8,11 @@ import EconomicScenario from '../../../components/EconomicScenario.astro';
 import SimulatorProposals from '../../../components/SimulatorProposals.astro';
 import { sourceById } from '../../../lib/data';
 import { euro } from '../../../lib/csg-paie.mjs';
+import { scenarioDocument } from '../../../lib/economic-scenarios';
 import {
   electricityBudget,
   electricityComparison,
+  electricityMixedExample,
   electricityProfiles,
   electricityPolicies,
   electricitySources,
@@ -19,7 +21,8 @@ import {
 const coverage = everydayCoverageById.get('electricite')!;
 const topic = everydayQuestionsById.get('climat-prix-electricite-menages');
 const sample = electricityProfiles[0];
-const initialTransmission = 50;
+const initialTransmission = 100;
+const mixedExample = electricityMixedExample();
 const result = electricityComparison(
   sample.kva,
   sample.referenceKwh,
@@ -151,6 +154,7 @@ const maxGain = Math.max(
           <div class="scenarios">
             {electricityPolicies.map((policy, index) => {
               const item = result.alternatives[index];
+              const document = scenarioDocument(policy);
               return (
                 <article data-case={item.measure}>
                   <div class="bill-row">
@@ -187,11 +191,12 @@ const maxGain = Math.max(
                       height="4"
                     />
                   </svg>
+                  <p class="energy-scope">{policy.scopeNote}</p>
                   <p class="energy-quiet">
                     <span data-full>{euro(item.fullDifference)}</span> à 100 % ·
                     {policy.status} ·{' '}
-                    <a href={'/mesures/' + policy.measure + '/'}>
-                      Fiche de la proposition
+                    <a href={document.href}>
+                      Fiche de la proposition v{document.revision}
                     </a>
                   </p>
                 </article>
@@ -315,10 +320,12 @@ const maxGain = Math.max(
         </p>
         <p>
           Si deux mesures modifiaient à la fois l’accise et la TVA, il faudrait
-          les recalculer ensemble. La TVA s’applique aussi à l’accise. À 2 200
-          kWh, l’association hypothétique de l’accise à 12,04 €/MWh et de la TVA
-          à 5,5 % donnerait 96,32 € d’économie avec transmission intégrale. La
-          somme des gains affichés séparément serait de 102,24 €.
+          les recalculer ensemble. La TVA s’applique aussi à l’accise. À{' '}
+          {number(mixedExample.kwh)} kWh, l’association hypothétique de l’accise
+          à 12,04 €/MWh et de la TVA à 5,5 % donnerait{' '}
+          {euro(mixedExample.combinedDifference)} d’économie avec transmission
+          intégrale. La somme des gains séparés serait de{' '}
+          {euro(mixedExample.separateDifferences)}.
           <a href="/dossiers/electricite-tva-accise/">
             Étude de la facture et des mesures
           </a>
@@ -415,7 +422,7 @@ const maxGain = Math.max(
       value.toLocaleString('fr-FR') +
       ' kWh · ' +
       kva +
-      ' kVA · hors abonnement · ' +
+      ' kVA · tarif du 1er août 2026 · hors abonnement · ' +
       percent +
       ' % de transmission';
   }
@@ -564,6 +571,11 @@ const maxGain = Math.max(
   .bill article {
     padding: 0.7rem 0;
     border-top: 1px solid var(--scenario-line);
+  }
+
+  .energy-scope {
+    font-size: 0.88rem;
+    color: var(--scenario-muted);
   }
 
   .energy-budget {

@@ -94,7 +94,31 @@ const evidence = {
 };
 const nextOffset = { type: ['integer', 'null'], minimum: 0 };
 const answerLink = object({ libelle: str, url });
+const answerFilterId = {
+  ...str,
+  maxLength: 96,
+  pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$',
+};
 const schemas = {
+  PassageIndexe: object(
+    {
+      id: str,
+      nature: {
+        ...str,
+        enum: [
+          'texte-editorial',
+          'citation-originale',
+          'repere-documentaire',
+          'donnee-documentee',
+        ],
+      },
+      texte: str,
+      source: ref('PreuveDocumentaire'),
+      references: array(answerLink),
+    },
+    ['nature', 'texte', 'source'],
+  ),
+
   MethodeComparativeSondages: object({
     fenetreJours: { ...count, minimum: 1, maximum: 366 },
     ponderation: str,
@@ -124,8 +148,77 @@ const schemas = {
             'Suite de la recherche dans la révision indiquée par expectedRevision.',
         },
         expectedRevision: revisionFilter.schema,
+        constraints: ref('ContraintesDocumentaires'),
       },
       ['question'],
+    ),
+    additionalProperties: false,
+  },
+  ContraintesDocumentaires: {
+    ...object(
+      {
+        candidates: {
+          ...array(answerFilterId),
+          maxItems: 6,
+          uniqueItems: true,
+        },
+        party: {
+          ...str,
+          maxLength: 120,
+          description: 'Nom exact de la formation qui signe la proposition.',
+        },
+        author: {
+          ...str,
+          maxLength: 120,
+          description: 'Nom exact de l’auteur documentaire.',
+        },
+        theme: answerFilterId,
+        type: {
+          ...str,
+          enum: [
+            'agenda',
+            'breve',
+            'candidat',
+            'dossier',
+            'droit',
+            'evenement',
+            'evolution',
+            'indicateur',
+            'mesure',
+            'question',
+            'repere',
+            'simulateur',
+            'sondage',
+            'source',
+            'territoire',
+            'theme',
+            'verification',
+            'vote',
+          ],
+        },
+        catalogueYear: {
+          ...str,
+          pattern: '^[1-9][0-9]{3}$',
+          description: 'Année de la fiche dans le catalogue Web.',
+        },
+        year: { ...str, pattern: '^[1-9][0-9]{3}$' },
+        from: date,
+        to: date,
+        scope: {
+          ...str,
+          enum: ['campagne', 'parti', 'orientation', 'archive'],
+        },
+        archives: {
+          type: 'boolean',
+          description: 'Inclure les fiches documentaires archivées.',
+        },
+        version: { ...count, minimum: 1, maximum: 100000 },
+        edition: {
+          ...date,
+          description: 'Date de l’édition du corpus servie.',
+        },
+      },
+      [],
     ),
     additionalProperties: false,
   },
@@ -294,8 +387,19 @@ const schemas = {
         titre: str,
         explication: str,
         motif: str,
-        absence: ref('AbsenceDocumentaire'),
-        couverture: ref('CouvertureDocumentaire'),
+        contraintes: ref('ContraintesDocumentaires'),
+        couverture: object(
+          {
+            perimetre: str,
+            total: nextOffset,
+            limite: count,
+            suivant: count,
+            candidaturesSansResultatAttribue: array(str),
+            url,
+            comparaison: ref('CouvertureComparaisonDocumentaire'),
+          },
+          ['perimetre', 'total', 'limite', 'url'],
+        ),
         resultats: {
           type: 'array',
           maxItems: 12,
@@ -310,12 +414,9 @@ const schemas = {
                 ...str,
                 enum: ['extraits', 'texte-integral', 'notice-seule'],
               },
-              passageIndexe: ref('PassageDocumentaire'),
-              passagesComplementaires: {
-                ...array(ref('PassageDocumentaire')),
-                maxItems: 8,
-              },
-              passagesTronques: { type: 'boolean' },
+              passageIndexe: ref('PassageIndexe'),
+              passagesIndexes: { ...array(ref('PassageIndexe')), maxItems: 4 },
+              autresPassagesDisponibles: { type: 'boolean' },
               auteur: str,
               statut: str,
               date,
@@ -767,7 +868,7 @@ export const openapi = {
               operationId: key,
               summary: title,
               description:
-                'Lecture seule à partir du service 1.6. Transmettez la question dans le corps JSON. Pour une requête avec Origin, utilisez https://polradar.fr.',
+                'Transmettez la question dans le corps JSON. La présence de donnees.contraintes identifie la prise en charge du contrat de filtres. Un filtre non applicable aux preuves disponibles est signalé dans motif. Pour une requête avec Origin, utilisez https://polradar.fr.',
               requestBody: {
                 required: true,
                 content: json(ref('QuestionDocumentaire')),

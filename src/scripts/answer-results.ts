@@ -15,6 +15,22 @@ const detailTitles: Record<string, string> = {
   position_non_documentee: 'Position non documentée dans le dossier',
   complements_seuls: 'Éléments de contexte',
 };
+
+interface LookupOptions {
+  mode?: 'recherche';
+  offset?: number;
+  expectedRevision?: string;
+  constraints?: {
+    candidates?: string[];
+    theme?: string;
+    type?: string;
+    year?: string;
+    catalogueYear?: string;
+    archives?: boolean;
+  };
+  labels?: string[];
+  onResult?: (value: unknown, offset: number, passages: boolean) => void;
+}
 const scopeNames: Record<string, string> = {
   campagne: 'Proposition de campagne',
   parti: 'Proposition de parti',
@@ -131,36 +147,39 @@ function renderPassage(passage: Record<string, unknown>) {
   const source = record(passage.source);
   const excerpt = text(passage.texte);
   const citation = documentLink(text(source.document), source.url, true);
-  if (!excerpt || !citation) return null;
-  const section = el('div', undefined, 'answer-passage');
-  section.append(
-    el(
-      'strong',
-      labelFor(
-        {
-          'citation-originale': 'Extrait du document',
-          'texte-editorial': 'Texte de Polradar',
-          'repere-documentaire': 'Repère dans le document',
-          'donnee-documentee': 'Donnée sourcée',
-        },
-        passage.nature,
+  if (excerpt && citation) {
+    const original = passage.nature === 'citation-originale';
+    const section = el('div', undefined, 'answer-passage');
+    section.append(
+      el(
+        'strong',
+        labelFor(
+          {
+            'citation-originale': 'Extrait du document',
+            'texte-editorial': 'Texte de Polradar',
+            'repere-documentaire': 'Repère dans le document',
+            'donnee-documentee': 'Donnée sourcée',
+          },
+          passage.nature,
+        ),
       ),
-    ),
-    el(passage.nature === 'citation-originale' ? 'blockquote' : 'p', excerpt),
-  );
-  const reference = el('p', undefined, 'answer-meta');
-  reference.append(citation);
-  if (text(source.passage)) reference.append(' · ', text(source.passage));
-  section.append(reference);
-  for (const ref of rows(passage.references)) {
-    const link = documentLink(text(ref.libelle), ref.url, true);
-    if (link) {
-      const line = el('p');
-      line.append(link);
-      section.append(line);
+    );
+    section.append(el(original ? 'blockquote' : 'p', excerpt));
+    const reference = el('p', undefined, 'answer-meta');
+    reference.append(citation);
+    if (text(source.passage)) reference.append(' · ', text(source.passage));
+    section.append(reference);
+    for (const ref of rows(passage.references)) {
+      const link = documentLink(text(ref.libelle), ref.url, true);
+      if (link) {
+        const line = el('p');
+        line.append(link);
+        section.append(line);
+      }
     }
+    return section;
   }
-  return section;
+  return null;
 }
 
 function renderResult(
@@ -218,8 +237,12 @@ function renderResult(
       row.append(el('p', text(relation.justification), 'answer-meta'));
   }
   const passage = record(entry.passageIndexe);
-  const primaryPassage = renderPassage(passage);
-  if (primaryPassage) row.append(primaryPassage);
+  const excerpt = text(passage.texte);
+  const evidence = rows(entry.passagesIndexes);
+  const displayedPassages = (evidence.length ? evidence : [passage])
+    .map(renderPassage)
+    .filter((node) => node !== null);
+  if (displayedPassages.length) row.append(...displayedPassages);
   else if (entry.contenuDisponible === 'notice-seule') {
     row.append(
       el(
@@ -228,7 +251,15 @@ function renderResult(
       ),
     );
   }
-  if (text(entry.resume) && text(entry.resume) !== text(passage.texte))
+  if (entry.autresPassagesDisponibles === true)
+    row.append(
+      el(
+        'p',
+        'D’autres passages figurent dans le document cité.',
+        'answer-meta',
+      ),
+    );
+  if (text(entry.resume) && text(entry.resume) !== excerpt)
     row.append(el('p', text(entry.resume)));
   const otherPassages = rows(entry.passagesComplementaires)
     .map(renderPassage)
@@ -407,16 +438,14 @@ export function documentaryAnswer() {
     document.querySelector<HTMLAnchorElement>('#answer-correction')!;
   const retry = document.querySelector<HTMLButtonElement>('#answer-retry')!;
   const next = document.querySelector<HTMLButtonElement>('#answer-next')!;
-  type RequestOptions = {
-    mode?: 'recherche';
-    offset?: number;
-    expectedRevision?: string;
-  };
-  let lastOptions: RequestOptions = {};
-  let continuation: RequestOptions | undefined;
+  const filters = document.querySelector<HTMLElement>('#answer-filters')!;
+  const saved = document.querySelector<HTMLElement>('#answer-saved')!;
+  const refresh = document.querySelector<HTMLButtonElement>('#answer-refresh')!;
+  let continuation: LookupOptions | undefined;
   let active: AbortController | undefined;
-  let last = '';
+  let last: { question: string; options: LookupOptions } | undefined;
   let focus = true;
+  let displayed: unknown;
 
   function present(title: string, detail: string, state: string) {
     heading.textContent = title;
@@ -445,10 +474,11 @@ export function documentaryAnswer() {
     if (
       typeof suivant === 'number' &&
       Number.isSafeInteger(suivant) &&
-      suivant > (lastOptions.offset ?? 0) &&
+      suivant > (last?.options.offset ?? 0) &&
       /^[a-f0-9]{40}$/.test(revision)
     ) {
       continuation = {
+        ...last?.options,
         mode: 'recherche',
         offset: suivant,
         expectedRevision: revision,
@@ -488,7 +518,7 @@ export function documentaryAnswer() {
         renderResult(entry, index, items.length === 1 && entry.titre === title),
       ),
     );
-    results.start = 1 + (lastOptions.offset ?? 0);
+    results.start = 1 + (last?.options.offset ?? 0);
     correction.hidden = !items.length;
     if (absenceProof) paths.append(absenceProof);
     for (const target of rows(answer.liens)) {
@@ -529,13 +559,26 @@ export function documentaryAnswer() {
     const index = documentLink('Consulter le périmètre', extent.url);
     if (index && index.href !== absenceProof?.href) scope.append(index);
     coverage.hidden = !scope.childElementCount;
-    present(title, text(answer.explication), state);
+    const boundedProposals =
+      answer.intention === 'proposition' &&
+      answer.motif === 'liste_bornee' &&
+      typeof extent.total === 'number' &&
+      Number.isSafeInteger(extent.total) &&
+      extent.total > items.length &&
+      items.length > 0 &&
+      Object.keys(record(answer.contraintes)).length > 0;
+    const detail = boundedProposals
+      ? `${extent.total} propositions correspondent aux filtres. ${items.length === 1 ? 'La première est affichée.' : 'Les ' + items.length + ' premières sont affichées.'}`
+      : text(answer.explication);
+    present(title, detail, state);
+    displayed = value;
   }
 
   function clear() {
     active?.abort();
     active = undefined;
-    last = '';
+    last = undefined;
+    displayed = undefined;
     continuation = undefined;
     next.hidden = true;
     panel.hidden = true;
@@ -549,18 +592,78 @@ export function documentaryAnswer() {
     scope.replaceChildren();
     coverage.hidden = true;
     coverage.open = false;
+    filters.hidden = true;
+    saved.hidden = true;
+    refresh.hidden = true;
   }
 
-  async function lookup(
+  function showFilters(labels?: string[]) {
+    filters.textContent = labels?.length
+      ? 'Filtres demandés · ' + labels.join(' · ')
+      : '';
+    filters.hidden = !labels?.length;
+  }
+
+  function restore(
+    value: unknown,
+    opened: number[],
     question: string,
-    moveFocus = true,
-    options: RequestOptions = {},
+    options: LookupOptions,
+    update: () => void,
   ) {
     clear();
+    focus = false;
+    last = { question, options };
+    try {
+      render(value);
+    } catch {
+      clear();
+      return;
+    }
+    showFilters(options.labels);
+    panel.querySelectorAll('details').forEach((detail, index) => {
+      detail.open = opened.includes(index);
+    });
+    const revision = text(record(value).revisionDuSite);
+    const verified = text(record(value).corpusVerifieLe);
+    function showEdition(current: string) {
+      if (displayed !== value) return;
+      saved.textContent =
+        current && revision !== current
+          ? 'Réponse conservée d’une édition antérieure. Actualisez-la pour consulter le corpus actuel.'
+          : 'Réponse conservée dans cet onglet' +
+            (verified ? ' · Corpus vérifié le ' + dayText(verified) : '') +
+            '.';
+      saved.hidden = false;
+      if (current && revision !== current) {
+        continuation = undefined;
+        next.hidden = true;
+      }
+    }
+    showEdition(panel.dataset.revision ?? '');
+    refresh.hidden = false;
+    refresh.onclick = update;
+    // This fixed URL verifies the edition without retransmitting the question.
+    void fetch('/build.json', {
+      cache: 'no-store',
+      credentials: 'omit',
+      redirect: 'error',
+      referrerPolicy: 'no-referrer',
+      signal: AbortSignal.timeout(3500),
+    })
+      .then(async (response) => {
+        if (!response.ok) return;
+        const current = text(record(await response.json()).sourceCommit);
+        if (/^[a-f\d]{40}$/.test(current)) showEdition(current);
+      })
+      .catch(() => undefined);
+  }
+
+  async function lookup(question: string, options: LookupOptions = {}) {
+    clear();
     if (!question.trim()) return;
-    last = question;
-    lastOptions = options;
-    focus = moveFocus;
+    last = { question, options };
+    focus = true;
     const current = new AbortController();
     active = current;
     notice.textContent = 'Recherche documentaire en cours.';
@@ -576,18 +679,19 @@ export function documentaryAnswer() {
           'Content-Type': 'application/json',
         },
         signal: AbortSignal.any([current.signal, AbortSignal.timeout(12000)]),
-        body: JSON.stringify({ question, ...options }),
+        body: JSON.stringify({
+          question,
+          constraints: options.constraints,
+          mode: options.mode,
+          offset: options.offset,
+          expectedRevision:
+            options.expectedRevision ??
+            (options.constraints || options.mode
+              ? panel.dataset.revision || undefined
+              : undefined),
+        }),
       });
       if (active !== current) return;
-      if (response.status === 409) {
-        lastOptions = { mode: 'recherche' };
-        present(
-          'Nouvelle édition disponible',
-          'Relancez la recherche pour lire les textes de cette édition.',
-          'indisponible',
-        );
-        return;
-      }
       if (response.status === 429) {
         present(
           'Trop de demandes',
@@ -596,9 +700,50 @@ export function documentaryAnswer() {
         );
         return;
       }
+      if (options.constraints && response.status === 400) {
+        present(
+          'Filtres documentaires indisponibles',
+          'Le service ne peut pas appliquer ces filtres. Vous pouvez les modifier ou consulter les résultats du catalogue.',
+          'filtres-indisponibles',
+        );
+        showFilters(options.labels);
+        return;
+      }
+      if (response.status === 409) {
+        present(
+          'Nouvelle édition disponible',
+          'Rechargez la page, puis validez votre question pour utiliser la nouvelle édition.',
+          'edition-differente',
+        );
+        showFilters(options.labels);
+        return;
+      }
       if (!response.ok) throw Error('Réponse indisponible');
       const payload: unknown = await response.json();
-      if (active === current) render(payload);
+      if (active !== current) return;
+      if (options.constraints) {
+        const applied = record(record(record(payload).donnees).contraintes);
+        const confirmed = Object.entries(options.constraints).every(
+          ([key, value]) =>
+            JSON.stringify(applied[key]) === JSON.stringify(value),
+        );
+        if (!confirmed) {
+          present(
+            'Filtres documentaires indisponibles',
+            'Le service ne confirme pas l’application de ces filtres. Vous pouvez consulter les résultats du catalogue.',
+            'filtres-indisponibles',
+          );
+          showFilters(options.labels);
+          return;
+        }
+      }
+      render(payload);
+      showFilters(options.labels);
+      options.onResult?.(
+        payload,
+        options.offset ?? 0,
+        options.mode === 'recherche',
+      );
     } catch {
       if (active === current) {
         present(
@@ -614,9 +759,20 @@ export function documentaryAnswer() {
       }
     }
   }
-  retry.addEventListener('click', () => void lookup(last, true, lastOptions));
   next.addEventListener('click', () => {
-    if (continuation) void lookup(last, true, continuation);
+    if (last && continuation) void lookup(last.question, continuation);
   });
-  return { clear, lookup };
+  retry.addEventListener('click', () => {
+    if (last) void lookup(last.question, last.options);
+  });
+  return {
+    clear,
+    lookup,
+    restore,
+    opened() {
+      return [...panel.querySelectorAll('details')].flatMap((detail, index) =>
+        detail.open ? [index] : [],
+      );
+    },
+  };
 }

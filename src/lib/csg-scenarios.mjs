@@ -1,6 +1,35 @@
 import { csgExample } from './csg-paie.mjs';
 
 export const csgScenarioSalaries = [200000, 300000, 400000, 500000];
+export const csgScenarioReference = {
+  date: '2026-01-01',
+  url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F2302',
+};
+export const csgPolicySources = {
+  attal: {
+    measure: 'attal-csg-salaires',
+    revision: 2,
+    source: 'attal-restos-modele-social',
+    status: 'Déclaration de campagne du 16 novembre 2026',
+    treatment: 'simule',
+  },
+  appel: {
+    measure: 'saforcada-reduire-csg-salaires-deux-tranches',
+    revision: 2,
+    source: 'saforcada-charte-tva',
+    fragment: 'page=4',
+    author: 'L’Appel au Peuple',
+    status: 'Scénario de faisabilité du parti · septembre 2026',
+    treatment: 'simule',
+  },
+  glucksmann: {
+    measure: 'glucksmann-csg-salaires',
+    revision: 3,
+    source: 'glucksmann-entretien-ebra-salaires',
+    status: 'Déclaration de campagne du 17 novembre 2026',
+    treatment: 'repere',
+  },
+};
 
 export const csgScenarioSources = {
   payroll: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F2302',

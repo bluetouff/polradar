@@ -9,6 +9,7 @@ import {
   patrimoineDateLabels,
   patrimoineMetric,
   patrimoineNet,
+  situationDate,
   patrimoineProfiles,
 } from '../../lib/patrimoine.mjs';
 import '../../styles/patrimoine.css';
@@ -73,7 +74,7 @@ const sourceKinds = {
       <h2 id="declarations">Déclarations et sources</h2>
       <ol class="patrimoine-records">
         {person.declarations.map((row) => {
-          const net = patrimoineNet(row.amounts, row.referenceDate);
+          const net = patrimoineNet(row.amounts, situationDate(row));
           const metrics = [
             ['assets', row.amounts.assets?.cents, row.amounts.assets],
             ['debts', row.amounts.debts?.cents, row.amounts.debts],
@@ -133,7 +134,11 @@ const sourceKinds = {
                   .filter(([, cents]) => cents !== null && cents !== undefined)
                   .map(([field, cents, evidence]) => (
                     <div>
-                      <dt>{patrimoineMetric[field]}</dt>
+                      <dt>
+                        {field === 'net' && !evidence
+                          ? 'Patrimoine net calculé'
+                          : patrimoineMetric[field]}
+                      </dt>
                       <dd>
                         <strong>{formatPatrimoine(cents!)}</strong>
                         {evidence ? (
@@ -168,6 +173,13 @@ const sourceKinds = {
                     </div>
                   ))}
               </dl>
+              {net === null && row.amounts.assets && row.amounts.debts && (
+                <p class="patrimoine-record-note">
+                  Le net ne peut pas être calculé. La déclaration ne permet pas
+                  de rapprocher un actif et des dettes de même périmètre à une
+                  même date de situation.
+                </p>
+              )}
               {row.note && <p class="patrimoine-record-note">{row.note}</p>}
               <a class="inline-action" href={row.source.url}>
                 {sourceKinds[row.source.kind]} · {row.source.label} ↗

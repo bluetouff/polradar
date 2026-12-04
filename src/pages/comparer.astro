@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { candidates, themes } from '../lib/data';
 import { questions, questionThemes } from '../lib/questions';
-import { positionDivergences } from '../lib/divergence-data';
+import { comparisonReadings } from '../lib/comparison-readings';
 import { digitalLawRoot } from '../lib/digital-law.mjs';
 import { maxComparisonCandidates } from '../lib/compare-selection';
 import { economicScenariosPath } from '../lib/economic-scenarios';
@@ -11,17 +11,8 @@ import { sourceCommit } from '../../scripts/release-revision.mjs';
 import '../styles/comparison-tabs.css';
 import '../styles/questions.css';
 
-const positionsByQuestion = new Map(
-  positionDivergences.map(({ id, context, positions }) => [
-    id,
-    {
-      context,
-      positions: positions.map(({ label, entries }) => ({
-        label,
-        versions: entries.map(({ version }) => version.id),
-      })),
-    },
-  ]),
+const readingsByTheme = new Map(
+  comparisonReadings.map(({ theme, digest }) => [theme, digest]),
 );
 ---
 
@@ -76,36 +67,12 @@ const positionsByQuestion = new Map(
         {questionThemes.map((theme) => {
           const rows = questions.filter((row) => row.theme === theme.id);
           return rows.length ? (
-            <optgroup label={theme.label}>
+            <optgroup
+              label={theme.label}
+              data-reading={readingsByTheme.get(theme.id)}
+            >
               {rows.map((question) => (
-                <option
-                  value={question.id}
-                  data-theme={question.theme}
-                  data-versions={question.entries
-                    .map(({ version }) => version.id)
-                    .join(' ')}
-                  data-reading={JSON.stringify({
-                    candidates: question.candidateIds.length,
-                    coverage: question.coverage,
-                    alerts: question.alerts,
-                    complements: question.complements.map(
-                      ({ version, relation }) => ({
-                        versionId: version.id,
-                        justification: relation.justification,
-                      }),
-                    ),
-                    reviews: question.reviews.map(
-                      ({ candidate, sourceId, locator, checked }) => ({
-                        candidate,
-                        sourceId,
-                        locator,
-                        checked,
-                      }),
-                    ),
-                    related: question.related,
-                    ...positionsByQuestion.get(question.id),
-                  })}
-                >
+                <option value={question.id} data-theme={question.theme}>
                   {question.title}
                 </option>
               ))}

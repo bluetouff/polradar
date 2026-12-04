@@ -37,49 +37,47 @@ func decodeAnswerArgs(body []byte) (answerArgs, error) {
 	if !utf8.Valid(body) {
 		return args, errFilter
 	}
+	err := decodeAnswerObject(body, false, map[string]any{
+		"mode": &args.Mode, "format": &args.Format, "offset": &args.Offset,
+		"question": &args.Question, "expectedRevision": &args.ExpectedRevision, "constraints": &args.Constraints,
+	})
+	if err != nil {
+		return args, err
+	}
+	return args, validateAnswerArgs(args)
+}
+
+func (f *answerConstraints) UnmarshalJSON(body []byte) error {
+	return decodeAnswerObject(body, true, map[string]any{
+		"candidates": &f.Candidates, "party": &f.Party, "author": &f.Author, "theme": &f.Theme,
+		"type": &f.Type, "year": &f.Year, "from": &f.From, "to": &f.To, "scope": &f.Scope,
+		"catalogueYear": &f.CatalogueYear, "archives": &f.Archives, "version": &f.Version, "edition": &f.Edition,
+	})
+}
+
+func decodeAnswerObject(body []byte, rejectEmptyStrings bool, fields map[string]any) error {
 	decoder := json.NewDecoder(bytes.NewReader(body))
 	if token, err := decoder.Token(); err != nil || token != json.Delim('{') {
-		return args, errFilter
+		return errFilter
 	}
-	fields := map[string]bool{}
 	for decoder.More() {
 		token, err := decoder.Token()
 		key, ok := token.(string)
-		if err != nil || !ok || fields[key] || key != "question" && key != "expectedRevision" && key != "format" && key != "mode" && key != "offset" {
-			return args, errFilter
+		dst, known := fields[key]
+		var value json.RawMessage
+		if err != nil || !ok || !known || decoder.Decode(&value) != nil || bytes.Equal(value, []byte("null")) ||
+			rejectEmptyStrings && bytes.Equal(value, []byte(`""`)) || json.Unmarshal(value, dst) != nil {
+			return errFilter
 		}
-		fields[key] = true
-		if key == "offset" {
-			var offset *int
-			if err := decoder.Decode(&offset); err != nil || offset == nil {
-				return args, errFilter
-			}
-			args.Offset = *offset
-			continue
-		}
-		token, err = decoder.Token()
-		value, ok := token.(string)
-		if err != nil || !ok {
-			return args, errFilter
-		}
-		switch key {
-		case "mode":
-			args.Mode = value
-		case "question":
-			args.Question = value
-		case "expectedRevision":
-			args.ExpectedRevision = value
-		case "format":
-			args.Format = value
-		}
+		delete(fields, key)
 	}
 	if token, err := decoder.Token(); err != nil || token != json.Delim('}') {
-		return args, errFilter
+		return errFilter
 	}
 	if _, err := decoder.Token(); err != io.EOF {
-		return args, errFilter
+		return errFilter
 	}
-	return args, validateAnswerArgs(args)
+	return nil
 }
 
 func serveAnswer(w http.ResponseWriter, r *http.Request, data *store) {

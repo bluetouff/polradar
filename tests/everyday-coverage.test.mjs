@@ -106,3 +106,25 @@ test('le comparatif des retraites reprend chaque fiche actuelle sourcée des can
     false,
   );
 });
+
+test('une nouvelle réponse éditoriale peut être lue depuis un outil sans prendre part à son calcul', () => {
+  const base = coverage.get('loyers');
+  const added = measures.find(
+    (m) =>
+      m.theme === 'logement' &&
+      m.scope !== 'archive' &&
+      m.sourceRefs.length &&
+      candidates.some((c) => c.id === m.candidate && !c.withdrawnOn) &&
+      !base.positions.some((p) => p.measure === m.id),
+  );
+  assert.ok(added);
+  const expanded = everydayCoverage(
+    { candidates, measures, versions },
+    new Map([['loyers', [added.id, added.id]]]),
+  ).get('loyers');
+  assert.equal(expanded.calculated, base.calculated);
+  assert.deepEqual(
+    expanded.positions.filter((p) => p.measure === added.id),
+    [{ measure: added.id }],
+  );
+});

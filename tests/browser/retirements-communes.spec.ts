@@ -193,13 +193,13 @@ test('les propositions et leurs chiffres sourcés restent accessibles au clavier
       [
         'Anasse Kazib',
         '60 ans',
-        '55 ans pour les métiers pénibles',
+        'Âge pour les métiers pénibles',
         /^https:\/\/www\.revolutionpermanente\.fr\//,
       ],
       [
         'David Lisnard',
         '65 ans',
-        '43,5 annuités',
+        '43 ans et demi de cotisation',
         /^https:\/\/www\.youtube\.com\/watch\?v=_AWWtgUQ2dA/,
       ],
     ] as const) {
@@ -208,6 +208,16 @@ test('les propositions et leurs chiffres sourcés restent accessibles au clavier
       });
       await expect(row).toContainText(age);
       await expect(row).toContainText(durationOrCondition);
+      if (author === 'Anasse Kazib') {
+        const hardship = row
+          .locator('dl > div')
+          .filter({
+            has: page.getByText('Âge pour les métiers pénibles', {
+              exact: true,
+            }),
+          });
+        await expect(hardship).toContainText('55 ans');
+      }
       await expect(
         row.getByRole('link', { name: `Source ${author}` }),
       ).toHaveAttribute('href', source);

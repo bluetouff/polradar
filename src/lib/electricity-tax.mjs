@@ -29,31 +29,39 @@ export const electricityPolicies = [
   {
     author: 'Équinoxe',
     measure: 'mikolajczak-fiscalite-accise-electricite',
+    revision: 1,
     source: 'equinoxe-contre-budget-2027',
     label: 'Accise à 12,04 €/MWh',
     status: 'Contre-budget du parti pour 2027',
+    scopeNote: 'Effet sur la consommation seule, hors abonnement.',
     exciseCentsPerMwh: 1204,
   },
   {
     author: 'Selma Labib',
     measure: 'labib-fiscalite-tva-progressivite',
+    revision: 1,
     source: 'labib-lettre-finances-2026',
     label: 'Suppression de la TVA',
     status: 'Lettre de campagne publiée le 26 octobre 2026',
+    scopeNote:
+      'Consommation seule, hors abonnement et avant l’impôt de remplacement dont le barème reste inconnu.',
     vatPermille: 0,
   },
   {
     author: 'Marine Le Pen',
     measure: 'lepen-climat-tva-energie',
+    revision: 1,
+    // Revision 2 adds the campaign booklet. The model still uses amendment I-635.
+    reviewedRevision: 2,
     source: 'an-lepen-i635-tva-energies',
     label: 'TVA à 5,5 %',
     status: 'Amendement rejeté le 2 novembre 2026',
+    scopeNote:
+      'Consommation électrique seule, hors abonnement et autres énergies.',
     vatPermille: 55,
   },
 ];
 
-// Whole kWh in the form, cents only at the end. An upper bound keeps the
-// integer products safely below Number.MAX_SAFE_INTEGER.
 export const maxAnnualKwh = 1_000_000;
 
 // Price numerators are expressed in cents/kWh, with a common denominator
@@ -107,4 +115,22 @@ export function electricityComparison(kva, kwh, transmission = 100) {
     };
   });
   return { current, alternatives };
+}
+
+export function electricityMixedExample() {
+  const profile = electricityProfiles[0];
+  const kwh = profile.referenceKwh;
+  const [excisePolicy, , vatPolicy] = electricityPolicies;
+  const { current, alternatives } = electricityComparison(profile.kva, kwh);
+  const rate = electricityRate(profile, excisePolicy);
+  const combined = roundPrice(
+    kwh * rate.full * (1000 + vatPolicy.vatPermille),
+    rate.denominator * (1000 + standardVatPermille),
+  );
+  return {
+    kwh,
+    combinedDifference: current - combined,
+    separateDifferences:
+      alternatives[0].fullDifference + alternatives[2].fullDifference,
+  };
 }

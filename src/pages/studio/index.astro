@@ -4,11 +4,14 @@ import Icon from '../../components/Icon.astro';
 import { studioRights } from '../../lib/studio-rights';
 import {
   studioItems,
+  studioEmbedEdition,
   studioFamilies,
+  studioHostedArchive,
   studioPollArchives,
 } from '../../lib/studio';
 import { formatDate, meta } from '../../lib/data';
 import { pollReferenceDate } from '../../lib/features.mjs';
+import { archivedRetirement } from '../../lib/retirement-embed.mjs';
 import '../../styles/studio.css';
 const first = studioItems.find((i) => i.id === 'economie-inflation')!;
 type Option = {
@@ -17,6 +20,7 @@ type Option = {
   generated?: boolean;
   poll?: string;
   institute?: string;
+  archive?: string;
 };
 const families = Object.entries(studioFamilies)
   .map(([id, name]): { id: string; name: string; items: Option[] } => ({
@@ -24,7 +28,15 @@ const families = Object.entries(studioFamilies)
     name,
     items: studioItems
       .filter((i) => i.family === id)
-      .sort((a, b) => a.label.localeCompare(b.label, 'fr')),
+      .sort((a, b) => a.label.localeCompare(b.label, 'fr'))
+      .map((item) => ({
+        ...item,
+        archive: item.generated
+          ? undefined
+          : item.family === 'retraites'
+            ? archivedRetirement(item.id.slice('retraites-'.length)).image
+            : studioHostedArchive(studioEmbedEdition(item.id).frozen)?.svg,
+      })),
   }))
   .filter((f) => f.items.length);
 if (studioPollArchives.length)
@@ -99,6 +111,7 @@ const institutes = [
                   data-drawing={i.generated || undefined}
                   data-poll={i.poll}
                   data-institute={i.institute}
+                  data-archive={i.archive}
                   selected={i.id === first.id}
                 >
                   {i.label}
@@ -137,14 +150,14 @@ const institutes = [
         </label>
       </details>
       <details class="studio-options" open>
-        <summary>Publier le graphique</summary>
-        <label for="studio-mode">Édition à intégrer</label>
+        <summary>Intégrer le graphique</summary>
+        <label for="studio-mode">Mode d’intégration</label>
         <select id="studio-mode">
-          <option value="figee">Figée · données de cette édition</option>
-          <option value="actualisee">Actualisée · lien permanent</option>
+          <option value="figee">Autonome · données intégrées</option>
+          <option value="actualisee">Dynamique · données actualisées</option>
         </select>
         <p id="studio-mode-note">
-          L’édition figée conserve l’image de cette publication.
+          Le code autonome contient le graphique, ses données et ses références.
         </p>
         <label for="studio-code">Code à intégrer</label>
         <textarea
@@ -157,6 +170,18 @@ const institutes = [
           <Icon name="source" />
           Copier le code
         </button>
+      </details>
+      <details class="studio-options">
+        <summary>Édition archivée</summary>
+        <p id="studio-archive-note"></p>
+        <a id="studio-archive-link" hidden>
+          Ouvrir le SVG archivé
+        </a>
+        <p>
+          <a href="/studio/catalogue/#conservation">
+            Politique de conservation
+          </a>
+        </p>
       </details>
     </div>
     <p class="studio-prompt" id="studio-prompt" hidden>

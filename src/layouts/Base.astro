@@ -23,6 +23,7 @@ interface Props {
   title?: string;
   description?: string;
   section?: string;
+  mainClass?: string;
   noindex?: boolean;
   canonicalPath?: string;
   publicationTool?: boolean;
@@ -34,6 +35,7 @@ const {
   title = 'Présidentielle 2027',
   description = 'Programmes, candidatures, calendrier et sources de la présidentielle française de 2027.',
   section = '',
+  mainClass,
   publicationTool = false,
   articlePublished,
   lastModified,
@@ -180,7 +182,7 @@ const socialImageUrl = new URL(social.url, Astro.site);
         {!publicationTool && <SiteNavigation current={navigation.current} />}
       </header>
       <div class="page-column">
-        <main id="contenu" class="container" tabindex="-1">
+        <main id="contenu" class:list={['container', mainClass]} tabindex="-1">
           <slot />
           {!publicationTool &&
             language === 'fr' &&

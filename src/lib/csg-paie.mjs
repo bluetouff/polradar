@@ -12,7 +12,7 @@ export const euro = (cents) =>
   }).format(cents / 100);
 
 // Four monthly social-security ceilings for one ordinary salary paid twelve times.
-const monthlyAbatementLimit = 4 * 4005 * 100;
+export const salaryExampleLimit = 4 * 4005 * 100;
 export function monthlyCsg2026(gross) {
   if (
     !Number.isSafeInteger(gross) ||
@@ -20,14 +20,14 @@ export function monthlyCsg2026(gross) {
     gross > Math.floor((Number.MAX_SAFE_INTEGER - 500) / 68)
   )
     throw RangeError('Salaire hors plage de calcul');
-  const capped = Math.min(gross, monthlyAbatementLimit);
+  const capped = Math.min(gross, salaryExampleLimit);
   const base = Math.floor((capped * 9825 + 5000) / 10000) + (gross - capped);
   const deducted = Math.floor((base * 68 + 500) / 1000);
   const other = Math.floor((base * 24 + 500) / 1000);
   return { gross, base, deducted, other, total: deducted + other };
 }
 export function csgExample(gross) {
-  if (gross > monthlyAbatementLimit)
+  if (gross > salaryExampleLimit)
     throw RangeError('Hors du cas de paie décrit');
   return monthlyCsg2026(gross);
 }

@@ -1,7 +1,8 @@
 import { documentaryKeywords } from '../lib/search-intent';
 import { compactSearchPath } from '../lib/search-inverted.mjs';
 import type { SearchEntry } from '../lib/search';
-import type { CataloguePage } from './catalogue';
+import type { CataloguePage, CatalogueProgress } from './catalogue';
+import { DataEditionError } from './data-edition-error';
 
 export interface SearchWorkerRequest {
   id: number;
@@ -10,8 +11,9 @@ export interface SearchWorkerRequest {
   page: string | number | null;
 }
 export type SearchWorkerResponse =
-  | { id: number; progress: true }
-  | { id: number; result: CataloguePage<SearchEntry> | null };
+  | { id: number; progress: Exclude<CatalogueProgress, 'searching'> }
+  | { id: number; failure: 'edition' | 'unavailable' }
+  | { id: number; result: CataloguePage<SearchEntry> };
 
 const idleLimit = 15000;
 const jobLimit = 60000;
@@ -20,31 +22,34 @@ export function compactSearch() {
   const stamp = document.querySelector<HTMLMetaElement>(
     `meta[name="polradar-data"][data-path="/${compactSearchPath}"]`,
   );
+  if (!stamp) return;
+  if (!/^[a-f0-9]{64}$/.test(stamp.content))
+    return () =>
+      Promise.reject(new DataEditionError('Empreinte de recherche invalide'));
   if (
-    !stamp ||
-    !/^[a-f0-9]{64}$/.test(stamp.content) ||
     typeof Worker === 'undefined' ||
     typeof DecompressionStream === 'undefined'
   )
-    return;
+    return () => Promise.reject(Error('Index compact indisponible'));
   const fingerprint = stamp.content;
   let worker: Worker;
-  let disabled = false;
+  let disabled: Error | undefined;
+  let phase: CatalogueProgress = 'loading';
   let counter = 0;
   let watchdog: number;
   let deadline = 0;
   type Job = {
     request: SearchWorkerRequest;
+    progress: (phase: CatalogueProgress) => void;
     resolve: (result: CataloguePage<SearchEntry>) => void;
     reject: (reason: Error) => void;
   };
   let active: Job | undefined;
   let queued: Job | undefined;
-  function disable() {
-    disabled = true;
+  function disable(failure = Error('Index compact indisponible')) {
+    disabled = failure;
     window.clearTimeout(watchdog);
     worker?.terminate();
-    const failure = Error('Index compact indisponible');
     active?.reject(failure);
     queued?.reject(failure);
     active = queued = undefined;
@@ -59,6 +64,7 @@ export function compactSearch() {
   function run(job: Job) {
     active = job;
     try {
+      job.progress(phase);
       worker.postMessage(job.request);
       deadline = performance.now() + jobLimit;
       watch();
@@ -70,21 +76,28 @@ export function compactSearch() {
     worker = new Worker(new URL('./search-worker.ts', import.meta.url), {
       type: 'module',
     });
-    worker.addEventListener('error', disable);
-    worker.addEventListener('messageerror', disable);
+    worker.addEventListener('error', () => disable());
+    worker.addEventListener('messageerror', () => disable());
     worker.addEventListener(
       'message',
       (event: MessageEvent<SearchWorkerResponse>) => {
         if (!active || event.data.id !== active.request.id) return;
         if ('progress' in event.data) {
+          phase = event.data.progress;
+          (queued ?? active).progress(phase);
           watch();
           return;
         }
         window.clearTimeout(watchdog);
-        if (!event.data.result) {
-          disable();
+        if ('failure' in event.data) {
+          disable(
+            event.data.failure === 'edition'
+              ? new DataEditionError('Édition de recherche différente')
+              : undefined,
+          );
           return;
         }
+        phase = 'searching';
         active.resolve(event.data.result);
         active = undefined;
         if (queued) {
@@ -95,10 +108,17 @@ export function compactSearch() {
       },
     );
   }
-  return (filters: URLSearchParams, page: string | number | null) =>
+  return (
+    filters: URLSearchParams,
+    page: string | number | null,
+    progress: (phase: CatalogueProgress) => void,
+  ) =>
     new Promise<CataloguePage<SearchEntry>>((resolve, reject) => {
+      if (disabled) {
+        reject(disabled);
+        return;
+      }
       try {
-        if (disabled) throw Error('Index compact indisponible');
         if (!worker) start();
         const request = {
           id: ++counter,
@@ -109,10 +129,11 @@ export function compactSearch() {
           },
           page,
         };
-        const job = { request, resolve, reject };
+        const job = { request, progress, resolve, reject };
         if (active) {
           queued?.reject(Error('Recherche remplacée'));
           queued = job;
+          job.progress(phase);
         } else run(job);
       } catch (error) {
         disable();

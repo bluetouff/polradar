@@ -32,7 +32,13 @@ const liveOption = mode.querySelector<HTMLOptionElement>(
 const sets = [...item.querySelectorAll('optgroup')];
 const choices = new Map<
   string,
-  { subject: string; drawing: boolean; poll?: string; institute?: string }
+  {
+    subject: string;
+    drawing: boolean;
+    poll?: string;
+    institute?: string;
+    archive?: string;
+  }
 >();
 for (const set of sets)
   for (const opt of set.querySelectorAll('option'))
@@ -41,6 +47,7 @@ for (const set of sets)
       drawing: opt.hasAttribute('data-drawing'),
       poll: opt.dataset.poll,
       institute: opt.dataset.institute,
+      archive: opt.dataset.archive,
     });
 let selection: Publication | undefined;
 let pollArchiveData: PollArchiveData | undefined;
@@ -257,10 +264,8 @@ async function refresh() {
   publishedCode = figure(data, liveUrl ?? image, liveUrl !== undefined);
   node<HTMLTextAreaElement>('code').value = publishedCode;
   node('mode-note').textContent = liveUrl
-    ? 'Le code charge la dernière édition de cette série depuis Polradar. L’aperçu et les fichiers ci-contre correspondent à l’édition choisie.'
-    : data.liveUrl
-      ? 'Le code contient cette image. La publication reste identique et fonctionne hors ligne.'
-      : 'Ce graphique correspond à un scénario daté. Le code contient l’image et fonctionne hors ligne.';
+    ? 'Le code charge la série à une adresse stable. Les données et la date évoluent avec les publications. Les fichiers téléchargés correspondent à l’aperçu.'
+    : 'Le code et les fichiers SVG et HTML autonomes intègrent le graphique, ses données et ses références. Le graphique reste identique et s’affiche hors connexion.';
   node('formats').hidden = false;
   node('copy').removeAttribute('disabled');
 }
@@ -281,6 +286,13 @@ function renderSelection(data: Publication) {
     }),
   );
   node<HTMLAnchorElement>('page').href = data.pageUrl;
+  const archive = choices.get(data.id)?.archive;
+  const archiveLink = node<HTMLAnchorElement>('archive-link');
+  if (archive) archiveLink.href = archive;
+  archiveLink.hidden = !archive;
+  node('archive-note').textContent = archive
+    ? 'Polradar conserve une édition de ce graphique à son adresse par empreinte. Ouvrez le SVG pour consulter la date et les références de cette édition.'
+    : 'Édition consultable dans le Studio. Pour la conserver, téléchargez le SVG ou le HTML autonome.';
   updateTable(data);
   if (investigation && investigationButton) {
     investigation.dataset.path = '/studio/#' + encodeURIComponent(data.id);
@@ -381,6 +393,10 @@ function clearSelection() {
   node<HTMLTextAreaElement>('code').value = '';
   node('copy').setAttribute('disabled', '');
   node('formats').hidden = true;
+  node('archive-note').textContent = '';
+  const archiveLink = node<HTMLAnchorElement>('archive-link');
+  archiveLink.hidden = true;
+  archiveLink.removeAttribute('href');
   if (investigation && investigationButton) {
     investigation.dataset.path = '/studio/';
     investigationButton.disabled = true;

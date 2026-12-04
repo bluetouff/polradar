@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   electricityComparison,
+  electricityMixedExample,
   electricityPolicies,
   electricityProfiles,
   maxAnnualKwh,
@@ -41,7 +42,11 @@ test('aucun abonnement ni substitution d’une valeur absente', () => {
         (a) => a.amount === 0,
       ),
     );
-    assert.ok(electricityComparison(profile.kva, maxAnnualKwh));
+    assert.equal(electricityComparison(profile.kva, 1).current, 20);
+    assert.equal(
+      electricityComparison(profile.kva, maxAnnualKwh).current,
+      profile.centsPerMwh * 1000,
+    );
   }
   for (const n of [
     null,
@@ -55,6 +60,17 @@ test('aucun abonnement ni substitution d’une valeur absente', () => {
   ])
     assert.equal(electricityComparison(6, n), null);
   assert.equal(electricityComparison(3, 2200), null);
+});
+test('TVA et accise modifiées interagissent sur une assiette commune', () => {
+  assert.deepEqual(electricityMixedExample(), {
+    kwh: 2200,
+    combinedDifference: 9632,
+    separateDifferences: 10224,
+  });
+  assert.deepEqual(
+    electricityComparison(6, 1).alternatives.map((item) => item.amount),
+    [18, 17, 18],
+  );
 });
 test('la transmission reste une fraction du gain sur la facture de référence', () => {
   const zero = electricityComparison(6, 2200, 0);

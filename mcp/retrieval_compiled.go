@@ -21,7 +21,7 @@ import (
 const (
 	compiledRetrievalPath = "api/index-preuves.txt"
 	// Bump the format when changing the corpus-to-postings or recipe rules.
-	compiledRetrievalVersion  = 3
+	compiledRetrievalVersion  = 4
 	compiledRetrievalLimit    = 10 << 20 // Also fits the existing static archive reader.
 	compiledRetrievalExpanded = 32 << 20
 	compiledRetrievalLine     = 1 << 20
@@ -39,12 +39,13 @@ type compiledRetrievalHeader struct {
 }
 
 type compiledRetrievalItem struct {
-	Collection string      `json:"collection"`
-	Item       *answerItem `json:"item,omitempty"`
-	MeasureID  string      `json:"mesure,omitempty"`
-	TieURL     string      `json:"urlTri,omitempty"`
-	Names      string      `json:"noms,omitempty"`
-	Recipe     string      `json:"recette,omitempty"`
+	Facets     *catalogueFacets `json:"filtres,omitempty"`
+	Collection string           `json:"collection"`
+	Item       *answerItem      `json:"item,omitempty"`
+	MeasureID  string           `json:"mesure,omitempty"`
+	TieURL     string           `json:"urlTri,omitempty"`
+	Names      string           `json:"noms,omitempty"`
+	Recipe     string           `json:"recette,omitempty"`
 }
 
 type compiledRetrievalTerm struct {
@@ -93,7 +94,7 @@ func (c *snapshot) writeCompiledRetrieval(w io.Writer, index retrievalIndex) err
 		return err
 	}
 	for _, row := range index.items {
-		entry := compiledRetrievalItem{Collection: row.collection, Recipe: row.recipe}
+		entry := compiledRetrievalItem{Collection: row.collection, Recipe: row.recipe, Facets: row.facets}
 		if row.recipe == "mesure" {
 			// The fiche already lives in the corpus. Store the tie-break fields
 			// and render the full item only when it is returned by a search.
@@ -160,7 +161,7 @@ func (c *snapshot) readCompiledRetrievalIndex() (retrievalIndex, error) {
 		if !valid || item.ID == "" || item.Title == "" || len(item.Sources) == 0 || len(item.Sources) > answerSourceLimit {
 			return retrievalIndex{}, invalidCorpus
 		}
-		row := retrievalItem{collection: packed.Collection, item: item, text: packed.Names, recipe: packed.Recipe}
+		row := retrievalItem{collection: packed.Collection, item: item, text: packed.Names, recipe: packed.Recipe, facets: packed.Facets}
 		if !c.bindCompiledRetrievalItem(&row) {
 			return retrievalIndex{}, invalidCorpus
 		}

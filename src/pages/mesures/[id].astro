@@ -19,6 +19,7 @@ import { questionsForMeasure } from '../../lib/questions';
 import { digitalTopicByMeasure, digitalTopics } from '../../lib/digital-data';
 import { proposalTracks } from '../../lib/proposal-data';
 import { voteCases } from '../../lib/votes-data';
+import { scenariosForMeasure } from '../../lib/economic-scenarios';
 import '../../styles/measure-page.css';
 import {
   measures,
@@ -49,6 +50,7 @@ const sourceHref = (ref: MeasureReference) => {
   const url = sourceById(ref.sourceId).url;
   return ref.fragment ? url.split('#')[0] + '#' + ref.fragment : url;
 };
+const linkedScenarios = scenariosForMeasure(measure.id);
 const linkedBudgets = (budgetIdsByMeasure.get(measure.id) ?? []).map((id) =>
   budgetById.get(id)!,
 );
@@ -263,6 +265,32 @@ const related = [
             </a>
           </p>
         ))}
+      {linkedScenarios.length > 0 && (
+        <section class="measure-panel" aria-labelledby="measure-scenarios">
+          <div class="register-heading">
+            <h2 id="measure-scenarios">Scénarios économiques</h2>
+            <Icon name="euro" />
+          </div>
+          <ul class="precise-sources">
+            {linkedScenarios.map((scenario) => {
+              const document = scenario.documents.find(
+                (item) => item.measure === measure.id,
+              )!;
+              return (
+                <li>
+                  <a href={scenario.href}>{scenario.label}</a>
+                  {' · '}
+                  <a href={document.href}>
+                    Version {document.revision} de la fiche
+                  </a>
+                  {document.treatment === 'repere' &&
+                    ' · Repère documenté, barème manquant pour le calcul'}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
       {linkedBudgets.length > 0 && (
         <section class="measure-panel measure-budget">
           <div class="register-heading">

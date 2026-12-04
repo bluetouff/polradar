@@ -10,8 +10,9 @@ func asksVerificationParaphrase(text string) bool {
 	if answerHas(text, "est il exact", "est elle exacte", "est ce exact", "source confirme", "source corrobore", "source permet de verifier") {
 		return true
 	}
-	return answerHas(text, "designe", "designent", "correspond", "correspondent", "que mesure", "que recouvre") &&
-		answerHas(text, "chiffre", "montant", "valeur", "taux", "solde", "twh")
+	metric := answerHas(text, "chiffre", "montant", "valeur", "taux", "solde", "twh")
+	return metric && (answerHas(text, "designe", "designent", "correspond", "correspondent", "que mesure", "que recouvre") ||
+		verificationNumber.MatchString(text) && answerHas(text, "quel est le sens", "que veut dire", "que signifie"))
 }
 
 var verificationNumber = regexp.MustCompile(`[-−]?[0-9]+(?:[.,][0-9]+)?`)

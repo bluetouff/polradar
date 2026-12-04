@@ -1,5 +1,6 @@
 import {
   corpus,
+  publicData,
   el,
   anchor,
   measureCard,
@@ -26,6 +27,7 @@ import {
 import type { Corpus } from '../lib/data';
 
 interface QuestionReading {
+  versions: string[];
   candidates: number;
   coverage: Record<string, string>;
   alerts: Record<string, string>;
@@ -39,6 +41,30 @@ interface QuestionReading {
   context?: string;
   positions?: { label: string; versions: string[] }[];
   related?: { label: string; href: string };
+}
+const readingsByTheme = new Map<
+  string,
+  Promise<Record<string, QuestionReading>>
+>();
+async function subjectReading(option: HTMLOptionElement) {
+  const digest = option.parentElement?.dataset.reading ?? '';
+  if (!/^[a-f0-9]{64}$/.test(digest))
+    throw Error('Édition des questions absente');
+  let pending = readingsByTheme.get(digest);
+  if (!pending) {
+    pending = publicData<Record<string, QuestionReading>>(
+      `/data/comparaisons/${digest}.json`,
+      digest,
+    ).catch((error) => {
+      readingsByTheme.delete(digest);
+      throw error;
+    });
+    readingsByTheme.set(digest, pending);
+  }
+  const rows = await pending;
+  if (!Object.hasOwn(rows, option.value))
+    throw Error('Question absente de cette édition');
+  return rows[option.value];
 }
 function matchesTheme(
   measure: {
@@ -249,9 +275,7 @@ function start() {
     );
     const theme = themeSelect.selectedOptions[0];
     const subject = question.value ? question.selectedOptions[0] : null;
-    const reading = subject
-      ? (JSON.parse(subject.dataset.reading!) as QuestionReading)
-      : null;
+    let reading: QuestionReading | null = null;
     const questionPath = subject
       ? '/questions/' + subject.value + '/'
       : '/questions/';
@@ -268,7 +292,7 @@ function start() {
     const includeArchives = !subject && archives.checked;
     heading.textContent = subject?.text ?? theme.text;
     document.querySelector('#comparison-note')!.textContent = subject
-      ? (reading?.context ?? '')
+      ? ''
       : theme.dataset.note || '';
     container.dataset.count = String(active.length);
     resultPanels = [];
@@ -302,12 +326,8 @@ function start() {
     questionDetail.textContent = subject
       ? 'Voir toutes les réponses'
       : 'Parcourir les questions';
-    questionCoverage.hidden = !reading;
-    questionCoverage.textContent = reading
-      ? reading.candidates === 0
-        ? 'Aucune position reliée à cette question.'
-        : `${reading.candidates} dossier${reading.candidates > 1 ? 's' : ''} avec une réponse sourcée`
-      : '';
+    questionCoverage.hidden = true;
+    questionCoverage.textContent = '';
     if (subject) query.set('question', subject.value);
     const address = useFragment
       ? location.pathname + (query.size ? selectionFragment + query : '')
@@ -318,6 +338,27 @@ function start() {
       address !== location.pathname + location.search + location.hash
     )
       history.pushState(null, '', address);
+    if (subject) {
+      feedback.textContent = 'Chargement des réponses à cette question…';
+      document.querySelector('#comparison-metrics')!.replaceChildren();
+      try {
+        reading = await subjectReading(subject);
+      } catch {
+        if (ticket === generation)
+          feedback.textContent =
+            'Les données de comparaison sont indisponibles. Le lien « Voir toutes les réponses » ouvre la question et ses sources.';
+        return;
+      }
+      if (ticket !== generation) return;
+      document.querySelector('#comparison-note')!.textContent =
+        reading.context ?? '';
+    }
+    questionCoverage.hidden = !reading;
+    questionCoverage.textContent = reading
+      ? reading.candidates === 0
+        ? 'Aucune position reliée à cette question.'
+        : `${reading.candidates} dossier${reading.candidates > 1 ? 's' : ''} avec une réponse sourcée`
+      : '';
     if (active.length < 2) {
       document.querySelector('#comparison-metrics')!.replaceChildren();
       feedback.textContent = active.length
@@ -342,7 +383,7 @@ function start() {
       return;
     }
     if (ticket !== generation) return;
-    const versionIds = new Set(subject?.dataset.versions?.split(' ') ?? []);
+    const versionIds = new Set(reading?.versions ?? []);
     const vByMeasure = new Map<string, Corpus['versions'][number]>();
     const versionsById = new Map(
       data.versions.map((version) => [version.id, version]),

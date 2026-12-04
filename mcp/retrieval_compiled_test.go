@@ -2,6 +2,7 @@ package main
 
 import (
 	"crypto/sha256"
+	"encoding/json"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -84,6 +85,20 @@ func TestPublishedCompiledIndexMatchesLive(t *testing.T) {
 	}
 	if len(compiled.items) != len(live.items) || !reflect.DeepEqual(compiled.postings, live.postings) || !reflect.DeepEqual(compiled.publicIDs, live.publicIDs) {
 		t.Fatal("le build a changé les entrées ou le classement de recherche")
+	}
+	for i := range live.items {
+		// Both nil and an empty list represent no values for an optional facet.
+		got, err := json.Marshal(compiled.items[i].facets)
+		if err != nil {
+			t.Fatal(err)
+		}
+		want, err := json.Marshal(live.items[i].facets)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if string(got) != string(want) {
+			t.Fatalf("Les filtres diffèrent après précompilation pour %s", live.items[i].item.ID)
+		}
 	}
 	for _, query := range []retrievalQuery{
 		{question: "Dette publique en millions d’euros au 2025-Q3", topic: "dette publique en millions d euros au 2025 q3"},

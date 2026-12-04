@@ -195,6 +195,25 @@ test('laisse de côté les champs renseignés et retrouve les conditions déjà 
   );
 });
 
+test('la mention non renseigné est un champ vide seulement si une preuve exploitable existe', () => {
+  const { propositions } = auditDocumentaryFields(
+    [
+      fiche([ref('Échéance', 'À compter de 2030')], {
+        timing: 'Non renseigné.',
+      }),
+      fiche([ref('Échéance', 'Non documentée')], {
+        id: 'preuve-absente',
+        timing: 'Non renseigné.',
+      }),
+    ],
+    sources,
+  );
+  assert.equal(propositions.length, 1);
+  const [proposal] = propositions;
+  assert.equal(proposal.fiche, 'aide-proposee');
+  assert.equal(proposal.texte, 'À compter de 2030');
+});
+
 test('déduplique les preuves compatibles et laisse les lectures distinctes à l’arbitrage', () => {
   const initial = ref('Montant', '5 €', { basis: 'Par mois' });
   const variants = [
@@ -270,4 +289,198 @@ test('rattache l’extrait relu à la révision, à une source déjà citée et 
     () => run({}, [{ ...sources[0], url: 'http://example.org/notice.pdf' }]),
     /Adresse publique invalide/,
   );
+});
+
+test('compte séparément les références, les documents et les passages relus', () => {
+  const alias = {
+    ...sources[0],
+    id: 'programme-passage',
+    url: 'https://example.org/programme.pdf#page=12',
+  };
+  const measures = [
+    fiche([
+      ref('Condition', 'Sous le plafond'),
+      { sourceId: alias.id, locator: 'Mesure 10, p. 12' },
+      { sourceId: 'notice', locator: 'Source associée au dossier' },
+    ]),
+    fiche([ref('Bénéficiaires', 'Parents isolés')], { id: 'autre-fiche' }),
+  ];
+  const reading = {
+    fiche: measures[0].id,
+    revision: 3,
+    champ: 'calendrier',
+    reference: {
+      sourceId: 'programme',
+      locator: 'Mesure 10, p. 12',
+      fragment: 'page=12',
+    },
+    extrait: 'Application à partir du 1er janvier 2029.',
+    reluLe: '2026-12-02',
+  };
+  const report = auditDocumentaryFields(
+    measures,
+    [...sources, alias],
+    {
+      version: 1,
+      extraits: [
+        reading,
+        {
+          ...reading,
+          fiche: measures[1].id,
+          champ: 'financement',
+          reference: { ...reading.reference, locator: 'Mesure 10, p. 12 ' },
+        },
+        {
+          ...reading,
+          reference: { sourceId: alias.id, locator: 'Mesure 10, p. 12' },
+        },
+      ],
+    },
+    {
+      registeredDocuments: [
+        {
+          coverage: {
+            units: [
+              { review: 'relue', sourceUrl: alias.url },
+              { review: 'a-completer', sourceUrl: sources[1].url },
+              { review: 'sans-engagement-precis', sourceUrl: sources[1].url },
+            ],
+          },
+        },
+      ],
+    },
+  );
+  assert.equal(report.extraitsRelus, 3);
+  assert.deepEqual(report.couvertureDocumentaire, {
+    fichesControlees: 2,
+    fichesAvecFaitStructure: 2,
+    sourcesReferencees: 3,
+    documentsReferences: 2,
+    sourcesAvecReleveDeVeille: 0,
+    fichesAvecPassageRelu: 2,
+    documentsAvecPassageRelu: 1,
+    passagesRelus: 1,
+    registreEditorial: {
+      documentsAvecUniteRelue: 2,
+      unitesRelues: 2,
+      unitesAExaminerOuCompleter: 1,
+    },
+    documentsLusIntegralement: null,
+  });
+  const withoutProof = auditDocumentaryFields(measures, [...sources, alias]);
+  assert.equal(withoutProof.couvertureDocumentaire.documentsAvecPassageRelu, 0);
+  assert.equal(withoutProof.couvertureDocumentaire.passagesRelus, 0);
+  assert.equal(withoutProof.couvertureDocumentaire.registreEditorial, null);
+});
+
+test('isole une révision dépassée, un état courant divergent et des révisions concurrentes', () => {
+  const measures = [
+    fiche([ref('Condition', 'Sous le plafond')], { id: 'depassee' }),
+    fiche([ref('Condition', 'Sous le plafond')], { id: 'divergente' }),
+    fiche([ref('Condition', 'Sous le plafond')], {
+      id: 'ancienne-version-valide',
+    }),
+    fiche([ref('Condition', 'Sous le plafond')], { id: 'revision-en-double' }),
+  ];
+  const versions = [
+    { measureId: 'depassee', number: 4, snapshot: measures[0] },
+    { measureId: 'depassee', number: 3, snapshot: measures[0] },
+    {
+      measureId: 'divergente',
+      number: 3,
+      snapshot: { ...measures[1], timing: '2029' },
+    },
+    {
+      measureId: 'ancienne-version-valide',
+      number: 2,
+      snapshot: { ...measures[2], timing: '2028' },
+    },
+    { measureId: 'ancienne-version-valide', number: 3, snapshot: measures[2] },
+    { measureId: 'revision-en-double', number: 3, snapshot: measures[3] },
+    {
+      measureId: 'revision-en-double',
+      number: 3,
+      snapshot: { ...measures[3], timing: '2029' },
+    },
+  ];
+  const report = auditDocumentaryFields(measures, sources, undefined, {
+    versions,
+  });
+  const conflicts = report.registre.filter(
+    ({ code }) => code !== 'champ-a-enrichir',
+  );
+  assert.deepEqual(
+    conflicts.map(
+      ({ code, fiche, champs, derniereRevisionConnue, revisions }) => [
+        code,
+        fiche,
+        champs ?? derniereRevisionConnue ?? revisions,
+      ],
+    ),
+    [
+      ['etat-courant-divergent', 'divergente', ['timing']],
+      ['revision-courante-depassee', 'depassee', 4],
+      ['revision-documentaire-dupliquee', 'revision-en-double', [3]],
+    ],
+  );
+  assert.deepEqual(
+    report.propositions.map(({ fiche }) => fiche),
+    ['ancienne-version-valide'],
+  );
+  assert.deepEqual(report.suivi, {
+    anomaliesDetectees: report.registre.length,
+    correctionsValidees: null,
+    anomaliesNonResolues: report.registre.length,
+  });
+});
+
+test('priorise une unité absente et distingue une source indisponible d’un accès automatisé bloqué', () => {
+  const watch = [
+    {
+      sourceId: 'programme',
+      checkedAt: '2026-12-01T10:00:00Z',
+      status: 'indisponible',
+      httpStatus: 404,
+    },
+    {
+      sourceId: 'notice',
+      checkedAt: '2026-12-01T10:00:00Z',
+      status: 'bloque',
+      httpStatus: 403,
+    },
+  ];
+  const measures = [
+    fiche([ref('Bénéficiaires', 'Parents isolés')], {
+      scope: 'parti',
+      metrics: [{ label: 'Effectif', value: 15, sourceId: 'notice' }],
+    }),
+    fiche([{ sourceId: 'programme', locator: 'Annexe' }], {
+      id: 'autre-fiche',
+    }),
+  ];
+  const report = auditDocumentaryFields(measures, sources, undefined, {
+    watch,
+  });
+  assert.deepEqual(
+    report.registre.map(({ code, gravite, fichesAffectees }) => [
+      code,
+      gravite,
+      fichesAffectees,
+    ]),
+    [
+      ['source-indisponible-au-releve', 'haute', 2],
+      ['unite-manquante', 'haute', 1],
+      ['attribution-collective-a-preciser', 'moyenne', 1],
+      ['champ-a-enrichir', 'moyenne', 1],
+      ['acces-automatique-bloque', 'basse', 1],
+    ],
+  );
+  assert.equal(report.registre[0].releveLe, watch[0].checkedAt);
+  assert.equal(report.registre[0].codeHttp, 404);
+  assert.deepEqual(report.registre[0].exemplesDeFiches, [
+    'aide-proposee',
+    'autre-fiche',
+  ]);
+  assert.equal(report.couvertureDocumentaire.passagesRelus, 0);
+  assert.equal(report.couvertureDocumentaire.sourcesAvecReleveDeVeille, 2);
 });

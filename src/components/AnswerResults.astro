@@ -1,4 +1,5 @@
 ---
+import { sourceCommit } from '../../scripts/release-revision.mjs';
 interface Props {
   queryId: string;
   catalogueId?: string;
@@ -12,11 +13,14 @@ const { queryId, catalogueId } = Astro.props;
   aria-labelledby="answer-title"
   data-query-id={queryId}
   data-catalogue-id={catalogueId}
+  data-revision={sourceCommit ?? undefined}
   hidden
 >
   <header class="answer-header">
     <p id="answer-status" hidden></p>
     <h2 id="answer-title" tabindex="-1"></h2>
+    <p id="answer-filters" class="answer-help" hidden></p>
+    <p id="answer-saved" class="answer-help" hidden></p>
     <p id="answer-explanation"></p>
   </header>
   <div class="answer-actions" role="group" aria-label="Poursuivre la recherche">
@@ -28,6 +32,9 @@ const { queryId, catalogueId } = Astro.props;
         Voir les résultats du catalogue
       </button>
     )}
+    <button id="answer-refresh" type="button" hidden>
+      Actualiser la réponse
+    </button>
   </div>
   <ol id="answer-results"></ol>
   <button id="answer-next" class="button small" type="button" hidden>

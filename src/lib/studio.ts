@@ -38,6 +38,11 @@ import { evidenceDate, stateValue, stateUnit } from './proposal-view.mjs';
 import { predictionMarkets } from './market-data';
 import { marketPercent } from './markets.mjs';
 import { labelPeriod } from './economy.mjs';
+import {
+  studioArchiveDirectory,
+  studioArchiveLocation,
+  studioArchives,
+} from './studio-archive.mjs';
 
 export const studioPollArchives = polls
   .filter((poll) => poll.historicalImport)
@@ -596,4 +601,18 @@ export function studioEmbedEdition(id: string) {
   const edition = studioEmbedEditions.get(id);
   if (!edition) throw new Error('Graphique intégrable inconnu : ' + id);
   return edition;
+}
+
+const archiveDirectory = studioArchiveDirectory('public');
+const archived = archiveDirectory ? studioArchives(archiveDirectory) : null;
+
+export function studioHostedArchive(graphic: Graphic) {
+  if (!archived?.editions.size) return;
+  const sha256 = editionId(graphic);
+  if (!archived.editions.has(sha256)) return;
+  const href = `/${studioArchiveLocation}/${sha256}`;
+  return {
+    svg: href + '.svg',
+    provenance: archived.provenance.has(sha256) ? href + '.json' : undefined,
+  };
 }

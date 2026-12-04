@@ -490,6 +490,10 @@ func namedPollField(text, field string) bool {
 }
 
 func (c *snapshot) answerPolls(result *documentaryAnswer, question, topic string, people []candidate) error {
+	return c.answerPollsWhere(result, question, topic, people, nil)
+}
+
+func (c *snapshot) answerPollsWhere(result *documentaryAnswer, question, topic string, people []candidate, f *answerConstraints) error {
 	if err := c.contract.check("sondages"); err != nil {
 		return err
 	}
@@ -524,20 +528,26 @@ func (c *snapshot) answerPolls(result *documentaryAnswer, question, topic string
 				}
 				return token
 			})
-			people, topic = c.answerCandidates(normalize(question))
+			named, subject := c.answerCandidates(normalize(question))
+			topic = subject
+			if f == nil {
+				people = named
+			}
 			break
 		}
 	}
-	survey := requestedPollSurveyFields(topic)
-	terrainDates := survey.start || survey.end
-	terrain := terrainDates || answerHas(topic, "terrain")
-	defaultRole := pollDateUnqualified
-	if terrain {
-		defaultRole = pollDateFieldwork
+	publication, dateTopic, validPublication := pollPublicationConstraint(topic)
+	if !validPublication {
+		result.describe("ambigu", "publication_a_preciser", "Indiquez une seule date de publication complète et valide pour identifier l’enquête.")
+		return nil
 	}
-	dates, validDates := pollDateConstraints(question, defaultRole)
-	if !validDates || len(dates) > 3 {
-		result.describe("ambigu", "terrain_a_preciser", "Précisez les dates valides du terrain ou de la publication à examiner.")
+	if f != nil && publication != "" && !f.matchesPublication(publication) {
+		result.contradictoryConstraints("La date de publication demandée ne correspond pas à la période sélectionnée.")
+		return nil
+	}
+	dates, validDates := pollOtherDates(dateTopic)
+	if !validDates {
+		result.describe("ambigu", "terrain_a_preciser", "Indiquez les dates valides du terrain à examiner.")
 		return nil
 	}
 	names := map[string]bool{}
@@ -556,7 +566,7 @@ func (c *snapshot) answerPolls(result *documentaryAnswer, question, topic string
 	if match := answerNoticePage.FindStringSubmatch(topic); match != nil {
 		page = match[1]
 	}
-	if exact == "" && noticeScenarios == nil && len(names) == 0 && len(dates) == 0 {
+	if exact == "" && noticeScenarios == nil && len(names) == 0 && len(dates) == 0 && publication == "" && (f == nil || !f.publicationFiltered() && f.Author == "") {
 		result.describe("ambigu", "sondage_a_preciser", "Indiquez un institut, une date de terrain ou la référence du scénario.")
 		return nil
 	}
@@ -580,10 +590,13 @@ func (c *snapshot) answerPolls(result *documentaryAnswer, question, topic string
 		answerHas(topic, "effectif", "effectifs", "base", "bases") && answerHas(topic, "scenario", "scenarios", "hypothese", "hypotheses")
 	sampleOnly := sampleRequested && len(people) == 0 &&
 		!usefulRequested && !answerHas(topic, "scenario", "scenarios", "score", "resultat", "resultats")
+	survey := requestedPollSurveyFields(topic)
+	terrainDates := survey.start || survey.end
+	terrain := terrainDates || answerHas(topic, "terrain", "realise du", "realisee du", "mene du", "menee du")
 	var fieldwork pollFieldworkRange
-	if sampleRequested || usefulRequested {
+	if sampleRequested || usefulRequested || terrain {
 		var valid bool
-		fieldwork, valid = requestedPollFieldwork(topic)
+		fieldwork, valid = requestedPollFieldwork(dateTopic)
 		if !valid {
 			result.describe("ambigu", "terrain_a_preciser", "Précisez les deux dates valides du terrain de l’enquête.")
 			return nil
@@ -593,7 +606,18 @@ func (c *snapshot) answerPolls(result *documentaryAnswer, question, topic string
 		!answerHas(topic, "scenario", "scenarios", "effectif", "echantillon", "score", "resultat", "resultats")
 	commissionersOnly := survey.commissioners && !sampleRequested && len(people) == 0 && !usefulRequested &&
 		!answerHas(topic, "scenario", "scenarios", "score", "resultat", "resultats")
-	surveyOnly := scenarioNumber == 0 && (terrainOnly || sampleOnly || commissionersOnly)
+	surveyListing := publication != "" && asksPublishedPresidentialSurveys(topic) && len(people) == 0 &&
+		!sampleRequested && !usefulRequested && !terrainDates && !survey.commissioners && round == "" && page == "" &&
+		!answerHas(topic, "scenario", "scenarios", "score", "scores", "resultat", "resultats")
+	surveyOnly := scenarioNumber == 0 && (terrainOnly || sampleOnly || commissionersOnly || surveyListing)
+	if surveyListing {
+		result.Title = "Enquêtes d’intentions de vote"
+		result.Coverage.Scope = "Enquêtes d’intentions de vote indexées et notices correspondantes"
+	}
+	if len(dates) > 2 {
+		result.describe("ambigu", "terrain_a_preciser", "Précisez une date ou les deux dates du terrain à examiner.")
+		return nil
+	}
 	period := ""
 	if len(dates) == 0 {
 		period = economyPeriod(question)
@@ -616,10 +640,38 @@ func (c *snapshot) answerPolls(result *documentaryAnswer, question, topic string
 			page != "" && string(r["noticePage"]) != page {
 			continue
 		}
-		if !fieldwork.matches(r) || period != "" && !pollPeriodMatches(r, period, terrain) ||
-			slices.ContainsFunc(dates, func(date pollDateConstraint) bool { return !date.matches(r) }) {
-			outOfPeriod = true
-			continue
+		if f != nil {
+			if f.Author != "" && normalize(r.str("institute")) != normalize(f.Author) || !f.matchesPublication(r.str("published")) {
+				continue
+			}
+			if len(people) != 0 {
+				var candidates []struct{ ID string }
+				if json.Unmarshal(r["results"], &candidates) != nil {
+					return invalidCorpus
+				}
+				if !slices.ContainsFunc(candidates, func(row struct{ ID string }) bool {
+					return slices.ContainsFunc(people, func(person candidate) bool { return person.ID == row.ID })
+				}) {
+					continue
+				}
+			}
+		}
+		if period != "" {
+			date := r.str("published")
+			if terrain {
+				date = r.str("fieldworkStart")
+			}
+			if !strings.HasPrefix(date, period+"-") {
+				continue
+			}
+		}
+		if !slices.ContainsFunc(dates, func(date string) bool {
+			if terrain {
+				return r.str("fieldworkStart") == "" || date < r.str("fieldworkStart") || date > r.str("fieldworkEnd")
+			}
+			return !pollDate(r, date)
+		}) {
+			selected = append(selected, r)
 		}
 		selected = append(selected, r)
 	}
@@ -698,6 +750,9 @@ func (c *snapshot) answerPolls(result *documentaryAnswer, question, topic string
 				label, status = "Dates", "enquete"
 			}
 			item.Title, item.Status, item.Summary = label+" de l’enquête "+item.Author, status, ""
+			if surveyListing {
+				item.Title, item.Status = "Enquête "+item.Author, "enquete"
+			}
 			if commissioner := r.str("commissioner"); commissioner != "" && !survey.commissioners {
 				item.Title += " pour " + commissioner
 			}
@@ -799,6 +854,8 @@ func (c *snapshot) answerPolls(result *documentaryAnswer, question, topic string
 		explanation = "Les effectifs se rapportent à l’enquête entière. La base utile varie selon les scénarios."
 	} else if commissionersOnly {
 		explanation = "Les commanditaires sont indiqués dans la notice de l’enquête."
+	} else if surveyListing {
+		explanation = "Chaque enquête d’intentions de vote est présentée avec sa notice et sa date de publication."
 	}
 	result.finish(len(selected), explanation)
 	if namedResultMissing {

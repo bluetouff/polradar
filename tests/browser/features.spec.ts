@@ -134,7 +134,9 @@ test('plusieurs mesures restent consultables pour un candidat et un thème', asy
     .click();
   await expect(page.locator('.measure-number-grid')).toContainText('60');
   await expect(page.locator('.measure-number-grid')).toContainText('40');
-  await expect(page.locator('.precise-sources')).toContainText('Garantir');
+  await expect(
+    page.getByRole('region', { name: 'Références' }).getByRole('list'),
+  ).toContainText('Garantir');
   await expect(page.locator('.measure-fields')).toContainText('Bénéficiaires');
   await expect(page.locator('.measure-missing')).toHaveText(
     'Informations non renseignées dans cette fiche · financement annoncé.',
@@ -240,7 +242,11 @@ test('les paramètres de recherche hostiles restent inertes', async ({
   await page.goto(
     '/recherche/#q=%3Cimg%20src=x%20onerror=alert(1)%3E&candidate=__proto__&theme=%3Cscript%3E',
   );
-  await expect(page.locator('#search-count')).toHaveText('0 résultat');
+  await expect(page.locator('#resultats')).toHaveAttribute(
+    'data-catalogue-state',
+    'empty',
+  );
+  await expect(page.locator('#search-count')).toHaveText('Aucun résultat');
   expect(await page.locator('img[src=x],script[src=x]').count()).toBe(0);
 });
 

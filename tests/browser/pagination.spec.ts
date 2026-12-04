@@ -84,7 +84,11 @@ test('les filtres changent de page, reviennent au premier résultat et se restau
   await page.goto('/mesures/#candidate=lassalle&page=9999');
   await expect(page).toHaveURL(/#candidate=lassalle$/);
   await page.locator('#measure-filters input[name=q]').fill('zzzaucunefiche');
-  await expect(page.locator('#measure-count')).toHaveText('0 résultat');
+  await expect(page.locator('#resultats')).toHaveAttribute(
+    'data-catalogue-state',
+    'empty',
+  );
+  await expect(page.locator('#measure-count')).toHaveText('Aucun résultat');
   await expect(page.locator(pager).first()).toBeHidden();
 });
 test('les candidatures distinguent les fiches récentes et les archives', async ({
@@ -183,13 +187,34 @@ test('l’export porte sur tous les résultats de la recherche même depuis la d
     current.map((m) => '/mesures/' + m.id + '/'),
   );
 });
+test('la pagination de recherche reste utilisable à 320 px avec le texte doublé', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/recherche/page/2/');
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = '200%';
+  });
+  const next = page
+    .locator(pager)
+    .last()
+    .getByRole('link', { name: 'Page suivante' });
+  await expect(next).toBeVisible();
+  expect(await page.locator('html').evaluate((node) => node.scrollWidth)).toBe(
+    320,
+  );
+  await next.press('Enter');
+  await expect(page).toHaveURL(/\/recherche\/page\/3\/#resultats$/);
+});
 test('un index indisponible laisse une pagination HTML fonctionnelle', async ({
   page,
 }) => {
   await page.route('**/api/corpus.json', (route) => route.abort());
   await page.goto('/mesures/#candidate=lassalle');
+  const catalogue = page.locator('#resultats');
+  await expect(catalogue).toHaveAttribute('data-catalogue-state', 'error');
   await expect(page.locator('#measure-count')).toContainText(
-    'Filtres indisponibles',
+    'Le catalogue non filtré reste consultable',
   );
   await expect(page.locator('#measure-results article')).toHaveCount(pageSize);
   await page
@@ -204,14 +229,13 @@ test('un index indisponible laisse une pagination HTML fonctionnelle', async ({
   await page
     .locator('#measure-filters [name=candidate]')
     .selectOption('lassalle');
-  await expect(page.locator('#measure-count')).toContainText(
-    'Filtres indisponibles',
-  );
+  await expect(catalogue).toHaveAttribute('data-catalogue-state', 'error');
   await page.unroute('**/api/corpus.json');
   await page.getByRole('button', { name: 'Filtrer', exact: true }).click();
   await expect(page.locator('#measure-count')).toHaveText(
     current.filter((m) => m.candidate === 'lassalle').length + ' résultats',
   );
+  await expect(catalogue).toHaveAttribute('data-catalogue-state', 'results');
 });
 
 test('un repère de veille ouvre sa source, même au-delà des douze premières fiches', async ({
