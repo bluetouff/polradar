@@ -194,18 +194,21 @@ func (c *snapshot) discoverFilteredDocuments(question, key string, exact bool, o
 	err := c.retrieval.withIndex(ctx, c, func(index *retrievalIndex) {
 		ranked := index.rank(query)
 		var opening *documentPassage
-		var openingFiltered bool
+		openingParent := -1
 		if exact || len(ranked) == 1 && normalize(index.items[ranked[0]].item.Title) == normalize(question) {
 			// The first result remains the original catalogue record, even when
 			// the document has multiple pages of passages.
 			if len(ranked) != 0 {
-				pieces := index.passages[index.items[ranked[0]].publicID()]
+				parent := index.items[ranked[0]]
+				pieces := index.passages[parent.publicID()]
 				if len(pieces) > 0 {
 					// Keep archived excerpts on their own labelled records.
-					if index.items[pieces[0]].item.Status == index.items[ranked[0]].item.Status {
-						opening = index.items[pieces[0]].item.Passage
-						openingFiltered = filters != nil && !index.inScope(pieces[0], *filters)
-						pieces = pieces[1:]
+					pick := slices.IndexFunc(pieces, func(n int) bool {
+						return opensOnDocument(parent, index.items[n]) && (filters == nil || index.inScope(n, *filters))
+					})
+					if pick >= 0 {
+						openingParent, opening = ranked[0], index.items[pieces[pick]].item.Passage
+						pieces = slices.Delete(slices.Clone(pieces), pick, pick+1)
 					}
 					ranked = append(slices.Clone(ranked), pieces...)
 				}
@@ -213,9 +216,6 @@ func (c *snapshot) discoverFilteredDocuments(question, key string, exact bool, o
 		}
 		if filters != nil {
 			ranked = slices.DeleteFunc(slices.Clone(ranked), func(id int) bool { return !index.inScope(id, *filters) })
-			if opening != nil && openingFiltered {
-				opening = nil
-			}
 		}
 		ranked = index.distinctPassages(ranked)
 		if len(people) > 1 {
@@ -242,7 +242,7 @@ func (c *snapshot) discoverFilteredDocuments(question, key string, exact bool, o
 			if entry.selectFacts != nil {
 				item = entry.selectFacts(query, item)
 			}
-			if opening != nil && id == ranked[0] {
+			if opening != nil && id == openingParent {
 				item.Passage = opening
 			}
 			result.Results = append(result.Results, item)
@@ -265,6 +265,19 @@ func (c *snapshot) discoverFilteredDocuments(question, key string, exact bool, o
 		}
 	})
 	return result, err
+}
+
+func opensOnDocument(parent, piece retrievalItem) bool {
+	if piece.item.Passage == nil {
+		return false
+	}
+	if parent.item.Status == piece.item.Status {
+		return true
+	}
+	// A source record can have no candidature status. Its linked fiche can
+	// still locate the source in a campaign, party or orientation document.
+	return piece.isFichePassage() && parent.publicID() == "source-"+piece.item.Passage.Source.ID &&
+		parent.item.Status != "archive" && piece.item.Status != "archive"
 }
 
 func (index *retrievalIndex) distinctPassages(rows []int) []int {

@@ -62,6 +62,15 @@ func TestFichePassageMustBelongToItsVersionAndDocument(t *testing.T) {
 	if !reflect.DeepEqual(idx.passages["source-source"], idx.passages[row.Parent]) || len(idx.passages[row.Parent]) != 1 {
 		t.Fatal("passage inaccessible depuis une de ses deux origines")
 	}
+	parent := retrievalItem{collection: "documents", item: answerItem{ID: "source"}}
+	if !opensOnDocument(parent, idx.items[0]) {
+		t.Fatal("le premier appel doit restituer le repère du document")
+	}
+	archived := idx.items[0]
+	archived.item.Status = "archive"
+	if opensOnDocument(parent, archived) {
+		t.Fatal("extrait historique associé à un document courant")
+	}
 	row.Rattachement.Version = "fiche-v1"
 	if _, ok := c.boundPassage(row, &item); ok {
 		t.Fatal("ancienne version appliquée à une fiche récente")
