@@ -772,7 +772,7 @@ function start() {
   document
     .querySelector('#comparison-print')!
     .addEventListener('click', () => window.print());
-  form.hidden = false;
+  form.inert = false;
   restore();
 }
 start();

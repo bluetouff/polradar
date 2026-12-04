@@ -53,7 +53,7 @@ const recent = current
     <h1>Recherche</h1>
     <p>Candidats, propositions, lois, scrutins et chiffres publics.</p>
   </header>
-  <form hidden id="search-form" class="search-workbench" role="search">
+  <form inert id="search-form" class="search-workbench" role="search">
     <label class="query-caption" for="search-query">
       Rechercher dans Polradar
     </label>
@@ -291,6 +291,11 @@ const recent = current
 </Base>
 
 <style>
+  @media not (scripting: enabled) {
+    .search-workbench[inert] {
+      display: none;
+    }
+  }
   .search-workbench {
     max-width: 56rem;
     margin-block-start: 0.9rem;
