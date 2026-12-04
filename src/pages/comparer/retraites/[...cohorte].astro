@@ -1,5 +1,8 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import EverydayCoverage from '../../../components/EverydayCoverage.astro';
+import EverydayMissingPositions from '../../../components/EverydayMissingPositions.astro';
+import { everydayCoverageById } from '../../../lib/everyday-data';
 import EconomicScenario from '../../../components/EconomicScenario.astro';
 import Icon from '../../../components/Icon.astro';
 import RetirementBoard from '../../../components/RetirementBoard.astro';
@@ -25,6 +28,7 @@ export function getStaticPaths() {
   }));
 }
 const { cohort } = Astro.props;
+const coverage = everydayCoverageById.get('retraite')!;
 const { programmes, panels, editionOn } = retirementComparison(
   comparison,
   cohort,
@@ -71,9 +75,16 @@ const retailleau = programmes.find(({ versionId }) =>
       </span>
     </Fragment>
 
+    <EverydayCoverage
+      {coverage}
+      positionsHref="#autres-propositions-retraites"
+      calculationHref="#retirement-generation"
+    />
     <section class="retirement-cohorts" aria-labelledby="retirement-generation">
       <div>
-        <h2 id="retirement-generation">Période de naissance</h2>
+        <h2 id="retirement-generation" tabindex="-1">
+          Période de naissance
+        </h2>
         <p>
           Cas général, hors départs anticipés et dispositifs particuliers.
           Règles pour les pensions prenant effet depuis le{' '}
@@ -202,20 +213,16 @@ const retailleau = programmes.find(({ versionId }) =>
         Âge de départ et durée de cotisation ↗
       </a>
       <a class="button" href="#autres-propositions-retraites">
-        Autres propositions de départ ↓
+        Lire les propositions de départ ↓
       </a>
     </nav>
   </EconomicScenario>
   <SimulatorProposals
     id="autres-propositions-retraites"
-    heading="Autres propositions sur l’âge et la durée de cotisation"
-    positions={[
-      { measure: 'attal-retraites-1' },
-      { measure: 'lepen-retraites-age-carriere' },
-      { measure: 'roussel-retraites-1' },
-      { measure: 'ps-retraites-age-cotisation' },
-    ]}
+    heading="Propositions sur l’âge et la durée de cotisation"
+    positions={coverage.positions}
   />
+  <EverydayMissingPositions {coverage} />
   <RetirementEmbed cohort={cohort} />
   <section
     class="retirement-references section-space"

@@ -55,6 +55,7 @@ import {
 } from '../src/lib/poll-catalogue.mjs';
 import { documentedSpecialStudies } from '../src/lib/poll-special-studies.mjs';
 import { validateBriefIllustrations } from './validate-brief-illustrations.mjs';
+import { everydayCoverage } from '../src/lib/everyday-coverage.mjs';
 import { validatePatrimoine } from '../src/lib/patrimoine.mjs';
 await validateBriefIllustrations();
 dailyHistorySchema.parse(
@@ -91,6 +92,7 @@ const entries = await Promise.all(
   ]),
 );
 const dataset = Object.fromEntries(entries);
+everydayCoverage(dataset);
 const today = new Intl.DateTimeFormat('sv-SE', {
   timeZone: 'Europe/Paris',
 }).format(new Date());

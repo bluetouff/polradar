@@ -29,6 +29,7 @@ test('les axes reprennent les chiffres et leurs fiches, sans archives ni mélang
       'travail-duree-hebdomadaire',
       'fiscalite-seuil-exoneration-heritage',
       'climat-nouveaux-epr2',
+      'climat-plafond-prix-litre',
       'securite-places-prison-supplementaires',
     ]),
   );
@@ -40,6 +41,15 @@ test('les axes reprennent les chiffres et leurs fiches, sans archives ni mélang
     [
       ['kazib-travail-temps', 28],
       ['herlin-semaine-40-heures', 40],
+    ],
+  );
+  const fuel = groups.find((group) => group.id === 'climat-plafond-prix-litre');
+  assert.equal(fuel.unit, '€/L');
+  assert.deepEqual(
+    fuel.values.map(({ measureId, value }) => [measureId, value]),
+    [
+      ['roussel-plafonner-carburants-1-euro-60', 1.6],
+      ['melenchon-plan-plafonner-prix-carburants-pompe', 1.7],
     ],
   );
   const prisons = groups.find(

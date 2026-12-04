@@ -25,10 +25,9 @@ const transferTaxSource = {
 /**
  * @typedef {{title: string, url: string}} Link
  * @typedef {{id: string, label: string, value: string, min: number, max: number, precision: number, options?: {value: string, label: string}[]}} Field
- * @typedef {{detail: string, value?: number | null, nationality?: number, priceBand?: [number, number]}} Rule
+ * @typedef {{detail: string, value?: number | null, nationality?: number, priceBand?: [number, number], priceCap?: number}} Rule
  * @typedef {Rule & ({measure: string} | {label: string, context: string, source: Link})} Alternative
- * @typedef {{measure: string, detail?: string}} Position
- * @typedef {{id: string, title: string, icon: string, summary: string, measureUnit: 'euros' | 'heures' | 'eligible', resultTitle: string, fields: Field[], baseline: Rule & {label: string, source: Link}, alternatives: Alternative[], positions?: Position[], method: string, example?: string, sources?: Link[]}} Simulator
+ * @typedef {{id: string, title: string, icon: string, summary: string, measureUnit: 'euros' | 'heures' | 'eligible', resultTitle: string, fields: Field[], baseline: Rule & {label: string, source: Link}, alternatives: Alternative[], method: string, example?: string, sources?: Link[]}} Simulator
  */
 
 /** @type {Simulator[]} */
@@ -81,50 +80,6 @@ export const householdSimulators = [
         value: 39,
       },
     ],
-    positions: [
-      {
-        measure: 'attal-semaine-quatre-jours-heures-mensuelles',
-        detail:
-          'Répartir le même nombre d’heures mensuelles sur quatre jours par semaine, lorsque l’activité le permet.',
-      },
-      { measure: 'attal-travail-plafond-heures-supplementaires' },
-      { measure: 'arthaud-reduire-temps-charge-travail' },
-      {
-        measure: 'arthaud-reduire-journees-cadences-canicule',
-        detail:
-          'Réduire la journée de travail et les cadences en période de fortes chaleurs. La proposition ne fixe pas de durée hebdomadaire.',
-      },
-      { measure: 'lisnard-temps-de-travail-accords' },
-      { measure: 'tinland-reduire-duree-travail' },
-      {
-        measure: 'melenchon-travail-2',
-        detail:
-          '35 heures comme durée légale générale, 32 heures pour les métiers pénibles ou de nuit, puis extension par accord collectif.',
-      },
-      {
-        measure: 'philippe-travail-1',
-        detail:
-          'Laisser chaque entreprise fixer sa durée par accord. Les seuils de 35 et 37 heures servent à définir les exonérations.',
-      },
-      { measure: 'retailleau-temps-de-travail-accord-entreprise' },
-      { measure: 'riner-travail-volontaire' },
-      {
-        measure: 'roussel-semaine-32-heures-horizon',
-      },
-      { measure: 'labib-travail-temps' },
-      {
-        measure:
-          'villepin-reserver-aux-partenaires-sociaux-certains-choix-sur-les-salaires-et-le-temps-de',
-      },
-      {
-        measure:
-          'ecologistes-passer-a-32-heures-sans-baisse-de-salaire-pour-les-metiers-penibles-ou-de-nu',
-      },
-      {
-        measure:
-          'ps-experimenter-la-semaine-de-quatre-jours-par-la-negociation-collective',
-      },
-    ],
     method:
       'Durée hebdomadaire multipliée par les semaines travaillées que vous choisissez. La durée légale de 35 heures sert de référence pour un salarié majeur à temps plein dans le privé. Les accords collectifs, heures supplémentaires et congés demandent un calcul distinct.',
   },
@@ -147,10 +102,10 @@ export const householdSimulators = [
     ],
     baseline: {
       label: 'SMIC de référence',
-      detail: '1 477,93 € nets indicatifs par mois au 1ᵉʳ juin 2026',
-      value: 147793,
+      detail: '1 501,94 € nets indicatifs par mois depuis le 1ᵉʳ décembre 2026',
+      value: 150194,
       source: {
-        title: 'Service Public · SMIC au 1ᵉʳ juin 2026',
+        title: 'Service Public · SMIC au 1ᵉʳ décembre 2026',
         url: servicePublic + 'F2300',
       },
     },
@@ -191,21 +146,15 @@ export const householdSimulators = [
         value: 170000,
       },
     ],
-    positions: [
-      { measure: 'tinland-revaloriser-smic' },
-      {
-        measure: 'tondelier-travail-1',
-        detail: 'Objectif de 2 000 € bruts par mois dès 2027.',
-      },
-    ],
     method:
-      'Comparaison à temps plein avec le montant net indicatif publié au 1ᵉʳ juin 2026 dans le cas général. Chaque scénario multiplie un montant mensuel constant par le nombre de mois saisi. Les aides, l’impôt et les effets sur les autres salaires restent hors du calcul.',
+      'Comparaison à temps plein avec le montant net indicatif applicable depuis le 1ᵉʳ décembre 2026 dans le cas général. Chaque scénario multiplie un montant mensuel constant par le nombre de mois saisi. Les aides, l’impôt et les effets sur les autres salaires restent hors du calcul.',
   },
   {
     id: 'carburants',
     title: 'Prix du carburant',
     icon: 'climat',
-    summary: 'Comparer sur les mêmes litres les baisses de taxes ou de prix.',
+    summary:
+      'Comparer des baisses de taxes et des plafonds à la pompe sur un même volume de gazole ou de sans-plomb.',
     measureUnit: 'euros',
     resultTitle: 'Prix TTC pour le volume choisi',
     example:
@@ -258,17 +207,26 @@ export const householdSimulators = [
         },
       },
       {
+        measure: 'roussel-plafonner-carburants-1-euro-60',
+        detail: 'Plafond de 1,60 € par litre pour le gazole et le sans-plomb',
+        priceCap: 1.6,
+      },
+      {
+        measure: 'melenchon-plan-plafonner-prix-carburants-pompe',
+        detail: 'Plafond transitoire de 1,70 € par litre à la pompe',
+        priceCap: 1.7,
+      },
+      {
         measure: 'villepin-encadrer-le-prix-des-carburants-par-la-fiscalite',
         detail: 'Fourchette proposée de 1,75 à 2,50 € le litre',
         priceBand: [1.75, 2.5],
       },
     ],
-    positions: [{ measure: 'labib-fiscalite-tva-progressivite' }],
     sources: [
       { title: 'DGEC · prix TTC au 20 novembre 2026, page 6', url: fuelNote },
     ],
     method:
-      'Chaque proposition est appliquée séparément au même volume. La baisse de 40 centimes suppose une répercussion intégrale à la pompe. La simulation de TVA divise le prix saisi par 1,20 puis applique le taux de 5,5 % à la même base. Pour la fourchette de prix, le scénario suppose que les accises ramènent un prix extérieur à la fourchette à sa borne la plus proche.',
+      'Chaque proposition est appliquée séparément au même volume. La baisse de 40 centimes suppose une répercussion intégrale à la pompe. La simulation de TVA divise le prix saisi par 1,20 puis applique le taux de 5,5 % à la même base. Les plafonds supposent une application complète à la pompe. Si le prix saisi est déjà sous le plafond, le calcul conserve ce prix. Pour la fourchette de prix, le scénario suppose que les accises ramènent un prix extérieur à la fourchette à sa borne la plus proche.',
   },
   {
     id: 'loyers',
@@ -332,15 +290,6 @@ export const householdSimulators = [
         value: 1,
       },
     ],
-    positions: [
-      {
-        measure:
-          'philippe-donner-aux-maires-la-decision-sur-lencadrement-des-loyers',
-      },
-      { measure: 'retailleau-logement-loyers' },
-      { measure: 'tinland-loyers-15-pour-cent' },
-      { measure: 'tondelier-logement-loyers-encadrement' },
-    ],
     method:
       'Sélectionnez deux indices du même trimestre et de la zone du logement. La révision multiplie le loyer actuel par le rapport des indices. Certaines révisions sont interdites, dont celles de logements classés F ou G sous les conditions décrites par Service Public. Pour le gel et l’objectif de baisse, la comparaison illustre seulement l’effet annoncé sur le loyer saisi.',
   },
@@ -387,16 +336,6 @@ export const householdSimulators = [
         detail: 'Suppression des droits de succession en ligne directe',
         value: 0,
       },
-    ],
-    positions: [
-      { measure: 'billetdoux-heritage-bareme' },
-      { measure: 'collovati-relever-le-seuil-dimposition-des-successions' },
-      { measure: 'dupont-aignan-fiscalite-transmission' },
-      { measure: 'glucksmann-grands-heritages' },
-      { measure: 'lisnard-ramener-taux-marginal-succession-20' },
-      { measure: 'melenchon-fiscalite-petits-heritages' },
-      { measure: 'roussel-fiscalite-heritages' },
-      { measure: 'philippot-petits-heritages' },
     ],
     sources: [
       {
@@ -487,10 +426,6 @@ export const householdSimulators = [
         nationality: 2,
       },
     ],
-    positions: [
-      { measure: 'dlf-allocations-universelles' },
-      { measure: 'dlf-allocations-assiduite-scolaire' },
-    ],
     method:
       'Le scénario suppose les conditions de résidence et de séjour remplies en métropole. Il compare le seuil d’enfants et les conditions de nationalité que les textes précisent, à autres conditions constantes. Les scénarios de Philippe et de Saforcada décrivent leurs allocations proposées. Les montants dépendent des barèmes et des ressources.',
   },
@@ -532,13 +467,6 @@ export const householdSimulators = [
       },
     },
     alternatives: [],
-    positions: [
-      { measure: 'melenchon-fiscalite-1' },
-      {
-        measure:
-          'ps-preparer-la-fusion-de-limpot-sur-le-revenu-de-la-csg-et-de-la-crds',
-      },
-    ],
     method:
       'Le revenu imposable est divisé par le nombre de parts. Chaque taux s’applique à la fraction de revenu dans la tranche. Le résultat par part est multiplié par le nombre de parts. Le montant est brut, avant décote, réductions, crédits d’impôt et contributions éventuelles.',
   },
@@ -576,7 +504,6 @@ export const householdSimulators = [
         source: consultationSource,
       },
     ],
-    positions: [{ measure: 'ps-sante-mutuelle-publique' }],
     method:
       'Même prix facturé dans les deux cas, pour une consultation au cabinet de votre médecin traitant en métropole. Le calcul suppose un adulte soumis à la participation forfaitaire de 2 € et applique le remboursement du régime général. La prise en charge de la mutuelle et les régimes particuliers dépendent de votre situation.',
   },
@@ -611,13 +538,6 @@ export const householdSimulators = [
         detail: '75 % est le plafond d’exonération indiqué pour 2026.',
         value: 75,
         source: commutingSource,
-      },
-    ],
-    positions: [
-      {
-        measure: 'roussel-mobilites-renforcer-prise-en-charge-abonnements',
-        detail:
-          'Renforcer la prise en charge patronale des abonnements. Le cahier cite des cas à 75 % sans proposer un taux général.',
       },
     ],
     method:
@@ -669,10 +589,6 @@ export const householdSimulators = [
         detail: 'Le plan prévoit la gratuité de l’accueil en crèche publique.',
         value: 0,
       },
-    ],
-    positions: [
-      { measure: 'philippe-plan-garde-enfants' },
-      { measure: 'glucksmann-soustraire-creches-ehpad-logique-marchande' },
     ],
     method:
       'Le calcul concerne une place en accueil collectif public conventionné avec la Caf. Il applique le taux d’effort horaire aux ressources mensuelles, avec un plancher de 814,62 € et le plafond national de 8 500 €. Le tarif horaire est arrondi au centime, puis multiplié par les heures facturées. Certaines structures appliquent un plafond supérieur ou déplafonnent. L’estimation correspond au barème standard, avant crédit d’impôt, hors tarifs adaptés au handicap ou à l’aide sociale à l’enfance.',
@@ -746,8 +662,16 @@ const calculations = {
   'temps-de-travail': ({ weeks }, row) => weeks * row.value,
   smic: ({ months }, row) => months * row.value,
   carburants: ({ litres, price }, row, baseline) => {
-    const cents = litres * price * 100;
+    const volumeHundredths = Math.round(litres * 100);
+    const priceTenThousandths = Math.round(price * 10_000);
+    const cents = (volumeHundredths * priceTenThousandths) / 10_000;
     if (baseline) return Math.round(cents);
+    if (row.priceCap !== undefined) {
+      const cap = Math.round(row.priceCap * 10_000);
+      return Math.round(
+        (volumeHundredths * Math.min(cap, priceTenThousandths)) / 10_000,
+      );
+    }
     if (row.priceBand) {
       const [floor, ceiling] = row.priceBand;
       return Math.round(

@@ -1,4 +1,8 @@
 ---
+import EverydayCoverage from '../../../components/EverydayCoverage.astro';
+import EverydayMissingPositions from '../../../components/EverydayMissingPositions.astro';
+import SimulatorProposals from '../../../components/SimulatorProposals.astro';
+import { everydayCoverageById } from '../../../lib/everyday-data';
 import EconomicScenario from '../../../components/EconomicScenario.astro';
 import Base from '../../../layouts/Base.astro';
 import { euro, salaryPage } from '../../../lib/csg-paie.mjs';
@@ -9,6 +13,7 @@ import {
   csgScenarioSources as sources,
 } from '../../../lib/csg-scenarios.mjs';
 
+const coverage = everydayCoverageById.get('csg')!;
 const initialGross = csgScenarioSalaries[0];
 const calculated = csgPolicyExample(initialGross);
 const title = 'La CSG sur le salaire';
@@ -26,9 +31,16 @@ const description =
       <span>Salarié du privé · barème 2026</span>
     </Fragment>
 
+    <EverydayCoverage
+      {coverage}
+      positionsHref="#propositions-csg"
+      calculationHref="#csg-scenario-choice"
+    />
     <div class="scenario-columns">
       <section class="scenario-controls" aria-labelledby="csg-scenario-choice">
-        <h2 id="csg-scenario-choice">Votre scénario</h2>
+        <h2 id="csg-scenario-choice" tabindex="-1">
+          Votre scénario
+        </h2>
         <div id="csg-scenario-picker" hidden>
           <label for="csg-scenario-gross">Salaire brut mensuel</label>
           <select id="csg-scenario-gross">
@@ -169,6 +181,12 @@ const description =
       </p>
     </section>
 
+    <SimulatorProposals
+      id="propositions-csg"
+      heading="Propositions sur la CSG et les cotisations salariales"
+      positions={coverage.positions}
+    />
+    <EverydayMissingPositions {coverage} />
     <details class="scenario-detail">
       <summary>Sources et méthode du calcul</summary>
       <p>

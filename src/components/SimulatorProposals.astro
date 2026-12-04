@@ -1,99 +1,260 @@
 ---
 import Icon from './Icon.astro';
-import { attributionLabel } from '../lib/attribution.mjs';
+import { collectiveLabel } from '../lib/attribution.mjs';
 import { candidateById, measureById, scopes } from '../lib/data';
 
 interface Props {
   id: string;
   heading: string;
-  positions: { measure: string; detail?: string }[];
+  positions: { measure: string; detail?: string; calculated?: boolean }[];
 }
 
 const { id, heading, positions } = Astro.props;
 const groups = new Map<
   string,
-  { id: string; title: string; detail: string; scope: string }[]
+  {
+    id: string;
+    title: string;
+    detail: string;
+    scope: string;
+    calculated: boolean;
+    withdrawn: boolean;
+  }[]
 >();
 for (const position of positions) {
   const measure = measureById(position.measure);
-  const author = attributionLabel(
-    measure,
-    candidateById(measure.candidate).name,
-  );
+  const candidate = candidateById(measure.candidate);
+  const collective = collectiveLabel(measure);
+  const author = collective ?? candidate.name;
   if (!groups.has(author)) groups.set(author, []);
   groups.get(author)!.push({
     id: measure.id,
     title: measure.title,
     detail: position.detail ?? measure.description,
     scope: scopes[measure.scope],
+    calculated: position.calculated ?? false,
+    withdrawn: !collective && !!candidate.withdrawnOn,
   });
 }
+const registry = [...groups].sort(([a], [b]) => a.localeCompare(b, 'fr'));
 ---
 
-<section class="simulator-proposals" aria-labelledby={id}>
-  <h2 id={id}>{heading}</h2>
-  <div class="simulator-proposal-grid">
-    {[...groups]
-      .sort(([a], [b]) => a.localeCompare(b, 'fr'))
-      .map(([author, proposals]) => (
-        <article class="simulator-proposal">
-          <h3>{author}</h3>
-          {proposals.map((proposal) => (
-            <div class="simulator-proposal-detail">
-              <p>{proposal.detail}</p>
-              <a
-                href={'/mesures/' + proposal.id + '/'}
-                aria-label={proposal.title + ' · fiche et source'}
-              >
-                <Icon name="source" />
-                {proposal.scope} · fiche et source
-              </a>
-            </div>
+<section
+  class="simulator-proposals"
+  aria-labelledby={id}
+  data-simulator-proposals
+>
+  <header class="simulator-proposal-heading">
+    <div>
+      <h2 id={id} tabindex="-1">
+        {heading}
+      </h2>
+      <p data-proposal-count role="status">
+        {positions.length} proposition{positions.length === 1 ? '' : 's'}
+      </p>
+    </div>
+    {registry.length > 1 && (
+      <label class="simulator-proposal-filter" hidden>
+        Filtrer par attribution
+        <select data-proposal-filter aria-controls={id + '-liste'}>
+          <option value="">Toutes les attributions</option>
+          {registry.map(([author], index) => (
+            <option value={index}>{author}</option>
           ))}
-        </article>
+        </select>
+      </label>
+    )}
+  </header>
+  {registry.length ? (
+    <ul class="simulator-proposal-list" id={id + '-liste'} role="list">
+      {registry.map(([author, proposals], index) => (
+        <li class="simulator-proposal" data-proposal-group={index}>
+          <h3>{author}</h3>
+          <ul class="simulator-proposal-items" role="list">
+            {proposals.map((proposal) => (
+              <li class="simulator-proposal-detail" data-simulator-position>
+                <h4>
+                  <a href={'/mesures/' + proposal.id + '/'}>{proposal.title}</a>
+                </h4>
+                <p>{proposal.detail}</p>
+                <p class="simulator-proposal-scope">
+                  <span>
+                    <Icon name="source" />
+                    {proposal.scope}
+                  </span>
+                  <span>
+                    <a href={'/mesures/' + proposal.id + '/#sources'}>
+                      Sources
+                    </a>
+                  </span>
+                  {proposal.calculated && (
+                    <span class="simulator-proposal-tag">
+                      Dans les résultats
+                    </span>
+                  )}
+                  {proposal.withdrawn && (
+                    <span class="simulator-proposal-tag">
+                      Candidature retirée
+                    </span>
+                  )}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </li>
       ))}
-  </div>
+    </ul>
+  ) : (
+    <p>Aucune proposition reliée à ce cas dans le corpus.</p>
+  )}
 </section>
+
+<script>
+  for (const section of document.querySelectorAll(
+    '[data-simulator-proposals]',
+  )) {
+    const filter = section.querySelector<HTMLSelectElement>(
+      '[data-proposal-filter]',
+    );
+    const count = section.querySelector('[data-proposal-count]');
+    if (!filter?.parentElement || !count) continue;
+
+    const groups = section.querySelectorAll<HTMLElement>(
+      '[data-proposal-group]',
+    );
+    const update = () => {
+      let total = 0;
+      for (const group of groups) {
+        group.hidden =
+          filter.value !== '' && group.dataset.proposalGroup !== filter.value;
+        if (!group.hidden)
+          total += group.querySelectorAll('[data-simulator-position]').length;
+      }
+      count.textContent = total + ' proposition' + (total === 1 ? '' : 's');
+    };
+
+    filter.addEventListener('change', update);
+    update();
+    filter.parentElement.hidden = false;
+  }
+</script>
 
 <style>
   .simulator-proposals {
+    --registry-padding: clamp(0.7rem, 2.4vw, 1.3rem);
     margin-block: 1.6rem 2rem;
+    border-block-start: 2px solid var(--accent);
+    overflow-wrap: anywhere;
+  }
+  .simulator-proposal-heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 0.7rem 1.5rem;
+    padding: var(--registry-padding);
+    background: var(--light);
+  }
+  .simulator-proposal-heading > * {
+    min-inline-size: 0;
   }
   .simulator-proposals h2 {
-    margin: 0 0 0.7rem;
+    margin: 0;
     scroll-margin-top: 1rem;
   }
-  .simulator-proposal-grid {
+  .simulator-proposal-heading p {
+    margin: 0.2rem 0 0;
+    color: var(--muted);
+  }
+  .simulator-proposal-filter:not([hidden]) {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
-    gap: 0.75rem;
+    gap: 0.25rem;
+    max-inline-size: 100%;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .simulator-proposal-filter select {
+    inline-size: min(100%, 19rem);
+    min-block-size: var(--target-size);
+    padding-inline: 0.6em;
+    border: 1px solid var(--accent);
+    border-radius: var(--surface-radius);
+    background: var(--sheet);
+    color: var(--ink);
+    font: inherit;
+  }
+  .simulator-proposal-list,
+  .simulator-proposal-items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
   .simulator-proposal {
-    padding: 0.9rem 1rem;
-    border: 1px solid var(--line);
-    border-radius: 0.75rem;
-    background: linear-gradient(140deg, #e6f2ef, var(--sheet) 72%);
+    padding: var(--registry-padding);
+    border-block-end: 1px solid var(--line);
+    background: var(--sheet);
   }
   .simulator-proposal h3 {
-    margin: 0 0 0.4rem;
-    font-size: 1.03rem;
-    color: var(--ink);
+    margin: 0 0 0.45rem;
+    font-size: 1.1rem;
+    color: var(--accent);
   }
   .simulator-proposal-detail + .simulator-proposal-detail {
-    border-top: 1px solid var(--line);
-    margin-top: 0.55rem;
-    padding-top: 0.5rem;
+    margin-block-start: 0.7rem;
+    padding-block-start: 0.55rem;
+    border-block-start: 1px solid var(--line);
   }
-  .simulator-proposal-detail p {
-    margin: 0 0 0.25rem;
-    line-height: 1.45;
+  .simulator-proposal-detail h4 {
+    margin: 0;
+    font-size: 1rem;
   }
   .simulator-proposal-detail a {
     display: inline-flex;
     align-items: center;
-    gap: 0.3rem;
-    min-height: var(--target-size);
-    font-size: 0.86rem;
+    min-block-size: var(--target-size);
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+  .simulator-proposal-detail p {
+    max-inline-size: 72ch;
+    margin: 0;
+  }
+  .simulator-proposal-scope a {
+    min-block-size: var(--target-size);
     color: var(--accent);
+  }
+  .simulator-proposal-detail .simulator-proposal-scope {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.6rem;
+    margin-block-start: 0.35rem;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+  .simulator-proposal-scope > span:first-child {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .simulator-proposal-tag {
+    padding-inline: 0.45em;
+    border: 1px solid var(--line);
+    border-radius: 0.3rem;
+    background: var(--light);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  @media (min-width: 46rem) {
+    .simulator-proposal:not([hidden]) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+      align-items: baseline;
+      gap: var(--registry-padding);
+    }
+    .simulator-proposal h3 {
+      margin: 0;
+    }
   }
 </style>

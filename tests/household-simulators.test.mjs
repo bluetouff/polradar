@@ -66,14 +66,14 @@ test('la révision du loyer reproduit le cas publié sans mélanger les scénari
   );
 });
 
-test('le carburant compare séparément la remise et la TVA à prix hors taxe constant', () => {
+test('le carburant compare la remise, la TVA et les prix encadrés', () => {
   assert.deepEqual(
     evaluateHousehold('carburants', { litres: '40', price: '1,9514' }).amounts,
-    [7806, 6206, 6206, 6862, 7806],
+    [7806, 6206, 6206, 6862, 6400, 6800, 7806],
   );
   assert.deepEqual(
     evaluateHousehold('carburants', { litres: '1', price: '0,40' }).amounts,
-    [40, 0, 0, 35, 175],
+    [40, 0, 0, 35, 40, 40, 175],
   );
   assert.equal(
     evaluateHousehold('carburants', { litres: '40', price: '2,51' }).amounts.at(
@@ -83,7 +83,38 @@ test('le carburant compare séparément la remise et la TVA à prix hors taxe co
   );
   assert.deepEqual(
     evaluateHousehold('carburants', { litres: '0', price: '1,9514' }).amounts,
-    [0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0],
+  );
+});
+
+test('un plafond laisse le prix inchangé lorsque le litre coûte moins', () => {
+  const simulator = householdSimulators.find(({ id }) => id === 'carburants');
+  const indexes = [
+    'roussel-plafonner-carburants-1-euro-60',
+    'melenchon-plan-plafonner-prix-carburants-pompe',
+  ].map((id) => {
+    const index = simulator.alternatives.findIndex((row) => row.measure === id);
+    const measure = measures.find((row) => row.id === id);
+    const metric = measure.metrics.find(
+      (row) => row.key === 'plafond-prix-litre',
+    );
+    assert.equal(simulator.alternatives[index].priceCap, metric.value);
+    return index + 1;
+  });
+  const calculate = (price, litres = '40') => {
+    const { amounts } = evaluateHousehold('carburants', { litres, price });
+    return indexes.map((index) => amounts[index]);
+  };
+  assert.deepEqual(calculate('1,59'), [6360, 6360]);
+  assert.deepEqual(calculate('1,60'), [6400, 6400]);
+  assert.deepEqual(calculate('1,65'), [6400, 6600]);
+  assert.deepEqual(calculate('1,70'), [6400, 6800]);
+  assert.deepEqual(calculate('2,15', '25,25'), [4040, 4293]);
+  assert.deepEqual(calculate('2,15', '0,75'), [120, 128]);
+  assert.equal(
+    evaluateHousehold('carburants', { price: '1,70', litres: '0,75' })
+      .amounts[0],
+    128,
   );
 });
 
@@ -94,7 +125,7 @@ test('le minimum salarial et les durées varient avec la période choisie', () =
   );
   assert.deepEqual(
     evaluateHousehold('smic', { months: '2' }).amounts,
-    [295586, 440000, 300000, 320000, 400000, 340000, 338000, 340000],
+    [300388, 440000, 300000, 320000, 400000, 340000, 338000, 340000],
   );
 });
 
