@@ -220,7 +220,11 @@ const schemas = {
     {
       libelle: str,
       valeur: str,
-      valeurCitable: str,
+      valeurCitable: {
+        ...str,
+        description:
+          'Valeur courte déjà formulée, avec son unité si nécessaire. Le libellé, la période, la base et la condition précisent son périmètre.',
+      },
       unite: str,
       periode: str,
       base: str,

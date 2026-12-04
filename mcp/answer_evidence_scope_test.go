@@ -3,6 +3,7 @@ package main
 import (
 	"net/url"
 	"slices"
+	"strings"
 	"testing"
 )
 
@@ -132,10 +133,27 @@ func TestCandidacyAndArchiveKeepSeparateScopes(t *testing.T) {
 	if a.Parts[0].Kind != "candidature" || a.Results[0].Sources[0].ID != "retrait" || a.Parts[1].Kind != "proposition" || a.Results[1].Facts[0].SourceID != "salaires" || a.Results[1].Facts[0].Value != "3" {
 		t.Fatal("mélange des personnes ou des pièces", a)
 	}
+	include, exclude := true, false
+	constraints := &answerConstraints{Edition: c.Meta.Edition, Archives: &include}
+	value, _, err := c.answer(answerArgs{Question: question + second, Constraints: constraints})
+	if err != nil {
+		t.Fatal(err)
+	}
+	dossier := value.(documentaryAnswer)
+	if dossier.State != "documente" || dossier.Constraints != constraints || len(dossier.Parts) != 2 {
+		t.Fatalf("l’édition et l’inclusion des archives doivent préserver le dossier : %+v", dossier)
+	}
+	factor := dossier.Results[1].Facts[0]
+	if factor.ValeurCitable != "×3" || !strings.Contains(factor.Condition, "astreintes nocturnes") ||
+		factor.URLSource != "https://preuves.example/salaires#:~:text=payer%20triple%20les%20astreintes" {
+		t.Fatalf("multiplicateur, périmètre et preuve séparés : %+v", factor)
+	}
 	for _, bad := range []answerArgs{
 		{Question: "Selon l’édition du 10 mars 2028, " + person.Name + " est-il toujours candidat ? " + second},
 		{Question: question + "Dans la proposition archivée de Marie Duval, quel coefficient de rémunération vise les astreintes nocturnes ?"},
 		{Question: question + second, Constraints: &answerConstraints{Scope: "parti"}},
+		{Question: question + second, Constraints: &answerConstraints{Edition: "2028-04-21", Archives: &include}},
+		{Question: question + second, Constraints: &answerConstraints{Edition: c.Meta.Edition, Archives: &exclude}},
 	} {
 		if _, ok, _ := c.scopedProgrammeParts(t.Context(), bad); ok {
 			t.Errorf("périmètre modifié : %q", bad.Question)
