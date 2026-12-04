@@ -100,24 +100,6 @@ const answerFilterId = {
   pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$',
 };
 const schemas = {
-  PassageIndexe: object(
-    {
-      id: str,
-      nature: {
-        ...str,
-        enum: [
-          'texte-editorial',
-          'citation-originale',
-          'repere-documentaire',
-          'donnee-documentee',
-        ],
-      },
-      texte: str,
-      source: ref('PreuveDocumentaire'),
-      references: array(answerLink),
-    },
-    ['nature', 'texte', 'source'],
-  ),
 
   MethodeComparativeSondages: object({
     fenetreJours: { ...count, minimum: 1, maximum: 366 },
@@ -388,18 +370,8 @@ const schemas = {
         explication: str,
         motif: str,
         contraintes: ref('ContraintesDocumentaires'),
-        couverture: object(
-          {
-            perimetre: str,
-            total: nextOffset,
-            limite: count,
-            suivant: count,
-            candidaturesSansResultatAttribue: array(str),
-            url,
-            comparaison: ref('CouvertureComparaisonDocumentaire'),
-          },
-          ['perimetre', 'total', 'limite', 'url'],
-        ),
+        absence: ref('AbsenceDocumentaire'),
+        couverture: ref('CouvertureDocumentaire'),
         resultats: {
           type: 'array',
           maxItems: 12,
@@ -419,9 +391,12 @@ const schemas = {
                   'notice-seule',
                 ],
               },
-              passageIndexe: ref('PassageIndexe'),
-              passagesIndexes: { ...array(ref('PassageIndexe')), maxItems: 4 },
-              autresPassagesDisponibles: { type: 'boolean' },
+              passageIndexe: ref('PassageDocumentaire'),
+              passagesComplementaires: {
+                ...array(ref('PassageDocumentaire')),
+                maxItems: 8,
+              },
+              passagesTronques: { type: 'boolean' },
               auteur: str,
               statut: str,
               date,

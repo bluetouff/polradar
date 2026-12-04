@@ -3,6 +3,7 @@ package main
 import (
 	"bufio"
 	"bytes"
+	"context"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
@@ -222,12 +223,12 @@ func (c *snapshot) readPublishedPassages(index *retrievalIndex, appendItem func(
 
 // Attach a located original to the same fiche version and the same reference
 // already selected by the answer (including its publication-date filters).
-func (c *snapshot) answerLocatedPassages(result *documentaryAnswer, query string) error {
+func (c *snapshot) answerLocatedPassages(ctx context.Context, result *documentaryAnswer, query string) error {
 	if c.passagesDigest == "" || !slices.ContainsFunc(result.Results, func(i answerItem) bool { _, ok := c.byID[i.ID]; return ok && i.Version != "" }) {
 		return nil
 	}
 	terms := tokenSet(retrievalTerms(query))
-	return c.retrieval.withIndex(c, func(index *retrievalIndex) {
+	return c.retrieval.withIndex(ctx, c, func(index *retrievalIndex) {
 		for i := range result.Results {
 			item := &result.Results[i]
 			var best *documentPassage
@@ -360,7 +361,7 @@ func (c *snapshot) attachMeasurePassages(item *answerItem, m measure, query stri
 		related := *item
 		related.Passage = &candidate.passage
 		related.Passages = nil
-		related.ExtraPassages = false
+		related.PassagesTruncated = false
 		mergePassages(item, related)
 	}
 }

@@ -545,9 +545,16 @@ func (c *snapshot) answerPollsWhere(result *documentaryAnswer, question, topic s
 		result.contradictoryConstraints("La date de publication demandée ne correspond pas à la période sélectionnée.")
 		return nil
 	}
-	dates, validDates := pollOtherDates(dateTopic)
-	if !validDates {
-		result.describe("ambigu", "terrain_a_preciser", "Indiquez les dates valides du terrain à examiner.")
+	survey := requestedPollSurveyFields(topic)
+	terrainDates := survey.start || survey.end
+	terrain := terrainDates || answerHas(topic, "terrain", "realise du", "realisee du", "mene du", "menee du")
+	defaultRole := pollDateUnqualified
+	if terrain {
+		defaultRole = pollDateFieldwork
+	}
+	dates, validDates := pollDateConstraints(question, defaultRole)
+	if !validDates || len(dates) > 3 {
+		result.describe("ambigu", "terrain_a_preciser", "Précisez les dates valides du terrain ou de la publication à examiner.")
 		return nil
 	}
 	names := map[string]bool{}
@@ -589,9 +596,6 @@ func (c *snapshot) answerPollsWhere(result *documentaryAnswer, question, topic s
 		answerHas(topic, "effectif", "effectifs", "base", "bases") && answerHas(topic, "scenario", "scenarios", "hypothese", "hypotheses")
 	sampleOnly := sampleRequested && len(people) == 0 &&
 		!usefulRequested && !answerHas(topic, "scenario", "scenarios", "score", "resultat", "resultats")
-	survey := requestedPollSurveyFields(topic)
-	terrainDates := survey.start || survey.end
-	terrain := terrainDates || answerHas(topic, "terrain", "realise du", "realisee du", "mene du", "menee du")
 	var fieldwork pollFieldworkRange
 	if sampleRequested || usefulRequested || terrain {
 		var valid bool
@@ -612,10 +616,6 @@ func (c *snapshot) answerPollsWhere(result *documentaryAnswer, question, topic s
 	if surveyListing {
 		result.Title = "Enquêtes d’intentions de vote"
 		result.Coverage.Scope = "Enquêtes d’intentions de vote indexées et notices correspondantes"
-	}
-	if len(dates) > 2 {
-		result.describe("ambigu", "terrain_a_preciser", "Précisez une date ou les deux dates du terrain à examiner.")
-		return nil
 	}
 	period := ""
 	if len(dates) == 0 {
@@ -655,22 +655,10 @@ func (c *snapshot) answerPollsWhere(result *documentaryAnswer, question, topic s
 				}
 			}
 		}
-		if period != "" {
-			date := r.str("published")
-			if terrain {
-				date = r.str("fieldworkStart")
-			}
-			if !strings.HasPrefix(date, period+"-") {
-				continue
-			}
-		}
-		if !slices.ContainsFunc(dates, func(date string) bool {
-			if terrain {
-				return r.str("fieldworkStart") == "" || date < r.str("fieldworkStart") || date > r.str("fieldworkEnd")
-			}
-			return !pollDate(r, date)
-		}) {
-			selected = append(selected, r)
+		if publication != "" && r.str("published") != publication || !fieldwork.matches(r) || period != "" && !pollPeriodMatches(r, period, terrain) ||
+			slices.ContainsFunc(dates, func(date pollDateConstraint) bool { return !date.matches(r) }) {
+			outOfPeriod = true
+			continue
 		}
 		selected = append(selected, r)
 	}

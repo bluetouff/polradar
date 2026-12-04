@@ -59,7 +59,12 @@ func (c *snapshot) retrievePollNoticePieces(question string, query retrievalQuer
 	if !validPublication {
 		return nil, false
 	}
-	if exact == "" && number == "" && validNotice && (len(institutes) == 0 || len(query.dates) == 0 && fieldwork.start == "" && publication == "") {
+	dateQuestion := question
+	if exact != "" {
+		dateQuestion = strings.ReplaceAll(strings.ToLower(question), exact, " ")
+	}
+	dates, validDates := pollDateConstraints(dateQuestion, pollDateFieldwork)
+	if exact == "" && number == "" && validDates && validNotice && (len(institutes) == 0 || len(dates) == 0 && fieldwork.start == "" && publication == "") {
 		return nil, false
 	}
 	if !validNotice || !validFieldwork || !validDates || len(dates) > 3 || len(institutes) == 0 && answerHas(topic, pollInstituteNames...) ||

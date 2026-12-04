@@ -463,7 +463,7 @@ func (index *retrievalIndex) findWithSelectors(queries []retrievalQuery, exact f
 		if item.ID == "" {
 			return
 		}
-		key := identity(item)
+		key := item.passageDocument()
 		previous, known := seen[key]
 		if !known && len(results) >= limit {
 			return
@@ -471,14 +471,8 @@ func (index *retrievalIndex) findWithSelectors(queries []retrievalQuery, exact f
 		bound := documentaryAnswer{Results: []answerItem{item}}
 		bound.bindFactCitations()
 		item = bound.Results[0]
-		key := item.passageDocument()
-		if previous, ok := seen[key]; ok {
+		if known {
 			mergeRetrievedFacts(&results[previous], item)
-			results[previous].addIndexedPassage(item.Passage)
-			for i := range item.Passages {
-				results[previous].addIndexedPassage(&item.Passages[i])
-			}
-			results[previous].PassagesTruncated = results[previous].PassagesTruncated || item.PassagesTruncated
 			return
 		}
 		seen[key] = len(results)
@@ -544,19 +538,14 @@ func (index *retrievalIndex) findWithSelectors(queries []retrievalQuery, exact f
 					})
 				}
 				add(item, limit)
-				if len(results) == limit {
-					break
-				}
 			}
-
 		}
 	}
 	return results
 }
 
 func mergeRetrievedFacts(target *answerItem, other answerItem) {
-	if target.ID != other.ID || target.Version != other.Version || target.Person != other.Person ||
-		target.Status != other.Status {
+	if target.passageDocument() != other.passageDocument() {
 		return
 	}
 	mergePassages(target, other)

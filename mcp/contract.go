@@ -190,7 +190,6 @@ func toolOutput(name string) map[string]any {
 		part["indicesResultats"].MaxItems = jsonschema.Ptr(answerBundleItems)
 		part["indicesResultats"].Items.Minimum = jsonschema.Ptr(0.0)
 		part["indicesResultats"].Items.Maximum = jsonschema.Ptr(float64(answerBundleItems - 1))
-		props["resultats"].Items.Properties["passagesIndexes"].MaxItems = jsonschema.Ptr(documentPassageLimit)
 		props["resultats"].Items.Properties["sources"].MaxItems = jsonschema.Ptr(answerSourceLimit)
 		props["resultats"].Items.Properties["chiffres"].MaxItems = jsonschema.Ptr(answerFactLimit)
 		props["resultats"].Items.Properties["passagesComplementaires"].MaxItems = jsonschema.Ptr(answerSupplementLimit)

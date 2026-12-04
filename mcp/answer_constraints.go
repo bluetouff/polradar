@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"regexp"
 	"slices"
 	"strconv"
@@ -135,7 +136,7 @@ func (a *documentaryAnswer) contradictoryConstraints(text string) {
 	a.describe("ambigu", "contraintes_contradictoires", text)
 }
 
-func (c *snapshot) answerConstrained(result *documentaryAnswer, args answerArgs, topic string, people []candidate) (bool, error) {
+func (c *snapshot) answerConstrained(ctx context.Context, result *documentaryAnswer, args answerArgs, topic string, people []candidate) (bool, error) {
 	f := *args.Constraints
 	f.Party, f.Author = strings.TrimSpace(f.Party), strings.TrimSpace(f.Author)
 	acknowledged := f
@@ -203,7 +204,7 @@ func (c *snapshot) answerConstrained(result *documentaryAnswer, args answerArgs,
 	}
 	if f.CatalogueYear != "" { // The catalogue year is not a source publication date.
 		key, exact := c.catalogueQuestion(args.Question)
-		found, err := c.discoverFilteredDocuments(args.Question, key, exact, args.Offset, &f)
+		found, err := c.discoverFilteredDocuments(ctx, args.Question, key, exact, args.Offset, &f)
 		*result = found
 		return true, err
 	}

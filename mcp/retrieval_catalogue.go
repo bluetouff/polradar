@@ -175,15 +175,15 @@ func (c *snapshot) catalogueQuestion(question string) (string, bool) {
 	return key, ok && answerHas("mesure source question indicateur breve verification vote evenement agenda candidat dossier evolution sondage theme outil", kind)
 }
 
-func (c *snapshot) discoverDocumentPage(question, key string, exact bool, offset int) (documentaryAnswer, error) {
-	return c.discoverFilteredDocuments(question, key, exact, offset, nil)
+func (c *snapshot) discoverDocumentPage(ctx context.Context, question, key string, exact bool, offset int) (documentaryAnswer, error) {
+	return c.discoverFilteredDocuments(ctx, question, key, exact, offset, nil)
 }
-func (c *snapshot) discoverFilteredDocuments(question, key string, exact bool, offset int, filters *answerConstraints) (documentaryAnswer, error) {
+func (c *snapshot) discoverFilteredDocuments(ctx context.Context, question, key string, exact bool, offset int, filters *answerConstraints) (documentaryAnswer, error) {
 	result := newDocumentaryAnswer("recherche")
 	result.Constraints = filters
 	people, topic := c.answerCandidates(normalize(question))
 	if filters != nil {
-		if done, err := c.answerConstrained(&result, answerArgs{Question: question, Constraints: filters, Mode: "recherche"}, topic, people); done || err != nil {
+		if done, err := c.answerConstrained(ctx, &result, answerArgs{Question: question, Constraints: filters, Mode: "recherche"}, topic, people); done || err != nil {
 			return result, err
 		}
 	}
@@ -281,14 +281,13 @@ func opensOnDocument(parent, piece retrievalItem) bool {
 }
 
 func (index *retrievalIndex) distinctPassages(rows []int) []int {
-	type identity struct{ parent, version, nature, url, locator, text, person, status string }
-	seen := map[identity]bool{}
+	seen := map[passageIdentity]bool{}
 	return slices.DeleteFunc(rows, func(i int) bool {
 		item := index.items[i].item
 		if item.Passage == nil {
 			return false
 		}
-		key := identity{item.ID, item.Version, item.Passage.Nature, item.Passage.Source.URL, item.Passage.Source.Passage, item.Passage.Text, item.Person, item.Status}
+		key := indexedPassageIdentity(item, *item.Passage)
 		if seen[key] {
 			return true
 		}

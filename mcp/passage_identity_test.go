@@ -24,15 +24,21 @@ func TestComplementaryPassagesRemainCitable(t *testing.T) {
 		for _, row := range order[1:] {
 			mergeRetrievedFacts(&merged, row)
 		}
-		if len(merged.Passages) != 3 || merged.ExtraPassages || merged.Passage.ID != merged.Passages[0].ID {
+		if len(merged.Passages) != 3 || merged.PassagesTruncated || merged.Passage.ID == "" {
 			t.Fatal("extraits complémentaires confondus ou perdus", merged)
 		}
 		var ids []string
-		for _, pass := range merged.Passages {
+		var refs []string
+		for _, pass := range append([]documentPassage{*merged.Passage}, merged.Passages...) {
 			ids = append(ids, pass.ID)
-			if pass.Source.Passage == "page 1" && len(pass.References) != 2 {
-				t.Fatal("référence complémentaire perdue", pass)
+			if pass.Source.Passage == "page 1" {
+				for _, ref := range pass.References {
+					refs = append(refs, ref.URL)
+				}
 			}
+		}
+		if !slices.Contains(refs, "https://example.org/tableau") || !slices.Contains(refs, "https://example.org/annexe") {
+			t.Fatal("référence complémentaire perdue", refs)
 		}
 		slices.Sort(ids)
 		if stable != nil && !slices.Equal(stable, ids) {
@@ -55,8 +61,10 @@ func TestComplementaryPassagesRemainCitable(t *testing.T) {
 			}
 		}
 		mergeRetrievedFacts(&merged, makeRow(4, "Suite"))
-		mergeRetrievedFacts(&merged, makeRow(5, "Fin"))
-		if !merged.ExtraPassages || len(merged.Passages) != documentPassageLimit {
+		for n := 5; n <= answerSupplementLimit+2; n++ {
+			mergeRetrievedFacts(&merged, makeRow(n, "Suite"))
+		}
+		if !merged.PassagesTruncated || len(merged.Passages) != answerSupplementLimit {
 			t.Fatal("limite non signalée")
 		}
 	}
@@ -75,11 +83,11 @@ func TestMeasureFieldsPreserveCitedVersionAndEveryRequestedPassage(t *testing.T)
 		for _, query := range []string{"Quels bénéficiaires et quel calendrier ?", "Quel calendrier et quels bénéficiaires ?"} {
 			item := answerItem{ID: "aide", Version: tc.version, URL: "https://polradar.fr/mesures/aide/#" + tc.version}
 			source.attachMeasurePassages(&item, current, query)
-			if len(item.Passages) != 2 {
+			if item.Passage == nil || len(item.Passages) != 1 {
 				t.Fatalf("Deux champs demandés pour %s : %+v", tc.version, item.Passages)
 			}
 			got := map[string]bool{}
-			for _, p := range item.Passages {
+			for _, p := range append([]documentPassage{*item.Passage}, item.Passages...) {
 				got[p.Text] = true
 				if p.Source.URL != item.URL || p.Source.Passage == "" || p.Nature != "texte-editorial" {
 					t.Fatalf("preuve mal rattachée : %+v", p)
