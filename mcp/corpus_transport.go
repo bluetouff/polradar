@@ -19,6 +19,9 @@ func readCatalog(root, revision, checksum string, result *catalog) error {
 	path := filepath.Join(root, corpusExport)
 	index := filepath.Join(root, corpusPartsManifest)
 	if _, err := os.Lstat(index); errors.Is(err, os.ErrNotExist) {
+		if checksum != "" {
+			return readHashedCatalog(path, checksum, corpusLimit, result)
+		}
 		return readData(path, corpusLimit, result)
 	} else if err != nil {
 		return invalidCorpus
@@ -40,9 +43,12 @@ func readCatalog(root, revision, checksum string, result *catalog) error {
 // The build already records the digest of the final public catalogue, before
 // its distribution manifest and byte partitions are written by the packager.
 func readBuildCatalog(root, _ string, checksum string, result *catalog) error {
-	path := filepath.Join(root, corpusExport)
+	return readHashedCatalog(filepath.Join(root, corpusExport), checksum, reassembledCorpusLimit, result)
+}
+
+func readHashedCatalog(path, checksum string, limit int64, result *catalog) error {
 	stat, err := os.Lstat(path)
-	if err != nil || !stat.Mode().IsRegular() || stat.Size() <= 0 || stat.Size() > reassembledCorpusLimit {
+	if err != nil || !stat.Mode().IsRegular() || stat.Size() <= 0 || stat.Size() > limit {
 		return invalidCorpus
 	}
 	return streamCatalog(path, checksum, stat.Size(), result)
