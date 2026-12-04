@@ -1,0 +1,91 @@
+from copy import deepcopy
+from pathlib import Path
+import runpy
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[2]
+render_answer = runpy.run_path(str(ROOT / "scripts/assistant_fact_rendering.py"))["render_answer"]
+SOURCE = "https://example.org/reglement.pdf#page=7"
+COVERAGE = "https://polradar.fr/mesures/majoration-garde/#version-2"
+
+
+def answer(value, citations, status="documente"):
+    return {"statut": status, "faits": [{"valeur": value, "citations": citations}]}
+
+
+def call(data, **options):
+    return {"tool": "polradar_answer", "envelope": {"donnees": data}, **options}
+
+
+def facts(*proofs):
+    return call({"resultats": [{"chiffres": list(proofs)}]})
+
+
+def factor(source=SOURCE, condition="Majoration des gardes après 22 h et avant 5 h."):
+    return {"valeurCitable": "×3", "urlSource": source, "condition": condition}
+
+
+def absence(source=SOURCE, coverage=COVERAGE):
+    return {
+        "absence": {"portee": "document", "valeur": "Plafond non indiqué", "urlSource": source},
+        "couverture": {"url": coverage},
+    }
+
+
+class CitableFactRendering(unittest.TestCase):
+    def test_detaches_an_attested_qualifier_and_keeps_its_locator(self):
+        for value in ("×3 (après 22h et avant 5 h)", "×3 après 22 h et avant 5 h", "×3, après 22 h et avant 5 h"):
+            with self.subTest(value=value):
+                selected = answer(value, [SOURCE.split("#")[0]])
+                calls = [facts(factor())]
+                original = deepcopy((selected, calls))
+                self.assertEqual(render_answer(selected, calls), answer("×3", [SOURCE]))
+                self.assertEqual((selected, calls), original)
+
+    def test_does_not_infer_values_or_strip_qualifiers_from_other_sources(self):
+        proof = facts(factor())
+        for value, citation in [
+            ("×4 (après 22 h et avant 5 h)", SOURCE),
+            ("×3 (après 23 h et avant 5 h)", SOURCE),
+            ("×3 (avant 5 h)", SOURCE),  # Only a suffix of the documented interval.
+            ("×3 (après 22 h et avant 5 h)", SOURCE.replace("#page=7", "#page=8")),
+            ("(après 22 h et avant 5 h)", SOURCE),
+            ("×3 euros", SOURCE),
+        ]:
+            with self.subTest(value=value, citation=citation):
+                selected = answer(value, [citation])
+                self.assertEqual(render_answer(selected, [proof]), selected)
+        selected = answer("×3 (après 22 h et avant 5 h)", [SOURCE])
+        negative = facts(factor(condition="La majoration ne s’applique jamais après 22 h et avant 5 h."))
+        self.assertEqual(render_answer(selected, [negative]), selected)
+        self.assertEqual(render_answer(selected, [{**proof, "error": True}]), selected)
+
+    def test_keeps_an_already_citable_value_and_rejects_competing_locators(self):
+        other = SOURCE.replace("#page=7", "#page=11")
+        proof = facts(factor(), factor(source=other))
+        selected = answer("×3 (après 22 h et avant 5 h)", [SOURCE.split("#")[0]])
+        self.assertEqual(render_answer(selected, [proof]), selected)
+        already_short = answer("3 jours pour les stagiaires", [SOURCE])
+        shorter = {"valeurCitable": "3 jours", "condition": "Pour les stagiaires.", "urlSource": SOURCE}
+        exact = {"valeurCitable": "3 jours pour les stagiaires", "urlSource": SOURCE}
+        self.assertEqual(render_answer(already_short, [facts(shorter, exact)]), already_short)
+
+    def test_uses_the_source_of_an_explicit_absence_in_the_same_scope(self):
+        selected = answer("Plafond non indiqué", [COVERAGE], "indisponible")
+        expected = answer("Plafond non indiqué", [SOURCE], "indisponible")
+        self.assertEqual(render_answer(selected, [call(absence())]), expected)
+        self.assertEqual(render_answer(selected, [call({"volets": [absence()]})]), expected)
+        mismatched_scope = call({"couverture": {"url": COVERAGE}, "volets": [absence(coverage="https://polradar.fr/registres/")]})
+        self.assertEqual(render_answer(selected, [mismatched_scope]), selected)
+
+    def test_only_uses_an_absence_that_is_unique_and_actually_observed(self):
+        selected = answer("Plafond non indiqué", [COVERAGE], "indisponible")
+        conflicting = [call(absence()), call(absence(source="https://example.org/annexe.pdf"))]
+        self.assertEqual(render_answer(selected, conflicting), selected)
+        self.assertEqual(render_answer(selected, [call(absence(source="http://example.org/"))]), selected)
+        self.assertEqual(render_answer(selected, [call(absence(), error=True)]), selected)
+        extra_citation = answer("Plafond non indiqué", [COVERAGE, "https://example.org/message"], "indisponible")
+        self.assertEqual(render_answer(extra_citation, [call(absence())]), extra_citation)
+        positive = answer("Plafond non indiqué", [COVERAGE])
+        self.assertEqual(render_answer(positive, [call(absence())]), positive)
