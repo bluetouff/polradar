@@ -223,6 +223,33 @@ test('une erreur de chargement préserve la comparaison initiale', async ({
   );
   await expect(page.locator('.comparison-card')).toHaveCount(0);
 });
+for (const [path, form, input] of [
+  ['/recherche/', '#search-form', '#search-query'],
+  ['/comparer/', '#compare-form', '#compare-question'],
+]) {
+  test(`les contrôles de ${path} gardent leur place pendant le chargement`, async ({
+    page,
+  }) => {
+    let release!: () => void;
+    const scripts = new Promise<void>((resolve) => (release = resolve));
+    await page.route('**/*.js', async (route) => {
+      await scripts;
+      await route.continue();
+    });
+    try {
+      await page.goto(path, { waitUntil: 'commit' });
+      await expect(page.locator(form)).toBeVisible();
+      await expect(page.locator(form)).toHaveJSProperty('inert', true);
+      await page.locator(input).evaluate((element) => element.focus());
+      await expect(page.locator(input)).not.toBeFocused();
+    } finally {
+      release();
+    }
+    await expect(page.locator(form)).toHaveJSProperty('inert', false);
+    await page.locator(input).focus();
+    await expect(page.locator(input)).toBeFocused();
+  });
+}
 test('la comparaison initiale reste accessible sans JavaScript', async ({
   browser,
 }) => {
@@ -231,6 +258,10 @@ test('la comparaison initiale reste accessible sans JavaScript', async ({
   await page.goto(`${testOrigin}/comparer/`);
   await expect(page.locator('.comparison-card')).toHaveCount(0);
   await expect(page.locator('noscript')).toBeVisible();
+  await expect(page.locator('#compare-form')).toBeHidden();
+  await page.goto(`${testOrigin}/recherche/`);
+  await expect(page.locator('#search-form')).toBeHidden();
+  await expect(page.locator('noscript a').first()).toBeVisible();
   await context.close();
 });
 

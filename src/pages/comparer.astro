@@ -47,7 +47,7 @@ const readingsByTheme = new Map(
     class="compare-builder"
     action="/comparer/"
     data-revision={sourceCommit}
-    hidden
+    inert
   >
     <section class="compare-subject" aria-labelledby="compare-subject-title">
       <h2 id="compare-subject-title">
@@ -396,6 +396,11 @@ const readingsByTheme = new Map(
   }
   .compare-builder[hidden] {
     display: none;
+  }
+  @media not (scripting: enabled) {
+    .compare-builder[inert] {
+      display: none;
+    }
   }
   .compare-subject,
   .compare-people {

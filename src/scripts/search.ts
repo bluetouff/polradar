@@ -362,6 +362,7 @@ const selection = catalogue<SearchEntry>({
     return article;
   },
 });
+form.inert = false;
 const main = document.getElementById('contenu');
 document
   .querySelector('a.skip-link[href="#contenu"]')
