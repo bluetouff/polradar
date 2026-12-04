@@ -1,6 +1,6 @@
 ---
 import GraphicWorkbench from './GraphicWorkbench.astro';
-import { studioEmbedEdition } from '../lib/studio';
+import { studioEmbedEdition, studioHostedArchive } from '../lib/studio';
 import {
   editionId,
   publicationCode,
@@ -33,6 +33,7 @@ const {
 } = Astro.props;
 const { original, frozen } = studioEmbedEdition(studioId);
 const preview = '/graphiques/editions/' + editionId(frozen) + '.svg';
+const archived = studioHostedArchive(frozen);
 const modes = [
   {
     id: 'actualisee',
@@ -50,7 +51,10 @@ const modes = [
     description:
       'Édition du ' +
       frozen.dateLabel +
-      '. Le SVG contient le graphique, ses données et ses références. Vous pouvez le télécharger pour l’héberger sur votre site.',
+      '. Le code intègre le graphique, ses données et ses références. ' +
+      (archived
+        ? 'Polradar conserve aussi le SVG à son adresse par empreinte.'
+        : 'Téléchargez le SVG pour conserver cette édition après les mises à jour de Polradar.'),
     preview,
     width: frozen.width,
     height: frozen.height,

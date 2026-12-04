@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { testOrigin } from './origin';
 import votes from '../../src/data/legislative-votes.json' with { type: 'json' };
@@ -146,6 +147,77 @@ async function ready(page: Page) {
     /^data:image\/svg\+xml;base64,/,
   );
 }
+
+test('le Studio distingue le code autonome, la série dynamique et l’archive conservée', async ({
+  page,
+  request,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  const { items, politiqueConservation } = await (
+    await request.get('/api/documentation/graphiques.json')
+  ).json();
+  const csg = items.find((item: { id: string }) => item.id === 'csg');
+  const retirement = items.find((item: { id: string }) =>
+    item.id.startsWith('retraite-'),
+  );
+  expect(new URL(politiqueConservation).hash).toBe('#conservation');
+  await page.goto('/studio/#fiscalite-csg');
+  await ready(page);
+  await page.getByText('Intégrer le graphique', { exact: true }).click();
+  const mode = page.getByLabel('Mode d’intégration');
+  const code = page.getByLabel('Code à intégrer');
+  const note = page.locator('#studio-mode-note');
+  const archived = page.getByRole('link', { name: 'Ouvrir le SVG archivé' });
+  const archivePanel = page.getByText('Édition archivée', { exact: true });
+  await expect(code).toHaveValue(/data:image\/svg\+xml;base64,/);
+  await expect(note).toContainText('hors connexion');
+  await mode.selectOption('actualisee');
+  await expect(code).toHaveValue(
+    /https:\/\/polradar\.fr\/graphiques\/csg\.svg/,
+  );
+  await expect(note).toContainText('Les données et la date évoluent');
+  await archivePanel.click();
+  if (csg.conservation === 'archivee') {
+    await expect(archived).toHaveAttribute('href', new URL(csg.fige).pathname);
+  } else {
+    expect(csg.conservation).toBe('edition-courante');
+    await expect(archived).toHaveCount(0);
+    await expect(page.locator('#studio-archive-note')).toContainText(
+      'téléchargez le SVG ou le HTML autonome',
+    );
+  }
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(320);
+
+  await page.goto('/studio/' + new URL(retirement.studio).hash);
+  await expect(page.locator('#studio-item')).toHaveValue(
+    new URL(retirement.studio).hash.slice(1),
+  );
+  const archiveDetails = page.locator('details').filter({ has: archivePanel });
+  if (
+    !(await archiveDetails.evaluate(
+      (details: HTMLDetailsElement) => details.open,
+    ))
+  )
+    await archivePanel.click();
+  await expect(archived).toHaveAttribute(
+    'href',
+    new URL(retirement.fige).pathname,
+  );
+  expect(retirement.conservation).toBe('archivee');
+  const response = await request.get(new URL(retirement.fige).pathname);
+  expect(response.ok()).toBe(true);
+  expect(
+    createHash('sha256')
+      .update(await response.body())
+      .digest('hex'),
+  ).toBe(retirement.editionFigee.sha256);
+  await page.getByRole('link', { name: 'Politique de conservation' }).click();
+  await expect(page).toHaveURL('/studio/catalogue/#conservation');
+  await expect(page.locator('#conservation')).toContainText('128 SVG');
+});
+
 test('les éditions du Studio gardent leurs chiffres, leurs sources et leurs dimensions', async ({
   page,
   context,

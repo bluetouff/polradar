@@ -73,8 +73,16 @@ test('la fiche relie les déclarations gouvernementales et le mandat municipal �
   ).toHaveAttribute('href', '/patrimoine/#municipales-philippe');
   await navigation.getByRole('link', { name: 'Patrimoine déclaré' }).click();
   await expect(
+    page.getByRole('heading', { name: /Édouard Philippe/ }).first(),
+  ).toBeVisible();
+  await expect(
     page.getByRole('figure', { name: 'Dettes déclarées' }),
-  ).toContainText(/610\s681/);
+  ).toHaveCount(0);
+  await expect(page.locator('main')).toContainText(/610\s681/);
+  await expect(page.locator('main')).toContainText(/rattaché à une date\s+de référence/);
+  await expect(
+    page.locator('main a[href*="hatvp.fr"]').first(),
+  ).toHaveAttribute('href', /^https:\/\//);
   await page.goto('/candidats/bouamrane/');
   await page.getByRole('link', { name: 'Mandat municipal' }).press('Enter');
   const municipal = page.locator('#municipales-bouamrane');

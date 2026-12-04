@@ -14,6 +14,7 @@ import {
 } from '../src/lib/communes.mjs';
 import {
   retirementComparison,
+  retirementTargetFields,
   retirementUrl,
 } from '../src/lib/retirement-comparison.mjs';
 import { retirementSvg } from '../src/lib/retirement-svg.mjs';
@@ -271,4 +272,34 @@ test('la recherche préserve les codes de Corse, les zéros initiaux et les homo
   }
   assert.equal(parseCommuneLink('#commune=2A065'), '2A065');
   assert.equal(communeCode.test('028085'), false);
+});
+
+test('les repères suivent la métrique versionnée, sa condition et sa source', () => {
+  const snapshot = {
+    title: 'Projet publié',
+    description: 'Durée non renseignée.',
+    timing: 'Après la transition.',
+    metrics: [
+      {
+        key: 'age-depart',
+        label: 'Âge cible',
+        value: 60,
+        unit: 'ans',
+        sourceId: 'a',
+        condition: 'Hors départs anticipés.',
+      },
+    ],
+  };
+  assert.equal(retirementTargetFields(snapshot, 'a')[0].label, '60 ans');
+  snapshot.metrics[0].value = 61;
+  const [age, calendrier] = retirementTargetFields(snapshot, 'a');
+  assert.equal(age.label, '61 ans');
+  assert.equal(age.detail, 'Hors départs anticipés.');
+  assert.equal(calendrier.label, snapshot.timing);
+  assert.equal(
+    retirementTargetFields(snapshot, 'autre')[0].label,
+    snapshot.title,
+  );
+  snapshot.metrics[0].unit = 'trimestres';
+  assert.throws(() => retirementTargetFields(snapshot, 'a'), /Unité/);
 });

@@ -5,12 +5,17 @@ import SimulatorProposals from '../../../components/SimulatorProposals.astro';
 import { everydayCoverageById } from '../../../lib/everyday-data';
 import EconomicScenario from '../../../components/EconomicScenario.astro';
 import Base from '../../../layouts/Base.astro';
-import { euro, salaryPage } from '../../../lib/csg-paie.mjs';
+import {
+  euro,
+  salaryExampleLimit,
+  salaryPage,
+} from '../../../lib/csg-paie.mjs';
+import { scenarioDocument } from '../../../lib/economic-scenarios';
 import {
   csgPolicyExample,
-  csgScenarioPolicies as scenarios,
+  csgPolicySources,
+  csgScenarioReference,
   csgScenarioSalaries,
-  csgScenarioSources as sources,
 } from '../../../lib/csg-scenarios.mjs';
 
 const coverage = everydayCoverageById.get('csg')!;
@@ -19,6 +24,23 @@ const calculated = csgPolicyExample(initialGross);
 const title = 'La CSG sur le salaire';
 const description =
   'Deux baisses de CSG sur un même salaire brut. Quel gain sur la paie et quel effet sur le revenu imposable ?';
+const attal = scenarioDocument(csgPolicySources.attal);
+const appel = scenarioDocument(csgPolicySources.appel);
+const glucksmann = scenarioDocument(csgPolicySources.glucksmann);
+const salaryProgram =
+  'https://attalpresident.fr/programme/mesures/droit-au-brut';
+const scenarios = [
+  {
+    key: 'attal',
+    title: 'Suppression de la CSG salariale',
+    document: attal,
+  },
+  {
+    key: 'appel',
+    title: 'Baisse progressive sur deux tranches',
+    document: appel,
+  },
+] as const;
 ---
 
 <Base {title} {description} section="/economie/">
@@ -47,11 +69,27 @@ const description =
             {csgScenarioSalaries.map((gross) => (
               <option value={gross}>{euro(gross)} bruts</option>
             ))}
+            <option value="custom">Autre montant</option>
           </select>
+          <div id="csg-custom" hidden>
+            <label for="csg-custom-gross">Votre salaire brut mensuel</label>
+            <input
+              id="csg-custom-gross"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              maxlength="24"
+              aria-describedby="csg-gross-help csg-gross-error"
+            />
+            <p id="csg-gross-help">
+              De 0 € à {euro(salaryExampleLimit)}. Exemple de saisie 2 500,01.
+            </p>
+            <p id="csg-gross-error" role="status" hidden></p>
+          </div>
         </div>
         <p>
-          Douze paies identiques, hors primes et compléments. Votre choix reste
-          dans le navigateur.
+          Douze paies identiques, hors primes et compléments. Votre salaire
+          reste dans cette page et disparaît quand vous la fermez.
         </p>
         <noscript>
           <p>Exemple affiché pour un salaire de {euro(initialGross)} bruts.</p>
@@ -70,7 +108,7 @@ const description =
               <article class="csg-result" data-csg={scenario.key}>
                 <div class="csg-result-header">
                   <div>
-                    <h3>{scenario.author}</h3>
+                    <h3>{scenario.document.author}</h3>
                     <p>{scenario.title}</p>
                   </div>
                   <strong class="scenario-number" data-csg-gain>
@@ -93,8 +131,12 @@ const description =
                   restent inchangées.
                 </p>
                 <p class="csg-source">
-                  {scenario.status} · <a href={scenario.measure}>Fiche</a> ·{' '}
-                  <a href={scenario.source} rel="noreferrer">
+                  {scenario.document.status} ·{' '}
+                  <a href={scenario.document.href}>
+                    Fiche v{scenario.document.revision}
+                  </a>{' '}
+                  ·{' '}
+                  <a href={scenario.document.source.href} rel="noreferrer">
                     Source originale
                   </a>
                 </p>
@@ -102,10 +144,10 @@ const description =
             );
           })}
         </div>
-        <div class="csg-axis" aria-hidden="true">
+        <div id="csg-scenario-axis" class="csg-axis" aria-hidden="true">
           <span>0 €</span>
-          <span>250 €</span>
-          <span>500 €</span>
+          <span data-axis-mid>250 €</span>
+          <span data-axis-max>500 €</span>
         </div>
         <p id="csg-scenario-announcement" class="sr-only" role="status"></p>
       </section>
@@ -116,9 +158,12 @@ const description =
       <p>
         Une partie de la CSG est aujourd’hui déductible. Si elle baisse, la
         déduction diminue et le revenu imposable augmente à règles inchangées.
-        L’impôt supplémentaire éventuel dépend du foyer. Pour L’Appel au Peuple,
-        le gain sur la paie plafonne à 4 000 € bruts dans cet exemple. Le projet
-        prévoit aussi un lissage annuel, utile lorsque la paie varie.
+        Une hausse de 100 € du revenu imposable peut laisser l’impôt inchangé ou
+        l’augmenter selon la situation du foyer. Le calcul exclut l’impôt, les
+        prestations et la prime d’activité. Pour L’Appel au Peuple, le gain sur
+        la paie plafonne à 4 000 € bruts. Le parti prévoit un lissage annuel
+        pour les paies variables. L’estimation porte ici sur douze paies
+        identiques.
       </p>
     </aside>
 
@@ -130,7 +175,7 @@ const description =
           <p class="csg-budget-number">Coût de la seule CSG à chiffrer</p>
           <p>
             Le{' '}
-            <a href={sources.salaryProgram} rel="noreferrer">
+            <a href={salaryProgram} rel="noreferrer">
               Droit au brut
             </a>
             annonce 250 € de plus par mois à 2 200 € nets pour un ensemble de
@@ -149,7 +194,7 @@ const description =
             <strong>76,5 à 88 Md€</strong> sur cinq ans
           </p>
           <p>
-            <a href={sources.appel + '#page=6'} rel="noreferrer">
+            <a href={appel.source.url + '#page=6'} rel="noreferrer">
               Coût provisoire estimé par le parti
             </a>
             . L’assiette et le rendement net de la contribution sur certains
@@ -174,10 +219,10 @@ const description =
         le traitement de l’impôt et de la prime d’activité.
       </p>
       <p>
-        <a href={sources.glucksmann} rel="noreferrer">
+        <a href={glucksmann.source.href} rel="noreferrer">
           Entretien du 17 novembre 2026
         </a>
-        · <a href="/mesures/glucksmann-csg-salaires/">Fiche Polradar</a>
+        · <a href={glucksmann.href}>Fiche Polradar v{glucksmann.revision}</a>
       </p>
     </section>
 
@@ -191,7 +236,7 @@ const description =
       <summary>Sources et méthode du calcul</summary>
       <p>
         Le{' '}
-        <a href={sources.payroll} rel="noreferrer">
+        <a href={csgScenarioReference.url} rel="noreferrer">
           barème 2026 de Service Public
         </a>
         fixe, aux salaires illustrés ici, l’assiette à 98,25 % du brut. La CSG
@@ -202,8 +247,10 @@ const description =
         La suppression retire toute la CSG sur ce salaire. Pour L’Appel au
         Peuple, la baisse est de 50 % sur la fraction de brut jusqu’à 2 500 €,
         puis de 25 % sur la fraction entre 2 500 € et 4 000 €. Le calcul
-        applique ces proportions aux deux composantes de CSG. La CRDS et les
-        autres cotisations sont inchangées dans les deux exemples.
+        applique ces proportions aux deux composantes de CSG, après arrondi des
+        tranches pondérées au centime. La CRDS et les autres cotisations sont
+        inchangées dans les deux exemples. Au-delà de {euro(salaryExampleLimit)}
+        par mois, l’assiette change et ce scénario s’arrête.
       </p>
     </details>
     <p>
@@ -216,7 +263,11 @@ const description =
 </Base>
 
 <script>
-  import { euro } from '../../../lib/csg-paie.mjs';
+  import {
+    euro,
+    salaryCents,
+    salaryExampleLimit,
+  } from '../../../lib/csg-paie.mjs';
   import {
     csgPolicyExample,
     csgScenarioSalaries,
@@ -228,13 +279,62 @@ const description =
   );
   const reference = document.getElementById('csg-scenario-reference');
   const status = document.getElementById('csg-scenario-announcement');
+  const custom = document.getElementById('csg-custom');
+  const input = document.querySelector<HTMLInputElement>('#csg-custom-gross');
+  const error = document.getElementById('csg-gross-error');
+  const results = document.getElementById('csg-scenario-rows');
+  const axis = document.getElementById('csg-scenario-axis');
   const rows = [...document.querySelectorAll<HTMLElement>('[data-csg]')];
 
-  if (picker && gross && reference && status) {
-    gross.addEventListener('change', () => {
-      const salary = Number(gross.value);
-      if (!csgScenarioSalaries.includes(salary)) return;
+  if (
+    picker &&
+    gross &&
+    reference &&
+    status &&
+    custom &&
+    input &&
+    error &&
+    results &&
+    axis
+  ) {
+    const render = () => {
+      const isCustom = gross.value === 'custom';
+      const salary = isCustom ? salaryCents(input.value) : Number(gross.value);
+      const valid =
+        salary !== null &&
+        salary <= salaryExampleLimit &&
+        (isCustom || csgScenarioSalaries.includes(salary));
+      results.hidden = !valid;
+      axis.hidden = !valid;
+      error.hidden = valid;
+      if (!valid) {
+        reference.textContent = '—';
+        status.textContent = '';
+        if (salary !== null) {
+          error.textContent =
+            'Ce scénario s’arrête à ' +
+            euro(salaryExampleLimit) +
+            ' bruts mensuels.';
+        } else if (input.value.trim()) {
+          error.textContent =
+            'Saisissez un montant positif ou nul, avec deux décimales au plus.';
+        } else {
+          error.textContent =
+            'Saisissez votre salaire brut mensuel pour afficher les résultats.';
+        }
+        if (input.value.trim()) input.setAttribute('aria-invalid', 'true');
+        else input.removeAttribute('aria-invalid');
+        return;
+      }
+      error.textContent = '';
+      input.removeAttribute('aria-invalid');
       const result = csgPolicyExample(salary);
+      const scale = Math.max(
+        50_000,
+        Math.ceil(result.attal.total / 50_000) * 50_000,
+      );
+      axis.querySelector('[data-axis-mid]')!.textContent = euro(scale / 2);
+      axis.querySelector('[data-axis-max]')!.textContent = euro(scale);
       reference.textContent = euro(result.reference.total);
       for (const row of rows) {
         const values =
@@ -244,6 +344,12 @@ const description =
         const bar = row.querySelector('[data-csg-bar]');
         if (gain) gain.textContent = '+' + euro(values.total);
         if (taxable) taxable.textContent = '+' + euro(values.deducted);
+        row
+          .querySelector('svg')
+          ?.setAttribute('viewBox', '0 0 ' + scale + ' 750');
+        row
+          .querySelector('.csg-track-base')
+          ?.setAttribute('width', String(scale));
         bar?.setAttribute('width', String(values.total));
       }
       status.textContent =
@@ -254,7 +360,14 @@ const description =
         '. L’Appel au Peuple ' +
         euro(result.appel.total) +
         '.';
+    };
+    gross.addEventListener('change', () => {
+      custom.hidden = gross.value !== 'custom';
+      render();
     });
+    input.addEventListener('input', render);
+    custom.hidden = gross.value !== 'custom';
+    render();
     picker.hidden = false;
   }
 </script>
@@ -295,6 +408,15 @@ const description =
   .csg-source,
   .csg-axis {
     font-size: 0.9rem;
+  }
+  .csg-axis[hidden] {
+    display: none;
+  }
+  #csg-custom {
+    margin-block-start: 1rem;
+  }
+  #csg-gross-error {
+    font-weight: 650;
   }
   .csg-source {
     color: var(--muted);

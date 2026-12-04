@@ -17,6 +17,7 @@ const amount = z.strictObject({
   passage: text,
   source: publication.optional(),
   observedAt: z.iso.date().optional(),
+  perimeter: z.enum(['declarant', 'communaute', 'indivision']).optional(),
 });
 export const patrimoineChartKeys = /** @type {const} */ ([
   'net',
@@ -115,21 +116,32 @@ export const datePatrimoine = (date) =>
   }).format(new Date(date));
 
 /**
- * @param {{ assets?: { cents: number, observedAt?: string }, debts?: { cents: number, observedAt?: string }, net?: { cents: number } }} amounts
+ * @param {{ assets?: { cents: number, observedAt?: string, perimeter?: string }, debts?: { cents: number, observedAt?: string, perimeter?: string }, net?: { cents: number } }} amounts
  * @param {string | null} [referenceDate]
  */
 export function patrimoineNet({ assets, debts, net }, referenceDate = null) {
   if (net) return net.cents;
-  if (!assets || !debts) return null;
+  if (
+    !assets ||
+    !debts ||
+    !assets.perimeter ||
+    assets.perimeter !== debts.perimeter
+  )
+    return null;
   const assetDate = assets.observedAt ?? referenceDate;
   const debtDate = debts.observedAt ?? referenceDate;
-  return assetDate === debtDate ? assets.cents - debts.cents : null;
+  return assetDate && assetDate === debtDate
+    ? assets.cents - debts.cents
+    : null;
 }
+
+export const situationDate = (row) =>
+  !row.dateKind || row.dateKind === 'situation' ? row.referenceDate : null;
 
 const observationDate = (row, key) => {
   const amount =
     key === 'net' && !row.amounts.net ? row.amounts.assets : row.amounts[key];
-  return amount?.observedAt ?? row.referenceDate;
+  return amount?.observedAt ?? situationDate(row);
 };
 
 export function patrimoineSeries(declarations) {
@@ -142,7 +154,7 @@ export function patrimoineSeries(declarations) {
         label: row.label,
         cents:
           key === 'net'
-            ? patrimoineNet(row.amounts, row.referenceDate)
+            ? patrimoineNet(row.amounts, situationDate(row))
             : row.amounts[key]?.cents,
       }))
       .filter(({ date, cents }) => date && Number.isSafeInteger(cents))
@@ -196,7 +208,7 @@ export function validatePatrimoine() {
       !unique(row.comparable) ||
       row.comparable.some((key) => !observationDate(row, key)) ||
       (row.comparable.includes('net') &&
-        patrimoineNet(row.amounts, row.referenceDate) === null) ||
+        patrimoineNet(row.amounts, situationDate(row)) === null) ||
       row.comparable.some((key) => key !== 'net' && !row.amounts[key])
     )
       errors.push(`Périmètre incomplet pour la courbe ${row.id}`);

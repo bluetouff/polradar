@@ -23,6 +23,8 @@ func TestPublishedAuditSearchParaphrases(t *testing.T) {
 		"Peux-tu vérifier le record d’exportations électriques de 2025 annoncé dans le programme de Gabriel Attal ?",
 		"Quelle source confirme les 92.3 TWh d’échanges électriques en 2025 et que mesure ce chiffre ?",
 		"Que recouvre le chiffre de 92,30 TWh pour le solde exportateur électrique de 2025 ?",
+		"Quel est le sens du total de 92,3 TWh avancé pour les échanges électriques de la France en 2025 ?",
+		"Que veut dire le chiffre de 92,3 TWh dans le bilan des échanges d’électricité de 2025 ?",
 	} {
 		t.Run(question, func(t *testing.T) {
 			r := answerThroughTransports(t, h, question, c.commit)

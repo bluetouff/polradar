@@ -107,6 +107,9 @@ func (c *snapshot) addPublishedPassages(index *retrievalIndex) error {
 			}
 			if row.Nature == "texte-editorial" {
 				item.Date, item.Kind = parent.Date, parent.Kind
+				if parent.Status == item.Status {
+					item.Version = parent.Version
+				}
 			}
 			item.Passage = &documentPassage{Nature: row.Nature, Text: row.Texte, Source: source}
 			for _, ref := range row.References {

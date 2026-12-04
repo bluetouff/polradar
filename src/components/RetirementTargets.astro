@@ -1,50 +1,32 @@
 ---
 import { candidateById, measureById, sourceById, versions } from '../lib/data';
-
-interface TargetValue {
-  label: string;
-  detail?: string;
-  textual?: boolean;
-}
+import { retirementTargetFields } from '../lib/retirement-comparison.mjs';
 
 interface Evidence {
-  version: string;
+  measure: string;
   source: string;
   label?: string;
 }
-
-interface Target {
-  scope: string;
-  age: TargetValue;
-  duration: TargetValue;
-  evidence: [Evidence, ...Evidence[]];
-}
-
-// Repères indépendants de la génération sélectionnée, classés par nom.
-const targets: Target[] = [
+const targets: { scope: string; evidence: Evidence[] }[] = [
   {
     scope: 'Déclaration publique',
-    age: { label: '60 ans' },
-    duration: { label: '37,5 annuités' },
     evidence: [
       {
-        version: 'arthaud-retraites-tarbes-60-ans-37-5-annuites-v1',
+        measure: 'arthaud-retraites-tarbes-60-ans-37-5-annuites',
         source: 'arthaud-tarbes-retraites-20261125',
       },
     ],
   },
   {
     scope: 'Réponses écrites',
-    age: { label: '64 ans', detail: 'Âge légal' },
-    duration: { label: '41 annuités', detail: 'Pour le taux plein' },
     evidence: [
       {
-        version: 'bonnal-age-legal-retraite-64-ans-v1',
+        measure: 'bonnal-age-legal-retraite-64-ans',
         source: 'bonnal-reponses-quiz-2026-10-24',
         label: 'Âge',
       },
       {
-        version: 'bonnal-taux-plein-retraite-41-annuites-v1',
+        measure: 'bonnal-taux-plein-retraite-41-annuites',
         source: 'bonnal-reponses-quiz-2026-10-24',
         label: 'Durée',
       },
@@ -52,152 +34,104 @@ const targets: Target[] = [
   },
   {
     scope: 'Programme de campagne',
-    age: { label: 'Aucun âge imposé', textual: true },
-    duration: {
-      label: '172 trimestres',
-      detail:
-        'Pour la pension sans décote. En deçà, décote selon l’âge de départ.',
-    },
     evidence: [
       {
-        version: 'collovati-retraites-duree-depart-v1',
+        measure: 'collovati-retraites-duree-depart',
         source: 'collovati-projet-2027',
       },
     ],
   },
   {
     scope: 'Premières mesures de campagne',
-    age: { label: '60 ans', detail: '55 ans pour les métiers pénibles' },
-    duration: { label: 'Sans condition d’annuités', textual: true },
     evidence: [
       {
-        version: 'kazib-retraites-age-v1',
+        measure: 'kazib-retraites-age',
         source: 'kazib-premieres-mesures-2027',
       },
     ],
   },
   {
     scope: 'Projet de campagne',
-    age: {
-      label: '60 à 62 ans',
-      detail:
-        'Selon l’âge au premier emploi stable. Les carrières longues gardent le dispositif le plus favorable.',
-    },
-    duration: {
-      label: '40 à 42 annuités',
-      detail:
-        'Selon le début de carrière. Le projet prévoit un plancher de 160 trimestres pour liquider la pension.',
-    },
     evidence: [
       {
-        version: 'lepen-retraites-age-carriere-v2',
+        measure: 'lepen-retraites-age-carriere',
         source: 'lepen-retraites-document-24-novembre',
+      },
+      {
+        measure: 'lepen-fixer-un-plancher-de-160-trimestres',
+        source: 'lepen-retraites-document-24-novembre',
+        label: 'Plancher',
+      },
+      {
+        measure: 'lepen-preserver-carrieres-longues-plus-favorables',
+        source: 'lepen-retraites-document-24-novembre',
+        label: 'Carrières longues',
       },
     ],
   },
   {
     scope: 'Entretien de campagne',
-    age: { label: '65 ans', detail: 'Âge légal' },
-    duration: {
-      label: '43,5 annuités',
-      detail: 'Avant la transition annoncée vers un système mixte',
-    },
     evidence: [
       {
-        version: 'lisnard-age-legal-65-ans-43-ans-et-demi-cotisation-v2',
+        measure: 'lisnard-age-legal-65-ans-43-ans-et-demi-cotisation',
         source: 'lisnard-grand-oral-2026-retraite-age-cotisation',
       },
     ],
   },
   {
     scope: 'Programme de campagne',
-    age: {
-      label: '60 ans',
-      detail: 'Après l’abrogation de la réforme de 2023',
-    },
-    duration: { label: '40 annuités', detail: 'Pour le taux plein à 60 ans' },
-    evidence: [{ version: 'melenchon-retraites-1-v2', source: 'lfi-social' }],
+    evidence: [{ measure: 'melenchon-retraites-1', source: 'lfi-social' }],
   },
   {
     scope: 'Programme de campagne',
-    age: {
-      label: '65 ans',
-      detail:
-        'Cible avec départs anticipés maintenus pour les carrières longues et certaines situations de santé',
-    },
-    duration: {
-      label: '45 annuités',
-      detail: 'Relèvement en moins de dix ans',
-    },
-    evidence: [
-      { version: 'philippe-retraites-1-v3', source: 'philippe-pension' },
-    ],
+    evidence: [{ measure: 'philippe-retraites-1', source: 'philippe-pension' }],
   },
   {
     scope: 'Programme de campagne',
-    age: {
-      label: '63 ans',
-      detail:
-        'Départ avec décote avant 65 ans. Barème complet à partir de 2031.',
-    },
-    duration: {
-      label: 'Sans seuil à 65 ans',
-      detail:
-        'La décote est annulée à 65 ans. Le montant reste proportionnel à la durée cotisée.',
-      textual: true,
-    },
     evidence: [
       {
-        version: 'retailleau-retraites-1-v5',
+        measure: 'retailleau-retraites-1',
         source: 'retailleau-programme-mesure-108',
       },
     ],
   },
   {
     scope: 'Entretien de campagne',
-    age: {
-      label: '64 puis 65 ans',
-      detail:
-        '64 ans en 2032, 65 ans en 2036, puis ajustement à l’espérance de vie',
-    },
-    duration: {
-      label: 'Non précisée',
-      detail: 'Dans cet entretien',
-      textual: true,
-    },
     evidence: [
       {
-        version: 'zemmour-retraites-age-65-2032-v2',
+        measure: 'zemmour-retraites-age-65-2032',
         source: 'zemmour-franceinfo-grand-enjeu-20261129-age-retraite',
       },
     ],
   },
 ];
-
-const versionById = new Map(versions.map((version) => [version.id, version]));
-const rows = targets.map((target) => {
-  const links = target.evidence.map(
-    ({ version: versionId, source: sourceId, label }) => {
-      const version = versionById.get(versionId);
-      const ref = version?.snapshot.sourceRefs.find(
-        (entry) => entry.sourceId === sourceId,
-      );
-      if (!version || !ref)
-        throw new Error('Repère retraite sans référence : ' + versionId);
-      const measure = measureById(version.measureId);
-      const source = sourceById(sourceId);
-      const sourceUrl = ref.fragment
+const rows = targets.map(({ scope, evidence }) => {
+  const links = evidence.map(({ measure: id, source: sourceId, label }) => {
+    const measure = measureById(id);
+    const version = versions.find(
+      (v) => v.measureId === id && v.number === measure?.revision,
+    );
+    const ref = version?.snapshot.sourceRefs.find(
+      (r) => r.sourceId === sourceId,
+    );
+    if (!version || !ref)
+      throw new Error('Repère retraite sans preuve versionnée : ' + id);
+    const source = sourceById(sourceId);
+    return {
+      version,
+      sourceId,
+      label,
+      name: candidateById(measure.candidate).name,
+      versionUrl: '/mesures/' + id + '/#version-' + version.number,
+      sourceUrl: ref.fragment
         ? source.url.split('#')[0] + '#' + ref.fragment
-        : source.url;
-      return {
-        candidate: measure.candidate,
-        versionUrl: `/mesures/${measure.id}/#version-${version.number}`,
-        sourceUrl,
-        label,
-      };
-    },
+        : source.url,
+    };
+  });
+  const fields = links.flatMap(({ version, sourceId, label }) =>
+    retirementTargetFields(version.snapshot, sourceId, label),
   );
-  return { ...target, name: candidateById(links[0].candidate).name, links };
+  return { scope, name: links[0].name, fields, links };
 });
 ---
 
@@ -213,17 +147,14 @@ const rows = targets.map((target) => {
     </p>
   </header>
   <ul class="retirement-target-list" role="list">
-    {rows.map(({ name, scope, age, duration, links }) => (
+    {rows.map(({ name, scope, fields, links }) => (
       <li class="retirement-target">
         <header>
           <h3>{name}</h3>
           <p>{scope}</p>
         </header>
         <dl class="retirement-target-values">
-          {[
-            { heading: 'Âge de départ', ...age },
-            { heading: 'Durée de cotisation', ...duration },
-          ].map(({ heading, label, detail, textual }) => (
+          {fields.map(({ heading, label, detail, textual }) => (
             <div>
               <dt>{heading}</dt>
               <dd>

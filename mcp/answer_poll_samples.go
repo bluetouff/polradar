@@ -154,13 +154,72 @@ func (c *snapshot) addPollSurveyFacts(item *answerItem, row record, fields pollS
 	return missing
 }
 
+var pollDatePattern = `[0-9]{4} [0-9]{2} [0-9]{2}|[0-9]{1,2}(?:er)? (?:` + strings.Join(answerMonths, "|") + `) [0-9]{4}`
+var completePollDate = regexp.MustCompile(`\b(?:` + pollDatePattern + `)\b`)
+var fullPollDays = regexp.MustCompile(`\b(?:du|entre) (` + pollDatePattern + `) (?:au|et) (` + pollDatePattern + `)\b`)
 var compactPollDays = regexp.MustCompile(`\b([0-9]{1,2})(?:er)? (?:a|au|et) (?:le )?([0-9]{1,2})(?:er)? (` + strings.Join(answerMonths, "|") + `)(?: ([0-9]{4}))?\b`)
 
+const pollPublicationLead = `\b(?:(?:publie|diffuse)e?s? (?:le |du )?|(?:date de )?publication (?:le|du|au) )`
+
+var pollPublicationClause = regexp.MustCompile(pollPublicationLead + `(?:` + pollDatePattern + `)\b`)
+var pairedPollPublication = regexp.MustCompile(pollPublicationClause.String() + ` (?:et|ou) (?:le )?(?:` + pollDatePattern + `)\b`)
+var incompletePollPublication = regexp.MustCompile(`\b(?:(?:publie|diffuse)e?s? (?:le|du)|(?:date de )?publication (?:le|du|au)) [0-9]`)
+
+func asksPublishedPresidentialSurveys(text string) bool {
+	return answerHas(text, "enquete de la presidentielle", "enquetes de la presidentielle", "enquete electorale", "enquetes electorales") &&
+		pollPublicationClause.MatchString(text) &&
+		!answerHas(text, "journaliste", "journalistes", "journalistique", "journalistiques", "judiciaire", "judiciaires", "policiere", "policieres")
+}
+
+func calendarPollDate(text string) string {
+	if value := strings.ReplaceAll(text, " ", "-"); dayOK(value) {
+		return value
+	}
+	if dates := answerDates(text); len(dates) == 1 {
+		return dates[0]
+	}
+	return ""
+}
+
+func pollPublicationConstraint(topic string) (publication, other string, valid bool) {
+	valid = !pairedPollPublication.MatchString(topic)
+	// Remove only the occurrence identified as a publication. The same day
+	// can independently appear in a fieldwork clause.
+	other = pollPublicationClause.ReplaceAllStringFunc(topic, func(clause string) string {
+		value := calendarPollDate(completePollDate.FindString(clause))
+		if value == "" || publication != "" && publication != value {
+			valid = false
+		}
+		publication = value
+		return " "
+	})
+	other = strings.Join(strings.Fields(other), " ")
+	return publication, other, valid && !incompletePollPublication.MatchString(other)
+}
+
+func pollOtherDates(topic string) ([]string, bool) {
+	dates := []string{}
+	for _, text := range completePollDate.FindAllString(topic, -1) {
+		value := calendarPollDate(text)
+		if value == "" {
+			return nil, false
+		}
+		if !slices.Contains(dates, value) {
+			dates = append(dates, value)
+		}
+	}
+	return dates, true
+}
+
 type pollFieldworkRange struct {
-	start, end, year string
+	start, end string
 }
 
 func requestedPollFieldwork(topic string) (pollFieldworkRange, bool) {
+	if match := fullPollDays.FindStringSubmatch(topic); match != nil {
+		start, end := calendarPollDate(match[1]), calendarPollDate(match[2])
+		return pollFieldworkRange{start, end}, start != "" && end != "" && start <= end
+	}
 	match := compactPollDays.FindStringSubmatch(topic)
 	if match == nil {
 		return pollFieldworkRange{}, true
@@ -178,7 +237,10 @@ func requestedPollFieldwork(topic string) (pollFieldworkRange, bool) {
 	if start > end || !dayOK(validationYear+start) || !dayOK(validationYear+end) {
 		return pollFieldworkRange{}, false
 	}
-	return pollFieldworkRange{start, end, match[4]}, true
+	if match[4] != "" {
+		start, end = match[4]+start, match[4]+end
+	}
+	return pollFieldworkRange{start, end}, true
 }
 
 func (d pollFieldworkRange) matches(row record) bool {
@@ -186,10 +248,7 @@ func (d pollFieldworkRange) matches(row record) bool {
 		return true
 	}
 	start, end := row.str("fieldworkStart"), row.str("fieldworkEnd")
-	if d.year != "" {
-		return start == d.year+d.start && end == d.year+d.end
-	}
-	return strings.HasSuffix(start, d.start) && strings.HasSuffix(end, d.end)
+	return dayOK(start) && dayOK(end) && strings.HasSuffix(start, d.start) && strings.HasSuffix(end, d.end)
 }
 
 func (c *snapshot) addPollSample(item *answerItem, row record, period, source string, total, registered bool) bool {

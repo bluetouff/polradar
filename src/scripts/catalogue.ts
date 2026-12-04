@@ -1,4 +1,5 @@
 import { pagePath, pageRange, type PageRange } from '../lib/pagination';
+import { DataEditionError } from './data-edition-error';
 import { bindPager, focusResults } from './pager';
 
 export interface CataloguePage<T> {
@@ -6,6 +7,27 @@ export interface CataloguePage<T> {
   range: PageRange;
   types: [string, number][];
 }
+
+export type CatalogueProgress = 'loading' | 'preparing' | 'searching';
+export type CatalogueState =
+  | CatalogueProgress
+  | 'discovery'
+  | 'fallback'
+  | 'results'
+  | 'empty'
+  | 'error'
+  | 'incompatible';
+
+interface SearchStep {
+  page: number;
+  filters: URLSearchParams;
+}
+
+const progressMessage: Record<CatalogueProgress, string> = {
+  loading: 'Chargement du catalogue…',
+  preparing: 'Préparation de l’index…',
+  searching: 'Recherche en cours…',
+};
 
 interface Options<T> {
   form: HTMLFormElement;
@@ -16,14 +38,21 @@ interface Options<T> {
   loadPage?: (
     filters: URLSearchParams,
     page: string | number | null,
+    onProgress: (progress: CatalogueProgress) => void,
   ) => Promise<CataloguePage<T>>;
   card: (item: T) => HTMLElement;
   noun?: string;
   empty?: () => Node;
   discovery?: HTMLElement;
   onResults?: (rows: T[], types?: [string, number][]) => void;
-  onSubmit?: (filters: URLSearchParams) => boolean;
-  onRestore?: () => void;
+  onState?: (state: CatalogueState) => void;
+  onSubmit?: (
+    filters: URLSearchParams,
+    submitter?: HTMLElement | null,
+  ) => boolean;
+  onRestore?: (filters: URLSearchParams) => void;
+  onRemember?: (step: string, page: number, filters: URLSearchParams) => void;
+  loadStep?: (step: string) => SearchStep | undefined;
   localHistory?: boolean;
   initialQuery?: string;
 }
@@ -39,8 +68,11 @@ export function catalogue<T>({
   empty,
   discovery,
   onResults,
+  onState,
   onSubmit,
   onRestore,
+  onRemember,
+  loadStep,
   localHistory = false,
   initialQuery,
 }: Options<T>) {
@@ -49,18 +81,50 @@ export function catalogue<T>({
   const initial = Number(root.dataset.initialPage);
   const initialTotal = Number(root.dataset.total);
   const initialCards = [...results.children];
+  const pagers = root.querySelectorAll<HTMLElement>(':scope > [data-pager]');
   const controls = [...form.elements].filter(
     (el): el is HTMLInputElement | HTMLSelectElement =>
       (el instanceof HTMLInputElement || el instanceof HTMLSelectElement) &&
       Boolean(el.name),
   );
   let pending: Promise<T[]> | undefined;
+  let catalogueReady = false;
   let generation = 0;
+  let busy = false;
+  let displayed = initialCards.length ? 'catalogue' : 'empty';
+  let state: CatalogueState | undefined;
   const all = () =>
-    (pending ??= load().catch((error) => {
-      pending = undefined;
-      throw error;
-    }));
+    (pending ??= load().then(
+      (rows) => {
+        catalogueReady = true;
+        return rows;
+      },
+      (error) => {
+        pending = undefined;
+        throw error;
+      },
+    ));
+  function setState(next: CatalogueState, message: string, waiting = false) {
+    if (busy !== waiting) {
+      busy = waiting;
+      results.setAttribute('aria-busy', String(busy));
+      for (const pager of pagers) pager.inert = busy;
+    }
+    const retained = waiting && displayed !== 'empty';
+    root.toggleAttribute('data-catalogue-retained', retained);
+    if (retained) {
+      message +=
+        displayed === 'results'
+          ? ' Résultats précédents affichés.'
+          : ' Catalogue non filtré affiché.';
+    }
+    if (next !== state) {
+      state = next;
+      root.dataset.catalogueState = state;
+      onState?.(state);
+    }
+    if (count.textContent !== message) count.textContent = message;
+  }
   const read = () => {
     const p = new URLSearchParams();
     for (const el of controls) {
@@ -79,16 +143,43 @@ export function catalogue<T>({
     return pagePath(base, page) + (anchor ? '#resultats' : '');
   };
   let selection = new URLSearchParams();
-  let sequence = 0;
-  const recent = new Map<number, { page: number; filters: URLSearchParams }>();
+  let renderedPage = initial;
+  const recent = new Map<string, SearchStep>();
+  const remembered = (key: unknown) =>
+    localHistory && typeof key === 'string'
+      ? loadStep
+        ? loadStep(key)
+        : recent.get(key)
+      : undefined;
   function remember(page: number, filters: URLSearchParams, replace = false) {
-    const key = ++sequence;
-    recent.set(key, { page, filters });
-    if (recent.size > 40) recent.delete(key - 40);
+    const key = crypto.randomUUID();
+    if (!loadStep) {
+      recent.set(key, { page, filters });
+      if (recent.size > 40) recent.delete(recent.keys().next().value!);
+    }
     if (replace) history.replaceState({ searchStep: key }, '', base);
     else history.pushState({ searchStep: key }, '', base);
+    onRemember?.(key, page, new URLSearchParams(filters));
   }
+  if (localHistory)
+    results.addEventListener('click', (event) => {
+      if (
+        busy ||
+        !selection.size ||
+        event.defaultPrevented ||
+        !(event.target instanceof Element) ||
+        !event.target.closest('a[href]')
+      )
+        return;
+      const step = remembered(history.state?.searchStep);
+      if (
+        step?.page !== renderedPage ||
+        step.filters.toString() !== selection.toString()
+      )
+        remember(renderedPage, selection, true);
+    });
   const draw = bindPager(root, (p) => {
+    if (busy) return;
     if (localHistory && selection.size) {
       remember(p, selection);
       void show(p, true);
@@ -113,23 +204,47 @@ export function catalogue<T>({
       root.hidden = Boolean(discover);
     }
     if (discover) {
-      count.textContent = '';
+      results.replaceChildren(...initialCards);
+      displayed = initialCards.length ? 'catalogue' : 'empty';
+      setState('discovery', '');
       onResults?.([]);
       return;
     }
     try {
       const useInitial =
         !filters.size && pageRange(initialTotal, page).page === initial;
-      const compact =
-        !useInitial && loadPage
-          ? await loadPage(filters, page).catch(() => null)
-          : null;
-      if (ticket !== generation) return;
+      let compact: CataloguePage<T> | undefined;
+      let fallback = false;
+      if (!useInitial) {
+        if (displayed === 'empty') results.replaceChildren();
+        const progress = (phase: CatalogueProgress) => {
+          if (ticket === generation)
+            setState(phase, progressMessage[phase], true);
+        };
+        if (loadPage) {
+          progress('searching');
+          try {
+            compact = await loadPage(filters, page, progress);
+          } catch (error) {
+            if (ticket !== generation) return;
+            fallback = true;
+            setState(
+              'fallback',
+              error instanceof DataEditionError
+                ? 'Index d’une autre édition. Chargement du catalogue de secours…'
+                : 'Index indisponible. Chargement du catalogue de secours…',
+              true,
+            );
+          }
+        } else progress(catalogueReady ? 'searching' : 'loading');
+        if (ticket !== generation) return;
+      }
       const entries = useInitial || compact ? null : await all();
       if (ticket !== generation) return;
       const filtered = entries === null ? null : select(entries, filters);
       const range =
         compact?.range ?? pageRange(filtered?.length ?? initialTotal, page);
+      renderedPage = range.page;
       const rows = compact?.rows ?? filtered?.slice(range.start, range.end);
       results.replaceChildren(...(rows ? rows.map(card) : initialCards));
       if (!range.total) {
@@ -138,7 +253,18 @@ export function catalogue<T>({
         fallback.textContent = 'Aucun résultat pour ces filtres.';
         results.replaceChildren(empty?.() ?? fallback);
       }
-      count.textContent = `${range.total} ${noun}${range.total > 1 ? 's' : ''}`;
+      displayed = range.total
+        ? filters.size
+          ? 'results'
+          : 'catalogue'
+        : 'empty';
+      const message = range.total
+        ? `${range.total} ${noun}${range.total > 1 ? 's' : ''}`
+        : 'Aucun résultat';
+      setState(
+        range.total ? 'results' : 'empty',
+        message + (fallback ? ' · Catalogue de secours' : ''),
+      );
       onResults?.(filtered ?? [], compact?.types);
       draw(range, (n) =>
         localHistory && filters.size
@@ -153,24 +279,28 @@ export function catalogue<T>({
       )
         history.replaceState(null, '', href(range.page, filters));
       if (focus) focusResults(root);
-    } catch {
+    } catch (error) {
       if (ticket !== generation) return;
-      count.textContent =
-        'Filtres indisponibles. Les pages du catalogue restent consultables.';
+      const incompatible = error instanceof DataEditionError;
       selection = new URLSearchParams();
       onResults?.([]);
       results.replaceChildren(...initialCards);
+      displayed = initialCards.length ? 'catalogue' : 'empty';
       draw(
         pageRange(initialTotal, initial),
         (n) => pagePath(base, n) + '#resultats',
       );
+      setState(
+        incompatible ? 'incompatible' : 'error',
+        incompatible
+          ? 'Les données ne correspondent plus à cette édition. Actualisez la page ou consultez le catalogue non filtré.'
+          : 'Impossible de charger le catalogue. Le catalogue non filtré reste consultable.',
+      );
     }
   }
   function restore() {
-    onRestore?.();
     const key = history.state?.searchStep;
-    const stored =
-      localHistory && Number.isSafeInteger(key) ? recent.get(key) : undefined;
+    const stored = remembered(key);
     const params =
       stored?.filters ?? new URLSearchParams(location.hash.slice(1));
     for (const el of controls) {
@@ -178,6 +308,7 @@ export function catalogue<T>({
         el.checked = params.get(el.name) === el.value;
       else el.value = (params.get(el.name) ?? '').slice(0, 200);
     }
+    onRestore?.(read());
     const pathPage =
       location.pathname.slice(base.length).match(/^page\/(\d+)\/$/)?.[1] ?? '1';
     void show(stored?.page ?? params.get('page') ?? pathPage);
@@ -205,8 +336,11 @@ export function catalogue<T>({
   }
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const submitted = onSubmit?.(read()) ?? false;
-    filter(true, !submitted);
+    const filters = read();
+    if (localHistory) remember(1, filters);
+    const submitted = onSubmit?.(filters, e.submitter) ?? false;
+    if (localHistory) void show(1, !submitted);
+    else filter(true, !submitted);
   });
   form.addEventListener('input', (e) => {
     if (e.target instanceof HTMLInputElement && e.target.type !== 'checkbox')

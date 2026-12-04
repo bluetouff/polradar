@@ -17,8 +17,9 @@ import { householdSimulators } from './household-simulators.mjs';
  *   measures: { id: string, candidate: string, theme: string, scope: string, sourceRefs: { sourceId: string }[], partyAuthor?: string | null }[],
  *   versions: { id: string, measureId: string }[]
  * }} dataset
+ * @param {Map<string,string[]>} questionMeasures
  */
-export function everydayCoverage(dataset) {
+export function everydayCoverage(dataset, questionMeasures = new Map()) {
   const versions = new Map(dataset.versions.map((row) => [row.id, row]));
   const measures = new Map(dataset.measures.map((row) => [row.id, row]));
   const candidates = new Map(dataset.candidates.map((row) => [row.id, row]));
@@ -69,8 +70,21 @@ export function everydayCoverage(dataset) {
         throw new Error(`Couverture du quotidien absente : ${id}`);
       const scenarios = scenariosByTool.get(id) ?? [];
       const positions = [...scenarios, ...connected];
+      const linked = new Set(positions.map(({ measure }) => measure));
+      for (const measure of questionMeasures.get(id) ?? []) {
+        const row = measures.get(measure);
+        if (
+          row &&
+          !linked.has(measure) &&
+          activeIds.has(row.candidate) &&
+          row.scope !== 'archive' &&
+          row.sourceRefs.length
+        ) {
+          positions.push({ measure });
+          linked.add(measure);
+        }
+      }
       if (id === 'retraite') {
-        const linked = new Set(positions.map(({ measure }) => measure));
         for (const row of dataset.measures) {
           if (
             row.theme === 'retraites' &&

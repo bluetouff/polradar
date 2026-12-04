@@ -74,7 +74,7 @@ const recent = current
     <p id="search-privacy" class="muted">
       Une question complète est envoyée à Polradar quand vous la validez.
     </p>
-    <button id="search-passages" type="button" class="button small">
+    <button id="search-passages" type="submit" class="button small">
       Chercher ces mots dans les textes sur Polradar
     </button>
     <details class="reader-options" id="search-options">
@@ -129,6 +129,9 @@ const recent = current
       </div>
     </details>
     <ul id="search-active-filters" aria-label="Filtres actifs" hidden></ul>
+    <button id="search-forget" class="button small" type="button" hidden>
+      Effacer le contexte de cet onglet
+    </button>
   </form>
   <AnswerResults queryId="search-query" catalogueId="resultats" />
   <section

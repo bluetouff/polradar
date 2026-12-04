@@ -2,6 +2,7 @@ import { catalogue } from './catalogue';
 import { compactSearch } from './search-worker-client';
 import { documentaryAnswer } from './answer-results';
 import { takeSearchHandoff } from './search-handoff';
+import { searchContext, searchStep, serializedFilters } from './search-context';
 import {
   documentaryKeywords,
   isDocumentaryQuestion,
@@ -43,49 +44,137 @@ const filterControls = [
   ),
 ];
 const saveButton = document.querySelector<HTMLButtonElement>('#search-save')!;
+const forgetButton =
+  document.querySelector<HTMLButtonElement>('#search-forget')!;
 const answer = documentaryAnswer();
-const passagesButton =
-  form.querySelector<HTMLButtonElement>('#search-passages')!;
-passagesButton.addEventListener('click', () => {
-  const query = queryInput.value.trim();
-  if (query) void answer.lookup(query, true, { mode: 'recherche' });
-  else queryInput.focus();
-});
+const context = searchContext();
+let visibleStep = '';
+let pendingScroll: { step: string; top: number } | undefined;
 const handoff = takeSearchHandoff();
 const localQuery = new URLSearchParams(location.hash.slice(1))
   .get('q-local')
   ?.trim()
   .slice(0, queryInput.maxLength);
 const initialQuery = handoff || localQuery;
-function requestAnswer(filters: URLSearchParams) {
+function lookupOptions(filters: URLSearchParams, step: string) {
+  const candidate = filters.get('candidate');
+  const theme = filters.get('theme');
+  const type = filters.get('type');
+  const year = filters.get('year');
+  const constraints = {
+    ...(candidate ? { candidates: [candidate] } : {}),
+    ...(theme ? { theme } : {}),
+    ...(type ? { type } : {}),
+    ...(year ? { catalogueYear: year } : {}),
+    ...(filters.get('archives') === '1' ? { archives: true } : {}),
+  };
+  const submittedFilters = serializedFilters(filters);
+  return {
+    constraints: Object.keys(constraints).length ? constraints : undefined,
+    labels: activeFilters().map(filterLabel),
+    onResult(value: unknown, offset: number, passages: boolean) {
+      context.saveAnswer(step, value, offset, passages);
+      const current = searchStep();
+      const sameSearch = context.read(current)?.filters === submittedFilters;
+      if (sameSearch && current !== step)
+        context.saveAnswer(current, value, offset, passages);
+      visibleStep = sameSearch ? current : '';
+      forgetButton.hidden = !context.hasEntries();
+    },
+  };
+}
+
+function requestAnswer(
+  filters: URLSearchParams,
+  submitter?: HTMLElement | null,
+) {
+  const passages = submitter?.id === 'search-passages';
   const query = filters.get('q')?.trim() ?? '';
-  if (filters.size !== 1 || !isDocumentaryQuestion(query)) return false;
-  void answer.lookup(query);
+  if (!query || (!passages && !isDocumentaryQuestion(query))) return false;
+  const step = searchStep();
+  context.saveAnswer(step);
+  visibleStep = '';
+  void answer.lookup(query, {
+    ...lookupOptions(filters, step),
+    mode: passages ? 'recherche' : undefined,
+  });
   return true;
 }
-form.addEventListener('input', () => answer.clear());
-form.addEventListener('reset', () => answer.clear());
+
+function saveReadingPosition(step = visibleStep || searchStep()) {
+  context.saveView(
+    step,
+    window.scrollY,
+    visibleStep === step ? answer.opened() : undefined,
+  );
+}
+
+function clearAnswer() {
+  saveReadingPosition();
+  visibleStep = '';
+  pendingScroll = undefined;
+  answer.clear();
+}
+form.addEventListener('input', clearAnswer);
+form.addEventListener('change', (event) => {
+  if (
+    event.target instanceof HTMLSelectElement ||
+    (event.target instanceof HTMLInputElement &&
+      event.target.type === 'checkbox')
+  )
+    clearAnswer();
+});
+form.addEventListener('reset', clearAnswer);
+window.addEventListener('pagehide', () => saveReadingPosition());
+window.addEventListener('pageshow', (event) => {
+  if (!event.persisted) return;
+  context.resume();
+  const step = searchStep();
+  if (step && !context.read(step)) {
+    form.reset();
+    forgetButton.hidden = !context.hasEntries();
+    return;
+  }
+  if (!document.querySelector('#answer-panel')?.hasAttribute('hidden')) {
+    restoreAnswer(searchView().state);
+  }
+});
+
+forgetButton.hidden = !context.hasEntries();
+forgetButton.addEventListener('click', () => {
+  context.clear();
+  forgetButton.hidden = true;
+  history.replaceState(null, '', '/recherche/');
+  form.reset();
+  queryInput.focus();
+});
 
 const activeFilters = () =>
   filterControls.filter((control) =>
     control instanceof HTMLSelectElement ? control.value : control.checked,
   );
+const filterLabel = (control: HTMLSelectElement | HTMLInputElement) =>
+  control instanceof HTMLSelectElement
+    ? control.selectedOptions[0].text
+    : 'Archives 2022';
 function clearFilters(controls: ReturnType<typeof activeFilters>) {
   for (const control of controls) {
     if (control instanceof HTMLSelectElement) control.value = '';
     else control.checked = false;
   }
-  answer.clear();
   controls[0]?.dispatchEvent(new Event('change', { bubbles: true }));
   queryInput.focus();
 }
+let renderedFilters = '';
 function renderFilters() {
-  passagesButton.hidden = activeFilters().length > 0;
-  const chips = activeFilters().map((control) => {
-    const label =
-      control instanceof HTMLSelectElement
-        ? control.selectedOptions[0].text
-        : 'Archives 2022';
+  const controls = activeFilters();
+  const key = new URLSearchParams(
+    controls.map(({ name, value }) => [name, value]),
+  ).toString();
+  if (key === renderedFilters) return;
+  renderedFilters = key;
+  const chips = controls.map((control) => {
+    const label = filterLabel(control);
     const item = el('li');
     const button = el('button', label);
     const close = el('span', '×');
@@ -99,6 +188,37 @@ function renderFilters() {
   });
   filterList.replaceChildren(...chips);
   filterList.hidden = !chips.length;
+}
+
+function restoreAnswer(filters: URLSearchParams) {
+  const step = searchStep();
+  const stored = context.read(step);
+  pendingScroll = undefined;
+  visibleStep = '';
+  if (!stored || stored.filters !== serializedFilters(filters)) {
+    answer.clear();
+    return;
+  }
+  if (stored.scroll !== undefined) pendingScroll = { step, top: stored.scroll };
+  if (stored.answer) {
+    visibleStep = step;
+    answer.restore(
+      stored.answer,
+      stored.opened ?? [],
+      filters.get('q') ?? '',
+      {
+        ...lookupOptions(filters, step),
+        offset: stored.offset,
+        mode: stored.passages ? 'recherche' : undefined,
+      },
+      () =>
+        form.requestSubmit(
+          stored.passages
+            ? form.querySelector<HTMLButtonElement>('#search-passages')
+            : undefined,
+        ),
+    );
+  } else answer.clear();
 }
 
 function searchView() {
@@ -147,10 +267,35 @@ const selection = catalogue<SearchEntry>({
   localHistory: true,
   initialQuery,
   onSubmit: requestAnswer,
-  onRestore: answer.clear,
-  onResults(rows, types) {
+  onRestore: restoreAnswer,
+  onRemember(step, page, filters) {
+    const previous = context.read(visibleStep);
+    if (previous) saveReadingPosition(visibleStep);
+    context.remember(step, page, filters, previous);
+    if (previous?.filters === serializedFilters(filters)) visibleStep = step;
+    forgetButton.hidden = !context.hasEntries();
+  },
+  loadStep(step) {
+    const stored = context.read(step);
+    if (stored)
+      return {
+        page: stored.page,
+        filters: new URLSearchParams(stored.filters),
+      };
+  },
+  onState(state) {
     renderFilters();
-    toolbar.hidden = !discovery.hidden;
+    toolbar.hidden = state === 'discovery';
+  },
+  onResults(rows, types) {
+    const position = pendingScroll;
+    if (position) {
+      pendingScroll = undefined;
+      requestAnimationFrame(() => {
+        if (searchStep() === position.step)
+          window.scrollTo({ top: position.top, behavior: 'instant' });
+      });
+    }
     saveButton.hidden = !savedParameters('search', searchView().state);
     const totals = new Map<string, number>(types);
     if (!types)
@@ -169,7 +314,6 @@ const selection = catalogue<SearchEntry>({
         button.type = 'button';
         button.addEventListener('click', () => {
           typeSelect.value = id;
-          answer.clear();
           typeSelect.dispatchEvent(new Event('change', { bubbles: true }));
         });
         typeNav.append(button);
@@ -182,6 +326,9 @@ const selection = catalogue<SearchEntry>({
     state.querySelector<HTMLButtonElement>(
       '[data-clear-search-filters]',
     )!.hidden = !activeFilters().length;
+    if (activeFilters().length)
+      state.querySelector('p')!.textContent =
+        'Aucun document ne correspond à cette combinaison. Retirez un filtre pour élargir la recherche.';
     return state;
   },
   load: () => publicData<SearchEntry[]>('/api/recherche.json'),

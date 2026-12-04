@@ -2,6 +2,7 @@ import { collectiveLabel } from '../lib/attribution.mjs';
 import { sameSentence, sourceCountLabel } from '../lib/measure-text';
 import { iconPaths } from '../lib/icons.mjs';
 import type { Corpus, Measure } from '../lib/data';
+import { DataEditionError } from './data-edition-error';
 export function el<K extends keyof HTMLElementTagNameMap>(
   tag: K,
   text?: string,
@@ -52,24 +53,29 @@ export async function publicData<T>(
     | '/data/choix-suivi.json'
     | '/data/enquetes.json'
     | '/api/corpus.json'
-    | '/api/recherche.json',
+    | '/api/recherche.json'
+    | `/data/comparaisons/${string}.json`,
+  expectedDigest?: string,
 ): Promise<T> {
   const response = await fetch(path, {
     credentials: 'omit',
     redirect: 'error',
     referrerPolicy: 'no-referrer',
+    signal: AbortSignal.timeout(60000),
   });
   if (!response.ok) throw Error('Données indisponibles');
   const stamp = document.querySelector<HTMLMetaElement>(
     `meta[name="polradar-data"][data-path="${path}"]`,
   );
-  if (!stamp) return response.json();
+  const digestExpected = expectedDigest ?? stamp?.content;
+  if (!digestExpected) return response.json();
   const buffer = await response.arrayBuffer();
   const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', buffer));
   const hex = Array.from(digest, (byte) =>
     byte.toString(16).padStart(2, '0'),
   ).join('');
-  if (hex !== stamp.content) throw Error('Édition des données différente');
+  if (hex !== digestExpected)
+    throw new DataEditionError('Édition des données différente');
   return JSON.parse(new TextDecoder().decode(buffer)) as T;
 }
 let pending: Promise<Corpus> | undefined;

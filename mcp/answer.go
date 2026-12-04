@@ -20,11 +20,12 @@ const (
 )
 
 type answerArgs struct {
-	Offset           int    `json:"offset,omitempty" jsonschema:"Décalage renvoyé par couverture.suivant en mode recherche. Fournir expectedRevision pour continuer dans la même édition."`
-	Mode             string `json:"mode,omitempty" jsonschema:"recherche pour retrouver des documents par mots ou par identifiant du catalogue public."`
-	Question         string `json:"question" jsonschema:"Question documentaire en français, jusqu’à 300 caractères."`
-	ExpectedRevision string `json:"expectedRevision,omitempty" jsonschema:"Révision du site attendue, si connue."`
-	Format           string `json:"format,omitempty" jsonschema:"court pour une réponse concise, dossier pour les détails."`
+	Offset           int                `json:"offset,omitempty" jsonschema:"Décalage renvoyé par couverture.suivant en mode recherche. Fournir expectedRevision pour continuer dans la même édition."`
+	Mode             string             `json:"mode,omitempty" jsonschema:"recherche pour retrouver des documents par mots ou par identifiant du catalogue public."`
+	Question         string             `json:"question" jsonschema:"Question documentaire en français, jusqu’à 300 caractères."`
+	ExpectedRevision string             `json:"expectedRevision,omitempty" jsonschema:"Révision du site attendue, si connue."`
+	Format           string             `json:"format,omitempty" jsonschema:"court pour une réponse concise, dossier pour les détails."`
+	Constraints      *answerConstraints `json:"constraints,omitempty" jsonschema:"Contraintes structurées sur les résultats et leurs preuves."`
 }
 
 type answerSource struct {
@@ -69,25 +70,26 @@ type answerBiographicalFact struct {
 }
 
 type answerItem struct {
-	Passage           *documentPassage           `json:"passageIndexe,omitempty"`
-	Passages          []documentPassage          `json:"passagesComplementaires,omitempty"`
-	PassagesTruncated bool                       `json:"passagesTronques,omitempty"`
-	Content           string                     `json:"contenuDisponible,omitempty"`
-	ID                string                     `json:"id"`
-	Version           string                     `json:"versionId,omitempty"`
-	Person            string                     `json:"candidatureAssociee,omitempty"`
-	Title             string                     `json:"titre"`
-	Summary           string                     `json:"resume,omitempty"`
-	Author            string                     `json:"auteur,omitempty"`
-	Status            string                     `json:"statut,omitempty"`
-	Date              string                     `json:"date,omitempty"`
-	Kind              string                     `json:"typeDate,omitempty"`
-	URL               string                     `json:"url"`
-	Sources           []answerSource             `json:"sources"`
-	Facts             []answerFact               `json:"chiffres"`
-	Biography         []answerBiographicalFact   `json:"biographie,omitempty"`
-	Relation          *answerRelation            `json:"relation,omitempty"`
-	Comparison        *answerCandidateComparison `json:"comparaison,omitempty"`
+	Passages      []documentPassage `json:"passagesIndexes,omitempty" jsonschema:"Passages distincts de cette version, passageIndexe compris."`
+	ExtraPassages bool              `json:"autresPassagesDisponibles,omitempty"`
+
+	Passage    *documentPassage           `json:"passageIndexe,omitempty"`
+	Content    string                     `json:"contenuDisponible,omitempty"`
+	ID         string                     `json:"id"`
+	Version    string                     `json:"versionId,omitempty"`
+	Person     string                     `json:"candidatureAssociee,omitempty"`
+	Title      string                     `json:"titre"`
+	Summary    string                     `json:"resume,omitempty"`
+	Author     string                     `json:"auteur,omitempty"`
+	Status     string                     `json:"statut,omitempty"`
+	Date       string                     `json:"date,omitempty"`
+	Kind       string                     `json:"typeDate,omitempty"`
+	URL        string                     `json:"url"`
+	Sources    []answerSource             `json:"sources"`
+	Facts      []answerFact               `json:"chiffres"`
+	Biography  []answerBiographicalFact   `json:"biographie,omitempty"`
+	Relation   *answerRelation            `json:"relation,omitempty"`
+	Comparison *answerCandidateComparison `json:"comparaison,omitempty"`
 }
 
 type answerLink struct {
@@ -118,6 +120,7 @@ type documentaryAnswer struct {
 	Links         []answerLink         `json:"liens"`
 	Parts         []answerPart         `json:"volets,omitempty"`
 	specificScope bool
+	Constraints   *answerConstraints `json:"contraintes,omitempty"`
 }
 
 type answerRoute struct{ title, scope, path, action string }
@@ -181,7 +184,7 @@ func validateAnswerArgs(a answerArgs) error {
 		a.Mode != "" && a.Mode != "recherche" || a.Format != "" && a.Format != "court" && a.Format != "dossier" {
 		return errFilter
 	}
-	return nil
+	return a.Constraints.validate()
 }
 
 func answerHas(text string, phrases ...string) bool {
@@ -307,7 +310,7 @@ func asksSavingsHorizon(text string) bool {
 }
 
 func answerIntent(text string, people []candidate, ballot string) string {
-	poll := answerHas(text, "sondage", "sondages", "scenarios", "terrain", "opinionway", "ifop", "ipsos") || asksPollMetadata(text)
+	poll := answerHas(text, "sondage", "sondages", "scenarios", "terrain", "opinionway", "ifop", "ipsos") || asksPollMetadata(text) || asksPublishedPresidentialSurveys(text)
 	switch {
 	case answerHas(text, "qui va gagner", "qui gagnera", "qui sera elu", "prevoir le vainqueur", "predire le vainqueur"):
 		return "inconnue"
@@ -380,13 +383,26 @@ func (c *snapshot) answerContext(ctx context.Context, a answerArgs) (any, bool, 
 		subject = strings.Trim(navigation[1], " \t«»\"?!.")
 	}
 	if key, exact := c.catalogueQuestion(subject); exact || a.Mode == "recherche" || navigation != nil {
-		result, err := c.discoverDocumentPage(ctx, subject, key, exact, a.Offset)
+		result, err := c.discoverFilteredDocuments(subject, key, exact, a.Offset, a.Constraints)
 		if err != nil {
 			return nil, false, err
 		}
 		return finalizeAnswer(result, a.Format)
 	}
 	text := normalize(a.Question)
+	if a.Constraints != nil && (a.Constraints.hasFilters() || a.Constraints.Edition != "") {
+		people, topic := c.answerCandidates(text)
+		intent := answerIntent(text, people, strings.ToUpper(answerBallot.FindString(a.Question)))
+		if len(people) == 1 && asksCandidateProfile(topic) {
+			intent = "candidature"
+		}
+		result := newDocumentaryAnswer(intent)
+		if handled, err := c.answerConstrained(&result, a, topic, people); err != nil {
+			return nil, false, err
+		} else if handled {
+			return finalizeAnswer(result, a.Format)
+		}
+	}
 	if result, handled, err := c.answerAsOf(a, text); handled || err != nil {
 		if err != nil {
 			return nil, false, err
@@ -573,6 +589,9 @@ func finalizeAnswer(result documentaryAnswer, format string) (any, bool, error) 
 	for i := range result.Results {
 		item := &result.Results[i]
 		if p := item.Passage; p != nil {
+			primary := *p
+			primary.ID = passageIdentity(*item, primary)
+			item.Passage = &primary
 			// Existing clients read resume and sources. Keep that projection
 			// usable while preserving a long excerpt in its dedicated field.
 			if (item.Summary == "" || result.Intent == "recherche" && p.Nature == "donnee-documentee") && len(p.Text) <= 2000 {

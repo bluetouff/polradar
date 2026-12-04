@@ -207,6 +207,16 @@ func TestPollAnswerKeepsDateRolesDistinct(t *testing.T) {
 			"Quelles dates pour le terrain des sondages de l’Institut Exemple diffusés le 4 avril 2026 dont le terrain comprend le 2 avril 2026 ?",
 			[]string{"2026-04-01", "2026-04-03"},
 		},
+		{
+			"date de publication répétée en contrainte de terrain",
+			"Quelles dates pour le terrain du sondage de l’Institut Exemple publié le 4 avril 2026 et dont le terrain comprend le 4 avril 2026 ?",
+			nil,
+		},
+		{
+			"date ISO répétée en contrainte de terrain",
+			"Quelles dates pour le terrain du sondage de l’Institut Exemple publié le 2026-04-04 et dont le terrain comprend le 2026-04-04 ?",
+			nil,
+		},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			raw, empty, err := c.answer(answerArgs{Question: tc.question})
@@ -233,5 +243,63 @@ func TestPollAnswerKeepsDateRolesDistinct(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+func TestPollTemporalClauses(t *testing.T) {
+	for _, tc := range []struct {
+		question, publication, start, end string
+	}{
+		{"terrain du 31 decembre 2025 au 2 janvier 2026 publie le 2 janvier 2026", "2026-01-02", "2025-12-31", "2026-01-02"},
+		{"terrain du 29 janvier 2026 au 2 fevrier 2026 diffuse le 3 fevrier 2026", "2026-02-03", "2026-01-29", "2026-02-02"},
+		{"terrain du 2026 04 01 au 2026 04 03 publie le 2026 04 04", "2026-04-04", "2026-04-01", "2026-04-03"},
+	} {
+		publication, remaining, valid := pollPublicationConstraint(tc.question)
+		fieldwork, validFieldwork := requestedPollFieldwork(remaining)
+		if !valid || !validFieldwork || publication != tc.publication || fieldwork.start != tc.start || fieldwork.end != tc.end {
+			t.Errorf("clauses mal interprétées pour %q : %q, %+v", tc.question, publication, fieldwork)
+		}
+	}
+	for _, text := range []string{
+		"publie le 30 fevrier 2026", "publie le 2 janvier", "publie le 2 janvier 2026 puis diffuse le 3 janvier 2026",
+		"date de publication du 2 janvier 2026 ou le 3 janvier 2026",
+	} {
+		if _, _, valid := pollPublicationConstraint(text); valid {
+			t.Errorf("publication non résolue acceptée : %q", text)
+		}
+	}
+}
+
+func TestPresidentialSurveyListing(t *testing.T) {
+	c, err := (&store{root: constrainedAnswerFixture(t)}).load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, question := range []string{
+		"Quelles enquêtes de la présidentielle ont été publiées le 1er janvier 2026 ?",
+		"Quelles enquêtes électorales ont été publiées le 2026-01-01 ?",
+	} {
+		value, empty, err := c.answer(answerArgs{Question: question})
+		if err != nil || empty {
+			t.Fatalf("enquête absente pour %q : %v, %+v", question, err, value)
+		}
+		reply := value.(documentaryAnswer)
+		if reply.Intent != "sondage" || len(reply.Results) != 1 || *reply.Coverage.Total != 1 {
+			t.Fatalf("résultat hors du grain enquête : %+v", reply)
+		}
+		item := reply.Results[0]
+		if item.Status != "enquete" || item.Author != "Ifop" || item.Date != "2026-01-01" ||
+			len(item.Sources) != 1 || item.Sources[0].ID != "apres" || len(item.Facts) != 0 {
+			t.Fatalf("attribution, source ou fait de scénario incorrect : %+v", item)
+		}
+	}
+	for _, question := range []string{
+		"Quelles enquêtes judiciaires sur la présidentielle ont été publiées le 1er janvier 2026 ?",
+		"Quelles enquêtes de la présidentielle menées par des journalistes ont été publiées le 1er janvier 2026 ?",
+	} {
+		value, _, err := c.answer(answerArgs{Question: question})
+		if err != nil || value.(documentaryAnswer).Intent == "sondage" {
+			t.Fatalf("enquête journalistique ou judiciaire assimilée à un sondage : %+v, %v", value, err)
+		}
 	}
 }

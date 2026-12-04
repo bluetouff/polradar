@@ -170,3 +170,62 @@ export function retirementContext(programme) {
   );
   return programme.timing ? [...conditions, programme.timing] : conditions;
 }
+
+// A date, an age with a discount and an unconditional full pension are
+// different claims. Only metrics on the cited version enter a numeric row.
+export function retirementTargetFields(
+  snapshot,
+  sourceId,
+  heading = 'Engagement annoncé',
+) {
+  const metricKeys = [
+    'age-depart',
+    'age-retraite',
+    'age-retraite-penibilite',
+    'annuites',
+    'age-taux-plein',
+  ];
+  const figures = (snapshot.metrics ?? []).filter(
+    (metric) => metric.sourceId === sourceId && metricKeys.includes(metric.key),
+  );
+  if (
+    figures.some(
+      (metric) =>
+        !Number.isFinite(metric.value) ||
+        metric.value <= 0 ||
+        metric.unit !== (metric.key === 'annuites' ? 'annuités' : 'ans'),
+    )
+  )
+    throw new Error('Unité ou valeur du repère retraite invalide');
+  const fields = figures.map((metric) => ({
+    heading: metric.label,
+    label: metric.value.toLocaleString('fr-FR') + ' ' + metric.unit,
+    detail: metric.condition ?? '',
+    textual: false,
+  }));
+  if (!fields.length)
+    fields.push({
+      heading,
+      label: snapshot.title,
+      detail: snapshot.description,
+      textual: true,
+    });
+  else if (!figures.some((metric) => metric.condition) && snapshot.description)
+    fields.push({
+      heading: 'Conditions annoncées',
+      label: snapshot.description,
+      detail: '',
+      textual: true,
+    });
+  const scope = [snapshot.beneficiaries, snapshot.timing]
+    .filter(Boolean)
+    .join(' ');
+  if (scope)
+    fields.push({
+      heading: 'Périmètre et calendrier',
+      label: scope,
+      detail: '',
+      textual: true,
+    });
+  return fields;
+}

@@ -44,6 +44,7 @@ async function start() {
         group[0].round === round.value &&
         (!institute.value || group[0].institute === institute.value),
     );
+    scenario.disabled = false;
     scenario.replaceChildren(
       ...available.map((group) => {
         const option = el(

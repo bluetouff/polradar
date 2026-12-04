@@ -12,6 +12,7 @@ import (
 )
 
 type retrievalItem struct {
+	facets      *catalogueFacets
 	collection  string
 	item        answerItem
 	text        string
@@ -448,11 +449,7 @@ func (index *retrievalIndex) find(queries []retrievalQuery) []answerItem {
 
 func (index *retrievalIndex) findWithSelectors(queries []retrievalQuery, exact func(string, retrievalQuery) ([]answerItem, bool)) []answerItem {
 	results := make([]answerItem, 0, answerLimit)
-	type documentIdentity struct{ id, version, person, author, status string }
-	identity := func(item answerItem) documentIdentity {
-		return documentIdentity{item.ID, item.Version, item.Person, item.Author, item.Status}
-	}
-	seen := map[documentIdentity]int{}
+	seen := map[passageDocument]int{}
 	add := func(item answerItem, limit int) {
 		if item.ID == "" {
 			return
@@ -465,7 +462,8 @@ func (index *retrievalIndex) findWithSelectors(queries []retrievalQuery, exact f
 		bound := documentaryAnswer{Results: []answerItem{item}}
 		bound.bindFactCitations()
 		item = bound.Results[0]
-		if known {
+		key := item.passageDocument()
+		if previous, ok := seen[key]; ok {
 			mergeRetrievedFacts(&results[previous], item)
 			results[previous].addIndexedPassage(item.Passage)
 			for i := range item.Passages {
@@ -495,12 +493,10 @@ func (index *retrievalIndex) findWithSelectors(queries []retrievalQuery, exact f
 		}
 		for _, id := range index.rank(query) {
 			entry := index.items[id]
-			// A full page can still need another passage of a selected document.
-			// Avoid expanding unrelated records after all document slots are full.
-			if len(results) >= limit && !slices.ContainsFunc(results, func(result answerItem) bool {
-				return result.ID == entry.item.ID && result.Version == entry.item.Version
-			}) {
-				continue
+			if len(results) >= limit {
+				if _, selected := seen[entry.item.passageDocument()]; !selected {
+					continue
+				}
 			}
 			items := []answerItem{entry.item}
 			// The dossier itself is the relevant document without a candidate.
@@ -519,7 +515,11 @@ func (index *retrievalIndex) findWithSelectors(queries []retrievalQuery, exact f
 					})
 				}
 				add(item, limit)
+				if len(results) == limit {
+					break
+				}
 			}
+
 		}
 	}
 	return results
@@ -527,9 +527,10 @@ func (index *retrievalIndex) findWithSelectors(queries []retrievalQuery, exact f
 
 func mergeRetrievedFacts(target *answerItem, other answerItem) {
 	if target.ID != other.ID || target.Version != other.Version || target.Person != other.Person ||
-		target.Status != other.Status || len(other.Facts) == 0 {
+		target.Status != other.Status {
 		return
 	}
+	mergePassages(target, other)
 	for _, fact := range other.Facts {
 		if len(target.Facts) == answerFactLimit {
 			continue

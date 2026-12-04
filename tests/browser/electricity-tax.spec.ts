@@ -11,6 +11,11 @@ test('les taxes se calculent localement, au clavier et sur petit écran', async 
   const out = page.locator('#energy-output');
   await expect(page.locator('#energy-base')).toHaveText(/440,22/);
   const transmission = page.getByRole('slider', { name: /Part de la baisse/ });
+  await expect(transmission).toHaveValue('100');
+  await expect(out.locator('[data-difference]').first()).toHaveText(/49,05/);
+  await expect(
+    out.locator('[data-case="labib-fiscalite-tva-progressivite"]'),
+  ).toContainText(/hors abonnement et avant l’impôt de remplacement/);
   await transmission.press('Home');
   await expect(out.locator('[data-difference]').first()).toHaveText(/^0\s*€/);
   await transmission.press('ArrowRight');
@@ -36,6 +41,15 @@ test('les taxes se calculent localement, au clavier et sur petit écran', async 
   await volume.press('Enter');
   await expect(out).toBeVisible();
   await expect(page.locator('#energy-base')).toHaveText(/^0\s*€/);
+  await volume.fill('2200');
+  await volume.press('Enter');
+  await transmission.press('Home');
+  await transmission.press('ArrowRight');
+  await transmission.press('End');
+  await expect(out.locator('[data-difference]').first()).toHaveText(/49,05/);
+  await expect(page.locator('#energy-context')).toContainText(
+    'tarif du 1er août 2026',
+  );
   expect(requests).toEqual([]);
   await page
     .getByText('Finances publiques et financement', { exact: true })
@@ -48,6 +62,41 @@ test('les taxes se calculent localement, au clavier et sur petit écran', async 
       () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
   ).toBe(true);
+});
+test('le registre relie une proposition à sa version et au bon scénario', async ({
+  page,
+  request,
+}) => {
+  const response = await request.get('/api/scenarios-economiques.json');
+  expect(response.ok()).toBe(true);
+  const { version, sourceCommit, electricite, csg, retraites } =
+    await response.json();
+  expect(version).toBe(1);
+  expect(sourceCommit).toMatch(/^[a-f0-9]{40}$/);
+  expect(electricite.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  expect(retraites.legalSources.length).toBeGreaterThan(0);
+  const amendment = electricite.policies.find(
+    (row: { source: string }) => row.source === 'an-lepen-i635-tva-energies',
+  );
+  expect(amendment.revision).toBe(1);
+  expect(amendment.status).toContain('rejeté');
+  expect(amendment.passage).toBeTruthy();
+  await page.goto(
+    '/mesures/' + amendment.measure + '/#version-' + amendment.revision,
+  );
+  await expect(page.locator('#version-1')).toBeVisible();
+  const links = page.getByRole('region', { name: 'Scénarios économiques' });
+  await expect(
+    links.getByRole('link', { name: 'Électricité' }),
+  ).toHaveAttribute('href', path);
+  expect(
+    csg.policies.map((row: { measure: string }) => row.measure),
+  ).not.toContain('/mesures/glucksmann-csg-salaires/');
+  await page.goto('/economie/scenarios/csg/');
+  const reference = page.locator(
+    'a[href^="/mesures/glucksmann-csg-salaires/#version-"]',
+  );
+  await expect(reference.first()).toHaveAttribute('href', /\/#version-\d+$/);
 });
 test('le comparateur et Mon quotidien ouvrent le répertoire des scénarios', async ({
   page,

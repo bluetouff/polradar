@@ -19,6 +19,9 @@ import { fileURLToPath } from 'node:url';
 const command = fileURLToPath(
   new URL('../scripts/archive-studio-graphics.mjs', import.meta.url),
 );
+const archiveLibrary = fileURLToPath(
+  new URL('../src/lib/studio-archive.mjs', import.meta.url),
+);
 const location = 'graphiques/editions';
 
 function fixture(t) {
@@ -28,16 +31,21 @@ function fixture(t) {
   const publicDirectory = join(root, 'public');
   const localCommand = join(root, 'scripts', 'archive-studio-graphics.mjs');
   mkdirSync(join(root, 'scripts'));
+  mkdirSync(join(root, 'src/lib'), { recursive: true });
   copyFileSync(command, localCommand);
+  copyFileSync(archiveLibrary, join(root, 'src/lib/studio-archive.mjs'));
   mkdirSync(join(site, 'api/documentation'), { recursive: true });
   mkdirSync(join(site, location), { recursive: true });
-  writeFileSync(
-    join(site, 'build.json'),
-    JSON.stringify({
-      repository: 'bluetouff/polradar',
-      sourceCommit: 'a'.repeat(40),
-    }),
-  );
+  const revision = (sourceCommit) =>
+    writeFileSync(
+      join(site, 'build.json'),
+      JSON.stringify({
+        repository: 'bluetouff/polradar',
+        sourceCommit,
+        sha256: { 'api/corpus.json': sourceCommit.charAt(0).repeat(64) },
+      }),
+    );
+  revision('a'.repeat(40));
   const archive = (...ids) =>
     execFileSync(process.execPath, [localCommand, publicDirectory, ...ids], {
       stdio: 'pipe',
@@ -71,24 +79,43 @@ function fixture(t) {
       JSON.stringify({ items: records.map(({ entry }) => entry) }),
     );
   };
-  return { archive, publish, catalog, publicDirectory };
+  return { archive, publish, catalog, publicDirectory, revision, root };
 }
 
 test('le gel choisi conserve les octets et les sources après remplacement d’une édition', (t) => {
-  const { archive, publish, catalog, publicDirectory } = fixture(t);
+  const { archive, publish, catalog, publicDirectory, revision } = fixture(t);
   const csg = publish('csg', 207);
   const economy = publish('economie-inflation', 3.2);
   const poll = publish('sondage-exemple', 14);
   catalog(csg, economy, poll);
   archive('csg', 'economie-inflation', 'sondage-exemple');
   archive('csg');
+  revision('b'.repeat(40));
   const next = publish('economie-inflation', 3.3);
   rmSync(economy.input);
   catalog(csg, next, poll);
-  archive('economie-inflation');
+  archive('csg', 'economie-inflation');
   for (const archived of [csg, economy, poll, next])
     assert.deepEqual(readFileSync(archived.output), archived.bytes);
-  assert.equal(readdirSync(join(publicDirectory, location)).length, 4);
+  const files = readdirSync(join(publicDirectory, location));
+  assert.equal(files.filter((file) => file.endsWith('.svg')).length, 4);
+  assert.equal(files.filter((file) => file.endsWith('.json')).length, 4);
+  for (const [graphic, sourceCommit] of [
+    [csg, 'a'],
+    [economy, 'a'],
+    [next, 'b'],
+  ]) {
+    const provenance = JSON.parse(
+      readFileSync(graphic.output.replace(/\.svg$/, '.json'), 'utf8'),
+    );
+    assert.deepEqual(provenance, {
+      id: graphic.entry.id,
+      version: 1,
+      sha256: graphic.entry.editionFigee.sha256,
+      sourceCommit: sourceCommit.repeat(40),
+      corpusSha256: sourceCommit.repeat(64),
+    });
+  }
 });
 
 test('le gel refuse un SVG altéré et un fichier d’archive différent', (t) => {
@@ -115,4 +142,38 @@ test('le gel exige un fichier du build local, même si les octets du lien corres
   symlinkSync(linked, csg.input);
   assert.throws(() => archive('csg'), /Fichier du build local invalide/);
   assert.throws(() => readFileSync(csg.output), { code: 'ENOENT' });
+});
+
+test('le gel refuse de suivre un dossier de destination symbolique', (t) => {
+  const { archive, publish, catalog, publicDirectory, root } = fixture(t);
+  const csg = publish('csg', 207);
+  catalog(csg);
+  mkdirSync(publicDirectory);
+  const outside = join(root, 'ailleurs');
+  mkdirSync(outside);
+  symlinkSync(outside, join(publicDirectory, 'graphiques'), 'dir');
+  assert.throws(() => archive('csg'), /Répertoire d’archives invalide/);
+  assert.deepEqual(readdirSync(outside), []);
+});
+
+test('le plafond d’éditions refuse le nouvel ajout sans remplacer une archive', (t) => {
+  const { archive, publish, catalog, publicDirectory } = fixture(t);
+  const csg = publish('csg', 207);
+  catalog(csg);
+  archive('csg');
+  for (let i = 0; i < 127; i++) {
+    const previous = publish('economie-inflation', i);
+    writeFileSync(previous.output, previous.bytes);
+  }
+  const next = publish('economie-inflation', 130);
+  catalog(next);
+  assert.throws(() => archive('economie-inflation'), /Budget des archives/);
+  assert.deepEqual(readFileSync(csg.output), csg.bytes);
+  assert.throws(() => readFileSync(next.output), { code: 'ENOENT' });
+  assert.equal(
+    readdirSync(join(publicDirectory, location)).filter((file) =>
+      file.endsWith('.svg'),
+    ).length,
+    128,
+  );
 });

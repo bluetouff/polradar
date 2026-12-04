@@ -414,6 +414,7 @@ type searchArgs struct {
 	Mode             string `json:"mode,omitempty" jsonschema:"preuves ajoute les conditions, montants et tous les passages cités dès la recherche."`
 	Offset           int    `json:"offset,omitempty" jsonschema:"Première ligne, à partir de zéro."`
 	Limit            int    `json:"limit,omitempty" jsonschema:"Nombre de lignes (10 par défaut, 25 au maximum ; en mode preuves : 3 par défaut, 5 au maximum)."`
+	includeArchives  bool
 }
 
 func (c *snapshot) search(a searchArgs) (any, bool, error) {
@@ -470,7 +471,7 @@ func (c *snapshot) matchMeasuresWhere(a searchArgs, keep func(measure) bool) (an
 		if (a.CandidateStatus == "actives" && withdrawn) || (a.CandidateStatus == "retirees" && !withdrawn) {
 			continue
 		}
-		if (a.Candidate != "" && a.Candidate != m.Candidate) || (a.Theme != "" && a.Theme != m.Theme && !slices.Contains(m.SecondaryThemes, a.Theme)) || (a.Scope == "" && m.Scope == "archive") || (a.Scope != "" && a.Scope != m.Scope) {
+		if (a.Candidate != "" && a.Candidate != m.Candidate) || (a.Theme != "" && a.Theme != m.Theme && !slices.Contains(m.SecondaryThemes, a.Theme)) || (a.Scope == "" && m.Scope == "archive" && !a.includeArchives) || (a.Scope != "" && a.Scope != m.Scope) {
 			continue
 		}
 		rank, ok := c.lexical[i].rank(query, terms)

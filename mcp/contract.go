@@ -40,6 +40,34 @@ func toolInput[I any](name string) *jsonschema.Schema {
 		setEnum("format", "", "court", "dossier")
 		props["question"].MinLength = jsonschema.Ptr(1)
 		props["question"].MaxLength = jsonschema.Ptr(answerMaxQuestion)
+		constraint := props["constraints"]
+		constraint.Type, constraint.Types = "object", nil
+		filters := constraint.Properties
+		filters["candidates"].Type, filters["candidates"].Types = "array", nil
+		filters["candidates"].MaxItems = jsonschema.Ptr(answerComparisonLimit)
+		filters["candidates"].UniqueItems = true
+		filters["candidates"].Items.MaxLength = jsonschema.Ptr(96)
+		filters["candidates"].Items.Pattern = answerConstraintID.String()
+		filters["theme"].MaxLength = jsonschema.Ptr(96)
+		filters["theme"].Pattern = answerConstraintID.String()
+		filters["catalogueYear"].Pattern = answerConstraintYear.String()
+		filters["year"].Pattern = answerConstraintYear.String()
+		for _, key := range []string{"party", "author"} {
+			filters[key].MinLength = jsonschema.Ptr(1)
+			filters[key].MaxLength = jsonschema.Ptr(answerConstraintLabelLimit)
+		}
+		for _, key := range []string{"from", "to", "edition"} {
+			filters[key].Pattern = `^[1-9][0-9]{3}-[0-9]{2}-[0-9]{2}$`
+		}
+		for key, values := range map[string][]string{"type": answerConstraintTypes, "scope": answerConstraintScopes} {
+			for _, value := range values {
+				filters[key].Enum = append(filters[key].Enum, value)
+			}
+		}
+		filters["archives"].Type, filters["archives"].Types = "boolean", nil
+		filters["version"].Type, filters["version"].Types = "integer", nil
+		filters["version"].Minimum = jsonschema.Ptr(1.0)
+		filters["version"].Maximum = jsonschema.Ptr(float64(answerConstraintVersionLimit))
 	case scenarioTool:
 		setEnum("scenario", "electricite", "csg", "retraites")
 		setEnum("mode", "", "calcul", "budget-annonce")
@@ -162,6 +190,7 @@ func toolOutput(name string) map[string]any {
 		part["indicesResultats"].MaxItems = jsonschema.Ptr(answerBundleItems)
 		part["indicesResultats"].Items.Minimum = jsonschema.Ptr(0.0)
 		part["indicesResultats"].Items.Maximum = jsonschema.Ptr(float64(answerBundleItems - 1))
+		props["resultats"].Items.Properties["passagesIndexes"].MaxItems = jsonschema.Ptr(documentPassageLimit)
 		props["resultats"].Items.Properties["sources"].MaxItems = jsonschema.Ptr(answerSourceLimit)
 		props["resultats"].Items.Properties["chiffres"].MaxItems = jsonschema.Ptr(answerFactLimit)
 		props["resultats"].Items.Properties["passagesComplementaires"].MaxItems = jsonschema.Ptr(answerSupplementLimit)

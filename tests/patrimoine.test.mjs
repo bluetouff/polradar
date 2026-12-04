@@ -24,7 +24,7 @@ test('un passif manquant bloque le net et une valeur nulle reste un point', () =
   assert.equal(patrimoineNet({ assets: { cents: 100 } }), null);
   assert.equal(
     patrimoineNet({ assets: { cents: 100 }, debts: { cents: 137 } }),
-    -37,
+    null,
   );
   assert.equal(
     patrimoineNet({
@@ -33,6 +33,20 @@ test('un passif manquant bloque le net et une valeur nulle reste un point', () =
     }),
     null,
   );
+  const amounts = {
+    assets: { cents: 100, perimeter: 'declarant' },
+    debts: { cents: 137, perimeter: 'declarant' },
+  };
+  assert.equal(patrimoineNet(amounts, '2022-01-01'), -37);
+  assert.equal(
+    patrimoineNet(
+      { ...amounts, debts: { ...amounts.debts, perimeter: 'communaute' } },
+      '2022-01-01',
+    ),
+    null,
+  );
+  assert.equal(patrimoineNet(amounts), null);
+  assert.equal(patrimoineNet({ net: { cents: 0 } }), 0);
   const row = (id, referenceDate, cents) => ({
     id,
     referenceDate,
@@ -61,20 +75,14 @@ test('les évolutions de mandat gardent leur périmètre et leur date de dépôt
     patrimoineProfiles
       .find((profile) => profile.id === id)
       .series.find((series) => series.key === key);
-  assert.deepEqual(
-    seriesFor('attal', 'net').points.map(({ date, cents }) => [date, cents]),
-    [
-      ['2020-09-02', 78536800],
-      ['2022-06-28', 92476100],
-      ['2024-03-08', 106825100],
-    ],
+  assert.equal(seriesFor('attal', 'net'), undefined);
+  assert.equal(seriesFor('philippe', 'debts'), undefined);
+  const rows = patrimoineProfiles.find((p) => p.id === 'attal').declarations;
+  assert.ok(
+    rows.some(
+      (r) => r.dateKind === 'depot' && r.amounts.assets && r.amounts.debts,
+    ),
   );
-  assert.equal(seriesFor('attal', 'lifeInsurance').points[0].cents, 91653800);
-  assert.deepEqual(
-    seriesFor('philippe', 'debts').points.map(({ cents }) => cents),
-    [33628100, 61068100],
-  );
-  assert.equal(seriesFor('chirac', 'property').points[0].cents, 57701953);
 });
 
 test('les soldes datés et les prêts de campagne ont leurs propres séries', () => {

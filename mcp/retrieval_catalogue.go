@@ -111,11 +111,15 @@ func (c *snapshot) addPublicSearchPages(index *retrievalIndex) error {
 		return invalidCorpus
 	}
 	for count := 0; decoder.More(); count++ {
-		var row struct{ ID, Type, Title, URL, Text, Candidate, Scope, WithdrawnOn string }
+		var row struct {
+			ID, Title, URL, Text, WithdrawnOn string
+			catalogueFacets
+		}
 		if count >= 100_000 || decoder.Decode(&row) != nil || len(row.ID) > 200 || !documentaryNodeID.MatchString(row.ID) {
 			return invalidCorpus
 		}
-		if _, covered := index.publicIDs[row.ID]; covered {
+		if existing, covered := index.publicIDs[row.ID]; covered {
+			index.items[existing].facets = &row.catalogueFacets
 			continue
 		}
 		// Primary source links are taken exclusively from the source register.
@@ -141,7 +145,7 @@ func (c *snapshot) addPublicSearchPages(index *retrievalIndex) error {
 			item.Status = "archive"
 		}
 		item.addSource(answerSource{ID: row.ID, Document: item.Title, URL: page, Passage: "Page du catalogue public de Polradar"})
-		index.add(retrievalItem{collection: "pages", item: item, text: answerText(row.Text, retrievalProgrammeTextLimit)})
+		index.add(retrievalItem{collection: "pages", item: item, facets: &row.catalogueFacets, text: answerText(row.Text, retrievalProgrammeTextLimit)})
 	}
 	if token, err := decoder.Token(); err != nil || token != json.Delim(']') {
 		return invalidCorpus
@@ -167,9 +171,18 @@ func (c *snapshot) catalogueQuestion(question string) (string, bool) {
 	return key, ok && answerHas("mesure source question indicateur breve verification vote evenement agenda candidat dossier evolution sondage theme outil", kind)
 }
 
-func (c *snapshot) discoverDocumentPage(ctx context.Context, question, key string, exact bool, offset int) (documentaryAnswer, error) {
+func (c *snapshot) discoverDocumentPage(question, key string, exact bool, offset int) (documentaryAnswer, error) {
+	return c.discoverFilteredDocuments(question, key, exact, offset, nil)
+}
+func (c *snapshot) discoverFilteredDocuments(question, key string, exact bool, offset int, filters *answerConstraints) (documentaryAnswer, error) {
 	result := newDocumentaryAnswer("recherche")
+	result.Constraints = filters
 	people, topic := c.answerCandidates(normalize(question))
+	if filters != nil {
+		if done, err := c.answerConstrained(&result, answerArgs{Question: question, Constraints: filters, Mode: "recherche"}, topic, people); done || err != nil {
+			return result, err
+		}
+	}
 	if exact {
 		people = nil
 	}
@@ -177,6 +190,7 @@ func (c *snapshot) discoverDocumentPage(ctx context.Context, question, key strin
 	err := c.retrieval.withIndex(ctx, c, func(index *retrievalIndex) {
 		ranked := index.rank(query)
 		var opening *documentPassage
+		var openingFiltered bool
 		if exact || len(ranked) == 1 && normalize(index.items[ranked[0]].item.Title) == normalize(question) {
 			// The first result remains the original catalogue record, even when
 			// the document has multiple pages of passages.
@@ -186,10 +200,17 @@ func (c *snapshot) discoverDocumentPage(ctx context.Context, question, key strin
 					// Keep archived excerpts on their own labelled records.
 					if index.items[pieces[0]].item.Status == index.items[ranked[0]].item.Status {
 						opening = index.items[pieces[0]].item.Passage
+						openingFiltered = filters != nil && !index.inScope(pieces[0], *filters)
 						pieces = pieces[1:]
 					}
 					ranked = append(slices.Clone(ranked), pieces...)
 				}
+			}
+		}
+		if filters != nil {
+			ranked = slices.DeleteFunc(slices.Clone(ranked), func(id int) bool { return !index.inScope(id, *filters) })
+			if opening != nil && openingFiltered {
+				opening = nil
 			}
 		}
 		ranked = index.distinctPassages(ranked)
@@ -227,6 +248,9 @@ func (c *snapshot) discoverDocumentPage(ctx context.Context, question, key strin
 		switch {
 		case total == 0:
 			result.finish(0, "")
+			if filters != nil {
+				result.describe("sans-resultat", "aucune_correspondance", "Aucun passage retrouvé avec ces filtres. Retirez un filtre ou précisez votre question.")
+			}
 		case end < total:
 			result.Coverage.Next = &end
 			result.describe("partiel", "liste_bornee", "Les résultats suivants sont disponibles dans la même édition.")
@@ -240,13 +264,14 @@ func (c *snapshot) discoverDocumentPage(ctx context.Context, question, key strin
 }
 
 func (index *retrievalIndex) distinctPassages(rows []int) []int {
-	seen := map[passageIdentity]bool{}
+	type identity struct{ parent, version, nature, url, locator, text, person, status string }
+	seen := map[identity]bool{}
 	return slices.DeleteFunc(rows, func(i int) bool {
 		item := index.items[i].item
 		if item.Passage == nil {
 			return false
 		}
-		key := indexedPassageIdentity(item, *item.Passage)
+		key := identity{item.ID, item.Version, item.Passage.Nature, item.Passage.Source.URL, item.Passage.Source.Passage, item.Passage.Text, item.Person, item.Status}
 		if seen[key] {
 			return true
 		}
@@ -278,4 +303,43 @@ func (index *retrievalIndex) candidateDocuments(people []candidate) []int {
 		return strings.Compare(left.publicID(), right.publicID())
 	})
 	return append(profiles, records...)
+}
+
+type catalogueFacets struct {
+	Type       string   `json:"type,omitempty"`
+	Candidate  string   `json:"candidate,omitempty"`
+	Candidates []string `json:"candidates,omitempty"`
+	Theme      string   `json:"theme,omitempty"`
+	Themes     []string `json:"themes,omitempty"`
+	Year       string   `json:"year,omitempty"`
+	Scope      string   `json:"scope,omitempty"`
+	Author     string   `json:"author,omitempty"`
+}
+
+func (index *retrievalIndex) inScope(id int, f answerConstraints) bool {
+	entry := &index.items[id]
+	archivePassage := false
+	if entry.collection == "passages" {
+		parent, ok := index.publicIDs[entry.item.ID]
+		if !ok {
+			return false
+		}
+		archivePassage = entry.item.Status == "archive" && index.items[parent].item.Status != "archive"
+		if archivePassage && (f.Archives != nil && !*f.Archives || f.Scope != "" && f.Scope != "archive") {
+			return false
+		}
+		entry = &index.items[parent]
+	}
+	d := entry.facets
+	if d == nil {
+		return false
+	}
+	scope := d.Scope
+	if archivePassage {
+		scope = "archive"
+	}
+	candidateOK := len(f.Candidates) == 0 || slices.Contains(f.Candidates, d.Candidate) || slices.ContainsFunc(d.Candidates, func(id string) bool { return slices.Contains(f.Candidates, id) })
+	return candidateOK && (f.Theme == "" || d.Theme == f.Theme || slices.Contains(d.Themes, f.Theme)) &&
+		(f.Author == "" || normalize(d.Author) == normalize(f.Author)) && (f.Type == "" || d.Type == f.Type) && (f.CatalogueYear == "" || d.Year == f.CatalogueYear) &&
+		(f.Scope == "" || scope == f.Scope) && (scope != "archive" || f.Archives != nil && *f.Archives || f.Scope == "archive")
 }

@@ -29,6 +29,7 @@
 }
 .pager-links {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.18rem;
   align-items: center;
   max-width: 100%;
@@ -78,6 +79,7 @@
   }
   .pager-links {
     gap: 0.08rem;
+    justify-content: center;
   }
   .pager-links > * {
     min-width: 1.88rem;

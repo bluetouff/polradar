@@ -2,7 +2,10 @@
 import Base from '../../../layouts/Base.astro';
 import EconomicScenario from '../../../components/EconomicScenario.astro';
 import Icon from '../../../components/Icon.astro';
-import { economicScenarios } from '../../../lib/economic-scenarios';
+import {
+  economicScenarios,
+  economicScenariosDataPath,
+} from '../../../lib/economic-scenarios';
 ---
 
 <Base
@@ -94,6 +97,7 @@ import { economicScenarios } from '../../../lib/economic-scenarios';
     <nav class="scenario-navigation" aria-label="Poursuivre la comparaison">
       <a href="/comparer/">Comparer les programmes</a>
       <a href="/economie/simulateurs/">Mon quotidien</a>
+      <a href={economicScenariosDataPath}>Registre des scénarios (JSON)</a>
     </nav>
   </EconomicScenario>
 </Base>

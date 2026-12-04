@@ -1,9 +1,19 @@
 import { open, readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
-import { parseArgs } from 'node:util';
+import { isDeepStrictEqual, parseArgs } from 'node:util';
 import { z } from 'astro/zod';
+import {
+  collectiveLabel,
+  unspecifiedCollective,
+} from '../src/lib/attribution.mjs';
+import { buildDocumentRegister } from '../src/lib/document-register.ts';
 import { isPublicSourceUrl } from '../src/lib/source-url.mjs';
-import { dateSchema, idSchema, sourceRefSchema } from '../src/lib/schema.mjs';
+import {
+  dateSchema,
+  idSchema,
+  measureSnapshotSchema,
+  sourceRefSchema,
+} from '../src/lib/schema.mjs';
 
 const fields = [
   'calendrier',
@@ -42,8 +52,44 @@ const fieldLabels = [
 ];
 const absence =
   /(?:^|[^\p{L}])(?:non (?:chiffré|renseigné|précisé|documenté|indiqué)e?s?|(?:aucun|aucune) (?:montant|date|financement|condition)s? (?:n['’]est |n['’]a été )?(?:précisé|indiqué|documenté)e?s?)(?=$|[^\p{L}])/iu;
+const emptyField = (value) =>
+  !value?.trim() ||
+  /^non (?:renseigné|précisé|documenté|indiqué)e?s?\.?$/iu.test(value.trim());
 const textKey = (text) =>
   text?.normalize('NFC').trim().replace(/\s+/gu, ' ').toLowerCase() ?? '';
+
+const highImpactFields = new Set(['conditions', 'financement', 'montants']);
+const severityOrder = { haute: 0, moyenne: 1, basse: 2 };
+
+function documentAddress(value) {
+  if (!isPublicSourceUrl(value)) return null;
+  const url = new URL(value);
+  url.hash = '';
+  return url.href;
+}
+
+function registeredCoverage(documents) {
+  if (documents === undefined) return null;
+  const addresses = new Set();
+  let reviewed = 0;
+  let remaining = 0;
+  for (const { coverage } of documents) {
+    for (const unit of coverage?.units ?? []) {
+      if (unit.review === 'relue' || unit.review === 'sans-engagement-precis') {
+        reviewed++;
+        const address = documentAddress(unit.sourceUrl);
+        if (address) addresses.add(address);
+      } else {
+        remaining++;
+      }
+    }
+  }
+  return {
+    documentsAvecUniteRelue: addresses.size,
+    unitesRelues: reviewed,
+    unitesAExaminerOuCompleter: remaining,
+  };
+}
 
 function addressedProof(source, reference, nature) {
   if (!isPublicSourceUrl(source?.url)) return null;
@@ -64,11 +110,11 @@ function addressedProof(source, reference, nature) {
 function isUnfilled(fiche, field, value) {
   switch (field) {
     case 'calendrier':
-      return !fiche.timing?.trim();
+      return emptyField(fiche.timing);
     case 'beneficiaires':
-      return !fiche.beneficiaries?.trim();
+      return emptyField(fiche.beneficiaries);
     case 'financement':
-      return !fiche.financing?.trim();
+      return emptyField(fiche.financing);
     case 'montants':
       return fiche.amounts.length === 0;
     case 'conditions':
@@ -78,13 +124,32 @@ function isUnfilled(fiche, field, value) {
   }
 }
 
-export function auditDocumentaryFields(measures, sources, excerpts) {
+export function auditDocumentaryFields(
+  measures,
+  sources,
+  excerpts,
+  { versions, watch = [], registeredDocuments } = {},
+) {
   const bySource = new Map(sources.map((source) => [source.id, source]));
   const byMeasure = new Map(measures.map((measure) => [measure.id, measure]));
   const files = new Map();
+  const measureIdsBySource = new Map();
+  const measuresWithFacts = new Set();
+  const measuresWithReviewedExcerpts = new Set();
+  const citedDocuments = new Set();
+  const documentsWithReviewedExcerpts = new Set();
+  const reviewedPassages = new Set();
+  const historyByMeasure = new Map();
+  const unresolvedVersions = new Set();
+  for (const version of versions ?? []) {
+    if (!historyByMeasure.has(version.measureId))
+      historyByMeasure.set(version.measureId, []);
+    historyByMeasure.get(version.measureId).push(version);
+  }
   const report = {
+    version: 2,
     perimetre:
-      'Champs structurés des fiches, à partir des faits déjà saisis et des extraits relus fournis. Le rapport ne contrôle pas les mentions en prose et ne couvre pas le texte intégral des documents.',
+      'Contrôle des champs structurés, des fiches et versions présentes, et des preuves disponibles dans les extraits relus et le dernier relevé de veille.',
     fichesExaminees: measures.length,
     faitsStructures: 0,
     extraitsRelus: 0,
@@ -95,10 +160,24 @@ export function auditDocumentaryFields(measures, sources, excerpts) {
     ),
     propositions: [],
     aArbitrer: [],
+    registre: [],
   };
+  function register(code, gravite, details) {
+    report.registre.push({
+      id: [code, details.fiche ?? details.sourceId, details.champ]
+        .filter(Boolean)
+        .join(':'),
+      code,
+      gravite,
+      statut: 'a-verifier',
+      fichesAffectees: 1,
+      ...details,
+    });
+  }
   function record(fiche, field, claim, proof) {
     if (
       !proof ||
+      unresolvedVersions.has(fiche.id) ||
       absence.test(claim.texte) ||
       !isUnfilled(fiche, field, claim.texte)
     )
@@ -157,10 +236,73 @@ export function auditDocumentaryFields(measures, sources, excerpts) {
       }
       counts.renseignes++;
     }
+    const identity = { fiche: fiche.id, revision: fiche.revision };
+    for (const collection of [fiche.sourceRefs, fiche.metrics, fiche.amounts]) {
+      for (const { sourceId } of collection) {
+        if (!sourceId) continue;
+        if (!measureIdsBySource.has(sourceId))
+          measureIdsBySource.set(sourceId, new Set());
+        measureIdsBySource.get(sourceId).add(fiche.id);
+      }
+    }
+    const unitless = [
+      ['chiffres', fiche.metrics],
+      ['montants', fiche.amounts],
+    ].flatMap(([champ, values]) =>
+      values.flatMap(({ value, unit, label, sourceId }, index) =>
+        !Number.isFinite(value) || (typeof unit === 'string' && unit.trim())
+          ? []
+          : [{ champ, position: index + 1, libelle: label, sourceId }],
+      ),
+    );
+    if (unitless.length)
+      register('unite-manquante', 'haute', { ...identity, valeurs: unitless });
+    if (collectiveLabel(fiche) === unspecifiedCollective)
+      register('attribution-collective-a-preciser', 'moyenne', identity);
+    if (versions !== undefined) {
+      const history = (historyByMeasure.get(fiche.id) ?? []).sort(
+        (left, right) => left.number - right.number,
+      );
+      const latest = history.at(-1);
+      const current = history.find(({ number }) => number === fiche.revision);
+      const duplicates = history
+        .filter(
+          (version, index) => version.number === history[index - 1]?.number,
+        )
+        .map(({ number }) => number);
+      if (duplicates.length)
+        register('revision-documentaire-dupliquee', 'haute', {
+          ...identity,
+          revisions: [...new Set(duplicates)],
+        });
+      if (duplicates.includes(fiche.revision)) unresolvedVersions.add(fiche.id);
+      if (!current || latest.number > fiche.revision) {
+        unresolvedVersions.add(fiche.id);
+        register(
+          latest?.number > fiche.revision
+            ? 'revision-courante-depassee'
+            : 'revision-courante-introuvable',
+          'haute',
+          { ...identity, derniereRevisionConnue: latest?.number ?? null },
+        );
+      } else if (!duplicates.includes(fiche.revision)) {
+        const fields = Object.keys(measureSnapshotSchema.shape).filter(
+          (field) => !isDeepStrictEqual(current.snapshot[field], fiche[field]),
+        );
+        if (fields.length) {
+          unresolvedVersions.add(fiche.id);
+          register('etat-courant-divergent', 'haute', {
+            ...identity,
+            champs: fields,
+          });
+        }
+      }
+    }
     for (const reference of fiche.sourceRefs) {
       const { fact } = reference;
       if (!fact) continue;
       report.faitsStructures++;
+      measuresWithFacts.add(fiche.id);
       const field = fieldLabels.find(([, pattern]) =>
         pattern.test(fact.label),
       )?.[0];
@@ -204,6 +346,16 @@ export function auditDocumentaryFields(measures, sources, excerpts) {
       if (!proof)
         throw Error(`Adresse publique invalide · ${row.reference.sourceId}`);
       report.extraitsRelus++;
+      const address = documentAddress(proof.url);
+      measuresWithReviewedExcerpts.add(fiche.id);
+      documentsWithReviewedExcerpts.add(address);
+      reviewedPassages.add(
+        JSON.stringify([
+          address,
+          new URL(proof.url).hash,
+          textKey(proof.repere),
+        ]),
+      );
       record(
         fiche,
         row.champ,
@@ -231,19 +383,87 @@ export function auditDocumentaryFields(measures, sources, excerpts) {
         sources: [...proofs.keys()].sort().map((id) => proofs.get(id)),
       };
     });
-    if (readings.length > 1)
+    if (readings.length > 1) {
       report.aArbitrer.push({
         ...entry,
         statut: 'lectures-distinctes',
         lectures: readings,
       });
-    else
+      register('lectures-documentaires-distinctes', 'haute', entry);
+    } else {
       report.propositions.push({
         ...entry,
         statut: 'validation-editoriale-requise',
         ...readings[0],
       });
+      register(
+        'champ-a-enrichir',
+        highImpactFields.has(entry.champ) ? 'haute' : 'moyenne',
+        entry,
+      );
+    }
   }
+  const watchBySource = new Map(watch.map((entry) => [entry.sourceId, entry]));
+  let watchedSources = 0;
+  for (const [sourceId, ids] of measureIdsBySource) {
+    const address = documentAddress(bySource.get(sourceId)?.url);
+    const impact = {
+      sourceId,
+      fichesAffectees: ids.size,
+      exemplesDeFiches: [...ids].sort().slice(0, 8),
+    };
+    if (!address) {
+      register('source-documentaire-introuvable', 'haute', impact);
+      continue;
+    }
+    citedDocuments.add(address);
+    const last = watchBySource.get(sourceId);
+    if (!last) continue;
+    watchedSources++;
+    if (last.status === 'accessible') continue;
+    const evidence = {
+      ...impact,
+      url: address,
+      releveLe: last.checkedAt,
+      codeHttp: last.httpStatus,
+      empreinteDuReleve: last.fingerprint,
+      empreintePrecedente: last.previousFingerprint,
+    };
+    switch (last.status) {
+      case 'modifie':
+        register('empreinte-de-veille-modifiee', 'haute', evidence);
+        break;
+      case 'indisponible':
+        register('source-indisponible-au-releve', 'haute', evidence);
+        break;
+      case 'bloque':
+        register('acces-automatique-bloque', 'basse', evidence);
+        break;
+    }
+  }
+  report.registre.sort(
+    (left, right) =>
+      severityOrder[left.gravite] - severityOrder[right.gravite] ||
+      right.fichesAffectees - left.fichesAffectees ||
+      left.id.localeCompare(right.id, 'fr'),
+  );
+  report.couvertureDocumentaire = {
+    fichesControlees: measures.length,
+    fichesAvecFaitStructure: measuresWithFacts.size,
+    sourcesReferencees: measureIdsBySource.size,
+    documentsReferences: citedDocuments.size,
+    sourcesAvecReleveDeVeille: watchedSources,
+    fichesAvecPassageRelu: measuresWithReviewedExcerpts.size,
+    documentsAvecPassageRelu: documentsWithReviewedExcerpts.size,
+    passagesRelus: reviewedPassages.size,
+    registreEditorial: registeredCoverage(registeredDocuments),
+    documentsLusIntegralement: null,
+  };
+  report.suivi = {
+    anomaliesDetectees: report.registre.length,
+    correctionsValidees: null,
+    anomaliesNonResolues: report.registre.length,
+  };
   return report;
 }
 
@@ -267,7 +487,7 @@ async function main() {
     process.stdout.write(
       'node scripts/check-documentary-fields.mjs [--extraits fichier.json]\n' +
         'Extraits relus au format {version:1,extraits:[{fiche,revision,champ,reference:{sourceId,locator,fragment?},extrait,reluLe}]}.\n' +
-        `Champs acceptés · ${fields.join(', ')}. Le contrôle écrit le rapport JSON sur la sortie standard.\n`,
+        `Champs acceptés · ${fields.join(', ')}. Le registre interne est écrit en JSON sur la sortie standard.\n`,
     );
     return;
   }
@@ -278,14 +498,37 @@ async function main() {
         'utf8',
       ),
     );
-  const [measures, sources, excerpts] = await Promise.all([
-    readData('measures'),
-    readData('sources'),
+  const names = [
+    'measures',
+    'sources',
+    'versions',
+    'watch',
+    'candidates',
+    'engagements',
+    'events',
+    'document-authors',
+    'document-coverage',
+  ];
+  const [entries, excerpts] = await Promise.all([
+    Promise.all(names.map(async (name) => [name, await readData(name)])),
     values.extraits ? loadReviewedExcerpts(values.extraits) : undefined,
   ]);
+  const {
+    'document-authors': documentAuthors,
+    'document-coverage': coverage,
+    ...corpus
+  } = Object.fromEntries(entries);
+  const registeredDocuments = buildDocumentRegister(
+    { ...corpus, documentAuthors },
+    coverage,
+  );
   process.stdout.write(
     JSON.stringify(
-      auditDocumentaryFields(measures, sources, excerpts),
+      auditDocumentaryFields(corpus.measures, corpus.sources, excerpts, {
+        versions: corpus.versions,
+        watch: corpus.watch,
+        registeredDocuments,
+      }),
       null,
       2,
     ) + '\n',

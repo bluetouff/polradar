@@ -18,6 +18,7 @@ import {
   studioDataPath,
   studioEmbedEdition,
   studioFamilies,
+  studioHostedArchive,
   studioItems,
 } from '../../../lib/studio';
 import {
@@ -36,6 +37,7 @@ const retirementEffectiveDate = formatDate(comparison.effectiveFrom).replace(
 function standardGraphic(id: string, studioId: string) {
   const { frozen, live } = studioEmbedEdition(studioId);
   const sha256 = editionId(frozen);
+  const archive = studioHostedArchive(frozen);
   return {
     id,
     title: frozen.title,
@@ -46,6 +48,8 @@ function standardGraphic(id: string, studioId: string) {
     actualise: url(live),
     fige: url('/graphiques/editions/' + sha256 + '.svg'),
     editionFigee: { sha256, donneesDansSVG: 'metadata#studio-data' },
+    conservation: archive ? 'archivee' : 'edition-courante',
+    ...(archive?.provenance ? { provenance: url(archive.provenance) } : {}),
   };
 }
 function studioLinks(item: (typeof studioItems)[number]) {
@@ -173,6 +177,7 @@ const collections = {
           page: url(archive.page),
           actualise: url(liveGraphicPath(c.id)),
           fige: url(archive.image),
+          conservation: 'archivee',
           editionFigee: {
             date: archive.editionOn,
             sourceCommit: archive.sourceCommit,
@@ -184,6 +189,7 @@ const collections = {
     ];
     const editions = new Map(studioItems.map((item) => [item.id, item]));
     return {
+      politiqueConservation: url('/studio/catalogue/#conservation'),
       items: [
         ...published.map((entry) => {
           // Ces identifiants et éditions restent valides pour les anciens lecteurs.
@@ -208,6 +214,7 @@ const collections = {
             page: url(item.graphic.page),
             actualise: url(item.live),
             editionFigee: 'Fichier autonome à télécharger dans le Studio.',
+            conservation: 'fichier-autonome',
             ...studioLinks(item),
           })),
       ],

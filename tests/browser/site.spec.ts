@@ -78,7 +78,11 @@ test('recherche locale et absence de requêtes vers des tiers', async ({
     page.locator('#search-results .advanced-result:visible').first(),
   ).toContainText('Philippe');
   await page.getByRole('searchbox').fill('aucunresultatpossible');
-  await expect(page.locator('#search-count')).toHaveText('0 résultat');
+  await expect(page.locator('#resultats')).toHaveAttribute(
+    'data-catalogue-state',
+    'empty',
+  );
+  await expect(page.locator('#search-count')).toHaveText('Aucun résultat');
   expect(external).toEqual([]);
 });
 
@@ -190,8 +194,12 @@ test('la recherche ignore un index qui ne correspond pas à sa page', async ({
   );
   await page.goto('/recherche/');
   await page.getByRole('searchbox').fill('Philippe');
+  await expect(page.locator('#resultats')).toHaveAttribute(
+    'data-catalogue-state',
+    'incompatible',
+  );
   await expect(page.locator('#search-count')).toContainText(
-    'Filtres indisponibles',
+    'Actualisez la page',
   );
   await expect(page.locator('#search-results .advanced-result')).toHaveCount(0);
 });
