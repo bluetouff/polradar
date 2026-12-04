@@ -111,6 +111,7 @@ func (c *snapshot) addMeasureEvidence(item *answerItem, m measure) {
 			retain(*fact, source)
 		}
 	}
+	passageFacts := item.Facts
 	for _, group := range [][]json.RawMessage{m.Metrics, m.Amounts} {
 		for _, raw := range group {
 			if len(item.Facts) == answerFactLimit {
@@ -125,6 +126,15 @@ func (c *snapshot) addMeasureEvidence(item *answerItem, m measure) {
 				continue
 			}
 			fact := answerFact{Label: value.Label, Value: value.Value.String(), Unit: value.Unit, Period: value.Period, Basis: value.Basis, Condition: value.Condition, SourceID: value.SourceID}
+			// A metric can display the same fact as an annotated passage.
+			// Keep the passage's citation and any basis absent from the metric.
+			if slices.ContainsFunc(passageFacts, func(proof answerFact) bool {
+				return proof.SourceID == fact.SourceID && proof.Label == fact.Label &&
+					proof.Value == fact.Value && proof.Unit == fact.Unit && proof.Period == fact.Period &&
+					proof.Condition == fact.Condition && (fact.Basis == "" || proof.Basis == fact.Basis)
+			}) {
+				continue
+			}
 			at := slices.IndexFunc(sources, func(s answerSource) bool { return s.ID == value.SourceID })
 			if at < 0 {
 				continue

@@ -82,3 +82,46 @@ test('une date future, une adresse en double ou un chemin externe sont invalides
     assert.equal(digitalLawSchema.safeParse(changed).success, false);
   }
 });
+
+test('les trois précisions juridiques gardent leur type, leurs conditions et leur référence', () => {
+  for (const [id, sourceId, kind, value] of [
+    [
+      'reversibilite-cloud',
+      'eurlex-data-act-changement',
+      'date-effet',
+      '2027-01-12',
+    ],
+    [
+      'demarches-en-ligne',
+      'crpa-saisine-electronique',
+      'modalite',
+      'téléservice réservé',
+    ],
+    [
+      'achats-logiciels',
+      'legifrance-republique-numerique-16',
+      'nature-regle',
+      'utilisation encouragée',
+    ],
+  ]) {
+    const item = cases.find((candidate) => candidate.id === id);
+    const reference = item.rules
+      .flatMap(({ refs }) => refs)
+      .find((ref) => ref.sourceId === sourceId);
+    assert.equal(reference.fact.kind, kind);
+    assert.equal(reference.fact.value, value);
+    assert.ok(reference.fact.basis.length > 0);
+    assert.ok(reference.fact.condition.length > 0);
+  }
+
+  const changed = structuredClone(config);
+  const casesChanged = changed.sections.flatMap((section) => section.cases);
+  const date = casesChanged
+    .find(({ id }) => id === 'reversibilite-cloud')
+    .rules[0].refs.find(({ fact }) => fact?.kind === 'date-effet').fact;
+  date.value = '2027-02-29';
+  assert.equal(digitalLawSchema.safeParse(changed).success, false);
+  date.value = '2027-01-12';
+  date.unit = 'jours';
+  assert.equal(digitalLawSchema.safeParse(changed).success, false);
+});

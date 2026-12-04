@@ -349009,5 +349009,110 @@
       "checked": "2026-12-04",
       "partyAuthor": "Les Patriotes"
     }
+  },
+  {
+    "id": "fauvergue-justice-independance-juges-siege-v2",
+    "measureId": "fauvergue-justice-independance-juges-siege",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-04",
+    "recordedAt": "2026-12-04T07:04:50.296Z",
+    "summary": "Précise le passage de Sud Radio sur l’indépendance des juges du siège et la portée des propos.",
+    "snapshot": {
+      "title": "Réserver la garantie d’indépendance aux magistrats du siège",
+      "description": "Interrogé sur l’indépendance de la justice, Jean-Michel Fauvergue estime qu’elle doit concerner les juges du siège, chargés de juger les affaires. Il ne décrit pas dans ce passage le statut qu’il souhaite pour les autres magistrats.",
+      "sourceRefs": [
+        {
+          "sourceId": "fauvergue-sudradio-20260902",
+          "locator": "Section « La main armée de l’État, c’est la Justice », dernière prise de parole de Jean-Michel Fauvergue.",
+          "fragment": ":~:text=Cette%20ind%C3%A9pendance%20doit%20se%20marquer%20sur%20les%20juges%20du%20si%C3%A8ge",
+          "fact": {
+            "label": "Périmètre de l’indépendance selon Jean-Michel Fauvergue",
+            "subject": "Indépendance des juges du siège",
+            "value": "Juges du siège uniquement",
+            "basis": "Position exprimée dans l’entretien du 2 septembre 2026",
+            "condition": "Le passage laisse indéterminé le statut souhaité pour les autres magistrats."
+          }
+        }
+      ],
+      "scope": "orientation",
+      "edition": "Entretien à Sud Radio, septembre 2026",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-04"
+    }
+  },
+  {
+    "id": "projet-coalition-lfi-ecologistes-garantie-autonomie-jeunes-lycees-pro-v2",
+    "measureId": "projet-coalition-lfi-ecologistes-garantie-autonomie-jeunes-lycees-pro",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-04",
+    "recordedAt": "2026-12-04T07:04:50.296Z",
+    "summary": "Précise le seuil de revenu visé et les deux âges de la première phase d’après la page 8 du projet.",
+    "snapshot": {
+      "title": "Créer un complément de revenu pour les jeunes dès 18 ans et les lycéens professionnels dès 16 ans",
+      "description": "Le projet veut compléter les revenus jusqu’à 1 337 euros par mois, référence retenue par le texte. Il prévoit d’abord les jeunes à partir de 18 ans et les élèves de lycée professionnel à partir de 16 ans. Le texte commun est soumis au vote des adhérents écologistes du 10 au 13 décembre 2026.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [
+        {
+          "key": "revenu-garanti",
+          "label": "Seuil mensuel visé pour la garantie d’autonomie",
+          "value": 1337,
+          "unit": "euros par mois",
+          "sourceId": "ecologistes-projet-protocole-lfi-20261130",
+          "condition": "Première phase proposée pour les jeunes dès 18 ans et les élèves de lycée professionnel dès 16 ans."
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "ecologistes-projet-protocole-lfi-20261130",
+          "locator": "Page 8, section 4, paragraphe sur l’enseignement professionnel et la garantie d’autonomie, phrase définissant le complément et le seuil mensuel.",
+          "fragment": "page=8",
+          "fact": {
+            "label": "Seuil mensuel visé pour la garantie d’autonomie",
+            "subject": "Garantie d’autonomie",
+            "value": "1337",
+            "unit": "euros par mois",
+            "basis": "Revenu total mensuel visé après complément, d’après le seuil retenu dans le projet.",
+            "condition": "Première phase proposée pour les jeunes dès 18 ans et les élèves de lycée professionnel dès 16 ans."
+          }
+        },
+        {
+          "sourceId": "ecologistes-projet-protocole-lfi-20261130",
+          "locator": "Page 8, section 4, paragraphe sur l’enseignement professionnel et la garantie d’autonomie, âge général prévu pour la première phase.",
+          "fragment": "page=8",
+          "fact": {
+            "label": "Âge minimal prévu pour les jeunes",
+            "subject": "Garantie d’autonomie des jeunes",
+            "value": "18",
+            "unit": "ans",
+            "condition": "Première phase du projet. Le texte prévoit un accès dès 16 ans pour les élèves de lycée professionnel."
+          }
+        },
+        {
+          "sourceId": "ecologistes-projet-protocole-lfi-20261130",
+          "locator": "Page 8, section 4, paragraphe sur l’enseignement professionnel et la garantie d’autonomie, âge prévu pour les élèves de lycée professionnel.",
+          "fragment": "page=8",
+          "fact": {
+            "label": "Âge minimal prévu pour les élèves de lycée professionnel",
+            "subject": "Garantie d’autonomie des lycéens professionnels",
+            "value": "16",
+            "unit": "ans",
+            "condition": "Première phase du projet. L’accès à cet âge vise les élèves de lycée professionnel."
+          }
+        }
+      ],
+      "scope": "parti",
+      "edition": "Projet de coalition soumis au vote des adhérents écologistes du 10 au 13 décembre 2026",
+      "checked": "2026-12-04",
+      "partyAuthor": "La France insoumise et Les Écologistes"
+    }
   }
 ]

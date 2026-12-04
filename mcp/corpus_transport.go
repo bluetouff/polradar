@@ -34,16 +34,31 @@ func readCatalog(root, revision, checksum string, result *catalog) error {
 		manifest.Bytes <= 0 || manifest.Bytes > reassembledCorpusLimit {
 		return invalidCorpus
 	}
+	return streamCatalog(path, checksum, manifest.Bytes, result)
+}
+
+// The build already records the digest of the final public catalogue, before
+// its distribution manifest and byte partitions are written by the packager.
+func readBuildCatalog(root, _ string, checksum string, result *catalog) error {
+	path := filepath.Join(root, corpusExport)
+	stat, err := os.Lstat(path)
+	if err != nil || !stat.Mode().IsRegular() || stat.Size() <= 0 || stat.Size() > reassembledCorpusLimit {
+		return invalidCorpus
+	}
+	return streamCatalog(path, checksum, stat.Size(), result)
+}
+
+func streamCatalog(path, checksum string, size int64, result *catalog) error {
 	file, err := os.Open(path)
 	if err != nil {
 		return invalidCorpus
 	}
 	defer file.Close()
-	if stat, err := file.Stat(); err != nil || !stat.Mode().IsRegular() || stat.Size() != manifest.Bytes {
+	if stat, err := file.Stat(); err != nil || !stat.Mode().IsRegular() || stat.Size() != size {
 		return invalidCorpus
 	}
 	hash := sha256.New()
-	decoder := json.NewDecoder(io.TeeReader(io.LimitReader(file, manifest.Bytes+1), hash))
+	decoder := json.NewDecoder(io.TeeReader(io.LimitReader(file, size+1), hash))
 	decoder.UseNumber()
 	if err := decodeCatalog(decoder, result); err != nil || hex.EncodeToString(hash.Sum(nil)) != checksum {
 		return invalidCorpus

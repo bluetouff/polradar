@@ -355,6 +355,12 @@ func inherited() (net.Listener, error) {
 	return ln, nil
 }
 func main() {
+	if len(os.Args) == 3 && os.Args[1] == "precompile-index" {
+		if err := precompileRetrieval(os.Args[2]); err != nil {
+			log.Fatal(err)
+		}
+		return
+	}
 	ln, err := inherited()
 	if err != nil {
 		log.Fatal("Socket systemd indisponible.")

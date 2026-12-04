@@ -3943,7 +3943,7 @@ const additions: Definition[] = [
       'herlin-recrutement-controle-magistrats-v1',
       'dubuisson-tribunal-universel-appel-cour-supreme-v1',
       'dubuisson-administration-judiciaire-dediee-v1',
-      'fauvergue-justice-independance-juges-siege-v1',
+      'fauvergue-justice-independance-juges-siege-v2',
       'tonin-confier-orientation-reorganisation-justice-citoyens-v1',
       'fauvergue-specialiser-jugement-narcotrafic-v1',
     ],
@@ -10740,7 +10740,7 @@ const coalitionComplements: Record<string, Record<string, string>> = {
       'Le projet cite notamment les territoires ruraux pour le maillage des accueils physiques.',
   },
   'social-revenus-et-prestations': {
-    'projet-coalition-lfi-ecologistes-garantie-autonomie-jeunes-lycees-pro-v1':
+    'projet-coalition-lfi-ecologistes-garantie-autonomie-jeunes-lycees-pro-v2':
       'Le complément de revenu est prévu d’abord pour les jeunes à partir de 18 ans et les lycéens professionnels dès 16 ans.',
   },
   'education-acces-etudes': {

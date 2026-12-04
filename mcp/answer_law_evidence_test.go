@@ -2,9 +2,65 @@ package main
 
 import (
 	"encoding/json"
+	"os"
+	"path/filepath"
 	"testing"
 	"time"
 )
+
+func TestLawAnnotationKindsThroughTransports(t *testing.T) {
+	root := fixture(t)
+	api := filepath.Join(root, "api")
+	if err := os.Mkdir(filepath.Join(api, "documentation"), 0700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(api, "contrat-donnees.json"), []byte(`{"version":1,"collections":{"corpus":1,"droit":1}}`), 0600); err != nil {
+		t.Fatal(err)
+	}
+	const source = "https://example.org/programme#article-1"
+	const restriction = "Dans le périmètre indiqué et sous réserve de la dérogation prévue."
+	rows := []map[string]any{}
+	cases := []struct{ id, title, kind, value, citable string }{
+		{"fin-des-frais", "Date de fin des frais", "date-effet", "2027-01-12", "12 janvier 2027"},
+		{"teleprocedure", "Téléprocédure réservée", "modalite", "téléservice réservé", "téléservice réservé"},
+		{"logiciels", "Logiciels libres", "nature-regle", "utilisation encouragée", "utilisation encouragée"},
+	}
+	for _, tc := range cases {
+		rows = append(rows, map[string]any{"id": tc.id, "title": tc.title, "checked": "2026-11-23", "page": "/droit/" + tc.id + "/", "rules": []lawRule{
+			{Title: tc.title, Body: "Dispositif juridique de test.", Refs: []lawReference{
+				{SourceID: "source", Label: "Article 1", URL: source, Fact: &lawFact{Kind: tc.kind, Label: tc.title, Value: tc.value, Basis: "Cas général de la règle.", Condition: restriction}},
+			}},
+		}})
+	}
+	raw, err := json.Marshal(map[string]any{"items": rows})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(api, "documentation", "droit.json"), raw, 0600); err != nil {
+		t.Fatal(err)
+	}
+	data := &store{root: root}
+	c, err := data.load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	h := handler(data, openUsage(t.TempDir(), time.Now()))
+	for _, tc := range cases {
+		t.Run(tc.kind, func(t *testing.T) {
+			out := answerThroughTransports(t, h, "Quel est le droit en vigueur ? "+tc.title, c.commit)
+			expectComparisonFields(t, out.Data, map[string]any{
+				"/etat":                                 "documente",
+				"/resultats/0/id":                       tc.id + "-1",
+				"/resultats/0/date":                     "2026-11-23",
+				"/resultats/0/typeDate":                 "consultation",
+				"/resultats/0/chiffres/0/valeur":        tc.value,
+				"/resultats/0/chiffres/0/valeurCitable": tc.citable,
+				"/resultats/0/chiffres/0/urlSource":     source,
+				"/resultats/0/chiffres/0/condition":     restriction,
+			})
+		})
+	}
+}
 
 func TestLawEvidenceKeepsOfficialEditionAndFragment(t *testing.T) {
 	const base = "https://example.org/code?version=1"
