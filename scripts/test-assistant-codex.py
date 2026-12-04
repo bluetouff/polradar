@@ -17,6 +17,10 @@ import time
 import unicodedata
 from urllib.parse import urlsplit
 
+from assistant_ballot_answer import exact_ballot_answer
+from assistant_fact_rendering import render_answer
+from assistant_question_refs import has_explicit_ballot
+
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = runpy.run_path(str(ROOT / "scripts/test-client-codex.py"))["PUBLIC"]
 PROTOCOL = runpy.run_path(str(ROOT / "scripts/etat-production.py"))
@@ -510,6 +514,13 @@ def check_edition(endpoint, revisions):
 
 
 def turn(question, model, env, endpoint, site_revision):
+    start = time.monotonic()
+    numbered = has_explicit_ballot(question)
+    exact = exact_ballot_answer(question, endpoint, site_revision, rpc) if numbered else None
+    if exact is not None:
+        answer, calls = exact
+        return answer, calls, {}, round(time.monotonic() - start, 3)
+
     with tempfile.TemporaryDirectory(prefix="polradar-assistant-") as work:
         directory = Path(work)
         schema, output, events = (directory / name for name in ("format.json", "reponse.json", "evenements.jsonl"))
@@ -529,11 +540,16 @@ def turn(question, model, env, endpoint, site_revision):
         ]
         prompt = (PROMPT + "Utilise la révision du site "
                   + site_revision + " dans expectedRevision quand cet argument est disponible.\n\n")
-        start = time.monotonic()
+        if numbered:
+            prompt += ("Garde la référence de scrutin exactement telle qu’elle est écrite. "
+                       "Pour le premier appel à polradar_answer, transmets la question complète.\n\n")
+        remaining = TURN_TIMEOUT - (time.monotonic() - start)
+        if remaining <= 0:
+            raise TurnFailure("delai_client")
         try:
             with events.open("wb") as trace:
                 process = subprocess.run(command, input=prompt + question, text=True, cwd=work, env=env,
-                                         stdout=trace, stderr=subprocess.DEVNULL, timeout=TURN_TIMEOUT)
+                                         stdout=trace, stderr=subprocess.DEVNULL, timeout=remaining)
         except subprocess.TimeoutExpired:
             raise TurnFailure("delai_client") from None
         except OSError:
@@ -551,7 +567,7 @@ def turn(question, model, env, endpoint, site_revision):
             answer = read_answer(output)
         except (OSError, ValueError):
             raise TurnFailure("reponse_invalide", calls) from None
-        return answer, calls, usage, round(elapsed, 3)
+        return render_answer(answer, calls), calls, usage, round(elapsed, 3)
 
 
 def evaluate(case, model, env, endpoint, revisions, *, diagnostics=False):

@@ -4,11 +4,13 @@ import json
 from pathlib import Path
 import runpy
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
 BENCH = runpy.run_path(str(ROOT / "scripts/test-assistant-codex.py"))
 CASES = {case["id"]: case for case in BENCH["load_cases"]()}
 REVISIONS = ("1" * 40, "2" * 40)
