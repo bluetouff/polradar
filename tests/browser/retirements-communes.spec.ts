@@ -244,6 +244,137 @@ test('la comparaison de deux attributions masque les autres propositions', async
   }
 });
 
+test('sur petit écran, les attributions comparées s’ouvrent directement en onglets au toucher et au clavier', async ({
+  browser,
+  baseURL,
+}) => {
+  const context = await browser.newContext({
+    hasTouch: true,
+    viewport: { width: 320, height: 568 },
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto(
+      new URL('/comparer/retraites/#autres-propositions-retraites', baseURL)
+        .href,
+    );
+    const proposals = page.getByRole('region', {
+      name: 'Propositions par attribution',
+    });
+    const first = proposals.getByLabel('Première attribution');
+    const second = proposals.getByLabel('Deuxième attribution');
+    const tabs = proposals.getByRole('tablist', {
+      name: 'Attributions comparées',
+    });
+    const names = ['Marine Le Pen', 'Gabriel Attal'];
+    const measureLinks = [
+      'lepen-retraites-age-carriere',
+      'attal-retraites-1',
+    ].map((id) => proposals.locator(`a[href="/mesures/${id}/"]`));
+    const candidateTabs = names.map((name) =>
+      tabs.getByRole('tab', { name, exact: true }),
+    );
+    const panels = proposals.getByRole('tabpanel');
+    const allGroups = proposals.locator('[data-proposal-group]:visible');
+    await expect(first).toBeVisible();
+    const groupCount = await allGroups.count();
+    expect(groupCount).toBeGreaterThan(2);
+    await expect(tabs).toBeHidden();
+    await first.selectOption({ label: names[0] });
+    await expect(tabs).toBeHidden();
+    await second.selectOption({ label: names[1] });
+    await expect(tabs).toBeVisible();
+    await expect(tabs.getByRole('tab')).toHaveCount(2);
+
+    const expectSelection = async (active: 0 | 1) => {
+      const inactive = 1 - active;
+      await expect(candidateTabs[active]).toHaveAttribute(
+        'aria-selected',
+        'true',
+      );
+      await expect(candidateTabs[inactive]).toHaveAttribute(
+        'aria-selected',
+        'false',
+      );
+      await expect(panels).toHaveCount(1);
+      await expect(
+        proposals.getByRole('tabpanel', { name: names[active], exact: true }),
+      ).toBeVisible();
+      await expect(measureLinks[active]).toBeVisible();
+      await expect(measureLinks[inactive]).toBeHidden();
+    };
+
+    await expectSelection(0);
+    const tabBounds = await tabs.boundingBox();
+    const panelBounds = await panels.boundingBox();
+    expect(tabBounds!.y + tabBounds!.height).toBeLessThanOrEqual(
+      panelBounds!.y + 1,
+    );
+    const navigationTop = await page
+      .locator('.site-navigation')
+      .evaluate((navigation) => navigation.getBoundingClientRect().top);
+    expect(tabBounds!.y + tabBounds!.height).toBeLessThanOrEqual(navigationTop);
+    await panels
+      .locator('[data-simulator-position]')
+      .nth(5)
+      .evaluate((proposal) => proposal.scrollIntoView());
+    await expect(tabs).toBeInViewport({ ratio: 1 });
+    await candidateTabs[1].tap();
+    await expectSelection(1);
+    await expect(measureLinks[1]).toBeInViewport();
+
+    await candidateTabs[1].focus();
+    for (const [key, active] of [
+      ['ArrowLeft', 0],
+      ['End', 1],
+      ['Home', 0],
+      ['ArrowRight', 1],
+    ] as const) {
+      await page.keyboard.press(key);
+      await expect(candidateTabs[active]).toBeFocused();
+      await expectSelection(active);
+    }
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(321);
+    await panels
+      .locator('[data-simulator-position]')
+      .nth(5)
+      .evaluate((proposal) => proposal.scrollIntoView());
+    await expect(candidateTabs[1]).toBeFocused();
+
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await expect(tabs).toBeHidden();
+    await expect(first).toBeFocused();
+    await expect(first).toBeInViewport();
+    await expect(allGroups).toHaveCount(2);
+    for (const measure of measureLinks) await expect(measure).toBeVisible();
+    const [left, right] = await allGroups.evaluateAll((groups) =>
+      groups.map((group) => {
+        const { x, y, width } = group.getBoundingClientRect();
+        return { x, y, width };
+      }),
+    );
+    expect(Math.abs(left.y - right.y)).toBeLessThanOrEqual(1);
+    expect(left.x + left.width).toBeLessThanOrEqual(right.x + 1);
+
+    await page.setViewportSize({ width: 320, height: 568 });
+    await expect(tabs).toBeVisible();
+    await expectSelection(1);
+    await proposals
+      .getByRole('button', { name: 'Afficher toutes les attributions' })
+      .tap();
+    await expect(tabs).toBeHidden();
+    await expect(allGroups).toHaveCount(groupCount);
+    await expect(first).toHaveValue('');
+    await expect(second).toHaveValue('');
+    await expect(second).toBeDisabled();
+    await expect(first).toBeFocused();
+  } finally {
+    await context.close();
+  }
+});
+
 test('la recherche communale est locale et ses liens conservent les deux tours', async ({
   page,
   baseURL,
