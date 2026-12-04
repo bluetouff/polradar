@@ -8,6 +8,7 @@ import { digitalLawRoot } from '../lib/digital-law.mjs';
 import { maxComparisonCandidates } from '../lib/compare-selection';
 import { economicScenariosPath } from '../lib/economic-scenarios';
 import { sourceCommit } from '../../scripts/release-revision.mjs';
+import '../styles/comparison-tabs.css';
 import '../styles/questions.css';
 
 const positionsByQuestion = new Map(
@@ -284,6 +285,13 @@ const positionsByQuestion = new Map(
     <div id="comparison-positions" hidden></div>
     <div id="comparison-metrics" class="metric-plots"></div>
     <nav class="comparison-jumps" aria-label="Candidats comparés" hidden></nav>
+    <div
+      id="comparison-tabs"
+      class="comparison-tabs"
+      role="tablist"
+      aria-label="Candidats comparés"
+      hidden
+    ></div>
     <div id="comparison-cards" class="comparison-grid"></div>
     <p class="comparison-scope">
       Les chiffres sont regroupés lorsque leur unité et leur périmètre le
@@ -734,6 +742,14 @@ const positionsByQuestion = new Map(
     overflow-wrap: anywhere;
     scroll-margin-top: 1rem;
   }
+  @media screen and (max-width: 650px) {
+    .comparison-grid :global(.comparison-card[data-inactive-candidate]) {
+      display: none;
+    }
+  }
+  #comparison-tabs {
+    margin-block: 0.9rem 0.55rem;
+  }
   .comparison-grid :global(.comparison-card > header) {
     padding: 0.95rem 1rem;
     min-height: auto;
@@ -899,6 +915,7 @@ const positionsByQuestion = new Map(
     .compare-hero-link,
     .compare-builder,
     .comparison-jumps,
+    #comparison-tabs,
     .comparison-related {
       display: none;
     }

@@ -10,6 +10,7 @@ import {
 import { metricGroups } from '../lib/features.mjs';
 import { saveView } from './saved-views';
 import { initializeCandidateSearch } from './compare-candidate-search';
+import { bindComparisonTabs, revealComparisonTab } from './comparison-tabs';
 import { attributionLabel } from '../lib/attribution.mjs';
 import {
   coalitionProjectDossiers,
@@ -82,6 +83,8 @@ const form = document.querySelector<HTMLFormElement>('#compare-form')!,
   heading = document.querySelector<HTMLElement>('#comparison-theme-title')!,
   positions = document.querySelector<HTMLElement>('#comparison-positions')!,
   jumps = document.querySelector<HTMLElement>('.comparison-jumps')!,
+  tabs = document.querySelector<HTMLElement>('#comparison-tabs')!,
+  container = document.querySelector<HTMLElement>('#comparison-cards')!,
   exportButton =
     document.querySelector<HTMLButtonElement>('#comparison-export')!,
   saveButton = document.querySelector<HTMLButtonElement>('#comparison-save')!,
@@ -108,6 +111,71 @@ function start() {
   }));
   let count = 2;
   let useFragment = true;
+  const narrowScreen = matchMedia('screen and (max-width: 650px)');
+  let activeCandidate = '';
+  let resultPanels: {
+    id: string;
+    card: HTMLElement;
+    jump: HTMLAnchorElement;
+    tab: HTMLButtonElement;
+  }[] = [];
+
+  function updateResultLayout() {
+    const showTabs = narrowScreen.matches && resultPanels.length >= 2;
+    const focused = document.activeElement;
+    const focusedPanel = resultPanels.find(
+      ({ card, jump }) => card.contains(focused) || jump === focused,
+    );
+    if (showTabs && tabs.hidden && focusedPanel)
+      activeCandidate = focusedPanel.id;
+    const active =
+      resultPanels.find(({ id }) => id === activeCandidate) ?? resultPanels[0];
+    if (!active) return;
+    activeCandidate = active.id;
+
+    tabs.hidden = !showTabs;
+    jumps.hidden = showTabs;
+    tabs.toggleAttribute('data-overflow', resultPanels.length > 2);
+    for (const { id, card, tab } of resultPanels) {
+      const selected = id === activeCandidate;
+      tab.tabIndex = showTabs && selected ? 0 : -1;
+      tab.setAttribute('aria-selected', String(showTabs && selected));
+      card.toggleAttribute('data-inactive-candidate', showTabs && !selected);
+      if (showTabs) {
+        card.setAttribute('role', 'tabpanel');
+        card.setAttribute('aria-labelledby', tab.id);
+        card.tabIndex = selected ? 0 : -1;
+      } else {
+        card.removeAttribute('role');
+        card.removeAttribute('aria-labelledby');
+        card.tabIndex = -1;
+      }
+    }
+
+    if (showTabs) {
+      revealComparisonTab(tabs, active.tab);
+      if (jumps.contains(focused)) active.tab.focus({ preventScroll: true });
+    } else if (tabs.contains(focused) && active.jump.getClientRects().length) {
+      active.jump.focus({ preventScroll: true });
+      active.jump.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    }
+  }
+
+  narrowScreen.addEventListener('change', updateResultLayout);
+  bindComparisonTabs(tabs, (tab) => {
+    if (activeCandidate === tab.value) return;
+    const tabsBox = tabs.getBoundingClientRect();
+    const readingPanel = container.getBoundingClientRect().top < tabsBox.bottom;
+    activeCandidate = tab.value;
+    updateResultLayout();
+    if (readingPanel) {
+      window.scrollBy({
+        top: container.getBoundingClientRect().top - tabsBox.height,
+        behavior: 'instant',
+      });
+    }
+  });
+
   function restore() {
     const params = new URLSearchParams(location.search);
     const carried = location.hash.startsWith(selectionFragment);
@@ -125,6 +193,8 @@ function start() {
     }
     const raw = params.get('c');
     const ids = comparisonIds(raw, valid);
+    const anchored = ids.find((id) => location.hash === '#comparaison-' + id);
+    if (anchored) activeCandidate = anchored;
     const rejected = raw !== null && raw !== '' && raw !== ids.join(',');
     selectionNote.hidden = !rejected;
     selectionNote.textContent = rejected
@@ -200,13 +270,15 @@ function start() {
     document.querySelector('#comparison-note')!.textContent = subject
       ? (reading?.context ?? '')
       : theme.dataset.note || '';
-    const container = document.querySelector<HTMLElement>('#comparison-cards')!;
     container.dataset.count = String(active.length);
+    resultPanels = [];
     container.replaceChildren();
     positions.replaceChildren();
     positions.hidden = true;
     jumps.replaceChildren();
     jumps.hidden = true;
+    tabs.replaceChildren();
+    tabs.hidden = true;
     comparison.hidden = active.length < 2;
     exportData = undefined;
     exportButton.disabled = true;
@@ -510,8 +582,16 @@ function start() {
         card.focus({ preventScroll: true });
         card.scrollIntoView({ block: 'start' });
       });
+      const tab = el('button', candidate.name);
+      tab.type = 'button';
+      tab.id = card.id + '-onglet';
+      tab.value = id;
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-controls', card.id);
+      tabs.append(tab);
       jumps.append(jump);
       container.append(card);
+      resultPanels.push({ id, card, jump, tab });
     }
     const metrics = document.querySelector<HTMLElement>('#comparison-metrics')!;
     // A shared key can cover distinct rules, such as an age target and eligibility.
@@ -525,7 +605,7 @@ function start() {
     renderMetricPlots(metrics, metricGroups(comparable, data.candidates));
     if (subject)
       metrics.append(anchor('Voir toutes les réponses', questionDetail.href));
-    jumps.hidden = false;
+    updateResultLayout();
     const sourceIds = new Set(
       [
         ...relevant,
