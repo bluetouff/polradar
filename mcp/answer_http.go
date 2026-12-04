@@ -45,7 +45,7 @@ func decodeAnswerArgs(body []byte) (answerArgs, error) {
 	for decoder.More() {
 		token, err := decoder.Token()
 		key, ok := token.(string)
-		if err != nil || !ok || fields[key] || key != "question" && key != "expectedRevision" && key != "format" {
+		if err != nil || !ok || fields[key] || key != "question" && key != "expectedRevision" && key != "format" && key != "mode" {
 			return args, errFilter
 		}
 		fields[key] = true
@@ -55,6 +55,8 @@ func decodeAnswerArgs(body []byte) (answerArgs, error) {
 			return args, errFilter
 		}
 		switch key {
+		case "mode":
+			args.Mode = value
 		case "question":
 			args.Question = value
 		case "expectedRevision":

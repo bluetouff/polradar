@@ -109,6 +109,13 @@ const schemas = {
           maxLength: 300,
           description: 'Question documentaire en français.',
         },
+        mode: {
+          type: 'string',
+          enum: ['recherche'],
+          description:
+            'Recherche de pièces par mots ou identifiant du catalogue public.',
+        },
+        format: { type: 'string', enum: ['court', 'dossier'] },
         expectedRevision: revisionFilter.schema,
       },
       ['question'],

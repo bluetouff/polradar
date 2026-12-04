@@ -1,8 +1,14 @@
 package main
 
-import "strings"
+import (
+	"regexp"
+	"strings"
+	"time"
+)
 
 const answerBiographyLimit = 3
+
+var presentCandidacy = regexp.MustCompile(`^(?:est (?:il|elle) (?:encore|toujours) candidat(?:e)?|maintient (?:il|elle) sa candidature)(?: presidentielle| a la presidentielle)?(?: apres (?:sa declaration|son annonce|son communique) de ([a-z]+) ([0-9]{4}))?$`)
 
 // Only route explicit profile requests here. Any remaining subject still
 // belongs to the proposal, vote or other documentary search.
@@ -22,6 +28,9 @@ func asksCandidateProfile(topic string) bool {
 }
 
 func asksCandidateStatus(topic string) bool {
+	if presentCandidacy.MatchString(topic) {
+		return true
+	}
 	if rest, ok := strings.CutSuffix(topic, " d"); ok {
 		topic = rest + " de"
 	}
@@ -34,6 +43,24 @@ func asksCandidateStatus(topic string) bool {
 	default:
 		return false
 	}
+}
+
+func (c *snapshot) matchesStatusDate(person candidate, topic string) bool {
+	match := presentCandidacy.FindStringSubmatch(topic)
+	if match == nil || match[1] == "" {
+		return true
+	}
+	dates := []string{person.WithdrawnOn}
+	if published := c.bySource[person.StatusSource].Published; published != nil {
+		dates = append(dates, *published)
+	}
+	for _, day := range dates {
+		date, err := time.Parse(time.DateOnly, day)
+		if err == nil && normalize(answerDisplayMonths[date.Month()-1]) == match[1] && day[:4] == match[2] {
+			return true
+		}
+	}
+	return false
 }
 
 func (c *snapshot) answerCandidateProfile(result *documentaryAnswer, person candidate, topic string) {
@@ -73,6 +100,9 @@ func (c *snapshot) answerCandidateProfile(result *documentaryAnswer, person cand
 	}
 	if dayOK(person.WithdrawnOn) {
 		item.Facts = append(item.Facts, answerFact{Label: "Retrait de candidature", Value: person.WithdrawnOn, SourceID: proof.ID})
+	}
+	if asksCandidateStatus(topic) && item.Status != "" {
+		item.Facts = append(item.Facts, answerFact{Label: "Statut de la candidature", Value: item.Status, SourceID: proof.ID})
 	}
 	result.Links = append(result.Links, answerLink{"Voir la source du statut dans le dossier", href + "#source-du-statut"})
 	result.Results = append(result.Results, item)

@@ -118,11 +118,9 @@ func (c *snapshot) appendRetrievalProgrammeItems(emit func(retrievalItem)) {
 			author, locator = "", ""
 		}
 		if !present {
-			// Only a unique, documented signatory can link a document that no fiche cites.
+			// An unsigned public source is still discoverable. Only a documented
+			// signatory can associate it with a personal programme.
 			person := c.people[authors[normalize(author)]]
-			if person.ID == "" {
-				continue
-			}
 			link = retrievalProgrammeDocument{candidate: person.ID, current: person.WithdrawnOn == ""}
 		}
 		item := newAnswerItem(source.ID, source.Title, site+"/documents/")
@@ -132,7 +130,8 @@ func (c *snapshot) appendRetrievalProgrammeItems(emit func(retrievalItem)) {
 			continue
 		}
 		collection := "documents"
-		if !link.current {
+		item.URL = item.Sources[0].URL
+		if !link.current || source.Kind == "archive" {
 			collection, item.Status = "archives", "archive"
 		}
 		if !link.shared {
@@ -141,7 +140,7 @@ func (c *snapshot) appendRetrievalProgrammeItems(emit func(retrievalItem)) {
 		if date := item.Sources[0].Publication; dayOK(date) {
 			item.Date, item.Kind = date, "publication"
 		}
-		text := strings.Join([]string{item.Status, c.people[item.Person].Name}, " ")
+		text := strings.Join([]string{item.Status, source.Kind, c.people[item.Person].Name}, " ")
 		emit(retrievalItem{collection: collection, item: item, text: answerText(text, retrievalProgrammeTextLimit)})
 	}
 }

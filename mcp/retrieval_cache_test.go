@@ -52,7 +52,11 @@ func TestRetrievalIndexRetiresAfterValidRelease(t *testing.T) {
 		}
 	}
 	go func() {
-		results <- old.retrieval.find(old, query)
+		items, err := old.retrieval.find(old, query)
+		if err != nil {
+			t.Error(err)
+		}
+		results <- items
 	}()
 	select {
 	case <-acquired:
@@ -103,13 +107,13 @@ func TestRetrievalIndexRetiresAfterValidRelease(t *testing.T) {
 	old.retrieval.mu.Lock()
 	retired := old.retrieval.retired && old.retrieval.index == nil
 	old.retrieval.mu.Unlock()
-	if !retired || len(old.retrieval.find(old, query)) != 0 {
+	if after, err := old.retrieval.find(old, query); !retired || err != nil || len(after) != 0 {
 		t.Fatal("un ancien lecteur ne doit pas reconstruire l’index évincé")
 	}
 	if matches := <-results; len(matches) == 0 || matches[0].Sources[0].URL != "https://example.org/programme#section" {
 		t.Fatalf("la recherche en cours doit conserver son édition : %+v", matches)
 	}
-	if matches := next.value.retrieval.find(next.value, query); len(matches) == 0 || matches[0].Sources[0].URL != "https://example.org/nouvelle-edition#section" {
+	if matches, err := next.value.retrieval.find(next.value, query); err != nil || len(matches) == 0 || matches[0].Sources[0].URL != "https://example.org/nouvelle-edition#section" {
 		t.Fatalf("la nouvelle édition doit utiliser son propre index : %+v", matches)
 	}
 }

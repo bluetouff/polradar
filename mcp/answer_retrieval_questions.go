@@ -42,9 +42,6 @@ func (c *snapshot) appendRetrievalQuestionItems(emit func(retrievalItem)) {
 				names = append(names, person.Name)
 			}
 		}
-		if len(names) == 0 {
-			continue
-		}
 		if raw := question["answerAliases"]; raw != nil && json.Unmarshal(raw, &aliases) != nil {
 			continue
 		}

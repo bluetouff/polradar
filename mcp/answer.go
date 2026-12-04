@@ -19,6 +19,7 @@ const (
 )
 
 type answerArgs struct {
+	Mode             string `json:"mode,omitempty" jsonschema:"recherche pour retrouver des documents par mots ou par identifiant du catalogue public."`
 	Question         string `json:"question" jsonschema:"Question documentaire en français, jusqu’à 300 caractères."`
 	ExpectedRevision string `json:"expectedRevision,omitempty" jsonschema:"Révision du site attendue, si connue."`
 	Format           string `json:"format,omitempty" jsonschema:"court pour une réponse concise, dossier pour les détails."`
@@ -165,7 +166,7 @@ func validateAnswerArgs(a answerArgs) error {
 	if !utf8.ValidString(a.Question) || utf8.RuneCountInString(a.Question) > answerMaxQuestion ||
 		strings.IndexFunc(a.Question, unicode.IsControl) >= 0 || normalize(a.Question) == "" ||
 		a.ExpectedRevision != "" && !commitID.MatchString(a.ExpectedRevision) ||
-		a.Format != "" && a.Format != "court" && a.Format != "dossier" {
+		a.Mode != "" && a.Mode != "recherche" || a.Format != "" && a.Format != "court" && a.Format != "dossier" {
 		return errFilter
 	}
 	return nil
@@ -354,6 +355,18 @@ func (c *snapshot) answer(a answerArgs) (any, bool, error) {
 	if err := c.checkRevision(a.ExpectedRevision); err != nil {
 		return nil, false, err
 	}
+	subject := strings.TrimSpace(a.Question)
+	navigation := navigateToDocument.FindStringSubmatch(subject)
+	if navigation != nil {
+		subject = strings.Trim(navigation[1], " \t«»\"?!.")
+	}
+	if key, exact := c.catalogueQuestion(subject); exact || a.Mode == "recherche" || navigation != nil {
+		result, err := c.discoverDocuments(subject, key, exact)
+		if err != nil {
+			return nil, false, err
+		}
+		return finalizeAnswer(result, a.Format)
+	}
 	text := normalize(a.Question)
 	if result, handled, err := c.answerAsOf(a, text); handled || err != nil {
 		if err != nil {
@@ -390,7 +403,7 @@ func (c *snapshot) answer(a answerArgs) (any, bool, error) {
 			intent = "proposition"
 		}
 	}
-	if len(people) == 1 && (intent == "proposition" || intent == "source") && asksCandidateProfile(topic) {
+	if len(people) == 1 && (intent == "proposition" || intent == "source") && asksCandidateProfile(topic) && c.matchesStatusDate(people[0], topic) {
 		intent = "candidature"
 	}
 	if len(people) == 0 && (intent == "proposition" || intent == "source") {
@@ -517,7 +530,9 @@ func (c *snapshot) answer(a answerArgs) (any, bool, error) {
 	if result.Intent == "proposition" && result.State == "sans-resultat" {
 		c.answerReviewedProgrammeGap(&result, topic, people)
 	}
-	c.recoverDocumentaryPieces(&result, a.Question, people)
+	if err := c.recoverDocumentaryPieces(&result, a.Question, people); err != nil {
+		return nil, false, err
+	}
 	return finalizeAnswer(result, a.Format)
 }
 

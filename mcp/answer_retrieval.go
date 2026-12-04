@@ -24,40 +24,59 @@ type retrievalItem struct {
 const retrievalTitleBit uint32 = 1 << 31
 
 type retrievalIndex struct {
-	items    []retrievalItem
-	postings map[string][]uint32
+	items     []retrievalItem
+	postings  map[string][]uint32
+	publicIDs map[string]int
 }
 
 // Rebuilt with the immutable snapshot. The first fallback can load optional
 // collections, and subsequent requests share only immutable entries.
 type retrievalCache struct {
-	mu      sync.Mutex
+	mu      sync.RWMutex
 	retired bool
 	index   *retrievalIndex
+	workers chan struct{}
 }
 
-func (cache *retrievalCache) find(c *snapshot, queries []retrievalQuery) []answerItem {
+func (cache *retrievalCache) find(c *snapshot, queries []retrievalQuery) ([]answerItem, error) {
+	cache.mu.RLock()
+	if index := cache.index; index != nil {
+		defer cache.mu.RUnlock()
+		cache.workers <- struct{}{}
+		defer func() { <-cache.workers }()
+		return index.findWithSelectors(queries, c.retrievePollNoticePieces), nil
+	}
+	cache.mu.RUnlock()
 	cache.mu.Lock()
 	defer cache.mu.Unlock()
 	if cache.retired {
-		return nil
+		return nil, nil
 	}
 	if cache.index == nil {
 		index, err := c.readCompiledRetrievalIndex()
 		if err != nil {
-			index = c.buildRetrievalIndex()
+			index, err = c.buildRetrievalIndex()
+			if err != nil {
+				return nil, err
+			}
 		}
 		cache.index = &index
+		// Bound simultaneous score maps under the service memory budget.
+		cache.workers = make(chan struct{}, 2)
 	}
-	return cache.index.findWithSelectors(queries, c.retrievePollNoticePieces)
+	return cache.index.findWithSelectors(queries, c.retrievePollNoticePieces), nil
 }
 
-func (c *snapshot) buildRetrievalIndex() retrievalIndex {
-	return makeRetrievalIndex(func(emit func(retrievalItem)) {
+func (c *snapshot) buildRetrievalIndex() (retrievalIndex, error) {
+	index := makeRetrievalIndex(func(emit func(retrievalItem)) {
 		c.appendRetrievalProgrammeItems(emit)
 		c.appendRetrievalCollectionItems(emit)
 		c.appendRetrievalQuestionItems(emit)
 	})
+	if err := c.addPublicSearchPages(&index); err != nil {
+		return retrievalIndex{}, err
+	}
+	return index, nil
 }
 
 func (cache *retrievalCache) retire() {
@@ -75,49 +94,51 @@ func retrievalTerms(text string) []string {
 }
 
 func makeRetrievalIndex(collect func(func(retrievalItem))) retrievalIndex {
-	index := retrievalIndex{postings: map[string][]uint32{}}
-	collect(func(entry retrievalItem) {
-		item := &entry.item
-		item.Sources = slices.DeleteFunc(slices.Clone(item.Sources), func(source answerSource) bool {
-			return source.ID == "" || source.Document == "" || answerDocumentURL(source.URL) == ""
-		})
-		if item.ID == "" || item.Title == "" || len(item.Sources) == 0 {
-			return
-		}
-		item.Facts = slices.DeleteFunc(slices.Clone(item.Facts), func(fact answerFact) bool {
-			return answerFactURL(fact, item.Sources) == ""
-		})
-		title := tokenSet(retrievalTerms(item.Title))
-		var body strings.Builder
-		for _, field := range []string{item.Title, item.ID, item.Author, item.Summary, item.Date, entry.text} {
-			body.WriteString(field)
-			body.WriteByte(' ')
-		}
-		for _, source := range item.Sources {
-			body.WriteString(source.Document + " " + source.Passage + " ")
-		}
-		for _, fact := range item.Facts {
-			body.WriteString(fact.Label + " " + fact.Condition + " " + fact.Period + " ")
-		}
-		words := tokenSet(retrievalTerms(body.String()))
-		if len(words) == 0 {
-			return
-		}
-		for word := range words {
-			posting := uint32(len(index.items))
-			if title[word] {
-				posting |= retrievalTitleBit
-			}
-			index.postings[word] = append(index.postings[word], posting)
-		}
-		// Keep the full text only for names that are not tied to a single dossier.
-		entry.text = ""
-		if item.Person == "" {
-			entry.text = normalize(body.String())
-		}
-		index.items = append(index.items, entry)
-	})
+	index := retrievalIndex{postings: map[string][]uint32{}, publicIDs: map[string]int{}}
+	collect(index.add)
 	return index
+}
+
+func (index *retrievalIndex) add(entry retrievalItem) {
+	item := &entry.item
+	item.Sources = slices.DeleteFunc(slices.Clone(item.Sources), func(source answerSource) bool {
+		return source.ID == "" || source.Document == "" || answerDocumentURL(source.URL) == ""
+	})
+	if item.ID == "" || item.Title == "" || len(item.Sources) == 0 {
+		return
+	}
+	item.Facts = slices.DeleteFunc(slices.Clone(item.Facts), func(fact answerFact) bool {
+		return answerFactURL(fact, item.Sources) == ""
+	})
+	title := tokenSet(retrievalTerms(item.Title))
+	var body strings.Builder
+	for _, field := range []string{item.Title, item.ID, item.Author, item.Summary, item.Date, entry.text} {
+		body.WriteString(field)
+		body.WriteByte(' ')
+	}
+	for _, source := range item.Sources {
+		body.WriteString(source.Document + " " + source.Passage + " ")
+	}
+	for _, fact := range item.Facts {
+		body.WriteString(fact.Label + " " + fact.Condition + " " + fact.Period + " ")
+	}
+	words := tokenSet(retrievalTerms(body.String()))
+	if len(words) == 0 && entry.publicID() == "" {
+		return
+	}
+	for word := range words {
+		posting := uint32(len(index.items))
+		if title[word] {
+			posting |= retrievalTitleBit
+		}
+		index.postings[word] = append(index.postings[word], posting)
+	}
+	// Keep the full text only for names that are not tied to a single dossier.
+	entry.text = ""
+	if item.Person == "" {
+		entry.text = normalize(body.String())
+	}
+	index.appendRankItem(entry)
 }
 
 type retrievalScore struct {
@@ -128,18 +149,32 @@ type retrievalScore struct {
 }
 
 type retrievalQuery struct {
-	question string
-	topic    string
-	people   []candidate
-	archive  bool
-	dates    []string
+	question   string
+	topic      string
+	people     []candidate
+	archive    bool
+	dates      []string
+	discovery  bool
+	exactID    bool
+	collection string
 }
 
 func (index *retrievalIndex) rank(query retrievalQuery) []int {
+	if id, ok := index.publicIDs[strings.TrimSpace(query.question)]; ok {
+		return []int{id}
+	}
+	if query.exactID {
+		return nil
+	}
+	if query.discovery {
+		if exact := index.exactTitle(query.question); len(exact) != 0 {
+			return exact
+		}
+	}
 	terms := retrievalTerms(query.topic)
 	slices.Sort(terms)
 	terms = slices.Compact(terms)
-	if len(terms) < 2 {
+	if len(terms) == 0 || len(terms) < 2 && !query.discovery {
 		return nil
 	}
 	scores := map[int]retrievalScore{}
@@ -172,8 +207,9 @@ func (index *retrievalIndex) rank(query retrievalQuery) []int {
 	var ranked []int
 	for id, score := range scores {
 		entry := index.items[id]
-		if score.matched < 2 || score.endpoints != len(required) || score.weight < totalWeight*0.46 || score.title == 0 && score.matched < 3 ||
-			entry.collection == "archives" && !entry.matchesArchive(query) || programme && !entry.isProgramme() || !entry.matchesPeople(query.people) {
+		if query.collection != "" && entry.collection != query.collection ||
+			score.matched < min(2, len(terms)) || score.endpoints != len(required) || score.weight < totalWeight*0.46 || score.title == 0 && score.matched < 3 ||
+			(entry.collection == "archives" || entry.item.Status == "archive") && !entry.matchesArchive(query) || programme && !entry.isProgramme() || !entry.matchesPeople(query.people) {
 			continue
 		}
 		ranked = append(ranked, id)
@@ -247,7 +283,7 @@ func (index *retrievalIndex) findWithSelectors(queries []retrievalQuery, exact f
 		if i < len(queries)-1 {
 			limit = len(results) + 1
 		}
-		if exact != nil {
+		if !query.exactID && !query.discovery && exact != nil {
 			if items, scoped := exact(query.question, query); scoped {
 				for _, item := range items {
 					add(item, limit)
@@ -258,7 +294,9 @@ func (index *retrievalIndex) findWithSelectors(queries []retrievalQuery, exact f
 		for _, id := range index.rank(query) {
 			entry := index.items[id]
 			items := []answerItem{entry.item}
-			if entry.expand != nil {
+			// The dossier itself is the relevant document without a candidate.
+			// Candidate-specific rows require the dossier's editorial attribution.
+			if entry.expand != nil && (entry.recipe != "question" || !query.discovery && len(query.people) != 0) {
 				items = entry.expand(query.people, query.archive)
 			}
 			for _, item := range items {
@@ -375,43 +413,67 @@ func (entry retrievalItem) matchesPeople(people []candidate) bool {
 	})
 }
 
-func (c *snapshot) recoverDocumentaryPieces(result *documentaryAnswer, question string, people []candidate) {
+func (c *snapshot) recoverDocumentaryPieces(result *documentaryAnswer, question string, people []candidate) error {
 	if len(result.Results) != 0 || result.Absence != nil || result.specificScope {
-		return
+		return nil
 	}
 	switch result.Reason {
 	case "aucune_correspondance", "sujet_a_preciser", "serie_a_preciser", "question_comparative_a_preciser":
 	default:
-		return
+		return nil
 	}
 	switch result.Intent {
-	case "proposition", "source", "comparaison", "breve", "economie", "verification", "historique":
+	case "proposition", "source", "comparaison", "breve", "economie", "verification", "historique", "juridique":
 	default:
-		return
+		return nil
 	}
 	text := normalize(question)
 	_, topic := c.answerCandidates(text)
 	if len(retrievalTerms(topic)) < 2 || !validAnswerDates(question) ||
 		answerHas(text, "etait", "etaient", "applicable a cette date", "a cette date") && answerYear.MatchString(text) {
-		return
+		return nil
 	}
 	if result.Intent == "economie" && outsideFrenchScope(text) {
-		return
+		return nil
 	}
-	if len(people) == 1 && result.Intent == "proposition" && result.Reason != "sujet_a_preciser" &&
+	preciseProgramme := len(people) == 1 && result.Intent == "proposition" && result.Reason != "sujet_a_preciser" &&
 		(programmeMetricQuestion.MatchString(topic) || strings.ContainsFunc(topic, unicode.IsDigit) ||
-			answerHas(topic, "si", "en cas de", "lorsque", "apres", "avant", "a condition", "sauf", "hors", "sans", "uniquement", "seulement")) {
-		// A failed precise lookup must not expose a figure from a neighbouring
-		// scenario as evidence for the requested condition, amount or date.
-		return
-	}
+			answerHas(topic, "si", "en cas de", "lorsque", "apres", "avant", "a condition", "sauf", "hors", "sans", "uniquement", "seulement"))
 	archive := result.Intent == "historique" || asksRetrievalArchive(text)
 	queries := c.retrievalQueries(question, retrievalQuery{question: question, topic: topic, people: people, archive: archive, dates: answerDates(question)})
-	items := c.retrieval.find(c, queries)
+	for i := range queries {
+		switch result.Intent {
+		case "juridique":
+			queries[i].collection = "droit"
+		case "economie":
+			queries[i].collection = "economie"
+		case "breve":
+			queries[i].collection = "breves"
+		case "verification":
+			queries[i].collection = "verifications"
+		}
+	}
+	items, err := c.retrieval.find(c, queries)
+	if err != nil {
+		return err
+	}
 	if len(items) == 0 {
-		return
+		return nil
+	}
+	if preciseProgramme {
+		// A neighbouring measure cannot establish the figure, date or
+		// exception requested. Offer its actual passage as a reading link.
+		for _, item := range items {
+			if item.Person == people[0].ID && item.Version != "" && item.Status != "archive" && len(item.Sources) > 0 {
+				ref := item.Sources[0]
+				result.Links = append(result.Links, answerLink{"Passage connexe · " + item.Title, ref.URL})
+			}
+		}
+		result.Links = uniqueAnswerEntries(result.Links)
+		return nil
 	}
 	*result = newDocumentaryAnswer("recherche")
 	result.Results = items
 	result.describe("partiel", "pieces_connexes", "Ces pièces portent sur les sujets retrouvés. Vérifiez la portée et les conditions de chacune avant d’en tirer une réponse.")
+	return nil
 }
