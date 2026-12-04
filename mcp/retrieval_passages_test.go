@@ -13,6 +13,25 @@ import (
 	"time"
 )
 
+func TestLookupByQuantityPreservesUnitAndSubject(t *testing.T) {
+	var records []record
+	if err := json.Unmarshal([]byte(`[{"id":"ouvrage","title":"Débit de la station","unit":"MWh","claimed":"41.7","observed":"42"},{"id":"autre","title":"Échanges régionaux","unit":"TWh","claimed":"41.7","observed":"41.7"}]`), &records); err != nil {
+		t.Fatal(err)
+	}
+	c := &snapshot{}
+	for _, q := range []struct{ text, want string }{
+		{"Comment vérifier le chiffre de 41,7 MWh ?", "ouvrage"},
+		{"À quoi correspond la valeur 41,7 TWh ?", "autre"},
+		{"Comment vérifier le chiffre de 41,8 MWh ?", ""},
+		{"Vérifier 41,7 MWh de subventions agricoles", ""},
+	} {
+		rows := c.answerVerificationParaphrase(records, q.text)
+		if q.want == "" && len(rows) != 0 || q.want != "" && (len(rows) != 1 || rows[0].str("id") != q.want) {
+			t.Errorf("%s : %v", q.text, rows)
+		}
+	}
+}
+
 func TestNewPassagesReachBothTransportsAndKeepTheirEdition(t *testing.T) {
 	root := fixture(t)
 	dir := filepath.Join(root, "api", "passages")

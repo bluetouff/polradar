@@ -556,7 +556,7 @@ func finalizeAnswer(result documentaryAnswer, format string) (any, bool, error) 
 		if p := item.Passage; p != nil {
 			// Existing clients read resume and sources. Keep that projection
 			// usable while preserving a long excerpt in its dedicated field.
-			if item.Summary == "" && len(p.Text) <= 2000 {
+			if (item.Summary == "" || result.Intent == "recherche" && p.Nature == "donnee-documentee") && len(p.Text) <= 2000 {
 				item.Summary = p.Text
 			}
 			item.Sources = slices.Clone(item.Sources)

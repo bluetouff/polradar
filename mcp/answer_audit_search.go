@@ -67,6 +67,14 @@ func (c *snapshot) answerVerificationParaphrase(rows []record, question string) 
 	for unit := range units {
 		hasUnit = hasUnit || answerHas(query, unit)
 	}
+	// A bare value and unit can identify a published check. Any additional
+	// subject still has to match, so an unrelated claim cannot inherit it.
+	valueOnly := hasUnit && len(queryNumbers) != 0
+	for term := range queryTerms {
+		if !units[term] && !answerHas("quoi verifier verifie verification chiffre valeur nombre correspond mesure designe represente exact exacte", term) {
+			valueOnly = false
+		}
+	}
 	best := 0
 	var selected []record
 	for _, row := range rows {
@@ -86,10 +94,10 @@ func (c *snapshot) answerVerificationParaphrase(rows []record, question string) 
 			}
 		}
 		hasValue := slices.ContainsFunc(values, func(value string) bool { return slices.Contains(queryNumbers, value) })
-		if matches == 0 || matches == 1 && !hasValue {
+		if matches == 0 && !(valueOnly && hasValue) || matches == 1 && !hasValue {
 			continue
 		}
-		score := matches * 2
+		score := 1 + matches*2
 		if candidate := row.str("candidate"); len(people) == 1 && candidate == people[0].ID {
 			score++
 		}
