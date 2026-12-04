@@ -148,7 +148,7 @@ func (c *snapshot) appendRetrievalProgrammeItems(emit func(retrievalItem)) {
 }
 
 func (c *snapshot) selectRetrievalProgrammeFacts(query retrievalQuery, item answerItem, m measure) answerItem {
-	item.Passage = c.measurePassage(item, m, query.topic)
+	c.attachMeasurePassages(&item, m, query.topic)
 	item.Facts = slices.DeleteFunc(slices.Clone(item.Facts), func(fact answerFact) bool {
 		return !query.matchesFactDate(item, fact)
 	})

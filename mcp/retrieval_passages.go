@@ -142,7 +142,24 @@ func (c *snapshot) addPublishedPassages(index *retrievalIndex) error {
 
 // Score the original, untruncated field values. An editorial field is linked to
 // the original only when its attribution was explicitly recorded by the editor.
-func (c *snapshot) measurePassage(item answerItem, m measure, query string) *documentPassage {
+func (c *snapshot) attachMeasurePassages(item *answerItem, m measure, query string) {
+	if item.Version != "" {
+		history := c.history[m.ID]
+		pos := slices.IndexFunc(history, func(v edition) bool { return v.ID == item.Version })
+		if pos < 0 {
+			return
+		}
+		// A cited historical fiche owns its text, field references and qualifiers.
+		if history[pos].Number != m.Revision {
+			m = c.versionMeasure(m, history[pos])
+		}
+	}
+	type scoredPassage struct {
+		passage documentPassage
+		score   int
+	}
+	var candidates []scoredPassage
+
 	terms := tokenSet(retrievalTerms(query))
 	preferred := requestedFicheFields(query)
 	type field struct {
@@ -150,8 +167,6 @@ func (c *snapshot) measurePassage(item answerItem, m measure, query string) *doc
 		value      *string
 	}
 	fields := []field{{"description", "Présentation", &m.Description}, {"beneficiaries", "Bénéficiaires", m.Beneficiaries}, {"timing", "Calendrier", m.Timing}, {"financing", "Financement", m.Financing}}
-	var result *documentPassage
-	best := -1
 	overlap := func(value string) int {
 		score := 0
 		for word := range tokenSet(retrievalTerms(value)) {
@@ -169,15 +184,12 @@ func (c *snapshot) measurePassage(item answerItem, m measure, query string) *doc
 		if slices.ContainsFunc(preferred, func(w measureField) bool { return w.key == f.key }) {
 			score += 5 * (len(terms) + 1)
 		}
-		if score <= best {
-			continue
-		}
 		source := c.measureFieldSource(m, f.key)
 		if source.ID == "" {
-			source = editorialMeasureSource(item)
+			source = editorialMeasureSource(*item)
 			source.Passage = f.label
 		}
-		result, best = &documentPassage{Nature: "texte-editorial", Text: *f.value, Source: source}, score
+		candidates = append(candidates, scoredPassage{documentPassage{Nature: "texte-editorial", Text: *f.value, Source: source}, score})
 	}
 	for _, ref := range m.SourceRefs {
 		if ref.Locator == "" {
@@ -193,13 +205,23 @@ func (c *snapshot) measurePassage(item answerItem, m measure, query string) *doc
 			// A term in the subject of a fact is stronger than the same term
 			// appearing only in an exception for a different group.
 			score := 2*overlap(ref.Fact.Subject+" "+fact.Label) + overlap(value)
-			if score > best {
-				result, best = &documentPassage{Nature: "donnee-documentee", Text: value, Source: s}, score
-			}
+			candidates = append(candidates, scoredPassage{documentPassage{Nature: "donnee-documentee", Text: value, Source: s}, score})
 		}
-		if score := 2 * overlap(ref.Locator); score >= 4 && score > best {
-			result, best = &documentPassage{Nature: "repere-documentaire", Text: ref.Locator, Source: s}, score
+		if score := 2 * overlap(ref.Locator); score >= 4 {
+			candidates = append(candidates, scoredPassage{documentPassage{Nature: "repere-documentaire", Text: ref.Locator, Source: s}, score})
 		}
 	}
-	return result
+	slices.SortStableFunc(candidates, func(a, b scoredPassage) int { return b.score - a.score })
+	for i, candidate := range candidates {
+		// Always retain the best passage. Additional passages must match at least
+		// two terms of the question, or one of its explicitly requested fields.
+		if i != 0 && candidate.score < 4 {
+			break
+		}
+		related := *item
+		related.Passage = &candidate.passage
+		related.Passages = nil
+		related.ExtraPassages = false
+		mergePassages(item, related)
+	}
 }
