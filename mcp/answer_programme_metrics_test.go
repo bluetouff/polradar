@@ -22,6 +22,7 @@ func TestRetrieveDurationFromTheAttributedFiche(t *testing.T) {
 		{"Combien de semaines au minimum pour le prêt de matériel des ateliers ruraux ?", true},
 		{"Combien de temps pour le prêt de matériel des ateliers ruraux ?", true},
 		{"Combien de jours pour le prêt de matériel des ateliers ruraux ?", false},
+		{"Combien de temps par mois pour le prêt de matériel des ateliers ruraux ?", false},
 		{"Quelle durée maximale pour le prêt de matériel des ateliers ruraux ?", false},
 		{"Quel était le délai en 2017 pour les ateliers ruraux ?", false},
 		{"Combien de temps pour le prêt de matériel des ateliers ruraux après une inondation ?", false},
@@ -71,8 +72,8 @@ func TestPublishedProgrammePassagesRetainTheRequestedTerms(t *testing.T) {
 			item := raw.(documentaryAnswer).Results[0]
 			if item.ID != tc.id || item.Version == "" || item.Passage == nil ||
 				!strings.Contains(item.Passage.Text, tc.value) || !slices.ContainsFunc(item.Sources, func(s answerSource) bool {
-					return s.ID == tc.source && s.URL != "" && s.Passage != ""
-				}) {
+				return s.ID == tc.source && s.URL != "" && s.Passage != ""
+			}) {
 				t.Errorf("%s/%s : passage principal %+v, sources %+v", tc.id, format, item.Passage, item.Sources)
 			}
 		}

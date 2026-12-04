@@ -58,9 +58,13 @@ func (c *snapshot) programmeDurationPassage(item answerItem, person candidate, t
 		}
 	}
 	requested := programmeMetricDuration.FindString(topic)
+	periods := programmeMetricPeriod.FindAllString(programmeMetricText(topic), -1)
 	for _, field := range []struct{ key, label, text string }{{"title", "Intitulé", m.Title}, {"description", "Présentation", m.Description}} {
 		for _, sentence := range retrievalSentence.Split(field.text, -1) {
 			text := normalize(sentence)
+			if slices.ContainsFunc(periods, func(period string) bool { return !answerHas(programmeMetricText(text), period) }) {
+				continue
+			}
 			if answerHas(topic, "au minimum", "duree minimale") && !answerHas(text, "au moins", "minimum", "minimale") ||
 				answerHas(topic, "au maximum", "duree maximale") && !answerHas(text, "au plus", "maximum", "maximale") {
 				continue
