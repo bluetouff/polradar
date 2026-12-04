@@ -107,6 +107,25 @@ const registry = [...groups].sort(([a], [b]) => a.localeCompare(b, 'fr'));
       </fieldset>
     )}
   </header>
+  {compact && registry.length > 1 && (
+    <div
+      class="simulator-proposal-tabs"
+      role="tablist"
+      aria-label="Attributions comparées"
+      data-proposal-tabs
+      hidden
+    >
+      {[1, 2].map((number) => (
+        <button
+          type="button"
+          role="tab"
+          id={listId + '-onglet-' + number}
+          aria-selected="false"
+          tabindex="-1"
+        />
+      ))}
+    </div>
+  )}
   {registry.length ? (
     <ul class="simulator-proposal-list" id={listId} role="list">
       {registry.map(([author, proposals], index) => {
@@ -146,18 +165,20 @@ const registry = [...groups].sort(([a], [b]) => a.localeCompare(b, 'fr'));
         return (
           <li class="simulator-proposal" data-proposal-group={index}>
             {compact ? (
-              <details>
-                <summary>
-                  <span>{author}</span>
-                  <span class="simulator-proposal-group-count">
-                    {proposals.length +
-                      (proposals.length === 1
-                        ? ' proposition'
-                        : ' propositions')}
-                  </span>
-                </summary>
-                {items}
-              </details>
+              <div id={listId + '-attribution-' + index} data-proposal-panel>
+                <details>
+                  <summary>
+                    <span>{author}</span>
+                    <span class="simulator-proposal-group-count">
+                      {proposals.length +
+                        (proposals.length === 1
+                          ? ' proposition'
+                          : ' propositions')}
+                    </span>
+                  </summary>
+                  {items}
+                </details>
+              </div>
             ) : (
               <Fragment>
                 <h3>{author}</h3>
@@ -192,9 +213,23 @@ const registry = [...groups].sort(([a], [b]) => a.localeCompare(b, 'fr'));
     const reset = section.querySelector<HTMLButtonElement>(
       '[data-proposal-reset]',
     );
-    const groups = section.querySelectorAll<HTMLElement>(
-      '[data-proposal-group]',
+    const groups = Array.from(
+      section.querySelectorAll<HTMLElement>('[data-proposal-group]'),
+      (element) => ({
+        element,
+        value: element.dataset.proposalGroup ?? '',
+        panel: element.querySelector<HTMLElement>('[data-proposal-panel]'),
+        details: element.querySelector('details'),
+        size: element.querySelectorAll('[data-simulator-position]').length,
+      }),
     );
+    const tabList = section.querySelector<HTMLElement>('[data-proposal-tabs]');
+    const tabs = Array.from(
+      tabList?.querySelectorAll<HTMLButtonElement>('[role="tab"]') ?? [],
+    );
+    const desktop = tabList ? matchMedia('(min-width: 46rem)') : null;
+    let activeAttribution = '';
+
     const update = () => {
       if (comparison) {
         comparison.disabled = filter.value === '';
@@ -208,20 +243,92 @@ const registry = [...groups].sort(([a], [b]) => a.localeCompare(b, 'fr'));
       }
 
       const selected = [filter.value, comparison?.value ?? ''].filter(Boolean);
+      if (!selected.includes(activeAttribution))
+        activeAttribution = selected[0] ?? '';
+
+      const showTabs = desktop?.matches === false && selected.length === 2;
+      const returnFocus =
+        !showTabs && tabList?.contains(document.activeElement);
+      if (tabList) {
+        if (showTabs && tabList.hidden) {
+          const focusedGroup = document.activeElement?.closest<HTMLElement>(
+            '[data-proposal-group]',
+          )?.dataset.proposalGroup;
+          if (focusedGroup && selected.includes(focusedGroup))
+            activeAttribution = focusedGroup;
+        }
+        tabs.forEach((tab, index) => {
+          tab.value = selected[index] ?? '';
+          tab.textContent =
+            (index === 0 ? filter : comparison)?.selectedOptions[0]?.label ??
+            '';
+          const active = showTabs && tab.value === activeAttribution;
+          tab.setAttribute('aria-selected', String(active));
+          tab.tabIndex = active ? 0 : -1;
+          tab.removeAttribute('aria-controls');
+        });
+        tabList.hidden = !showTabs;
+      }
+
       if (reset) reset.hidden = !selected.length;
       let total = 0;
-      for (const group of groups) {
-        group.hidden =
-          selected.length > 0 &&
-          !selected.includes(group.dataset.proposalGroup ?? '');
-        const details = group.querySelector('details');
-        if (details) details.open = selected.length > 0 && !group.hidden;
-        if (!group.hidden)
-          total += group.querySelectorAll('[data-simulator-position]').length;
+      for (const { element, value, panel, details, size } of groups) {
+        const index = selected.indexOf(value);
+        const included = selected.length === 0 || index >= 0;
+        element.hidden = !included || (showTabs && value !== activeAttribution);
+        if (details) details.open = selected.length > 0 && included;
+        if (included) total += size;
+        if (panel) {
+          const tab = showTabs ? tabs[index] : undefined;
+          if (tab) {
+            panel.setAttribute('role', 'tabpanel');
+            panel.setAttribute('aria-labelledby', tab.id);
+            tab.setAttribute('aria-controls', panel.id);
+          } else {
+            panel.removeAttribute('role');
+            panel.removeAttribute('aria-labelledby');
+          }
+        }
       }
-      count.textContent = total + ' proposition' + (total === 1 ? '' : 's');
+      const countLabel = total + ' proposition' + (total === 1 ? '' : 's');
+      if (count.textContent !== countLabel) count.textContent = countLabel;
+      if (returnFocus) {
+        filter.focus({ preventScroll: true });
+        filter.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      }
     };
 
+    const activate = (tab: HTMLButtonElement) => {
+      if (tab.value === activeAttribution) return;
+      const header = controls.closest('header');
+      const tabsArePinned = (header?.getBoundingClientRect().bottom ?? 0) < 0;
+      activeAttribution = tab.value;
+      update();
+      if (header && tabsArePinned) {
+        window.scrollBy({
+          top: header.getBoundingClientRect().bottom,
+          behavior: 'instant',
+        });
+      }
+      tab.focus({ preventScroll: true });
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activate(tab));
+      tab.addEventListener('keydown', (event) => {
+        const destinations: Record<string, number> = {
+          ArrowLeft: (index + tabs.length - 1) % tabs.length,
+          ArrowRight: (index + 1) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1,
+        };
+        if (!Object.hasOwn(destinations, event.key)) return;
+        event.preventDefault();
+        activate(tabs[destinations[event.key]]);
+      });
+    });
+
+    desktop?.addEventListener('change', update);
     filter.addEventListener('change', update);
     comparison?.addEventListener('change', update);
     reset?.addEventListener('click', () => {
@@ -366,6 +473,50 @@ const registry = [...groups].sort(([a], [b]) => a.localeCompare(b, 'fr'));
   }
   .simulator-proposal-comparison .button:not([hidden]) {
     justify-self: start;
+  }
+  .simulator-proposal-tabs:not([hidden]) {
+    position: sticky;
+    z-index: 1;
+    inset-block-start: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.3rem;
+    padding: 0.35rem;
+    border: 1px solid var(--line);
+    border-radius: var(--surface-radius);
+    background: var(--light);
+  }
+  .simulator-proposal-tabs button {
+    position: relative;
+    min-inline-size: 0;
+    min-block-size: var(--target-size);
+    padding: 0.4rem 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.35rem;
+    background: var(--sheet);
+    color: var(--accent);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 680;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  .simulator-proposal-tabs button[aria-selected='true'] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--sheet);
+  }
+  .simulator-proposal-tabs button[aria-selected='true']::after {
+    position: absolute;
+    inset-inline: 0.6rem;
+    inset-block-end: 0.17rem;
+    border-block-end: 2px solid currentColor;
+    content: '';
+  }
+  .simulator-proposal-tabs button:focus-visible {
+    z-index: 1;
+    outline-offset: 2px;
   }
   .simulator-proposals-compact .simulator-proposal-list {
     display: grid;
