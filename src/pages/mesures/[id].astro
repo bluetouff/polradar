@@ -44,14 +44,34 @@ export function getStaticPaths() {
     }));
 }
 const { measure } = Astro.props;
+type MeasureReference = (typeof measure.sourceRefs)[number];
+const sourceHref = (ref: MeasureReference) => {
+  const url = sourceById(ref.sourceId).url;
+  return ref.fragment ? url.split('#')[0] + '#' + ref.fragment : url;
+};
 const linkedBudgets = (budgetIdsByMeasure.get(measure.id) ?? []).map((id) =>
   budgetById.get(id)!,
 );
 const fields = [
-  { label: 'Bénéficiaires', icon: 'people', value: measure.beneficiaries },
-  { label: 'Calendrier annoncé', icon: 'clock', value: measure.timing },
-  { label: 'Financement annoncé', icon: 'euro', value: measure.financing },
-];
+  {
+    key: 'beneficiaries',
+    label: 'Bénéficiaires',
+    icon: 'people',
+    value: measure.beneficiaries,
+  },
+  {
+    key: 'timing',
+    label: 'Calendrier annoncé',
+    icon: 'clock',
+    value: measure.timing,
+  },
+  {
+    key: 'financing',
+    label: 'Financement annoncé',
+    icon: 'euro',
+    value: measure.financing,
+  },
+] as const;
 const unspecified = fields
   .filter((f) => !f.value)
   .map((f) => f.label.toLocaleLowerCase('fr'));
@@ -285,7 +305,21 @@ const related = [
                   <Icon name={f.icon} />
                   {f.label}
                 </dt>
-                <dd>{f.value}</dd>
+                <dd>
+                  {f.value}
+                  {measure.sourceRefs
+                    .filter((ref) => ref.fields?.includes(f.key))
+                    .map((ref) => (
+                      <p>
+                        <a href={sourceHref(ref)}>
+                          {sourceById(ref.sourceId).title}
+                          {ref.fragment?.startsWith('page=')
+                            ? ' · p. ' + ref.fragment.slice(5)
+                            : ''}
+                        </a>
+                      </p>
+                    ))}
+                </dd>
               </div>
             ))}
         </dl>
@@ -305,11 +339,7 @@ const related = [
             return (
               <li>
                 <a
-                  href={
-                    ref.fragment
-                      ? source.url.split('#')[0] + '#' + ref.fragment
-                      : source.url
-                  }
+                  href={sourceHref(ref)}
                   target="_blank"
                   rel="noopener noreferrer"
                 >

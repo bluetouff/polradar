@@ -1,7 +1,9 @@
 package main
 
 import (
+	"cmp"
 	"regexp"
+	"slices"
 	"strings"
 	"unicode/utf8"
 )
@@ -12,6 +14,7 @@ var (
 )
 
 type measureField struct {
+	key   string
 	label string
 	value func(measure) *string
 }
@@ -35,9 +38,9 @@ func requestedFicheFields(request string) []measureField {
 	text := normalize(request)
 	var fields []measureField
 	if answerHas(text, "beneficiaire", "beneficiaires", "public vise", "publics vises", "qui est concerne", "qui sont concernes") {
-		fields = append(fields, measureField{"Bénéficiaires", func(m measure) *string { return m.Beneficiaries }})
+		fields = append(fields, measureField{"beneficiaries", "Bénéficiaires", func(m measure) *string { return m.Beneficiaries }})
 	} else if answerHas(text, "priorite", "priorites") {
-		fields = append(fields, measureField{"Bénéficiaires", func(m measure) *string {
+		fields = append(fields, measureField{"beneficiaries", "Bénéficiaires", func(m measure) *string {
 			// A list of beneficiaries does not establish an order of priority.
 			if m.Beneficiaries != nil && answerHas(normalize(*m.Beneficiaries), "en priorite", "prioritaire", "prioritaires", "en premier") {
 				return m.Beneficiaries
@@ -46,10 +49,10 @@ func requestedFicheFields(request string) []measureField {
 		}})
 	}
 	if answerHas(text, "echeance", "echeances", "calendrier", "date de mise en oeuvre", "delai de mise en oeuvre") {
-		fields = append(fields, measureField{"Calendrier annoncé", func(m measure) *string { return m.Timing }})
+		fields = append(fields, measureField{"timing", "Calendrier annoncé", func(m measure) *string { return m.Timing }})
 	}
 	if answerHas(text, "financement", "financements", "financee", "finance", "financer") {
-		fields = append(fields, measureField{"Financement annoncé", func(m measure) *string { return m.Financing }})
+		fields = append(fields, measureField{"financing", "Financement annoncé", func(m measure) *string { return m.Financing }})
 	}
 	return fields
 }
@@ -138,13 +141,24 @@ func (c *snapshot) answerFieldsFromMeasure(result *documentaryAnswer, m measure,
 		return
 	}
 
-	// These editorial fields belong to the whole fiche. The corpus does not
-	// assign each one to a specific passage among its original references.
-	facts, missing := editorialMeasureFacts(m, item, fields)
-	if len(facts) != 0 {
-		item.Sources = item.Sources[:min(len(item.Sources), answerSourceLimit-1)]
-		item.addSource(editorialMeasureSource(item))
-		item.Facts = facts
+	// Reserve room for the references supporting the requested fields.
+	supplements := item.Sources
+	item.Sources = nil
+	missing := c.addEditorialMeasureFacts(&item, m, fields)
+	support := item.Sources
+	item.Sources = nil
+	spare := answerSourceLimit - len(support)
+	for _, s := range supplements {
+		if !slices.Contains(support, s) {
+			if spare == 0 {
+				continue
+			}
+			spare--
+		}
+		item.addSource(s)
+	}
+	for _, s := range support {
+		item.addSource(s)
 	}
 	result.Results = append(result.Results, item)
 	result.finish(1, "Les champs demandés reprennent le texte de la fiche et ses références.")
@@ -160,8 +174,7 @@ func editorialMeasureSource(item answerItem) answerSource {
 	}
 }
 
-func editorialMeasureFacts(m measure, item answerItem, fields []measureField) ([]answerFact, []string) {
-	var facts []answerFact
+func (c *snapshot) addEditorialMeasureFacts(item *answerItem, m measure, fields []measureField) []string {
 	var missing []string
 	for _, field := range fields {
 		value := field.value(m)
@@ -169,7 +182,34 @@ func editorialMeasureFacts(m measure, item answerItem, fields []measureField) ([
 			missing = append(missing, field.label)
 			continue
 		}
-		facts = append(facts, answerFact{Label: field.label, Value: *value, SourceID: editorialMeasureSource(item).ID})
+		// Older fiches attribute the text to the fiche itself. A specific
+		// original passage is eligible only when the editor marked this field.
+		var source answerSource
+		var anchored bool
+		for _, ref := range m.SourceRefs {
+			if !slices.Contains(ref.Fields, field.key) || strings.TrimSpace(ref.Locator) == "" {
+				continue
+			}
+			s := c.answerCitation(ref)
+			hasAnchor := ref.Fragment != ""
+			if s.ID == "" || s.URL == "" || s.Document == "" {
+				continue
+			}
+			order := cmp.Or(strings.Compare(s.URL, source.URL), strings.Compare(s.Passage, source.Passage), strings.Compare(s.ID, source.ID))
+			if source.URL == "" || hasAnchor && !anchored || hasAnchor == anchored && order < 0 {
+				source, anchored = s, hasAnchor
+			}
+		}
+		if source.ID == "" {
+			source = editorialMeasureSource(*item)
+		}
+		fact := answerFact{Label: field.label, Value: *value, SourceID: source.ID, URLSource: source.URL}
+		if len(item.Facts) < answerFactLimit && !slices.Contains(item.Facts, fact) {
+			item.addSource(source)
+			if slices.Contains(item.Sources, source) {
+				item.Facts = append(item.Facts, fact)
+			}
+		}
 	}
-	return facts, missing
+	return missing
 }

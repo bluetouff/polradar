@@ -224,7 +224,7 @@ func (c *snapshot) bindCompiledRetrievalItem(entry *retrievalItem) bool {
 			item.Facts = slices.DeleteFunc(item.Facts, func(fact answerFact) bool {
 				return answerFactURL(fact, item.Sources) == ""
 			})
-			return selectRetrievalProgrammeFacts(query, item, m)
+			return c.selectRetrievalProgrammeFacts(query, item, m)
 		}
 	case "question":
 		id, ok := strings.CutPrefix(entry.item.ID, "question:")

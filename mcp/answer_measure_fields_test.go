@@ -10,6 +10,32 @@ import (
 const classPrioritiesQuestion = "Dans la fiche de Jean-Luc Mélenchon sur les effectifs par classe, quelles sont les deux priorités indiquées pour la réduction du nombre d’élèves par classe ? Donne une valeur pour chacune."
 const classPrioritiesValue = "Les élèves, en priorité en maternelle et dans les réseaux d’éducation prioritaire."
 
+func TestMeasureFieldsUseOnlyTheirAssignedOriginalPassage(t *testing.T) {
+	store := &store{root: fixture(t)}
+	c, err := store.load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	m := c.Measures[0]
+	people, deadline := "Locataires sous le plafond indiqué.", "Fin 2030."
+	m.Beneficiaries, m.Timing = &people, &deadline
+	m.SourceRefs = []reference{
+		{SourceID: "source", Locator: "Texte général", Fragment: "page=1"},
+		{SourceID: "source", Locator: "Annexe des bénéficiaires", Fields: []string{"beneficiaries"}},
+		{SourceID: "source", Locator: "Bénéficiaires, page 5", Fragment: "page=5", Fields: []string{"beneficiaries"}},
+	}
+	for range 2 {
+		c.Measures[0] = m
+		h := handler(store, openUsage(t.TempDir(), time.Now()))
+		result := answerThroughTransports(t, h, "Dans la fiche « Étude de cas », quels sont les bénéficiaires et le calendrier ?", c.commit)
+		expectComparisonFields(t, result.Data, map[string]any{
+			"/resultats/0/chiffres/0/valeur": people, "/resultats/0/chiffres/0/urlSource": "https://example.org/programme#page=5",
+			"/resultats/0/chiffres/1/valeur": deadline, "/resultats/0/chiffres/1/sourceId": "polradar-fiche:mesure",
+		})
+		slices.Reverse(m.SourceRefs)
+	}
+}
+
 func TestPublishedSourcedCampaignProposals(t *testing.T) {
 	data := publishedStore(t)
 	c, err := data.load()

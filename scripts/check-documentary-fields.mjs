@@ -88,11 +88,20 @@ export function auditDocumentaryFields(measures, sources, excerpts) {
     fichesExaminees: measures.length,
     faitsStructures: 0,
     extraitsRelus: 0,
+    couverture: Object.fromEntries(
+      ['beneficiaries', 'timing', 'financing', 'metrics', 'amounts'].map(
+        (field) => [field, { renseignes: 0, avecRepereSource: 0 }],
+      ),
+    ),
     propositions: [],
     aArbitrer: [],
   };
-  function record(fiche, field, value, context, subject, proof) {
-    if (!proof || absence.test(value) || !isUnfilled(fiche, field, value))
+  function record(fiche, field, claim, proof) {
+    if (
+      !proof ||
+      absence.test(claim.texte) ||
+      !isUnfilled(fiche, field, claim.texte)
+    )
       return;
     const key = JSON.stringify([fiche.id, fiche.revision, field]);
     if (!files.has(key)) {
@@ -105,12 +114,16 @@ export function auditDocumentaryFields(measures, sources, excerpts) {
     }
     const { valeurs } = files.get(key);
     // Keep distinct qualifiers separate before requesting a review.
-    const reading = JSON.stringify([
-      textKey(value),
-      textKey(context),
-      textKey(subject),
-    ]);
-    const claim = { texte: value, contexte: context, sujet: subject };
+    const reading = JSON.stringify(
+      [
+        claim.texte,
+        claim.contexte,
+        claim.sujet,
+        claim.unite,
+        claim.periode,
+        claim.condition,
+      ].map(textKey),
+    );
     if (!valeurs.has(reading))
       valeurs.set(reading, { claim, sources: new Map() });
     const entry = valeurs.get(reading);
@@ -120,6 +133,30 @@ export function auditDocumentaryFields(measures, sources, excerpts) {
   }
 
   for (const fiche of measures) {
+    for (const [field, counts] of Object.entries(report.couverture)) {
+      const value = fiche[field];
+      if (Array.isArray(value)) {
+        if (!value.length) continue;
+        // The entire quantitative field is traceable when every value identifies
+        // one passage. Multiple repères in the same document are ambiguous.
+        if (
+          value.every(({ sourceId }) => {
+            const passages = new Set(
+              fiche.sourceRefs
+                .filter((ref) => ref.sourceId === sourceId)
+                .map((ref) => JSON.stringify([ref.locator, ref.fragment])),
+            );
+            return passages.size === 1;
+          })
+        )
+          counts.avecRepereSource++;
+      } else {
+        if (!value?.trim()) continue;
+        if (fiche.sourceRefs.some((ref) => ref.fields?.includes(field)))
+          counts.avecRepereSource++;
+      }
+      counts.renseignes++;
+    }
     for (const reference of fiche.sourceRefs) {
       const { fact } = reference;
       if (!fact) continue;
@@ -133,7 +170,19 @@ export function auditDocumentaryFields(measures, sources, excerpts) {
         reference,
         'fait-structure',
       );
-      record(fiche, field, fact.value, fact.basis ?? null, fact.subject, proof);
+      record(
+        fiche,
+        field,
+        {
+          texte: fact.value,
+          contexte: fact.basis ?? null,
+          sujet: fact.subject,
+          unite: fact.unit ?? null,
+          periode: fact.period ?? null,
+          condition: fact.condition ?? null,
+        },
+        proof,
+      );
     }
   }
   if (excerpts !== undefined) {
@@ -155,10 +204,22 @@ export function auditDocumentaryFields(measures, sources, excerpts) {
       if (!proof)
         throw Error(`Adresse publique invalide · ${row.reference.sourceId}`);
       report.extraitsRelus++;
-      record(fiche, row.champ, row.extrait, null, null, {
-        ...proof,
-        reluLe: row.reluLe,
-      });
+      record(
+        fiche,
+        row.champ,
+        {
+          texte: row.extrait,
+          contexte: null,
+          sujet: null,
+          unite: null,
+          periode: null,
+          condition: null,
+        },
+        {
+          ...proof,
+          reluLe: row.reluLe,
+        },
+      );
     }
   }
   for (const key of [...files.keys()].sort()) {
