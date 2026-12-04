@@ -405,6 +405,12 @@ func (c *snapshot) answerContext(ctx context.Context, a answerArgs) (any, bool, 
 			return finalizeAnswer(result, a.Format)
 		}
 	}
+	if result, handled, err := c.scopedProgrammeParts(ctx, a); handled || err != nil {
+		if err != nil {
+			return nil, false, err
+		}
+		return finalizeAnswer(result, a.Format)
+	}
 	if result, handled, err := c.answerAsOf(a, text); handled || err != nil {
 		if err != nil {
 			return nil, false, err
@@ -433,6 +439,27 @@ func (c *snapshot) answerContext(ctx context.Context, a answerArgs) (any, bool, 
 		}
 	}
 	intent := answerIntent(intentText, people, ballot)
+	if a.Constraints == nil && (intent == "proposition" || intent == "source" || intent == "verification" || intent == "juridique" || intent == "economie") {
+		if len(people) == 1 {
+			if answer, ok, err := c.attributedVerification(a.Question, topic, people[0]); ok || err != nil {
+				if err != nil {
+					return nil, false, err
+				}
+				return finalizeAnswer(answer, a.Format)
+			}
+			if answer, ok := c.archivedRemuneration(people[0], topic); ok {
+				return finalizeAnswer(answer, a.Format)
+			}
+			topic = c.editionStatus(topic)
+		} else if len(people) == 0 {
+			if answer, ok, err := c.lawTransition(a.Question, topic); ok || err != nil {
+				if err != nil {
+					return nil, false, err
+				}
+				return finalizeAnswer(answer, a.Format)
+			}
+		}
+	}
 	plannedVote := ""
 	if intent == "scrutin" && len(people) == 1 && people[0].WithdrawnOn == "" {
 		plannedVote = plannedVoteKeyword(a.Question, text, ballot)
@@ -567,7 +594,12 @@ func (c *snapshot) answerContext(ctx context.Context, a answerArgs) (any, bool, 
 	}
 	c.answerOfficialVerification(&result, a.Question, intentText, people)
 	if result.Intent == "proposition" && result.State == "sans-resultat" {
-		c.answerReviewedProgrammeGap(&result, topic, people)
+		if len(people) == 1 {
+			c.documentedQuantityGap(&result, people[0], a.Question, topic)
+		}
+		if result.Absence == nil {
+			c.answerReviewedProgrammeGap(&result, topic, people)
+		}
 	}
 	if err := c.recoverDocumentaryPiecesContext(ctx, &result, a.Question, people); err != nil {
 		return nil, false, err

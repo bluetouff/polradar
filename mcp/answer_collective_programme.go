@@ -122,6 +122,22 @@ func collectiveActSelection(author, document, subject string) collectiveProgramm
 	return collectiveProgramme{author: author, subject: strings.Join(terms, " "), document: document}
 }
 
+// A joint publication can be the explicit frame of a question, as well as
+// its grammatical subject. Keep both signatories and the documented edition.
+var frontedJointProgramme = regexp.MustCompile(`^(?:dans|selon|d apres) (?:le|l) (?:projet|programme|accord) commun (?:de |entre )?` + coalitionJointNames + ` (.+)$`)
+var jointQuestionFraming = wordSet("quel quelle quels quelles corps categorie organisme texte veut contraire indique precise selon indiquez associe chaque dont lequel laquelle")
+
+func frontedCollectiveQuestion(topic string) (collectiveProgramme, bool) {
+	if match := frontedJointProgramme.FindStringSubmatch(topic); match != nil {
+		terms := strings.Fields(programmeWords(match[1]))
+		terms = slices.DeleteFunc(terms, func(t string) bool { return jointQuestionFraming[t] })
+		if len(terms) > 0 {
+			return collectiveProgramme{author: coalitionAuthor, subject: strings.Join(terms, " "), document: "projet de protocole d accord"}, true
+		}
+	}
+	return collectiveProgrammeQuestion(topic)
+}
+
 func collectiveProgrammeQuestion(topic string) (collectiveProgramme, bool) {
 	if match := collectiveCoalitionProject.FindStringSubmatch(topic); match != nil {
 		return collectiveProgramme{

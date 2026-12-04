@@ -1058,7 +1058,7 @@ func verificationAnswerItem(row record, page string, observedOnly bool) answerIt
 	}
 	if len(item.Sources) == 2 {
 		if value := row.str("claimed"); value != "" && !observedOnly {
-			item.Facts = append(item.Facts, answerFact{Label: "Valeur déclarée", Value: value, Unit: row.str("unit"), Period: row.str("period"), SourceID: id + "-statement"})
+			item.Facts = append(item.Facts, declaredVerificationFact(row, value))
 		}
 		if value := row.str("observed"); value != "" {
 			item.Facts = append(item.Facts, answerFact{Label: "Valeur publiée", Value: value, Unit: row.str("unit"), Period: row.str("period"), SourceID: id + "-reference"})

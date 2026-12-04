@@ -185,7 +185,7 @@ func toolOutput(name string) map[string]any {
 		props["resultats"].MaxItems = jsonschema.Ptr(answerBundleItems)
 		props["volets"].MaxItems = jsonschema.Ptr(answerBundleParts)
 		part := props["volets"].Items.Properties
-		part["volet"].Enum = []any{"proposition", "scrutin", "juridique", "financement"}
+		part["volet"].Enum = []any{"candidature", "proposition", "scrutin", "juridique", "financement"}
 		part["candidatures"].MaxItems = jsonschema.Ptr(answerComparisonLimit)
 		part["indicesResultats"].MaxItems = jsonschema.Ptr(answerBundleItems)
 		part["indicesResultats"].Items.Minimum = jsonschema.Ptr(0.0)

@@ -100,7 +100,6 @@ const answerFilterId = {
   pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$',
 };
 const schemas = {
-
   MethodeComparativeSondages: object({
     fenetreJours: { ...count, minimum: 1, maximum: 366 },
     ponderation: str,
@@ -324,7 +323,13 @@ const schemas = {
     {
       volet: {
         ...str,
-        enum: ['proposition', 'scrutin', 'juridique', 'financement'],
+        enum: [
+          'candidature',
+          'proposition',
+          'scrutin',
+          'juridique',
+          'financement',
+        ],
       },
       etat: ref('EtatDocumentaire'),
       motif: str,

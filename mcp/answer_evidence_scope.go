@@ -1,0 +1,234 @@
+package main
+
+import (
+	"context"
+	"net/url"
+	"regexp"
+	"slices"
+	"strings"
+)
+
+var (
+	unspecifiedQuantity   = regexp.MustCompile(`\b(?:ne (?:chiffre|quantifie) pas (?:le|ce|son) (seuil|montant|cout|taux|plafond)|(?:le |ce |son )(seuil|montant|cout|taux|plafond) (?:n est pas chiffre|reste non chiffre))\b`)
+	quantitativeThreshold = regexp.MustCompile(`\b(?:seuil|minim(?:um|al|ale)|plancher|quorum)\b`)
+	currentEditionPrefix  = regexp.MustCompile(`^(?:dans |selon |pour )?l edition (?:de polradar )?du (` + answerAsOfCalendar + `) `)
+	wageFactor            = regexp.MustCompile(`\b(?:payer|paye[er]?s?|payant|remunerer|remunere[er]?s?|remunerant) (double|triple)\b`)
+)
+
+// Rank by subject before inspecting whether a fiche contains the desired
+// answer. A weaker document cannot win simply because it has a number.
+func (c *snapshot) uniquePersonMeasure(person candidate, topic string, archives bool) (measure, bool) {
+	terms := tokenSet(retrievalTerms(topic))
+	best := 0
+	titles := map[string]int{}
+	var selected measure
+	for _, index := range c.searchIndex.candidates[person.ID] {
+		m := c.Measures[index]
+		if archives {
+			if m.DisplayAuthor != person.Name || (m.Scope != "archive" && (person.WithdrawnOn == "" || m.Scope != "campagne")) {
+				continue
+			}
+		} else if !programmeAuthorMatches(m, person, "personnel") {
+			continue
+		}
+		score := 0
+		for term := range tokenSet(retrievalTerms(m.Title)) {
+			if programmePassageTerm(terms, term) {
+				score++
+			}
+		}
+		if score < 2 {
+			continue
+		}
+		titles[normalize(m.Title)]++
+		context := m.Description
+		if len(m.SourceRefs) == 1 {
+			context += " " + m.SourceRefs[0].Locator
+		}
+		overlap := 0
+		for term := range tokenSet(retrievalTerms(context)) {
+			if programmePassageTerm(terms, term) {
+				overlap++
+			}
+		}
+		score = 2*score + overlap
+		if score < best {
+			continue
+		}
+		if score == best {
+			selected = measure{}
+			continue
+		}
+		best, selected = score, m
+	}
+	return selected, selected.ID != "" && titles[normalize(selected.Title)] == 1
+}
+
+// Both the subject and the uniquely attributed passage must match. A failed
+// search or a blank field is never evidence that a document omits a number.
+func (c *snapshot) documentedQuantityGap(result *documentaryAnswer, person candidate, question, topic string) {
+	if result.State != "sans-resultat" || len(result.Results) != 0 || result.Absence != nil || person.WithdrawnOn != "" ||
+		!answerHas(topic, "combien", "quel seuil", "quel montant", "quel plafond", "quel taux", "quel cout", "est il chiffre", "est elle chiffree") ||
+		len(answerDates(question)) != 0 || answerYear.MatchString(question) || asksRetrievalArchive(topic) ||
+		answerHas(topic, "parti", "coalition", "autre", "sauf", "uniquement", "si", "en cas de", "a condition", "contre budget") {
+		return
+	}
+	selected, ok := c.uniquePersonMeasure(person, topic, false)
+	if !ok || len(selected.SourceRefs) != 1 || selected.SourceRefs[0].Fact != nil || len(selected.Metrics)+len(selected.Amounts) > 0 {
+		return
+	}
+	matches := unspecifiedQuantity.FindAllStringSubmatch(normalize(selected.Description), 2)
+	if len(matches) != 1 {
+		return
+	}
+	dimension := matches[0][1] + matches[0][2]
+	if !answerHas(topic, dimension) && !(dimension == "seuil" && quantitativeThreshold.MatchString(topic)) {
+		return
+	}
+	source := c.answerCitation(selected.SourceRefs[0])
+	if source.URL == "" || source.Passage == "" {
+		return
+	}
+	labels := map[string]string{"seuil": "Seuil", "montant": "Montant", "cout": "Coût", "taux": "Taux", "plafond": "Plafond"}
+	result.citeAbsence("document", labels[dimension]+" non chiffré", source.URL)
+	result.Coverage.URL = measureURL(selected.ID, selected.Revision)
+	result.Links = append(result.Links, answerLink{source.Document, source.URL})
+	result.describe("sans-resultat", "precision_absente_du_document", selected.Description)
+}
+
+// A text fragment records the words selected in the cited original. Derive a
+// multiplier only when those words and the editorial title agree.
+func archivedPayFactor(title string, ref reference) string {
+	raw, ok := strings.CutPrefix(ref.Fragment, ":~:text=")
+	if !ok || strings.ContainsAny(raw, ",&") {
+		return ""
+	}
+	passage, err := url.PathUnescape(raw)
+	if err != nil {
+		return ""
+	}
+	a, b := wageFactor.FindAllStringSubmatch(normalize(title), -1), wageFactor.FindAllStringSubmatch(normalize(passage), -1)
+	if len(a) != 1 || len(b) != 1 || a[0][1] != b[0][1] ||
+		answerHas(normalize(title+" "+passage), "ne", "pas", "sans", "jamais", "au lieu de", "ni", "sauf", "hypothese", "pourrait", "pourraient") {
+		return ""
+	}
+	if a[0][1] == "double" {
+		return "2"
+	}
+	return "3"
+}
+
+func (c *snapshot) archivedRemuneration(person candidate, topic string) (documentaryAnswer, bool) {
+	if !asksRetrievalArchive(topic) && !answerHas(topic, "archivee", "archivees", "archive", "archives") ||
+		!answerHas(topic, "multiplicateur", "facteur", "combien de fois", "coefficient") ||
+		!answerHas(topic, "remuneration", "salaire", "paie", "payer", "paye", "payees") {
+		return documentaryAnswer{}, false
+	}
+	m, ok := c.uniquePersonMeasure(person, topic, true)
+	if !ok || len(m.SourceRefs) != 1 {
+		return documentaryAnswer{}, false
+	}
+	ref := m.SourceRefs[0]
+	value := archivedPayFactor(m.Title, ref)
+	source := c.answerCitation(ref)
+	if value == "" || source.Passage == "" || source.URL == "" {
+		return documentaryAnswer{}, false
+	}
+	hit := c.measureAnswer(m)
+	hit.Facts = []answerFact{{Label: "Multiplicateur de rémunération", Value: value, Unit: "fois", Basis: m.Title, Condition: m.Description, SourceID: source.ID, SourcePassage: source.Passage, URLSource: source.URL}}
+	result := newDocumentaryAnswer("proposition")
+	result.Results = append(result.Results, hit)
+	result.Coverage.Scope = "Propositions archivées du dossier " + person.Name
+	result.finish(1, "Le multiplicateur figure dans le passage cité de la proposition archivée.")
+	return result, true
+}
+
+// Keep separately named authors and the date of the edition in their own
+// clauses. Only a possessive can carry the first candidate into an archive.
+func (c *snapshot) scopedProgrammeParts(ctx context.Context, a answerArgs) (documentaryAnswer, bool, error) {
+	parts := strings.Split(strings.TrimSuffix(strings.TrimSpace(a.Question), "?"), "?")
+	if len(parts) != 2 || a.Constraints != nil {
+		return documentaryAnswer{}, false, nil
+	}
+	first, second := strings.TrimSpace(parts[0]), strings.TrimSpace(parts[1])
+	people, topic := c.answerCandidates(normalize(first))
+	if len(people) != 1 {
+		return documentaryAnswer{}, false, nil
+	}
+	names, tail := c.answerCandidates(normalize(second))
+	if len(names) != 0 {
+		return documentaryAnswer{}, false, nil
+	}
+	var left, right documentaryAnswer
+	var rightPeople []candidate
+	if status := c.editionStatus(topic); asksCandidateStatus(status) {
+		if !answerHas(tail, "sa proposition", "son programme", "sa mesure") {
+			return documentaryAnswer{}, false, nil
+		}
+		var ok bool
+		if right, ok = c.archivedRemuneration(people[0], tail); !ok {
+			return documentaryAnswer{}, false, nil
+		}
+		left = newDocumentaryAnswer("candidature")
+		c.answerCandidateProfile(&left, people[0], status)
+		rightPeople = people
+	} else {
+		q, ok := frontedCollectiveQuestion(tail)
+		if !ok || q.author == "" || q.subject == "" || c.collectiveProgrammeHasNamedCandidate(second) {
+			return documentaryAnswer{}, false, nil
+		}
+		right = newDocumentaryAnswer("proposition")
+		if err := c.answerCollectiveProgramme(&right, second, q); err != nil {
+			return documentaryAnswer{}, true, err
+		}
+		if len(right.Results) == 0 {
+			return documentaryAnswer{}, false, nil
+		}
+		sub := a
+		sub.Question = first
+		sub.Format = ""
+		value, _, err := c.answerContext(ctx, sub)
+		if err != nil {
+			return documentaryAnswer{}, true, err
+		}
+		left = value.(documentaryAnswer)
+		if left.Intent == "recherche" {
+			measures := slices.DeleteFunc(slices.Clone(left.Results), func(item answerItem) bool {
+				n, ok := c.byID[item.ID]
+				return !ok || c.Measures[n].Candidate != people[0].ID || !programmeAuthorMatches(c.Measures[n], people[0], "personnel") || len(item.Sources) == 0
+			})
+			if len(measures) != 1 {
+				return documentaryAnswer{}, false, nil
+			}
+			left.Results = measures
+			left.Intent = "proposition"
+			left.Coverage.Total = new(int)
+			*left.Coverage.Total = 1
+		}
+		for i := range right.Results {
+			item := &right.Results[i]
+			if n, ok := c.byID[item.ID]; ok {
+				c.attachMeasurePassages(item, c.Measures[n], tail)
+			}
+		}
+		if err := c.answerLocatedPassages(ctx, &right, tail); err != nil {
+			return documentaryAnswer{}, true, err
+		}
+		if len(left.Results) == 0 || left.Intent != "proposition" && left.Intent != "source" {
+			return documentaryAnswer{}, false, nil
+		}
+	}
+	result := newDocumentaryAnswer("dossier")
+	result.Coverage.Limit = answerBundleItems
+	result.appendBundlePart(bundleClause{kind: left.Intent, people: people}, left)
+	result.appendBundlePart(bundleClause{kind: right.Intent, people: rightPeople}, right)
+	result.finishBundle()
+	return result, true, nil
+}
+
+func (c *snapshot) editionStatus(topic string) string {
+	if m := currentEditionPrefix.FindStringSubmatch(topic); m != nil && documentaryDayValue(m[1]) == c.Meta.Edition {
+		return strings.TrimSpace(topic[len(m[0]):])
+	}
+	return topic
+}
