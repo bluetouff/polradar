@@ -7,9 +7,12 @@ interface Props {
   id: string;
   heading: string;
   positions: { measure: string; detail?: string; calculated?: boolean }[];
+  compact?: boolean;
 }
 
-const { id, heading, positions } = Astro.props;
+const { id, heading, positions, compact = false } = Astro.props;
+const listId = id + '-liste';
+const ProposalTitle = compact ? 'h3' : 'h4';
 const groups = new Map<
   string,
   {
@@ -40,7 +43,10 @@ const registry = [...groups].sort(([a], [b]) => a.localeCompare(b, 'fr'));
 ---
 
 <section
-  class="simulator-proposals"
+  class:list={[
+    'simulator-proposals',
+    { 'simulator-proposals-compact': compact },
+  ]}
   aria-labelledby={id}
   data-simulator-proposals
 >
@@ -53,10 +59,10 @@ const registry = [...groups].sort(([a], [b]) => a.localeCompare(b, 'fr'));
         {positions.length} proposition{positions.length === 1 ? '' : 's'}
       </p>
     </div>
-    {registry.length > 1 && (
+    {registry.length > 1 && !compact && (
       <label class="simulator-proposal-filter" hidden>
         Filtrer par attribution
-        <select data-proposal-filter aria-controls={id + '-liste'}>
+        <select data-proposal-filter aria-controls={listId}>
           <option value="">Toutes les attributions</option>
           {registry.map(([author], index) => (
             <option value={index}>{author}</option>
@@ -64,18 +70,53 @@ const registry = [...groups].sort(([a], [b]) => a.localeCompare(b, 'fr'));
         </select>
       </label>
     )}
+    {registry.length > 1 && compact && (
+      <fieldset
+        class="simulator-proposal-comparison"
+        data-proposal-controls
+        hidden
+      >
+        <legend>Comparer les propositions par attribution</legend>
+        <label class="simulator-proposal-filter">
+          Première attribution
+          <select data-proposal-filter aria-controls={listId}>
+            <option value="">Toutes les attributions</option>
+            {registry.map(([author], index) => (
+              <option value={index}>{author}</option>
+            ))}
+          </select>
+        </label>
+        <label class="simulator-proposal-filter">
+          Deuxième attribution (facultative)
+          <select data-proposal-compare aria-controls={listId} disabled>
+            <option value="">Aucune</option>
+            {registry.map(([author], index) => (
+              <option value={index}>{author}</option>
+            ))}
+          </select>
+        </label>
+        <button
+          type="button"
+          class="button"
+          data-proposal-reset
+          aria-controls={listId}
+          hidden
+        >
+          Afficher toutes les attributions
+        </button>
+      </fieldset>
+    )}
   </header>
   {registry.length ? (
-    <ul class="simulator-proposal-list" id={id + '-liste'} role="list">
-      {registry.map(([author, proposals], index) => (
-        <li class="simulator-proposal" data-proposal-group={index}>
-          <h3>{author}</h3>
+    <ul class="simulator-proposal-list" id={listId} role="list">
+      {registry.map(([author, proposals], index) => {
+        const items = (
           <ul class="simulator-proposal-items" role="list">
             {proposals.map((proposal) => (
               <li class="simulator-proposal-detail" data-simulator-position>
-                <h4>
+                <ProposalTitle>
                   <a href={'/mesures/' + proposal.id + '/'}>{proposal.title}</a>
-                </h4>
+                </ProposalTitle>
                 <p>{proposal.detail}</p>
                 <p class="simulator-proposal-scope">
                   <span>
@@ -101,8 +142,31 @@ const registry = [...groups].sort(([a], [b]) => a.localeCompare(b, 'fr'));
               </li>
             ))}
           </ul>
-        </li>
-      ))}
+        );
+        return (
+          <li class="simulator-proposal" data-proposal-group={index}>
+            {compact ? (
+              <details>
+                <summary>
+                  <span>{author}</span>
+                  <span class="simulator-proposal-group-count">
+                    {proposals.length +
+                      (proposals.length === 1
+                        ? ' proposition'
+                        : ' propositions')}
+                  </span>
+                </summary>
+                {items}
+              </details>
+            ) : (
+              <Fragment>
+                <h3>{author}</h3>
+                {items}
+              </Fragment>
+            )}
+          </li>
+        );
+      })}
     </ul>
   ) : (
     <p>Aucune proposition reliée à ce cas dans le corpus.</p>
@@ -119,14 +183,39 @@ const registry = [...groups].sort(([a], [b]) => a.localeCompare(b, 'fr'));
     const count = section.querySelector('[data-proposal-count]');
     if (!filter?.parentElement || !count) continue;
 
+    const controls =
+      section.querySelector<HTMLElement>('[data-proposal-controls]') ??
+      filter.parentElement;
+    const comparison = section.querySelector<HTMLSelectElement>(
+      '[data-proposal-compare]',
+    );
+    const reset = section.querySelector<HTMLButtonElement>(
+      '[data-proposal-reset]',
+    );
     const groups = section.querySelectorAll<HTMLElement>(
       '[data-proposal-group]',
     );
     const update = () => {
+      if (comparison) {
+        comparison.disabled = filter.value === '';
+        if (comparison.disabled || comparison.value === filter.value)
+          comparison.value = '';
+        for (const option of comparison.options) {
+          option.disabled =
+            option.value !== '' && option.value === filter.value;
+        }
+        section.toggleAttribute('data-comparing', comparison.value !== '');
+      }
+
+      const selected = [filter.value, comparison?.value ?? ''].filter(Boolean);
+      if (reset) reset.hidden = !selected.length;
       let total = 0;
       for (const group of groups) {
         group.hidden =
-          filter.value !== '' && group.dataset.proposalGroup !== filter.value;
+          selected.length > 0 &&
+          !selected.includes(group.dataset.proposalGroup ?? '');
+        const details = group.querySelector('details');
+        if (details) details.open = selected.length > 0 && !group.hidden;
         if (!group.hidden)
           total += group.querySelectorAll('[data-simulator-position]').length;
       }
@@ -134,8 +223,14 @@ const registry = [...groups].sort(([a], [b]) => a.localeCompare(b, 'fr'));
     };
 
     filter.addEventListener('change', update);
+    comparison?.addEventListener('change', update);
+    reset?.addEventListener('click', () => {
+      filter.value = '';
+      update();
+      filter.focus();
+    });
     update();
-    filter.parentElement.hidden = false;
+    controls.hidden = false;
   }
 </script>
 
@@ -194,7 +289,7 @@ const registry = [...groups].sort(([a], [b]) => a.localeCompare(b, 'fr'));
     border-block-end: 1px solid var(--line);
     background: var(--sheet);
   }
-  .simulator-proposal h3 {
+  .simulator-proposal > h3 {
     margin: 0 0 0.45rem;
     font-size: 1.1rem;
     color: var(--accent);
@@ -204,7 +299,7 @@ const registry = [...groups].sort(([a], [b]) => a.localeCompare(b, 'fr'));
     padding-block-start: 0.55rem;
     border-block-start: 1px solid var(--line);
   }
-  .simulator-proposal-detail h4 {
+  .simulator-proposal-detail :is(h3, h4) {
     margin: 0;
     font-size: 1rem;
   }
@@ -246,15 +341,99 @@ const registry = [...groups].sort(([a], [b]) => a.localeCompare(b, 'fr'));
     color: var(--accent);
     font-weight: 600;
   }
+  .simulator-proposal-comparison {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    inline-size: 100%;
+  }
+  .simulator-proposal-comparison:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 0.6rem 1rem;
+    align-items: end;
+  }
+  .simulator-proposal-comparison legend {
+    padding: 0;
+    margin-block-end: 0.5rem;
+    color: var(--ink);
+    font-weight: 650;
+  }
+  .simulator-proposal-comparison select {
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+  .simulator-proposal-comparison .button:not([hidden]) {
+    justify-self: start;
+  }
+  .simulator-proposals-compact .simulator-proposal-list {
+    display: grid;
+    gap: 0.4rem;
+    padding-block-start: 0.4rem;
+  }
+  .simulator-proposals-compact .simulator-proposal {
+    min-inline-size: 0;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--surface-radius);
+  }
+  .simulator-proposals-compact summary {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.3rem 0.65rem;
+    align-items: center;
+    min-block-size: var(--target-size);
+    padding: 0.35rem var(--registry-padding);
+    border-radius: var(--surface-radius);
+    color: var(--accent);
+    cursor: pointer;
+    font-weight: 680;
+    list-style: none;
+  }
+  .simulator-proposals-compact summary::-webkit-details-marker {
+    display: none;
+  }
+  .simulator-proposals-compact summary::before {
+    content: '';
+    inline-size: 0.4rem;
+    block-size: 0.4rem;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(-45deg);
+  }
+  .simulator-proposals-compact details[open] > summary {
+    background: var(--light);
+  }
+  .simulator-proposals-compact details[open] > summary::before {
+    transform: rotate(45deg);
+  }
+  .simulator-proposals-compact summary:focus-visible {
+    outline-offset: -2px;
+  }
+  .simulator-proposal-group-count {
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+  }
+  .simulator-proposals-compact .simulator-proposal-items {
+    padding: 0.35rem var(--registry-padding) var(--registry-padding);
+  }
   @media (min-width: 46rem) {
-    .simulator-proposal:not([hidden]) {
+    .simulator-proposals:not(.simulator-proposals-compact)
+      .simulator-proposal:not([hidden]) {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
       align-items: baseline;
       gap: var(--registry-padding);
     }
-    .simulator-proposal h3 {
+    .simulator-proposal > h3 {
       margin: 0;
+    }
+    .simulator-proposals-compact[data-comparing] .simulator-proposal-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
     }
   }
 </style>

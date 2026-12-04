@@ -4,6 +4,7 @@ import candidates from '../src/data/candidates.json' with { type: 'json' };
 import measures from '../src/data/measures.json' with { type: 'json' };
 import sources from '../src/data/sources.json' with { type: 'json' };
 import versions from '../src/data/versions.json' with { type: 'json' };
+import { collectiveLabel } from '../src/lib/attribution.mjs';
 import { everydayCoverage } from '../src/lib/everyday-coverage.mjs';
 import { everydayTools } from '../src/lib/everyday-tools.mjs';
 import { isPublicSourceUrl } from '../src/lib/source-url.mjs';
@@ -74,4 +75,34 @@ test('la couverture laisse distincts calcul, déclaration personnelle et texte c
     candidates.filter(({ withdrawnOn }) => !withdrawnOn).length,
   );
   assert.equal(coverage.get('consultation-medicale').calculated, 0);
+});
+
+test('le comparatif des retraites reprend chaque fiche actuelle sourcée des candidatures suivies', () => {
+  const tool = coverage.get('retraite');
+  const active = new Set(
+    candidates.filter(({ withdrawnOn }) => !withdrawnOn).map(({ id }) => id),
+  );
+  const eligible = measures.filter(
+    (row) =>
+      row.theme === 'retraites' &&
+      row.scope !== 'archive' &&
+      row.sourceRefs.length &&
+      active.has(row.candidate),
+  );
+  const linked = new Map(
+    tool.positions.map((position) => [position.measure, position]),
+  );
+  for (const { id } of eligible) assert.ok(linked.has(id), id);
+  const personal = new Set(
+    eligible.filter((row) => !collectiveLabel(row)).map((row) => row.candidate),
+  );
+  for (const id of personal) {
+    assert.ok(!tool.unlinked.some((candidate) => candidate.id === id), id);
+  }
+  assert.equal(tool.calculated, 3);
+  assert.ok(linked.has('ps-retraites-age-cotisation'));
+  assert.equal(
+    linked.get('ps-retraites-age-cotisation').calculated ?? false,
+    false,
+  );
 });

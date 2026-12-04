@@ -14,7 +14,7 @@ import { householdSimulators } from './household-simulators.mjs';
 /**
  * @param {{
  *   candidates: Candidate[],
- *   measures: { id: string, candidate: string, scope: string, sourceRefs: { sourceId: string }[], partyAuthor?: string | null }[],
+ *   measures: { id: string, candidate: string, theme: string, scope: string, sourceRefs: { sourceId: string }[], partyAuthor?: string | null }[],
  *   versions: { id: string, measureId: string }[]
  * }} dataset
  */
@@ -25,6 +25,7 @@ export function everydayCoverage(dataset) {
   const active = dataset.candidates.filter(
     (candidate) => !candidate.withdrawnOn,
   );
+  const activeIds = new Set(active.map(({ id }) => id));
   const scenariosByTool = new Map(
     householdSimulators.map(({ id, alternatives }) => [
       id,
@@ -68,6 +69,20 @@ export function everydayCoverage(dataset) {
         throw new Error(`Couverture du quotidien absente : ${id}`);
       const scenarios = scenariosByTool.get(id) ?? [];
       const positions = [...scenarios, ...connected];
+      if (id === 'retraite') {
+        const linked = new Set(positions.map(({ measure }) => measure));
+        for (const row of dataset.measures) {
+          if (
+            row.theme === 'retraites' &&
+            row.scope !== 'archive' &&
+            row.sourceRefs.length &&
+            activeIds.has(row.candidate) &&
+            !linked.has(row.id)
+          ) {
+            positions.push({ measure: row.id });
+          }
+        }
+      }
       const seen = new Set();
       const documented = new Set();
       const collectives = new Set();
