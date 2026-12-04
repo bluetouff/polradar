@@ -73,6 +73,29 @@ test('le guide agent et la description de l’API restent lisibles sans JavaScri
       properties: { question: { maxLength: 300 } },
     });
     expect(
+      spec.components.schemas.ChiffreDocumentaire.properties,
+    ).toMatchObject({
+      repereSource: { type: 'string' },
+      etatPreuve: { enum: ['source_non_attribuee', 'repere_ambigu'] },
+    });
+    expect(
+      spec.components.schemas.ReponseDocumentaire.properties,
+    ).toMatchObject({
+      resultats: {
+        maxItems: 12,
+        items: {
+          properties: {
+            passagesComplementaires: {
+              maxItems: 8,
+              items: { $ref: '#/components/schemas/PassageDocumentaire' },
+            },
+            passagesTronques: { type: 'boolean' },
+          },
+        },
+      },
+      volets: { maxItems: 4 },
+    });
+    expect(
       await (
         await page.request.get(new URL('/llms.txt', page.url()).href)
       ).text(),
