@@ -18,6 +18,8 @@ func TestPublishedAuditSearchParaphrases(t *testing.T) {
 	h := handler(data, openUsage(t.TempDir(), time.Now()))
 	const rte = "https://analysesetdonnees.rte-france.com/bilan-electrique-2025/echanges"
 	for _, question := range []string{
+		"Qui fournit le chiffre de 92,3 TWh quand Gabriel Attal parle du solde des échanges électriques en 2025 ?",
+		"Un exposé cite Gabriel Attal et un solde électrique de 92,30 TWh en 2025. De quelle publication ce nombre est-il tiré ?",
 		"Est-il exact que la France a exporté 92,3 TWh d’électricité en 2025 ?",
 		"Les 92,3 TWh avancés par Gabriel Attal pour 2025 désignent-ils les exportations brutes ou le solde électrique net ?",
 		"Peux-tu vérifier le record d’exportations électriques de 2025 annoncé dans le programme de Gabriel Attal ?",
@@ -54,6 +56,21 @@ func TestPublishedAuditSearchParaphrases(t *testing.T) {
 			expectComparisonFields(t, r.Data, map[string]any{
 				"/etat": "hors-perimetre", "/intention": "verification", "/resultats": []any{},
 			})
+		})
+	}
+	for _, question := range []string{
+		"Qui fournit le chiffre de 92,4 TWh quand Gabriel Attal parle du solde des échanges électriques en 2025 ?",
+		"Qui fournit le chiffre de 92,3 TWh quand Gabriel Attal parle du solde des échanges électriques en 2024 ?",
+		"Qui fournit le chiffre de 92,3 TWh quand David Lisnard parle du solde des échanges électriques en 2025 ?",
+		"Qui fournit le chiffre de 92,3 GWh quand Gabriel Attal parle du solde des échanges électriques en 2025 ?",
+		"Qui fournit le chiffre de 92,3 TWh quand Gabriel Attal parle des logements à rénover en 2025 ?",
+	} {
+		t.Run(question, func(t *testing.T) {
+			r := answerThroughTransports(t, h, question, c.commit)
+			id, _ := answerAt(r.Data, "/resultats/0/id")
+			if id == "attal-echanges-electriques-2025" {
+				t.Fatal("la réponse attribue un chiffre incompatible au bilan de RTE")
+			}
 		})
 	}
 	for _, tt := range []struct {
