@@ -4,10 +4,23 @@ import "strings"
 
 func (ref lawReference) structuredFact() (answerFact, bool) {
 	fact := ref.Fact
-	if fact == nil || fact.Kind != "option" && fact.Kind != "delai" || fact.Label == "" || fact.Value == "" || fact.Basis == "" {
+	if fact == nil || fact.Label == "" || fact.Value == "" || fact.Basis == "" {
 		return answerFact{}, false
 	}
-	return answerFact{Label: fact.Label, Value: fact.Value, Unit: fact.Unit, Basis: fact.Basis, SourceID: ref.SourceID}, true
+	switch fact.Kind {
+	case "date-effet":
+		if !dayOK(fact.Value) || fact.Unit != "" {
+			return answerFact{}, false
+		}
+	case "modalite", "nature-regle":
+		if fact.Unit != "" {
+			return answerFact{}, false
+		}
+	case "option", "delai":
+	default:
+		return answerFact{}, false
+	}
+	return answerFact{Label: fact.Label, Value: fact.Value, Unit: fact.Unit, Basis: fact.Basis, Condition: fact.Condition, SourceID: ref.SourceID}, true
 }
 
 func (c *snapshot) lawRuleEvidence(id string, row record, rule lawRule, selectFact func(lawReference) (answerFact, bool), excerpt bool) answerItem {

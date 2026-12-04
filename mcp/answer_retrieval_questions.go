@@ -51,7 +51,7 @@ func (c *snapshot) appendRetrievalQuestionItems(emit func(retrievalItem)) {
 		item := newAnswerItem("question:"+id, title, page)
 		item.addSource(answerSource{ID: item.ID, Document: title, URL: page, Passage: "Dossier comparatif"})
 		text := answerText(strings.Join(append([]string{id, question.str("theme"), strings.Join(names, " ")}, aliases...), " "), 2000)
-		emit(retrievalItem{collection: "questions", item: item, text: text, expand: func(people []candidate, archive bool) []answerItem {
+		emit(retrievalItem{collection: "questions", item: item, text: text, recipe: "question", expand: func(people []candidate, archive bool) []answerItem {
 			return c.expandRetrievalQuestion(question, people, archive)
 		}})
 	}

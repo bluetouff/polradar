@@ -14,6 +14,7 @@ type retrievalItem struct {
 	collection  string
 	item        answerItem
 	text        string
+	recipe      string
 	expand      func(people []candidate, archive bool) []answerItem
 	selectFacts func(retrievalQuery, answerItem) answerItem
 }
@@ -42,14 +43,21 @@ func (cache *retrievalCache) find(c *snapshot, queries []retrievalQuery) []answe
 		return nil
 	}
 	if cache.index == nil {
-		index := makeRetrievalIndex(func(emit func(retrievalItem)) {
-			c.appendRetrievalProgrammeItems(emit)
-			c.appendRetrievalCollectionItems(emit)
-			c.appendRetrievalQuestionItems(emit)
-		})
+		index, err := c.readCompiledRetrievalIndex()
+		if err != nil {
+			index = c.buildRetrievalIndex()
+		}
 		cache.index = &index
 	}
 	return cache.index.findWithSelectors(queries, c.retrievePollNoticePieces)
+}
+
+func (c *snapshot) buildRetrievalIndex() retrievalIndex {
+	return makeRetrievalIndex(func(emit func(retrievalItem)) {
+		c.appendRetrievalProgrammeItems(emit)
+		c.appendRetrievalCollectionItems(emit)
+		c.appendRetrievalQuestionItems(emit)
+	})
 }
 
 func (cache *retrievalCache) retire() {

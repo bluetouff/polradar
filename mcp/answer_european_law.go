@@ -28,7 +28,7 @@ type lawReference struct {
 	SourceID, Label, URL string
 	Fact                 *lawFact
 }
-type lawFact struct{ Kind, Label, Value, Unit, Basis string }
+type lawFact struct{ Kind, Label, Value, Unit, Basis, Condition string }
 
 type lawRule struct {
 	Title, Body string

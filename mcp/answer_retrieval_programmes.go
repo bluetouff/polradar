@@ -72,7 +72,7 @@ func (c *snapshot) appendRetrievalProgrammeItems(emit func(retrievalItem)) {
 		for _, fact := range item.Facts {
 			text = append(text, fact.Value, fact.Unit, fact.Basis)
 		}
-		emit(retrievalItem{collection: collection, item: item, text: answerText(strings.Join(text, " "), retrievalProgrammeTextLimit),
+		emit(retrievalItem{collection: collection, item: item, text: answerText(strings.Join(text, " "), retrievalProgrammeTextLimit), recipe: "mesure",
 			selectFacts: func(query retrievalQuery, item answerItem) answerItem {
 				return selectRetrievalProgrammeFacts(query, item, c.Measures[i])
 			}})

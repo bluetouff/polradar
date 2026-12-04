@@ -7,12 +7,29 @@ const reference = z.strictObject({
   label: text,
   fact: z
     .strictObject({
-      kind: z.enum(['option', 'delai']),
+      kind: z.enum([
+        'option',
+        'delai',
+        'date-effet',
+        'modalite',
+        'nature-regle',
+      ]),
       label: z.string().trim().min(1).max(160),
       value: z.string().trim().min(1).max(160),
       unit: z.string().trim().min(1).max(32).optional(),
       basis: z.string().trim().min(1).max(240),
+      condition: z.string().trim().min(1).max(600).optional(),
     })
+    .refine(
+      ({ kind, value }) =>
+        kind !== 'date-effet' || dateSchema.safeParse(value).success,
+      { path: ['value'], message: 'Date de prise d’effet invalide.' },
+    )
+    .refine(
+      ({ kind, unit }) =>
+        unit === undefined || kind === 'option' || kind === 'delai',
+      { path: ['unit'], message: 'Ce type de fait ne prend pas d’unité.' },
+    )
     .optional(),
 });
 const rule = z.strictObject({

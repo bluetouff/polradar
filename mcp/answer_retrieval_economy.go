@@ -26,26 +26,30 @@ func appendRetrievalSeries(row record, emit func(retrievalItem)) {
 			}
 		}
 	}
-	emit(retrievalItem{collection: "economie", item: item, text: strings.Join(text, " "),
+	emit(retrievalItem{collection: "economie", item: item, text: strings.Join(text, " "), recipe: "serie",
 		selectFacts: func(query retrievalQuery, item answerItem) answerItem {
-			if !seriesMatchesRequestedScope(query.topic, row) {
-				return answerItem{}
-			}
-			unit, frequency := economyMetadataFields(query.topic)
-			if unit || frequency {
-				result := newDocumentaryAnswer("economie")
-				answerSeriesMetadata(&result, item, row, unit, frequency)
-				return result.Results[0]
-			}
-			period := economyPeriod(query.question)
-			if period != "" || answerHas(query.topic, "dernier", "derniere", "actuel", "actuelle", "derniere observation") {
-				addSeriesObservation(&item, row, period)
-				if len(item.Facts) > 0 {
-					item.Status = "observation"
-				}
-			}
-			return item
+			return selectRetrievalSeriesFacts(query, item, row)
 		}})
+}
+
+func selectRetrievalSeriesFacts(query retrievalQuery, item answerItem, row record) answerItem {
+	if !seriesMatchesRequestedScope(query.topic, row) {
+		return answerItem{}
+	}
+	unit, frequency := economyMetadataFields(query.topic)
+	if unit || frequency {
+		result := newDocumentaryAnswer("economie")
+		answerSeriesMetadata(&result, item, row, unit, frequency)
+		return result.Results[0]
+	}
+	period := economyPeriod(query.question)
+	if period != "" || answerHas(query.topic, "dernier", "derniere", "actuel", "actuelle", "derniere observation") {
+		addSeriesObservation(&item, row, period)
+		if len(item.Facts) > 0 {
+			item.Status = "observation"
+		}
+	}
+	return item
 }
 
 // Select compatible series before reading values. In particular a ratio to

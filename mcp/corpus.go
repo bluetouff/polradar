@@ -145,15 +145,17 @@ type snapshot struct {
 	pollNotices  *pollNoticeCatalogue
 	pollPassages *pollPassageRegistry
 	catalog
-	commit   string
-	root     string
-	byID     map[string]int
-	bySource map[string]source
-	people   map[string]candidate
-	history  map[string][]edition
+	commit                                string
+	root                                  string
+	corpusDigest, compiledRetrievalDigest string
+	byID                                  map[string]int
+	bySource                              map[string]source
+	people                                map[string]candidate
+	history                               map[string][]edition
 }
 type store struct {
 	root    string
+	build   bool
 	mu      sync.Mutex
 	current *snapshot
 	release string
@@ -191,8 +193,9 @@ func (s *store) load() (*snapshot, error) {
 		return nil, invalidCorpus
 	}
 	var marker struct {
-		Commit string            `json:"sourceCommit"`
-		SHA256 map[string]string `json:"sha256"`
+		Commit            string            `json:"sourceCommit"`
+		SHA256            map[string]string `json:"sha256"`
+		CompiledRetrieval string            `json:"retrievalIndexSHA256"`
 	}
 	if err := readData(filepath.Join(root, "build.json"), 4096, &marker); err != nil || !commitID.MatchString(marker.Commit) {
 		return nil, invalidCorpus
@@ -200,7 +203,8 @@ func (s *store) load() (*snapshot, error) {
 	if s.current != nil && root == s.release && s.current.commit == marker.Commit {
 		return s.current, nil
 	}
-	c := &snapshot{commit: marker.Commit, root: root, byID: map[string]int{}, bySource: map[string]source{}}
+	c := &snapshot{commit: marker.Commit, root: root, corpusDigest: marker.SHA256[corpusExport],
+		compiledRetrievalDigest: marker.CompiledRetrieval, byID: map[string]int{}, bySource: map[string]source{}}
 	c.contract, err = loadContract(root)
 	if err != nil {
 		return nil, err
@@ -208,7 +212,11 @@ func (s *store) load() (*snapshot, error) {
 	if err := c.contract.check("corpus"); err != nil {
 		return nil, err
 	}
-	if err := readCatalog(root, c.commit, marker.SHA256[corpusExport], &c.catalog); err != nil {
+	read := readCatalog
+	if s.build {
+		read = readBuildCatalog
+	}
+	if err := read(root, c.commit, c.corpusDigest, &c.catalog); err != nil {
 		return nil, invalidCorpus
 	}
 	if _, err = time.Parse(time.DateOnly, c.Meta.Updated); err != nil || len(c.Measures) == 0 || len(c.Candidates) == 0 || len(c.Sources) == 0 {
