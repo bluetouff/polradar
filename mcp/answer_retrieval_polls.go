@@ -12,8 +12,8 @@ import (
 var retrievalPollYear = regexp.MustCompile(`\b(?:en|de l annee|pendant l annee) (20[0-9]{2})\b`)
 
 type retrievalPollFields struct {
-	survey                    pollSurveyFields
-	total, registered, useful bool
+	survey                                   pollSurveyFields
+	total, registered, useful, allRegistered bool
 }
 
 func requestedRetrievalPollFields(topic string) retrievalPollFields {
@@ -23,7 +23,7 @@ func requestedRetrievalPollFields(topic string) retrievalPollFields {
 			answerHas(topic, "scenario", "scenarios", "hypothese", "hypotheses") && !total && !registered
 	total = total || !useful && !registered && answerHas(topic, "taille de l echantillon", "effectif interroge", "effectifs interroges")
 	survey := requestedPollSurveyFields(topic)
-	return retrievalPollFields{survey, total, registered, useful}
+	return retrievalPollFields{survey: survey, total: total, registered: registered, useful: useful, allRegistered: asksWhetherAllRegistered(topic)}
 }
 
 func (c *snapshot) retrievePollNoticePieces(question string, query retrievalQuery) ([]answerItem, bool) {
@@ -56,7 +56,9 @@ func (c *snapshot) retrievePollNoticePieces(question string, query retrievalQuer
 	}
 	fieldwork, validFieldwork := requestedPollFieldwork(topic)
 	publication, _, validPublication := pollPublicationConstraint(topic)
- if !validPublication {return nil,false}
+	if !validPublication {
+		return nil, false
+	}
 	if exact == "" && number == "" && validNotice && (len(institutes) == 0 || len(query.dates) == 0 && fieldwork.start == "" && publication == "") {
 		return nil, false
 	}
@@ -184,6 +186,9 @@ func (c *snapshot) retrievalPollFacts(rows []record, fields retrievalPollFields,
 		item.addSource(source)
 		if len(item.Sources) != 0 {
 			c.addPollSample(&item, row, pollPeriod(row), source.ID, total, registered)
+			if fields.allRegistered && sameField("sampleSize") && sameField("registeredSample") {
+				c.addAllRegistered(&item, row, pollPeriod(row), source.ID)
+			}
 			c.addPollSurveyFacts(&item, row, survey, source.ID)
 			if survey.firstPublication && sameField("firstPublication") {
 				c.addPollFirstPublication(&item, row)

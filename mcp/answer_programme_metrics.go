@@ -5,6 +5,7 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+	"unicode"
 )
 
 const programmeMetricLead = `(?:combien|(?:quel(?: est le)?|quels) (?:montant|nombre|ratio|delais?|minimum|maximum|seuil|plafond|horizon)|(?:quelle|quelles) (?:duree|decote|somme|annee)|quels sont les delais)`
@@ -13,6 +14,69 @@ var programmeMetricQuestion = regexp.MustCompile(`\b` + programmeMetricLead + `\
 var programmeMetricNext = regexp.MustCompile(`\bet (?:a |en )?` + programmeMetricLead + `\b`)
 var programmeMetricPeriod = regexp.MustCompile(`\b(?:par |(?:en|sur) (?:un|une|[0-9]+) )(?:an|ans|annee|annees|trimestre|mois|semaine|semaines|jour|jours|heure|heures)\b`)
 var programmeMetricDuration = regexp.MustCompile(`\bcombien (?:de |d )(?:ans?|annees?|mois|semaines?|jours?|heures?|minutes?)\b`)
+var programmeDurationValue = regexp.MustCompile(`\b(?:[0-9]+|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|vingt|trente|quarante|cinquante|soixante|cent) (ans?|annees?|mois|semaines?|jours?|heures?|minutes?)\b`)
+
+func programmeAsksDuration(topic string) bool {
+	return programmeMetricDuration.MatchString(topic) || answerHas(topic, "combien de temps", "quelle duree", "quel delai", "quel est le delai", "quels sont les delais")
+}
+
+// This fallback returns an attributed passage to read, never an inferred
+// quantity. Do not silently drop a requested date, unit, author or condition.
+func (c *snapshot) programmeDurationPassage(item answerItem, person candidate, topic string) (documentPassage, bool) {
+	n, ok := c.byID[item.ID]
+	if !ok || !programmeAsksDuration(topic) || person.WithdrawnOn != "" || asksRetrievalArchive(topic) ||
+		programmeGapYear.MatchString(topic) || answerHas(topic, programmeMetricMonths...) || strings.ContainsFunc(topic, unicode.IsDigit) ||
+		answerHas(topic, "parti", "groupe parlementaire", "contre budget", "si", "en cas de", "sauf", "hors", "uniquement", "seulement", "sans", "a condition") {
+		return documentPassage{}, false
+	}
+	m := c.Measures[n]
+	if m.Candidate != person.ID || !programmeAuthorMatches(m, person, "personnel") || len(m.SourceRefs) != 1 ||
+		!slices.ContainsFunc(c.history[m.ID], func(v edition) bool { return v.Number == m.Revision && v.ID == item.Version }) {
+		return documentPassage{}, false
+	}
+	source := c.answerCitation(m.SourceRefs[0])
+	if source.ID == "" || source.URL == "" || source.Passage == "" || !slices.Contains(item.Sources, source) {
+		return documentPassage{}, false
+	}
+	terms := tokenSet(retrievalTerms(topic))
+	titleHits := 0
+	for term := range tokenSet(retrievalTerms(m.Title)) {
+		if programmePassageTerm(terms, term) && !programmeMetricFraming[term] && !programmeDurationUnits[term] {
+			titleHits++
+		}
+	}
+	if titleHits < 2 {
+		return documentPassage{}, false
+	}
+	document := normalize(m.Title + " " + m.Description + " " + source.Passage)
+	for _, relation := range []string{" avant ", " apres "} {
+		if _, clause, found := strings.Cut(" "+topic+" ", relation); found {
+			words := tokenSet(retrievalTerms(document))
+			if !slices.ContainsFunc(retrievalTerms(clause), func(t string) bool { return programmePassageTerm(words, t) }) {
+				return documentPassage{}, false
+			}
+		}
+	}
+	requested := programmeMetricDuration.FindString(topic)
+	for _, field := range []struct{ key, label, text string }{{"title", "Intitulé", m.Title}, {"description", "Présentation", m.Description}} {
+		for _, sentence := range retrievalSentence.Split(field.text, -1) {
+			text := normalize(sentence)
+			if answerHas(topic, "au minimum", "duree minimale") && !answerHas(text, "au moins", "minimum", "minimale") ||
+				answerHas(topic, "au maximum", "duree maximale") && !answerHas(text, "au plus", "maximum", "maximale") {
+				continue
+			}
+			duration := slices.ContainsFunc(programmeDurationValue.FindAllStringSubmatch(text, -1), func(match []string) bool {
+				return requested == "" || strings.TrimSuffix(strings.Fields(requested)[2], "s") == strings.TrimSuffix(match[1], "s")
+			})
+			if duration && slices.ContainsFunc(retrievalTerms(text), func(term string) bool {
+				return programmePassageTerm(terms, term) && !programmeMetricFraming[term] && !programmeDurationUnits[term]
+			}) {
+				return c.editorialPassage(item, m, field.key, field.label, field.text), true
+			}
+		}
+	}
+	return documentPassage{}, false
+}
 
 var programmeMetricMonths = []string{"janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout", "septembre", "octobre", "novembre", "decembre"}
 var programmeMetricPublication = regexp.MustCompile(`\b(?:du |(?:presente|publie|paru) (?:le |en ))(?:([0-9]{1,2}) )?(` + strings.Join(programmeMetricMonths, "|") + `)(?: ((?:19|20)[0-9]{2}))?\b`)

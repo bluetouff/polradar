@@ -11,6 +11,40 @@ const (
 	clusterNovembreNotice = "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10368-pres-iv-cluster17-politico-11-novembre.pdf"
 )
 
+func TestPollRegistrationConclusionKeepsDenominator(t *testing.T) {
+	c := &snapshot{}
+	for _, tc := range []struct{ registered, want, basis string }{
+		{"118", "Oui", "118 inscrits sur 118 personnes interrogées"},
+		{"97", "Non", "97 inscrits sur 118 personnes interrogées"},
+		{"119", "", ""}, {"null", "", ""}, {"-1", "", ""},
+	} {
+		item := answerItem{}
+		row := record{"sampleSize": json.RawMessage("118"), "registeredSample": json.RawMessage(tc.registered)}
+		ok := c.addAllRegistered(&item, row, "Vague de mars", "notice-test")
+		if ok != (tc.want != "") || !ok && len(item.Facts) != 0 {
+			t.Fatalf("inscrits %s : %+v", tc.registered, item.Facts)
+		}
+		if ok && (len(item.Facts) != 1 || item.Facts[0].Value != tc.want || item.Facts[0].Basis != tc.basis ||
+			item.Facts[0].SourceID != "notice-test" || item.Facts[0].Period != "Vague de mars") {
+			t.Fatalf("conclusion ou base incorrecte : %+v", item.Facts)
+		}
+	}
+	for _, tc := range []struct {
+		question               string
+		total, registered, all bool
+	}{
+		{"Les participants étaient-ils tous inscrits sur les listes électorales ?", false, false, true},
+		{"Quel est l’effectif total et combien d’inscrits sur les listes électorales ?", true, true, false},
+		{"Étaient-elles inscrites sur les listes électorales et combien d’inscrits au total ?", false, true, true},
+	} {
+		topic := normalize(tc.question)
+		total, registered := pollSampleFields(topic)
+		if total != tc.total || registered != tc.registered || asksWhetherAllRegistered(topic) != tc.all {
+			t.Fatal(tc.question)
+		}
+	}
+}
+
 func TestPublishedPollSampleAnswers(t *testing.T) {
 	c, err := publishedStore(t).load()
 	if err != nil {

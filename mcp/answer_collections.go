@@ -584,8 +584,7 @@ func (c *snapshot) answerPollsWhere(result *documentaryAnswer, question, topic s
 	selected := []record{}
 	totalSample, registeredSample := pollSampleFields(topic)
 	allRegistered := asksWhetherAllRegistered(topic)
-	totalSample, registeredSample = totalSample || allRegistered, registeredSample || allRegistered
-	sampleRequested := totalSample || registeredSample
+	sampleRequested := totalSample || registeredSample || allRegistered
 	usefulRequested := answerHas(topic, "effectif utile", "base utile") ||
 		answerHas(topic, "effectif", "effectifs", "base", "bases") && answerHas(topic, "scenario", "scenarios", "hypothese", "hypotheses")
 	sampleOnly := sampleRequested && len(people) == 0 &&
@@ -714,10 +713,10 @@ func (c *snapshot) answerPollsWhere(result *documentaryAnswer, question, topic s
 				return false
 			}
 			key := [9]string{id, row.str("noticeSource"), row.str("fieldworkStart"), row.str("fieldworkEnd"), row.str("published")}
-			if totalSample {
+			if totalSample || allRegistered {
 				key[5] = string(row["sampleSize"])
 			}
-			if registeredSample {
+			if registeredSample || allRegistered {
 				key[6] = string(row["registeredSample"])
 			}
 			if survey.commissioners {

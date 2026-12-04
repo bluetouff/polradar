@@ -45,12 +45,11 @@ func asksPollMetadata(topic string) bool {
 
 func pollSampleFields(topic string) (total, registered bool) {
 	total = answerHas(topic, "effectif total", "echantillon total", "echantillon initial",
-		"nombre total de personnes", "nombre de personnes interrogees", "combien de personnes ont ete interrogees",
-		"etaient ils inscrits", "etaient elles inscrites") ||
+		"nombre total de personnes", "nombre de personnes interrogees", "combien de personnes ont ete interrogees") ||
 		answerHas(topic, "effectif", "effectifs", "base", "bases", "echantillon") &&
 			answerHas(topic, "ensemble du terrain", "ensemble de l enquete")
 	registered = answerHas(topic, "inscrits", "inscrites") &&
-		answerHas(topic, "combien", "nombre", "effectif", "etaient ils", "etaient elles")
+		answerHas(topic, "combien", "nombre", "effectif")
 	return total, registered
 }
 
@@ -274,7 +273,8 @@ func (c *snapshot) addPollSample(item *answerItem, row record, period, source st
 }
 
 func asksWhetherAllRegistered(topic string) bool {
-	return answerHas(topic, "etaient ils inscrits", "etaient elles inscrites", "tous inscrits", "toutes inscrites") &&
+	return answerHas(topic, "etaient ils inscrits", "etaient elles inscrites", "tous inscrits", "toutes inscrites",
+		"tous les participants etaient", "toutes les personnes interrogees etaient") &&
 		answerHas(topic, "listes electorales")
 }
 
@@ -284,7 +284,10 @@ func (c *snapshot) addAllRegistered(item *answerItem, row record, period, source
 	if e1 != nil || e2 != nil || total <= 0 || registered <= 0 || registered > total || source == "" || len(item.Facts) == answerFactLimit {
 		return false
 	}
-	fact := answerFact{Label: "Toutes les personnes interrogées étaient-elles inscrites ?", Value: "Non", Period: period, SourceID: source}
+	fact := answerFact{
+		Label: "Toutes les personnes interrogées étaient-elles inscrites ?", Value: "Non", Period: period, SourceID: source,
+		Basis: fmt.Sprintf("%d inscrits sur %d personnes interrogées", registered, total),
+	}
 	if registered == total {
 		fact.Value = "Oui"
 	}
@@ -293,6 +296,14 @@ func (c *snapshot) addAllRegistered(item *answerItem, row record, period, source
 	if a.ID != "" && a.URL == b.URL {
 		if id := item.retainPollCitation(a); id != "" {
 			fact.SourceID, fact.URLSource = id, a.URL
+		}
+	} else {
+		// The conclusion spans the whole notice when the two counts are on
+		// different pages. Keep each known location available to the reader.
+		for _, page := range []answerSource{a, b} {
+			if page.ID != "" {
+				item.retainPollCitation(page)
+			}
 		}
 	}
 	item.Facts = append(item.Facts, fact)

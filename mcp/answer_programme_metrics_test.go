@@ -8,6 +8,77 @@ import (
 	"time"
 )
 
+func TestRetrieveDurationFromTheAttributedFiche(t *testing.T) {
+	m := passageMeasure("ateliers", reference{SourceID: "projet", Locator: "Prêt de matériel", Fragment: "page=4"})
+	m.Title = "Prolonger le prêt de matériel des ateliers ruraux"
+	m.Description = "Les ateliers ruraux prêteraient le matériel pendant au moins trois semaines. Le prêt serait renouvelable une fois."
+	c := passageSnapshot(m)
+	c.byID = map[string]int{m.ID: 0}
+	item := c.measureAnswer(m)
+	for _, tc := range []struct {
+		question string
+		want     bool
+	}{
+		{"Combien de semaines au minimum pour le prêt de matériel des ateliers ruraux ?", true},
+		{"Combien de temps pour le prêt de matériel des ateliers ruraux ?", true},
+		{"Combien de jours pour le prêt de matériel des ateliers ruraux ?", false},
+		{"Quelle durée maximale pour le prêt de matériel des ateliers ruraux ?", false},
+		{"Quel était le délai en 2017 pour les ateliers ruraux ?", false},
+		{"Combien de temps pour le prêt de matériel des ateliers ruraux après une inondation ?", false},
+		{"Combien de temps pour la construction des piscines ?", false},
+	} {
+		p, ok := c.programmeDurationPassage(item, passageCandidate, normalize(tc.question))
+		if ok != tc.want || ok && (p.Text != m.Description || p.Nature != "texte-editorial" || p.Source.URL != item.URL) {
+			t.Fatalf("%s : %+v, %v", tc.question, p, ok)
+		}
+	}
+	const question = "combien de temps pour le pret de materiel des ateliers ruraux"
+	item.Version = "autre-edition"
+	if _, ok := c.programmeDurationPassage(item, passageCandidate, question); ok {
+		t.Fatal("texte de la version courante utilisé pour une autre édition")
+	}
+	item = c.measureAnswer(m)
+	c.Measures[0].Description = "Les ateliers ruraux prêtent le matériel. La formation dure trois semaines."
+	if _, ok := c.programmeDurationPassage(item, passageCandidate, question); ok {
+		t.Fatal("durée empruntée à une autre phrase")
+	}
+	c.Measures[0] = m
+	c.Measures[0].Scope = "parti"
+	if _, ok := c.programmeDurationPassage(item, passageCandidate, question); ok {
+		t.Fatal("source collective attribuée à la personne")
+	}
+}
+
+func TestPublishedProgrammePassagesRetainTheRequestedTerms(t *testing.T) {
+	c, err := publishedStore(t).load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := c.byID["philippe-reguler-installation-medecins-si-echec"]; !ok {
+		t.Skip("fiches absentes de l’édition de compatibilité")
+	}
+	for _, tc := range []struct{ question, id, value, source string }{
+		{"Dans le programme santé d’Édouard Philippe, combien de temps laisse-t-il à la négociation avant d’envisager une restriction d’installation des médecins ?", "philippe-reguler-installation-medecins-si-echec", "pendant un an", "philippe-sante-2026"},
+		{"Dans le plan féministe de la campagne de Mélenchon, combien de jours de congé au minimum sont prévus pour les démarches permettant de sortir d’une situation de violence ?", "melenchon-feminisme-conge-demarches-victimes-violences", "au moins dix jours", "lfi-plan-feminisme-2027-pdf"},
+		{"À quels deux âges Édouard Philippe prévoit-il un bilan de santé mentale pour les enfants scolarisés ?", "philippe-bilans-sante-mentale-six-douze", "six et douze ans", "philippe-sante-2026"},
+		{"Dans L’Avenir en commun, quelles limites de contrats précaires sont proposées pour les PME et les grandes entreprises ?", "melenchon-programme-plafonner-contrats-precaires-dix-et-cinq-pourcent", "5 % dans les grandes entreprises", "lfi-social"},
+	} {
+		for _, format := range []string{"court", "dossier"} {
+			raw, empty, err := c.answer(answerArgs{Question: tc.question, Format: format, ExpectedRevision: c.commit})
+			if err != nil || empty {
+				t.Fatalf("%s/%s : résultat vide (%v)", tc.id, format, err)
+			}
+			item := raw.(documentaryAnswer).Results[0]
+			if item.ID != tc.id || item.Version == "" || item.Passage == nil ||
+				!strings.Contains(item.Passage.Text, tc.value) || !slices.ContainsFunc(item.Sources, func(s answerSource) bool {
+					return s.ID == tc.source && s.URL != "" && s.Passage != ""
+				}) {
+				t.Errorf("%s/%s : passage principal %+v, sources %+v", tc.id, format, item.Passage, item.Sources)
+			}
+		}
+	}
+}
+
 func TestPublishedProgrammeMetricQuestions(t *testing.T) {
 	data := publishedStore(t)
 	c, err := data.load()

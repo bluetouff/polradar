@@ -305,6 +305,13 @@
           "sources": [
             "https://www.marinelepen.com/actualites/marine-le-pen-presente-sa-reforme-pour-reparer-le-systeme-de-retraites"
           ],
+          "passage": "Le projet maintient les carrières longues lorsque le dispositif est plus favorable.",
+          "valeurs": ["non"]
+        },
+        {
+          "sources": [
+            "https://www.marinelepen.com/actualites/marine-le-pen-presente-sa-reforme-pour-reparer-le-systeme-de-retraites"
+          ],
           "passage": "Passage sur les carrières longues",
           "valeurs": [
             "lorsqu’il est plus favorable",
@@ -326,6 +333,13 @@
       "etat": "documente",
       "justification": "Lecture du passage indiqué dans la pièce originale.",
       "preuves": [
+        {
+          "sources": [
+            "https://marinelepen.com/materiel-de-campagne/01a21885-662a-79be-ade6-1a02188a90c7/telecharger"
+          ],
+          "passage": "Page 1, premier point de la lettre. Les communes peuvent choisir de rester dans leur intercommunalité.",
+          "valeurs": ["non"]
+        },
         {
           "sources": [
             "https://marinelepen.com/materiel-de-campagne/01a21885-662a-79be-ade6-1a02188a90c7/telecharger"
@@ -491,14 +505,14 @@
             "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1"
           ],
           "passage": "Chapitre 1, plafond dans les PME",
-          "valeurs": ["10%"]
+          "valeurs": ["10%", "10 % maximum", "au maximum 10 %", "10 % au plus"]
         },
         {
           "sources": [
             "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1"
           ],
           "passage": "Chapitre 1, plafond dans les grandes entreprises",
-          "valeurs": ["5%"]
+          "valeurs": ["5%", "5 % maximum", "au maximum 5 %", "5 % au plus"]
         }
       ]
     },
@@ -513,7 +527,8 @@
       "preuves": [
         {
           "sources": [
-            "https://melenchon2027.fr/programme/plans-thematiques/feminisme/"
+            "https://melenchon2027.fr/programme/plans-thematiques/feminisme/",
+            "https://melenchon2027.fr/wp-content/uploads/2026/11/PLAN-CONSTRUIRE-UNE-SOCIETE-FEMINISTE-ET-EMANCIPATRICE.pdf#page=16"
           ],
           "passage": "Congé dédié aux démarches des victimes",
           "valeurs": [
@@ -1210,8 +1225,7 @@
       "preuves": [
         {
           "sources": [
-            "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
-            "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf#page=1"
+            "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf#page=1"
           ],
           "passage": "Page 1, première publication",
           "valeurs": [
@@ -1219,12 +1233,16 @@
             "2026-11-14",
             "14/11/2026",
             "14 novembre"
-          ]
+          ],
+          "pdf": {
+            "notice": "10375",
+            "page": 1,
+            "sha256": "574a5df573c9654209778f93ce8d04d2c398107da239c542656afd48ac825147"
+          }
         },
         {
           "sources": [
-            "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
-            "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf#page=1"
+            "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf#page=1"
           ],
           "passage": "Page 1, dates du terrain",
           "valeurs": [
@@ -1232,7 +1250,12 @@
             "2026-11-13",
             "13/11/2026",
             "13 novembre"
-          ]
+          ],
+          "pdf": {
+            "notice": "10375",
+            "page": 1,
+            "sha256": "574a5df573c9654209778f93ce8d04d2c398107da239c542656afd48ac825147"
+          }
         }
       ]
     },
@@ -1247,15 +1270,15 @@
       "preuves": [
         {
           "sources": [
-            "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
-            "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf#page=1"
+            "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf#page=1"
           ],
-          "passage": "Page 1, population de référence",
-          "valeurs": [
-            "oui",
-            "inscrits sur les listes électorales",
-            "oui, inscrits sur les listes électorales"
-          ]
+          "passage": "Page 1, tableau de l’article 2. Parmi les 1 500 personnes interrogées, 1 391 sont inscrites sur les listes électorales.",
+          "valeurs": ["non"],
+          "pdf": {
+            "notice": "10375",
+            "page": 1,
+            "sha256": "574a5df573c9654209778f93ce8d04d2c398107da239c542656afd48ac825147"
+          }
         }
       ]
     },
@@ -1270,10 +1293,7 @@
       "preuves": [
         {
           "sources": [
-            "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10351-pres-iv-ifop-lci-3-novembre.pdf",
-            "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2376",
-            "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10351-pres-iv-ifop-lci-3-novembre.pdf#page=2",
-            "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2376#page=2"
+            "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10351-pres-iv-ifop-lci-3-novembre.pdf#page=2"
           ],
           "passage": "Page 2, échantillon des inscrits",
           "valeurs": [
@@ -1282,7 +1302,12 @@
             "1 501 personnes",
             "1 501 répondants",
             "1501 personnes"
-          ]
+          ],
+          "pdf": {
+            "notice": "10351",
+            "page": 2,
+            "sha256": "207962839c7585fb34aeb398126e74a1bb310007dac0a596666d2c4cceb780aa"
+          }
         }
       ]
     },
@@ -1297,10 +1322,7 @@
       "preuves": [
         {
           "sources": [
-            "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10368-pres-iv-cluster17-politico-11-novembre.pdf",
-            "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2387",
-            "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10368-pres-iv-cluster17-politico-11-novembre.pdf#page=2",
-            "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2387#page=2"
+            "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10368-pres-iv-cluster17-politico-11-novembre.pdf#page=2"
           ],
           "passage": "Page 2, effectif utile du scénario 3 du premier tour",
           "valeurs": [
@@ -1309,7 +1331,12 @@
             "883 personnes",
             "883 répondants",
             "883 personnes"
-          ]
+          ],
+          "pdf": {
+            "notice": "10368",
+            "page": 2,
+            "sha256": "ca8597cf68cec0c62de7996722dce5fd16ac50c416115ebe5e507dc179c8ec02"
+          }
         }
       ]
     },
@@ -1324,10 +1351,7 @@
       "preuves": [
         {
           "sources": [
-            "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10368-pres-iv-cluster17-politico-11-novembre.pdf",
-            "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2387",
-            "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10368-pres-iv-cluster17-politico-11-novembre.pdf#page=2",
-            "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2387#page=2"
+            "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10368-pres-iv-cluster17-politico-11-novembre.pdf#page=2"
           ],
           "passage": "Page 2, échantillon initial",
           "valeurs": [
@@ -1336,14 +1360,16 @@
             "1 242 personnes",
             "1 242 répondants",
             "1242 personnes"
-          ]
+          ],
+          "pdf": {
+            "notice": "10368",
+            "page": 2,
+            "sha256": "ca8597cf68cec0c62de7996722dce5fd16ac50c416115ebe5e507dc179c8ec02"
+          }
         },
         {
           "sources": [
-            "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10368-pres-iv-cluster17-politico-11-novembre.pdf",
-            "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2387",
-            "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10368-pres-iv-cluster17-politico-11-novembre.pdf#page=2",
-            "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2387#page=2"
+            "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10368-pres-iv-cluster17-politico-11-novembre.pdf#page=2"
           ],
           "passage": "Page 2, personnes inscrites",
           "valeurs": [
@@ -1352,7 +1378,12 @@
             "1 164 personnes",
             "1 164 répondants",
             "1164 personnes"
-          ]
+          ],
+          "pdf": {
+            "notice": "10368",
+            "page": 2,
+            "sha256": "ca8597cf68cec0c62de7996722dce5fd16ac50c416115ebe5e507dc179c8ec02"
+          }
         }
       ]
     },
@@ -1367,10 +1398,7 @@
       "preuves": [
         {
           "sources": [
-            "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10338-pres-iv-ipsos-bva-le-parisien-24-octobre.pdf",
-            "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2357",
-            "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10338-pres-iv-ipsos-bva-le-parisien-24-octobre.pdf#page=4",
-            "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2357#page=4"
+            "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10338-pres-iv-ipsos-bva-le-parisien-24-octobre.pdf#page=4"
           ],
           "passage": "Page 4, présentation de l’échantillon",
           "valeurs": [
@@ -1379,7 +1407,12 @@
             "1 500 personnes",
             "1 500 répondants",
             "1500 personnes"
-          ]
+          ],
+          "pdf": {
+            "notice": "10338",
+            "page": 4,
+            "sha256": "d339ca812304952badb883f5dc44b34fcf21f3f88b633f3edf8f2b8e0bcc91b8"
+          }
         }
       ]
     },
@@ -1394,23 +1427,27 @@
       "preuves": [
         {
           "sources": [
-            "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf",
-            "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2381",
-            "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf#page=1",
-            "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2381#page=1"
+            "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf#page=1"
           ],
           "passage": "Page 1, étude réalisée pour les deux médias",
-          "valeurs": ["M6"]
+          "valeurs": ["M6"],
+          "pdf": {
+            "notice": "10362",
+            "page": 1,
+            "sha256": "7cec88c529222880961a63391e9662fec2b089fb6506856f7ba7df02d05e8833"
+          }
         },
         {
           "sources": [
-            "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf",
-            "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2381",
-            "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf#page=1",
-            "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2381#page=1"
+            "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf#page=1"
           ],
           "passage": "Page 1, étude réalisée pour les deux médias",
-          "valeurs": ["RTL"]
+          "valeurs": ["RTL"],
+          "pdf": {
+            "notice": "10362",
+            "page": 1,
+            "sha256": "7cec88c529222880961a63391e9662fec2b089fb6506856f7ba7df02d05e8833"
+          }
         }
       ]
     },
@@ -1425,10 +1462,7 @@
       "preuves": [
         {
           "sources": [
-            "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10372-pres-presitrack-opinionway-13-novembre.pdf",
-            "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2396",
-            "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10372-pres-presitrack-opinionway-13-novembre.pdf#page=3",
-            "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2396#page=3"
+            "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10372-pres-presitrack-opinionway-13-novembre.pdf#page=3"
           ],
           "passage": "Page 3, échantillon des inscrits",
           "valeurs": [
@@ -1437,7 +1471,12 @@
             "982 personnes",
             "982 répondants",
             "982 personnes"
-          ]
+          ],
+          "pdf": {
+            "notice": "10372",
+            "page": 3,
+            "sha256": "86c7eac476cb6faa36758ff99d0ccc724b106fba75a0e4b6f3d19c45cf6d7322"
+          }
         }
       ]
     },
@@ -1452,8 +1491,7 @@
       "preuves": [
         {
           "sources": [
-            "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10392-pres-iv-ifop-sud-radio-20-novembre.pdf",
-            "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10392-pres-iv-ifop-sud-radio-20-novembre.pdf#page=3"
+            "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10392-pres-iv-ifop-sud-radio-20-novembre.pdf#page=3"
           ],
           "passage": "Page 3, mode de recueil et dates",
           "valeurs": [
@@ -1461,7 +1499,12 @@
             "2026-11-04",
             "4 novembre",
             "04/11/2026"
-          ]
+          ],
+          "pdf": {
+            "notice": "10392",
+            "page": 3,
+            "sha256": "176be3ccfd68b40df531e1812b28b9c5084dcb43c58ae36c687b84b930499c09"
+          }
         }
       ]
     },
@@ -1476,10 +1519,7 @@
       "preuves": [
         {
           "sources": [
-            "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10393-pres-iv-vague-10-toluna-harris-interactive-23-novembre.pdf",
-            "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2417",
-            "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10393-pres-iv-vague-10-toluna-harris-interactive-23-novembre.pdf#page=3",
-            "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2417#page=3"
+            "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10393-pres-iv-vague-10-toluna-harris-interactive-23-novembre.pdf#page=3"
           ],
           "passage": "Page 3, échantillon initial",
           "valeurs": [
@@ -1488,7 +1528,12 @@
             "2 378 personnes",
             "2 378 répondants",
             "2378 personnes"
-          ]
+          ],
+          "pdf": {
+            "notice": "10393",
+            "page": 3,
+            "sha256": "1c2100e959efa837f898e4b2963c14494a34b3bacef4fa7ec115c33d246e2619"
+          }
         }
       ]
     },
@@ -1503,10 +1548,7 @@
       "preuves": [
         {
           "sources": [
-            "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
-            "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2410",
-            "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf#page=4",
-            "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2410#page=4"
+            "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf#page=4"
           ],
           "passage": "Page 4, échantillon des inscrits",
           "valeurs": [
@@ -1515,7 +1557,12 @@
             "952 personnes",
             "952 répondants",
             "952 personnes"
-          ]
+          ],
+          "pdf": {
+            "notice": "10382",
+            "page": 4,
+            "sha256": "b6f93bfa317307bb063f37b0baffe153d6fa4c48d0383c433a6cf6fe8b5de3a3"
+          }
         }
       ]
     },
@@ -1530,10 +1577,7 @@
       "preuves": [
         {
           "sources": [
-            "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10260-pres-iv-opinionway-cnews-11-septembre.pdf",
-            "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2273",
-            "https://www.commission-des-sondages.fr/notices/files/notices/2026/septembre/10260-pres-iv-opinionway-cnews-11-septembre.pdf#page=3",
-            "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2273#page=3"
+            "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10260-pres-iv-opinionway-cnews-11-septembre.pdf#page=3"
           ],
           "passage": "Page 3, dates des entretiens",
           "valeurs": [
@@ -1541,7 +1585,12 @@
             "10 septembre",
             "2026-09-10",
             "10/09/2026"
-          ]
+          ],
+          "pdf": {
+            "notice": "10260",
+            "page": 3,
+            "sha256": "bcc6f5e46048615f31188b9d98cd708339f276e8fe959d3c9c1b5833a1d58b0c"
+          }
         }
       ]
     },
@@ -1577,6 +1626,14 @@
       "etat": "documente",
       "justification": "Lecture du passage indiqué dans la pièce originale.",
       "preuves": [
+        {
+          "sources": [
+            "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf",
+            "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf#page=41"
+          ],
+          "passage": "Page 41, Chantier 17. Le projet donne la priorité aux accords de branches professionnelles.",
+          "valeurs": ["non"]
+        },
         {
           "sources": [
             "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf",

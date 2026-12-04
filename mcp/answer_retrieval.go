@@ -720,15 +720,30 @@ func (c *snapshot) recoverDocumentaryPiecesContext(ctx context.Context, result *
 		return nil
 	}
 	if preciseProgramme {
-		// A neighbouring measure cannot establish the figure, date or
-		// exception requested. Offer its actual passage as a reading link.
+		var passages []answerItem
 		for _, item := range items {
 			if item.Person == people[0].ID && item.Version != "" && item.Status != "archive" && len(item.Sources) > 0 {
 				ref := item.Sources[0]
 				result.Links = append(result.Links, answerLink{"Passage connexe · " + item.Title, ref.URL})
+				if p, ok := c.programmeDurationPassage(item, people[0], topic); ok {
+					// Return the sourced passage without carrying unrelated figures
+					// from the fiche into the answer to a precise question.
+					previous := item
+					item.Facts, item.Passage, item.Passages = []answerFact{}, &p, nil
+					mergePassages(&item, previous)
+					passages = append(passages, item)
+				}
 			}
 		}
 		result.Links = uniqueAnswerEntries(result.Links)
+		if len(passages) > 0 {
+			result.Results = passages
+			result.finish(len(passages), "")
+			result.describe("partiel", "passage_pertinent", "La fiche précise une durée dans le passage indiqué. Le texte et la référence permettent d’en vérifier les conditions.")
+			if len(passages) > 1 {
+				result.describe("ambigu", "passages_a_preciser", "Plusieurs fiches documentent une durée sur ce sujet. Précisez la mesure ou le contexte.")
+			}
+		}
 		return nil
 	}
 	*result = newDocumentaryAnswer("recherche")
