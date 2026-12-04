@@ -112,6 +112,138 @@ test('le comparatif montre les règles pour un départ en 2027 après une naissa
   await context.close();
 });
 
+test('les propositions et leurs chiffres sourcés restent accessibles au clavier sur un petit écran sans JavaScript', async ({
+  browser,
+  baseURL,
+}) => {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    viewport: { width: 320, height: 568 },
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto(new URL('/comparer/retraites/', baseURL).href);
+    await expect(
+      page.getByRole('heading', {
+        level: 1,
+        name: 'Comparer les propositions sur les retraites',
+      }),
+    ).toBeVisible();
+    const action = page.getByRole('link', { name: /^Voir les propositions/ });
+    await expect(action).toBeInViewport();
+    await expect(action).toHaveAttribute(
+      'href',
+      '#autres-propositions-retraites',
+    );
+    await action.focus();
+    await action.press('Enter');
+    await expect(page).toHaveURL(/#autres-propositions-retraites$/);
+
+    const proposals = page.getByRole('region', {
+      name: 'Propositions par attribution',
+    });
+    const heading = proposals.getByRole('heading', {
+      level: 2,
+      name: 'Propositions par attribution',
+    });
+    await expect(heading).toHaveAttribute(
+      'id',
+      'autres-propositions-retraites',
+    );
+    await expect(heading).toBeInViewport();
+    const disclosure = proposals
+      .locator('summary')
+      .filter({ hasText: 'Nathalie Arthaud' });
+    await expect(disclosure).toBeVisible();
+    const group = disclosure.locator('..');
+    await expect(group).toHaveJSProperty('open', false);
+    await disclosure.focus();
+    await expect(disclosure).toBeFocused();
+    await disclosure.press('Enter');
+    await expect(group).toHaveJSProperty('open', true);
+    await expect(
+      group.locator(
+        'a[href="/mesures/arthaud-retraites-tarbes-60-ans-37-5-annuites/"]',
+      ),
+    ).toBeVisible();
+    const egger = proposals
+      .locator('summary')
+      .filter({ hasText: 'Clara Egger' });
+    await expect(egger).toBeVisible();
+    await egger.press('Enter');
+    await expect(
+      egger
+        .locator('..')
+        .locator('a[href="/mesures/egger-retraites-regimes-speciaux/"]'),
+    ).toBeVisible();
+
+    const numbers = page.getByRole('region', {
+      name: 'Âges et durées annoncés',
+    });
+    await expect(numbers.getByRole('heading', { level: 2 })).toHaveText(
+      'Âges et durées annoncés',
+    );
+    for (const [author, age, durationOrCondition, source] of [
+      [
+        'Nathalie Arthaud',
+        '60 ans',
+        '37,5 annuités',
+        /^https:\/\/www\.ladepeche\.fr\//,
+      ],
+      [
+        'Anasse Kazib',
+        '60 ans',
+        '55 ans pour les métiers pénibles',
+        /^https:\/\/www\.revolutionpermanente\.fr\//,
+      ],
+      [
+        'David Lisnard',
+        '65 ans',
+        '43,5 annuités',
+        /^https:\/\/www\.youtube\.com\/watch\?v=_AWWtgUQ2dA/,
+      ],
+    ] as const) {
+      const row = numbers.getByRole('listitem').filter({
+        has: page.getByRole('heading', { name: author, exact: true }),
+      });
+      await expect(row).toContainText(age);
+      await expect(row).toContainText(durationOrCondition);
+      await expect(
+        row.getByRole('link', { name: `Source ${author}` }),
+      ).toHaveAttribute('href', source);
+    }
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(321);
+  } finally {
+    await context.close();
+  }
+});
+
+test('la comparaison de deux attributions masque les autres propositions', async ({
+  page,
+}) => {
+  await page.goto('/comparer/retraites/#autres-propositions-retraites');
+  const proposals = page.getByRole('region', {
+    name: 'Propositions par attribution',
+  });
+  const first = proposals.getByLabel('Première attribution');
+  const second = proposals.getByLabel('Deuxième attribution');
+  await expect(first).toBeVisible();
+  await expect(second).toBeDisabled();
+  await first.selectOption({ label: 'Marine Le Pen' });
+  await expect(second).toBeEnabled();
+  await second.selectOption({ label: 'Gabriel Attal' });
+
+  const groups = proposals.locator('summary:visible');
+  await expect(groups.filter({ hasText: 'Marine Le Pen' })).toBeVisible();
+  await expect(groups.filter({ hasText: 'Gabriel Attal' })).toBeVisible();
+  await expect(groups).toHaveCount(2);
+  for (const id of ['lepen-retraites-age-carriere', 'attal-retraites-1']) {
+    await expect(proposals.locator(`a[href="/mesures/${id}/"]`)).toBeVisible();
+  }
+});
+
 test('la recherche communale est locale et ses liens conservent les deux tours', async ({
   page,
   baseURL,

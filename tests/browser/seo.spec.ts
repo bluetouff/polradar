@@ -79,7 +79,7 @@ test('les trois pages Retraites sont reliées au clavier sur mobile sans JavaScr
       comparisonNav.getByRole('link', { name: /Âge de départ/ }),
     ).toHaveAttribute('href', '/questions/retraites-conditions-depart/');
     await comparisonNav
-      .getByRole('link', { name: /Toutes les propositions/ })
+      .getByRole('link', { name: /Dossier thématique sur les retraites/ })
       .click();
     await expect(page).toHaveURL('/themes/retraites/');
     expect(

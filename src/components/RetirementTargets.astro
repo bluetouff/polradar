@@ -1,0 +1,365 @@
+---
+import { candidateById, measureById, sourceById, versions } from '../lib/data';
+
+interface TargetValue {
+  label: string;
+  detail?: string;
+  textual?: boolean;
+}
+
+interface Evidence {
+  version: string;
+  source: string;
+  label?: string;
+}
+
+interface Target {
+  scope: string;
+  age: TargetValue;
+  duration: TargetValue;
+  evidence: [Evidence, ...Evidence[]];
+}
+
+// Repères indépendants de la génération sélectionnée, classés par nom.
+const targets: Target[] = [
+  {
+    scope: 'Déclaration publique',
+    age: { label: '60 ans' },
+    duration: { label: '37,5 annuités' },
+    evidence: [
+      {
+        version: 'arthaud-retraites-tarbes-60-ans-37-5-annuites-v1',
+        source: 'arthaud-tarbes-retraites-20261125',
+      },
+    ],
+  },
+  {
+    scope: 'Réponses écrites',
+    age: { label: '64 ans', detail: 'Âge légal' },
+    duration: { label: '41 annuités', detail: 'Pour le taux plein' },
+    evidence: [
+      {
+        version: 'bonnal-age-legal-retraite-64-ans-v1',
+        source: 'bonnal-reponses-quiz-2026-10-24',
+        label: 'Âge',
+      },
+      {
+        version: 'bonnal-taux-plein-retraite-41-annuites-v1',
+        source: 'bonnal-reponses-quiz-2026-10-24',
+        label: 'Durée',
+      },
+    ],
+  },
+  {
+    scope: 'Programme de campagne',
+    age: { label: 'Aucun âge imposé', textual: true },
+    duration: {
+      label: '172 trimestres',
+      detail:
+        'Pour la pension sans décote. En deçà, décote selon l’âge de départ.',
+    },
+    evidence: [
+      {
+        version: 'collovati-retraites-duree-depart-v1',
+        source: 'collovati-projet-2027',
+      },
+    ],
+  },
+  {
+    scope: 'Premières mesures de campagne',
+    age: { label: '60 ans', detail: '55 ans pour les métiers pénibles' },
+    duration: { label: 'Sans condition d’annuités', textual: true },
+    evidence: [
+      {
+        version: 'kazib-retraites-age-v1',
+        source: 'kazib-premieres-mesures-2027',
+      },
+    ],
+  },
+  {
+    scope: 'Projet de campagne',
+    age: {
+      label: '60 à 62 ans',
+      detail:
+        'Selon l’âge au premier emploi stable. Les carrières longues gardent le dispositif le plus favorable.',
+    },
+    duration: {
+      label: '40 à 42 annuités',
+      detail:
+        'Selon le début de carrière. Le projet prévoit un plancher de 160 trimestres pour liquider la pension.',
+    },
+    evidence: [
+      {
+        version: 'lepen-retraites-age-carriere-v2',
+        source: 'lepen-retraites-document-24-novembre',
+      },
+    ],
+  },
+  {
+    scope: 'Entretien de campagne',
+    age: { label: '65 ans', detail: 'Âge légal' },
+    duration: {
+      label: '43,5 annuités',
+      detail: 'Avant la transition annoncée vers un système mixte',
+    },
+    evidence: [
+      {
+        version: 'lisnard-age-legal-65-ans-43-ans-et-demi-cotisation-v2',
+        source: 'lisnard-grand-oral-2026-retraite-age-cotisation',
+      },
+    ],
+  },
+  {
+    scope: 'Programme de campagne',
+    age: {
+      label: '60 ans',
+      detail: 'Après l’abrogation de la réforme de 2023',
+    },
+    duration: { label: '40 annuités', detail: 'Pour le taux plein à 60 ans' },
+    evidence: [{ version: 'melenchon-retraites-1-v2', source: 'lfi-social' }],
+  },
+  {
+    scope: 'Programme de campagne',
+    age: {
+      label: '65 ans',
+      detail:
+        'Cible avec départs anticipés maintenus pour les carrières longues et certaines situations de santé',
+    },
+    duration: {
+      label: '45 annuités',
+      detail: 'Relèvement en moins de dix ans',
+    },
+    evidence: [
+      { version: 'philippe-retraites-1-v3', source: 'philippe-pension' },
+    ],
+  },
+  {
+    scope: 'Programme de campagne',
+    age: {
+      label: '63 ans',
+      detail:
+        'Départ avec décote avant 65 ans. Barème complet à partir de 2031.',
+    },
+    duration: {
+      label: 'Sans seuil à 65 ans',
+      detail:
+        'La décote est annulée à 65 ans. Le montant reste proportionnel à la durée cotisée.',
+      textual: true,
+    },
+    evidence: [
+      {
+        version: 'retailleau-retraites-1-v5',
+        source: 'retailleau-programme-mesure-108',
+      },
+    ],
+  },
+  {
+    scope: 'Entretien de campagne',
+    age: {
+      label: '64 puis 65 ans',
+      detail:
+        '64 ans en 2032, 65 ans en 2036, puis ajustement à l’espérance de vie',
+    },
+    duration: {
+      label: 'Non précisée',
+      detail: 'Dans cet entretien',
+      textual: true,
+    },
+    evidence: [
+      {
+        version: 'zemmour-retraites-age-65-2032-v2',
+        source: 'zemmour-franceinfo-grand-enjeu-20261129-age-retraite',
+      },
+    ],
+  },
+];
+
+const versionById = new Map(versions.map((version) => [version.id, version]));
+const rows = targets.map((target) => {
+  const links = target.evidence.map(
+    ({ version: versionId, source: sourceId, label }) => {
+      const version = versionById.get(versionId);
+      const ref = version?.snapshot.sourceRefs.find(
+        (entry) => entry.sourceId === sourceId,
+      );
+      if (!version || !ref)
+        throw new Error('Repère retraite sans référence : ' + versionId);
+      const measure = measureById(version.measureId);
+      const source = sourceById(sourceId);
+      const sourceUrl = ref.fragment
+        ? source.url.split('#')[0] + '#' + ref.fragment
+        : source.url;
+      return {
+        candidate: measure.candidate,
+        versionUrl: `/mesures/${measure.id}/#version-${version.number}`,
+        sourceUrl,
+        label,
+      };
+    },
+  );
+  return { ...target, name: candidateById(links[0].candidate).name, links };
+});
+---
+
+<section class="retirement-targets" aria-labelledby="reperes-retraites">
+  <header class="retirement-target-heading">
+    <h2 id="reperes-retraites" tabindex="-1">
+      Âges et durées annoncés
+    </h2>
+    <p>
+      Ces repères reprennent les objectifs de campagne et leurs conditions. Pour
+      les règles en vigueur selon votre année de naissance, consultez le
+      <a href="#retirement-graph">graphique par génération</a>.
+    </p>
+  </header>
+  <ul class="retirement-target-list" role="list">
+    {rows.map(({ name, scope, age, duration, links }) => (
+      <li class="retirement-target">
+        <header>
+          <h3>{name}</h3>
+          <p>{scope}</p>
+        </header>
+        <dl class="retirement-target-values">
+          {[
+            { heading: 'Âge de départ', ...age },
+            { heading: 'Durée de cotisation', ...duration },
+          ].map(({ heading, label, detail, textual }) => (
+            <div>
+              <dt>{heading}</dt>
+              <dd>
+                <strong class:list={{ textual }}>{label}</strong>
+                {detail && <span>{detail}</span>}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <footer class="retirement-target-sources">
+          {links.map(({ versionUrl, sourceUrl, label }) => (
+            <div>
+              <a
+                href={versionUrl}
+                aria-label={`Fiche ${label ? label.toLowerCase() + ' · ' : ''}${name}`}
+              >
+                {label ? 'Fiche · ' + label.toLowerCase() : 'Fiche'}
+              </a>
+              <a
+                href={sourceUrl}
+                aria-label={`Source ${label ? label.toLowerCase() + ' · ' : ''}${name}`}
+              >
+                {label ? 'Source · ' + label.toLowerCase() : 'Source'}{' '}
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          ))}
+        </footer>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .retirement-targets {
+    display: grid;
+    gap: 1rem;
+    margin-block: 1.65rem;
+    min-width: 0;
+  }
+  .retirement-target-heading h2 {
+    margin: 0;
+    font: 400 clamp(1.25rem, 2.5vw, 1.5rem) / 1.2 var(--serif);
+    letter-spacing: -0.02em;
+  }
+  .retirement-target-heading p {
+    max-inline-size: 68ch;
+    margin-block-start: 0.35rem;
+    color: var(--muted);
+  }
+  .retirement-target-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: 0.7rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  .retirement-target {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 0.65rem;
+    min-width: 0;
+    padding: 0.7rem clamp(0.65rem, 2vw, 0.95rem) 0.15rem;
+    border: 1px solid var(--line);
+    border-block-start: 2px solid #205d79;
+    border-radius: 0.55rem;
+    background: #fffdf8;
+    overflow-wrap: anywhere;
+  }
+  .retirement-target header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.15rem 0.65rem;
+  }
+  .retirement-target h3 {
+    font-size: 1rem;
+    margin: 0;
+  }
+  .retirement-target header p {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .retirement-target-values {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0;
+  }
+  .retirement-target-values > div {
+    padding: 0.55rem 0.6rem;
+    border-radius: 0.4rem;
+    background: #e7eeea;
+  }
+  .retirement-target-values dt {
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 650;
+    line-height: 1.25;
+  }
+  .retirement-target-values dd {
+    display: grid;
+    gap: 0.2rem;
+    margin: 0.2rem 0 0;
+  }
+  .retirement-target-values strong {
+    color: #1a3a45;
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    line-height: 1.18;
+    font-variant-numeric: tabular-nums;
+    text-wrap: pretty;
+  }
+  .retirement-target-values .textual {
+    font-size: 0.92rem;
+  }
+  .retirement-target-values span {
+    color: var(--ink);
+    font-size: 0.79rem;
+    line-height: 1.4;
+  }
+  .retirement-target-sources,
+  .retirement-target-sources div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.8rem;
+  }
+  .retirement-target-sources a {
+    display: inline-flex;
+    gap: 0.25em;
+    align-items: center;
+    min-height: 44px;
+    color: #205d79;
+    font-size: 0.78rem;
+    font-weight: 650;
+    text-underline-offset: 0.18em;
+  }
+</style>

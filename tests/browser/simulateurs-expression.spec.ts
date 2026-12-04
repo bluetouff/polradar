@@ -383,6 +383,12 @@ test('les outils CSG, électricité et retraite ouvrent leurs propositions depui
         .click();
       await expect(page).toHaveURL(url);
       const registry = page.locator('[data-simulator-proposals]');
+      if (id === 'retraite') {
+        await registry
+          .locator('summary')
+          .filter({ hasText: 'David Lisnard' })
+          .click();
+      }
       await expect(
         registry.locator(`a[href="/mesures/${measure}/"]`),
       ).toBeVisible();

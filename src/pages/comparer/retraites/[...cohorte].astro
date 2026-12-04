@@ -1,12 +1,12 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import EverydayCoverage from '../../../components/EverydayCoverage.astro';
 import EverydayMissingPositions from '../../../components/EverydayMissingPositions.astro';
 import { everydayCoverageById } from '../../../lib/everyday-data';
 import EconomicScenario from '../../../components/EconomicScenario.astro';
 import Icon from '../../../components/Icon.astro';
 import RetirementBoard from '../../../components/RetirementBoard.astro';
 import RetirementEmbed from '../../../components/RetirementEmbed.astro';
+import RetirementTargets from '../../../components/RetirementTargets.astro';
 import SimulatorProposals from '../../../components/SimulatorProposals.astro';
 import comparison from '../../../data/retirement-comparison.json';
 import { dataset, formatDate } from '../../../lib/data';
@@ -53,8 +53,8 @@ const retailleau = programmes.find(({ versionId }) =>
 ---
 
 <Base
-  title={`Retraites · Ce qui changerait · ${cohort.label}`}
-  description="Âge de départ, durée de cotisation et taux plein. Trois programmes de 2027 comparés au droit en vigueur, par génération."
+  title={`Comparer les propositions sur les retraites · ${cohort.label}`}
+  description="Comparez les propositions des candidats et des partis sur les retraites. Retrouvez les âges et durées annoncés, les sources et le droit applicable par génération."
   section="/comparer/"
 >
   <div class="breadcrumbs">
@@ -64,31 +64,46 @@ const retailleau = programmes.find(({ versionId }) =>
   </div>
   <EconomicScenario
     topic="retraites"
-    title="Retraites · Ce qui changerait"
-    description="Comparez l’âge de départ, la durée de cotisation et le taux plein dans trois programmes de 2027."
+    title="Comparer les propositions sur les retraites"
+    description="Propositions sourcées sur le départ, les cotisations, la pénibilité et les pensions."
   >
     <Fragment slot="reference">
-      <span>Âge légal · régime général</span>
-      <strong class="scenario-number">{formatAge(cohort.ageMonths)}</strong>
-      <span>
-        {cohort.label} · {cohort.quarters} trimestres pour le taux plein
-      </span>
+      <div class="retirement-overview">
+        <p>
+          <strong>
+            {coverage.documented} sur {coverage.total}
+          </strong>
+          candidatures avec une position individuelle reliée
+        </p>
+        <a
+          class="retirement-overview-primary"
+          href="#autres-propositions-retraites"
+        >
+          Voir les propositions{' '}
+          <Icon name="arrow" class="retirement-jump-icon" />
+        </a>
+        <nav
+          class="retirement-overview-links"
+          aria-label="Comparer les retraites"
+        >
+          <a href="#reperes-retraites">Âges et durées</a>
+          <a href="#retirement-generation">Droit par génération</a>
+        </nav>
+      </div>
     </Fragment>
 
-    <EverydayCoverage
-      {coverage}
-      positionsHref="#autres-propositions-retraites"
-      calculationHref="#retirement-generation"
-    />
+    <RetirementTargets />
+
     <section class="retirement-cohorts" aria-labelledby="retirement-generation">
       <div>
         <h2 id="retirement-generation" tabindex="-1">
-          Période de naissance
+          Comparatif par génération
         </h2>
         <p>
-          Cas général, hors départs anticipés et dispositifs particuliers.
-          Règles pour les pensions prenant effet depuis le{' '}
-          {formatDate(comparison.effectiveFrom)}.
+          Sélectionnez une période de naissance pour afficher le droit en
+          vigueur. Le graphique reprend le cas général et les objectifs chiffrés
+          de {programmes.length} programmes. Le droit s’applique aux pensions
+          prenant effet depuis le {formatDate(comparison.effectiveFrom)}.
         </p>
       </div>
       <ul>
@@ -110,6 +125,14 @@ const retailleau = programmes.find(({ versionId }) =>
       programmes={programmes}
       embed
     />
+
+    <SimulatorProposals
+      id="autres-propositions-retraites"
+      heading="Propositions par attribution"
+      positions={coverage.positions}
+      compact
+    />
+    <EverydayMissingPositions {coverage} />
 
     <section class="scenario-effect retirement-cohort-effect">
       <h2>Le seuil d’avril 1965</h2>
@@ -207,22 +230,13 @@ const retailleau = programmes.find(({ versionId }) =>
         Règles, financement et votes ↗
       </a>
       <a class="button" href="/themes/retraites/">
-        Toutes les propositions sur les retraites ↗
+        Dossier thématique sur les retraites ↗
       </a>
       <a class="button" href="/questions/retraites-conditions-depart/">
         Âge de départ et durée de cotisation ↗
       </a>
-      <a class="button" href="#autres-propositions-retraites">
-        Lire les propositions de départ ↓
-      </a>
     </nav>
   </EconomicScenario>
-  <SimulatorProposals
-    id="autres-propositions-retraites"
-    heading="Propositions sur l’âge et la durée de cotisation"
-    positions={coverage.positions}
-  />
-  <EverydayMissingPositions {coverage} />
   <RetirementEmbed cohort={cohort} />
   <section
     class="retirement-references section-space"
@@ -272,3 +286,63 @@ const retailleau = programmes.find(({ versionId }) =>
     </div>
   </section>
 </Base>
+
+<style>
+  .retirement-overview {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .retirement-overview p {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.4;
+  }
+  .retirement-overview p strong {
+    color: #f1fbf4;
+    font-size: 1.08rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .retirement-overview-primary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.7rem;
+    min-block-size: var(--target-size);
+    padding: 0.5rem 0.72rem;
+    border: 1px solid var(--scenario-trail);
+    border-radius: 0.45rem;
+    background: var(--scenario-trail);
+    color: var(--scenario-ink);
+    font-weight: 720;
+    text-decoration: none;
+  }
+  .retirement-overview-primary:hover {
+    background: var(--scenario-paper);
+    color: var(--scenario-ink);
+    text-decoration: underline;
+  }
+  .retirement-overview-primary :global(.retirement-jump-icon) {
+    flex: none;
+    transform: rotate(90deg);
+  }
+  .retirement-overview-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.85rem;
+  }
+  .retirement-overview-links a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2rem;
+    color: #d3eee3;
+    font-size: 0.86rem;
+    text-underline-offset: 0.2em;
+  }
+  .retirement-cohorts h2 {
+    font-size: 1.15rem;
+  }
+  .retirement-cohorts p {
+    max-inline-size: 67ch;
+    line-height: 1.5;
+  }
+</style>
