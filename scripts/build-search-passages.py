@@ -39,11 +39,11 @@ class Element:
             return ' ' + value + ' '
         return value
 
-    def walk(self):
-        if not self.hidden():
+    def walk(self, *, find_body=False):
+        if not self.hidden() or (find_body and self.tag == 'aside' and 'hidden' not in self.attrs and self.attrs.get('aria-hidden') != 'true'):
             yield self
             for child in self.elements():
-                yield from child.walk()
+                yield from child.walk(find_body=find_body)
 
 
 class Page(HTMLParser):
@@ -141,7 +141,7 @@ def table_lines(table, notes):
 
 def page_passages(html, kind):
     page = Page(html)
-    nodes = list(page.root.walk())
+    nodes = list(page.root.walk(find_body=True))
     ids = {n.attrs['id']: n for n in nodes if n.attrs.get('id')}
     bodies = [n for n in nodes if 'data-search-body' in n.attrs]
     if not bodies:
@@ -169,7 +169,7 @@ def page_passages(html, kind):
                     if following and (following.tag in {'p', 'small', 'figcaption'} or following.attrs.get('role') == 'note'):
                         note_nodes.append(following)
                     texts = ((value, [*group, *note_nodes]) for value, group in table_lines(part, list(dict.fromkeys(clean(n.text()) for n in note_nodes))))
-                elif part.tag in {'p', 'blockquote', 'li', 'dd', 'figcaption'}:
+                elif 'data-search-passage' in part.attrs or part.tag in {'p', 'blockquote', 'li', 'dd', 'figcaption'}:
                     if any(n.attrs.get('rel') == 'license' for n in part.walk()):
                         continue
                     texts = [(clean(part.text()), [part])]
