@@ -254,3 +254,28 @@ func (index *retrievalIndex) distinctPassages(rows []int) []int {
 		return false
 	})
 }
+
+// A name by itself has no remaining topic terms after entity resolution.
+// Lead with its published profile, then list attributable catalogue records.
+func (index *retrievalIndex) candidateDocuments(people []candidate) []int {
+	var profiles, records []int
+	for _, person := range people {
+		if id, ok := index.publicIDs["candidat-"+person.ID]; ok {
+			profiles = append(profiles, id)
+		}
+	}
+	for _, id := range index.publicIDs {
+		row := index.items[id].item
+		if !slices.Contains(profiles, id) && slices.ContainsFunc(people, func(person candidate) bool { return person.ID == row.Person }) {
+			records = append(records, id)
+		}
+	}
+	slices.SortFunc(records, func(a, b int) int {
+		left, right := index.items[a], index.items[b]
+		if order := strings.Compare(right.item.Date, left.item.Date); order != 0 {
+			return order
+		}
+		return strings.Compare(left.publicID(), right.publicID())
+	})
+	return append(profiles, records...)
+}

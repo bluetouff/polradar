@@ -160,9 +160,9 @@ func (c *snapshot) measurePassage(item answerItem, m measure, query string) *doc
 		if f.value == nil || strings.TrimSpace(*f.value) == "" {
 			continue
 		}
-		score := overlap(*f.value)
+		score := 2 * overlap(*f.value)
 		if slices.ContainsFunc(preferred, func(w measureField) bool { return w.key == f.key }) {
-			score += len(terms) + 1
+			score += 5 * (len(terms) + 1)
 		}
 		if score <= best {
 			continue
@@ -185,12 +185,14 @@ func (c *snapshot) measurePassage(item answerItem, m measure, query string) *doc
 		if fact := ref.documentedFact(s.URL); fact != nil {
 			pieces := []string{fact.Label + " : " + fact.ValeurCitable, fact.Period, fact.Basis, fact.Condition}
 			value := strings.Join(slices.DeleteFunc(pieces, func(s string) bool { return s == "" }), " · ")
-			score := overlap(ref.Fact.Subject + " " + value)
+			// A term in the subject of a fact is stronger than the same term
+			// appearing only in an exception for a different group.
+			score := 2*overlap(ref.Fact.Subject+" "+fact.Label) + overlap(value)
 			if score > best {
 				result, best = &documentPassage{Nature: "donnee-documentee", Text: value, Source: s}, score
 			}
 		}
-		if score := overlap(ref.Locator); score >= 2 && score > best {
+		if score := 2 * overlap(ref.Locator); score >= 4 && score > best {
 			result, best = &documentPassage{Nature: "repere-documentaire", Text: ref.Locator, Source: s}, score
 		}
 	}

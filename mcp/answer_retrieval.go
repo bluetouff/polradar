@@ -187,6 +187,9 @@ func (index *retrievalIndex) rank(query retrievalQuery) []int {
 		}
 	}
 	terms := retrievalTerms(query.topic)
+	if query.discovery && strings.TrimSpace(query.topic) == "" && len(query.people) > 0 {
+		return index.candidateDocuments(query.people)
+	}
 	slices.Sort(terms)
 	terms = slices.Compact(terms)
 	if len(terms) == 0 || len(terms) < 2 && !query.discovery {
@@ -219,9 +222,15 @@ func (index *retrievalIndex) rank(query retrievalQuery) []int {
 		}
 	}
 	programme := answerHas(query.topic, "dans son programme", "dans leur programme", "dans le programme", "ses propositions")
+	period := economyPeriod(query.topic)
 	var ranked []int
 	for id, score := range scores {
 		entry := index.items[id]
+		if query.discovery && period != "" && entry.item.Passage != nil && strings.HasPrefix(entry.item.ID, "indicateur-") {
+			if observed := economyPeriod(entry.item.Passage.Text); observed != "" && observed != period && !strings.HasPrefix(observed, period+"-") {
+				continue
+			}
+		}
 		if query.collection != "" && entry.collection != query.collection ||
 			score.matched < min(2, len(terms)) || score.endpoints != len(required) || score.weight < totalWeight*0.46 || score.title == 0 && score.matched < 3 && !query.discovery ||
 			(entry.collection == "archives" || entry.item.Status == "archive") && !query.discovery && !entry.matchesArchive(query) || programme && !entry.isProgramme() || !entry.matchesPeople(query.people) {
