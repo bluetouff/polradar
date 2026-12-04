@@ -16,14 +16,17 @@ const amount = z.strictObject({
   cents: z.int().nonnegative(),
   passage: text,
   source: publication.optional(),
+  observedAt: z.iso.date().optional(),
 });
 export const patrimoineChartKeys = /** @type {const} */ ([
   'net',
   'debts',
+  'campaignDebts',
   'property',
   'communityProperty',
   'sci',
   'bank',
+  'currentAccount',
   'lifeInsurance',
 ]);
 const declaration = z.strictObject({
@@ -38,7 +41,9 @@ const declaration = z.strictObject({
   amounts: z.strictObject({
     assets: amount.optional(),
     debts: amount.optional(),
+    campaignDebts: amount.optional(),
     bank: amount.optional(),
+    currentAccount: amount.optional(),
     lifeInsurance: amount.optional(),
     property: amount.optional(),
     communityProperty: amount.optional(),
@@ -66,7 +71,8 @@ const patrimoineSchema = z.strictObject({
       office: text,
       since: z.iso.date(),
       election: secureUrl,
-      register: secureUrl,
+      register: secureUrl.optional(),
+      publicationNote: text.optional(),
       interests: z.array(
         z.strictObject({ date: z.iso.date(), label: text, url: secureUrl }),
       ),
@@ -76,11 +82,14 @@ const patrimoineSchema = z.strictObject({
 
 export const patrimoine = patrimoineSchema.parse(data);
 export const patrimoineUrl = (person) => `/patrimoine/${person}/`;
+export const municipalPatrimoineUrl = (id) => `/patrimoine/#municipales-${id}`;
 export const patrimoineMetric = {
   assets: 'Actif brut déclaré',
   debts: 'Dettes déclarées',
+  campaignDebts: 'Prêts de campagne déclarés',
   net: 'Patrimoine net déclaré',
   bank: 'Comptes et liquidités déclarés',
+  currentAccount: 'Solde du compte courant déclaré',
   lifeInsurance: 'Assurances-vie déclarées',
   property: 'Immobilier détenu directement',
   communityProperty: 'Immobilier de la communauté déclaré',
@@ -106,27 +115,37 @@ export const datePatrimoine = (date) =>
   }).format(new Date(date));
 
 /**
- * @param {{ assets?: { cents: number }, debts?: { cents: number }, net?: { cents: number } }} amounts
+ * @param {{ assets?: { cents: number, observedAt?: string }, debts?: { cents: number, observedAt?: string }, net?: { cents: number } }} amounts
+ * @param {string | null} [referenceDate]
  */
-export function patrimoineNet({ assets, debts, net }) {
-  return net?.cents ?? (assets && debts ? assets.cents - debts.cents : null);
+export function patrimoineNet({ assets, debts, net }, referenceDate = null) {
+  if (net) return net.cents;
+  if (!assets || !debts) return null;
+  const assetDate = assets.observedAt ?? referenceDate;
+  const debtDate = debts.observedAt ?? referenceDate;
+  return assetDate === debtDate ? assets.cents - debts.cents : null;
 }
+
+const observationDate = (row, key) => {
+  const amount =
+    key === 'net' && !row.amounts.net ? row.amounts.assets : row.amounts[key];
+  return amount?.observedAt ?? row.referenceDate;
+};
 
 export function patrimoineSeries(declarations) {
   return patrimoineChartKeys.flatMap((key) => {
     const points = declarations
-      .filter(
-        ({ comparable, referenceDate }) =>
-          referenceDate && comparable.includes(key),
-      )
+      .filter(({ comparable }) => comparable.includes(key))
       .map((row) => ({
         id: row.id,
-        date: row.referenceDate,
+        date: observationDate(row, key),
         label: row.label,
         cents:
-          key === 'net' ? patrimoineNet(row.amounts) : row.amounts[key]?.cents,
+          key === 'net'
+            ? patrimoineNet(row.amounts, row.referenceDate)
+            : row.amounts[key]?.cents,
       }))
-      .filter(({ cents }) => Number.isSafeInteger(cents))
+      .filter(({ date, cents }) => date && Number.isSafeInteger(cents))
       .sort((a, b) => a.date.localeCompare(b.date));
     if (new Set(points.map(({ date }) => date)).size !== points.length)
       return [];
@@ -175,12 +194,21 @@ export function validatePatrimoine() {
       errors.push(`Personne ou scrutin absent pour ${row.id}`);
     if (
       !unique(row.comparable) ||
-      (row.comparable.length && !row.referenceDate) ||
-      (row.comparable.includes('net') && patrimoineNet(row.amounts) === null) ||
+      row.comparable.some((key) => !observationDate(row, key)) ||
+      (row.comparable.includes('net') &&
+        patrimoineNet(row.amounts, row.referenceDate) === null) ||
       row.comparable.some((key) => key !== 'net' && !row.amounts[key])
     )
       errors.push(`Périmètre incomplet pour la courbe ${row.id}`);
-    if (row.referenceDate && row.published && row.referenceDate > row.published)
+    const observedDates = Object.values(row.amounts).map(
+      (value) => value.observedAt,
+    );
+    if (
+      row.published &&
+      [row.referenceDate, ...observedDates].some(
+        (date) => date && date > row.published,
+      )
+    )
       errors.push(
         `Date de référence postérieure à la publication pour ${row.id}`,
       );

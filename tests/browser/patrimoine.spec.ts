@@ -90,3 +90,32 @@ test('la fiche relie les déclarations gouvernementales et le mandat municipal �
     320,
   );
 });
+
+test('la recherche municipale et la courbe de 1988 mènent aux justificatifs', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/recherche/#q=mandat+municipal+roussel');
+  await page
+    .locator('#search-results a[href="/patrimoine/#municipales-roussel"]')
+    .click();
+  const roussel = page.locator('#municipales-roussel');
+  await expect(roussel).toContainText('Maire de Saint-Amand-les-Eaux');
+  await expect(
+    roussel.getByRole('link', { name: /Déclarations patrimoniales/ }),
+  ).toHaveAttribute('href', '/patrimoine/roussel/');
+  await page.goto('/patrimoine/mitterrand/');
+  const figure = page.getByRole('figure', {
+    name: 'Solde du compte courant déclaré',
+  });
+  await expect(figure.getByText('7 mars 1988', { exact: true })).toBeVisible();
+  await expect(figure.getByRole('table')).toContainText(/73\s768,55/);
+  await figure
+    .getByRole('link', { name: 'Candidature à la présidentielle de 1988' })
+    .click();
+  const declaration = page.locator('#mitterrand-presidentielle-1988');
+  await expect(
+    declaration.getByRole('link', { name: /p\. 7044/ }),
+  ).toHaveAttribute('href', /JORFTEXT000000329069$/);
+  await expect(declaration).toContainText('483 890 F');
+});

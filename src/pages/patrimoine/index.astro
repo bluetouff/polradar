@@ -197,7 +197,16 @@ const coverage = patrimoine.elections.map((election) => ({
       </p>
       <ul class="patrimoine-municipal">
         {patrimoine.municipal.map(
-          ({ id, name, office, since, election, register, interests }) => (
+          ({
+            id,
+            name,
+            office,
+            since,
+            election,
+            register,
+            publicationNote,
+            interests,
+          }) => (
             <li id={`municipales-${id}`}>
               {candidateIds.has(id) ? (
                 <a href={`/candidats/${id}/`}>
@@ -207,12 +216,15 @@ const coverage = patrimoine.elections.map((election) => ({
                 <strong>{name}</strong>
               )}
               <span>
-                {office} · conseil municipal du{' '}
+                {office} · entrée en fonction le{' '}
                 <time datetime={since}>{datePatrimoine(since)}</time>
               </span>
               <div class="patrimoine-source-links">
                 <a href={election}>Source du mandat municipal ↗</a>
-                <a href={register}>Fiche HATVP ↗</a>
+                {register && <a href={register}>Fiche HATVP ↗</a>}
+                {byPerson.has(id) && (
+                  <a href={patrimoineUrl(id)}>Déclarations patrimoniales ↗</a>
+                )}
                 {interests.map(({ label, date, url }) => (
                   <a href={url}>
                     {label} ·{' '}
@@ -220,6 +232,7 @@ const coverage = patrimoine.elections.map((election) => ({
                   </a>
                 ))}
               </div>
+              {publicationNote && <span>{publicationNote}</span>}
             </li>
           ),
         )}

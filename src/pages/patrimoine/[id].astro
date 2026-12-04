@@ -54,8 +54,8 @@ const sourceKinds = {
       <section class="patrimoine-section" aria-labelledby="evolution">
         <h2 id="evolution">Évolution des montants déclarés</h2>
         <p>
-          Les points correspondent à la date de situation ou à la date portée
-          sur le formulaire. Le trait relie les observations.
+          Chaque point suit la date du relevé quand elle est indiquée. Sinon, la
+          date indiquée pour la déclaration sert de repère.
         </p>
         <div class="patrimoine-charts">
           {person.series.map((series) => (
@@ -73,10 +73,15 @@ const sourceKinds = {
       <h2 id="declarations">Déclarations et sources</h2>
       <ol class="patrimoine-records">
         {person.declarations.map((row) => {
-          const net = patrimoineNet(row.amounts);
+          const net = patrimoineNet(row.amounts, row.referenceDate);
           const metrics = [
             ['assets', row.amounts.assets?.cents, row.amounts.assets],
             ['debts', row.amounts.debts?.cents, row.amounts.debts],
+            [
+              'campaignDebts',
+              row.amounts.campaignDebts?.cents,
+              row.amounts.campaignDebts,
+            ],
             ['net', net, row.amounts.net],
             ['property', row.amounts.property?.cents, row.amounts.property],
             [
@@ -86,6 +91,11 @@ const sourceKinds = {
             ],
             ['sci', row.amounts.sci?.cents, row.amounts.sci],
             ['bank', row.amounts.bank?.cents, row.amounts.bank],
+            [
+              'currentAccount',
+              row.amounts.currentAccount?.cents,
+              row.amounts.currentAccount,
+            ],
             [
               'lifeInsurance',
               row.amounts.lifeInsurance?.cents,
@@ -128,6 +138,15 @@ const sourceKinds = {
                         <strong>{formatPatrimoine(cents!)}</strong>
                         {evidence ? (
                           <small>
+                            {evidence.observedAt && (
+                              <>
+                                Relevé au{' '}
+                                <time datetime={evidence.observedAt}>
+                                  {datePatrimoine(evidence.observedAt)}
+                                </time>{' '}
+                                ·{' '}
+                              </>
+                            )}
                             {evidence.passage}
                             {evidence.source && (
                               <>

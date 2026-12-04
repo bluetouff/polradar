@@ -12,7 +12,12 @@ import { questions } from './questions';
 import { measureSearchText, pollReferenceDate } from './features.mjs';
 import { everydayTools } from './everyday-tools.mjs';
 import { measureDiscovery } from './measure-discovery';
-import { patrimoineProfiles, patrimoineUrl } from './patrimoine.mjs';
+import {
+  municipalPatrimoineUrl,
+  patrimoine,
+  patrimoineProfiles,
+  patrimoineUrl,
+} from './patrimoine.mjs';
 export interface SearchEntry {
   id: string;
   type: string;
@@ -304,6 +309,25 @@ async function buildSearchIndex(): Promise<SearchEntry[]> {
       year: '',
       scope: '',
       date: person.declarations[0].referenceDate ?? '',
+    })),
+    ...patrimoine.municipal.map((mandate) => ({
+      id: `patrimoine-municipal-${mandate.id}`,
+      type: 'repere',
+      title: `Mandat municipal de ${mandate.name}`,
+      summary: `${mandate.office}. Sources du mandat et registre HATVP.`,
+      text: [
+        mandate.office,
+        'Patrimoine et intérêts des élus locaux. HATVP.',
+        ...mandate.interests.map(({ label }) => label),
+      ].join(' · '),
+      url: municipalPatrimoineUrl(mandate.id),
+      candidate: candidates.some(({ id }) => id === mandate.id)
+        ? mandate.id
+        : '',
+      theme: '',
+      year: '',
+      scope: '',
+      date: mandate.since,
     })),
     ...candidates.map((candidate) => ({
       id: `candidat-${candidate.id}`,
