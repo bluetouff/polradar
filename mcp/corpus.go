@@ -150,6 +150,7 @@ type snapshot struct {
 	commit                                                    string
 	root                                                      string
 	corpusDigest, compiledRetrievalDigest, publicSearchDigest string
+	passagesDigest                                            string
 	byID                                                      map[string]int
 	bySource                                                  map[string]source
 	people                                                    map[string]candidate
@@ -198,6 +199,7 @@ func (s *store) load() (*snapshot, error) {
 		Commit            string            `json:"sourceCommit"`
 		SHA256            map[string]string `json:"sha256"`
 		CompiledRetrieval string            `json:"retrievalIndexSHA256"`
+		Passages          string            `json:"passagesSHA256"`
 	}
 	if err := readData(filepath.Join(root, "build.json"), 4096, &marker); err != nil || !commitID.MatchString(marker.Commit) {
 		return nil, invalidCorpus
@@ -206,6 +208,7 @@ func (s *store) load() (*snapshot, error) {
 		return s.current, nil
 	}
 	c := &snapshot{commit: marker.Commit, root: root, corpusDigest: marker.SHA256[corpusExport],
+		passagesDigest:          marker.Passages,
 		publicSearchDigest:      marker.SHA256[publicSearchPath],
 		compiledRetrievalDigest: marker.CompiledRetrieval, byID: map[string]int{}, bySource: map[string]source{}}
 	c.contract, err = loadContract(root)

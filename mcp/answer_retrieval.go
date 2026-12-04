@@ -27,6 +27,7 @@ type retrievalIndex struct {
 	items     []retrievalItem
 	postings  map[string][]uint32
 	publicIDs map[string]int
+	passages  map[string][]int
 }
 
 // Rebuilt with the immutable snapshot. The first fallback can load optional
@@ -39,32 +40,40 @@ type retrievalCache struct {
 }
 
 func (cache *retrievalCache) find(c *snapshot, queries []retrievalQuery) ([]answerItem, error) {
+	var rows []answerItem
+	err := cache.withIndex(c, func(index *retrievalIndex) { rows = index.findWithSelectors(queries, c.retrievePollNoticePieces) })
+	return rows, err
+}
+
+func (cache *retrievalCache) withIndex(c *snapshot, use func(*retrievalIndex)) error {
 	cache.mu.RLock()
 	if index := cache.index; index != nil {
 		defer cache.mu.RUnlock()
 		cache.workers <- struct{}{}
 		defer func() { <-cache.workers }()
-		return index.findWithSelectors(queries, c.retrievePollNoticePieces), nil
+		use(index)
+		return nil
 	}
 	cache.mu.RUnlock()
 	cache.mu.Lock()
 	defer cache.mu.Unlock()
 	if cache.retired {
-		return nil, nil
+		return nil
 	}
 	if cache.index == nil {
 		index, err := c.readCompiledRetrievalIndex()
 		if err != nil {
 			index, err = c.buildRetrievalIndex()
 			if err != nil {
-				return nil, err
+				return err
 			}
 		}
 		cache.index = &index
 		// Bound simultaneous score maps under the service memory budget.
 		cache.workers = make(chan struct{}, 2)
 	}
-	return cache.index.findWithSelectors(queries, c.retrievePollNoticePieces), nil
+	use(cache.index)
+	return nil
 }
 
 func (c *snapshot) buildRetrievalIndex() (retrievalIndex, error) {
@@ -74,6 +83,9 @@ func (c *snapshot) buildRetrievalIndex() (retrievalIndex, error) {
 		c.appendRetrievalQuestionItems(emit)
 	})
 	if err := c.addPublicSearchPages(&index); err != nil {
+		return retrievalIndex{}, err
+	}
+	if err := c.addPublishedPassages(&index); err != nil {
 		return retrievalIndex{}, err
 	}
 	return index, nil
@@ -118,6 +130,9 @@ func (index *retrievalIndex) add(entry retrievalItem) {
 	}
 	for _, source := range item.Sources {
 		body.WriteString(source.Document + " " + source.Passage + " ")
+	}
+	if item.Passage != nil {
+		body.WriteString(item.Passage.Text + " ")
 	}
 	for _, fact := range item.Facts {
 		body.WriteString(fact.Label + " " + fact.Condition + " " + fact.Period + " ")
@@ -208,8 +223,8 @@ func (index *retrievalIndex) rank(query retrievalQuery) []int {
 	for id, score := range scores {
 		entry := index.items[id]
 		if query.collection != "" && entry.collection != query.collection ||
-			score.matched < min(2, len(terms)) || score.endpoints != len(required) || score.weight < totalWeight*0.46 || score.title == 0 && score.matched < 3 ||
-			(entry.collection == "archives" || entry.item.Status == "archive") && !entry.matchesArchive(query) || programme && !entry.isProgramme() || !entry.matchesPeople(query.people) {
+			score.matched < min(2, len(terms)) || score.endpoints != len(required) || score.weight < totalWeight*0.46 || score.title == 0 && score.matched < 3 && !query.discovery ||
+			(entry.collection == "archives" || entry.item.Status == "archive") && !query.discovery && !entry.matchesArchive(query) || programme && !entry.isProgramme() || !entry.matchesPeople(query.people) {
 			continue
 		}
 		ranked = append(ranked, id)
@@ -220,6 +235,12 @@ func (index *retrievalIndex) rank(query retrievalQuery) []int {
 			return order
 		}
 		left, right := index.items[a], index.items[b]
+		if (left.item.Passage != nil) != (right.item.Passage != nil) {
+			if left.item.Passage != nil {
+				return -1
+			}
+			return 1
+		}
 		if order := cmp.Compare(left.item.ID, right.item.ID); order != 0 {
 			return order
 		}
@@ -229,7 +250,13 @@ func (index *retrievalIndex) rank(query retrievalQuery) []int {
 		if order := cmp.Compare(left.item.Version, right.item.Version); order != 0 {
 			return order
 		}
-		return cmp.Compare(left.item.Sources[0].URL, right.item.Sources[0].URL)
+		if order := cmp.Compare(left.item.Sources[0].URL, right.item.Sources[0].URL); order != 0 {
+			return order
+		}
+		if left.item.Passage != nil && right.item.Passage != nil {
+			return cmp.Or(cmp.Compare(left.item.Passage.Source.Passage, right.item.Passage.Source.Passage), cmp.Compare(left.item.Passage.Text, right.item.Passage.Text))
+		}
+		return 0
 	})
 	return ranked
 }

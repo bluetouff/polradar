@@ -30,6 +30,9 @@ const { queryId, catalogueId } = Astro.props;
     )}
   </div>
   <ol id="answer-results"></ol>
+  <button id="answer-next" class="button small" type="button" hidden>
+    Résultats suivants
+  </button>
   <nav id="answer-paths" aria-label="Approfondir la réponse" hidden></nav>
   <details id="answer-coverage" hidden>
     <summary>Couverture et édition</summary>

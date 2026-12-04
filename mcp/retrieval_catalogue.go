@@ -36,7 +36,7 @@ func (index *retrievalIndex) exactTitle(question string) []int {
 	var matches []int
 	for _, posting := range rarest {
 		id := int(posting &^ retrievalTitleBit)
-		if posting&retrievalTitleBit != 0 && normalize(index.items[id].item.Title) == title {
+		if posting&retrievalTitleBit != 0 && index.items[id].collection != "passages" && normalize(index.items[id].item.Title) == title {
 			matches = append(matches, id)
 		}
 	}
@@ -75,6 +75,12 @@ func (entry retrievalItem) publicID() string {
 }
 
 func (index *retrievalIndex) appendRankItem(entry retrievalItem) {
+	if entry.collection == "passages" {
+		if index.passages == nil {
+			index.passages = map[string][]int{}
+		}
+		index.passages[entry.item.ID] = append(index.passages[entry.item.ID], len(index.items))
+	}
 	if id := entry.publicID(); id != "" {
 		index.publicIDs[id] = len(index.items)
 	}
@@ -160,26 +166,91 @@ func (c *snapshot) catalogueQuestion(question string) (string, bool) {
 	return key, ok && answerHas("mesure source question indicateur breve verification vote evenement agenda candidat dossier evolution sondage theme outil", kind)
 }
 
-func (c *snapshot) discoverDocuments(question, key string, exact bool) (documentaryAnswer, error) {
+func (c *snapshot) discoverDocumentPage(question, key string, exact bool, offset int) (documentaryAnswer, error) {
 	result := newDocumentaryAnswer("recherche")
 	people, topic := c.answerCandidates(normalize(question))
 	if exact {
 		people = nil
 	}
 	query := retrievalQuery{question: key, topic: topic, people: people, dates: answerDates(question), archive: asksRetrievalArchive(topic), discovery: true, exactID: exact}
-	results, err := c.retrieval.find(c, []retrievalQuery{query})
-	if err != nil {
-		return result, err
-	}
-	if len(results) == 0 {
-		result.finish(0, "")
-		return result, nil
-	}
-	result.Results = results
-	if exact {
-		result.finish(len(results), "Pièce identifiée dans le catalogue de cette édition.")
-	} else {
-		result.describe("partiel", "pieces_connexes", "Ouvrez le document ou le passage associé à chaque résultat.")
-	}
-	return result, nil
+	err := c.retrieval.withIndex(c, func(index *retrievalIndex) {
+		ranked := index.rank(query)
+		var opening *documentPassage
+		if exact || len(ranked) == 1 && normalize(index.items[ranked[0]].item.Title) == normalize(question) {
+			// The first result remains the original catalogue record, even when
+			// the document has multiple pages of passages.
+			if len(ranked) != 0 {
+				pieces := index.passages[index.items[ranked[0]].publicID()]
+				if len(pieces) > 0 {
+					// Keep archived excerpts on their own labelled records.
+					if index.items[pieces[0]].item.Status == index.items[ranked[0]].item.Status {
+						opening = index.items[pieces[0]].item.Passage
+						pieces = pieces[1:]
+					}
+					ranked = append(slices.Clone(ranked), pieces...)
+				}
+			}
+		}
+		ranked = index.distinctPassages(ranked)
+		if len(people) > 1 {
+			first := make([]int, 0, len(people))
+			for _, person := range people {
+				pos := slices.IndexFunc(ranked, func(i int) bool { return index.items[i].item.Person == person.ID })
+				if pos >= 0 {
+					first = append(first, ranked[pos])
+				} else {
+					result.Coverage.Unrepresented = append(result.Coverage.Unrepresented, person.Name)
+				}
+			}
+			ranked = append(first, slices.DeleteFunc(ranked, func(i int) bool { return slices.Contains(first, i) })...)
+		}
+		limit := answerLimit
+		if exact && offset == 0 {
+			limit = 1
+		}
+		result.Coverage.Limit = limit
+		end := min(len(ranked), offset+limit)
+		for _, id := range ranked[min(offset, end):end] {
+			entry := index.items[id]
+			item := entry.item
+			if entry.selectFacts != nil {
+				item = entry.selectFacts(query, item)
+			}
+			if opening != nil && id == ranked[0] {
+				item.Passage = opening
+			}
+			result.Results = append(result.Results, item)
+		}
+		total := len(ranked)
+		result.Coverage.Total = &total
+		switch {
+		case total == 0:
+			result.finish(0, "")
+		case end < total:
+			result.Coverage.Next = &end
+			result.describe("partiel", "liste_bornee", "Les résultats suivants sont disponibles dans la même édition.")
+		case exact:
+			result.describe("documente", "", "Pièce identifiée dans le catalogue de cette édition.")
+		default:
+			result.describe("partiel", "pieces_connexes", "Chaque résultat renvoie au document ou au passage retrouvé.")
+		}
+	})
+	return result, err
+}
+
+func (index *retrievalIndex) distinctPassages(rows []int) []int {
+	type identity struct{ nature, url, text, person, status string }
+	seen := map[identity]bool{}
+	return slices.DeleteFunc(rows, func(i int) bool {
+		item := index.items[i].item
+		if item.Passage == nil {
+			return false
+		}
+		key := identity{item.Passage.Nature, item.Passage.Source.URL, item.Passage.Text, item.Person, item.Status}
+		if seen[key] {
+			return true
+		}
+		seen[key] = true
+		return false
+	})
 }

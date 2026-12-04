@@ -177,7 +177,40 @@ function renderResult(
     if (text(relation.justification))
       row.append(el('p', text(relation.justification), 'answer-meta'));
   }
-  if (text(entry.resume)) row.append(el('p', text(entry.resume)));
+  const passage = record(entry.passageIndexe);
+  const source = record(passage.source);
+  const excerpt = text(passage.texte);
+  const citation = documentLink(text(source.document), source.url, true);
+  if (excerpt && citation) {
+    const original = passage.nature === 'citation-originale';
+    const section = el('div', undefined, 'answer-passage');
+    section.append(
+      el('strong', original ? 'Extrait du document' : 'Texte de Polradar'),
+    );
+    section.append(el(original ? 'blockquote' : 'p', excerpt));
+    const reference = el('p', undefined, 'answer-meta');
+    reference.append(citation);
+    if (text(source.passage)) reference.append(' · ', text(source.passage));
+    section.append(reference);
+    for (const ref of rows(passage.references)) {
+      const link = documentLink(text(ref.libelle), ref.url, true);
+      if (link) {
+        const line = el('p');
+        line.append(link);
+        section.append(line);
+      }
+    }
+    row.append(section);
+  } else if (entry.contenuDisponible === 'notice-seule') {
+    row.append(
+      el(
+        'p',
+        'Notice seule. Le texte original se consulte sur le site source.',
+      ),
+    );
+  }
+  if (text(entry.resume) && text(entry.resume) !== excerpt)
+    row.append(el('p', text(entry.resume)));
   for (const fact of rows(entry.biographie)) {
     const source = record(fact.source);
     const sentence = text(fact.texte);
@@ -337,6 +370,14 @@ export function documentaryAnswer() {
   const correction =
     document.querySelector<HTMLAnchorElement>('#answer-correction')!;
   const retry = document.querySelector<HTMLButtonElement>('#answer-retry')!;
+  const next = document.querySelector<HTMLButtonElement>('#answer-next')!;
+  type RequestOptions = {
+    mode?: 'recherche';
+    offset?: number;
+    expectedRevision?: string;
+  };
+  let lastOptions: RequestOptions = {};
+  let continuation: RequestOptions | undefined;
   let active: AbortController | undefined;
   let last = '';
   let focus = true;
@@ -363,6 +404,21 @@ export function documentaryAnswer() {
     if (!status || !Array.isArray(answer.resultats))
       throw Error('Structure inconnue');
     const items = rows(answer.resultats).filter((entry) => text(entry.titre));
+    const { suivant } = record(answer.couverture);
+    const revision = text(envelope.revisionDuSite);
+    if (
+      typeof suivant === 'number' &&
+      Number.isSafeInteger(suivant) &&
+      suivant > (lastOptions.offset ?? 0) &&
+      /^[a-f0-9]{40}$/.test(revision)
+    ) {
+      continuation = {
+        mode: 'recherche',
+        offset: suivant,
+        expectedRevision: revision,
+      };
+      next.hidden = false;
+    }
     const absence = record(answer.absence);
     const missingDocumentField =
       state === 'sans-resultat' && absence.portee === 'document';
@@ -396,6 +452,7 @@ export function documentaryAnswer() {
         renderResult(entry, index, items.length === 1 && entry.titre === title),
       ),
     );
+    results.start = 1 + (lastOptions.offset ?? 0);
     correction.hidden = !items.length;
     if (absenceProof) paths.append(absenceProof);
     for (const target of rows(answer.liens)) {
@@ -426,7 +483,6 @@ export function documentaryAnswer() {
         el('p', 'Corpus vérifié le ' + dayText(envelope.corpusVerifieLe) + '.'),
       );
     }
-    const revision = text(envelope.revisionDuSite);
     if (/^[a-f\d]{40}$/.test(revision)) {
       const edition = el('p', 'Révision du corpus ');
       const code = el('code', revision.slice(0, 12));
@@ -444,6 +500,8 @@ export function documentaryAnswer() {
     active?.abort();
     active = undefined;
     last = '';
+    continuation = undefined;
+    next.hidden = true;
     panel.hidden = true;
     delete panel.dataset.layout;
     retry.hidden = true;
@@ -457,10 +515,15 @@ export function documentaryAnswer() {
     coverage.open = false;
   }
 
-  async function lookup(question: string, moveFocus = true) {
+  async function lookup(
+    question: string,
+    moveFocus = true,
+    options: RequestOptions = {},
+  ) {
     clear();
     if (!question.trim()) return;
     last = question;
+    lastOptions = options;
     focus = moveFocus;
     const current = new AbortController();
     active = current;
@@ -477,9 +540,18 @@ export function documentaryAnswer() {
           'Content-Type': 'application/json',
         },
         signal: AbortSignal.any([current.signal, AbortSignal.timeout(12000)]),
-        body: JSON.stringify({ question }),
+        body: JSON.stringify({ question, ...options }),
       });
       if (active !== current) return;
+      if (response.status === 409) {
+        lastOptions = { mode: 'recherche' };
+        present(
+          'Nouvelle édition disponible',
+          'Relancez la recherche pour lire les textes de cette édition.',
+          'indisponible',
+        );
+        return;
+      }
       if (response.status === 429) {
         present(
           'Trop de demandes',
@@ -506,6 +578,9 @@ export function documentaryAnswer() {
       }
     }
   }
-  retry.addEventListener('click', () => void lookup(last));
+  retry.addEventListener('click', () => void lookup(last, true, lastOptions));
+  next.addEventListener('click', () => {
+    if (continuation) void lookup(last, true, continuation);
+  });
   return { clear, lookup };
 }

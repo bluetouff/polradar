@@ -16,6 +16,10 @@ Pour un sondage, conserver la notice et sa page, le terrain, la publication, la 
 
 Les articles utilisent les champs `title`, `description`, `category`, `published`, `updated`, `sources`, `themes`, `featured` et `draft`. Les identifiants de sources et de thèmes doivent déjà exister. Aucune donnée indisponible ne doit être remplacée par un chiffre plausible.
 
+La recherche indexe les champs des fiches et les passages des pages publiées. Pour un nouveau composant, placer `data-search-body` sur la partie documentaire du HTML. Relier les notes de tableau avec `aria-describedby` et conserver les unités dans la légende ou les en-têtes.
+
+Un document externe enregistré dans les sources reste consultable par sa notice. Pour rendre son texte interrogeable, ajouter les passages relus dans `src/data/passages-sources/<identifiant de la source>.json`. Le champ `couverture` vaut `extraits` et chaque entrée de `passages` comporte `texte`, `repere` et `fragment`. Reproduire les réserves indispensables dans le même passage. Pour une transcription complète dont la republication est autorisée, indiquer `texte-integral`, le lien `licence` et l’empreinte `sha256Original` du document transcrit.
+
 Exécuter `npm run validate`, `npm run test:e2e` et `npm run security:audit` avant une fusion. Une contribution n’autorise pas à modifier les secrets, l’infrastructure ou les données de production.
 
 ## Brèves illustrées

@@ -1,6 +1,7 @@
 import { readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
+import { execFileSync } from 'node:child_process';
 import {
   compactSearchLimits,
   compactSearchPath,
@@ -253,6 +254,13 @@ for (const resource of [
 }
 const manifest = {
   sourceCommit,
+  passagesSHA256: execFileSync(
+    'python3',
+    ['scripts/build-search-passages.py', root],
+    {
+      encoding: 'utf8',
+    },
+  ).trim(),
   builtAt: new Date().toISOString(),
   repository: 'bluetouff/polradar',
   sha256: surfaces,
