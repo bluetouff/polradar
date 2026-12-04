@@ -98,6 +98,23 @@ func answerCitationValue(fact answerFact) string {
 	return value + " " + answerExpandedUnit(fact.Unit)
 }
 
+// A minimum age can differ by population within the same passage. Carry the
+// population in the citable value as well as in the original editorial label.
+var minimumAgePopulation = regexp.MustCompile(`(?i)^âge (?:minimal|minimum)(?: (?:prévu|requis))? pour (.{1,120})$`)
+
+func qualifyCitation(fact answerFact) string {
+	value := fact.ValeurCitable
+	if value == "" {
+		value = answerCitationValue(fact)
+	}
+	if fact.Unit == "ans" && answerNumberParts.MatchString(fact.Value) && value == answerCitationValue(fact) {
+		if match := minimumAgePopulation.FindStringSubmatch(fact.Label); match != nil {
+			return "Dès " + value + " pour " + match[1]
+		}
+	}
+	return value
+}
+
 func (answer *documentaryAnswer) bindFactCitations() {
 	for i := range answer.Results {
 		item := &answer.Results[i]
@@ -121,9 +138,7 @@ func (answer *documentaryAnswer) bindFactCitations() {
 			if item.Passage != nil || len(item.Passages) != 0 {
 				fact.SourcePassage = source.Passage
 			}
-			if fact.ValeurCitable == "" {
-				fact.ValeurCitable = answerCitationValue(*fact)
-			}
+			fact.ValeurCitable = qualifyCitation(*fact)
 		}
 	}
 }
