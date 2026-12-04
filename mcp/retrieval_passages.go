@@ -194,6 +194,10 @@ func (c *snapshot) readPublishedPassages(index *retrievalIndex, appendItem func(
 				if !valid {
 					return invalidCorpus
 				}
+				sourceRow, present := index.publicIDs["source-"+row.Rattachement.Source]
+				if present && index.items[sourceRow].item.Content == "notice-seule" {
+					index.items[sourceRow].item.Content = "reperes-documentaires"
+				}
 			}
 			appendItem(retrievalItem{collection: "passages", item: item, text: c.people[item.Person].Name + " " + terms})
 			count++

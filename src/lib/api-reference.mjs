@@ -412,7 +412,12 @@ const schemas = {
               resume: str,
               contenuDisponible: {
                 ...str,
-                enum: ['extraits', 'texte-integral', 'notice-seule'],
+                enum: [
+                  'extraits',
+                  'texte-integral',
+                  'reperes-documentaires',
+                  'notice-seule',
+                ],
               },
               passageIndexe: ref('PassageIndexe'),
               passagesIndexes: { ...array(ref('PassageIndexe')), maxItems: 4 },

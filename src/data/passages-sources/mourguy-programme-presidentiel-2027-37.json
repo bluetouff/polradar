@@ -1,0 +1,63 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.udg.fr/programme-UDG-MOURGUY-election-presidentielle-2027.php",
+  "sha256Original": "2e1fe9a88fd4c691f33150b936106a9dd2e0694c5c3dbf4080205df085639497",
+  "passages": [
+    {
+      "texte": "améliorer la qualité de l'eau",
+      "repere": "Point 37, « Pêche ». Paragraphe sur l’aménagement du milieu naturel et les frayères.",
+      "fragment": ":~:text=am%C3%A9liorer%20la%20qualit%C3%A9%20de%20l%27eau"
+    },
+    {
+      "texte": "activités touristiques liées à la pêche, et",
+      "repere": "Point 37, « Pêche ». Paragraphe suivant la proposition sur les pouvoirs nationaux, action de l’Union européenne.",
+      "fragment": ":~:text=activit%C3%A9s%20touristiques%20li%C3%A9es%20%C3%A0%20la%20p%C3%AAche%2C%20et"
+    },
+    {
+      "texte": "Dans la même optique, nous ne pouvons tolérer l'assèchement des milieux humides au profit de l'urbanisation.",
+      "repere": "Point 37, « Pêche ». Paragraphe après la proposition sur les frayères et la qualité de l’eau.",
+      "fragment": ":~:text=Dans%20la%20m%C3%AAme%20optique%2C%20nous%20ne%20pouvons%20tol%C3%A9rer%20l%27ass%C3%A8chement%20des%20milieux%20humides%20au%20profit%20de%20l%27urbanisation."
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "mourguy-udg-frayeres-qualite-eau",
+      "version": 1,
+      "repere": "Point 37, « Pêche ». Paragraphe sur l’aménagement du milieu naturel et les frayères.",
+      "ancreFiche": "",
+      "fragment": ":~:text=am%C3%A9liorer%20la%20qualit%C3%A9%20de%20l%27eau",
+      "empreinte": "5eed72541ebc188b282223e0320543243dac67d85d22229849aa7b7a5173edb0",
+      "termes": ["améliorer", "eau", "qualité"]
+    },
+    {
+      "fiche": "mourguy-udg-encadrer-peche-sportive-et-tourisme-de-peche",
+      "version": 1,
+      "repere": "Point 37, « Pêche ». Paragraphe suivant la proposition sur les pouvoirs nationaux, action de l’Union européenne.",
+      "ancreFiche": "",
+      "fragment": ":~:text=activit%C3%A9s%20touristiques%20li%C3%A9es%20%C3%A0%20la%20p%C3%AAche%2C%20et",
+      "empreinte": "b1506c845e68f4ddc6ed9ee1eeebdd78529c70eab2c8e505b95200a5a5658481",
+      "termes": ["activités", "liées", "pêche", "touristiques"]
+    },
+    {
+      "fiche": "mourguy-udg-proteger-zones-humides-urbanisation",
+      "version": 1,
+      "repere": "Point 37, « Pêche ». Paragraphe après la proposition sur les frayères et la qualité de l’eau.",
+      "ancreFiche": "",
+      "fragment": ":~:text=Dans%20la%20m%C3%AAme%20optique%2C%20nous%20ne%20pouvons%20tol%C3%A9rer%20l%27ass%C3%A8chement%20des%20milieux%20humides%20au%20profit%20de%20l%27urbanisation.",
+      "empreinte": "306b1190f6fc7318d0dbf20f6c2adfa28fd7a7402539d4fe569bf357bb46e660",
+      "termes": [
+        "assèchement",
+        "humides",
+        "milieux",
+        "même",
+        "nous",
+        "optique",
+        "pouvons",
+        "profit",
+        "tolérer",
+        "urbanisation"
+      ]
+    }
+  ]
+}

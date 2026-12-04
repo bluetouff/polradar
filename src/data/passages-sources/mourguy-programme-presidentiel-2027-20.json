@@ -1,0 +1,50 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.udg.fr/programme-UDG-MOURGUY-election-presidentielle-2027.php",
+  "sha256Original": "2e1fe9a88fd4c691f33150b936106a9dd2e0694c5c3dbf4080205df085639497",
+  "passages": [
+    {
+      "texte": "eau, d'électricité et de gaz",
+      "repere": "Point 20, « Protection sociale, retraites et logement ». Préambule du point « Social », passage sur le quota mensuel gratuit.",
+      "fragment": ":~:text=eau%2C%20d%27%C3%A9lectricit%C3%A9%20et%20de%20gaz"
+    },
+    {
+      "texte": "Nous proposons de prendre pour TOUS les citoyens le calcul de la retraite sur les 24 derniers mois de travail actif.",
+      "repere": "Point 20, « Protection sociale, retraites et logement ». Sous-partie « Les retraites », point 1, proposition d’unification et de programmation sur dix ans.",
+      "fragment": ":~:text=Nous%20proposons%20de%20prendre%20pour%20TOUS%20les%20citoyens%20le%20calcul%20de%20la%20retraite%20sur%20les%2024%20derniers%20mois%20de%20travail%20actif."
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "mourguy-udg-volume-minimal-eau-electricite-gratuit",
+      "version": 2,
+      "repere": "Point 20, « Protection sociale, retraites et logement ». Préambule du point « Social », passage sur le quota mensuel gratuit.",
+      "ancreFiche": "",
+      "fragment": ":~:text=eau%2C%20d%27%C3%A9lectricit%C3%A9%20et%20de%20gaz",
+      "empreinte": "6dc0d3b426e31ce9e7a88b34460fc3ebf166339fb094d936fa20434e1bd04f70",
+      "termes": ["eau", "gaz", "électricité"]
+    },
+    {
+      "fiche": "mourguy-udg-unifier-calcul-pensions-vingt-quatre-derniers-mois",
+      "version": 1,
+      "repere": "Point 20, « Protection sociale, retraites et logement ». Sous-partie « Les retraites », point 1, proposition d’unification et de programmation sur dix ans.",
+      "ancreFiche": "",
+      "fragment": ":~:text=Nous%20proposons%20de%20prendre%20pour%20TOUS%20les%20citoyens%20le%20calcul%20de%20la%20retraite%20sur%20les%2024%20derniers%20mois%20de%20travail%20actif.",
+      "empreinte": "4b2935fea22189b149462fb9290833c353b03bd66f5a07937e7d53212d58b63e",
+      "termes": [
+        "actif",
+        "calcul",
+        "citoyens",
+        "derniers",
+        "mois",
+        "nous",
+        "prendre",
+        "proposons",
+        "retraite",
+        "tous",
+        "travail"
+      ]
+    }
+  ]
+}

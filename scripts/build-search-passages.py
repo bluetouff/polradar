@@ -218,7 +218,7 @@ def measure_passages(corpus, sources, verified, emit):
                  refs=[{'document': source['title'], 'url': source_url}], binding=binding)
             linked.add(sid)
             count += 1
-    return len(linked), count
+    return linked, count
 
 
 def build(site, data):
@@ -329,10 +329,11 @@ def build(site, data):
         corpus = json.loads((site / 'api/corpus.json').read_bytes())
         linked, locators = measure_passages(corpus, sources, verified, emit)
     else:
-        linked, locators = 0, 0
+        linked, locators = set(), 0
     flush()
     manifest = encoded(dict(version=1, lots=shards, passages=len(seen), textesIntegraux=full, sourcesAvecExtrait=len(originals) - len(full),
-                            sourcesNoticeSeule=len(sources) - len(originals), sourcesAvecRepereDeFiche=linked, reperesDeFiches=locators))
+                            sourcesNoticeSeule=len(set(sources) - originals - linked), sourcesAvecReperesSeuls=len(linked-originals),
+                            sourcesAvecRepereDeFiche=len(linked), reperesDeFiches=locators))
     (destination / 'catalogue.json').write_bytes(manifest)
     return hashlib.sha256(manifest).hexdigest()
 

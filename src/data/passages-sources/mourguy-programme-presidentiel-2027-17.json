@@ -1,0 +1,38 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.udg.fr/programme-UDG-MOURGUY-election-presidentielle-2027.php",
+  "sha256Original": "2e1fe9a88fd4c691f33150b936106a9dd2e0694c5c3dbf4080205df085639497",
+  "passages": [
+    {
+      "texte": "les conseils municipaux des villes de plus de 6",
+      "repere": "Point 17, « Handicap ». Début du chapitre, proposition énumérant les assemblées concernées.",
+      "fragment": ":~:text=les%20conseils%20municipaux%20des%20villes%20de%20plus%20de%206"
+    },
+    {
+      "texte": "rénovation d'un lieu destiné au public",
+      "repere": "Point 17, « Handicap ». Liste de propositions, passage sur les toilettes et exemple du restaurant.",
+      "fragment": ":~:text=r%C3%A9novation%20d%27un%20lieu%20destin%C3%A9%20au%20public"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "mourguy-udg-quota-elus-situation-handicap",
+      "version": 1,
+      "repere": "Point 17, « Handicap ». Début du chapitre, proposition énumérant les assemblées concernées.",
+      "ancreFiche": "",
+      "fragment": ":~:text=les%20conseils%20municipaux%20des%20villes%20de%20plus%20de%206",
+      "empreinte": "859edc2c2dea79ed4cc03c2a495d053031322d33677367bdbe72fdc47e4ff4ec",
+      "termes": ["conseils", "municipaux", "villes"]
+    },
+    {
+      "fiche": "mourguy-udg-toilettes-accessibles-lieux-publics-neufs-renoves",
+      "version": 1,
+      "repere": "Point 17, « Handicap ». Liste de propositions, passage sur les toilettes et exemple du restaurant.",
+      "ancreFiche": "",
+      "fragment": ":~:text=r%C3%A9novation%20d%27un%20lieu%20destin%C3%A9%20au%20public",
+      "empreinte": "edd8d3cbc0a6b55cd8d7b73129863ac9d25ac99cedb181ff788841a065bf9770",
+      "termes": ["destiné", "lieu", "public", "rénovation"]
+    }
+  ]
+}
