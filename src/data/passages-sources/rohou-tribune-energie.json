@@ -1,0 +1,45 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://les-ecologistes-mei.org/decarboner-sans-denaturer-refonder-la-politique-energetique-francaise/",
+  "sha256Original": "4f84a960935dd602600c4e2dceac10f5bf597033371ce13ff771d17e0707f3d3",
+  "passages": [
+    {
+      "texte": "Des capacités EnR déjà surabondantes",
+      "repere": "Sections sur les critères des filières et « Des capacités EnR déjà surabondantes ».",
+      "fragment": "main-content"
+    },
+    {
+      "texte": "de publier les capacités réellement en portefeuille pour chaque filière ;",
+      "repere": "Section finale « Repenser le système énergétique avec lucidité », premier point.",
+      "fragment": "main-content"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "rohou-capacites-intermittentes",
+      "version": 2,
+      "repere": "Sections sur les critères des filières et « Des capacités EnR déjà surabondantes ».",
+      "ancreFiche": "",
+      "fragment": "main-content",
+      "empreinte": "e386c2396d65915c726d8be165f0ecc5608f3da16bdf168e3c8025ef86198b6e",
+      "termes": ["capacités", "déjà", "enr", "surabondantes"]
+    },
+    {
+      "fiche": "rohou-portefeuille-energie",
+      "version": 2,
+      "repere": "Section finale « Repenser le système énergétique avec lucidité », premier point.",
+      "ancreFiche": "",
+      "fragment": "main-content",
+      "empreinte": "f346a2761956d6bea4903cc8b4eaeb180ee10bdfb7922c3f68228eb106d2e7a3",
+      "termes": [
+        "capacités",
+        "chaque",
+        "filière",
+        "portefeuille",
+        "publier",
+        "réellement"
+      ]
+    }
+  ]
+}

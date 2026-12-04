@@ -1,0 +1,82 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.autun-infos.com/news/bourgogne-franche-comte/bourgogne-franche-comte/gilles-platret-les-francais-doivent-savoir-ce-qui-s-est-reellement-passe-le-17-octobre-et-ce-qui-va-recommencer-dans-les-jours-et-les-mois-qui-viennent-1792360800.html",
+  "sha256Original": "3e620b04b401b4673ade55f05664f74a7806a80effedf50648599c51bd90a92c",
+  "passages": [
+    {
+      "texte": "Et pour cela doubler dès cette année le budget de la Police et celui de la Justice.",
+      "repere": "Communiqué signé, deuxième point, passage sur les choix budgétaires.",
+      "fragment": ":~:text=doubler%20d%C3%A8s%20cette%20ann%C3%A9e%20le%20budget%20de%20la%20Police%20et%20celui%20de%20la%20Justice"
+    },
+    {
+      "texte": "l’expulsion immédiate du personnel de l’ambassade de Téhéran à Paris",
+      "repere": "Communiqué signé, dernier point, passage sur les relations diplomatiques et le personnel de l’ambassade.",
+      "fragment": ":~:text=l%E2%80%99expulsion%20imm%C3%A9diate%20du%20personnel%20de%20l%E2%80%99ambassade%20de%20T%C3%A9h%C3%A9ran%20%C3%A0%20Paris"
+    },
+    {
+      "texte": "• d’abord l’interdiction de la France insoumise.",
+      "repere": "Communiqué signé, premier point de la liste des mesures demandées après le 17 octobre.",
+      "fragment": ":~:text=l%E2%80%99interdiction%20de%20la%20France%20insoumise"
+    },
+    {
+      "texte": "l’évolution de la doctrine de l’emploi de la force",
+      "repere": "Communiqué signé, deuxième point, passage sur la doctrine d’emploi de la force.",
+      "fragment": ":~:text=l%E2%80%99%C3%A9volution%20de%20la%20doctrine%20de%20l%E2%80%99emploi%20de%20la%20force"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "platret-renforcer-moyens-securite-justice",
+      "version": 2,
+      "repere": "Communiqué signé, deuxième point, passage sur les choix budgétaires.",
+      "ancreFiche": ":~:text=doubler%20d%C3%A8s%20cette%20ann%C3%A9e%20le%20budget%20de%20la%20Police%20et%20celui%20de%20la%20Justice",
+      "fragment": ":~:text=doubler%20d%C3%A8s%20cette%20ann%C3%A9e%20le%20budget%20de%20la%20Police%20et%20celui%20de%20la%20Justice",
+      "empreinte": "73599700c95d56af0199f6dc8a0b580cf95313679713ee185c38bc23f28f7e81",
+      "termes": [
+        "année",
+        "budget",
+        "cela",
+        "celui",
+        "doubler",
+        "dès",
+        "justice",
+        "police"
+      ]
+    },
+    {
+      "fiche": "platret-renvoyer-ambassadeur-iran",
+      "version": 2,
+      "repere": "Communiqué signé, dernier point, passage sur les relations diplomatiques et le personnel de l’ambassade.",
+      "ancreFiche": ":~:text=l%E2%80%99expulsion%20imm%C3%A9diate%20du%20personnel%20de%20l%E2%80%99ambassade%20de%20T%C3%A9h%C3%A9ran%20%C3%A0%20Paris",
+      "fragment": ":~:text=l%E2%80%99expulsion%20imm%C3%A9diate%20du%20personnel%20de%20l%E2%80%99ambassade%20de%20T%C3%A9h%C3%A9ran%20%C3%A0%20Paris",
+      "empreinte": "92530b17e7445fd511a10bd2456c08c4b534d61faabb0133f7bdac2c8f7eae8c",
+      "termes": [
+        "ambassade",
+        "expulsion",
+        "immédiate",
+        "paris",
+        "personnel",
+        "téhéran"
+      ]
+    },
+    {
+      "fiche": "platret-interdire-france-insoumise",
+      "version": 1,
+      "repere": "Communiqué signé, premier point de la liste des mesures demandées après le 17 octobre.",
+      "ancreFiche": ":~:text=l%E2%80%99interdiction%20de%20la%20France%20insoumise",
+      "fragment": ":~:text=l%E2%80%99interdiction%20de%20la%20France%20insoumise",
+      "empreinte": "d3652f4d09776814d848471478c8443d539bcf7fa60c41561b73b60f5e09a416",
+      "termes": ["abord", "france", "insoumise", "interdiction"]
+    },
+    {
+      "fiche": "platret-reexaminer-doctrine-emploi-force",
+      "version": 1,
+      "repere": "Communiqué signé, deuxième point, passage sur la doctrine d’emploi de la force.",
+      "ancreFiche": ":~:text=l%E2%80%99%C3%A9volution%20de%20la%20doctrine%20de%20l%E2%80%99emploi%20de%20la%20force",
+      "fragment": ":~:text=l%E2%80%99%C3%A9volution%20de%20la%20doctrine%20de%20l%E2%80%99emploi%20de%20la%20force",
+      "empreinte": "24143f77779dc6c71bbe48b67d31867f8fc6c05f4543f3db9791842d3cab2168",
+      "termes": ["doctrine", "emploi", "force", "évolution"]
+    }
+  ]
+}

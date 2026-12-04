@@ -1,0 +1,46 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.edouardphilippe.fr/actualites/au-sommet-de-l-elevage-edouard-philippe-defend-le-travail-des-agriculteurs",
+  "sha256Original": "6eaae1d52d89319b490bcc71a447319b5584b7311c9ee0d2e5af92595ecfaa2b",
+  "passages": [
+    {
+      "texte": "des aides pour transmettre et s’installer ;",
+      "repere": "Liste des annonces du Sommet de l’élevage.",
+      "fragment": ":~:text=des%20aides%20pour%20transmettre%20et%20s%E2%80%99installer"
+    },
+    {
+      "texte": "plus aucune norme française qui s’ajoute aux normes européennes ;",
+      "repere": "Premier point du programme présenté au Sommet de l’élevage.",
+      "fragment": ":~:text=plus%20aucune%20norme%20fran%C3%A7aise%20qui%20s%E2%80%99ajoute%20aux%20normes%20europ%C3%A9ennes"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "philippe-aider-installation-transmission-fermes",
+      "version": 1,
+      "repere": "Liste des annonces du Sommet de l’élevage.",
+      "ancreFiche": ":~:text=des%20aides%20pour%20transmettre%20et%20s%E2%80%99installer",
+      "fragment": ":~:text=des%20aides%20pour%20transmettre%20et%20s%E2%80%99installer",
+      "empreinte": "05857e53ad82b56869b365704d7b0bf4a90b4a9a3c9fcd251e2b67d0720ff271",
+      "termes": ["aides", "installer", "transmettre"]
+    },
+    {
+      "fiche": "philippe-stop-surtransposition-normes-agricoles",
+      "version": 1,
+      "repere": "Premier point du programme présenté au Sommet de l’élevage.",
+      "ancreFiche": ":~:text=plus%20aucune%20norme%20fran%C3%A7aise%20qui%20s%E2%80%99ajoute%20aux%20normes%20europ%C3%A9ennes",
+      "fragment": ":~:text=plus%20aucune%20norme%20fran%C3%A7aise%20qui%20s%E2%80%99ajoute%20aux%20normes%20europ%C3%A9ennes",
+      "empreinte": "a04e7ce5a61bc8ac377880e590777133b5fd078d26cca357512a2e3277bff619",
+      "termes": [
+        "ajoute",
+        "aucune",
+        "européennes",
+        "française",
+        "norme",
+        "normes",
+        "qui"
+      ]
+    }
+  ]
+}

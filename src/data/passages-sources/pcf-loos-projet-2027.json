@@ -1,0 +1,38 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://loos.pcf.fr/?page_id=21",
+  "sha256Original": "fce22d7ce93077d4eb5924a8573725097c905b5bdbf2ea81d51f0ea06a9b6a05",
+  "passages": [
+    {
+      "texte": "Doubler la part de l’industrie dans le PIB",
+      "repere": "Vivre, paragraphe industrie et écologie",
+      "fragment": ":~:text=Doubler%20la%20part%20de%20l%E2%80%99industrie%20dans%20le%20PIB"
+    },
+    {
+      "texte": "taxes sur les produits de première nécessité",
+      "repere": "Vivre, paragraphe services publics et logement",
+      "fragment": ":~:text=taxes%20sur%20les%20produits%20de%20premi%C3%A8re%20n%C3%A9cessit%C3%A9"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "roussel-doubler-part-industrie-pib",
+      "version": 1,
+      "repere": "Vivre, paragraphe industrie et écologie",
+      "ancreFiche": "",
+      "fragment": ":~:text=Doubler%20la%20part%20de%20l%E2%80%99industrie%20dans%20le%20PIB",
+      "empreinte": "769cc0775f76716ea6531811ab28b797bab9417e4fa015d4c39d148bf3888b81",
+      "termes": ["doubler", "industrie", "part", "pib"]
+    },
+    {
+      "fiche": "roussel-baisser-taxes-produits-necessite",
+      "version": 1,
+      "repere": "Vivre, paragraphe services publics et logement",
+      "ancreFiche": "",
+      "fragment": ":~:text=taxes%20sur%20les%20produits%20de%20premi%C3%A8re%20n%C3%A9cessit%C3%A9",
+      "empreinte": "5f875fe3ce5b37bc42027cd5684f2769639454e582d5681938a826591c006568",
+      "termes": ["nécessité", "première", "produits", "taxes"]
+    }
+  ]
+}

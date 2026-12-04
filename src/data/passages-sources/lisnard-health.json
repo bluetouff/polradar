@@ -1,0 +1,146 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.unenouvelleenergie.fr/notre-programme/sante/",
+  "sha256Original": "68c4f3353a21b9b6edf64918cf15be5e3ed2c887bd317c13a61f68e538de5866",
+  "passages": [
+    {
+      "texte": "Nous proposons un conventionnement différencié : la Sécurité sociale rembourse mieux les actes dans les zones sous-dotées que dans les zones saturées.",
+      "repere": "Section « Garantir l’accès aux soins par la liberté », conventionnement différencié.",
+      "fragment": ":~:text=la%20S%C3%A9curit%C3%A9%20sociale%20rembourse%20mieux%20les%20actes%20dans%20les%20zones%20sous%2Ddot%C3%A9es"
+    },
+    {
+      "texte": "étudiants en médecine d’ici 2030",
+      "repere": "Dossier initial : Liberté d’installation et proximité",
+      "fragment": "contenu-principal"
+    },
+    {
+      "texte": "un consortium pharmaceutique européen",
+      "repere": "Partie 4 : souveraineté sanitaire",
+      "fragment": "contenu-principal"
+    },
+    {
+      "texte": "Nous voulons supprimer les ARS, transférer les responsabilités aux préfets et aux élus, redonner aux maires la présidence des conseils d’administration des hôpitaux.",
+      "repere": "Santé, partie 2, paragraphe sur les maires.",
+      "fragment": "contenu-principal"
+    },
+    {
+      "texte": "Nous proposons aussi de réinvestir dans la recherche publique en santé, et de créer des clusters français de biotechnologie et de médecine génomique.",
+      "repere": "Santé, partie 4, paragraphe sur la recherche publique.",
+      "fragment": "contenu-principal"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "lisnard-sante-1",
+      "version": 3,
+      "repere": "Section « Garantir l’accès aux soins par la liberté », conventionnement différencié.",
+      "ancreFiche": ":~:text=la%20S%C3%A9curit%C3%A9%20sociale%20rembourse%20mieux%20les%20actes%20dans%20les%20zones%20sous%2Ddot%C3%A9es",
+      "fragment": ":~:text=la%20S%C3%A9curit%C3%A9%20sociale%20rembourse%20mieux%20les%20actes%20dans%20les%20zones%20sous%2Ddot%C3%A9es",
+      "empreinte": "d8378ef8e9762fdf5179b71dc8767fa7f1756cb7fe732eb605515f67d2c2dd5f",
+      "termes": [
+        "actes",
+        "conventionnement",
+        "différencié",
+        "dotées",
+        "mieux",
+        "nous",
+        "proposons",
+        "rembourse",
+        "saturées",
+        "sociale",
+        "sous",
+        "sécurité",
+        "zones"
+      ]
+    },
+    {
+      "fiche": "lisnard-sante-1",
+      "version": 3,
+      "repere": "Dossier initial : Liberté d’installation et proximité",
+      "ancreFiche": "",
+      "fragment": "contenu-principal",
+      "empreinte": "d8378ef8e9762fdf5179b71dc8767fa7f1756cb7fe732eb605515f67d2c2dd5f",
+      "termes": [
+        "actes",
+        "conventionnement",
+        "différencié",
+        "dotées",
+        "mieux",
+        "nous",
+        "proposons",
+        "rembourse",
+        "saturées",
+        "sociale",
+        "sous",
+        "sécurité",
+        "zones"
+      ]
+    },
+    {
+      "fiche": "lisnard-sante-2",
+      "version": 2,
+      "repere": "Dossier initial : Liberté d’installation et proximité",
+      "ancreFiche": "",
+      "fragment": "contenu-principal",
+      "empreinte": "f1b2e42446a365256821b2fc6970239321ad59fdb0874fe518864b9e5621c2b3",
+      "termes": ["2030", "ici", "médecine", "étudiants"]
+    },
+    {
+      "fiche": "lisnard-sante-consortium",
+      "version": 1,
+      "repere": "Partie 4 : souveraineté sanitaire",
+      "ancreFiche": "",
+      "fragment": "contenu-principal",
+      "empreinte": "c7f9e67e7cd9c1521949217995d909da17d8cf8616f2d34dccc1884317e42ded",
+      "termes": ["consortium", "européen", "pharmaceutique"]
+    },
+    {
+      "fiche": "lisnard-maires-conseils-hopitaux",
+      "version": 2,
+      "repere": "Santé, partie 2, paragraphe sur les maires.",
+      "ancreFiche": "",
+      "fragment": "contenu-principal",
+      "empreinte": "64f8ef6cd26b8206da130806d7275d69caab60b66774debade7196bd8b6a1860",
+      "termes": [
+        "administration",
+        "ars",
+        "conseils",
+        "hôpitaux",
+        "maires",
+        "nous",
+        "préfets",
+        "présidence",
+        "redonner",
+        "responsabilités",
+        "supprimer",
+        "transférer",
+        "voulons",
+        "élus"
+      ]
+    },
+    {
+      "fiche": "lisnard-recherche-biotechnologies-genomique",
+      "version": 1,
+      "repere": "Santé, partie 4, paragraphe sur la recherche publique.",
+      "ancreFiche": "",
+      "fragment": "contenu-principal",
+      "empreinte": "df2b80165e66a701e5d46e6d1cbb351d6fd89aafb31451d478a5f072936e8393",
+      "termes": [
+        "aussi",
+        "biotechnologie",
+        "clusters",
+        "créer",
+        "français",
+        "génomique",
+        "médecine",
+        "nous",
+        "proposons",
+        "publique",
+        "recherche",
+        "réinvestir",
+        "santé"
+      ]
+    }
+  ]
+}

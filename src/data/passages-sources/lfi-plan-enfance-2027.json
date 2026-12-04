@@ -1,0 +1,86 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://melenchon2027.fr/plans-thematiques/enfance/",
+  "sha256Original": "5db6dee0ef85883542c2c27c9947acea3c212ab853ac16cabf741bb68a90479c",
+  "passages": [
+    {
+      "texte": "ordonnance de protection de l’enfant",
+      "repere": "Partie sur les violences faites aux enfants, mesure portant sur l’ordonnance de protection.",
+      "fragment": ":~:text=ordonnance%20de%20protection%20de%20l%E2%80%99enfant"
+    },
+    {
+      "texte": "renforcer les moyens de lutte contre",
+      "repere": "Plan enfance, partie 1.2, paragraphe sur les risques numériques.",
+      "fragment": ":~:text=renforcer%20les%20moyens%20de%20lutte%20contre"
+    },
+    {
+      "texte": "Créant un corps de fonctionnaires de catégorie B pour les accompagnant·es d’élèves en situation de handicap (AESH)",
+      "repere": "Plan enfance de La France insoumise, section 2.2, « Créer un véritable service public de la petite enfance »",
+      "fragment": ":~:text=Cr%C3%A9ant%20un%20corps%20de%20fonctionnaires%20de%20cat%C3%A9gorie%20B"
+    },
+    {
+      "texte": "Développer l’éducation au numérique des enfants et sensibiliser les adultes sur les outils de prévention des risques",
+      "repere": "Partie consacrée aux enfants dans les espaces numériques, dernier point sur l’éducation et la prévention.",
+      "fragment": ":~:text=D%C3%A9velopper%20l%E2%80%99%C3%A9ducation%20au%20num%C3%A9rique%20des%20enfants"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "melenchon-ordonnance-protection-enfant",
+      "version": 1,
+      "repere": "Partie sur les violences faites aux enfants, mesure portant sur l’ordonnance de protection.",
+      "ancreFiche": "",
+      "fragment": ":~:text=ordonnance%20de%20protection%20de%20l%E2%80%99enfant",
+      "empreinte": "367d2b45a104f0fd0c3350a2f404c5887d91b4fa8f3722647cec6c16b71398f5",
+      "termes": ["enfant", "ordonnance", "protection"]
+    },
+    {
+      "fiche": "melenchon-brigade-enfance-numerique",
+      "version": 1,
+      "repere": "Plan enfance, partie 1.2, paragraphe sur les risques numériques.",
+      "ancreFiche": "",
+      "fragment": ":~:text=renforcer%20les%20moyens%20de%20lutte%20contre",
+      "empreinte": "49e85ccbf9538c313aa49a27f2b6d0f8363843af0b5c4751b8ddab23274fe96e",
+      "termes": ["contre", "lutte", "moyens", "renforcer"]
+    },
+    {
+      "fiche": "melenchon-aesh-categorie-b",
+      "version": 3,
+      "repere": "Plan enfance de La France insoumise, section 2.2, « Créer un véritable service public de la petite enfance »",
+      "ancreFiche": ":~:text=Cr%C3%A9ant%20un%20corps%20de%20fonctionnaires%20de%20cat%C3%A9gorie%20B",
+      "fragment": ":~:text=Cr%C3%A9ant%20un%20corps%20de%20fonctionnaires%20de%20cat%C3%A9gorie%20B",
+      "empreinte": "371f914c88e0864228843455292ff8cca3f742422997e8bf6788956a67f89f08",
+      "termes": [
+        "accompagnant",
+        "aesh",
+        "catégorie",
+        "corps",
+        "créant",
+        "fonctionnaires",
+        "handicap",
+        "situation",
+        "élèves"
+      ]
+    },
+    {
+      "fiche": "melenchon-developper-education-numerique-enfants",
+      "version": 1,
+      "repere": "Partie consacrée aux enfants dans les espaces numériques, dernier point sur l’éducation et la prévention.",
+      "ancreFiche": ":~:text=D%C3%A9velopper%20l%E2%80%99%C3%A9ducation%20au%20num%C3%A9rique%20des%20enfants",
+      "fragment": ":~:text=D%C3%A9velopper%20l%E2%80%99%C3%A9ducation%20au%20num%C3%A9rique%20des%20enfants",
+      "empreinte": "4d546abab26990235d8675f16af7e1e5f56f328e3807e7d43003c8aa1fdf810f",
+      "termes": [
+        "adultes",
+        "développer",
+        "enfants",
+        "numérique",
+        "outils",
+        "prévention",
+        "risques",
+        "sensibiliser",
+        "éducation"
+      ]
+    }
+  ]
+}

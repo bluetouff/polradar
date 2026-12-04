@@ -1,0 +1,86 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.pcf.fr/dunkerque_mittal_doit_des_comptes_nationalisons_arcelormittal_france",
+  "sha256Original": "73b77ab95256a733b909942718cfdde45b3d4429be6cf48bb281a7ba8e9d3421",
+  "passages": [
+    {
+      "texte": "Nationaliser ArcelorMittal France pour redresser",
+      "repere": "Quatre exigences du PCF après l’arrêt de la cokerie, première puce.",
+      "fragment": ":~:text=Nationaliser%20ArcelorMittal%20France%20pour%20redresser"
+    },
+    {
+      "texte": "Exiger de la direction un plan chiffré pour Dunkerque.",
+      "repere": "Quatre exigences du PCF après l’arrêt de la cokerie, deuxième puce.",
+      "fragment": ":~:text=Exiger%20de%20la%20direction%20un%20plan%20chiffr%C3%A9"
+    },
+    {
+      "texte": "Imposer l’annulation des suppressions d’emplois et garantir l’intégralité des salaires pendant l’arrêt de la cokerie.",
+      "repere": "Quatre exigences du PCF après l’arrêt de la cokerie, troisième puce.",
+      "fragment": ":~:text=garantir%20l%E2%80%99int%C3%A9gralit%C3%A9%20des%20salaires%20pendant%20l%E2%80%99arr%C3%AAt"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "roussel-pcf-nationaliser-arcelormittal-france",
+      "version": 1,
+      "repere": "Quatre exigences du PCF après l’arrêt de la cokerie, première puce.",
+      "ancreFiche": ":~:text=Nationaliser%20ArcelorMittal%20France%20pour%20redresser",
+      "fragment": ":~:text=Nationaliser%20ArcelorMittal%20France%20pour%20redresser",
+      "empreinte": "d60e3a4fe422e7cddffd05ba0f5bd95df44cced97312211209fec69f46080935",
+      "termes": ["arcelormittal", "france", "nationaliser", "redresser"]
+    },
+    {
+      "fiche": "roussel-pcf-exiger-plan-chiffre-arcelormittal-dunkerque",
+      "version": 1,
+      "repere": "Quatre exigences du PCF après l’arrêt de la cokerie, deuxième puce.",
+      "ancreFiche": ":~:text=Exiger%20de%20la%20direction%20un%20plan%20chiffr%C3%A9",
+      "fragment": ":~:text=Exiger%20de%20la%20direction%20un%20plan%20chiffr%C3%A9",
+      "empreinte": "04ef4d4d778e6342c9aa02cc22084afe473ef4cb804e1d97fe0629958af402da",
+      "termes": ["chiffré", "direction", "dunkerque", "exiger", "plan"]
+    },
+    {
+      "fiche": "roussel-pcf-garantir-emplois-salaires-arcelormittal-dunkerque",
+      "version": 1,
+      "repere": "Quatre exigences du PCF après l’arrêt de la cokerie, troisième puce.",
+      "ancreFiche": ":~:text=garantir%20l%E2%80%99int%C3%A9gralit%C3%A9%20des%20salaires%20pendant%20l%E2%80%99arr%C3%AAt",
+      "fragment": ":~:text=garantir%20l%E2%80%99int%C3%A9gralit%C3%A9%20des%20salaires%20pendant%20l%E2%80%99arr%C3%AAt",
+      "empreinte": "9f4336a0db980654c1e1c524b3b9a40f84fca629691cb1db2a42c35e78ba8fd6",
+      "termes": [
+        "annulation",
+        "arrêt",
+        "cokerie",
+        "emplois",
+        "garantir",
+        "imposer",
+        "intégralité",
+        "pendant",
+        "salaires",
+        "suppressions"
+      ]
+    },
+    {
+      "fiche": "roussel-pcf-conditionner-aides-arcelormittal-maintenance-emploi-decarbonation",
+      "version": 1,
+      "repere": "Quatre exigences du PCF après l’arrêt de la cokerie, quatrième puce.",
+      "ancreFiche": ":~:text=engagements%20chiffr%C3%A9s%20et%20v%C3%A9rifiables%20sur%20l%E2%80%99emploi",
+      "fragment": ":~:text=engagements%20chiffr%C3%A9s%20et%20v%C3%A9rifiables%20sur%20l%E2%80%99emploi",
+      "empreinte": "c76335e7057d0a695fecfba22f0e0cf8f92fa0be37a03615b960f1b3a6857455",
+      "termes": [
+        "aide",
+        "chaque",
+        "chiffrés",
+        "conditionner",
+        "décarbonation",
+        "emploi",
+        "engagements",
+        "euro",
+        "français",
+        "maintenance",
+        "publique",
+        "sites",
+        "vérifiables"
+      ]
+    }
+  ]
+}

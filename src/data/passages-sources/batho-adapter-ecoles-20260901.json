@@ -1,0 +1,38 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.delphinebatho.fr/proteger-lecole-se-decide-maintenant/",
+  "sha256Original": "efc965e3761b5b69035b07d8895ae51e274e5de6cc397f1da2ec49fb18a0db0c",
+  "passages": [
+    {
+      "texte": "organiser un retour d’expérience de la communauté scolaire",
+      "repere": "Paragraphe sur l’action immédiate lors de la rentrée 2026",
+      "fragment": ":~:text=organiser%20un%20retour%20d%E2%80%99exp%C3%A9rience%20de%20la%20communaut%C3%A9%20scolaire"
+    },
+    {
+      "texte": "de nombreuses équipes pédagogiques pionnières",
+      "repere": "Dernier paragraphe, sur l’éducation à l’écologie",
+      "fragment": ":~:text=de%20nombreuses%20%C3%A9quipes%20p%C3%A9dagogiques%20pionni%C3%A8res"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "batho-diagnostiquer-canicule-etablissements-scolaires",
+      "version": 1,
+      "repere": "Paragraphe sur l’action immédiate lors de la rentrée 2026",
+      "ancreFiche": ":~:text=organiser%20un%20retour%20d%E2%80%99exp%C3%A9rience%20de%20la%20communaut%C3%A9%20scolaire",
+      "fragment": ":~:text=organiser%20un%20retour%20d%E2%80%99exp%C3%A9rience%20de%20la%20communaut%C3%A9%20scolaire",
+      "empreinte": "8d5f05e7a054013df8fddd26a56a443f9c1525fd585c0aff6dcc18486079c5d4",
+      "termes": ["communauté", "expérience", "organiser", "retour", "scolaire"]
+    },
+    {
+      "fiche": "batho-soutenir-ecole-dehors",
+      "version": 1,
+      "repere": "Dernier paragraphe, sur l’éducation à l’écologie",
+      "ancreFiche": ":~:text=de%20nombreuses%20%C3%A9quipes%20p%C3%A9dagogiques%20pionni%C3%A8res",
+      "fragment": ":~:text=de%20nombreuses%20%C3%A9quipes%20p%C3%A9dagogiques%20pionni%C3%A8res",
+      "empreinte": "b3eaf8ab28623d2a0dd945541691c5e5fbc7f7adaa48b4fa2a5dbeac07e13eec",
+      "termes": ["nombreuses", "pionnières", "pédagogiques", "équipes"]
+    }
+  ]
+}

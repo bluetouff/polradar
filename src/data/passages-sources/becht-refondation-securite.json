@@ -1,0 +1,122 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://becht2027.fr/projet-france/les-5-refondations/refondation-securite/",
+  "sha256Original": "5b99ecc64fb3157b415bb06d9adfdd5f943cf1f94efd99695d655e30b63795fc",
+  "passages": [
+    {
+      "texte": "Nous instaurerons la confiscation des avoirs",
+      "repere": "Des mesures fortes",
+      "fragment": ":~:text=Nous%20instaurerons%20la%20confiscation%20des%20avoirs"
+    },
+    {
+      "texte": "Pour les petits délinquants, des travaux d’intérêt général permettront de les responsabiliser.",
+      "repere": "Des mesures fortes",
+      "fragment": ":~:text=Pour%20les%20petits%20d%C3%A9linquants%2C%20des%20travaux%20d%E2%80%99int%C3%A9r%C3%AAt%20g%C3%A9n%C3%A9ral"
+    },
+    {
+      "texte": "Le code de l’entrée et du séjour sera entièrement remanié.",
+      "repere": "Une politique migratoire repensée",
+      "fragment": ":~:text=Le%20code%20de%20l%E2%80%99entr%C3%A9e%20et%20du%20s%C3%A9jour%20sera%20enti%C3%A8rement%20remani%C3%A9"
+    },
+    {
+      "texte": "une obligation de soin pour les personnes souffrant de troubles psychiatriques dangereux",
+      "repere": "Obligation de soins",
+      "fragment": ":~:text=une%20obligation%20de%20soin%20pour%20les%20personnes%20souffrant%20de%20troubles%20psychiatriques%20dangereux"
+    },
+    {
+      "texte": "Nous protégerons enfin les policiers agissant en légitime défense",
+      "repere": "Une justice plus efficace",
+      "fragment": ":~:text=Nous%20prot%C3%A9gerons%20enfin%20les%20policiers%20agissant%20en%20l%C3%A9gitime%20d%C3%A9fense"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "becht-confiscation-avoirs-criminalite",
+      "version": 1,
+      "repere": "Des mesures fortes",
+      "ancreFiche": ":~:text=Nous%20instaurerons%20la%20confiscation%20des%20avoirs",
+      "fragment": ":~:text=Nous%20instaurerons%20la%20confiscation%20des%20avoirs",
+      "empreinte": "b7984d21ce52202bdb1e2f68186885c7fe15d230bc4c775d9c07cfd3dd9f5697",
+      "termes": ["avoirs", "confiscation", "instaurerons", "nous"]
+    },
+    {
+      "fiche": "becht-travaux-interet-general",
+      "version": 1,
+      "repere": "Des mesures fortes",
+      "ancreFiche": ":~:text=Pour%20les%20petits%20d%C3%A9linquants%2C%20des%20travaux%20d%E2%80%99int%C3%A9r%C3%AAt%20g%C3%A9n%C3%A9ral",
+      "fragment": ":~:text=Pour%20les%20petits%20d%C3%A9linquants%2C%20des%20travaux%20d%E2%80%99int%C3%A9r%C3%AAt%20g%C3%A9n%C3%A9ral",
+      "empreinte": "3ea7eee6c821fcb8f1ea19a8daa560ae85f036a8926e0e130bebeed6cf2801cb",
+      "termes": [
+        "délinquants",
+        "général",
+        "intérêt",
+        "permettront",
+        "petits",
+        "responsabiliser",
+        "travaux"
+      ]
+    },
+    {
+      "fiche": "becht-refonte-code-entree-sejour",
+      "version": 1,
+      "repere": "Une politique migratoire repensée",
+      "ancreFiche": ":~:text=Le%20code%20de%20l%E2%80%99entr%C3%A9e%20et%20du%20s%C3%A9jour%20sera%20enti%C3%A8rement%20remani%C3%A9",
+      "fragment": ":~:text=Le%20code%20de%20l%E2%80%99entr%C3%A9e%20et%20du%20s%C3%A9jour%20sera%20enti%C3%A8rement%20remani%C3%A9",
+      "empreinte": "815cbb9956a4c7d994dc11e574ed53e596e0d69832b14b3ba1d29b756fe0df57",
+      "termes": ["code", "entièrement", "entrée", "remanié", "sera", "séjour"]
+    },
+    {
+      "fiche": "becht-obligation-soin-danger-psychiatrique",
+      "version": 1,
+      "repere": "Obligation de soins",
+      "ancreFiche": ":~:text=une%20obligation%20de%20soin%20pour%20les%20personnes%20souffrant%20de%20troubles%20psychiatriques%20dangereux",
+      "fragment": ":~:text=une%20obligation%20de%20soin%20pour%20les%20personnes%20souffrant%20de%20troubles%20psychiatriques%20dangereux",
+      "empreinte": "5174a017cdabddbb803ac284af86938cc26807656737081e718e237c46ff649c",
+      "termes": [
+        "dangereux",
+        "obligation",
+        "personnes",
+        "psychiatriques",
+        "soin",
+        "souffrant",
+        "troubles"
+      ]
+    },
+    {
+      "fiche": "becht-europe-trois-cercles",
+      "version": 2,
+      "repere": "Organisation européenne",
+      "ancreFiche": ":~:text=une%20Europe%20des%20trois%20cercles%2C%20dont%20le%20premier%20est%20%C3%A0%20b%C3%A2tir%20pour%20assurer%20notre%20d%C3%A9fense",
+      "fragment": ":~:text=une%20Europe%20des%20trois%20cercles%2C%20dont%20le%20premier%20est%20%C3%A0%20b%C3%A2tir%20pour%20assurer%20notre%20d%C3%A9fense",
+      "empreinte": "03ea0dabbda553d996b70029c596e52996f1b764ad6001bf88e856445f4265c4",
+      "termes": [
+        "assurer",
+        "bâtir",
+        "cercles",
+        "dont",
+        "défense",
+        "europe",
+        "premier",
+        "trois"
+      ]
+    },
+    {
+      "fiche": "becht-proteger-les-policiers-agissant-en-legitime-defense",
+      "version": 1,
+      "repere": "Une justice plus efficace",
+      "ancreFiche": ":~:text=Nous%20prot%C3%A9gerons%20enfin%20les%20policiers%20agissant%20en%20l%C3%A9gitime%20d%C3%A9fense",
+      "fragment": ":~:text=Nous%20prot%C3%A9gerons%20enfin%20les%20policiers%20agissant%20en%20l%C3%A9gitime%20d%C3%A9fense",
+      "empreinte": "c0d22ffb2ba4067d674ee1348e394b8e337df5bfc91d3cf05fdd5fbef4c21759",
+      "termes": [
+        "agissant",
+        "défense",
+        "enfin",
+        "légitime",
+        "nous",
+        "policiers",
+        "protégerons"
+      ]
+    }
+  ]
+}

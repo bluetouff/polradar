@@ -1,0 +1,60 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.lutte-ouvriere.org/portail/editoriaux/dargent-salaires-209901.html",
+  "sha256Original": "cd5ea7aa26e9e16f9bc2e1e538cf480d5bdee135cbe47fe6e5a52a4c45ce5a69",
+  "passages": [
+    {
+      "texte": "rendre publics leurs données financières",
+      "repere": "Éditorial du 16 novembre, section « À bas le secret des affaires ! », énumération des documents à rendre publics.",
+      "fragment": ":~:text=rendre%20publics%20leurs%20donn%C3%A9es%20financi%C3%A8res"
+    },
+    {
+      "texte": "400 à 500 € de plus et indexation sur les prix !",
+      "repere": "Proposition · Revendiquer de 400 à 500 € de hausse salariale",
+      "fragment": ":~:text=400%20%C3%A0%20500%20%E2%82%AC%20de%20plus"
+    },
+    {
+      "texte": "Pourquoi est-il impossible de connaître le montant des aides publiques par entreprise ?",
+      "repere": "À bas le secret des affaires !",
+      "fragment": ":~:text=le%20montant%20des%20aides%20publiques%20par%20entreprise"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "arthaud-institutions-comptes-publics",
+      "version": 3,
+      "repere": "Éditorial du 16 novembre, section « À bas le secret des affaires ! », énumération des documents à rendre publics.",
+      "ancreFiche": ":~:text=rendre%20publics%20leurs%20donn%C3%A9es%20financi%C3%A8res",
+      "fragment": ":~:text=rendre%20publics%20leurs%20donn%C3%A9es%20financi%C3%A8res",
+      "empreinte": "7289ae805ed6799984e3726accaef7824468f80b9bb1d8c2c52a3203b49b3b27",
+      "termes": ["données", "financières", "publics", "rendre"]
+    },
+    {
+      "fiche": "arthaud-hausse-generale-salaires-400-500-euros",
+      "version": 1,
+      "repere": "Proposition · Revendiquer de 400 à 500 € de hausse salariale",
+      "ancreFiche": ":~:text=400%20%C3%A0%20500%20%E2%82%AC%20de%20plus",
+      "fragment": ":~:text=400%20%C3%A0%20500%20%E2%82%AC%20de%20plus",
+      "empreinte": "990091a9eeb39971d935906630e6853c84555c7f8dc1d8648aaba529e508325a",
+      "termes": ["400", "500", "indexation", "prix"]
+    },
+    {
+      "fiche": "arthaud-publier-subventions-encaissees-par-entreprise",
+      "version": 1,
+      "repere": "À bas le secret des affaires !",
+      "ancreFiche": ":~:text=le%20montant%20des%20aides%20publiques%20par%20entreprise",
+      "fragment": ":~:text=le%20montant%20des%20aides%20publiques%20par%20entreprise",
+      "empreinte": "368d74c46bda6d089098b82b9400204cf84cdab73befe0a2bf07d00770f09aca",
+      "termes": [
+        "aides",
+        "connaître",
+        "entreprise",
+        "impossible",
+        "montant",
+        "pourquoi",
+        "publiques"
+      ]
+    }
+  ]
+}

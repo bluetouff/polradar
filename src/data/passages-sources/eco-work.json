@@ -1,0 +1,52 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://lesecologistes.fr/posts/4b3Vl4nRDOZk4nuMvI4eKa/nos-propositions-pour-un-travail-emancipateur-ecologique-et-democratique",
+  "sha256Original": "d64e0fad82bbe736fbe19aaeafb22196bff74654bc010ad438574252e87178fa",
+  "passages": [
+    {
+      "texte": "porter le SMIC à 2 000",
+      "repere": "Article du 4 novembre 2026 : propositions concrètes",
+      "fragment": ":~:text=porter%20le%20SMIC%20%C3%A0%202%20000"
+    },
+    {
+      "texte": "créer un congé climatique",
+      "repere": "Article du 4 novembre 2026 : congé climatique",
+      "fragment": ":~:text=cr%C3%A9er%20un%20cong%C3%A9%20climatique"
+    },
+    {
+      "texte": "en cas d’atteinte significative à l’environnement par",
+      "repere": "Article du 4 novembre 2026 : démocratie en entreprise",
+      "fragment": ":~:text=en%20cas%20d%E2%80%99atteinte%20significative%20%C3%A0%20l%E2%80%99environnement%20par"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "tondelier-travail-1",
+      "version": 2,
+      "repere": "Article du 4 novembre 2026 : propositions concrètes",
+      "ancreFiche": "",
+      "fragment": ":~:text=porter%20le%20SMIC%20%C3%A0%202%20000",
+      "empreinte": "c67e34a102d6cb960acd479301c2aa506e09c34df76b98ab9ec70b6584db861d",
+      "termes": ["000", "porter", "smic"]
+    },
+    {
+      "fiche": "tondelier-travail-2",
+      "version": 2,
+      "repere": "Article du 4 novembre 2026 : congé climatique",
+      "ancreFiche": "",
+      "fragment": ":~:text=cr%C3%A9er%20un%20cong%C3%A9%20climatique",
+      "empreinte": "ca68fafa0ef8217217d6393349e0bd43e3a8142a5f7f4da11e14fa42bf6fa216",
+      "termes": ["climatique", "congé", "créer"]
+    },
+    {
+      "fiche": "tondelier-travail-veto-ecologique",
+      "version": 1,
+      "repere": "Article du 4 novembre 2026 : démocratie en entreprise",
+      "ancreFiche": "",
+      "fragment": ":~:text=en%20cas%20d%E2%80%99atteinte%20significative%20%C3%A0%20l%E2%80%99environnement%20par",
+      "empreinte": "e76da58114510099c832bdc831e317ed52dca5a55b10db1c78ea08e1e7378bf1",
+      "termes": ["atteinte", "cas", "environnement", "significative"]
+    }
+  ]
+}

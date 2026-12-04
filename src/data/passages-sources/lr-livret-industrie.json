@@ -1,0 +1,106 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://republicains.fr/wp-content/uploads/2026/02/LR_Produire_Plus_LIVRET.pdf",
+  "sha256Original": "13e7e84e24bfd9b136825fbdb4510d711982f0a6933fb1c04301988a869c9000",
+  "passages": [
+    {
+      "texte": "la responsabilité personnelle des dirigeants aux fautes caractérisées",
+      "repere": "Page 17, passage sur faire porter l’essentiel de la charge de la preuve sur l’administration lors des contrôles",
+      "fragment": "page=17"
+    },
+    {
+      "texte": "l'obligation de sécurité de résultat en obligation de moyens",
+      "repere": "p. 10, proposition 1, tableau des dix exemples, ligne 3.",
+      "fragment": "page=10"
+    },
+    {
+      "texte": "Base de données économiques, sociales et environnementales",
+      "repere": "p. 10, proposition 1, tableau des dix exemples, ligne 6.",
+      "fragment": "page=10"
+    },
+    {
+      "texte": "Loi anti-gaspillage pour une économie circulaire",
+      "repere": "p. 10, proposition 1, tableau des dix exemples, ligne 8.",
+      "fragment": "page=10"
+    },
+    {
+      "texte": "sur un rôle de cadre et de conseil",
+      "repere": "p. 13, proposition 2, paragraphe sur le rôle de la branche.",
+      "fragment": "page=13"
+    },
+    {
+      "texte": "entre l’État et les partenaires sociaux",
+      "repere": "p. 29, proposition 9, paragraphe sur la gouvernance de France Compétences.",
+      "fragment": "page=29"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "retailleau-lr-charge-preuve-administration-controle",
+      "version": 1,
+      "repere": "Page 17, passage sur faire porter l’essentiel de la charge de la preuve sur l’administration lors des contrôles",
+      "ancreFiche": "page=17",
+      "fragment": "page=17",
+      "empreinte": "571109d909651aedc39ab83bcad5076117278252fb34ad49859d797145149fa6",
+      "termes": [
+        "caractérisées",
+        "dirigeants",
+        "fautes",
+        "personnelle",
+        "responsabilité"
+      ]
+    },
+    {
+      "fiche": "retailleau-lr-industrie-obligation-moyens-securite",
+      "version": 1,
+      "repere": "p. 10, proposition 1, tableau des dix exemples, ligne 3.",
+      "ancreFiche": "page=10",
+      "fragment": "page=10",
+      "empreinte": "bc84636ce5541f51ead912ba9f26b96564f0ad4feb1bd77797b08a798f72e149",
+      "termes": ["moyens", "obligation", "résultat", "sécurité"]
+    },
+    {
+      "fiche": "retailleau-lr-industrie-supprimer-bdese-moins-250",
+      "version": 1,
+      "repere": "p. 10, proposition 1, tableau des dix exemples, ligne 6.",
+      "ancreFiche": "page=10",
+      "fragment": "page=10",
+      "empreinte": "dc4ceb106c34dd1d260bdcbbfe952e7505811e26ec239cc957caeb3eec5611a9",
+      "termes": [
+        "base",
+        "données",
+        "environnementales",
+        "sociales",
+        "économiques"
+      ]
+    },
+    {
+      "fiche": "retailleau-lr-industrie-moratoire-surtransposition-agec-plastiques-pfas",
+      "version": 1,
+      "repere": "p. 10, proposition 1, tableau des dix exemples, ligne 8.",
+      "ancreFiche": "page=10",
+      "fragment": "page=10",
+      "empreinte": "fd42c62d2cbd163fa3bd78001abfb97917f5cd92e78e313d2d9feb2914c67d05",
+      "termes": ["anti", "circulaire", "gaspillage", "loi", "économie"]
+    },
+    {
+      "fiche": "retailleau-lr-industrie-limiter-extension-automatique-accords-branche",
+      "version": 1,
+      "repere": "p. 13, proposition 2, paragraphe sur le rôle de la branche.",
+      "ancreFiche": "page=13",
+      "fragment": "page=13",
+      "empreinte": "1a778299f79566b28d17b04f2a0b2a8a0eee940a3b7f15d9189ac650ce7ad024",
+      "termes": ["cadre", "conseil", "rôle"]
+    },
+    {
+      "fiche": "retailleau-lr-industrie-partager-pilotage-formation-etat-partenaires",
+      "version": 1,
+      "repere": "p. 29, proposition 9, paragraphe sur la gouvernance de France Compétences.",
+      "ancreFiche": "page=29",
+      "fragment": "page=29",
+      "empreinte": "cb646e442480aa7c8e1f1356854cdb95174e3c6c77ed113484ea614ec6946430",
+      "termes": ["entre", "partenaires", "sociaux", "état"]
+    }
+  ]
+}

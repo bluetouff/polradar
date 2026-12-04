@@ -1,0 +1,66 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://republicains.fr/wp-content/uploads/2026/01/51705_LesRepublicains_Brochures_A5-40P_DEF.pdf",
+  "sha256Original": "91ee32bf0982d4f4823560a8ad3fb68e0c25d49cf96df732b59ce6a54557f38a",
+  "passages": [
+    {
+      "texte": "minimum légal de 24 heures hebdomadaires",
+      "repere": "Page 24, passage sur supprimer le minimum légal de 24 heures hebdomadaires pour le temps partiel",
+      "fragment": "page=24"
+    },
+    {
+      "texte": "la conjoncture, un accès plus tardif aux droits prolongés",
+      "repere": "Page 31, premier sous-titre de la proposition 5, sur la mise en œuvre des règles de juin 2024.",
+      "fragment": "page=31"
+    },
+    {
+      "texte": "au-dessus de 3 000 euros nets et",
+      "repere": "Page 33, proposition 5, sous-partie c sur les allocations des personnes aux revenus élevés, dernier paragraphe avant les exemples.",
+      "fragment": "page=33"
+    },
+    {
+      "texte": "l’Unédic, les partenaires sociaux et les régions",
+      "repere": "Page 34, fin de la proposition 5, sous-titre sur la gouvernance du régime.",
+      "fragment": "page=34"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "retailleau-lr-min-temps-partiel-24-heures",
+      "version": 1,
+      "repere": "Page 24, passage sur supprimer le minimum légal de 24 heures hebdomadaires pour le temps partiel",
+      "ancreFiche": "page=24",
+      "fragment": "page=24",
+      "empreinte": "bfc6a7696c3d08d3d8b694e9febe0a19449ac751ac8a3e2d7d432245ec0f27d0",
+      "termes": ["hebdomadaires", "heures", "légal", "minimum"]
+    },
+    {
+      "fiche": "retailleau-lr-appliquer-reforme-assurance-chomage-juin-2024",
+      "version": 1,
+      "repere": "Page 31, premier sous-titre de la proposition 5, sur la mise en œuvre des règles de juin 2024.",
+      "ancreFiche": "page=31",
+      "fragment": "page=31",
+      "empreinte": "e62675666373974a012c4f48031fea94875eff1b7dd2b728cca1b49c5497aabf",
+      "termes": ["accès", "conjoncture", "droits", "prolongés", "tardif"]
+    },
+    {
+      "fiche": "retailleau-lr-degressivite-et-rechargement-chomage-hauts-revenus",
+      "version": 1,
+      "repere": "Page 33, proposition 5, sous-partie c sur les allocations des personnes aux revenus élevés, dernier paragraphe avant les exemples.",
+      "ancreFiche": "page=33",
+      "fragment": "page=33",
+      "empreinte": "e9d429541a51ec136b260c5184fb9b7708f8036a829a562229d5b92d4f8ad054",
+      "termes": ["000", "dessus", "euros", "nets"]
+    },
+    {
+      "fiche": "retailleau-lr-associer-regions-unedic-organiser-accompagnement-france-travail",
+      "version": 1,
+      "repere": "Page 34, fin de la proposition 5, sous-titre sur la gouvernance du régime.",
+      "ancreFiche": "page=34",
+      "fragment": "page=34",
+      "empreinte": "dcfe96684e6d93b9e7223a2e5651a370d94614f32a94dc250214ea136341245a",
+      "termes": ["partenaires", "régions", "sociaux", "unédic"]
+    }
+  ]
+}

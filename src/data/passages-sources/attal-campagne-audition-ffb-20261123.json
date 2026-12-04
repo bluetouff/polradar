@@ -1,0 +1,38 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://attalpresident.fr/actualites/gabriel-attal-federation-francaise-du-batiment-nation-de-proprietaires",
+  "sha256Original": "79b2fb91b2160e9d24a3c2bd925d935f60a5414e35be550497194cfa7e6a2a30",
+  "passages": [
+    {
+      "texte": "rétablir le soutien à l'apprentissage",
+      "repere": "Soutenir l’apprentissage et les métiers du bâtiment, paragraphe sur le rétablissement du soutien",
+      "fragment": "main"
+    },
+    {
+      "texte": "qui offrent très peu de débouchés",
+      "repere": "« Soutenir l’apprentissage et les métiers du bâtiment », dernier paragraphe consacré au lycée professionnel.",
+      "fragment": ":~:text=qui%20offrent%20tr%C3%A8s%20peu%20de%20d%C3%A9bouch%C3%A9s"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "attal-suite-retablir-aides-apprentissage",
+      "version": 1,
+      "repere": "Soutenir l’apprentissage et les métiers du bâtiment, paragraphe sur le rétablissement du soutien",
+      "ancreFiche": "",
+      "fragment": "main",
+      "empreinte": "47b1aa92a2e1b903393af4b7334ddbcfa88ce6ffc07e321a5b6034efcb6baeb6",
+      "termes": ["apprentissage", "rétablir", "soutien"]
+    },
+    {
+      "fiche": "attal-ffb-adapter-filieres-lycees-professionnels",
+      "version": 1,
+      "repere": "« Soutenir l’apprentissage et les métiers du bâtiment », dernier paragraphe consacré au lycée professionnel.",
+      "ancreFiche": ":~:text=qui%20offrent%20tr%C3%A8s%20peu%20de%20d%C3%A9bouch%C3%A9s",
+      "fragment": ":~:text=qui%20offrent%20tr%C3%A8s%20peu%20de%20d%C3%A9bouch%C3%A9s",
+      "empreinte": "0f72edaafe670f88bcaf8010566b76c7e4fe887ccf5d5dc0ed4ec9b55b9af2b9",
+      "termes": ["débouchés", "offrent", "peu", "qui", "très"]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://melenchon2027.fr/actualites/reponse-aux-mensonges-de-terra-nova-sur-notre-programme-energie/",
+  "sha256Original": "b9014b2a5ae6a38709b2caa2eee8fa9e22b8095bc1cd5b54749dff2304db9aa1",
+  "passages": [
+    {
+      "texte": "Cela n’interdit en rien de moduler la quantité disponible selon le besoin de chaque foyer.",
+      "repere": "Section 5 « Gratuité des premières quantités d’énergie » du texte de campagne du 26 novembre.",
+      "fragment": ":~:text=moduler%20la%20quantit%C3%A9%20disponible%20selon%20le%20besoin%20de%20chaque%20foyer"
+    },
+    {
+      "texte": "la planification démocratique de leur implantation",
+      "repere": "Section 1 « Énergies renouvelables » du texte de campagne du 26 novembre.",
+      "fragment": ":~:text=la%20planification%20d%C3%A9mocratique%20de%20leur%20implantation"
+    },
+    {
+      "texte": "un plafonnement des marges",
+      "repere": "Section 6 « Prix de l’énergie » du texte de campagne du 26 novembre.",
+      "fragment": ":~:text=un%20plafonnement%20des%20marges"
+    },
+    {
+      "texte": "Nous examinerons cette option lorsque ce sera nécessaire.",
+      "repere": "Section 8 « Décentraliser la production » du texte de campagne du 26 novembre.",
+      "fragment": ":~:text=Nous%20examinerons%20cette%20option%20lorsque%20ce%20sera%20n%C3%A9cessaire"
+    },
+    {
+      "texte": "notre quasi-régie",
+      "repere": "Section 9 « Barrages hydroélectriques » du texte de campagne du 26 novembre.",
+      "fragment": ":~:text=notre%20quasi%2Dr%C3%A9gie"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "melenchon-social-premiere-tranche",
+      "version": 2,
+      "repere": "Section 5 « Gratuité des premières quantités d’énergie » du texte de campagne du 26 novembre.",
+      "ancreFiche": ":~:text=moduler%20la%20quantit%C3%A9%20disponible%20selon%20le%20besoin%20de%20chaque%20foyer",
+      "fragment": ":~:text=moduler%20la%20quantit%C3%A9%20disponible%20selon%20le%20besoin%20de%20chaque%20foyer",
+      "empreinte": "8f04d624f9e0fd8126a1be11d8eb6a24405b5524619079296a3f8dfc1ea442f2",
+      "termes": [
+        "besoin",
+        "cela",
+        "chaque",
+        "disponible",
+        "foyer",
+        "interdit",
+        "moduler",
+        "quantité",
+        "rien",
+        "selon"
+      ]
+    },
+    {
+      "fiche": "melenchon-planifier-implantation-renouvelables-selon-territoires",
+      "version": 1,
+      "repere": "Section 1 « Énergies renouvelables » du texte de campagne du 26 novembre.",
+      "ancreFiche": ":~:text=la%20planification%20d%C3%A9mocratique%20de%20leur%20implantation",
+      "fragment": ":~:text=la%20planification%20d%C3%A9mocratique%20de%20leur%20implantation",
+      "empreinte": "5d576556a9b53e5e8f6466916a1976da7f7dace52284cfe4b24d945fe72f8583",
+      "termes": ["démocratique", "implantation", "planification"]
+    },
+    {
+      "fiche": "melenchon-plafonner-marges-energie-notamment-gaz",
+      "version": 1,
+      "repere": "Section 6 « Prix de l’énergie » du texte de campagne du 26 novembre.",
+      "ancreFiche": ":~:text=un%20plafonnement%20des%20marges",
+      "fragment": ":~:text=un%20plafonnement%20des%20marges",
+      "empreinte": "775e130f547187d06d61ff0b8be5a5066f6b4fa520fb00d17b7194fb113dbf95",
+      "termes": ["marges", "plafonnement"]
+    },
+    {
+      "fiche": "melenchon-examiner-revision-contrats-producteurs-renouvelables",
+      "version": 1,
+      "repere": "Section 8 « Décentraliser la production » du texte de campagne du 26 novembre.",
+      "ancreFiche": ":~:text=Nous%20examinerons%20cette%20option%20lorsque%20ce%20sera%20n%C3%A9cessaire",
+      "fragment": ":~:text=Nous%20examinerons%20cette%20option%20lorsque%20ce%20sera%20n%C3%A9cessaire",
+      "empreinte": "f035c27f98edf7a02971accb4db9f73aa4f912232ef7594a1c5f93c0b843b0c9",
+      "termes": [
+        "examinerons",
+        "lorsque",
+        "nous",
+        "nécessaire",
+        "option",
+        "sera"
+      ]
+    },
+    {
+      "fiche": "melenchon-confier-gestion-barrages-quasi-regie-publique",
+      "version": 1,
+      "repere": "Section 9 « Barrages hydroélectriques » du texte de campagne du 26 novembre.",
+      "ancreFiche": ":~:text=notre%20quasi%2Dr%C3%A9gie",
+      "fragment": ":~:text=notre%20quasi%2Dr%C3%A9gie",
+      "empreinte": "0a30f9d8345b034a42c4aa7d6f872d81c4de9acc75e47de27b7c9c15903269f5",
+      "termes": ["quasi", "régie"]
+    }
+  ]
+}

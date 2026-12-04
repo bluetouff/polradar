@@ -1,0 +1,68 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://lesecologistes.fr/document/3NmF2env1NMUuFuPynpd5t/livretnumerique.pdf",
+  "sha256Original": "7d4d73c6d3ee089808c74790b9df0daf48b07c8a8dad21d8b0ba703da0e7a930",
+  "passages": [
+    {
+      "texte": "inverser la charge de la preuve",
+      "repere": "Page 31 du PDF, assigner sa juste place au numérique.",
+      "fragment": "page=31"
+    },
+    {
+      "texte": "Nous voulons donc inscrire dans la loi un droit effectif à une alternative non numérique, opposable et financé, pour chaque démarche essentielle.",
+      "repere": "Page 32 du PDF, conserver des alternatives non numériques.",
+      "fragment": "page=32"
+    },
+    {
+      "texte": "la remise en état des sites",
+      "repere": "Page 34 du PDF, déséquiper et assumer les communs négatifs.",
+      "fragment": "page=34"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "tondelier-preuve-bienfaits-technologie-domaines-sensibles",
+      "version": 1,
+      "repere": "Page 31 du PDF, assigner sa juste place au numérique.",
+      "ancreFiche": "page=31",
+      "fragment": "page=31",
+      "empreinte": "6a8568b6b518d2ae91108b737c86d23aa2fb5aad7f11c3f750b437bf588139e7",
+      "termes": ["charge", "inverser", "preuve"]
+    },
+    {
+      "fiche": "tondelier-alternative-non-numerique-opposable",
+      "version": 1,
+      "repere": "Page 32 du PDF, conserver des alternatives non numériques.",
+      "ancreFiche": "page=32",
+      "fragment": "page=32",
+      "empreinte": "57c352f2309fa2c04cce03da1a6ed07986116a387d4351d2e16c47435d49a96b",
+      "termes": [
+        "alternative",
+        "chaque",
+        "donc",
+        "droit",
+        "démarche",
+        "effectif",
+        "essentielle",
+        "financé",
+        "inscrire",
+        "loi",
+        "non",
+        "nous",
+        "numérique",
+        "opposable",
+        "voulons"
+      ]
+    },
+    {
+      "fiche": "tondelier-planifier-demantelement-centres-donnees",
+      "version": 1,
+      "repere": "Page 34 du PDF, déséquiper et assumer les communs négatifs.",
+      "ancreFiche": "page=34",
+      "fragment": "page=34",
+      "empreinte": "20321a36c94bab47c77a073f00d45826cad2c99aecf10e793bd3e8204e7c8d8e",
+      "termes": ["remise", "sites", "état"]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.sergetinland2027.fr/securite-routiere/",
+  "sha256Original": "ed5c97511785cc2fb76e496e657206b78fd987a767fc2927516407160b5ab125",
+  "passages": [
+    {
+      "texte": "Plan national de prévention en instaurant une heure par mois d’éducation routière de la maternelle au lycée.",
+      "repere": "Sécurité routière · passage sur « renforcer l’éducation routière et écarter les amnisties ».",
+      "fragment": ":~:text=une%20heure%20par%20mois"
+    },
+    {
+      "texte": "Immatriculation et contrôle technique des cyclomoteurs.",
+      "repere": "Sécurité routière · passage sur « renforcer les équipements et contrôles de sécurité des véhicules ».",
+      "fragment": ":~:text=contr%C3%B4le%20technique%20des%20cyclomoteurs"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "tinland-education-et-amnistie-routiere",
+      "version": 1,
+      "repere": "Sécurité routière · passage sur « renforcer l’éducation routière et écarter les amnisties ».",
+      "ancreFiche": ":~:text=une%20heure%20par%20mois",
+      "fragment": ":~:text=une%20heure%20par%20mois",
+      "empreinte": "8edd8c5ef699e4b43f2476890143995b46b06bed5095ee38f85a024370caf688",
+      "termes": [
+        "heure",
+        "instaurant",
+        "lycée",
+        "maternelle",
+        "mois",
+        "national",
+        "plan",
+        "prévention",
+        "routière",
+        "éducation"
+      ]
+    },
+    {
+      "fiche": "tinland-alcool-telephone-volant",
+      "version": 1,
+      "repere": "Sécurité routière · passage sur « durcir les règles sur l’alcool et le téléphone au volant ».",
+      "ancreFiche": ":~:text=%C3%A9thylotest%20antid%C3%A9marrage",
+      "fragment": ":~:text=%C3%A9thylotest%20antid%C3%A9marrage",
+      "empreinte": "dfc22c4e81240d5b5dab72e8953dff4b68419329b5738e0b3276f07a2a235942",
+      "termes": [
+        "alcoolémie",
+        "antidémarrage",
+        "cas",
+        "délictuelle",
+        "installation",
+        "éthylotest"
+      ]
+    },
+    {
+      "fiche": "tinland-limitations-vitesse",
+      "version": 1,
+      "repere": "Sécurité routière · passage sur « appliquer 110 km/h sur autoroute et 80 km/h sur route secondaire ».",
+      "ancreFiche": ":~:text=Vitesse%20limit%C3%A9e%20%C3%A0%20110%20km",
+      "fragment": ":~:text=Vitesse%20limit%C3%A9e%20%C3%A0%20110%20km",
+      "empreinte": "8b02611d9d3bd5fcc2739755c7b91cf5c85f3e1557759f98dfe3ee6bf4ed5e15",
+      "termes": [
+        "110",
+        "autoroutes",
+        "ensemble",
+        "français",
+        "limitée",
+        "territoire",
+        "vitesse"
+      ]
+    },
+    {
+      "fiche": "tinland-equipements-securite-routiere",
+      "version": 1,
+      "repere": "Sécurité routière · passage sur « renforcer les équipements et contrôles de sécurité des véhicules ».",
+      "ancreFiche": ":~:text=contr%C3%B4le%20technique%20des%20cyclomoteurs",
+      "fragment": ":~:text=contr%C3%B4le%20technique%20des%20cyclomoteurs",
+      "empreinte": "061ca2a7240c81ce3e4596c97bb4b0de8db637343aab1c266d71c553c1c47886",
+      "termes": ["contrôle", "cyclomoteurs", "immatriculation", "technique"]
+    }
+  ]
+}

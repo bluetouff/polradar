@@ -1,0 +1,50 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.pcf.fr/securite_numerique_sursaut",
+  "sha256Original": "6f095dd15445edaa6936128d6afa6f29f3f24312f32b7b537cf6fbf16c61a3a7",
+  "passages": [
+    {
+      "texte": "porter à 10% de leurs budgets",
+      "repere": "Première puce du communiqué, après le volet sur les pouvoirs de l’ANSSI.",
+      "fragment": ":~:text=porter%20%C3%A0%2010%25%20de%20leurs%20budgets"
+    },
+    {
+      "texte": "A l'appui de ce plan, la recherche, l’enseignement et la formation des travailleurs à la cybersécurité doivent être massivement renforcés ;",
+      "repere": "Troisième puce, début du passage sur la formation, la recherche et l’enseignement.",
+      "fragment": ":~:text=formation%20des%20travailleurs%20%C3%A0%20la%20cybers%C3%A9curit%C3%A9"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "roussel-budget-securite-numerique-dix-pour-cent",
+      "version": 1,
+      "repere": "Première puce du communiqué, après le volet sur les pouvoirs de l’ANSSI.",
+      "ancreFiche": ":~:text=porter%20%C3%A0%2010%25%20de%20leurs%20budgets",
+      "fragment": ":~:text=porter%20%C3%A0%2010%25%20de%20leurs%20budgets",
+      "empreinte": "84f680ddf2d75ad917e3b94edfd20b8f444929c62b2a17641e2ad8f6499610f5",
+      "termes": ["budgets", "porter"]
+    },
+    {
+      "fiche": "roussel-renforcer-formation-cybersecurite-travailleurs",
+      "version": 1,
+      "repere": "Troisième puce, début du passage sur la formation, la recherche et l’enseignement.",
+      "ancreFiche": ":~:text=formation%20des%20travailleurs%20%C3%A0%20la%20cybers%C3%A9curit%C3%A9",
+      "fragment": ":~:text=formation%20des%20travailleurs%20%C3%A0%20la%20cybers%C3%A9curit%C3%A9",
+      "empreinte": "f3ed6a6166fe7b94bd96cdc3dd8e76be3818ba01f28b5063343c8303675829d9",
+      "termes": [
+        "appui",
+        "cybersécurité",
+        "doivent",
+        "enseignement",
+        "formation",
+        "massivement",
+        "plan",
+        "recherche",
+        "renforcés",
+        "travailleurs",
+        "être"
+      ]
+    }
+  ]
+}

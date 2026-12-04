@@ -1,0 +1,50 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.unenouvelleenergie.fr/notre-programme/education/",
+  "sha256Original": "2fcb7d62a21281a3b918d38ae2dfd4e084f93d1cd988e5bbe23826b6e26ab7a1",
+  "passages": [
+    {
+      "texte": "Nous proposons l’instauration d’un certificat de fin de primaire, dont la validation conditionnera l’entrée au collège.",
+      "repere": "Partie II : recentrer l’école sur sa mission",
+      "fragment": "contenu-principal"
+    },
+    {
+      "texte": "Un corps unique d’enseignants contractuels, recrutés",
+      "repere": "Section III, statut des enseignants.",
+      "fragment": "contenu-principal"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "lisnard-education-certificat",
+      "version": 1,
+      "repere": "Partie II : recentrer l’école sur sa mission",
+      "ancreFiche": "",
+      "fragment": "contenu-principal",
+      "empreinte": "5e43e7967f27e2607e5edc35a2f048657c84383537c39a637e045abf49e518cc",
+      "termes": [
+        "certificat",
+        "collège",
+        "conditionnera",
+        "dont",
+        "entrée",
+        "fin",
+        "instauration",
+        "nous",
+        "primaire",
+        "proposons",
+        "validation"
+      ]
+    },
+    {
+      "fiche": "lisnard-corps-enseignants-contractuels-concours",
+      "version": 1,
+      "repere": "Section III, statut des enseignants.",
+      "ancreFiche": "",
+      "fragment": "contenu-principal",
+      "empreinte": "2cffb9396d085e4eb826914bb5837b9428e2005632a97418831c23567615c6a2",
+      "termes": ["contractuels", "corps", "enseignants", "recrutés", "unique"]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://souverainete-technologique.fr/",
+  "sha256Original": "54d828fbef23227de8b0d1cbec1e3dc69ef2deb82f7257584189b2b95f7616dc",
+  "passages": [
+    {
+      "texte": "d’Investissement à long terme (ELTIF 2.0",
+      "repere": "Recommandation nº 1, section 2.1",
+      "fragment": "recommandations"
+    },
+    {
+      "texte": "Il faudrait aligner le niveau « élevé » de la certification EUCS sur les exigences de la certification SecNumCloud.",
+      "repere": "Recommandation nº 3, section 2.2, et point 7 de la proposition de résolution",
+      "fragment": "recommandations"
+    },
+    {
+      "texte": "cloud, la cybersécurité, l’IA et les semi-conducteurs",
+      "repere": "Recommandation nº 4, section 2.3, et point 10 de la proposition de résolution",
+      "fragment": "panel-points"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "knafo-tech-fonds-prives-tech-europeenne",
+      "version": 1,
+      "repere": "Recommandation nº 1, section 2.1",
+      "ancreFiche": "",
+      "fragment": "recommandations",
+      "empreinte": "204f4dd74f150d12f54bf79d77f2a9003de2eee4b768fecbb79b90360bad5381",
+      "termes": ["eltif", "investissement", "long", "terme"]
+    },
+    {
+      "fiche": "knafo-tech-cloud-eucs-niveau-eleve-secnumcloud",
+      "version": 1,
+      "repere": "Recommandation nº 3, section 2.2, et point 7 de la proposition de résolution",
+      "ancreFiche": "",
+      "fragment": "recommandations",
+      "empreinte": "87fe0b112dfd45bcc9606ced409a163edf8df2d04ffc4407f67334c14c4263fb",
+      "termes": [
+        "aligner",
+        "certification",
+        "eucs",
+        "exigences",
+        "faudrait",
+        "niveau",
+        "secnumcloud",
+        "élevé"
+      ]
+    },
+    {
+      "fiche": "knafo-tech-mobiliser-assurances-retraites-investissements-tech",
+      "version": 1,
+      "repere": "Recommandation nº 4, section 2.3, et point 10 de la proposition de résolution",
+      "ancreFiche": "",
+      "fragment": "panel-points",
+      "empreinte": "5e5dc7e5d1e7cbdec05d82962144ff4a30f58830b43532c2a8241ed484f73790",
+      "termes": ["cloud", "conducteurs", "cybersécurité", "semi"]
+    }
+  ]
+}

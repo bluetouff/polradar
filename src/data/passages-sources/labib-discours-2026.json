@@ -1,0 +1,154 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.npa-revolutionnaires.org/articles/intervention-de-selma-labib-a-la-fete-de-lhumanite-2026",
+  "sha256Original": "5153935810a2f992fd6841a4328922b62f10f69939a41d74dbbe335823b39953",
+  "passages": [
+    {
+      "texte": "sans augmentation de la charge de travail",
+      "repere": "Passage sur le partage du travail et les 32 heures.",
+      "fragment": ":~:text=sans%20augmentation%20de%20la%20charge%20de%20travail"
+    },
+    {
+      "texte": "Il ne faut pas un seul revenu sous les 2000 euros net.",
+      "repere": "Pouvoir d’achat · Revenu minimum",
+      "fragment": ":~:text=pas%20un%20seul%20revenu%20sous%20les%202000%20euros%20net"
+    },
+    {
+      "texte": "régularisation de tous les sans-papiers",
+      "repere": "Droits des étrangers · Régularisation",
+      "fragment": ":~:text=r%C3%A9gularisation%20de%20tous%20les%20sans%2Dpapiers"
+    },
+    {
+      "texte": "abrogation de cette mesure raciste inspirée par Le Pen",
+      "repere": "Université · Frais d’inscription des étudiants étrangers",
+      "fragment": ":~:text=abrogation%20de%20cette%20mesure%20raciste%20inspir%C3%A9e%20par%20Le%20Pen"
+    },
+    {
+      "texte": "liberté de circulation et d’installation",
+      "repere": "Passage qui précède l’annonce du lancement de la campagne et évoque la régularisation.",
+      "fragment": ":~:text=libert%C3%A9%20de%20circulation%20et%20d%E2%80%99installation"
+    },
+    {
+      "texte": "Les travailleurs au pouvoir n’utiliseraient pas l’IA pour abrutir ou licencier mais pour émanciper et planifier.",
+      "repere": "Fin du discours, passage sur les usages de l’IA dans une société dirigée par les travailleurs.",
+      "fragment": ":~:text=pour%20%C3%A9manciper%20et%20planifier"
+    },
+    {
+      "texte": "pas un euro pour les guerres impérialistes",
+      "repere": "Discours du 12 septembre 2026, passage « pas un euro pour les guerres impérialistes ».",
+      "fragment": ":~:text=pas%20un%20euro%20pour%20les%20guerres%20imp%C3%A9rialistes"
+    },
+    {
+      "texte": "l’isolation thermique des écoles pendant la canicule",
+      "repere": "Discours du 12 septembre 2026, passage « l’isolation thermique des écoles pendant la canicule ».",
+      "fragment": ":~:text=l%E2%80%99isolation%20thermique%20des%20%C3%A9coles%20pendant%20la%20canicule"
+    },
+    {
+      "texte": "chacun impose dans son pré carré des dégradations de nos conditions de travail",
+      "repere": "Discours du 12 septembre 2026, paragraphe sur les entreprises de transport et Île-de-France Mobilités",
+      "fragment": ":~:text=chacun%20impose%20dans%20son%20pr%C3%A9%20carr%C3%A9%20des%20d%C3%A9gradations%20de%20nos%20conditions%20de%20travail"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "labib-travail-temps",
+      "version": 2,
+      "repere": "Passage sur le partage du travail et les 32 heures.",
+      "ancreFiche": ":~:text=sans%20augmentation%20de%20la%20charge%20de%20travail",
+      "fragment": ":~:text=sans%20augmentation%20de%20la%20charge%20de%20travail",
+      "empreinte": "09044b19d55db40fecd31582d0d16d1900a05ed9905191adb0af6a7e93d79145",
+      "termes": ["augmentation", "charge", "sans", "travail"]
+    },
+    {
+      "fiche": "labib-aucun-revenu-inferieur-2000-net",
+      "version": 1,
+      "repere": "Pouvoir d’achat · Revenu minimum",
+      "ancreFiche": ":~:text=pas%20un%20seul%20revenu%20sous%20les%202000%20euros%20net",
+      "fragment": ":~:text=pas%20un%20seul%20revenu%20sous%20les%202000%20euros%20net",
+      "empreinte": "b251c980a2960e39c61ebb7464222d7e3ead6735245eec60640c7764fad2bb17",
+      "termes": ["2000", "euros", "faut", "net", "revenu", "seul", "sous"]
+    },
+    {
+      "fiche": "labib-regulariser-tous-les-sans-papiers",
+      "version": 1,
+      "repere": "Droits des étrangers · Régularisation",
+      "ancreFiche": ":~:text=r%C3%A9gularisation%20de%20tous%20les%20sans%2Dpapiers",
+      "fragment": ":~:text=r%C3%A9gularisation%20de%20tous%20les%20sans%2Dpapiers",
+      "empreinte": "7f86f172af719f405b84547a87b342f2c7cf4523e71cc0acc447da7704010a45",
+      "termes": ["papiers", "régularisation", "sans", "tous"]
+    },
+    {
+      "fiche": "labib-abroger-mesure-frais-etudiants-etrangers",
+      "version": 1,
+      "repere": "Université · Frais d’inscription des étudiants étrangers",
+      "ancreFiche": ":~:text=abrogation%20de%20cette%20mesure%20raciste%20inspir%C3%A9e%20par%20Le%20Pen",
+      "fragment": ":~:text=abrogation%20de%20cette%20mesure%20raciste%20inspir%C3%A9e%20par%20Le%20Pen",
+      "empreinte": "64ddcd6e09fb9bb090409f48f620d136b2a9c0299d5361745b48820117f66fa6",
+      "termes": ["abrogation", "inspirée", "mesure", "pen", "raciste"]
+    },
+    {
+      "fiche": "labib-liberte-circulation-installation",
+      "version": 1,
+      "repere": "Passage qui précède l’annonce du lancement de la campagne et évoque la régularisation.",
+      "ancreFiche": ":~:text=libert%C3%A9%20de%20circulation%20et%20d%E2%80%99installation",
+      "fragment": ":~:text=libert%C3%A9%20de%20circulation%20et%20d%E2%80%99installation",
+      "empreinte": "6d9b921180f257249e015758b006ed6e5f29a0db270408b5c1ba031661e4e072",
+      "termes": ["circulation", "installation", "liberté"]
+    },
+    {
+      "fiche": "labib-ia-emancipation-planification",
+      "version": 1,
+      "repere": "Fin du discours, passage sur les usages de l’IA dans une société dirigée par les travailleurs.",
+      "ancreFiche": ":~:text=pour%20%C3%A9manciper%20et%20planifier",
+      "fragment": ":~:text=pour%20%C3%A9manciper%20et%20planifier",
+      "empreinte": "111366ea24593776d7072c5619ff070c50ea13c64d4ea27e80875f05d179214d",
+      "termes": [
+        "abrutir",
+        "licencier",
+        "mais",
+        "planifier",
+        "pouvoir",
+        "travailleurs",
+        "utiliseraient",
+        "émanciper"
+      ]
+    },
+    {
+      "fiche": "labib-sopposer-financement-guerres-imperialistes",
+      "version": 1,
+      "repere": "Discours du 12 septembre 2026, passage « pas un euro pour les guerres impérialistes ».",
+      "ancreFiche": ":~:text=pas%20un%20euro%20pour%20les%20guerres%20imp%C3%A9rialistes",
+      "fragment": ":~:text=pas%20un%20euro%20pour%20les%20guerres%20imp%C3%A9rialistes",
+      "empreinte": "28f3215d54ef59a738a103b730645661e447128d8ba17546872274672913d7e9",
+      "termes": ["euro", "guerres", "impérialistes"]
+    },
+    {
+      "fiche": "labib-renforcer-isolation-thermique-ecoles",
+      "version": 1,
+      "repere": "Discours du 12 septembre 2026, passage « l’isolation thermique des écoles pendant la canicule ».",
+      "ancreFiche": ":~:text=l%E2%80%99isolation%20thermique%20des%20%C3%A9coles%20pendant%20la%20canicule",
+      "fragment": ":~:text=l%E2%80%99isolation%20thermique%20des%20%C3%A9coles%20pendant%20la%20canicule",
+      "empreinte": "624114599cfaca0ee3d9f7522d98c8f7c261eb142e8dec48cadd91c78a0e3ac5",
+      "termes": ["canicule", "isolation", "pendant", "thermique", "écoles"]
+    },
+    {
+      "fiche": "labib-contester-ouverture-concurrence-bus-ile-de-france",
+      "version": 1,
+      "repere": "Discours du 12 septembre 2026, paragraphe sur les entreprises de transport et Île-de-France Mobilités",
+      "ancreFiche": ":~:text=chacun%20impose%20dans%20son%20pr%C3%A9%20carr%C3%A9%20des%20d%C3%A9gradations%20de%20nos%20conditions%20de%20travail",
+      "fragment": ":~:text=chacun%20impose%20dans%20son%20pr%C3%A9%20carr%C3%A9%20des%20d%C3%A9gradations%20de%20nos%20conditions%20de%20travail",
+      "empreinte": "2714ae3422b6442a563d4135301a1f290df9e74350fde0cd9905f368ad4fb1aa",
+      "termes": [
+        "carré",
+        "chacun",
+        "conditions",
+        "dégradations",
+        "impose",
+        "nos",
+        "pré",
+        "travail"
+      ]
+    }
+  ]
+}

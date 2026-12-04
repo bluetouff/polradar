@@ -1,0 +1,236 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.debout-la-france.fr/projet/transport-automobilistes/",
+  "sha256Original": "75f001f5e11ee4aa6c8ea364a05b4fe30c8457c4ed44f3929434e5f92ff620ff",
+  "passages": [
+    {
+      "texte": "Supprimer la TVA sur la TICPE (suppression",
+      "repere": "METTRE FIN AU MATRAQUAGE FISCAL, point 3",
+      "fragment": ":~:text=Supprimer%20la%20TVA%20sur%20la%20TICPE%20%28suppression"
+    },
+    {
+      "texte": "Acter la suppression définitive des zones à faibles émissions.",
+      "repere": "DÉFENDRE LA LIBERTÉ DE CIRCULATION PARTOUT SUR LE TERRITOIRE, point 7",
+      "fragment": ":~:text=Acter%20la%20suppression%20d%C3%A9finitive%20des%20zones%20%C3%A0"
+    },
+    {
+      "texte": "Financer la moitié du coût du permis",
+      "repere": "METTRE FIN AU MATRAQUAGE FISCAL, point 1",
+      "fragment": ":~:text=Financer%20la%20moiti%C3%A9%20du%20co%C3%BBt%20du%20permis"
+    },
+    {
+      "texte": "Renationaliser les autoroutes (qui réalisent des bénéfices",
+      "repere": "METTRE FIN AU MATRAQUAGE FISCAL, point 2",
+      "fragment": ":~:text=Renationaliser%20les%20autoroutes%20%28qui%20r%C3%A9alisent%20des%20b%C3%A9n%C3%A9fices"
+    },
+    {
+      "texte": "Suppression du permis à points qui est",
+      "repere": "METTRE FIN AU MATRAQUAGE FISCAL, point 4",
+      "fragment": ":~:text=Suppression%20du%20permis%20%C3%A0%20points%20qui%20est"
+    },
+    {
+      "texte": "Sanctuariser le permis à vie en mettant fin à la directive européenne qui institue une visite médicale obligatoire tous les 15 ans.",
+      "repere": "METTRE FIN AU MATRAQUAGE FISCAL, point 5",
+      "fragment": ":~:text=Sanctuariser%20le%20permis%20%C3%A0%20vie%20en%20mettant"
+    },
+    {
+      "texte": "Revenir aux 90 km/h sur les routes départementales",
+      "repere": "DÉFENDRE LA LIBERTÉ DE CIRCULATION PARTOUT SUR LE TERRITOIRE, point 8",
+      "fragment": ":~:text=Revenir%20aux%2090%20km%2Fh%20sur%20les%20routes"
+    },
+    {
+      "texte": "Interdire totalement la circulation des poids lourds",
+      "repere": "DÉFENDRE LA LIBERTÉ DE CIRCULATION PARTOUT SUR LE TERRITOIRE, point 10",
+      "fragment": ":~:text=Interdire%20totalement%20la%20circulation%20des%20poids%20lourds"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "dupont-aignan-fiscalite-carburant",
+      "version": 3,
+      "repere": "METTRE FIN AU MATRAQUAGE FISCAL, point 3",
+      "ancreFiche": ":~:text=Supprimer%20la%20TVA%20sur%20la%20TICPE%20%28suppression",
+      "fragment": ":~:text=Supprimer%20la%20TVA%20sur%20la%20TICPE%20%28suppression",
+      "empreinte": "13793d4f667e24ed9487fcbbea04388b710811ba1a7a752efa8903c8fe923889",
+      "termes": ["suppression", "supprimer", "ticpe", "tva"]
+    },
+    {
+      "fiche": "dupont-aignan-travail-normes",
+      "version": 2,
+      "repere": "DÉFENDRE LA LIBERTÉ DE CIRCULATION PARTOUT SUR LE TERRITOIRE, point 7",
+      "ancreFiche": ":~:text=Acter%20la%20suppression%20d%C3%A9finitive%20des%20zones%20%C3%A0",
+      "fragment": ":~:text=Acter%20la%20suppression%20d%C3%A9finitive%20des%20zones%20%C3%A0",
+      "empreinte": "700153f77b4c961ad35f239473efda9e73fb50f3a06d541b2b7ebff505eeade3",
+      "termes": [
+        "acter",
+        "définitive",
+        "faibles",
+        "suppression",
+        "zones",
+        "émissions"
+      ]
+    },
+    {
+      "fiche": "dlf-permis-conduire-contribution-collectivite",
+      "version": 1,
+      "repere": "METTRE FIN AU MATRAQUAGE FISCAL, point 1",
+      "ancreFiche": ":~:text=Financer%20la%20moiti%C3%A9%20du%20co%C3%BBt%20du%20permis",
+      "fragment": ":~:text=Financer%20la%20moiti%C3%A9%20du%20co%C3%BBt%20du%20permis",
+      "empreinte": "9f6d7e5b099fce8c4ded00d0d55c4c2c047a6a62c336e4155bdfb37cb1e405e8",
+      "termes": ["coût", "financer", "moitié", "permis"]
+    },
+    {
+      "fiche": "dlf-renationalisation-autoroutes-peages",
+      "version": 1,
+      "repere": "METTRE FIN AU MATRAQUAGE FISCAL, point 2",
+      "ancreFiche": ":~:text=Renationaliser%20les%20autoroutes%20%28qui%20r%C3%A9alisent%20des%20b%C3%A9n%C3%A9fices",
+      "fragment": ":~:text=Renationaliser%20les%20autoroutes%20%28qui%20r%C3%A9alisent%20des%20b%C3%A9n%C3%A9fices",
+      "empreinte": "7cfa816f98548912e2c6a876df068235f6efd49c57e37603dcdcbc7e58ff69dc",
+      "termes": [
+        "autoroutes",
+        "bénéfices",
+        "qui",
+        "renationaliser",
+        "réalisent"
+      ]
+    },
+    {
+      "fiche": "dlf-suppression-permis-points",
+      "version": 1,
+      "repere": "METTRE FIN AU MATRAQUAGE FISCAL, point 4",
+      "ancreFiche": ":~:text=Suppression%20du%20permis%20%C3%A0%20points%20qui%20est",
+      "fragment": ":~:text=Suppression%20du%20permis%20%C3%A0%20points%20qui%20est",
+      "empreinte": "3f4355a2e390b9c12465a7a7ca6fa3bbd30e4e9383cc28584dbc46ee6e073297",
+      "termes": ["permis", "points", "qui", "suppression"]
+    },
+    {
+      "fiche": "dlf-permis-vie-visite-medicale",
+      "version": 1,
+      "repere": "METTRE FIN AU MATRAQUAGE FISCAL, point 5",
+      "ancreFiche": ":~:text=Sanctuariser%20le%20permis%20%C3%A0%20vie%20en%20mettant",
+      "fragment": ":~:text=Sanctuariser%20le%20permis%20%C3%A0%20vie%20en%20mettant",
+      "empreinte": "000cbc5d4eb933127cd9306b2b4cda7ae7137e3aa7a5b123d73fb63505ff7580",
+      "termes": [
+        "ans",
+        "directive",
+        "européenne",
+        "fin",
+        "institue",
+        "mettant",
+        "médicale",
+        "obligatoire",
+        "permis",
+        "qui",
+        "sanctuariser",
+        "tous",
+        "vie",
+        "visite"
+      ]
+    },
+    {
+      "fiche": "dlf-limite-vitesse-departementales",
+      "version": 1,
+      "repere": "DÉFENDRE LA LIBERTÉ DE CIRCULATION PARTOUT SUR LE TERRITOIRE, point 8",
+      "ancreFiche": ":~:text=Revenir%20aux%2090%20km%2Fh%20sur%20les%20routes",
+      "fragment": ":~:text=Revenir%20aux%2090%20km%2Fh%20sur%20les%20routes",
+      "empreinte": "3efc42bddbdfc4163e55c362facb9b9bf7084191e0cdc85bc4a26d6186857ad2",
+      "termes": ["départementales", "revenir", "routes"]
+    },
+    {
+      "fiche": "dlf-autoroutes-gratuites-contournement-francilien",
+      "version": 1,
+      "repere": "DÉFENDRE LA LIBERTÉ DE CIRCULATION PARTOUT SUR LE TERRITOIRE, point 9",
+      "ancreFiche": ":~:text=Rendre%20gratuites%20les%20autoroutes%20autour%20de%20l%E2%80%99%C3%8Ele%2Dde%2DFrance",
+      "fragment": ":~:text=Rendre%20gratuites%20les%20autoroutes%20autour%20de%20l%E2%80%99%C3%8Ele%2Dde%2DFrance",
+      "empreinte": "a1ea5035285fd21b49999899aa59e2a5ba9a2652c1105808f318e3f15442b2d6",
+      "termes": ["autoroutes", "autour", "france", "gratuites", "rendre", "île"]
+    },
+    {
+      "fiche": "dlf-poids-lourds-autoroute-fortes-affluences",
+      "version": 1,
+      "repere": "DÉFENDRE LA LIBERTÉ DE CIRCULATION PARTOUT SUR LE TERRITOIRE, point 10",
+      "ancreFiche": ":~:text=Interdire%20totalement%20la%20circulation%20des%20poids%20lourds",
+      "fragment": ":~:text=Interdire%20totalement%20la%20circulation%20des%20poids%20lourds",
+      "empreinte": "33ac795ba039b96a1ef8c7f695a1d7d7718e41cf5b25816b6c5b934533c17fda",
+      "termes": ["circulation", "interdire", "lourds", "poids", "totalement"]
+    },
+    {
+      "fiche": "dlf-ferroviaire-fret-routier",
+      "version": 1,
+      "repere": "DÉFENDRE LA LIBERTÉ DE CIRCULATION PARTOUT SUR LE TERRITOIRE, point 12",
+      "ancreFiche": ":~:text=D%C3%A9velopper%20le%20transport%20par%20voie%20ferr%C3%A9e%20%28ferroutage%29",
+      "fragment": ":~:text=D%C3%A9velopper%20le%20transport%20par%20voie%20ferr%C3%A9e%20%28ferroutage%29",
+      "empreinte": "0a61976d2b92ac466348821a210d7340d9123ae8d45a6d7daef79f0028f6a27c",
+      "termes": [
+        "camions",
+        "développer",
+        "ferroutage",
+        "ferrée",
+        "pollution",
+        "réduire",
+        "trafic",
+        "transport",
+        "voie"
+      ]
+    },
+    {
+      "fiche": "dlf-vehicules-thermiques-2035",
+      "version": 1,
+      "repere": "SAUVER L’INDUSTRIE AUTOMOBILE FRANÇAISE MENACÉE DE DISPARITION, point 13",
+      "ancreFiche": ":~:text=Supprimer%20l%E2%80%99interdiction%20des%20v%C3%A9hicules%20thermiques%20%C3%A0%20l%E2%80%99horizon",
+      "fragment": ":~:text=Supprimer%20l%E2%80%99interdiction%20des%20v%C3%A9hicules%20thermiques%20%C3%A0%20l%E2%80%99horizon",
+      "empreinte": "0543fd5d96bdbe23265d81299e7bfd98821f50e3bad619e682044bcf87c1c49f",
+      "termes": [
+        "2035",
+        "horizon",
+        "imposée",
+        "interdiction",
+        "supprimer",
+        "thermiques",
+        "véhicules"
+      ]
+    },
+    {
+      "fiche": "dlf-origine-fabrication-autos",
+      "version": 1,
+      "repere": "SAUVER L’INDUSTRIE AUTOMOBILE FRANÇAISE MENACÉE DE DISPARITION, point 14",
+      "ancreFiche": ":~:text=Informer%20les%20acheteurs%20de%20la%20part%20du",
+      "fragment": ":~:text=Informer%20les%20acheteurs%20de%20la%20part%20du",
+      "empreinte": "dce66ad87e2e8f89ad5c7ed3c6bda58cd7d2b5838089e37d1c50c813a43b9c5d",
+      "termes": [
+        "acheteurs",
+        "automobiles",
+        "fabriqué",
+        "france",
+        "informer",
+        "part"
+      ]
+    },
+    {
+      "fiche": "dlf-taxe-vehicules-societe-francais",
+      "version": 1,
+      "repere": "SAUVER L’INDUSTRIE AUTOMOBILE FRANÇAISE MENACÉE DE DISPARITION, point 15",
+      "ancreFiche": ":~:text=Supprimer%20la%20taxe%20sur%20les%20v%C3%A9hicules%20de",
+      "fragment": ":~:text=Supprimer%20la%20taxe%20sur%20les%20v%C3%A9hicules%20de",
+      "empreinte": "f9e5b8849ba4c26fb3dcc8c0943341447968ad1f69130c620c13e55219983dfc",
+      "termes": [
+        "france",
+        "produits",
+        "société",
+        "supprimer",
+        "taxe",
+        "véhicules"
+      ]
+    },
+    {
+      "fiche": "dlf-douanes-automobiles-extra-europeennes",
+      "version": 1,
+      "repere": "SAUVER L’INDUSTRIE AUTOMOBILE FRANÇAISE MENACÉE DE DISPARITION, point 16",
+      "ancreFiche": ":~:text=Mettre%20en%20place%20des%20droits%20de%20douane",
+      "fragment": ":~:text=Mettre%20en%20place%20des%20droits%20de%20douane",
+      "empreinte": "0c0f8317156d270e0b3db5948f3a7f7793c68cccfe6312eac03e6b04b90406d8",
+      "termes": ["douane", "droits", "mettre", "place"]
+    }
+  ]
+}

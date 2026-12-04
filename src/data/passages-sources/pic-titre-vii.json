@@ -1,0 +1,67 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://pari-intelligence-collective.org/constitution/titre-vii-collectivites-subsidiarite/",
+  "sha256Original": "fc10533976c7039c3c74bdf492d595d0a3861fdfa28ce6e01fb2895c9c41e1d2",
+  "passages": [
+    {
+      "texte": "Les autres échelons territoriaux ne lèvent pas d’impôt sur cette assiette ;",
+      "repere": "Titre VII, article 3 du projet constitutionnel.",
+      "fragment": ":~:text=Les%20autres%20%C3%A9chelons%20territoriaux"
+    },
+    {
+      "texte": "la loi peut relever ce plancher, seul le peuple peut l’abaisser.",
+      "repere": "Titre VII, article 3 du projet constitutionnel.",
+      "fragment": ":~:text=seul%20le%20peuple%20peut%20l%E2%80%99abaisser"
+    },
+    {
+      "texte": "la chaîne de la légitimité citoyenne",
+      "repere": "Titre VII, article 2 du projet constitutionnel.",
+      "fragment": ":~:text=la%20cha%C3%AEne%20de%20la%20l%C3%A9gitimit%C3%A9%20citoyenne"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "pic-financement-collectivites-hors-communes",
+      "version": 1,
+      "repere": "Titre VII, article 3 du projet constitutionnel.",
+      "ancreFiche": ":~:text=Les%20autres%20%C3%A9chelons%20territoriaux",
+      "fragment": ":~:text=Les%20autres%20%C3%A9chelons%20territoriaux",
+      "empreinte": "70e6aa768576533c7d8e84fdd963b016251ed55a798cff7a78012c1576d81c4d",
+      "termes": [
+        "assiette",
+        "autres",
+        "impôt",
+        "lèvent",
+        "territoriaux",
+        "échelons"
+      ]
+    },
+    {
+      "fiche": "pic-plancher-ressources-propres-communes",
+      "version": 1,
+      "repere": "Titre VII, article 3 du projet constitutionnel.",
+      "ancreFiche": ":~:text=seul%20le%20peuple%20peut%20l%E2%80%99abaisser",
+      "fragment": ":~:text=seul%20le%20peuple%20peut%20l%E2%80%99abaisser",
+      "empreinte": "698467a1e8c599de348e27ea1a2a6b83f8ac39464c9b7031c34b3b2e9f12a8ca",
+      "termes": [
+        "abaisser",
+        "loi",
+        "peuple",
+        "peut",
+        "plancher",
+        "relever",
+        "seul"
+      ]
+    },
+    {
+      "fiche": "pic-former-cercles-deliberatifs-communes",
+      "version": 1,
+      "repere": "Titre VII, article 2 du projet constitutionnel.",
+      "ancreFiche": ":~:text=la%20cha%C3%AEne%20de%20la%20l%C3%A9gitimit%C3%A9%20citoyenne",
+      "fragment": ":~:text=la%20cha%C3%AEne%20de%20la%20l%C3%A9gitimit%C3%A9%20citoyenne",
+      "empreinte": "ba1937c050a332dfeb67cec694ce4055d6ccf09d9a483e11b20c5e2cdc929c83",
+      "termes": ["chaîne", "citoyenne", "légitimité"]
+    }
+  ]
+}

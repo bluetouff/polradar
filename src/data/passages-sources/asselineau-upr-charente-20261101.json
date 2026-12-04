@@ -1,0 +1,53 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://upr.fr/drp/reunion-publique-en-charente-retrouvons-notre-liberte-et-lindependance-de-la-france",
+  "sha256Original": "858ddcdbb5e3f97f736a30388ab9e750d91206f8b4302457f4ba2a9afe1dff31",
+  "passages": [
+    {
+      "texte": "en réservant aux épargnants français une part des émissions",
+      "repere": "Paragraphe « Sur la dette » du compte rendu",
+      "fragment": ":~:text=en%20r%C3%A9servant%20aux%20%C3%A9pargnants%20fran%C3%A7ais%20une%20part%20des%20%C3%A9missions"
+    },
+    {
+      "texte": "Il a aussi cité neuf États engagés dans le processus d’adhésion, dont l’Ukraine, estimant que les Français devraient être consultés.",
+      "repere": "Quatrième paragraphe du compte rendu, après la discussion du cadre financier 2028-2034",
+      "fragment": ":~:text=dont%20l%E2%80%99Ukraine%2C%20estimant%20que%20les%20Fran%C3%A7ais%20devraient%20%C3%AAtre%20consult%C3%A9s"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "asselineau-reserver-titres-epargnants-francais",
+      "version": 2,
+      "repere": "Paragraphe « Sur la dette » du compte rendu",
+      "ancreFiche": ":~:text=en%20r%C3%A9servant%20aux%20%C3%A9pargnants%20fran%C3%A7ais%20une%20part%20des%20%C3%A9missions",
+      "fragment": ":~:text=en%20r%C3%A9servant%20aux%20%C3%A9pargnants%20fran%C3%A7ais%20une%20part%20des%20%C3%A9missions",
+      "empreinte": "dc4685a67c76398e5b18fa1d16f441807c0ff46a81141d9db8de5d65acae8ef9",
+      "termes": ["français", "part", "réservant", "émissions", "épargnants"]
+    },
+    {
+      "fiche": "asselineau-consulter-francais-elargissement-union-europeenne",
+      "version": 1,
+      "repere": "Quatrième paragraphe du compte rendu, après la discussion du cadre financier 2028-2034",
+      "ancreFiche": ":~:text=dont%20l%E2%80%99Ukraine%2C%20estimant%20que%20les%20Fran%C3%A7ais%20devraient%20%C3%AAtre%20consult%C3%A9s",
+      "fragment": ":~:text=dont%20l%E2%80%99Ukraine%2C%20estimant%20que%20les%20Fran%C3%A7ais%20devraient%20%C3%AAtre%20consult%C3%A9s",
+      "empreinte": "155e3fa0223fc28c47c76e02d6c701847051c7923643f42fad77e47502679ef7",
+      "termes": [
+        "adhésion",
+        "aussi",
+        "cité",
+        "consultés",
+        "devraient",
+        "dont",
+        "engagés",
+        "estimant",
+        "français",
+        "neuf",
+        "processus",
+        "ukraine",
+        "états",
+        "être"
+      ]
+    }
+  ]
+}

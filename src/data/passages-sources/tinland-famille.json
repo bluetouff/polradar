@@ -1,0 +1,73 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.sergetinland2027.fr/famille/",
+  "sha256Original": "b7903ce970240746215cd5dbf0e7eccd5910f9e63b9b7dfa2bb382d724364a41",
+  "passages": [
+    {
+      "texte": "Abrogation de la loi « Notre",
+      "repere": "Famille · passage sur « renforcer l’autonomie des communes et maintenir les départements ».",
+      "fragment": ":~:text=Abrogation%20de%20la%20loi%20%C2%AB%20Notre"
+    },
+    {
+      "texte": "Prime de 1000 € par naissance d’un enfant.",
+      "repere": "Famille · passage sur « relever les prestations familiales et verser 1 000 € à la naissance ».",
+      "fragment": ":~:text=Prime%20de%201000%20%E2%82%AC"
+    },
+    {
+      "texte": "Augmentation très importante des modes de garde publics.",
+      "repere": "Famille · passage sur « relever les aides à la garde et développer les modes de garde publics ».",
+      "fragment": ":~:text=modes%20de%20garde%20publics"
+    },
+    {
+      "texte": "Faciliter grandement l’adoption",
+      "repere": "Famille · passage sur « faciliter l’adoption et encadrer la pma et la gpa ».",
+      "fragment": ":~:text=Faciliter%20grandement%20l%E2%80%99adoption"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "tinland-autonomie-communes-departements",
+      "version": 1,
+      "repere": "Famille · passage sur « renforcer l’autonomie des communes et maintenir les départements ».",
+      "ancreFiche": ":~:text=Abrogation%20de%20la%20loi%20%C2%AB%20Notre",
+      "fragment": ":~:text=Abrogation%20de%20la%20loi%20%C2%AB%20Notre",
+      "empreinte": "5e3cb4780beffbf2793de957104b4f001bd0e020ff8125920625783fa3dbfcbd",
+      "termes": ["abrogation", "loi"]
+    },
+    {
+      "fiche": "tinland-soutien-financier-familles",
+      "version": 1,
+      "repere": "Famille · passage sur « relever les prestations familiales et verser 1 000 € à la naissance ».",
+      "ancreFiche": ":~:text=Prime%20de%201000%20%E2%82%AC",
+      "fragment": ":~:text=Prime%20de%201000%20%E2%82%AC",
+      "empreinte": "d7adb0a1e03e5c4fd2a47d3b31d563c7f36c7ef80d7e29e4d99565c0188fadcd",
+      "termes": ["1000", "enfant", "naissance", "prime"]
+    },
+    {
+      "fiche": "tinland-conge-parental-et-garde",
+      "version": 1,
+      "repere": "Famille · passage sur « relever les aides à la garde et développer les modes de garde publics ».",
+      "ancreFiche": ":~:text=modes%20de%20garde%20publics",
+      "fragment": ":~:text=modes%20de%20garde%20publics",
+      "empreinte": "f6e9903dd29b6631367b79909b00d5b576784e6514e26dbc3902b8fc39358524",
+      "termes": [
+        "augmentation",
+        "garde",
+        "importante",
+        "modes",
+        "publics",
+        "très"
+      ]
+    },
+    {
+      "fiche": "tinland-adoption-pma-gpa",
+      "version": 1,
+      "repere": "Famille · passage sur « faciliter l’adoption et encadrer la pma et la gpa ».",
+      "ancreFiche": ":~:text=Faciliter%20grandement%20l%E2%80%99adoption",
+      "fragment": ":~:text=Faciliter%20grandement%20l%E2%80%99adoption",
+      "empreinte": "415954e4ad549a6dc9c6e23926cc435582ac627e636e0139b724a90ee00c0eb0",
+      "termes": ["adoption", "faciliter", "grandement"]
+    }
+  ]
+}

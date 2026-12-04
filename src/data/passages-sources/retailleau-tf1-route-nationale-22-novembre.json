@@ -1,0 +1,52 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.tf1info.fr/politique/elections/presidentielle/un-policier-ce-n-est-pas-un-animateur-socio-culturel-bruno-retailleau-prend-la-route-avec-anne-claire-coudray-2477375.html",
+  "sha256Original": "cc92399b25d1b0d0607bb2a91c4f7022b896d5b9020bbfb2347d551847f67e06",
+  "passages": [
+    {
+      "texte": "Je veux qu'on arrête le collège unique\".",
+      "repere": "Rubrique « L’importance de l’apprentissage », dernières réponses de Bruno Retailleau sur le chantier à Bezons.",
+      "fragment": ":~:text=arr%C3%AAte%20le%20coll%C3%A8ge%20unique"
+    },
+    {
+      "texte": "\"Je veux qu'on ait un pré-apprentissage dès la quatrième.",
+      "repere": "Rubrique « L’importance de l’apprentissage », dernières réponses de Bruno Retailleau sur le chantier à Bezons.",
+      "fragment": ":~:text=pr%C3%A9%2Dapprentissage%20d%C3%A8s%20la%20quatri%C3%A8me"
+    },
+    {
+      "texte": "6.000 euros d'aide pour l'embauche",
+      "repere": "Rubrique « L’importance de l’apprentissage », dernières réponses de Bruno Retailleau sur le chantier à Bezons.",
+      "fragment": ":~:text=6.000%20euros%20d%27aide%20pour%20l%27embauche"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "retailleau-tf1-sortir-college-unique",
+      "version": 1,
+      "repere": "Rubrique « L’importance de l’apprentissage », dernières réponses de Bruno Retailleau sur le chantier à Bezons.",
+      "ancreFiche": ":~:text=arr%C3%AAte%20le%20coll%C3%A8ge%20unique",
+      "fragment": ":~:text=arr%C3%AAte%20le%20coll%C3%A8ge%20unique",
+      "empreinte": "7b039087b0ae5299cbeb2d31898835eb739981f492df7cae8c4d4334efb562a2",
+      "termes": ["arrête", "collège", "unique", "veux"]
+    },
+    {
+      "fiche": "retailleau-tf1-preapprentissage-classe-quatrieme",
+      "version": 1,
+      "repere": "Rubrique « L’importance de l’apprentissage », dernières réponses de Bruno Retailleau sur le chantier à Bezons.",
+      "ancreFiche": ":~:text=pr%C3%A9%2Dapprentissage%20d%C3%A8s%20la%20quatri%C3%A8me",
+      "fragment": ":~:text=pr%C3%A9%2Dapprentissage%20d%C3%A8s%20la%20quatri%C3%A8me",
+      "empreinte": "957dc1a4808971339b7d8db4302105508aa8fcd4b1e969b7e4df84941aca24ad",
+      "termes": ["ait", "apprentissage", "dès", "pré", "quatrième", "veux"]
+    },
+    {
+      "fiche": "retailleau-tf1-aide-embauche-apprenti-6000-tpe-pme",
+      "version": 1,
+      "repere": "Rubrique « L’importance de l’apprentissage », dernières réponses de Bruno Retailleau sur le chantier à Bezons.",
+      "ancreFiche": ":~:text=6.000%20euros%20d%27aide%20pour%20l%27embauche",
+      "fragment": ":~:text=6.000%20euros%20d%27aide%20pour%20l%27embauche",
+      "empreinte": "d82fb43f05582da806545310873c36c3c15ac35f63c45ec7edbb8061b158a861",
+      "termes": ["000", "aide", "embauche", "euros"]
+    }
+  ]
+}

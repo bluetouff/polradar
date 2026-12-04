@@ -1,0 +1,77 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.unenouvelleenergie.fr/notre-programme/immigration/",
+  "sha256Original": "7cd1a7b591102cb74a70381c73cac4375108ff29b3bc11d7689d4af0daf0246c",
+  "passages": [
+    {
+      "texte": "Fixer des quotas de main-d’œuvre qualifiée et conditionner le regroupement familial à des critères de ressources et des tests d’intégration",
+      "repere": "Dossier initial : Réduire fortement les titres de séjour",
+      "fragment": "contenu-principal"
+    },
+    {
+      "texte": "Construire plus de centres de rétention administrative et allonger la durée de la rétention administrative à 24 mois",
+      "repere": "Immigration, rubrique « Rétablir l’autorité de l’État », point sur les centres.",
+      "fragment": "contenu-principal"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "lisnard-immigration-1",
+      "version": 1,
+      "repere": "Dossier initial : Réduire fortement les titres de séjour",
+      "ancreFiche": "",
+      "fragment": "contenu-principal",
+      "empreinte": "7f8ebe06bdbe9fe18522435ebfc43204f2a2eba38c72453a45d1e465a34caebf",
+      "termes": [
+        "conditionner",
+        "critères",
+        "familial",
+        "fixer",
+        "intégration",
+        "main",
+        "qualifiée",
+        "quotas",
+        "regroupement",
+        "ressources",
+        "tests",
+        "œuvre"
+      ]
+    },
+    {
+      "fiche": "lisnard-duree-retention-administrative",
+      "version": 1,
+      "repere": "Immigration, rubrique « Rétablir l’autorité de l’État », point sur les centres.",
+      "ancreFiche": "",
+      "fragment": "contenu-principal",
+      "empreinte": "ae277d4fd290055a1f824e174fcafc8d85728ee65e387f379b6b528025a0ce7a",
+      "termes": [
+        "administrative",
+        "allonger",
+        "centres",
+        "construire",
+        "durée",
+        "mois",
+        "rétention"
+      ]
+    },
+    {
+      "fiche": "lisnard-accord-franco-algerien",
+      "version": 1,
+      "repere": "Immigration, rubrique « Oser le rapport de force », premier point.",
+      "ancreFiche": "",
+      "fragment": "contenu-principal",
+      "empreinte": "a056b2e7507fa0b002952fb82d39e8882946b6121f555ef49dfde07b151ecc29",
+      "termes": ["1968", "accord", "algérien", "franco", "revenir"]
+    },
+    {
+      "fiche": "lisnard-fin-automaticite-droit-du-sol",
+      "version": 1,
+      "repere": "Volet immigration, partie « Maîtriser notre peuplement ».",
+      "ancreFiche": ":~:text=Mettre%20fin%20%C3%A0%20l%E2%80%99automaticit%C3%A9%20du%20droit%20du%20sol",
+      "fragment": ":~:text=Mettre%20fin%20%C3%A0%20l%E2%80%99automaticit%C3%A9%20du%20droit%20du%20sol",
+      "empreinte": "67cae00c6b60fa9026cb925bfbebd5e0acb5829dea5ad6b6dd7a761365037690",
+      "termes": ["automaticité", "droit", "fin", "mettre", "sol"]
+    }
+  ]
+}

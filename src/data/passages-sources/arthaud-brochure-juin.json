@@ -1,0 +1,64 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/06/brochure-ete-2026.pdf",
+  "sha256Original": "c5d720a8cd9e06d7ba7a1229edd6f93294c41ae61c28b70e4f9b52c55052a190",
+  "passages": [
+    {
+      "texte": "Il faut baisser le temps et la charge de travail sans perte de salaire pour permettre à tous de vivre.",
+      "repere": "Un programme de lutte pour notre classe · p. 12",
+      "fragment": "page=12"
+    },
+    {
+      "texte": "et leur indexation sur la hausse des prix",
+      "repere": "Brochure de campagne · Face à l’inflation, p. 9 imprimée.",
+      "fragment": "page=11"
+    },
+    {
+      "texte": "hôpitaux, des Ehpad, de l’éducation",
+      "repere": "Brochure de campagne · Face au chômage et aux licenciements, p. 10 imprimée.",
+      "fragment": "page=12"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "arthaud-reduire-temps-charge-travail",
+      "version": 1,
+      "repere": "Un programme de lutte pour notre classe · p. 12",
+      "ancreFiche": "page=12",
+      "fragment": "page=12",
+      "empreinte": "ba640a76ce4b6f38af74fab6218b3a650dce9506c66652af43917c2d3fd3801b",
+      "termes": [
+        "baisser",
+        "charge",
+        "faut",
+        "permettre",
+        "perte",
+        "salaire",
+        "sans",
+        "temps",
+        "tous",
+        "travail",
+        "vivre"
+      ]
+    },
+    {
+      "fiche": "arthaud-indexer-allocations-hausse-prix",
+      "version": 1,
+      "repere": "Brochure de campagne · Face à l’inflation, p. 9 imprimée.",
+      "ancreFiche": "page=11",
+      "fragment": "page=11",
+      "empreinte": "76115d1ac7b7b90f20264f3b5ed5d25e8106a184f27f02ada657cf3a98ef3d4d",
+      "termes": ["hausse", "indexation", "prix"]
+    },
+    {
+      "fiche": "arthaud-faire-recenser-besoins-embauche-par-equipes",
+      "version": 1,
+      "repere": "Brochure de campagne · Face au chômage et aux licenciements, p. 10 imprimée.",
+      "ancreFiche": "page=12",
+      "fragment": "page=12",
+      "empreinte": "45ab3931e89c8d334dd773169ac7b707edaadbfd4c1f8a130b9105ddd8935e78",
+      "termes": ["ehpad", "hôpitaux", "éducation"]
+    }
+  ]
+}

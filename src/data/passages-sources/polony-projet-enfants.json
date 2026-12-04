@@ -1,0 +1,47 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.npolony.fr/projet/enfants",
+  "sha256Original": "2992796cc3a5111081fc85e80430cb62d672ca74a610cc3c9505447741451485",
+  "passages": [
+    {
+      "texte": "« une filière judiciaire dédiée aux crimes sexuels, dotée de moyens propres »",
+      "repere": "Spécialiser la justice",
+      "fragment": ":~:text=une%20fili%C3%A8re%20judiciaire%20d%C3%A9di%C3%A9e%20aux%20crimes%20sexuels"
+    },
+    {
+      "texte": "« mieux détecter les signaux d’alerte »",
+      "repere": "Former les professionnels en première ligne",
+      "fragment": ":~:text=mieux%20d%C3%A9tecter%20les%20signaux%20d%E2%80%99alerte"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "polony-projet-parquet-national-et-filiere-crimes-sexuels",
+      "version": 1,
+      "repere": "Spécialiser la justice",
+      "ancreFiche": ":~:text=une%20fili%C3%A8re%20judiciaire%20d%C3%A9di%C3%A9e%20aux%20crimes%20sexuels",
+      "fragment": ":~:text=une%20fili%C3%A8re%20judiciaire%20d%C3%A9di%C3%A9e%20aux%20crimes%20sexuels",
+      "empreinte": "6d7f18c5242a16b3087d19bae9c579d0b9f360b4a3ef44365d69d2c025e5c6d8",
+      "termes": [
+        "crimes",
+        "dotée",
+        "dédiée",
+        "filière",
+        "judiciaire",
+        "moyens",
+        "propres",
+        "sexuels"
+      ]
+    },
+    {
+      "fiche": "polony-projet-former-professionnels-protection-enfance",
+      "version": 1,
+      "repere": "Former les professionnels en première ligne",
+      "ancreFiche": ":~:text=mieux%20d%C3%A9tecter%20les%20signaux%20d%E2%80%99alerte",
+      "fragment": ":~:text=mieux%20d%C3%A9tecter%20les%20signaux%20d%E2%80%99alerte",
+      "empreinte": "7b96b8f80f0dd79e29683b3cd8a12420bb7396814f7faf125d8b86f0faffa0a0",
+      "termes": ["alerte", "détecter", "mieux", "signaux"]
+    }
+  ]
+}

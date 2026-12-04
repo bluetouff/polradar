@@ -1,0 +1,61 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://pari-intelligence-collective.org/constitution/titre-xix-garantie-constitution-controle/",
+  "sha256Original": "825fa7fc0fd9b6b2550bdd87783016989e336367011b608adc29c61f7f224905",
+  "passages": [
+    {
+      "texte": "Toute question destinée à être soumise au peuple",
+      "repere": "Titre XIX, article 3 du projet constitutionnel.",
+      "fragment": ":~:text=Toute%20question%20destin%C3%A9e%20%C3%A0%20%C3%AAtre%20soumise%20au%20peuple"
+    },
+    {
+      "texte": "Aucun membre n’est nommé par le Conseil des Sept, ni par aucune autorité de l’exécutif.",
+      "repere": "Titre XIX, article premier du projet constitutionnel.",
+      "fragment": ":~:text=Aucun%20membre%20n%E2%80%99est%20nomm%C3%A9"
+    },
+    {
+      "texte": "Sa décision est soumise au peuple pour ratification",
+      "repere": "Titre XIX, article 4 du projet constitutionnel.",
+      "fragment": ":~:text=Sa%20d%C3%A9cision%20est%20soumise%20au%20peuple%20pour%20ratification"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "pic-controle-questions-referendum-avant-campagne",
+      "version": 1,
+      "repere": "Titre XIX, article 3 du projet constitutionnel.",
+      "ancreFiche": ":~:text=Toute%20question%20destin%C3%A9e%20%C3%A0%20%C3%AAtre%20soumise%20au%20peuple",
+      "fragment": ":~:text=Toute%20question%20destin%C3%A9e%20%C3%A0%20%C3%AAtre%20soumise%20au%20peuple",
+      "empreinte": "75d9c4bbbd59a1204dfbaa2da05556258ace04da3a45b23c2f886d0fe25c9132",
+      "termes": ["destinée", "peuple", "question", "soumise", "toute", "être"]
+    },
+    {
+      "fiche": "pic-nomination-juristes-cour-sans-executif",
+      "version": 1,
+      "repere": "Titre XIX, article premier du projet constitutionnel.",
+      "ancreFiche": ":~:text=Aucun%20membre%20n%E2%80%99est%20nomm%C3%A9",
+      "fragment": ":~:text=Aucun%20membre%20n%E2%80%99est%20nomm%C3%A9",
+      "empreinte": "86f0f533428a104a158111d63e3ecfa336813c4b99b0a3ffec77ba568c7e0b19",
+      "termes": [
+        "aucun",
+        "aucune",
+        "autorité",
+        "conseil",
+        "exécutif",
+        "membre",
+        "nommé",
+        "sept"
+      ]
+    },
+    {
+      "fiche": "pic-ratification-populaire-decision-jury-cour",
+      "version": 1,
+      "repere": "Titre XIX, article 4 du projet constitutionnel.",
+      "ancreFiche": ":~:text=Sa%20d%C3%A9cision%20est%20soumise%20au%20peuple%20pour%20ratification",
+      "fragment": ":~:text=Sa%20d%C3%A9cision%20est%20soumise%20au%20peuple%20pour%20ratification",
+      "empreinte": "4a2e45150254d51569e8eab82c7d904c95fe4524ea279a751d13abeb74e2d519",
+      "termes": ["décision", "peuple", "ratification", "soumise"]
+    }
+  ]
+}

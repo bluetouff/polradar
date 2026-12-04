@@ -1,0 +1,52 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.unenouvelleenergie.fr/david-lisnard-aux-assises-de-lafer-etre-proprietaire-cest-etre-libre-et-responsable/",
+  "sha256Original": "7de5652a315c9386178069ad63847b58a8390ce9bddea08151f6c394995fd032",
+  "passages": [
+    {
+      "texte": "Un engagement clair sur l’assurance-vie",
+      "repere": "Section « Un engagement clair sur l’assurance-vie », question directe et réponse.",
+      "fragment": "contenu-principal"
+    },
+    {
+      "texte": "les plans d’épargne en actions",
+      "repere": "Section « Protéger l’épargne des Français plutôt que la taxer », dernier paragraphe sur les PEA.",
+      "fragment": "contenu-principal"
+    },
+    {
+      "texte": "entre la propriété des entreprises et les créances sur l’État",
+      "repere": "Section « Protéger l’épargne des Français plutôt que la taxer », passage sur la neutralité fiscale.",
+      "fragment": "contenu-principal"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "lisnard-afer-maintenir-fiscalite-assurance-vie",
+      "version": 1,
+      "repere": "Section « Un engagement clair sur l’assurance-vie », question directe et réponse.",
+      "ancreFiche": "",
+      "fragment": "contenu-principal",
+      "empreinte": "49b0db49c3ca64c8dc28c6a1b04eb13aa97a7aa8096762a05c8f69476d22d9cc",
+      "termes": ["assurance", "clair", "engagement", "vie"]
+    },
+    {
+      "fiche": "lisnard-afer-assouplir-pea",
+      "version": 1,
+      "repere": "Section « Protéger l’épargne des Français plutôt que la taxer », dernier paragraphe sur les PEA.",
+      "ancreFiche": "",
+      "fragment": "contenu-principal",
+      "empreinte": "4a7d23db02798fd1467a671a577985ba238504f19b9acca8f83085ebe8a2eefe",
+      "termes": ["actions", "plans", "épargne"]
+    },
+    {
+      "fiche": "lisnard-afer-rapprocher-fiscalite-actions-et-creances-etat",
+      "version": 1,
+      "repere": "Section « Protéger l’épargne des Français plutôt que la taxer », passage sur la neutralité fiscale.",
+      "ancreFiche": "",
+      "fragment": "contenu-principal",
+      "empreinte": "53019ebe0b1a7d291fbe634668951e5760a51e23041c588d2c88cc0054da76be",
+      "termes": ["créances", "entre", "entreprises", "propriété", "état"]
+    }
+  ]
+}

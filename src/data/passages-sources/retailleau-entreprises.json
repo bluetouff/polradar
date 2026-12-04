@@ -1,0 +1,46 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.avecretailleau.fr/projet/theme/industrie-entreprises",
+  "sha256Original": "e1f624ef29e2b6caccc98af46d7ee1444b449100e72e11fe105d781f6004d6ec",
+  "passages": [
+    {
+      "texte": "Confier la voie professionnelle aux régions et aux branches.",
+      "repere": "Mesure 35 : voie professionnelle",
+      "fragment": ":~:text=Confier%20la%20voie%20professionnelle%20aux%20r%C3%A9gions%20et%20aux%20branches."
+    },
+    {
+      "texte": "Créer un Fonds France Production pour moderniser nos usines.",
+      "repere": "Mesure 44 : outil de production",
+      "fragment": ":~:text=Cr%C3%A9er%20un%20Fonds%20France%20Production%20pour%20moderniser%20nos%20usines."
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "retailleau-education-voie-pro",
+      "version": 1,
+      "repere": "Mesure 35 : voie professionnelle",
+      "ancreFiche": "",
+      "fragment": ":~:text=Confier%20la%20voie%20professionnelle%20aux%20r%C3%A9gions%20et%20aux%20branches.",
+      "empreinte": "f28736883e6c2b08ff68d8609396d5c396ceba3cfd483c580bbc44aa025a08e0",
+      "termes": ["branches", "confier", "professionnelle", "régions", "voie"]
+    },
+    {
+      "fiche": "retailleau-travail-fonds-production",
+      "version": 2,
+      "repere": "Mesure 44 : outil de production",
+      "ancreFiche": "",
+      "fragment": ":~:text=Cr%C3%A9er%20un%20Fonds%20France%20Production%20pour%20moderniser%20nos%20usines.",
+      "empreinte": "2090edf528264babe107b461c43018cfa1a46339895dfcea0b215efff8369bc6",
+      "termes": [
+        "créer",
+        "fonds",
+        "france",
+        "moderniser",
+        "nos",
+        "production",
+        "usines"
+      ]
+    }
+  ]
+}

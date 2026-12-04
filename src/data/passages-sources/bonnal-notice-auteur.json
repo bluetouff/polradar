@@ -1,0 +1,38 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.librinova.com/librairie/sebastien-bonnal/un-chemin-2",
+  "sha256Original": "262463b7a8fc2a14fd1c0a833a1db275513ffa1320612436356934467efaab2a",
+  "passages": [
+    {
+      "texte": "- Autoriser partout les vêtements musulmans.",
+      "repere": "Présentation d’Un chemin, deuxième point de la liste programmatique.",
+      "fragment": "waypointtarget"
+    },
+    {
+      "texte": "- Interdire les chirurgies LBGT des enfants intersexes.",
+      "repere": "Présentation du programme dans la notice de l’éditeur",
+      "fragment": ":~:text=Interdire%20les%20chirurgies%20LBGT%20des%20enfants%20intersexes"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "bonnal-vetements-musulmans",
+      "version": 1,
+      "repere": "Présentation d’Un chemin, deuxième point de la liste programmatique.",
+      "ancreFiche": "",
+      "fragment": "waypointtarget",
+      "empreinte": "41c963179f3e62fbd32448385095f08d23907072aab28aa2499fd784cc398b08",
+      "termes": ["autoriser", "musulmans", "partout", "vêtements"]
+    },
+    {
+      "fiche": "bonnal-restriction-chirurgies-enfants-intersexes",
+      "version": 1,
+      "repere": "Présentation du programme dans la notice de l’éditeur",
+      "ancreFiche": ":~:text=Interdire%20les%20chirurgies%20LBGT%20des%20enfants%20intersexes",
+      "fragment": ":~:text=Interdire%20les%20chirurgies%20LBGT%20des%20enfants%20intersexes",
+      "empreinte": "d26a7b79f8789b0b74d470c4e363ea491803745655eca38370a47deffed52aec",
+      "termes": ["chirurgies", "enfants", "interdire", "intersexes", "lbgt"]
+    }
+  ]
+}

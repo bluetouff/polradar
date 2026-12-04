@@ -1,0 +1,228 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.zinfos974.com/billets-davion-octroi-de-mer-salaires-que-propose-natacha-polony-pour-la-reunion/",
+  "sha256Original": "6fcb1eef625465f371b39b311b308b7beac875ceac98353613a4c9013588845a",
+  "passages": [
+    {
+      "texte": "Donnerait-elle la priorité aux produits réunionnais dans les cantines publiques, même s’ils coûtent plus cher à l’achat ?",
+      "repere": "Question sur la priorité aux produits réunionnais dans les cantines publiques.",
+      "fragment": "azure-article-element-5"
+    },
+    {
+      "texte": "Je suis pour un plafonnement",
+      "repere": "Billets d’avion",
+      "fragment": ":~:text=Je%20suis%20pour%20un%20plafonnement."
+    },
+    {
+      "texte": "la supprimer sur les biens qui ne sont pas fabriqués sur l’île",
+      "repere": "Octroi de mer",
+      "fragment": ":~:text=la%20supprimer%20sur%20les%20biens%20qui%20ne%20sont%20pas%20fabriqu%C3%A9s%20sur%20l%E2%80%99%C3%AEle"
+    },
+    {
+      "texte": "un observatoire public des marges",
+      "repere": "Marges de la grande distribution",
+      "fragment": ":~:text=un%20observatoire%20public%20des%20marges"
+    },
+    {
+      "texte": "sanctionner les exclusivités d’importation abusives",
+      "repere": "Marges de la grande distribution",
+      "fragment": ":~:text=sanctionner%20les%20exclusivit%C3%A9s%20d%E2%80%99importation%20abusives"
+    },
+    {
+      "texte": "\"L’augmentation des salaires de 20 à 30 %, c’est pour les enseignants\", a-t-elle indiqué.",
+      "repere": "Rémunération des enseignants",
+      "fragment": ":~:text=c%E2%80%99est%20pour%20les%20enseignants"
+    },
+    {
+      "texte": "transférer une partie du financement de la protection sociale vers la CSG",
+      "repere": "Cotisations et salaires",
+      "fragment": ":~:text=transf%C3%A9rer%20une%20partie%20du%20financement%20de%20la%20protection%20sociale%20vers%20la%20CSG"
+    },
+    {
+      "texte": "un fonds pour financer la production ultramarine",
+      "repere": "Production ultramarine",
+      "fragment": ":~:text=un%20fonds%20pour%20financer%20la%20production%20ultramarine"
+    },
+    {
+      "texte": "\"On commence par l’eau\", a-t-elle dit, en proposant des contrats de performance pour remettre les réseaux en état.",
+      "repere": "Services essentiels et logement",
+      "fragment": ":~:text=des%20contrats%20de%20performance%20pour%20remettre%20les%20r%C3%A9seaux%20en%20%C3%A9tat"
+    },
+    {
+      "texte": "Sur le logement, elle veut accélérer la construction de logements sociaux et intermédiaires sur le foncier public et encadrer les locations touristiques.",
+      "repere": "Services essentiels et logement",
+      "fragment": ":~:text=acc%C3%A9l%C3%A9rer%20la%20construction%20de%20logements%20sociaux%20et%20interm%C3%A9diaires%20sur%20le%20foncier%20public"
+    },
+    {
+      "texte": "loi de rattrapage avec des objectifs",
+      "repere": "Une loi de rattrapage qui commencerait par l’eau",
+      "fragment": "azure-article-element-5"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "polony-commande-production",
+      "version": 3,
+      "repere": "Question sur la priorité aux produits réunionnais dans les cantines publiques.",
+      "ancreFiche": "",
+      "fragment": "azure-article-element-5",
+      "empreinte": "7ce71c0222274f5b4b8837c78eabb36782f8cbeb38818e1d56846bcd72c937bf",
+      "termes": [
+        "achat",
+        "cantines",
+        "cher",
+        "coûtent",
+        "donnerait",
+        "même",
+        "priorité",
+        "produits",
+        "publiques",
+        "réunionnais"
+      ]
+    },
+    {
+      "fiche": "polony-plafonner-vols-reunion-residents",
+      "version": 1,
+      "repere": "Billets d’avion",
+      "ancreFiche": ":~:text=Je%20suis%20pour%20un%20plafonnement.",
+      "fragment": ":~:text=Je%20suis%20pour%20un%20plafonnement.",
+      "empreinte": "330b1ccb76e534ecc0b145ce78ec6d258ad34a582c6a4f461a2caa4528f6588d",
+      "termes": ["plafonnement", "suis"]
+    },
+    {
+      "fiche": "polony-octroi-mer-produits-sans-equivalent",
+      "version": 2,
+      "repere": "Octroi de mer",
+      "ancreFiche": ":~:text=la%20supprimer%20sur%20les%20biens%20qui%20ne%20sont%20pas%20fabriqu%C3%A9s%20sur%20l%E2%80%99%C3%AEle",
+      "fragment": ":~:text=la%20supprimer%20sur%20les%20biens%20qui%20ne%20sont%20pas%20fabriqu%C3%A9s%20sur%20l%E2%80%99%C3%AEle",
+      "empreinte": "b4ff1c11f384a61c5b82bb9825857745533116f2187b5cb7219964740e29497f",
+      "termes": ["biens", "fabriqués", "qui", "sont", "supprimer", "île"]
+    },
+    {
+      "fiche": "polony-observatoire-marges-distribution-outre-mer",
+      "version": 1,
+      "repere": "Marges de la grande distribution",
+      "ancreFiche": ":~:text=un%20observatoire%20public%20des%20marges",
+      "fragment": ":~:text=un%20observatoire%20public%20des%20marges",
+      "empreinte": "dbb1f2692bc98bb1e95a98358c0c34f54640d3c50fe46888dc0eeae4c7c7b2d6",
+      "termes": ["marges", "observatoire", "public"]
+    },
+    {
+      "fiche": "polony-section-outre-mer-autorite-concurrence",
+      "version": 1,
+      "repere": "Marges de la grande distribution",
+      "ancreFiche": ":~:text=sanctionner%20les%20exclusivit%C3%A9s%20d%E2%80%99importation%20abusives",
+      "fragment": ":~:text=sanctionner%20les%20exclusivit%C3%A9s%20d%E2%80%99importation%20abusives",
+      "empreinte": "20e7d687cea1052e9170d43733358f83d482edf312cf2dd2fdb92f19e2909409",
+      "termes": ["abusives", "exclusivités", "importation", "sanctionner"]
+    },
+    {
+      "fiche": "polony-hausse-remuneration-enseignants-vingt-trente",
+      "version": 2,
+      "repere": "Rémunération des enseignants",
+      "ancreFiche": ":~:text=c%E2%80%99est%20pour%20les%20enseignants",
+      "fragment": ":~:text=c%E2%80%99est%20pour%20les%20enseignants",
+      "empreinte": "20a149607dfd443191577178c5adfd4a4a8d827cc84a6e5705dbabf9156afd30",
+      "termes": ["augmentation", "enseignants", "indiqué", "salaires"]
+    },
+    {
+      "fiche": "polony-pacte-csg-cotisations-negociations-salaires",
+      "version": 1,
+      "repere": "Cotisations et salaires",
+      "ancreFiche": ":~:text=transf%C3%A9rer%20une%20partie%20du%20financement%20de%20la%20protection%20sociale%20vers%20la%20CSG",
+      "fragment": ":~:text=transf%C3%A9rer%20une%20partie%20du%20financement%20de%20la%20protection%20sociale%20vers%20la%20CSG",
+      "empreinte": "c92b89ed15639d418c422180b172713a517769b6e6afe62023fdb6de4830710b",
+      "termes": [
+        "csg",
+        "financement",
+        "partie",
+        "protection",
+        "sociale",
+        "transférer",
+        "vers"
+      ]
+    },
+    {
+      "fiche": "polony-fonds-production-ultramarine",
+      "version": 2,
+      "repere": "Production ultramarine",
+      "ancreFiche": ":~:text=un%20fonds%20pour%20financer%20la%20production%20ultramarine",
+      "fragment": ":~:text=un%20fonds%20pour%20financer%20la%20production%20ultramarine",
+      "empreinte": "3c98db3b8a262c1919331d1fd33abf602d9577ad151522c193e7f0486d1c45c4",
+      "termes": ["financer", "fonds", "production", "ultramarine"]
+    },
+    {
+      "fiche": "polony-contrats-performance-reseaux-eau-outre-mer",
+      "version": 2,
+      "repere": "Services essentiels et logement",
+      "ancreFiche": ":~:text=des%20contrats%20de%20performance%20pour%20remettre%20les%20r%C3%A9seaux%20en%20%C3%A9tat",
+      "fragment": ":~:text=des%20contrats%20de%20performance%20pour%20remettre%20les%20r%C3%A9seaux%20en%20%C3%A9tat",
+      "empreinte": "83bdf6beb8b6441d77f3ca3ce5e330b50c067c8f16ee12c813f2ad7cf044d2bf",
+      "termes": [
+        "commence",
+        "contrats",
+        "dit",
+        "eau",
+        "performance",
+        "proposant",
+        "remettre",
+        "réseaux",
+        "état"
+      ]
+    },
+    {
+      "fiche": "polony-logements-sociaux-intermediaires-foncier-public-outre-mer",
+      "version": 1,
+      "repere": "Services essentiels et logement",
+      "ancreFiche": ":~:text=acc%C3%A9l%C3%A9rer%20la%20construction%20de%20logements%20sociaux%20et%20interm%C3%A9diaires%20sur%20le%20foncier%20public",
+      "fragment": ":~:text=acc%C3%A9l%C3%A9rer%20la%20construction%20de%20logements%20sociaux%20et%20interm%C3%A9diaires%20sur%20le%20foncier%20public",
+      "empreinte": "56fd382e9db0aba888d144f7ddcc44ebb2524556e2d720ec98b002f217f9dd05",
+      "termes": [
+        "accélérer",
+        "construction",
+        "encadrer",
+        "foncier",
+        "intermédiaires",
+        "locations",
+        "logement",
+        "logements",
+        "public",
+        "sociaux",
+        "touristiques",
+        "veut"
+      ]
+    },
+    {
+      "fiche": "polony-encadrer-locations-touristiques-outre-mer",
+      "version": 1,
+      "repere": "Services essentiels et logement",
+      "ancreFiche": ":~:text=encadrer%20les%20locations%20touristiques",
+      "fragment": ":~:text=encadrer%20les%20locations%20touristiques",
+      "empreinte": "56fd382e9db0aba888d144f7ddcc44ebb2524556e2d720ec98b002f217f9dd05",
+      "termes": [
+        "accélérer",
+        "construction",
+        "encadrer",
+        "foncier",
+        "intermédiaires",
+        "locations",
+        "logement",
+        "logements",
+        "public",
+        "sociaux",
+        "touristiques",
+        "veut"
+      ]
+    },
+    {
+      "fiche": "polony-loi-rattrapage-outre-mer",
+      "version": 2,
+      "repere": "Une loi de rattrapage qui commencerait par l’eau",
+      "ancreFiche": "",
+      "fragment": "azure-article-element-5",
+      "empreinte": "618fba63e628de270dac4c2de8dad198355e7ca476cd6d4c6996488c8ccfbeed",
+      "termes": ["loi", "objectifs", "rattrapage"]
+    }
+  ]
+}

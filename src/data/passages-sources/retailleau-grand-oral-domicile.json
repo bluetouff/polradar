@@ -1,0 +1,87 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.fesp.fr/bruno-retailleau-a-la-fesp-un-pacte-de-stabilite-de-cinq-ans-pour-le-credit-dimpot/",
+  "sha256Original": "77f670c2eaf9d6e705da01e0b535e5270134ca495f67fc590bfc6211c29378d8",
+  "passages": [
+    {
+      "texte": "Le maintien du taux du crédit d’impôt à 50 %.",
+      "repere": "Crédit d’impôt · Stabilité des règles",
+      "fragment": ":~:text=Le%20maintien%20du%20taux%20du%20cr%C3%A9dit%20d%E2%80%99imp%C3%B4t%20%C3%A0%2050%20%25"
+    },
+    {
+      "texte": "lever les freins administratifs qui rendent impossible",
+      "repere": "Crédit d’impôt · Extension de l’avance immédiate",
+      "fragment": ":~:text=lever%20les%20freins%20administratifs%20qui%20rendent%20impossible"
+    },
+    {
+      "texte": "permettant de mutualiser l’activité des intervenants",
+      "repere": "Services à la personne · Mutualisation",
+      "fragment": ":~:text=permettant%20de%20mutualiser%20l%E2%80%99activit%C3%A9%20des%20intervenants"
+    },
+    {
+      "texte": "Face à une proposition visant à renforcer la reconnaissance et le financement de la téléassistance comme outil de prévention, Bruno Retailleau a répondu :",
+      "repere": "Vieillissement · Téléassistance",
+      "fragment": ":~:text=renforcer%20la%20reconnaissance%20et%20le%20financement%20de%20la%20t%C3%A9l%C3%A9assistance"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "retailleau-maintenir-credit-impot-domicile-cinq-ans",
+      "version": 1,
+      "repere": "Crédit d’impôt · Stabilité des règles",
+      "ancreFiche": ":~:text=Le%20maintien%20du%20taux%20du%20cr%C3%A9dit%20d%E2%80%99imp%C3%B4t%20%C3%A0%2050%20%25",
+      "fragment": ":~:text=Le%20maintien%20du%20taux%20du%20cr%C3%A9dit%20d%E2%80%99imp%C3%B4t%20%C3%A0%2050%20%25",
+      "empreinte": "f1664115acbd2f501c0afb3bfc0fb024c79f6f4b2ee2911419a417cf3da5da65",
+      "termes": ["crédit", "impôt", "maintien", "taux"]
+    },
+    {
+      "fiche": "retailleau-ouvrir-avance-immediate-petite-enfance-apa-pch",
+      "version": 1,
+      "repere": "Crédit d’impôt · Extension de l’avance immédiate",
+      "ancreFiche": ":~:text=lever%20les%20freins%20administratifs%20qui%20rendent%20impossible",
+      "fragment": ":~:text=lever%20les%20freins%20administratifs%20qui%20rendent%20impossible",
+      "empreinte": "27445a112f2ccb848204fa747b2b2e953441a8cbe2e048680426513424fe6677",
+      "termes": [
+        "administratifs",
+        "freins",
+        "impossible",
+        "lever",
+        "qui",
+        "rendent"
+      ]
+    },
+    {
+      "fiche": "retailleau-groupements-employeurs-aide-domicile",
+      "version": 1,
+      "repere": "Services à la personne · Mutualisation",
+      "ancreFiche": ":~:text=permettant%20de%20mutualiser%20l%E2%80%99activit%C3%A9%20des%20intervenants",
+      "fragment": ":~:text=permettant%20de%20mutualiser%20l%E2%80%99activit%C3%A9%20des%20intervenants",
+      "empreinte": "dd4a84844c0a430226d54e245608d33df05d3c39f79703d2df9b5cf5da35aa91",
+      "termes": ["activité", "intervenants", "mutualiser", "permettant"]
+    },
+    {
+      "fiche": "retailleau-reconnaitre-financer-teleassistance",
+      "version": 1,
+      "repere": "Vieillissement · Téléassistance",
+      "ancreFiche": ":~:text=renforcer%20la%20reconnaissance%20et%20le%20financement%20de%20la%20t%C3%A9l%C3%A9assistance",
+      "fragment": ":~:text=renforcer%20la%20reconnaissance%20et%20le%20financement%20de%20la%20t%C3%A9l%C3%A9assistance",
+      "empreinte": "e6422847cc8cc6f70d20d1f326b4ca3979f46b1f13c27614367a3a84c63e7496",
+      "termes": [
+        "bruno",
+        "comme",
+        "face",
+        "financement",
+        "outil",
+        "proposition",
+        "prévention",
+        "reconnaissance",
+        "renforcer",
+        "retailleau",
+        "répondu",
+        "téléassistance",
+        "visant"
+      ]
+    }
+  ]
+}

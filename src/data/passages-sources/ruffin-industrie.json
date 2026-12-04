@@ -1,0 +1,66 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://nouspresident.fr/pour-proteger-notre-industrie-relocaliser-100-produits-strategiques/",
+  "sha256Original": "8e83f97bb2dc409e1f22b0f55521a9059065bea0b4237e16ce02a57b8db513e3",
+  "passages": [
+    {
+      "texte": "de nouveaux accords de libre-échange",
+      "repere": "Cahier 7 : Partie 1, proposition 1",
+      "fragment": ":~:text=de%20nouveaux%20accords%20de%20libre-%C3%A9change"
+    },
+    {
+      "texte": "renforcer les conditions de production en France",
+      "repere": "Cahier 7 : Partie 2, proposition 1",
+      "fragment": ":~:text=renforcer%20les%20conditions%20de%20production%20en%20France"
+    },
+    {
+      "texte": "au moins 50% de valeur ajoutée",
+      "repere": "Cahier 7 : Partie 2, proposition 3",
+      "fragment": ":~:text=au%20moins%2050%25%20de%20valeur%20ajout%C3%A9e"
+    },
+    {
+      "texte": "long terme gérés par un acheteur",
+      "repere": "Cahier 7 : Partie 4, proposition 1",
+      "fragment": ":~:text=long%20terme%20g%C3%A9r%C3%A9s%20par%20un%20acheteur"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "ruffin-europe-libre-echange",
+      "version": 1,
+      "repere": "Cahier 7 : Partie 1, proposition 1",
+      "ancreFiche": "",
+      "fragment": ":~:text=de%20nouveaux%20accords%20de%20libre-%C3%A9change",
+      "empreinte": "4cf9794194999cf9fb59fb7619091439cfa0120c63c61020ceb788e42858f0d4",
+      "termes": ["accords", "libre", "nouveaux", "échange"]
+    },
+    {
+      "fiche": "ruffin-travail-commande-industrielle",
+      "version": 1,
+      "repere": "Cahier 7 : Partie 2, proposition 1",
+      "ancreFiche": "",
+      "fragment": ":~:text=renforcer%20les%20conditions%20de%20production%20en%20France",
+      "empreinte": "87c0f372f81ede8a7103d8588eb89edfdbebf6370bc5b8007dd49b43b24898c0",
+      "termes": ["conditions", "france", "production", "renforcer"]
+    },
+    {
+      "fiche": "ruffin-travail-origine-industrielle",
+      "version": 1,
+      "repere": "Cahier 7 : Partie 2, proposition 3",
+      "ancreFiche": "",
+      "fragment": ":~:text=au%20moins%2050%25%20de%20valeur%20ajout%C3%A9e",
+      "empreinte": "f82c00683c5b71df1a9b0f392485c1dd8d5efbe8a812c5fa22ddd8ba74bc88bc",
+      "termes": ["ajoutée", "moins", "valeur"]
+    },
+    {
+      "fiche": "ruffin-climat-prix-electricite",
+      "version": 1,
+      "repere": "Cahier 7 : Partie 4, proposition 1",
+      "ancreFiche": "",
+      "fragment": ":~:text=long%20terme%20g%C3%A9r%C3%A9s%20par%20un%20acheteur",
+      "empreinte": "816311756b56c3e5947884eab47df20189491c12b46831bb3961af333a631b7a",
+      "termes": ["acheteur", "gérés", "long", "terme"]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.avecretailleau.fr/projet/mesure/rendre-a-la-france-la-maitrise-de-son-immigration",
+  "sha256Original": "54f5de89af3cc9d034c51bee8da579e89a43c0ab1e24462e6987ad797e9c09bc",
+  "passages": [
+    {
+      "texte": "Rendre obligatoire l'expulsion de tout étranger condamné pénalement ou menaçant l'ordre public, sans qu'aucune norme puisse y faire obstacle.",
+      "repere": "Section « L’engagement »",
+      "fragment": ":~:text=Rendre%20obligatoire%20l%27expulsion%20de%20tout%20%C3%A9tranger%20condamn%C3%A9%20p%C3%A9nalement%20ou%20mena%C3%A7ant%20l%27ordre%20public%2C%20sans%20qu%27aucune%20norme%20puisse%20y%20faire%20obstacle."
+    },
+    {
+      "texte": "mariage à la régularité du séjour",
+      "repere": "Section « L’engagement »",
+      "fragment": ":~:text=mariage%20%C3%A0%20la%20r%C3%A9gularit%C3%A9%20du%20s%C3%A9jour"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "retailleau-expulsion-obligatoire-condamnes-menace",
+      "version": 1,
+      "repere": "Section « L’engagement »",
+      "ancreFiche": "",
+      "fragment": ":~:text=Rendre%20obligatoire%20l%27expulsion%20de%20tout%20%C3%A9tranger%20condamn%C3%A9%20p%C3%A9nalement%20ou%20mena%C3%A7ant%20l%27ordre%20public%2C%20sans%20qu%27aucune%20norme%20puisse%20y%20faire%20obstacle.",
+      "empreinte": "86124cd9f3f1ee1048a2507f7c3839a018bfaa8c7dff86bc5dc49b9a4672b985",
+      "termes": [
+        "aucune",
+        "condamné",
+        "expulsion",
+        "faire",
+        "menaçant",
+        "norme",
+        "obligatoire",
+        "obstacle",
+        "ordre",
+        "public",
+        "puisse",
+        "pénalement",
+        "rendre",
+        "sans",
+        "tout",
+        "étranger"
+      ]
+    },
+    {
+      "fiche": "retailleau-mariage-subordonner-sejour-regulier",
+      "version": 1,
+      "repere": "Section « L’engagement »",
+      "ancreFiche": "",
+      "fragment": ":~:text=mariage%20%C3%A0%20la%20r%C3%A9gularit%C3%A9%20du%20s%C3%A9jour",
+      "empreinte": "f50aa52ce14c218e39a00f81f8e586c19c21d33d34b73f3ac5390960a4aefaf4",
+      "termes": ["mariage", "régularité", "séjour"]
+    }
+  ]
+}

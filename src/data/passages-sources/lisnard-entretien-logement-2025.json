@@ -1,0 +1,84 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.unenouvelleenergie.fr/david-lisnard-face-a-la-crise-du-logement-il-est-temps-de-briser-cette-spirale-infernale/",
+  "sha256Original": "e6110518e52d2ff27e8db41567f85d193c21ca8274e1ca042b5dad38c6724eba",
+  "passages": [
+    {
+      "texte": "J’allégerais la réglementation et je baisserais la fiscalité sur le revenu du locatif en résidence principale.",
+      "repere": "Réponse sur les décisions qu’il prendrait à partir de 2027",
+      "fragment": ":~:text=fiscalit%C3%A9%20sur%20le%20revenu%20du%20locatif"
+    },
+    {
+      "texte": "un bonus à la densification",
+      "repere": "Réponse sur les décisions qu’il prendrait à partir de 2027",
+      "fragment": ":~:text=un%20bonus%20%C3%A0%20la%20densification"
+    },
+    {
+      "texte": "Je faciliterais aussi l’expulsion des squatteurs et je supprimerais le DPE.",
+      "repere": "Réponse sur les décisions qu’il prendrait à partir de 2027",
+      "fragment": ":~:text=je%20supprimerais%20le%20DPE"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "lisnard-allonger-offre-locative-principale",
+      "version": 1,
+      "repere": "Réponse sur les décisions qu’il prendrait à partir de 2027",
+      "ancreFiche": ":~:text=fiscalit%C3%A9%20sur%20le%20revenu%20du%20locatif",
+      "fragment": ":~:text=fiscalit%C3%A9%20sur%20le%20revenu%20du%20locatif",
+      "empreinte": "d493b3c4b7f636531b47f5f4aef0c66d6e9cc0b04546d7810bb0cf3b2d1355a3",
+      "termes": [
+        "allégerais",
+        "baisserais",
+        "fiscalité",
+        "locatif",
+        "principale",
+        "revenu",
+        "réglementation",
+        "résidence"
+      ]
+    },
+    {
+      "fiche": "lisnard-densifier-liberer-foncier-public",
+      "version": 1,
+      "repere": "Réponse sur les décisions qu’il prendrait à partir de 2027",
+      "ancreFiche": ":~:text=un%20bonus%20%C3%A0%20la%20densification",
+      "fragment": ":~:text=un%20bonus%20%C3%A0%20la%20densification",
+      "empreinte": "24cc9f91eaf89905d8018aff909bdc1f416fb40032feb14588f602701aea53e1",
+      "termes": ["bonus", "densification"]
+    },
+    {
+      "fiche": "lisnard-revoir-lois-logement-dpe",
+      "version": 1,
+      "repere": "Réponse sur les décisions qu’il prendrait à partir de 2027",
+      "ancreFiche": ":~:text=je%20supprimerais%20le%20DPE",
+      "fragment": ":~:text=je%20supprimerais%20le%20DPE",
+      "empreinte": "a664e26351568b6da7cdab3a6b2417717b41184acbfff8862ba22e0137e18683",
+      "termes": [
+        "aussi",
+        "dpe",
+        "expulsion",
+        "faciliterais",
+        "squatteurs",
+        "supprimerais"
+      ]
+    },
+    {
+      "fiche": "lisnard-faciliter-expulsion-squats",
+      "version": 1,
+      "repere": "Réponse sur les décisions qu’il prendrait à partir de 2027",
+      "ancreFiche": ":~:text=l%E2%80%99expulsion%20des%20squatteurs",
+      "fragment": ":~:text=l%E2%80%99expulsion%20des%20squatteurs",
+      "empreinte": "a664e26351568b6da7cdab3a6b2417717b41184acbfff8862ba22e0137e18683",
+      "termes": [
+        "aussi",
+        "dpe",
+        "expulsion",
+        "faciliterais",
+        "squatteurs",
+        "supprimerais"
+      ]
+    }
+  ]
+}

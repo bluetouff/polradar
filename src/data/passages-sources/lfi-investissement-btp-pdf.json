@@ -1,0 +1,76 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://melenchon2027.fr/wp-content/uploads/2026/09/M-27-PLAN-BTP-LOGEMENT.pdf",
+  "sha256Original": "39c0f0e8207a9aebc966cdfa9cbac99ed6e0217c987e13f59c24798474fd7874",
+  "passages": [
+    {
+      "texte": "le soutien financier de l’État aux communes qui",
+      "repere": "Page 9, Atteindre 400 000 nouveaux logements abordables.",
+      "fragment": "page=9"
+    },
+    {
+      "texte": "des prêts bonifiés du pôle public bancaire",
+      "repere": "Page 9, Renforcer l’accession à la propriété non spéculative.",
+      "fragment": "page=9"
+    },
+    {
+      "texte": "Des diagnostics et des interventions rapides du même type seront menés pour les bâtiments publics.",
+      "repere": "Page 12, Protéger la population face aux canicules.",
+      "fragment": "page=12"
+    },
+    {
+      "texte": "de 400 000 chaudières au fioul",
+      "repere": "Page 13, Sortir progressivement du chauffage fossile partout où c’est possible.",
+      "fragment": "page=13"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "melenchon-soutenir-communes-construction-accessible",
+      "version": 1,
+      "repere": "Page 9, Atteindre 400 000 nouveaux logements abordables.",
+      "ancreFiche": "page=9",
+      "fragment": "page=9",
+      "empreinte": "1f0766a2c7298664cf2585569141c3a05515aa0ee6a5d1fd7a318ef8d0b72ed9",
+      "termes": ["communes", "financier", "qui", "soutien", "état"]
+    },
+    {
+      "fiche": "melenchon-prets-bonifies-bail-reel-solidaire",
+      "version": 1,
+      "repere": "Page 9, Renforcer l’accession à la propriété non spéculative.",
+      "ancreFiche": "page=9",
+      "fragment": "page=9",
+      "empreinte": "b60b65f42fb964fa22089848b6a4c3965b89582e76fb1ef6159deed8696ccc4a",
+      "termes": ["bancaire", "bonifiés", "prêts", "public", "pôle"]
+    },
+    {
+      "fiche": "melenchon-renovation-canicule-ecoles-ehpad-hopitaux",
+      "version": 1,
+      "repere": "Page 12, Protéger la population face aux canicules.",
+      "ancreFiche": "page=12",
+      "fragment": "page=12",
+      "empreinte": "1db31d5271ea85f4bf0cba52f5288291ccf5d1ea19972577994237476a8c1326",
+      "termes": [
+        "bâtiments",
+        "diagnostics",
+        "interventions",
+        "menés",
+        "même",
+        "publics",
+        "rapides",
+        "seront",
+        "type"
+      ]
+    },
+    {
+      "fiche": "melenchon-remplacement-chaudieres-fioul-gaz-cadence",
+      "version": 1,
+      "repere": "Page 13, Sortir progressivement du chauffage fossile partout où c’est possible.",
+      "ancreFiche": "page=13",
+      "fragment": "page=13",
+      "empreinte": "ba7776810fa8ebbd83f79295af064ab53072684b70028916a40e1a25d44a35a1",
+      "termes": ["000", "400", "chaudières", "fioul"]
+    }
+  ]
+}

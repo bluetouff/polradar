@@ -1,0 +1,101 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.dupontaignan.fr/wp-content/uploads/2026/11/Cahier-rouge-2026_11-12.pdf",
+  "sha256Original": "45222b5f7da8dc192132fcb74c93a43b38bc81d7f7581040c895f87049a47fc5",
+  "passages": [
+    {
+      "texte": "Créer 40 000 places de prison",
+      "repere": "PDF, p. 9, tableau des moyens de l’État, ligne sur les places de prison.",
+      "fragment": "page=9"
+    },
+    {
+      "texte": "forces de l’ordre et 10 000 personnels administratifs",
+      "repere": "PDF, p. 9, tableau des moyens de l’État, ligne sur les recrutements.",
+      "fragment": "page=9"
+    },
+    {
+      "texte": "entreprises qui réinvestissent leurs bénéfices sur le",
+      "repere": "PDF, p. 7, ligne sur le crédit d’impôt production.",
+      "fragment": "page=7"
+    },
+    {
+      "texte": "les 100 premiers hectares de terres agricoles et viticoles",
+      "repere": "PDF, p. 7, ligne consacrée aux transmissions d’entreprises et de terres.",
+      "fragment": "page=7"
+    },
+    {
+      "texte": "les jeunes ayant quitté tôt l'école",
+      "repere": "p. 10, Former et permettre le bien-être des jeunes, ligne sur le crédit d’études.",
+      "fragment": "page=10"
+    },
+    {
+      "texte": "Alléger la CSG et la CRDS pour les Français de l'étranger",
+      "repere": "p. 10, Garantir l’égalité des territoires, ligne sur la CSG et la CRDS.",
+      "fragment": "page=10"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "dupont-aignan-places-prison-quinquennat",
+      "version": 2,
+      "repere": "PDF, p. 9, tableau des moyens de l’État, ligne sur les places de prison.",
+      "ancreFiche": "",
+      "fragment": "page=9",
+      "empreinte": "8517ab20984c408369f2d38cc93d32b088779272024796a22c38472cf278f66e",
+      "termes": ["000", "créer", "places", "prison"]
+    },
+    {
+      "fiche": "dupont-aignan-recrutement-forces-ordre",
+      "version": 1,
+      "repere": "PDF, p. 9, tableau des moyens de l’État, ligne sur les recrutements.",
+      "ancreFiche": "",
+      "fragment": "page=9",
+      "empreinte": "2b178cc9c1abbff286b1a511b26677ede41bd8ca775fd06d71dd8343540a7333",
+      "termes": ["000", "administratifs", "forces", "ordre", "personnels"]
+    },
+    {
+      "fiche": "dupont-aignan-credit-production-france",
+      "version": 1,
+      "repere": "PDF, p. 7, ligne sur le crédit d’impôt production.",
+      "ancreFiche": "",
+      "fragment": "page=7",
+      "empreinte": "6d0d5b6b4b291d58292f5ebd4f804b05742f7f33bdaffc9f2101568e828d7a36",
+      "termes": ["bénéfices", "entreprises", "qui", "réinvestissent"]
+    },
+    {
+      "fiche": "dupont-aignan-donation-succession-terres",
+      "version": 1,
+      "repere": "PDF, p. 7, ligne consacrée aux transmissions d’entreprises et de terres.",
+      "ancreFiche": "",
+      "fragment": "page=7",
+      "empreinte": "6ce9d40d5545643d2234bc8fa9b0b65a29963ff5e40e61f8166d97bb1395104e",
+      "termes": [
+        "100",
+        "agricoles",
+        "hectares",
+        "premiers",
+        "terres",
+        "viticoles"
+      ]
+    },
+    {
+      "fiche": "dupont-aignan-cahier-credit-etudes-sortis-ecole",
+      "version": 1,
+      "repere": "p. 10, Former et permettre le bien-être des jeunes, ligne sur le crédit d’études.",
+      "ancreFiche": "page=10",
+      "fragment": "page=10",
+      "empreinte": "4b83a79c66e94a103984a35c30b88d0f57dac5848eab72112c217bea5cba1369",
+      "termes": ["ayant", "jeunes", "quitté", "tôt", "école"]
+    },
+    {
+      "fiche": "dupont-aignan-cahier-allegement-csg-crds-expatries",
+      "version": 1,
+      "repere": "p. 10, Garantir l’égalité des territoires, ligne sur la CSG et la CRDS.",
+      "ancreFiche": "page=10",
+      "fragment": "page=10",
+      "empreinte": "f64dd59f7411bec43c5f0a97becd9ab2a9d130da719eee4e2d0ca324eb593b3d",
+      "termes": ["alléger", "crds", "csg", "français", "étranger"]
+    }
+  ]
+}

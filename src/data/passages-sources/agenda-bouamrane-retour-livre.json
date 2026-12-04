@@ -1,0 +1,96 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.sudradio.fr/linvite-politique/karim-bouamrane-il-faut-arreter-de-regarder-melenchon-comme-le-superman-de-la-gauche",
+  "sha256Original": "124385a6e5d21caafed79e67b2a54bc2bec8c396b1f3a518882762fe990c7afc",
+  "passages": [
+    {
+      "texte": "Souvenez-vous, même sur votre antenne, je demandais une conférence sociale sur les salaires et des états généraux concernant la jeunesse.",
+      "repere": "Entretien du 9 novembre 2026, réponse sur la conférence sociale annoncée par Sébastien Lecornu.",
+      "fragment": ":~:text=une%20conf%C3%A9rence%20sociale%20sur%20les%20salaires"
+    },
+    {
+      "texte": "Nous proposons aussi de baisser la CSG",
+      "repere": "Entretien du 9 novembre 2026, réponse sur les mesures de pouvoir d’achat.",
+      "fragment": ":~:text=Nous%20proposons%20aussi%20de%20baisser%20la%20CSG"
+    },
+    {
+      "texte": "Nous expliquons que l’augmentation de la prime d’activité est importante.",
+      "repere": "Entretien du 9 novembre 2026, réponse sur les mesures de pouvoir d’achat, paragraphe avant la CSG.",
+      "fragment": ":~:text=l%E2%80%99augmentation%20de%20la%20prime%20d%E2%80%99activit%C3%A9%20est%20importante"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "bouamrane-conference-sociale-salaires",
+      "version": 1,
+      "repere": "Entretien du 9 novembre 2026, réponse sur la conférence sociale annoncée par Sébastien Lecornu.",
+      "ancreFiche": ":~:text=une%20conf%C3%A9rence%20sociale%20sur%20les%20salaires",
+      "fragment": ":~:text=une%20conf%C3%A9rence%20sociale%20sur%20les%20salaires",
+      "empreinte": "7d773b7c99dbb4ed368178bbc8485696200adfd7301053510188c3eabe9c8187",
+      "termes": [
+        "antenne",
+        "concernant",
+        "conférence",
+        "demandais",
+        "généraux",
+        "jeunesse",
+        "même",
+        "salaires",
+        "sociale",
+        "souvenez",
+        "votre",
+        "vous",
+        "états"
+      ]
+    },
+    {
+      "fiche": "bouamrane-etats-generaux-jeunesse",
+      "version": 1,
+      "repere": "Entretien du 9 novembre 2026, fin du passage sur la conférence sociale et la jeunesse.",
+      "ancreFiche": ":~:text=des%20%C3%A9tats%20g%C3%A9n%C3%A9raux%20concernant%20la%20jeunesse",
+      "fragment": ":~:text=des%20%C3%A9tats%20g%C3%A9n%C3%A9raux%20concernant%20la%20jeunesse",
+      "empreinte": "7d773b7c99dbb4ed368178bbc8485696200adfd7301053510188c3eabe9c8187",
+      "termes": [
+        "antenne",
+        "concernant",
+        "conférence",
+        "demandais",
+        "généraux",
+        "jeunesse",
+        "même",
+        "salaires",
+        "sociale",
+        "souvenez",
+        "votre",
+        "vous",
+        "états"
+      ]
+    },
+    {
+      "fiche": "bouamrane-baisser-csg-jusquau-salaire-median",
+      "version": 1,
+      "repere": "Entretien du 9 novembre 2026, réponse sur les mesures de pouvoir d’achat.",
+      "ancreFiche": ":~:text=Nous%20proposons%20aussi%20de%20baisser%20la%20CSG",
+      "fragment": ":~:text=Nous%20proposons%20aussi%20de%20baisser%20la%20CSG",
+      "empreinte": "54ffdde12c02c9569cd374ff9167fc7cbdd4642ac071c3ad04c21ad9c2fd3ab5",
+      "termes": ["aussi", "baisser", "csg", "nous", "proposons"]
+    },
+    {
+      "fiche": "bouamrane-augmenter-prime-activite",
+      "version": 1,
+      "repere": "Entretien du 9 novembre 2026, réponse sur les mesures de pouvoir d’achat, paragraphe avant la CSG.",
+      "ancreFiche": ":~:text=l%E2%80%99augmentation%20de%20la%20prime%20d%E2%80%99activit%C3%A9%20est%20importante",
+      "fragment": ":~:text=l%E2%80%99augmentation%20de%20la%20prime%20d%E2%80%99activit%C3%A9%20est%20importante",
+      "empreinte": "f9b028c33d9fa6eed83488b86861f3a0c7bdff83f85decce6a3e6945f333ceb2",
+      "termes": [
+        "activité",
+        "augmentation",
+        "expliquons",
+        "importante",
+        "nous",
+        "prime"
+      ]
+    }
+  ]
+}

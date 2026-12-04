@@ -1,0 +1,59 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://pari-intelligence-collective.org/constitution/titre-xxi-justice-administrative/",
+  "sha256Original": "eaf8cbf476880e768df20a2ccb46920f4ee56f1fcfbbcc0d0ee09f4d70a6a94a",
+  "passages": [
+    {
+      "texte": "chacune de ses juridictions statue au fond",
+      "repere": "Titre XXI, article 5, premier alinéa.",
+      "fragment": ":~:text=chacune%20de%20ses%20juridictions%20statue%20au%20fond"
+    },
+    {
+      "texte": "La décision rendue dans le litige demeure acquise aux parties ;",
+      "repere": "Titre XXI, article 5, deuxième et troisième alinéas.",
+      "fragment": ":~:text=La%20d%C3%A9cision%20rendue%20dans%20le%20litige"
+    },
+    {
+      "texte": "Une formation commune règle",
+      "repere": "Titre XXI, article 6 du projet constitutionnel.",
+      "fragment": ":~:text=Une%20formation%20commune%20r%C3%A8gle"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "pic-juge-administratif-delais-libertes",
+      "version": 1,
+      "repere": "Titre XXI, article 5, premier alinéa.",
+      "ancreFiche": ":~:text=chacune%20de%20ses%20juridictions%20statue%20au%20fond",
+      "fragment": ":~:text=chacune%20de%20ses%20juridictions%20statue%20au%20fond",
+      "empreinte": "ca3fc57d9dcde8aa031206b15dee9585a03656c8666db3c96a484058d5a23fe6",
+      "termes": ["chacune", "fond", "juridictions", "statue"]
+    },
+    {
+      "fiche": "pic-referendum-question-principe-contentieux-administratif",
+      "version": 1,
+      "repere": "Titre XXI, article 5, deuxième et troisième alinéas.",
+      "ancreFiche": ":~:text=La%20d%C3%A9cision%20rendue%20dans%20le%20litige",
+      "fragment": ":~:text=La%20d%C3%A9cision%20rendue%20dans%20le%20litige",
+      "empreinte": "a937ec53ae282e37207d6427ffd12c210461e1bf70990677dc724fd31f5fb734",
+      "termes": [
+        "acquise",
+        "demeure",
+        "décision",
+        "litige",
+        "parties",
+        "rendue"
+      ]
+    },
+    {
+      "fiche": "pic-formation-conflits-competence-juridictions",
+      "version": 1,
+      "repere": "Titre XXI, article 6 du projet constitutionnel.",
+      "ancreFiche": ":~:text=Une%20formation%20commune%20r%C3%A8gle",
+      "fragment": ":~:text=Une%20formation%20commune%20r%C3%A8gle",
+      "empreinte": "26057dbc72519fa5d8a9cc92f34306b033f5c4b676f9a4dbe8236fa1ad324a4e",
+      "termes": ["commune", "formation", "règle"]
+    }
+  ]
+}

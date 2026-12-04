@@ -1,0 +1,38 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.npolony.fr/projet/main",
+  "sha256Original": "db7f9e77262079c178b49d55c3a062950bb8934a20c8012752286ad375f23b6a",
+  "passages": [
+    {
+      "texte": "« mais aussi la technique, les arts, la fabrication, le geste »",
+      "repere": "Découvrir · savoirs et savoir-faire · vidéo à 5:59",
+      "fragment": ":~:text=mais%20aussi%20la%20technique%2C%20les%20arts%2C%20la%20fabrication%2C%20le%20geste"
+    },
+    {
+      "texte": "« Un enseignement secondaire plus intégré, plus souple »",
+      "repere": "Construire progressivement · vidéo à 6:31",
+      "fragment": ":~:text=Un%20enseignement%20secondaire%20plus%20int%C3%A9gr%C3%A9%2C%20plus%20souple"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "polony-projet-decouvrir-technique-arts-fabrication-au-college",
+      "version": 1,
+      "repere": "Découvrir · savoirs et savoir-faire · vidéo à 5:59",
+      "ancreFiche": ":~:text=mais%20aussi%20la%20technique%2C%20les%20arts%2C%20la%20fabrication%2C%20le%20geste",
+      "fragment": ":~:text=mais%20aussi%20la%20technique%2C%20les%20arts%2C%20la%20fabrication%2C%20le%20geste",
+      "empreinte": "4f8f0bffe29d6acb6fe907742c26a2de3f3bbb6c0802848882e1c17883f65643",
+      "termes": ["arts", "aussi", "fabrication", "geste", "mais", "technique"]
+    },
+    {
+      "fiche": "polony-projet-rendre-secondaire-plus-souple-entre-filieres",
+      "version": 1,
+      "repere": "Construire progressivement · vidéo à 6:31",
+      "ancreFiche": ":~:text=Un%20enseignement%20secondaire%20plus%20int%C3%A9gr%C3%A9%2C%20plus%20souple",
+      "fragment": ":~:text=Un%20enseignement%20secondaire%20plus%20int%C3%A9gr%C3%A9%2C%20plus%20souple",
+      "empreinte": "ea0378a5f42e14ae0209002e8615831a7bd3372e72ae6592d6a8f69155a6ac50",
+      "termes": ["enseignement", "intégré", "secondaire", "souple"]
+    }
+  ]
+}

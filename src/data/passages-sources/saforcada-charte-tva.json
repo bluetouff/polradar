@@ -1,0 +1,101 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.davidsaforcada.fr/_downloads/5b6c66d59b5d2db468bba8669f79bf22",
+  "sha256Original": "12052bb45fc8c327a79805a53bc23e886574fc31f6ae1b75e7ab52cf4a0fde90",
+  "passages": [
+    {
+      "texte": "de l'existence d'une production équivalente en France",
+      "repere": "Articles 2 et 3 · page 3 du PDF",
+      "fragment": "page=3"
+    },
+    {
+      "texte": "les biens essentiels sans solution française",
+      "repere": "Fiscalité de la consommation · p. 4",
+      "fragment": "page=4"
+    },
+    {
+      "texte": "sur les salaires allant jusqu'à",
+      "repere": "Article 6 · page 4 et hypothèse de coût · page 6 du PDF",
+      "fragment": "page=4"
+    },
+    {
+      "texte": "Toute contribution indûment appliquée à un produit fabriqué en France devra être remboursée et sanctionnée.",
+      "repere": "ARTICLE 5 · page 4 du PDF",
+      "fragment": "page=4"
+    },
+    {
+      "texte": "Elle sera enregistrée exclusivement comme une ressource affectée à la compensation de la CSG.",
+      "repere": "ARTICLE 12 · page 6 du PDF",
+      "fragment": "page=6"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "saforcada-contribution-importations-tva-souveraine",
+      "version": 2,
+      "repere": "Articles 2 et 3 · page 3 du PDF",
+      "ancreFiche": "page=3",
+      "fragment": "page=3",
+      "empreinte": "38e9cbc0e81bb1356c3dfb736c8a2b60cf2ddcb81935c2e76e23183dcc14500f",
+      "termes": ["existence", "france", "production", "équivalente"]
+    },
+    {
+      "fiche": "saforcada-exempter-biens-essentiels-sans-equivalent",
+      "version": 1,
+      "repere": "Fiscalité de la consommation · p. 4",
+      "ancreFiche": "page=4",
+      "fragment": "page=4",
+      "empreinte": "a9a02fd608b1d62ea401c6fb482011f55e11d9a368a68b1ad3b5468db42a0d6c",
+      "termes": ["biens", "essentiels", "française", "sans", "solution"]
+    },
+    {
+      "fiche": "saforcada-reduire-csg-salaires-deux-tranches",
+      "version": 2,
+      "repere": "Article 6 · page 4 et hypothèse de coût · page 6 du PDF",
+      "ancreFiche": "page=4",
+      "fragment": "page=4",
+      "empreinte": "0ace23675e011d62c596de72e8306ddc557da72c2ca410b25d0af6e9f9bc86d4",
+      "termes": ["allant", "jusqu", "salaires"]
+    },
+    {
+      "fiche": "saforcada-charte-suivre-prix-et-rembourser-contribution-imputee-a-tort",
+      "version": 1,
+      "repere": "ARTICLE 5 · page 4 du PDF",
+      "ancreFiche": "page=4",
+      "fragment": "page=4",
+      "empreinte": "b94848c43ad46cf2815fa6a5cfd08c04df0673e777652336ff3add146ecca8d6",
+      "termes": [
+        "appliquée",
+        "contribution",
+        "devra",
+        "fabriqué",
+        "france",
+        "indûment",
+        "produit",
+        "remboursée",
+        "sanctionnée",
+        "toute",
+        "être"
+      ]
+    },
+    {
+      "fiche": "saforcada-charte-inscrire-recette-contribution-une-seule-fois",
+      "version": 1,
+      "repere": "ARTICLE 12 · page 6 du PDF",
+      "ancreFiche": "page=6",
+      "fragment": "page=6",
+      "empreinte": "8f18146c4d9289685afcc8cab2582837214a35572eac0d55e06af6e898efaef6",
+      "termes": [
+        "affectée",
+        "comme",
+        "compensation",
+        "csg",
+        "enregistrée",
+        "exclusivement",
+        "ressource",
+        "sera"
+      ]
+    }
+  ]
+}

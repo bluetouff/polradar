@@ -1,0 +1,69 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.pcf.fr/soldats_francais_en_ukraine_stop_lescalade_et_lopacite",
+  "sha256Original": "c360bef72d76bc5f621fc219704650f6608833afd69864eae252ca72d84b5666",
+  "passages": [
+    {
+      "texte": "Le PCF exige le retrait immédiat des militaires français déployés en Ukraine.",
+      "repere": "Deuxième demande du communiqué, dans le paragraphe consacré aux militaires français.",
+      "fragment": ":~:text=Le%20PCF%20exige%20le%20retrait%20imm%C3%A9diat%20des%20militaires%20fran%C3%A7ais"
+    },
+    {
+      "texte": "pour que l’exécutif s’explique et qu’un débat s’engage au Parlement",
+      "repere": "Paragraphe demandant un débat parlementaire et une explication de l’exécutif.",
+      "fragment": ":~:text=pour%20que%20l%E2%80%99ex%C3%A9cutif%20s%E2%80%99explique%20et%20qu%E2%80%99un%20d%C3%A9bat%20s%E2%80%99engage%20au%20Parlement"
+    },
+    {
+      "texte": "Il demande un droit d'inventaire sur l'usage des armes livrées à l'Ukraine",
+      "repere": "Paragraphe consacré au contrôle de l’usage des armes livrées.",
+      "fragment": ":~:text=Il%20demande%20un%20droit%20d%E2%80%99inventaire%20sur%20l%E2%80%99usage%20des%20armes%20livr%C3%A9es%20%C3%A0%20l%E2%80%99Ukraine"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "roussel-pcf-demander-retrait-militaires-francais-ukraine",
+      "version": 1,
+      "repere": "Deuxième demande du communiqué, dans le paragraphe consacré aux militaires français.",
+      "ancreFiche": ":~:text=Le%20PCF%20exige%20le%20retrait%20imm%C3%A9diat%20des%20militaires%20fran%C3%A7ais",
+      "fragment": ":~:text=Le%20PCF%20exige%20le%20retrait%20imm%C3%A9diat%20des%20militaires%20fran%C3%A7ais",
+      "empreinte": "f47806d3431fef73bea94e47fd15b3b66fdb70329c6364267e7805cda71e6136",
+      "termes": [
+        "déployés",
+        "exige",
+        "français",
+        "immédiat",
+        "militaires",
+        "pcf",
+        "retrait",
+        "ukraine"
+      ]
+    },
+    {
+      "fiche": "roussel-pcf-debat-parlementaire-mission-ukraine",
+      "version": 1,
+      "repere": "Paragraphe demandant un débat parlementaire et une explication de l’exécutif.",
+      "ancreFiche": ":~:text=pour%20que%20l%E2%80%99ex%C3%A9cutif%20s%E2%80%99explique%20et%20qu%E2%80%99un%20d%C3%A9bat%20s%E2%80%99engage%20au%20Parlement",
+      "fragment": ":~:text=pour%20que%20l%E2%80%99ex%C3%A9cutif%20s%E2%80%99explique%20et%20qu%E2%80%99un%20d%C3%A9bat%20s%E2%80%99engage%20au%20Parlement",
+      "empreinte": "0c44a17dde44eafd08870fa65119c716764a360ee140c057538459dfe6b99425",
+      "termes": ["débat", "engage", "explique", "exécutif", "parlement"]
+    },
+    {
+      "fiche": "roussel-pcf-controler-usage-armes-livrees-ukraine",
+      "version": 1,
+      "repere": "Paragraphe consacré au contrôle de l’usage des armes livrées.",
+      "ancreFiche": ":~:text=Il%20demande%20un%20droit%20d%E2%80%99inventaire%20sur%20l%E2%80%99usage%20des%20armes%20livr%C3%A9es%20%C3%A0%20l%E2%80%99Ukraine",
+      "fragment": ":~:text=Il%20demande%20un%20droit%20d%E2%80%99inventaire%20sur%20l%E2%80%99usage%20des%20armes%20livr%C3%A9es%20%C3%A0%20l%E2%80%99Ukraine",
+      "empreinte": "624bd6846762be6b898edf22a665befb8e3ffe1b93cb88b214e771b1bf6ef97e",
+      "termes": [
+        "armes",
+        "demande",
+        "droit",
+        "inventaire",
+        "livrées",
+        "ukraine",
+        "usage"
+      ]
+    }
+  ]
+}

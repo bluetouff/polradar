@@ -1,0 +1,38 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://parti-animaliste.fr/news/communique-de-presse/le-parti-animaliste-appelle-le-parlement-europeen-a-voter-contre-le-traite-ue-mercosur",
+  "sha256Original": "3c2dde39bfd64cae38ea724421d12cea419948101f13f7f91932184dd5a2b5d2",
+  "passages": [
+    {
+      "texte": "voter contre ce traité",
+      "repere": "Une catastrophe annoncée · appel au Parlement européen.",
+      "fragment": ":~:text=voter%20contre%20ce%20trait%C3%A9"
+    },
+    {
+      "texte": "encadrer plus strictement les transports",
+      "repere": "De nombreuses propositions pour l’agriculture de demain.",
+      "fragment": ":~:text=encadrer%20plus%20strictement%20les%20transports"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "markovic-parti-refuser-traite-ue-mercosur",
+      "version": 1,
+      "repere": "Une catastrophe annoncée · appel au Parlement européen.",
+      "ancreFiche": ":~:text=voter%20contre%20ce%20trait%C3%A9",
+      "fragment": ":~:text=voter%20contre%20ce%20trait%C3%A9",
+      "empreinte": "50406c25f4715186e0001f0e67ac2e8733fa8f59b8cabf504e7b403c062f275b",
+      "termes": ["contre", "traité", "voter"]
+    },
+    {
+      "fiche": "markovic-parti-encadrer-plus-strictement-transport-animaux",
+      "version": 1,
+      "repere": "De nombreuses propositions pour l’agriculture de demain.",
+      "ancreFiche": ":~:text=encadrer%20plus%20strictement%20les%20transports",
+      "fragment": ":~:text=encadrer%20plus%20strictement%20les%20transports",
+      "empreinte": "26547025909fa52cfabea1dc4243727e718f14605fd63b5086b1a3ef9c81c3f0",
+      "termes": ["encadrer", "strictement", "transports"]
+    }
+  ]
+}

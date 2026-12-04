@@ -1,0 +1,108 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.unenouvelleenergie.fr/notre-programme/securite/",
+  "sha256Original": "dce168cb50b6bbf4b505240a488fc4e519ab3cba88e50400ac28dc501a7ccfde",
+  "passages": [
+    {
+      "texte": "majorité pénale à 16 ans",
+      "repere": "Partie 4 : violence des mineurs",
+      "fragment": "contenu-principal"
+    },
+    {
+      "texte": "rétablir les peines planchers pour les récidivistes",
+      "repere": "Partie 4 : exécution des peines",
+      "fragment": "contenu-principal"
+    },
+    {
+      "texte": "supprimer les réductions de peine automatiques",
+      "repere": "Section 4, exécution des peines.",
+      "fragment": "contenu-principal"
+    },
+    {
+      "texte": "doubler les effectifs dans les juridictions correctionnelles",
+      "repere": "Section 4, moyens des juridictions.",
+      "fragment": "contenu-principal"
+    },
+    {
+      "texte": "dématérialiser l’ensemble du circuit judiciaire",
+      "repere": "Section 4, organisation des procédures.",
+      "fragment": "contenu-principal"
+    },
+    {
+      "texte": "inverser le principe de l’excuse de minorité",
+      "repere": "Section 4, justice des mineurs et excuse de minorité.",
+      "fragment": "contenu-principal"
+    },
+    {
+      "texte": "d’intérêt général dès le premier",
+      "repere": "Section 4, travaux d’intérêt général.",
+      "fragment": "contenu-principal"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "lisnard-securite-majorite-penale",
+      "version": 1,
+      "repere": "Partie 4 : violence des mineurs",
+      "ancreFiche": "",
+      "fragment": "contenu-principal",
+      "empreinte": "bff115fe0543ec988bbd22d3bd6ed1d2545b90ef50473fdffc4234fa2c6bdc27",
+      "termes": ["ans", "majorité", "pénale"]
+    },
+    {
+      "fiche": "lisnard-securite-peines-recidive",
+      "version": 1,
+      "repere": "Partie 4 : exécution des peines",
+      "ancreFiche": "",
+      "fragment": "contenu-principal",
+      "empreinte": "2a3db0a8aae69bf38c97a6da8634133dc6e7e1a662a0f574b2f04e58bd15aa04",
+      "termes": ["peines", "planchers", "récidivistes", "rétablir"]
+    },
+    {
+      "fiche": "lisnard-supprimer-reductions-peine-automatiques",
+      "version": 1,
+      "repere": "Section 4, exécution des peines.",
+      "ancreFiche": "",
+      "fragment": "contenu-principal",
+      "empreinte": "d2c20d3c293194fe782993c12ce6cec4d07b11e5a172f5b3033e3af322a04649",
+      "termes": ["automatiques", "peine", "réductions", "supprimer"]
+    },
+    {
+      "fiche": "lisnard-doubler-effectifs-correctionnels",
+      "version": 1,
+      "repere": "Section 4, moyens des juridictions.",
+      "ancreFiche": "",
+      "fragment": "contenu-principal",
+      "empreinte": "480e9839111b31763a7ba97219d3ec3dc9c4da1ffc5dbbf6e552864f90f8e7d6",
+      "termes": ["correctionnelles", "doubler", "effectifs", "juridictions"]
+    },
+    {
+      "fiche": "lisnard-dematerialiser-circuit-judiciaire",
+      "version": 1,
+      "repere": "Section 4, organisation des procédures.",
+      "ancreFiche": "",
+      "fragment": "contenu-principal",
+      "empreinte": "0fdc71afc33f26a441de41010434c5b702727c1cf6ccd9ca22acb443871e9ec7",
+      "termes": ["circuit", "dématérialiser", "ensemble", "judiciaire"]
+    },
+    {
+      "fiche": "lisnard-inverser-excuse-minorite-des-13-ans",
+      "version": 1,
+      "repere": "Section 4, justice des mineurs et excuse de minorité.",
+      "ancreFiche": "",
+      "fragment": "contenu-principal",
+      "empreinte": "2530ea9b0918b2ea945298dc3eb13eb7f52e4ccc79146cdf3f5f5ca3c8f33795",
+      "termes": ["excuse", "inverser", "minorité", "principe"]
+    },
+    {
+      "fiche": "lisnard-tig-mineurs-premier-delit",
+      "version": 1,
+      "repere": "Section 4, travaux d’intérêt général.",
+      "ancreFiche": "",
+      "fragment": "contenu-principal",
+      "empreinte": "5d6b0d8e8781152fcb28abebbf942e285a7b30c551ee23a715d9184ed27d9a08",
+      "termes": ["dès", "général", "intérêt", "premier"]
+    }
+  ]
+}

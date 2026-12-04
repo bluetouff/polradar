@@ -1,0 +1,111 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://republicains.fr/wp-content/uploads/2026/05/LR_Famille_vFinale.pdf",
+  "sha256Original": "2a9634a96dcbd06498a3e15cb758cb1a22c54f7ef88a530a8a0b3691ef46d2db",
+  "passages": [
+    {
+      "texte": "ouverture d’une micro-crèche en entreprise en moins de six mois",
+      "repere": "Page 20, passage sur faire délivrer l’autorisation d’ouverture d’une micro-crèche en entreprise en moins de six mois",
+      "fragment": "page=20"
+    },
+    {
+      "texte": "un accès prioritaire au logement social",
+      "repere": "Page 21, passage sur donner aux professionnels de la petite enfance un accès prioritaire au logement social près de leur travail",
+      "fragment": "page=21"
+    },
+    {
+      "texte": "Gérer le Revenu familial via la Direction générale des finances publiques",
+      "repere": "p. 12, proposition 1, « Gérer le Revenu familial via la Direction générale des finances publiques ».",
+      "fragment": "page=12"
+    },
+    {
+      "texte": "Rétablir la rotation dans le parc social Le logement social doit redevenir une étape dans le parcours résidentiel et non un statut à vie.",
+      "repere": "p. 15, proposition 3, « Rétablir la rotation dans le parc social », deuxième paragraphe.",
+      "fragment": "page=15"
+    },
+    {
+      "texte": "le loyer au mètre carré d",
+      "repere": "p. 15, proposition 3, « Rétablir la rotation dans le parc social », paragraphe sur la mobilité descendante.",
+      "fragment": "page=15"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "retailleau-lr-autorisation-microcreche-entreprise-six-mois",
+      "version": 1,
+      "repere": "Page 20, passage sur faire délivrer l’autorisation d’ouverture d’une micro-crèche en entreprise en moins de six mois",
+      "ancreFiche": "page=20",
+      "fragment": "page=20",
+      "empreinte": "58ef31ce7485f13b09631730c7d933f6acea75618fcc008159a6d715575b648e",
+      "termes": [
+        "crèche",
+        "entreprise",
+        "micro",
+        "moins",
+        "mois",
+        "ouverture",
+        "six"
+      ]
+    },
+    {
+      "fiche": "retailleau-lr-priorite-hlm-professionnels-petite-enfance",
+      "version": 1,
+      "repere": "Page 21, passage sur donner aux professionnels de la petite enfance un accès prioritaire au logement social près de leur travail",
+      "ancreFiche": "page=21",
+      "fragment": "page=21",
+      "empreinte": "61b2ce5202c848fc4c301eb5379ce11743f0f21b9334f476915820a874bca8ae",
+      "termes": ["accès", "logement", "prioritaire", "social"]
+    },
+    {
+      "fiche": "retailleau-lr-famille-verser-revenu-familial-dgfip",
+      "version": 1,
+      "repere": "p. 12, proposition 1, « Gérer le Revenu familial via la Direction générale des finances publiques ».",
+      "ancreFiche": "page=12",
+      "fragment": "page=12",
+      "empreinte": "8934825faafaadb15ad8716bd333ee6c8a6fa3c0951fec543c1585281922fcec",
+      "termes": [
+        "direction",
+        "familial",
+        "finances",
+        "générale",
+        "gérer",
+        "publiques",
+        "revenu",
+        "via"
+      ]
+    },
+    {
+      "fiche": "retailleau-lr-famille-reexaminer-situation-locataires-hlm-cinq-ans",
+      "version": 1,
+      "repere": "p. 15, proposition 3, « Rétablir la rotation dans le parc social », deuxième paragraphe.",
+      "ancreFiche": "page=15",
+      "fragment": "page=15",
+      "empreinte": "d9260307e793cf6cf5c39a4c848da48402cc4dfa883e427afe89fa72fb9ad822",
+      "termes": [
+        "doit",
+        "logement",
+        "non",
+        "parc",
+        "parcours",
+        "redevenir",
+        "rotation",
+        "résidentiel",
+        "rétablir",
+        "social",
+        "statut",
+        "vie",
+        "étape"
+      ]
+    },
+    {
+      "fiche": "retailleau-lr-famille-maintenir-loyer-metre-carre-plus-petit-hlm",
+      "version": 1,
+      "repere": "p. 15, proposition 3, « Rétablir la rotation dans le parc social », paragraphe sur la mobilité descendante.",
+      "ancreFiche": "page=15",
+      "fragment": "page=15",
+      "empreinte": "f0c54ea0e65e190d47b8c2f9dbd20ff83f1451e2ae24fe36e7c9fbdc1e8b237c",
+      "termes": ["carré", "loyer", "mètre"]
+    }
+  ]
+}

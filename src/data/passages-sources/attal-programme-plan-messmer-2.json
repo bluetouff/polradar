@@ -1,0 +1,71 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://attalpresident.fr/programme/mesures/plan-messmer-2",
+  "sha256Original": "d08bc900e16c868e6f6080a0d5a0a85153aa8db6fe683fbaaf18eb6df789df81",
+  "passages": [
+    {
+      "texte": "sécuriser le programme de 14 EPR",
+      "repere": "Fiche officielle du programme, présentation de la mesure et modalités exposées dans le corps du texte.",
+      "fragment": "main"
+    },
+    {
+      "texte": "Le plan vise environ 75 euros pour le nouveau nucléaire et moins de 50 euros pour les industriels exposés à la concurrence internationale.",
+      "repere": "Section « Une électricité moins chère ».",
+      "fragment": "main"
+    },
+    {
+      "texte": "électrifier les poids lourds et multiplier les bornes de recharge",
+      "repere": "Section « Changer les usages et sécuriser les matières premières ».",
+      "fragment": "main"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "attal-plan-messmer-2",
+      "version": 1,
+      "repere": "Fiche officielle du programme, présentation de la mesure et modalités exposées dans le corps du texte.",
+      "ancreFiche": "",
+      "fragment": "main",
+      "empreinte": "37b92870af3c0e8b1570f33a311911647661ab5208e36832a96c4cba1480622b",
+      "termes": ["epr", "programme", "sécuriser"]
+    },
+    {
+      "fiche": "attal-complement-plan-prix-nucleaire-industrie",
+      "version": 1,
+      "repere": "Section « Une électricité moins chère ».",
+      "ancreFiche": "",
+      "fragment": "main",
+      "empreinte": "71b8cd2a165b2a772dae5fa3280b40428c8d8ee57c331eb1175a3dd33213b789",
+      "termes": [
+        "concurrence",
+        "environ",
+        "euros",
+        "exposés",
+        "industriels",
+        "internationale",
+        "moins",
+        "nouveau",
+        "nucléaire",
+        "plan",
+        "vise"
+      ]
+    },
+    {
+      "fiche": "attal-complement-electrifier-poids-lourds",
+      "version": 1,
+      "repere": "Section « Changer les usages et sécuriser les matières premières ».",
+      "ancreFiche": "",
+      "fragment": "main",
+      "empreinte": "64e8e7a4e115f45d7f4d60bc479eba4c7bb621303e18dfaf3d24c94d403f6560",
+      "termes": [
+        "bornes",
+        "lourds",
+        "multiplier",
+        "poids",
+        "recharge",
+        "électrifier"
+      ]
+    }
+  ]
+}

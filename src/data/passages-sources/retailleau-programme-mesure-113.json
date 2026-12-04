@@ -1,0 +1,56 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.avecretailleau.fr/projet/mesure/donner-a-chaque-francais-un-capital-pour-sa-retraite",
+  "sha256Original": "63c420acc43ac8ced719826b622ba96e699de025e50bcfa1ab45624194e41ce3",
+  "passages": [
+    {
+      "texte": "une cotisation de 1 % du salaire, dans la limite du plafond de la Sécurité sociale",
+      "repere": "Rubriques « L’engagement » et « Le financement », définition du compte et cotisation.",
+      "fragment": ":~:text=une%20cotisation%20de%201%20%25%20du%20salaire%2C%20dans%20la%20limite%20du%20plafond%20de%20la%20S%C3%A9curit%C3%A9%20sociale"
+    },
+    {
+      "texte": "Dans la fonction publique, la cotisation de retraite additionnelle sur les primes sera doublée et versée sur le compte.",
+      "repere": "Rubrique « Le financement », phrase sur la fonction publique.",
+      "fragment": ":~:text=Dans%20la%20fonction%20publique%2C%20la%20cotisation%20de%20retraite%20additionnelle%20sur%20les%20primes%20sera%20doubl%C3%A9e%20et%20vers%C3%A9e%20sur%20le%20compte."
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "retailleau-retraites-2",
+      "version": 2,
+      "repere": "Rubriques « L’engagement » et « Le financement », définition du compte et cotisation.",
+      "ancreFiche": "",
+      "fragment": ":~:text=une%20cotisation%20de%201%20%25%20du%20salaire%2C%20dans%20la%20limite%20du%20plafond%20de%20la%20S%C3%A9curit%C3%A9%20sociale",
+      "empreinte": "0a96eb030fa7e8800f4bcb58e8af1353480cf482aecd7f9f857d1e6607fae485",
+      "termes": [
+        "cotisation",
+        "limite",
+        "plafond",
+        "salaire",
+        "sociale",
+        "sécurité"
+      ]
+    },
+    {
+      "fiche": "retailleau-nov29-doubler-cotisation-retraite-additionnelle-primes-agents",
+      "version": 1,
+      "repere": "Rubrique « Le financement », phrase sur la fonction publique.",
+      "ancreFiche": "",
+      "fragment": ":~:text=Dans%20la%20fonction%20publique%2C%20la%20cotisation%20de%20retraite%20additionnelle%20sur%20les%20primes%20sera%20doubl%C3%A9e%20et%20vers%C3%A9e%20sur%20le%20compte.",
+      "empreinte": "dc48275b6c5e0da1c93ea90400361272229ad3a55a48b2d02659872c2f963d45",
+      "termes": [
+        "additionnelle",
+        "compte",
+        "cotisation",
+        "doublée",
+        "fonction",
+        "primes",
+        "publique",
+        "retraite",
+        "sera",
+        "versée"
+      ]
+    }
+  ]
+}

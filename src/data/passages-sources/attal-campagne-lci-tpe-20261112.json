@@ -1,0 +1,52 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://attalpresident.fr/actualites/gabriel-attal-petits-patrons-professionnels-liberaux-lci",
+  "sha256Original": "9b5afc82a076819cb6aa2f03c57d0a7f7c86f7e16d2b1967b9bb9e758f4a4a73",
+  "passages": [
+    {
+      "texte": "développer des fonds régionaux et territoriaux",
+      "repere": "Faciliter la transmission des petites entreprises, premier paragraphe",
+      "fragment": "main"
+    },
+    {
+      "texte": "une allocation sociale unique, plafonnée à",
+      "repere": "Faire en sorte que le travail paie toujours plus que l’inactivité, premier paragraphe",
+      "fragment": "main"
+    },
+    {
+      "texte": "heures d'activité pour les bénéficiaires du RSA",
+      "repere": "Faire en sorte que le travail paie toujours plus que l’inactivité, premier paragraphe",
+      "fragment": "main"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "attal-suite-fonds-territoriaux-repreneurs-tpe",
+      "version": 1,
+      "repere": "Faciliter la transmission des petites entreprises, premier paragraphe",
+      "ancreFiche": "",
+      "fragment": "main",
+      "empreinte": "9ebce902db6068d7fa53602a3beb56681891a20b77e55a7e935bccfb27b20c70",
+      "termes": ["développer", "fonds", "régionaux", "territoriaux"]
+    },
+    {
+      "fiche": "attal-suite-allocation-sociale-unique-plafond",
+      "version": 1,
+      "repere": "Faire en sorte que le travail paie toujours plus que l’inactivité, premier paragraphe",
+      "ancreFiche": "",
+      "fragment": "main",
+      "empreinte": "39c4b7665173c03d46c40a060e5e3027b0e1a2ce4f4db1d56e03426ee83c1e82",
+      "termes": ["allocation", "plafonnée", "sociale", "unique"]
+    },
+    {
+      "fiche": "attal-suite-poursuivre-activite-rsa",
+      "version": 1,
+      "repere": "Faire en sorte que le travail paie toujours plus que l’inactivité, premier paragraphe",
+      "ancreFiche": "",
+      "fragment": "main",
+      "empreinte": "9d9679d81e228a5f391b17f2b58124822669ca0cc1ca27aacf37fcba3fe0818b",
+      "termes": ["activité", "bénéficiaires", "heures", "rsa"]
+    }
+  ]
+}

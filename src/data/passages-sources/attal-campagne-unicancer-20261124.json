@@ -1,0 +1,149 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://attalpresident.fr/actualites/lutte-contre-le-cancer-gabriel-attal-veut-faire-de-la-france-un-pays-qui-protege-autant-quil-soigne",
+  "sha256Original": "94d0c87f478c050822f721ec81dc719490c7e44b25ae8e6d20857ef5c4ab72db",
+  "passages": [
+    {
+      "texte": "Gabriel Attal propose de rendre obligatoire la vaccination contre les papillomavirus entre 11 et 14 ans, pour les filles comme pour les garçons.",
+      "repere": "« Rendre obligatoire la vaccination contre les papillomavirus », paragraphe sur l’âge et les publics concernés.",
+      "fragment": ":~:text=entre%2011%20et%2014%20ans"
+    },
+    {
+      "texte": "à un fonds de prévention",
+      "repere": "« Rendre obligatoire la vaccination contre les papillomavirus », dernier paragraphe, sur le fonds.",
+      "fragment": ":~:text=%C3%A0%20un%20fonds%20de%20pr%C3%A9vention"
+    },
+    {
+      "texte": "n’ont pas réalisé leur dépistage",
+      "repere": "« Aller vers les Français pour dépister plus tôt », paragraphe sur les équipes de soins de proximité.",
+      "fragment": ":~:text=n%E2%80%99ont%20pas%20r%C3%A9alis%C3%A9%20leur%20d%C3%A9pistage"
+    },
+    {
+      "texte": "niveau de risque de chaque patient",
+      "repere": "« Aller vers les Français pour dépister plus tôt », dernier paragraphe, première proposition.",
+      "fragment": ":~:text=niveau%20de%20risque%20de%20chaque%20patient"
+    },
+    {
+      "texte": "scanner à faible dose",
+      "repere": "« Aller vers les Français pour dépister plus tôt », dernier paragraphe, seconde proposition.",
+      "fragment": ":~:text=scanner%20%C3%A0%20faible%20dose"
+    },
+    {
+      "texte": "Gabriel Attal souhaite diviser ce délai par deux, en le ramenant à 90 jours grâce à la création d’un guichet unique.",
+      "repere": "« Accélérer l’accès aux traitements innovants », paragraphe sur le délai d’inclusion du premier patient.",
+      "fragment": ":~:text=en%20le%20ramenant%20%C3%A0%2090%20jours"
+    },
+    {
+      "texte": "rappeler les échéances de dépistage",
+      "repere": "« Mettre l’intelligence artificielle au service des patients et des soignants », paragraphe sur le compagnon médical.",
+      "fragment": ":~:text=rappeler%20les%20%C3%A9ch%C3%A9ances%20de%20d%C3%A9pistage"
+    },
+    {
+      "texte": "leur hébergement en France",
+      "repere": "« Mettre l’intelligence artificielle au service des patients et des soignants », dernier paragraphe, sur l’accès des chercheurs.",
+      "fragment": ":~:text=leur%20h%C3%A9bergement%20en%20France"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "attal-unicancer-vaccination-hpv-obligatoire",
+      "version": 1,
+      "repere": "« Rendre obligatoire la vaccination contre les papillomavirus », paragraphe sur l’âge et les publics concernés.",
+      "ancreFiche": ":~:text=entre%2011%20et%2014%20ans",
+      "fragment": ":~:text=entre%2011%20et%2014%20ans",
+      "empreinte": "2841f989f44522b532265d1e2c1411fbde2aefb806c37b377e50060296e0d288",
+      "termes": [
+        "ans",
+        "attal",
+        "comme",
+        "contre",
+        "entre",
+        "filles",
+        "gabriel",
+        "garçons",
+        "obligatoire",
+        "papillomavirus",
+        "propose",
+        "rendre",
+        "vaccination"
+      ]
+    },
+    {
+      "fiche": "attal-unicancer-financer-fonds-prevention-par-taxes",
+      "version": 1,
+      "repere": "« Rendre obligatoire la vaccination contre les papillomavirus », dernier paragraphe, sur le fonds.",
+      "ancreFiche": ":~:text=%C3%A0%20un%20fonds%20de%20pr%C3%A9vention",
+      "fragment": ":~:text=%C3%A0%20un%20fonds%20de%20pr%C3%A9vention",
+      "empreinte": "3e2907cc2e16515e64b21c3a97947607d091bd511663352be58da91c0e693b01",
+      "termes": ["fonds", "prévention"]
+    },
+    {
+      "fiche": "attal-unicancer-contacter-personnes-sans-depistage",
+      "version": 1,
+      "repere": "« Aller vers les Français pour dépister plus tôt », paragraphe sur les équipes de soins de proximité.",
+      "ancreFiche": ":~:text=n%E2%80%99ont%20pas%20r%C3%A9alis%C3%A9%20leur%20d%C3%A9pistage",
+      "fragment": ":~:text=n%E2%80%99ont%20pas%20r%C3%A9alis%C3%A9%20leur%20d%C3%A9pistage",
+      "empreinte": "c9c0626e2c33fa632e03c34338a4d402591d7210977373a2a291f52630fffd6b",
+      "termes": ["dépistage", "ont", "réalisé"]
+    },
+    {
+      "fiche": "attal-unicancer-adapter-depistage-au-risque",
+      "version": 1,
+      "repere": "« Aller vers les Français pour dépister plus tôt », dernier paragraphe, première proposition.",
+      "ancreFiche": ":~:text=niveau%20de%20risque%20de%20chaque%20patient",
+      "fragment": ":~:text=niveau%20de%20risque%20de%20chaque%20patient",
+      "empreinte": "4f0b5817823fdd2d7724e1f4fa967357fb75dba8986136c1caf8d8bd0d6a06fe",
+      "termes": ["chaque", "niveau", "patient", "risque"]
+    },
+    {
+      "fiche": "attal-unicancer-depistage-poumon-scanner-faible-dose",
+      "version": 1,
+      "repere": "« Aller vers les Français pour dépister plus tôt », dernier paragraphe, seconde proposition.",
+      "ancreFiche": ":~:text=scanner%20%C3%A0%20faible%20dose",
+      "fragment": ":~:text=scanner%20%C3%A0%20faible%20dose",
+      "empreinte": "de5c70ffc6310bdd68f1e3f931cf8c4bab3a3e96fc04ff1efa6e4f4fbb501f6b",
+      "termes": ["dose", "faible", "scanner"]
+    },
+    {
+      "fiche": "attal-unicancer-guichet-unique-essais-cliniques",
+      "version": 1,
+      "repere": "« Accélérer l’accès aux traitements innovants », paragraphe sur le délai d’inclusion du premier patient.",
+      "ancreFiche": ":~:text=en%20le%20ramenant%20%C3%A0%2090%20jours",
+      "fragment": ":~:text=en%20le%20ramenant%20%C3%A0%2090%20jours",
+      "empreinte": "c1ccd5e76a6533bb3dddce35d78ad8b18a63f264db168f24b5809147a9292a50",
+      "termes": [
+        "attal",
+        "création",
+        "deux",
+        "diviser",
+        "délai",
+        "gabriel",
+        "grâce",
+        "guichet",
+        "jours",
+        "ramenant",
+        "souhaite",
+        "unique"
+      ]
+    },
+    {
+      "fiche": "attal-unicancer-compagnon-medical-ia",
+      "version": 1,
+      "repere": "« Mettre l’intelligence artificielle au service des patients et des soignants », paragraphe sur le compagnon médical.",
+      "ancreFiche": ":~:text=rappeler%20les%20%C3%A9ch%C3%A9ances%20de%20d%C3%A9pistage",
+      "fragment": ":~:text=rappeler%20les%20%C3%A9ch%C3%A9ances%20de%20d%C3%A9pistage",
+      "empreinte": "c557da27a305c75d558630e247a18ff7c62f6d5f1726491d31645c252a3ae4d8",
+      "termes": ["dépistage", "rappeler", "échéances"]
+    },
+    {
+      "fiche": "attal-unicancer-donnees-sante-chercheurs-trente-jours",
+      "version": 1,
+      "repere": "« Mettre l’intelligence artificielle au service des patients et des soignants », dernier paragraphe, sur l’accès des chercheurs.",
+      "ancreFiche": ":~:text=leur%20h%C3%A9bergement%20en%20France",
+      "fragment": ":~:text=leur%20h%C3%A9bergement%20en%20France",
+      "empreinte": "008a78306cf0e865bf1c53fe3e75a0ae501c39abfce88ea01ad8ce8a443b36e4",
+      "termes": ["france", "hébergement"]
+    }
+  ]
+}

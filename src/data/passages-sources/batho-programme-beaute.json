@@ -1,0 +1,66 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.delphinebatho.fr/priorites/la-beaute-pour-vivre-mieux/",
+  "sha256Original": "bd2e16d5d7d4a3fdb4f69e21a33b9ae2796c04155d13474dd4756b74bc41bc80",
+  "passages": [
+    {
+      "texte": "Les publicités dans l’espace public seront remplacées progressivement par des œuvres d’art, en commençant par supprimer les écrans publicitaires numériques.",
+      "repere": "Proposition 4, publicité",
+      "fragment": "contenu"
+    },
+    {
+      "texte": "Place à la créativité, aux solutions low-tech, aux matériaux bio-sourcés, pour rendre notre cadre de vie plus beau et plus résilient.",
+      "repere": "Adapter le cadre de vie",
+      "fragment": ":~:text=aux%20solutions%20low%2Dtech%2C%20aux%20mat%C3%A9riaux%20bio%2Dsourc%C3%A9s"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "batho-ecrans-publicitaires-espace-public",
+      "version": 1,
+      "repere": "Proposition 4, publicité",
+      "ancreFiche": "",
+      "fragment": "contenu",
+      "empreinte": "720880ed8e5fd48bc51edff5d90e597826bd7d819a53a8ec8f7bd8208235da39",
+      "termes": [
+        "art",
+        "commençant",
+        "espace",
+        "numériques",
+        "progressivement",
+        "public",
+        "publicitaires",
+        "publicités",
+        "remplacées",
+        "seront",
+        "supprimer",
+        "écrans",
+        "œuvres"
+      ]
+    },
+    {
+      "fiche": "batho-materiaux-biosources-adaptation",
+      "version": 1,
+      "repere": "Adapter le cadre de vie",
+      "ancreFiche": ":~:text=aux%20solutions%20low%2Dtech%2C%20aux%20mat%C3%A9riaux%20bio%2Dsourc%C3%A9s",
+      "fragment": ":~:text=aux%20solutions%20low%2Dtech%2C%20aux%20mat%C3%A9riaux%20bio%2Dsourc%C3%A9s",
+      "empreinte": "af814fcbc5f4c17943a0fd647693380349d6483c2e100b4efab473f61fa6dea6",
+      "termes": [
+        "beau",
+        "bio",
+        "cadre",
+        "créativité",
+        "low",
+        "matériaux",
+        "place",
+        "rendre",
+        "résilient",
+        "solutions",
+        "sourcés",
+        "tech",
+        "vie"
+      ]
+    }
+  ]
+}

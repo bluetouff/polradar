@@ -1,0 +1,67 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.sudradio.fr/sud-radio/natacha-polony-je-lance-un-appel-aux-orphelins-de-la-politique",
+  "sha256Original": "4db4936c2a5f0d276b970d96df10bb2d2ff29619604dc58ce1c87460c137ca3b",
+  "passages": [
+    {
+      "texte": "Quand, par exemple, l'Union Européenne essaye de nous expliquer qu'il faut privatiser notre énergie hydroélectrique, nos barrages, c'est non.",
+      "repere": "Entretien Sud Radio · « Le rôle de l’État, c’est de définir les enjeux vitaux de la nation »",
+      "fragment": ":~:text=privatiser%20notre%20%C3%A9nergie%20hydro%C3%A9lectrique"
+    },
+    {
+      "texte": "créer un marché unique de la défense",
+      "repere": "Entretien Sud Radio · passage consacré aux traités et à l’industrie de défense",
+      "fragment": ":~:text=cr%C3%A9er%20un%20march%C3%A9%20unique%20de%20la%20d%C3%A9fense"
+    },
+    {
+      "texte": "Ça veut dire que nous, nous payons plus que ce que nous recevons.",
+      "repere": "Entretien Sud Radio · « Nos dirigeants ont cessé de défendre la France et les Français »",
+      "fragment": ":~:text=nous%20payons%20plus%20que%20ce%20que%20nous%20recevons"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "polony-refuser-privatisation-barrages-hydroelectriques",
+      "version": 1,
+      "repere": "Entretien Sud Radio · « Le rôle de l’État, c’est de définir les enjeux vitaux de la nation »",
+      "ancreFiche": ":~:text=privatiser%20notre%20%C3%A9nergie%20hydro%C3%A9lectrique",
+      "fragment": ":~:text=privatiser%20notre%20%C3%A9nergie%20hydro%C3%A9lectrique",
+      "empreinte": "3b0ff77e97a6ad26fcf7279a415a00a7ff1379147ec14ca6b467b88179889673",
+      "termes": [
+        "barrages",
+        "essaye",
+        "européenne",
+        "exemple",
+        "expliquer",
+        "faut",
+        "hydroélectrique",
+        "non",
+        "nos",
+        "nous",
+        "privatiser",
+        "quand",
+        "union",
+        "énergie"
+      ]
+    },
+    {
+      "fiche": "polony-refuser-marche-unique-defense",
+      "version": 1,
+      "repere": "Entretien Sud Radio · passage consacré aux traités et à l’industrie de défense",
+      "ancreFiche": ":~:text=cr%C3%A9er%20un%20march%C3%A9%20unique%20de%20la%20d%C3%A9fense",
+      "fragment": ":~:text=cr%C3%A9er%20un%20march%C3%A9%20unique%20de%20la%20d%C3%A9fense",
+      "empreinte": "d0a9124eb16358194b359ea6562cb52ba59959719855a2caf2d610abe71a1f14",
+      "termes": ["créer", "défense", "marché", "unique"]
+    },
+    {
+      "fiche": "polony-envisager-suspension-contribution-budget-ue",
+      "version": 1,
+      "repere": "Entretien Sud Radio · « Nos dirigeants ont cessé de défendre la France et les Français »",
+      "ancreFiche": ":~:text=nous%20payons%20plus%20que%20ce%20que%20nous%20recevons",
+      "fragment": ":~:text=nous%20payons%20plus%20que%20ce%20que%20nous%20recevons",
+      "empreinte": "398beb578fc6f48a5cdbf094aa819bc55dedc67b3536dc7cb3fad0b7028d110c",
+      "termes": ["dire", "nous", "payons", "recevons", "veut"]
+    }
+  ]
+}

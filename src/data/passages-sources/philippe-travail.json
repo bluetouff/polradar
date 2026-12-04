@@ -1,0 +1,108 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.edouardphilippe.fr/programme/travail",
+  "sha256Original": "3f0ef2ca2f1e855f63cc27334b4554021e7aafa76ad1eebbbdd617b8dc1f762a",
+  "passages": [
+    {
+      "texte": "Laisser les entreprises organiser leur temps de travail.",
+      "repere": "Propositions phares, point 2",
+      "fragment": ":~:text=Laisser%20les%20entreprises%20organiser%20leur%20temps%20de%20travail."
+    },
+    {
+      "texte": "Édouard Philippe propose de limiter l’indemnisation chômage à 12 mois au maximum, contre 18 mois aujourd’hui, comme en Allemagne.",
+      "repere": "Réponse sur la durée des allocations chômage",
+      "fragment": "edouard-philippe-va-t-il-reduire-la-duree-des-allocations"
+    },
+    {
+      "texte": "une partie des économies réalisées sur les retraites",
+      "repere": "Travail · financement de la hausse du net",
+      "fragment": ":~:text=une%20partie%20des%20%C3%A9conomies%20r%C3%A9alis%C3%A9es%20sur%20les%20retraites"
+    },
+    {
+      "texte": "Développer l’apprentissage.",
+      "repere": "Travail · propositions phares",
+      "fragment": ":~:text=D%C3%A9velopper%20l%E2%80%99apprentissage"
+    },
+    {
+      "texte": "Il veut aussi développer la retraite progressive et le cumul emploi-retraite, pour que chacun puisse organiser sa fin de carrière à son rythme.",
+      "repere": "Travail · emploi après 50 ans",
+      "fragment": ":~:text=d%C3%A9velopper%20la%20retraite%20progressive%20et%20le%20cumul%20emploi%2Dretraite"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "philippe-travail-1",
+      "version": 3,
+      "repere": "Propositions phares, point 2",
+      "ancreFiche": ":~:text=Laisser%20les%20entreprises%20organiser%20leur%20temps%20de%20travail.",
+      "fragment": ":~:text=Laisser%20les%20entreprises%20organiser%20leur%20temps%20de%20travail.",
+      "empreinte": "acbd1c322548d17b9794490881a4b3977c829ae15540e464f7d27f6f02b34629",
+      "termes": ["entreprises", "laisser", "organiser", "temps", "travail"]
+    },
+    {
+      "fiche": "philippe-travail-chomage-douze-mois",
+      "version": 1,
+      "repere": "Réponse sur la durée des allocations chômage",
+      "ancreFiche": "",
+      "fragment": "edouard-philippe-va-t-il-reduire-la-duree-des-allocations",
+      "empreinte": "bc20705791d01bb34798dc37098fe56920477b7dc866ec12581b9f1b497060f3",
+      "termes": [
+        "allemagne",
+        "aujourd",
+        "chômage",
+        "comme",
+        "contre",
+        "hui",
+        "indemnisation",
+        "limiter",
+        "maximum",
+        "mois",
+        "philippe",
+        "propose",
+        "édouard"
+      ]
+    },
+    {
+      "fiche": "philippe-redistribuer-economies-sociales-salaires-nets",
+      "version": 1,
+      "repere": "Travail · financement de la hausse du net",
+      "ancreFiche": ":~:text=une%20partie%20des%20%C3%A9conomies%20r%C3%A9alis%C3%A9es%20sur%20les%20retraites",
+      "fragment": ":~:text=une%20partie%20des%20%C3%A9conomies%20r%C3%A9alis%C3%A9es%20sur%20les%20retraites",
+      "empreinte": "c552b16509e0076154afa15f9ef47d8711014012c98ed4e7561d1bf59e55a86c",
+      "termes": ["partie", "retraites", "réalisées", "économies"]
+    },
+    {
+      "fiche": "philippe-developper-apprentissage",
+      "version": 2,
+      "repere": "Travail · propositions phares",
+      "ancreFiche": ":~:text=D%C3%A9velopper%20l%E2%80%99apprentissage",
+      "fragment": ":~:text=D%C3%A9velopper%20l%E2%80%99apprentissage",
+      "empreinte": "32cf84376790934520ae274f3ea177f45532d824d93496e39d2858623fb71246",
+      "termes": ["apprentissage", "développer"]
+    },
+    {
+      "fiche": "philippe-developper-retraite-progressive-cumul",
+      "version": 1,
+      "repere": "Travail · emploi après 50 ans",
+      "ancreFiche": ":~:text=d%C3%A9velopper%20la%20retraite%20progressive%20et%20le%20cumul%20emploi%2Dretraite",
+      "fragment": ":~:text=d%C3%A9velopper%20la%20retraite%20progressive%20et%20le%20cumul%20emploi%2Dretraite",
+      "empreinte": "00684dddce1f01cd0401ce70a0ba747437144244e86bcf3ca1d39a6188f520f8",
+      "termes": [
+        "aussi",
+        "carrière",
+        "chacun",
+        "cumul",
+        "développer",
+        "emploi",
+        "fin",
+        "organiser",
+        "progressive",
+        "puisse",
+        "retraite",
+        "rythme",
+        "veut"
+      ]
+    }
+  ]
+}

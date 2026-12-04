@@ -1,0 +1,132 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.avecretailleau.fr/api/media/file/LR_Reprendre%20le%20contro%CC%82le%20de%20l'immigration%20v111126-3.pdf",
+  "sha256Original": "1cf4f51125fbb119a12c2f45c73b0f553babeb21d087800b469646a59fe19cec",
+  "passages": [
+    {
+      "texte": "Supprimer le droit du sol",
+      "repere": "Proposition 11 · Nationalité et naturalisation · p. 34",
+      "fragment": "page=34"
+    },
+    {
+      "texte": "l'ensemble des prestations soumises à",
+      "repere": "Proposition 1 · Accès aux aides et aux soins · p. 12",
+      "fragment": "page=12"
+    },
+    {
+      "texte": "les conventions bilatérales qui y font obstacle",
+      "repere": "Proposition 1 · Accès aux aides et aux soins · p. 12",
+      "fragment": "page=12"
+    },
+    {
+      "texte": "certificats d'existence et de résidence",
+      "repere": "Proposition 1 · Accès aux aides et aux soins · p. 12",
+      "fragment": "page=12"
+    },
+    {
+      "texte": "Ce qui restera : les urgences vitales, la prévention des épidémies - et les enfants resteront soignés.",
+      "repere": "Proposition 1 · Accès aux aides et aux soins · p. 13",
+      "fragment": "page=13"
+    },
+    {
+      "texte": "test de langue et d'intégration",
+      "repere": "Proposition 5 · Visa de long séjour et intégration · p. 21",
+      "fragment": "page=21"
+    },
+    {
+      "texte": "moyens de l'administration et de la justice",
+      "repere": "Proposition 8 · Droit d’asile · p. 26",
+      "fragment": "page=26"
+    },
+    {
+      "texte": "des éléments d'appréciation d'une demande de naturalisation",
+      "repere": "Proposition 11 · Nationalité et naturalisation · p. 34",
+      "fragment": "page=34"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "retailleau-immigration-droit-sol",
+      "version": 2,
+      "repere": "Proposition 11 · Nationalité et naturalisation · p. 34",
+      "ancreFiche": "page=34",
+      "fragment": "page=34",
+      "empreinte": "f26ab563c524fb175f1f11c7e0506c680e0e1d980f1e4248fd8d7fe475e08efa",
+      "termes": ["droit", "sol", "supprimer"]
+    },
+    {
+      "fiche": "retailleau-neuf-mois-residence-prestations",
+      "version": 1,
+      "repere": "Proposition 1 · Accès aux aides et aux soins · p. 12",
+      "ancreFiche": "page=12",
+      "fragment": "page=12",
+      "empreinte": "41286db8a5526eec5f2ae644777c8e45d0d1eb62762791d9466dbf0291c74eda",
+      "termes": ["ensemble", "prestations", "soumises"]
+    },
+    {
+      "fiche": "retailleau-quinze-ans-cotisation-soins-retraites-etranger",
+      "version": 1,
+      "repere": "Proposition 1 · Accès aux aides et aux soins · p. 12",
+      "ancreFiche": "page=12",
+      "fragment": "page=12",
+      "empreinte": "b36cb809379c1070e007dd756cc6dd95afafeaeeef3801e8957c53af883dd516",
+      "termes": ["bilatérales", "conventions", "font", "obstacle", "qui"]
+    },
+    {
+      "fiche": "retailleau-controler-certificats-vie-consulats",
+      "version": 1,
+      "repere": "Proposition 1 · Accès aux aides et aux soins · p. 12",
+      "ancreFiche": "page=12",
+      "fragment": "page=12",
+      "empreinte": "204cff2d6df0141bf3fcf570dfe77f2e362526c1c02db81cbc953245cd898fd5",
+      "termes": ["certificats", "existence", "résidence"]
+    },
+    {
+      "fiche": "retailleau-supprimer-ame-et-maintenir-certains-soins",
+      "version": 1,
+      "repere": "Proposition 1 · Accès aux aides et aux soins · p. 13",
+      "ancreFiche": "page=13",
+      "fragment": "page=13",
+      "empreinte": "9c44e2257890b256c0c4c94327e2c34f850f9d7c220030bc973f52465ee3ebe9",
+      "termes": [
+        "enfants",
+        "prévention",
+        "qui",
+        "restera",
+        "resteront",
+        "soignés",
+        "urgences",
+        "vitales",
+        "épidémies"
+      ]
+    },
+    {
+      "fiche": "retailleau-test-integration-avant-visa-long-sejour",
+      "version": 2,
+      "repere": "Proposition 5 · Visa de long séjour et intégration · p. 21",
+      "ancreFiche": "page=21",
+      "fragment": "page=21",
+      "empreinte": "ebb96e4264d40482f8f9fb70324186d989bc56670a3c0e63b5a54009fbbc3842",
+      "termes": ["intégration", "langue", "test"]
+    },
+    {
+      "fiche": "retailleau-delais-administration-et-juge-asile",
+      "version": 1,
+      "repere": "Proposition 8 · Droit d’asile · p. 26",
+      "ancreFiche": "page=26",
+      "fragment": "page=26",
+      "empreinte": "382de0f14f907aaab94619f0d18d4f5462be80874a3dd8ff8bc1ec6437316d82",
+      "termes": ["administration", "justice", "moyens"]
+    },
+    {
+      "fiche": "retailleau-fin-declarations-nationalite-mariage-parente",
+      "version": 1,
+      "repere": "Proposition 11 · Nationalité et naturalisation · p. 34",
+      "ancreFiche": "page=34",
+      "fragment": "page=34",
+      "empreinte": "ed0158ed8205ad3f145ab89e72424ddcb8ddd96fabbe52d8a7ad441fcf29ff61",
+      "termes": ["appréciation", "demande", "naturalisation", "éléments"]
+    }
+  ]
+}

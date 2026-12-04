@@ -1,0 +1,77 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://npa-revolutionnaires.org/articles/dans-le-matin-dalgerie-selma-labib-porte-parole-du-npa-revolutionnaires-cest-nous-qui-travaillons-cest-nous-qui-decidons",
+  "sha256Original": "dbe5192765a8ada2135e178139c69447d7545c45ff55881c8d3787ac6fc36cc1",
+  "passages": [
+    {
+      "texte": "le droit de vote des étrangers",
+      "repere": "Mesures immédiates défendues par le NPA-Révolutionnaires",
+      "fragment": ":~:text=le%20droit%20de%20vote%20des%20%C3%A9trangers"
+    },
+    {
+      "texte": "Non seulement la France envoie des armes mais son gouvernement tente d’imposer une chape de plomb contre la solidarité au peuple palestinien.",
+      "repere": "Réponse sur les priorités internationales, paragraphe sur la Palestine",
+      "fragment": ":~:text=Non%20seulement%20la%20France%20envoie%20des%20armes"
+    },
+    {
+      "texte": "Ils s’apprête à faire passer une loi qui assimile l’antisionisme à l’antisémitisme.",
+      "repere": "Réponse sur les priorités internationales, paragraphe sur la Palestine",
+      "fragment": ":~:text=une%20loi%20qui%20assimile%20l%E2%80%99antisionisme%20%C3%A0%20l%E2%80%99antis%C3%A9mitisme"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "labib-droit-vote-etrangers",
+      "version": 1,
+      "repere": "Mesures immédiates défendues par le NPA-Révolutionnaires",
+      "ancreFiche": ":~:text=le%20droit%20de%20vote%20des%20%C3%A9trangers",
+      "fragment": ":~:text=le%20droit%20de%20vote%20des%20%C3%A9trangers",
+      "empreinte": "b8777bb99de0c192a079b149e6b482bf09c6febcb071dbd4b2a6ef0048096d90",
+      "termes": ["droit", "vote", "étrangers"]
+    },
+    {
+      "fiche": "labib-contester-livraisons-armes-francaises-israel",
+      "version": 1,
+      "repere": "Réponse sur les priorités internationales, paragraphe sur la Palestine",
+      "ancreFiche": ":~:text=Non%20seulement%20la%20France%20envoie%20des%20armes",
+      "fragment": ":~:text=Non%20seulement%20la%20France%20envoie%20des%20armes",
+      "empreinte": "1a0a7dc398037963aea7eea77c86d5d96fb76254d0ea100dd6ea76fec7cdf638",
+      "termes": [
+        "armes",
+        "chape",
+        "contre",
+        "envoie",
+        "france",
+        "gouvernement",
+        "imposer",
+        "mais",
+        "non",
+        "palestinien",
+        "peuple",
+        "plomb",
+        "seulement",
+        "solidarité",
+        "tente"
+      ]
+    },
+    {
+      "fiche": "labib-sopposer-assimilation-antisionisme-antisemitisme",
+      "version": 1,
+      "repere": "Réponse sur les priorités internationales, paragraphe sur la Palestine",
+      "ancreFiche": ":~:text=une%20loi%20qui%20assimile%20l%E2%80%99antisionisme%20%C3%A0%20l%E2%80%99antis%C3%A9mitisme",
+      "fragment": ":~:text=une%20loi%20qui%20assimile%20l%E2%80%99antisionisme%20%C3%A0%20l%E2%80%99antis%C3%A9mitisme",
+      "empreinte": "720c9d4b831372f654e0bc0f55e341ae58cc9e31a3ad5946b7f342f6be02d700",
+      "termes": [
+        "antisionisme",
+        "antisémitisme",
+        "apprête",
+        "assimile",
+        "faire",
+        "loi",
+        "passer",
+        "qui"
+      ]
+    }
+  ]
+}

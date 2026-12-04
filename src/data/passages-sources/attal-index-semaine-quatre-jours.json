@@ -1,0 +1,24 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://attalpresident.fr/programme/mesures/semaine-quatre-jours",
+  "sha256Original": "10ecf3bec2e0e74ec870259773455199ff9a64b4491d2538846ec072566a1d0c",
+  "passages": [
+    {
+      "texte": "le nombre d'heures mensuelles",
+      "repere": "Mesure sur la semaine de quatre jours et le maintien du volume mensuel.",
+      "fragment": ":~:text=le%20nombre%20d%27heures%20mensuelles"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "attal-semaine-quatre-jours-heures-mensuelles",
+      "version": 2,
+      "repere": "Mesure sur la semaine de quatre jours et le maintien du volume mensuel.",
+      "ancreFiche": ":~:text=le%20nombre%20d%27heures%20mensuelles",
+      "fragment": ":~:text=le%20nombre%20d%27heures%20mensuelles",
+      "empreinte": "7a535079e891a9fa2439d572196bd530ae73e42ca3792583d3114052244ab8db",
+      "termes": ["heures", "mensuelles", "nombre"]
+    }
+  ]
+}

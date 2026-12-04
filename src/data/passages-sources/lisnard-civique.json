@@ -1,0 +1,122 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.unenouvelleenergie.fr/notre-programme/generer-un-renouveau-civique/",
+  "sha256Original": "75669ae6e4a93304ee71aa439a3f3d479281e2504b8f4554ecdf09a35081b65a",
+  "passages": [
+    {
+      "texte": "la création d’externats d’excellence",
+      "repere": "Scolarité · Internats et externats",
+      "fragment": ":~:text=la%20cr%C3%A9ation%20d%E2%80%99externats%20d%E2%80%99excellence"
+    },
+    {
+      "texte": "nouveau schéma institutionnel à trois niveaux",
+      "repere": "Organisation territoriale · Provinces",
+      "fragment": ":~:text=nouveau%20sch%C3%A9ma%20institutionnel%20%C3%A0%20trois%20niveaux"
+    },
+    {
+      "texte": "Pour le transfert de ressources fiscales induit par celui des compétences de l’Etat, la voie du partage de recettes fiscales nationales sera étudiée.",
+      "repere": "Organisation territoriale · Ressources",
+      "fragment": ":~:text=la%20voie%20du%20partage%20de%20recettes%20fiscales%20nationales"
+    },
+    {
+      "texte": "en Français, mathématiques et langue étrangère",
+      "repere": "La révolution de l’école, passage sur les manuels et les évaluations individuelles",
+      "fragment": "section-1"
+    },
+    {
+      "texte": "tout au long de la scolarité",
+      "repere": "La révolution de l’école, passage sur les apprentissages culturels",
+      "fragment": "section-1"
+    },
+    {
+      "texte": "dans un programme international de fixation du carbone",
+      "repere": "Multiplier les initiatives et bonnes pratiques, dernier paragraphe",
+      "fragment": "section-3"
+    },
+    {
+      "texte": "les piles à combustible à méthanol",
+      "repere": "Vers le zéro pollution, premier paragraphe sur les filières industrielles",
+      "fragment": "section-3"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "lisnard-creer-externats-excellence",
+      "version": 1,
+      "repere": "Scolarité · Internats et externats",
+      "ancreFiche": ":~:text=la%20cr%C3%A9ation%20d%E2%80%99externats%20d%E2%80%99excellence",
+      "fragment": ":~:text=la%20cr%C3%A9ation%20d%E2%80%99externats%20d%E2%80%99excellence",
+      "empreinte": "93465ca1f65ae89316684b9be08f9f1887e97076ec464e08098443b71f43392b",
+      "termes": ["création", "excellence", "externats"]
+    },
+    {
+      "fiche": "lisnard-trois-niveaux-territoriaux-provinces",
+      "version": 1,
+      "repere": "Organisation territoriale · Provinces",
+      "ancreFiche": ":~:text=nouveau%20sch%C3%A9ma%20institutionnel%20%C3%A0%20trois%20niveaux",
+      "fragment": ":~:text=nouveau%20sch%C3%A9ma%20institutionnel%20%C3%A0%20trois%20niveaux",
+      "empreinte": "6ce8af54c070132c7d328db96a0ff696e95a39887182203aa586255fed0f9a73",
+      "termes": ["institutionnel", "niveaux", "nouveau", "schéma", "trois"]
+    },
+    {
+      "fiche": "lisnard-partager-recettes-fiscales-nationales-provinces",
+      "version": 1,
+      "repere": "Organisation territoriale · Ressources",
+      "ancreFiche": ":~:text=la%20voie%20du%20partage%20de%20recettes%20fiscales%20nationales",
+      "fragment": ":~:text=la%20voie%20du%20partage%20de%20recettes%20fiscales%20nationales",
+      "empreinte": "52822e237d769f995b0a2985911fbf001ba4046330fe8806bb8c182988b1b3aa",
+      "termes": [
+        "celui",
+        "compétences",
+        "etat",
+        "fiscales",
+        "induit",
+        "nationales",
+        "partage",
+        "recettes",
+        "ressources",
+        "sera",
+        "transfert",
+        "voie",
+        "étudiée"
+      ]
+    },
+    {
+      "fiche": "lisnard-ne-renforcer-evaluer-francais-maths-langue",
+      "version": 1,
+      "repere": "La révolution de l’école, passage sur les manuels et les évaluations individuelles",
+      "ancreFiche": "",
+      "fragment": "section-1",
+      "empreinte": "f19fd5883ae8915c51257340965501fed27715cd369013fb2cef7f8345dd763f",
+      "termes": ["français", "langue", "mathématiques", "étrangère"]
+    },
+    {
+      "fiche": "lisnard-ne-education-culture-repertoire-grandes-oeuvres",
+      "version": 1,
+      "repere": "La révolution de l’école, passage sur les apprentissages culturels",
+      "ancreFiche": "",
+      "fragment": "section-1",
+      "empreinte": "49efbc557f693cd21421289c794f6d4656837453e9b24ca8b137e9289381d1e5",
+      "termes": ["long", "scolarité", "tout"]
+    },
+    {
+      "fiche": "lisnard-ne-programme-international-fixation-carbone",
+      "version": 1,
+      "repere": "Multiplier les initiatives et bonnes pratiques, dernier paragraphe",
+      "ancreFiche": "",
+      "fragment": "section-3",
+      "empreinte": "e9305baa69422ca43e55309f6482d4bf1a35d2cb7ad9afed93c42b2a098b859e",
+      "termes": ["carbone", "fixation", "international", "programme"]
+    },
+    {
+      "fiche": "lisnard-ne-developper-equipements-hydrogene-methanol",
+      "version": 1,
+      "repere": "Vers le zéro pollution, premier paragraphe sur les filières industrielles",
+      "ancreFiche": "",
+      "fragment": "section-3",
+      "empreinte": "08df01f28652812ba34a0c3a9a5e9088d15adcb6b38fb07f8301356c6c76d7d6",
+      "termes": ["combustible", "méthanol", "piles"]
+    }
+  ]
+}

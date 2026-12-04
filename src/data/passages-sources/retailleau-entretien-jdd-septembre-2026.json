@@ -1,0 +1,46 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://republicains.fr/actualites/2026/09/12/les-pressions-ne-marchent-pas-avec-moi-rien-ne-marretera/",
+  "sha256Original": "77f689417e8a705a629a603a15ad6ed619f74a91f4b939d0b37d2afcf839d279",
+  "passages": [
+    {
+      "texte": "réévaluer le barème kilométrique",
+      "repere": "Réponse sur le pouvoir d’achat, paragraphe sur l’énergie et la voiture.",
+      "fragment": ":~:text=r%C3%A9%C3%A9valuer%20le%20bar%C3%A8me%20kilom%C3%A9trique"
+    },
+    {
+      "texte": "les compétitions sportives, lors des sorties scolaires, à l’université publique",
+      "repere": "Réponse à la question sur l’interdiction du voile.",
+      "fragment": ":~:text=les%20comp%C3%A9titions%20sportives%2C%20lors%20des%20sorties%20scolaires%2C%20%C3%A0%20l%E2%80%99universit%C3%A9%20publique"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "retailleau-2026-revaloriser-bareme-kilometrique",
+      "version": 1,
+      "repere": "Réponse sur le pouvoir d’achat, paragraphe sur l’énergie et la voiture.",
+      "ancreFiche": ":~:text=r%C3%A9%C3%A9valuer%20le%20bar%C3%A8me%20kilom%C3%A9trique",
+      "fragment": ":~:text=r%C3%A9%C3%A9valuer%20le%20bar%C3%A8me%20kilom%C3%A9trique",
+      "empreinte": "fdf286c0d37f9861c3ec6b0f8967e4ce4f3797a5e7947d214df4e99165b68ee0",
+      "termes": ["barème", "kilométrique", "réévaluer"]
+    },
+    {
+      "fiche": "retailleau-2026-voile-competitions-sorties-universites",
+      "version": 1,
+      "repere": "Réponse à la question sur l’interdiction du voile.",
+      "ancreFiche": ":~:text=les%20comp%C3%A9titions%20sportives%2C%20lors%20des%20sorties%20scolaires%2C%20%C3%A0%20l%E2%80%99universit%C3%A9%20publique",
+      "fragment": ":~:text=les%20comp%C3%A9titions%20sportives%2C%20lors%20des%20sorties%20scolaires%2C%20%C3%A0%20l%E2%80%99universit%C3%A9%20publique",
+      "empreinte": "75156a06524a2b469da447c3e62436dee5aba3ea5b83a31231fe8ec3aeeaf00c",
+      "termes": [
+        "compétitions",
+        "lors",
+        "publique",
+        "scolaires",
+        "sorties",
+        "sportives",
+        "université"
+      ]
+    }
+  ]
+}

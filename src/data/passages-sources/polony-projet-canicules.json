@@ -1,0 +1,45 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.npolony.fr/projet/canicules",
+  "sha256Original": "fe7c2b36467866d8a89975afa7de75bf863ebc7dcf3973386c7679c13181a80e",
+  "passages": [
+    {
+      "texte": "« Les priorités absolues de ce grand plan national »",
+      "repere": "Protéger les bâtiments, équiper et commencer par les plus exposés · vidéo de 3:30 à 4:24",
+      "fragment": ":~:text=Les%20priorit%C3%A9s%20absolues%20de%20ce%20grand%20plan%20national"
+    },
+    {
+      "texte": "« L’adaptation climatique doit devenir un levier de réindustrialisation.",
+      "repere": "Produire · investissements étrangers · vidéo à 3:09",
+      "fragment": ":~:text=L%E2%80%99adaptation%20climatique%20doit%20devenir%20un%20levier%20de%20r%C3%A9industrialisation."
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "polony-projet-adapter-batiments-chaleur-pompes-reversibles",
+      "version": 1,
+      "repere": "Protéger les bâtiments, équiper et commencer par les plus exposés · vidéo de 3:30 à 4:24",
+      "ancreFiche": ":~:text=Les%20priorit%C3%A9s%20absolues%20de%20ce%20grand%20plan%20national",
+      "fragment": ":~:text=Les%20priorit%C3%A9s%20absolues%20de%20ce%20grand%20plan%20national",
+      "empreinte": "0de8c789c2386a8c51a0b19ac086d2994dd979dace96c6b8f969db302883f0aa",
+      "termes": ["absolues", "grand", "national", "plan", "priorités"]
+    },
+    {
+      "fiche": "polony-projet-conditionner-investissements-etrangers-adaptation-climatique",
+      "version": 1,
+      "repere": "Produire · investissements étrangers · vidéo à 3:09",
+      "ancreFiche": ":~:text=L%E2%80%99adaptation%20climatique%20doit%20devenir%20un%20levier%20de%20r%C3%A9industrialisation.",
+      "fragment": ":~:text=L%E2%80%99adaptation%20climatique%20doit%20devenir%20un%20levier%20de%20r%C3%A9industrialisation.",
+      "empreinte": "4ab677e7849136117a14de1e37a2235381ed2a5e3df250f4ba48304aed152a12",
+      "termes": [
+        "adaptation",
+        "climatique",
+        "devenir",
+        "doit",
+        "levier",
+        "réindustrialisation"
+      ]
+    }
+  ]
+}

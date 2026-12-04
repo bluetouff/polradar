@@ -1,0 +1,94 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.debout-la-france.fr/projet/affaires-europeennes/",
+  "sha256Original": "4bddc4d4e6c0b060115a4690c41f88dadeebf2f94ac4e8b0021f2fb38bde322f",
+  "passages": [
+    {
+      "texte": "Organiser un référendum sur l’appartenance de la France à l’Union européenne.",
+      "repere": "Nos mesures, point 1",
+      "fragment": ":~:text=Organiser%20un%20r%C3%A9f%C3%A9rendum%20sur%20l%E2%80%99appartenance%20de%20la"
+    },
+    {
+      "texte": "Rétablir nos frontières nationales en sortant de l’espace Schengen.",
+      "repere": "Nos mesures, point 2",
+      "fragment": ":~:text=R%C3%A9tablir%20nos%20fronti%C3%A8res%20nationales%20en%20sortant%20de"
+    },
+    {
+      "texte": "Préserver les libertés individuelles fondamentales en annulant",
+      "repere": "Nos mesures, point 8",
+      "fragment": ":~:text=Pr%C3%A9server%20les%20libert%C3%A9s%20individuelles%20fondamentales%20en%20annulant"
+    },
+    {
+      "texte": "Créer une Europe des Nations libres et des coopérations concrètes.",
+      "repere": "Nos mesures, point 9",
+      "fragment": ":~:text=Cr%C3%A9er%20une%20Europe%20des%20Nations%20libres%20et"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "dlf-referendum-appartenance-ue",
+      "version": 1,
+      "repere": "Nos mesures, point 1",
+      "ancreFiche": ":~:text=Organiser%20un%20r%C3%A9f%C3%A9rendum%20sur%20l%E2%80%99appartenance%20de%20la",
+      "fragment": ":~:text=Organiser%20un%20r%C3%A9f%C3%A9rendum%20sur%20l%E2%80%99appartenance%20de%20la",
+      "empreinte": "cdd5db4343da842fe561052d916d384c47de0b3ac4eb7b5d824817f95da2e617",
+      "termes": [
+        "appartenance",
+        "européenne",
+        "france",
+        "organiser",
+        "référendum",
+        "union"
+      ]
+    },
+    {
+      "fiche": "dlf-sortie-espace-schengen",
+      "version": 2,
+      "repere": "Nos mesures, point 2",
+      "ancreFiche": ":~:text=R%C3%A9tablir%20nos%20fronti%C3%A8res%20nationales%20en%20sortant%20de",
+      "fragment": ":~:text=R%C3%A9tablir%20nos%20fronti%C3%A8res%20nationales%20en%20sortant%20de",
+      "empreinte": "fc5db23071dad965e6686f573662e1cc44f8b38ee3a08960b82205dc93034e21",
+      "termes": [
+        "espace",
+        "frontières",
+        "nationales",
+        "nos",
+        "rétablir",
+        "schengen",
+        "sortant"
+      ]
+    },
+    {
+      "fiche": "dlf-retrait-dispositifs-surveillance-ue",
+      "version": 1,
+      "repere": "Nos mesures, point 8",
+      "ancreFiche": ":~:text=Pr%C3%A9server%20les%20libert%C3%A9s%20individuelles%20fondamentales%20en%20annulant",
+      "fragment": ":~:text=Pr%C3%A9server%20les%20libert%C3%A9s%20individuelles%20fondamentales%20en%20annulant",
+      "empreinte": "bd2040ecc89cbae8080bb0207304d04b7afe5f7f9087ae6b29de5b1054997871",
+      "termes": [
+        "annulant",
+        "fondamentales",
+        "individuelles",
+        "libertés",
+        "préserver"
+      ]
+    },
+    {
+      "fiche": "dlf-cooperation-europe-nations",
+      "version": 1,
+      "repere": "Nos mesures, point 9",
+      "ancreFiche": ":~:text=Cr%C3%A9er%20une%20Europe%20des%20Nations%20libres%20et",
+      "fragment": ":~:text=Cr%C3%A9er%20une%20Europe%20des%20Nations%20libres%20et",
+      "empreinte": "8023698c91afaa8a65d2010e5edcafe696b7eab342b15b9a009abb839ca65a40",
+      "termes": [
+        "concrètes",
+        "coopérations",
+        "créer",
+        "europe",
+        "libres",
+        "nations"
+      ]
+    }
+  ]
+}

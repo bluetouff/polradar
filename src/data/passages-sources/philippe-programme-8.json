@@ -1,0 +1,100 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.edouardphilippe.fr/programme/handicap",
+  "sha256Original": "cbcf689d8ab52201023d069f27f9ea163416cf566db5e9f6e1be612a4c512990",
+  "passages": [
+    {
+      "texte": "une première réponse de la MDPH sous deux mois, puis une décision définitive sous trois mois",
+      "repere": "Question sur le délai de réponse de la MDPH, première phrase, délais et exception",
+      "fragment": ":~:text=une%20premi%C3%A8re%20r%C3%A9ponse%20de%20la%20MDPH%20sous%20deux%20mois%2C%20puis%20une%20d%C3%A9cision%20d%C3%A9finitive%20sous%20trois%20mois"
+    },
+    {
+      "texte": "Les personnes handicapées qui reprennent un emploi pourront-elles garder leur AAH ?",
+      "repere": "Rubrique « Handicap », question « Les personnes handicapées qui reprennent un emploi pourront-elles garder leur AAH ? ».",
+      "fragment": "les-personnes-handicapees-qui-reprennent-un-emploi-pourront"
+    },
+    {
+      "texte": "Édouard Philippe veut une loi sur l’école inclusive pour organiser enfin la continuité entre l’école et le secteur médico-social.",
+      "repere": "Handicap · loi sur l’école inclusive",
+      "fragment": ":~:text=organiser%20enfin%20la%20continuit%C3%A9%20entre%20l%E2%80%99%C3%A9cole%20et%20le%20secteur%20m%C3%A9dico%2Dsocial"
+    },
+    {
+      "texte": "créer des solutions nouvelles",
+      "repere": "Questions-réponses, « Qu’est-ce que la “solution d’accompagnement pour chacun” proposée par Édouard Philippe ? ».",
+      "fragment": ":~:text=cr%C3%A9er%20des%20solutions%20nouvelles"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "philippe-fixer-des-delais-de-reponse-aux-maisons-departementales-du-handicap",
+      "version": 3,
+      "repere": "Question sur le délai de réponse de la MDPH, première phrase, délais et exception",
+      "ancreFiche": ":~:text=une%20premi%C3%A8re%20r%C3%A9ponse%20de%20la%20MDPH%20sous%20deux%20mois%2C%20puis%20une%20d%C3%A9cision%20d%C3%A9finitive%20sous%20trois%20mois",
+      "fragment": ":~:text=une%20premi%C3%A8re%20r%C3%A9ponse%20de%20la%20MDPH%20sous%20deux%20mois%2C%20puis%20une%20d%C3%A9cision%20d%C3%A9finitive%20sous%20trois%20mois",
+      "empreinte": "696857452e395515f677f48ace9e28290352e1e1c47315691026badc35dd6183",
+      "termes": [
+        "deux",
+        "décision",
+        "définitive",
+        "mdph",
+        "mois",
+        "première",
+        "puis",
+        "réponse",
+        "sous",
+        "trois"
+      ]
+    },
+    {
+      "fiche": "philippe-cumuler-integralement-aah-et-salaire-pendant-un-an-a-la-reprise-demploi",
+      "version": 3,
+      "repere": "Rubrique « Handicap », question « Les personnes handicapées qui reprennent un emploi pourront-elles garder leur AAH ? ».",
+      "ancreFiche": "",
+      "fragment": "les-personnes-handicapees-qui-reprennent-un-emploi-pourront",
+      "empreinte": "6f3a237db94ff05b27a856fd8504d6d60ce846cb5f558fad5afdb77d13c1c15e",
+      "termes": [
+        "aah",
+        "emploi",
+        "garder",
+        "handicapées",
+        "personnes",
+        "pourront",
+        "qui",
+        "reprennent"
+      ]
+    },
+    {
+      "fiche": "philippe-loi-ecole-inclusive-coordonner-medico-social",
+      "version": 1,
+      "repere": "Handicap · loi sur l’école inclusive",
+      "ancreFiche": ":~:text=organiser%20enfin%20la%20continuit%C3%A9%20entre%20l%E2%80%99%C3%A9cole%20et%20le%20secteur%20m%C3%A9dico%2Dsocial",
+      "fragment": ":~:text=organiser%20enfin%20la%20continuit%C3%A9%20entre%20l%E2%80%99%C3%A9cole%20et%20le%20secteur%20m%C3%A9dico%2Dsocial",
+      "empreinte": "babaff9ce91623cbc951dfa64caa0a97a6a74ba9feb32e2be71ea7a7fa9028f4",
+      "termes": [
+        "continuité",
+        "enfin",
+        "entre",
+        "inclusive",
+        "loi",
+        "médico",
+        "organiser",
+        "philippe",
+        "secteur",
+        "social",
+        "veut",
+        "école",
+        "édouard"
+      ]
+    },
+    {
+      "fiche": "philippe-garantir-accompagnement-handicap-proximite-tous-ages",
+      "version": 1,
+      "repere": "Questions-réponses, « Qu’est-ce que la “solution d’accompagnement pour chacun” proposée par Édouard Philippe ? ».",
+      "ancreFiche": ":~:text=cr%C3%A9er%20des%20solutions%20nouvelles",
+      "fragment": ":~:text=cr%C3%A9er%20des%20solutions%20nouvelles",
+      "empreinte": "b9f41db1b1e69afb8cb3933bf91045c14320eef4e615953b81e3b982b9edcca1",
+      "termes": ["créer", "nouvelles", "solutions"]
+    }
+  ]
+}

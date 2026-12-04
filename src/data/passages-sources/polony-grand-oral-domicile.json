@@ -1,0 +1,163 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.fesp.fr/natacha-polony-a-la-fesp-un-credit-dimpot-a-70-pour-les-services-essentiels-et-un-pacte-pour-la-dignite/",
+  "sha256Original": "625d3562bbb2b1ff8e8e01eb9e0523f6387eab18ccec8cd1d26e3ce001058b53",
+  "passages": [
+    {
+      "texte": "Sa proposition repose sur une modulation des taux :",
+      "repere": "Crédit d’impôt · Taux selon les activités",
+      "fragment": ":~:text=Sa%20proposition%20repose%20sur%20une%20modulation%20des%20taux"
+    },
+    {
+      "texte": "Développer les solutions de maintien à domicile et adapter les logements au vieillissement.",
+      "repere": "Vieillissement · Adaptation des logements",
+      "fragment": ":~:text=adapter%20les%20logements%20au%20vieillissement"
+    },
+    {
+      "texte": "Encourager les formes d’habitat partagé ou regroupé permettant de mutualiser les interventions.",
+      "repere": "Vieillissement · Habitat partagé",
+      "fragment": ":~:text=formes%20d%E2%80%99habitat%20partag%C3%A9%20ou%20regroup%C3%A9"
+    },
+    {
+      "texte": "Renforcer le soutien aux aidants familiaux, notamment grâce à des solutions de répit.",
+      "repere": "Vieillissement · Aidants familiaux",
+      "fragment": ":~:text=Renforcer%20le%20soutien%20aux%20aidants%20familiaux"
+    },
+    {
+      "texte": "en passant de 25 à 30 euros",
+      "repere": "Métiers de l’aide · Tarif horaire",
+      "fragment": ":~:text=en%20passant%20de%2025%20%C3%A0%2030%20euros"
+    },
+    {
+      "texte": "La réduction du temps partiel subi grâce à la mutualisation des interventions.",
+      "repere": "Métiers de l’aide · Temps partiel subi",
+      "fragment": ":~:text=La%20r%C3%A9duction%20du%20temps%20partiel%20subi%20gr%C3%A2ce%20%C3%A0%20la%20mutualisation%20des%20interventions"
+    },
+    {
+      "texte": "Le développement de la formation continue et de la validation des acquis de l’expérience.",
+      "repere": "Métiers de l’aide · Qualifications",
+      "fragment": ":~:text=Le%20d%C3%A9veloppement%20de%20la%20formation%20continue%20et%20de%20la%20validation%20des%20acquis"
+    },
+    {
+      "texte": "la mise en place d’aides spécifiques pour ces familles",
+      "repere": "Petite enfance · Familles monoparentales",
+      "fragment": ":~:text=la%20mise%20en%20place%20d%E2%80%99aides%20sp%C3%A9cifiques%20pour%20ces%20familles"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "polony-credit-impot-domicile-taux-modules",
+      "version": 2,
+      "repere": "Crédit d’impôt · Taux selon les activités",
+      "ancreFiche": ":~:text=Sa%20proposition%20repose%20sur%20une%20modulation%20des%20taux",
+      "fragment": ":~:text=Sa%20proposition%20repose%20sur%20une%20modulation%20des%20taux",
+      "empreinte": "68051b4c8057d8729e01ce3f2f4a51d517e7cafcba1c52c33e670d94f68a1ca2",
+      "termes": ["modulation", "proposition", "repose", "taux"]
+    },
+    {
+      "fiche": "polony-adapter-logements-vieillissement-maintien-domicile",
+      "version": 1,
+      "repere": "Vieillissement · Adaptation des logements",
+      "ancreFiche": ":~:text=adapter%20les%20logements%20au%20vieillissement",
+      "fragment": ":~:text=adapter%20les%20logements%20au%20vieillissement",
+      "empreinte": "2d8eefa6fd6ab392c2b648eb1a36d4b3e30f10a6d998e7efb433556cf454147c",
+      "termes": [
+        "adapter",
+        "domicile",
+        "développer",
+        "logements",
+        "maintien",
+        "solutions",
+        "vieillissement"
+      ]
+    },
+    {
+      "fiche": "polony-habitat-partage-personnes-agees",
+      "version": 1,
+      "repere": "Vieillissement · Habitat partagé",
+      "ancreFiche": ":~:text=formes%20d%E2%80%99habitat%20partag%C3%A9%20ou%20regroup%C3%A9",
+      "fragment": ":~:text=formes%20d%E2%80%99habitat%20partag%C3%A9%20ou%20regroup%C3%A9",
+      "empreinte": "15d008b396766ee031f03b013e18f19781ebbad201980d76eac0f5839a3cac2e",
+      "termes": [
+        "encourager",
+        "formes",
+        "habitat",
+        "interventions",
+        "mutualiser",
+        "partagé",
+        "permettant",
+        "regroupé"
+      ]
+    },
+    {
+      "fiche": "polony-repit-pour-aidants-familiaux",
+      "version": 2,
+      "repere": "Vieillissement · Aidants familiaux",
+      "ancreFiche": ":~:text=Renforcer%20le%20soutien%20aux%20aidants%20familiaux",
+      "fragment": ":~:text=Renforcer%20le%20soutien%20aux%20aidants%20familiaux",
+      "empreinte": "97df9a2b7017bd9bd79023cf3b016ac9a3726a96ad604f2e7d25132dee5d5aa1",
+      "termes": [
+        "aidants",
+        "familiaux",
+        "grâce",
+        "notamment",
+        "renforcer",
+        "répit",
+        "solutions",
+        "soutien"
+      ]
+    },
+    {
+      "fiche": "polony-tarif-reference-aide-domicile-30-euros",
+      "version": 1,
+      "repere": "Métiers de l’aide · Tarif horaire",
+      "ancreFiche": ":~:text=en%20passant%20de%2025%20%C3%A0%2030%20euros",
+      "fragment": ":~:text=en%20passant%20de%2025%20%C3%A0%2030%20euros",
+      "empreinte": "0dbc1a3ad3e60d19b5fe32d6e4a2fbd229d156cdd7c9c18ee8ba1838cad1f28e",
+      "termes": ["euros", "passant"]
+    },
+    {
+      "fiche": "polony-mutualiser-interventions-aide-a-domicile",
+      "version": 1,
+      "repere": "Métiers de l’aide · Temps partiel subi",
+      "ancreFiche": ":~:text=La%20r%C3%A9duction%20du%20temps%20partiel%20subi%20gr%C3%A2ce%20%C3%A0%20la%20mutualisation%20des%20interventions",
+      "fragment": ":~:text=La%20r%C3%A9duction%20du%20temps%20partiel%20subi%20gr%C3%A2ce%20%C3%A0%20la%20mutualisation%20des%20interventions",
+      "empreinte": "e6d8152b14b7f9c3ff7abc4f24e8e9a6de64f23342f062e546a12885e7bfd01f",
+      "termes": [
+        "grâce",
+        "interventions",
+        "mutualisation",
+        "partiel",
+        "réduction",
+        "subi",
+        "temps"
+      ]
+    },
+    {
+      "fiche": "polony-validation-acquis-aide-a-domicile",
+      "version": 1,
+      "repere": "Métiers de l’aide · Qualifications",
+      "ancreFiche": ":~:text=Le%20d%C3%A9veloppement%20de%20la%20formation%20continue%20et%20de%20la%20validation%20des%20acquis",
+      "fragment": ":~:text=Le%20d%C3%A9veloppement%20de%20la%20formation%20continue%20et%20de%20la%20validation%20des%20acquis",
+      "empreinte": "3cf9f558861e9a7c113522c4740b1565b54495e2cbbd54690bc413f714831fc3",
+      "termes": [
+        "acquis",
+        "continue",
+        "développement",
+        "expérience",
+        "formation",
+        "validation"
+      ]
+    },
+    {
+      "fiche": "polony-aides-garde-enfants-familles-monoparentales",
+      "version": 1,
+      "repere": "Petite enfance · Familles monoparentales",
+      "ancreFiche": ":~:text=la%20mise%20en%20place%20d%E2%80%99aides%20sp%C3%A9cifiques%20pour%20ces%20familles",
+      "fragment": ":~:text=la%20mise%20en%20place%20d%E2%80%99aides%20sp%C3%A9cifiques%20pour%20ces%20familles",
+      "empreinte": "4fdd2aed9ac3973a8c5bb403a5b482c9094bdc822a41f041073e4a7c2712fcff",
+      "termes": ["aides", "familles", "mise", "place", "spécifiques"]
+    }
+  ]
+}

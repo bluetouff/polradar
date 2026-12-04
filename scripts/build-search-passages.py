@@ -188,6 +188,39 @@ def encoded(value):
     return (json.dumps(value, ensure_ascii=False, separators=(',', ':')) + '\n').encode()
 
 
+def measure_passages(corpus, sources, verified, emit):
+    """Keep the original quotation separate from the fiche's editorial locator."""
+    versions = {(v['measureId'], v['number']): v['id'] for v in corpus['versions']}
+    linked, count = set(), 0
+    for measure in corpus['measures']:
+        mid, revision = measure['id'], measure['revision']
+        version = versions[(mid, revision)]
+        parent = 'mesure-' + mid
+        url = 'https://polradar.fr/mesures/' + mid + '/#version-' + str(revision)
+        archived = measure['scope'] == 'archive'
+        for pos, ref in enumerate(measure['sourceRefs']):
+            sid, locator, anchor = ref['sourceId'], ref['locator'], ref.get('fragment') or ''
+            source = sources[sid]
+            source_url = source['url'].split('#')[0] + '#' + anchor if anchor else source['url']
+            binding = dict(source=sid, version=version, position=pos)
+            resolved = verified.get((sid, mid, revision, locator, anchor))
+            if resolved:
+                passage, found = resolved
+                if found['fragment']:
+                    source_url = source['url'].split('#')[0] + '#' + found['fragment']
+                if passage:
+                    emit(parent, 'citation-originale', passage['texte'], locator, source_url,
+                         source['title'], archived, binding=binding)
+                binding = {**binding, 'termes': found['termes']}
+            # Older clients already understand this row as editorial text on
+            # Polradar. New clients use the binding for the original document.
+            emit(parent, 'texte-editorial', locator, locator, url, measure['title'], archived,
+                 refs=[{'document': source['title'], 'url': source_url}], binding=binding)
+            linked.add(sid)
+            count += 1
+    return len(linked), count
+
+
 def build(site, data):
     catalogue = json.loads((site / 'api/recherche.json').read_bytes())
     documents = {row['id']: row for row in catalogue}
@@ -203,15 +236,19 @@ def build(site, data):
             shards.append(digest)
             buffer.clear()
 
-    def emit(parent, nature, text, locator, url, document, archive=False, refs=()):
-        key = (parent, nature, locator, text, url, archive, tuple((r['url'], r['document']) for r in refs))
+    def emit(parent, nature, text, locator, url, document, archive=False, refs=(), binding=None):
+        key = (parent, nature, locator, text, url, archive, tuple((r['url'], r['document']) for r in refs),
+               (binding['source'],binding['version'],binding['position']) if binding else None)
         if key in seen:
             return
         if parent not in documents or not text.strip() or not document.strip() or not locator.strip():
             raise ValueError(f'Passage incomplet pour {parent}')
         if not public_url(url):
             raise ValueError(f'Lien de passage invalide pour {parent}')
-        line = encoded(dict(parent=parent, nature=nature, texte=text, repere=locator, url=url, document=document, archive=archive, references=refs))
+        record = dict(parent=parent, nature=nature, texte=text, repere=locator, url=url, document=document, archive=archive, references=refs)
+        if binding:
+            record['rattachement'] = binding
+        line = encoded(record)
         if len(line) > 48 * 1024:
             raise ValueError(f'Passage trop long pour être restitué intégralement : {parent}')
         if len(buffer) + len(line) > SHARD_BYTES:
@@ -251,10 +288,18 @@ def build(site, data):
             for key in by_url.get(ref['url'].split('#')[0], []):
                 emit('source-' + key, 'citation-originale', row['quote'], locator, ref['url'], ref['title'])
                 originals.add(key)
+    verified = {}
     for file in sorted((data / 'passages-sources').glob('*.json')):
         key = file.stem
-        source = sources[key]
         record = json.loads(file.read_bytes())
+        automatic = record.get('origine') == 'collecte-verifiee'
+        source = sources.get(key)
+        if automatic and (not source or record.get('urlOriginal') != source['url'].split('#')[0]):
+            continue  # The registered URL changed; an old capture cannot follow it.
+        if not source:
+            raise ValueError(f'Source de transcription inconnue : {key}')
+        if automatic and not re.fullmatch(r'[a-f0-9]{64}',record.get('sha256Original','')):
+            raise ValueError(f'Empreinte de la pièce absente : {key}')
         level = record['couverture']
         if level not in ('extraits', 'texte-integral') or not isinstance(record['passages'], list) or not record['passages']:
             raise ValueError(f'Couverture de transcription invalide : {key}')
@@ -270,9 +315,24 @@ def build(site, data):
                 url += '#' + passage['fragment']
             emit('source-' + key, 'citation-originale', passage['texte'], passage['repere'], url, source['title'], source['kind'] == 'archive')
             originals.add(key)
+        if automatic:
+            by_hash = {hashlib.sha256(p['texte'].encode()).hexdigest():p for p in record['passages']}
+            for binding in record['rattachements']:
+                fingerprint = binding['empreinte']
+                terms = binding['termes']
+                if (not re.fullmatch(r'[a-f0-9]{64}',fingerprint) or type(binding['version']) is not int
+                        or not isinstance(terms,list) or len(terms)>24 or any(not isinstance(t,str) or not t.isalnum() or len(t)>100 for t in terms)):
+                    raise ValueError(f'Rattachement de passage invalide : {key}')
+                lookup = (key,binding['fiche'],binding['version'],binding['repere'],binding['ancreFiche'])
+                verified[lookup] = (by_hash.get(fingerprint),binding)
+    if any(row['type']=='mesure' for row in catalogue):
+        corpus = json.loads((site / 'api/corpus.json').read_bytes())
+        linked, locators = measure_passages(corpus, sources, verified, emit)
+    else:
+        linked, locators = 0, 0
     flush()
     manifest = encoded(dict(version=1, lots=shards, passages=len(seen), textesIntegraux=full, sourcesAvecExtrait=len(originals) - len(full),
-                            sourcesNoticeSeule=len(sources) - len(originals)))
+                            sourcesNoticeSeule=len(sources) - len(originals), sourcesAvecRepereDeFiche=linked, reperesDeFiches=locators))
     (destination / 'catalogue.json').write_bytes(manifest)
     return hashlib.sha256(manifest).hexdigest()
 

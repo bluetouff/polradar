@@ -1,0 +1,65 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://parti-equinoxe.fr/programme-2027/prevenir-plutot-que-guerir/",
+  "sha256Original": "894f9e2ae68bcc7401a6316a82b8349f5bdedae82770f4122a05231ad62a8d72",
+  "passages": [
+    {
+      "texte": "formés et rémunérés pour cela",
+      "repere": "« Nos propositions », formation et rémunération de la prévention dans les pratiques soignantes.",
+      "fragment": ":~:text=form%C3%A9s%20et%20r%C3%A9mun%C3%A9r%C3%A9s%20pour%20cela"
+    },
+    {
+      "texte": "le message de santé publique associé à l’alcool",
+      "repere": "« Nos propositions », message de santé publique sur l’alcool.",
+      "fragment": ":~:text=le%20message%20de%20sant%C3%A9%20publique%20associ%C3%A9%20%C3%A0%20l%E2%80%99alcool"
+    },
+    {
+      "texte": "La mobilité quotidienne est intégrée à l’école maternelle et primaire, les enfants ne passent plus la quasi-totalité de leur journée assis.",
+      "repere": "« Nos propositions », activité quotidienne à l’école maternelle et élémentaire.",
+      "fragment": ":~:text=La%20mobilit%C3%A9%20quotidienne%20est%20int%C3%A9gr%C3%A9e%20%C3%A0%20l%E2%80%99%C3%A9cole%20maternelle"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "equinoxe-detail-prevention-remuneration-professionnels",
+      "version": 1,
+      "repere": "« Nos propositions », formation et rémunération de la prévention dans les pratiques soignantes.",
+      "ancreFiche": ":~:text=form%C3%A9s%20et%20r%C3%A9mun%C3%A9r%C3%A9s%20pour%20cela",
+      "fragment": ":~:text=form%C3%A9s%20et%20r%C3%A9mun%C3%A9r%C3%A9s%20pour%20cela",
+      "empreinte": "173d45c6c115cf5cfd23a3972c1749bf2495635c3d0043655ae863889d73f085",
+      "termes": ["cela", "formés", "rémunérés"]
+    },
+    {
+      "fiche": "equinoxe-detail-message-risque-alcool",
+      "version": 1,
+      "repere": "« Nos propositions », message de santé publique sur l’alcool.",
+      "ancreFiche": ":~:text=le%20message%20de%20sant%C3%A9%20publique%20associ%C3%A9%20%C3%A0%20l%E2%80%99alcool",
+      "fragment": ":~:text=le%20message%20de%20sant%C3%A9%20publique%20associ%C3%A9%20%C3%A0%20l%E2%80%99alcool",
+      "empreinte": "ee79ad017e9b24089f2aac37f0f4096bab53b3b905ea49d2f1189fffa112a02c",
+      "termes": ["alcool", "associé", "message", "publique", "santé"]
+    },
+    {
+      "fiche": "equinoxe-detail-mobilite-quotidienne-primaire",
+      "version": 1,
+      "repere": "« Nos propositions », activité quotidienne à l’école maternelle et élémentaire.",
+      "ancreFiche": ":~:text=La%20mobilit%C3%A9%20quotidienne%20est%20int%C3%A9gr%C3%A9e%20%C3%A0%20l%E2%80%99%C3%A9cole%20maternelle",
+      "fragment": ":~:text=La%20mobilit%C3%A9%20quotidienne%20est%20int%C3%A9gr%C3%A9e%20%C3%A0%20l%E2%80%99%C3%A9cole%20maternelle",
+      "empreinte": "a63e2854e81538e8a824ff035165e76b28202e8c4cd470fa0948b089cebf81ed",
+      "termes": [
+        "assis",
+        "enfants",
+        "intégrée",
+        "journée",
+        "maternelle",
+        "mobilité",
+        "passent",
+        "primaire",
+        "quasi",
+        "quotidienne",
+        "totalité",
+        "école"
+      ]
+    }
+  ]
+}

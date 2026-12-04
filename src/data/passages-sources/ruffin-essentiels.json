@@ -1,0 +1,49 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://nouspresident.fr/statut-travailleurs-essentiels/",
+  "sha256Original": "e2817378d6ab1b326eeb155118608f737b15018c27fe0f3cc9ca1c7694b88f27",
+  "passages": [
+    {
+      "texte": "Proposition 1 : indexer les salaires sur l’inflation",
+      "repere": "Salaires : proposition 1",
+      "fragment": ":~:text=Proposition%201%20%3A%20indexer%20les%20salaires%20sur%20l%E2%80%99inflation"
+    },
+    {
+      "texte": "Proposition 1 : lutter contre les horaires atypiques en rémunérant double les heures avant 8 h et après 18 h",
+      "repere": "Horaires, proposition 1 sur la rémunération des heures atypiques.",
+      "fragment": ":~:text=lutter%20contre%20les%20horaires%20atypiques%20en%20r%C3%A9mun%C3%A9rant%20double"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "ruffin-travail-indexation",
+      "version": 1,
+      "repere": "Salaires : proposition 1",
+      "ancreFiche": "",
+      "fragment": ":~:text=Proposition%201%20%3A%20indexer%20les%20salaires%20sur%20l%E2%80%99inflation",
+      "empreinte": "38eaf3bc235c01744b952cb44a69a186941e8533effc9d93c1de4a06cae22c67",
+      "termes": ["indexer", "inflation", "proposition", "salaires"]
+    },
+    {
+      "fiche": "ruffin-travail-horaires-atypiques",
+      "version": 2,
+      "repere": "Horaires, proposition 1 sur la rémunération des heures atypiques.",
+      "ancreFiche": ":~:text=lutter%20contre%20les%20horaires%20atypiques%20en%20r%C3%A9mun%C3%A9rant%20double",
+      "fragment": ":~:text=lutter%20contre%20les%20horaires%20atypiques%20en%20r%C3%A9mun%C3%A9rant%20double",
+      "empreinte": "503f356148f0a2c71388a7b31aa06b5369a4770f4a15173bb55092f08dab82c1",
+      "termes": [
+        "après",
+        "atypiques",
+        "avant",
+        "contre",
+        "double",
+        "heures",
+        "horaires",
+        "lutter",
+        "proposition",
+        "rémunérant"
+      ]
+    }
+  ]
+}

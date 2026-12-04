@@ -1,0 +1,46 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://npa-revolutionnaires.org/wp-content/uploads/2026/09/260919_4p-campagne-A4.pdf",
+  "sha256Original": "2ee56502dbba87b73784b7b01a351f1a375e8e9d63aa09bc956db861c290edbb",
+  "passages": [
+    {
+      "texte": "Pour vivre et non survivre : Augmenter les salaires et les indexer sur les prix !",
+      "repere": "PDF, page 2, salaires",
+      "fragment": "page=2"
+    },
+    {
+      "texte": "temps de travail sans perte de salaire",
+      "repere": "PDF, page 2, licenciements et embauches",
+      "fragment": "page=2"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "labib-travail-salaires",
+      "version": 1,
+      "repere": "PDF, page 2, salaires",
+      "ancreFiche": "",
+      "fragment": "page=2",
+      "empreinte": "2b86f3fbf440bb099c70870256154ef205f1e3a105f9076047cccd3427f3d0f6",
+      "termes": [
+        "augmenter",
+        "indexer",
+        "non",
+        "prix",
+        "salaires",
+        "survivre",
+        "vivre"
+      ]
+    },
+    {
+      "fiche": "labib-travail-temps",
+      "version": 2,
+      "repere": "PDF, page 2, licenciements et embauches",
+      "ancreFiche": "",
+      "fragment": "page=2",
+      "empreinte": "0582ca1a91c93683f0fe82cc331ddaf35e30009cc59b247affb0db8942e30ea5",
+      "termes": ["perte", "salaire", "sans", "temps", "travail"]
+    }
+  ]
+}

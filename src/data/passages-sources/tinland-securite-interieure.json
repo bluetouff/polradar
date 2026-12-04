@@ -1,0 +1,52 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.sergetinland2027.fr/securite-interieure/",
+  "sha256Original": "f696abfc24c6bdd18d0142449b5fdcc7a8d244ae1be49d5902738c3f600a247e",
+  "passages": [
+    {
+      "texte": "Arrêt total des interventions de guerre et d’ingérences dans des conflits qui sont uniquement dans un cadre économique et non humanitaire !",
+      "repere": "Sécurité intérieure et lutte contre le terrorisme · passage sur « retirer les troupes françaises des théâtres de guerre ».",
+      "fragment": ":~:text=Arr%C3%AAt%20total%20des%20interventions%20de%20guerre"
+    },
+    {
+      "texte": "réfléchir par soi-même",
+      "repere": "Sécurité intérieure et lutte contre le terrorisme · passage sur « sensibiliser les jeunes à l’esprit critique face aux médias ».",
+      "fragment": ":~:text=r%C3%A9fl%C3%A9chir%20par%20soi%2Dm%C3%AAme"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "tinland-retrait-theatres-guerre",
+      "version": 1,
+      "repere": "Sécurité intérieure et lutte contre le terrorisme · passage sur « retirer les troupes françaises des théâtres de guerre ».",
+      "ancreFiche": ":~:text=Arr%C3%AAt%20total%20des%20interventions%20de%20guerre",
+      "fragment": ":~:text=Arr%C3%AAt%20total%20des%20interventions%20de%20guerre",
+      "empreinte": "7e6933f5a07b0f80e2c9f11e07c833b8211577e7ddcbfdc6f8f56fd6b2fe5645",
+      "termes": [
+        "arrêt",
+        "cadre",
+        "conflits",
+        "guerre",
+        "humanitaire",
+        "ingérences",
+        "interventions",
+        "non",
+        "qui",
+        "sont",
+        "total",
+        "uniquement",
+        "économique"
+      ]
+    },
+    {
+      "fiche": "tinland-esprit-critique-medias",
+      "version": 1,
+      "repere": "Sécurité intérieure et lutte contre le terrorisme · passage sur « sensibiliser les jeunes à l’esprit critique face aux médias ».",
+      "ancreFiche": ":~:text=r%C3%A9fl%C3%A9chir%20par%20soi%2Dm%C3%AAme",
+      "fragment": ":~:text=r%C3%A9fl%C3%A9chir%20par%20soi%2Dm%C3%AAme",
+      "empreinte": "95032abc91a37cc3be9d68a55a5b46f2844ff028dee74d2af60ec375e2f47c88",
+      "termes": ["même", "réfléchir", "soi"]
+    }
+  ]
+}

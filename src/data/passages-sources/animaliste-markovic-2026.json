@@ -1,0 +1,52 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://parti-animaliste.fr/news/communique-de-presse/mira-markovic-representera-le-parti-animaliste-a-la-presidentielle",
+  "sha256Original": "ce9a37e02d9fe40b361c6a88c3a81cf6dc81d2525ed554e41780051708426ed7",
+  "passages": [
+    {
+      "texte": "un ministère indépendant de la Condition animale",
+      "repere": "Communiqué de présentation de Mira Markovic, priorités du Parti animaliste",
+      "fragment": ":~:text=un%20minist%C3%A8re%20ind%C3%A9pendant%20de%20la%20Condition%20animale"
+    },
+    {
+      "texte": "la sortie de l’élevage intensif",
+      "repere": "Communiqué de présentation de Mira Markovic, priorités du Parti animaliste",
+      "fragment": ":~:text=la%20sortie%20de%20l%E2%80%99%C3%A9levage%20intensif"
+    },
+    {
+      "texte": "animaux aux plans de secours ORSEC",
+      "repere": "Communiqué de présentation de Mira Markovic, priorités du Parti animaliste",
+      "fragment": ":~:text=animaux%20aux%20plans%20de%20secours%20ORSEC"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "markovic-institutions-ministere-condition-animale",
+      "version": 1,
+      "repere": "Communiqué de présentation de Mira Markovic, priorités du Parti animaliste",
+      "ancreFiche": "",
+      "fragment": ":~:text=un%20minist%C3%A8re%20ind%C3%A9pendant%20de%20la%20Condition%20animale",
+      "empreinte": "c77d1a6f60b6e7bcbb39fad0e8b3c16d42442f8fa9c89868f85c3d32669bf1de",
+      "termes": ["animale", "condition", "indépendant", "ministère"]
+    },
+    {
+      "fiche": "markovic-climat-elevage-intensif",
+      "version": 1,
+      "repere": "Communiqué de présentation de Mira Markovic, priorités du Parti animaliste",
+      "ancreFiche": "",
+      "fragment": ":~:text=la%20sortie%20de%20l%E2%80%99%C3%A9levage%20intensif",
+      "empreinte": "e07177ac1d2d07d4d1428cfa372bfb7199d90e52620b9dfe6a89f58ef15aa5d0",
+      "termes": ["intensif", "sortie", "élevage"]
+    },
+    {
+      "fiche": "markovic-securite-animaux-orsec",
+      "version": 1,
+      "repere": "Communiqué de présentation de Mira Markovic, priorités du Parti animaliste",
+      "ancreFiche": "",
+      "fragment": ":~:text=animaux%20aux%20plans%20de%20secours%20ORSEC",
+      "empreinte": "8df6c139d5710c0eee52d62c30205ca7c12ebe2e4ad5b7961a4dd7e4bdd652fe",
+      "termes": ["animaux", "orsec", "plans", "secours"]
+    }
+  ]
+}

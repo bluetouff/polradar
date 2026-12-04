@@ -1,0 +1,96 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://republicains.fr/actualites/2026/08/09/face-au-rechauffement-climatique-adapter-la-france-plutot-que-punir/",
+  "sha256Original": "7f243b6bc94cce7d52b643b1c02e615806617dfaedca1a90d1fcb167f360ea54",
+  "passages": [
+    {
+      "texte": "réutilisions massivement les eaux usées",
+      "repere": "Paragraphe sur le stockage de l’eau, l’irrigation et les semences.",
+      "fragment": ":~:text=r%C3%A9utilisions%20massivement%20les%20eaux%20us%C3%A9es"
+    },
+    {
+      "texte": "semences qui résistent à la sécheresse",
+      "repere": "Paragraphe sur le stockage de l’eau, l’irrigation et les semences.",
+      "fragment": ":~:text=semences%20qui%20r%C3%A9sistent%20%C3%A0%20la%20s%C3%A9cheresse"
+    },
+    {
+      "texte": "Relançons l’atome et exploitons tout le formidable potentiel de la géothermie.",
+      "repere": "Paragraphe sur le nucléaire, les subventions à l’éolien et la géothermie.",
+      "fragment": ":~:text=formidable%20potentiel%20de%20la%20g%C3%A9othermie"
+    },
+    {
+      "texte": "équiper enfin nos écoles, nos crèches, nos hôpitaux et nos Ehpad",
+      "repere": "Paragraphe sur l’équipement des établissements lors des canicules.",
+      "fragment": ":~:text=%C3%A9quiper%20enfin%20nos%20%C3%A9coles%2C%20nos%20cr%C3%A8ches%2C%20nos%20h%C3%B4pitaux%20et%20nos%20Ehpad"
+    },
+    {
+      "texte": "dont la fonction froid est désactivée",
+      "repere": "Paragraphe sur l’adaptation des bâtiments, après les établissements accueillant du public.",
+      "fragment": ":~:text=dont%20la%20fonction%20froid%20est%20d%C3%A9sactiv%C3%A9e"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "retailleau-2026-reutiliser-eaux-usees-adaptation",
+      "version": 1,
+      "repere": "Paragraphe sur le stockage de l’eau, l’irrigation et les semences.",
+      "ancreFiche": ":~:text=r%C3%A9utilisions%20massivement%20les%20eaux%20us%C3%A9es",
+      "fragment": ":~:text=r%C3%A9utilisions%20massivement%20les%20eaux%20us%C3%A9es",
+      "empreinte": "9e814be8355d1b335868260e2df531e2f79090a988edf0d31f4247bfc5721f70",
+      "termes": ["eaux", "massivement", "réutilisions", "usées"]
+    },
+    {
+      "fiche": "retailleau-2026-semences-resistantes-secheresse",
+      "version": 1,
+      "repere": "Paragraphe sur le stockage de l’eau, l’irrigation et les semences.",
+      "ancreFiche": ":~:text=semences%20qui%20r%C3%A9sistent%20%C3%A0%20la%20s%C3%A9cheresse",
+      "fragment": ":~:text=semences%20qui%20r%C3%A9sistent%20%C3%A0%20la%20s%C3%A9cheresse",
+      "empreinte": "2c747b347de2ab488b7927ed55a010a4d80f56c062ce3a6f90bc68da52f4b381",
+      "termes": ["qui", "résistent", "semences", "sécheresse"]
+    },
+    {
+      "fiche": "retailleau-2026-developper-geothermie-adaptation",
+      "version": 1,
+      "repere": "Paragraphe sur le nucléaire, les subventions à l’éolien et la géothermie.",
+      "ancreFiche": ":~:text=formidable%20potentiel%20de%20la%20g%C3%A9othermie",
+      "fragment": ":~:text=formidable%20potentiel%20de%20la%20g%C3%A9othermie",
+      "empreinte": "a3b387ef505514b2dad4092353fd65e37d6c4f3edc2ee1d0e38da1c88f9dabc2",
+      "termes": [
+        "atome",
+        "exploitons",
+        "formidable",
+        "géothermie",
+        "potentiel",
+        "relançons",
+        "tout"
+      ]
+    },
+    {
+      "fiche": "retailleau-2026-equiper-ecoles-creches-hopitaux-ehpad-chaleur",
+      "version": 1,
+      "repere": "Paragraphe sur l’équipement des établissements lors des canicules.",
+      "ancreFiche": ":~:text=%C3%A9quiper%20enfin%20nos%20%C3%A9coles%2C%20nos%20cr%C3%A8ches%2C%20nos%20h%C3%B4pitaux%20et%20nos%20Ehpad",
+      "fragment": ":~:text=%C3%A9quiper%20enfin%20nos%20%C3%A9coles%2C%20nos%20cr%C3%A8ches%2C%20nos%20h%C3%B4pitaux%20et%20nos%20Ehpad",
+      "empreinte": "ea6186502e6503f8af205de05640a6b587388693089f9bf71075a39b26ab6601",
+      "termes": [
+        "crèches",
+        "ehpad",
+        "enfin",
+        "hôpitaux",
+        "nos",
+        "écoles",
+        "équiper"
+      ]
+    },
+    {
+      "fiche": "retailleau-2026-lever-obstacles-mode-froid-pompes-chaleur",
+      "version": 1,
+      "repere": "Paragraphe sur l’adaptation des bâtiments, après les établissements accueillant du public.",
+      "ancreFiche": ":~:text=dont%20la%20fonction%20froid%20est%20d%C3%A9sactiv%C3%A9e",
+      "fragment": ":~:text=dont%20la%20fonction%20froid%20est%20d%C3%A9sactiv%C3%A9e",
+      "empreinte": "68a2131dee3bdca5631b5fb2acb973f2b6ed59de7d5abcc4424bcdec07f78820",
+      "termes": ["dont", "désactivée", "fonction", "froid"]
+    }
+  ]
+}

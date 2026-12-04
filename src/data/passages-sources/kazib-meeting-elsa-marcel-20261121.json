@@ -1,0 +1,92 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.revolutionpermanente.fr/Face-a-l-autoritarisme-l-Etat-ne-sera-pas-votre-allie-Elsa-Marcel-au-meeting-revolutionnaire-de-RP",
+  "sha256Original": "21cc644ae5d263a357a513bdd2bb45f3423dee2e4d6df5b4b6633883b9299397",
+  "passages": [
+    {
+      "texte": "avec ou sans-papiers, dès l’âge de seize ans",
+      "repere": "Discours d’Elsa Marcel, passage sur l’élection de l’assemblée unique.",
+      "fragment": ":~:text=avec%20ou%20sans%2Dpapiers%2C%20d%C3%A8s%20l%E2%80%99%C3%A2ge%20de%20seize%20ans"
+    },
+    {
+      "texte": "loi « sécurité globale",
+      "repere": "Discours d’Elsa Marcel, passage sur l’abrogation des lois sécuritaires.",
+      "fragment": ":~:text=loi%20%C2%AB%20s%C3%A9curit%C3%A9%20globale%20%C2%BB"
+    },
+    {
+      "texte": "Nous, on veut défendre la suppression des délits qui criminalisent la précarité, les migrations, la consommation de stupéfiants et les mouvements sociaux.",
+      "repere": "Discours d’Elsa Marcel, passage sur la suppression de délits.",
+      "fragment": ":~:text=la%20consommation%20de%20stup%C3%A9fiants%20et%20les%20mouvements%20sociaux"
+    },
+    {
+      "texte": "Il faut désarmer la police immédiatement et totalement, lui retirer ses 9 mm, ses LBD, toutes ses armes mutilantes.",
+      "repere": "Discours d’Elsa Marcel, passage sur le désarmement de la police.",
+      "fragment": ":~:text=d%C3%A9sarmer%20la%20police%20imm%C3%A9diatement%20et%20totalement"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "kazib-ouvrir-vote-assemblee-seize-ans-sans-condition-titre",
+      "version": 1,
+      "repere": "Discours d’Elsa Marcel, passage sur l’élection de l’assemblée unique.",
+      "ancreFiche": ":~:text=avec%20ou%20sans%2Dpapiers%2C%20d%C3%A8s%20l%E2%80%99%C3%A2ge%20de%20seize%20ans",
+      "fragment": ":~:text=avec%20ou%20sans%2Dpapiers%2C%20d%C3%A8s%20l%E2%80%99%C3%A2ge%20de%20seize%20ans",
+      "empreinte": "1fbe4e40802415bf8e986849f50b109d35756b9b0bf9cf7ac5e598cbddae9921",
+      "termes": ["ans", "dès", "papiers", "sans", "seize", "âge"]
+    },
+    {
+      "fiche": "kazib-abroger-loi-securite-globale",
+      "version": 1,
+      "repere": "Discours d’Elsa Marcel, passage sur l’abrogation des lois sécuritaires.",
+      "ancreFiche": ":~:text=loi%20%C2%AB%20s%C3%A9curit%C3%A9%20globale%20%C2%BB",
+      "fragment": ":~:text=loi%20%C2%AB%20s%C3%A9curit%C3%A9%20globale%20%C2%BB",
+      "empreinte": "05b0968b654f31ca35a005fe5088bde7332253e3bd0d45cffa3ad97a97fa91fe",
+      "termes": ["globale", "loi", "sécurité"]
+    },
+    {
+      "fiche": "kazib-depenaliser-consommation-stupefiants",
+      "version": 1,
+      "repere": "Discours d’Elsa Marcel, passage sur la suppression de délits.",
+      "ancreFiche": ":~:text=la%20consommation%20de%20stup%C3%A9fiants%20et%20les%20mouvements%20sociaux",
+      "fragment": ":~:text=la%20consommation%20de%20stup%C3%A9fiants%20et%20les%20mouvements%20sociaux",
+      "empreinte": "0f3ba220340fad55ffe921de8abcafe7b34cb38bd52211f4ff94116685d7c8fa",
+      "termes": [
+        "consommation",
+        "criminalisent",
+        "défendre",
+        "délits",
+        "migrations",
+        "mouvements",
+        "nous",
+        "précarité",
+        "qui",
+        "sociaux",
+        "stupéfiants",
+        "suppression",
+        "veut"
+      ]
+    },
+    {
+      "fiche": "kazib-desarmer-police",
+      "version": 1,
+      "repere": "Discours d’Elsa Marcel, passage sur le désarmement de la police.",
+      "ancreFiche": ":~:text=d%C3%A9sarmer%20la%20police%20imm%C3%A9diatement%20et%20totalement",
+      "fragment": ":~:text=d%C3%A9sarmer%20la%20police%20imm%C3%A9diatement%20et%20totalement",
+      "empreinte": "01580ada1b6b93300ae20f4c56f022026499a416e280ff91b764f76ed551e823",
+      "termes": [
+        "armes",
+        "désarmer",
+        "faut",
+        "immédiatement",
+        "lbd",
+        "lui",
+        "mutilantes",
+        "police",
+        "retirer",
+        "totalement",
+        "toutes"
+      ]
+    }
+  ]
+}

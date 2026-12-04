@@ -1,0 +1,45 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://upr.fr/medias/francois-asselineau-invite-de-nicolas-stoquer-sur-gp-tv-01-10-2026",
+  "sha256Original": "9fa99d253cc461e4b045517e9c42b082ad611c4d863cdee9ffd667deb8030931",
+  "passages": [
+    {
+      "texte": "une conversion à parité, un nouveau franc pour un euro",
+      "repere": "Synthèse de l’UPR publiée le 3 octobre 2026, paragraphe « Concernant la monnaie »",
+      "fragment": ":~:text=une%20conversion%20%C3%A0%20parit%C3%A9%2C%20un%20nouveau%20franc%20pour%20un%20euro"
+    },
+    {
+      "texte": "un retour à la doctrine gaullienne d’une dissuasion strictement nationale",
+      "repere": "Synthèse de l’UPR publiée le 3 octobre 2026, paragraphe sur la dette puis la politique internationale",
+      "fragment": ":~:text=un%20retour%20%C3%A0%20la%20doctrine%20gaullienne%20d%E2%80%99une%20dissuasion%20strictement%20nationale"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "asselineau-convertir-euro-nouveau-franc-parite",
+      "version": 1,
+      "repere": "Synthèse de l’UPR publiée le 3 octobre 2026, paragraphe « Concernant la monnaie »",
+      "ancreFiche": ":~:text=une%20conversion%20%C3%A0%20parit%C3%A9%2C%20un%20nouveau%20franc%20pour%20un%20euro",
+      "fragment": ":~:text=une%20conversion%20%C3%A0%20parit%C3%A9%2C%20un%20nouveau%20franc%20pour%20un%20euro",
+      "empreinte": "2e8b50d4ffc278cdc86dac7a2b7ffb2186856496057c15b3b2ae1f9c35ab2bbf",
+      "termes": ["conversion", "euro", "franc", "nouveau", "parité"]
+    },
+    {
+      "fiche": "asselineau-maintenir-dissuasion-strictement-nationale",
+      "version": 1,
+      "repere": "Synthèse de l’UPR publiée le 3 octobre 2026, paragraphe sur la dette puis la politique internationale",
+      "ancreFiche": ":~:text=un%20retour%20%C3%A0%20la%20doctrine%20gaullienne%20d%E2%80%99une%20dissuasion%20strictement%20nationale",
+      "fragment": ":~:text=un%20retour%20%C3%A0%20la%20doctrine%20gaullienne%20d%E2%80%99une%20dissuasion%20strictement%20nationale",
+      "empreinte": "685032cd41cc21a7899301489d5ad2f33db7930a8574c22400e4fbfb1b5fb8ea",
+      "termes": [
+        "dissuasion",
+        "doctrine",
+        "gaullienne",
+        "nationale",
+        "retour",
+        "strictement"
+      ]
+    }
+  ]
+}

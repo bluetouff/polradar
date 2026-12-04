@@ -1,0 +1,49 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.sergetinland2027.fr/politique-dimmigration/",
+  "sha256Original": "c8d44798364d176936b43835e684c1283de2eccfc4109f572147ab580c17ab03",
+  "passages": [
+    {
+      "texte": "Cependant, il est tout aussi nécessaire",
+      "repere": "Politique d’immigration · passage sur « accroître l’aide aux pays en difficulté ».",
+      "fragment": ":~:text=Cependant%2C%20il%20est%20tout%20aussi%20n%C3%A9cessaire"
+    },
+    {
+      "texte": "Je suis pour un processus d’intégration au sein de la nation française, plus participative de la part des prétendants à la nationalité française.",
+      "repere": "Politique d’immigration · passage sur « faire davantage participer les demandeurs à leur intégration ».",
+      "fragment": ":~:text=processus%20d%E2%80%99int%C3%A9gration"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "tinland-aide-developpement",
+      "version": 1,
+      "repere": "Politique d’immigration · passage sur « accroître l’aide aux pays en difficulté ».",
+      "ancreFiche": ":~:text=Cependant%2C%20il%20est%20tout%20aussi%20n%C3%A9cessaire",
+      "fragment": ":~:text=Cependant%2C%20il%20est%20tout%20aussi%20n%C3%A9cessaire",
+      "empreinte": "825173118f91d37a5a59f367a2d56bf4e6dca4640e1dccc7f60eb4b0332b3dc0",
+      "termes": ["aussi", "cependant", "nécessaire", "tout"]
+    },
+    {
+      "fiche": "tinland-integration-participative",
+      "version": 1,
+      "repere": "Politique d’immigration · passage sur « faire davantage participer les demandeurs à leur intégration ».",
+      "ancreFiche": ":~:text=processus%20d%E2%80%99int%C3%A9gration",
+      "fragment": ":~:text=processus%20d%E2%80%99int%C3%A9gration",
+      "empreinte": "109b4cab3cd82ed57da611f109a7a43932dbac71abe719820dc871d343c7a49f",
+      "termes": [
+        "française",
+        "intégration",
+        "nation",
+        "nationalité",
+        "part",
+        "participative",
+        "processus",
+        "prétendants",
+        "sein",
+        "suis"
+      ]
+    }
+  ]
+}

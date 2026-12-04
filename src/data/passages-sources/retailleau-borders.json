@@ -1,0 +1,38 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.avecretailleau.fr/projet/theme/immigration",
+  "sha256Original": "c91d1e23be7deabb1bc08c624be534bda40bb7c026844dcf3019ae8a2317bca8",
+  "passages": [
+    {
+      "texte": "Interdire les régularisations automatiques.",
+      "repere": "Mesure 131 : régularisations automatiques",
+      "fragment": ":~:text=Interdire%20les%20r%C3%A9gularisations%20automatiques."
+    },
+    {
+      "texte": "Supprimer le droit du sol.",
+      "repere": "Mesure 121 : droit du sol",
+      "fragment": ":~:text=Supprimer%20le%20droit%20du%20sol."
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "retailleau-immigration-regularisations",
+      "version": 2,
+      "repere": "Mesure 131 : régularisations automatiques",
+      "ancreFiche": "",
+      "fragment": ":~:text=Interdire%20les%20r%C3%A9gularisations%20automatiques.",
+      "empreinte": "0d1f3d71e5a8c33eae6529f9496f4579f68cb22fcf7b5247c2d97a1fa54b631d",
+      "termes": ["automatiques", "interdire", "régularisations"]
+    },
+    {
+      "fiche": "retailleau-immigration-droit-sol",
+      "version": 2,
+      "repere": "Mesure 121 : droit du sol",
+      "ancreFiche": "",
+      "fragment": ":~:text=Supprimer%20le%20droit%20du%20sol.",
+      "empreinte": "e50d0aafe934b880658a9255bc0068aab438b4aa14cc40563f5731fc343a535b",
+      "termes": ["droit", "sol", "supprimer"]
+    }
+  ]
+}

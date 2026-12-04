@@ -1,0 +1,85 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf",
+  "sha256Original": "0a56ad9b9bd20c3453230312568ec5d172f5f153ecf2e7e83407b6b4514de0de",
+  "passages": [
+    {
+      "texte": "Ciblage des contrôles fiscaux par l",
+      "repere": "PDF, page 7, fiche 5. Rubrique « Ce que nous faisons », fraude fiscale, et tableau, ligne sur le ciblage fiscal par l’IA.",
+      "fragment": "page=7"
+    },
+    {
+      "texte": "• Les gains d’efficience du système de santé sont réalisés mais intégralement réinvestis dans la santé : ils ne sont pas dans les 197 Md€.",
+      "repere": "PDF, page 9, fiche 7. Rubrique « Ce que nous faisons », dernier point.",
+      "fragment": "page=9"
+    },
+    {
+      "texte": "flagrance sociale et groupes d’intervention contre le travail dissimulé.",
+      "repere": "PDF, page 12, fiche 10. Rubrique « Ce que nous faisons », troisième point, fin du passage.",
+      "fragment": "page=12"
+    },
+    {
+      "texte": "départ sur deux dans les organismes",
+      "repere": "PDF, page 13, fiche 11. Tableau, ligne sur le non-remplacement des départs dans les organismes.",
+      "fragment": "page=13"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "retailleau-comptes-croiser-fichiers-fiscaux-ia-controles-transfrontaliers",
+      "version": 1,
+      "repere": "PDF, page 7, fiche 5. Rubrique « Ce que nous faisons », fraude fiscale, et tableau, ligne sur le ciblage fiscal par l’IA.",
+      "ancreFiche": "page=7",
+      "fragment": "page=7",
+      "empreinte": "ae75a72c9becca0ade98f3f2ade1a9ec9526c00804ef67b6b594343f90d87e91",
+      "termes": ["ciblage", "contrôles", "fiscaux"]
+    },
+    {
+      "fiche": "retailleau-comptes-reinvestir-gains-efficience-sante",
+      "version": 1,
+      "repere": "PDF, page 9, fiche 7. Rubrique « Ce que nous faisons », dernier point.",
+      "ancreFiche": "page=9",
+      "fragment": "page=9",
+      "empreinte": "672754e8a1329044433e2a6eb6422388e7274f482fb3d9b10411981996a2a8cd",
+      "termes": [
+        "197",
+        "efficience",
+        "gains",
+        "intégralement",
+        "mais",
+        "réalisés",
+        "réinvestis",
+        "santé",
+        "sont",
+        "système"
+      ]
+    },
+    {
+      "fiche": "retailleau-comptes-groupes-intervention-travail-dissimule",
+      "version": 1,
+      "repere": "PDF, page 12, fiche 10. Rubrique « Ce que nous faisons », troisième point, fin du passage.",
+      "ancreFiche": "page=12",
+      "fragment": "page=12",
+      "empreinte": "4e29f5b6d5620281cdd33fe4d0b497d62a90ef573cb307be4e778919ef036dd3",
+      "termes": [
+        "contre",
+        "dissimulé",
+        "flagrance",
+        "groupes",
+        "intervention",
+        "sociale",
+        "travail"
+      ]
+    },
+    {
+      "fiche": "retailleau-comptes-ne-remplacer-un-depart-sur-deux-caisses",
+      "version": 1,
+      "repere": "PDF, page 13, fiche 11. Tableau, ligne sur le non-remplacement des départs dans les organismes.",
+      "ancreFiche": "page=13",
+      "fragment": "page=13",
+      "empreinte": "75ecb639a3ba088df4ca20c3509bbd1eae932154862fc5b1203799ef84065fdb",
+      "termes": ["deux", "départ", "organismes"]
+    }
+  ]
+}

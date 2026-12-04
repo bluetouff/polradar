@@ -1,0 +1,76 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.sergetinland2027.fr/militaire/",
+  "sha256Original": "0aa738e5db28cbd01d45dcdaaddbd50f0149cf986dc53cfa9ea186f5b42121b0",
+  "passages": [
+    {
+      "texte": "Sortie immédiate et sans concession de l’OTAN.",
+      "repere": "Politique militaire · passage sur « sortir du commandement militaire de l’otan ».",
+      "fragment": ":~:text=Sortie%20imm%C3%A9diate%20et%20sans%20concession%20de"
+    },
+    {
+      "texte": "Sortie totale de la France des",
+      "repere": "Politique militaire · passage sur « retirer les troupes françaises des théâtres de guerre ».",
+      "fragment": ":~:text=Sortie%20totale%20de%20la%20France%20des"
+    },
+    {
+      "texte": "modernisation de nos armées",
+      "repere": "Politique militaire · passage sur « mobiliser les armées pour le plan d’urgence et moderniser la défense ».",
+      "fragment": ":~:text=modernisation%20de%20nos%20arm%C3%A9es"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "tinland-otan",
+      "version": 1,
+      "repere": "Politique militaire · passage sur « sortir du commandement militaire de l’otan ».",
+      "ancreFiche": ":~:text=Sortie%20imm%C3%A9diate%20et%20sans%20concession%20de",
+      "fragment": ":~:text=Sortie%20imm%C3%A9diate%20et%20sans%20concession%20de",
+      "empreinte": "92ea6ed5cef6ad4290a9246121bb1948d04ae319efb13c7a85d56e78ee51ed4a",
+      "termes": ["concession", "immédiate", "otan", "sans", "sortie"]
+    },
+    {
+      "fiche": "tinland-retrait-theatres-guerre",
+      "version": 1,
+      "repere": "Politique militaire · passage sur « retirer les troupes françaises des théâtres de guerre ».",
+      "ancreFiche": ":~:text=Sortie%20totale%20de%20la%20France%20des",
+      "fragment": ":~:text=Sortie%20totale%20de%20la%20France%20des",
+      "empreinte": "c6ac889823361894f196585e5b82a2110e7f901e1714676e3a56be1ea6a02bc2",
+      "termes": ["france", "sortie", "totale"]
+    },
+    {
+      "fiche": "tinland-service-militaire-civil",
+      "version": 1,
+      "repere": "Politique militaire · passage sur « créer un service militaire civil volontaire d’au moins six mois ».",
+      "ancreFiche": ":~:text=Service%20militaire%20civil",
+      "fragment": ":~:text=Service%20militaire%20civil",
+      "empreinte": "8c50e010cfbafbbb7cfc1b0777f1eed355407963f676cc97057f38f8ecf99265",
+      "termes": [
+        "afin",
+        "ainsi",
+        "civil",
+        "militaire",
+        "minimum",
+        "mois",
+        "métier",
+        "non",
+        "obligatoire",
+        "peuple",
+        "professionnalisation",
+        "renouer",
+        "rompre",
+        "service"
+      ]
+    },
+    {
+      "fiche": "tinland-moderniser-armees",
+      "version": 1,
+      "repere": "Politique militaire · passage sur « mobiliser les armées pour le plan d’urgence et moderniser la défense ».",
+      "ancreFiche": ":~:text=modernisation%20de%20nos%20arm%C3%A9es",
+      "fragment": ":~:text=modernisation%20de%20nos%20arm%C3%A9es",
+      "empreinte": "4c81ed4e174d15d82e3c834aeddd4f707596e257aec505376f004460b3bf2c06",
+      "termes": ["armées", "modernisation", "nos"]
+    }
+  ]
+}

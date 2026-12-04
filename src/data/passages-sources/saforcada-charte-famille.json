@@ -1,0 +1,122 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.davidsaforcada.fr/_downloads/091aec25b2c587b8718f9fa52478b2b0",
+  "sha256Original": "16a350feb32a9da10f93143f3aeda43f870559a72b87075524e0c9f33c5bd7f3",
+  "passages": [
+    {
+      "texte": "l'aide sociale à l'enfance",
+      "repere": "Protection de l’enfance · p. 9",
+      "fragment": "page=9"
+    },
+    {
+      "texte": "le mentorat et les activités communes entre structures",
+      "repere": "Pacte intergénérationnel · p. 11",
+      "fragment": "page=11"
+    },
+    {
+      "texte": "du logement, du travail, de la fiscalité, des transports et des services publics",
+      "repere": "ARTICLE 5 · page 5 du PDF",
+      "fragment": "page=5"
+    },
+    {
+      "texte": "Le logement familial, les transports, la cantine et les activités pourront faire l'objet d'une tarification sociale renforcée.",
+      "repere": "ARTICLE 15 · page 6 du PDF",
+      "fragment": "page=6"
+    },
+    {
+      "texte": "elle sera écartée lorsqu'une violence, une menace ou une emprise la rend inéquitable.",
+      "repere": "ARTICLE 16 · page 6 du PDF",
+      "fragment": "page=6"
+    },
+    {
+      "texte": "maintenir l'interdiction de la GPA",
+      "repere": "ARTICLE 27 · page 8 du PDF",
+      "fragment": "page=8"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "saforcada-sorties-aide-sociale-enfance",
+      "version": 1,
+      "repere": "Protection de l’enfance · p. 9",
+      "ancreFiche": "page=9",
+      "fragment": "page=9",
+      "empreinte": "c3dca368820a4cf176b3e06c1092d78e06863cadae8954c01d4acd1d60868927",
+      "termes": ["aide", "enfance", "sociale"]
+    },
+    {
+      "fiche": "saforcada-pacte-intergenerationnel-local",
+      "version": 1,
+      "repere": "Pacte intergénérationnel · p. 11",
+      "ancreFiche": "page=11",
+      "fragment": "page=11",
+      "empreinte": "474df4c67175b06bac9b0ca8ac3db43ef78f049aab509778bfecedf6238d1dd4",
+      "termes": ["activités", "communes", "entre", "mentorat", "structures"]
+    },
+    {
+      "fiche": "saforcada-charte-evaluer-effet-reformes-natalite",
+      "version": 1,
+      "repere": "ARTICLE 5 · page 5 du PDF",
+      "ancreFiche": "page=5",
+      "fragment": "page=5",
+      "empreinte": "772acd67cbc036a7038d3a47c0721608c473e46dcfdf631fd2f043c6aa5f0a7a",
+      "termes": [
+        "fiscalité",
+        "logement",
+        "publics",
+        "services",
+        "transports",
+        "travail"
+      ]
+    },
+    {
+      "fiche": "saforcada-charte-tarification-sociale-services-parents-isoles",
+      "version": 1,
+      "repere": "ARTICLE 15 · page 6 du PDF",
+      "ancreFiche": "page=6",
+      "fragment": "page=6",
+      "empreinte": "061e22f2fd39125876682ef80a8e95efe5c0a029fc71447b781814ae303fcac4",
+      "termes": [
+        "activités",
+        "cantine",
+        "faire",
+        "familial",
+        "logement",
+        "objet",
+        "pourront",
+        "renforcée",
+        "sociale",
+        "tarification",
+        "transports"
+      ]
+    },
+    {
+      "fiche": "saforcada-charte-accelerer-justice-familiale-et-mediation-sure",
+      "version": 1,
+      "repere": "ARTICLE 16 · page 6 du PDF",
+      "ancreFiche": "page=6",
+      "fragment": "page=6",
+      "empreinte": "4508bb105824456de7bb4c7f92241f9305c6baab2999c1f83c7faf3c1e6fe11f",
+      "termes": [
+        "emprise",
+        "inéquitable",
+        "lorsqu",
+        "menace",
+        "rend",
+        "sera",
+        "violence",
+        "écartée"
+      ]
+    },
+    {
+      "fiche": "saforcada-charte-encadrement-pma-et-interdiction-gpa",
+      "version": 1,
+      "repere": "ARTICLE 27 · page 8 du PDF",
+      "ancreFiche": "page=8",
+      "fragment": "page=8",
+      "empreinte": "de06c868fc183ba9cee4eb4e8cd4a228d3a63a3dbf93fb94615cb406d7397426",
+      "termes": ["gpa", "interdiction", "maintenir"]
+    }
+  ]
+}

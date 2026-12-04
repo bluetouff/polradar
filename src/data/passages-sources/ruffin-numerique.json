@@ -1,0 +1,114 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://nouspresident.fr/de-la-colonie-numerique-aux-souverainetes-numeriques/",
+  "sha256Original": "e52111a5382d9944b27cff3ad77ecd78fbfaf7bbfd4e4c494f0062b5c50e0024",
+  "passages": [
+    {
+      "texte": "de « projet d’intérêt national majeur",
+      "repere": "Cahier 10 : Partie 1, proposition 3",
+      "fragment": ":~:text=de%20%C2%AB%20projet%20d%E2%80%99int%C3%A9r%C3%AAt%20national%20majeur"
+    },
+    {
+      "texte": "Nous Président, nous créerons un Volontariat national de l’IA pour 5 000 jeunes ingénieurs.",
+      "repere": "Cahier 10 : Partie 5, proposition 4",
+      "fragment": ":~:text=Nous%20Pr%C3%A9sident%2C%20nous%20cr%C3%A9erons%20un%20Volontariat%20national%20de%20l%E2%80%99IA%20pour%205%20000%20jeunes%20ing%C3%A9nieurs."
+    },
+    {
+      "texte": "La qualification de sécurité SecNumCloud sera rendue obligatoire pour l’hébergement des données de l’État et des secteurs stratégiques.",
+      "repere": "Cahier 10, partie 2, exigences de souveraineté de l’hébergement",
+      "fragment": ":~:text=La%20qualification%20de%20s%C3%A9curit%C3%A9%20SecNumCloud%20sera%20rendue%20obligatoire%20pour%20l%E2%80%99h%C3%A9bergement%20des%20donn%C3%A9es%20de%20l%E2%80%99%C3%89tat%20et%20des%20secteurs%20strat%C3%A9giques."
+    },
+    {
+      "texte": "projets du Sovereign Tech Fund européen",
+      "repere": "Cahier 10, partie 2, proposition 2 sur les communs numériques européens",
+      "fragment": ":~:text=projets%20du%20Sovereign%20Tech%20Fund%20europ%C3%A9en"
+    },
+    {
+      "texte": "Nous reverrons les contraintes réglementaires des banques et assurances pour rediriger cet argent vers des investissements européens.",
+      "repere": "Cahier 10, partie sur le financement des centres de données souverains",
+      "fragment": ":~:text=Nous%20reverrons%20les%20contraintes%20r%C3%A9glementaires%20des%20banques%20et%20assurances%20pour%20rediriger%20cet%20argent%20vers%20des%20investissements%20europ%C3%A9ens."
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "ruffin-institutions-urbanisme-data-centers",
+      "version": 1,
+      "repere": "Cahier 10 : Partie 1, proposition 3",
+      "ancreFiche": "",
+      "fragment": ":~:text=de%20%C2%AB%20projet%20d%E2%80%99int%C3%A9r%C3%AAt%20national%20majeur",
+      "empreinte": "58394bb44a7c11bddc1dcc19af7f39682931feae4d7874c72869183f26b6a3e5",
+      "termes": ["intérêt", "majeur", "national", "projet"]
+    },
+    {
+      "fiche": "ruffin-travail-volontariat-ia",
+      "version": 1,
+      "repere": "Cahier 10 : Partie 5, proposition 4",
+      "ancreFiche": "",
+      "fragment": ":~:text=Nous%20Pr%C3%A9sident%2C%20nous%20cr%C3%A9erons%20un%20Volontariat%20national%20de%20l%E2%80%99IA%20pour%205%20000%20jeunes%20ing%C3%A9nieurs.",
+      "empreinte": "8ba0b292a7cf1f3eebe98f65c34b46f93283602927b2a90cd910d3c7a710dc2c",
+      "termes": [
+        "000",
+        "créerons",
+        "ingénieurs",
+        "jeunes",
+        "national",
+        "nous",
+        "président",
+        "volontariat"
+      ]
+    },
+    {
+      "fiche": "ruffin-institutions-secnumcloud",
+      "version": 1,
+      "repere": "Cahier 10, partie 2, exigences de souveraineté de l’hébergement",
+      "ancreFiche": "",
+      "fragment": ":~:text=La%20qualification%20de%20s%C3%A9curit%C3%A9%20SecNumCloud%20sera%20rendue%20obligatoire%20pour%20l%E2%80%99h%C3%A9bergement%20des%20donn%C3%A9es%20de%20l%E2%80%99%C3%89tat%20et%20des%20secteurs%20strat%C3%A9giques.",
+      "empreinte": "0544a94b83badd54af376c308e51b91ddc127eb774f292a7a4e44257841d09db",
+      "termes": [
+        "données",
+        "hébergement",
+        "obligatoire",
+        "qualification",
+        "rendue",
+        "secnumcloud",
+        "secteurs",
+        "sera",
+        "stratégiques",
+        "sécurité",
+        "état"
+      ]
+    },
+    {
+      "fiche": "ruffin-europe-fonds-communs-europe",
+      "version": 1,
+      "repere": "Cahier 10, partie 2, proposition 2 sur les communs numériques européens",
+      "ancreFiche": "",
+      "fragment": ":~:text=projets%20du%20Sovereign%20Tech%20Fund%20europ%C3%A9en",
+      "empreinte": "153fac61725bc28630ac55a6657c7e72b73eb20ef42b0ac2286a34aaadd0e1bc",
+      "termes": ["européen", "fund", "projets", "sovereign", "tech"]
+    },
+    {
+      "fiche": "ruffin-climat-financement-centres-souverains",
+      "version": 1,
+      "repere": "Cahier 10, partie sur le financement des centres de données souverains",
+      "ancreFiche": "",
+      "fragment": ":~:text=Nous%20reverrons%20les%20contraintes%20r%C3%A9glementaires%20des%20banques%20et%20assurances%20pour%20rediriger%20cet%20argent%20vers%20des%20investissements%20europ%C3%A9ens.",
+      "empreinte": "260c52a3e1a885844b1c9a28180717f447b5f83ea2c5411992d18491b292f01f",
+      "termes": [
+        "argent",
+        "assurances",
+        "banques",
+        "cet",
+        "contraintes",
+        "européens",
+        "investissements",
+        "nous",
+        "rediriger",
+        "reverrons",
+        "réglementaires",
+        "vers"
+      ]
+    }
+  ]
+}

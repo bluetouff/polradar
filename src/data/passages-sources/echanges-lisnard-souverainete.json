@@ -1,0 +1,47 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.unenouvelleenergie.fr/le-grand-entretien-avec-david-lisnard-quelle-strategie-pour-la-france-dans-le-nouveau-desordre-mondial/",
+  "sha256Original": "e97925c33d9f5c31b00c672b886026ed3b82a5d7eec4a81bde2c5fed583b0f1e",
+  "passages": [
+    {
+      "texte": "continuité des réseaux de l’État",
+      "repere": "Réponse sur les secteurs stratégiques, passage consacré au cyber",
+      "fragment": "contenu-principal"
+    },
+    {
+      "texte": "La sécurité européenne demeure, à court terme, indissociable du cadre atlantique.",
+      "repere": "Réponse sur la relation avec la Chine et sur la sécurité de l’Europe.",
+      "fragment": ":~:text=indissociable%20du%20cadre%20atlantique"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "lisnard-securite-maitrise-cyber-etat",
+      "version": 1,
+      "repere": "Réponse sur les secteurs stratégiques, passage consacré au cyber",
+      "ancreFiche": "",
+      "fragment": "contenu-principal",
+      "empreinte": "faa91dcf05d8850b2f5c5992b5969998eb6cf71bf37e2e8e45ed655f3d9b784b",
+      "termes": ["continuité", "réseaux", "état"]
+    },
+    {
+      "fiche": "lisnard-maintenir-cadre-atlantique-a-court-terme",
+      "version": 1,
+      "repere": "Réponse sur la relation avec la Chine et sur la sécurité de l’Europe.",
+      "ancreFiche": ":~:text=indissociable%20du%20cadre%20atlantique",
+      "fragment": ":~:text=indissociable%20du%20cadre%20atlantique",
+      "empreinte": "c4dbff1d6d158600c1bf698b9b3679c3c6f15f23f7ebb026a331c4ed9381cbef",
+      "termes": [
+        "atlantique",
+        "cadre",
+        "court",
+        "demeure",
+        "européenne",
+        "indissociable",
+        "sécurité",
+        "terme"
+      ]
+    }
+  ]
+}

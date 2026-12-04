@@ -1,0 +1,38 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.dupontaignan.fr/wp-content/uploads/2026/11/Economie-2026_11-12_Livret.pdf",
+  "sha256Original": "d2f09814c6557e9df8cd91e8f870c2c0c4cfd641ec6f3eca3a7e27c9ea6c6e09",
+  "passages": [
+    {
+      "texte": "million d’emplois et en créer un autre million",
+      "repere": "PDF, page 3. Introduction aux dix mesures de création et relocalisation d’emplois.",
+      "fragment": "page=3"
+    },
+    {
+      "texte": "instances de décision ou de contrôle",
+      "repere": "PDF, page 4. Point consacré à la participation des salariés, passage sur la cogestion.",
+      "fragment": "page=4"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "dupont-aignan-20261112-relocaliser-un-million-emplois-creer-un-autre",
+      "version": 1,
+      "repere": "PDF, page 3. Introduction aux dix mesures de création et relocalisation d’emplois.",
+      "ancreFiche": "page=3",
+      "fragment": "page=3",
+      "empreinte": "fd51d9372971e8609a471c9dab63821f196f60fbbfd3ffe07e6c44aa2ed7af74",
+      "termes": ["autre", "créer", "emplois", "million"]
+    },
+    {
+      "fiche": "dupont-aignan-20261112-reduire-is-sieges-salaries-voix-deliberative",
+      "version": 1,
+      "repere": "PDF, page 4. Point consacré à la participation des salariés, passage sur la cogestion.",
+      "ancreFiche": "page=4",
+      "fragment": "page=4",
+      "empreinte": "350f79e118c6896004411aad2e97ae4daaef2f768b1bbff2381a85231a569f78",
+      "termes": ["contrôle", "décision", "instances"]
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://dubuisson2027.fr/ce-qui-change-pour-vous",
+  "sha256Original": "799dc03b527326cc6bb9a071b4f1958f380b2e8b0b8a616918b13131876cc0a5",
+  "passages": [
+    {
+      "texte": "Une information saisie une fois, un responsable et un calendrier identifiés, une décision motivée et une voie de recours.",
+      "repere": "Administration",
+      "fragment": ":~:text=Une%20information%20saisie%20une%20fois"
+    },
+    {
+      "texte": "Suivre une affaire du dépôt à l’exécution avec un dossier unique, un calendrier commun et des garanties de défense.",
+      "repere": "Justice",
+      "fragment": ":~:text=Suivre%20une%20affaire%20du%20d%C3%A9p%C3%B4t%20%C3%A0%20l%E2%80%99ex%C3%A9cution"
+    },
+    {
+      "texte": "Supprimer la TVA supportée sur les achats communaux éligibles pour réduire l’avance de trésorerie et simplifier les investissements.",
+      "repere": "Tous les territoires",
+      "fragment": ":~:text=Supprimer%20la%20TVA%20support%C3%A9e%20sur%20les%20achats%20communaux%20%C3%A9ligibles"
+    },
+    {
+      "texte": "Comparer les situations équivalentes, contrôler les écarts et organiser une correction qui se voit dans la paie et le parcours.",
+      "repere": "Égalité salariale",
+      "fragment": ":~:text=Comparer%20les%20situations%20%C3%A9quivalentes"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "dubuisson-eviter-redemande-documents-administratifs",
+      "version": 2,
+      "repere": "Administration",
+      "ancreFiche": ":~:text=Une%20information%20saisie%20une%20fois",
+      "fragment": ":~:text=Une%20information%20saisie%20une%20fois",
+      "empreinte": "4d532e9a91a8f764abe5314d7f85f63601d0640e2a93944d99c68fa384aad8c1",
+      "termes": [
+        "calendrier",
+        "décision",
+        "fois",
+        "identifiés",
+        "information",
+        "motivée",
+        "recours",
+        "responsable",
+        "saisie",
+        "voie"
+      ]
+    },
+    {
+      "fiche": "dubuisson-justice-dossier-unique",
+      "version": 1,
+      "repere": "Justice",
+      "ancreFiche": ":~:text=Suivre%20une%20affaire%20du%20d%C3%A9p%C3%B4t%20%C3%A0%20l%E2%80%99ex%C3%A9cution",
+      "fragment": ":~:text=Suivre%20une%20affaire%20du%20d%C3%A9p%C3%B4t%20%C3%A0%20l%E2%80%99ex%C3%A9cution",
+      "empreinte": "1a6725607753addd5de12693390513c01b41f0f940948547363c8a7eb546fe61",
+      "termes": [
+        "affaire",
+        "calendrier",
+        "commun",
+        "dossier",
+        "défense",
+        "dépôt",
+        "exécution",
+        "garanties",
+        "suivre",
+        "unique"
+      ]
+    },
+    {
+      "fiche": "dubuisson-tva-achats-communaux",
+      "version": 1,
+      "repere": "Tous les territoires",
+      "ancreFiche": ":~:text=Supprimer%20la%20TVA%20support%C3%A9e%20sur%20les%20achats%20communaux%20%C3%A9ligibles",
+      "fragment": ":~:text=Supprimer%20la%20TVA%20support%C3%A9e%20sur%20les%20achats%20communaux%20%C3%A9ligibles",
+      "empreinte": "391bf7dd5e6fd66a732f5e2eb3d562f5efebbbd58a329013a3d5ef6a7b5a874a",
+      "termes": [
+        "achats",
+        "avance",
+        "communaux",
+        "investissements",
+        "réduire",
+        "simplifier",
+        "supportée",
+        "supprimer",
+        "trésorerie",
+        "tva",
+        "éligibles"
+      ]
+    },
+    {
+      "fiche": "dubuisson-controle-ecarts-salariaux",
+      "version": 1,
+      "repere": "Égalité salariale",
+      "ancreFiche": ":~:text=Comparer%20les%20situations%20%C3%A9quivalentes",
+      "fragment": ":~:text=Comparer%20les%20situations%20%C3%A9quivalentes",
+      "empreinte": "5dac7df8d49cbd8317dd1952dadcdc19f57d0d580fdeeb67f2bb3a1a3089cbc4",
+      "termes": [
+        "comparer",
+        "contrôler",
+        "correction",
+        "organiser",
+        "paie",
+        "parcours",
+        "qui",
+        "situations",
+        "voit",
+        "écarts",
+        "équivalentes"
+      ]
+    },
+    {
+      "fiche": "dubuisson-suivre-service-dette",
+      "version": 1,
+      "repere": "Dette publique",
+      "ancreFiche": ":~:text=Suivre%20ce%20qui%20est%20d%C3%BB%2C%20pay%C3%A9%20et%20encore%20engag%C3%A9",
+      "fragment": ":~:text=Suivre%20ce%20qui%20est%20d%C3%BB%2C%20pay%C3%A9%20et%20encore%20engag%C3%A9",
+      "empreinte": "cd4e444341df49b8baf5fb22c068e15ef4662c54de60d9e9c1277b7668b04065",
+      "termes": [
+        "besoins",
+        "encore",
+        "engagé",
+        "intérêts",
+        "payé",
+        "qui",
+        "suivre",
+        "trésorerie",
+        "échéances"
+      ]
+    }
+  ]
+}

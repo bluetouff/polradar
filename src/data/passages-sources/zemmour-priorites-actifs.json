@@ -1,0 +1,71 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.ericzemmour.fr/priorites",
+  "sha256Original": "9e4e123e2a6cc9fad9d9cd40d884a2239b3e9d4419e7b878cd37f718ca2284a1",
+  "passages": [
+    {
+      "texte": "la fin des droits de succession",
+      "repere": "Priorité nº 4, « Dépenser moins pour taxer moins », dernier membre de phrase.",
+      "fragment": "depenser-moins"
+    },
+    {
+      "texte": "Prélèvements des amendes sur les salaires et les aides sociales, construction de 100 000 places de prison en 24 mois.",
+      "repere": "Priorité 3, recouvrement",
+      "fragment": "ordre"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "zemmour-successions-directes",
+      "version": 2,
+      "repere": "Priorité nº 4, « Dépenser moins pour taxer moins », dernier membre de phrase.",
+      "ancreFiche": "",
+      "fragment": "depenser-moins",
+      "empreinte": "ddc4fa714ae6f7cb0f5e452d15a7e9e1ea8b86ca3df6a862e608842970dd5784",
+      "termes": ["droits", "fin", "succession"]
+    },
+    {
+      "fiche": "zemmour-amendes-salaires-aides",
+      "version": 1,
+      "repere": "Priorité 3, recouvrement",
+      "ancreFiche": "",
+      "fragment": "ordre",
+      "empreinte": "a73c51885ebd07057e4a3e2c8d502a38eb326f6805f61c28673710b64a8adb96",
+      "termes": [
+        "000",
+        "100",
+        "aides",
+        "amendes",
+        "construction",
+        "mois",
+        "places",
+        "prison",
+        "prélèvements",
+        "salaires",
+        "sociales"
+      ]
+    },
+    {
+      "fiche": "zemmour-prisons-100000-places",
+      "version": 2,
+      "repere": "Priorité 3, prisons",
+      "ancreFiche": "",
+      "fragment": "ordre",
+      "empreinte": "a73c51885ebd07057e4a3e2c8d502a38eb326f6805f61c28673710b64a8adb96",
+      "termes": [
+        "000",
+        "100",
+        "aides",
+        "amendes",
+        "construction",
+        "mois",
+        "places",
+        "prison",
+        "prélèvements",
+        "salaires",
+        "sociales"
+      ]
+    }
+  ]
+}

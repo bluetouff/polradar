@@ -1,0 +1,78 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.lechotouristique.com/france/tourisme-ce-que-promettent-7-candidats-a-la-presidentielle-de-lisnard-a-philippe",
+  "sha256Original": "9f44fa8ccf356ee8aaa8bb3f4924e463c83a32b621e1ca9603c555cc8ee79fdd",
+  "passages": [
+    {
+      "texte": "Quels moyens pour le tourisme ?",
+      "repere": "Section 2, « Quels moyens pour le tourisme ? ».",
+      "fragment": ":~:text=Quels%20moyens%20pour%20le%20tourisme%20%3F"
+    },
+    {
+      "texte": "Il se prononce pour un ministre du Tourisme de plein exercice, rattaché à Matignon, afin de faciliter les arbitrages interministériels.",
+      "repere": "Section 4, « Gouvernance ».",
+      "fragment": ":~:text=Il%20se%20prononce%20pour%20un%20ministre%20du%20Tourisme%20de%20plein%20exercice%2C%20rattach%C3%A9%20%C3%A0%20Matignon%2C%20afin%20de%20faciliter%20les%20arbitrages%20interminist%C3%A9riels."
+    },
+    {
+      "texte": "un ministère du Tourisme de plein exercice",
+      "repere": "Section 6, « Sa vision ».",
+      "fragment": ":~:text=un%20minist%C3%A8re%20du%20Tourisme%20de%20plein%20exercice"
+    },
+    {
+      "texte": "sous la responsabilité du Premier ministre",
+      "repere": "Section 7, « Un ministre du tourisme de plein exercice ? ».",
+      "fragment": ":~:text=sous%20la%20responsabilit%C3%A9%20du%20Premier%20ministre"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "roussel-tourisme-ministere-plein-exercice",
+      "version": 1,
+      "repere": "Section 2, « Quels moyens pour le tourisme ? ».",
+      "ancreFiche": "",
+      "fragment": ":~:text=Quels%20moyens%20pour%20le%20tourisme%20%3F",
+      "empreinte": "c67ef7eb88794b4c7042d5b34b591e27167af347444bfcc812a852a48ad65ea7",
+      "termes": ["moyens", "quels", "tourisme"]
+    },
+    {
+      "fiche": "attal-tourisme-ministere-plein-exercice-matignon",
+      "version": 1,
+      "repere": "Section 4, « Gouvernance ».",
+      "ancreFiche": "",
+      "fragment": ":~:text=Il%20se%20prononce%20pour%20un%20ministre%20du%20Tourisme%20de%20plein%20exercice%2C%20rattach%C3%A9%20%C3%A0%20Matignon%2C%20afin%20de%20faciliter%20les%20arbitrages%20interminist%C3%A9riels.",
+      "empreinte": "74329d8fa786bda2d50f6456e708d83fdc7c38a8ecfd88d68189406e2c758ab5",
+      "termes": [
+        "afin",
+        "arbitrages",
+        "exercice",
+        "faciliter",
+        "interministériels",
+        "matignon",
+        "ministre",
+        "plein",
+        "prononce",
+        "rattaché",
+        "tourisme"
+      ]
+    },
+    {
+      "fiche": "lepen-tourisme-ministere-plein-exercice",
+      "version": 1,
+      "repere": "Section 6, « Sa vision ».",
+      "ancreFiche": "",
+      "fragment": ":~:text=un%20minist%C3%A8re%20du%20Tourisme%20de%20plein%20exercice",
+      "empreinte": "0b9f6aafc2da8303fdc9220d1232d9f3072636eb6c23809fbde1df2ae118967f",
+      "termes": ["exercice", "ministère", "plein", "tourisme"]
+    },
+    {
+      "fiche": "philippe-tourisme-comite-interministeriel",
+      "version": 1,
+      "repere": "Section 7, « Un ministre du tourisme de plein exercice ? ».",
+      "ancreFiche": "",
+      "fragment": ":~:text=sous%20la%20responsabilit%C3%A9%20du%20Premier%20ministre",
+      "empreinte": "9460dd4f790b7d59e368ea8217bc10c47135dccb048c8dd7de80e47e0049b791",
+      "termes": ["ministre", "premier", "responsabilité", "sous"]
+    }
+  ]
+}

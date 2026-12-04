@@ -1,0 +1,38 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.avecretailleau.fr/projet/mesure/lever-les-freins-reglementaires-a-l-innovation-en-ia",
+  "sha256Original": "026fb158d25e8287a0c6e93f3bb540c46020c96af080f9a12c96d7a01eb62fe0",
+  "passages": [
+    {
+      "texte": "la protection des mineurs, des familles",
+      "repere": "Mesure 97, passage sur les missions de la CNIL",
+      "fragment": ":~:text=la%20protection%20des%20mineurs%2C%20des%20familles"
+    },
+    {
+      "texte": "régime expérimental de dérogation au RGPD et",
+      "repere": "Mesure 97, régime expérimental et déclaration préalable",
+      "fragment": ":~:text=r%C3%A9gime%20exp%C3%A9rimental%20de%20d%C3%A9rogation%20au%20RGPD%20et"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "retailleau-institutions-cnil-priorites",
+      "version": 1,
+      "repere": "Mesure 97, passage sur les missions de la CNIL",
+      "ancreFiche": "",
+      "fragment": ":~:text=la%20protection%20des%20mineurs%2C%20des%20familles",
+      "empreinte": "0a196f4711ad1c2536fa046eb2fce21307944c0835c65f625c5100afdad0e0eb",
+      "termes": ["familles", "mineurs", "protection"]
+    },
+    {
+      "fiche": "retailleau-institutions-derogations-ia-rgpd",
+      "version": 2,
+      "repere": "Mesure 97, régime expérimental et déclaration préalable",
+      "ancreFiche": "",
+      "fragment": ":~:text=r%C3%A9gime%20exp%C3%A9rimental%20de%20d%C3%A9rogation%20au%20RGPD%20et",
+      "empreinte": "47cb36b904a42689f0e8da7fff0eea20f391f276b44ed037732b8e690386bb68",
+      "termes": ["dérogation", "expérimental", "rgpd", "régime"]
+    }
+  ]
+}

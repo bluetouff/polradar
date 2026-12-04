@@ -1,0 +1,52 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.avecretailleau.fr/projet/theme/logement",
+  "sha256Original": "a3619f0382521948c9443b4bf258747a96add291094394a73b66e2ea0e892d99",
+  "passages": [
+    {
+      "texte": "Geler les normes de construction pendant dix ans.",
+      "repere": "Mesure 61 : normes de construction",
+      "fragment": ":~:text=Geler%20les%20normes%20de%20construction%20pendant%20dix%20ans."
+    },
+    {
+      "texte": "Transformer les bureaux vides en logements.",
+      "repere": "Mesure 62 : foncier et bâti existant",
+      "fragment": ":~:text=Transformer%20les%20bureaux%20vides%20en%20logements."
+    },
+    {
+      "texte": "Supprimer l'encadrement des loyers.",
+      "repere": "Mesure 68 : marché locatif",
+      "fragment": ":~:text=Supprimer%20l%27encadrement%20des%20loyers."
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "retailleau-logement-normes",
+      "version": 2,
+      "repere": "Mesure 61 : normes de construction",
+      "ancreFiche": "",
+      "fragment": ":~:text=Geler%20les%20normes%20de%20construction%20pendant%20dix%20ans.",
+      "empreinte": "8b091ff5260fdea15386f2c93bb3f16a6f4bef0c737939c0a8869d05d1b79223",
+      "termes": ["ans", "construction", "dix", "geler", "normes", "pendant"]
+    },
+    {
+      "fiche": "retailleau-logement-bureaux",
+      "version": 1,
+      "repere": "Mesure 62 : foncier et bâti existant",
+      "ancreFiche": "",
+      "fragment": ":~:text=Transformer%20les%20bureaux%20vides%20en%20logements.",
+      "empreinte": "28c38e0a3e3a78ecf00f0ecfe5f9782c9ec0ada5cff62b08626179f819c71696",
+      "termes": ["bureaux", "logements", "transformer", "vides"]
+    },
+    {
+      "fiche": "retailleau-logement-loyers",
+      "version": 2,
+      "repere": "Mesure 68 : marché locatif",
+      "ancreFiche": "",
+      "fragment": ":~:text=Supprimer%20l%27encadrement%20des%20loyers.",
+      "empreinte": "db7c193062d548ea35f51ee997f23f2c4359881909ba9d7ec2ec376e66c6dd0a",
+      "termes": ["encadrement", "loyers", "supprimer"]
+    }
+  ]
+}

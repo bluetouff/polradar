@@ -1,0 +1,38 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://place-publique.eu/posts/5QHCD6BmoQht7AGlvs4r2O/violences-a-l-ecole-enfants-en-peril-soyons-encore-plus-ambitieux",
+  "sha256Original": "9e3d6393e36af2f7b4152e0fc2e591398858224333cc949d32eba91cba9a781b",
+  "passages": [
+    {
+      "texte": "un co-pilotage plus fort",
+      "repere": "Face aux renoncements, l’urgence d’agir · Gouvernance de la protection de l’enfance",
+      "fragment": ":~:text=un%20co%2Dpilotage%20plus%20fort"
+    },
+    {
+      "texte": "simplifier la chaîne de protection",
+      "repere": "Face aux renoncements, l’urgence d’agir · Signalements et prévention",
+      "fragment": ":~:text=simplifier%20la%20cha%C3%AEne%20de%20protection"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "place-publique-coordination-etat-departements-protection-enfance",
+      "version": 2,
+      "repere": "Face aux renoncements, l’urgence d’agir · Gouvernance de la protection de l’enfance",
+      "ancreFiche": ":~:text=un%20co%2Dpilotage%20plus%20fort",
+      "fragment": ":~:text=un%20co%2Dpilotage%20plus%20fort",
+      "empreinte": "9ae566de09d96069db6a09aa7edf732d8d80b9b84880c041541824fa1c5fd5d2",
+      "termes": ["fort", "pilotage"]
+    },
+    {
+      "fiche": "glucksmann-place-publique-simplifier-circuit-signalement-enfance",
+      "version": 1,
+      "repere": "Face aux renoncements, l’urgence d’agir · Signalements et prévention",
+      "ancreFiche": ":~:text=simplifier%20la%20cha%C3%AEne%20de%20protection",
+      "fragment": ":~:text=simplifier%20la%20cha%C3%AEne%20de%20protection",
+      "empreinte": "cbad3371427d8cddbd2fbb5bd885066d808e9305df72d68f85fa218197964030",
+      "termes": ["chaîne", "protection", "simplifier"]
+    }
+  ]
+}

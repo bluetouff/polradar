@@ -1,0 +1,38 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://pari-intelligence-collective.org/constitution/titre-xviii-revision-garde-democratie/",
+  "sha256Original": "61d3d36fa8a48f91ce7a893ea4e8d11d0755d618724fa9ddce8277e6a37a1730",
+  "passages": [
+    {
+      "texte": "sous réserve du secret de la défense",
+      "repere": "Titre XVIII, art. 5.",
+      "fragment": "post-2019"
+    },
+    {
+      "texte": "Article 3-1. Du socle protégé et de sa révision à froid.",
+      "repere": "Titre XVIII, art. 3-1.",
+      "fragment": ":~:text=Article%203%2D1.%20Du"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "pic-conseil-sept",
+      "version": 1,
+      "repere": "Titre XVIII, art. 5.",
+      "ancreFiche": "",
+      "fragment": "post-2019",
+      "empreinte": "34df2230f50e109a0305e58ecded9deaa24542ac458110cf524762141ae866ce",
+      "termes": ["défense", "réserve", "secret", "sous"]
+    },
+    {
+      "fiche": "pic-revision-socle-protege",
+      "version": 1,
+      "repere": "Titre XVIII, art. 3-1.",
+      "ancreFiche": ":~:text=Article%203%2D1.%20Du",
+      "fragment": ":~:text=Article%203%2D1.%20Du",
+      "empreinte": "0f660f39a12b7dbc3519b5593dfc2abb446ccce2cf767fea9f6611450fc6a428",
+      "termes": ["article", "froid", "protégé", "révision", "socle"]
+    }
+  ]
+}

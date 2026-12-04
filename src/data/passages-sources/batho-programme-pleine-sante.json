@@ -1,0 +1,145 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.delphinebatho.fr/priorites/la-pleine-sante/",
+  "sha256Original": "f1b3591f96df96920fb17c6fc52138795aa7b7b6d5cd682c3d631ca7ae4f3325",
+  "passages": [
+    {
+      "texte": "réguler l’installation des médecins",
+      "repere": "Premières propositions, point 04, « Mettre fin aux déserts médicaux ».",
+      "fragment": ":~:text=r%C3%A9guler%20l%E2%80%99installation%20des%20m%C3%A9decins"
+    },
+    {
+      "texte": "un Défenseur de la santé humaine et animale",
+      "repere": "Proposition 5, première phrase sur le Défenseur de la santé humaine et animale.",
+      "fragment": "contenu"
+    },
+    {
+      "texte": "à l’agriculture biologique et à l’agroécologie régénérative",
+      "repere": "Proposition 1, deuxième phrase du paragraphe sur les conditions des aides publiques.",
+      "fragment": "contenu"
+    },
+    {
+      "texte": "des conseils citoyens de l’eau",
+      "repere": "Proposition 2, plan d’urgence pour l’eau",
+      "fragment": "contenu"
+    },
+    {
+      "texte": "par le génie rural et l’hydrologie régénérative, agir à la source des pollutions",
+      "repere": "Plan d’urgence pour l’eau",
+      "fragment": ":~:text=par%20le%20g%C3%A9nie%20rural%20et%20l%E2%80%99hydrologie%20r%C3%A9g%C3%A9n%C3%A9rative%2C%20agir%20%C3%A0%20la%20source%20des%20pollutions"
+    },
+    {
+      "texte": "Le Nutriscore doit devenir obligatoire et la publicité interdite pour les produits nocifs.",
+      "repere": "Bien manger",
+      "fragment": ":~:text=la%20publicit%C3%A9%20interdite%20pour%20les%20produits%20nocifs"
+    },
+    {
+      "texte": "Les ingrédients toxiques dont les impacts sanitaires sont établis ne doivent plus être autorisés.",
+      "repere": "Bien manger",
+      "fragment": ":~:text=Les%20ingr%C3%A9dients%20toxiques%20dont%20les%20impacts%20sanitaires%20sont%20%C3%A9tablis%20ne%20doivent%20plus%20%C3%AAtre%20autoris%C3%A9s"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "batho-installation-medecins-centres-sante",
+      "version": 2,
+      "repere": "Premières propositions, point 04, « Mettre fin aux déserts médicaux ».",
+      "ancreFiche": ":~:text=r%C3%A9guler%20l%E2%80%99installation%20des%20m%C3%A9decins",
+      "fragment": ":~:text=r%C3%A9guler%20l%E2%80%99installation%20des%20m%C3%A9decins",
+      "empreinte": "20d01956f87ec3d39b63d5c75ca8537164fe449bb06cbaaca512f8b566229e68",
+      "termes": ["installation", "médecins", "réguler"]
+    },
+    {
+      "fiche": "batho-defenseur-sante-humaine-animale",
+      "version": 1,
+      "repere": "Proposition 5, première phrase sur le Défenseur de la santé humaine et animale.",
+      "ancreFiche": "",
+      "fragment": "contenu",
+      "empreinte": "f85a6265522a3b6c9d58a4e6222cf179dc9e9d0b9f998743611ba96797fa8cc1",
+      "termes": ["animale", "défenseur", "humaine", "santé"]
+    },
+    {
+      "fiche": "batho-aides-agricoles-bio-agroecologie",
+      "version": 1,
+      "repere": "Proposition 1, deuxième phrase du paragraphe sur les conditions des aides publiques.",
+      "ancreFiche": "",
+      "fragment": "contenu",
+      "empreinte": "22ea57418577281c26e2a1e7295d8645a9d4f3710079f0bc1926d50d1792afaa",
+      "termes": ["agriculture", "agroécologie", "biologique", "régénérative"]
+    },
+    {
+      "fiche": "batho-conseils-citoyens-eau",
+      "version": 1,
+      "repere": "Proposition 2, plan d’urgence pour l’eau",
+      "ancreFiche": "",
+      "fragment": "contenu",
+      "empreinte": "bcdec2ee07e9bb95de61753e5f239e60deef2e3abd780d469db31d4749f95b00",
+      "termes": ["citoyens", "conseils", "eau"]
+    },
+    {
+      "fiche": "batho-retention-eau-pollutions",
+      "version": 1,
+      "repere": "Plan d’urgence pour l’eau",
+      "ancreFiche": ":~:text=par%20le%20g%C3%A9nie%20rural%20et%20l%E2%80%99hydrologie%20r%C3%A9g%C3%A9n%C3%A9rative%2C%20agir%20%C3%A0%20la%20source%20des%20pollutions",
+      "fragment": ":~:text=par%20le%20g%C3%A9nie%20rural%20et%20l%E2%80%99hydrologie%20r%C3%A9g%C3%A9n%C3%A9rative%2C%20agir%20%C3%A0%20la%20source%20des%20pollutions",
+      "empreinte": "1d9a35a45fd0a1c19510f45938e054fc2a69911e57c89ca4177328b8bb91c0cc",
+      "termes": [
+        "agir",
+        "génie",
+        "hydrologie",
+        "pollutions",
+        "rural",
+        "régénérative",
+        "source"
+      ]
+    },
+    {
+      "fiche": "batho-interdire-publicite-produits-nocifs",
+      "version": 1,
+      "repere": "Bien manger",
+      "ancreFiche": ":~:text=la%20publicit%C3%A9%20interdite%20pour%20les%20produits%20nocifs",
+      "fragment": ":~:text=la%20publicit%C3%A9%20interdite%20pour%20les%20produits%20nocifs",
+      "empreinte": "04e2c6d1446fc14cbbf03031659eee25e3e15e549862d36e6aa53d673d8d9d49",
+      "termes": [
+        "devenir",
+        "doit",
+        "interdite",
+        "nocifs",
+        "nutriscore",
+        "obligatoire",
+        "produits",
+        "publicité"
+      ]
+    },
+    {
+      "fiche": "batho-retirer-ingredients-toxicite-etablie",
+      "version": 1,
+      "repere": "Bien manger",
+      "ancreFiche": ":~:text=Les%20ingr%C3%A9dients%20toxiques%20dont%20les%20impacts%20sanitaires%20sont%20%C3%A9tablis%20ne%20doivent%20plus%20%C3%AAtre%20autoris%C3%A9s",
+      "fragment": ":~:text=Les%20ingr%C3%A9dients%20toxiques%20dont%20les%20impacts%20sanitaires%20sont%20%C3%A9tablis%20ne%20doivent%20plus%20%C3%AAtre%20autoris%C3%A9s",
+      "empreinte": "cefd7ef6836dafcc5f264ba7b9eefd4e9920dfb364c603dc34efff3a0093744d",
+      "termes": [
+        "autorisés",
+        "doivent",
+        "dont",
+        "impacts",
+        "ingrédients",
+        "sanitaires",
+        "sont",
+        "toxiques",
+        "établis",
+        "être"
+      ]
+    },
+    {
+      "fiche": "batho-transformer-le-ministere-de-lagriculture-en-ministere-du-bien-manger",
+      "version": 2,
+      "repere": "Premières propositions, point 3, ministère du bien-manger",
+      "ancreFiche": ":~:text=Faire%20du%20minist%C3%A8re%20de%20l%E2%80%99agriculture%20celui%20du%20bien%2Dmanger",
+      "fragment": ":~:text=Faire%20du%20minist%C3%A8re%20de%20l%E2%80%99agriculture%20celui%20du%20bien%2Dmanger",
+      "empreinte": "39ef1d3859f477ca50650915f7f4511fc8ea1e7864a856e529756109c512ff46",
+      "termes": ["agriculture", "bien", "celui", "faire", "manger", "ministère"]
+    }
+  ]
+}

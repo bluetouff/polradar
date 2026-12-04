@@ -1,0 +1,79 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://parti-animaliste.fr/news/communique-de-presse/pendant-que-la-france-regarde-la-coupe-du-monde-300-000-animaux-abandonnes",
+  "sha256Original": "67cb8d12780324950bef4259e9ee900620e3943815ef0a93333c0e43de08445d",
+  "passages": [
+    {
+      "texte": "Un crédit d’impôt pour la stérilisation et l’identification des animaux de compagnie, afin de lever les freins économiques à des pratiques responsables ;",
+      "repere": "Dernière liste du communiqué, première demande.",
+      "fragment": ":~:text=Un%20cr%C3%A9dit%20d%E2%80%99imp%C3%B4t%20pour%20la%20st%C3%A9rilisation%20et%20l%E2%80%99identification%20des%20animaux%20de%20compagnie%2C%20afin%20de%20lever%20les%20freins%20%C3%A9conomiques%20%C3%A0%20des%20pratiques%20responsables%20%3B"
+    },
+    {
+      "texte": "Des campagnes de stérilisation à grande échelle, sans recours aux méthodes létales ;",
+      "repere": "Dernière liste du communiqué, deuxième demande.",
+      "fragment": ":~:text=Des%20campagnes%20de%20st%C3%A9rilisation%20%C3%A0%20grande%20%C3%A9chelle%2C%20sans%20recours%20aux%20m%C3%A9thodes%20l%C3%A9tales%20%3B"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "markovic-parti-credit-impot-identification-sterilisation",
+      "version": 1,
+      "repere": "Dernière liste du communiqué, première demande.",
+      "ancreFiche": "",
+      "fragment": ":~:text=Un%20cr%C3%A9dit%20d%E2%80%99imp%C3%B4t%20pour%20la%20st%C3%A9rilisation%20et%20l%E2%80%99identification%20des%20animaux%20de%20compagnie%2C%20afin%20de%20lever%20les%20freins%20%C3%A9conomiques%20%C3%A0%20des%20pratiques%20responsables%20%3B",
+      "empreinte": "c8e51b76a37e5e49f64b213d646e505134282aa9fab87713db48648e7bfc64f7",
+      "termes": [
+        "afin",
+        "animaux",
+        "compagnie",
+        "crédit",
+        "freins",
+        "identification",
+        "impôt",
+        "lever",
+        "pratiques",
+        "responsables",
+        "stérilisation",
+        "économiques"
+      ]
+    },
+    {
+      "fiche": "markovic-parti-campagnes-sterilisation",
+      "version": 1,
+      "repere": "Dernière liste du communiqué, deuxième demande.",
+      "ancreFiche": "",
+      "fragment": ":~:text=Des%20campagnes%20de%20st%C3%A9rilisation%20%C3%A0%20grande%20%C3%A9chelle%2C%20sans%20recours%20aux%20m%C3%A9thodes%20l%C3%A9tales%20%3B",
+      "empreinte": "c58f8b3af690ff2e1ba067f9c9babd0db43d95deebf7b9c598d0b29270a61768",
+      "termes": [
+        "campagnes",
+        "grande",
+        "létales",
+        "méthodes",
+        "recours",
+        "sans",
+        "stérilisation",
+        "échelle"
+      ]
+    },
+    {
+      "fiche": "markovic-parti-fourriere-raison-medicale",
+      "version": 1,
+      "repere": "Dernière liste du communiqué, troisième demande.",
+      "ancreFiche": "",
+      "fragment": ":~:text=La%20fin%20de%20la%20mise%20%C3%A0%20mort%20en%20fourri%C3%A8re%2C%20sauf%20raison%20m%C3%A9dicale%20d%C3%BBment%20justifi%C3%A9e.",
+      "empreinte": "243f7cb5311267ec765b34c9b0e5df9fad96872d5bff91124a962e1170a9d862",
+      "termes": [
+        "dûment",
+        "fin",
+        "fourrière",
+        "justifiée",
+        "mise",
+        "mort",
+        "médicale",
+        "raison",
+        "sauf"
+      ]
+    }
+  ]
+}

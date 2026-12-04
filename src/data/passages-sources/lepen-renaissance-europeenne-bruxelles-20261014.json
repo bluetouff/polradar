@@ -1,0 +1,60 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.marinelepen.com/actualites/deplacement-a-bruxelles-pour-une-renaissance-europeenne",
+  "sha256Original": "ac1c99b657a1622ecfbd6fb8bc7c0f35158775a38e303854ec79985c06b2bc87",
+  "passages": [
+    {
+      "texte": "Ainsi, Bruxelles devra renoncer aux programmes qui sortent des compétences attribuées à l’Union européenne et au soutien à la Turquie.",
+      "repere": "Section « Budget européen : des finances maîtrisées et favorables aux Français » · troisième paragraphe",
+      "fragment": ":~:text=et%20au%20soutien%20%C3%A0%20la%20Turquie"
+    },
+    {
+      "texte": "La Banque centrale européenne devrait financer à taux favorable",
+      "repere": "Section « Une Europe de la croissance et du climat » · paragraphe sur la Banque centrale européenne",
+      "fragment": ":~:text=La%20Banque%20centrale%20europ%C3%A9enne%20devrait%20financer%20%C3%A0%20taux%20favorable"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "lepen-mettre-fin-soutien-ue-turquie",
+      "version": 1,
+      "repere": "Section « Budget européen : des finances maîtrisées et favorables aux Français » · troisième paragraphe",
+      "ancreFiche": ":~:text=et%20au%20soutien%20%C3%A0%20la%20Turquie",
+      "fragment": ":~:text=et%20au%20soutien%20%C3%A0%20la%20Turquie",
+      "empreinte": "c36d4c7fe513195b3eee52b1c8d1deba30a074d555940e41fc347523def060ba",
+      "termes": [
+        "ainsi",
+        "attribuées",
+        "bruxelles",
+        "compétences",
+        "devra",
+        "européenne",
+        "programmes",
+        "qui",
+        "renoncer",
+        "sortent",
+        "soutien",
+        "turquie",
+        "union"
+      ]
+    },
+    {
+      "fiche": "lepen-bce-investissements-taux-favorables",
+      "version": 1,
+      "repere": "Section « Une Europe de la croissance et du climat » · paragraphe sur la Banque centrale européenne",
+      "ancreFiche": ":~:text=La%20Banque%20centrale%20europ%C3%A9enne%20devrait%20financer%20%C3%A0%20taux%20favorable",
+      "fragment": ":~:text=La%20Banque%20centrale%20europ%C3%A9enne%20devrait%20financer%20%C3%A0%20taux%20favorable",
+      "empreinte": "25f28fd1686a15959aa73fb0952464c17fe854c9d316c33b512690399b7d4668",
+      "termes": [
+        "banque",
+        "centrale",
+        "devrait",
+        "européenne",
+        "favorable",
+        "financer",
+        "taux"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.cnccep.fr/pdfs/Candidat-05-Jean-Lassalle-Declaration.pdf",
+  "sha256Original": "47412fb981ef141b3329cd79e51370a277c4aec97e67413ed5f0097a8dd069c5",
+  "passages": [
+    {
+      "texte": "Prêt à taux zéro de 20 000 euros pour les étudiants, garanti par l’État.",
+      "repere": "PDF, p. 1, liste des mesures pour les étudiants.",
+      "fragment": "page=1"
+    },
+    {
+      "texte": "Garantir, par la Constitution, le maintien absolu du pouvoir d’achat des retraités face à l’inflation.",
+      "repere": "Profession de foi, feuillet 1, partie sur les jeunes et les retraités.",
+      "fragment": "page=1"
+    },
+    {
+      "texte": "Lutter contre l’évasion fiscale et rétablir l’ISF (Impôt sur la fortune).",
+      "repere": "Feuillet 2, propositions sur la fiscalité et l’économie.",
+      "fragment": "page=2"
+    },
+    {
+      "texte": "« Une maison pour tous » : développer le principe de la location-accession pour faciliter l’accès à la propriété.",
+      "repere": "Feuillet 1, « Une maison pour tous ».",
+      "fragment": "page=1"
+    },
+    {
+      "texte": "Ouvrir 20 000 lits, y compris de réserve, avec le personnel soignant afférent.",
+      "repere": "Feuillet 2, partie sur l’hôpital et les déserts médicaux.",
+      "fragment": "page=2"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "lassalle-pret-etudiant-2022",
+      "version": 1,
+      "repere": "PDF, p. 1, liste des mesures pour les étudiants.",
+      "ancreFiche": "",
+      "fragment": "page=1",
+      "empreinte": "8884cbf5cfa903438ee86f58a90bd85490bdf2ddd41837e6458b774e93a7b088",
+      "termes": [
+        "000",
+        "euros",
+        "garanti",
+        "prêt",
+        "taux",
+        "zéro",
+        "état",
+        "étudiants"
+      ]
+    },
+    {
+      "fiche": "lassalle-indexation-retraites-2022",
+      "version": 1,
+      "repere": "Profession de foi, feuillet 1, partie sur les jeunes et les retraités.",
+      "ancreFiche": "",
+      "fragment": "page=1",
+      "empreinte": "0ef2a884673c75572b9ff6da2dc926697cda300f019894fd8c27975b93e9fd16",
+      "termes": [
+        "absolu",
+        "achat",
+        "constitution",
+        "face",
+        "garantir",
+        "inflation",
+        "maintien",
+        "pouvoir",
+        "retraités"
+      ]
+    },
+    {
+      "fiche": "lassalle-evasions-isf-2022",
+      "version": 1,
+      "repere": "Feuillet 2, propositions sur la fiscalité et l’économie.",
+      "ancreFiche": "",
+      "fragment": "page=2",
+      "empreinte": "b3bda0fc2aa2a8ddbd09af5f73e3f3be3d5ab0aa396c200cae82b1a4b2441fdc",
+      "termes": [
+        "contre",
+        "fiscale",
+        "fortune",
+        "impôt",
+        "isf",
+        "lutter",
+        "rétablir",
+        "évasion"
+      ]
+    },
+    {
+      "fiche": "lassalle-location-accession-2022",
+      "version": 1,
+      "repere": "Feuillet 1, « Une maison pour tous ».",
+      "ancreFiche": "",
+      "fragment": "page=1",
+      "empreinte": "ac3067e031c5a198d77f47554421084de7fd4fb164a26b11b760dc7754acd00d",
+      "termes": [
+        "accession",
+        "accès",
+        "développer",
+        "faciliter",
+        "location",
+        "maison",
+        "principe",
+        "propriété",
+        "tous"
+      ]
+    },
+    {
+      "fiche": "lassalle-lits-hopital-2022",
+      "version": 1,
+      "repere": "Feuillet 2, partie sur l’hôpital et les déserts médicaux.",
+      "ancreFiche": "",
+      "fragment": "page=2",
+      "empreinte": "638202cbf48e3ff1bd54f8cd45c8859f5f20e2d29d7b3f6ff45fcc4fe0ecbbd5",
+      "termes": [
+        "000",
+        "afférent",
+        "compris",
+        "lits",
+        "ouvrir",
+        "personnel",
+        "réserve",
+        "soignant"
+      ]
+    }
+  ]
+}

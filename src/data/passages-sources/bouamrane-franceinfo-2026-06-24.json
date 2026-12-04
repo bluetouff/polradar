@@ -1,0 +1,38 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.franceinfo.fr/replay-magazine/franceinfo/l-invite-politique/l-invite-politique-du-mercredi-24-juin-2026_8043938.html",
+  "sha256Original": "f112ee2f6688c5f24bea7a5ee04a4ba405cea6eea027d5e77ece11ce3765e9cf",
+  "passages": [
+    {
+      "texte": "un fonds souverain de 100 milliards d'euros",
+      "repere": "Entretien du 24 juin 2026, réponse à la question sur l’offre de logements et les passoires thermiques.",
+      "fragment": ":~:text=un%20fonds%20souverain%20de%20100%20milliards%20d%27euros"
+    },
+    {
+      "texte": "un droit de retrait qui s'opère branche par branche, secteur par secteur",
+      "repere": "Entretien du 24 juin 2026, réponse après la relance sur le droit de retrait existant.",
+      "fragment": ":~:text=un%20droit%20de%20retrait%20qui%20s%E2%80%99op%C3%A8re%20branche%20par%20branche%2C%20secteur%20par%20secteur"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "bouamrane-fonds-souverain-logement-100-milliards",
+      "version": 1,
+      "repere": "Entretien du 24 juin 2026, réponse à la question sur l’offre de logements et les passoires thermiques.",
+      "ancreFiche": ":~:text=un%20fonds%20souverain%20de%20100%20milliards%20d%27euros",
+      "fragment": ":~:text=un%20fonds%20souverain%20de%20100%20milliards%20d%27euros",
+      "empreinte": "541542a5b889d4827e9ca7925f6122b0d3f364a36a86d128febd901562b6ab3e",
+      "termes": ["100", "euros", "fonds", "milliards", "souverain"]
+    },
+    {
+      "fiche": "bouamrane-droit-retrait-canicule-par-branche",
+      "version": 1,
+      "repere": "Entretien du 24 juin 2026, réponse après la relance sur le droit de retrait existant.",
+      "ancreFiche": ":~:text=un%20droit%20de%20retrait%20qui%20s%E2%80%99op%C3%A8re%20branche%20par%20branche%2C%20secteur%20par%20secteur",
+      "fragment": ":~:text=un%20droit%20de%20retrait%20qui%20s%E2%80%99op%C3%A8re%20branche%20par%20branche%2C%20secteur%20par%20secteur",
+      "empreinte": "95e99490728dc7e07de002faef695f2b7ad9ae7b1b46d1c66e47f42c8ac56e62",
+      "termes": ["branche", "droit", "opère", "qui", "retrait", "secteur"]
+    }
+  ]
+}

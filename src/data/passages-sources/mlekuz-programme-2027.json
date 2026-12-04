@@ -1,0 +1,38 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://trajectoire2027.fr/programme",
+  "sha256Original": "90ed4acb0e1e4c8541270c73cbe85b7bdea4623175a304f0b9c7972a0b9dc3b1",
+  "passages": [
+    {
+      "texte": "de la coalition arrivée en tête",
+      "repere": "Mais que se passe-t-il pendant ces deux ans ?",
+      "fragment": "contenu"
+    },
+    {
+      "texte": "des États généraux de la démocratie",
+      "repere": "Calendrier conditionnel, étapes 3 et 5.",
+      "fragment": "contenu"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "mlekuz-institutions-gouvernement-transition",
+      "version": 1,
+      "repere": "Mais que se passe-t-il pendant ces deux ans ?",
+      "ancreFiche": "",
+      "fragment": "contenu",
+      "empreinte": "7927a6a8bd1a9a98d72d772f036d65f7ca5710f54a66f95a0c4644e3b6ab066d",
+      "termes": ["arrivée", "coalition", "tête"]
+    },
+    {
+      "fiche": "mlekuz-etats-generaux",
+      "version": 1,
+      "repere": "Calendrier conditionnel, étapes 3 et 5.",
+      "ancreFiche": "",
+      "fragment": "contenu",
+      "empreinte": "84196f2e837d012052959f14ae5fc062b975f31acb196bc1a41107afa93079ff",
+      "termes": ["démocratie", "généraux", "états"]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.unenouvelleenergie.fr/a-saint-raphael-david-lisnard-lance-sa-campagne-pour-faire-gagner-la-france-qui-fait/",
+  "sha256Original": "c03cfb690794a0f19602ea3661092186c1852d9a41f0c731bafdff5b74092180",
+  "passages": [
+    {
+      "texte": "une aide médicale d’urgence ciblée sur les soins vitaux",
+      "repere": "Section « Maîtriser l’immigration et renouer avec l’assimilation », discours du 3 juillet 2026.",
+      "fragment": ":~:text=une%20aide%20m%C3%A9dicale%20d%E2%80%99urgence%20cibl%C3%A9e%20sur%20les%20soins%20vitaux"
+    },
+    {
+      "texte": "référendum d’initiative populaire",
+      "repere": "Section « Reprendre le contrôle de nos institutions », discours du 3 juillet 2026.",
+      "fragment": ":~:text=r%C3%A9f%C3%A9rendum%20d%E2%80%99initiative%20populaire"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "lisnard-remplacer-ame-par-aide-medicale-urgence",
+      "version": 1,
+      "repere": "Section « Maîtriser l’immigration et renouer avec l’assimilation », discours du 3 juillet 2026.",
+      "ancreFiche": ":~:text=une%20aide%20m%C3%A9dicale%20d%E2%80%99urgence%20cibl%C3%A9e%20sur%20les%20soins%20vitaux",
+      "fragment": ":~:text=une%20aide%20m%C3%A9dicale%20d%E2%80%99urgence%20cibl%C3%A9e%20sur%20les%20soins%20vitaux",
+      "empreinte": "a8004cb53c08bdc19bd67fc69dc97b779e150e3893fb1d915a87440f90aaaf16",
+      "termes": ["aide", "ciblée", "médicale", "soins", "urgence", "vitaux"]
+    },
+    {
+      "fiche": "lisnard-referendum-initiative-populaire",
+      "version": 2,
+      "repere": "Section « Reprendre le contrôle de nos institutions », discours du 3 juillet 2026.",
+      "ancreFiche": ":~:text=r%C3%A9f%C3%A9rendum%20d%E2%80%99initiative%20populaire",
+      "fragment": ":~:text=r%C3%A9f%C3%A9rendum%20d%E2%80%99initiative%20populaire",
+      "empreinte": "189e2492acb4353299bc79101f45809972fd01225ce1787a0d48f5b700216aed",
+      "termes": ["initiative", "populaire", "référendum"]
+    }
+  ]
+}

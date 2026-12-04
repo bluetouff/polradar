@@ -1,0 +1,111 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://upr.fr/universites/discours-de-rentree-2026-de-francois-asselineau-la-liberation-nationale",
+  "sha256Original": "00aa4ea68b6bde6a38b6b3ac74dd7cfa90281b4f230b0af48435bcc53130b06d",
+  "passages": [
+    {
+      "texte": "l’article 50 du Traité sur l’Union européenne",
+      "repere": "Synthèse de l’UPR, Souveraineté et politique étrangère, point Activation de l’article 50",
+      "fragment": "top"
+    },
+    {
+      "texte": "Nationalisation de la dette publique : lancement d’un grand emprunt national réservé aux Français pour racheter la dette publique détenue par des fonds étrangers.",
+      "repere": "Synthèse de l’UPR, Frontières, capital et économie, Nationalisation de la dette publique",
+      "fragment": "top"
+    },
+    {
+      "texte": "Guerre en Ukraine : arrêt immédiat de tout versement d’aides financières et militaires à l’Ukraine dès sa prise de fonction.",
+      "repere": "Synthèse officielle du discours de rentrée, rubrique Guerre en Ukraine.",
+      "fragment": "top"
+    },
+    {
+      "texte": "inscription dans la Constitution de la France comme une « République laïque de tradition chrétienne ».",
+      "repere": "Réforme des institutions, passage sur la définition constitutionnelle de la France.",
+      "fragment": "top"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "asselineau-europe-article-50",
+      "version": 2,
+      "repere": "Synthèse de l’UPR, Souveraineté et politique étrangère, point Activation de l’article 50",
+      "ancreFiche": "",
+      "fragment": "top",
+      "empreinte": "440e912204e18e3446c8b42876cb619a8525ed2cf933c37debbda15c93075159",
+      "termes": ["article", "européenne", "traité", "union"]
+    },
+    {
+      "fiche": "asselineau-fiscalite-emprunt-national",
+      "version": 2,
+      "repere": "Synthèse de l’UPR, Frontières, capital et économie, Nationalisation de la dette publique",
+      "ancreFiche": "",
+      "fragment": "top",
+      "empreinte": "6848518e9d853e95151b95ff021a9faa4fb56c238605393bc69d934693b9f0cc",
+      "termes": [
+        "dette",
+        "détenue",
+        "emprunt",
+        "fonds",
+        "français",
+        "grand",
+        "lancement",
+        "national",
+        "nationalisation",
+        "publique",
+        "racheter",
+        "réservé",
+        "étrangers"
+      ]
+    },
+    {
+      "fiche": "asselineau-arret-aides-ukraine",
+      "version": 2,
+      "repere": "Synthèse officielle du discours de rentrée, rubrique Guerre en Ukraine.",
+      "ancreFiche": "",
+      "fragment": "top",
+      "empreinte": "27391735d3a731cb203cc938535725a8abf0acba62d5022559e93dc3997d1b3a",
+      "termes": [
+        "aides",
+        "arrêt",
+        "dès",
+        "financières",
+        "fonction",
+        "guerre",
+        "immédiat",
+        "militaires",
+        "prise",
+        "tout",
+        "ukraine",
+        "versement"
+      ]
+    },
+    {
+      "fiche": "asselineau-republique-tradition-chretienne",
+      "version": 1,
+      "repere": "Réforme des institutions, passage sur la définition constitutionnelle de la France.",
+      "ancreFiche": "",
+      "fragment": "top",
+      "empreinte": "d0423e9d3d5b70817b6db25a3a18faaa31153e8320c648bda4c0a13f60b55349",
+      "termes": [
+        "chrétienne",
+        "comme",
+        "constitution",
+        "france",
+        "inscription",
+        "laïque",
+        "république",
+        "tradition"
+      ]
+    },
+    {
+      "fiche": "asselineau-primaute-peuple-conseil-constitutionnel",
+      "version": 1,
+      "repere": "Démocratie directe",
+      "ancreFiche": ":~:text=primaut%C3%A9%20du%20peuple%20sur%20le%20Conseil%20constitutionnel",
+      "fragment": ":~:text=primaut%C3%A9%20du%20peuple%20sur%20le%20Conseil%20constitutionnel",
+      "empreinte": "ce671b2cc79eb1e3da767a3328d52400e41098b67d9403a78323967d26edbe31",
+      "termes": ["conseil", "constitutionnel", "peuple", "primauté"]
+    }
+  ]
+}

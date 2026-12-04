@@ -1,0 +1,38 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.unenouvelleenergie.fr/pour-une-reforme-des-retraites-qui-reconcilie-les-generations/",
+  "sha256Original": "54ccd4c794de3a114bbfb8f948bf96126ecafad36ab68a2abe52864b9ea52cc9",
+  "passages": [
+    {
+      "texte": "mettre fin aux régimes spéciaux",
+      "repere": "Tribune du 17 novembre, paragraphe sur la convergence des règles du public et du privé.",
+      "fragment": ":~:text=mettre%20fin%20aux%20r%C3%A9gimes%20sp%C3%A9ciaux"
+    },
+    {
+      "texte": "en reconnaissant l’usure réelle",
+      "repere": "Tribune du 17 novembre, passage sur la reconnaissance de l’usure professionnelle.",
+      "fragment": ":~:text=en%20reconnaissant%20l%E2%80%99usure%20r%C3%A9elle"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "lisnard-mettre-fin-regimes-speciaux",
+      "version": 1,
+      "repere": "Tribune du 17 novembre, paragraphe sur la convergence des règles du public et du privé.",
+      "ancreFiche": ":~:text=mettre%20fin%20aux%20r%C3%A9gimes%20sp%C3%A9ciaux",
+      "fragment": ":~:text=mettre%20fin%20aux%20r%C3%A9gimes%20sp%C3%A9ciaux",
+      "empreinte": "61472dcf65b8ab6176c10181d745dfde43f2c1df887ef5a2af199ea105714c48",
+      "termes": ["fin", "mettre", "régimes", "spéciaux"]
+    },
+    {
+      "fiche": "lisnard-criteres-usure-retraite",
+      "version": 1,
+      "repere": "Tribune du 17 novembre, passage sur la reconnaissance de l’usure professionnelle.",
+      "ancreFiche": ":~:text=en%20reconnaissant%20l%E2%80%99usure%20r%C3%A9elle",
+      "fragment": ":~:text=en%20reconnaissant%20l%E2%80%99usure%20r%C3%A9elle",
+      "empreinte": "9da14e2dd866c164b37328578f91cb63f5be766c78ef501bcbc18c2abd252a06",
+      "termes": ["reconnaissant", "réelle", "usure"]
+    }
+  ]
+}

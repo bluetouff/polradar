@@ -1,0 +1,47 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.edouardphilippe.fr/actualites/a-annemasse-edouard-philippe-veut-renforcer-l-autorite-de-l-etat-face-au",
+  "sha256Original": "34a8a0c03b84a09912df3b7eec3cd87395ad8d2f2169af03da84525492182453",
+  "passages": [
+    {
+      "texte": "250 000 sapeurs-pompiers volontaires d’ici la fin du quinquennat ;",
+      "repere": "Congrès des sapeurs-pompiers, liste des propositions pour la sécurité civile",
+      "fragment": ":~:text=250%20000%20sapeurs%2Dpompiers%20volontaires"
+    },
+    {
+      "texte": "une meilleure reconnaissance des cancers liés au métier.",
+      "repere": "Congrès des sapeurs-pompiers, volet de santé au travail",
+      "fragment": ":~:text=une%20meilleure%20reconnaissance%20des%20cancers%20li%C3%A9s%20au%20m%C3%A9tier"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "philippe-pompiers-250000-volontaires-fin-quinquennat",
+      "version": 1,
+      "repere": "Congrès des sapeurs-pompiers, liste des propositions pour la sécurité civile",
+      "ancreFiche": ":~:text=250%20000%20sapeurs%2Dpompiers%20volontaires",
+      "fragment": ":~:text=250%20000%20sapeurs%2Dpompiers%20volontaires",
+      "empreinte": "23142fba127458a4ad43b851c04ead7713325ad0dd0573b48d95b0cd6c53dddb",
+      "termes": [
+        "000",
+        "250",
+        "fin",
+        "ici",
+        "pompiers",
+        "quinquennat",
+        "sapeurs",
+        "volontaires"
+      ]
+    },
+    {
+      "fiche": "philippe-mieux-reconnaitre-cancers-professionnels-pompiers",
+      "version": 1,
+      "repere": "Congrès des sapeurs-pompiers, volet de santé au travail",
+      "ancreFiche": ":~:text=une%20meilleure%20reconnaissance%20des%20cancers%20li%C3%A9s%20au%20m%C3%A9tier",
+      "fragment": ":~:text=une%20meilleure%20reconnaissance%20des%20cancers%20li%C3%A9s%20au%20m%C3%A9tier",
+      "empreinte": "575e282b47876222633d6ce955b64930841ea5e8929cb6cb74a22be2ecab69b0",
+      "termes": ["cancers", "liés", "meilleure", "métier", "reconnaissance"]
+    }
+  ]
+}

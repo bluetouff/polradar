@@ -1,0 +1,47 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.debout-la-france.fr/wp-content/uploads/2026/01/Famille-2026_01-02_Livret.pdf",
+  "sha256Original": "f8e432f664b6de56847ac57b53565057b18a81d7e09f0cf0e1a02f3ed94d8411",
+  "passages": [
+    {
+      "texte": "L’État doit soutenir les communes et les entreprises pour ouvrir de nouvelles places.",
+      "repere": "Livret Famille, p. 3, partie sur la garde des enfants.",
+      "fragment": "page=3"
+    },
+    {
+      "texte": "aux parents d’enfants de moins de",
+      "repere": "Livret Famille, p. 3, télétravail pour les parents de jeunes enfants.",
+      "fragment": "page=3"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "dlf-places-creches-cinq-ans",
+      "version": 1,
+      "repere": "Livret Famille, p. 3, partie sur la garde des enfants.",
+      "ancreFiche": "",
+      "fragment": "page=3",
+      "empreinte": "57b236168d1bba0aad3f6e53746b979df38693ee4c388d9aa1759cfcc869f216",
+      "termes": [
+        "communes",
+        "doit",
+        "entreprises",
+        "nouvelles",
+        "ouvrir",
+        "places",
+        "soutenir",
+        "état"
+      ]
+    },
+    {
+      "fiche": "dlf-teletravail-parents",
+      "version": 1,
+      "repere": "Livret Famille, p. 3, télétravail pour les parents de jeunes enfants.",
+      "ancreFiche": "",
+      "fragment": "page=3",
+      "empreinte": "1ee945cb112446556c3a7489c5811f208703da79ae5d15cc07ad3cbdd74610a6",
+      "termes": ["enfants", "moins", "parents"]
+    }
+  ]
+}

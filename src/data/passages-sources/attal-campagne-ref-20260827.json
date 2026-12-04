@@ -1,0 +1,60 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://attalpresident.fr/actualites/a-la-ref-gabriel-attal-grand-gagnant-du-premier-debat-de-la-presidentielle-2027",
+  "sha256Original": "27ab9bb86987c7f6018d108f96bcb0fc9810601bda519d9a64629efc07fc123e",
+  "passages": [
+    {
+      "texte": "Relancer le logement et permettre à nouveau aux Français de devenir propriétaires",
+      "repere": "Section « Relancer le logement et permettre à nouveau aux Français de devenir propriétaires », paragraphe sur l’accession à la propriété.",
+      "fragment": "relancer-le-logement-et-permettre-a-nouveau-aux-francais-de-devenir-proprietaire"
+    },
+    {
+      "texte": "maires qui autorisent de nouveaux logements",
+      "repere": "Section « Relancer le logement et permettre à nouveau aux Français de devenir propriétaires », paragraphe sur les règles de construction et les incitations aux maires.",
+      "fragment": "main"
+    },
+    {
+      "texte": "cotisation sur la valeur ajoutée des entreprises",
+      "repere": "Section « Assumer une politique pro-business et garantir dix ans de stabilité fiscale », dernier paragraphe avant la citation.",
+      "fragment": "main"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "attal-ref-faciliter-achat-logement-social-locataire",
+      "version": 1,
+      "repere": "Section « Relancer le logement et permettre à nouveau aux Français de devenir propriétaires », paragraphe sur l’accession à la propriété.",
+      "ancreFiche": "",
+      "fragment": "relancer-le-logement-et-permettre-a-nouveau-aux-francais-de-devenir-proprietaire",
+      "empreinte": "5340e9486d80b3375b7dc32436e778a23b249f3d4e54e3df4f100536e9693bff",
+      "termes": [
+        "devenir",
+        "français",
+        "logement",
+        "nouveau",
+        "permettre",
+        "propriétaires",
+        "relancer"
+      ]
+    },
+    {
+      "fiche": "attal-ref-renforcer-incitations-maires-construction-logements",
+      "version": 1,
+      "repere": "Section « Relancer le logement et permettre à nouveau aux Français de devenir propriétaires », paragraphe sur les règles de construction et les incitations aux maires.",
+      "ancreFiche": "",
+      "fragment": "main",
+      "empreinte": "7ca5b1a4ef441ad43c0eee63a8351d2dbab7f6ba1d845c4660b0d2d0b3e145e5",
+      "termes": ["autorisent", "logements", "maires", "nouveaux", "qui"]
+    },
+    {
+      "fiche": "attal-ref-achever-suppression-cvae",
+      "version": 1,
+      "repere": "Section « Assumer une politique pro-business et garantir dix ans de stabilité fiscale », dernier paragraphe avant la citation.",
+      "ancreFiche": "",
+      "fragment": "main",
+      "empreinte": "224bca55789eceb934ef45f859991ff19f541d9af719fda225fa3c48ab45cbfe",
+      "termes": ["ajoutée", "cotisation", "entreprises", "valeur"]
+    }
+  ]
+}

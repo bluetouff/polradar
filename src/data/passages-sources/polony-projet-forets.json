@@ -1,0 +1,46 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.npolony.fr/projet/forets",
+  "sha256Original": "b757a027afa2c899cf9a54c5acc435a9901252511b06136f5b06a47205d4dc00",
+  "passages": [
+    {
+      "texte": "« Redonner des moyens humains et financiers à l’Office national des forêts »",
+      "repere": "Faire des forestiers une priorité nationale · vidéo à 6:32",
+      "fragment": ":~:text=Redonner%20des%20moyens%20humains%20et%20financiers%20%C3%A0%20l%E2%80%99Office%20national%20des%20for%C3%AAts"
+    },
+    {
+      "texte": "« Une véritable filière française de bombardiers d’eau »",
+      "repere": "Filière française de bombardiers d’eau et objectif de flotte · vidéo à 6:40 puis 6:49",
+      "fragment": ":~:text=Une%20v%C3%A9ritable%20fili%C3%A8re%20fran%C3%A7aise%20de%20bombardiers%20d%E2%80%99eau"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "polony-projet-renforcer-moyens-office-national-forets",
+      "version": 1,
+      "repere": "Faire des forestiers une priorité nationale · vidéo à 6:32",
+      "ancreFiche": ":~:text=Redonner%20des%20moyens%20humains%20et%20financiers%20%C3%A0%20l%E2%80%99Office%20national%20des%20for%C3%AAts",
+      "fragment": ":~:text=Redonner%20des%20moyens%20humains%20et%20financiers%20%C3%A0%20l%E2%80%99Office%20national%20des%20for%C3%AAts",
+      "empreinte": "23f2bc2064fac0ada5e786ec230a15d93e5f2ec39f477b5e0c6ad4c6904fc831",
+      "termes": [
+        "financiers",
+        "forêts",
+        "humains",
+        "moyens",
+        "national",
+        "office",
+        "redonner"
+      ]
+    },
+    {
+      "fiche": "polony-projet-filiere-francaise-bombardiers-eau",
+      "version": 1,
+      "repere": "Filière française de bombardiers d’eau et objectif de flotte · vidéo à 6:40 puis 6:49",
+      "ancreFiche": ":~:text=Une%20v%C3%A9ritable%20fili%C3%A8re%20fran%C3%A7aise%20de%20bombardiers%20d%E2%80%99eau",
+      "fragment": ":~:text=Une%20v%C3%A9ritable%20fili%C3%A8re%20fran%C3%A7aise%20de%20bombardiers%20d%E2%80%99eau",
+      "empreinte": "6f4e5a4772595eb28f59067c197787bacf0bcdb686d59e74e9cf67d0395e4762",
+      "termes": ["bombardiers", "eau", "filière", "française", "véritable"]
+    }
+  ]
+}

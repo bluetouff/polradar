@@ -1,0 +1,102 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.sergetinland2027.fr/agriculture/",
+  "sha256Original": "74d807f157cb330db47f98adb961ec346bb9b3b312d2c477488c12751e2b3b9a",
+  "passages": [
+    {
+      "texte": "Interdire pour toutes raisons le rachat des terres agricoles française par des pays étrangers ou des consortiums étrangers",
+      "repere": "Agriculture · passage sur « protéger le foncier agricole des expropriations et des rachats étrangers ».",
+      "fragment": ":~:text=rachat%20des%20terres%20agricoles"
+    },
+    {
+      "texte": "Favoriser l’installation de jeunes agriculteurs.",
+      "repere": "Agriculture · passage sur « faciliter l’installation de jeunes agriculteurs et développer les circuits courts ».",
+      "fragment": ":~:text=l%E2%80%99installation%20de%20jeunes%20agriculteurs"
+    },
+    {
+      "texte": "Libéralisation des semences",
+      "repere": "Agriculture · passage sur « libéraliser l’usage des semences traditionnelles et anciennes ».",
+      "fragment": ":~:text=Lib%C3%A9ralisation%20des%20semences"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "tinland-proteger-terres-agricoles",
+      "version": 1,
+      "repere": "Agriculture · passage sur « protéger le foncier agricole des expropriations et des rachats étrangers ».",
+      "ancreFiche": ":~:text=rachat%20des%20terres%20agricoles",
+      "fragment": ":~:text=rachat%20des%20terres%20agricoles",
+      "empreinte": "401339508eb8f9d29dc9f5a203ed4cc5f8b5d65581ad0f2979817e0ff591731e",
+      "termes": [
+        "agricoles",
+        "consortiums",
+        "française",
+        "interdire",
+        "pays",
+        "rachat",
+        "raisons",
+        "terres",
+        "toutes",
+        "étrangers"
+      ]
+    },
+    {
+      "fiche": "tinland-fermes-circuits-courts",
+      "version": 1,
+      "repere": "Agriculture · passage sur « faciliter l’installation de jeunes agriculteurs et développer les circuits courts ».",
+      "ancreFiche": ":~:text=l%E2%80%99installation%20de%20jeunes%20agriculteurs",
+      "fragment": ":~:text=l%E2%80%99installation%20de%20jeunes%20agriculteurs",
+      "empreinte": "e369ff66f06abd5d4371c4d1594fcb7c59de0e94e0d88b05229cfd82cf8efd12",
+      "termes": ["agriculteurs", "favoriser", "installation", "jeunes"]
+    },
+    {
+      "fiche": "tinland-interdire-ogm",
+      "version": 1,
+      "repere": "Agriculture · passage sur « interdire les ogm sur le territoire français ».",
+      "ancreFiche": ":~:text=Interdiction%20totale%20sur%20le%20territoire%20fran%C3%A7ais%20des%20OGM",
+      "fragment": ":~:text=Interdiction%20totale%20sur%20le%20territoire%20fran%C3%A7ais%20des%20OGM",
+      "empreinte": "5c46c76f8f6be901d7a19839e6996d23493637dba46726dad67c4aad216a68d6",
+      "termes": ["français", "interdiction", "ogm", "territoire", "totale"]
+    },
+    {
+      "fiche": "tinland-semences-anciennes",
+      "version": 1,
+      "repere": "Agriculture · passage sur « libéraliser l’usage des semences traditionnelles et anciennes ».",
+      "ancreFiche": ":~:text=Lib%C3%A9ralisation%20des%20semences",
+      "fragment": ":~:text=Lib%C3%A9ralisation%20des%20semences",
+      "empreinte": "7fbe622cf8d17a503ba3e06e97fd1198582ca493156c9261ec4bd6e1aa548fbf",
+      "termes": ["libéralisation", "semences"]
+    },
+    {
+      "fiche": "tinland-sortie-politique-agricole-commune",
+      "version": 1,
+      "repere": "Agriculture · passage sur « mettre fin à l’application de la politique agricole commune en france ».",
+      "ancreFiche": ":~:text=Fin%20de%20la%20politique%20agricole%20commune",
+      "fragment": ":~:text=Fin%20de%20la%20politique%20agricole%20commune",
+      "empreinte": "0ebba2e81e374d7884cb4082bc99a33dc5caf0ba409f83a1b46ec921274a5a31",
+      "termes": [
+        "agricole",
+        "car",
+        "commune",
+        "dernière",
+        "fin",
+        "france",
+        "mais",
+        "politique",
+        "production",
+        "seulement",
+        "subventionne"
+      ]
+    },
+    {
+      "fiche": "tinland-interdire-neonicotinoides",
+      "version": 1,
+      "repere": "Agriculture · passage sur « interdire les néonicotinoïdes et réglementer davantage les insecticides ».",
+      "ancreFiche": ":~:text=Gestion%20appropri%C3%A9e%20des%20pesticides",
+      "fragment": ":~:text=Gestion%20appropri%C3%A9e%20des%20pesticides",
+      "empreinte": "c160d5e323197bd1be14c3f7693c0d8b72acdeb009af0e957734e9229b0c0738",
+      "termes": ["appropriée", "gestion", "pesticides"]
+    }
+  ]
+}

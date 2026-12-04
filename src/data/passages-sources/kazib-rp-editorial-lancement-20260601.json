@@ -1,0 +1,52 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.revolutionpermanente.fr/Presidentielle-2027-Anasse-Kazib-veut-faire-entendre-la-voix-de-la-nouvelle-classe-ouvriere?amp=1",
+  "sha256Original": "fd550202284c19839f9045be10bf7b7ffe71358f31d8232fa9371410140d940b",
+  "passages": [
+    {
+      "texte": "sous contrôle des travailleurs et des usagers",
+      "repere": "Section « Une campagne ouvrière, anti-patronale, anti-impérialiste et révolutionnaire », paragraphe sur les services publics et la réaffectation des crédits militaires",
+      "fragment": ":~:text=sous%20contr%C3%B4le%20des%20travailleurs%20et%20des%20usagers"
+    },
+    {
+      "texte": "du Sénat ou du Conseil constitutionnel",
+      "repere": "Section « Une campagne ouvrière, anti-patronale, anti-impérialiste et révolutionnaire », paragraphe sur les institutions de la Ve République",
+      "fragment": ":~:text=du%20S%C3%A9nat%20ou%20du%20Conseil%20constitutionnel"
+    },
+    {
+      "texte": "Ses membres devraient être élus pour deux ans",
+      "repere": "Section « Une campagne ouvrière, anti-patronale, anti-impérialiste et révolutionnaire », paragraphe sur les institutions et la durée des mandats",
+      "fragment": ":~:text=Ses%20membres%20devraient%20%C3%AAtre%20%C3%A9lus%20pour%20deux%20ans"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "kazib-services-publics-controle-travailleurs",
+      "version": 2,
+      "repere": "Section « Une campagne ouvrière, anti-patronale, anti-impérialiste et révolutionnaire », paragraphe sur les services publics et la réaffectation des crédits militaires",
+      "ancreFiche": ":~:text=sous%20contr%C3%B4le%20des%20travailleurs%20et%20des%20usagers",
+      "fragment": ":~:text=sous%20contr%C3%B4le%20des%20travailleurs%20et%20des%20usagers",
+      "empreinte": "aa32273526e7f8e3798f39198054abcbe005ff22f74651cef0bd257d7e0b53f1",
+      "termes": ["contrôle", "sous", "travailleurs", "usagers"]
+    },
+    {
+      "fiche": "kazib-supprimer-conseil-constitutionnel",
+      "version": 1,
+      "repere": "Section « Une campagne ouvrière, anti-patronale, anti-impérialiste et révolutionnaire », paragraphe sur les institutions de la Ve République",
+      "ancreFiche": ":~:text=du%20S%C3%A9nat%20ou%20du%20Conseil%20constitutionnel",
+      "fragment": ":~:text=du%20S%C3%A9nat%20ou%20du%20Conseil%20constitutionnel",
+      "empreinte": "797ebae4b91c96eea2288872ca917bfd59c7b49881fcf962cefbfc161f10dd11",
+      "termes": ["conseil", "constitutionnel", "sénat"]
+    },
+    {
+      "fiche": "kazib-reunir-executif-et-legislatif-dans-assemblee-mandats-deux-ans",
+      "version": 1,
+      "repere": "Section « Une campagne ouvrière, anti-patronale, anti-impérialiste et révolutionnaire », paragraphe sur les institutions et la durée des mandats",
+      "ancreFiche": ":~:text=Ses%20membres%20devraient%20%C3%AAtre%20%C3%A9lus%20pour%20deux%20ans",
+      "fragment": ":~:text=Ses%20membres%20devraient%20%C3%AAtre%20%C3%A9lus%20pour%20deux%20ans",
+      "empreinte": "85a3a370f552a2fe23635918c099caf07ea9dc1f48061fc3b7f5de7bb2f04971",
+      "termes": ["ans", "deux", "devraient", "membres", "élus", "être"]
+    }
+  ]
+}

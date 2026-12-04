@@ -1,0 +1,52 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.avecretailleau.fr/projet/mesure/liberer-les-etablissements-et-rendre-aux-familles-la",
+  "sha256Original": "f9efb26851a06578b26b286e135cccff6df083aef6c7c4a88e55681cd4be1ecd",
+  "passages": [
+    {
+      "texte": "au français, au calcul et à l'anglais",
+      "repere": "Section « L’engagement »",
+      "fragment": ":~:text=au%20fran%C3%A7ais%2C%20au%20calcul%20et%20%C3%A0%20l%27anglais"
+    },
+    {
+      "texte": "Le temps scolaire sera par ailleurs étendu en ramenant les vacances de seize à quatorze semaines, à la moyenne des pays européens.",
+      "repere": "Dernière phrase de la section « L’engagement ».",
+      "fragment": ":~:text=ramenant%20les%20vacances%20de%20seize%20%C3%A0%20quatorze%20semaines"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "retailleau-reaffecter-heures-educations-transversales",
+      "version": 1,
+      "repere": "Section « L’engagement »",
+      "ancreFiche": "",
+      "fragment": ":~:text=au%20fran%C3%A7ais%2C%20au%20calcul%20et%20%C3%A0%20l%27anglais",
+      "empreinte": "6b2718b9b122378bdd83e6c5787a90a5af21909272b4d487cc8722e7addea0e6",
+      "termes": ["anglais", "calcul", "français"]
+    },
+    {
+      "fiche": "retailleau-campagne-vacances-quatorze-semaines",
+      "version": 1,
+      "repere": "Dernière phrase de la section « L’engagement ».",
+      "ancreFiche": ":~:text=ramenant%20les%20vacances%20de%20seize%20%C3%A0%20quatorze%20semaines",
+      "fragment": ":~:text=ramenant%20les%20vacances%20de%20seize%20%C3%A0%20quatorze%20semaines",
+      "empreinte": "411ae429ed0954fc59b2e827ed9d0b9e6d8a2074f4583a452df05dae2a98d977",
+      "termes": [
+        "ailleurs",
+        "européens",
+        "moyenne",
+        "pays",
+        "quatorze",
+        "ramenant",
+        "scolaire",
+        "seize",
+        "semaines",
+        "sera",
+        "temps",
+        "vacances",
+        "étendu"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://dubuisson2027.fr/dossiers/11-referendum",
+  "sha256Original": "4e5def6e6251636a78950ec48d3fbfd8c314acb7eba1e0979506561fb3906873",
+  "passages": [
+    {
+      "texte": "le président doit pouvoir demander au peuple de trancher",
+      "repere": "Un outil qui ne remplace pas le Parlement, paragraphe sur le blocage de l’Assemblée.",
+      "fragment": ":~:text=le%20pr%C3%A9sident%20doit%20pouvoir%20demander%20au%20peuple%20de%20trancher"
+    },
+    {
+      "texte": "La voix des collectivités",
+      "repere": "La voix des collectivités",
+      "fragment": ":~:text=La%20voix%20des%20collectivit%C3%A9s"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "dubuisson-referendum-decisions-essentielles",
+      "version": 2,
+      "repere": "Un outil qui ne remplace pas le Parlement, paragraphe sur le blocage de l’Assemblée.",
+      "ancreFiche": ":~:text=le%20pr%C3%A9sident%20doit%20pouvoir%20demander%20au%20peuple%20de%20trancher",
+      "fragment": ":~:text=le%20pr%C3%A9sident%20doit%20pouvoir%20demander%20au%20peuple%20de%20trancher",
+      "empreinte": "8d5aa5ebe0e3d7c85b23deab36718c37d421ca1415bc6e0d8d45d6783fb41404",
+      "termes": [
+        "demander",
+        "doit",
+        "peuple",
+        "pouvoir",
+        "président",
+        "trancher"
+      ]
+    },
+    {
+      "fiche": "dubuisson-consultation-collectivites",
+      "version": 1,
+      "repere": "La voix des collectivités",
+      "ancreFiche": ":~:text=La%20voix%20des%20collectivit%C3%A9s",
+      "fragment": ":~:text=La%20voix%20des%20collectivit%C3%A9s",
+      "empreinte": "ba45ecf94fc05b5abab00e9e68b62d40e8a1649f239ec4a3222a38fa2c034699",
+      "termes": ["collectivités", "voix"]
+    }
+  ]
+}

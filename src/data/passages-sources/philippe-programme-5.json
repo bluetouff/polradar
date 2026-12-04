@@ -1,0 +1,149 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.edouardphilippe.fr/programme/energie",
+  "sha256Original": "d34fedcb349e76203526808c2c1afcab9bb2bcb0d4fc4c81e1611182d21bf8dc",
+  "passages": [
+    {
+      "texte": "Édouard Philippe propose de lancer 8 EPR supplémentaires, en plus des 6 déjà prévus, soit 14 nouveaux réacteurs.",
+      "repere": "Question sur le nombre de réacteurs nucléaires, première phrase, ajout et total",
+      "fragment": ":~:text=8%20EPR%20suppl%C3%A9mentaires"
+    },
+    {
+      "texte": "Édouard Philippe veut verser la même aide pour l’achat d’une voiture électrique d’occasion que pour une neuve.",
+      "repere": "Question sur l’aide à l’achat d’une voiture électrique, première phrase",
+      "fragment": ":~:text=la%20m%C3%AAme%20aide%20pour%20l%E2%80%99achat%20d%E2%80%99une%20voiture%20%C3%A9lectrique%20d%E2%80%99occasion"
+    },
+    {
+      "texte": "Édouard Philippe est-il pour une taxe carbone aux frontières ?",
+      "repere": "Rubrique « Énergie », question « Édouard Philippe est-il pour une taxe carbone aux frontières ? ».",
+      "fragment": "edouard-philippe-est-il-pour-une-taxe-carbone-aux-frontier"
+    },
+    {
+      "texte": "Faire de l’Europe une puissance énergétique, avec la Banque européenne d’investissement pour financer le nucléaire et les interconnexions.",
+      "repere": "Énergie, sixième proposition phare, financement européen du nucléaire et des interconnexions.",
+      "fragment": "contenu"
+    },
+    {
+      "texte": "Comment Édouard Philippe veut-il réduire les émissions de l’industrie ?",
+      "repere": "Énergie, questions-réponses, réponse sur la réduction des émissions de l’industrie.",
+      "fragment": "comment-edouard-philippe-veut-il-reduire-les-emissions-de"
+    },
+    {
+      "texte": "Il veut aussi aider à rafraîchir les logements sociaux face aux canicules, grâce aux réseaux de froid.",
+      "repere": "Énergie, questions-réponses, réponse sur la rénovation des logements.",
+      "fragment": "que-propose-edouard-philippe-pour-la-renovation-des-logeme"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "philippe-climat-1",
+      "version": 4,
+      "repere": "Question sur le nombre de réacteurs nucléaires, première phrase, ajout et total",
+      "ancreFiche": ":~:text=8%20EPR%20suppl%C3%A9mentaires",
+      "fragment": ":~:text=8%20EPR%20suppl%C3%A9mentaires",
+      "empreinte": "f8e5dc5f9296fc11ce668dbf685786c82e4e21e8dfb69a1beedb545ba54b5037",
+      "termes": [
+        "déjà",
+        "epr",
+        "lancer",
+        "nouveaux",
+        "philippe",
+        "propose",
+        "prévus",
+        "réacteurs",
+        "soit",
+        "supplémentaires",
+        "édouard"
+      ]
+    },
+    {
+      "fiche": "philippe-accorder-la-meme-aide-a-lachat-dune-voiture-electrique-neuve-ou-doccasion",
+      "version": 3,
+      "repere": "Question sur l’aide à l’achat d’une voiture électrique, première phrase",
+      "ancreFiche": ":~:text=la%20m%C3%AAme%20aide%20pour%20l%E2%80%99achat%20d%E2%80%99une%20voiture%20%C3%A9lectrique%20d%E2%80%99occasion",
+      "fragment": ":~:text=la%20m%C3%AAme%20aide%20pour%20l%E2%80%99achat%20d%E2%80%99une%20voiture%20%C3%A9lectrique%20d%E2%80%99occasion",
+      "empreinte": "6f7e15d6f286da42c647a6217240d1e07b268cad16f676aaf873fa276ad1c03d",
+      "termes": [
+        "achat",
+        "aide",
+        "même",
+        "neuve",
+        "occasion",
+        "philippe",
+        "verser",
+        "veut",
+        "voiture",
+        "édouard",
+        "électrique"
+      ]
+    },
+    {
+      "fiche": "philippe-renforcer-le-prix-du-carbone-applique-aux-frontieres-europeennes",
+      "version": 1,
+      "repere": "Rubrique « Énergie », question « Édouard Philippe est-il pour une taxe carbone aux frontières ? ».",
+      "ancreFiche": "",
+      "fragment": "edouard-philippe-est-il-pour-une-taxe-carbone-aux-frontier",
+      "empreinte": "f9ff2db4d003db990b02fe1b76eb7f565afade2848acae0b33a416437dedd030",
+      "termes": ["carbone", "frontières", "philippe", "taxe", "édouard"]
+    },
+    {
+      "fiche": "philippe-bei-nucleaire-interconnexions",
+      "version": 1,
+      "repere": "Énergie, sixième proposition phare, financement européen du nucléaire et des interconnexions.",
+      "ancreFiche": "",
+      "fragment": "contenu",
+      "empreinte": "cba5e49f45bdcac0467094e3f63dcda1e50a015b0e92bc27aeddaab13229cbbc",
+      "termes": [
+        "banque",
+        "europe",
+        "européenne",
+        "faire",
+        "financer",
+        "interconnexions",
+        "investissement",
+        "nucléaire",
+        "puissance",
+        "énergétique"
+      ]
+    },
+    {
+      "fiche": "philippe-captage-carbone-industrie",
+      "version": 1,
+      "repere": "Énergie, questions-réponses, réponse sur la réduction des émissions de l’industrie.",
+      "ancreFiche": "",
+      "fragment": "comment-edouard-philippe-veut-il-reduire-les-emissions-de",
+      "empreinte": "425fd8ad29ed901322395eb4db05f49ef7e2c4a4432515c1fe3c0e0fd2213802",
+      "termes": [
+        "comment",
+        "industrie",
+        "philippe",
+        "réduire",
+        "veut",
+        "édouard",
+        "émissions"
+      ]
+    },
+    {
+      "fiche": "philippe-reseaux-froid-logements-sociaux",
+      "version": 1,
+      "repere": "Énergie, questions-réponses, réponse sur la rénovation des logements.",
+      "ancreFiche": "",
+      "fragment": "que-propose-edouard-philippe-pour-la-renovation-des-logeme",
+      "empreinte": "b41a52393e1e007217b8002473c7b56806314ce2e380d90c8ef0f1404f209890",
+      "termes": [
+        "aider",
+        "aussi",
+        "canicules",
+        "face",
+        "froid",
+        "grâce",
+        "logements",
+        "rafraîchir",
+        "réseaux",
+        "sociaux",
+        "veut"
+      ]
+    }
+  ]
+}
