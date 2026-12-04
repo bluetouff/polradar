@@ -112,10 +112,12 @@ function start() {
     const params = new URLSearchParams(location.search);
     const carried = location.hash.startsWith(selectionFragment);
     useFragment = carried || !params.has('c');
+    let openResults = false;
     if (carried) {
       const retained = new URLSearchParams(
         location.hash.slice(selectionFragment.length),
       );
+      openResults = retained.get('resultats') === '1';
       for (const key of ['c', 'theme', 'question', 'archives', 'count']) {
         const value = retained.get(key);
         if (value) params.set(key, value);
@@ -137,7 +139,10 @@ function start() {
     selects.forEach((select, index) => {
       select.value = ids[index] ?? '';
     });
-    void render(false, carried ? 'replace' : undefined);
+    void render(
+      openResults && ids.length >= 2,
+      carried ? 'replace' : undefined,
+    );
   }
   let generation = 0;
   let exportData: string | undefined;

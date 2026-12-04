@@ -1,5 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
+import EverydayQuestions from '../../components/EverydayQuestions.astro';
+import { everydayQuestionGroups } from '../../lib/everyday-questions';
 import EverydayCoverage from '../../components/EverydayCoverage.astro';
 import { everydayCoverageById } from '../../lib/everyday-data';
 import SalaryCalculator from '../../components/SalaryCalculator.astro';
@@ -10,25 +12,13 @@ import {
   retirementUrl,
 } from '../../lib/retirement-comparison.mjs';
 import { economicScenariosPath } from '../../lib/economic-scenarios';
-import {
-  everydayToolGroups,
-  everydayTools,
-} from '../../lib/everyday-tools.mjs';
-
-const linkedMeasures = new Set(
-  [...everydayCoverageById.values()].flatMap(({ positions }) =>
-    positions.map(({ measure }) => measure),
-  ),
-).size;
+import { everydayToolGroups } from '../../lib/everyday-tools.mjs';
 ---
 
 <Base
-  title="Mon quotidien · Simulateurs de Polradar"
+  title="Mon quotidien · Comparer les propositions des candidats"
   section="/economie/simulateurs/"
-  description={
-    everydayTools.length +
-    ' outils pour calculer vos revenus, votre impôt, vos dépenses et vos remboursements, et consulter les propositions sourcées.'
-  }
+  description="Comparez les propositions des candidats sur le salaire, le logement, les soins, les déplacements et la retraite. Retrouvez les sources et les outils de calcul."
 >
   <header class="daily-hero">
     <div>
@@ -39,100 +29,109 @@ const linkedMeasures = new Set(
         <h1>Mon quotidien</h1>
       </div>
       <p>
-        Calculez vos revenus, vos dépenses et vos droits, puis retrouvez les
-        propositions qui les concernent.
-      </p>
-      <p class="daily-hero-context">
-        {everydayTools.length} outils · {linkedMeasures} fiches de propositions
-        reliées
+        Choisissez une question pour voir les propositions des candidats côte à
+        côte.
       </p>
     </div>
-    <nav aria-label="Catégories des simulateurs">
-      <a href={economicScenariosPath}>
-        <span>Scénarios économiques</span>
-        <Icon name="arrow" />
-      </a>
-      {everydayToolGroups.map((panel) => (
-        <a href={'#daily-' + panel.id}>
-          <span>{panel.label}</span>
+    <nav aria-label="Questions du quotidien">
+      {everydayQuestionGroups.map(({ id, label }) => (
+        <a href={'#questions-' + id}>
+          <span>{label}</span>
           <Icon name="arrow" />
         </a>
       ))}
+      <a href="#outils-de-calcul">
+        <span>Outils de calcul</span>
+        <Icon name="arrow" />
+      </a>
     </nav>
   </header>
 
-  <div class="daily-directory">
-    {everydayToolGroups.map((panel) => (
-      <section
-        class="daily-group"
-        data-group={panel.id}
-        aria-labelledby={'daily-' + panel.id}
-      >
-        <h2 id={'daily-' + panel.id} tabindex="-1">
-          {panel.label}
-        </h2>
-        <div class="daily-tools">
-          {panel.tools.map((entry) => {
-            const coverage = everydayCoverageById.get(entry.id)!;
-            return (
-              <a
-                class="daily-tool"
-                data-simulator-card={entry.id}
-                href={entry.href}
-              >
-                <span class="daily-icon" aria-hidden="true">
-                  <Icon name={entry.icon} />
-                </span>
-                <span class="daily-tool-text">
-                  <strong>{entry.title}</strong>
-                  <span>{entry.summary}</span>
-                  <span class="daily-tool-coverage">
-                    {coverage.documented} sur {coverage.total} candidatures
-                    documentées
-                  </span>
-                  <meter
-                    aria-hidden="true"
-                    value={coverage.documented}
-                    min={0}
-                    max={coverage.total}
-                  />
-                </span>
-                <Icon name="arrow" />
-              </a>
-            );
-          })}
-        </div>
-      </section>
-    ))}
-  </div>
-  <p class="daily-note">
-    <Icon name="chiffrement" /> Les montants saisis restent dans votre
-    navigateur.
-  </p>
+  <EverydayQuestions groups={everydayQuestionGroups} />
 
-  <SalaryCalculator />
-  <EverydayCoverage
-    coverage={everydayCoverageById.get('csg')!}
-    positionsHref="/economie/scenarios/csg/#propositions-csg"
-    calculationHref="/economie/scenarios/csg/#csg-scenario-choice"
-  />
-  <section class="panel daily-retirement" aria-labelledby="sim-retraite">
-    <h2 id="sim-retraite" tabindex="-1">
-      Retraite par génération
+  <section class="daily-calculators" aria-labelledby="outils-de-calcul">
+    <h2 id="outils-de-calcul" tabindex="-1">
+      Outils de calcul
     </h2>
-    <p>
-      Choisissez votre période de naissance pour comparer l’âge légal, les
-      trimestres nécessaires et l’âge du taux plein dans le régime général.
-    </p>
-    <nav class="cohort-options" aria-label="Période de naissance">
-      {comparison.cohorts.map((c) => (
-        <a href={retirementUrl(c.id)}>{c.label}</a>
+    <nav class="daily-tool-navigation" aria-label="Catégories des simulateurs">
+      {everydayToolGroups.map(({ id, label }) => (
+        <a href={'#daily-' + id}>{label}</a>
       ))}
+      <a href={economicScenariosPath}>Scénarios économiques ↗</a>
     </nav>
+    <div class="daily-directory">
+      {everydayToolGroups.map((panel) => (
+        <section
+          class="daily-group"
+          data-group={panel.id}
+          aria-labelledby={'daily-' + panel.id}
+        >
+          <h3 id={'daily-' + panel.id} tabindex="-1">
+            {panel.label}
+          </h3>
+          <div class="daily-tools">
+            {panel.tools.map((entry) => {
+              const coverage = everydayCoverageById.get(entry.id)!;
+              return (
+                <a
+                  class="daily-tool"
+                  data-simulator-card={entry.id}
+                  href={entry.href}
+                >
+                  <span class="daily-icon" aria-hidden="true">
+                    <Icon name={entry.icon} />
+                  </span>
+                  <span class="daily-tool-text">
+                    <strong>{entry.title}</strong>
+                    <span>{entry.summary}</span>
+                    <span class="daily-tool-coverage">
+                      {coverage.documented} sur {coverage.total} candidatures
+                      documentées
+                    </span>
+                    <meter
+                      aria-hidden="true"
+                      value={coverage.documented}
+                      min={0}
+                      max={coverage.total}
+                    />
+                  </span>
+                  <Icon name="arrow" />
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+    </div>
+    <p class="daily-note">
+      <Icon name="chiffrement" /> Les montants saisis restent dans votre
+      navigateur.
+    </p>
+
+    <SalaryCalculator headingLevel={3} />
     <EverydayCoverage
-      coverage={everydayCoverageById.get('retraite')!}
-      positionsHref={retirementPath + '#autres-propositions-retraites'}
+      coverage={everydayCoverageById.get('csg')!}
+      positionsHref="/economie/scenarios/csg/#propositions-csg"
+      calculationHref="/economie/scenarios/csg/#csg-scenario-choice"
     />
+    <section class="panel daily-retirement" aria-labelledby="sim-retraite">
+      <h3 id="sim-retraite" tabindex="-1">
+        Retraite par génération
+      </h3>
+      <p>
+        Choisissez votre période de naissance pour comparer l’âge légal, les
+        trimestres nécessaires et l’âge du taux plein dans le régime général.
+      </p>
+      <nav class="cohort-options" aria-label="Période de naissance">
+        {comparison.cohorts.map((c) => (
+          <a href={retirementUrl(c.id)}>{c.label}</a>
+        ))}
+      </nav>
+      <EverydayCoverage
+        coverage={everydayCoverageById.get('retraite')!}
+        positionsHref={retirementPath + '#autres-propositions-retraites'}
+      />
+    </section>
   </section>
 </Base>
 
@@ -222,6 +221,26 @@ const linkedMeasures = new Set(
     inline-size: 1rem;
     block-size: 1rem;
   }
+  .daily-calculators {
+    margin-block-start: 2rem;
+    padding-block-start: 1.5rem;
+    border-block-start: 1px solid var(--line);
+  }
+  .daily-calculators > h2 {
+    margin-block: 0 0.6rem;
+  }
+  .daily-tool-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin-block-end: 0.6rem;
+  }
+  .daily-tool-navigation a {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--target-size);
+    font-size: 0.9rem;
+  }
   .daily-directory {
     display: grid;
     gap: 1.6rem;
@@ -244,11 +263,11 @@ const linkedMeasures = new Set(
     --daily-tint: #e9e9f1;
     --daily-accent: #4a4968;
   }
-  .daily-group h2,
-  .daily-retirement h2 {
+  .daily-group h3,
+  .daily-retirement h3 {
     scroll-margin-top: 1rem;
   }
-  .daily-group h2 {
+  .daily-group h3 {
     margin: 0.75rem 0 0.6rem;
     font: 400 clamp(1.15rem, 2.4vw, 1.35rem) / 1.28 var(--serif);
     text-wrap: balance;
@@ -364,12 +383,6 @@ const linkedMeasures = new Set(
     border-radius: 0.35rem;
     background: #f4f8f8;
   }
-  .daily-hero .daily-hero-context {
-    color: #bce3de;
-    font-size: 0.88rem;
-    font-weight: 690;
-    font-variant-numeric: tabular-nums;
-  }
   @media (min-width: 68rem) {
     .daily-hero {
       grid-template-columns: minmax(0, 1fr) minmax(20rem, 0.8fr);
@@ -378,7 +391,7 @@ const linkedMeasures = new Set(
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.2rem 0.7rem;
     }
-    .daily-hero nav a:first-child {
+    .daily-hero nav a:last-child {
       grid-column: 1 / -1;
     }
     .daily-group[data-group='revenus'] .daily-tools {

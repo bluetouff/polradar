@@ -1,13 +1,17 @@
 ---
 import { euro, payrolls } from '../lib/csg-paie.mjs';
+interface Props {
+  headingLevel?: 2 | 3;
+}
+const Heading = Astro.props.headingLevel === 3 ? 'h3' : 'h2';
 const sample = payrolls[0];
 ---
 
 <section class="pay-calc" aria-labelledby="calculer-csg">
   <div>
-    <h2 id="calculer-csg" tabindex="-1">
+    <Heading id="calculer-csg" tabindex="-1">
       Calculez la CSG sur votre salaire
-    </h2>
+    </Heading>
     <p>
       Barème 2026 pour un salarié du privé au régime général, payé douze mois à
       l’identique. Saisissez le brut mensuel ordinaire, hors primes et
@@ -136,7 +140,7 @@ const sample = payrolls[0];
     margin-block: 1.1rem;
     color: #193847;
   }
-  .pay-calc h2 {
+  .pay-calc :is(h2, h3) {
     margin: 0 0 0.5rem;
   }
   .pay-calc p {

@@ -3,6 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import EverydayCoverage from '../../../components/EverydayCoverage.astro';
 import EverydayMissingPositions from '../../../components/EverydayMissingPositions.astro';
 import { everydayCoverageById } from '../../../lib/everyday-data';
+import { everydayQuestionsById } from '../../../lib/everyday-questions';
 import EconomicScenario from '../../../components/EconomicScenario.astro';
 import SimulatorProposals from '../../../components/SimulatorProposals.astro';
 import { sourceById } from '../../../lib/data';
@@ -16,6 +17,7 @@ import {
 } from '../../../lib/electricity-tax.mjs';
 
 const coverage = everydayCoverageById.get('electricite')!;
+const topic = everydayQuestionsById.get('climat-prix-electricite-menages');
 const sample = electricityProfiles[0];
 const initialTransmission = 50;
 const result = electricityComparison(
@@ -255,8 +257,13 @@ const maxGain = Math.max(
       </dl>
     </details>
     <p>
-      <a href="/questions/climat-prix-energie/">
-        Comparer les propositions sur le prix de l’énergie
+      {topic && (
+        <a class="button" href={topic.compareHref}>
+          Comparer les candidats ↗
+        </a>
+      )}
+      <a href="/questions/climat-prix-electricite-menages/">
+        Lire les positions et leurs sources
       </a>
     </p>
     <SimulatorProposals

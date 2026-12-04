@@ -7,6 +7,7 @@ import SimulatorProposals from '../../../components/SimulatorProposals.astro';
 import { attributionLabel } from '../../../lib/attribution.mjs';
 import { candidateById, measureById, scopes } from '../../../lib/data';
 import { everydayCoverageById } from '../../../lib/everyday-data';
+import { everydayQuestionsById } from '../../../lib/everyday-questions';
 import {
   evaluateHousehold,
   householdDelta,
@@ -26,16 +27,18 @@ const coverage = everydayCoverageById.get(simulator.id)!;
 const questions: Record<string, string> = {
   'temps-de-travail': 'travail-duree-travail',
   smic: 'travail-salaire-minimum',
+  'impot-sur-le-revenu': 'fiscalite-patrimoine-et-revenus',
   loyers: 'logement-regulation-loyers',
   'premier-achat-immobilier': 'logement-premier-achat',
-  carburants: 'climat-prix-energie',
-  'abonnement-transports': 'mobilite-territoires',
+  carburants: 'climat-prix-carburants-pompe',
+  'abonnement-transports': 'climat-tarifs-transports-quotidiens',
   creche: 'social-garde-jeunes-enfants',
-  'allocations-familiales': 'social-droits-familles-enfants',
+  'allocations-familiales': 'social-allocations-familiales',
   'consultation-medicale': 'sante-remboursement-soins',
   successions: 'fiscalite-transmission-patrimoine',
 };
 const question = questions[simulator.id];
+const compareHref = everydayQuestionsById.get(question)?.compareHref;
 const sample = evaluateHousehold(
   simulator.id,
   Object.fromEntries(simulator.fields.map(({ id, value }) => [id, value])),
@@ -238,11 +241,16 @@ const rows = [
     positions={coverage.positions}
   />
   {question && (
-    <p>
+    <nav class="calculator-question" aria-label="Comparer sur ce sujet">
+      {compareHref && (
+        <a class="button" href={compareHref}>
+          Comparer les candidats ↗
+        </a>
+      )}
       <a href={'/questions/' + question + '/'}>
-        Comparer les positions sur ce sujet ↗
+        Lire les réponses et leurs sources ↗
       </a>
-    </p>
+    </nav>
   )}
   <EverydayMissingPositions {coverage} />
 
@@ -492,6 +500,13 @@ const rows = [
   }
   .calculator-reference .calculator-track [data-simulator-bar] {
     fill: #224b5c;
+  }
+  .calculator-question {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1rem;
+    align-items: center;
+    margin-block: 0.7rem 1rem;
   }
   .calculator-method {
     margin-block-start: 1.6rem;

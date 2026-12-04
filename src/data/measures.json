@@ -118388,6 +118388,30 @@
     "checked": "2026-11-26"
   },
   {
+    "id": "bonnal-augmenter-taxes-carburants",
+    "parentId": "bonnal-sources-campagne-2027-climat",
+    "candidate": "bonnal",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Augmenter les taxes sur les carburants",
+    "description": "Dans sa réponse écrite au Quiz présidentielle, Sébastien Bonnal se prononce pour une hausse des taxes sur les carburants. Il ne précise ni la taxe concernée ni le montant de la hausse.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "bonnal-reponses-quiz-2026-10-24",
+        "locator": "Réponse écrite du 24 octobre 2026 à la question « Faut-il baisser les taxes sur les carburants ? ».",
+        "fragment": ":~:text=Non%20augmenter%20taxes%20sur%20carburants"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Présidentielle 2027 · réponses écrites du 24 octobre 2026",
+    "checked": "2026-12-04"
+  },
+  {
     "id": "bonnal-maintenir-marche-europeen-electricite",
     "parentId": "bonnal-sources-campagne-2027-climat",
     "candidate": "bonnal",
@@ -284399,5 +284423,69 @@
     "metrics": [],
     "amounts": [],
     "checked": "2026-12-02"
+  },
+  {
+    "id": "patriotes-reduire-accise-carburants-20-centimes",
+    "parentId": "les-patriotes-climat-programme",
+    "candidate": "philippot",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Baisser de 20 centimes par litre l’accise sur l’essence et le gazole",
+    "description": "Dans leur plan d’urgence du 20 mars 2026, Les Patriotes demandent de diminuer immédiatement de 20 centimes par litre les droits d’accise sur l’essence et le gazole. Leur appel de septembre renouvelle la demande d’une baisse des taxes sur les carburants sans reprendre ce montant.",
+    "beneficiaries": null,
+    "timing": "Baisse immédiate selon le plan du 20 mars 2026.",
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "patriotes-plan-urgence-energetique-20260320",
+        "locator": "Plan d’urgence · premier point, droits d’accise",
+        "fragment": ":~:text=Baisse%20imm%C3%A9diate%20des%20droits%20d%E2%80%99accise%20de%2020%20centimes%20par%20litre"
+      },
+      {
+        "sourceId": "patriotes-mobilisation-taxes-carburants-20260915",
+        "locator": "Appel à la mobilisation · demande de baisse immédiate des taxes",
+        "fragment": ":~:text=Baisse%20imm%C3%A9diate%20des%20taxes"
+      }
+    ],
+    "scope": "parti",
+    "edition": "Les Patriotes · Plan d’urgence énergétique du 20 mars 2026",
+    "checked": "2026-12-04",
+    "partyAuthor": "Les Patriotes"
+  },
+  {
+    "id": "patriotes-tva-carburants-55-sortie-ue",
+    "parentId": "les-patriotes-climat-programme",
+    "candidate": "philippot",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Abaisser la TVA sur les carburants de 20 % à 5,5 % après une sortie de l’UE",
+    "description": "Le plan d’urgence des Patriotes du 20 mars 2026 demande de faire passer la TVA sur les carburants de 20 % à 5,5 %. Le texte conditionne cette baisse à une sortie de l’Union européenne. Lors de son entretien du 9 mai, Florian Philippot reprend cette condition sans citer le taux de 5,5 %.",
+    "beneficiaries": null,
+    "timing": "Après une sortie de l’Union européenne, selon le plan du 20 mars 2026.",
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "patriotes-plan-urgence-energetique-20260320",
+        "locator": "Plan d’urgence · deuxième point, TVA sur les carburants",
+        "fragment": ":~:text=Baisse%20de%2020%25%20%C3%A0%205%2C5%25%20de%20la%20TVA%20sur%20les%20carburants"
+      },
+      {
+        "sourceId": "philippot-telematin-taxes-carburants-20260509",
+        "locator": "0:59 à 1:15 · Entretien du 9 mai 2026, TVA sur le carburant et sortie de l’UE"
+      },
+      {
+        "sourceId": "patriotes-mobilisation-taxes-carburants-20260915",
+        "locator": "Appel à la mobilisation · demande de baisse immédiate des taxes",
+        "fragment": ":~:text=Baisse%20imm%C3%A9diate%20des%20taxes"
+      }
+    ],
+    "scope": "parti",
+    "edition": "Les Patriotes · Plan d’urgence énergétique du 20 mars 2026",
+    "checked": "2026-12-04",
+    "partyAuthor": "Les Patriotes"
   }
 ]
