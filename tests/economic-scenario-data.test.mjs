@@ -1,9 +1,13 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { csgPolicyExample } from '../src/lib/csg-scenarios.mjs';
+import {
+  csgPolicyExample,
+  csgScenarioFormula,
+} from '../src/lib/csg-scenarios.mjs';
 import { electricityComparison } from '../src/lib/electricity-tax.mjs';
 import { economicScenarioData } from '../src/lib/economic-scenario-data.mjs';
+import { retirementTargetRows } from '../src/lib/retirement-comparison.mjs';
 
 const read = (name) =>
   JSON.parse(
@@ -56,6 +60,7 @@ test('les coefficients publiés reproduisent la facture affichée au centime', (
 });
 
 test('les profils CSG et les générations conservent leurs valeurs Web et citations', () => {
+  assert.deepEqual(exported.csg.formula, csgScenarioFormula);
   for (const profile of exported.csg.profiles)
     assert.deepEqual(profile, csgPolicyExample(profile.reference.gross));
   assert.equal(exported.csg.policies[1].author, 'L’Appel au Peuple');
@@ -70,4 +75,28 @@ test('les profils CSG et les générations conservent leurs valeurs Web et citat
     exported.retraites.programmes[2].values[2].condition,
     /proratisation/,
   );
+});
+
+test('les positions de retraite hors graphique gardent la fiche et le passage du Web', () => {
+  const rows = retirementTargetRows(dataset);
+  const links = rows.flatMap(({ links }) => links);
+  assert.equal(exported.retraites.targets.length, links.length);
+  for (const [index, target] of exported.retraites.targets.entries()) {
+    const link = links[index];
+    assert.equal(target.candidate, link.candidate.id);
+    assert.equal(target.versionId, link.version.id);
+    assert.equal(target.url, link.versionUrl);
+    assert.equal(target.sourceUrl, link.sourceUrl);
+    assert.equal(target.passage, link.sourcePassage);
+  }
+  for (const [candidate, expected] of [
+    ['arthaud', /60 ans.*37,5 annuités/],
+    ['kazib', /55 ans/],
+    ['lisnard', /65 ans.*43 ans et demi/],
+  ]) {
+    const target = exported.retraites.targets.find(
+      (row) => row.candidate === candidate,
+    );
+    assert.match(target.fields.map(({ label }) => label).join(' '), expected);
+  }
 });

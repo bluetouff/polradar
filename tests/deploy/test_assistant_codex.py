@@ -180,6 +180,26 @@ class AssistantBenchmark(unittest.TestCase):
         self.assertFalse(report["reussi"])
         self.assertEqual(report["citations_sans_reference"], 1)
 
+    def test_direct_diagnostic_distinguishes_document_fragment_and_citable_fact(self):
+        pdf = "https://example.org/notice.pdf"
+        case = {"faits": [["1200 personnes"], ["1200 personnes"]],
+                "sources": [pdf + "#page=12", pdf],
+                "sources_par_fait": [[pdf + "#page=12"], [pdf]]}
+        for observed, value, has_fragment, matches in (
+            (pdf, "1200 personnes", False, False),
+            (pdf + "#page=13", "1200 personnes", False, False),
+            (pdf + "#page=12", "1300 personnes", True, False),
+            (pdf + "#page=12", "1200 personnes", True, True),
+        ):
+            with self.subTest(observed=observed, value=value):
+                wrapped = call({}, {"chiffres": [{"valeurCitable": value, "urlSource": observed}]})
+                first, second = BENCH["describe_call"](case, wrapped)["preuves"]
+                self.assertTrue(first["document_observe"])
+                self.assertIs(first["fragment_exact_observe"], has_fragment)
+                self.assertIs(first["fait_citable_et_fragment_exact"], matches)
+                self.assertIsNone(second["fragment_exact_observe"])
+                self.assertIsNone(second["fait_citable_et_fragment_exact"])
+
     def test_absence_must_be_tied_to_its_period_and_revision(self):
         data = {"periodeDemandee": "2024-03-18", "couverture": "periode-non-couverte",
                 "publication": None, "index": ARCHIVES}
@@ -427,7 +447,9 @@ class AssistantBenchmark(unittest.TestCase):
         diagnostic = report(case, row, 2)
         self.assertEqual(diagnostic, {"outil": "polradar_answer", "appel": "recu", "ordre_de_fin": 2,
                                       "etat": "documente", "preuves": [
-                                          {"source_observee": True, "rang_source": 2, "fait_citable_exact": False}
+                                          {"document_observe": True, "source_observee": True, "rang_source": 2,
+                                           "fragment_exact_observe": True, "fait_citable_exact": False,
+                                           "fait_citable_et_fragment_exact": False}
                                       ]})
         row["envelope"]["donnees"]["resultats"][1]["chiffres"].append(
             {"valeurCitable": "3 mois", "urlSource": source}

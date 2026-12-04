@@ -11,6 +11,9 @@ import (
 
 const economicScenarioCollection = "scenarios-economiques"
 const economicScenarioExport = "/api/scenarios-economiques.json"
+const scenarioParametersMode = "parametres"
+const csgMaxGrossCents int64 = 1_602_000
+const retirementScenarioResultLimit = 7
 
 const (
 	electricityScenarioPage = "/economie/simulateurs/electricite/"
@@ -23,13 +26,15 @@ type economicScenarioArgs struct {
 	KVA              *int64   `json:"puissanceKva,omitempty" jsonschema:"Électricité : puissance du contrat, 6 ou 9 kVA."`
 	KWh              *int64   `json:"consommationKwh,omitempty" jsonschema:"Électricité : consommation annuelle entière, de 0 à 1000000 kWh."`
 	Transmission     *int64   `json:"transmissionPourcent,omitempty" jsonschema:"Électricité : part de la baisse de taxe transmise, de 0 à 100 %."`
-	GrossCents       *int64   `json:"salaireBrutMensuelCentimes,omitempty" jsonschema:"CSG : un salaire mensuel brut du site, 200000, 300000, 400000 ou 500000 centimes."`
+	GrossCents       *int64   `json:"salaireBrutMensuelCentimes,omitempty" jsonschema:"CSG : salaire mensuel brut en centimes, sur douze paies identiques."`
 	Cohorts          []string `json:"cohortes,omitempty" jsonschema:"Retraites : un ou deux identifiants de cohorte publiés par le comparateur."`
-	Candidate        string   `json:"candidat,omitempty" jsonschema:"Retraites : melenchon, philippe ou retailleau pour lire le programme correspondant."`
-	Mode             string   `json:"mode,omitempty" jsonschema:"calcul par défaut. budget-annonce donne le chiffrage 2027 d’Équinoxe, sans profil de consommation."`
+	Candidate        string   `json:"candidat,omitempty" jsonschema:"Retraites : identifiant d’une candidature parmi les positions publiées par le comparateur. Exclusif avec candidats."`
+	Candidates       []string `json:"candidats,omitempty" jsonschema:"Retraites : un ou deux identifiants de candidatures. Exclusif avec candidat."`
+	Mode             string   `json:"mode,omitempty" jsonschema:"calcul par défaut. parametres décrit le scénario sans données personnelles. budget-annonce donne le chiffrage 2027 d’Équinoxe."`
 	ExpectedRevision string   `json:"expectedRevision,omitempty" jsonschema:"Révision du site attendue, si connue."`
 	births           []string
 	referenceYear    string
+	departureYear    string
 }
 
 type economicScenarioData struct {
@@ -61,6 +66,7 @@ type electricityScenarioData struct {
 	Date         string
 	MaxAnnualKwh int64
 	Tariff       string
+	LegalSources struct{ VAT, Excise string }
 	Budget       struct {
 		Author        string
 		Year          int
@@ -75,10 +81,12 @@ type electricityScenarioData struct {
 	}
 	Policies []struct {
 		scenarioProof
-		Author  string
-		Measure string
-		Label   string
-		Status  string
+		Author    string
+		Measure   string
+		Label     string
+		Status    string
+		Revision  int
+		ScopeNote string
 	}
 }
 
@@ -88,9 +96,28 @@ type csgScenarioAmount struct {
 	Deducted int64
 }
 
+type csgScenarioProfile struct {
+	Reference csgScenarioAmount
+	Attal     csgScenarioAmount
+	Appel     csgScenarioAmount
+}
+
+type csgScenarioFormula struct {
+	MaxGrossCents             int64
+	BaseBasisPoints           int64
+	DeductiblePermille        int64
+	OtherPermille             int64
+	AppelFirstLimitCents      int64
+	AppelSecondLimitCents     int64
+	AppelFirstReliefPermille  int64
+	AppelSecondReliefPermille int64
+}
+
 type csgScenarioData struct {
 	Year     int
+	Date     string
 	Payroll  string
+	Formula  *csgScenarioFormula
 	Policies []struct {
 		Key     string
 		Author  string
@@ -100,11 +127,7 @@ type csgScenarioData struct {
 		Source  string
 		Passage string
 	}
-	Profiles []struct {
-		Reference csgScenarioAmount
-		Attal     csgScenarioAmount
-		Appel     csgScenarioAmount
-	}
+	Profiles []csgScenarioProfile
 }
 
 type retirementScenarioCohort struct {
@@ -135,11 +158,31 @@ type retirementScenarioData struct {
 			Condition string
 		}
 	}
+	Targets []retirementScenarioTarget
+}
+
+type retirementScenarioTarget struct {
+	Candidate string
+	Name      string
+	Scope     string
+	VersionID string
+	Title     string
+	URL       string
+	Source    string
+	Document  string
+	SourceURL string
+	Passage   string
+	Fields    []struct {
+		Heading string
+		Label   string
+		Detail  string
+		Textual bool
+	}
 }
 
 func (a economicScenarioArgs) valid() bool {
 	if a.ExpectedRevision != "" && !commitID.MatchString(a.ExpectedRevision) ||
-		a.Mode != "" && a.Mode != "calcul" && a.Mode != "budget-annonce" {
+		a.Mode != "" && a.Mode != "calcul" && a.Mode != "budget-annonce" && a.Mode != scenarioParametersMode {
 		return false
 	}
 	if a.KVA != nil && *a.KVA != 6 && *a.KVA != 9 ||
@@ -147,8 +190,10 @@ func (a economicScenarioArgs) valid() bool {
 		a.Transmission != nil && (*a.Transmission < 0 || *a.Transmission > 100) {
 		return false
 	}
-	if a.GrossCents != nil && !slices.Contains([]int64{200000, 300000, 400000, 500000}, *a.GrossCents) ||
-		len(a.Cohorts) > 2 || len(a.Cohorts) == 2 && a.Cohorts[0] == a.Cohorts[1] {
+	if a.GrossCents != nil && (*a.GrossCents < 0 || *a.GrossCents > csgMaxGrossCents) ||
+		len(a.Cohorts) > 2 || len(a.Cohorts) == 2 && a.Cohorts[0] == a.Cohorts[1] ||
+		len(a.Candidates) > 2 || len(a.Candidates) == 2 && a.Candidates[0] == a.Candidates[1] ||
+		a.Candidate != "" && (len(a.Candidates) != 0 || !documentaryNodeID.MatchString(a.Candidate)) {
 		return false
 	}
 	for _, cohort := range a.Cohorts {
@@ -156,16 +201,24 @@ func (a economicScenarioArgs) valid() bool {
 			return false
 		}
 	}
+	for _, candidate := range a.Candidates {
+		if !documentaryNodeID.MatchString(candidate) {
+			return false
+		}
+	}
 	electricityInputs := a.KVA != nil || a.KWh != nil || a.Transmission != nil
+	retirementInputs := len(a.Cohorts) != 0 || len(a.Candidates) != 0 || a.Candidate != ""
+	if a.Mode == scenarioParametersMode && (electricityInputs || a.GrossCents != nil || retirementInputs) {
+		return false
+	}
 	switch a.Scenario {
 	case "electricite":
-		return a.GrossCents == nil && len(a.Cohorts) == 0 && a.Candidate == "" &&
+		return a.GrossCents == nil && !retirementInputs &&
 			(a.Mode != "budget-annonce" || !electricityInputs)
 	case "csg":
-		return !electricityInputs && len(a.Cohorts) == 0 && a.Candidate == "" && a.Mode != "budget-annonce"
+		return !electricityInputs && !retirementInputs && a.Mode != "budget-annonce"
 	case "retraites":
-		return !electricityInputs && a.GrossCents == nil && a.Mode != "budget-annonce" &&
-			slices.Contains([]string{"", "melenchon", "philippe", "retailleau"}, a.Candidate)
+		return !electricityInputs && a.GrossCents == nil && a.Mode != "budget-annonce"
 	default:
 		return false
 	}
@@ -246,6 +299,10 @@ func (c *snapshot) calculateEconomicScenario(a economicScenarioArgs) (documentar
 		}
 	}
 	result.Links = append(result.Links, answerLink{"Lire le jeu versionné", site + economicScenarioExport})
+	if a.Mode == scenarioParametersMode {
+		data.describeParameters(&result, a.Scenario)
+		return result, nil
+	}
 	switch a.Scenario {
 	case "electricite":
 		err = data.Electricite.answer(&result, a)
@@ -263,6 +320,62 @@ func scenarioCents(cents int64) string {
 
 func scenarioAmount(label string, cents int64, unit, period, basis, source string) answerFact {
 	return answerFact{Label: label, Value: scenarioCents(cents), Unit: unit, Period: period, Basis: basis, SourceID: source}
+}
+
+func (d economicScenarioData) describeParameters(result *documentaryAnswer, scenario string) {
+	const definition = "scenarios-economiques-definition"
+	item := newAnswerItem(scenario+"-parametres", result.Title, result.Coverage.URL)
+	item.Status = "Paramètres du scénario"
+	item.addSource(answerSource{ID: definition, Document: "Polradar · scénarios versionnés", URL: site + economicScenarioExport, Passage: scenario})
+	add := func(label, value, unit, condition string) {
+		item.Facts = append(item.Facts, answerFact{Label: label, Value: value, Unit: unit, Condition: condition, SourceID: definition})
+	}
+	switch scenario {
+	case "electricite":
+		powers := make([]string, 0, len(d.Electricite.Profiles))
+		for _, profile := range d.Electricite.Profiles {
+			powers = append(powers, strconv.FormatInt(profile.KVA, 10))
+		}
+		item.Date = d.Electricite.Date
+		item.Summary = "Option Base, consommation seule. Le calcul déduit l’écart de facture à consommation constante avec la part de transmission choisie. Abonnement, chèque énergie et impôts de remplacement exclus. Le mode budget-annonce donne séparément le chiffrage publié par Équinoxe."
+		add("puissanceKva", strings.Join(powers, ", "), "kVA", "Puissance du contrat Base")
+		add("consommationKwh", "0 à "+strconv.FormatInt(d.Electricite.MaxAnnualKwh, 10), "kWh/an", "Valeur entière")
+		add("transmissionPourcent", "0 à 100", "%", "Valeur entière, part de baisse transmise à la facture")
+	case "csg":
+		item.Date = d.CSG.Date
+		item.Summary = "CSG du secteur privé sur douze paies identiques, au brut. Les taux s’appliquent à l’assiette du barème. Le calcul distingue le gain mécanique et le revenu imposable supplémentaire. Impôt du foyer, prestations, primes et autres cotisations exclus."
+		if d.CSG.Formula == nil {
+			profiles := make([]string, 0, len(d.CSG.Profiles))
+			for _, profile := range d.CSG.Profiles {
+				profiles = append(profiles, strconv.FormatInt(profile.Reference.Gross, 10))
+			}
+			add("salaireBrutMensuelCentimes", strings.Join(profiles, ", "), "centimes", "Profils publiés dans cette édition")
+		} else {
+			add("salaireBrutMensuelCentimes", "0 à "+strconv.FormatInt(d.CSG.Formula.MaxGrossCents, 10), "centimes", "Salaire brut mensuel, valeur entière")
+		}
+		add("Barème de cotisations", strconv.Itoa(d.CSG.Year), "", "Salarié du secteur privé")
+	case "retraites":
+		cohorts := make([]string, 0, len(d.Retraites.Cohorts))
+		for _, cohort := range d.Retraites.Cohorts {
+			cohorts = append(cohorts, cohort.ID)
+		}
+		programmes := make([]string, 0, len(d.Retraites.Programmes))
+		for _, programme := range d.Retraites.Programmes {
+			programmes = append(programmes, programme.Candidate)
+		}
+		for _, target := range d.Retraites.Targets {
+			if !slices.Contains(programmes, target.Candidate) {
+				programmes = append(programmes, target.Candidate)
+			}
+		}
+		item.Date, item.Kind = d.Retraites.EffectiveFrom, "prise_effet_pension"
+		item.Summary = "Règles du régime général par naissance et objectifs des programmes sélectionnés. Les propositions et le droit applicable sont donnés séparément. Le comparateur présente aussi les autres positions documentées. Carrière longue, pénibilité et montant de pension hors calcul."
+		add("cohortes", strings.Join(cohorts, ", "), "", "Un ou deux identifiants distincts")
+		add("candidat", strings.Join(programmes, ", "), "", "Programme comparé, facultatif")
+		add("candidats", strings.Join(programmes, ", "), "", "Une ou deux candidatures distinctes, exclusif avec candidat")
+	}
+	result.Results = append(result.Results, item)
+	result.finish(1, "Paramètres publiés pour cette édition. Utilisez le mode calcul pour obtenir les résultats du scénario.")
 }
 
 func (d electricityScenarioData) answer(result *documentaryAnswer, a economicScenarioArgs) error {
@@ -324,14 +437,23 @@ func (d electricityScenarioData) answer(result *documentaryAnswer, a economicSce
 		denominator := rate.Denominator * 100
 		transmission := *a.Transmission
 		after := (*a.KWh*(rate.Reference*(100-transmission)+rate.Full*transmission) + denominator/2) / denominator
-		item := newAnswerItem(policy.Measure, policy.Label, measureURL(policy.Measure, 0))
+		item := newAnswerItem(policy.Measure, policy.Label, measureURL(policy.Measure, policy.Revision))
 		item.Author, item.Status = policy.Author, policy.Status
 		item.Summary = "Simulation mécanique à consommation constante, hors abonnement, chèque énergie et impôts de remplacement."
+		if policy.ScopeNote != "" {
+			item.Summary = policy.ScopeNote + " Consommation constante, hors chèque énergie et effets indirects."
+		}
 		item.addSource(policy.citation())
 		if len(item.Sources) != 1 || policy.Passage == "" {
 			return invalidCorpus
 		}
 		item.addSource(answerSource{ID: "cre-tarif-bleu", Document: "CRE · tarifs réglementés résidentiels", URL: d.Tariff, Passage: "Option Base, tarif du " + d.Date})
+		if url := answerDocumentURL(d.LegalSources.VAT); url != "" {
+			item.addSource(answerSource{ID: "electricite-tva", Document: "Service Public · TVA sur l’électricité", URL: url, Passage: "Taux de TVA applicable à l’électricité"})
+		}
+		if url := answerDocumentURL(d.LegalSources.Excise); url != "" {
+			item.addSource(answerSource{ID: "electricite-accise", Document: "CRE · évolution des tarifs réglementés", URL: url, Passage: "Accise de référence"})
+		}
 		item.addSource(answerSource{ID: calculation, Document: "Polradar · calcul de la facture", URL: result.Coverage.URL, Passage: "Économie annuelle TTC et méthode de calcul"})
 		item.Facts = []answerFact{
 			scenarioAmount("Consommation TTC de référence", gross, "€/an", "un an", basis, calculation),
@@ -344,55 +466,90 @@ func (d electricityScenarioData) answer(result *documentaryAnswer, a economicSce
 	return nil
 }
 
+func (f csgScenarioFormula) valid() bool {
+	return f.MaxGrossCents == csgMaxGrossCents && f.BaseBasisPoints > 0 && f.BaseBasisPoints <= 10000 &&
+		f.DeductiblePermille > 0 && f.OtherPermille > 0 && f.DeductiblePermille <= 1000 &&
+		f.OtherPermille <= 1000-f.DeductiblePermille &&
+		f.AppelFirstLimitCents > 0 && f.AppelSecondLimitCents > f.AppelFirstLimitCents &&
+		f.AppelSecondLimitCents <= f.MaxGrossCents &&
+		f.AppelFirstReliefPermille > 0 && f.AppelFirstReliefPermille <= 1000 &&
+		f.AppelSecondReliefPermille > 0 && f.AppelSecondReliefPermille <= 1000
+}
+
+func (f csgScenarioFormula) profile(gross int64) csgScenarioProfile {
+	amount := func(gross int64) csgScenarioAmount {
+		base := (gross*f.BaseBasisPoints + 5000) / 10000
+		deducted := (base*f.DeductiblePermille + 500) / 1000
+		other := (base*f.OtherPermille + 500) / 1000
+		return csgScenarioAmount{Gross: gross, Total: deducted + other, Deducted: deducted}
+	}
+	reference := amount(gross)
+	first := min(gross, f.AppelFirstLimitCents)
+	second := max(0, min(gross, f.AppelSecondLimitCents)-f.AppelFirstLimitCents)
+	weightedGross := (first*f.AppelFirstReliefPermille + second*f.AppelSecondReliefPermille + 500) / 1000
+	return csgScenarioProfile{Reference: reference, Attal: reference, Appel: amount(weightedGross)}
+}
+
 func (d csgScenarioData) answer(result *documentaryAnswer, gross *int64) error {
 	const calculation = "polradar-csg-calcul"
-	if gross == nil {
-		result.describe("partiel", "hypotheses_a_preciser", "Indiquez un salaire brut mensuel du comparateur : 2 000 €, 3 000 €, 4 000 € ou 5 000 €. Un salaire net ne suffit pas pour choisir ce profil.")
-		return nil
-	}
-	if d.Year <= 0 || answerDocumentURL(d.Payroll) == "" || len(d.Policies) != 2 {
+	if d.Year <= 0 || answerDocumentURL(d.Payroll) == "" || len(d.Policies) != 2 || d.Formula != nil && !d.Formula.valid() {
 		return invalidCorpus
 	}
-	for _, profile := range d.Profiles {
-		if profile.Reference.Gross != *gross {
-			continue
+	if gross == nil {
+		message := "Indiquez un salaire brut mensuel du comparateur : 2 000 €, 3 000 €, 4 000 € ou 5 000 €. Un salaire net ne suffit pas pour choisir ce profil."
+		if d.Formula != nil {
+			message = "Indiquez le salaire brut mensuel en euros ou en centimes selon l’interface, pour douze paies identiques. Un salaire net ne suffit pas. Le mode paramètres fournit les bornes."
 		}
-		period := strconv.Itoa(d.Year)
-		basis := scenarioCents(*gross) + " € bruts mensuels · douze paies identiques · hors primes et compléments"
-		for _, policy := range d.Policies {
-			relief := profile.Attal
-			switch policy.Key {
-			case "attal":
-			case "appel":
-				relief = profile.Appel
-			default:
-				return invalidCorpus
-			}
-			measureURL := answerPageURL(policy.Measure)
-			if measureURL == "" || policy.Author == "" || policy.Title == "" || policy.Passage == "" ||
-				policy.Status == "" || relief.Total <= 0 || relief.Total > profile.Reference.Total ||
-				relief.Deducted <= 0 || relief.Deducted > relief.Total {
-				return invalidCorpus
-			}
-			item := newAnswerItem("csg-"+policy.Key, policy.Title, measureURL)
-			item.Author, item.Status = policy.Author, policy.Status
-			item.Summary = "Scénario mécanique à brut inchangé. Le revenu imposable peut augmenter si la déductibilité reste inchangée. L’impôt supplémentaire éventuel dépend du foyer. CRDS et autres cotisations inchangées."
-			item.addSource(answerSource{ID: "csg-" + policy.Key + "-original", Document: policy.Author + " · " + policy.Title, URL: answerDocumentURL(policy.Source), Passage: policy.Passage})
-			if len(item.Sources) != 1 {
-				return invalidCorpus
-			}
-			item.addSource(answerSource{ID: "csg-regles-2026", Document: "Service Public · cotisations salariales", URL: d.Payroll, Passage: "Assiette et taux de CSG"})
-			item.addSource(answerSource{ID: calculation, Document: "Polradar · scénarios de CSG", URL: result.Coverage.URL, Passage: "Gain mensuel avant impôt et sources du calcul"})
-			item.Facts = []answerFact{
-				scenarioAmount("Gain mécanique avant impôt sur le revenu", relief.Total, "€/mois", period, basis, calculation),
-				scenarioAmount("Hausse du revenu imposable à déductibilité inchangée", relief.Deducted, "€/mois", period, basis, calculation),
-			}
-			result.Results = append(result.Results, item)
-		}
-		result.finish(len(result.Results), "Variantes distinctes à partir du même salaire brut. Les chiffres de campagne pour un salaire net ou d’autres prélèvements ont un autre périmètre.")
+		result.describe("partiel", "hypotheses_a_preciser", message)
 		return nil
 	}
-	return invalidCorpus
+	var profile csgScenarioProfile
+	if d.Formula == nil {
+		index := slices.IndexFunc(d.Profiles, func(p csgScenarioProfile) bool { return p.Reference.Gross == *gross })
+		if index < 0 {
+			result.describe("hors-perimetre", "profil_absent_edition", "Cette édition fournit seulement les profils publiés du comparateur. Utilisez le mode paramètres pour les lister.")
+			return nil
+		}
+		profile = d.Profiles[index]
+	} else {
+		profile = d.Formula.profile(*gross)
+	}
+	period := strconv.Itoa(d.Year)
+	basis := scenarioCents(*gross) + " € bruts mensuels · douze paies identiques · hors primes et compléments"
+	baseline := strings.ReplaceAll(scenarioCents(profile.Reference.Total), ".", ",")
+	for _, policy := range d.Policies {
+		var relief csgScenarioAmount
+		switch policy.Key {
+		case "attal":
+			relief = profile.Attal
+		case "appel":
+			relief = profile.Appel
+		default:
+			return invalidCorpus
+		}
+		measureURL := answerPageURL(policy.Measure)
+		if measureURL == "" || policy.Author == "" || policy.Title == "" || policy.Passage == "" ||
+			policy.Status == "" || relief.Total < 0 || relief.Total > profile.Reference.Total ||
+			relief.Deducted < 0 || relief.Deducted > relief.Total {
+			return invalidCorpus
+		}
+		item := newAnswerItem("csg-"+policy.Key, policy.Title, measureURL)
+		item.Author, item.Status = policy.Author, policy.Status
+		item.Summary = "CSG actuelle dans ce profil : " + baseline + " € par mois. Scénario mécanique à brut inchangé. L’impôt supplémentaire éventuel et les effets sur les prestations dépendent du foyer. CRDS et autres cotisations inchangées."
+		item.addSource(answerSource{ID: "csg-" + policy.Key + "-original", Document: policy.Author + " · " + policy.Title, URL: answerDocumentURL(policy.Source), Passage: policy.Passage})
+		if len(item.Sources) != 1 {
+			return invalidCorpus
+		}
+		item.addSource(answerSource{ID: "csg-regles-2026", Document: "Service Public · cotisations salariales", URL: d.Payroll, Passage: "Assiette et taux de CSG"})
+		item.addSource(answerSource{ID: calculation, Document: "Polradar · scénarios de CSG", URL: result.Coverage.URL, Passage: "Gain mensuel avant impôt et sources du calcul"})
+		item.Facts = []answerFact{
+			scenarioAmount("Gain mécanique avant impôt sur le revenu", relief.Total, "€/mois", period, basis, calculation),
+			scenarioAmount("Hausse du revenu imposable à déductibilité inchangée", relief.Deducted, "€/mois", period, basis, calculation),
+		}
+		result.Results = append(result.Results, item)
+	}
+	result.finish(len(result.Results), "Variantes distinctes à partir du même salaire brut. Les chiffres de campagne pour un salaire net ou d’autres prélèvements ont un autre périmètre.")
+	return nil
 }
 
 func scenarioAge(months int) string {
@@ -404,6 +561,17 @@ func scenarioAge(months int) string {
 }
 
 func (d retirementScenarioData) answer(result *documentaryAnswer, a economicScenarioArgs) error {
+	if !dayOK(d.EffectiveFrom) {
+		return invalidCorpus
+	}
+	if a.departureYear != "" && a.departureYear+"-01-01" < d.EffectiveFrom {
+		if a.departureYear+"-12-31" < d.EffectiveFrom {
+			result.describe("hors-perimetre", "depart_anterieur_a_la_grille", "La date demandée précède la prise d’effet de la grille publiée.")
+		} else {
+			result.describe("ambigu", "date_effet_a_preciser", "L’année demandée recouvre plusieurs régimes. Précisez la date de prise d’effet de la pension.")
+		}
+		return nil
+	}
 	if len(a.births) != 0 {
 		for _, birth := range a.births {
 			cohort := d.cohortForBirth(birth)
@@ -416,11 +584,11 @@ func (d retirementScenarioData) answer(result *documentaryAnswer, a economicScen
 			}
 		}
 	}
-	if len(a.Cohorts) == 0 && a.Candidate == "" {
+	if len(a.Cohorts) == 0 && a.Candidate == "" && len(a.Candidates) == 0 {
 		result.describe("partiel", "hypotheses_a_preciser", "Sélectionnez une génération du comparateur. Pour 1965, indiquez si la naissance se situe de janvier à mars ou d’avril à décembre.")
 		return nil
 	}
-	if !dayOK(d.ReviewedOn) || !dayOK(d.EffectiveFrom) || len(d.LegalSources) < 2 ||
+	if !dayOK(d.ReviewedOn) || len(d.LegalSources) < 2 ||
 		d.AutomaticAgeMonths < 60*12 || d.AutomaticAgeMonths > 70*12 {
 		return invalidCorpus
 	}
@@ -451,9 +619,14 @@ func (d retirementScenarioData) answer(result *documentaryAnswer, a economicScen
 		}
 		result.Results = append(result.Results, item)
 	}
+	selected := a.Candidates
 	if a.Candidate != "" {
+		selected = []string{a.Candidate}
+	}
+	for _, candidate := range selected {
+		before := len(result.Results)
 		for _, programme := range d.Programmes {
-			if programme.Candidate != a.Candidate {
+			if programme.Candidate != candidate {
 				continue
 			}
 			if len(programme.Values) != 3 || !documentaryNodeID.MatchString(programme.VersionID) || programme.Name == "" || answerPageURL(programme.URL) == "" {
@@ -480,12 +653,51 @@ func (d retirementScenarioData) answer(result *documentaryAnswer, a economicScen
 			result.Results = append(result.Results, item)
 			break
 		}
-		if !slices.ContainsFunc(result.Results, func(item answerItem) bool { return item.Status == "Objectif de campagne" }) {
-			return invalidCorpus
+		if len(result.Results) == before {
+			for _, target := range d.Targets {
+				if target.Candidate != candidate {
+					continue
+				}
+				item, err := target.answerItem()
+				if err != nil {
+					return err
+				}
+				result.Results = append(result.Results, item)
+			}
+		}
+		if len(result.Results) == before {
+			return errFilter
 		}
 	}
-	result.finish(len(result.Results), "Comparer un âge légal et un âge de taux plein demande de tenir compte de la génération, de la durée d’assurance et des conditions. Le montant individuel de pension dépend de la carrière.")
+	total := len(result.Results)
+	if total > retirementScenarioResultLimit {
+		result.Results = result.Results[:retirementScenarioResultLimit]
+	}
+	result.Coverage.Limit = max(result.Coverage.Limit, len(result.Results))
+	result.finish(total, "Comparer un âge légal et un âge de taux plein demande de tenir compte de la génération, de la durée d’assurance et des conditions. Le montant individuel de pension dépend de la carrière.")
 	return nil
+}
+
+func (t retirementScenarioTarget) answerItem() (answerItem, error) {
+	url := answerPageURL(t.URL)
+	source := answerDocumentURL(t.SourceURL)
+	if url == "" || source == "" || !documentaryNodeID.MatchString(t.VersionID) || t.Title == "" ||
+		t.Name == "" || t.Scope == "" || t.Passage == "" || !documentaryNodeID.MatchString(t.Source) || t.Document == "" || len(t.Fields) == 0 {
+		return answerItem{}, invalidCorpus
+	}
+	item := newAnswerItem(t.VersionID, t.Title, url)
+	item.Person, item.Author, item.Status, item.Version = t.Candidate, t.Name, "Objectif de campagne · "+t.Scope, t.VersionID
+	item.addSource(answerSource{ID: t.Source, Document: t.Document, URL: source, Passage: t.Passage})
+	var details []string
+	for _, field := range t.Fields {
+		if field.Textual {
+			details = append(details, strings.TrimSpace(field.Label+" "+field.Detail))
+			continue
+		}
+		item.Facts = append(item.Facts, answerFact{Label: field.Heading, Value: field.Label, Condition: field.Detail, SourceID: t.Source, URLSource: source})
+	}
+	item.Summary = strings.Join(details, " ")
+	return item, nil
 }
 
 func (d retirementScenarioData) cohortForBirth(birth string) string {
@@ -595,6 +807,11 @@ func (c *snapshot) answerEconomicScenario(a answerArgs, text string) (documentar
 	case answerHas(text, "csg") && (simulation ||
 		answerHas(text, "gain", "mensuel", "mensuelle", "impot", "paie") && answerHas(text, "brut", "bruts")):
 		args.Scenario = "csg"
+		if answerHas(text, "salaire variable", "salaires variables", "paie variable", "treizieme mois", "13e mois", "13eme mois", "avec prime", "plus une prime") {
+			result := economicScenarioAnswer(args.Scenario)
+			result.describe("hors-perimetre", "paie_variable_hors_perimetre", "Le calcul couvre douze paies identiques sans prime ni complément. Il ne lisse pas des paies variables sur l’année.")
+			return result, true, nil
+		}
 		gross := scenarioQuantity(a.Question, scenarioGross, true)
 		if gross.state == scenarioQuantityAbsent && answerHas(text, "brut", "bruts") && !answerHas(text, "net", "nets") {
 			gross = scenarioQuantity(a.Question, scenarioEuro, true)
@@ -623,18 +840,29 @@ func (c *snapshot) answerEconomicScenario(a answerArgs, text string) (documentar
 			return documentaryAnswer{}, false, nil
 		}
 		args.Scenario = "retraites"
-		args.births = scenarioBirths(text)
+		departures := legacyRetirementDeparture.FindAllStringSubmatch(text, -1)
+		if len(departures) != 0 {
+			if len(departures) > 1 {
+				result := economicScenarioAnswer(args.Scenario)
+				result.describe("ambigu", "date_effet_a_preciser", "Indiquez une seule année de prise d’effet de la pension pour ce calcul.")
+				return result, true, nil
+			}
+			args.departureYear = departures[0][1]
+		} else if answerHas(text, "depart le", "partir le", "pension prenant effet", "avant la reforme") {
+			result := economicScenarioAnswer(args.Scenario)
+			result.describe("ambigu", "date_effet_a_preciser", "Le calcul par génération accepte une année de prise d’effet. Ouvrez la grille publiée pour vérifier sa date de début d’application.")
+			return result, true, nil
+		}
+		args.births = scenarioBirths(legacyRetirementDeparture.ReplaceAllString(text, " "))
 		if len(args.births) == 0 {
 			return documentaryAnswer{}, false, nil
 		}
 		people := selectScenarioPeople(c, text)
-		if len(people) > 1 || len(people) == 1 && !slices.Contains([]string{"melenchon", "philippe", "retailleau"}, people[0]) {
+		if len(people) > 2 || outsideFrenchScope(text) {
 			return documentaryAnswer{}, false, nil
 		}
-		if len(people) == 1 {
-			args.Candidate = people[0]
-		}
-		if !simulation && args.Candidate == "" && c.contract.major(economicScenarioCollection) == 0 && c.contract.major("droit") == dataMajor {
+		args.Candidates = people
+		if !simulation && len(people) == 0 && c.contract.major(economicScenarioCollection) == 0 && c.contract.major("droit") == dataMajor {
 			return c.answerLegacyRetirementLaw(a.Question, text)
 		}
 	default:
@@ -690,6 +918,9 @@ func (c *snapshot) answerEconomicScenario(a answerArgs, text string) (documentar
 		return result, true, nil
 	}
 	result, err := c.calculateEconomicScenario(args)
+	if err == errFilter && args.Scenario == "retraites" && len(args.Candidates) != 0 {
+		return documentaryAnswer{}, false, nil
+	}
 	if err != nil {
 		return result, true, err
 	}

@@ -14,14 +14,18 @@ const (
 )
 
 type answerPart struct {
-	Kind        string          `json:"volet"`
-	State       string          `json:"etat"`
-	Reason      string          `json:"motif,omitempty"`
-	Explanation string          `json:"explication"`
-	Coverage    answerCoverage  `json:"couverture"`
-	Absence     *answerAbsence  `json:"absence,omitempty"`
-	Items       []int           `json:"indicesResultats" jsonschema:"Indices à partir de zéro dans resultats."`
-	People      []answerPartWho `json:"candidatures,omitempty"`
+	HistoryAt       *answerHistoryAtDate            `json:"historiqueDate,omitempty"`
+	HistoryVersions *answerHistoryVersionComparison `json:"historiqueVersions,omitempty"`
+	Constraints     *answerConstraints              `json:"contraintes,omitempty"`
+	ID              string                          `json:"id,omitempty"`
+	Kind            string                          `json:"volet"`
+	State           string                          `json:"etat"`
+	Reason          string                          `json:"motif,omitempty"`
+	Explanation     string                          `json:"explication"`
+	Coverage        answerCoverage                  `json:"couverture"`
+	Absence         *answerAbsence                  `json:"absence,omitempty"`
+	Items           []int                           `json:"indicesResultats" jsonschema:"Indices à partir de zéro dans resultats."`
+	People          []answerPartWho                 `json:"candidatures,omitempty"`
 }
 
 type answerPartWho struct {

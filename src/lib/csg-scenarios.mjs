@@ -1,9 +1,17 @@
-import { csgExample } from './csg-paie.mjs';
+import { csgExample, salaryCsgRates, salaryExampleLimit } from './csg-paie.mjs';
 
 export const csgScenarioSalaries = [200000, 300000, 400000, 500000];
 export const csgScenarioReference = {
   date: '2026-01-01',
   url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F2302',
+};
+export const csgScenarioFormula = {
+  maxGrossCents: salaryExampleLimit,
+  ...salaryCsgRates,
+  appelFirstLimitCents: 250000,
+  appelSecondLimitCents: 400000,
+  appelFirstReliefPermille: 500,
+  appelSecondReliefPermille: 250,
 };
 export const csgPolicySources = {
   attal: {
@@ -66,11 +74,25 @@ export const csgScenarioPolicies = /** @type {const} */ ([
 
 export function csgPolicyExample(gross) {
   const reference = csgExample(gross);
-  const firstTranche = Math.min(gross, 250000);
-  const secondTranche = Math.min(Math.max(0, gross - 250000), 150000);
+  const {
+    appelFirstLimitCents,
+    appelSecondLimitCents,
+    appelFirstReliefPermille,
+    appelSecondReliefPermille,
+  } = csgScenarioFormula;
+  const firstTranche = Math.min(gross, appelFirstLimitCents);
+  const secondTranche = Math.max(
+    0,
+    Math.min(gross, appelSecondLimitCents) - appelFirstLimitCents,
+  );
   // The common CSG base and rates make weighted salary slices equivalent
   // to the corresponding reductions on the contribution for each slice.
-  const reducedBaseGross = Math.round(firstTranche / 2 + secondTranche / 4);
+  const reducedBaseGross = Math.floor(
+    (firstTranche * appelFirstReliefPermille +
+      secondTranche * appelSecondReliefPermille +
+      500) /
+      1000,
+  );
   return {
     reference,
     attal: reference,

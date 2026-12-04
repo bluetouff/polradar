@@ -99,6 +99,19 @@ const answerFilterId = {
   maxLength: 96,
   pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$',
 };
+const answerQuestion = {
+  ...str,
+  minLength: 1,
+  maxLength: 300,
+  description: 'Question autonome sur le corpus documentaire.',
+};
+const answerMode = {
+  type: 'string',
+  enum: ['recherche'],
+  description:
+    'Recherche de pièces par mots ou identifiant du catalogue public.',
+};
+const answerPartId = { ...answerFilterId, maxLength: 40 };
 const schemas = {
   MethodeComparativeSondages: object({
     fenetreJours: { ...count, minimum: 1, maximum: 366 },
@@ -108,18 +121,8 @@ const schemas = {
   QuestionDocumentaire: {
     ...object(
       {
-        question: {
-          ...str,
-          minLength: 1,
-          maxLength: 300,
-          description: 'Question documentaire en français.',
-        },
-        mode: {
-          type: 'string',
-          enum: ['recherche'],
-          description:
-            'Recherche de pièces par mots ou identifiant du catalogue public.',
-        },
+        question: answerQuestion,
+        mode: answerMode,
         format: { type: 'string', enum: ['court', 'dossier'] },
         offset: {
           type: 'integer',
@@ -130,8 +133,42 @@ const schemas = {
         },
         expectedRevision: revisionFilter.schema,
         constraints: ref('ContraintesDocumentaires'),
+        cursor: {
+          ...str,
+          pattern: '^(?:debut|[A-Za-z0-9_-]{48})$',
+          description:
+            'En mode recherche, debut demande un curseur. Continuez avec couverture.curseurSuivant et les mêmes paramètres, sans offset.',
+        },
+        requests: {
+          ...array(ref('QuestionVoletDocumentaire')),
+          minItems: 2,
+          maxItems: 4,
+          description:
+            'Questions indépendantes. Renseignez mode et contraintes par volet. Les identifiants doivent être distincts.',
+        },
       },
-      ['question'],
+      [],
+    ),
+    oneOf: [{ required: ['question'] }, { required: ['requests'] }],
+    if: { required: ['requests'] },
+    then: {
+      not: {
+        anyOf: ['mode', 'offset', 'constraints', 'cursor'].map((key) => ({
+          required: [key],
+        })),
+      },
+    },
+    additionalProperties: false,
+  },
+  QuestionVoletDocumentaire: {
+    ...object(
+      {
+        id: answerPartId,
+        question: answerQuestion,
+        mode: answerMode,
+        constraints: ref('ContraintesDocumentaires'),
+      },
+      ['id', 'question'],
     ),
     additionalProperties: false,
   },
@@ -307,12 +344,83 @@ const schemas = {
       maxItems: 3,
     },
   }),
+  VersionHistoriqueDocumentaire: object({
+    versionId: str,
+    urlVersion: url,
+    observeLe: date,
+    enregistreLe: {
+      anyOf: [{ ...str, format: 'date-time' }, { const: '' }],
+      description: 'Horodatage d’enregistrement, vide s’il est inconnu.',
+    },
+    nature: str,
+    resume: str,
+  }),
+  ChangementHistoriqueDocumentaire: object(
+    { champ: str, avant: str, apres: str },
+    ['champ'],
+  ),
+  ComparaisonVersionsDocumentaire: object(
+    {
+      mesureId: str,
+      avant: ref('VersionHistoriqueDocumentaire'),
+      apres: ref('VersionHistoriqueDocumentaire'),
+      champsModifies: array(ref('ChangementHistoriqueDocumentaire')),
+      adresseSourcePartagee: { type: 'boolean' },
+    },
+    ['mesureId', 'avant', 'apres', 'champsModifies'],
+  ),
+  FicheHistoriqueDateDocumentaire: object(
+    {
+      mesureId: str,
+      avant: {
+        anyOf: [ref('VersionHistoriqueDocumentaire'), { type: 'null' }],
+      },
+      apres: ref('VersionHistoriqueDocumentaire'),
+      champsModifies: array(ref('ChangementHistoriqueDocumentaire')),
+      etapes: { ...array(ref('VersionHistoriqueDocumentaire')), maxItems: 5 },
+      totalEtapesDatees: count,
+      versionsNonDatees: count,
+      adresseSourcePartagee: { type: 'boolean' },
+      retraitDeCandidature: object({
+        dateRetrait: date,
+        source: ref('PreuveDocumentaire'),
+      }),
+    },
+    [
+      'mesureId',
+      'avant',
+      'champsModifies',
+      'etapes',
+      'totalEtapesDatees',
+      'versionsNonDatees',
+    ],
+  ),
+  ComparaisonDatesDocumentaire: object(
+    {
+      dateAvant: date,
+      dateApres: date,
+      baseDate: { const: 'enregistrement-polradar' },
+      fuseau: { const: 'Europe/Paris' },
+      fichesCorrespondantes: count,
+      fichesSansVersionDateePourAuMoinsUneDate: count,
+      fiches: { ...array(ref('FicheHistoriqueDateDocumentaire')), maxItems: 3 },
+    },
+    [
+      'dateAvant',
+      'baseDate',
+      'fuseau',
+      'fichesCorrespondantes',
+      'fichesSansVersionDateePourAuMoinsUneDate',
+      'fiches',
+    ],
+  ),
   CouvertureDocumentaire: object(
     {
       perimetre: str,
       total: nextOffset,
       limite: count,
       suivant: count,
+      curseurSuivant: { ...str, pattern: '^[A-Za-z0-9_-]{48}$' },
       candidaturesSansResultatAttribue: array(str),
       url,
       comparaison: ref('CouvertureComparaisonDocumentaire'),
@@ -321,19 +429,36 @@ const schemas = {
   ),
   VoletDocumentaire: object(
     {
+      id: answerPartId,
       volet: {
         ...str,
         enum: [
+          'breve',
+          'calendrier',
           'candidature',
-          'proposition',
-          'scrutin',
-          'juridique',
+          'comparaison',
+          'dossier',
+          'economie',
           'financement',
+          'historique',
+          'inconnue',
+          'juridique',
+          'proposition',
+          'recherche',
+          'scrutin',
+          'simulation',
+          'sondage',
+          'source',
+          'territoire',
+          'verification',
         ],
       },
       etat: ref('EtatDocumentaire'),
       motif: str,
       explication: str,
+      contraintes: ref('ContraintesDocumentaires'),
+      historiqueVersions: ref('ComparaisonVersionsDocumentaire'),
+      historiqueDate: ref('ComparaisonDatesDocumentaire'),
       couverture: ref('CouvertureDocumentaire'),
       absence: ref('AbsenceDocumentaire'),
       indicesResultats: { ...array({ ...count, maximum: 11 }), maxItems: 12 },
@@ -374,6 +499,8 @@ const schemas = {
         titre: str,
         explication: str,
         motif: str,
+        historiqueDate: ref('ComparaisonDatesDocumentaire'),
+        historiqueVersions: ref('ComparaisonVersionsDocumentaire'),
         contraintes: ref('ContraintesDocumentaires'),
         absence: ref('AbsenceDocumentaire'),
         couverture: ref('CouvertureDocumentaire'),
@@ -407,7 +534,13 @@ const schemas = {
               date,
               typeDate: {
                 ...str,
-                enum: ['consultation', 'publication', 'scrutin', 'observation'],
+                enum: [
+                  'consultation',
+                  'publication',
+                  'scrutin',
+                  'observation',
+                  'enregistrement',
+                ],
               },
               url: { anyOf: [url, { const: '' }] },
               sources: { ...array(ref('PreuveDocumentaire')), maxItems: 6 },
@@ -775,7 +908,7 @@ const errors = {
   400: 'Paramètres ou corps de requête invalides.',
   404: 'Identifiant ou ressource introuvable.',
   405: 'Méthode non autorisée.',
-  409: 'La révision du site a changé.',
+  409: 'La révision du site a changé ou le curseur documentaire ne correspond plus à la requête.',
   429: 'Quota atteint.',
   503: 'Service ou données temporairement indisponibles.',
 };

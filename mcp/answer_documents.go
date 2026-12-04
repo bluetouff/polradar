@@ -466,6 +466,16 @@ func (c *snapshot) comparisonSelection(question string) ([]candidate, *int, stri
 			continue
 		}
 		matches, residual := c.answerCandidates(name)
+		// In « les positions de A et de B », the preposition can recur.
+		// Resolve the full name first in case the same words belong to it.
+		if len(matches) != 1 || residual != "" {
+			for _, prefix := range []string{"de ", "d "} {
+				if candidateName, ok := strings.CutPrefix(name, prefix); ok {
+					matches, residual = c.answerCandidates(candidateName)
+					break
+				}
+			}
+		}
 		if len(matches) != 1 || residual != "" {
 			names["non-identifie:"+name] = true
 			continue

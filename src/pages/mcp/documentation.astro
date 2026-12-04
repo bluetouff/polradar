@@ -87,6 +87,20 @@ const steps = [
         révision actualisée.
       </p>
       <p>
+        Si le schéma annonce <code>requests</code>, envoyez de deux à quatre
+        questions autonomes dans un seul appel. Chaque entrée reçoit un{' '}
+        <code>id</code> distinct, sa <code>question</code> et ses contraintes
+        éventuelles. Retrouvez l’état de chacune dans <code>volets</code> et ses
+        pièces via <code>indicesResultats</code>.
+      </p>
+      <p>
+        Un client MCP peut aussi lire jusqu’à huit fiches courantes en un appel
+        à <code>polradar_measure</code> avec <code>ids</code> et la révision du
+        site. Chaque identifiant conserve son rang et son état dans la réponse.
+        En cas d’erreur d’appel, <code>_meta["polradar.fr/erreur"]</code>{' '}
+        indique le code et l’action de reprise.
+      </p>
+      <p>
         Demandez en une fois la date annoncée d’un événement et la date de
         publication de la brève. Dans la réponse, chaque date figure dans
         <code>chiffres</code> avec le <code>sourceId</code> de sa preuve. Pour
@@ -133,11 +147,23 @@ const steps = [
         publiée ou le document source.
       </p>
       <p>
+        En mode recherche, <code>cursor: "debut"</code> demande un curseur. Pour
+        lire la suite, renvoyez <code>couverture.curseurSuivant</code> dans{' '}
+        <code>cursor</code> avec les mêmes paramètres et omettez{' '}
+        <code>offset</code>. Recommencez à <code>debut</code> si le curseur
+        n’est plus valable.
+      </p>
+      <p>
         Pour comparer une fiche à deux dates, indiquez son identifiant ou son
         titre exact et les deux dates complètes. <code>historiqueDate</code>
         décrit les versions que Polradar avait enregistrées à ces dates, en
         heure de Paris. Utilisez les dates des pièces pour parler de leur
         publication et les dates du registre pour parler de leur recensement.
+      </p>
+      <p>
+        Pour comparer deux versions précises, indiquez l’identifiant de la fiche
+        et les deux numéros. <code>historiqueVersions</code> indique les champs
+        modifiés. Les sources de chaque version figurent dans les résultats.
       </p>
     </section>
     <section class="dev-note" aria-labelledby="scenario-mcp">

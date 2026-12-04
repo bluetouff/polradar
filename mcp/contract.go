@@ -40,6 +40,18 @@ func toolInput[I any](name string) *jsonschema.Schema {
 		setEnum("format", "", "court", "dossier")
 		props["question"].MinLength = jsonschema.Ptr(1)
 		props["question"].MaxLength = jsonschema.Ptr(answerMaxQuestion)
+		schema.OneOf = []*jsonschema.Schema{{Required: []string{"question"}}, {Required: []string{"requests"}}}
+		props["cursor"].Pattern = `^(?:debut|[A-Za-z0-9_-]{48})$`
+		requests := props["requests"]
+		requests.Type, requests.Types = "array", nil
+		requests.MinItems = jsonschema.Ptr(2)
+		requests.MaxItems = jsonschema.Ptr(answerBundleParts)
+		request := requests.Items.Properties
+		request["id"].Pattern = answerConstraintID.String()
+		request["id"].MaxLength = jsonschema.Ptr(40)
+		request["question"].MinLength = jsonschema.Ptr(1)
+		request["question"].MaxLength = jsonschema.Ptr(answerMaxQuestion)
+		request["mode"] = &jsonschema.Schema{Ref: "#/properties/mode"}
 		constraint := props["constraints"]
 		constraint.Type, constraint.Types = "object", nil
 		filters := constraint.Properties
@@ -68,16 +80,21 @@ func toolInput[I any](name string) *jsonschema.Schema {
 		filters["version"].Type, filters["version"].Types = "integer", nil
 		filters["version"].Minimum = jsonschema.Ptr(1.0)
 		filters["version"].Maximum = jsonschema.Ptr(float64(answerConstraintVersionLimit))
+		request["constraints"] = &jsonschema.Schema{Ref: "#/properties/constraints"}
 	case scenarioTool:
 		setEnum("scenario", "electricite", "csg", "retraites")
-		setEnum("mode", "", "calcul", "budget-annonce")
-		setEnum("candidat", "", "melenchon", "philippe", "retailleau")
+		setEnum("mode", "", "calcul", "budget-annonce", scenarioParametersMode)
+		props["candidat"].Pattern = "^$|" + documentaryNodeID.String()
+		props["candidats"].Type, props["candidats"].Types = "array", nil
+		props["candidats"].MaxItems = jsonschema.Ptr(2)
+		props["candidats"].UniqueItems = true
+		props["candidats"].Items.Pattern = documentaryNodeID.String()
 		for _, kva := range []int{6, 9} {
 			props["puissanceKva"].Enum = append(props["puissanceKva"].Enum, kva)
 		}
-		for _, salary := range []int{200000, 300000, 400000, 500000} {
-			props["salaireBrutMensuelCentimes"].Enum = append(props["salaireBrutMensuelCentimes"].Enum, salary)
-		}
+		props["salaireBrutMensuelCentimes"].Type, props["salaireBrutMensuelCentimes"].Types = "integer", nil
+		props["salaireBrutMensuelCentimes"].Minimum = jsonschema.Ptr(0.0)
+		props["salaireBrutMensuelCentimes"].Maximum = jsonschema.Ptr(float64(csgMaxGrossCents))
 		props["consommationKwh"].Minimum = jsonschema.Ptr(0.0)
 		props["consommationKwh"].Maximum = jsonschema.Ptr(1_000_000.0)
 		props["transmissionPourcent"].Minimum = jsonschema.Ptr(0.0)
@@ -110,6 +127,14 @@ func toolInput[I any](name string) *jsonschema.Schema {
 		props["id"].MinLength = jsonschema.Ptr(1)
 		props["id"].MaxLength = jsonschema.Ptr(160)
 		props["version"].Minimum = jsonschema.Ptr(0.0)
+		schema.OneOf = []*jsonschema.Schema{{Required: []string{"id"}}, {Required: []string{"ids"}}}
+		ids := props["ids"]
+		ids.Type, ids.Types = "array", nil
+		ids.MinItems = jsonschema.Ptr(1)
+		ids.MaxItems = jsonschema.Ptr(measureBatchLimit)
+		ids.UniqueItems = true
+		ids.Items.MaxLength = jsonschema.Ptr(160)
+		ids.Items.Pattern = documentaryNodeID.String()
 	case "polradar_donnees":
 		schema.Description = "Pour découvrir les entrées, envoyez d’abord la collection seule. Pour lire une entrée, reprenez son identifiant exact."
 		setEnum("collection", slices.Sorted(maps.Keys(collections))...)
@@ -185,7 +210,11 @@ func toolOutput(name string) map[string]any {
 		props["resultats"].MaxItems = jsonschema.Ptr(answerBundleItems)
 		props["volets"].MaxItems = jsonschema.Ptr(answerBundleParts)
 		part := props["volets"].Items.Properties
-		part["volet"].Enum = []any{"candidature", "proposition", "scrutin", "juridique", "financement"}
+		part["id"].Pattern = answerConstraintID.String()
+		part["id"].MaxLength = jsonschema.Ptr(40)
+		for _, intent := range slices.Sorted(maps.Keys(answerRoutes)) {
+			part["volet"].Enum = append(part["volet"].Enum, intent)
+		}
 		part["candidatures"].MaxItems = jsonschema.Ptr(answerComparisonLimit)
 		part["indicesResultats"].MaxItems = jsonschema.Ptr(answerBundleItems)
 		part["indicesResultats"].Items.Minimum = jsonschema.Ptr(0.0)
@@ -198,11 +227,15 @@ func toolOutput(name string) map[string]any {
 		comparison := props["resultats"].Items.Properties["comparaison"].Properties
 		comparison["etat"].Enum = []any{"position", "complement-seul", "non-documente"}
 		comparison["supplementaires"].MaxItems = jsonschema.Ptr(answerComparisonSupplementLimit)
-		schema.If = &jsonschema.Schema{Properties: map[string]*jsonschema.Schema{"intention": {Enum: []any{"dossier"}}}}
-		schema.Else = &jsonschema.Schema{
-			If:   &jsonschema.Schema{Properties: map[string]*jsonschema.Schema{"intention": {Enum: []any{"comparaison", "historique"}}}},
-			Then: &jsonschema.Schema{Properties: map[string]*jsonschema.Schema{"resultats": {MaxItems: jsonschema.Ptr(answerComparisonLimit)}}},
-			Else: &jsonschema.Schema{Properties: map[string]*jsonschema.Schema{"resultats": {MaxItems: jsonschema.Ptr(answerLimit)}}},
+		if name == scenarioTool {
+			props["resultats"].MaxItems = jsonschema.Ptr(retirementScenarioResultLimit)
+		} else {
+			schema.If = &jsonschema.Schema{Properties: map[string]*jsonschema.Schema{"intention": {Enum: []any{"dossier"}}}}
+			schema.Else = &jsonschema.Schema{
+				If:   &jsonschema.Schema{Properties: map[string]*jsonschema.Schema{"intention": {Enum: []any{"comparaison", "historique"}}}},
+				Then: &jsonschema.Schema{Properties: map[string]*jsonschema.Schema{"resultats": {MaxItems: jsonschema.Ptr(answerComparisonLimit)}}},
+				Else: &jsonschema.Schema{Properties: map[string]*jsonschema.Schema{"resultats": {MaxItems: jsonschema.Ptr(answerLimit)}}},
+			}
 		}
 		data = schema
 	case "polradar_question", "polradar_comparer":
@@ -241,7 +274,12 @@ func toolOutput(name string) map[string]any {
 		results["items"] = row
 		data = searchData
 	case "polradar_measure":
-		data = alternatives(fields(map[string]string{"id": "string", "titre": "string", "description": "string", "auteur": "string", "statutCandidatureActuel": "string", "sources": "array", "versions": "array", "liensDossierCourant": "object", "versionDemandee": "string|null", "url": "string", "urlVersion": "string|null"}), absent("fiche"))
+		fiche := fields(map[string]string{"id": "string", "titre": "string", "description": "string", "auteur": "string", "statutCandidatureActuel": "string", "sources": "array", "versions": "array", "liensDossierCourant": "object", "versionDemandee": "string|null", "url": "string", "urlVersion": "string|null"})
+		group := fields(map[string]string{"fiches": "array"})
+		rows := group["properties"].(map[string]any)["fiches"].(map[string]any)
+		rows["maxItems"] = measureBatchLimit
+		rows["items"] = fields(map[string]string{"id": "string", "etat": "string", "fiche": "object|null"})
+		data = alternatives(fiche, absent("fiche"), group)
 	case "polradar_donnees":
 		index := fields(map[string]string{"collection": "string", "total": "integer", "offset": "integer", "publications": "array", "suivant": "integer|null"})
 		data = alternatives(index, fields(map[string]string{"collection": "string", "publication": "object", "rubrique": "string"}), fields(map[string]string{"collection": "string", "publication": "null"}))

@@ -30,11 +30,16 @@ func TestEconomicScenarioValidationAndOlderEdition(t *testing.T) {
 		{Scenario: "electricite", KWh: scenarioTestInt(1_000_001)},
 		{Scenario: "electricite", Transmission: scenarioTestInt(101)},
 		{Scenario: "electricite", Mode: "budget-annonce", KWh: scenarioTestInt(2200)},
-		{Scenario: "csg", GrossCents: scenarioTestInt(220000)},
+		{Scenario: "csg", GrossCents: scenarioTestInt(-1)},
+		{Scenario: "csg", GrossCents: scenarioTestInt(csgMaxGrossCents + 1)},
 		{Scenario: "csg", Transmission: scenarioTestInt(50)},
+		{Scenario: "csg", Mode: scenarioParametersMode, GrossCents: scenarioTestInt(220000)},
 		{Scenario: "retraites", Cohorts: []string{"1962", "1966", "1967"}},
 		{Scenario: "retraites", Cohorts: []string{"1962", "1962"}},
-		{Scenario: "retraites", Candidate: "autre"},
+		{Scenario: "retraites", Candidate: "/autre"},
+		{Scenario: "retraites", Candidates: []string{"philippe", "philippe"}},
+		{Scenario: "retraites", Candidate: "philippe", Candidates: []string{"retailleau"}},
+		{Scenario: "retraites", Candidates: []string{"philippe", "retailleau", "melenchon"}},
 	} {
 		if _, err := c.calculateEconomicScenario(invalid); !errors.Is(err, errFilter) {
 			t.Errorf("paramètres acceptés : %#v, %v", invalid, err)
@@ -145,7 +150,8 @@ func TestInvalidScenarioQuantitiesDoNotReachCalculation(t *testing.T) {
 		{"Simule la CSG pour un salaire brut de 2 000 € par an.", "partiel", "periode_incompatible"},
 		{"Simule la CSG pour 2 000 dollars bruts.", "hors-perimetre", "unite_incompatible"},
 		{"Simule la CSG pour un salaire mensuel brut de $2 000.", "hors-perimetre", "unite_incompatible"},
-		{"Simule la CSG pour 3 500,50 € bruts mensuels.", "hors-perimetre", "hypotheses_hors_plage"},
+		{"Simule la CSG pour 16 020,01 € bruts mensuels.", "hors-perimetre", "hypotheses_hors_plage"},
+		{"Simule la CSG pour un salaire variable de 2 000 euros bruts.", "hors-perimetre", "paie_variable_hors_perimetre"},
 	} {
 		t.Run(trial.query, func(t *testing.T) {
 			result, handled, err := c.answerEconomicScenario(answerArgs{Question: trial.query}, normalize(trial.query))
@@ -153,6 +159,44 @@ func TestInvalidScenarioQuantitiesDoNotReachCalculation(t *testing.T) {
 				t.Fatalf("réponse : %q / %q, %d résultats, traitée=%t, erreur=%v", result.State, result.Reason, len(result.Results), handled, err)
 			}
 		})
+	}
+}
+
+func TestCsgScenarioCentimeBoundaries(t *testing.T) {
+	formula := csgScenarioFormula{
+		MaxGrossCents: 1602000, BaseBasisPoints: 9825, DeductiblePermille: 68, OtherPermille: 24,
+		AppelFirstLimitCents: 250000, AppelSecondLimitCents: 400000,
+		AppelFirstReliefPermille: 500, AppelSecondReliefPermille: 250,
+	}
+	if !formula.valid() {
+		t.Fatal("formule CSG publiée invalide")
+	}
+	for _, test := range []struct {
+		gross int64
+		want  [4]int64
+	}{
+		{0, [4]int64{0, 0, 0, 0}},
+		{10, [4]int64{1, 1, 0, 0}},
+		{200000, [4]int64{18078, 13362, 9039, 6681}},
+		{249999, [4]int64{22597, 16702, 11299, 8351}},
+		{250000, [4]int64{22598, 16703, 11299, 8351}},
+		{250001, [4]int64{22598, 16703, 11299, 8351}},
+		{350050, [4]int64{31641, 23387, 13559, 10022}},
+		{399999, [4]int64{36156, 26724, 14689, 10857}},
+		{400000, [4]int64{36156, 26724, 14689, 10857}},
+		{400001, [4]int64{36156, 26724, 14689, 10857}},
+		{1602000, [4]int64{144805, 107030, 14689, 10857}},
+	} {
+		profile := formula.profile(test.gross)
+		got := [4]int64{profile.Attal.Total, profile.Attal.Deducted, profile.Appel.Total, profile.Appel.Deducted}
+		if got != test.want {
+			t.Errorf("montant brut %d : %v, attendu %v", test.gross, got, test.want)
+		}
+	}
+	formula.AppelSecondLimitCents++
+	formula.AppelSecondReliefPermille = 1001
+	if formula.valid() {
+		t.Fatal("taux de réduction hors domaine accepté")
 	}
 }
 
@@ -277,5 +321,54 @@ func TestPublishedEconomicScenarios(t *testing.T) {
 	}
 	if value, _ := answerAt(wire.Result.StructuredContent.Data, "/resultats/2/chiffres/2/valeurCitable"); value != "26,60 € par an" {
 		t.Fatalf("résultat calculé sur le fil : %v", value)
+	}
+	scenarioData, err := c.economicScenarioData()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if scenarioData.CSG.Formula == nil {
+		legacy, err := c.calculateEconomicScenario(economicScenarioArgs{Scenario: "csg", GrossCents: scenarioTestInt(350050)})
+		if err != nil || legacy.State != "hors-perimetre" || legacy.Reason != "profil_absent_edition" {
+			t.Fatalf("repli pour ancien corpus : %+v, %v", legacy, err)
+		}
+		return
+	}
+	for _, trial := range []struct {
+		args map[string]any
+		want map[string]any
+	}{
+		{map[string]any{"scenario": "csg", "mode": "parametres"}, map[string]any{
+			"/resultats/0/chiffres/0/valeur": "0 à 1602000",
+		}},
+		{map[string]any{"scenario": "csg", "salaireBrutMensuelCentimes": 350050}, map[string]any{
+			"/resultats/0/chiffres/0/valeurCitable": "316,41 € par mois",
+			"/resultats/1/chiffres/0/valeurCitable": "135,59 € par mois",
+		}},
+		{map[string]any{"scenario": "csg", "salaireBrutMensuelCentimes": 0}, map[string]any{
+			"/resultats/0/chiffres/0/valeurCitable": "0,00 € par mois",
+			"/resultats/1/chiffres/0/valeurCitable": "0,00 € par mois",
+		}},
+		{map[string]any{"scenario": "retraites", "cohortes": []string{"1963-mars-1965", "1965-avril"}, "candidats": []string{"arthaud", "lisnard"}}, map[string]any{
+			"/resultats/0/chiffres/0/valeurCitable": "62 ans et 9 mois",
+			"/resultats/1/chiffres/1/valeurCitable": "171 trimestres",
+			"/resultats/2/candidatureAssociee":      "arthaud",
+			"/resultats/3/candidatureAssociee":      "lisnard",
+		}},
+	} {
+		response := runTool(h, scenarioTool, trial.args)
+		if response.Code != 200 || json.Unmarshal(response.Body.Bytes(), &wire) != nil ||
+			wire.Result.IsError || wire.Result.StructuredContent.Empty {
+			t.Fatalf("scénario MCP %v : %d %s", trial.args, response.Code, response.Body.String())
+		}
+		expectComparisonFields(t, wire.Result.StructuredContent.Data, trial.want)
+	}
+	for _, trial := range []struct{ query, path, value string }{
+		{"Simule la CSG pour 3 500,50 € bruts mensuels.", "/resultats/0/chiffres/0/valeurCitable", "316,41 € par mois"},
+		{"Quel âge légal de départ à la retraite pour une personne née en 1964 et un départ en 2027 ?", "/resultats/0/chiffres/0/valeurCitable", "62 ans et 9 mois"},
+		{"Quel âge légal de départ à la retraite pour une personne née en 1964 et un départ en 2026 ?", "/motif", "date_effet_a_preciser"},
+		{"Simule la CSG pour 2 000 euros nets par mois.", "/motif", "hypotheses_a_preciser"},
+	} {
+		out := answerThroughTransports(t, h, trial.query, c.commit)
+		expectComparisonFields(t, out.Data, map[string]any{trial.path: trial.value})
 	}
 }
