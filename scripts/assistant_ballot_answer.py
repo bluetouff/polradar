@@ -1,9 +1,9 @@
 """Resolve a single numbered parliamentary fact using its published citation."""
 
-import json
 import re
 from urllib.parse import urlsplit
 
+from assistant_document_calls import read_document
 from assistant_question_refs import has_explicit_ballot, matches_ballot
 
 
@@ -53,20 +53,11 @@ def exact_ballot_answer(question, endpoint, site_revision, rpc):
     """Return a structured answer and its real tool call when fully resolved."""
     if not _is_atomic_request(question):
         return None
-    tool = "polradar_answer"
-    arguments = {"question": question, "expectedRevision": site_revision}
-    try:
-        result = rpc("tools/call", {"name": tool, "arguments": arguments}, endpoint=endpoint)
-        envelope = result["structuredContent"]
-        if envelope.get("revisionDuSite") != site_revision or result.get("isError"):
-            return None
-        answer = _single_documented_fact(envelope.get("donnees"), question)
-        if answer is None:
-            return None
-        call = {
-            "tool": tool, "arguments": arguments, "envelope": envelope, "error": False,
-            "result_bytes": len(json.dumps(result, ensure_ascii=False, separators=(",", ":")).encode()),
-        }
-        return answer, [call]
-    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+    call = read_document("polradar_answer", {"question": question}, endpoint, site_revision, rpc)
+    if call is None:
         return None
+    try:
+        answer = _single_documented_fact(call["envelope"].get("donnees"), question)
+    except (ValueError, TypeError, AttributeError):
+        return None
+    return (answer, [call]) if answer is not None else None

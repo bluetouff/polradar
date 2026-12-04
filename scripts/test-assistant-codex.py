@@ -20,6 +20,7 @@ from urllib.parse import urlsplit
 from assistant_ballot_answer import exact_ballot_answer
 from assistant_fact_rendering import render_answer
 from assistant_question_refs import has_explicit_ballot
+from assistant_reference_accounts import exact_reference_balance
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = runpy.run_path(str(ROOT / "scripts/test-client-codex.py"))["PUBLIC"]
@@ -516,7 +517,10 @@ def check_edition(endpoint, revisions):
 def turn(question, model, env, endpoint, site_revision):
     start = time.monotonic()
     numbered = has_explicit_ballot(question)
-    exact = exact_ballot_answer(question, endpoint, site_revision, rpc) if numbered else None
+    if numbered:
+        exact = exact_ballot_answer(question, endpoint, site_revision, rpc)
+    else:
+        exact = exact_reference_balance(question, endpoint, site_revision, rpc)
     if exact is not None:
         answer, calls = exact
         return answer, calls, {}, round(time.monotonic() - start, 3)
