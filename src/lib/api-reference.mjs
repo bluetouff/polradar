@@ -261,7 +261,12 @@ const schemas = {
                 {
                   nature: {
                     ...str,
-                    enum: ['texte-editorial', 'citation-originale'],
+                    enum: [
+                      'texte-editorial',
+                      'citation-originale',
+                      'repere-documentaire',
+                      'donnee-documentee',
+                    ],
                   },
                   texte: str,
                   source: ref('PreuveDocumentaire'),

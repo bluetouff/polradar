@@ -185,7 +185,18 @@ function renderResult(
     const original = passage.nature === 'citation-originale';
     const section = el('div', undefined, 'answer-passage');
     section.append(
-      el('strong', original ? 'Extrait du document' : 'Texte de Polradar'),
+      el(
+        'strong',
+        labelFor(
+          {
+            'citation-originale': 'Extrait du document',
+            'texte-editorial': 'Texte de Polradar',
+            'repere-documentaire': 'Repère dans le document',
+            'donnee-documentee': 'Donnée sourcée',
+          },
+          passage.nature,
+        ),
+      ),
     );
     section.append(el(original ? 'blockquote' : 'p', excerpt));
     const reference = el('p', undefined, 'answer-meta');

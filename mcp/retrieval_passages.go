@@ -147,16 +147,20 @@ func (c *snapshot) measurePassage(item answerItem, m measure, query string) *doc
 	fields := []field{{"description", "Présentation", &m.Description}, {"beneficiaries", "Bénéficiaires", m.Beneficiaries}, {"timing", "Calendrier", m.Timing}, {"financing", "Financement", m.Financing}}
 	var result *documentPassage
 	best := -1
-	for _, f := range fields {
-		if f.value == nil || strings.TrimSpace(*f.value) == "" {
-			continue
-		}
+	overlap := func(value string) int {
 		score := 0
-		for word := range tokenSet(retrievalTerms(*f.value)) {
+		for word := range tokenSet(retrievalTerms(value)) {
 			if terms[word] {
 				score++
 			}
 		}
+		return score
+	}
+	for _, f := range fields {
+		if f.value == nil || strings.TrimSpace(*f.value) == "" {
+			continue
+		}
+		score := overlap(*f.value)
 		if slices.ContainsFunc(preferred, func(w measureField) bool { return w.key == f.key }) {
 			score += len(terms) + 1
 		}
@@ -169,6 +173,26 @@ func (c *snapshot) measurePassage(item answerItem, m measure, query string) *doc
 			source.Passage = f.label
 		}
 		result, best = &documentPassage{Nature: "texte-editorial", Text: *f.value, Source: source}, score
+	}
+	for _, ref := range m.SourceRefs {
+		if ref.Locator == "" {
+			continue
+		}
+		s := c.answerCitation(ref)
+		if s.ID == "" || s.URL == "" {
+			continue
+		}
+		if fact := ref.documentedFact(s.URL); fact != nil {
+			pieces := []string{fact.Label + " : " + fact.ValeurCitable, fact.Period, fact.Basis, fact.Condition}
+			value := strings.Join(slices.DeleteFunc(pieces, func(s string) bool { return s == "" }), " · ")
+			score := overlap(ref.Fact.Subject + " " + value)
+			if score > best {
+				result, best = &documentPassage{Nature: "donnee-documentee", Text: value, Source: s}, score
+			}
+		}
+		if score := overlap(ref.Locator); score >= 2 && score > best {
+			result, best = &documentPassage{Nature: "repere-documentaire", Text: ref.Locator, Source: s}, score
+		}
 	}
 	return result
 }

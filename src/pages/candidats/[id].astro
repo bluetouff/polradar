@@ -384,7 +384,7 @@ const candidateQuestions = questions.filter(
         >
           <h2 id="titre-parcours">Parcours</h2>
           {biography.map(({ text, source, href, locator }) => (
-            <div>
+            <div data-search-passage>
               <p>{text}</p>
               <p class="profile-biography-source">
                 <a href={href} target="_blank" rel="noopener noreferrer">
