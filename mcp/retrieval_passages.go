@@ -267,8 +267,18 @@ func (c *snapshot) answerLocatedPassages(result *documentaryAnswer, query string
 	})
 }
 
-// Score the original, untruncated field values. An editorial field is linked to
-// the original only when its attribution was explicitly recorded by the editor.
+// Only an explicit field attribution can turn an editorial reference into a
+// link to a particular original passage. Otherwise cite the versioned fiche.
+func (c *snapshot) editorialPassage(item answerItem, m measure, key, label, text string) documentPassage {
+	source := c.measureFieldSource(m, key)
+	if source.ID == "" {
+		source = editorialMeasureSource(item)
+		source.Passage = label
+	}
+	return documentPassage{Nature: "texte-editorial", Text: text, Source: source}
+}
+
+// Score the original, untruncated field values.
 func (c *snapshot) attachMeasurePassages(item *answerItem, m measure, query string) {
 	if item.Version != "" {
 		history := c.history[m.ID]
@@ -293,7 +303,10 @@ func (c *snapshot) attachMeasurePassages(item *answerItem, m measure, query stri
 		key, label string
 		value      *string
 	}
-	fields := []field{{"description", "Présentation", &m.Description}, {"beneficiaries", "Bénéficiaires", m.Beneficiaries}, {"timing", "Calendrier", m.Timing}, {"financing", "Financement", m.Financing}}
+	fields := []field{
+		{"description", "Présentation", &m.Description}, {"title", "Intitulé", &m.Title},
+		{"beneficiaries", "Bénéficiaires", m.Beneficiaries}, {"timing", "Calendrier", m.Timing}, {"financing", "Financement", m.Financing},
+	}
 	overlap := func(value string) int {
 		score := 0
 		for word := range tokenSet(retrievalTerms(value)) {
@@ -308,15 +321,14 @@ func (c *snapshot) attachMeasurePassages(item *answerItem, m measure, query stri
 			continue
 		}
 		score := 2 * overlap(*f.value)
-		if slices.ContainsFunc(preferred, func(w measureField) bool { return w.key == f.key }) {
+		if score > 0 && programmeAsksDuration(query) && programmeDurationValue.MatchString(normalize(*f.value)) {
+			score += len(terms) + 1
+		}
+		if slices.ContainsFunc(preferred, func(w measureField) bool { return w.key == f.key && w.value(m) != nil }) {
 			score += 5 * (len(terms) + 1)
 		}
-		source := c.measureFieldSource(m, f.key)
-		if source.ID == "" {
-			source = editorialMeasureSource(*item)
-			source.Passage = f.label
-		}
-		candidates = append(candidates, scoredPassage{documentPassage{Nature: "texte-editorial", Text: *f.value, Source: source}, score})
+		p := c.editorialPassage(*item, m, f.key, f.label, *f.value)
+		candidates = append(candidates, scoredPassage{p, score})
 	}
 	for _, ref := range m.SourceRefs {
 		if ref.Locator == "" {

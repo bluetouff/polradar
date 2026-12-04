@@ -106,6 +106,24 @@ class AssistantBenchmark(unittest.TestCase):
         observed = {(*url[:3], "page=13")}
         self.assertEqual(BENCH["cited_by_tool"](expected, observed, document_scope=True), set())
 
+    def test_poll_answers_pin_an_official_pdf_its_page_and_its_audited_hash(self):
+        bank = json.loads((ROOT / "mcp/testdata/questions-assistant-independant.json").read_bytes())
+        audits = json.loads((ROOT / "src/data/poll-notice-audits.json").read_bytes())
+        hashes = {(row["number"], row["sha256"]) for row in audits.values()}
+        registry = json.loads((ROOT / "mcp/poll-source-passages.json").read_bytes())["passages"]
+        for case in bank["questions"]:
+            if case["famille"] != "sondages":
+                continue
+            for proof in case["preuves"]:
+                with self.subTest(case=case["id"], passage=proof["passage"]):
+                    pdf = proof["pdf"]
+                    self.assertIn((pdf["notice"], pdf["sha256"]), hashes)
+                    pages = {f'{r["url"]}#page={r["page"]}' for r in registry
+                             if (r["notice"], r["sha256"], r["page"]) ==
+                             (pdf["notice"], pdf["sha256"], pdf["page"])}
+                    self.assertEqual(len(pages), 1)
+                    self.assertEqual(set(proof["sources"]), pages)
+
     def test_supported_case_can_require_a_specific_array_entry(self):
         data = {"publication": {"rules": [{"refs": [{"label": "LCEN, art. 30 I"}]},
                                           {"refs": [{"label": "LCEN, art. 30 II"}]}]}}

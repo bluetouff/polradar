@@ -61,6 +61,7 @@ func TestRetrievalPollFactsStayInTheirNoticeAndScenario(t *testing.T) {
 	}{
 		{"Quelle est la taille de l’échantillon dans la notice 12345 ?", []string{"1437 " + official + "#page=2"}},
 		{"Dans la notice 12345, combien d’inscrits sur les listes électorales ?", []string{"1211 " + official + "#page=3"}},
+		{"Dans la notice 12345, étaient-ils tous inscrits sur les listes électorales ?", []string{"Non " + official}},
 		{"Quelles dates de collecte figurent dans la notice n° 12345 ?", []string{"2026-11-18 " + official + "#page=4", "2026-11-20 " + official + "#page=5"}},
 		{"Dans la notice 12345, quel est l’échantillon utile de la deuxième hypothèse ?", []string{"908 " + official + "#page=6"}},
 		{"Pour essai-scenario-b, quel est l’effectif utile ?", []string{"909 " + official + "#page=7"}},
@@ -87,6 +88,12 @@ func TestRetrievalPollFactsStayInTheirNoticeAndScenario(t *testing.T) {
 				t.Fatalf("faits et passages = %v, attendus %v", got, row.facts)
 			}
 		})
+	}
+	answer := find("Dans la notice 12345, étaient-ils tous inscrits sur les listes électorales ?")
+	if len(answer) != 1 || len(answer[0].Facts) != 1 || answer[0].Facts[0].Basis != "1211 inscrits sur 1437 personnes interrogées" ||
+		!slices.ContainsFunc(answer[0].Sources, func(s answerSource) bool { return s.URL == official+"#page=2" }) ||
+		!slices.ContainsFunc(answer[0].Sources, func(s answerSource) bool { return s.URL == official+"#page=3" }) {
+		t.Fatalf("dénominateur ou pages justificatives manquantes : %+v", answer)
 	}
 	slices.Reverse(c.Polls)
 	if got := retrievalPollFactLinks(find("Dans la notice 12345, combien d’inscrits ?")); !slices.Equal(got, []string{"1211 " + official + "#page=3"}) {
