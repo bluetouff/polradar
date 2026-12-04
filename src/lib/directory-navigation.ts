@@ -67,6 +67,7 @@ const families = [
     urls: [
       '/economie/',
       '/economie/declarations/',
+      '/economie/simulateurs/#outils-de-calcul',
       '/territoires/',
       '/communes/',
       '/economie/finances-publiques/',

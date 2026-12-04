@@ -1,0 +1,201 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  groups: {
+    id: string;
+    label: string;
+    icon: string;
+    questions: {
+      id: string;
+      title: string;
+      href: string;
+      compareHref: string;
+      people: number;
+      sampleNames: string[];
+    }[];
+  }[];
+}
+
+const { groups } = Astro.props;
+const names = new Intl.ListFormat('fr', { type: 'conjunction' });
+---
+
+<div class="everyday-questions">
+  {groups.map((group) => (
+    <section
+      class="everyday-question-group"
+      data-group={group.id}
+      aria-labelledby={'questions-' + group.id}
+    >
+      <h2 id={'questions-' + group.id} tabindex="-1">
+        <span class="everyday-question-icon" aria-hidden="true">
+          <Icon name={group.icon} />
+        </span>
+        {group.label}
+      </h2>
+      <ul class="everyday-question-list" role="list">
+        {group.questions.map((question) => {
+          const titleId = 'question-quotidien-' + group.id + '-' + question.id;
+          const sampleId = titleId + '-selection';
+          return (
+            <li class="everyday-question" data-everyday-question={question.id}>
+              <h3 id={titleId}>{question.title}</h3>
+              <p class="everyday-question-coverage">
+                <strong>{question.people}</strong> candidatures avec une
+                position personnelle documentée
+              </p>
+              <p id={sampleId} class="everyday-question-sample">
+                Avec {names.format(question.sampleNames)}
+              </p>
+              <div class="everyday-question-actions">
+                <a
+                  class="everyday-question-compare"
+                  href={question.compareHref}
+                  aria-labelledby={titleId + '-compare ' + titleId}
+                  aria-describedby={sampleId}
+                >
+                  <span id={titleId + '-compare'}>Comparer</span>
+                  <span aria-hidden="true">
+                    <Icon name="arrow" />
+                  </span>
+                </a>
+                <a
+                  class="everyday-question-read"
+                  href={question.href}
+                  aria-labelledby={titleId + '-read ' + titleId}
+                >
+                  <span id={titleId + '-read'}>
+                    Lire les réponses et leurs sources
+                  </span>
+                </a>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  ))}
+</div>
+
+<style>
+  .everyday-questions {
+    display: grid;
+    gap: clamp(1.25rem, 3vw, 2rem);
+    overflow-wrap: anywhere;
+  }
+  .everyday-question-group {
+    --topic-accent: #286763;
+    --topic-tint: #e4f0eb;
+    min-inline-size: 0;
+    border-block-start: 1px solid var(--line);
+  }
+  .everyday-question-group[data-group='budget'] {
+    --topic-accent: #745634;
+    --topic-tint: #f3eadc;
+  }
+  .everyday-question-group[data-group='famille'] {
+    --topic-accent: #315a74;
+    --topic-tint: #e3edf3;
+  }
+  .everyday-question-group[data-group='retraite'] {
+    --topic-accent: #56527c;
+    --topic-tint: #edeaf4;
+  }
+  .everyday-question-group h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0.75rem 0;
+    font: 400 clamp(1.15rem, 2.4vw, 1.35rem) / 1.28 var(--serif);
+    scroll-margin-block-start: 1rem;
+  }
+  .everyday-question-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    border-radius: 0.55rem 0.55rem 0.55rem 0.18rem;
+    background: var(--topic-tint);
+    color: var(--topic-accent);
+  }
+  .everyday-question-icon :global(.icon) {
+    inline-size: 1.2rem;
+    block-size: 1.2rem;
+  }
+  .everyday-question-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 0.7rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .everyday-question {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    padding: clamp(0.75rem, 2.5vw, 1.15rem);
+    border: 1px solid var(--line);
+    border-block-start: 2px solid var(--topic-accent);
+    border-radius: var(--surface-radius);
+    background: linear-gradient(145deg, var(--topic-tint), var(--sheet) 60%);
+  }
+  .everyday-question h3 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 1.03rem;
+    line-height: 1.38;
+  }
+  .everyday-question-coverage,
+  .everyday-question-sample {
+    margin: 0.3rem 0 0;
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.4;
+  }
+  .everyday-question-coverage strong {
+    color: var(--topic-accent);
+    font-size: 1.08rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .everyday-question-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.7rem;
+    margin-block-start: auto;
+    padding-block-start: 0.65rem;
+  }
+  .everyday-question-actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    max-inline-size: 100%;
+    min-block-size: var(--target-size, 2.75rem);
+    font-size: 0.86rem;
+    font-weight: 650;
+    line-height: 1.3;
+    text-underline-offset: 0.16em;
+  }
+  .everyday-question-compare {
+    padding-inline: 0.65rem;
+    border: 1px solid #21444e;
+    border-radius: 0.45rem;
+    background: #21444e;
+    color: #fff;
+    text-decoration: none;
+  }
+  .everyday-question-compare:hover {
+    text-decoration: underline;
+  }
+  .everyday-question-compare :global(.icon) {
+    display: block;
+    inline-size: 0.9rem;
+    block-size: 0.9rem;
+  }
+  .everyday-question-read {
+    color: var(--accent);
+  }
+</style>

@@ -58,7 +58,11 @@ export const groups = [
       ['/mcp/statistiques/', 'Activité du serveur MCP', 'sondages'],
       ['/mises-a-jour/', 'Mises à jour', 'clock'],
       ['/economie/', 'Indicateurs économiques', 'markets'],
-      ['/economie/simulateurs/', 'Simulateurs du quotidien', 'fiscalite'],
+      [
+        '/economie/simulateurs/#outils-de-calcul',
+        'Outils de calcul du quotidien',
+        'fiscalite',
+      ],
       [
         '/economie/finances-publiques/',
         'Comptes publics de référence',

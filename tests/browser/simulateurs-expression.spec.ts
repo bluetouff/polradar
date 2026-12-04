@@ -1,5 +1,107 @@
 import { expect, test } from '@playwright/test';
 
+test('Mon quotidien ouvre les questions documentées avant les outils de calcul', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/economie/simulateurs/');
+  const questions = page.locator('[data-everyday-question]');
+  await expect(questions.first()).toBeVisible();
+  for (const id of [
+    'social-prix-alimentation',
+    'social-allocations-familiales',
+    'climat-tarifs-transports-quotidiens',
+    'climat-prix-electricite-menages',
+    'climat-prix-carburants-pompe',
+  ])
+    await expect(page.locator(`[data-everyday-question="${id}"]`)).toHaveCount(
+      1,
+    );
+
+  const firstQuestionBeforeCalculators = await questions
+    .first()
+    .evaluate((el) =>
+      Boolean(
+        el.compareDocumentPosition(
+          document.getElementById('outils-de-calcul')!,
+        ) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ),
+    );
+  expect(firstQuestionBeforeCalculators).toBe(true);
+  for (const card of await questions.all()) {
+    const people = await card
+      .locator('.everyday-question-coverage strong')
+      .textContent();
+    expect(Number(people)).toBeGreaterThanOrEqual(6);
+    await expect(card.getByRole('link', { name: /^Comparer/ })).toHaveCount(1);
+  }
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(320);
+});
+
+test('la question du coût de l’alimentation ouvre directement trois candidatures documentées', async ({
+  page,
+}) => {
+  await page.goto('/economie/simulateurs/');
+  const questionId = 'social-prix-alimentation';
+  const question = page.locator(`[data-everyday-question="${questionId}"]`);
+  const link = question.getByRole('link', { name: /^Comparer/ });
+  const href = await link.getAttribute('href');
+  expect(href).toMatch(/^\/comparer\/#comparaison\?/);
+  const preset = new URLSearchParams(href!.split('?')[1]).get('c')!.split(',');
+  expect(preset).toHaveLength(3);
+
+  await link.click();
+  const title = page.locator('#comparison-theme-title');
+  await expect(title).toBeFocused();
+  await expect(title).toContainText('prix des courses');
+  await expect(page.locator('#compare-question')).toHaveValue(questionId);
+  await expect(page.locator('.comparison-card')).toHaveCount(3);
+  for (const candidate of preset) {
+    const card = page.locator(`#comparaison-${candidate}`);
+    await expect(card).toBeVisible();
+    expect(await card.locator('a[href^="/mesures/"]').count()).toBeGreaterThan(
+      0,
+    );
+  }
+  await expect(page.locator('select#compare-candidate-0')).toBeEnabled();
+});
+
+test('une question quotidienne mène aux réponses et aux sources sans JavaScript', async ({
+  browser,
+  baseURL,
+}) => {
+  const context = await browser.newContext({
+    baseURL,
+    javaScriptEnabled: false,
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto('/economie/simulateurs/');
+    const question = page.locator(
+      '[data-everyday-question="social-allocations-familiales"]',
+    );
+    await question
+      .getByRole('link', { name: /^Lire les réponses et leurs sources/ })
+      .click();
+    await expect(page).toHaveURL(
+      /\/questions\/social-allocations-familiales\/$/,
+    );
+    await expect(
+      page.getByRole('heading', {
+        level: 1,
+        name: /Qui toucherait les allocations familiales/,
+      }),
+    ).toBeVisible();
+    expect(await page.locator('a[href^="/mesures/"]').count()).toBeGreaterThan(
+      6,
+    );
+  } finally {
+    await context.close();
+  }
+});
+
 test('les quatorze outils sont accessibles depuis Mon quotidien sur mobile', async ({
   page,
 }) => {
