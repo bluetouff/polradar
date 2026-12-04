@@ -134,6 +134,10 @@ test('les réponses détaillées conservent la sélection et les choix du compar
   await expect(page.locator('#comparison-positions')).toContainText(
     'Gabriel Attal',
   );
+  await page
+    .getByRole('tablist', { name: 'Candidats comparés' })
+    .getByRole('tab', { name: 'Joël Chevé', exact: true })
+    .click();
   const reviewed = page.locator('#comparaison-cheve');
   await expect(reviewed).toContainText('Document examiné');
   await expect(

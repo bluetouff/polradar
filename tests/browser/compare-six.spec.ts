@@ -8,14 +8,24 @@ const ids = [
   'glucksmann',
   'ruffin',
 ];
+const candidateNames: Record<string, string> = {
+  lepen: 'Marine Le Pen',
+  melenchon: 'Jean-Luc Mélenchon',
+  lisnard: 'David Lisnard',
+  philippe: 'Édouard Philippe',
+  glucksmann: 'Raphaël Glucksmann',
+  ruffin: 'François Ruffin',
+};
 const question = 'climat-production-nucleaire';
 
 test('le comparateur conserve six candidatures, leur ordre et leur statut sur mobile', async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 320, height: 820 });
+  await page.setViewportSize({ width: 320, height: 568 });
   const cards = page.locator('.comparison-card');
   const people = page.locator('.compare-person select');
+  const tablist = page.getByRole('tablist', { name: 'Candidats comparés' });
+  const tabs = tablist.getByRole('tab');
   await page.goto(
     '/comparer/#comparaison?question=' +
       question +
@@ -23,21 +33,67 @@ test('le comparateur conserve six candidatures, leur ordre et leur statut sur mo
       ids.slice(0, 3).join(','),
   );
   await expect(cards).toHaveCount(3);
+  await expect(tabs).toHaveText(
+    ids.slice(0, 3).map((id) => candidateNames[id]),
+  );
+  await expect(tabs.first()).toHaveAttribute('aria-selected', 'true');
   for (let i = 3; i < ids.length; i++) {
     await page.getByRole('button', { name: 'Ajouter une candidature' }).click();
     await expect(people.nth(i)).toBeFocused();
     await people.nth(i).selectOption(ids[i]);
     await expect(cards).toHaveCount(i + 1);
   }
+  await expect(tabs).toHaveText(ids.map((id) => candidateNames[id]));
   await expect(cards.last()).toContainText('Candidature retirée');
+  expect(
+    await tablist.evaluate((row) => row.scrollWidth > row.clientWidth),
+  ).toBe(true);
+  expect(
+    await tabs.evaluateAll((items) => {
+      const positions = items.map((item) => item.getBoundingClientRect().top);
+      return Math.max(...positions) - Math.min(...positions);
+    }),
+  ).toBeLessThanOrEqual(1);
+  await tabs.first().focus();
+  await page.keyboard.press('End');
+  await expect(tabs.last()).toBeFocused();
+  await expect(tabs.last()).toHaveAttribute('aria-selected', 'true');
   await expect(
-    page.getByText('Complément ·', { exact: false }).first(),
+    page.getByRole('tabpanel', { name: candidateNames.ruffin }),
+  ).toBeVisible();
+  await expect
+    .poll(() =>
+      tablist.evaluate((row) => {
+        const active = row.querySelector('[aria-selected="true"]');
+        if (!active) return false;
+        const visible = row.getBoundingClientRect();
+        const tab = active.getBoundingClientRect();
+        return (
+          row.scrollLeft > 0 &&
+          tab.left >= visible.left - 1 &&
+          tab.right <= visible.right + 1
+        );
+      }),
+    )
+    .toBe(true);
+
+  await page.emulateMedia({ media: 'print' });
+  await expect(tablist).toBeHidden();
+  await expect(page.locator('.comparison-card:visible')).toHaveCount(6);
+  await page.emulateMedia({ media: 'screen' });
+  await tabs.first().click();
+  await expect(
+    page
+      .getByRole('tabpanel', { name: candidateNames.lepen })
+      .getByText('Complément ·', { exact: false })
+      .first(),
   ).toBeVisible();
   const selected = [...ids.slice(0, -2), ids[5], ids[4]];
   await page.getByRole('button', { name: 'Remonter la candidature 6' }).focus();
   await page.keyboard.press('Enter');
   await expect(people.nth(4)).toBeFocused();
   await expect(cards.nth(4)).toHaveAttribute('id', 'comparaison-ruffin');
+  await expect(tabs).toHaveText(selected.map((id) => candidateNames[id]));
   await page.locator('#compare-question-detail').click();
   await page.getByRole('link', { name: /Reprendre la comparaison/ }).click();
   await expect(cards).toHaveCount(6);
@@ -45,6 +101,7 @@ test('le comparateur conserve six candidatures, leur ordre et leur statut sur mo
     nodes.map((n) => n.id.replace('comparaison-', '')),
   );
   expect(current).toEqual(selected);
+  await expect(tabs).toHaveText(selected.map((id) => candidateNames[id]));
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
     320,
   );
@@ -70,6 +127,89 @@ test('le comparateur conserve six candidatures, leur ordre et leur statut sur mo
   await page.getByRole('button', { name: 'Retirer la candidature 5' }).click();
   await expect(cards).toHaveCount(5);
   await expect(cards.last()).toHaveAttribute('id', 'comparaison-glucksmann');
+});
+
+test('les onglets restent accessibles au toucher et au clavier pendant la lecture des propositions', async ({
+  browser,
+  baseURL,
+}) => {
+  const context = await browser.newContext({
+    viewport: { width: 320, height: 568 },
+    hasTouch: true,
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto(
+      new URL('/comparer/?theme=retraites&c=lepen,lisnard', baseURL).href,
+    );
+    const tabs = page.getByRole('tablist', { name: 'Candidats comparés' });
+    const names = [candidateNames.lepen, candidateNames.lisnard];
+    const buttons = names.map((name) =>
+      tabs.getByRole('tab', { name, exact: true }),
+    );
+    const panels = page.getByRole('tabpanel');
+    const cards = page.locator('.comparison-card:visible');
+    await expect(tabs.getByRole('tab')).toHaveText(names);
+
+    const expectSelection = async (active: 0 | 1) => {
+      await expect(buttons[active]).toHaveAttribute('aria-selected', 'true');
+      await expect(buttons[1 - active]).toHaveAttribute(
+        'aria-selected',
+        'false',
+      );
+      await expect(panels).toHaveCount(1);
+      await expect(
+        page.getByRole('tabpanel', { name: names[active], exact: true }),
+      ).toBeVisible();
+      await expect(cards).toHaveCount(1);
+    };
+
+    await expectSelection(0);
+    await tabs.scrollIntoViewIfNeeded();
+    const before = await page.evaluate(() => window.scrollY);
+    const proposal = panels.getByRole('heading', { level: 4 }).nth(7);
+    await proposal.scrollIntoViewIfNeeded();
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(
+      before + 568,
+    );
+    await expect(tabs).toBeInViewport({ ratio: 0.9 });
+    await buttons[1].tap();
+    await expectSelection(1);
+
+    await buttons[1].focus();
+    for (const [key, active] of [
+      ['ArrowLeft', 0],
+      ['End', 1],
+      ['Home', 0],
+      ['ArrowRight', 1],
+    ] as const) {
+      await page.keyboard.press(key);
+      await expect(buttons[active]).toBeFocused();
+      await expectSelection(active);
+    }
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(320);
+
+    await page.emulateMedia({ media: 'print' });
+    await expect(tabs).toBeHidden();
+    await expect(cards).toHaveCount(2);
+
+    await page.emulateMedia({ media: 'screen' });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await expect(tabs).toBeHidden();
+    await expect(cards).toHaveCount(2);
+    const [left, right] = await cards.evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const { x, y, width } = node.getBoundingClientRect();
+        return { x, y, width };
+      }),
+    );
+    expect(Math.abs(left.y - right.y)).toBeLessThanOrEqual(1);
+    expect(left.x + left.width).toBeLessThanOrEqual(right.x + 1);
+  } finally {
+    await context.close();
+  }
 });
 
 test('un lien conserve deux candidatures valides et signale les identifiants rejetés', async ({

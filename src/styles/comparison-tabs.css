@@ -1,0 +1,61 @@
+.comparison-tabs:not([hidden]) {
+  position: sticky;
+  z-index: 1;
+  inset-block-start: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.3rem;
+  padding: 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: var(--surface-radius);
+  background: var(--light);
+}
+.comparison-tabs > button[role='tab'] {
+  position: relative;
+  min-inline-size: 0;
+  min-block-size: var(--target-size);
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  background: var(--sheet);
+  color: var(--accent);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 680;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.comparison-tabs > button[aria-selected='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--sheet);
+}
+.comparison-tabs > button[aria-selected='true']::after {
+  position: absolute;
+  inset-inline: 0.6rem;
+  inset-block-end: 0.17rem;
+  border-block-end: 2px solid currentColor;
+  content: '';
+}
+.comparison-tabs > button:focus-visible {
+  z-index: 1;
+  outline-offset: 2px;
+}
+.comparison-tabs[data-overflow]:not([hidden]) {
+  display: flex;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.comparison-tabs[data-overflow] > button[role='tab'] {
+  flex: 1 0 auto;
+  min-inline-size: min(100%, 7.25rem);
+  max-inline-size: min(100%, clamp(9rem, 42vw, 13rem));
+  white-space: normal;
+}
+.comparison-tabs[data-overflow] > button:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -3px;
+}

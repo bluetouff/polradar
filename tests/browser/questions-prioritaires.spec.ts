@@ -128,18 +128,20 @@ test('le lien du comparateur ouvre trois réponses documentées sur mobile', asy
   await page.goto(
     '/comparer/?question=aide-ukraine&c=glucksmann,philippe,melenchon',
   );
-  await expect(page.locator('#comparaison-glucksmann')).toContainText(
-    'soutien militaire européen',
-  );
-  await expect(page.locator('#comparaison-philippe')).toContainText(
-    'soutien financier et opérationnel',
-  );
-  await expect(page.locator('#comparaison-melenchon')).toContainText(
-    'La France insoumise',
-  );
-  await expect(
-    page.getByText('Position non documentée', { exact: true }),
-  ).toHaveCount(0);
+  const tabs = page.getByRole('tablist', { name: 'Candidats comparés' });
+  for (const [id, name, position] of [
+    ['glucksmann', 'Raphaël Glucksmann', 'soutien militaire européen'],
+    ['philippe', 'Édouard Philippe', 'soutien financier et opérationnel'],
+    ['melenchon', 'Jean-Luc Mélenchon', 'La France insoumise'],
+  ] as const) {
+    await tabs.getByRole('tab', { name, exact: true }).click();
+    const card = page.locator('#comparaison-' + id);
+    await expect(card).toBeVisible();
+    await expect(card).toContainText(position);
+    await expect(
+      card.getByText('Position non documentée', { exact: true }),
+    ).toHaveCount(0);
+  }
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(360);
@@ -179,25 +181,36 @@ test('les fiches sur les retraites restent accessibles depuis la question sur l�
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/comparer/#comparaison?c=branco%2Cdelmur');
+  const tabs = page.getByRole('tablist', { name: 'Candidats comparés' });
+  const brancoTab = tabs.getByRole('tab', { name: 'Juan Branco', exact: true });
+  const delmurTab = tabs.getByRole('tab', {
+    name: 'Mélody Delmur',
+    exact: true,
+  });
   const branco = page.locator('#comparaison-branco');
   const delmur = page.locator('#comparaison-delmur');
   const measure = branco.locator(
     'a[href^="/mesures/branco-retraites-fusionner-caisses-publiques-et-privees/"]',
   );
+  const pension = delmur.locator(
+    'a[href^="/mesures/delmur-pension-minimale/"]',
+  );
   await expect(measure.first()).toBeVisible();
-  await expect(
-    delmur.locator('a[href^="/mesures/delmur-pension-minimale/"]').first(),
-  ).toBeVisible();
+  await delmurTab.click();
+  await expect(pension.first()).toBeVisible();
   await page
     .locator('#compare-question')
     .selectOption('retraites-conditions-depart');
+  await brancoTab.click();
   await expect(branco.getByText('Position non documentée')).toBeVisible();
   await expect(measure).toHaveCount(0);
   await branco
     .getByRole('link', { name: 'Voir les propositions du thème « Retraites »' })
     .click();
+  await expect(page.locator('#compare-question')).toHaveValue('');
   await expect(measure.first()).toBeVisible();
-  await expect(delmur).toBeVisible();
+  await delmurTab.click();
+  await expect(pension.first()).toBeVisible();
 });
 
 test('la fiche Tinland relie le portrait, le programme et le référendum à leurs sources', async ({
@@ -241,12 +254,18 @@ test('la fiche Tinland relie le portrait, le programme et le référendum à leu
   await page.goto(
     '/comparer/?question=europe-participation-union&c=tinland,melenchon',
   );
-  await expect(page.locator('#comparaison-tinland')).toContainText(
+  const tinland = page.locator('#comparaison-tinland');
+  await expect(tinland).toBeVisible();
+  await expect(tinland).toContainText(
     'Organiser un référendum sur la sortie de l’Union européenne',
   );
-  await expect(page.locator('#comparaison-melenchon')).toContainText(
-    'Rester dans l’Union et la zone euro',
-  );
+  await page
+    .getByRole('tablist', { name: 'Candidats comparés' })
+    .getByRole('tab', { name: 'Jean-Luc Mélenchon', exact: true })
+    .click();
+  const melenchon = page.locator('#comparaison-melenchon');
+  await expect(melenchon).toBeVisible();
+  await expect(melenchon).toContainText('Rester dans l’Union et la zone euro');
   await page.goto('/mesures/tinland-referendum-union-europeenne/');
   await expect(
     page
