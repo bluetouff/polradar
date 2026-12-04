@@ -652,3 +652,91 @@ test('un chiffre ouvre le bon passage quand un même document apparaît deux foi
     320,
   );
 });
+
+test('les preuves distinguent deux repères de même URL et signalent les attributions incertaines', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  const url = 'https://example.org/rapport.pdf';
+  await page.route('**/api/v1/reponse', (route) =>
+    route.fulfill({
+      json: {
+        donnees: {
+          etat: 'partiel',
+          titre: 'Documents retrouvés',
+          resultats: [
+            {
+              titre: 'Rapport sur les ports',
+              sources: [
+                { id: 'rapport', document: 'Rapport', url, passage: 'Page 1' },
+                { id: 'rapport', document: 'Rapport', url, passage: 'Page 4' },
+                { id: 'annexe', document: 'Annexe', url, passage: 'Page 8' },
+              ],
+              chiffres: [
+                {
+                  libelle: 'Montant',
+                  valeur: '3000',
+                  valeurCitable: '3 000 euros',
+                  sourceId: 'rapport',
+                  urlSource: url,
+                  repereSource: 'Page 4',
+                },
+                {
+                  libelle: 'Total annuel',
+                  valeur: '3200',
+                  sourceId: 'annexe',
+                  etatPreuve: 'source_non_attribuee',
+                },
+                {
+                  libelle: 'Enveloppe',
+                  valeur: '3250',
+                  sourceId: 'rapport',
+                  etatPreuve: 'repere_ambigu',
+                },
+              ],
+              passagesComplementaires: [
+                {
+                  nature: 'citation-originale',
+                  texte: 'Une convention doit être signée.',
+                  source: { document: 'Annexe', url, passage: 'Page 8' },
+                },
+              ],
+            },
+          ],
+        },
+      },
+    }),
+  );
+  await page.goto('/demander/');
+  const query = page.getByRole('searchbox');
+  await query.fill('Quels montants sont documentés dans le rapport ?');
+  await query.press('Enter');
+  const panel = page.locator('#answer-panel');
+  const proof = panel.getByRole('button', { name: 'Voir la source : Montant' });
+  await proof.press('Enter');
+  const citedPassage = panel.locator('#answer-source-0-1');
+  await expect(citedPassage).toBeFocused();
+  await expect(citedPassage).toContainText('Page 4');
+  await expect(
+    panel.getByText('Source précise non attribuée', { exact: true }),
+  ).toBeVisible();
+  await expect(
+    panel.getByText('Repère dans la source ambigu', { exact: true }),
+  ).toBeVisible();
+  await expect(
+    panel.getByRole('button', { name: /^Voir la source :/ }),
+  ).toHaveCount(1);
+
+  const excerpt = panel.getByText('Une convention doit être signée.');
+  await expect(excerpt).toBeHidden();
+  await panel
+    .getByText('Passages complémentaires', { exact: true })
+    .press('Enter');
+  await expect(excerpt).toBeVisible();
+  await expect(
+    panel.locator('.answer-passage').getByRole('link', { name: /Annexe/ }),
+  ).toHaveAttribute('href', url);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
+  );
+});

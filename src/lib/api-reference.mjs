@@ -146,13 +146,50 @@ const schemas = {
     {
       libelle: str,
       valeur: str,
+      valeurCitable: str,
       unite: str,
       periode: str,
       base: str,
+      condition: str,
       sourceId: str,
+      urlSource: url,
+      repereSource: str,
+      etatPreuve: {
+        ...str,
+        enum: ['source_non_attribuee', 'repere_ambigu'],
+      },
+      affirmationId: str,
     },
     ['libelle', 'valeur'],
   ),
+  PassageDocumentaire: object(
+    {
+      id: str,
+      nature: {
+        ...str,
+        enum: [
+          'texte-editorial',
+          'citation-originale',
+          'repere-documentaire',
+          'donnee-documentee',
+        ],
+      },
+      texte: str,
+      source: ref('PreuveDocumentaire'),
+      references: array(answerLink),
+      affirmationsAuMemeRepere: array(str),
+    },
+    ['nature', 'texte', 'source'],
+  ),
+  EtatDocumentaire: {
+    ...str,
+    enum: ['documente', 'partiel', 'sans-resultat', 'ambigu', 'hors-perimetre'],
+  },
+  AbsenceDocumentaire: object({
+    portee: { ...str, enum: ['document', 'registre', 'série'] },
+    valeur: str,
+    urlSource: url,
+  }),
   RelationQuestionDocumentaire: object({
     id: str,
     qualification: { ...str, enum: ['reponse', 'complement'] },
@@ -196,23 +233,49 @@ const schemas = {
       maxItems: 3,
     },
   }),
+  CouvertureDocumentaire: object(
+    {
+      perimetre: str,
+      total: nextOffset,
+      limite: count,
+      suivant: count,
+      candidaturesSansResultatAttribue: array(str),
+      url,
+      comparaison: ref('CouvertureComparaisonDocumentaire'),
+    },
+    ['perimetre', 'total', 'limite', 'url'],
+  ),
+  VoletDocumentaire: object(
+    {
+      volet: {
+        ...str,
+        enum: ['proposition', 'scrutin', 'juridique', 'financement'],
+      },
+      etat: ref('EtatDocumentaire'),
+      motif: str,
+      explication: str,
+      couverture: ref('CouvertureDocumentaire'),
+      absence: ref('AbsenceDocumentaire'),
+      indicesResultats: { ...array({ ...count, maximum: 11 }), maxItems: 12 },
+      candidatures: {
+        ...array(object({ id: str, nom: str, etat: str })),
+        maxItems: 6,
+      },
+    },
+    ['volet', 'etat', 'explication', 'couverture', 'indicesResultats'],
+  ),
   ReponseDocumentaire: {
     ...object(
       {
-        etat: {
-          ...str,
-          enum: [
-            'documente',
-            'partiel',
-            'sans-resultat',
-            'ambigu',
-            'hors-perimetre',
-          ],
-        },
+        etat: ref('EtatDocumentaire'),
         intention: {
           ...str,
           enum: [
+            'breve',
+            'calendrier',
+            'candidature',
             'comparaison',
+            'dossier',
             'economie',
             'financement',
             'historique',
@@ -231,21 +294,11 @@ const schemas = {
         titre: str,
         explication: str,
         motif: str,
-        couverture: object(
-          {
-            perimetre: str,
-            total: nextOffset,
-            limite: count,
-            suivant: count,
-            candidaturesSansResultatAttribue: array(str),
-            url,
-            comparaison: ref('CouvertureComparaisonDocumentaire'),
-          },
-          ['perimetre', 'total', 'limite', 'url'],
-        ),
+        absence: ref('AbsenceDocumentaire'),
+        couverture: ref('CouvertureDocumentaire'),
         resultats: {
           type: 'array',
-          maxItems: 6,
+          maxItems: 12,
           items: object(
             {
               id: str,
@@ -257,23 +310,12 @@ const schemas = {
                 ...str,
                 enum: ['extraits', 'texte-integral', 'notice-seule'],
               },
-              passageIndexe: object(
-                {
-                  nature: {
-                    ...str,
-                    enum: [
-                      'texte-editorial',
-                      'citation-originale',
-                      'repere-documentaire',
-                      'donnee-documentee',
-                    ],
-                  },
-                  texte: str,
-                  source: ref('PreuveDocumentaire'),
-                  references: array(answerLink),
-                },
-                ['nature', 'texte', 'source'],
-              ),
+              passageIndexe: ref('PassageDocumentaire'),
+              passagesComplementaires: {
+                ...array(ref('PassageDocumentaire')),
+                maxItems: 8,
+              },
+              passagesTronques: { type: 'boolean' },
               auteur: str,
               statut: str,
               date,
@@ -291,6 +333,7 @@ const schemas = {
           ),
         },
         liens: array(answerLink),
+        volets: { ...array(ref('VoletDocumentaire')), maxItems: 4 },
       },
       [
         'etat',
@@ -302,8 +345,14 @@ const schemas = {
         'liens',
       ],
     ),
-    if: { properties: { intention: { const: 'comparaison' } } },
-    else: { properties: { resultats: { maxItems: 3 } } },
+    if: { properties: { intention: { const: 'dossier' } } },
+    else: {
+      if: {
+        properties: { intention: { enum: ['comparaison', 'historique'] } },
+      },
+      then: { properties: { resultats: { maxItems: 6 } } },
+      else: { properties: { resultats: { maxItems: 3 } } },
+    },
   },
   ErreurDocumentaire: object({ code: str, erreur: str }),
   Source: object({
