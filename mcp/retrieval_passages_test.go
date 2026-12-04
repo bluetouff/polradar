@@ -32,6 +32,16 @@ func TestLookupByQuantityPreservesUnitAndSubject(t *testing.T) {
 	}
 }
 
+func TestInflectedTermMatchesWithoutCountingTheSameRecordTwice(t *testing.T) {
+	index := retrievalIndex{postings: map[string][]uint32{"salicorne": {0, 2 | retrievalTitleBit}, "salicornes": {retrievalTitleBit, 1, 2}}}
+	want := []uint32{retrievalTitleBit, 1, 2 | retrievalTitleBit}
+	for _, term := range []string{"salicorne", "salicornes"} {
+		if got := index.termPostings(term); !reflect.DeepEqual(got, want) {
+			t.Fatalf("%s : %v", term, got)
+		}
+	}
+}
+
 func TestNewPassagesReachBothTransportsAndKeepTheirEdition(t *testing.T) {
 	root := fixture(t)
 	dir := filepath.Join(root, "api", "passages")
