@@ -312,14 +312,20 @@
           "sources": [
             "https://www.marinelepen.com/actualites/marine-le-pen-presente-sa-reforme-pour-reparer-le-systeme-de-retraites"
           ],
-          "passage": "Passage sur les carrières longues",
+          "passage": "Rubrique sur le premier emploi stable comme critère du nouveau calcul. Le paragraphe sur les carrières longues maintient le dispositif lorsqu’il est plus favorable.",
           "valeurs": [
             "lorsqu’il est plus favorable",
             "s’il est plus favorable",
             "si plus favorable",
             "quand il est plus favorable",
             "maintenu lorsqu’il est plus favorable",
-            "plus favorable"
+            "plus favorable",
+            "plus favorable que le nouveau calcul",
+            "si le dispositif est plus favorable que le nouveau calcul",
+            "plus favorable que le calcul fondé sur l’âge du premier emploi",
+            "si plus favorable que le calcul fondé sur l’âge du premier emploi",
+            "plus favorable que le calcul fondé sur l’âge du premier emploi stable",
+            "si plus favorable que le calcul fondé sur l’âge du premier emploi stable"
           ]
         }
       ]
@@ -1398,9 +1404,10 @@
       "preuves": [
         {
           "sources": [
+            "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10338-pres-iv-ipsos-bva-le-parisien-24-octobre.pdf#page=2",
             "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10338-pres-iv-ipsos-bva-le-parisien-24-octobre.pdf#page=4"
           ],
-          "passage": "Page 4, présentation de l’échantillon",
+          "passage": "Article 2, page 2, nombre de personnes interrogées. Article 3, page 4, échantillon interrogé. Les deux pages précisent l’inscription sur les listes électorales.",
           "valeurs": [
             "1500",
             "1 500",
@@ -1410,7 +1417,8 @@
           ],
           "pdf": {
             "notice": "10338",
-            "page": 4,
+            "page": 2,
+            "autresPages": [4],
             "sha256": "d339ca812304952badb883f5dc44b34fcf21f3f88b633f3edf8f2b8e0bcc91b8"
           }
         }

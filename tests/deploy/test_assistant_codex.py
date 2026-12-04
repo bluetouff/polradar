@@ -118,11 +118,16 @@ class AssistantBenchmark(unittest.TestCase):
                 with self.subTest(case=case["id"], passage=proof["passage"]):
                     pdf = proof["pdf"]
                     self.assertIn((pdf["notice"], pdf["sha256"]), hashes)
-                    pages = {f'{r["url"]}#page={r["page"]}' for r in registry
-                             if (r["notice"], r["sha256"], r["page"]) ==
-                             (pdf["notice"], pdf["sha256"], pdf["page"])}
-                    self.assertEqual(len(pages), 1)
-                    self.assertEqual(set(proof["sources"]), pages)
+                    pages = [pdf["page"], *pdf.get("autresPages", [])]
+                    self.assertEqual(len(pages), len(set(pages)))
+                    for page in pages:
+                        self.assertIs(type(page), int)
+                        self.assertGreater(page, 0)
+                    links = {f'{r["url"]}#page={r["page"]}' for r in registry
+                             if (r["notice"], r["sha256"]) == (pdf["notice"], pdf["sha256"]) and
+                             r["page"] in pages}
+                    self.assertEqual(len(links), len(pages))
+                    self.assertEqual(set(proof["sources"]), links)
 
     def test_supported_case_can_require_a_specific_array_entry(self):
         data = {"publication": {"rules": [{"refs": [{"label": "LCEN, art. 30 I"}]},
@@ -133,6 +138,23 @@ class AssistantBenchmark(unittest.TestCase):
         data["publication"]["rules"].reverse()
         self.assertFalse(BENCH["supports"](case, call(args, data)))
         self.assertEqual(list(BENCH["at_path"]([0], ["2"])), [])
+
+    def test_confirmed_pages_and_qualified_condition_remain_specific(self):
+        cases = {case["id"]: case for case in BENCH["load_independent_cases"](
+            ROOT / "mcp/testdata/questions-assistant-independant.json"
+        )}
+        sample = cases["poll-ipsos-effectif"]
+        pdf = sample["sources"][0].split("#")[0]
+        for page, accepted in [(2, True), (4, True), (3, False)]:
+            url = f"{pdf}#page={page}"
+            result = BENCH["score"](sample, answer("documente", ("1500", [url])), [call({}, {"url": url})], REVISIONS)
+            self.assertEqual(result["reussi"], accepted)
+        retirement = cases["ml-carriere-longue"]
+        url = retirement["sources"][0]
+        for value, accepted in [("plus favorable que le nouveau calcul", True), ("maintien inconditionnel", False)]:
+            result = BENCH["score"](retirement, answer("documente", ("non", [url]), (value, [url])),
+                                    [call({}, {"url": url})], REVISIONS)
+            self.assertEqual(result["reussi"], accepted)
 
     def test_threshold_and_notice_are_scored_separately(self):
         source = call(
