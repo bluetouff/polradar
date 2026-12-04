@@ -57,7 +57,9 @@ import { everydayToolGroups } from '../../lib/everyday-tools.mjs';
       {everydayToolGroups.map(({ id, label }) => (
         <a href={'#daily-' + id}>{label}</a>
       ))}
-      <a href={economicScenariosPath}>Scénarios économiques ↗</a>
+      <a href={economicScenariosPath}>
+        Scénarios économiques <span aria-hidden="true">↗</span>
+      </a>
     </nav>
     <div class="daily-directory">
       {everydayToolGroups.map((panel) => (
