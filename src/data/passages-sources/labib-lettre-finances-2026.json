@@ -1,0 +1,85 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.npa-revolutionnaires.org/articles/reponse-de-selma-labib-a-philippe-juvin-rapporteur-general-de-la-commission-des-finances",
+  "sha256Original": "ad1a48ce023d60ab80d6216945269be54f6b0af6fe84c68e09e2cd2856ffc40a",
+  "passages": [
+    {
+      "texte": "annulation de la dette pour mettre fin à la rente des financiers ;",
+      "repere": "Réponse signée, liste des objectifs face à la dette, premier point et conclusion",
+      "fragment": "main"
+    },
+    {
+      "texte": "suppression des allègements de cotisations sociales et autres niches fiscales et sociales pour les entreprises et les grandes fortunes ;",
+      "repere": "Réponse signée, liste des objectifs face à la dette, quatrième point",
+      "fragment": "main"
+    },
+    {
+      "texte": "contrôle des capitaux pour mettre fin à l’évasion et l’optimisation fiscale ;",
+      "repere": "Réponse signée, liste des objectifs face à la dette, cinquième point",
+      "fragment": "main"
+    },
+    {
+      "texte": "par un impôt fortement progressif sur les revenus et",
+      "repere": "Réponse signée, liste des objectifs face à la dette, sixième point",
+      "fragment": "main"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "labib-fiscalite-annulation-dette",
+      "version": 1,
+      "repere": "Réponse signée, liste des objectifs face à la dette, premier point et conclusion",
+      "ancreFiche": "",
+      "fragment": "main",
+      "empreinte": "bb34522dfef609bff1bd6fea3fb0f5e4172e6106b99f19dbc8ed9d5833962ba3",
+      "termes": ["annulation", "dette", "fin", "financiers", "mettre", "rente"]
+    },
+    {
+      "fiche": "labib-fiscalite-aides-entreprises",
+      "version": 1,
+      "repere": "Réponse signée, liste des objectifs face à la dette, quatrième point",
+      "ancreFiche": "",
+      "fragment": "main",
+      "empreinte": "570596489e3d4c35d349166996e440a5fdada1a4b82ff93160567684b13f08e7",
+      "termes": [
+        "allègements",
+        "autres",
+        "cotisations",
+        "entreprises",
+        "fiscales",
+        "fortunes",
+        "grandes",
+        "niches",
+        "sociales",
+        "suppression"
+      ]
+    },
+    {
+      "fiche": "labib-fiscalite-controle-capitaux",
+      "version": 1,
+      "repere": "Réponse signée, liste des objectifs face à la dette, cinquième point",
+      "ancreFiche": "",
+      "fragment": "main",
+      "empreinte": "e18a12a72b512c3a3b554f1d9da3261fd2122e2205fcfd67ebb9fd50fac6915b",
+      "termes": [
+        "capitaux",
+        "contrôle",
+        "fin",
+        "fiscale",
+        "mettre",
+        "optimisation",
+        "évasion"
+      ]
+    },
+    {
+      "fiche": "labib-fiscalite-tva-progressivite",
+      "version": 1,
+      "repere": "Réponse signée, liste des objectifs face à la dette, sixième point",
+      "ancreFiche": "",
+      "fragment": "main",
+      "empreinte": "cdc618326591961ba58c26c1aa13d557b9f0c9a038ce261dc04aa87ab0e4af76",
+      "termes": ["fortement", "impôt", "progressif", "revenus"]
+    }
+  ]
+}

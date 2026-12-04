@@ -1,0 +1,75 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.lutte-ouvriere.org/portail/brochures/meeting-26-septembre-2026-discours-nathalie-arthaud-197446.html",
+  "sha256Original": "4342e8275ee31398b3ea8df28d3dbd1d4a612df485285f785bc380af45c13efa",
+  "passages": [
+    {
+      "texte": "Alors, nous disons qu’il faut répartir le travail entre tous, sans diminution de salaire.",
+      "repere": "Discours : partage du travail et intelligence artificielle ; dépliant de novembre, page 2",
+      "fragment": ":~:text=Alors%2C%20nous%20disons%20qu%E2%80%99il%20faut%20r%C3%A9partir%20le%20travail%20entre%20tous%2C%20sans%20diminution%20de%20salaire."
+    },
+    {
+      "texte": "Quand nous aurons la force d’obliger Total à vendre son carburant à prix coûtant.",
+      "repere": "Discours : revendications face au grand patronat",
+      "fragment": ":~:text=Quand%20nous%20aurons%20la%20force%20d%E2%80%99obliger%20Total%20%C3%A0%20vendre%20son%20carburant%20%C3%A0%20prix%20co%C3%BBtant."
+    },
+    {
+      "texte": "des compagnies pétrolières et des marchands d’armes",
+      "repere": "Discours du 26 septembre 2026, passage sur les comptes des compagnies pétrolières et des marchands d’armes.",
+      "fragment": ":~:text=des%20compagnies%20p%C3%A9troli%C3%A8res%20et%20des%20marchands%20d%E2%80%99armes"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "arthaud-travail-partage",
+      "version": 2,
+      "repere": "Discours : partage du travail et intelligence artificielle ; dépliant de novembre, page 2",
+      "ancreFiche": "",
+      "fragment": ":~:text=Alors%2C%20nous%20disons%20qu%E2%80%99il%20faut%20r%C3%A9partir%20le%20travail%20entre%20tous%2C%20sans%20diminution%20de%20salaire.",
+      "empreinte": "32123e7c24bed91b692778e54cabdc5aa983f13a5fdbaabe7228ff9939b871ae",
+      "termes": [
+        "alors",
+        "diminution",
+        "disons",
+        "entre",
+        "faut",
+        "nous",
+        "répartir",
+        "salaire",
+        "sans",
+        "tous",
+        "travail"
+      ]
+    },
+    {
+      "fiche": "arthaud-climat-carburant-coutant",
+      "version": 2,
+      "repere": "Discours : revendications face au grand patronat",
+      "ancreFiche": "",
+      "fragment": ":~:text=Quand%20nous%20aurons%20la%20force%20d%E2%80%99obliger%20Total%20%C3%A0%20vendre%20son%20carburant%20%C3%A0%20prix%20co%C3%BBtant.",
+      "empreinte": "e8d66da7d817f947d427140ac92c14a079152841dbaf3f594bd53396c1c793ee",
+      "termes": [
+        "aurons",
+        "carburant",
+        "coûtant",
+        "force",
+        "nous",
+        "obliger",
+        "prix",
+        "quand",
+        "total",
+        "vendre"
+      ]
+    },
+    {
+      "fiche": "arthaud-requisition-profits-petrole-armement",
+      "version": 2,
+      "repere": "Discours du 26 septembre 2026, passage sur les comptes des compagnies pétrolières et des marchands d’armes.",
+      "ancreFiche": "",
+      "fragment": ":~:text=des%20compagnies%20p%C3%A9troli%C3%A8res%20et%20des%20marchands%20d%E2%80%99armes",
+      "empreinte": "b168d19e017ca672361f746578c6df0361a07733787c597410f7df1f3bccec3b",
+      "termes": ["armes", "compagnies", "marchands", "pétrolières"]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://attalpresident.fr/programme/travail-salaires",
+  "sha256Original": "a21c6298d3033c294aad2be8eaec82a38c58b494ed1bf316f6703234a5808f49",
+  "passages": [
+    {
+      "texte": "Je propose également de former 200 000 professionnels de la petite enfance d’ici 2030.",
+      "repere": "Créer un livret garde d’enfant",
+      "fragment": "main"
+    },
+    {
+      "texte": "en maintenant le nombre d’heures mensuelles et le",
+      "repere": "Travailler mieux : adapter les horaires",
+      "fragment": "main"
+    },
+    {
+      "texte": "de la semaine en quatre jours et une meilleure adaptation",
+      "repere": "Travailler mieux · Adapter le travail à la réalité des vies",
+      "fragment": ":~:text=de%20la%20semaine%20en%20quatre%20jours%20et%20une%20meilleure%20adaptation"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "attal-social-professionnels-enfance",
+      "version": 2,
+      "repere": "Créer un livret garde d’enfant",
+      "ancreFiche": "",
+      "fragment": "main",
+      "empreinte": "3aef01fa9513eaa3063cbc8900a01e711484b00e6e62259f48e9c1d69aae2af8",
+      "termes": [
+        "000",
+        "200",
+        "2030",
+        "enfance",
+        "former",
+        "ici",
+        "petite",
+        "professionnels",
+        "propose",
+        "également"
+      ]
+    },
+    {
+      "fiche": "attal-travail-quatre-jours",
+      "version": 1,
+      "repere": "Travailler mieux : adapter les horaires",
+      "ancreFiche": "",
+      "fragment": "main",
+      "empreinte": "79d9eaebb3e2a45c448c80d14491d6359e6572cc271c4a9d0186502cf11c7f0e",
+      "termes": ["heures", "maintenant", "mensuelles", "nombre"]
+    },
+    {
+      "fiche": "attal-semaine-quatre-jours-heures-mensuelles",
+      "version": 2,
+      "repere": "Travailler mieux · Adapter le travail à la réalité des vies",
+      "ancreFiche": ":~:text=de%20la%20semaine%20en%20quatre%20jours%20et%20une%20meilleure%20adaptation",
+      "fragment": ":~:text=de%20la%20semaine%20en%20quatre%20jours%20et%20une%20meilleure%20adaptation",
+      "empreinte": "09448a0c891df941108f5faffb15689d42b7167a73ef992350e331c2b0debae3",
+      "termes": ["adaptation", "jours", "meilleure", "quatre", "semaine"]
+    }
+  ]
+}

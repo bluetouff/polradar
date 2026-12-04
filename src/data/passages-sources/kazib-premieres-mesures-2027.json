@@ -1,0 +1,76 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.revolutionpermanente.fr/28h-expropriation-des-secteurs-strategiques-RP-presente-les-premieres-mesures-de-sa-candidature",
+  "sha256Original": "3a308373b5fcb1e6d6fcea088930f423702a013f4b200115c155b8ebbd1d54b9",
+  "passages": [
+    {
+      "texte": "retraite à 60 ans, 55 ans pour les métiers pénibles",
+      "repere": "Quel programme pour affronter le patronat : retraites",
+      "fragment": ":~:text=retraite%20%C3%A0%2060%20ans%2C%2055%20ans%20pour%20les%20m%C3%A9tiers%20p%C3%A9nibles"
+    },
+    {
+      "texte": "la loi de 2004 et la loi séparatisme",
+      "repere": "Quel programme pour affronter le patronat : arsenal législatif",
+      "fragment": ":~:text=la%20loi%20de%202004%20et%20la%20loi%20s%C3%A9paratisme"
+    },
+    {
+      "texte": "sur celui du racisme, avec la régularisation de tous les sans-papiers et la liberté de circulation et d’installation.",
+      "repere": "Quel programme pour affronter le patronat : oppressions",
+      "fragment": ":~:text=sur%20celui%20du%20racisme%2C%20avec%20la%20r%C3%A9gularisation%20de%20tous%20les%20sans-papiers%20et%20la%20libert%C3%A9%20de%20circulation%20et%20d%E2%80%99installation."
+    },
+    {
+      "texte": "porte-avions Charles de Gaulle du détroit d’Ormuz",
+      "repere": "Quel programme pour affronter le patronat : militarisation",
+      "fragment": ":~:text=porte-avions%20Charles%20de%20Gaulle%20du%20d%C3%A9troit%20d%E2%80%99Ormuz"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "kazib-retraites-age",
+      "version": 1,
+      "repere": "Quel programme pour affronter le patronat : retraites",
+      "ancreFiche": "",
+      "fragment": ":~:text=retraite%20%C3%A0%2060%20ans%2C%2055%20ans%20pour%20les%20m%C3%A9tiers%20p%C3%A9nibles",
+      "empreinte": "e001573f16bb3dcf1f518374a47cab04ecb42aa52685b7539c5c8723102e1834",
+      "termes": ["ans", "métiers", "pénibles", "retraite"]
+    },
+    {
+      "fiche": "kazib-institutions-lois",
+      "version": 2,
+      "repere": "Quel programme pour affronter le patronat : arsenal législatif",
+      "ancreFiche": "",
+      "fragment": ":~:text=la%20loi%20de%202004%20et%20la%20loi%20s%C3%A9paratisme",
+      "empreinte": "d32dae3ac695e45f8bf64c99e56b347bdb5c4c35a92de542c029d733faccdcc9",
+      "termes": ["2004", "loi", "séparatisme"]
+    },
+    {
+      "fiche": "kazib-immigration-regularisation",
+      "version": 1,
+      "repere": "Quel programme pour affronter le patronat : oppressions",
+      "ancreFiche": "",
+      "fragment": ":~:text=sur%20celui%20du%20racisme%2C%20avec%20la%20r%C3%A9gularisation%20de%20tous%20les%20sans-papiers%20et%20la%20libert%C3%A9%20de%20circulation%20et%20d%E2%80%99installation.",
+      "empreinte": "4b244b8c1018c7b83479c3246f1f0ff6466aada5fb0042b6d03c38f534bb3b92",
+      "termes": [
+        "celui",
+        "circulation",
+        "installation",
+        "liberté",
+        "papiers",
+        "racisme",
+        "régularisation",
+        "sans",
+        "tous"
+      ]
+    },
+    {
+      "fiche": "kazib-europe-troupes",
+      "version": 1,
+      "repere": "Quel programme pour affronter le patronat : militarisation",
+      "ancreFiche": "",
+      "fragment": ":~:text=porte-avions%20Charles%20de%20Gaulle%20du%20d%C3%A9troit%20d%E2%80%99Ormuz",
+      "empreinte": "3f7fc1b32669ff9005a352d8d88bb162a7c7c518e743849ae889b57230270daf",
+      "termes": ["avions", "charles", "détroit", "gaulle", "ormuz", "porte"]
+    }
+  ]
+}

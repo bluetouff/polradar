@@ -1,0 +1,38 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
+  "sha256Original": "bb7c928b5fb8e5d9e01ebc17e8700f6ade2ab2ec24418115b00a57160ac4365e",
+  "passages": [
+    {
+      "texte": "Il faut supprimer le secret commercial et bancaire !",
+      "repere": "PDF, page 2 : contrôle de l’économie",
+      "fragment": "page=2"
+    },
+    {
+      "texte": "au nom de la « préférence nationale",
+      "repere": "PDF, page 4 : travailleurs français et immigrés",
+      "fragment": "page=4"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "arthaud-institutions-comptes-publics",
+      "version": 3,
+      "repere": "PDF, page 2 : contrôle de l’économie",
+      "ancreFiche": "",
+      "fragment": "page=2",
+      "empreinte": "b554c4b15ab1f9c4dda247385a5166ad8f250ac1e2d5ca987071bb9ff6d8c6cd",
+      "termes": ["bancaire", "commercial", "faut", "secret", "supprimer"]
+    },
+    {
+      "fiche": "arthaud-immigration-logement",
+      "version": 1,
+      "repere": "PDF, page 4 : travailleurs français et immigrés",
+      "ancreFiche": "",
+      "fragment": "page=4",
+      "empreinte": "1c51e5d58bb15c0dba642a1ff725a005b356aa6efeaf39438bde06ede3a7a2b1",
+      "termes": ["nationale", "nom", "préférence"]
+    }
+  ]
+}
