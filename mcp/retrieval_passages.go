@@ -150,7 +150,7 @@ func (c *snapshot) measurePassage(item answerItem, m measure, query string) *doc
 	overlap := func(value string) int {
 		score := 0
 		for word := range tokenSet(retrievalTerms(value)) {
-			if terms[word] {
+			if programmePassageTerm(terms, word) {
 				score++
 			}
 		}

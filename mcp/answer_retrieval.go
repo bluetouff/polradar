@@ -174,6 +174,44 @@ type retrievalQuery struct {
 	collection string
 }
 
+// Merge singular and plural postings once per query term. A record containing
+// both forms counts once and keeps its title match.
+func (index *retrievalIndex) termPostings(term string) []uint32 {
+	first := index.postings[term]
+	if len(term) < 5 || strings.IndexFunc(term, func(r rune) bool { return !unicode.IsLetter(r) }) >= 0 {
+		return first
+	}
+	other := strings.TrimSuffix(term, "s")
+	if other == term {
+		other += "s"
+	}
+	second := index.postings[other]
+	if len(second) == 0 {
+		return first
+	}
+	if len(first) == 0 {
+		return second
+	}
+	both := make([]uint32, 0, len(first)+len(second))
+	for len(first) != 0 && len(second) != 0 {
+		a, b := first[0], second[0]
+		switch cmp.Compare(a&^retrievalTitleBit, b&^retrievalTitleBit) {
+		case -1:
+			both = append(both, a)
+			first = first[1:]
+		case 1:
+			both = append(both, b)
+			second = second[1:]
+		default:
+			both = append(both, a|b)
+			first = first[1:]
+			second = second[1:]
+		}
+	}
+	both = append(both, first...)
+	return append(both, second...)
+}
+
 func (index *retrievalIndex) rank(query retrievalQuery) []int {
 	if id, ok := index.publicIDs[strings.TrimSpace(query.question)]; ok {
 		return []int{id}
@@ -199,7 +237,7 @@ func (index *retrievalIndex) rank(query retrievalQuery) []int {
 	required := retrievalEndpoints(query.topic)
 	var totalWeight float64
 	for _, term := range terms {
-		postings := index.postings[term]
+		postings := index.termPostings(term)
 		weight := math.Log1p(float64(len(index.items)+1) / float64(len(postings)+1))
 		// Unindexed words lower confidence without dominating known terms.
 		if len(postings) == 0 {
