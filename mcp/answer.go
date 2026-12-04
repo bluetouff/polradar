@@ -70,26 +70,25 @@ type answerBiographicalFact struct {
 }
 
 type answerItem struct {
-	Passages      []documentPassage `json:"passagesIndexes,omitempty" jsonschema:"Passages distincts de cette version, passageIndexe compris."`
-	ExtraPassages bool              `json:"autresPassagesDisponibles,omitempty"`
-
-	Passage    *documentPassage           `json:"passageIndexe,omitempty"`
-	Content    string                     `json:"contenuDisponible,omitempty"`
-	ID         string                     `json:"id"`
-	Version    string                     `json:"versionId,omitempty"`
-	Person     string                     `json:"candidatureAssociee,omitempty"`
-	Title      string                     `json:"titre"`
-	Summary    string                     `json:"resume,omitempty"`
-	Author     string                     `json:"auteur,omitempty"`
-	Status     string                     `json:"statut,omitempty"`
-	Date       string                     `json:"date,omitempty"`
-	Kind       string                     `json:"typeDate,omitempty"`
-	URL        string                     `json:"url"`
-	Sources    []answerSource             `json:"sources"`
-	Facts      []answerFact               `json:"chiffres"`
-	Biography  []answerBiographicalFact   `json:"biographie,omitempty"`
-	Relation   *answerRelation            `json:"relation,omitempty"`
-	Comparison *answerCandidateComparison `json:"comparaison,omitempty"`
+	Passage           *documentPassage           `json:"passageIndexe,omitempty"`
+	Passages          []documentPassage          `json:"passagesComplementaires,omitempty"`
+	PassagesTruncated bool                       `json:"passagesTronques,omitempty"`
+	Content           string                     `json:"contenuDisponible,omitempty"`
+	ID                string                     `json:"id"`
+	Version           string                     `json:"versionId,omitempty"`
+	Person            string                     `json:"candidatureAssociee,omitempty"`
+	Title             string                     `json:"titre"`
+	Summary           string                     `json:"resume,omitempty"`
+	Author            string                     `json:"auteur,omitempty"`
+	Status            string                     `json:"statut,omitempty"`
+	Date              string                     `json:"date,omitempty"`
+	Kind              string                     `json:"typeDate,omitempty"`
+	URL               string                     `json:"url"`
+	Sources           []answerSource             `json:"sources"`
+	Facts             []answerFact               `json:"chiffres"`
+	Biography         []answerBiographicalFact   `json:"biographie,omitempty"`
+	Relation          *answerRelation            `json:"relation,omitempty"`
+	Comparison        *answerCandidateComparison `json:"comparaison,omitempty"`
 }
 
 type answerLink struct {
@@ -383,7 +382,7 @@ func (c *snapshot) answerContext(ctx context.Context, a answerArgs) (any, bool, 
 		subject = strings.Trim(navigation[1], " \t«»\"?!.")
 	}
 	if key, exact := c.catalogueQuestion(subject); exact || a.Mode == "recherche" || navigation != nil {
-		result, err := c.discoverFilteredDocuments(subject, key, exact, a.Offset, a.Constraints)
+		result, err := c.discoverFilteredDocuments(ctx, subject, key, exact, a.Offset, a.Constraints)
 		if err != nil {
 			return nil, false, err
 		}
@@ -397,10 +396,10 @@ func (c *snapshot) answerContext(ctx context.Context, a answerArgs) (any, bool, 
 			intent = "candidature"
 		}
 		result := newDocumentaryAnswer(intent)
-		if handled, err := c.answerConstrained(&result, a, topic, people); err != nil {
+		if handled, err := c.answerConstrained(ctx, &result, a, topic, people); err != nil {
 			return nil, false, err
 		} else if handled {
-			if err := c.answerLocatedPassages(&result, topic); err != nil {
+			if err := c.answerLocatedPassages(ctx, &result, topic); err != nil {
 				return nil, false, err
 			}
 			return finalizeAnswer(result, a.Format)
@@ -581,7 +580,7 @@ func (c *snapshot) answerContext(ctx context.Context, a answerArgs) (any, bool, 
 			}
 		}
 	}
-	if err := c.answerLocatedPassages(&result, topic); err != nil {
+	if err := c.answerLocatedPassages(ctx, &result, topic); err != nil {
 		return nil, false, err
 	}
 	return finalizeAnswer(result, a.Format)
@@ -596,7 +595,7 @@ func finalizeAnswer(result documentaryAnswer, format string) (any, bool, error) 
 		item := &result.Results[i]
 		if p := item.Passage; p != nil {
 			primary := *p
-			primary.ID = passageIdentity(*item, primary)
+			primary.ID = stableAnswerID("passage-", indexedPassageIdentity(*item, primary))
 			item.Passage = &primary
 			// Existing clients read resume and sources. Keep that projection
 			// usable while preserving a long excerpt in its dedicated field.

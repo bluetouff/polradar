@@ -147,39 +147,36 @@ function renderPassage(passage: Record<string, unknown>) {
   const source = record(passage.source);
   const excerpt = text(passage.texte);
   const citation = documentLink(text(source.document), source.url, true);
-  if (excerpt && citation) {
-    const original = passage.nature === 'citation-originale';
-    const section = el('div', undefined, 'answer-passage');
-    section.append(
-      el(
-        'strong',
-        labelFor(
-          {
-            'citation-originale': 'Extrait du document',
-            'texte-editorial': 'Texte de Polradar',
-            'repere-documentaire': 'Repère dans le document',
-            'donnee-documentee': 'Donnée sourcée',
-          },
-          passage.nature,
-        ),
+  if (!excerpt || !citation) return null;
+  const section = el('div', undefined, 'answer-passage');
+  section.append(
+    el(
+      'strong',
+      labelFor(
+        {
+          'citation-originale': 'Extrait du document',
+          'texte-editorial': 'Texte de Polradar',
+          'repere-documentaire': 'Repère dans le document',
+          'donnee-documentee': 'Donnée sourcée',
+        },
+        passage.nature,
       ),
-    );
-    section.append(el(original ? 'blockquote' : 'p', excerpt));
-    const reference = el('p', undefined, 'answer-meta');
-    reference.append(citation);
-    if (text(source.passage)) reference.append(' · ', text(source.passage));
-    section.append(reference);
-    for (const ref of rows(passage.references)) {
-      const link = documentLink(text(ref.libelle), ref.url, true);
-      if (link) {
-        const line = el('p');
-        line.append(link);
-        section.append(line);
-      }
+    ),
+    el(passage.nature === 'citation-originale' ? 'blockquote' : 'p', excerpt),
+  );
+  const reference = el('p', undefined, 'answer-meta');
+  reference.append(citation);
+  if (text(source.passage)) reference.append(' · ', text(source.passage));
+  section.append(reference);
+  for (const ref of rows(passage.references)) {
+    const link = documentLink(text(ref.libelle), ref.url, true);
+    if (link) {
+      const line = el('p');
+      line.append(link);
+      section.append(line);
     }
-    return section;
   }
-  return null;
+  return section;
 }
 
 function renderResult(
@@ -237,12 +234,8 @@ function renderResult(
       row.append(el('p', text(relation.justification), 'answer-meta'));
   }
   const passage = record(entry.passageIndexe);
-  const excerpt = text(passage.texte);
-  const evidence = rows(entry.passagesIndexes);
-  const displayedPassages = (evidence.length ? evidence : [passage])
-    .map(renderPassage)
-    .filter((node) => node !== null);
-  if (displayedPassages.length) row.append(...displayedPassages);
+  const primaryPassage = renderPassage(passage);
+  if (primaryPassage) row.append(primaryPassage);
   else if (entry.contenuDisponible === 'notice-seule') {
     row.append(
       el(
@@ -251,15 +244,7 @@ function renderResult(
       ),
     );
   }
-  if (entry.autresPassagesDisponibles === true)
-    row.append(
-      el(
-        'p',
-        'D’autres passages figurent dans le document cité.',
-        'answer-meta',
-      ),
-    );
-  if (text(entry.resume) && text(entry.resume) !== excerpt)
+  if (text(entry.resume) && text(entry.resume) !== text(passage.texte))
     row.append(el('p', text(entry.resume)));
   const otherPassages = rows(entry.passagesComplementaires)
     .map(renderPassage)
