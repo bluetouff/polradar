@@ -23,6 +23,74 @@ type documentPassage struct {
 	ClaimIDs   []string     `json:"affirmationsAuMemeRepere,omitempty"`
 }
 
+type fichePassageBinding struct {
+	Source   string
+	Version  string
+	Position *int
+	Termes   []string
+}
+
+type publishedPassage struct {
+	Parent, Nature, Texte, Repere, URL, Document string
+	Archive                                      bool
+	References                                   []struct{ Document, URL string }
+	Rattachement                                 *fichePassageBinding
+}
+
+// Reconcile the edition, position and publisher with the actual fiche. The
+// catalogue cannot assign an arbitrary source or candidate to a quotation.
+func (c *snapshot) boundPassage(row publishedPassage, item *answerItem) (string, bool) {
+	b := row.Rattachement
+	id, ok := strings.CutPrefix(row.Parent, "mesure-")
+	n, exists := c.byID[id]
+	if !ok || !exists || b.Position == nil || len(b.Termes) > 24 {
+		return "", false
+	}
+	m := c.Measures[n]
+	if *b.Position < 0 || *b.Position >= len(m.SourceRefs) || (m.Scope == "archive") != row.Archive {
+		return "", false
+	}
+	ref := m.SourceRefs[*b.Position]
+	doc, ok := c.bySource[b.Source]
+	if !ok || ref.SourceID != b.Source || ref.Locator != row.Repere || !slices.ContainsFunc(c.history[id], func(v edition) bool { return v.Number == m.Revision && v.ID == b.Version }) {
+		return "", false
+	}
+	source := c.answerCitation(ref)
+	url := row.URL
+	nature := row.Nature
+	if nature == "texte-editorial" {
+		if row.Document != m.Title || row.Texte != ref.Locator || row.URL != measureURL(id, m.Revision) || len(row.References) != 1 || row.References[0].Document != doc.Title {
+			return "", false
+		}
+		url = row.References[0].URL
+		nature = "repere-documentaire"
+	} else if row.Document != doc.Title || len(row.References) != 0 {
+		return "", false
+	}
+	base, _, _ := strings.Cut(url, "#")
+	original, _, _ := strings.Cut(doc.URL, "#")
+	if base != original || answerDocumentURL(url) == "" {
+		return "", false
+	}
+	for _, term := range b.Termes {
+		if len(term) > 400 || strings.ContainsAny(term, " \n\t\r") {
+			return "", false
+		}
+	}
+	source.URL = url
+	item.Version, item.Person, item.Author, item.Status = b.Version, m.Candidate, m.DisplayAuthor, m.Scope
+	if c.people[m.Candidate].WithdrawnOn != "" {
+		item.Status = "archive"
+	}
+	if dayOK(m.Checked) {
+		item.Date, item.Kind = m.Checked, "consultation"
+	}
+	item.URL = measureURL(id, m.Revision)
+	item.Passage = &documentPassage{Nature: nature, Text: row.Texte, Source: source}
+	item.Sources = []answerSource{source}
+	return strings.Join(b.Termes, " "), true
+}
+
 func passageFile(path, want string, limit int64) ([]byte, error) {
 	raw, err := hex.DecodeString(want)
 	if err != nil || len(raw) != sha256.Size {
@@ -46,6 +114,10 @@ func passageFile(path, want string, limit int64) ([]byte, error) {
 }
 
 func (c *snapshot) addPublishedPassages(index *retrievalIndex) error {
+	return c.readPublishedPassages(index, index.add)
+}
+
+func (c *snapshot) readPublishedPassages(index *retrievalIndex, appendItem func(retrievalItem)) error {
 	if c.passagesDigest == "" {
 		return nil
 	} // Earlier editions predate the passage export.
@@ -75,11 +147,7 @@ func (c *snapshot) addPublishedPassages(index *retrievalIndex) error {
 		}
 		scan := bufio.NewScanner(bytes.NewReader(data))
 		for scan.Scan() {
-			var row struct {
-				Parent, Nature, Texte, Repere, URL, Document string
-				Archive                                      bool
-				References                                   []struct{ Document, URL string }
-			}
+			var row publishedPassage
 			if json.Unmarshal(scan.Bytes(), &row) != nil {
 				return invalidCorpus
 			}
@@ -119,7 +187,15 @@ func (c *snapshot) addPublishedPassages(index *retrievalIndex) error {
 				item.Passage.References = append(item.Passage.References, answerLink{ref.Document, ref.URL})
 			}
 			item.addSource(source)
-			index.add(retrievalItem{collection: "passages", item: item, text: c.people[item.Person].Name})
+			terms := ""
+			if row.Rattachement != nil {
+				var valid bool
+				terms, valid = c.boundPassage(row, &item)
+				if !valid {
+					return invalidCorpus
+				}
+			}
+			appendItem(retrievalItem{collection: "passages", item: item, text: c.people[item.Person].Name + " " + terms})
 			count++
 		}
 		if scan.Err() != nil {
@@ -138,6 +214,53 @@ func (c *snapshot) addPublishedPassages(index *retrievalIndex) error {
 		index.items[id].item.Content = "texte-integral"
 	}
 	return nil
+}
+
+// Attach a located original to the same fiche version and the same reference
+// already selected by the answer (including its publication-date filters).
+func (c *snapshot) answerLocatedPassages(result *documentaryAnswer, query string) error {
+	if c.passagesDigest == "" || !slices.ContainsFunc(result.Results, func(i answerItem) bool { _, ok := c.byID[i.ID]; return ok && i.Version != "" }) {
+		return nil
+	}
+	terms := tokenSet(retrievalTerms(query))
+	return c.retrieval.withIndex(c, func(index *retrievalIndex) {
+		for i := range result.Results {
+			item := &result.Results[i]
+			var best *documentPassage
+			bestScore := 0
+			for _, pos := range index.passages["mesure-"+item.ID] {
+				row := index.items[pos].item
+				p := row.Passage
+				if p == nil || p.Nature != "citation-originale" || row.Version != item.Version || row.Person != item.Person || row.Status != item.Status {
+					continue
+				}
+				if !slices.ContainsFunc(item.Sources, func(s answerSource) bool { return s.ID == p.Source.ID && s.Passage == p.Source.Passage }) {
+					continue
+				}
+				score := 0
+				for t := range tokenSet(retrievalTerms(p.Text)) {
+					if programmePassageTerm(terms, t) {
+						score++
+					}
+				}
+				if score > bestScore {
+					best, bestScore = p, score
+				}
+			}
+			if best == nil {
+				continue
+			}
+			other := *item
+			other.Passage, other.Passages = best, nil
+			if item.Passage == nil || (bestScore >= 2 && item.Passage.Nature == "repere-documentaire") {
+				previous := *item
+				item.Passage, item.Passages = best, nil
+				mergePassages(item, previous)
+			} else {
+				mergePassages(item, other)
+			}
+		}
+	})
 }
 
 // Score the original, untruncated field values. An editorial field is linked to

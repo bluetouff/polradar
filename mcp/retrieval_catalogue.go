@@ -81,6 +81,10 @@ func (index *retrievalIndex) appendRankItem(entry retrievalItem) {
 			index.passages = map[string][]int{}
 		}
 		index.passages[entry.item.ID] = append(index.passages[entry.item.ID], len(index.items))
+		if p := entry.item.Passage; p != nil && strings.HasPrefix(entry.item.ID, "mesure-") && entry.item.Version != "" && p.Source.ID != entry.item.ID {
+			key := "source-" + p.Source.ID
+			index.passages[key] = append(index.passages[key], len(index.items))
+		}
 	}
 	if id := entry.publicID(); id != "" {
 		index.publicIDs[id] = len(index.items)

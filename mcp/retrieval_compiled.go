@@ -21,21 +21,22 @@ import (
 const (
 	compiledRetrievalPath = "api/index-preuves.txt"
 	// Bump the format when changing the corpus-to-postings or recipe rules.
-	compiledRetrievalVersion  = 4
+	compiledRetrievalVersion  = 5
 	compiledRetrievalLimit    = 10 << 20 // Also fits the existing static archive reader.
 	compiledRetrievalExpanded = 32 << 20
 	compiledRetrievalLine     = 1 << 20
 )
 
 type compiledRetrievalHeader struct {
-	Version  int    `json:"version"`
-	Site     string `json:"site"`
-	Corpus   string `json:"corpus"`
-	Search   string `json:"recherche,omitempty"`
-	Passages string `json:"passages,omitempty"`
-	Lexicon  string `json:"lexicon"`
-	Items    int    `json:"items"`
-	Terms    int    `json:"terms"`
+	Version   int    `json:"version"`
+	Site      string `json:"site"`
+	Corpus    string `json:"corpus"`
+	Search    string `json:"recherche,omitempty"`
+	Passages  string `json:"passages,omitempty"`
+	Lexicon   string `json:"lexicon"`
+	Items     int    `json:"items"`
+	Terms     int    `json:"terms"`
+	Published int    `json:"passagesPublies"`
 }
 
 type compiledRetrievalItem struct {
@@ -89,11 +90,15 @@ func unpackRetrievalPostings(packed []byte, count int) ([]uint32, error) {
 
 func (c *snapshot) writeCompiledRetrieval(w io.Writer, index retrievalIndex) error {
 	encoder := json.NewEncoder(w)
+	baseCount := len(index.items)
+	for baseCount > 0 && index.items[baseCount-1].collection == "passages" {
+		baseCount--
+	}
 	if err := encoder.Encode(compiledRetrievalHeader{compiledRetrievalVersion, c.commit, c.corpusDigest, c.publicSearchDigest, c.passagesDigest,
-		retrievalLexiconDigest(), len(index.items), len(index.postings)}); err != nil {
+		retrievalLexiconDigest(), len(index.items), len(index.postings), len(index.items) - baseCount}); err != nil {
 		return err
 	}
-	for _, row := range index.items {
+	for _, row := range index.items[:baseCount] {
 		entry := compiledRetrievalItem{Collection: row.collection, Recipe: row.recipe, Facets: row.facets}
 		if row.recipe == "mesure" {
 			// The fiche already lives in the corpus. Store the tie-break fields
@@ -152,7 +157,10 @@ func (c *snapshot) readCompiledRetrievalIndex() (retrievalIndex, error) {
 		return retrievalIndex{}, invalidCorpus
 	}
 	index := retrievalIndex{postings: map[string][]uint32{}, publicIDs: map[string]int{}}
-	for range header.Items {
+	if header.Published < 0 || header.Published > header.Items {
+		return retrievalIndex{}, invalidCorpus
+	}
+	for range header.Items - header.Published {
 		var packed compiledRetrievalItem
 		if !read(&packed) {
 			return retrievalIndex{}, invalidCorpus
@@ -168,6 +176,20 @@ func (c *snapshot) readCompiledRetrievalIndex() (retrievalIndex, error) {
 		index.appendRankItem(row)
 	}
 	previous := ""
+	// Published rows are already ordered, size bounded and hashed in this
+	// edition. Reuse those bytes and the compiled postings instead of storing
+	// two copies of every paragraph, locator and publisher.
+	if err := c.readPublishedPassages(&index, func(entry retrievalItem) {
+		if entry.item.Person == "" {
+			p := entry.item.Passage
+			entry.text = normalize(strings.Join([]string{entry.item.Title, entry.item.ID, entry.item.Author, entry.item.Summary, entry.item.Date, entry.text, p.Source.Document, p.Source.Passage, p.Text}, " "))
+		} else {
+			entry.text = ""
+		}
+		index.appendRankItem(entry)
+	}); err != nil || len(index.items) != header.Items {
+		return retrievalIndex{}, invalidCorpus
+	}
 	for range header.Terms {
 		var line compiledRetrievalTerm
 		if !read(&line) || line.Term <= previous {
@@ -198,6 +220,13 @@ func (c *snapshot) compiledRankItem(packed compiledRetrievalItem) (answerItem, b
 	}
 	m := c.Measures[i]
 	item := answerItem{ID: m.ID, Title: m.Title, Person: m.Candidate, Sources: []answerSource{{URL: packed.TieURL}}}
+	item.Status, item.Author, item.URL = m.Scope, m.DisplayAuthor, measureURL(m.ID, m.Revision)
+	if packed.Collection == "archives" {
+		item.Status = "archive"
+	}
+	if dayOK(m.Checked) {
+		item.Date, item.Kind = m.Checked, "consultation"
+	}
 	for _, v := range c.history[m.ID] {
 		if v.Number == m.Revision {
 			item.Version = v.ID

@@ -403,6 +403,15 @@ func (index *retrievalIndex) rank(query retrievalQuery) []int {
 			}
 			return 1
 		}
+		if left.item.Passage != nil && right.item.Passage != nil {
+			leftQuote, rightQuote := left.item.Passage.Nature == "citation-originale", right.item.Passage.Nature == "citation-originale"
+			if leftQuote != rightQuote {
+				if leftQuote {
+					return -1
+				}
+				return 1
+			}
+		}
 		if order := cmp.Compare(left.item.ID, right.item.ID); order != 0 {
 			return order
 		}
@@ -493,6 +502,26 @@ func (index *retrievalIndex) findWithSelectors(queries []retrievalQuery, exact f
 		}
 		for _, id := range index.rank(query) {
 			entry := index.items[id]
+			// A located programme passage and its fiche are one result. Preserve
+			// the fiche's qualified facts while returning the matched evidence.
+			if !query.discovery && entry.isFichePassage() {
+				parent := index.items[index.publicIDs[entry.item.ID]]
+				if len(results) >= limit {
+					if _, ok := seen[parent.item.passageDocument()]; !ok {
+						continue
+					}
+				}
+				if parent.selectFacts != nil {
+					item := parent.selectFacts(query, parent.item)
+					other := entry.item
+					other.ID = item.ID
+					item.Sources = slices.Clone(item.Sources)
+					item.addSource(other.Passage.Source)
+					mergePassages(&item, other)
+					add(item, limit)
+					continue
+				}
+			}
 			if len(results) >= limit {
 				if _, selected := seen[entry.item.passageDocument()]; !selected {
 					continue
@@ -623,7 +652,11 @@ func (entry retrievalItem) matchesArchive(query retrievalQuery) bool {
 }
 
 func (entry retrievalItem) isProgramme() bool {
-	return entry.collection == "mesures" || entry.collection == "questions" || entry.collection == "archives" && entry.item.Version != ""
+	return entry.collection == "mesures" || entry.collection == "questions" || entry.collection == "archives" && entry.item.Version != "" || entry.isFichePassage()
+}
+
+func (entry retrievalItem) isFichePassage() bool {
+	return entry.collection == "passages" && strings.HasPrefix(entry.item.ID, "mesure-") && entry.item.Version != "" && entry.item.Passage != nil && entry.item.Passage.Source.ID != entry.item.ID
 }
 
 func (entry retrievalItem) matchesPeople(people []candidate) bool {

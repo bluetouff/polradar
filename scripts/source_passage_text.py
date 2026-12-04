@@ -48,7 +48,8 @@ class Publication(HTMLParser):
         self.pending.clear()
         if len(words(value)) >= 3:
             context = next((ident for _, _, ident in reversed(self.stack) if ident), '')
-            self.segments.append((0, value, context))
+            primary = any(tag in ('main', 'article') for tag, _, _ in self.stack)
+            self.segments.append((0, value, context, primary))
 
     def handle_starttag(self, tag, attrs):
         at = dict(attrs)
@@ -110,7 +111,7 @@ def segments(path, mime):
             if output.tell() > MAX_TEXT * 2:
                 raise ValueError('Texte PDF hors limite')
             output.seek(0)
-            return [(page, clean(part), '') for line in output for page,text in [json.loads(line)]
+            return [(page, clean(part), '', True) for line in output for page,text in [json.loads(line)]
                     for part in re.split(r'\n[ \t]*\n', text) if len(words(part)) >= 3]
     if mime in ('text/html','application/xhtml+xml'):
         parser = Publication()
@@ -134,6 +135,7 @@ class Segment:
     anchor: str
     tokens: list
     bounds: list
+    primary: bool
 
 
 def distinct_terms(tokens):
@@ -144,12 +146,12 @@ class SourceText:
     def __init__(self, blocks):
         self.blocks = []
         self.postings = defaultdict(list)
-        for page, text, anchor in dict.fromkeys(blocks):
+        for page, text, anchor, *flags in dict.fromkeys(blocks):
             if len(text) > MAX_TEXT:
                 raise ValueError('Bloc de texte trop volumineux')
             tok = words(text)
             idx = len(self.blocks)
-            self.blocks.append(Segment(page,text,anchor,tok,[m.span() for m in WORD.finditer(text)]))
+            self.blocks.append(Segment(page,text,anchor,tok,[m.span() for m in WORD.finditer(text)],bool(flags and flags[0])))
             for term in set(tok):
                 self.postings[term].append(idx)
         self.size = sum(len(b.tokens) for b in self.blocks)
@@ -278,13 +280,17 @@ class SourceText:
                 continue
             observed = distinct_terms(block.tokens)
             overlap = observed & terms
-            if len(overlap)<2 or len(observed & subjects)<3:
+            if len(overlap)<2 and not block.primary or len(observed & subjects)<3:
                 continue
             for start in range(0,len(block.tokens),MAX_MATCH_WORDS):
                 end=min(start+MAX_MATCH_WORDS,len(block.tokens))
                 window=set(block.tokens[start:end])
                 score=len(window & terms)+len(window & subjects)
-                if end-start>=8 and len(window & subjects)>=3 and window & overlap:
+                # The publisher's main/article landmark or a physical PDF
+                # page can establish document-level provenance independently
+                # of a translated or editorial title. Never bind this fallback
+                # to a specific claim on a fiche.
+                if end-start>=8 and len(window & subjects)>=3 and (window & overlap or block.primary):
                     ranked.append((-score,i,start,end))
         seen=set()
         for _,i,start,end in sorted(ranked):
