@@ -36,6 +36,17 @@ func TestCompiledRetrievalRejectsCorruptIndexAndKeepsFallback(t *testing.T) {
 	if len(expected) == 0 {
 		t.Fatal("le test doit restituer une fiche")
 	}
+	corpusPath := filepath.Join(root, corpusExport)
+	changed := strings.Replace(string(body), "Service public", "Ancien service public", 1)
+	if err := os.WriteFile(corpusPath, []byte(changed), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := (&store{root: root}).load(); err == nil {
+		t.Fatal("un autre corpus brut ne doit pas partager le sceau de l’index")
+	}
+	if err := os.WriteFile(corpusPath, body, 0600); err != nil {
+		t.Fatal(err)
+	}
 	path := filepath.Join(root, compiledRetrievalPath)
 	file, err := os.OpenFile(path, os.O_APPEND|os.O_WRONLY, 0600)
 	if err != nil {
