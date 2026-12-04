@@ -55,11 +55,15 @@ func (c *snapshot) retrievePollNoticePieces(question string, query retrievalQuer
 		}
 	}
 	fieldwork, validFieldwork := requestedPollFieldwork(topic)
-	publication := pollPublicationDate(topic)
-	if exact == "" && number == "" && validNotice && (len(institutes) == 0 || len(query.dates) == 0 && fieldwork.start == "" && publication == "") {
+	dateQuestion := question
+	if exact != "" {
+		dateQuestion = strings.ReplaceAll(strings.ToLower(question), exact, " ")
+	}
+	dates, validDates := pollDateConstraints(dateQuestion, pollDateFieldwork)
+	if exact == "" && number == "" && validDates && validNotice && (len(institutes) == 0 || len(dates) == 0 && fieldwork.start == "") {
 		return nil, false
 	}
-	if !validNotice || !validFieldwork || len(query.dates) > 2 || len(institutes) == 0 && answerHas(topic, pollInstituteNames...) ||
+	if !validNotice || !validFieldwork || !validDates || len(dates) > 3 || len(institutes) == 0 && answerHas(topic, pollInstituteNames...) ||
 		c.contract.major("sondages") != dataMajor || c.pollNotices == nil {
 		return nil, true
 	}
@@ -100,11 +104,10 @@ func (c *snapshot) retrievePollNoticePieces(question string, query retrievalQuer
 		id := row.str("id")
 		if doc.notice == "" || !documentaryNodeID.MatchString(id) || exact != "" && id != exact || number != "" && doc.notice != number ||
 			len(institutes) != 0 && !institutes[row.str("institute")] || round != "" && row.str("round") != round ||
-			resultPage != "" && string(row["noticePage"]) != resultPage || publication != "" && row.str("published") != publication ||
+			resultPage != "" && string(row["noticePage"]) != resultPage ||
 			commissioners[row.str("commissioner")] < bestCommissionerMatch ||
-			year != "" && !strings.HasPrefix(row.str("fieldworkStart"), year+"-") &&
-				!strings.HasPrefix(row.str("fieldworkEnd"), year+"-") ||
-			!fieldwork.matches(row) || !matchesRetrievalPollDates(row, query.dates, publication) {
+			year != "" && !pollPeriodMatches(row, year, true) || !fieldwork.matches(row) ||
+			slices.ContainsFunc(dates, func(date pollDateConstraint) bool { return !date.matches(row) }) {
 			continue
 		}
 		if scenario != 0 && c.pollPassageLocation(row, "usefulSample", string(row["usefulSample"])).scenarioNumber != scenario {
@@ -147,13 +150,6 @@ func requestedRetrievalPollNotice(topic string) (string, bool) {
 		}
 	}
 	return number, true
-}
-
-func matchesRetrievalPollDates(row record, dates []string, publication string) bool {
-	start, end := row.str("fieldworkStart"), row.str("fieldworkEnd")
-	return !slices.ContainsFunc(dates, func(date string) bool {
-		return date != publication && (start == "" || date < start || date > end)
-	})
 }
 
 func (c *snapshot) retrievalPollFacts(rows []record, fields retrievalPollFields, people []candidate, page string) []answerItem {

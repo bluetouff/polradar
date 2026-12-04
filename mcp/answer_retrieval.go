@@ -2,6 +2,7 @@ package main
 
 import (
 	"cmp"
+	"context"
 	"math"
 	"regexp"
 	"slices"
@@ -30,50 +31,135 @@ type retrievalIndex struct {
 	passages  map[string][]int
 }
 
-// Rebuilt with the immutable snapshot. The first fallback can load optional
-// collections, and subsequent requests share only immutable entries.
+// Rebuilt with the immutable snapshot. Retirement rejects new users while
+// admitted readers can finish on the index they acquired.
 type retrievalCache struct {
-	mu      sync.RWMutex
-	retired bool
-	index   *retrievalIndex
-	workers chan struct{}
+	mu       sync.Mutex
+	retired  bool
+	index    *retrievalIndex
+	workers  chan struct{}
+	stopped  chan struct{}
+	drained  chan struct{}
+	building chan struct{}
+	active   int
 }
 
 func (cache *retrievalCache) find(c *snapshot, queries []retrievalQuery) ([]answerItem, error) {
-	var rows []answerItem
-	err := cache.withIndex(c, func(index *retrievalIndex) { rows = index.findWithSelectors(queries, c.retrievePollNoticePieces) })
-	return rows, err
+	return cache.findContext(context.Background(), c, queries)
 }
 
-func (cache *retrievalCache) withIndex(c *snapshot, use func(*retrievalIndex)) error {
-	cache.mu.RLock()
-	if index := cache.index; index != nil {
-		defer cache.mu.RUnlock()
-		cache.workers <- struct{}{}
-		defer func() { <-cache.workers }()
-		use(index)
-		return nil
+func (cache *retrievalCache) findContext(ctx context.Context, c *snapshot, queries []retrievalQuery) ([]answerItem, error) {
+	var rows []answerItem
+	err := cache.withIndex(ctx, c, func(index *retrievalIndex) { rows = index.findWithSelectors(queries, c.retrievePollNoticePieces) })
+	if err != nil {
+		return nil, err
 	}
-	cache.mu.RUnlock()
+	return rows, nil
+}
+
+func (cache *retrievalCache) withIndex(ctx context.Context, c *snapshot, use func(*retrievalIndex)) error {
+	if err := ctx.Err(); err != nil {
+		return err
+	}
 	cache.mu.Lock()
-	defer cache.mu.Unlock()
 	if cache.retired {
-		return nil
+		cache.mu.Unlock()
+		return errRevision
 	}
-	if cache.index == nil {
-		index, err := c.readCompiledRetrievalIndex()
-		if err != nil {
-			index, err = c.buildRetrievalIndex()
-			if err != nil {
-				return err
-			}
-		}
-		cache.index = &index
+	if cache.workers == nil {
 		// Bound simultaneous score maps under the service memory budget.
 		cache.workers = make(chan struct{}, 2)
+		cache.stopped = make(chan struct{})
 	}
-	use(cache.index)
-	return nil
+	workers, stopped := cache.workers, cache.stopped
+	cache.mu.Unlock()
+	select {
+	case <-ctx.Done():
+		return ctx.Err()
+	case <-stopped:
+		return errRevision
+	case workers <- struct{}{}:
+		defer func() { <-workers }()
+	}
+	cache.mu.Lock()
+	if cache.retired {
+		cache.mu.Unlock()
+		return errRevision
+	}
+	cache.active++
+	cache.mu.Unlock()
+	defer cache.release()
+	index, err := cache.acquireIndex(ctx, c)
+	if err != nil {
+		return err
+	}
+	if err := ctx.Err(); err != nil {
+		return err
+	}
+	use(index)
+	return ctx.Err()
+}
+
+func (cache *retrievalCache) release() {
+	cache.mu.Lock()
+	defer cache.mu.Unlock()
+	cache.active--
+	if cache.active == 0 && cache.drained != nil {
+		close(cache.drained)
+	}
+}
+
+func (cache *retrievalCache) acquireIndex(ctx context.Context, c *snapshot) (*retrievalIndex, error) {
+	for {
+		if err := ctx.Err(); err != nil {
+			return nil, err
+		}
+		cache.mu.Lock()
+		if cache.retired {
+			cache.mu.Unlock()
+			return nil, errRevision
+		}
+		if index := cache.index; index != nil {
+			cache.mu.Unlock()
+			return index, nil
+		}
+		if building := cache.building; building != nil {
+			stopped := cache.stopped
+			cache.mu.Unlock()
+			select {
+			case <-ctx.Done():
+				return nil, ctx.Err()
+			case <-stopped:
+				return nil, errRevision
+			case <-building:
+				continue
+			}
+		}
+		cache.building = make(chan struct{})
+		cache.mu.Unlock()
+		return cache.warmIndex(ctx, c)
+	}
+}
+
+func (cache *retrievalCache) warmIndex(ctx context.Context, c *snapshot) (*retrievalIndex, error) {
+	index, err := c.readCompiledRetrievalIndex()
+	if err != nil {
+		if err = ctx.Err(); err == nil {
+			index, err = c.buildRetrievalIndex()
+		}
+	}
+	cache.mu.Lock()
+	defer cache.mu.Unlock()
+	close(cache.building)
+	cache.building = nil
+	if cache.retired {
+		return nil, errRevision
+	}
+	if err != nil {
+		return nil, err
+	}
+	cache.index = &index
+	return cache.index, nil
 }
 
 func (c *snapshot) buildRetrievalIndex() (retrievalIndex, error) {
@@ -91,12 +177,40 @@ func (c *snapshot) buildRetrievalIndex() (retrievalIndex, error) {
 	return index, nil
 }
 
-func (cache *retrievalCache) retire() {
+func (cache *retrievalCache) isRetired() bool {
 	cache.mu.Lock()
 	defer cache.mu.Unlock()
-	// Waiting for the search lock also drains readers of the old index.
-	cache.retired = true
-	cache.index = nil
+	return cache.retired
+}
+
+func (cache *retrievalCache) retire(ctx context.Context) error {
+	if err := ctx.Err(); err != nil {
+		return err
+	}
+	cache.mu.Lock()
+	if !cache.retired {
+		cache.retired = true
+		cache.index = nil
+		if cache.stopped != nil {
+			close(cache.stopped)
+		}
+	}
+	if cache.active == 0 {
+		cache.mu.Unlock()
+		return ctx.Err()
+	}
+	if cache.drained == nil {
+		cache.drained = make(chan struct{})
+	}
+	drained := cache.drained
+	cache.mu.Unlock()
+	// The next edition can warm its index after readers of this one drain.
+	select {
+	case <-ctx.Done():
+		return ctx.Err()
+	case <-drained:
+		return ctx.Err()
+	}
 }
 
 func retrievalTerms(text string) []string {
@@ -301,7 +415,14 @@ func (index *retrievalIndex) rank(query retrievalQuery) []int {
 			return order
 		}
 		if left.item.Passage != nil && right.item.Passage != nil {
-			return cmp.Or(cmp.Compare(left.item.Passage.Source.Passage, right.item.Passage.Source.Passage), cmp.Compare(left.item.Passage.Text, right.item.Passage.Text))
+			p, q := *left.item.Passage, *right.item.Passage
+			if order := cmp.Or(cmp.Compare(p.Source.Passage, q.Source.Passage), cmp.Compare(p.Text, q.Text),
+				cmp.Compare(p.Nature, q.Nature), cmp.Compare(p.Source.ID, q.Source.ID),
+				cmp.Compare(left.item.Person, right.item.Person), cmp.Compare(left.item.Author, right.item.Author),
+				cmp.Compare(left.item.Status, right.item.Status)); order != 0 {
+				return order
+			}
+			return cmp.Compare(passageReferenceKey(p), passageReferenceKey(q))
 		}
 		return 0
 	})
@@ -327,27 +448,34 @@ func (index *retrievalIndex) find(queries []retrievalQuery) []answerItem {
 
 func (index *retrievalIndex) findWithSelectors(queries []retrievalQuery, exact func(string, retrievalQuery) ([]answerItem, bool)) []answerItem {
 	results := make([]answerItem, 0, answerLimit)
-	seen := map[string]int{}
+	type documentIdentity struct{ id, version, person, author, status string }
+	identity := func(item answerItem) documentIdentity {
+		return documentIdentity{item.ID, item.Version, item.Person, item.Author, item.Status}
+	}
+	seen := map[documentIdentity]int{}
 	add := func(item answerItem, limit int) {
 		if item.ID == "" {
 			return
 		}
-		item.Facts = slices.Clone(item.Facts)
+		key := identity(item)
+		previous, known := seen[key]
+		if !known && len(results) >= limit {
+			return
+		}
 		bound := documentaryAnswer{Results: []answerItem{item}}
 		bound.bindFactCitations()
 		item = bound.Results[0]
-		key := "fiche:" + item.ID
-		if item.Version != "" {
-			key = "version:" + item.Version
-		}
-		if previous, ok := seen[key]; ok {
+		if known {
 			mergeRetrievedFacts(&results[previous], item)
+			results[previous].addIndexedPassage(item.Passage)
+			for i := range item.Passages {
+				results[previous].addIndexedPassage(&item.Passages[i])
+			}
+			results[previous].PassagesTruncated = results[previous].PassagesTruncated || item.PassagesTruncated
 			return
 		}
-		if len(results) < limit {
-			seen[key] = len(results)
-			results = append(results, item)
-		}
+		seen[key] = len(results)
+		results = append(results, item)
 	}
 	// Give each distinct request a place before filling with near matches
 	// found from the whole question. A date or a candidate name on its own
@@ -355,7 +483,7 @@ func (index *retrievalIndex) findWithSelectors(queries []retrievalQuery, exact f
 	for i, query := range queries {
 		limit := answerLimit
 		if i < len(queries)-1 {
-			limit = len(results) + 1
+			limit = min(answerLimit, len(results)+1)
 		}
 		if !query.exactID && !query.discovery && exact != nil {
 			if items, scoped := exact(query.question, query); scoped {
@@ -367,6 +495,13 @@ func (index *retrievalIndex) findWithSelectors(queries []retrievalQuery, exact f
 		}
 		for _, id := range index.rank(query) {
 			entry := index.items[id]
+			// A full page can still need another passage of a selected document.
+			// Avoid expanding unrelated records after all document slots are full.
+			if len(results) >= limit && !slices.ContainsFunc(results, func(result answerItem) bool {
+				return result.ID == entry.item.ID && result.Version == entry.item.Version
+			}) {
+				continue
+			}
 			items := []answerItem{entry.item}
 			// The dossier itself is the relevant document without a candidate.
 			// Candidate-specific rows require the dossier's editorial attribution.
@@ -384,12 +519,6 @@ func (index *retrievalIndex) findWithSelectors(queries []retrievalQuery, exact f
 					})
 				}
 				add(item, limit)
-				if len(results) == limit {
-					break
-				}
-			}
-			if len(results) == limit {
-				break
 			}
 		}
 	}
@@ -402,32 +531,50 @@ func mergeRetrievedFacts(target *answerItem, other answerItem) {
 		return
 	}
 	for _, fact := range other.Facts {
-		if len(target.Facts) == answerFactLimit || slices.Contains(target.Facts, fact) {
+		if len(target.Facts) == answerFactLimit {
 			continue
 		}
-		url := answerFactURL(fact, other.Sources)
-		if url == "" {
+		source, _ := answerFactReference(fact, other.Sources)
+		if source.URL == "" || fact.SourceStatus != "" {
 			continue
 		}
-		for _, source := range other.Sources {
-			if source.ID == fact.SourceID && source.URL == url {
-				target.Sources = slices.Clone(target.Sources)
-				target.addSource(source)
-				if answerFactURL(fact, target.Sources) == url {
-					target.Facts = append(slices.Clone(target.Facts), fact)
-				}
-				break
+		// Once resolved, later sources at other locators cannot change the
+		// reference. Exact support must fit the legacy source budget as well.
+		fact.SourcePassage = source.Passage
+		for i := range target.Facts {
+			previous := &target.Facts[i]
+			if previous.SourceID == source.ID && previous.URLSource == source.URL && previous.SourcePassage == "" {
+				support, _ := answerFactReference(*previous, target.Sources)
+				previous.SourcePassage = support.Passage
 			}
+		}
+		if slices.Contains(target.Facts, fact) {
+			continue
+		}
+		target.Sources = slices.Clone(target.Sources)
+		target.addSource(source)
+		if support, _ := answerFactReference(fact, target.Sources); sameAnswerSource(support, source) {
+			target.Facts = append(slices.Clone(target.Facts), fact)
 		}
 	}
 }
 
 func (q retrievalQuery) matchesFactDate(item answerItem, fact answerFact) bool {
 	for _, date := range q.dates {
-		if !strings.Contains(fact.Period, date) && fact.Value != date &&
-			(fact.Period != "" || item.Date != date || item.Kind == "consultation") {
+		if !dayOK(date) {
 			return false
 		}
+		if fact.Value == date {
+			continue
+		}
+		if fact.Period != "" {
+			if days, ok := documentedFactDays(fact.Period); ok && days.contains(date) {
+				continue
+			}
+		} else if item.Date == date && item.Kind != "consultation" {
+			continue
+		}
+		return false
 	}
 	return true
 }
@@ -488,6 +635,10 @@ func (entry retrievalItem) matchesPeople(people []candidate) bool {
 }
 
 func (c *snapshot) recoverDocumentaryPieces(result *documentaryAnswer, question string, people []candidate) error {
+	return c.recoverDocumentaryPiecesContext(context.Background(), result, question, people)
+}
+
+func (c *snapshot) recoverDocumentaryPiecesContext(ctx context.Context, result *documentaryAnswer, question string, people []candidate) error {
 	if len(result.Results) != 0 || result.Absence != nil || result.specificScope {
 		return nil
 	}
@@ -527,7 +678,7 @@ func (c *snapshot) recoverDocumentaryPieces(result *documentaryAnswer, question 
 			queries[i].collection = "verifications"
 		}
 	}
-	items, err := c.retrieval.find(c, queries)
+	items, err := c.retrieval.findContext(ctx, c, queries)
 	if err != nil {
 		return err
 	}

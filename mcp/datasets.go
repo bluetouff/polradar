@@ -73,7 +73,7 @@ type pollComparisonMethod struct {
 }
 
 func pollDate(r record, date string) bool {
-	return r.str("fieldworkStart") == date || r.str("fieldworkEnd") == date || r.str("published") == date
+	return (pollDateConstraint{date, pollDateUnqualified}).matches(r)
 }
 
 func (c *snapshot) publicData(a dataArgs) (any, bool, error) {

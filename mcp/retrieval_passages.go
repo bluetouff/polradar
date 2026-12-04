@@ -15,10 +15,12 @@ import (
 
 // An excerpt and its attribution travel together, including in compact answers.
 type documentPassage struct {
+	ID         string       `json:"id,omitempty"`
 	Nature     string       `json:"nature"`
 	Text       string       `json:"texte"`
 	Source     answerSource `json:"source"`
 	References []answerLink `json:"references,omitempty"`
+	ClaimIDs   []string     `json:"affirmationsAuMemeRepere,omitempty"`
 }
 
 func passageFile(path, want string, limit int64) ([]byte, error) {

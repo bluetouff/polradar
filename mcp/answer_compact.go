@@ -21,7 +21,8 @@ func uniqueAnswerEntries[T comparable](entries []T) []T {
 
 func compactDocumentaryAnswer(answer documentaryAnswer) documentaryAnswer {
 	answer.Results = slices.Clone(answer.Results)
-	answer.Links = uniqueAnswerEntries(slices.Clone(answer.Links))
+	answer.Links = slices.Clone(answer.Links)
+	boundAnswerPassages(&answer, answerShortSupplementBytes, answerShortSupplementTotalBytes)
 	for i := range answer.Results {
 		item := &answer.Results[i]
 		if item.Summary == item.Title {
@@ -37,10 +38,13 @@ func compactDocumentaryAnswer(answer documentaryAnswer) documentaryAnswer {
 		sources := []answerSource{item.Sources[0]}
 		for _, source := range item.Sources[1:] {
 			if slices.ContainsFunc(item.Facts, func(fact answerFact) bool {
+				if fact.SourceID != source.ID || fact.SourcePassage != "" && fact.SourcePassage != source.Passage {
+					return false
+				}
 				if fact.URLSource != "" {
 					return fact.URLSource == source.URL
 				}
-				return fact.SourceID == source.ID
+				return true
 			}) {
 				sources = append(sources, source)
 			}

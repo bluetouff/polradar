@@ -5,6 +5,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 	"time"
@@ -52,28 +53,106 @@ func TestEconomicScenarioValidationAndOlderEdition(t *testing.T) {
 	}
 }
 
-func TestScenarioQuantityAndBirths(t *testing.T) {
+func TestScenarioQuantity(t *testing.T) {
 	for _, test := range []struct {
 		question string
-		got      *int64
+		unit     *regexp.Regexp
+		cents    bool
+		state    scenarioQuantityState
 		want     int64
 	}{
-		{"CSG à 2 000 euros bruts", scenarioQuantity("CSG à 2 000 euros bruts", scenarioGross, true), 200000},
-		{"CSG à 2 000,00 € brut", scenarioQuantity("CSG à 2 000,00 € brut", scenarioGross, true), 200000},
-		{"2 200 kWh", scenarioQuantity("2 200 kWh", scenarioKWh, false), 2200},
-		{"0 %", scenarioQuantity("0 %", scenarioPercent, false), 0},
+		{"Consommation annuelle en kWh", scenarioKWh, false, scenarioQuantityAbsent, 0},
+		{"2200 kWh", scenarioKWh, false, scenarioQuantityValid, 2200},
+		{"2 200 kWh", scenarioKWh, false, scenarioQuantityValid, 2200},
+		{"2\u00a0200 kWh", scenarioKWh, false, scenarioQuantityValid, 2200},
+		{"2\u202f200 kWh", scenarioKWh, false, scenarioQuantityValid, 2200},
+		{"6 kVA, 2200 kWh", scenarioKWh, false, scenarioQuantityValid, 2200},
+		{"1 000 000 kWh", scenarioKWh, false, scenarioQuantityValid, 1000000},
+		{"2 20 kWh", scenarioKWh, false, scenarioQuantityInvalid, 0},
+		{"1 00 kWh", scenarioKWh, false, scenarioQuantityInvalid, 0},
+		{"2  200 kWh", scenarioKWh, false, scenarioQuantityInvalid, 0},
+		{"2'200 kWh", scenarioKWh, false, scenarioQuantityInvalid, 0},
+		{"2’200 kWh", scenarioKWh, false, scenarioQuantityInvalid, 0},
+		{"2\u200b200 kWh", scenarioKWh, false, scenarioQuantityInvalid, 0},
+		{"2:200 kWh", scenarioKWh, false, scenarioQuantityInvalid, 0},
+		{"2e3 kWh", scenarioKWh, false, scenarioQuantityInvalid, 0},
+		{"2e 3 kWh", scenarioKWh, false, scenarioQuantityInvalid, 0},
+		{"2.200 kWh", scenarioKWh, false, scenarioQuantityAmbiguous, 0},
+		{"2,200 kWh", scenarioKWh, false, scenarioQuantityAmbiguous, 0},
+		{"-2200 kWh", scenarioKWh, false, scenarioQuantityOutside, 0},
+		{"−2 200 kWh", scenarioKWh, false, scenarioQuantityOutside, 0},
+		{"2 200,50 kWh", scenarioKWh, false, scenarioQuantityInvalid, 0},
+		{"2200.0 kWh", scenarioKWh, false, scenarioQuantityInvalid, 0},
+		{"100 kWh et 200 kWh", scenarioKWh, false, scenarioQuantityAmbiguous, 0},
+		{"100 ou 200 kWh", scenarioKWh, false, scenarioQuantityAmbiguous, 0},
+		{"100 à 200 kWh", scenarioKWh, false, scenarioQuantityAmbiguous, 0},
+		{"2200 kWh et 2\u202f200 kWh", scenarioKWh, false, scenarioQuantityValid, 2200},
+		{"2200 kWh et 2 20 kWh", scenarioKWh, false, scenarioQuantityInvalid, 0},
+		{"1000001 kWh", scenarioKWh, false, scenarioQuantityOutside, 0},
+		{"999999999999999999999999999 kWh", scenarioKWh, false, scenarioQuantityOutside, 0},
+		{"0 kWh", scenarioKWh, false, scenarioQuantityValid, 0},
+		{"2 MWh", scenarioKWh, false, scenarioQuantityAbsent, 0},
+		{"0 %", scenarioPercent, false, scenarioQuantityValid, 0},
+		{"50 pour cent", scenarioPercent, false, scenarioQuantityValid, 50},
+		{"6.5 kVA", scenarioKVA, false, scenarioQuantityInvalid, 0},
+		{"2\u202f000 euros bruts", scenarioGross, true, scenarioQuantityValid, 200000},
+		{"2 000,00 € brut", scenarioGross, true, scenarioQuantityValid, 200000},
+		{"3 500,50 € bruts", scenarioGross, true, scenarioQuantityValid, 350050},
+		{"3 500.5 € bruts", scenarioGross, true, scenarioQuantityValid, 350050},
+		{"3 500 € bruts et 50 centimes", scenarioGross, true, scenarioQuantityValid, 350050},
+		{"3 500 euros et 05 centimes bruts", scenarioEuro, true, scenarioQuantityValid, 350005},
+		{"3 500 euros et 100 centimes bruts", scenarioEuro, true, scenarioQuantityInvalid, 0},
+		{"3 500 euros et 1 00 centimes bruts", scenarioEuro, true, scenarioQuantityInvalid, 0},
+		{"3 500 euros et 5°0 centimes bruts", scenarioEuro, true, scenarioQuantityInvalid, 0},
+		{"3 500,50 € bruts et 50 centimes", scenarioGross, true, scenarioQuantityInvalid, 0},
+		{"3 50 € bruts", scenarioGross, true, scenarioQuantityInvalid, 0},
+		{"2,000.00 € bruts", scenarioGross, true, scenarioQuantityInvalid, 0},
+		{"92233720368547759 € bruts", scenarioGross, true, scenarioQuantityOutside, 0},
 	} {
-		if test.got == nil || *test.got != test.want {
-			t.Errorf("lecture de %q : got %v, want %d", test.question, test.got, test.want)
-		}
+		t.Run(test.question, func(t *testing.T) {
+			got := scenarioQuantity(test.question, test.unit, test.cents)
+			if got.state != test.state || got.value != test.want ||
+				(got.valuePtr() != nil) != (test.state == scenarioQuantityValid) {
+				t.Fatalf("lecture : %+v, état %v / valeur %d attendus", got, test.state, test.want)
+			}
+		})
 	}
-	for _, invalid := range []string{"-2 200 kWh", "−2 200 kWh", "2 200,50 kWh", "100 kWh et 200 kWh"} {
-		if got := scenarioQuantity(invalid, scenarioKWh, false); got != nil {
-			t.Errorf("quantité ambiguë acceptée : %s = %d", invalid, *got)
-		}
-	}
+}
+
+func TestScenarioBirths(t *testing.T) {
 	if got := strings.Join(scenarioBirths("age legal deux salaries nes en mars et avril 1965"), ","); got != "1965-03,1965-04" {
 		t.Fatal(got)
+	}
+}
+
+func TestInvalidScenarioQuantitiesDoNotReachCalculation(t *testing.T) {
+	c := &snapshot{}
+	const electricity = "Simule l’électricité avec un contrat de 6 kVA et 50 % de transmission pour "
+	for _, trial := range []struct{ query, state, reason string }{
+		{electricity + "2 20 kWh.", "partiel", "quantite_invalide"},
+		{electricity + "2'200 kWh.", "partiel", "quantite_invalide"},
+		{electricity + "2.200 kWh.", "ambigu", "quantite_a_preciser"},
+		{electricity + "2200 ou 4200 kWh.", "ambigu", "quantite_a_preciser"},
+		{electricity + "−2200 kWh.", "hors-perimetre", "hypotheses_hors_plage"},
+		{electricity + "1 000 001 kWh.", "hors-perimetre", "hypotheses_hors_plage"},
+		{electricity + "2 MWh.", "hors-perimetre", "unite_incompatible"},
+		{"Simule l’électricité avec 7 kVA, 2 200 kWh et 50 % de transmission.", "hors-perimetre", "hypotheses_hors_plage"},
+		{"Simule l’électricité avec 6 kVA, 2 200 kWh et 101 % de transmission.", "hors-perimetre", "hypotheses_hors_plage"},
+		{electricity + "2 200 kWh par an et 2 200 kWh par mois.", "partiel", "periode_incompatible"},
+		{electricity + "2 200 kWh sur trois ans.", "partiel", "periode_incompatible"},
+		{"Simule la CSG pour 2 00 € bruts ou 2 000 euros mensuels.", "partiel", "quantite_invalide"},
+		{"Simule la CSG pour un salaire brut mensuel de 2 00 euros.", "partiel", "quantite_invalide"},
+		{"Simule la CSG pour un salaire brut de 2 000 € par an.", "partiel", "periode_incompatible"},
+		{"Simule la CSG pour 2 000 dollars bruts.", "hors-perimetre", "unite_incompatible"},
+		{"Simule la CSG pour un salaire mensuel brut de $2 000.", "hors-perimetre", "unite_incompatible"},
+		{"Simule la CSG pour 3 500,50 € bruts mensuels.", "hors-perimetre", "hypotheses_hors_plage"},
+	} {
+		t.Run(trial.query, func(t *testing.T) {
+			result, handled, err := c.answerEconomicScenario(answerArgs{Question: trial.query}, normalize(trial.query))
+			if err != nil || !handled || result.State != trial.state || result.Reason != trial.reason || len(result.Results) != 0 {
+				t.Fatalf("réponse : %q / %q, %d résultats, traitée=%t, erreur=%v", result.State, result.Reason, len(result.Results), handled, err)
+			}
+		})
 	}
 }
 
@@ -171,6 +250,17 @@ func TestPublishedEconomicScenarios(t *testing.T) {
 		}
 	}
 	h := handler(data, openUsage(t.TempDir(), time.Now()))
+	for _, trial := range []struct{ query, state, reason string }{
+		{"Simule l’électricité avec 2 20 kWh, 6 kVA et 50 % de transmission.", "partiel", "quantite_invalide"},
+		{"Simule la CSG pour 2.000 euros bruts.", "ambigu", "quantite_a_preciser"},
+		{"Simule l’électricité avec 2200 kWh, 6 kVA et sans précision de transmission.", "partiel", "hypotheses_a_preciser"},
+	} {
+		out := answerThroughTransports(t, h, trial.query, c.commit)
+		if !out.Empty {
+			t.Errorf("Un paramètre non résolu ne doit pas produire de calcul : %s", trial.query)
+		}
+		expectComparisonFields(t, out.Data, map[string]any{"/etat": trial.state, "/motif": trial.reason})
+	}
 	response := runTool(h, scenarioTool, map[string]any{
 		"scenario": "electricite", "puissanceKva": 6, "consommationKwh": 2200,
 		"transmissionPourcent": 50, "expectedRevision": c.commit,
