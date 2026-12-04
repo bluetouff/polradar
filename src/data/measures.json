@@ -230327,6 +230327,39 @@
     "checked": "2026-11-28"
   },
   {
+    "id": "melenchon-plan-plafonner-prix-carburants-pompe",
+    "candidate": "melenchon",
+    "theme": "climat",
+    "parentId": "melenchon-climat",
+    "revision": 1,
+    "title": "Plafonner le prix des carburants à 1,70 € le litre dans un premier temps",
+    "description": "Le plan de Jean-Luc Mélenchon propose de plafonner le prix des carburants à la pompe pour revenir dans un premier temps à 1,70 € par litre. Il prévoit aussi de limiter les marges des raffineurs.",
+    "beneficiaries": "Usagers des carburants à la pompe.",
+    "timing": "Première étape du plan pour abolir la pauvreté. Durée à préciser.",
+    "financing": null,
+    "metrics": [
+      {
+        "key": "plafond-prix-litre",
+        "label": "Plafond du prix à la pompe par litre",
+        "value": 1.7,
+        "unit": "€/L",
+        "condition": "Première étape du plan.",
+        "sourceId": "lfi-pauvrete-pdf"
+      }
+    ],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "lfi-pauvrete-pdf",
+        "locator": "Page 16 du PDF, § 1, avant-dernier point de la liste des mesures structurelles.",
+        "fragment": "page=16"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Campagne Mélenchon 2027 · Plan pour abolir la pauvreté",
+    "checked": "2026-12-04"
+  },
+  {
     "id": "melenchon-plan-creer-stocks-tampons-matieres-premieres-alimentaires",
     "candidate": "melenchon",
     "theme": "climat",
@@ -244430,15 +244463,28 @@
     "candidate": "roussel",
     "theme": "climat",
     "parentId": "roussel-climat",
-    "revision": 1,
-    "title": "Bloquer le prix des carburants à 1,60 € le litre",
-    "description": "Le PCF attribue cette proposition à son candidat lors de sa campagne de l’automne 2026. Le communiqué du 18 octobre réitère le montant. Les deux textes ne donnent pas de prix différent selon le carburant.",
-    "beneficiaries": null,
+    "revision": 2,
+    "title": "Plafonner le gazole et le sans-plomb à 1,60 € le litre",
+    "description": "Fabien Roussel propose de plafonner le prix à la pompe du gazole et de l’essence sans plomb à 1,60 € par litre. Son site de campagne prévoit d’agir sur les prix et les marges des raffineurs.",
+    "beneficiaries": "Usagers du gazole et de l’essence sans plomb.",
     "timing": null,
     "financing": null,
-    "metrics": [],
+    "metrics": [
+      {
+        "key": "plafond-prix-litre",
+        "label": "Plafond du prix à la pompe par litre",
+        "value": 1.6,
+        "unit": "€/L",
+        "condition": "Gazole et essence sans plomb.",
+        "sourceId": "roussel-campagne-plafond-carburants"
+      }
+    ],
     "amounts": [],
     "sourceRefs": [
+      {
+        "sourceId": "roussel-campagne-plafond-carburants",
+        "locator": "Première phrase pour le montant et les carburants concernés. Troisième paragraphe pour le levier sur les marges des raffineurs."
+      },
       {
         "sourceId": "pcf-carburants-campagne-septembre-2026",
         "locator": "Premier et troisième paragraphes, dont celui commençant « C’est auprès de cette population ».",
@@ -244451,7 +244497,7 @@
     ],
     "scope": "campagne",
     "edition": "Campagne de Fabien Roussel · automne 2026",
-    "checked": "2026-11-28"
+    "checked": "2026-12-04"
   },
   {
     "id": "roussel-refuser-hausse-defense-7-milliards-plf2027",

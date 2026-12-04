@@ -1,5 +1,8 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import EverydayCoverage from '../../../components/EverydayCoverage.astro';
+import EverydayMissingPositions from '../../../components/EverydayMissingPositions.astro';
+import { everydayCoverageById } from '../../../lib/everyday-data';
 import EconomicScenario from '../../../components/EconomicScenario.astro';
 import SimulatorProposals from '../../../components/SimulatorProposals.astro';
 import { sourceById } from '../../../lib/data';
@@ -12,6 +15,7 @@ import {
   electricitySources,
 } from '../../../lib/electricity-tax.mjs';
 
+const coverage = everydayCoverageById.get('electricite')!;
 const sample = electricityProfiles[0];
 const initialTransmission = 50;
 const result = electricityComparison(
@@ -49,12 +53,19 @@ const maxGain = Math.max(
       <span>Consommation seule · Tarif du 1ᵉʳ août 2026</span>
     </Fragment>
 
+    <EverydayCoverage
+      {coverage}
+      positionsHref="#prix-electricite-propositions"
+      calculationHref="#volume-title"
+    />
     <section
       class="scenario-columns electric-lab"
       aria-labelledby="volume-title"
     >
       <div class="scenario-controls inputs">
-        <h2 id="volume-title">Votre consommation annuelle</h2>
+        <h2 id="volume-title" tabindex="-1">
+          Votre consommation annuelle
+        </h2>
         <p>
           Sur votre facture, relevez la puissance du contrat et les kWh
           consommés sur douze mois.
@@ -250,19 +261,10 @@ const maxGain = Math.max(
     </p>
     <SimulatorProposals
       id="prix-electricite-propositions"
-      heading="Autres propositions sur le prix de l’électricité"
-      positions={[
-        { measure: 'attal-stabilite-prix-electricite' },
-        { measure: 'dupont-aignan-climat-electricite' },
-        { measure: 'glucksmann-climat-prix-electricite' },
-        { measure: 'lepen-renegocier-prix-electricite-europe' },
-        { measure: 'ps-climat-tarifs-reglementes' },
-        {
-          measure:
-            'retailleau-stabiliser-le-prix-de-lelectricite-par-un-contrat-a-double-sens',
-        },
-      ]}
+      heading="Propositions sur le prix de l’électricité"
+      positions={coverage.positions}
     />
+    <EverydayMissingPositions {coverage} />
     <section class="scenario-figure methods" aria-labelledby="calculation">
       <h2 id="calculation">Comment lire les écarts</h2>
       <p>

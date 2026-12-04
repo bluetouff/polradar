@@ -10,6 +10,10 @@ test('les quatorze outils sont accessibles depuis Mon quotidien sur mobile', asy
   ).toBeVisible();
   const tools = page.locator('[data-simulator-card]');
   await expect(tools).toHaveCount(14);
+  const coverage = tools.locator('.daily-tool-coverage');
+  await expect(coverage).toHaveCount(14);
+  await expect(coverage.first()).toContainText('candidatures documentées');
+  await expect(tools.locator('meter')).toHaveCount(14);
   const destinations = await tools.evaluateAll((links) =>
     links.map((link) => link.getAttribute('href')),
   );
@@ -29,7 +33,7 @@ test('les quatorze outils sont accessibles depuis Mon quotidien sur mobile', asy
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/economie\/simulateurs\/successions\/$/);
   await expect(
-    page.getByRole('heading', { name: 'Droits de succession' }),
+    page.getByRole('heading', { name: 'Droits de succession', level: 1 }),
   ).toBeVisible();
   const share = page.getByRole('textbox', { name: /Part nette reçue/ });
   await expect(share).toBeVisible();
@@ -73,7 +77,20 @@ test('un calcul et ses sources restent lisibles sans JavaScript', async ({
     const page = await context.newPage();
     await page.goto('/economie/simulateurs/carburants/');
     await expect(page.locator('[data-household]')).toBeHidden();
-    await expect(page.locator('[data-simulator-row]')).toHaveCount(5);
+    const rows = page.locator('[data-simulator-row]');
+    await expect(rows).toHaveCount(7);
+    await expect(
+      rows
+        .filter({ has: page.getByRole('heading', { name: 'Fabien Roussel' }) })
+        .locator('[data-simulator-amount]'),
+    ).toHaveText(/^\s*64\s*€\s*$/);
+    await expect(
+      rows
+        .filter({
+          has: page.getByRole('heading', { name: 'Jean-Luc Mélenchon' }),
+        })
+        .locator('[data-simulator-amount]'),
+    ).toHaveText(/^\s*68\s*€\s*$/);
     await expect(page.locator('[data-simulator-amount]').first()).toHaveText(
       /78,06/,
     );
@@ -84,6 +101,11 @@ test('un calcul et ses sources restent lisibles sans JavaScript', async ({
       'href',
       /#page=6$/,
     );
+    const registry = page.locator('[data-simulator-proposals]');
+    await expect(registry.locator('[data-proposal-filter]')).toBeHidden();
+    await expect(
+      registry.locator('a[href="/mesures/zemmour-taxes-carburants/"]'),
+    ).toBeVisible();
   } finally {
     await context.close();
   }
@@ -152,17 +174,18 @@ test('le temps de travail distingue les durées générales et les propositions 
   ).toBeVisible();
   await expect(calculated.getByText('32 heures')).toHaveCount(0);
 
-  await page
-    .getByRole('link', { name: /autres propositions documentées/ })
-    .click();
+  await page.getByRole('link', { name: /^Lire les \d+ propositions/ }).click();
+  await expect(page).toHaveURL(/#propositions-associees$/);
   const positions = page.getByRole('region', {
-    name: 'Durées ciblées et autres propositions',
+    name: 'Propositions des candidats et des partis',
   });
   await expect(
     positions.getByRole('heading', { name: 'Jean-Luc Mélenchon' }),
   ).toBeVisible();
   await expect(
-    positions.getByText(/32 heures pour les métiers pénibles ou de nuit/),
+    positions.getByText(
+      /35 heures comme durée légale générale, 32 heures pour les métiers pénibles ou de nuit/,
+    ),
   ).toBeVisible();
   await expect(
     positions.getByRole('heading', { name: 'Édouard Philippe' }),
@@ -178,6 +201,99 @@ test('le temps de travail distingue les durées générales et les propositions 
     'href',
     '/mesures/attal-semaine-quatre-jours-heures-mensuelles/',
   );
+});
+
+test('le registre se filtre par attribution et reste utilisable au clavier sur mobile', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto(
+    '/economie/simulateurs/temps-de-travail/#propositions-associees',
+  );
+  const registry = page.locator('[data-simulator-proposals]');
+  const filter = registry.getByLabel('Filtrer par attribution');
+  const allPositions = registry.locator('[data-simulator-position]');
+  const groups = registry.locator('[data-proposal-group]');
+  const count = registry.locator('[data-proposal-count]');
+  const total = await allPositions.count();
+  await expect(count).toHaveText(`${total} propositions`);
+  const firstLink = registry.getByRole('link').first();
+  await filter.focus();
+  await page.keyboard.press('Tab');
+  await expect(firstLink).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(filter).toBeFocused();
+
+  await filter.selectOption({ label: 'Gilles Platret' });
+  const visible = registry.locator('[data-proposal-group]:visible');
+  await expect(visible).toHaveCount(1);
+  await expect(
+    visible.getByRole('heading', { name: 'Gilles Platret' }),
+  ).toBeVisible();
+  const proposal = visible.locator('[data-simulator-position]').filter({
+    has: page.locator('a[href="/mesures/platret-retour-39-heures/"]'),
+  });
+  await expect(
+    proposal.getByText('Dans les résultats', { exact: true }),
+  ).toBeVisible();
+  const filtered = await visible.locator('[data-simulator-position]').count();
+  await expect(count).toHaveText(
+    filtered === 1 ? '1 proposition' : `${filtered} propositions`,
+  );
+  await expect(allPositions).toHaveCount(total);
+  await filter.selectOption('');
+  await expect(visible).toHaveCount(await groups.count());
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(320);
+});
+
+test('les outils CSG, électricité et retraite ouvrent leurs propositions depuis Mon quotidien', async ({
+  page,
+}) => {
+  const tools = [
+    {
+      id: 'csg',
+      href: '/economie/scenarios/csg/#propositions-csg',
+      url: /\/economie\/scenarios\/csg\/#propositions-csg$/,
+      measure: 'attal-csg-salaires',
+    },
+    {
+      id: 'electricite',
+      href: '#prix-electricite-propositions',
+      url: /\/economie\/simulateurs\/electricite\/#prix-electricite-propositions$/,
+      measure: 'lepen-renegocier-prix-electricite-europe',
+    },
+    {
+      id: 'retraite',
+      href: '/comparer/retraites/#autres-propositions-retraites',
+      url: /\/comparer\/retraites\/#autres-propositions-retraites$/,
+      measure: 'lisnard-age-legal-65-ans-43-ans-et-demi-cotisation',
+    },
+  ];
+  for (const { id, href, url, measure } of tools) {
+    await test.step(id, async () => {
+      await page.goto('/economie/simulateurs/');
+      await page.locator(`[data-simulator-card="${id}"]`).click();
+      await page
+        .getByRole('link', { name: /^Lire les \d+ propositions/ })
+        .and(page.locator(`[href="${href}"]`))
+        .click();
+      await expect(page).toHaveURL(url);
+      const registry = page.locator('[data-simulator-proposals]');
+      await expect(
+        registry.locator(`a[href="/mesures/${measure}/"]`),
+      ).toBeVisible();
+      if (id === 'csg') {
+        const proposal = registry.locator('[data-simulator-position]').filter({
+          has: page.locator(
+            'a[href="/mesures/bouamrane-baisser-csg-jusquau-salaire-median/"]',
+          ),
+        });
+        await expect(proposal.getByText('Candidature retirée')).toBeVisible();
+      }
+    });
+  }
 });
 
 test('le thème expression montre le statut et le passage officiel du DSA', async ({

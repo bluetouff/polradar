@@ -1,0 +1,95 @@
+---
+import type { EverydayCoverage } from '../lib/everyday-data';
+
+interface Props {
+  coverage: EverydayCoverage;
+  positionsHref: string;
+  calculationHref?: string;
+}
+
+const { coverage, positionsHref, calculationHref } = Astro.props;
+const { documented, total, collectives, calculated } = coverage;
+---
+
+<aside class="everyday-coverage" aria-label="Propositions documentées">
+  <dl>
+    <div>
+      <dt>Candidatures documentées</dt>
+      <dd>
+        <strong>{documented}</strong> sur {total} suivies
+      </dd>
+    </div>
+    {collectives > 0 && (
+      <div>
+        <dt>Attributions collectives</dt>
+        <dd>
+          <strong>{collectives}</strong>
+        </dd>
+      </div>
+    )}
+    <div>
+      <dt>Propositions testées ici</dt>
+      <dd>
+        <strong>{calculated}</strong>
+      </dd>
+    </div>
+  </dl>
+  <div class="coverage-actions">
+    <a class="button" href={positionsHref}>
+      Lire les {coverage.positions.length} propositions ↓
+    </a>
+    {calculationHref && (
+      <a class="button" href={calculationHref}>
+        Faire le calcul
+      </a>
+    )}
+  </div>
+</aside>
+
+<style>
+  .everyday-coverage {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-block: 0 1.25rem;
+    padding: 0.8rem clamp(0.75rem, 2.8vw, 1.35rem);
+    border: 1px solid #aebfc0;
+    border-radius: var(--surface-radius);
+    background: linear-gradient(115deg, #f8fcfb, #e1efec);
+    color: #172f39;
+  }
+  .everyday-coverage dl,
+  .coverage-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.2rem;
+    margin: 0;
+  }
+  .everyday-coverage dt {
+    font-size: 0.78rem;
+    font-weight: 650;
+    line-height: 1.35;
+  }
+  .everyday-coverage dd {
+    margin: 0;
+    font-size: 0.88rem;
+  }
+  .everyday-coverage dd strong {
+    color: #215959;
+    font-size: 1.3rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .coverage-actions .button {
+    background: #193b47;
+    border-color: #193b47;
+    color: #fff;
+    font-size: 0.87rem;
+  }
+  .coverage-actions .button + .button {
+    background: #f7fcfb;
+    color: #193b47;
+  }
+</style>

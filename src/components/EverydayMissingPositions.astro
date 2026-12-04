@@ -1,0 +1,53 @@
+---
+import type { EverydayCoverage } from '../lib/everyday-data';
+
+interface Props {
+  coverage: EverydayCoverage;
+}
+const { unlinked } = Astro.props.coverage;
+---
+
+{unlinked.length > 0 && (
+  <details class="unlinked-positions">
+    <summary>
+      {unlinked.length} candidatures sans position individuelle reliée
+    </summary>
+    <p>
+      Cette liste décrit les sources reliées à ce sujet dans Polradar. D’autres
+      déclarations peuvent exister.
+    </p>
+    <ul>
+      {unlinked.map(({ id, name }) => (
+        <li>
+          <a href={'/candidats/' + id + '/'}>{name}</a>
+        </li>
+      ))}
+    </ul>
+  </details>
+)}
+
+<style>
+  .unlinked-positions {
+    padding: 0.65rem 0.9rem;
+    margin-block: 0.7rem 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--surface-radius);
+    background: var(--sheet);
+  }
+  .unlinked-positions summary {
+    padding-block: 0.42rem;
+    cursor: pointer;
+    font-weight: 650;
+  }
+  .unlinked-positions p {
+    margin-block: 0.45rem;
+    color: var(--muted);
+  }
+  .unlinked-positions ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 0.45rem 1.6rem;
+    margin-block: 0.8rem;
+    padding-inline-start: 1.1rem;
+  }
+</style>

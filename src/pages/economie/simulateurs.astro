@@ -1,14 +1,25 @@
 ---
 import Base from '../../layouts/Base.astro';
+import EverydayCoverage from '../../components/EverydayCoverage.astro';
+import { everydayCoverageById } from '../../lib/everyday-data';
 import SalaryCalculator from '../../components/SalaryCalculator.astro';
 import Icon from '../../components/Icon.astro';
 import comparison from '../../data/retirement-comparison.json';
-import { retirementUrl } from '../../lib/retirement-comparison.mjs';
+import {
+  retirementPath,
+  retirementUrl,
+} from '../../lib/retirement-comparison.mjs';
 import { economicScenariosPath } from '../../lib/economic-scenarios';
 import {
   everydayToolGroups,
   everydayTools,
 } from '../../lib/everyday-tools.mjs';
+
+const linkedMeasures = new Set(
+  [...everydayCoverageById.values()].flatMap(({ positions }) =>
+    positions.map(({ measure }) => measure),
+  ),
+).size;
 ---
 
 <Base
@@ -28,8 +39,12 @@ import {
         <h1>Mon quotidien</h1>
       </div>
       <p>
-        {everydayTools.length} outils pour calculer vos revenus, vos dépenses et
-        vos droits, et retrouver les propositions qui les concernent.
+        Calculez vos revenus, vos dépenses et vos droits, puis retrouvez les
+        propositions qui les concernent.
+      </p>
+      <p class="daily-hero-context">
+        {everydayTools.length} outils · {linkedMeasures} fiches de propositions
+        reliées
       </p>
     </div>
     <nav aria-label="Catégories des simulateurs">
@@ -57,22 +72,35 @@ import {
           {panel.label}
         </h2>
         <div class="daily-tools">
-          {panel.tools.map((entry) => (
-            <a
-              class="daily-tool"
-              data-simulator-card={entry.id}
-              href={entry.href}
-            >
-              <span class="daily-icon" aria-hidden="true">
-                <Icon name={entry.icon} />
-              </span>
-              <span class="daily-tool-text">
-                <strong>{entry.title}</strong>
-                <span>{entry.summary}</span>
-              </span>
-              <Icon name="arrow" />
-            </a>
-          ))}
+          {panel.tools.map((entry) => {
+            const coverage = everydayCoverageById.get(entry.id)!;
+            return (
+              <a
+                class="daily-tool"
+                data-simulator-card={entry.id}
+                href={entry.href}
+              >
+                <span class="daily-icon" aria-hidden="true">
+                  <Icon name={entry.icon} />
+                </span>
+                <span class="daily-tool-text">
+                  <strong>{entry.title}</strong>
+                  <span>{entry.summary}</span>
+                  <span class="daily-tool-coverage">
+                    {coverage.documented} sur {coverage.total} candidatures
+                    documentées
+                  </span>
+                  <meter
+                    aria-hidden="true"
+                    value={coverage.documented}
+                    min={0}
+                    max={coverage.total}
+                  />
+                </span>
+                <Icon name="arrow" />
+              </a>
+            );
+          })}
         </div>
       </section>
     ))}
@@ -83,6 +111,11 @@ import {
   </p>
 
   <SalaryCalculator />
+  <EverydayCoverage
+    coverage={everydayCoverageById.get('csg')!}
+    positionsHref="/economie/scenarios/csg/#propositions-csg"
+    calculationHref="/economie/scenarios/csg/#csg-scenario-choice"
+  />
   <section class="panel daily-retirement" aria-labelledby="sim-retraite">
     <h2 id="sim-retraite" tabindex="-1">
       Retraite par génération
@@ -96,6 +129,10 @@ import {
         <a href={retirementUrl(c.id)}>{c.label}</a>
       ))}
     </nav>
+    <EverydayCoverage
+      coverage={everydayCoverageById.get('retraite')!}
+      positionsHref={retirementPath + '#autres-propositions-retraites'}
+    />
   </section>
 </Base>
 
@@ -273,6 +310,32 @@ import {
     font-size: 0.88rem;
     color: var(--muted);
   }
+  .daily-tool-text .daily-tool-coverage {
+    margin-block-start: 0.45rem;
+    color: var(--daily-accent);
+    font-size: 0.78rem;
+    font-weight: 680;
+    font-variant-numeric: tabular-nums;
+  }
+  .daily-tool meter {
+    appearance: none;
+    inline-size: 100%;
+    block-size: 0.3rem;
+    max-inline-size: 12rem;
+  }
+  .daily-tool meter::-webkit-meter-bar {
+    border: 0;
+    border-radius: 0.5rem;
+    background: var(--daily-tint);
+  }
+  .daily-tool meter::-webkit-meter-optimum-value {
+    border-radius: 0.5rem;
+    background: var(--daily-accent);
+  }
+  .daily-tool meter::-moz-meter-bar {
+    border-radius: 0.5rem;
+    background: var(--daily-accent);
+  }
   .daily-note {
     display: flex;
     align-items: center;
@@ -300,6 +363,27 @@ import {
     border: 1px solid #91aab3;
     border-radius: 0.35rem;
     background: #f4f8f8;
+  }
+  .daily-hero .daily-hero-context {
+    color: #bce3de;
+    font-size: 0.88rem;
+    font-weight: 690;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (min-width: 68rem) {
+    .daily-hero {
+      grid-template-columns: minmax(0, 1fr) minmax(20rem, 0.8fr);
+    }
+    .daily-hero nav {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.2rem 0.7rem;
+    }
+    .daily-hero nav a:first-child {
+      grid-column: 1 / -1;
+    }
+    .daily-group[data-group='revenus'] .daily-tools {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
   }
   @media (max-width: 900px) {
     .daily-tools {
