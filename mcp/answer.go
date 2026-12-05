@@ -46,7 +46,7 @@ type answerSource struct {
 type answerFact struct {
 	Label         string `json:"libelle"`
 	Value         string `json:"valeur"`
-	ValeurCitable string `json:"valeurCitable,omitempty" jsonschema:"Valeur et unité à reprendre avec les conditions du libellé et du contexte."`
+	ValeurCitable string `json:"valeurCitable,omitempty" jsonschema:"Valeur courte déjà formulée, avec l’unité lorsqu’elle est nécessaire. Pour un champ de valeur, recopier cette valeur telle quelle. Voir séparément le libellé, la période, la base et la condition."`
 	URLSource     string `json:"urlSource,omitempty" jsonschema:"URL du document qui étaye ce fait. Conserver le repère du passage."`
 	Unit          string `json:"unite,omitempty"`
 	Period        string `json:"periode,omitempty"`
@@ -436,7 +436,13 @@ func (c *snapshot) answerQuestionContext(ctx context.Context, a answerArgs, offs
 		if err != nil {
 			return nil, false, err
 		}
-		return finalizeAnswer(result, a.Format)
+		return c.finalizeScopedAnswer(result, a.Format)
+	}
+	if result, handled, err := c.scopedProgrammeParts(ctx, a); handled || err != nil {
+		if err != nil {
+			return nil, false, err
+		}
+		return c.finalizeScopedAnswer(result, a.Format)
 	}
 	text := normalize(a.Question)
 	if result, handled := c.answerDocumentDivergences(a, text); handled {
@@ -455,32 +461,26 @@ func (c *snapshot) answerQuestionContext(ctx context.Context, a answerArgs, offs
 			if err := c.answerLocatedPassages(ctx, &result, topic); err != nil {
 				return nil, false, err
 			}
-			return finalizeAnswer(result, a.Format)
+			return c.finalizeScopedAnswer(result, a.Format)
 		}
-	}
-	if result, handled, err := c.scopedProgrammeParts(ctx, a); handled || err != nil {
-		if err != nil {
-			return nil, false, err
-		}
-		return finalizeAnswer(result, a.Format)
 	}
 	if result, handled, err := c.answerAsOf(a, text); handled || err != nil {
 		if err != nil {
 			return nil, false, err
 		}
-		return finalizeAnswer(result, a.Format)
+		return c.finalizeScopedAnswer(result, a.Format)
 	}
 	if result, handled, err := c.answerBundle(a.Question); handled || err != nil {
 		if err != nil {
 			return nil, false, err
 		}
-		return finalizeAnswer(result, a.Format)
+		return c.finalizeScopedAnswer(result, a.Format)
 	}
 	if result, handled, err := c.answerEconomicScenario(a, text); handled || err != nil {
 		if err != nil {
 			return nil, false, err
 		}
-		return finalizeAnswer(result, a.Format)
+		return c.finalizeScopedAnswer(result, a.Format)
 	}
 	people, topic := c.answerCandidates(text)
 	ballot := strings.ToUpper(answerBallot.FindString(a.Question))
@@ -498,18 +498,24 @@ func (c *snapshot) answerQuestionContext(ctx context.Context, a answerArgs, offs
 				if err != nil {
 					return nil, false, err
 				}
-				return finalizeAnswer(answer, a.Format)
+				return c.finalizeScopedAnswer(answer, a.Format)
 			}
 			if answer, ok := c.archivedRemuneration(people[0], topic); ok {
-				return finalizeAnswer(answer, a.Format)
+				return c.finalizeScopedAnswer(answer, a.Format)
 			}
 			topic = c.editionStatus(topic)
 		} else if len(people) == 0 {
+			if answer, ok, err := c.answerWalletLaw(a.Question, topic); ok || err != nil {
+				if err != nil {
+					return nil, false, err
+				}
+				return c.finalizeScopedAnswer(answer, a.Format)
+			}
 			if answer, ok, err := c.lawTransition(a.Question, topic); ok || err != nil {
 				if err != nil {
 					return nil, false, err
 				}
-				return finalizeAnswer(answer, a.Format)
+				return c.finalizeScopedAnswer(answer, a.Format)
 			}
 		}
 	}
@@ -525,7 +531,7 @@ func (c *snapshot) answerQuestionContext(ctx context.Context, a answerArgs, offs
 	}
 	if len(people) == 0 && (intent == "proposition" || intent == "source") {
 		if result, documented := c.answerCurrentLaw(a.Question, text); documented {
-			return finalizeAnswer(result, a.Format)
+			return c.finalizeScopedAnswer(result, a.Format)
 		}
 	}
 	result := newDocumentaryAnswer(intent)
@@ -668,7 +674,7 @@ func (c *snapshot) answerQuestionContext(ctx context.Context, a answerArgs, offs
 	if err := c.answerLocatedPassages(ctx, &result, topic); err != nil {
 		return nil, false, err
 	}
-	return finalizeAnswer(result, a.Format)
+	return c.finalizeScopedAnswer(result, a.Format)
 }
 
 func finalizeAnswer(result documentaryAnswer, format string) (any, bool, error) {

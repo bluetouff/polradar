@@ -118,6 +118,19 @@ func archivedPayFactor(title string, ref reference) string {
 	return "3"
 }
 
+var wageFactorSubject = regexp.MustCompile(`(?i)^(?:payer|rémunérer) (?:double|triple) (.+)$`)
+
+func remunerationScope(m measure) string {
+	scope := m.Title
+	if match := wageFactorSubject.FindStringSubmatch(scope); match != nil {
+		scope = "La proposition vise " + match[1]
+	}
+	if m.Description == "" {
+		return scope
+	}
+	return strings.TrimRight(scope, " .") + ". " + m.Description
+}
+
 func (c *snapshot) archivedRemuneration(person candidate, topic string) (documentaryAnswer, bool) {
 	if !asksRetrievalArchive(topic) && !answerHas(topic, "archivee", "archivees", "archive", "archives") ||
 		!answerHas(topic, "multiplicateur", "facteur", "combien de fois", "coefficient") ||
@@ -135,7 +148,7 @@ func (c *snapshot) archivedRemuneration(person candidate, topic string) (documen
 		return documentaryAnswer{}, false
 	}
 	hit := c.measureAnswer(m)
-	hit.Facts = []answerFact{{Label: "Multiplicateur de rémunération", Value: value, Unit: "fois", Basis: m.Title, Condition: m.Description, SourceID: source.ID, SourcePassage: source.Passage, URLSource: source.URL}}
+	hit.Facts = []answerFact{{Label: "Multiplicateur de rémunération", Value: value, Unit: "fois", Condition: remunerationScope(m), SourceID: source.ID, SourcePassage: source.Passage, URLSource: source.URL}}
 	result := newDocumentaryAnswer("proposition")
 	result.Results = append(result.Results, hit)
 	result.Coverage.Scope = "Propositions archivées du dossier " + person.Name
@@ -143,11 +156,25 @@ func (c *snapshot) archivedRemuneration(person candidate, topic string) (documen
 	return result, true
 }
 
+// An edition pin and explicit inclusion of archives can apply to both parts
+// of a dossier. All other filters are handled by the normal scoped route.
+func (c *snapshot) permitsScopedProgrammeParts(f *answerConstraints) bool {
+	if f == nil {
+		return true
+	}
+	if f.Edition != "" && f.Edition != c.Meta.Edition || f.Archives != nil && !*f.Archives {
+		return false
+	}
+	filters := *f
+	filters.Archives = nil
+	return !filters.hasFilters()
+}
+
 // Keep separately named authors and the date of the edition in their own
 // clauses. Only a possessive can carry the first candidate into an archive.
 func (c *snapshot) scopedProgrammeParts(ctx context.Context, a answerArgs) (documentaryAnswer, bool, error) {
 	parts := strings.Split(strings.TrimSuffix(strings.TrimSpace(a.Question), "?"), "?")
-	if len(parts) != 2 || a.Constraints != nil {
+	if len(parts) != 2 || !c.permitsScopedProgrammeParts(a.Constraints) {
 		return documentaryAnswer{}, false, nil
 	}
 	first, second := strings.TrimSpace(parts[0]), strings.TrimSpace(parts[1])
@@ -173,6 +200,9 @@ func (c *snapshot) scopedProgrammeParts(ctx context.Context, a answerArgs) (docu
 		c.answerCandidateProfile(&left, people[0], status)
 		rightPeople = people
 	} else {
+		if a.Constraints != nil && a.Constraints.Archives != nil {
+			return documentaryAnswer{}, false, nil
+		}
 		q, ok := frontedCollectiveQuestion(tail)
 		if !ok || q.author == "" || q.subject == "" || c.collectiveProgrammeHasNamedCandidate(second) {
 			return documentaryAnswer{}, false, nil
@@ -219,6 +249,7 @@ func (c *snapshot) scopedProgrammeParts(ctx context.Context, a answerArgs) (docu
 		}
 	}
 	result := newDocumentaryAnswer("dossier")
+	result.Constraints = a.Constraints
 	result.Coverage.Limit = answerBundleItems
 	result.appendBundlePart(bundleClause{kind: left.Intent, people: people}, left)
 	result.appendBundlePart(bundleClause{kind: right.Intent, people: rightPeople}, right)
