@@ -55,6 +55,24 @@ class PublicEditionTests(unittest.TestCase):
                 self.assertIn('--max-time', curl.call_args.args[0])
                 self.assertEqual(curl.call_args.kwargs['timeout'], 7)
 
+    def test_public_marker_process_has_no_github_credential(self):
+        result = subprocess.CompletedProcess(['curl'], 0, stdout=json.dumps({
+            'sourceCommit': REVISION,
+        }).encode() + b'\n200')
+        with patch.dict(os.environ, {'POLRADAR_GITHUB_READ_TOKEN': 'fixture-read-only'}):
+            with patch.object(subprocess, 'run', return_value=result) as curl:
+                self.assertEqual(public['read_marker']()['sourceCommit'], REVISION)
+                self.assertNotIn('POLRADAR_GITHUB_READ_TOKEN', curl.call_args.kwargs['env'])
+
+    def test_rpc_error_message_keeps_only_a_bounded_numeric_code(self):
+        rpc = public['rpc']
+        for code, expected in [('Code tiers fictif', 'Erreur JSON-RPC'),
+                               (-32600, 'Erreur JSON-RPC -32600')]:
+            with patch.dict(rpc.__globals__, {'fetch': lambda *args: {'error': {'code': code}}}):
+                with self.assertRaises(ValueError) as failure:
+                    rpc('tools/list', {})
+                self.assertEqual(str(failure.exception), expected)
+
     def verify_bodies(self, bodies):
         def open_response(request, timeout):
             name = request.full_url.removeprefix(public['SITE'] + '/')
