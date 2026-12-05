@@ -1,7 +1,10 @@
 import importlib.util
+import json
+import sys
 import unittest
 from datetime import date
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 path = Path(__file__).resolve().parents[2] / "scripts/editorial-collect.py"
@@ -115,8 +118,6 @@ class EditorialCollection(unittest.TestCase):
                 )
 
     def test_announcement_requires_the_identified_performer(self):
-        import json
-
         today = date(2026, 11, 22)
         url = "https://campagne.example/meeting"
         obj = {
@@ -144,6 +145,8 @@ class EditorialCollection(unittest.TestCase):
             )[0]
 
         self.assertEqual(extract(obj)["event"]["performer"], "Exemple Nom")
+        for status in ("EventRescheduled", "EventPostponed"):
+            self.assertIsNone(extract({**obj, "eventStatus": status})["event"])
         del obj["performer"]
         self.assertIsNone(extract(obj)["event"])
 
@@ -194,3 +197,159 @@ class EditorialCollection(unittest.TestCase):
                 ed.examine((source, [], [], True), today, today, {})["proposals"],
                 [{"number": 1, "title": "Conserver le texte"}],
             )
+
+    def test_completed_replay_requires_a_source_date_and_keeps_diffusion_separate(self):
+        source = {
+            "id": "diffuseur",
+            "pathPrefix": "/video/episode/",
+        }
+        url = "https://diffuseur.example/video/episode/le-debat"
+        today = date(2026, 12, 5)
+        feed = '<h1>Le débat présidentiel</h1><meta property="og:title" content="Le débat présidentiel en replay">'
+
+        def find(markup):
+            return ed.review_findings(
+                ed.Page((feed + markup).encode()), url, {"diffuseur.example"},
+                None, source, [("exemple", "Exemple Nom")], today.replace(day=4), today,
+            )
+
+        recommendations = '<a href="/video/episode/autre"><span>Diffusé le</span> <span>03/12/2026</span></a>'
+        self.assertEqual(find("<div><span>Diffusé le</span> <span>04/12/2026 à 20:30</span></div>" + recommendations), [
+            ("replays", {
+                "source": "diffuseur",
+                "url": url,
+                "title": "Le débat présidentiel",
+                "published": None,
+                "candidates": [],
+                "broadcastDate": "2026-12-04",
+            }),
+        ])
+        self.assertEqual(find(recommendations), [])
+        self.assertEqual(find("<div>Diffusé le 07/12/2026 à 20:30</div>"), [])
+        self.assertEqual(find("<p>Direct le lundi 7 décembre</p>"), [])
+        self.assertEqual(find(
+            '<div>Diffusé le 04/12/2026</div><meta name="description" content="Le replay sera disponible le 7 décembre">'
+        ), [])
+
+    def test_third_party_release_separates_distinct_events_and_ignores_cancellation(self):
+        url = "https://organisateur.example/communiques/deux-grands-oraux"
+        page = ed.Page("""
+            <h1>Les candidats face à la presse présidentielle en direct</h1>
+            <p>Un grand oral des candidats lundi 7 décembre, en direct.</p>
+            <h2>Le Grand Oral de la Jeunesse</h2>
+            <p>Faute de réunir l’ensemble des candidats ce lundi 7 décembre,
+            le Grand Oral de la Jeunesse est reporté au vendredi 15 janvier prochain.</p>
+            <h2>La rencontre avec la presse régionale</h2>
+            <p>La rencontre est annulée.</p>
+            <span>Publié le</span><time>Vendredi 4 décembre 2026</time>
+        """.encode())
+        findings = ed.review_findings(
+            page, url, {"organisateur.example"}, None, {"id": "organisateur"}, [],
+            date(2026, 12, 4), date(2026, 12, 5),
+        )
+        self.assertEqual(findings, [("reports", {
+            "source": "organisateur",
+            "url": url,
+            "title": "Le Grand Oral de la Jeunesse",
+            "published": "2026-12-04",
+            "candidates": [],
+            "status": "reprogramme",
+            "previousDate": "2026-12-07",
+            "newDate": "2027-01-15",
+        })])
+
+    def test_structured_reschedule_does_not_send_new_date_to_public_agenda(self):
+        url = "https://campagne.example/meeting"
+        today = date(2026, 12, 5)
+        name = "Meeting de campagne présidentielle"
+        event = {
+            "@type": "Event",
+            "name": name,
+            "startDate": "2026-12-07",
+            "location": {"address": {"addressCountry": "FR", "addressLocality": "Paris"}},
+            "performer": {"@type": "Person", "name": "Exemple Nom"},
+        }
+        postponed = {
+            **event,
+            "startDate": "2027-01-15",
+            "previousStartDate": "2026-12-07",
+            "eventStatus": "https://schema.org/EventRescheduled",
+        }
+        page = ed.Page((
+            '<meta property="article:published_time" content="2026-12-05">'
+            f'<h1>{name}</h1><script type="application/ld+json">'
+            + json.dumps([event, postponed]) + '</script>'
+        ).encode())
+        hosts = {"campagne.example"}
+        article, _ = ed.article_at(page, url, hosts, "", None, today, today)
+        self.assertIsNone(article["event"])
+        findings = ed.review_findings(page, url, hosts, article, {"id": "campagne"}, [], today, today)
+        self.assertEqual(
+            [(kind, row["previousDate"], row["newDate"]) for kind, row in findings],
+            [("reports", "2026-12-07", "2027-01-15")],
+        )
+
+    def test_review_uses_same_publisher_and_deduplicates_canonical_urls(self):
+        today = date(2026, 12, 5)
+        source = {
+            "id": "diffuseur",
+            "kind": "presse",
+            "url": "https://diffuseur.example/index",
+            "pathPrefix": "/videos/",
+        }
+        url = "https://diffuseur.example/videos/debat"
+        index = ed.Page(("""
+            <a href="/videos/debat?utm_source=index">Le débat présidentiel en replay</a>
+            <a href="/videos/debat">Le débat présidentiel en replay</a>
+            <a href="/hors-perimetre">Un autre débat présidentiel en replay</a>
+            <a href="https://tiers.example/videos/erreur">Le débat présidentiel en replay</a>
+        """).encode())
+        article = ed.Page(("""
+            <link rel="canonical" href="/videos/debat">
+            <h1>Le débat présidentiel en replay</h1>
+            <meta property="article:published_time" content="2026-12-05">
+        """).encode())
+        findings = []
+        with patch.object(ed, "page_at", side_effect=[(index, source["url"]), (article, url)]) as fetch:
+            row = ed.examine((source, [], [], False), today, today, {}, review=findings)
+        self.assertEqual(fetch.call_count, 2)
+        self.assertEqual(row["publications"][0]["url"], url)
+        self.assertEqual(len(findings), 1)
+        duplicate = {**findings[0][1], "url": url.replace("://", "://www.") + "/"}
+        queue = ed.review_report([*findings, ("replays", duplicate)], [], "2026-12-05T17:00:00Z", today.isoformat())
+        self.assertEqual(queue["replays"], [findings[0][1]])
+        self.assertEqual(queue["reports"], [])
+
+    def test_announcement_mode_does_not_read_extra_origins_or_write_review(self):
+        datasets = {"candidates": [], "sources": [], "campaign-agenda": {"events": []}, "editorial-reviews": [], "events": []}
+        config = {
+            "sections": {}, "candidates": {}, "announcements": {},
+            "reviewOrigins": [{"id": "diffuseur", "url": "https://diffuseur.example/", "kind": "presse"}],
+        }
+        for announcements_only in (True, False):
+            with self.subTest(announcements_only=announcements_only), TemporaryDirectory() as folder:
+                root = Path(folder)
+                target = root / "edition-test.json"
+                queue = target.with_name("relecture-18h.json")
+                (root / "scripts").mkdir()
+                (root / "scripts/editorial-origins.json").write_text(json.dumps(config))
+                args = ["editorial-collect.py", "--out", str(target)]
+                if announcements_only:
+                    args.append("--announcements-only")
+                response = {"source": "diffuseur", "url": config["reviewOrigins"][0]["url"], "ok": False}
+                with patch.object(sys, "argv", args), patch.object(ed, "ROOT", root), patch.object(
+                    ed, "read", side_effect=datasets.__getitem__,
+                ), patch.object(
+                    ed.watch, "configure_cache"
+                ), patch.object(ed.watch.STATE, "save"), patch.object(ed, "examine", return_value=response) as examine:
+                    ed.main()
+                self.assertEqual(examine.call_count, 0 if announcements_only else 1)
+                self.assertTrue(target.is_file())
+                self.assertEqual(queue.exists(), not announcements_only)
+                self.assertEqual(json.loads(target.read_text())["checks"], [])
+                if not announcements_only:
+                    review = json.loads(queue.read_text())
+                    self.assertEqual(review["version"], 1)
+                    self.assertEqual(review["replays"], [])
+                    self.assertEqual(review["reports"], [])
+                    self.assertEqual(review["checks"][0]["source"], "diffuseur")

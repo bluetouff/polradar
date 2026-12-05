@@ -39,6 +39,23 @@ SOCIAL = {
 CAMPAIGN = re.compile(
     r"\b(presidentielle|campagne|candidat\w*|investiture|programme|proposition\w*|meeting|reunion publique|deplacement|parrainage\w*|scrutin|chiffrage|budget|refus de se presenter)\b"
 )
+REVIEW_CAMPAIGN = re.compile(r"\b(presidentiel(?:le)?s?|candidats?|campagne|grand oral|elysee)\b")
+REVIEW_EVENT = re.compile(r"\b(grand oral|meeting|debat|auditions?|rencontre|reunion|rendez vous|evenement|emission|forum|conference)\b")
+REVIEW_REPLAY = re.compile(r"\b(replay|a revoir|rediffusion|(?:debat|entretien|grand oral) en integralite)\b")
+REVIEW_UPCOMING = re.compile(
+    r"\b(?:sera|seront) (?:bientot )?(?:disponible|diffuse)\w*\b"
+    r"|\b(?:en direct|diffusion|replay) a venir\b"
+)
+REVIEW_CHANGE = re.compile(r"\b(?:est|a ete|sera|sont|ont ete|seront) (reporte|reprogramme)\w*\b")
+REVIEW_UNCERTAIN = re.compile(r"\b(?:annule\w*|report envisage|pourrait etre reporte\w*)\b")
+MONTHS = "janvier fevrier mars avril mai juin juillet aout septembre octobre novembre decembre".split()
+WEEKDAYS = "lundi mardi mercredi jeudi vendredi samedi dimanche".split()
+FR_DATE = (
+    r"(?:(?P<weekday>" + "|".join(WEEKDAYS) + r") )?"
+    r"(?P<day>1er|[0-9]{1,2}) (?P<month>" + "|".join(MONTHS) + r")"
+    r"(?: (?P<year>20[0-9]{2}))?(?P<next> prochain)?\b"
+)
+REVIEW_LIMIT = 30
 NEWS = "news.google.com"
 SITEMAP_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 SITEMAP_BYTES = 256 * 1024
@@ -129,6 +146,12 @@ class Page(HTMLParser):
         )
         self.canonical = self.tag = self.jsontext = self.anchor = None
         self.words = []
+        self.paragraph = None
+        self.section = ""
+        self.paragraphs = []
+        self.date_labels = []
+        self.pending_date_label = ""
+        self.hidden = None
         self.feed(body.decode("utf-8", "replace"))
         self.close()
 
@@ -149,6 +172,11 @@ class Page(HTMLParser):
                 self.feeds.append(a.get("href"))
         if tag == "a":
             self.anchor = [a.get("href"), []]
+            self.pending_date_label = ""
+        if tag in ("script", "style", "noscript"):
+            self.hidden = tag
+        if tag == "p" and len(self.paragraphs) < 48:
+            self.paragraph = []
         if tag in ("h1", "h2", "h3", "h4", "h5"):
             self.tag, self.words = tag, []
         if (
@@ -162,6 +190,22 @@ class Page(HTMLParser):
             self.jsontext.append(s)
         elif self.tag:
             self.words.append(s)
+        if not self.hidden:
+            if self.paragraph is not None and len(self.paragraph) < 60:
+                self.paragraph.append(s[:900])
+            if (
+                self.anchor is None and len(self.date_labels) < 12
+                and (self.pending_date_label or s.lstrip()[:8].lower().startswith(("publi", "diffus")))
+            ):
+                label = folded(s[:180])
+                if label:
+                    if self.pending_date_label:
+                        self.date_labels.append(self.pending_date_label + " " + label)
+                    self.pending_date_label = ""
+                    if label in ("publie le", "diffuse le"):
+                        self.pending_date_label = label
+                    elif label.startswith(("publie le ", "diffuse le ")):
+                        self.date_labels.append(label)
         if self.anchor:
             self.anchor[1].append(s)
 
@@ -170,8 +214,19 @@ class Page(HTMLParser):
             self.links.append((self.anchor[0], flat(" ".join(self.anchor[1]))))
             self.anchor = None
         if tag == self.tag:
-            self.headings.append((tag, flat(" ".join(self.words))))
+            title = flat(" ".join(self.words))
+            self.headings.append((tag, title))
+            if tag != "h1":
+                self.section = title
             self.tag = None
+        if tag == "p" and self.paragraph is not None:
+            if len(self.paragraphs) < 48:
+                paragraph = flat(" ".join(self.paragraph))
+                if paragraph:
+                    self.paragraphs.append((self.section, paragraph[:1000]))
+            self.paragraph = None
+        if tag == self.hidden:
+            self.hidden = None
         if tag == "script" and self.jsontext is not None:
             raw = "".join(self.jsontext)
             self.jsontext = None
@@ -400,7 +455,7 @@ def page_at(url, hosts, timeout=10):
     return Page(body), resolved
 
 
-def article_at(page, address, hosts, feed_title, feed_date, since, today):
+def page_identity(page, address, hosts):
     canonical = url_for(
         address, page.canonical or page.meta.get("og:url") or address, hosts
     )
@@ -422,16 +477,30 @@ def article_at(page, address, hosts, feed_title, feed_date, since, today):
     )
     if not title:
         return None
-    published = pubday(page.meta.get("article:published_time"))
-    event = None
+    return canonical, title
+
+
+def article_nodes(page, canonical, hosts):
     for n in page.jsonld:
         types = n.get("@type")
         types = types if isinstance(types, list) else [types]
         identity = n.get("url") or n.get("mainEntityOfPage")
         if isinstance(identity, dict):
             identity = identity.get("@id")
-        if identity and url_for(address, identity, hosts) != canonical:
+        if identity and url_for(canonical, identity, hosts) != canonical:
             continue
+        yield n, types
+
+
+def article_at(page, address, hosts, feed_title, feed_date, since, today):
+    identity = page_identity(page, address, hosts)
+    if not identity:
+        return None
+    canonical, title = identity
+    published = pubday(page.meta.get("article:published_time"))
+    event = None
+    rescheduled = False
+    for n, types in article_nodes(page, canonical, hosts):
         if any(
             t
             in (
@@ -450,6 +519,7 @@ def article_at(page, address, hosts, feed_title, feed_date, since, today):
             addr = loc.get("address") if isinstance(loc, dict) else None
             country = addr.get("addressCountry") if isinstance(addr, dict) else None
             status = str(n.get("eventStatus") or "").rsplit("/", 1)[-1]
+            rescheduled |= status in ("EventRescheduled", "EventPostponed")
             start = n.get("startDate")
             who = n.get("performer") or n.get("performers")
             performers = [
@@ -471,7 +541,7 @@ def article_at(page, address, hosts, feed_title, feed_date, since, today):
                     pubday(start)
                     and len(performers) == 1
                     and status
-                    in ("", "EventScheduled", "EventCancelled", "EventRescheduled")
+                    in ("", "EventScheduled", "EventCancelled")
                 ):
                     event = {
                         "start": start,
@@ -489,11 +559,164 @@ def article_at(page, address, hosts, feed_title, feed_date, since, today):
         "url": canonical,
         "title": title,
         "date": published.isoformat(),
-        "event": event,
+        "event": None if rescheduled else event,
     }, flat(page.meta.get("description") or page.meta.get("og:description"))[:600]
 
 
-def examine(task, since, today, hints, scheduled=None, *, official_index=False, registered=None, sitemap=None):
+def french_day(match, *, reference=None):
+    if not match:
+        return None
+    year = match["year"]
+    if not year and reference is None:
+        return None
+    try:
+        result = date(
+            int(year) if year else reference.year,
+            MONTHS.index(match["month"]) + 1,
+            int(match["day"].removesuffix("er")),
+        )
+        if not year and match["next"] and result < reference:
+            result = result.replace(year=result.year + 1)
+        if not year and abs((result - reference).days) > 180:
+            return None
+        if match["weekday"] and WEEKDAYS[result.weekday()] != match["weekday"]:
+            return None
+        return result
+    except ValueError:
+        return None
+
+
+def labeled_day(page, label):
+    days = set()
+    for line in page.date_labels:
+        if not line.startswith(label + " "):
+            continue
+        raw = line.removeprefix(label + " ")
+        match = re.match(r"(\d{2}) (\d{2}) (20\d{2})\b", raw)
+        if match:
+            day, month, year = match.groups()
+            day = pubday(f"{year}-{month}-{day}")
+        else:
+            day = french_day(re.match(FR_DATE, raw))
+        if day:
+            days.add(day)
+    return next(iter(days)) if len(days) == 1 else None
+
+
+def review_findings(page, address, hosts, article, origin, candidates, since, today):
+    identity = page_identity(page, address, hosts)
+    if not identity:
+        return []
+    url, title = identity
+    if origin.get("pathPrefix") and not urlsplit(url).path.startswith(origin["pathPrefix"]):
+        return []
+    deck = safe_text(page.meta.get("description") or page.meta.get("og:description"), 800)
+    nodes = list(article_nodes(page, url, hosts))
+    videos = [
+        node for node, types in nodes
+        if "VideoObject" in types and folded(node.get("name")) == folded(title)
+    ]
+    published = pubday(article["date"]) if article else pubday(page.meta.get("article:published_time"))
+    if not published:
+        published = labeled_day(page, "publie le")
+    if not published:
+        days = {
+            day for node, types in nodes
+            if "Event" in types and folded(node.get("name")) == folded(title)
+            if (day := pubday(node.get("datePublished")))
+        }
+        if len(days) == 1:
+            published = next(iter(days))
+
+    def named(text):
+        text = " " + folded(text) + " "
+        return [ident for ident, name in candidates if " " + folded(name) + " " in text]
+
+    def common(subject, names):
+        return {
+            "source": origin["id"],
+            "url": url,
+            "title": subject,
+            "published": published.isoformat() if published else None,
+            "candidates": names,
+        }
+
+    context = folded(" ".join((title, deck, origin.get("context", ""))))
+    broadcast = labeled_day(page, "diffuse le")
+    findings = []
+    uploads = {day for video in videos if (day := pubday(video.get("uploadDate")))}
+    upload = next(iter(uploads)) if len(uploads) == 1 else None
+    replay_published = published or upload
+    replay_label = folded(" ".join((title, deck, page.meta.get("og:title", ""))))
+    if (
+        (REVIEW_CAMPAIGN.search(context) or named(context))
+        and not REVIEW_UPCOMING.search(replay_label)
+        and (broadcast or not re.search(r"\ben direct\b", folded(title)))
+        and REVIEW_REPLAY.search(replay_label)
+        and (not broadcast or broadcast <= today)
+        and (replay_published is None or replay_published <= today)
+        and any(since <= day <= today for day in (replay_published, broadcast) if day)
+    ):
+        findings.append(("replays", {
+            **common(title, named(context)),
+            "published": replay_published.isoformat() if replay_published else None,
+            "broadcastDate": broadcast.isoformat() if broadcast else None,
+        }))
+
+    if not published or not since <= published <= today:
+        return findings
+
+    reports = {}
+
+    def report(subject, status, previous, new, names):
+        if not subject or not REVIEW_EVENT.search(folded(subject)):
+            return
+        if not (REVIEW_CAMPAIGN.search(context) or REVIEW_CAMPAIGN.search(folded(subject)) or names):
+            return
+        if new and new < published:
+            return
+        reports.setdefault(folded(subject), {
+            **common(subject, names),
+            "status": status,
+            "previousDate": previous.isoformat() if previous else None,
+            "newDate": new.isoformat() if new else None,
+        })
+
+    for node, types in nodes:
+        if "Event" not in types:
+            continue
+        subject = safe_text(node.get("name"))
+        if folded(subject) != folded(title):
+            continue
+        status = str(node.get("eventStatus") or "").rsplit("/", 1)[-1]
+        if status in ("EventRescheduled", "EventPostponed"):
+            previous = pubday(node.get("previousStartDate"))
+            new = pubday(node.get("startDate")) if status == "EventRescheduled" else None
+            report(subject, "reprogramme" if new else "reporte", previous, new, named(context))
+
+    for heading, paragraph in [("", deck), *page.paragraphs]:
+        # A report can be one subsection of a release about a different event.
+        subject = safe_text(heading) or title
+        phrase = folded(paragraph)
+        for change in REVIEW_CHANGE.finditer(phrase):
+            window = phrase[max(0, change.start() - 300):change.end() + 120]
+            local = folded(subject) + " " + window
+            if REVIEW_UNCERTAIN.search(local) or not REVIEW_EVENT.search(local):
+                continue
+            previous = french_day(
+                re.search(r"\b(?:initialement (?:prevu\w* )?le|prevu\w* le|ce) " + FR_DATE,
+                          phrase[max(0, change.start() - 220):change.start()]),
+                reference=published,
+            )
+            new = french_day(
+                re.match(r" (?:au|a la date du|le) " + FR_DATE, phrase[change.end():]),
+                reference=published,
+            )
+            report(subject, "reprogramme" if new else "reporte", previous, new, named(local))
+    return findings + [("reports", row) for row in reports.values()]
+
+
+def examine(task, since, today, hints, scheduled=None, *, official_index=False, registered=None, sitemap=None, review=None, review_people=()):
     s, persons, desks, programme = task
     seed, sid = s["url"], s["id"]
     hosts = host_set(seed)
@@ -509,6 +732,11 @@ def examine(task, since, today, hints, scheduled=None, *, official_index=False, 
     )
     row["url"] = entry
     issues = set()
+
+    def in_scope(url):
+        prefix = s.get("pathPrefix")
+        return url and (not prefix or urlsplit(url).path.startswith(prefix))
+
     try:
         page, home = page_at(entry, hosts)
         row["ok"] = True
@@ -550,7 +778,7 @@ def examine(task, since, today, hints, scheduled=None, *, official_index=False, 
                 complete = True
                 for url, title, day in feed_items(body):
                     dest = url_for(home, url, hosts)
-                    if dest and day and since <= day <= today:
+                    if in_scope(dest) and day and since <= day <= today:
                         links.setdefault(dest, (title, day))
                         complete = complete and dest in (registered or {}) and dest not in (scheduled or ())
                 if complete and meta:
@@ -567,8 +795,9 @@ def examine(task, since, today, hints, scheduled=None, *, official_index=False, 
             if len(text) < 16 or len(text) > 240:
                 continue
             dest = url_for(home, raw, hosts)
-            if dest and (
+            if in_scope(dest) and (
                 CAMPAIGN.search(folded(text))
+                or review is not None and REVIEW_CAMPAIGN.search(folded(text))
                 or any(folded(name) in folded(text) for _, name in persons)
                 or not persons
                 and len(text) > 34
@@ -588,12 +817,25 @@ def examine(task, since, today, hints, scheduled=None, *, official_index=False, 
                 article_hosts,
                 label,
                 when,
-                date.min if url in ongoing else since,
+                date.min if url in ongoing or review is not None else since,
                 today,
             )
+            findings = []
+            if review is not None or result and result[0]["event"]:
+                findings = review_findings(
+                    doc, url, article_hosts, result[0] if result else None, s,
+                    review_people, since, today,
+                )
+                if review is not None:
+                    review.extend(findings)
             if not result:
                 return
             article, deck = result
+            if article["event"] and any(
+                kind == "reports" and folded(row["title"]) == folded(article["title"])
+                for kind, row in findings
+            ):
+                article["event"] = None
             if article["url"] in used:
                 return
             if article["date"] < since.isoformat() and (
@@ -618,6 +860,7 @@ def examine(task, since, today, hints, scheduled=None, *, official_index=False, 
         def priority(item):
             title = folded(item[1][0])
             return (
+                bool(s.get("pathPrefix")) and bool(REVIEW_REPLAY.search(title) or REVIEW_CAMPAIGN.search(title)),
                 any(
                     title and (title in h or h in title)
                     for h in hints.get(host.removeprefix("www."), [])
@@ -717,10 +960,45 @@ def research_start(today, history, query_ids):
     return max(today - timedelta(days=30), earliest - timedelta(days=2))
 
 
+def review_report(findings, checks, checked_at, since):
+    results = {"replays": {}, "reports": {}}
+    for kind, row in findings:
+        address = urlsplit(row["url"])
+        key = (
+            address.hostname.removeprefix("www."),
+            address.path.rstrip("/"),
+            tuple(sorted(parse_qsl(address.query))),
+            folded(row["title"]) if kind == "reports" else "",
+        )
+        existing = results[kind].get(key)
+        if existing is None or sum(value is not None for value in row.values()) > sum(
+            value is not None for value in existing.values()
+        ):
+            results[kind][key] = row
+    return {
+        "version": 1,
+        "checkedAt": checked_at,
+        "since": since,
+        "checks": [
+            {"source": row["source"], "url": row["url"], "ok": row["ok"], "issues": row.get("issues", [])}
+            for row in checks
+        ],
+        **{
+            kind: sorted(
+                rows.values(),
+                key=lambda row: (row["published"] or row.get("broadcastDate") or "", row["url"], row["title"]),
+                reverse=True,
+            )[:REVIEW_LIMIT]
+            for kind, rows in results.items()
+        },
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--announcements-only', action='store_true')
     parser.add_argument('--cache', type=Path)
+    parser.add_argument('--out', type=Path, default=ROOT / "artifacts/editorial/edition.json")
     args = parser.parse_args()
     watch.configure_cache(args.cache)
     now = datetime.now(timezone.utc)
@@ -779,6 +1057,7 @@ def main():
     published_ids = {sid for ev in read("events") for sid in ev["sources"]}
     published_urls = {s["url"]: (s["title"], s.get("published")) for s in documents.values()
                       if s["id"] in published_ids and s["id"].startswith("ed-src-")}
+    review_people = [(ident, candidate["name"]) for ident, candidate in people.items()]
     with ThreadPoolExecutor(max_workers=6) as pool:
 
         def review_site(task):
@@ -796,12 +1075,28 @@ def main():
             use_index = origin["id"] in selected and not (
                 isinstance(sitemap, dict) and sitemap.get("startAtHomepage") is True
             )
-            return examine(
+            findings = []
+            check = examine(
                 task, since, today, hints, scheduled, official_index=use_index,
                 registered=published_urls, sitemap=sitemap,
+                review=(findings if not args.announcements_only
+                        and origin["kind"] in ("campagne", "parti", "institution") else None),
+                review_people=review_people,
             )
+            return check, findings
 
-        checks = list(pool.map(review_site, tasks))
+        def review_origin(source):
+            findings = []
+            check = examine(
+                (source, [], [], False), since, today, hints,
+                review=findings, review_people=review_people,
+            )
+            return check, findings
+
+        checks_and_findings = list(pool.map(review_site, tasks))
+        extra_reviews = []
+        if not args.announcements_only:
+            extra_reviews = list(pool.map(review_origin, config.get("reviewOrigins", [])))
     watch.STATE.save()
     output = {
         "scope": "annonces" if args.announcements_only else "complete",
@@ -810,15 +1105,25 @@ def main():
         .replace("+00:00", "Z"),
         "since": since.isoformat(),
         "queries": results,
-        "checks": checks,
+        "checks": [check for check, _ in checks_and_findings],
     }
-    target = ROOT / "artifacts/editorial/edition.json"
+    target = args.out
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(
         json.dumps(output, ensure_ascii=False, separators=(",", ":")) + "\n"
     )
+    if not args.announcements_only:
+        findings = [item for _, rows in checks_and_findings + extra_reviews for item in rows]
+        review = review_report(
+            findings, [check for check, _ in extra_reviews], output["checkedAt"], output["since"],
+        )
+        target.with_name("relecture-18h.json").write_text(
+            json.dumps(review, ensure_ascii=False, indent=2) + "\n", encoding="utf-8",
+        )
+        print(f"{len(review['replays'])} replays et {len(review['reports'])} reports à relire.")
     print(
-        f"{sum(q['count'] is not None for q in results)}/{len(results)} recherches et {sum(c['ok'] for c in checks)}/{len(checks)} points de départ accessibles."
+        f"{sum(q['count'] is not None for q in results)}/{len(results)} recherches et "
+        f"{sum(c['ok'] for c in output['checks'])}/{len(output['checks'])} points de départ accessibles."
     )
 
 
