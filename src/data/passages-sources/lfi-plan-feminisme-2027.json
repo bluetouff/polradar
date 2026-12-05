@@ -2,7 +2,7 @@
   "couverture": "extraits",
   "origine": "collecte-verifiee",
   "urlOriginal": "https://melenchon2027.fr/programme/plans-thematiques/feminisme/",
-  "sha256Original": "f1aaf9f2b4c3f9686e758182df86cb287db4ce70f4ecc83905c9cba4c60bfa18",
+  "sha256Original": "98a760b8f898fa65972c78be808c10829856230136c7e750f3cac4180944fb6d",
   "passages": [
     {
       "texte": "d’une durée de 20 semaines par parent",
@@ -38,6 +38,11 @@
       "texte": "Reconnaître la pénibilité des métiers féminisés",
       "repere": "Partie sur l’égalité au travail, point sur la pénibilité des métiers majoritairement exercés par des femmes.",
       "fragment": ":~:text=Reconna%C3%AEtre%20la%20p%C3%A9nibilit%C3%A9%20des%20m%C3%A9tiers%20f%C3%A9minis%C3%A9s"
+    },
+    {
+      "texte": "au moins 10 jours",
+      "repere": "Plan féministe, passage sur le congé pour les victimes de violences.",
+      "fragment": ":~:text=au%20moins%2010%20jours"
     }
   ],
   "rattachements": [
@@ -126,6 +131,15 @@
       "fragment": ":~:text=Reconna%C3%AEtre%20la%20p%C3%A9nibilit%C3%A9%20des%20m%C3%A9tiers%20f%C3%A9minis%C3%A9s",
       "empreinte": "1b09f3740a2db0832d25892b7a2f21ba6de95c2f2cab26731f98afc26141393e",
       "termes": ["féminisés", "métiers", "pénibilité", "reconnaître"]
+    },
+    {
+      "fiche": "melenchon-feminisme-conge-demarches-victimes-violences",
+      "version": 2,
+      "repere": "Plan féministe, passage sur le congé pour les victimes de violences.",
+      "ancreFiche": ":~:text=au%20moins%2010%20jours",
+      "fragment": ":~:text=au%20moins%2010%20jours",
+      "empreinte": "5a262791cc1df1cb4e93a1b852448eba24eef008e656383f51a11e33e21e6faf",
+      "termes": ["jours", "moins"]
     }
   ]
 }

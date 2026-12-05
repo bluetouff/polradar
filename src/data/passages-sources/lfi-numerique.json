@@ -2,7 +2,7 @@
   "couverture": "extraits",
   "origine": "collecte-verifiee",
   "urlOriginal": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre7",
-  "sha256Original": "0ba70f47ee9e22e633a27b80ccc0613495e4a51319d46865366bf82ff5155ee7",
+  "sha256Original": "29f3b00d1302f64331c3c19bac9511b10cf8af37703868fb835ea3f76ea8aceb",
   "passages": [
     {
       "texte": "autorisation de mise sur le marché",
@@ -18,6 +18,11 @@
       "texte": "Interdire certains usages de l’IA et du « big data",
       "repere": "Chapitre 7 · Passage sur les usages de l’IA et du big data contraires aux droits individuels et sociaux",
       "fragment": ":~:text=Interdire%20certains%20usages%20de%20l%E2%80%99IA%20et%20du%20%C2%AB%20big%20data"
+    },
+    {
+      "texte": "Constitutionnaliser le droit au chiffrement",
+      "repere": "Chapitre 7, Démocratiser la révolution numérique, proposition sur la protection constitutionnelle.",
+      "fragment": ":~:text=Constitutionnaliser%20le%20droit%20au%20chiffrement"
     },
     {
       "texte": "Garantir le droit à un accès minimal gratuit à Internet",
@@ -58,11 +63,6 @@
       "texte": "Créer la mission nationale",
       "repere": "« Mettre l’intelligence artificielle au service de l’émancipation collective » · mesure clé",
       "fragment": ":~:text=Cr%C3%A9er%20la%20mission%20nationale"
-    },
-    {
-      "texte": "Ne pas faire du seul consentement des utilisateurs un",
-      "repere": "Chapitre du livre-programme, section « Affirmer le caractère d’intérêt général de la révolution numérique », sous-mesure 2.",
-      "fragment": ":~:text=Ne%20pas%20faire%20du%20seul%20consentement%20des%20utilisateurs%20un"
     }
   ],
   "rattachements": [
@@ -108,6 +108,15 @@
       "fragment": ":~:text=Interdire%20certains%20usages%20de%20l%E2%80%99IA%20et%20du%20%C2%AB%20big%20data",
       "empreinte": "007c71a3d9fdaeabf0a6043ae93d5e05701b072802c101d11668ad8c60374292",
       "termes": ["big", "certains", "data", "interdire", "usages"]
+    },
+    {
+      "fiche": "melenchon-droit-constitutionnel-chiffrement",
+      "version": 2,
+      "repere": "Chapitre 7, Démocratiser la révolution numérique, proposition sur la protection constitutionnelle.",
+      "ancreFiche": ":~:text=Constitutionnaliser%20le%20droit%20au%20chiffrement",
+      "fragment": ":~:text=Constitutionnaliser%20le%20droit%20au%20chiffrement",
+      "empreinte": "808160c5345beff2698bc9e2b4aea54aa01740804fe6973a6c29a425775fcad8",
+      "termes": ["chiffrement", "constitutionnaliser", "droit"]
     },
     {
       "fiche": "melenchon-acces-minimal-internet",

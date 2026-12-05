@@ -2,7 +2,7 @@
   "couverture": "extraits",
   "origine": "collecte-verifiee",
   "urlOriginal": "https://www.edouardphilippe.fr/programme/intelligence-artificielle",
-  "sha256Original": "b661cb62dcfe5da08fa47a86b705b964ccd5113677c8f87a5fb041c02d0687b1",
+  "sha256Original": "2cd8f5da7be474a20b701c87c0bb513232b25d8af42fa629d6f94f90fe0b1649",
   "passages": [
     {
       "texte": "Un « droit à la reconversion » pour les métiers menacés.",
@@ -23,6 +23,11 @@
       "texte": "investir dans des centres de protection cyber des administrations",
       "repere": "Questions-réponses sur la cybersécurité et les ingérences",
       "fragment": "que-propose-edouard-philippe-contre-les-cyberattaques-et-l"
+    },
+    {
+      "texte": "une sensibilisation à l’usage responsable de l’IA au collège",
+      "repere": "FAQ du programme IA, réponse sur les élèves et les professeurs.",
+      "fragment": ":~:text=une%20sensibilisation%20%C3%A0%20l%E2%80%99usage%20responsable%20de%20l%E2%80%99IA%20au%20coll%C3%A8ge"
     },
     {
       "texte": "Édouard Philippe veut-il une IA européenne pour rivaliser avec ChatGPT ?",
@@ -82,6 +87,15 @@
         "investir",
         "protection"
       ]
+    },
+    {
+      "fiche": "philippe-enseignement-ia-par-niveau",
+      "version": 2,
+      "repere": "FAQ du programme IA, réponse sur les élèves et les professeurs.",
+      "ancreFiche": ":~:text=une%20sensibilisation%20%C3%A0%20l%E2%80%99usage%20responsable%20de%20l%E2%80%99IA%20au%20coll%C3%A8ge",
+      "fragment": ":~:text=une%20sensibilisation%20%C3%A0%20l%E2%80%99usage%20responsable%20de%20l%E2%80%99IA%20au%20coll%C3%A8ge",
+      "empreinte": "b707868eb5b9e0969b72f1c9ff13e4cb4244ba507bb9e27c1b8d7f781d0f3b27",
+      "termes": ["collège", "responsable", "sensibilisation", "usage"]
     },
     {
       "fiche": "philippe-soutenir-le-developpement-dune-infrastructure-dia-europeenne",

@@ -2,12 +2,17 @@
   "couverture": "extraits",
   "origine": "collecte-verifiee",
   "urlOriginal": "https://www.edouardphilippe.fr/programme/sante",
-  "sha256Original": "7a45de3f3cd025a3b7ebfb99225f393052ce26b23d4a87313a6e47fee665bae9",
+  "sha256Original": "e6369aebc8feea3d97c21b725bc3dbfdaea80954c20db58bbb356dbc772ae974",
   "passages": [
     {
       "texte": "conditionnée au départ d’un confrère",
       "repere": "Question sur la régulation de l’installation",
       "fragment": ":~:text=conditionn%C3%A9e%20au%20d%C3%A9part%20d%E2%80%99un%20confr%C3%A8re"
+    },
+    {
+      "texte": "Édouard Philippe donnera un an aux médecins pour construire, par la négociation, une méthode de meilleure répartition du temps médical sur le territoire.",
+      "repere": "Question sur la régulation de l’installation, délai laissé à la négociation.",
+      "fragment": ":~:text=donnera%20un%20an%20aux%20m%C3%A9decins"
     },
     {
       "texte": "une équipe de soins traitante",
@@ -63,37 +68,39 @@
       "texte": "rendre obligatoire le Nutri-Score",
       "repere": "Question sur le surpoids et l’obésité",
       "fragment": ":~:text=rendre%20obligatoire%20le%20Nutri%2DScore"
-    },
-    {
-      "texte": "sera réaffectée à l’Assurance maladie",
-      "repere": "Question sur l’équilibre de l’Assurance maladie",
-      "fragment": ":~:text=sera%20r%C3%A9affect%C3%A9e%20%C3%A0%20l%E2%80%99Assurance%20maladie"
-    },
-    {
-      "texte": "recruter eux-mêmes leurs médecins",
-      "repere": "Question sur la réforme de l’hôpital",
-      "fragment": ":~:text=recruter%20eux%2Dm%C3%AAmes%20leurs%20m%C3%A9decins"
-    },
-    {
-      "texte": "Les résultats de chaque hôpital",
-      "repere": "Question sur la réforme de l’hôpital",
-      "fragment": ":~:text=Les%20r%C3%A9sultats%20de%20chaque%20h%C3%B4pital"
-    },
-    {
-      "texte": "une prime aux médicaments",
-      "repere": "Question sur les pénuries de médicaments",
-      "fragment": ":~:text=une%20prime%20aux%20m%C3%A9dicaments"
     }
   ],
   "rattachements": [
     {
       "fiche": "philippe-reguler-installation-medecins-si-echec",
-      "version": 1,
+      "version": 2,
       "repere": "Question sur la régulation de l’installation",
       "ancreFiche": ":~:text=conditionn%C3%A9e%20au%20d%C3%A9part%20d%E2%80%99un%20confr%C3%A8re",
       "fragment": ":~:text=conditionn%C3%A9e%20au%20d%C3%A9part%20d%E2%80%99un%20confr%C3%A8re",
       "empreinte": "d07cb580a47faddae9999826933f94fe28d3b63c6f24975efe5f6d8b5bdd69f4",
       "termes": ["conditionnée", "confrère", "départ"]
+    },
+    {
+      "fiche": "philippe-reguler-installation-medecins-si-echec",
+      "version": 2,
+      "repere": "Question sur la régulation de l’installation, délai laissé à la négociation.",
+      "ancreFiche": ":~:text=donnera%20un%20an%20aux%20m%C3%A9decins",
+      "fragment": ":~:text=donnera%20un%20an%20aux%20m%C3%A9decins",
+      "empreinte": "05b6c3b608495081871a7ec31e8930b9b3354487ae79d7262016338fdf0d7be0",
+      "termes": [
+        "construire",
+        "donnera",
+        "meilleure",
+        "médecins",
+        "médical",
+        "méthode",
+        "négociation",
+        "philippe",
+        "répartition",
+        "temps",
+        "territoire",
+        "édouard"
+      ]
     },
     {
       "fiche": "philippe-equipes-soins-traitantes",
