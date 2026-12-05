@@ -552,6 +552,37 @@ class AssistantBenchmark(unittest.TestCase):
         self.assertNotIn("reussis", records[-1])
         self.assertNotIn(case["question"], output.getvalue())
 
+    def test_client_sends_the_original_question_before_starting_codex(self):
+        question = "Combien de jours le dispositif de garde prévoit-il ?"
+        endpoint = BENCH["PUBLIC"]
+        source = "https://example.test/notice"
+        data = {"etat": "documente", "resultats": [{"chiffres": [{
+            "valeurCitable": "4 jours", "urlSource": source,
+        }]}]}
+        envelope = {"revisionDuSite": REVISIONS[0], "revisionDuService": REVISIONS[1], "donnees": data}
+        rpc = Mock(return_value={"structuredContent": envelope})
+        selected = answer("documente", ("4 jours", [source]))
+
+        def run_model(command, **options):
+            rpc.assert_called_once_with("tools/call", {
+                "name": "polradar_answer", "arguments": {
+                    "question": question, "format": "court", "expectedRevision": REVISIONS[0],
+                },
+            }, endpoint=endpoint)
+            self.assertTrue(options["input"].endswith(question))
+            self.assertIn(source, options["input"])
+            Path(command[command.index("--output-last-message") + 1]).write_text(json.dumps(selected))
+            options["stdout"].write(b'{"type":"turn.completed","usage":{}}\n')
+            return subprocess.CompletedProcess(command, 0)
+
+        turn = BENCH["turn"]
+        with patch.dict(turn.__globals__, {"rpc": rpc}), patch.object(subprocess, "run", side_effect=run_model):
+            value, calls, _, _ = turn(question, "test", {}, endpoint, REVISIONS[0])
+        self.assertEqual(value, selected)
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(calls[0]["arguments"]["question"], question)
+        self.assertEqual(calls[0]["envelope"], envelope)
+
     def test_turn_rejects_wrong_server_and_malformed_answers(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "events.json"
