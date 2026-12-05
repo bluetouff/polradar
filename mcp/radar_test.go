@@ -57,12 +57,19 @@ func TestPublishedRadarSnapshotParity(t *testing.T) {
 		t.Fatalf("un relevé ultérieur ne doit pas satisfaire une demande historique : %#v", old.Data)
 	}
 	absence := old.Data.(map[string]any)["absence"].(map[string]any)
-	if absence["urlSource"] != site+"/radar/editions/" {
+	if absence["portee"] != "registre" || absence["urlSource"] != site+"/radar/editions/" {
 		t.Fatalf("le registre doit étayer l’absence d’archive : %+v", absence)
 	}
 	prediction := answerThroughTransports(t, handler, "Quelle prédiction le Radar fait-il pour le second tour ?", snap.commit)
 	if !prediction.Empty || prediction.Data.(map[string]any)["motif"] != "prediction_hors_perimetre" {
 		t.Fatalf("une question de prévision ne doit pas être traitée comme un résultat : %#v", prediction.Data)
+	}
+	if radar.publication("medias-et-sondages").str("status") == "non-publie-dans-le-registre" {
+		airtime := answerThroughTransports(t, handler, "Quels relevés Arcom de la campagne présidentielle 2027 le Radar peut-il citer ?", snap.commit)
+		proof := airtime.Data.(map[string]any)["absence"].(map[string]any)
+		if proof["portee"] != "registre" || proof["urlSource"] != radar.publication("medias-et-sondages").str("recommendation") {
+			t.Fatalf("le relevé doit expliciter son registre et sa portée : %+v", proof)
+		}
 	}
 }
 

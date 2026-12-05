@@ -141,7 +141,7 @@ func (c *snapshot) answerRadar(args answerArgs, text string, people []candidate)
 	if route == "prediction" {
 		answer.describe("hors-perimetre", "prediction_hors_perimetre",
 			"Le Radar décrit les mesures publiées et leurs écarts, sans estimation du résultat de l’élection.")
-		answer.citeAbsence("Prévisions électorales", "Aucune probabilité de victoire calculée par le Radar", site+"/radar/#methode")
+		answer.citeAbsence("document", "Aucune prévision de résultat électoral", site+"/radar/#methode")
 		return answer, true, nil
 	}
 	data, err := c.publishedCollection("radar", collections["radar"], answerCollectionLimit)
@@ -154,9 +154,10 @@ func (c *snapshot) answerRadar(args answerArgs, text string, people []candidate)
 			row = radarArchived(data.rows, dates[0])
 			if row == nil {
 				answer.describe("sans-resultat", "archive_indisponible", "Aucune édition du Radar dont la publication est attestée à cette date.")
+				answer.Coverage.Scope = "Éditions attestées au " + dates[0]
 				answer.Coverage.URL = site + "/radar/editions/"
 				answer.Links = []answerLink{{"Registre des archives vérifiées", answer.Coverage.URL}}
-				answer.citeAbsence("Éditions au "+dates[0], "Aucune édition vérifiée à cette date", answer.Coverage.URL)
+				answer.citeAbsence("registre", answer.Explanation, answer.Coverage.URL)
 				return answer, true, nil
 			}
 		}
@@ -211,7 +212,7 @@ func (c *snapshot) answerRadar(args answerArgs, text string, people []candidate)
 		answer.describe("sans-resultat", "archive_retiree", "L’édition a été retirée. Le registre conserve la date et la raison du retrait.")
 		answer.Coverage.URL = site + href
 		answer.Links = []answerLink{{"Avis de retrait de l’édition", answer.Coverage.URL}}
-		answer.citeAbsence("Édition retirée le "+withdrawal.str("on"), withdrawal.str("reason"), answer.Coverage.URL)
+		answer.citeAbsence("registre", "Édition retirée le "+withdrawal.str("on")+". "+withdrawal.str("reason"), answer.Coverage.URL)
 		return answer, true, nil
 	}
 	item := newAnswerItem(id, row.str("title"), site+href)
@@ -238,7 +239,7 @@ func (c *snapshot) answerRadar(args answerArgs, text string, people []candidate)
 		radarAddFact(&item, section, "iqr", "Écart interquartile", "points de pourcentage", id)
 		if radarNumber(section, "median") == "" {
 			item.Status = "donnees-insuffisantes"
-			answer.citeAbsence("Médiane de la "+route+" pour cette configuration", "Données insuffisantes", item.URL)
+			answer.citeAbsence("série", "Données insuffisantes pour calculer la médiane de cette configuration", item.URL)
 		}
 	case strings.HasPrefix(id, "paire-"):
 		item.Summary = row.str("protocol")
@@ -281,8 +282,8 @@ func (c *snapshot) answerRadar(args answerArgs, text string, people []candidate)
 		item.Summary = "Les relevés mensuels hors période électorale et les relevés de campagne ont des périmètres distincts."
 		item.addSource(answerSource{ID: id + "-arcom", Document: "Arcom", URL: row.str("recommendation"), Passage: "Périodes et catégories de relevés"})
 		if item.Status == "non-publie-dans-le-registre" {
-			answer.citeAbsence("Temps de parole et d’antenne de la présidentielle 2027",
-				"Aucun relevé électoral intégré à la date d’arrêt", row.str("recommendation"))
+			answer.citeAbsence("registre",
+				"Aucun relevé de la période présidentielle intégré à la date d’arrêt", row.str("recommendation"))
 			answer.Links = append(answer.Links, answerLink{"Registre électoral officiel de l’Arcom", row.str("source")})
 		}
 	case id == "chronologie":
