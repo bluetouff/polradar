@@ -154,13 +154,25 @@ export function collectionSummary({
         'indisponible',
         'incertain',
       ].includes(check.status)
-        ? [{ id, status: check.status, checkedAt: check.checkedAt }]
+        ? [
+            {
+              id,
+              status: check.status,
+              checkedAt: check.checkedAt,
+              actionable:
+                ['deplace', 'pdf-devenu-html'].includes(check.status) ||
+                [404, 410].includes(check.httpStatus) ||
+                (Number.isSafeInteger(check.echecsConsecutifs) &&
+                  check.echecsConsecutifs >= 2),
+            },
+          ]
         : [];
     },
   );
   const budgets =
     capacity?.version === 1 && sha.test(capacity.sourceCommit)
       ? Object.entries(capacity.limits ?? {}).flatMap(([name, value]) =>
+          !name.startsWith('Plus grand segment') &&
           Number.isSafeInteger(value?.used) &&
           value.used >= 0 &&
           Number.isSafeInteger(value.limit) &&
@@ -193,6 +205,60 @@ export function collectionSummary({
   };
 }
 
+export function actionableSummary(summary) {
+  return {
+    checkedAt: summary.checkedAt,
+    families: summary.families.filter(
+      ({ status, freshness, incidents, review }) =>
+        status !== 'verified' ||
+        freshness.endsWith('en-retard') ||
+        incidents > 0 ||
+        review > 0,
+    ),
+    sources: groupOriginActions(summary.origins),
+    links: summary.linkIssues.filter(({ actionable }) => actionable),
+    capacity: summary.capacity?.budgets ?? [],
+    publication:
+      summary.delivery?.status === 'autre-revision-servie'
+        ? summary.delivery
+        : null,
+  };
+}
+
+export function formatActionableSummary(summary) {
+  const label = (value) =>
+    String(value).replace(/[^\p{L}\p{N}., /():-]/gu, ' ');
+  const rows = [
+    ...summary.families.map(
+      ({ id, status, freshness, incidents, review }) =>
+        `Collecte ${label(id)} · ${label(status)} · ${label(freshness)} · ${incidents} incidents, ${review} à relire`,
+    ),
+    ...summary.sources.map(
+      ({ domain, action, total, examples }) =>
+        `${action === 'relire-le-document' ? 'Relire' : 'Recontrôler'} ${label(domain)} · ${total} sources (${examples.map(label).join(', ')})`,
+    ),
+    ...summary.links.map(
+      ({ id, status }) => `Lien ${label(id)} · ${label(status)}`,
+    ),
+    ...summary.capacity.map(
+      ({ name, used, limit }) =>
+        `Capacité ${label(name)} · ${((100 * used) / limit).toFixed(1)} % (${used} sur ${limit})`,
+    ),
+    ...(summary.publication
+      ? [
+          `Publication en retard · attendue ${label(summary.publication.expected.slice(0, 12))} · servie ${label(summary.publication.served.slice(0, 12))}`,
+        ]
+      : []),
+  ];
+  return [
+    '### Veille · à traiter',
+    '',
+    ...(rows.length
+      ? rows.map((row) => '- ' + row)
+      : ['Aucun incident à traiter.']),
+  ].join('\n');
+}
+
 async function localData(path, optional = false) {
   try {
     const stat = await lstat(path);
@@ -221,6 +287,8 @@ async function main() {
         default: projectFile('artifacts/source-links.json'),
       },
       origins: { type: 'boolean', default: false },
+      actionable: { type: 'boolean', default: false },
+      markdown: { type: 'boolean', default: false },
     },
   });
   const [history, sources, publication, capacity, links] = await Promise.all([
@@ -230,7 +298,7 @@ async function main() {
       localData(path, true),
     ),
   ]);
-  const { origins, ...summary } = collectionSummary({
+  const result = collectionSummary({
     history,
     sources,
     publication,
@@ -238,6 +306,16 @@ async function main() {
     links,
     now: Date.now(),
   });
+  if (values.actionable || values.markdown) {
+    const actionable = actionableSummary(result);
+    console.log(
+      values.markdown
+        ? formatActionableSummary(actionable)
+        : JSON.stringify(actionable, null, 2),
+    );
+    return;
+  }
+  const { origins, ...summary } = result;
   console.log(
     JSON.stringify(
       {

@@ -44,6 +44,16 @@ const olderEditions = editions.slice(recentEditions.length);
           <Icon name="clock" /> Éditions par date
         </a>
       )}
+      {page === 1 && (
+        <>
+          <a href="/campagne/">
+            <Icon name="historique" /> Chronologie
+          </a>
+          <a href="/agenda/">
+            <Icon name="map-pin" /> Rendez-vous de campagne
+          </a>
+        </>
+      )}
       <a href="/breves/rss.xml">
         <Icon name="rss" /> Flux RSS
       </a>

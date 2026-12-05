@@ -52,6 +52,36 @@ locale distincte par mesure si les exécutions sont simultanées.
 Comparer deux versions avec le même jeu, le même barème, le même modèle et le même
 mode. Les preuves du service et les réponses du modèle ont des scores distincts.
 
+### Exploiter les collectes
+
+La veille lance le relevé des temps de parole de l’Arcom chaque dimanche à
+20 h, heure de Paris. Le passage `arcom` permet aussi une exécution ciblée
+depuis Actions. La date de contrôle figure dans le journal des mises à jour.
+La page des temps de parole affiche le dernier mois présent dans les fichiers
+intégrés. Un contrôle peut réussir sans que l’Arcom ait publié un mois de plus.
+La série électorale est accessible séparément depuis cette page.
+
+Le relevé complet vérifie un lot borné d’URL officielles. La file alterne
+premiers contrôles et réexamens. Le journal permet de mesurer la part du
+catalogue déjà contrôlée. `node scripts/collection-summary.mjs --actionable`
+liste les retards, modifications à relire, liens en incident et budgets
+signalés lorsque les relevés correspondants sont disponibles localement.
+Les modifications d’interprétation et d’attribution restent éditoriales.
+
+### Vérifier les parcours publics
+
+`node scripts/measure-browser-budget.mjs http://127.0.0.1:44321 3 --check`
+mesure les pages stratégiques sur une prévisualisation à ce port. Le workflow
+Site vérifie les budgets
+de transfert et de stabilité visuelle. Les mesures d’affichage et
+d’interaction servent de référence pour une même configuration de Chromium.
+
+La couverture documentaire expose les années de publication connues et la
+nature des sources. Les repères de suivi des questions distinguent les
+propositions, les décisions promulguées, les recommandations
+institutionnelles et les applications constatées. Une observation doit
+citer une source datée et se rattacher à la décision concernée.
+
 En incident, conserver la dernière version validée et suivre le [retour arrière](../deploy/README.md#retour-arrière).
 Le manifeste, les contrôles d’empreintes et l’attestation accompagnent la
 restauration. Les secrets d’exploitation relèvent des comptes et environnements

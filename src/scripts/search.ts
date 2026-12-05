@@ -56,7 +56,8 @@ const context = searchContext();
 let visibleStep = '';
 let pendingScroll: { step: string; top: number } | undefined;
 const handoff = takeSearchHandoff();
-const localQuery = new URLSearchParams(location.hash.slice(1))
+const localParameters = new URLSearchParams(location.hash.slice(1));
+const localQuery = localParameters
   .get('q-local')
   ?.trim()
   .slice(0, queryInput.maxLength);
@@ -391,8 +392,27 @@ for (const button of discovery.querySelectorAll<HTMLButtonElement>(
     queryInput.focus({ preventScroll: true });
   });
 }
-if (handoff?.intent === 'answer')
+if (handoff?.intent === 'answer') {
   requestAnswer(new URLSearchParams({ q: handoff.query }), answerButton);
+} else if (
+  localQuery &&
+  localParameters.get('intention-locale') === 'reponse'
+) {
+  const hint = document.getElementById('search-handoff-status');
+  if (hint) {
+    hint.hidden = false;
+    answerButton.setAttribute('aria-describedby', hint.id);
+    answerButton.focus({ preventScroll: true });
+    form.addEventListener(
+      'submit',
+      () => {
+        hint.hidden = true;
+        answerButton.removeAttribute('aria-describedby');
+      },
+      { once: true },
+    );
+  }
+}
 async function exportSelection(format: 'csv' | 'json') {
   try {
     const rows = await selection();

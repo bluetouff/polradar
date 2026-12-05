@@ -51,6 +51,20 @@ jobs:
           HISTORY_BASE: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
         run: node scripts/check-history.mjs
       - run: npm run test:e2e
+      - name: Vérifier les budgets du navigateur en laboratoire
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          ./node_modules/.bin/astro preview --host 127.0.0.1 --port 44321 --ignore-lock > "$RUNNER_TEMP/preview-budget.log" 2>&1 &
+          preview=$!
+          trap 'kill "$preview" 2>/dev/null || true' EXIT
+          for _ in {1..20}; do
+            if curl --disable --fail --silent --max-time 1 --output /dev/null http://127.0.0.1:44321/; then
+              break
+            fi
+            sleep 0.25
+          done
+          node scripts/measure-browser-budget.mjs http://127.0.0.1:44321 2 --check > artifacts/browser-budget.jsonl
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: mcp/go.mod

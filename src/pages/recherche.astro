@@ -63,6 +63,10 @@ const recent = current
         ...recent.map(({ title }) => title),
       ]}
     />
+    <p id="search-handoff-status" class="results-meta" role="status" hidden>
+      Votre question est prête. Sélectionnez « Obtenir une réponse sourcée »
+      pour l’envoyer à Polradar.
+    </p>
     <details class="reader-options" id="search-options">
       <summary>Filtrer par candidat, thème, type ou année</summary>
       <div class="facet-filters">

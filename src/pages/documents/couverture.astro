@@ -1,9 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { dataset, scopes, formatDate } from '../../lib/data';
+import { dataset, scopes, sourceKinds, formatDate } from '../../lib/data';
 import {
   matrixEditions,
   matrixRows,
+  matrixSourceYears,
   matrixTopics,
 } from '../../lib/coverage-data';
 import { documents } from '../../lib/documents';
@@ -73,6 +74,25 @@ const measuresByScope = [
       </select>
     </label>
     <label>
+      Nature de la source
+      <select name="sourceKind">
+        <option value="">Toutes les sources</option>
+        {Object.entries(sourceKinds).map(([id, label]) => (
+          <option value={id}>{label}</option>
+        ))}
+      </select>
+    </label>
+    <label>
+      Année de publication de la source
+      <select name="sourceYear">
+        <option value="">Toutes les années</option>
+        {matrixSourceYears.map((year) => (
+          <option>{year}</option>
+        ))}
+        <option value="inconnue">Année de publication inconnue</option>
+      </select>
+    </label>
+    <label>
       Type de fiche
       <select name="scope">
         <option value="">Tous les types</option>
@@ -139,7 +159,8 @@ const measuresByScope = [
   <p>
     Une fiche compte une fois, y compris lorsqu’elle relève de plusieurs
     sous-thèmes. Les sources sont comptées par référence distincte dans chaque
-    thème. Zéro fiche indique un sujet à documenter dans la sélection.
+    thème. Les filtres de période et de nature portent sur une même source
+    citée. Zéro fiche indique un sujet à documenter dans la sélection.
   </p>
   <h2>Sections vérifiées et passages restant à traiter</h2>
   <p>
@@ -188,10 +209,13 @@ const measuresByScope = [
       countCoverage,
       type MatrixRecord,
       type MatrixFilter,
+      type MatrixReferences,
     } from '../../lib/coverage-matrix';
     const form = document.querySelector<HTMLFormElement>('#matrix-filters')!;
     const error = document.querySelector<HTMLElement>('#matrix-error')!;
-    let data: Promise<MatrixRecord[]> | undefined;
+    let data:
+      | Promise<{ records: MatrixRecord[]; references: MatrixReferences }>
+      | undefined;
     async function update() {
       try {
         data ??= fetch('/api/couverture-documentaire.json', {
@@ -200,11 +224,11 @@ const measuresByScope = [
           if (!r.ok) throw Error();
           const d = await r.json();
           if (d.version !== 1 || !Array.isArray(d.records)) throw Error();
-          return d.records;
+          return { records: d.records, references: d.references ?? {} };
         });
-        const rows = await data;
+        const { records, references } = await data;
         const filters = Object.fromEntries(new FormData(form)) as MatrixFilter;
-        const stat = countCoverage(rows, filters);
+        const stat = countCoverage(records, filters, references);
         for (const k of ['measures', 'documents', 'candidates'] as const)
           document.querySelector('[data-count="' + k + '"]')!.textContent =
             String(stat[k]);

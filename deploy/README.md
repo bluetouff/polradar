@@ -84,6 +84,10 @@ Pour une correction ordinaire, restaurer le contenu souhaité dans Git puis publ
 
 En incident, désactiver la seule ligne `# polradar-public-deploy` dans `crontab -e` avant une restauration manuelle. L’opérateur peut rétablir par remplacement atomique le lien vers l’une des versions conservées pour retour arrière. Le dossier initial reste disponible dans la sauvegarde privée. Ne pas copier aveuglément une archive dans la racine active.
 
+1. Relever les révisions servies par [le manifeste du site](https://polradar.fr/build.json) et [l’API du corpus](https://polradar.fr/api/v1/corpus). Identifier l’édition validée à restaurer.
+2. Après la bascule, exécuter `python3 scripts/etat-production.py --revision COMMIT_COMPLET --mcp-complet` depuis le dépôt. Contrôler le manifeste, les pages et la révision du corpus lue par le service.
+3. Réactiver le cron de publication après validation du correctif qui doit prendre la suite. Exécuter de nouveau le contrôle pour cette révision.
+
 ## Exploitation et réglages Apache
 
 L’opérateur peut inclure `apache-search-compression.conf` dans le seul vhost HTTPS de Polradar. Le fragment requiert `mod_filter` et `mod_deflate` et cible l’export JSON statique de la recherche. Après `apache2ctl configtest` et rechargement, comparer les GET avec et sans `Accept-Encoding: gzip`. Vérifier `Content-Encoding: gzip`, `Vary: Accept-Encoding` et l’égalité des empreintes après décompression. [Documentation Apache](https://httpd.apache.org/docs/2.4/mod/mod_deflate.html)

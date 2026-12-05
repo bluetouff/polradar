@@ -8,6 +8,7 @@ import QuestionAnswerIndex from '../../components/QuestionAnswerIndex.astro';
 import QuestionSources from '../../components/QuestionSources.astro';
 import EvidenceLinks from '../../components/EvidenceLinks.astro';
 import { relationsFor } from '../../lib/documentary-relations';
+import { questionFollowups } from '../../lib/question-followups';
 import { healthMeasures } from '../../lib/dossiers-territoriaux';
 import '../../styles/dossiers-terrain.css';
 import {
@@ -36,6 +37,7 @@ export function getStaticPaths() {
   return questions.map((q) => ({ params: { id: q.id }, props: { q } }));
 }
 const { q } = Astro.props;
+const followup = questionFollowups.find(({ id }) => id === q.id);
 const payrollReadings: Record<string, string> = {
   'attal-csg-salaires':
     'Sur la paie à 2 000 € bruts, la CSG actuelle est de 180,78 €. Effacer entièrement cette ligne libérerait ce montant avant impôt, à autres prélèvements constants. La campagne ne publie pas le barème reliant cet exemple à son gain maximal.',
@@ -325,6 +327,59 @@ const checkLabels = {
     </div>
   </section>
   <EvidenceLinks relations={proofRelations} perspectives={proofNodes} />
+  {followup && (
+    <section
+      class="section-space panel"
+      id="suivi-documentaire"
+      aria-labelledby="titre-suivi-documentaire"
+    >
+      <h2 id="titre-suivi-documentaire">Du débat à l’application</h2>
+      <dl>
+        <dt>Propositions et positions</dt>
+        <dd>
+          <a href="#titre-couverture">
+            Consulter les dossiers et leurs sources
+          </a>
+        </dd>
+        <dt>Décision juridique</dt>
+        {followup.decisions.map((decision) => (
+          <dd>
+            <a href={decision.url} rel="noreferrer">
+              {decision.title} ↗
+            </a>
+          </dd>
+        ))}
+        {followup.recommandations.length > 0 && (
+          <>
+            <dt>Recommandations institutionnelles</dt>
+            {followup.recommandations.map((note) => (
+              <dd>
+                <time datetime={note.date}>{formatDate(note.date)}</time>{' '}
+                <a href={note.source.url} rel="noreferrer">
+                  {note.summary} ↗
+                </a>
+              </dd>
+            ))}
+          </>
+        )}
+        <dt>Application constatée</dt>
+        {followup.applicationsConstatees.length ? (
+          followup.applicationsConstatees.map((note) => (
+            <dd>
+              <time datetime={note.date}>{formatDate(note.date)}</time>{' '}
+              <a href={note.source.url} rel="noreferrer">
+                {note.summary} ↗
+              </a>
+            </dd>
+          ))
+        ) : (
+          <dd>
+            Aucune observation d’application dans les pièces de ce dossier.
+          </dd>
+        )}
+      </dl>
+    </section>
+  )}
   <section
     class="q-coverage"
     id="couverture"

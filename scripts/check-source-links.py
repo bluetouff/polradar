@@ -81,7 +81,9 @@ def inspect(source, allowed_hosts):
     except ValueError:
         result['reason'] = 'destination-format-ou-reponse-refuses'
     else:
-        result['httpStatus'] = None if meta.get('deferred') else status
+        if meta.get('deferred'):
+            return None  # The host is still in its persisted Retry-After window.
+        result['httpStatus'] = status
         if status == 429:
             result.update(status='limite', reason='retry-after')
         elif status in (401, 403, 451):
@@ -101,7 +103,16 @@ def inspect(source, allowed_hosts):
     return result
 
 
-def run(sources, previous, *, limit, now, selected=(), clock=monotonic):
+def citation_counts(measures):
+    counts = Counter()
+    for measure in measures:
+        if measure.get('scope') != 'archive':
+            counts.update({ref['sourceId'] for ref in measure.get('sourceRefs', [])})
+    return counts
+
+
+def run(sources, previous, *, limit, now, selected=(), clock=monotonic, citations=None):
+    citations = citations or {}
     hosts = {urlsplit(source['url']).hostname for source in sources}
     checks = {
         source['id']: previous[source['id']]
@@ -109,26 +120,64 @@ def run(sources, previous, *, limit, now, selected=(), clock=monotonic):
         if isinstance(previous.get(source['id']), dict)
         and previous[source['id']].get('urlSha256') == watch.http_cache.key(source['url'])
     }
-    candidates = sorted(
-        (due_date(checks.get(source['id']), watch.http_cache.key(source['url'])), source['id'], source)
-        for source in sources
-        if not selected or source['id'] in selected
-    )
+    recent = (now - timedelta(days=30)).date().isoformat()
+
+    def priority(source):
+        return (
+            source.get('kind') not in ('institution', 'campagne', 'parti'),
+            (source.get('published') or '') < recent,
+            -citations.get(source['id'], 0),
+            source['id'],
+        )
+
+    new, revisits = [], []
+    for source in sources:
+        identifier = source['id']
+        if selected and identifier not in selected:
+            continue
+        prior = checks.get(identifier)
+        due = due_date(prior, watch.http_cache.key(source['url']))
+        if due > now:
+            continue
+        if prior is None:
+            new.append(source)
+        else:
+            revisits.append((due, source))
+    new.sort(key=priority)
+    revisits.sort(key=lambda pair: (pair[0], priority(pair[1])))
+    pending = iter(new)
+    repeat = iter(source for _, source in revisits)
     host_counts = Counter()
     completed = Counter()
     deadline = clock() + RUN_SECONDS
-    for due, source_id, source in candidates:
-        if due > now or completed.total() >= limit or clock() + CHECK_SECONDS > deadline:
+
+    def next_origin(queue):
+        for source in queue:
+            host = urlsplit(source['url']).hostname
+            if host is not None and host_counts[host.removeprefix('www.')] < MAX_PER_HOST:
+                return source, host.removeprefix('www.')
+        return None
+
+    for index in range(limit):
+        if clock() + CHECK_SECONDS > deadline:
             break
-        host = urlsplit(source['url']).hostname
-        if host is None:
-            continue
-        family = host.removeprefix('www.')
-        if host_counts[family] >= MAX_PER_HOST:
-            continue
+        # Reserve alternate slots for first checks so frequent producers
+        # cannot crowd the rest of the catalogue out of the rotation.
+        first, second = (pending, repeat) if index % 2 == 0 else (repeat, pending)
+        chosen = next_origin(first) or next_origin(second)
+        if chosen is None:
+            break
+        source, family = chosen
         host_counts[family] += 1
-        checks[source_id] = inspect(source, hosts & {family, 'www.' + family})
-        completed[checks[source_id]['status']] += 1
+        check = inspect(source, hosts & {family, 'www.' + family})
+        if check is None:
+            completed['differe'] += 1
+            continue
+        failures = checks.get(source['id'], {}).get('echecsConsecutifs', 0)
+        if check['status'] in {'indisponible', 'restreint', 'incertain'}:
+            check['echecsConsecutifs'] = min(9, failures + 1) if type(failures) is int and failures >= 0 else 1
+        checks[source['id']] = check
+        completed[check['status']] += 1
     return checks, dict(completed)
 
 
@@ -147,7 +196,9 @@ def main():
     if len(args.source) > 30 or not selected.issubset({source['id'] for source in sources}):
         parser.error('Choisir jusqu’à 30 identifiants du registre des sources')
     watch.configure_cache(output.with_suffix('.http.json'))
-    checks, completed = run(sources, previous, limit=args.limit, now=datetime.now(timezone.utc), selected=selected)
+    measures = json.loads((ROOT / 'src/data/measures.json').read_text(encoding='utf-8'))
+    checks, completed = run(sources, previous, limit=args.limit, now=datetime.now(timezone.utc),
+                            selected=selected, citations=citation_counts(measures))
     watch.STATE.save()
     data = json.dumps({'version': 1, 'checks': checks}, ensure_ascii=False, indent=2) + '\n'
     if len(data.encode()) > REPORT_LIMIT:
@@ -161,7 +212,10 @@ def main():
             temp_path.replace(output)
         finally:
             temp_path.unlink(missing_ok=True)
-    print(json.dumps({'controles': completed, 'sourcesDansLeJournal': len(checks)}, ensure_ascii=False))
+    total = sum(not selected or source['id'] in selected for source in sources)
+    covered = sum(not selected or source_id in selected for source_id in checks)
+    print(json.dumps({'controles': completed, 'sourcesDansLeJournal': covered,
+                      'sourcesDansLePerimetre': total}, ensure_ascii=False))
 
 
 if __name__ == '__main__':
