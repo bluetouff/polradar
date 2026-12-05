@@ -111,6 +111,15 @@ function mediaReport() {
 test('le passage complet publie les replays et les reports sourcés dans la chronologie', () => {
   const db = data(),
     r = mediaReport();
+  const postponedMeeting = r.media.reports[0];
+  db.sources.push({ id: 'communique', url: postponedMeeting.url });
+  db.events.push({
+    id: 'grand-oral-annonce',
+    kind: 'announced',
+    title: postponedMeeting.title,
+    date: postponedMeeting.newDate,
+    sources: ['communique'],
+  });
   integrate(r, db, '1234', 1, now, mediaConfig);
   const replay = db.events.find(({ id }) => id.startsWith('replay-'));
   const postponed = db.events.find(({ id }) => id.startsWith('report-'));
@@ -119,6 +128,10 @@ test('le passage complet publie les replays et les reports sourcés dans la chro
   assert.equal(postponed.date, day);
   assert.equal(postponed.eventDate, '2026-11-28');
   assert.match(postponed.description, /22 novembre 2026.*28 novembre 2026/);
+  assert.equal(
+    db.events.find(({ id }) => id === 'grand-oral-annonce').date,
+    postponed.eventDate,
+  );
   const changes = db.reviews[0].hosted.changes;
   assert.ok(
     [replay, postponed].every(
@@ -161,7 +174,9 @@ test('une vidéo déjà recensée reçoit le lien du diffuseur et un report déj
   };
   db.events.push(original, {
     id: 'grand-oral',
-    date: postponed.newDate,
+    kind: 'past',
+    date: postponed.published,
+    eventDate: postponed.newDate,
     title: postponed.title + ' reporté',
     sources: ['communique'],
   });
