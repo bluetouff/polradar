@@ -91,12 +91,34 @@ func TestCrossCollectionRetrievalThroughRESTAndMCP(t *testing.T) {
 	h := handler(&store{root: root}, openUsage(t.TempDir(), time.Now()))
 	result := answerThroughTransports(t, h, "Où est décrit le balisage des ports fluviaux ?", strings.Repeat("a", 40))
 	expectComparisonFields(t, result.Data, map[string]any{
-		"/etat": "partiel", "/intention": "recherche", "/motif": "pieces_connexes",
+		"/etat": "documente", "/intention": "proposition",
 		"/resultats/0/sources/0/url": "https://example.org/droit/ports#balisage",
 	})
 	if result.Empty {
 		t.Fatal("la pièce retrouvée doit rester accessible par les deux transports")
 	}
+	question := "Le balisage des ports fluviaux nécessite-t-il une distance de 80 mètres ?"
+	missing := answerThroughTransports(t, h, question, strings.Repeat("a", 40))
+	expectComparisonFields(t, missing.Data, map[string]any{
+		"/etat": "sans-resultat", "/resultats": []any{}, "/pistes/0/libelle": "Balisage des ports fluviaux",
+	})
+	if !missing.Empty {
+		t.Fatal("une piste ne documente pas la distance demandée")
+	}
+	documents := answerArgsThroughTransports(t, h, answerArgs{
+		Question: "balisage des ports fluviaux", Mode: "recherche", ExpectedRevision: strings.Repeat("a", 40),
+	})
+	if documents.Empty {
+		t.Fatal("la recherche de documents doit retrouver la pièce")
+	}
+	batch := answerArgsThroughTransports(t, h, answerArgs{Requests: []answerRequest{
+		{ID: "ou", Question: "Où est décrit le balisage des ports fluviaux ?"},
+		{ID: "distance", Question: question},
+	}, ExpectedRevision: strings.Repeat("a", 40)})
+	expectComparisonFields(t, batch.Data, map[string]any{
+		"/etat": "partiel", "/volets/0/etat": "documente", "/volets/1/etat": "sans-resultat", "/volets/1/indicesResultats": []any{},
+		"/volets/1/pistes/0/libelle": "Balisage des ports fluviaux",
+	})
 }
 
 func TestCrossCollectionRetrievalSeparatesSubjects(t *testing.T) {

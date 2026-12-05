@@ -52,7 +52,9 @@ test('les filtres de la question sont envoyés ensemble après validation', asyn
     page.getByRole('list', { name: 'Filtres actifs' }),
   ).toContainText('Raphaël Glucksmann');
   expect(posts).toEqual([]);
-  await query.press('Enter');
+  await page
+    .getByRole('button', { name: 'Obtenir une réponse sourcée' })
+    .click();
   await expect(
     page.getByRole('heading', { name: 'Retraites dans les programmes' }),
   ).toBeVisible();
@@ -82,7 +84,9 @@ test('une réponse sans confirmation des filtres ne présente aucune preuve', as
   await page.goto('/recherche/#candidate=glucksmann');
   const query = page.getByRole('searchbox');
   await query.fill(question);
-  await query.press('Enter');
+  await page
+    .getByRole('button', { name: 'Obtenir une réponse sourcée' })
+    .click();
   await expect(
     page.getByRole('heading', { name: 'Filtres documentaires indisponibles' }),
   ).toBeFocused();
@@ -104,7 +108,9 @@ test('le retour puis le rechargement retrouvent la preuve ouverte et la révisio
   await page.goto('/recherche/');
   const input = page.getByRole('searchbox');
   await input.fill(question);
-  await input.press('Enter');
+  await page
+    .getByRole('button', { name: 'Obtenir une réponse sourcée' })
+    .click();
   const proof = page.getByRole('link', { name: 'Passage de la proposition' });
   await page.getByText('Autre source', { exact: true }).press('Enter');
   await expect(proof).toBeVisible();
@@ -154,7 +160,9 @@ test('le stockage refusé permet encore de revenir à une réponse dans cette pa
   await page.goto('/recherche/');
   const query = page.getByRole('searchbox');
   await query.fill(question);
-  await query.press('Enter');
+  await page
+    .getByRole('button', { name: 'Obtenir une réponse sourcée' })
+    .click();
   await expect(page.locator('#answer-panel')).toBeVisible();
   await query.fill('CSG');
   await query.press('Enter');
@@ -176,7 +184,9 @@ test('la reprise d’un document dont le contexte a été effacé vide la questi
   await page.goto('/recherche/');
   const query = page.getByRole('searchbox');
   await query.fill(question);
-  await query.press('Enter');
+  await page
+    .getByRole('button', { name: 'Obtenir une réponse sourcée' })
+    .click();
   await expect(page.locator('#answer-panel')).toBeVisible();
   await page.evaluate(() => {
     sessionStorage.setItem(
@@ -211,7 +221,9 @@ test('la réponse arrivée après pagination se restaure à la bonne page', asyn
   const query = page.getByRole('searchbox');
   const topic = 'Que proposent les candidats sur l’emploi ?';
   await query.fill(topic);
-  await query.press('Enter');
+  await page
+    .getByRole('button', { name: 'Obtenir une réponse sourcée' })
+    .click();
   const pager = page
     .getByRole('navigation', { name: 'Pagination des résultats' })
     .first();
@@ -256,6 +268,7 @@ test('les passages reprennent au même repère après retour sans retransmettre 
     });
   });
   await page.getByRole('searchbox').fill('retraites');
+  await page.locator('#search-options summary').press('Enter');
   await page.locator('#search-passages').click();
   await expect(page.locator('#answer-next')).toBeVisible();
   await page.locator('#answer-next').click();
@@ -294,7 +307,9 @@ test('une sélection bornée annonce immédiatement sa couverture', async ({
   });
   await page.goto('/recherche/#theme=retraites');
   await page.getByRole('searchbox').fill(question);
-  await page.getByRole('searchbox').press('Enter');
+  await page
+    .getByRole('button', { name: 'Obtenir une réponse sourcée' })
+    .click();
   await expect(page.locator('#answer-explanation')).toHaveText(
     '9 propositions correspondent aux filtres. La première est affichée.',
   );

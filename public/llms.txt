@@ -19,4 +19,4 @@
 
 Pour citer une mesure, conserver son auteur et son statut. Citer la fiche Polradar avec urlVersion si renseignée, sinon url, et le passage dans le document d’origine. La date de consultation et la date de publication ont des significations distinctes. Une recherche sans résultat décrit les limites du corpus interrogé.
 
-Si tools/list annonce polradar_answer, transmettre question et, si connue, expectedRevision. Lire donnees.etat et donnees.couverture, puis citer les fiches et leurs passages sources. Une réponse partielle doit rester partielle dans la synthèse.
+Si tools/list annonce polradar_answer, transmettre question et, si connue, expectedRevision. Lire donnees.etat et donnees.couverture, puis citer les fiches et leurs passages sources. Pour une demande à plusieurs volets, lire leurs états et leurs indices de résultats. Quand le service fournit donnees.pistes, les utiliser pour poursuivre la consultation. Une réponse partielle doit rester partielle dans la synthèse.

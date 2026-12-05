@@ -58,7 +58,8 @@ def main():
                 server=next((s for s in result['data'] if s['name']=='polradar_recette'),{})
                 if server.get('tools'): break
                 time.sleep(1)
-            assert len(server.get('tools',{}))==11
+            names={tool['name'] for tool in server.get('tools',{}).values()}
+            assert {'polradar_answer','polradar_search','polradar_measure','polradar_donnees'} <= names
             thread=send('thread/start',{'cwd':work,'ephemeral':True,'approvalPolicy':'never','sandbox':'read-only'})['thread']['id']
             def search(arguments):
                 result=send('mcpServer/tool/call',{'threadId':thread,'server':'polradar_recette','tool':'polradar_search','arguments':arguments})
@@ -69,7 +70,7 @@ def main():
             second=search(dict(args,offset=1,expectedRevision=first['revisionDuSite']))['structuredContent']
             assert second['revisionDuSite']==first['revisionDuSite'] and second['donnees']['offset']==1
             assert search({'limit':999}).get('isError') is True
-            print('Codex : onze outils découverts, deux pages, source officielle et erreur contrôlée.')
+            print(f'Codex : {len(names)} outils découverts, deux pages, source officielle et erreur contrôlée.')
         finally:
             sel.close()
             client.terminate()

@@ -1,11 +1,13 @@
 ---
 import Icon from './Icon.astro';
+import SearchQuery from './SearchQuery.astro';
 import { electionRounds } from '../lib/data';
 import photoSmall from '../assets/edition/palais-bourbon-680.webp?url';
 import photoLarge from '../assets/edition/palais-bourbon-1360.webp?url';
 import photoMobile from '../assets/edition/palais-bourbon-680.avif?url';
 
 const subjects = [
+  ['/questions/', 'Toutes les questions'],
   ['/themes/retraites/', 'Retraites'],
   ['/comparer/?theme=climat&question=climat-production-nucleaire', 'Nucléaire'],
   ['/votes/recherche/', 'Votes au Parlement'],
@@ -47,24 +49,11 @@ const date = new Intl.DateTimeFormat('fr-FR', {
       data-cover-search
       hidden
     >
-      <label for="cover-query">Que voulez-vous comprendre ?</label>
-      <div>
-        <input
-          id="cover-query"
-          type="search"
-          maxlength="200"
-          placeholder="Ex. âge légal de départ"
-          autocomplete="off"
-          aria-describedby="cover-search-privacy"
-          required
-        />
-        <button class="button primary" type="submit">
-          <Icon name="search" /> Rechercher
-        </button>
-      </div>
-      <p class="cover-noscript" id="cover-search-privacy">
-        Une question complète est envoyée à Polradar quand vous la validez.
-      </p>
+      <SearchQuery
+        id="cover-query"
+        label="Que voulez-vous comprendre ?"
+        required
+      />
     </form>
     <noscript>
       <p class="cover-noscript">
@@ -120,7 +109,11 @@ const date = new Intl.DateTimeFormat('fr-FR', {
       input?.focus();
       return;
     }
-    if (handoffSearch(query)) {
+    const intent =
+      event.submitter?.dataset.searchIntent === 'answer'
+        ? 'answer'
+        : 'documents';
+    if (handoffSearch(query, intent)) {
       location.assign(form.action);
     } else {
       const target = new URL(form.action);
@@ -219,63 +212,15 @@ const date = new Intl.DateTimeFormat('fr-FR', {
   }
   .cover-search {
     max-width: 46rem;
+    --search-privacy-ink: #e2eff1;
   }
-  .cover-search label {
-    display: block;
-    margin-bottom: 0.4rem;
-    font-size: 0.9rem;
-    font-weight: 660;
+  .cover-search :global(.query-actions .button:not(.primary)) {
+    color: #f6fafb;
+    background: #193744;
+    border-color: #adc7ce;
   }
-  .cover-search > div {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0.3rem;
-    padding: 0.25rem;
-    border: 1px solid #adc7ce;
-    border-radius: 0.75rem;
-    background: #f8faf9;
-  }
-  .cover-search > div:focus-within {
-    border-color: var(--cover-mint);
-    box-shadow: 0 0 0 2px var(--cover-mint);
-  }
-  .cover-search input,
-  .cover-search button {
-    min-height: 3rem;
-    border-radius: 0.5rem;
-    font-family: var(--sans);
-  }
-  .cover-search input {
-    width: 100%;
-    min-width: 0;
-    border: 1px solid transparent;
-    background: transparent;
-    color: #172f3c;
-    font-size: 0.98rem;
-  }
-  .cover-search input::placeholder {
-    color: #50636e;
-  }
-  .cover-search input:focus-visible {
-    outline: 2px solid #245c60;
-    outline-offset: -2px;
-  }
-  .cover-search button {
-    gap: 0.38rem;
-    border-color: #23565b;
-    background: #23565b;
-    color: white;
-  }
-  .cover-search button:hover {
-    background: #142f3e;
-  }
-  .cover-search button:focus-visible {
-    outline-color: #23565b;
-  }
-  .cover-search button :global(.icon) {
-    width: 1.05rem;
-    height: 1.05rem;
-    flex: none;
+  .cover-search :global(.query-actions button:focus-visible) {
+    outline-color: #ccefe8;
   }
   .cover-subjects {
     display: flex;
@@ -434,10 +379,16 @@ const date = new Intl.DateTimeFormat('fr-FR', {
       --cover-gutter: 0.85rem;
       border-radius: 1rem;
     }
-    .cover-search button {
-      padding-inline: 0.65rem;
+    .cover-search :global(.query-actions) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .cover-search button :global(.icon) {
+    .cover-search :global(.query-actions button) {
+      min-inline-size: 0;
+      padding-inline: 0.35rem;
+      white-space: normal;
+    }
+    .cover-search :global(.query-actions .icon) {
       display: none;
     }
   }

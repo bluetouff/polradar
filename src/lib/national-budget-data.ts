@@ -29,7 +29,7 @@ export const nationalBudget = {
       status: budget.status,
       unit: budget.unit,
       scope: budget.scope,
-      values: accounts,
+      values: { ...accounts, debt: budget.values.debt },
       source: { title: source.title, url: source.url },
     },
     {

@@ -169,6 +169,15 @@ const steps = [
         publiée ou le document source.
       </p>
       <p>
+        Dans une réponse documentaire, <code>resultats</code> contient les
+        pièces qui étayent les éléments présentés. <code>pistes</code> propose
+        des lectures connexes. Pour chaque volet, utilisez son état et ses
+        indices avant de citer un résultat. Une absence décrit le corpus
+        consulté à cette révision. Si le service répond <code>429</code>,
+        attendez le délai indiqué par <code>Retry-After</code> avant de
+        réessayer.
+      </p>
+      <p>
         En mode recherche, <code>cursor: "debut"</code> demande un curseur. Pour
         lire la suite, renvoyez <code>couverture.curseurSuivant</code> dans{' '}
         <code>cursor</code> avec les mêmes paramètres et omettez{' '}

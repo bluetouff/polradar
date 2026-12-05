@@ -149,7 +149,7 @@ func TestPublishedRetrievalPollsUseVerifiedPages(t *testing.T) {
 	result.describe("sans-resultat", "aucune_correspondance", "")
 	c.recoverDocumentaryPieces(&result, question, nil)
 	want := []string{"1500 " + ipsosOctobreNotice + "#page=4", "883 " + clusterNovembreNotice + "#page=2"}
-	if result.Intent != "recherche" || result.Reason != "pieces_connexes" || !slices.Equal(retrievalPollFactLinks(result.Results), want) {
+	if result.Intent != "sondage" || result.State != "documente" || !slices.Equal(retrievalPollFactLinks(result.Results), want) {
 		t.Fatalf("les volets de sondage ont perdu leur notice ou leur preuve : %+v", result.Results)
 	}
 }

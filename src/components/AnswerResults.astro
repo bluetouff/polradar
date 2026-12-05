@@ -8,6 +8,9 @@ const { queryId, catalogueId } = Astro.props;
 ---
 
 <p id="answer-progress" role="status" class="answer-help"></p>
+<button id="answer-cancel" class="button small" type="button" hidden>
+  Annuler la demande
+</button>
 <section
   id="answer-panel"
   aria-labelledby="answer-title"
@@ -36,11 +39,19 @@ const { queryId, catalogueId } = Astro.props;
       Actualiser la réponse
     </button>
   </div>
+  <section id="answer-parts" aria-labelledby="answer-parts-title" hidden>
+    <h3 id="answer-parts-title">Volets de la demande</h3>
+    <ol id="answer-part-list"></ol>
+  </section>
   <ol id="answer-results"></ol>
   <button id="answer-next" class="button small" type="button" hidden>
     Résultats suivants
   </button>
   <nav id="answer-paths" aria-label="Approfondir la réponse" hidden></nav>
+  <section id="answer-related" aria-labelledby="answer-related-title" hidden>
+    <h3 id="answer-related-title">Pistes de consultation</h3>
+    <ul id="answer-related-links"></ul>
+  </section>
   <details id="answer-coverage" hidden>
     <summary>Couverture et édition</summary>
     <div id="answer-scope"></div>

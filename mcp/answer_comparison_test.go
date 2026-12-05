@@ -12,7 +12,11 @@ import (
 
 func answerThroughTransports(t *testing.T, h http.Handler, question string, revision string) output {
 	t.Helper()
-	args := answerArgs{Question: question, ExpectedRevision: revision}
+	return answerArgsThroughTransports(t, h, answerArgs{Question: question, ExpectedRevision: revision})
+}
+
+func answerArgsThroughTransports(t *testing.T, h http.Handler, args answerArgs) output {
+	t.Helper()
 	body, err := json.Marshal(args)
 	if err != nil {
 		t.Fatal(err)
@@ -31,7 +35,7 @@ func answerThroughTransports(t *testing.T, h http.Handler, question string, revi
 		!reflect.DeepEqual(restOutput, mcpOutput.Result.StructuredContent) {
 		t.Fatalf("parité de transport : REST %d %s, MCP %d %s", rest.Code, rest.Body.String(), mcp.Code, mcp.Body.String())
 	}
-	if restOutput.Commit != revision {
+	if restOutput.Commit != args.ExpectedRevision {
 		t.Fatalf("révision inattendue %s", restOutput.Commit)
 	}
 	if rest.Body.Len() > maxOutput {

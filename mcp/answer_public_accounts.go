@@ -15,25 +15,46 @@ const publicAccountsYear = `(?:19|20)[0-9]{2}`
 
 var (
 	publicBalanceYear         = regexp.MustCompile(`\bsolde(?: signe)? (?:public|(?:de l ensemble )?des administrations publiques|des comptes publics)(?: francais(?:es)?| en france)?(?: annuel)? (?:(?:en|pour|de) |(?:de |pour |au titre de )?(?:l )?(?:exercice|annee) )?(` + publicAccountsYear + `)\b`)
-	publicAccountsPublication = regexp.MustCompile(`\b(?:comptes(?: publics| nationaux| de reference)?(?: parus| publies| diffuses)?|publication(?: des comptes(?: publics| nationaux| de reference)?)?)(?: en| le| du| de| d)? ((?:[0-9]{1,2}(?:er)? )?(?:` +
+	publicDebtYear            = regexp.MustCompile(`\b(?:dette (?:publique(?: brute)?|brute des administrations publiques|des administrations publiques(?: brute)?)|(?:ratio d )?endettement public brut)(?: francais(?:es)?| en france)? (?:(?:a |pour )?(?:la )?fin(?: de)? )?(` + publicAccountsYear + `)\b`)
+	publicAccountsPublication = regexp.MustCompile(`\b(?:comptes(?: publics| nationaux| de reference)?(?: annuels)?(?: parus| publies| diffuses)?|publication(?: des comptes(?: publics| nationaux| de reference)?(?: annuels)?)?)(?: en| le| du| de| d)? ((?:[0-9]{1,2}(?:er)? )?(?:` +
 		strings.Join(answerMonths, "|") + `) ` + publicAccountsYear + `|` + publicAccountsYear + ` [0-9]{2}(?: [0-9]{2})?)\b`)
 	publicBalanceUnit    = regexp.MustCompile(`\b(points? (?:de pib|de produit interieur brut)|pourcentage (?:du pib|du produit interieur brut))\b`)
-	publicBalanceFraming = tokenSet(strings.Fields("a affiche apres article aux chiffre combien dans d de des dites donne donnez du en est figure figurait figurant france indique indiquee indiquez insee il l la le les moi par paru parus pour publie publiee publies qu quel quelle s selon eleve tel telle tire titre un une valeur vaut"))
+	publicBalanceFraming = tokenSet(strings.Fields("a affiche apres article aux chiffre combien dans d de des dites donne donnez du en est figure figurait figurant france indique indiquee indiquez insee il l la le les moi par paru parus pour publie publiee publies qu quel quelle s selon eleve t tel telle tire titre un une valeur vaut"))
 )
 
-// Recognize a single fact with a publication date separate from its fiscal year.
-func publicBalanceRequest(question string) (year int, days documentaryDays, unit string, ok bool) {
+type publicAccountsMetric struct {
+	field, title, passage string
+	pattern               *regexp.Regexp
+}
+
+var publicAccountMetrics = []publicAccountsMetric{
+	{"balance", "Solde des administrations publiques", "Déficit au sens de Maastricht", publicBalanceYear},
+	{"debt", "Dette brute des administrations publiques", "Dette des administrations publiques (brute)", publicDebtYear},
+}
+
+// Recognize one indicator with a publication date separate from its fiscal year.
+func publicAccountsRequest(question string) (metric publicAccountsMetric, year int, days documentaryDays, unit string, ok bool) {
 	if strings.Count(question, "?") > 1 || strings.Contains(question, ";") {
 		return
 	}
 	text := normalize(strings.ReplaceAll(question, "%", " pourcentage "))
-	years := publicBalanceYear.FindAllStringSubmatch(text, 2)
+	var years [][]string
+	for _, candidate := range publicAccountMetrics {
+		found := candidate.pattern.FindAllStringSubmatch(text, 2)
+		if len(found) == 0 {
+			continue
+		}
+		if len(years) > 0 {
+			return
+		}
+		years, metric = found, candidate
+	}
 	editions := publicAccountsPublication.FindAllStringSubmatch(text, 2)
 	units := publicBalanceUnit.FindAllStringSubmatch(text, 2)
 	if len(years) != 1 || len(editions) != 1 || len(units) > 1 {
 		return
 	}
-	framing := publicBalanceUnit.ReplaceAllString(publicAccountsPublication.ReplaceAllString(publicBalanceYear.ReplaceAllString(text, " "), " "), " ")
+	framing := publicBalanceUnit.ReplaceAllString(publicAccountsPublication.ReplaceAllString(metric.pattern.ReplaceAllString(text, " "), " "), " ")
 	for _, word := range strings.Fields(framing) {
 		if !publicBalanceFraming[word] {
 			return
@@ -54,7 +75,7 @@ func publicBalanceRequest(question string) (year int, days documentaryDays, unit
 	}
 	days, ok = calendarPeriodDays(period)
 	if !ok || days.first[:4] < years[0][1] {
-		return 0, documentaryDays{}, "", false
+		return publicAccountsMetric{}, 0, documentaryDays{}, "", false
 	}
 	unit = "% du PIB"
 	if len(units) == 1 && strings.HasPrefix(units[0][1], "point") {
@@ -64,17 +85,17 @@ func publicBalanceRequest(question string) (year int, days documentaryDays, unit
 }
 
 func (c *snapshot) answerPublicAccounts(question string) (documentaryAnswer, bool, error) {
-	year, edition, unit, matched := publicBalanceRequest(question)
+	metric, year, edition, unit, matched := publicAccountsRequest(question)
 	if !matched {
 		return documentaryAnswer{}, false, nil
 	}
 	result := newDocumentaryAnswer("economie")
-	result.Title = "Solde des administrations publiques"
+	result.Title = metric.title
 	result.Coverage.URL = site + "/economie/finances-publiques/"
 	result.Coverage.Scope = "Comptes publics de référence de l’édition du corpus"
 	result.Links = []answerLink{{"Consulter les finances publiques", result.Coverage.URL}}
 	result.finish(0, "")
-	result.describe("sans-resultat", "comptes_publics_non_disponibles", "Le corpus ne contient pas de solde publié pour cet exercice dans l’édition demandée.")
+	result.describe("sans-resultat", "comptes_publics_non_disponibles", "Le corpus ne contient pas ce chiffre pour cet exercice dans l’édition demandée.")
 	if c.contract.major(publicAccountsCollection) != dataMajor {
 		return result, true, nil
 	}
@@ -93,9 +114,9 @@ func (c *snapshot) answerPublicAccounts(question string) (documentaryAnswer, boo
 	if json.Unmarshal(row["values"], &values) != nil || json.Unmarshal(row["source"], &original) != nil {
 		return result, true, nil
 	}
-	value := string(values["balance"])
+	value := string(values[metric.field])
 	source := answerSource{ID: publicAccountsID, Document: original.str("title"),
-		URL: answerDocumentURL(original.str("url")), Publication: date}
+		URL: answerDocumentURL(original.str("url")), Publication: date, Passage: fmt.Sprintf("Tableau des comptes, ligne « %s », colonne %d", metric.passage, year)}
 	if !answerNumberParts.MatchString(value) || source.URL == "" || source.Document == "" {
 		return result, true, nil
 	}
@@ -113,9 +134,14 @@ func (c *snapshot) answerPublicAccounts(question string) (documentaryAnswer, boo
 	item := newAnswerItem(publicAccountsID, title, source.URL)
 	item.Date, item.Kind, item.Status = date, "publication", row.str("status")
 	item.addSource(source)
-	item.Facts = []answerFact{{Label: result.Title, Value: value, Unit: unit, Period: strconv.Itoa(year),
+	period := strconv.Itoa(year)
+	if metric.field == "debt" {
+		period = "Fin " + period
+		scope += " Dette au sens de Maastricht."
+	}
+	item.Facts = []answerFact{{Label: result.Title, Value: value, Unit: unit, Period: period,
 		Basis: scope, Condition: condition, SourceID: source.ID}}
 	result.Results = []answerItem{item}
-	result.finish(1, "Solde signé publié dans les comptes publics de référence.")
+	result.finish(1, "Valeur publiée dans les comptes publics de référence.")
 	return result, true, nil
 }

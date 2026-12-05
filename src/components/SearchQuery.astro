@@ -1,0 +1,168 @@
+---
+import Icon from './Icon.astro';
+import { candidates, themes } from '../lib/data';
+
+interface Props {
+  id: string;
+  label: string;
+  required?: boolean;
+  titles?: string[];
+}
+const { id, label, required, titles = [] } = Astro.props;
+const suggestions = [
+  ...new Set([
+    ...candidates.map(({ name }) => name),
+    ...candidates.map(({ party }) => party),
+    ...themes.map(({ label }) => label),
+    ...titles,
+  ]),
+]
+  .filter(Boolean)
+  .sort((a, b) => a.localeCompare(b, 'fr'));
+---
+
+<div class="search-query-control" data-query-control>
+  <label for={id}>{label}</label>
+  <input
+    id={id}
+    type="search"
+    name="q"
+    maxlength="200"
+    placeholder="Ex. âge légal de départ"
+    autocomplete="off"
+    aria-describedby={`${id}-privacy`}
+    required={required}
+  />
+  <datalist id={`${id}-suggestions`}>
+    {suggestions.map((suggestion) => (
+      <option value={suggestion} />
+    ))}
+  </datalist>
+  <ul
+    class="query-suggestions"
+    aria-label="Suggestions de recherche"
+    hidden
+  ></ul>
+  <div class="query-actions">
+    <button class="button primary" type="submit" data-search-intent="documents">
+      <Icon name="search" /> Rechercher des documents
+    </button>
+    <button class="button" type="submit" data-search-intent="answer">
+      Obtenir une réponse sourcée
+    </button>
+  </div>
+  <p id={`${id}-privacy`} class="query-privacy">
+    La recherche dans le catalogue reste dans votre navigateur. Demander une
+    réponse sourcée envoie le texte de la question au serveur de Polradar.
+  </p>
+</div>
+
+<script>
+  import { normalize } from '../lib/features.mjs';
+
+  for (const control of document.querySelectorAll<HTMLElement>(
+    '[data-query-control]',
+  )) {
+    const input = control.querySelector<HTMLInputElement>('input')!;
+    const options = [
+      ...control.querySelectorAll<HTMLOptionElement>('datalist option'),
+    ].map(({ value }) => ({ label: value, key: normalize(value) }));
+    const list = control.querySelector<HTMLUListElement>('ul')!;
+    const hide = () => {
+      list.hidden = true;
+      list.replaceChildren();
+    };
+    input.addEventListener('input', () => {
+      hide();
+      const query = normalize(input.value).trim();
+      if (query.length < 2) return;
+      for (const { label } of options
+        .filter(({ key }) => key !== query && key.includes(query))
+        .slice(0, 5)) {
+        const row = document.createElement('li');
+        const choice = document.createElement('button');
+        choice.type = 'button';
+        choice.className = 'button small';
+        choice.textContent = label;
+        choice.addEventListener('click', () => {
+          input.value = label;
+          input.focus();
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          hide();
+        });
+        row.append(choice);
+        list.append(row);
+      }
+      list.hidden = !list.childElementCount;
+    });
+    control.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !list.hidden) {
+        event.preventDefault();
+        input.focus();
+        hide();
+      }
+    });
+    control.addEventListener('focusout', (event) => {
+      if (
+        !(event.relatedTarget instanceof Node) ||
+        !control.contains(event.relatedTarget)
+      )
+        hide();
+    });
+    input.form?.addEventListener('reset', hide);
+  }
+</script>
+
+<style>
+  .search-query-control {
+    min-inline-size: 0;
+  }
+  .search-query-control label {
+    display: block;
+    margin-block-end: 0.35rem;
+    font-size: 0.9rem;
+    font-weight: 650;
+  }
+  .search-query-control input {
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 3rem;
+    background: var(--sheet);
+    color: var(--ink);
+    font: 1rem var(--sans);
+  }
+  .query-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-block-start: 0.45rem;
+  }
+  .query-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    padding: 0;
+    margin: 0.45rem 0 0;
+    list-style: none;
+  }
+  .query-suggestions :global(button) {
+    min-block-size: 2.75rem;
+    max-inline-size: 100%;
+    text-align: start;
+  }
+  .query-actions button {
+    min-block-size: 2.75rem;
+    max-inline-size: 100%;
+    gap: 0.35rem;
+  }
+  .query-actions :global(.icon) {
+    flex: none;
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+  .search-query-control .query-privacy {
+    margin: 0.5rem 0 0;
+    color: var(--search-privacy-ink, var(--muted));
+    font-size: 0.85rem;
+  }
+</style>

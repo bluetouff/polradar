@@ -3,10 +3,7 @@ import { compactSearch } from './search-worker-client';
 import { documentaryAnswer } from './answer-results';
 import { takeSearchHandoff } from './search-handoff';
 import { searchContext, searchStep, serializedFilters } from './search-context';
-import {
-  documentaryKeywords,
-  isDocumentaryQuestion,
-} from '../lib/search-intent';
+import { documentaryKeywords } from '../lib/search-intent';
 import { savedParameters, saveView } from './saved-views';
 import { el, anchor, icon, download, publicData } from './ui';
 import { filterEntries, exportCsv } from '../lib/features.mjs';
@@ -37,6 +34,11 @@ const toolbar = document.querySelector<HTMLElement>('.search-toolbar')!;
 const typeNav = document.querySelector<HTMLElement>('#search-types')!;
 const typeSelect = form.querySelector<HTMLSelectElement>('[name=type]')!;
 const queryInput = form.querySelector<HTMLInputElement>('#search-query')!;
+const answerButton = form.querySelector<HTMLButtonElement>(
+  '[data-search-intent=answer]',
+)!;
+const passagesButton =
+  form.querySelector<HTMLButtonElement>('#search-passages')!;
 const filterList = form.querySelector<HTMLElement>('#search-active-filters')!;
 const filterControls = [
   ...options.querySelectorAll<HTMLSelectElement | HTMLInputElement>(
@@ -44,6 +46,9 @@ const filterControls = [
   ),
 ];
 const saveButton = document.querySelector<HTMLButtonElement>('#search-save')!;
+const actionStatus = document.querySelector<HTMLElement>(
+  '#search-action-status',
+)!;
 const forgetButton =
   document.querySelector<HTMLButtonElement>('#search-forget')!;
 const answer = documentaryAnswer();
@@ -55,7 +60,7 @@ const localQuery = new URLSearchParams(location.hash.slice(1))
   .get('q-local')
   ?.trim()
   .slice(0, queryInput.maxLength);
-const initialQuery = handoff || localQuery;
+const initialQuery = handoff?.query || localQuery;
 function lookupOptions(filters: URLSearchParams, step: string) {
   const candidate = filters.get('candidate');
   const theme = filters.get('theme');
@@ -88,10 +93,15 @@ function requestAnswer(
   filters: URLSearchParams,
   submitter?: HTMLElement | null,
 ) {
-  const passages = submitter?.id === 'search-passages';
+  const intent = submitter?.dataset.searchIntent;
+  const passages = intent === 'passages';
   const query = filters.get('q')?.trim() ?? '';
-  if (!query || (!passages && !isDocumentaryQuestion(query))) return false;
   const step = searchStep();
+  if (!query || (!passages && intent !== 'answer')) {
+    clearAnswer();
+    context.saveAnswer(step);
+    return false;
+  }
   context.saveAnswer(step);
   visibleStep = '';
   void answer.lookup(query, {
@@ -211,12 +221,7 @@ function restoreAnswer(filters: URLSearchParams) {
         offset: stored.offset,
         mode: stored.passages ? 'recherche' : undefined,
       },
-      () =>
-        form.requestSubmit(
-          stored.passages
-            ? form.querySelector<HTMLButtonElement>('#search-passages')
-            : undefined,
-        ),
+      () => form.requestSubmit(stored.passages ? passagesButton : answerButton),
     );
   } else answer.clear();
 }
@@ -248,7 +253,7 @@ function searchView() {
 
 saveButton.addEventListener('click', async () => {
   const { state, title } = searchView();
-  count.textContent = await saveView('search', state, title);
+  actionStatus.textContent = await saveView('search', state, title);
 });
 results.addEventListener('click', (event) => {
   if (!(event.target instanceof HTMLElement)) return;
@@ -382,11 +387,12 @@ for (const button of discovery.querySelectorAll<HTMLButtonElement>(
   button.hidden = false;
   button.addEventListener('click', () => {
     queryInput.value = button.dataset.searchExample ?? '';
+    queryInput.dispatchEvent(new Event('input', { bubbles: true }));
     queryInput.focus({ preventScroll: true });
-    form.requestSubmit();
   });
 }
-if (handoff) requestAnswer(new URLSearchParams({ q: handoff }));
+if (handoff?.intent === 'answer')
+  requestAnswer(new URLSearchParams({ q: handoff.query }), answerButton);
 async function exportSelection(format: 'csv' | 'json') {
   try {
     const rows = await selection();
@@ -403,7 +409,7 @@ async function exportSelection(format: 'csv' | 'json') {
         'polradar-recherche.json',
       );
   } catch {
-    count.textContent =
+    actionStatus.textContent =
       'Export indisponible. Réessayez lorsque l’index sera accessible.';
   }
 }
@@ -416,8 +422,8 @@ document.querySelector('#search-share')!.addEventListener('click', async () => {
   shared.hash = searchView().state.toString();
   try {
     await navigator.clipboard.writeText(shared.href);
-    count.textContent = 'Lien de recherche copié.';
+    actionStatus.textContent = 'Lien de recherche copié.';
   } catch {
-    count.textContent = 'Le lien n’a pas pu être copié.';
+    actionStatus.textContent = 'Le lien n’a pas pu être copié.';
   }
 });

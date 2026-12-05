@@ -77,13 +77,14 @@ func TestPublishedEnglishDocumentaryQuestions(t *testing.T) {
 		{"What is the legal retirement age under current law?", "Quel est l’âge légal de départ à la retraite selon le droit en vigueur ?", "juridique"},
 		{"What is the latest OpinionWay poll?", "Quel est le dernier sondage OpinionWay ?", "sondage"},
 		{"What does Gabriel Attal propose on pensions?", "Que propose Gabriel Attal sur les retraites ?", "proposition"},
-		{"Compare Édouard Philippe and Gabriel Attal on pensions?", "Compare Édouard Philippe et Gabriel Attal sur les retraites ?", "recherche"},
+		{"Compare Édouard Philippe and Gabriel Attal on pensions?", "Compare Édouard Philippe et Gabriel Attal sur les retraites ?", "comparaison"},
 		{"Compare Gabriel Attal and David Lisnard on payroll CSG.", "Compare Gabriel Attal et David Lisnard sur la CSG des salaires.", "comparaison"},
 		{"Compare documents lci-restos-debat-16-novembre and attal-programme-droit-au-brut.", "Compare les documents lci-restos-debat-16-novembre et attal-programme-droit-au-brut.", "source"},
 	} {
 		t.Run(test.intent, func(t *testing.T) {
 			from, empty, err := c.answer(answerArgs{Question: test.fr})
-			if err != nil || (empty && c.commit != answerLegacyCommit) {
+			broad := strings.Contains(test.fr, "sur les retraites") && test.intent == "comparaison"
+			if err != nil || (empty && c.commit != answerLegacyCommit && !broad) {
 				t.Fatalf("French baseline unavailable: %v", err)
 			}
 			frEmpty := empty
@@ -93,8 +94,11 @@ func TestPublishedEnglishDocumentaryQuestions(t *testing.T) {
 			}
 			fr, en := from.(documentaryAnswer), value.(documentaryAnswer)
 			if (c.commit != answerLegacyCommit && en.Intent != test.intent) || fr.Intent != en.Intent || fr.State != en.State || en.Presentation == nil || en.Presentation.Language != "en" ||
-				!reflect.DeepEqual(fr.Results, en.Results) {
+				!reflect.DeepEqual(fr.Results, en.Results) || !reflect.DeepEqual(fr.Leads, en.Leads) {
 				t.Fatalf("mismatched documentary evidence: %s (%s, %d) / %s (%s, %d)", fr.Intent, fr.State, len(fr.Results), en.Intent, en.State, len(en.Results))
+			}
+			if broad && c.commit != answerLegacyCommit && (!empty || en.State != "ambigu" || len(en.Links) < 2) {
+				t.Fatal("an ambiguous comparison must present choices without claiming documentary evidence")
 			}
 		})
 	}
