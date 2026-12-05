@@ -15,6 +15,8 @@ def main():
     parser.add_argument("archive", type=Path)
     parser.add_argument("--smoke", action="store_true",
                         help="Contrôler le lecteur et le protocole sur un paquet déjà validé par Site")
+    parser.add_argument("--no-race", action="store_true",
+                        help="Exécuter le même contrat sans détecteur de courses pour une édition de contenu")
     args = parser.parse_args()
     deploy = runpy.run_path(str(ROOT / "deploy" / "pull-release.py"))
     sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
@@ -30,7 +32,8 @@ def main():
             if used >= limit*0.8: print(f'::warning::{name} occupe au moins 80 % de son plafond')
             if used > limit: raise ValueError('Limite de lecture MCP dépassée : '+name)
         env = dict(os.environ, POLRADAR_TEST_SITE=directory, POLRADAR_TEST_COMMIT=sha)
-        subprocess.run(["go", "test", "-race", "-timeout=26m", "-count=1", "-v", "-run",
+        race = [] if args.no_race else ["-race"]
+        subprocess.run(["go", "test", *race, "-timeout=26m", "-count=1", "-v", "-run",
                         SMOKE if args.smoke else "^TestPublished", "."],
                        cwd=ROOT / "mcp", env=env, check=True)
 

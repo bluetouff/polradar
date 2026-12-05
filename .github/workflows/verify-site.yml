@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: polradar-public-verification
   cancel-in-progress: true
@@ -30,6 +31,7 @@ jobs:
       - name: Contrôler la révision effectivement servie
         env:
           SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+          POLRADAR_GITHUB_READ_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           for attempt in {1..15}; do

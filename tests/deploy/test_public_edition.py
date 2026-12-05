@@ -1,10 +1,12 @@
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import runpy
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError
 
 
 public = runpy.run_path(Path(__file__).parents[2] / 'scripts/etat-production.py')
@@ -29,6 +31,35 @@ class PublicEditionTests(unittest.TestCase):
         with patch.dict(verify.__globals__, {'SURFACES': tuple(bodies)}):
             with patch.object(public['opener'], 'open', open_response):
                 return verify(marker, {})
+
+    def test_github_token_is_reserved_for_github_api_requests(self):
+        requests = []
+
+        def open_response(request, timeout):
+            requests.append(request)
+            response = io.BytesIO(b'{}')
+            response.status = 200
+            response.geturl = lambda: request.full_url
+            return response
+
+        with patch.dict(os.environ, {'POLRADAR_GITHUB_READ_TOKEN': 'fixture-read-only'}):
+            with patch.object(public['opener'], 'open', open_response):
+                public['fetch_github']('/branches/main')
+                public['fetch_github']('/actions/runs?branch=main')
+                public['fetch'](public['SITE'] + '/build.json')
+                public['fetch']('https://registry.modelcontextprotocol.io/v0.1/servers')
+
+        self.assertEqual([request.get_header('Authorization') for request in requests],
+                         ['Bearer fixture-read-only', 'Bearer fixture-read-only', None, None])
+        self.assertEqual(requests[0].full_url, public['GITHUB'] + '/branches/main')
+
+    def test_github_error_identifies_the_endpoint_without_exposing_credentials(self):
+        endpoint = public['GITHUB'] + '/branches/main'
+        error = HTTPError(endpoint, 403, 'fixture-read-only', None, None)
+        with patch.dict(os.environ, {'POLRADAR_GITHUB_READ_TOKEN': 'fixture-read-only'}):
+            with patch.object(public['opener'], 'open', side_effect=error):
+                with self.assertRaisesRegex(ValueError, r'^API GitHub /branches/main : Réponse HTTP 403$'):
+                    public['fetch_github']('/branches/main')
 
     def test_tool_probe_follows_the_running_binary_version(self):
         probes = public['service_probes']

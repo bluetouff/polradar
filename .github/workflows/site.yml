@@ -104,19 +104,42 @@ jobs:
           python3 scripts/package-corpus.py
           node scripts/preparer-datagouv.mjs > artifacts/datagouv-documents.json
       - name: Vérifier le contrat des données sur cette archive
+        env:
+          BASE_REVISION: ${{ github.event.before || '' }}
         run: |
+          set -euo pipefail
           site=artifacts/site.tar.gz
           if [[ -f artifacts/site-segments.json ]]; then
             site=artifacts/site-segments.json
           fi
-          python3 scripts/test-mcp-release.py "$site"
+          # Les publications de contenu gardent tous les tests documentaires.
+          # Les changements de code et les bases inconnues gardent aussi la détection des courses.
+          if [[ "$GITHUB_EVENT_NAME" == push && "$BASE_REVISION" =~ ^[0-9a-f]{40}$ ]] &&
+             git merge-base --is-ancestor "$BASE_REVISION" "$GITHUB_SHA" &&
+             git diff --quiet --no-renames "$BASE_REVISION" "$GITHUB_SHA" -- . \
+               ':(exclude,glob)src/content/**/*.md' ':(exclude,glob)src/data/**/*.json'; then
+            python3 scripts/test-mcp-release.py --no-race "$site"
+          else
+            python3 scripts/test-mcp-release.py "$site"
+          fi
           python3 scripts/test-mcp-compatibility.py "$site"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         with:
           name: validated-site
-          path: artifacts/
+          path: |
+            artifacts/site.tar.gz
+            artifacts/site.sha256
+            artifacts/site-segments.json
+            artifacts/site-segment-*.tar.gz
+            artifacts/site-capacity.json
+            artifacts/polradar-goaccess.tar.gz
+            artifacts/polradar-goaccess.sha256
+            artifacts/corpus-v1.tar.gz
+            artifacts/corpus-v1.sha256
+            artifacts/datagouv-documents.json
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 1
 
   publish:
     name: Publish static release

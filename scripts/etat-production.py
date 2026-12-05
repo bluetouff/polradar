@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 import re
 from datetime import datetime, timezone
 from urllib.error import HTTPError
@@ -65,6 +66,18 @@ def fetch(address, envelope=None, extra=None, expected=200):
             return json.loads(raw) if expected == 200 else None
     except HTTPError as exc:
         raise ValueError(f"Réponse HTTP {exc.code}") from None
+
+
+def fetch_github(path):
+    headers = {"Accept": "application/vnd.github+json"}
+    if token := os.environ.get("POLRADAR_GITHUB_READ_TOKEN"):
+        headers["Authorization"] = "Bearer " + token
+    try:
+        return fetch(GITHUB + path, extra=headers)
+    except (OSError, ValueError) as error:
+        status = re.fullmatch(r"Réponse HTTP [0-9]{3}", str(error))
+        detail = status[0] if status else type(error).__name__
+        raise ValueError(f"API GitHub {path.partition('?')[0]} : {detail}") from None
 
 
 def rpc(method, params, version=LEGACY, notify=False, *, endpoint=SITE + "/api/mcp"):
@@ -236,7 +249,7 @@ def check_private_stats():
 
 
 def main(full=False, revision=None):
-    branch = fetch(GITHUB + "/branches/main")["commit"]["sha"]
+    branch = fetch_github("/branches/main")["commit"]["sha"]
     marker = fetch(SITE + "/build.json", extra={"Cache-Control": "no-cache"})
     first = marker["sourceCommit"]
     if revision and (first != revision or branch != revision):
@@ -280,7 +293,7 @@ def main(full=False, revision=None):
     counts = {k: c[k] for k in ("campagne", "parti", "orientations", "archives", "sources")}
     counts["propositions"] = c["campagne"] + c["parti"]
     counts["fichesTotal"] = sum(c[k] for k in ("campagne", "parti", "orientations", "archives"))
-    runs = fetch(GITHUB + "/actions/runs?branch=main&per_page=12")["workflow_runs"]
+    runs = fetch_github("/actions/runs?branch=main&per_page=12")["workflow_runs"]
     return {"observeLe": datetime.now(timezone.utc).isoformat(timespec="seconds"), "depot":branch,
             "site":first, "service":service, "versionService":server["version"], "comptages":counts,
             "exports":[j["id"] for j in exports["jeux"]],

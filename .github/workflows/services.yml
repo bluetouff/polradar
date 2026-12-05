@@ -103,12 +103,29 @@ jobs:
             echo "::error::Le run indiqué doit être le run Site réussi du même commit sur main."
             exit 1
           fi
-          gh run download "$SITE_RUN" --repo "$GITHUB_REPOSITORY" --name validated-site --dir "$RUNNER_TEMP/contrat-site"
-          site="$RUNNER_TEMP/contrat-site/site.tar.gz"
-          if [[ -f "$RUNNER_TEMP/contrat-site/site-segments.json" ]]; then
-            site="$RUNNER_TEMP/contrat-site/site-segments.json"
+          contrat="$RUNNER_TEMP/contrat-site"
+          transfert=true
+          if ! gh run download "$SITE_RUN" --repo "$GITHUB_REPOSITORY" --name validated-site --dir "$contrat"; then
+            echo "Artefact de transfert indisponible. Relecture de la release signée du même commit."
+            transfert=false
+            contrat=$(mktemp -d "$RUNNER_TEMP/contrat-release.XXXXXXXX")
+            gh release download "site-$GITHUB_SHA" --repo "$GITHUB_REPOSITORY" --dir "$contrat" \
+              --pattern site-segments.json --pattern site-segments.sigstore.json --pattern 'site-segment-*.tar.gz' \
+              --pattern site.tar.gz --pattern site.sigstore.json
           fi
-          # Site already ran the full published-corpus suite on this exact artifact.
+          if [[ -f "$contrat/site-segments.json" ]]; then
+            site="$contrat/site-segments.json"
+            bundle="$contrat/site-segments.sigstore.json"
+          else
+            site="$contrat/site.tar.gz"
+            bundle="$contrat/site.sigstore.json"
+          fi
+          if [[ "$transfert" == false ]]; then
+            gh attestation verify "$site" --bundle "$bundle" --repo "$GITHUB_REPOSITORY" \
+              --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/site.yml" \
+              --source-ref refs/heads/main --source-digest "$GITHUB_SHA" --deny-self-hosted-runners
+          fi
+          # Site a déjà qualifié le corpus complet de ce commit.
           python3 scripts/test-mcp-release.py --smoke "$site"
       - name: Préparer les paquets sans identifiants
         run: |
