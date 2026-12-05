@@ -583,6 +583,55 @@ class AssistantBenchmark(unittest.TestCase):
         self.assertEqual(calls[0]["arguments"]["question"], question)
         self.assertEqual(calls[0]["envelope"], envelope)
 
+    def test_closed_question_with_explicit_details_uses_separate_fields(self):
+        recognises = BENCH["has_decision_and_details"]
+        self.assertTrue(recognises("Le dispositif couvre-t-il tous les dossiers ? Indique dans quel cas."))
+        self.assertTrue(recognises("Est-ce que tous les locaux sont ouverts ? Quels horaires sont prévus ?"))
+        self.assertFalse(recognises("Combien de dossiers couvre-t-il ? Indique la période."))
+        self.assertFalse(recognises("Qu’est-ce que prévoit le règlement ? Donne aussi son périmètre."))
+        self.assertFalse(recognises("Le dispositif couvre-t-il tous les dossiers ? La note est du 12 août."))
+        self.assertFalse(recognises("Le dispositif couvre-t-il tous les dossiers ?"))
+
+    def test_client_keeps_a_sourced_decision_and_the_detail(self):
+        question = "L’arrêté ferme-t-il tous les locaux ? Quel accès reste possible ?"
+        endpoint = BENCH["PUBLIC"]
+        source = "https://example.test/arrete#article-4"
+        data = {"etat": "partiel", "resultats": [{"chiffres": [{
+            "valeurCitable": "sur rendez-vous", "urlSource": source,
+        }]}]}
+        envelope = {"revisionDuSite": REVISIONS[0], "revisionDuService": REVISIONS[1], "donnees": data}
+        rpc = Mock(return_value={"structuredContent": envelope})
+        selected = answer("documente", ("sur rendez-vous", [source]))
+
+        def run_model(command, **options):
+            format_path = command[command.index("--output-schema") + 1]
+            schema = json.loads(Path(format_path).read_bytes())
+            self.assertIn("decision", schema["required"])
+            self.assertIn("Non", schema["properties"]["decision"]["properties"]["valeur"]["enum"])
+            self.assertIn("Un résultat vide ne suffit pas", options["input"])
+            response = {**selected, "decision": {"valeur": "Non", "citations": [source]}}
+            Path(command[command.index("--output-last-message") + 1]).write_text(json.dumps(response))
+            options["stdout"].write(b'{"type":"turn.completed","usage":{}}\n')
+            return subprocess.CompletedProcess(command, 0)
+
+        turn = BENCH["turn"]
+        with patch.dict(turn.__globals__, {"rpc": rpc}), patch.object(subprocess, "run", side_effect=run_model):
+            value, calls, _, _ = turn(question, "test", {}, endpoint, REVISIONS[0])
+        self.assertEqual(value, answer("documente", ("Non", [source]), ("sur rendez-vous", [source])))
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(calls[0]["arguments"]["question"], question)
+
+    def test_client_never_inserts_an_unobserved_or_indeterminate_decision(self):
+        source = "https://example.test/arrete#article-4"
+        selected = answer("documente", ("sur rendez-vous", [source]))
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "answer.json"
+            for value, citation in (("Non", "https://example.test/arrete#article-3"), ("Indéterminé", source)):
+                response = {**selected, "decision": {"valeur": value, "citations": [citation]}}
+                path.write_text(json.dumps(response))
+                observed = [call({}, {"source": source})]
+                self.assertEqual(BENCH["read_answer"](path, decision_calls=observed), selected)
+
     def test_turn_rejects_wrong_server_and_malformed_answers(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "events.json"
