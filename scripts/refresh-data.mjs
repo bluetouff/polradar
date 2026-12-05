@@ -35,7 +35,7 @@ if (newSources.length || newPolls.length) {
         source.kind !== 'institution' ||
         !/^notice-commission-[0-9]{4,6}[a-z]?$/.test(source.id) ||
         url.origin !== 'https://www.commission-des-sondages.fr' ||
-        !/^\/notices\/medias\/fichiers\/add\/[1-9][0-9]{0,6}$/.test(
+        !/^\/(?:medias\/fichiers\/open|notices\/medias\/fichiers\/add)\/[1-9][0-9]{0,6}$/.test(
           url.pathname,
         ) ||
         url.search ||

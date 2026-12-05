@@ -1,6 +1,8 @@
 import importlib.util
+import json
 from pathlib import Path
 from datetime import date
+import tempfile
 from unittest.mock import Mock, patch
 import unittest
 
@@ -18,27 +20,29 @@ polls = load('poll_collector', 'collect-polls.py')
 
 class PollCollectorTests(unittest.TestCase):
     def test_catalogue_binds_day_and_download_to_commission(self):
-        def entry(path, label):
-            return f'<p class="download-line"><a class="pdf_download" href="{path}">{label}</a> - Novembre 2026</p>'
+        def entry(path, label, css='download-line'):
+            return f'<p class="{css}"><a class="pdf_download" href="{path}">{label}</a> - Novembre 2026</p>'
 
         body = ''.join([
+            entry('/medias/fichiers/open/2410', '10382 Pres IV YOUGOV Le Huffpost 19 novembre', 'download-line-alt'),
             entry('/notices/medias/fichiers/add/2410', '10382 Pres IV YOUGOV Le Huffpost 19 novembre'),
-            entry('//example.org/notices/medias/fichiers/add/123', '10390 Pres IV IFOP 19 novembre'),
-            entry('/notices/medias/fichiers/add/111?next=other', '10391 Pres IV IFOP 19 novembre'),
-            entry('/notices/medias/fichiers/add/112', '10392 Pres IV IFOP 20 novembre'),
+            entry('//example.org/medias/fichiers/open/123', '10390 Pres IV IFOP 19 novembre'),
+            entry('/medias/fichiers/open/111?next=other', '10391 Pres IV IFOP 19 novembre'),
+            entry('/medias/fichiers/open/112', '10392 Pres IV IFOP 20 novembre'),
             entry('/notices/medias/fichiers/add/113', '10393 Pres logement IFOP 19 novembre'),
         ]).encode()
         rows = polls.notices(body, date(2026, 11, 19))
         self.assertEqual(rows, [{
             'number': '10382',
-            'url': polls.ORIGIN + '/notices/medias/fichiers/add/2410',
+            'downloadId': '2410',
+            'url': polls.ORIGIN + '/medias/fichiers/open/2410',
             'published': date(2026, 11, 19),
             'institute': 'yougov',
         }])
 
     def test_inventory_keeps_opinion_old_and_undated_items_separate_from_import(self):
         row = lambda path, label, edition: f'<p class="download-line"><a class="pdf_download" href="{path}">{label}</a>{edition}</p>'
-        body = (row('/notices/medias/fichiers/add/2419', '10395 Pres barometre politique ODOXA', '- Novembre 2026') +
+        body = (row('/medias/fichiers/open/2419', '10395 Pres barometre politique ODOXA', '- Novembre 2026') +
                 row('/notices/medias/fichiers/add/2258', '9889A Pres IV', '- Septembre 2024') +
                 row('/notices/medias/fichiers/add/2411', 'Libellé nouveau', '')).encode()
         inventory = polls.catalogue_rows(body)
@@ -49,6 +53,22 @@ class PollCollectorTests(unittest.TestCase):
             polls.catalogue_rows(body + row('//example.org/other', 'Étranger', '').encode())
         with self.assertRaises(ValueError):
             polls.catalogue_rows(body + row('/notices/medias/fichiers/add/2419','Contradictoire','').encode())
+
+    def test_published_notices_keep_the_same_identity_across_commission_paths(self):
+        rows = [
+            {'id': 'ancienne', 'url': polls.ORIGIN + '/notices/medias/fichiers/add/2410'},
+            {'id': 'recente', 'url': polls.ORIGIN + '/medias/fichiers/open/2440'},
+            {'id': 'pdf-archive', 'url': polls.ORIGIN + '/notices/files/notices/2024/septembre/9889A-notice.pdf'},
+            {'id': 'pdf-recente', 'url': polls.ORIGIN + '/files/notices/2026/decembre/10409-notice.pdf'},
+            {'id': 'autre-site', 'url': 'https://example.org/medias/fichiers/open/2499'},
+            {'id': 'hors-serie', 'url': polls.ORIGIN + '/medias/fichiers/open/2498'},
+        ]
+        displayed = [{'noticeSource': row['id']} for row in rows[:-1]]
+        source_ids, download_ids = polls.published_notices(displayed, rows)
+        self.assertEqual(download_ids, {'2410', '2440'})
+        self.assertEqual(source_ids, {row['noticeSource'] for row in displayed} | {
+            'notice-commission-9889a', 'notice-commission-10409',
+        })
 
     def test_weighted_column_does_not_replace_raw_base_and_unknown_is_not_zero(self):
         base, rows = polls.yougov_table([
@@ -90,8 +110,7 @@ class PollCollectorTests(unittest.TestCase):
         rows = [make(i) for i in range(1,7)]
         rows[1].update(label='10002 Opinions sur les retraites')
         old = {**rows[2], 'backfill': {'at': '2026-11-23T22:05:00Z','status':'lecture-requise'}}
-        reserved = polls.ORIGIN + '/notices/medias/fichiers/add/6'
-        args = ({'5':{}}, day, {reserved}, set(), set())
+        args = ({'5':{}}, day, {'6'}, set(), set())
         select = lambda state: [job[0]['downloadId'] for job in polls.backfill_queue(rows, {'rows':state}, *args)]
         self.assertEqual(select([old]), ['4','1'])
         done = [{**rows[i], 'backfill':{'at':'2026-11-23T23:30:00Z','status':'indisponible'}} for i in (0,3)]
@@ -115,6 +134,7 @@ class PollCollectorTests(unittest.TestCase):
             def read(status, content_type, body, last):
                 with patch.object(polls.transport,'fetch_reliably',return_value=(status,content_type,body)) as transfer:
                     result = polls.process_backfill(row,item,True,last,{},day,output)
+                    self.assertEqual(transfer.call_args.args[0], polls.ORIGIN + '/medias/fichiers/open/4')
                     return result,transfer.call_args.kwargs['conditional']
             result, condition = read(200,'application/pdf',data,None)
             self.assertEqual(result['status'],'lecture-requise')
@@ -135,9 +155,6 @@ class PollCollectorTests(unittest.TestCase):
 
 class DailyTransferTests(unittest.TestCase):
     def test_invalid_paths_and_payloads_are_rejected_before_writes(self):
-        import tempfile
-        from unittest.mock import patch
-
         transfer = load('daily_data_files', 'daily-data-files.py')
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -159,6 +176,37 @@ class DailyTransferTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     transfer.apply()
                 self.assertEqual(previous.read_text(), '[]')
+
+    def test_transfer_validates_commission_notice_origins_and_both_path_formats(self):
+        transfer = load('daily_data_files', 'daily-data-files.py')
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            data, artifact = root / 'data', root / 'artifact'
+            data.mkdir()
+            artifact.mkdir()
+            previous = data / 'sources.json'
+            previous.write_text('[]')
+            manifest = {'sources.json': {'hash': polls.hashlib.sha256(b'[]').hexdigest(), 'originalCount': 0}}
+            (artifact / 'bases.json').write_text(json.dumps(manifest))
+            targets = (polls.ORIGIN + '/medias/fichiers/open/2440', polls.ORIGIN + '/notices/medias/fichiers/add/2440')
+            def propose(url):
+                result = [{'id': 'notice-commission-10411', 'kind': 'institution', 'url': url}]
+                (artifact / 'sources.json').write_text(json.dumps(result))
+                return result
+            with patch.multiple(transfer, DATA=data, ARTIFACT=artifact, ROOT=root), patch.object(transfer.subprocess, 'run') as stage:
+                for url in (targets[0] + '?download=1', targets[0] + '#page=1', targets[0] + '/file.pdf',
+                            targets[0].replace('commission-des-sondages.fr', 'example.org'), targets[0][:-4] + '0000'):
+                    with self.subTest(url=url), self.assertRaises(ValueError):
+                        propose(url)
+                        transfer.apply()
+                self.assertEqual(previous.read_text(), '[]')
+                stage.assert_not_called()
+                for url in targets:
+                    with self.subTest(url=url):
+                        result = propose(url)
+                        transfer.apply()
+                        self.assertEqual(json.loads(previous.read_text()), result)
+                        previous.write_text('[]')
 
 
 if __name__ == '__main__':

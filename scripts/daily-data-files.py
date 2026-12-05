@@ -87,7 +87,7 @@ def apply():
                 ident = row.get('id')
                 if (not isinstance(ident, str) or not re.fullmatch(r'notice-commission-[0-9]{4,6}[a-z]?', ident)
                         or row.get('kind') != 'institution' or not isinstance(row.get('url'), str)
-                        or not re.fullmatch(r'https://www\.commission-des-sondages\.fr/notices/medias/fichiers/add/[1-9][0-9]{0,6}', row['url'])
+                        or not re.fullmatch(r'https://www\.commission-des-sondages\.fr/(?:medias/fichiers/open|notices/medias/fichiers/add)/[1-9][0-9]{0,6}', row['url'])
                         or ident in added):
                     raise ValueError('Notice hors de la collection autorisée')
                 added.add(ident)

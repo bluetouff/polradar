@@ -80,8 +80,14 @@ class ConditionalRequests(unittest.TestCase):
         at = '2026-11-24T07:05:00Z'
         row = {'number':'55001', 'label':'55001 Pres IV IFOP 24 novembre', 'downloadId':'9251', 'listedMonth':'2026-11'}
         previous = {'rows':[{**row, 'lastListedAt':at}], 'lastSuccessAt':at}
-        self.state.remember('index-v1', polls.INDEX, {'entity':http.key(polls.INDEX), 'etag':'"p"'}, polls.catalogue_key([row]))
+        legacy = polls.ORIGIN + '/notices/medias/fichiers/bytag/14/2027-Presidentielle'
+        digest = polls.catalogue_key([row])
+        self.state.remember('index-v1', legacy, {'entity':http.key(legacy), 'etag':'"p"'}, digest)
         with patch.object(polls.transport,'STATE',self.state), patch.object(polls.transport,'fetch_reliably',return_value=(304,'',b'')) as request:
+            with self.assertRaises(ValueError):
+                polls.read_catalogue(previous)
+            self.assertIsNone(request.call_args.kwargs['conditional'])
+            self.state.remember('index-v1', polls.INDEX, {'entity':http.key(polls.INDEX), 'etag':'"p"'}, digest)
             self.assertEqual(polls.read_catalogue(previous), ([row],[row]))
             self.assertTrue(request.call_args.kwargs['conditional'])
             previous['rows'][0]['label'] = 'Autre libellé'
@@ -96,7 +102,7 @@ class ConditionalRequests(unittest.TestCase):
             out = polls.collect(date(2026,11,24), new_only=True)
             self.assertEqual(len(out['catalogue']), 2)
             self.assertEqual([p['number'] for p in out['review']], ['55002'])
-            self.assertEqual([call.args[0] for call in request.call_args_list], [polls.ORIGIN+'/notices/medias/fichiers/add/9252'])
+            self.assertEqual([call.args[0] for call in request.call_args_list], [polls.ORIGIN+'/medias/fichiers/open/9252'])
         with patch.object(polls,'read_catalogue',return_value=([old],[old])), patch.object(polls.transport,'fetch_reliably',side_effect=AssertionError):
             self.assertEqual(polls.collect(date(2026,11,24),new_only=True)['review'],[])
 
