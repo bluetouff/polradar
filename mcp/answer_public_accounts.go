@@ -1,0 +1,121 @@
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"regexp"
+	"slices"
+	"strconv"
+	"strings"
+)
+
+const publicAccountsCollection = "simulation-budgetaire"
+const publicAccountsID = "comptes-publics-reference"
+const publicAccountsYear = `(?:19|20)[0-9]{2}`
+
+var (
+	publicBalanceYear         = regexp.MustCompile(`\bsolde(?: signe)? (?:public|(?:de l ensemble )?des administrations publiques|des comptes publics)(?: francais(?:es)?| en france)?(?: annuel)? (?:(?:en|pour|de) |(?:de |pour |au titre de )?(?:l )?(?:exercice|annee) )?(` + publicAccountsYear + `)\b`)
+	publicAccountsPublication = regexp.MustCompile(`\b(?:comptes(?: publics| nationaux| de reference)?(?: parus| publies| diffuses)?|publication(?: des comptes(?: publics| nationaux| de reference)?)?)(?: en| le| du| de| d)? ((?:[0-9]{1,2}(?:er)? )?(?:` +
+		strings.Join(answerMonths, "|") + `) ` + publicAccountsYear + `|` + publicAccountsYear + ` [0-9]{2}(?: [0-9]{2})?)\b`)
+	publicBalanceUnit    = regexp.MustCompile(`\b(points? (?:de pib|de produit interieur brut)|pourcentage (?:du pib|du produit interieur brut))\b`)
+	publicBalanceFraming = tokenSet(strings.Fields("a affiche apres article aux chiffre combien dans d de des dites donne donnez du en est figure figurait figurant france indique indiquee indiquez insee il l la le les moi par paru parus pour publie publiee publies qu quel quelle s selon eleve tel telle tire titre un une valeur vaut"))
+)
+
+// Recognize a single fact with a publication date separate from its fiscal year.
+func publicBalanceRequest(question string) (year int, days documentaryDays, unit string, ok bool) {
+	if strings.Count(question, "?") > 1 || strings.Contains(question, ";") {
+		return
+	}
+	text := normalize(strings.ReplaceAll(question, "%", " pourcentage "))
+	years := publicBalanceYear.FindAllStringSubmatch(text, 2)
+	editions := publicAccountsPublication.FindAllStringSubmatch(text, 2)
+	units := publicBalanceUnit.FindAllStringSubmatch(text, 2)
+	if len(years) != 1 || len(editions) != 1 || len(units) > 1 {
+		return
+	}
+	framing := publicBalanceUnit.ReplaceAllString(publicAccountsPublication.ReplaceAllString(publicBalanceYear.ReplaceAllString(text, " "), " "), " ")
+	for _, word := range strings.Fields(framing) {
+		if !publicBalanceFraming[word] {
+			return
+		}
+	}
+	year, _ = strconv.Atoi(years[0][1])
+	period := documentaryDayValue(editions[0][1])
+	if period == "" {
+		parts := strings.Fields(editions[0][1])
+		if len(parts) != 2 {
+			return
+		}
+		if month := slices.Index(answerMonths, parts[0]); month >= 0 {
+			period = fmt.Sprintf("%s-%02d", parts[1], month+1)
+		} else {
+			period = strings.Join(parts, "-")
+		}
+	}
+	days, ok = calendarPeriodDays(period)
+	if !ok || days.first[:4] < years[0][1] {
+		return 0, documentaryDays{}, "", false
+	}
+	unit = "% du PIB"
+	if len(units) == 1 && strings.HasPrefix(units[0][1], "point") {
+		unit = "points de PIB"
+	}
+	return
+}
+
+func (c *snapshot) answerPublicAccounts(question string) (documentaryAnswer, bool, error) {
+	year, edition, unit, matched := publicBalanceRequest(question)
+	if !matched {
+		return documentaryAnswer{}, false, nil
+	}
+	result := newDocumentaryAnswer("economie")
+	result.Title = "Solde des administrations publiques"
+	result.Coverage.URL = site + "/economie/finances-publiques/"
+	result.Coverage.Scope = "Comptes publics de référence de l’édition du corpus"
+	result.Links = []answerLink{{"Consulter les finances publiques", result.Coverage.URL}}
+	result.finish(0, "")
+	result.describe("sans-resultat", "comptes_publics_non_disponibles", "Le corpus ne contient pas de solde publié pour cet exercice dans l’édition demandée.")
+	if c.contract.major(publicAccountsCollection) != dataMajor {
+		return result, true, nil
+	}
+	data, err := c.publishedCollection(publicAccountsCollection, collections[publicAccountsCollection], answerCollectionLimit)
+	if err != nil {
+		return result, true, err
+	}
+	row := data.publication(publicAccountsID)
+	date, title, scope := row.str("date"), row.str("title"), row.str("scope")
+	var exercise int
+	if json.Unmarshal(row["year"], &exercise) != nil || exercise != year || !dayOK(date) ||
+		!edition.contains(date) || row.str("unit") != "% du PIB" || title == "" || scope == "" {
+		return result, true, nil
+	}
+	var values, original record
+	if json.Unmarshal(row["values"], &values) != nil || json.Unmarshal(row["source"], &original) != nil {
+		return result, true, nil
+	}
+	value := string(values["balance"])
+	source := answerSource{ID: publicAccountsID, Document: original.str("title"),
+		URL: answerDocumentURL(original.str("url")), Publication: date}
+	if !answerNumberParts.MatchString(value) || source.URL == "" || source.Document == "" {
+		return result, true, nil
+	}
+	condition := ""
+	switch row.str("status") {
+	case "provisional":
+		condition = "Données provisoires."
+	case "semi-definitive":
+		condition = "Données semi-définitives."
+	case "definitive":
+		condition = "Données définitives."
+	default:
+		return result, true, nil
+	}
+	item := newAnswerItem(publicAccountsID, title, source.URL)
+	item.Date, item.Kind, item.Status = date, "publication", row.str("status")
+	item.addSource(source)
+	item.Facts = []answerFact{{Label: result.Title, Value: value, Unit: unit, Period: strconv.Itoa(year),
+		Basis: scope, Condition: condition, SourceID: source.ID}}
+	result.Results = []answerItem{item}
+	result.finish(1, "Solde signé publié dans les comptes publics de référence.")
+	return result, true, nil
+}
