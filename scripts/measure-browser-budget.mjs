@@ -52,13 +52,22 @@ try {
         serviceWorkers: 'block',
       });
       try {
-        await context.route('**/*', (request) =>
-          new URL(request.request().url()).origin === origin.origin
-            ? request.continue()
-            : request.abort(),
-        );
         const page = await context.newPage();
         const session = await context.newCDPSession(page);
+        // Request-stage pauses also apply to requests following redirects.
+        session.on('Fetch.requestPaused', async ({ requestId, request }) => {
+          if (new URL(request.url).origin === origin.origin) {
+            await session.send('Fetch.continueRequest', { requestId });
+          } else {
+            await session.send('Fetch.failRequest', {
+              requestId,
+              errorReason: 'BlockedByClient',
+            });
+          }
+        });
+        await session.send('Fetch.enable', {
+          patterns: [{ urlPattern: '*', requestStage: 'Request' }],
+        });
         await session.send('Emulation.setCPUThrottlingRate', { rate: 4 });
         await session.send('Network.emulateNetworkConditions', network);
         await page.addInitScript(() => {
