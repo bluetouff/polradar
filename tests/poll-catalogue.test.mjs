@@ -5,6 +5,7 @@ import {
   catalogueCoverage,
   catalogueSchema,
   mergeCatalogue,
+  noticeUrl,
 } from '../src/lib/poll-catalogue.mjs';
 import { documentedSpecialStudies } from '../src/lib/poll-special-studies.mjs';
 const read = (n) =>
@@ -149,6 +150,63 @@ test('Un résultat publié hors de la notice conserve la page de la question et 
     );
   }
 });
+test('Les notices Odoxa et Elabe de décembre sont des enquêtes d’opinion avec des résultats paginés', () => {
+  const coverage = catalogueCoverage(snapshot, polls, sources, audits);
+  const studies = documentedSpecialStudies(
+    read('poll-special-studies'),
+    coverage,
+  );
+  const byNumber = new Map(coverage.map((notice) => [notice.number, notice]));
+  for (const number of ['10408', '10409', '10411']) {
+    assert.equal(byNumber.get(number).status, 'hors_series');
+    assert.deepEqual(byNumber.get(number).scenarios, []);
+  }
+  const odoxa = studies.find((study) => study.number === '10409');
+  const elabe = studies.find((study) => study.number === '10411');
+  assert.equal(odoxa.category, 'opinion');
+  assert.equal(elabe.category, 'opinion');
+  assert.equal(odoxa.url, noticeUrl('2438'));
+  assert.match(elabe.url, /\/medias\/fichiers\/open\/2440$/);
+  assert.deepEqual(
+    odoxa.tables.map((table) => table.resultPage),
+    [14, 15, 15, 17, 17],
+  );
+  assert.equal(odoxa.tables.at(-1).results[0].percentage, 77);
+  const image = elabe.tables.find((table) => table.page === 7);
+  assert.equal(image.questionPage, 3);
+  assert.equal(image.results.length, 31);
+  assert.equal(
+    image.results.find((row) => row.label === 'David Lisnard').percentage,
+    27,
+  );
+  assert.ok(
+    studies.every((study) =>
+      new URL(study.pdfUrl).pathname.startsWith('/files/notices/'),
+    ),
+  );
+});
+
+test('Les nouveaux chemins Commission retrouvent les scénarios des anciennes notices', () => {
+  const reference = catalogueCoverage(snapshot, polls, sources, audits);
+  const currentSources = sources.map((source) => ({
+    ...source,
+    url: source.url
+      .replace(
+        'https://www.commission-des-sondages.fr/notices/',
+        'https://www.commission-des-sondages.fr/',
+      )
+      .replace(
+        'https://www.commission-des-sondages.fr/medias/fichiers/add/',
+        'https://www.commission-des-sondages.fr/medias/fichiers/open/',
+      ),
+  }));
+  assert.ok(currentSources.some((source, i) => source.url !== sources[i].url));
+  assert.deepEqual(
+    catalogueCoverage(snapshot, polls, currentSources, audits),
+    reference,
+  );
+});
+
 test('Un échec conserve les notices et leur précédent succès ; les suppressions du catalogue sont visibles', () => {
   const when = new Date(
       Date.parse(snapshot.checkedAt) + 86_400_000,

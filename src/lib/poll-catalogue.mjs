@@ -1,9 +1,9 @@
 import { z } from 'astro/zod';
 
 export const commissionIndex =
-  'https://www.commission-des-sondages.fr/notices/medias/fichiers/bytag/14/2027-Presidentielle';
+  'https://www.commission-des-sondages.fr/medias/fichiers/bytag/14/2027-Presidentielle';
 const origin = new URL(commissionIndex).origin;
-export const noticeUrl = (id) => origin + '/notices/medias/fichiers/add/' + id;
+export const noticeUrl = (id) => origin + '/medias/fichiers/open/' + id;
 const timestamp = z.iso.datetime({ offset: true });
 const entry = z.strictObject({
   downloadId: z.string().regex(/^[1-9][0-9]{0,6}$/),
@@ -136,7 +136,8 @@ export function mergeCatalogue(previous, report) {
   const imported = new Set((report.sources ?? []).map((r) => r.url));
   for (const row of seen) {
     const url = noticeUrl(row.downloadId),
-      issue = issues.get(url);
+      legacyUrl = origin + '/notices/medias/fichiers/add/' + row.downloadId,
+      issue = issues.get(url) ?? issues.get(legacyUrl);
     const prior = old.get(row.downloadId);
     const same =
       prior &&
@@ -145,7 +146,9 @@ export function mergeCatalogue(previous, report) {
       prior.listedMonth === row.listedMonth;
     const attempt = history.get(row.downloadId);
     const previousIssue =
-      same && !imported.has(url) && !attempt ? prior.issue : undefined;
+      same && !imported.has(url) && !imported.has(legacyUrl) && !attempt
+        ? prior.issue
+        : undefined;
     const historic = attempt ?? (same ? prior.backfill : undefined);
     old.set(row.downloadId, {
       ...row,
@@ -236,12 +239,14 @@ export function catalogueCoverage(snapshot, polls, sources, rawAudits) {
     if (!s) throw Error('Référence de notice absente : ' + p.noticeSource);
     const u = new URL(s.url);
     if (u.origin !== origin) continue;
-    const id = /^\/notices\/medias\/fichiers\/add\/([1-9]\d*)$/.exec(
-      u.pathname,
-    )?.[1];
-    const number = /^\/notices\/files\/notices\/\d{4}\/[^/]+\/(\d{4,6}[a-z]?)-/i
-      .exec(u.pathname)?.[1]
-      ?.toLowerCase();
+    const id =
+      /^\/(?:notices\/medias\/fichiers\/add|medias\/fichiers\/open)\/([1-9]\d*)$/.exec(
+        u.pathname,
+      )?.[1];
+    const number =
+      /^\/(?:notices\/)?files\/notices\/\d{4}\/[^/]+\/(\d{4,6}[a-z]?)-/i
+        .exec(u.pathname)?.[1]
+        ?.toLowerCase();
     const map = id ? byPath : byNumber,
       key = id ?? number;
     if (!key) continue;

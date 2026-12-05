@@ -1,5 +1,355 @@
 [
   {
+    "downloadId": "2438",
+    "number": "10409",
+    "category": "opinion",
+    "title": "Les Français et les violences dans la campagne présidentielle",
+    "institute": "Odoxa",
+    "commissioner": "Backbone et Le Figaro",
+    "fieldworkStart": "2026-12-02",
+    "fieldworkEnd": "2026-12-03",
+    "population": "Échantillon représentatif de 1 005 Français âgés de 18 ans et plus.",
+    "method": "Questionnaire en ligne, méthode des quotas, redressement sociodémographique, professionnel et selon le vote aux deux tours de la présidentielle de 2022. La notice indique une marge d’erreur de 1,4 à 3,1 points selon le résultat.",
+    "methodPage": 1,
+    "pdfUrl": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10409-pres-les-violences-dans-la-campagne-odoxa-3-decembre.pdf",
+    "scope": "Les tableaux retenus portent sur les perturbations de réunions publiques, le calendrier électoral et les réactions que les répondants jugent légitimes ou craignent en cas de victoire de Marine Le Pen.",
+    "publication": {
+      "label": "Résultats de l’institut Odoxa",
+      "url": "https://www.odoxa.fr/sondage/77-des-francais-craignent-un-troisieme-tour-social-en-mai-2027/",
+      "date": "2026-12-03",
+      "pdfUrl": "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-Le-Figaro-et-Backbone-Les-violences-dans-la-campagne-presidentielle.pdf"
+    },
+    "tables": [
+      {
+        "title": "Perturbations des réunions de campagne",
+        "page": 2,
+        "question": "De laquelle des deux positions sur les actions de contestation lors des meetings politiques les répondants se sentent-ils le plus proches ?",
+        "base": "Les 1 005 répondants. Résultats publiés par Odoxa.",
+        "resultPage": 14,
+        "results": [
+          {
+            "label": "Les réunions politiques devraient se dérouler sans perturbation",
+            "percentage": 66
+          },
+          {
+            "label": "Il est normal de pouvoir exprimer son opposition, y compris lors d’un événement de campagne",
+            "percentage": 32
+          },
+          {
+            "label": "Ne se prononcent pas",
+            "percentage": 2
+          }
+        ]
+      },
+      {
+        "title": "Perception des risques liés au calendrier du second tour",
+        "page": 2,
+        "question": "La tenue du second tour le 2 mai 2027, le lendemain de la fête du Travail, augmente-t-elle selon les répondants les risques de tensions et de violences ?",
+        "base": "Les 1 005 répondants. Résultats publiés par Odoxa.",
+        "resultPage": 15,
+        "results": [
+          {
+            "label": "Oui",
+            "percentage": 49
+          },
+          {
+            "label": "Non",
+            "percentage": 50
+          },
+          {
+            "label": "Ne se prononcent pas",
+            "percentage": 1
+          }
+        ]
+      },
+      {
+        "title": "Modification des dates du scrutin",
+        "page": 2,
+        "question": "Les répondants estiment-ils que les dates du scrutin devraient être modifiées ?",
+        "base": "Les 1 005 répondants. Résultats publiés par Odoxa.",
+        "resultPage": 15,
+        "results": [
+          {
+            "label": "Oui",
+            "percentage": 44
+          },
+          {
+            "label": "Non",
+            "percentage": 55
+          },
+          {
+            "label": "Ne se prononcent pas",
+            "percentage": 1
+          }
+        ]
+      },
+      {
+        "title": "Légitimité des manifestations après l’élection",
+        "page": 3,
+        "question": "Dans l’hypothèse d’une victoire de Marine Le Pen, les répondants jugent-ils légitime de manifester contre la victoire d’un candidat élu démocratiquement ?",
+        "base": "Les 1 005 répondants. Résultats publiés par Odoxa.",
+        "resultPage": 17,
+        "results": [
+          {
+            "label": "Oui",
+            "percentage": 44
+          },
+          {
+            "label": "Non",
+            "percentage": 55
+          },
+          {
+            "label": "Ne se prononcent pas",
+            "percentage": 1
+          }
+        ]
+      },
+      {
+        "title": "Crainte d’actions violentes dans l’hypothèse d’une victoire de Marine Le Pen",
+        "page": 3,
+        "question": "Les répondants craignent-ils que certains opposants refusent cette victoire et y réagissent par des actions violentes ?",
+        "base": "Les 1 005 répondants. Résultats publiés par Odoxa.",
+        "resultPage": 17,
+        "results": [
+          {
+            "label": "Oui",
+            "percentage": 77
+          },
+          {
+            "label": "Non",
+            "percentage": 22
+          },
+          {
+            "label": "Ne se prononcent pas",
+            "percentage": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "downloadId": "2440",
+    "number": "10411",
+    "category": "opinion",
+    "title": "L’Observatoire politique de décembre 2026",
+    "institute": "Elabe",
+    "commissioner": "Les Échos",
+    "fieldworkStart": "2026-12-01",
+    "fieldworkEnd": "2026-12-02",
+    "population": "Échantillon de 1 004 personnes représentatif des résidents de France métropolitaine âgés de 18 ans et plus.",
+    "method": "Questionnaire en ligne et méthode des quotas. Redressement sociodémographique et professionnel, selon le statut d’occupation du logement et le vote au premier tour des législatives de 2024 et aux deux tours de la présidentielle de 2022. La notice indique une marge d’erreur de 1,4 à 3,1 points.",
+    "methodPage": 5,
+    "pdfUrl": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10411-pres-observatoire-politique-elabe-3-decembre.pdf",
+    "scope": "Baromètre sur la confiance envers le président de la République et le Premier ministre et sur l’image de 31 personnalités évaluées séparément.",
+    "publication": {
+      "label": "Résultats de l’institut Elabe",
+      "url": "https://elabe.fr/lobservatoire-politique-decembre-2026/",
+      "date": "2026-12-03"
+    },
+    "tables": [
+      {
+        "title": "Confiance envers Emmanuel Macron",
+        "page": 6,
+        "questionPage": 2,
+        "question": "Les répondants font-ils confiance à Emmanuel Macron pour faire face aux principaux problèmes du pays ?",
+        "base": "Les 1 004 répondants. Colonne « Publié » de la notice.",
+        "results": [
+          {
+            "label": "Tout à fait confiance",
+            "percentage": 3
+          },
+          {
+            "label": "Plutôt confiance",
+            "percentage": 10
+          },
+          {
+            "label": "Pas vraiment confiance",
+            "percentage": 23
+          },
+          {
+            "label": "Pas confiance du tout",
+            "percentage": 56
+          },
+          {
+            "label": "Sans opinion",
+            "percentage": 8
+          },
+          {
+            "label": "Sans réponse",
+            "percentage": 0
+          }
+        ]
+      },
+      {
+        "title": "Confiance envers Sébastien Lecornu",
+        "page": 6,
+        "questionPage": 2,
+        "question": "Les répondants font-ils confiance à Sébastien Lecornu pour faire face aux principaux problèmes du pays ?",
+        "base": "Les 1 004 répondants. Colonne « Publié » de la notice.",
+        "results": [
+          {
+            "label": "Tout à fait confiance",
+            "percentage": 2
+          },
+          {
+            "label": "Plutôt confiance",
+            "percentage": 15
+          },
+          {
+            "label": "Pas vraiment confiance",
+            "percentage": 26
+          },
+          {
+            "label": "Pas confiance du tout",
+            "percentage": 44
+          },
+          {
+            "label": "Sans opinion",
+            "percentage": 13
+          },
+          {
+            "label": "Sans réponse",
+            "percentage": 0
+          }
+        ]
+      },
+      {
+        "title": "Image positive des personnalités",
+        "page": 7,
+        "questionPage": 3,
+        "question": "Les répondants ont-ils une image positive ou négative de chacune de ces personnalités ?",
+        "base": "Les 1 004 répondants. Colonne « Publié » de la notice.",
+        "note": "Somme des images très positives et plutôt positives, publiée pour chaque personnalité. Les pourcentages se lisent séparément.",
+        "results": [
+          {
+            "label": "Fabien Roussel",
+            "percentage": 20
+          },
+          {
+            "label": "François Hollande",
+            "percentage": 22
+          },
+          {
+            "label": "Jean-Luc Mélenchon",
+            "percentage": 19
+          },
+          {
+            "label": "François Ruffin",
+            "percentage": 20
+          },
+          {
+            "label": "Raphaël Glucksmann",
+            "percentage": 22
+          },
+          {
+            "label": "Olivier Faure",
+            "percentage": 12
+          },
+          {
+            "label": "Marine Tondelier",
+            "percentage": 15
+          },
+          {
+            "label": "Gabriel Attal",
+            "percentage": 21
+          },
+          {
+            "label": "Édouard Philippe",
+            "percentage": 23
+          },
+          {
+            "label": "Gérald Darmanin",
+            "percentage": 18
+          },
+          {
+            "label": "François Bayrou",
+            "percentage": 8
+          },
+          {
+            "label": "Laurent Nuñez",
+            "percentage": 12
+          },
+          {
+            "label": "Jean-Pierre Farandou",
+            "percentage": 6
+          },
+          {
+            "label": "Bruno Le Maire",
+            "percentage": 11
+          },
+          {
+            "label": "Laurent Wauquiez",
+            "percentage": 11
+          },
+          {
+            "label": "Xavier Bertrand",
+            "percentage": 15
+          },
+          {
+            "label": "Gérard Larcher",
+            "percentage": 11
+          },
+          {
+            "label": "Bruno Retailleau",
+            "percentage": 21
+          },
+          {
+            "label": "Dominique de Villepin",
+            "percentage": 19
+          },
+          {
+            "label": "David Lisnard",
+            "percentage": 27
+          },
+          {
+            "label": "Jean-Louis Borloo",
+            "percentage": 24
+          },
+          {
+            "label": "Christine Lagarde",
+            "percentage": 23
+          },
+          {
+            "label": "Éric Ciotti",
+            "percentage": 22
+          },
+          {
+            "label": "Éric Zemmour",
+            "percentage": 16
+          },
+          {
+            "label": "Jordan Bardella",
+            "percentage": 34
+          },
+          {
+            "label": "Marine Le Pen",
+            "percentage": 34
+          },
+          {
+            "label": "Marion Maréchal",
+            "percentage": 24
+          },
+          {
+            "label": "Sarah Knafo",
+            "percentage": 21
+          },
+          {
+            "label": "Nicolas Dupont-Aignan",
+            "percentage": 16
+          },
+          {
+            "label": "Natacha Polony",
+            "percentage": 17
+          },
+          {
+            "label": "Teddy Riner",
+            "percentage": 23
+          }
+        ]
+      }
+    ]
+  },
+  {
     "downloadId": "2434",
     "number": "10408",
     "category": "opinion",

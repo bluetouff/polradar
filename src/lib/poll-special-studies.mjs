@@ -6,17 +6,26 @@ const label = z.string().trim().min(1).max(350);
 const count = z.number().int().positive();
 const page = count.max(1000);
 const commissionOrigin = new URL(commissionIndex).origin;
-const pdfUrl = publicUrlSchema.refine((value) => {
-  const url = new URL(value);
-  return (
-    url.origin === commissionOrigin &&
-    /^\/notices\/files\/notices\/\d{4}\/[^/]+\/[^/]+\.pdf$/i.test(
-      url.pathname,
-    ) &&
-    !url.search &&
-    !url.hash
-  );
-});
+const pdfUrl = publicUrlSchema
+  .refine((value) => {
+    const url = new URL(value);
+    return (
+      url.origin === commissionOrigin &&
+      /^\/(?:notices\/)?files\/notices\/\d{4}\/[^/]+\/[^/]+\.pdf$/i.test(
+        url.pathname,
+      ) &&
+      !url.search &&
+      !url.hash
+    );
+  })
+  .transform((value) => {
+    const url = new URL(value);
+    url.pathname = url.pathname.replace(
+      /^\/notices(?=\/files\/notices\/)/i,
+      '',
+    );
+    return url.href;
+  });
 const table = z.strictObject({
   title: label,
   page,
