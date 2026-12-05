@@ -56,17 +56,6 @@ jobs:
           path: artifacts/editorial/edition.json
           if-no-files-found: error
           retention-days: 7
-      - name: Conserver les replays et les reports à relire
-        if: >-
-          (github.event_name == 'schedule' && github.event.schedule == '0 18 * * *') ||
-          (github.event_name == 'workflow_dispatch' && inputs.passage == 'complet')
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: editorial-pending-replays-reports
-          path: artifacts/editorial/relecture-18h.json
-          if-no-files-found: error
-          retention-days: 7
-
   publish:
     name: Valider et publier la revue
     needs: collect

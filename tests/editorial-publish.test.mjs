@@ -75,6 +75,136 @@ function report() {
     ],
   };
 }
+const mediaConfig = {
+  ...config,
+  reviewOrigins: [
+    {
+      id: 'media',
+      url: 'https://diffuseur.example/videos',
+      kind: 'presse',
+      pathPrefix: '/videos/',
+    },
+  ],
+};
+function mediaReport() {
+  const replay = {
+    source: 'media',
+    url: 'https://diffuseur.example/videos/debat',
+    title: 'Débat présidentiel',
+    published: day,
+    broadcastDate: '2026-11-20',
+    candidates: ['test'],
+  };
+  const meeting = {
+    source: 'source',
+    url: 'https://campagne.example/report',
+    title: 'Grand oral des candidats',
+    published: day,
+    status: 'reprogramme',
+    previousDate: '2026-11-22',
+    newDate: '2026-11-28',
+    candidates: [],
+  };
+  return { ...report(), media: { replays: [replay], reports: [meeting] } };
+}
+
+test('le passage complet publie les replays et les reports sourcés dans la chronologie', () => {
+  const db = data(),
+    r = mediaReport();
+  integrate(r, db, '1234', 1, now, mediaConfig);
+  const replay = db.events.find(({ id }) => id.startsWith('replay-'));
+  const postponed = db.events.find(({ id }) => id.startsWith('report-'));
+  assert.equal(replay.date, day);
+  assert.match(replay.description, /20 novembre 2026/);
+  assert.equal(postponed.date, day);
+  assert.equal(postponed.eventDate, '2026-11-28');
+  assert.match(postponed.description, /22 novembre 2026.*28 novembre 2026/);
+  const changes = db.reviews[0].hosted.changes;
+  assert.ok(
+    [replay, postponed].every(
+      (event) =>
+        changes.some(({ path }) => path === '/campagne/#' + event.id) &&
+        event.sources.some((id) =>
+          db.sources.some((source) => source.id === id),
+        ),
+    ),
+  );
+  integrate(r, db, '1235', 1, now, mediaConfig);
+  assert.equal(
+    db.events.filter(({ category }) => category === 'calendrier').length,
+    2,
+  );
+});
+
+test('une vidéo déjà recensée reçoit le lien du diffuseur et un report déjà documenté reste unique', () => {
+  const db = data(),
+    r = mediaReport();
+  const replay = r.media.replays[0],
+    postponed = r.media.reports[0];
+  db.sources.push(
+    {
+      id: 'video-originale',
+      url: 'https://www.youtube.com/watch?v=abcdefghijk',
+      kind: 'presse',
+      originalFormat: 'debat',
+      published: replay.broadcastDate,
+      publicationReference: replay.url,
+    },
+    { id: 'communique', url: postponed.url, kind: 'campagne', published: day },
+  );
+  const original = {
+    id: 'debat',
+    date: replay.broadcastDate,
+    title: 'Un débat',
+    kind: 'past',
+    sources: ['video-originale'],
+  };
+  db.events.push(original, {
+    id: 'grand-oral',
+    date: postponed.newDate,
+    title: postponed.title + ' reporté',
+    sources: ['communique'],
+  });
+  integrate(r, db, '1234', 1, now, mediaConfig);
+  integrate(r, db, '1235', 1, now, mediaConfig);
+  assert.equal(
+    db.events.filter(({ id }) => /^(replay|report)-/.test(id)).length,
+    0,
+  );
+  assert.equal(original.sources.length, 2);
+  assert.equal(
+    db.sources.find(({ id }) => id === original.sources[1]).url,
+    replay.url,
+  );
+});
+
+test('la publication directe refuse une origine, un chemin ou des dates non vérifiables', () => {
+  for (const change of [
+    ({ replays }) => {
+      replays[0].source = 'tiers';
+    },
+    ({ replays }) => {
+      replays[0].url = 'https://diffuseur.example/hors-perimetre';
+    },
+    ({ replays }) => {
+      replays[0].url = 'https://autre.example/videos/debat';
+    },
+    ({ replays }) => {
+      replays[0].broadcastDate = '2026-11-22';
+    },
+    ({ reports }) => {
+      reports[0].newDate = null;
+    },
+  ]) {
+    const r = mediaReport();
+    change(r.media);
+    assert.throws(
+      () => integrate(r, data(), '1234', 1, now, mediaConfig),
+      /non rattaché/,
+    );
+  }
+});
+
 test('un titre partisan sur une procédure reste à vérifier en rédaction', () => {
   const db = data(),
     r = report();
