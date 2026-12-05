@@ -11,20 +11,42 @@ const { ids, compact = false } = Astro.props;
   {ids.map((id) => {
     const source = sourceById(id);
     return (
-      <li>
+      <li data-source-id={source.id}>
         <a href={source.url} target="_blank" rel="noopener noreferrer">
           {source.title} <span aria-hidden="true">↗</span>
         </a>
         {!compact && (
           <p>
+            {source.publisher && <>{source.publisher} · </>}
             {sourceKinds[source.kind]} ·{' '}
-            {source.published
-              ? `Publié le ${formatDate(source.published)}`
-              : source.publishedYear
-                ? `Publié en ${source.publishedYear}`
-                : 'Publication non datée'}{' '}
-            {source.updated && ` · mis à jour le ${formatDate(source.updated)}`}
-            · consulté le {formatDate(source.checked)}
+            {source.published ? (
+              <>
+                Publié le{' '}
+                <time datetime={source.published}>
+                  {formatDate(source.published)}
+                </time>
+              </>
+            ) : source.publishedYear ? (
+              <>
+                Publié en{' '}
+                <time datetime={source.publishedYear}>
+                  {source.publishedYear}
+                </time>
+              </>
+            ) : (
+              'Publication non datée'
+            )}
+            {source.updated && (
+              <>
+                {' '}
+                · mis à jour le{' '}
+                <time datetime={source.updated}>
+                  {formatDate(source.updated)}
+                </time>
+              </>
+            )}{' '}
+            · consulté le{' '}
+            <time datetime={source.checked}>{formatDate(source.checked)}</time>
           </p>
         )}
       </li>

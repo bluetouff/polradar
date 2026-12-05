@@ -672,7 +672,10 @@
     "category": "sondage",
     "dateKind": "publication",
     "candidates": [],
-    "sources": ["elabe-violences-campagne-2026-12-03"]
+    "sources": [
+      "elabe-violences-campagne-2026-12-03",
+      "commission-sondages-notice-10408-page-6"
+    ]
   },
   {
     "id": "bouamrane-retrait-presidentielle",
@@ -1519,13 +1522,16 @@
     "id": "veille-68d621ae05cf26a59faa",
     "date": "2026-12-03",
     "title": "« Meeting de Jean-Luc Mélenchon à Capesterre-Belle-Eau »",
-    "description": "Le site de campagne annonce un meeting le 17 décembre 2026 au gymnase Gérard Marianne, à Capesterre-Belle-Eau en Guadeloupe. L’heure affichée est 14 h.",
+    "description": "Le site de campagne annonce le meeting du 17 décembre 2026 à 19 h au gymnase Gérard Marianne, à Capesterre-Belle-Eau (Guadeloupe). Cette brève indiquait initialement 14 h. Le texte d’Action Populaire indique aussi 19 h le 17 décembre, mais son calendrier affiche le 16 décembre en heure de Guadeloupe.",
     "kind": "past",
     "category": "meeting",
     "dateKind": "publication",
     "eventDate": "2026-12-17",
     "candidates": ["melenchon"],
-    "sources": ["ed-src-68d621ae05cf26a59faa"],
+    "sources": [
+      "ed-src-68d621ae05cf26a59faa",
+      "action-populaire-capesterre-20261217"
+    ],
     "briefProposedOn": "2026-12-03",
     "publicationBrief": "2026-12-03"
   },

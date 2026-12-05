@@ -294,10 +294,27 @@ test('la reprise conserve les ajouts, les versions et la revue signée du jour',
   assert.deepEqual(db, once);
   r.checks[0].proposals[0].title = 'Étendre les horaires de nuit';
   r.checks[0].publications[0].event.status = 'EventCancelled';
-  integrate(r, db, '1234', 2, now, config);
+  const pending = integrate(r, db, '1234', 2, now, config);
   assert.equal(db.measures.length, 1);
-  assert.equal(db.versions.length, 2);
+  assert.equal(db.versions.length, 1);
+  assert.deepEqual(db.measures, once.measures);
   assert.deepEqual(db.versions[0], once.versions[0]);
+  assert.deepEqual(pending, [
+    {
+      id: once.measures[0].id,
+      version: 1,
+      sourceId: 'source',
+      url: db.sources[0].url,
+      locator: 'Proposition n° ' + r.checks[0].proposals[0].number,
+      before: once.measures[0].title,
+      observed: 'Étendre les horaires de nuit',
+      checkedAt: r.checkedAt,
+    },
+  ]);
+  assert.match(
+    db.reviews[0].sections.find(({ id }) => id === 'propositions').note,
+    /demande une relecture/,
+  );
   assert.equal(db.agenda.events[0].status, 'annule');
   assert.equal(db.events.length, 1);
   assert.equal(db.reviews.length, 2);

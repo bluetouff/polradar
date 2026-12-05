@@ -6,6 +6,61 @@ import evolution from '../../src/data/proposal-evolution.json' with { type: 'jso
 import agenda from '../../src/data/campaign-agenda.json' with { type: 'json' };
 import briefIllustrations from '../../src/data/brief-illustrations.json' with { type: 'json' };
 
+test('les corrections et les références des brèves concordent avec l’export', async ({
+  browser,
+  request,
+}) => {
+  const response = await request.get(
+    testOrigin + '/api/documentation/breves.json',
+  );
+  expect(response.ok()).toBe(true);
+  const { items } = await response.json();
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  try {
+    const page = await context.newPage();
+    const elabe = items.find(
+      ({ id }: { id: string }) => id === 'elabe-violence-climat-campagne',
+    );
+    const notice = elabe.sources.find(
+      ({ id }: { id: string }) =>
+        id === 'commission-sondages-notice-10408-page-6',
+    );
+    expect(notice.url).toMatch(
+      /^https:\/\/www\.commission-des-sondages\.fr\/files\/notices\/.*#page=6$/,
+    );
+    expect(elabe.date).toBe('2026-12-03');
+    await page.goto(testOrigin + '/breves/elabe-violence-climat-campagne/');
+    await expect(
+      page.getByRole('link', { name: 'Tableau des réponses, page 6' }),
+    ).toHaveAttribute('href', notice.url);
+    const source = page.locator(
+      '[data-source-id="commission-sondages-notice-10408-page-6"]',
+    );
+    await expect(source.getByRole('link')).toHaveAttribute('href', notice.url);
+    await expect(source).toContainText(notice.publisher);
+    await expect(source.locator('time')).toHaveAttribute(
+      'datetime',
+      notice.checked,
+    );
+
+    const slug = 'veille-68d621ae05cf26a59faa';
+    const capesterre = items.find(({ id }: { id: string }) => id === slug);
+    expect(capesterre.evenement).toBe('2026-12-17');
+    expect(capesterre.description).toMatch(
+      /17 décembre 2026 à 19 h.*initialement 14 h.*calendrier affiche le 16 décembre/,
+    );
+    await page.goto(testOrigin + '/breves/' + slug + '/');
+    await expect(page.locator('.brief-deck')).toHaveText(
+      capesterre.description,
+    );
+    await expect(
+      page.locator('[data-source-id="action-populaire-capesterre-20261217"] a'),
+    ).toHaveAttribute('href', capesterre.sources[1].url);
+  } finally {
+    await context.close();
+  }
+});
+
 test('une brève illustrée affiche son dessin et possède sa propre carte de partage', async ({
   browser,
   request,

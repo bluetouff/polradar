@@ -14,6 +14,48 @@ spec.loader.exec_module(ed)
 
 
 class EditorialCollection(unittest.TestCase):
+    def test_targeted_retry_cannot_produce_a_publishable_report(self):
+        catalogue = {
+            'sources': [
+                {'id': 'source-a', 'url': 'https://campagne.example/a', 'kind': 'campagne'},
+                {'id': 'source-b', 'url': 'https://campagne.example/b', 'kind': 'campagne'},
+            ],
+            'candidates': [],
+            'events': [],
+            'campaign-agenda': {'events': []},
+            'editorial-reviews': [],
+        }
+        settings = {
+            'candidates': {},
+            'sections': {'agenda': {'sources': ['source-a', 'source-b'], 'query': 'agenda'}},
+            'announcements': {'agenda': ['source-a']},
+            'reviewOrigins': [catalogue['sources'][1]],
+        }
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'scripts').mkdir()
+            (root / 'scripts/editorial-origins.json').write_text(json.dumps(settings))
+            source = catalogue['sources'][0]
+            check = {'source': source['id'], 'url': source['url'], 'ok': False, 'publications': [], 'proposals': []}
+            with patch.object(ed, 'ROOT', root), patch.object(ed, 'read', side_effect=catalogue.__getitem__), patch.object(ed, 'examine', return_value=check) as examine, patch.object(ed, 'search') as search:
+                with patch.object(sys, 'argv', ['editorial-collect.py', '--origin', 'source-a']):
+                    ed.main()
+                search.assert_not_called()
+                examine.assert_called_once()
+                self.assertEqual(examine.call_args.args[0][0], source)
+                path = root / 'artifacts/editorial/reprise-origine.json'
+                collected = json.loads(path.read_text())
+                self.assertEqual(collected['scope'], 'origine')
+                self.assertEqual(collected['requestedSource'], 'source-a')
+                self.assertEqual(collected['checks'], [check])
+                self.assertFalse((path.parent / 'edition.json').exists())
+                with patch.object(sys, 'argv', ['editorial-collect.py', '--origin', 'source-a', '--out', str(path.parent / 'edition.json')]), self.assertRaises(SystemExit) as rejected:
+                    ed.main()
+                self.assertEqual(rejected.exception.code, 2)
+                with patch.object(sys, 'argv', ['editorial-collect.py', '--origin', 'source-a', '--out', str(root / 'publique.json')]), self.assertRaises(SystemExit) as rejected:
+                    ed.main()
+                self.assertEqual(rejected.exception.code, 2)
+
     def test_primary_date_and_identity(self):
         today = date(2026, 11, 22)
         page = ed.Page(

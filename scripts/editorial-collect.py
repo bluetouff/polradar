@@ -989,8 +989,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--announcements-only', action='store_true')
     parser.add_argument('--cache', type=Path)
-    parser.add_argument('--out', type=Path, default=ROOT / "artifacts/editorial/edition.json")
+    publication_path = ROOT / 'artifacts/editorial/edition.json'
+    parser.add_argument('--out', type=Path)
+    parser.add_argument('--origin', help='Relire une seule origine du registre pour diagnostic')
     args = parser.parse_args()
+    target = args.out or (publication_path.with_name('reprise-origine.json') if args.origin else publication_path)
+    if args.origin is not None:
+        target = target.resolve()
+        if not (args.origin and target.is_relative_to(ROOT.resolve() / 'artifacts')) or target == publication_path.resolve():
+            parser.error('Une reprise ciblée écrit dans artifacts/, hors du relevé de publication')
     watch.configure_cache(args.cache)
     now = datetime.now(timezone.utc)
     today = now.astimezone(PARIS).date()
@@ -1026,6 +1033,10 @@ def main():
     if args.announcements_only:
         tasks = [(origin, persons, desks, False) for origin, persons, desks, _ in tasks
                  if origin['id'] in selected and origin['kind'] in ('campagne', 'parti', 'institution')]
+    if args.origin:
+        tasks = [task for task in tasks if task[0]['id'] == args.origin]
+        if not tasks:
+            parser.error('Identifiant absent des origines de ce passage')
     queries = [
         (
             cid,
@@ -1037,7 +1048,7 @@ def main():
     # Search hits help identify the corresponding article on the publisher's own site.
     results = []
     hints = {}
-    for task in ([] if args.announcements_only else queries):
+    for task in ([] if args.announcements_only or args.origin else queries):
         result = search(task, since, today)
         results.append(result)
         for lead in result["leads"]:
@@ -1086,11 +1097,11 @@ def main():
 
         checks_and_findings = list(pool.map(review_site, tasks))
         extra_reviews = []
-        if not args.announcements_only:
+        if not args.announcements_only and not args.origin:
             extra_reviews = list(pool.map(review_origin, config.get("reviewOrigins", [])))
     watch.STATE.save()
     output = {
-        "scope": "annonces" if args.announcements_only else "complete",
+        "scope": "origine" if args.origin else ("annonces" if args.announcements_only else "complete"),
         "checkedAt": datetime.now(timezone.utc)
         .isoformat(timespec="milliseconds")
         .replace("+00:00", "Z"),
@@ -1103,7 +1114,8 @@ def main():
         media = media_publications(findings)
         output["media"] = media
         print(f"{len(media['replays'])} replays et {len(media['reports'])} reports vérifiés.")
-    target = args.out
+    if args.origin:
+        output['requestedSource'] = args.origin
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(
         json.dumps(output, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8",
