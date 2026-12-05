@@ -2,12 +2,14 @@ package main
 
 import (
 	"net/url"
+	"regexp"
 	"slices"
 	"strings"
 )
 
 var lawPublicationFraming = wordSet("acte correspondant decret ete journal jour loi n no numero officiel ordonnance " +
 	"parait paru parue parution publication publiait publie publiee republie republique relative relatif")
+var answerLawNumber = regexp.MustCompile(`\bloi (?:n |no |numero )?([0-9]{4} [0-9]{1,6})\b`)
 
 func asksLawPublication(text string) bool {
 	return answerHas(text, "loi", "decret", "ordonnance") &&
@@ -15,10 +17,16 @@ func asksLawPublication(text string) bool {
 		answerHas(text, "quel jour", "quand", "date", "publication", "parution")
 }
 
+func asksLawCodeDefinition(text string) bool {
+	return asksLawReference(text) && answerHas(text, "definition", "definit") &&
+		answerHas(text, "loi") && answerHas(text, "code")
+}
+
 type legalPublicationRelation struct {
 	Origin, Target struct{ ID string }
 	Date           struct{ Type, Value string }
 	Sources        []answerSource
+	Definition     *struct{ Code, Article, Subject, Passage string }
 }
 
 func lawSourceDate(source answerSource, allowOldLocator bool) string {
@@ -44,14 +52,18 @@ func lawSourceDate(source answerSource, allowOldLocator bool) string {
 }
 
 func (c *snapshot) answerLawPublication(result *documentaryAnswer, question, topic string) error {
+	definitionRequested := asksLawCodeDefinition(topic)
 	terms := slices.DeleteFunc(answerTerms(withoutAnswerDates(question, topic)),
 		func(word string) bool { return lawPublicationFraming[word] })
 	dates := answerDates(question)
-	if len(terms) == 0 || len(dates) > 1 {
+	if !definitionRequested && len(terms) == 0 || len(dates) > 1 {
 		result.describe("ambigu", "texte_a_preciser", "Indiquez le titre ou le numéro du texte.")
 		return nil
 	}
-	const missing = "Aucune date de publication au Journal officiel n’est documentée pour le texte demandé."
+	missing := "Aucune date de publication au Journal officiel n’est documentée pour le texte demandé."
+	if definitionRequested {
+		missing = "Aucun article de définition n’est documenté pour le texte et le code demandés."
+	}
 	if c.contract.major("relations") != dataMajor {
 		result.describe("hors-perimetre", "publication_jorf_non_documentee", missing)
 		return nil
@@ -72,7 +84,16 @@ func (c *snapshot) answerLawPublication(result *documentaryAnswer, question, top
 			return invalidCorpus
 		}
 		termsInRelation := indexedTerms(relation.Origin.ID + " " + relation.Target.ID)
-		if slices.ContainsFunc(terms, func(word string) bool { return !termsInRelation[word] }) {
+		definition := relation.Definition
+		if definitionRequested {
+			if definition == nil || definition.Code == "" || definition.Subject == "" || definition.Article == "" || definition.Passage == "" ||
+				!answerHas(topic, normalize(definition.Code)) || !answerHas(topic, normalize(definition.Subject)) ||
+				slices.ContainsFunc(answerLawNumber.FindAllStringSubmatch(topic, -1), func(number []string) bool {
+					return !answerHas(normalize(relation.Target.ID), number[1])
+				}) {
+				continue
+			}
+		} else if slices.ContainsFunc(terms, func(word string) bool { return !termsInRelation[word] }) {
 			continue
 		}
 		for _, source := range relation.Sources {
@@ -102,6 +123,14 @@ func (c *snapshot) answerLawPublication(result *documentaryAnswer, question, top
 			}
 			source.Document = "Journal officiel"
 			source.Publication = date
+			if definitionRequested {
+				match.Title = "Article de définition dans le " + definition.Code
+				source.Passage = definition.Passage
+				match.Facts = []answerFact{{
+					Label: "Article du " + definition.Code,
+					Value: definition.Article, SourceID: source.ID, URLSource: source.URL, SourcePassage: source.Passage,
+				}}
+			}
 			match.addSource(source)
 		}
 	}
@@ -110,6 +139,10 @@ func (c *snapshot) answerLawPublication(result *documentaryAnswer, question, top
 		return nil
 	}
 	result.Results = append(result.Results, match)
+	if definitionRequested {
+		result.finish(1, "La référence renvoie à l’article du code tel qu’il est créé par la loi citée.")
+		return nil
+	}
 	result.finish(1, "La date correspond à la publication au Journal officiel.")
 	return nil
 }

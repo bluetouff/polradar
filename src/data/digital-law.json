@@ -172,7 +172,13 @@
               "refs": [
                 {
                   "sourceId": "eurlex-rgpd",
-                  "label": "RGPD, art. 20"
+                  "label": "RGPD, art. 20",
+                  "fact": {
+                    "kind": "intitule",
+                    "label": "Intitulé du droit dans le règlement",
+                    "value": "droit à la portabilité des données",
+                    "basis": "Titre de l’article 20 du règlement (UE) 2016/679."
+                  }
                 }
               ]
             },

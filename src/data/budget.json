@@ -11,6 +11,29 @@
     "revenue": 52.2
   },
   "unit": "% du PIB",
+  "observations": [
+    {
+      "id": "solde-etat",
+      "title": "Besoin de financement de l’État",
+      "year": 2025,
+      "unit": "Md€",
+      "value": -128.1,
+      "scope": "État seul, en milliards d’euros courants. Le signe négatif indique un besoin de financement.",
+      "sourceId": "insee-comptes-apu-2025",
+      "passage": "Figure 3, ligne État, colonne 2025"
+    },
+    {
+      "id": "variation-recettes-publiques",
+      "title": "Variation nominale des recettes publiques",
+      "year": 2025,
+      "previousYear": 2024,
+      "unit": "%",
+      "value": 3.9,
+      "scope": "Ensemble des administrations publiques. Variation en euros courants.",
+      "sourceId": "insee-comptes-apu-2025",
+      "passage": "Figure 4, total des recettes de l’ensemble des administrations publiques, 2025 par rapport à 2024"
+    }
+  ],
   "history": [
     {
       "year": 2020,

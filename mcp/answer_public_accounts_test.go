@@ -67,3 +67,20 @@ func TestPublicBalanceRequestLeavesOtherQuestionsToNormalRouting(t *testing.T) {
 		}
 	}
 }
+
+func TestPublicAccountsMetricKeepsTheRequestedScope(t *testing.T) {
+	for _, tc := range []struct{ question, field, unit string }{
+		{"Quelle part du PIB étaient les dépenses des administrations publiques en 2025 selon l’Insee ?", "spending", "% du PIB"},
+		{"Selon les comptes annuels de l’Insee parus en août 2026, quelle part du PIB représentaient les dépenses de toutes les administrations publiques en 2025 ?", "spending", "% du PIB"},
+		{"Quelle variation des recettes publiques l’Insee annonce-t-il entre 2024 et 2025 en euros courants ?", "variation-recettes-publiques", "%"},
+		{"Quel est le besoin de financement de l’État seul en 2025, en milliards d’euros selon l’Insee ?", "solde-etat", "Md€"},
+		{"Quelle hausse en euros constants des recettes publiques entre 2024 et 2025 selon l’Insee ?", "", ""},
+		{"Quel est le besoin de financement des administrations publiques en 2025, en milliards d’euros selon l’Insee ?", "", ""},
+		{"Quel est le ratio sur PIB des recettes et des dépenses publiques en 2025 selon l’Insee ?", "", ""},
+	} {
+		metric, _, _, unit, ok := publicAccountsRequest(tc.question)
+		if ok != (tc.field != "") || metric.field != tc.field || unit != tc.unit {
+			t.Errorf("Périmètre inattendu pour %q : %s, %s, %v", tc.question, metric.field, unit, ok)
+		}
+	}
+}

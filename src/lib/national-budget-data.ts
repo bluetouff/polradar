@@ -50,5 +50,13 @@ export const nationalBudget = {
         values: nationalBudgetScenario(baseline, changes),
       })),
     },
+    ...budget.observations.map(({ sourceId, ...observation }) => {
+      const original = sourceById(sourceId);
+      return {
+        ...observation,
+        date: original.published,
+        source: { id: sourceId, title: original.title, url: original.url },
+      };
+    }),
   ],
 };

@@ -12,7 +12,7 @@ func (ref lawReference) structuredFact() (answerFact, bool) {
 		if !dayOK(fact.Value) || fact.Unit != "" {
 			return answerFact{}, false
 		}
-	case "modalite", "nature-regle":
+	case "modalite", "nature-regle", "intitule":
 		if fact.Unit != "" {
 			return answerFact{}, false
 		}

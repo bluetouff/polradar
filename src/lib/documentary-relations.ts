@@ -29,6 +29,12 @@ type Relation =
       justification: string;
       date: { type: string; value: string } | null;
       sources: Reference[];
+      definition?: {
+        code: string;
+        article: string;
+        subject: string;
+        passage: string;
+      };
     };
 
 const versionById = new Map(versions.map((version) => [version.id, version]));
@@ -92,8 +98,14 @@ function buildRelations() {
     target: { id: endOfLifeLaw, type: 'droit-en-vigueur', url: lawUrl },
     qualification: 'mise-en-regard-editoriale',
     justification:
-      'La loi du 18 août 2026 crée le droit à l’aide à mourir. Son article 4 définit les conditions d’accès dans le code de la santé publique.',
+      'La loi du 18 août 2026 crée le droit à l’aide à mourir. Son article 2 en donne la définition dans le code de la santé publique. L’article 4 fixe les conditions d’accès.',
     date: { type: 'promulgation', value: '2026-08-18' },
+    definition: {
+      code: 'code de la santé publique',
+      article: 'L. 1111-12-1',
+      subject: 'aide à mourir',
+      passage: 'Article 2 de la loi, sous-section « Définition »',
+    },
     sources: [
       {
         id: endOfLifeLaw,

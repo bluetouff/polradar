@@ -1062,8 +1062,14 @@ var answerCommuneCode = regexp.MustCompile(`(?i)\b(?:[0-9]{2}|2[ab])[0-9]{3}\b`)
 
 func (c *snapshot) answerTerritory(result *documentaryAnswer, question string) error {
 	codes := answerCommuneCode.FindAllString(question, -1)
-	if len(codes) == 0 && asksSRURateBasis(normalize(question)) {
-		return c.answerSRURateBasis(result)
+	if len(codes) == 0 {
+		topic := normalize(question)
+		switch {
+		case asksSRURateBasis(topic):
+			return c.answerSRURateBasis(result)
+		case asksAPLUnit(topic):
+			return c.answerAPLUnit(result, topic)
+		}
 	}
 	if len(codes) != 1 {
 		result.describe("ambigu", "commune_a_preciser", "Indiquez le code Insee d’une commune. La rubrique permet aussi une recherche par nom.")

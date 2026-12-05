@@ -349190,5 +349190,1069 @@
       "checked": "2026-12-04",
       "partyAuthor": "La France insoumise et Les Écologistes"
     }
+  },
+  {
+    "id": "philippe-reguler-installation-medecins-si-echec-v2",
+    "measureId": "philippe-reguler-installation-medecins-si-echec",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-05",
+    "recordedAt": "2026-12-05T21:57:20Z",
+    "summary": "Précise les éléments citables et leurs repères dans le document d’origine.",
+    "snapshot": {
+      "title": "Conditionner l’installation des médecins en zone bien dotée si la négociation échoue",
+      "description": "Édouard Philippe propose une négociation locale pendant un an. Faute d’accord sur la répartition du temps médical, une installation en zone bien dotée dépendrait du départ d’un confrère.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "philippe-sante-2026",
+          "locator": "Question sur la régulation de l’installation",
+          "fragment": ":~:text=conditionn%C3%A9e%20au%20d%C3%A9part%20d%E2%80%99un%20confr%C3%A8re"
+        },
+        {
+          "sourceId": "philippe-sante-2026",
+          "locator": "Question sur la régulation de l’installation, délai laissé à la négociation.",
+          "fragment": ":~:text=donnera%20un%20an%20aux%20m%C3%A9decins",
+          "fact": {
+            "label": "Délai de négociation sur l’installation",
+            "subject": "installation médecins négociation",
+            "value": "1",
+            "unit": "an",
+            "condition": "La restriction est envisagée en cas d’échec de la négociation, dans les zones bien dotées."
+          }
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Présidentielle 2027",
+      "checked": "2026-11-26"
+    }
+  },
+  {
+    "id": "philippe-bilans-sante-mentale-six-douze-v2",
+    "measureId": "philippe-bilans-sante-mentale-six-douze",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-05",
+    "recordedAt": "2026-12-05T21:57:20Z",
+    "summary": "Précise les éléments citables et leurs repères dans le document d’origine.",
+    "snapshot": {
+      "title": "Faire un bilan de santé mentale à six et douze ans",
+      "description": "Le candidat prévoit deux bilans à l’école, un accès à l’avis d’un psychiatre pour les médecins traitants et des centres d’intervention précoce pour adolescents dans chaque région. Il veut aussi former plus de psychiatres et de pédopsychiatres.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "philippe-sante-2026",
+          "locator": "Question sur la santé mentale des enfants",
+          "fragment": ":~:text=bilan%20de%20sant%C3%A9%20mentale%20%C3%A0%20l%E2%80%99%C3%A9cole",
+          "fact": {
+            "label": "Premier bilan de santé mentale à l’école",
+            "subject": "bilan santé mentale",
+            "value": "6",
+            "unit": "ans"
+          }
+        },
+        {
+          "sourceId": "philippe-sante-2026",
+          "locator": "Question sur la santé mentale des enfants",
+          "fragment": ":~:text=bilan%20de%20sant%C3%A9%20mentale%20%C3%A0%20l%E2%80%99%C3%A9cole",
+          "fact": {
+            "label": "Deuxième bilan de santé mentale à l’école",
+            "subject": "bilan santé mentale",
+            "value": "12",
+            "unit": "ans"
+          }
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Présidentielle 2027",
+      "checked": "2026-11-26"
+    }
+  },
+  {
+    "id": "philippe-assistant-medical-ia-gratuit-v2",
+    "measureId": "philippe-assistant-medical-ia-gratuit",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-05",
+    "recordedAt": "2026-12-05T21:57:20Z",
+    "summary": "Précise les éléments citables et leurs repères dans le document d’origine.",
+    "snapshot": {
+      "title": "Proposer un assistant médical gratuit fondé sur l’intelligence artificielle",
+      "description": "Édouard Philippe annonce un outil personnel, universel, souverain et hébergé en France. Le programme maintient la décision sous la responsabilité du médecin et prévoit des outils évalués scientifiquement pour les professionnels.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "philippe-sante-2026",
+          "locator": "Question sur l’intelligence artificielle pour les patients",
+          "fragment": ":~:text=un%20assistant%20m%C3%A9dical%20personnel%20fond%C3%A9",
+          "fact": {
+            "label": "Tarif de l’assistant pour le patient",
+            "subject": "assistant médical IA",
+            "value": "gratuit"
+          }
+        },
+        {
+          "sourceId": "philippe-sante-2026",
+          "locator": "Question sur l’intelligence artificielle pour les patients",
+          "fragment": ":~:text=un%20assistant%20m%C3%A9dical%20personnel%20fond%C3%A9",
+          "fact": {
+            "label": "Pays d’hébergement",
+            "subject": "assistant médical IA",
+            "value": "France"
+          }
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Présidentielle 2027",
+      "checked": "2026-11-26"
+    }
+  },
+  {
+    "id": "philippe-garantir-quinze-jours-de-repit-par-an-aux-aidants-les-plus-sollicites-v2",
+    "measureId": "philippe-garantir-quinze-jours-de-repit-par-an-aux-aidants-les-plus-sollicites",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-05",
+    "recordedAt": "2026-12-05T21:57:20Z",
+    "summary": "Précise les éléments citables et leurs repères dans le document d’origine.",
+    "snapshot": {
+      "title": "Garantir quinze jours de répit par an aux aidants les plus sollicités",
+      "description": "Le répit pourrait être assuré à domicile ou par un accueil temporaire.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [
+        {
+          "key": "repit-aidants",
+          "label": "Garantie annuelle de répit",
+          "value": 15,
+          "unit": "jours/an",
+          "sourceId": "philippe-programme-8"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "philippe-programme-8",
+          "locator": "Rubrique « Handicap », question « Que fera Édouard Philippe pour les proches aidants ? ».",
+          "fact": {
+            "label": "Garantie annuelle de répit",
+            "subject": "répit aidants",
+            "value": "15",
+            "unit": "jours/an",
+            "condition": "Garantie pour les proches aidants les plus mobilisés."
+          }
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Croire en nous · programme présidentiel 2027",
+      "checked": "2026-11-24"
+    }
+  },
+  {
+    "id": "philippe-cumuler-integralement-aah-et-salaire-pendant-un-an-a-la-reprise-demploi-v4",
+    "measureId": "philippe-cumuler-integralement-aah-et-salaire-pendant-un-an-a-la-reprise-demploi",
+    "number": 4,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-05",
+    "recordedAt": "2026-12-05T21:57:20Z",
+    "summary": "Précise les éléments citables et leurs repères dans le document d’origine.",
+    "snapshot": {
+      "title": "Cumuler intégralement l’AAH et les revenus du travail pendant un an après la reprise d’un emploi",
+      "description": "Édouard Philippe propose que les revenus du travail ne réduisent pas l’allocation aux adultes handicapés pendant l’année qui suit la reprise d’un emploi.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [
+        {
+          "key": "duree-cumul-integral-aah-revenus-travail",
+          "label": "Durée du cumul intégral après la reprise d’un emploi",
+          "value": 1,
+          "unit": "an",
+          "sourceId": "philippe-programme-8"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "philippe-programme-8",
+          "locator": "Rubrique « Handicap », question « Les personnes handicapées qui reprennent un emploi pourront-elles garder leur AAH ? ».",
+          "fact": {
+            "label": "Durée du cumul intégral après la reprise d’un emploi",
+            "subject": "AAH emploi",
+            "value": "1",
+            "basis": "Cumul intégral avec les revenus du travail après la reprise d’un emploi.",
+            "unit": "an",
+            "condition": "Bénéficiaire de l’AAH qui reprend un emploi."
+          },
+          "fragment": ":~:text=revenus%20du%20travail%20pendant%20un%20an%20apr%C3%A8s%20la%20reprise"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Croire en nous · programme présidentiel 2027",
+      "checked": "2026-12-01"
+    }
+  },
+  {
+    "id": "philippe-enseignement-ia-par-niveau-v2",
+    "measureId": "philippe-enseignement-ia-par-niveau",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-05",
+    "recordedAt": "2026-12-05T21:57:20Z",
+    "summary": "Précise les éléments citables et leurs repères dans le document d’origine.",
+    "snapshot": {
+      "title": "Introduire l’IA au collège puis dans la pédagogie du lycée",
+      "description": "Édouard Philippe écarte l’IA pour les élèves avant le collège. Il prévoit une initiation aux usages responsables au collège puis un usage pédagogique progressif au lycée. Il encourage les professeurs à préparer leurs cours avec ces outils.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "philippe-ia",
+          "locator": "FAQ du programme IA, réponse sur les élèves et les professeurs.",
+          "fact": {
+            "label": "Premier niveau de sensibilisation à l’usage de l’IA",
+            "subject": "IA élèves",
+            "value": "au collège",
+            "basis": "La proposition distingue la sensibilisation au collège de l’apprentissage plus poussé prévu au lycée."
+          },
+          "fragment": ":~:text=une%20sensibilisation%20%C3%A0%20l%E2%80%99usage%20responsable%20de%20l%E2%80%99IA%20au%20coll%C3%A8ge"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Campagne présidentielle 2027",
+      "checked": "2026-11-23"
+    }
+  },
+  {
+    "id": "lepen-preserver-carrieres-longues-plus-favorables-v3",
+    "measureId": "lepen-preserver-carrieres-longues-plus-favorables",
+    "number": 3,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-05",
+    "recordedAt": "2026-12-05T21:57:20Z",
+    "summary": "Précise les éléments citables et leurs repères dans le document d’origine.",
+    "snapshot": {
+      "title": "Conserver le dispositif des carrières longues quand il est plus favorable",
+      "description": "La candidate veut permettre de conserver le dispositif des carrières longues quand il est plus favorable que le calcul proposé à partir de l’âge du premier emploi. Le texte rapproche le début de carrière précoce et l’exercice d’un métier pénible.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lepen-retraites-document-24-novembre",
+          "locator": "Le premier emploi devient un critère pour calculer votre retraite",
+          "fragment": ":~:text=lorsqu%E2%80%99il%20est%20plus%20favorable",
+          "fact": {
+            "label": "Condition de maintien du dispositif des carrières longues",
+            "subject": "carrières longues",
+            "value": "lorsqu’il est plus favorable",
+            "basis": "Le texte compare ce dispositif avec le calcul qui prend en compte l’âge du premier emploi."
+          }
+        },
+        {
+          "sourceId": "lepen-retraites-document-24-novembre",
+          "locator": "Le premier emploi devient un critère pour calculer votre retraite",
+          "fragment": ":~:text=lorsqu%E2%80%99il%20est%20plus%20favorable",
+          "fact": {
+            "label": "Disparition du dispositif des carrières longues",
+            "subject": "carrières longues",
+            "value": "non",
+            "condition": "Le dispositif reste applicable lorsqu’il est plus favorable que le calcul selon l’âge du premier emploi."
+          }
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Présidentielle 2027",
+      "checked": "2026-11-26"
+    }
+  },
+  {
+    "id": "lepen-rendre-adhesion-intercommunale-facultative-v3",
+    "measureId": "lepen-rendre-adhesion-intercommunale-facultative",
+    "number": 3,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-05",
+    "recordedAt": "2026-12-05T21:57:20Z",
+    "summary": "Précise les éléments citables et leurs repères dans le document d’origine.",
+    "snapshot": {
+      "title": "Laisser les communes choisir d’adhérer à une intercommunalité",
+      "description": "Dans sa lettre aux maires, Marine Le Pen propose que les communes puissent choisir leur adhésion à une intercommunalité. La lettre laisse à préciser le transfert des compétences et les règles de sortie.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lepen-lettre-maires-novembre-2026",
+          "locator": "Page 1, premier point, sur la liberté des communes.",
+          "fragment": "page=1",
+          "fact": {
+            "label": "Liberté prévue au premier point de la lettre aux maires",
+            "subject": "intercommunalité",
+            "value": "adhésion facultative des communes"
+          }
+        },
+        {
+          "sourceId": "lepen-lettre-maires-novembre-2026",
+          "locator": "Page 1, premier point, sur la liberté des communes.",
+          "fragment": "page=1",
+          "fact": {
+            "label": "Suppression de toutes les intercommunalités",
+            "subject": "intercommunalités",
+            "value": "non",
+            "basis": "Le premier point rend l’adhésion facultative et laisse aux communes la possibilité de rester."
+          }
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Lettre aux maires, novembre 2026",
+      "checked": "2026-11-27"
+    }
+  },
+  {
+    "id": "lepen-equilibre-primaire-18-mois-v3",
+    "measureId": "lepen-equilibre-primaire-18-mois",
+    "number": 3,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-05",
+    "recordedAt": "2026-12-05T21:57:20Z",
+    "summary": "Précise les éléments citables et leurs repères dans le document d’origine.",
+    "snapshot": {
+      "title": "Viser l’équilibre primaire des comptes publics en 18 mois",
+      "description": "Le plan vise ensuite un excédent primaire début 2029. Le solde primaire s’entend avant la charge des intérêts de la dette.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [
+        {
+          "key": "delai-equilibre-primaire",
+          "label": "Délai annoncé pour l’équilibre primaire des comptes publics, avant intérêts de la dette",
+          "value": 18,
+          "unit": "mois",
+          "sourceId": "lepen-plan-redressement-budgetaire-2026"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lepen-plan-redressement-budgetaire-2026",
+          "locator": "Objectifs chiffrés",
+          "fragment": ":~:text=Un%20%C3%A9quilibre%20primaire%20en%2018%20mois",
+          "fact": {
+            "label": "Délai annoncé pour l’équilibre primaire des comptes publics, avant intérêts de la dette",
+            "subject": "équilibre primaire",
+            "value": "18",
+            "unit": "mois"
+          }
+        },
+        {
+          "sourceId": "lepen-plan-redressement-budgetaire-2026",
+          "locator": "Objectifs chiffrés",
+          "fragment": ":~:text=Un%20%C3%A9quilibre%20primaire%20en%2018%20mois",
+          "fact": {
+            "label": "Type de solde visé par l’équilibre annoncé en 18 mois",
+            "subject": "solde équilibre",
+            "value": "solde primaire",
+            "basis": "Équilibre annoncé en 18 mois. Le solde primaire est calculé hors intérêts de la dette."
+          }
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Plan de redressement budgétaire du 6 octobre 2026",
+      "checked": "2026-12-01"
+    }
+  },
+  {
+    "id": "lepen-baisser-impots-30-milliards-nets-v2",
+    "measureId": "lepen-baisser-impots-30-milliards-nets",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-05",
+    "recordedAt": "2026-12-05T21:57:20Z",
+    "summary": "Précise les éléments citables et leurs repères dans le document d’origine.",
+    "snapshot": {
+      "title": "Annoncer au moins 30 milliards d’euros de baisses nettes d’impôts",
+      "description": "Ce montant est un objectif annoncé du plan de redressement. Le document ne donne pas de ventilation complète par prélèvement.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lepen-plan-redressement-budgetaire-2026",
+          "locator": "Objectifs chiffrés",
+          "fragment": ":~:text=Au%20moins%2030%20milliards%20d%E2%80%99euros%20de%20baisses%20d%E2%80%99imp%C3%B4ts%20nettes",
+          "fact": {
+            "label": "Montant minimal annoncé pour la baisse nette des impôts",
+            "subject": "baisses nettes impôts",
+            "value": "au moins 30 milliards d’euros",
+            "basis": "Le plan affiche séparément un objectif de 140 milliards d’euros d’économies à l’horizon 2032."
+          }
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Plan de redressement budgétaire du 6 octobre 2026",
+      "checked": "2026-11-26"
+    }
+  },
+  {
+    "id": "rn-rouge-recentrer-octroi-de-mer-v3",
+    "measureId": "rn-rouge-recentrer-octroi-de-mer",
+    "number": 3,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-05",
+    "recordedAt": "2026-12-05T21:57:20Z",
+    "summary": "Précise les éléments citables et leurs repères dans le document d’origine.",
+    "snapshot": {
+      "title": "Recentrer l’octroi de mer sur la protection de la production locale et les importations hors UE",
+      "description": "Mandaté par Marine Le Pen, André Rougé présente un octroi de mer recentré sur les productions locales confrontées à la concurrence extérieure et sur les produits importés de pays tiers à l’UE. Les pertes pour les collectivités seraient compensées intégralement par la dotation globale de fonctionnement. Le 27 novembre, Jordan Bardella présente un recentrage sur les produits concurrençant la production locale et avance environ 1,8 milliard d’euros de compensation pour les collectivités. Dans ce passage il ne redéveloppe pas le traitement des importations hors de l’Union.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lepen-conference-outremer-20261127-1417",
+          "locator": "14:17 à 14:29 · Jordan Bardella"
+        },
+        {
+          "sourceId": "rn-conference-outremer-20261127",
+          "locator": "14:17 à 14:29 · Jordan Bardella · republication du parti"
+        },
+        {
+          "sourceId": "rn-rouge-forum-outre-mer-2026",
+          "locator": "Passages sur le mécanisme rénové et la compensation des collectivités.",
+          "fragment": ":~:text=Le%20m%C3%A9canisme%20fiscal%20r%C3%A9nov%C3%A9%20sera%20concentr%C3%A9"
+        },
+        {
+          "sourceId": "rn-rouge-forum-outre-mer-2026",
+          "locator": "Ouverture du communiqué sur l’intervention au Forum des Outremers, le 27 août 2026.",
+          "fragment": ":~:text=mandat%C3%A9%20par%20Marine%20Le%20Pen",
+          "fact": {
+            "label": "Personne ayant présenté le projet au Forum des Outremers à la demande de Marine Le Pen",
+            "subject": "octroi mer forum",
+            "value": "André Rougé"
+          }
+        },
+        {
+          "sourceId": "rn-rouge-forum-outre-mer-2026",
+          "locator": "Passage sur le mécanisme rénové, dernière phrase sur la compensation des collectivités.",
+          "fragment": ":~:text=compenser%20int%C3%A9gralement%20par%20la%20DGF",
+          "fact": {
+            "label": "Dotation retenue pour compenser les pertes de recettes",
+            "subject": "compenser octroi mer",
+            "value": "dotation globale de fonctionnement"
+          }
+        }
+      ],
+      "scope": "parti",
+      "edition": "Présentation au Forum des Outremers du 27 août 2026",
+      "checked": "2026-11-28",
+      "partyAuthor": "André Rougé · Rassemblement national"
+    }
+  },
+  {
+    "id": "melenchon-livre-supprimer-stages-obligatoires-troisieme-seconde-v2",
+    "measureId": "melenchon-livre-supprimer-stages-obligatoires-troisieme-seconde",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-05",
+    "recordedAt": "2026-12-05T21:57:20Z",
+    "summary": "Précise les éléments citables et leurs repères dans le document d’origine.",
+    "snapshot": {
+      "title": "Supprimer les stages obligatoires de troisième et de seconde",
+      "description": "Le programme critique l’absence de suivi pédagogique et de garanties de sécurité, ainsi que les discriminations auxquelles les stages peuvent exposer les élèves.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lfi-school",
+          "locator": "Disposer d’une communauté éducative complète et solide · Passage sur stages obligatoires en classes de troisième et de seconde.",
+          "fragment": ":~:text=stages%20obligatoires%20en%20classes%20de%20troisi%C3%A8me%20et%20de%20seconde",
+          "fact": {
+            "label": "Classe concernée par la suppression des stages obligatoires, troisième",
+            "subject": "stages obligatoires",
+            "value": "troisième",
+            "condition": "Stages obligatoires dépourvus de suivi pédagogique."
+          }
+        },
+        {
+          "sourceId": "lfi-school",
+          "locator": "Disposer d’une communauté éducative complète et solide · Passage sur stages obligatoires en classes de troisième et de seconde.",
+          "fragment": ":~:text=stages%20obligatoires%20en%20classes%20de%20troisi%C3%A8me%20et%20de%20seconde",
+          "fact": {
+            "label": "Classe concernée par la suppression des stages obligatoires, seconde",
+            "subject": "stages obligatoires",
+            "value": "seconde",
+            "condition": "Stages obligatoires dépourvus de suivi pédagogique."
+          }
+        }
+      ],
+      "scope": "campagne",
+      "edition": "L’Avenir en commun · programme de la Nouvelle France",
+      "checked": "2026-11-29"
+    }
+  },
+  {
+    "id": "melenchon-livre-financer-trois-seances-evars-v2",
+    "measureId": "melenchon-livre-financer-trois-seances-evars",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-05",
+    "recordedAt": "2026-12-05T21:57:20Z",
+    "summary": "Précise les éléments citables et leurs repères dans le document d’origine.",
+    "snapshot": {
+      "title": "Donner aux collèges et lycées les moyens de tenir trois séances d’éducation à la sexualité chaque année",
+      "description": "Le programme prévoit d’appliquer la fréquence prévue par la loi. Les séances aborderaient le consentement, l’orientation sexuelle, l’identité de genre et la prévention des discriminations.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lfi-school",
+          "locator": "Disposer d’une communauté éducative complète et solide · Passage sur trois séances annuelles d’éducation.",
+          "fragment": ":~:text=trois%20s%C3%A9ances%20annuelles%20d%E2%80%99%C3%A9ducation",
+          "fact": {
+            "label": "Nombre de séances d’éducation à la vie affective, relationnelle et à la sexualité",
+            "subject": "EVARS",
+            "value": "trois séances annuelles",
+            "basis": "Le programme prévoit de donner les moyens d’assurer les séances exigées par la loi.",
+            "period": "par an"
+          }
+        }
+      ],
+      "scope": "campagne",
+      "edition": "L’Avenir en commun · programme de la Nouvelle France",
+      "checked": "2026-11-29"
+    }
+  },
+  {
+    "id": "melenchon-programme-plafonner-contrats-precaires-dix-et-cinq-pourcent-v2",
+    "measureId": "melenchon-programme-plafonner-contrats-precaires-dix-et-cinq-pourcent",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-05",
+    "recordedAt": "2026-12-05T21:57:20Z",
+    "summary": "Précise les éléments citables et leurs repères dans le document d’origine.",
+    "snapshot": {
+      "title": "Fixer un plafond de contrats précaires de 10 % dans les PME et 5 % dans les grandes entreprises",
+      "description": "Le programme définit deux quotas maximaux selon la taille de l’entreprise. Le passage ne définit pas les types de contrat retenus dans le calcul.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lfi-social",
+          "locator": "Chapitre 11. Section « Un emploi stable pour chacun », proposition 1.",
+          "fragment": ":~:text=Instaurer%20un%20quota%20maximal%20de%20contrats%20pr%C3%A9caires%20dans",
+          "fact": {
+            "label": "Quota maximal de contrats précaires dans les PME",
+            "subject": "contrats précaires",
+            "value": "10",
+            "unit": "%"
+          }
+        },
+        {
+          "sourceId": "lfi-social",
+          "locator": "Chapitre 11. Section « Un emploi stable pour chacun », proposition 1.",
+          "fragment": ":~:text=Instaurer%20un%20quota%20maximal%20de%20contrats%20pr%C3%A9caires%20dans",
+          "fact": {
+            "label": "Quota maximal de contrats précaires dans les grandes entreprises",
+            "subject": "contrats précaires",
+            "value": "5",
+            "unit": "%"
+          }
+        }
+      ],
+      "scope": "campagne",
+      "edition": "L’Avenir en commun · Édition 2027",
+      "checked": "2026-11-28"
+    }
+  },
+  {
+    "id": "melenchon-feminisme-conge-demarches-victimes-violences-v2",
+    "measureId": "melenchon-feminisme-conge-demarches-victimes-violences",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-05",
+    "recordedAt": "2026-12-05T21:57:20Z",
+    "summary": "Précise les éléments citables et leurs repères dans le document d’origine.",
+    "snapshot": {
+      "title": "Instaurer un congé d’au moins dix jours pour les victimes de violences",
+      "description": "Le congé servirait aux démarches judiciaires, médicales, psychologiques et sociales pour sortir d’une situation de violence.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lfi-plan-feminisme-2027-pdf",
+          "locator": "p. 16, § 1.1, « Instaurer un congé d’au moins dix jours pour les victimes de violences » (objet du passage).",
+          "fragment": "page=16",
+          "fact": {
+            "label": "Durée minimale du congé destiné aux démarches des victimes",
+            "subject": "congé violence",
+            "value": "au moins 10 jours",
+            "condition": "Congé pour les démarches permettant de sortir des violences."
+          }
+        },
+        {
+          "sourceId": "lfi-plan-feminisme-2027",
+          "locator": "Plan féministe, passage sur le congé pour les victimes de violences.",
+          "fragment": ":~:text=au%20moins%2010%20jours",
+          "fact": {
+            "label": "Durée minimale du congé destiné aux démarches des victimes",
+            "subject": "congé violence",
+            "value": "au moins 10 jours",
+            "condition": "Congé pour les démarches permettant de sortir des violences."
+          }
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Campagne Mélenchon 2027 · Comment nous allons construire une société féministe et émancipatrice",
+      "checked": "2026-11-28"
+    }
+  },
+  {
+    "id": "melenchon-inclure-les-expositions-aux-produits-cancerogenes-dans-les-facteurs-de-maladie-v2",
+    "measureId": "melenchon-inclure-les-expositions-aux-produits-cancerogenes-dans-les-facteurs-de-maladie",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-05",
+    "recordedAt": "2026-12-05T21:57:20Z",
+    "summary": "Précise les éléments citables et leurs repères dans le document d’origine.",
+    "snapshot": {
+      "title": "Inclure les expositions aux produits cancérogènes dans les facteurs de maladie professionnelle",
+      "description": "Le programme s’appuie sur le classement du Centre international de recherche sur le cancer et cite les pesticides.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lfi-social",
+          "locator": "En finir avec la souffrance et la mort au travail · point 6",
+          "fragment": ":~:text=Inscrire%20l%E2%80%99exposition%20%C3%A0%20tous%20les%20produits%20canc%C3%A9rog%C3%A8nes%20point%C3%A9s%20par%20le%20Centre",
+          "fact": {
+            "label": "Organisme qui identifie les substances cancérogènes visées par la mesure",
+            "subject": "produits cancérogènes maladies professionnelles",
+            "value": "Centre international de recherche sur le cancer (CIRC)"
+          }
+        }
+      ],
+      "scope": "campagne",
+      "edition": "L’Avenir en commun · présidentielle 2027",
+      "checked": "2026-11-25"
+    }
+  },
+  {
+    "id": "melenchon-droit-constitutionnel-chiffrement-v2",
+    "measureId": "melenchon-droit-constitutionnel-chiffrement",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-05",
+    "recordedAt": "2026-12-05T21:57:20Z",
+    "summary": "Précise les éléments citables et leurs repères dans le document d’origine.",
+    "snapshot": {
+      "title": "Inscrire le droit au chiffrement dans la Constitution",
+      "description": "Le programme de Jean-Luc Mélenchon veut protéger les données et les communications face aux possibilités d’interception et de surveillance.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lfi-numerique",
+          "locator": "Chapitre 7, Démocratiser la révolution numérique, proposition sur la protection constitutionnelle."
+        },
+        {
+          "sourceId": "lfi-numerique",
+          "locator": "Chapitre 7, Démocratiser la révolution numérique, proposition sur la protection constitutionnelle.",
+          "fragment": ":~:text=Constitutionnaliser%20le%20droit%20au%20chiffrement",
+          "fact": {
+            "label": "Niveau de protection juridique proposé pour le chiffrement des communications",
+            "subject": "chiffrement communications",
+            "value": "Constitution",
+            "basis": "Protection proposée dans le programme de campagne."
+          }
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Présidentielle 2027",
+      "checked": "2026-11-22"
+    }
+  },
+  {
+    "id": "lisnard-baisser-csg-revenus-activite-66-v3",
+    "measureId": "lisnard-baisser-csg-revenus-activite-66",
+    "number": 3,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-05",
+    "recordedAt": "2026-12-05T21:57:20Z",
+    "summary": "Précise les éléments citables et leurs repères dans le document d’origine.",
+    "snapshot": {
+      "title": "Baisser de 9,2 % à 6,6 % la CSG sur les revenus d’activité",
+      "description": "David Lisnard propose de faire passer la CSG sur les revenus d’activité de 9,2 % à 6,6 %. Le compte rendu publié par Nouvelle Énergie le 13 novembre reprend cette proposition du DLive du 10 novembre. Les conditions complètes d’application restent à préciser.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [
+        {
+          "key": "csg-revenus-activite-reference",
+          "label": "Taux de CSG sur les revenus d’activité pris comme point de départ",
+          "value": 9.2,
+          "unit": "%",
+          "sourceId": "lisnard-dlive-recap-2026-11-13"
+        },
+        {
+          "key": "csg-revenus-activite-cible",
+          "label": "Taux de CSG proposé sur les revenus d’activité",
+          "value": 6.6,
+          "unit": "%",
+          "sourceId": "lisnard-dlive-recap-2026-11-13"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lisnard-dlive-recap-2026-11-13",
+          "locator": "Section sur le pouvoir d’achat, la fiscalité et les retraites, paragraphe sur la baisse de la CSG pendant le DLive du 10 novembre.",
+          "fragment": ":~:text=de%209%2C2%20%25%20%C3%A0%206%2C6%20%25",
+          "fact": {
+            "label": "Taux de CSG sur les revenus d’activité pris comme point de départ",
+            "subject": "CSG revenus activité",
+            "value": "9.2",
+            "unit": "%"
+          }
+        },
+        {
+          "sourceId": "lisnard-interview-cnews-octobre-2026",
+          "locator": "Pouvoir d’achat",
+          "fragment": ":~:text=CSG%29%20sur%20les%20revenus%20d%E2%80%99activit%C3%A9%20de%209%2C2%20%25%20%C3%A0%206%2C6%20%25"
+        },
+        {
+          "sourceId": "lisnard-dlive-recap-2026-11-13",
+          "locator": "Section sur le pouvoir d’achat, la fiscalité et les retraites, paragraphe sur la baisse de la CSG pendant le DLive du 10 novembre.",
+          "fragment": ":~:text=de%209%2C2%20%25%20%C3%A0%206%2C6%20%25",
+          "fact": {
+            "label": "Taux de CSG proposé sur les revenus d’activité",
+            "subject": "CSG revenus activité",
+            "value": "6.6",
+            "unit": "%"
+          }
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Entretien Objectif Élysée 2027 du 27 octobre 2026",
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "lisnard-prolonger-reacteurs-nucleaires-60-ans-v3",
+    "measureId": "lisnard-prolonger-reacteurs-nucleaires-60-ans",
+    "number": 3,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-05",
+    "recordedAt": "2026-12-05T21:57:20Z",
+    "summary": "Précise les éléments citables et leurs repères dans le document d’origine.",
+    "snapshot": {
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [
+        {
+          "key": "reacteurs-duree-exploitation-maximale",
+          "label": "Limite de durée d’exploitation proposée pour les réacteurs existants, sous contrôle de sûreté nucléaire",
+          "value": 60,
+          "unit": "ans",
+          "sourceId": "lisnard-entretien-ecologie-2026"
+        }
+      ],
+      "amounts": [],
+      "title": "Prolonger les réacteurs nucléaires jusqu’à 60 ans",
+      "description": "La prolongation est un axe du volet nucléaire de Nouvelle Énergie. Dans l’entretien sur l’énergie publié le 27 octobre, David Lisnard propose de prolonger les centrales existantes jusqu’à 60 ans sous le contrôle de l’autorité de sûreté nucléaire.",
+      "sourceRefs": [
+        {
+          "sourceId": "lisnard-entretien-ecologie-2026",
+          "locator": "Section sur le nucléaire et l’hydroélectricité, deuxième paragraphe, durée pour les centrales existantes et contrôle de sûreté.",
+          "fragment": ":~:text=prolonger%20les%20centrales%20existantes%20jusqu%E2%80%99%C3%A0%2060%20ans",
+          "fact": {
+            "label": "Durée d’exploitation proposée pour les centrales existantes",
+            "subject": "prolonger centrales",
+            "value": "60",
+            "unit": "ans",
+            "condition": "Sous le contrôle de l’autorité de sûreté."
+          }
+        },
+        {
+          "sourceId": "lisnard-civique",
+          "locator": "Volet bas carbone, production nucléaire."
+        }
+      ],
+      "scope": "parti",
+      "edition": "Projet de Nouvelle Énergie pour 2027",
+      "partyAuthor": "Nouvelle Énergie",
+      "checked": "2026-12-02"
+    }
+  },
+  {
+    "id": "lisnard-developper-ulis-v2",
+    "measureId": "lisnard-developper-ulis",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-05",
+    "recordedAt": "2026-12-05T21:57:20Z",
+    "summary": "Précise les éléments citables et leurs repères dans le document d’origine.",
+    "snapshot": {
+      "title": "Développer les unités d’inclusion scolaire",
+      "description": "David Lisnard soutient le développement des unités localisées pour l’inclusion scolaire (ULIS), qui associent scolarisation en établissement ordinaire et temps d’enseignement adaptés.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lisnard-entretien-destinee-education",
+          "locator": "Section « Une école exigeante, accessible à tous et proche des familles ».",
+          "fragment": ":~:text=d%C3%A9velopper%20les%20dispositifs%20ULIS",
+          "fact": {
+            "label": "Dispositif d’inclusion scolaire à développer",
+            "subject": "inclusion scolaire",
+            "value": "ULIS",
+            "basis": "Unités localisées pour l’inclusion scolaire."
+          }
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Entretien de David Lisnard sur l’école",
+      "checked": "2026-11-26"
+    }
+  },
+  {
+    "id": "place-publique-automatiser-acces-droits-dossier-social-unique-v2",
+    "measureId": "place-publique-automatiser-acces-droits-dossier-social-unique",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-05",
+    "recordedAt": "2026-12-05T21:57:20Z",
+    "summary": "Précise les éléments citables et leurs repères dans le document d’origine.",
+    "snapshot": {
+      "title": "Automatiser l’accès aux droits par un dossier social unique",
+      "description": "Le projet prévoit que les acteurs chargés de la protection sociale partagent le dossier afin de maintenir la continuité des droits.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "pp-acte-i-integral",
+          "locator": "Chantier 25 · Sécurité sociale · p. 53 du PDF",
+          "fragment": "page=53"
+        },
+        {
+          "sourceId": "place-publique-acte-i-pdf-officiel",
+          "locator": "Chantier 25, Sécurité sociale, p. 53 du PDF.",
+          "fragment": "page=53",
+          "fact": {
+            "label": "Mouvement qui propose le dossier social unique",
+            "subject": "dossier social unique",
+            "value": "Place publique"
+          }
+        }
+      ],
+      "scope": "parti",
+      "edition": "L’Acte I · projet de Place publique",
+      "checked": "2026-11-26",
+      "partyAuthor": "Place publique"
+    }
+  },
+  {
+    "id": "place-publique-plafonner-credit-impot-recherche-grands-groupes-v2",
+    "measureId": "place-publique-plafonner-credit-impot-recherche-grands-groupes",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-05",
+    "recordedAt": "2026-12-05T21:57:20Z",
+    "summary": "Précise les éléments citables et leurs repères dans le document d’origine.",
+    "snapshot": {
+      "title": "Plafonner le crédit d’impôt recherche pour les grands groupes",
+      "description": "Le projet prévoit de concentrer davantage le dispositif sur les entreprises qui investissent effectivement en recherche, en particulier les PME, ETI industrielles et jeunes entreprises innovantes.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "place-publique-acte-i-pdf-officiel",
+          "locator": "Page 24, Chantier 9, Recherche.",
+          "fragment": "page=24",
+          "fact": {
+            "label": "Entreprises visées par le plafonnement du crédit d’impôt recherche",
+            "subject": "crédit impôt recherche",
+            "value": "grands groupes"
+          }
+        }
+      ],
+      "scope": "parti",
+      "edition": "Place publique · L’Acte I (2025)",
+      "checked": "2026-11-28",
+      "partyAuthor": "Place publique"
+    }
+  },
+  {
+    "id": "place-publique-guichet-territorial-france-travail-v2",
+    "measureId": "place-publique-guichet-territorial-france-travail",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-05",
+    "recordedAt": "2026-12-05T21:57:20Z",
+    "summary": "Précise les éléments citables et leurs repères dans le document d’origine.",
+    "snapshot": {
+      "title": "Créer un guichet territorial unique pour l’emploi et l’insertion",
+      "description": "France Travail piloterait ce guichet, chargé de faciliter l’accès aux droits et de mieux coordonner les acteurs locaux.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "place-publique-acte-i-pdf-officiel",
+          "locator": "Page 42, Chantier 18, Emploi et insertion.",
+          "fragment": "page=42",
+          "fact": {
+            "label": "Pilote du guichet territorial unique de l’emploi et de l’insertion",
+            "subject": "guichet territorial emploi insertion",
+            "value": "France Travail"
+          }
+        }
+      ],
+      "scope": "parti",
+      "edition": "Place publique · L’Acte I (2025)",
+      "checked": "2026-11-28",
+      "partyAuthor": "Place publique"
+    }
+  },
+  {
+    "id": "place-publique-priorite-accords-branche-v2",
+    "measureId": "place-publique-priorite-accords-branche",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-05",
+    "recordedAt": "2026-12-05T21:57:20Z",
+    "summary": "Précise les éléments citables et leurs repères dans le document d’origine.",
+    "snapshot": {
+      "title": "Redonner la priorité aux accords de branche sur les accords d’entreprise",
+      "description": "Le projet propose cette priorité en matière de protection des salariés dans la négociation collective.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "place-publique-acte-i-pdf-officiel",
+          "locator": "Page 41, Chantier 17, Économie sociale et solidaire.",
+          "fragment": "page=41",
+          "fact": {
+            "label": "Priorité donnée à l’accord d’entreprise dans l’Acte I",
+            "subject": "accord entreprise",
+            "value": "non",
+            "basis": "Le texte défend la priorité aux accords de branches professionnelles."
+          }
+        },
+        {
+          "sourceId": "place-publique-acte-i-pdf-officiel",
+          "locator": "Page 41, Chantier 17, Économie sociale et solidaire.",
+          "fragment": "page=41",
+          "fact": {
+            "label": "Niveau d’accord que l’Acte I ferait primer",
+            "subject": "accord entreprise",
+            "value": "accords de branches professionnelles"
+          }
+        }
+      ],
+      "scope": "parti",
+      "edition": "Place publique · L’Acte I (2025)",
+      "checked": "2026-11-28",
+      "partyAuthor": "Place publique"
+    }
+  },
+  {
+    "id": "philippe-fiscalite-1-v5",
+    "measureId": "philippe-fiscalite-1",
+    "number": 5,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-05",
+    "recordedAt": "2026-12-05T21:57:20Z",
+    "summary": "Précise les éléments citables et leurs repères dans le document d’origine.",
+    "snapshot": {
+      "title": "Déficit inférieur à 2,5 % en fin de quinquennat",
+      "description": "Ramener le déficit public sous 2,5 % de la richesse nationale à la fin du quinquennat.",
+      "beneficiaries": null,
+      "timing": "Fin du quinquennat.",
+      "financing": null,
+      "metrics": [
+        {
+          "key": "deficit-fin-quinquennat",
+          "label": "Seuil que le déficit public devrait rester strictement en dessous à la fin du quinquennat",
+          "value": 2.5,
+          "unit": "% du PIB",
+          "sourceId": "philippe-budget"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "philippe-budget",
+          "locator": "Propositions phares, deuxième point, et première réponse sur la réduction de la dette",
+          "fragment": ":~:text=le%20d%C3%A9ficit%20sous%202%2C5%C2%A0%25%20de%20la%20richesse%20nationale%20%C3%A0%20la%20fin%20du%20quinquennat",
+          "fact": {
+            "label": "Seuil de déficit public visé à la fin du quinquennat",
+            "subject": "seuil déficit public",
+            "value": "moins de 2,5 % du PIB",
+            "basis": "Le programme fixe un seuil strictement inférieur à 2,5 % de la richesse nationale.",
+            "period": "Fin du quinquennat"
+          }
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Campagne présidentielle 2027",
+      "checked": "2026-12-01"
+    }
   }
 ]
