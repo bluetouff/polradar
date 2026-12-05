@@ -71,6 +71,14 @@ class CitableFactRendering(unittest.TestCase):
         exact = {"valeurCitable": "3 jours pour les stagiaires", "urlSource": SOURCE}
         self.assertEqual(render_answer(already_short, [facts(shorter, exact)]), already_short)
 
+    def test_deduplicates_an_attested_reading_link_beside_the_original_source(self):
+        calls = [call({"resultats": [{"url": COVERAGE, "chiffres": [factor()]}]})]
+        self.assertEqual(render_answer(answer("×3", [SOURCE, COVERAGE]), calls), answer("×3", [SOURCE]))
+        for links in ([COVERAGE], [SOURCE, COVERAGE.replace("version-2", "version-1")],
+                      [SOURCE, COVERAGE, "https://example.org/autre-preuve"]):
+            selected = answer("×3", links)
+            self.assertEqual(render_answer(selected, calls), selected)
+
     def test_uses_the_source_of_an_explicit_absence_in_the_same_scope(self):
         selected = answer("Plafond non indiqué", [COVERAGE], "indisponible")
         expected = answer("Plafond non indiqué", [SOURCE], "indisponible")

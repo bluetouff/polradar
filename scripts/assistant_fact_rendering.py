@@ -82,10 +82,14 @@ def _answers(calls):
 def _facts(answers):
     for answer in answers:
         for item in answer.get("resultats") or []:
+            reading_links = {
+                link for key in ("url", "urlVersion") if _is_https(link := item.get(key))
+                and urlsplit(link).hostname == "polradar.fr"
+            }
             for proof in item.get("chiffres") or []:
                 value, source = proof.get("valeurCitable"), proof.get("urlSource")
                 if isinstance(value, str) and value.strip() and _is_https(source) and not proof.get("etatPreuve"):
-                    yield value, source, proof.get("condition")
+                    yield value, source, proof.get("condition"), reading_links
 
 
 def _absences(answers):
@@ -103,12 +107,17 @@ def _absences(answers):
 def _render_fact(fact, proofs):
     value, citations = fact["valeur"], fact["citations"]
     candidates = set()
-    for proof_value, source, condition in proofs:
-        if not citations or not all(_same_document(citation, source) for citation in citations):
+    for proof_value, source, condition, reading_links in proofs:
+        original = [_same_document(citation, source) for citation in citations]
+        if not any(original) or not all(
+            matching or citation in reading_links for matching, citation in zip(original, citations, strict=True)
+        ):
             continue
         if _fold(value) == _fold(proof_value):
-            return fact
-        if _value_with_qualifier(value, proof_value, condition):
+            if all(original):
+                return fact
+            candidates.add((proof_value, source))
+        elif _value_with_qualifier(value, proof_value, condition):
             candidates.add((proof_value, source))
     if len(candidates) == 1:
         short, source = next(iter(candidates))
