@@ -1569,7 +1569,115 @@
     "category": "programme",
     "dateKind": "publication",
     "candidates": ["lisnard"],
-    "sources": ["ed-src-20e348df73a644f45e27"],
-    "briefProposedOn": "2026-12-05"
+    "sources": [
+      "ed-src-20e348df73a644f45e27",
+      "france-industrie-candidats-2-decembre-2026",
+      "france-industrie-candidats-replay-2-decembre-2026"
+    ],
+    "briefProposedOn": "2026-12-05",
+    "eventDate": "2026-12-02",
+    "publicationBrief": "2026-12-05"
+  },
+  {
+    "id": "bfmtv-debat-ia-4-decembre",
+    "date": "2026-12-04",
+    "title": "Cinq candidats débattent de l’intelligence artificielle sur BFMTV",
+    "description": "Gabriel Attal, Raphaël Glucksmann, Marine Le Pen, Édouard Philippe et Bruno Retailleau débattent de l’intelligence artificielle au salon Adopt AI, au Grand Palais. BFMTV publie le débat intégral le jour même.",
+    "kind": "past",
+    "category": "programme",
+    "dateKind": "evenement",
+    "candidates": ["attal", "glucksmann", "lepen", "philippe", "retailleau"],
+    "sources": ["bfmtv-debat-ia-integral-20261204"]
+  },
+  {
+    "id": "retailleau-franceinfo-5-decembre",
+    "date": "2026-12-05",
+    "title": "Bruno Retailleau défend une candidature unique à droite sur franceinfo",
+    "description": "Le candidat des Républicains plaide pour un seul candidat de la droite à la présidentielle et dit penser qu’il sera celui qui la représentera.",
+    "kind": "past",
+    "category": "candidature",
+    "dateKind": "evenement",
+    "candidates": ["retailleau"],
+    "sources": ["retailleau-franceinfo-20261205"]
+  },
+  {
+    "id": "jadot-8h30-franceinfo-5-decembre",
+    "date": "2026-12-05",
+    "title": "Yannick Jadot défend la candidature de Raphaël Glucksmann sur franceinfo",
+    "description": "Invité du 8h30 franceinfo, le sénateur de Paris critique les prises de parole de François Hollande sur la présidentielle et rappelle son soutien à Raphaël Glucksmann.",
+    "kind": "past",
+    "category": "candidature",
+    "dateKind": "evenement",
+    "candidates": ["glucksmann"],
+    "sources": ["jadot-8h30-franceinfo-20261205"]
+  },
+  {
+    "id": "tribunes-presse-debat-campagne-5-decembre",
+    "date": "2026-12-05",
+    "title": "Les Tribunes de la presse débattent du rôle des réseaux sociaux dans la présidentielle",
+    "description": "À Bordeaux, Sacha Altay, Jean Garrigues et Thomas Legrand discutent de l’influence des réseaux sociaux sur la campagne de 2027, dans un débat animé par Frédéric Barreyre. La page vidéo a été mise en ligne le 30 novembre et le débat diffusé le 5 décembre.",
+    "kind": "past",
+    "category": "calendrier",
+    "dateKind": "evenement",
+    "candidates": [],
+    "sources": ["tribunes-presse-debat-campagne-20261205"]
+  },
+  {
+    "id": "retailleau-demande-avancer-presidentielle-2027",
+    "date": "2026-12-05",
+    "title": "Bruno Retailleau demande d’avancer les deux tours de la présidentielle",
+    "description": "Dans un recours daté du 4 décembre et révélé le 5 par l’AFP, le candidat des Républicains demande au Conseil constitutionnel de retenir les 11 et 25 avril 2027. Le gouvernement a fixé les tours aux 18 avril et 2 mai.",
+    "kind": "past",
+    "category": "calendrier",
+    "dateKind": "publication",
+    "candidates": ["retailleau"],
+    "sources": ["afp-tv5monde-retailleau-calendrier-20261205", "calendar"],
+    "publicationBrief": "2026-12-05"
+  },
+  {
+    "id": "viginum-ingerences-presidentielle-decembre-2026",
+    "date": "2026-12-04",
+    "title": "Viginum dit avoir détecté plus de 150 opérations d’ingérence visant des candidats",
+    "description": "Dans un entretien dont LCP rend compte le 4 décembre, Marc-Antoine Brillant, chef de Viginum, indique que le service a détecté depuis l’été plus de 150 opérations d’ingérence numérique étrangère visant des candidats à la présidentielle de 2027.",
+    "kind": "past",
+    "category": "calendrier",
+    "dateKind": "publication",
+    "candidates": [],
+    "sources": [
+      "lcp-viginum-ingerences-presidentielle-20261204",
+      "lcp-viginum-entretien-integral-20261204"
+    ],
+    "publicationBrief": "2026-12-05"
+  },
+  {
+    "id": "grand-oral-liberte-informer-20261207",
+    "date": "2026-12-07",
+    "title": "Grand oral des candidats sur la liberté d’informer",
+    "description": "L’Association de la presse présidentielle annonce huit auditions de 9 h 30 à 12 h 30, salle Rossini à la mairie du 9e arrondissement de Paris. LCP et Public Sénat prévoient une diffusion en direct.",
+    "kind": "announced",
+    "category": "calendrier",
+    "dateKind": "evenement",
+    "candidates": [
+      "attal",
+      "villepin",
+      "glucksmann",
+      "lepen",
+      "melenchon",
+      "philippe",
+      "retailleau",
+      "zemmour"
+    ],
+    "sources": ["lcp-grand-oral-presse-et-report-jeunesse-20261204"]
+  },
+  {
+    "id": "grand-oral-jeunesse-20270115",
+    "date": "2027-01-15",
+    "title": "Grand Oral de la jeunesse reporté au 15 janvier",
+    "description": "Le comité d’organisation a reporté le rendez-vous initialement prévu le 7 décembre. La nouvelle date annoncée est le 15 janvier à La Villette, à Paris.",
+    "kind": "announced",
+    "category": "calendrier",
+    "dateKind": "evenement",
+    "candidates": [],
+    "sources": ["lcp-grand-oral-presse-et-report-jeunesse-20261204"]
   }
 ]
