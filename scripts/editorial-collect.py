@@ -960,7 +960,7 @@ def research_start(today, history, query_ids):
     return max(today - timedelta(days=30), earliest - timedelta(days=2))
 
 
-def review_report(findings, checks, checked_at, since):
+def media_publications(findings):
     results = {"replays": {}, "reports": {}}
     for kind, row in findings:
         address = urlsplit(row["url"])
@@ -976,21 +976,12 @@ def review_report(findings, checks, checked_at, since):
         ):
             results[kind][key] = row
     return {
-        "version": 1,
-        "checkedAt": checked_at,
-        "since": since,
-        "checks": [
-            {"source": row["source"], "url": row["url"], "ok": row["ok"], "issues": row.get("issues", [])}
-            for row in checks
-        ],
-        **{
-            kind: sorted(
-                rows.values(),
-                key=lambda row: (row["published"] or row.get("broadcastDate") or "", row["url"], row["title"]),
-                reverse=True,
-            )[:REVIEW_LIMIT]
-            for kind, rows in results.items()
-        },
+        kind: sorted(
+            rows.values(),
+            key=lambda row: (row["published"] or row.get("broadcastDate") or "", row["url"], row["title"]),
+            reverse=True,
+        )[:REVIEW_LIMIT]
+        for kind, rows in results.items()
     }
 
 
@@ -1107,20 +1098,16 @@ def main():
         "queries": results,
         "checks": [check for check, _ in checks_and_findings],
     }
+    if not args.announcements_only:
+        findings = [item for _, rows in checks_and_findings + extra_reviews for item in rows]
+        media = media_publications(findings)
+        output["media"] = media
+        print(f"{len(media['replays'])} replays et {len(media['reports'])} reports vérifiés.")
     target = args.out
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(
-        json.dumps(output, ensure_ascii=False, separators=(",", ":")) + "\n"
+        json.dumps(output, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8",
     )
-    if not args.announcements_only:
-        findings = [item for _, rows in checks_and_findings + extra_reviews for item in rows]
-        review = review_report(
-            findings, [check for check, _ in extra_reviews], output["checkedAt"], output["since"],
-        )
-        target.with_name("relecture-18h.json").write_text(
-            json.dumps(review, ensure_ascii=False, indent=2) + "\n", encoding="utf-8",
-        )
-        print(f"{len(review['replays'])} replays et {len(review['reports'])} reports à relire.")
     print(
         f"{sum(q['count'] is not None for q in results)}/{len(results)} recherches et "
         f"{sum(c['ok'] for c in output['checks'])}/{len(output['checks'])} points de départ accessibles."

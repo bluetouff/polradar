@@ -316,11 +316,11 @@ class EditorialCollection(unittest.TestCase):
         self.assertEqual(row["publications"][0]["url"], url)
         self.assertEqual(len(findings), 1)
         duplicate = {**findings[0][1], "url": url.replace("://", "://www.") + "/"}
-        queue = ed.review_report([*findings, ("replays", duplicate)], [], "2026-12-05T17:00:00Z", today.isoformat())
-        self.assertEqual(queue["replays"], [findings[0][1]])
-        self.assertEqual(queue["reports"], [])
+        publications = ed.media_publications([*findings, ("replays", duplicate)])
+        self.assertEqual(publications["replays"], [findings[0][1]])
+        self.assertEqual(publications["reports"], [])
 
-    def test_announcement_mode_does_not_read_extra_origins_or_write_review(self):
+    def test_only_complete_mode_collects_media_for_publication(self):
         datasets = {"candidates": [], "sources": [], "campaign-agenda": {"events": []}, "editorial-reviews": [], "events": []}
         config = {
             "sections": {}, "candidates": {}, "announcements": {},
@@ -330,7 +330,6 @@ class EditorialCollection(unittest.TestCase):
             with self.subTest(announcements_only=announcements_only), TemporaryDirectory() as folder:
                 root = Path(folder)
                 target = root / "edition-test.json"
-                queue = target.with_name("relecture-18h.json")
                 (root / "scripts").mkdir()
                 (root / "scripts/editorial-origins.json").write_text(json.dumps(config))
                 args = ["editorial-collect.py", "--out", str(target)]
@@ -345,11 +344,8 @@ class EditorialCollection(unittest.TestCase):
                     ed.main()
                 self.assertEqual(examine.call_count, 0 if announcements_only else 1)
                 self.assertTrue(target.is_file())
-                self.assertEqual(queue.exists(), not announcements_only)
-                self.assertEqual(json.loads(target.read_text())["checks"], [])
+                edition = json.loads(target.read_text())
+                self.assertEqual(edition["checks"], [])
+                self.assertEqual("media" in edition, not announcements_only)
                 if not announcements_only:
-                    review = json.loads(queue.read_text())
-                    self.assertEqual(review["version"], 1)
-                    self.assertEqual(review["replays"], [])
-                    self.assertEqual(review["reports"], [])
-                    self.assertEqual(review["checks"][0]["source"], "diffuseur")
+                    self.assertEqual(edition["media"], {"replays": [], "reports": []})

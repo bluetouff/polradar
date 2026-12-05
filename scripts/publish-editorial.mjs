@@ -44,10 +44,40 @@ const published = z.strictObject({
     })
     .nullable(),
 });
+const mediaSource = {
+  source: idSchema,
+  url: publicUrlSchema,
+  title: text(220).min(2),
+  published: dateSchema.nullable(),
+  candidates: z.array(idSchema).max(40),
+};
 const input = z.strictObject({
   scope: z.enum(['annonces', 'complete']).optional(),
   checkedAt: z.iso.datetime({ offset: true }),
   since: dateSchema,
+  media: z
+    .strictObject({
+      replays: z
+        .array(
+          z.strictObject({
+            ...mediaSource,
+            broadcastDate: dateSchema.nullable(),
+          }),
+        )
+        .max(30),
+      reports: z
+        .array(
+          z.strictObject({
+            ...mediaSource,
+            published: dateSchema,
+            status: z.enum(['reprogramme', 'reporte']),
+            previousDate: dateSchema.nullable(),
+            newDate: dateSchema.nullable(),
+          }),
+        )
+        .max(30),
+    })
+    .optional(),
   queries: z
     .array(
       z.strictObject({
@@ -114,6 +144,33 @@ const sharedHosts = new Set([
   'docs.google.com',
   'assets.nationbuilder.com',
 ]);
+const articleQueryKeys = new Set([
+  'p',
+  'page_id',
+  'article',
+  'id_article',
+  'id',
+  'lang',
+]);
+const frenchDate = new Intl.DateTimeFormat('fr-FR', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+function permittedArticle(address, origin) {
+  const url = new URL(address);
+  return (
+    host(address) === host(origin.url) &&
+    !sharedHosts.has(host(address)) &&
+    !url.port &&
+    !url.hash &&
+    !/%2f|%5c|%0a|%0d/i.test(url.pathname) &&
+    (!origin.pathPrefix || url.pathname.startsWith(origin.pathPrefix)) &&
+    [...url.searchParams.keys()].every((key) => articleQueryKeys.has(key))
+  );
+}
 
 function recordSource(db, origin, article, day) {
   const existing = db.sources.find((s) => s.url === article.url);
@@ -133,6 +190,129 @@ function recordSource(db, origin, article, day) {
   };
   db.sources.push(entry);
   return entry;
+}
+
+function publishCampaignMedia(
+  db,
+  report,
+  config,
+  checks,
+  people,
+  day,
+  refs,
+  changes,
+) {
+  const extraOrigins = new Map(
+    (config.reviewOrigins ?? []).map((origin) => [origin.id, origin]),
+  );
+  const peopleIds = new Set(people.map(({ id }) => id));
+  const dateLabel = (date) => frenchDate.format(new Date(date + 'T12:00:00Z'));
+  for (const [type, rows] of Object.entries(report.media)) {
+    const replay = type === 'replays';
+    for (const row of rows) {
+      const origin =
+        extraOrigins.get(row.source) ??
+        (checks.get(row.source)
+          ? db.sources.find(({ id }) => id === row.source)
+          : undefined);
+      if (
+        !origin ||
+        !['campagne', 'parti', 'institution', 'presse'].includes(origin.kind) ||
+        !permittedArticle(row.url, origin) ||
+        new Set(row.candidates).size !== row.candidates.length ||
+        row.candidates.some((id) => !peopleIds.has(id)) ||
+        row.published > day ||
+        row.broadcastDate > day ||
+        ![row.published, row.broadcastDate].some(
+          (date) => date && date >= report.since,
+        ) ||
+        (!replay &&
+          ((row.status === 'reprogramme') !== Boolean(row.newDate) ||
+            (row.newDate &&
+              (row.newDate < row.published ||
+                row.newDate === row.previousDate))))
+      )
+        throw Error('Replay ou report non rattaché à une publication vérifiée');
+
+      const date = row.published ?? row.broadcastDate;
+      const ref = recordSource(
+        db,
+        origin,
+        { ...row, date: row.published },
+        day,
+      );
+      refs.add(ref.id);
+      const subject = fold(row.title);
+      const id =
+        (replay ? 'replay-' : 'report-') +
+        stamp(row.url + (replay ? '' : '#' + subject));
+      const prior = db.events.find((event) => event.id === id);
+      const equivalent = db.events.find(
+        (event) =>
+          event.id !== id &&
+          event.sources.includes(ref.id) &&
+          (replay ||
+            ((fold(event.title) + ' ').includes(subject + ' ') &&
+              (event.date === date ||
+                event.date === row.newDate ||
+                event.eventDate === row.newDate))),
+      );
+      if (equivalent || (prior && prior.date > date)) continue;
+      if (replay && !prior) {
+        const counterpart = db.sources.find(
+          (source) =>
+            source.originalFormat &&
+            source.publicationReference === row.url &&
+            source.published === (row.broadcastDate ?? date),
+        );
+        const original =
+          counterpart &&
+          db.events.find(
+            (event) =>
+              event.kind === 'past' &&
+              event.sources.includes(counterpart.id) &&
+              [event.eventDate, event.date].includes(row.broadcastDate ?? date),
+          );
+        if (original) {
+          original.sources.push(ref.id);
+          changes.push({
+            title: original.title,
+            path: '/campagne/#' + original.id,
+          });
+          continue;
+        }
+      }
+
+      const event = {
+        id,
+        date,
+        title: replay ? 'Replay · ' + row.title : 'Report · ' + row.title,
+        description: replay
+          ? row.broadcastDate
+            ? 'Diffusion le ' + dateLabel(row.broadcastDate) + '.'
+            : 'Vidéo publiée par ' + host(row.url) + '.'
+          : [
+              row.previousDate &&
+                'Date initiale le ' + dateLabel(row.previousDate) + '.',
+              row.newDate
+                ? 'Nouvelle date annoncée le ' + dateLabel(row.newDate) + '.'
+                : 'Nouvelle date à confirmer.',
+            ]
+              .filter(Boolean)
+              .join(' '),
+        kind: 'past',
+        category: 'calendrier',
+        dateKind: row.published ? 'publication' : 'evenement',
+        ...(row.newDate ? { eventDate: row.newDate } : {}),
+        candidates: row.candidates,
+        sources: [ref.id],
+      };
+      if (prior && JSON.stringify(prior) === JSON.stringify(event)) continue;
+      if (prior) db.events[db.events.indexOf(prior)] = event;
+      else db.events.push(event);
+      changes.push({ title: event.title, path: '/campagne/#' + id });
+    }
+  }
 }
 
 function recordBrief(db, article, ref, day) {
@@ -355,6 +535,7 @@ export function integrate(
   const people = db.candidates.filter((c) => !c.withdrawnOn);
   const queries = new Map(report.queries.map((q) => [q.id, q.count]));
   const priority = report.scope === 'annonces';
+  if (priority && report.media) throw Error('Médias hors du passage complet');
   const desks = priority
     ? Object.keys(config.announcements)
     : Object.keys(editorialSections);
@@ -460,7 +641,6 @@ export function integrate(
       if (change) changes.propositions.push(change);
     }
     for (const a of row.publications) {
-      const url = new URL(a.url);
       const knownMeeting =
         a.event &&
         a.candidates.length === 1 &&
@@ -472,16 +652,7 @@ export function integrate(
             e.status !== 'tenu',
         );
       if (
-        host(a.url) !== host(source.url) ||
-        sharedHosts.has(host(a.url)) ||
-        url.hash ||
-        /%2f|%5c|%0a|%0d/i.test(url.pathname) ||
-        [...url.searchParams.keys()].some(
-          (k) =>
-            !['p', 'page_id', 'article', 'id_article', 'id', 'lang'].includes(
-              k,
-            ),
-        ) ||
+        !permittedArticle(a.url, source) ||
         (a.date < report.since && !knownMeeting) ||
         a.date > day ||
         new Set(a.candidates).size !== a.candidates.length ||
@@ -499,6 +670,17 @@ export function integrate(
       if (meeting) changes.agenda.push(meeting);
     }
   }
+  if (report.media)
+    publishCampaignMedia(
+      db,
+      report,
+      config,
+      checks,
+      people,
+      day,
+      refs,
+      changes.breves,
+    );
   const machine = db.daily[0];
   const checksForDesk = (id) =>
     priority
