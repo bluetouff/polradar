@@ -22,6 +22,8 @@ npm run security:audit
 
 `npm run build` construit les pages et contrôle les liens internes, les ressources locales et la présence de la CSP. Les tests couvrent les données, le comparateur, le mobile et les archives de livraison malveillantes.
 
+[Architecture et recettes de maintenance](docs/architecture.md)
+
 ## Contenus
 
 - `src/data/` : candidatures, thèmes, fiches thématiques initiales, mesures, versions intégrales, sondages, relevés de veille et chiffres publics.
@@ -120,7 +122,11 @@ Le workflow [Veille éditoriale](https://github.com/bluetouff/polradar/actions/w
 
 Le collecteur recherche chaque candidature en cours et chacune des dix rubriques dans Google Actualités, avec Bing Actualités en cas d’indisponibilité. Il ouvre les sites référencés dans `scripts/editorial-origins.json`, lit les index et flux des éditeurs et vérifie les dates des articles sur leurs sites. Les titres de presse alimentent la liste des lectures en attente. Les documents de campagne datés et attribuables peuvent alimenter les brèves, la chronologie et la recherche. Un rendez-vous structuré exige un intervenant nommé, un lieu en France et une date. Une fiche de mesure automatique exige un intitulé numéroté dans un chapitre officiellement attribué et rattaché à un thème. Les changements de sens en texte libre, les nouvelles candidatures et les scrutins individuels demandent une lecture éditoriale. Les sources chiffrées restent traitées par la collecte du matin.
 
-Le journal conserve une entrée par journée de Paris dans `src/data/editorial-reviews.json`. Une relance préserve les ajouts du jour et les revues rédigées précédemment. La recherche recouvre plusieurs jours et affiche la première date explorée. En cas de nouvelle source ou de nouveau format, vérifier l’éditeur et l’attribution avant de modifier le catalogue.
+Le journal conserve les passages de chaque journée de Paris dans `src/data/editorial-reviews.json`. Une relance préserve les ajouts du jour et les revues rédigées précédemment. La recherche recouvre plusieurs jours et affiche la première date explorée. En cas de nouvelle source ou de nouveau format, vérifier l’éditeur et l’attribution avant de modifier le catalogue.
+
+La commande `python3 scripts/editorial-collect.py --origin <identifiant>` relance uniquement l’origine enregistrée. Elle écrit ses observations dans `artifacts/editorial/reprise-origine.json`. Le workflow traite le relevé complet ou le relevé des annonces. Si un intitulé numéroté déjà publié change, le journal signale la relecture et `artifacts/editorial/programmes-a-relire.json` conserve l’intitulé précédent, l’intitulé observé et la référence. La fiche est conservée jusqu’à vérification.
+
+Pour regrouper les alertes, `node scripts/collection-summary.mjs` lit le journal existant hors réseau. Il regroupe par domaine les échecs répétés sur deux jours distincts et les documents à relire. `--origins` inclut les origines contrôlées dans le dernier passage complet. Les options `--publication`, `--capacity` et `--links` acceptent les relevés locaux des outils existants. Un relevé manquant reste signalé comme tel.
 
 La collecte publique utilise uniquement des accès en lecture, sans service d’IA ni clé de recherche. Le job de publication reçoit un seul fichier JSON borné, vérifie son origine et ses références, puis valide le corpus. Seule la dernière étape utilise la clé d’écriture existante de l’environnement `polradar-data-publish`, limité à `main`. Le push déclenche le workflow habituel de construction et de déploiement.
 

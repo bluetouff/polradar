@@ -25,6 +25,29 @@ import { activeCandidates as candidates, themes } from '../lib/data';
   <div id="follow-app">
     <FollowChanges />
     <p id="follow-status" role="status" class="results-meta"></p>
+    <details id="follow-transfer" class="reader-options" hidden>
+      <summary>Exporter ou importer mes choix</summary>
+      <p>
+        Le fichier contient les candidats et thèmes suivis. Il reste sur votre
+        appareil.
+      </p>
+      <button id="follow-export" type="button" class="button small">
+        Exporter mes choix
+      </button>
+      <form id="follow-import">
+        <label for="follow-file">Fichier de choix Polradar</label>
+        <input
+          id="follow-file"
+          type="file"
+          accept=".json,application/json"
+          required
+        />
+        <button type="submit" class="button small">
+          Remplacer mes choix
+        </button>
+      </form>
+      <p id="follow-transfer-status" class="results-meta" role="status"></p>
+    </details>
     <section
       id="saved-views"
       class="section-space"
@@ -50,6 +73,9 @@ import { activeCandidates as candidates, themes } from '../lib/data';
           correspondantes.
         </p>
       </div>
+      <button id="follow-more" type="button" class="button small" hidden>
+        Afficher plus de fiches
+      </button>
     </section>
     <div class="follow-layout" id="choisir-suivi">
       <section>
@@ -122,6 +148,15 @@ import { activeCandidates as candidates, themes } from '../lib/data';
 </Base>
 
 <style>
+  #follow-import {
+    display: grid;
+    justify-items: start;
+    gap: 0.4rem;
+    margin-block-start: 0.65rem;
+  }
+  #follow-file {
+    max-inline-size: 100%;
+  }
   #saved-views-list {
     margin: 0;
     padding: 0;

@@ -1,5 +1,18 @@
-import { corpus, publicData, el, anchor, icon, measureCard } from './ui';
+import {
+  corpus,
+  publicData,
+  el,
+  anchor,
+  icon,
+  measureCard,
+  download,
+} from './ui';
 import { safePreferences } from '../lib/features.mjs';
+import {
+  exportFollowChoices,
+  followFileLimit,
+  importFollowChoices,
+} from '../lib/follow-transfer.mjs';
 import {
   clearSavedViews,
   readSavedViews,
@@ -115,6 +128,60 @@ async function start() {
   const visit = Date.parse(prefs.lastVisit ?? '');
   let previousVisit = visit <= openedAt ? visit : null;
   let generation = 0;
+  if (app) {
+    const transfer = document.querySelector<HTMLElement>('#follow-transfer')!;
+    const transferStatus = document.querySelector('#follow-transfer-status')!;
+    const importForm =
+      document.querySelector<HTMLFormElement>('#follow-import')!;
+    const fileInput = document.querySelector<HTMLInputElement>('#follow-file')!;
+    const importButton = importForm.querySelector('button')!;
+    transfer.hidden = false;
+    document.querySelector('#follow-export')!.addEventListener('click', () => {
+      download(
+        exportFollowChoices(prefs),
+        'application/json;charset=utf-8',
+        'polradar-suivi.json',
+      );
+      transferStatus.textContent = 'Fichier de choix exporté.';
+    });
+    importForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const file = fileInput.files?.[0];
+      if (!file || clearing || importButton.disabled) return;
+      if (file.size > followFileLimit) {
+        transferStatus.textContent = 'Le fichier dépasse la limite de 8 Kio.';
+        return;
+      }
+      const before = generation;
+      importButton.disabled = true;
+      try {
+        const selected = importFollowChoices(await file.text(), choices);
+        if (clearing || generation !== before) {
+          transferStatus.textContent =
+            'Les choix ont changé. Validez de nouveau l’import.';
+          return;
+        }
+        const replacement = { ...selected, lastVisit: prefs.lastVisit };
+        try {
+          localStorage.setItem(key, JSON.stringify(replacement));
+        } catch {
+          transferStatus.textContent =
+            'Le navigateur n’a pas pu enregistrer les choix importés.';
+          return;
+        }
+        available = true;
+        prefs = replacement;
+        importForm.reset();
+        transferStatus.textContent = 'Les choix ont été remplacés.';
+        void render();
+      } catch {
+        transferStatus.textContent =
+          'Ce fichier ne contient pas une sélection Polradar valide.';
+      } finally {
+        importButton.disabled = false;
+      }
+    });
+  }
   let updateFeed:
     | ((
         preferences: { candidates: string[]; themes: string[] },
@@ -197,7 +264,10 @@ async function start() {
     if (!app) return;
     updateFeed?.(prefs, previousVisit);
     const result = document.querySelector<HTMLElement>('#follow-results')!,
-      feeds = document.querySelector<HTMLElement>('#follow-feeds')!;
+      feeds = document.querySelector<HTMLElement>('#follow-feeds')!,
+      more = document.querySelector<HTMLButtonElement>('#follow-more')!;
+    more.hidden = true;
+    more.onclick = null;
     if (!prefs.candidates.length && !prefs.themes.length) {
       result.replaceChildren(
         el('p', 'Sélectionnez un candidat ou un thème.', 'notice'),
@@ -227,10 +297,22 @@ async function start() {
         prefs.candidates.includes(measure.candidate) ||
         prefs.themes.includes(measure.theme),
     );
-    result.replaceChildren(
-      ...rows.map((measure) => measureCard(measure, data, true)),
-    );
-    if (!rows.length)
+    result.replaceChildren();
+    if (rows.length) {
+      const pageSize = 24;
+      let shown = 0;
+      const appendPage = (focus: boolean) => {
+        const cards = rows
+          .slice(shown, shown + pageSize)
+          .map((measure) => measureCard(measure, data, true));
+        result.append(...cards);
+        shown += cards.length;
+        more.hidden = shown >= rows.length;
+        if (focus) cards[0]?.querySelector('a')?.focus();
+      };
+      appendPage(false);
+      more.onclick = () => appendPage(true);
+    } else
       result.append(
         el('p', 'Aucune fiche disponible pour votre sélection.', 'notice'),
       );
@@ -270,6 +352,8 @@ async function start() {
     prefs = { candidates: [], themes: [], lastVisit: null };
     previousVisit = null;
     if (failed) available = false;
+    const transferStatus = document.querySelector('#follow-transfer-status');
+    if (transferStatus) transferStatus.textContent = '';
     void render();
   };
   void render();
