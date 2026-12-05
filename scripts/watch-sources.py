@@ -19,6 +19,7 @@ import urllib.parse
 
 LIMIT = 3 * 1024 * 1024
 LARGE_PDF_LIMIT = 24 * 1024 * 1024
+LINK_PREFIX_BYTES = 512
 LARGE_PDF_URLS = {
     'equinoxe-programme-synthetique': 'https://parti-equinoxe.fr/wp-content/uploads/2026/11/Equinoxe-Lessentiel-Programme-synthetique-pour-lelection-presidentielle.pdf',
     'dlf-famille-2026': 'https://www.debout-la-france.fr/wp-content/uploads/2026/01/Famille-2026_01-02_Livret.pdf',
@@ -96,9 +97,11 @@ def redirect_url(current, location, allowed_hosts):
     return result
 
 
-def fetch(url, allowed_hosts, *, with_url=False, timeout=45, conditional=None, response_meta=None, stream_pdf=False, pdf_body_limit=LIMIT, permit=None):
+def fetch(url, allowed_hosts, *, with_url=False, timeout=45, conditional=None, response_meta=None, stream_pdf=False, pdf_body_limit=LIMIT, permit=None, link_prefix=False):
     if type(pdf_body_limit) is not int or not LIMIT <= pdf_body_limit <= LARGE_PDF_LIMIT:
         raise ValueError('Limite PDF invalide')
+    if link_prefix and (stream_pdf or conditional is not None):
+        raise ValueError('La lecture de préfixe exclut les validateurs du document complet')
     deadline = time.monotonic() + timeout
 
     def remaining():
@@ -130,7 +133,10 @@ def fetch(url, allowed_hosts, *, with_url=False, timeout=45, conditional=None, r
                 raw = None
                 connection.sock.settimeout(remaining())
                 path = urllib.parse.urlunsplit(('', '', parts.path or '/', parts.query, ''))
-                connection.request('GET', path, headers={'User-Agent':'Polradar-Source-Watch/1.0', 'Accept-Encoding':'identity', 'Accept':'text/html,application/pdf;q=0.9,*/*;q=0.1', **conditions})
+                headers = {'User-Agent':'Polradar-Source-Watch/1.0', 'Accept-Encoding':'identity', 'Accept':'text/html,application/pdf;q=0.9,*/*;q=0.1', **conditions}
+                if link_prefix:
+                    headers['Range'] = f'bytes=0-{LINK_PREFIX_BYTES - 1}'
+                connection.request('GET', path, headers=headers)
                 response = connection.getresponse()
                 status = response.status
                 content_type = response.getheader('Content-Type', '').split(';')[0].lower()
@@ -145,11 +151,29 @@ def fetch(url, allowed_hosts, *, with_url=False, timeout=45, conditional=None, r
                     raise ValueError('Réponse 304 sans représentation locale validée')
                 if response_meta is not None:
                     response_meta.update(entity=http_cache.key(url), etag=response.getheader('ETag'), modified=response.getheader('Last-Modified'))
-                if status != 200:
+                if status != 200 and not (link_prefix and status == 206):
                     result = (status, content_type, b'')
                     return (*result, url) if with_url else result
                 if response.getheader('Content-Encoding', 'identity') not in ('identity', ''):
                     raise ValueError('Unexpected encoding')
+                if link_prefix:
+                    expected = LINK_PREFIX_BYTES
+                    if status == 206:
+                        partial = re.fullmatch(r'bytes 0-([0-9]{1,3})/(?:[0-9]{1,16}|\*)', response.getheader('Content-Range', ''))
+                        if partial is None or int(partial[1]) >= LINK_PREFIX_BYTES:
+                            raise ValueError('Invalid response range')
+                        expected = int(partial[1]) + 1
+                    prefix = bytearray()
+                    while len(prefix) < expected:
+                        tls.settimeout(remaining())
+                        chunk = response.read1(expected - len(prefix))
+                        if not chunk:
+                            break
+                        prefix.extend(chunk)
+                    if status == 206 and len(prefix) != expected:
+                        raise ValueError('Incomplete response range')
+                    result = (status, content_type, bytes(prefix))
+                    return (*result, url) if with_url else result
                 limit = LARGE_PDF_LIMIT if stream_pdf and url in LARGE_PDF_URLS.values() else LIMIT
                 if not stream_pdf and content_type == 'application/pdf':
                     limit = pdf_body_limit

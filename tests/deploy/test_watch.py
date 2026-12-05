@@ -229,6 +229,29 @@ class WatchTests(unittest.TestCase):
                              (200,'text/html',b'page','https://example.org/source'))
         response.read1.assert_called_once()
 
+    def test_link_probe_reads_only_the_requested_prefix(self):
+        for status, headers in (
+            (200, {'Content-Length': str(watch.LIMIT * 2)}),
+            (206, {'Content-Range': 'bytes 0-511/6500000'}),
+        ):
+            response = Mock(status=status)
+            response.getheader.side_effect = lambda name, default='': headers.get(name, default)
+            response.read1.return_value = b'x' * watch.LINK_PREFIX_BYTES
+            connection, _, patches = self.fake_fetch(response)
+            with self.subTest(status=status), patches[0], patches[1], patches[2], patches[3]:
+                result = watch.fetch('https://example.org/source', self.allowed, link_prefix=True)
+            self.assertEqual(len(result[2]), watch.LINK_PREFIX_BYTES)
+            response.read1.assert_called_once_with(watch.LINK_PREFIX_BYTES)
+            self.assertEqual(connection.request.call_args.kwargs['headers']['Range'], 'bytes=0-511')
+
+    def test_link_probe_rejects_an_unrelated_response_range(self):
+        response = Mock(status=206)
+        response.getheader.side_effect = lambda name, default='': 'bytes 512-1023/6500000' if name == 'Content-Range' else default
+        _, _, patches = self.fake_fetch(response)
+        with patches[0], patches[1], patches[2], patches[3], self.assertRaises(ValueError):
+            watch.fetch('https://example.org/source', self.allowed, link_prefix=True)
+        response.read1.assert_not_called()
+
     def test_oversized_and_encoded_documents_are_blocked(self):
         for headers in [{'Content-Type':'text/html','Content-Length':str(watch.LIMIT+1)},{'Content-Type':'text/html','Content-Encoding':'gzip'}]:
             response=Mock(status=200)

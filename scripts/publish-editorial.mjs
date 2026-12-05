@@ -451,8 +451,22 @@ function recordProposal(db, parent, source, item, day, at) {
   const id = 'mesure-' + stamp(source.id + '#' + item.number);
   const prior = db.measures.find((m) => m.id === id);
   const n = String(item.number);
+  if (prior) {
+    if (prior.title === item.title) return;
+    return {
+      pending: {
+        id,
+        version: prior.revision,
+        sourceId: source.id,
+        url: source.url,
+        locator: 'Proposition n° ' + n,
+        before: prior.title,
+        observed: item.title,
+        checkedAt: at,
+      },
+    };
+  }
   if (
-    !prior &&
     db.measures.some(
       (m) =>
         m.parentId === parent.id &&
@@ -467,7 +481,6 @@ function recordProposal(db, parent, source, item, day, at) {
     )
   )
     return;
-  if (prior?.title === item.title) return;
   const snap = {
     title: item.title,
     description:
@@ -483,30 +496,25 @@ function recordProposal(db, parent, source, item, day, at) {
     edition: parent.edition,
     checked: day,
   };
-  const number = (prior?.revision ?? 0) + 1;
-  if (prior) Object.assign(prior, snap, { revision: number });
-  else
-    db.measures.push({
-      id,
-      parentId: parent.id,
-      candidate: parent.candidate,
-      theme: parent.theme,
-      revision: number,
-      ...snap,
-    });
+  db.measures.push({
+    id,
+    parentId: parent.id,
+    candidate: parent.candidate,
+    theme: parent.theme,
+    revision: 1,
+    ...snap,
+  });
   db.versions.push({
-    id: id + '-v' + number,
+    id: id + '-v1',
     measureId: id,
-    number,
-    kind: prior ? 'programme' : 'import',
+    number: 1,
+    kind: 'import',
     observedOn: day,
     recordedAt: at,
-    summary: prior
-      ? 'L’éditeur a modifié l’intitulé numéroté.'
-      : 'Lecture de l’intitulé numéroté sur la page du programme.',
+    summary: 'Lecture de l’intitulé numéroté sur la page du programme.',
     snapshot: snap,
   });
-  return { title: item.title, path: '/mesures/' + id + '/' };
+  return { published: { title: item.title, path: '/mesures/' + id + '/' } };
 }
 
 export function integrate(
@@ -595,6 +603,7 @@ export function integrate(
   const changes = Object.fromEntries(desks.map((k) => [k, []])),
     refs = new Set(),
     checks = new Map();
+  const programmeReview = [];
   let newPendingBriefs = 0;
   for (const row of report.checks) {
     const source = db.sources.find((s) => s.id === row.source);
@@ -639,7 +648,8 @@ export function integrate(
         day,
         report.checkedAt,
       );
-      if (change) changes.propositions.push(change);
+      if (change?.published) changes.propositions.push(change.published);
+      if (change?.pending) programmeReview.push(change.pending);
     }
     for (const a of row.publications) {
       const knownMeeting =
@@ -699,6 +709,10 @@ export function integrate(
     newPendingBriefs === 1
       ? 'Une brève attend son illustration.'
       : `${newPendingBriefs} brèves attendent leur illustration.`;
+  const proposalNote =
+    programmeReview.length === 1
+      ? 'Un intitulé de proposition a changé et demande une relecture.'
+      : `${programmeReview.length} intitulés de propositions ont changé et demandent une relecture.`;
   const sections = desks.map((id) => {
     const sources = checksForDesk(id),
       accessible = sources.filter((s) => checks.get(s)).length,
@@ -733,7 +747,11 @@ export function integrate(
       id,
       status: status === 'indisponible' && links.length ? 'partiel' : status,
       note:
-        id === 'breves' && newPendingBriefs ? `${note} ${pendingNote}` : note,
+        id === 'breves' && newPendingBriefs
+          ? `${note} ${pendingNote}`
+          : id === 'propositions' && programmeReview.length
+            ? `${note} ${proposalNote}`
+            : note,
       sources,
       changes: links,
     };
@@ -773,6 +791,7 @@ export function integrate(
   db.reviews.unshift(next);
   db.reviews.sort((a, b) => Date.parse(b.checkedAt) - Date.parse(a.checkedAt));
   editorialReviewSchema(db.candidates, db.sources).parse(db.reviews);
+  return programmeReview;
 }
 
 const files = {
@@ -819,7 +838,7 @@ async function main() {
   const before = Object.fromEntries(
     writable.map((k) => [k, JSON.stringify(db[k])]),
   );
-  integrate(
+  const programmeReview = integrate(
     JSON.parse(await readFile(target, 'utf8')),
     db,
     process.env.GITHUB_RUN_ID,
@@ -849,6 +868,12 @@ async function main() {
     new URL('./breves-a-illustrer.json', target),
     JSON.stringify(pendingBriefs(db.events, db.sources), null, 2) + '\n',
   );
+  if (programmeReview)
+    await writeFile(
+      new URL('./programmes-a-relire.json', target),
+      JSON.stringify(programmeReview, null, 2) + '\n',
+      { mode: 0o600 },
+    );
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
   main().catch((err) => {
