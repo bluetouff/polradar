@@ -526,14 +526,18 @@ func (c *snapshot) measureEvidence(m measure) map[string]any {
 }
 
 type measureArgs struct {
-	ID               string `json:"id" jsonschema:"Identifiant exact d’une fiche retournée par la recherche."`
-	Version          int    `json:"version,omitempty" jsonschema:"Numéro de version. Par défaut, fiche courante."`
-	ExpectedRevision string `json:"expectedRevision,omitempty" jsonschema:"Passez la revisionDuSite de la recherche pour lire la fiche dans la même édition."`
+	ID               string   `json:"id,omitempty" jsonschema:"Identifiant exact d’une fiche, si ids est absent."`
+	IDs              []string `json:"ids,omitempty" jsonschema:"Jusqu’à huit fiches courantes, dans l’ordre demandé. Omettez id et version."`
+	Version          int      `json:"version,omitempty" jsonschema:"Numéro de version. Par défaut, fiche courante."`
+	ExpectedRevision string   `json:"expectedRevision,omitempty" jsonschema:"Passez la revisionDuSite de la recherche pour lire la fiche dans la même édition."`
 }
 
 func (c *snapshot) detail(a measureArgs) (any, bool, error) {
 	if err := c.checkRevision(a.ExpectedRevision); err != nil {
 		return nil, false, err
+	}
+	if a.IDs != nil {
+		return c.measureBatch(a)
 	}
 	if a.ID == "" || len(a.ID) > 160 || a.Version < 0 {
 		return nil, false, errors.New("Identifiant de fiche invalide.")

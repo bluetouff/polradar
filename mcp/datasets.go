@@ -15,20 +15,21 @@ type record map[string]json.RawMessage
 func (r record) str(key string) string { var s string; json.Unmarshal(r[key], &s); return s }
 
 type dataArgs struct {
-	Recherche        bool   `json:"recherche,omitempty" jsonschema:"Recherche transversale du Parlement dans les trois institutions, avec textes et interventions."`
-	Candidat         string `json:"candidat,omitempty" jsonschema:"Identifiant du candidat ou ancien candidat dans le registre parlementaire."`
-	Institution      string `json:"institution,omitempty" jsonschema:"assemblee, senat ou parlement-europeen pour la recherche parlementaire."`
-	Debut            string `json:"debut,omitempty" jsonschema:"Première date incluse, AAAA-MM-JJ."`
-	Fin              string `json:"fin,omitempty" jsonschema:"Dernière date incluse, AAAA-MM-JJ."`
-	Position         string `json:"position,omitempty" jsonschema:"Vote enregistré : pour, contre, abstention, non-votant ou non-votant-volontaire."`
-	Nature           string `json:"nature,omitempty" jsonschema:"vote, depot, cosignature, rapport, intervention ou mise-au-point."`
-	Theme            string `json:"theme,omitempty" jsonschema:"Thème du registre parlementaire. Numérique inclut le classement par objet de l’acte."`
-	Periode          string `json:"periode,omitempty" jsonschema:"Sénat : année de début de session ; Parlement européen : date de la séance. Une liste sans période donne toutes les périodes couvertes."`
-	Query            string `json:"query,omitempty" jsonschema:"Sondages : institut, commanditaire, scénario, identifiant ou date AAAA-MM-JJ. Comparaisons de sondages : identifiant ou intitulé de l’hypothèse. Économie : titre, description ou code de série. Sources : titre ou URL. Parlement : texte ou identifiant. Relations : identifiant exact de question, mesure ou version."`
-	Collection       string `json:"collection" jsonschema:"Collection publique. debats renvoie les passages de prises de parole. simulation-budgetaire donne les comptes publics de référence, les unités et le contrat de calcul des scénarios."`
-	ID               string `json:"id,omitempty" jsonschema:"Identifiant exact retourné par la liste. Sans identifiant, retourne jusqu’à 15 entrées."`
-	Offset           int    `json:"offset,omitempty" jsonschema:"Position de départ pour la liste, à partir de zéro."`
-	ExpectedRevision string `json:"expectedRevision,omitempty" jsonschema:"Révision du site renvoyée par la première page."`
+	Recherche        bool       `json:"recherche,omitempty" jsonschema:"Recherche transversale du Parlement dans les trois institutions, avec textes et interventions."`
+	Candidat         string     `json:"candidat,omitempty" jsonschema:"Identifiant du candidat ou ancien candidat dans le registre parlementaire."`
+	Institution      string     `json:"institution,omitempty" jsonschema:"assemblee, senat ou parlement-europeen pour la recherche parlementaire."`
+	Debut            string     `json:"debut,omitempty" jsonschema:"Première date incluse, AAAA-MM-JJ."`
+	Fin              string     `json:"fin,omitempty" jsonschema:"Dernière date incluse, AAAA-MM-JJ."`
+	Position         string     `json:"position,omitempty" jsonschema:"Vote enregistré : pour, contre, abstention, non-votant ou non-votant-volontaire."`
+	Nature           string     `json:"nature,omitempty" jsonschema:"vote, depot, cosignature, rapport, intervention ou mise-au-point."`
+	Theme            string     `json:"theme,omitempty" jsonschema:"Thème du registre parlementaire. Numérique inclut le classement par objet de l’acte."`
+	Periode          string     `json:"periode,omitempty" jsonschema:"Sénat : année de début de session ; Parlement européen : date de la séance. Une liste sans période donne toutes les périodes couvertes."`
+	Query            string     `json:"query,omitempty" jsonschema:"Sondages : institut, commanditaire, scénario, identifiant ou date AAAA-MM-JJ. Comparaisons de sondages : identifiant ou intitulé de l’hypothèse. Économie : titre, description ou code de série. Sources : titre ou URL. Parlement : texte ou identifiant. Relations : identifiant exact de question, mesure ou version."`
+	Collection       string     `json:"collection,omitempty" jsonschema:"Collection publique à consulter. Omettre pour une liste reads."`
+	Reads            []dataRead `json:"reads,omitempty" jsonschema:"Lectures de deux à huit entrées exactes dans la même édition, dans l’ordre demandé."`
+	ID               string     `json:"id,omitempty" jsonschema:"Identifiant exact retourné par la liste. Sans identifiant, retourne jusqu’à 15 entrées."`
+	Offset           int        `json:"offset,omitempty" jsonschema:"Position de départ pour la liste, à partir de zéro."`
+	ExpectedRevision string     `json:"expectedRevision,omitempty" jsonschema:"Révision du site renvoyée par la première page."`
 }
 type collection struct{ file, key, title, date, reference, page string }
 

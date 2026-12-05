@@ -229,3 +229,148 @@ export function retirementTargetFields(
     });
   return fields;
 }
+
+/** @type {{ scope: string, evidence: { measure: string, source: string, label?: string }[] }[]} */
+const retirementTargetEvidence = [
+  {
+    scope: 'Déclaration publique',
+    evidence: [
+      {
+        measure: 'arthaud-retraites-tarbes-60-ans-37-5-annuites',
+        source: 'arthaud-tarbes-retraites-20261125',
+      },
+    ],
+  },
+  {
+    scope: 'Réponses écrites',
+    evidence: [
+      {
+        measure: 'bonnal-age-legal-retraite-64-ans',
+        source: 'bonnal-reponses-quiz-2026-10-24',
+        label: 'Âge',
+      },
+      {
+        measure: 'bonnal-taux-plein-retraite-41-annuites',
+        source: 'bonnal-reponses-quiz-2026-10-24',
+        label: 'Durée',
+      },
+    ],
+  },
+  {
+    scope: 'Programme de campagne',
+    evidence: [
+      {
+        measure: 'collovati-retraites-duree-depart',
+        source: 'collovati-projet-2027',
+      },
+    ],
+  },
+  {
+    scope: 'Premières mesures de campagne',
+    evidence: [
+      {
+        measure: 'kazib-retraites-age',
+        source: 'kazib-premieres-mesures-2027',
+      },
+    ],
+  },
+  {
+    scope: 'Projet de campagne',
+    evidence: [
+      {
+        measure: 'lepen-retraites-age-carriere',
+        source: 'lepen-retraites-document-24-novembre',
+      },
+      {
+        measure: 'lepen-fixer-un-plancher-de-160-trimestres',
+        source: 'lepen-retraites-document-24-novembre',
+        label: 'Plancher',
+      },
+      {
+        measure: 'lepen-preserver-carrieres-longues-plus-favorables',
+        source: 'lepen-retraites-document-24-novembre',
+        label: 'Carrières longues',
+      },
+    ],
+  },
+  {
+    scope: 'Entretien de campagne',
+    evidence: [
+      {
+        measure: 'lisnard-age-legal-65-ans-43-ans-et-demi-cotisation',
+        source: 'lisnard-grand-oral-2026-retraite-age-cotisation',
+      },
+    ],
+  },
+  {
+    scope: 'Programme de campagne',
+    evidence: [{ measure: 'melenchon-retraites-1', source: 'lfi-social' }],
+  },
+  {
+    scope: 'Programme de campagne',
+    evidence: [{ measure: 'philippe-retraites-1', source: 'philippe-pension' }],
+  },
+  {
+    scope: 'Programme de campagne',
+    evidence: [
+      {
+        measure: 'retailleau-retraites-1',
+        source: 'retailleau-programme-mesure-108',
+      },
+    ],
+  },
+  {
+    scope: 'Entretien de campagne',
+    evidence: [
+      {
+        measure: 'zemmour-retraites-age-65-2032',
+        source: 'zemmour-franceinfo-grand-enjeu-20261129-age-retraite',
+      },
+    ],
+  },
+];
+
+/** @param {{ candidates: Array<{id: string, name: string}>, measures: Array<{id: string, candidate: string, revision: number}>, versions: Array<{id: string, measureId: string, number: number, snapshot: any}>, sources: Array<{id: string, title: string, url: string}> }} dataset */
+export function retirementTargetRows(dataset) {
+  const measures = new Map(
+    dataset.measures.map((measure) => [measure.id, measure]),
+  );
+  const versions = new Map(
+    dataset.versions.map((version) => [version.id, version]),
+  );
+  const candidates = new Map(
+    dataset.candidates.map((candidate) => [candidate.id, candidate]),
+  );
+  const sources = new Map(dataset.sources.map((source) => [source.id, source]));
+  return retirementTargetEvidence.map(({ scope, evidence }) => {
+    const links = evidence.map(({ measure: id, source: sourceId, label }) => {
+      const measure = measures.get(id);
+      const version = versions.get(`${id}-v${measure?.revision}`);
+      const ref = version?.snapshot.sourceRefs.find(
+        (r) => r.sourceId === sourceId,
+      );
+      const source = sources.get(sourceId);
+      const candidate = candidates.get(measure?.candidate ?? '');
+      if (!version || !ref || !source || !candidate)
+        throw new Error('Repère retraite sans preuve versionnée : ' + id);
+      const sourceUrl = ref.fragment
+        ? source.url.split('#')[0] + '#' + ref.fragment
+        : source.url;
+      return {
+        version,
+        sourceId,
+        label,
+        candidate,
+        name: candidate.name,
+        versionUrl: `/mesures/${id}/#version-${version.number}`,
+        sourceUrl,
+        sourceDocument: source.title,
+        sourcePassage: ref.locator,
+      };
+    });
+    const fields = links.flatMap(({ version, sourceId, label }) =>
+      retirementTargetFields(version.snapshot, sourceId, label),
+    );
+    return { scope, name: links[0].name, fields, links };
+  });
+}

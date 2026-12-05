@@ -13,17 +13,24 @@ export const euro = (cents) =>
 
 // Four monthly social-security ceilings for one ordinary salary paid twelve times.
 export const salaryExampleLimit = 4 * 4005 * 100;
+export const salaryCsgRates = {
+  baseBasisPoints: 9825,
+  deductiblePermille: 68,
+  otherPermille: 24,
+};
 export function monthlyCsg2026(gross) {
+  const { baseBasisPoints, deductiblePermille, otherPermille } = salaryCsgRates;
   if (
     !Number.isSafeInteger(gross) ||
     gross < 0 ||
-    gross > Math.floor((Number.MAX_SAFE_INTEGER - 500) / 68)
+    gross > Math.floor((Number.MAX_SAFE_INTEGER - 500) / deductiblePermille)
   )
     throw RangeError('Salaire hors plage de calcul');
   const capped = Math.min(gross, salaryExampleLimit);
-  const base = Math.floor((capped * 9825 + 5000) / 10000) + (gross - capped);
-  const deducted = Math.floor((base * 68 + 500) / 1000);
-  const other = Math.floor((base * 24 + 500) / 1000);
+  const base =
+    Math.floor((capped * baseBasisPoints + 5000) / 10000) + (gross - capped);
+  const deducted = Math.floor((base * deductiblePermille + 500) / 1000);
+  const other = Math.floor((base * otherPermille + 500) / 1000);
   return { gross, base, deducted, other, total: deducted + other };
 }
 export function csgExample(gross) {
@@ -43,7 +50,10 @@ export function salaryCents(input) {
     Number(match[1].replace(/[ \u00a0\u202f]/gu, '')) * 100 +
     Number((match[2] ?? '').padEnd(2, '0'));
   return Number.isSafeInteger(amount) &&
-    amount <= Math.floor((Number.MAX_SAFE_INTEGER - 500) / 68)
+    amount <=
+      Math.floor(
+        (Number.MAX_SAFE_INTEGER - 500) / salaryCsgRates.deductiblePermille,
+      )
     ? amount
     : null;
 }

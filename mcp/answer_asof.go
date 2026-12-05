@@ -209,9 +209,13 @@ func historyAtVersion(v *edition) *answerHistoryAtVersion {
 	if v == nil {
 		return nil
 	}
+	recorded := ""
+	if v.Recorded != nil {
+		recorded = *v.Recorded
+	}
 	return &answerHistoryAtVersion{
 		ID: v.ID, URL: measureURL(v.MeasureID, v.Number), Observed: v.Observed,
-		Recorded: *v.Recorded, Kind: v.Kind, Summary: answerText(v.Summary, 300),
+		Recorded: recorded, Kind: v.Kind, Summary: answerText(v.Summary, 300),
 	}
 }
 
@@ -271,6 +275,9 @@ func (c *snapshot) historySharesSource(a, b *edition) bool {
 }
 
 func (c *snapshot) answerAsOf(a answerArgs, text string) (documentaryAnswer, bool, error) {
+	if result, handled := c.answerHistoryVersions(a.Question, text); handled {
+		return result, true, nil
+	}
 	if !asksPositionAtDate(a.Question, text) {
 		return documentaryAnswer{}, false, nil
 	}

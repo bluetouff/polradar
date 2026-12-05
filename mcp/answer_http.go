@@ -40,6 +40,8 @@ func decodeAnswerArgs(body []byte) (answerArgs, error) {
 	err := decodeAnswerObject(body, false, map[string]any{
 		"mode": &args.Mode, "format": &args.Format, "offset": &args.Offset,
 		"question": &args.Question, "expectedRevision": &args.ExpectedRevision, "constraints": &args.Constraints,
+		"requests": &args.Requests, "cursor": &args.Cursor,
+		"language": &args.Language, "include": &args.Include,
 	})
 	if err != nil {
 		return args, err
@@ -117,6 +119,10 @@ func serveAnswer(w http.ResponseWriter, r *http.Request, data *store) {
 	}
 	value, empty, err := c.answerContext(r.Context(), args)
 	switch {
+	case errors.Is(err, errAnswerCursor):
+		w.WriteHeader(http.StatusConflict)
+		_ = json.NewEncoder(w).Encode(map[string]string{"code": "curseur_invalide", "erreur": errAnswerCursor.Error()})
+		return
 	case errors.Is(err, errRevision):
 		answerHTTPError(w, r, 409)
 		return

@@ -19,7 +19,7 @@ test('les taxes se calculent localement, au clavier et sur petit écran', async 
   await transmission.press('Home');
   await expect(out.locator('[data-difference]').first()).toHaveText(/^0\s*€/);
   await transmission.press('ArrowRight');
-  await expect(out.locator('[data-difference]').first()).toHaveText(/2,45/);
+  await expect(out.locator('[data-difference]').first()).toHaveText(/0,49/);
   await transmission.press('End');
   await expect(out.locator('[data-difference]').first()).toHaveText(/49,05/);
   await page.getByRole('button', { name: /4.000 kWh/ }).focus();
@@ -62,6 +62,49 @@ test('les taxes se calculent localement, au clavier et sur petit écran', async 
       () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
   ).toBe(true);
+});
+test('les heures creuses et le calcul combiné utilisent la facture du profil choisi', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto(path);
+  const total = page.getByRole('textbox', {
+    name: 'Consommation en kWh par an',
+  });
+  const offPeak = page.getByRole('textbox', {
+    name: 'Dont kWh en heures creuses',
+  });
+  const power = page.getByRole('combobox', { name: 'Puissance souscrite' });
+  await expect(offPeak).toBeHidden();
+  await page
+    .getByRole('combobox', { name: 'Option tarifaire' })
+    .selectOption('off-peak');
+  await power.selectOption('36');
+  await total.fill('4000');
+  await offPeak.fill('4001');
+  await offPeak.press('Enter');
+  await expect(offPeak).toBeFocused();
+  await expect(offPeak).toHaveAttribute('aria-invalid', 'true');
+  await offPeak.fill('1500');
+  await page
+    .getByRole('checkbox', { name: 'Inclure l’abonnement dans les totaux' })
+    .check();
+  await offPeak.press('Enter');
+  await expect(page.locator('#energy-base')).toHaveText(/1\s424,54/);
+  await expect(page.locator('#energy-combined-gain')).toHaveText(/171,91/);
+  await expect(page.locator('#energy-subscription-total')).toContainText(
+    '650,69',
+  );
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+  await page
+    .getByRole('combobox', { name: 'Option tarifaire' })
+    .selectOption('base');
+  await expect(offPeak).toBeHidden();
+  await expect(power).toHaveValue('6');
 });
 test('le registre relie une proposition à sa version et au bon scénario', async ({
   page,

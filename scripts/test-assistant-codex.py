@@ -338,22 +338,30 @@ def describe_call(case, call, order=None):
     results = data.get("resultats")
     ranked = [set(result_addresses(row)) for row in results] if isinstance(results, list) else []
     seen = set(result_addresses(data))
+    seen_documents = {link[:3] for link in seen}
     proofs = list(visible_proofs(data))
     expected_sources = case.get("sources_par_fait", [case["sources"]] * len(case["faits"]))
     expected_values = case["faits"]
     report["preuves"] = []
     for values, links in zip(expected_values, expected_sources):
         expected = {address(link) for link in links}
+        expected_fragments = {link for link in expected if link and link[3]}
         literals = {normal(value) for value in values}
+        matching_values = {
+            source for value, source in proofs
+            if value in literals or (case.get("motif") and coverage_reason(value, case["motif"]))
+        }
         report["preuves"].append({
+            "document_observe": any(link and link[:3] in seen_documents for link in expected),
             "source_observee": bool(cited_by_tool(expected, seen, document_scope=True)),
             "rang_source": next((index for index, row in enumerate(ranked, 1)
                                  if cited_by_tool(expected, row, document_scope=True)), None),
+            "fragment_exact_observe": bool(expected_fragments & seen) if expected_fragments else None,
             "fait_citable_exact": any(
-                (value in literals or (case.get("motif") and coverage_reason(value, case["motif"])))
-                and source in cited_by_tool(expected, {source}, document_scope=True)
-                for value, source in proofs
+                source in cited_by_tool(expected, {source}, document_scope=True) for source in matching_values
             ),
+            "fait_citable_et_fragment_exact": (bool(expected_fragments & matching_values)
+                                               if expected_fragments else None),
         })
     return report
 
@@ -413,6 +421,7 @@ def diagnostic_signal(result, probe):
 
 def run_probes(cases, endpoint, revisions, tools_before, evaluated=None):
     states, signals = Counter(), Counter()
+    proof_totals = Counter()
     sources_complete = facts_complete = 0
     for index, case in enumerate(cases):
         probe = direct_probe(case, endpoint, revisions)
@@ -427,6 +436,13 @@ def run_probes(cases, endpoint, revisions, tools_before, evaluated=None):
         if len(proofs) == len(case["faits"]):
             sources_complete += all(proof["source_observee"] for proof in proofs)
             facts_complete += all(proof["fait_citable_exact"] for proof in proofs)
+        for proof in proofs:
+            proof_totals["faits_evalues"] += 1
+            proof_totals["faits_avec_document"] += proof["document_observe"]
+            proof_totals["faits_citables_exacts"] += proof["fait_citable_exact"]
+            proof_totals["faits_avec_repere_attendu"] += proof["fragment_exact_observe"] is not None
+            proof_totals["faits_avec_repere_exact"] += proof["fragment_exact_observe"] is True
+            proof_totals["faits_citables_avec_repere_exact"] += proof["fait_citable_et_fragment_exact"] is True
         if probe["appel"] == "edition_changee":
             break
     tools_after = tools_fingerprint(endpoint)
@@ -435,6 +451,8 @@ def run_probes(cases, endpoint, revisions, tools_before, evaluated=None):
         "sondes": sum(states.values()), "etats_des_sondes": dict(sorted(states.items())),
         "cas_avec_toutes_les_sources": sources_complete,
         "cas_avec_tous_les_faits_citables_exacts": facts_complete,
+        "faits_attendus": sum(len(case["faits"]) for case in cases),
+        "preuves_dans_les_sondes_recues": dict(proof_totals),
         "signaux_diagnostic": dict(sorted(signals.items())),
         "outils_stables": tools_after == tools_before if tools_after and tools_before else None,
         "edition_stable_pendant_les_sondes": edition_stable,

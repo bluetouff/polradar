@@ -14,14 +14,19 @@ const (
 )
 
 type answerPart struct {
-	Kind        string          `json:"volet"`
-	State       string          `json:"etat"`
-	Reason      string          `json:"motif,omitempty"`
-	Explanation string          `json:"explication"`
-	Coverage    answerCoverage  `json:"couverture"`
-	Absence     *answerAbsence  `json:"absence,omitempty"`
-	Items       []int           `json:"indicesResultats" jsonschema:"Indices à partir de zéro dans resultats."`
-	People      []answerPartWho `json:"candidatures,omitempty"`
+	Presentation    *englishAnswerPresentation      `json:"presentation,omitempty"`
+	HistoryAt       *answerHistoryAtDate            `json:"historiqueDate,omitempty"`
+	HistoryVersions *answerHistoryVersionComparison `json:"historiqueVersions,omitempty"`
+	Constraints     *answerConstraints              `json:"contraintes,omitempty"`
+	ID              string                          `json:"id,omitempty"`
+	Kind            string                          `json:"volet"`
+	State           string                          `json:"etat"`
+	Reason          string                          `json:"motif,omitempty"`
+	Explanation     string                          `json:"explication"`
+	Coverage        answerCoverage                  `json:"couverture"`
+	Absence         *answerAbsence                  `json:"absence,omitempty"`
+	Items           []int                           `json:"indicesResultats" jsonschema:"Indices à partir de zéro dans resultats."`
+	People          []answerPartWho                 `json:"candidatures,omitempty"`
 }
 
 type answerPartWho struct {
@@ -311,9 +316,16 @@ func (c *snapshot) bundleLaw(result *documentaryAnswer, clause, first bundleClau
 	if !bundleRefersBack(clause, "juridique") {
 		return c.answerLaw(result, clause.topic)
 	}
+	if found, err := c.answerLinkedLaw(result, questionID); found || err != nil {
+		return err
+	}
+	return c.answerLaw(result, first.topic)
+}
+
+func (c *snapshot) answerLinkedLaw(result *documentaryAnswer, questionID string) (bool, error) {
 	links, err := c.bundleLinks(questionID, "comparaison-droit")
 	if err != nil {
-		return err
+		return false, err
 	}
 	for _, relation := range links[:min(answerLimit, len(links))] {
 		if relation.Target.Type != "droit-en-vigueur" || len(relation.Sources) == 0 {
@@ -340,12 +352,12 @@ func (c *snapshot) bundleLaw(result *documentaryAnswer, clause, first bundleClau
 		}
 	}
 	if len(result.Results) == 0 {
-		return c.answerLaw(result, first.topic)
+		return false, nil
 	}
 	result.Coverage.URL = site + "/questions/" + questionID + "/"
 	result.Links = []answerLink{{"Consulter les preuves de la question", result.Coverage.URL}}
 	result.finish(len(links), "Les textes sont ceux que le dossier relie explicitement à la question.")
-	return nil
+	return true, nil
 }
 
 var bundleFundingReference = wordSet("a annonce annonces annoncee annonces annuel annee apres avant brut budget ce cela ces cet cette chiffre chiffres chiffrage chiffre combien comment concerne cout coute couterait de des dit doit du economie economies est et etait financement financements hypothese hypotheses indique indiques la l le les leur lui mesure meme montant montants net non periode periodicite peut pour precise proposition programme quel quelle quelles quels s sa se selon son sur texte total un une y")

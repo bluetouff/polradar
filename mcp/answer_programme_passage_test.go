@@ -108,7 +108,7 @@ func TestProgrammePassageDistinguishesConflictsFromConditions(t *testing.T) {
 	for _, test := range []struct {
 		name, secondBasis, secondEdition, reason string
 	}{
-		{"même condition", "Pour les adhérents.", "Programme exemple", "passages_contradictoires"},
+		{"même condition sans période documentée", "Pour les adhérents.", "Programme exemple", "passages_a_verifier"},
 		{"condition distincte", "Pour les non-adhérents.", "Programme exemple", "perimetres_a_preciser"},
 		{"édition distincte", "Pour les adhérents.", "Document complémentaire", "perimetres_a_preciser"},
 		{"édition inconnue", "Pour les adhérents.", "", "perimetres_a_preciser"},
@@ -161,6 +161,22 @@ func TestProgrammePassageConsolidatesSeveralFactsOnOneFiche(t *testing.T) {
 	if got.Coverage.Total == nil || *got.Coverage.Total != 1 || len(got.Results) != 1 ||
 		len(got.Results[0].Facts) != len(refs) || strings.Contains(got.Explanation, "limitée") {
 		t.Fatalf("les faits d’une seule fiche ont été limités au nombre de fiches : %+v", got)
+	}
+}
+
+func TestProgrammePassageDistinguishesNumericConflictFromFormatting(t *testing.T) {
+	c := documentDivergenceFixture()
+	const question = "Comment fonctionnerait la garantie de revenu ?"
+	conflict := respondWithPassages(c, question)
+	if conflict.Reason != "passages_contradictoires" || len(conflict.Results) != 1 ||
+		len(conflict.Results[0].Facts) != 2 || len(conflict.Results[0].Sources) != 2 {
+		t.Fatalf("Deux valeurs incompatibles avec leurs repères : %+v", conflict)
+	}
+	c.Measures[0].SourceRefs[1].Fact.Value = "100.00"
+	equivalent := respondWithPassages(c, question)
+	if equivalent.Reason != "passage_pertinent" || len(equivalent.Results) != 1 ||
+		len(equivalent.Results[0].Facts) != 1 || len(equivalent.Results[0].Sources) != 2 {
+		t.Fatalf("Deux écritures d’un même nombre : %+v", equivalent)
 	}
 }
 
