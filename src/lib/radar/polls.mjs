@@ -295,6 +295,7 @@ export function analysedPolls(polls, asOf) {
         base: latest.question.base,
         population: latest.population,
         method: latest.method,
+        referenceObservationId: latest.id,
         exactObservations: rows.filter(
           (poll) =>
             exact(poll.results.find(({ id }) => id === candidate.id)) !== null,

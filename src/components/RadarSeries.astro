@@ -1,7 +1,7 @@
 ---
 import RadarChooser from './RadarChooser.astro';
 import RadarObservation from './RadarObservation.astro';
-import { series } from '../lib/radar/data';
+import { evidenceFor, series } from '../lib/radar/data';
 import { radarCitation } from '../lib/radar/publication';
 import { formatDate } from '../lib/data';
 const decimal = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 });
@@ -9,6 +9,22 @@ const sign = new Intl.NumberFormat('fr-FR', {
   maximumFractionDigits: 2,
   signDisplay: 'exceptZero',
 });
+const titleCounts = new Map<string, number>();
+for (const { title } of series)
+  titleCounts.set(title, (titleCounts.get(title) ?? 0) + 1);
+const references = new Map(
+  series
+    .filter(({ title }) => (titleCounts.get(title) ?? 0) > 1)
+    .map(({ id, referenceObservationId }) => {
+      const { institute, published, notice } = evidenceFor(
+        referenceObservationId,
+      );
+      return [
+        id,
+        `${institute} · ${formatDate(published!)} · notice p. ${notice.page}`,
+      ];
+    }),
+);
 ---
 
 <section id="series" class="radar-section" aria-labelledby="titre-series">
@@ -26,7 +42,10 @@ const sign = new Intl.NumberFormat('fr-FR', {
   <RadarChooser
     scope="series"
     label="Personne et configuration"
-    choices={series.map((row) => ({ id: row.id, label: row.title }))}
+    choices={series.map(({ id, title }) => ({
+      id,
+      label: references.has(id) ? `${title} · ${references.get(id)}` : title,
+    }))}
   />
   <div class="radar-list">
     {series.map((row) => {
@@ -46,6 +65,7 @@ const sign = new Intl.NumberFormat('fr-FR', {
         <details id={row.id} class="radar-detail">
           <summary>
             <strong>{row.name}</strong> <span>{row.scenario}</span>
+            {references.has(row.id) && <span> · {references.get(row.id)}</span>}
           </summary>
           <div class="radar-result">
             <section aria-label="Variation entre terrains comparables">
