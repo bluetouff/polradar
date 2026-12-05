@@ -482,6 +482,14 @@ func (c *snapshot) answerQuestionContext(ctx context.Context, a answerArgs, offs
 		}
 		return c.finalizeScopedAnswer(result, a.Format)
 	}
+	if a.Constraints == nil {
+		if result, handled, err := c.answerPublicAccounts(a.Question); handled {
+			if err != nil {
+				return nil, false, err
+			}
+			return c.finalizeScopedAnswer(result, a.Format)
+		}
+	}
 	people, topic := c.answerCandidates(text)
 	ballot := strings.ToUpper(answerBallot.FindString(a.Question))
 	intentText := text
