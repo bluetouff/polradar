@@ -1,5 +1,6 @@
 """Exercise ordinary local HTTP requests through the checked Polradar Apache include."""
 import http.client
+import json
 from http.server import BaseHTTPRequestHandler
 from socketserver import UnixStreamServer
 from threading import Thread
@@ -51,12 +52,16 @@ def main():
         cmd = [daemon,'-X','-f',str(config)]
         subprocess.run([daemon,'-t','-f',str(config)],check=True)
         server = subprocess.Popen(cmd,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
-        def get(path, referer=None):
+        def request(path, referer=None, question=None):
             conn = http.client.HTTPConnection('127.0.0.1',port,timeout=3)
             headers={'Host':'polradar.fr'}
             if referer: headers['Referer']=referer
             try:
-                conn.request('GET',path,headers=headers)
+                if question is None:
+                    conn.request('GET',path,headers=headers)
+                else:
+                    headers['Content-Type'] = 'application/json'
+                    conn.request('POST', path, body=json.dumps({'question': question}), headers=headers)
                 res=conn.getresponse()
                 res.read()
                 return res.status
@@ -65,7 +70,7 @@ def main():
             for _ in range(50):
                 if server.poll() is not None: raise RuntimeError('Apache a quitté avant le contrôle local')
                 try:
-                    if get('/index.txt')==200: break
+                    if request('/index.txt')==200: break
                 except OSError: time.sleep(.08)
             else: raise RuntimeError('Lecture témoin impossible')
             class Backend(BaseHTTPRequestHandler):
@@ -73,16 +78,25 @@ def main():
                     self.send_response(200)
                     self.send_header('Content-Length','0')
                     self.end_headers()
+                def do_POST(self):
+                    size = int(self.headers.get('Content-Length', 0))
+                    body = self.rfile.read(size)
+                    self.send_response(200 if json.loads(body) == {'question': token} else 400)
+                    self.send_header('Content-Length', '0')
+                    self.end_headers()
                 def log_message(self,*args): pass
             with UnixStreamServer(str(unix),Backend) as upstream:
                 thread=Thread(target=upstream.serve_forever,daemon=True)
                 thread.start()
-                try: assert get('/api/v1/mesures?query='+token)==200
+                try:
+                    assert request('/api/v1/mesures?query='+token)==200
+                    assert request('/api/v1/reponse', question=token) == 200
                 finally: upstream.shutdown();thread.join(timeout=3)
             unix.unlink()
             # Normal proxy failure while the fixture backend is stopped.
-            assert get('/api/v1/mesures?query='+token) in (502,503)
-            assert get('/index.txt','https://polradar.fr/api/v1/mesures?query='+token)==200
+            assert request('/api/v1/mesures?query='+token) in (502,503)
+            assert request('/api/v1/reponse', question=token) in (502,503)
+            assert request('/index.txt','https://polradar.fr/api/v1/mesures?query='+token)==200
         finally:
             server.terminate()
             server.wait(timeout=5)
@@ -92,7 +106,7 @@ def main():
         goaccess=(root/'goaccess.log').read_text()
         assert '/index.txt' in goaccess and 'api/v1/' not in access and 'api/v1/' not in goaccess
         assert all(token not in log for log in (access,error,goaccess))
-        print('Apache local : accès statique journalisé, paramètres de recherche absents des journaux d’accès, GoAccess et d’erreur.')
+        print('Apache local : accès statique journalisé, témoins GET et POST absents des journaux d’accès, GoAccess et d’erreur.')
 
 
 if __name__ == '__main__': main()

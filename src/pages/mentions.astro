@@ -29,12 +29,31 @@ import Base from '../layouts/Base.astro';
     </p>
     <p>
       Les recherches générale et parlementaire conservent leurs filtres après le
-      caractère « # » de l’adresse pour permettre le partage. Cette partie du
-      lien n’est pas envoyée au serveur. Une comparaison partageable utilise des
-      paramètres d’URL contenant les identifiants des candidatures et le thème.
-      Ces paramètres sont visibles dans le lien partagé et peuvent apparaître
-      dans les journaux techniques du serveur. La navigation et la recherche ne
-      nécessitent aucun compte.
+      caractère « # » de l’adresse quand vous choisissez de partager la
+      recherche. Cette partie du lien reste dans le navigateur. Les nouveaux
+      liens de partage du comparateur utilisent aussi ce fragment. Les anciens
+      liens de comparaison peuvent contenir des paramètres reçus par le serveur.
+      En partageant un lien, vous communiquez son contenu à ses destinataires.
+    </p>
+    <h2>Questions adressées à Polradar</h2>
+    <p>
+      Quand vous demandez une réponse sourcée, le texte de la question et les
+      filtres choisis sont envoyés à Polradar dans le corps d’une requête HTTPS.
+      La recherche de passages sur le serveur suit le même traitement. Le
+      service consulte le corpus de Polradar sans appel à un modèle externe. Les
+      réponses de la recherche peuvent être conservées dans le contexte de
+      l’onglet. Vous pouvez les retirer avec « Effacer le contexte de cet onglet
+      ».
+    </p>
+    <p>
+      Les clients de l’API peuvent envoyer des paramètres dans leurs adresses.
+      Pour une question en texte libre, utilisez le point d’entrée POST décrit
+      dans la <a href="/api/">documentation de l’API</a>. Les clients MCP
+      peuvent avoir leurs propres politiques de journalisation et de
+      conservation. Les statistiques MCP publiées comptent les appels par outil.
+      La configuration distribuée prévoit l’exclusion des appels API des
+      journaux d’accès de Polradar. Les journaux techniques de l’hébergement et
+      leurs sauvegardes relèvent de l’exploitation du serveur.
     </p>
     <p>
       « Mon suivi » conserve les identifiants des candidats et thèmes choisis,
