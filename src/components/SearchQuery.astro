@@ -102,13 +102,7 @@ const suggestions = [
         hide();
       }
     });
-    control.addEventListener('focusout', (event) => {
-      if (
-        !(event.relatedTarget instanceof Node) ||
-        !control.contains(event.relatedTarget)
-      )
-        hide();
-    });
+    input.form?.addEventListener('submit', hide);
     input.form?.addEventListener('reset', hide);
   }
 </script>
