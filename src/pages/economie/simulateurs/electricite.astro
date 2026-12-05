@@ -11,8 +11,9 @@ import { euro } from '../../../lib/csg-paie.mjs';
 import { scenarioDocument } from '../../../lib/economic-scenarios';
 import {
   electricityBudget,
+  electricityCaseProfiles,
   electricityComparison,
-  electricityMixedExample,
+  electricityPeakOffPeakProfiles,
   electricityProfiles,
   electricityPolicies,
   electricitySources,
@@ -20,9 +21,9 @@ import {
 
 const coverage = everydayCoverageById.get('electricite')!;
 const topic = everydayQuestionsById.get('climat-prix-electricite-menages');
-const sample = electricityProfiles[0];
+const sample = electricityCaseProfiles[0];
 const initialTransmission = 100;
-const mixedExample = electricityMixedExample();
+const basePowers = new Set(electricityProfiles.map(({ kva }) => kva));
 const result = electricityComparison(
   sample.kva,
   sample.referenceKwh,
@@ -36,7 +37,7 @@ const maxGain = Math.max(
 
 <Base
   title="Simuler la TVA et l’accise sur votre consommation d’électricité"
-  description="Calculez l’effet de trois propositions fiscales sur la part consommation au tarif Bleu. Deux cas de la CRE et vos kWh, hors abonnement."
+  description="Calculez l’effet de trois propositions fiscales sur la consommation au tarif Bleu, en option Base ou Heures pleines/Heures creuses."
   section="/economie/"
   lastModified="2026-12-03"
 >
@@ -48,14 +49,16 @@ const maxGain = Math.max(
   <EconomicScenario
     topic="electricite"
     title="Électricité, trois mesures sur une facture"
-    description="Comparez trois baisses de taxe sur les mêmes kilowattheures. Tarif Bleu Base en France métropolitaine continentale."
+    description="Comparez trois baisses de taxe sur les mêmes kilowattheures. Tarif Bleu en France métropolitaine continentale."
   >
     <Fragment slot="reference">
       <span>Coût annuel de référence</span>
       <strong id="energy-base" class="scenario-number">
         {euro(result.current)}
       </strong>
-      <span>Consommation seule · Tarif du 1ᵉʳ août 2026</span>
+      <span id="energy-base-label">
+        Consommation seule · Tarif du 1ᵉʳ août 2026
+      </span>
     </Fragment>
 
     <EverydayCoverage
@@ -72,14 +75,27 @@ const maxGain = Math.max(
           Votre consommation annuelle
         </h2>
         <p>
-          Sur votre facture, relevez la puissance du contrat et les kWh
+          Relevez l’option tarifaire, la puissance du contrat et les kWh
           consommés sur douze mois.
         </p>
         <form id="energy-form" hidden aria-labelledby="volume-title">
+          <label for="tariff-option">Option tarifaire</label>
+          <select id="tariff-option">
+            <option value="base">Base</option>
+            <option value="off-peak">Heures pleines/Heures creuses</option>
+          </select>
           <label for="power">Puissance souscrite</label>
           <select id="power">
-            {electricityProfiles.map((profile) => (
-              <option value={profile.kva}>{profile.kva} kVA</option>
+            {electricityPeakOffPeakProfiles.map(({ kva }) => (
+              <option
+                value={kva}
+                selected={kva === sample.kva}
+                data-off-peak-only={!basePowers.has(kva) ? '' : undefined}
+                disabled={!basePowers.has(kva)}
+                hidden={!basePowers.has(kva)}
+              >
+                {kva} kVA
+              </option>
             ))}
           </select>
           <label for="volume">Consommation en kWh par an</label>
@@ -92,6 +108,22 @@ const maxGain = Math.max(
             aria-describedby="energy-error"
             value={String(sample.referenceKwh)}
           />
+          <div id="off-peak-row" hidden>
+            <label for="off-peak-volume">Dont kWh en heures creuses</label>
+            <input
+              id="off-peak-volume"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              maxlength="12"
+              aria-describedby="energy-error"
+              disabled
+            />
+          </div>
+          <label class="energy-subscription" for="include-subscription">
+            <input id="include-subscription" type="checkbox" />
+            Inclure l’abonnement dans les totaux
+          </label>
           <label for="transmission">
             Part de la baisse de taxe retrouvée sur la facture
             <strong id="energy-rate" class="scenario-number" aria-hidden="true">
@@ -103,7 +135,7 @@ const maxGain = Math.max(
             id="transmission"
             min="0"
             max="100"
-            step="5"
+            step="1"
             value={initialTransmission}
             aria-valuetext={initialTransmission + ' pour cent'}
             aria-describedby="energy-hypothesis"
@@ -122,7 +154,7 @@ const maxGain = Math.max(
           </button>
           <fieldset>
             <legend>Deux cas types de la CRE</legend>
-            {electricityProfiles.map((profile) => (
+            {electricityCaseProfiles.map((profile) => (
               <button type="button" data-example={profile.kva}>
                 {number(profile.referenceKwh)} kWh · {profile.kva} kVA
               </button>
@@ -207,6 +239,22 @@ const maxGain = Math.max(
             <span>0 €</span>
             <span id="energy-limit">{euro(maxGain)}</span>
           </div>
+          <p id="energy-subscription-total" class="energy-quiet" hidden></p>
+          <div class="energy-combined">
+            <h3>Accise et TVA, si les deux taux baissaient</h3>
+            <p>
+              <strong class="scenario-number" id="energy-combined-gain">
+                {euro(result.combinedDifference)}
+              </strong>
+              d’économie ·{' '}
+              <span id="energy-combined-amount">{euro(result.combined)}</span>{' '}
+              après baisse.
+            </p>
+            <p>
+              Illustration associant l’accise d’Équinoxe à 12,04 €/MWh et la TVA
+              à 5,5 % de l’amendement de Marine Le Pen.
+            </p>
+          </div>
         </div>
       </section>
     </section>
@@ -283,8 +331,9 @@ const maxGain = Math.max(
         La consommation reste fixe. À 100 %, le calcul isole la taxe modifiée
         sans autre variation du prix. En dessous de 100 %, le curseur applique
         une fraction de ce gain mécanique. Cette hypothèse ne prédit pas
-        l’évolution du tarif réglementé. L’abonnement, le chèque énergie et les
-        impôts de remplacement sont hors calcul.
+        l’évolution du tarif réglementé. L’abonnement peut être ajouté au total
+        à son prix de référence, identique avant et après. Le chèque énergie et
+        les impôts de remplacement sont hors calcul.
       </p>
       <details>
         <summary>Tarifs, méthode et documents d’origine</summary>
@@ -292,10 +341,17 @@ const maxGain = Math.max(
           La CRE donne un prix TTC de 0,2001 €/kWh en 6 kVA et 0,1985 €/kWh en 9
           kVA au 1er août 2026. Le calcul applique ce barème sur douze mois à
           volume constant. Les volumes de 2 200 et de 4 000 kWh sont deux cas
-          types utilisés par le régulateur pour comparer les offres. En 9 kVA,
-          l’option Base reste réservée aux contrats existants.{' '}
+          types du régulateur. En option Base, les puissances de 9 à 15 kVA du
+          simulateur sont réservées aux contrats existants. Les prix de l’option
+          Heures pleines/Heures creuses sont de 0,2142 €/kWh en heures pleines
+          et de 0,1589 €/kWh en heures creuses. Les kWh des deux plages sont
+          calculés ensemble avant l’arrondi de la consommation au centime.{' '}
           <a href={electricitySources.tariffs}>Historique de la CRE</a> ·{' '}
           <a href={electricitySources.csv}>Tarif Base (CSV)</a> ·{' '}
+          <a href={electricitySources.peakOffPeakCsv}>
+            Tarif Heures pleines/Heures creuses (CSV)
+          </a>{' '}
+          ·{' '}
           <a href={electricitySources.profiles}>
             Cas types de la CRE, annexe méthodologique (PDF)
           </a>{' '}
@@ -320,12 +376,9 @@ const maxGain = Math.max(
         </p>
         <p>
           Si deux mesures modifiaient à la fois l’accise et la TVA, il faudrait
-          les recalculer ensemble. La TVA s’applique aussi à l’accise. À{' '}
-          {number(mixedExample.kwh)} kWh, l’association hypothétique de l’accise
-          à 12,04 €/MWh et de la TVA à 5,5 % donnerait{' '}
-          {euro(mixedExample.combinedDifference)} d’économie avec transmission
-          intégrale. La somme des gains séparés serait de{' '}
-          {euro(mixedExample.separateDifferences)}.
+          les recalculer ensemble. La TVA s’applique aussi à l’accise. Le calcul
+          combiné change d’abord l’accise, puis applique la nouvelle TVA sur le
+          montant corrigé.
           <a href="/dossiers/electricite-tva-accise/">
             Étude de la facture et des mesures
           </a>
@@ -359,43 +412,90 @@ const maxGain = Math.max(
 
 <script>
   import {
+    electricityCaseProfiles,
     electricityComparison,
-    electricityProfiles,
     maxAnnualKwh,
   } from '../../../lib/electricity-tax.mjs';
   import { euro } from '../../../lib/csg-paie.mjs';
   const form = document.querySelector<HTMLFormElement>('#energy-form')!;
   const power = form.querySelector<HTMLSelectElement>('#power')!;
+  const tariff = form.querySelector<HTMLSelectElement>('#tariff-option')!;
   const volume = form.querySelector<HTMLInputElement>('#volume')!;
+  const offPeakRow = document.getElementById('off-peak-row')!;
+  const offPeak = form.querySelector<HTMLInputElement>('#off-peak-volume')!;
+  const subscription = form.querySelector<HTMLInputElement>(
+    '#include-subscription',
+  )!;
   const transmission = form.querySelector<HTMLInputElement>('#transmission')!;
   const selectedRate = document.getElementById('energy-rate')!;
   const baseline = document.getElementById('energy-base')!;
+  const baselineLabel = document.getElementById('energy-base-label')!;
   const error = form.querySelector<HTMLElement>('#energy-error')!;
   const context = document.getElementById('energy-context')!;
   const output = document.getElementById('energy-output')!;
-  function render() {
-    const text = volume.value.trim();
+  const fixedTotal = document.getElementById('energy-subscription-total')!;
+  const euroLimit = maxAnnualKwh.toLocaleString('fr-FR');
+  function annualKwh(input: HTMLInputElement) {
+    const text = input.value.trim();
     const valid = /^(?:\d+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)$/u.test(text);
-    const value = valid ? Number(text.replace(/[ \u00a0\u202f]/gu, '')) : NaN;
+    return valid ? Number(text.replace(/[ \u00a0\u202f]/gu, '')) : NaN;
+  }
+  function applyTariffOption() {
+    const isOffPeak = tariff.value === 'off-peak';
+    offPeakRow.hidden = offPeak.disabled = !isOffPeak;
+    for (const option of power.querySelectorAll<HTMLOptionElement>(
+      '[data-off-peak-only]',
+    ))
+      option.hidden = option.disabled = !isOffPeak;
+    if (power.selectedOptions[0]?.disabled) power.value = '6';
+  }
+  function render() {
+    const value = annualKwh(volume);
+    const offPeakKwh = tariff.value === 'off-peak' ? annualKwh(offPeak) : null;
     const kva = Number(power.value);
     const percent = transmission.valueAsNumber;
-    const comparison = electricityComparison(kva, value, percent);
+    const comparison = electricityComparison(kva, value, percent, {
+      offPeakKwh,
+      includeSubscription: subscription.checked,
+    });
     if (!comparison) {
-      volume.setAttribute('aria-invalid', 'true');
+      const field =
+        Number.isSafeInteger(value) &&
+        value >= 0 &&
+        value <= maxAnnualKwh &&
+        offPeakKwh !== null
+          ? offPeak
+          : volume;
+      field.setAttribute('aria-invalid', 'true');
       error.textContent =
-        'Saisissez un nombre entier entre 0 et ' +
-        maxAnnualKwh.toLocaleString('fr-FR') +
-        ' kWh.';
+        field === offPeak
+          ? 'Indiquez les kWh entiers en heures creuses compris dans votre total annuel.'
+          : 'Saisissez un nombre entier entre 0 et ' + euroLimit + ' kWh.';
       error.hidden = false;
       output.hidden = true;
       baseline.textContent = '—';
       context.textContent = '';
-      volume.focus();
+      field.focus();
       return;
     }
     error.hidden = true;
     volume.removeAttribute('aria-invalid');
+    offPeak.removeAttribute('aria-invalid');
     baseline.textContent = euro(comparison.current);
+    baselineLabel.textContent = subscription.checked
+      ? 'Abonnement de référence inclus · Tarif du 1ᵉʳ août 2026'
+      : 'Consommation seule · Tarif du 1ᵉʳ août 2026';
+    fixedTotal.hidden = !subscription.checked;
+    fixedTotal.textContent = subscription.checked
+      ? euro(comparison.subscription) +
+        ' d’abonnement annuel TTC, comptés à l’identique avant et après.'
+      : '';
+    document.getElementById('energy-combined-gain')!.textContent = euro(
+      comparison.combinedDifference,
+    );
+    document.getElementById('energy-combined-amount')!.textContent = euro(
+      comparison.combined,
+    );
     const cap = Math.max(
       ...comparison.alternatives.map((item) => item.fullDifference),
     );
@@ -418,11 +518,19 @@ const maxGain = Math.max(
         .setAttribute('width', String(cap ? (100 * item.difference) / cap : 0));
     }
     output.hidden = false;
+    const option =
+      offPeakKwh === null
+        ? 'option Base'
+        : offPeakKwh.toLocaleString('fr-FR') + ' kWh en heures creuses';
     context.textContent =
       value.toLocaleString('fr-FR') +
       ' kWh · ' +
       kva +
-      ' kVA · tarif du 1er août 2026 · hors abonnement · ' +
+      ' kVA · ' +
+      option +
+      ' · tarif du 1er août 2026 · ' +
+      (subscription.checked ? 'abonnement inclus' : 'hors abonnement') +
+      ' · ' +
       percent +
       ' % de transmission';
   }
@@ -440,24 +548,29 @@ const maxGain = Math.max(
       if (!output.hidden) render();
       return;
     }
+    if (event.target === tariff) applyTariffOption();
     output.hidden = true;
     baseline.textContent = '—';
     error.hidden = true;
     volume.removeAttribute('aria-invalid');
+    offPeak.removeAttribute('aria-invalid');
     context.textContent = 'Validez pour afficher les montants.';
   });
   for (const button of form.querySelectorAll<HTMLButtonElement>(
     '[data-example]',
   )) {
     button.addEventListener('click', () => {
-      const profile = electricityProfiles.find(
+      const profile = electricityCaseProfiles.find(
         (p) => p.kva === Number(button.dataset.example),
       )!;
       volume.value = String(profile.referenceKwh);
+      tariff.value = 'base';
+      applyTariffOption();
       power.value = String(profile.kva);
       render();
     });
   }
+  applyTariffOption();
   form.hidden = false;
 </script>
 
@@ -481,6 +594,34 @@ const maxGain = Math.max(
   .inputs input[type='range'] {
     width: 100%;
     margin: -0.3rem 0;
+  }
+
+  #off-peak-row:not([hidden]) {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .inputs .energy-subscription {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 44px;
+  }
+
+  .energy-subscription input {
+    inline-size: 1.15rem;
+    block-size: 1.15rem;
+    accent-color: var(--scenario-teal);
+  }
+
+  .energy-combined {
+    margin-block-start: 1rem;
+    padding-block-start: 0.85rem;
+    border-block-start: 1px solid var(--line);
+  }
+
+  .energy-combined h3 {
+    margin: 0;
   }
 
   .inputs .button {

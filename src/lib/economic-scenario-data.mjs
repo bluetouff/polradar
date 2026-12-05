@@ -1,5 +1,7 @@
 import {
   electricityBudget,
+  electricityCombinedRate,
+  electricityPeakOffPeakProfiles,
   electricityPolicies,
   electricityProfiles,
   electricityRate,
@@ -9,15 +11,25 @@ import {
 } from './electricity-tax.mjs';
 import {
   csgPolicyExample,
+  csgScenarioFormula,
   csgScenarioPolicies,
+  csgScenarioReference,
   csgScenarioSalaries,
   csgScenarioSources,
 } from './csg-scenarios.mjs';
 import {
   retirementComparison,
+  retirementTargetFields,
+  retirementTargetRows,
   retirementUrl,
 } from './retirement-comparison.mjs';
 import { isPublicSourceUrl } from './source-url.mjs';
+import {
+  incomeTaxLimit,
+  incomeTaxReference,
+  incomeTaxRules,
+  incomeTaxScenarios,
+} from './income-tax-scenario.mjs';
 
 function proof(reference, source) {
   if (!reference?.locator || !source || !isPublicSourceUrl(source.url))
@@ -37,26 +49,57 @@ export function economicScenarioData(sourceCommit, retirement, dataset) {
     retirement.cohorts[0],
     dataset,
   );
-  const measureById = new Map(dataset.measures.map((m) => [m.id, m]));
   const versionById = new Map(dataset.versions.map((v) => [v.id, v]));
   const sources = new Map(dataset.sources.map((s) => [s.id, s]));
+  const electricityRates = (profile) => ({
+    centsPerMwh: profile.centsPerMwh,
+    rates: electricityPolicies.map((policy) =>
+      electricityRate(profile, policy),
+    ),
+    combinedRate: electricityCombinedRate(profile),
+  });
   return {
     version: 1,
     sourceCommit,
+    impotRevenu: {
+      ...incomeTaxReference,
+      ...incomeTaxRules,
+      maxIncomeEuros: incomeTaxLimit,
+      scenarios: incomeTaxScenarios.map(({ key, title, detail, brackets }) => ({
+        key,
+        title,
+        detail,
+        brackets: brackets.map(([upper, rate]) => ({
+          upperEuros: Number.isFinite(upper) ? upper : null,
+          ratePercent: rate,
+        })),
+      })),
+    },
     electricite: {
       date: electricityReferenceDate,
       maxAnnualKwh,
       tariff: electricitySources.csv,
+      peakOffPeakTariff: electricitySources.peakOffPeakCsv,
+      legalSources: {
+        vat: electricitySources.vat,
+        excise: electricitySources.excise,
+      },
       budget: electricityBudget,
       profiles: electricityProfiles.map((profile) => ({
         ...profile,
-        rates: electricityPolicies.map((policy) =>
-          electricityRate(profile, policy),
-        ),
+        ...electricityRates(profile),
+      })),
+      peakOffPeakProfiles: electricityPeakOffPeakProfiles.map((profile) => ({
+        kva: profile.kva,
+        annualSubscriptionCents: profile.annualSubscriptionCents,
+        ...electricityRates(profile),
+        offPeak: electricityRates({ centsPerMwh: profile.offPeakCentsPerMwh }),
       })),
       policies: electricityPolicies.map((policy) => {
-        const measure = measureById.get(policy.measure);
-        const reference = measure?.sourceRefs.find(
+        const version = versionById.get(
+          `${policy.measure}-v${policy.revision}`,
+        );
+        const reference = version?.snapshot.sourceRefs.find(
           (r) => r.sourceId === policy.source,
         );
         return {
@@ -66,8 +109,10 @@ export function economicScenarioData(sourceCommit, retirement, dataset) {
       }),
     },
     csg: {
-      year: 2026,
+      year: Number(csgScenarioReference.date.slice(0, 4)),
+      date: csgScenarioReference.date,
       payroll: csgScenarioSources.payroll,
+      formula: csgScenarioFormula,
       policies: csgScenarioPolicies,
       profiles: csgScenarioSalaries.map(csgPolicyExample),
     },
@@ -103,6 +148,32 @@ export function economicScenarioData(sourceCommit, retirement, dataset) {
           }),
         };
       }),
+      targets: retirementTargetRows(dataset).flatMap(({ scope, links }) =>
+        links.map(
+          ({
+            candidate,
+            version,
+            versionUrl,
+            sourceId,
+            sourceDocument,
+            sourceUrl,
+            sourcePassage,
+            label,
+          }) => ({
+            candidate: candidate.id,
+            name: candidate.name,
+            scope,
+            versionId: version.id,
+            title: version.snapshot.title,
+            url: versionUrl,
+            source: sourceId,
+            document: sourceDocument,
+            sourceUrl,
+            passage: sourcePassage,
+            fields: retirementTargetFields(version.snapshot, sourceId, label),
+          }),
+        ),
+      ),
     },
   };
 }

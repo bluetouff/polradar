@@ -69,8 +69,11 @@ test('le guide agent et la description de l’API restent lisibles sans JavaScri
     });
     expect(spec.components.schemas.QuestionDocumentaire).toMatchObject({
       additionalProperties: false,
-      required: ['question'],
-      properties: { question: { maxLength: 300 } },
+      oneOf: [{ required: ['question'] }, { required: ['requests'] }],
+      properties: {
+        question: { maxLength: 300 },
+        requests: { minItems: 2, maxItems: 4 },
+      },
     });
     expect(
       spec.components.schemas.ChiffreDocumentaire.properties,

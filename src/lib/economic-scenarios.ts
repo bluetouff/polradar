@@ -11,12 +11,13 @@ import { csgPolicySources, csgScenarioReference } from './csg-scenarios.mjs';
 import { debtHorizon } from './debt-scenario.mjs';
 import {
   electricityPolicies,
+  electricityPeakOffPeakProfiles,
   electricityProfiles,
   electricityReferenceDate,
   electricitySources,
   maxAnnualKwh,
 } from './electricity-tax.mjs';
-import { incomeTaxLimit } from './income-tax-scenario.mjs';
+import { incomeTaxLimit, incomeTaxReference } from './income-tax-scenario.mjs';
 import { nationalBudgetModel } from './national-budget.mjs';
 
 type VersionBinding = {
@@ -78,15 +79,6 @@ const publicAccounts = {
   sources: [sourceById(budget.sourceId).url],
 };
 
-const taxReference = {
-  date: '2026-04-07',
-  label: 'Barème de l’impôt 2026 sur les revenus 2025',
-  sources: [
-    'https://bofip.impots.gouv.fr/bofip/2491-PGP.html/identifiant=BOI-IR-LIQ-20-10-20260407',
-    'https://bofip.impots.gouv.fr/bofip/2495-PGP.html/identifiant=BOI-IR-LIQ-20-20-30-20260407',
-  ],
-};
-
 const retirementDocuments = retirement.programmes.flatMap(
   ({ versionId, metrics }) => {
     const version = dataset.versions.find(
@@ -144,7 +136,7 @@ export const economicScenarios = [
     summary:
       'Mesurez l’effet d’un gel ou d’une indexation du barème sur un même revenu imposable.',
     theme: 'fiscalite',
-    reference: taxReference,
+    reference: incomeTaxReference,
     documents: [],
     parameters: [
       `Revenu net imposable annuel de 0 à ${incomeTaxLimit.toLocaleString('fr-FR')} euros`,
@@ -180,7 +172,7 @@ export const economicScenarios = [
     theme: 'climat',
     reference: {
       date: electricityReferenceDate,
-      label: 'Tarif Bleu Base · France métropolitaine continentale',
+      label: 'Tarif Bleu · France métropolitaine continentale',
       sources: [
         electricitySources.tariffs,
         electricitySources.vat,
@@ -189,9 +181,14 @@ export const economicScenarios = [
     },
     documents: electricityPolicies.map(scenarioDocument),
     parameters: [
-      `Contrat Base ${electricityProfiles.map(({ kva }) => kva).join(' ou ')} kVA`,
+      `Contrat Base ${electricityProfiles
+        .map(({ kva }) => kva)
+        .sort((a, b) => a - b)
+        .join(', ')} kVA`,
+      `Contrat Heures pleines/Heures creuses ${electricityPeakOffPeakProfiles.map(({ kva }) => kva).join(', ')} kVA, avec la part annuelle en heures creuses`,
       `Consommation annuelle de 0 à ${maxAnnualKwh.toLocaleString('fr-FR')} kWh`,
       'Transfert de la baisse de taxe de 0 à 100 %',
+      'Abonnement annuel de référence facultatif, inchangé avant et après',
     ],
     limits: electricityPolicies.map(({ scopeNote }) => scopeNote),
   },

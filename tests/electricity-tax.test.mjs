@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import {
   electricityComparison,
   electricityMixedExample,
+  electricityPeakOffPeakProfiles,
   electricityPolicies,
   electricityProfiles,
   maxAnnualKwh,
@@ -59,7 +60,8 @@ test('aucun abonnement ni substitution d’une valeur absente', () => {
     maxAnnualKwh + 1,
   ])
     assert.equal(electricityComparison(6, n), null);
-  assert.equal(electricityComparison(3, 2200), null);
+  assert.equal(electricityComparison(3, 2200).current, 44022);
+  assert.equal(electricityComparison(18, 2200), null);
 });
 test('TVA et accise modifiées interagissent sur une assiette commune', () => {
   assert.deepEqual(electricityMixedExample(), {
@@ -70,6 +72,40 @@ test('TVA et accise modifiées interagissent sur une assiette commune', () => {
   assert.deepEqual(
     electricityComparison(6, 1).alternatives.map((item) => item.amount),
     [18, 17, 18],
+  );
+});
+test('heures creuses et abonnement TTC utilisent la même base pour tous les écarts', () => {
+  const options = { offPeakKwh: 1500, includeSubscription: true };
+  const atHalf = electricityComparison(36, 4000, 50, options);
+  const atFull = electricityComparison(36, 4000, 100, options);
+  const consumption = electricityComparison(36, 4000, 100, {
+    offPeakKwh: 1500,
+  });
+  assert.equal(atHalf.subscription, 65069);
+  assert.equal(atHalf.current, 142454);
+  assert.equal(atHalf.combined, 133858);
+  assert.equal(atHalf.combinedDifference, 8596);
+  assert.equal(atFull.combinedDifference, 17191);
+  assert.equal(atFull.combined - consumption.combined, atFull.subscription);
+  assert.deepEqual(
+    atFull.alternatives.map(({ difference }) => difference),
+    consumption.alternatives.map(({ difference }) => difference),
+  );
+  const offPeakProfiles = electricityPeakOffPeakProfiles.map(({ kva }) => kva);
+  assert.deepEqual(offPeakProfiles, [3, 6, 9, 12, 15, 18, 24, 30, 36]);
+  assert.equal(
+    electricityComparison(6, 1000, 100, { offPeakKwh: 0 }).current,
+    21420,
+  );
+  assert.equal(
+    electricityComparison(6, 1000, 100, { offPeakKwh: 1000 }).current,
+    15890,
+  );
+  assert.equal(electricityComparison(6, 1000, 100, { offPeakKwh: 1001 }), null);
+  assert.equal(electricityComparison(6, 1000, 100, { offPeakKwh: -1 }), null);
+  assert.equal(
+    electricityComparison(6, 0, 100, { includeSubscription: true }).combined,
+    19081,
   );
 });
 test('la transmission reste une fraction du gain sur la facture de référence', () => {

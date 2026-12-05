@@ -148,6 +148,18 @@ func TestNewPassagesReachBothTransportsAndKeepTheirEdition(t *testing.T) {
 	}
 	query.Offset = *first.Coverage.Next
 	second := get(query)
+	newQuery := query
+	newQuery.Offset, newQuery.Cursor = 0, "debut"
+	firstWithCursor := get(newQuery)
+	if first.Coverage.NextCursor != "" || len(firstWithCursor.Coverage.NextCursor) != answerCursorLength ||
+		!reflect.DeepEqual(firstWithCursor.Results, first.Results) {
+		t.Fatal("le curseur modifie la première page ou le format historique")
+	}
+	newQuery.Cursor = firstWithCursor.Coverage.NextCursor
+	secondWithCursor := get(newQuery)
+	if secondWithCursor.Coverage.NextCursor != "" || !reflect.DeepEqual(secondWithCursor.Results, second.Results) {
+		t.Fatal("le curseur ne retrouve pas la page suivante attendue")
+	}
 	if len(second.Results) != 2 || second.Coverage.Next != nil {
 		t.Fatalf("suite : %+v", second.Coverage)
 	}

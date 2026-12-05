@@ -22,10 +22,14 @@ const (
 type answerArgs struct {
 	Offset           int                `json:"offset,omitempty" jsonschema:"Décalage renvoyé par couverture.suivant en mode recherche. Fournir expectedRevision pour continuer dans la même édition."`
 	Mode             string             `json:"mode,omitempty" jsonschema:"recherche pour retrouver des documents par mots ou par identifiant du catalogue public."`
-	Question         string             `json:"question" jsonschema:"Question documentaire en français, jusqu’à 300 caractères."`
+	Question         string             `json:"question,omitempty" jsonschema:"Question documentaire, jusqu’à 300 caractères, si requests est absent."`
 	ExpectedRevision string             `json:"expectedRevision,omitempty" jsonschema:"Révision du site attendue, si connue."`
 	Format           string             `json:"format,omitempty" jsonschema:"court pour une réponse concise, dossier pour les détails."`
 	Constraints      *answerConstraints `json:"constraints,omitempty" jsonschema:"Contraintes structurées sur les résultats et leurs preuves."`
+	Requests         []answerRequest    `json:"requests,omitempty" jsonschema:"Deux à quatre questions indépendantes. Remplace question; mode et contraintes se renseignent par volet."`
+	Cursor           string             `json:"cursor,omitempty" jsonschema:"En mode recherche, debut demande un curseur. Continuez avec couverture.curseurSuivant et les mêmes paramètres, sans offset."`
+	Language         string             `json:"language,omitempty" jsonschema:"Set en for English questions and reading guidance; fr is the default. Sources remain in their original language."`
+	Include          []string           `json:"include,omitempty" jsonschema:"Ajouter funding et/ou currentLaw aux pièces documentaires. Sans pagination ni requests."`
 }
 
 type answerSource struct {
@@ -98,6 +102,7 @@ type answerLink struct {
 
 type answerCoverage struct {
 	Next          *int                      `json:"suivant,omitempty"`
+	NextCursor    string                    `json:"curseurSuivant,omitempty"`
 	Unrepresented []string                  `json:"candidaturesSansResultatAttribue,omitempty"`
 	Scope         string                    `json:"perimetre"`
 	Total         *int                      `json:"total"`
@@ -107,19 +112,21 @@ type answerCoverage struct {
 }
 
 type documentaryAnswer struct {
-	HistoryAt     *answerHistoryAtDate `json:"historiqueDate,omitempty"`
-	State         string               `json:"etat"`
-	Intent        string               `json:"intention"`
-	Title         string               `json:"titre"`
-	Explanation   string               `json:"explication"`
-	Reason        string               `json:"motif,omitempty"`
-	Absence       *answerAbsence       `json:"absence,omitempty"`
-	Coverage      answerCoverage       `json:"couverture"`
-	Results       []answerItem         `json:"resultats"`
-	Links         []answerLink         `json:"liens"`
-	Parts         []answerPart         `json:"volets,omitempty"`
-	specificScope bool
-	Constraints   *answerConstraints `json:"contraintes,omitempty"`
+	HistoryAt       *answerHistoryAtDate            `json:"historiqueDate,omitempty"`
+	HistoryVersions *answerHistoryVersionComparison `json:"historiqueVersions,omitempty"`
+	Presentation    *englishAnswerPresentation      `json:"presentation,omitempty"`
+	State           string                          `json:"etat"`
+	Intent          string                          `json:"intention"`
+	Title           string                          `json:"titre"`
+	Explanation     string                          `json:"explication"`
+	Reason          string                          `json:"motif,omitempty"`
+	Absence         *answerAbsence                  `json:"absence,omitempty"`
+	Coverage        answerCoverage                  `json:"couverture"`
+	Results         []answerItem                    `json:"resultats"`
+	Links           []answerLink                    `json:"liens"`
+	Parts           []answerPart                    `json:"volets,omitempty"`
+	specificScope   bool
+	Constraints     *answerConstraints `json:"contraintes,omitempty"`
 }
 
 type answerRoute struct{ title, scope, path, action string }
@@ -176,11 +183,21 @@ func newAnswerItem(id, title, url string) answerItem {
 }
 
 func validateAnswerArgs(a answerArgs) error {
+	if a.Language != "" && a.Language != "fr" && a.Language != "en" {
+		return errFilter
+	}
+	if a.Include != nil && !validAnswerInclude(a) {
+		return errFilter
+	}
+	if a.Requests != nil {
+		return validateAnswerBatch(a)
+	}
 	if a.Offset < 0 || a.Offset > 100_000 || a.Offset != 0 && (a.Mode != "recherche" || a.ExpectedRevision == "") ||
 		!utf8.ValidString(a.Question) || utf8.RuneCountInString(a.Question) > answerMaxQuestion ||
 		strings.IndexFunc(a.Question, unicode.IsControl) >= 0 || normalize(a.Question) == "" ||
 		a.ExpectedRevision != "" && !commitID.MatchString(a.ExpectedRevision) ||
-		a.Mode != "" && a.Mode != "recherche" || a.Format != "" && a.Format != "court" && a.Format != "dossier" {
+		a.Mode != "" && a.Mode != "recherche" || a.Format != "" && a.Format != "court" && a.Format != "dossier" ||
+		a.Cursor != "" && (a.Mode != "recherche" || a.Offset != 0 || !validAnswerCursor(a.Cursor)) {
 		return errFilter
 	}
 	return a.Constraints.validate()
@@ -376,13 +393,46 @@ func (c *snapshot) answerContext(ctx context.Context, a answerArgs) (any, bool, 
 	if err := c.checkRevision(a.ExpectedRevision); err != nil {
 		return nil, false, err
 	}
+	if len(a.Requests) != 0 {
+		result, empty, err := c.answerBatch(ctx, a)
+		return presentAnswer(result, empty, err, a.Language)
+	}
+	offset := a.Offset
+	if a.Cursor != "" && a.Cursor != "debut" {
+		var err error
+		offset, err = c.answerCursorOffset(a)
+		if err != nil {
+			return nil, false, err
+		}
+	}
+	resolved := a
+	if _, exact := c.catalogueQuestion(strings.TrimSpace(a.Question)); !exact {
+		if resolved.Language == "" && isEnglishQuestion(a.Question) {
+			resolved.Language = "en"
+		}
+		if resolved.Language == "en" {
+			resolved.Question = englishQuestion(a.Question)
+		}
+	}
+	value, empty, err := c.answerQuestionContext(ctx, resolved, offset)
+	if result, ok := value.(documentaryAnswer); ok && len(a.Include) != 0 {
+		value, empty, err = c.answerIncluded(ctx, resolved, result)
+	}
+	if result, ok := value.(documentaryAnswer); ok && a.Cursor != "" && result.Coverage.Next != nil {
+		result.Coverage.NextCursor = c.encodeAnswerCursor(a, *result.Coverage.Next)
+		value = result
+	}
+	return presentAnswer(value, empty, err, resolved.Language)
+}
+
+func (c *snapshot) answerQuestionContext(ctx context.Context, a answerArgs, offset int) (any, bool, error) {
 	subject := strings.TrimSpace(a.Question)
 	navigation := navigateToDocument.FindStringSubmatch(subject)
 	if navigation != nil {
 		subject = strings.Trim(navigation[1], " \t«»\"?!.")
 	}
 	if key, exact := c.catalogueQuestion(subject); exact || a.Mode == "recherche" || navigation != nil {
-		result, err := c.discoverFilteredDocuments(ctx, subject, key, exact, a.Offset, a.Constraints)
+		result, err := c.discoverFilteredDocuments(ctx, subject, key, exact, offset, a.Constraints)
 		if err != nil {
 			return nil, false, err
 		}
@@ -395,6 +445,9 @@ func (c *snapshot) answerContext(ctx context.Context, a answerArgs) (any, bool, 
 		return c.finalizeScopedAnswer(result, a.Format)
 	}
 	text := normalize(a.Question)
+	if result, handled := c.answerDocumentDivergences(a, text); handled {
+		return finalizeAnswer(result, a.Format)
+	}
 	if a.Constraints != nil && (a.Constraints.hasFilters() || a.Constraints.Edition != "") {
 		people, topic := c.answerCandidates(text)
 		intent := answerIntent(text, people, strings.ToUpper(answerBallot.FindString(a.Question)))

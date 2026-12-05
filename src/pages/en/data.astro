@@ -65,11 +65,20 @@ const archive = sourceCommit
       endpoint in an MCP client. The public service uses read-only tools.
     </p>
     <p>
-      Check <code>tools/list</code> for <code>polradar_answer</code>, available
-      with service version 1.6. Ask a question in French. Read the coverage and
-      response state before using the results. To cite a proposal, include its
-      author, the versioned Polradar link and the section or page in the
-      original document.
+      Check <code>tools/list</code> for <code>polradar_answer</code> and the
+      <code>language</code> option. Set <code>language: "en"</code> for English
+      questions and reading guidance. The service recognises English terms for
+      proposals, pensions, polling, statutes and other covered topics. Cite the
+      author's name, the versioned Polradar link and the section or page in the
+      original document. Source text stays in its original language.
+    </p>
+    <p>
+      For example, ask{' '}
+      <code>What is the legal retirement age under current law?</code>
+      with <code>language: "en"</code>. Read the coverage and response state
+      before using the results. Clients with resource support can discover the
+      corpus and measure templates through <code>resources/list</code> and
+      <code>resources/templates/list</code>.
     </p>
     <ul>
       <li>

@@ -13048,7 +13048,7 @@ export const questions = definitions.map((q) => {
         justification:
           context.get(id) ??
           q.explanations?.[id] ??
-          'Le dossier retient cette proposition comme réponse à la question. Le lien ouvre le passage cité.',
+          'Réponse retenue dans le dossier.',
         date: { type: 'observation-version', value: version.observedOn },
         statut: id === current.id ? 'version-courante' : 'version-depassee',
         versionCitee: id,

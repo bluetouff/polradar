@@ -1,6 +1,22 @@
 export const incomeTaxLimit = 250_000;
 export const incomeTaxExamples = [17_370, 18_000, 30_000, 60_000];
 export const initialTaxableIncome = 30_000;
+export const incomeTaxReference = {
+  date: '2026-04-07',
+  incomeYear: 2025,
+  taxYear: 2026,
+  label: 'Barème de l’impôt 2026 sur les revenus 2025',
+  sources: [
+    'https://bofip.impots.gouv.fr/bofip/2491-PGP.html/identifiant=BOI-IR-LIQ-20-10-20260407',
+    'https://bofip.impots.gouv.fr/bofip/2495-PGP.html/identifiant=BOI-IR-LIQ-20-20-30-20260407',
+    'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006312653',
+  ],
+};
+export const incomeTaxRules = {
+  discountEuros: 897,
+  discountRateBasisPoints: 4525,
+  collectionFloorEuros: 61,
+};
 
 // BOI-IR-LIQ-20-10, barème 2026 sur les revenus 2025, en euros et pourcentages.
 export const incomeBrackets = [
@@ -63,7 +79,13 @@ export function compareIncomeTax(income) {
     const gross = Math.round(grossCents / 100);
     const discount = Math.min(
       gross,
-      Math.max(0, Math.round(897 - (gross * 4525) / 10_000)),
+      Math.max(
+        0,
+        Math.round(
+          incomeTaxRules.discountEuros -
+            (gross * incomeTaxRules.discountRateBasisPoints) / 10_000,
+        ),
+      ),
     );
     const net = gross - discount;
     return {
@@ -72,7 +94,7 @@ export function compareIncomeTax(income) {
       gross,
       discount,
       net,
-      collectible: net < 61 ? 0 : net,
+      collectible: net < incomeTaxRules.collectionFloorEuros ? 0 : net,
     };
   });
 }
