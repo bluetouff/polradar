@@ -81,21 +81,6 @@ const readingsByTheme = new Map(
         })}
       </select>
       <p id="compare-question-coverage" class="muted" hidden></p>
-      <label class="compare-theme-field">
-        Thème
-        <select id="compare-theme" name="theme">
-          {themes.map((t) => (
-            <option value={t.id} data-note={t.note}>
-              {t.label}
-            </option>
-          ))}
-          {questionThemes
-            .filter(({ id }) => !themes.some((theme) => theme.id === id))
-            .map(({ id, label }) => (
-              <option value={id}>{label}</option>
-            ))}
-        </select>
-      </label>
     </section>
     <div class="compare-people">
       <fieldset class="compare-candidates">
@@ -162,22 +147,49 @@ const readingsByTheme = new Map(
           ))}
         </div>
         <div class="compare-controls">
-          <label>
-            <input type="checkbox" id="compare-third" />
-            Ajouter un troisième candidat
-          </label>
-          <button type="button" id="compare-add" class="button small" hidden>
-            Ajouter une candidature
-          </button>
-          <label>
-            <input
-              id="compare-archives"
-              type="checkbox"
-              name="archives"
-              value="1"
-            />
-            Inclure les archives 2022
-          </label>
+          <details id="compare-advanced" class="compare-advanced">
+            <summary>Options de comparaison</summary>
+            <div class="compare-advanced-fields">
+              <label class="compare-theme-field">
+                Thème
+                <select id="compare-theme" name="theme">
+                  {themes.map((t) => (
+                    <option value={t.id} data-note={t.note}>
+                      {t.label}
+                    </option>
+                  ))}
+                  {questionThemes
+                    .filter(
+                      ({ id }) => !themes.some((theme) => theme.id === id),
+                    )
+                    .map(({ id, label }) => (
+                      <option value={id}>{label}</option>
+                    ))}
+                </select>
+              </label>
+              <label>
+                <input type="checkbox" id="compare-third" />
+                Ajouter un troisième candidat
+              </label>
+              <button
+                type="button"
+                id="compare-add"
+                class="button small"
+                hidden
+              >
+                Ajouter une candidature
+              </button>
+              <label>
+                <input
+                  id="compare-archives"
+                  type="checkbox"
+                  name="archives"
+                  value="1"
+                />
+                Inclure les archives 2022
+              </label>
+            </div>
+          </details>
           <button class="button primary" type="submit">
             <Icon name="exchange" /> Comparer
           </button>
@@ -475,9 +487,8 @@ const readingsByTheme = new Map(
   .compare-theme-field {
     display: grid;
     gap: 0.35rem;
-    margin-block-start: 0.85rem;
-    padding-block-start: 0.7rem;
-    border-top: 1px solid var(--line);
+    inline-size: 100%;
+    min-inline-size: 0;
   }
   .compare-candidates {
     min-width: 0;
@@ -586,9 +597,12 @@ const readingsByTheme = new Map(
     background: #dcecea;
   }
   .compare-order {
-    display: flex;
+    display: none;
     flex-wrap: wrap;
     gap: 0.3rem;
+  }
+  .compare-builder[data-show-order] .compare-order {
+    display: flex;
   }
   .compare-order button {
     min-width: var(--target-size);
@@ -605,14 +619,31 @@ const readingsByTheme = new Map(
   }
   .compare-controls {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     flex-wrap: wrap;
     gap: 0.3rem 0.75rem;
     margin-block-start: 0.95rem;
     border-top: 1px solid var(--line);
     padding-block-start: 0.75rem;
   }
-  .compare-controls label {
+  .compare-advanced {
+    flex: 1 1 13rem;
+    min-inline-size: 0;
+  }
+  .compare-advanced summary {
+    min-block-size: var(--target-size);
+    padding: 0.6rem 0.35rem;
+    color: var(--accent);
+    cursor: pointer;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+  }
+  .compare-advanced-fields {
+    display: grid;
+    justify-items: start;
+    gap: 0.42rem;
+  }
+  .compare-advanced-fields label:not(.compare-theme-field) {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;

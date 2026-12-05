@@ -9,7 +9,20 @@ import {
   formatDate,
   themes,
 } from '../../lib/data';
+import { registryStatus } from '../../lib/candidature-status';
 import '../../styles/candidates.css';
+
+const byName = (
+  a: (typeof candidates)[number],
+  b: (typeof candidates)[number],
+) => a.id.localeCompare(b.id, 'fr');
+const ordered = [...activeCandidates].sort(byName);
+const withdrawn = candidates
+  .filter(({ withdrawnOn }) => withdrawnOn)
+  .sort(byName);
+const statuses = [
+  ...new Set(candidates.map(({ status }) => registryStatus(status))),
+].sort((a, b) => a.localeCompare(b, 'fr'));
 ---
 
 <Base
@@ -54,6 +67,15 @@ import '../../styles/candidates.css';
       />
     </label>
     <label>
+      <span>Statut de la candidature</span>
+      <select data-candidate-status-filter>
+        <option value="">Tous les statuts</option>
+        {statuses.map((status) => (
+          <option value={status}>{status}</option>
+        ))}
+      </select>
+    </label>
+    <label>
       <span>Explorer les fiches par thème</span>
       <select data-candidate-theme>
         <option value="">Tous les thèmes</option>
@@ -65,30 +87,35 @@ import '../../styles/candidates.css';
     <p role="status" data-candidate-status aria-live="polite"></p>
   </div>
   <div class="registry-legend">
-    <span>Ordre alphabétique</span>
+    <span>Par ordre alphabétique du nom</span>
     <p>Les repères colorés indiquent les thèmes documentés dans Polradar.</p>
     <a href="/credits-photos/">Crédits photos ↗</a>
   </div>
   <PagedResults total={activeCandidates.length}>
     <div class="candidate-gallery" id="candidate-list">
-      {activeCandidates.map((candidate) => (
+      {ordered.map((candidate) => (
         <CandidateCard candidate={candidate} />
       ))}
     </div>
   </PagedResults>
-  <section class="withdrawn-registry" aria-labelledby="withdrawn-title">
+  <section
+    class="withdrawn-registry"
+    data-withdrawn-registry
+    aria-labelledby="withdrawn-title"
+  >
     <h2 id="withdrawn-title">Candidatures retirées</h2>
     <ul>
-      {candidates
-        .filter((person) => person.withdrawnOn)
-        .map((person) => (
-          <li>
-            <a href={`/candidats/${person.id}/`}>{person.name}</a> · retrait le{' '}
-            <time datetime={person.withdrawnOn}>
-              {formatDate(person.withdrawnOn!)}
-            </time>
-          </li>
-        ))}
+      {withdrawn.map((person) => (
+        <li
+          data-search={`${person.name} ${person.party}`}
+          data-status={registryStatus(person.status)}
+        >
+          <a href={`/candidats/${person.id}/`}>{person.name}</a> · retrait le{' '}
+          <time datetime={person.withdrawnOn}>
+            {formatDate(person.withdrawnOn!)}
+          </time>
+        </li>
+      ))}
     </ul>
   </section>
   <aside class="notice section-space">

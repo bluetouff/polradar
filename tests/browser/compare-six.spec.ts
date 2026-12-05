@@ -18,6 +18,41 @@ const candidateNames: Record<string, string> = {
 };
 const question = 'climat-production-nucleaire';
 
+test('la première comparaison à deux mène au passage versionné sans ouvrir les options', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page
+    .getByRole('navigation', { name: 'Par où commencer' })
+    .getByRole('link', { name: /Comparer les programmes/ })
+    .click();
+  const form = page.locator('#compare-form');
+  const people = form.locator('.compare-person select:visible');
+  const options = form.locator('#compare-advanced');
+  await expect(people).toHaveCount(2);
+  await expect(people.first()).toHaveValue('');
+  await expect(people.last()).toHaveValue('');
+  await expect(options).toHaveJSProperty('open', false);
+  await expect(form.locator('select[name="theme"]')).toBeHidden();
+  await expect(form.locator('#compare-archives')).toBeHidden();
+  await expect(form.locator('.compare-order button:visible')).toHaveCount(0);
+
+  await form.locator('#compare-question').selectOption(question);
+  await people.first().selectOption('melenchon');
+  await people.last().selectOption('lisnard');
+  await form.getByRole('button', { name: 'Comparer', exact: true }).click();
+  const result = page.getByRole('tabpanel', { name: 'Jean-Luc Mélenchon' });
+  const proof = result
+    .locator('h4 a[href^="/mesures/"][href*="#version-"]')
+    .first();
+  await expect(proof).toBeVisible();
+  const href = (await proof.getAttribute('href'))!;
+  await proof.click();
+  await expect(page).toHaveURL(/\/mesures\/[^/]+\/#version-\d+$/);
+  await expect(page.locator('#' + href.split('#')[1])).toBeVisible();
+});
+
 test('le comparateur conserve six candidatures, leur ordre et leur statut sur mobile', async ({
   page,
 }) => {

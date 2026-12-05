@@ -3,6 +3,7 @@ import { candidates, measures, themes, type Candidate } from '../lib/data';
 import { portraitLinks } from '../lib/portrait-links.mjs';
 import { portraitFor } from '../lib/portraits';
 import CandidatePortrait from './CandidatePortrait.astro';
+import { registryStatus } from '../lib/candidature-status';
 interface Props {
   candidate: Candidate;
 }
@@ -25,6 +26,7 @@ const index = candidates.findIndex((item) => item.id === candidate.id) + 1;
 <article
   class="person"
   data-search={`${candidate.name} ${candidate.party}`}
+  data-status={registryStatus(candidate.status)}
   data-theme-counts={JSON.stringify(counts)}
 >
   <a

@@ -308,7 +308,13 @@ test('les rubriques complètes restent accessibles au clavier depuis une fiche s
     const page = await context.newPage();
     await page.goto(new URL('/mesures/melenchon-retraites-1/', baseURL).href);
     const nav = page.getByRole('navigation', { name: 'Navigation principale' });
-    await expect(nav.getByRole('link')).toHaveCount(6);
+    await expect(nav.getByRole('link')).toHaveText([
+      'Candidats et programmes',
+      'Sondages',
+      'Campagne',
+      'Votes et faits',
+      'Mon suivi',
+    ]);
     const summary = page.locator('.site-directory summary');
     await summary.focus();
     await page.keyboard.press('Enter');
@@ -316,8 +322,11 @@ test('les rubriques complètes restent accessibles au clavier depuis une fiche s
       name: 'Rubriques et outils',
     });
     await expect(
-      directory.getByRole('link', { name: 'Propositions', exact: true }),
-    ).toHaveAttribute('href', '/mesures/');
+      directory.getByRole('link', {
+        name: 'Toutes les questions',
+        exact: true,
+      }),
+    ).toHaveAttribute('href', '/questions/');
     await directory.getByRole('link', { name: 'Toutes les rubriques' }).click();
     const link = page
       .locator('#donnees')

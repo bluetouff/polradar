@@ -51,6 +51,11 @@ const records = measures.filter(
 );
 const current = records.filter((record) => record.scope !== 'archive');
 const archives = records.filter((record) => record.scope === 'archive');
+const currentScopes = [
+  ['campagne', 'campagne'],
+  ['parti', 'projet de parti'],
+  ['orientation', 'orientation'],
+] as const;
 const byTheme = themes.map((theme) => ({
   ...theme,
   items: current.filter((measure) => measure.theme === theme.id),
@@ -92,11 +97,17 @@ const candidateQuestions = questions.filter(
   description={`${candidate.party} : engagements documentés, textes consultés et sources pour la présidentielle 2027.`}
   section="/candidats/"
 >
-  <div class="breadcrumbs">
-    <a href="/candidats/">Candidats</a>
-    <span>/</span>
-    <span>{candidate.name}</span>
-  </div>
+  <nav class="breadcrumbs profile-breadcrumbs" aria-label="Fil d’Ariane">
+    <ol>
+      <li>
+        <a href="/">Accueil</a>
+      </li>
+      <li>
+        <a href="/candidats/">Candidats</a>
+      </li>
+      <li aria-current="page">{candidate.name}</li>
+    </ol>
+  </nav>
   <div class="candidate-cover">
     <header class="candidate-hero editorial-heading">
       <figure>
@@ -124,8 +135,12 @@ const candidateQuestions = questions.filter(
         <h1>{candidate.name}</h1>
         <p class="profile-status">{candidate.status}</p>
         <p class="profile-checked">
+          <a href={statusSource.url} rel="noreferrer">
+            Source du statut
+          </a>
+          {' · '}
           <a href="#source-du-statut">
-            Statut vérifié le{' '}
+            Vérifié le{' '}
             <time datetime={statusSource.checked}>
               {formatDate(statusSource.checked)}
             </time>
@@ -173,9 +188,13 @@ const candidateQuestions = questions.filter(
   </div>
   <nav class="profile-jumps profile-primary-jumps" aria-label="Dans ce dossier">
     <a href="#mesures-du-candidat" class="profile-primary-jump">
-      <span>Mesures et orientations</span>
+      <span>Programme et propositions</span>
       <Icon name="arrow" />
     </a>
+    {votesLink && <a href={voteCasePath(votesLink.id)}>Votes passés</a>}
+    {evolutionLink && (
+      <a href={`/evolution/#dossier=${evolutionLink.id}`}>Évolutions</a>
+    )}
     {biography && <a href="#parcours">Parcours</a>}
     {patrimoineProfile && (
       <a href={patrimoineUrl(patrimoineProfile.id)}>Patrimoine déclaré</a>
@@ -186,13 +205,7 @@ const candidateQuestions = questions.filter(
     {programmeReviews.length > 0 && (
       <a href="#programme-lecture">Relecture du programme</a>
     )}
-    <a href={'/documents/candidats/' + candidate.id + '/'}>
-      Documents et passages cités
-    </a>
-    {votesLink && <a href={voteCasePath(votesLink.id)}>Votes passés</a>}
-    {evolutionLink && (
-      <a href={`/evolution/#dossier=${evolutionLink.id}`}>Évolutions</a>
-    )}
+    <a href={'/documents/candidats/' + candidate.id + '/'}>Documents cités</a>
     {financingLink && (
       <a href={`/financements/#carte=${financingLink.id}`}>Financements</a>
     )}
@@ -238,6 +251,50 @@ const candidateQuestions = questions.filter(
           <h2 id="mesures-du-candidat">Mesures et orientations</h2>
         </div>
       </div>
+      {documented.length > 0 && (
+        <details class="profile-topic-index">
+          <summary>
+            <Icon name="layers" />
+            Propositions par thème ({documented.length} sur {themes.length})
+            <Icon name="chevron" />
+          </summary>
+          <nav class="profile-theme-nav" aria-label="Thèmes documentés">
+            {documented.map((theme) => (
+              <a href={`#theme-${theme.id}`}>
+                <Icon name={theme.id} />
+                <span>
+                  {theme.label}
+                  <small>
+                    {currentScopes
+                      .map(([scope, label]) => ({
+                        label,
+                        count: theme.items.filter(
+                          (item) => item.scope === scope,
+                        ).length,
+                      }))
+                      .filter(({ count }) => count > 0)
+                      .map(({ count, label }) => `${count} · ${label}`)
+                      .join(' / ')}
+                  </small>
+                </span>
+                <span aria-label={`${theme.items.length} fiches`}>
+                  {theme.items.length}
+                </span>
+              </a>
+            ))}
+          </nav>
+        </details>
+      )}
+      {missing.length > 0 && (
+        <details class="missing-themes">
+          <summary>Thèmes sans fiche dans le corpus ({missing.length})</summary>
+          <ul>
+            {missing.map((t) => (
+              <li>{t.label}</li>
+            ))}
+          </ul>
+        </details>
+      )}
       {current.length ? (
         <PagedResults total={current.length}>
           <div data-document-list>
@@ -345,16 +402,6 @@ const candidateQuestions = questions.filter(
           Numérique · mesures et documents examinés ↗
         </a>
       </p>
-      {missing.length > 0 && (
-        <details class="missing-themes">
-          <summary>Les thèmes restant à documenter ({missing.length})</summary>
-          <ul>
-            {missing.map((t) => (
-              <li>{t.label}</li>
-            ))}
-          </ul>
-        </details>
-      )}
       {archives.length > 0 && (
         <section class="section-space">
           <div class="section-heading">
@@ -395,26 +442,6 @@ const candidateQuestions = questions.filter(
             </div>
           ))}
         </section>
-      )}
-      {documented.length > 0 && (
-        <details class="profile-topic-index">
-          <summary>
-            <Icon name="layers" />
-            Accès par thème
-            <Icon name="chevron" />
-          </summary>
-          <nav class="profile-theme-nav" aria-label="Thèmes documentés">
-            {documented.map((theme) => (
-              <a href={`#theme-${theme.id}`}>
-                <Icon name={theme.id} />
-                <span>{theme.label}</span>
-                <span aria-label={`${theme.items.length} fiches`}>
-                  {theme.items.length}
-                </span>
-              </a>
-            ))}
-          </nav>
-        </details>
       )}
       {(votesLink || evolutionLink || financingLink) && (
         <section class="profile-resources">

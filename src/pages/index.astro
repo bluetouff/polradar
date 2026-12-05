@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { documentedPolls, meta, formatDate } from '../lib/data';
+import { comparePollWaves } from '../lib/features.mjs';
 import {
   documentaryCounts as corpus,
   documentaryHealth as quality,
@@ -30,16 +31,7 @@ const counts = corpus.themes.map(({ id, label, counts }) => ({
 }));
 const maxCount = Math.max(1, ...counts.map((theme) => theme.count));
 const number = new Intl.NumberFormat('fr-FR');
-const latestPoll = documentedPolls
-  .slice()
-  .sort((a, b) => b.fieldworkEnd.localeCompare(a.fieldworkEnd))[0];
-const pollInstitutes = [
-  ...new Set(
-    documentedPolls
-      .filter((poll) => poll.fieldworkEnd === latestPoll?.fieldworkEnd)
-      .map((poll) => poll.institute),
-  ),
-].sort((a, b) => a.localeCompare(b, 'fr'));
+const latestPoll = documentedPolls.slice().sort(comparePollWaves).at(-1);
 const paths = [
   [
     '/comparer/',
@@ -47,21 +39,16 @@ const paths = [
     'Comparer les programmes',
     'Par question ou par thème',
   ],
+  ['/candidats/', 'people', 'Les candidatures', 'Fiches et statuts'],
+  ['/sondages/', 'sondages', 'Les sondages', 'Enquêtes et scénarios'],
+  ['/breves/', 'historique', 'Suivre la campagne', 'Les dernières brèves'],
   [
     '/economie/simulateurs/',
     'fiscalite',
     'Mon quotidien',
     'Salaire, logement, transports et retraite',
   ],
-  ['/breves/', 'historique', 'Suivre la campagne', 'Les dernières brèves'],
   ['/territoires/', 'map-pin', 'Ma commune', 'Données et résultats locaux'],
-  ['/sondages/', 'sondages', 'Les sondages', 'Enquêtes et scénarios'],
-  [
-    '/economie/declarations/',
-    'check',
-    'Vérifier un chiffre',
-    'Déclarations et chiffres publics',
-  ],
 ] as const;
 const register = [
   [
@@ -111,27 +98,16 @@ const register = [
       </a>
     ))}
   </nav>
-  {briefs.length > 0 && (
-    <section class="home-briefs" aria-labelledby="home-briefs-title">
-      <div class="register-heading">
-        <h2 id="home-briefs-title">Brèves de campagne</h2>
-        <a class="inline-action" href="/breves/">
-          Toutes les brèves ↗
-        </a>
-      </div>
-      <BriefCards items={briefs.slice(0, 3)} lead />
-    </section>
-  )}
-  <div class="home-changes">
+  <section class="home-changes" aria-label="Sondages et mises à jour">
     {latestPoll && (
       <div>
         <Icon name="sondages" />
         <p>
-          <a href="/sondages/">
-            <strong>Derniers terrains de sondage</strong>
+          <a href={'/sondages/#enquete=' + latestPoll.id}>
+            <strong>Dernier terrain documenté</strong>
           </a>
           <span>
-            {pollInstitutes.join(', ')} · fin du terrain le{' '}
+            {latestPoll.institute} · fin du terrain le{' '}
             <time datetime={latestPoll.fieldworkEnd}>
               {formatDate(latestPoll.fieldworkEnd)}
             </time>
@@ -146,9 +122,15 @@ const register = [
           <strong>Dernières mises à jour</strong>
         </a>
         <span>
-          Propositions et documents actualisés le{' '}
+          Corpus actualisé le{' '}
           <time datetime={meta.corpusUpdated}>
             {formatDate(meta.corpusUpdated)}
+          </time>
+        </span>
+        <span>
+          Édition du site du{' '}
+          <time data-polradar-date="edition" datetime={meta.edition}>
+            {formatDate(meta.edition)}
           </time>
         </span>
       </p>
@@ -162,7 +144,18 @@ const register = [
         <span>Inscription, bureau de vote et procuration</span>
       </p>
     </div>
-  </div>
+  </section>
+  {briefs.length > 0 && (
+    <section class="home-briefs" aria-labelledby="home-briefs-title">
+      <div class="register-heading">
+        <h2 id="home-briefs-title">Brèves de campagne</h2>
+        <a class="inline-action" href="/breves/">
+          Toutes les brèves ↗
+        </a>
+      </div>
+      <BriefCards items={briefs.slice(0, 3)} lead />
+    </section>
+  )}
   <section
     id="dossiers"
     class="home-dossiers"
@@ -267,7 +260,7 @@ const register = [
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1px;
-    margin-block: 0.85rem clamp(1.4rem, 3vw, 2.45rem);
+    margin-block: 0.85rem 0.75rem;
     overflow: hidden;
     border: 1px solid var(--line);
     border-radius: var(--surface-radius);
@@ -360,7 +353,7 @@ const register = [
   .home-changes {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin-block: 0.8rem clamp(1.75rem, 3.8vw, 3.15rem);
+    margin-block: 0 1.55rem;
     border-block-end: 1px solid var(--line);
   }
   .home-changes > div {

@@ -1,11 +1,11 @@
 ---
-import { metricGroups } from '../lib/features.mjs';
+import { comparableMetricGroups } from '../lib/comparable-metrics.mjs';
 import { candidates, type Measure } from '../lib/data';
 import Icon from './Icon.astro';
 interface Props {
   measures: Measure[];
 }
-const groups = metricGroups(Astro.props.measures, candidates);
+const groups = comparableMetricGroups(Astro.props.measures, candidates);
 ---
 
 <div class="metric-plots">

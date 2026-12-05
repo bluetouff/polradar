@@ -10,6 +10,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 import CompactFooter from '../components/CompactFooter.astro';
 import SupportLink from '../components/SupportLink.astro';
 import BrandLogo from '../components/BrandLogo.astro';
+import Icon from '../components/Icon.astro';
 import SiteNavigation from '../components/SiteNavigation.astro';
 import SiteDirectory from '../components/SiteDirectory.astro';
 import { menuStyle } from '../lib/menu-sprite';
@@ -163,12 +164,25 @@ const socialImageUrl = new URL(social.url, Astro.site);
             </p>
           </div>
           <div class="masthead-actions">
-            <time data-polradar-date="edition" datetime={meta.edition}>
-              Édition du
-              <br />
-              {formatDate(meta.edition)}
-            </time>
+            {Astro.url.pathname !== '/' && (
+              <time data-polradar-date="edition" datetime={meta.edition}>
+                Édition du site
+                <br />
+                {formatDate(meta.edition)}
+              </time>
+            )}
             {!publicationTool && <SiteDirectory />}
+            {!publicationTool && (
+              <a
+                href="/comparer/"
+                class="masthead-compare"
+                aria-current={
+                  Astro.url.pathname === '/comparer/' ? 'page' : undefined
+                }
+              >
+                <Icon name="exchange" /> Comparer
+              </a>
+            )}
             <SupportLink compact />
             <a
               href="/recherche/"

@@ -213,7 +213,7 @@
 }
 .registry-controls {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
   gap: 12px 22px;
   margin-bottom: 18px;
   padding: clamp(0.65rem, 1.5vw, 1rem);
@@ -448,6 +448,19 @@
   font-size: 0.8rem;
   color: var(--muted);
 }
+.profile-breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.6rem;
+  margin: 0;
+  padding: 0;
+  font-size: 0.82rem;
+  list-style: none;
+}
+.profile-breadcrumbs li + li::before {
+  margin-inline-end: 0.6rem;
+  content: '/' / '';
+}
 .profile-jumps {
   display: flex;
   flex-wrap: wrap;
@@ -643,6 +656,31 @@
 }
 .profile-topic-index[open] summary .icon:last-child {
   transform: rotate(180deg);
+}
+.profile-theme-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.4rem;
+  margin-block-start: 0.7rem;
+}
+.profile-theme-nav a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 0.3rem;
+  font-size: 0.86rem;
+  min-block-size: var(--target-size);
+  overflow-wrap: anywhere;
+}
+.profile-theme-nav small {
+  display: block;
+  color: var(--muted);
+}
+.profile-layout .missing-themes {
+  margin-block-end: 0.75rem;
 }
 .profile-question-index {
   margin-block-end: 1.25rem;

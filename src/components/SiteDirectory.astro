@@ -1,23 +1,12 @@
 ---
 import Icon from './Icon.astro';
-import {
-  directoryProfessionals,
-  directorySections,
-} from '../lib/directory-navigation';
-import { mobilePrimaryIcons, primaryNavigation } from '../lib/navigation';
+import { directorySections } from '../lib/directory-navigation';
+import { mobileNavigation, primaryNavigation } from '../lib/navigation';
 
 const path = Astro.url.pathname;
 const mobileSections = primaryNavigation.filter(
-  ({ url }) => !mobilePrimaryIcons.has(url),
+  ({ url }) => !mobileNavigation.some((item) => item.url === url),
 );
-const currentFamily =
-  directorySections.find(({ links }) => links.some(({ url }) => url === path))
-    ?.id ?? 'pro';
-const categories = [
-  { id: 'pro', shortLabel: 'Outils pro' },
-  ...directorySections,
-  { id: 'acces', shortLabel: 'Accès directs' },
-];
 ---
 
 <details class="site-directory">
@@ -31,28 +20,7 @@ const categories = [
     </span>
   </summary>
   <nav aria-label="Rubriques et outils">
-    <fieldset class="directory-picker" aria-label="Familles de rubriques">
-      {categories.map(({ id, shortLabel }) => (
-        <label class:list={{ 'directory-direct-choice': id === 'acces' }}>
-          <input
-            type="radio"
-            id={'explorer-' + id}
-            name="explorer-section"
-            value={id}
-            checked={id === currentFamily}
-            aria-controls={'explorer-panel-' + id}
-          />
-          <span>{shortLabel}</span>
-        </label>
-      ))}
-    </fieldset>
-    <ul
-      class="directory-mobile"
-      data-directory-group="acces"
-      id="explorer-panel-acces"
-      role="list"
-      aria-label="Rubriques principales"
-    >
+    <ul class="directory-mobile" role="list" aria-label="Rubriques principales">
       {mobileSections.map(({ url, label }) => (
         <li>
           <a href={url} aria-current={path === url ? 'page' : undefined}>
@@ -61,34 +29,11 @@ const categories = [
         </li>
       ))}
     </ul>
-    <div
-      class="directory-tools"
-      data-directory-group="pro"
-      id="explorer-panel-pro"
-    >
-      <a class="directory-professional" href="/rubriques/#professionnels">
-        Données et outils professionnels <Icon name="arrow" />
-      </a>
-      <ul role="list" aria-label="Accès professionnels">
-        {directoryProfessionals.map(({ url, label }) => (
-          <li>
-            <a href={url} aria-current={path === url ? 'page' : undefined}>
-              {label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
     <div class="directory-destinations">
-      {directorySections.map(({ id, label, icon, links }) => (
-        <div data-directory-group={id} id={'explorer-panel-' + id}>
-          <p id={'navigation-directory-' + id}>
-            <span aria-hidden="true">
-              <Icon name={icon} />
-            </span>{' '}
-            {label}
-          </p>
-          <ul role="list" aria-labelledby={'navigation-directory-' + id}>
+      {directorySections.map(({ label, links }, index) => (
+        <div>
+          <p id={'navigation-directory-' + index}>{label}</p>
+          <ul role="list" aria-labelledby={'navigation-directory-' + index}>
             {links.map(({ url, label }) => (
               <li>
                 <a href={url} aria-current={path === url ? 'page' : undefined}>
@@ -100,6 +45,9 @@ const categories = [
         </div>
       ))}
     </div>
+    <a class="directory-professional" href="/rubriques/#professionnels">
+      Données et outils professionnels <Icon name="arrow" />
+    </a>
     <a class="directory-index" href="/rubriques/">
       Toutes les rubriques <Icon name="arrow" />
     </a>
