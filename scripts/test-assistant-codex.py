@@ -15,6 +15,7 @@ import subprocess
 import tempfile
 import time
 import unicodedata
+from math import ceil
 from urllib.parse import urlsplit
 
 from assistant_ballot_answer import exact_ballot_answer
@@ -182,8 +183,9 @@ def result_addresses(value):
     if isinstance(value, str) and (url := address(value)):
         yield url
     elif isinstance(value, dict):
-        for item in value.values():
-            yield from result_addresses(item)
+        for key, item in value.items():
+            if key != "pistes":
+                yield from result_addresses(item)
     elif isinstance(value, list):
         for item in value:
             yield from result_addresses(item)
@@ -395,6 +397,7 @@ def describe_call(case, call, order=None):
         report["ordre_de_fin"] = order
     if status != "recu":
         return report
+    report["octets_json_utile"] = len(json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode())
     state = data.get("etat")
     if tool in ANSWER_TOOLS and isinstance(state, str) and state in ANSWER_STATES:
         report["etat"] = state
@@ -430,14 +433,16 @@ def describe_call(case, call, order=None):
 
 
 def direct_probe(case, endpoint, revisions):
+    start = time.monotonic()
     try:
         result = rpc("tools/call", {"name": ANSWER_TOOL, "arguments": {
-            "question": case["question"], "expectedRevision": revisions[0],
+            "question": case["question"], "format": "court", "expectedRevision": revisions[0],
         }}, endpoint=endpoint)
         envelope = result["structuredContent"]
         if (envelope["revisionDuSite"], envelope["revisionDuService"]) != revisions:
             return {"appel": "edition_changee"}
-        return describe_call(case, {"tool": ANSWER_TOOL, "envelope": envelope})
+        return {**describe_call(case, {"tool": ANSWER_TOOL, "envelope": envelope}),
+                "duree_s": round(time.monotonic() - start, 3)}
     except (OSError, ValueError, KeyError, TypeError):
         return {"appel": "sonde_indisponible"}
 
@@ -486,7 +491,12 @@ def run_probes(cases, endpoint, revisions, tools_before, evaluated=None):
     states, signals = Counter(), Counter()
     proof_totals = Counter()
     sources_complete = facts_complete = 0
+    durations, payloads = [], []
     for index, case in enumerate(cases):
+        if index:
+            # The normal listener admits at most 90 calls per minute and
+            # client. Leave headroom for the version and inventory checks.
+            time.sleep(1)
         probe = direct_probe(case, endpoint, revisions)
         report = {"cas": case["id"], "sonde_directe": probe}
         if evaluated is not None:
@@ -495,6 +505,9 @@ def run_probes(cases, endpoint, revisions, tools_before, evaluated=None):
             signals[signal] += 1
         print(json.dumps(report), flush=True)
         states[probe["appel"]] += 1
+        if "duree_s" in probe:
+            durations.append(probe["duree_s"])
+            payloads.append(probe["octets_json_utile"])
         proofs = probe.get("preuves", [])
         if len(proofs) == len(case["faits"]):
             sources_complete += all(proof["source_observee"] for proof in proofs)
@@ -515,6 +528,9 @@ def run_probes(cases, endpoint, revisions, tools_before, evaluated=None):
         "cas_avec_toutes_les_sources": sources_complete,
         "cas_avec_tous_les_faits_citables_exacts": facts_complete,
         "faits_attendus": sum(len(case["faits"]) for case in cases),
+        "premiere_sonde_s": durations[0] if durations else None,
+        "latence_s_p95_apres_premiere_sonde": percentile(durations[1:], .95),
+        "octets_json_utile_medians": statistics.median(payloads) if payloads else None,
         "preuves_dans_les_sondes_recues": dict(proof_totals),
         "signaux_diagnostic": dict(sorted(signals.items())),
         "outils_stables": tools_after == tools_before if tools_after and tools_before else None,
@@ -611,21 +627,23 @@ def check_edition(endpoint, revisions):
     return None if current == revisions else "edition_changee"
 
 
-def turn(question, model, env, endpoint, site_revision):
+def turn(question, model, env, endpoint, site_revision, *, base_client=False, trace=None):
     start = time.monotonic()
     numbered = has_explicit_ballot(question)
-    decision_required = has_decision_and_details(question)
+    decision_required = not base_client and has_decision_and_details(question)
     exact = None
-    if not decision_required:
+    if not base_client and not decision_required:
         if numbered:
             exact = exact_ballot_answer(question, endpoint, site_revision, rpc)
         else:
             exact = exact_reference_balance(question, endpoint, site_revision, rpc)
     if exact is not None:
         answer, calls = exact
+        if trace is not None:
+            trace.update(parcours="deterministe", brute=answer, rendue=answer)
         return answer, calls, {}, round(time.monotonic() - start, 3)
 
-    initial = read_document(ANSWER_TOOL, {"question": question, "format": "court"}, endpoint, site_revision, rpc)
+    initial = None if base_client else read_document(ANSWER_TOOL, {"question": question, "format": "court"}, endpoint, site_revision, rpc)
     data = initial["envelope"].get("donnees") if initial is not None else None
     initial_calls = [initial] if isinstance(data, dict) else []
     context = json.dumps(data, ensure_ascii=False, separators=(",", ":")) if initial_calls else ""
@@ -647,25 +665,27 @@ def turn(question, model, env, endpoint, site_revision):
             "-c", f"mcp_servers={{ {SERVER}={{url={json.dumps(endpoint)}, required=true}} }}",
             "--output-schema", str(schema), "--output-last-message", str(output), "-",
         ]
-        prompt = (PROMPT + "Utilise la révision du site "
-                  + site_revision + " dans expectedRevision quand cet argument est disponible.\n\n")
-        if numbered:
+        prompt = PROMPT
+        if not base_client:
+            prompt += "Utilise la révision du site " + site_revision + " dans expectedRevision quand cet argument est disponible.\n\n"
+        if numbered and not base_client:
             prompt += "Garde la référence de scrutin exactement telle qu’elle est écrite.\n\n"
-        prompt += FOLLOW_UP
+        if not base_client:
+            prompt += FOLLOW_UP
         if decision_required:
             prompt += DECISION_PROMPT
         if context and len(context.encode()) <= MAX_INITIAL_CONTEXT:
             prompt += "Résultat public du premier appel (JSON) :\n" + context + "\n\n"
-        else:
+        elif not base_client:
             prompt += "Le résultat du premier appel n’est pas disponible dans ce tour. Commence par un appel avec le champ question.\n\n"
         prompt += "Question à traiter :\n"
         remaining = TURN_TIMEOUT - (time.monotonic() - start)
         if remaining <= 0:
             raise TurnFailure("delai_client", initial_calls)
         try:
-            with events.open("wb") as trace:
+            with events.open("wb") as stream:
                 process = subprocess.run(command, input=prompt + question, text=True, cwd=work, env=env,
-                                         stdout=trace, stderr=subprocess.DEVNULL, timeout=remaining)
+                                         stdout=stream, stderr=subprocess.DEVNULL, timeout=remaining)
         except subprocess.TimeoutExpired:
             raise TurnFailure("delai_client", initial_calls) from None
         except OSError:
@@ -684,14 +704,20 @@ def turn(question, model, env, endpoint, site_revision):
             answer = read_answer(output, decision_calls=calls if decision_required else None)
         except (OSError, ValueError):
             raise TurnFailure("reponse_invalide", calls) from None
-        return render_answer(answer, calls), calls, usage, round(elapsed, 3)
+        rendered = answer if base_client else render_answer(answer, calls)
+        if trace is not None:
+            trace.update(parcours="modele_seul" if base_client else "modele_avec_preappel" if initial_calls else "modele_guide",
+                         brute=json.loads(output.read_bytes()), rendue=rendered)
+        return rendered, calls, usage, round(elapsed, 3)
 
 
-def evaluate(case, model, env, endpoint, revisions, *, diagnostics=False):
+def evaluate(case, model, env, endpoint, revisions, *, diagnostics=False, base_client=False, trace_directory=None):
     start = time.monotonic()
     calls = ()
     try:
-        answer, calls, usage, elapsed = turn(case["question"], model, env, endpoint, revisions[0])
+        trace = {}
+        answer, calls, usage, elapsed = turn(case["question"], model, env, endpoint, revisions[0],
+                                            base_client=base_client, trace=trace)
         if any((envelope["revisionDuSite"], envelope["revisionDuService"]) != revisions
                for call in calls if (envelope := call["envelope"])):
             raise TurnFailure("edition_changee", calls)
@@ -701,6 +727,14 @@ def evaluate(case, model, env, endpoint, revisions, *, diagnostics=False):
             octets_resultats_mcp=sum(call["result_bytes"] for call in calls),
             duree_s=elapsed, jetons=usage,
         )
+        if trace:
+            result.update(parcours=trace["parcours"], restitution_modifiee=trace["brute"] != trace["rendue"])
+        if trace_directory is not None:
+            # Only the annotated test bank is allowed here. The runtime server
+            # does not use this bench or write these per-question artifacts.
+            path = trace_directory / (case["id"] + ".json")
+            with path.open("x", encoding="utf-8") as output:
+                json.dump({"cas": case["id"], **trace, "appels": calls}, output, ensure_ascii=False)
     except (OSError, ValueError, KeyError, TypeError) as failure:
         result = {
             "execution": "tour indisponible ou résultat illisible",
@@ -718,6 +752,10 @@ def evaluate(case, model, env, endpoint, revisions, *, diagnostics=False):
     return result
 
 
+def percentile(values, proportion):
+    return sorted(values)[ceil(len(values) * proportion) - 1] if values else None
+
+
 def summarize(results):
     exploitable = [row for row in results if "execution" not in row]
     totals = {
@@ -729,9 +767,13 @@ def summarize(results):
     return {
         "reussis": sum(row["reussi"] for row in results), "cas": len(results),
         "latence_mediane_s": statistics.median(row["duree_s"] for row in exploitable) if exploitable else None,
+        "latence_p95_s": percentile([row["duree_s"] for row in exploitable], .95),
         "appels_mcp_medians": statistics.median(row["appels_mcp"] for row in exploitable) if exploitable else None,
+        "appels_mcp_p90": percentile([row["appels_mcp"] for row in exploitable], .90),
         "tours_exploitables": len(exploitable), "tours_indisponibles": len(results) - len(exploitable),
         "motifs_execution": dict(sorted(Counter(row["motif_execution"] for row in results if "execution" in row).items())),
+        "parcours_client": dict(sorted(Counter(row["parcours"] for row in exploitable if "parcours" in row).items())),
+        "restitutions_modifiees": sum(row.get("restitution_modifiee", False) for row in exploitable),
         **totals,
         "precision_citations": (citations - totals["citations_sans_reference"]) / citations if citations else None,
     }
@@ -752,6 +794,8 @@ def main():
     mode.add_argument("--sonde-seule", action="store_true",
                       help="interroger directement le MCP local sans appel au modèle")
     parser.add_argument("--cas", action="append")
+    parser.add_argument("--client-base", action="store_true", help="choix des outils par le modèle, sans préappel, chemin déterministe ni réécriture")
+    parser.add_argument("--traces-brutes", type=Path, help="nouveau dossier hors dépôt pour les sorties du jeu annoté")
     parser.add_argument("--parallele", type=int, choices=(1, 2), default=1,
                         help="nombre de tours simultanés, sur le serveur local seulement")
     args = parser.parse_args()
@@ -762,6 +806,8 @@ def main():
         parser.error("Sur le service public, les questions sont posées une à une.")
     if (args.diagnostic or args.sonde_seule or args.fichier) and not loopback:
         parser.error("Le diagnostic et les jeux personnalisés sont réservés au serveur de recette local.")
+    if (args.client_base or args.traces_brutes) and (not loopback or args.sonde_seule):
+        parser.error("Le client sans guidage et les traces brutes sont réservés aux essais locaux du modèle.")
     revisions = (args.revision, args.revision_service)
     if any(not re.fullmatch(r"[0-9a-f]{40}", rev) for rev in revisions):
         parser.error("Les deux révisions doivent être des commits complets.")
@@ -782,6 +828,14 @@ def main():
     if set(args.cas or ()) - {case["id"] for case in cases}:
         parser.error("Identifiant absent du jeu sélectionné.")
     selected = [case for case in cases if not args.cas or case["id"] in args.cas]
+    trace_directory = None
+    if args.traces_brutes:
+        trace_directory = args.traces_brutes.resolve()
+        if trace_directory.is_relative_to(ROOT) and not trace_directory.is_relative_to(ROOT / "artifacts"):
+            parser.error("Les traces brutes doivent rester hors des fichiers versionnés.")
+        if any(not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,100}", case["id"]) for case in selected):
+            parser.error("Un identifiant de cas ne convient pas à un nom d’artefact.")
+        trace_directory.mkdir(mode=0o700, parents=True, exist_ok=False)
     header = {
         "site": revisions[0], "service": revisions[1],
         "jeu": args.jeu, "jeu_sha256": hashlib.sha256(raw).hexdigest(),
@@ -797,6 +851,7 @@ def main():
         cli = subprocess.check_output(["codex", "--version"], env=env, text=True,
                                       stderr=subprocess.DEVNULL, timeout=12).strip()
         header.update(cli=cli, modele=args.modele, parallele=args.parallele, delai_tour_s=TURN_TIMEOUT)
+        header["client"] = "modele_seul" if args.client_base else "specialise"
     if args.jeu == "regression":
         header["references_sha256"] = hashlib.sha256((FIXTURES / "questions-documentaires.json").read_bytes()).hexdigest()
     if args.diagnostic or args.sonde_seule:
@@ -817,7 +872,8 @@ def main():
     results = []
     if not invalid:
         def run(case):
-            return evaluate(case, args.modele, env, args.url, revisions, diagnostics=args.diagnostic)
+            return evaluate(case, args.modele, env, args.url, revisions, diagnostics=args.diagnostic,
+                            base_client=args.client_base, trace_directory=trace_directory)
 
         def collect(evaluated):
             for result in evaluated:

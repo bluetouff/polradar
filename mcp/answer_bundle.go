@@ -25,6 +25,7 @@ type answerPart struct {
 	Explanation     string                          `json:"explication"`
 	Coverage        answerCoverage                  `json:"couverture"`
 	Absence         *answerAbsence                  `json:"absence,omitempty"`
+	Leads           []answerLink                    `json:"pistes,omitempty" jsonschema:"Documents connexes qui n’étayent pas ce volet."`
 	Items           []int                           `json:"indicesResultats" jsonschema:"Indices à partir de zéro dans resultats."`
 	People          []answerPartWho                 `json:"candidatures,omitempty"`
 }
@@ -159,7 +160,8 @@ func (c *snapshot) answerBundle(question string) (documentaryAnswer, bool, error
 
 func (a *documentaryAnswer) finishBundle() {
 	a.finish(len(a.Results), "Chaque volet cite les pièces qu’il a retrouvées. Un rapprochement ne change ni l’objet d’un scrutin ni l’attribution d’une proposition.")
-	if slices.ContainsFunc(a.Parts, func(part answerPart) bool { return part.State != "documente" }) {
+	if slices.ContainsFunc(a.Parts, func(part answerPart) bool { return part.State != "documente" }) &&
+		(len(a.Results) != 0 || slices.ContainsFunc(a.Parts, func(part answerPart) bool { return part.State != "sans-resultat" })) {
 		a.describe("partiel", "volets_incomplets", "Certains volets demandent une précision ou une pièce supplémentaire. Consultez leur état séparément.")
 	}
 }
@@ -167,7 +169,7 @@ func (a *documentaryAnswer) finishBundle() {
 func (a *documentaryAnswer) appendBundlePart(clause bundleClause, result documentaryAnswer) {
 	part := answerPart{
 		Kind: clause.kind, State: result.State, Reason: result.Reason, Explanation: result.Explanation,
-		Coverage: result.Coverage, Absence: result.Absence, Items: []int{},
+		Coverage: result.Coverage, Absence: result.Absence, Leads: result.Leads, Items: []int{},
 	}
 	for _, item := range result.Results {
 		if len(a.Results) == answerBundleItems {

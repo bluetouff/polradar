@@ -331,6 +331,9 @@ func (c *snapshot) answerProposals(result *documentaryAnswer, question, topic st
 	if err := c.answerMatchedProposals(result, args); err != nil {
 		return err
 	}
+	if result.qualifyProgrammeClaims(question, topic) {
+		return nil
+	}
 	if person.ID == "" || result.State != "sans-resultat" {
 		return nil
 	}

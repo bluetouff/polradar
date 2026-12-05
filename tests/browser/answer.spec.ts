@@ -63,7 +63,9 @@ test('la recherche rend le dossier et la source du statut accessibles directemen
   await page.goto('/recherche/');
   const query = page.getByRole('searchbox');
   await query.fill(question);
-  await query.press('Enter');
+  await page
+    .getByRole('button', { name: 'Obtenir une réponse sourcée' })
+    .click();
   const answer = page.locator('#answer-panel');
   await expect(
     answer.getByRole('heading', { name: 'Teddy Riner' }),
@@ -178,14 +180,16 @@ test('la demande explicite conserve le lien versionné et le passage vérifiable
     name: 'Que voulez-vous comprendre ?',
   });
   await homeQuery.fill(education);
-  await homeQuery.press('Enter');
+  await page
+    .getByRole('button', { name: 'Obtenir une réponse sourcée' })
+    .click();
   await expect(page).toHaveURL(/\/recherche\/$/);
   await expect(
     page.getByRole('searchbox', { name: 'Rechercher dans Polradar' }),
   ).toHaveValue(education);
   await expect(
     page.getByText(
-      'Une question complète est envoyée à Polradar quand vous la validez.',
+      'La recherche dans le catalogue reste dans votre navigateur.',
     ),
   ).toBeVisible();
   await expect(
@@ -426,7 +430,9 @@ test('la recherche garde le catalogue et la saisie quand le service documentaire
   );
   await input.fill('Que proposent les candidats sur les retraites ?');
   expect(questions).toBe(0);
-  await input.press('Enter');
+  await page
+    .getByRole('button', { name: 'Obtenir une réponse sourcée' })
+    .click();
   await expect(
     page.getByRole('heading', { name: 'Réponse documentaire indisponible' }),
   ).toBeFocused();
@@ -438,6 +444,144 @@ test('la recherche garde le catalogue et la saisie quand le service documentaire
   await expect(input).toHaveValue('Philippe');
   await expect(page.locator('#answer-panel')).toBeHidden();
   expect(questions).toBe(2);
+});
+
+test('la touche Entrée dans le catalogue conserve une question dans le navigateur', async ({
+  page,
+}) => {
+  let posts = 0;
+  await page.route('**/api/v1/reponse', (route) => {
+    posts++;
+    return route.fulfill({ status: 503, json: {} });
+  });
+  await page.goto('/recherche/');
+  const search = page.getByRole('searchbox');
+  await search.fill('Que proposent les candidats sur les retraites ?');
+  await search.press('Enter');
+  await expect(page.locator('#search-results')).toContainText(/retraites/i);
+  await expect(page.locator('#resultats')).toBeFocused();
+  expect(posts).toBe(0);
+  await expect(page.locator('#answer-panel')).toBeHidden();
+});
+
+test('les pistes ne sont pas des preuves, y compris avec le service précédent', async ({
+  page,
+}) => {
+  const url = '/questions/retraites-conditions-depart/';
+  for (const legacy of [true, false]) {
+    const handler = (route: import('@playwright/test').Route) =>
+      route.fulfill({
+        json: {
+          donnees: {
+            etat: legacy ? 'partiel' : 'sans-resultat',
+            motif: 'pieces_connexes',
+            explication:
+              'Je n’ai trouvé aucun élément qui établit cette demande dans le corpus.',
+            resultats: legacy ? [{ titre: 'Dossier retraites', url }] : [],
+            pistes: legacy
+              ? undefined
+              : [{ libelle: 'Dossier retraites', url }],
+          },
+        },
+      });
+    await page.route('**/api/v1/reponse', handler);
+    await page.goto('/recherche/');
+    await page
+      .getByRole('searchbox')
+      .fill('Qui propose la retraite à 80 ans ?');
+    await page
+      .getByRole('button', { name: 'Obtenir une réponse sourcée' })
+      .click();
+    await expect(page.locator('#answer-panel')).toHaveAttribute(
+      'data-state',
+      'sans-resultat',
+    );
+    await expect(page.locator('#answer-results li')).toHaveCount(0);
+    const related = page.getByRole('region', {
+      name: 'Pistes de consultation',
+    });
+    await expect(
+      related.getByRole('link', { name: 'Dossier retraites' }),
+    ).toHaveAttribute('href', url);
+    await page.unroute('**/api/v1/reponse', handler);
+  }
+});
+
+test('la réponse composée garde séparés le passage étayé et le volet vide', async ({
+  page,
+}) => {
+  const documented = 'Durée légale du travail';
+  await page.route('**/api/v1/reponse', (route) =>
+    route.fulfill({
+      json: {
+        donnees: {
+          etat: 'partiel',
+          intention: 'dossier',
+          explication: 'Consultez les deux volets.',
+          resultats: [{ titre: documented, url: '/economie/simulateurs/' }],
+          volets: [
+            {
+              etat: 'documente',
+              explication: 'Durée du travail documentée.',
+              indicesResultats: [0],
+            },
+            {
+              etat: 'sans-resultat',
+              explication:
+                'Montant non établi dans le corpus. <em>Note de lecture</em>',
+              indicesResultats: [],
+            },
+          ],
+        },
+      },
+    }),
+  );
+  await page.goto('/recherche/');
+  await page
+    .getByRole('searchbox')
+    .fill('Quelle est la durée légale ? Quel montant est prévu ?');
+  await page
+    .getByRole('button', { name: 'Obtenir une réponse sourcée' })
+    .click();
+  const parts = page.getByRole('region', { name: 'Volets de la demande' });
+  await expect(
+    parts.getByText('Montant non établi dans le corpus.'),
+  ).toBeVisible();
+  await expect(parts.getByText('<em>Note de lecture</em>')).toBeVisible();
+  await expect(parts.locator('em')).toHaveCount(0);
+  await parts.getByRole('link', { name: documented }).click();
+  await expect(page.locator('#answer-result-0')).toBeFocused();
+  await expect(page).toHaveURL('/recherche/');
+});
+
+test('une demande annulée restitue le focus et garde le catalogue utilisable', async ({
+  page,
+}) => {
+  let release!: () => void;
+  const waiting = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route('**/api/v1/reponse', async (route) => {
+    await waiting;
+    await route.abort();
+  });
+  await page.goto('/recherche/');
+  const search = page.getByRole('searchbox');
+  try {
+    await search.fill('Que proposent les candidats sur les retraites ?');
+    await page
+      .getByRole('button', { name: 'Obtenir une réponse sourcée' })
+      .click();
+    await page.getByRole('button', { name: 'Annuler la demande' }).click();
+    await expect(search).toBeFocused();
+    await expect(page.locator('#answer-progress')).toHaveText(
+      'Demande annulée.',
+    );
+    await expect(page.locator('#answer-panel')).toBeHidden();
+    await expect(page.locator('#search-results')).toContainText(/retraites/i);
+  } finally {
+    release();
+  }
 });
 
 test('les liens du catalogue gardent le parcours utilisable sans JavaScript', async ({
@@ -501,6 +645,10 @@ test('un exemple demande une réponse en un seul geste et garde le catalogue acc
   await example.focus();
   await example.press('Enter');
   await expect(query).toHaveValue(question);
+  expect(posted).toEqual([]);
+  await page
+    .getByRole('button', { name: 'Obtenir une réponse sourcée' })
+    .click();
   await expect(
     page.getByRole('heading', { name: 'Retraites dans les programmes' }),
   ).toBeFocused();
@@ -567,7 +715,9 @@ test('la preuve d’une date ouvre la source associée sans réinitialiser la re
   await page.goto('/recherche/');
   const input = page.getByRole('searchbox');
   await input.fill(question);
-  await input.press('Enter');
+  await page
+    .getByRole('button', { name: 'Obtenir une réponse sourcée' })
+    .click();
   const panel = page.locator('#answer-panel');
   await expect(panel.locator('time[datetime="2026-12-11"]')).toHaveText(
     '11 décembre 2026',

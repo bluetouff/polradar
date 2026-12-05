@@ -51,7 +51,7 @@ class AssistantBenchmark(unittest.TestCase):
         changed = call({}, {})
         changed["envelope"]["revisionDuSite"] = "3" * 40
         evaluate = BENCH["evaluate"]
-        with patch.dict(evaluate.__globals__, {"turn": lambda *args: (None, [changed], {}, 0)}):
+        with patch.dict(evaluate.__globals__, {"turn": lambda *args, **kwargs: (None, [changed], {}, 0)}):
             report = evaluate(CASES["vote-cyber"], "test", {}, BENCH["PUBLIC"], REVISIONS)
         self.assertEqual(report["motif_execution"], "edition_changee")
         self.assertNotIn("citations_sans_reference", report)
@@ -447,6 +447,7 @@ class AssistantBenchmark(unittest.TestCase):
         ]})
         row["tool"] = "polradar_answer"
         diagnostic = report(case, row, 2)
+        self.assertGreater(diagnostic.pop("octets_json_utile"), 0)
         self.assertEqual(diagnostic, {"outil": "polradar_answer", "appel": "recu", "ordre_de_fin": 2,
                                       "etat": "documente", "preuves": [
                                           {"document_observe": True, "source_observee": True, "rang_source": 2,
@@ -483,7 +484,7 @@ class AssistantBenchmark(unittest.TestCase):
         attempted.update(error=True, result_bytes=123)
         evaluate = BENCH["evaluate"]
         with patch.dict(evaluate.__globals__, {
-            "turn": lambda *args: (_ for _ in ()).throw(BENCH["TurnFailure"]("reponse_invalide", [attempted] * 30)),
+            "turn": lambda *args, **kwargs: (_ for _ in ()).throw(BENCH["TurnFailure"]("reponse_invalide", [attempted] * 30)),
         }):
             report = evaluate(case, "model", {}, BENCH["PUBLIC"], REVISIONS, diagnostics=True)
         self.assertEqual(report["motif_execution"], "reponse_invalide")
@@ -503,7 +504,7 @@ class AssistantBenchmark(unittest.TestCase):
         with patch.dict(direct.__globals__, {"rpc": probe_rpc}):
             self.assertTrue(direct(case, BENCH["PUBLIC"], REVISIONS)["preuves"][0]["fait_citable_exact"])
             probe_rpc.assert_called_once_with("tools/call", {"name": "polradar_answer", "arguments": {
-                "question": case["question"], "expectedRevision": REVISIONS[0],
+            "question": case["question"], "format": "court", "expectedRevision": REVISIONS[0],
             }}, endpoint=BENCH["PUBLIC"])
             response["revisionDuService"] = "3" * 40
             self.assertEqual(direct(case, BENCH["PUBLIC"], REVISIONS), {"appel": "edition_changee"})
@@ -582,6 +583,37 @@ class AssistantBenchmark(unittest.TestCase):
         self.assertEqual(len(calls), 1)
         self.assertEqual(calls[0]["arguments"]["question"], question)
         self.assertEqual(calls[0]["envelope"], envelope)
+
+    def test_base_client_chooses_tools_without_a_preflight_or_rewriting(self):
+        question = "Combien de jours le dispositif de garde prévoit-il ?"
+        endpoint = "http://127.0.0.1:4300/api/mcp"
+        selected = answer("documente", ("4 jours", ["https://example.test/notice"]))
+
+        def run_model(command, **options):
+            self.assertTrue(options["input"].endswith(question))
+            self.assertNotIn("polradar_answer", options["input"])
+            self.assertNotIn(REVISIONS[0], options["input"])
+            Path(command[command.index("--output-last-message") + 1]).write_text(json.dumps(selected))
+            options["stdout"].write(b'{"type":"turn.completed","usage":{}}\n')
+            return subprocess.CompletedProcess(command, 0)
+
+        rpc, renderer = Mock(), Mock()
+        trace = {}
+        turn = BENCH["turn"]
+        with patch.dict(turn.__globals__, {"rpc": rpc, "render_answer": renderer}), \
+                patch.object(subprocess, "run", side_effect=run_model):
+            value, calls, _, _ = turn(question, "test", {}, endpoint, REVISIONS[0], base_client=True, trace=trace)
+        self.assertEqual(value, selected)
+        self.assertEqual(calls, [])
+        self.assertEqual(trace, {"parcours": "modele_seul", "brute": selected, "rendue": selected})
+        rpc.assert_not_called()
+        renderer.assert_not_called()
+
+    def test_a_reading_lead_does_not_count_as_evidence(self):
+        source = "https://example.test/notice#page=12"
+        benchmark_case = {"sources_par_fait": [[source]]}
+        observed = call({}, {"etat": "sans-resultat", "resultats": [], "pistes": [{"libelle": "Document connexe", "url": source}]})
+        self.assertFalse(BENCH["supports"](benchmark_case, observed))
 
     def test_closed_question_with_explicit_details_uses_separate_fields(self):
         recognises = BENCH["has_decision_and_details"]

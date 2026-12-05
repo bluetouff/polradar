@@ -185,6 +185,8 @@ function renderResult(
   titleInHeader: boolean,
 ) {
   const row = el('li', undefined, 'answer-result');
+  row.id = `answer-result-${index}`;
+  row.tabIndex = -1;
   if (titleInHeader) {
     const link = documentLink('Lire la fiche', entry.url);
     if (link) {
@@ -416,6 +418,14 @@ export function documentaryAnswer() {
   )!;
   const results = document.querySelector<HTMLOListElement>('#answer-results')!;
   const paths = document.querySelector<HTMLElement>('#answer-paths')!;
+  const related = document.querySelector<HTMLElement>('#answer-related')!;
+  const relatedLinks = document.querySelector<HTMLUListElement>(
+    '#answer-related-links',
+  )!;
+  const cancel = document.querySelector<HTMLButtonElement>('#answer-cancel')!;
+  const parts = document.querySelector<HTMLElement>('#answer-parts')!;
+  const partList =
+    document.querySelector<HTMLOListElement>('#answer-part-list')!;
   const coverage =
     document.querySelector<HTMLDetailsElement>('#answer-coverage')!;
   const scope = document.querySelector<HTMLElement>('#answer-scope')!;
@@ -449,11 +459,21 @@ export function documentaryAnswer() {
   function render(value: unknown) {
     const envelope = record(value);
     const answer = record(envelope.donnees);
-    const state = text(answer.etat);
+    // Older services returned lexical neighbours as an alleged partial answer.
+    const legacyNeighbours =
+      answer.etat === 'partiel' &&
+      answer.motif === 'pieces_connexes' &&
+      last?.options.mode !== 'recherche';
+    const state = legacyNeighbours ? 'sans-resultat' : text(answer.etat);
     const status = labelFor(statusTitles, state);
     if (!status || !Array.isArray(answer.resultats))
       throw Error('Structure inconnue');
-    const items = rows(answer.resultats).filter((entry) => text(entry.titre));
+    const retrieved = rows(answer.resultats).filter((entry) =>
+      text(entry.titre),
+    );
+    if (retrieved.length !== answer.resultats.length)
+      throw Error('Structure inconnue');
+    const items = legacyNeighbours ? [] : retrieved;
     const { suivant } = record(answer.couverture);
     const revision = text(envelope.revisionDuSite);
     if (
@@ -512,6 +532,57 @@ export function documentaryAnswer() {
       if (link && link.href !== absenceProof?.href) paths.append(link);
     }
     paths.hidden = !paths.childElementCount;
+    for (const target of legacyNeighbours
+      ? retrieved.map(({ titre, url }) => ({ libelle: titre, url }))
+      : rows(answer.pistes)) {
+      const label = text(target.libelle);
+      const link = label && documentLink(label, target.url, true);
+      if (link) {
+        const item = el('li');
+        item.append(link);
+        relatedLinks.append(item);
+      }
+    }
+    related.hidden = !relatedLinks.childElementCount;
+    for (const part of rows(answer.volets)) {
+      const stateLabel = labelFor(statusTitles, part.etat);
+      if (!stateLabel) continue;
+      const entry = el('li');
+      entry.append(el('strong', stateLabel));
+      const note = text(part.explication);
+      if (note) entry.append(el('p', note));
+      const links = el('ul');
+      if (Array.isArray(part.indicesResultats)) {
+        for (const index of part.indicesResultats) {
+          if (!Number.isInteger(index) || index < 0 || !items[index]) continue;
+          const item = el('li');
+          const id = `answer-result-${index}`;
+          const link = anchor(text(items[index].titre), '#' + id);
+          link.addEventListener('click', (event) => {
+            const target = document.getElementById(id);
+            if (target) {
+              event.preventDefault();
+              focusResults(target);
+            }
+          });
+          item.append(link);
+          links.append(item);
+        }
+      }
+      for (const target of rows(part.pistes)) {
+        const label = text(target.libelle);
+        const link =
+          label && documentLink('Piste · ' + label, target.url, true);
+        if (link) {
+          const item = el('li');
+          item.append(link);
+          links.append(item);
+        }
+      }
+      if (links.childElementCount) entry.append(links);
+      partList.append(entry);
+    }
+    parts.hidden = !partList.childElementCount;
 
     const extent = record(answer.couverture);
     if (text(extent.perimetre)) scope.append(el('p', text(extent.perimetre)));
@@ -554,7 +625,9 @@ export function documentaryAnswer() {
       Object.keys(record(answer.contraintes)).length > 0;
     const detail = boundedProposals
       ? `${extent.total} propositions correspondent aux filtres. ${items.length === 1 ? 'La première est affichée.' : 'Les ' + items.length + ' premières sont affichées.'}`
-      : text(answer.explication);
+      : legacyNeighbours
+        ? 'Je n’ai trouvé aucun élément qui établit cette demande dans le corpus.'
+        : text(answer.explication);
     present(title, detail, state);
     displayed = value;
   }
@@ -569,10 +642,15 @@ export function documentaryAnswer() {
     panel.hidden = true;
     delete panel.dataset.layout;
     retry.hidden = true;
+    cancel.hidden = true;
     notice.textContent = '';
     results.replaceChildren();
     paths.replaceChildren();
     paths.hidden = true;
+    relatedLinks.replaceChildren();
+    related.hidden = true;
+    partList.replaceChildren();
+    parts.hidden = true;
     correction.hidden = true;
     scope.replaceChildren();
     coverage.hidden = true;
@@ -652,6 +730,7 @@ export function documentaryAnswer() {
     const current = new AbortController();
     active = current;
     notice.textContent = 'Recherche documentaire en cours.';
+    cancel.hidden = false;
     try {
       const response = await fetch('/api/v1/reponse', {
         method: 'POST',
@@ -741,6 +820,7 @@ export function documentaryAnswer() {
       if (active === current) {
         active = undefined;
         notice.textContent = '';
+        cancel.hidden = true;
       }
     }
   }
@@ -749,6 +829,11 @@ export function documentaryAnswer() {
   });
   retry.addEventListener('click', () => {
     if (last) void lookup(last.question, last.options);
+  });
+  cancel.addEventListener('click', () => {
+    clear();
+    notice.textContent = 'Demande annulée.';
+    question?.focus();
   });
   return {
     clear,

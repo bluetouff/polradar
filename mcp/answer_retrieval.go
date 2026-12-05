@@ -701,6 +701,11 @@ func (c *snapshot) recoverDocumentaryPiecesContext(ctx context.Context, result *
 			queries[i].collection = "verifications"
 		}
 	}
+	// An explicitly identified notice and a selected, sourced field can answer
+	// a request. Keep this selector distinct from lexical retrieval.
+	if c.recoverExactPollFields(result, queries) {
+		return nil
+	}
 	items, err := c.retrieval.findContext(ctx, c, queries)
 	if err != nil {
 		return err
@@ -712,8 +717,6 @@ func (c *snapshot) recoverDocumentaryPiecesContext(ctx context.Context, result *
 		var passages []answerItem
 		for _, item := range items {
 			if item.Person == people[0].ID && item.Version != "" && item.Status != "archive" && len(item.Sources) > 0 {
-				ref := item.Sources[0]
-				result.Links = append(result.Links, answerLink{"Passage connexe · " + item.Title, ref.URL})
 				if p, ok := c.programmeDurationPassage(item, people[0], topic); ok {
 					// Return the sourced passage without carrying unrelated figures
 					// from the fiche into the answer to a precise question.
@@ -721,10 +724,11 @@ func (c *snapshot) recoverDocumentaryPiecesContext(ctx context.Context, result *
 					item.Facts, item.Passage, item.Passages = []answerFact{}, &p, nil
 					mergePassages(&item, previous)
 					passages = append(passages, item)
+				} else {
+					result.addRelatedDocument(item, topic)
 				}
 			}
 		}
-		result.Links = uniqueAnswerEntries(result.Links)
 		if len(passages) > 0 {
 			result.Results = passages
 			result.finish(len(passages), "")
@@ -735,8 +739,57 @@ func (c *snapshot) recoverDocumentaryPiecesContext(ctx context.Context, result *
 		}
 		return nil
 	}
-	*result = newDocumentaryAnswer("recherche")
-	result.Results = items
-	result.describe("partiel", "pieces_connexes", "Ces pièces portent sur les sujets retrouvés. Vérifiez la portée et les conditions de chacune avant d’en tirer une réponse.")
+	for _, item := range items {
+		if result.State != "ambigu" && exactDocumentSubject(item, question, topic) {
+			// Confirm the subject of the document without promoting any
+			// neighbouring figure selected by the lexical index.
+			item.Facts = []answerFact{}
+			result.Results = append(result.Results, item)
+		} else {
+			result.addRelatedDocument(item, topic)
+		}
+	}
+	if len(result.Results) > 0 {
+		result.finish(len(result.Results), "Les fiches citées documentent le sujet identifié et indiquent leur source.")
+	}
 	return nil
+}
+
+func (c *snapshot) recoverExactPollFields(result *documentaryAnswer, queries []retrievalQuery) bool {
+	if c.pollNotices == nil {
+		return false
+	}
+	var found []answerItem
+	requests, supported := 0, 0
+	for i, query := range queries {
+		if len(queries) > 1 && i == len(queries)-1 {
+			// The last element repeats the entire question. It cannot
+			// replace a missing field from a distinct clause.
+			break
+		}
+		requests++
+		items, _ := c.retrievePollNoticePieces(query.question, query)
+		if len(items) == 0 {
+			continue
+		}
+		supported++
+		for _, item := range items {
+			at := slices.IndexFunc(found, func(row answerItem) bool { return row.passageDocument() == item.passageDocument() })
+			if at >= 0 {
+				mergeRetrievedFacts(&found[at], item)
+			} else if len(found) < answerLimit {
+				found = append(found, item)
+			}
+		}
+	}
+	if len(found) == 0 {
+		return false
+	}
+	*result = newDocumentaryAnswer("sondage")
+	result.Results = found
+	result.finish(len(found), "Les champs retrouvés sont rattachés à la notice et à la page indiquées.")
+	if supported < requests {
+		result.describe("partiel", "champs_non_documentes", "Les notices citées étayent les champs affichés. Les autres précisions demandées restent à documenter.")
+	}
+	return true
 }

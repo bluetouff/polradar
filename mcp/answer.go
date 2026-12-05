@@ -124,6 +124,7 @@ type documentaryAnswer struct {
 	Coverage        answerCoverage                  `json:"couverture"`
 	Results         []answerItem                    `json:"resultats"`
 	Links           []answerLink                    `json:"liens"`
+	Leads           []answerLink                    `json:"pistes,omitempty" jsonschema:"Documents connexes à consulter. Ils n’étayent pas la demande et ne doivent pas être cités comme preuves."`
 	Parts           []answerPart                    `json:"volets,omitempty"`
 	specificScope   bool
 	Constraints     *answerConstraints `json:"contraintes,omitempty"`
@@ -169,7 +170,7 @@ func (a *documentaryAnswer) describe(state, reason, text string) {
 func (a *documentaryAnswer) finish(total int, explanation string) {
 	a.Coverage.Total = &total
 	if total == 0 {
-		a.describe("sans-resultat", "aucune_correspondance", "Aucun passage correspondant n’a été retrouvé dans ce périmètre.")
+		a.describe("sans-resultat", "aucune_correspondance", "Aucun élément retrouvé dans le périmètre de cette édition n’établit la demande.")
 		return
 	}
 	a.describe("documente", "", explanation)
@@ -249,9 +250,9 @@ func answerDates(question string) []string {
 	return dates
 }
 
-func (c *snapshot) answerCandidates(text string) ([]candidate, string) {
+func (c *snapshot) answerCandidateMatches(text string) (selected, shared []candidate, topic string) {
 	// A full name takes precedence over the other names that intersect it.
-	selected := []candidate{}
+	selected = []candidate{}
 	search := " " + text + " "
 	for _, person := range c.Candidates {
 		full := normalize(person.Name)
@@ -261,21 +262,28 @@ func (c *snapshot) answerCandidates(text string) ([]candidate, string) {
 		selected = append(selected, person)
 		search = strings.ReplaceAll(search, " "+full+" ", " ")
 	}
+	counts := map[string]int{}
 	for _, person := range c.Candidates {
+		for _, alias := range answerCandidateAliases(person) {
+			if answerHas(search, alias) {
+				counts[alias]++
+			}
+		}
+	}
+	for _, person := range c.Candidates {
+		aliases := answerCandidateAliases(person)
+		if slices.ContainsFunc(aliases, func(alias string) bool { return counts[alias] > 1 }) {
+			shared = append(shared, person)
+		}
 		if slices.ContainsFunc(selected, func(entry candidate) bool { return entry.ID == person.ID }) {
 			continue
 		}
-		surname := ""
-		if _, after, ok := strings.Cut(person.Name, " "); ok {
-			surname = normalize(after)
-		}
-		id := normalize(person.ID)
-		if !answerHas(search, surname, id) {
+		if !slices.ContainsFunc(aliases, func(alias string) bool { return counts[alias] == 1 }) {
 			continue
 		}
 		selected = append(selected, person)
-		for _, alias := range []string{surname, id} {
-			if alias != "" {
+		for _, alias := range aliases {
+			if counts[alias] == 1 {
 				search = strings.ReplaceAll(search, " "+alias+" ", " ")
 			}
 		}
@@ -284,7 +292,17 @@ func (c *snapshot) answerCandidates(text string) ([]candidate, string) {
 	sort.SliceStable(selected, func(i, j int) bool {
 		return answerNamePosition(text, selected[i]) < answerNamePosition(text, selected[j])
 	})
-	return selected, strings.Join(strings.Fields(search), " ")
+	return selected, shared, strings.Join(strings.Fields(search), " ")
+}
+
+func answerCandidateAliases(person candidate) []string {
+	_, surname, _ := strings.Cut(person.Name, " ")
+	return uniqueAnswerEntries([]string{normalize(surname), normalize(person.ID)})
+}
+
+func (c *snapshot) answerCandidates(text string) ([]candidate, string) {
+	selected, _, topic := c.answerCandidateMatches(text)
+	return selected, topic
 }
 
 func answerNamePosition(text string, person candidate) int {
@@ -438,13 +456,22 @@ func (c *snapshot) answerQuestionContext(ctx context.Context, a answerArgs, offs
 		}
 		return c.finalizeScopedAnswer(result, a.Format)
 	}
+	text := normalize(a.Question)
+	people, homonyms, topic := c.answerCandidateMatches(text)
+	if len(homonyms) > 0 {
+		result := newDocumentaryAnswer("candidature")
+		result.describe("ambigu", "candidature_a_preciser", "Plusieurs candidatures portent ce nom. Précisez le prénom pour consulter le bon dossier.")
+		for _, person := range homonyms[:min(len(homonyms), answerLimit)] {
+			result.Links = append(result.Links, answerLink{person.Name, site + "/candidats/" + person.ID + "/"})
+		}
+		return c.finalizeScopedAnswer(result, a.Format)
+	}
 	if result, handled, err := c.scopedProgrammeParts(ctx, a); handled || err != nil {
 		if err != nil {
 			return nil, false, err
 		}
 		return c.finalizeScopedAnswer(result, a.Format)
 	}
-	text := normalize(a.Question)
 	if result, handled := c.answerDocumentDivergences(a, text); handled {
 		return finalizeAnswer(result, a.Format)
 	}
@@ -490,7 +517,6 @@ func (c *snapshot) answerQuestionContext(ctx context.Context, a answerArgs, offs
 			return c.finalizeScopedAnswer(result, a.Format)
 		}
 	}
-	people, topic := c.answerCandidates(text)
 	ballot := strings.ToUpper(answerBallot.FindString(a.Question))
 	intentText := text
 	for _, id := range answerID.FindAllString(strings.ToLower(a.Question), -1) {

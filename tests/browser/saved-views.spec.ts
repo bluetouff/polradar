@@ -20,11 +20,11 @@ test('une recherche est retrouvée avec ses filtres, et peut être retirée', as
   await expect(page.locator('#search-results')).toContainText('CSG');
   const save = page.getByRole('button', { name: 'Enregistrer la recherche' });
   await save.click();
-  await expect(page.locator('#search-count')).toContainText(
+  await expect(page.locator('#search-action-status')).toContainText(
     'enregistrée dans Mon suivi',
   );
   await save.click();
-  await expect(page.locator('#search-count')).toContainText(
+  await expect(page.locator('#search-action-status')).toContainText(
     'déjà dans Mon suivi',
   );
   await page
@@ -64,6 +64,7 @@ test('une comparaison privée conserve la question et les choix puis s’efface 
   await followed.click();
   await expect(followed).toHaveAttribute('aria-pressed', 'true');
   await page.goto('/comparer/');
+  await page.locator('#compare-advanced summary').press('Enter');
   await page.locator('#compare-theme').selectOption('fiscalite');
   await page.locator('#compare-archives').check();
   await page.locator('#compare-third').check();
@@ -178,7 +179,7 @@ test('un stockage indisponible produit un état explicite sans fausse confirmati
   await page.goto('/recherche/');
   await page.getByRole('searchbox').fill('retraites');
   await page.getByRole('button', { name: 'Enregistrer la recherche' }).click();
-  await expect(page.locator('#search-count')).toContainText(
+  await expect(page.locator('#search-action-status')).toContainText(
     'n’a pas été enregistrée',
   );
   expect(

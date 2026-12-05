@@ -9,6 +9,7 @@ import PagedResults from '../components/PagedResults.astro';
 import Pager from '../components/Pager.astro';
 import SearchResultCards from '../components/SearchResultCards.astro';
 import AnswerResults from '../components/AnswerResults.astro';
+import SearchQuery from '../components/SearchQuery.astro';
 import { pageRange } from '../lib/pagination';
 interface Props {
   page?: number;
@@ -54,29 +55,14 @@ const recent = current
     <p>Candidats, propositions, lois, scrutins et chiffres publics.</p>
   </header>
   <form inert id="search-form" class="search-workbench" role="search">
-    <label class="query-caption" for="search-query">
-      Rechercher dans Polradar
-    </label>
-    <div class="query-line">
-      <input
-        id="search-query"
-        maxlength="200"
-        type="search"
-        name="q"
-        placeholder="Ex. âge légal de départ"
-        autocomplete="off"
-        aria-describedby="search-privacy"
-      />
-      <button class="button primary" type="submit">
-        <Icon name="search" /> Rechercher
-      </button>
-    </div>
-    <p id="search-privacy" class="muted">
-      Une question complète est envoyée à Polradar quand vous la validez.
-    </p>
-    <button id="search-passages" type="submit" class="button small">
-      Chercher ces mots dans les textes sur Polradar
-    </button>
+    <SearchQuery
+      id="search-query"
+      label="Rechercher dans Polradar"
+      titles={[
+        ...examples.map(({ question }) => question),
+        ...recent.map(({ title }) => title),
+      ]}
+    />
     <details class="reader-options" id="search-options">
       <summary>Filtrer par candidat, thème, type ou année</summary>
       <div class="facet-filters">
@@ -127,6 +113,14 @@ const recent = current
           Réinitialiser
         </button>
       </div>
+      <button
+        id="search-passages"
+        type="submit"
+        class="button small"
+        data-search-intent="passages"
+      >
+        Chercher les passages sur le serveur
+      </button>
     </details>
     <ul id="search-active-filters" aria-label="Filtres actifs" hidden></ul>
     <button id="search-forget" class="button small" type="button" hidden>
@@ -269,6 +263,7 @@ const recent = current
       </button>
     </div>
   </div>
+  <p id="search-action-status" class="results-meta" role="status"></p>
   <nav
     id="search-types"
     class="search-links search-types"
@@ -311,31 +306,6 @@ const recent = current
   .facet-filters > .candidate-filter {
     flex-basis: 15rem;
   }
-  .query-caption {
-    display: block;
-    margin-bottom: 0.35rem;
-    font-size: 0.9rem;
-    font-weight: 650;
-  }
-  .query-line input {
-    flex: 1;
-    min-inline-size: 0;
-    min-height: 3rem;
-    font: 1rem var(--sans);
-    background: var(--sheet);
-  }
-  .query-line button {
-    min-height: 3rem;
-    gap: 0.45rem;
-  }
-  .query-line button :global(.icon) {
-    width: 1rem;
-    height: 1rem;
-  }
-  #search-privacy {
-    margin-block: 0.45rem 0.8rem;
-    font-size: 0.85rem;
-  }
   #search-active-filters {
     display: flex;
     flex-wrap: wrap;
@@ -374,6 +344,9 @@ const recent = current
   }
   .search-toolbar button {
     min-height: var(--target-size);
+  }
+  #search-action-status:empty {
+    margin: 0;
   }
   .search-toolbar .search-save {
     border-color: var(--accent);

@@ -485,6 +485,7 @@ const schemas = {
       couverture: ref('CouvertureDocumentaire'),
       absence: ref('AbsenceDocumentaire'),
       indicesResultats: { ...array({ ...count, maximum: 11 }), maxItems: 12 },
+      pistes: array(answerLink),
       candidatures: {
         ...array(object({ id: str, nom: str, etat: str })),
         maxItems: 6,
@@ -576,6 +577,11 @@ const schemas = {
           ),
         },
         liens: array(answerLink),
+        pistes: {
+          ...array(answerLink),
+          description:
+            'Documents connexes proposés pour poursuivre la consultation. Ces liens n’étayent pas la réponse.',
+        },
         volets: { ...array(ref('VoletDocumentaire')), maxItems: 4 },
       },
       [
