@@ -133,9 +133,6 @@ const candidateQuestions = questions.filter(
       <div class="profile-identity">
         <p class="profile-party reading-meta">{candidate.party}</p>
         <h1>{candidate.name}</h1>
-        <a href={'/radar/#series'} class="small">
-          Variations de sondages dans Le Radar
-        </a>
         <p class="profile-status">{candidate.status}</p>
         <p class="profile-checked">
           <a href={statusSource.url} rel="noreferrer">
@@ -392,6 +389,9 @@ const candidateQuestions = questions.filter(
         </section>
       )}
       <CandidateActivity candidate={candidate} />
+      <p>
+        <a href="/radar/#series">Variations de sondages dans Le Radar</a>
+      </p>
       <p>
         <a
           class="inline-action"
