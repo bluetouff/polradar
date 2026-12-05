@@ -270,12 +270,11 @@ func (c *snapshot) bindCompiledRetrievalItem(entry *retrievalItem) bool {
 			if err != nil {
 				return nil
 			}
-			for _, question := range d.Questions {
-				if question.str("id") == id {
-					return c.expandRetrievalQuestion(question, people, archive)
-				}
+			question, err := d.questionDocument(id)
+			if err != nil {
+				return nil
 			}
-			return nil
+			return c.expandRetrievalQuestion(question, people, archive)
 		}
 	case "serie":
 		if entry.collection != "economie" || !documentaryNodeID.MatchString(entry.item.ID) {

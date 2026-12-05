@@ -3,7 +3,6 @@ package main
 import (
 	"encoding/json"
 	"io"
-	"os"
 	"path/filepath"
 	"regexp"
 	"slices"
@@ -21,7 +20,8 @@ type documentaryNode struct {
 }
 
 type documentaryGraph struct {
-	relations       []json.RawMessage
+	relations       []jsonSpan
+	path            string
 	byID            map[string]int
 	byNode          map[string][]int
 	lawPublications []int
@@ -47,63 +47,44 @@ func (c *snapshot) proofGraph(file string) (*documentaryGraph, error) {
 	if c.proofs != nil {
 		return c.proofs, nil
 	}
-	input, err := os.Open(filepath.Join(c.root, "api", file))
+	path := filepath.Join(c.root, "api", file)
+	input, err := openJSONInput(path, relationsLimit)
 	if err != nil {
-		return nil, invalidCorpus
+		return nil, err
 	}
 	defer input.Close()
-	info, err := input.Stat()
-	if err != nil || !info.Mode().IsRegular() || info.Size() > relationsLimit {
-		return nil, invalidCorpus
-	}
-
-	// Decode one edge at a time so an edition switch does not allocate a
-	// full input buffer while the previous edition can still serve readers.
 	bounded := &io.LimitedReader{R: input, N: relationsLimit + 1}
 	graph, err := decodeProofGraph(json.NewDecoder(bounded), c.commit)
 	if err != nil || bounded.N == 0 {
 		return nil, invalidCorpus
 	}
+	graph.path = path
 	c.proofs = graph
 	return graph, nil
 }
 
 func decodeProofGraph(decoder *json.Decoder, commit string) (*documentaryGraph, error) {
-	if token, err := decoder.Token(); err != nil || token != json.Delim('{') {
-		return nil, invalidCorpus
-	}
 	graph := &documentaryGraph{
 		byID:   map[string]int{},
 		byNode: map[string][]int{},
 	}
 	var version int
 	var revision string
-	seen := map[string]bool{}
-	for decoder.More() {
-		token, err := decoder.Token()
-		key, ok := token.(string)
-		if err != nil || !ok || seen[key] {
-			return nil, invalidCorpus
-		}
-		seen[key] = true
+	var relations bool
+	err := decodeJSONObject(decoder, func(key string) error {
 		switch key {
 		case "version":
-			err = decoder.Decode(&version)
+			return decoder.Decode(&version)
 		case "sourceCommit":
-			err = decoder.Decode(&revision)
+			return decoder.Decode(&revision)
 		case "relations":
-			err = graph.decodeRelations(decoder)
+			relations = true
+			return graph.decodeRelations(decoder)
 		default:
-			err = skipCorpusField(decoder)
+			return skipCorpusField(decoder)
 		}
-		if err != nil {
-			return nil, invalidCorpus
-		}
-	}
-	if token, err := decoder.Token(); err != nil || token != json.Delim('}') {
-		return nil, invalidCorpus
-	}
-	if _, err := decoder.Token(); err != io.EOF || version != dataMajor || revision != commit || !seen["relations"] {
+	})
+	if err != nil || version != dataMajor || revision != commit || !relations {
 		return nil, invalidCorpus
 	}
 	return graph, nil
@@ -113,15 +94,16 @@ func (graph *documentaryGraph) decodeRelations(decoder *json.Decoder) error {
 	if token, err := decoder.Token(); err != nil || token != json.Delim('[') {
 		return invalidCorpus
 	}
+	var raw json.RawMessage
 	for decoder.More() {
-		var raw json.RawMessage
 		var relation struct {
 			ID     string          `json:"id"`
 			Type   string          `json:"type"`
 			Origin documentaryNode `json:"origin"`
 			Target documentaryNode `json:"target"`
 		}
-		if decoder.Decode(&raw) != nil || json.Unmarshal(raw, &relation) != nil {
+		span, err := decodeJSONSpan(decoder, &raw)
+		if err != nil || json.Unmarshal(raw, &relation) != nil {
 			return invalidCorpus
 		}
 		id, origin, target := relation.ID, relation.Origin, relation.Target
@@ -130,7 +112,7 @@ func (graph *documentaryGraph) decodeRelations(decoder *json.Decoder) error {
 			return invalidCorpus
 		}
 		i := len(graph.relations)
-		graph.relations = append(graph.relations, raw)
+		graph.relations = append(graph.relations, span)
 		graph.byID[id] = i
 		if target.Type == "droit-en-vigueur" && relation.Type == "comparaison-droit" {
 			graph.lawPublications = append(graph.lawPublications, i)
@@ -160,8 +142,13 @@ func (c *snapshot) proofRelations(a dataArgs, def collection) (any, bool, error)
 	base := site + "/api/" + def.file
 	if a.ID != "" {
 		if i, exists := graph.byID[a.ID]; exists {
+			input, err := openJSONInput(graph.path, relationsLimit)
+			if err != nil {
+				return nil, false, err
+			}
+			defer input.Close()
 			var relation record
-			if json.Unmarshal(graph.relations[i], &relation) != nil {
+			if graph.relations[i].read(input, &relation) != nil {
 				return nil, false, invalidCorpus
 			}
 			return map[string]any{"collection": a.Collection, "publication": relation, "rubrique": base}, false, nil
@@ -177,13 +164,20 @@ func (c *snapshot) proofRelations(a dataArgs, def collection) (any, bool, error)
 	start := min(a.Offset, total)
 	end := min(start+publicationPageSize, total)
 	rows := make([]record, end-start)
-	for i := start; i < end; i++ {
-		row := i
-		if a.Query != "" {
-			row = matches[i]
+	if len(rows) != 0 {
+		input, err := openJSONInput(graph.path, relationsLimit)
+		if err != nil {
+			return nil, false, err
 		}
-		if json.Unmarshal(graph.relations[row], &rows[i-start]) != nil {
-			return nil, false, invalidCorpus
+		defer input.Close()
+		for i := start; i < end; i++ {
+			row := i
+			if a.Query != "" {
+				row = matches[i]
+			}
+			if err := graph.relations[row].read(input, &rows[i-start]); err != nil {
+				return nil, false, err
+			}
 		}
 	}
 	return map[string]any{

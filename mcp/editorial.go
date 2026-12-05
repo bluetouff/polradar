@@ -21,6 +21,8 @@ type dossiers struct {
 		Date      string
 	}
 	questionIndex map[string]record
+	questionSpans map[string]jsonSpan
+	path          string
 }
 type territories struct {
 	Names       map[string]string
@@ -63,16 +65,11 @@ func (c *snapshot) dossiers() (*dossiers, error) {
 	c.extraMu.Lock()
 	defer c.extraMu.Unlock()
 	if c.editorial == nil {
-		var d dossiers
-		if readData(filepath.Join(c.root, "api", "dossiers.json"), dossiersLimit, &d) != nil || d.Questions == nil || d.Votes == nil || d.Evolutions == nil {
-			return nil, invalidCorpus
-		}
-		var err error
-		d.questionIndex, err = indexAnswerQuestions(d.Questions)
+		d, err := readDossiers(filepath.Join(c.root, "api", "dossiers.json"))
 		if err != nil {
 			return nil, err
 		}
-		c.editorial = &d
+		c.editorial = d
 	}
 	return c.editorial, nil
 }
@@ -84,16 +81,15 @@ type questionArgs struct {
 }
 
 func questionByID(d *dossiers, id string) (record, []record, error) {
-	for _, q := range d.Questions {
-		if q.str("id") == id {
-			var rows []record
-			if json.Unmarshal(q["positions"], &rows) != nil || rows == nil {
-				return nil, nil, invalidCorpus
-			}
-			return q, rows, nil
-		}
+	q, err := d.questionDocument(id)
+	if err != nil || q == nil {
+		return nil, nil, err
 	}
-	return nil, nil, nil
+	var rows []record
+	if json.Unmarshal(q["positions"], &rows) != nil || rows == nil {
+		return nil, nil, invalidCorpus
+	}
+	return q, rows, nil
 }
 func questionSummary(q record) map[string]string {
 	return map[string]string{"id": q.str("id"), "titre": q.str("title"), "theme": q.str("theme"), "url": q.str("url")}

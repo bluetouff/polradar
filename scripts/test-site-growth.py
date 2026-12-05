@@ -1,6 +1,7 @@
 """Mesurer la croissance simultanée des surfaces d'une édition construite."""
 
 import argparse
+from contextlib import nullcontext
 from collections import defaultdict
 import hashlib
 from itertools import cycle, islice
@@ -121,7 +122,7 @@ def fixture(source, scratch, target, marker, search, corpus, graph, seeds, versi
     }
 
 
-def verify_segments(source, work, marker, measured_files, mcp_counts):
+def verify_segments(source, work, marker, measured_files, mcp_counts, compile_index=False):
     dist = work / "dist"
     for path in source.rglob("*"):
         if not path.is_file():
@@ -148,6 +149,9 @@ def verify_segments(source, work, marker, measured_files, mcp_counts):
     env = dict(os.environ, GITHUB_SHA=marker["sourceCommit"], GSC_VERIFICATION_FILE="")
     env.pop("GITHUB_STEP_SUMMARY", None)
     env.pop("POLRADAR_CAPACITY_BASELINE", None)
+    if compile_index:
+        subprocess.run(["go", "run", ".", "precompile-index", str(dist)],
+                       cwd=PACKAGE.parent.parent / "mcp", env=env, stdout=sys.stderr, check=True)
     subprocess.run([sys.executable, str(PACKAGE), "--format", "segmented"],
                    cwd=work, env=env, stdout=sys.stderr, check=True)
     manifest = work / "artifacts/site-segments.json"
@@ -172,11 +176,18 @@ def main():
     parser.add_argument("--verify-size", type=int, choices=TARGETS,
                         help="Vérifier aussi l'empaquetage et l'extraction de ce volume")
     parser.add_argument("--mcp", action="store_true", help="Charger aussi le volume extrait avec Go")
+    parser.add_argument("--conserver", type=Path,
+                        help="Conserver ce volume simulé dans un nouveau dossier de recette privé, avec son index précompilé")
+    parser.add_argument("--edition-simulee", help="Révision distincte de 40 caractères pour la recette de rotation")
     parser.add_argument("--require-capacity", action="store_true",
                         help="Retourner un échec si un plafond est dépassé")
     args = parser.parse_args()
     if args.mcp and not args.verify_size:
         parser.error("--mcp nécessite --verify-size.")
+    if (args.conserver or args.edition_simulee) and not args.verify_size:
+        parser.error("--conserver et --edition-simulee nécessitent --verify-size.")
+    if args.edition_simulee and not DEPLOY["SHA"].fullmatch(args.edition_simulee):
+        parser.error("--edition-simulee attend une révision complète.")
     source = args.dist.resolve()
     marker = read(source, "build.json")
     search, corpus, graph = (read(source, name) for name in (SEARCH, CORPUS, GRAPH))
@@ -195,15 +206,24 @@ def main():
     baseline = {"files": len(sizes), "tar": sum(map(tar_entry, sizes)) + 1024}
     exceeded = False
     for target in TARGETS:
-        with tempfile.TemporaryDirectory(prefix="polradar-croissance-site-") as directory:
-            work = Path(directory)
-            result = fixture(source, work / "dist", target, marker, search, corpus, graph, seeds,
+        keep = args.conserver and target == args.verify_size
+        directory = args.conserver.resolve() if keep else None
+        if directory is not None:
+            directory.mkdir(mode=0o700)
+        scratch = nullcontext(directory) if keep else tempfile.TemporaryDirectory(prefix="polradar-croissance-site-")
+        with scratch as run:
+            work = Path(run)
+            revision = args.edition_simulee if target == args.verify_size else None
+            tested_marker = {**marker, "sourceCommit": revision} if revision else marker
+            tested_graph = {**graph, "sourceCommit": revision} if revision else graph
+            result = fixture(source, work / "dist", target, tested_marker, search, corpus, tested_graph, seeds,
                              versions, relations, baseline)
             if target == args.verify_size:
                 if result["depassements"]:
                     raise ValueError(f"Palier {target} incompatible avec les budgets : {result['depassements']}")
                 result["publicationSegmenteeVerifiee"] = verify_segments(
-                    source, work, marker, (SEARCH, CORPUS, GRAPH), result if args.mcp else None)
+                    source, work, tested_marker, (SEARCH, CORPUS, GRAPH), result if args.mcp else None,
+                    compile_index=keep)
                 if args.mcp:
                     result["mcpVerifie"] = True
             print(json.dumps(result, ensure_ascii=False), flush=True)

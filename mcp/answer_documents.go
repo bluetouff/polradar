@@ -295,7 +295,9 @@ func (c *snapshot) answerProposals(result *documentaryAnswer, question, topic st
 	}
 	if qualifier != "" {
 		result.specificScope = true
-		return c.answerRefinedProgramme(result, person, programmeWords(naturalProgrammeTopic(topic, qualifier)), qualifier)
+		err := c.answerRefinedProgramme(result, person, programmeWords(naturalProgrammeTopic(topic, qualifier)), qualifier)
+		result.qualifyProgrammeClaims(question, topic)
+		return err
 	}
 	if person.ID != "" {
 		if c.answerSchoolAssessmentLevels(result, person, question, topic) {
@@ -303,6 +305,7 @@ func (c *snapshot) answerProposals(result *documentaryAnswer, question, topic st
 		}
 		c.answerProgrammeMetrics(result, person, topic)
 		if len(result.Results) > 0 {
+			result.qualifyProgrammeClaims(question, topic)
 			return nil
 		}
 	}
@@ -317,6 +320,7 @@ func (c *snapshot) answerProposals(result *documentaryAnswer, question, topic st
 	}
 	if len(people) == 1 && people[0].WithdrawnOn == "" {
 		if found, err := c.answerCandidateQuestion(result, topic, people[0]); found || err != nil {
+			result.qualifyProgrammeClaims(question, topic)
 			return err
 		}
 	}
@@ -546,6 +550,7 @@ func (c *snapshot) answerComparison(result *documentaryAnswer, topic string, peo
 		result.Coverage.URL = href
 		result.Links = append(result.Links, answerLink{"Lire la question et toutes ses positions", href})
 	}
+	claim := requestedProgrammeClaim(question, topic)
 	rows, err := c.answerComparisonRows(q.str("id"), ids)
 	if err != nil {
 		return err
@@ -555,7 +560,7 @@ func (c *snapshot) answerComparison(result *documentaryAnswer, topic string, peo
 	unqualified := false
 	for i, row := range rows {
 		response, _ := row["reponse"].(record)
-		item, err := c.answerComparisonCandidate(q.str("id"), result.Coverage.URL, people[i], response)
+		item, err := c.answerComparisonCandidate(q.str("id"), result.Coverage.URL, people[i], response, claim)
 		if err != nil {
 			return err
 		}
@@ -626,7 +631,7 @@ func (c *snapshot) answerComparisonRows(question string, ids []string) ([]map[st
 	return rows, nil
 }
 
-func (c *snapshot) answerComparisonCandidate(question, href string, person candidate, response record) (answerItem, error) {
+func (c *snapshot) answerComparisonCandidate(question, href string, person candidate, response record, claim programmeClaim) (answerItem, error) {
 	positions, err := c.answerComparisonPositions(question, person, "reponse", response["positions"])
 	if err != nil {
 		return answerItem{}, err
@@ -634,6 +639,11 @@ func (c *snapshot) answerComparisonCandidate(question, href string, person candi
 	complements, err := c.answerComparisonPositions(question, person, "complement", response["complements"])
 	if err != nil {
 		return answerItem{}, err
+	}
+	if claim.required() {
+		positions = slices.DeleteFunc(positions, func(item answerItem) bool { return !claim.supports(item) })
+		// Complementary material does not prove a specific assertion.
+		complements = nil
 	}
 	detail := &answerCandidateComparison{
 		State: "non-documente", Positions: len(positions), Complements: len(complements),
