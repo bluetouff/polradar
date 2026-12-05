@@ -1587,7 +1587,10 @@
     "category": "programme",
     "dateKind": "evenement",
     "candidates": ["attal", "glucksmann", "lepen", "philippe", "retailleau"],
-    "sources": ["bfmtv-debat-ia-integral-20261204"]
+    "sources": [
+      "bfmtv-debat-ia-integral-20261204",
+      "ed-src-fe08a82c129783296aca"
+    ]
   },
   {
     "id": "retailleau-franceinfo-5-decembre",
@@ -1677,6 +1680,18 @@
     "kind": "announced",
     "category": "calendrier",
     "dateKind": "evenement",
+    "candidates": [],
+    "sources": ["lcp-grand-oral-presse-et-report-jeunesse-20261204"]
+  },
+  {
+    "id": "report-fe7c7b08d5d856cf3bb6",
+    "date": "2026-12-04",
+    "title": "Report · Le Grand Oral de la Jeunesse",
+    "description": "Date initiale le 7 décembre 2026. Nouvelle date annoncée le 15 janvier 2027.",
+    "kind": "past",
+    "category": "calendrier",
+    "dateKind": "publication",
+    "eventDate": "2027-01-15",
     "candidates": [],
     "sources": ["lcp-grand-oral-presse-et-report-jeunesse-20261204"]
   }
