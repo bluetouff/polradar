@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
 
 const snapshotDay = new Date('2026-11-22T19:55:00Z');
 const sharedMeeting =
@@ -429,4 +430,58 @@ test('un chargement en cours ne restaure pas une sélection effacée', async ({
   await expect(page.locator('#follow-status')).toHaveText(
     '0 fiche dans votre suivi',
   );
+});
+
+test('Mon suivi importe, exporte et efface ses choix dans le navigateur', async ({
+  page,
+}) => {
+  const outbound: string[] = [];
+  page.on('request', (request) => {
+    if (request.method() !== 'GET' || new URL(request.url()).search)
+      outbound.push(request.method());
+  });
+  await page.goto('/suivi/');
+  await page
+    .getByText('Exporter ou importer mes choix', { exact: true })
+    .press('Enter');
+  const file = page.getByLabel('Fichier de choix Polradar');
+  const selection = {
+    version: 1,
+    candidates: [],
+    themes: ['sante', 'retraites'],
+  };
+  const upload = (value: object) =>
+    file.setInputFiles({
+      name: 'choix.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify(value)),
+    });
+  const replace = page.getByRole('button', { name: 'Remplacer mes choix' });
+  await upload(selection);
+  await replace.click();
+  await expect(
+    page.locator('#follow-feeds a[href="/rss/themes/sante.xml"]'),
+  ).toBeVisible();
+  await expect(
+    page.locator('#follow-feeds a[href="/rss/themes/retraites.xml"]'),
+  ).toBeVisible();
+  await expect(page.locator('#follow-results .measure-row')).toHaveCount(24);
+  await page.getByRole('button', { name: 'Afficher plus de fiches' }).click();
+  await expect(page.locator('#follow-results .measure-row')).toHaveCount(48);
+
+  await upload({ ...selection, themes: ['sante', 'inconnu'] });
+  await replace.click();
+  await expect(page.locator('#follow-transfer-status')).toContainText(
+    'sélection Polradar valide',
+  );
+  const pending = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Exporter mes choix' }).click();
+  const download = await pending;
+  expect(JSON.parse(await readFile(await download.path(), 'utf8'))).toEqual(
+    selection,
+  );
+
+  await page.getByRole('button', { name: 'Effacer mon suivi' }).click();
+  await expect(page.locator('#follow-feeds a')).toHaveCount(0);
+  expect(outbound).toEqual([]);
 });
