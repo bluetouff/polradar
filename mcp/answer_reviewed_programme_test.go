@@ -30,6 +30,8 @@ func TestReviewedProgrammeRequiresTheDocumentedCondition(t *testing.T) {
 }
 
 func TestPublishedReviewedProgrammeCitations(t *testing.T) {
+	// This compatibility fixture predates both annotated source passages.
+	const beforeReviewedPassages = "abc3846fc6c17d7e894e6a0add20d0611c2328e6"
 	data := publishedStore(t)
 	c, err := data.load()
 	if err != nil {
@@ -46,9 +48,15 @@ func TestPublishedReviewedProgrammeCitations(t *testing.T) {
 	} {
 		out := answerThroughTransports(t, h, test.question, c.commit)
 		if out.Empty {
+			if c.commit == beforeReviewedPassages {
+				continue
+			}
 			t.Fatalf("Passage absent pour %q", test.question)
 		}
 		objects := out.Data.(map[string]any)["resultats"].([]any)
+		if len(objects) == 0 {
+			t.Fatalf("Aucun résultat structuré pour %q", test.question)
+		}
 		got, _ := objects[0].(map[string]any)["chiffres"].([]any)
 		cited := false
 		for _, raw := range got {
@@ -58,7 +66,11 @@ func TestPublishedReviewedProgrammeCitations(t *testing.T) {
 				cited = true
 			}
 		}
-		if !cited {
+		if c.commit == beforeReviewedPassages {
+			if cited {
+				t.Errorf("Passage annoté absent de cette édition pour %q", test.question)
+			}
+		} else if !cited {
 			t.Errorf("Valeur et passage attendus pour %q : %+v", test.question, got)
 		}
 	}
