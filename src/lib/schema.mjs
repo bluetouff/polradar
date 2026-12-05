@@ -707,6 +707,42 @@ export function validateDataset(dataset) {
       errors.push('budget: date de publication invalide');
     if (budget.unit !== '% du PIB' || !sourceIds.has(budget.sourceId))
       errors.push('budget: unité ou source invalide');
+    const observations = z
+      .array(
+        z.strictObject({
+          id: z.enum(['solde-etat', 'variation-recettes-publiques']),
+          title: text,
+          year: z.number().int().min(1900).max(budget.year),
+          previousYear: z.number().int().min(1900).optional(),
+          unit: z.enum(['Md€', '%']),
+          value: z.number().finite(),
+          scope: text,
+          sourceId: idSchema,
+          passage: text,
+        }),
+      )
+      .safeParse(budget.observations ?? []);
+    if (!observations.success) errors.push('budget: observation invalide');
+    else {
+      const seen = new Set();
+      for (const row of observations.data) {
+        const source = dataset.sources.find(({ id }) => id === row.sourceId);
+        const valid =
+          row.id === 'solde-etat'
+            ? row.unit === 'Md€' && row.previousYear === undefined
+            : row.unit === '%' && row.previousYear === row.year - 1;
+        if (
+          !valid ||
+          seen.has(row.id) ||
+          !source?.published ||
+          !dateSchema.safeParse(source.published).success ||
+          Number(source.published.slice(0, 4)) < row.year ||
+          source.published > today
+        )
+          errors.push(`budget: édition ou périmètre invalide (${row.id})`);
+        seen.add(row.id);
+      }
+    }
     const history = budget.history ?? [];
     for (const [i, row] of [...history, budget].entries()) {
       if (

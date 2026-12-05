@@ -13,6 +13,50 @@ func asksSRURateBasis(text string) bool {
 			"sur quelle base", "sur quel ensemble", "par rapport a", "par rapport au", "par rapport aux")
 }
 
+func asksAPLUnit(text string) bool {
+	return answerHas(text, "unite", "dans quelle unite") &&
+		answerHas(text, "accessibilite", "apl") &&
+		answerHas(text, "medecin generaliste", "medecins generalistes", "generalistes") &&
+		!answerHas(text, "infirmiers", "sages femmes", "kinesitherapeutes", "dentistes", "compare", "comparer")
+}
+
+func (c *snapshot) answerAPLUnit(result *documentaryAnswer, topic string) error {
+	data, err := c.loadTerritories()
+	if err != nil {
+		return err
+	}
+	var definition record
+	if raw := data.Definitions["apl"]; len(raw) != 0 && json.Unmarshal(raw, &definition) != nil {
+		return invalidCorpus
+	}
+	var year json.Number
+	if raw := definition["millesime"]; len(raw) != 0 && json.Unmarshal(raw, &year) != nil {
+		return invalidCorpus
+	}
+	unit, source, page := definition.str("unite"), answerDocumentURL(definition.str("source")), answerPageURL(definition.str("dossier"))
+	if unit == "" || source == "" || page == "" || year == "" {
+		result.finish(0, "")
+		return nil
+	}
+	for _, requested := range programmeGapYear.FindAllString(topic, -1) {
+		if requested != year.String() {
+			result.describe("hors-perimetre", "millesime_apl_non_documente", "L’unité est documentée pour le millésime indiqué dans le dossier.")
+			return nil
+		}
+	}
+	const title = "Accessibilité potentielle localisée aux médecins généralistes"
+	const id = "apl"
+	item := newAnswerItem(id, title, page)
+	item.addSource(answerSource{ID: id, Document: "Drees · Accessibilité aux soins de premier recours", URL: source,
+		Passage: "Définition et lecture du tableau d’accessibilité aux médecins généralistes"})
+	item.Facts = append(item.Facts, answerFact{Label: "Unité de l’accessibilité aux généralistes", Value: unit,
+		Period: year.String(), Basis: definition.str("champ"), SourceID: id, URLSource: source})
+	result.Title, result.Coverage.URL = title, page
+	result.Results = append(result.Results, item)
+	result.finish(1, "L’unité est celle employée par la Drees après standardisation selon la structure d’âge.")
+	return nil
+}
+
 func (c *snapshot) answerSRURateBasis(result *documentaryAnswer) error {
 	data, err := c.loadTerritories()
 	if err != nil {

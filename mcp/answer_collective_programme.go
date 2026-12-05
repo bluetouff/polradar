@@ -316,6 +316,9 @@ func (c *snapshot) answerCollectiveProgramme(result *documentaryAnswer, question
 		result.describe("ambigu", "sujet_a_preciser", "Précisez le sujet de la proposition que vous souhaitez examiner.")
 		return nil
 	}
+	if c.answerReviewedProgramme(result, question, normalize(question), candidate{}, &q) {
+		return nil
+	}
 	matches := map[string]measure{}
 	data, _, err := c.matchMeasuresWhere(searchArgs{Query: q.subject, Scope: "parti", Limit: answerLimit}, func(m measure) bool {
 		row, matched := c.qualifiedCollectiveMeasure(m, q)

@@ -5044,7 +5044,7 @@ const additionalAnswers: Record<string, string[]> = {
     'attal-plan-messmer-2-v1',
     'villepin-poursuivre-le-programme-de-six-reacteurs-epr2-v1',
     'melenchon-fermer-les-centrales-nucleaires-et-arreter-les-epr2-v1',
-    'lisnard-prolonger-reacteurs-nucleaires-60-ans-v2',
+    'lisnard-prolonger-reacteurs-nucleaires-60-ans-v3',
     'lisnard-nouveaux-epr-et-mini-reacteurs-v1',
     'groupe-rn-accroitre-production-nucleaire-2025-v1',
     'saforcada-energie-parc-nucleaire-et-reseaux-v1',
@@ -5116,7 +5116,7 @@ const additionalAnswers: Record<string, string[]> = {
     'villepin-chronique-instaurer-taux-unique-csg-v1',
     'ecologistes-programme-rendre-csg-progressive-augmenter-un-point-v1',
     'saforcada-reduire-csg-salaires-deux-tranches-v2',
-    'lisnard-baisser-csg-revenus-activite-66-v2',
+    'lisnard-baisser-csg-revenus-activite-66-v3',
     'melenchon-fusionner-les-cotisations-sociales-et-la-csg-v1',
   ],
   'fiscalite-transmission-patrimoine': [
@@ -5256,7 +5256,7 @@ const additionalAnswers: Record<string, string[]> = {
     'delmur-maisons-sante-cantons-v1',
     'reconquete-recruter-mille-medecins-salaries-v1',
     'marchal-inciter-specialistes-zones-sous-dotees-v1',
-    'philippe-reguler-installation-medecins-si-echec-v1',
+    'philippe-reguler-installation-medecins-si-echec-v2',
     'philippe-former-medecins-assistants-infirmiers-v1',
     'tinland-soins-proximite-medecins-v1',
     'batho-installation-medecins-centres-sante-v2',
@@ -6331,7 +6331,7 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-aides-auto-85-pourcent-contenu-europeen-v1',
     'melenchon-contrats-cellules-batteries-aides-constructeurs-v1',
     'melenchon-subordonner-aides-batteries-transferts-technologie-v1',
-    'place-publique-plafonner-credit-impot-recherche-grands-groupes-v1',
+    'place-publique-plafonner-credit-impot-recherche-grands-groupes-v2',
     'renaissance-privilegier-les-prises-de-participation-publiques-et-la-couverture-des-prem-v1',
     'renaissance-financer-des-projets-de-pme-et-deti-industrielles-par-un-fonds-territorial-v1',
     'lepen-outremer-soutenir-jeunes-entrepreneurs-v1',
@@ -7369,7 +7369,7 @@ const additionalAnswers: Record<string, string[]> = {
     'groupe-rn-france-entreprend-controle-financier-syndicats-regles-partis-v1',
     'place-publique-administrateurs-salaries-des-100-v2',
     'place-publique-cheque-syndical-v1',
-    'place-publique-priorite-accords-branche-v1',
+    'place-publique-priorite-accords-branche-v2',
     'retailleau-ouvrir-conclusion-accords-cse-referendum-v1',
     'zemmour-knafo-fin-subventions-syndicats-v1',
   ],
@@ -7400,11 +7400,11 @@ const additionalAnswers: Record<string, string[]> = {
     'delmur-insertion-grande-precarite-v1',
     'groupe-rn-france-entreprend-priorite-nationale-recrutements-competence-egale-v1',
     'place-publique-cdi-insertion-harmonise-v1',
-    'place-publique-guichet-territorial-france-travail-v1',
+    'place-publique-guichet-territorial-france-travail-v2',
     'zemmour-knafo-retirer-mission-placement-france-travail-v2',
   ],
   'institutions-competences-territoires': [
-    'lepen-rendre-adhesion-intercommunale-facultative-v2',
+    'lepen-rendre-adhesion-intercommunale-facultative-v3',
     'lepen-clarifier-competences-locales-place-commune-v1',
     'attal-big-bang-territorial-v1',
     'retailleau-transferer-missions-ademe-regions-v1',
@@ -8049,7 +8049,7 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-livre-garantir-acces-langues-options-ecole-v1',
     'melenchon-livre-integrer-ecologie-programmes-enseignement-pratique-v1',
     'melenchon-livre-aide-devoirs-gratuite-ecole-lycee-v1',
-    'melenchon-livre-financer-trois-seances-evars-v1',
+    'melenchon-livre-financer-trois-seances-evars-v2',
     'roussel-pcf-rendre-evars-effective-v1',
     'zemmour-septembre-supprimer-contenus-education-sexuelle-v1',
     'villepin-viser-20-points-pisa-mathematiques-lecture-v1',
@@ -8413,7 +8413,7 @@ const additionalAnswers: Record<string, string[]> = {
     'villepin-programme-proposition-185-v1',
     'retailleau-lr-normes-retirer-penalite-automatique-index-egalite-v1',
     'melenchon-feminisme-prevention-violences-negociations-collectives-v1',
-    'melenchon-feminisme-conge-demarches-victimes-violences-v1',
+    'melenchon-feminisme-conge-demarches-victimes-violences-v2',
     'melenchon-feminisme-proteger-salariees-represailles-v1',
     'melenchon-feminisme-dispense-preavis-rupture-violences-v1',
     'melenchon-feminisme-employeur-frais-justice-violences-travail-v1',
@@ -8733,7 +8733,7 @@ const additionalAnswers: Record<string, string[]> = {
     'riner-decouvrir-metiers-des-le-college-v2',
     'lepen-ouvrir-voies-professionnelle-technologique-des-la-quatrieme-v2',
     'melenchon-livre-orientation-droit-seconde-chance-v1',
-    'melenchon-livre-supprimer-stages-obligatoires-troisieme-seconde-v1',
+    'melenchon-livre-supprimer-stages-obligatoires-troisieme-seconde-v2',
     'lepen-former-enseignants-aux-filieres-professionnelles-orientation-v1',
     'glucksmann-preparer-orientation-plus-tot-v1',
     'hatchikian-pilotage-commun-cned-onisep-v1',
@@ -8876,7 +8876,7 @@ const additionalAnswers: Record<string, string[]> = {
     'glucksmann-ppj-creer-unites-crise-psychiatrique-jeunes-v1',
     'delmur-rembourser-suivi-psychologique-v1',
     'delmur-controles-sante-mentale-semestriels-v1',
-    'philippe-bilans-sante-mentale-six-douze-v1',
+    'philippe-bilans-sante-mentale-six-douze-v2',
     'lisnard-sante-strategie-sante-mentale-v1',
     'melenchon-recruter-davantage-de-psychologues-dans-les-universites-v2',
     'melenchon-lits-pedopsychiatrie-360-v1',
@@ -9943,7 +9943,7 @@ const additionalAnswers: Record<string, string[]> = {
     'hatchikian-auditer-ase-creer-corps-enqueteurs-independants-v1',
   ],
   'travail-obligations-effectif-entreprise': [
-    'melenchon-programme-plafonner-contrats-precaires-dix-et-cinq-pourcent-v1',
+    'melenchon-programme-plafonner-contrats-precaires-dix-et-cinq-pourcent-v2',
   ],
   'climat-foncier-agricole-transmission': [
     'philippe-creer-un-dispositif-fiscal-de-transmission-des-exploitations-v2',
@@ -10026,7 +10026,7 @@ const additionalAnswers: Record<string, string[]> = {
   ],
   'sante-ia-decision-clinique': [
     'melenchon-plan-transparence-ia-soins-v1',
-    'philippe-assistant-medical-ia-gratuit-v1',
+    'philippe-assistant-medical-ia-gratuit-v2',
   ],
   'travail-reprise-entreprise-salaries': [
     'attal-u2p-utiliser-epargne-salariale-reprise-entreprise-v1',
@@ -10548,7 +10548,7 @@ const additionalAnswers: Record<string, string[]> = {
     'ecologistes-renforcer-le-bonus-malus-sur-les-contrats-courts-v1',
     'ps-majorer-les-cotisations-des-employeurs-qui-multiplient-les-contrats-courts-v1',
     'lisnard-visite-embauche-courts-contrats-sans-risque-v1',
-    'melenchon-programme-plafonner-contrats-precaires-dix-et-cinq-pourcent-v1',
+    'melenchon-programme-plafonner-contrats-precaires-dix-et-cinq-pourcent-v2',
   ],
   'institutions-election-financement-campagnes': [
     'riner-avancer-election-presidentielle-v1',
@@ -10945,7 +10945,7 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'La proposition porte sur l’accord commercial avec le Mercosur et les conditions d’importation. Elle ne précise pas les règles d’exploitation des élevages français.',
   },
   'handicap-accompagnement-ecole': {
-    'lisnard-developper-ulis-v1':
+    'lisnard-developper-ulis-v2':
       'Le développement des unités d’inclusion scolaire concerne l’organisation de l’enseignement. Le passage ne précise pas le statut des accompagnants.',
   },
   'education-eleves-par-classe': {
@@ -10973,11 +10973,11 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'La revendication porte sur tout revenu. Le communiqué ne fixe ni salaire horaire ni référence au SMIC.',
     'lisnard-exoneration-emploi-domicile-smic-v1':
       'L’exonération concerne les charges de l’employeur à domicile lorsque le salarié est payé au SMIC.',
-    'lisnard-baisser-csg-revenus-activite-66-v2':
+    'lisnard-baisser-csg-revenus-activite-66-v3':
       'La baisse de CSG viserait les revenus d’activité, dont les salaires au SMIC. La mesure ne modifie pas le salaire minimum.',
   },
   'numerique-acces-communications': {
-    'melenchon-droit-constitutionnel-chiffrement-v1':
+    'melenchon-droit-constitutionnel-chiffrement-v2':
       'La proposition inscrit la protection du chiffrement dans la Constitution. Les conditions d’accès aux communications sont traitées dans le dossier juridique.',
   },
   'numerique-signalement-cyber': {
@@ -11065,7 +11065,7 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le dispositif proposé concerne le tri des dossiers urgents.',
     'philippe-deployer-un-plan-dutilisation-de-lia-dans-les-services-publics-v3':
       'Le projet prévoit de traiter certaines démarches simples avec l’IA. Le passage ne précise pas le canal de dépôt pour les usagers.',
-    'place-publique-automatiser-acces-droits-dossier-social-unique-v1':
+    'place-publique-automatiser-acces-droits-dossier-social-unique-v2':
       'Le dossier social vise à ouvrir automatiquement certains droits. Le passage prévoit aussi des guichets physiques et ne décrit pas de procédure de dépôt en ligne.',
   },
   'sante-remboursement-soins': {
@@ -11099,7 +11099,7 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le plan santé précise les contraintes à retenir pour calculer les droits à la retraite. Il ne définit pas les conditions d’âge d’un départ anticipé.',
     'melenchon-reconnaitre-penibilite-metiers-feminises-v1':
       'Le plan féministe énumère les facteurs à prendre en compte pour les métiers majoritairement exercés par des femmes. L’effet sur l’âge de départ n’est pas précisé.',
-    'lepen-preserver-carrieres-longues-plus-favorables-v2':
+    'lepen-preserver-carrieres-longues-plus-favorables-v3':
       'Le passage prévoit de conserver le dispositif des carrières longues quand il est plus favorable. Les critères d’un départ propre aux métiers pénibles ne sont pas détaillés.',
     'tinland-taux-plein-55-60-v1':
       'Le chapitre annonce des aménagements pour les métiers les plus pénibles. Il ne donne pas l’âge ni les critères propres à ces départs.',
@@ -11237,7 +11237,7 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Le programme précise les conditions d’usage du numérique à l’école. Le passage ne donne pas de programme d’apprentissage des outils.',
   },
   'numerique-hebergement-sante': {
-    'philippe-assistant-medical-ia-gratuit-v1':
+    'philippe-assistant-medical-ia-gratuit-v2':
       'Le programme précise que son assistant médical serait hébergé en France. La proposition se limite à cet outil.',
   },
   'agriculture-installation-fermes': {
@@ -12954,6 +12954,17 @@ export const questionAnswerAliases: Record<string, string[]> = {
     'stabiliser puis réduire la dette',
   ],
 };
+// The legal dossiers retain their consultation date. The current question
+// can cite a rechecked version of the same campaign passage.
+const digitalQuestionVersions: Record<string, string> = {
+  'melenchon-droit-constitutionnel-chiffrement-v1':
+    'melenchon-droit-constitutionnel-chiffrement-v2',
+  'philippe-enseignement-ia-par-niveau-v1':
+    'philippe-enseignement-ia-par-niveau-v2',
+};
+const digitalQuestionVersion = (id: string) =>
+  digitalQuestionVersions[id] ?? id;
+
 const definitions: Definition[] = [
   ...positionDivergences.map((t) => ({
     id: t.id,
@@ -12974,13 +12985,16 @@ const definitions: Definition[] = [
       title: item.question,
       theme: 'numerique',
       terms: section.title + ' ' + item.label + ' ' + item.context,
-      versions: item.changes.map((c) => c.versionId),
+      versions: item.changes.map((c) => digitalQuestionVersion(c.versionId)),
       explanations: Object.fromEntries(
-        item.changes.map(({ versionId, body }) => [versionId, body]),
+        item.changes.map(({ versionId, body }) => [
+          digitalQuestionVersion(versionId),
+          body,
+        ]),
       ),
       relatedByVersion: Object.fromEntries(
         (item.relatedMeasures ?? []).map((id) => [
-          id,
+          digitalQuestionVersion(id),
           'Le dossier juridique cite ce passage en complément.',
         ]),
       ),

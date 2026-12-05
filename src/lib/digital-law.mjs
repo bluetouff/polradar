@@ -13,6 +13,7 @@ const reference = z.strictObject({
         'date-effet',
         'modalite',
         'nature-regle',
+        'intitule',
       ]),
       label: z.string().trim().min(1).max(160),
       value: z.string().trim().min(1).max(160),

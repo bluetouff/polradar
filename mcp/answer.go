@@ -357,7 +357,7 @@ func answerIntent(text string, people []candidate, ballot string) string {
 		return "breve"
 	case ballot == "" && len(people) == 0 && !poll && asksElectionDates(text):
 		return "calendrier"
-	case asksLawPublication(text):
+	case asksLawPublication(text) || len(people) == 0 && asksLawCodeDefinition(text):
 		return "juridique"
 	case ballot == "" && len(people) == 0 && (asksEuropeanLaw(text) || asksElectionMediaRules(text)):
 		return "juridique"
@@ -388,7 +388,7 @@ func answerIntent(text string, people []candidate, ballot string) string {
 		return "proposition"
 	case answerHas(text, "vote", "votes", "votent") && !answerHas(text, "quel vote avant", "quel vote faudrait"):
 		return "scrutin"
-	case answerHas(text, "commune", "territoire", "code insee", "sru", "mon territoire"):
+	case answerHas(text, "commune", "territoire", "code insee", "sru", "mon territoire") || len(people) == 0 && asksAPLUnit(text):
 		return "territoire"
 	case answerHas(text, "indicateur", "indicateurs", "eurostat", "inflation", "taux de chomage", "dette publique", "croissance", "taux d emploi"):
 		return "economie"
@@ -604,7 +604,7 @@ func (c *snapshot) answerQuestionContext(ctx context.Context, a answerArgs, offs
 	case "economie":
 		err = c.answerEconomy(&result, a.Question, topic)
 	case "juridique":
-		if asksLawPublication(intentText) {
+		if asksLawPublication(intentText) || asksLawCodeDefinition(intentText) {
 			err = c.answerLawPublication(&result, a.Question, topic)
 		} else if asksElectionMediaRules(intentText) {
 			err = c.answerElectionMediaRules(&result, a.Question)

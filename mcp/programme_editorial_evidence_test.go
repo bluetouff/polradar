@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"reflect"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -47,7 +48,15 @@ func TestPublishedProgrammeOriginalEvidence(t *testing.T) {
 				t.Fatalf("parité fiche/version REST et MCP absente : REST %d, MCP %d", r.Code, m.Code)
 			}
 			row := rest.Data.(map[string]any)
-			if row["auteur"] != tc.author || row["statut"] != tc.scope || !strings.HasSuffix(row["urlVersion"].(string), "#version-"+tc.version[1:]) {
+			n, ok := c.byID[tc.id]
+			if !ok {
+				t.Fatal("fiche absente du corpus")
+			}
+			current := c.Measures[n].Revision
+			if _, found := findAnswerEdition(c.history[tc.id], tc.id+"-"+tc.version); !found {
+				t.Fatal("version documentaire antérieure absente de l’historique")
+			}
+			if row["auteur"] != tc.author || row["statut"] != tc.scope || !strings.HasSuffix(row["urlVersion"].(string), "#version-"+strconv.Itoa(current)) {
 				t.Fatalf("attribution, portée ou version inattendue : %v, %v, %v", row["auteur"], row["statut"], row["urlVersion"])
 			}
 			sources := row["sources"].([]any)

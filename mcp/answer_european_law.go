@@ -44,7 +44,8 @@ func (ref lawReference) requestedFact(topic string) (answerFact, bool) {
 	fact := ref.Fact
 	requestsOption := fact.Kind == "option" && answerHas(topic, "option", "options")
 	requestsDeadline := fact.Kind == "delai" && answerHas(topic, "delai", "combien de temps", "combien d heures")
-	if !requestsOption && !requestsDeadline {
+	requestsTitle := fact.Kind == "intitule" && answerHas(topic, "comment s appelle", "quel est le nom", "quel est l intitule", "quel intitule", "quel nom")
+	if !requestsOption && !requestsDeadline && !requestsTitle {
 		return answerFact{}, false
 	}
 	return ref.structuredFact()

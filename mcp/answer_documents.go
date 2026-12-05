@@ -299,6 +299,9 @@ func (c *snapshot) answerProposals(result *documentaryAnswer, question, topic st
 		result.qualifyProgrammeClaims(question, topic)
 		return err
 	}
+	if len(people) <= 1 && c.answerReviewedProgramme(result, question, topic, person, nil) {
+		return nil
+	}
 	if person.ID != "" {
 		if c.answerSchoolAssessmentLevels(result, person, question, topic) {
 			return nil
