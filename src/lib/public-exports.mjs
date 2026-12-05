@@ -37,6 +37,29 @@ const datasets = [
     fields: ['sourceCommit', 'edition', 'relations'],
   },
   {
+    id: 'radar',
+    title: 'Le Radar',
+    path: '/api/radar/v1.json',
+    description:
+      'Sondages comparables, chronologie, préoccupations et évolutions documentées',
+    unit: 'Intentions exprimées en pourcentage, écarts en points et durées publiées en secondes.',
+    provenance:
+      'Registres de Polradar, notices originales de sondage, Arcom et documents de campagne.',
+    limits:
+      'Les résultats dépendent du périmètre, de la date d’arrêt et de la méthode. Les conditions propres aux données de tiers restent applicables.',
+    fields: [
+      'sourceCommit',
+      'methodVersion',
+      'asOf',
+      'series',
+      'pairs',
+      'chronology',
+      'priorities',
+      'media',
+      'archives',
+    ],
+  },
+  {
     id: 'territoires',
     title: 'Données communales',
     path: '/api/territoires.json',

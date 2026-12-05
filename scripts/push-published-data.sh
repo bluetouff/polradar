@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+node --input-type=module -e "import { checkPollPublication } from './src/lib/poll-publication.mjs'; checkPollPublication();"
 umask 077
 key_dir=$(mktemp -d "$RUNNER_TEMP/polradar-push.XXXXXX")
 trap 'rm -f -- "$key_dir/key" "$key_dir/known_hosts"; rmdir -- "$key_dir"' EXIT

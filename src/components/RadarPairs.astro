@@ -1,0 +1,183 @@
+---
+import RadarChooser from './RadarChooser.astro';
+import RadarObservation from './RadarObservation.astro';
+import { evidenceFor, pairs, transitions } from '../lib/radar/data';
+import { radarCitation } from '../lib/radar/publication';
+import { formatDate } from '../lib/data';
+
+const ordered = [...pairs].sort((a, b) => b.end.localeCompare(a.end));
+const format = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 });
+const signed = new Intl.NumberFormat('fr-FR', {
+  maximumFractionDigits: 2,
+  signDisplay: 'exceptZero',
+});
+const label = (value: number | null, status: string, below: number | null) =>
+  value !== null
+    ? format.format(value) + ' %'
+    : status === 'non-teste'
+      ? 'Non testé'
+      : below !== null
+        ? '< ' + format.format(below) + ' %'
+        : 'Non publié';
+const types = {
+  ajout: 'Ajout',
+  retrait: 'Retrait',
+  substitution: 'Substitution',
+  multiple: 'Plusieurs changements',
+};
+---
+
+<section
+  class="radar-section"
+  id="hypotheses"
+  aria-labelledby="titre-hypotheses"
+>
+  <h2 id="titre-hypotheses">Comparer deux hypothèses d’une enquête</h2>
+  <p>
+    Les barres montrent les réponses publiées pour chaque configuration. Les
+    différences portent sur des résultats agrégés.
+  </p>
+  {ordered.length === 0 && (
+    <p class="radar-absence">
+      Aucun protocole de comparaison relu à la date d’arrêt.
+    </p>
+  )}
+  <RadarChooser
+    scope="hypotheses"
+    label="Enquête et paire de scénarios"
+    choices={ordered.map((row) => ({
+      id: row.id,
+      label: row.institute + ' · ' + row.title,
+    }))}
+  />
+  <div class="radar-list">
+    {ordered.map((pair, index) => {
+      const a = evidenceFor(pair.aId),
+        b = evidenceFor(pair.bId);
+      const transition = transitions.find(({ id }) => id === pair.transitionId);
+      return (
+        <details class="radar-detail" id={pair.id} open={index === 0}>
+          <summary>
+            <strong>
+              {pair.institute} · {formatDate(pair.end)}
+            </strong>{' '}
+            <span>{pair.title}</span>
+          </summary>
+          <div class="radar-scopes">
+            <div>
+              <strong>A · hypothèse {pair.aNumber}</strong> {a.title}{' '}
+              <small>
+                {a.usefulSample === null
+                  ? 'Effectif utile inconnu'
+                  : a.usefulSample.toLocaleString('fr-FR') +
+                    ' dans la base utile'}
+              </small>
+            </div>
+            <div>
+              <strong>B · hypothèse {pair.bNumber}</strong> {b.title}{' '}
+              <small>
+                {b.usefulSample === null
+                  ? 'Effectif utile inconnu'
+                  : b.usefulSample.toLocaleString('fr-FR') +
+                    ' dans la base utile'}
+              </small>
+            </div>
+          </div>
+          <p class="small">
+            {types[pair.kind as keyof typeof types]}.
+            {pair.added.length > 0 &&
+              ` En B seulement · ${pair.added.join(', ')}.`}
+            {pair.removed.length > 0 &&
+              ` En A seulement · ${pair.removed.join(', ')}.`}
+          </p>
+          <div
+            class="radar-table-frame"
+            role="region"
+            aria-label="Résultats des deux scénarios"
+            tabindex="0"
+          >
+            <table class="radar-table">
+              <caption>
+                Intentions exprimées · échelle commune de 0 à 100 %
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Personne</th>
+                  <th scope="col">A</th>
+                  <th scope="col">B</th>
+                  <th scope="col">Écart B − A</th>
+                </tr>
+              </thead>
+              <tbody>
+                {pair.results.map((row) => (
+                  <tr>
+                    <th scope="row">{row.name}</th>
+                    <td>
+                      {label(row.a, row.aStatus, row.aBelow)}
+                      {row.a !== null && (
+                        <meter
+                          class="radar-meter radar-a"
+                          min="0"
+                          max="100"
+                          value={row.a}
+                          aria-hidden="true"
+                        ></meter>
+                      )}
+                    </td>
+                    <td>
+                      {label(row.b, row.bStatus, row.bBelow)}
+                      {row.b !== null && (
+                        <meter
+                          class="radar-meter radar-b"
+                          min="0"
+                          max="100"
+                          value={row.b}
+                          aria-hidden="true"
+                        ></meter>
+                      )}
+                    </td>
+                    <td>
+                      {row.delta === null
+                        ? 'Indisponible'
+                        : signed.format(row.delta) + ' pt'}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="small">
+            {transition?.pairIds.length ?? 0} institut(s) pour cette transition
+            dans les 60 jours. Médiane entre instituts à partir de trois.
+          </p>
+          {(transition?.results ?? []).some((row) => row.median !== null) && (
+            <ul>
+              {transition?.results
+                .filter((row) => row.median !== null)
+                .map((row) => (
+                  <li>
+                    {row.name} · médiane {signed.format(row.median!)} pt ·
+                    amplitude {format.format(row.amplitude!)} pt
+                  </li>
+                ))}
+            </ul>
+          )}
+          <p>
+            {pair.protocol}{' '}
+            <a href={pair.protocolUrl} rel="noreferrer">
+              Lire le tableau et la méthode de l’institut
+            </a>
+            .
+          </p>
+          <div class="radar-result">
+            <RadarObservation id={pair.aId} caption="Source A" />
+            <RadarObservation id={pair.bId} caption="Source B" />
+          </div>
+          <p class="radar-citation">
+            {radarCitation(pair.title, '/radar/#' + pair.id)}
+          </p>
+        </details>
+      );
+    })}
+  </div>
+</section>

@@ -1,0 +1,240 @@
+.radar-intro .page-title {
+  margin-bottom: 0;
+}
+.radar-intro {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: linear-gradient(121deg, #f8faf8, #e0eeeb 65%, #d7e8ee);
+}
+.radar-intro h1 {
+  font-size: 1.75rem;
+  margin: 0 0 0.35rem;
+}
+.radar-intro p,
+.radar-intro dl {
+  margin: 0;
+}
+.radar-intro dl,
+.radar-reading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1.35rem;
+}
+.radar-intro dt {
+  color: #36545b;
+}
+.radar-intro dd {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 720;
+  font-variant-numeric: tabular-nums;
+}
+.radar-reading {
+  margin: 1rem 0 1.4rem;
+}
+.radar-media-timeline {
+  margin-bottom: 1rem;
+}
+.radar-media-timeline .radar-table caption {
+  text-align: start;
+  padding: 0.3rem 0;
+  color: #36545b;
+}
+.radar-section {
+  scroll-margin-top: 1rem;
+  margin: 0 0 1.8rem;
+  border-top: 2px solid #285761;
+  padding: 1rem 0 0;
+}
+.radar-section h2 {
+  margin: 0 0 0.55rem;
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+}
+.radar-section h3 {
+  font-size: 1.08rem;
+  margin: 0 0 0.5rem;
+}
+.radar-section > p {
+  max-width: 77ch;
+}
+.radar-list {
+  display: grid;
+  gap: 0.45rem;
+}
+.radar-detail {
+  overflow-wrap: anywhere;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: #fcfcf8;
+  padding: 0.75rem clamp(0.7rem, 2vw, 1.1rem);
+}
+.radar-detail + .radar-detail {
+  margin-top: 0.15rem;
+}
+.radar-detail summary,
+.radar-evidence summary {
+  cursor: pointer;
+}
+.radar-detail summary > span {
+  color: #466066;
+  font-size: 0.92rem;
+}
+.radar-detail[open] > summary {
+  margin-bottom: 0.8rem;
+}
+.radar-result,
+.radar-scopes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 0.75rem 1.4rem;
+}
+.radar-result > section,
+.radar-scopes > div {
+  padding: 0.85rem;
+  border: 1px solid #b9d1ce;
+  border-radius: 0.6rem;
+  background: #f0f7f3;
+}
+.radar-scopes > :last-child {
+  background: #eef4f7;
+  border-color: #b7cbd4;
+}
+.radar-scopes small {
+  display: block;
+}
+.radar-absence {
+  padding: 0.65rem 0.8rem;
+  border-left: 3px solid #426772;
+  background: #e7f0f0;
+}
+.radar-value {
+  margin: 0.25rem 0;
+  color: #20515c;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  font-weight: 730;
+}
+.radar-value small {
+  display: inline-block;
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+.radar-source-line {
+  color: #294852;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.radar-source-line > * {
+  display: block;
+}
+.radar-selector {
+  margin: 0.85rem 0;
+  max-width: 38rem;
+}
+.radar-selector label {
+  display: block;
+  font-weight: 650;
+  margin-bottom: 0.28rem;
+}
+.radar-selector select {
+  inline-size: 100%;
+  max-inline-size: 100%;
+  padding: 0.5rem;
+}
+.radar-table-frame {
+  overflow-x: auto;
+  max-inline-size: 100%;
+}
+.radar-table {
+  border-collapse: collapse;
+  inline-size: 100%;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.radar-table caption {
+  padding: 0.35rem 0;
+  color: #395660;
+  text-align: left;
+}
+.radar-table :is(td, th) {
+  padding: 0.35rem clamp(0.25rem, 1vw, 0.7rem);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.radar-table thead {
+  background: #e7f0f0;
+}
+.radar-table meter {
+  display: block;
+}
+.radar-lanes,
+.radar-document-list {
+  padding: 0;
+  margin: 0.5rem 0 0.8rem;
+  list-style: none;
+}
+.radar-lanes li {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(2rem, 2fr) max-content;
+  gap: 0.45rem;
+  align-items: center;
+  padding: 0.27rem 0;
+}
+.radar-lanes :is(svg, meter),
+.radar-table meter,
+.radar-time-axis {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+.radar-lanes svg .track,
+.radar-time-axis .track {
+  stroke: #8da7aa;
+  stroke-width: 1.5;
+}
+.radar-lanes svg .zero {
+  stroke: #35545c;
+  stroke-width: 1.5;
+}
+.radar-lanes svg .bar {
+  stroke: #1b6b68;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.radar-time-axis .bar {
+  fill: #2a7b74;
+}
+.radar-lanes svg circle,
+.radar-time-axis circle {
+  fill: #174751;
+}
+.radar-document-list > li {
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.radar-document-list > li > :is(strong, span, a) {
+  display: block;
+}
+.radar-events {
+  max-height: 32rem;
+  overflow: auto;
+}
+.radar-citation {
+  color: #43616b;
+  overflow-wrap: anywhere;
+  font-size: 0.85rem;
+}
+.radar-evidence {
+  margin-top: 0.6rem;
+}
+.radar [hidden] {
+  display: none !important;
+}
+@media (max-width: 420px) {
+  .radar-lanes li {
+    grid-template-columns: minmax(0, 1fr) minmax(1.6rem, 0.65fr) max-content;
+  }
+}

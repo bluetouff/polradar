@@ -38,6 +38,11 @@ const fields = localContext(
       </div>
     ))}
   </dl>
+  <h4>Comprendre le sujet</h4>
+  <p>
+    Les propositions portent sur des règles nationales. Les chiffres communaux
+    décrivent le territoire et leur année de mesure.
+  </p>
   <nav aria-label="Dossiers de la commune">
     <a href={aplPage + '#commune=' + code} data-local-topic={aplPage}>
       Propositions sur les médecins
@@ -48,6 +53,8 @@ const fields = localContext(
     <a href={'/communes/#commune=' + code} data-local-election>
       Résultats électoraux de 2022
     </a>
+    <a href="/themes/travail/">Emploi et rémunérations</a>
+    <a href="/radar/#preoccupations-programmes">Préoccupations et programmes</a>
   </nav>
   <details>
     <summary>Définitions et sources</summary>

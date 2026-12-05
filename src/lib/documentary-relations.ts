@@ -4,6 +4,7 @@ import { voteCasePath } from './legislative-votes.mjs';
 import { budgetAssessments } from './visual-data';
 import { voteCases } from './votes-data';
 import { questions, type QuestionProposalRelation } from './questions';
+import { proposalTracks } from './proposal-data';
 
 export type DocumentaryNode = { id: string; type: string; url: string };
 type Reference = {
@@ -22,7 +23,10 @@ type Relation =
         | 'version-precedente'
         | 'rapprochement-scrutin'
         | 'comparaison-droit'
-        | 'poste-budgetaire';
+        | 'poste-budgetaire'
+        | 'comparaison-versions';
+      statut?: 'attestee';
+      portee?: 'documentaire';
       origin: DocumentaryNode;
       target: DocumentaryNode;
       qualification: string;
@@ -240,6 +244,48 @@ function buildRelations() {
     }
   }
 
+  for (const track of proposalTracks) {
+    for (const measureId of track.measureIds) {
+      const known = versionsByMeasure.get(measureId);
+      if (!known) continue;
+      for (const state of track.states) {
+        const version = [...known.values()]
+          .sort((a, b) => b.number - a.number)
+          .find((candidate) =>
+            candidate.snapshot.sourceRefs.some(
+              (ref) => ref.sourceId === state.source.id,
+            ),
+          );
+        if (!version) continue;
+        add({
+          type: 'comparaison-versions',
+          origin: versionNode(version.id),
+          target: {
+            id: state.id,
+            type: 'version-document',
+            url: '/evolution/#etat-' + state.id,
+          },
+          qualification: 'document-de-comparaison',
+          statut: 'attestee',
+          portee: 'documentaire',
+          justification:
+            'Le dossier comparatif rattache cette fiche à un passage du même document.',
+          date: { type: state.date.kind, value: state.date.value },
+          sources: [
+            {
+              id: state.source.id,
+              passage: state.source.locator,
+              url: state.source.url,
+              ...(state.source.published
+                ? { publication: state.source.published }
+                : {}),
+            },
+          ],
+        });
+      }
+    }
+  }
+
   return relations;
 }
 
@@ -272,6 +318,11 @@ const labels = new Map<string, string>([
   ),
   ...digitalLawSections.flatMap((section) =>
     section.cases.map((item) => [item.id, item.label] as const),
+  ),
+  ...proposalTracks.flatMap((track) =>
+    track.states.map(
+      (state) => [state.id, track.title + ' · ' + state.edition] as const,
+    ),
   ),
   ...budgetAssessments.map((entry) => [entry.id, entry.label] as const),
 ]);

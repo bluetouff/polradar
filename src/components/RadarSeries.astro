@@ -1,0 +1,253 @@
+---
+import RadarChooser from './RadarChooser.astro';
+import RadarObservation from './RadarObservation.astro';
+import { series } from '../lib/radar/data';
+import { radarCitation } from '../lib/radar/publication';
+import { formatDate } from '../lib/data';
+const decimal = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 });
+const sign = new Intl.NumberFormat('fr-FR', {
+  maximumFractionDigits: 2,
+  signDisplay: 'exceptZero',
+});
+---
+
+<section id="series" class="radar-section" aria-labelledby="titre-series">
+  <h2 id="titre-series">Variations et dispersion des sondages</h2>
+  <p>
+    Dernier terrain de chaque institut dans les 14 jours. Pour les variations,
+    la référence est cherchée 30 jours plus tôt, à 7 jours près.
+  </p>
+  {series.length === 0 && (
+    <p class="radar-absence">
+      Aucune configuration documentée dans la fenêtre.{' '}
+      <a href="/sondages/">Consulter les enquêtes précédentes</a>.
+    </p>
+  )}
+  <RadarChooser
+    scope="series"
+    label="Personne et configuration"
+    choices={series.map((row) => ({ id: row.id, label: row.title }))}
+  />
+  <div class="radar-list">
+    {series.map((row) => {
+      const { variation, dispersion } = row;
+      const history = row.history;
+      const scale = Math.max(
+        1,
+        ...history.map(({ median }) => Math.abs(median ?? 0)),
+      );
+      const hx = (index: number) => 6 + 45 * index;
+      const hy = (value: number) => 27 - (value / scale) * 20;
+      const extent = Math.max(
+        1,
+        ...variation.pairs.map(({ delta }) => Math.abs(delta)),
+      );
+      return (
+        <details id={row.id} class="radar-detail">
+          <summary>
+            <strong>{row.name}</strong> <span>{row.scenario}</span>
+          </summary>
+          <div class="radar-result">
+            <section aria-label="Variation entre terrains comparables">
+              <h3>Variation à périmètre constant</h3>
+              {variation.median === null ? (
+                <p class="radar-absence">
+                  {variation.count}{' '}
+                  {variation.count === 1
+                    ? 'paire documentée'
+                    : 'paires documentées'}{' '}
+                  · médiane disponible à partir de trois instituts.
+                </p>
+              ) : (
+                <p class="radar-value">
+                  {sign.format(variation.median)} points{' '}
+                  <small>sur {variation.count} instituts</small>
+                </p>
+              )}
+              {variation.amplitude !== null && (
+                <p>
+                  Amplitude {decimal.format(variation.amplitude)} points
+                  {variation.iqr !== null &&
+                    ` · écart interquartile ${decimal.format(variation.iqr)} points`}
+                  .
+                </p>
+              )}
+              {variation.pairs.length > 0 && (
+                <ul class="radar-lanes">
+                  {variation.pairs.map((point) => (
+                    <li>
+                      <span>
+                        {point.institute} · {point.days} j
+                      </span>
+                      <svg aria-hidden="true" viewBox="0 0 230 14">
+                        <line x1="6" x2="224" y1="7" y2="7" class="track" />
+                        <line x1="115" x2="115" y1="1" y2="13" class="zero" />
+                        <line
+                          x1="115"
+                          x2={115 + (108 * point.delta) / extent}
+                          y1="7"
+                          y2="7"
+                          class="bar"
+                        />
+                        <circle
+                          cx={115 + (108 * point.delta) / extent}
+                          cy="7"
+                          r="3"
+                        />
+                      </svg>
+                      <strong>{sign.format(point.delta)} pt</strong>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {history.filter(({ median }) => median !== null).length > 1 && (
+                <details>
+                  <summary>Six dates de calcul à périmètre fixe</summary>
+                  <svg
+                    class="radar-time-axis"
+                    aria-hidden="true"
+                    viewBox="0 0 237 54"
+                  >
+                    <line class="track" x1="6" x2="231" y1="27" y2="27" />
+                    {history.map((point, index) => {
+                      const previous = history[index - 1];
+                      return (
+                        point.median !== null && (
+                          <>
+                            {previous?.median != null && (
+                              <line
+                                class="track"
+                                x1={hx(index - 1)}
+                                x2={hx(index)}
+                                y1={hy(previous.median)}
+                                y2={hy(point.median)}
+                              />
+                            )}
+                            <circle
+                              cx={hx(index)}
+                              cy={hy(point.median)}
+                              r="3"
+                            />
+                          </>
+                        )
+                      );
+                    })}
+                  </svg>
+                  <ul>
+                    {history.map((point) => (
+                      <li>
+                        {formatDate(point.date)} ·{' '}
+                        {point.median === null
+                          ? 'Indisponible'
+                          : sign.format(point.median) + ' pt'}
+                      </li>
+                    ))}
+                  </ul>
+                  <p class="small">
+                    Calcul rétrospectif avec les relectures disponibles à chaque
+                    date. Les archives de publication sont séparées.
+                  </p>
+                </details>
+              )}
+              {variation.pairs.length > 0 && (
+                <p class="small">
+                  {variation.up} hausses · {variation.equal} stables ·{' '}
+                  {variation.down} baisses dans les mesures publiées.
+                </p>
+              )}
+            </section>
+            <section aria-label="Dispersion entre instituts">
+              <h3>Écart entre instituts</h3>
+              {dispersion.median === null ? (
+                <p class="radar-absence">
+                  {dispersion.count}{' '}
+                  {dispersion.count === 1
+                    ? 'institut comparable'
+                    : 'instituts comparables'}{' '}
+                  · amplitude disponible à partir de trois.
+                </p>
+              ) : (
+                <p class="radar-value">
+                  {decimal.format(dispersion.amplitude!)} points{' '}
+                  <small>d’amplitude sur {dispersion.count} instituts</small>
+                </p>
+              )}
+              {dispersion.median !== null && (
+                <p>
+                  Médiane {decimal.format(dispersion.median)} %
+                  {dispersion.iqr !== null &&
+                    ` · écart interquartile ${decimal.format(dispersion.iqr)} points`}
+                  .
+                </p>
+              )}
+              {dispersion.points.length > 0 && (
+                <ul class="radar-lanes">
+                  {dispersion.points.map((point) => (
+                    <li>
+                      <span>{point.institute}</span>
+                      <svg aria-hidden="true" viewBox="0 0 230 14">
+                        <line x1="6" x2="224" y1="7" y2="7" class="track" />
+                        <circle
+                          cx={6 + (218 * point.value) / 100}
+                          cy="7"
+                          r="4"
+                        />
+                      </svg>
+                      <strong>{decimal.format(point.value)} %</strong>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {dispersion.points.length > 0 && (
+                <p class="small">
+                  Échelle de 0 à 100 % des intentions exprimées dans cette base.
+                </p>
+              )}
+            </section>
+          </div>
+          <p class="small">
+            {row.population} · {row.base}
+          </p>
+          <details class="radar-evidence">
+            <summary>Données et notices</summary>
+            {variation.pairs.length > 0 && (
+              <ul class="radar-document-list">
+                {variation.pairs.map((point) => (
+                  <li>
+                    <strong>
+                      {point.institute} · {decimal.format(point.previous)} % →{' '}
+                      {decimal.format(point.current)} %
+                    </strong>
+                    {point.belowResolution && (
+                      <p class="small">
+                        L’écart est inférieur à la précision de l’une des
+                        publications.
+                      </p>
+                    )}
+                    <RadarObservation
+                      id={point.previousId}
+                      caption="Terrain de référence"
+                    />
+                    <RadarObservation
+                      id={point.observationId}
+                      caption="Terrain récent"
+                    />
+                  </li>
+                ))}
+              </ul>
+            )}
+            {dispersion.points.map((point) => (
+              <RadarObservation
+                id={point.observationId}
+                caption={`${point.institute} · ${decimal.format(point.value)} % · ${formatDate(point.end)}`}
+              />
+            ))}
+            <p class="radar-citation">
+              {radarCitation(row.title, '/radar/#' + row.id)}
+            </p>
+          </details>
+        </details>
+      );
+    })}
+  </div>
+</section>

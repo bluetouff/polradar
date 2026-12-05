@@ -22,6 +22,8 @@ const routes = [
   '/recherche/',
   '/comparer/',
   '/sondages/',
+  '/radar/',
+  '/sondages/comparer/',
 ];
 const criticalBudgetKiB = {
   '/': 96,
@@ -30,6 +32,8 @@ const criticalBudgetKiB = {
   '/recherche/': 112,
   '/comparer/': 122,
   '/sondages/': 128,
+  '/radar/': 140,
+  '/sondages/comparer/': 120,
 };
 const viewport = { width: 390, height: 844 };
 const network = {
@@ -203,11 +207,31 @@ try {
               await asset.body(),
             ).byteLength;
         }
+        let radarFilterMs = null;
+        if (route === '/radar/') {
+          const selector = page.locator('#series-selection');
+          if (await selector.isVisible()) {
+            const start = await page.evaluate(() => performance.now());
+            await selector.selectOption({ index: 1 });
+            radarFilterMs = await page.evaluate(
+              (begin) =>
+                new Promise((resolve) =>
+                  requestAnimationFrame(() =>
+                    requestAnimationFrame(() =>
+                      resolve(performance.now() - begin),
+                    ),
+                  ),
+                ),
+              start,
+            );
+          }
+        }
         const result = {
           route,
           passage: run,
           ...metrics,
           ...interaction,
+          ...(radarFilterMs === null ? {} : { radarFilterMs }),
           octetsGzip: gzip,
         };
         samples.push(result);

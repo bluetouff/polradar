@@ -75,6 +75,7 @@ export const groups = [
       ],
       ['/economie/declarations/', 'Déclarations et chiffres publics', 'source'],
       ['/sondages/', 'Sondages', 'sondages'],
+      ['/radar/', 'Le Radar', 'sondages'],
       ['/sondages/comparer/', 'Comparer les scénarios de sondage', 'exchange'],
       ['/sondages/notices/', 'Notices officielles des sondages', 'source'],
       ['/sondages/enquetes/', 'Autres enquêtes de campagne', 'sondages'],
@@ -152,7 +153,7 @@ export const primaryNavigation = [
   {
     url: '/sondages/',
     label: 'Sondages',
-    sections: ['/sondages/', '/marches-predictifs/'],
+    sections: ['/sondages/', '/radar/', '/marches-predictifs/'],
   },
   {
     url: '/breves/',

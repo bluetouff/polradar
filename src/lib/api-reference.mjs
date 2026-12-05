@@ -34,6 +34,7 @@ const id = segment(
 const collections = [
   'sondages',
   'comparaisons-sondages',
+  'radar',
   'relations',
   'debats',
   'simulation-budgetaire',
@@ -875,7 +876,7 @@ export const apiRoutes = [
       filter(
         'query',
         { ...str, maxLength: 160 },
-        'Titre ou adresse pour sources, texte ou identifiant pour parlement. Institut, commanditaire, scénario, identifiant ou date AAAA-MM-JJ pour sondages. Titre, description ou code pour economie. Intitulé ou identifiant pour comparaisons-sondages. Identifiant exact de question, mesure ou version pour relations.',
+        'Titre ou adresse pour sources, texte ou identifiant pour parlement. Institut, commanditaire, scénario, identifiant ou date AAAA-MM-JJ pour sondages. Titre, description ou code pour economie. Intitulé ou identifiant pour comparaisons-sondages et radar. Identifiant exact de question, mesure ou version pour relations.',
       ),
       filter(
         'recherche',

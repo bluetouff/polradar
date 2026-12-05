@@ -1,0 +1,290 @@
+---
+import { documentaryChanges, media, priorities } from '../lib/radar/data';
+import { formatDate } from '../lib/data';
+import { stateValue, evidenceDate } from '../lib/proposal-view.mjs';
+import { formatDuration } from '../lib/airtime-view.mjs';
+import RadarMediaTimeline from './RadarMediaTimeline.astro';
+const number = new Intl.NumberFormat('fr-FR');
+const publicationDate = priorities ? formatDate(priorities.date) : null;
+const maxProgram = Math.max(
+  1,
+  ...(priorities?.topics ?? []).map(({ count }) => count),
+);
+---
+
+<section id={media.id} class="radar-section" aria-labelledby="titre-medias">
+  <h2 id="titre-medias">{media.title}</h2>
+  {media.electoral.length === 0 && (
+    <p class="radar-absence">
+      Aucun relevé de la période présidentielle intégré. Le calendrier de
+      l’Arcom commence le {formatDate(media.regime[0].start)}.
+    </p>
+  )}
+  {media.electoral.length > 0 && (
+    <div>
+      <h3>Relevés de la campagne présidentielle</h3>
+      {media.electoral
+        .slice(-12)
+        .toReversed()
+        .map((row) => (
+          <details class="radar-detail">
+            <summary>
+              <strong>
+                {row.media} ·{' '}
+                {row.kind === 'parole' ? 'Temps de parole' : 'Temps d’antenne'}
+              </strong>{' '}
+              · {formatDate(row.end)}
+            </summary>
+            <p>
+              {row.geography} · {row.universe} ·{' '}
+              {row.mode === 'cumul' ? 'Cumul officiel' : 'Relevé de la période'}{' '}
+              du {formatDate(row.start)} au {formatDate(row.end)}.
+            </p>
+            <div
+              class="radar-table-frame"
+              role="region"
+              aria-label="Durées dans le relevé électoral"
+              tabindex="0"
+            >
+              <table class="radar-table">
+                <caption>
+                  Durées du relevé et parts dans l’univers publié
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Personne ou catégorie</th>
+                    <th scope="col">Durée</th>
+                    <th scope="col">Part</th>
+                    <th scope="col">Incrément du cumul</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {row.rows.map((item) => (
+                    <tr>
+                      <th scope="row">{item.label}</th>
+                      <td>{formatDuration(item.seconds)}</td>
+                      <td>
+                        {item.share === null
+                          ? 'Indisponible'
+                          : number.format(item.share) + ' %'}
+                      </td>
+                      <td>
+                        {item.delta?.seconds != null
+                          ? formatDuration(item.delta.seconds)
+                          : item.delta?.status === 'revision'
+                            ? 'Révision du cumul'
+                            : 'Indisponible'}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p>
+              <a href={row.source} rel="noreferrer">
+                Fichier officiel de l’Arcom
+              </a>{' '}
+              · {row.terrainIds.length} terrains documentés au même périmètre.{' '}
+              <a href="/api/radar/v1.json">
+                Identifiants des terrains et du relevé de référence
+              </a>
+              .
+            </p>
+          </details>
+        ))}
+    </div>
+  )}
+  <p>
+    <a href={media.recommendation} rel="noreferrer">
+      Calendrier et définitions de l’Arcom
+    </a>{' '}
+    ·{' '}
+    <a href={media.source} rel="noreferrer">
+      Registre des relevés électoraux
+    </a>
+  </p>
+  <RadarMediaTimeline />
+  <div class="radar-result">
+    <div>
+      <h3>Relevés mensuels hors période électorale</h3>
+      {media.months.length === 0 && (
+        <p class="radar-absence">
+          Aucun relevé mensuel antérieur à la date d’arrêt dans cette édition.
+        </p>
+      )}
+      {media.months.map((month) => (
+        <details class="radar-detail">
+          <summary>
+            <strong>{month.month}</strong> · {month.services.length} médias
+          </summary>
+          <div
+            class="radar-table-frame"
+            role="region"
+            aria-label="Durées par média"
+            tabindex="0"
+          >
+            <table class="radar-table">
+              <caption>Durées publiées par média</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Média</th>
+                  <th scope="col">Durée</th>
+                </tr>
+              </thead>
+              <tbody>
+                {month.services.map((service) => (
+                  <tr>
+                    <th scope="row">{service.name}</th>
+                    <td>{formatDuration(service.totalSeconds)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p>
+            <a href={month.source} rel="noreferrer">
+              Fichier mensuel de l’Arcom
+            </a>{' '}
+            · <a href="/temps-de-parole/">Détail par personnalité</a>
+          </p>
+        </details>
+      ))}
+    </div>
+  </div>
+  <p class="small">
+    <a href="/sondages/">Résultats et bases de sondage</a> · Deux registres avec
+    leurs propres périmètres et unités.
+  </p>
+</section>
+
+<section
+  id="preoccupations-programmes"
+  class="radar-section"
+  aria-labelledby="titre-preoccupations"
+>
+  <h2 id="titre-preoccupations">
+    Préoccupations déclarées et propositions documentées
+  </h2>
+  {priorities ? (
+    <>
+      <p>
+        {priorities.survey.institute} pour {priorities.survey.commissioner} ·
+        publié le {publicationDate}. Fenêtre des documents du{' '}
+        {formatDate(priorities.range.from)} au {formatDate(priorities.range.to)}
+        .
+      </p>
+      <div class="radar-result">
+        <section>
+          <h3>Part des répondants qui citent un sujet</h3>
+          <p class="small">
+            {priorities.survey.base} Jusqu’à {priorities.survey.optionsAllowed}{' '}
+            réponses par personne.
+          </p>
+          <ul class="radar-lanes">
+            {priorities.survey.options.map(({ label, percentage, themeId }) => (
+              <li>
+                <span>
+                  {label}
+                  {!themeId && <small> · sans correspondance</small>}
+                </span>
+                <meter
+                  min="0"
+                  max="100"
+                  value={percentage}
+                  aria-hidden="true"
+                ></meter>
+                <strong>{number.format(percentage)} %</strong>
+              </li>
+            ))}
+          </ul>
+          <p>
+            <a href={priorities.survey.source} rel="noreferrer">
+              Question exacte et résultats de l’enquête
+            </a>
+          </p>
+        </section>
+        <section>
+          <h3>Propositions par thème dans le corpus</h3>
+          <p class="small">
+            {number.format(priorities.proposals.length)} fiches rattachées à un
+            document original daté dans la période.{' '}
+            {number.format(priorities.undated)} premières versions sans date de
+            publication vérifiable sur ce périmètre.
+          </p>
+          <ul class="radar-lanes">
+            {priorities.topics.map((row) => (
+              <li>
+                <a href={'/themes/' + row.id + '/'}>{row.label}</a>
+                <meter
+                  min="0"
+                  max={maxProgram}
+                  value={row.count}
+                  class="radar-b"
+                  aria-hidden="true"
+                ></meter>
+                <strong>{number.format(row.count)}</strong>
+              </li>
+            ))}
+          </ul>
+          <p class="small">
+            Le CSV garde chaque document et sa date. Le JSON distingue les
+            sources plus anciennes indexées pendant la fenêtre.
+          </p>
+          <a
+            href="/api/radar/programmes-csv.txt"
+            download="polradar-radar-programmes.csv"
+          >
+            Télécharger les fiches et les documents (CSV)
+          </a>
+        </section>
+      </div>
+    </>
+  ) : (
+    <p class="radar-absence">
+      Aucune enquête de préoccupations ni période de comparaison disponible dans
+      cette édition.
+    </p>
+  )}
+</section>
+
+<section
+  id="modifications"
+  class="radar-section"
+  aria-labelledby="titre-modifications"
+>
+  <h2 id="titre-modifications">Modifications documentées des programmes</h2>
+  {documentaryChanges.length === 0 && (
+    <p class="radar-absence">
+      Aucune nouvelle comparaison de documents datés disponible.
+    </p>
+  )}
+  {documentaryChanges.length > 0 && (
+    <ul class="radar-document-list">
+      {documentaryChanges.slice(0, 8).map((change) => (
+        <li>
+          <strong>
+            <a href={change.url}>{change.title}</a>
+          </strong>
+          <div class="radar-result">
+            <div>
+              {evidenceDate(change.before)} · {stateValue(change.before)}{' '}
+              <a href={change.before.source.url} rel="noreferrer">
+                Première pièce
+              </a>
+            </div>
+            <div>
+              {evidenceDate(change.after)} · {stateValue(change.after)}{' '}
+              <a href={change.after.source.url} rel="noreferrer">
+                Pièce suivante
+              </a>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  )}
+  <p>
+    <a href="/evolution/">Voir les versions, portées et sources</a> ·{' '}
+    <a href="/radar/programmes.xml">Flux des évolutions documentaires</a>
+  </p>
+</section>

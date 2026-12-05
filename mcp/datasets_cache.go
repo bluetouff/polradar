@@ -15,7 +15,7 @@ const (
 	cachedCollectionRowLimit     = 4096
 )
 
-// Each immutable release has at most three indexed collections. Neither queries
+// Each immutable release has a fixed list of indexed collections. Neither queries
 // nor requested identifiers become cache keys.
 type publicationCache struct {
 	mu    sync.Mutex
@@ -33,7 +33,7 @@ type publishedCollection struct {
 
 func indexedCollection(name string) bool {
 	switch name {
-	case "sources", "debats", "economie":
+	case "sources", "debats", "economie", "radar":
 		return true
 	default:
 		return false
@@ -78,7 +78,7 @@ func (c *snapshot) readPublishedCollection(name string, def collection, limit in
 		json.Unmarshal(doc[def.key], &data.rows) != nil || data.rows == nil {
 		return nil, invalidCorpus
 	}
-	if (name == "debats" || name == "simulation-budgetaire") && record(doc).str("sourceCommit") != c.commit {
+	if (name == "debats" || name == "simulation-budgetaire" || name == "radar") && record(doc).str("sourceCommit") != c.commit {
 		return nil, invalidCorpus
 	}
 	if name == "comparaisons-sondages" {
