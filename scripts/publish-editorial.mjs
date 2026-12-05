@@ -247,9 +247,10 @@ function publishCampaignMedia(
         (replay ? 'replay-' : 'report-') +
         stamp(row.url + (replay ? '' : '#' + subject));
       const prior = db.events.find((event) => event.id === id);
-      const equivalent = db.events.find(
+      const equivalent = db.events.some(
         (event) =>
           event.id !== id &&
+          event.kind === 'past' &&
           event.sources.includes(ref.id) &&
           (replay ||
             ((fold(event.title) + ' ').includes(subject + ' ') &&
