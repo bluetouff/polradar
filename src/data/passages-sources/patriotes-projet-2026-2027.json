@@ -1,0 +1,668 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf",
+  "sha256Original": "90d0748445644a433b594864cf553a03245739e07cb65672f01c1c0b49be6f83",
+  "passages": [
+    {
+      "texte": "Mettre fin à l’immigration de travail et à la directive européenne des travailleurs détachés.",
+      "repere": "PDF, page 10, immigration",
+      "fragment": "page=10"
+    },
+    {
+      "texte": "le calcul, l’histoire, la géographie et les sciences",
+      "repere": "PDF, page 7, éducation",
+      "fragment": "page=7"
+    },
+    {
+      "texte": "Toutes les données stratégiques doivent être hébergées sur des serveurs publics ou contrôlés par l’ANSSI.",
+      "repere": "Souveraineté numérique, paragraphe sur les données sensibles",
+      "fragment": "page=7"
+    },
+    {
+      "texte": "Refuser l’identité numérique européenne.",
+      "repere": "Libertés publiques, passage sur l’identité numérique européenne",
+      "fragment": "page=12"
+    },
+    {
+      "texte": "Le code source des outils publics doit être libre et auditable.",
+      "repere": "Souveraineté numérique, paragraphe sur la doctrine numérique",
+      "fragment": "page=7"
+    },
+    {
+      "texte": "Une institution dédiée — un Commissariat à la souveraineté numérique — doit piloter cette politique et veiller à son exécution.",
+      "repere": "Souveraineté numérique, paragraphe sur la loi et le commissariat",
+      "fragment": "page=7"
+    },
+    {
+      "texte": "Il faut engager un plan de démantèlement des éoliennes installées et de recyclage des matériaux qui en sont issus.",
+      "repere": "PDF, feuillet 3, passage sur l’éolien terrestre et maritime.",
+      "fragment": "page=3"
+    },
+    {
+      "texte": "remettre en cause le regroupement familial",
+      "repere": "Projet 2026-2027, rubrique Immigration, passage sur la Convention européenne des droits de l’homme.",
+      "fragment": "page=10"
+    },
+    {
+      "texte": "Construire les dizaines de milliers de places de prison qui manquent et expulser les prisonniers étrangers (ils représentent 25% du total des prisonniers).",
+      "repere": "Projet 2026-2027, volet Justice, passage sur les places de prison.",
+      "fragment": "page=11"
+    },
+    {
+      "texte": "PATRIOTES LES ÉNERGIE Quitter le marché européen de l’électricité.",
+      "repere": "PDF, page 3. Repère : Quitter le marché européen de l’électricité.",
+      "fragment": "page=3"
+    },
+    {
+      "texte": "Soutenir les familles et les proches aidants, maillon essentiel du quotidien.",
+      "repere": "PDF, page 6, passage sur « Démarches des aidants ».",
+      "fragment": "page=6"
+    },
+    {
+      "texte": "une prise en charge continue, et",
+      "repere": "PDF, page 6, passage sur « Soins spécialisés et handicap ».",
+      "fragment": "page=6"
+    },
+    {
+      "texte": "Les lois restreignant la liberté d’expression doivent être supprimées.",
+      "repere": "Liberté d’expression · p. 12",
+      "fragment": "page=12"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "philippot-immigration-oqtf",
+      "version": 1,
+      "repere": "PDF, page 10, immigration",
+      "ancreFiche": "",
+      "fragment": "page=10",
+      "empreinte": "f412baf3d480f22f5cc9ed44cfa448377b756d33b56ace7b2412ae89f5b62ab4",
+      "termes": [
+        "directive",
+        "détachés",
+        "européenne",
+        "fin",
+        "immigration",
+        "mettre",
+        "travail",
+        "travailleurs"
+      ]
+    },
+    {
+      "fiche": "philippot-education-francais",
+      "version": 1,
+      "repere": "PDF, page 7, éducation",
+      "ancreFiche": "",
+      "fragment": "page=7",
+      "empreinte": "ed7edfd3ed280db7b3de75947f0d8fefa695d8742af3ce12dd1bf4a44f63850c",
+      "termes": ["calcul", "géographie", "histoire", "sciences"]
+    },
+    {
+      "fiche": "philippot-institutions-hebergement-strategique",
+      "version": 1,
+      "repere": "Souveraineté numérique, paragraphe sur les données sensibles",
+      "ancreFiche": "",
+      "fragment": "page=7",
+      "empreinte": "6227b4c4ad1b14930ce4e21d80e34730b42279f3c7132b349025d3bdc2e8b39e",
+      "termes": [
+        "anssi",
+        "contrôlés",
+        "doivent",
+        "données",
+        "hébergées",
+        "publics",
+        "serveurs",
+        "stratégiques",
+        "toutes",
+        "être"
+      ]
+    },
+    {
+      "fiche": "philippot-europe-identite-numerique",
+      "version": 1,
+      "repere": "Libertés publiques, passage sur l’identité numérique européenne",
+      "ancreFiche": "",
+      "fragment": "page=12",
+      "empreinte": "39bc28f4969203708c97bcff93c8ebb4c1d62bc15928af6aa60600ed5cc8d219",
+      "termes": ["européenne", "identité", "numérique", "refuser"]
+    },
+    {
+      "fiche": "philippot-institutions-logiciels-auditables",
+      "version": 1,
+      "repere": "Souveraineté numérique, paragraphe sur la doctrine numérique",
+      "ancreFiche": "",
+      "fragment": "page=7",
+      "empreinte": "f7726246f8eb143b3c6ae0d177b90ad005cf59f64226a9af958785326b29bc47",
+      "termes": [
+        "auditable",
+        "code",
+        "doit",
+        "libre",
+        "outils",
+        "publics",
+        "source",
+        "être"
+      ]
+    },
+    {
+      "fiche": "philippot-institutions-commissariat-numerique",
+      "version": 1,
+      "repere": "Souveraineté numérique, paragraphe sur la loi et le commissariat",
+      "ancreFiche": "",
+      "fragment": "page=7",
+      "empreinte": "5e6d411bff65aa7c15ea5b53da21255f75b11881e4dd85044a51962ea82331ce",
+      "termes": [
+        "commissariat",
+        "doit",
+        "dédiée",
+        "exécution",
+        "institution",
+        "numérique",
+        "piloter",
+        "politique",
+        "souveraineté",
+        "veiller"
+      ]
+    },
+    {
+      "fiche": "philippot-eolien-demantelement",
+      "version": 2,
+      "repere": "PDF, feuillet 3, passage sur l’éolien terrestre et maritime.",
+      "ancreFiche": "",
+      "fragment": "page=3",
+      "empreinte": "8f1582c3702b61ee3f6202c35176b7952e6d9b485365701a4e9d8fb0e46703d0",
+      "termes": [
+        "démantèlement",
+        "engager",
+        "faut",
+        "installées",
+        "issus",
+        "matériaux",
+        "plan",
+        "qui",
+        "recyclage",
+        "sont",
+        "éoliennes"
+      ]
+    },
+    {
+      "fiche": "patriotes-regroupement-familial",
+      "version": 1,
+      "repere": "Projet 2026-2027, rubrique Immigration, passage sur la Convention européenne des droits de l’homme.",
+      "ancreFiche": "",
+      "fragment": "page=10",
+      "empreinte": "4e2fa22e1b63e820c18cd8f57193b1f48e17355c1b0fdc668e3325144dad4f7a",
+      "termes": ["cause", "familial", "regroupement", "remettre"]
+    },
+    {
+      "fiche": "patriotes-nouvelles-places-prison",
+      "version": 1,
+      "repere": "Projet 2026-2027, volet Justice, passage sur les places de prison.",
+      "ancreFiche": "",
+      "fragment": "page=11",
+      "empreinte": "2f3442697466a1467467f8f84d528ff423eaabce5024e7744cf169affbab3bce",
+      "termes": [
+        "construire",
+        "dizaines",
+        "expulser",
+        "manquent",
+        "milliers",
+        "places",
+        "prison",
+        "prisonniers",
+        "qui",
+        "représentent",
+        "total",
+        "étrangers"
+      ]
+    },
+    {
+      "fiche": "patriotes-quitter-le-marche-europeen-de-lelectricite",
+      "version": 2,
+      "repere": "PDF, page 3. Repère : Quitter le marché européen de l’électricité.",
+      "ancreFiche": "page=3",
+      "fragment": "page=3",
+      "empreinte": "d4da06fc9d6d1bfcef81024870635800bfecc937a2abe63b8a8a4d5b5a3ac277",
+      "termes": [
+        "européen",
+        "marché",
+        "patriotes",
+        "quitter",
+        "électricité",
+        "énergie"
+      ]
+    },
+    {
+      "fiche": "les-patriotes-creer-un-interlocuteur-unique-pour-les-demarches-liees-au-handicap",
+      "version": 1,
+      "repere": "PDF, page 6, passage sur « Démarches des aidants ».",
+      "ancreFiche": "page=6",
+      "fragment": "page=6",
+      "empreinte": "549ecaa9dd24e5659e064acc6411b4ba80b8a95b1d0b65427d9d5a522c02ede0",
+      "termes": [
+        "aidants",
+        "essentiel",
+        "familles",
+        "maillon",
+        "proches",
+        "quotidien",
+        "soutenir"
+      ]
+    },
+    {
+      "fiche": "les-patriotes-renforcer-le-depistage-precoce-et-le-suivi-en-sante-mentale-des-personnes",
+      "version": 1,
+      "repere": "PDF, page 6, passage sur « Soins spécialisés et handicap ».",
+      "ancreFiche": "page=6",
+      "fragment": "page=6",
+      "empreinte": "bf6f08ae8eeadd1c696c6be9b3f3dba0a2b27a7c55bf5cd889834c0e1f519035",
+      "termes": ["charge", "continue", "prise"]
+    },
+    {
+      "fiche": "philippot-liberte-expression-reglement-dsa",
+      "version": 1,
+      "repere": "Liberté d’expression · p. 12",
+      "ancreFiche": "page=12",
+      "fragment": "page=12",
+      "empreinte": "31c1dae0000946f32918c64ed5f7b5ba8f5f3b4cbac2063068acc32128508102",
+      "termes": [
+        "doivent",
+        "expression",
+        "liberté",
+        "lois",
+        "restreignant",
+        "supprimées",
+        "être"
+      ]
+    },
+    {
+      "fiche": "philippot-supprimer-conseil-ordre",
+      "version": 2,
+      "repere": "Santé · p. 5",
+      "ancreFiche": "page=5",
+      "fragment": "page=5",
+      "empreinte": "695ed667cb21a15debc56c0e3354241a4f45554e5fdcb4b2c107e6eed21e307f",
+      "termes": [
+        "aujourd",
+        "conseil",
+        "discrédité",
+        "faut",
+        "hui",
+        "ordre",
+        "supprimer"
+      ]
+    },
+    {
+      "fiche": "philippot-enquete-parlementaire-epstein",
+      "version": 1,
+      "repere": "Protection de l’enfance · p. 5",
+      "ancreFiche": "page=5",
+      "fragment": "page=5",
+      "empreinte": "b36c76ddfb044d9c9140e33b8226aa93bf45f879e9a42822ee5df0e5f15e662f",
+      "termes": [
+        "affaire",
+        "epstein",
+        "faire",
+        "français",
+        "lumière",
+        "toute",
+        "volet"
+      ]
+    },
+    {
+      "fiche": "philippot-investir-nucleaire-hydroelectricite",
+      "version": 1,
+      "repere": "Écologie et protection animale · p. 6",
+      "ancreFiche": "page=6",
+      "fragment": "page=6",
+      "empreinte": "73db7c8006ffbd0fb44458eafb5b4eb9d1e2e0710151101d95829e73a8626cd0",
+      "termes": [
+        "génération",
+        "hydroélectriques",
+        "infrastructures",
+        "nouvelle",
+        "nucléaire"
+      ]
+    },
+    {
+      "fiche": "philippot-abattage-sans-etourdissement",
+      "version": 1,
+      "repere": "Écologie et protection animale · p. 6",
+      "ancreFiche": "page=6",
+      "fragment": "page=6",
+      "empreinte": "2a3be7ff02c7ca319a80da8cf261fa9d11bb66f85f758fdb594390bfc38a57b3",
+      "termes": [
+        "abattage",
+        "animaux",
+        "faut",
+        "inflige",
+        "interdire",
+        "intolérable",
+        "qui",
+        "rituel",
+        "sans",
+        "souffrance",
+        "étourdissement"
+      ]
+    },
+    {
+      "fiche": "philippot-refuges-animaux",
+      "version": 1,
+      "repere": "Écologie et protection animale · p. 6",
+      "ancreFiche": "page=6",
+      "fragment": "page=6",
+      "empreinte": "0f9d6969017e16d747f5a97fb0552d13287f0d63e221e631de2349ecd720401b",
+      "termes": ["accueil", "animaux", "soutien", "structures"]
+    },
+    {
+      "fiche": "philippot-instruction-civique-secondaire",
+      "version": 1,
+      "repere": "École · p. 7",
+      "ancreFiche": "page=7",
+      "fragment": "page=7",
+      "empreinte": "cd4fa9f30c283cf64fc931446fef67b9f53645f22f998d3a29e42bbd3450251c",
+      "termes": [
+        "civique",
+        "doit",
+        "exigeante",
+        "mise",
+        "niveaux",
+        "place",
+        "secondaire",
+        "tous",
+        "éducation",
+        "être"
+      ]
+    },
+    {
+      "fiche": "philippot-emprunt-direct-banque-france",
+      "version": 1,
+      "repere": "Financement de l’État · p. 9",
+      "ancreFiche": "page=9",
+      "fragment": "page=9",
+      "empreinte": "e10e7b2dfa0eff6910a46df5a5e46d43bc8c1f0e9cbe5af3887835fb6e659bc5",
+      "termes": ["auprès", "banque", "directement", "france"]
+    },
+    {
+      "fiche": "philippot-refuser-etat-nouvelle-caledonie",
+      "version": 1,
+      "repere": "Outre-mer · p. 11",
+      "ancreFiche": "page=11",
+      "fragment": "page=11",
+      "empreinte": "c4e8e4ba700558e8f4cabfc2b4980bd5a4d42c13e53632cd305973ca4915f78e",
+      "termes": ["calédonie", "création", "nouvelle", "état"]
+    },
+    {
+      "fiche": "philippot-simplifier-mecenat-patrimoine",
+      "version": 1,
+      "repere": "Culture et patrimoine · p. 12",
+      "ancreFiche": "page=12",
+      "fragment": "page=12",
+      "empreinte": "24acb0f51194ea9079f60b6423e42a0800a6db401918a6e9fba92d540d85b7f0",
+      "termes": [
+        "budgets",
+        "bâti",
+        "campagnes",
+        "culturels",
+        "faut",
+        "grandes",
+        "menacé",
+        "mener",
+        "nationales",
+        "profit",
+        "péril",
+        "restauration",
+        "rééquilibrer",
+        "édifices"
+      ]
+    },
+    {
+      "fiche": "philippot-enseigner-histoire-artistique",
+      "version": 1,
+      "repere": "Culture et patrimoine · p. 12",
+      "ancreFiche": "page=12",
+      "fragment": "page=12",
+      "empreinte": "69c32aea827780a7d34dfb64e68fbd9ace4cc05726911b9cb458c76d7046366e",
+      "termes": [
+        "artistique",
+        "culturelle",
+        "enseignement",
+        "histoire",
+        "structuré"
+      ]
+    },
+    {
+      "fiche": "philippot-reserver-les-revisions-de-la-constitution-au-referendum",
+      "version": 1,
+      "repere": "Page 2",
+      "ancreFiche": "page=2",
+      "fragment": "page=2",
+      "empreinte": "c8d6d9eeb20553a38624bd3c46a92327307618ab00d402a9be281bea2b7b5f74",
+      "termes": [
+        "congrès",
+        "constitution",
+        "donc",
+        "permettre",
+        "procédure",
+        "référendum",
+        "révision",
+        "supprimer"
+      ]
+    },
+    {
+      "fiche": "philippot-organiser-des-inspections-inopinees-des-etablissements-et-des-familles-daccuei",
+      "version": 1,
+      "repere": "Page 5",
+      "ancreFiche": "page=5",
+      "fragment": "page=5",
+      "empreinte": "853c1545011f0c40bf06ff4859a88e2d5b8ded4dc6212163f15be1c4bb49ea23",
+      "termes": [
+        "aide",
+        "autour",
+        "enfance",
+        "enfant",
+        "entièrement",
+        "intérêt",
+        "refonder",
+        "sociale"
+      ]
+    },
+    {
+      "fiche": "philippot-planifier-une-sortie-des-services-des-gafam-en-trois-ans",
+      "version": 2,
+      "repere": "Souveraineté numérique, « Nationaliser les données sensibles », p. 7",
+      "ancreFiche": "page=7",
+      "fragment": "page=7",
+      "empreinte": "6227b4c4ad1b14930ce4e21d80e34730b42279f3c7132b349025d3bdc2e8b39e",
+      "termes": [
+        "anssi",
+        "contrôlés",
+        "doivent",
+        "données",
+        "hébergées",
+        "publics",
+        "serveurs",
+        "stratégiques",
+        "toutes",
+        "être"
+      ]
+    },
+    {
+      "fiche": "patriotes-projet-renforcer-police-justice-protection-enfants",
+      "version": 1,
+      "repere": "PDF p. 5, Protection de l’enfance · Premier point.",
+      "ancreFiche": "page=5",
+      "fragment": "page=5",
+      "empreinte": "d5c92c2d15895ecfab0f05121c80a63f89764d4e791c0d196df47f2ab89ac910",
+      "termes": ["justice", "moyens", "police", "spécialisés"]
+    },
+    {
+      "fiche": "patriotes-projet-refuser-armee-europeenne",
+      "version": 1,
+      "repere": "PDF p. 10, Guerre et paix · Rejeter la création d’une armée européenne.",
+      "ancreFiche": "page=10",
+      "fragment": "page=10",
+      "empreinte": "9bcb90e0e8ab26acb66f0b39cd6511edda46ca52698d34f5ddcd68f8347fb014",
+      "termes": ["armée", "création", "européenne", "rejeter"]
+    },
+    {
+      "fiche": "patriotes-projet-recentrer-activite-police",
+      "version": 1,
+      "repere": "PDF p. 11, Sécurité, justice · Recentrer le travail des policiers.",
+      "ancreFiche": "page=11",
+      "fragment": "page=11",
+      "empreinte": "baa4d9f104bbbc9ee36152c3c5bfeb4a56b714e5a35485c299f7962107f8bd2f",
+      "termes": [
+        "contre",
+        "délinquance",
+        "faut",
+        "lutte",
+        "maintien",
+        "ordre",
+        "prévention",
+        "recentrer"
+      ]
+    },
+    {
+      "fiche": "patriotes-projet-reviser-fiscalite-outre-mer-mena-entreprises",
+      "version": 1,
+      "repere": "PDF p. 11, Outre-mer · Mener une véritable politique de lutte contre la vie chère.",
+      "ancreFiche": "page=11",
+      "fragment": "page=11",
+      "empreinte": "ac676b46426e2dcc5fa9ecc5fdf71d61a092ac3e5c45baf6653a0de9ac2a6552",
+      "termes": [
+        "alléger",
+        "charges",
+        "doit",
+        "entreprises",
+        "fiscalité",
+        "locales",
+        "ménages",
+        "revue",
+        "spécifique",
+        "être"
+      ]
+    },
+    {
+      "fiche": "patriotes-projet-protection-enfant-priorite-justice",
+      "version": 1,
+      "repere": "PDF, page 5, Protection de l’enfance, traitement des dossiers.",
+      "ancreFiche": "page=5",
+      "fragment": "page=5",
+      "empreinte": "3053fb26a8402a35b3fa27782683ab9530b8f070a8137ed637f7cba1d1bdb1dd",
+      "termes": [
+        "agressions",
+        "contre",
+        "doivent",
+        "dossiers",
+        "enfants",
+        "judiciaires",
+        "placés",
+        "priorités",
+        "sommet",
+        "viols",
+        "être"
+      ]
+    },
+    {
+      "fiche": "patriotes-projet-personnes-handicapees-refus-incitation-euthanasie",
+      "version": 1,
+      "repere": "PDF, page 6, Handicap, fin de vie.",
+      "ancreFiche": "page=6",
+      "fragment": "page=6",
+      "empreinte": "4fd0031d7a49255fce8ab697616bf418fed3ef7fa35eb7def01517a89be3a22e",
+      "termes": [
+        "assumée",
+        "déguisée",
+        "euthanasie",
+        "handicap",
+        "incitation",
+        "personnes",
+        "politique",
+        "refuser",
+        "situation",
+        "toute"
+      ]
+    },
+    {
+      "fiche": "patriotes-projet-tpe-pme-alleger-impots-independants",
+      "version": 1,
+      "repere": "PDF, page 9, Finances publiques, principes fiscaux.",
+      "ancreFiche": "page=9",
+      "fragment": "page=9",
+      "empreinte": "4253c06becfe612f4fbdc4e3eb3d200d3625d97efa143969cf02e4c87b111b16",
+      "termes": ["entreprises", "indépendants", "petites"]
+    },
+    {
+      "fiche": "patriotes-projet-lutter-optimisation-fiscale-grands-groupes",
+      "version": 1,
+      "repere": "PDF, page 9, Finances publiques, principes fiscaux.",
+      "ancreFiche": "page=9",
+      "fragment": "page=9",
+      "empreinte": "87217b8d804d2bce5d0c7a51c2313accd96ace2eee310918ed109604c8764c2f",
+      "termes": ["fiscale", "grands", "groupes", "optimisation"]
+    },
+    {
+      "fiche": "patriotes-projet-reduire-doublons-fonction-publique-territoriale",
+      "version": 1,
+      "repere": "PDF, page 9, Finances publiques, tableau des économies visées.",
+      "ancreFiche": "page=9",
+      "fragment": "page=9",
+      "empreinte": "50399b325bb802c6507008869478ef11ab21b129b4acc531324e092c63d92deb",
+      "termes": ["doublons", "fonction", "publique", "territoriale"]
+    },
+    {
+      "fiche": "patriotes-projet-sanctionner-premiere-infraction",
+      "version": 1,
+      "repere": "PDF, page 11, Sécurité, justice, procédure pénale.",
+      "ancreFiche": "page=11",
+      "fragment": "page=11",
+      "empreinte": "e87597925cc4ba764a4d3e386f6ff802804d884857b5760812db0e1d325a5c3f",
+      "termes": [
+        "convient",
+        "donc",
+        "dès",
+        "généraliser",
+        "infraction",
+        "peines",
+        "planchers",
+        "première",
+        "réinstaurer",
+        "sanctions"
+      ]
+    },
+    {
+      "fiche": "patriotes-projet-outre-mer-formation-emploi-industries",
+      "version": 1,
+      "repere": "PDF, page 11, Outre-mer, valoriser l’ancrage ultramarin.",
+      "ancreFiche": "page=11",
+      "fragment": "page=11",
+      "empreinte": "7c5afc3d7ba290e8bfbb66d2bfd77b39d3ab349b4aaaeab9b182237d11f9e8cf",
+      "termes": [
+        "adaptée",
+        "chaque",
+        "durables",
+        "emploi",
+        "encourager",
+        "faut",
+        "formation",
+        "implantation",
+        "industries",
+        "local",
+        "réalités",
+        "territoire",
+        "économiques"
+      ]
+    },
+    {
+      "fiche": "patriotes-projet-strasbourg-reaffecter-siege-parlement-europeen",
+      "version": 1,
+      "repere": "PDF, page 16, Le Frexit en dix questions, question 9.",
+      "ancreFiche": "page=16",
+      "fragment": "page=16",
+      "empreinte": "8d4cd692280b00773b3bdee8fed8c1e3843c2cf9bf6f9007379b2e9ede4deb10",
+      "termes": ["européen", "parlement", "siège", "strasbourg"]
+    }
+  ]
+}
