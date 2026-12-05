@@ -84,9 +84,24 @@ test('Les filtres natifs gardent une adresse locale, les sources et les exports'
   const response = await request.get('/api/radar/v1.json');
   expect(response.ok()).toBe(true);
   const data = await response.json();
-  expect(
-    data.series.some((series: { id: string }) => '#' + series.id === target),
-  ).toBe(true);
+  const counts = new Map<string, number>();
+  const series: { id: string; title: string }[] = data.series;
+  for (const { title } of series)
+    counts.set(title, (counts.get(title) ?? 0) + 1);
+  const choices = await scenario
+    .locator('option')
+    .evaluateAll((options) =>
+      Object.fromEntries(
+        options.map((option) => [
+          (option as HTMLOptionElement).value,
+          option.textContent,
+        ]),
+      ),
+    );
+  for (const { id, title } of series)
+    if ((counts.get(title) ?? 0) > 1)
+      expect(choices[id]).toContain('notice p.');
+  expect(series.some(({ id }) => '#' + id === target)).toBe(true);
   expect(data.sourceCommit).toHaveLength(40);
   expect(data.methodVersion).toBe('radar-v1');
   const csv = await request.get('/api/radar/sondages-csv.txt');

@@ -32,6 +32,17 @@
   font-weight: 720;
   font-variant-numeric: tabular-nums;
 }
+@media (max-width: 34rem) {
+  .radar-intro dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+  .radar-intro dt {
+    font-size: 0.82rem;
+    overflow-wrap: anywhere;
+  }
+}
 .radar-reading {
   margin: 1rem 0 1.4rem;
 }
