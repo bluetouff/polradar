@@ -141,11 +141,12 @@ func serveData(w http.ResponseWriter, r *http.Request, data *store) {
 		apiError(w, r, 400, errFilter.Error())
 		return
 	}
-	c, err := data.loadContext(r.Context())
+	c, release, err := data.borrow(r.Context())
 	if err != nil {
 		apiError(w, r, 503, err.Error())
 		return
 	}
+	defer release()
 	if q.Has("expectedRevision") {
 		if len(q["expectedRevision"]) != 1 || !commitID.MatchString(q.Get("expectedRevision")) {
 			apiError(w, r, 400, errFilter.Error())

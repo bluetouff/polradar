@@ -137,6 +137,9 @@ type catalog struct {
 type snapshot struct {
 	contract     *dataContract
 	extraMu      sync.Mutex
+	readersMu    sync.Mutex
+	readers      int
+	readersDone  chan struct{}
 	publications publicationCache
 	editorial    *dossiers
 	territorial  *territories
@@ -195,12 +198,50 @@ func (s *store) load() (*snapshot, error) {
 }
 
 func (s *store) loadContext(ctx context.Context) (*snapshot, error) {
+	return s.loadSnapshot(ctx, false)
+}
+
+func (s *store) borrow(ctx context.Context) (*snapshot, func(), error) {
+	c, err := s.loadSnapshot(ctx, true)
+	if err != nil {
+		return nil, nil, err
+	}
+	return c, c.releaseReader, nil
+}
+
+func (c *snapshot) holdReader() {
+	c.readersMu.Lock()
+	defer c.readersMu.Unlock()
+	if c.readers == 0 {
+		c.readersDone = make(chan struct{})
+	}
+	c.readers++
+}
+
+func (c *snapshot) releaseReader() {
+	c.readersMu.Lock()
+	defer c.readersMu.Unlock()
+	c.readers--
+	if c.readers == 0 {
+		close(c.readersDone)
+		c.readersDone = nil
+	}
+}
+
+func (s *store) loadSnapshot(ctx context.Context, borrow bool) (result *snapshot, err error) {
 	s.init.Do(func() { s.loadSlot = make(chan struct{}, 1) })
 	select {
 	case <-ctx.Done():
 		return nil, ctx.Err()
 	case s.loadSlot <- struct{}{}:
 		defer func() { <-s.loadSlot }()
+	}
+	if borrow {
+		defer func() {
+			if result != nil {
+				result.holdReader()
+			}
+		}()
 	}
 	if err := ctx.Err(); err != nil {
 		return nil, err
@@ -233,7 +274,26 @@ func (s *store) loadContext(ctx context.Context) (*snapshot, error) {
 	if err := c.contract.check("corpus"); err != nil {
 		return nil, err
 	}
+	if c.corpusDigest == "" {
+		// Old releases lack a hash. Validate their bounded catalogue first.
+		if err := s.fillSnapshot(c); err != nil {
+			return nil, err
+		}
+	}
 	if s.current != nil {
+		if c.corpusDigest != "" && verifyCatalog(root, c.commit, c.corpusDigest) != nil {
+			return nil, invalidCorpus
+		}
+		s.current.readersMu.Lock()
+		done := s.current.readersDone
+		s.current.readersMu.Unlock()
+		if done != nil {
+			select {
+			case <-done:
+			case <-ctx.Done():
+				return nil, ctx.Err()
+			}
+		}
 		if err := s.current.retrieval.retire(ctx); err != nil {
 			return nil, err
 		}
@@ -242,15 +302,28 @@ func (s *store) loadContext(ctx context.Context) (*snapshot, error) {
 		s.release, s.current = "", nil
 		runtime.GC()
 	}
+	if c.corpusDigest != "" {
+		if err := s.fillSnapshot(c); err != nil {
+			return nil, err
+		}
+	}
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	s.release, s.current = root, c
+	return c, nil
+}
+
+func (s *store) fillSnapshot(c *snapshot) error {
 	read := readCatalog
 	if s.build {
 		read = readBuildCatalog
 	}
-	if err := read(root, c.commit, c.corpusDigest, &c.catalog); err != nil {
-		return nil, invalidCorpus
+	if err := read(c.root, c.commit, c.corpusDigest, &c.catalog); err != nil {
+		return invalidCorpus
 	}
-	if _, err = time.Parse(time.DateOnly, c.Meta.Updated); err != nil || len(c.Measures) == 0 || len(c.Candidates) == 0 || len(c.Sources) == 0 {
-		return nil, invalidCorpus
+	if _, err := time.Parse(time.DateOnly, c.Meta.Updated); err != nil || len(c.Measures) == 0 || len(c.Candidates) == 0 || len(c.Sources) == 0 {
+		return invalidCorpus
 	}
 	for _, v := range c.Sources {
 		c.bySource[v.ID] = v
@@ -268,7 +341,7 @@ func (s *store) loadContext(ctx context.Context) (*snapshot, error) {
 	searchThemes := make(map[string]string, len(c.SearchThemes))
 	for _, v := range c.SearchThemes {
 		if v.ID == "" || v.Label == "" || searchThemes[v.ID] != "" {
-			return nil, invalidCorpus
+			return invalidCorpus
 		}
 		searchThemes[v.ID] = v.Label
 	}
@@ -278,20 +351,20 @@ func (s *store) loadContext(ctx context.Context) (*snapshot, error) {
 	for i := range c.Measures {
 		m := &c.Measures[i]
 		if _, exists := c.byID[m.ID]; exists || m.ID == "" || m.DisplayAuthor == "" || names[m.Candidate] == "" || themes[m.Theme] == "" || len(m.SourceRefs) == 0 {
-			return nil, invalidCorpus
+			return invalidCorpus
 		}
 		for j := range m.SourceRefs {
 			ref := &m.SourceRefs[j]
 			source, ok := c.bySource[ref.SourceID]
 			if !ok {
-				return nil, invalidCorpus
+				return invalidCorpus
 			}
 			ref.SourceID = source.ID
 		}
 		seenThemes := map[string]bool{m.Theme: true}
 		for _, secondary := range m.SecondaryThemes {
 			if searchThemes[secondary] == "" || seenThemes[secondary] {
-				return nil, invalidCorpus
+				return invalidCorpus
 			}
 			seenThemes[secondary] = true
 		}
@@ -306,7 +379,7 @@ func (s *store) loadContext(ctx context.Context) (*snapshot, error) {
 		v := &c.Versions[i]
 		at, ok := c.byID[v.MeasureID]
 		if !ok || v.Number < 1 || len(v.Snapshot.SourceRefs) == 0 {
-			return nil, invalidCorpus
+			return invalidCorpus
 		}
 		current := &c.Measures[at]
 		v.MeasureID = current.ID
@@ -330,11 +403,7 @@ func (s *store) loadContext(ctx context.Context) (*snapshot, error) {
 		c.history[id] = c.Versions[start:end:end]
 		start = end
 	}
-	if err := ctx.Err(); err != nil {
-		return nil, err
-	}
-	s.release, s.current = root, c
-	return c, nil
+	return nil
 }
 
 func (c *snapshot) cited(ref reference) map[string]any {
