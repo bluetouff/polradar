@@ -18,8 +18,9 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://www.commission-des-sondages.fr'
 HOSTS = {'www.commission-des-sondages.fr', 'commission-des-sondages.fr'}
-INDEX = ORIGIN + '/notices/medias/fichiers/bytag/14/2027-Presidentielle'
-DOWNLOAD = re.compile(r'/notices/medias/fichiers/add/[1-9][0-9]{0,6}')
+INDEX = ORIGIN + '/medias/fichiers/bytag/14/2027-Presidentielle'
+DOWNLOAD = re.compile(r'/(?:medias/fichiers/open|notices/medias/fichiers/add)/([1-9][0-9]{0,6})')
+DIRECT_PDF = re.compile(r'/(?:notices/)?files/notices/\d{4}/[^/]+/([0-9]{4,6}[a-z]?)-[^/]+\.pdf', re.I)
 MONTHS = 'janvier fevrier mars avril mai juin juillet aout septembre octobre novembre decembre'.split()
 PERCENT = r'[0-9]{1,3}(?:[,.][0-9]{1,2})?'
 COUNT = r'[0-9]{1,3}(?: [0-9]{3})+|[0-9]{1,6}'
@@ -30,6 +31,10 @@ spec.loader.exec_module(transport)
 
 def plain(value):
     return ' '.join(value.replace('’', "'").split())
+
+
+def notice_url(download_id):
+    return ORIGIN + '/medias/fichiers/open/' + download_id
 
 
 def normalized(value):
@@ -89,7 +94,7 @@ class Catalogue(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
         classes = (attributes.get('class') or '').split()
-        if tag == 'p' and 'download-line' in classes:
+        if tag == 'p' and ('download-line' in classes or 'download-line-alt' in classes):
             self.in_row = True
             self.path = None
             self.in_link = False
@@ -108,8 +113,9 @@ class Catalogue(HTMLParser):
             self.in_link = False
         if tag == 'p' and self.in_row:
             self.in_row = False
-            if self.path and DOWNLOAD.fullmatch(self.path):
-                self.rows.append((self.path, plain(''.join(self.label)), plain(''.join(self.edition))))
+            download = DOWNLOAD.fullmatch(self.path or '')
+            if download:
+                self.rows.append((download[1], plain(''.join(self.label)), plain(''.join(self.edition))))
             else:
                 self.rejected += 1
 
@@ -122,13 +128,13 @@ def catalogue_rows(body, *, reject_invalid=True):
     if not 1 <= len(catalogue.rows) <= 3000 or (reject_invalid and catalogue.rejected):
         raise ValueError('Catalogue de la Commission incomplet')
     result = {}
-    for path, title, edition in catalogue.rows:
+    for download_id, title, edition in catalogue.rows:
         if not 1 <= len(title) <= 350 or any(ord(c) < 32 for c in title):
             raise ValueError('Libellé de notice invalide')
         number = re.match(r'^([0-9]{4,6}[A-Z]?)\b', title, re.I)
         month = re.fullmatch(r'- ([a-z]+) (\d{4})', normalized(edition))
         row = {
-            'downloadId': path.rsplit('/', 1)[1],
+            'downloadId': download_id,
             'number': number[1].lower() if number else None,
             'label': title,
             'listedMonth': (f'{month[2]}-{MONTHS.index(month[1])+1:02d}'
@@ -167,7 +173,7 @@ def notice_metadata(row, today, *, historical=False):
             published = day
     institute = re.search(r'\b(ifop|yougov)\b', label)
     return {
-        'number': row['number'], 'url': ORIGIN + '/notices/medias/fichiers/add/' + row['downloadId'],
+        'number': row['number'], 'downloadId': row['downloadId'], 'url': notice_url(row['downloadId']),
         'published': published, 'institute': institute[1] if institute else None,
     }
 
@@ -181,7 +187,7 @@ def paris_day(timestamp):
     return datetime.fromisoformat(timestamp.replace('Z', '+00:00')).astimezone(ZoneInfo('Europe/Paris')).date()
 
 
-def backfill_queue(rows, previous, audited, today, exclude_urls, partial_urls, partial_ids):
+def backfill_queue(rows, previous, audited, today, exclude_ids, partial_download_ids, partial_source_ids):
     prior = {r['downloadId']: r for r in previous['rows']}
     # A repeated run on the same Paris calendar day cannot consume another batch.
     budget = 2 - sum(paris_day(r['backfill']['at']) == today for r in prior.values() if r.get('backfill'))
@@ -193,9 +199,8 @@ def backfill_queue(rows, previous, audited, today, exclude_urls, partial_urls, p
         if not row['number'] or ident in audited:
             continue
         item = notice_metadata(row, today, historical=True)
-        url = ORIGIN + '/notices/medias/fichiers/add/' + ident
-        partial = url in partial_urls or 'notice-commission-' + row['number'] in partial_ids
-        if (item is None and not partial) or url in exclude_urls:
+        partial = ident in partial_download_ids or 'notice-commission-' + row['number'] in partial_source_ids
+        if (item is None and not partial) or ident in exclude_ids:
             continue
         old = prior.get(ident, {})
         attempt = old.get('backfill') if all(row[k] == old.get(k) for k in ('number', 'listedMonth', 'label')) else None
@@ -212,7 +217,7 @@ def backfill_queue(rows, previous, audited, today, exclude_urls, partial_urls, p
 def process_backfill(row, item, partial, last, identities, today, output):
     ident = row['downloadId']
     result = {'downloadId': ident, 'number': row['number'], 'status': 'indisponible'}
-    url = ORIGIN + '/notices/medias/fichiers/add/' + ident
+    url = notice_url(ident)
     old_sha = (last or {}).get('sha256')
     cached = transport.STATE.get('historique-pdf-v1', url)
     reusable = bool(old_sha and cached.get('digest') == old_sha and last['status'] in ('lecture-requise', 'importe'))
@@ -531,19 +536,32 @@ def read_catalogue(previous):
     return rows, stored
 
 
+def published_notices(polls, sources):
+    displayed = {row['noticeSource'] for row in polls}
+    source_ids = set(displayed)
+    download_ids = set()
+    for source in sources:
+        if source['id'] not in displayed:
+            continue
+        try:
+            path = transport.checked_url(source['url'], HOSTS).path
+        except ValueError:
+            continue
+        download = DOWNLOAD.fullmatch(path)
+        if download:
+            download_ids.add(download[1])
+        elif match := DIRECT_PDF.fullmatch(path):
+            source_ids.add('notice-commission-' + match[1].lower())
+    return source_ids, download_ids
+
+
 def collect(today, *, new_only=False):
     checked_at = datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z')
     output = {'checked': today.isoformat(), 'checkedAt': checked_at, 'status': 'available', 'sources': [], 'polls': [], 'review': []}
     polls = json.loads((ROOT / 'src/data/polls.json').read_text())
     source_rows = json.loads((ROOT / 'src/data/sources.json').read_text())
     candidate_rows = json.loads((ROOT / 'src/data/candidates.json').read_text())
-    displayed = {row['noticeSource'] for row in polls}
-    committed_urls = {row['url'] for row in source_rows if row['id'] in displayed}
-    committed_ids = set(displayed)
-    for url in committed_urls:
-        match = re.search(r'/notices/files/notices/\d{4}/[^/]+/(\d+[a-z]?)-', url)
-        if match:
-            committed_ids.add(f'notice-commission-{match[1]}')
+    committed_ids, committed_download_ids = published_notices(polls, source_rows)
     identities = {
         normalized(row['name']): (row['id'], row['name'])
         for row in [point for poll in polls for point in poll['results']] + candidate_rows
@@ -561,15 +579,15 @@ def collect(today, *, new_only=False):
     seen = set()
     downloads = 0
     # Both passes retain the existing combined cap of eight document downloads.
-    recent_urls = {i['url'] for i in candidates if i['institute'] and i['published']
-                   and 'notice-commission-' + i['number'] not in committed_ids and i['url'] not in committed_urls}
+    recent_ids = {i['downloadId'] for i in candidates if i['institute'] and i['published']
+                  and 'notice-commission-' + i['number'] not in committed_ids and i['downloadId'] not in committed_download_ids}
     queue = []
     if not new_only:
         audits = json.loads((ROOT / 'src/data/poll-notice-audits.json').read_text())
-        queue = backfill_queue(current, previous, audits, today, recent_urls, committed_urls, committed_ids)
+        queue = backfill_queue(current, previous, audits, today, recent_ids, committed_download_ids, committed_ids)
     for item in candidates:
         identity = f"notice-commission-{item['number']}"
-        if identity in committed_ids or item['url'] in committed_urls or identity in seen:
+        if identity in committed_ids or item['downloadId'] in committed_download_ids or identity in seen:
             continue
         seen.add(identity)
         pending = {'number': item['number'], 'url': item['url']}
