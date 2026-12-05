@@ -75,6 +75,51 @@ SCHEMA = {
 }
 
 
+DECISION_VALUES = ("Oui", "Non", "Si", "Indéterminé")
+DECISION_SCHEMA = {
+    **SCHEMA,
+    "required": [*SCHEMA["required"], "decision"],
+    "properties": {
+        **SCHEMA["properties"],
+        "decision": {
+            **FACT,
+            "properties": {
+                **FACT["properties"],
+                "valeur": {"type": "string", "enum": list(DECISION_VALUES)},
+            },
+        },
+    },
+}
+DECISION_PROMPT = """La première interrogation appelle une décision et la suite demande des précisions.
+Mets la réponse à la première interrogation dans « decision », avec sa source. Utilise la valeur courte
+Oui, Non ou Si (pour contredire une interrogation négative). Un document peut établir une exception
+qui contredit une affirmation générale. Si les preuves ne permettent pas de trancher après recherche,
+choisis Indéterminé avec des citations vides. Un résultat vide ne suffit pas pour répondre Non.
+Place chaque détail demandé dans « faits », y compris lorsque la même source documente la décision
+et le détail. Le champ « faits » ne répète pas la décision.
+
+"""
+
+QUESTION_INVERSION = re.compile(r"\b[^\W\d_]+-(?:t-)?(?:elles?|ils?|on|vous|nous|tu|je|ce)\b", re.IGNORECASE)
+OPEN_QUESTION = re.compile(
+    r"^(?:(?:a|avec|dans|de|en|par|pour|selon|sous|sur) )?"
+    r"(?:qui|que|quoi|quand|comment|pourquoi|combien|ou|quel(?:le)?s?|qu')\b"
+)
+DETAIL_REQUEST = re.compile(
+    r"^(?:(?:et|puis) )?(?:(?:donne|indique|precise|explique|decris|detaille|cite)(?:z)?|"
+    r"quel(?:le)?s?|combien|comment|quand|pourquoi|ou|qui)\b"
+)
+
+
+def has_decision_and_details(question):
+    first, separator, rest = question.partition("?")
+    if not separator or not rest.strip():
+        return False
+    return (not OPEN_QUESTION.match(normal(first))
+            and bool(QUESTION_INVERSION.search(first))
+            and ("?" in rest or bool(DETAIL_REQUEST.match(normal(rest)))))
+
+
 class TurnFailure(ValueError):
     def __init__(self, reason, calls=()):
         super().__init__(reason)
@@ -523,20 +568,36 @@ def read_turn(path):
     }
 
 
-def read_answer(path):
+def valid_answer_fact(fact):
+    return (isinstance(fact, dict) and fact.keys() == {"valeur", "citations"}
+            and isinstance(fact["valeur"], str) and 0 < len(fact["valeur"]) <= 320
+            and isinstance(fact["citations"], list) and len(fact["citations"]) <= 5
+            and all(isinstance(link, str) for link in fact["citations"]))
+
+
+def read_answer(path, *, decision_calls=None):
     if not path.is_file() or path.stat().st_size > 16 << 10:
         raise ValueError("Réponse Codex absente ou trop volumineuse.")
     answer = json.loads(path.read_bytes())
-    if (not isinstance(answer, dict) or answer.keys() != {"statut", "faits"}
-            or answer["statut"] not in ("documente", "indisponible")
-            or not isinstance(answer["faits"], list) or len(answer["faits"]) > 8):
+    if not isinstance(answer, dict):
         raise ValueError("Format de réponse Codex inattendu.")
-    for fact in answer["faits"]:
-        if (not isinstance(fact, dict) or fact.keys() != {"valeur", "citations"}
-                or not isinstance(fact["valeur"], str) or not 0 < len(fact["valeur"]) <= 320
-                or not isinstance(fact["citations"], list) or len(fact["citations"]) > 5
-                or any(not isinstance(link, str) for link in fact["citations"])):
-            raise ValueError("Fait de réponse mal formé.")
+    decision = None
+    if decision_calls is not None:
+        decision = answer.pop("decision", None)
+        if not valid_answer_fact(decision) or decision["valeur"] not in DECISION_VALUES:
+            raise ValueError("Décision Codex mal formée.")
+    if (answer.keys() != {"statut", "faits"} or answer["statut"] not in ("documente", "indisponible")
+            or not isinstance(answer["faits"], list) or not all(map(valid_answer_fact, answer["faits"]))):
+        raise ValueError("Format de réponse Codex inattendu.")
+    if decision and decision["valeur"] != "Indéterminé" and answer["statut"] == "documente":
+        observed = {
+            link for call in decision_calls if call.get("envelope") and not call.get("error")
+            for link in result_addresses(call["envelope"].get("donnees"))
+        }
+        if decision["citations"] and all(address(link) in observed for link in decision["citations"]):
+            answer["faits"].insert(0, decision)
+    if len(answer["faits"]) > 8:
+        raise ValueError("Trop de faits dans la réponse Codex.")
     return answer
 
 
@@ -553,10 +614,13 @@ def check_edition(endpoint, revisions):
 def turn(question, model, env, endpoint, site_revision):
     start = time.monotonic()
     numbered = has_explicit_ballot(question)
-    if numbered:
-        exact = exact_ballot_answer(question, endpoint, site_revision, rpc)
-    else:
-        exact = exact_reference_balance(question, endpoint, site_revision, rpc)
+    decision_required = has_decision_and_details(question)
+    exact = None
+    if not decision_required:
+        if numbered:
+            exact = exact_ballot_answer(question, endpoint, site_revision, rpc)
+        else:
+            exact = exact_reference_balance(question, endpoint, site_revision, rpc)
     if exact is not None:
         answer, calls = exact
         return answer, calls, {}, round(time.monotonic() - start, 3)
@@ -569,7 +633,7 @@ def turn(question, model, env, endpoint, site_revision):
     with tempfile.TemporaryDirectory(prefix="polradar-assistant-") as work:
         directory = Path(work)
         schema, output, events = (directory / name for name in ("format.json", "reponse.json", "evenements.jsonl"))
-        schema.write_text(json.dumps(SCHEMA), encoding="utf-8")
+        schema.write_text(json.dumps(DECISION_SCHEMA if decision_required else SCHEMA), encoding="utf-8")
         command = [
             "codex", "exec", "--json", "--ephemeral", "--ignore-user-config", "--ignore-rules",
             "--skip-git-repo-check", "--strict-config", "--sandbox", "read-only", "--model", model,
@@ -588,6 +652,8 @@ def turn(question, model, env, endpoint, site_revision):
         if numbered:
             prompt += "Garde la référence de scrutin exactement telle qu’elle est écrite.\n\n"
         prompt += FOLLOW_UP
+        if decision_required:
+            prompt += DECISION_PROMPT
         if context and len(context.encode()) <= MAX_INITIAL_CONTEXT:
             prompt += "Résultat public du premier appel (JSON) :\n" + context + "\n\n"
         else:
@@ -615,7 +681,7 @@ def turn(question, model, env, endpoint, site_revision):
         except (OSError, ValueError):
             raise TurnFailure("trace_invalide", initial_calls) from None
         try:
-            answer = read_answer(output)
+            answer = read_answer(output, decision_calls=calls if decision_required else None)
         except (OSError, ValueError):
             raise TurnFailure("reponse_invalide", calls) from None
         return render_answer(answer, calls), calls, usage, round(elapsed, 3)
