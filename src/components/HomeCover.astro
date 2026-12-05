@@ -47,7 +47,7 @@ const date = new Intl.DateTimeFormat('fr-FR', {
       class="cover-search"
       role="search"
       data-cover-search
-      hidden
+      inert
     >
       <SearchQuery
         id="cover-query"
@@ -121,7 +121,7 @@ const date = new Intl.DateTimeFormat('fr-FR', {
       location.assign(target);
     }
   });
-  if (form) form.hidden = false;
+  if (form) form.inert = false;
 </script>
 <style>
   .election-cover {
@@ -213,6 +213,11 @@ const date = new Intl.DateTimeFormat('fr-FR', {
   .cover-search {
     max-width: 46rem;
     --search-privacy-ink: #e2eff1;
+  }
+  @media not (scripting: enabled) {
+    .cover-search[inert] {
+      display: none;
+    }
   }
   .cover-search :global(.query-actions .button:not(.primary)) {
     color: #f6fafb;

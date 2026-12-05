@@ -224,12 +224,17 @@ test('une erreur de chargement préserve la comparaison initiale', async ({
   await expect(page.locator('.comparison-card')).toHaveCount(0);
 });
 for (const [path, form, input] of [
+  ['/', '[data-cover-search]', '#cover-query'],
   ['/recherche/', '#search-form', '#search-query'],
   ['/comparer/', '#compare-form', '#compare-question'],
 ]) {
   test(`les contrôles de ${path} gardent leur place pendant le chargement`, async ({
     page,
   }) => {
+    const home = path === '/';
+    if (home) await page.setViewportSize({ width: 390, height: 844 });
+    const choices = page.locator('.home-choices');
+    let choicesBefore;
     let release!: () => void;
     const scripts = new Promise<void>((resolve) => (release = resolve));
     await page.route('**/*.js', async (route) => {
@@ -242,10 +247,15 @@ for (const [path, form, input] of [
       await expect(page.locator(form)).toHaveJSProperty('inert', true);
       await page.locator(input).evaluate((element) => element.focus());
       await expect(page.locator(input)).not.toBeFocused();
+      if (home) {
+        await page.evaluate(() => document.fonts.ready);
+        choicesBefore = await choices.boundingBox();
+      }
     } finally {
       release();
     }
     await expect(page.locator(form)).toHaveJSProperty('inert', false);
+    if (home) expect((await choices.boundingBox())?.y).toBe(choicesBefore?.y);
     await page.locator(input).focus();
     await expect(page.locator(input)).toBeFocused();
   });
