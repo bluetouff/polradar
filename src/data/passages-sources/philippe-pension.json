@@ -1,0 +1,60 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.edouardphilippe.fr/programme/retraites",
+  "sha256Original": "76d2b272befb9582544147c4f145b78fa0f14d7ffe8f2f9cc2c89e4563e8eda2",
+  "passages": [
+    {
+      "texte": "C’est quoi les 500 € pour la retraite proposés par Édouard Philippe ?",
+      "repere": "Retraites, réponse « C’est quoi les 500 € pour la retraite proposés par Édouard Philippe ? ».",
+      "fragment": "c-est-quoi-les-500-pour-la-retraite-proposes-par-edouard-p"
+    },
+    {
+      "texte": "À qui Édouard Philippe veut-il confier la gestion des retraites ?",
+      "repere": "Rubrique « Retraites », question « À qui Édouard Philippe veut-il confier la gestion des retraites ? ».",
+      "fragment": "a-qui-edouard-philippe-veut-il-confier-la-gestion-des-retr"
+    },
+    {
+      "texte": "Édouard Philippe exclut toute baisse des pensions.",
+      "repere": "Réponse « Édouard Philippe va-t-il baisser les pensions des retraités ? ».",
+      "fragment": ":~:text=exclut%20toute%20baisse%20des%20pensions"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "philippe-plan-epargne-premier-emploi",
+      "version": 1,
+      "repere": "Retraites, réponse « C’est quoi les 500 € pour la retraite proposés par Édouard Philippe ? ».",
+      "ancreFiche": "",
+      "fragment": "c-est-quoi-les-500-pour-la-retraite-proposes-par-edouard-p",
+      "empreinte": "337eb11a57fb3c656fc664cce3c57a465de01cf5e902ed9f9d064e6bf786483a",
+      "termes": ["500", "philippe", "proposés", "quoi", "retraite", "édouard"]
+    },
+    {
+      "fiche": "philippe-confier-la-gestion-des-retraites-aux-partenaires-sociaux-apres-le-retour-a-lequ",
+      "version": 1,
+      "repere": "Rubrique « Retraites », question « À qui Édouard Philippe veut-il confier la gestion des retraites ? ».",
+      "ancreFiche": "",
+      "fragment": "a-qui-edouard-philippe-veut-il-confier-la-gestion-des-retr",
+      "empreinte": "70b0bbb1fb2adc1d5056ad7a7082fb698eda418f5b62a6a32f0975d4613611d1",
+      "termes": [
+        "confier",
+        "gestion",
+        "philippe",
+        "qui",
+        "retraites",
+        "veut",
+        "édouard"
+      ]
+    },
+    {
+      "fiche": "philippe-maintenir-montant-pensions",
+      "version": 1,
+      "repere": "Réponse « Édouard Philippe va-t-il baisser les pensions des retraités ? ».",
+      "ancreFiche": ":~:text=exclut%20toute%20baisse%20des%20pensions",
+      "fragment": ":~:text=exclut%20toute%20baisse%20des%20pensions",
+      "empreinte": "117e2a2dfa4ca7a370341123002ab939298316dd815e9c2f930c64c06bd9dc1a",
+      "termes": ["baisse", "exclut", "pensions", "philippe", "toute", "édouard"]
+    }
+  ]
+}

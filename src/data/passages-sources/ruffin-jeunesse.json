@@ -1,0 +1,75 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://nouspresident.fr/redonner-aux-jeunes-les-clefs-de-leur-avenir/",
+  "sha256Original": "ba272fe7eb6fb446f2e03408c3be2c7b7c3a3484b73962ccefa62916334a9abb",
+  "passages": [
+    {
+      "texte": "Nous souhaitons mettre en place une garantie d’emploi civique pour les jeunes.",
+      "repere": "Cahier 11 : Partie 1, proposition 1",
+      "fragment": ":~:text=Nous%20souhaitons%20mettre%20en%20place%20une%20garantie%20d%E2%80%99emploi%20civique%20pour%20les%20jeunes."
+    },
+    {
+      "texte": "dont 75 000 en complément du programme AGiLE",
+      "repere": "Cahier 11 : Partie 3, propositions 1 et 2",
+      "fragment": ":~:text=dont%2075%20000%20en%20compl%C3%A9ment%20du%20programme%20AGiLE"
+    },
+    {
+      "texte": "Ces ordinateurs seront quand c’est possible des modèles reconditionnés par les ateliers de réparation que nous créerons dans chaque quartier et chaque canton.",
+      "repere": "Cahier 11 : Partie 5, proposition 1",
+      "fragment": ":~:text=Ces%20ordinateurs%20seront%20quand%20c%E2%80%99est%20possible%20des%20mod%C3%A8les%20reconditionn%C3%A9s%20par%20les%20ateliers%20de%20r%C3%A9paration%20que%20nous%20cr%C3%A9erons%20dans%20chaque%20quartier%20et%20chaque%20canton."
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "ruffin-travail-emploi-civique",
+      "version": 1,
+      "repere": "Cahier 11 : Partie 1, proposition 1",
+      "ancreFiche": "",
+      "fragment": ":~:text=Nous%20souhaitons%20mettre%20en%20place%20une%20garantie%20d%E2%80%99emploi%20civique%20pour%20les%20jeunes.",
+      "empreinte": "559031af172e0ae4ad87d07438b7dc072cd910b1ccb36cd55abb9a4531c5ab0c",
+      "termes": [
+        "civique",
+        "emploi",
+        "garantie",
+        "jeunes",
+        "mettre",
+        "nous",
+        "place",
+        "souhaitons"
+      ]
+    },
+    {
+      "fiche": "ruffin-logement-places-jeunes",
+      "version": 1,
+      "repere": "Cahier 11 : Partie 3, propositions 1 et 2",
+      "ancreFiche": "",
+      "fragment": ":~:text=dont%2075%20000%20en%20compl%C3%A9ment%20du%20programme%20AGiLE",
+      "empreinte": "8033286fe259f33c2089c5077ec65d04506ad304a1cb782e1a89318829421dd5",
+      "termes": ["000", "agile", "complément", "dont", "programme"]
+    },
+    {
+      "fiche": "ruffin-education-ordinateur",
+      "version": 1,
+      "repere": "Cahier 11 : Partie 5, proposition 1",
+      "ancreFiche": "",
+      "fragment": ":~:text=Ces%20ordinateurs%20seront%20quand%20c%E2%80%99est%20possible%20des%20mod%C3%A8les%20reconditionn%C3%A9s%20par%20les%20ateliers%20de%20r%C3%A9paration%20que%20nous%20cr%C3%A9erons%20dans%20chaque%20quartier%20et%20chaque%20canton.",
+      "empreinte": "ca53968591f5d99213fb280d47da27bb29208c2d2b1a17ef7aa448b2e2480d87",
+      "termes": [
+        "ateliers",
+        "canton",
+        "chaque",
+        "créerons",
+        "modèles",
+        "nous",
+        "ordinateurs",
+        "possible",
+        "quand",
+        "quartier",
+        "reconditionnés",
+        "réparation",
+        "seront"
+      ]
+    }
+  ]
+}
