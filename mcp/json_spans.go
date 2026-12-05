@@ -29,6 +29,9 @@ func (span jsonSpan) read(file io.ReaderAt, value any) error {
 }
 
 func openJSONInput(path string, limit int64) (*os.File, error) {
+	if info, err := os.Lstat(path); err != nil || !info.Mode().IsRegular() || info.Size() > limit {
+		return nil, invalidCorpus
+	}
 	file, err := os.Open(path)
 	if err != nil {
 		return nil, invalidCorpus

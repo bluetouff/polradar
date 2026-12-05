@@ -3,8 +3,10 @@ package main
 import (
 	"bytes"
 	"context"
+	"crypto/sha256"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -263,6 +265,47 @@ func TestRetrievalRotationCancelsWaitersAndReopensRollback(t *testing.T) {
 	result, empty, err := restored.answer(answerArgs{Question: "mesure", Mode: "recherche"})
 	if err != nil || empty || result == nil {
 		t.Fatalf("la recherche doit reprendre sur l’édition restaurée, erreur=%v", err)
+	}
+}
+
+func TestCatalogueRotationWaitsForPublishedDataReaders(t *testing.T) {
+	initial, next := fixture(t), retrievalReleaseFixture(t, 'b', "nouvelle-edition")
+	link := filepath.Join(t.TempDir(), "site")
+	switchRetrievalRelease(t, link, initial)
+	s := &store{root: link}
+	contents, err := os.ReadFile(filepath.Join(next, corpusExport))
+	if err != nil {
+		t.Fatal(err)
+	}
+	marker := filepath.Join(next, "build.json")
+	writeDigest := func(digest string) {
+		t.Helper()
+		raw := fmt.Sprintf(`{"sourceCommit":%q,"sha256":{%q:%q}}`, strings.Repeat("b", 40), corpusExport, digest)
+		if err := os.WriteFile(marker, []byte(raw), 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	func() {
+		old, release, err := s.borrow(t.Context())
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer release()
+		switchRetrievalRelease(t, link, next)
+		writeDigest(strings.Repeat("0", 64))
+		if _, err := s.load(); !errors.Is(err, invalidCorpus) || s.current != old {
+			t.Fatalf("une édition dont l’empreinte manque doit être refusée : %v", err)
+		}
+		writeDigest(fmt.Sprintf("%x", sha256.Sum256(contents)))
+		ctx, cancel := context.WithTimeout(t.Context(), 30*time.Millisecond)
+		defer cancel()
+		if _, err := s.loadContext(ctx); !errors.Is(err, context.DeadlineExceeded) || s.current != old || old.retrieval.isRetired() {
+			t.Fatalf("l’édition en cours de lecture doit rester utilisable : %v", err)
+		}
+	}()
+	restored, err := s.load()
+	if err != nil || restored.commit != strings.Repeat("b", 40) {
+		t.Fatalf("la nouvelle édition doit s’ouvrir à la fin de la lecture : %v", err)
 	}
 }
 

@@ -101,9 +101,10 @@ func TestLocalCorpusRotation(t *testing.T) {
 				default:
 				}
 				ctx, cancel := context.WithTimeout(context.Background(), 4*time.Second)
-				c, err := store.loadContext(ctx)
+				c, release, err := store.borrow(ctx)
 				if err == nil {
 					_, _, err = c.search(searchArgs{Query: "logement", Limit: 5})
+					release()
 				}
 				cancel()
 				if err != nil {

@@ -17,14 +17,25 @@ const reassembledCorpusLimit = 64 << 20
 
 func readCatalog(root, revision, checksum string, result *catalog) error {
 	path := filepath.Join(root, corpusExport)
+	size, err := publishedCatalogSize(root, revision, checksum)
+	if err != nil {
+		return err
+	}
+	if size == 0 {
+		return readData(path, corpusLimit, result)
+	}
+	return streamCatalog(path, checksum, size, result)
+}
+
+func publishedCatalogSize(root, revision, checksum string) (int64, error) {
 	index := filepath.Join(root, corpusPartsManifest)
 	if _, err := os.Lstat(index); errors.Is(err, os.ErrNotExist) {
 		if checksum != "" {
-			return readHashedCatalog(path, checksum, corpusLimit, result)
+			return catalogFileSize(filepath.Join(root, corpusExport), corpusLimit)
 		}
-		return readData(path, corpusLimit, result)
+		return 0, nil
 	} else if err != nil {
-		return invalidCorpus
+		return 0, invalidCorpus
 	}
 	var manifest struct {
 		Version      int    `json:"version"`
@@ -35,9 +46,9 @@ func readCatalog(root, revision, checksum string, result *catalog) error {
 	if err := readData(index, 32<<10, &manifest); err != nil ||
 		manifest.Version != corpusTransportVersion || manifest.SourceCommit != revision || manifest.SHA256 != checksum ||
 		manifest.Bytes <= 0 || manifest.Bytes > reassembledCorpusLimit {
-		return invalidCorpus
+		return 0, invalidCorpus
 	}
-	return streamCatalog(path, checksum, manifest.Bytes, result)
+	return manifest.Bytes, nil
 }
 
 // The build already records the digest of the final public catalogue, before
@@ -47,11 +58,39 @@ func readBuildCatalog(root, _ string, checksum string, result *catalog) error {
 }
 
 func readHashedCatalog(path, checksum string, limit int64, result *catalog) error {
+	size, err := catalogFileSize(path, limit)
+	if err != nil {
+		return err
+	}
+	return streamCatalog(path, checksum, size, result)
+}
+
+func catalogFileSize(path string, limit int64) (int64, error) {
 	stat, err := os.Lstat(path)
 	if err != nil || !stat.Mode().IsRegular() || stat.Size() <= 0 || stat.Size() > limit {
+		return 0, invalidCorpus
+	}
+	return stat.Size(), nil
+}
+
+// Verify the edition without materializing another catalogue while the
+// current one still serves requests.
+func verifyCatalog(root, revision, checksum string) error {
+	size, err := publishedCatalogSize(root, revision, checksum)
+	if err != nil || size == 0 {
 		return invalidCorpus
 	}
-	return streamCatalog(path, checksum, stat.Size(), result)
+	file, err := openJSONInput(filepath.Join(root, corpusExport), size)
+	if err != nil {
+		return err
+	}
+	defer file.Close()
+	hash := sha256.New()
+	if read, err := io.Copy(hash, io.LimitReader(file, size+1)); err != nil || read != size ||
+		hex.EncodeToString(hash.Sum(nil)) != checksum {
+		return invalidCorpus
+	}
+	return nil
 }
 
 func streamCatalog(path, checksum string, size int64, result *catalog) error {

@@ -17,10 +17,11 @@ func registerPublicResources(server *mcp.Server, data *store) {
 		if !ok {
 			return nil, mcp.ResourceNotFoundError(uri)
 		}
-		snapshot, err := data.loadContext(ctx)
+		snapshot, release, err := data.borrow(ctx)
 		if err != nil {
 			return nil, err
 		}
+		defer release()
 		value, empty, err := snapshot.resource(path, query)
 		if empty || errors.Is(err, errResource) || errors.Is(err, errFilter) {
 			return nil, mcp.ResourceNotFoundError(uri)

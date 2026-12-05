@@ -100,13 +100,14 @@ func registerContext[I any](server *mcp.Server, data *store, name, description s
 		if err := ctx.Err(); err != nil {
 			return nil, output{}, err
 		}
-		c, err := data.loadContext(ctx)
+		c, release, err := data.borrow(ctx)
 		if err != nil {
 			if !errors.Is(err, context.Canceled) && !errors.Is(err, context.DeadlineExceeded) {
 				noteFailure(ctx, dataUnavailable)
 			}
 			return nil, output{}, err
 		}
+		defer release()
 		value, empty, err := call(c, ctx, args)
 		if err != nil {
 			switch {

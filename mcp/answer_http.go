@@ -112,11 +112,12 @@ func serveAnswer(w http.ResponseWriter, r *http.Request, data *store) {
 		answerHTTPError(w, r, 400)
 		return
 	}
-	c, err := data.loadContext(r.Context())
+	c, release, err := data.borrow(r.Context())
 	if err != nil {
 		answerHTTPError(w, r, 503)
 		return
 	}
+	defer release()
 	value, empty, err := c.answerContext(r.Context(), args)
 	switch {
 	case errors.Is(err, errAnswerCursor):
