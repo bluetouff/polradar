@@ -1,7 +1,6 @@
 package main
 
 import (
-	"encoding/json"
 	"net/url"
 	"slices"
 	"strings"
@@ -62,9 +61,14 @@ func (c *snapshot) answerLawPublication(result *documentaryAnswer, question, top
 		return err
 	}
 	var match answerItem
+	input, err := openJSONInput(graph.path, relationsLimit)
+	if err != nil {
+		return err
+	}
+	defer input.Close()
 	for _, i := range graph.lawPublications {
 		var relation legalPublicationRelation
-		if json.Unmarshal(graph.relations[i], &relation) != nil {
+		if graph.relations[i].read(input, &relation) != nil {
 			return invalidCorpus
 		}
 		termsInRelation := indexedTerms(relation.Origin.ID + " " + relation.Target.ID)

@@ -245,9 +245,14 @@ func (c *snapshot) bundleLinks(id, kind string) ([]bundleLink, error) {
 		return nil, err
 	}
 	var links []bundleLink
+	input, err := openJSONInput(graph.path, relationsLimit)
+	if err != nil {
+		return nil, err
+	}
+	defer input.Close()
 	for _, index := range graph.byNode[id] {
 		var relation bundleLink
-		if json.Unmarshal(graph.relations[index], &relation) != nil {
+		if graph.relations[index].read(input, &relation) != nil {
 			return nil, invalidCorpus
 		}
 		if relation.Type == kind {

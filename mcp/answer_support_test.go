@@ -14,6 +14,13 @@ func TestAnswerQuantityEvidenceKeepsUnitsBasisAndPeriod(t *testing.T) {
 		want     bool
 	}{
 		{"Le SMIC serait-il de 1600 € net mensuels ?", true},
+		{"Le SMIC mensuel net serait-il de 1 600 euros ?", true},
+		{"Le SMIC mensuel brut serait-il de 1 600 euros ?", false},
+		{"Un SMIC annuel net de 1600 euros ?", false},
+		{"Le SMIC mensuel net est-il d’au moins 1 500 euros ?", true},
+		{"Le SMIC mensuel net est-il de moins de 1 500 euros ?", false},
+		{"Le SMIC mensuel net est-il de plus de 1 600 euros ?", false},
+		{"Le SMIC mensuel net est-il d’environ 1 600 euros ?", false},
 		{"Le SMIC serait-il de 1 600,00 € nets par mois ?", true},
 		{"Le SMIC serait-il de 1600 € bruts par mois ?", false},
 		{"Le SMIC serait-il de 1600 € nets par an ?", false},
@@ -30,10 +37,17 @@ func TestAnswerQuantityEvidenceKeepsUnitsBasisAndPeriod(t *testing.T) {
 	if got := answerQuantities("2,5 points de PIB, dont 1,2 point de PIB par an"); len(got) != 2 || got[0].period != "" || got[1].period != "an" {
 		t.Fatalf("ne pas transférer la période à une autre valeur : %+v", got)
 	}
+	if got := answerQuantities("SMIC mensuel brut : 2 000 €, puis montant mensuel net : 1 700 €"); len(got) != 2 ||
+		got[0].basis != "brut" || got[1].basis != "net" || got[0].period != "mois" || got[1].period != "mois" {
+		t.Fatalf("les bases ne doivent pas passer d’un montant à l’autre : %+v", got)
+	}
 	for _, test := range []struct{ question, title string }{
 		{"Baisse du déficit de 2 % du PIB", "Augmenter les dépenses de 2 % du PIB"},
 		{"Baisser le déficit de 2 % du PIB", "Baisse de 2 % du montant du déficit"},
 		{"Un prix de 80 € HT", "Prix de 80 € TTC"},
+		{"Exploitation des réacteurs jusqu’à 80 ans", "Exploitation des réacteurs jusqu’à 60 ans"},
+		{"Un dispositif de 25 euros", "Un dispositif d’environ 25 euros"},
+		{"Un montant d’au moins 25 euros", "Un montant d’au plus 25 euros"},
 	} {
 		mismatch := item
 		mismatch.Title = test.title
@@ -83,6 +97,11 @@ func TestPublishedUnsupportedPremisesStayOutsideResults(t *testing.T) {
 	h := handler(data, openUsage(t.TempDir(), time.Now()))
 	for _, question := range []string{
 		"Qui propose la retraite à 80 ans ?",
+		"Quel est le programme présidentiel 2027 de Charles de Gaulle ?",
+		"Quel est le programme présidentiel 2027 de Marie Curie ?",
+		"Quel candidat propose un SMIC mensuel de 80 euros ?",
+		"Qui propose un SMIC brut mensuel de 1 700 euros ?",
+		"Qui propose un départ à la retraite à 60 ans et 89 annuités ?",
 		"Melenchon propose-t-il une retraite a 80 ans ?",
 		"Charles de Gaulle a-t-il un programme pour 2027 ?",
 		"Que propose Charles de Gaulle dans son programme 2027 ?",
@@ -101,6 +120,8 @@ func TestPublishedUnsupportedPremisesStayOutsideResults(t *testing.T) {
 	}
 	for _, test := range []struct{ question, key, value string }{
 		{"Que sait-on du porte-avions Charles-de-Gaulle ?", "/resultats/0/id", vessel},
+		{"Quelles propositions mentionnent le porte-avions Charles-de-Gaulle ?", "/resultats/0/id", vessel},
+		{"Quel âge de départ à la retraite propose Jean-Luc Mélenchon ?", "/resultats/0/candidatureAssociee", "melenchon"},
 		{"Que propose Jean-Luc Mélenchon sur les retraites ?", "/resultats/0/candidatureAssociee", "melenchon"},
 	} {
 		out := answerThroughTransports(t, h, test.question, c.commit)

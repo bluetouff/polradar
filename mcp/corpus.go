@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"runtime"
 	"slices"
 	"sort"
 	"strconv"
@@ -232,6 +233,15 @@ func (s *store) loadContext(ctx context.Context) (*snapshot, error) {
 	if err := c.contract.check("corpus"); err != nil {
 		return nil, err
 	}
+	if s.current != nil {
+		if err := s.current.retrieval.retire(ctx); err != nil {
+			return nil, err
+		}
+		// The signed release is immutable and rollback reopens it from disk.
+		// Drop the store's old snapshot before decoding the next catalogue.
+		s.release, s.current = "", nil
+		runtime.GC()
+	}
 	read := readCatalog
 	if s.build {
 		read = readBuildCatalog
@@ -265,14 +275,18 @@ func (s *store) loadContext(ctx context.Context) (*snapshot, error) {
 	sort.Slice(c.Measures, func(i, j int) bool { return c.Measures[i].ID < c.Measures[j].ID })
 	c.lexical = make([]lexicalRecord, len(c.Measures))
 	c.searchIndex = newLexicalIndex()
-	for i, m := range c.Measures {
+	for i := range c.Measures {
+		m := &c.Measures[i]
 		if _, exists := c.byID[m.ID]; exists || m.ID == "" || m.DisplayAuthor == "" || names[m.Candidate] == "" || themes[m.Theme] == "" || len(m.SourceRefs) == 0 {
 			return nil, invalidCorpus
 		}
-		for _, ref := range m.SourceRefs {
-			if _, ok := c.bySource[ref.SourceID]; !ok {
+		for j := range m.SourceRefs {
+			ref := &m.SourceRefs[j]
+			source, ok := c.bySource[ref.SourceID]
+			if !ok {
 				return nil, invalidCorpus
 			}
+			ref.SourceID = source.ID
 		}
 		seenThemes := map[string]bool{m.Theme: true}
 		for _, secondary := range m.SecondaryThemes {
@@ -282,16 +296,21 @@ func (s *store) loadContext(ctx context.Context) (*snapshot, error) {
 			seenThemes[secondary] = true
 		}
 		c.byID[m.ID] = i
-		c.lexical[i] = indexRecord(m, names[m.Candidate], themes[m.Theme])
-		c.searchIndex.add(uint32(i), c.lexical[i], m, c.people[m.Candidate].WithdrawnOn != "")
+		c.lexical[i] = indexRecord(*m, names[m.Candidate], themes[m.Theme])
+		c.searchIndex.add(uint32(i), c.lexical[i], *m, c.people[m.Candidate].WithdrawnOn != "")
 	}
 	c.searchIndex.terms = slices.Sorted(maps.Keys(c.searchIndex.postings))
 	c.pollNotices = readPollNoticeCatalogue(c.root, c.commit)
 	c.pollPassages = pollSourcePassages
-	for _, v := range c.Versions {
-		if _, ok := c.byID[v.MeasureID]; !ok || v.Number < 1 || len(v.Snapshot.SourceRefs) == 0 {
+	for i := range c.Versions {
+		v := &c.Versions[i]
+		at, ok := c.byID[v.MeasureID]
+		if !ok || v.Number < 1 || len(v.Snapshot.SourceRefs) == 0 {
 			return nil, invalidCorpus
 		}
+		current := &c.Measures[at]
+		v.MeasureID = current.ID
+		shareVersionEvidence(&v.Snapshot, current)
 	}
 	sort.SliceStable(c.Versions, func(i, j int) bool {
 		a, b := &c.Versions[i], &c.Versions[j]
@@ -313,11 +332,6 @@ func (s *store) loadContext(ctx context.Context) (*snapshot, error) {
 	}
 	if err := ctx.Err(); err != nil {
 		return nil, err
-	}
-	if previous := s.current; previous != nil {
-		if err := previous.retrieval.retire(ctx); err != nil {
-			return nil, err
-		}
 	}
 	s.release, s.current = root, c
 	return c, nil

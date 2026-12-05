@@ -32,8 +32,9 @@ func (c *snapshot) appendRetrievalQuestionItems(emit func(retrievalItem)) {
 		if !documentaryNodeID.MatchString(id) || title == "" || page == "" {
 			continue
 		}
+		complete, err := d.questionDocument(id)
 		var candidates []retrievalQuestionDossier
-		if json.Unmarshal(question["positions"], &candidates) != nil {
+		if err != nil || json.Unmarshal(complete["positions"], &candidates) != nil {
 			continue
 		}
 		var names, aliases []string
@@ -49,7 +50,11 @@ func (c *snapshot) appendRetrievalQuestionItems(emit func(retrievalItem)) {
 		item.addSource(answerSource{ID: item.ID, Document: title, URL: page, Passage: "Dossier comparatif"})
 		text := answerText(strings.Join(append([]string{id, question.str("theme"), strings.Join(names, " ")}, aliases...), " "), 2000)
 		emit(retrievalItem{collection: "questions", item: item, text: text, recipe: "question", expand: func(people []candidate, archive bool) []answerItem {
-			return c.expandRetrievalQuestion(question, people, archive)
+			document, err := d.questionDocument(id)
+			if err != nil {
+				return nil
+			}
+			return c.expandRetrievalQuestion(document, people, archive)
 		}})
 	}
 }

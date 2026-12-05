@@ -1,6 +1,7 @@
 package main
 
 import (
+	"math/big"
 	"regexp"
 	"slices"
 	"strings"
@@ -11,16 +12,20 @@ import (
 // negation, or that a number belongs to the unit and base in the question.
 var negatedProgrammePosition = regexp.MustCompile(`\b(?:ne|n) (?:[\p{L}]+ ){0,2}(?:propose(?:nt|rait|raient)?|veut|veulent|voudrait|souhaite(?:nt|rait)?|prevoit|prevoient|soutient|soutiennent|defend(?:ent)?) (?:t )?(?:(?:il|elle|ils|elles) )?(?:pas|plus|jamais)\b`)
 
-var answerExplicitQuantity = regexp.MustCompile(`(?i)([+−-]?[0-9]+(?:[ \x{00a0}\x{202f}][0-9]{3})*(?:[.,][0-9]+)?)\s*(%|(?:(?:millions?|milliards?) (?:d['’]|de )?)?(?:€|euros?\b)|pour cent\b|points? (?:de pib|de pourcentage)\b|(?:ans?|annees?|mois|semaines?|jours?|heures?|minutes?|kwh|mwh|gwh|twh|tonnes?|litres?|kilometres?|metres?|kg)\b)`)
+var answerExplicitQuantity = regexp.MustCompile(`(?i)([+−-]?[0-9]+(?:[ \x{00a0}\x{202f}][0-9]{3})*(?:[.,][0-9]+)?)\s*(%|(?:(?:millions?|milliards?) (?:d['’]|de )?)?(?:€|euros?\b)|pour cent\b|points? (?:de pib|de pourcentage)\b|(?:annuites?|ans?|annees?|mois|semaines?|jours?|heures?|minutes?|kwh|mwh|gwh|twh|tonnes?|litres?|kilometres?|metres?|kg)\b)`)
 
 var answerQuantityPeriod = regexp.MustCompile(`\b(?:par |chaque )(an|annee|mois|trimestre|semaine|jour|heure)\b`)
+
+// Separate amounts at clause boundaries before assigning nearby labels.
+var answerQuantityBoundary = regexp.MustCompile(`[;!?\n]|[.,]\s+|\s+(?:et|ou|contre|puis|soit|tandis que)\s+`)
+var answerQuantityBound = regexp.MustCompile(`\b(au moins|au minimum|au plus|au maximum|jusqu a|plus de|moins de|superieur a|inferieur a|environ|pres de)(?: (?:de|d|a))?$`)
 var answerReduction = regexp.MustCompile(`\b(?:baisse|baisser|diminution|diminuer|reduction|reduire) (?:[a-z]+ ){0,5}de$`)
 
 var answerNumberText = strings.NewReplacer(" ", "", "\u00a0", "", "\u202f", "", "−", "-", ",", ".")
 var answerUnits = strings.NewReplacer("euros", "€", "euro", "€", "pour cent", "%", "annees", "ans", "annee", "an", "millions", "million", "milliards", "milliard", "points ", "point ", " d'", " ", " d’", " ", " de €", " €")
 
 type answerQuantity struct {
-	value, unit, period, basis, scope string
+	value, unit, period, basis, scope, bound string
 }
 
 func answerQuantities(text string) []answerQuantity {
@@ -46,44 +51,133 @@ func answerQuantities(text string) []answerQuantity {
 			unit = strings.TrimSuffix(unit, "s")
 		}
 		quantity := answerQuantity{value: value, unit: unit}
-		// Qualifiers after an amount belong only to that amount. This avoids
-		// borrowing a period or base from a neighbouring figure.
-		end := len(text)
+		left, right := 0, len(text)
+		if i > 0 {
+			left = matches[i-1][1]
+		}
 		if i+1 < len(matches) {
-			end = matches[i+1][0]
+			right = matches[i+1][0]
 		}
-		qualifiers := normalize(strings.ReplaceAll(text[loc[1]:end], "/", " par "))
-		if match := answerQuantityPeriod.FindStringSubmatch(qualifiers); len(match) > 0 {
-			quantity.period = match[1]
-		} else if answerHas(qualifiers, "annuel", "annuelle", "annuels", "annuelles") {
-			quantity.period = "an"
-		} else if answerHas(qualifiers, "mensuel", "mensuelle", "mensuels", "mensuelles") {
-			quantity.period = "mois"
+		before, after := text[left:loc[0]], text[loc[1]:right]
+		if in := answerQuantityBoundary.FindAllStringIndex(before, -1); len(in) > 0 {
+			before = before[in[len(in)-1][1]:]
+		} else if i > 0 {
+			// With no boundary, the gap belongs to the preceding amount.
+			before = ""
 		}
-		if quantity.period == "annee" {
-			quantity.period = "an"
+		if in := answerQuantityBoundary.FindStringIndex(after); in != nil {
+			after = after[:in[0]]
 		}
-		if answerHas(qualifiers, "brut", "bruts", "brute", "brutes") {
-			quantity.basis = "brut"
-		} else if answerHas(qualifiers, "net", "nets", "nette", "nettes") {
-			quantity.basis = "net"
-		} else if answerHas(qualifiers, "ht", "hors taxes") {
-			quantity.basis = "ht"
-		} else if answerHas(qualifiers, "ttc", "toutes taxes comprises") {
-			quantity.basis = "ttc"
-		}
-		if unit == "%" && (answerHas(qualifiers, "du pib", "de produit interieur brut") || strings.HasPrefix(qualifiers, "pib")) {
+		before, after = normalize(before), normalize(strings.ReplaceAll(after, "/", " par "))
+		quantity.period = mergeQuantityLabel(quantityPeriod(before), quantityPeriod(after))
+		quantity.basis = mergeQuantityLabel(quantityBasis(before), quantityBasis(after))
+		if unit == "%" && (answerHas(after, "du pib", "de produit interieur brut") ||
+			strings.HasPrefix(after, "pib") || answerHas(before, "en pourcentage du pib", "en pour cent du pib")) {
 			quantity.scope = "pib"
+		}
+		if bound := answerQuantityBound.FindStringSubmatch(before); len(bound) > 0 {
+			switch bound[1] {
+			case "au moins", "au minimum":
+				quantity.bound = "minimum"
+			case "au plus", "au maximum":
+				quantity.bound = "maximum"
+			case "jusqu a":
+				quantity.bound = "horizon"
+			case "plus de", "superieur a":
+				quantity.bound = "plus"
+			case "moins de", "inferieur a":
+				quantity.bound = "moins"
+			case "environ", "pres de":
+				quantity.bound = "approximation"
+			}
 		}
 		quantities = append(quantities, quantity)
 	}
 	return quantities
 }
 
+func mergeQuantityLabel(before, after string) string {
+	switch {
+	case before == "":
+		return after
+	case after == "" || before == after:
+		return before
+	default:
+		return "indetermine"
+	}
+}
+
+func quantityPeriod(text string) string {
+	if match := answerQuantityPeriod.FindStringSubmatch(text); len(match) > 0 {
+		if match[1] == "annee" {
+			return "an"
+		}
+		return match[1]
+	}
+	switch {
+	case answerHas(text, "annuel", "annuelle", "annuels", "annuelles"):
+		return "an"
+	case answerHas(text, "mensuel", "mensuelle", "mensuels", "mensuelles"):
+		return "mois"
+	case answerHas(text, "hebdomadaire", "hebdomadaires"):
+		return "semaine"
+	case answerHas(text, "horaire", "horaires"):
+		return "heure"
+	}
+	return ""
+}
+
+func quantityBasis(text string) string {
+	switch {
+	case answerHas(text, "brut", "bruts", "brute", "brutes"):
+		return "brut"
+	case answerHas(text, "net", "nets", "nette", "nettes"):
+		return "net"
+	case answerHas(text, "ht", "hors taxes"):
+		return "ht"
+	case answerHas(text, "ttc", "toutes taxes comprises"):
+		return "ttc"
+	}
+	return ""
+}
+
 func (wanted answerQuantity) supports(actual answerQuantity) bool {
-	return actual.value == wanted.value && actual.unit == wanted.unit &&
-		(wanted.period == "" || actual.period == wanted.period) && (wanted.basis == "" || actual.basis == wanted.basis) &&
-		(wanted.scope == "" || actual.scope == wanted.scope)
+	if actual.unit != wanted.unit || wanted.period == "indetermine" || wanted.basis == "indetermine" ||
+		(wanted.period != "" && actual.period != wanted.period) ||
+		(wanted.basis != "" && actual.basis != wanted.basis) || (wanted.scope != "" && actual.scope != wanted.scope) {
+		return false
+	}
+	if wanted.value == actual.value {
+		switch wanted.bound {
+		case "plus", "moins":
+			return wanted.bound == actual.bound
+		case "minimum":
+			return actual.bound == "" || actual.bound == "minimum" || actual.bound == "plus"
+		case "horizon":
+			return actual.bound == "" || actual.bound == "horizon" || actual.bound == "maximum"
+		case "maximum":
+			return actual.bound == "" || actual.bound == "maximum" || actual.bound == "moins"
+		default:
+			return wanted.bound == actual.bound
+		}
+	}
+	// An upper bound cannot establish a minimum, and an approximation
+	// cannot substantiate an exact threshold.
+	if wanted.bound == "" || (wanted.bound == "approximation" || wanted.bound == "horizon") || actual.bound == "approximation" {
+		return false
+	}
+	requested, _ := new(big.Rat).SetString(wanted.value)
+	documented, _ := new(big.Rat).SetString(actual.value)
+	if requested == nil || documented == nil {
+		return false
+	}
+	switch wanted.bound {
+	case "minimum", "plus":
+		return documented.Cmp(requested) > 0 && (actual.bound == "" || actual.bound == "minimum" || actual.bound == "plus")
+	case "maximum", "moins":
+		return documented.Cmp(requested) < 0 && (actual.bound == "" || actual.bound == "maximum" || actual.bound == "moins")
+	}
+	return false
 }
 
 func itemSupportsQuantities(item answerItem, wanted []answerQuantity) bool {
@@ -121,7 +215,7 @@ func (a *documentaryAnswer) addRelatedDocument(item answerItem, topic string) {
 	}
 }
 
-var answerSupportFraming = wordSet("sait decrit decrite expose exposee explique programme programmes proposees proposes savoir")
+var answerSupportFraming = wordSet("sait decrit decrite expose exposee explique forme figurent mentionne mentionnent cite citent programme programmes proposees proposes savoir")
 
 // Recover a positive result only when the title of a precisely cited piece
 // identifies the requested subject. Ranking can nominate candidates, but
@@ -156,15 +250,54 @@ func exactDocumentSubject(item answerItem, question, topic string) bool {
 	return len(terms) >= 2 && !slices.ContainsFunc(terms, func(term string) bool { return !programmePassageTerm(key, term) })
 }
 
+var explicitProgrammeCondition = regexp.MustCompile(`\b(?:si|sauf|a condition que|en cas de) ([\p{L}0-9 ]+)$`)
+
+type programmeClaim struct {
+	quantities []answerQuantity
+	condition  string
+	negative   bool
+}
+
+func requestedProgrammeClaim(question, topic string) programmeClaim {
+	claim := programmeClaim{
+		quantities: answerQuantities(question),
+		negative:   negatedProgrammePosition.MatchString(topic),
+	}
+	if match := explicitProgrammeCondition.FindStringSubmatch(topic); len(match) > 0 {
+		claim.condition = match[0]
+	}
+	return claim
+}
+
+func (claim programmeClaim) required() bool {
+	return claim.negative || claim.condition != "" || len(claim.quantities) != 0
+}
+
+func (claim programmeClaim) supports(item answerItem) bool {
+	if claim.negative || !itemSupportsQuantities(item, claim.quantities) {
+		return false
+	}
+	if claim.condition == "" {
+		return true
+	}
+	if len(item.Sources) == 1 && item.Sources[0].Passage != "" &&
+		(answerHas(normalize(item.Title), claim.condition) || answerHas(normalize(item.Summary), claim.condition)) {
+		return true
+	}
+	return slices.ContainsFunc(item.Facts, func(fact answerFact) bool {
+		return answerFactURL(fact, item.Sources) != "" && answerHas(normalize(fact.Condition), claim.condition) &&
+			itemSupportsQuantities(answerItem{Facts: []answerFact{fact}, Sources: item.Sources}, claim.quantities)
+	})
+}
+
 func (a *documentaryAnswer) qualifyProgrammeClaims(question, topic string) bool {
-	wanted := answerQuantities(question)
-	negative := negatedProgrammePosition.MatchString(topic)
-	if len(wanted) == 0 && !negative {
+	claim := requestedProgrammeClaim(question, topic)
+	if !claim.required() {
 		return false
 	}
 	kept := make([]answerItem, 0, len(a.Results))
 	for _, item := range a.Results {
-		if !negative && itemSupportsQuantities(item, wanted) {
+		if claim.supports(item) {
 			kept = append(kept, item)
 		} else {
 			a.addRelatedDocument(item, topic)
@@ -172,7 +305,7 @@ func (a *documentaryAnswer) qualifyProgrammeClaims(question, topic string) bool 
 	}
 	if len(kept) != len(a.Results) {
 		a.Results = kept
-		a.finish(len(kept), "Seules les fiches qui précisent la quantité demandée dans son unité et sa période sont présentées.")
+		a.finish(len(kept), "Les passages doivent étayer la quantité, le périmètre et les conditions de la demande.")
 	}
 	return true
 }
