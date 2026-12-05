@@ -3,11 +3,13 @@ import { gzipSync } from 'node:zlib';
 
 const origin = new URL(process.argv[2] ?? 'http://127.0.0.1:44321');
 const runs = Number(process.argv[3] ?? 3);
+const check = process.argv[4] === '--check';
 if (
   !/^http:\/\/127\.0\.0\.1:[1-9]\d{3,4}\/$/.test(origin.href) ||
   !Number.isInteger(runs) ||
   runs < 1 ||
-  runs > 5
+  runs > 5 ||
+  (process.argv[4] !== undefined && !check)
 )
   throw new Error(
     'Indiquer une prévisualisation HTTP locale et un nombre de passages entre 1 et 5.',
@@ -21,6 +23,14 @@ const routes = [
   '/comparer/',
   '/sondages/',
 ];
+const criticalBudgetKiB = {
+  '/': 96,
+  '/candidats/melenchon/': 340,
+  '/themes/retraites/': 86,
+  '/recherche/': 112,
+  '/comparer/': 122,
+  '/sondages/': 128,
+};
 const viewport = { width: 390, height: 844 };
 const network = {
   offline: false,
@@ -28,6 +38,7 @@ const network = {
   downloadThroughput: 200_000,
   uploadThroughput: 90_000,
 };
+const budgetRegressions = [];
 const browser = await chromium.launch();
 try {
   console.log(
@@ -46,6 +57,7 @@ try {
     }),
   );
   for (const route of routes) {
+    const samples = [];
     for (let run = 1; run <= runs; run++) {
       const context = await browser.newContext({
         viewport,
@@ -71,7 +83,13 @@ try {
         await session.send('Emulation.setCPUThrottlingRate', { rate: 4 });
         await session.send('Network.emulateNetworkConditions', network);
         await page.addInitScript(() => {
-          const metrics = { lcpMs: null, cls: 0, tachesLonguesMs: 0 };
+          const metrics = {
+            lcpMs: null,
+            cls: 0,
+            tachesLonguesMs: 0,
+            interactionMs: null,
+            interactionPeintureMs: null,
+          };
           Object.defineProperty(window, 'budgetMetrics', { value: metrics });
           const observe = (type, callback) => {
             if (PerformanceObserver.supportedEntryTypes.includes(type))
@@ -100,6 +118,36 @@ try {
               shift += entry.value;
               metrics.cls = Math.max(metrics.cls, shift);
             }
+          });
+          if (PerformanceObserver.supportedEntryTypes.includes('event'))
+            new PerformanceObserver((list) => {
+              for (const entry of list.getEntries()) {
+                if (
+                  entry.interactionId &&
+                  entry.target?.matches('.site-directory > summary')
+                )
+                  metrics.interactionMs = Math.max(
+                    metrics.interactionMs ?? 0,
+                    entry.duration,
+                  );
+              }
+            }).observe({
+              type: 'event',
+              buffered: true,
+              durationThreshold: 16,
+            });
+          document.addEventListener('keydown', (event) => {
+            if (
+              event.key !== 'Enter' ||
+              !event.target.matches?.('.site-directory > summary')
+            )
+              return;
+            const start = performance.now();
+            requestAnimationFrame(() =>
+              requestAnimationFrame(() => {
+                metrics.interactionPeintureMs = performance.now() - start;
+              }),
+            );
           });
           observe('longtask', (list) => {
             for (const entry of list.getEntries())
@@ -138,6 +186,16 @@ try {
               );
             }),
         );
+        const menu = page.locator('.site-directory > summary:visible').first();
+        await menu.focus();
+        await menu.press('Enter');
+        await page.waitForFunction(
+          () => window.budgetMetrics.interactionPeintureMs !== null,
+        );
+        const interaction = await page.evaluate(() => ({
+          interactionMs: window.budgetMetrics.interactionMs,
+          interactionPeintureMs: window.budgetMetrics.interactionPeintureMs,
+        }));
         const gzip = { document: 0, stylesheet: 0, script: 0 };
         for (const asset of resources.values()) {
           if (asset.ok())
@@ -145,14 +203,48 @@ try {
               await asset.body(),
             ).byteLength;
         }
-        console.log(
-          JSON.stringify({ route, passage: run, ...metrics, octetsGzip: gzip }),
-        );
+        const result = {
+          route,
+          passage: run,
+          ...metrics,
+          ...interaction,
+          octetsGzip: gzip,
+        };
+        samples.push(result);
+        console.log(JSON.stringify(result));
       } finally {
         await context.close();
       }
     }
+    const checks = [
+      ['JavaScript gzip', 60 * 1024, ({ octetsGzip }) => octetsGzip.script],
+      [
+        'HTML, CSS et JavaScript gzip',
+        criticalBudgetKiB[route] * 1024,
+        ({ octetsGzip }) =>
+          octetsGzip.document + octetsGzip.stylesheet + octetsGzip.script,
+      ],
+      ['CLS laboratoire', 0.1, ({ cls }) => cls],
+    ];
+    for (const [label, limit, measure] of checks) {
+      const values = samples.map(measure).sort((a, b) => a - b);
+      const median =
+        (values[Math.floor((values.length - 1) / 2)] +
+          values[Math.floor(values.length / 2)]) /
+        2;
+      if (median > limit)
+        budgetRegressions.push({
+          route,
+          mesure: label,
+          mediane: median,
+          plafond: limit,
+        });
+    }
   }
+  console.log(
+    JSON.stringify({ budgetsDepasses: budgetRegressions, mode: 'laboratoire' }),
+  );
+  if (check && budgetRegressions.length) process.exitCode = 1;
 } finally {
   await browser.close();
 }

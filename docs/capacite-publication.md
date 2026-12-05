@@ -15,6 +15,22 @@ Le plafond de 10 Mio par fichier s’applique à tous les chemins sauf `api/rech
 
 Le manifeste associe chaque segment à sa famille, à son empreinte SHA-256, à ses tailles gzip et TAR et à son nombre de fichiers. L’attestation lie l’inventaire complet au workflow de publication. Le déployeur extrait chaque segment dans la même édition privée et vérifie l’absence de doublons entre segments. Les fragments du corpus sont retirés après reconstitution. La bascule est effectuée après les contrôles de l’édition complète.
 
+## Préparer 50 000 entrées
+
+Le lecteur Go conserve les identifiants, les métadonnées de sélection et les
+positions dans les fichiers immuables des dossiers et des relations. Il
+charge les réponses et les relations nécessaires à chaque consultation. Les
+références identiques des fiches et versions sont partagées en mémoire. Les
+URLs et les représentations publiques gardent leur format.
+
+La recette de croissance mesure séparément les plafonds du transport, la
+taille des exports complets et le pic mémoire en rotation. À 50 000 entrées,
+les exports individuels demandent un nouveau lot de capacité. Prévoir des
+partitions ordonnées par identifiant stable pour l’index, le corpus et les
+preuves, avec empreintes et révision commune dans le manifeste. La
+compatibilité des lecteurs et la restitution en flux des anciens exports
+doivent passer la recette avant de modifier le profil de déploiement.
+
 La recette locale utilise `python3 scripts/package-release.py --format segmented` dans un dossier de construction disposant d’un `dist/` complet et d’un dossier `artifacts/` sans ancienne archive. Elle réextrait les segments et vérifie le corpus et les surfaces publiques. `site-capacity.json` fournit les maxima par segment et les totaux. Les seuils d’alerte portent sur le budget de l’édition et sur les fichiers soumis à un plafond propre. Un segment rempli déclenche la création d’un nouveau segment dans la même famille.
 
 La copie locale identifiée par `5eb1a866` dans `build.json` a été empaquetée puis réextraite avec 65 segments et 12 589 fichiers, pour 52 136 906 octets gzip et 444 149 760 octets TAR. Les segments couvrent 58 familles. Le plus gros segment décompressé pesait 33 546 240 octets. Le corpus reconstitué de 15 375 488 octets a gardé son empreinte.

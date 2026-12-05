@@ -117,7 +117,10 @@ const date = new Intl.DateTimeFormat('fr-FR', {
       location.assign(form.action);
     } else {
       const target = new URL(form.action);
-      target.hash = new URLSearchParams({ 'q-local': query }).toString();
+      target.hash = new URLSearchParams({
+        'q-local': query,
+        ...(intent === 'answer' ? { 'intention-locale': 'reponse' } : {}),
+      }).toString();
       location.assign(target);
     }
   });

@@ -59,10 +59,35 @@ class SourceLinkTests(unittest.TestCase):
         now = datetime(2026, 12, 5, tzinfo=timezone.utc)
         with patch.object(links, 'inspect', side_effect=lambda entry, hosts: row(entry)) as inspect:
             results, stats = links.run([a, b, c, d, e, f], checks, limit=3, now=now)
-        self.assertEqual([call.args[0]['id'] for call in inspect.call_args_list], ['b', 'c', 'f'])
+        self.assertEqual([call.args[0]['id'] for call in inspect.call_args_list], ['b', 'e', 'c'])
         self.assertEqual(stats, {'accessible': 3})
         self.assertEqual(results['a'], checks['a'])
         self.assertNotIn('d', results)
+
+    def test_priority_and_sweep_advance_with_a_due_revisit(self):
+        sites = [
+            {'id': name, 'url': 'https://' + name + '.example.org/doc', 'kind': kind,
+             'published': '2026-12-01'}
+            for name, kind in [('a', 'presse'), ('b', 'institution'), ('c', 'campagne'), ('d', 'parti')]
+        ]
+        now = datetime(2026, 12, 5, tzinfo=timezone.utc)
+        check = {'urlSha256': links.watch.http_cache.key(sites[0]['url']),
+                 'checkedAt': '2026-12-01T10:00:00+00:00', 'status': 'restreint'}
+        previous = {'a': check}
+
+        def reply(site, hosts):
+            if site['id'] == 'a':
+                return None
+            return {'urlSha256': links.watch.http_cache.key(site['url']),
+                    'checkedAt': now.isoformat(), 'status': 'accessible'}
+
+        with patch.object(links, 'inspect', side_effect=reply) as inspect:
+            result, stats = links.run(sites, previous, limit=3, now=now, citations={'c': 20})
+            self.assertEqual([call.args[0]['id'] for call in inspect.call_args_list], ['c', 'a', 'b'])
+            self.assertEqual(result['a'], check)
+            self.assertEqual(stats, {'accessible': 2, 'differe': 1})
+            recovered, _ = links.run(sites, result, limit=2, now=now, citations={'c': 20})
+            self.assertEqual(set(recovered), {site['id'] for site in sites})
 
 
 if __name__ == '__main__':

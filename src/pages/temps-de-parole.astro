@@ -26,7 +26,7 @@ const monthLabel = (value: string) =>
     <div>
       <h1>Temps de parole</h1>
       <p>
-        Dernier mois publié par l’Arcom ·{' '}
+        Dernier mois intégré ·{' '}
         <strong>{monthLabel(airtime.months[0].month)}</strong>. Relevés de
         parole politique hors période électorale.
       </p>
@@ -206,6 +206,13 @@ const monthLabel = (value: string) =>
   <script src="../scripts/airtime.ts"></script>
   <p class="visual-caption">
     Relevé consulté le {formatDate(airtime.checked)}.{' '}
+    <a
+      href="https://www.arcom.fr/temps-parole/election/open-data/presidentielle/2027-23"
+      rel="noreferrer"
+    >
+      Relevés officiels de la présidentielle 2027 ↗
+    </a>
+    {' · '}
     <a href="/breves/arcom-calendrier-temps-de-parole/">
       Calendrier des règles pour la présidentielle de 2027
     </a>

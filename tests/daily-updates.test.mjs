@@ -298,3 +298,48 @@ test('le contrôle quotidien suit l’heure de Paris au changement d’heure et 
     '2026-10-25T17:00:00.000Z',
   );
 });
+
+test('le passage Arcom hebdomadaire garde son état à part', () => {
+  const f = fixture();
+  f.arcomOnly = true;
+  f.airtime.status = 'unavailable';
+  const sunday = makeDailyReport(f);
+  assert.equal(sunday.scope, 'arcom');
+  assert.equal(sunday.rows.length, 1);
+  assert.equal(sunday.rows[0].id, 'arcom');
+  assert.equal(sunday.rows[0].status, 'unavailable');
+  assert.equal(sunday.rows[0].dataDate, '2026-09');
+  assert.deepEqual(dailyHistorySchema.parse([sunday]), [sunday]);
+
+  f.arcomOnly = false;
+  f.airtime = null;
+  const ordinary = makeDailyReport(f);
+  assert.equal(
+    ordinary.rows.some(({ id }) => id === 'arcom'),
+    false,
+  );
+  assert.deepEqual(dailyHistorySchema.parse([ordinary]), [ordinary]);
+  assert.throws(() =>
+    dailyHistorySchema.parse([
+      {
+        ...sunday,
+        scope: 'sondages',
+      },
+    ]),
+  );
+
+  const before = Date.parse('2026-12-06T18:59:00Z');
+  const winter = collectionClock(
+    'arcom',
+    '2026-11-29T19:04:00Z',
+    '2026-11-29T19:04:00Z',
+    before,
+  );
+  assert.equal(winter.next, '2026-12-06T19:00:00.000Z');
+  assert.equal(winter.state, 'a-jour');
+  assert.equal(
+    collectionClock('arcom', null, null, Date.parse('2026-06-07T17:59:00Z'))
+      .next,
+    '2026-06-07T18:00:00.000Z',
+  );
+});

@@ -153,7 +153,7 @@ const candidateQuestions = questions.filter(
           <a
             class="button primary"
             aria-label={`Comparer les propositions de ${candidate.name}`}
-            href={`/comparer/?c=${candidate.id}&theme=retraites`}
+            href={`/comparer/?c=${candidate.id}${candidate.withdrawnOn ? '&archives=1' : ''}`}
           >
             <Icon name="exchange" />
             <span>Comparer</span>

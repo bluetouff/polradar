@@ -432,7 +432,7 @@ def describe_call(case, call, order=None):
     return report
 
 
-def direct_probe(case, endpoint, revisions):
+def direct_probe(case, endpoint, revisions, trace_directory=None):
     start = time.monotonic()
     try:
         result = rpc("tools/call", {"name": ANSWER_TOOL, "arguments": {
@@ -441,8 +441,11 @@ def direct_probe(case, endpoint, revisions):
         envelope = result["structuredContent"]
         if (envelope["revisionDuSite"], envelope["revisionDuService"]) != revisions:
             return {"appel": "edition_changee"}
-        return {**describe_call(case, {"tool": ANSWER_TOOL, "envelope": envelope}),
-                "duree_s": round(time.monotonic() - start, 3)}
+        elapsed = round(time.monotonic() - start, 3)
+        if trace_directory is not None:
+            with (trace_directory / (case["id"] + ".json")).open("x", encoding="utf-8") as output:
+                json.dump({"cas": case["id"], "duree_s": elapsed, "reponse": envelope}, output, ensure_ascii=False)
+        return {**describe_call(case, {"tool": ANSWER_TOOL, "envelope": envelope}), "duree_s": elapsed}
     except (OSError, ValueError, KeyError, TypeError):
         return {"appel": "sonde_indisponible"}
 
@@ -487,7 +490,7 @@ def diagnostic_signal(result, probe):
     return "preuves_partielles_a_relire"
 
 
-def run_probes(cases, endpoint, revisions, tools_before, evaluated=None):
+def run_probes(cases, endpoint, revisions, tools_before, evaluated=None, trace_directory=None):
     states, signals = Counter(), Counter()
     proof_totals = Counter()
     sources_complete = facts_complete = 0
@@ -497,7 +500,8 @@ def run_probes(cases, endpoint, revisions, tools_before, evaluated=None):
             # The normal listener admits at most 90 calls per minute and
             # client. Leave headroom for the version and inventory checks.
             time.sleep(1)
-        probe = direct_probe(case, endpoint, revisions)
+        probe = (direct_probe(case, endpoint, revisions) if trace_directory is None
+                 else direct_probe(case, endpoint, revisions, trace_directory))
         report = {"cas": case["id"], "sonde_directe": probe}
         if evaluated is not None:
             signal = diagnostic_signal(evaluated[index], probe)
@@ -764,12 +768,22 @@ def summarize(results):
                     "citations_donnees", "citations_sans_reference")
     }
     citations = totals["citations_donnees"]
+    token_usage = [row["jetons"] for row in exploitable if isinstance(row.get("jetons"), dict)]
+    tokens = {
+        key: sum(usage.get(key, 0) for usage in token_usage)
+        for key in ("input_tokens", "cached_input_tokens", "output_tokens")
+        if any(key in usage for usage in token_usage)
+    }
+    sizes = [sum(call.get("octets_json_utile", 0) for call in row["parcours_outils"])
+             for row in exploitable if "parcours_outils" in row]
     return {
         "reussis": sum(row["reussi"] for row in results), "cas": len(results),
         "latence_mediane_s": statistics.median(row["duree_s"] for row in exploitable) if exploitable else None,
         "latence_p95_s": percentile([row["duree_s"] for row in exploitable], .95),
         "appels_mcp_medians": statistics.median(row["appels_mcp"] for row in exploitable) if exploitable else None,
         "appels_mcp_p90": percentile([row["appels_mcp"] for row in exploitable], .90),
+        "tours_avec_mesure_de_jetons": len(token_usage), "jetons": tokens or None,
+        "octets_json_utile_medians": statistics.median(sizes) if sizes else None,
         "tours_exploitables": len(exploitable), "tours_indisponibles": len(results) - len(exploitable),
         "motifs_execution": dict(sorted(Counter(row["motif_execution"] for row in results if "execution" in row).items())),
         "parcours_client": dict(sorted(Counter(row["parcours"] for row in exploitable if "parcours" in row).items())),
@@ -806,8 +820,10 @@ def main():
         parser.error("Sur le service public, les questions sont posées une à une.")
     if (args.diagnostic or args.sonde_seule or args.fichier) and not loopback:
         parser.error("Le diagnostic et les jeux personnalisés sont réservés au serveur de recette local.")
-    if (args.client_base or args.traces_brutes) and (not loopback or args.sonde_seule):
-        parser.error("Le client sans guidage et les traces brutes sont réservés aux essais locaux du modèle.")
+    if (args.client_base or args.traces_brutes) and not loopback:
+        parser.error("Le client sans guidage et les traces brutes sont réservés à la recette locale.")
+    if args.client_base and args.sonde_seule:
+        parser.error("Choisir la sonde seule ou le client sans guidage.")
     revisions = (args.revision, args.revision_service)
     if any(not re.fullmatch(r"[0-9a-f]{40}", rev) for rev in revisions):
         parser.error("Les deux révisions doivent être des commits complets.")
@@ -862,7 +878,7 @@ def main():
 
     invalid = check_edition(args.url, revisions)
     if args.sonde_seule and not invalid:
-        summary = run_probes(selected, args.url, revisions, header["outils_sha256"])
+        summary = run_probes(selected, args.url, revisions, header["outils_sha256"], trace_directory=trace_directory)
         summary["passage_valide"] = (
             summary["edition_stable_pendant_les_sondes"] and summary["outils_stables"] is True
             and summary["etats_des_sondes"].get("recu", 0) == len(selected)

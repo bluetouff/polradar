@@ -104,6 +104,9 @@ const everydayTool = everydayTools[theme.id];
           Rechercher dans ce thème
         </a>
         <FollowButton kind="theme" id={theme.id} name={theme.label} />
+        <a class="button" href={`/documents/couverture/#theme=${theme.id}`}>
+          Vérifier la couverture des sources
+        </a>
       </div>
       {retirementOverview && (
         <nav class="feature-actions" aria-label="Approfondir les retraites">

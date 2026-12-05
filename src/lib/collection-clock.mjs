@@ -12,7 +12,8 @@ const label = new Intl.DateTimeFormat('fr-FR', {
 const grace = 2 * 60 * 60 * 1000;
 
 export function dataCollectionCadence(id) {
-  return id === 'sondages' ? 'sondages' : 'quotidienne';
+  if (id === 'sondages' || id === 'arcom') return id;
+  return 'quotidienne';
 }
 
 export function formatCollectionTime(instant) {
@@ -27,9 +28,17 @@ export function collectionClock(
   now = Date.now(),
 ) {
   const times =
-    cadence === 'sondages' ? [8, 18] : [cadence === 'editorial' ? 18 : 8];
+    cadence === 'sondages'
+      ? [8, 18]
+      : [cadence === 'editorial' ? 18 : cadence === 'arcom' ? 20 : 8];
   const midnight = Date.parse(day.format(now) + 'T00:00:00Z');
-  const slots = [-1, 0, 1].flatMap((delta) =>
+  const days =
+    cadence === 'arcom'
+      ? Array.from({ length: 16 }, (_, i) => i - 8).filter(
+          (delta) => new Date(midnight + delta * 86_400_000).getUTCDay() === 0,
+        )
+      : [-1, 0, 1];
+  const slots = days.flatMap((delta) =>
     times.map((hour) => {
       const nominal = midnight + (delta * 24 + hour) * 60 * 60 * 1000;
       const part = zone

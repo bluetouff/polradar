@@ -3,7 +3,7 @@ import digital from '../data/digital-topics.json';
 import comparisons from '../data/digital-comparison.json';
 import law from '../data/digital-law.json';
 import divergences from '../data/divergence-positions.json';
-import type { MatrixRecord } from './coverage-matrix';
+import type { MatrixRecord, MatrixReferences } from './coverage-matrix';
 import { digitalMeasureIds } from './digital-topics.mjs';
 
 const direct = digital.map((t) => ({
@@ -62,3 +62,26 @@ export const matrixRows: MatrixRecord[] = dataset.measures.map((m) => ({
 export const matrixEditions = [
   ...new Set(matrixRows.map((row) => row.edition)),
 ].sort((a, b) => a.localeCompare(b, 'fr'));
+
+const citedIds = new Set(matrixRows.flatMap((row) => row.documents));
+export const matrixReferences: MatrixReferences = Object.fromEntries(
+  dataset.sources
+    .filter(({ id }) => citedIds.has(id))
+    .map((source) => [
+      source.id,
+      {
+        kind: source.kind,
+        year:
+          source.published?.slice(0, 4) ?? source.publishedYear ?? 'inconnue',
+      },
+    ]),
+);
+export const matrixSourceYears = [
+  ...new Set(
+    Object.values(matrixReferences)
+      .map(({ year }) => year)
+      .filter((year) => year !== 'inconnue'),
+  ),
+]
+  .sort()
+  .reverse();

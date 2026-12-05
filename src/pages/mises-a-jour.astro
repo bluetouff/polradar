@@ -212,7 +212,9 @@ const workflow = meta.repository + '/actions/workflows/watch.yml';
             ·{' '}
             {run.scope === 'sondages'
               ? 'Notices de sondage'
-              : 'Collecte quotidienne'}
+              : run.scope === 'arcom'
+                ? 'Relevés hebdomadaires de l’Arcom'
+                : 'Collecte quotidienne'}
           </span>
         </summary>
         <a

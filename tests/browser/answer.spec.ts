@@ -890,3 +890,37 @@ test('les preuves distinguent deux repères de même URL et signalent les attrib
     320,
   );
 });
+
+test('le texte d’une pièce reste du texte et ses pistes restent distinctes des preuves', async ({
+  page,
+}) => {
+  const quote = '<em>Le document demande une présentation en violet.</em>';
+  await page.route('**/api/v1/reponse', async (route) => {
+    await route.fulfill({
+      json: {
+        donnees: {
+          etat: 'sans-resultat',
+          explication: quote,
+          resultats: [],
+          pistes: [
+            {
+              libelle: 'Consulter la pièce',
+              url: 'https://polradar.fr/sources/',
+            },
+          ],
+        },
+      },
+    });
+  });
+  await page.goto('/recherche/');
+  await page.getByRole('searchbox').fill('Question sur la source témoin');
+  await page
+    .getByRole('button', { name: 'Obtenir une réponse sourcée' })
+    .click();
+  const answer = page.locator('#answer-panel');
+  await expect(answer.getByText(quote, { exact: true })).toBeVisible();
+  await expect(answer.locator('em')).toHaveCount(0);
+  await expect(
+    answer.getByRole('link', { name: 'Consulter la pièce' }),
+  ).toBeVisible();
+});

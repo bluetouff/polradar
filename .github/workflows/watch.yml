@@ -5,12 +5,14 @@ on:
       timezone: Europe/Paris
     - cron: '0 18 * * *'
       timezone: Europe/Paris
+    - cron: '0 20 * * 0'
+      timezone: Europe/Paris
   workflow_dispatch:
     inputs:
       passage:
         description: Familles à relever
         type: choice
-        options: [complet, notices]
+        options: [complet, notices, arcom]
         default: complet
 permissions: {}
 concurrency:
@@ -18,7 +20,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   watch:
-    if: github.repository == 'bluetouff/polradar' && github.ref == 'refs/heads/main' && github.event.schedule != '0 18 * * *' && inputs.passage != 'notices'
+    if: github.repository == 'bluetouff/polradar' && github.ref == 'refs/heads/main' && github.event.schedule != '0 18 * * *' && github.event.schedule != '0 20 * * 0' && inputs.passage != 'notices' && inputs.passage != 'arcom'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
@@ -54,6 +56,7 @@ jobs:
     needs: watch
     env:
       POLRADAR_NOTICES_ONLY: ${{ github.event.schedule == '0 18 * * *' || inputs.passage == 'notices' }}
+      POLRADAR_ARCOM_ONLY: ${{ github.event.schedule == '0 20 * * 0' || inputs.passage == 'arcom' }}
     if: ${{ !cancelled() && github.repository == 'bluetouff/polradar' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -71,45 +74,50 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - name: Installer le lecteur des notices
+        if: env.POLRADAR_ARCOM_ONLY != 'true'
         run: |
           python3 -m venv "$RUNNER_TEMP/poll-reader"
           "$RUNNER_TEMP/poll-reader/bin/python" -m pip install --isolated --disable-pip-version-check --no-deps --require-hashes --only-binary=:all: -r scripts/requirements/poll-pdf.txt
       - name: Restaurer les validateurs HTTP (sondages)
+        if: env.POLRADAR_ARCOM_ONLY != 'true'
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/collecteurs/sondages.json
           key: polradar-http-main-v1-sondages-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: polradar-http-main-v1-sondages-
       - name: Relever les nouvelles notices de la Commission
+        if: env.POLRADAR_ARCOM_ONLY != 'true'
         run: |
           set -euo pipefail
           options=(--cache .cache/collecteurs/sondages.json)
           if [[ "$POLRADAR_NOTICES_ONLY" == true ]]; then options+=(--new-only); fi
           "$RUNNER_TEMP/poll-reader/bin/python" scripts/collect-polls.py "${options[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Conserver les validateurs HTTP (sondages)
+        if: env.POLRADAR_ARCOM_ONLY != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/collecteurs/sondages.json
           key: polradar-http-main-v1-sondages-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Restaurer les validateurs HTTP des fichiers Arcom
-        if: env.POLRADAR_NOTICES_ONLY != 'true'
+        if: env.POLRADAR_ARCOM_ONLY == 'true'
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/collecteurs/arcom.json
           key: polradar-http-main-v1-arcom-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: polradar-http-main-v1-arcom-
-      - name: Relever les marchés, séries et fichiers Arcom
-        if: env.POLRADAR_NOTICES_ONLY != 'true'
+      - name: Relever les marchés et les séries
+        if: env.POLRADAR_NOTICES_ONLY != 'true' && env.POLRADAR_ARCOM_ONLY != 'true'
         run: |
           set -euo pipefail
           python3 scripts/collect-markets.py > artifacts/markets-review.txt || [[ $? == 1 ]]
           cat artifacts/markets-review.txt >> "$GITHUB_STEP_SUMMARY"
           python3 scripts/collect-economy.py
           cat artifacts/economy-review/report.md >> "$GITHUB_STEP_SUMMARY"
-          python3 scripts/collect-airtime.py --cache .cache/collecteurs/arcom.json
-          cat artifacts/airtime-review/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Relever les fichiers Arcom
+        if: env.POLRADAR_ARCOM_ONLY == 'true'
+        run: python3 scripts/collect-airtime.py --cache .cache/collecteurs/arcom.json
       - name: Conserver les validateurs HTTP des fichiers Arcom
-        if: env.POLRADAR_NOTICES_ONLY != 'true'
+        if: env.POLRADAR_ARCOM_ONLY == 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/collecteurs/arcom.json
@@ -122,17 +130,63 @@ jobs:
           path: artifacts/
       - name: Intégrer les relevés validés
         run: |
-          if [[ "$POLRADAR_NOTICES_ONLY" == true ]]; then
+          set -euo pipefail
+          if [[ "$POLRADAR_ARCOM_ONLY" == true ]]; then
+            node scripts/import-airtime.mjs --refresh
+            node scripts/daily-report.mjs --arcom-only
+          elif [[ "$POLRADAR_NOTICES_ONLY" == true ]]; then
             node scripts/refresh-data.mjs --polls-only
             node scripts/daily-report.mjs --polls-only
           else
             node scripts/refresh-data.mjs
-            node scripts/import-airtime.mjs --refresh
             node scripts/daily-report.mjs
           fi
           npx --no-install prettier --write src/data/{polls,poll-catalogue,sources,prediction-markets,economy,airtime,daily-updates}.json
           node scripts/validate-content.mjs
           git diff --check
+      - name: Restaurer la file de contrôle des liens
+        if: env.POLRADAR_NOTICES_ONLY != 'true' && env.POLRADAR_ARCOM_ONLY != 'true'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/collecteurs/verification-liens
+          key: polradar-liens-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: polradar-liens-v1-
+      - name: Contrôler un lot de liens et préparer la synthèse
+        id: source_links
+        continue-on-error: true
+        if: env.POLRADAR_NOTICES_ONLY != 'true' && env.POLRADAR_ARCOM_ONLY != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          links=.cache/collecteurs/verification-liens/etat.json
+          python3 scripts/check-source-links.py --limit 12 --output "$links" > "$RUNNER_TEMP/liaisons.json"
+          rev=$(git rev-parse HEAD)
+          if curl --disable --fail --silent --show-error --proto '=https' --max-time 8 \
+              --max-filesize 8192 https://polradar.fr/build.json > "$RUNNER_TEMP/edition.json"; then
+            live=$(jq -er '.sourceCommit | select(test("^[0-9a-f]{40}$"))' "$RUNNER_TEMP/edition.json")
+            if published=$(gh release view "site-$rev" --json publishedAt --jq .publishedAt 2>/dev/null); then
+              # Grace period after the attested archive is available.
+              jq -n --arg expected "$rev" --arg served "$live" --arg published "$published" '
+                if $expected == $served or (now - ($published | fromdateiso8601) >= 1800)
+                then {depot: $expected, site: $served, observeLe: (now | todateiso8601)}
+                else null end' > artifacts/etat-production.json
+            fi
+            gh release download "site-$live" --pattern site-capacity.json \
+              --output artifacts/site-capacity.json || true
+          fi
+          node scripts/collection-summary.mjs --markdown --links "$links" >> "$GITHUB_STEP_SUMMARY"
+          jq -r '"\nContrôle des sources : \(.sourcesDansLeJournal) sur \(.sourcesDansLePerimetre) référencées."' "$RUNNER_TEMP/liaisons.json" >> "$GITHUB_STEP_SUMMARY"
+      - name: Signaler une synthèse indisponible
+        if: steps.source_links.outcome == 'failure'
+        run: echo 'Synthèse de veille indisponible. Consulter le passage de contrôle des liens.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Conserver la progression de la file de liens
+        if: steps.source_links.outcome == 'success'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/collecteurs/verification-liens
+          key: polradar-liens-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Préparer les seuls fichiers de données
         id: bundle
         run: |
@@ -153,7 +207,7 @@ jobs:
             artifacts/polls-review/review.json
             artifacts/markets-review.json
             artifacts/economy-review/
-            artifacts/airtime-review/
+            artifacts/airtime-review/manifest.json
           if-no-files-found: ignore
           retention-days: 14
 

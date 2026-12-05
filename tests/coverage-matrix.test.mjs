@@ -59,3 +59,45 @@ test('Un document et une mesure gardent des unités distinctes malgré plusieurs
   assert.equal(countCoverage(rows, { document: 'autre-document' }).measures, 0);
   assert.throws(() => countCoverage([rows[0], rows[0]]), /double/);
 });
+
+test('la nature et la période doivent décrire la même source', () => {
+  const records = [
+    {
+      id: 'm',
+      candidate: 'a',
+      theme: 'justice',
+      scope: 'campagne',
+      edition: '2027',
+      documents: ['campagne', 'loi'],
+      topics: [],
+    },
+  ];
+  const references = {
+    campagne: { kind: 'campagne', year: '2026' },
+    loi: { kind: 'institution', year: '2022' },
+  };
+  assert.equal(
+    countCoverage(
+      records,
+      { sourceKind: 'institution', sourceYear: '2026' },
+      references,
+    ).measures,
+    0,
+  );
+  assert.equal(
+    countCoverage(
+      records,
+      { sourceKind: 'institution', sourceYear: '2022' },
+      references,
+    ).documents,
+    1,
+  );
+  assert.equal(
+    countCoverage(
+      records,
+      { document: 'campagne', sourceYear: '2022' },
+      references,
+    ).measures,
+    0,
+  );
+});

@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { questionFollowups } from '../../lib/question-followups';
 import { sourceCommit } from '../../../scripts/release-revision.mjs';
 import {
   questionCoverage,
@@ -28,4 +29,5 @@ export const GET: APIRoute = () =>
     excludedWithdrawals: questionCoverageWithdrawals,
     questions: questionCoverage,
     themes: coverageByTheme,
+    suiviDocumentaire: questionFollowups,
   });

@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import test from 'node:test';
 import {
+  actionableSummary,
   collectionSummary,
+  formatActionableSummary,
   groupOriginActions,
 } from '../scripts/collection-summary.mjs';
 import { families } from '../src/lib/daily-updates.mjs';
@@ -126,6 +128,11 @@ test('la synthèse conserve les révisions et ne suppose aucun état de publicat
     },
   });
   assert.equal(result.delivery.status, 'autre-revision-servie');
+  const summary = formatActionableSummary(actionableSummary(result));
+  assert.match(summary, /Lien source · pdf-devenu-html/);
+  assert.match(summary, /Capacité large · 90\.0 %/);
+  assert.doesNotMatch(summary, /small/);
+  assert.match(summary, /Publication en retard/);
   assert.deepEqual(result.capacity, {
     revision: expected,
     budgets: [{ name: 'large', used: 9, limit: 10 }],
@@ -135,6 +142,7 @@ test('la synthèse conserve les révisions et ne suppose aucun état de publicat
       id: source.id,
       status: 'pdf-devenu-html',
       checkedAt: '2026-12-04T11:00:00Z',
+      actionable: true,
     },
   ]);
   const updated = collectionSummary({

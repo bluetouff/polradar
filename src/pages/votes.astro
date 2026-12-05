@@ -38,6 +38,20 @@ const independentGroups = legislativeVotes.ballots.flatMap((ballot) => {
       Rechercher un scrutin ou un texte
     </a>
   </header>
+  <nav
+    class="feature-actions"
+    aria-label="Vérifier les votes et les déclarations"
+  >
+    <a class="button" href="#registres">
+      Registres des scrutins
+    </a>
+    <a class="button" href="/votes/textes-senat/">
+      Textes déposés au Sénat
+    </a>
+    <a class="button" href="/economie/declarations/">
+      Déclarations et chiffres publics
+    </a>
+  </nav>
   <div class="votes-workspace" data-votes-workspace>
     <DossierPicker
       type="votes"

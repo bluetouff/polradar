@@ -50,6 +50,7 @@ export function makeDailyReport({
   at,
   history,
   pollsOnly = false,
+  arcomOnly = false,
 }) {
   const previous = history.filter(
     (h) => h.run !== run || h.attempt !== attempt,
@@ -88,6 +89,28 @@ export function makeDailyReport({
       status,
       ...(lastSuccessAt ? { lastSuccessAt } : {}),
     });
+  }
+  function addArcom() {
+    const oldMonths = byId(before.airtime.months, 'month');
+    add(
+      'arcom',
+      airtime?.observedAt ?? airtime?.checked ?? null,
+      newest(after.airtime.months.map((m) => m.month)),
+      after.airtime.months
+        .filter((m) => oldMonths.get(m.month)?.sha256 !== m.sha256)
+        .map((m) => 'Fichier mensuel · ' + m.month),
+      [],
+      airtime && airtime.status !== 'unavailable'
+        ? (airtime.unavailableYears ?? []).map(
+            (y) => 'Index annuel inaccessible · ' + y,
+          )
+        : ['Relevés Arcom indisponibles'],
+      !!airtime && airtime.status !== 'unavailable',
+    );
+  }
+  if (arcomOnly) {
+    addArcom();
+    return { run, attempt, at, scope: 'arcom', rows };
   }
   const sourceNames = new Map(sources.map((s) => [s.id, s.title]));
   const ids = updatedIds(before.polls, after.polls);
@@ -215,22 +238,7 @@ export function makeDailyReport({
       seriesNames.get(s.id) + ' · ' + (last?.[0] ?? 'période indisponible')
     );
   });
-  const oldMonths = byId(before.airtime.months, 'month');
-  add(
-    'arcom',
-    airtime?.observedAt ?? airtime?.checked ?? null,
-    newest(after.airtime.months.map((m) => m.month)),
-    after.airtime.months
-      .filter((m) => oldMonths.get(m.month)?.sha256 !== m.sha256)
-      .map((m) => 'Fichier mensuel · ' + m.month),
-    [],
-    airtime && airtime.status !== 'unavailable'
-      ? (airtime.unavailableYears ?? []).map(
-          (y) => 'Index annuel inaccessible · ' + y,
-        )
-      : ['Relevés Arcom indisponibles'],
-    !!airtime && airtime.status !== 'unavailable',
-  );
+  if (airtime) addArcom();
   const review = [],
     incidents = [];
   for (const w of watch ?? []) {
@@ -304,6 +312,7 @@ async function main() {
   }
   const report = makeDailyReport({
     pollsOnly: process.argv.includes('--polls-only'),
+    arcomOnly: process.argv.includes('--arcom-only'),
     before,
     after,
     history,

@@ -190,3 +190,30 @@ test('le graphe distingue les réponses aux questions, les compléments et les v
     ]),
   });
 });
+
+test('une recommandation publiée ne remplit pas le champ d’application constatée', async ({
+  page,
+  request,
+}) => {
+  const data = await (
+    await request.get('/api/couverture-questions.json')
+  ).json();
+  const followed = data.suiviDocumentaire.find(
+    ({ id }: { id: string }) => id === 'sante-aide-a-mourir',
+  );
+  expect(followed.decisions[0].id).toBe('loi-2026-794');
+  expect(followed.recommandations[0].source.id).toBe(
+    'has-decision-aide-a-mourir-20261118',
+  );
+  expect(followed.applicationsConstatees).toEqual([]);
+  await page.goto('/questions/sante-aide-a-mourir/');
+  const timeline = page.getByRole('region', {
+    name: 'Du débat à l’application',
+  });
+  await expect(
+    timeline.getByRole('link', { name: /Haute Autorité/ }),
+  ).toHaveAttribute('href', /^https:\/\/www.has-sante.fr\//);
+  await expect(timeline).toContainText(
+    'Aucune observation d’application dans les pièces de ce dossier.',
+  );
+});

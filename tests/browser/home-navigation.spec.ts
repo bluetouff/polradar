@@ -333,3 +333,51 @@ test('l’accueil ouvre les candidatures, une question, le comparateur et le der
     await expect(page.getByRole('heading', { level: 1 })).toContainText('MCP');
   }
 });
+
+test('une demande de réponse sans stockage attend une confirmation explicite', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 600 });
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'sessionStorage', {
+      get() {
+        throw new DOMException('Stockage bloqué', 'SecurityError');
+      },
+    });
+  });
+  const question = 'Que proposent les candidats sur le logement social ?';
+  const posts: unknown[] = [];
+  await page.route('**/api/v1/reponse', async (route) => {
+    posts.push(route.request().postDataJSON());
+    await route.fulfill({
+      json: { donnees: { etat: 'sans-resultat', resultats: [] } },
+    });
+  });
+  await page.goto('/');
+  await page.getByRole('searchbox').fill(question);
+  await page
+    .getByRole('button', { name: 'Obtenir une réponse sourcée' })
+    .click();
+  const confirm = page.getByRole('button', {
+    name: 'Obtenir une réponse sourcée',
+  });
+  await expect(page.getByRole('searchbox')).toHaveValue(question);
+  await expect(page.locator('#search-handoff-status')).toBeVisible();
+  await expect(confirm).toBeFocused();
+  await expect(page).toHaveURL(/\/recherche\/$/);
+  expect(posts).toHaveLength(0);
+  await page.keyboard.press('Enter');
+  await expect.poll(() => posts).toEqual([{ question }]);
+  await expect(page.locator('#search-handoff-status')).toBeHidden();
+});
+
+test('la fiche ouvre le comparateur sur la bonne question et la bonne candidature', async ({
+  page,
+}) => {
+  await page.goto('/mesures/lisnard-baisser-csg-revenus-activite-66/');
+  await page.getByRole('link', { name: 'Comparer sur cette question' }).click();
+  await expect(page.locator('#compare-question')).toHaveValue(
+    'fiscalite-csg-salaires',
+  );
+  await expect(page.locator('#compare-candidate-0')).toHaveValue('lisnard');
+});

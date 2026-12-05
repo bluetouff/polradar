@@ -104,8 +104,20 @@ const otherProofRelations = proofRelations.filter(
 const digitalTopic = digitalTopics.find(
   ({ id }) => id === digitalTopicByMeasure.get(measure.id),
 );
+const measureQuestions = questionsForMeasure(measure.id);
+const comparisonQuestion = measureQuestions.find(({ entries }) =>
+  entries.some(({ measure: entry }) => entry.id === measure.id),
+);
+const comparison = new URLSearchParams({
+  theme: comparisonQuestion?.theme ?? theme.id,
+  c: candidate.id,
+  ...(comparisonQuestion ? { question: comparisonQuestion.id } : {}),
+  ...(measure.scope === 'archive' || candidate.withdrawnOn
+    ? { archives: '1' }
+    : {}),
+});
 const related = [
-  ...questionsForMeasure(measure.id).map((question) => ({
+  ...measureQuestions.map((question) => ({
     href: question.href,
     label: question.title,
     icon: 'exchange',
@@ -120,8 +132,10 @@ const related = [
       ]
     : []),
   {
-    href: `/comparer/?theme=${theme.id}&c=${candidate.id}`,
-    label: 'Comparer sur ce thème',
+    href: `/comparer/?${comparison}`,
+    label: comparisonQuestion
+      ? 'Comparer sur cette question'
+      : 'Comparer sur ce thème',
     icon: 'layers',
   },
   {
