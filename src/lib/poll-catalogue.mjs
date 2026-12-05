@@ -4,6 +4,8 @@ export const commissionIndex =
   'https://www.commission-des-sondages.fr/medias/fichiers/bytag/14/2027-Presidentielle';
 const origin = new URL(commissionIndex).origin;
 export const noticeUrl = (id) => origin + '/medias/fichiers/open/' + id;
+export const legacyNoticeUrl = (id) =>
+  origin + '/notices/medias/fichiers/add/' + id;
 const timestamp = z.iso.datetime({ offset: true });
 const entry = z.strictObject({
   downloadId: z.string().regex(/^[1-9][0-9]{0,6}$/),
@@ -136,7 +138,7 @@ export function mergeCatalogue(previous, report) {
   const imported = new Set((report.sources ?? []).map((r) => r.url));
   for (const row of seen) {
     const url = noticeUrl(row.downloadId),
-      legacyUrl = origin + '/notices/medias/fichiers/add/' + row.downloadId,
+      legacyUrl = legacyNoticeUrl(row.downloadId),
       issue = issues.get(url) ?? issues.get(legacyUrl);
     const prior = old.get(row.downloadId);
     const same =

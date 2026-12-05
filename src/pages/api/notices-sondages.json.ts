@@ -3,6 +3,7 @@ import { sourceCommit } from '../../../scripts/release-revision.mjs';
 import {
   commissionIndex,
   coverageLabels,
+  legacyNoticeUrl,
   noticeUrl,
 } from '../../lib/poll-catalogue.mjs';
 import {
@@ -22,6 +23,8 @@ export const GET: APIRoute = () =>
     specialStudies,
     notices: noticeRows.map((row) => ({
       ...row,
-      url: noticeUrl(row.downloadId),
+      // The deployed MCP matches the v1 URL to its verified page references.
+      url: legacyNoticeUrl(row.downloadId),
+      downloadUrl: noticeUrl(row.downloadId),
     })),
   });

@@ -71,7 +71,16 @@ test('les autres enquêtes se lisent sur mobile sans JavaScript et renvoient au 
   request,
 }) => {
   const response = await request.get('/api/notices-sondages.json');
-  const { specialStudies } = await response.json();
+  const { notices, specialStudies } = await response.json();
+  const ipsos = notices.find(
+    (entry: { number: string }) => entry.number === '10338',
+  );
+  expect(ipsos.url).toBe(
+    'https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2357',
+  );
+  expect(ipsos.downloadUrl).toBe(
+    'https://www.commission-des-sondages.fr/medias/fichiers/open/2357',
+  );
   const study = specialStudies.find(
     (entry: { number: string }) => entry.number === '10291',
   );
