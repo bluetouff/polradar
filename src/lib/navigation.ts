@@ -4,12 +4,15 @@ export const groups = [
     name: 'Programmes',
     icon: 'mesures',
     links: [
+      ['/recherche/', 'Rechercher des documents', 'search'],
+      ['/demander/', 'Poser une question', 'search'],
       ['/comparer/', 'Comparer les programmes', 'exchange'],
       ['/questions/', 'Toutes les questions', 'layers'],
-      ['/mesures/', 'Mesures et orientations', 'mesures'],
+      ['/mesures/', 'Propositions', 'mesures'],
       ['/themes/', 'Thèmes', 'layers'],
       ['/comparer/retraites/', 'Retraites et droit en vigueur', 'retraites'],
       ['/numerique/', 'Propositions sur le numérique', 'layers'],
+      ['/numerique/comparer/', 'Comparatif numérique', 'exchange'],
       ['/numerique/liberte-expression/', 'Liberté d’expression', 'microphone'],
       [
         '/numerique/ce-qui-changerait/',
@@ -28,6 +31,7 @@ export const groups = [
       ['/patrimoine/', 'Patrimoine déclaré', 'source'],
       ['/echiquier/', 'Échiquier politique', 'sondages'],
       ['/votes/', 'Propositions et votes passés', 'vote'],
+      ['/votes/recherche/', 'Rechercher les votes au Parlement', 'search'],
       ['/evolution/', 'Évolution des propositions', 'historique'],
       ['/suivi/', 'Mon suivi', 'suivi'],
     ],
@@ -58,6 +62,7 @@ export const groups = [
       ['/mcp/statistiques/', 'Activité du serveur MCP', 'sondages'],
       ['/mises-a-jour/', 'Mises à jour', 'clock'],
       ['/economie/', 'Indicateurs économiques', 'markets'],
+      ['/economie/simulateurs/', 'Mon quotidien', 'fiscalite'],
       [
         '/economie/simulateurs/#outils-de-calcul',
         'Outils de calcul du quotidien',
@@ -70,6 +75,9 @@ export const groups = [
       ],
       ['/economie/declarations/', 'Déclarations et chiffres publics', 'source'],
       ['/sondages/', 'Sondages', 'sondages'],
+      ['/sondages/comparer/', 'Comparer les scénarios de sondage', 'exchange'],
+      ['/sondages/notices/', 'Notices officielles des sondages', 'source'],
+      ['/sondages/enquetes/', 'Autres enquêtes de campagne', 'sondages'],
       ['/marches-predictifs/', 'Marchés prédictifs', 'markets'],
       ['/temps-de-parole/', 'Temps de parole', 'microphone'],
       ['/budget-programmes/', 'Budgets des programmes', 'euro'],
@@ -91,12 +99,16 @@ export const groups = [
       ['/veille/', 'Veille quotidienne', 'veille'],
       ['/sources/', 'Catalogue des sources', 'source'],
       ['/mcp/', 'Serveur MCP', 'layers'],
+      ['/mcp/documentation/', 'Documentation MCP', 'layers'],
       ['/api/', 'API publique', 'donnees'],
       ['/historique/', 'Historique du corpus', 'historique'],
       ['/methode/', 'Méthode', 'check'],
       ['/licences/', 'Licences et crédits', 'source'],
+      ['/credits-photos/', 'Crédits photos', 'source'],
       ['/mentions/', 'Mentions et confidentialité', 'source'],
       ['/transparence/', 'À propos de Polradar', 'institutions'],
+      ['/rss.xml', 'Flux RSS', 'source'],
+      ['/en/', 'English', 'source'],
     ],
   },
 ];
@@ -120,19 +132,12 @@ export function navigationFor(path: string, section: string) {
 export const primaryNavigation = [
   {
     url: '/candidats/',
-    label: 'Candidats',
+    label: 'Candidats et programmes',
     sections: [
       '/candidats/',
       '/patrimoine/',
       '/echiquier/',
-      '/votes/',
       '/evolution/',
-    ],
-  },
-  {
-    url: '/comparer/',
-    label: 'Comparer',
-    sections: [
       '/comparer/',
       '/questions/',
       '/mesures/',
@@ -145,18 +150,13 @@ export const primaryNavigation = [
     ],
   },
   {
-    url: '/economie/simulateurs/',
-    label: 'Mon quotidien',
-    sections: ['/economie/simulateurs/', '/territoires/', '/communes/'],
-  },
-  {
     url: '/sondages/',
     label: 'Sondages',
     sections: ['/sondages/', '/marches-predictifs/'],
   },
   {
     url: '/breves/',
-    label: 'La campagne',
+    label: 'Campagne',
     sections: [
       '/breves/',
       '/campagne/',
@@ -166,10 +166,17 @@ export const primaryNavigation = [
       '/temps-de-parole/',
     ],
   },
+  {
+    url: '/votes/',
+    label: 'Votes et faits',
+    sections: ['/votes/', '/economie/declarations/', '/dossiers/'],
+  },
   { url: '/suivi/', label: 'Mon suivi', sections: ['/suivi/'] },
 ];
 
-export const mobilePrimaryIcons = new Map([
-  ['/comparer/', 'exchange'],
-  ['/suivi/', 'suivi'],
-]);
+export const mobileNavigation = [
+  { url: '/', label: 'Accueil', icon: 'institutions' },
+  { url: '/recherche/', label: 'Recherche', icon: 'search' },
+  { url: '/comparer/', label: 'Comparer', icon: 'exchange' },
+  { url: '/suivi/', label: 'Mon suivi', icon: 'suivi' },
+];

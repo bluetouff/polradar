@@ -8,7 +8,7 @@ import {
   date,
   download,
 } from './ui';
-import { metricGroups } from '../lib/features.mjs';
+import { comparableMetricGroups } from '../lib/comparable-metrics.mjs';
 import { saveView } from './saved-views';
 import { initializeCandidateSearch } from './compare-candidate-search';
 import { bindComparisonTabs, revealComparisonTab } from './comparison-tabs';
@@ -99,6 +99,7 @@ const form = document.querySelector<HTMLFormElement>('#compare-form')!,
     '#compare-question-coverage',
   )!,
   archives = document.querySelector<HTMLInputElement>('#compare-archives')!,
+  advanced = document.querySelector<HTMLDetailsElement>('#compare-advanced')!,
   feedback = document.querySelector<HTMLElement>('#comparison-feedback')!,
   selectionNote = document.querySelector<HTMLElement>(
     '#comparison-selection-note',
@@ -202,6 +203,10 @@ function start() {
     }
   });
 
+  const showAdvancedOrder = () =>
+    form.toggleAttribute('data-show-order', advanced.open);
+  advanced.addEventListener('toggle', showAdvancedOrder);
+
   function restore() {
     const params = new URLSearchParams(location.search);
     const carried = location.hash.startsWith(selectionFragment);
@@ -232,6 +237,14 @@ function start() {
     if (question.selectedIndex === -1) question.selectedIndex = 0;
     archives.checked = params.get('archives') === '1';
     count = comparisonSlots(params.get('count'), ids.length);
+    if (
+      count > 2 ||
+      archives.checked ||
+      (!question.value && themeSelect.selectedIndex > 0)
+    ) {
+      advanced.open = true;
+      showAdvancedOrder();
+    }
     selects.forEach((select, index) => {
       select.value = ids[index] ?? '';
     });
@@ -635,15 +648,10 @@ function start() {
       resultPanels.push({ id, card, jump, tab });
     }
     const metrics = document.querySelector<HTMLElement>('#comparison-metrics')!;
-    // A shared key can cover distinct rules, such as an age target and eligibility.
-    const comparable = relevant.map((measure) => ({
-      ...measure,
-      metrics: measure.metrics.map((metric) => ({
-        ...metric,
-        key: JSON.stringify([metric.key, metric.label]),
-      })),
-    }));
-    renderMetricPlots(metrics, metricGroups(comparable, data.candidates));
+    renderMetricPlots(
+      metrics,
+      comparableMetricGroups(relevant, data.candidates),
+    );
     if (subject)
       metrics.append(anchor('Voir toutes les réponses', questionDetail.href));
     updateResultLayout();

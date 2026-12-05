@@ -1,5 +1,5 @@
 ---
-import { mobilePrimaryIcons, primaryNavigation } from '../lib/navigation';
+import { mobileNavigation, primaryNavigation } from '../lib/navigation';
 import Icon from './Icon.astro';
 import '../styles/site-navigation.css';
 
@@ -12,17 +12,13 @@ const active = primaryNavigation.find(({ sections }) =>
   sections.some((section) => current === section || path.startsWith(section)),
 );
 const entries = [
-  { url: '/', label: 'Accueil', icon: 'institutions', mobileOnly: true },
-  {
-    url: '/recherche/',
-    label: 'Recherche',
-    icon: 'search',
-    mobileOnly: true,
-  },
+  ...mobileNavigation
+    .filter(({ url }) => !primaryNavigation.some((item) => item.url === url))
+    .map((item) => ({ ...item, mobileOnly: true })),
   ...primaryNavigation.map((item) => ({
     url: item.url,
     label: item.label,
-    icon: mobilePrimaryIcons.get(item.url),
+    icon: mobileNavigation.find(({ url }) => url === item.url)?.icon,
     mobileOnly: false,
   })),
 ];
@@ -39,6 +35,7 @@ const entries = [
         path === item.url
           ? 'page'
           : active?.url === item.url ||
+              (path.startsWith('/comparer/') && item.url === '/comparer/') ||
               (path === '/demander/' && item.url === '/recherche/')
             ? 'location'
             : undefined

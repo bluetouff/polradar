@@ -136,6 +136,54 @@ test('les portraits, crédits et fiches restent disponibles sans JavaScript', as
   await context.close();
 });
 
+test('le filtre de statut et la preuve de candidature préservent les retraits', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/candidats/');
+  const cards = page.locator('.candidate-gallery .person');
+  const hrefs = await cards
+    .locator('[data-person-link]')
+    .evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+  expect(hrefs).toEqual(
+    [...active]
+      .sort((a, b) => a.id.localeCompare(b.id, 'fr'))
+      .map(({ id }) => `/candidats/${id}/`),
+  );
+
+  const status = page.getByLabel('Statut de la candidature');
+  await status.selectOption('Candidature retirée');
+  await expect(page.locator('.candidate-gallery .person:visible')).toHaveCount(
+    0,
+  );
+  const entry = page.getByRole('region', { name: 'Candidatures retirées' });
+  const query = page.getByRole('searchbox', {
+    name: 'Nom ou formation politique',
+  });
+  await query.fill('Bouamrane');
+  await expect(entry.getByRole('link')).toHaveCount(1);
+  await page.reload();
+  await expect(status).toHaveValue('Candidature retirée');
+  await expect(query).toHaveValue('Bouamrane');
+  await entry.getByRole('link', { name: 'Karim Bouamrane' }).click();
+  const person = candidateRows.find(({ id }) => id === 'bouamrane')!;
+  const source = sources.find(({ id }) => id === person.statusSource)!;
+  await expect(
+    page.getByRole('link', { name: 'Source du statut', exact: true }),
+  ).toHaveAttribute('href', source.url);
+  await expect(page.locator('.profile-status')).toHaveText(
+    'Candidature retirée',
+  );
+  const trail = page.getByRole('navigation', { name: 'Fil d’Ariane' });
+  await expect(trail.getByRole('link', { name: 'Accueil' })).toHaveAttribute(
+    'href',
+    '/',
+  );
+  await expect(
+    page.getByRole('link', { name: 'Programme et propositions' }),
+  ).toHaveAttribute('href', '#mesures-du-candidat');
+});
+
 test('la carte distingue les conditions et conserve les chiffres lors des changements d’axe', async ({
   page,
 }) => {
@@ -261,20 +309,13 @@ test('le menu mobile ouvre les rubriques au clavier et rend le focus à la ferme
   await page.keyboard.press('Enter');
   const tools = page.getByRole('navigation', { name: 'Rubriques et outils' });
   await page.keyboard.press('Tab');
-  await expect(tools.getByRole('radio', { name: 'Outils pro' })).toBeFocused();
-  await page.keyboard.press('ArrowLeft');
-  await expect(
-    tools.getByRole('radio', { name: 'Accès directs' }),
-  ).toBeChecked();
+  const candidates = tools.getByRole('link', {
+    name: 'Candidats et programmes',
+    exact: true,
+  });
+  await expect(candidates).toBeFocused();
+  await expect(candidates).toHaveAttribute('aria-current', 'page');
   await expect(tools.getByRole('link', { name: 'Sondages' })).toBeVisible();
-  await expect(tools.getByRole('link', { name: 'Candidats' })).toHaveAttribute(
-    'aria-current',
-    'page',
-  );
-  await page.keyboard.press('Tab');
-  await expect(
-    tools.getByRole('link', { name: 'Candidats', exact: true }),
-  ).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(tools).toBeHidden();
   await expect(summary).toBeFocused();

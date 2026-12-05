@@ -98,7 +98,11 @@ test('le nucléaire et la vérification des chiffres s’ouvrent depuis l’accu
   await page.goBack();
   const choices = page.getByRole('navigation', { name: 'Par où commencer' });
   await expect(choices.getByRole('link')).toHaveCount(6);
-  await choices.getByRole('link', { name: 'Vérifier un chiffre' }).click();
+  await page.locator('.site-directory summary').click();
+  await page
+    .getByRole('navigation', { name: 'Rubriques et outils' })
+    .getByRole('link', { name: 'Déclarations et chiffres publics' })
+    .click();
   await expect(page).toHaveURL(/\/economie\/declarations\/$/);
   await expect(page.locator('main h1')).toBeVisible();
 });
@@ -147,17 +151,9 @@ test('les sujets et les outils professionnels restent accessibles sans JavaScrip
     await disclosure.focus();
     await page.keyboard.press('Enter');
     const panel = page.getByRole('navigation', { name: 'Rubriques et outils' });
-    await panel
-      .locator('.directory-picker label')
-      .filter({ hasText: 'Programmes' })
-      .click();
     await expect(
-      panel.getByRole('link', { name: 'Propositions', exact: true }),
+      panel.getByRole('link', { name: 'Toutes les questions', exact: true }),
     ).toBeVisible();
-    await panel
-      .locator('.directory-picker label')
-      .filter({ hasText: 'Outils pro' })
-      .click();
     await panel
       .getByRole('link', { name: 'Données et outils professionnels' })
       .click();
@@ -172,7 +168,7 @@ test('les sujets et les outils professionnels restent accessibles sans JavaScrip
   }
 });
 
-test('Explorer ouvre la famille de la page actuelle sans JavaScript à 320 × 568', async ({
+test('Explorer indique la page actuelle sans JavaScript à 320 × 568', async ({
   browser,
   baseURL,
 }) => {
@@ -182,103 +178,158 @@ test('Explorer ouvre la famille de la page actuelle sans JavaScript à 320 × 56
     viewport: { width: 320, height: 568 },
   });
   try {
-    await page.goto('/economie/finances-publiques/');
+    await page.goto('/economie/simulateurs/');
     const disclosure = page.locator('.site-directory summary');
     await disclosure.focus();
     await page.keyboard.press('Enter');
     const panel = page.getByRole('navigation', { name: 'Rubriques et outils' });
-    await expect(panel.getByRole('radio', { name: 'Économie' })).toBeChecked();
     const current = panel.getByRole('link', {
-      name: 'Comptes publics de référence',
+      name: 'Mon quotidien',
+      exact: true,
     });
     await expect(current).toBeVisible();
     await expect(current).toHaveAttribute('aria-current', 'page');
-    expect(
-      await panel.evaluate(
-        (element) => element.scrollHeight - element.clientHeight,
-      ),
-    ).toBeLessThanOrEqual(1);
+    await disclosure.focus();
+    await page.keyboard.press('Enter');
+    await expect(panel).toBeHidden();
   } finally {
     await page.close();
   }
 });
 
-test('le menu Explorer donne accès aux liens du pied de page sans répéter la barre principale', async ({
+test('Explorer complète les liens principaux et donne accès à l’annuaire', async ({
   page,
 }) => {
   for (const [width, height] of [
     [320, 568],
-    [320, 740],
+    [360, 740],
     [390, 844],
-    [820, 720],
+    [768, 720],
     [1280, 720],
     [1440, 900],
   ]) {
     await page.setViewportSize({ width, height });
     await page.goto('/');
     const summary = page.locator('.site-directory summary');
+    const panel = page.getByRole('navigation', { name: 'Rubriques et outils' });
+    await expect(panel).toBeHidden();
     await summary.focus();
     await page.keyboard.press('Enter');
-    const panel = page.getByRole('navigation', { name: 'Rubriques et outils' });
     const hrefs = (selector: string) =>
       page
         .locator(selector)
         .evaluateAll((links) => links.map((link) => link.getAttribute('href')));
     const primary = await hrefs('.site-navigation a:visible');
-    const exploreLinks = () => hrefs('.site-directory nav a:visible');
-    const checkPanelHeight = async () => {
-      const category = await panel
-        .locator('input:checked')
-        .getAttribute('value');
-      const message = `Menu à ${width} × ${height} (${category})`;
-      const overflows = await panel.evaluate(
-        (el) => el.scrollHeight > el.clientHeight + 1,
-      );
-      expect(overflows, message).toBe(false);
-      const bounds = (await panel.boundingBox())!;
-      const bottomBar =
-        width <= 760
-          ? await page
-              .getByRole('navigation', { name: 'Navigation principale' })
-              .boundingBox()
-          : null;
-      expect(bounds.y + bounds.height, message).toBeLessThanOrEqual(
-        bottomBar?.y ?? height,
-      );
-    };
-    const explorer = new Set(await exploreLinks());
-    await checkPanelHeight();
-    if (await panel.locator('.directory-picker').isVisible()) {
-      for (const category of await panel
-        .locator('.directory-picker label:visible')
-        .all()) {
-        await category.click();
-        await checkPanelHeight();
-        const links = await exploreLinks();
-        expect(new Set(links).size).toBe(links.length);
-        links.forEach((link) => explorer.add(link));
-      }
-    } else {
-      expect(explorer.size).toBe((await exploreLinks()).length);
-    }
-    const footer = await hrefs('.footer-columns a');
-    expect([...explorer].filter((link) => primary.includes(link))).toEqual([]);
+    const explorer = await hrefs('.site-directory nav a:visible');
+    expect(new Set(explorer).size).toBe(explorer.length);
+    expect(explorer.filter((link) => primary.includes(link))).toEqual([]);
+    expect(explorer.length).toBeLessThanOrEqual(15);
+    for (const path of ['/api/', '/mcp/', '/sources/', '/rubriques/'])
+      expect(explorer).toContain(path);
+    const bounds = (await panel.boundingBox())!;
+    const dock =
+      width <= 760
+        ? (await page.locator('.site-navigation').boundingBox())!
+        : null;
+    expect(bounds.x).toBeGreaterThanOrEqual(0);
+    expect(bounds.x + bounds.width).toBeLessThanOrEqual(width);
+    expect(bounds.y + bounds.height).toBeLessThanOrEqual(dock?.y ?? height);
     expect(
-      footer.filter((link) => !primary.includes(link) && !explorer.has(link)),
-    ).toEqual([]);
-    for (const path of [
-      '/studio/',
-      '/api/',
-      '/mcp/',
-      '/financements/',
-      '/sondages/notices/',
-    ])
-      expect(explorer.has(path)).toBe(true);
-    const bounds = await panel.boundingBox();
-    expect(bounds!.x).toBeGreaterThanOrEqual(0);
-    expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width);
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+    await page.keyboard.press('Tab');
+    await expect(panel.getByRole('link').first()).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(summary).toBeFocused();
     await expect(panel).toBeHidden();
+    await summary.press('Enter');
+    await panel.getByRole('link').last().focus();
+    await page.keyboard.press('Tab');
+    await expect(panel).toBeHidden();
+  }
+  await page.goto('/');
+  const footer = await page
+    .locator('.footer-columns a')
+    .evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+  await page.locator('.site-directory summary').click();
+  await page
+    .getByRole('navigation', { name: 'Rubriques et outils' })
+    .getByRole('link', { name: 'Toutes les rubriques' })
+    .click();
+  await expect(page).toHaveURL(/\/rubriques\/$/);
+  const catalogue = await page
+    .locator('.rubrique-index a')
+    .evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+  expect(footer.filter((link) => !catalogue.includes(link))).toEqual([]);
+  for (const path of [
+    '/studio/',
+    '/api/',
+    '/mcp/',
+    '/financements/',
+    '/sondages/notices/',
+    '/votes/recherche/',
+    '/economie/simulateurs/#outils-de-calcul',
+  ])
+    expect(catalogue).toContain(path);
+});
+
+test('l’accueil ouvre les candidatures, une question, le comparateur et le dernier scénario', async ({
+  page,
+}) => {
+  for (const [width, height] of [
+    [390, 844],
+    [1280, 720],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    const choices = page.getByRole('navigation', { name: 'Par où commencer' });
+    await choices.getByRole('link', { name: /candidatures/ }).click();
+    const candidate = page
+      .locator('main a[href^="/candidats/"]')
+      .filter({
+        hasText: 'Gabriel Attal',
+      })
+      .first();
+    await candidate.click();
+    await expect(page.locator('main h1')).toContainText('Gabriel Attal');
+
+    await page.goto('/');
+    await page
+      .getByRole('navigation', { name: 'Recherches suggérées' })
+      .getByRole('link', { name: 'Toutes les questions' })
+      .click();
+    const firstQuestion = page
+      .locator('main a[href^="/questions/"]:visible')
+      .first();
+    await firstQuestion.click();
+    await expect(page).toHaveURL(/\/questions\/[^/]+\/$/);
+    await expect(page.locator('main h1')).toBeVisible();
+
+    await page.goto('/');
+    await choices
+      .getByRole('link', { name: /Comparer les programmes/ })
+      .click();
+    await expect(page).toHaveURL(/\/comparer\/$/);
+    await expect(page.locator('#compare-question')).toBeVisible();
+
+    await page.goto('/');
+    const latest = page.getByRole('link', {
+      name: 'Dernier terrain documenté',
+    });
+    const fieldworkEnd = await latest.locator('+ span time').textContent();
+    await latest.click();
+    await expect(page).toHaveURL(/\/sondages\/#enquete=/);
+    await expect(page.locator('#poll-bar-date')).toContainText(
+      fieldworkEnd!.trim(),
+    );
+
+    await page.goto('/');
+    await page.locator('.site-directory summary').click();
+    await page
+      .getByRole('navigation', { name: 'Rubriques et outils' })
+      .getByRole('link', { name: 'Serveur MCP' })
+      .click();
+    await expect(page).toHaveURL(/\/mcp\/$/);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('MCP');
   }
 });

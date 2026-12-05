@@ -25,6 +25,7 @@ import {
   safePreferences,
 } from '../src/lib/features.mjs';
 import { immutableHistoryErrors } from '../src/lib/history.mjs';
+import { comparableMetricGroups } from '../src/lib/comparable-metrics.mjs';
 import {
   buildCompactSearch,
   packSearchCatalogue,
@@ -490,6 +491,26 @@ test('les paramètres comparés partagent une unité et excluent les archives', 
       original.candidates,
     ),
     [],
+  );
+});
+test('les graphiques publics distinguent une cible de retraite et une ouverture des droits', () => {
+  const rows = original.measures.filter(({ id }) =>
+    [
+      'melenchon-retraites-1',
+      'philippe-retraites-1',
+      'retailleau-retraites-1',
+    ].includes(id),
+  );
+  const groups = comparableMetricGroups(rows, original.candidates);
+  const ageTarget = groups.find(({ label }) => label === 'Âge de départ cible');
+  assert.equal(ageTarget?.unit, 'ans');
+  assert.deepEqual(ageTarget?.values.map(({ measureId }) => measureId).sort(), [
+    'melenchon-retraites-1',
+    'philippe-retraites-1',
+  ]);
+  assert.equal(
+    groups.some(({ label }) => label === 'Âge d’ouverture des droits'),
+    false,
   );
 });
 test('les facettes se combinent et ignorent casse et accents', () => {
