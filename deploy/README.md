@@ -45,6 +45,17 @@ curl --fail --head https://polradar.fr/
 
 Comparer `sourceCommit` avec `main` et avec la version GitHub. Vérifier aussi une page de candidature, une fiche et le comparateur dans le navigateur. Une exécution Actions réussie peut précéder la récupération par cron.
 
+Le contrôle GitHub « Édition publique » vérifie le manifeste avant les surfaces
+publiques et le contrat du service. Son journal indique l’heure UTC, le SHA
+attendu, le SHA effectivement servi lorsqu’il est connu, le numéro de l’essai
+et le résultat. Un échec DNS, TLS ou HTTP, un manifeste invalide et une édition
+plus ancienne donnent des diagnostics distincts. La révision du binaire MCP
+peut différer de celle du site. La recette vérifie quelle édition il lit.
+
+```sh
+python3 scripts/etat-production.py --revision COMMIT_COMPLET --attendre-edition
+```
+
 ## Activer le transport partitionné
 
 Le paquet garde son format historique par défaut. La recette locale utilise `python3 scripts/package-release.py --format partitioned` après la construction. Le document public `/api/corpus.json` garde ses octets et sa structure. Le manifeste additionnel `/api/corpus-parts.json` décrit les plages de l’export.
@@ -86,3 +97,15 @@ La configuration actuelle utilise `AllowOverride None`. Le site n’essaie pas d
 Pour une évolution d’exploitation, l’opérateur peut faire appliquer dans le vhost HTTPS, après revue et test `apache2ctl configtest`, un `ErrorDocument 404 /404.html`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY` et `Content-Security-Policy: frame-ancestors 'none'`. Cette dernière politique d’en-tête complète la CSP du document. Les ressources `_astro` identifiées par leur contenu peuvent recevoir un cache immuable, tandis que HTML, JSON et XML doivent être revalidés.
 
 Ces réglages privilégiés ne sont pas appliqués par le déployeur. Ils ne sont pas nécessaires à la récupération des nouvelles versions.
+
+### Vérifier la confidentialité de la journalisation
+
+Sur un environnement isolé, envoyer une question témoin inventée via POST,
+puis utiliser une autre chaîne témoin comme paramètre d’une recherche REST.
+Vérifier en privé les journaux d’accès, d’erreur et d’audit du vhost, le journal
+systemd du service, les archives de rotation et les destinations de collecte
+configurées. Rechercher une correspondance littérale et ne relever que le
+nombre d’occurrences, le journal et l’intervalle contrôlé. La configuration
+distribuée exclut les requêtes API et MCP de GoAccess. Un module d’audit ou
+un proxy indépendant requiert son propre contrôle. Vérifier avec l’opérateur
+les accès et durées de conservation des journaux, y compris les sauvegardes.

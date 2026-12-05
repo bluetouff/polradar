@@ -32,16 +32,4 @@ jobs:
         env:
           SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
           POLRADAR_GITHUB_READ_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          for attempt in {1..15}; do
-            if marker="$(curl --fail --silent --proto '=https' --max-time 6 \
-              --max-filesize 8192 --header 'Cache-Control: no-cache' https://polradar.fr/build.json)" \
-                && jq -e --arg revision "$SOURCE_SHA" '.sourceCommit == $revision' <<<"$marker" >/dev/null; then
-              python3 scripts/etat-production.py --revision "$SOURCE_SHA"
-              exit 0
-            fi
-            if (( attempt < 15 )); then sleep 30; fi
-          done
-          echo "::error::La révision attendue reste absente du manifeste public."
-          exit 1
+        run: python3 scripts/etat-production.py --revision "$SOURCE_SHA" --attendre-edition

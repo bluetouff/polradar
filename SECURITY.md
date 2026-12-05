@@ -43,7 +43,7 @@ Une action explicite enregistre une fiche de 48 Kio au maximum sur l’appareil.
 
 ### Recherche et dossiers d’enquête
 
-Les mots-clés sont filtrés dans le navigateur. La validation d’une question complète sans filtre déclenche un POST de même origine. La saisie et la navigation entre résultats restent locales. Un lien de partage ou un export est créé à la demande. Les dossiers et les notes sont enregistrés dans le stockage du navigateur. Joindre les notes à un export demande une action explicite. L’import borne la taille du fichier et vérifie la version, les champs et les liens. La consultation des adresses enregistrées exige un clic. Les exports traitent les titres et les notes comme du texte. [Recette des dossiers](tests/browser/documentary-workspace.spec.ts)
+Les mots-clés sont filtrés dans le navigateur. Les actions « Obtenir une réponse sourcée » et « Chercher les passages sur le serveur » déclenchent un POST de même origine. La saisie et la navigation entre résultats restent locales. Un lien de partage ou un export est créé à la demande. Les dossiers et les notes sont enregistrés dans le stockage du navigateur. Joindre les notes à un export demande une action explicite. L’import borne la taille du fichier et vérifie la version, les champs et les liens. La consultation des adresses enregistrées exige un clic. Les exports traitent les titres et les notes comme du texte. [Recette des dossiers](tests/browser/documentary-workspace.spec.ts)
 
 ## Exploitation
 

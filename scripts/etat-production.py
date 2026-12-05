@@ -4,8 +4,14 @@ import hashlib
 import json
 import os
 import re
-from datetime import datetime, timezone
-from urllib.error import HTTPError
+import socket
+import ssl
+import subprocess
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+from http.client import HTTPException
+from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 SITE = "https://polradar.fr"
@@ -49,7 +55,29 @@ class DirectHTTPS(HTTPRedirectHandler):
 opener = build_opener(DirectHTTPS())
 
 
-def fetch(address, envelope=None, extra=None, expected=200):
+class ProbeFailure(ValueError):
+    def __init__(self, cause, status=None):
+        super().__init__(cause)
+        self.cause = cause
+        self.status = status
+
+
+def now():
+    return datetime.now(timezone.utc)
+
+
+def network_failure(error):
+    reason = error.reason if isinstance(error, URLError) else error
+    if isinstance(reason, TimeoutError):
+        return 'expiration'
+    if isinstance(reason, socket.gaierror):
+        return 'dns'
+    if isinstance(reason, ssl.SSLError):
+        return 'tls'
+    return 'reseau'
+
+
+def fetch(address, envelope=None, extra=None, expected=200, *, timeout=15, limit=LIMIT):
     headers = {"User-Agent": "Polradar-etat-public/1"}
     data = None
     if envelope is not None:
@@ -57,27 +85,90 @@ def fetch(address, envelope=None, extra=None, expected=200):
         data = json.dumps(envelope).encode()
     headers.update(extra or {})
     try:
-        with opener.open(Request(address, data=data, headers=headers), timeout=15) as response:
+        with opener.open(Request(address, data=data, headers=headers), timeout=timeout) as response:
             if response.status != expected or response.geturl() != address:
-                raise ValueError(f"Réponse HTTP {response.status}, attendu {expected}")
-            raw = response.read(LIMIT + 1)
-            if len(raw) > LIMIT:
-                raise ValueError("Réponse trop volumineuse")
+                raise ProbeFailure('http', response.status)
+            raw = response.read(limit + 1)
+            if len(raw) > limit:
+                raise ProbeFailure('taille')
             return json.loads(raw) if expected == 200 else None
     except HTTPError as exc:
-        raise ValueError(f"Réponse HTTP {exc.code}") from None
+        raise ProbeFailure('http', exc.code) from None
+    except (UnicodeError, json.JSONDecodeError, RecursionError):
+        raise ProbeFailure('json-invalide') from None
+    except (OSError, HTTPException) as exc:
+        raise ProbeFailure(network_failure(exc)) from None
+
+
+def report(step, **values):
+    print(json.dumps({'etape': step, 'observeLe': now().isoformat(timespec='seconds'),
+                      **values}, ensure_ascii=False), file=sys.stderr, flush=True)
+
+
+def read_marker():
+    # Curl's total timeout also bounds a peer that trickles response bytes.
+    try:
+        probe = subprocess.run([
+            'curl', '--disable', '--silent', '--fail', '--proto', '=https',
+            '--max-time', '6', '--max-filesize', '8192',
+            '--header', 'Cache-Control: no-cache', '--write-out', '\n%{http_code}',
+            SITE + '/build.json',
+        ], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=7, check=False,
+            env={key: value for key, value in os.environ.items()
+                 if key != 'POLRADAR_GITHUB_READ_TOKEN'})
+    except subprocess.TimeoutExpired:
+        raise ProbeFailure('expiration') from None
+    except OSError:
+        raise ProbeFailure('controle-indisponible') from None
+    raw, _, status = probe.stdout.rpartition(b'\n')
+    status = int(status) if re.fullmatch(rb'[1-5]\d\d', status) else None
+    if probe.returncode:
+        causes = {5: 'dns', 6: 'dns', 22: 'http', 28: 'expiration', 63: 'taille'}
+        for code in (35, 51, 53, 54, 58, 59, 60, 66, 77, 80, 82, 83, 90, 91):
+            causes[code] = 'tls'
+        raise ProbeFailure(causes.get(probe.returncode, 'reseau'), status)
+    if status != 200:
+        raise ProbeFailure('http', status)
+    try:
+        marker = json.loads(raw)
+    except (UnicodeError, json.JSONDecodeError, RecursionError):
+        raise ProbeFailure('json-invalide') from None
+    seen = marker.get('sourceCommit') if isinstance(marker, dict) else None
+    if not isinstance(seen, str) or not SHA.fullmatch(seen):
+        raise ProbeFailure('manifeste-invalide')
+    return marker
+
+
+def wait_for_marker(revision, *, attempts=15, pause=30):
+    end = now() + timedelta(seconds=attempts * 7 + (attempts - 1) * pause)
+    for attempt in range(1, attempts + 1):
+        values = {'revisionAttendue': revision, 'essai': attempt,
+                  'essaisMaximum': attempts, 'echeance': end.isoformat(timespec='seconds')}
+        try:
+            seen = read_marker()['sourceCommit']
+            values['revisionServie'] = seen
+            cause = 'verifie' if seen == revision else 'revision-differente'
+        except ProbeFailure as error:
+            cause = error.cause
+            if error.status is not None:
+                values['statutHTTP'] = error.status
+        report('activation-publique', resultat=cause, **values)
+        if cause == 'verifie':
+            return True
+        if attempt < attempts:
+            time.sleep(pause)
+    return False
 
 
 def fetch_github(path):
-    headers = {"Accept": "application/vnd.github+json"}
-    if token := os.environ.get("POLRADAR_GITHUB_READ_TOKEN"):
-        headers["Authorization"] = "Bearer " + token
+    headers = {'Accept': 'application/vnd.github+json'}
+    if token := os.environ.get('POLRADAR_GITHUB_READ_TOKEN'):
+        headers['Authorization'] = 'Bearer ' + token
     try:
         return fetch(GITHUB + path, extra=headers)
-    except (OSError, ValueError) as error:
-        status = re.fullmatch(r"Réponse HTTP [0-9]{3}", str(error))
-        detail = status[0] if status else type(error).__name__
-        raise ValueError(f"API GitHub {path.partition('?')[0]} : {detail}") from None
+    except ProbeFailure as error:
+        detail = f'Réponse HTTP {error.status}' if error.status is not None else error.cause
+        raise ValueError(f'API GitHub {path.partition("?")[0]} : {detail}') from None
 
 
 def rpc(method, params, version=LEGACY, notify=False, *, endpoint=SITE + "/api/mcp"):
@@ -97,7 +188,10 @@ def rpc(method, params, version=LEGACY, notify=False, *, endpoint=SITE + "/api/m
     if notify:
         return None
     if reply.get("error"):
-        raise ValueError(f"Erreur JSON-RPC {reply['error'].get('code')}")
+        error = reply['error']
+        code = error.get('code') if isinstance(error, dict) else None
+        suffix = ' ' + str(code) if type(code) is int and -(2 ** 31) <= code < 2 ** 31 else ''
+        raise ValueError('Erreur JSON-RPC' + suffix)
     result = reply.get("result")
     if not isinstance(result, dict):
         raise ValueError("Résultat MCP absent")
@@ -250,7 +344,7 @@ def check_private_stats():
 
 def main(full=False, revision=None):
     branch = fetch_github("/branches/main")["commit"]["sha"]
-    marker = fetch(SITE + "/build.json", extra={"Cache-Control": "no-cache"})
+    marker = read_marker()
     first = marker["sourceCommit"]
     if revision and (first != revision or branch != revision):
         raise ValueError("La révision attendue n’est plus la révision active de main et du site")
@@ -311,10 +405,26 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mcp-complet", action="store_true", help="Interroge chaque outil et les collections de données de la version servie")
     parser.add_argument("--revision", help="Révision de main attendue en production.")
+    parser.add_argument('--attendre-edition', action='store_true',
+                        help='Attendre la révision demandée, avec un diagnostic par essai.')
     args = parser.parse_args()
     if args.revision and not SHA.fullmatch(args.revision):
         parser.error("La révision doit être un SHA Git complet.")
-    result = main(args.mcp_complet, args.revision)
+    if args.attendre_edition and not args.revision:
+        parser.error('--attendre-edition exige une révision attendue.')
+    if args.attendre_edition and not wait_for_marker(args.revision):
+        raise SystemExit(1)
+    try:
+        result = main(args.mcp_complet, args.revision)
+    except ProbeFailure as exc:
+        report('verification-publique', resultat=exc.cause, statutHTTP=exc.status,
+               revisionAttendue=args.revision)
+        raise SystemExit(1) from None
+    except (KeyError, TypeError, ValueError, OSError) as exc:
+        report('verification-publique', resultat='contrat-ou-surface',
+               revisionAttendue=args.revision,
+               detail=str(exc) if type(exc) is ValueError else type(exc).__name__)
+        raise SystemExit(1) from None
     print(json.dumps(result, ensure_ascii=False, indent=2))
     if result["testsMCP"] and any(
         entry["etat"] != "ok"

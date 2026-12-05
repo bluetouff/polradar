@@ -4,7 +4,11 @@ import json
 import os
 from pathlib import Path
 import runpy
+import socket
+import ssl
+import subprocess
 import unittest
+from urllib.error import HTTPError, URLError
 from unittest.mock import patch
 from urllib.error import HTTPError
 
@@ -15,6 +19,42 @@ REVISION = 'a' * 40
 
 
 class PublicEditionTests(unittest.TestCase):
+    def test_activation_diagnoses_old_invalid_and_ready_markers(self):
+        wait = public['wait_for_marker']
+        invalid = public['ProbeFailure']('manifeste-invalide')
+        with patch.dict(wait.__globals__, {'read_marker': unittest.mock.Mock(
+            side_effect=[{'sourceCommit': 'b' * 40}, invalid, {'sourceCommit': REVISION}],
+        ), 'report': unittest.mock.Mock()}) as scope:
+            self.assertTrue(wait(REVISION, attempts=3, pause=0))
+            diagnostics = [call.kwargs for call in scope['report'].call_args_list]
+        self.assertEqual([row['resultat'] for row in diagnostics], [
+            'revision-differente', 'manifeste-invalide', 'verifie',
+        ])
+        self.assertEqual([row['essai'] for row in diagnostics], [1, 2, 3])
+        self.assertTrue(all(row['revisionAttendue'] == REVISION for row in diagnostics))
+
+    def test_network_and_http_failures_remain_distinct(self):
+        fetch = public['fetch']
+        for error, cause, status in [
+            (URLError(socket.gaierror()), 'dns', None),
+            (URLError(ssl.SSLError()), 'tls', None),
+            (TimeoutError(), 'expiration', None),
+            (HTTPError(public['SITE'], 503, 'unavailable', {}, None), 'http', 503),
+        ]:
+            with self.subTest(cause=cause), patch.object(public['opener'], 'open', side_effect=error):
+                with self.assertRaises(public['ProbeFailure']) as failure:
+                    fetch(public['SITE'] + '/build.json')
+                self.assertEqual((failure.exception.cause, failure.exception.status), (cause, status))
+
+    def test_marker_fetch_rejects_non_json_and_excess_bytes(self):
+        for returncode, output, cause in [(0, b'<html/>\n200', 'json-invalide'), (63, b'\n200', 'taille')]:
+            result = subprocess.CompletedProcess(['curl'], returncode, stdout=output)
+            with self.subTest(cause=cause), patch.object(subprocess, 'run', return_value=result) as curl:
+                with self.assertRaisesRegex(public['ProbeFailure'], cause):
+                    public['read_marker']()
+                self.assertIn('--max-time', curl.call_args.args[0])
+                self.assertEqual(curl.call_args.kwargs['timeout'], 7)
+
     def verify_bodies(self, bodies):
         def open_response(request, timeout):
             name = request.full_url.removeprefix(public['SITE'] + '/')
