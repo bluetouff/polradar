@@ -56,11 +56,6 @@ const revisions = evolution.versionDocuments
       Carte des financements
     </a>
   </header>
-  <p>
-    <a href="/radar/#modifications">
-      Dernières évolutions documentées dans Le Radar
-    </a>
-  </p>
   <Distribution
     title="Qu’est-ce qui change entre deux textes ?"
     note="Nombre de dossiers par type de comparaison"
@@ -69,6 +64,11 @@ const revisions = evolution.versionDocuments
       count: proposalTracks.filter((track) => track.kind === id).length,
     }))}
   />
+  <p>
+    <a href="/radar/#modifications">
+      Dernières évolutions documentées dans Le Radar
+    </a>
+  </p>
   <div
     class:list={[
       'evidence-workspace',

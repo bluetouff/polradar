@@ -486,26 +486,28 @@ const related = [
                 {comparisons.has(version.id) && (
                   <details>
                     <summary>Champs modifiés et versions sources</summary>
-                    <ul>
+                    <dl>
                       {comparisons
                         .get(version.id)!
                         .fields.map(({ label, before, after }) => (
-                          <li>
-                            {label} ·{' '}
-                            {typeof before === 'string'
-                              ? before
-                              : before === null
-                                ? 'Indisponible'
-                                : 'Voir la version précédente'}{' '}
-                            →{' '}
-                            {typeof after === 'string'
-                              ? after
-                              : after === null
-                                ? 'Indisponible'
-                                : 'Voir la version suivante'}
-                          </li>
+                          <div>
+                            <dt>{label}</dt>
+                            <dd>
+                              {typeof before === 'string'
+                                ? before
+                                : before === null
+                                  ? 'Indisponible'
+                                  : 'Voir la version précédente'}{' '}
+                              →{' '}
+                              {typeof after === 'string'
+                                ? after
+                                : after === null
+                                  ? 'Indisponible'
+                                  : 'Voir la version suivante'}
+                            </dd>
+                          </div>
                         ))}
-                    </ul>
+                    </dl>
                     <a
                       href={`/historique/?mesure=${measure.id}&avant=${version.number - 1}&apres=${version.number}#comparaison-historique`}
                     >
