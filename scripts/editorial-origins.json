@@ -134,6 +134,27 @@
       "startAtHomepage": true
     }
   },
+  "reviewOrigins": [
+    {
+      "id": "lcp-communiques",
+      "kind": "presse",
+      "url": "https://lcp.fr/presse/communiques-de-presse",
+      "pathPrefix": "/presse/communiques-de-presse/"
+    },
+    {
+      "id": "rmcplus-presidentielle",
+      "kind": "presse",
+      "url": "https://www.rmcplus.fr/programme/2027-les-emissions-speciales-1021157349301",
+      "pathPrefix": "/video/episode/",
+      "context": "Présidentielle 2027"
+    },
+    {
+      "id": "france-industrie-agenda",
+      "kind": "institution",
+      "url": "https://www.franceindustrie.org/agenda/",
+      "pathPrefix": "/agenda/"
+    }
+  ],
   "programmes": {
     "lfi-health": "melenchon-sante",
     "lfi-school": "melenchon-education",
