@@ -1,0 +1,81 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { radarCore } from '../../../lib/radar/data';
+import { formatDate, formatTimestamp } from '../../../lib/data';
+import '../../../styles/radar.css';
+---
+
+<Base
+  title="Éditions du Radar"
+  section="/radar/"
+  description="Retrouvez une édition du Radar effectivement vérifiée en ligne avec la révision, la méthode et les données de l’époque."
+>
+  <header class="page-title">
+    <h1>Éditions du Radar</h1>
+  </header>
+  <p>
+    <a href="/radar/">Dernière édition</a> ·{' '}
+    <a href="/radar/rss.xml">Flux RSS</a> ·{' '}
+    <a href="/api/radar/archives.json">Index JSON</a>
+  </p>
+  {radarCore.archives.length === 0 ? (
+    <p class="radar-absence">
+      Aucune édition antérieure du Radar n’a encore été vérifiée en ligne.
+    </p>
+  ) : (
+    <div>
+      <p>
+        Archives vérifiées à partir du{' '}
+        {formatTimestamp(radarCore.archives.at(-1)!.observedAt)}. La date de
+        vérification indique à partir de quel instant la présence de l’édition
+        est attestée.
+      </p>
+      <div data-radar-date hidden class="radar-selector">
+        <label for="archive-date">Édition attestée au plus tard le</label>
+        <input id="archive-date" type="date" />
+        <p data-radar-date-result role="status"></p>
+      </div>
+      <ol class="radar-document-list">
+        {radarCore.archives.map((row) => (
+          <li data-archive-at={row.publishedAt ?? row.observedAt}>
+            <a href={row.url}>Données arrêtées au {formatDate(row.asOf)}</a>
+            <span>
+              Vérifiée en ligne le {formatTimestamp(row.observedAt)} · méthode{' '}
+              {row.methodVersion} · {row.sourceCommit.slice(0, 12)}
+              {row.withdrawal && ' · retirée'}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )}
+</Base>
+<script>
+  const control = document.querySelector<HTMLElement>('[data-radar-date]');
+  const input = document.querySelector<HTMLInputElement>('#archive-date');
+  const result = document.querySelector<HTMLElement>(
+    '[data-radar-date-result]',
+  );
+  if (control && input && result) {
+    const dates = new Intl.DateTimeFormat('sv-SE', {
+      timeZone: 'Europe/Paris',
+    });
+    const rows = [
+      ...document.querySelectorAll<HTMLLIElement>('[data-archive-at]'),
+    ];
+    const available = rows.map((row) => ({
+      row,
+      date: dates.format(new Date(row.dataset.archiveAt!)),
+    }));
+    control.hidden = false;
+    input.addEventListener('change', () => {
+      const match = input.value
+        ? available.find(({ date }) => date <= input.value)?.row
+        : undefined;
+      for (const row of rows)
+        row.hidden = Boolean(input.value) && row !== match;
+      result.textContent =
+        input.value && !match ? 'Aucune édition vérifiée à cette date.' : '';
+    });
+  }
+</script>

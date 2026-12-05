@@ -365,6 +365,31 @@ const steps = [
         <code>version</code>.
       </p>
     </section>
+    <section class="dev-note" id="radar">
+      <h2>Consulter Le Radar</h2>
+      <p>
+        Dans <code>polradar_donnees</code>, utilisez{' '}
+        <code>collection: "radar"</code>. La liste fournit les identifiants des
+        séries, des paires et des archives. Le détail indique les valeurs, les
+        unités, les observations et les sources de la même édition.
+      </p>
+      <p>
+        Dans <code>polradar_answer</code>, vous pouvez demander « Quelle est la
+        dernière édition du Radar ? » ou « Quelle est l’amplitude des mesures
+        comparables pour cette configuration dans le Radar ? ». Ajoutez le nom
+        et la configuration pour préciser la demande.
+      </p>
+      <p>
+        Pour les sources d’une version, consultez <code>relations</code> par
+        identifiant de version.{' '}
+        <code>relationType: "comparaison-versions"</code> limite les résultats
+        aux pièces des dossiers comparatifs.
+      </p>
+      <p>
+        <a href="/radar/#methode">Méthode et preuves</a> ·{' '}
+        <a href="/radar/editions/">Archives vérifiées</a>
+      </p>
+    </section>
     <section class="dev-note">
       <h2>Interroger les collections documentaires</h2>
       <p>

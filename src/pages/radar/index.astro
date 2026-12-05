@@ -1,0 +1,138 @@
+---
+import Base from '../../layouts/Base.astro';
+import RadarSeries from '../../components/RadarSeries.astro';
+import RadarPairs from '../../components/RadarPairs.astro';
+import RadarChronology from '../../components/RadarChronology.astro';
+import RadarContext from '../../components/RadarContext.astro';
+import { formatDate } from '../../lib/data';
+import { asOf, edition, radarCore, methodVersion } from '../../lib/radar/data';
+import { radarCitation } from '../../lib/radar/publication';
+import '../../styles/radar.css';
+
+const n = new Intl.NumberFormat('fr-FR');
+const changes = edition.changes;
+const previous = radarCore.archives.find(
+  (row) => row.id === edition.previousEdition,
+);
+---
+
+<Base
+  title="Le Radar"
+  section="/radar/"
+  description="Évolution des sondages, hypothèses de candidature, événements de campagne et propositions documentées avec leurs preuves et leurs éditions."
+>
+  <link
+    slot="head"
+    rel="alternate"
+    type="application/rss+xml"
+    title="Les éditions du Radar"
+    href="/radar/rss.xml"
+  />
+  <div class="radar">
+    <header class="radar-intro">
+      <div>
+        <h1>Le Radar</h1>
+        <p>
+          Données arrêtées au <time datetime={asOf}>{formatDate(asOf)}</time>,
+          fin de journée à Paris.
+        </p>
+      </div>
+      <dl>
+        <div>
+          <dt>Terrains identifiés</dt>
+          <dd>{n.format(edition.counts.surveys)}</dd>
+        </div>
+        <div>
+          <dt>Scénarios relus admissibles</dt>
+          <dd>{n.format(edition.counts.observations)}</dd>
+        </div>
+        <div>
+          <dt>Instituts</dt>
+          <dd>{n.format(edition.counts.institutes)}</dd>
+        </div>
+      </dl>
+      {changes.status === 'disponible' && previous ? (
+        <p>
+          Depuis{' '}
+          <a href={previous.url}>
+            l’édition arrêtée au {formatDate(previous.asOf)}
+          </a>{' '}
+          · {changes.newSurveys?.length ?? 0} terrains ajoutés ·{' '}
+          {changes.updatedSurveys?.length ?? 0} terrains mis à jour ·{' '}
+          {changes.newProposals?.length ?? 0} propositions ajoutées.
+        </p>
+      ) : (
+        <p>
+          Premier registre du Radar. Les comparaisons d’édition commencent avec
+          le premier relevé de publication vérifié.
+        </p>
+      )}
+    </header>
+    <nav class="radar-reading" aria-label="Dans Le Radar">
+      <a href="#series">Variations et dispersion</a>
+      <a href="#hypotheses">Hypothèses</a>
+      <a href="#chronologie">Chronologie</a>
+      <a href="#medias-et-sondages">Temps de parole</a>
+      <a href="#preoccupations-programmes">Préoccupations et programmes</a>
+      <a href="#modifications">Modifications</a>
+      <a href="/radar/editions/">Archives</a>
+      <a href="#methode">Méthode et exports</a>
+    </nav>
+    <RadarSeries />
+    <RadarPairs />
+    <RadarChronology />
+    <RadarContext />
+    <section class="radar-section" id="methode">
+      <h2>Méthode et réutilisation</h2>
+      <p>
+        Chaque calcul conserve les observations, la question, le terrain, la
+        base et la page source. La première diffusion est renseignée lorsqu’elle
+        a été vérifiée. La date d’arrêt retient les journées civiles closes à
+        Paris.
+      </p>
+      <p>
+        Les candidats, le tour, la question, la population, la base et le mode
+        de recueil doivent être comparables. Un résultat sous un seuil, une
+        personne absente d’un scénario ou un chiffre absent apparaissent comme
+        indisponibles pour le calcul.
+      </p>
+      <p>
+        La dispersion est l’écart entre la plus haute et la plus basse mesure.
+        La médiane donne le même poids à chaque institut. L’écart interquartile
+        est calculé à partir de cinq instituts. Les évolutions sont exprimées en
+        points de pourcentage.
+      </p>
+      {Object.keys(radarCore.coverage.exclusions).length > 0 && (
+        <details>
+          <summary>Exclusions et couverture</summary>
+          <dl>
+            {Object.entries(radarCore.coverage.exclusions).map(
+              ([code, count]) => (
+                <div>
+                  <dt>{code.replaceAll('-', ' ')}</dt>
+                  <dd>{count}</dd>
+                </div>
+              ),
+            )}
+          </dl>
+        </details>
+      )}
+      <nav class="radar-reading" aria-label="Réutiliser les données du Radar">
+        <a href="/api/radar/v1.json">Données et preuves (JSON)</a>
+        <a
+          href="/api/radar/sondages-csv.txt"
+          download="polradar-radar-sondages.csv"
+        >
+          Sondages (CSV)
+        </a>
+        <a href="/studio/#radar-priorites">Graphiques intégrables</a>
+        <a href="/api/#radar">API</a>
+        <a href="/mcp/documentation/#radar">MCP</a>
+        <a href="/radar/rss.xml">Flux des éditions</a>
+      </nav>
+      <p class="radar-citation">
+        {radarCitation('Le Radar', '/radar/')} · {methodVersion}
+      </p>
+    </section>
+  </div>
+</Base>

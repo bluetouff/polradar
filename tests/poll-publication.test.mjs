@@ -25,3 +25,37 @@ test('Un calendrier vide préserve la publication, toute fenêtre invalide est r
   ])
     assert.throws(() => at('2030-01-01T00:00:00Z', { ...window, ...changed }));
 });
+
+test('Les deux tours annoncés gèlent les livraisons à minuit à Paris, jusqu’à une reprise documentée', async () => {
+  const { default: calendar } = await import(
+    '../src/data/fenetres-sondages.json',
+    { with: { type: 'json' } }
+  );
+  const first = calendar.fenetres[0];
+  const second = calendar.fenetres[1];
+  checkPollPublication(new Date('2027-04-16T21:59:59Z'), calendar);
+  assert.throws(
+    () => checkPollPublication(new Date(first.debut), calendar),
+    /suspendue/,
+  );
+  assert.throws(
+    () => checkPollPublication(new Date('2027-04-24T20:20:00Z'), calendar),
+    /suspendue/,
+  );
+  const resumed = {
+    ...calendar,
+    reprises: [
+      { id: first.id, apres: '2027-04-19T01:00:00Z', source: first.source },
+    ],
+  };
+  assert.throws(
+    () => checkPollPublication(new Date('2027-04-19T00:59:59Z'), resumed),
+    /suspendue/,
+  );
+  checkPollPublication(new Date('2027-04-19T01:00:00Z'), resumed);
+  checkPollPublication(new Date('2027-04-30T21:59:59Z'), resumed);
+  assert.throws(
+    () => checkPollPublication(new Date(second.debut), resumed),
+    /suspendue/,
+  );
+});

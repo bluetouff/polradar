@@ -142,6 +142,7 @@ var answerRoutes = map[string]answerRoute{
 	"source":       {"Sources et passages", "Sources associées aux fiches et catalogue documentaire", "/sources/", "Consulter le catalogue des sources"},
 	"recherche":    {"Pièces documentaires retrouvées", "Pièces sourcées de plusieurs collections de l’édition", "/recherche/", "Ouvrir la recherche"},
 	"scrutin":      {"Scrutins et votes documentés", "Scrutins du registre parlementaire indexé", "/votes/recherche/", "Explorer le registre parlementaire"},
+	"radar":        {"Le Radar", "Données, méthode et preuves de l’édition du Radar", "/radar/", "Voir Le Radar"},
 	"sondage":      {"Scénarios de sondage", "Scénarios enregistrés et notices correspondantes", "/sondages/", "Lire les sondages par scénario"},
 	"economie":     {"Séries économiques", "Indicateurs économiques publiés", "/economie/", "Consulter les séries économiques"},
 	"historique":   {"Évolutions documentées", "Versions, corrections et changements suivis par Polradar", "/evolution/", "Consulter l’évolution des propositions"},
@@ -490,6 +491,12 @@ func (c *snapshot) answerQuestionContext(ctx context.Context, a answerArgs, offs
 			}
 			return c.finalizeScopedAnswer(result, a.Format)
 		}
+	}
+	if result, handled, err := c.answerRadar(a, text, people); handled || err != nil {
+		if err != nil {
+			return nil, false, err
+		}
+		return c.finalizeScopedAnswer(result, a.Format)
 	}
 	if result, handled, err := c.answerAsOf(a, text); handled || err != nil {
 		if err != nil {

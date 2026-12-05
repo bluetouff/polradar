@@ -252,6 +252,18 @@ for (const resource of [
 ]) {
   surfaces[resource] = fingerprint(await readFile(path.join(root, resource)));
 }
+const radarHashes = {};
+for (const resource of [
+  'radar/index.html',
+  'api/radar/index.json',
+  'api/radar/registre.json',
+  'api/radar/archives.json',
+  'api/radar/v1.json',
+]) {
+  radarHashes[resource] = fingerprint(
+    await readFile(path.join(root, resource)),
+  );
+}
 const manifest = {
   sourceCommit,
   passagesSHA256: execFileSync(
@@ -264,6 +276,7 @@ const manifest = {
   builtAt: new Date().toISOString(),
   repository: 'bluetouff/polradar',
   sha256: surfaces,
+  radar: radarHashes,
 };
 await writeFile(
   path.join(root, 'build.json'),

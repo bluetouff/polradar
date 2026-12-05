@@ -1,0 +1,482 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import polls from '../src/data/polls.json' with { type: 'json' };
+import protocols from '../src/data/radar-protocols.json' with { type: 'json' };
+import {
+  analysedPolls,
+  distribution,
+  pairedTransitions,
+  scenarioDifference,
+  scenarioPairs,
+} from '../src/lib/radar/polls.mjs';
+import {
+  radarCutoff,
+  recentTerrains,
+  temporalRelation,
+} from '../src/lib/radar/time.mjs';
+import {
+  airtimeIncrement,
+  airtimeShare,
+  editionChanges,
+  versionFields,
+} from '../src/lib/radar/changes.mjs';
+import {
+  archivedAt,
+  archiveRegister,
+  verifiedEdition,
+} from '../src/lib/radar/history.mjs';
+
+const asOf = '2026-12-05';
+const fixture = (institute, id, date, p, extra = {}) => ({
+  id,
+  surveyId: id,
+  institute,
+  commissioner: 'Cas synthétique',
+  round: 'premier',
+  questionKey: 'presidentielle',
+  scenario: 'Tour 1',
+  population: 'France métropolitaine',
+  method: 'Internet, quotas',
+  fieldworkStart: date,
+  fieldworkEnd: date,
+  published: date,
+  noticeSource: 'notice-test',
+  question: {
+    status: 'verifiee',
+    wording: 'Pour qui voter ?',
+    base: 'Inscrits certains, exprimés',
+    checked: date,
+  },
+  results: [
+    { id: 'alice', name: 'Alice', percentage: p },
+    { id: 'bob', name: 'Bob', percentage: 33 },
+  ],
+  ...extra,
+});
+const alice = (rows, day = asOf) =>
+  analysedPolls(rows, day).series.find((row) => row.candidateId === 'alice');
+
+test('Médiane, amplitude et écart interquartile sur sources exactes', () => {
+  const expected = {
+    count: 5,
+    median: 1.5,
+    min: -0.5,
+    max: 2.5,
+    amplitude: 3,
+    iqr: 1,
+  };
+  assert.deepEqual(distribution([200, 150, 250, -50, 100]), expected);
+  assert.deepEqual(distribution([250, 150, -50, 100, 200]), expected);
+  assert.equal(distribution([1600, 1900, 2200, 2500, 2800]).iqr, 6);
+  assert.equal(distribution([2100, 2150, 2200, 2250, 2300]).iqr, 1);
+  assert.equal(distribution([0, 0, 0]).amplitude, 0);
+  assert.equal(distribution([100, 200, 300, 400]).median, 2.5);
+  for (const values of [[], [200], [-50, 200]])
+    assert.equal(distribution(values).median, null);
+});
+
+test('Variations par institut, paire à distance minimale et déduplication des reprises', () => {
+  const rows = [2, 1.5, 2.5, -0.5, 1].flatMap((delta, i) => [
+    fixture('Institut ' + i, 'a-' + i, '2026-10-30', 20),
+    fixture('Institut ' + i, 'b-' + i, '2026-11-29', 20 + delta),
+  ]);
+  const result = alice(rows);
+  assert.equal(result.variation.median, 1.5);
+  assert.equal(result.variation.up, 4);
+  assert.equal(result.variation.down, 1);
+  assert.equal(result.variation.pairs.length, 5);
+  assert.equal(result.dispersion.median, 21.5);
+  assert.deepEqual(alice(rows.toReversed()), result);
+  const sameSurvey = {
+    ...rows[1],
+    id: 'reprise-media',
+    results: rows[1].results.toReversed(),
+  };
+  assert.equal(alice([...rows, sameSurvey]).variation.median, 1.5);
+  const contradictory = {
+    ...sameSurvey,
+    results: [
+      { id: 'alice', name: 'Alice', percentage: 1 },
+      rows[1].results[1],
+    ],
+  };
+  assert.equal(
+    analysedPolls([...rows, contradictory], asOf).coverage.exclusions[
+      'reprises-contradictoires'
+    ],
+    2,
+  );
+  const candidates = [
+    fixture('A', 'older', '2026-10-28', 12),
+    fixture('A', 'closer-recent', '2026-11-01', 13),
+    fixture('A', 'current', '2026-11-29', 16),
+  ];
+  assert.equal(
+    alice(candidates).variation.pairs[0].previousId,
+    'closer-recent',
+  );
+});
+
+test('Fenêtre, scénario incompatible, censure, date de publication et recouvrement', () => {
+  const older = fixture('A', 'older', '2026-10-23', 20);
+  const valid = fixture('A', 'valid', '2026-11-23', 20.25);
+  assert.equal(alice([older, valid]).dispersion.count, 1);
+  assert.equal(alice([older, valid]).variation.pairs[0].delta, 0.25);
+  assert.equal(alice([older, valid], '2026-12-07'), undefined);
+  const withheld = { ...valid, published: '2026-12-06' };
+  assert.equal(alice([older, withheld]), undefined);
+  const censored = {
+    ...valid,
+    results: [
+      { id: 'alice', name: 'Alice', percentage: null, below: 0.5 },
+      valid.results[1],
+    ],
+  };
+  assert.equal(alice([older, censored]).dispersion.count, 0);
+  assert.equal(
+    alice([older, { ...valid, scenario: 'Association différente' }]).variation
+      .count,
+    0,
+  );
+  assert.equal(
+    alice([
+      older,
+      { ...valid, question: { ...valid.question, base: 'Tous les adultes' } },
+    ]).variation.count,
+    0,
+  );
+  assert.equal(
+    alice([older, { ...valid, fieldworkStart: older.fieldworkEnd }]).variation
+      .count,
+    0,
+  );
+  assert.equal(
+    alice([older, { ...valid, method: 'panel longitudinal' }]).variation.count,
+    0,
+  );
+  assert.equal(
+    alice([older, { ...valid, surveyId: older.surveyId }]).variation.count,
+    0,
+  );
+});
+
+test('Paires attestées : substitutions, inversion et personnes absentes seulement dans un scénario', () => {
+  const a = fixture('A', 'a', '2026-11-29', 20);
+  const added = { id: 'emma', name: 'Emma', percentage: 15 };
+  const b = {
+    ...a,
+    id: 'b',
+    scenario: 'Tour 1 bis',
+    results: [added, { ...a.results[0], percentage: 17 }],
+  };
+  const difference = scenarioDifference(a, b);
+  assert.equal(difference.kind, 'substitution');
+  assert.equal(difference.results.find((row) => row.id === 'alice').delta, -3);
+  assert.equal(
+    scenarioDifference(b, a).results.find((row) => row.id === 'alice').delta,
+    3,
+  );
+  assert.deepEqual(
+    difference.results.find((row) => row.id === 'emma'),
+    {
+      id: 'emma',
+      name: 'Emma',
+      a: null,
+      b: 15,
+      aStatus: 'non-teste',
+      bStatus: 'exact',
+      aBelow: null,
+      bBelow: null,
+      delta: null,
+    },
+  );
+  assert.equal(scenarioDifference(a, { ...b, surveyId: 'distinct' }), null);
+  assert.equal(scenarioDifference(a, { ...b, round: 'second' }), null);
+  assert.equal(
+    scenarioDifference(a, {
+      ...b,
+      question: { ...b.question, base: 'Autre base' },
+    }),
+    null,
+  );
+  assert.equal(scenarioPairs([a, b], [], asOf).length, 0);
+});
+
+test('Élabe, tableau original page 8 : six scénarios, quinze paires, un seul institut', () => {
+  const data = analysedPolls(polls, asOf);
+  const pairs = scenarioPairs(data.observations, protocols, asOf);
+  assert.ok(pairs.length >= 15);
+  const pair = pairs.find(
+    (row) =>
+      row.aId === 'elabe-2026-11-14-philippe' &&
+      row.bId === 'elabe-2026-11-14-attal',
+  );
+  assert.equal(pair.kind, 'substitution');
+  assert.equal(pair.results.find((row) => row.id === 'melenchon').delta, 0.5);
+  assert.equal(pair.results.find((row) => row.id === 'lepen').delta, 0);
+  assert.equal(pair.results.find((row) => row.id === 'attal').a, null);
+  assert.equal(pair.results.find((row) => row.id === 'attal').b, 10);
+  assert.equal(pair.results.find((row) => row.id === 'philippe').a, 15);
+  assert.equal(pair.results.find((row) => row.id === 'philippe').b, null);
+  const comparison = pairedTransitions(pairs, asOf).find(
+    (row) => row.id === pair.transitionId,
+  );
+  assert.equal(comparison.pairIds.length, 1);
+  assert.ok(comparison.results.every((row) => row.median === null));
+});
+
+test('Ifop 10405 : les pages et effectifs utiles de la notice bornent la comparaison', () => {
+  const date = '2026-12-06';
+  const known = analysedPolls(polls, date).observations;
+  assert.equal(
+    scenarioPairs(known, protocols, asOf).filter(
+      ({ surveyId }) => surveyId === 'ifop-2026-11-27',
+    ).length,
+    0,
+  );
+  const pairs = scenarioPairs(known, protocols, date);
+  const example = pairs.find(
+    ({ aId, bId }) =>
+      aId === 'ifop-2026-12-01-10405-p10' &&
+      bId === 'ifop-2026-12-01-10405-p14',
+  );
+  assert.ok(example);
+  const philippe = example.results.find(({ id }) => id === 'philippe');
+  assert.deepEqual([philippe.a, philippe.b, philippe.delta], [8, 19, 11]);
+  assert.equal(known.find(({ id }) => id === example.bId).usefulSample, 1036);
+  const pages = pairs.find(
+    ({ aId, bId }) =>
+      aId === 'ifop-2026-12-01-10405-p14' &&
+      bId === 'ifop-2026-12-01-10405-p16',
+  );
+  assert.ok(pages);
+  const lisnard = pages.results.find(({ id }) => id === 'lisnard');
+  assert.deepEqual(
+    [lisnard.aStatus, lisnard.b, lisnard.delta],
+    ['non-teste', 22, null],
+  );
+});
+
+test('Chronologie, publication après terrain et minuit de Paris hiver/été', () => {
+  const period = { start: '2026-11-27', end: '2026-11-30' };
+  assert.equal(
+    temporalRelation({ start: '2026-11-30', end: '2026-11-30' }, period),
+    'pendant',
+  );
+  assert.equal(
+    temporalRelation({ start: '2026-12-01', end: '2026-12-01' }, period),
+    'apres',
+  );
+  assert.equal(
+    temporalRelation({ start: '2026-11-25', end: '2026-11-28' }, period),
+    'chevauchement',
+  );
+  assert.equal(temporalRelation(null, period), 'inconnu');
+  assert.equal(radarCutoff(new Date('2026-12-05T22:59:59Z')), '2026-12-04');
+  assert.equal(radarCutoff(new Date('2026-12-05T23:00:00Z')), '2026-12-05');
+  assert.equal(radarCutoff(new Date('2027-07-05T21:59:59Z')), '2027-07-04');
+  assert.equal(radarCutoff(new Date('2027-07-05T22:00:00Z')), '2027-07-05');
+  const wave = fixture('A', 'current', period.end, 10, {
+    published: '2026-12-01',
+    fieldworkStart: period.start,
+  });
+  assert.equal(recentTerrains([wave], period.end).length, 0);
+  assert.equal(
+    recentTerrains(
+      [wave, { ...wave, id: 'deuxieme-configuration' }],
+      '2026-12-01',
+    ).length,
+    1,
+  );
+});
+
+test('Diff documentaire et nouvelle édition, absence de référence explicite', () => {
+  const first = {
+    measureId: 'm',
+    number: 1,
+    snapshot: {
+      title: 'Avant',
+      description: 'Texte',
+      beneficiaries: 'Tous',
+      sourceRefs: [{ sourceId: 'a' }],
+    },
+  };
+  const second = {
+    ...first,
+    number: 2,
+    kind: 'correction',
+    snapshot: { ...first.snapshot, title: 'Après' },
+  };
+  assert.equal(versionFields(first, second).status, 'correction-editoriale');
+  assert.equal(versionFields(second, first), null);
+  const third = {
+    ...second,
+    number: 3,
+    snapshot: { ...second.snapshot, beneficiaries: 'Une catégorie' },
+  };
+  assert.equal(versionFields(second, third).fields[0].key, 'beneficiaries');
+  const previous = {
+    surveys: [['s', 'a']],
+    proposals: [['m', 'm-v1']],
+    methodVersion: 'radar-v1',
+  };
+  const current = {
+    surveys: [
+      ['s', 'b'],
+      ['t', 'a'],
+    ],
+    proposals: [['m', 'm-v2']],
+    methodVersion: 'radar-v1',
+  };
+  assert.equal(editionChanges(null, current).newSurveys, null);
+  assert.deepEqual(editionChanges(previous, current).newSurveys, ['t']);
+  assert.deepEqual(editionChanges(previous, current).updatedSurveys, ['s']);
+  assert.deepEqual(editionChanges(previous, current).revisedProposals, ['m']);
+});
+
+test('Arcom : cumuls compatibles, révision, univers des durées et données indisponibles', () => {
+  const a = {
+    start: '2027-01-04',
+    end: '2027-01-10',
+    scope: 'national',
+    category: 'parole',
+    seconds: 1000,
+  };
+  const b = { ...a, end: '2027-01-17', seconds: 1300 };
+  assert.deepEqual(airtimeIncrement(a, b), {
+    status: 'disponible',
+    seconds: 300,
+  });
+  assert.equal(airtimeIncrement(a, { ...b, seconds: 900 }).status, 'revision');
+  assert.equal(
+    airtimeIncrement(a, { ...b, category: 'antenne' }).seconds,
+    null,
+  );
+  assert.equal(airtimeShare([300, 1700], 2000, 0), 15);
+  assert.equal(airtimeShare([300, null], 2000, 0), null);
+  assert.equal(airtimeShare([300, 700], 2000, 0), null);
+  assert.equal(airtimeShare([0], 0, 0), null);
+});
+
+test('Archives : une observation plus tardive ne répond pas à une demande antérieure', () => {
+  const sha = 'a'.repeat(40);
+  const row = {
+    id: sha,
+    sourceCommit: sha,
+    asOf,
+    methodVersion: 'radar-v1',
+    publishedAt: null,
+    observedAt: '2026-12-06T09:00:00.000Z',
+    sha256: 'b'.repeat(64),
+    counts: {
+      surveys: 1,
+      scenarios: 1,
+      observations: 1,
+      institutes: 1,
+      proposals: 1,
+    },
+  };
+  assert.equal(archivedAt([row], '2026-12-06T08:59:59.999Z'), null);
+  assert.equal(archivedAt([row], row.observedAt).id, sha);
+  assert.equal(archivedAt([], row.observedAt), null);
+});
+
+test('Une première observation publique conserve son empreinte et son instant lors d’un second build', () => {
+  const sha = 'a'.repeat(40);
+  const source = {
+    version: 1,
+    sourceCommit: sha,
+    asOf,
+    methodVersion: 'radar-v1',
+    publishedAt: null,
+    counts: {
+      surveys: 0,
+      scenarios: 0,
+      observations: 0,
+      institutes: 0,
+      proposals: 0,
+    },
+    surveys: [],
+    proposals: [],
+  };
+  const time = '2026-12-06T09:00:00.000Z';
+  const next = '2026-12-06T10:00:00.000Z';
+  const hash = 'b'.repeat(64);
+  const first = verifiedEdition([], source, hash, time);
+  assert.deepEqual(verifiedEdition(first, source, hash, next), first);
+  assert.throws(
+    () => verifiedEdition(first, source, 'c'.repeat(64), next),
+    /Empreinte/,
+  );
+});
+
+test('Une révision de série économique reste attachée à son édition et un retrait masque le contenu', () => {
+  const firstSha = 'a'.repeat(40);
+  const secondSha = 'b'.repeat(40);
+  const publication = {
+    version: 1,
+    sourceCommit: firstSha,
+    asOf: '2026-12-05',
+    methodVersion: 'radar-v1',
+    publishedAt: null,
+    counts: {
+      surveys: 0,
+      scenarios: 0,
+      observations: 0,
+      institutes: 0,
+      proposals: 0,
+    },
+    surveys: [],
+    proposals: [],
+    context: {
+      candidacies: [],
+      announced: [],
+      economy: [
+        {
+          id: 'inflation',
+          title: 'Inflation harmonisée',
+          period: '2026-10',
+          value: '3.2',
+          flag: 'p',
+          unit: '%',
+          updatedAt: '2026-12-02T11:00:00+01:00',
+          source: 'https://ec.europa.eu/eurostat/',
+        },
+      ],
+    },
+  };
+  const before = verifiedEdition(
+    [],
+    publication,
+    'c'.repeat(64),
+    '2026-12-06T09:00:00.000Z',
+  );
+  const corrected = structuredClone(publication);
+  corrected.sourceCommit = secondSha;
+  corrected.asOf = '2026-12-09';
+  corrected.context.economy[0].value = '3.1';
+  corrected.context.economy[0].updatedAt = '2026-12-09T11:00:00+01:00';
+  const after = verifiedEdition(
+    before,
+    corrected,
+    'd'.repeat(64),
+    '2026-12-10T09:00:00.000Z',
+  );
+  assert.equal(
+    archivedAt(after, '2026-12-08T09:00:00.000Z').context.economy[0].value,
+    '3.2',
+  );
+  assert.equal(after[0].context.economy[0].value, '3.1');
+  const withdrawal = {
+    id: firstSha,
+    on: '2026-12-11',
+    reason: 'Cas synthétique de retrait.',
+  };
+  const withdrawn = archiveRegister(after, [withdrawal]);
+  assert.equal(withdrawn[1].context, undefined);
+  assert.equal(withdrawn[1].withdrawal.on, withdrawal.on);
+  assert.throws(
+    () => archiveRegister(after, [withdrawal, withdrawal]),
+    /dupliqué/,
+  );
+});

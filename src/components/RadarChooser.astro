@@ -1,0 +1,60 @@
+---
+interface Props {
+  label: string;
+  choices: { id: string; label: string }[];
+  scope: string;
+}
+const { label, choices, scope } = Astro.props;
+---
+
+{choices.length > 1 && (
+  <div class="radar-selector" data-radar-chooser={scope} hidden>
+    <label for={scope + '-selection'}>{label}</label>
+    <select id={scope + '-selection'}>
+      <option value="">Tous les résultats</option>
+      {choices.map(({ id, label }) => (
+        <option value={id}>{label}</option>
+      ))}
+    </select>
+  </div>
+)}
+<script>
+  for (const chooser of document.querySelectorAll<HTMLDivElement>(
+    '[data-radar-chooser]',
+  )) {
+    const select = chooser.querySelector('select');
+    if (!select) continue;
+    const sections = [...select.options].flatMap((option) => {
+      const match = option.value && document.getElementById(option.value);
+      return match instanceof HTMLElement ? [match] : [];
+    });
+    if (sections.length < 2) continue;
+    function show(value: string) {
+      for (const section of sections) {
+        section.hidden = Boolean(value) && section.id !== value;
+        if (section.id === value && section instanceof HTMLDetailsElement)
+          section.open = true;
+      }
+    }
+    const restore = () => {
+      const chosen = location.hash.slice(1);
+      if (sections.some((section) => section.id === chosen)) {
+        select.value = chosen;
+        show(chosen);
+      } else {
+        select.value = '';
+        show('');
+      }
+    };
+    select.addEventListener('change', () => {
+      show(select.value);
+      const next = new URL(location.href);
+      next.hash = select.value || chooser.dataset.radarChooser || '';
+      if (next.hash !== location.hash) history.pushState(null, '', next);
+    });
+    window.addEventListener('hashchange', restore);
+    window.addEventListener('popstate', restore);
+    chooser.hidden = false;
+    restore();
+  }
+</script>

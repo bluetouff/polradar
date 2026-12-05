@@ -27,6 +27,7 @@ const exports = [
   ['Données communales et leurs définitions', '/api/territoires.json'],
   ['Index des propositions', '/api/recherche.json'],
   ['Économie', '/api/economie.json'],
+  ['Le Radar', '/api/radar/v1.json'],
   ['Scénarios économiques', '/api/scenarios-economiques.json'],
   ['Agenda', '/api/agenda.json'],
   ['Budgets', '/api/budgets-programmes.json'],
@@ -84,6 +85,20 @@ const exports = [
           </div>
         ))}
       </dl>
+    </section>
+    <section id="radar" class="dev-note">
+      <h2>Le Radar</h2>
+      <p>
+        Lisez <code>GET /api/v1/donnees/radar</code> pour découvrir les
+        identifiants. Le détail d’une entrée conserve sa révision, la date
+        d’arrêt, la méthode et les preuves. Une valeur indisponible reste{' '}
+        <code>null</code>.
+      </p>
+      <p>
+        <a href="/api/radar/v1.json">Données et observations</a> ·{' '}
+        <a href="/api/radar/archives.json">Éditions attestées</a> ·{' '}
+        <a href="/radar/#methode">Méthode</a>
+      </p>
     </section>
     <div class="dev-pair">
       <section class="dev-note">

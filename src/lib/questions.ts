@@ -13060,9 +13060,7 @@ export const questions = definitions.map((q) => {
         },
         qualification: context.has(id) ? 'complement' : 'reponse',
         justification:
-          context.get(id) ??
-          q.explanations?.[id] ??
-          'Réponse retenue dans le dossier.',
+          context.get(id) ?? q.explanations?.[id] ?? 'Réponse du dossier.',
         date: { type: 'observation-version', value: version.observedOn },
         statut: id === current.id ? 'version-courante' : 'version-depassee',
         versionCitee: id,

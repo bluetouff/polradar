@@ -104,6 +104,9 @@ func (c *snapshot) resource(path string, q url.Values) (any, bool, error) {
 		} else {
 			offset, ok := numberParam(q, "offset", 0, 0, maxPageOffset)
 			keys := []string{"offset", "query", "periode"}
+			if parts[1] == "relations" {
+				keys = append(keys, "relationType")
+			}
 			if parts[1] == "parlement" {
 				keys = append(keys, "recherche", "candidat", "institution", "debut", "fin", "nature", "position", "theme")
 			}
@@ -112,6 +115,7 @@ func (c *snapshot) resource(path string, q url.Values) (any, bool, error) {
 			}
 			args.Offset = offset
 			args.Query = q.Get("query")
+			args.RelationType = q.Get("relationType")
 			args.Periode = q.Get("periode")
 			args.Recherche = q.Get("recherche") == "true"
 			args.Candidat = q.Get("candidat")

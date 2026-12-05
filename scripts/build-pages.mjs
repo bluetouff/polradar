@@ -13,6 +13,7 @@ import {
   unlinkSync,
 } from 'node:fs';
 import path from 'node:path';
+import { radarCutoff } from '../src/lib/radar/time.mjs';
 import { measureAliases } from '../src/lib/measure-aliases.mjs';
 
 const cache = '.cache/polradar-pages',
@@ -168,8 +169,9 @@ function assets() {
   }
   return hash(JSON.stringify(sortEntries(Object.fromEntries(walk('')))));
 }
+const radarDay = radarCutoff(new Date());
 function build(subset) {
-  const env = { ...process.env };
+  const env = { ...process.env, POLRADAR_RADAR_CUTOFF: radarDay };
   delete env.POLRADAR_FILTER_MEASURES;
   if (subset) {
     atomic(path.join(cache, 'render.json'), JSON.stringify(subset));

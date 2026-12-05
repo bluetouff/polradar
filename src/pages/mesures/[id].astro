@@ -12,6 +12,7 @@ import FollowButton from '../../components/FollowButton.astro';
 import MeasureVotes from '../../components/MeasureVotes.astro';
 import EvidenceLinks from '../../components/EvidenceLinks.astro';
 import MeasureLegalPath from '../../components/MeasureLegalPath.astro';
+import { versionFields } from '../../lib/radar/changes.mjs';
 import { relationsFor } from '../../lib/documentary-relations';
 import { budgetById, budgetIdsByMeasure } from '../../lib/visual-data';
 import { formatBudgetAmount } from '../../lib/campaign-visuals-view.mjs';
@@ -84,6 +85,15 @@ const voteRecords = voteCases.filter(
 const candidate = candidateById(measure.candidate),
   theme = themeById(measure.theme),
   versions = measureVersions(measure.id);
+const comparisons = new Map(
+  versions.flatMap((version) => {
+    const previous = versions.find(
+      ({ number }) => number === version.number - 1,
+    );
+    const fields = previous && versionFields(previous, version);
+    return fields?.fields.length ? [[version.id, fields] as const] : [];
+  }),
+);
 const versionIds = versions.map(({ id }) => id);
 const proofRelations = relationsFor(versionIds);
 const legalPaths = versions
@@ -473,6 +483,36 @@ const related = [
                         : 'Évolution du programme'}
                 </h3>
                 <p>{version.summary}</p>
+                {comparisons.has(version.id) && (
+                  <details>
+                    <summary>Champs modifiés et versions sources</summary>
+                    <ul>
+                      {comparisons
+                        .get(version.id)!
+                        .fields.map(({ label, before, after }) => (
+                          <li>
+                            {label} ·{' '}
+                            {typeof before === 'string'
+                              ? before
+                              : before === null
+                                ? 'Indisponible'
+                                : 'Voir la version précédente'}{' '}
+                            →{' '}
+                            {typeof after === 'string'
+                              ? after
+                              : after === null
+                                ? 'Indisponible'
+                                : 'Voir la version suivante'}
+                          </li>
+                        ))}
+                    </ul>
+                    <a
+                      href={`/historique/?mesure=${measure.id}&avant=${version.number - 1}&apres=${version.number}#comparaison-historique`}
+                    >
+                      Ouvrir les deux versions
+                    </a>
+                  </details>
+                )}
               </div>
               <a
                 href={`/historique/?mesure=${measure.id}&apres=${version.number}`}

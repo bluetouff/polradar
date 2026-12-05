@@ -15,6 +15,7 @@ type record map[string]json.RawMessage
 func (r record) str(key string) string { var s string; json.Unmarshal(r[key], &s); return s }
 
 type dataArgs struct {
+	RelationType     string     `json:"relationType,omitempty" jsonschema:"Pour relations : type exact du lien documentaire à lister."`
 	Recherche        bool       `json:"recherche,omitempty" jsonschema:"Recherche transversale du Parlement dans les trois institutions, avec textes et interventions."`
 	Candidat         string     `json:"candidat,omitempty" jsonschema:"Identifiant du candidat ou ancien candidat dans le registre parlementaire."`
 	Institution      string     `json:"institution,omitempty" jsonschema:"assemblee, senat ou parlement-europeen pour la recherche parlementaire."`
@@ -24,7 +25,7 @@ type dataArgs struct {
 	Nature           string     `json:"nature,omitempty" jsonschema:"vote, depot, cosignature, rapport, intervention ou mise-au-point."`
 	Theme            string     `json:"theme,omitempty" jsonschema:"Thème du registre parlementaire. Numérique inclut le classement par objet de l’acte."`
 	Periode          string     `json:"periode,omitempty" jsonschema:"Sénat : année de début de session ; Parlement européen : date de la séance. Une liste sans période donne toutes les périodes couvertes."`
-	Query            string     `json:"query,omitempty" jsonschema:"Sondages : institut, commanditaire, scénario, identifiant ou date AAAA-MM-JJ. Comparaisons de sondages : identifiant ou intitulé de l’hypothèse. Économie : titre, description ou code de série. Sources : titre ou URL. Parlement : texte ou identifiant. Relations : identifiant exact de question, mesure ou version."`
+	Query            string     `json:"query,omitempty" jsonschema:"Sondages : institut, commanditaire, scénario, identifiant ou date AAAA-MM-JJ. Comparaisons de sondages et Radar : identifiant ou intitulé. Économie : titre, description ou code de série. Sources : titre ou URL. Parlement : texte ou identifiant. Relations : identifiant exact de question, mesure ou version."`
 	Collection       string     `json:"collection,omitempty" jsonschema:"Collection publique à consulter. Omettre pour une liste reads."`
 	Reads            []dataRead `json:"reads,omitempty" jsonschema:"Lectures de deux à huit entrées exactes dans la même édition, dans l’ordre demandé."`
 	ID               string     `json:"id,omitempty" jsonschema:"Identifiant exact retourné par la liste. Sans identifiant, retourne jusqu’à 15 entrées."`
@@ -37,6 +38,7 @@ const publicationPageSize = 15
 
 var collections = map[string]collection{
 	"sondages":              {"", "polls", "scenario", "published", "noticeSource", "/sondages/"},
+	"radar":                 {"radar/index.json", "items", "title", "asOf", "", "/radar/"},
 	"comparaisons-sondages": {"scenarios-sondages.json", "comparisons", "label", "through", "", "/sondages/comparer/"},
 	"economie":              {"economie.json", "series", "title", "updatedAt", "", "/economie/"},
 	"agenda":                {"agenda.json", "events", "title", "date", "source", "/agenda/"},
@@ -59,6 +61,7 @@ var collections = map[string]collection{
 
 var collectionSearchFields = map[string][]string{
 	"sondages":              {"id", "scenario", "institute", "commissioner"},
+	"radar":                 {"id", "title", "asOf", "status", "scenario", "institute", "candidateId"},
 	"comparaisons-sondages": {"id", "label"},
 	"economie":              {"id", "title", "description", "dataset", "group"},
 	"sources":               {"title", "url"},
@@ -96,6 +99,9 @@ func (c *snapshot) publicData(a dataArgs) (any, bool, error) {
 	}
 	if a.Collection == "relations" {
 		return c.proofRelations(a, def)
+	}
+	if a.RelationType != "" {
+		return nil, false, errFilter
 	}
 	searchFields := collectionSearchFields[a.Collection]
 	if len([]rune(a.Query)) > maxSearchQueryLength || (a.Query != "" && (len(searchFields) == 0 || a.ID != "" || normalize(a.Query) == "")) {
@@ -161,6 +167,9 @@ func (c *snapshot) publicData(a dataArgs) (any, bool, error) {
 			if a.Collection == "marches" {
 				result["collecteLe"] = nullable(r.str("observedAt"))
 				result["lecture"] = "Cours observés sur la plateforme à la date indiquée. Les disponibilités et les prix manquants sont fournis par le relevé."
+			}
+			if a.Collection == "radar" {
+				result["rubrique"] = site + r.str("url")
 			}
 			if comparison != nil {
 				result["methodeComparative"] = comparison

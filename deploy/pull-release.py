@@ -70,6 +70,9 @@ PUBLIC_SURFACES = {
     'api/qualite-documentaire.json', 'data/enquetes.json',
     'data/choix-suivi.json', 'rss.xml', 'breves/rss.xml', 'sitemap.xml',
 }
+RADAR_SURFACES = {'radar/index.html', 'api/radar/index.json', 'api/radar/registre.json',
+                  'api/radar/archives.json', 'api/radar/v1.json'}
+
 
 
 def surface_hashes(manifest):
@@ -80,7 +83,11 @@ def surface_hashes(manifest):
             or any(not isinstance(v, str) or not FINGERPRINT.fullmatch(v)
                    for v in values.values())):
         raise ValueError('Invalid public surface manifest')
-    return values
+    radar = manifest.get('radar', {})
+    if 'radar' in manifest and (not isinstance(radar, dict) or set(radar) != RADAR_SURFACES or
+            any(not isinstance(value, str) or not FINGERPRINT.fullmatch(value) for value in radar.values())):
+        raise ValueError('Manifeste public du Radar invalide')
+    return {**values, **radar}
 
 
 def public_url(url):
@@ -543,8 +550,32 @@ def check_activation_window(document_root, release, state_root, now=None):
         if (root / 'api/contrat-donnees.json').exists() and not calendar.is_file():
             raise ValueError('Calendrier manquant dans une édition versionnée')
         paths.append(calendar)
+    def official_source(value):
+        source = urllib.parse.urlsplit(value)
+        if source.scheme != 'https' or source.netloc not in allowed or not source.path.strip('/'):
+            raise ValueError('Source du calendrier invalide')
+        return value
+
+    def instant(value):
+        if not isinstance(value, str) or not re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z', value):
+            raise ValueError('Date de publication invalide')
+        return datetime.strptime(value, '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=timezone.utc)
+
+    def resumptions(rows):
+        if not isinstance(rows, list):
+            raise ValueError('Reprises électorales invalides')
+        result = {}
+        for row in rows:
+            name = row['id']
+            if not isinstance(name, str) or not re.fullmatch(r'presidentielle-[0-9]{4}-[12]', name) or name in result:
+                raise ValueError('Reprise électorale invalide')
+            result[name] = (instant(row['apres']), official_source(row['source']))
+        return result
+
+    calendars = []
     for path in paths:
         if not path.exists():
+            calendars.append({'fenetres': []})
             continue
         with path.open('rb') as stream:
             raw = stream.read(65537)
@@ -553,21 +584,30 @@ def check_activation_window(document_root, release, state_root, now=None):
         rules = json.loads(raw)
         if type(rules.get('version')) is not int or rules['version'] != 1 or not isinstance(rules.get('fenetres'), list):
             raise ValueError('Calendrier de publication invalide')
-        for window in rules['fenetres']:
-            source = urllib.parse.urlsplit(window['source'])
-            if (source.scheme != 'https' or source.netloc not in allowed or not source.path.strip('/')):
-                raise ValueError('Source du calendrier invalide')
-            instants = []
-            for key in ('debut', 'fin'):
-                value = window[key]
-                if not isinstance(value, str) or not re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z', value):
-                    raise ValueError('Date de publication invalide')
-                instants.append(datetime.strptime(value, '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=timezone.utc))
-            start, end = instants
+        calendars.append(rules)
+    operator = resumptions(calendars[0].get('reprises', []))
+    staged = resumptions(calendars[-1].get('reprises', []))
+    for calendar in calendars:
+        seen = set()
+        for window in calendar['fenetres']:
+            official_source(window['source'])
+            start, end = instant(window['debut']), instant(window['fin'])
             if end <= start:
                 raise ValueError('Fenêtre vide')
+            if window.get('repriseManuelle'):
+                name = window.get('id')
+                if (not isinstance(name, str) or not re.fullmatch(r'presidentielle-[0-9]{4}-[12]', name)
+                        or name in seen or end != instant('9999-12-31T23:59:59Z')):
+                    raise ValueError('Fenêtre conservatoire invalide')
+                seen.add(name)
+                confirmation = staged.get(name)
+                if confirmation and operator.get(name) == confirmation:
+                    end = confirmation[0]
+                    if end <= start:
+                        raise ValueError('Reprise antérieure au gel')
             if start <= now < end:
                 raise PublicationPaused('Édition électorale gelée')
+
 
 
 def activate(document_root, release, state_root, sha, verify=check_live):

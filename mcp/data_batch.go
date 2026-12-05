@@ -54,7 +54,7 @@ func (c *snapshot) publicDataContext(ctx context.Context, args dataArgs) (any, b
 		return nil, false, err
 	}
 	if len(args.Reads) < 2 || len(args.Reads) > dataBatchLimit || args.Collection != "" ||
-		args.ID != "" || args.Offset != 0 || args.Query != "" || args.Periode != "" || args.hasActFilters() {
+		args.RelationType != "" || args.ID != "" || args.Offset != 0 || args.Query != "" || args.Periode != "" || args.hasActFilters() {
 		return nil, false, errFilter
 	}
 	seen := make(map[dataRead]bool, len(args.Reads))

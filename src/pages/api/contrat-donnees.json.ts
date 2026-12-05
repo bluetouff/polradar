@@ -7,6 +7,7 @@ export function GET() {
       territoires: 1,
       sondages: 1,
       'comparaisons-sondages': 1,
+      radar: 1,
       economie: 1,
       agenda: 1,
       budgets: 1,

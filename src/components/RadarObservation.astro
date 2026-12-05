@@ -1,0 +1,43 @@
+---
+import { evidenceFor } from '../lib/radar/data';
+import { formatDate } from '../lib/data';
+interface Props {
+  id: string;
+  caption?: string;
+}
+const { id, caption } = Astro.props;
+const evidence = evidenceFor(id);
+---
+
+<article class="radar-source-line">
+  <strong>{caption ?? evidence.institute}</strong>
+  <span>
+    Terrain du {formatDate(evidence.start)} au {formatDate(evidence.end)}
+  </span>
+  <span>
+    {evidence.institute} pour {evidence.commissioner} ·
+    {evidence.usefulSample === null
+      ? 'Effectif utile inconnu'
+      : `${evidence.usefulSample.toLocaleString('fr-FR')} dans la base utile`}
+  </span>
+  {evidence.firstPublication && (
+    <span>
+      Première diffusion{' '}
+      <a href={evidence.firstPublication.url} rel="noreferrer">
+        {evidence.firstPublication.media},{' '}
+        {formatDate(evidence.firstPublication.date)}
+      </a>
+    </span>
+  )}
+  {!evidence.firstPublication && evidence.published && (
+    <span>
+      Date du registre {formatDate(evidence.published)} · premier média inconnu
+    </span>
+  )}
+  <span>
+    <a href={evidence.result.url} rel="noreferrer">
+      Résultats, page {evidence.result.page}
+    </a>{' '}
+    · <a href={evidence.url}>Détail du scénario</a>
+  </span>
+</article>

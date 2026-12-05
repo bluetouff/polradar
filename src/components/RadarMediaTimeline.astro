@@ -1,0 +1,119 @@
+---
+import { formatDuration } from '../lib/airtime-view.mjs';
+import { labelPeriod } from '../lib/economy.mjs';
+import { media } from '../lib/radar/data';
+
+const months = media.months.toSorted((a, b) => a.month.localeCompare(b.month));
+const names = [
+  ...new Set(
+    months.flatMap(({ services }) =>
+      services
+        .filter(({ totalSeconds }) => totalSeconds !== null)
+        .map(({ name }) => name),
+    ),
+  ),
+].sort((a, b) => a.localeCompare(b, 'fr'));
+const maxCount = Math.max(
+  1,
+  ...months.map(({ terrainIds }) => terrainIds.length),
+);
+---
+
+{names.length > 0 && (
+  <div class="radar-media-timeline">
+    <h3>Relevés mensuels et terrains achevés</h3>
+    <p class="small">
+      Durées relevées par média hors période électorale et nombre de terrains du
+      registre achevés le même mois. Chaque colonne a sa propre échelle.
+    </p>
+    <div class="radar-selector" data-media-chooser hidden>
+      <label for="radar-media-name">Média du relevé mensuel</label>
+      <select id="radar-media-name">
+        {names.map((name, index) => (
+          <option value={index}>{name}</option>
+        ))}
+      </select>
+    </div>
+    {names.map((name, index) => {
+      const points = months.map(
+        ({ services }) =>
+          services.find((service) => service.name === name)?.totalSeconds ??
+          null,
+      );
+      const maxSeconds = Math.max(1, ...points.map((seconds) => seconds ?? 0));
+      return (
+        <div
+          class="radar-table-frame"
+          role="region"
+          aria-label={'Chronologie mensuelle · ' + name}
+          tabindex="0"
+          data-media-panel={index}
+          hidden={index !== 0}
+        >
+          <table class="radar-table">
+            <caption>{name} · relevés et sources par mois</caption>
+            <thead>
+              <tr>
+                <th scope="col">Mois</th>
+                <th scope="col">Temps relevé</th>
+                <th scope="col">Terrains</th>
+              </tr>
+            </thead>
+            <tbody>
+              {months.map(({ month, terrainIds, source }, i) => (
+                <tr>
+                  <th scope="row">
+                    <a href={source} rel="noreferrer">
+                      {labelPeriod(month)}
+                    </a>
+                  </th>
+                  <td>
+                    {formatDuration(points[i])}
+                    {points[i] !== null && (
+                      <meter
+                        class="radar-meter radar-a"
+                        min="0"
+                        max={maxSeconds}
+                        value={points[i]}
+                        aria-hidden="true"
+                      />
+                    )}
+                  </td>
+                  <td>
+                    {terrainIds.length
+                      ? terrainIds.length
+                      : 'Aucun terrain dans le registre'}
+                    {terrainIds.length > 0 && (
+                      <meter
+                        class="radar-meter radar-b"
+                        min="0"
+                        max={maxCount}
+                        value={terrainIds.length}
+                        aria-hidden="true"
+                      />
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+    })}
+  </div>
+)}
+
+<script>
+  const chooser = document.querySelector<HTMLElement>('[data-media-chooser]');
+  const select = chooser?.querySelector('select');
+  if (chooser && select) {
+    const panels = [
+      ...document.querySelectorAll<HTMLElement>('[data-media-panel]'),
+    ];
+    chooser.hidden = false;
+    select.addEventListener('change', () => {
+      for (const panel of panels)
+        panel.hidden = panel.dataset.mediaPanel !== select.value;
+    });
+  }
+</script>

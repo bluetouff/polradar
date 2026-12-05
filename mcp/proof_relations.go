@@ -24,6 +24,8 @@ type documentaryGraph struct {
 	path            string
 	byID            map[string]int
 	byNode          map[string][]int
+	byType          map[string][]int
+	kinds           []string
 	lawPublications []int
 }
 
@@ -67,6 +69,7 @@ func decodeProofGraph(decoder *json.Decoder, commit string) (*documentaryGraph, 
 	graph := &documentaryGraph{
 		byID:   map[string]int{},
 		byNode: map[string][]int{},
+		byType: map[string][]int{},
 	}
 	var version int
 	var revision string
@@ -114,6 +117,10 @@ func (graph *documentaryGraph) decodeRelations(decoder *json.Decoder) error {
 		i := len(graph.relations)
 		graph.relations = append(graph.relations, span)
 		graph.byID[id] = i
+		graph.kinds = append(graph.kinds, relation.Type)
+		if allowedRelationType(relation.Type) {
+			graph.byType[relation.Type] = append(graph.byType[relation.Type], i)
+		}
 		if target.Type == "droit-en-vigueur" && relation.Type == "comparaison-droit" {
 			graph.lawPublications = append(graph.lawPublications, i)
 		}
@@ -130,8 +137,17 @@ func (graph *documentaryGraph) decodeRelations(decoder *json.Decoder) error {
 	return nil
 }
 
+func allowedRelationType(value string) bool {
+	switch value {
+	case "comparaison-versions", "version-precedente", "question-proposition", "rapprochement-scrutin", "comparaison-droit", "poste-budgetaire":
+		return true
+	}
+	return false
+}
+
 func (c *snapshot) proofRelations(a dataArgs, def collection) (any, bool, error) {
 	if a.Periode != "" || len(a.Query) > maxSearchQueryLength ||
+		(a.RelationType != "" && (!allowedRelationType(a.RelationType) || a.ID != "")) ||
 		(a.Query != "" && (a.ID != "" || !documentaryNodeID.MatchString(a.Query))) {
 		return nil, false, errFilter
 	}
@@ -157,8 +173,20 @@ func (c *snapshot) proofRelations(a dataArgs, def collection) (any, bool, error)
 	}
 	total := len(graph.relations)
 	var matches []int
-	if a.Query != "" {
+	filtered := a.Query != "" || a.RelationType != ""
+	switch {
+	case a.RelationType != "" && a.Query != "":
+		for _, index := range graph.byNode[a.Query] {
+			if graph.kinds[index] == a.RelationType {
+				matches = append(matches, index)
+			}
+		}
+	case a.RelationType != "":
+		matches = graph.byType[a.RelationType]
+	case a.Query != "":
 		matches = graph.byNode[a.Query]
+	}
+	if filtered {
 		total = len(matches)
 	}
 	start := min(a.Offset, total)
@@ -172,7 +200,7 @@ func (c *snapshot) proofRelations(a dataArgs, def collection) (any, bool, error)
 		defer input.Close()
 		for i := start; i < end; i++ {
 			row := i
-			if a.Query != "" {
+			if filtered {
 				row = matches[i]
 			}
 			if err := graph.relations[row].read(input, &rows[i-start]); err != nil {

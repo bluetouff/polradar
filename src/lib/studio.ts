@@ -30,6 +30,13 @@ import { legislativeVotes } from './votes-data';
 import { chambers } from './legislative-votes.mjs';
 import { studioCard } from './studio-card';
 import { studioMaps } from './studio-maps';
+import {
+  asOf as radarAsOf,
+  evidenceFor as radarEvidence,
+  methodVersion as radarMethod,
+  pairs as radarPairs,
+  priorities as radarPriorities,
+} from './radar/data';
 import { airtime, budgetAssessments } from './visual-data';
 import { formatDuration } from './airtime-view.mjs';
 import { formatBudgetAmount } from './campaign-visuals-view.mjs';
@@ -57,6 +64,7 @@ export const studioPollArchives = polls
 export const studioFamilies = {
   economie: 'Indicateurs économiques',
   sondages: 'Sondages',
+  radar: 'Le Radar',
   retraites: 'Retraites',
   fiscalite: 'Fiscalité',
   scrutins: 'Votes parlementaires',
@@ -535,6 +543,118 @@ for (const provider of predictionMarkets.providers) {
       ]),
     );
   }
+}
+const radarNumber = new Intl.NumberFormat('fr-FR', {
+  maximumFractionDigits: 2,
+});
+const radarPair = radarPairs[0];
+if (radarPair) {
+  const title = 'Deux configurations · ' + radarPair.institute;
+  const a = radarEvidence(radarPair.aId),
+    b = radarEvidence(radarPair.bId);
+  publish(
+    'radar',
+    'configurations',
+    title,
+    studioCard({
+      title,
+      desk: 'Sondages · Le Radar',
+      date: formatDate(radarAsOf) + ' · ' + radarMethod,
+      lines: radarPair.results.map((row) => ({
+        name: row.name,
+        reading:
+          (row.a === null ? row.aStatus : radarNumber.format(row.a) + ' %') +
+          ' en A · ' +
+          (row.b === null ? row.bStatus : radarNumber.format(row.b) + ' %') +
+          ' en B' +
+          (row.delta === null
+            ? ''
+            : ' · écart ' + radarNumber.format(row.delta) + ' points'),
+      })),
+      note:
+        'Sondage ELABE pour BFMTV / La Tribune Dimanche. Terrain achevé le ' +
+        formatDate(a.end) +
+        '. Base utile A : ' +
+        a.usefulSample +
+        ', B : ' +
+        b.usefulSample +
+        '. Comparaison de pourcentages publiés.',
+      sources: [
+        {
+          label: 'Élabe · tableau des configurations',
+          url: radarPair.protocolUrl,
+        },
+        { label: 'Source A · p. ' + a.result.page, url: a.result.url },
+        { label: 'Source B · p. ' + b.result.page, url: b.result.url },
+      ],
+      page: '/radar/#' + radarPair.id,
+    }),
+    [
+      'Révision',
+      'Méthode',
+      'Arrêté au',
+      'Personne',
+      'A (%)',
+      'B (%)',
+      'Écart (points)',
+      'État A',
+      'État B',
+      'Source A',
+      'Source B',
+    ],
+    radarPair.results.map((row) => [
+      sourceCommit,
+      radarMethod,
+      radarAsOf,
+      row.name,
+      row.a,
+      row.b,
+      row.delta,
+      row.aStatus,
+      row.bStatus,
+      a.result.url,
+      b.result.url,
+    ]),
+  );
+}
+if (radarPriorities) {
+  const report = radarPriorities;
+  const title = 'Priorités déclarées pour le prochain exécutif';
+  publish(
+    'radar',
+    'priorites',
+    title,
+    studioCard({
+      title,
+      desk: 'Enquête d’opinion · Le Radar',
+      date: formatDate(report.date) + ' · ' + radarMethod,
+      note:
+        report.survey.base +
+        ' Jusqu’à trois réponses possibles. Part des répondants qui citent le sujet.',
+      lines: report.survey.options.map(({ label, percentage }) => ({
+        name: label,
+        reading: radarNumber.format(percentage) + ' %',
+        value: percentage,
+      })),
+      scale: 100,
+      sources: [
+        {
+          label: 'Élabe pour BFMTV · question et résultats',
+          url: report.survey.source,
+        },
+      ],
+      page: '/radar/#preoccupations-programmes',
+    }),
+    ['Révision', 'Méthode', 'Date de l’enquête', 'Sujet', 'Part (%)', 'Source'],
+    report.survey.options.map(({ label, percentage }) => [
+      sourceCommit,
+      radarMethod,
+      report.date,
+      label,
+      percentage,
+      report.survey.source,
+    ]),
+  );
 }
 for (const map of studioMaps())
   publish(map.family, map.id, map.title, map.graphic, map.cols, map.records);

@@ -1,4 +1,22 @@
 {
   "version": 1,
-  "fenetres": []
+  "fenetres": [
+    {
+      "id": "presidentielle-2027-1",
+      "debut": "2027-04-16T22:00:00Z",
+      "fin": "9999-12-31T23:59:59Z",
+      "source": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000032454547",
+      "annonce": "https://www.elections.interieur.gouv.fr/scrutins/lelection-presidentielle",
+      "repriseManuelle": true
+    },
+    {
+      "id": "presidentielle-2027-2",
+      "debut": "2027-04-30T22:00:00Z",
+      "fin": "9999-12-31T23:59:59Z",
+      "source": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000032454547",
+      "annonce": "https://www.elections.interieur.gouv.fr/scrutins/lelection-presidentielle",
+      "repriseManuelle": true
+    }
+  ],
+  "reprises": []
 }

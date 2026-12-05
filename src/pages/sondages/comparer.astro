@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
+import RadarPairs from '../../components/RadarPairs.astro';
+import '../../styles/radar.css';
 import PollMarginTables from '../../components/PollMarginTables.astro';
 import { formatDate } from '../../lib/data';
 import { pollComparisonExport as report } from '../../lib/poll-comparison-data';
@@ -134,6 +136,9 @@ const history = report.backtest;
         </details>
       </section>
     ))}
+  </div>
+  <div class="radar">
+    <RadarPairs />
   </div>
   <PollMarginTables />
   <section class="panel scenario-method" aria-labelledby="comparison-method">
