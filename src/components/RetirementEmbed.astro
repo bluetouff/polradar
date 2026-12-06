@@ -3,6 +3,7 @@ import comparison from '../data/retirement-comparison.json';
 import { dataset, meta } from '../lib/data';
 import { retirementUrl } from '../lib/retirement-comparison.mjs';
 import GraphicWorkbench from './GraphicWorkbench.astro';
+import { studioCreditHeight } from '../lib/studio-rights';
 import {
   archivedRetirement,
   liveGraphicPath,
@@ -29,7 +30,7 @@ const modes = [
     description:
       'Le graphique reprend chaque nouvelle édition du comparatif pour cette génération.',
     image: new URL(live, meta.site).href,
-    height: actualisee.height,
+    height: actualisee.height + studioCreditHeight,
   },
   {
     id: 'figee',

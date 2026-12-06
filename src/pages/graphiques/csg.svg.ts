@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { salaryGraphic } from '../../lib/csg-paie.mjs';
+import { creditStudioGraphic } from '../../lib/studio-rights';
 export const GET: APIRoute = () =>
-  new Response(salaryGraphic().svg, {
+  new Response(creditStudioGraphic(salaryGraphic()).svg, {
     headers: { 'Content-Type': 'image/svg+xml; charset=utf-8' },
   });

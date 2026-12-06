@@ -1,8 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
+import sharp from 'sharp';
 import { testOrigin } from './origin';
 import votes from '../../src/data/legislative-votes.json' with { type: 'json' };
+import { studioCreditHeight } from '../../src/lib/studio-rights';
 
 test('le catalogue documentaire expose chaque choix du Studio et les sources de ses cartes', async ({
   page,
@@ -152,7 +154,7 @@ test('le Studio distingue le code autonome, la série dynamique et l’archive c
   page,
   request,
 }) => {
-  await page.setViewportSize({ width: 320, height: 800 });
+  await page.setViewportSize({ width: 320, height: 568 });
   const { items, politiqueConservation } = await (
     await request.get('/api/documentation/graphiques.json')
   ).json();
@@ -175,6 +177,21 @@ test('le Studio distingue le code autonome, la série dynamique et l’archive c
   await expect(code).toHaveValue(
     /https:\/\/polradar\.fr\/graphiques\/csg\.svg/,
   );
+  const liveSvg = await request.get('/graphiques/csg.svg');
+  expect(liveSvg.ok()).toBe(true);
+  expect(await liveSvg.text()).toContain('id="studio-watermark"');
+  const { data: pixels, info } = await sharp(await liveSvg.body())
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const alpha = (x: number, y: number) =>
+    pixels[(y * info.width + x) * info.channels + info.channels - 1];
+  // The graph meets the footer on both sides, with rounded outer corners.
+  const seam = info.height - studioCreditHeight - 2;
+  expect(alpha(1, seam)).toBe(255);
+  expect(alpha(info.width - 2, seam)).toBe(255);
+  expect(alpha(1, info.height - 1)).toBe(0);
+  expect(alpha(info.width - 2, info.height - 1)).toBe(0);
   await expect(note).toContainText('Les données et la date évoluent');
   await archivePanel.click();
   if (csg.conservation === 'archivee') {
@@ -253,6 +270,9 @@ test('les éditions du Studio gardent leurs chiffres, leurs sources et leurs dim
   expect(svg).toContain('viewBox');
   expect(svg).toContain('Non publié');
   expect(svg).toContain('CC BY 4.0');
+  expect(svg).toContain('id="studio-watermark" aria-hidden="true"');
+  expect(svg).toContain('font-weight="530"');
+  expect(svg).not.toContain('font-weight="650"');
   expect(svg).toContain(record.source.url);
   expect(svg).toContain('width="640"');
   expect(svg).not.toContain('<script');
@@ -284,6 +304,10 @@ test('les éditions du Studio gardent leurs chiffres, leurs sources et leurs dim
         .evaluate((im) => (im as HTMLImageElement).naturalWidth),
     )
     .toBe(640);
+  const autonomousImage = await preview.locator('img').getAttribute('src');
+  expect(
+    Buffer.from(autonomousImage!.split(',')[1], 'base64').toString('utf8'),
+  ).toContain('id="studio-watermark"');
   expect(outbound).toEqual([]);
 });
 test('toutes les familles du Studio produisent une figure et des références sur mobile', async ({

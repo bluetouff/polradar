@@ -1,6 +1,7 @@
 ---
 import GraphicWorkbench from './GraphicWorkbench.astro';
 import { studioEmbedEdition, studioHostedArchive } from '../lib/studio';
+import { studioCreditHeight } from '../lib/studio-rights';
 import {
   editionId,
   publicationCode,
@@ -32,6 +33,7 @@ const {
   expanded,
 } = Astro.props;
 const { original, frozen } = studioEmbedEdition(studioId);
+const live = { ...latest, height: latest.height + studioCreditHeight };
 const preview = '/graphiques/editions/' + editionId(frozen) + '.svg';
 const archived = studioHostedArchive(frozen);
 const modes = [
@@ -41,9 +43,9 @@ const modes = [
     description: liveDescription,
     preview: livePath,
     width: latest.width,
-    height: latest.height,
+    height: live.height,
     alt: latest.alt,
-    code: publicationCode(latest, livePath, livePage, liveAlt, false, liveData),
+    code: publicationCode(live, livePath, livePage, liveAlt, false, liveData),
   },
   {
     id: 'figee',
