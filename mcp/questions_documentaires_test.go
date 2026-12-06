@@ -66,16 +66,22 @@ func keepLegacyDocumentaryNotice(q *documentaryQuestion) {
 	if q.Outil != "polradar_donnees" || q.Arguments["collection"] != "sondages" {
 		return
 	}
-	const current = "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10333-pres-iv-opinionway-cnews-22-octobre.pdf"
-	const archived = "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2352"
+	archived := map[string]string{
+		"https://www.commission-des-sondages.fr/files/notices/2026/octobre/10333-pres-iv-opinionway-cnews-22-octobre.pdf":   "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2352",
+		"https://www.commission-des-sondages.fr/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf": "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2346",
+	}
 	for _, path := range []string{"/source/url", "/publications/0/notice"} {
-		if value, ok := q.Attendus[path].(string); ok && (value == current || value == current+"#page=12") {
-			legacy := archived + strings.TrimPrefix(value, current)
-			q.Attendus[path] = legacy
-			for i, citation := range q.Sources {
-				if citation == value {
-					q.Sources[i] = legacy
-				}
+		value, _ := q.Attendus[path].(string)
+		document, _, _ := strings.Cut(value, "#")
+		legacy, found := archived[document]
+		if !found {
+			continue
+		}
+		legacy += strings.TrimPrefix(value, document)
+		q.Attendus[path] = legacy
+		for i, citation := range q.Sources {
+			if citation == value {
+				q.Sources[i] = legacy
 			}
 		}
 	}
