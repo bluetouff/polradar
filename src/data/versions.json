@@ -350254,5 +350254,357 @@
       "edition": "Campagne présidentielle 2027",
       "checked": "2026-12-01"
     }
+  },
+  {
+    "id": "retailleau-institutions-derogations-ia-rgpd-v3",
+    "measureId": "retailleau-institutions-derogations-ia-rgpd",
+    "number": 3,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-06",
+    "recordedAt": "2026-12-06T11:33:53+01:00",
+    "summary": "Ajout du passage horodaté du débat BFMTV.",
+    "snapshot": {
+      "title": "Créer un régime expérimental de dérogation au RGPD et au règlement sur l’IA",
+      "description": "La campagne propose une dérogation pour la recherche, les tests et les projets d’innovation à fort enjeu stratégique lorsque les règlements les entravent directement. Le délégué interministériel à l’intelligence artificielle, placé auprès du Premier ministre, apprécierait l’enjeu après déclaration préalable. Au débat du 4 décembre, Bruno Retailleau demande des dérogations européennes de deux ou trois ans pour l’entraînement de modèles, notamment médicaux.",
+      "beneficiaries": null,
+      "timing": "Régime expérimental de trois ans.",
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "retailleau-innovation-ia",
+          "locator": "Mesure 97, régime expérimental et déclaration préalable"
+        },
+        {
+          "sourceId": "bfmtv-debat-ia-20261204-2536s",
+          "locator": "42:16 à 42:50 · Bruno Retailleau demande des dérogations européennes de deux ou trois ans pour entraîner des modèles d’IA, notamment médicaux."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Campagne 2027",
+      "checked": "2026-12-06"
+    }
+  },
+  {
+    "id": "philippe-centres-donnees-plus-petits-v1",
+    "measureId": "philippe-centres-donnees-plus-petits",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-06",
+    "recordedAt": "2026-12-06T11:33:53+01:00",
+    "summary": "Passage horodaté du débat BFMTV du 4 décembre.",
+    "snapshot": {
+      "title": "Implanter des centres de données plus petits et plus nombreux",
+      "description": "Édouard Philippe propose de répartir les centres de données sur le territoire, au plus près des besoins industriels en puissance de calcul. Il estime que cela faciliterait leur intégration locale et leur approvisionnement en électricité.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "bfmtv-debat-ia-20261204-3614s",
+          "locator": "1:00:14 à 1:00:49 · Édouard Philippe propose des centres plus petits, plus nombreux et proches des besoins industriels."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Présidentielle 2027 · débat BFMTV du 4 décembre 2026",
+      "checked": "2026-12-06"
+    }
+  },
+  {
+    "id": "lepen-centre-calcul-supplementaire-v1",
+    "measureId": "lepen-centre-calcul-supplementaire",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-06",
+    "recordedAt": "2026-12-06T11:33:53+01:00",
+    "summary": "Passage horodaté du débat BFMTV du 4 décembre.",
+    "snapshot": {
+      "title": "Conditionner l’implantation d’un grand centre de calcul à la création d’un site supplémentaire",
+      "description": "Marine Le Pen propose d’exiger un centre de calcul supplémentaire à côté du projet initial. Elle donne l’exemple d’un site de 250 MW pour un projet de 1 GW et cite la Caisse des dépôts comme intermédiaire possible pour le louer.",
+      "beneficiaries": "Armées, entreprises et chercheurs cités comme locataires possibles.",
+      "timing": null,
+      "financing": null,
+      "metrics": [
+        {
+          "key": "puissance-centre-calcul-supplementaire",
+          "label": "Puissance du centre supplémentaire dans l’exemple",
+          "value": 250,
+          "unit": "MW",
+          "condition": "Exemple donné pour un projet initial de 1 GW.",
+          "sourceId": "bfmtv-debat-ia-20261204-4673s"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "bfmtv-debat-ia-20261204-4673s",
+          "locator": "1:17:53 à 1:18:21 · Marine Le Pen illustre la condition d’implantation par un centre supplémentaire de 250 MW pour un projet de 1 GW.",
+          "fields": ["beneficiaries"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Présidentielle 2027 · débat BFMTV du 4 décembre 2026",
+      "checked": "2026-12-06"
+    }
+  },
+  {
+    "id": "philippe-securite-reconnaissance-faciale-v2",
+    "measureId": "philippe-securite-reconnaissance-faciale",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-06",
+    "recordedAt": "2026-12-06T11:33:53+01:00",
+    "summary": "Ajout du passage horodaté du débat BFMTV.",
+    "snapshot": {
+      "title": "Reconnaissance faciale ciblée",
+      "description": "Envisager son usage dans le régime d’urgence contre le narcotrafic et en cas d’émeutes, dans des zones et durées limitées.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "philippe-securite",
+          "locator": "Réponse sur la reconnaissance faciale"
+        },
+        {
+          "sourceId": "bfmtv-debat-ia-20261204-6029s",
+          "locator": "1:40:29 à 1:41:17 · Édouard Philippe évoque une autorisation encadrée par la loi, limitée dans le temps et à un quartier ou une ville, dans le cadre de l’état d’urgence contre le narcotrafic."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Campagne présidentielle 2027",
+      "checked": "2026-12-06"
+    }
+  },
+  {
+    "id": "lepen-formation-ia-temps-de-travail-v1",
+    "measureId": "lepen-formation-ia-temps-de-travail",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-06",
+    "recordedAt": "2026-12-06T11:33:53+01:00",
+    "summary": "Première fiche issue de l’intervention horodatée au débat BFMTV.",
+    "snapshot": {
+      "title": "Former les salariés à l’intelligence artificielle sur leur temps de travail",
+      "description": "Marine Le Pen demande aux entreprises de former leurs salariés pendant le temps de travail. Elle préconise aussi qu’une personne capable de repérer les erreurs valide les tâches confiées à l’IA. La formation porte sur l’usage de l’IA dans l’entreprise.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "bfmtv-debat-ia-20261204-215s",
+          "locator": "3:35 à 4:46 · Formation des salariés pendant le temps de travail et validation humaine."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Présidentielle 2027 · débat BFMTV du 4 décembre 2026",
+      "checked": "2026-12-06"
+    }
+  },
+  {
+    "id": "attal-vingt-millions-salaries-ia-v3",
+    "measureId": "attal-vingt-millions-salaries-ia",
+    "number": 3,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-06",
+    "recordedAt": "2026-12-06T11:33:53+01:00",
+    "summary": "Le passage du débat distingue le public et la durée annoncés à l’oral de la formulation du programme écrit.",
+    "snapshot": {
+      "title": "Former 20 millions de salariés à l’intelligence artificielle d’ici 2030",
+      "description": "Le programme écrit vise 20 millions de salariés formés à l’IA d’ici 2030. Au débat du 4 décembre, Gabriel Attal fixe un objectif de 20 millions d’actifs en France en trois ans.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "attal-video-wy3pdb-tmju-1685",
+          "locator": "28:05 à 28:42 · Formation à l’IA de 20 millions de salariés sur trois ans."
+        },
+        {
+          "sourceId": "attal-programme-vingt-millions-salaries-ia",
+          "locator": "Fiche officielle du programme, présentation de la mesure et modalités exposées dans le corps du texte."
+        },
+        {
+          "sourceId": "bfmtv-debat-ia-20261204-676s",
+          "locator": "11:16 à 11:33 · Après avoir dit « salariés », Gabriel Attal précise « actifs en France » et fixe un horizon de trois ans.",
+          "fact": {
+            "label": "Actifs en France à former à l’IA selon le débat",
+            "subject": "Actifs en France",
+            "value": "20000000",
+            "unit": "personnes",
+            "period": "En trois ans",
+            "basis": "Débat BFMTV du 4 décembre 2026",
+            "condition": "Le programme écrit parle de 20 millions de salariés d’ici 2030."
+          }
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Conférence de presse sur la stratégie économique du 28 octobre 2026",
+      "checked": "2026-12-06"
+    }
+  },
+  {
+    "id": "glucksmann-former-travailleurs-ia-toute-carriere-v2",
+    "measureId": "glucksmann-former-travailleurs-ia-toute-carriere",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-06",
+    "recordedAt": "2026-12-06T11:33:53+01:00",
+    "summary": "Ajout du débat sur le plan national de formation et le dialogue social en entreprise.",
+    "snapshot": {
+      "title": "Former les travailleurs à l’usage de l’IA tout au long de leur carrière",
+      "description": "Raphaël Glucksmann propose de former les travailleurs à l’IA tout au long de leur carrière. Au débat du 4 décembre, il défend un plan national de formation et veut associer les salariés et les syndicats au déploiement de l’IA dans l’entreprise.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "glucksmann-20261102-video-603",
+          "locator": "6:03 à 6:17 · Raphaël Glucksmann, passage sur la formation à l’IA tout au long de la carrière."
+        },
+        {
+          "sourceId": "bfmtv-debat-ia-20261204-1006s",
+          "locator": "16:46 à 17:27 · Plan national de formation des travailleurs et concertation avec les salariés et les syndicats lors de l’adoption de l’IA en entreprise."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "BFMTV et RMC · Face à Face, 2 novembre 2026",
+      "checked": "2026-12-06"
+    }
+  },
+  {
+    "id": "attal-unicancer-compagnon-medical-ia-v2",
+    "measureId": "attal-unicancer-compagnon-medical-ia",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-06",
+    "recordedAt": "2026-12-06T11:33:53+01:00",
+    "summary": "Ajout des précisions du débat sur la souveraineté de l’assistant, les données et l’orientation médicale.",
+    "snapshot": {
+      "title": "Proposer à tous un compagnon médical utilisant l’intelligence artificielle",
+      "description": "L’outil proposé par Gabriel Attal aiderait au suivi médical et rappellerait les échéances de dépistage. Il servirait aussi d’appui aux professionnels de santé, qui conserveraient leur rôle. Au débat du 4 décembre, il demande un assistant français ou européen, avec maîtrise de la destination des données et orientation vers le médecin approprié.",
+      "sourceRefs": [
+        {
+          "sourceId": "attal-campagne-unicancer-20261124",
+          "locator": "« Mettre l’intelligence artificielle au service des patients et des soignants », paragraphe sur le compagnon médical.",
+          "fragment": ":~:text=rappeler%20les%20%C3%A9ch%C3%A9ances%20de%20d%C3%A9pistage"
+        },
+        {
+          "sourceId": "bfmtv-debat-ia-20261204-5906s",
+          "locator": "1:38:26 à 1:38:56 · Assistant médical européen, maîtrise de la destination des données et orientation vers le médecin approprié."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Intervention devant Unicancer · 24 novembre 2026",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "checked": "2026-12-06"
+    }
+  },
+  {
+    "id": "attal-compagnon-educatif-ia-souverain-v1",
+    "measureId": "attal-compagnon-educatif-ia-souverain",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-06",
+    "recordedAt": "2026-12-06T11:33:53+01:00",
+    "summary": "Première fiche issue de l’intervention horodatée au débat BFMTV.",
+    "snapshot": {
+      "title": "Proposer un compagnon éducatif d’IA souverain",
+      "description": "Gabriel Attal propose de donner aux jeunes et aux enseignants accès à un compagnon éducatif fondé sur une IA souveraine. Il compte s’appuyer sur la commande publique pour obtenir cet outil.",
+      "beneficiaries": "Jeunes et enseignants en France.",
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "bfmtv-debat-ia-20261204-5938s",
+          "locator": "1:38:58 à 1:39:13 · Compagnon éducatif destiné aux jeunes et aux enseignants, avec recours à la commande publique.",
+          "fields": ["beneficiaries"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Présidentielle 2027 · débat BFMTV du 4 décembre 2026",
+      "checked": "2026-12-06"
+    }
+  },
+  {
+    "id": "melenchon-livre-creer-ecoregions-pour-planification-v2",
+    "measureId": "melenchon-livre-creer-ecoregions-pour-planification",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-06",
+    "recordedAt": "2026-12-06T11:33:53+01:00",
+    "summary": "Ajout du passage du meeting du Havre qui réaffirme la proposition écrite.",
+    "snapshot": {
+      "title": "Remplacer les régions actuelles par des écorégions",
+      "description": "Le programme prévoit de redessiner les régions en fonction des bassins versants, des façades maritimes ou des massifs. Ces collectivités mettraient en œuvre la planification écologique et protégeraient l’eau, l’air et les sols.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lfi-droit-logement-2027",
+          "locator": "L’organisation de l’État au service de la planification écologique · Passage sur créer des éco-régions.",
+          "fragment": ":~:text=Cr%C3%A9er%20des%20%C3%A9co%2Dr%C3%A9gions"
+        },
+        {
+          "sourceId": "melenchon-meeting-havre-ecoregions-20261205",
+          "locator": "1:29:23 à 1:29:57 · Jean-Luc Mélenchon réaffirme qu’il veut construire la planification écologique à partir d’écorégions."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "L’Avenir en commun · programme de la Nouvelle France",
+      "checked": "2026-12-06"
+    }
+  },
+  {
+    "id": "melenchon-education-1-v3",
+    "measureId": "melenchon-education-1",
+    "number": 3,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-06",
+    "recordedAt": "2026-12-06T11:33:53+01:00",
+    "summary": "Ajout du passage du meeting du Havre qui associe l’alimentation bio à la gratuité de la cantine.",
+    "snapshot": {
+      "title": "Étendre la gratuité de l’éducation publique aux frais scolaires et périscolaires",
+      "description": "Le programme inclut dans la gratuité de l’éducation publique la cantine, le transport, les activités périscolaires, les manuels et les fournitures.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lfi-school",
+          "locator": "Chapitre 2, « Reconstruire une école globale pour l’égalité et l’émancipation », mesure clé",
+          "fragment": ":~:text=Assurer%20la%20gratuit%C3%A9%20r%C3%A9elle%20de%20l%E2%80%99%C3%A9ducation%20publique"
+        },
+        {
+          "sourceId": "melenchon-meeting-havre-cantines-20261205",
+          "locator": "1:30:26 à 1:30:59 · Jean-Luc Mélenchon associe la gratuité de la cantine à des repas bio et à un débouché pour les producteurs."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "L’Avenir en commun 2027",
+      "checked": "2026-12-06"
+    }
   }
 ]

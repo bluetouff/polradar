@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked": "2026-11-25",
+  "checked": "2026-12-06",
   "cities": [
     {
       "id": "paris",
@@ -545,9 +545,10 @@
       "city": "le-havre",
       "title": "Meeting de campagne",
       "venue": "Docks Océane, quai Frissard, Le Havre",
-      "note": "",
-      "source": "agenda-melenchon-havre",
-      "status": "annonce"
+      "note": "Horaire annoncé par la campagne. Replay intégral disponible.",
+      "source": "melenchon-meeting-havre-integral-20261205",
+      "status": "tenu",
+      "additionalSources": ["agenda-melenchon-havre"]
     },
     {
       "id": "glucksmann-paris-1206",
