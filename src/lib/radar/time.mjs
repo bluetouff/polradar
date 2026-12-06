@@ -13,6 +13,17 @@ export function radarCutoff(now) {
   return shiftDay(clock.format(now), -1);
 }
 
+/** @param {{date:string, dateKind:'publication'|'evenement'|'mise-a-jour', eventDate?:string}} row */
+export function chronologyDates({ date, dateKind, eventDate }) {
+  return {
+    date,
+    dateKind,
+    publicationDate: dateKind === 'publication' ? date : null,
+    eventDate: eventDate ?? (dateKind === 'evenement' ? date : null),
+    updatedDate: dateKind === 'mise-a-jour' ? date : null,
+  };
+}
+
 /** @param {{start:string, end:string} | null} event @param {{start:string, end:string}} fieldwork */
 export function temporalRelation(event, fieldwork) {
   if (!event || !event.start || !event.end || event.end < event.start)

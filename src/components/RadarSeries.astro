@@ -404,8 +404,8 @@ const initial = historical
           ? 'Toutes les configurations'
           : 'Toutes les configurations par candidat'}
       </summary>
-      {groups.map(({ label, items }) => (
-        <details open={historical}>
+      {groups.map(({ id, label, items }) => (
+        <details open={historical} data-radar-option-group={id}>
           <summary>{label}</summary>
           <ul>
             {items.map((item) => (

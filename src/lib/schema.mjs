@@ -190,6 +190,7 @@ export const pollSchema = z.object({
     confidence: z.number().positive().max(100).nullable(),
   }),
   scenario: text,
+  radarTitle: z.string().trim().min(1).max(200).optional(),
   noticeSource: idSchema,
   resultSource: idSchema.optional(),
   resultPage: z.number().int().positive().optional(),

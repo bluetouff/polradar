@@ -51,6 +51,28 @@ const context = z.strictObject({
     )
     .max(3),
 });
+const archivePreview = z.strictObject({
+  reviewedThrough: dateSchema.nullable(),
+  priorities: z
+    .strictObject({
+      institute: z.string().min(1).max(100),
+      commissioner: z.string().min(1).max(100),
+      question: z.string().min(1).max(450),
+      base: z.string().min(1).max(320),
+      optionsAllowed: z.number().int().positive(),
+      source: publicUrlSchema,
+      notice: publicUrlSchema,
+      options: z
+        .array(
+          z.strictObject({
+            label: z.string().min(1).max(100),
+            percentage: z.number().min(0).max(100).nullable(),
+          }),
+        )
+        .max(40),
+    })
+    .nullable(),
+});
 export const archiveEntry = z
   .strictObject({
     id: revisionSchema,
@@ -63,6 +85,7 @@ export const archiveEntry = z
     counts,
     context: context.optional(),
     withdrawal: withdrawal.optional(),
+    preview: archivePreview.optional(),
   })
   .refine(
     ({ id, sourceCommit, observedAt, publishedAt }) =>
@@ -128,7 +151,7 @@ export function archiveRegister(entries, withdrawals = withdrawalRows) {
   return entries.map((entry) => {
     const notice = byId.get(entry.id) ?? entry.withdrawal;
     return notice
-      ? { ...entry, context: undefined, withdrawal: notice }
+      ? { ...entry, context: undefined, preview: undefined, withdrawal: notice }
       : entry;
   });
 }
@@ -137,6 +160,35 @@ export const archiveData = (sha) =>
   'https://github.com/bluetouff/polradar/releases/download/site-' +
   revisionSchema.parse(sha) +
   '/radar-v1.json';
+
+export function projectArchive(entry, dataset) {
+  if (
+    dataset.version !== 1 ||
+    dataset.sourceCommit !== entry.sourceCommit ||
+    dataset.asOf !== entry.asOf ||
+    dataset.methodVersion !== entry.methodVersion
+  )
+    throw Error('Le JSON figé ne correspond pas au registre Radar');
+  const survey = dataset.priorities?.survey;
+  return archivePreview.parse({
+    reviewedThrough: dataset.methodologyReviewedThrough ?? null,
+    priorities: survey
+      ? {
+          institute: survey.institute,
+          commissioner: survey.commissioner,
+          question: survey.question,
+          base: survey.base,
+          optionsAllowed: survey.optionsAllowed,
+          source: survey.source,
+          notice: survey.notice,
+          options: survey.options.map(({ label, percentage }) => ({
+            label,
+            percentage,
+          })),
+        }
+      : null,
+  });
+}
 
 export function verifiedEdition(entries, publication, sha256, observedAt) {
   const previous = editionRegister.parse(publication);

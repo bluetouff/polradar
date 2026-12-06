@@ -304,7 +304,7 @@ test('les séries et la frise conservent leurs observations, dates et sources', 
 
   await page.goto('/radar/#chronologie');
   const survey = page.getByLabel('Enquête de référence');
-  const eventControl = page.getByLabel('Événement', { exact: true });
+  const eventControl = page.getByLabel('Repère de campagne', { exact: true });
   const terrain = data.chronology.terrains[1];
   const event = data.chronology.events.find(
     (row: { dateKind: string }) => row.dateKind !== 'mise-a-jour',

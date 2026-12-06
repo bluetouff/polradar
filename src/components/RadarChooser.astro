@@ -15,7 +15,8 @@ const { groupLabel, itemLabel, groups, scope, selectedId, fixedGroup } =
   Astro.props;
 const selectedGroup = groups.find(({ items }) =>
   items.some(({ id }) => id === selectedId),
-)?.id;
+);
+const selectedItem = selectedGroup?.items.find(({ id }) => id === selectedId);
 ---
 
 {groups.length > 0 && (
@@ -28,7 +29,7 @@ const selectedGroup = groups.find(({ items }) =>
         <label for={scope + '-group'}>{groupLabel}</label>
         <select id={scope + '-group'} disabled>
           {groups.map(({ id, label }) => (
-            <option value={id} selected={id === selectedGroup}>
+            <option value={id} selected={id === selectedGroup?.id}>
               {label}
             </option>
           ))}
@@ -37,15 +38,9 @@ const selectedGroup = groups.find(({ items }) =>
       <div>
         <label for={scope + '-selection'}>{itemLabel}</label>
         <select id={scope + '-selection'} disabled>
-          {groups.map(({ id, label, items }) => (
-            <optgroup label={label} data-group={id}>
-              {items.map(({ id: value, label }) => (
-                <option value={value} selected={value === selectedId}>
-                  {label}
-                </option>
-              ))}
-            </optgroup>
-          ))}
+          {selectedItem && (
+            <option value={selectedItem.id}>{selectedItem.label}</option>
+          )}
         </select>
       </div>
     </div>
@@ -69,14 +64,22 @@ const selectedGroup = groups.find(({ items }) =>
     );
     if (!group || !select || !panels) continue;
 
+    const catalogue = document.getElementById(
+      chooser.dataset.radarChooser + '-catalogue',
+    );
+    if (!catalogue) continue;
+    // The accessible catalogue already carries every label and destination.
     const groups = new Map(
-      Array.from(select.querySelectorAll('optgroup'), (optgroup) => [
-        optgroup.dataset.group!,
-        [...optgroup.children].filter(
-          (item): item is HTMLOptionElement =>
-            item instanceof HTMLOptionElement,
-        ),
-      ]),
+      Array.from(
+        catalogue.querySelectorAll<HTMLElement>('[data-radar-option-group]'),
+        (entry) => [
+          entry.dataset.radarOptionGroup!,
+          Array.from(
+            entry.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'),
+            (link) => new Option(link.textContent!.trim(), link.hash.slice(1)),
+          ),
+        ],
+      ),
     );
     const parents = new Map(
       [...groups].flatMap(([id, options]) =>

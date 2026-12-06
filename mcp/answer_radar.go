@@ -31,6 +31,10 @@ func radarRows(r record, key string) []record {
 }
 
 func radarRoute(text string) string {
+	if answerHas(text, "chronos") || answerHas(text, "chronologie", "frise") &&
+		answerHas(text, "campagne", "meeting", "reunion publique") {
+		return "chronologie"
+	}
 	if !answerHas(text, "radar") && !(answerHas(text, "sondage", "sondages") &&
 		answerHas(text, "variation mediane des mesures comparables", "dispersion entre instituts a perimetre constant",
 			"deux configurations dans la meme enquete", "deux hypotheses dans la meme enquete")) {
@@ -39,8 +43,6 @@ func radarRoute(text string) string {
 	switch {
 	case answerHas(text, "probabilite de victoire", "predire", "prediction", "quel candidat va gagner"):
 		return "prediction"
-	case answerHas(text, "archives", "archive", "edition historique", "publication attestee", "rejouer"):
-		return "archives"
 	case answerHas(text, "preoccupation", "preoccupations", "priorite", "priorites"):
 		return "preoccupations-programmes"
 	case answerHas(text, "parole", "antenne", "medias", "arcom"):
@@ -55,6 +57,8 @@ func radarRoute(text string) string {
 		return "dispersion"
 	case answerHas(text, "variation", "variations", "mediane", "momentum"):
 		return "variation"
+	case answerHas(text, "archives", "archive", "edition historique", "publication attestee", "rejouer"):
+		return "archives"
 	default:
 		return "edition"
 	}
@@ -62,7 +66,7 @@ func radarRoute(text string) string {
 
 var radarPairNumbers = regexp.MustCompile(`\b(configurations|scenarios|hypotheses|pages) ([0-9]{1,2}) (?:et|a) ([0-9]{1,2})\b`)
 
-func radarPairMatches(row record, text string, dates []string) bool {
+func radarPairMatches(row record, text string, date string) bool {
 	if !strings.HasPrefix(row.str("id"), "paire-") {
 		return false
 	}
@@ -70,7 +74,7 @@ func radarPairMatches(row record, text string, dates []string) bool {
 	if !answerHas(text, institute) && !(strings.HasPrefix(institute, "ifop") && answerHas(text, "ifop")) {
 		return false
 	}
-	if len(dates) > 0 && !slices.Contains(dates, row.str("published")) {
+	if date != "" && date != row.str("published") {
 		return false
 	}
 	if numbers := radarPairNumbers.FindStringSubmatch(text); len(numbers) == 4 {
@@ -108,75 +112,41 @@ func radarAddFact(item *answerItem, row record, field, label, unit, sourceID str
 	}
 }
 
-func radarArchived(rows []record, day string) record {
-	zone, err := answerAsOfParis()
-	if err != nil {
-		return nil
+func radarArchivedPriorityFacts(item *answerItem, survey record, text string) bool {
+	ref := answerDocumentURL(survey.str("source"))
+	institute, commissioner := survey.str("institute"), survey.str("commissioner")
+	if ref == "" || institute == "" || commissioner == "" {
+		return false
 	}
-	date, err := time.ParseInLocation(time.DateOnly, day, zone)
-	if err != nil {
-		return nil
+	id := item.ID + "-enquete"
+	for _, option := range radarRows(survey, "options") {
+		label := option.str("label")
+		if answerHas(text, normalize(label)) {
+			radarAddFact(item, option, "percentage", label, "%", id)
+		}
 	}
-	return radarArchiveAt(rows, date.AddDate(0, 0, 1).Add(-time.Nanosecond), zone)
+	if len(item.Facts) == 0 {
+		return false
+	}
+	for i := range item.Facts {
+		item.Facts[i].Basis = survey.str("base")
+		if allowed := radarNumber(survey, "optionsAllowed"); allowed != "" {
+			item.Facts[i].Condition = allowed + " réponses possibles au maximum"
+		}
+	}
+	item.Summary += " " + survey.str("question") + " " + survey.str("base")
+	item.addSource(answerSource{
+		ID: id, Document: institute + " pour " + commissioner, URL: ref, Passage: "Question et résultats",
+	})
+	return true
 }
 
-func radarArchiveAt(rows []record, cutoff time.Time, zone *time.Location) record {
-	var selected record
-	latest := time.Time{}
-	day := cutoff.In(zone).Format(time.DateOnly)
-	for _, row := range rows {
-		if status := row.str("status"); status != "edition-verifiee" && status != "edition-retiree" {
-			continue
-		}
-		when := row.str("publishedAt")
-		if when == "" {
-			when = row.str("observedAt")
-		}
-		t, err := time.Parse(time.RFC3339Nano, when)
-		if err == nil && row.str("asOf") <= day && !t.After(cutoff) && t.After(latest) {
-			selected, latest = row, t
-		}
-	}
-	return selected
-}
-
-var (
-	radarCutoffMarker = regexp.MustCompile(`\b(au|en date du|a la date du|jusqu au|avant le) (` + answerAsOfCalendar + `)\b`)
-	radarInstant      = regexp.MustCompile(`\b[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,9})?(?:Z|[+-][0-9]{2}:[0-9]{2})\b`)
-)
-
-func radarRequestedCutoff(question, text, route string, zone *time.Location) (time.Time, string, bool) {
-	if raw := radarInstant.FindString(question); raw != "" {
-		stamp, err := time.Parse(time.RFC3339Nano, raw)
-		if err == nil {
-			return stamp, raw, true
-		}
-		return time.Time{}, "", true
-	}
-	marker := radarCutoffMarker.FindStringSubmatch(text)
-	dates := answerDates(question)
-	if len(marker) > 0 {
-		var ok bool
-		dates, ok = historyDates(marker[2])
-		if !ok {
-			return time.Time{}, "", true
-		}
-	} else if route == "paire" &&
-		!answerHas(text, "etait disponible", "etaient disponibles", "a l epoque", "affichait", "connues", "connus") {
-		// In a comparison question, an unqualified day locates the survey.
-		return time.Time{}, "", false
-	}
-	if len(dates) != 1 {
-		return time.Time{}, "", len(dates) > 1 || answerAsOfDate.MatchString(text)
-	}
-	day, err := time.ParseInLocation(time.DateOnly, dates[0], zone)
-	if err != nil {
-		return time.Time{}, "", true
-	}
-	if len(marker) > 0 && marker[1] == "avant le" {
-		return day.Add(-time.Nanosecond), "avant le " + dates[0], true
-	}
-	return day.AddDate(0, 0, 1).Add(-time.Nanosecond), dates[0], true
+func radarNoSurveyAtDate(answer documentaryAnswer, date string) documentaryAnswer {
+	answer.describe("sans-resultat", "enquete_date_indisponible", "Aucune enquête publiée à cette date ne correspond à la demande dans le Radar.")
+	answer.Coverage.Scope = "Date de publication de l’enquête · " + date
+	answer.Coverage.URL = site + "/radar/"
+	answer.citeAbsence("registre", answer.Explanation, answer.Coverage.URL)
+	return answer
 }
 
 func radarPublication(data *publishedCollection, id string) record {
@@ -194,7 +164,8 @@ func radarPublication(data *publishedCollection, id string) record {
 
 func (c *snapshot) answerRadar(args answerArgs, text string, people []candidate) (documentaryAnswer, bool, error) {
 	route := radarRoute(text)
-	if route == "" || c.contract.major("radar") != dataMajor || args.Constraints != nil {
+	if route == "" || c.contract.major("radar") != dataMajor ||
+		args.Constraints != nil && (args.Constraints.hasFilters() || args.Constraints.Edition != "") {
 		return documentaryAnswer{}, false, nil
 	}
 	answer := newDocumentaryAnswer("radar")
@@ -214,24 +185,30 @@ func (c *snapshot) answerRadar(args answerArgs, text string, people []candidate)
 	if zoneErr != nil {
 		return answer, true, zoneErr
 	}
-	limit, label, historic := radarRequestedCutoff(args.Question, text, route, zone)
-	if historic {
-		const register = site + "/radar/editions/"
-		if limit.IsZero() {
-			answer.describe("ambigu", "date_a_preciser", "Indiquez une date complète pour choisir l’édition qui était disponible.")
-			answer.Coverage.URL = register
-			answer.Links = []answerLink{{"Registre des archives vérifiées", register}}
-			return answer, true, nil
-		}
-		row = radarArchiveAt(data.rows, limit, zone)
+	date := radarRequestedDate(args.Question, route, zone, time.Now())
+	historic := date.kind == radarArchiveDate
+	surveyDate := ""
+	const register = site + "/radar/editions/"
+	switch date.kind {
+	case radarUnclearDate:
+		answer.describe("ambigu", "date_a_preciser", "Indiquez une seule date complète, ou un instant avec son fuseau horaire.")
+	case radarFutureDate:
+		answer.describe("sans-resultat", "date_future", "La date demandée est future. Le registre ne peut pas attester les éditions à venir.")
+		answer.Coverage.Scope = "Éditions attestées · " + date.label
+	case radarArchiveDate:
+		row = radarArchiveAt(data.rows, date.cutoff, zone)
 		if row == nil {
 			answer.describe("sans-resultat", "archive_indisponible", "Aucune édition du Radar dont la publication est attestée à cette date.")
-			answer.Coverage.Scope = "Éditions attestées · " + label
-			answer.Coverage.URL = register
-			answer.Links = []answerLink{{"Registre des archives vérifiées", register}}
+			answer.Coverage.Scope = "Éditions attestées · " + date.label
 			answer.citeAbsence("registre", answer.Explanation, register)
-			return answer, true, nil
 		}
+	case radarSurveyDate:
+		surveyDate = date.label
+	}
+	if date.kind == radarUnclearDate || date.kind == radarFutureDate || historic && row == nil {
+		answer.Coverage.URL = register
+		answer.Links = []answerLink{{"Registre des archives vérifiées", register}}
+		return answer, true, nil
 	}
 	if row == nil {
 		for _, id := range answerID.FindAllString(strings.ToLower(args.Question), -1) {
@@ -246,7 +223,7 @@ func (c *snapshot) answerRadar(args answerArgs, text string, people []candidate)
 			var match []record
 			for _, entry := range data.rows {
 				if route == "paire" {
-					if radarPairMatches(entry, text, answerDates(args.Question)) {
+					if radarPairMatches(entry, text, surveyDate) {
 						match = append(match, entry)
 					}
 				} else if len(people) == 1 && entry.str("candidateId") == people[0].ID {
@@ -257,6 +234,9 @@ func (c *snapshot) answerRadar(args answerArgs, text string, people []candidate)
 					}
 					match = append(match, entry)
 				}
+			}
+			if len(match) == 0 && surveyDate != "" {
+				return radarNoSurveyAtDate(answer, surveyDate), true, nil
 			}
 			if len(match) != 1 {
 				answer.describe("ambigu", "configuration_a_preciser", "Indiquez la personne et la configuration pour les variations ou la dispersion. Pour deux hypothèses, choisissez une paire dans la liste du Radar.")
@@ -275,6 +255,10 @@ func (c *snapshot) answerRadar(args answerArgs, text string, people []candidate)
 		return answer, true, nil
 	}
 	id, href := row.str("id"), row.str("url")
+	if surveyDate != "" && ((route == "paire" && row.str("published") != surveyDate) ||
+		(route == "preoccupations-programmes" && radarObject(row, "survey").str("published") != surveyDate)) {
+		return radarNoSurveyAtDate(answer, surveyDate), true, nil
+	}
 	if !strings.HasPrefix(href, "/radar/") {
 		return answer, true, invalidCorpus
 	}
@@ -291,8 +275,13 @@ func (c *snapshot) answerRadar(args answerArgs, text string, people []candidate)
 	item.addSource(answerSource{ID: id, Document: item.Title, URL: item.URL, Passage: "Résultat, périmètre et méthode du Radar"})
 	answer.Coverage.URL = item.URL
 	answer.Links = []answerLink{{"Consulter la série et ses preuves", item.URL}, {"Méthode du Radar", site + "/radar/#methode"}}
+	if historic {
+		answer.Coverage.Scope = "Édition historiquement disponible · " + date.label
+		answer.Links = []answerLink{{"Consulter l’édition archivée et sa méthode", item.URL}}
+	}
 	radarSources(&item, row)
 
+	frozenDetail := false
 	switch {
 	case strings.HasPrefix(id, "serie-"):
 		section := radarObject(row, route)
@@ -342,7 +331,7 @@ func (c *snapshot) answerRadar(args answerArgs, text string, people []candidate)
 	case id == "preoccupations-programmes":
 		survey := radarObject(row, "survey")
 		item.Summary = survey.str("question") + " " + survey.str("base")
-		item.addSource(answerSource{ID: id + "-enquete", Document: "Élabe pour BFMTV", URL: survey.str("source"), Passage: "Question et résultats, page 7"})
+		item.addSource(answerSource{ID: id + "-enquete", Document: "Élabe pour BFMTV", URL: survey.str("source"), Passage: "Question et résultats, page 7", Publication: survey.str("published")})
 		for _, option := range radarRows(survey, "options") {
 			name := normalize(option.str("label"))
 			if answerHas(text, name) {
@@ -358,6 +347,9 @@ func (c *snapshot) answerRadar(args answerArgs, text string, people []candidate)
 			answer.Links = append(answer.Links, answerLink{"Registre électoral officiel de l’Arcom", row.str("source")})
 		}
 	case id == "chronologie":
+		if answerRadarChronology(&answer, row, args.Question, text, people) {
+			return answer, true, nil
+		}
 		item.Summary = "Les intervalles de terrain et les dates de publication sont conservés sans inférence causale."
 		terrains := radarRows(row, "terrains")
 		for _, terrain := range terrains[:min(3, len(terrains))] {
@@ -368,17 +360,20 @@ func (c *snapshot) answerRadar(args answerArgs, text string, people []candidate)
 		item.Summary = "Le registre rapproche des versions datées et donne les pièces originales."
 		answer.Links = append(answer.Links, answerLink{"Voir les versions côte à côte", site + "/evolution/"})
 	default:
-		counts := radarObject(row, "counts")
-		radarAddFact(&item, counts, "surveys", "Enquêtes distinctes", "", id)
-		radarAddFact(&item, counts, "observations", "Scénarios relus admissibles", "", id)
-		radarAddFact(&item, counts, "institutes", "Instituts", "", id)
 		item.Summary = "Données arrêtées au " + row.str("asOf") + ". Méthode " + row.str("methodVersion") + "."
 		if historic {
-			stamp := row.str("publishedAt")
-			if stamp == "" {
-				stamp = row.str("observedAt")
+			item.Summary += " Disponibilité attestée le " + radarAvailability(row).UTC().Format(time.RFC3339Nano) +
+				". Révision " + row.str("sourceCommit") + "."
+			if route == "preoccupations-programmes" {
+				preview := radarObject(row, "preview")
+				frozenDetail = radarArchivedPriorityFacts(&item, radarObject(preview, "priorities"), text)
 			}
-			item.Summary += " Disponibilité attestée le " + stamp + ". Révision " + row.str("sourceCommit") + "."
+		}
+		if !frozenDetail {
+			counts := radarObject(row, "counts")
+			radarAddFact(&item, counts, "surveys", "Enquêtes distinctes", "", id)
+			radarAddFact(&item, counts, "observations", "Scénarios relus admissibles", "", id)
+			radarAddFact(&item, counts, "institutes", "Instituts", "", id)
 		}
 		if export := row.str("export"); strings.HasPrefix(export, "https://github.com/bluetouff/polradar/releases/download/site-") {
 			answer.Links = append(answer.Links, answerLink{"Données de l’édition retenue", export})
@@ -386,7 +381,7 @@ func (c *snapshot) answerRadar(args answerArgs, text string, people []candidate)
 	}
 	answer.Results = append(answer.Results, item)
 	answer.finish(1, "Le résultat, la méthode et les liens gardent la révision de référence.")
-	if historic && route != "archives" && route != "edition" {
+	if historic && !frozenDetail && route != "archives" && route != "edition" {
 		answer.describe("partiel", "detail_dans_edition_figee", "Le registre identifie l’édition disponible à cette date. Consultez ses données figées pour le détail demandé.")
 	}
 	if item.Status == "donnees-insuffisantes" || item.Status == "non-publie-dans-le-registre" || item.Status == "archive-indisponible" {

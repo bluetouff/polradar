@@ -30,6 +30,7 @@ import { sourceCommit } from '../../scripts/release-revision.mjs';
 import { legislativeVotes } from './votes-data';
 import { chambers } from './legislative-votes.mjs';
 import { studioCard } from './studio-card';
+import type { RadarComparison } from './studio-radar-card';
 import {
   studioBarsGraphic,
   studioBudgetGraphic,
@@ -109,6 +110,7 @@ interface Item {
   columns: string[];
   rows: Cell[][];
   generated?: boolean;
+  radarComparison?: RadarComparison;
 }
 const items: Item[] = [];
 function publish(
@@ -119,6 +121,7 @@ function publish(
   columns: string[],
   rows: Cell[][],
   live?: string,
+  radarComparison?: RadarComparison,
 ) {
   const id = family + '-' + key;
   if (!/^[a-z0-9][a-z0-9-]+$/.test(id) || items.some((i) => i.id === id))
@@ -132,6 +135,7 @@ function publish(
     rows,
     live: live ?? '/graphiques/studio/' + id + '.svg',
     generated: !live,
+    radarComparison,
   });
 }
 
@@ -610,11 +614,64 @@ const radarNumber = new Intl.NumberFormat('fr-FR', {
   maximumFractionDigits: 2,
 });
 const radarScale = comparisonScale(radarPairs);
+const radarDay = new Intl.DateTimeFormat('fr-FR', {
+  timeZone: 'Europe/Paris',
+  day: 'numeric',
+  month: 'numeric',
+  year: 'numeric',
+});
 function publishRadarPair(radarPair: (typeof radarPairs)[number], key: string) {
   const title = 'Deux hypothèses · ' + radarPair.institute;
   const a = radarEvidence(radarPair.aId);
   const b = radarEvidence(radarPair.bId);
   const results = orderedPairRows(radarPair.results);
+  const comparison = {
+    a: 'A (' + radarPair.aNumber + ') · ' + a.title,
+    b: 'B (' + radarPair.bNumber + ') · ' + b.title,
+    max: radarScale,
+  };
+  const round = a.round === 'premier' ? 'Premier tour' : 'Second tour';
+  const scenario = (title: string) =>
+    title.startsWith(round + ' · ') ? title.slice(round.length + 3) : title;
+  const base = (value: number | null | undefined) =>
+    value == null ? 'non renseignée' : radarNumber.format(value);
+  const scope =
+    (a.round === 'premier' ? '1er tour' : '2d tour') +
+    ' · terrain clos ' +
+    radarDay.format(new Date(a.end + 'T12:00:00Z')) +
+    ' · bases utiles A ' +
+    base(a.usefulSample) +
+    ' / B ' +
+    base(b.usefulSample);
+  const population =
+    a.population === b.population
+      ? a.population
+      : 'A : ' + a.population + ' · B : ' + b.population;
+  const source =
+    'Source · ' +
+    a.institute +
+    ' pour ' +
+    a.commissioner +
+    ' · A p. ' +
+    a.result.page +
+    ' / B p. ' +
+    b.result.page;
+  const references = [
+    { label: 'Protocole · ' + radarPair.institute, url: radarPair.protocolUrl },
+    { label: 'Source A · p. ' + a.result.page, url: a.result.url },
+    { label: 'Source B · p. ' + b.result.page, url: b.result.url },
+  ];
+  for (const [label, { notice }] of [
+    ['A', a],
+    ['B', b],
+  ] as const) {
+    if (!references.some(({ url }) => url === notice.url)) {
+      references.push({
+        label: 'Notice ' + label + ' · p. ' + notice.page,
+        url: notice.url,
+      });
+    }
+  }
   publish(
     'radar',
     key,
@@ -642,11 +699,7 @@ function publishRadarPair(radarPair: (typeof radarPairs)[number], key: string) {
           (row.delta === null ? 'indisponible' : points(row.delta)),
         pair: row,
       })),
-      comparison: {
-        a: 'A (' + radarPair.aNumber + ') · ' + a.title,
-        b: 'B (' + radarPair.bNumber + ') · ' + b.title,
-        max: radarScale,
-      },
+      comparison,
       note:
         a.institute +
         ' pour ' +
@@ -658,14 +711,7 @@ function publishRadarPair(radarPair: (typeof radarPairs)[number], key: string) {
         ', B : ' +
         (b.usefulSample ?? 'inconnue') +
         '. Écart B − A en points de pourcentage.',
-      sources: [
-        {
-          label: 'Protocole · ' + radarPair.institute,
-          url: radarPair.protocolUrl,
-        },
-        { label: 'Source A · p. ' + a.result.page, url: a.result.url },
-        { label: 'Source B · p. ' + b.result.page, url: b.result.url },
-      ],
+      sources: references,
       page: '/radar/#' + radarPair.id,
     }),
     [
@@ -700,6 +746,17 @@ function publishRadarPair(radarPair: (typeof radarPairs)[number], key: string) {
       row.aBelow,
       row.bBelow,
     ]),
+    undefined,
+    {
+      title,
+      a: 'A (' + radarPair.aNumber + ') · ' + scenario(a.title),
+      b: 'B (' + radarPair.bNumber + ') · ' + scenario(b.title),
+      scale: radarScale,
+      scope,
+      population,
+      source,
+      rows: results,
+    },
   );
 }
 for (const pair of radarPairs) publishRadarPair(pair, pair.id);

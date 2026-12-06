@@ -1,7 +1,7 @@
 .studio-title {
   border-radius: 1rem;
   background: linear-gradient(110deg, #112a3a, #174851 76%, #21616b);
-  padding: clamp(1.2rem, 3vw, 2.3rem);
+  padding: clamp(0.75rem, 1.6vw, 1.1rem);
   color: #f2fbfc;
   display: flex;
   gap: 1.15rem;
@@ -14,14 +14,9 @@
   margin: 0;
 }
 .studio-title h1 {
-  font-size: clamp(1.7rem, 3vw, 2.6rem);
+  font-size: clamp(1.5rem, 2vw, 1.75rem);
   font-weight: 550;
   letter-spacing: -0.025em;
-}
-.studio-title p {
-  margin: 0.35rem 0 0;
-  color: #c1dce0;
-  max-width: 56ch;
 }
 .studio-title > a {
   margin-left: auto;
@@ -45,16 +40,17 @@
   flex: none;
 }
 .studio-mark {
-  width: 3rem;
-  height: 3rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
   border: 1px solid #49818a;
   display: grid;
   place-items: center;
   border-radius: 0.65rem;
 }
 .studio-mark .icon {
-  width: 1.7rem;
-  height: 1.7rem;
+  width: 1.3rem;
+  height: 1.3rem;
   color: #9ed8da;
 }
 .studio-desk {
@@ -203,6 +199,9 @@
   max-height: 36rem;
   object-fit: contain;
 }
+.studio-proof[aria-busy='true'] figure img {
+  visibility: hidden;
+}
 .studio-proof[data-radar-pair] figure img {
   width: min(100%, 28rem);
   max-height: none;
@@ -211,6 +210,70 @@
   .studio-proof[data-radar-pair] figure {
     padding-inline: 0;
   }
+}
+.studio-card-controls,
+.studio-enlarge {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.45rem clamp(0.75rem, 2vw, 1.55rem);
+}
+.studio-card-controls select,
+.studio-enlarge button,
+.studio-zoom button {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid #93b2b7;
+  border-radius: 0.35rem;
+  color: #173543;
+  background: #f9fcfc;
+  font: inherit;
+}
+.studio-enlarge button,
+.studio-zoom button {
+  cursor: pointer;
+}
+.studio-desk
+  :is(button, select, summary, a, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #126376;
+  outline-offset: 3px;
+}
+.studio-zoom {
+  width: min(60rem, calc(100% - 1rem));
+  max-height: calc(100% - 1rem);
+  margin: auto;
+  padding: 0.75rem;
+  border: 1px solid #93b2b7;
+  border-radius: 0.6rem;
+  background: #f9fcfc;
+  color: #173543;
+}
+.studio-zoom::backdrop {
+  background: rgb(17 42 58 / 72%);
+}
+.studio-zoom header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.6rem;
+}
+.studio-zoom h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.studio-zoom-scroll {
+  overflow: auto;
+  max-height: 72dvh;
+}
+.studio-zoom-scroll img {
+  display: block;
+  width: max(100%, 28rem);
+  max-width: none;
+  height: auto;
 }
 .studio-save {
   display: flex;
@@ -294,8 +357,7 @@
     flex-wrap: wrap;
   }
   .studio-title > div {
-    flex: 1;
-    min-width: 9rem;
+    flex: 1 1 10rem;
   }
   .studio-title > a {
     margin-left: 0;

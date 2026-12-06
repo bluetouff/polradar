@@ -44,11 +44,24 @@ const network = {
   downloadThroughput: 200_000,
   uploadThroughput: 90_000,
 };
+const markerResponse = await fetch(new URL('/build.json', origin), {
+  redirect: 'error',
+  signal: AbortSignal.timeout(5000),
+});
+if (!markerResponse.ok) throw Error('Révision du site local indisponible');
+const { sourceCommit, builtAt } = await markerResponse.json();
+if (
+  !/^[a-f0-9]{40}$/.test(sourceCommit) ||
+  !Number.isFinite(Date.parse(builtAt))
+)
+  throw Error('Marqueur de construction invalide');
 const budgetRegressions = [];
 const browser = await chromium.launch();
 try {
   console.log(
     JSON.stringify({
+      sourceCommit,
+      builtAt,
       environnement: {
         node: process.version,
         navigateur: browser.version(),
