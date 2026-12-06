@@ -7,6 +7,9 @@ export const getStaticPaths = (() =>
   economy.map(({ id }) => ({ params: { id } }))) satisfies GetStaticPaths;
 
 export const GET: APIRoute = ({ params }) =>
-  new Response(creditStudioGraphic(economyGraphic(economy, params.id)).svg, {
-    headers: { 'Content-Type': 'image/svg+xml; charset=utf-8' },
-  });
+  new Response(
+    creditStudioGraphic(economyGraphic(economy, params.id), 'economie').svg,
+    {
+      headers: { 'Content-Type': 'image/svg+xml; charset=utf-8' },
+    },
+  );

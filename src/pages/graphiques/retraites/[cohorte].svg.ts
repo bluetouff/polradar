@@ -13,14 +13,17 @@ export const getStaticPaths = (() =>
   }))) satisfies GetStaticPaths;
 export const GET: APIRoute = ({ props }) => {
   const card = retirementCard(comparison, props.cohort, dataset);
-  const graphic = creditStudioGraphic({
-    ...card,
-    width: 480,
-    title: 'Retraites · génération ' + props.cohort.label,
-    alt: card.summary,
-    dateLabel: card.date,
-    sources: retirementSources(comparison.legalSources, card.programmes),
-  });
+  const graphic = creditStudioGraphic(
+    {
+      ...card,
+      width: 480,
+      title: 'Retraites · génération ' + props.cohort.label,
+      alt: card.summary,
+      dateLabel: card.date,
+      sources: retirementSources(comparison.legalSources, card.programmes),
+    },
+    'retraites',
+  );
   return new Response(graphic.svg, {
     headers: { 'Content-Type': 'image/svg+xml; charset=utf-8' },
   });

@@ -19,7 +19,8 @@ export const getStaticPaths = (() => {
 
 export const GET: APIRoute = ({ props }) =>
   new Response(
-    creditStudioGraphic(pollGraphic(props.latest, sources, true)).svg,
+    creditStudioGraphic(pollGraphic(props.latest, sources, true), 'sondages')
+      .svg,
     {
       headers: { 'Content-Type': 'image/svg+xml; charset=utf-8' },
     },

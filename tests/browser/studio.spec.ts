@@ -270,6 +270,7 @@ test('les éditions du Studio gardent leurs chiffres, leurs sources et leurs dim
   expect(svg).toContain('viewBox');
   expect(svg).toContain('Non publié');
   expect(svg).toContain('CC BY 4.0');
+  expect(svg).toContain('data-studio-pictogram="scrutins" aria-hidden="true"');
   expect(svg).toContain('id="studio-watermark" aria-hidden="true"');
   expect(svg).toContain('font-weight="530"');
   expect(svg).not.toContain('font-weight="650"');
@@ -344,6 +345,20 @@ test('toutes les familles du Studio produisent une figure et des références su
       );
     await page.locator('#studio-item').selectOption(id);
     await ready(page);
+    const imageSrc = await page.locator('#studio-img').getAttribute('src');
+    const svg = Buffer.from(imageSrc!.split(',')[1], 'base64').toString('utf8');
+    const pictograms = await page.evaluate((source) => {
+      const doc = new DOMParser().parseFromString(source, 'image/svg+xml');
+      return [...doc.querySelectorAll('[data-studio-pictogram]')].map(
+        (icon) => ({
+          family: icon.getAttribute('data-studio-pictogram'),
+          hidden: icon.getAttribute('aria-hidden'),
+        }),
+      );
+    }, svg);
+    expect(pictograms).toEqual([
+      { family: f === 'sondages-archives' ? 'sondages' : f, hidden: 'true' },
+    ]);
     await expect(page.locator('#studio-sources a').first()).toHaveAttribute(
       'href',
       /https:/,
@@ -354,6 +369,48 @@ test('toutes les familles du Studio produisent une figure et des références su
     ).toBeLessThanOrEqual(376);
   }
 });
+test('les compositions illustrées gardent les titres et les chiffres dans leur zone de lecture', async ({
+  page,
+}) => {
+  for (const [id, illustration] of [
+    ['budgets-ruffin-fonds-communs-europe', 'logiciels'],
+    ['budgets-lisnard-economies', 'comptes'],
+    ['evolution-melenchon-smic', 'comptes'],
+  ]) {
+    const response = await page.goto('/graphiques/studio/' + id + '.svg');
+    expect(response?.ok()).toBe(true);
+    const art = page.locator('[data-illustration]');
+    await expect(art).toHaveAttribute('data-illustration', illustration);
+    const overlaps = await page.evaluate(() => {
+      const root = document.documentElement as unknown as SVGSVGElement;
+      const frame = root.getBoundingClientRect();
+      const figure = root
+        .querySelector<SVGGElement>('[data-illustration]')!
+        .getBoundingClientRect();
+      const labels = [...root.querySelectorAll('text')];
+      return labels.flatMap((label, index) => {
+        const box = label.getBoundingClientRect();
+        const collides = (other: DOMRect) =>
+          Math.min(box.right, other.right) - Math.max(box.left, other.left) >
+            0.6 &&
+          Math.min(box.bottom, other.bottom) - Math.max(box.top, other.top) >
+            0.6;
+        return box.left < frame.left - 0.6 ||
+          box.right > frame.right + 0.6 ||
+          box.top < frame.top - 0.6 ||
+          box.bottom > frame.bottom + 0.6 ||
+          collides(figure) ||
+          labels
+            .slice(index + 1)
+            .some((other) => collides(other.getBoundingClientRect()))
+          ? [label.textContent]
+          : [];
+      });
+    });
+    expect(overlaps, id).toEqual([]);
+  }
+});
+
 test('le Studio conserve son catalogue de SVG sans JavaScript', async ({
   browser,
   request,

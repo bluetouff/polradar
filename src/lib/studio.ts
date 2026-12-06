@@ -9,6 +9,7 @@ import {
   dataset,
   formatDate,
   formatTimestamp,
+  measureById,
   meta,
   polls,
   sourceById,
@@ -30,6 +31,12 @@ import { legislativeVotes } from './votes-data';
 import { chambers } from './legislative-votes.mjs';
 import { studioCard } from './studio-card';
 import {
+  studioBarsGraphic,
+  studioBudgetGraphic,
+  studioTimelineGraphic,
+} from './studio-editorial';
+import { isDocumentedDigitalMeasure } from './digital-data';
+import {
   comparisonScale,
   orderedPairRows,
   points,
@@ -45,9 +52,18 @@ import {
 } from './radar/data';
 import { airtime, budgetAssessments } from './visual-data';
 import { formatDuration } from './airtime-view.mjs';
-import { formatBudgetAmount } from './campaign-visuals-view.mjs';
+import {
+  budgetAllocationTotal,
+  formatBudgetAmount,
+  formatMoney,
+} from './campaign-visuals-view.mjs';
 import { evolution } from './proposal-data';
-import { evidenceDate, stateValue, stateUnit } from './proposal-view.mjs';
+import {
+  evidenceDate,
+  evolutionKinds,
+  stateValue,
+  stateUnit,
+} from './proposal-view.mjs';
 import { predictionMarkets } from './market-data';
 import { marketPercent } from './markets.mjs';
 import { labelPeriod } from './economy.mjs';
@@ -313,12 +329,18 @@ for (const b of legislativeVotes.ballots) {
     'scrutins',
     b.id,
     date + ' · ' + desk + ' · ' + b.shortTitle,
-    studioCard({
+    studioBarsGraphic({
+      family: 'scrutins',
       title: b.shortTitle,
       desk,
       date,
-      lines,
+      rows: lines.map(({ name, value, reading }) => ({
+        label: name,
+        value,
+        reading,
+      })),
       scale: b.tally.voters,
+      scaleLabel: 'Voix par position',
       note,
       sources: references,
       page: '/votes/',
@@ -359,19 +381,39 @@ for (const budget of budgetAssessments) {
     financement: 'Financement proposé',
     trajectoire: 'Trajectoire annoncée',
   }[budget.kind];
-  const lines = [
-    { name: kind, reading: formatBudgetAmount(budget) },
-    { name: 'Horizon annoncé', reading: budget.horizon },
-  ];
+  const themes = new Set(
+    budget.targets.map(({ measureId }) =>
+      isDocumentedDigitalMeasure(measureId)
+        ? 'numerique'
+        : measureById(measureId).theme,
+    ),
+  );
+  const percent = budget.allocationUnit === 'pourcentage';
+  const scale = budgetAllocationTotal(budget);
   publish(
     'budgets',
     budget.id,
     'Dossier ' + candidateById(budget.dossier).name + ' · ' + budget.label,
-    studioCard({
+    studioBudgetGraphic({
       title: budget.label,
       desk: scope + ' · ' + author,
       date,
-      lines,
+      theme: themes.size === 1 ? themes.values().next().value : undefined,
+      nature: kind,
+      amount: formatBudgetAmount(budget),
+      horizon: budget.horizon,
+      allocation: budget.allocation.map((part) => ({
+        ...part,
+        reading: percent
+          ? part.value.toLocaleString('fr-FR') + ' %'
+          : formatMoney(part.value),
+      })),
+      scale,
+      scaleLabel: percent
+        ? 'Échelle de 0 à 100 %'
+        : 'Échelle de 0 à ' +
+          formatMoney(scale) +
+          ' · somme des postes détaillés',
       note: budget.publicScope ?? budget.locator,
       sources: [{ label: source.title, url: source.url }],
       page: '/budget-programmes/#' + budget.id,
@@ -407,10 +449,6 @@ for (const track of evolution.tracks) {
     evolution.states.find((s) => s.id === id)!,
   );
   const name = candidateById(track.candidate).name;
-  const lines = states.map((s) => ({
-    name: evidenceDate(s) + ' · ' + s.edition,
-    reading: s.statement,
-  }));
   const references = states.map((s) => ({
     label: s.source.title,
     url: s.source.url,
@@ -419,11 +457,17 @@ for (const track of evolution.tracks) {
     'evolution',
     track.id,
     name + ' · ' + track.title,
-    studioCard({
+    studioTimelineGraphic({
       title: track.title,
       desk: 'Dossier · ' + name,
       date: 'Vérifié le ' + formatDate(evolution.checked),
-      lines,
+      theme: track.theme,
+      comparison: evolutionKinds[track.kind],
+      stages: states.map((state) => ({
+        date: evidenceDate(state),
+        edition: state.edition,
+        statement: state.statement,
+      })),
       note: track.note,
       sources: references,
       page: '/evolution/#dossier=' + track.id,
@@ -459,23 +503,29 @@ for (const month of airtime.months) {
       (r) => typeof r.observation?.seconds === 'number',
     );
     if (!published.length) continue;
-    const lines = published.map(({ service, observation }) => ({
-      name: service.name,
+    const rows = published.map(({ service, observation }) => ({
+      label: service.name,
       reading: formatDuration(observation!.seconds),
       value: observation!.seconds,
     }));
+    const scale = Math.max(...published.map((r) => r.observation!.seconds!));
     const unit =
       'Durées publiées par service. Les cellules absentes du relevé ne sont pas comptées. Certaines durées sont partielles.';
     publish(
       'arcom',
       month.month + '-' + c.id,
       c.name + ' · ' + date,
-      studioCard({
+      studioBarsGraphic({
+        family: 'arcom',
         title: c.name,
         desk: 'Temps de parole · Arcom',
         date,
-        lines,
-        scale: Math.max(...published.map((r) => r.observation!.seconds!)),
+        rows,
+        scale,
+        scaleLabel:
+          scale > 0
+            ? 'Échelle de 0 à ' + formatDuration(scale)
+            : 'Durées publiées',
         note: unit,
         sources: [{ label: 'Arcom · relevé mensuel', url: month.sourceUrl }],
         page: '/temps-de-parole/',
@@ -502,11 +552,15 @@ for (const month of airtime.months) {
 for (const provider of predictionMarkets.providers) {
   const desk = provider.id === 'polymarket' ? 'Polymarket' : 'Kalshi';
   for (const contract of provider.contracts) {
-    const lines = [
-      { name: 'Meilleur achat', value: contract.bid },
-      { name: 'Meilleure vente', value: contract.ask },
-      { name: 'Dernière transaction', value: contract.lastPrice },
-    ].map((c) => ({ ...c, reading: marketPercent(c.value) }));
+    const rows = [
+      { label: 'Meilleur achat', value: contract.bid },
+      { label: 'Meilleure vente', value: contract.ask },
+      { label: 'Dernière transaction', value: contract.lastPrice },
+    ].map((c) => ({
+      ...c,
+      value: c.value ?? null,
+      reading: marketPercent(c.value),
+    }));
     const note =
       'Prix du contrat « oui », exprimés en pourcentage de sa valeur de règlement. Cotations et conditions de résolution propres à ' +
       desk +
@@ -515,12 +569,14 @@ for (const provider of predictionMarkets.providers) {
       'marches',
       provider.id + '-' + contract.id.toLowerCase(),
       desk + ' · ' + contract.label,
-      studioCard({
+      studioBarsGraphic({
+        family: 'marches',
         title: contract.label,
         desk: 'Marché prédictif · ' + desk,
         date: formatTimestamp(provider.observedAt),
-        lines,
+        rows,
         scale: 1,
+        scaleLabel: 'Échelle de 0 à 100 %',
         note,
         sources: [
           { label: desk + ' · événement et conditions', url: provider.url },
@@ -537,12 +593,12 @@ for (const provider of predictionMarkets.providers) {
         'Dernière modification du contrat',
         'Source et conditions de règlement',
       ],
-      lines.map((l) => [
+      rows.map(({ value, label }) => [
         desk,
         contract.id,
         contract.question,
-        l.value,
-        l.name,
+        value,
+        label,
         provider.observedAt,
         contract.updatedAt,
         provider.url,
@@ -698,7 +754,7 @@ export function studioDataPath(item: Pick<Item, 'id' | 'generated'>) {
 }
 
 export function studioPublication(item: Item) {
-  const graphic = creditStudioGraphic(item.graphic);
+  const graphic = creditStudioGraphic(item.graphic, item.family);
   return {
     ...item,
     graphic,

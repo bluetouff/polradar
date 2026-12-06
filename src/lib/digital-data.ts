@@ -48,6 +48,7 @@ export const digitalTopics = topics.map((topic) => {
     candidateCount: new Set(entries.map((entry) => entry.candidate.id)).size,
   };
 });
+export const isDocumentedDigitalMeasure = (id: string) => referenced.has(id);
 export const digitalCount = digitalTopics.reduce(
   (count, topic) => count + topic.entries.length,
   0,

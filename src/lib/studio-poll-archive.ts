@@ -17,7 +17,10 @@ export async function archivePollPublication(
     (row) => row.id === pollId && row.historicalImport,
   );
   if (!poll) throw new Error('Scénario de sondage absent');
-  const graphic = creditStudioGraphic(renderPollGraphic(poll, data.sources));
+  const graphic = creditStudioGraphic(
+    renderPollGraphic(poll, data.sources),
+    'sondages',
+  );
   const digest = new Uint8Array(
     await crypto.subtle.digest(
       'SHA-256',
