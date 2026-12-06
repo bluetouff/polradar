@@ -55,7 +55,6 @@ const previous = radarCore.archives.find(
       <p class="radar-cutoff">
         Au <time datetime={asOf}>{formatDate(asOf)}</time>
       </p>
-      <p class="radar-lead">Que change une hypothèse de sondage ?</p>
       <nav class="radar-paths" aria-label="Parcours du Radar">
         {paths.map(({ id, icon, label, detail }) => (
           <a href={'#' + id}>
