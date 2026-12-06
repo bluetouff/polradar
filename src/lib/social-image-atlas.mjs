@@ -30,7 +30,7 @@ function artwork(g, illustration) {
   switch (g.kind) {
     case 'portrait':
       return g.photo
-        ? `<img class="atlas-art atlas-portrait" src="/assets/portraits/${e(g.photo.file)}" alt=""><span class="atlas-art atlas-portrait-veil"></span>`
+        ? `<img class="atlas-art atlas-portrait${g.photo.preserveOriginal ? ' atlas-portrait-original' : ''}" src="/assets/portraits/${e(g.photo.file)}" alt="">${g.photo.preserveOriginal ? '' : '<span class="atlas-art atlas-portrait-veil"></span>'}`
         : picture(
             '<path d="M23 51V28a16 16 0 0 1 32 0v23M18 53h42M39 35a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm-13 12c0-10 26-10 26 0"/>',
             '0 0 76 72',
@@ -208,6 +208,22 @@ function renderFact(fact, tight) {
     ${fact.context ? `<p class="atlas-context">${e(fact.context)}</p>` : ''}</aside>`;
 }
 
+function portraitCredit(photo) {
+  const author =
+    photo.license === 'Licence Ouverte 1.0' && photo.year
+      ? `${photo.author} · ${photo.year}`
+      : photo.author;
+  const attribution = author.endsWith('non indiqué')
+    ? ''
+    : `Photo : ${author}${photo.preserveOriginal ? '' : ' · adaptée'}`;
+  const license = photo.shareAlike
+    ? `Carte ${photo.license} · ${photo.licenseUrl}`
+    : !photo.preserveOriginal && photo.licenseUrl
+      ? photo.license
+      : '';
+  return `${attribution ? `<span>${e(attribution)}</span>` : ''}${license ? `<span>${e(license)}</span>` : ''}<span>polradar.fr/credits-photos/#${e(photo.candidate)}</span>`;
+}
+
 export function atlasImageHtml(card, logo, illustration) {
   const g = card.graphic;
   const retirement = card.id === 'retraites-droit';
@@ -246,11 +262,11 @@ export function atlasImageHtml(card, logo, illustration) {
             : card.description;
   const credit =
     g.kind === 'portrait' && g.photo
-      ? `${g.photo.author} · ${g.photo.license} · adapté`
+      ? portraitCredit(g.photo)
       : g.kind === 'departments'
         ? 'Contours administratifs · Etalab'
         : g.kind === 'series' && g.latest
-          ? `France · Eurostat · ${g.period}`
+          ? e(`France · Eurostat · ${g.period}`)
           : '';
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=1200"><link rel="stylesheet" href="/atlas.css"><title>${e(title)}</title></head>
   <body class="palette-${e(card.palette)}"><article class="og-card atlas-${e(g.kind)}${retirement ? ' atlas-retirement' : ''}">
@@ -260,6 +276,6 @@ export function atlasImageHtml(card, logo, illustration) {
       <div class="atlas-intro"><h1${compactTitle ? ' class="long"' : ''}>${e(displayTitle)}</h1>${subtitle ? `<p class="atlas-subtitle">${e(subtitle)}</p>` : ''}</div>
       ${renderFact(fact, g.kind === 'series')}
     </main>
-    <footer><p class="og-description">${e(description)}</p>${credit ? `<p class="atlas-credit">${e(credit)}</p>` : ''}</footer>
+    <footer><p class="og-description">${e(description)}</p>${credit ? `<p class="atlas-credit">${credit}</p>` : ''}</footer>
   </article></body></html>`;
 }

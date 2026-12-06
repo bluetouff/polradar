@@ -56,6 +56,20 @@ export const portraitPermissions = [
   },
 ];
 
+const shareAlikeLicenses = new Set(['CC BY-SA 3.0', 'CC BY-SA 4.0']);
+const originalShareLicenses = new Set([
+  'Conditions du Parlement européen',
+  'Autorisation de campagne',
+]);
+
+/** @param {z.infer<typeof portraitSchema> | undefined} credit */
+export function portraitForShare(credit) {
+  if (!credit) return null;
+  const shareAlike = shareAlikeLicenses.has(credit.license);
+  const preserveOriginal = originalShareLicenses.has(credit.license);
+  return { ...credit, preserveOriginal, shareAlike };
+}
+
 export const portraitSchema = z
   .strictObject({
     candidate: idSchema,

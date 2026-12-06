@@ -142,7 +142,12 @@ test('l’accueil et toutes les rubriques ont un PNG distinct et les sous-pages 
   );
   for (const path of paths) assert.equal(socialImageFor(path).path, path);
   for (const card of socialImages) {
-    const dated = card.design === 'atlas' ? '?v=atlas' : '';
+    const dated =
+      card.design !== 'atlas'
+        ? ''
+        : card.graphic.kind === 'portrait' && card.graphic.photo
+          ? '?v=atlas-portraits'
+          : '?v=atlas';
     assert.equal(card.url, `/og/${card.id}.png${dated}`);
     assert.equal(socialImageFor(card.path + 'detail/').id, card.id);
   }
@@ -164,14 +169,45 @@ test('Atlas conserve les références éditoriales et emploie les portraits réu
   assert.ok(candidate.includes('Édouard Philippe'));
   assert.ok(candidate.includes('/assets/portraits/philippe.jpg'));
   assert.ok(candidate.includes('Jacques Paquier'));
-  assert.ok(
-    !socialImageHtml(socialImageFor('/candidats/collovati/')).includes(
-      '/assets/portraits/',
-    ),
-  );
+  const collovati = socialImageHtml(socialImageFor('/candidats/collovati/'));
+  assert.ok(collovati.includes('/assets/portraits/collovati.jpg'));
+  assert.ok(collovati.includes('atlas-portrait-veil'));
   const inflation = socialImageHtml(socialImageFor('/economie/inflation/'));
   assert.ok(inflation.includes('atlas-series-plot'));
   assert.ok(inflation.includes('Eurostat'));
+});
+test('les OG utilisent les portraits réutilisables et indiquent les conditions de partage', () => {
+  const shareAlike = socialImageHtml(
+    socialImageFor('/candidats/dupont-aignan/'),
+  );
+  assert.ok(shareAlike.includes('/assets/portraits/dupont-aignan.jpg'));
+  assert.ok(shareAlike.includes('Carte CC BY-SA 4.0'));
+  assert.ok(shareAlike.includes('creativecommons.org/licenses/by-sa/4.0'));
+  assert.ok(shareAlike.includes('polradar.fr/credits-photos/#dupont-aignan'));
+
+  for (const id of ['mathieu', 'glucksmann']) {
+    const original = socialImageHtml(socialImageFor(`/candidats/${id}/`));
+    assert.ok(original.includes('atlas-portrait-original'));
+    assert.ok(original.includes(`/assets/portraits/${id}.jpg`));
+    assert.ok(!original.includes('atlas-portrait-veil'));
+  }
+  for (const id of ['bonnal', 'mikolajczak', 'villepin']) {
+    const card = socialImageFor(`/candidats/${id}/`);
+    assert.ok(card.graphic.photo);
+    assert.ok(socialImageHtml(card).includes(`/assets/portraits/${id}.jpg`));
+  }
+  const portraits = JSON.parse(
+    readFileSync(
+      new URL('../src/data/portraits.json', import.meta.url),
+      'utf8',
+    ),
+  );
+  for (const { candidate, file } of portraits) {
+    const card = socialImageFor(`/candidats/${candidate}/`);
+    assert.equal(card.graphic.photo?.file, file, candidate);
+  }
+  const tonin = socialImageHtml(socialImageFor('/candidats/tonin/'));
+  assert.ok(tonin.includes('/assets/portraits/tonin.jpg'));
 });
 test('Atlas garde les noms composés des candidats en entier', () => {
   const candidate = socialImageHtml(
