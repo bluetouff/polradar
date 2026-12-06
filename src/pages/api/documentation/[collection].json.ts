@@ -17,6 +17,7 @@ import { editionId } from '../../../lib/chart-publication';
 import {
   studioDataPath,
   studioEmbedEdition,
+  studioEmbedEditions,
   studioFamilies,
   studioHostedArchive,
   studioItems,
@@ -205,18 +206,23 @@ const collections = {
         }),
         ...studioItems
           .filter((item) => item.generated)
-          .map((item) => ({
-            id: item.id,
-            title: item.graphic.title,
-            description: item.graphic.alt,
-            dateLabel: item.graphic.dateLabel,
-            sources: item.graphic.sources,
-            page: url(item.graphic.page),
-            actualise: url(item.live),
-            editionFigee: 'Fichier autonome à télécharger dans le Studio.',
-            conservation: 'fichier-autonome',
-            ...studioLinks(item),
-          })),
+          .map((item) =>
+            studioEmbedEditions.has(item.id)
+              ? { ...standardGraphic(item.id, item.id), ...studioLinks(item) }
+              : {
+                  id: item.id,
+                  title: item.graphic.title,
+                  description: item.graphic.alt,
+                  dateLabel: item.graphic.dateLabel,
+                  sources: item.graphic.sources,
+                  page: url(item.graphic.page),
+                  actualise: url(item.live),
+                  editionFigee:
+                    'Fichier autonome à télécharger dans le Studio.',
+                  conservation: 'fichier-autonome',
+                  ...studioLinks(item),
+                },
+          ),
       ],
     };
   },

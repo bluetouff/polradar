@@ -89,6 +89,53 @@ func TestRadarArchivedPreservesWithdrawal(t *testing.T) {
 	}
 }
 
+func TestRadarHistoricalDateThroughBothTransports(t *testing.T) {
+	root := fixture(t)
+	api := filepath.Join(root, "api")
+	if err := os.Mkdir(filepath.Join(api, "radar"), 0700); err != nil {
+		t.Fatal(err)
+	}
+	revision := strings.Repeat("a", 40)
+	files := map[string]string{
+		"contrat-donnees.json": `{"version":1,"collections":{"corpus":1,"radar":1}}`,
+		"radar/index.json": `{"version":1,"sourceCommit":"` + revision + `","items":[
+			{"id":"edition","title":"Édition courante","asOf":"2030-05-04","url":"/radar/","counts":{"surveys":99}},
+			{"id":"ancienne","title":"Édition de recette 1","asOf":"2030-05-01","observedAt":"2030-05-03T08:30:00Z","status":"edition-verifiee","url":"/radar/editions/ancienne/","counts":{"surveys":1}},
+			{"id":"tardive","title":"Édition de recette 2","asOf":"2030-05-02","publishedAt":"2030-05-03T22:30:00Z","observedAt":"2030-05-04T08:00:00Z","status":"edition-verifiee","url":"/radar/editions/tardive/","counts":{"surveys":2}}
+		]}`,
+	}
+	for name, body := range files {
+		if err := os.WriteFile(filepath.Join(api, name), []byte(body), 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	h := handler(&store{root: root}, openUsage(t.TempDir(), time.Now()))
+	for _, tc := range []struct {
+		question, id, reason string
+	}{
+		{"Que disait le Radar au 2 mai 2030 ?", "", "archive_indisponible"},
+		{"Quelle édition du Radar était visible le 3 mai 2030 ?", "ancienne", ""},
+		{"Combien de sondages le Radar recensait-il au 4 mai 2030 ?", "tardive", ""},
+		{"Quelle variation le Radar affichait-il le 3 mai 2030 ?", "ancienne", "detail_dans_edition_figee"},
+		{"Que disait le Radar le 2030-05-03T08:29:59Z ?", "", "archive_indisponible"},
+		{"Que disait le Radar le 2030-05-03T08:30:00Z ?", "ancienne", ""},
+		{"Quel était le contenu du Radar avant le 4 mai 2030 ?", "ancienne", ""},
+		{"Quel était le contenu du Radar au 3 mai ?", "", "date_a_preciser"},
+	} {
+		t.Run(tc.question, func(t *testing.T) {
+			got := answerThroughTransports(t, h, tc.question, revision)
+			if tc.id != "" {
+				expectComparisonFields(t, got.Data, map[string]any{"/resultats/0/id": tc.id})
+			} else if !got.Empty {
+				t.Fatalf("une date sans édition ne doit pas servir l’édition courante : %+v", got.Data)
+			}
+			if tc.reason != "" {
+				expectComparisonFields(t, got.Data, map[string]any{"/motif": tc.reason})
+			}
+		})
+	}
+}
+
 func TestRadarRejectsMixedEditions(t *testing.T) {
 	root := fixture(t)
 	if err := os.WriteFile(filepath.Join(root, "api", "contrat-donnees.json"),

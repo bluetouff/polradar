@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 BENCH = runpy.run_path(str(ROOT / "scripts/test-assistant-codex.py"))
 CASES = {case["id"]: case for case in BENCH["load_cases"]()}
 REVISIONS = ("1" * 40, "2" * 40)
-NOTICE = "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2352"
+NOTICE = "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10333-pres-iv-opinionway-cnews-22-octobre.pdf"
 ARCHIVES = "https://polradar.fr/api/parlement/archives/index.json"
 
 

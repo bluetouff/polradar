@@ -1,60 +1,125 @@
 ---
 interface Props {
-  label: string;
-  choices: { id: string; label: string }[];
+  groupLabel: string;
+  itemLabel: string;
+  groups: {
+    id: string;
+    label: string;
+    items: { id: string; label: string }[];
+  }[];
   scope: string;
+  selectedId?: string;
 }
-const { label, choices, scope } = Astro.props;
+const { groupLabel, itemLabel, groups, scope, selectedId } = Astro.props;
+const selectedGroup = groups.find(({ items }) =>
+  items.some(({ id }) => id === selectedId),
+)?.id;
 ---
 
-{choices.length > 1 && (
-  <div class="radar-selector" data-radar-chooser={scope} hidden>
-    <label for={scope + '-selection'}>{label}</label>
-    <select id={scope + '-selection'}>
-      <option value="">Tous les résultats</option>
-      {choices.map(({ id, label }) => (
-        <option value={id}>{label}</option>
-      ))}
-    </select>
-  </div>
+{groups.length > 0 && (
+  <>
+    <div class="radar-selector radar-selector-pair" data-radar-chooser={scope}>
+      <div>
+        <label for={scope + '-group'}>{groupLabel}</label>
+        <select id={scope + '-group'} disabled>
+          {groups.map(({ id, label }) => (
+            <option value={id} selected={id === selectedGroup}>
+              {label}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div>
+        <label for={scope + '-selection'}>{itemLabel}</label>
+        <select id={scope + '-selection'} disabled>
+          {groups.map(({ id, label, items }) => (
+            <optgroup label={label} data-group={id}>
+              {items.map(({ id: value, label }) => (
+                <option value={value} selected={value === selectedId}>
+                  {label}
+                </option>
+              ))}
+            </optgroup>
+          ))}
+        </select>
+      </div>
+    </div>
+    <noscript>
+      <a class="radar-fallback" href={'#' + scope + '-catalogue'}>
+        Ouvrir les autres choix du catalogue
+      </a>
+    </noscript>
+  </>
 )}
 <script>
-  for (const chooser of document.querySelectorAll<HTMLDivElement>(
+  for (const chooser of document.querySelectorAll<HTMLElement>(
     '[data-radar-chooser]',
   )) {
-    const select = chooser.querySelector('select');
-    if (!select) continue;
-    const sections = [...select.options].flatMap((option) => {
-      const match = option.value && document.getElementById(option.value);
-      return match instanceof HTMLElement ? [match] : [];
-    });
-    if (sections.length < 2) continue;
+    const group = chooser.querySelector<HTMLSelectElement>(
+      'select:first-of-type',
+    );
+    const select = chooser.querySelectorAll('select')[1];
+    const panels = chooser.parentElement?.querySelector<HTMLElement>(
+      '[data-radar-panels]',
+    );
+    if (!group || !select || !panels) continue;
+
+    const groups = new Map(
+      Array.from(select.querySelectorAll('optgroup'), (optgroup) => [
+        optgroup.dataset.group!,
+        [...optgroup.children].filter(
+          (item): item is HTMLOptionElement =>
+            item instanceof HTMLOptionElement,
+        ),
+      ]),
+    );
+    const parents = new Map(
+      [...groups].flatMap(([id, options]) =>
+        options.map(({ value }) => [value, id] as const),
+      ),
+    );
+
     function show(value: string) {
-      for (const section of sections) {
-        section.hidden = Boolean(value) && section.id !== value;
-        if (section.id === value && section instanceof HTMLDetailsElement)
-          section.open = true;
-      }
+      const groupId = parents.get(value);
+      if (!groupId || !group || !select || !panels) return;
+      group.value = groupId;
+      select.replaceChildren(
+        ...(groups.get(groupId) ?? []).map((option) => option.cloneNode(true)),
+      );
+      select.value = value;
+      for (const panel of panels.children)
+        panel.toggleAttribute('data-selected', panel.id === value);
     }
-    const restore = () => {
-      const chosen = location.hash.slice(1);
-      if (sections.some((section) => section.id === chosen)) {
-        select.value = chosen;
-        show(chosen);
-      } else {
-        select.value = '';
-        show('');
-      }
-    };
-    select.addEventListener('change', () => {
-      show(select.value);
+
+    function choose(value: string) {
+      if (!parents.has(value)) return;
+      show(value);
       const next = new URL(location.href);
-      next.hash = select.value || chooser.dataset.radarChooser || '';
+      next.hash = value;
       if (next.hash !== location.hash) history.pushState(null, '', next);
-    });
+    }
+
+    function restore() {
+      const anchor = document.getElementById(location.hash.slice(1));
+      const target = anchor?.closest<HTMLElement>('.radar-panel')?.id;
+      if (target && parents.has(target)) show(target);
+      else if (
+        !panels?.querySelector('[data-selected]') ||
+        location.hash === '#' + chooser.dataset.radarChooser ||
+        !location.hash
+      )
+        show(panels?.querySelector<HTMLElement>('[data-default]')?.id ?? '');
+    }
+
+    group.addEventListener('change', () =>
+      choose(groups.get(group.value)?.[0]?.value ?? ''),
+    );
+    select.addEventListener('change', () => choose(select.value));
     window.addEventListener('hashchange', restore);
     window.addEventListener('popstate', restore);
-    chooser.hidden = false;
+    panels.dataset.enhanced = '';
     restore();
+    group.disabled = false;
+    select.disabled = false;
   }
 </script>

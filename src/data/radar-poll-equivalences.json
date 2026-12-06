@@ -1,0 +1,85 @@
+[
+  {
+    "checked": "2026-12-06",
+    "population": "france-18-ans-inscrits",
+    "method": "opinionway-cawi-quotas-presidentielle-2022-t1-legislatives-2024-t1",
+    "base": "inscrits-certains-notes-9-10-suffrages-exprimes-colonne-publie",
+    "evidence": [
+      "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10333-pres-iv-opinionway-cnews-22-octobre.pdf#page=3",
+      "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10371-pres-iv-opinionway-cnews-12-novembre.pdf#page=3",
+      "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf#page=3"
+    ],
+    "observations": [
+      {
+        "id": "opinionway-commission-10333-p12",
+        "configuration": "premier-sans-riner-ni-villepin",
+        "scope": "31f9907a9406b5eab494e47a0575df3e10e4dcd7f37c2e427668dea95942a932"
+      },
+      {
+        "id": "opinionway-commission-10333-p13",
+        "configuration": "lepen-melenchon",
+        "scope": "e39278b577ace63c10c94eb891a0d1a018bc1c6ee3d093691b22677e0f324ac1"
+      },
+      {
+        "id": "opinionway-commission-10333-p14",
+        "configuration": "lepen-philippe",
+        "scope": "71a7a887d8f236aa608b5c7fb50e75076e3755cc8e705af225f84dae2e9659f6"
+      },
+      {
+        "id": "opinionway-commission-10333-p15",
+        "configuration": "lepen-glucksmann",
+        "scope": "5fb475b783645578afc345427c636116213ed7e41c97fdb1cded422ff20b0aa2"
+      },
+      {
+        "id": "opinionway-2026-11-12-10371-p13",
+        "configuration": "premier-avec-riner-sans-villepin",
+        "scope": "7828881682f7886cd87c1d7d235ff12de54baeb8568821e83b70f388de6e1c58"
+      },
+      {
+        "id": "opinionway-2026-11-12-10371-p14",
+        "configuration": "premier-sans-riner-ni-villepin",
+        "scope": "3837cff8997121c870ae3c7f7cc7df65043c295196ad90c3bf7bb02177037276"
+      },
+      {
+        "id": "opinionway-2026-11-12-10371-p15",
+        "configuration": "lepen-philippe",
+        "scope": "c53826652275917558117ac81511d0f0870210e0c3fa6841721834ed7ef351ba"
+      },
+      {
+        "id": "opinionway-2026-11-12-10371-p16",
+        "configuration": "lepen-melenchon",
+        "scope": "76713e4836c5786880f638f36d2a2638e34337af449edc62c6f5e42bd88ec5eb"
+      },
+      {
+        "id": "opinionway-2026-11-12-10371-p17",
+        "configuration": "lepen-glucksmann",
+        "scope": "521cfd25c7353f34c75ac5b22e8267ce4d1c771c17476bf564ff8862a48a3a86"
+      },
+      {
+        "id": "opinionway-2026-11-26-10400-p12",
+        "configuration": "premier-avec-villepin-et-riner",
+        "scope": "ae02b32eb24ba0b911f71f9eee1e6d47460ae327e33c240cda351785e4dc8d49"
+      },
+      {
+        "id": "opinionway-2026-11-26-10400-p13",
+        "configuration": "lepen-philippe",
+        "scope": "c22937ec6d02fa4d93f4073673850f022b36aeb7dd12bb79d2a64a90a080a199"
+      },
+      {
+        "id": "opinionway-2026-11-26-10400-p14",
+        "configuration": "lepen-melenchon",
+        "scope": "83b925aefbdc7c473af81e280dafa24202e8c1fc9be400375f0c53e51369e373"
+      },
+      {
+        "id": "opinionway-2026-11-26-10400-p15",
+        "configuration": "lepen-glucksmann",
+        "scope": "18ef831a91ee3cb1a634a304bc2ed57c1126471d46cd807d56781c482218b839"
+      },
+      {
+        "id": "opinionway-2026-11-26-10400-p16",
+        "configuration": "lepen-lisnard",
+        "scope": "97089fb5065b0471bf04eccb258fcf38872147dd708db45b0a0fe6241a65109b"
+      }
+    ]
+  }
+]

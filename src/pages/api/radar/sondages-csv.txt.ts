@@ -26,10 +26,12 @@ export const GET = () =>
         'source B',
         'statut A',
         'statut B',
+        'fin terrain A',
+        'fin terrain B',
       ],
       [
         ...series.flatMap((row) => [
-          ...row.dispersion.points.map((point) => [
+          ...row.observations.map((point) => [
             sourceCommit,
             asOf,
             'observation',
@@ -45,6 +47,8 @@ export const GET = () =>
             evidenceFor(point.observationId).result.url,
             null,
             'exact',
+            null,
+            point.end,
           ]),
           ...row.variation.pairs.map((point) => [
             sourceCommit,
@@ -62,6 +66,8 @@ export const GET = () =>
             evidenceFor(point.observationId).result.url,
             'exact',
             'exact',
+            evidenceFor(point.previousId).end,
+            evidenceFor(point.observationId).end,
           ]),
         ]),
         ...pairs.flatMap((pair) =>
@@ -81,6 +87,8 @@ export const GET = () =>
             evidenceFor(pair.bId).result.url,
             row.aStatus,
             row.bStatus,
+            evidenceFor(pair.aId).end,
+            evidenceFor(pair.bId).end,
           ]),
         ),
       ],

@@ -1,183 +1,193 @@
 ---
 import RadarChooser from './RadarChooser.astro';
+import RadarPairTable from './RadarPairTable.astro';
 import RadarObservation from './RadarObservation.astro';
 import { evidenceFor, pairs, transitions } from '../lib/radar/data';
+import { comparisonScale, points } from '../lib/radar/graphics.mjs';
 import { radarCitation } from '../lib/radar/publication';
 import { formatDate } from '../lib/data';
 
 const ordered = [...pairs].sort((a, b) => b.end.localeCompare(a.end));
-const format = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 });
-const signed = new Intl.NumberFormat('fr-FR', {
-  maximumFractionDigits: 2,
-  signDisplay: 'exceptZero',
-});
-const label = (value: number | null, status: string, below: number | null) =>
-  value !== null
-    ? format.format(value) + ' %'
-    : status === 'non-teste'
-      ? 'Non testé'
-      : below !== null
-        ? '< ' + format.format(below) + ' %'
-        : 'Non publié';
-const types = {
-  ajout: 'Ajout',
-  retrait: 'Retrait',
-  substitution: 'Substitution',
-  multiple: 'Plusieurs changements',
-};
+const initial = ordered.findIndex(
+  ({ results }) => results.filter(({ delta }) => delta !== null).length >= 2,
+);
+if (initial > 0) ordered.unshift(...ordered.splice(initial, 1));
+const groups = [...new Set(ordered.map(({ surveyId }) => surveyId))].map(
+  (id) => {
+    const rows = ordered.filter((row) => row.surveyId === id);
+    const a = evidenceFor(rows[0].aId);
+    return {
+      id,
+      label: a.institute + ' · ' + formatDate(a.published!),
+      items: rows.map((row) => ({
+        id: row.id,
+        label:
+          'Hypothèses ' +
+          row.aNumber +
+          ' et ' +
+          row.bNumber +
+          ' · p. ' +
+          (row.aPage === row.bPage
+            ? row.aPage
+            : row.aPage + ' et ' + row.bPage),
+      })),
+    };
+  },
+);
+const scale = comparisonScale(pairs);
+const number = new Intl.NumberFormat('fr-FR');
 ---
 
 <section
-  class="radar-section"
+  class="radar-section radar-primary"
   id="hypotheses"
   aria-labelledby="titre-hypotheses"
 >
-  <h2 id="titre-hypotheses">Comparer deux hypothèses d’une enquête</h2>
-  <p>
-    Les barres montrent les réponses publiées pour chaque configuration. Les
-    différences portent sur des résultats agrégés.
-  </p>
-  {ordered.length === 0 && (
+  <h2 id="titre-hypotheses">Comparer deux hypothèses</h2>
+  {!ordered.length && (
     <p class="radar-absence">
-      Aucun protocole de comparaison relu à la date d’arrêt.
+      Aucune paire relue à la date d’arrêt.{' '}
+      <a href="/sondages/">Voir les enquêtes</a>.
     </p>
   )}
   <RadarChooser
     scope="hypotheses"
-    label="Enquête et paire de scénarios"
-    choices={ordered.map((row) => ({
-      id: row.id,
-      label: row.institute + ' · ' + row.title,
-    }))}
+    groupLabel="Enquête"
+    itemLabel="Paire A/B"
+    groups={groups}
+    selectedId={ordered[0]?.id}
   />
-  <div class="radar-list">
+  <svg
+    class="radar-svg-defs"
+    width="0"
+    height="0"
+    viewBox="0 0 240 30"
+    aria-hidden="true"
+  >
+    <defs>
+      <g id="radar-pair-axis">
+        <line class="radar-rail" x1="8" x2="232" y1="15" y2="15" />
+        {[8, 120, 232].map((x) => (
+          <line class="radar-grid-line" x1={x} x2={x} y1="1" y2="29" />
+        ))}
+      </g>
+    </defs>
+  </svg>
+  <div data-radar-panels>
     {ordered.map((pair, index) => {
-      const a = evidenceFor(pair.aId),
-        b = evidenceFor(pair.bId);
+      const a = evidenceFor(pair.aId);
+      const b = evidenceFor(pair.bId);
       const transition = transitions.find(({ id }) => id === pair.transitionId);
       return (
-        <details class="radar-detail" id={pair.id} open={index === 0}>
-          <summary>
-            <strong>
-              {pair.institute} · {formatDate(pair.end)}
-            </strong>{' '}
-            <span>{pair.title}</span>
-          </summary>
-          <div class="radar-scopes">
-            <div>
-              <strong>A · hypothèse {pair.aNumber}</strong> {a.title}{' '}
-              <small>
-                {a.usefulSample === null
-                  ? 'Effectif utile inconnu'
-                  : a.usefulSample.toLocaleString('fr-FR') +
-                    ' dans la base utile'}
-              </small>
-            </div>
-            <div>
-              <strong>B · hypothèse {pair.bNumber}</strong> {b.title}{' '}
-              <small>
-                {b.usefulSample === null
-                  ? 'Effectif utile inconnu'
-                  : b.usefulSample.toLocaleString('fr-FR') +
-                    ' dans la base utile'}
-              </small>
+        <article
+          class="radar-panel radar-comparison"
+          id={pair.id}
+          data-default={index === 0 || undefined}
+        >
+          <div class="radar-panel-header">
+            <p class="radar-dateline">
+              <strong>{pair.institute}</strong>
+              <span>
+                {a.round === 'second' ? 'Second tour' : 'Premier tour'}
+              </span>
+              <span>
+                Terrain terminé le{' '}
+                <time datetime={pair.end}>{formatDate(pair.end)}</time>
+              </span>
+            </p>
+            <div class="radar-pair-labels">
+              <p>
+                <a
+                  class="radar-label-a"
+                  href={a.result.url}
+                  rel="noreferrer"
+                  aria-label={'Source A, page ' + a.result.page}
+                >
+                  A · {pair.aNumber}
+                </a>{' '}
+                {a.title.replace(/^(?:Premier|Second) tour · /, '')}
+              </p>
+              <p>
+                <a
+                  class="radar-label-b"
+                  href={b.result.url}
+                  rel="noreferrer"
+                  aria-label={'Source B, page ' + b.result.page}
+                >
+                  B · {pair.bNumber}
+                </a>{' '}
+                {b.title.replace(/^(?:Premier|Second) tour · /, '')}
+              </p>
             </div>
           </div>
-          <p class="small">
-            {types[pair.kind as keyof typeof types]}.
-            {pair.added.length > 0 &&
-              ` En B seulement · ${pair.added.join(', ')}.`}
-            {pair.removed.length > 0 &&
-              ` En A seulement · ${pair.removed.join(', ')}.`}
-          </p>
-          <div
-            class="radar-table-frame"
-            role="region"
-            aria-label="Résultats des deux scénarios"
-            tabindex="0"
-          >
-            <table class="radar-table">
-              <caption>
-                Intentions exprimées · échelle commune de 0 à 100 %
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col">Personne</th>
-                  <th scope="col">A</th>
-                  <th scope="col">B</th>
-                  <th scope="col">Écart B − A</th>
-                </tr>
-              </thead>
-              <tbody>
-                {pair.results.map((row) => (
-                  <tr>
-                    <th scope="row">{row.name}</th>
-                    <td>
-                      {label(row.a, row.aStatus, row.aBelow)}
-                      {row.a !== null && (
-                        <meter
-                          class="radar-meter radar-a"
-                          min="0"
-                          max="100"
-                          value={row.a}
-                          aria-hidden="true"
-                        ></meter>
-                      )}
-                    </td>
-                    <td>
-                      {label(row.b, row.bStatus, row.bBelow)}
-                      {row.b !== null && (
-                        <meter
-                          class="radar-meter radar-b"
-                          min="0"
-                          max="100"
-                          value={row.b}
-                          aria-hidden="true"
-                        ></meter>
-                      )}
-                    </td>
-                    <td>
-                      {row.delta === null
-                        ? 'Indisponible'
-                        : signed.format(row.delta) + ' pt'}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p class="small">
-            {transition?.pairIds.length ?? 0} institut(s) pour cette transition
-            dans les 60 jours. Médiane entre instituts à partir de trois.
-          </p>
-          {(transition?.results ?? []).some((row) => row.median !== null) && (
-            <ul>
-              {transition?.results
-                .filter((row) => row.median !== null)
+          <RadarPairTable pair={pair} max={scale} />
+          <div class="radar-panel-footer">
+            <p class="radar-note">
+              L’écart B − A compare les pourcentages publiés, en points. Il ne
+              mesure pas un transfert de voix.
+            </p>
+            <div class="radar-actions">
+              <a href={'/studio/#radar-' + pair.id}>Ouvrir au Studio</a>
+            </div>
+            <details class="radar-evidence">
+              <summary>Voir les preuves et les bases</summary>
+              <p>{pair.protocol}</p>
+              {(pair.added.length > 0 || pair.removed.length > 0) && (
+                <ul>
+                  {pair.removed.length > 0 && (
+                    <li>En A seulement · {pair.removed.join(', ')}</li>
+                  )}
+                  {pair.added.length > 0 && (
+                    <li>En B seulement · {pair.added.join(', ')}</li>
+                  )}
+                </ul>
+              )}
+              <p>
+                {number.format(transition?.pairIds.length ?? 0)} institut(s)
+                pour cette transition dans les 14 derniers jours. La médiane
+                demande trois instituts. L’écart interquartile en demande cinq.
+              </p>
+              {(transition?.results ?? [])
+                .filter(({ median }) => median !== null)
                 .map((row) => (
-                  <li>
-                    {row.name} · médiane {signed.format(row.median!)} pt ·
-                    amplitude {format.format(row.amplitude!)} pt
-                  </li>
+                  <p>
+                    {row.name} · médiane {points(row.median!)} · amplitude{' '}
+                    {points(row.amplitude!)}
+                    {row.iqr !== null &&
+                      ' · écart interquartile ' + points(row.iqr)}
+                  </p>
                 ))}
-            </ul>
-          )}
-          <p>
-            {pair.protocol}{' '}
-            <a href={pair.protocolUrl} rel="noreferrer">
-              Lire le tableau et la méthode de l’institut
-            </a>
-            .
-          </p>
-          <div class="radar-result">
-            <RadarObservation id={pair.aId} caption="Source A" />
-            <RadarObservation id={pair.bId} caption="Source B" />
+              <a href={pair.protocolUrl} rel="noreferrer">
+                Lire le tableau et la méthode de l’institut
+              </a>
+              <div class="radar-result">
+                <RadarObservation id={pair.aId} caption="Source A" />
+                <RadarObservation id={pair.bId} caption="Source B" />
+              </div>
+              <p class="radar-citation">
+                {radarCitation(pair.title, '/radar/#' + pair.id)}
+              </p>
+            </details>
           </div>
-          <p class="radar-citation">
-            {radarCitation(pair.title, '/radar/#' + pair.id)}
-          </p>
-        </details>
+        </article>
       );
     })}
   </div>
+  {groups.length > 0 && (
+    <details class="radar-catalogue" id="hypotheses-catalogue">
+      <summary>Toutes les paires par enquête</summary>
+      {groups.map(({ label, items }) => (
+        <div>
+          <h3>{label}</h3>
+          <ul>
+            {items.map((item) => (
+              <li>
+                <a href={'#' + item.id}>{item.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </details>
+  )}
 </section>

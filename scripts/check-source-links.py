@@ -28,6 +28,18 @@ REPORT_LIMIT = 4 * 1024 * 1024
 MAX_PER_HOST = 2
 RUN_SECONDS = 90
 CHECK_SECONDS = 8
+PDF_DOWNLOAD = re.compile(r'/(?:notices/)?medias/fichiers/(?:open|add)/[1-9][0-9]{0,6}')
+HTML_PREFIX = re.compile(rb'\s*(?:<!doctype\s+html\b|<html\b|<head\b|<body\b|<!--)', re.I)
+
+
+def pdf_link(url):
+    parts = urlsplit(url)
+    return (
+        parts.path.lower().endswith('.pdf')
+        or re.match(r'^page=[1-9][0-9]*(?:&|$)', parts.fragment)
+        or (parts.hostname in {'www.commission-des-sondages.fr', 'commission-des-sondages.fr'}
+            and PDF_DOWNLOAD.fullmatch(parts.path))
+    )
 
 
 def previous_checks(path):
@@ -91,9 +103,9 @@ def inspect(source, allowed_hosts):
         elif status >= 400:
             result.update(status='indisponible', reason='http')
         elif status in (200, 206) and prefix:
-            expects_pdf = urlsplit(url).path.lower().endswith('.pdf') or content_type == 'application/pdf'
+            expects_pdf = pdf_link(source['url']) or pdf_link(destination) or content_type == 'application/pdf'
             if expects_pdf and not prefix.startswith(b'%PDF-'):
-                if content_type in ('text/html', 'application/xhtml+xml'):
+                if content_type in ('text/html', 'application/xhtml+xml') or HTML_PREFIX.match(prefix.removeprefix(b'\xef\xbb\xbf')):
                     result.update(status='pdf-devenu-html', reason='signature-pdf-absente')
                 else:
                     result['reason'] = 'signature-pdf-absente'

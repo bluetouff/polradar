@@ -2,12 +2,28 @@
 import { radarCore } from '../lib/radar/data';
 import { dayDifference } from '../lib/radar/polls.mjs';
 import { formatDate } from '../lib/data';
-const chronology = radarCore.chronology;
-const dateRange = (start: string, end: string) =>
-  formatDate(start) + ' – ' + formatDate(end);
-const periods = dayDifference(chronology.start, chronology.end) + 1;
-const x = (day: string) =>
-  7 + Math.max(0, dayDifference(chronology.start, day)) * (286 / periods);
+
+const { terrains, events, start, end } = radarCore.chronology;
+const first = terrains[0];
+const nearest =
+  first &&
+  [...events].sort(
+    (a, b) =>
+      Math.abs(dayDifference(a.date, first.end)) -
+      Math.abs(dayDifference(b.date, first.end)),
+  )[0];
+const scaleStart = [
+  start,
+  ...terrains.map((terrain) => terrain.start),
+].sort()[0];
+const range = Math.max(1, dayDifference(scaleStart, end));
+const x = (day: string) => 12 + (296 * dayDifference(scaleStart, day)) / range;
+const shortDate = new Intl.DateTimeFormat('fr-FR', {
+  timeZone: 'UTC',
+  day: 'numeric',
+  month: 'short',
+});
+const short = (day: string) => shortDate.format(new Date(day));
 const status = {
   annonce: 'Annoncé',
   tenu: 'Tenu',
@@ -15,9 +31,6 @@ const status = {
   annule: 'Annulé',
   reporte: 'Reporté',
 };
-const categories = [
-  ...new Set(chronology.events.map((event) => event.category)),
-].sort();
 ---
 
 <section
@@ -25,131 +38,320 @@ const categories = [
   class="radar-section"
   aria-labelledby="titre-chronologie"
 >
-  <h2 id="titre-chronologie">Terrains et chronologie de campagne</h2>
-  <p>
-    {dateRange(chronology.start, chronology.end)}. Les bandes couvrent le
-    terrain. Le repère rond indique la publication.
-  </p>
-  <div class="radar-result">
-    <div>
-      <h3>Enquêtes publiées</h3>
-      {chronology.terrains.length === 0 && (
-        <p class="radar-absence">Aucun terrain publié dans cette période.</p>
-      )}
-      <ol class="radar-document-list">
-        {chronology.terrains.map((terrain) => (
-          <li>
-            <strong>{terrain.title}</strong>
-            <svg
-              class="radar-time-axis"
-              aria-hidden="true"
-              viewBox="0 0 300 18"
-            >
-              <line class="track" x1="7" y1="9" x2="293" y2="9" />
-              <rect
-                class="bar"
-                x={x(terrain.start)}
-                y="5"
-                width={x(terrain.end) - x(terrain.start) + 286 / periods}
-                height="8"
-                rx="3"
-              />
-              <circle cx={x(terrain.published) + 143 / periods} cy="9" r="4" />
-            </svg>
-            <span>Terrain · {dateRange(terrain.start, terrain.end)}</span>
-            <span>Publication · {formatDate(terrain.published)}</span>
-            <a href={terrain.evidence.notice.url} rel="noreferrer">
-              Notice, page {terrain.evidence.notice.page}
-            </a>
-            <details>
-              <summary>Événements au voisinage du terrain</summary>
-              <ul>
-                {chronology.events
-                  .filter(
-                    (event) =>
-                      terrain.links.some(
-                        (link) =>
-                          link.eventId === event.id &&
-                          link.relation === 'pendant',
-                      ) ||
-                      (event.date > terrain.end &&
-                        event.date <= terrain.published),
-                  )
-                  .map((event) => (
-                    <li>
-                      {formatDate(event.date)} ·{' '}
-                      <a href={'#evenement-' + event.id}>{event.title}</a>·{' '}
-                      {event.date <= terrain.end
-                        ? 'Pendant le terrain, au jour près'
-                        : 'Entre le terrain et la publication'}
-                    </li>
-                  ))}
-              </ul>
-              <a href="/api/radar/v1.json">
-                Tous les rapprochements datés dans le JSON
-              </a>
-            </details>
-          </li>
-        ))}
-      </ol>
-    </div>
-    <div>
-      <h3>Événements sourcés</h3>
-      {categories.length > 1 && (
-        <div class="radar-selector" data-chron-controls hidden>
-          <label for="chron-categorie">Catégorie</label>
-          <select id="chron-categorie">
-            <option value="">Tous les événements</option>
-            {categories.map((category) => (
-              <option value={category}>
-                {category[0].toLocaleUpperCase('fr') + category.slice(1)}
+  <h2 id="titre-chronologie">Situer une enquête</h2>
+  {!first ? (
+    <p class="radar-absence">
+      Aucun terrain publié dans cette période.{' '}
+      <a href="/sondages/">Consulter les enquêtes précédentes</a>.
+    </p>
+  ) : (
+    <div data-radar-chronology>
+      <div class="radar-selector radar-selector-pair" data-chron-controls>
+        <div>
+          <label for="chron-enquete">Enquête de référence</label>
+          <select id="chron-enquete" disabled>
+            {terrains.map((terrain) => (
+              <option value={'terrain-' + terrain.id}>
+                {terrain.institute} · {formatDate(terrain.published)}
               </option>
             ))}
           </select>
         </div>
-      )}
-      {chronology.events.length === 0 && (
-        <p class="radar-absence">
-          Aucun événement daté et sourcé dans la période.
+        <div>
+          <label for="chron-evenement">Événement</label>
+          <select id="chron-evenement" disabled>
+            <option value="">Aucun événement sélectionné</option>
+            {nearest && (
+              <option value={'evenement-' + nearest.id} selected>
+                {short(nearest.date)} · {nearest.title}
+              </option>
+            )}
+          </select>
+        </div>
+      </div>
+      <noscript>
+        <a class="radar-fallback" href="#chronologie-catalogue">
+          Ouvrir les autres choix du catalogue
+        </a>
+      </noscript>
+      <div class="radar-panel radar-chronology-card">
+        <p class="radar-chronology-title">
+          Du {formatDate(scaleStart)} au {formatDate(end)}
         </p>
-      )}
-      <ol
-        class="radar-document-list radar-events"
-        tabindex="0"
-        aria-label="Événements de campagne"
-      >
-        {chronology.events.map((event) => (
-          <li id={'evenement-' + event.id} data-chron-category={event.category}>
-            <div class="small">
-              {formatDate(event.date)}
-              {event.time && ` à ${event.time} (${event.timezone})`} ·{' '}
-              {status[event.status as keyof typeof status] ?? event.status}
-            </div>
-            <strong>{event.title}</strong>
-            <a href={event.sources[0].url} rel="noreferrer">
-              Source de l’événement
+        <div class="radar-ticks" aria-hidden="true">
+          <span>{short(scaleStart)}</span>
+          <span>{short(end)}</span>
+        </div>
+        <div data-radar-panels data-chron-group="survey">
+          {terrains.map((terrain, index) => (
+            <article
+              id={'terrain-' + terrain.id}
+              class="radar-panel radar-chron-row"
+              data-default={index === 0 || undefined}
+              data-start={terrain.start}
+              data-end={terrain.end}
+              data-published={terrain.published}
+            >
+              <h3>{terrain.title}</h3>
+              <svg
+                class="radar-time-axis radar-chron-plot"
+                viewBox="0 0 320 24"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <line class="radar-rail" x1="12" x2="308" y1="12" y2="12" />
+                <line
+                  class="radar-chron-field"
+                  x1={x(terrain.start)}
+                  x2={x(terrain.end)}
+                  y1="12"
+                  y2="12"
+                />
+                <line
+                  class="radar-dot-pub"
+                  x1={x(terrain.published)}
+                  x2={x(terrain.published)}
+                  y1="12"
+                  y2="12"
+                />
+              </svg>
+              <p>
+                <b class="radar-chron-code-field">Terrain</b>{' '}
+                <time datetime={terrain.start}>{short(terrain.start)}</time> au{' '}
+                <time datetime={terrain.end}>{formatDate(terrain.end)}</time>
+              </p>
+              <p>
+                <b class="radar-chron-code-pub">Publication</b>{' '}
+                <time datetime={terrain.published}>
+                  {formatDate(terrain.published)}
+                </time>
+              </p>
+              <p class="radar-actions">
+                <a href={terrain.evidence.notice.url} rel="noreferrer">
+                  Notice, page {terrain.evidence.notice.page}
+                </a>
+                <a href={terrain.evidence.url}>Détail du scénario</a>
+              </p>
+            </article>
+          ))}
+        </div>
+        {events.length ? (
+          <div data-radar-panels data-chron-group="event">
+            {events.map((event) => {
+              const offset = x(event.date);
+              return (
+                <article
+                  id={'evenement-' + event.id}
+                  class="radar-panel radar-chron-row"
+                  data-default={event.id === nearest?.id || undefined}
+                  data-date={event.date}
+                  data-date-kind={event.dateKind}
+                >
+                  <h3>{event.title}</h3>
+                  <svg
+                    class="radar-time-axis radar-chron-plot"
+                    viewBox="0 0 320 24"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <line class="radar-rail" x1="12" x2="308" y1="12" y2="12" />
+                    <polygon
+                      class="radar-mark-event"
+                      points={
+                        offset +
+                        ',4 ' +
+                        (offset + 7) +
+                        ',19 ' +
+                        (offset - 7) +
+                        ',19'
+                      }
+                    />
+                  </svg>
+                  <p>
+                    <b class="radar-chron-code-event">
+                      {event.dateKind === 'mise-a-jour'
+                        ? 'Mise à jour'
+                        : 'Événement'}
+                    </b>{' '}
+                    <time datetime={event.date}>{formatDate(event.date)}</time>
+                    {event.time &&
+                      ' à ' + event.time + ' (' + event.timezone + ')'}
+                    {' · '}
+                    {status[event.status as keyof typeof status] ??
+                      event.status}
+                  </p>
+                  <p class="radar-actions">
+                    {event.sources.map((ref) => (
+                      <a href={ref.url} rel="noreferrer">
+                        {ref.title}
+                      </a>
+                    ))}
+                  </p>
+                </article>
+              );
+            })}
+          </div>
+        ) : (
+          <p class="radar-absence">
+            Aucun événement daté et sourcé dans la période.
+          </p>
+        )}
+        <p class="radar-note" data-chron-relation aria-live="polite"></p>
+        <details class="radar-evidence">
+          <summary>Voir les preuves de datation</summary>
+          <p>
+            Les intervalles reproduisent les jours du terrain. Le repère de
+            publication reprend la date établie dans le corpus. Un événement
+            daté du même jour peut précéder ou suivre une enquête sans que leur
+            ordre horaire soit établi.
+          </p>
+          <p>
+            <a href="/api/radar/v1.json">
+              Données de la frise, heures vérifiées et sources
             </a>
-          </li>
-        ))}
-      </ol>
+          </p>
+        </details>
+      </div>
+      <details class="radar-catalogue" id="chronologie-catalogue">
+        <summary>
+          Toutes les enquêtes et tous les événements de la période
+        </summary>
+        <div class="radar-result">
+          <div>
+            <h3>Enquêtes publiées</h3>
+            <ol>
+              {terrains.map((terrain) => (
+                <li>
+                  <a href={'#terrain-' + terrain.id}>
+                    {terrain.title} · {formatDate(terrain.end)}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div>
+            <h3>Événements</h3>
+            <ol>
+              {events.map((event) => (
+                <li>
+                  <a href={'#evenement-' + event.id}>
+                    {formatDate(event.date)} · {event.title}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </details>
     </div>
-  </div>
-  <p class="small">
-    Deux faits datés du même jour peuvent se chevaucher sans ordre horaire
-    établi. La frise décrit les dates.
-  </p>
+  )}
 </section>
 <script>
-  const controls = document.querySelector<HTMLElement>('[data-chron-controls]');
-  const selector = controls?.querySelector('select');
-  if (controls && selector) {
-    controls.hidden = false;
-    selector.addEventListener('change', () => {
-      for (const row of document.querySelectorAll<HTMLLIElement>(
-        '[data-chron-category]',
-      ))
-        row.hidden =
-          selector.value !== '' && row.dataset.chronCategory !== selector.value;
+  const chronology = document.querySelector<HTMLElement>(
+    '[data-radar-chronology]',
+  );
+  if (chronology) {
+    const selectors = [...chronology.querySelectorAll('select')];
+    const panels = [
+      ...chronology.querySelectorAll<HTMLElement>('[data-chron-group]'),
+    ];
+    const feedback = chronology.querySelector<HTMLElement>(
+      '[data-chron-relation]',
+    );
+    const dateLabel = new Intl.DateTimeFormat('fr-FR', {
+      timeZone: 'UTC',
+      day: 'numeric',
+      month: 'short',
     });
+    const eventSelect = selectors[1];
+    if (eventSelect && panels[1]) {
+      const current = eventSelect.value;
+      eventSelect.replaceChildren(
+        new Option('Aucun événement sélectionné', ''),
+        ...Array.from(
+          panels[1].querySelectorAll<HTMLElement>('.radar-chron-row'),
+          (row) =>
+            new Option(
+              dateLabel.format(new Date(row.dataset.date!)) +
+                ' · ' +
+                row.querySelector('h3')!.textContent!.trim(),
+              row.id,
+              row.id === current,
+            ),
+        ),
+      );
+      eventSelect.value = current;
+    }
+    function render() {
+      const chosen = panels.map((panel, index) => {
+        panel.dataset.enhanced = '';
+        const value = selectors[index].value;
+        for (const item of panel.querySelectorAll<HTMLElement>(
+          '.radar-chron-row',
+        ))
+          item.toggleAttribute('data-selected', item.id === value);
+        return panel.querySelector<HTMLElement>('[data-selected]');
+      });
+      const [survey, event] = chosen;
+      const date = event?.dataset.date;
+      if (!feedback) return;
+      feedback.textContent = '';
+      if (
+        survey?.dataset.start &&
+        survey.dataset.end &&
+        survey.dataset.published &&
+        date &&
+        event.dataset.dateKind !== 'mise-a-jour'
+      ) {
+        feedback.textContent =
+          date < survey.dataset.start
+            ? 'Avant le terrain.'
+            : date <= survey.dataset.end
+              ? 'Pendant le terrain, au jour près.'
+              : date <= survey.dataset.published
+                ? 'Entre la fin du terrain et sa publication, au jour près.'
+                : 'Après la publication.';
+      }
+    }
+    function restore() {
+      const ids = location.hash.slice(1).split('~', 2);
+      selectors.forEach((select) => {
+        const match = ids.find((id) =>
+          [...select.options].some(({ value }) => value === id),
+        );
+        if (
+          match ||
+          (ids.includes('sans-evenement') && select.id === 'chron-evenement')
+        ) {
+          select.value = match ?? '';
+        } else if (
+          ids.length > 1 ||
+          location.hash === '#chronologie' ||
+          !location.hash
+        ) {
+          select.selectedIndex = Math.max(
+            0,
+            [...select.options].findIndex((option) => option.defaultSelected),
+          );
+        }
+      });
+      render();
+    }
+    selectors.forEach((select) =>
+      select.addEventListener('change', () => {
+        render();
+        const next = new URL(location.href);
+        next.hash = selectors
+          .map(({ value }) => value || 'sans-evenement')
+          .join('~');
+        if (next.hash !== location.hash) history.pushState(null, '', next);
+      }),
+    );
+    window.addEventListener('popstate', restore);
+    window.addEventListener('hashchange', restore);
+    restore();
+    for (const select of selectors) select.disabled = false;
+    if (location.hash.startsWith('#terrain-') && location.hash.includes('~'))
+      document.getElementById('chronologie')?.scrollIntoView();
   }
 </script>

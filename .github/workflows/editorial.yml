@@ -30,6 +30,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+      - name: Vérifier la fenêtre sur toute la durée du job
+        id: poll-gate
+        run: node scripts/check-poll-publication.mjs 28
       - name: Restaurer les validateurs HTTP (redaction)
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -76,6 +82,9 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .node-version
+      - name: Vérifier la fenêtre sur toute la durée du job
+        id: poll-gate
+        run: node scripts/check-poll-publication.mjs 30
       - run: npm ci --ignore-scripts
       - name: Préparer la lecture isolée des PDF
         run: |

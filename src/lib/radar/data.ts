@@ -25,10 +25,12 @@ import electoralAirtimeRows from '../../data/airtime-electoral.json';
 import { electoralAirtime } from './airtime.mjs';
 import {
   analysedPolls,
+  canonicalInstitute,
   digest,
   methodVersion,
   pairedTransitions,
   scenarioPairs,
+  validateScopeReviews,
 } from './polls.mjs';
 import {
   radarCutoff,
@@ -48,11 +50,15 @@ const protocolSchema = z.strictObject({
   description: z.string().min(1).max(500),
 });
 
-const closedDay = radarCutoff(new Date());
+const now = new Date();
+const closedDay = radarCutoff(now);
 export const asOf = dateSchema.parse(
   process.env.POLRADAR_RADAR_CUTOFF ?? closedDay,
 );
 if (asOf > closedDay) throw Error('Date d’arrêt du Radar non close');
+// The build pins the last closed civil day across both static passes.
+// Documentary attestations may be checked on the following publication day.
+export const methodologyReviewedThrough = shiftDay(asOf, 1);
 export const methodUrl = '/radar/#methode';
 const sourceById = new Map(sources.map((source) => [source.id, source]));
 const pollsById = new Map(documentedPolls.map((poll) => [poll.id, poll]));
@@ -83,6 +89,7 @@ export function evidenceFor(id: string) {
     institute: poll.institute,
     commissioner: poll.commissioner,
     title: poll.scenario,
+    round: poll.round,
     start: poll.fieldworkStart,
     end: poll.fieldworkEnd,
     published: poll.published,
@@ -115,11 +122,18 @@ for (const protocol of reviewedProtocols) {
     );
 }
 
+validateScopeReviews(documentedPolls);
 const { series, observations, publicPolls, coverage } = analysedPolls(
   documentedPolls,
   asOf,
+  methodologyReviewedThrough,
 );
-const pairs = scenarioPairs(observations, reviewedProtocols, asOf);
+const pairs = scenarioPairs(
+  observations,
+  reviewedProtocols,
+  asOf,
+  methodologyReviewedThrough,
+);
 const transitions = pairedTransitions(pairs, asOf);
 const byNewest = <T extends { date: string; id: string }>(a: T, b: T) =>
   b.date.localeCompare(a.date) || a.id.localeCompare(b.id);
@@ -548,7 +562,9 @@ const current = {
     surveys: surveyFingerprint.length,
     scenarios: publicPolls.length,
     observations: coverage.reviewed,
-    institutes: new Set(publicPolls.map(({ institute }) => institute)).size,
+    institutes: new Set(
+      publicPolls.map(({ institute }) => canonicalInstitute(institute)),
+    ).size,
     proposals: proposalFingerprint.length,
   },
   surveys: surveyFingerprint,
@@ -577,6 +593,7 @@ export const radarCore = {
   methodVersion,
   asOf,
   methodologyUrl: methodUrl,
+  methodologyReviewedThrough,
   coverage,
   edition,
   series,

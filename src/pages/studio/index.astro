@@ -5,10 +5,12 @@ import { studioRights } from '../../lib/studio-rights';
 import {
   studioItems,
   studioEmbedEdition,
+  studioEmbedEditions,
   studioFamilies,
   studioHostedArchive,
   studioPollArchives,
 } from '../../lib/studio';
+import { editionId } from '../../lib/chart-publication';
 import { formatDate, meta } from '../../lib/data';
 import { pollReferenceDate } from '../../lib/features.mjs';
 import { archivedRetirement } from '../../lib/retirement-embed.mjs';
@@ -21,6 +23,7 @@ type Option = {
   poll?: string;
   institute?: string;
   archive?: string;
+  edition?: string;
 };
 const families = Object.entries(studioFamilies)
   .map(([id, name]): { id: string; name: string; items: Option[] } => ({
@@ -32,10 +35,18 @@ const families = Object.entries(studioFamilies)
       .map((item) => ({
         ...item,
         archive: item.generated
-          ? undefined
+          ? studioEmbedEditions.has(item.id)
+            ? studioHostedArchive(studioEmbedEdition(item.id).frozen)?.svg
+            : undefined
           : item.family === 'retraites'
             ? archivedRetirement(item.id.slice('retraites-'.length)).image
             : studioHostedArchive(studioEmbedEdition(item.id).frozen)?.svg,
+        edition:
+          item.generated && studioEmbedEditions.has(item.id)
+            ? '/graphiques/editions/' +
+              editionId(studioEmbedEdition(item.id).frozen) +
+              '.svg'
+            : undefined,
       })),
   }))
   .filter((f) => f.items.length);
@@ -112,6 +123,7 @@ const institutes = [
                   data-poll={i.poll}
                   data-institute={i.institute}
                   data-archive={i.archive}
+                  data-edition={i.edition}
                   selected={i.id === first.id}
                 >
                   {i.label}

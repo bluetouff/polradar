@@ -38,6 +38,7 @@ const choices = new Map<
     poll?: string;
     institute?: string;
     archive?: string;
+    edition?: string;
   }
 >();
 for (const set of sets)
@@ -48,6 +49,7 @@ for (const set of sets)
       poll: opt.dataset.poll,
       institute: opt.dataset.institute,
       archive: opt.dataset.archive,
+      edition: opt.dataset.edition,
     });
 let selection: Publication | undefined;
 let pollArchiveData: PollArchiveData | undefined;
@@ -271,6 +273,10 @@ async function refresh() {
 }
 function renderSelection(data: Publication) {
   node('proof').hidden = false;
+  node('proof').toggleAttribute(
+    'data-radar-pair',
+    data.id.startsWith('radar-paire-') || data.id === 'radar-configurations',
+  );
   node('prompt').hidden = true;
   node('title').textContent = data.graphic.title;
   node('date').textContent = data.graphic.dateLabel;
@@ -287,12 +293,20 @@ function renderSelection(data: Publication) {
   );
   node<HTMLAnchorElement>('page').href = data.pageUrl;
   const archive = choices.get(data.id)?.archive;
+  const edition = choices.get(data.id)?.edition;
   const archiveLink = node<HTMLAnchorElement>('archive-link');
-  if (archive) archiveLink.href = archive;
-  archiveLink.hidden = !archive;
+  if (archive || edition) {
+    archiveLink.href = (archive || edition)!;
+    archiveLink.textContent = archive
+      ? 'Ouvrir le SVG archivé'
+      : 'Ouvrir le SVG figé de cette édition';
+  }
+  archiveLink.hidden = !archive && !edition;
   node('archive-note').textContent = archive
     ? 'Polradar conserve une édition de ce graphique à son adresse par empreinte. Ouvrez le SVG pour consulter la date et les références de cette édition.'
-    : 'Édition consultable dans le Studio. Pour la conserver, téléchargez le SVG ou le HTML autonome.';
+    : edition
+      ? 'Cette adresse identifie le SVG de l’édition courante par son empreinte. Téléchargez-le pour conserver cette version.'
+      : 'Édition consultable dans le Studio. Pour la conserver, téléchargez le SVG ou le HTML autonome.';
   updateTable(data);
   if (investigation && investigationButton) {
     investigation.dataset.path = '/studio/#' + encodeURIComponent(data.id);
