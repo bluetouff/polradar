@@ -123,7 +123,11 @@ func (c *snapshot) publicData(a dataArgs) (any, bool, error) {
 	collected, checked := nullable(data.collected), nullable(data.checked)
 	comparison, refs := data.comparison, data.refs
 	if a.ID != "" {
-		if r := data.publication(a.ID); r != nil {
+		r := data.publication(a.ID)
+		if r == nil && a.Collection == "radar" {
+			r = radarPublication(data, a.ID)
+		}
+		if r != nil {
 			result := map[string]any{"collection": a.Collection, "publication": r, "rubrique": site + def.page, "collecteLe": collected, "jeuVerifieLe": checked}
 			if def.reference != "" {
 				s, ok := refs[r.str(def.reference)]

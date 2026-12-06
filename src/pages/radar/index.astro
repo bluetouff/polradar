@@ -30,16 +30,25 @@ const previous = radarCore.archives.find(
   />
   <div class="radar">
     <header class="radar-intro">
-      <div>
-        <h1>Le Radar</h1>
-        <p>
-          Données arrêtées au <time datetime={asOf}>{formatDate(asOf)}</time>,
-          fin de journée à Paris.
-        </p>
-      </div>
+      <h1>Le Radar</h1>
+      <p>Sondages et chronologie de campagne</p>
+      <p class="radar-cutoff">
+        Au <time datetime={asOf}>{formatDate(asOf)}</time>, fin de journée à
+        Paris
+      </p>
+    </header>
+    <nav class="radar-paths" aria-label="Parcours du Radar">
+      <a href="#hypotheses">Comparer</a>
+      <a href="#series">Suivre</a>
+      <a href="#chronologie">Situer</a>
+    </nav>
+    <RadarPairs />
+    <RadarSeries />
+    <RadarChronology />
+    <aside class="radar-coverage" aria-label="Couverture de l’édition">
       <dl>
         <div>
-          <dt>Terrains identifiés</dt>
+          <dt>Terrains</dt>
           <dd>{n.format(edition.counts.surveys)}</dd>
         </div>
         <div>
@@ -51,33 +60,22 @@ const previous = radarCore.archives.find(
           <dd>{n.format(edition.counts.institutes)}</dd>
         </div>
       </dl>
-      {changes.status === 'disponible' && previous ? (
+      {changes.status === 'disponible' && previous && (
         <p>
           Depuis{' '}
-          <a href={previous.url}>
-            l’édition arrêtée au {formatDate(previous.asOf)}
-          </a>{' '}
-          · {changes.newSurveys?.length ?? 0} terrains ajoutés ·{' '}
-          {changes.updatedSurveys?.length ?? 0} terrains mis à jour ·{' '}
-          {changes.newProposals?.length ?? 0} propositions ajoutées.
+          <a href={previous.url}>l’édition du {formatDate(previous.asOf)}</a>,
+          {changes.newSurveys?.length ?? 0} terrains ajoutés et{' '}
+          {changes.updatedSurveys?.length ?? 0} mis à jour.
         </p>
-      ) : (
-        <p>Première édition du Radar.</p>
       )}
-    </header>
-    <nav class="radar-reading" aria-label="Dans Le Radar">
-      <a href="#series">Variations et dispersion</a>
-      <a href="#hypotheses">Hypothèses</a>
-      <a href="#chronologie">Chronologie</a>
-      <a href="#medias-et-sondages">Temps de parole</a>
-      <a href="#preoccupations-programmes">Préoccupations et programmes</a>
-      <a href="#modifications">Modifications</a>
-      <a href="/radar/editions/">Archives</a>
-      <a href="#methode">Méthode et exports</a>
-    </nav>
-    <RadarSeries />
-    <RadarPairs />
-    <RadarChronology />
+      <nav class="radar-reading" aria-label="Autres sections du Radar">
+        <a href="#medias-et-sondages">Temps de parole</a>
+        <a href="#preoccupations-programmes">Préoccupations et programmes</a>
+        <a href="#modifications">Modifications</a>
+        <a href="/radar/editions/">Archives des éditions</a>
+        <a href="#methode">Méthode et exports</a>
+      </nav>
+    </aside>
     <RadarContext />
     <section class="radar-section" id="methode">
       <h2>Méthode et réutilisation</h2>

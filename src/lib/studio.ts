@@ -29,6 +29,12 @@ import { sourceCommit } from '../../scripts/release-revision.mjs';
 import { legislativeVotes } from './votes-data';
 import { chambers } from './legislative-votes.mjs';
 import { studioCard } from './studio-card';
+import {
+  comparisonScale,
+  orderedPairRows,
+  points,
+  reading,
+} from './radar/graphics.mjs';
 import { studioMaps } from './studio-maps';
 import {
   asOf as radarAsOf,
@@ -547,41 +553,58 @@ for (const provider of predictionMarkets.providers) {
 const radarNumber = new Intl.NumberFormat('fr-FR', {
   maximumFractionDigits: 2,
 });
-const radarPair = radarPairs[0];
-if (radarPair) {
-  const title = 'Deux configurations · ' + radarPair.institute;
-  const a = radarEvidence(radarPair.aId),
-    b = radarEvidence(radarPair.bId);
+const radarScale = comparisonScale(radarPairs);
+function publishRadarPair(radarPair: (typeof radarPairs)[number], key: string) {
+  const title = 'Deux hypothèses · ' + radarPair.institute;
+  const a = radarEvidence(radarPair.aId);
+  const b = radarEvidence(radarPair.bId);
+  const results = orderedPairRows(radarPair.results);
   publish(
     'radar',
-    'configurations',
-    title,
+    key,
+    radarPair.institute +
+      ' · ' +
+      formatDate(a.published!) +
+      ' · ' +
+      radarPair.aNumber +
+      ' / ' +
+      radarPair.bNumber +
+      ' · ' +
+      radarPair.title,
     studioCard({
       title,
       desk: 'Sondages · Le Radar',
       date: formatDate(radarAsOf) + ' · ' + radarMethod,
-      lines: radarPair.results.map((row) => ({
+      lines: results.map((row) => ({
         name: row.name,
         reading:
-          (row.a === null ? row.aStatus : radarNumber.format(row.a) + ' %') +
-          ' en A · ' +
-          (row.b === null ? row.bStatus : radarNumber.format(row.b) + ' %') +
-          ' en B' +
-          (row.delta === null
-            ? ''
-            : ' · écart ' + radarNumber.format(row.delta) + ' points'),
+          'A ' +
+          reading(row.a, row.aStatus, row.aBelow) +
+          ' · B ' +
+          reading(row.b, row.bStatus, row.bBelow) +
+          ' · écart ' +
+          (row.delta === null ? 'indisponible' : points(row.delta)),
+        pair: row,
       })),
+      comparison: {
+        a: 'A (' + radarPair.aNumber + ') · ' + a.title,
+        b: 'B (' + radarPair.bNumber + ') · ' + b.title,
+        max: radarScale,
+      },
       note:
-        'Sondage ELABE pour BFMTV / La Tribune Dimanche. Terrain achevé le ' +
+        a.institute +
+        ' pour ' +
+        a.commissioner +
+        '. Terrain achevé le ' +
         formatDate(a.end) +
         '. Base utile A : ' +
-        a.usefulSample +
+        (a.usefulSample ?? 'inconnue') +
         ', B : ' +
-        b.usefulSample +
-        '. Comparaison de pourcentages publiés.',
+        (b.usefulSample ?? 'inconnue') +
+        '. Écart B − A en points de pourcentage.',
       sources: [
         {
-          label: 'Élabe · tableau des configurations',
+          label: 'Protocole · ' + radarPair.institute,
           url: radarPair.protocolUrl,
         },
         { label: 'Source A · p. ' + a.result.page, url: a.result.url },
@@ -601,8 +624,11 @@ if (radarPair) {
       'État B',
       'Source A',
       'Source B',
+      'Échelle maximale (%)',
+      'Seuil A (%)',
+      'Seuil B (%)',
     ],
-    radarPair.results.map((row) => [
+    results.map((row) => [
       sourceCommit,
       radarMethod,
       radarAsOf,
@@ -614,9 +640,15 @@ if (radarPair) {
       row.bStatus,
       a.result.url,
       b.result.url,
+      radarScale,
+      row.aBelow,
+      row.bBelow,
     ]),
   );
 }
+for (const pair of radarPairs) publishRadarPair(pair, pair.id);
+// Preserve the original public link to the comparison.
+if (radarPairs[0]) publishRadarPair(radarPairs[0], 'configurations');
 if (radarPriorities) {
   const report = radarPriorities;
   const title = 'Priorités déclarées pour le prochain exécutif';
@@ -694,7 +726,11 @@ function withStudioData(svg: string, data: object) {
 
 export const studioEmbedEditions = new Map(
   items
-    .filter((item) => !item.generated && item.family !== 'retraites')
+    .filter(
+      (item) =>
+        (!item.generated && item.family !== 'retraites') ||
+        item.id.startsWith('radar-paire-'),
+    )
     .map(({ id, live, graphic: original, columns, rows }) => {
       const { svg, ...graphic } = original;
       const data = {

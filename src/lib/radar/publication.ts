@@ -29,8 +29,8 @@ const getEvidence = (ids: string[]) =>
 export const radarPublication = {
   ...radarCore,
   evidence: getEvidence([
-    ...series.flatMap(({ dispersion, variation }) => [
-      ...dispersion.points.map(({ observationId }) => observationId),
+    ...series.flatMap(({ observations, variation }) => [
+      ...observations.map(({ observationId }) => observationId),
       ...variation.pairs.flatMap(({ observationId, previousId }) => [
         observationId,
         previousId,
@@ -79,7 +79,7 @@ export const radarEntries = {
         amplitude: 'points-de-pourcentage',
       },
       evidence: getEvidence([
-        ...row.dispersion.points.map(({ observationId }) => observationId),
+        ...row.observations.map(({ observationId }) => observationId),
         ...row.variation.pairs.flatMap(({ observationId, previousId }) => [
           observationId,
           previousId,

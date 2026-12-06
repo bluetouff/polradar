@@ -8,6 +8,7 @@ import {
   pairedTransitions,
   scenarioDifference,
   scenarioPairs,
+  validateScopeReviews,
 } from '../src/lib/radar/polls.mjs';
 import {
   radarCutoff,
@@ -71,6 +72,7 @@ test('Médiane, amplitude et écart interquartile sur sources exactes', () => {
   assert.equal(distribution([2100, 2150, 2200, 2250, 2300]).iqr, 1);
   assert.equal(distribution([0, 0, 0]).amplitude, 0);
   assert.equal(distribution([100, 200, 300, 400]).median, 2.5);
+  assert.equal(distribution([0, 100, 200, 300, 400, 500]).iqr, 2.5);
   for (const values of [[], [200], [-50, 200]])
     assert.equal(distribution(values).median, null);
 });
@@ -218,11 +220,93 @@ test('Élabe, tableau original page 8 : six scénarios, quinze paires, un seul i
   assert.equal(pair.results.find((row) => row.id === 'attal').b, 10);
   assert.equal(pair.results.find((row) => row.id === 'philippe').a, 15);
   assert.equal(pair.results.find((row) => row.id === 'philippe').b, null);
-  const comparison = pairedTransitions(pairs, asOf).find(
+  assert.equal(
+    pairedTransitions(pairs, asOf).some(({ id }) => id === pair.transitionId),
+    false,
+  );
+  const comparison = pairedTransitions(pairs, '2026-11-26').find(
     (row) => row.id === pair.transitionId,
   );
   assert.equal(comparison.pairIds.length, 1);
   assert.ok(comparison.results.every((row) => row.median === null));
+});
+
+test('OpinionWay : les preuves lient trois duels identiques, avec un terrain à 35 jours', () => {
+  const today = '2026-12-06';
+  validateScopeReviews(polls);
+  const atCutoff = analysedPolls(polls, asOf);
+  const reviewed = analysedPolls(polls, asOf, today);
+  const isMatch = (row) =>
+    row.candidateId === 'philippe' &&
+    row.referenceObservationId === 'opinionway-2026-11-26-10400-p13';
+  const old = atCutoff.series.find(isMatch);
+  const updated = reviewed.series.find(isMatch);
+  assert.equal(old.variation.count, 0);
+  assert.ok(updated.legacyIds.includes(old.id));
+  assert.equal(updated.scopeAttestation.length, 3);
+  assert.deepEqual(
+    updated.observations.map(({ value }) => value),
+    [41, 44, 44],
+  );
+  assert.deepEqual(
+    updated.variation.pairs.map(({ delta, days }) => [delta, days]),
+    [[-3, 35]],
+  );
+  assert.equal(updated.variation.median, null);
+  const allPairs = scenarioPairs(reviewed.observations, protocols, asOf, today);
+  const opposed = allPairs.find(
+    ({ aId, bId }) =>
+      aId === 'opinionway-2026-11-26-10400-p13' &&
+      bId === 'opinionway-2026-11-26-10400-p14',
+  );
+  assert.deepEqual(opposed.results.find(({ id }) => id === 'lepen').delta, 10);
+  const firstRound = reviewed.series.filter(
+    (row) =>
+      row.candidateId === 'melenchon' &&
+      row.referenceObservationId.startsWith('opinionway-') &&
+      row.round === 'premier',
+  );
+  assert.ok(
+    firstRound.some(
+      (row) => row.referenceObservationId === 'opinionway-2026-12-02-10406-p10',
+    ),
+  );
+  assert.equal(
+    firstRound.find(
+      (row) => row.referenceObservationId === 'opinionway-2026-11-26-10400-p12',
+    ).observations.length,
+    1,
+  );
+  assert.throws(
+    () =>
+      validateScopeReviews(
+        polls.map((poll) =>
+          poll.id === updated.referenceObservationId
+            ? { ...poll, method: 'Même panel réinterrogé' }
+            : poll,
+        ),
+      ),
+    /à relire/,
+  );
+});
+
+test('Les alias d’un institut comptent une fois et la valeur absente ne réactive pas un terrain plus ancien', () => {
+  const rows = [
+    fixture('Ifop', 'a', '2026-10-25', 20),
+    fixture('Ifop-Fiducial', 'b', '2026-11-24', 21),
+    fixture('Ifop', 'c', '2026-11-29', null),
+    fixture('Autre', 'd', '2026-11-28', 0),
+  ];
+  assert.deepEqual(
+    alice(rows).dispersion.points.map(({ institute, value }) => [
+      institute,
+      value,
+    ]),
+    [['Autre', 0]],
+  );
+  assert.equal(alice(rows.slice(0, 2)).variation.pairs[0].delta, 1);
+  assert.equal(alice(rows).variation.count, 0);
+  assert.equal(alice(rows).observations.length, 3);
 });
 
 test('Ifop 10405 : les pages et effectifs utiles de la notice bornent la comparaison', () => {

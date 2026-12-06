@@ -109,12 +109,21 @@ func radarAddFact(item *answerItem, row record, field, label, unit, sourceID str
 }
 
 func radarArchived(rows []record, day string) record {
-	zone, err := time.LoadLocation("Europe/Paris")
+	zone, err := answerAsOfParis()
 	if err != nil {
 		return nil
 	}
+	date, err := time.ParseInLocation(time.DateOnly, day, zone)
+	if err != nil {
+		return nil
+	}
+	return radarArchiveAt(rows, date.AddDate(0, 0, 1).Add(-time.Nanosecond), zone)
+}
+
+func radarArchiveAt(rows []record, cutoff time.Time, zone *time.Location) record {
 	var selected record
 	latest := time.Time{}
+	day := cutoff.In(zone).Format(time.DateOnly)
 	for _, row := range rows {
 		if status := row.str("status"); status != "edition-verifiee" && status != "edition-retiree" {
 			continue
@@ -124,11 +133,63 @@ func radarArchived(rows []record, day string) record {
 			when = row.str("observedAt")
 		}
 		t, err := time.Parse(time.RFC3339Nano, when)
-		if err == nil && t.In(zone).Format(time.DateOnly) <= day && t.After(latest) {
+		if err == nil && row.str("asOf") <= day && !t.After(cutoff) && t.After(latest) {
 			selected, latest = row, t
 		}
 	}
 	return selected
+}
+
+var (
+	radarCutoffMarker = regexp.MustCompile(`\b(au|en date du|a la date du|jusqu au|avant le) (` + answerAsOfCalendar + `)\b`)
+	radarInstant      = regexp.MustCompile(`\b[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,9})?(?:Z|[+-][0-9]{2}:[0-9]{2})\b`)
+)
+
+func radarRequestedCutoff(question, text, route string, zone *time.Location) (time.Time, string, bool) {
+	if raw := radarInstant.FindString(question); raw != "" {
+		stamp, err := time.Parse(time.RFC3339Nano, raw)
+		if err == nil {
+			return stamp, raw, true
+		}
+		return time.Time{}, "", true
+	}
+	marker := radarCutoffMarker.FindStringSubmatch(text)
+	dates := answerDates(question)
+	if len(marker) > 0 {
+		var ok bool
+		dates, ok = historyDates(marker[2])
+		if !ok {
+			return time.Time{}, "", true
+		}
+	} else if route == "paire" &&
+		!answerHas(text, "etait disponible", "etaient disponibles", "a l epoque", "affichait", "connues", "connus") {
+		// In a comparison question, an unqualified day locates the survey.
+		return time.Time{}, "", false
+	}
+	if len(dates) != 1 {
+		return time.Time{}, "", len(dates) > 1 || answerAsOfDate.MatchString(text)
+	}
+	day, err := time.ParseInLocation(time.DateOnly, dates[0], zone)
+	if err != nil {
+		return time.Time{}, "", true
+	}
+	if len(marker) > 0 && marker[1] == "avant le" {
+		return day.Add(-time.Nanosecond), "avant le " + dates[0], true
+	}
+	return day.AddDate(0, 0, 1).Add(-time.Nanosecond), dates[0], true
+}
+
+func radarPublication(data *publishedCollection, id string) record {
+	if row := data.publication(id); row != nil || !strings.HasPrefix(id, "serie-") {
+		return row
+	}
+	for _, row := range data.rows {
+		var aliases []string
+		if json.Unmarshal(row["legacyIds"], &aliases) == nil && slices.Contains(aliases, id) {
+			return data.publication(row.str("id"))
+		}
+	}
+	return nil
 }
 
 func (c *snapshot) answerRadar(args answerArgs, text string, people []candidate) (documentaryAnswer, bool, error) {
@@ -149,22 +210,32 @@ func (c *snapshot) answerRadar(args answerArgs, text string, people []candidate)
 		return answer, true, err
 	}
 	var row record
-	if route == "archives" {
-		if dates := answerDates(args.Question); len(dates) == 1 {
-			row = radarArchived(data.rows, dates[0])
-			if row == nil {
-				answer.describe("sans-resultat", "archive_indisponible", "Aucune édition du Radar dont la publication est attestée à cette date.")
-				answer.Coverage.Scope = "Éditions attestées au " + dates[0]
-				answer.Coverage.URL = site + "/radar/editions/"
-				answer.Links = []answerLink{{"Registre des archives vérifiées", answer.Coverage.URL}}
-				answer.citeAbsence("registre", answer.Explanation, answer.Coverage.URL)
-				return answer, true, nil
-			}
+	zone, zoneErr := answerAsOfParis()
+	if zoneErr != nil {
+		return answer, true, zoneErr
+	}
+	limit, label, historic := radarRequestedCutoff(args.Question, text, route, zone)
+	if historic {
+		const register = site + "/radar/editions/"
+		if limit.IsZero() {
+			answer.describe("ambigu", "date_a_preciser", "Indiquez une date complète pour choisir l’édition qui était disponible.")
+			answer.Coverage.URL = register
+			answer.Links = []answerLink{{"Registre des archives vérifiées", register}}
+			return answer, true, nil
+		}
+		row = radarArchiveAt(data.rows, limit, zone)
+		if row == nil {
+			answer.describe("sans-resultat", "archive_indisponible", "Aucune édition du Radar dont la publication est attestée à cette date.")
+			answer.Coverage.Scope = "Éditions attestées · " + label
+			answer.Coverage.URL = register
+			answer.Links = []answerLink{{"Registre des archives vérifiées", register}}
+			answer.citeAbsence("registre", answer.Explanation, register)
+			return answer, true, nil
 		}
 	}
 	if row == nil {
 		for _, id := range answerID.FindAllString(strings.ToLower(args.Question), -1) {
-			if found := data.publication(id); found != nil {
+			if found := radarPublication(data, id); found != nil {
 				row = found
 				break
 			}
@@ -302,12 +373,22 @@ func (c *snapshot) answerRadar(args answerArgs, text string, people []candidate)
 		radarAddFact(&item, counts, "observations", "Scénarios relus admissibles", "", id)
 		radarAddFact(&item, counts, "institutes", "Instituts", "", id)
 		item.Summary = "Données arrêtées au " + row.str("asOf") + ". Méthode " + row.str("methodVersion") + "."
+		if historic {
+			stamp := row.str("publishedAt")
+			if stamp == "" {
+				stamp = row.str("observedAt")
+			}
+			item.Summary += " Disponibilité attestée le " + stamp + ". Révision " + row.str("sourceCommit") + "."
+		}
 		if export := row.str("export"); strings.HasPrefix(export, "https://github.com/bluetouff/polradar/releases/download/site-") {
 			answer.Links = append(answer.Links, answerLink{"Données de l’édition retenue", export})
 		}
 	}
 	answer.Results = append(answer.Results, item)
 	answer.finish(1, "Le résultat, la méthode et les liens gardent la révision de référence.")
+	if historic && route != "archives" && route != "edition" {
+		answer.describe("partiel", "detail_dans_edition_figee", "Le registre identifie l’édition disponible à cette date. Consultez ses données figées pour le détail demandé.")
+	}
 	if item.Status == "donnees-insuffisantes" || item.Status == "non-publie-dans-le-registre" || item.Status == "archive-indisponible" {
 		answer.describe("partiel", item.Status, "Le périmètre demandé manque de données admissibles. Les éléments disponibles et les limites sont indiqués dans la rubrique.")
 	}

@@ -46,6 +46,29 @@ class SourceLinkTests(unittest.TestCase):
                 self.assertEqual((result['status'], result['reason']), (expected, reason))
                 self.assertIsNone(result['httpStatus'])
 
+    def test_notice_download_without_extension_requires_a_pdf(self):
+        host = 'www.commission-des-sondages.fr'
+        urls = [
+            f'https://{host}/notices/medias/fichiers/add/1234',
+            f'https://{host}/medias/fichiers/open/1234',
+            'https://example.org/ressources/notice#page=12',
+        ]
+        for url in urls:
+            source = {'id': 'notice-de-recette', 'url': url}
+            target = f'https://{host}/files/notices/recette.pdf'
+            with self.subTest(url=url):
+                with patch.object(links.watch, 'fetch',
+                                  return_value=(200, 'application/octet-stream',
+                                                b'\xef\xbb\xbf <!DOCTYPE html><html>', target)):
+                    self.assertEqual(links.inspect(source, {host})['status'], 'pdf-devenu-html')
+                with patch.object(links.watch, 'fetch',
+                                  return_value=(200, 'application/pdf', b'%PDF-1.6', target)):
+                    self.assertEqual(links.inspect(source, {host})['status'], 'deplace')
+        # A normal HTML page whose URL has no PDF semantics stays a normal link.
+        url = f'https://{host}/notices/'
+        with patch.object(links.watch, 'fetch', return_value=(200, 'text/html', b'<!DOCTYPE html>', url)):
+            self.assertEqual(links.inspect({'id': 'catalogue', 'url': url}, {host})['status'], 'accessible')
+
     def test_incremental_recheck_and_per_host_budget(self):
         def source(id, host='example.org'):
             return {'id': id, 'url': 'https://' + host + '/' + id}

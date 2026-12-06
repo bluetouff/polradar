@@ -76,11 +76,22 @@ export function pollPublicationWindows(rules) {
   return windows;
 }
 
-export function checkPollPublication(now = new Date(), rules = calendar) {
+export function checkPollPublication(
+  now = new Date(),
+  rules = calendar,
+  protectedMinutes = 0,
+) {
   if (!(now instanceof Date) || !Number.isFinite(+now))
     throw Error('Horloge électorale invalide');
+  if (
+    !Number.isInteger(protectedMinutes) ||
+    protectedMinutes < 0 ||
+    protectedMinutes > 120
+  )
+    throw Error('Durée de publication invalide');
+  const until = +now + protectedMinutes * 60_000;
   const windows = pollPublicationWindows(rules);
-  if (windows.some(({ start, end }) => +now >= start && +now < end))
+  if (windows.some(({ start, end }) => until >= start && +now < end))
     throw Error(
       'Livraison suspendue pendant la période électorale. Consulter docs/publication-sondages.md.',
     );

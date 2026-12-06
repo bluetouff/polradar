@@ -25,8 +25,7 @@ type documentaryQuestion struct {
 	Identifiants []string
 }
 
-// The shared bank keeps the archived URL expected by the previous service.
-// Current answers may cite the same score page through a verified PDF URL.
+// Versions can cite the same score page through a verified PDF URL.
 const documentaryPollPage = "/resultats/0/sources/0/url"
 
 func bindDocumentaryPollPage(c *snapshot, q *documentaryQuestion) {
@@ -59,6 +58,25 @@ func bindDocumentaryPollPage(c *snapshot, q *documentaryQuestion) {
 				}
 			}
 			return
+		}
+	}
+}
+
+func keepLegacyDocumentaryNotice(q *documentaryQuestion) {
+	if q.Outil != "polradar_donnees" || q.Arguments["collection"] != "sondages" {
+		return
+	}
+	const current = "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10333-pres-iv-opinionway-cnews-22-octobre.pdf"
+	const archived = "https://www.commission-des-sondages.fr/notices/medias/fichiers/add/2352"
+	for _, path := range []string{"/source/url", "/publications/0/notice"} {
+		if value, ok := q.Attendus[path].(string); ok && (value == current || value == current+"#page=12") {
+			legacy := archived + strings.TrimPrefix(value, current)
+			q.Attendus[path] = legacy
+			for i, citation := range q.Sources {
+				if citation == value {
+					q.Sources[i] = legacy
+				}
+			}
 		}
 	}
 }
@@ -213,6 +231,9 @@ func TestPublishedBancDocumentaire(t *testing.T) {
 		collection, _ := q.Arguments["collection"].(string)
 		if (collection == "senat" || collection == "parlement-europeen") && c.contract.major(collection) != dataMajor {
 			continue
+		}
+		if c.commit == answerLegacyCommit {
+			keepLegacyDocumentaryNotice(&q)
 		}
 		bindDocumentaryPollPage(c, &q)
 		args, e := json.Marshal(q.Arguments)

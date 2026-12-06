@@ -1,7 +1,72 @@
 import { expect, test } from '@playwright/test';
 
-test('Le Radar est accessible de l’accueil, sans exécuter JavaScript', async ({
+test('le Radar affiche deux lignes lisibles à 390 × 844 et reste utilisable au clavier', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const thirdParties: string[] = [];
+  page.on('request', (request) => {
+    if (
+      page.url().startsWith('http') &&
+      !request.isNavigationRequest() &&
+      request.url().startsWith('http') &&
+      new URL(request.url()).origin !== new URL(page.url()).origin
+    )
+      thirdParties.push(request.url());
+  });
+  await page.goto('/radar/');
+  await expect(
+    page.getByRole('heading', { name: 'Le Radar', exact: true }),
+  ).toBeVisible();
+  const chart = page.locator('#hypotheses [data-radar-pair-chart]:visible');
+  await expect(chart).toBeVisible();
+  const rows = chart.locator('[data-radar-pair-row]');
+  const mobile = await rows.evaluateAll((elements) =>
+    elements.slice(0, 2).map((row) => ({
+      bottom: row.getBoundingClientRect().bottom,
+      label: row.querySelector('th')?.textContent?.trim(),
+      font: parseFloat(getComputedStyle(row.querySelector('th')!).fontSize),
+      marks: row.querySelectorAll('svg .radar-dot-a, svg .radar-dot-b').length,
+    })),
+  );
+  expect(mobile).toHaveLength(2);
+  for (const row of mobile) {
+    expect(row.bottom).toBeLessThan(786);
+    expect(row.label).toBeTruthy();
+    expect(row.font).toBeGreaterThanOrEqual(15);
+    expect(row.marks).toBe(2);
+  }
+  const survey = page.getByLabel('Enquête', { exact: true });
+  const pair = page.getByLabel('Paire A/B');
+  await survey.focus();
+  await page.keyboard.press('Tab');
+  await expect(pair).toBeFocused();
+  await survey.selectOption({ index: 1 });
+  const first = new URL(page.url()).hash;
+  await pair.selectOption({ index: 1 });
+  const second = new URL(page.url()).hash;
+  expect(first).toMatch(/^#paire-/);
+  expect(second).not.toBe(first);
+  await expect(page.locator(second)).toBeVisible();
+  await page.goBack();
+  await expect(page.locator(first)).toBeVisible();
+  await expect(pair).toHaveValue(first.slice(1));
+  await page.reload();
+  await expect(page.locator(first)).toBeVisible();
+  const proofs = page.locator(first).getByText('Voir les preuves et les bases');
+  await proofs.focus();
+  await page.keyboard.press('Enter');
+  await expect(
+    page.locator(first).getByRole('link', {
+      name: 'Lire le tableau et la méthode de l’institut',
+    }),
+  ).toBeVisible();
+  expect(thirdParties).toEqual([]);
+});
+
+test('les choix de la page et les anciens liens restent lisibles sans JavaScript', async ({
   browser,
+  request,
 }) => {
   const page = await browser.newPage({
     javaScriptEnabled: false,
@@ -16,108 +81,112 @@ test('Le Radar est accessible de l’accueil, sans exécuter JavaScript', async 
     page.getByRole('heading', { name: 'Le Radar', exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByRole('heading', {
-      name: 'Variations et dispersion des sondages',
+    page.locator('#hypotheses [data-radar-pair-chart]:visible'),
+  ).toBeVisible();
+  const catalogue = page.locator('#hypotheses details.radar-catalogue');
+  await catalogue.locator('summary').click();
+  const pairLink = catalogue.getByRole('link').last();
+  const href = (await pairLink.getAttribute('href'))!;
+  await pairLink.click();
+  const detail = page.locator(href);
+  await expect(detail).toBeVisible();
+  await expect(
+    page.locator('#hypotheses [data-radar-pair-chart]:visible'),
+  ).toHaveCount(1);
+  await expect(
+    detail.getByRole('columnheader', { name: /Écart/ }),
+  ).toBeVisible();
+  await detail.getByText('Voir les preuves et les bases').click();
+  await expect(
+    detail.getByRole('link', {
+      name: 'Lire le tableau et la méthode de l’institut',
     }),
   ).toBeVisible();
-  await page.locator('#series summary').first().click();
-  await expect(
-    page
-      .getByRole('heading', { name: 'Variation à périmètre constant' })
-      .first(),
-  ).toBeVisible();
-  await expect(
-    page.getByRole('link', { name: 'Données et preuves (JSON)' }),
-  ).toBeVisible();
+
+  const data = await (await request.get('/api/radar/v1.json')).json();
+  const series = data.series.find(
+    (row: { legacyIds: string[] }) => row.legacyIds.length > 0,
+  );
+  await page.goto('/radar/#' + series.legacyIds[0]);
+  await expect(page.locator('#' + series.id)).toBeVisible();
+  const terrain = data.chronology.terrains[1];
+  await page.goto('/radar/#terrain-' + terrain.id);
+  await expect(page.locator('#terrain-' + terrain.id)).toBeVisible();
+  const event = data.chronology.events[1];
+  await page.goto('/radar/#evenement-' + event.id);
+  await expect(page.locator('#evenement-' + event.id)).toBeVisible();
   await expect
     .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
     .toBeLessThanOrEqual(320);
   await page.close();
 });
 
-test('Les filtres natifs gardent une adresse locale, les sources et les exports', async ({
+test('les séries et la frise conservent leurs observations, dates et sources', async ({
   page,
   request,
 }) => {
-  await page.setViewportSize({ width: 390, height: 900 });
-  const thirdParties: string[] = [];
-  page.on('request', (request) => {
-    if (
-      page.url().startsWith('http') &&
-      !request.isNavigationRequest() &&
-      new URL(request.url()).origin !== new URL(page.url()).origin &&
-      request.url().startsWith('http')
-    )
-      thirdParties.push(request.url());
-  });
-  await page.goto('/radar/');
-  const scenario = page.getByLabel('Personne et configuration');
-  await expect(scenario).toBeVisible();
-  await scenario.focus();
-  await page.keyboard.press('Shift+Tab');
-  await page.keyboard.press('Tab');
-  await expect(scenario).toBeFocused();
-  await scenario.selectOption({ index: 1 });
-  await expect.poll(() => new URL(page.url()).hash).toMatch(/^#serie-/);
-  const target = new URL(page.url()).hash;
-  await expect(page.locator(target)).toHaveAttribute('open', '');
-  await page.locator(target).locator('.radar-evidence > summary').click();
+  const data = await (await request.get('/api/radar/v1.json')).json();
+  await page.goto('/radar/#series');
+  const chosen = data.series.find(
+    (row: { candidateId: string; variation: { count: number } }) =>
+      row.candidateId === 'philippe' && row.variation.count > 0,
+  );
+  const person = page.locator('#series-group');
+  const config = page.getByLabel('Configuration', { exact: true });
+  await person.selectOption('philippe');
+  if (chosen) await config.selectOption(chosen.id);
+  const target = page.locator(new URL(page.url()).hash);
+  await expect(target).toBeVisible();
   await expect(
-    page
-      .locator(target)
-      .getByRole('link', { name: /Résultats, page/ })
-      .first(),
+    target.getByRole('heading', { name: 'Édouard Philippe' }),
   ).toBeVisible();
-  await page.reload();
-  await expect(page.locator(target)).toHaveAttribute('open', '');
-  const media = page.getByLabel('Média du relevé mensuel');
-  await expect(media).toBeVisible();
-  await media.selectOption({ label: 'France 2' });
+  await target.getByText('Voir les données et les notices').click();
+  await expect(
+    target.getByRole('link', { name: /Résultats, page/ }).first(),
+  ).toBeVisible();
+  await page
+    .getByLabel('Média du relevé mensuel')
+    .selectOption({ label: 'France 2' });
   await expect(
     page.getByRole('region', { name: 'Chronologie mensuelle · France 2' }),
   ).toBeVisible();
-  await expect(
-    page.getByRole('region', { name: 'Chronologie mensuelle · BFMTV' }),
-  ).toHaveCount(0);
-  expect(thirdParties).toEqual([]);
 
-  const response = await request.get('/api/radar/v1.json');
-  expect(response.ok()).toBe(true);
-  const data = await response.json();
-  const counts = new Map<string, number>();
-  const series: { id: string; title: string }[] = data.series;
-  for (const { title } of series)
-    counts.set(title, (counts.get(title) ?? 0) + 1);
-  const choices = await scenario
-    .locator('option')
-    .evaluateAll((options) =>
-      Object.fromEntries(
-        options.map((option) => [
-          (option as HTMLOptionElement).value,
-          option.textContent,
-        ]),
-      ),
-    );
-  for (const { id, title } of series)
-    if ((counts.get(title) ?? 0) > 1)
-      expect(choices[id]).toContain('notice p.');
-  expect(series.some(({ id }) => '#' + id === target)).toBe(true);
-  expect(data.sourceCommit).toHaveLength(40);
-  expect(data.methodVersion).toBe('radar-v1');
+  await page.goto('/radar/#chronologie');
+  const survey = page.getByLabel('Enquête de référence');
+  const eventControl = page.getByLabel('Événement', { exact: true });
+  const terrain = data.chronology.terrains[1];
+  const event = data.chronology.events.find(
+    (row: { dateKind: string }) => row.dateKind !== 'mise-a-jour',
+  );
+  await survey.selectOption('terrain-' + terrain.id);
+  await eventControl.selectOption('evenement-' + event.id);
+  await expect(page.locator('article#terrain-' + terrain.id)).toContainText(
+    'Publication',
+  );
+  await expect(page.locator('article#evenement-' + event.id)).toBeVisible();
+  await expect(page.locator('[data-chron-relation]')).not.toBeEmpty();
+  await page.reload();
+  await expect(survey).toHaveValue('terrain-' + terrain.id);
+  await expect(eventControl).toHaveValue('evenement-' + event.id);
+  await page.getByText('Voir les preuves de datation').click();
+  await expect(
+    page.getByRole('link', {
+      name: 'Données de la frise, heures vérifiées et sources',
+    }),
+  ).toBeVisible();
   const csv = await request.get('/api/radar/sondages-csv.txt');
   expect(csv.ok()).toBe(true);
-  expect(await csv.text()).toContain(data.sourceCommit);
+  expect(await csv.text()).toContain('"fin terrain A","fin terrain B"');
+  expect(data.methodVersion).toBe('radar-v2');
   const release = await (await request.get('/build.json')).json();
+  expect(data.sourceCommit).toHaveLength(40);
   expect(data.sourceCommit).toBe(release.sourceCommit);
 });
 
-test('Les hypothèses gardent leurs preuves, les archives leur disponibilité', async ({
+test('le comparateur de sondages conserve les preuves Élabe et les états non testés', async ({
   page,
   request,
 }) => {
-  await page.goto('/sondages/comparer/');
-  const selector = page.getByLabel('Enquête et paire de scénarios');
-  await expect(selector).toBeVisible();
   const data = await (await request.get('/api/radar/v1.json')).json();
   const pair = data.pairs.find(
     (row: { aId: string; bId: string }) =>
@@ -125,14 +194,15 @@ test('Les hypothèses gardent leurs preuves, les archives leur disponibilité', 
       row.bId === 'elabe-2026-11-14-attal',
   );
   expect(pair).toBeTruthy();
-  await selector.selectOption(pair.id);
+  await page.goto('/sondages/comparer/#' + pair.id);
   const detail = page.locator('#' + pair.id);
   await expect(
     detail.getByRole('row', { name: /Jean-Luc Mélenchon/ }),
-  ).toContainText('+0,5 pt');
+  ).toContainText(/\+0,5\s*pt/);
   await expect(
     detail.getByRole('row', { name: /Gabriel Attal/ }),
   ).toContainText('Non testé');
+  await detail.getByText('Voir les preuves et les bases').click();
   await expect(
     detail.getByRole('link', {
       name: 'Lire le tableau et la méthode de l’institut',
@@ -157,4 +227,56 @@ test('Les hypothèses gardent leurs preuves, les archives leur disponibilité', 
       ),
     ).toBeVisible();
   }
+});
+
+test('le Studio et l’édition SVG figée reprennent exactement la paire publique', async ({
+  page,
+  request,
+}) => {
+  const data = await (await request.get('/api/radar/v1.json')).json();
+  const pair = data.pairs.find(
+    (row: { aId: string; bId: string }) =>
+      row.aId === 'elabe-2026-11-14-philippe' &&
+      row.bId === 'elabe-2026-11-14-attal',
+  );
+  const id = 'radar-' + pair.id;
+  const catalogue = await (
+    await request.get('/api/documentation/graphiques.json')
+  ).json();
+  const published = catalogue.items.find(
+    (item: { id: string }) => item.id === id,
+  );
+  const frozen = await request.get(new URL(published.fige).pathname);
+  expect(frozen.ok()).toBe(true);
+  const svg = await frozen.text();
+  const source = await page.evaluate((source) => {
+    const doc = new DOMParser().parseFromString(source, 'image/svg+xml');
+    return JSON.parse(doc.querySelector('metadata#studio-data')!.textContent!);
+  }, svg);
+  expect(source.rows[0][0]).toBe(data.sourceCommit);
+  expect(source.rows[0][1]).toBe(data.methodVersion);
+  expect(source.rows).toHaveLength(pair.results.length);
+  for (const row of pair.results) {
+    const exported = source.rows.find(
+      (entry: unknown[]) => entry[3] === row.name,
+    );
+    expect(exported.slice(4, 9)).toEqual([
+      row.a,
+      row.b,
+      row.delta,
+      row.aStatus,
+      row.bStatus,
+    ]);
+  }
+  await page.goto('/studio/#' + id);
+  await expect(page.locator('#studio-title')).toContainText(pair.institute);
+  await expect(page.locator('#studio-img')).toHaveAttribute(
+    'src',
+    /^data:image\/svg\+xml;base64/,
+  );
+  await page.getByText('Édition archivée', { exact: true }).click();
+  await expect(page.locator('#studio-archive-link')).toHaveAttribute(
+    'href',
+    new URL(published.fige).pathname,
+  );
 });

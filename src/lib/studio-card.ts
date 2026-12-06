@@ -1,11 +1,13 @@
 import type { Graphic } from './chart-publication';
 import { escapeHtml as esc } from './escape-html.mjs';
 import { wrapLabel } from './proposal-view.mjs';
+import { laneX, pairLane } from './radar/graphics.mjs';
 
 interface Line {
   name: string;
   reading: string;
   value?: number | null;
+  pair?: { a: number | null; b: number | null };
 }
 interface Card {
   title: string;
@@ -16,6 +18,7 @@ interface Card {
   sources: Graphic['sources'];
   page: string;
   scale?: number;
+  comparison?: { a: string; b: string; max: number };
 }
 
 export function studioCard({
@@ -27,9 +30,13 @@ export function studioCard({
   sources,
   page,
   scale,
+  comparison,
 }: Card): Graphic {
-  const width = 640;
-  let y = 45;
+  const width = comparison ? 360 : 640;
+  const inset = comparison ? 20 : 34;
+  const plotWidth = width - 2 * inset;
+  const rowSize = comparison ? 19 : 16;
+  let y = comparison ? 32 : 45;
   function linesAt(
     value: string,
     limit: number,
@@ -37,13 +44,18 @@ export function studioCard({
     color: string,
     weight = 450,
   ) {
-    const rows: string[] = wrapLabel(value, limit);
+    const available = comparison
+      ? Math.floor(plotWidth / (size * 0.61))
+      : limit;
+    const rows: string[] = wrapLabel(value, Math.min(limit, available));
     return rows
       .map((part) => {
         const baseline = y;
         y += Math.ceil(size * 1.38);
         return (
-          '<text x="34" y="' +
+          '<text x="' +
+          inset +
+          '" y="' +
           baseline +
           '" fill="' +
           color +
@@ -60,13 +72,63 @@ export function studioCard({
   }
   let body = linesAt(desk, 47, 17, '#9adce0', 600);
   y += 11;
-  body += linesAt(title, 29, 29, 'white', 650);
+  body += linesAt(title, 29, comparison ? 25 : 29, 'white', 650);
   body += linesAt(date, 52, 17, '#cee4e8');
   const headerEnd = y + 8;
-  y += 49;
+  y += comparison ? 36 : 49;
+  if (comparison) {
+    body += linesAt(comparison.a, 58, rowSize, '#226e64', 650);
+    body += linesAt(comparison.b, 58, rowSize, '#6f4f83', 650);
+    body += linesAt(
+      'Échelle commune de 0 à ' + comparison.max + ' %',
+      58,
+      rowSize,
+      '#3c5c68',
+    );
+    y += 12;
+  }
   for (const line of lines) {
     body += linesAt(line.name, 47, 20, '#163848', 650);
-    body += linesAt(line.reading, 58, 16, '#3c5c68');
+    body += linesAt(line.reading, 58, rowSize, '#3c5c68');
+    if (comparison && line.pair) {
+      const { a, b } = pairLane(line.pair, comparison.max);
+      const x = (unit: number) => inset + (unit * plotWidth) / 240;
+      const cy = y - 6;
+      body +=
+        '<path d="M' +
+        x(laneX(0, comparison.max)) +
+        ' ' +
+        cy +
+        'H' +
+        x(laneX(comparison.max, comparison.max)) +
+        '" stroke="#91b0ad"/>';
+      if (a !== null && b !== null)
+        body +=
+          '<path d="M' +
+          x(a) +
+          ' ' +
+          (cy - 5) +
+          'L' +
+          x(b) +
+          ' ' +
+          (cy + 5) +
+          '" stroke="#425d62" stroke-width="2"/>';
+      if (a !== null)
+        body +=
+          '<circle cx="' +
+          x(a) +
+          '" cy="' +
+          (cy - 5) +
+          '" r="5.6" fill="#226e64"/>';
+      if (b !== null)
+        body +=
+          '<rect x="' +
+          (x(b) - 5) +
+          '" y="' +
+          cy +
+          '" width="10" height="10" fill="#6f4f83"/>';
+      y += 16;
+    }
     if (
       scale !== undefined &&
       typeof line.value === 'number' &&
@@ -89,7 +151,7 @@ export function studioCard({
     }
     y += 21;
   }
-  body += '<path d="M34 ' + (y - 16) + 'h572" stroke="#afc8cb"/>';
+  body += `<path d="M${inset} ${y - 16}h${plotWidth}" stroke="#afc8cb"/>`;
   y += 10;
   body += linesAt(note, 63, 15, '#365864');
   y += 6;
@@ -108,6 +170,9 @@ export function studioCard({
     title,
     desk,
     date,
+    ...(comparison
+      ? [comparison.a, comparison.b, 'Échelle 0 à ' + comparison.max + ' %']
+      : []),
     ...lines.map((line) => line.name + ' : ' + line.reading),
     note,
   ].join('. ');
@@ -136,7 +201,7 @@ export function studioCard({
       width +
       '" height="' +
       height +
-      '" rx="16" fill="#f1f6f6"/><path d="M16 0h608q16 0 16 16v' +
+      `" rx="16" fill="#f1f6f6"/><path d="M16 0h${width - 32}q16 0 16 16v` +
       (headerEnd - 16) +
       'H0V16Q0 0 16 0" fill="url(#teinte)"/><g font-family="system-ui, sans-serif">' +
       body +

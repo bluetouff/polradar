@@ -73,7 +73,8 @@ const editions = [...new Set(ids)].map((id) => {
     entries.length !== 1 ||
     (id !== 'csg' &&
       !id.startsWith('economie-') &&
-      !id.startsWith('sondage-')) ||
+      !id.startsWith('sondage-') &&
+      !id.startsWith('radar-paire-')) ||
     typeof sha256 !== 'string' ||
     !studioArchiveDigest.test(sha256) ||
     entry.fige !== `${origin}/${location}/${sha256}.svg` ||

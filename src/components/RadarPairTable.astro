@@ -1,0 +1,93 @@
+---
+import {
+  orderedPairRows,
+  pairLane,
+  points,
+  reading,
+} from '../lib/radar/graphics.mjs';
+import type { pairs } from '../lib/radar/data';
+interface Props {
+  pair: (typeof pairs)[number];
+  max: number;
+}
+const { pair, max } = Astro.props;
+const ticks = [0, max / 2, max];
+---
+
+<table class="radar-pair-table" data-radar-pair-chart>
+  <caption>
+    Intentions exprimées<span>Échelle commune de 0 à {max} %</span>
+  </caption>
+  <thead>
+    <tr>
+      <th scope="col">Personne</th>
+      <th scope="col">
+        <div class="radar-ab">
+          <span>
+            <i class="radar-key-a"></i> A
+          </span>
+          <span>
+            <i class="radar-key-b"></i> B
+          </span>
+        </div>
+        <div class="radar-ticks" aria-hidden="true">
+          {ticks.map((tick) => (
+            <span>
+              {tick}
+              {tick === max ? ' %' : ''}
+            </span>
+          ))}
+        </div>
+      </th>
+      <th scope="col">
+        Écart
+        <br />
+        <abbr title="B moins A">B − A</abbr>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    {orderedPairRows(pair.results).map((row) => {
+      const { a, b } = pairLane(row, max);
+      return (
+        <tr data-radar-pair-row>
+          <th scope="row">{row.name}</th>
+          <td>
+            <svg
+              class="radar-pair-lane"
+              viewBox="0 0 240 30"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <use href="#radar-pair-axis" />
+              {a !== null && b !== null && (
+                <line class="radar-pair-joint" x1={a} x2={b} y1="9" y2="20" />
+              )}
+              {a !== null && (
+                <line class="radar-dot-a" x1={a} x2={a} y1="9" y2="9" />
+              )}
+              {b !== null && (
+                <line class="radar-dot-b" x1={b} x2={b} y1="20" y2="20" />
+              )}
+            </svg>
+            <div class="radar-pair-values">
+              <span>
+                <b>A</b> {reading(row.a, row.aStatus, row.aBelow)}
+              </span>
+              <span>
+                <b>B</b> {reading(row.b, row.bStatus, row.bBelow)}
+              </span>
+            </div>
+          </td>
+          <td class="radar-delta">
+            {row.delta === null ? (
+              <abbr title="Écart indisponible">—</abbr>
+            ) : (
+              points(row.delta)
+            )}
+          </td>
+        </tr>
+      );
+    })}
+  </tbody>
+</table>

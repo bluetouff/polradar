@@ -1,12 +1,13 @@
 import { createHash } from 'node:crypto';
 import { comparePollWaves } from '../features.mjs';
 import { shiftDay } from './time.mjs';
+import reviews from '../../data/radar-poll-equivalences.json' with { type: 'json' };
 
 /** @typedef {import('../data').Poll} Poll */
 /** @typedef {Poll['results'][number]} Result */
 /** @typedef {Poll & {surveyId: string, published: string, question: Extract<NonNullable<Poll['question']>, {status: 'verifiee'}>}} ReviewedPoll */
 
-export const methodVersion = 'radar-v1';
+export const methodVersion = 'radar-v2';
 export const recentDays = 14;
 export const referenceDays = 30;
 const toleranceDays = 7;
@@ -35,12 +36,78 @@ const questionScope = (poll, base = poll.question.base) => [
 /** @param {ReviewedPoll} poll */
 const lineup = (poll) => poll.results.map(({ id }) => id).sort();
 /** @param {ReviewedPoll} poll */
-const seriesScope = (poll) => [
+const documentedScope = (poll) => [
   ...questionScope(poll),
   lineup(poll),
   // An alliance or option can be part of the documented scenario label.
   typography(poll.scenario),
 ];
+
+export function canonicalInstitute(name) {
+  if (name === 'Ifop-Fiducial') return 'Ifop';
+  return name === 'Élabe' ? 'Elabe' : name;
+}
+
+export function scopeFingerprint(poll) {
+  return digest([
+    ...documentedScope(poll),
+    poll.noticeSource,
+    poll.noticePage,
+    poll.question.sourceId,
+    poll.question.page,
+  ]);
+}
+
+const equivalences = new Map(
+  reviews.flatMap((review) =>
+    review.observations.map(({ id, scope, configuration }) => [
+      id,
+      { ...review, scope, configuration },
+    ]),
+  ),
+);
+
+export function validateScopeReviews(polls) {
+  const byId = new Map(polls.map((poll) => [poll.id, poll]));
+  if (
+    equivalences.size !==
+    reviews.reduce((count, row) => count + row.observations.length, 0)
+  )
+    throw Error('Observation attestée plusieurs fois');
+  for (const [id, review] of equivalences) {
+    const poll = byId.get(id);
+    if (
+      poll?.question?.status !== 'verifiee' ||
+      review.scope !== scopeFingerprint(poll)
+    )
+      throw Error('Périmètre Radar à relire : ' + id);
+  }
+}
+
+function reviewedScope(poll, reviewedThrough) {
+  const review = equivalences.get(poll.id);
+  return review &&
+    review.checked <= reviewedThrough &&
+    review.scope === scopeFingerprint(poll)
+    ? review
+    : null;
+}
+
+function seriesScope(poll, reviewedThrough) {
+  const review = reviewedScope(poll, reviewedThrough);
+  return review
+    ? [
+        'atteste',
+        review.population,
+        review.method,
+        review.base,
+        poll.round,
+        poll.questionKey,
+        review.configuration,
+        lineup(poll),
+      ]
+    : documentedScope(poll);
+}
 
 /** @param {Poll} poll */
 function admission(poll, asOf) {
@@ -123,10 +190,10 @@ function latestTerrains(rows) {
   return [...rows]
     .sort((a, b) => comparePollWaves(b, a))
     .filter((row) => {
-      if (terrains.has(row.surveyId) || institutes.has(row.institute))
-        return false;
+      const institute = canonicalInstitute(row.institute);
+      if (terrains.has(row.surveyId) || institutes.has(institute)) return false;
       terrains.add(row.surveyId);
-      institutes.add(row.institute);
+      institutes.add(institute);
       return true;
     });
 }
@@ -134,7 +201,7 @@ function latestTerrains(rows) {
 /** @param {ReviewedPoll} a @param {ReviewedPoll} b */
 function distinctWaves(a, b) {
   return (
-    a.institute === b.institute &&
+    canonicalInstitute(a.institute) === canonicalInstitute(b.institute) &&
     a.surveyId !== b.surveyId &&
     a.fieldworkEnd < b.fieldworkStart &&
     !/\b(?:rolling|vagues? glissantes?|panel longitudinal|mêmes répondants|échantillon (?:commun|réinterrogé))\b/iu.test(
@@ -152,13 +219,13 @@ function seriesPoint(rows, candidate, asOf) {
       return bp === null ? [] : [{ poll, bp }];
     });
   const latest = latestTerrains(
-    numerics
-      .map(({ poll }) => poll)
-      .filter(
-        (poll) =>
-          dayDifference(poll.fieldworkEnd, asOf) >= 0 &&
-          dayDifference(poll.fieldworkEnd, asOf) < recentDays,
-      ),
+    rows.filter(
+      (poll) =>
+        poll.published <= asOf &&
+        poll.question.checked <= asOf &&
+        dayDifference(poll.fieldworkEnd, asOf) >= 0 &&
+        dayDifference(poll.fieldworkEnd, asOf) < recentDays,
+    ),
   );
   const points =
     /** @type {{observationId:string,institute:string,value:number,end:string}[]} */ ([]);
@@ -166,6 +233,7 @@ function seriesPoint(rows, candidate, asOf) {
     /** @type {{institute:string,previousId:string,observationId:string,previous:number,current:number,days:number,delta:number,deltaBp:number,belowResolution:boolean}[]} */ ([]);
   for (const poll of latest) {
     const b = numerics.find((row) => row.poll === poll);
+    if (!b) continue;
     const previous = numerics
       .filter(
         ({ poll: a }) =>
@@ -215,6 +283,23 @@ function seriesPoint(rows, candidate, asOf) {
     }
   }
   return {
+    observations: numerics
+      .filter(
+        ({ poll }) =>
+          dayDifference(poll.fieldworkEnd, asOf) <
+          recentDays + referenceDays + toleranceDays,
+      )
+      .map(({ poll, bp }) => ({
+        observationId: poll.id,
+        institute: poll.institute,
+        value: bp / 100,
+        end: poll.fieldworkEnd,
+      }))
+      .sort(
+        (a, b) =>
+          b.end.localeCompare(a.end) ||
+          a.observationId.localeCompare(b.observationId),
+      ),
     dispersion: {
       ...distribution(points.map(({ value }) => Math.round(value * 100))),
       points,
@@ -230,7 +315,7 @@ function seriesPoint(rows, candidate, asOf) {
 }
 
 /** @template {Poll} P @param {P[]} polls @param {string} asOf */
-export function analysedPolls(polls, asOf) {
+export function analysedPolls(polls, asOf, reviewedThrough = asOf) {
   const exclusions = Object.create(null);
   const reviewed = /** @type {ReviewedPoll[]} */ ([]);
   const publicPolls = polls.filter(
@@ -244,7 +329,10 @@ export function analysedPolls(polls, asOf) {
   /** @type {Map<string, ReviewedPoll[]>} */
   const unique = new Map();
   for (const poll of reviewed.sort(comparePollWaves)) {
-    const key = JSON.stringify([poll.surveyId, seriesScope(poll)]);
+    const key = JSON.stringify([
+      poll.surveyId,
+      seriesScope(poll, reviewedThrough),
+    ]);
     const copies = unique.get(key) ?? [];
     copies.push(poll);
     unique.set(key, copies);
@@ -274,19 +362,35 @@ export function analysedPolls(polls, asOf) {
     .sort(comparePollWaves);
   const scopes = /** @type {Map<string, ReviewedPoll[]>} */ (new Map());
   for (const poll of observations) {
-    const key = stableId('configuration', seriesScope(poll));
+    const key = stableId('configuration', seriesScope(poll, reviewedThrough));
     if (!scopes.has(key)) scopes.set(key, []);
     scopes.get(key).push(poll);
   }
   const series = [...scopes]
     .flatMap(([scopeId, rows]) => {
       const latest = rows.at(-1);
+      const attested = reviewedScope(latest, reviewedThrough);
+      const anchoredScope = (poll) =>
+        stableId('configuration', ['observation', poll.id]);
+      const stableScope = attested ? scopeId : anchoredScope(rows[0]);
       // Keep individual observations of current configurations, even if a
       // calculation requires more institutes. Older scopes remain in the polls.
       if (dayDifference(latest.fieldworkEnd, asOf) >= recentDays) return [];
       return latest.results.map((candidate) => ({
-        id: stableId('serie', [scopeId, candidate.id]),
-        scopeId,
+        id: stableId('serie', [stableScope, candidate.id]),
+        scopeId: stableScope,
+        legacyIds: [
+          ...new Set(
+            rows.flatMap((poll) => [
+              stableId('serie', [
+                stableId('configuration', documentedScope(poll)),
+                candidate.id,
+              ]),
+              stableId('serie', [anchoredScope(poll), candidate.id]),
+            ]),
+          ),
+        ].filter((id) => id !== stableId('serie', [stableScope, candidate.id])),
+        scopeAttestation: attested ? attested.evidence : [],
         candidateId: candidate.id,
         name: candidate.name,
         title: candidate.name + ' · ' + latest.scenario,
@@ -315,6 +419,20 @@ export function analysedPolls(polls, asOf) {
         a.scenario.localeCompare(b.scenario, 'fr') ||
         a.id.localeCompare(b.id),
     );
+  const canonicalIds = new Set(series.map(({ id }) => id));
+  const observedById = new Map(observations.map((poll) => [poll.id, poll]));
+  for (const row of [...series].sort((a, b) =>
+    comparePollWaves(
+      observedById.get(b.referenceObservationId),
+      observedById.get(a.referenceObservationId),
+    ),
+  )) {
+    row.legacyIds = row.legacyIds.filter((id) => {
+      if (canonicalIds.has(id)) return false;
+      canonicalIds.add(id);
+      return true;
+    });
+  }
   return {
     coverage: {
       total: polls.length,
@@ -341,20 +459,36 @@ function documentedBase(poll, baseWithSample) {
 }
 
 /** @param {ReviewedPoll} a @param {ReviewedPoll} b */
-export function scenarioDifference(a, b, baseWithSample = false) {
+export function scenarioDifference(
+  a,
+  b,
+  baseWithSample = false,
+  reviewedThrough = '',
+) {
   const baseA = documentedBase(a, baseWithSample),
     baseB = documentedBase(b, baseWithSample);
+  const reviewedA = reviewedScope(a, reviewedThrough);
+  const reviewedB = reviewedScope(b, reviewedThrough);
+  const sameReviewedScope =
+    reviewedA &&
+    reviewedB &&
+    a.round === b.round &&
+    a.questionKey === b.questionKey &&
+    reviewedA.population === reviewedB.population &&
+    reviewedA.method === reviewedB.method &&
+    reviewedA.base === reviewedB.base;
   if (
     a.id === b.id ||
     a.surveyId !== b.surveyId ||
-    a.institute !== b.institute ||
+    canonicalInstitute(a.institute) !== canonicalInstitute(b.institute) ||
     a.noticeSource !== b.noticeSource ||
     a.fieldworkStart !== b.fieldworkStart ||
     a.fieldworkEnd !== b.fieldworkEnd ||
     !baseA ||
     !baseB ||
-    JSON.stringify(questionScope(a, baseA)) !==
-      JSON.stringify(questionScope(b, baseB))
+    (!sameReviewedScope &&
+      JSON.stringify(questionScope(a, baseA)) !==
+        JSON.stringify(questionScope(b, baseB)))
   )
     return null;
   const left = new Map(a.results.map((result) => [result.id, result]));
@@ -409,7 +543,10 @@ export function scenarioDifference(a, b, baseWithSample = false) {
     );
   return {
     id: stableId('paire', [a.id, b.id]),
-    transitionId: stableId('transition', [seriesScope(a), seriesScope(b)]),
+    transitionId: stableId('transition', [
+      seriesScope(a, reviewedThrough),
+      seriesScope(b, reviewedThrough),
+    ]),
     aId: a.id,
     bId: b.id,
     title: a.scenario + ' → ' + b.scenario,
@@ -423,10 +560,10 @@ export function scenarioDifference(a, b, baseWithSample = false) {
 
 /** @param {ReviewedPoll[]} polls
  * @param {{surveyId: string, observations: string[], url: string, checked: string, description: string, baseWithSample?: boolean}[]} protocols */
-export function scenarioPairs(polls, protocols, asOf) {
+export function scenarioPairs(polls, protocols, asOf, reviewedThrough = asOf) {
   const byId = new Map(polls.map((poll) => [poll.id, poll]));
   return protocols
-    .filter(({ checked }) => checked <= asOf)
+    .filter(({ checked }) => checked <= reviewedThrough)
     .flatMap((protocol) => {
       const rows = protocol.observations.flatMap((id) => {
         const poll = byId.get(id);
@@ -434,7 +571,12 @@ export function scenarioPairs(polls, protocols, asOf) {
       });
       return rows.flatMap((a, index) =>
         rows.slice(index + 1).flatMap((b) => {
-          const comparison = scenarioDifference(a, b, protocol.baseWithSample);
+          const comparison = scenarioDifference(
+            a,
+            b,
+            protocol.baseWithSample,
+            reviewedThrough,
+          );
           return comparison
             ? [
                 {
@@ -462,7 +604,7 @@ export function pairedTransitions(comparisons, asOf) {
   );
   for (const pair of comparisons) {
     const age = dayDifference(pair.end, asOf);
-    if (age < 0 || age >= 60) continue;
+    if (age < 0 || age >= recentDays) continue;
     if (!groups.has(pair.transitionId)) groups.set(pair.transitionId, []);
     groups.get(pair.transitionId).push(pair);
   }
@@ -473,10 +615,11 @@ export function pairedTransitions(comparisons, asOf) {
       const pairs = rows
         .sort((a, b) => b.end.localeCompare(a.end) || a.id.localeCompare(b.id))
         .filter((pair) => {
-          if (independent.has(pair.surveyId) || institutes.has(pair.institute))
+          const institute = canonicalInstitute(pair.institute);
+          if (independent.has(pair.surveyId) || institutes.has(institute))
             return false;
           independent.add(pair.surveyId);
-          institutes.add(pair.institute);
+          institutes.add(institute);
           return true;
         });
       const results = pairs[0].results.map(({ id, name }) => ({
