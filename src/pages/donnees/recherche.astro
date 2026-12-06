@@ -1,0 +1,181 @@
+---
+import Base from '../../layouts/Base.astro';
+import { sourceCommit } from '../../../scripts/release-revision.mjs';
+
+const checksum = sourceCommit
+  ? `https://github.com/bluetouff/polradar/releases/download/site-${sourceCommit}/corpus-v1.sha256`
+  : null;
+---
+
+<Base
+  title="Polradar pour la recherche"
+  description="Évaluer la couverture du corpus, citer des sources et retrouver l’édition des données utilisée dans une étude."
+>
+  <header class="page-title">
+    <h1>Polradar pour la recherche</h1>
+    <p>
+      Vérifier une citation, connaître les limites du corpus et conserver les
+      données qui ont servi à une analyse.
+    </p>
+  </header>
+
+  <article class="prose research-guide">
+    <section aria-labelledby="couverture">
+      <h2 id="couverture">Évaluer la couverture du corpus</h2>
+      <p>
+        Le corpus rassemble des documents sélectionnés et sa couverture varie
+        selon les candidatures, les thèmes et les périodes. « À documenter »
+        signale une lacune du corpus. Pour compter les propositions, distinguez
+        les engagements de campagne, les textes de parti, les orientations et
+        les archives. Une fiche peut citer plusieurs documents et comporter
+        plusieurs versions.
+      </p>
+      <p>
+        La <a href="/questions/">matrice par question</a> montre les positions
+        documentées. Le{' '}
+        <a href="/api/qualite-documentaire.json">bilan documentaire en JSON</a>{' '}
+        compte les sources indisponibles, les unités documentaires relues et les
+        notices à relire. Le
+        <a href="/mises-a-jour/">journal des mises à jour</a> date les relevés
+        par collection.
+      </p>
+    </section>
+
+    <section aria-labelledby="citer">
+      <h2 id="citer">Citer une donnée et sa source</h2>
+      <h3>Une proposition</h3>
+      <p>
+        Relevez l’auteur, le statut de la proposition, son identifiant et sa
+        version. Dans la source d’origine, notez la page ou le minutage et
+        gardez les conditions de l’annonce avec le chiffre. Relevez séparément
+        la publication de la source, sa consultation et l’enregistrement de la
+        version.
+      </p>
+      <p>
+        La version 3 de la fiche sur la formation à l’IA distingue deux annonces
+        de Gabriel Attal. Le programme écrit vise 20 millions de salariés d’ici
+        2030. Au débat BFMTV du 4 décembre 2026, l’objectif porte sur 20
+        millions d’actifs en France en trois ans.
+      </p>
+      <p>
+        <a href="/mesures/attal-vingt-millions-salaries-ia/#version-3">
+          Fiche, version 3
+        </a>
+        ·{' '}
+        <a href="https://attalpresident.fr/programme/mesures/vingt-millions-salaries-ia">
+          Programme écrit
+        </a>
+        ·{' '}
+        <a href="https://www.youtube.com/watch?v=eXnkqbg4id0&amp;t=676s">
+          Débat, à 11 min 16 s
+        </a>
+      </p>
+
+      <h3>Un sondage</h3>
+      <p>
+        Indiquez l’institut, le commanditaire, les dates de terrain, le tour,
+        l’hypothèse testée et la population sur laquelle le pourcentage est
+        calculé. Dans le baromètre Ifop-Fiducial pour LCI, Le Figaro et Sud
+        Radio (terrain du 27 au 30 novembre 2026), les résultats du premier tour
+        pour l’hypothèse « offre élargie » sont à la page imprimée 7, soit la
+        neuvième page du PDF.
+      </p>
+      <p>
+        <a href="https://www.ifopgroup.com/wp-content/uploads/2026/12/122961-resultats-ensemble.pdf#page=9">
+          Rapport Ifop, tableau des résultats
+        </a>
+        ·{' '}
+        <a href="https://www.commission-des-sondages.fr/medias/fichiers/open/2431">
+          Notice n° 10405
+        </a>
+        · <a href="/methode/#sondages">Règles de comparaison</a>
+      </p>
+    </section>
+
+    <section aria-labelledby="reproduire">
+      <h2 id="reproduire">Reproduire une extraction</h2>
+      <ol>
+        <li>
+          Téléchargez l’archive de l’édition utilisée depuis les
+          <a href="/donnees/">données ouvertes</a>. Conservez l’archive,
+          l’adresse et la date de téléchargement. Le fichier
+          <code>manifest.json</code> donne les empreintes des fichiers et
+          identifie l’édition par sa révision Git dans <code>sourceCommit</code>
+          .
+        </li>
+        <li>
+          Notez les filtres et l’unité analysée. Conservez les identifiants, les
+          versions et les valeurs manquantes. La fiche de chaque export précise
+          sa provenance, son unité et ses limites.
+        </li>
+        <li>
+          Pour publier une analyse ou une base dérivée, indiquez l’édition et
+          les transformations effectuées. La base originale est sous ODbL 1.0.
+          Les documents de tiers gardent leurs propres droits.
+          <a href="/licences/">Consulter les licences</a>
+        </li>
+      </ol>
+      <details>
+        <summary>
+          Vérifier l’archive et relever la version d’une requête
+        </summary>
+        <p>
+          Placez <code>corpus-v1.tar.gz</code> et <code>corpus-v1.sha256</code>
+          de la même édition dans le même dossier. Vérifiez l’archive avec
+          <code>sha256sum --check corpus-v1.sha256</code> ou
+          <code>shasum -a 256 -c corpus-v1.sha256</code> sur macOS.
+          {checksum && (
+            <a href={checksum}>Télécharger l’empreinte de l’édition</a>
+          )}
+        </p>
+        <p>
+          Le paramètre <code>?version=3</code> sélectionne la troisième révision
+          de la fiche. Par MCP, donnez l’identifiant dans <code>id</code>
+          et le numéro dans <code>version</code> à <code>polradar_measure</code>
+          . Avec les paramètres et le résultat, conservez{' '}
+          <code>revisionDuSite</code>
+          pour l’édition du corpus et <code>revisionDuService</code> pour la
+          version du service.
+          <a href="https://polradar.fr/api/v1/mesures/attal-vingt-millions-salaries-ia?version=3">
+            Ouvrir la fiche versionnée en JSON
+          </a>
+        </p>
+        <p>
+          <a href="/api/">Documentation HTTP</a> ·
+          <a href="/api/openapi.json">Spécification OpenAPI</a> ·
+          <a href="/mcp/documentation/">Documentation MCP</a> ·
+          <a href="/api/catalogue-dcat.json">Catalogue DCAT</a>
+        </p>
+      </details>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .research-guide section + section {
+    margin-block-start: 1.75rem;
+    padding-block-start: 1.5rem;
+    border-block-start: 1px solid var(--line);
+  }
+  .research-guide section h3 {
+    margin-block: 1rem 0.4rem;
+  }
+  .research-guide ol {
+    padding-inline-start: 1.4rem;
+  }
+  .research-guide details {
+    margin-block: 1.25rem 0;
+    padding-inline: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    background: var(--panel-gradient);
+  }
+  .research-guide summary {
+    padding-block: 0.65rem;
+    cursor: pointer;
+    font-weight: 650;
+  }
+  .research-guide details p {
+    margin-block: 0.75rem;
+  }
+</style>
