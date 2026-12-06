@@ -5,6 +5,7 @@ import {
   documentaryChanges,
   edition,
   evidenceFor,
+  historicalSeries,
   media,
   methodUrl,
   methodVersion,
@@ -36,6 +37,9 @@ export const radarPublication = {
         previousId,
       ]),
     ]),
+    ...historicalSeries.flatMap(({ observations }) =>
+      observations.map(({ observationId }) => observationId),
+    ),
     ...pairs.flatMap(({ aId, bId }) => [aId, bId]),
   ]),
 };

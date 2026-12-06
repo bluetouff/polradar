@@ -9,8 +9,10 @@ interface Props {
   }[];
   scope: string;
   selectedId?: string;
+  fixedGroup?: boolean;
 }
-const { groupLabel, itemLabel, groups, scope, selectedId } = Astro.props;
+const { groupLabel, itemLabel, groups, scope, selectedId, fixedGroup } =
+  Astro.props;
 const selectedGroup = groups.find(({ items }) =>
   items.some(({ id }) => id === selectedId),
 )?.id;
@@ -18,8 +20,11 @@ const selectedGroup = groups.find(({ items }) =>
 
 {groups.length > 0 && (
   <>
-    <div class="radar-selector radar-selector-pair" data-radar-chooser={scope}>
-      <div>
+    <div
+      class:list={['radar-selector', { 'radar-selector-pair': !fixedGroup }]}
+      data-radar-chooser={scope}
+    >
+      <div hidden={fixedGroup}>
         <label for={scope + '-group'}>{groupLabel}</label>
         <select id={scope + '-group'} disabled>
           {groups.map(({ id, label }) => (

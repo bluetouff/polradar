@@ -1,7 +1,7 @@
 ---
 import RadarChooser from './RadarChooser.astro';
 import RadarObservation from './RadarObservation.astro';
-import { evidenceFor, series } from '../lib/radar/data';
+import { evidenceFor, historicalCandidates, series } from '../lib/radar/data';
 import {
   percent,
   points,
@@ -11,6 +11,15 @@ import {
 import { radarCitation } from '../lib/radar/publication';
 import { formatDate } from '../lib/data';
 
+interface Props {
+  historicalCandidate?: string;
+}
+const { historicalCandidate } = Astro.props;
+const historical = historicalCandidate !== undefined;
+const selections = historical
+  ? (historicalCandidates.get(historicalCandidate) ?? [])
+  : series;
+
 const readingDate = new Intl.DateTimeFormat('fr-FR', {
   day: 'numeric',
   month: 'short',
@@ -18,50 +27,85 @@ const readingDate = new Intl.DateTimeFormat('fr-FR', {
   timeZone: 'UTC',
 });
 
-const scenario = (row: (typeof series)[number]) =>
-  row.scenario
-    .replace('Second tour · ' + row.name + ' contre ', 'Second tour · face à ')
-    .replace('Second tour · ' + row.name + ' face à ', 'Second tour · face à ');
+const scenario = (row: (typeof selections)[number]) => {
+  const secondRound = 'Second tour · ';
+  const sameName = ' et ' + row.name;
+  if (row.scenario.startsWith(secondRound) && row.scenario.endsWith(sameName))
+    return (
+      secondRound +
+      'face à ' +
+      row.scenario.slice(secondRound.length, -sameName.length)
+    );
+  return row.scenario
+    .replace(secondRound + row.name + ' contre ', secondRound + 'face à ')
+    .replace(secondRound + row.name + ' face à ', secondRound + 'face à ')
+    .replace(secondRound + row.name + ' et ', secondRound + 'face à ');
+};
 
-const groups = [...new Set(series.map(({ candidateId }) => candidateId))].map(
-  (id) => {
-    const rows = series
-      .filter(({ candidateId }) => candidateId === id)
-      .sort(
-        (a, b) =>
-          Number(b.variation.pairs.length > 0) -
-            Number(a.variation.pairs.length > 0) ||
-          b.observations.length - a.observations.length,
+const comparable = (row: (typeof selections)[number]) =>
+  'variation' in row && row.variation.pairs.length > 0;
+const groups = [
+  ...new Set(selections.map(({ candidateId }) => candidateId)),
+].map((id) => {
+  const rows = selections
+    .filter(({ candidateId }) => candidateId === id)
+    .sort(
+      (a, b) =>
+        Number(comparable(b)) - Number(comparable(a)) ||
+        b.observations.length - a.observations.length ||
+        (historical
+          ? b.observations[0].end.localeCompare(a.observations[0].end)
+          : 0),
+    );
+  return {
+    id,
+    label: rows[0].name,
+    items: rows.map((row) => {
+      const { institute, end, notice } = evidenceFor(
+        row.referenceObservationId,
       );
-    return {
-      id,
-      label: rows[0].name,
-      items: rows.map((row) => {
-        const { institute, end, notice } = evidenceFor(
-          row.referenceObservationId,
-        );
-        return {
-          id: row.id,
-          label:
-            scenario(row).replace('Second tour · face à ', 'Face à ') +
+      const label = scenario(row).replace('Second tour · face à ', 'Face à ');
+      return {
+        id: row.id,
+        label: historical
+          ? label +
+            ' · ' +
+            readingDate.formatRange(
+              new Date(row.observations.at(-1)!.end),
+              new Date(row.observations[0].end),
+            ) +
+            ' · ' +
+            institute
+          : label +
             ' · ' +
             institute +
             ' · ' +
             formatDate(end) +
             ' · notice p. ' +
             notice.page,
-        };
-      }),
-    };
-  },
-);
-const initial =
+      };
+    }),
+  };
+});
+const recent =
   series.find((row) => row.variation.pairs.length > 0) ?? series[0];
+const initial = historical
+  ? selections.find(({ id }) => id === groups[0]?.items[0]?.id)
+  : recent;
 ---
 
 <section id="series" class="radar-section" aria-labelledby="titre-series">
-  <h2 id="titre-series">Suivre un candidat</h2>
-  {!series.length && (
+  <div class="radar-follow-nav">
+    <h2 id="titre-series">
+      {historical ? 'Choisir une configuration' : 'Suivre un candidat'}
+    </h2>
+    {!historical && historicalCandidates.size > 0 && (
+      <a href="/radar/suivre/" aria-label="Historique des sondages comparables">
+        Historique
+      </a>
+    )}
+  </div>
+  {!selections.length && (
     <p class="radar-absence">
       Aucune configuration documentée dans la fenêtre.{' '}
       <a href="/sondages/">Voir les enquêtes antérieures</a>.
@@ -73,14 +117,22 @@ const initial =
     itemLabel="Configuration"
     groups={groups}
     selectedId={initial?.id}
+    fixedGroup={historical}
   />
   <div data-radar-panels>
-    {series.map((row) => {
-      const { variation, dispersion } = row;
+    {selections.map((row) => {
+      const variation = 'variation' in row ? row.variation : null;
+      const dispersion = 'dispersion' in row ? row.dispersion : null;
       const observations = row.observations.toReversed();
       const frame = seriesFrame(observations);
+      const axisDate =
+        frame &&
+        new Date(frame.from).getUTCFullYear() !==
+          new Date(frame.until).getUTCFullYear()
+          ? (value: number) => readingDate.format(value)
+          : shortTimelineDate;
       const directChange =
-        variation.pairs.length === 1 ? variation.pairs[0] : null;
+        variation?.pairs.length === 1 ? variation.pairs[0] : null;
       const evidenceIds = [
         ...new Set(observations.map(({ observationId }) => observationId)),
       ];
@@ -90,12 +142,18 @@ const initial =
           id={row.id}
           data-default={row === initial || undefined}
         >
-          {row.legacyIds.map((id) => (
-            <span class="radar-anchor" id={id}></span>
-          ))}
+          {'legacyIds' in row &&
+            row.legacyIds.map((id) => (
+              <span class="radar-anchor" id={id}></span>
+            ))}
           <div class="radar-panel-header radar-follow-header">
             <h3>{row.name}</h3>
-            <p>{scenario(row)}</p>
+            <p>
+              {historical
+                ? evidenceFor(row.referenceObservationId).institute + ' · '
+                : ''}
+              {scenario(row)}
+            </p>
           </div>
           <div class="radar-panel-body">
             {observations.length === 0 ? (
@@ -121,7 +179,7 @@ const initial =
                         : observations.length + ' mesures sur la période'}
                     </p>
                   </div>
-                  {variation.median !== null ? (
+                  {variation && variation.median !== null ? (
                     <p class="radar-follow-change">
                       <strong>{points(variation.median)}</strong>
                       <span>Médiane sur {variation.count} instituts</span>
@@ -172,6 +230,14 @@ const initial =
                             y2="94"
                           />
                         ))}
+                        {historical && (
+                          <polyline
+                            class="radar-follow-connection"
+                            points={frame.marks
+                              .map(({ x, y }) => x + ',' + y)
+                              .join(' ')}
+                          />
+                        )}
                         {frame.marks.map(({ x, y }) => (
                           <line
                             class="radar-follow-mark"
@@ -183,8 +249,8 @@ const initial =
                         ))}
                       </svg>
                       <div class="radar-follow-dates">
-                        <span>{shortTimelineDate(frame.from)}</span>
-                        <span>{shortTimelineDate(frame.until)}</span>
+                        <span>{axisDate(frame.from)}</span>
+                        <span>{axisDate(frame.until)}</span>
                       </div>
                     </figure>
                   )}
@@ -201,7 +267,9 @@ const initial =
                               <time datetime={observation.end}>
                                 {readingDate.format(new Date(observation.end))}
                               </time>
-                              <span>{observation.institute}</span>
+                              {!historical && (
+                                <span>{observation.institute}</span>
+                              )}
                             </span>
                             <strong>{percent(observation.value)}</strong>
                             <a href={result.url} rel="noreferrer">
@@ -220,76 +288,88 @@ const initial =
               <p>
                 {row.population} · {row.base} · {row.method}
               </p>
-              <div class="radar-result radar-statistics">
-                <section aria-label="Variation entre terrains comparables">
-                  <h3>Variation à périmètre constant</h3>
-                  {variation.median === null ? (
-                    <p>
-                      {variation.count} institut(s) avec deux terrains
-                      comparables. Médiane à partir de trois.
-                    </p>
-                  ) : (
-                    <p class="radar-value">
-                      {points(variation.median)}{' '}
-                      <small>sur {variation.count} instituts</small>
-                    </p>
-                  )}
-                  {variation.iqr !== null && (
-                    <p>Écart interquartile {points(variation.iqr)}.</p>
-                  )}
-                  {variation.pairs.length > 0 && (
-                    <ul class="radar-observed-deltas">
-                      {variation.pairs.map((point) => (
-                        <li>
-                          <strong>
-                            {point.institute} · {points(point.delta)}
-                          </strong>
-                          {' · '}
-                          {percent(point.previous)} le{' '}
-                          {formatDate(evidenceFor(point.previousId).end)}
-                          {' → '}
-                          {percent(point.current)} le{' '}
-                          {formatDate(evidenceFor(point.observationId).end)}
-                          {point.belowResolution &&
-                            ' · écart inférieur à la précision publiée'}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </section>
-                <section aria-label="Dispersion entre instituts">
-                  <h3>Écart entre instituts</h3>
-                  {dispersion.median === null ? (
-                    <p>
-                      {dispersion.count} institut(s) dans les 14 derniers jours.
-                      Médiane et amplitude à partir de trois.
-                    </p>
-                  ) : (
-                    <>
-                      <p class="radar-value">
-                        {percent(dispersion.median)}{' '}
-                        <small>médiane sur {dispersion.count} instituts</small>
-                      </p>
+              {variation && dispersion && (
+                <div class="radar-result radar-statistics">
+                  <section aria-label="Variation entre terrains comparables">
+                    <h3>Variation à périmètre constant</h3>
+                    {variation.median === null ? (
                       <p>
-                        Amplitude {points(dispersion.amplitude!)}
-                        {dispersion.iqr !== null &&
-                          ' · écart interquartile ' + points(dispersion.iqr)}
-                        .
+                        {variation.count} institut(s) avec deux terrains
+                        comparables. Médiane à partir de trois.
                       </p>
-                    </>
-                  )}
-                </section>
-              </div>
+                    ) : (
+                      <p class="radar-value">
+                        {points(variation.median)}{' '}
+                        <small>sur {variation.count} instituts</small>
+                      </p>
+                    )}
+                    {variation.iqr !== null && (
+                      <p>Écart interquartile {points(variation.iqr)}.</p>
+                    )}
+                    {variation.pairs.length > 0 && (
+                      <ul class="radar-observed-deltas">
+                        {variation.pairs.map((point) => (
+                          <li>
+                            <strong>
+                              {point.institute} · {points(point.delta)}
+                            </strong>
+                            {' · '}
+                            {percent(point.previous)} le{' '}
+                            {formatDate(evidenceFor(point.previousId).end)}
+                            {' → '}
+                            {percent(point.current)} le{' '}
+                            {formatDate(evidenceFor(point.observationId).end)}
+                            {point.belowResolution &&
+                              ' · écart inférieur à la précision publiée'}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </section>
+                  <section aria-label="Dispersion entre instituts">
+                    <h3>Écart entre instituts</h3>
+                    {dispersion.median === null ? (
+                      <p>
+                        {dispersion.count} institut(s) dans les 14 derniers
+                        jours. Médiane et amplitude à partir de trois.
+                      </p>
+                    ) : (
+                      <>
+                        <p class="radar-value">
+                          {percent(dispersion.median)}{' '}
+                          <small>
+                            médiane sur {dispersion.count} instituts
+                          </small>
+                        </p>
+                        <p>
+                          Amplitude {points(dispersion.amplitude!)}
+                          {dispersion.iqr !== null &&
+                            ' · écart interquartile ' + points(dispersion.iqr)}
+                          .
+                        </p>
+                      </>
+                    )}
+                  </section>
+                </div>
+              )}
               {row.scopeAttestation.length > 0 && (
                 <ul>
-                  {row.scopeAttestation.map((href) => (
-                    <li>
-                      <a href={href} rel="noreferrer">
-                        Méthode de la notice{' '}
-                        {new URL(href).pathname.match(/\/(\d+)-/)?.[1]} · p. 3
-                      </a>
-                    </li>
-                  ))}
+                  {row.scopeAttestation.map((href) => {
+                    const url = new URL(href);
+                    const number = url.pathname.match(/\/(\d+)-/)?.[1];
+                    const page = new URLSearchParams(url.hash.slice(1)).get(
+                      'page',
+                    );
+                    return (
+                      <li>
+                        <a href={href} rel="noreferrer">
+                          Justification du rapprochement
+                          {number && ' · ' + number}
+                          {page && ' · p. ' + page}
+                        </a>
+                      </li>
+                    );
+                  })}
                 </ul>
               )}
               {evidenceIds.map((id) => (
@@ -299,9 +379,19 @@ const initial =
                 <RadarObservation id={row.referenceObservationId} />
               )}
               <p class="radar-citation">
-                {radarCitation(row.title, '/radar/#' + row.id)}
+                {radarCitation(
+                  row.title,
+                  'url' in row ? row.url : '/radar/#' + row.id,
+                )}
               </p>
             </details>
+            {!historical && historicalCandidates.has(row.candidateId) && (
+              <p class="radar-follow-link">
+                <a href={'/radar/suivre/' + row.candidateId + '/'}>
+                  Historique · {row.name}
+                </a>
+              </p>
+            )}
           </div>
         </article>
       );
@@ -309,9 +399,13 @@ const initial =
   </div>
   {groups.length > 0 && (
     <details class="radar-catalogue" id="series-catalogue">
-      <summary>Toutes les configurations par candidat</summary>
+      <summary>
+        {historical
+          ? 'Toutes les configurations'
+          : 'Toutes les configurations par candidat'}
+      </summary>
       {groups.map(({ label, items }) => (
-        <details>
+        <details open={historical}>
           <summary>{label}</summary>
           <ul>
             {items.map((item) => (
@@ -324,8 +418,10 @@ const initial =
       ))}
     </details>
   )}
-  <p class="radar-note">
-    Dernier terrain par institut dans les 14 jours. Pour la variation,
-    comparaison avec un terrain à 30 jours, à 7 jours près.
-  </p>
+  {!historical && (
+    <p class="radar-note">
+      Dernier terrain par institut dans les 14 jours. Pour la variation,
+      comparaison avec un terrain à 30 jours, à 7 jours près.
+    </p>
+  )}
 </section>

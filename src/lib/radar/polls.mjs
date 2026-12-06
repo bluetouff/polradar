@@ -210,14 +210,32 @@ function distinctWaves(a, b) {
   );
 }
 
+/** @param {{poll: ReviewedPoll, bp: number}} row */
+function measurement({ poll, bp }) {
+  return {
+    observationId: poll.id,
+    institute: poll.institute,
+    value: bp / 100,
+    end: poll.fieldworkEnd,
+  };
+}
+
+/** @param {ReviewedPoll[]} rows @param {Result} candidate */
+function numericMeasures(rows, candidate) {
+  return rows.flatMap((poll) => {
+    const bp = exact(poll.results.find(({ id }) => id === candidate.id));
+    return bp === null ? [] : [{ poll, bp }];
+  });
+}
+
 /** @param {ReviewedPoll[]} rows @param {Result} candidate */
 function seriesPoint(rows, candidate, asOf) {
-  const numerics = rows
-    .filter((poll) => poll.published <= asOf && poll.question.checked <= asOf)
-    .flatMap((poll) => {
-      const bp = exact(poll.results.find(({ id }) => id === candidate.id));
-      return bp === null ? [] : [{ poll, bp }];
-    });
+  const numerics = numericMeasures(
+    rows.filter(
+      (poll) => poll.published <= asOf && poll.question.checked <= asOf,
+    ),
+    candidate,
+  );
   const latest = latestTerrains(
     rows.filter(
       (poll) =>
@@ -289,12 +307,7 @@ function seriesPoint(rows, candidate, asOf) {
           dayDifference(poll.fieldworkEnd, asOf) <
           recentDays + referenceDays + toleranceDays,
       )
-      .map(({ poll, bp }) => ({
-        observationId: poll.id,
-        institute: poll.institute,
-        value: bp / 100,
-        end: poll.fieldworkEnd,
-      }))
+      .map(measurement)
       .sort(
         (a, b) =>
           b.end.localeCompare(a.end) ||
@@ -312,6 +325,63 @@ function seriesPoint(rows, candidate, asOf) {
       pairs,
     },
   };
+}
+
+/** @param {Map<string, ReviewedPoll[]>} scopes */
+function documentedHistory(scopes, reviewedThrough) {
+  return [...scopes].flatMap(([scopeId, rows]) => {
+    const byInstitute = Object.groupBy(
+      rows.filter((poll) => reviewedScope(poll, reviewedThrough)),
+      (poll) => canonicalInstitute(poll.institute),
+    );
+    return Object.entries(byInstitute).flatMap(([institute, waves]) => {
+      if (waves.length < 2) return [];
+      const independent = /** @type {ReviewedPoll[]} */ ([]);
+      for (const poll of waves.toReversed()) {
+        const next = independent.at(-1);
+        if (!next || distinctWaves(poll, next)) independent.push(poll);
+      }
+      if (independent.length < 2) return [];
+      const latest = independent[0];
+      const scopeAttestation = [
+        ...new Set(
+          independent.flatMap(
+            (poll) => reviewedScope(poll, reviewedThrough)?.evidence ?? [],
+          ),
+        ),
+      ];
+      return latest.results.flatMap((candidate) => {
+        const observations = numericMeasures(independent, candidate).map(
+          measurement,
+        );
+        if (observations.length < 2) return [];
+        const id = stableId('serie-historique', [
+          scopeId,
+          institute,
+          candidate.id,
+        ]);
+        return [
+          {
+            id,
+            url: '/radar/suivre/' + candidate.id + '/#' + id,
+            scopeId,
+            candidateId: candidate.id,
+            name: candidate.name,
+            title: candidate.name + ' · ' + latest.scenario,
+            scenario: latest.scenario,
+            round: latest.round,
+            referenceObservationId: latest.id,
+            base: latest.question.base,
+            population: latest.population,
+            method: latest.method,
+            institute: latest.institute,
+            scopeAttestation,
+            observations,
+          },
+        ];
+      });
+    });
+  });
 }
 
 /** @template {Poll} P @param {P[]} polls @param {string} asOf */
@@ -443,6 +513,7 @@ export function analysedPolls(polls, asOf, reviewedThrough = asOf) {
     publicPolls,
     observations,
     series,
+    historicalSeries: documentedHistory(scopes, reviewedThrough),
   };
 }
 

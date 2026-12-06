@@ -1,0 +1,47 @@
+---
+import Base from '../../../layouts/Base.astro';
+import {
+  historicalCandidates,
+  historicalSeries,
+} from '../../../lib/radar/data';
+import '../../../styles/radar.css';
+
+const configurations = new Set(
+  historicalSeries.map(({ scopeId, institute }) => scopeId + '|' + institute),
+).size;
+const candidates = [...historicalCandidates]
+  .map(([id, rows]) => ({ id, name: rows[0].name, count: rows.length }))
+  .sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+---
+
+<Base
+  title="Historique des sondages"
+  section="/radar/"
+  description="Suivre les mesures successives d’un même institut pour une configuration vérifiée, avec la date, le résultat et la notice de chaque terrain."
+>
+  <div class="radar">
+    <header class="page-title">
+      <a href="/radar/#series">Le Radar · Mesures récentes</a>
+      <h1>Historique des sondages</h1>
+      <p>
+        {configurations} configurations rapprochées à partir des notices et des
+        rapports. Chaque série conserve un même institut, une même question, les
+        mêmes candidatures testées et une même base de répondants.
+      </p>
+    </header>
+    <ul class="radar-document-list" role="list">
+      {candidates.map(({ id, name, count }) => (
+        <li>
+          <a href={'/radar/suivre/' + id + '/'}>{name}</a>
+          <span>
+            {count} configuration{count > 1 ? 's' : ''}
+          </span>
+        </li>
+      ))}
+    </ul>
+    <p>
+      <a href="/radar/#methode">Méthode du Radar</a> ·{' '}
+      <a href="/api/radar/v1.json">Données et sources (JSON)</a>
+    </p>
+  </div>
+</Base>

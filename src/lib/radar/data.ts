@@ -123,10 +123,11 @@ for (const protocol of reviewedProtocols) {
 }
 
 validateScopeReviews(documentedPolls);
-const { series, observations, publicPolls, coverage } = analysedPolls(
-  documentedPolls,
-  asOf,
-  methodologyReviewedThrough,
+const { series, historicalSeries, observations, publicPolls, coverage } =
+  analysedPolls(documentedPolls, asOf, methodologyReviewedThrough);
+export const historicalCandidates = Map.groupBy(
+  historicalSeries,
+  ({ candidateId }) => candidateId,
 );
 const pairs = scenarioPairs(
   observations,
@@ -597,6 +598,7 @@ export const radarCore = {
   coverage,
   edition,
   series,
+  historicalSeries,
   pairs,
   transitions,
   chronology: {
@@ -622,4 +624,11 @@ export const radarCore = {
     indicators: economicIndicators,
   },
 };
-export { series, pairs, transitions, sourceCommit, methodVersion };
+export {
+  series,
+  historicalSeries,
+  pairs,
+  transitions,
+  sourceCommit,
+  methodVersion,
+};

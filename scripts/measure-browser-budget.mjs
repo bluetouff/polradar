@@ -23,6 +23,7 @@ const routes = [
   '/comparer/',
   '/sondages/',
   '/radar/',
+  '/radar/suivre/lepen/',
   '/sondages/comparer/',
 ];
 const criticalBudgetKiB = {
@@ -33,6 +34,7 @@ const criticalBudgetKiB = {
   '/comparer/': 122,
   '/sondages/': 128,
   '/radar/': 140,
+  '/radar/suivre/lepen/': 140,
   '/sondages/comparer/': 120,
 };
 const viewport = { width: 390, height: 844 };

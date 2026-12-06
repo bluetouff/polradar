@@ -318,6 +318,68 @@ test('OpinionWay : les preuves lient trois duels identiques, avec un terrain à 
   );
 });
 
+test('Suivre conserve les vagues attestées hors de la fenêtre récente et distingue les bases', () => {
+  const beforeReview = analysedPolls(polls, asOf);
+  const publication = analysedPolls(polls, asOf, '2026-12-06');
+  const history = publication.historicalSeries;
+  assert.equal(beforeReview.historicalSeries.length, 0);
+  assert.ok(new Set(history.map((row) => row.scopeId)).size >= 51);
+  const match = history.find(
+    (row) =>
+      row.candidateId === 'melenchon' &&
+      row.referenceObservationId === 'harris-2026-11-23-duel-melenchon',
+  );
+  assert.deepEqual(
+    match.observations.map(({ end, value }) => [end, value]),
+    [
+      ['2026-11-19', 35],
+      ['2026-11-05', 32],
+      ['2026-10-21', 30],
+      ['2026-10-08', 33],
+      ['2026-09-24', 31],
+      ['2026-09-10', 33],
+    ],
+  );
+  assert.ok(!publication.series.some((row) => row.scopeId === match.scopeId));
+  assert.ok(
+    history.some(
+      (row) =>
+        row.candidateId === 'melenchon' &&
+        row.referenceObservationId === 'harris-commission-10239-p49' &&
+        row.scopeId !== match.scopeId,
+    ),
+  );
+
+  const bardella = history.filter(
+    (row) => row.candidateId === 'sonde-jordan-bardella',
+  );
+  assert.ok(bardella.some((row) => row.observations.length >= 4));
+  assert.ok(
+    bardella.every((row) =>
+      row.observations.every(
+        ({ observationId }) =>
+          !polls
+            .find(({ id }) => id === observationId)
+            .results.some(({ id }) => id === 'lepen'),
+      ),
+    ),
+  );
+});
+
+test('Un terrain attesté qui recouvre une autre vague ne rejoint pas la série historique', () => {
+  const newer = 'elabe-2026-11-14-q11';
+  const older = 'elabe-2026-10-17-q11';
+  const withOverlap = polls
+    .filter(({ id }) => id === newer || id === older)
+    .map((poll) =>
+      poll.id === newer ? { ...poll, fieldworkStart: '2026-10-16' } : poll,
+    );
+  assert.equal(
+    analysedPolls(withOverlap, asOf, '2026-12-06').historicalSeries.length,
+    0,
+  );
+});
+
 test('Les alias d’un institut comptent une fois et la valeur absente ne réactive pas un terrain plus ancien', () => {
   const rows = [
     fixture('Ifop', 'a', '2026-10-25', 20),

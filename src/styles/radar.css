@@ -536,6 +536,24 @@
 .radar-catalogue > :not(summary) {
   margin-inline: 0.7rem;
 }
+.radar-follow-nav {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+}
+.radar-follow-nav > a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.5rem;
+  font-weight: 680;
+  color: #1d6259;
+}
+.radar-follow-link {
+  margin: 0.65rem 0 0;
+  font-size: 0.9rem;
+}
 .radar-follow-header {
   color: #f7fbfa;
   background: linear-gradient(110deg, #193641, #39435e);
@@ -624,7 +642,7 @@
   block-size: 100%;
   overflow: visible;
 }
-.radar-follow-plot line {
+.radar-follow-plot :is(line, polyline) {
   vector-effect: non-scaling-stroke;
 }
 .radar-follow-gridline {
@@ -633,6 +651,12 @@
 .radar-follow-guide {
   stroke: #967eab;
   stroke-dasharray: 2 3;
+}
+.radar-follow-connection {
+  fill: none;
+  stroke: #694883;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
 }
 .radar-follow-mark {
   stroke: #694883;

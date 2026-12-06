@@ -1,0 +1,33 @@
+---
+import Base from '../../../layouts/Base.astro';
+import RadarSeries from '../../../components/RadarSeries.astro';
+import { historicalCandidates } from '../../../lib/radar/data';
+import '../../../styles/radar.css';
+
+export function getStaticPaths() {
+  return [...historicalCandidates].map(([id, rows]) => ({
+    params: { candidat: id },
+    props: { name: rows[0].name },
+  }));
+}
+
+const { name } = Astro.props;
+---
+
+<Base
+  title={name + ' · Historique des sondages'}
+  section="/radar/"
+  description={
+    'Retrouvez les terrains comparables pour ' +
+    name +
+    ' et la source de chaque résultat.'
+  }
+>
+  <div class="radar">
+    <header class="page-title">
+      <a href="/radar/suivre/">Historique · Choisir un candidat</a>
+      <h1>{name} · Historique des sondages</h1>
+    </header>
+    <RadarSeries historicalCandidate={Astro.params.candidat} />
+  </div>
+</Base>
