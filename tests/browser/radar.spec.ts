@@ -81,11 +81,27 @@ test('les choix de la page et les anciens liens restent lisibles sans JavaScript
     javaScriptEnabled: false,
     viewport: { width: 320, height: 900 },
   });
+  const data = await (await request.get('/api/radar/v1.json')).json();
   await page.goto('/');
-  await page
-    .getByRole('main')
-    .getByRole('link', { name: 'Le Radar', exact: true })
-    .click();
+  const teaser = page.getByRole('region', { name: 'Le Radar', exact: true });
+  await expect(teaser.locator('time').first()).toHaveAttribute(
+    'datetime',
+    data.asOf,
+  );
+  const link = teaser.getByRole('link', { name: /Comparer les scénarios/ });
+  const featuredHref = (await link.getAttribute('href'))!;
+  const featuredId = featuredHref.split('#')[1];
+  expect(data.pairs.some(({ id }: { id: string }) => id === featuredId)).toBe(
+    true,
+  );
+  await link.press('Enter');
+  await expect(page).toHaveURL(
+    (url) => url.pathname + url.hash === featuredHref,
+  );
+  await expect(page.locator('#' + featuredId)).toHaveAttribute(
+    'data-default',
+    'true',
+  );
   await expect(
     page.getByRole('heading', { name: 'Le Radar', exact: true }),
   ).toBeVisible();
@@ -112,7 +128,6 @@ test('les choix de la page et les anciens liens restent lisibles sans JavaScript
     }),
   ).toBeVisible();
 
-  const data = await (await request.get('/api/radar/v1.json')).json();
   const series = data.series.find(
     (row: { legacyIds: string[]; observations: unknown[] }) =>
       row.legacyIds.length > 0 && row.observations.length > 0,

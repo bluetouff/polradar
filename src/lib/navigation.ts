@@ -153,8 +153,9 @@ export const primaryNavigation = [
   {
     url: '/sondages/',
     label: 'Sondages',
-    sections: ['/sondages/', '/radar/', '/marches-predictifs/'],
+    sections: ['/sondages/', '/marches-predictifs/'],
   },
+  { url: '/radar/', label: 'Le Radar', sections: ['/radar/'] },
   {
     url: '/breves/',
     label: 'Campagne',
@@ -176,7 +177,7 @@ export const primaryNavigation = [
 ];
 
 export const mobileNavigation = [
-  { url: '/', label: 'Accueil', icon: 'institutions' },
+  { url: '/radar/', label: 'Le Radar', icon: 'sondages' },
   { url: '/recherche/', label: 'Recherche', icon: 'search' },
   { url: '/comparer/', label: 'Comparer', icon: 'exchange' },
   { url: '/suivi/', label: 'Mon suivi', icon: 'suivi' },
