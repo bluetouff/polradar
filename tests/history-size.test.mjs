@@ -1,12 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-test('l’historique Git de plus de 1 Mio accepte un ajout et détecte une réécriture', async (t) => {
+test('l’historique Git de plus de 1 Mio préserve les états et les archives publiées', async (t) => {
   const cwd = await mkdtemp(join(tmpdir(), 'polradar-history-'));
   t.after(() => rm(cwd, { recursive: true, force: true }));
   const gitDir = join(cwd, '.git');
@@ -24,8 +25,27 @@ test('l’historique Git de plus de 1 Mio accepte un ajout et détecte une réé
   const initial = JSON.stringify([old]);
   assert.ok(Buffer.byteLength(initial) > 1024 * 1024);
   await writeFile(file, initial);
+  const archives = join(cwd, 'public', 'graphiques', 'editions');
+  await mkdir(archives, { recursive: true });
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg"/>';
+  const sha256 = createHash('sha256').update(svg).digest('hex');
+  const image = join(archives, sha256 + '.svg');
+  const provenance = join(archives, sha256 + '.json');
+  const manifest = JSON.stringify({
+    version: 1,
+    sha256,
+    sourceCommit: '1'.repeat(40),
+    corpusSha256: '2'.repeat(64),
+    id: 'radar-paire-exemple',
+  });
+  await writeFile(image, svg);
+  await writeFile(provenance, manifest);
   execFileSync('git', ['init', '--quiet'], options);
-  execFileSync('git', ['add', '--', 'src/data/versions.json'], options);
+  execFileSync(
+    'git',
+    ['add', '--', 'src/data/versions.json', 'public/graphiques/editions'],
+    options,
+  );
   const base = execFileSync('git', ['write-tree'], options).trim();
   const script = fileURLToPath(
     new URL('../scripts/check-history.mjs', import.meta.url),
@@ -38,6 +58,16 @@ test('l’historique Git de plus de 1 Mio accepte un ajout et détecte une réé
   await writeFile(file, JSON.stringify([old, { id: 'v2' }]));
   const added = check();
   assert.equal(added.status, 0, added.stderr);
+  await writeFile(provenance, manifest + '\n');
+  const provenanceRewritten = check();
+  assert.equal(provenanceRewritten.status, 1);
+  assert.match(provenanceRewritten.stderr, /Provenance figée modifiée/);
+  await writeFile(provenance, manifest);
+  await writeFile(image, svg + '\n');
+  const imageRewritten = check();
+  assert.equal(imageRewritten.status, 1);
+  assert.match(imageRewritten.stderr, /Édition figée modifiée/);
+  await writeFile(image, svg);
   await writeFile(
     file,
     JSON.stringify([{ id: 'v1', snapshot: { title: 'Modifié' } }]),
