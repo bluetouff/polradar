@@ -3,7 +3,7 @@ title: 'Cantines scolaires : qui paierait le repas et que servirait-on ?'
 description: 'Gratuité pour les familles, menus végétariens, achats de proximité. Les programmes changeraient trois décisions différentes à la cantine.'
 category: Comprendre
 published: '2026-11-24'
-updated: '2026-11-24'
+updated: '2026-12-06'
 sources:
   [
     ministere-restauration-collective-achats-2025,
@@ -11,6 +11,7 @@ sources:
     ma-cantine-menus-vegetariens,
     ma-cantine-seuils-outre-mer,
     lfi-school,
+    melenchon-meeting-havre-cantines-20261205,
     equinoxe-programme-synthetique,
     lr-rearmer-agriculture,
     place-publique-agriculture-fevrier,
@@ -20,6 +21,8 @@ themes: [education, climat, social]
 ---
 
 **Pour les familles, Jean-Luc Mélenchon propose la gratuité de la cantine à l’école publique. Pour les cuisines, Équinoxe propose au moins deux repas végétariens par semaine en restauration collective.** La première mesure porte sur la facture, la seconde sur le menu. [Programme de Jean-Luc Mélenchon](/mesures/melenchon-education-1/) · [Programme d’Équinoxe, p. 44](/mesures/equinoxe-repas-vegetariens-collectivite/)
+
+Au Havre, le 5 décembre, Jean-Luc Mélenchon a réaffirmé qu’il voulait associer gratuité et repas bio à la cantine. [Meeting du Havre, passage à 1 h 30 min 26 s](https://www.youtube.com/watch?v=G_SLHQgnbGk&t=5426s) · [Chronologie de campagne](/campagne/#melenchon-meeting-havre-5-decembre)
 
 ## Que prévoit déjà la loi ?
 

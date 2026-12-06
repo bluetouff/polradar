@@ -1588,7 +1588,7 @@
     "id": "bfmtv-debat-ia-4-decembre",
     "date": "2026-12-04",
     "title": "Cinq candidats débattent de l’intelligence artificielle sur BFMTV",
-    "description": "Gabriel Attal, Raphaël Glucksmann, Marine Le Pen, Édouard Philippe et Bruno Retailleau débattent de l’intelligence artificielle au salon Adopt AI, au Grand Palais. BFMTV publie le débat intégral le jour même.",
+    "description": "Gabriel Attal, Raphaël Glucksmann, Marine Le Pen, Édouard Philippe et Bruno Retailleau débattent au salon Adopt AI, au Grand Palais. Ils abordent la formation à l’IA, les centres de données et les usages publics. BFMTV publie le débat intégral le jour même.",
     "kind": "past",
     "category": "programme",
     "dateKind": "evenement",
@@ -1700,5 +1700,19 @@
     "eventDate": "2027-01-15",
     "candidates": [],
     "sources": ["lcp-grand-oral-presse-et-report-jeunesse-20261204"]
+  },
+  {
+    "id": "melenchon-meeting-havre-5-decembre",
+    "date": "2026-12-05",
+    "title": "Jean-Luc Mélenchon tient un meeting au Havre",
+    "description": "Aux Docks Océane, le candidat revient notamment sur son projet d’écorégions et sur des cantines bio et gratuites. La chaîne de campagne publie le meeting en intégralité.",
+    "kind": "past",
+    "category": "meeting",
+    "dateKind": "evenement",
+    "candidates": ["melenchon"],
+    "sources": [
+      "melenchon-meeting-havre-integral-20261205",
+      "agenda-melenchon-havre"
+    ]
   }
 ]

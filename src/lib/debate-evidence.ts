@@ -4,6 +4,22 @@ import { candidateById, measures, sourceById, versions } from './data';
 const editionById = new Map(versions.map((version) => [version.id, version]));
 const debateSources = [
   {
+    id: 'bfmtv-ia-2026-12-04',
+    title: 'Débat présidentiel de BFMTV sur l’IA',
+    date: '2026-12-04',
+    sourceIds: [
+      'bfmtv-debat-ia-20261204-2536s',
+      'bfmtv-debat-ia-20261204-3614s',
+      'bfmtv-debat-ia-20261204-4673s',
+      'bfmtv-debat-ia-20261204-6029s',
+      'bfmtv-debat-ia-20261204-215s',
+      'bfmtv-debat-ia-20261204-676s',
+      'bfmtv-debat-ia-20261204-1006s',
+      'bfmtv-debat-ia-20261204-5906s',
+      'bfmtv-debat-ia-20261204-5938s',
+    ],
+  },
+  {
     id: 'lci-restos-2026-11-16',
     title: 'Débat LCI et Les Restos du Cœur',
     date: '2026-11-16',
