@@ -22,12 +22,25 @@ if (!directory.isDirectory() || directory.isSymbolicLink())
 const css = await readFile(
   new URL('../src/styles/social-images.css', import.meta.url),
 );
+const atlasCss = await readFile(
+  new URL('../src/styles/social-images-atlas.css', import.meta.url),
+);
 const font = await readFile(
   new URL('../src/assets/fonts/archivo-latin.woff2', import.meta.url),
 );
 const logo = await readFile(
   new URL('../public/marque/polradar.svg', import.meta.url),
 );
+const portraits = new Map();
+for (const { graphic } of socialImages) {
+  const file = graphic.photo?.file;
+  if (!file || portraits.has('/assets/portraits/' + file)) continue;
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*\.(?:jpg|png)$/.test(file))
+    throw Error('Portrait OG invalide');
+  const source = new URL('../src/assets/portraits/' + file, import.meta.url);
+  if (!(await lstat(source)).isFile()) throw Error('Portrait OG non ordinaire');
+  portraits.set('/assets/portraits/' + file, await readFile(source));
+}
 const pages = new Map(
   socialImages.map((c) => [`/card/${c.id}`, socialImageHtml(c)]),
 );
@@ -57,6 +70,9 @@ const fingerprint = (card) => {
     .update(toolchain)
     .update(pages.get(`/card/${card.id}`));
   if (card.id === 'accueil') h.update(art);
+  if (card.design === 'atlas') h.update(atlasCss);
+  if (card.graphic.photo)
+    h.update(portraits.get('/assets/portraits/' + card.graphic.photo.file));
   return h.digest('hex');
 };
 const digest = (buf) => createHash('sha256').update(buf).digest('hex');
@@ -134,6 +150,18 @@ const server = createServer((request, response) => {
       'Content-Type': 'text/css; charset=utf-8',
     });
     response.end(css);
+  } else if (route === '/atlas.css') {
+    response.writeHead(200, {
+      ...headers,
+      'Content-Type': 'text/css; charset=utf-8',
+    });
+    response.end(atlasCss);
+  } else if (portraits.has(route)) {
+    response.writeHead(200, {
+      ...headers,
+      'Content-Type': route.endsWith('.png') ? 'image/png' : 'image/jpeg',
+    });
+    response.end(portraits.get(route));
   } else if (route === '/marque/polradar.svg') {
     response.writeHead(200, { ...headers, 'Content-Type': 'image/svg+xml' });
     response.end(logo);
@@ -207,7 +235,7 @@ try {
         )
           problems.push('page');
         for (const element of document.querySelectorAll(
-          'h1, .og-description, .og-graphic, .og-card header, .og-card footer',
+          'h1, .og-description, .og-graphic, .og-card header, .og-card footer, .atlas-fact, .atlas-value, .atlas-label, .atlas-context',
         )) {
           const r = element.getBoundingClientRect();
           if (
@@ -215,13 +243,30 @@ try {
             r.right > 1200 ||
             r.top < 0 ||
             r.bottom > 630 ||
-            element.scrollHeight > element.clientHeight + 1
+            element.scrollHeight > element.clientHeight + 1 ||
+            element.scrollWidth > element.clientWidth + 1
           )
-            problems.push(element.className || element.tagName);
+            problems.push(
+              `${element.className || element.tagName} (${element.clientWidth}×${element.clientHeight}, ${element.scrollWidth}×${element.scrollHeight})`,
+            );
         }
         const main = document.querySelector('main').getBoundingClientRect(),
           footer = document.querySelector('footer').getBoundingClientRect();
         if (main.bottom > footer.top) problems.push('footer-overlap');
+        if (document.querySelector('.atlas-intro')) {
+          for (const [selector, minimum] of [
+            ['.atlas-intro h1', 18],
+            ['.atlas-value', 18],
+            ['.atlas-unit', 10],
+            ['.atlas-label, .atlas-context', 8],
+          ]) {
+            for (const element of document.querySelectorAll(selector)) {
+              const pixels = parseFloat(getComputedStyle(element).fontSize);
+              if ((pixels * 320) / 1200 < minimum)
+                problems.push(selector + ' à 320 px');
+            }
+          }
+        }
         return problems;
       });
       if (overflow.length || errors.length)

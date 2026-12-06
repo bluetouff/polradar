@@ -5,6 +5,7 @@ import { divergenceGroups } from './divergences.mjs';
 import { householdSimulators } from './household-simulators.mjs';
 import { digitalMeasureIds } from './digital-topics.mjs';
 import { briefIllustrationFor } from './brief-illustrations.mjs';
+import { economyUnitLabel, labelPeriod } from './economy.mjs';
 import {
   electricityComparison,
   electricityPolicies,
@@ -18,8 +19,9 @@ if (
   JSON.parse(readFileSync(resolve('package.json'), 'utf8')).name !== 'polradar'
 )
   throw Error('Exécuter la génération OG depuis la racine de Polradar');
+const people = read('candidates');
 const measures = read('measures'),
-  candidates = read('candidates').filter((person) => !person.withdrawnOn),
+  candidates = people.filter((person) => !person.withdrawnOn),
   themes = read('themes');
 const current = measures.filter((m) => m.scope !== 'archive');
 const sources = read('sources'),
@@ -97,6 +99,19 @@ const expressionTopic = digitalTopics.find(
 const digitalComparison = read('digital-comparison');
 const digitalLaw = read('digital-law');
 const economy = read('economy-series');
+const seriesById = new Map(
+  read('economy').series.map((series) => [series.id, series.observations]),
+);
+const portraitById = new Map(
+  read('portraits').map((portrait) => [portrait.candidate, portrait]),
+);
+// Share cards recolor portraits and can circulate outside Polradar.
+const shareablePortraits = new Set([
+  'CC0',
+  'CC BY 2.0',
+  'CC BY 3.0',
+  'CC BY 4.0',
+]);
 const statements = read('economic-statements');
 const publicAccounts = read('budget');
 const generation1969 = retirement.cohorts.find(
@@ -1087,8 +1102,44 @@ const defs = [
     },
   ],
 ];
-export const socialImages = defs.map(
+const candidateImages = people.map((candidate) => {
+  const portrait = portraitById.get(candidate.id);
+  const photo = shareablePortraits.has(portrait?.license) ? portrait : null;
+  return [
+    'candidat-' + candidate.id,
+    '/candidats/' + candidate.id + '/',
+    'Candidature',
+    candidate.name,
+    candidate.party || 'Présidentielle 2027',
+    'navy',
+    { kind: 'portrait', photo },
+  ];
+});
+const economyImages = economy.map((indicator) => {
+  const observations = seriesById.get(indicator.id)?.slice(-24) ?? [];
+  const latest = observations.findLast(([, value]) => value !== null);
+  return [
+    'economie-' + indicator.id,
+    '/economie/' + indicator.id + '/',
+    'Économie',
+    indicator.title,
+    indicator.description,
+    'navy',
+    {
+      kind: 'series',
+      observations,
+      latest,
+      period: latest ? labelPeriod(latest[0]) : '',
+      unit: indicator.unit,
+      basis: economyUnitLabel(indicator).slice(indicator.unit.length).trim(),
+    },
+  ];
+});
+const atlasMap = read('territoires/departements').map(({ path }) => path);
+export const socialImages = [...defs, ...candidateImages, ...economyImages].map(
   ([id, path, kicker, title, description, palette, graphic]) => {
+    const editorial =
+      path.startsWith('/dossiers/') || path.startsWith('/breves/');
     const spec = {
       id,
       path,
@@ -1096,12 +1147,16 @@ export const socialImages = defs.map(
       title,
       description,
       palette,
-      graphic,
+      graphic:
+        id === 'territoires' || id === 'communes'
+          ? { kind: 'departments', paths: atlasMap }
+          : graphic,
+      design: editorial ? 'editorial' : 'atlas',
     };
     return {
       ...spec,
       file: `${id}.png`,
-      url: `/og/${id}.png`,
+      url: `/og/${id}.png${editorial ? '' : '?v=atlas'}`,
       alt:
         id === 'mesures'
           ? 'Mesures et orientations. Répartition des fiches par thème dans le corpus Polradar.'
@@ -1109,12 +1164,14 @@ export const socialImages = defs.map(
     };
   },
 );
+const socialBySpecificity = [...socialImages].sort(
+  (first, second) => second.path.length - first.path.length,
+);
 export function socialImageFor(pathname) {
   const path = pathname.endsWith('/') ? pathname : `${pathname}/`;
-  return (
+  const image =
     briefIllustrationFor(path) ??
-    socialImages
-      .filter((image) => path.startsWith(image.path))
-      .sort((first, second) => second.path.length - first.path.length)[0]
-  );
+    socialBySpecificity.find((image) => path.startsWith(image.path));
+  if (!image) throw Error('Image de partage par défaut absente');
+  return image;
 }
