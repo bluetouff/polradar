@@ -215,8 +215,10 @@ export function atlasImageHtml(card, logo, illustration) {
   const title = retirement ? 'Retraites' : card.title.replaceAll('\n', ' ');
   const displayTitle =
     g.kind === 'portrait' ? title.replaceAll('-', '‑') : title;
+  const maxWordLength = g.kind === 'portrait' ? 12 : 14;
   const compactTitle =
-    title.length > 31 || title.split(/\s+/u).some((word) => word.length > 14);
+    title.length > 31 ||
+    title.split(/\s+/u).some((word) => word.length > maxWordLength);
   const category = retirement
     ? 'Comparateur'
     : card.id === 'territoires'
