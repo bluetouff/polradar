@@ -386,5 +386,487 @@
     },
     "assessment": "perimetre",
     "context": "Dans le privé, les femmes gagnent en moyenne 13,0 % de moins que les hommes en 2024 à temps de travail équivalent. Le discours ne précise ni l’année, ni le secteur, ni le temps de travail retenu. La comparaison porte sur la taille de l’écart."
+  },
+  {
+    "id": "melenchon-pauvrete-monetaire-2024",
+    "title": "Nombre de personnes en situation de pauvreté",
+    "speaker": "Jean-Luc Mélenchon",
+    "candidate": "melenchon",
+    "theme": "social",
+    "quote": "la pauvreté répandue sur 10 millions de personnes",
+    "statement": {
+      "title": "Discours au Bourget · texte publié par Jean-Luc Mélenchon",
+      "url": "https://melenchon.fr/2026/11/07/grand-meeting-du-bourget-notre-programme-de-gouvernement/",
+      "date": "2026-11-07"
+    },
+    "period": "France métropolitaine · 2024 · pauvreté monétaire en logement ordinaire",
+    "unit": "millions de personnes",
+    "claimed": "10",
+    "observed": "9.817",
+    "reference": {
+      "title": "Insee · Niveau de vie et pauvreté en 2024, figure 3",
+      "url": "https://www.insee.fr/fr/statistiques/9019316",
+      "date": "2026-07-09"
+    },
+    "assessment": "perimetre",
+    "context": "Le discours donne un ordre de grandeur sans préciser l’année ni la définition de la pauvreté. L’Insee compte 9,817 millions de personnes sous 60 % du niveau de vie médian en 2024. L’enquête porte sur les logements ordinaires de France métropolitaine et laisse notamment hors champ les personnes sans domicile et celles qui vivent en institution."
+  },
+  {
+    "id": "melenchon-aides-entreprises-2024",
+    "title": "Aides publiques aux entreprises recensées par Bercy",
+    "speaker": "Jean-Luc Mélenchon",
+    "candidate": "melenchon",
+    "theme": "fiscalite",
+    "quote": "Bercy a établi que les aides s’élevaient à 166 milliards",
+    "statement": {
+      "title": "Jean-Luc Mélenchon · Tirer les comptes publics de l’ornière libérale",
+      "url": "https://melenchon.fr/2026/10/15/tirer-les-comptes-publics-de-lorniere-liberale/",
+      "date": "2026-10-15"
+    },
+    "period": "France · exécution 2024 · État et opérateurs",
+    "unit": "Md€",
+    "claimed": "166",
+    "observed": "166",
+    "reference": {
+      "title": "Budget 2027 · rapport sur les aides publiques aux entreprises, synthèse p. 5",
+      "url": "https://www.budget.gouv.fr/documentation/file-download/34471#page=5",
+      "date": "2026-10-13"
+    },
+    "assessment": "comparable",
+    "context": "Les 166 Md€ correspondent au périmètre élargi du rapport. Celui-ci chiffre son périmètre socle à 60 Md€. Ce recensement couvre l’État et ses opérateurs et exclut notamment les collectivités et les aides européennes. La comparaison vérifie le total recensé. L’effet de ces aides sur le déficit demanderait une analyse distincte."
+  },
+  {
+    "id": "lisnard-dette-publique-t1-2026",
+    "title": "Encours de la dette publique au premier trimestre 2026",
+    "speaker": "David Lisnard",
+    "candidate": "lisnard",
+    "theme": "fiscalite",
+    "quote": "3 536 milliards d’euros",
+    "statement": {
+      "title": "Nouvelle Énergie · compte rendu du meeting de Saint-Raphaël",
+      "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-reduire-la-dette-publique/",
+      "date": "2026-07-03"
+    },
+    "period": "France · fin mars 2026 · dette brute au sens de Maastricht",
+    "unit": "Md€",
+    "claimed": "3536",
+    "observed": "3536.1",
+    "reference": {
+      "title": "Insee · Dette trimestrielle des administrations publiques, édition de juin",
+      "url": "https://www.insee.fr/fr/statistiques/9010340",
+      "date": "2026-06-25"
+    },
+    "assessment": "arrondi",
+    "context": "La présentation publiée par Nouvelle Énergie reprend le chiffre cité au meeting. L’Insee comptabilise la dette brute consolidée de l’ensemble des administrations publiques. Elle représentait 117,5 % du PIB dans l’édition disponible au moment du meeting.",
+    "indicatorId": "encours-dette"
+  },
+  {
+    "id": "lisnard-charge-dette-etat-2026",
+    "title": "Intérêts de la dette de l’État prévus pour 2026",
+    "speaker": "David Lisnard",
+    "candidate": "lisnard",
+    "theme": "fiscalite",
+    "quote": "77 milliards d’euros",
+    "statement": {
+      "title": "Nouvelle Énergie · compte rendu du meeting de Saint-Raphaël",
+      "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-reduire-la-dette-publique/",
+      "date": "2026-07-03"
+    },
+    "period": "France · 2026 · charge de la dette de l’État, prévisions",
+    "unit": "Md€",
+    "claimed": "77",
+    "observed": "59.3",
+    "reference": {
+      "title": "Agence France Trésor · Programme de financement de l’État pour 2026",
+      "url": "https://www.aft.gouv.fr/fr/publications/communiques-presse/14102025-besoins-et-ressources-financement-letat-en-2026-et-point",
+      "date": "2025-10-14"
+    },
+    "assessment": "perimetre",
+    "context": "Le compte rendu du meeting attribue les 77 Md€ aux intérêts du seul État. La loi de finances initiale prévoyait une charge budgétaire de sa dette de 59,3 Md€. L’Agence France Trésor indique une prévision révisée à 62,6 Md€. Pour rapprocher ces chiffres, il faut distinguer la charge budgétaire de l’État des intérêts de l’ensemble des administrations publiques."
+  },
+  {
+    "id": "glucksmann-aides-prix-energie-2021-2024",
+    "title": "Coût des aides contre la hausse des prix de l’énergie",
+    "speaker": "Raphaël Glucksmann",
+    "candidate": "glucksmann",
+    "theme": "climat",
+    "quote": "70 milliards d’euros de subventions aux énergies fossiles",
+    "statement": {
+      "title": "Le Monde · entretien avec Raphaël Glucksmann",
+      "url": "https://www.lemonde.fr/politique/article/2026/08/26/raphael-glucksmann-l-europe-est-cruciale-pour-mener-a-bien-la-transformation-ecologique_6756834_823448.html",
+      "date": "2026-08-26"
+    },
+    "period": "France · 2021–2024 · estimation du coût brut des mesures exceptionnelles",
+    "unit": "Md€",
+    "claimed": "70",
+    "observed": "72",
+    "reference": {
+      "title": "Cour des comptes · Mesures exceptionnelles contre la hausse des prix de l’énergie",
+      "url": "https://www.ccomptes.fr/fr/publications/les-mesures-exceptionnelles-de-lutte-contre-la-hausse-des-prix-de-lenergie",
+      "date": "2024-03-15"
+    },
+    "assessment": "perimetre",
+    "context": "Les quelque 72 Md€ estimés par la Cour couvrent les dispositifs liés à l’électricité, au gaz et aux carburants. Ce total est un coût brut. Après prise en compte des recettes et baisses de charges, la Cour estimait le besoin de financement net de l’État à 36 Md€ sur ces quatre années."
+  },
+  {
+    "id": "glucksmann-aides-entreprises-2023",
+    "title": "Aides et exonérations en faveur des entreprises",
+    "speaker": "Raphaël Glucksmann",
+    "candidate": "glucksmann",
+    "theme": "fiscalite",
+    "quote": "211 milliards d’exonérations ou d’aides aux entreprises",
+    "statement": {
+      "title": "LCI · débat de la primaire à gauche, à 2 h 16 min 05 s",
+      "url": "https://www.youtube.com/watch?v=Z5RCOGZJDF8&t=8165s",
+      "date": "2026-09-23"
+    },
+    "period": "France · 2023 · périmètre large de la commission d’enquête du Sénat",
+    "unit": "Md€",
+    "claimed": "211",
+    "observed": "211",
+    "reference": {
+      "title": "Sénat · Rapport d’enquête n° 808, chiffrage des aides",
+      "url": "https://www.senat.fr/rap/r24-808-1/r24-808-18.html",
+      "date": "2025-07-01"
+    },
+    "assessment": "comparable",
+    "context": "Le rapport sénatorial estime le total à au moins 211 Md€ pour 2023. Il inclut notamment les allègements de cotisations, les interventions de Bpifrance et les dépenses fiscales. Le total est sensible aux dispositifs retenus. Il recense des aides et des exonérations, dont les conséquences d’une suppression doivent être chiffrées séparément."
+  },
+  {
+    "id": "lepen-logement-budget-menages",
+    "title": "Poids du logement et de l’énergie dans la consommation",
+    "speaker": "Marine Le Pen",
+    "candidate": "lepen",
+    "theme": "logement",
+    "quote": "au bas mot un tiers du budget des ménages",
+    "statement": {
+      "title": "Discours de rentrée à Hénin-Beaumont · texte publié par Marine Le Pen",
+      "url": "https://marinelepen.com/actualites/discours-de-marine-le-pen-a-henin-beaumont",
+      "date": "2026-09-13"
+    },
+    "period": "France · 2025 · dépense de consommation finale des ménages",
+    "unit": "%",
+    "claimed": "33.33",
+    "observed": "28.0",
+    "reference": {
+      "title": "Insee · Consommation des ménages par fonction, comptes 2025 provisoires",
+      "url": "https://www.insee.fr/fr/statistiques/2830276",
+      "date": "2026-05-29"
+    },
+    "assessment": "perimetre",
+    "context": "Le discours associe le logement et l’énergie et avance un minimum. Le dénominateur « budget des ménages » reste imprécis. Dans les comptes nationaux, le logement, l’eau et l’énergie du logement représentent 28,0 % de la dépense de consommation finale des ménages, loyers imputés aux propriétaires compris. Cet agrégat inclut donc une estimation de services de logement en l’absence de loyer effectivement payé."
+  },
+  {
+    "id": "lepen-eligibilite-logement-social",
+    "title": "Part des ménages sous les plafonds du logement social",
+    "speaker": "Marine Le Pen",
+    "candidate": "lepen",
+    "theme": "logement",
+    "quote": "70 % des Français sont éligibles au parc social",
+    "statement": {
+      "title": "Discours de rentrée à Hénin-Beaumont · texte publié par Marine Le Pen",
+      "url": "https://marinelepen.com/actualites/discours-de-marine-le-pen-a-henin-beaumont",
+      "date": "2026-09-13"
+    },
+    "period": "France métropolitaine · Fidéli 2019 · ménages en logement ordinaire",
+    "unit": "%",
+    "claimed": "70",
+    "observed": "70",
+    "reference": {
+      "title": "ANCOLS · Éligibilité des ménages au parc social, rapport p. 4",
+      "url": "https://www.ancols.fr/assets/publication_file/2026/01/13/995ade73-ce62-4927-89d4-23f236366b3c-Post-CA-ANCOLS-Eligibilite.pdf?s=eb43313d5d47345b71d6d371c3d98652#page=4",
+      "date": "2024-03-05"
+    },
+    "assessment": "perimetre",
+    "context": "L’agence obtient 70 % en comptant les ménages dont les revenus passent sous le plafond du prêt locatif social (PLS), le plus élevé des trois plafonds étudiés. Elle trouve 54 % avec le plafond PLUS et 24 % avec le plafond PLAI. Ces proportions portent sur des ménages et sur le seul critère de ressources. L’attribution d’un logement dépend aussi des autres critères et de l’offre disponible."
+  },
+  {
+    "id": "attal-demandeurs-emploi-t1-2026",
+    "title": "Demandeurs d’emploi inscrits au premier trimestre 2026",
+    "speaker": "Gabriel Attal",
+    "candidate": "attal",
+    "theme": "travail",
+    "quote": "Au premier trimestre 2026, on compte encore 5,7 millions de demandeurs d’emploi.",
+    "statement": {
+      "title": "Programme de Gabriel Attal · Travail et salaires",
+      "url": "https://attalpresident.fr/programme/travail-salaires",
+      "date": null
+    },
+    "period": "France hors Mayotte · premier trimestre 2026 · catégories A, B et C",
+    "unit": "millions de personnes",
+    "claimed": "5.7",
+    "observed": "5.728",
+    "reference": {
+      "title": "Dares et France Travail · Les inscrits au premier trimestre 2026",
+      "url": "https://dares.travail-emploi.gouv.fr/publication/les-inscrits-france-travail-au-1er-trimestre-2026",
+      "date": "2026-04-28"
+    },
+    "assessment": "arrondi",
+    "context": "La Dares et France Travail comptent 5 728 000 inscrits tenus de rechercher un emploi en moyenne au premier trimestre. Le total additionne les personnes sans emploi (A) et celles qui exercent une activité réduite (B et C). Le chômage au sens du Bureau international du travail repose sur une autre définition."
+  },
+  {
+    "id": "attal-annulation-credits-etat-2024",
+    "title": "Annulation de crédits de l’État en février 2024",
+    "speaker": "Site de campagne de Gabriel Attal",
+    "candidate": "attal",
+    "theme": "fiscalite",
+    "quote": "annulation de 10 Md€ de crédit",
+    "statement": {
+      "title": "Site de campagne · compte rendu d’un entretien à Politico",
+      "url": "https://attalpresident.fr/actualites/gabriel-attal-dans-politico-europe-ukraine-ia-et-finances-publiques-quatre-priorites-pour-preparer-la-france-de-demain",
+      "date": "2026-09-24"
+    },
+    "period": "France · État · autorisations d’engagement annulées en février 2024",
+    "unit": "Md€",
+    "claimed": "10",
+    "observed": "10",
+    "reference": {
+      "title": "Ministère du Budget · Résultats de la gestion 2024, décret d’annulation de février, p. 35",
+      "url": "https://www.budget.gouv.fr/documentation/file-download/30206#page=35",
+      "date": "2025-04-16"
+    },
+    "assessment": "comparable",
+    "context": "Le décret annule 10 Md€ d’autorisations d’engagement et 10,176 Md€ de crédits de paiement. Ces montants portent sur des crédits budgétaires. Pour connaître les dépenses effectivement payées sur l’année, il faut lire les comptes d’exécution."
+  },
+  {
+    "id": "zemmour-emploi-jeunes-t3-2026",
+    "title": "Taux d’emploi des 15 à 24 ans",
+    "speaker": "Éric Zemmour",
+    "candidate": "zemmour",
+    "theme": "travail",
+    "quote": "En France, 34 % des jeunes de 15 à 24 ans travaillent.",
+    "statement": {
+      "title": "Le JDD · entretien avec Éric Zemmour",
+      "url": "https://www.lejdd.fr/politique/eric-zemmour-au-jdd-tout-faire-pour-que-notre-avenir-soit-francais-188724",
+      "date": "2026-11-15"
+    },
+    "period": "France hors Mayotte · troisième trimestre 2026 · taux d’emploi au sens du BIT",
+    "unit": "%",
+    "claimed": "34",
+    "observed": "33.7",
+    "reference": {
+      "title": "Insee · Enquête Emploi, troisième trimestre 2026, taux d’emploi par âge",
+      "url": "https://www.insee.fr/fr/statistiques/9118603",
+      "date": "2026-11-10"
+    },
+    "assessment": "arrondi",
+    "context": "L’entretien ne précise pas le trimestre. La dernière édition de l’enquête Emploi disponible à sa publication donne 33,7 %. Le taux rapporte les personnes en emploi au sens du BIT à l’ensemble des 15 à 24 ans vivant en logement ordinaire."
+  },
+  {
+    "id": "lepen-depenses-retraite-2025",
+    "title": "Poids des dépenses de retraite dans le PIB",
+    "speaker": "Marine Le Pen",
+    "candidate": "lepen",
+    "theme": "retraites",
+    "quote": "c’est 14 % du PIB",
+    "statement": {
+      "title": "Europe 1 et CNEWS · entretien, à partir de 2 min 13 s",
+      "url": "https://www.youtube.com/watch?v=VTQ27LbKgtM&t=133s",
+      "date": "2026-10-16"
+    },
+    "period": "France · 2025 · dépenses brutes du système de retraite",
+    "unit": "% du PIB",
+    "claimed": "14",
+    "observed": "14.1",
+    "reference": {
+      "title": "Conseil d’orientation des retraites · Rapport annuel 2026, p. 65",
+      "url": "https://www.cor-retraites.fr/sites/default/files/2026-06/RA_2026_def.pdf#page=67",
+      "date": "2026-06-11"
+    },
+    "assessment": "arrondi",
+    "context": "Le COR comptabilise 422,2 Md€ de dépenses brutes en 2025, prestations et autres dépenses du système comprises. Le ratio tombe à 13,2 % après déduction des prélèvements sur les pensions. Les 14 % cités correspondent à l’arrondi du ratio brut."
+  },
+  {
+    "id": "philippe-indemnites-journalieres-2026",
+    "title": "Indemnités journalières versées pendant les arrêts de travail",
+    "speaker": "Programme d’Édouard Philippe",
+    "candidate": "philippe",
+    "theme": "sante",
+    "quote": "Les arrêts de travail coûtent aujourd’hui 17 milliards d’euros par an.",
+    "statement": {
+      "title": "Programme d’Édouard Philippe · Santé, version du 30 novembre",
+      "url": "https://www.edouardphilippe.fr/programme/sante",
+      "date": "2026-11-30"
+    },
+    "period": "France · novembre 2025 à octobre 2026 · régime général, tous risques",
+    "unit": "Md€",
+    "claimed": "17",
+    "observed": "17.498",
+    "reference": {
+      "title": "Assurance Maladie · Dépenses à fin octobre 2026, tableau 1",
+      "url": "https://www.assurance-maladie.ameli.fr/sites/default/files/2026-11-24%20cp-depenses-fin-octobre_2026.pdf#page=2",
+      "date": "2026-11-24"
+    },
+    "assessment": "perimetre",
+    "context": "L’Assurance Maladie totalise 17,498 Md€ d’indemnités journalières sur douze mois pour le régime général dans son tableau tous risques. La page du programme ne précise ni le régime ni la période. Le coût total des arrêts peut aussi comprendre les sommes versées par les employeurs et les organismes complémentaires."
+  },
+  {
+    "id": "philippe-pensions-ecart-france-allemagne",
+    "title": "Écart de dépenses de pensions entre la France et l’Allemagne",
+    "speaker": "Édouard Philippe",
+    "candidate": "philippe",
+    "theme": "retraites",
+    "quote": "nous dépensons trois points de PIB de plus que ce que les Allemands consacrent à leur retraite",
+    "statement": {
+      "title": "LCI · débat organisé par le Medef, à 33 min 20 s",
+      "url": "https://www.youtube.com/watch?v=rpURHoN54bQ&t=2000s",
+      "date": "2026-08-27"
+    },
+    "period": "France et Allemagne · 2023 · dépenses de pensions, données provisoires",
+    "unit": "pt de PIB",
+    "claimed": "3",
+    "observed": "3.0",
+    "reference": {
+      "title": "Insee et Eurostat · Dépenses de pensions dans l’Union européenne",
+      "url": "https://www.insee.fr/fr/statistiques/2417714",
+      "date": "2025-12-09"
+    },
+    "assessment": "perimetre",
+    "context": "Le tableau harmonisé donne 14,6 % du PIB pour la France et 11,6 % pour l’Allemagne en 2023, soit un écart de 3,0 points. L’agrégat englobe les pensions de vieillesse et de survie, mais aussi des pensions d’invalidité et des préretraites. Le débat ne précise ni le millésime ni cette définition."
+  },
+  {
+    "id": "retailleau-effectifs-fonction-publique-2024",
+    "title": "Effectifs de la fonction publique et statut de fonctionnaire",
+    "speaker": "Bruno Retailleau",
+    "candidate": "retailleau",
+    "theme": "travail",
+    "quote": "six millions de fonctionnaires",
+    "statement": {
+      "title": "Face à l’IA · entretien de Bruno Retailleau",
+      "url": "https://www.youtube.com/watch?v=couhMel0Fe4",
+      "date": "2026-11-19"
+    },
+    "period": "France hors Mayotte · fin 2024 · trois versants de la fonction publique",
+    "unit": "millions de personnes",
+    "claimed": "6",
+    "observed": "5.874",
+    "reference": {
+      "title": "Insee · L’emploi dans la fonction publique en 2024, figures 1 et 3",
+      "url": "https://www.insee.fr/fr/statistiques/8732435",
+      "date": "2026-02-10"
+    },
+    "assessment": "perimetre",
+    "context": "Le repère de 5,874 millions couvre tous les agents publics, contrats aidés compris. Les fonctionnaires au sens statutaire représentent 63,8 % de cet ensemble selon l’Insee, soit environ 3,75 millions. Le reste comprend notamment des contractuels et des militaires."
+  },
+  {
+    "id": "retailleau-interets-dette-publique-2027",
+    "title": "Prévision de la charge d’intérêts des administrations publiques en 2027",
+    "speaker": "Bruno Retailleau",
+    "candidate": "retailleau",
+    "theme": "fiscalite",
+    "quote": "Les 100 milliards d’euros […] les seuls intérêts de notre dette, on devra sans doute les payer dès l’an prochain.",
+    "statement": {
+      "title": "HEC Débats · entretien de Bruno Retailleau, à 48 min 09 s",
+      "url": "https://www.youtube.com/watch?v=NaOr1be9_tI&t=2889s",
+      "date": "2026-10-27"
+    },
+    "period": "France · 2027 · intérêts des administrations publiques, projections d’octobre 2026",
+    "unit": "Md€",
+    "claimed": "100",
+    "observed": "91.2",
+    "reference": {
+      "title": "Ministère du Budget · Projet de loi de finances pour 2027, dossier p. 10",
+      "url": "https://www.budget.gouv.fr/documentation/file-download/33484#page=10",
+      "date": "2026-10"
+    },
+    "assessment": "perimetre",
+    "context": "Bruno Retailleau évoque le seuil de 100 Md€ pour 2027. À la même période, le dossier du projet de budget estime les intérêts de l’ensemble des administrations publiques à 91,2 Md€ en 2027, après 79,2 Md€ prévus en 2026. La comparaison porte sur des prévisions. Le montant exécuté dépendra notamment des taux et des émissions de dette."
+  },
+  {
+    "id": "retailleau-chomage-jeunes-t3-2026",
+    "title": "Taux de chômage des jeunes",
+    "speaker": "Bruno Retailleau",
+    "candidate": "retailleau",
+    "theme": "travail",
+    "quote": "Pourquoi est-ce qu’en France il y a autant de jeunes, 22 %, qui sont au chômage ?",
+    "statement": {
+      "title": "BFMTV · débat Adopt AI, à 13 min 35 s",
+      "url": "https://www.youtube.com/watch?v=eXnkqbg4id0&t=815s",
+      "date": "2026-12-04"
+    },
+    "period": "France hors Mayotte · troisième trimestre 2026 · actifs de 15 à 24 ans",
+    "unit": "%",
+    "claimed": "22",
+    "observed": "21.0",
+    "reference": {
+      "title": "Insee · Enquête Emploi, troisième trimestre 2026, chômage par âge",
+      "url": "https://www.insee.fr/fr/statistiques/9118603",
+      "date": "2026-11-10"
+    },
+    "assessment": "perimetre",
+    "context": "Le dernier chiffre trimestriel publié avant le débat est de 21,0 % des actifs de 15 à 24 ans. L’orateur ne précise ni le trimestre ni la tranche d’âge. Le dénominateur de l’Insee comprend les jeunes actifs en emploi ou au chômage au sens du BIT. Les jeunes inactifs en sont exclus.",
+    "indicatorId": "chomage-jeunes"
+  },
+  {
+    "id": "melenchon-cotisants-par-retraite-2025",
+    "title": "Nombre de cotisants par retraité",
+    "speaker": "Jean-Luc Mélenchon",
+    "candidate": "melenchon",
+    "theme": "retraites",
+    "quote": "il y a 1,7 actif pour un retraité",
+    "statement": {
+      "title": "Meeting du Havre · replay de Jean-Luc Mélenchon, vers 1 h 39",
+      "url": "https://www.youtube.com/watch?v=G_SLHQgnbGk&t=5950s",
+      "date": "2026-12-05"
+    },
+    "period": "Régimes français · 2025 · rapport estimé entre cotisants et retraités de droit direct",
+    "unit": "par retraité",
+    "claimed": "1.7",
+    "observed": "1.8",
+    "reference": {
+      "title": "Conseil d’orientation des retraites · Rapport annuel 2026, figure 2.3",
+      "url": "https://www.cor-retraites.fr/sites/default/files/2026-06/RA_2026_def.pdf#page=75",
+      "date": "2026-06-11"
+    },
+    "assessment": "perimetre",
+    "context": "Le COR estime 30,6 millions de cotisants à partir de l’emploi total et 17,4 millions de retraités de droit direct, y compris ceux qui vivent à l’étranger. Le rapport arrondi au dixième est de 1,8. Les actifs au sens statistique comprennent également les chômeurs. Le calcul du COR utilise les personnes en emploi."
+  },
+  {
+    "id": "lisnard-salaire-net-cout-employeur",
+    "title": "Part du salaire net avant impôt dans le coût du travail",
+    "speaker": "David Lisnard",
+    "candidate": "lisnard",
+    "theme": "travail",
+    "quote": "Sur 100 euros dépensés par l’employeur, seulement 53 euros arrivent dans la poche du salarié avant impôt.",
+    "statement": {
+      "title": "Nouvelle Énergie · compte rendu du meeting de Saint-Raphaël",
+      "url": "https://www.unenouvelleenergie.fr/a-saint-raphael-david-lisnard-lance-sa-campagne-pour-faire-gagner-la-france-qui-fait/",
+      "date": "2026-07-03"
+    },
+    "period": "France · 2025 · célibataire sans enfant rémunéré au salaire moyen",
+    "unit": "%",
+    "claimed": "53",
+    "observed": "65.0",
+    "reference": {
+      "title": "OCDE · Taxing Wages 2026, tableau 1.2",
+      "url": "https://www.oecd.org/en/publications/taxing-wages-2026_3a5169ef-en/full-report/overview_d93131c3.html",
+      "date": "2026-04-22"
+    },
+    "assessment": "perimetre",
+    "context": "L’OCDE estime à 8,3 % du coût employeur les cotisations salariales et à 26,7 % les cotisations patronales pour ce profil. Il reste 65 % avant l’impôt sur le revenu et 52,8 % après cet impôt. Le discours ne précise ni le salaire ni la situation familiale. Les 53 % sont proches du repère après impôt pour le cas type de l’OCDE."
+  },
+  {
+    "id": "lisnard-logements-neufs-2026",
+    "title": "Nombre de logements neufs mis en chantier",
+    "speaker": "David Lisnard",
+    "candidate": "lisnard",
+    "theme": "logement",
+    "quote": "aujourd’hui il y a 280 000 logements neufs",
+    "statement": {
+      "title": "CNEWS et Europe 1 · La Grande Interview, vers 15 min 20 s",
+      "url": "https://www.youtube.com/watch?v=ESHmQJtoEtE&t=920s",
+      "date": "2026-09-03"
+    },
+    "period": "France entière · août 2025 à juillet 2026 · logements commencés",
+    "unit": "logements",
+    "claimed": "280000",
+    "observed": "296131",
+    "reference": {
+      "title": "SDES · Construction de logements, résultats à fin juillet 2026",
+      "url": "https://www.statistiques.developpement-durable.gouv.fr/publicationweb/846?type=versionimprimable",
+      "date": "2026-08-28"
+    },
+    "assessment": "perimetre",
+    "context": "Le SDES estime à 296 131 les mises en chantier sur les douze mois à fin juillet 2026, dernière période publiée à la date de l’entretien. L’expression « logements neufs » ne précise ni la période ni l’étape de production. Les logements autorisés, commencés et achevés constituent des séries distinctes."
   }
 ]
