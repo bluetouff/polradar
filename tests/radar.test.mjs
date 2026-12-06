@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import polls from '../src/data/polls.json' with { type: 'json' };
 import protocols from '../src/data/radar-protocols.json' with { type: 'json' };
-import { chronologyFrame } from '../src/lib/radar/graphics.mjs';
+import { chronologyFrame, seriesFrame } from '../src/lib/radar/graphics.mjs';
 import {
   analysedPolls,
   distribution,
@@ -57,6 +57,33 @@ const fixture = (institute, id, date, p, extra = {}) => ({
 });
 const alice = (rows, day = asOf) =>
   analysedPolls(rows, day).series.find((row) => row.candidateId === 'alice');
+
+test('Le graphique des mesures conserve les écarts de date et une échelle bornée', () => {
+  const rows = [
+    { end: '2026-10-22', value: 44 },
+    { end: '2026-11-12', value: 44 },
+    { end: '2026-11-26', value: 41 },
+  ];
+  const frame = seriesFrame(rows);
+  assert.equal(frame.from, Date.parse(rows[0].end));
+  assert.equal(frame.until, Date.parse(rows[2].end));
+  assert.deepEqual([frame.min, frame.max], [40, 50]);
+  const [first, middle, last] = frame.marks;
+  assert.equal((middle.x - first.x) / (last.x - first.x), 21 / 35);
+  assert.equal(first.y, middle.y);
+  assert.ok(last.y > first.y);
+  assert.equal(seriesFrame(rows.slice(0, 1)), null);
+  assert.equal(seriesFrame([rows[0], { ...rows[0], value: 0 }]), null);
+  const boundary = seriesFrame([
+    { ...rows[0], value: 0 },
+    { ...rows[2], value: 100 },
+  ]);
+  assert.deepEqual([boundary.min, boundary.max], [0, 100]);
+  assert.deepEqual(
+    boundary.marks.map(({ y }) => y),
+    [94, 6],
+  );
+});
 
 test('Médiane, amplitude et écart interquartile sur sources exactes', () => {
   const expected = {

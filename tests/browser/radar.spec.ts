@@ -114,10 +114,17 @@ test('les choix de la page et les anciens liens restent lisibles sans JavaScript
 
   const data = await (await request.get('/api/radar/v1.json')).json();
   const series = data.series.find(
-    (row: { legacyIds: string[] }) => row.legacyIds.length > 0,
+    (row: { legacyIds: string[]; observations: unknown[] }) =>
+      row.legacyIds.length > 0 && row.observations.length > 0,
   );
   await page.goto('/radar/#' + series.legacyIds[0]);
   await expect(page.locator('#' + series.id)).toBeVisible();
+  await expect(
+    page
+      .locator('#' + series.id)
+      .getByRole('link', { name: /Résultats p\./ })
+      .first(),
+  ).toBeVisible();
   const terrain = data.chronology.terrains[1];
   await page.goto('/radar/#terrain-' + terrain.id);
   await expect(page.locator('#terrain-' + terrain.id)).toBeVisible();
@@ -128,6 +135,84 @@ test('les choix de la page et les anciens liens restent lisibles sans JavaScript
     .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
     .toBeLessThanOrEqual(320);
   await page.close();
+});
+
+test('Suivre affiche les dates et les pages sources sur mobile, y compris pour un seul terrain', async ({
+  page,
+  request,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const data = await (await request.get('/api/radar/v1.json')).json();
+  const comparable = data.series.find(
+    (row: {
+      candidateId: string;
+      observations: { end: string }[];
+      variation: { count: number };
+    }) =>
+      row.candidateId === 'glucksmann' &&
+      row.variation.count > 0 &&
+      new Set(row.observations.map(({ end }) => end)).size > 1,
+  );
+  test.skip(
+    !comparable,
+    'Aucune série attestée pour ce candidat dans cette édition',
+  );
+  await page.goto('/radar/#series');
+  const person = page.getByLabel('Candidat', { exact: true });
+  const configuration = page.getByLabel('Configuration', { exact: true });
+  await person.focus();
+  await page.keyboard.press('Tab');
+  await expect(configuration).toBeFocused();
+  await person.selectOption(comparable.candidateId);
+  const chosen = data.series.find(
+    (row: { id: string }) => row.id === new URL(page.url()).hash.slice(1),
+  );
+  expect(chosen.variation.count).toBeGreaterThan(0);
+  const panel = page.locator('#' + chosen.id);
+  const plot = panel.locator('.radar-follow-plot');
+  await expect(plot).toBeVisible();
+  const readings = panel.locator('[data-radar-follow-reading]');
+  const expected = chosen.observations.toReversed();
+  await expect(readings).toHaveCount(expected.length);
+  for (const [index, observation] of expected.entries()) {
+    const reading = readings.nth(index);
+    await expect(reading.locator('time')).toHaveAttribute(
+      'datetime',
+      observation.end,
+    );
+    await expect(reading).toContainText(observation.institute);
+    const score = new Intl.NumberFormat('fr-FR', {
+      maximumFractionDigits: 2,
+    }).format(observation.value);
+    await expect(reading.locator('strong')).toHaveText(score + ' %');
+    const evidence = data.evidence.find(
+      (row: { id: string }) => row.id === observation.observationId,
+    );
+    await expect(reading.getByRole('link')).toBeVisible();
+    await expect(reading.getByRole('link')).toHaveAttribute(
+      'href',
+      evidence.result.url,
+    );
+  }
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
+    .toBe(390);
+
+  const isolated = data.series.find(
+    (row: { candidateId: string; observations: unknown[] }) =>
+      row.candidateId === chosen.candidateId && row.observations.length === 1,
+  );
+  if (isolated) {
+    await configuration.selectOption(isolated.id);
+    const single = page.locator('#' + isolated.id);
+    await expect(single).toContainText('Une seule mesure sur la période');
+    await expect(single.locator('.radar-follow-plot')).toHaveCount(0);
+    await expect(single.locator('[data-radar-follow-reading] a')).toBeVisible();
+    await page.goBack();
+  }
+  await expect(configuration).toHaveValue(chosen.id);
+  await page.reload();
+  await expect(plot).toBeVisible();
 });
 
 test('les séries et la frise conservent leurs observations, dates et sources', async ({
