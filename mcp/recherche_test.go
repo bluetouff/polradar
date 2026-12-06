@@ -82,6 +82,10 @@ func TestPublishedRechercheQuestionsLibres(t *testing.T) {
 		{"Quelles sont les propositions d’Édouard Philippe pour les départs anticipés à la retraite ?", "philippe-retraites-2", ""},
 		{"Que propose David Lisnard pour le temps de travail ?", "lisnard-temps-de-travail-accords", "2026-11-25"},
 		{"Comment Marine Le Pen veut-elle faire évoluer la TVA sur l’énergie ?", "lepen-climat-tva-energie", ""},
+		{"Fabien Roussel, petites voitures électriques produites en France", "roussel-voitures-electriques-abordables", "2026-12-06"},
+		{"Roussel fabrication française de petites voitures électriques", "roussel-voitures-electriques-abordables", "2026-12-06"},
+		{"Voitures électriques fabriquées en France à moins de 10 000 euros Roussel", "roussel-voitures-electriques-abordables", "2026-12-06"},
+		{"Petits véhicules électriques fabriqués en France Roussel", "roussel-voitures-electriques-abordables", "2026-12-06"},
 	} {
 		t.Run(tc.id, func(t *testing.T) {
 			if c.Meta.Edition < tc.documentedSince {

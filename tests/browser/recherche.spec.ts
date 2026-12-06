@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { testOrigin } from './origin';
 
-test('la recherche retrouve le relèvement du SMIC et l’ouverture des droits à la retraite', async ({
+test('la recherche retrouve les propositions derrière des formulations usuelles', async ({
   page,
 }) => {
   await page.goto('/recherche/');
@@ -14,6 +14,14 @@ test('la recherche retrouve le relèvement du SMIC et l’ouverture des droits �
     [
       'Quel âge légal pour ouvrir les droits à la retraite ?',
       '/comparer/retraites/',
+    ],
+    [
+      'petites voitures électriques produites en France',
+      '/mesures/roussel-voitures-electriques-abordables/',
+    ],
+    [
+      'Roussel fabrication française de petites voitures électriques',
+      '/mesures/roussel-voitures-electriques-abordables/',
     ],
   ]) {
     await query.fill(text);
