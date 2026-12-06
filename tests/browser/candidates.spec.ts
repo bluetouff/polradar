@@ -7,6 +7,7 @@ import reviewed from '../../src/data/portraits-reviewed.json' with { type: 'json
 import { createHash } from 'node:crypto';
 import positions from '../../src/data/divergence-positions.json' with { type: 'json' };
 import sources from '../../src/data/sources.json' with { type: 'json' };
+import measures from '../../src/data/measures.json' with { type: 'json' };
 
 const active = candidateRows.filter((c) => !c.withdrawnOn);
 
@@ -72,9 +73,18 @@ test('la galerie conserve toutes les candidatures et explore les fiches par thè
   await expect(page.locator('[data-candidate-status]')).toContainText(
     String(active.length) + ' candidatures',
   );
+  const retirementCount = measures.filter(
+    (row) =>
+      row.candidate === 'kazib' &&
+      row.theme === 'retraites' &&
+      row.scope !== 'archive',
+  ).length;
+  expect(retirementCount).toBeGreaterThan(0);
   await expect(
     page.locator('.person[data-search^="Anasse"] [data-person-count]'),
-  ).toContainText('1 fiche');
+  ).toHaveText(
+    `${retirementCount} fiche${retirementCount === 1 ? '' : 's'} sur ce thème`,
+  );
   await expect(
     page.locator('.person[data-search^="Anasse"] a'),
   ).toHaveAttribute('href', '/candidats/kazib/#theme-retraites');
