@@ -554,15 +554,18 @@
       "id": "glucksmann-paris-1206",
       "candidate": "glucksmann",
       "date": "2026-12-06",
-      "time": "14:30",
+      "time": null,
       "timezone": "Europe/Paris",
       "city": "paris",
       "title": "Meeting de campagne",
       "venue": "Paris Event Center, 20 avenue de la Porte-de-la-Villette, Paris 19e",
-      "note": "Réunion tenue au Paris Event Center. Replay de la chaîne de campagne disponible.",
+      "note": "Le site de campagne publie le replay du meeting. L’annonce de campagne prévoyait un début à 14 h 30.",
       "source": "glucksmann-villette-integral-20261206",
       "status": "tenu",
-      "additionalSources": ["agenda-glucksmann-paris"]
+      "additionalSources": [
+        "agenda-glucksmann-paris",
+        "glucksmann-villette-20261206-proportionnelle"
+      ]
     },
     {
       "id": "miko-perigueux-1208",
@@ -832,15 +835,19 @@
       "id": "roussel-avion-1206",
       "candidate": "roussel",
       "date": "2026-12-06",
-      "time": "14:30",
+      "time": null,
       "timezone": "Europe/Paris",
       "city": "avion",
       "title": "Meeting de campagne à Avion",
       "venue": "Salle Jorion",
-      "note": "Réunion tenue à Avion. Replay de la chaîne du Parti communiste français disponible.",
+      "note": "La campagne confirme que l’événement a eu lieu et le replay BFMTV le documente. Le programme de la salle annonçait un début à 14 h 30.",
       "source": "roussel-avion-integral-20261206",
       "status": "tenu",
-      "additionalSources": ["pcf-loos-avion-decembre"]
+      "additionalSources": [
+        "pcf-loos-avion-decembre",
+        "roussel-campagne-meeting-avion-20261206",
+        "bfmtv-roussel-meeting-avion-20261206"
+      ]
     },
     {
       "id": "lalanne-charost-1125",

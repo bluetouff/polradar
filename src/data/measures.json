@@ -84509,24 +84509,67 @@
     "parentId": "roussel-climat",
     "candidate": "roussel",
     "theme": "climat",
-    "revision": 1,
-    "title": "Proposer un million de voitures électriques à moins de 10 000 € à l’achat",
-    "description": "Fabien Roussel fixe un objectif de ventes de véhicules à bas prix aux classes populaires. Le chiffre annoncé concerne les véhicules concernés par le plan.",
-    "beneficiaries": null,
-    "timing": null,
-    "financing": null,
-    "metrics": [],
+    "revision": 2,
+    "title": "Produire en France un million de petites voitures électriques par an",
+    "description": "À Avion, Fabien Roussel propose de produire en France un million de petites voitures électriques par an, à moins de 10 000 € à l’achat ou à moins de 100 € par mois avec des aides de l’État. Il veut réserver ces aides aux véhicules fabriqués en France.",
+    "beneficiaries": "Ménages des catégories populaires et moyennes visés sur le site de campagne.",
+    "timing": "Objectif de production annuelle. Le discours ne précise pas la date à laquelle le rythme serait atteint.",
+    "financing": "Aides de l’État réservées à la production française. Le discours ne précise ni leur montant, ni les modalités du paiement mensuel.",
+    "metrics": [
+      {
+        "key": "production-annuelle-voitures-electriques",
+        "label": "Objectif de production en France",
+        "value": 1000000,
+        "unit": "véhicules/an",
+        "sourceId": "bfmtv-roussel-avion-voitures-electriques-20261206"
+      },
+      {
+        "key": "plafond-prix-achat-voiture-electrique",
+        "label": "Seuil de prix à l’achat",
+        "value": 10000,
+        "unit": "€",
+        "condition": "Prix visé strictement inférieur à ce seuil.",
+        "sourceId": "bfmtv-roussel-avion-voitures-electriques-20261206"
+      },
+      {
+        "key": "plafond-prix-mensuel-voiture-electrique",
+        "label": "Seuil du prix mensuel",
+        "value": 100,
+        "unit": "€/mois",
+        "condition": "Prix mensuel visé strictement inférieur à ce seuil, avec aides de l’État.",
+        "sourceId": "bfmtv-roussel-avion-voitures-electriques-20261206"
+      }
+    ],
     "amounts": [],
     "sourceRefs": [
+      {
+        "sourceId": "bfmtv-roussel-avion-voitures-electriques-20261206",
+        "locator": "55:32–55:42 pour l’objectif annuel et les prix, 56:09–56:38 pour la condition de production française.",
+        "fields": ["timing", "financing"],
+        "fact": {
+          "label": "Objectif de production annuelle",
+          "subject": "Petites voitures électriques produites en France",
+          "value": "1 million par an"
+        }
+      },
+      {
+        "sourceId": "roussel-campagne-nos-propositions",
+        "locator": "Rubrique « Production d’un million de véhicules électriques en France, accessibles à 100 euros par mois ».",
+        "fields": ["beneficiaries"]
+      },
       {
         "sourceId": "roussel-universite",
         "locator": "Transition énergétique · Automobile",
         "fragment": ":~:text=la%20vente%20d%27un%20million%20de%20v%C3%A9hicules%20%C3%A9lectriques%20%C3%A0%20bas%20co%C3%BBt"
+      },
+      {
+        "sourceId": "roussel-avion-20261206-5654s",
+        "locator": "1 h 34 min 14 s à 1 h 34 min 23 s pour la production et les prix, 1 h 34 min 53 s à 1 h 35 min 19 s pour la condition de fabrication française."
       }
     ],
     "scope": "campagne",
-    "edition": "Université d’été du PCF 2026",
-    "checked": "2026-11-25"
+    "edition": "Meeting d’Avion du 6 décembre 2026",
+    "checked": "2026-12-06"
   },
   {
     "id": "roussel-droit-logement-constitution",
