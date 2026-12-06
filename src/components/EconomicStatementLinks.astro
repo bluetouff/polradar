@@ -1,0 +1,22 @@
+---
+interface Props {
+  rows: { id: string; title: string; speaker: string }[];
+  showSpeaker?: boolean;
+}
+
+const { rows, showSpeaker = false } = Astro.props;
+---
+
+{rows.length > 0 && (
+  <section class="section-space" aria-labelledby="economic-statements-title">
+    <h2 id="economic-statements-title">Déclarations et chiffres publics</h2>
+    <ul>
+      {rows.map(({ id, title, speaker }) => (
+        <li>
+          <a href={`/economie/declarations/#${id}`}>{title}</a>
+          {showSpeaker && <> · {speaker}</>}
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

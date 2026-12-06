@@ -351633,5 +351633,367 @@
       "edition": "Meeting d’Avion du 6 décembre 2026",
       "checked": "2026-12-06"
     }
+  },
+  {
+    "id": "batho-renouveler-actee-renovation-batiments-publics-v1",
+    "measureId": "batho-renouveler-actee-renovation-batiments-publics",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-06",
+    "recordedAt": "2026-12-06T22:30:08.569Z",
+    "summary": "Première publication de cette fiche dans Polradar.",
+    "snapshot": {
+      "title": "Renouveler ACTEE pour préparer la rénovation des bâtiments publics",
+      "description": "Delphine Batho soutient la demande de renouvellement d’ACTEE. Le programme aide les collectivités à financer et à préparer leurs projets de rénovation énergétique, notamment des écoles, grâce aux diagnostics et aux économes de flux.",
+      "beneficiaries": "Collectivités qui rénovent leur patrimoine bâti, dont les communes pour les bâtiments scolaires.",
+      "timing": "La lettre demande une nouvelle période au-delà de 2026. Le dispositif actuel prévoit encore des versements jusqu’à fin 2027 selon l’arrêté ACTEE+.",
+      "financing": "Le programme en vigueur est financé par le dispositif des certificats d’économies d’énergie. La prise de position ne fixe pas de nouvelle enveloppe.",
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "batho-actee-lettre-20261130",
+          "locator": "Passage sur le soutien à la FNCCR et appel à signer la lettre au Premier ministre.",
+          "fields": ["beneficiaries"]
+        },
+        {
+          "sourceId": "actee-lettre-renouvellement-2026",
+          "locator": "Lettre au Premier ministre, demande de renouvellement du programme au-delà de 2026."
+        },
+        {
+          "sourceId": "droit-actee-plus",
+          "locator": "Annexe, durée et financement du programme ACTEE+.",
+          "fields": ["financing"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Prise de position de Delphine Batho · 30 novembre 2026",
+      "checked": "2026-12-06"
+    }
+  },
+  {
+    "id": "asselineau-moratoire-immediat-eoliennes-v1",
+    "measureId": "asselineau-moratoire-immediat-eoliennes",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-06",
+    "recordedAt": "2026-12-06T22:30:08.569Z",
+    "summary": "Première publication de cette fiche dans Polradar.",
+    "snapshot": {
+      "title": "Instaurer un moratoire immédiat sur les éoliennes",
+      "description": "Dans son entretien à Thinkerview, François Asselineau appelle à un moratoire immédiat sur l’éolien. Il évoque ensuite le terrestre et le maritime parmi les installations qu’il critique. Le passage ne fixe pas le sort des projets autorisés ni des parcs en exploitation.",
+      "beneficiaries": null,
+      "timing": "Moratoire présenté comme immédiat. La durée et les conditions de levée restent à préciser.",
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "asselineau-thinkerview-20261130",
+          "locator": "1 h 17 min 28 s à 1 h 18 min 40 s · place de l’éolien",
+          "fields": ["timing"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Thinkerview · 30 novembre 2026",
+      "checked": "2026-12-06"
+    }
+  },
+  {
+    "id": "asselineau-cannabis-prevention-usagers-sanctions-trafic-v1",
+    "measureId": "asselineau-cannabis-prevention-usagers-sanctions-trafic",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-06",
+    "recordedAt": "2026-12-06T22:30:08.569Z",
+    "summary": "Première publication de cette fiche dans Polradar.",
+    "snapshot": {
+      "title": "Assouplir la réponse aux usages occasionnels de cannabis et durcir les sanctions du trafic",
+      "description": "François Asselineau évoque une réponse plus tolérante pour les usagers occasionnels, avec une information sur les risques. Il veut des sanctions plus fortes contre le trafic et écarte la légalisation et la taxation d’une vente légale. L’entretien ne donne pas de nouveau barème de peines.",
+      "beneficiaries": "Usagers occasionnels pour la prévention et personnes poursuivies pour trafic pour le volet pénal.",
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "asselineau-thinkerview-20261130",
+          "locator": "1 h 35 min 42 s, réponse à la question sur la légalisation du cannabis.",
+          "fields": ["beneficiaries"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Thinkerview · 30 novembre 2026",
+      "checked": "2026-12-06"
+    }
+  },
+  {
+    "id": "philippot-privilegier-produits-francais-cantines-v1",
+    "measureId": "philippot-privilegier-produits-francais-cantines",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-06",
+    "recordedAt": "2026-12-06T22:30:08.569Z",
+    "summary": "Première publication de cette fiche dans Polradar.",
+    "snapshot": {
+      "title": "Donner la priorité aux produits agricoles français pour les cantines et les marchés publics",
+      "description": "Florian Philippot veut privilégier les produits agricoles français dans les achats des cantines scolaires et les marchés publics. Il rattache cette priorité à une sortie de l’Union européenne. L’intervention ne fixe ni pourcentage d’achat ni méthode d’attribution.",
+      "beneficiaries": "Agriculteurs français et acheteurs de la restauration collective scolaire et des marchés publics.",
+      "timing": "Mesure annoncée sous condition de sortie de l’Union européenne.",
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "philippot-plan-agriculture-20261202",
+          "locator": "Sixième point sur les commandes des cantines et marchés publics.",
+          "fields": ["beneficiaries", "timing"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Propositions agricoles · 2 décembre 2026",
+      "checked": "2026-12-06"
+    }
+  },
+  {
+    "id": "kazib-calculer-pension-dix-meilleures-annees-v1",
+    "measureId": "kazib-calculer-pension-dix-meilleures-annees",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-06",
+    "recordedAt": "2026-12-06T22:30:08.569Z",
+    "summary": "Première publication de cette fiche dans Polradar.",
+    "snapshot": {
+      "title": "Calculer la pension sur les dix meilleures années",
+      "description": "Anasse Kazib veut revenir sur plusieurs réformes des retraites depuis 1993 et retenir les dix meilleures années pour calculer la pension. Il ne précise pas les régimes auxquels cette règle s’appliquerait. Pour les salariés du privé, le régime général retient actuellement les 25 meilleures années lorsque la carrière en compte autant.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [
+        {
+          "key": "meilleures-annees-pension",
+          "label": "Nombre de meilleures années retenues",
+          "value": 10,
+          "unit": "années",
+          "sourceId": "kazib-calcul-pension-20260915"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "kazib-calcul-pension-20260915",
+          "locator": "Déclaration du 15 septembre reproduite, passage sur le calcul de la pension.",
+          "fact": {
+            "label": "Durée de référence proposée",
+            "subject": "Calcul de la pension sur les meilleures années",
+            "value": "10 années",
+            "condition": "Régimes concernés et traitement des carrières courtes non précisés."
+          }
+        },
+        {
+          "sourceId": "droit-retraite-prive-calcul",
+          "locator": "Droit applicable, section sur les 25 meilleures années du salarié du secteur privé."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Déclaration du 15 septembre 2026",
+      "checked": "2026-12-06"
+    }
+  },
+  {
+    "id": "branco-voie-cohabitation-intergenerationnelle-v1",
+    "measureId": "branco-voie-cohabitation-intergenerationnelle",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-06",
+    "recordedAt": "2026-12-06T22:30:08.569Z",
+    "summary": "Première publication de cette fiche dans Polradar.",
+    "snapshot": {
+      "title": "Encourager la cohabitation intergénérationnelle dans le plan vieillesse",
+      "description": "Le programme La Voie veut encourager le logement intergénérationnel dans son plan sur le vieillissement et la dépendance. Le passage ne précise ni forme d’aide ni règle d’accès. Le droit en vigueur permet déjà un contrat de cohabitation intergénérationnelle solidaire entre une personne de 60 ans ou plus et une personne de moins de 30 ans, avec une contrepartie financière modeste.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "branco-voie-pdf",
+          "locator": "Passage du plan vieillesse sur les regroupements familiaux et le logement transgénérationnel.",
+          "fragment": "page=42"
+        },
+        {
+          "sourceId": "droit-cohabitation-intergenerationnelle",
+          "locator": "Droit applicable au contrat de cohabitation intergénérationnelle solidaire, article L. 631-17."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "La Voie · volet vieillesse",
+      "checked": "2026-12-06"
+    }
+  },
+  {
+    "id": "polony-encadrer-publicite-alimentaire-mineurs-outre-mer-v1",
+    "measureId": "polony-encadrer-publicite-alimentaire-mineurs-outre-mer",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-06",
+    "recordedAt": "2026-12-06T22:30:08.569Z",
+    "summary": "Première publication de cette fiche dans Polradar.",
+    "snapshot": {
+      "title": "Encadrer la publicité alimentaire visant les enfants dans les outre-mer",
+      "description": "Le programme Outre-mer propose une loi de santé publique qui encadre la publicité pour les produits les plus sucrés ou ultratransformés et interdit les promotions ciblant les mineurs. Il prévoit des objectifs de réduction du sucre et des contrôles sur la composition, avec les mêmes obligations pour les enseignes de restauration rapide françaises et étrangères.",
+      "beneficiaries": "Mineurs dans les territoires ultramarins, marques et enseignes de restauration qui diffusent les publicités ou promotions.",
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "polony-programme-outre-mer-2027",
+          "locator": "Section sur l’autonomie alimentaire, passage sur la loi de santé publique ultramarine.",
+          "fragment": "page=14",
+          "fields": ["beneficiaries"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Programme Outre-mer, version 9 · 29 novembre 2026",
+      "checked": "2026-12-06"
+    }
+  },
+  {
+    "id": "polony-suivre-egalite-reelle-outre-mer-v1",
+    "measureId": "polony-suivre-egalite-reelle-outre-mer",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-06",
+    "recordedAt": "2026-12-06T22:30:08.569Z",
+    "summary": "Première publication de cette fiche dans Polradar.",
+    "snapshot": {
+      "title": "Publier un tableau de bord annuel des services publics outre-mer",
+      "description": "Natacha Polony propose de rendre publics des indicateurs de suivi de l’eau, de l’électricité, des délais de soins, du panier alimentaire, de l’état des routes, du temps de transport et de l’insertion des jeunes. Le document ne fixe pas les définitions statistiques de chaque indicateur.",
+      "beneficiaries": "Habitants et collectivités des territoires ultramarins.",
+      "timing": "Publication annuelle.",
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "polony-programme-outre-mer-2027",
+          "locator": "Proposition de tableau de bord annuel public de l’égalité réelle et liste de ses indicateurs.",
+          "fragment": "page=19",
+          "fields": ["beneficiaries", "timing"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Programme Outre-mer, version 9 · 29 novembre 2026",
+      "checked": "2026-12-06"
+    }
+  },
+  {
+    "id": "fauvergue-reformer-application-peines-probation-v1",
+    "measureId": "fauvergue-reformer-application-peines-probation",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-06",
+    "recordedAt": "2026-12-06T22:30:08.569Z",
+    "summary": "Première publication de cette fiche dans Polradar.",
+    "snapshot": {
+      "title": "Supprimer le juge de l’application des peines et revoir la probation",
+      "description": "Jean-Michel Fauvergue propose de supprimer le juge de l’application des peines et de réorganiser l’application des peines et la probation. Il ne désigne pas l’autorité qui exercerait ses missions ni les règles qui s’appliqueraient aux aménagements de peine.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "fauvergue-entretien-mesinfos-20251209",
+          "locator": "Passage sur la récidive, le juge de l’application des peines et la probation."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Entretien accordé à Mesinfos · décembre 2025",
+      "checked": "2026-12-06"
+    }
+  },
+  {
+    "id": "philippot-social-agriculture-v2",
+    "measureId": "philippot-social-agriculture",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-06",
+    "recordedAt": "2026-12-06T22:30:08.569Z",
+    "summary": "L’intervention du 2 décembre précise l’enveloppe annoncée et la source de financement invoquée.",
+    "snapshot": {
+      "title": "Remplacer la PAC par une politique agricole française",
+      "description": "Rétablir des prix planchers, développer les circuits courts, la qualité, l’agriculture biologique et la permaculture. Le 2 décembre, Florian Philippot annonce vouloir maintenir une enveloppe d’environ 9 Md€ pour les agriculteurs français après la sortie de l’Union européenne.",
+      "beneficiaries": "Exploitants agricoles en France.",
+      "timing": "Engagement présenté pour l’après-sortie de l’Union européenne.",
+      "financing": "Florian Philippot annonce une réaffectation d’une partie de la contribution française au budget européen. Il ne présente pas le détail des recettes et dépenses nécessaires à la substitution.",
+      "metrics": [],
+      "amounts": [
+        {
+          "label": "Enveloppe annoncée pour les agriculteurs français",
+          "value": 9,
+          "unit": "Md€",
+          "period": "an",
+          "basis": "non-applicable",
+          "condition": "Après la sortie de l’UE, selon l’annonce du 2 décembre.",
+          "sourceId": "philippot-plan-agriculture-20261202"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "patriotes-projet-2026-2027",
+          "locator": "PDF, page 4, agriculture"
+        },
+        {
+          "sourceId": "philippot-plan-agriculture-20261202",
+          "locator": "Cinquième point : enveloppe agricole et réaffectation de la contribution au budget européen.",
+          "fields": ["beneficiaries", "timing", "financing"],
+          "fact": {
+            "label": "Enveloppe qu’il annonce maintenir",
+            "subject": "Politique agricole française après la sortie de l’UE",
+            "value": "environ 9 Md€",
+            "condition": "Montant annoncé par le candidat. Réaffectation de la contribution européenne selon son scénario."
+          }
+        }
+      ],
+      "scope": "parti",
+      "edition": "Les Patriotes, orientations 2026-2027 conditionnées au Frexit",
+      "checked": "2026-12-06"
+    }
+  },
+  {
+    "id": "riner-smic-revalorisation-premiere-etape-v2",
+    "measureId": "riner-smic-revalorisation-premiere-etape",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-06",
+    "recordedAt": "2026-12-06T22:30:08.569Z",
+    "summary": "Ajout du décret et des montants légaux selon le territoire pour contextualiser l’intervention du 29 novembre.",
+    "snapshot": {
+      "title": "Accueillir la hausse du SMIC de décembre comme une première étape",
+      "description": "Interrogé sur la hausse du salaire minimum prévue au 1er décembre 2026, Teddy Riner la présente comme une première étape et laisse la suite ouverte. Le décret fixe le taux horaire brut à 12,51 € dans les territoires nommés par l’article 1 et à 9,71 € à Mayotte. Ces deux chiffres sont les montants légaux au 1er décembre.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "riner-smic-revalorisation-premiere-etape-video",
+          "locator": "11 min 13 s à 11 min 39 s · question sur le SMIC et réponse de Teddy Riner."
+        },
+        {
+          "sourceId": "jo-smic-decembre-2026",
+          "locator": "Article 1, montants horaires applicables au 1er décembre, et notice."
+        }
+      ],
+      "scope": "orientation",
+      "edition": "France 2 · Teddy Riner, invité du 20 heures",
+      "checked": "2026-12-06"
+    }
   }
 ]

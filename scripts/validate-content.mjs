@@ -18,6 +18,7 @@ import {
 import { chesFranceSchema } from '../src/lib/ches.mjs';
 import { airtimeSchema } from '../src/lib/airtime.mjs';
 import {
+  economicStatementTools,
   economySchema,
   seriesConfigSchema,
   statementsSchema,
@@ -220,13 +221,30 @@ const [series, economy, statements] = await Promise.all(
     ),
   ),
 );
+const statementRows = statementsSchema.parse(statements);
+const measureIds = new Set(dataset.measures.map(({ id }) => id));
+const toolIds = new Set(economicStatementTools.map(({ id }) => id));
+const statementLinkErrors = [];
+for (const row of statementRows) {
+  for (const [ids, known] of [
+    [row.relatedMeasures ?? [], measureIds],
+    [row.relatedTools ?? [], toolIds],
+  ]) {
+    if (new Set(ids).size !== ids.length || ids.some((id) => !known.has(id))) {
+      statementLinkErrors.push(
+        `${row.id} : liens de déclaration inconnus ou dupliqués.`,
+      );
+    }
+  }
+}
 const errors = [
   ...validatePatrimoine(),
   ...validateEconomy(
     seriesConfigSchema.parse(series),
     economySchema.parse(economy),
-    statementsSchema.parse(statements),
+    statementRows,
   ),
+  ...statementLinkErrors,
   ...validateDataset(dataset),
   ...validateFeatures(dataset),
   ...visualErrors,

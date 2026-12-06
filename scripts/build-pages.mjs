@@ -55,6 +55,7 @@ const fastInputs = new Set(
     'polls',
     'economy',
     'economy-series',
+    'economic-statements',
     'airtime',
     'daily-updates',
     'editorial-reviews',
@@ -117,6 +118,14 @@ function catalogue() {
     if (!history.has(v.measureId)) history.set(v.measureId, []);
     history.get(v.measureId).push(v);
   }
+  const statementsByMeasure = new Map();
+  for (const { id, title, relatedMeasures } of data('economic-statements')) {
+    for (const measureId of relatedMeasures ?? []) {
+      if (!statementsByMeasure.has(measureId))
+        statementsByMeasure.set(measureId, []);
+      statementsByMeasure.get(measureId).push({ id, title });
+    }
+  }
   const signatures = Object.create(null);
   for (const m of measures) {
     if (
@@ -129,6 +138,7 @@ function catalogue() {
       JSON.stringify([
         m,
         history.get(m.id),
+        statementsByMeasure.get(m.id),
         m.sourceRefs.map((ref) => sourceById.get(ref.sourceId)),
         (history.get(m.id) ?? []).flatMap((v) =>
           v.snapshot.sourceRefs.map((ref) => sourceById.get(ref.sourceId)),

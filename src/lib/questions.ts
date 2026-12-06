@@ -2473,6 +2473,7 @@ const additions: Definition[] = [
     terms:
       'PAC aides directes forfait petits agriculteurs dégressivité hectares versement investissement plan stratégique national',
     versions: [
+      'philippot-social-agriculture-v2',
       'retailleau-lr-agriculture-relever-seuil-degressivite-aides-v1',
       'retailleau-lr-agriculture-relever-forfait-petites-fermes-v1',
       'retailleau-lr-agriculture-verser-aides-investissement-par-anticipation-v1',
@@ -3228,6 +3229,7 @@ const additions: Definition[] = [
     terms:
       'rénovation thermique des bâtiments publics performance énergétique du tertiaire',
     versions: [
+      'batho-renouveler-actee-renovation-batiments-publics-v1',
       'melenchon-soutien-renovation-tertiaire-tpe-pme-v1',
       'melenchon-renovation-canicule-ecoles-ehpad-hopitaux-v1',
       'polony-projet-adapter-batiments-chaleur-pompes-reversibles-v1',
@@ -3867,6 +3869,7 @@ const additions: Definition[] = [
     title: 'Quelles actions de prévention en santé ?',
     terms: 'prévention santé soins prévention dépistage addictions',
     versions: [
+      'polony-encadrer-publicite-alimentaire-mineurs-outre-mer-v1',
       'polony-outre-mer-renforcer-prevention-et-sante-maternelle-v1',
       'polony-handicap-plateformes-diagnostic-departements-v1',
       'polony-handicap-depistage-remboursement-integral-v1',
@@ -3919,6 +3922,7 @@ const additions: Definition[] = [
     terms:
       'prison détention peine perpétuité transfèrement peine capitale aménagement',
     versions: [
+      'fauvergue-reformer-application-peines-probation-v1',
       'delmur-tags-graffitis-sanctions-v1',
       'delmur-vandalisme-profanations-v1',
       'delmur-prisons-camps-travail-v1',
@@ -4041,6 +4045,7 @@ const additions: Definition[] = [
       'polony-handicap-cumul-aah-salaire-v1',
       'delmur-handicap-accessibilite-lieux-publics-v1',
       'delmur-aide-maintien-domicile-grand-age-v1',
+      'branco-voie-cohabitation-intergenerationnelle-v1',
       'markovic-assistant-animalier-diplome-credit-v1',
       'tinland-taxer-entreprises-non-emploi-handicap-v1',
     ],
@@ -4224,6 +4229,7 @@ const additions: Definition[] = [
     terms:
       'services publics outre-mer Antilles Guyane sargasses Réunion archipels océan Indien',
     versions: [
+      'polony-suivre-egalite-reelle-outre-mer-v1',
       'polony-loi-rattrapage-outre-mer-v2',
       'polony-octroi-mer-produits-sans-equivalent-v2',
       'polony-contrats-performance-reseaux-eau-outre-mer-v2',
@@ -4334,6 +4340,7 @@ const additions: Definition[] = [
     title: 'Faut-il revoir le cadre légal du cannabis ?',
     terms: 'cannabis légalisation dépénalisation consommation stupéfiants',
     versions: [
+      'asselineau-cannabis-prevention-usagers-sanctions-trafic-v1',
       'polony-preparer-legalisation-du-cannabis-v1',
       'fauvergue-debattre-legalisation-cannabis-apres-affaiblissement-trafics-v1',
     ],
@@ -4734,6 +4741,7 @@ const additions: Definition[] = [
       href: '/dossiers/cantines-achats-menus-prix/',
     },
     versions: [
+      'philippot-privilegier-produits-francais-cantines-v1',
       'equinoxe-repas-vegetariens-collectivite-v1',
       'lr-marches-publics-cantines-lots-v1',
       'melenchon-education-1-v1',
@@ -5694,6 +5702,7 @@ const additionalAnswers: Record<string, string[]> = {
     'cheve-deposer-soutenir-avis-v1',
   ],
   'retraites-protection-revenus': [
+    'kazib-calculer-pension-dix-meilleures-annees-v1',
     'villepin-fixer-valeur-point-retraite-annuellement-v1',
     'lisnard-nov29-fiscalite-pensions-abattement-dix-pour-cent-v1',
     'melenchon-programme-reformer-protection-sociale-retraite-agricole-v1',
@@ -5820,6 +5829,7 @@ const additionalAnswers: Record<string, string[]> = {
     'asselineau-faire-dependre-depart-retraite-duree-cotisation-v1',
   ],
   'climat-avenir-eolien': [
+    'asselineau-moratoire-immediat-eoliennes-v1',
     'mourguy-udg-developper-eolien-et-solaire-raisonnes-v1',
     'dupont-aignan-programme-stopper-projets-eoliens-v1',
     'villepin-synthese-industrialiser-eolien-en-mer-v1',
@@ -10970,7 +10980,7 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'La proposition porte sur la construction de réacteurs français dans les pays européens. Le passage ne fixe pas de capacité de production supplémentaire en France.',
   },
   'travail-salaire-minimum': {
-    'riner-smic-revalorisation-premiere-etape-v1':
+    'riner-smic-revalorisation-premiere-etape-v2':
       'Le passage porte sur la revalorisation déjà annoncée et laisse ouvert le niveau du SMIC qui serait retenu ensuite.',
     'attal-travail-1-v2':
       'Le programme présente le « droit au brut » comme un moyen de favoriser la progression des salariés proches du SMIC. Le gain de 250 € concerne le salaire médian. Le passage ne chiffre pas le gain au SMIC et ne propose pas de nouveau montant du salaire minimum.',

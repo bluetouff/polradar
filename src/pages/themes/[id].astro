@@ -2,6 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import MeasureCard from '../../components/MeasureCard.astro';
 import MetricPlot from '../../components/MetricPlot.astro';
+import EconomicStatementLinks from '../../components/EconomicStatementLinks.astro';
+import { statements } from '../../lib/economy-data';
 import FollowButton from '../../components/FollowButton.astro';
 import Icon from '../../components/Icon.astro';
 import { themes, measures } from '../../lib/data';
@@ -148,6 +150,12 @@ const everydayTool = everydayTools[theme.id];
       )}
     </div>
   </header>
+  {page === 1 && (
+    <EconomicStatementLinks
+      rows={statements.filter((row) => row.theme === theme.id)}
+      showSpeaker
+    />
+  )}
   {page === 1 && <MetricPlot measures={records} />}
   <PagedResults
     base={`/themes/${theme.id}/`}
