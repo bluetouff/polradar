@@ -311,6 +311,7 @@ test('les rubriques complètes restent accessibles au clavier depuis une fiche s
     await expect(nav.getByRole('link')).toHaveText([
       'Candidats et programmes',
       'Sondages',
+      'Le Radar',
       'Campagne',
       'Votes et faits',
       'Mon suivi',

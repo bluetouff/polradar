@@ -100,7 +100,7 @@ test('le soutien reste accessible dans le bandeau et le pied sur mobile et ordin
       await page.keyboard.press('Tab');
       await expect(
         mobile
-          ? navigation.getByRole('link', { name: 'Accueil', exact: true })
+          ? navigation.getByRole('link', { name: 'Le Radar', exact: true })
           : search,
       ).toBeFocused();
     }
