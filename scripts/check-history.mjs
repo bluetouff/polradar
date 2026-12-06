@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { immutableHistoryErrors } from '../src/lib/history.mjs';
+import { studioArchiveLimits } from '../src/lib/studio-archive.mjs';
 
 const base = process.env.HISTORY_BASE || 'HEAD';
 if (base !== 'HEAD' && !/^[a-f0-9]{40}$/.test(base))
@@ -42,7 +43,7 @@ for (const [file, key] of [
   console.log(`${file} : ${before.length} états antérieurs conservés.`);
 }
 
-// Already published image addresses are permanent, including after a redesign.
+// Published images and their provenance remain immutable after a redesign.
 const archivePaths = execFileSync(
   'git',
   [
@@ -57,6 +58,18 @@ const archivePaths = execFileSync(
   { encoding: 'utf8' },
 ).trim();
 for (const filename of archivePaths.split('\n').filter(Boolean)) {
+  if (/^public\/graphiques\/editions\/[a-f0-9]{64}\.json$/.test(filename)) {
+    const previous = execFileSync(
+      'git',
+      ['cat-file', 'blob', `${base}:${filename}`],
+      {
+        maxBuffer: studioArchiveLimits.provenanceBytes,
+      },
+    );
+    if (!readFileSync(filename).equals(previous))
+      throw Error('Provenance figée modifiée : ' + filename);
+    continue;
+  }
   const hash = /\/([a-f0-9]{64})\.svg$/.exec(filename)?.[1];
   if (
     !hash ||
