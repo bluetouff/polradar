@@ -32,8 +32,24 @@ export function orderedPairRows(rows) {
   );
 }
 
-export function laneX(value, max) {
-  return 8 + (224 * value) / max;
+/** @param {{end: string, value: number}[]} observations */
+export function seriesFrame(observations) {
+  if (observations.length < 2) return null;
+  const days = observations.map(({ end }) => Date.parse(end));
+  const from = Math.min(...days);
+  const until = Math.max(...days);
+  if (from === until) return null;
+
+  const values = observations.map(({ value }) => value);
+  const low = Math.floor(Math.min(...values) / 5) * 5;
+  const high = Math.ceil(Math.max(...values) / 5) * 5;
+  const max = Math.min(100, Math.max(low + 10, high));
+  const min = Math.min(low, max - 10);
+  const marks = values.map((value, index) => ({
+    x: 8 + (304 * (days[index] - from)) / (until - from),
+    y: 94 - (88 * (value - min)) / (max - min),
+  }));
+  return { from, until, min, max, marks };
 }
 
 const civilDay = 86_400_000;
