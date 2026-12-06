@@ -215,6 +215,63 @@ test('Suivre affiche les dates et les pages sources sur mobile, y compris pour u
   await expect(plot).toBeVisible();
 });
 
+test('Suivre ouvre les séries historiques d’un candidat et cite chaque terrain', async ({
+  browser,
+  page,
+  request,
+}) => {
+  const data = await (await request.get('/api/radar/v1.json')).json();
+  const series = data.historicalSeries.find(
+    (row: { candidateId: string; referenceObservationId: string }) =>
+      row.candidateId === 'melenchon' &&
+      row.referenceObservationId === 'harris-2026-11-23-duel-melenchon',
+  );
+  expect(series.observations).toHaveLength(6);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/radar/#series');
+  await page
+    .getByRole('link', { name: 'Historique des sondages comparables' })
+    .click();
+  await page
+    .getByRole('link', { name: 'Jean-Luc Mélenchon', exact: true })
+    .click();
+  const selector = page.getByLabel('Configuration', { exact: true });
+  await selector.selectOption(series.id);
+  await expect(page).toHaveURL(new RegExp(series.url + '$'));
+  const panel = page.locator('#' + series.id);
+  await expect(panel.locator('.radar-follow-connection')).toBeVisible();
+  const records = panel.locator('[data-radar-follow-reading]');
+  await expect(records).toHaveCount(series.observations.length);
+  for (const [i, observation] of series.observations.toReversed().entries()) {
+    const reading = records.nth(i);
+    await expect(reading.locator('time')).toHaveAttribute(
+      'datetime',
+      observation.end,
+    );
+    const evidence = data.evidence.find(
+      (row: { id: string }) => row.id === observation.observationId,
+    );
+    await expect(reading.getByRole('link')).toHaveAttribute(
+      'href',
+      evidence.result.url,
+    );
+  }
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
+    .toBe(390);
+
+  const fallback = await browser.newPage({
+    javaScriptEnabled: false,
+    viewport: { width: 320, height: 844 },
+  });
+  await fallback.goto(series.url);
+  await expect(fallback.locator('#' + series.id)).toBeVisible();
+  await expect(
+    fallback.locator('#' + series.id + ' [data-radar-follow-reading]'),
+  ).toHaveCount(6);
+  await fallback.close();
+});
+
 test('les séries et la frise conservent leurs observations, dates et sources', async ({
   page,
   request,
