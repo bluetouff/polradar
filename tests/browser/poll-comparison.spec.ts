@@ -22,11 +22,13 @@ test('les enquêtes de campagne et les marchés sont accessibles dès le haut de
     });
     await expect(surveys).toBeInViewport();
     await expect(markets).toBeInViewport();
-    await expect(
-      page
-        .getByRole('navigation', { name: 'Méthodes et archives des sondages' })
-        .getByRole('link'),
-    ).toHaveCount(3);
+    const resources = page.getByRole('navigation', {
+      name: 'Méthodes et archives des sondages',
+    });
+    const analysis = resources.getByRole('link', {
+      name: 'Les scénarios Harris et Ipsos du 6 décembre',
+    });
+    await expect(analysis).toBeVisible();
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
@@ -35,6 +37,12 @@ test('les enquêtes de campagne et les marchés sont accessibles dès le haut de
 
     await surveys.press('Enter');
     await expect(page).toHaveURL(/\/sondages\/enquetes\/$/);
+    await page.goBack();
+    await analysis.press('Enter');
+    await expect(page).toHaveURL(
+      /\/dossiers\/sondage-harris-lisnard-scenarios-decembre\/$/,
+    );
+    await expect(page.locator('figure.dossier-chart svg')).toBeVisible();
     await page.goBack();
     await markets.press('Enter');
     await expect(page).toHaveURL(/\/marches-predictifs\/$/);

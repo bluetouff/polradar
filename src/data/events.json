@@ -813,12 +813,19 @@
     "id": "roussel-meeting-avion",
     "date": "2026-12-06",
     "title": "Fabien Roussel tient un meeting à Avion",
-    "description": "Fabien Roussel fixe à 2 200 € brut la cible du salaire minimum et veut fixer le plancher des pensions au niveau du SMIC revalorisé. Il vise aussi une baisse de 30 % des factures d’énergie et un doublement de la production d’électricité décarbonée d’ici à 2050.",
+    "description": "Fabien Roussel fixe à 2 200 € brut la cible du salaire minimum et veut fixer le plancher des pensions au niveau du SMIC revalorisé. Il vise aussi une baisse de 30 % des factures d’énergie et un doublement de la production d’électricité décarbonée d’ici à 2050. Il précise aussi son objectif d’un million de petites voitures électriques produites en France par an.",
     "kind": "past",
     "category": "meeting",
     "dateKind": "evenement",
     "candidates": ["roussel"],
-    "sources": ["roussel-avion-integral-20261206", "pcf-loos-avion-decembre"]
+    "sources": [
+      "roussel-avion-integral-20261206",
+      "pcf-loos-avion-decembre",
+      "bfmtv-roussel-meeting-avion-20261206",
+      "bfmtv-roussel-avion-voitures-electriques-20261206",
+      "roussel-campagne-nos-propositions",
+      "roussel-campagne-meeting-avion-20261206"
+    ]
   },
   {
     "id": "harris-intentions-vote-vague-10",
@@ -1720,14 +1727,18 @@
     "id": "glucksmann-meeting-villette-20261206",
     "date": "2026-12-06",
     "title": "Raphaël Glucksmann lance sa campagne à La Villette",
-    "description": "Au Paris Event Center, Raphaël Glucksmann annonce qu’il instaurerait la proportionnelle avant de dissoudre l’Assemblée nationale. Il défend une réforme du vote de confiance et de la censure, et précise ses propositions sur les salaires et la coopération européenne autour de l’IA.",
+    "description": "Au Paris Event Center, Raphaël Glucksmann annonce qu’il instaurerait la proportionnelle avant de dissoudre l’Assemblée nationale. Il défend une réforme du vote de confiance et de la censure, et précise ses propositions sur les salaires et la coopération européenne autour de l’IA. Il reprend aussi ses objectifs de rénovation des écoles et de transport des jeunes.",
     "kind": "past",
     "category": "meeting",
     "dateKind": "evenement",
     "candidates": ["glucksmann"],
     "sources": [
       "glucksmann-villette-integral-20261206",
-      "agenda-glucksmann-paris"
+      "agenda-glucksmann-paris",
+      "glucksmann-villette-20261206-proportionnelle",
+      "glucksmann-villette-20261206-censure",
+      "glucks-livret",
+      "glucks-salaires-2027"
     ]
   },
   {
@@ -1751,5 +1762,64 @@
     "dateKind": "evenement",
     "candidates": ["durif"],
     "sources": ["durif-legend-integral-20261206"]
+  },
+  {
+    "id": "harris-presidentielle-vague-11-decembre",
+    "date": "2026-12-06",
+    "title": "Toluna Harris teste un duel à 50–50 entre David Lisnard et Marine Le Pen",
+    "description": "Dans l’enquête des 2 et 3 décembre pour M6, RTL et L’Express, le duel hypothétique de second tour place les deux candidats à 50 % sur une base de 1 169 inscrits ayant exprimé un choix. La marge indicative à ce niveau est de ±3,1 points.",
+    "kind": "past",
+    "category": "sondage",
+    "dateKind": "publication",
+    "candidates": [
+      "arthaud",
+      "melenchon",
+      "roussel",
+      "tondelier",
+      "glucksmann",
+      "attal",
+      "philippe",
+      "villepin",
+      "lisnard",
+      "retailleau",
+      "dupont-aignan",
+      "lepen",
+      "zemmour",
+      "riner"
+    ],
+    "sources": [
+      "notice-commission-10414",
+      "rtl-harris-presidentielle-2026-12-06"
+    ]
+  },
+  {
+    "id": "ipsos-enef-vague-4-decembre",
+    "date": "2026-12-06",
+    "title": "L’enquête Ipsos du CEVIPOF teste cinq listes au premier tour",
+    "description": "Marine Le Pen recueille de 29,5 à 34 % des intentions exprimées dans les cinq configurations de la vague Ipsos réalisée du 26 novembre au 3 décembre. David Lisnard figure dans trois listes.",
+    "kind": "past",
+    "category": "sondage",
+    "dateKind": "publication",
+    "candidates": [
+      "lepen",
+      "melenchon",
+      "lisnard",
+      "glucksmann",
+      "philippe",
+      "attal",
+      "retailleau",
+      "zemmour",
+      "tondelier",
+      "villepin",
+      "roussel",
+      "dupont-aignan",
+      "riner",
+      "polony",
+      "arthaud"
+    ],
+    "sources": [
+      "cevipof-ipsos-enef-vague-4-decembre-2026",
+      "lemonde-ipsos-enef-vague-4-decembre-2026"
+    ]
   }
 ]
