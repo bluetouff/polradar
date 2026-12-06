@@ -13,7 +13,7 @@ const groupLabels = new Map(
 );
 
 export function measureDiscovery(
-  measure: Pick<Measure, 'id' | 'theme' | 'revision'>,
+  measure: Pick<Measure, 'id' | 'theme' | 'revision' | 'sourceRefs'>,
 ): { themes: string[]; terms: string[] } {
   const versionId = measure.id + '-v' + measure.revision;
   const topic = digitalTopicByMeasure.get(measure.id);
@@ -29,9 +29,12 @@ export function measureDiscovery(
   return {
     themes: [...themes],
     terms: [
-      ...Array.from(themes, (theme) => themeLabels.get(theme)),
-      topic ? topicLabels.get(topic) : undefined,
-      groupLabels.get(measure.id),
+      ...new Set([
+        ...Array.from(themes, (theme) => themeLabels.get(theme)),
+        topic ? topicLabels.get(topic) : undefined,
+        groupLabels.get(measure.id),
+        ...measure.sourceRefs.map(({ fact }) => fact?.subject),
+      ]),
     ].filter((term): term is string => Boolean(term)),
   };
 }
