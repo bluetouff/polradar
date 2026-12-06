@@ -1,5 +1,6 @@
 import { ballotDots } from './legislative-votes.mjs';
 import { escapeHtml } from './escape-html.mjs';
+import { atlasImageHtml } from './social-image-atlas.mjs';
 export { escapeHtml };
 
 const e = escapeHtml;
@@ -153,6 +154,12 @@ function graphic(g, id) {
 }
 
 export function socialImageHtml(card) {
+  if (card.design === 'atlas')
+    return atlasImageHtml(
+      card,
+      logo,
+      illustrations[card.id] ?? illustrations.methode,
+    );
   const home = card.graphic.kind === 'home';
   const title = card.title
     .split('\n')
