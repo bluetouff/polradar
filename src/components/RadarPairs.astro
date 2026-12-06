@@ -2,16 +2,16 @@
 import RadarChooser from './RadarChooser.astro';
 import RadarPairTable from './RadarPairTable.astro';
 import RadarObservation from './RadarObservation.astro';
-import { evidenceFor, pairs, transitions } from '../lib/radar/data';
+import {
+  displayedPairs as ordered,
+  evidenceFor,
+  pairs,
+  transitions,
+} from '../lib/radar/data';
 import { comparisonScale, points } from '../lib/radar/graphics.mjs';
 import { radarCitation } from '../lib/radar/publication';
 import { formatDate } from '../lib/data';
 
-const ordered = [...pairs].sort((a, b) => b.end.localeCompare(a.end));
-const initial = ordered.findIndex(
-  ({ results }) => results.filter(({ delta }) => delta !== null).length >= 2,
-);
-if (initial > 0) ordered.unshift(...ordered.splice(initial, 1));
 const groups = [...new Set(ordered.map(({ surveyId }) => surveyId))].map(
   (id) => {
     const rows = ordered.filter((row) => row.surveyId === id);

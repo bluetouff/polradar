@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: repeat(
     auto-fit,
-    minmax(min(100%, max(calc(100% / 5), 6rem)), 1fr)
+    minmax(min(100%, max(calc(100% / 6), 6rem)), 1fr)
   );
   grid-column: 1 / -1;
   min-width: 0;
@@ -27,6 +27,10 @@
 .site-navigation .navigation-icon {
   display: none;
 }
+.site-navigation .navigation-radar {
+  color: #ccefe8;
+  background: #29494f;
+}
 .site-navigation a[aria-current] {
   color: #fff;
   background: #2a474c;
@@ -42,6 +46,14 @@
   outline-color: #ccefe8;
 }
 @media screen and (width > 760px) {
+  .site-navigation .navigation-radar {
+    grid-auto-flow: column;
+    justify-content: center;
+    gap: 0.35rem;
+  }
+  .site-navigation .navigation-radar .navigation-icon {
+    display: grid;
+  }
   .site-navigation a[aria-current] {
     position: relative;
   }

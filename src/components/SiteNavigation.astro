@@ -12,14 +12,12 @@ const active = primaryNavigation.find(({ sections }) =>
   sections.some((section) => current === section || path.startsWith(section)),
 );
 const entries = [
-  ...mobileNavigation
-    .filter(({ url }) => !primaryNavigation.some((item) => item.url === url))
-    .map((item) => ({ ...item, mobileOnly: true })),
+  ...mobileNavigation.map((item) => ({ ...item, visibility: 'mobile-only' })),
   ...primaryNavigation.map((item) => ({
     url: item.url,
     label: item.label,
-    icon: mobileNavigation.find(({ url }) => url === item.url)?.icon,
-    mobileOnly: false,
+    icon: item.url === '/radar/' ? 'sondages' : undefined,
+    visibility: 'desktop-only',
   })),
 ];
 ---
@@ -29,7 +27,8 @@ const entries = [
     <a
       href={item.url}
       class:list={[
-        item.mobileOnly ? 'mobile-only' : !item.icon && 'desktop-only',
+        item.visibility,
+        item.url === '/radar/' && 'navigation-radar',
       ]}
       aria-current={
         path === item.url

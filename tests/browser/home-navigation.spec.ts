@@ -59,20 +59,24 @@ test('les accès mobiles restent disponibles après défilement', async ({
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Navigation principale' });
   await expect(nav.getByRole('link')).toHaveText([
-    'Accueil',
+    'Le Radar',
     'Recherche',
     'Comparer',
     'Mon suivi',
   ]);
-  await expect(nav.getByRole('link', { name: 'Accueil' })).toHaveAttribute(
-    'aria-current',
-    'page',
-  );
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   const dock = await nav.boundingBox();
   expect(dock).not.toBeNull();
   expect(dock!.height).toBeGreaterThanOrEqual(44);
   expect(dock!.y + dock!.height).toBeCloseTo(800, 0);
+  const radar = nav.getByRole('link', { name: 'Le Radar' });
+  await radar.focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/radar\/$/);
+  await expect(radar).toHaveAttribute('aria-current', 'page');
+  await page.locator('.masthead .wordmark').press('Enter');
+  await expect(page.locator('main h1')).toContainText('Présidentielle');
+
   const search = nav.getByRole('link', { name: 'Recherche' });
   await search.focus();
   await page.keyboard.press('Enter');
@@ -210,6 +214,13 @@ test('Explorer complète les liens principaux et donne accès à l’annuaire', 
   ]) {
     await page.setViewportSize({ width, height });
     await page.goto('/');
+    if (width === 390) {
+      const radar = page.getByRole('region', { name: 'Le Radar', exact: true });
+      await expect(radar.getByRole('link')).toBeInViewport({ ratio: 1 });
+      const band = (await radar.boundingBox())!;
+      const dock = (await page.locator('.site-navigation').boundingBox())!;
+      expect(band.y + band.height).toBeLessThanOrEqual(dock.y);
+    }
     const summary = page.locator('.site-directory summary');
     const panel = page.getByRole('navigation', { name: 'Rubriques et outils' });
     await expect(panel).toBeHidden();
@@ -220,6 +231,13 @@ test('Explorer complète les liens principaux et donne accès à l’annuaire', 
         .locator(selector)
         .evaluateAll((links) => links.map((link) => link.getAttribute('href')));
     const primary = await hrefs('.site-navigation a:visible');
+    if (width > 760) {
+      expect(primary.slice(1, 4)).toEqual([
+        '/sondages/',
+        '/radar/',
+        '/breves/',
+      ]);
+    }
     const explorer = await hrefs('.site-directory nav a:visible');
     expect(new Set(explorer).size).toBe(explorer.length);
     expect(explorer.filter((link) => primary.includes(link))).toEqual([]);

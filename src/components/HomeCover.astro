@@ -385,7 +385,15 @@ const date = new Intl.DateTimeFormat('fr-FR', {
   @media (max-width: 420px) {
     .election-cover {
       --cover-gutter: 0.85rem;
+      gap: 0.45rem;
+      padding-top: 1.05rem;
       border-radius: 1rem;
+    }
+    .cover-intro p {
+      margin-block: 0.45rem 0.6rem;
+    }
+    .cover-subjects {
+      margin-block-start: 0.5rem;
     }
     .cover-search :global(.query-actions) {
       display: grid;

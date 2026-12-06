@@ -136,6 +136,14 @@ const pairs = scenarioPairs(
   asOf,
   methodologyReviewedThrough,
 );
+export const displayedPairs = [...pairs].sort((a, b) =>
+  b.end.localeCompare(a.end),
+);
+const firstComparable = displayedPairs.findIndex(
+  ({ results }) => results.filter(({ delta }) => delta !== null).length >= 2,
+);
+if (firstComparable > 0)
+  displayedPairs.unshift(...displayedPairs.splice(firstComparable, 1));
 const transitions = pairedTransitions(pairs, asOf);
 const byNewest = <T extends { date: string; id: string }>(a: T, b: T) =>
   b.date.localeCompare(a.date) || a.id.localeCompare(b.id);
