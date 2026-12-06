@@ -36,8 +36,45 @@ export function laneX(value, max) {
   return 8 + (224 * value) / max;
 }
 
-export function pairLane(row, max) {
-  const a = row.a === null ? null : laneX(row.a, max);
-  const b = row.b === null ? null : laneX(row.b, max);
-  return { a, b };
+const civilDay = 86_400_000;
+const timelineDate = new Intl.DateTimeFormat('fr-FR', {
+  timeZone: 'UTC',
+  day: 'numeric',
+  month: 'short',
+});
+export const shortTimelineDate = (day) => timelineDate.format(new Date(day));
+
+/**
+ * @param {{start: string, end: string, published: string}} terrain
+ * @param {{date: string, dateKind?: string}} [event]
+ */
+export function chronologyFrame(terrain, event) {
+  const dates = [terrain.start, terrain.end, terrain.published];
+  if (event) dates.push(event.date);
+  const days = dates.map((date) => Date.parse(date));
+  const min = Math.min(...days) - civilDay;
+  const max = Math.max(...days) + civilDay;
+  const position = (date) =>
+    12 + (296 * (Date.parse(date) - min)) / (max - min);
+  const day = (value) => new Date(value).toISOString().slice(0, 10);
+  return {
+    from: day(min),
+    until: day(max),
+    begin: position(terrain.start),
+    finish: position(terrain.end),
+    publication: position(terrain.published),
+    event: event ? position(event.date) : null,
+    relation: eventRelation(terrain, event),
+  };
+}
+
+function eventRelation(terrain, event) {
+  if (!event) return '';
+  if (event.dateKind === 'mise-a-jour') return 'Date de mise à jour';
+  if (event.date < terrain.start) return 'Avant le terrain';
+  if (event.date === terrain.end) return 'Dernier jour du terrain';
+  if (event.date < terrain.end) return 'Pendant le terrain';
+  if (event.date < terrain.published) return 'Entre terrain et publication';
+  if (event.date === terrain.published) return 'Jour de la publication';
+  return 'Après la publication';
 }

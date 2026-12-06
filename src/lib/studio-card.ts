@@ -1,13 +1,21 @@
 import type { Graphic } from './chart-publication';
 import { escapeHtml as esc } from './escape-html.mjs';
 import { wrapLabel } from './proposal-view.mjs';
-import { laneX, pairLane } from './radar/graphics.mjs';
+import { points, reading } from './radar/graphics.mjs';
 
 interface Line {
   name: string;
   reading: string;
   value?: number | null;
-  pair?: { a: number | null; b: number | null };
+  pair?: {
+    a: number | null;
+    b: number | null;
+    aStatus: string;
+    bStatus: string;
+    aBelow: number | null;
+    bBelow: number | null;
+    delta: number | null;
+  };
 }
 interface Card {
   title: string;
@@ -89,45 +97,42 @@ export function studioCard({
   }
   for (const line of lines) {
     body += linesAt(line.name, 47, 20, '#163848', 650);
-    body += linesAt(line.reading, 58, rowSize, '#3c5c68');
     if (comparison && line.pair) {
-      const { a, b } = pairLane(line.pair, comparison.max);
-      const x = (unit: number) => inset + (unit * plotWidth) / 240;
-      const cy = y - 6;
-      body +=
-        '<path d="M' +
-        x(laneX(0, comparison.max)) +
-        ' ' +
-        cy +
-        'H' +
-        x(laneX(comparison.max, comparison.max)) +
-        '" stroke="#91b0ad"/>';
-      if (a !== null && b !== null)
-        body +=
-          '<path d="M' +
-          x(a) +
-          ' ' +
-          (cy - 5) +
-          'L' +
-          x(b) +
-          ' ' +
-          (cy + 5) +
-          '" stroke="#425d62" stroke-width="2"/>';
-      if (a !== null)
-        body +=
-          '<circle cx="' +
-          x(a) +
-          '" cy="' +
-          (cy - 5) +
-          '" r="5.6" fill="#226e64"/>';
-      if (b !== null)
-        body +=
-          '<rect x="' +
-          (x(b) - 5) +
-          '" y="' +
-          cy +
-          '" width="10" height="10" fill="#6f4f83"/>';
-      y += 16;
+      const { a, b, aStatus, bStatus, aBelow, bBelow, delta } = line.pair;
+      const barX = inset + 26;
+      const barWidth = plotWidth - 142;
+      const values = [
+        {
+          side: 'A',
+          value: a,
+          label: reading(a, aStatus, aBelow),
+          color: '#226e64',
+        },
+        {
+          side: 'B',
+          value: b,
+          label: reading(b, bStatus, bBelow),
+          color: '#6f4f83',
+        },
+      ];
+      for (const { side, value, label, color } of values) {
+        body += `<text x="${inset}" y="${y}" fill="${color}" font-size="16" font-weight="650">${side}</text>`;
+        if (value !== null) {
+          const length = (barWidth * value) / comparison.max;
+          body += `<rect x="${barX}" y="${y - 10}" width="${barWidth}" height="9" rx="2" fill="#dce8e7"/>`;
+          body += `<rect x="${barX}" y="${y - 10}" width="${length}" height="9" rx="2" fill="${color}"/>`;
+        }
+        body += `<text x="${width - inset}" y="${y}" fill="#19333e" font-size="17" text-anchor="end">${esc(label)}</text>`;
+        y += 25;
+      }
+      body += linesAt(
+        'Écart ' + (delta === null ? 'indisponible' : points(delta)),
+        58,
+        16,
+        '#365864',
+      );
+    } else {
+      body += linesAt(line.reading, 58, rowSize, '#3c5c68');
     }
     if (
       scale !== undefined &&

@@ -57,22 +57,6 @@ const number = new Intl.NumberFormat('fr-FR');
     groups={groups}
     selectedId={ordered[0]?.id}
   />
-  <svg
-    class="radar-svg-defs"
-    width="0"
-    height="0"
-    viewBox="0 0 240 30"
-    aria-hidden="true"
-  >
-    <defs>
-      <g id="radar-pair-axis">
-        <line class="radar-rail" x1="8" x2="232" y1="15" y2="15" />
-        {[8, 120, 232].map((x) => (
-          <line class="radar-grid-line" x1={x} x2={x} y1="1" y2="29" />
-        ))}
-      </g>
-    </defs>
-  </svg>
   <div data-radar-panels>
     {ordered.map((pair, index) => {
       const a = evidenceFor(pair.aId);
@@ -103,7 +87,8 @@ const number = new Intl.NumberFormat('fr-FR');
                   rel="noreferrer"
                   aria-label={'Source A, page ' + a.result.page}
                 >
-                  A · {pair.aNumber}
+                  A · <span class="radar-hypothesis-word">hypothèse </span>
+                  {pair.aNumber}
                 </a>{' '}
                 {a.title.replace(/^(?:Premier|Second) tour · /, '')}
               </p>
@@ -114,7 +99,8 @@ const number = new Intl.NumberFormat('fr-FR');
                   rel="noreferrer"
                   aria-label={'Source B, page ' + b.result.page}
                 >
-                  B · {pair.bNumber}
+                  B · <span class="radar-hypothesis-word">hypothèse </span>
+                  {pair.bNumber}
                 </a>{' '}
                 {b.title.replace(/^(?:Premier|Second) tour · /, '')}
               </p>
