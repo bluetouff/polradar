@@ -32,7 +32,7 @@ export const csgPolicySources = {
   },
   glucksmann: {
     measure: 'glucksmann-csg-salaires',
-    revision: 3,
+    revision: 4,
     source: 'glucksmann-entretien-ebra-salaires',
     status: 'Déclaration de campagne du 17 novembre 2026',
     treatment: 'repere',

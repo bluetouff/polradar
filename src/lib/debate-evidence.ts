@@ -1,5 +1,5 @@
 import { attributionLabel } from './attribution.mjs';
-import { candidateById, measures, sourceById, versions } from './data';
+import { candidateById, events, measures, sourceById, versions } from './data';
 
 const editionById = new Map(versions.map((version) => [version.id, version]));
 const debateSources = [
@@ -47,6 +47,23 @@ const identified = new Map(
   ),
 );
 
+const campaignReplayIds = new Set([
+  'glucksmann-meeting-villette-20261206',
+  'roussel-meeting-avion',
+  'polony-grand-oral-20261206',
+  'durif-legend-20261206',
+  'melenchon-meeting-havre-5-decembre',
+]);
+const campaignReplays = events.filter((event) =>
+  campaignReplayIds.has(event.id),
+);
+export const campaignReplaySources = new Map(
+  campaignReplays.map((event) => [event.id, sourceById(event.sources[0])]),
+);
+const replayEventByUrl = new Map(
+  campaignReplays.map((event) => [sourceById(event.sources[0]).url, event]),
+);
+
 export const debateEvidence = measures
   .flatMap((measure) => {
     if (measure.scope !== 'campagne' && measure.scope !== 'orientation')
@@ -58,12 +75,14 @@ export const debateEvidence = measures
     );
     return version.snapshot.sourceRefs.flatMap((ref, index) => {
       const source = sourceById(ref.sourceId);
+      const replay = replayEventByUrl.get(source.publicationReference ?? '');
       if (
         source.originalFormat !== 'entretien' &&
-        source.originalFormat !== 'debat'
+        source.originalFormat !== 'debat' &&
+        !(replay && source.originalFormat === 'declaration')
       )
         return [];
-      const event = identified.get(source.id);
+      const event = replay ?? identified.get(source.id);
       return [
         {
           id: `${version.id}--${source.id}--${index + 1}`,

@@ -12,6 +12,7 @@ import {
   candidateById,
   formatDate,
 } from '../lib/data';
+import { campaignReplaySources } from '../lib/debate-evidence';
 import '../styles/campaign.css';
 
 const categories: Record<string, { label: string; icon: string }> = {
@@ -284,6 +285,14 @@ let categoryOffset = 0;
                       )}
                     </h3>
                     <p>{event.description}</p>
+                    {campaignReplaySources.has(event.id) && (
+                      <a
+                        class="campaign-section-link"
+                        href={'/debats/#' + event.id}
+                      >
+                        Propositions relevées
+                      </a>
+                    )}
                   </article>
                   <div class="campaign-card-footer">
                     {event.candidates.length === 1 ? (

@@ -153,7 +153,7 @@ func TestPublishedAnswerComparisonEvidence(t *testing.T) {
 			"/motif":                                "version_depassee",
 			"/resultats/1/versionId":                "glucksmann-csg-salaires-v2",
 			"/resultats/1/relation/statut":          "version-depassee",
-			"/resultats/1/relation/versionCourante": "glucksmann-csg-salaires-v3",
+			"/resultats/1/relation/versionCourante": "glucksmann-csg-salaires-v4",
 			"/resultats/1/url":                      "https://polradar.fr/mesures/glucksmann-csg-salaires/#version-2",
 		})
 	})

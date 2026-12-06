@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { debateEvidence } from '../lib/debate-evidence';
+import { campaignReplaySources, debateEvidence } from '../lib/debate-evidence';
 import { formatDate, sourceById, themeById, themes } from '../lib/data';
 const authors = [...new Set(debateEvidence.map((row) => row.author))].sort(
   (a, b) => a.localeCompare(b, 'fr'),
@@ -15,7 +15,7 @@ const evidenceGroups = Map.groupBy(
 ---
 
 <Base
-  title="Débats et entretiens de la présidentielle 2027"
+  title="Débats, entretiens et meetings de la présidentielle 2027"
   section="/breves/"
   description="Retrouvez les propositions relevées dans les prises de parole de campagne avec leur auteur, leur date et le passage original."
 >
@@ -23,7 +23,7 @@ const evidenceGroups = Map.groupBy(
     <a href="/breves/">La campagne</a>
   </nav>
   <header class="page-title">
-    <h1>Débats et entretiens</h1>
+    <h1>Débats, entretiens et meetings</h1>
     <p>
       Les prises de parole documentées dans le corpus, avec la date, l’auteur et
       le passage à retrouver dans la source.
@@ -74,8 +74,9 @@ const evidenceGroups = Map.groupBy(
     {[...evidenceGroups.values()].map((rows) => {
       const first = rows[0];
       const document = sourceById(first.source.id);
+      const replay = first.event && campaignReplaySources.get(first.event.id);
       return (
-        <section class="debate-group" data-debate-group>
+        <section class="debate-group" id={first.event?.id} data-debate-group>
           <header>
             <h2>{first.event?.title ?? document.title}</h2>
             {first.date && (
@@ -84,6 +85,13 @@ const evidenceGroups = Map.groupBy(
                   ? 'Intervention'
                   : 'Publication'}{' '}
                 du <time datetime={first.date}>{formatDate(first.date)}</time>
+              </p>
+            )}
+            {replay && (
+              <p>
+                <a href={replay.url} rel="noreferrer">
+                  Regarder le replay intégral ↗
+                </a>
               </p>
             )}
           </header>
@@ -95,7 +103,11 @@ const evidenceGroups = Map.groupBy(
                 data-theme={row.theme}
               >
                 <p class="muted">
-                  {row.author} · {themeById(row.theme).label} ·{' '}
+                  {row.author} ·{' '}
+                  <a href={'/themes/' + row.theme + '/'}>
+                    {themeById(row.theme).label}
+                  </a>{' '}
+                  ·{' '}
                   {row.nature === 'campagne'
                     ? 'Proposition de campagne'
                     : 'Orientation'}
