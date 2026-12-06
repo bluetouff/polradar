@@ -146,7 +146,15 @@ const exports = [
         <code>donnees</code> contient le résultat. La fiche d’une mesure indique
         son auteur, son statut et les références dans <code>sources</code>.{' '}
         <code>corpusVerifieLe</code> date le corpus publié.{' '}
-        <code>revisionDuSite</code> identifie la version du site.
+        <code>revisionDuSite</code> identifie l’édition du corpus servie et
+        <code>revisionDuService</code> le logiciel qui a répondu.
+      </p>
+      <p>
+        Passez <code>version</code> à <code>/mesures/{'{id}'}</code> pour
+        retrouver une révision précise. <code>urlVersion</code> ouvre cette
+        version sur la fiche. Pour paginer sur la même édition, envoyez
+        <code>revisionDuSite</code> dans <code>expectedRevision</code>.
+        <a href="/donnees/recherche/#reproduire">Reproduire une extraction</a>.
       </p>
       <p>
         Une recherche vide renvoie <code>200</code> et{' '}
