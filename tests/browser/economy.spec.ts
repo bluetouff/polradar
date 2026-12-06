@@ -141,6 +141,50 @@ test('une déclaration au périmètre incertain expose sa condition avant les ch
   ).toBeLessThanOrEqual(320);
 });
 
+test('les preuves relient une candidature, un thème, une mesure et les outils', async ({
+  page,
+}) => {
+  const sectionName = 'Déclarations et chiffres publics';
+  const claimTitle = 'Bâtiments publics accompagnés par ACTEE';
+  const claimAnchor = '#batho-batiments-publics-accompagnes-actee';
+  await page.goto('/candidats/batho/');
+  const statementLink = page
+    .getByRole('region', { name: sectionName })
+    .getByRole('link', { name: claimTitle });
+  await statementLink.focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(new RegExp(claimAnchor + '$'));
+
+  const claim = page.locator(claimAnchor);
+  await expect(claim).toContainText(/13\s824/);
+  const measure = claim.getByRole('link', { name: /Renouveler ACTEE/ });
+  await measure.click();
+  await expect(page).toHaveURL(
+    /batho-renouveler-actee-renovation-batiments-publics/,
+  );
+  await expect(
+    page
+      .getByRole('region', { name: sectionName })
+      .getByRole('link', { name: claimTitle }),
+  ).toHaveAttribute('href', '/economie/declarations/' + claimAnchor);
+
+  await page.goto('/themes/climat/');
+  await expect(
+    page
+      .getByRole('region', { name: sectionName })
+      .getByRole('link', { name: claimTitle }),
+  ).toHaveAttribute('href', '/economie/declarations/' + claimAnchor);
+
+  await page.goto(
+    '/economie/declarations/#egger-delai-examen-projet-loi-finances',
+  );
+  await expect(
+    page.locator('#egger-delai-examen-projet-loi-finances').getByRole('link', {
+      name: 'Simulateur des finances publiques',
+    }),
+  ).toHaveAttribute('href', '/economie/simulateur-budgetaire/');
+});
+
 test('les 18 cartes économiques gardent leurs graduations et le contraste sur leur surface réelle', async ({
   page,
 }) => {

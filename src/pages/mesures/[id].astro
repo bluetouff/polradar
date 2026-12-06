@@ -10,6 +10,8 @@ import ArticleAside from '../../components/ArticleAside.astro';
 import Icon from '../../components/Icon.astro';
 import FollowButton from '../../components/FollowButton.astro';
 import MeasureVotes from '../../components/MeasureVotes.astro';
+import EconomicStatementLinks from '../../components/EconomicStatementLinks.astro';
+import { statements } from '../../lib/economy-data';
 import EvidenceLinks from '../../components/EvidenceLinks.astro';
 import MeasureLegalPath from '../../components/MeasureLegalPath.astro';
 import { versionFields } from '../../lib/radar/changes.mjs';
@@ -376,6 +378,11 @@ const related = [
             ))}
         </dl>
       )}
+      <EconomicStatementLinks
+        rows={statements.filter((row) =>
+          row.relatedMeasures?.includes(measure.id),
+        )}
+      />
       <section
         class="measure-panel measure-references"
         aria-labelledby="sources"

@@ -868,5 +868,756 @@
     },
     "assessment": "perimetre",
     "context": "Le SDES estime à 296 131 les mises en chantier sur les douze mois à fin juillet 2026, dernière période publiée à la date de l’entretien. L’expression « logements neufs » ne précise ni la période ni l’étape de production. Les logements autorisés, commencés et achevés constituent des séries distinctes."
+  },
+  {
+    "id": "arthaud-inscrits-france-travail-t1-2026",
+    "title": "Inscrits à France Travail et chômage",
+    "speaker": "Nathalie Arthaud",
+    "candidate": "arthaud",
+    "theme": "travail",
+    "quote": "les 6 millions de chômeurs recensés",
+    "statement": {
+      "title": "Lutte ouvrière · Discours de Nathalie Arthaud à la fête de LO",
+      "url": "https://www.lutte-ouvriere.org/portail/brochures/fete-lutte-ouvriere-2026-discours-nathalie-arthaud-dimanche-194655.html",
+      "date": "2026-05-24"
+    },
+    "period": "France hors Mayotte · premier trimestre 2026 · catégories A à E",
+    "unit": "millions de personnes",
+    "claimed": "6",
+    "observed": "6.4604",
+    "reference": {
+      "title": "Dares et France Travail · Les inscrits au premier trimestre 2026",
+      "url": "https://dares.travail-emploi.gouv.fr/publication/les-inscrits-france-travail-au-1er-trimestre-2026",
+      "date": "2026-04-28"
+    },
+    "assessment": "perimetre",
+    "context": "France Travail et la Dares recensent en moyenne 6,4604 millions d’inscrits de A à E, dont 5,728 millions tenus de rechercher un emploi et 3,2951 millions sans emploi en catégorie A. Le total inclut des inscrits en formation ou en emploi et exclut ceux en attente d’orientation ou en parcours social. Le chômage au sens du BIT est mesuré séparément par l’enquête Emploi.",
+    "indicatorId": "chomage",
+    "relatedMeasures": ["arthaud-travail-partage"]
+  },
+  {
+    "id": "kazib-logements-vacants-2026",
+    "title": "Nombre de logements vacants",
+    "speaker": "Anasse Kazib",
+    "candidate": "kazib",
+    "theme": "logement",
+    "quote": "Il faut récupérer les 4 millions de logements vides",
+    "statement": {
+      "title": "Révolution Permanente · Discours d’Anasse Kazib au meeting du 21 novembre",
+      "url": "https://www.revolutionpermanente.fr/Vaincre-le-grand-patronat-ou-capituler-Anasse-Kazib-presente-sa-candidature-au-meeting-de-RP",
+      "date": "2026-11-24"
+    },
+    "period": "France hors Mayotte · au 1er janvier 2026 · parc de logements vacants",
+    "unit": "logements",
+    "claimed": "4000000",
+    "observed": "2926000",
+    "reference": {
+      "title": "Insee et SDES · Le parc de logements au 1er janvier 2026, figure 1",
+      "url": "https://www.insee.fr/fr/statistiques/9055697",
+      "date": "2026-09-30"
+    },
+    "assessment": "perimetre",
+    "context": "Le discours ne donne ni date ni définition de « logements vides ». L’Insee estime à 2,926 millions le nombre de logements vacants dans son dernier décompte disponible à la date du discours. Il comptabilise séparément 3,761 millions de résidences secondaires et logements occasionnels. Pour estimer un nombre de logements mobilisables, il faudrait aussi connaître l’état des biens et le motif de la vacance.",
+    "relatedMeasures": ["kazib-exproprier-logements-vides"]
+  },
+  {
+    "id": "branco-gestion-complementaires-sante-2024",
+    "title": "Frais de gestion des organismes complémentaires de santé",
+    "speaker": "Les Ruches · programme de Juan Branco",
+    "candidate": "branco",
+    "theme": "sante",
+    "quote": "8,7 milliards contre 7",
+    "statement": {
+      "title": "Les Ruches · La Voie, assurance maladie, p. 40 du PDF",
+      "url": "https://ruches.org/projet-1784217879253.pdf#page=40",
+      "date": null
+    },
+    "period": "France · 2024 · gestion des organismes complémentaires",
+    "unit": "Md€",
+    "claimed": "8.7",
+    "observed": "8.7",
+    "reference": {
+      "title": "DREES · Les dépenses de santé en 2024, fiche 24, tableau 1, p. 140 du PDF",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-09/Les%20d%C3%A9penses%20de%20sant%C3%A9%20en%202024%20-%20R%C3%A9sultats%20des%20comptes%20de%20la%20sant%C3%A9%20-%20%C3%89dition%202025.pdf#page=140",
+      "date": "2025-09"
+    },
+    "assessment": "comparable",
+    "context": "La DREES comptabilise 8,7 Md€ pour les mutuelles, entreprises d’assurance et institutions de prévoyance. L’autre montant cité dans le programme, environ 7 Md€, concerne la gestion des régimes de sécurité sociale. Les deux ensembles couvrent des missions et des coûts différents. Estimer l’économie d’une fusion exigerait un chiffrage des fonctions transférées et des coûts de transition.",
+    "relatedMeasures": [
+      "branco-sante-assurance-unique",
+      "branco-voie-plafonner-reste-a-charge-sante-selon-revenu-patrimoine"
+    ],
+    "relatedTools": ["consultation-medicale"]
+  },
+  {
+    "id": "egger-delai-examen-projet-loi-finances",
+    "title": "Délai parlementaire d’examen du projet de loi de finances",
+    "speaker": "Solution Démocratique · programme de Clara Egger",
+    "candidate": "egger",
+    "theme": "fiscalite",
+    "quote": "Le Parlement, qui dispose de 70 jours",
+    "statement": {
+      "title": "Solution Démocratique · Programme 2027, Économie et budget, p. 13 du PDF",
+      "url": "https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf#page=13",
+      "date": "2026-11-05"
+    },
+    "period": "France · article 47 de la Constitution · projet de loi de finances",
+    "unit": "jours",
+    "claimed": "70",
+    "observed": "70",
+    "reference": {
+      "title": "Constitution · article 47, procédures des lois de finances",
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000019241054",
+      "date": null
+    },
+    "assessment": "comparable",
+    "context": "Si le Parlement ne s’est pas prononcé dans ce délai, le Gouvernement peut mettre en vigueur le projet par ordonnance. Le délai est suspendu lorsque le Parlement n’est pas en session. Le dépôt début septembre et le référendum budgétaire décrits dans le programme relèvent des changements proposés.",
+    "relatedMeasures": ["egger-budget-initiative-citoyenne"],
+    "relatedTools": ["solde-public"]
+  },
+  {
+    "id": "polony-prix-alimentaires-panier-metropolitain-reunion-2022",
+    "title": "Écart de prix du panier alimentaire métropolitain à La Réunion",
+    "speaker": "Programme de Natacha Polony",
+    "candidate": "polony",
+    "theme": "social",
+    "quote": "L’écart atteint 37 % pour l’alimentaire (panier métropolitain).",
+    "statement": {
+      "title": "Natacha Polony · Programme Outre-mer, p. 10",
+      "url": "https://www.npolony.fr/projet/outre-mer/programme-outre-mer.pdf#page=10",
+      "date": "2026-11-29"
+    },
+    "period": "La Réunion et France métropolitaine · enquête de comparaison spatiale de 2022",
+    "unit": "%",
+    "claimed": "37",
+    "observed": "46.4",
+    "reference": {
+      "title": "Insee Analyses Réunion · Comparaison des prix, figure 4",
+      "url": "https://www.insee.fr/fr/statistiques/7647041",
+      "date": "2023-07-11"
+    },
+    "assessment": "perimetre",
+    "context": "À La Réunion, le panier alimentaire métropolitain coûte 46,4 % de plus que dans l’Hexagone. Le panier réunionnais y coûte 27,7 % de plus. Les 36,7 % correspondent à l’écart moyen de l’indice de Fisher, construit à partir des deux paniers. Cette enquête compare les niveaux de prix des deux territoires en 2022.",
+    "relatedMeasures": [
+      "polony-outre-mer-aide-fret-produits-essentiels",
+      "polony-octroi-mer-produits-sans-equivalent"
+    ]
+  },
+  {
+    "id": "polony-jeunes-neet-reunion-2025",
+    "title": "Jeunes hors emploi, études et formation à La Réunion",
+    "speaker": "Programme de Natacha Polony",
+    "candidate": "polony",
+    "theme": "travail",
+    "quote": "soit 25 % des 15-29 ans",
+    "statement": {
+      "title": "Natacha Polony · Programme Outre-mer, p. 20",
+      "url": "https://www.npolony.fr/projet/outre-mer/programme-outre-mer.pdf#page=20",
+      "date": "2026-11-29"
+    },
+    "period": "La Réunion · 2025 · jeunes de 15 à 29 ans",
+    "unit": "%",
+    "claimed": "25",
+    "observed": "25",
+    "reference": {
+      "title": "Insee Flash Réunion · Marché du travail en 2025, section sur les jeunes",
+      "url": "https://www.insee.fr/fr/statistiques/8966940",
+      "date": "2026-04-09"
+    },
+    "assessment": "comparable",
+    "context": "Le chiffre de 40 300 correspond à 25 % des 15 à 29 ans. Le dénominateur inclut l’ensemble de la classe d’âge. Les jeunes hors emploi, études et formation peuvent être chômeurs ou inactifs au sens du BIT. L’Insee estime que 69 % d’entre eux souhaitent travailler.",
+    "relatedMeasures": ["polony-suivre-egalite-reelle-outre-mer"]
+  },
+  {
+    "id": "polony-chomage-handicap-2024",
+    "title": "Chômage des actifs reconnus handicapés",
+    "speaker": "Programme de Natacha Polony",
+    "candidate": "polony",
+    "theme": "travail",
+    "quote": "12 % contre 7 % en 2024",
+    "statement": {
+      "title": "Natacha Polony · Plan Handicap, version 4",
+      "url": "https://www.npolony.fr/projet/handicap",
+      "date": "2026-12-01"
+    },
+    "period": "France hors Mayotte · 2024 · actifs de 15 à 64 ans en logement ordinaire",
+    "unit": "%",
+    "claimed": "12",
+    "observed": "12",
+    "reference": {
+      "title": "Insee · Emploi et chômage des personnes handicapées, figure 3",
+      "url": "https://www.insee.fr/fr/statistiques/8376864?sommaire=8376908",
+      "date": "2025-06-26"
+    },
+    "assessment": "comparable",
+    "context": "L’Insee mesure 12 % de chômage parmi les actifs ayant une reconnaissance administrative du handicap et 7 % pour l’ensemble des actifs. Le taux d’activité de ces deux populations est de 46 % et 75 % respectivement. Le taux de chômage exclut les personnes inactives de son dénominateur.",
+    "relatedMeasures": ["polony-handicap-cumul-aah-salaire"]
+  },
+  {
+    "id": "asselineau-exploitations-agricoles-2023",
+    "title": "Nombre d’exploitations agricoles en 2023",
+    "speaker": "François Asselineau",
+    "candidate": "asselineau",
+    "theme": "travail",
+    "quote": "350.000 en 2023",
+    "statement": {
+      "title": "UPR · Lettre ouverte de François Asselineau aux syndicats agricoles, p. 1",
+      "url": "https://upr.fr/post-img/uploads/2026/01/Lettre_ouverte_d_Asselineau_aux_syndicats_agricoles.pdf#page=1",
+      "date": "2026-01-05"
+    },
+    "period": "France métropolitaine · 2023 · exploitations agricoles, microexploitations comprises",
+    "unit": "exploitations",
+    "claimed": "350000",
+    "observed": "349600",
+    "reference": {
+      "title": "Agreste · Enquête sur la structure des exploitations agricoles 2023",
+      "url": "https://agreste.agriculture.gouv.fr/agreste-web/disaron/Chd2511/detail/",
+      "date": "2025-06"
+    },
+    "assessment": "perimetre",
+    "context": "Agreste recense 349 600 exploitations en métropole, dont les microexploitations. Le total est de 273 400 sans celles-ci. La grandeur citée pour 2023 concorde à l’arrondi sur le périmètre le plus large de l’enquête. Le rapprochement porte sur le nombre d’exploitations, sans attribuer son évolution à une politique particulière."
+  },
+  {
+    "id": "becht-assures-sans-medecin-traitant-2025",
+    "title": "Patients sans médecin traitant déclaré",
+    "speaker": "Olivier Becht · Refonder ou périr",
+    "candidate": "becht",
+    "theme": "sante",
+    "quote": "Six millions de Français n’ont plus de médecin traitant",
+    "statement": {
+      "title": "Olivier Becht · Refonder ou périr, Déclin de la santé",
+      "url": "https://becht2027.fr/chapitre/partie-2/",
+      "date": null
+    },
+    "period": "France · au 30 juin 2025 · consommateurs de soins en ville âgés d’au moins 17 ans",
+    "unit": "millions de personnes",
+    "claimed": "6",
+    "observed": "6.3",
+    "reference": {
+      "title": "Cour des comptes · Le dispositif du médecin traitant, rapport p. 35",
+      "url": "https://www.ccomptes.fr/fr/publications/le-dispositif-du-medecin-traitant",
+      "date": "2026-09-30"
+    },
+    "assessment": "perimetre",
+    "context": "La Cour recense 6,3 millions d’assurés sans médecin traitant déclaré dans la base de l’Assurance maladie. Le champ se limite aux patients de 17 ans ou plus ayant consommé des soins en ville. La déclaration d’un médecin traitant et la possibilité d’obtenir un rendez-vous mesurent deux aspects distincts de l’accès aux soins.",
+    "relatedMeasures": ["becht-seuils-acces-soins"]
+  },
+  {
+    "id": "herlin-prelevements-obligatoires-2025",
+    "title": "Prélèvements obligatoires rapportés au PIB",
+    "speaker": "Philippe Herlin",
+    "candidate": "herlin",
+    "theme": "fiscalite",
+    "quote": "48% du PIB de prélèvements obligatoires aujourd’hui",
+    "statement": {
+      "title": "Philippe Herlin · Mon déprogramme économique, Fiscalité",
+      "url": "https://www.herlin27.fr/post/mon-d%C3%A9programme-%C3%A9conomique",
+      "date": "2026-06-28"
+    },
+    "period": "France · 2025 · prélèvements obligatoires nets des crédits d’impôt",
+    "unit": "% du PIB",
+    "claimed": "48",
+    "observed": "43.6",
+    "reference": {
+      "title": "Insee · Comptes des administrations publiques en 2025, édition de mai",
+      "url": "https://www.insee.fr/fr/statistiques/8997691",
+      "date": "2026-05-29"
+    },
+    "assessment": "comparable",
+    "context": "L’Insee donne 43,6 % du PIB en 2025 dans l’édition disponible lors de cette publication, après 42,8 % en 2024. Le total comprend les impôts et les cotisations sociales effectives, nets des crédits d’impôt. Le taux de 35 % évoqué dans le même texte est un objectif de programme.",
+    "relatedMeasures": [
+      "herlin-partage-economies",
+      "herlin-baisse-tranches-superieures-ir"
+    ],
+    "relatedTools": ["impot-sur-le-revenu", "solde-public"]
+  },
+  {
+    "id": "philippot-contribution-nette-ue-2023",
+    "title": "Contribution nette française au budget de l’Union européenne",
+    "speaker": "Les Patriotes · projet de Florian Philippot",
+    "candidate": "philippot",
+    "theme": "europe",
+    "quote": "soit un différentiel de 15 milliards d’euros",
+    "statement": {
+      "title": "Les Patriotes · Grandes orientations pour un projet patriote, p. 13",
+      "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf#page=8",
+      "date": null
+    },
+    "period": "France et Union européenne · 2023 · solde net, méthode comptable",
+    "unit": "Md€",
+    "claimed": "15",
+    "observed": "9.333",
+    "reference": {
+      "title": "Sénat · Projet de loi de finances 2025, participation au budget de l’UE",
+      "url": "https://www.senat.fr/rap/l24-144-22/l24-144-22_mono.html",
+      "date": "2024-11-21"
+    },
+    "assessment": "perimetre",
+    "context": "Le livret retranche 12 Md€ de retours à 27,2 Md€ de contribution. Le Sénat rapporte un solde net de −9,333 Md€ en méthode comptable pour 2023, soit une contribution nette de 9,333 Md€. Cette méthode comprend toutes les ressources propres et les dépenses, y compris administratives. Le solde passé et le gain annoncé en cas de sortie sont deux chiffres distincts.",
+    "relatedMeasures": ["philippot-europe-frexit"]
+  },
+  {
+    "id": "asselineau-densite-carcerale-2026-11",
+    "title": "Densité carcérale au 1er novembre 2026",
+    "speaker": "François Asselineau",
+    "candidate": "asselineau",
+    "theme": "securite",
+    "quote": "nos prisons sont pleines à 145%",
+    "statement": {
+      "title": "Thinkerview · Entretien de François Asselineau, à 1 h 22 min 12 s",
+      "url": "https://www.youtube.com/watch?v=dePAn-neqbw&t=4932s",
+      "date": "2026-11-30"
+    },
+    "period": "France entière · au 1er novembre 2026 · détenus rapportés aux places opérationnelles",
+    "unit": "%",
+    "claimed": "145",
+    "observed": "144.3",
+    "reference": {
+      "title": "Ministère de la Justice · Mesure mensuelle de l’incarcération, p. 2",
+      "url": "https://www.justice.gouv.fr/sites/default/files/2026-11/mesure_mensuelle_01112026.pdf#page=2",
+      "date": "2026-11-30"
+    },
+    "assessment": "comparable",
+    "context": "Le ministère dénombre 91 511 détenus pour 63 434 places opérationnelles, soit 144,3 %. Les maisons d’arrêt et quartiers maison d’arrêt atteignent 179,5 % hors places pour mineurs. Le taux national agrège des situations différentes selon les établissements.",
+    "relatedMeasures": [
+      "asselineau-instaurer-peines-planchers-progressives-recidive"
+    ]
+  },
+  {
+    "id": "becht-tipp-flottante-2000-2002",
+    "title": "Coût budgétaire de la TIPP flottante",
+    "speaker": "Olivier Becht",
+    "candidate": "becht",
+    "theme": "fiscalite",
+    "quote": "la « TIPP flottante » a coûté environ 2,7 milliards d’euros à l’État",
+    "statement": {
+      "title": "Olivier Becht · Flambée des prix de l’énergie et carburants de synthèse",
+      "url": "https://becht2027.fr/actualites/flambee-des-prix-de-lenergie-la-france-doit-faire-le-choix-des-carburants-de-synthese/",
+      "date": "2026-11-23"
+    },
+    "period": "France · octobre 2000 à juillet 2002 · pertes cumulées de recettes fiscales",
+    "unit": "Md€",
+    "claimed": "2.7",
+    "observed": "2.7",
+    "reference": {
+      "title": "Conseil des impôts · Fiscalité et environnement, note 5, p. 13 du PDF",
+      "url": "https://www.vie-publique.fr/files/rapport/pdf/054000565.pdf#page=13",
+      "date": "2005-09"
+    },
+    "assessment": "comparable",
+    "context": "Le rapport évalue les pertes cumulées à environ 2,7 Md€, dont 2,241 Md€ de TIPP et 0,44 Md€ d’effet induit sur la TVA. L’estimation porte sur le dispositif de 2000 à 2002. Le coût d’un dispositif actuel dépendrait de son barème, de sa durée et de l’évolution des prix.",
+    "relatedTools": ["carburants"]
+  },
+  {
+    "id": "batho-carbone-importe-2025",
+    "title": "Part des importations dans l’empreinte carbone",
+    "speaker": "Delphine Batho",
+    "candidate": "batho",
+    "theme": "climat",
+    "quote": "La moitié de l’empreinte carbone de la France, ce sont des importations !",
+    "statement": {
+      "title": "Reporterre · Entretien avec Delphine Batho",
+      "url": "https://reporterre.net/Delphine-Batho-Je-ne-multiplie-pas-les-candidatures-a-gauche-je-suis-la-seule-candidate-de-l-ecologie",
+      "date": "2026-10-16"
+    },
+    "period": "France · 2025 · émissions liées à la demande finale française",
+    "unit": "%",
+    "claimed": "50",
+    "observed": "52",
+    "reference": {
+      "title": "SDES · L’empreinte carbone de la France de 1990 à 2025",
+      "url": "https://www.statistiques.developpement-durable.gouv.fr/lempreinte-carbone-de-la-france-de-1990-2025",
+      "date": "2026-10-13"
+    },
+    "assessment": "perimetre",
+    "context": "L’ordre de grandeur correspond aux 52 % estimés en 2025, soit 296 des 571 Mt équivalent CO₂ de l’empreinte. Le calcul inclut les émissions des biens et services importés pour la demande finale française ainsi que celles des intrants importés utilisés pour y répondre. L’inventaire territorial suit un autre périmètre."
+  },
+  {
+    "id": "batho-batiments-publics-accompagnes-actee",
+    "title": "Bâtiments publics accompagnés par ACTEE",
+    "speaker": "Delphine Batho",
+    "candidate": "batho",
+    "theme": "climat",
+    "quote": "accompagner la rénovation de 14 000 bâtiments publics, dont 4 884 établissements scolaires",
+    "statement": {
+      "title": "Delphine Batho · Non à l’abandon écologique des communes",
+      "url": "https://www.delphinebatho.fr/non-a-labandon-ecologique-des-communes/",
+      "date": "2026-11-30"
+    },
+    "period": "France · collectivités bénéficiaires · deuxième programme ACTEE",
+    "unit": "bâtiments",
+    "claimed": "14000",
+    "observed": "13824",
+    "reference": {
+      "title": "ACTEE · Bilan d’ACTEE2, communiqué sur l’électrification des bâtiments publics",
+      "url": "https://programme-cee-actee.fr/actualites/communique-plan-delectrification-les-batiments-publics-des-collectivites-prets-a-etre-integres-au-dispositif/",
+      "date": null
+    },
+    "assessment": "perimetre",
+    "context": "L’opérateur compte 13 824 bâtiments accompagnés, dont 4 884 bâtiments scolaires, dans 6 287 communes. Les aides financent notamment la préparation et l’ingénierie des projets. Le total dénombre des bâtiments accompagnés et ne renseigne pas combien de rénovations sont achevées.",
+    "relatedMeasures": ["batho-renouveler-actee-renovation-batiments-publics"]
+  },
+  {
+    "id": "batho-autoconsommation-collective-t1-2026",
+    "title": "Opérations d’autoconsommation collective d’électricité",
+    "speaker": "Delphine Batho",
+    "candidate": "batho",
+    "theme": "climat",
+    "quote": "on est passé de 77 opérations en 2021 à 1945 début 2026",
+    "statement": {
+      "title": "Génération Écologie · Intervention de Delphine Batho à Terra Nova",
+      "url": "https://www.generationecologie.fr/2026/06/22/quelle-politique-energetique-pour-la-france/",
+      "date": "2026-06-22"
+    },
+    "period": "Réseau Enedis · au 31 mars 2026 · opérations en service",
+    "unit": "opérations",
+    "claimed": "1945",
+    "observed": "1945",
+    "reference": {
+      "title": "Enedis · Observatoire de la transition écologique, autoconsommation collective",
+      "url": "https://observatoire.enedis.fr/indicateur/autoconsommation-collective?is_pays=1",
+      "date": null
+    },
+    "assessment": "comparable",
+    "context": "Le chiffre de 1 945 correspond à la fin du premier trimestre, sur le réseau Enedis. Le décompte porte sur les opérations collectives en service. Une opération regroupe plusieurs participants. Les installations hors du réseau Enedis suivent un autre champ.",
+    "relatedMeasures": ["batho-geothermie-autoconsommation"],
+    "relatedTools": ["electricite"]
+  },
+  {
+    "id": "villepin-dette-publique-2007",
+    "title": "Dette publique au moment du départ de Matignon en 2007",
+    "speaker": "Dominique de Villepin",
+    "candidate": "villepin",
+    "theme": "fiscalite",
+    "quote": "elle était de 64% du PIB en 2007 lorsque j’ai quitté Matignon",
+    "statement": {
+      "title": "Dominique de Villepin · La dette, c’est la défaite",
+      "url": "https://lafrancehumaniste.fr/articles/la-dette-cest-la-defaite.html",
+      "date": "2026-08-21"
+    },
+    "period": "France · deuxième trimestre 2007 · dette des administrations publiques au sens de Maastricht",
+    "unit": "% du PIB",
+    "claimed": "64",
+    "observed": "67.4",
+    "reference": {
+      "title": "Insee · Dette trimestrielle de Maastricht, base 2020, édition du 29 septembre 2026",
+      "url": "https://www.insee.fr/fr/statistiques/9053525",
+      "date": "2026-09-29"
+    },
+    "assessment": "perimetre",
+    "context": "Dominique de Villepin quitte Matignon en mai 2007. La série trimestrielle actuelle donne 66,5 % du PIB à fin mars, 67,4 % à fin juin et 65,5 % à la fin de l’année. Le repère de fin juin borne le trimestre du départ. Le ratio constaté à une autre date ou dans une ancienne base comptable peut différer.",
+    "relatedMeasures": [
+      "villepin-fixer-la-trajectoire-du-deficit-pour-cinq-ans"
+    ],
+    "indicatorId": "dette-publique",
+    "relatedTools": ["solde-public"]
+  },
+  {
+    "id": "villepin-investissements-transition-france-2030",
+    "title": "Investissements supplémentaires pour la transition à l’horizon 2030",
+    "speaker": "Dominique de Villepin",
+    "candidate": "villepin",
+    "theme": "climat",
+    "quote": "plus de 66 milliards d’euros nets à l’horizon 2030, pour la France",
+    "statement": {
+      "title": "La France humaniste · État des lieux, ouverture du programme",
+      "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/etat-des-lieux.html",
+      "date": "2026-11-20"
+    },
+    "period": "France · horizon 2030 · besoin supplémentaire annuel d’investissement, scénario de 2023",
+    "unit": "Md€",
+    "claimed": "66",
+    "observed": "66",
+    "reference": {
+      "title": "France Stratégie · Les incidences économiques de l’action pour le climat, p. 77",
+      "url": "https://www.strategie-plan.gouv.fr/files/files/%C3%89v%C3%A9nement/2023-incidences-economiques-rapport-pisani-5juin.pdf#page=79",
+      "date": "2023-05"
+    },
+    "assessment": "perimetre",
+    "context": "Le rapport Pisani-Ferry et Mahfouz estime à 66 Md€ le besoin annuel supplémentaire en 2030 par rapport au scénario de référence. Le montant comprend des investissements publics et privés et retranche les économies d’investissements dans le scénario. Il exclut notamment le transport aérien et maritime et les puits forestiers. C’est une estimation à l’horizon 2030."
+  },
+  {
+    "id": "markovic-surface-agricole-alimentation-animale",
+    "title": "Surface agricole consacrée à l’alimentation animale",
+    "speaker": "Mira Markovic",
+    "candidate": "markovic",
+    "theme": "climat",
+    "quote": "70% de nos terres agricoles sont utilisées à des fins directes ou indirectes pour les animaux",
+    "statement": {
+      "title": "TF1 Info · Entretien avec Mira Markovic",
+      "url": "https://www.tf1info.fr/politique/elections/presidentielle/mira-markovic-candidate-du-parti-animaliste-a-l-election-presidentielle-nous-pensons-qu-etre-animaliste-c-est-le-futur-progres-social-2472996.html",
+      "date": "2026-11-01"
+    },
+    "period": "France · surface agricole utile · repère publié en 2025",
+    "unit": "%",
+    "claimed": "70",
+    "observed": "66.7",
+    "reference": {
+      "title": "OPECST · Protéines et alimentation, surfaces mobilisées, p. 68 du PDF",
+      "url": "https://www.senat.fr/rap/r24-708/r24-7081.pdf#page=68",
+      "date": "2025-06-05"
+    },
+    "assessment": "perimetre",
+    "context": "L’Office parlementaire situe l’alimentation animale autour des deux tiers de la surface agricole utile, soit environ 67 %. Cette estimation inclut les prairies, parcours, cultures fourragères et la part des autres cultures destinée à nourrir les élevages. Elle ne donne pas une mesure de la surface disponible pour d’autres productions.",
+    "relatedMeasures": [
+      "markovic-aider-reconversion-eleveurs",
+      "markovic-maraichage-legumineuses"
+    ]
+  },
+  {
+    "id": "rohou-programme-epr2-six-huit",
+    "title": "Réacteurs du programme EPR2 et projets supplémentaires étudiés",
+    "speaker": "Erwan Rohou",
+    "candidate": "rohou",
+    "theme": "climat",
+    "quote": "la mise en service des 14 EPR2",
+    "statement": {
+      "title": "MEI · Tribune d’Erwan Rohou, sur le mix énergétique",
+      "url": "https://les-ecologistes-mei.org/decarboner-sans-denaturer-refonder-la-politique-energetique-francaise/",
+      "date": "2026-09-29"
+    },
+    "period": "France · programme industriel EPR2 publié par EDF en 2026",
+    "unit": "réacteurs",
+    "claimed": "14",
+    "observed": "6",
+    "reference": {
+      "title": "EDF · Document d’enregistrement universel 2025, programme nucléaire, p. 38 du PDF",
+      "url": "https://www.edf.fr/sites/groupe/files/2026-04/2026-04-02-edf-urd-2025.pdf#page=38",
+      "date": "2026-04-02"
+    },
+    "assessment": "perimetre",
+    "context": "EDF décrit un programme de trois paires à Penly, Gravelines et Bugey. Les huit réacteurs supplémentaires relèvent des études de faisabilité. Le total de 14 agrège ces deux stades. Le calendrier du premier réacteur est un objectif de mise en service, lié aux autorisations et au financement.",
+    "relatedMeasures": ["rohou-climat-nucleaire-surete"]
+  },
+  {
+    "id": "rohou-cible-eolien-terrestre-ppe3",
+    "title": "Borne haute de la cible d’éolien terrestre en 2035",
+    "speaker": "Erwan Rohou",
+    "candidate": "rohou",
+    "theme": "climat",
+    "quote": "la PPE3 en prévoit au maximum 40 GW en 2035",
+    "statement": {
+      "title": "MEI · Tribune d’Erwan Rohou, sur le mix énergétique",
+      "url": "https://les-ecologistes-mei.org/decarboner-sans-denaturer-refonder-la-politique-energetique-francaise/",
+      "date": "2026-09-29"
+    },
+    "period": "France · horizon 2035 · puissance installée éolienne terrestre",
+    "unit": "GW",
+    "claimed": "40",
+    "observed": "40",
+    "reference": {
+      "title": "Gouvernement · Troisième programmation pluriannuelle de l’énergie",
+      "url": "https://www.budget.gouv.fr/reperes/financement_transition/articles/ppe3-gouvernement",
+      "date": "2026-02-13"
+    },
+    "assessment": "comparable",
+    "context": "La cible d’éolien terrestre est de 35 à 40 GW en 2035. La programmation donne des trajectoires séparées pour l’éolien en mer et le photovoltaïque. Dans la tribune, le portefeuille de projets comprend aussi des projets autorisés ou en instruction. Pour le comparer à une cible de puissance installée, il faut isoler les projets qui entreront effectivement en service.",
+    "relatedMeasures": ["rohou-encadrer-renouvellement-eoliennes-decret"]
+  },
+  {
+    "id": "saforcada-brevets-renault-2025",
+    "title": "Demandes de brevet déposées par Renault Group à l’INPI",
+    "speaker": "David Saforcada",
+    "candidate": "saforcada",
+    "theme": "travail",
+    "quote": "le groupe a déposé 746 brevets en 2025",
+    "statement": {
+      "title": "David Saforcada · Renault : électrification, emploi et souveraineté industrielle",
+      "url": "https://www.davidsaforcada.fr/3394360_renault-electrification-emploi-et-souverainete-industrielle",
+      "date": "2026-10-03"
+    },
+    "period": "INPI · année civile 2025 · demandes de brevet par personne morale",
+    "unit": "demandes de brevet",
+    "claimed": "746",
+    "observed": "746",
+    "reference": {
+      "title": "INPI · Palmarès 2025, tableau des 50 premiers déposants, p. 4",
+      "url": "https://www.inpi.fr/inpi-block/download-document?id=21060#page=4",
+      "date": "2026-03"
+    },
+    "assessment": "comparable",
+    "context": "L’INPI classe Renault Group troisième avec 746 demandes déposées auprès de l’institut. Une demande déposée et un brevet délivré correspondent à des étapes différentes. Le classement ne compte pas les dépôts effectués uniquement auprès d’un autre office.",
+    "relatedMeasures": [
+      "saforcada-conditionner-aides-strategiques-propriete-intellectuelle"
+    ]
+  },
+  {
+    "id": "saforcada-categorie-a-france-travail-t2-2026",
+    "title": "Demandeurs d’emploi sans activité inscrits en catégorie A",
+    "speaker": "David Saforcada",
+    "candidate": "saforcada",
+    "theme": "travail",
+    "quote": "pour atteindre 3,323 millions",
+    "statement": {
+      "title": "David Saforcada · Chiffres du chômage",
+      "url": "https://www.davidsaforcada.fr/3304760_chiffres-du-chomage",
+      "date": null
+    },
+    "period": "France hors Mayotte · deuxième trimestre 2026 · moyenne CVS-CJO, catégorie A",
+    "unit": "millions de personnes",
+    "claimed": "3.323",
+    "observed": "3.323",
+    "reference": {
+      "title": "Dares et France Travail · Les inscrits au deuxième trimestre 2026",
+      "url": "https://dares.travail-emploi.gouv.fr/publication/les-inscrits-france-travail-au-2e-trimestre-2026",
+      "date": "2026-07-28"
+    },
+    "assessment": "perimetre",
+    "context": "Le nombre cité correspond à la catégorie A en moyenne trimestrielle dans la série corrigée des variations saisonnières et des jours ouvrables. Le texte le présente comme une donnée brute. L’indicateur repose sur des inscriptions administratives et ne couvre pas l’ensemble du chômage au sens du Bureau international du travail.",
+    "indicatorId": "chomage"
+  },
+  {
+    "id": "arthaud-budget-defense-plf-2027",
+    "title": "Crédits proposés pour la mission Défense en 2027",
+    "speaker": "Nathalie Arthaud",
+    "candidate": "arthaud",
+    "theme": "fiscalite",
+    "quote": "en 2027, il sera à 63 milliards",
+    "statement": {
+      "title": "Lutte ouvrière · Discours de Nathalie Arthaud au meeting du 26 septembre",
+      "url": "https://www.lutte-ouvriere.org/portail/brochures/meeting-26-septembre-2026-discours-nathalie-arthaud-197446.html",
+      "date": "2026-09-26"
+    },
+    "period": "France · projet de loi de finances 2027 · crédits de paiement hors pensions",
+    "unit": "Md€",
+    "claimed": "63",
+    "observed": "63.41",
+    "reference": {
+      "title": "Sénat · Projet de loi de finances 2027, mission Défense",
+      "url": "https://www.senat.fr/rap/l26-156-39/l26-156-394.html",
+      "date": "2026-11-19"
+    },
+    "assessment": "arrondi",
+    "context": "Le rapport du Sénat relève 63,41 Md€ de crédits de paiement proposés hors compte d’affectation spéciale Pensions et 73,15 Md€ avec ce compte. Les 63 Md€ correspondaient à un ordre de grandeur hors pensions. Les crédits inscrits au projet de loi se distinguent des dépenses exécutées.",
+    "relatedMeasures": ["arthaud-opposition-augmentation-budget-militaire"]
+  },
+  {
+    "id": "fauvergue-detention-provisoire",
+    "title": "Part de la détention provisoire dans la population détenue",
+    "speaker": "Jean-Michel Fauvergue",
+    "candidate": "fauvergue",
+    "theme": "securite",
+    "quote": "la détention provisoire, soit 30% des détenus",
+    "statement": {
+      "title": "Mesinfos · Entretien avec Jean-Michel Fauvergue (copie archivée)",
+      "url": "https://web.archive.org/web/20251210031533/https://mesinfos.fr/jean-michel-fauvergue-ancien-patron-du-raid-il-est-temps-d-etre-courageux-235565.html",
+      "date": "2025-12-09"
+    },
+    "period": "France entière · au 1er décembre 2025 · détenus classés comme prévenus",
+    "unit": "%",
+    "claimed": "30",
+    "observed": "26.8",
+    "reference": {
+      "title": "Ministère de la Justice · Statistique des établissements et personnes écrouées, tableau 5",
+      "url": "https://www.justice.gouv.fr/sites/default/files/2025-12/statistique_etablissements_personnes_ecrouees_01122025.pdf#page=9",
+      "date": "2025-12"
+    },
+    "assessment": "perimetre",
+    "context": "Le tableau recense 23 097 prévenus sur 86 229 détenus, soit 26,8 %. Il classe séparément 4 031 condamnés-prévenus. Si l’on réunit ces deux catégories, on obtient 31,5 %. Le sens retenu pour « détention provisoire » détermine la comparaison.",
+    "relatedMeasures": ["fauvergue-reformer-application-peines-probation"]
+  },
+  {
+    "id": "branco-delai-paiement-entreprises",
+    "title": "Délai de paiement des factures entre professionnels",
+    "speaker": "Les Ruches · programme de Juan Branco",
+    "candidate": "branco",
+    "theme": "travail",
+    "quote": "contre 60 jours actuellement dans le secteur privé",
+    "statement": {
+      "title": "Les Ruches · La Voie, délais de paiement, p. 32 du PDF",
+      "url": "https://ruches.org/projet-1784217879253.pdf#page=32",
+      "date": null
+    },
+    "period": "France · règles générales entre professionnels · délai sans accord spécifique",
+    "unit": "jours",
+    "claimed": "60",
+    "observed": "30",
+    "reference": {
+      "title": "Entreprendre Service Public · Délais de paiement entre professionnels",
+      "url": "https://entreprendre.service-public.gouv.fr/vosdroits/F23211",
+      "date": "2026-08-07"
+    },
+    "assessment": "perimetre",
+    "context": "Sans accord, le délai général est de 30 jours à compter de la réception des marchandises ou de l’exécution de la prestation. Un contrat peut prévoir jusqu’à 60 jours à compter de l’émission de la facture ou 45 jours fin de mois sous conditions. Certaines activités suivent des délais spécifiques.",
+    "relatedMeasures": ["branco-voie-delai-facture-trente-jours"]
+  },
+  {
+    "id": "polony-ajpa-2026-montant",
+    "title": "Allocation journalière du proche aidant à taux plein",
+    "speaker": "Programme de Natacha Polony",
+    "candidate": "polony",
+    "theme": "social",
+    "quote": "66,64 € par jour",
+    "statement": {
+      "title": "Natacha Polony · Plan Handicap, version 4, proches aidants",
+      "url": "https://www.npolony.fr/projet/handicap",
+      "date": "2026-12-01"
+    },
+    "period": "France hors Mayotte · 2026 · allocation journalière du proche aidant, journée entière",
+    "unit": "€/jour",
+    "claimed": "66.64",
+    "observed": "66.64",
+    "reference": {
+      "title": "Service Public · Congé de proche aidant, indemnisation",
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16920",
+      "date": "2026-06-15"
+    },
+    "assessment": "comparable",
+    "context": "Le barème général est de 66,64 € par journée entière et de 33,32 € par demi-journée. À Mayotte, les montants sont de 58,31 € et 29,20 €. L’allocation est limitée à 22 jours par mois, 66 jours par personne aidée et 264 jours sur la carrière. Le congé indemnisé envisagé dans le programme est une proposition distincte dont le barème n’est pas publié.",
+    "relatedMeasures": ["polony-handicap-conge-indemnise-16-semaines"]
+  },
+  {
+    "id": "becht-deficit-etat-2025",
+    "title": "Déficit de l’État et déficit de l’ensemble des administrations publiques",
+    "speaker": "Olivier Becht · Refonder ou périr",
+    "candidate": "becht",
+    "theme": "fiscalite",
+    "quote": "Le déficit de l’État est passé de 1,8 % du PIB en 2000 à 5,4 % en 2025",
+    "statement": {
+      "title": "Olivier Becht · Refonder ou périr, Déclin de nos finances publiques",
+      "url": "https://becht2027.fr/chapitre/partie-2/",
+      "date": null
+    },
+    "period": "France · 2025 · État seul en comptabilité nationale",
+    "unit": "% du PIB",
+    "claimed": "5.4",
+    "observed": "4.28",
+    "reference": {
+      "title": "Insee · Comptes des administrations publiques en 2025, édition de mai",
+      "url": "https://www.insee.fr/fr/statistiques/8997691",
+      "date": "2026-05-29"
+    },
+    "assessment": "perimetre",
+    "context": "Le besoin de financement de l’État atteint 128,1 Md€ dans cette édition, soit 4,28 % du PIB nominal de 2 991,1 Md€. Le déficit de l’ensemble des administrations publiques atteint 152,5 Md€, soit 5,1 % du PIB. Le compte de l’État en comptabilité nationale diffère aussi du résultat d’exécution budgétaire.",
+    "indicatorId": "solde-public",
+    "relatedTools": ["solde-public"]
+  },
+  {
+    "id": "philippot-enveloppe-pac-france-2023-2027",
+    "title": "Enveloppe européenne de la PAC pour la France",
+    "speaker": "Florian Philippot",
+    "candidate": "philippot",
+    "theme": "europe",
+    "quote": "les 9 milliards qui vont à la PAC aujourd’hui",
+    "statement": {
+      "title": "Les Patriotes · Intervention de Florian Philippot sur l’agriculture, cinquième point",
+      "url": "https://www.youtube.com/watch?v=y2iFxMvjOCQ",
+      "date": "2026-12-02"
+    },
+    "period": "France · programmation PAC 2023–2027 · crédits européens annuels",
+    "unit": "Md€",
+    "claimed": "9",
+    "observed": "9.4",
+    "reference": {
+      "title": "Ministère de l’Agriculture · Le soutien aux exploitations et aux filières",
+      "url": "https://agriculture.gouv.fr/le-soutien-aux-exploitations-et-aux-filieres",
+      "date": null
+    },
+    "assessment": "arrondi",
+    "context": "Le ministère présente un budget annuel européen de 9,4 Md€ pour la France, dont 9,1 Md€ pour le plan stratégique national. Ce sont des enveloppes de programmation. Le montant des versements dépend de l’exécution. Le maintien de cette enveloppe après une sortie de l’Union européenne relève de la proposition du candidat.",
+    "relatedMeasures": [
+      "philippot-social-agriculture",
+      "philippot-privilegier-produits-francais-cantines"
+    ]
   }
 ]

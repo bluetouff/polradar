@@ -1,10 +1,21 @@
 import { z } from 'astro/zod';
+import { everydayTools } from './everyday-tools.mjs';
+
 import {
   civilDateInParis,
   dateSchema,
   idSchema,
   publicUrlSchema,
 } from './schema.mjs';
+
+export const economicStatementTools = [
+  ...everydayTools,
+  {
+    id: 'solde-public',
+    title: 'Simulateur des finances publiques',
+    href: '/economie/simulateur-budgetaire/',
+  },
+];
 
 export const economyGroups = {
   prix: { label: 'Prix', icon: 'euro' },
@@ -99,6 +110,14 @@ export const statementsSchema = z
         'Md€',
         'millions de personnes',
         'logements',
+        'bâtiments',
+        'jours',
+        'opérations',
+        'GW',
+        '€/jour',
+        'demandes de brevet',
+        'exploitations',
+        'réacteurs',
         'par retraité',
       ]),
       claimed: decimal,
@@ -107,11 +126,13 @@ export const statementsSchema = z
       assessment: z.enum(['comparable', 'revision', 'perimetre', 'arrondi']),
       context: text,
       priorReference: source.optional(),
+      relatedMeasures: z.array(idSchema).min(1).max(5).optional(),
+      relatedTools: z.array(idSchema).min(1).max(5).optional(),
       indicatorId: idSchema.optional(),
     }),
   )
   .min(1)
-  .max(50);
+  .max(120);
 
 export function validateEconomy(
   config,

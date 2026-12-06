@@ -2,8 +2,13 @@
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import { statements } from '../../lib/economy-data';
-import { printedNumber } from '../../lib/economy.mjs';
-import { formatDate } from '../../lib/data';
+import { economicStatementTools, printedNumber } from '../../lib/economy.mjs';
+import {
+  candidateById,
+  formatDate,
+  measureById,
+  themeById,
+} from '../../lib/data';
 import '../../styles/economy.css';
 
 const publicationDate = (date: string) =>
@@ -136,6 +141,22 @@ const cases = [...statements].sort((a, b) =>
             {row.indicatorId && (
               <a href={`/economie/${row.indicatorId}/`}>Série complète ↗</a>
             )}
+            {row.candidate && (
+              <a href={`/candidats/${row.candidate}/`}>
+                {candidateById(row.candidate).name}
+              </a>
+            )}
+            {row.theme && (
+              <a href={`/themes/${row.theme}/`}>{themeById(row.theme).label}</a>
+            )}
+            {row.relatedMeasures?.map((id) => (
+              <a href={`/mesures/${id}/`}>{measureById(id).title}</a>
+            ))}
+            {economicStatementTools
+              .filter(({ id }) => row.relatedTools?.includes(id))
+              .map(({ href, title }) => (
+                <a href={href}>{title}</a>
+              ))}
           </footer>
         </article>
       ))}

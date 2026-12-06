@@ -4,6 +4,8 @@ import Base from '../../layouts/Base.astro';
 import MeasureCard from '../../components/MeasureCard.astro';
 import FollowButton from '../../components/FollowButton.astro';
 import SourceLinks from '../../components/SourceLinks.astro';
+import EconomicStatementLinks from '../../components/EconomicStatementLinks.astro';
+import { statements } from '../../lib/economy-data';
 import CandidatePortrait from '../../components/CandidatePortrait.astro';
 import { campaignBriefs } from '../../lib/briefs';
 import CandidateActivity from '../../components/CandidateActivity.astro';
@@ -388,6 +390,9 @@ const candidateQuestions = questions.filter(
           </ul>
         </section>
       )}
+      <EconomicStatementLinks
+        rows={statements.filter((row) => row.candidate === candidate.id)}
+      />
       <CandidateActivity candidate={candidate} />
       <p>
         <a href="/radar/#series">Variations de sondages dans Le Radar</a>
