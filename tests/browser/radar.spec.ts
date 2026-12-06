@@ -26,7 +26,11 @@ test('le Radar affiche deux lignes lisibles à 390 × 844 et reste utilisable au
       bottom: row.getBoundingClientRect().bottom,
       label: row.querySelector('th')?.textContent?.trim(),
       font: parseFloat(getComputedStyle(row.querySelector('th')!).fontSize),
-      marks: row.querySelectorAll('svg .radar-dot-a, svg .radar-dot-b').length,
+      marks: Array.from(row.querySelectorAll('meter'), (meter) => ({
+        value: meter.value,
+        width: meter.getBoundingClientRect().width,
+        max: meter.max,
+      })),
     })),
   );
   expect(mobile).toHaveLength(2);
@@ -34,7 +38,12 @@ test('le Radar affiche deux lignes lisibles à 390 × 844 et reste utilisable au
     expect(row.bottom).toBeLessThan(786);
     expect(row.label).toBeTruthy();
     expect(row.font).toBeGreaterThanOrEqual(15);
-    expect(row.marks).toBe(2);
+    expect(row.marks).toHaveLength(2);
+    expect(
+      row.marks.every(
+        (mark) => mark.width > 30 && mark.value >= 0 && mark.value <= mark.max,
+      ),
+    ).toBe(true);
   }
   const survey = page.getByLabel('Enquête', { exact: true });
   const pair = page.getByLabel('Paire A/B');
@@ -165,6 +174,19 @@ test('les séries et la frise conservent leurs observations, dates et sources', 
   );
   await expect(page.locator('article#evenement-' + event.id)).toBeVisible();
   await expect(page.locator('[data-chron-relation]')).not.toBeEmpty();
+  const plot = page.locator('.radar-timeline-plot');
+  const marker = plot.locator('[data-chron-position="event"]');
+  await expect(plot).toBeVisible();
+  await expect(marker).not.toHaveAttribute('visibility', 'hidden');
+  await expect(plot.locator('[data-chron-position="guide"]')).toHaveAttribute(
+    'x1',
+    (await marker.getAttribute('x1'))!,
+  );
+  await eventControl.selectOption('');
+  await expect(marker).toHaveAttribute('visibility', 'hidden');
+  await expect(page.locator('[data-chron-label="event"]')).toHaveText('Aucun');
+  await page.goBack();
+  await expect(eventControl).toHaveValue('evenement-' + event.id);
   await page.reload();
   await expect(survey).toHaveValue('terrain-' + terrain.id);
   await expect(eventControl).toHaveValue('evenement-' + event.id);

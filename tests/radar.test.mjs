@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import polls from '../src/data/polls.json' with { type: 'json' };
 import protocols from '../src/data/radar-protocols.json' with { type: 'json' };
+import { chronologyFrame } from '../src/lib/radar/graphics.mjs';
 import {
   analysedPolls,
   distribution,
@@ -563,4 +564,27 @@ test('Une révision de série économique reste attachée à son édition et un 
     () => archiveRegister(after, [withdrawal, withdrawal]),
     /dupliqué/,
   );
+});
+
+test('la frise concentre son échelle sur les dates choisies et respecte les jours communs', () => {
+  const terrain = {
+    start: '2026-11-27',
+    end: '2026-11-30',
+    published: '2026-12-01',
+  };
+  const last = chronologyFrame(terrain, { date: terrain.end });
+  assert.equal(last.event, last.finish);
+  assert.equal(last.relation, 'Dernier jour du terrain');
+  assert.equal(last.from, '2026-11-26');
+  assert.equal(last.until, '2026-12-02');
+  const sameDay = chronologyFrame(terrain, { date: terrain.published });
+  assert.equal(sameDay.event, sameDay.publication);
+  assert.equal(sameDay.relation, 'Jour de la publication');
+  const earlier = chronologyFrame(terrain, { date: '2026-11-10' });
+  assert.ok(earlier.event < earlier.begin);
+  assert.equal(earlier.from, '2026-11-09');
+  const later = chronologyFrame(terrain, { date: '2026-12-03' });
+  assert.ok(later.event > later.publication);
+  assert.equal(later.relation, 'Après la publication');
+  assert.equal(chronologyFrame(terrain).event, null);
 });

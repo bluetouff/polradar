@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
 import RadarSeries from '../../components/RadarSeries.astro';
 import RadarPairs from '../../components/RadarPairs.astro';
 import RadarChronology from '../../components/RadarChronology.astro';
@@ -10,6 +11,26 @@ import { radarCitation } from '../../lib/radar/publication';
 import '../../styles/radar.css';
 
 const n = new Intl.NumberFormat('fr-FR');
+const paths = [
+  {
+    id: 'hypotheses',
+    icon: 'exchange',
+    label: 'Comparer',
+    detail: 'Deux hypothèses, une même enquête',
+  },
+  {
+    id: 'series',
+    icon: 'sondages',
+    label: 'Suivre',
+    detail: 'Une candidature dans le temps',
+  },
+  {
+    id: 'chronologie',
+    icon: 'clock',
+    label: 'Situer',
+    detail: 'Le terrain et les événements',
+  },
+];
 const changes = edition.changes;
 const previous = radarCore.archives.find(
   (row) => row.id === edition.previousEdition,
@@ -31,17 +52,24 @@ const previous = radarCore.archives.find(
   <div class="radar">
     <header class="radar-intro">
       <h1>Le Radar</h1>
-      <p>Sondages et chronologie de campagne</p>
       <p class="radar-cutoff">
-        Au <time datetime={asOf}>{formatDate(asOf)}</time>, fin de journée à
-        Paris
+        Au <time datetime={asOf}>{formatDate(asOf)}</time>
       </p>
+      <p class="radar-lead">Que change une hypothèse de sondage ?</p>
+      <nav class="radar-paths" aria-label="Parcours du Radar">
+        {paths.map(({ id, icon, label, detail }) => (
+          <a href={'#' + id}>
+            <span class="radar-path-icon" aria-hidden="true">
+              <Icon name={icon} />
+            </span>
+            <span>
+              <strong>{label}</strong>
+              <small>{detail}</small>
+            </span>
+          </a>
+        ))}
+      </nav>
     </header>
-    <nav class="radar-paths" aria-label="Parcours du Radar">
-      <a href="#hypotheses">Comparer</a>
-      <a href="#series">Suivre</a>
-      <a href="#chronologie">Situer</a>
-    </nav>
     <RadarPairs />
     <RadarSeries />
     <RadarChronology />
