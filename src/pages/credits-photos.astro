@@ -4,7 +4,10 @@ import PagedResults from '../components/PagedResults.astro';
 import Base from '../layouts/Base.astro';
 import { candidates } from '../lib/data';
 import { portraits, portraitFor } from '../lib/portraits';
-import { portraitPermissions } from '../lib/portrait-schema.mjs';
+import {
+  portraitForShare,
+  portraitPermissions,
+} from '../lib/portrait-schema.mjs';
 import { portraitLinks } from '../lib/portrait-links.mjs';
 import '../styles/candidates.css';
 ---
@@ -46,6 +49,7 @@ import '../styles/candidates.css';
           (row) => row.id === credit.candidate,
         )!;
         const portrait = portraitFor(candidate.id)!;
+        const share = portraitForShare(credit);
         const publication = portraitLinks[candidate.id];
         const permission = portraitPermissions.find(
           (item) => item.candidate === candidate.id,
@@ -80,6 +84,15 @@ import '../styles/candidates.css';
                 {credit.author}
                 {credit.year && ` · ${credit.year}`}
               </p>
+              {share?.shareAlike && share.licenseUrl && (
+                <p>
+                  Aperçu de partage sous{' '}
+                  <a href={share.licenseUrl} rel="license">
+                    {share.license}
+                  </a>
+                  .
+                </p>
+              )}
               {permission && <p>{permission.note}</p>}
               {publication?.contactNote && <p>{publication.contactNote}</p>}
               <p>

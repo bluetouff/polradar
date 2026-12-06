@@ -5,6 +5,7 @@ import { divergenceGroups } from './divergences.mjs';
 import { householdSimulators } from './household-simulators.mjs';
 import { digitalMeasureIds } from './digital-topics.mjs';
 import { briefIllustrationFor } from './brief-illustrations.mjs';
+import { parsePortraits, portraitForShare } from './portrait-schema.mjs';
 import { economyUnitLabel, labelPeriod } from './economy.mjs';
 import {
   electricityComparison,
@@ -103,15 +104,11 @@ const seriesById = new Map(
   read('economy').series.map((series) => [series.id, series.observations]),
 );
 const portraitById = new Map(
-  read('portraits').map((portrait) => [portrait.candidate, portrait]),
+  parsePortraits(read('portraits'), people).map((portrait) => [
+    portrait.candidate,
+    portrait,
+  ]),
 );
-// Share cards recolor portraits and can circulate outside Polradar.
-const shareablePortraits = new Set([
-  'CC0',
-  'CC BY 2.0',
-  'CC BY 3.0',
-  'CC BY 4.0',
-]);
 const statements = read('economic-statements');
 const publicAccounts = read('budget');
 const generation1969 = retirement.cohorts.find(
@@ -1103,8 +1100,7 @@ const defs = [
   ],
 ];
 const candidateImages = people.map((candidate) => {
-  const portrait = portraitById.get(candidate.id);
-  const photo = shareablePortraits.has(portrait?.license) ? portrait : null;
+  const photo = portraitForShare(portraitById.get(candidate.id));
   return [
     'candidat-' + candidate.id,
     '/candidats/' + candidate.id + '/',
@@ -1153,10 +1149,15 @@ export const socialImages = [...defs, ...candidateImages, ...economyImages].map(
           : graphic,
       design: editorial ? 'editorial' : 'atlas',
     };
+    const version = editorial
+      ? ''
+      : graphic.kind === 'portrait' && graphic.photo
+        ? '?v=atlas-portraits'
+        : '?v=atlas';
     return {
       ...spec,
       file: `${id}.png`,
-      url: `/og/${id}.png${editorial ? '' : '?v=atlas'}`,
+      url: `/og/${id}.png${version}`,
       alt:
         id === 'mesures'
           ? 'Mesures et orientations. Répartition des fiches par thème dans le corpus Polradar.'

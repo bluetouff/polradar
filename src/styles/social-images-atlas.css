@@ -171,6 +171,10 @@ h1.long {
   text-align: right;
 }
 
+.atlas-credit span {
+  display: block;
+}
+
 .atlas-fact {
   flex: 0 0 40%;
   min-width: 0;
@@ -285,6 +289,18 @@ h1.long {
   mix-blend-mode: luminosity;
 }
 
+.atlas-art.atlas-portrait-original {
+  inset: 122px 72px auto auto;
+  z-index: 1;
+  width: 455px;
+  height: 384px;
+  object-fit: contain;
+  object-position: center;
+  mask-image: none;
+  filter: none;
+  mix-blend-mode: normal;
+}
+
 .atlas-portrait-veil {
   background: linear-gradient(
     0deg,
@@ -295,8 +311,16 @@ h1.long {
   );
 }
 
+.atlas-portrait > main {
+  bottom: 138px;
+}
+
 .atlas-portrait .atlas-intro {
   width: 54%;
+}
+
+.atlas-portrait .atlas-credit {
+  max-width: 60%;
 }
 
 .atlas-portrait .atlas-radar {
