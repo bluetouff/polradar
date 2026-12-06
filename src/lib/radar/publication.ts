@@ -122,6 +122,7 @@ export const radarEntries = {
           source: evidence.notice.url,
         }),
       ),
+      events: radarCore.chronology.events,
       export: '/api/radar/v1.json',
     },
     {
@@ -158,7 +159,7 @@ export const radarEntries = {
             status: 'disponible',
             url: url(priorities.id),
             range: priorities.range,
-            survey: priorities.survey,
+            survey: { ...priorities.survey, published: priorities.date },
             topics: priorities.topics.map(
               ({ id, label, count, sources: documents }) => ({
                 id,
@@ -227,7 +228,21 @@ export const radarCitation = (
   `Polradar, « ${title} », données au ${cutoff}, méthode ${method}, révision ${revision ?? 'locale'}. https://polradar.fr${href}`;
 
 export function editionFeed() {
-  const elements = radarCore.archives.map(
+  const current =
+    sourceCommit && !radarCore.archives.some(({ id }) => id === sourceCommit)
+      ? [
+          {
+            id: sourceCommit,
+            title: 'Édition arrêtée au ' + asOf,
+            url: '/radar/',
+            asOf,
+            publishedAt: null,
+            observedAt: null,
+            withdrawal: undefined,
+          },
+        ]
+      : [];
+  const elements = [...current, ...radarCore.archives].map(
     (row) =>
       '<item><title>' +
       escapeXml(row.title) +
@@ -235,20 +250,27 @@ export function editionFeed() {
       escapeXml(row.url) +
       '</link><guid isPermaLink="false">polradar:radar:' +
       row.id +
-      '</guid><pubDate>' +
-      new Date(row.publishedAt ?? row.observedAt).toUTCString() +
-      '</pubDate><description>' +
+      '</guid>' +
+      (row.publishedAt || row.observedAt
+        ? '<pubDate>' +
+          new Date((row.publishedAt ?? row.observedAt)!).toUTCString() +
+          '</pubDate>'
+        : '') +
+      '<description>' +
       escapeXml(
         row.withdrawal
           ? 'Édition retirée. ' + row.withdrawal.reason
-          : 'Édition vérifiée en ligne le ' + row.observedAt,
+          : row.observedAt
+            ? 'Édition vérifiée en ligne le ' + row.observedAt
+            : 'Édition disponible avec le site qui sert ce flux · données arrêtées au ' +
+              row.asOf,
       ) +
       '.</description></item>',
   );
   return (
     '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel>' +
     '<title>Les éditions du Radar · Polradar</title><link>https://polradar.fr/radar/editions/</link>' +
-    '<description>Les éditions du Radar dont la publication a été vérifiée.</description>' +
+    '<description>L’édition du Radar disponible sur le site et les éditions dont la publication a été vérifiée.</description>' +
     elements.join('') +
     '</channel></rss>'
   );

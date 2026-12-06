@@ -1,11 +1,19 @@
 import type { studioPublication } from '../lib/studio';
+import { studioRadarCards } from '../lib/studio-radar-card';
 import type { PollArchiveData } from '../lib/studio-poll-archive';
 import { csvValue } from '../lib/features.mjs';
 import { isPublicSourceUrl } from '../lib/source-url.mjs';
 import { escapeHtml } from '../lib/escape-html.mjs';
 type Publication = Pick<
   ReturnType<typeof studioPublication>,
-  'id' | 'graphic' | 'rights' | 'edition' | 'pageUrl' | 'columns' | 'rows'
+  | 'id'
+  | 'graphic'
+  | 'rights'
+  | 'edition'
+  | 'pageUrl'
+  | 'columns'
+  | 'rows'
+  | 'radarComparison'
 > & { liveUrl?: string };
 const node = <T extends HTMLElement>(id: string) =>
   document.getElementById('studio-' + id) as T;
@@ -14,6 +22,7 @@ const family = input('family'),
   item = input('item'),
   shape = input('shape'),
   width = input('width'),
+  card = input('card'),
   mode = input('mode'),
   caption = node<HTMLInputElement>('caption');
 const site = new URL(document.getElementById('studio')!.dataset.site!).origin;
@@ -54,9 +63,32 @@ for (const set of sets)
 let selection: Publication | undefined;
 let pollArchiveData: PollArchiveData | undefined;
 let currentRequest: AbortController | undefined;
-let currentSvg = '',
-  currentImage = '';
-let publishedCode = '';
+type RenderedChart = {
+  svg: string;
+  image: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: boolean;
+  card: { index: number; count: number } | null;
+  code: string;
+};
+let current: RenderedChart | undefined;
+const zoom = node<HTMLDialogElement>('zoom');
+const exportButtons = [
+  ...node('formats').querySelectorAll<HTMLButtonElement>('[data-format]'),
+];
+const copyButton = node<HTMLButtonElement>('copy');
+
+function invalidateOutput() {
+  current = undefined;
+  copyButton.disabled = true;
+  for (const button of exportButtons) button.disabled = true;
+  node<HTMLTextAreaElement>('code').value = '';
+  node<HTMLButtonElement>('zoom-open').disabled = true;
+  node('proof').setAttribute('aria-busy', 'true');
+  if (zoom.open) zoom.close();
+}
 function feedback(text: string) {
   node('status').textContent = text;
 }
@@ -136,14 +168,15 @@ function dimensions(data: Publication) {
 }
 function figure(
   data: Publication,
+  layout: Pick<RenderedChart, 'width' | 'height' | 'alt' | 'caption'>,
   image: string,
   live: boolean,
   standalone = false,
 ) {
-  const [w, h] = dimensions(data);
+  const { width: w, height: h } = layout;
   const alt = live
     ? 'Graphique actualisé de Polradar. La source et la méthode figurent dans le dossier.'
-    : data.graphic.alt;
+    : layout.alt;
   const ref = live
     ? new URL('/studio/#' + data.id, data.pageUrl).href
     : data.pageUrl;
@@ -168,7 +201,7 @@ function figure(
     'Graphique Polradar (bluetouff) · <a rel="noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a rel="noreferrer" href="https://polradar.fr/licences/">Conditions de la base et des sources</a>';
   const description =
     '<figcaption>' +
-    (caption.checked ? links.join(' · ') + '<br>' : '') +
+    (layout.caption ? links.join(' · ') + '<br>' : '') +
     credits +
     '</figcaption>';
   return (
@@ -198,9 +231,32 @@ async function refresh() {
   const ticket = ++rendering;
   const data = selection;
   if (!data) return;
-  const [w, h] = dimensions(data);
+  invalidateOutput();
+  const cards = data.radarComparison
+    ? studioRadarCards(data.radarComparison, shape.value)
+    : [];
+  const count = cards.length;
+  const index = Math.min(
+    Math.max(0, Number(card.value)),
+    Math.max(0, count - 1),
+  );
+  const composition = cards[index];
   const { svg: sourceSvg, ...graphic } = data.graphic;
-  const xml = new DOMParser().parseFromString(sourceSvg, 'image/svg+xml');
+  const w = Number(width.value);
+  const h = composition
+    ? Math.round((w * composition.height) / composition.width)
+    : dimensions(data)[1];
+  const layout = {
+    width: w,
+    height: h,
+    alt: composition?.alt ?? graphic.alt,
+    caption: caption.checked,
+    card: composition ? { index: index + 1, count } : null,
+  };
+  const xml = new DOMParser().parseFromString(
+    composition?.svg ?? sourceSvg,
+    'image/svg+xml',
+  );
   const root = xml.documentElement;
   // Serialize passive SVG primitives from the site's renderer.
   const primitives = new Set([
@@ -246,7 +302,8 @@ async function refresh() {
     id: data.id,
     edition: data.edition,
     pageUrl: data.pageUrl,
-    graphic,
+    graphic: { ...graphic, width: w, height: h, alt: layout.alt },
+    carte: layout.card,
     rights: data.rights,
     columns: data.columns,
     rows: data.rows,
@@ -254,22 +311,62 @@ async function refresh() {
   root.append(metadata);
   const svg = new XMLSerializer().serializeToString(root);
   const image = await dataUri(new Blob([svg], { type: 'image/svg+xml' }));
+  const bitmap = new Image();
+  bitmap.src = image;
+  await bitmap.decode();
   if (ticket !== rendering || selection !== data) return;
-  currentSvg = svg;
-  currentImage = image;
+  const liveUrl =
+    mode.value === 'actualisee' && !data.radarComparison
+      ? data.liveUrl
+      : undefined;
+  const code = figure(data, layout, liveUrl ?? image, liveUrl !== undefined);
+  current = { ...layout, svg, image, code };
   const preview = node<HTMLImageElement>('img');
   preview.src = image;
   preview.width = w;
   preview.height = h;
-  preview.alt = data.graphic.alt;
-  const liveUrl = mode.value === 'actualisee' ? data.liveUrl : undefined;
-  publishedCode = figure(data, liveUrl ?? image, liveUrl !== undefined);
-  node<HTMLTextAreaElement>('code').value = publishedCode;
-  node('mode-note').textContent = liveUrl
-    ? 'Le code charge la série à une adresse stable. Les données et la date évoluent avec les publications. Les fichiers téléchargés correspondent à l’aperçu.'
-    : 'Le code et les fichiers SVG et HTML autonomes intègrent le graphique, ses données et ses références. Le graphique reste identique et s’affiche hors connexion.';
+  preview.alt = layout.alt;
+  node<HTMLTextAreaElement>('code').value = code;
+  node('mode-note').textContent = data.radarComparison
+    ? 'Le code autonome conserve le format et la carte affichés. L’intégration actualisée est indisponible pour ces cartes.'
+    : liveUrl
+      ? 'Le code charge la série à une adresse stable. Les données et la date évoluent avec les publications. Les fichiers téléchargés correspondent à l’aperçu.'
+      : 'Le code et les fichiers SVG et HTML autonomes intègrent le graphique, ses données et ses références. Le graphique reste identique et s’affiche hors connexion.';
+  if (card.options.length !== count) {
+    card.replaceChildren(
+      ...cards.map((_, i) => {
+        const option = element('option', `Carte ${i + 1} sur ${count}`);
+        option.value = String(i);
+        return option;
+      }),
+    );
+  }
+  card.value = String(index);
+  node('card-controls').hidden = count < 2;
+  const cardLabel = layout.card
+    ? `la carte ${layout.card.index} sur ${count}`
+    : '';
+  node('download-title').textContent = cardLabel
+    ? 'Télécharger ' + cardLabel
+    : 'Télécharger l’édition';
+  for (const button of exportButtons) {
+    button.disabled = false;
+    const label = button.textContent!.trim();
+    if (cardLabel) {
+      button.setAttribute(
+        'aria-label',
+        button.dataset.format === 'csv'
+          ? 'CSV de la comparaison complète'
+          : label + ' de ' + cardLabel,
+      );
+    } else button.removeAttribute('aria-label');
+  }
   node('formats').hidden = false;
-  node('copy').removeAttribute('disabled');
+  node('enlarge').hidden = false;
+  node<HTMLButtonElement>('zoom-open').disabled = false;
+  copyButton.disabled = false;
+  node('proof').removeAttribute('aria-busy');
+  feedback('');
 }
 function renderSelection(data: Publication) {
   node('proof').hidden = false;
@@ -300,6 +397,8 @@ function renderSelection(data: Publication) {
     archiveLink.textContent = archive
       ? 'Ouvrir le SVG archivé'
       : 'Ouvrir le SVG figé de cette édition';
+    if (data.radarComparison)
+      archiveLink.textContent += ' · comparaison complète';
   }
   archiveLink.hidden = !archive && !edition;
   node('archive-note').textContent = archive
@@ -370,7 +469,8 @@ async function select(id: string) {
     safeLinks(data);
     if (request.signal.aborted) return;
     selection = data;
-    liveOption.disabled = data.liveUrl === undefined;
+    liveOption.disabled =
+      data.liveUrl === undefined || Boolean(data.radarComparison);
     if (liveOption.disabled) mode.value = 'figee';
     await refresh();
     if (request.signal.aborted) return;
@@ -379,6 +479,7 @@ async function select(id: string) {
   } catch (e) {
     if (!request.signal.aborted) {
       selection = undefined;
+      node('proof').removeAttribute('aria-busy');
       node('proof').hidden = true;
       node('prompt').hidden = false;
       feedback(
@@ -401,11 +502,10 @@ function clearSelection() {
   currentRequest?.abort();
   selection = undefined;
   rendering++;
-  currentSvg = '';
-  currentImage = '';
-  publishedCode = '';
-  node<HTMLTextAreaElement>('code').value = '';
-  node('copy').setAttribute('disabled', '');
+  invalidateOutput();
+  card.replaceChildren();
+  node('card-controls').hidden = true;
+  node('enlarge').hidden = true;
   node('formats').hidden = true;
   node('archive-note').textContent = '';
   const archiveLink = node<HTMLAnchorElement>('archive-link');
@@ -466,21 +566,37 @@ family.addEventListener('change', () => {
 institute.addEventListener('change', chooseFamily);
 item.addEventListener('change', () => navigate(item.value));
 window.addEventListener('hashchange', openHash);
-for (const control of [shape, width, mode, caption])
+for (const control of [card, shape, width, mode, caption])
   control.addEventListener('change', () => {
-    void refresh().catch(() =>
-      feedback('Cette édition ne peut pas être exportée.'),
-    );
+    if (!selection) return;
+    if (control === shape) card.value = '0';
+    feedback('Mise à jour de l’aperçu…');
+    const operation = refresh();
+    const ticket = rendering;
+    void operation.catch(() => {
+      if (ticket !== rendering) return;
+      node('proof').removeAttribute('aria-busy');
+      feedback('Cette édition ne peut pas être exportée.');
+    });
   });
-node('copy').addEventListener('click', async () => {
-  if (!publishedCode) return;
+copyButton.addEventListener('click', async () => {
+  const rendered = current;
+  if (!rendered) return;
   try {
-    await navigator.clipboard.writeText(publishedCode);
-    feedback('Code copié.');
+    await navigator.clipboard.writeText(rendered.code);
+    if (current === rendered) feedback('Code copié.');
   } catch {
+    if (current !== rendered) return;
     node<HTMLTextAreaElement>('code').select();
     feedback('Code sélectionné. Utilisez la commande Copier du navigateur.');
   }
+});
+node('zoom-open').addEventListener('click', () => {
+  if (!current) return;
+  const zoomImage = node<HTMLImageElement>('zoom-image');
+  zoomImage.src = current.image;
+  zoomImage.alt = current.alt;
+  zoom.showModal();
 });
 function save(blob: Blob, suffix: string, id: string) {
   const url = URL.createObjectURL(blob);
@@ -509,11 +625,18 @@ function csv(data: Publication) {
 }
 async function download(format: string) {
   const data = selection;
-  if (!data || !currentImage) return;
-  const slug = data.id + '-' + data.edition.slice(0, 12);
-  const image = currentImage;
+  const rendered = current;
+  if (!data || !rendered) return;
+  const slug =
+    data.id +
+    '-' +
+    data.edition.slice(0, 12) +
+    (rendered.card && format !== 'csv'
+      ? '-' + shape.value + '-carte-' + rendered.card.index
+      : '');
+  const image = rendered.image;
   if (format === 'svg')
-    save(new Blob([currentSvg], { type: 'image/svg+xml' }), 'svg', slug);
+    save(new Blob([rendered.svg], { type: 'image/svg+xml' }), 'svg', slug);
   if (format === 'csv')
     save(
       new Blob([csv(data)], { type: 'text/csv;charset=utf-8' }),
@@ -537,8 +660,9 @@ async function download(format: string) {
       '</title><style>' +
       css +
       '</style></head><body>' +
-      figure(data, image, false, true) +
+      figure(data, rendered, image, false, true) +
       '</body></html>';
+    if (current !== rendered) return;
     save(new Blob([html], { type: 'text/html;charset=utf-8' }), 'html', slug);
   }
   if (format === 'png') {
@@ -557,13 +681,26 @@ async function download(format: string) {
         'image/png',
       ),
     );
+    if (current !== rendered) return;
     save(png, 'png', slug);
   }
   feedback('Fichier ' + format.toUpperCase() + ' prêt.');
 }
-for (const btn of node('formats').querySelectorAll<HTMLButtonElement>(
-  '[data-format]',
-))
+const zoomScroll = zoom.querySelector<HTMLElement>('.studio-zoom-scroll')!;
+zoomScroll.addEventListener('keydown', (event) => {
+  if (
+    event.altKey ||
+    event.ctrlKey ||
+    event.metaKey ||
+    zoomScroll.scrollWidth <= zoomScroll.clientWidth
+  )
+    return;
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    zoomScroll.scrollBy(event.key === 'ArrowLeft' ? -40 : 40, 0);
+  }
+});
+for (const btn of exportButtons)
   btn.addEventListener(
     'click',
     () =>

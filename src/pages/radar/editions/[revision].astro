@@ -14,6 +14,7 @@ export function getStaticPaths() {
 }
 const { row } = Astro.props;
 const n = new Intl.NumberFormat('fr-FR');
+const survey = row.preview?.priorities;
 ---
 
 <Base
@@ -27,6 +28,11 @@ const n = new Intl.NumberFormat('fr-FR');
       Archive du Radar · méthode {row.methodVersion} · vérification en ligne le{' '}
       {formatTimestamp(row.observedAt)}
     </p>
+    {row.preview?.reviewedThrough && (
+      <p>
+        Rapprochements relus jusqu’au {formatDate(row.preview.reviewedThrough)}.
+      </p>
+    )}
     {!row.withdrawal && (
       <dl>
         <div>
@@ -115,6 +121,47 @@ const n = new Intl.NumberFormat('fr-FR');
         )}
       </section>
     </div>
+  )}
+  {survey && (
+    <section>
+      <h2>Priorités déclarées dans cette édition</h2>
+      <p>
+        {survey.institute} pour {survey.commissioner} · {survey.base}
+      </p>
+      <p>
+        {survey.question} · {n.format(survey.optionsAllowed)} choix permis.
+      </p>
+      <table>
+        <caption>Réponses de l’enquête conservées dans le JSON figé</caption>
+        <thead>
+          <tr>
+            <th scope="col">Réponse</th>
+            <th scope="col">Part</th>
+          </tr>
+        </thead>
+        <tbody>
+          {survey.options.map(({ label, percentage }) => (
+            <tr>
+              <th scope="row">{label}</th>
+              <td>
+                {percentage === null
+                  ? 'Non publiée'
+                  : n.format(percentage) + ' %'}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p>
+        <a href={survey.source} rel="noreferrer">
+          Rapport de l’institut
+        </a>{' '}
+        ·{' '}
+        <a href={survey.notice} rel="noreferrer">
+          Notice de la Commission des sondages
+        </a>
+      </p>
+    </section>
   )}
   {row.data && (
     <p>

@@ -1,8 +1,10 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { mkdir, rename, rm, writeFile } from 'node:fs/promises';
 import {
+  archiveData,
   editionRegister,
   historyIndex,
+  projectArchive,
   revisionSchema,
   verifiedEdition,
 } from '../src/lib/radar/history.mjs';
@@ -14,6 +16,26 @@ const index = 'api/radar/archives.json';
 const dataset = 'api/radar/v1.json';
 const fingerprint = (bytes) => createHash('sha256').update(bytes).digest('hex');
 
+async function boundedBody(response, max, types, label) {
+  if (
+    !response.ok ||
+    !response.body ||
+    !types.includes(
+      response.headers.get('content-type')?.split(';')[0]?.toLowerCase(),
+    )
+  )
+    throw Error('Ressource publique du Radar indisponible : ' + label);
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of response.body) {
+    size += chunk.length;
+    if (size > max)
+      throw Error('Ressource publique du Radar hors budget : ' + label);
+    chunks.push(chunk);
+  }
+  return Buffer.concat(chunks);
+}
+
 async function fetchBounded(resource, max) {
   const response = await fetch(origin + '/' + resource, {
     redirect: 'error',
@@ -21,24 +43,30 @@ async function fetchBounded(resource, max) {
     headers: { Accept: 'application/json' },
     signal: AbortSignal.timeout(12000),
   });
-  if (
-    !response.ok ||
-    !response.body ||
-    !response.headers
-      .get('content-type')
-      ?.toLowerCase()
-      .startsWith('application/json')
-  )
-    throw Error('Ressource publique du Radar indisponible : ' + resource);
-  const chunks = [];
-  let size = 0;
-  for await (const chunk of response.body) {
-    size += chunk.length;
-    if (size > max)
-      throw Error('Ressource publique du Radar hors budget : ' + resource);
-    chunks.push(chunk);
+  return boundedBody(response, max, ['application/json'], resource);
+}
+
+async function downloadArchive(id) {
+  const signal = AbortSignal.timeout(12000);
+  const target = await fetch(archiveData(id), { redirect: 'manual', signal });
+  let response = target;
+  if ([301, 302, 307, 308].includes(target.status)) {
+    const location = new URL(target.headers.get('location') ?? '', target.url);
+    await target.body?.cancel();
+    if (
+      location.origin !== 'https://release-assets.githubusercontent.com' ||
+      location.username ||
+      location.password
+    )
+      throw Error('Redirection d’archive Radar non autorisée');
+    response = await fetch(location, { redirect: 'error', signal });
   }
-  return Buffer.concat(chunks);
+  return boundedBody(
+    response,
+    8 * 1024 * 1024,
+    ['application/json', 'application/octet-stream'],
+    id,
+  );
 }
 
 function verifiedJson(bytes, expected) {
@@ -87,13 +115,43 @@ if (hasResources.some(Boolean)) {
     )
   )
     throw Error('L’édition publique a changé pendant le relevé Radar');
+  const archived = verifiedEdition(
+    entries,
+    previous,
+    marker.radar[dataset],
+    new Date().toISOString(),
+  );
+  // Recover recent missing previews without making a historical GitHub asset
+  // a precondition for publishing the current edition.
+  const pending = archived
+    .filter(({ preview, withdrawal }) => !preview && !withdrawal)
+    .slice(0, 8);
+  const previews = new Map(
+    await Promise.all(
+      pending.map(async (entry) => {
+        try {
+          const bytes =
+            entry.id === sha
+              ? await fetchBounded(dataset, 8 * 1024 * 1024)
+              : await downloadArchive(entry.id);
+          return [
+            entry.id,
+            projectArchive(entry, verifiedJson(bytes, entry.sha256)),
+          ];
+        } catch (error) {
+          console.warn('Aperçu de l’archive Radar indisponible : ' + entry.id);
+          return [entry.id, undefined];
+        }
+      }),
+    ),
+  );
   history = {
     previous,
-    entries: verifiedEdition(
-      entries,
-      previous,
-      marker.radar[dataset],
-      new Date().toISOString(),
+    entries: historyIndex.parse(
+      archived.map((entry) => ({
+        ...entry,
+        preview: entry.preview ?? previews.get(entry.id),
+      })),
     ),
   };
 }

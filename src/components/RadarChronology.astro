@@ -2,6 +2,7 @@
 import Icon from './Icon.astro';
 import { radarCore } from '../lib/radar/data';
 import {
+  chronologyDateLabel,
   chronologyFrame,
   shortTimelineDate as short,
 } from '../lib/radar/graphics.mjs';
@@ -52,12 +53,13 @@ const status = {
           </select>
         </div>
         <div>
-          <label for="chron-evenement">Événement</label>
+          <label for="chron-evenement">Repère de campagne</label>
           <select id="chron-evenement" disabled>
-            <option value="">Aucun événement sélectionné</option>
+            <option value="">Aucun repère sélectionné</option>
             {nearest && (
               <option value={'evenement-' + nearest.id} selected>
-                {short(nearest.date)} · {nearest.title}
+                {short(nearest.date)} · {chronologyDateLabel(nearest.dateKind)}{' '}
+                · {nearest.title}
               </option>
             )}
           </select>
@@ -93,7 +95,10 @@ const status = {
                 </div>
                 <div>
                   <dt>
-                    <Icon name="clock" /> Événement
+                    <Icon name="clock" />
+                    <span data-chron-label="event-kind">
+                      {chronologyDateLabel(nearest?.dateKind)}
+                    </span>
                   </dt>
                   <dd data-chron-label="event">
                     {nearest ? short(nearest.date) : 'Aucun'}
@@ -101,7 +106,7 @@ const status = {
                 </div>
                 <div>
                   <dt>
-                    <Icon name="source" /> Publication
+                    <Icon name="source" /> Publication de l’enquête
                   </dt>
                   <dd data-chron-label="publication">
                     {short(first.published)}
@@ -216,15 +221,10 @@ const status = {
                   data-date-kind={event.dateKind}
                 >
                   <span class="radar-chron-kind radar-event-kind">
-                    <Icon name="clock" /> Événement
+                    <Icon name="clock" /> {chronologyDateLabel(event.dateKind)}
                   </span>
                   <h3>{event.title}</h3>
                   <p>
-                    <b class="radar-chron-code-event">
-                      {event.dateKind === 'mise-a-jour'
-                        ? 'Mise à jour'
-                        : 'Événement'}
-                    </b>{' '}
                     <time datetime={event.date}>{formatDate(event.date)}</time>
                     {event.time &&
                       ' à ' + event.time + ' (' + event.timezone + ')'}
@@ -232,6 +232,14 @@ const status = {
                     {status[event.status as keyof typeof status] ??
                       event.status}
                   </p>
+                  {event.dateKind !== 'evenement' && event.eventDate && (
+                    <p>
+                      <b>Date annoncée de l’événement</b>{' '}
+                      <time datetime={event.eventDate}>
+                        {formatDate(event.eventDate)}
+                      </time>
+                    </p>
+                  )}
                   <p class="radar-actions">
                     {event.sources.map((ref) => (
                       <a href={ref.url} rel="noreferrer">
@@ -252,9 +260,10 @@ const status = {
           <summary>Voir les preuves de datation</summary>
           <p>
             Les intervalles reproduisent les jours du terrain. Le repère de
-            publication reprend la date établie dans le corpus. Un événement
-            daté du même jour peut précéder ou suivre une enquête sans que leur
-            ordre horaire soit établi.
+            publication concerne l’enquête. Le repère choisi peut être un
+            événement, la publication d’un document ou sa mise à jour. Pour deux
+            repères datés du même jour, l’ordre horaire reste inconnu sans heure
+            vérifiée.
           </p>
           <p>
             <a href="/api/radar/v1.json">
@@ -265,7 +274,7 @@ const status = {
       </div>
       <details class="radar-catalogue" id="chronologie-catalogue">
         <summary>
-          Toutes les enquêtes et tous les événements de la période
+          Toutes les enquêtes et tous les repères de campagne de la période
         </summary>
         <div class="radar-result">
           <div>
@@ -281,12 +290,13 @@ const status = {
             </ol>
           </div>
           <div>
-            <h3>Événements</h3>
+            <h3>Repères de campagne</h3>
             <ol>
               {events.map((event) => (
                 <li>
                   <a href={'#evenement-' + event.id}>
-                    {formatDate(event.date)} · {event.title}
+                    {formatDate(event.date)} ·{' '}
+                    {chronologyDateLabel(event.dateKind)} · {event.title}
                   </a>
                 </li>
               ))}
@@ -299,6 +309,7 @@ const status = {
 </section>
 <script>
   import {
+    chronologyDateLabel,
     chronologyFrame,
     shortTimelineDate as short,
   } from '../lib/radar/graphics.mjs';
@@ -342,12 +353,14 @@ const status = {
     if (eventSelect && panels[1]) {
       const current = eventSelect.value;
       eventSelect.replaceChildren(
-        new Option('Aucun événement sélectionné', ''),
+        new Option('Aucun repère sélectionné', ''),
         ...Array.from(
           panels[1].querySelectorAll<HTMLElement>('.radar-chron-row'),
           (row) =>
             new Option(
               short(row.dataset.date!) +
+                ' · ' +
+                chronologyDateLabel(row.dataset.dateKind) +
                 ' · ' +
                 row.querySelector('h3')!.textContent!.trim(),
               row.id,
@@ -381,6 +394,9 @@ const status = {
       position('event', timing.event);
       position('publication', timing.publication);
       labels.terrain.textContent = short(start) + ' – ' + short(end);
+      labels['event-kind'].textContent = chronologyDateLabel(
+        event?.dataset.dateKind,
+      );
       labels.event.textContent = date ? short(date) : 'Aucun';
       labels.publication.textContent = short(published);
       labelDate('from', timing.from);

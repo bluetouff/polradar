@@ -162,8 +162,8 @@ const number = new Intl.NumberFormat('fr-FR');
   {groups.length > 0 && (
     <details class="radar-catalogue" id="hypotheses-catalogue">
       <summary>Toutes les paires par enquête</summary>
-      {groups.map(({ label, items }) => (
-        <div>
+      {groups.map(({ id, label, items }) => (
+        <div data-radar-option-group={id}>
           <h3>{label}</h3>
           <ul>
             {items.map((item) => (

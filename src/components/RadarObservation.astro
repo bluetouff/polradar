@@ -38,6 +38,14 @@ const evidence = evidenceFor(id);
     <a href={evidence.result.url} rel="noreferrer">
       Résultats, page {evidence.result.page}
     </a>{' '}
+    {evidence.notice.url !== evidence.result.url && (
+      <>
+        ·{' '}
+        <a href={evidence.notice.url} rel="noreferrer">
+          Notice, page {evidence.notice.page}
+        </a>{' '}
+      </>
+    )}
     · <a href={evidence.url}>Détail du scénario</a>
   </span>
 </article>

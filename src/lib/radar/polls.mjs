@@ -35,6 +35,8 @@ const questionScope = (poll, base = poll.question.base) => [
 ];
 /** @param {ReviewedPoll} poll */
 const lineup = (poll) => poll.results.map(({ id }) => id).sort();
+/** @param {Poll} poll */
+export const radarPollTitle = (poll) => poll.radarTitle ?? poll.scenario;
 /** @param {ReviewedPoll} poll */
 const documentedScope = (poll) => [
   ...questionScope(poll),
@@ -367,7 +369,7 @@ function documentedHistory(scopes, reviewedThrough) {
             scopeId,
             candidateId: candidate.id,
             name: candidate.name,
-            title: candidate.name + ' · ' + latest.scenario,
+            title: candidate.name + ' · ' + radarPollTitle(latest),
             scenario: latest.scenario,
             round: latest.round,
             referenceObservationId: latest.id,
@@ -463,7 +465,7 @@ export function analysedPolls(polls, asOf, reviewedThrough = asOf) {
         scopeAttestation: attested ? attested.evidence : [],
         candidateId: candidate.id,
         name: candidate.name,
-        title: candidate.name + ' · ' + latest.scenario,
+        title: candidate.name + ' · ' + radarPollTitle(latest),
         scenario: latest.scenario,
         round: latest.round,
         base: latest.question.base,
@@ -620,7 +622,7 @@ export function scenarioDifference(
     ]),
     aId: a.id,
     bId: b.id,
-    title: a.scenario + ' → ' + b.scenario,
+    title: radarPollTitle(a) + ' → ' + radarPollTitle(b),
     institute: a.institute,
     kind,
     added,

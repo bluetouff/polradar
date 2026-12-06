@@ -84,10 +84,6 @@ const institutes = [
     </span>
     <div>
       <h1>Studio graphique</h1>
-      <p>
-        Un graphique pour votre article, votre cours ou votre dossier.
-        Choisissez les données et le format.
-      </p>
     </div>
     <a href="/presse/">
       Espace presse <Icon name="arrow" />
@@ -178,7 +174,7 @@ const institutes = [
           readonly
           spellcheck="false"
         ></textarea>
-        <button type="button" id="studio-copy">
+        <button type="button" id="studio-copy" disabled>
           <Icon name="source" />
           Copier le code
         </button>
@@ -208,6 +204,10 @@ const institutes = [
         </div>
         <span id="studio-date">{first.graphic.dateLabel}</span>
       </div>
+      <div class="studio-card-controls" id="studio-card-controls" hidden>
+        <label for="studio-card">Carte à afficher</label>
+        <select id="studio-card"></select>
+      </div>
       <figure>
         <img
           id="studio-img"
@@ -217,12 +217,38 @@ const institutes = [
           alt={first.graphic.alt}
         />
       </figure>
+      <div class="studio-enlarge" id="studio-enlarge" hidden>
+        <button type="button" id="studio-zoom-open">
+          Agrandir le graphique
+        </button>
+      </div>
+      <dialog
+        class="studio-zoom"
+        id="studio-zoom"
+        aria-labelledby="studio-zoom-title"
+      >
+        <header>
+          <h3 id="studio-zoom-title">Graphique agrandi</h3>
+          <form method="dialog">
+            <button autofocus>Fermer</button>
+          </form>
+        </header>
+        <div
+          class="studio-zoom-scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Graphique agrandi défilant"
+        >
+          <img id="studio-zoom-image" alt="" />
+        </div>
+      </dialog>
       <div class="studio-save">
-        <h3>Télécharger l’édition</h3>
+        <h3 id="studio-download-title">Télécharger l’édition</h3>
         <div id="studio-formats" hidden>
           {['SVG', 'PNG', 'CSV', 'HTML autonome'].map((f, i) => (
             <button
               type="button"
+              disabled
               data-format={['svg', 'png', 'csv', 'html'][i]}
             >
               <Icon name="download" />

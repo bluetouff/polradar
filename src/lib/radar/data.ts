@@ -33,6 +33,7 @@ import {
   validateScopeReviews,
 } from './polls.mjs';
 import {
+  chronologyDates,
   radarCutoff,
   recentTerrains,
   shiftDay,
@@ -146,17 +147,22 @@ const sourcesByEvent = (ids: string[]) =>
     return source &&
       source.checked <= asOf &&
       (!source.published || source.published <= asOf)
-      ? [{ id, title: source.title, url: source.url }]
+      ? [
+          {
+            id,
+            title: source.title,
+            url: source.url,
+            published: source.published ?? null,
+          },
+        ]
       : [];
   });
 const chronEvents = events.flatMap((event) => {
-  const day = event.eventDate ?? event.date;
   const refs = sourcesByEvent(event.sources);
   if (
     !refs.length ||
+    event.date < chronologyStart ||
     event.date > asOf ||
-    day < chronologyStart ||
-    day > asOf ||
     event.category === 'sondage'
   )
     return [];
@@ -164,10 +170,9 @@ const chronEvents = events.flatMap((event) => {
     {
       id: event.id,
       title: event.title,
-      date: day,
+      ...chronologyDates(event),
       status: event.kind === 'past' ? 'documente' : 'annonce',
       category: event.category,
-      dateKind: event.eventDate ? 'evenement' : event.dateKind,
       sources: refs,
       candidates: event.candidates,
       time: null as string | null,
@@ -175,32 +180,28 @@ const chronEvents = events.flatMap((event) => {
     },
   ];
 });
+const cityNames = new Map(agenda.cities.map(({ id, name }) => [id, name]));
 for (const meeting of agenda.events) {
   if (
     meeting.date < chronologyStart ||
     meeting.date > asOf ||
-    chronEvents.some(
-      ({ category, date, candidates }) =>
-        category === 'meeting' &&
-        date === meeting.date &&
-        candidates.includes(meeting.candidate),
-    )
+    chronEvents.some(({ id }) => id === meeting.id)
   )
     continue;
   const refs = sourcesByEvent([meeting.source]);
-  if (refs.length)
-    chronEvents.push({
-      id: meeting.id,
-      title: meeting.title,
-      date: meeting.date,
-      status: meeting.status,
-      category: 'meeting',
-      dateKind: 'evenement',
-      sources: refs,
-      candidates: [meeting.candidate],
-      time: meeting.time ?? null,
-      timezone: meeting.timezone,
-    });
+  if (!refs.length) continue;
+  const city = meeting.city ? cityNames.get(meeting.city) : null;
+  chronEvents.push({
+    id: meeting.id,
+    title: city ? meeting.title + ' · ' + city : meeting.title,
+    ...chronologyDates({ date: meeting.date, dateKind: 'evenement' }),
+    status: meeting.status,
+    category: 'meeting',
+    sources: refs,
+    candidates: [meeting.candidate],
+    time: meeting.time ?? null,
+    timezone: meeting.timezone,
+  });
 }
 chronEvents.sort(byNewest);
 const terrains = recentTerrains(publicPolls, asOf).map((terrain) => ({
@@ -208,6 +209,7 @@ const terrains = recentTerrains(publicPolls, asOf).map((terrain) => ({
   evidence: evidenceFor(terrain.observationId),
   links: chronEvents.map(({ id, date, dateKind }) => ({
     eventId: id,
+    dateKind,
     relation: temporalRelation(
       dateKind === 'mise-a-jour' ? null : { start: date, end: date },
       terrain,

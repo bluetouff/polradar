@@ -356,9 +356,13 @@ test('toutes les familles du Studio produisent une figure et des références su
         }),
       );
     }, svg);
-    expect(pictograms).toEqual([
-      { family: f === 'sondages-archives' ? 'sondages' : f, hidden: 'true' },
-    ]);
+    if (f === 'radar' && id.startsWith('radar-paire-')) {
+      expect(svg).toContain('data-studio-logo="polradar" aria-hidden="true"');
+    } else {
+      expect(pictograms).toEqual([
+        { family: f === 'sondages-archives' ? 'sondages' : f, hidden: 'true' },
+      ]);
+    }
     await expect(page.locator('#studio-sources a').first()).toHaveAttribute(
       'href',
       /https:/,
@@ -522,4 +526,195 @@ test('un graphique indisponible ne peut pas être enregistré comme référence'
     'Ce graphique est indisponible',
   );
   await expect(page.locator('#investigation-open')).toBeDisabled();
+});
+
+test('les cartes Radar recomposent les formats et exportent strictement la sélection affichée', async ({
+  page,
+  request,
+  context,
+}) => {
+  const id = '4ab0564ec5f5b45dc92d5650';
+  const base = await (await request.get('/api/radar/v1.json')).json();
+  const pair = base.pairs.find(
+    (row: { id: string }) => row.id === 'paire-' + id,
+  );
+  expect(pair).toBeDefined();
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/studio/#radar-paire-' + id);
+  await ready(page);
+  const image = page.locator('#studio-img');
+  const pages = page.locator('#studio-card');
+  const format = page.locator('#studio-shape');
+  const archive = page.locator('#studio-archive-link');
+  await expect(archive).toHaveAttribute('href', /^\/graphiques\/editions\//);
+  await expect(
+    page.locator('#studio-mode option[value="actualisee"]'),
+  ).toBeDisabled();
+  await expect(page.locator('#studio-mode-note')).toContainText(
+    'format et la carte affichés',
+  );
+
+  const readImage = () =>
+    image.evaluate((img: HTMLImageElement) => {
+      const src = img.getAttribute('src')!;
+      const svg = new TextDecoder().decode(
+        Uint8Array.from(atob(src.split(',')[1]), (c) => c.charCodeAt(0)),
+      );
+      const document = new DOMParser().parseFromString(svg, 'image/svg+xml');
+      const card = document.documentElement;
+      const metadata = JSON.parse(
+        card.querySelector('metadata#studio-data')!.textContent!,
+      );
+      return {
+        svg,
+        src,
+        metadata,
+        card: card.getAttribute('data-card'),
+        viewBox: card.getAttribute('viewBox'),
+        rows: [...card.querySelectorAll('[data-candidate]')].map((row) => ({
+          name: row.getAttribute('data-candidate'),
+          readings: [...row.querySelectorAll('[data-reading]')].map(
+            (reading) => [
+              reading.getAttribute('data-reading'),
+              reading.textContent,
+              Number(reading.getAttribute('font-size')),
+            ],
+          ),
+        })),
+      };
+    });
+
+  for (const [mode, height, viewBox] of [
+    ['horizontal', 540, '0 0 448 252'],
+    ['carre', 960, '0 0 448 448'],
+    ['vertical', 1200, '0 0 448 560'],
+  ] as const) {
+    await format.selectOption(mode);
+    await expect(image).toHaveAttribute('height', String(height));
+    const total = await pages.locator('option').count();
+    expect(total).toBeGreaterThan(1);
+    const names = new Set<string>();
+    for (let index = 0; index < total; index++) {
+      await pages.selectOption(String(index));
+      const button = page.getByRole('button', {
+        name: `SVG de la carte ${index + 1} sur ${total}`,
+        exact: true,
+      });
+      await expect(button).toBeEnabled();
+      const visual = await readImage();
+      expect(visual.viewBox).toBe(viewBox);
+      expect(visual.metadata.carte).toEqual({ index: index + 1, count: total });
+      const documentSource = visual.metadata.graphic.sources;
+      expect(
+        documentSource.some(
+          (source: { url: string }) => source.url === pair.protocolUrl,
+        ),
+      ).toBe(true);
+      for (const row of visual.rows) {
+        expect(names.has(row.name!)).toBe(false);
+        names.add(row.name!);
+        for (const [side, value, size] of row.readings) {
+          expect(size).toBeGreaterThanOrEqual(12);
+          const expected = pair.results.find(
+            ({ name }: { name: string }) => name === row.name,
+          );
+          const datum =
+            side === 'A'
+              ? expected.a
+              : side === 'B'
+                ? expected.b
+                : expected.delta;
+          if (datum === null)
+            expect(value).toMatch(/non (testé|publié|calculé)|n\. c\.|</i);
+          else
+            expect(value).toContain(
+              String(datum).replace('.', ',').replace('-', '−'),
+            );
+        }
+      }
+      if (mode === 'horizontal' && index === 1) {
+        const getDownload = async (label: string) => {
+          const pending = page.waitForEvent('download');
+          await page.getByRole('button', { name: label, exact: true }).click();
+          const download = await pending;
+          expect(download.suggestedFilename()).toContain('horizontal-carte-2.');
+          return readFile((await download.path())!);
+        };
+        expect(
+          (await getDownload(`SVG de la carte 2 sur ${total}`)).toString(),
+        ).toBe(visual.svg);
+        const png = await getDownload(`PNG de la carte 2 sur ${total}`);
+        expect(await sharp(png).metadata()).toMatchObject({
+          width: 960,
+          height: 540,
+        });
+        const html = (
+          await getDownload(`HTML autonome de la carte 2 sur ${total}`)
+        ).toString();
+        expect(html).toContain(visual.src);
+        const offline = await context.newPage();
+        await context.setOffline(true);
+        await offline.setContent(html);
+        await expect
+          .poll(() =>
+            offline
+              .locator('img')
+              .evaluate((im: HTMLImageElement) => im.naturalHeight),
+          )
+          .toBe(540);
+        await offline.close();
+        await context.setOffline(false);
+      }
+    }
+    expect([...names].sort()).toEqual(
+      pair.results.map(({ name }: { name: string }) => name).sort(),
+    );
+  }
+
+  const pending = await page.evaluate(() => {
+    const node = document.querySelector<HTMLSelectElement>('#studio-shape')!;
+    node.value = 'horizontal';
+    node.dispatchEvent(new Event('change'));
+    return {
+      disabled: [
+        ...document.querySelectorAll<HTMLButtonElement>(
+          '#studio-formats button, #studio-copy',
+        ),
+      ].every((button) => button.disabled),
+      code: document.querySelector<HTMLTextAreaElement>('#studio-code')!.value,
+    };
+  });
+  expect(pending).toEqual({ disabled: true, code: '' });
+  await expect(image).toHaveAttribute('height', '540');
+  await page.getByText('Lire les données en tableau', { exact: true }).click();
+  for (const datum of pair.results) {
+    await expect(
+      page.locator('#studio-table tbody tr').filter({ hasText: datum.name }),
+    ).toBeVisible();
+  }
+  for (const viewport of [320, 390, 768, 1280, 1440]) {
+    await page.setViewportSize({ width: viewport, height: 900 });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(viewport);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  const enlarge = page.getByRole('button', { name: 'Agrandir le graphique' });
+  await enlarge.focus();
+  await expect(enlarge).toBeFocused();
+  await page.keyboard.press('Enter');
+  const close = page.getByRole('button', { name: 'Fermer' });
+  await expect(close).toBeFocused();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.keyboard.press('Tab');
+  const enlarged = page.getByRole('region', {
+    name: 'Graphique agrandi défilant',
+  });
+  await expect(enlarged).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect
+    .poll(() => enlarged.evaluate((region) => region.scrollLeft))
+    .toBeGreaterThan(0);
+  await page.keyboard.press('Escape');
+  await expect(enlarge).toBeFocused();
 });

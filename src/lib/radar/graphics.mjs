@@ -60,6 +60,12 @@ const timelineDate = new Intl.DateTimeFormat('fr-FR', {
 });
 export const shortTimelineDate = (day) => timelineDate.format(new Date(day));
 
+export function chronologyDateLabel(kind) {
+  if (kind === 'publication') return 'Publication du document';
+  if (kind === 'mise-a-jour') return 'Mise à jour';
+  return kind === 'evenement' ? 'Événement' : 'Repère de campagne';
+}
+
 /**
  * @param {{start: string, end: string, published: string}} terrain
  * @param {{date: string, dateKind?: string}} [event]
@@ -88,7 +94,11 @@ function eventRelation(terrain, event) {
   if (!event) return '';
   if (event.dateKind === 'mise-a-jour') return 'Date de mise à jour';
   if (event.date < terrain.start) return 'Avant le terrain';
-  if (event.date === terrain.end) return 'Dernier jour du terrain';
+  if (event.date === terrain.end) {
+    return event.date === terrain.published
+      ? 'Dernier jour du terrain et jour de la publication'
+      : 'Dernier jour du terrain';
+  }
   if (event.date < terrain.end) return 'Pendant le terrain';
   if (event.date < terrain.published) return 'Entre terrain et publication';
   if (event.date === terrain.published) return 'Jour de la publication';

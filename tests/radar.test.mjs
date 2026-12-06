@@ -9,6 +9,7 @@ import {
   pairedTransitions,
   scenarioDifference,
   scenarioPairs,
+  scopeFingerprint,
   validateScopeReviews,
 } from '../src/lib/radar/polls.mjs';
 import {
@@ -25,6 +26,7 @@ import {
 import {
   archivedAt,
   archiveRegister,
+  projectArchive,
   verifiedEdition,
 } from '../src/lib/radar/history.mjs';
 
@@ -676,4 +678,86 @@ test('la frise concentre son échelle sur les dates choisies et respecte les jou
   assert.ok(later.event > later.publication);
   assert.equal(later.relation, 'Après la publication');
   assert.equal(chronologyFrame(terrain).event, null);
+});
+
+test('un titre de présentation ne change ni la configuration ni la preuve du périmètre', () => {
+  const { observations } = analysedPolls(
+    [fixture('Elabe', 'vague-libelle', '2026-12-03', 30)],
+    asOf,
+  );
+  const [poll] = observations;
+  const amended = {
+    ...poll,
+    radarTitle: 'Configuration avec le même périmètre',
+  };
+  const make = (row) => analysedPolls([row], asOf).series;
+  assert.equal(scopeFingerprint(poll), scopeFingerprint(amended));
+  assert.deepEqual(
+    make(poll).map((row) => row.id),
+    make(amended).map((row) => row.id),
+  );
+  assert.deepEqual(
+    make(poll).map((row) => row.scopeId),
+    make(amended).map((row) => row.scopeId),
+  );
+  assert.match(make(amended)[0].title, /Configuration avec le même périmètre$/);
+  for (const edited of [
+    {
+      ...amended,
+      question: { ...amended.question, base: 'Inscrits sans condition' },
+    },
+    {
+      ...amended,
+      question: { ...amended.question, wording: 'Autre question' },
+    },
+    { ...amended, scenario: 'Alliance différente' },
+  ])
+    assert.notEqual(scopeFingerprint(edited), scopeFingerprint(amended));
+});
+
+test('la lecture d’archive utilise la révision, la méthode et les données figées', () => {
+  const entry = {
+    sourceCommit: 'a'.repeat(40),
+    methodVersion: 'radar-v1',
+    asOf: '2026-12-03',
+  };
+  const frozen = {
+    version: 1,
+    ...entry,
+    methodologyReviewedThrough: '2026-12-04',
+    priorities: {
+      survey: {
+        institute: 'Institut fictif',
+        commissioner: 'Commanditaire fictif',
+        base: 'Ensemble des répondants',
+        question: 'Quelles sont les priorités ?',
+        optionsAllowed: 2,
+        source: 'https://example.org/rapport.pdf#page=5',
+        notice: 'https://example.org/notice.pdf#page=3',
+        options: [
+          { label: 'Sans réponse', percentage: 0 },
+          { label: 'Non publié', percentage: null },
+        ],
+      },
+    },
+  };
+  const preview = projectArchive(entry, frozen);
+  assert.deepEqual(
+    preview.priorities.options,
+    frozen.priorities.survey.options,
+  );
+  assert.equal(preview.priorities.notice, frozen.priorities.survey.notice);
+  assert.equal(preview.reviewedThrough, '2026-12-04');
+  assert.throws(
+    () => projectArchive(entry, { ...frozen, methodVersion: 'radar-v2' }),
+    /figé/,
+  );
+  assert.throws(
+    () => projectArchive(entry, { ...frozen, asOf: '2026-12-05' }),
+    /figé/,
+  );
+  assert.throws(
+    () => projectArchive(entry, { ...frozen, sourceCommit: 'b'.repeat(40) }),
+    /figé/,
+  );
 });
