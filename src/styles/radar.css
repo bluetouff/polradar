@@ -40,14 +40,8 @@
   font-size: 0.86rem;
   text-align: end;
 }
-.radar-lead,
 .radar-paths {
   grid-column: 1 / -1;
-}
-.radar-lead {
-  line-height: 1.35;
-}
-.radar-paths {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.5rem;

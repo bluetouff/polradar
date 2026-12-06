@@ -224,7 +224,8 @@ const socialImageUrl = new URL(social.url, Astro.site);
     <script>
       import '../scripts/site-navigation';
       import '../scripts/footer-links';
-      import '../scripts/follow';
+      if (document.querySelector('[data-follow-kind], #follow-app'))
+        void import('../scripts/follow');
     </script>
   </body>
 </html>
