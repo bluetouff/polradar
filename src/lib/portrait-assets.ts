@@ -51,6 +51,7 @@ import ncho from '../assets/portraits/ncho.jpg';
 import darboux from '../assets/portraits/darboux.jpg';
 import hatchikian from '../assets/portraits/hatchikian.jpg';
 import fauvergue from '../assets/portraits/fauvergue.jpg';
+import tonin from '../assets/portraits/tonin.jpg';
 export const portraitAssets: Record<string, ImageMetadata> = {
   'arthaud.jpg': portrait0,
   'asselineau.jpg': portrait1,
@@ -104,4 +105,5 @@ export const portraitAssets: Record<string, ImageMetadata> = {
   'darboux.jpg': darboux,
   'hatchikian.jpg': hatchikian,
   'fauvergue.jpg': fauvergue,
+  'tonin.jpg': tonin,
 };

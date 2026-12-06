@@ -71,6 +71,10 @@ export const portraitLinks = {
     url: 'https://nicolasmarchalpresident.fr/',
     contactNote: 'Le site de campagne réserve les droits de reproduction.',
   },
+  tonin: {
+    label: 'Profil d’auteur de Dominique Tonin sur AgoraVox',
+    url: 'https://www.agoravox.fr/auteur/dume-51651',
+  },
   tinland: {
     label: 'Portrait de Serge Tinland publié dans sa biographie',
     url: 'https://www.sergetinland2027.fr/biographie/',
