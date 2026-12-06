@@ -173,6 +173,12 @@ test('Atlas conserve les références éditoriales et emploie les portraits réu
   assert.ok(inflation.includes('atlas-series-plot'));
   assert.ok(inflation.includes('Eurostat'));
 });
+test('Atlas garde les noms composés des candidats en entier', () => {
+  const candidate = socialImageHtml(
+    socialImageFor('/candidats/dupont-aignan/'),
+  );
+  assert.ok(candidate.includes('<h1 class="long">Nicolas Dupont‑Aignan</h1>'));
+});
 test('les visuels échappent leurs libellés et n’intègrent aucun script, événement ou ressource distante', () => {
   const hostile = '<img src="https://evil.test/pixel" onerror="alert(1)">';
   const card = structuredClone(socialImageFor('/sources/'));
