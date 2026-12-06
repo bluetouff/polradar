@@ -1,5 +1,6 @@
 import type { Graphic } from './chart-publication';
 import { escapeHtml } from './escape-html.mjs';
+import { studioPictogram, type StudioIconFamily } from './studio-icons';
 export const studioRights = {
   author: 'Polradar · bluetouff',
   work: 'CC BY 4.0',
@@ -12,7 +13,10 @@ export const studioRights = {
 };
 export const studioCreditHeight = 52;
 
-export function creditStudioGraphic(graphic: Graphic): Graphic {
+export function creditStudioGraphic(
+  graphic: Graphic,
+  family: StudioIconFamily,
+): Graphic {
   const width = graphic.width,
     footer = graphic.height,
     height = footer + studioCreditHeight;
@@ -34,13 +38,17 @@ export function creditStudioGraphic(graphic: Graphic): Graphic {
 <path stroke="#527f88" stroke-width="2.15" d="m22.5 22 16-16"/>
 <circle cx="22.5" cy="22" r="2.35" fill="#527f88" stroke="none"/>
 </g>`;
+  const pictogram = studioPictogram(family, 18, footer + 6, 40);
+  const creditX = pictogram ? 68 : 20;
+  const paper = pictogram ? '#edf4f4' : '#f1eee3';
+  const separator = pictogram ? '#cddfe0' : '#c1cbbd';
   const radius = 12;
-  const backing = `<path d="M0 ${footer - 16}H${width}V${height - radius}Q${width} ${height} ${width - radius} ${height}H${radius}Q0 ${height} 0 ${height - radius}Z" fill="#edf4f4"/>`;
+  const backing = `<path d="M0 ${footer - 16}H${width}V${height - radius}Q${width} ${height} ${width - radius} ${height}H${radius}Q0 ${height} 0 ${height - radius}Z" fill="${paper}"/>`;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="studio-titre studio-description"><title id="studio-titre">${escapeHtml(graphic.title)}</title><desc id="studio-description">${escapeHtml(graphic.alt)}</desc><metadata>${escapeHtml(metadata)}</metadata>${backing}${drawing}
-<path d="M0 ${footer + 0.5}H${width}" stroke="#cddfe0"/>
-<g font-family="system-ui,sans-serif" fill="#254e59">
-<text x="20" y="${footer + 21}" font-size="14" font-weight="500">Graphique Polradar · CC BY 4.0</text>
-<text x="20" y="${footer + 39}" font-size="12">Données et crédits · polradar.fr/licences/</text>
+<path d="M0 ${footer + 0.5}H${width}" stroke="${separator}"/>
+${pictogram}<g font-family="system-ui,sans-serif" fill="#254e59">
+<text x="${creditX}" y="${footer + 21}" font-size="14" font-weight="500">Graphique Polradar · CC BY 4.0</text>
+<text x="${creditX}" y="${footer + 39}" font-size="12">Données et crédits · polradar.fr/licences/</text>
 </g>${mark}</svg>`;
   return { ...graphic, svg, height };
 }
