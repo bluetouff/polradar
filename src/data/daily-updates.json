@@ -1,5 +1,3554 @@
 [
   {
+    "run": "47671362727",
+    "attempt": 1,
+    "at": "2026-12-06T16:18:57.406Z",
+    "sourceChecks": [
+      {
+        "sourceId": "pp-primary",
+        "checkedAt": "2026-12-06T16:10:19.504466Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "insee",
+        "checkedAt": "2026-12-06T16:10:19.504891Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pcf-status",
+        "checkedAt": "2026-12-06T16:10:19.505204Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pcf-work",
+        "checkedAt": "2026-12-06T16:10:19.505471Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pcf-2026",
+        "checkedAt": "2026-12-06T16:10:20.025304Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lfi-book",
+        "checkedAt": "2026-12-06T16:10:20.092959Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lfi-tax",
+        "checkedAt": "2026-12-06T16:10:20.111470Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lfi-social",
+        "checkedAt": "2026-12-06T16:10:20.332267Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lfi-climate",
+        "checkedAt": "2026-12-06T16:10:20.680040Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lfi-school",
+        "checkedAt": "2026-12-06T16:10:21.505340Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lfi-health",
+        "checkedAt": "2026-12-06T16:10:22.249893Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lfi-democracy",
+        "checkedAt": "2026-12-06T16:10:23.815391Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "eco-work",
+        "checkedAt": "2026-12-06T16:10:25.144851Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "eco-corpus",
+        "checkedAt": "2026-12-06T16:10:25.814491Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "eco-speech",
+        "checkedAt": "2026-12-06T16:10:26.730632Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "eco-culture",
+        "checkedAt": "2026-12-06T16:10:27.618211Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "glucks-climate",
+        "checkedAt": "2026-12-06T16:10:28.060138Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "glucks-livret",
+        "checkedAt": "2026-12-06T16:10:28.948893Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pp-project",
+        "checkedAt": "2026-12-06T16:10:29.207696Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pp-home",
+        "checkedAt": "2026-12-06T16:10:29.397633Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "attal-index",
+        "checkedAt": "2026-12-06T16:10:29.818922Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "attal-work",
+        "checkedAt": "2026-12-06T16:10:30.310070Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "attal-school",
+        "checkedAt": "2026-12-06T16:10:30.475579Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "attal-programme-vingt-eleves-par-classe",
+        "checkedAt": "2026-12-06T16:10:30.728724Z",
+        "initialFingerprint": "dc9286b3f288a0021104025261b5d550b277416f5e0ddfbaf6a48fa711aac924",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "attal-borders",
+        "checkedAt": "2026-12-06T16:10:31.360278Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "attal-budget",
+        "checkedAt": "2026-12-06T16:10:31.731069Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "attal-climate",
+        "checkedAt": "2026-12-06T16:10:33.005618Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "philippe-index",
+        "checkedAt": "2026-12-06T16:10:34.208313Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "philippe-pension",
+        "checkedAt": "2026-12-06T16:10:35.493261Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "philippe-business",
+        "checkedAt": "2026-12-06T16:10:36.299233Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "philippe-budget",
+        "checkedAt": "2026-12-06T16:10:36.773299Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "retailleau-index",
+        "checkedAt": "2026-12-06T16:10:38.055384Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "retailleau-pension",
+        "checkedAt": "2026-12-06T16:10:38.348932Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "retailleau-borders",
+        "checkedAt": "2026-12-06T16:10:39.739905Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "retailleau-budget",
+        "checkedAt": "2026-12-06T16:10:40.652376Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "retailleau-school",
+        "checkedAt": "2026-12-06T16:10:41.566826Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "lisnard-health",
+        "checkedAt": "2026-12-06T16:10:43.019442Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "lisnard-borders",
+        "checkedAt": "2026-12-06T16:10:43.442041Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "ruffin-budget",
+        "checkedAt": "2026-12-06T16:10:44.000228Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "ruffin-plans",
+        "checkedAt": "2026-12-06T16:10:45.083022Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "upr",
+        "checkedAt": "2026-12-06T16:10:45.351079Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "upr-program",
+        "checkedAt": "2026-12-06T16:10:45.659870Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "sondages",
+        "checkedAt": "2026-12-06T16:10:46.071455Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "cnccfp",
+        "checkedAt": "2026-12-06T16:10:46.840378Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "philippe-ecole",
+        "checkedAt": "2026-12-06T16:10:46.961385Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "philippe-famille",
+        "checkedAt": "2026-12-06T16:10:47.257226Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "philippe-travail",
+        "checkedAt": "2026-12-06T16:10:47.480646Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "philippe-securite",
+        "checkedAt": "2026-12-06T16:10:47.794958Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "lisnard-ecole",
+        "checkedAt": "2026-12-06T16:10:48.021750Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "lisnard-securite",
+        "checkedAt": "2026-12-06T16:10:48.725722Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "ruffin-cahiers",
+        "checkedAt": "2026-12-06T16:10:49.822100Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "ruffin-essentiels",
+        "checkedAt": "2026-12-06T16:10:50.417984Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "ruffin-logement",
+        "checkedAt": "2026-12-06T16:10:50.904465Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "retailleau-logement",
+        "checkedAt": "2026-12-06T16:10:51.813935Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "retailleau-entreprises",
+        "checkedAt": "2026-12-06T16:10:52.785810Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "eco-enfance-pdf",
+        "checkedAt": "2026-12-06T16:10:53.022374Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "eco-reproduction-pdf",
+        "checkedAt": "2026-12-06T16:10:54.183485Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "polony-declaration",
+        "checkedAt": "2026-12-06T16:10:54.272631Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "polony-vision",
+        "checkedAt": "2026-12-06T16:10:54.575022Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "branco-presentation",
+        "checkedAt": "2026-12-06T16:10:54.756477Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "branco-projet",
+        "checkedAt": "2026-12-06T16:10:55.209396Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "equinoxe-programme-2027",
+        "checkedAt": "2026-12-06T16:10:55.956276Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "dlf-economie-2026",
+        "checkedAt": "2026-12-06T16:10:56.019649Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "egger-programme-2027",
+        "checkedAt": "2026-12-06T16:10:56.387128Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "patriotes-projet-2026-2027",
+        "checkedAt": "2026-12-06T16:10:56.957842Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "kazib-premieres-mesures-2027",
+        "checkedAt": "2026-12-06T16:10:57.077516Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "ruffin-jeunesse",
+        "checkedAt": "2026-12-06T16:10:57.105112Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "ruffin-numerique",
+        "checkedAt": "2026-12-06T16:10:57.115225Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "ruffin-education",
+        "checkedAt": "2026-12-06T16:10:57.444630Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "ruffin-industrie",
+        "checkedAt": "2026-12-06T16:10:58.135239Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "arcom-hors-elections",
+        "checkedAt": "2026-12-06T16:10:58.282413Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "retailleau-trajectoire",
+        "checkedAt": "2026-12-06T16:10:59.298830Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "agenda-labib-paris",
+        "checkedAt": "2026-12-06T16:11:00.063075Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "agenda-glucksmann-paris",
+        "checkedAt": "2026-12-06T16:11:00.109552Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "agenda-miko-perigueux",
+        "checkedAt": "2026-12-06T16:11:00.796762Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "agenda-philippot",
+        "checkedAt": "2026-12-06T16:11:00.854541Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "agenda-arthaud-novembre",
+        "checkedAt": "2026-12-06T16:11:00.953573Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "agenda-arthaud-pau",
+        "checkedAt": "2026-12-06T16:11:01.440349Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "agenda-arthaud-toulouse",
+        "checkedAt": "2026-12-06T16:11:01.713770Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "agenda-arthaud-quimper",
+        "checkedAt": "2026-12-06T16:11:02.024492Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "agenda-arthaud-lanester",
+        "checkedAt": "2026-12-06T16:11:03.225717Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "asselineau-discours-rentree-2026",
+        "checkedAt": "2026-12-06T16:11:04.011835Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "attal-finances-lettre-2026",
+        "checkedAt": "2026-12-06T16:11:04.588386Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lisnard-repartition-2026",
+        "checkedAt": "2026-12-06T16:11:04.684319Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "lisnard-crayon-2026",
+        "checkedAt": "2026-12-06T16:11:04.926664Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "lfi-investissement-btp-2026",
+        "checkedAt": "2026-12-06T16:11:05.056054Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lfi-investissement-auto-2026",
+        "checkedAt": "2026-12-06T16:11:05.381944Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lfi-investissement-textile-2026",
+        "checkedAt": "2026-12-06T16:11:06.128269Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "roussel-pacte-2026",
+        "checkedAt": "2026-12-06T16:11:06.710914Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "agenda-asselineau-carros",
+        "checkedAt": "2026-12-06T16:11:06.879196Z",
+        "lastSuccessAt": "2026-11-28T15:59:48.240716Z",
+        "status": "indisponible"
+      },
+      {
+        "sourceId": "agenda-attal-lyon",
+        "checkedAt": "2026-12-06T16:11:07.638544Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "agenda-egger-gradignan",
+        "checkedAt": "2026-12-06T16:11:07.696898Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "agenda-kazib-paris",
+        "checkedAt": "2026-12-06T16:11:07.998857Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "agenda-lisnard-chassieu",
+        "checkedAt": "2026-12-06T16:11:08.038342Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "agenda-melenchon-havre",
+        "checkedAt": "2026-12-06T16:11:08.103146Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "agenda-equinoxe-ivry",
+        "checkedAt": "2026-12-06T16:11:08.742822Z",
+        "status": "indisponible"
+      },
+      {
+        "sourceId": "agenda-philippe-programme",
+        "checkedAt": "2026-12-06T16:11:09.623624Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "agenda-ruffin-lyon",
+        "checkedAt": "2026-12-06T16:11:09.935898Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "agenda-tondelier-arcueil",
+        "checkedAt": "2026-12-06T16:11:10.055040Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "agenda-zemmour-toulon",
+        "checkedAt": "2026-12-06T16:11:10.121625Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lisnard-economies-annuelles-2026",
+        "checkedAt": "2026-12-06T16:11:10.582356Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "lisnard-chiffrage-2026",
+        "checkedAt": "2026-12-06T16:11:10.842246Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "arthaud-discours-2026",
+        "checkedAt": "2026-12-06T16:11:10.990138Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "arthaud-depliant-2026",
+        "checkedAt": "2026-12-06T16:11:11.153404Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "equinoxe-contre-budget-2027",
+        "checkedAt": "2026-12-06T16:11:11.203821Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lfi-numerique",
+        "checkedAt": "2026-12-06T16:11:11.406179Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "philippe-ia",
+        "checkedAt": "2026-12-06T16:11:11.739793Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "attal-ia",
+        "checkedAt": "2026-12-06T16:11:11.847266Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "retailleau-donnees-sensibles",
+        "checkedAt": "2026-12-06T16:11:12.111277Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "retailleau-achats-numeriques",
+        "checkedAt": "2026-12-06T16:11:12.367267Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "retailleau-data-centers",
+        "checkedAt": "2026-12-06T16:11:12.807687Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pcf-securite-numerique",
+        "checkedAt": "2026-12-06T16:11:12.861923Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "dlf-cybersecurite-etat",
+        "checkedAt": "2026-12-06T16:11:13.413642Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "dlf-souverainete-numerique",
+        "checkedAt": "2026-12-06T16:11:14.158360Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "echanges-lisnard-souverainete",
+        "checkedAt": "2026-12-06T16:11:15.292482Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "ecologistes-projet-2027-pdf",
+        "checkedAt": "2026-12-06T16:11:16.058372Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "retailleau-vauban-numerique",
+        "checkedAt": "2026-12-06T16:11:16.098572Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "attal-calcul-europeen",
+        "checkedAt": "2026-12-06T16:11:16.557420Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "retailleau-innovation-ia",
+        "checkedAt": "2026-12-06T16:11:16.826484Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "retailleau-formation-actifs-ia",
+        "checkedAt": "2026-12-06T16:11:17.210398Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "attal-tuteur-ia",
+        "checkedAt": "2026-12-06T16:11:17.395906Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "attal-assistant-medical-ia",
+        "checkedAt": "2026-12-06T16:11:18.017388Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "attal-ia-europeenne",
+        "checkedAt": "2026-12-06T16:11:19.046450Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "attal-enseignants-ia",
+        "checkedAt": "2026-12-06T16:11:19.246119Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pcf-roussel-recherche-ia",
+        "checkedAt": "2026-12-06T16:11:20.458784Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "retailleau-financement-entreprises-ia",
+        "checkedAt": "2026-12-06T16:11:21.050859Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "retailleau-equipement-entreprises-ia",
+        "checkedAt": "2026-12-06T16:11:21.660039Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "retailleau-ia-services-publics",
+        "checkedAt": "2026-12-06T16:11:22.140712Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "retailleau-marianne",
+        "checkedAt": "2026-12-06T16:11:22.928949Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "kazib-smic-octobre-2026",
+        "checkedAt": "2026-12-06T16:11:24.783712Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "labib-lettre-finances-2026",
+        "checkedAt": "2026-12-06T16:11:25.022661Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "rn-retraites-17-novembre-2026",
+        "checkedAt": "2026-12-06T16:11:26.155635Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "rn-lettre-logement-2026",
+        "checkedAt": "2026-12-06T16:11:26.200985Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "rn-logement-priorite-2026",
+        "checkedAt": "2026-12-06T16:11:26.421307Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "ps-projet-2027-vivre-libres",
+        "checkedAt": "2026-12-06T16:11:26.713183Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "ps-projet-2027-securites",
+        "checkedAt": "2026-12-06T16:11:27.639255Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "ps-projet-2027-egalite",
+        "checkedAt": "2026-12-06T16:11:28.250553Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "glucksmann-100-jours-accessible",
+        "checkedAt": "2026-12-06T16:11:29.262129Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "retailleau-projet-faq",
+        "checkedAt": "2026-12-06T16:11:29.621993Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "retailleau-32-md-economies",
+        "checkedAt": "2026-12-06T16:11:30.599113Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lfi-droit-logement-2027",
+        "checkedAt": "2026-12-06T16:11:31.117780Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "collovati-projet-2027",
+        "checkedAt": "2026-12-06T16:11:31.444147Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "legendre-projet-2027",
+        "checkedAt": "2026-12-06T16:11:32.456919Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "mathieu-projet-2027",
+        "checkedAt": "2026-12-06T16:11:32.866696Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "mlekuz-programme-2027",
+        "checkedAt": "2026-12-06T16:11:32.929318Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "mei-projet-2027",
+        "checkedAt": "2026-12-06T16:11:33.029559Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "animaliste-markovic-2026",
+        "checkedAt": "2026-12-06T16:11:33.139917Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "cheve-remontee-citoyenne",
+        "checkedAt": "2026-12-06T16:11:33.489661Z",
+        "lastSuccessAt": "2026-11-30T20:00:05.550285Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "lalanne-projet-2027",
+        "checkedAt": "2026-12-06T16:11:33.806627Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "groupe-rn-contre-budget-2027",
+        "checkedAt": "2026-12-06T16:11:34.015625Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "hatvp-presidentielle-2027",
+        "checkedAt": "2026-12-06T16:11:34.247595Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "rn-ukraine-communique",
+        "checkedAt": "2026-12-06T16:11:34.660449Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "lfi-2027-biodiversite",
+        "checkedAt": "2026-12-06T16:11:34.749742Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lfi-2027-conditions-elevage",
+        "checkedAt": "2026-12-06T16:11:34.767218Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "ps-projet-refaire-societe",
+        "checkedAt": "2026-12-06T16:11:34.790860Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "lfi-plan-pauvrete-2027",
+        "checkedAt": "2026-12-06T16:11:35.091968Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "renaissance-convention-regalien",
+        "checkedAt": "2026-12-06T16:11:36.034605Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "ecologistes-narcotrafic-chiffrement",
+        "checkedAt": "2026-12-06T16:11:36.154277Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "philippe-volume-un-presentation",
+        "checkedAt": "2026-12-06T16:11:36.295969Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "villepin-lettre",
+        "checkedAt": "2026-12-06T16:11:36.426670Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "villepin-programme",
+        "checkedAt": "2026-12-06T16:11:36.759961Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "pcf-loos-avion-decembre",
+        "checkedAt": "2026-12-06T16:11:37.082630Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "zemmour-toulon-discours",
+        "checkedAt": "2026-12-06T16:11:37.263515Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "kazib-paris-retransmission",
+        "checkedAt": "2026-12-06T16:11:37.328846Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "kazib-programme-campagne",
+        "checkedAt": "2026-12-06T16:11:37.678534Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "cazeneuve-lettre",
+        "checkedAt": "2026-12-06T16:11:37.770148Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "attal-restos-modele-social",
+        "checkedAt": "2026-12-06T16:11:38.037025Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "service-public-csg-salaires",
+        "checkedAt": "2026-12-06T16:11:38.109286Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "inventaire-sru-2026",
+        "checkedAt": "2026-12-06T16:11:38.356313Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "drees-apl-premier-recours-2024",
+        "checkedAt": "2026-12-06T16:11:38.398491Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "egger-ric-revision-2027",
+        "checkedAt": "2026-12-06T16:11:39.064347Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "nouvelle-energie-livret-sante-mai-2026",
+        "checkedAt": "2026-12-06T16:11:39.578489Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "villepin-chapitre-13",
+        "checkedAt": "2026-12-06T16:11:39.654738Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "villepin-chapitre-14",
+        "checkedAt": "2026-12-06T16:11:40.282675Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lfi-plan-sante-detail-2027",
+        "checkedAt": "2026-12-06T16:11:40.310252Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "dlf-famille-2026",
+        "checkedAt": "2026-12-06T16:11:40.657487Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lfi-plan-enfance-2027",
+        "checkedAt": "2026-12-06T16:11:40.742293Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lfi-enfance-annonce-novembre",
+        "checkedAt": "2026-12-06T16:11:41.333659Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "agenda-lalanne-tournee-2027",
+        "checkedAt": "2026-12-06T16:11:41.471814Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "agenda-arthaud-valence",
+        "checkedAt": "2026-12-06T16:11:41.884989Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "agenda-arthaud-rouen",
+        "checkedAt": "2026-12-06T16:11:41.910124Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "dlf-projet-ia",
+        "checkedAt": "2026-12-06T16:11:41.986580Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "equinoxe-programme-synthetique",
+        "checkedAt": "2026-12-06T16:11:42.395642Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lfi-ruralites-plan-2027",
+        "checkedAt": "2026-12-06T16:11:42.783172Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "mathieu-itineraire-maires",
+        "checkedAt": "2026-12-06T16:11:43.057303Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "polony-cahier-17-novembre",
+        "checkedAt": "2026-12-06T16:11:43.227815Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "polony-cahier-doleances",
+        "checkedAt": "2026-12-06T16:11:43.409806Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "dupont-aignan-sauvetage-agriculture",
+        "checkedAt": "2026-12-06T16:11:43.487358Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "ps-projet-agriculture-nature",
+        "checkedAt": "2026-12-06T16:11:43.905396Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "place-publique-agriculture-fevrier",
+        "checkedAt": "2026-12-06T16:11:44.550544Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "lr-rearmer-agriculture",
+        "checkedAt": "2026-12-06T16:11:45.032876Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "retailleau-presentation-agriculture",
+        "checkedAt": "2026-12-06T16:11:45.244330Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "villepin-programme-reconciliation-agricole",
+        "checkedAt": "2026-12-06T16:11:45.770692Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "herlin-programme",
+        "checkedAt": "2026-12-06T16:11:45.819003Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "agenda-kazib-toulouse",
+        "checkedAt": "2026-12-06T16:11:46.135937Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "nouvelle-energie-agriculture-2027",
+        "checkedAt": "2026-12-06T16:11:46.236131Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "animalistes-abandons-2026",
+        "checkedAt": "2026-12-06T16:11:46.378825Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "animalistes-esod-2026",
+        "checkedAt": "2026-12-06T16:11:46.477671Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "animalistes-chasse-climat-2026",
+        "checkedAt": "2026-12-06T16:11:46.950524Z",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "melenchon-bondy-24-novembre",
+        "checkedAt": "2026-12-06T16:11:47.214988Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "melenchon-agen-24-novembre",
+        "checkedAt": "2026-12-06T16:11:47.537961Z",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "dlf-agriculture",
+        "checkedAt": "2026-12-06T16:11:48.493992Z",
+        "initialFingerprint": "73a011fb9488145ecb9d65e565ef72d5bd5f425638591dc5c015a5e3de2ff73f",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "dlf-culture-patrimoine",
+        "checkedAt": "2026-12-06T16:11:48.712385Z",
+        "initialFingerprint": "0142a60478f96a53be7e16214bc39b6bc2f4a7c2dbf9ac71141b31ac397c056f",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "dlf-combat-pour-les-femmes",
+        "checkedAt": "2026-12-06T16:11:49.322446Z",
+        "initialFingerprint": "838b936bf53f5377c84d9d7811d0e4bd30ad82bb93fbc1f45db9967db98e580a",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "dlf-handicap",
+        "checkedAt": "2026-12-06T16:11:49.879434Z",
+        "initialFingerprint": "05774c9360c64c5d59c82585f424e465f97d1e2ea8ed076611c23b15e0168fbc",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "dlf-justice",
+        "checkedAt": "2026-12-06T16:11:51.147965Z",
+        "initialFingerprint": "26ff06262e6fe8093345416cb87f44122691b3e794da43922a9fa24508720f0c",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "dlf-logement",
+        "checkedAt": "2026-12-06T16:11:51.279926Z",
+        "initialFingerprint": "9d2df6cc8ff8e6c9eae1602231a22fef2d8713b45432470e15cf1e65259503eb",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "dlf-instruction-publique",
+        "checkedAt": "2026-12-06T16:11:52.978225Z",
+        "initialFingerprint": "d74298c0c26242e06c846abbf71ed8e5add75a90954042e6a25660c1eaef7635",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "dlf-affaires-europeennes",
+        "checkedAt": "2026-12-06T16:11:54.773727Z",
+        "initialFingerprint": "2a0faf5503d4c76cd156cdedb6e6d8a685eb1ea3e003f7bb98412a4066e86a77",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "dlf-equilibre-territoire-monde-rural",
+        "checkedAt": "2026-12-06T16:11:56.578069Z",
+        "initialFingerprint": "fb68738ce0bd4ad1fe4fc2426fea6e861e970bbe0d0b1ff13a865c8ce5138bb3",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "dlf-refonder-et-moraliser-notre-democratie",
+        "checkedAt": "2026-12-06T16:11:58.223169Z",
+        "initialFingerprint": "b13a50019bd67823eda45430500a80054eed863274e661adf595c1357a4301bc",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "dlf-transport-automobilistes",
+        "checkedAt": "2026-12-06T16:12:00.059148Z",
+        "initialFingerprint": "86a3176cb2b82d0fda0a17b2a4e4ab27de8e77c414ffc27f6270ee1541b5c4aa",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lepen-retraites-document-24-novembre",
+        "checkedAt": "2026-12-06T16:12:01.820808Z",
+        "initialFingerprint": "a3258c022493035b1c0f8e79253e354d0cbaaf10c8d303cb6f0fd6c01e8ef1c2",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lepen-protection-enfance-moissac-2026",
+        "checkedAt": "2026-12-06T16:12:02.578580Z",
+        "initialFingerprint": "577bfd369d7bd3d9d23e1ef0502eda4edfa21b8e7294ec6318f27908a48bf620",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lepen-europe-bruxelles-2026",
+        "checkedAt": "2026-12-06T16:12:03.682039Z",
+        "initialFingerprint": "de5cbff08bdf00c726782a29b65de2a2fc05810d0293f4b45225562ed50786db",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lepen-plan-redressement-budgetaire-2026",
+        "checkedAt": "2026-12-06T16:12:04.212630Z",
+        "initialFingerprint": "454b240e87d860c0623c57a60684c587060c5213a5ed226a82cbf607c72bb2e9",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "retailleau-livret-immigration-2026",
+        "checkedAt": "2026-12-06T16:12:05.509332Z",
+        "initialFingerprint": "1cf4f51125fbb119a12c2f45c73b0f553babeb21d087800b469646a59fe19cec",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pcf-jeunesse",
+        "checkedAt": "2026-12-06T16:12:05.874465Z",
+        "initialFingerprint": "c965f6cec631529adcb22d024862d7e7218f3a4358801ff692df984ef918c8e9",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "arthaud-brochure-juin",
+        "checkedAt": "2026-12-06T16:12:05.892360Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "lisnard-temps-travail",
+        "checkedAt": "2026-12-06T16:12:06.237814Z",
+        "initialFingerprint": "15451af98a48713bff120ed65f0dfc677797aa208555a1ccd3123a732d5e9709",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "roussel-universite",
+        "checkedAt": "2026-12-06T16:12:06.333434Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "pcf-logement",
+        "checkedAt": "2026-12-06T16:12:06.664551Z",
+        "initialFingerprint": "776968529c796180ca87c58b6372425bfd7c701959a208d415fb981cf26ec1b1",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pcf-handicap",
+        "checkedAt": "2026-12-06T16:12:07.139328Z",
+        "initialFingerprint": "69b699932cf06455b88644ae3db9a14c002d233d70cd768ec48885416e538934",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lisnard-destin",
+        "checkedAt": "2026-12-06T16:12:07.543505Z",
+        "initialFingerprint": "7688fc38de41df10bdc3bfd666cceaf448743711881939665cebf0b8dd514551",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "lisnard-ambition",
+        "checkedAt": "2026-12-06T16:12:07.632184Z",
+        "initialFingerprint": "dbf6b0f6fd0ed26625464c3cb054dd5dcdd3e0e13eefd4737be29d3bb2eff086",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "lisnard-civique",
+        "checkedAt": "2026-12-06T16:12:08.413941Z",
+        "initialFingerprint": "57e66ce6935679489f9a4673cd03b1efcad760a7411840d6e3d1521064eab4e3",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "pcf-mobilites",
+        "checkedAt": "2026-12-06T16:12:09.095567Z",
+        "initialFingerprint": "7a30614079448ae69fbb5ef3120f3c7a485937324ee1181e911f530c267387d3",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pcf-securite-sociale",
+        "checkedAt": "2026-12-06T16:12:09.545056Z",
+        "initialFingerprint": "6d065601b6c0e277599fc4c85ab89415a144579f62ce61bd1a19cda7aaed9a7d",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "labib-discours-2026",
+        "checkedAt": "2026-12-06T16:12:10.135293Z",
+        "initialFingerprint": "2b3a10cd2a3cd6d38cc3660aaf0bde28e8fd1c332aa99edee95d72c3519e2f7d",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "becht-livre-4",
+        "checkedAt": "2026-12-06T16:12:10.536474Z",
+        "initialFingerprint": "f849013130224c60e2c2ce3144413c0ab71dd5e167ae3f7ab903bf438634624e",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "becht-livre-5",
+        "checkedAt": "2026-12-06T16:12:11.066051Z",
+        "initialFingerprint": "d7dd5ba5d26c1674b08f3431e66c8ad1513a9cf9c7760ef5a240e7e349abe329",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "becht-livre-6",
+        "checkedAt": "2026-12-06T16:12:11.472327Z",
+        "initialFingerprint": "38f27dbcb78803226f793a9fdd811ff8c3dbb71cc88cedb9b85943afc513a1c2",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "becht-livre-7",
+        "checkedAt": "2026-12-06T16:12:11.855742Z",
+        "initialFingerprint": "f9331660d70edc4f01011e68abe6c358c0154d6d19086f538b66125e6572d34c",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "becht-livre-8",
+        "checkedAt": "2026-12-06T16:12:11.868985Z",
+        "initialFingerprint": "4cf044c054e43639c2bac42ebeb251aa10b775958ab51e7c18143fca99782b9e",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "becht-livre-9",
+        "checkedAt": "2026-12-06T16:12:13.094347Z",
+        "initialFingerprint": "40caff9c2b0f5a849d74e35e5dde00ddbb7eb353efc2ef77b07531be1044b13c",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "becht-livre-10",
+        "checkedAt": "2026-12-06T16:12:14.632431Z",
+        "initialFingerprint": "d0960afc1f0578cccebb5f8d5a5b64b0619c6441fc689fba597a4f13e1c856ed",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "dlf-affaires-etrangeres",
+        "checkedAt": "2026-12-06T16:12:16.102958Z",
+        "initialFingerprint": "e64d1c50646448d4d60d9e2417cb75c7d333ede3e594eee70339a6a9481a0f6c",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "dlf-defense",
+        "checkedAt": "2026-12-06T16:12:16.904192Z",
+        "initialFingerprint": "03fef2510f46201021824a8002f5bb2ca9433e5f3425394b2237f31653017c63",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "dlf-francais-de-l-etranger",
+        "checkedAt": "2026-12-06T16:12:17.632464Z",
+        "initialFingerprint": "5f9dba76eac920d4e7e6005565af181847e5595b2a90e7d6b07a17a90462a381",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "dlf-grand-partenariat-entre-la-france-et-l-afrique",
+        "checkedAt": "2026-12-06T16:12:18.808802Z",
+        "initialFingerprint": "6b2b4cf59fd811fad42d59b3e38a79c7228a624a190310bc35243c95c4649569",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "dlf-famille",
+        "checkedAt": "2026-12-06T16:12:19.153151Z",
+        "initialFingerprint": "c2d9ceffbc015be06780ea3292bd0630fdd3e0dcf97f4f7efe8bf2ef1436c747",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "dlf-immigration-et-assimilation",
+        "checkedAt": "2026-12-06T16:12:20.504667Z",
+        "initialFingerprint": "7278f8f5efc522f0d135990dee4f57a50c362e1555b37905de84bc481c34f5a5",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "dlf-retraites",
+        "checkedAt": "2026-12-06T16:12:20.680271Z",
+        "initialFingerprint": "ed8e2a72b24e5540d06f4b55e65ea403e2c0dbdc3aa7a28c0e17ff7a1ebb8f1e",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "dlf-sante",
+        "checkedAt": "2026-12-06T16:12:22.331530Z",
+        "initialFingerprint": "3a783db7753bc00b2ee200f0cafed7bda815348c5182ed5573d003b424eed4bd",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "dlf-dependance-fin-de-vie",
+        "checkedAt": "2026-12-06T16:12:24.156528Z",
+        "initialFingerprint": "332b3564034be8810c6e62d26f382bf63902e0e62926d1f7083f693486977d32",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "dlf-bien-etre-animal",
+        "checkedAt": "2026-12-06T16:12:25.974610Z",
+        "initialFingerprint": "37dba88f6ec3135a33628ba8a749e332e02bda0895e28301edec18a9db9b4a22",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "dlf-outre-mer",
+        "checkedAt": "2026-12-06T16:12:27.732024Z",
+        "initialFingerprint": "425f21fd619a5758167deacb64d4469a78d6da2f09fb6eff010ddc196bdce597",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "dlf-enseignement-superieur",
+        "checkedAt": "2026-12-06T16:12:29.681049Z",
+        "initialFingerprint": "7f0671937810dd1f21d46cd41bc328f96bd4f9fdf4449aec4a8830e0e66b12fb",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "dlf-securite",
+        "checkedAt": "2026-12-06T16:12:31.501505Z",
+        "initialFingerprint": "5a1da3a0e4d6d6197d0362976942eb93a1732d137796a5932c05432c24ead102",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "dlf-environnement-energie",
+        "checkedAt": "2026-12-06T16:12:33.306941Z",
+        "initialFingerprint": "258d62e31754e4fb01f096ede310d3fba543fb5428b70070a325697e947877a2",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "dlf-politique-mer",
+        "checkedAt": "2026-12-06T16:12:35.100762Z",
+        "initialFingerprint": "edb6c278ddba61b1ec3a057096ad60ca64d35ec16e1ebc73a242a85472736f6e",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "dlf-sport-associations",
+        "checkedAt": "2026-12-06T16:12:36.942385Z",
+        "initialFingerprint": "d0b1f6b87be5453af377285960e4bccc580febbe6f43a10024d7821758f6d471",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "attal-programme-contingent-heures-supplementaires",
+        "checkedAt": "2026-12-06T16:12:38.757184Z",
+        "initialFingerprint": "99409266fcb4a40d8d9139a93082b6473dd0ee1034b7bc1b399c397b4dfe7e41",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "retailleau-etablissements-publics-autonomes",
+        "checkedAt": "2026-12-06T16:12:38.993614Z",
+        "initialFingerprint": "a81a71257154f560803fbb73d207faeb007cc3c0105149c82044a90428bd93c6",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "glucks-salaires-2027",
+        "checkedAt": "2026-12-06T16:12:40.156478Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "lepen-orleans-2026",
+        "checkedAt": "2026-12-06T16:12:40.659331Z",
+        "initialFingerprint": "1cb81939647c441d2c57f7a2f3e5e919dd5e479258c51fe22688ffd3a1884a54",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lisnard-interview-cnews-octobre-2026",
+        "checkedAt": "2026-12-06T16:12:40.754928Z",
+        "initialFingerprint": "cea74c202774cfc86655c475563b3eee6cd1740e0a8a284c4ebab2e885b69256",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "lfi-plan-esr-2027",
+        "checkedAt": "2026-12-06T16:12:41.507931Z",
+        "initialFingerprint": "2b5c4777ac7cd174724634289f4dfcb733935652fa0f26a881082c29373b0535",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lfi-plan-feminisme-2027",
+        "checkedAt": "2026-12-06T16:12:41.845110Z",
+        "initialFingerprint": "73d7eab9c23bc248fd6c09a40bc6129ff71fcfc4b7e316c2d3ef5913b143c958",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lfi-plan-mer-2027",
+        "checkedAt": "2026-12-06T16:12:41.985061Z",
+        "initialFingerprint": "f7403e5308305bf631cd8ebd83109618771768a60d31b1bda080893dd3417cee",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lepen-journal-campagne-2027",
+        "checkedAt": "2026-12-06T16:12:42.720471Z",
+        "initialFingerprint": "3c83b811d3603aa1ef18c76f9a6e471b9358e479eea3a2947199442ceddf3ece",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "lepen-henin",
+        "checkedAt": "2026-12-06T16:12:43.187788Z",
+        "initialFingerprint": "5e7835fc38731a39f8fd7be1896d8abc8f1336d5e42039709b454d6f95ff31b3",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lepen-livret-energie",
+        "checkedAt": "2026-12-06T16:12:43.449202Z",
+        "initialFingerprint": "c9138e4670e1e726879e06d625f4bdc87843a1dc191a059a55a5dbbb4ce7d0ed",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lisnard-22-novembre",
+        "checkedAt": "2026-12-06T16:12:43.946508Z",
+        "initialFingerprint": "2ecd2fe63a06a22c32feb1fb5fa4945365e549de993d26e10eb7491310ff6859",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "melenchon-ruralite",
+        "checkedAt": "2026-12-06T16:12:44.523399Z",
+        "initialFingerprint": "5c484ec81ca81929abaa6d35c66055b0e7038f3095655d4da46e1788a95519cb",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "glucksmann-tribune-ukraine-24-fevrier",
+        "checkedAt": "2026-12-06T16:12:44.661450Z",
+        "initialFingerprint": "ac8943889693ff5c1a48ab8eb97e59ae9c18b08a61be0af558ded08f6309206e",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "nouvelle-energie-questions-ukraine",
+        "checkedAt": "2026-12-06T16:12:44.704248Z",
+        "initialFingerprint": "556bcb98f7fd23d8791e6f90ed7d232ea260a95370f172274f468da5311b5b0a",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "lfi-mise-au-point-ukraine-9-novembre",
+        "checkedAt": "2026-12-06T16:12:45.064446Z",
+        "initialFingerprint": "d8f5769dcbb9e705483f63911ebd639abf3edd4ea5a5f838ad5c7cb5c3e2ab08",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "lisnard-questions-droits-succession",
+        "checkedAt": "2026-12-06T16:12:45.415795Z",
+        "initialFingerprint": "9c3acd1e0b8c187fb6f0dd5ed264cb5ead3a179ff052238d3771453f62fff12a",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "lfi-sante-pdf",
+        "checkedAt": "2026-12-06T16:12:45.829276Z",
+        "initialFingerprint": "94c658baaa7d187acf9d1ed01753ac453247cc686b8a6555e4fd8fe2ec368a95",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lfi-enfance-pdf",
+        "checkedAt": "2026-12-06T16:12:46.098694Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "glucksmann-lettre-aout-2026",
+        "checkedAt": "2026-12-06T16:12:46.124858Z",
+        "initialFingerprint": "4bf4f7de6da9dc74125496bec4c67d828bb88275c2bb2d03e8180b25390985d1",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "place-publique-propositions-crise-2026",
+        "checkedAt": "2026-12-06T16:12:46.753518Z",
+        "initialFingerprint": "969335f852d6889820ccceb2310e36771ad8ea9e065f2afb898d89ebee240394",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lfi-pauvrete-pdf",
+        "checkedAt": "2026-12-06T16:12:47.397839Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "lepen-tract-4",
+        "checkedAt": "2026-12-06T16:12:47.484784Z",
+        "initialFingerprint": "f078e09fda2d0235c180ccda5d1c364b067f8ee875bfaaaf831a69e7ec4bf336",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "philippe-adaptation-actualites",
+        "checkedAt": "2026-12-06T16:12:47.529179Z",
+        "initialFingerprint": "9ffa6b3ee4d66d7402476058ab968463f92db6e32c3d4f021269d5ff6fee0192",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "pic-presse",
+        "checkedAt": "2026-12-06T16:12:48.714421Z",
+        "initialFingerprint": "1a15be240812675062d7ac09287e1f59233c9d21c02e80f84e180a105dcf2137",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "pic-strategie",
+        "checkedAt": "2026-12-06T16:12:48.746585Z",
+        "initialFingerprint": "fe3b8653f80f05f8d434b4b1d3b5d1ca89d40693850ee2a13055525bfb7b5225",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "pic-accueil",
+        "checkedAt": "2026-12-06T16:12:48.917320Z",
+        "initialFingerprint": "7bc54d0f1cc52e72929d5ab8aa1cb47418e8890b5a4e25f368d6fd450e772f5f",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "pic-constitution",
+        "checkedAt": "2026-12-06T16:12:49.539419Z",
+        "initialFingerprint": "50096b344a23670a27c68e1bd8c7fb8adfa58dac7523380c1d3e84b3446324d6",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pic-journal",
+        "checkedAt": "2026-12-06T16:12:49.993426Z",
+        "initialFingerprint": "cc0c2b3ef4e9f796f9555d14ee40755d870086c337764e35b81e3bbabb92c511",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "pic-questions",
+        "checkedAt": "2026-12-06T16:12:50.521046Z",
+        "initialFingerprint": "e2550dd3e6ef2448658ed620b3c97a3801d42c79811d7b254618c820a940cab3",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pic-manifeste",
+        "checkedAt": "2026-12-06T16:12:53.085037Z",
+        "initialFingerprint": "7d554e3b23ee52374764f39f85fb19f85e0e52d8ec7adacbe598ff369cd497bf",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pic-plan",
+        "checkedAt": "2026-12-06T16:12:55.680443Z",
+        "initialFingerprint": "153ff194adff4c46de7ef0017d10d199138483c4250fe097dd219f3d4656dd6e",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pic-plan-droit",
+        "checkedAt": "2026-12-06T16:12:58.412605Z",
+        "initialFingerprint": "fb5cd6d3bc5f403b1cf908821d0510dea033361cd756344e1abd5b5e6858bc2a",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pic-plan-epargne",
+        "checkedAt": "2026-12-06T16:13:00.903109Z",
+        "initialFingerprint": "d29ac63b118e021190871314a5c5c5be0a9e5abddda1fbb447e1f7f0be7e33f5",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pic-plan-rempart",
+        "checkedAt": "2026-12-06T16:13:03.480006Z",
+        "initialFingerprint": "61065aec5c1d8550a8311903c60ee0750bea1528785226815be8bff43e8f2d0b",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pic-plan-relevement",
+        "checkedAt": "2026-12-06T16:13:06.178165Z",
+        "initialFingerprint": "4b4c3936becc6cd410e41b740b5b729cbe95c48b8f9db9425f577949054e0bc6",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pic-plan-controle",
+        "checkedAt": "2026-12-06T16:13:09.039785Z",
+        "initialFingerprint": "8b0645258f459fa001844a4eef4080bac9a2a8428b2221b11eb2c7ad232fac67",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pic-titre-i",
+        "checkedAt": "2026-12-06T16:13:11.958760Z",
+        "initialFingerprint": "9fa5f96c257a759c2420b99b64ee03fa2bb9b2a9551278c350ac0d3d6896dd83",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pic-titre-ii",
+        "checkedAt": "2026-12-06T16:13:14.806035Z",
+        "initialFingerprint": "502613f81eaa5e075b413524188ac221466896b6c72c604ed0d278e7a1c961ae",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "pic-titre-iii",
+        "checkedAt": "2026-12-06T16:13:17.622929Z",
+        "initialFingerprint": "6a9a19e11a0f6aa58766520f5cc445bbe624b33c78cc8ce6604c7eac7aa4487c",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pic-titre-iv",
+        "checkedAt": "2026-12-06T16:13:20.448111Z",
+        "initialFingerprint": "c6fcc1a139b92d15ff25a03e7b6168e0e57c667a18b7667bad4f818de125e6bd",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pic-titre-v",
+        "checkedAt": "2026-12-06T16:13:23.033600Z",
+        "initialFingerprint": "a04b8c219f7d9c431bf022ea80ca5efb3836bf6f5590d98ba0b28567e036e4cd",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pic-titre-vi",
+        "checkedAt": "2026-12-06T16:13:26.017147Z",
+        "initialFingerprint": "206d9a3b0dbe3a5c97d14fdf9dac679de36ddcc38fa8723fa7c2b57993e2bc1a",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pic-titre-vii",
+        "checkedAt": "2026-12-06T16:13:28.703275Z",
+        "initialFingerprint": "40f8bc938d61c39a38db3cadd91ecaa95598ccc864d3b312be05533d798e75ad",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pic-titre-viii",
+        "checkedAt": "2026-12-06T16:13:31.706368Z",
+        "initialFingerprint": "b139adee9080964b7a04204e29771b96d755ba06930578cfe84f6e33c7c5d874",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pic-titre-ix",
+        "checkedAt": "2026-12-06T16:13:34.395954Z",
+        "initialFingerprint": "d2543934262e2f71e4bb693a3070a3f3b125b467d2cc1e63615b907c64fa687b",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pic-titre-x",
+        "checkedAt": "2026-12-06T16:13:37.062761Z",
+        "initialFingerprint": "314060bcfedeba1f3a04a434abe6fe54be6e8cf06109cdfd5a20257771cb7486",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pic-titre-xi",
+        "checkedAt": "2026-12-06T16:13:39.707962Z",
+        "initialFingerprint": "21c9970ca2ae3f97e56c51cb5ed7ae0a6fed9d0a9fd73eeecf2dfa14e6aa2679",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pic-titre-xii",
+        "checkedAt": "2026-12-06T16:13:42.337171Z",
+        "initialFingerprint": "9196ff625a6ea91ce60dafd0c6ca9f04f0016d326c0acb4c8bca2d48cb2ceaa7",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pic-titre-xiii",
+        "checkedAt": "2026-12-06T16:13:45.008293Z",
+        "initialFingerprint": "e49158f2113421db50476a8e52c5b4d68f614a9a826559ae46f09e6203c195ac",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pic-titre-xiv",
+        "checkedAt": "2026-12-06T16:13:47.595806Z",
+        "initialFingerprint": "6306fba399ec775b94577342640275c6d61bf6739ec3265d4f0ef5e5f8d609aa",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pic-titre-xv",
+        "checkedAt": "2026-12-06T16:13:50.263401Z",
+        "initialFingerprint": "cce7036f3b3a15cfef5cbbd5f3efff939bf5ce517400a2a7c1803918d02cb15a",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pic-titre-xvi",
+        "checkedAt": "2026-12-06T16:13:52.898531Z",
+        "initialFingerprint": "81225d4dadb53a19f9d7e87bba98643b5a092000dc5a2e83cb53e694af98bba1",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pic-titre-xvii",
+        "checkedAt": "2026-12-06T16:13:55.631638Z",
+        "initialFingerprint": "71fd0adab57163e9a3b588effbead8283527150111cec077e8c23033d031c31a",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pic-titre-xviii",
+        "checkedAt": "2026-12-06T16:13:58.225681Z",
+        "initialFingerprint": "780dca8497fd44459272fbacc607edc4fbe990e18dba21522c96e74d9210cd02",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "pic-titre-xix",
+        "checkedAt": "2026-12-06T16:14:00.864300Z",
+        "initialFingerprint": "6c2000265a91e455bea91c51527ed2ba584a754d5f9594f061769e43d34c1230",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pic-titre-xx",
+        "checkedAt": "2026-12-06T16:14:03.478357Z",
+        "initialFingerprint": "12ea137823c602a19f4d6536d633221cd6d1230f4b54104dcc7ac65127224c26",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pic-titre-xxi",
+        "checkedAt": "2026-12-06T16:14:06.125293Z",
+        "initialFingerprint": "48460872ed8f9629fd6a207f6a120e8ff9053b46259a16895336eea385827ad5",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "tinland-programme",
+        "checkedAt": "2026-12-06T16:14:08.970451Z",
+        "initialFingerprint": "621830f2697b8e15a5a52f8f314f0f0642c1e9364501c74e711d403ce13751de",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "tinland-biographie",
+        "checkedAt": "2026-12-06T16:14:09.390654Z",
+        "initialFingerprint": "f931e93ade775ad2b2641c6efca906e1d0100c876bf26d42725f5130cfa76df2",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "tinland-politique-europeenne",
+        "checkedAt": "2026-12-06T16:14:10.576359Z",
+        "initialFingerprint": "e48d7674636f5c392c3b45dcb6cfdfe77323016a94824a91eac395a12efd80f2",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "tinland-grands-plans-nationaux",
+        "checkedAt": "2026-12-06T16:14:11.633983Z",
+        "initialFingerprint": "ee662c70f8cd8cef697061b4a26a3050c6ef2267ef6cabd41aef11a39855aae8",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "tinland-politique-interieure",
+        "checkedAt": "2026-12-06T16:14:11.755082Z",
+        "initialFingerprint": "0490ad4ccf67b6167eac5bc9f45fc3729a8898dd3ea6a2a223bb85365c3afdbb",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "tinland-economie",
+        "checkedAt": "2026-12-06T16:14:12.949920Z",
+        "initialFingerprint": "e7f5b70ffa9e81afb11642ceb048a2304e790608b6ebb4ec8329e5ea13a2d862",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "tinland-social",
+        "checkedAt": "2026-12-06T16:14:14.123623Z",
+        "initialFingerprint": "e3f1dd128969574314265abfd20a244cf5e44ca7ee75bb38e6f647d478bf5c33",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "tinland-famille",
+        "checkedAt": "2026-12-06T16:14:14.540491Z",
+        "initialFingerprint": "107687e114cb9cd332ffb5097d1ac8a93a7459788eef0dcb6a4aafac48d4e36f",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "tinland-education",
+        "checkedAt": "2026-12-06T16:14:15.319777Z",
+        "initialFingerprint": "baeca038276907dcdaf8431369035eba93c3c7eeddb0c608935d12d8ceeb494d",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "tinland-sante",
+        "checkedAt": "2026-12-06T16:14:16.512630Z",
+        "initialFingerprint": "6fbfe0a1797214972337adf904b46e8f4efc17b481fb3379ae361075686c8df3",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "tinland-logement",
+        "checkedAt": "2026-12-06T16:14:17.274985Z",
+        "initialFingerprint": "b522b9dd87fb65a03b504d4c27207f1fbf1b765ea349ec3a51c13b53ad61a37a",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "tinland-loutre-mer",
+        "checkedAt": "2026-12-06T16:14:17.690690Z",
+        "initialFingerprint": "e32171840fce9eb0e342d97e7319adf3dfe033a9aff2ffdb7fad4caa7e1b17a2",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "tinland-agriculture",
+        "checkedAt": "2026-12-06T16:14:18.883801Z",
+        "initialFingerprint": "c8109ff2f2de131088569ae5adcba4012b8035aae549fef9e024f664c65d117f",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "tinland-energie",
+        "checkedAt": "2026-12-06T16:14:20.071669Z",
+        "initialFingerprint": "274899d383d649ca6f9219caa44ce2a0ddc3249c40f0c99c6213305a2c253ea5",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "tinland-transport",
+        "checkedAt": "2026-12-06T16:14:21.241735Z",
+        "initialFingerprint": "374614814b4af4062b1ccf669a9dcafbd2977256cddee84386c4d4cef604c193",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "tinland-spatial",
+        "checkedAt": "2026-12-06T16:14:22.423043Z",
+        "initialFingerprint": "8cf34526399bf80af45021dc9c6fab64b676a76aa4655018ce199e22afc335da",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "tinland-environnement",
+        "checkedAt": "2026-12-06T16:14:23.592640Z",
+        "initialFingerprint": "51748b00771deccd21d0185d0789181152bb58f261fec0b59473aa022ad0d76b",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "tinland-vie-politique",
+        "checkedAt": "2026-12-06T16:14:24.807129Z",
+        "initialFingerprint": "8adefca382b9f1e50cfb3284e35b3e396a42901120b91b464172c2aae375f334",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "tinland-militaire",
+        "checkedAt": "2026-12-06T16:14:25.983849Z",
+        "initialFingerprint": "ab537375b8bd0ab0bb217c89753fe06ec0c0b8dde3380bd58d74f0b6e349d8cd",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "tinland-justice",
+        "checkedAt": "2026-12-06T16:14:27.163324Z",
+        "initialFingerprint": "9d30d1c2a3019c241fc83485c6e4482a2677bb677c51619e7b5060b2673d71c9",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "tinland-securite-routiere",
+        "checkedAt": "2026-12-06T16:14:28.354349Z",
+        "initialFingerprint": "f32250430afc2531410a78949c2d1e65614fd4e691cc6e9e654ed2c596719e41",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "tinland-politique-des-libertes-individuelles",
+        "checkedAt": "2026-12-06T16:14:29.544398Z",
+        "initialFingerprint": "fa00d500dac4d935a937c9aed93515db20604249aec07cf01c6bb14ffa69a9ed",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "tinland-politique-exterieure",
+        "checkedAt": "2026-12-06T16:14:30.727670Z",
+        "initialFingerprint": "1daf5a1d9c23078d1dfbc165f4267a6babe644e38213fccd3f72cc216b01a031",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "tinland-politique-dimmigration",
+        "checkedAt": "2026-12-06T16:14:31.904678Z",
+        "initialFingerprint": "46bfb7fd807bf6b7f835b5178de75267ad4bd48eec2a77d30e91a2492614b67e",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "tinland-securite-interieure",
+        "checkedAt": "2026-12-06T16:14:33.088913Z",
+        "initialFingerprint": "7b109fb5446bcd32adf0fed0df3ab5ea0fae6cb305cbf8a9eaec490dca2d66a3",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "tinland-gouvernement",
+        "checkedAt": "2026-12-06T16:14:34.288360Z",
+        "initialFingerprint": "38c95581f4511b7543c009db792c14e0d51c9bef73bf26df298c16fd76d120e6",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "tinland-constitution-1ere-republique-citoyenne",
+        "checkedAt": "2026-12-06T16:14:35.463311Z",
+        "initialFingerprint": "72cda2d5dc634a5ed9ab4dfac75e4b88a0de9b07fdbc121bdd1bf7ed97b6fc40",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "tinland-signatures",
+        "checkedAt": "2026-12-06T16:14:36.642049Z",
+        "initialFingerprint": "afa7f0d4ecb062f4ccce77765c4b24d6051c9b36cf81f623d88ffdf2e895d632",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "philippe-sante-2026",
+        "checkedAt": "2026-12-06T16:14:37.813524Z",
+        "initialFingerprint": "6d1cae8a09b9f4ce70d8537399e2a270b92333b283aa7505652209eae5ed919a",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "lepen-grand-oral-construction-2026",
+        "checkedAt": "2026-12-06T16:14:39.001465Z",
+        "initialFingerprint": "c50d2532517d605c97d8622d7792e94b0542729ca58270dcaf0a76bbaaac4649",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lepen-euronaval-otan-2026",
+        "checkedAt": "2026-12-06T16:14:39.193097Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "lisnard-entretien-logement-2025",
+        "checkedAt": "2026-12-06T16:14:39.762444Z",
+        "initialFingerprint": "6bd541a7187fa3d0782a154b967901d21aa5523fd6a692fe4c08713453b36c31",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "lisnard-lancement-saint-raphael-2026",
+        "checkedAt": "2026-12-06T16:14:39.919710Z",
+        "initialFingerprint": "76956c88833177f1019059f16b3b51671d9d755ec3e575b005b5f788c13c0fbb",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "lisnard-entretien-fin-de-vie-2025",
+        "checkedAt": "2026-12-06T16:14:40.234542Z",
+        "initialFingerprint": "e253e2af09fdb4f1ca5b673431aa3bf51b9593476f5f12389566b53ddb62a35b",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "rn-petition-droit-du-sol",
+        "checkedAt": "2026-12-06T16:14:40.971609Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "lisnard-bfm-rmc-ecole-2026",
+        "checkedAt": "2026-12-06T16:14:41.082859Z",
+        "initialFingerprint": "1d5b1f3796cbbf30a5f9fbf126b437a0a871a5f8010500e3e88ff5d817d7f449",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "philippe-questions-reponses-ecoles",
+        "checkedAt": "2026-12-06T16:14:41.411341Z",
+        "initialFingerprint": "b4b9467a76c5513f3bcbd3d4075c3ee00abc1ab3bee7ef54846d54fd4d886762",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lisnard-discours-bayeux-2026",
+        "checkedAt": "2026-12-06T16:14:42.558287Z",
+        "initialFingerprint": "6d03dc178d1d921a7e1361bd45bee19979617679cb4f097cb7137d718a6e6529",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "philippe-lancement-adidas-arena-2026",
+        "checkedAt": "2026-12-06T16:14:43.063050Z",
+        "initialFingerprint": "f422fa99aa6e48c40a2e6f47441c44599d5f3a7652dcce6b7d21d05fa77963f2",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "philippe-sommet-elevage-2026",
+        "checkedAt": "2026-12-06T16:14:43.510898Z",
+        "initialFingerprint": "bf56db97bae4cde1fb644240c615db155fbfd6ccf60430754b5328dc71bc44b8",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "philippe-charleville-familles-2026",
+        "checkedAt": "2026-12-06T16:14:44.523919Z",
+        "initialFingerprint": "04791a4d594638a1e02d2693271ba7d533b6584881df773bd10dcef42aad435e",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "place-publique-acte-i-pdf-officiel",
+        "checkedAt": "2026-12-06T16:14:44.911830Z",
+        "initialFingerprint": "3898722a862a3ecef7d5481f7fc04ad7c329cd7e4070ed6f8de7a57cef4b1e7e",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "groupe-rn-communique-programmation-energie-2025",
+        "checkedAt": "2026-12-06T16:14:46.385995Z",
+        "initialFingerprint": "9d20857a3c0a80eece0c854807c93891fa965c99f3ac76b2135bcecb4361fe90",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "nouvelle-energie-lisnard-panier-soins",
+        "checkedAt": "2026-12-06T16:14:46.593173Z",
+        "initialFingerprint": "bd72c2a2ecc33e14f2c1acf3f7622de554555b04b6fb53f93a1737d1cb7af40c",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "lisnard-tribune-retraites-17-novembre",
+        "checkedAt": "2026-12-06T16:14:46.669144Z",
+        "initialFingerprint": "edf686b94808d64fd4f229a1787a935aea8e37e5374a8ca2ecc9041474da388d",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "rn-petition-conditions-immigration",
+        "checkedAt": "2026-12-06T16:14:47.058493Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "an-rn-aesh-amendement-5",
+        "checkedAt": "2026-12-06T16:14:47.173707Z",
+        "initialFingerprint": "d0cfd4e9f8f6daba5f5a2e8ba07472729a626a6ee0f12a5178a309c909230010",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lepen-reims-lci-salaires-2026",
+        "checkedAt": "2026-12-06T16:14:47.889444Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "lepen-reims-lci-normes-2026",
+        "checkedAt": "2026-12-06T16:14:48.066524Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "lepen-reims-lci-permis-2026",
+        "checkedAt": "2026-12-06T16:14:48.310096Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "an-rn-cantines-ce474",
+        "checkedAt": "2026-12-06T16:14:48.512116Z",
+        "initialFingerprint": "bfabba83aaa70a09a3005c6b66916900812c661d8555d6a4e2bece974a32f0f7",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "an-rn-elevage-ce488",
+        "checkedAt": "2026-12-06T16:14:49.860018Z",
+        "initialFingerprint": "6b48f7309b84a7b6701e16161722cc1325860dacd7f7090324a15d046640f275",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lisnard-foire-chalons-2026",
+        "checkedAt": "2026-12-06T16:14:49.899660Z",
+        "initialFingerprint": "b9cd4f6eec5baf37a8e59bbc96d6c52f85dc71b9aa9c0966df5a5d63952acd30",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "glucksmann-cap-clair-otan-2025",
+        "checkedAt": "2026-12-06T16:14:50.163149Z",
+        "initialFingerprint": "370a86620a7b80157f9f60c9ffe6a4304ee7f0d0b1deb922a0586e96c78e4da7",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "rn-delegation-europe-ntg-2026",
+        "checkedAt": "2026-12-06T16:14:51.005914Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "rn-campagne-petition-ric",
+        "checkedAt": "2026-12-06T16:14:51.025013Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "lisnard-entretien-destinee-education",
+        "checkedAt": "2026-12-06T16:14:51.676546Z",
+        "initialFingerprint": "5e2d27b5a58396996cc8f10fffba2e2a1d35cfb6b4a8ac0200835158534449dc",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "attal-declaration-fin-de-vie-juillet-2026",
+        "checkedAt": "2026-12-06T16:14:51.934371Z",
+        "initialFingerprint": "8a6f2bf9a2116a1e4d7cf7ed65998c7591910eb07616fc5e35bb9970892189cc",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lepen-lettre-maires-novembre-2026",
+        "checkedAt": "2026-12-06T16:14:51.975658Z",
+        "initialFingerprint": "fcc62bb82759d7ea5ac50ef95b584a0dd9f7220bd21ed337b5b4823f580a4ce5",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "rn-rouge-forum-outre-mer-2026",
+        "checkedAt": "2026-12-06T16:14:52.135680Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "lisnard-entretien-ecologie-2026",
+        "checkedAt": "2026-12-06T16:14:52.785958Z",
+        "initialFingerprint": "489fb9e07b6c77aa614802d1cb11f5bd8b2aa924fc5a9a2a2032d03c3d188c71",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "polony-ecole-2026-11-05-formation",
+        "checkedAt": "2026-12-06T16:14:52.944612Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "polony-ecole-2026-11-05-college",
+        "checkedAt": "2026-12-06T16:14:53.242050Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "polony-ecole-2026-11-05-enseignants",
+        "checkedAt": "2026-12-06T16:14:53.459754Z",
+        "lastSuccessAt": "2026-12-02T04:08:27.726921Z",
+        "initialFingerprint": "dbb216af5082d3db818c54a6b51eabff85709f363d564221371ba6d32875a649",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "lepen-u2p-reims-2026-college-modulaire",
+        "checkedAt": "2026-12-06T16:14:53.589039Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "lepen-u2p-reims-2026-aide-apprentis",
+        "checkedAt": "2026-12-06T16:14:55.231510Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "lepen-u2p-reims-2026-aide-alternance-bac-plus-trois",
+        "checkedAt": "2026-12-06T16:14:55.315312Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "lepen-u2p-reims-2026-cfe-impots-production",
+        "checkedAt": "2026-12-06T16:14:56.978913Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "lepen-u2p-reims-2026-impot-societes-progressif",
+        "checkedAt": "2026-12-06T16:14:58.777830Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "lepen-u2p-reims-2026-contribution-exceptionnelle-is",
+        "checkedAt": "2026-12-06T16:15:00.506823Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "melenchon-franceinfo-2026-salaires-creches",
+        "checkedAt": "2026-12-06T16:15:02.311892Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "melenchon-franceinfo-2026-mandat-pole-public-financier",
+        "checkedAt": "2026-12-06T16:15:04.091833Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "melenchon-franceinfo-2026-livret-epargne-production",
+        "checkedAt": "2026-12-06T16:15:05.933020Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "philippe-programme-video-2026-lecture-ecriture-cp",
+        "checkedAt": "2026-12-06T16:15:07.663893Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "philippot-projet-sante-video-2026-suppression-ars",
+        "checkedAt": "2026-12-06T16:15:09.474946Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "philippot-projet-sante-video-2026-centres-soins-locaux",
+        "checkedAt": "2026-12-06T16:15:11.346760Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "philippot-projet-sante-video-2026-organisation-hopital",
+        "checkedAt": "2026-12-06T16:15:13.134139Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "philippot-projet-sante-video-2026-donnees-sante-identite",
+        "checkedAt": "2026-12-06T16:15:14.777012Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "philippot-projet-sante-video-2026-ordre-medecins-essais",
+        "checkedAt": "2026-12-06T16:15:16.413676Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "philippot-projet-sante-video-2026-vaccination-soignants",
+        "checkedAt": "2026-12-06T16:15:17.987721Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "philippot-projet-sante-video-2026-oms-accord-pandemies",
+        "checkedAt": "2026-12-06T16:15:19.644168Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "philippot-projet-energie-video-2026-marche-electricite",
+        "checkedAt": "2026-12-06T16:15:21.364245Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "philippot-projet-energie-video-2026-monopole-electricite",
+        "checkedAt": "2026-12-06T16:15:23.081694Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "philippot-projet-energie-video-2026-eolien",
+        "checkedAt": "2026-12-06T16:15:24.924507Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "philippot-projet-energie-video-2026-barrages-hydroelectriques",
+        "checkedAt": "2026-12-06T16:15:26.553163Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "philippot-projet-energie-video-2026-voitures-thermiques",
+        "checkedAt": "2026-12-06T16:15:28.229307Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "pcf-paix-defense",
+        "checkedAt": "2026-12-06T16:15:29.948490Z",
+        "initialFingerprint": "d96b754eafce4809bc487cc8dd1628a47c8477f28fc27605b2456420cc1c2337",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pcf-economie-sociale-solidaire",
+        "checkedAt": "2026-12-06T16:15:30.428387Z",
+        "initialFingerprint": "016e4dd4aca08c92a1fb51dcdb8493d508a656db9b3fd36b3ec9723b9e161854",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pcf-pacte-avenir-france",
+        "checkedAt": "2026-12-06T16:15:31.518372Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "ge-etat-resilience",
+        "checkedAt": "2026-12-06T16:15:31.848815Z",
+        "initialFingerprint": "afec666f959ef662ad0d777d7ed11f34ac8463a65b20a7c9419542c88d83d63a",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "animalistes-catastrophes-2026",
+        "checkedAt": "2026-12-06T16:15:33.075511Z",
+        "initialFingerprint": "c657065fb34205e069f4a9838ebda605fd764632848cbe260d4e46641dfd478b",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "animalistes-cetaces-marineland-2026",
+        "checkedAt": "2026-12-06T16:15:33.463296Z",
+        "initialFingerprint": "c5641a362ea406e13779d1354b1f75f547f0eb83b2e6cac3ccba842a4ed531fc",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "animalistes-urgence-agricole-juillet-2026",
+        "checkedAt": "2026-12-06T16:15:33.617192Z",
+        "initialFingerprint": "4b319ac60457a11c4bc8e40639fbb56bd42b86487bc985bab8aba71f3a633585",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "animalistes-urgence-agricole-juin-2026",
+        "checkedAt": "2026-12-06T16:15:34.730445Z",
+        "initialFingerprint": "3aa13910e1bb86e6e31a270e6c74b24f49721bd3b429cfad209e4f2367cb5dea",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "arthaud-editorial-salaires-2026-11-16",
+        "checkedAt": "2026-12-06T16:15:34.837412Z",
+        "initialFingerprint": "dc7c2e392b024faec16644333a1c3c01fb38160f5b9ca86cf28cc3d365e103d5",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "asselineau-upr-premiers-jours-2026-09-11",
+        "checkedAt": "2026-12-06T16:15:34.852287Z",
+        "initialFingerprint": "b575f9f4eb92635cabc9394640ad47d432ddc70e1955d432699e7be2f733d78c",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "cheve-rapport-faisabilite-2025",
+        "checkedAt": "2026-12-06T16:15:35.351671Z",
+        "lastSuccessAt": "2026-11-30T20:04:35.807620Z",
+        "initialFingerprint": "5d66e6f788436b2d7bbd8b33bb6d4d9eb555b609f671b8da45e4b3cbb07c9bb8",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "mathieu-entretien-solution-democratique-20260427",
+        "checkedAt": "2026-12-06T16:15:35.448621Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "mathieu-compte-rendu-entretien-20260427",
+        "checkedAt": "2026-12-06T16:15:35.731716Z",
+        "initialFingerprint": "eb17ef2665876e28770906caa7ef0a765734d4ecec110b4e4484ea0240e05da6",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "zemmour-va-plus-2026-11-20-638",
+        "checkedAt": "2026-12-06T16:15:36.393476Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "zemmour-va-plus-2026-11-20-1011",
+        "checkedAt": "2026-12-06T16:15:36.555511Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "zemmour-va-plus-2026-11-20-1090",
+        "checkedAt": "2026-12-06T16:15:37.934899Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "zemmour-va-plus-2026-11-20-1302",
+        "checkedAt": "2026-12-06T16:15:38.093390Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "zemmour-va-plus-2026-11-20-1635",
+        "checkedAt": "2026-12-06T16:15:38.341353Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "zemmour-va-plus-2026-11-20-2334",
+        "checkedAt": "2026-12-06T16:15:40.174952Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "zemmour-va-plus-2026-11-20-2601",
+        "checkedAt": "2026-12-06T16:15:42.199678Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "zemmour-va-plus-2026-11-20-2740",
+        "checkedAt": "2026-12-06T16:15:44.270491Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "zemmour-va-plus-2026-11-20-2942",
+        "checkedAt": "2026-12-06T16:15:46.232139Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "zemmour-va-plus-2026-11-20-2991",
+        "checkedAt": "2026-12-06T16:15:47.934447Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "zemmour-va-plus-2026-11-20-3208",
+        "checkedAt": "2026-12-06T16:15:49.688271Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "zemmour-va-plus-2026-11-20-3309",
+        "checkedAt": "2026-12-06T16:15:51.521449Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "labib-matin-algerie-20260302",
+        "checkedAt": "2026-12-06T16:15:53.215270Z",
+        "initialFingerprint": "22910b59924378faf4517b441a1101fecab977d0bfe9814888e9fffa2eea296b",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "asselineau-direct-135-4542",
+        "checkedAt": "2026-12-06T16:15:54.248220Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "asselineau-direct-136-5139",
+        "checkedAt": "2026-12-06T16:15:54.862601Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "asselineau-direct-136-6092",
+        "checkedAt": "2026-12-06T16:15:56.625004Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "asselineau-industrie-2026-11-21-0",
+        "checkedAt": "2026-12-06T16:15:58.282841Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "lalanne-debat-gptv-2026-11-11-1084",
+        "checkedAt": "2026-12-06T16:16:00.146149Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "lalanne-debat-gptv-2026-11-11-2088",
+        "checkedAt": "2026-12-06T16:16:02.086185Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "lalanne-debat-gptv-2026-11-11-2584",
+        "checkedAt": "2026-12-06T16:16:03.830857Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "lalanne-debat-gptv-2026-11-11-8037",
+        "checkedAt": "2026-12-06T16:16:05.672116Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "platret-infochalon-lancement-2026-10-09",
+        "checkedAt": "2026-12-06T16:16:07.464042Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "riner-rci-congres-maires-2026-11-25",
+        "checkedAt": "2026-12-06T16:16:09.358214Z",
+        "initialFingerprint": "a7368a9037eab1a2ab0fa2ef76a7da9f675b8718dfbd384da7a9ebde7432ccc2",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "riner-tf1-retraites-2026-11-09",
+        "checkedAt": "2026-12-06T16:16:10.241445Z",
+        "initialFingerprint": "8d4a2f78390de8627f09afd6995be1fc3114c655a0f00605a617fce5e257a212",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "arthaud-discours-fete-lutte-ouvriere-2026-05-24",
+        "checkedAt": "2026-12-06T16:16:10.724941Z",
+        "initialFingerprint": "3f5feea284483f4e165121b0a2c5224c5b9d379f7b6e4ebde907ff113ae60311",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "arthaud-roubaixweb-soins",
+        "checkedAt": "2026-12-06T16:16:10.899758Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "arthaud-roubaixweb-delocalisations",
+        "checkedAt": "2026-12-06T16:16:11.123448Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "arthaud-roubaixweb-palestine",
+        "checkedAt": "2026-12-06T16:16:11.168778Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "billetdoux-video-declaration-432",
+        "checkedAt": "2026-12-06T16:16:12.854616Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "billetdoux-video-declaration-451",
+        "checkedAt": "2026-12-06T16:16:14.688749Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "arthaud-roubaixweb-cnews",
+        "checkedAt": "2026-12-06T16:16:16.364282Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "lo-orientation-presidentielle-2026-09-13",
+        "checkedAt": "2026-12-06T16:16:18.046945Z",
+        "initialFingerprint": "c4e41ea4aef1a833d888d0e3ea24fb459a28cd783591ae8928b54ad072ef4745",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lo-congres-2025-guerre",
+        "checkedAt": "2026-12-06T16:16:18.457235Z",
+        "initialFingerprint": "3d28eaecfb6d3724e362acaeb47fd15e2ecac464edcb945c1a391fabf75a46e2",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "arthaud-editorial-salaires-2026-11-09",
+        "checkedAt": "2026-12-06T16:16:19.696046Z",
+        "initialFingerprint": "7c02c014669ad1fd624b777e707b19f275ba4ebc49966c01b5e95b492d11dcf1",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "labib-rouen-2026-11-15-parcoursup",
+        "checkedAt": "2026-12-06T16:16:19.815188Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "billetdoux-video-declaration-228",
+        "checkedAt": "2026-12-06T16:16:21.272285Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "billetdoux-video-declaration-211",
+        "checkedAt": "2026-12-06T16:16:21.593455Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "riner-afp-tf1-2026-11-25",
+        "checkedAt": "2026-12-06T16:16:23.237608Z",
+        "initialFingerprint": "4238d60b70e090f74702b3bd7b9cd10307c030aea258a3ec55b4f035662181ae",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "riner-bfmtv-beziers-2026-11-27",
+        "checkedAt": "2026-12-06T16:16:24.219887Z",
+        "initialFingerprint": "64b64b4da7563a36382d52c94c6a90b9f2134e230e0c91ba1ada8a3886fa4808",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "billetdoux-video-declaration-199",
+        "checkedAt": "2026-12-06T16:16:24.613458Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "billetdoux-video-declaration-202",
+        "checkedAt": "2026-12-06T16:16:24.955534Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "billetdoux-video-declaration-206",
+        "checkedAt": "2026-12-06T16:16:26.661422Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "billetdoux-video-declaration-209",
+        "checkedAt": "2026-12-06T16:16:28.846904Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "billetdoux-video-declaration-214",
+        "checkedAt": "2026-12-06T16:16:30.473478Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "billetdoux-video-declaration-322",
+        "checkedAt": "2026-12-06T16:16:32.141029Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "billetdoux-video-declaration-334",
+        "checkedAt": "2026-12-06T16:16:33.837915Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "billetdoux-video-declaration-372",
+        "checkedAt": "2026-12-06T16:16:35.455740Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "billetdoux-video-declaration-391",
+        "checkedAt": "2026-12-06T16:16:37.160853Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "labib-intervention-rencontres-ete-20260907",
+        "checkedAt": "2026-12-06T16:16:38.759558Z",
+        "initialFingerprint": "99febc692f4b2341f52ea14ee56a8ef8bfff970bfed1bba9f74a8a9aef9ff8ab",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "labib-entretien-solution-democratique-20260914",
+        "checkedAt": "2026-12-06T16:16:39.415633Z",
+        "initialFingerprint": "c5e1d384b81ea33d77c782b632452e102edd25f3a224b56b4fd56865098b85a8",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "saforcada-charte-souverainete-economique",
+        "checkedAt": "2026-12-06T16:16:40.300854Z",
+        "initialFingerprint": "66fbb1aea937ac75f71ae81d4277a3e163b8913bc0e4722e3a7f86a42a48cf37",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "saforcada-charte-souverainete-agricole",
+        "checkedAt": "2026-12-06T16:16:41.626557Z",
+        "initialFingerprint": "f4762aee8d777b889419d251a6c3f9f8a507b4fbf7b4b71b70dffb025a16649d",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "saforcada-charte-souverainete-populaire",
+        "checkedAt": "2026-12-06T16:16:41.825827Z",
+        "initialFingerprint": "1e59ff332d5c3e9218ed967362b49451b345bb24982b1888e4eab680c03ba7b8",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "saforcada-charte-droits-devoirs",
+        "checkedAt": "2026-12-06T16:16:41.993044Z",
+        "initialFingerprint": "d5253dded7259431d330cb88c0dfbf68ace635808975809816293c24c84c8122",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "saforcada-charte-pauperisme",
+        "checkedAt": "2026-12-06T16:16:43.587157Z",
+        "initialFingerprint": "40ef2bbea202a63b388941d04fe00a7578d729d82bf60fd45827de123c909f8d",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "mei-livre-blanc-novembre-2026",
+        "checkedAt": "2026-12-06T16:16:43.638876Z",
+        "initialFingerprint": "b5a84efc1737883178dbec5331c1c6a5e86871432f01b4d3fce3b4c84c3c2ba6",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "pcf-base-commune-congres-2026",
+        "checkedAt": "2026-12-06T16:16:44.262732Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "nouvelle-energie-lisnard-cavous-26-novembre",
+        "checkedAt": "2026-12-06T16:16:44.620482Z",
+        "initialFingerprint": "07a33543f70bdea4007bdf18dba9c841d74d355d34ff0e01904bd44ac668efc7",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "saforcada-charte-participation",
+        "checkedAt": "2026-12-06T16:16:45.511398Z",
+        "initialFingerprint": "37a96b080d2abca3152567fee4508b08b24c3d55626798afa3a31aa4b7789f63",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "saforcada-charte-france-mer",
+        "checkedAt": "2026-12-06T16:16:45.913739Z",
+        "initialFingerprint": "57d9b2011faf5421bd16c79b6bfd66def0c522dac8df79f661445454a923b378",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "saforcada-charte-souverainete-culturelle",
+        "checkedAt": "2026-12-06T16:16:47.435066Z",
+        "initialFingerprint": "99ea8e6844925266e47a774d9135b7d4780afbc932ddfee15b7ce06c57c75348",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "saforcada-charte-francophonie",
+        "checkedAt": "2026-12-06T16:16:49.370270Z",
+        "initialFingerprint": "8738cda34c500b34519a01e09c725c9a54f7edeea6933714f04d01ae446fb558",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "batho-adapter-ecoles-20260901",
+        "checkedAt": "2026-12-06T16:16:51.331650Z",
+        "initialFingerprint": "a3764daec104f735c4f640a4ce61b0e4ac7c1410aefc7465fb497d9f8f2afb13",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "batho-pac-adaptation-20261103",
+        "checkedAt": "2026-12-06T16:16:52.534806Z",
+        "initialFingerprint": "2e06c7f35bf28063bffe6f91a5654da022650c1aa0b4dd7605f33b35ddb5a444",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "batho-ge-depistage-cancer-20261026",
+        "checkedAt": "2026-12-06T16:16:53.278413Z",
+        "initialFingerprint": "ebf06b778f38b4d7de23e08219c1fc6f62bb6934c677d530bc6510a4fd8b5f24",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "batho-plan-resilience-hcc-20260709",
+        "checkedAt": "2026-12-06T16:16:53.708435Z",
+        "initialFingerprint": "af51093e2a3ff1f9375c07a933736478f14d89a09ae4af17ff648928d4bee081",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "saforcada-charte-sports",
+        "checkedAt": "2026-12-06T16:16:54.745062Z",
+        "initialFingerprint": "5c9ced693388f68de1079398f7964bb383a506b6cf4aed7c67845cf554688c54",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "polony-alexandrie-20261118",
+        "checkedAt": "2026-12-06T16:16:55.358935Z",
+        "initialFingerprint": "003e3d7f4f763a313607852a888b44717a960f746c5ebd07218121a57933eb38",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "polony-communique-edf-20261027",
+        "checkedAt": "2026-12-06T16:16:55.577148Z",
+        "initialFingerprint": "137ed100b57b170d81ab27497b5da975c2cc6f6181c6daf5505a018ab8b333f1",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "arthaud-editorial-canicule-20260622",
+        "checkedAt": "2026-12-06T16:16:56.465571Z",
+        "initialFingerprint": "c56db6eb9a8080e11b16b22a20cde1c7e3283c4da5325f80f41fe560c380369c",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "asselineau-lettre-syndicats-agricoles-20260105",
+        "checkedAt": "2026-12-06T16:16:56.910671Z",
+        "initialFingerprint": "4ad0212f39798792d0ecaac3e077ef3fdaa30ab4726ec49cd788d957af65f4c7",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "kazib-discours-lancement-20261121",
+        "checkedAt": "2026-12-06T16:16:57.168812Z",
+        "initialFingerprint": "547d19ecf9ac942694f2515e3c94de35fcc9867e25a3d34ca07ab20bff5c72aa",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "kazib-institutions-novembre-2026",
+        "checkedAt": "2026-12-06T16:16:57.279706Z",
+        "initialFingerprint": "af3bf57d59fe10be38ce561d475f29f4fa3c0a5040e99209bc364fef2463ecd4",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "kazib-meeting-elsa-marcel-20261121",
+        "checkedAt": "2026-12-06T16:16:57.562885Z",
+        "initialFingerprint": "3d4132b3ea9821700b515a2ae0dffd2ce6ebaeee16c67007dc6277798c91d572",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "asselineau-direct-135-5467",
+        "checkedAt": "2026-12-06T16:16:57.783827Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "asselineau-direct-135-6587",
+        "checkedAt": "2026-12-06T16:16:58.756749Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "mathieu-page-candidat",
+        "checkedAt": "2026-12-06T16:16:59.084545Z",
+        "initialFingerprint": "97c1d9017354808944552f6e55cdaaaa71af180e4995c5b9abe1683f22ac68c2",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "kazib-meeting-20261121-credit",
+        "checkedAt": "2026-12-06T16:16:59.201482Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "kazib-meeting-20261121-bureaux",
+        "checkedAt": "2026-12-06T16:16:59.260135Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "kazib-meeting-20261121-28-heures",
+        "checkedAt": "2026-12-06T16:17:00.306255Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "animalistes-mercosur-janvier-2026",
+        "checkedAt": "2026-12-06T16:17:00.381436Z",
+        "initialFingerprint": "d150d33e777333883de517fb981fb220d33aa556bc63c66c42d6c8d8dcaf6670",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "labib-npar-rentree-20260907",
+        "checkedAt": "2026-12-06T16:17:02.057004Z",
+        "initialFingerprint": "7fa3f49b7143184c5d9bb1c4ecd5cb229abeafe28f6e756984c2f96d4f6dcd11",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "labib-npar-revenu-octobre-2026",
+        "checkedAt": "2026-12-06T16:17:02.489359Z",
+        "initialFingerprint": "2d506d88a8f56cba24063e5abe8d8bd7337920443946938f6c687b16bfaf2674",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "labib-npar-axes-20260503",
+        "checkedAt": "2026-12-06T16:17:02.931359Z",
+        "initialFingerprint": "8bf52bea7f24e3146f5fc6b4506646f379a763d224bd972b3eae1ad4138d64fd",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "labib-egger-2411",
+        "checkedAt": "2026-12-06T16:17:03.638290Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "labib-egger-3576",
+        "checkedAt": "2026-12-06T16:17:03.714944Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "lalanne-charolles-1-1400",
+        "checkedAt": "2026-12-06T16:17:04.782440Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "lalanne-charolles-1-1418",
+        "checkedAt": "2026-12-06T16:17:05.188595Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "lalanne-charolles-1-1454",
+        "checkedAt": "2026-12-06T16:17:06.797128Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "lalanne-charolles-3-596",
+        "checkedAt": "2026-12-06T16:17:08.413364Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "lalanne-charolles-3-610",
+        "checkedAt": "2026-12-06T16:17:09.999525Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "lalanne-charolles-3-663",
+        "checkedAt": "2026-12-06T16:17:11.644816Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "lalanne-charolles-3-696",
+        "checkedAt": "2026-12-06T16:17:13.379499Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "lalanne-charolles-3-1152",
+        "checkedAt": "2026-12-06T16:17:15.076186Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "lalanne-charolles-3-1193",
+        "checkedAt": "2026-12-06T16:17:16.722264Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "lalanne-charolles-3-1299",
+        "checkedAt": "2026-12-06T16:17:18.328632Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "lalanne-charolles-3-2952",
+        "checkedAt": "2026-12-06T16:17:19.944459Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "lalanne-charolles-3-3039",
+        "checkedAt": "2026-12-06T16:17:21.584058Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "lalanne-charolles-3-3341",
+        "checkedAt": "2026-12-06T16:17:23.265372Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "becht-cop31-20261124",
+        "checkedAt": "2026-12-06T16:17:24.890675Z",
+        "initialFingerprint": "967482d4add3cdbf6b55354dc5fbe2dfd917bf8f8f99bdcd180b26f650e9c606",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "markovic-congres-20261114-1164",
+        "checkedAt": "2026-12-06T16:17:25.462005Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "markovic-congres-20261114-1340",
+        "checkedAt": "2026-12-06T16:17:26.448348Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "markovic-congres-20261114-1422",
+        "checkedAt": "2026-12-06T16:17:28.012147Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "markovic-congres-20261114-1448",
+        "checkedAt": "2026-12-06T16:17:29.603669Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "markovic-congres-20261114-1456",
+        "checkedAt": "2026-12-06T16:17:31.272532Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "markovic-congres-20261114-1461",
+        "checkedAt": "2026-12-06T16:17:32.946010Z",
+        "initialFingerprint": "a93d0b5b6dd47f47304672638f3b84f267e000e36eccbd7e3bf9e85ba0187e04",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "markovic-congres-20261114-1676",
+        "checkedAt": "2026-12-06T16:17:34.706081Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "arthaud-meeting-audio-20260926-1122",
+        "checkedAt": "2026-12-06T16:17:36.615993Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "arthaud-meeting-audio-20260926-1269",
+        "checkedAt": "2026-12-06T16:17:37.316923Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "arthaud-meeting-audio-20260926-1548",
+        "checkedAt": "2026-12-06T16:17:38.228522Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "arthaud-meeting-audio-20260926-2577",
+        "checkedAt": "2026-12-06T16:17:38.958324Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "billetdoux-video-declaration-415",
+        "checkedAt": "2026-12-06T16:17:40.001939Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "mlekuz-faq-trajectoire-2027",
+        "checkedAt": "2026-12-06T16:17:40.375920Z",
+        "initialFingerprint": "55f3263bf09b773769555d8473027960314b75bfb889c2a04ac87254097d7ead",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "durif-debat-gptv-20261111-1329",
+        "checkedAt": "2026-12-06T16:17:40.939137Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "durif-debat-gptv-20261111-2299",
+        "checkedAt": "2026-12-06T16:17:41.758128Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "durif-debat-gptv-20261111-2433",
+        "checkedAt": "2026-12-06T16:17:42.002135Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "durif-debat-gptv-20261111-3722",
+        "checkedAt": "2026-12-06T16:17:43.488965Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "durif-debat-gptv-20261111-3821",
+        "checkedAt": "2026-12-06T16:17:45.143840Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "durif-debat-gptv-20261111-3911",
+        "checkedAt": "2026-12-06T16:17:46.754084Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "durif-debat-gptv-20261111-4341",
+        "checkedAt": "2026-12-06T16:17:48.521553Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "dubuisson-biographie-travail-economie",
+        "checkedAt": "2026-12-06T16:17:50.265628Z",
+        "initialFingerprint": "a348b03ff1da4ee4fad76e44591cddf1ed2683e5d8b4961f677940f0653a19ee",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "markovic-oct-confirmation-1709",
+        "checkedAt": "2026-12-06T16:17:51.446547Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "markovic-oct-confirmation-1726",
+        "checkedAt": "2026-12-06T16:17:51.949125Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "markovic-oct-confirmation-1737",
+        "checkedAt": "2026-12-06T16:17:53.821817Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "markovic-oct-confirmation-1748",
+        "checkedAt": "2026-12-06T16:17:55.477164Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "markovic-oct-confirmation-1758",
+        "checkedAt": "2026-12-06T16:17:57.194404Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "markovic-oct-confirmation-1766",
+        "checkedAt": "2026-12-06T16:17:58.937591Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "markovic-nov-confirmation-1171",
+        "checkedAt": "2026-12-06T16:18:00.557291Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "markovic-nov-confirmation-1339",
+        "checkedAt": "2026-12-06T16:18:02.194521Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "markovic-nov-confirmation-1350",
+        "checkedAt": "2026-12-06T16:18:03.895689Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "markovic-nov-confirmation-1419",
+        "checkedAt": "2026-12-06T16:18:05.510738Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "markovic-nov-confirmation-1700",
+        "checkedAt": "2026-12-06T16:18:07.116008Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "arthaud-audio-confirmation-20260926-782",
+        "checkedAt": "2026-12-06T16:18:08.746477Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "arthaud-audio-confirmation-20260926-1710",
+        "checkedAt": "2026-12-06T16:18:09.112954Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "arthaud-audio-confirmation-20260926-2217",
+        "checkedAt": "2026-12-06T16:18:10.353216Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "arthaud-audio-confirmation-20260926-2365",
+        "checkedAt": "2026-12-06T16:18:10.765037Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "arthaud-audio-confirmation-20260926-2387",
+        "checkedAt": "2026-12-06T16:18:12.107937Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "arthaud-audio-confirmation-20260926-2418",
+        "checkedAt": "2026-12-06T16:18:12.425635Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "arthaud-audio-confirmation-20260926-2470",
+        "checkedAt": "2026-12-06T16:18:13.707230Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "lassalle-retrouvailles-mercosur-2026",
+        "checkedAt": "2026-12-06T16:18:13.813562Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "lisnard-dlive-recap-2026-11-13",
+        "checkedAt": "2026-12-06T16:18:15.369231Z",
+        "initialFingerprint": "34b2402f79adca2c1e7b485b374a33b6620dcf247e295f92436667c3e285d4f7",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "polony-programme-handicap-2027",
+        "checkedAt": "2026-12-06T16:18:15.545166Z",
+        "initialFingerprint": "0f8052d16fd4cace76e06aa2bdd9b443b56ba231567642eedab100099eae37cb",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "polony-programme-outre-mer-2027",
+        "checkedAt": "2026-12-06T16:18:15.833015Z",
+        "status": "bloque"
+      },
+      {
+        "sourceId": "attal-campagne-unicancer-20261124",
+        "checkedAt": "2026-12-06T16:18:16.636332Z",
+        "initialFingerprint": "7478d6b933d3b8adeee9919bfc8f11ec6eb7a4fd5b235e7f7ee8156c51f211d2",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "renaissance-petition-retraite-systeme",
+        "checkedAt": "2026-12-06T16:18:16.909619Z",
+        "initialFingerprint": "edc19b84b08964e1b6a7292639c24ad623975baa838fff8c5ece586f17edb528",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "lisnard-figaro-technocratie-20261023",
+        "checkedAt": "2026-12-06T16:18:16.989302Z",
+        "initialFingerprint": "ea48c19f8ae3232690622deb06467b096956334c09084e331f3d7d8eed5342aa",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "roussel-campagne-salon-made-in-france-20261112",
+        "checkedAt": "2026-12-06T16:18:17.002341Z",
+        "initialFingerprint": "14e1fed18228a203fdb90ab2739d483a1183661ca81bfc86b5fc6442e30bb0fb",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "ps-hes-vih-20261201",
+        "checkedAt": "2026-12-06T16:18:17.256169Z",
+        "initialFingerprint": "90bfafdabe7e778a421397de3bc1965b4fadb95d07ea4cf386235e1278606b84",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "polony-projet-medecin",
+        "checkedAt": "2026-12-06T16:18:18.135963Z",
+        "initialFingerprint": "b5b7065ae2536b82e3f67a1a05a0b58232800d3b9694af99362327a020ecb1d9",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "polony-projet-train",
+        "checkedAt": "2026-12-06T16:18:18.305971Z",
+        "initialFingerprint": "500c263f529f010529e5ca9013a227e03900fc224f4c49f4fb7d096c93eee5ed",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "polony-projet-eau",
+        "checkedAt": "2026-12-06T16:18:18.457521Z",
+        "initialFingerprint": "6b36b25db1e62cbccdbacebb7dc77a2b1cf013413488eb7e2fbb30c25a98d423",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "polony-projet-paysans",
+        "checkedAt": "2026-12-06T16:18:18.631181Z",
+        "initialFingerprint": "f9fb3818a1d1236db0aa1626efcac6e5d1334893dfb58693a32ab12998962af7",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "polony-projet-forets",
+        "checkedAt": "2026-12-06T16:18:19.478656Z",
+        "initialFingerprint": "dc02d83129468ab22452090272c992887ad37e1e2f4da8a7a133b34f89d92a13",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "polony-projet-canicules",
+        "checkedAt": "2026-12-06T16:18:20.636984Z",
+        "initialFingerprint": "96098b4664c6054bd210bbd496af2e903874e15311b4a94a9f66e42ea35c3abd",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "polony-projet-entretien",
+        "checkedAt": "2026-12-06T16:18:21.396842Z",
+        "initialFingerprint": "35b58de5ce72967632e5dc46688023173343c94a43be99e54c9ff8e00118db69",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "polony-projet-main",
+        "checkedAt": "2026-12-06T16:18:21.809823Z",
+        "initialFingerprint": "f1ebf60beb5b85331c8168a0e7a4ec2fb364f8ed753eb13ded00f1f661308f62",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "polony-projet-enfants",
+        "checkedAt": "2026-12-06T16:18:22.969404Z",
+        "initialFingerprint": "afdf7b439b49f790b1b96f2c0e2b7149116061b671878a5552192dac9994525a",
+        "status": "accessible"
+      },
+      {
+        "sourceId": "ps-loi-integrale-violences-budget-20261125",
+        "checkedAt": "2026-12-06T16:18:24.148063Z",
+        "initialFingerprint": "71726da82f53beef5773e73ba1b713a92f62f5768b6703e1300aefeb958793a6",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "tonin-totale-democratie-programme-2027",
+        "checkedAt": "2026-12-06T16:18:25.229790Z",
+        "lastSuccessAt": "2026-12-03T08:52:45.628861Z",
+        "initialFingerprint": "9b9561c371f03f703bb5b0486059f9807d33748e16d7246d23f0aceee338763e",
+        "status": "indisponible"
+      },
+      {
+        "sourceId": "platret-communique-securite-20261019",
+        "checkedAt": "2026-12-06T16:18:25.347566Z",
+        "initialFingerprint": "a7091f3c3e791f2518fe6237d6aaef56d4f03414f73b51a2e6404a954d92a8b8",
+        "status": "modifie"
+      },
+      {
+        "sourceId": "npar-quirante-meeting-20261128-discours",
+        "checkedAt": "2026-12-06T16:18:26.018448Z",
+        "initialFingerprint": "70b735268cfddfe596d8073477265e7c83187f7ecc54dc64413da24f4af1676d",
+        "status": "modifie"
+      }
+    ],
+    "rows": [
+      {
+        "id": "sondages",
+        "checked": "2026-12-06T16:18:48Z",
+        "dataDate": "2026-11-30",
+        "lastChange": null,
+        "lastSuccessAt": "2026-12-06T16:18:48Z",
+        "status": "verified",
+        "changes": [],
+        "review": ["Notice 10414 à relire"],
+        "incidents": []
+      },
+      {
+        "id": "polymarket",
+        "checked": "2026-12-06T16:18:53.657941Z",
+        "dataDate": "2026-12-06T16:18:17.924Z",
+        "lastChange": "2026-12-06T16:18:57.406Z",
+        "lastSuccessAt": "2026-12-06T16:18:53.657941Z",
+        "status": "verified",
+        "changes": [
+          "Marine Le Pen · contrat actualisé",
+          "Jordan Bardella · contrat actualisé",
+          "Éric Zemmour · contrat actualisé",
+          "Édouard Philippe · contrat actualisé",
+          "David Lisnard · contrat actualisé",
+          "Xavier Bertrand · contrat actualisé",
+          "Laurent Wauquiez · contrat actualisé",
+          "François Ruffin · contrat actualisé",
+          "Gabriel Attal · contrat actualisé",
+          "Bruno Retailleau · contrat actualisé",
+          "François Hollande · contrat actualisé",
+          "Raphaël Glucksmann · contrat actualisé",
+          "Jean-Luc Mélenchon · contrat actualisé",
+          "Marine Tondelier · contrat actualisé",
+          "Fabien Roussel · contrat actualisé",
+          "Olivier Faure · contrat actualisé",
+          "Dominique de Villepin · contrat actualisé",
+          "Ségolène Royal · contrat actualisé",
+          "François Asselineau · contrat actualisé",
+          "Clémentine Autain · contrat actualisé",
+          "Nicolas Dupont-Aignan · contrat actualisé",
+          "Michel Barnier · contrat actualisé",
+          "Valérie Pécresse · contrat actualisé",
+          "François Bayrou · contrat actualisé",
+          "Élisabeth Borne · contrat actualisé",
+          "Yaël Braun-Pivet · contrat actualisé",
+          "Jean Castex · contrat actualisé",
+          "Gérald Darmanin · contrat actualisé",
+          "Carole Delga · contrat actualisé",
+          "Bernard Cazeneuve · contrat actualisé",
+          "Manuel Bompard · contrat actualisé",
+          "Mathilde Panot · contrat actualisé",
+          "Sarah Knafo · contrat actualisé",
+          "Juan Branco · contrat actualisé",
+          "Clémence Guetté · contrat actualisé",
+          "Sébastien Lecornu · contrat actualisé",
+          "Karim Bouamrane · contrat actualisé",
+          "Lucie Castets · contrat actualisé",
+          "Yannick Jadot · contrat actualisé",
+          "François Baroin · contrat actualisé",
+          "Marion Maréchal · contrat actualisé",
+          "Christine Lagarde · contrat actualisé",
+          "Natacha Polony · contrat actualisé",
+          "Anasse Kazib · contrat actualisé",
+          "Sylvain Durif · contrat actualisé",
+          "Teddy Riner · contrat actualisé",
+          "Emmanuel Macron · contrat actualisé",
+          "Données générales du marché"
+        ],
+        "review": [],
+        "incidents": []
+      },
+      {
+        "id": "kalshi",
+        "checked": "2026-12-06T16:18:54.079386Z",
+        "dataDate": "2026-11-30T23:32:18.750Z",
+        "lastChange": "2026-12-06T16:18:57.406Z",
+        "lastSuccessAt": "2026-12-06T16:18:54.079386Z",
+        "status": "verified",
+        "changes": [
+          "Édouard Philippe · contrat actualisé",
+          "Éric Zemmour · contrat actualisé",
+          "Marine Le Pen · contrat actualisé",
+          "Jordan Bardella · contrat actualisé",
+          "Michel Barnier · contrat actualisé",
+          "Xavier Bertrand · contrat actualisé",
+          "David Lisnard · contrat actualisé",
+          "Valérie Pécresse · contrat actualisé",
+          "Bruno Retailleau · contrat actualisé",
+          "Laurent Wauquiez · contrat actualisé",
+          "Élisabeth Borne · contrat actualisé",
+          "Yaël Braun-Pivet · contrat actualisé",
+          "Jean Castex · contrat actualisé",
+          "Gérald Darmanin · contrat actualisé",
+          "François Bayrou · contrat actualisé",
+          "Bernard Cazeneuve · contrat actualisé",
+          "Carole Delga · contrat actualisé",
+          "Olivier Faure · contrat actualisé",
+          "Manuel Bompard · contrat actualisé",
+          "Mathilde Panot · contrat actualisé",
+          "Jean-Luc Mélenchon · contrat actualisé",
+          "François Ruffin · contrat actualisé",
+          "Sébastien Lecornu · contrat actualisé",
+          "Sarah Knafo · contrat actualisé",
+          "François Hollande · contrat actualisé",
+          "Christine Lagarde · contrat actualisé",
+          "Raphaël Glucksmann · contrat actualisé",
+          "Données générales du marché"
+        ],
+        "review": [],
+        "incidents": []
+      },
+      {
+        "id": "economie",
+        "checked": "2026-12-06T16:18:54+00:00",
+        "dataDate": "2026-12-04T22:00:00.000Z",
+        "lastChange": "2026-12-03T08:53:41.803Z",
+        "lastSuccessAt": "2026-12-06T16:18:54+00:00",
+        "status": "verified",
+        "periods": [
+          "Inflation harmonisée · 2026-11",
+          "Prix de l’alimentation · 2026-10",
+          "Prix de l’énergie · 2026-11",
+          "Taux de chômage · 2026-10",
+          "Chômage des moins de 25 ans · 2026-10",
+          "Taux d’emploi des 20–64 ans · 2026-Q2",
+          "Croissance du PIB · 2026-Q3",
+          "Consommation des ménages · 2026-Q3",
+          "Investissement · 2026-Q3",
+          "Exportations de biens et services · 2026-Q3",
+          "Dette publique en part du PIB · 2026-Q2",
+          "Encours de dette publique · 2026-Q2",
+          "Solde des administrations publiques · 2025",
+          "Dépenses publiques · 2025",
+          "Recettes publiques · 2025",
+          "Revenu disponible réel par habitant · 2026-Q2",
+          "Taux d’épargne des ménages · 2026-Q2",
+          "Salaires et traitements horaires · 2026-Q2"
+        ],
+        "changes": [],
+        "review": [],
+        "incidents": []
+      },
+      {
+        "id": "veille",
+        "checked": "2026-12-06T16:18:26.018448Z",
+        "dataDate": null,
+        "lastChange": null,
+        "status": "partial",
+        "changes": [],
+        "review": [
+          "Les Écologistes : livret travail",
+          "Les Écologistes : livrets de campagne",
+          "Marine Tondelier : discours des Journées d’été",
+          "Les Écologistes : une culture vivante",
+          "Glucksmann : révolution écologique, premiers 100 jours",
+          "Place publique : actualités de la campagne",
+          "Gabriel Attal : chantiers et mesures",
+          "Gabriel Attal : travail et salaires",
+          "Gabriel Attal : école",
+          "Gabriel Attal : frontières",
+          "Gabriel Attal : dette de l’État",
+          "Gabriel Attal : dette écologique",
+          "Édouard Philippe : les volets du programme",
+          "Édouard Philippe : retraites",
+          "Édouard Philippe : entreprises et industrie",
+          "Édouard Philippe : finances publiques",
+          "Bruno Retailleau : le projet de campagne",
+          "Bruno Retailleau : immigration",
+          "Bruno Retailleau : comptes publics",
+          "Bruno Retailleau : éducation",
+          "Nouvelle Énergie : santé",
+          "Nouvelle Énergie : immigration",
+          "UPR : engagements publics du mouvement",
+          "Commission des sondages : notices des enquêtes",
+          "Édouard Philippe : école",
+          "Édouard Philippe : famille",
+          "Édouard Philippe : travail et salaires",
+          "Édouard Philippe : sécurité",
+          "Nouvelle Énergie : éducation",
+          "Nouvelle Énergie : sécurité",
+          "Natacha Polony : déclaration de candidature",
+          "Natacha Polony : vision pour la France",
+          "Les Ruches : candidature de Juan Branco",
+          "Les Ruches : La Voie, projet présidentiel 2027",
+          "NPA-R : meeting avec Selma Labib à Paris, le 28 novembre",
+          "Raphaël Glucksmann : meeting à Paris, le 6 décembre",
+          "Équinoxe : rencontre avec Antoine Miko à Périgueux, le 8 décembre",
+          "Les Patriotes : prochains événements",
+          "François Asselineau : orientations du discours de rentrée 2026",
+          "David Lisnard : répartition des économies annoncées",
+          "David Lisnard : trajectoire budgétaire présentée au Crayon",
+          "Révolution Permanente : meeting avec Anasse Kazib, le 21 novembre",
+          "Nouvelle Énergie : meeting de David Lisnard à Eurexpo, le 13 décembre",
+          "Mélenchon 2027 : meeting au Havre, le 5 décembre",
+          "Édouard Philippe : présentation du premier volume du programme, le 18 novembre",
+          "Marine Tondelier : présentation du livret enfance à Arcueil",
+          "David Lisnard : objectif annuel de baisse de dépenses publiques",
+          "Nouvelle Énergie : périmètres et chiffrages annoncés par David Lisnard",
+          "Édouard Philippe · Intelligence artificielle",
+          "Gabriel Attal · Intelligence artificielle",
+          "Debout la France · Cybersécurité de l’État",
+          "David Lisnard · Entretien sur la stratégie de souveraineté",
+          "Selma Labib : réponse au rapporteur général de la commission des finances",
+          "Parti socialiste : Vivre libres, projet adopté le 25 juin 2026",
+          "Parti socialiste : Être en sécurité(s), projet adopté le 25 juin 2026",
+          "Parti socialiste : S’épanouir à égalité, projet adopté le 25 juin 2026",
+          "Christian Collovati : propositions par thème pour la présidentielle 2027",
+          "Benoît Mathieu : le programme pour une présidence de transition",
+          "HATVP · le calendrier des déclarations des candidats",
+          "Parti socialiste · Refaire société, projet 2027",
+          "Édouard Philippe présente le premier volume de son programme",
+          "Dominique de Villepin · Lettre de candidature du 20 novembre",
+          "Réussir à nouveau · les 258 propositions",
+          "Service Public · assiette et taux de CSG et de CRDS sur les salaires",
+          "Nouvelle Énergie · Présentation du livret Santé porté par David Lisnard",
+          "La France insoumise · Présentation du plan pour les droits des enfants",
+          "Dieudonné et Francis Lalanne · Dates de la tournée présidentielle",
+          "Lutte ouvrière · Réunion publique de Nathalie Arthaud à Valence",
+          "Debout la France · 25 mesures sur l’intelligence artificielle",
+          "Benoît Mathieu · Relevé de la tournée des maires",
+          "Natacha Polony · Cahiers de doléances et liaisons ferroviaires",
+          "Natacha Polony · Cahier de doléances",
+          "Nicolas Dupont-Aignan · Plan de sauvetage pour l’agriculture",
+          "Parti socialiste · Vivre avec la nature, projet 2027",
+          "Place publique · Production agricole, alimentation et rémunération",
+          "Révolution Permanente · Rencontre avec Anasse Kazib à Toulouse le 27 novembre",
+          "Nouvelle Énergie · Agriculture, programme pour 2027",
+          "Équipe de campagne de Jean-Luc Mélenchon · réunion de Bondy",
+          "Équipe de campagne de Jean-Luc Mélenchon · réunion d’Agen",
+          "Debout la France · Agriculture",
+          "Debout la France · Culture et patrimoine",
+          "Debout la France · Combat pour les femmes",
+          "Debout la France · Justice",
+          "Debout la France · Logement",
+          "Debout la France · Équilibre du territoire",
+          "Nouvelle Énergie · déclaration de David Lisnard sur le temps de travail",
+          "Nouvelle Énergie · Être maître de notre destin",
+          "Nouvelle Énergie · Réussir une nouvelle ambition française",
+          "Nouvelle Énergie · Générer un renouveau civique",
+          "Selma Labib · intervention à la Fête de l’Humanité 2026",
+          "Debout la France · Affaires étrangères",
+          "Debout la France · Défense nationale",
+          "Debout la France · Français de l’étranger",
+          "Debout la France · Famille",
+          "Debout la France · Immigration et assimilation",
+          "Debout la France · Sécurité",
+          "Nouvelle Énergie · compte rendu de l’entretien de David Lisnard dans Objectif Élysée 2027",
+          "Marine Le Pen · journal de la campagne présidentielle",
+          "Nouvelle Énergie · compte rendu de l’entretien de David Lisnard à BFMTV et au Figaro",
+          "Raphaël Glucksmann · tribune sur l’aide à l’Ukraine",
+          "Nouvelle Énergie · Quelle est la position de David Lisnard sur la guerre en Ukraine ?",
+          "La France insoumise · mise au point sur la guerre en Ukraine",
+          "Nouvelle Énergie · David Lisnard sur les droits de succession",
+          "Raphaël Glucksmann · Lettre de candidature aux Français",
+          "Édouard Philippe · Présentation de son plan d’adaptation climatique",
+          "PIC · Candidature de Frédéric Bascuñana à la présidentielle de 2027",
+          "PIC · Stratégie de candidature et référendums annoncés",
+          "PIC · Présentation de la démarche et des référendums",
+          "PIC · Journal des modifications des textes",
+          "PIC · Constitution d’urgence · Titre II. De la gouvernance collégiale et des cercles de la souveraineté",
+          "PIC · Constitution d’urgence · Titre XVIII. De la révision, de la garde de la Démocratie et des dispositions transitoires de l’Année Zéro",
+          "Édouard Philippe · Programme santé",
+          "David Lisnard · Entretien au Figaro sur le logement",
+          "David Lisnard · Lancement de campagne à Saint-Raphaël",
+          "David Lisnard · Entretien au Point sur la fin de vie",
+          "David Lisnard · entretien sur l’école avec BFMTV et RMC",
+          "Édouard Philippe · discours de lancement à l’Adidas Arena",
+          "Édouard Philippe · Sommet de l’élevage à Cournon-d’Auvergne",
+          "Édouard Philippe · déplacement à Charleville-Mézières",
+          "Nouvelle Énergie · David Lisnard et l’organisation de l’assurance santé",
+          "David Lisnard · Tribune sur la réforme des retraites",
+          "Nouvelle Énergie · Compte rendu de la Foire de Châlons",
+          "Nouvelle Énergie · Entretien de David Lisnard avec Anne Coffinier",
+          "Nouvelle Énergie · Entretien de David Lisnard sur l’énergie et l’écologie",
+          "Union populaire républicaine · Entretien de François Asselineau avec Georges Kuzmanovic",
+          "NPA-Révolutionnaires · Entretien de Selma Labib au Matin d’Algérie",
+          "RCI · Déclarations de Teddy Riner après sa rencontre avec des élus d’Outre-mer",
+          "TF1 Info · Propos de Teddy Riner sur la pénibilité des métiers dans l’entretien de candidature",
+          "AFP / TF1 Info · Teddy Riner précise ses propos sur l’Ukraine",
+          "BFMTV · Prise de parole de Teddy Riner à la sortie de la prison de Béziers",
+          "NPA-Révolutionnaires · Intervention de Selma Labib aux rencontres d’été du 23 août 2026",
+          "Nouvelle Énergie · Compte rendu de l’entretien de David Lisnard dans C à vous",
+          "Natacha Polony · Programme Alexandrie, annonce du 18 novembre",
+          "Natacha Polony · Électricité, libérons EDF du dogme européen de la concurrence",
+          "Révolution Permanente · Discours d’Anasse Kazib au meeting du 21 novembre 2026",
+          "Révolution Permanente · Des élus révocables et rémunérés au salaire médian",
+          "Révolution Permanente · Discours d’Elsa Marcel au meeting du 21 novembre 2026",
+          "Benoît Mathieu · Le candidat",
+          "NPA-Révolutionnaires · Leur rentrée et la nôtre",
+          "NPA-Révolutionnaires · Qui sème la misère récolte la colère !",
+          "NPA-Révolutionnaires · Axes du NPA-Révolutionnaires pour la présidentielle de 2027",
+          "Nouvelle Énergie · Compte rendu du premier DLive de David Lisnard",
+          "Gabriel Attal devant Unicancer · Prévention et lutte contre le cancer",
+          "David Lisnard au Figaro Magazine · Ordre public et intelligence artificielle",
+          "Fabien Roussel 2027 · Déplacement au Salon du Made in France du 12 novembre 2026",
+          "Journée mondiale de lutte contre le VIH/SIDA : Les Socialistes toujours mobilisé·es !",
+          "Parti socialiste · 25 et 28 novembre : propositions contre les violences faites aux femmes et aux enfants",
+          "Gilles Platret · Communiqué sur la sécurité et la justice reproduit par Autun Infos",
+          "NPA-Révolutionnaires · Intervention de Gaël Quirante au meeting du 28 novembre"
+        ],
+        "incidents": [
+          "Fabien Roussel : pacte d’investissement présenté à la Fête de l’Huma 31 · accès bloqué",
+          "UPR : réunion de François Asselineau à Carros, le 28 novembre · indisponible",
+          "Équinoxe : présentation du contre-budget avec Antoine Mikolajczak · indisponible",
+          "PCF · Sécurité numérique · accès bloqué",
+          "Marine Le Pen : lettre ouverte aux professionnels de l’immobilier · accès bloqué",
+          "Rassemblement national : priorité nationale dans le logement social et étudiant · accès bloqué",
+          "Joël Chevé : projet de remontée citoyenne de La France Adulte · accès bloqué",
+          "Marine Le Pen · rencontre avec l’ambassadeur d’Ukraine en France · accès bloqué",
+          "La Convention · lettre de Bernard Cazeneuve aux Français datée du 15 juillet 2026 · accès bloqué",
+          "Nathalie Arthaud · brochure de campagne présidentielle 2027 · accès bloqué",
+          "Fabien Roussel · discours à l’université d’été du PCF · accès bloqué",
+          "Raphaël Glucksmann · propositions salariales et simulateur de campagne · accès bloqué",
+          "Campagne Mélenchon 2027 · Plan pour les droits des enfants · accès bloqué",
+          "Campagne Mélenchon 2027 · Plan pour abolir la pauvreté · accès bloqué",
+          "Marine Le Pen · Questions de la presse à Euronaval · accès bloqué",
+          "Rassemblement national · Pétition sur le droit du sol · accès bloqué",
+          "Rassemblement national · Pétition sur les règles d’immigration · accès bloqué",
+          "Marine Le Pen à Reims · Salaires et cotisations · accès bloqué",
+          "Marine Le Pen à Reims · Normes des entreprises · accès bloqué",
+          "Marine Le Pen à Reims · Permis de conduire des jeunes · accès bloqué",
+          "Jean-Paul Garraud · Communiqué de la délégation française sur les NTG · accès bloqué",
+          "Rassemblement national · Pétition pour le référendum d’initiative citoyenne · accès bloqué",
+          "André Rougé · Présentation des propositions pour les outre-mer au Forum des Outremers · accès bloqué",
+          "Natacha Polony · L’école doit redevenir une priorité nationale absolue · Écoles normales et formation des enseignants · accès bloqué",
+          "Natacha Polony · L’école doit redevenir une priorité nationale absolue · Évaluations nationales et groupes de compétences · accès bloqué",
+          "Natacha Polony · L’école doit redevenir une priorité nationale absolue · Rémunération des enseignants · accès bloqué",
+          "Marine Le Pen · Échange avec les dirigeants de TPE à Reims · Voies professionnelle et technologique au collège · accès bloqué",
+          "Marine Le Pen · Échange avec les dirigeants de TPE à Reims · Répartition de l’aide entre l’apprenti et l’employeur · accès bloqué",
+          "Marine Le Pen · Échange avec les dirigeants de TPE à Reims · Plafond de niveau pour les aides à l’alternance · accès bloqué",
+          "Marine Le Pen · Échange avec les dirigeants de TPE à Reims · Cotisation foncière et baisse annoncée des impôts de production · accès bloqué",
+          "Marine Le Pen · Échange avec les dirigeants de TPE à Reims · Cinq tranches d’impôt sur les sociétés · accès bloqué",
+          "Marine Le Pen · Échange avec les dirigeants de TPE à Reims · Tranche supérieure et contribution exceptionnelle · accès bloqué",
+          "Grand oral de franceinfo sur les services publics avec Jean-Luc Mélenchon · Rémunération des personnels des crèches · accès bloqué",
+          "Grand oral de franceinfo sur les services publics avec Jean-Luc Mélenchon · Orientation des financements du pôle public · accès bloqué",
+          "Grand oral de franceinfo sur les services publics avec Jean-Luc Mélenchon · Livret d’épargne destiné à la production · accès bloqué",
+          "Présentation du premier volet du programme d’Édouard Philippe · Lecture, écriture et évaluations individuelles au CP · accès bloqué",
+          "Florian Philippot présente son projet sur la santé · Suppression des agences régionales de santé · accès bloqué",
+          "Florian Philippot présente son projet sur la santé · Centres de santé locaux · accès bloqué",
+          "Florian Philippot présente son projet sur la santé · Répartition des soins entre l’hôpital et la médecine de ville · accès bloqué",
+          "Florian Philippot présente son projet sur la santé · Stockage des données de santé et identité numérique · accès bloqué",
+          "Florian Philippot présente son projet sur la santé · Ordre des médecins et essais cliniques · accès bloqué",
+          "Florian Philippot présente son projet sur la santé · Opposition à de nouvelles obligations vaccinales · accès bloqué",
+          "Florian Philippot présente son projet sur la santé · OMS et accord sur les pandémies · accès bloqué",
+          "Florian Philippot présente son projet sur l’énergie · Marché de l’électricité et fixation des prix · accès bloqué",
+          "Florian Philippot présente son projet sur l’énergie · Monopole public de l’électricité · accès bloqué",
+          "Florian Philippot présente son projet sur l’énergie · Arrêt et démantèlement des éoliennes · accès bloqué",
+          "Florian Philippot présente son projet sur l’énergie · Concessions hydroélectriques et accord avec la Commission · accès bloqué",
+          "Florian Philippot présente son projet sur l’énergie · Vente de voitures thermiques après 2035 · accès bloqué",
+          "Parti communiste français · Un pacte national pour l’avenir de la France · accès bloqué",
+          "La France Adulte · Rapport préliminaire de faisabilité de la Remontée citoyenne · accès bloqué",
+          "Solution Démocratique · Benoît Mathieu interrogé par Clara Egger sur la démocratie · accès bloqué",
+          "VA Plus · Grand entretien avec Éric Zemmour · 10:38–13:42 · accès bloqué",
+          "VA Plus · Grand entretien avec Éric Zemmour · 16:51–17:47 · accès bloqué",
+          "VA Plus · Grand entretien avec Éric Zemmour · 18:10–19:08 · accès bloqué",
+          "VA Plus · Grand entretien avec Éric Zemmour · 21:42–25:15 · accès bloqué",
+          "VA Plus · Grand entretien avec Éric Zemmour · 27:15–30:24 · accès bloqué",
+          "VA Plus · Grand entretien avec Éric Zemmour · 38:54–41:52 · accès bloqué",
+          "VA Plus · Grand entretien avec Éric Zemmour · 43:21–44:41 · accès bloqué",
+          "VA Plus · Grand entretien avec Éric Zemmour · 45:40–49:36 · accès bloqué",
+          "VA Plus · Grand entretien avec Éric Zemmour · 49:02–49:50 · accès bloqué",
+          "VA Plus · Grand entretien avec Éric Zemmour · 49:51–50:50 · accès bloqué",
+          "VA Plus · Grand entretien avec Éric Zemmour · 53:28–54:32 · accès bloqué",
+          "VA Plus · Grand entretien avec Éric Zemmour · 55:09–57:59 · accès bloqué",
+          "Union populaire républicaine · Direct n° 135 de François Asselineau · 1:15:42–1:30:37 · accès bloqué",
+          "Union populaire républicaine · Direct n° 136 de François Asselineau · 1:25:39–1:40:12 · accès bloqué",
+          "Union populaire républicaine · Direct n° 136 de François Asselineau · 1:41:32–2:01:44 · accès bloqué",
+          "François Asselineau · Comment faire pour relancer l’industrie ? · 0:00–20:25 · accès bloqué",
+          "Géopolitique profonde · Débat avec Francis Lalanne et Sylvain Durif · 18:04–18:24 · accès bloqué",
+          "Géopolitique profonde · Débat avec Francis Lalanne et Sylvain Durif · 34:48–36:23 · accès bloqué",
+          "Géopolitique profonde · Débat avec Francis Lalanne et Sylvain Durif · 43:04–43:48 · accès bloqué",
+          "Géopolitique profonde · Débat avec Francis Lalanne et Sylvain Durif · 2:13:57–2:15:42 · accès bloqué",
+          "Info-Chalon · Reportage au lancement de campagne de Gilles Platret · accès bloqué",
+          "Roubaix WEB · Nathalie Arthaud sur les recrutements dans les services publics · accès bloqué",
+          "Roubaix WEB · Nathalie Arthaud sur les menaces de délocalisation · accès bloqué",
+          "Roubaix WEB · Nathalie Arthaud sur la position de la France devant les conflits · accès bloqué",
+          "Augustin Billetdoux · Déclaration de candidature · 7 min 12 s à 7 min 32 s · Triple comptabilité et avantage fiscal · accès bloqué",
+          "Augustin Billetdoux · Déclaration de candidature · 7 min 31 s à 7 min 38 s · Statut et soutien public · accès bloqué",
+          "Roubaix WEB · Nathalie Arthaud sur la proposition de fermer CNews · accès bloqué",
+          "NPA-Révolutionnaires · Intervention au meeting du NPA-R à Rouen · accès bloqué",
+          "Augustin Billetdoux · Déclaration de candidature · 3 min 48 s à 5 min 08 s · Rôle de service public des entreprises privées · accès bloqué",
+          "Augustin Billetdoux · Déclaration de candidature · Interdiction de certaines pratiques et publicités · accès bloqué",
+          "Augustin Billetdoux · Déclaration de candidature · 3 min 19 s à 3 min 22 s · Protectionnisme écologique · accès bloqué",
+          "Augustin Billetdoux · Déclaration de candidature · 3 min 22 s à 3 min 26 s · Planification écologique et choix des moyens · accès bloqué",
+          "Augustin Billetdoux · Déclaration de candidature · 3 min 26 s à 3 min 29 s · Héritage et tranches d’impôt · accès bloqué",
+          "Augustin Billetdoux · Déclaration de candidature · 3 min 29 s à 3 min 31 s · ISF climatique · accès bloqué",
+          "Augustin Billetdoux · Déclaration de candidature · 3 min 34 s à 3 min 39 s · Égalité de durée des congés · accès bloqué",
+          "Augustin Billetdoux · Déclaration de candidature · 5 min 22 s à 5 min 32 s · Remise à plat des aides et de la fiscalité en début de mandat · accès bloqué",
+          "Augustin Billetdoux · Déclaration de candidature · 5 min 34 s à 5 min 58 s · Conditionnement et bénéficiaires des aides · accès bloqué",
+          "Augustin Billetdoux · Déclaration de candidature · 6 min 12 s à 6 min 51 s · Critères soumis à débat · accès bloqué",
+          "Augustin Billetdoux · Déclaration de candidature · 6 min 31 s à 6 min 34 s · Seuil de pauvreté et rémunération des agriculteurs · accès bloqué",
+          "Parti communiste français · Un communisme de conquêtes · texte d’orientation adopté au 40e congrès de juillet 2026 · accès bloqué",
+          "Union populaire républicaine · Direct n° 135, réponse sur la procédure de sortie de l’Union · 1:31:07–1:49:30 · accès bloqué",
+          "Union populaire républicaine · Direct n° 135, réponse sur l’immigration · 1:49:47–2:16:39 · accès bloqué",
+          "Révolution Permanente · meeting du 21 novembre, 1:57:49 · accès bloqué",
+          "Révolution Permanente · meeting du 21 novembre, 1:58:01 · accès bloqué",
+          "Révolution Permanente · meeting du 21 novembre, 1:56:04 · accès bloqué",
+          "Solution Démocratique · Grand test démocratique, entretien de Selma Labib et Gaël Quirante par Clara Egger · 40:11–44:53 · accès bloqué",
+          "Solution Démocratique · Grand test démocratique, entretien de Selma Labib et Gaël Quirante par Clara Egger · 59:36–1:00:57 · accès bloqué",
+          "Campagne Francis Lalanne · Meeting du 21 octobre 2026 à Charolles, discours d’ouverture · 23:20–23:35 · accès bloqué",
+          "Campagne Francis Lalanne · Meeting du 21 octobre 2026 à Charolles, discours d’ouverture · 23:38–24:02 · accès bloqué",
+          "Campagne Francis Lalanne · Meeting du 21 octobre 2026 à Charolles, discours d’ouverture · 24:14–24:31 · accès bloqué",
+          "Campagne Francis Lalanne · Meeting du 21 octobre 2026 à Charolles, questions du public · 09:56–10:16 · accès bloqué",
+          "Campagne Francis Lalanne · Meeting du 21 octobre 2026 à Charolles, questions du public · 10:10–10:37 · accès bloqué",
+          "Campagne Francis Lalanne · Meeting du 21 octobre 2026 à Charolles, questions du public · 11:03–11:34 · accès bloqué",
+          "Campagne Francis Lalanne · Meeting du 21 octobre 2026 à Charolles, questions du public · 11:36–12:01 · accès bloqué",
+          "Campagne Francis Lalanne · Meeting du 21 octobre 2026 à Charolles, questions du public · 19:12–19:38 · accès bloqué",
+          "Campagne Francis Lalanne · Meeting du 21 octobre 2026 à Charolles, questions du public · 19:53–20:13 · accès bloqué",
+          "Campagne Francis Lalanne · Meeting du 21 octobre 2026 à Charolles, questions du public · 21:39–22:28 · accès bloqué",
+          "Campagne Francis Lalanne · Meeting du 21 octobre 2026 à Charolles, questions du public · 49:12–50:06 · accès bloqué",
+          "Campagne Francis Lalanne · Meeting du 21 octobre 2026 à Charolles, questions du public · 50:39–51:00 · accès bloqué",
+          "Campagne Francis Lalanne · Meeting du 21 octobre 2026 à Charolles, questions du public · 55:41–56:52 · accès bloqué",
+          "Parti animaliste · Congrès des 10 ans, discours de campagne du 14 novembre 2026 · 19:24–19:31 · accès bloqué",
+          "Parti animaliste · Congrès des 10 ans, discours de campagne du 14 novembre 2026 · 22:20–22:44 · accès bloqué",
+          "Parti animaliste · Congrès des 10 ans, discours de campagne du 14 novembre 2026 · 23:42–23:50 · accès bloqué",
+          "Parti animaliste · Congrès des 10 ans, discours de campagne du 14 novembre 2026 · 24:08–24:17 · accès bloqué",
+          "Parti animaliste · Congrès des 10 ans, discours de campagne du 14 novembre 2026 · 24:16–24:21 · accès bloqué",
+          "Parti animaliste · Congrès des 10 ans, discours de campagne du 14 novembre 2026 · 27:56–28:10 · accès bloqué",
+          "Lutte ouvrière · Meeting du 26 septembre 2026 à Paris, discours de Nathalie Arthaud · 18:42–19:54 · accès bloqué",
+          "Lutte ouvrière · Meeting du 26 septembre 2026 à Paris, discours de Nathalie Arthaud · 21:09–22:12 · accès bloqué",
+          "Lutte ouvrière · Meeting du 26 septembre 2026 à Paris, discours de Nathalie Arthaud · 25:48–26:18 · accès bloqué",
+          "Lutte ouvrière · Meeting du 26 septembre 2026 à Paris, discours de Nathalie Arthaud · 42:57–44:06 · accès bloqué",
+          "Augustin Billetdoux · Déclaration de candidature, passage sur les entreprises coopératives · accès bloqué",
+          "Géopolitique Profonde · Débat avec Francis Lalanne, choix budgétaires · accès bloqué",
+          "Géopolitique Profonde · Débat avec Francis Lalanne, mise en relation par l’IA · accès bloqué",
+          "Géopolitique Profonde · Débat avec Francis Lalanne, monnaie universelle · accès bloqué",
+          "Géopolitique Profonde · Débat avec Francis Lalanne, consultation sur la décroissance · accès bloqué",
+          "Géopolitique Profonde · Débat avec Francis Lalanne, retrait de l’OTAN · accès bloqué",
+          "Géopolitique Profonde · Débat avec Francis Lalanne, relations avec la Russie · accès bloqué",
+          "Géopolitique Profonde · Débat avec Francis Lalanne, invitation des BRICS et de l’OTAN · accès bloqué",
+          "Parti animaliste · Conférence de lancement de la campagne présidentielle · 28:29–28:39 · accès bloqué",
+          "Parti animaliste · Conférence de lancement de la campagne présidentielle · 28:46–28:54 · accès bloqué",
+          "Parti animaliste · Conférence de lancement de la campagne présidentielle · 28:57–29:05 · accès bloqué",
+          "Parti animaliste · Conférence de lancement de la campagne présidentielle · 29:08–29:17 · accès bloqué",
+          "Parti animaliste · Conférence de lancement de la campagne présidentielle · 29:18–29:25 · accès bloqué",
+          "Parti animaliste · Conférence de lancement de la campagne présidentielle · 29:26–29:31 · accès bloqué",
+          "Parti animaliste · Congrès des 10 ans, discours de campagne du 14 novembre 2026 · 19:31–19:39 · accès bloqué",
+          "Parti animaliste · Congrès des 10 ans, discours de campagne du 14 novembre 2026 · 22:19–22:22 · accès bloqué",
+          "Parti animaliste · Congrès des 10 ans, discours de campagne du 14 novembre 2026 · 22:30–22:43 · accès bloqué",
+          "Parti animaliste · Congrès des 10 ans, discours de campagne du 14 novembre 2026 · 23:39–23:42 · accès bloqué",
+          "Parti animaliste · Congrès des 10 ans, discours de campagne du 14 novembre 2026 · 28:20–28:46 · accès bloqué",
+          "Lutte ouvrière · Meeting du 26 septembre 2026 à Paris, discours de Nathalie Arthaud · 13:02–13:20 · accès bloqué",
+          "Lutte ouvrière · Meeting du 26 septembre 2026 à Paris, discours de Nathalie Arthaud · 28:30–28:49 · accès bloqué",
+          "Lutte ouvrière · Meeting du 26 septembre 2026 à Paris, discours de Nathalie Arthaud · 36:57–37:32 · accès bloqué",
+          "Lutte ouvrière · Meeting du 26 septembre 2026 à Paris, discours de Nathalie Arthaud · 39:25–39:52 · accès bloqué",
+          "Lutte ouvrière · Meeting du 26 septembre 2026 à Paris, discours de Nathalie Arthaud · 39:47–40:18 · accès bloqué",
+          "Lutte ouvrière · Meeting du 26 septembre 2026 à Paris, discours de Nathalie Arthaud · 40:18–40:42 · accès bloqué",
+          "Lutte ouvrière · Meeting du 26 septembre 2026 à Paris, discours de Nathalie Arthaud · 41:10–41:40 · accès bloqué",
+          "Jean Lassalle · Retrouvailles avec Jean Lassalle, passage sur le Mercosur · accès bloqué",
+          "Aux avant-postes de la France · Programme Outre-mer · accès bloqué",
+          "Totale Démocratie · Le projet 2027 porté par Dominique Tonin · indisponible"
+        ]
+      }
+    ]
+  },
+  {
     "run": "47579719377",
     "attempt": 1,
     "at": "2026-12-05T22:57:21.124Z",
