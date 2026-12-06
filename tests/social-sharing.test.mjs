@@ -112,6 +112,14 @@ test('l’accueil et toutes les rubriques ont un PNG distinct et les sous-pages 
     '/economie/simulateur-budgetaire/',
     '/themes/',
   );
+  const data = (file) =>
+    JSON.parse(
+      readFileSync(new URL('../src/data/' + file, import.meta.url), 'utf8'),
+    );
+  paths.push(
+    ...data('candidates.json').map(({ id }) => `/candidats/${id}/`),
+    ...data('economy-series.json').map(({ id }) => `/economie/${id}/`),
+  );
   assert.equal(socialImages.length, paths.length);
   const agenda = JSON.parse(
     readFileSync(
@@ -134,14 +142,40 @@ test('l’accueil et toutes les rubriques ont un PNG distinct et les sous-pages 
   );
   for (const path of paths) assert.equal(socialImageFor(path).path, path);
   for (const card of socialImages) {
-    assert.equal(card.url, `/og/${card.id}.png`);
+    const dated = card.design === 'atlas' ? '?v=atlas' : '';
+    assert.equal(card.url, `/og/${card.id}.png${dated}`);
     assert.equal(socialImageFor(card.path + 'detail/').id, card.id);
   }
   assert.equal(socialImageFor('/mesures/une-fiche/').id, 'mesures');
 });
+test('Atlas conserve les références éditoriales et emploie les portraits réutilisables', () => {
+  for (const [path, url] of [
+    ['/breves/edition/2026-12-05/', '/og/breves.png'],
+    ['/dossiers/budget-etat-loi-speciale/', '/og/dossiers.png'],
+    ['/dossiers/retraites-ages-et-conditions/', '/og/dossier-retraites.png'],
+    [
+      '/breves/lisnard-industrie-france-industrie-decembre-2026/',
+      '/partage/breves/lisnard-industrie-france-industrie-decembre-2026.png',
+    ],
+  ]) {
+    assert.equal(socialImageFor(path).url, url);
+  }
+  const candidate = socialImageHtml(socialImageFor('/candidats/philippe/'));
+  assert.ok(candidate.includes('Édouard Philippe'));
+  assert.ok(candidate.includes('/assets/portraits/philippe.jpg'));
+  assert.ok(candidate.includes('Jacques Paquier'));
+  assert.ok(
+    !socialImageHtml(socialImageFor('/candidats/collovati/')).includes(
+      '/assets/portraits/',
+    ),
+  );
+  const inflation = socialImageHtml(socialImageFor('/economie/inflation/'));
+  assert.ok(inflation.includes('atlas-series-plot'));
+  assert.ok(inflation.includes('Eurostat'));
+});
 test('les visuels échappent leurs libellés et n’intègrent aucun script, événement ou ressource distante', () => {
   const hostile = '<img src="https://evil.test/pixel" onerror="alert(1)">';
-  const card = structuredClone(socialImages.find((c) => c.id === 'sondages'));
+  const card = structuredClone(socialImageFor('/sources/'));
   card.title = hostile;
   card.graphic.rows[0].label = hostile;
   const html = socialImageHtml(card);
