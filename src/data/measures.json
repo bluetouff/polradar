@@ -2099,23 +2099,36 @@
     "parentId": "roussel-travail",
     "candidate": "roussel",
     "theme": "travail",
-    "revision": 1,
-    "title": "Augmenter le SMIC et rétablir une indexation des salaires sur l’inflation",
-    "description": "Augmenter le SMIC et rétablir une indexation des salaires sur l’inflation.",
+    "revision": 2,
+    "title": "Porter le SMIC à 2 200 € brut et indexer tous les salaires sur l’inflation",
+    "description": "Fabien Roussel annonce un SMIC à 2 200 € brut et veut que tous les salaires évoluent avec l’inflation. Il ne détaille pas la fréquence de l’indexation ni son calendrier.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
     "metrics": [],
-    "amounts": [],
+    "amounts": [
+      {
+        "label": "Montant brut annoncé pour le SMIC",
+        "value": 2200,
+        "unit": "€",
+        "period": "mois",
+        "basis": "brut",
+        "sourceId": "roussel-avion-20261206-3408s"
+      }
+    ],
     "sourceRefs": [
       {
         "sourceId": "pcf-work",
         "locator": "Dossier initial : Revaloriser et indexer les salaires"
+      },
+      {
+        "sourceId": "roussel-avion-20261206-3408s",
+        "locator": "56 min 48 s à 58 min 11 s · Salaire minimum brut et indexation de tous les salaires"
       }
     ],
-    "scope": "orientation",
-    "edition": "Discours du 23 novembre 2025",
-    "checked": "2026-11-16"
+    "scope": "campagne",
+    "edition": "Meeting d’Avion · 6 décembre 2026",
+    "checked": "2026-12-06"
   },
   {
     "id": "roussel-retraites-1",
@@ -3979,7 +3992,7 @@
     "parentId": "melenchon-institutions",
     "candidate": "melenchon",
     "theme": "institutions",
-    "revision": 1,
+    "revision": 2,
     "title": "Donner le droit de vote à 16 ans",
     "description": "Abaisser à 16 ans l’âge du droit de vote.",
     "beneficiaries": null,
@@ -3999,11 +4012,15 @@
       {
         "sourceId": "lfi-democracy",
         "locator": "Souveraineté populaire permanente : droit de vote"
+      },
+      {
+        "sourceId": "melenchon-meeting-havre-20261205-2040s",
+        "locator": "34 min 00 s à 34 min 52 s · Argumentation sur le droit de vote à 16 ans"
       }
     ],
     "scope": "campagne",
     "edition": "Campagne présidentielle 2027",
-    "checked": "2026-11-17"
+    "checked": "2026-12-06"
   },
   {
     "id": "melenchon-institutions-proportionnelle",
@@ -5516,9 +5533,9 @@
     "parentId": "polony-travail",
     "candidate": "polony",
     "theme": "travail",
-    "revision": 1,
-    "title": "Planifier les investissements dans les filières vitales",
-    "description": "Donner à l’État un rôle de planification des investissements essentiels et soutenir la production en France.",
+    "revision": 2,
+    "title": "Programmer la politique industrielle sur dix ans",
+    "description": "Natacha Polony propose une loi de programmation industrielle sur dix ans. Elle veut regrouper l’industrie, la recherche et l’énergie sous l’autorité du numéro deux du Gouvernement et charger l’État d’identifier les filières dans lesquelles la France doit réduire ses dépendances.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
@@ -5528,11 +5545,15 @@
       {
         "sourceId": "polony-vision",
         "locator": "Ma vision : indépendance matérielle et rôle de l’État stratège"
+      },
+      {
+        "sourceId": "polony-grand-oral-20261206-1343s",
+        "locator": "22 min 23 s à 22 min 45 s · Ministère de l’Industrie, de la Recherche et de l’Énergie et programmation sur dix ans"
       }
     ],
-    "scope": "orientation",
-    "edition": "Orientations de campagne 2027",
-    "checked": "2026-11-17"
+    "scope": "campagne",
+    "edition": "Grand Oral BFMTV–Le Figaro · 6 décembre 2026",
+    "checked": "2026-12-06"
   },
   {
     "id": "polony-education-transmission",
@@ -15370,9 +15391,9 @@
     "parentId": "durif-institutions",
     "candidate": "durif",
     "theme": "institutions",
-    "revision": 1,
+    "revision": 2,
     "title": "Remplacer la République par une monarchie",
-    "description": "Sylvain Durif propose une transition vers un royaume de France. Le texte publié ne fixe pas de procédure constitutionnelle.",
+    "description": "Sylvain Durif dit vouloir passer de la Ve République à une monarchie absolue de droit divin en passant par un Conseil national de transition. Il ne détaille ni les règles de composition du conseil ni la procédure constitutionnelle.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
@@ -15382,11 +15403,15 @@
       {
         "sourceId": "durif-elvita-programme-2027",
         "locator": "Programme, axe « Souveraineté »."
+      },
+      {
+        "sourceId": "durif-legend-20261206-5881s",
+        "locator": "1 h 38 min 01 s à 1 h 38 min 30 s · Conseil national de transition et régime proposé"
       }
     ],
     "scope": "campagne",
-    "edition": "Présidentielle 2027 · axes du programme « Zéro Défaut »",
-    "checked": "2026-11-19"
+    "edition": "Programme « Zéro Défaut » et entretien sur LEGEND · 6 décembre 2026",
+    "checked": "2026-12-06"
   },
   {
     "id": "durif-supprimer-fiscalite",
@@ -16704,7 +16729,7 @@
     "parentId": "polony-fiscalite-production",
     "candidate": "polony",
     "theme": "fiscalite",
-    "revision": 1,
+    "revision": 2,
     "title": "Conditionner les aides aux entreprises à une production en France",
     "description": "La candidate propose de supprimer les aides aux entreprises dont le versement n’est pas lié à une production sur le territoire français.",
     "beneficiaries": null,
@@ -16716,11 +16741,15 @@
       {
         "sourceId": "polony-inter-production-octobre",
         "locator": "Compte rendu de l’entretien à France Inter, passage sur les aides aux entreprises."
+      },
+      {
+        "sourceId": "polony-grand-oral-20261206-1401s",
+        "locator": "23 min 21 s à 23 min 51 s · Principe de conditionnalité et exemple automobile"
       }
     ],
     "scope": "orientation",
     "edition": "Entretien de candidature du 14 octobre 2026",
-    "checked": "2026-11-19"
+    "checked": "2026-12-06"
   },
   {
     "id": "zemmour-csg-activite",
@@ -17742,7 +17771,7 @@
     "parentId": "glucksmann-fiscalite",
     "candidate": "glucksmann",
     "theme": "fiscalite",
-    "revision": 3,
+    "revision": 4,
     "title": "Baisser progressivement la CSG sur les salaires",
     "description": "Raphaël Glucksmann propose une baisse progressive de la CSG des salariés, avec une entrée en vigueur le 1er septembre 2027 annoncée par sa campagne. Son outil illustre les effets combinés de la baisse de la CSG et de la hausse du SMIC jusqu’à 4 000 euros nets mensuels. Les gains affichés comprennent l’impôt sur le revenu et, si elle s’applique, la prime d’activité.",
     "beneficiaries": "Salariés rémunérés entre le Smic et 4 000 € nets par mois.",
@@ -17771,11 +17800,16 @@
       {
         "sourceId": "glucksmann-entretien-ebra-salaires",
         "locator": "Questions sur la première mesure du quinquennat et sur son financement, réponses du candidat."
+      },
+      {
+        "sourceId": "glucksmann-villette-20261206-8413s",
+        "locator": "2 h 20 min 13 s à 2 h 20 min 35 s · Gain mensuel annoncé de 85 à 150 €, calendrier et financement",
+        "fields": ["timing", "financing"]
       }
     ],
     "scope": "campagne",
     "edition": "Présidentielle 2027 · débat des Restos du Cœur et entretien au groupe EBRA",
-    "checked": "2026-11-26"
+    "checked": "2026-12-06"
   },
   {
     "id": "attal-solidarite-a-la-source",
@@ -17882,7 +17916,7 @@
     "parentId": "glucksmann-social",
     "candidate": "glucksmann",
     "theme": "social",
-    "revision": 1,
+    "revision": 2,
     "title": "Créer un statut pour les mères qui élèvent seules leurs enfants",
     "description": "Le statut donnerait accès à des horaires de garde aménagés et à une priorité en crèche. Raphaël Glucksmann y associe le prélèvement à la source des pensions alimentaires.",
     "beneficiaries": null,
@@ -17894,18 +17928,22 @@
       {
         "sourceId": "lci-restos-debat-16-novembre",
         "locator": "Direct du 16 novembre, 20 h 37 (heure de Paris), intervention de Raphaël Glucksmann."
+      },
+      {
+        "sourceId": "glucksmann-villette-20261206-8453s",
+        "locator": "2 h 20 min 53 s à 2 h 21 min 05 s · Chantiers annoncés pour le quinquennat"
       }
     ],
     "scope": "campagne",
     "edition": "Présidentielle 2027 · débat LCI et Restos du Cœur du 16 novembre 2026",
-    "checked": "2026-11-20"
+    "checked": "2026-12-06"
   },
   {
     "id": "glucksmann-grands-heritages",
     "parentId": "glucksmann-fiscalite",
     "candidate": "glucksmann",
     "theme": "fiscalite",
-    "revision": 2,
+    "revision": 3,
     "title": "Taxer davantage les plus gros héritages",
     "description": "Le plan salarial propose d’accroître la taxation des héritages supérieurs à 2 millions d’euros, notamment par des taux marginaux plus élevés. Le site de campagne ne publie pas le barème complet.",
     "beneficiaries": null,
@@ -17921,18 +17959,22 @@
       {
         "sourceId": "lci-restos-debat-16-novembre",
         "locator": "Direct du 16 novembre, 20 h 37 (heure de Paris), intervention de Raphaël Glucksmann."
+      },
+      {
+        "sourceId": "glucksmann-villette-20261206-8413s",
+        "locator": "2 h 20 min 29 s à 2 h 20 min 35 s · Contribution des plus gros héritages au financement de la baisse de CSG"
       }
     ],
     "scope": "campagne",
     "edition": "Présidentielle 2027 · débat LCI et Restos du Cœur du 16 novembre 2026",
-    "checked": "2026-11-26"
+    "checked": "2026-12-06"
   },
   {
     "id": "glucksmann-construction-sociale",
     "parentId": "glucksmann-logement",
     "candidate": "glucksmann",
     "theme": "logement",
-    "revision": 2,
+    "revision": 3,
     "title": "Relancer la construction de logements sociaux",
     "description": "Raphaël Glucksmann propose d’accroître la construction de logements sociaux. Il juge la production des deux quinquennats précédents insuffisante.",
     "beneficiaries": null,
@@ -17949,11 +17991,15 @@
         "sourceId": "lci-restos-debat-16-novembre",
         "locator": "Débat du 16 novembre · 21 h 20",
         "fragment": ":~:text=il%20faut%20avant%20tout%20relancer%20la%20construction%20de%20logements%20sociaux"
+      },
+      {
+        "sourceId": "glucksmann-villette-20261206-8453s",
+        "locator": "2 h 20 min 56 s à 2 h 21 min 05 s · Annonce d’un plan de relance du logement social"
       }
     ],
     "scope": "campagne",
     "edition": "Présidentielle 2027 · débat LCI et Restos du Cœur du 16 novembre 2026",
-    "checked": "2026-11-26"
+    "checked": "2026-12-06"
   },
   {
     "id": "retailleau-charges-premiere-heure-supplementaire",
@@ -22182,9 +22228,9 @@
     "parentId": "roussel-climat",
     "candidate": "roussel",
     "theme": "climat",
-    "revision": 1,
+    "revision": 2,
     "title": "Nationaliser Total",
-    "description": "Dans son discours en Haute-Garonne, Fabien Roussel demande la nationalisation de Total. Il relie la propriété publique du groupe à la maîtrise du prix des carburants.",
+    "description": "Fabien Roussel demande la nationalisation de TotalEnergies. À Avion, il propose de réunir l’entreprise avec EDF et GDF dans un groupe public de l’énergie pour agir sur les prix.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
@@ -22194,11 +22240,15 @@
       {
         "sourceId": "roussel-pacte-2026",
         "locator": "Discours à la Fête de l’Huma 31, passage sur EDF, GDF et Total."
+      },
+      {
+        "sourceId": "roussel-avion-20261206-3797s",
+        "locator": "1 h 03 min 17 s à 1 h 03 min 32 s · Rapprochement d’EDF et GDF et nationalisation de Total"
       }
     ],
-    "scope": "orientation",
-    "edition": "Discours de Fabien Roussel publié le 2 juin 2026",
-    "checked": "2026-11-23"
+    "scope": "campagne",
+    "edition": "Meeting d’Avion · 6 décembre 2026",
+    "checked": "2026-12-06"
   },
   {
     "id": "roussel-deux-etats-israel-palestine",
@@ -59486,7 +59536,7 @@
     "parentId": "roussel-travail",
     "candidate": "roussel",
     "theme": "travail",
-    "revision": 2,
+    "revision": 3,
     "title": "Relever d’abord de 10 % le point d’indice des fonctionnaires",
     "description": "Dans l’entretien du 12 novembre 2026, Fabien Roussel propose un premier relèvement de 10 % et fixe un objectif de hausse de 20 à 30 % à l’horizon de cinq ans.",
     "beneficiaries": null,
@@ -59510,11 +59560,15 @@
       {
         "sourceId": "pcf-rhone-agents-publics-2026",
         "locator": "Deuxième déclaration reproduite, sur la hausse immédiate et l’horizon de cinq ans."
+      },
+      {
+        "sourceId": "roussel-avion-20261206-3493s",
+        "locator": "58 min 13 s à 58 min 18 s · Hausse annoncée de 10 % du point d’indice"
       }
     ],
     "scope": "campagne",
     "edition": "Entretien à Franceinfo du 12 novembre 2026",
-    "checked": "2026-11-25"
+    "checked": "2026-12-06"
   },
   {
     "id": "philippe-geothermie-biomethane",
@@ -126727,7 +126781,7 @@
     "parentId": "polony-education",
     "candidate": "polony",
     "theme": "education",
-    "revision": 1,
+    "revision": 2,
     "title": "Rendre transparents les critères d’admission sur Parcoursup",
     "description": "Natacha Polony veut conserver la plateforme et rendre les admissions plus lisibles. Elle vise en particulier les critères et les algorithmes utilisés par les formations du supérieur pour traiter les candidatures.",
     "beneficiaries": null,
@@ -126739,11 +126793,15 @@
       {
         "sourceId": "polony-sqool-2026-11-20-admissions",
         "locator": "20:49–21:19 · Transparence des règles de sélection utilisées par les formations"
+      },
+      {
+        "sourceId": "polony-grand-oral-20261206-2199s",
+        "locator": "36 min 39 s à 37 min 05 s · Critères employés par les formations et débouchés"
       }
     ],
     "scope": "campagne",
     "edition": "Campagne présidentielle 2027 · Natacha Polony",
-    "checked": "2026-11-27"
+    "checked": "2026-12-06"
   },
   {
     "id": "polony-loi-programmation-ecole",
@@ -126777,7 +126835,7 @@
     "parentId": "polony-education",
     "candidate": "polony",
     "theme": "education",
-    "revision": 1,
+    "revision": 2,
     "title": "Évaluer les lycéens avec des certifications anonymes",
     "description": "Pour aider les élèves à situer leur niveau avant les choix d’orientation, Natacha Polony propose des évaluations nationales et des certifications anonymes. Elle ne détaille ni leur calendrier ni le rôle de ces résultats dans la sélection.",
     "beneficiaries": null,
@@ -126789,20 +126847,24 @@
       {
         "sourceId": "polony-bfmtv-2026-11-24-evaluations",
         "locator": "19:32–19:43 · Évaluations et certifications anonymes"
+      },
+      {
+        "sourceId": "polony-grand-oral-20261206-2257s",
+        "locator": "37 min 37 s à 37 min 49 s · Certifications anonymes pour situer le niveau des élèves"
       }
     ],
     "scope": "campagne",
     "edition": "Campagne présidentielle 2027 · Natacha Polony",
-    "checked": "2026-11-27"
+    "checked": "2026-12-06"
   },
   {
     "id": "polony-reorganiser-filieres-insertion",
     "parentId": "polony-education",
     "candidate": "polony",
     "theme": "education",
-    "revision": 1,
+    "revision": 2,
     "title": "Réorganiser les filières selon leurs débouchés",
-    "description": "Elle propose de fermer les filières où le taux d’insertion professionnelle est inférieur à 30 % et d’ouvrir des formations du supérieur selon les besoins du pays. Elle ne précise pas à quel délai mesurer l’insertion.",
+    "description": "Elle propose de fermer certaines filières dont le taux d’insertion professionnelle est inférieur à 30 % et d’ouvrir des formations du supérieur selon les besoins du pays. Elle ne précise pas à quel délai mesurer l’insertion. Au Grand Oral de BFMTV et du Figaro, elle confirme que les débouchés doivent orienter les ouvertures de filières.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
@@ -126812,11 +126874,15 @@
       {
         "sourceId": "polony-bfmtv-2026-11-24-filieres",
         "locator": "19:00–19:47 · Orientation et débouchés des filières"
+      },
+      {
+        "sourceId": "polony-grand-oral-20261206-2269s",
+        "locator": "37 min 49 s à 38 min 09 s · Ouverture des filières en fonction des besoins du pays"
       }
     ],
     "scope": "campagne",
     "edition": "Campagne présidentielle 2027 · Natacha Polony",
-    "checked": "2026-11-27"
+    "checked": "2026-12-06"
   },
   {
     "id": "polony-ecoles-normales-formation-enseignants",
@@ -127200,23 +127266,28 @@
     "parentId": "polony-fiscalite-production",
     "candidate": "polony",
     "theme": "fiscalite",
-    "revision": 1,
+    "revision": 2,
     "title": "Orienter l’épargne vers les filières industrielles et mobiliser un fonds souverain",
-    "description": "Dans son pacte pour la production et les salaires, elle veut orienter l’épargne des Français vers des filières industrielles et recourir à un fonds souverain pour financer cette politique. La structure du fonds et les placements concernés restent à préciser.",
+    "description": "Natacha Polony propose d’alimenter un fonds souverain avec l’épargne des Français pour apporter des fonds propres aux entreprises et intervenir lorsqu’elles sont en difficulté. Elle n’indique ni les placements mobilisés ni la taille du fonds.",
     "beneficiaries": null,
     "timing": null,
-    "financing": null,
+    "financing": "Épargne des ménages. Modalités de collecte et montant non précisés.",
     "metrics": [],
     "amounts": [],
     "sourceRefs": [
       {
         "sourceId": "polony-bfm-business-2026-11-09",
         "locator": "05:30–05:52 · Épargne des ménages, filières industrielles et fonds souverain"
+      },
+      {
+        "sourceId": "polony-grand-oral-20261206-1351s",
+        "locator": "22 min 31 s à 22 min 45 s · Épargne des Français et financement en fonds propres",
+        "fields": ["financing"]
       }
     ],
     "scope": "campagne",
-    "edition": "Campagne présidentielle 2027 · Natacha Polony",
-    "checked": "2026-11-27"
+    "edition": "Grand Oral BFMTV–Le Figaro · 6 décembre 2026",
+    "checked": "2026-12-06"
   },
   {
     "id": "polony-privilegier-acteurs-souverains-donnees-sante",
@@ -133082,7 +133153,7 @@
     "parentId": "durif-institutions",
     "candidate": "durif",
     "theme": "institutions",
-    "revision": 1,
+    "revision": 2,
     "title": "Simplifier l’administration",
     "description": "Sylvain Pierre Durif cite la simplification de l’administration dans le « Programme Zéro Défaut » reproduit dans son dossier. Le passage ne précise pas les procédures visées.",
     "beneficiaries": null,
@@ -133095,11 +133166,15 @@
         "sourceId": "durif-programme-signe-2027",
         "locator": "PDF p. 9 · Programme Zéro Défaut, Administration simplifiée",
         "fragment": "page=9"
+      },
+      {
+        "sourceId": "durif-legend-20261206-6026s",
+        "locator": "1 h 40 min 26 s à 1 h 40 min 34 s · Confirmation de la simplification administrative"
       }
     ],
     "scope": "orientation",
     "edition": "Document de programme publié sur 2027Presidentielle.fr",
-    "checked": "2026-11-27"
+    "checked": "2026-12-06"
   },
   {
     "id": "durif-retirer-stupefiants",
@@ -156668,7 +156743,7 @@
     "candidate": "polony",
     "theme": "institutions",
     "parentId": "polony-institutions",
-    "revision": 1,
+    "revision": 2,
     "title": "Ne pas abaisser l’âge du droit de vote à 16 ans en 2027",
     "description": "Natacha Polony écarte la mesure pour 2027 à SQOOL TV et souhaite d’abord favoriser la participation des jeunes qui ont 18 ans. Elle laisse l’évolution ouverte à plus long terme.",
     "beneficiaries": null,
@@ -156680,11 +156755,15 @@
       {
         "sourceId": "polony-video-fmwwbfnz5pi-45",
         "locator": "0 min 45 s à 0 min 55 s"
+      },
+      {
+        "sourceId": "polony-grand-oral-20261206-2320s",
+        "locator": "38 min 40 s à 39 min 19 s · Réponse à la question sur le droit de vote à 16 ans"
       }
     ],
     "scope": "orientation",
     "edition": "SQOOL TV · À quoi ressemblerait la France si Natacha Polony était présidente en 2027 ?",
-    "checked": "2026-11-28"
+    "checked": "2026-12-06"
   },
   {
     "id": "polony-soutenir-une-dictee-quotidienne-avec-enseignants-formes",
@@ -262586,11 +262665,11 @@
     "candidate": "roussel",
     "theme": "climat",
     "parentId": "roussel-climat",
-    "revision": 1,
-    "title": "Doubler la production d’électricité en misant sur le nucléaire",
-    "description": "Fabien Roussel annonce vouloir doubler la production d’électricité en investissant dans le nucléaire. Il présente cette hausse comme un moyen de réduire le prix de l’électricité et d’attirer des usines. Il ne fixe pas d’échéance dans cet entretien.",
+    "revision": 2,
+    "title": "Doubler la production d’électricité décarbonée d’ici à 2050",
+    "description": "Fabien Roussel propose de doubler la production française d’électricité décarbonée en s’appuyant sur le nucléaire et les renouvelables. Il défend le maintien des investissements prévus dans les nouvelles centrales nucléaires.",
     "beneficiaries": null,
-    "timing": null,
+    "timing": "D’ici à 2050.",
     "financing": null,
     "metrics": [],
     "amounts": [],
@@ -262598,11 +262677,16 @@
       {
         "sourceId": "roussel-lci-novembre-2026-doubler-production-electricite",
         "locator": "25 min 50 à 26 min 20, exemple sur les réimplantations d’usines et le coût de l’électricité."
+      },
+      {
+        "sourceId": "roussel-avion-20261206-5464s",
+        "locator": "1 h 31 min 04 s à 1 h 31 min 36 s · Doublement d’ici à 2050, nucléaire et renouvelables",
+        "fields": ["timing"]
       }
     ],
     "scope": "campagne",
-    "edition": "Objectif 2027 avec Fabien Roussel · Doubler la production d’électricité en misant sur le nucléaire",
-    "checked": "2026-11-28"
+    "edition": "Meeting d’Avion · 6 décembre 2026",
+    "checked": "2026-12-06"
   },
   {
     "id": "zemmour-evaluation-resultats-ministres",
@@ -262862,9 +262946,9 @@
     "candidate": "glucksmann",
     "theme": "institutions",
     "parentId": "glucksmann-institutions-mesures-complementaires",
-    "revision": 2,
+    "revision": 3,
     "title": "Lancer un plan d’investissement européen pour une IA souveraine",
-    "description": "Raphaël Glucksmann veut financer une IA souveraine à l’échelle européenne en s’appuyant sur des acteurs européens existants. Il préconise aussi, pour les services publics français, l’usage de solutions françaises ou à code ouvert déjà disponibles. Il ne chiffre pas l’investissement.",
+    "description": "Raphaël Glucksmann veut financer une IA souveraine à l’échelle européenne en s’appuyant sur des acteurs européens existants. Il préconise aussi, pour les services publics français, l’usage de solutions françaises ou à code ouvert déjà disponibles. Il ne chiffre pas l’investissement. À La Villette, il propose de réunir des États européens pour rapprocher leurs équipes de recherche, mutualiser la puissance de calcul, harmoniser le marché et investir en commun.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
@@ -262878,11 +262962,15 @@
       {
         "sourceId": "glucksmann-20261102-video-530",
         "locator": "5:30 à 6:04 · Raphaël Glucksmann, passage sur la souveraineté européenne en intelligence artificielle."
+      },
+      {
+        "sourceId": "glucksmann-villette-20261206-9484s",
+        "locator": "2 h 38 min 04 s à 2 h 38 min 29 s · Recherche, puissance de calcul et investissements communs"
       }
     ],
     "scope": "campagne",
     "edition": "BFMTV et RMC · Face à Face, 2 novembre 2026",
-    "checked": "2026-11-29"
+    "checked": "2026-12-06"
   },
   {
     "id": "glucksmann-former-travailleurs-ia-toute-carriere",
@@ -270070,7 +270158,7 @@
     "candidate": "glucksmann",
     "theme": "travail",
     "parentId": "glucksmann-travail",
-    "revision": 1,
+    "revision": 2,
     "title": "Réserver les marchés publics européens aux producteurs européens",
     "description": "Raphaël Glucksmann défend une loi européenne d’achat qui réserve les marchés publics aux producteurs européens. Il annonce vouloir porter cette réorientation de la politique commerciale dès les premiers jours du mandat.",
     "beneficiaries": null,
@@ -270082,11 +270170,15 @@
       {
         "sourceId": "glucksmann-aidutydfjhq-675s",
         "locator": "11:15 à 11:30 · Raphaël Glucksmann, passage sur le Buy European Act."
+      },
+      {
+        "sourceId": "glucksmann-villette-20261206-9454s",
+        "locator": "2 h 37 min 34 s à 2 h 37 min 43 s · Réserver les marchés publics aux productions européennes"
       }
     ],
     "scope": "campagne",
     "edition": "Grand oral du Sommet de la construction · 19 novembre 2026",
-    "checked": "2026-11-29"
+    "checked": "2026-12-06"
   },
   {
     "id": "glucksmann-renforcer-pret-a-taux-zero-acces-propriete",
@@ -270491,7 +270583,7 @@
     "candidate": "glucksmann",
     "theme": "institutions",
     "parentId": "glucksmann-institutions-mesures-complementaires",
-    "revision": 1,
+    "revision": 2,
     "title": "Interdire la publicité microciblée sur les grandes plateformes",
     "description": "Raphaël Glucksmann veut supprimer la publicité microciblée sur les grandes plateformes. Il lie la mesure à la protection des données personnelles et la présente comme une des premières décisions de son mandat.",
     "beneficiaries": null,
@@ -270507,18 +270599,22 @@
       {
         "sourceId": "glucksmann-h-i5fzn-ubk-4514s",
         "locator": "1:15:14 à 1:15:42 · Raphaël Glucksmann, passage sur l’interdiction de la publicité ciblée."
+      },
+      {
+        "sourceId": "glucksmann-villette-20261206-9472s",
+        "locator": "2 h 37 min 52 s à 2 h 38 min 01 s · Marchandisation des données et publicité microciblée"
       }
     ],
     "scope": "campagne",
     "edition": "Nos services publics · franceinfo, 12 novembre 2026",
-    "checked": "2026-11-29"
+    "checked": "2026-12-06"
   },
   {
     "id": "glucksmann-interdire-vente-donnees-personnelles-plateformes",
     "candidate": "glucksmann",
     "theme": "institutions",
     "parentId": "glucksmann-institutions-mesures-complementaires",
-    "revision": 1,
+    "revision": 2,
     "title": "Interdire la vente des données personnelles collectées par les grandes plateformes",
     "description": "Raphaël Glucksmann veut empêcher la revente des données personnelles utilisées pour le microciblage publicitaire. Il ne détaille pas dans l’entretien les transactions que couvrirait l’interdiction.",
     "beneficiaries": null,
@@ -270530,11 +270626,15 @@
       {
         "sourceId": "glucksmann-utdhjuozypk-1931s",
         "locator": "32:11 à 32:43 · Raphaël Glucksmann, passage sur la vente des données personnelles."
+      },
+      {
+        "sourceId": "glucksmann-villette-20261206-9472s",
+        "locator": "2 h 37 min 52 s à 2 h 38 min 01 s · Marchandisation des données et publicité microciblée"
       }
     ],
     "scope": "campagne",
     "edition": "Nos services publics · franceinfo, 12 novembre 2026",
-    "checked": "2026-11-29"
+    "checked": "2026-12-06"
   },
   {
     "id": "glucksmann-fermer-tiktok-x-si-regles-europeennes-inappliquees",
@@ -270568,7 +270668,7 @@
     "candidate": "glucksmann",
     "theme": "institutions",
     "parentId": "glucksmann-institutions-mesures-complementaires",
-    "revision": 1,
+    "revision": 2,
     "title": "Proposer un réseau social européen soumis à des règles de protection des données",
     "description": "Raphaël Glucksmann propose un réseau social européen conçu dès le départ pour respecter les règles qu’il entend imposer aux plateformes. Il laisse ouverte la possibilité d’une gestion publique ou privée.",
     "beneficiaries": null,
@@ -270580,11 +270680,15 @@
       {
         "sourceId": "glucksmann-utdhjuozypk-1983s",
         "locator": "33:03 à 33:37 · Raphaël Glucksmann, passage sur un réseau social européen."
+      },
+      {
+        "sourceId": "glucksmann-villette-20261206-9478s",
+        "locator": "2 h 37 min 58 s à 2 h 38 min 04 s · Annonce d’un réseau social européen"
       }
     ],
     "scope": "campagne",
     "edition": "Nos services publics · franceinfo, 12 novembre 2026",
-    "checked": "2026-11-29"
+    "checked": "2026-12-06"
   },
   {
     "id": "glucksmann-retablir-police-de-proximite-dans-quartiers",
@@ -275806,23 +275910,36 @@
     "candidate": "roussel",
     "theme": "climat",
     "parentId": "roussel-climat",
-    "revision": 1,
-    "title": "Viser une baisse de 30 % du prix du gaz et de l’électricité",
-    "description": "Fabien Roussel associe cet objectif à la sortie du marché européen de l’électricité et à une baisse de la TVA sur l’énergie. Le pôle public de l’énergie aurait pour mission de stabiliser les prix des ménages et des entreprises.",
-    "beneficiaries": null,
-    "timing": null,
+    "revision": 2,
+    "title": "Viser une baisse de 30 % des factures d’électricité, de gaz et d’essence",
+    "description": "Son programme lie l’objectif de baisse des prix du gaz et de l’électricité à la sortie du marché européen de l’électricité et à une TVA réduite. Au meeting d’Avion, Fabien Roussel inclut aussi l’essence dans l’objectif de baisse de 30 % des factures et cite les taxes et la TVA.",
+    "beneficiaries": "Ménages et entreprises.",
+    "timing": "Après les élections, sans date plus précise dans le discours.",
     "financing": null,
-    "metrics": [],
+    "metrics": [
+      {
+        "key": "objectif-baisse-factures",
+        "label": "Objectif de baisse des factures",
+        "value": 30,
+        "unit": "%",
+        "sourceId": "roussel-avion-20261206-3773s"
+      }
+    ],
     "amounts": [],
     "sourceRefs": [
       {
         "sourceId": "roussel-campagne-nos-propositions",
         "locator": "Rubrique « Diminution de 30 % des prix du gaz et de l’électricité »."
+      },
+      {
+        "sourceId": "roussel-avion-20261206-3773s",
+        "locator": "1 h 02 min 53 s à 1 h 03 min 11 s · Objectif de baisse de 30 %, taxes sur l’électricité, le gaz et l’essence",
+        "fields": ["beneficiaries", "timing"]
       }
     ],
     "scope": "campagne",
-    "edition": "Fabien Roussel 2027 · Nos propositions",
-    "checked": "2026-11-30"
+    "edition": "Meeting d’Avion · 6 décembre 2026",
+    "checked": "2026-12-06"
   },
   {
     "id": "roussel-programme-limiter-marges-raffineurs-carburants",
@@ -284952,6 +285069,122 @@
     ],
     "scope": "campagne",
     "edition": "Présidentielle 2027 · débat BFMTV du 4 décembre 2026",
+    "checked": "2026-12-06"
+  },
+  {
+    "id": "glucksmann-proportionnelle-avant-dissolution",
+    "parentId": "glucksmann-institutions-mesures-complementaires",
+    "candidate": "glucksmann",
+    "theme": "institutions",
+    "revision": 1,
+    "title": "Instaurer la proportionnelle avant une dissolution de l’Assemblée nationale",
+    "description": "Raphaël Glucksmann annonce qu’il instaurerait la proportionnelle avant les premières législatives organisées après son élection et avant de dissoudre l’Assemblée. Il ne précise pas le seuil d’accès aux sièges ni le découpage des circonscriptions dans ce passage.",
+    "beneficiaries": null,
+    "timing": "Dès son élection, avant une dissolution et de nouvelles élections législatives.",
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "glucksmann-villette-20261206-8036s",
+        "locator": "2 h 13 min 56 s à 2 h 14 min 21 s · Ordre annoncé des réformes et des élections législatives",
+        "fields": ["timing"]
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Meeting de La Villette · 6 décembre 2026",
+    "checked": "2026-12-06"
+  },
+  {
+    "id": "glucksmann-confiance-censure-constructive-49-3",
+    "parentId": "glucksmann-institutions-mesures-complementaires",
+    "candidate": "glucksmann",
+    "theme": "institutions",
+    "revision": 1,
+    "title": "Rendre le vote de confiance obligatoire, instaurer la censure constructive et supprimer le 49.3",
+    "description": "Il propose de rendre obligatoire le vote de confiance de l’Assemblée et de conditionner une motion de censure à l’existence d’une majorité de remplacement. Il associe ces deux changements à la suppression de l’article 49, alinéa 3 de la Constitution.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "glucksmann-villette-20261206-8116s",
+        "locator": "2 h 15 min 16 s à 2 h 15 min 41 s · Réforme constitutionnelle sur les rapports entre l’Assemblée et le Gouvernement"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Meeting de La Villette · 6 décembre 2026",
+    "checked": "2026-12-06"
+  },
+  {
+    "id": "glucksmann-referendum-initiative-citoyenne-deliberatif",
+    "parentId": "glucksmann-institutions-mesures-complementaires",
+    "candidate": "glucksmann",
+    "theme": "institutions",
+    "revision": 1,
+    "title": "Généraliser le référendum d’initiative citoyenne et délibératif",
+    "description": "Raphaël Glucksmann veut généraliser le référendum d’initiative citoyenne et délibératif. Il ne fixe dans ce passage ni seuil de signatures ni règles de délibération.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "glucksmann-villette-20261206-8149s",
+        "locator": "2 h 15 min 49 s à 2 h 16 min 07 s · Référendum d’initiative citoyenne et délibératif"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Meeting de La Villette · 6 décembre 2026",
+    "checked": "2026-12-06"
+  },
+  {
+    "id": "glucksmann-etendre-dissuasion-francaise-en-europe",
+    "parentId": "glucksmann-campagne-2027-europe",
+    "candidate": "glucksmann",
+    "theme": "europe",
+    "revision": 1,
+    "title": "Proposer aux partenaires européens une extension de la dissuasion nucléaire française",
+    "description": "Raphaël Glucksmann envisage une architecture européenne de sécurité fondée sur une extension du parapluie nucléaire français. Le discours ne précise ni les pays couverts ni les modalités de décision.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "glucksmann-villette-20261206-9421s",
+        "locator": "2 h 37 min 01 s à 2 h 37 min 17 s · Proposition aux partenaires européens"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Meeting de La Villette · 6 décembre 2026",
+    "checked": "2026-12-06"
+  },
+  {
+    "id": "roussel-pension-minimale-smic-revalorise",
+    "parentId": "roussel-document-retraites-orientation",
+    "candidate": "roussel",
+    "theme": "retraites",
+    "revision": 1,
+    "title": "Fixer le plancher des pensions au niveau du SMIC revalorisé",
+    "description": "Fabien Roussel veut qu’aucune pension ne soit inférieure au SMIC après sa revalorisation. Il ne précise pas dans ce passage les règles de proratisation, les conditions de carrière ni le montant net du plancher.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "roussel-avion-20261206-3589s",
+        "locator": "59 min 49 s à 1 h 00 min 08 s · Pensions et SMIC revalorisé"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Meeting d’Avion · 6 décembre 2026",
     "checked": "2026-12-06"
   }
 ]

@@ -156,7 +156,7 @@ test('l’observatoire filtre par auteur et garde les dates d’intervention et 
   );
   const passages = data.items.filter(
     (row: { version: string; source: { id: string } }) =>
-      row.version === 'glucksmann-construction-sociale-v2' &&
+      row.version === 'glucksmann-construction-sociale-v3' &&
       row.source.id === 'lci-restos-debat-16-novembre',
   );
   expect(passages).toHaveLength(2);
@@ -168,6 +168,34 @@ test('l’observatoire filtre par auteur et garde les dates d’intervention et 
   expect(replay.date).toBe('2026-11-25');
   expect(replay.source.published).toBe('2026-11-26');
   expect(replay.source.url).toContain('t=487s');
+
+  const meeting = data.items.find(
+    (row: { version: string }) =>
+      row.version === 'glucksmann-proportionnelle-avant-dissolution-v1',
+  );
+  expect(meeting.event.id).toBe('glucksmann-meeting-villette-20261206');
+  expect(meeting.dateType).toBe('intervention');
+  expect(meeting.source.url).toBe(
+    'https://www.youtube.com/watch?v=wTTQFMhW0vI&t=8036s',
+  );
+  await page.goto('/campagne/#glucksmann-meeting-villette-20261206');
+  await page
+    .locator('#glucksmann-meeting-villette-20261206')
+    .getByRole('link', { name: 'Propositions relevées' })
+    .click();
+  await expect(page).toHaveURL(
+    /\/debats\/#glucksmann-meeting-villette-20261206$/,
+  );
+  const group = page.locator('#glucksmann-meeting-villette-20261206');
+  await expect(
+    group.getByRole('link', { name: /replay intégral/ }),
+  ).toHaveAttribute('href', 'https://www.youtube.com/watch?v=wTTQFMhW0vI');
+  await expect(
+    group.getByRole('link', { name: /proportionnelle/ }),
+  ).toHaveAttribute(
+    'href',
+    '/mesures/glucksmann-proportionnelle-avant-dissolution/#version-1',
+  );
 });
 
 test('le droit sur l’aide à mourir et le vote nominatif sont accessibles dans les preuves', async ({

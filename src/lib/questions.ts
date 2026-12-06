@@ -569,7 +569,7 @@ const additions: Definition[] = [
       'mourguy-udg-volume-minimal-eau-electricite-gratuit-v2',
       'retailleau-stabiliser-le-prix-de-lelectricite-par-un-contrat-a-double-sens-v1',
       'retailleau-lci-baisser-electricite-equivalent-deux-mois-v1',
-      'roussel-programme-baisser-gaz-electricite-trente-pour-cent-v1',
+      'roussel-programme-baisser-gaz-electricite-trente-pour-cent-v2',
       'saforcada-prix-electricite-fonde-couts-francais-v1',
       'tinland-tva-energie-5-5-v1',
       'villepin-rapprocher-les-factures-delectricite-du-cout-de-production-du-parc-francais-v2',
@@ -3781,6 +3781,7 @@ const additions: Definition[] = [
       'pic-chambre-citoyenne-senat-v1',
       'markovic-vote-blanc-suffrage-exprime-v1',
       'markovic-proportionnelle-legislatives-v1',
+      'glucksmann-proportionnelle-avant-dissolution-v1',
       'tinland-scrutin-parlementaire-prime-majorite-v1',
       'rohou-equilibre-amendements-budgetaires-v1',
       'asselineau-ramener-senat-100-membres-v1',
@@ -4364,7 +4365,7 @@ const additions: Definition[] = [
     theme: 'institutions',
     title: 'À quel âge devrait-on acquérir le droit de vote ?',
     terms: 'droit vote âge seize 16 ans majorité élections',
-    versions: ['polony-ne-pas-abaisser-age-vote-16-ans-en-2027-v1'],
+    versions: ['polony-ne-pas-abaisser-age-vote-16-ans-en-2027-v2'],
   },
   {
     id: 'immigration-accueil-integration',
@@ -4987,6 +4988,7 @@ const additionalAnswers: Record<string, string[]> = {
     'platret-depart-65-ans-retour-39-heures-v1',
   ],
   'travail-salaire-minimum': [
+    'roussel-travail-1-v2',
     'hatchikian-salaire-minimum-independance-v1',
     'darboux-augmenter-progressivement-smic-v1',
     'asselineau-revaloriser-salaire-minimum-premiers-jours-v1',
@@ -5055,7 +5057,7 @@ const additionalAnswers: Record<string, string[]> = {
     'mourguy-udg-volume-minimal-eau-electricite-gratuit-v2',
     'mourguy-udg-supprimer-abonnements-eau-electricite-v1',
     'attal-bfm-informer-eligibles-aide-carburant-v1',
-    'roussel-programme-baisser-gaz-electricite-trente-pour-cent-v1',
+    'roussel-programme-baisser-gaz-electricite-trente-pour-cent-v2',
     'roussel-programme-limiter-marges-raffineurs-carburants-v1',
     'roussel-lci-vendre-electricite-cout-production-v1',
     'roussel-franceinfo-augmenter-stocks-strategiques-carburant-v1',
@@ -5574,7 +5576,7 @@ const additionalAnswers: Record<string, string[]> = {
     'tondelier-logement-logements-vacants-v1',
     'dlf-conversion-bureaux-plu-v1',
     'melenchon-construction-logements-publics-et-jeunes-v1',
-    'glucksmann-construction-sociale-v2',
+    'glucksmann-construction-sociale-v3',
     'philippe-construire-quatre-millions-de-logements-en-dix-ans-v1',
   ],
   'salaires-enseignants': [
@@ -5626,7 +5628,7 @@ const additionalAnswers: Record<string, string[]> = {
     'philippe-nov28-laisser-chaque-universite-definir-ses-propres-regles-de-selection-v1',
     'labib-garantir-place-master-apres-licence-v1',
 
-    'polony-reformer-parcoursup-transparence-v1',
+    'polony-reformer-parcoursup-transparence-v2',
     'lisnard-remplacer-parcoursup-orientation-v1',
     'philippe-conserver-ameliorer-parcoursup-orientation-v1',
     'roussel-remplacer-parcoursup-monmaster-v1',
@@ -5634,6 +5636,8 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-abroger-parcoursup-etats-generaux-orientation-v1',
   ],
   'institutions-ecrire-constitution': [
+    'glucksmann-confiance-censure-constructive-49-3-v1',
+    'durif-monarchie-v2',
     'marchal-respecter-procedure-revision-article-89-v1',
     'mourguy-udg-debat-sixieme-republique-v1',
     'lisnard-figaro-envisager-referendum-article-11-malgre-opposition-v1',
@@ -5656,6 +5660,7 @@ const additionalAnswers: Record<string, string[]> = {
     'mlekuz-constituante-apres-refus-v2',
   ],
   'institutions-contributions-citoyennes': [
+    'glucksmann-referendum-initiative-citoyenne-deliberatif-v1',
     'mourguy-udg-consulter-citoyens-priorites-budget-etat-v1',
     'villepin-referendum-citoyen-v1',
     'dlf-ric-millions-inscrits-v1',
@@ -5705,7 +5710,7 @@ const additionalAnswers: Record<string, string[]> = {
     'tinland-indexation-pensions-reversion-v1',
     'glucksmann-revaloriser-petites-pensions-carrieres-hachees-v1',
     'arthaud-travail-indexation-v1',
-    'roussel-garantir-un-montant-de-pension-au-moins-egal-au-smic-v1',
+    'roussel-pension-minimale-smic-revalorise-v1',
     'labib-indexer-pensions-v1',
     'arthaud-revenu-minimum-retraites-chomage-invalidite-v1',
     'attal-petites-retraites-inflation-v1',
@@ -6711,6 +6716,7 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-doubler-budget-entretien-monuments-v1',
   ],
   'travail-industrie-et-innovation': [
+    'polony-travail-etat-stratege-v2',
     'dupont-aignan-20261112-cibler-part-manufacturiere-pib-v1',
     'dupont-aignan-20261112-retablir-commissariat-plan-nouvelles-filieres-v1',
     'glucksmann-declarer-urgence-industrielle-secteurs-menaces-par-concurrence-chinoise-v1',
@@ -6842,7 +6848,7 @@ const additionalAnswers: Record<string, string[]> = {
   ],
   'travail-commande-publique': [
     'melenchon-programme-reviser-commande-publique-en-faveur-ess-v1',
-    'glucksmann-reserver-marches-publics-producteurs-europeens-v1',
+    'glucksmann-reserver-marches-publics-producteurs-europeens-v2',
     'hatchikian-commander-public-80-pour-cent-entreprises-francaises-francophones-v1',
     'melenchon-programme-reserver-part-marches-publics-productions-locales-v1',
     'renaissance-economie-reserver-marches-signataires-omc-v1',
@@ -7037,7 +7043,7 @@ const additionalAnswers: Record<string, string[]> = {
     'mourguy-udg-developper-eolien-et-solaire-raisonnes-v1',
     'melenchon-planifier-implantation-renouvelables-selon-territoires-v1',
     'melenchon-confier-gestion-barrages-quasi-regie-publique-v1',
-    'roussel-doubler-production-electricite-v1',
+    'roussel-doubler-production-electricite-v2',
     'hatchikian-plan-hydraulique-renover-tous-barrages-v1',
     'hatchikian-solaire-hydraulique-500000-installations-v1',
     'darboux-investir-solaire-eolien-hydroelectricite-2035-v1',
@@ -9475,7 +9481,7 @@ const additionalAnswers: Record<string, string[]> = {
     'villepin-programme-proposition-205-v1',
   ],
   'numerique-publicite': [
-    'glucksmann-interdire-publicite-microciblee-plateformes-v1',
+    'glucksmann-interdire-publicite-microciblee-plateformes-v2',
     'tondelier-livret-interdire-profilage-publicitaire-mineurs-jeux-v1',
   ],
   'institutions-information-referendaire': [
@@ -9982,7 +9988,7 @@ const additionalAnswers: Record<string, string[]> = {
   'numerique-droits-et-plateformes': [
     'attal-nov28-reseaux-sociaux-moins-de-quinze-ans-v1',
     'glucksmann-fermer-tiktok-x-si-regles-europeennes-inappliquees-v1',
-    'glucksmann-proposer-reseau-social-europeen-v1',
+    'glucksmann-proposer-reseau-social-europeen-v2',
     'villepin-chronique-droits-cognitifs-preambule-constitution-v1',
     'villepin-chronique-droit-auteur-personne-physique-v1',
     'villepin-chronique-consentement-auteurs-entrainement-ia-v1',
@@ -10039,7 +10045,7 @@ const additionalAnswers: Record<string, string[]> = {
   ],
   'institutions-age-droit-vote': [
     'ps-societe-abaisser-age-droit-vote-16-ans-v1',
-    'melenchon-institutions-vote-seize-v1',
+    'melenchon-institutions-vote-seize-v2',
     'villepin-vote-seize-ans-v1',
     'place-publique-ouvrir-vote-local-a-16-ans-v1',
   ],
@@ -10103,7 +10109,7 @@ const additionalAnswers: Record<string, string[]> = {
     'branco-voie-taxer-transactions-financieres-v1',
   ],
   'numerique-vie-privee-donnees': [
-    'glucksmann-interdire-vente-donnees-personnelles-plateformes-v1',
+    'glucksmann-interdire-vente-donnees-personnelles-plateformes-v2',
     'melenchon-livre-former-protection-donnees-sensibles-v1',
     'melenchon-livre-traitement-donnees-consentement-seul-v1',
     'melenchon-livre-reduire-sous-traitance-traitement-donnees-v1',
@@ -10154,7 +10160,7 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-bourget-suspendre-equipements-etrangers-ia-v1',
     'retailleau-travail-data-centers-v1',
     'melenchon-livre-conditionner-aides-entreprises-quantiques-v1',
-    'glucksmann-plan-europeen-investissement-ia-souveraine-v2',
+    'glucksmann-plan-europeen-investissement-ia-souveraine-v3',
     'attal-video-cloud-logiciels-europeens-v1',
     'attal-video-operateurs-telecoms-europeens-v1',
   ],
@@ -10258,6 +10264,7 @@ const additionalAnswers: Record<string, string[]> = {
     'attal-ref-dispenser-formalites-projets-emprises-industrielles-v1',
   ],
   'europe-defense-commune': [
+    'glucksmann-etendre-dissuasion-francaise-en-europe-v1',
     'mourguy-udg-envisager-armee-europeenne-apres-referendum-v1',
     'mourguy-udg-budget-europeen-defense-nucleaire-v1',
     'villepin-lenglet-coordonner-armements-et-interoperabilite-france-allemagne-v1',
@@ -10364,7 +10371,7 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-examiner-revision-contrats-producteurs-renouvelables-v1',
   ],
   'numerique-courtiers': [
-    'glucksmann-interdire-vente-donnees-personnelles-plateformes-v1',
+    'glucksmann-interdire-vente-donnees-personnelles-plateformes-v2',
   ],
   'education-violences-protection-etablissements': [
     'riner-sanctionner-auteurs-violences-lycees-v2',
@@ -10923,9 +10930,9 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'La mesure change les conditions financières d’accès aux études. Elle ne prévoit pas de règle d’admission.',
     'labib-sopposer-selection-parcoursup-v1':
       'Selma Labib s’oppose à la sélection dans Parcoursup. Elle ne précise pas quelles règles d’admission lui succéderaient.',
-    'polony-evaluations-nationales-certifications-anonymes-v1':
+    'polony-evaluations-nationales-certifications-anonymes-v2':
       'Les évaluations visent à aider les élèves à situer leur niveau. Le rôle de ces résultats dans les admissions reste à préciser.',
-    'polony-reorganiser-filieres-insertion-v1':
+    'polony-reorganiser-filieres-insertion-v2':
       'La proposition porte sur l’offre de formations. Les règles de sélection des candidats sont traitées dans sa proposition sur Parcoursup.',
   },
   'agriculture-elevages': {
@@ -12329,7 +12336,7 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'La proposition porte sur la création d’une délégation interministérielle chargée de la protection animale.',
   },
   'numerique-vie-privee-donnees': {
-    'glucksmann-proposer-reseau-social-europeen-v1':
+    'glucksmann-proposer-reseau-social-europeen-v2':
       'Le candidat propose une plateforme européenne soumise aux règles qu’il préconise. Cette fiche porte sur la création du service, sans détailler le régime juridique des données collectées.',
     'zemmour-preserver-anonymat-internet-v1':
       'Le discours porte sur l’anonymat en ligne et ne précise pas de changement aux règles de traitement des données personnelles.',

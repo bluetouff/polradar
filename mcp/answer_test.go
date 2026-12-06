@@ -331,7 +331,7 @@ func TestPublishedAnswer(t *testing.T) {
 			glucksmann := a.Results[1]
 			if glucksmann.ID != "glucksmann-csg-salaires" || !strings.HasSuffix(glucksmann.URL, "#version-2") ||
 				glucksmann.Relation == nil || glucksmann.Relation.Status != "version-depassee" ||
-				glucksmann.Relation.CitedVersion != "glucksmann-csg-salaires-v2" || glucksmann.Relation.CurrentVersion != "glucksmann-csg-salaires-v3" {
+				glucksmann.Relation.CitedVersion != "glucksmann-csg-salaires-v2" || glucksmann.Relation.CurrentVersion != "glucksmann-csg-salaires-v4" {
 				t.Fatal(a)
 			}
 		}},

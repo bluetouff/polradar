@@ -812,13 +812,13 @@
   {
     "id": "roussel-meeting-avion",
     "date": "2026-12-06",
-    "title": "Meeting de Fabien Roussel à Avion",
-    "description": "La section de Loos du PCF annonce une réunion à 14 h 30 à la salle Jorion.",
-    "kind": "announced",
+    "title": "Fabien Roussel tient un meeting à Avion",
+    "description": "Fabien Roussel fixe à 2 200 € brut la cible du salaire minimum et veut fixer le plancher des pensions au niveau du SMIC revalorisé. Il vise aussi une baisse de 30 % des factures d’énergie et un doublement de la production d’électricité décarbonée d’ici à 2050.",
+    "kind": "past",
     "category": "meeting",
     "dateKind": "evenement",
     "candidates": ["roussel"],
-    "sources": ["pcf-loos-avion-decembre"]
+    "sources": ["roussel-avion-integral-20261206", "pcf-loos-avion-decembre"]
   },
   {
     "id": "harris-intentions-vote-vague-10",
@@ -1715,5 +1715,41 @@
       "melenchon-meeting-havre-integral-20261205",
       "agenda-melenchon-havre"
     ]
+  },
+  {
+    "id": "glucksmann-meeting-villette-20261206",
+    "date": "2026-12-06",
+    "title": "Raphaël Glucksmann lance sa campagne à La Villette",
+    "description": "Au Paris Event Center, Raphaël Glucksmann annonce qu’il instaurerait la proportionnelle avant de dissoudre l’Assemblée nationale. Il défend une réforme du vote de confiance et de la censure, et précise ses propositions sur les salaires et la coopération européenne autour de l’IA.",
+    "kind": "past",
+    "category": "meeting",
+    "dateKind": "evenement",
+    "candidates": ["glucksmann"],
+    "sources": [
+      "glucksmann-villette-integral-20261206",
+      "agenda-glucksmann-paris"
+    ]
+  },
+  {
+    "id": "polony-grand-oral-20261206",
+    "date": "2026-12-06",
+    "title": "Natacha Polony au Grand Oral de BFMTV et du Figaro",
+    "description": "Natacha Polony défend une programmation industrielle sur dix ans, un fonds souverain alimenté par l’épargne et une meilleure lisibilité des admissions dans le supérieur.",
+    "kind": "past",
+    "category": "programme",
+    "dateKind": "evenement",
+    "candidates": ["polony"],
+    "sources": ["polony-grand-oral-integral-20261206"]
+  },
+  {
+    "id": "durif-legend-20261206",
+    "date": "2026-12-06",
+    "title": "Sylvain Durif présente des éléments de son programme sur LEGEND",
+    "description": "Sylvain Durif propose un Conseil national de transition pour passer de la Ve République à une monarchie absolue de droit divin. Il confirme l’objectif de simplification administrative présenté dans son programme.",
+    "kind": "past",
+    "category": "programme",
+    "dateKind": "evenement",
+    "candidates": ["durif"],
+    "sources": ["durif-legend-integral-20261206"]
   }
 ]
