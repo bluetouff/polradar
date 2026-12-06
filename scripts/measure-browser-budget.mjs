@@ -267,10 +267,15 @@ try {
         });
     }
   }
-  console.log(
-    JSON.stringify({ budgetsDepasses: budgetRegressions, mode: 'laboratoire' }),
-  );
-  if (check && budgetRegressions.length) process.exitCode = 1;
+  const summary = JSON.stringify({
+    budgetsDepasses: budgetRegressions,
+    mode: 'laboratoire',
+  });
+  console.log(summary);
+  if (check && budgetRegressions.length) {
+    console.error(summary);
+    process.exitCode = 1;
+  }
 } finally {
   await browser.close();
 }
