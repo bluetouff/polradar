@@ -284,3 +284,37 @@ test('l’agenda distingue une présence sur une période et les sources de cand
     await expect(page.locator('[data-agenda-id]:visible')).toHaveCount(0);
   }
 });
+
+test('les actions Retraites gardent leur rangée pendant le chargement de la police', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  let releaseFont!: () => void;
+  const fontGate = new Promise<void>((resolve) => {
+    releaseFont = resolve;
+  });
+  await page.route('**/archivo-latin*.woff2', async (route) => {
+    await fontGate;
+    await route.continue();
+  });
+  const actions = page.locator(
+    '.feature-title > div > div.feature-actions > .button',
+  );
+  const rows = () =>
+    actions.evaluateAll((items) => {
+      const top = items[0].getBoundingClientRect().top;
+      return items.map((item) =>
+        Math.round(item.getBoundingClientRect().top - top),
+      );
+    });
+  try {
+    await page.goto('/themes/retraites/', { waitUntil: 'domcontentloaded' });
+    await expect(actions).toHaveCount(4);
+    const before = await rows();
+    releaseFont();
+    await page.evaluate(() => document.fonts.ready);
+    await expect.poll(rows).toEqual(before);
+  } finally {
+    releaseFont();
+  }
+});

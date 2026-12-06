@@ -96,7 +96,12 @@ const everydayTool = everydayTools[theme.id];
     <div>
       <h1>{theme.label}</h1>
       <p>{theme.note}</p>
-      <div class="feature-actions">
+      <div
+        class:list={[
+          'feature-actions',
+          { 'retirement-actions': retirementOverview },
+        ]}
+      >
         <a class="button primary" href={`/comparer/?theme=${theme.id}`}>
           Comparer les candidatures sur ce sujet ↗
         </a>
@@ -164,3 +169,12 @@ const everydayTool = everydayTools[theme.id];
     <a href="/candidats/">Consulter tous les dossiers ↗</a>
   </aside>
 </Base>
+
+<style>
+  @media (max-width: 650px) {
+    .retirement-actions {
+      /* Stabilize the rows while Archivo is loading. */
+      font-family: system-ui, sans-serif;
+    }
+  }
+</style>
