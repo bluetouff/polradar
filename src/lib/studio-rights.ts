@@ -10,43 +10,37 @@ export const studioRights = {
   identity: 'Nom, logo et identité de Polradar : droits réservés.',
   policy: 'https://polradar.fr/licences/',
 };
+export const studioCreditHeight = 52;
+
 export function creditStudioGraphic(graphic: Graphic): Graphic {
   const width = graphic.width,
-    height = graphic.height + 52;
+    footer = graphic.height,
+    height = footer + studioCreditHeight;
   const metadata = JSON.stringify({
     ...studioRights,
     sourcePage: graphic.page,
     date: graphic.dateLabel,
     sources: graphic.sources,
   });
-  const note = 'Graphique Polradar · CC BY 4.0';
-  const svg =
-    '<svg xmlns="http://www.w3.org/2000/svg" width="' +
-    width +
-    '" height="' +
-    height +
-    '" viewBox="0 0 ' +
-    width +
-    ' ' +
-    height +
-    '" role="img" aria-labelledby="studio-titre studio-description"><title id="studio-titre">' +
-    escapeHtml(graphic.title) +
-    '</title><desc id="studio-description">' +
-    escapeHtml(graphic.alt) +
-    '</desc><metadata>' +
-    escapeHtml(metadata) +
-    '</metadata>' +
-    graphic.svg +
-    '<rect x="0" y="' +
-    graphic.height +
-    '" width="' +
-    width +
-    '" height="52" fill="#edf4f4"/><g font-family="system-ui,sans-serif" fill="#254e59"><text x="20" y="' +
-    (graphic.height + 22) +
-    '" font-size="15" font-weight="600">' +
-    note +
-    '</text><text x="20" y="' +
-    (graphic.height + 42) +
-    '" font-size="13">Droits des données et crédits · polradar.fr/licences/</text></g></svg>';
+  // The internal chart renderers emit these SVG presentation attributes.
+  const drawing = graphic.svg
+    .replaceAll(' font-weight="700"', ' font-weight="560"')
+    .replaceAll(' font-weight="650"', ' font-weight="530"')
+    .replaceAll(' font-weight="600"', ' font-weight="500"');
+  // Geometry from the site's favicon, drawn into the SVG so it travels offline.
+  const mark = `<g id="studio-watermark" aria-hidden="true" transform="translate(${width - 51} ${footer + 6}) scale(.9)" fill="none" stroke="#365f69" stroke-linecap="round" stroke-linejoin="round">
+<path stroke-width="2.55" d="M6.5 41V22a16 16 0 0 1 24.2-13.7M37.3 15.9A16 16 0 0 1 22.5 38h-6"/>
+<path stroke-width="1.7" d="M13 34V22a9.5 9.5 0 0 1 13-8.8M31.8 20a9.5 9.5 0 0 1-9.3 11.5h-3"/>
+<path stroke="#527f88" stroke-width="2.15" d="m22.5 22 16-16"/>
+<circle cx="22.5" cy="22" r="2.35" fill="#527f88" stroke="none"/>
+</g>`;
+  const radius = 12;
+  const backing = `<path d="M0 ${footer - 16}H${width}V${height - radius}Q${width} ${height} ${width - radius} ${height}H${radius}Q0 ${height} 0 ${height - radius}Z" fill="#edf4f4"/>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="studio-titre studio-description"><title id="studio-titre">${escapeHtml(graphic.title)}</title><desc id="studio-description">${escapeHtml(graphic.alt)}</desc><metadata>${escapeHtml(metadata)}</metadata>${backing}${drawing}
+<path d="M0 ${footer + 0.5}H${width}" stroke="#cddfe0"/>
+<g font-family="system-ui,sans-serif" fill="#254e59">
+<text x="20" y="${footer + 21}" font-size="14" font-weight="500">Graphique Polradar · CC BY 4.0</text>
+<text x="20" y="${footer + 39}" font-size="12">Données et crédits · polradar.fr/licences/</text>
+</g>${mark}</svg>`;
   return { ...graphic, svg, height };
 }

@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
-import { studioRights } from '../../lib/studio-rights';
+import { studioCreditHeight, studioRights } from '../../lib/studio-rights';
 import {
   studioItems,
   studioEmbedEdition,
@@ -213,7 +213,7 @@ const institutes = [
           id="studio-img"
           src={first.live}
           width={first.graphic.width}
-          height={first.graphic.height}
+          height={first.graphic.height + studioCreditHeight}
           alt={first.graphic.alt}
         />
       </figure>

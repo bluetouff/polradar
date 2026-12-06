@@ -5,6 +5,7 @@ import {
   pollEmbeds,
   legacyPollGraphics,
 } from '../../../lib/poll-graphic.mjs';
+import { creditStudioGraphic } from '../../../lib/studio-rights';
 
 export const getStaticPaths = (() => {
   const current = pollEmbeds(polls);
@@ -17,6 +18,9 @@ export const getStaticPaths = (() => {
 }) satisfies GetStaticPaths;
 
 export const GET: APIRoute = ({ props }) =>
-  new Response(pollGraphic(props.latest, sources, true).svg, {
-    headers: { 'Content-Type': 'image/svg+xml; charset=utf-8' },
-  });
+  new Response(
+    creditStudioGraphic(pollGraphic(props.latest, sources, true)).svg,
+    {
+      headers: { 'Content-Type': 'image/svg+xml; charset=utf-8' },
+    },
+  );

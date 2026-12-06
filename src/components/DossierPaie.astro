@@ -10,6 +10,7 @@ import {
   euro,
 } from '../lib/csg-paie.mjs';
 import { studioDataPath } from '../lib/studio';
+import { studioCreditHeight } from '../lib/studio-rights';
 const graphic = salaryGraphic();
 const example = payrolls[0];
 const salaryData = {
@@ -51,7 +52,7 @@ const salaryData = {
       <img
         src={salaryImage}
         width={graphic.width}
-        height={graphic.height}
+        height={graphic.height + studioCreditHeight}
         alt={graphic.alt}
       />
       <figcaption>
