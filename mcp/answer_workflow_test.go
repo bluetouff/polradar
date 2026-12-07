@@ -103,6 +103,28 @@ func TestDocumentaryCursor(t *testing.T) {
 	if _, _, err := (&snapshot{commit: strings.Repeat("2", 40)}).answer(a); !errors.Is(err, errAnswerCursor) {
 		t.Errorf("curseur d’une autre révision accepté : %v", err)
 	}
+
+	h := handler(&store{root: c.root}, openUsage(t.TempDir(), time.Now()))
+	a.Question += " ?"
+	rejected := runTool(h, answerTool, a)
+	var response struct {
+		Result struct {
+			IsError bool
+			Meta    map[string]toolFailureMetadata `json:"_meta"`
+		}
+	}
+	if rejected.Code != http.StatusOK || json.Unmarshal(rejected.Body.Bytes(), &response) != nil || !response.Result.IsError {
+		t.Fatalf("Refus MCP du curseur non observable : %d %s", rejected.Code, rejected.Body.String())
+	}
+	failure := response.Result.Meta["polradar.fr/erreur"]
+	if failure.Code != "curseur_invalide" || failure.Action != "reprendre_recherche" || failure.Revision != c.commit {
+		t.Fatalf("Reprise du curseur sans changement d’édition mal indiquée : %+v", failure)
+	}
+	a.ExpectedRevision, a.Cursor = failure.Revision, "debut"
+	restarted := runTool(h, answerTool, a)
+	if restarted.Code != http.StatusOK || !strings.Contains(restarted.Body.String(), `"structuredContent":`) {
+		t.Fatalf("Amorçage du curseur refusé : %d %s", restarted.Code, restarted.Body.String())
+	}
 }
 
 func TestMeasureBatchMatchesIndividualReads(t *testing.T) {

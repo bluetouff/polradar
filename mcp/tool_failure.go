@@ -4,6 +4,7 @@ type toolFailureMetadata struct {
 	Code      string `json:"code"`
 	Action    string `json:"action"`
 	Temporary bool   `json:"temporaire"`
+	Revision  string `json:"revisionDuSite,omitempty"`
 }
 
 func (failure callFailure) metadata() toolFailureMetadata {

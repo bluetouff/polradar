@@ -83,8 +83,9 @@ const steps = [
         <code>sans-resultat</code> décrit la recherche dans le périmètre
         indiqué.
         <code>hors-perimetre</code> indique que la question dépasse les données
-        consultables. Un changement d’édition demande de reprendre avec la
-        révision actualisée.
+        consultables. Pour une nouvelle recherche indépendante, omettez{' '}
+        <code>expectedRevision</code>. Pour continuer le même parcours, reprenez
+        le <code>revisionDuSite</code> complet de la première réponse.
       </p>
       <p>
         Si le schéma annonce <code>requests</code>, envoyez de deux à quatre
@@ -98,7 +99,13 @@ const steps = [
         à <code>polradar_measure</code> avec <code>ids</code> et la révision du
         site. Chaque identifiant conserve son rang et son état dans la réponse.
         En cas d’erreur d’appel, <code>_meta["polradar.fr/erreur"]</code>{' '}
-        indique le code et l’action de reprise.
+        indique le code et l’action de reprise. Si le code est{' '}
+        <code>revision_changee</code> ou <code>curseur_invalide</code>, écartez
+        les résultats courants de ce parcours et repartez une seule fois de la
+        première page avec les mêmes filtres. Reprenez le{' '}
+        <code>revisionDuSite</code> indiqué dans l’erreur, ou lisez-le avec{' '}
+        <code>polradar_corpus</code>. Pour rouvrir une pagination par curseur,
+        envoyez <code>cursor: "debut"</code>.
       </p>
       <p>
         Si le schéma annonce <code>language</code>, utilisez <code>en</code>{' '}

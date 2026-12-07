@@ -171,6 +171,22 @@ def fetch_github(path):
         raise ValueError(f'API GitHub {path.partition("?")[0]} : {detail}') from None
 
 
+def tool_failure_code(result):
+    meta = result.get("_meta")
+    failure = meta.get("polradar.fr/erreur") if isinstance(meta, dict) else None
+    code = failure.get("code") if isinstance(failure, dict) else None
+    return code if code in (
+        "revision_changee", "curseur_invalide", "parametre_invalide",
+        "service_indisponible", "taille_excessive", "appel_interrompu",
+    ) else None
+
+
+class McpToolFailure(ValueError):
+    def __init__(self, result):
+        super().__init__("Erreur signalée par l’outil")
+        self.code = tool_failure_code(result)
+
+
 def rpc(method, params, version=LEGACY, notify=False, *, endpoint=SITE + "/api/mcp"):
     headers = {"MCP-Protocol-Version": version}
     if version == CURRENT:
@@ -196,7 +212,7 @@ def rpc(method, params, version=LEGACY, notify=False, *, endpoint=SITE + "/api/m
     if not isinstance(result, dict):
         raise ValueError("Résultat MCP absent")
     if result.get("isError"):
-        raise ValueError("Erreur signalée par l’outil")
+        raise McpToolFailure(result)
     return result
 
 

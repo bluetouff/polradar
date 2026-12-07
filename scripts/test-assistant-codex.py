@@ -51,7 +51,8 @@ Pour polradar_search, utilise « query ». Son mode « preuves » recherche les 
 Pour polradar_donnees, commence par la collection. Ajoute un « id » après l’avoir vu dans cette collection.
 Pour les définitions nationales APL ou SRU, appelle polradar_territoires avec « code » (par exemple « 75056 »)
 et lis « definitions », indépendamment des chiffres de la commune.
-Si un appel est rejeté, vérifie les paramètres dans le schéma de l’outil avant de réessayer.
+Si l’outil signale un changement de révision, arrête ce tour et ne réessaie pas avec une autre révision.
+Pour corriger un argument rejeté, vérifie le schéma et ne répète pas la même requête.
 
 """
 MAX_INITIAL_CONTEXT = 48_000
@@ -126,6 +127,19 @@ class TurnFailure(ValueError):
         super().__init__(reason)
         self.reason = reason
         self.calls = calls
+
+
+class EditionChanged(Exception):
+    pass
+
+
+def rpc_in_edition(*args, **kwargs):
+    try:
+        return rpc(*args, **kwargs)
+    except PROTOCOL["McpToolFailure"] as error:
+        if error.code == "revision_changee":
+            raise EditionChanged from None
+        raise
 
 
 def normal(value):
@@ -435,7 +449,7 @@ def describe_call(case, call, order=None):
 def direct_probe(case, endpoint, revisions, trace_directory=None):
     start = time.monotonic()
     try:
-        result = rpc("tools/call", {"name": ANSWER_TOOL, "arguments": {
+        result = rpc_in_edition("tools/call", {"name": ANSWER_TOOL, "arguments": {
             "question": case["question"], "format": "court", "expectedRevision": revisions[0],
         }}, endpoint=endpoint)
         envelope = result["structuredContent"]
@@ -446,6 +460,8 @@ def direct_probe(case, endpoint, revisions, trace_directory=None):
             with (trace_directory / (case["id"] + ".json")).open("x", encoding="utf-8") as output:
                 json.dump({"cas": case["id"], "duree_s": elapsed, "reponse": envelope}, output, ensure_ascii=False)
         return {**describe_call(case, {"tool": ANSWER_TOOL, "envelope": envelope}), "duree_s": elapsed}
+    except EditionChanged:
+        return {"appel": "edition_changee"}
     except (OSError, ValueError, KeyError, TypeError):
         return {"appel": "sonde_indisponible"}
 
@@ -580,6 +596,8 @@ def read_turn(path):
                      or result.get("isError") is True or result.get("is_error") is True,
             "result_bytes": len(json.dumps(result, ensure_ascii=False, separators=(",", ":")).encode()),
         })
+        if calls[-1]["error"] and PROTOCOL["tool_failure_code"](result) == "revision_changee":
+            raise TurnFailure("edition_changee", calls)
     if not isinstance(usage, dict):
         raise TurnFailure("trace_incomplete")
     return calls, {
@@ -638,16 +656,16 @@ def turn(question, model, env, endpoint, site_revision, *, base_client=False, tr
     exact = None
     if not base_client and not decision_required:
         if numbered:
-            exact = exact_ballot_answer(question, endpoint, site_revision, rpc)
+            exact = exact_ballot_answer(question, endpoint, site_revision, rpc_in_edition)
         else:
-            exact = exact_reference_balance(question, endpoint, site_revision, rpc)
+            exact = exact_reference_balance(question, endpoint, site_revision, rpc_in_edition)
     if exact is not None:
         answer, calls = exact
         if trace is not None:
             trace.update(parcours="deterministe", brute=answer, rendue=answer)
         return answer, calls, {}, round(time.monotonic() - start, 3)
 
-    initial = None if base_client else read_document(ANSWER_TOOL, {"question": question, "format": "court"}, endpoint, site_revision, rpc)
+    initial = None if base_client else read_document(ANSWER_TOOL, {"question": question, "format": "court"}, endpoint, site_revision, rpc_in_edition)
     data = initial["envelope"].get("donnees") if initial is not None else None
     initial_calls = [initial] if isinstance(data, dict) else []
     context = json.dumps(data, ensure_ascii=False, separators=(",", ":")) if initial_calls else ""
@@ -739,7 +757,9 @@ def evaluate(case, model, env, endpoint, revisions, *, diagnostics=False, base_c
             path = trace_directory / (case["id"] + ".json")
             with path.open("x", encoding="utf-8") as output:
                 json.dump({"cas": case["id"], **trace, "appels": calls}, output, ensure_ascii=False)
-    except (OSError, ValueError, KeyError, TypeError) as failure:
+    except (EditionChanged, OSError, ValueError, KeyError, TypeError) as failure:
+        if isinstance(failure, EditionChanged):
+            failure = TurnFailure("edition_changee")
         result = {
             "execution": "tour indisponible ou résultat illisible",
             "motif_execution": failure.reason if isinstance(failure, TurnFailure) else "resultat_illisible",
