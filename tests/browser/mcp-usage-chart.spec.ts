@@ -142,30 +142,56 @@ test('les appels MCP sont comptés une seule fois et consultables au clavier sur
   ).toBe(true);
 });
 
-test('le nouvel outil apparaît quand le rapport du service le contient', async ({
+test('les scénarios et les outils ajoutés au MCP restent visibles', async ({
   page,
 }) => {
-  await page.route(api, (handler) =>
-    handler.fulfill({
-      json: {
-        ...report,
-        days: [{ ...report.days[0], success: 4 }, report.days[1]],
-        tools: [
-          ...report.tools,
-          { name: 'polradar_answer', ...zero, success: 1 },
-        ],
-      },
-    }),
-  );
+  const fullReport = {
+    ...report,
+    days: [{ ...report.days[0], success: 5 }, report.days[1]],
+    tools: [
+      ...report.tools,
+      ...[
+        'polradar_question',
+        'polradar_comparer',
+        'polradar_votes',
+        'polradar_changements',
+        'polradar_territoires',
+        'polradar_methodologie',
+      ].map((name) => ({ name, ...zero })),
+      { name: 'polradar_answer', ...zero, success: 1 },
+      { name: 'polradar_scenario', ...zero, success: 1 },
+    ],
+  };
+  const futureTool = 'polradar_' + 'nouveau'.repeat(16);
+  let data = fullReport;
+  await page.setViewportSize({ width: 320, height: 850 });
+  await page.route(api, (handler) => handler.fulfill({ json: data }));
   await page.goto(route);
   const panel = page.locator('[data-mcp-usage]');
-  await expect(panel.locator('[data-total]')).toHaveText('7');
-  await expect(
-    panel
-      .locator('summary')
-      .filter({ hasText: 'Réponse avec preuves' })
-      .locator('strong'),
-  ).toHaveText('1 appel');
+  await expect(panel.locator('[data-total]')).toHaveText('8');
+  await expect(panel.locator('[data-tools] details')).toHaveCount(13);
+  for (const label of ['Réponse avec preuves', 'Explorer les scénarios']) {
+    await expect(
+      panel.locator('summary').filter({ hasText: label }).locator('strong'),
+    ).toHaveText('1 appel');
+  }
+
+  data = {
+    ...fullReport,
+    days: [{ ...fullReport.days[0], success: 6 }, fullReport.days[1]],
+    tools: [...fullReport.tools, { name: futureTool, ...zero, success: 1 }],
+  };
+  await page.reload();
+  await expect(panel.locator('[data-total]')).toHaveText('9');
+  await expect(panel.locator('[data-tools] details')).toHaveCount(14);
+  await expect(panel.getByText(futureTool, { exact: true })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
+  );
+
+  data = { ...fullReport, days: data.days };
+  await page.reload();
+  await expect(panel.getByRole('status')).toContainText('indisponibles');
 });
 
 test('zéro observé, absence de relevé et journée manquante ont des rendus distincts', async ({
@@ -202,6 +228,17 @@ test('zéro observé, absence de relevé et journée manquante ont des rendus di
       data: {
         ...report,
         tools: report.tools.map((tool) => ({ ...tool, error: 8 })),
+      },
+    },
+    {
+      status: 200,
+      data: { ...report, tools: [...report.tools, report.tools[1]] },
+    },
+    {
+      status: 200,
+      data: {
+        ...report,
+        tools: [...report.tools, { name: '<b>outil</b>', ...zero }],
       },
     },
     { status: 200, data: { status: 'unavailable' } },
