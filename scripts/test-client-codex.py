@@ -1,26 +1,56 @@
 """Check a real Codex CLI MCP session without starting a model turn."""
 import argparse
+from contextlib import closing
+from http.client import HTTPConnection
 import json
 import os
+import re
 import selectors
 import subprocess
 import tempfile
 import time
-from urllib.parse import urlsplit
 
 PUBLIC = 'https://polradar.fr/api/mcp'
+
+
+def local_port(endpoint):
+    if endpoint == PUBLIC:
+        return None
+    match = re.fullmatch(r'http://127\.0\.0\.1:([0-9]{1,5})/api/mcp', endpoint)
+    if not match or not 1 <= int(match[1]) <= 65535:
+        raise ValueError('Adresse de recette inattendue')
+    return int(match[1])
+
+
+def check_local_rejection(port):
+    if port is None:
+        return
+    # An invalid request must go straight to loopback, without proxies or redirects.
+    body = json.dumps({'jsonrpc': '2.0', 'id': 1, 'method': 'tools/call', 'params': {
+        'name': 'polradar_search', 'arguments': {'limit': 999},
+    }}).encode()
+    headers = {'Content-Type': 'application/json', 'Accept': 'application/json, text/event-stream',
+               'MCP-Protocol-Version': '2025-11-25'}
+    with closing(HTTPConnection('127.0.0.1', port, timeout=5)) as connection:
+        connection.request('POST', '/api/mcp', body, headers)
+        with connection.getresponse() as response:
+            if response.status != 200:
+                raise RuntimeError(f'Rejet local : réponse HTTP inattendue ({response.status})')
+            limit = 16 * 1024
+            data = response.read(limit + 1)
+    if len(data) > limit:
+        raise RuntimeError('Rejet local : réponse trop volumineuse')
+    reply = json.loads(data)
+    result = reply.get('result') if isinstance(reply, dict) and reply.get('id') == 1 else None
+    if not isinstance(result, dict) or result.get('isError') is not True:
+        raise RuntimeError('Le service local doit rejeter la limite de recherche invalide')
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--url', default=PUBLIC, help='endpoint public ou /api/mcp sur 127.0.0.1')
     args = parser.parse_args()
-    url = urlsplit(args.url)
-    if args.url != PUBLIC and not (
-        url.scheme == 'http' and url.hostname == '127.0.0.1' and url.port and url.path == '/api/mcp'
-        and not (url.username or url.password or url.query or url.fragment)
-    ):
-        raise ValueError('Adresse de recette inattendue')
+    port = local_port(args.url)
     with tempfile.TemporaryDirectory(prefix='polradar-client-') as work:
         option = 'mcp_servers={ polradar_recette={url='+json.dumps(args.url)+'} }'
         client = subprocess.Popen(['codex','app-server','--listen','stdio://','-c',option,
@@ -69,8 +99,9 @@ def main():
             assert first['donnees']['resultats'][0]['source']['url'].startswith('https://')
             second=search(dict(args,offset=1,expectedRevision=first['revisionDuSite']))['structuredContent']
             assert second['revisionDuSite']==first['revisionDuSite'] and second['donnees']['offset']==1
-            assert search({'limit':999}).get('isError') is True
-            print(f'Codex : {len(names)} outils découverts, deux pages, source officielle et erreur contrôlée.')
+            check_local_rejection(port)
+            negative = ' et rejet contrôlé sur le service local' if port is not None else ''
+            print(f'Codex : {len(names)} outils découverts, deux pages et source officielle{negative}.')
         finally:
             sel.close()
             client.terminate()

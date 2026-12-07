@@ -152,6 +152,7 @@ type snapshot struct {
 	pollNotices  *pollNoticeCatalogue
 	pollPassages *pollPassageRegistry
 	catalog
+	answerCursorSecret                                        *cursorSigningKey
 	commit                                                    string
 	root                                                      string
 	corpusDigest, compiledRetrievalDigest, publicSearchDigest string
@@ -162,12 +163,13 @@ type snapshot struct {
 	history                                                   map[string][]edition
 }
 type store struct {
-	root     string
-	build    bool
-	init     sync.Once
-	loadSlot chan struct{}
-	current  *snapshot
-	release  string
+	root               string
+	build              bool
+	answerCursorSecret *cursorSigningKey
+	init               sync.Once
+	loadSlot           chan struct{}
+	current            *snapshot
+	release            string
 }
 
 func readData(path string, limit int64, dest any) error {
@@ -264,6 +266,7 @@ func (s *store) loadSnapshot(ctx context.Context, borrow bool) (result *snapshot
 		return s.current, nil
 	}
 	c := &snapshot{commit: marker.Commit, root: root, corpusDigest: marker.SHA256[corpusExport],
+		answerCursorSecret:      s.answerCursorSecret,
 		passagesDigest:          marker.Passages,
 		publicSearchDigest:      marker.SHA256[publicSearchPath],
 		compiledRetrievalDigest: marker.CompiledRetrieval, byID: map[string]int{}, bySource: map[string]source{}}
