@@ -46,6 +46,24 @@ func TestOpinionCatalogueLoadsDifferentEvidenceDocuments(t *testing.T) {
 	}
 }
 
+func TestOpinionCatalogueLoadsLegacyOfficialLinks(t *testing.T) {
+	const pdf = "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10412-enquete.pdf"
+	const legacyPDF = "https://www.commission-des-sondages.fr/notices/files/notices/2026/decembre/10412-enquete.pdf"
+	const institutePDF = "https://institut.example/etudes/resultats.pdf"
+	notice, _, audited := opinionSourcesFixture(t, legacyPDF, institutePDF, institutePDF)
+	notice.URL = audited.URL
+	rows := []publishedOpinionStudy{notice}
+	audits := []publishedPollNotice{audited}
+	studies := opinionFixtureRows(t, rows, audits)
+	if len(studies) != 1 || studies[0].Tables[0].QuestionURL != pdf+"#page=4" || studies[0].Tables[0].MethodURL != pdf+"#page=2" {
+		t.Fatalf("les liens historiques n’ont pas été reconnus : %#v", studies)
+	}
+	rows[0].URL = strings.Replace(notice.URL, "1234", "1235", 1)
+	if studies := opinionFixtureRows(t, rows, audits); len(studies) != 0 {
+		t.Fatalf("une autre notice a été admise pour le même identifiant : %#v", studies)
+	}
+}
+
 func TestOpinionCatalogueRejectsUnprovenOrConflictingRows(t *testing.T) {
 	const rootPDF = "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10412-enquete.pdf"
 	const directPDF = "https://institut.example/etudes/rapport.pdf"
@@ -110,7 +128,7 @@ func TestPublishedOpinionCatalogue(t *testing.T) {
 				id = "notice-" + row.DownloadID
 			}
 			// The catalogue and filename disagree for this archived notice.
-			if id == "notice-2186" && row.Number == "10185" && verifiedPollNoticeNumber(row.PDFURL) == "10187" {
+			if id == "notice-2186" && row.Number == "10185" && verifiedPollNoticeNumber(canonicalOpinionNoticePDF(row.PDFURL)) == "10187" {
 				t.Log("notice 10185 écartée, numéro 10187 dans l’URL du PDF")
 				continue
 			}
