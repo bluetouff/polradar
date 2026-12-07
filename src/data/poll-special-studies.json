@@ -7245,5 +7245,266 @@
         ]
       }
     ]
+  },
+  {
+    "downloadId": "2441",
+    "number": "10413",
+    "category": "opinion",
+    "title": "Le jugement sur les pressions exercées sur ses proches avant la présidentielle",
+    "institute": "CSA",
+    "commissioner": "CNews, Europe 1 et Le Journal du Dimanche",
+    "fieldworkStart": "2026-12-03",
+    "fieldworkEnd": "2026-12-04",
+    "population": "Échantillon national représentatif de 1 010 personnes âgées de 18 ans et plus.",
+    "method": "Panel CSA interrogé en ligne. Quotas de sexe, d’âge et de profession après stratification régionale et par taille d’agglomération. Redressement selon ces critères et le vote au premier tour de 2022. La notice donne une marge indicative de ±1,4 à ±3,1 points pour 1 000 répondants, selon le score.",
+    "methodPage": 2,
+    "pdfUrl": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10413-pres-pression-proches-csa-4-decembre.pdf",
+    "scope": "Jugement déclaré sur les pressions exercées sur l’entourage pour orienter son vote à la présidentielle. L’enquête ne mesure ni les pressions vécues ni les intentions de vote.",
+    "publication": {
+      "label": "Résultats publiés par Europe 1",
+      "url": "https://www.europe1.fr/politique/sondage-plus-de-8-francais-sur-10-jugent-anormal-de-faire-pression-sur-ses-proches-pour-la-presidentielle-2027-1251242",
+      "date": "2026-12-04"
+    },
+    "tables": [
+      {
+        "title": "Jugement sur les pressions exercées sur ses proches avant la présidentielle",
+        "page": 7,
+        "questionPage": 4,
+        "question": "Les répondants jugent-ils normal de faire pression sur leurs proches pour qu’ils votent à la présidentielle comme ils le souhaitent ?",
+        "base": "Les 1 010 répondants. Colonne des résultats redressés.",
+        "results": [
+          {
+            "label": "Normal",
+            "percentage": 16.1
+          },
+          {
+            "label": "Pas normal",
+            "percentage": 83.3
+          },
+          {
+            "label": "Ne se prononcent pas",
+            "percentage": 0.6
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "downloadId": "2442",
+    "number": "10412",
+    "category": "opinion",
+    "title": "Baromètre politique de décembre 2026, droit de vote à 16 ans et information politique",
+    "institute": "YouGov",
+    "commissioner": "Le HuffPost",
+    "fieldworkStart": "2026-11-30",
+    "fieldworkEnd": "2026-12-03",
+    "population": "Échantillon de 1 029 personnes représentatif de la population française âgée de 18 ans et plus.",
+    "method": "Questionnaire en ligne sur le panel YouGov. Pondération selon le genre, l’âge, la région, la catégorie socioprofessionnelle et le vote à la présidentielle de 2022. Pour 1 000 répondants, la notice donne des marges indicatives de ±1,4 à ±3,1 points selon le score.",
+    "methodPage": 4,
+    "pdfUrl": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10412-pres-barometre-politique-yougov-le-huffpost-3-decembre.pdf",
+    "scope": "Les tableaux retenus portent sur l’abaissement de l’âge du vote et les sources d’information politique. Les 16–17 ans ne sont pas interrogés. Le détail des sources en ligne porte sur une base filtrée.",
+    "publication": {
+      "label": "Le HuffPost · résultats sur le droit de vote à 16 ans",
+      "url": "https://www.huffingtonpost.fr/politique/article/presidentielle-2027-le-droit-de-vote-a-16-ans-voulu-par-la-gauche-tres-largement-rejete-par-les-francais_369207.html",
+      "date": "2026-12-04"
+    },
+    "tables": [
+      {
+        "title": "Droit de vote dès 16 ans",
+        "page": 35,
+        "questionPage": 15,
+        "question": "Les répondants sont-ils favorables à l’abaissement de 18 à 16 ans de l’âge du droit de vote ?",
+        "base": "Les 1 029 répondants âgés de 18 ans et plus. Résultats redressés.",
+        "results": [
+          {
+            "label": "Favorables",
+            "percentage": 23
+          },
+          {
+            "label": "Opposés",
+            "percentage": 70
+          },
+          {
+            "label": "Ne savent pas",
+            "percentage": 7
+          }
+        ],
+        "note": "Totaux favorables et opposés publiés par l’institut."
+      },
+      {
+        "title": "Sources utilisées pour suivre l’actualité politique",
+        "page": 35,
+        "questionPage": 15,
+        "question": "Quelles sources d’information les répondants utilisent-ils le plus souvent pour suivre l’actualité politique ?",
+        "base": "Les 1 029 répondants âgés de 18 ans et plus. Résultats redressés.",
+        "results": [
+          {
+            "label": "Télévision",
+            "percentage": 64
+          },
+          {
+            "label": "Internet",
+            "percentage": 52
+          },
+          {
+            "label": "Discussions avec l’entourage",
+            "percentage": 34
+          },
+          {
+            "label": "Radio",
+            "percentage": 29
+          },
+          {
+            "label": "Presse écrite papier",
+            "percentage": 21
+          },
+          {
+            "label": "Ne suivent pas l’actualité politique",
+            "percentage": 7
+          }
+        ],
+        "note": "Plusieurs réponses possibles."
+      },
+      {
+        "title": "Sources d’information politique utilisées sur Internet",
+        "page": 36,
+        "questionPage": 16,
+        "question": "Parmi les personnes qui suivent l’actualité politique en ligne, quelles sources sont citées parmi les plus utilisées ?",
+        "base": "502 répondants suivent l’actualité politique sur Internet. Base de 533 après redressement. Colonne des résultats redressés.",
+        "results": [
+          {
+            "label": "Réseaux sociaux des médias traditionnels",
+            "percentage": 49
+          },
+          {
+            "label": "Sites ou applications des médias traditionnels",
+            "percentage": 47
+          },
+          {
+            "label": "Médias nés sur Internet",
+            "percentage": 39
+          },
+          {
+            "label": "Comptes de journalistes indépendants",
+            "percentage": 30
+          },
+          {
+            "label": "Comptes de créateurs de contenu traitant de politique",
+            "percentage": 24
+          },
+          {
+            "label": "Comptes de responsables ou partis politiques",
+            "percentage": 21
+          },
+          {
+            "label": "Assistants d’intelligence artificielle",
+            "percentage": 14
+          },
+          {
+            "label": "Autres sources",
+            "percentage": 4
+          }
+        ],
+        "note": "Plusieurs réponses possibles. Les parts ne s’appliquent qu’à la base filtrée."
+      }
+    ]
+  },
+  {
+    "downloadId": "2445",
+    "number": "10416",
+    "category": "opinion",
+    "title": "Le regard des Français sur les rapports entre la présidence et la presse politique",
+    "institute": "Ifop",
+    "commissioner": "Association de la Presse Présidentielle",
+    "fieldworkStart": "2026-10-23",
+    "fieldworkEnd": "2026-10-27",
+    "population": "Échantillon représentatif de 2 000 personnes âgées de 18 ans et plus, en France.",
+    "method": "Questionnaire en ligne, méthode des quotas et redressement sociodémographique et électoral. Le nombre de répondants varie selon la question.",
+    "methodPage": 3,
+    "pdfUrl": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10416-pres-rapports-pr-et-presse-politique-presidentielle-ifop-les-echos-3-decembre.pdf",
+    "scope": "Perceptions des rapports entre la présidence et la presse. Les réponses décrivent l’opinion des personnes interrogées en octobre.",
+    "publication": {
+      "label": "Résultats rapportés par LCP",
+      "url": "https://lcp.fr/actualites/depuis-l-election-d-emmanuel-macron-deux-francais-sur-trois-estiment-que-la-liberte-des",
+      "date": "2026-12-03"
+    },
+    "tables": [
+      {
+        "title": "Évolution perçue de la liberté des médias",
+        "page": 9,
+        "question": "Depuis 2017, la liberté des médias a-t-elle plutôt progressé ou plutôt reculé selon les répondants ?",
+        "base": "2 000 répondants, résultats redressés.",
+        "results": [
+          {
+            "label": "Plutôt progressé",
+            "percentage": 32.2
+          },
+          {
+            "label": "Plutôt reculé",
+            "percentage": 67.8
+          }
+        ]
+      },
+      {
+        "title": "Choix des journalistes accrédités à l’Élysée",
+        "page": 10,
+        "question": "La présidence devrait-elle pouvoir choisir les journalistes accrédités pour travailler à l’Élysée ?",
+        "base": "1 999 répondants, résultats redressés.",
+        "results": [
+          {
+            "label": "Oui",
+            "percentage": 18.5
+          },
+          {
+            "label": "Non",
+            "percentage": 81.5
+          }
+        ]
+      },
+      {
+        "title": "Perception des pressions sur les journalistes",
+        "page": 12,
+        "question": "Les répondants pensent-ils que la présidence exerce des pressions sur les journalistes qui couvrent son action ?",
+        "base": "2 000 répondants, résultats redressés.",
+        "results": [
+          {
+            "label": "Souvent",
+            "percentage": 25.9
+          },
+          {
+            "label": "Parfois",
+            "percentage": 42
+          },
+          {
+            "label": "Rarement",
+            "percentage": 19
+          },
+          {
+            "label": "Jamais",
+            "percentage": 13.1
+          }
+        ]
+      },
+      {
+        "title": "Accès des journalistes aux déplacements du prochain président",
+        "page": 17,
+        "question": "Les répondants souhaitent-ils que le prochain président garantisse aux journalistes un accès complet à ses déplacements ?",
+        "base": "2 000 répondants, résultats redressés.",
+        "results": [
+          {
+            "label": "Oui",
+            "percentage": 64.1
+          },
+          {
+            "label": "Non",
+            "percentage": 15.9
+          },
+          {
+            "label": "Ne savent pas",
+            "percentage": 20
+          }
+        ]
+      }
+    ]
   }
 ]
