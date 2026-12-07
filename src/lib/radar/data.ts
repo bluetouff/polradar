@@ -389,7 +389,7 @@ const arcomRecommendation =
 const arcomOpenData =
   'https://www.arcom.fr/temps-parole/election/open-data/presidentielle/2027-23';
 const mediaMonths =
-  airtime.checked.slice(0, 10) <= asOf
+  airtime.checked.slice(0, 10) <= methodologyReviewedThrough
     ? airtime.months.filter(({ month }) => month < asOf.slice(0, 7))
     : [];
 const timeOf = electoralAirtime(electoralAirtimeRows, asOf);
