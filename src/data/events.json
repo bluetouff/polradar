@@ -1670,8 +1670,8 @@
     "id": "grand-oral-liberte-informer-20261207",
     "date": "2026-12-07",
     "title": "Grand oral des candidats sur la liberté d’informer",
-    "description": "L’Association de la presse présidentielle annonce huit auditions de 9 h 30 à 12 h 30, salle Rossini à la mairie du 9e arrondissement de Paris. LCP et Public Sénat prévoient une diffusion en direct.",
-    "kind": "announced",
+    "description": "Huit candidats répondent aux questions de l’Association de la presse présidentielle sur leurs rapports avec les médias et la liberté d’informer. LCP publie les auditions en intégralité.",
+    "kind": "past",
     "category": "calendrier",
     "dateKind": "evenement",
     "candidates": [
@@ -1684,7 +1684,11 @@
       "retailleau",
       "zemmour"
     ],
-    "sources": ["lcp-grand-oral-presse-et-report-jeunesse-20261204"]
+    "sources": [
+      "lcp-grand-oral-presse-replay-20261207",
+      "lcp-grand-oral-presse-bilan-20261207",
+      "lcp-grand-oral-presse-et-report-jeunesse-20261204"
+    ]
   },
   {
     "id": "grand-oral-jeunesse-20270115",
@@ -1846,5 +1850,20 @@
     "briefProposedOn": "2026-12-07",
     "candidates": [],
     "sources": ["toluna-harris-rtl-pro-btp-bien-vieillir-2026-12-04"]
+  },
+  {
+    "id": "senat-amendement-bpifrance-budget-2027",
+    "date": "2026-12-07",
+    "title": "Le Sénat adopte un amendement de 65 millions d’euros visant Bpifrance",
+    "description": "En première lecture du budget 2027, le Sénat vote une baisse de 65 millions d’euros des crédits du programme Développement des entreprises et régulations. Les auteurs visent le financement des interventions de Bpifrance.",
+    "kind": "past",
+    "category": "calendrier",
+    "dateKind": "evenement",
+    "candidates": ["retailleau"],
+    "sources": [
+      "senat-scrutin-242-bpifrance-plf-2027",
+      "senat-amendement-ii-1884-bpifrance-plf-2027",
+      "senat-dossier-plf-2027"
+    ]
   }
 ]
