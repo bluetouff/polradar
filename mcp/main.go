@@ -390,25 +390,24 @@ func inherited() (net.Listener, error) {
 	}
 	return ln, nil
 }
-func main() {
-	if len(os.Args) == 3 && os.Args[1] == "precompile-index" {
-		if err := precompileRetrieval(os.Args[2]); err != nil {
-			log.Fatal(err)
-		}
-		return
-	}
-	ln, err := inherited()
-	if err != nil {
-		log.Fatal("Socket systemd indisponible.")
-	}
-	data := &store{root: "/var/www/html/polradar"}
-	activity := openUsage("/var/lib/polradar-mcp", time.Now())
-	if activity.unavailable {
-		log.Print("Compteurs indisponibles.")
-	}
-	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM, os.Interrupt)
+
+func serveUntilStopped(ctx context.Context, ln net.Listener, service http.Handler, activity *usage, drainTimeout time.Duration) error {
+	ctx, stop := context.WithCancel(ctx)
 	defer stop()
-	srv := &http.Server{Handler: handler(data, activity), BaseContext: func(net.Listener) context.Context { return ctx }, ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 10 * time.Second, WriteTimeout: 15 * time.Second, IdleTimeout: 15 * time.Second, MaxHeaderBytes: 16 << 10, ErrorLog: log.New(io.Discard, "", 0)}
+	requests, cancelRequests := context.WithCancel(context.Background())
+	defer cancelRequests()
+	// The signal stops acceptance first. Active requests keep their connection
+	// contexts until they finish or the drain deadline closes their connections.
+	srv := &http.Server{
+		Handler:           service,
+		BaseContext:       func(net.Listener) context.Context { return requests },
+		ReadHeaderTimeout: 5 * time.Second,
+		ReadTimeout:       10 * time.Second,
+		WriteTimeout:      15 * time.Second,
+		IdleTimeout:       15 * time.Second,
+		MaxHeaderBytes:    16 << 10,
+		ErrorLog:          log.New(io.Discard, "", 0),
+	}
 	drained := make(chan struct{})
 	go func() {
 		ticker := time.NewTicker(15 * time.Second)
@@ -421,15 +420,45 @@ func main() {
 				_ = activity.checkpoint()
 			}
 		}
-		shutdown, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+		shutdown, cancel := context.WithTimeout(context.Background(), drainTimeout)
 		defer cancel()
-		srv.Shutdown(shutdown)
+		if err := srv.Shutdown(shutdown); err != nil {
+			cancelRequests()
+			_ = srv.Close()
+		}
 	}()
-	if err := srv.Serve(ln); err != nil && err != http.ErrServerClosed {
-		log.Print("Service MCP interrompu.")
-	}
+	err := srv.Serve(ln)
 	stop()
 	<-drained
+	return err
+}
+
+func main() {
+	if len(os.Args) == 3 && os.Args[1] == "precompile-index" {
+		if err := precompileRetrieval(os.Args[2]); err != nil {
+			log.Fatal(err)
+		}
+		return
+	}
+	ln, err := inherited()
+	if err != nil {
+		log.Fatal("Socket systemd indisponible.")
+	}
+	const stateDir = "/var/lib/polradar-mcp"
+	cursorKey, err := loadOrCreateAnswerCursorKey(stateDir)
+	if err != nil {
+		log.Print("Clé des curseurs non persistée.")
+	}
+	data := &store{root: "/var/www/html/polradar", answerCursorSecret: cursorKey}
+	activity := openUsage(stateDir, time.Now())
+	if activity.unavailable {
+		log.Print("Compteurs indisponibles.")
+	}
+	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM, os.Interrupt)
+	defer stop()
+	if err := serveUntilStopped(ctx, ln, handler(data, activity), activity, 10*time.Second); err != nil && !errors.Is(err, http.ErrServerClosed) {
+		log.Print("Service MCP interrompu.")
+	}
 	if err := activity.checkpoint(); err != nil {
 		log.Print("Dernière écriture des compteurs indisponible.")
 	}

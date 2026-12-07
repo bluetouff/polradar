@@ -40,9 +40,11 @@ POLRADAR_TEST_SITE=/chemin/edition-extraite go test -tags agentbenchmark \
 
 La ligne `MCP_READY` indique l’URL et les deux révisions. Depuis la racine,
 `scripts/test-client-codex.py --url …` vérifie la découverte et la pagination
-sans exécuter de modèle. `scripts/test-assistant-codex.py` attend cette URL,
-`--revision`, `--revision-service` et `--jeu independant`. Utiliser une instance
-locale distincte par mesure si les exécutions sont simultanées.
+sans exécuter de modèle. Le test d’argument invalide utilise une connexion
+directe à `127.0.0.1`, avec refus des redirections.
+`scripts/test-assistant-codex.py` attend cette URL, `--revision`,
+`--revision-service` et `--jeu independant`. Utiliser une instance locale
+distincte par mesure si les exécutions sont simultanées.
 
 - `--sonde-seule` mesure les faits littéraux et les sources rendus par le service.
 - `--client-base` mesure le choix d’outil et la réponse du modèle avec la session Codex existante.
