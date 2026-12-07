@@ -75,9 +75,10 @@
     ['dataUnavailable', 'Données indisponibles'],
     ['responseTooLarge', 'Réponse trop volumineuse'],
   ] as const;
-  const answerTool = 'polradar_answer';
+  const optionalTools = new Set(['polradar_answer', 'polradar_scenario']);
   const names = new Map([
-    [answerTool, 'Réponse avec preuves'],
+    ['polradar_answer', 'Réponse avec preuves'],
+    ['polradar_scenario', 'Explorer les scénarios'],
     ['polradar_search', 'Recherche dans le corpus'],
     ['polradar_measure', 'Fiche d’une mesure'],
     ['polradar_candidates', 'Liste des candidats'],
@@ -97,6 +98,8 @@
   type Day = Counts & ErrorBreakdown & { date: string };
   type Tool = Counts & ErrorBreakdown & { name: string };
   const dayMs = 86400000;
+  const maxReportTools = 128;
+  const toolNamePattern = /^[A-Za-z0-9_.-]{1,128}$/;
   const number = new Intl.NumberFormat('fr-FR');
   const compact = new Intl.NumberFormat('fr-FR', { notation: 'compact' });
   const shortDate = new Intl.DateTimeFormat('fr-FR', {
@@ -175,7 +178,7 @@
       span < 1 ||
       span > 30 ||
       value.days.length !== span ||
-      value.tools.length > names.size
+      value.tools.length > maxReportTools
     )
       return;
     const days: Day[] = [],
@@ -204,7 +207,7 @@
       if (
         !validCounts(row) ||
         typeof row.name !== 'string' ||
-        !names.has(row.name) ||
+        !toolNamePattern.test(row.name) ||
         seen.has(row.name)
       )
         return;
@@ -223,14 +226,12 @@
     for (const day of days)
       for (const { key } of outcomes) totals[key] += day[key];
     if (!Number.isSafeInteger(total(totals))) return;
-    const expectedTools = names.size - (seen.has(answerTool) ? 0 : 1);
+    const complete = [...names.keys()].every(
+      (name) => optionalTools.has(name) || seen.has(name),
+    );
     for (const { key } of outcomes) {
       const byTool = tools.reduce((sum, row) => sum + row[key], 0);
-      if (
-        byTool > totals[key] ||
-        (tools.length === expectedTools && byTool !== totals[key])
-      )
-        return;
+      if (byTool > totals[key] || (complete && byTool !== totals[key])) return;
     }
     return { since, through, days, tools, totals };
   }
@@ -320,8 +321,12 @@
     const list = panel.querySelector<HTMLElement>('[data-tools]')!;
     const byName = new Map(tools.map((row) => [row.name, row]));
     const peak = Math.max(0, ...tools.map(total));
-    const entries = [...names]
-      .filter(([name]) => name !== answerTool || byName.has(name))
+    const labels = new Map(names);
+    for (const { name } of tools) {
+      if (!labels.has(name)) labels.set(name, name);
+    }
+    const entries = [...labels]
+      .filter(([name]) => !optionalTools.has(name) || byName.has(name))
       .sort(
         ([a], [b]) =>
           (byName.has(b) ? total(byName.get(b)!) : -1) -
@@ -705,6 +710,9 @@
   .mcp-tools summary {
     cursor: pointer;
     list-style: none;
+  }
+  .mcp-tools summary > span:first-child {
+    overflow-wrap: anywhere;
   }
   .mcp-tools summary::-webkit-details-marker {
     display: none;
