@@ -4229,5 +4229,65 @@
       }
     ],
     "reason": "La notice réunit six configurations du premier tour et deux duels publiés du second tour. Chaque scénario a son propre effectif de suffrages exprimés."
+  },
+  "2441": {
+    "number": "10413",
+    "checked": "2026-12-07",
+    "sha256": "df349d8674497fb0d44e7128fbc4f77ce91888c00428def73c8f8f5be316ae79",
+    "pages": [],
+    "scenarios": [],
+    "reason": "Cette enquête évalue un jugement sur les pressions exercées sur les proches. La notice indique la diffusion le 4 décembre et fournit le questionnaire et ses résultats redressés.",
+    "evidencePages": [1, 2, 3, 4, 7],
+    "outsideSeries": true
+  },
+  "2442": {
+    "number": "10412",
+    "checked": "2026-12-07",
+    "sha256": "5136c38196e7551aae2a1eceec70cd55ef4a1c0c72bd2240d89c04e0ee2bbfa8",
+    "pages": [],
+    "scenarios": [],
+    "reason": "Ce baromètre documente des opinions et des pratiques déclarées. Les tableaux retenus portent sur le vote à 16 ans et les canaux d’information, avec une base distincte pour les sources en ligne.",
+    "evidencePages": [3, 4, 5, 15, 16, 35, 36],
+    "outsideSeries": true
+  },
+  "2445": {
+    "number": "10416",
+    "checked": "2026-12-07",
+    "sha256": "aa7bee027e994dd1999808e04385788b1d0662b44054f78621ded1cb01eaace2",
+    "pages": [],
+    "scenarios": [],
+    "reason": "Enquête d’opinion sur la liberté de la presse, les rapports avec l’Élysée et les attentes envers le prochain président.",
+    "evidencePages": [3, 9, 10, 12, 17],
+    "outsideSeries": true
+  },
+  "2444": {
+    "number": "10415",
+    "checked": "2026-12-07",
+    "sha256": "72a6746ae7e89b01fdf5a7d2beea6c8035f7875a494e71fddc964513b47aeb5b",
+    "pages": [32, 36, 40, 44, 48],
+    "scenarios": [
+      {
+        "id": "ipsos-enef-2026-12-06-p28",
+        "page": 32
+      },
+      {
+        "id": "ipsos-enef-2026-12-06-p32",
+        "page": 36
+      },
+      {
+        "id": "ipsos-enef-2026-12-06-p36",
+        "page": 40
+      },
+      {
+        "id": "ipsos-enef-2026-12-06-p40",
+        "page": 44
+      },
+      {
+        "id": "ipsos-enef-2026-12-06-p44",
+        "page": 48
+      }
+    ],
+    "reason": "Cinq configurations de premier tour rapprochées du rapport du CEVIPOF. Leurs bases exprimées vont de 9 102 à 9 376 inscrits certains de voter.",
+    "evidencePages": [2, 32, 36, 40, 44, 48]
   }
 }

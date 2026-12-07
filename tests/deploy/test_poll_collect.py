@@ -44,10 +44,11 @@ class PollCollectorTests(unittest.TestCase):
         row = lambda path, label, edition: f'<p class="download-line"><a class="pdf_download" href="{path}">{label}</a>{edition}</p>'
         body = (row('/medias/fichiers/open/2419', '10395 Pres barometre politique ODOXA', '- Novembre 2026') +
                 row('/notices/medias/fichiers/add/2258', '9889A Pres IV', '- Septembre 2024') +
-                row('/notices/medias/fichiers/add/2411', 'Libellé nouveau', '')).encode()
+                row('/notices/medias/fichiers/add/2411', 'Libellé nouveau', '') +
+                row('/notices/open/2445', '10416 Pres rapports PR et presse', '- Décembre 2026')).encode()
         inventory = polls.catalogue_rows(body)
-        self.assertEqual([r['number'] for r in inventory], ['10395','9889a',None])
-        self.assertEqual([r['listedMonth'] for r in inventory], ['2026-11','2024-09',None])
+        self.assertEqual([r['number'] for r in inventory], ['10395','9889a',None,'10416'])
+        self.assertEqual([r['listedMonth'] for r in inventory], ['2026-11','2024-09',None,'2026-12'])
         self.assertEqual(polls.notices(body, date(2026,11,24)), [])
         with self.assertRaises(ValueError):
             polls.catalogue_rows(body + row('//example.org/other', 'Étranger', '').encode())
