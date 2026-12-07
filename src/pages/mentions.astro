@@ -2,96 +2,114 @@
 import Base from '../layouts/Base.astro';
 ---
 
-<Base title="Mentions légales et confidentialité">
+<Base
+  title="Mentions légales"
+  description="Éditeur, hébergement, droit de réponse et licences du site Polradar."
+>
   <header class="page-title">
-    <h1>Mentions légales et confidentialité</h1>
+    <h1>Mentions légales</h1>
+    <p>
+      Dernière mise à jour le <time datetime="2026-12-07">7 décembre 2026</time>
+    </p>
   </header>
   <article class="prose">
-    <h2>Édition</h2>
+    <h2 id="editeur">Éditeur et directeur de la publication</h2>
     <p>
-      Site personnel édité par bluetouff, à titre informatif et non lucratif.
-      Directeur de la publication : bluetouff. Contact :{' '}
-      <a href="mailto:admin@toonux.com">admin@toonux.com</a>.
+      Polradar (polradar.fr) est un observatoire éditorial indépendant consacré
+      à la présidentielle française de 2027. Le site est édité par Olivier
+      Laurelli, entrepreneur individuel (EI), SIREN 809 005 010. Olivier
+      Laurelli est le directeur de la publication.
     </p>
-    <h2>Hébergement</h2>
+    <address>
+      <a href="mailto:olivier@l0g.fr">olivier@l0g.fr</a> ·
+      <a href="tel:+33695328721">06 95 32 87 21</a>
+    </address>
+
+    <h2 id="hebergement">Hébergement</h2>
     <p>
-      Le site est servi sur un serveur administré par l’éditeur. GitHub héberge
-      le dépôt public et exécute la construction des versions. Pour les
-      informations relatives au prestataire d’hébergement, contacter l’éditeur.
-    </p>
-    <h2>Navigation et données</h2>
-    <p>
-      Polradar ne contient ni publicité, ni pixel ou script de mesure
-      d’audience. La police Archivo est hébergée sur ce même site. Les
-      recherches et les filtres fonctionnent dans le navigateur. Le comparateur
-      charge son corpus depuis ce même site ; il ne transmet pas la sélection à
-      un service tiers.
+      Polradar et ses services sont auto-hébergés par l0g, exploité par Olivier
+      Laurelli (EI). L’éditeur administre le serveur dédié et peut être joint
+      aux coordonnées ci-dessus.
     </p>
     <p>
-      Les recherches générale et parlementaire conservent leurs filtres après le
-      caractère « # » de l’adresse quand vous choisissez de partager la
-      recherche. Cette partie du lien reste dans le navigateur. Les nouveaux
-      liens de partage du comparateur utilisent aussi ce fragment. Les anciens
-      liens de comparaison peuvent contenir des paramètres reçus par le serveur.
-      En partageant un lien, vous communiquez son contenu à ses destinataires.
+      GitHub héberge le dépôt public et les éditions du corpus, et fournit le
+      service de construction des versions. GitHub publie les coordonnées
+      suivantes pour ses entités européenne et américaine.
     </p>
-    <h2>Questions adressées à Polradar</h2>
+    <ul>
+      <li>GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Pays-Bas</li>
+      <li>
+        GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107,
+        États-Unis
+      </li>
+    </ul>
+
+    <h2 id="corrections">Corrections et droit de réponse</h2>
     <p>
-      Quand vous demandez une réponse sourcée, le texte de la question et les
-      filtres choisis sont envoyés à Polradar dans le corps d’une requête HTTPS.
-      La recherche de passages sur le serveur suit le même traitement. Le
-      service consulte le corpus de Polradar sans appel à un modèle externe. Les
-      réponses de la recherche peuvent être conservées dans le contexte de
-      l’onglet. Vous pouvez les retirer avec « Effacer le contexte de cet onglet
-      ».
-    </p>
-    <p>
-      Les clients de l’API peuvent envoyer des paramètres dans leurs adresses.
-      Pour une question en texte libre, utilisez le point d’entrée POST décrit
-      dans la <a href="/api/">documentation de l’API</a>. Les clients MCP
-      peuvent avoir leurs propres politiques de journalisation et de
-      conservation. Les statistiques MCP publiées comptent les appels par outil.
-      La configuration distribuée prévoit l’exclusion des appels API des
-      journaux d’accès de Polradar. Les journaux techniques de l’hébergement et
-      leurs sauvegardes relèvent de l’exploitation du serveur.
+      Pour signaler une erreur, une source obsolète ou un problème de droits sur
+      un contenu, écrivez à <a href="mailto:olivier@l0g.fr">olivier@l0g.fr</a>
+      en précisant l’adresse de la page, le passage concerné et, si possible, la
+      source permettant de vérifier le signalement. Les demandes relatives aux
+      données personnelles sont décrites dans la
+      <a href="/mentions/confidentialite/#vos-droits">
+        politique de confidentialité
+      </a>
+      .
     </p>
     <p>
-      « Mon suivi » conserve les identifiants des candidats et thèmes choisis,
-      ainsi que la date de dernière visite de cette rubrique, dans le stockage
-      local de ce navigateur, sous la clé « polradar.follow.v1 ». Ces données
-      servent uniquement à retrouver les fiches et à signaler les modifications
-      éditoriales depuis la dernière visite. Elles ne sont transmises à aucun
-      serveur. Le bouton « Effacer mon suivi » les supprime. Si ce stockage est
-      indisponible, la sélection fonctionne temporairement sur la page ouverte.
-      Les abonnements RSS sont gérés séparément par votre lecteur de flux.
+      Toute personne nommée ou désignée dans un contenu peut exercer son droit
+      de réponse auprès du directeur de la publication dans les trois mois qui
+      suivent sa mise en ligne. Adressez au directeur de la publication une
+      lettre recommandée électronique qualifiée à
+      <a href="mailto:olivier@l0g.fr">olivier@l0g.fr</a>, ou utilisez un autre
+      moyen qui garantit votre identité et permet d’attester la réception.
+      Indiquez le contenu visé, les passages en cause et le texte de la réponse
+      demandée.
     </p>
+    <ul>
+      <li>
+        <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049568614/">
+          Article 1-1 de la LCEN
+        </a>
+      </li>
+      <li>
+        <a href="https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000428279/">
+          Décret relatif au droit de réponse
+        </a>
+      </li>
+      <li>
+        <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F31463">
+          Conditions d’envoi d’une lettre recommandée électronique
+        </a>
+      </li>
+    </ul>
+
+    <h2>Sources et responsabilité éditoriale</h2>
     <p>
-      Les liens externes ne sont suivis que sur votre clic. Le site applique une
-      politique de référent restrictive. Les journaux techniques du serveur
-      peuvent contenir l’adresse IP, l’agent utilisateur, la date et le chemin
-      demandé. Ils peuvent être analysés côté serveur avec GoAccess. Le rapport
-      d’audience est privé ; il exclut les IP, les agents utilisateurs bruts et
-      les paramètres d’URL. Cette analyse n’ajoute aucun cookie ni appel vers un
-      service tiers dans les pages publiques.
+      Polradar documente des propositions, des positions publiques, des scrutins
+      et des données de campagne à partir de sources datées. Les fiches peuvent
+      évoluer avec les documents disponibles. Les propositions de campagne sont
+      présentées avec leur contexte et leur statut à la date indiquée. Les
+      réponses documentaires et les simulateurs renvoient à leurs sources et
+      hypothèses. Consultez la <a href="/methode/">méthode</a>
+      et le <a href="/sources/">catalogue des sources</a>.
     </p>
-    <h2>Licences et sources</h2>
+
+    <h2>Licences et crédits</h2>
     <p>
-      Le code du site et des services est sous AGPLv3, la base originale sous
-      ODbL 1.0, les articles et les graphiques originaux sous CC BY 4.0. Le SDK
-      et les exemples externes sont sous MIT. L’identité Polradar est réservée.
-      Chaque document source et chaque photographie garde ses propres
-      conditions.{' '}
-      <a href="/licences/">Consulter les licences et le crédit à reproduire</a>.
-    </p>
-    <p>
-      Typographie Archivo, © 2020 The Archivo Project Authors, distribuée sous
+      Le code est sous AGPLv3, la base originale sous ODbL 1.0, les articles et
+      graphiques originaux sous CC BY 4.0, le SDK et les exemples externes sous
+      MIT. L’identité de Polradar est réservée. Les documents, images et données
+      de tiers restent soumis à leurs propres conditions. La typographie Archivo
+      est distribuée sous
       <a href="/licenses/Archivo-OFL.txt">licence SIL Open Font License 1.1</a>.
+      Voir les <a href="/licences/">licences et crédits</a> et les
+      <a href="/credits-photos/">crédits des photographies</a>.
     </p>
-    <h2>Responsabilité éditoriale</h2>
     <p>
-      Les fiches décrivent des documents datés, susceptibles d’évoluer. Une
-      proposition de campagne n’a pas valeur de décision publique. La
-      méthodologie et les limites du corpus sont publiées sur le site.
+      <a href="/mentions/confidentialite/">
+        Politique de confidentialité de Polradar
+      </a>
     </p>
   </article>
 </Base>

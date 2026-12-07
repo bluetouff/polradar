@@ -52,7 +52,12 @@ const recent = current
 <Base title={page === 1 ? 'Recherche' : `Recherche · page ${page}`} noindex>
   <header class="page-title">
     <h1>Recherche</h1>
-    <p>Candidats, propositions, lois, scrutins et chiffres publics.</p>
+    <p>
+      Candidats, propositions, lois, scrutins et chiffres publics.
+      <a href="/mentions/confidentialite/#recherche">
+        Confidentialité de la recherche
+      </a>
+    </p>
   </header>
   <form inert id="search-form" class="search-workbench" role="search">
     <SearchQuery
