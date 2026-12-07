@@ -226,7 +226,9 @@ const terrains = recentTerrains(publicPolls, asOf).map((terrain) => ({
   })),
 }));
 
-const priorityStudy = specialStudies.find(({ number }) => number === '10386')!;
+const priorityStudy = specialStudies.find(
+  (study) => 'number' in study && study.number === '10386',
+)!;
 const priorityTable = priorityStudy.tables.find(
   ({ title }) => title === 'Priorités du prochain exécutif',
 )!;

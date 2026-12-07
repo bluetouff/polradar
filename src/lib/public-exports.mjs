@@ -172,14 +172,15 @@ const datasets = [
   },
   {
     id: 'notices-sondages',
-    title: 'Notices de sondages',
+    title: 'Notices et enquêtes documentées',
     path: '/api/notices-sondages.json',
-    description: 'Inventaire de la Commission des sondages et état de lecture',
-    unit: 'Une entrée identifiée au catalogue de la Commission.',
+    description:
+      'Inventaire de la Commission des sondages et enquêtes avec résultats paginés',
+    unit: 'Une notice du registre dans notices, une enquête documentée dans specialStudies.',
     provenance:
-      'Commission des sondages. Le fichier référence la notice publique.',
+      'Notices publiques de la Commission des sondages et rapports des instituts.',
     limits:
-      'Une notice identifiée peut encore être à relire, ou porter sur l’opinion. Ces statuts sont distincts des scénarios d’intentions de vote.',
+      'L’état de lecture des notices relève du registre. Les fiches sans numéro de notice citent le rapport de l’institut et ses pages physiques.',
     fields: ['checkedAt', 'lastSuccessAt', 'notices', 'specialStudies'],
   },
   {

@@ -144,6 +144,7 @@ var answerRoutes = map[string]answerRoute{
 	"scrutin":      {"Scrutins et votes documentés", "Scrutins du registre parlementaire indexé", "/votes/recherche/", "Explorer le registre parlementaire"},
 	"radar":        {"Le Radar", "Données, méthode et preuves de l’édition du Radar", "/radar/", "Voir Le Radar"},
 	"sondage":      {"Scénarios de sondage", "Scénarios enregistrés et notices correspondantes", "/sondages/", "Lire les sondages par scénario"},
+	"opinion":      {"Enquêtes d’opinion", "Tableaux publiés et populations interrogées", "/sondages/enquetes/", "Consulter les enquêtes de campagne"},
 	"economie":     {"Séries économiques", "Indicateurs économiques publiés", "/economie/", "Consulter les séries économiques"},
 	"historique":   {"Évolutions documentées", "Versions, corrections et changements suivis par Polradar", "/evolution/", "Consulter l’évolution des propositions"},
 	"juridique":    {"Droit en vigueur documenté", "Dossiers de droit en vigueur et textes cités", "/numerique/ce-qui-changerait/", "Consulter le droit en vigueur"},
@@ -456,6 +457,11 @@ func (c *snapshot) answerQuestionContext(ctx context.Context, a answerArgs, offs
 			return nil, false, err
 		}
 		return c.finalizeScopedAnswer(result, a.Format)
+	}
+	if a.Constraints == nil {
+		if result, handled := c.answerOpinion(a.Question); handled {
+			return finalizeAnswer(result, a.Format)
+		}
 	}
 	text := normalize(a.Question)
 	people, homonyms, topic := c.answerCandidateMatches(text)

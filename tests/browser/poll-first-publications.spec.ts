@@ -108,6 +108,22 @@ test('les autres enquêtes se lisent sur mobile sans JavaScript et renvoient au 
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(360);
 
+    const directId = 'toluna-harris-bien-vieillir-decembre-2026';
+    const report = specialStudies.find(
+      (entry: { id: string }) => entry.id === directId,
+    );
+    await page.goto('/breves/' + directId + '/');
+    await page.getByRole('link', { name: /fiche de l’enquête Toluna/ }).click();
+    const directPanel = page.locator('#' + directId);
+    await directPanel.locator('summary').first().press('Enter');
+    await expect(directPanel.getByText('62 %', { exact: true })).toBeVisible();
+    await expect(
+      directPanel.getByRole('link', { name: 'Résultats, p. 21' }),
+    ).toHaveAttribute('href', report.pdfUrl + '#page=21');
+    await expect(
+      directPanel.getByRole('link', { name: /Rapport de l’institut/ }),
+    ).toHaveAttribute('href', report.pdfUrl + '#page=3');
+
     const imageStudy = specialStudies.find(
       (entry: { number: string }) => entry.number === '10401',
     );

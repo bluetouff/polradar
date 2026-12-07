@@ -122,23 +122,36 @@ type pollNoticeAudit struct {
 type pollNoticeCatalogue struct {
 	audits    map[string]pollNoticeAudit
 	scenarios map[string]map[string]bool
+	studies   []opinionStudy
+}
+
+type publishedPollNotice struct {
+	DownloadID          string `json:"downloadId"`
+	Number, URL, Status string
+	Audit               struct {
+		Number, SHA256, Checked string
+		EvidencePages           []int
+		OutsideSeries           bool
+	}
+	Scenarios []struct{ ID string }
 }
 
 func readPollNoticeCatalogue(root, revision string) *pollNoticeCatalogue {
 	var catalogue struct {
-		Version      int    `json:"version"`
-		SourceCommit string `json:"sourceCommit"`
-		Notices      []struct {
-			Number, URL string
-			Audit       struct{ Number, SHA256 string }
-			Scenarios   []struct{ ID string }
-		}
+		Version        int    `json:"version"`
+		SourceCommit   string `json:"sourceCommit"`
+		Notices        []publishedPollNotice
+		SpecialStudies json.RawMessage
 	}
 	if readData(filepath.Join(root, "api", "notices-sondages.json"), answerCollectionLimit, &catalogue) != nil ||
 		catalogue.Version != dataMajor || catalogue.SourceCommit != revision {
 		return nil
 	}
-	index := &pollNoticeCatalogue{make(map[string]pollNoticeAudit), make(map[string]map[string]bool)}
+	index := &pollNoticeCatalogue{
+		audits:    make(map[string]pollNoticeAudit),
+		scenarios: make(map[string]map[string]bool),
+		studies:   readOpinionStudies(catalogue.SpecialStudies, catalogue.Notices),
+	}
 	for _, notice := range catalogue.Notices {
 		if !pollPassageNumber.MatchString(notice.Number) || !validPollNoticeDownload(notice.URL) {
 			continue

@@ -13,7 +13,7 @@ const categories = [
 
 <Base
   title="Autres enquêtes de campagne"
-  description="Vote blanc, préférences électorales, participation et sujets de campagne. Résultats et question de chaque enquête, avec la notice officielle."
+  description="Vote blanc, préférences électorales, participation et sujets de campagne. Résultats, questions, méthodes et liens vers les documents d’origine."
   section="/sondages/"
 >
   <header class="page-title feature-title">
@@ -33,7 +33,7 @@ const categories = [
   </header>
   <nav class="section-switch" aria-label="Sondages">
     <a href="/sondages/">Intentions de vote</a>
-    <a href="/sondages/notices/hors-series/">Notices de ces enquêtes</a>
+    <a href="/sondages/notices/hors-series/">Notices du registre</a>
     {categories.map((c) => (
       <a href={'#' + c.id}>{c.title}</a>
     ))}
@@ -48,7 +48,7 @@ const categories = [
       {specialStudies
         .filter((s) => s.category === category.id)
         .map((study) => (
-          <article class="study" id={'notice-' + study.downloadId}>
+          <article class="study" id={study.id}>
             <header class="editorial-corner">
               <p>
                 {study.institute} pour {study.commissioner}
@@ -134,7 +134,11 @@ const categories = [
                 href={study.pdfUrl + '#page=' + study.methodPage}
                 rel="noreferrer"
               >
-                Notice {study.number}, méthode p. {study.methodPage}
+                {('number' in study
+                  ? 'Notice ' + study.number
+                  : 'Rapport de l’institut') +
+                  ', méthode p. ' +
+                  study.methodPage}
               </a>
               {study.publication && (
                 <a href={study.publication.url} rel="noreferrer">

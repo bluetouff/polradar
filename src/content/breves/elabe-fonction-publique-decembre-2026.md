@@ -11,4 +11,4 @@ Interrogés sur le nombre total de fonctionnaires en France pour les cinq procha
 
 Sur la rémunération, **61 %** préfèrent augmenter la part liée au mérite, à l’implication ou aux résultats. **37 %** choisissent de conserver un traitement fondé sur le point d’indice, assorti de primes. **2 %** n’ont pas répondu. [Rémunération, page 9](https://elabe.fr/fichier-pdf/13440-les-francais-et-la-fonction-publique.pdf#page=9)
 
-[Voir les propositions sur la fiscalité et le budget](/themes/fiscalite/) · [Consulter les positions sur la gestion des services publics locaux](/questions/institutions-services-mode-gestion/) · [Autres enquêtes de campagne](/sondages/enquetes/)
+[Voir les propositions sur la fiscalité et le budget](/themes/fiscalite/) · [Consulter les positions sur la gestion des services publics locaux](/questions/institutions-services-mode-gestion/) · [Consulter la fiche de l’enquête Elabe](/sondages/enquetes/#elabe-fonction-publique-decembre-2026)
