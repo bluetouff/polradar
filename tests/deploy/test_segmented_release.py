@@ -275,7 +275,11 @@ class SegmentedReleaseTests(unittest.TestCase):
                 return {'sha': SHA}
             if suffix == f'git/ref/tags/{TAG}':
                 return {'ref': f'refs/tags/{TAG}', 'object': {'type': 'commit', 'sha': SHA}}
-            return {'workflow_runs': [{'head_sha': SHA, 'event': 'push', 'conclusion': 'success'}]}
+            self.assertEqual(suffix, f'actions/workflows/site.yml/runs?head_sha={SHA}&per_page=10')
+            return {'workflow_runs': [{
+                'head_sha': SHA, 'head_branch': 'main', 'event': 'push',
+                'status': 'completed', 'conclusion': 'success',
+            }]}
 
         def download(url, _):
             if url == ASSETS_URL + api_entry['file']:

@@ -935,8 +935,14 @@ def synchronize(args):
         if main != sha:
             print('Waiting for a validated release of current main.')
             return
-        runs = api(args.repository, 'actions/workflows/site.yml/runs?branch=main&status=success&per_page=10')['workflow_runs']
-        if not any(run['head_sha'] == sha and run['event'] == 'push' and run['conclusion'] == 'success' for run in runs):
+        # GitHub's success filter can omit a run whose conclusion is already recorded.
+        runs = api(args.repository, f'actions/workflows/site.yml/runs?head_sha={sha}&per_page=10')['workflow_runs']
+        if not any(
+            run.get('head_sha') == sha and run.get('head_branch') == 'main'
+            and run.get('event') == 'push' and run.get('status') == 'completed'
+            and run.get('conclusion') == 'success'
+            for run in runs
+        ):
             raise ValueError('Successful main workflow missing')
         release = complete_release_assets(args.repository, release)
         segmented = has_segmented_assets(release)
