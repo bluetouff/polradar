@@ -115,6 +115,7 @@ func (row publishedOpinionStudy) validated(notice publishedPollNotice) (opinionS
 
 	sourceID := row.ID
 	if row.DownloadID != "" || row.Number != "" {
+		row.PDFURL = canonicalOpinionNoticePDF(row.PDFURL)
 		if !row.matchesAudit(notice) || (row.ID != "" && row.ID != "notice-"+row.DownloadID) {
 			return opinionStudy{}, false
 		}
@@ -153,11 +154,24 @@ func (row publishedOpinionStudy) matchesAudit(notice publishedPollNotice) bool {
 	downloadPage := officialPollNoticeURL(notice.URL)
 	return notice.DownloadID != "" && notice.DownloadID == row.DownloadID &&
 		downloadPage != nil && pollNoticePath.MatchString(downloadPage.Path) && path.Base(downloadPage.Path) == row.DownloadID &&
-		row.URL == "https://www.commission-des-sondages.fr/medias/fichiers/open/"+row.DownloadID &&
+		(row.URL == notice.URL || row.URL == "https://www.commission-des-sondages.fr/medias/fichiers/open/"+row.DownloadID) &&
 		pollPassageNumber.MatchString(row.Number) && row.Number == notice.Number && row.Number == notice.Audit.Number &&
 		verifiedPollNoticeNumber(row.PDFURL) == row.Number && row.SHA256 == notice.Audit.SHA256 &&
 		notice.Audit.OutsideSeries && dayOK(notice.Audit.Checked) &&
 		slices.Contains(notice.Audit.EvidencePages, row.MethodPage)
+}
+
+func canonicalOpinionNoticePDF(raw string) string {
+	u := officialPollNoticeURL(raw)
+	if u == nil {
+		return ""
+	}
+	// Older editions preserved the register's /notices prefix in PDF links.
+	u.Path = strings.TrimPrefix(u.Path, "/notices")
+	if !pollNoticeFile.MatchString(u.Path) {
+		return ""
+	}
+	return u.String()
 }
 
 func (row publishedOpinionTable) validated(sourceID, noticePDF, resultPDF string, methodPage int) (opinionTable, bool) {
