@@ -76,6 +76,7 @@
     color: var(--muted);
   }
   .votes-workspace {
+    margin-block-start: 1rem;
     display: grid;
     grid-template-columns: minmax(230px, 0.3fr) minmax(0, 1fr);
     align-items: start;
