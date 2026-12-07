@@ -85,13 +85,15 @@ test('Les enquêtes à périmètre particulier gardent leurs bases, leurs pages 
   assert.equal(runoffs.filter((t) => t.questionPage === 7).length, 13);
   assert.equal(rows.find((s) => s.number === '9927').tables.length, 3);
   assert.ok(
-    rows.every((s) => {
-      const notice = coverage.find((r) => r.downloadId === s.downloadId);
-      return notice.status === 'hors_series' && notice.scenarios.length === 0;
-    }),
+    rows
+      .filter((s) => s.downloadId)
+      .every((s) => {
+        const notice = coverage.find((r) => r.downloadId === s.downloadId);
+        return notice.status === 'hors_series' && notice.scenarios.length === 0;
+      }),
   );
 
-  const [original, ...others] = raw;
+  const original = raw.find((study) => study.downloadId);
   for (const invalid of [
     { ...original, number: '99999' },
     { ...original, methodPage: 1000 },
@@ -102,7 +104,10 @@ test('Les enquêtes à périmètre particulier gardent leurs bases, leurs pages 
     },
   ]) {
     assert.throws(() =>
-      documentedSpecialStudies([invalid, ...others], coverage),
+      documentedSpecialStudies(
+        raw.map((study) => (study === original ? invalid : study)),
+        coverage,
+      ),
     );
   }
   const ordinaryPoll = polls.find((p) => p.id === 'ifop-2026-11-20-10392-p8');
@@ -150,6 +155,72 @@ test('Un résultat publié hors de la notice conserve la page de la question et 
     );
   }
 });
+test('Les rapports d’institut gardent leur empreinte et les pages physiques, avec des ancres distinctes des notices', () => {
+  const coverage = catalogueCoverage(snapshot, polls, sources, audits);
+  const raw = read('poll-special-studies');
+  const rows = documentedSpecialStudies(raw, coverage);
+  const reports = rows.filter((row) => !row.downloadId);
+  assert.equal(rows.find((row) => row.number === '10409').id, 'notice-2438');
+  assert.equal(
+    rows.find((row) => row.number === '10410'),
+    undefined,
+  );
+  const elabe = reports.find(
+    (row) => row.id === 'elabe-fonction-publique-decembre-2026',
+  );
+  const toluna = reports.find(
+    (row) => row.id === 'toluna-harris-bien-vieillir-decembre-2026',
+  );
+  assert.equal(
+    elabe.sha256,
+    '3ac0341ff52b63a5dcce3d1af62c21a669b1ecf80bf1c1746b987e1d93bfdc9a',
+  );
+  assert.equal(
+    toluna.sha256,
+    '04917b825de1d541c52ed1eec6271e23d35c02890c5c67c174ebf524d2973070',
+  );
+  assert.deepEqual(
+    elabe.tables.map((table) => table.page),
+    [6, 7, 7, 7, 7, 9],
+  );
+  assert.deepEqual(
+    elabe.tables[0].results.map((result) => result.percentage),
+    [44, 37, 19],
+  );
+  assert.equal(elabe.tables[1].results[0].percentage, 75);
+  assert.match(elabe.tables[1].base, /1 004.*métropolitaine/);
+  assert.deepEqual(
+    toluna.tables.map((table) => table.page),
+    [21, 22, 23],
+  );
+  assert.deepEqual(
+    toluna.tables.map((table) => table.results[0].percentage),
+    [62, 71, 61],
+  );
+  assert.match(toluna.tables[0].base, /1 039/);
+  for (const study of [elabe, toluna]) {
+    assert.equal(study.url, study.pdfUrl);
+    assert.ok(!('number' in study));
+  }
+  const exportRow = raw.find((row) => row.id === elabe.id);
+  for (const invalid of [
+    { ...exportRow, sha256: 'une empreinte invalide' },
+    { ...exportRow, number: '10410' },
+    { ...exportRow, downloadId: '2439' },
+    { ...exportRow, id: 'notice-2438' },
+    { ...exportRow, id: toluna.id },
+    { ...exportRow, pdfUrl: exportRow.pdfUrl + '#page=7' },
+    { ...exportRow, tables: [{ ...exportRow.tables[0], resultPage: 6 }] },
+  ]) {
+    assert.throws(() =>
+      documentedSpecialStudies(
+        raw.map((row) => (row === exportRow ? invalid : row)),
+        coverage,
+      ),
+    );
+  }
+});
+
 test('Les notices Odoxa et Elabe de décembre sont des enquêtes d’opinion avec des résultats paginés', () => {
   const coverage = catalogueCoverage(snapshot, polls, sources, audits);
   const studies = documentedSpecialStudies(
@@ -180,9 +251,11 @@ test('Les notices Odoxa et Elabe de décembre sont des enquêtes d’opinion ave
     27,
   );
   assert.ok(
-    studies.every((study) =>
-      new URL(study.pdfUrl).pathname.startsWith('/files/notices/'),
-    ),
+    studies
+      .filter((study) => study.downloadId)
+      .every((study) =>
+        new URL(study.pdfUrl).pathname.startsWith('/files/notices/'),
+      ),
   );
 });
 

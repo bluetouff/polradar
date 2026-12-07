@@ -128,17 +128,18 @@ func pollFieldworkDays(row record) (documentaryDays, bool) {
 }
 
 func (constraint pollDateConstraint) matches(row record) bool {
+	days, ok := pollFieldworkDays(row)
+	return constraint.matchesPeriod(row.str("published"), days, ok)
+}
+
+func (constraint pollDateConstraint) matchesPeriod(publication string, fieldwork documentaryDays, validFieldwork bool) bool {
 	if !dayOK(constraint.date) {
 		return false
 	}
-	if constraint.role != pollDateFieldwork && row.str("published") == constraint.date {
+	if constraint.role != pollDateFieldwork && publication == constraint.date {
 		return true
 	}
-	if constraint.role == pollDatePublication {
-		return false
-	}
-	days, ok := pollFieldworkDays(row)
-	return ok && days.contains(constraint.date)
+	return constraint.role != pollDatePublication && validFieldwork && fieldwork.contains(constraint.date)
 }
 
 func pollPeriodMatches(row record, period string, terrain bool) bool {

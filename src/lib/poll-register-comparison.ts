@@ -15,6 +15,7 @@ const instituteKey = (name: string) =>
     .replace(/fiducial$/, '');
 
 const sourceById = new Map(sources.map((source) => [source.id, source]));
+const noticeStudies = specialStudies.filter((study) => 'number' in study);
 const catalogueNumbers = new Map(
   catalogue.rows.map((row) => [row.downloadId, row.number]),
 );
@@ -94,7 +95,7 @@ export const registryComparison = {
         row.respondents === 1000 &&
         match?.sampleSize === 1062 &&
         match.registeredSample === row.respondents,
-      study: specialStudies.find(
+      study: noticeStudies.find(
         (item) =>
           row.notices.includes(item.number) &&
           instituteKey(item.institute) === instituteKey(row.institute) &&

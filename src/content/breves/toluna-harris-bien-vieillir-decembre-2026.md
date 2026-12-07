@@ -11,4 +11,4 @@ published: '2026-12-07'
 
 L’enquête a été réalisée en ligne du 20 au 23 novembre sur un échantillon de **1 039 personnes** représentatif de la population française âgée de 18 ans et plus, avec quotas et redressement. [Méthode, page 3](https://tolunacorporate.com/wp-content/uploads/2026/12/Rapport-Toluna-Harris-Observatoire-de-la-sante-Le-bien-vieillir-Vague-38-RTL-PRO-BTP.pdf#page=3)
 
-[Comparer les propositions sur la perte d’autonomie](/questions/social-handicap-et-autonomie/) · [Voir les garanties proposées dans les Ehpad](/questions/sante-ehpad-qualite/) · [Consulter le thème Santé](/themes/sante/)
+[Comparer les propositions sur la perte d’autonomie](/questions/social-handicap-et-autonomie/) · [Voir les garanties proposées dans les Ehpad](/questions/sante-ehpad-qualite/) · [Consulter le thème Santé](/themes/sante/) · [Consulter la fiche de l’enquête Toluna Harris Interactive](/sondages/enquetes/#toluna-harris-bien-vieillir-decembre-2026)

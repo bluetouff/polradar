@@ -1,5 +1,254 @@
 [
   {
+    "id": "toluna-harris-bien-vieillir-decembre-2026",
+    "sha256": "04917b825de1d541c52ed1eec6271e23d35c02890c5c67c174ebf524d2973070",
+    "category": "opinion",
+    "title": "Les Français et le bien vieillir, vague 38",
+    "institute": "Toluna Harris Interactive",
+    "commissioner": "RTL et l’Observatoire santé PRO BTP",
+    "fieldworkStart": "2026-11-20",
+    "fieldworkEnd": "2026-11-23",
+    "population": "Échantillon représentatif de 1 039 personnes âgées de 18 ans et plus dans la population française.",
+    "method": "Questionnaire en ligne. Quotas et redressement selon le sexe, l’âge, la catégorie socioprofessionnelle, la région et la taille d’agglomération.",
+    "methodPage": 3,
+    "pdfUrl": "https://tolunacorporate.com/wp-content/uploads/2026/12/Rapport-Toluna-Harris-Observatoire-de-la-sante-Le-bien-vieillir-Vague-38-RTL-PRO-BTP.pdf",
+    "scope": "Les réponses portent sur le lieu de vie idéal en cas de perte d’autonomie, sur l’hébergement des personnes âgées dépendantes et sur la place du grand âge dans la campagne présidentielle.",
+    "publication": {
+      "label": "Résultats publiés par Toluna Harris Interactive",
+      "url": "https://tolunacorporate.com/fr/les-francais-et-le-bien-vieillir-2/",
+      "date": "2026-12-04"
+    },
+    "tables": [
+      {
+        "title": "Lieu idéal où vieillir en cas de perte d’autonomie",
+        "page": 21,
+        "question": "Dans l’idéal, où les répondants souhaiteraient-ils vieillir en cas de perte d’autonomie ?",
+        "base": "Les 1 039 répondants de 18 ans et plus. Résultats redressés.",
+        "note": "La question porte sur un choix idéal dans une situation hypothétique.",
+        "results": [
+          {
+            "label": "Chez soi, avec une aide à domicile",
+            "percentage": 62
+          },
+          {
+            "label": "Dans une résidence pour seniors",
+            "percentage": 16
+          },
+          {
+            "label": "Chez un proche",
+            "percentage": 10
+          },
+          {
+            "label": "En colocation avec d’autres seniors",
+            "percentage": 8
+          },
+          {
+            "label": "Dans un Ehpad",
+            "percentage": 2
+          },
+          {
+            "label": "Autre",
+            "percentage": 2
+          }
+        ]
+      },
+      {
+        "title": "Action de l’État sur l’hébergement des personnes âgées dépendantes",
+        "page": 22,
+        "question": "Comment les répondants jugent-ils l’action de l’État sur l’hébergement des personnes âgées en situation de dépendance ?",
+        "base": "Les 1 039 répondants de 18 ans et plus. Résultats redressés.",
+        "results": [
+          {
+            "label": "Pas assez",
+            "percentage": 71
+          },
+          {
+            "label": "Ni trop ni pas assez",
+            "percentage": 23
+          },
+          {
+            "label": "Trop",
+            "percentage": 4
+          },
+          {
+            "label": "Ne se prononce pas",
+            "percentage": 2
+          }
+        ]
+      },
+      {
+        "title": "Place du grand âge dans la campagne présidentielle",
+        "page": 23,
+        "question": "Estiment-ils que le grand âge est trop, pas assez ou suffisamment abordé dans le cadre de la prochaine élection présidentielle ?",
+        "base": "Les 1 039 répondants de 18 ans et plus. Résultats redressés.",
+        "results": [
+          {
+            "label": "Pas assez",
+            "percentage": 61
+          },
+          {
+            "label": "Ni trop ni pas assez",
+            "percentage": 32
+          },
+          {
+            "label": "Trop",
+            "percentage": 6
+          },
+          {
+            "label": "Ne se prononce pas",
+            "percentage": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "elabe-fonction-publique-decembre-2026",
+    "sha256": "3ac0341ff52b63a5dcce3d1af62c21a669b1ecf80bf1c1746b987e1d93bfdc9a",
+    "category": "opinion",
+    "title": "Les Français et la fonction publique",
+    "institute": "Elabe",
+    "commissioner": "Les Échos",
+    "fieldworkStart": "2026-12-01",
+    "fieldworkEnd": "2026-12-02",
+    "population": "Échantillon représentatif de 1 004 résidents de France métropolitaine âgés de 18 ans et plus.",
+    "method": "Questionnaire en ligne. Quotas selon le sexe, l’âge, la profession, la région et la catégorie d’agglomération.",
+    "methodPage": 2,
+    "pdfUrl": "https://elabe.fr/fichier-pdf/13440-les-francais-et-la-fonction-publique.pdf",
+    "scope": "Les effectifs nationaux souhaités à cinq ans, les réponses par secteur et les préférences de rémunération proviennent de questions distinctes.",
+    "publication": {
+      "label": "Résultats publiés par Elabe",
+      "url": "https://elabe.fr/fonction-publique-2026/",
+      "date": "2026-12-03"
+    },
+    "tables": [
+      {
+        "title": "Effectifs nationaux de la fonction publique à cinq ans",
+        "page": 6,
+        "question": "Quelle évolution du nombre total de fonctionnaires en France paraît préférable pour les cinq prochaines années ?",
+        "base": "Les 1 004 répondants, âgés de 18 ans et plus, résidant en France métropolitaine.",
+        "results": [
+          {
+            "label": "Maintenir les effectifs au niveau actuel",
+            "percentage": 44
+          },
+          {
+            "label": "Diminuer les effectifs",
+            "percentage": 37
+          },
+          {
+            "label": "Augmenter les effectifs",
+            "percentage": 19
+          }
+        ]
+      },
+      {
+        "title": "Effectifs de la fonction publique dans la santé",
+        "page": 7,
+        "question": "Faut-il augmenter, maintenir ou diminuer le nombre de postes de fonctionnaires dans la santé ?",
+        "base": "Les 1 004 répondants, âgés de 18 ans et plus, résidant en France métropolitaine.",
+        "note": "Les répondants se prononcent séparément sur chaque secteur.",
+        "results": [
+          {
+            "label": "Augmenter les postes",
+            "percentage": 75
+          },
+          {
+            "label": "Maintenir les postes",
+            "percentage": 20
+          },
+          {
+            "label": "Diminuer les postes",
+            "percentage": 5
+          }
+        ]
+      },
+      {
+        "title": "Effectifs de la fonction publique dans l’éducation",
+        "page": 7,
+        "question": "Faut-il augmenter, maintenir ou diminuer le nombre de postes de fonctionnaires dans l’éducation ?",
+        "base": "Les 1 004 répondants, âgés de 18 ans et plus, résidant en France métropolitaine.",
+        "note": "Les répondants se prononcent séparément sur chaque secteur.",
+        "results": [
+          {
+            "label": "Augmenter les postes",
+            "percentage": 64
+          },
+          {
+            "label": "Maintenir les postes",
+            "percentage": 29
+          },
+          {
+            "label": "Diminuer les postes",
+            "percentage": 7
+          }
+        ]
+      },
+      {
+        "title": "Effectifs de la fonction publique dans la justice",
+        "page": 7,
+        "question": "Faut-il augmenter, maintenir ou diminuer le nombre de postes de fonctionnaires dans la justice ?",
+        "base": "Les 1 004 répondants, âgés de 18 ans et plus, résidant en France métropolitaine.",
+        "note": "Les répondants se prononcent séparément sur chaque secteur.",
+        "results": [
+          {
+            "label": "Augmenter les postes",
+            "percentage": 62
+          },
+          {
+            "label": "Maintenir les postes",
+            "percentage": 29
+          },
+          {
+            "label": "Diminuer les postes",
+            "percentage": 9
+          }
+        ]
+      },
+      {
+        "title": "Effectifs de la fonction publique dans la sécurité intérieure",
+        "page": 7,
+        "question": "Faut-il augmenter, maintenir ou diminuer le nombre de postes de fonctionnaires dans la sécurité intérieure (police, gendarmerie) ?",
+        "base": "Les 1 004 répondants, âgés de 18 ans et plus, résidant en France métropolitaine.",
+        "note": "Les répondants se prononcent séparément sur chaque secteur.",
+        "results": [
+          {
+            "label": "Augmenter les postes",
+            "percentage": 57
+          },
+          {
+            "label": "Maintenir les postes",
+            "percentage": 34
+          },
+          {
+            "label": "Diminuer les postes",
+            "percentage": 9
+          }
+        ]
+      },
+      {
+        "title": "Rémunération des fonctionnaires",
+        "page": 9,
+        "question": "Quelle orientation paraît préférable pour la rémunération des fonctionnaires ?",
+        "base": "Les 1 004 répondants, âgés de 18 ans et plus, résidant en France métropolitaine.",
+        "results": [
+          {
+            "label": "Accroître la part liée au mérite, à l’implication ou aux résultats",
+            "percentage": 61
+          },
+          {
+            "label": "Conserver un traitement calculé selon un point d’indice, assorti d’une part de primes",
+            "percentage": 37
+          },
+          {
+            "label": "Sans réponse",
+            "percentage": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
     "downloadId": "2438",
     "number": "10409",
     "category": "opinion",

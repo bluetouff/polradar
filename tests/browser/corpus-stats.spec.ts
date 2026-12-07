@@ -184,7 +184,11 @@ test('les pages et les jeux de données reprennent les chiffres de la même rév
     (notice: { status: string }) => notice.status === 'hors_series',
   ).length;
   expect(quality.polls.catalogue.byStatus.hors_series).toBe(otherStudies);
-  expect(publications.specialStudies).toHaveLength(otherStudies);
+  expect(
+    publications.specialStudies.filter(
+      (study: { downloadId?: string }) => study.downloadId,
+    ),
+  ).toHaveLength(otherStudies);
   expect(quality.parliament.acts).toBe(register.actes.length);
   const archive = quality.parliament.byPeriod as {
     institution: string;
