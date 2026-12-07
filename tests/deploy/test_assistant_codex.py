@@ -37,6 +37,13 @@ def answer(status, *facts):
 
 
 class AssistantBenchmark(unittest.TestCase):
+    def setUp(self):
+        network = patch.dict(BENCH["rpc"].__globals__, {
+            "fetch": Mock(side_effect=AssertionError("Le banc unitaire doit utiliser une réponse simulée.")),
+        })
+        network.start()
+        self.addCleanup(network.stop)
+
     def test_edition_checks_both_revisions(self):
         check = BENCH["check_edition"]
         edition = {"revisionDuSite": REVISIONS[0], "revisionDuService": REVISIONS[1]}
@@ -55,6 +62,42 @@ class AssistantBenchmark(unittest.TestCase):
             report = evaluate(CASES["vote-cyber"], "test", {}, BENCH["PUBLIC"], REVISIONS)
         self.assertEqual(report["motif_execution"], "edition_changee")
         self.assertNotIn("citations_sans_reference", report)
+
+    def test_revision_error_reaches_the_benchmark_before_model_launch(self):
+        def wire_error(code):
+            return {"result": {"isError": True, "_meta": {"polradar.fr/erreur": {"code": code}}}}
+
+        rpc = BENCH["rpc"]
+        case = {"id": "test-version", "question": "Combien de jours ce dispositif prévoit-il ?",
+                "faits": [["3 mois"]]}
+        with patch.dict(rpc.__globals__, {"fetch": Mock(return_value=wire_error("revision_changee"))}) as patched:
+            with patch.object(subprocess, "run", side_effect=AssertionError("le modèle ne doit pas démarrer")):
+                report = BENCH["evaluate"](case, "test", {}, BENCH["PUBLIC"], REVISIONS)
+            self.assertEqual(patched["fetch"].call_count, 1)
+            self.assertEqual(report["motif_execution"], "edition_changee")
+            probe = BENCH["direct_probe"](case, BENCH["PUBLIC"], REVISIONS)
+            self.assertEqual(probe, {"appel": "edition_changee"})
+            patched["fetch"].return_value = wire_error("parametre_invalide")
+            self.assertEqual(BENCH["direct_probe"](case, BENCH["PUBLIC"], REVISIONS),
+                             {"appel": "sonde_indisponible"})
+            patched["fetch"].return_value = wire_error("curseur_invalide")
+            self.assertEqual(BENCH["direct_probe"](case, BENCH["PUBLIC"], REVISIONS),
+                             {"appel": "sonde_indisponible"})
+
+    def test_version_refusal_in_model_trace_cancels_the_turn_without_an_envelope(self):
+        read = BENCH["read_turn"]
+        trace = {"type": "item.completed", "item": {
+            "type": "mcp_tool_call", "server": BENCH["SERVER"],
+            "tool": "polradar_answer", "arguments": {}, "status": "failed",
+            "result": {"is_error": True, "_meta": {"polradar.fr/erreur": {"code": "revision_changee"}}},
+        }}
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "trace.jsonl"
+            path.write_text(json.dumps(trace) + "\n")
+            with self.assertRaises(BENCH["TurnFailure"]) as error:
+                read(path)
+        self.assertEqual(error.exception.reason, "edition_changee")
+        self.assertIsNone(error.exception.calls[0]["envelope"])
 
     def test_exact_vote_minutes_are_accepted_but_amendment_text_is_not(self):
         case = CASES["amendement-eu-total"]
@@ -378,6 +421,11 @@ class AssistantBenchmark(unittest.TestCase):
 
     def test_execution_errors_are_reported_without_trace_content(self):
         case = CASES["inflation-unite"]
+        transport = patch.dict(BENCH["turn"].__globals__, {
+            "rpc": Mock(side_effect=ValueError("Réponse initiale indisponible dans la fixture.")),
+        })
+        transport.start()
+        self.addCleanup(transport.stop)
         for failure, reason in (
             (subprocess.TimeoutExpired(["private-command"], 55), "delai_client"),
             (OSError("private-path"), "lancement_client"),
@@ -395,6 +443,11 @@ class AssistantBenchmark(unittest.TestCase):
 
     def test_execution_diagnostics_cover_incomplete_and_invalid_responses(self):
         case = CASES["inflation-unite"]
+        transport = patch.dict(BENCH["turn"].__globals__, {
+            "rpc": Mock(side_effect=ValueError("Réponse initiale indisponible dans la fixture.")),
+        })
+        transport.start()
+        self.addCleanup(transport.stop)
         for trace, reason in (
             (b'{"type":"turn.started"}', "trace_incomplete"),
             (b'[]', "trace_invalide"),

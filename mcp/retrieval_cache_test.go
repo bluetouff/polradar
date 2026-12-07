@@ -346,10 +346,21 @@ func TestRetrievalRotationBoundsIndexesAndCursor(t *testing.T) {
 				Result struct {
 					IsError           bool
 					StructuredContent json.RawMessage
+					Meta              map[string]toolFailureMetadata `json:"_meta"`
 				}
 			}
 			if mcp.Code != http.StatusOK || json.Unmarshal(mcp.Body.Bytes(), &rpc) != nil || !rpc.Result.IsError || len(rpc.Result.StructuredContent) != 0 {
 				t.Fatalf("ancien curseur MCP présenté comme un résultat : %d %s", mcp.Code, mcp.Body.String())
+			}
+			failure := rpc.Result.Meta["polradar.fr/erreur"]
+			if failure.Code != "revision_changee" || failure.Action != "reprendre_recherche" || failure.Revision != reply.Commit {
+				t.Fatalf("Indication de reprise incohérente avec l’édition active : %+v", failure)
+			}
+			args.ExpectedRevision, args.Offset = failure.Revision, 0
+			restarted := runTool(h, answerTool, args)
+			if restarted.Code != http.StatusOK || strings.Contains(restarted.Body.String(), `"isError":true`) ||
+				!strings.Contains(restarted.Body.String(), "https://example.org/"+name+"#section") {
+				t.Fatalf("Échec de reprise à la première page : %d %s", restarted.Code, restarted.Body.String())
 			}
 		}
 		previous = s.current
