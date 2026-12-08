@@ -462,9 +462,99 @@
   background: #e1eeef;
   color: #154d55;
 }
-.radar-delta-mark[data-direction='0'] {
+.radar-delta-mark[data-subdued] {
+  color: #536568;
+  background: #edf0ef;
+  font-weight: 550;
+}
+.radar-reference-tag {
+  display: inline-block;
+  margin-inline-start: 0.3rem;
   color: var(--radar-muted);
-  background: transparent;
+  font-size: 0.85em;
+  font-weight: 650;
+}
+.radar-reference-list,
+.radar-recent-surveys {
+  margin-block: 0.85rem;
+}
+.radar-reference-list p {
+  margin-block: 0 0.35rem;
+}
+.radar-reference-list ul,
+.radar-recent-surveys ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.radar-reference-list ul {
+  gap: 0.35rem;
+}
+.radar-reference-list a {
+  display: inline-block;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--radar-hairline);
+  border-radius: 0.35rem;
+  background: var(--radar-tint);
+}
+.radar-section:has([data-radar-panels][data-enhanced]) .radar-pair-fallback,
+.radar-legacy-pair:not(:target) {
+  display: none;
+}
+.radar-legacy-pair:target {
+  display: inline-block;
+  scroll-margin-top: 1rem;
+}
+.radar-duel-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: start;
+}
+.radar-duel-table caption {
+  padding-block: 0.4rem;
+  text-align: start;
+  color: var(--radar-muted);
+}
+.radar-duel-table :is(th, td) {
+  padding: clamp(0.35rem, 1.6vw, 0.75rem);
+  text-align: start;
+  vertical-align: top;
+}
+.radar-duel-table thead th:first-child {
+  width: 44%;
+}
+.radar-duel-table thead {
+  background: var(--radar-tint);
+}
+.radar-duel-score {
+  white-space: nowrap;
+}
+.radar-duel-scores,
+.radar-duel-details ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.radar-duel-scores li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 0.45rem;
+}
+.radar-duel-details td {
+  padding-block-start: 0;
+  border-block-end: 1px solid var(--radar-hairline);
+}
+.radar-duel-details ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.75rem;
+  color: var(--radar-muted);
+  font-size: 0.875rem;
 }
 .radar-time-axis {
   display: block;

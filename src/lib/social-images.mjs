@@ -1170,9 +1170,10 @@ const socialBySpecificity = [...socialImages].sort(
 );
 export function socialImageFor(pathname) {
   const path = pathname.endsWith('/') ? pathname : `${pathname}/`;
+  const socialPath = path.startsWith('/radar/enquetes/') ? '/sondages/' : path;
   const image =
     briefIllustrationFor(path) ??
-    socialBySpecificity.find((image) => path.startsWith(image.path));
+    socialBySpecificity.find((image) => socialPath.startsWith(image.path));
   if (!image) throw Error('Image de partage par défaut absente');
   return image;
 }

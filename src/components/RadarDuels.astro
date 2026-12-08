@@ -1,0 +1,106 @@
+---
+import type { comparisonSurveys } from '../lib/radar/data';
+import { evidenceFor } from '../lib/radar/data';
+import { percent, reading } from '../lib/radar/graphics.mjs';
+import { formatDate } from '../lib/data';
+
+interface Props {
+  duels: (typeof comparisonSurveys)[number]['duels'];
+}
+const { duels } = Astro.props;
+const common =
+  duels.length > 1
+    ? duels[0].rows.find(({ id }) =>
+        duels.every(({ rows }) => rows.some((row) => row.id === id)),
+      )
+    : undefined;
+const score = (row: Props['duels'][number]['rows'][number]) =>
+  reading(row.percentage, 'non-publie', row.below ?? null);
+---
+
+{duels.length > 0 && (
+  <section class="radar-section" id="duels" aria-labelledby="titre-duels">
+    <h2 id="titre-duels">Duels de second tour</h2>
+    <table class="radar-duel-table" data-common={Boolean(common) || undefined}>
+      <caption>
+        Intentions exprimées · Terrain terminé le{' '}
+        {formatDate(evidenceFor(duels[0].id).end)}
+      </caption>
+      <thead>
+        <tr>
+          {common ? (
+            <>
+              <th scope="col">Adversaire</th>
+              <th scope="col">{common.name}</th>
+              <th scope="col">Score adverse</th>
+            </>
+          ) : (
+            <>
+              <th scope="col">Duel</th>
+              <th scope="col">Scores</th>
+            </>
+          )}
+        </tr>
+      </thead>
+      {duels.map(({ id, rows, title, noIntention, usefulSample }) => {
+        const evidence = evidenceFor(id);
+        const commonRow = rows.find((row) => row.id === common?.id);
+        const opponent = rows.find((row) => row.id !== common?.id);
+        return (
+          <tbody>
+            <tr class="radar-duel-reading">
+              {commonRow && opponent ? (
+                <>
+                  <th scope="rowgroup">{opponent.name}</th>
+                  <td>
+                    <strong class="radar-duel-score">{score(commonRow)}</strong>
+                  </td>
+                  <td>
+                    <strong class="radar-duel-score">{score(opponent)}</strong>
+                  </td>
+                </>
+              ) : (
+                <>
+                  <th scope="rowgroup">
+                    {title.replace(/^Second tour · /, '')}
+                  </th>
+                  <td>
+                    <ul class="radar-duel-scores">
+                      {rows.map((row) => (
+                        <li>
+                          <span>{row.name}</span> <strong>{score(row)}</strong>
+                        </li>
+                      ))}
+                    </ul>
+                  </td>
+                </>
+              )}
+            </tr>
+            <tr class="radar-duel-details">
+              <td colspan={common ? 3 : 2}>
+                <ul role="list">
+                  <li>
+                    {usefulSample === null
+                      ? 'Effectif utile inconnu'
+                      : `${usefulSample.toLocaleString('fr-FR')} exprimés`}
+                  </li>
+                  {noIntention !== null && (
+                    <li>{percent(noIntention)} sans intention exprimée</li>
+                  )}
+                  <li>
+                    <a href={evidence.result.url} rel="noreferrer">
+                      Résultats, p. {evidence.result.page}
+                    </a>
+                  </li>
+                  <li>
+                    <a href={evidence.url}>Détail du duel</a>
+                  </li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        );
+      })}
+    </table>
+  </section>
+)}

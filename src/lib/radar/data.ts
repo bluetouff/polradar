@@ -39,6 +39,7 @@ import {
   shiftDay,
   temporalRelation,
 } from './time.mjs';
+import { presentSurveys, selectFeaturedPair } from './presentation.mjs';
 import { editionChanges } from './changes.mjs';
 import { archiveData, archiveRegister, radarHistory } from './history.mjs';
 
@@ -136,14 +137,16 @@ const pairs = scenarioPairs(
   asOf,
   methodologyReviewedThrough,
 );
-export const displayedPairs = [...pairs].sort((a, b) =>
-  b.end.localeCompare(a.end),
+export const comparisonSurveys = presentSurveys(
+  observations,
+  pairs,
+  reviewedProtocols,
+  methodologyReviewedThrough,
 );
-const firstComparable = displayedPairs.findIndex(
-  ({ results }) => results.filter(({ delta }) => delta !== null).length >= 2,
+export const featuredPair = selectFeaturedPair(
+  comparisonSurveys.flatMap(({ firstRoundPairs }) => firstRoundPairs),
+  asOf,
 );
-if (firstComparable > 0)
-  displayedPairs.unshift(...displayedPairs.splice(firstComparable, 1));
 const transitions = pairedTransitions(pairs, asOf);
 const byNewest = <T extends { date: string; id: string }>(a: T, b: T) =>
   b.date.localeCompare(a.date) || a.id.localeCompare(b.id);
