@@ -100,6 +100,7 @@ test('les instituts et les références distinctes des résultats sont accessibl
       page.locator('#poll-bars .poll-bar-row').first(),
     ).toBeVisible();
   }
+  await page.goto('/sondages/#enquete=odoxa-2026-10-14-philippe');
   await expect(page.locator('#poll-method')).toContainText('12 005 personnes');
   await expect(
     page
