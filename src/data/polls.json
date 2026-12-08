@@ -41554,5 +41554,466 @@
     },
     "resultSource": "cevipof-ipsos-enef-vague-4-decembre-2026",
     "resultPage": 44
+  },
+  {
+    "id": "odoxa-2026-12-02-philippe-lisnard",
+    "institute": "Odoxa",
+    "commissioner": "Public Sénat, la Presse Régionale et Le Nouvel Obs",
+    "published": "2026-12-08",
+    "fieldworkStart": "2026-12-02",
+    "fieldworkEnd": "2026-12-03",
+    "sampleSize": 1302,
+    "registeredSample": 1202,
+    "usefulSample": 929,
+    "round": "premier",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "surveyId": "odoxa-2026-12-02",
+    "question": {
+      "status": "verifiee",
+      "wording": "Si le premier tour de l’élection présidentielle avait lieu dimanche prochain, pour laquelle des personnalités politiques suivantes y aurait-il le plus de chances que vous votiez ?",
+      "base": "Inscrits sur les listes électorales comptant aller voter et ayant exprimé une intention de vote au tour concerné.",
+      "sourceId": "odoxa-2026-12-08-rapport",
+      "page": 12,
+      "checked": "2026-12-08"
+    },
+    "population": "Français de 18 ans et plus, dont 1 202 inscrits sur les listes électorales.",
+    "method": "Enquête en ligne. Quotas par sexe, âge et profession après stratification par région et catégorie d’agglomération.",
+    "noticePage": 12,
+    "noticeRole": "rapport",
+    "noIntention": 18,
+    "noIntentionNote": "Part sans intention exprimée affichée sur la page du scénario, selon le périmètre d’Odoxa.",
+    "margin": {
+      "min": 1.4,
+      "max": 3.3,
+      "confidence": 95
+    },
+    "scenario": "Premier tour · Philippe et Lisnard",
+    "noticeSource": "odoxa-2026-12-08-rapport",
+    "results": [
+      {
+        "id": "arthaud",
+        "name": "Nathalie Arthaud",
+        "percentage": 0.5
+      },
+      {
+        "id": "roussel",
+        "name": "Fabien Roussel",
+        "percentage": 1
+      },
+      {
+        "id": "melenchon",
+        "name": "Jean-Luc Mélenchon",
+        "percentage": 19.5
+      },
+      {
+        "id": "tondelier",
+        "name": "Marine Tondelier",
+        "percentage": 2
+      },
+      {
+        "id": "glucksmann",
+        "name": "Raphaël Glucksmann",
+        "percentage": 11.5
+      },
+      {
+        "id": "philippe",
+        "name": "Édouard Philippe",
+        "percentage": 9
+      },
+      {
+        "id": "lisnard",
+        "name": "David Lisnard",
+        "percentage": 17.5
+      },
+      {
+        "id": "dupont-aignan",
+        "name": "Nicolas Dupont-Aignan",
+        "percentage": 2
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 30.5
+      },
+      {
+        "id": "zemmour",
+        "name": "Éric Zemmour",
+        "percentage": 3.5
+      },
+      {
+        "id": "riner",
+        "name": "Teddy Riner",
+        "percentage": 3
+      }
+    ],
+    "uncertainty": "Le rapport présente une plage de ±1,4 à ±3,3 points pour les intentions de vote selon le score. Les bases utiles diffèrent selon le scénario."
+  },
+  {
+    "id": "odoxa-2026-12-02-philippe",
+    "institute": "Odoxa",
+    "commissioner": "Public Sénat, la Presse Régionale et Le Nouvel Obs",
+    "published": "2026-12-08",
+    "fieldworkStart": "2026-12-02",
+    "fieldworkEnd": "2026-12-03",
+    "sampleSize": 1302,
+    "registeredSample": 1202,
+    "usefulSample": 881,
+    "round": "premier",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "surveyId": "odoxa-2026-12-02",
+    "question": {
+      "status": "verifiee",
+      "wording": "Si le premier tour de l’élection présidentielle avait lieu dimanche prochain, pour laquelle des personnalités politiques suivantes y aurait-il le plus de chances que vous votiez ?",
+      "base": "Inscrits sur les listes électorales comptant aller voter et ayant exprimé une intention de vote au tour concerné.",
+      "sourceId": "odoxa-2026-12-08-rapport",
+      "page": 16,
+      "checked": "2026-12-08"
+    },
+    "population": "Français de 18 ans et plus, dont 1 202 inscrits sur les listes électorales.",
+    "method": "Enquête en ligne. Quotas par sexe, âge et profession après stratification par région et catégorie d’agglomération.",
+    "noticePage": 16,
+    "noticeRole": "rapport",
+    "noIntention": 22,
+    "noIntentionNote": "Part sans intention exprimée affichée sur la page du scénario, selon le périmètre d’Odoxa.",
+    "margin": {
+      "min": 1.4,
+      "max": 3.3,
+      "confidence": 95
+    },
+    "scenario": "Premier tour · Philippe sans Lisnard",
+    "noticeSource": "odoxa-2026-12-08-rapport",
+    "results": [
+      {
+        "id": "arthaud",
+        "name": "Nathalie Arthaud",
+        "percentage": 1
+      },
+      {
+        "id": "roussel",
+        "name": "Fabien Roussel",
+        "percentage": 1
+      },
+      {
+        "id": "melenchon",
+        "name": "Jean-Luc Mélenchon",
+        "percentage": 21
+      },
+      {
+        "id": "tondelier",
+        "name": "Marine Tondelier",
+        "percentage": 1.5
+      },
+      {
+        "id": "glucksmann",
+        "name": "Raphaël Glucksmann",
+        "percentage": 13
+      },
+      {
+        "id": "philippe",
+        "name": "Édouard Philippe",
+        "percentage": 15.5
+      },
+      {
+        "id": "dupont-aignan",
+        "name": "Nicolas Dupont-Aignan",
+        "percentage": 2
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 37
+      },
+      {
+        "id": "zemmour",
+        "name": "Éric Zemmour",
+        "percentage": 5
+      },
+      {
+        "id": "riner",
+        "name": "Teddy Riner",
+        "percentage": 3
+      }
+    ],
+    "uncertainty": "Le rapport présente une plage de ±1,4 à ±3,3 points pour les intentions de vote selon le score. Les bases utiles diffèrent selon le scénario."
+  },
+  {
+    "id": "odoxa-2026-12-02-lisnard",
+    "institute": "Odoxa",
+    "commissioner": "Public Sénat, la Presse Régionale et Le Nouvel Obs",
+    "published": "2026-12-08",
+    "fieldworkStart": "2026-12-02",
+    "fieldworkEnd": "2026-12-03",
+    "sampleSize": 1302,
+    "registeredSample": 1202,
+    "usefulSample": 889,
+    "round": "premier",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "surveyId": "odoxa-2026-12-02",
+    "question": {
+      "status": "verifiee",
+      "wording": "Si le premier tour de l’élection présidentielle avait lieu dimanche prochain, pour laquelle des personnalités politiques suivantes y aurait-il le plus de chances que vous votiez ?",
+      "base": "Inscrits sur les listes électorales comptant aller voter et ayant exprimé une intention de vote au tour concerné.",
+      "sourceId": "odoxa-2026-12-08-rapport",
+      "page": 18,
+      "checked": "2026-12-08"
+    },
+    "population": "Français de 18 ans et plus, dont 1 202 inscrits sur les listes électorales.",
+    "method": "Enquête en ligne. Quotas par sexe, âge et profession après stratification par région et catégorie d’agglomération.",
+    "noticePage": 18,
+    "noticeRole": "rapport",
+    "noIntention": 22,
+    "noIntentionNote": "Part sans intention exprimée affichée sur la page du scénario, selon le périmètre d’Odoxa.",
+    "margin": {
+      "min": 1.4,
+      "max": 3.3,
+      "confidence": 95
+    },
+    "scenario": "Premier tour · Lisnard sans Philippe",
+    "noticeSource": "odoxa-2026-12-08-rapport",
+    "results": [
+      {
+        "id": "arthaud",
+        "name": "Nathalie Arthaud",
+        "percentage": 1
+      },
+      {
+        "id": "roussel",
+        "name": "Fabien Roussel",
+        "percentage": 1
+      },
+      {
+        "id": "melenchon",
+        "name": "Jean-Luc Mélenchon",
+        "percentage": 21
+      },
+      {
+        "id": "tondelier",
+        "name": "Marine Tondelier",
+        "percentage": 1.5
+      },
+      {
+        "id": "glucksmann",
+        "name": "Raphaël Glucksmann",
+        "percentage": 14
+      },
+      {
+        "id": "lisnard",
+        "name": "David Lisnard",
+        "percentage": 20
+      },
+      {
+        "id": "dupont-aignan",
+        "name": "Nicolas Dupont-Aignan",
+        "percentage": 2
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 31.5
+      },
+      {
+        "id": "zemmour",
+        "name": "Éric Zemmour",
+        "percentage": 4.5
+      },
+      {
+        "id": "riner",
+        "name": "Teddy Riner",
+        "percentage": 3.5
+      }
+    ],
+    "uncertainty": "Le rapport présente une plage de ±1,4 à ±3,3 points pour les intentions de vote selon le score. Les bases utiles diffèrent selon le scénario."
+  },
+  {
+    "id": "odoxa-2026-12-02-duel-melenchon",
+    "institute": "Odoxa",
+    "commissioner": "Public Sénat, la Presse Régionale et Le Nouvel Obs",
+    "published": "2026-12-08",
+    "fieldworkStart": "2026-12-02",
+    "fieldworkEnd": "2026-12-03",
+    "sampleSize": 1302,
+    "registeredSample": 1202,
+    "usefulSample": 770,
+    "round": "second",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "surveyId": "odoxa-2026-12-02",
+    "question": {
+      "status": "verifiee",
+      "wording": "Si le second tour de l’élection présidentielle avait lieu dimanche prochain, pour laquelle des personnalités politiques suivantes y aurait-il le plus de chances que vous votiez ?",
+      "base": "Inscrits sur les listes électorales comptant aller voter et ayant exprimé une intention de vote au tour concerné.",
+      "sourceId": "odoxa-2026-12-08-rapport",
+      "page": 21,
+      "checked": "2026-12-08"
+    },
+    "population": "Français de 18 ans et plus, dont 1 202 inscrits sur les listes électorales.",
+    "method": "Enquête en ligne. Quotas par sexe, âge et profession après stratification par région et catégorie d’agglomération.",
+    "noticePage": 21,
+    "noticeRole": "rapport",
+    "noIntention": 31,
+    "noIntentionNote": "Part sans intention exprimée affichée sur la page du scénario, selon le périmètre d’Odoxa.",
+    "margin": {
+      "min": 1.4,
+      "max": 3.3,
+      "confidence": 95
+    },
+    "scenario": "Second tour · Mélenchon et Le Pen",
+    "noticeSource": "odoxa-2026-12-08-rapport",
+    "results": [
+      {
+        "id": "melenchon",
+        "name": "Jean-Luc Mélenchon",
+        "percentage": 36
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 64
+      }
+    ],
+    "uncertainty": "Le rapport présente une plage de ±1,4 à ±3,3 points pour les intentions de vote selon le score. Les bases utiles diffèrent selon le scénario."
+  },
+  {
+    "id": "odoxa-2026-12-02-duel-lisnard",
+    "institute": "Odoxa",
+    "commissioner": "Public Sénat, la Presse Régionale et Le Nouvel Obs",
+    "published": "2026-12-08",
+    "fieldworkStart": "2026-12-02",
+    "fieldworkEnd": "2026-12-03",
+    "sampleSize": 1302,
+    "registeredSample": 1202,
+    "usefulSample": 774,
+    "round": "second",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "surveyId": "odoxa-2026-12-02",
+    "question": {
+      "status": "verifiee",
+      "wording": "Si le second tour de l’élection présidentielle avait lieu dimanche prochain, pour laquelle des personnalités politiques suivantes y aurait-il le plus de chances que vous votiez ?",
+      "base": "Inscrits sur les listes électorales comptant aller voter et ayant exprimé une intention de vote au tour concerné.",
+      "sourceId": "odoxa-2026-12-08-rapport",
+      "page": 22,
+      "checked": "2026-12-08"
+    },
+    "population": "Français de 18 ans et plus, dont 1 202 inscrits sur les listes électorales.",
+    "method": "Enquête en ligne. Quotas par sexe, âge et profession après stratification par région et catégorie d’agglomération.",
+    "noticePage": 22,
+    "noticeRole": "rapport",
+    "noIntention": 34,
+    "noIntentionNote": "Part sans intention exprimée affichée sur la page du scénario, selon le périmètre d’Odoxa.",
+    "margin": {
+      "min": 1.4,
+      "max": 3.3,
+      "confidence": 95
+    },
+    "scenario": "Second tour · Lisnard et Le Pen",
+    "noticeSource": "odoxa-2026-12-08-rapport",
+    "results": [
+      {
+        "id": "lisnard",
+        "name": "David Lisnard",
+        "percentage": 53
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 47
+      }
+    ],
+    "uncertainty": "Le rapport présente une plage de ±1,4 à ±3,3 points pour les intentions de vote selon le score. Les bases utiles diffèrent selon le scénario."
+  },
+  {
+    "id": "odoxa-2026-12-02-duel-philippe",
+    "institute": "Odoxa",
+    "commissioner": "Public Sénat, la Presse Régionale et Le Nouvel Obs",
+    "published": "2026-12-08",
+    "fieldworkStart": "2026-12-02",
+    "fieldworkEnd": "2026-12-03",
+    "sampleSize": 1302,
+    "registeredSample": 1202,
+    "usefulSample": 841,
+    "round": "second",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "surveyId": "odoxa-2026-12-02",
+    "question": {
+      "status": "verifiee",
+      "wording": "Si le second tour de l’élection présidentielle avait lieu dimanche prochain, pour laquelle des personnalités politiques suivantes y aurait-il le plus de chances que vous votiez ?",
+      "base": "Inscrits sur les listes électorales comptant aller voter et ayant exprimé une intention de vote au tour concerné.",
+      "sourceId": "odoxa-2026-12-08-rapport",
+      "page": 24,
+      "checked": "2026-12-08"
+    },
+    "population": "Français de 18 ans et plus, dont 1 202 inscrits sur les listes électorales.",
+    "method": "Enquête en ligne. Quotas par sexe, âge et profession après stratification par région et catégorie d’agglomération.",
+    "noticePage": 24,
+    "noticeRole": "rapport",
+    "noIntention": 27,
+    "noIntentionNote": "Part sans intention exprimée affichée sur la page du scénario, selon le périmètre d’Odoxa.",
+    "margin": {
+      "min": 1.4,
+      "max": 3.3,
+      "confidence": 95
+    },
+    "scenario": "Second tour · Philippe et Le Pen",
+    "noticeSource": "odoxa-2026-12-08-rapport",
+    "results": [
+      {
+        "id": "philippe",
+        "name": "Édouard Philippe",
+        "percentage": 46.5
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 53.5
+      }
+    ],
+    "uncertainty": "Le rapport présente une plage de ±1,4 à ±3,3 points pour les intentions de vote selon le score. Les bases utiles diffèrent selon le scénario."
+  },
+  {
+    "id": "odoxa-2026-12-02-duel-glucksmann",
+    "institute": "Odoxa",
+    "commissioner": "Public Sénat, la Presse Régionale et Le Nouvel Obs",
+    "published": "2026-12-08",
+    "fieldworkStart": "2026-12-02",
+    "fieldworkEnd": "2026-12-03",
+    "sampleSize": 1302,
+    "registeredSample": 1202,
+    "usefulSample": 868,
+    "round": "second",
+    "questionKey": "intention-vote-presidentielle-2027",
+    "surveyId": "odoxa-2026-12-02",
+    "question": {
+      "status": "verifiee",
+      "wording": "Si le second tour de l’élection présidentielle avait lieu dimanche prochain, pour laquelle des personnalités politiques suivantes y aurait-il le plus de chances que vous votiez ?",
+      "base": "Inscrits sur les listes électorales comptant aller voter et ayant exprimé une intention de vote au tour concerné.",
+      "sourceId": "odoxa-2026-12-08-rapport",
+      "page": 25,
+      "checked": "2026-12-08"
+    },
+    "population": "Français de 18 ans et plus, dont 1 202 inscrits sur les listes électorales.",
+    "method": "Enquête en ligne. Quotas par sexe, âge et profession après stratification par région et catégorie d’agglomération.",
+    "noticePage": 25,
+    "noticeRole": "rapport",
+    "noIntention": 25,
+    "noIntentionNote": "Part sans intention exprimée affichée sur la page du scénario, selon le périmètre d’Odoxa.",
+    "margin": {
+      "min": 1.4,
+      "max": 3.3,
+      "confidence": 95
+    },
+    "scenario": "Second tour · Glucksmann et Le Pen",
+    "noticeSource": "odoxa-2026-12-08-rapport",
+    "results": [
+      {
+        "id": "glucksmann",
+        "name": "Raphaël Glucksmann",
+        "percentage": 46
+      },
+      {
+        "id": "lepen",
+        "name": "Marine Le Pen",
+        "percentage": 54
+      }
+    ],
+    "uncertainty": "Le rapport présente une plage de ±1,4 à ±3,3 points pour les intentions de vote selon le score. Les bases utiles diffèrent selon le scénario."
   }
 ]

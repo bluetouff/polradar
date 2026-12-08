@@ -16835,9 +16835,9 @@
     "parentId": "zemmour-fiscalite-activite",
     "candidate": "zemmour",
     "theme": "fiscalite",
-    "revision": 2,
+    "revision": 3,
     "title": "Supprimer les droits de succession",
-    "description": "Les priorités officielles de la campagne d’Éric Zemmour annoncent la fin des droits de succession sans préciser les transmissions concernées. Dans son entretien du 15 novembre 2026 au JDD, le candidat évoque les successions en ligne directe.",
+    "description": "Les priorités de campagne annoncent la fin des droits de succession. Éric Zemmour évoque les successions en ligne directe dans son entretien du 15 novembre 2026 au JDD. Le 7 décembre, sa directrice de campagne Sarah Knafo précise que la suppression entre parents et enfants s’appliquerait quel que soit le montant hérité.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
@@ -16851,11 +16851,15 @@
       {
         "sourceId": "zemmour-entretien-jdd-novembre",
         "locator": "Réponse sur les baisses d’impôts, passage sur les successions."
+      },
+      {
+        "sourceId": "bfmtv-knafo-2026-12-07-successions",
+        "locator": "1:07:26–1:07:48 · Suppression entre parents et enfants, sans plafond annoncé."
       }
     ],
     "scope": "campagne",
     "edition": "Entretien présidentiel du 15 novembre 2026 au JDD",
-    "checked": "2026-11-28"
+    "checked": "2026-12-08"
   },
   {
     "id": "zemmour-rsa-trois-ans",
@@ -133784,9 +133788,9 @@
     "parentId": "zemmour-fiscalite-activite",
     "candidate": "zemmour",
     "theme": "fiscalite",
-    "revision": 1,
+    "revision": 2,
     "title": "Supprimer 800 000 postes dans la fonction publique en cinq ans",
-    "description": "Éric Zemmour entend réduire les effectifs par le non-remplacement d’une partie des départs et vise les fonctions administratives. Il dit préserver les enseignants devant les élèves, les soignants, les policiers et les gendarmes.",
+    "description": "Éric Zemmour vise les fonctions administratives et dit préserver les enseignants devant les élèves, les soignants, les policiers et les gendarmes. Le 7 décembre, sa directrice de campagne Sarah Knafo cite aussi les magistrats, les pompiers et les accompagnants d’élèves en situation de handicap parmi les fonctions essentielles. Elle propose de ne pas remplacer une partie des départs en retraite, fins de contrat et démissions sur le quinquennat, sans licenciements annoncés.",
     "beneficiaries": null,
     "timing": "Sur cinq ans",
     "financing": null,
@@ -133796,11 +133800,19 @@
       {
         "sourceId": "zemmour-va-plus-2026-11-20-2740",
         "locator": "45:40 à 49:36 · Effectifs de la fonction publique"
+      },
+      {
+        "sourceId": "bfmtv-knafo-2026-12-07-effectifs-publics",
+        "locator": "1:04:26–1:06:09 · Fonctions citées, catégories de départ et non-remplacement sur le quinquennat."
+      },
+      {
+        "sourceId": "bfmtv-knafo-2026-12-07-sans-licenciement",
+        "locator": "1:15:16–1:15:21 · Sarah Knafo écarte les licenciements."
       }
     ],
     "scope": "campagne",
     "edition": "Grand entretien avec Éric Zemmour · 45:40–49:36",
-    "checked": "2026-11-27"
+    "checked": "2026-12-08"
   },
   {
     "id": "zemmour-supprimer-agences-regionales-sante",
@@ -285501,5 +285513,33 @@
     "scope": "campagne",
     "edition": "Entretien accordé à Mesinfos · décembre 2025",
     "checked": "2026-12-06"
+  },
+  {
+    "id": "lepen-atreju-alliance-france-italie-espagne",
+    "parentId": "lepen-europe",
+    "candidate": "lepen",
+    "theme": "europe",
+    "revision": 1,
+    "title": "Proposer une alliance entre la France, l’Italie et l’Espagne pour réformer l’Union européenne",
+    "description": "Au festival Atreju, Marine Le Pen propose que la France, l’Italie et l’Espagne agissent ensemble pour réorienter l’Union européenne. Elle souhaite aussi une réforme institutionnelle. Le discours ne précise ni procédure de révision ni calendrier et ne fait état d’aucun accord conclu entre les trois États.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "lepen-atreju-rome-alliance-1494s",
+        "locator": "24:54 · Marine Le Pen souhaite que la France, l’Italie et l’Espagne agissent ensemble pour réformer l’Union européenne."
+      },
+      {
+        "sourceId": "lepen-atreju-rome-discours-20261206",
+        "locator": "Dernière partie du discours, paragraphe sur l’alliance entre les trois pays.",
+        "fragment": ":~:text=Cette%20grande%20r%C3%A9forme%20politique%2C%20strat%C3%A9gique"
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Discours au festival Atreju à Rome · 6 décembre 2026",
+    "checked": "2026-12-08"
   }
 ]
