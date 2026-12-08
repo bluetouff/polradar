@@ -504,11 +504,11 @@ test('les vues initiales et les notices restent disponibles sans JavaScript', as
   await expect(page.locator('#poll-trend')).toBeHidden();
   await expect(page.locator('#poll-plot svg')).toHaveCount(0);
   await expect(page.locator('#poll-bars .poll-bar-row').first()).toBeVisible();
-  await expect(
-    page
-      .locator('#poll-method')
-      .getByRole('link', { name: /^Notice officielle, page \d+/ }),
-  ).toBeVisible();
+  const sourceLink = page.locator('#poll-method').getByRole('link', {
+    name: /^(Notice officielle|Notice méthodologique|Rapport de l’institut), page \d+/,
+  });
+  await expect(sourceLink).toBeVisible();
+  await expect(sourceLink).toHaveAttribute('href', /^https:\/\/.+#page=\d+$/);
   await page.goto(`${testOrigin}/mesures/melenchon-retraites-1/`);
   await expect(page.locator('.measure-number-grid')).toContainText('60');
   await expect(page.locator('.version-timeline li')).toHaveCount(2);
