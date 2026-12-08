@@ -1687,7 +1687,8 @@
     "sources": [
       "lcp-grand-oral-presse-replay-20261207",
       "lcp-grand-oral-presse-bilan-20261207",
-      "lcp-grand-oral-presse-et-report-jeunesse-20261204"
+      "lcp-grand-oral-presse-et-report-jeunesse-20261204",
+      "lcp-grand-oral-presse-ifop-511s"
     ]
   },
   {
@@ -1863,6 +1864,78 @@
     "sources": [
       "senat-scrutin-242-bpifrance-plf-2027",
       "senat-amendement-ii-1884-bpifrance-plf-2027",
+      "senat-dossier-plf-2027"
+    ]
+  },
+  {
+    "id": "odoxa-intentions-vote-8-decembre-2026",
+    "date": "2026-12-08",
+    "title": "Odoxa teste trois listes de premier tour et quatre duels de second tour",
+    "description": "Dans un duel testé les 2 et 3 décembre, David Lisnard obtient 53 % des intentions exprimées face à Marine Le Pen, à 47 %. Au premier tour, il obtient 17,5 % avec Édouard Philippe dans la liste et 20 % dans une hypothèse sans lui.",
+    "kind": "past",
+    "category": "sondage",
+    "dateKind": "publication",
+    "candidates": [
+      "arthaud",
+      "roussel",
+      "melenchon",
+      "tondelier",
+      "glucksmann",
+      "philippe",
+      "lisnard",
+      "dupont-aignan",
+      "lepen",
+      "zemmour",
+      "riner"
+    ],
+    "sources": ["odoxa-2026-12-08-publication", "odoxa-2026-12-08-rapport"]
+  },
+  {
+    "id": "187-parlementaires-debat-12-janvier",
+    "date": "2026-12-07",
+    "title": "Trois candidats acceptent un débat devant les parlementaires de la droite et du centre",
+    "description": "187 parlementaires invitent Édouard Philippe, Gabriel Attal, Bruno Retailleau et David Lisnard à présenter leurs projets. Le 12 janvier 2027 est envisagé. Les trois premiers ont répondu favorablement et David Lisnard réserve sa réponse.",
+    "kind": "past",
+    "category": "calendrier",
+    "dateKind": "publication",
+    "eventDate": "2026-12-06",
+    "candidates": ["philippe", "attal", "retailleau", "lisnard"],
+    "sources": [
+      "tribune-parlementaires-debat-20261205",
+      "publicsenat-debat-droite-centre-20261207",
+      "franceinfo-philippe-franc-jeu-20261206-730s",
+      "publicsenat-video-primaire-droite-20261207"
+    ]
+  },
+  {
+    "id": "lepen-discours-atreju-20261206",
+    "date": "2026-12-06",
+    "title": "Marine Le Pen propose à Rome une alliance entre la France, l’Italie et l’Espagne",
+    "description": "Au festival Atreju, Marine Le Pen souhaite que les trois États agissent ensemble pour réformer l’Union européenne. Sa campagne publie le texte et la vidéo du discours.",
+    "kind": "past",
+    "category": "programme",
+    "dateKind": "evenement",
+    "candidates": ["lepen"],
+    "sources": [
+      "lepen-atreju-rome-replay-20261207",
+      "lepen-atreju-rome-discours-20261206"
+    ]
+  },
+  {
+    "id": "senat-pass-culture-budget-2027",
+    "date": "2026-12-07",
+    "title": "Le Sénat vote une baisse des crédits de la part individuelle du pass Culture",
+    "description": "En première lecture du budget 2027, le Sénat vote une baisse de 90 millions d’euros des crédits visant la part individuelle du pass Culture. L’amendement prévoit des crédits pour les droits acquis et préserve le volet collectif scolaire.",
+    "kind": "past",
+    "category": "calendrier",
+    "dateKind": "evenement",
+    "candidates": ["retailleau"],
+    "sources": [
+      "senat-scrutin-243-pass-culture-plf-2027",
+      "senat-amendement-ii-28-pass-culture-plf-2027",
+      "public-senat-video-pass-culture-plf-2027",
+      "senat-amendement-ii-2962-surete-musees-plf-2027",
+      "public-senat-video-surete-musees-plf-2027",
       "senat-dossier-plf-2027"
     ]
   }
