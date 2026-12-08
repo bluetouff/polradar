@@ -32,6 +32,8 @@ export function orderedPairRows(rows) {
   );
 }
 
+export const seriesPlot = { left: 54, right: 326, top: 29, bottom: 127 };
+
 /** @param {{end: string, value: number}[]} observations */
 export function seriesFrame(observations) {
   if (observations.length < 2) return null;
@@ -46,8 +48,13 @@ export function seriesFrame(observations) {
   const max = Math.min(100, Math.max(low + 10, high));
   const min = Math.min(low, max - 10);
   const marks = values.map((value, index) => ({
-    x: 8 + (304 * (days[index] - from)) / (until - from),
-    y: 94 - (88 * (value - min)) / (max - min),
+    x:
+      seriesPlot.left +
+      ((seriesPlot.right - seriesPlot.left) * (days[index] - from)) /
+        (until - from),
+    y:
+      seriesPlot.bottom -
+      ((seriesPlot.bottom - seriesPlot.top) * (value - min)) / (max - min),
   }));
   return { from, until, min, max, marks };
 }

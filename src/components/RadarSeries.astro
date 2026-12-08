@@ -1,13 +1,9 @@
 ---
 import RadarChooser from './RadarChooser.astro';
 import RadarObservation from './RadarObservation.astro';
+import RadarSeriesPlot from './RadarSeriesPlot.astro';
 import { evidenceFor, historicalCandidates, series } from '../lib/radar/data';
-import {
-  percent,
-  points,
-  seriesFrame,
-  shortTimelineDate,
-} from '../lib/radar/graphics.mjs';
+import { percent, points, seriesFrame } from '../lib/radar/graphics.mjs';
 import { radarCitation } from '../lib/radar/publication';
 import { formatDate } from '../lib/data';
 
@@ -125,12 +121,6 @@ const initial = historical
       const dispersion = 'dispersion' in row ? row.dispersion : null;
       const observations = row.observations.toReversed();
       const frame = seriesFrame(observations);
-      const axisDate =
-        frame &&
-        new Date(frame.from).getUTCFullYear() !==
-          new Date(frame.until).getUTCFullYear()
-          ? (value: number) => readingDate.format(value)
-          : shortTimelineDate;
       const directChange =
         variation?.pairs.length === 1 ? variation.pairs[0] : null;
       const evidenceIds = [
@@ -203,59 +193,11 @@ const initial = historical
                 <div
                   class="radar-follow-layout"
                   data-plot={!!frame || undefined}
+                  data-single={observations.length === 1 || undefined}
                 >
-                  {frame && (
-                    <figure class="radar-follow-plot" aria-hidden="true">
-                      <div class="radar-follow-axis">
-                        <span>{percent(frame.max)}</span>
-                        <span>{percent((frame.min + frame.max) / 2)}</span>
-                        <span>{percent(frame.min)}</span>
-                      </div>
-                      <svg viewBox="0 0 320 100" preserveAspectRatio="none">
-                        {[6, 50, 94].map((y) => (
-                          <line
-                            class="radar-follow-gridline"
-                            x1="8"
-                            x2="312"
-                            y1={y}
-                            y2={y}
-                          />
-                        ))}
-                        {frame.marks.map(({ x, y }) => (
-                          <line
-                            class="radar-follow-guide"
-                            x1={x}
-                            x2={x}
-                            y1={y}
-                            y2="94"
-                          />
-                        ))}
-                        {historical && (
-                          <polyline
-                            class="radar-follow-connection"
-                            points={frame.marks
-                              .map(({ x, y }) => x + ',' + y)
-                              .join(' ')}
-                          />
-                        )}
-                        {frame.marks.map(({ x, y }) => (
-                          <line
-                            class="radar-follow-mark"
-                            x1={x}
-                            x2={x}
-                            y1={y}
-                            y2={y}
-                          />
-                        ))}
-                      </svg>
-                      <div class="radar-follow-dates">
-                        <span>{axisDate(frame.from)}</span>
-                        <span>{axisDate(frame.until)}</span>
-                      </div>
-                    </figure>
-                  )}
+                  {frame && <RadarSeriesPlot {observations} {frame} />}
                   <section class="radar-follow-readings">
-                    <h4>Fin du terrain et sources</h4>
+                    <h4>Mesures et sources</h4>
                     <ol role="list">
                       {observations.map((observation) => {
                         const { result } = evidenceFor(
@@ -263,14 +205,14 @@ const initial = historical
                         );
                         return (
                           <li data-radar-follow-reading>
-                            <span>
-                              <time datetime={observation.end}>
-                                {readingDate.format(new Date(observation.end))}
-                              </time>
-                              {!historical && (
-                                <span>{observation.institute}</span>
-                              )}
-                            </span>
+                            <time datetime={observation.end}>
+                              {readingDate.format(new Date(observation.end))}
+                            </time>
+                            {!historical && (
+                              <span class="radar-reading-institute">
+                                {observation.institute}
+                              </span>
+                            )}
                             <strong>{percent(observation.value)}</strong>
                             <a href={result.url} rel="noreferrer">
                               Résultats p. {result.page}
