@@ -669,7 +669,7 @@ test('la frise concentre son échelle sur les dates choisies et respecte les jou
   };
   const last = chronologyFrame(terrain, { date: terrain.end });
   assert.equal(last.event, last.finish);
-  assert.equal(last.relation, 'Dernier jour du terrain');
+  assert.equal(last.relation, 'Dernier jour des entretiens');
   assert.equal(last.from, '2026-11-26');
   assert.equal(last.until, '2026-12-02');
   const sameDay = chronologyFrame(terrain, { date: terrain.published });

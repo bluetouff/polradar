@@ -73,6 +73,7 @@ test('les accès mobiles restent disponibles après défilement', async ({
   await radar.focus();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/radar\/$/);
+  await expect(radar).toHaveCount(1);
   await expect(radar).toHaveAttribute('aria-current', 'page');
   await page.locator('.masthead .wordmark').press('Enter');
   await expect(page.locator('main h1')).toContainText('Présidentielle');

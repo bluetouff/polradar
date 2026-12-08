@@ -6,29 +6,44 @@ import RadarPairs from '../../components/RadarPairs.astro';
 import RadarChronology from '../../components/RadarChronology.astro';
 import RadarContext from '../../components/RadarContext.astro';
 import { formatDate } from '../../lib/data';
-import { asOf, edition, radarCore, methodVersion } from '../../lib/radar/data';
+import {
+  asOf,
+  comparisonSurveys,
+  edition,
+  methodVersion,
+  radarCore,
+} from '../../lib/radar/data';
 import { radarCitation } from '../../lib/radar/publication';
 import '../../styles/radar.css';
 
 const n = new Intl.NumberFormat('fr-FR');
+const latestDuels = comparisonSurveys.find(({ duels }) => duels.length > 0);
 const paths = [
   {
-    id: 'hypotheses',
+    href: '#hypotheses',
     icon: 'exchange',
-    label: 'Comparer',
-    detail: 'Hypothèses et duels par enquête',
+    label: 'Comparer le premier tour',
+    detail: 'Deux listes de candidats dans le même sondage',
   },
   {
-    id: 'series',
+    href: latestDuels
+      ? '/radar/enquetes/' + latestDuels.id + '/#duels'
+      : '/radar/enquetes/',
     icon: 'sondages',
-    label: 'Suivre',
-    detail: 'Une candidature dans le temps',
+    label: 'Lire les duels du second tour',
+    detail: 'Les scores dans la dernière enquête qui teste des duels',
   },
   {
-    id: 'chronologie',
+    href: '#series',
+    icon: 'people',
+    label: 'Suivre un candidat',
+    detail: 'Son dernier score et les mesures comparables',
+  },
+  {
+    href: '#chronologie',
     icon: 'clock',
-    label: 'Situer',
-    detail: 'Le terrain et les événements',
+    label: 'Consulter les dates d’un sondage',
+    detail: 'Dates des entretiens et de publication',
   },
 ];
 const changes = edition.changes;
@@ -55,9 +70,12 @@ const previous = radarCore.archives.find(
       <p class="radar-cutoff">
         Au <time datetime={asOf}>{formatDate(asOf)}</time>
       </p>
+      <p class="radar-intro-description">
+        Les sondages de la présidentielle et leurs sources.
+      </p>
       <nav class="radar-paths" aria-label="Parcours du Radar">
-        {paths.map(({ id, icon, label, detail }) => (
-          <a href={'#' + id}>
+        {paths.map(({ href, icon, label, detail }) => (
+          <a href={href}>
             <span class="radar-path-icon" aria-hidden="true">
               <Icon name={icon} />
             </span>
@@ -75,11 +93,11 @@ const previous = radarCore.archives.find(
     <aside class="radar-coverage" aria-label="Couverture de l’édition">
       <dl>
         <div>
-          <dt>Terrains</dt>
+          <dt>Enquêtes</dt>
           <dd>{n.format(edition.counts.surveys)}</dd>
         </div>
         <div>
-          <dt>Scénarios relus admissibles</dt>
+          <dt>Scénarios documentés</dt>
           <dd>{n.format(edition.counts.observations)}</dd>
         </div>
         <div>

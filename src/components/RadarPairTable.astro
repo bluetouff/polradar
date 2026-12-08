@@ -3,29 +3,25 @@ import { orderedPairRows, points, reading } from '../lib/radar/graphics.mjs';
 import type { pairs } from '../lib/radar/data';
 interface Props {
   pair: (typeof pairs)[number];
-  max: number;
+  names: [string, string];
   threshold: number | null;
 }
-const { pair, max, threshold } = Astro.props;
+const { pair, names, threshold } = Astro.props;
 ---
 
-<table class="radar-pair-table radar-score-table" data-radar-pair-chart>
-  <caption>
-    Intentions exprimées<span>0 à {max} %</span>
-  </caption>
+<table class="radar-hypothesis-table" data-radar-pair-chart>
+  <caption>Scores parmi les intentions de vote exprimées</caption>
   <thead>
     <tr>
       <th scope="col">Personne</th>
-      <th scope="col">
-        <div class="radar-score-axis" aria-hidden="true">
-          <span>0</span>
-          <span>{max / 2}</span>
-          <span>{max}</span>
-        </div>
-        <span class="radar-sr">Scores des hypothèses A et B</span>
+      <th scope="col" aria-label={`Hypothèse ${pair.aNumber} · ${names[0]}`}>
+        Hyp. {pair.aNumber}
+      </th>
+      <th scope="col" aria-label={`Hypothèse ${pair.bNumber} · ${names[1]}`}>
+        Hyp. {pair.bNumber}
       </th>
       <th scope="col">
-        Écart <small>B − A</small>
+        Écart <small>en points</small>
       </th>
     </tr>
   </thead>
@@ -33,25 +29,24 @@ const { pair, max, threshold } = Astro.props;
     {orderedPairRows(pair.results).map((row) => (
       <tr data-radar-pair-row>
         <th scope="row">{row.name}</th>
-        <td>
-          <div class="radar-score">
-            <b>A</b>
-            {row.a !== null && (
-              <meter aria-hidden="true" min="0" max={max} value={row.a} />
-            )}
-            <span>{reading(row.a, row.aStatus, row.aBelow)}</span>
-          </div>
-          <div class="radar-score radar-score-b">
-            <b>B</b>
-            {row.b !== null && (
-              <meter aria-hidden="true" min="0" max={max} value={row.b} />
-            )}
-            <span>{reading(row.b, row.bStatus, row.bBelow)}</span>
-          </div>
+        <td
+          data-score
+          data-numeric={row.a !== null || row.aBelow !== null || undefined}
+        >
+          {reading(row.a, row.aStatus, row.aBelow)}
         </td>
-        <td class="radar-delta">
+        <td
+          data-score
+          data-numeric={row.b !== null || row.bBelow !== null || undefined}
+        >
+          {reading(row.b, row.bStatus, row.bBelow)}
+        </td>
+        <td>
           {row.delta === null ? (
-            <abbr title="Écart indisponible">—</abbr>
+            <span class="radar-delta-empty">
+              <span aria-hidden="true">—</span>
+              <span class="radar-sr">Écart indisponible</span>
+            </span>
           ) : (
             <span
               class="radar-delta-mark"

@@ -3,22 +3,13 @@ import Icon from './Icon.astro';
 import { radarCore } from '../lib/radar/data';
 import {
   chronologyDateLabel,
-  chronologyFrame,
+  chronologyRelation,
   shortTimelineDate as short,
 } from '../lib/radar/graphics.mjs';
-import { dayDifference } from '../lib/radar/polls.mjs';
 import { formatDate } from '../lib/data';
 
 const { terrains, events } = radarCore.chronology;
 const first = terrains[0];
-const nearest =
-  first &&
-  [...events].sort(
-    (a, b) =>
-      Math.abs(dayDifference(a.date, first.end)) -
-      Math.abs(dayDifference(b.date, first.end)),
-  )[0];
-const frame = first && chronologyFrame(first, nearest);
 const status = {
   annonce: 'Annoncé',
   tenu: 'Tenu',
@@ -33,17 +24,17 @@ const status = {
   class="radar-section"
   aria-labelledby="titre-chronologie"
 >
-  <h2 id="titre-chronologie">Situer une enquête</h2>
+  <h2 id="titre-chronologie">Dates des sondages et de la campagne</h2>
   {!first ? (
     <p class="radar-absence">
-      Aucun terrain publié dans cette période.{' '}
+      Aucun sondage publié dans cette période.{' '}
       <a href="/sondages/">Consulter les enquêtes précédentes</a>.
     </p>
   ) : (
     <div data-radar-chronology>
       <div class="radar-selector radar-selector-pair" data-chron-controls>
         <div>
-          <label for="chron-enquete">Enquête de référence</label>
+          <label for="chron-enquete">Sondage</label>
           <select id="chron-enquete" disabled>
             {terrains.map((terrain) => (
               <option value={'terrain-' + terrain.id}>
@@ -53,127 +44,57 @@ const status = {
           </select>
         </div>
         <div>
-          <label for="chron-evenement">Repère de campagne</label>
+          <label for="chron-evenement">
+            Événement ou document (facultatif)
+          </label>
           <select id="chron-evenement" disabled>
-            <option value="">Aucun repère sélectionné</option>
-            {nearest && (
-              <option value={'evenement-' + nearest.id} selected>
-                {short(nearest.date)} · {chronologyDateLabel(nearest.dateKind)}{' '}
-                · {nearest.title}
-              </option>
-            )}
+            <option value="">Sans événement ni document</option>
           </select>
         </div>
       </div>
       <noscript>
         <a class="radar-fallback" href="#chronologie-catalogue">
-          Ouvrir les autres choix du catalogue
+          Voir la liste des sondages et des événements
         </a>
       </noscript>
       <div class="radar-panel radar-chronology-card">
-        {frame && (
-          <figure class="radar-timeline">
-            <figcaption class="radar-timeline-head">
-              <strong>Frise de l’enquête</strong>
-              <span
-                class="radar-timeline-relation"
-                data-chron-relation
-                aria-live="polite"
-              >
-                {frame.relation}
+        <div class="radar-chron-summary">
+          <ol
+            class="radar-chron-dates"
+            role="list"
+            aria-label="Dates du sondage choisi"
+            data-chron-dates
+          >
+            <li data-chron-step="survey">
+              <strong>Réponses recueillies</strong>
+              <span>
+                <time data-chron-label="start" datetime={first.start}>
+                  {first.start !== first.end &&
+                  first.start.slice(0, 4) === first.end.slice(0, 4)
+                    ? short(first.start)
+                    : formatDate(first.start)}
+                </time>
+                <span data-chron-interval hidden={first.start === first.end}>
+                  au{' '}
+                  <time data-chron-label="end" datetime={first.end}>
+                    {formatDate(first.end)}
+                  </time>
+                </span>
               </span>
-            </figcaption>
-            <div class="radar-timeline-grid">
-              <dl class="radar-timeline-labels">
-                <div>
-                  <dt>
-                    <Icon name="sondages" /> Terrain
-                  </dt>
-                  <dd data-chron-label="terrain">
-                    {short(first.start)} – {short(first.end)}
-                  </dd>
-                </div>
-                <div>
-                  <dt>
-                    <Icon name="clock" />
-                    <span data-chron-label="event-kind">
-                      {chronologyDateLabel(nearest?.dateKind)}
-                    </span>
-                  </dt>
-                  <dd data-chron-label="event">
-                    {nearest ? short(nearest.date) : 'Aucun'}
-                  </dd>
-                </div>
-                <div>
-                  <dt>
-                    <Icon name="source" /> Publication de l’enquête
-                  </dt>
-                  <dd data-chron-label="publication">
-                    {short(first.published)}
-                  </dd>
-                </div>
-              </dl>
-              <div class="radar-timeline-plot">
-                <svg
-                  viewBox="0 0 320 96"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                >
-                  {[12, 86, 160, 234, 308].map((tick) => (
-                    <line
-                      class="radar-grid-line"
-                      x1={tick}
-                      x2={tick}
-                      y1="0"
-                      y2="96"
-                    />
-                  ))}
-                  {[16, 48, 80].map((y) => (
-                    <line class="radar-rail" x1="12" x2="308" y1={y} y2={y} />
-                  ))}
-                  <line
-                    data-chron-position="terrain"
-                    x1={frame.begin}
-                    x2={frame.finish}
-                    y1="16"
-                    y2="16"
-                  />
-                  <line
-                    data-chron-position="guide"
-                    x1={frame.event ?? 0}
-                    x2={frame.event ?? 0}
-                    y1="3"
-                    y2="93"
-                    visibility={frame.event === null ? 'hidden' : undefined}
-                  />
-                  <line
-                    data-chron-position="event"
-                    x1={frame.event ?? 0}
-                    x2={frame.event ?? 0}
-                    y1="41"
-                    y2="55"
-                    visibility={frame.event === null ? 'hidden' : undefined}
-                  />
-                  <line
-                    data-chron-position="publication"
-                    x1={frame.publication}
-                    x2={frame.publication}
-                    y1="80"
-                    y2="80"
-                  />
-                </svg>
-              </div>
-              <div class="radar-timeline-range">
-                <time data-chron-label="from" datetime={frame.from}>
-                  {short(frame.from)}
-                </time>
-                <time data-chron-label="until" datetime={frame.until}>
-                  {short(frame.until)}
-                </time>
-              </div>
-            </div>
-          </figure>
-        )}
+            </li>
+            <li data-chron-step="publication">
+              <strong>Résultats publiés</strong>
+              <time data-chron-label="publication" datetime={first.published}>
+                {formatDate(first.published)}
+              </time>
+            </li>
+            <li data-chron-step="event" hidden>
+              <strong data-chron-event-kind>Événement</strong>
+              <time data-chron-label="event"></time>
+            </li>
+          </ol>
+          <p class="radar-note" data-chron-relation role="status" hidden></p>
+        </div>
         <div class="radar-chron-sources">
           <div data-radar-panels data-chron-group="survey">
             {terrains.map((terrain, index) => (
@@ -189,14 +110,14 @@ const status = {
                   <Icon name="sondages" /> Enquête
                 </span>
                 <h3>{terrain.title}</h3>
-                <p>
-                  <b class="radar-chron-code-field">Terrain</b>{' '}
+                <p data-chron-source-date>
+                  <b class="radar-chron-code-field">Entretiens</b>{' '}
                   <time datetime={terrain.start}>{short(terrain.start)}</time>{' '}
                   au{' '}
                   <time datetime={terrain.end}>{formatDate(terrain.end)}</time>
                 </p>
-                <p>
-                  <b class="radar-chron-code-pub">Publication</b>{' '}
+                <p data-chron-source-date>
+                  <b class="radar-chron-code-pub">Publication des résultats</b>{' '}
                   <time datetime={terrain.published}>
                     {formatDate(terrain.published)}
                   </time>
@@ -216,7 +137,6 @@ const status = {
                 <article
                   id={'evenement-' + event.id}
                   class="radar-panel radar-chron-row"
-                  data-default={event.id === nearest?.id || undefined}
                   data-date={event.date}
                   data-date-kind={event.dateKind}
                 >
@@ -259,11 +179,10 @@ const status = {
         <details class="radar-evidence">
           <summary>Voir les preuves de datation</summary>
           <p>
-            Les intervalles reproduisent les jours du terrain. Le repère de
-            publication concerne l’enquête. Le repère choisi peut être un
-            événement, la publication d’un document ou sa mise à jour. Pour deux
-            repères datés du même jour, l’ordre horaire reste inconnu sans heure
-            vérifiée.
+            Les dates des entretiens et de publication viennent de la notice du
+            sondage. Un événement daté du même jour a pu se produire avant ou
+            après la collecte des réponses. La proximité des dates ne suffit pas
+            à établir un lien entre l’événement et les résultats.
           </p>
           <p>
             <a href="/api/radar/v1.json">
@@ -273,12 +192,10 @@ const status = {
         </details>
       </div>
       <details class="radar-catalogue" id="chronologie-catalogue">
-        <summary>
-          Toutes les enquêtes et tous les repères de campagne de la période
-        </summary>
+        <summary>Liste des sondages et des événements de la période</summary>
         <div class="radar-result">
           <div>
-            <h3>Enquêtes publiées</h3>
+            <h3>Sondages publiés</h3>
             <ol>
               {terrains.map((terrain) => (
                 <li>
@@ -290,7 +207,7 @@ const status = {
             </ol>
           </div>
           <div>
-            <h3>Repères de campagne</h3>
+            <h3>Événements et documents</h3>
             <ol>
               {events.map((event) => (
                 <li>
@@ -310,7 +227,7 @@ const status = {
 <script>
   import {
     chronologyDateLabel,
-    chronologyFrame,
+    chronologyRelation,
     shortTimelineDate as short,
   } from '../lib/radar/graphics.mjs';
 
@@ -325,35 +242,41 @@ const status = {
     const feedback = chronology.querySelector<HTMLElement>(
       '[data-chron-relation]',
     );
-    const markers = Object.fromEntries(
-      [
-        ...chronology.querySelectorAll<SVGLineElement>('[data-chron-position]'),
-      ].map((line) => [line.dataset.chronPosition, line]),
-    );
-    const labels = Object.fromEntries(
-      [...chronology.querySelectorAll<HTMLElement>('[data-chron-label]')].map(
-        (label) => [label.dataset.chronLabel, label],
+    const dates =
+      chronology.querySelector<HTMLOListElement>('[data-chron-dates]');
+    const steps = Object.fromEntries(
+      [...chronology.querySelectorAll<HTMLLIElement>('[data-chron-step]')].map(
+        (step) => [step.dataset.chronStep, step],
       ),
     );
-    function position(id: string, from: number | null, to = from) {
-      const marker = markers[id];
-      if (from === null || to === null) {
-        marker.setAttribute('visibility', 'hidden');
-        return;
-      }
-      marker.removeAttribute('visibility');
-      marker.setAttribute('x1', String(from));
-      marker.setAttribute('x2', String(to));
-    }
-    function labelDate(id: string, date: string) {
-      labels[id].setAttribute('datetime', date);
-      labels[id].textContent = short(date);
+    const labels = Object.fromEntries(
+      [
+        ...chronology.querySelectorAll<HTMLTimeElement>('[data-chron-label]'),
+      ].map((label) => [label.dataset.chronLabel, label]),
+    );
+    const interval = chronology.querySelector<HTMLElement>(
+      '[data-chron-interval]',
+    );
+    const eventKind = chronology.querySelector<HTMLElement>(
+      '[data-chron-event-kind]',
+    );
+    const fullDate = new Intl.DateTimeFormat('fr-FR', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'UTC',
+    });
+    function labelDate(id: string, date: string, abbreviated = false) {
+      labels[id].dateTime = date;
+      labels[id].textContent = abbreviated
+        ? short(date)
+        : fullDate.format(new Date(date));
     }
     const eventSelect = selectors[1];
     if (eventSelect && panels[1]) {
       const current = eventSelect.value;
       eventSelect.replaceChildren(
-        new Option('Aucun repère sélectionné', ''),
+        new Option('Sans événement ni document', ''),
         ...Array.from(
           panels[1].querySelectorAll<HTMLElement>('.radar-chron-row'),
           (row) =>
@@ -383,25 +306,48 @@ const status = {
       });
       const [survey, event] = chosen;
       const { start, end, published } = survey?.dataset ?? {};
-      if (!start || !end || !published || !feedback) return;
+      if (
+        !start ||
+        !end ||
+        !published ||
+        !feedback ||
+        !dates ||
+        !interval ||
+        !eventKind
+      )
+        return;
       const date = event?.dataset.date;
-      const timing = chronologyFrame(
-        { start, end, published },
-        date ? { date, dateKind: event?.dataset.dateKind } : undefined,
+      const kind = event?.dataset.dateKind;
+      labelDate(
+        'start',
+        start,
+        start !== end && start.slice(0, 4) === end.slice(0, 4),
       );
-      position('terrain', timing.begin, timing.finish);
-      position('guide', timing.event);
-      position('event', timing.event);
-      position('publication', timing.publication);
-      labels.terrain.textContent = short(start) + ' – ' + short(end);
-      labels['event-kind'].textContent = chronologyDateLabel(
-        event?.dataset.dateKind,
+      labelDate('end', end);
+      labelDate('publication', published);
+      interval.hidden = start === end;
+      steps.event.hidden = !date;
+      feedback.hidden = !date;
+      feedback.textContent = '';
+      const ordered = [
+        { step: steps.survey, date: start },
+        { step: steps.publication, date: published },
+      ];
+      if (date && kind) {
+        labelDate('event', date);
+        eventKind.textContent = chronologyDateLabel(kind);
+        ordered.push({ step: steps.event, date });
+        const relation = chronologyRelation(
+          { start, end, published },
+          { date, dateKind: kind },
+        );
+        feedback.textContent = relation + '.';
+      }
+      dates.append(
+        ...ordered
+          .sort((a, b) => a.date.localeCompare(b.date))
+          .map(({ step }) => step),
       );
-      labels.event.textContent = date ? short(date) : 'Aucun';
-      labels.publication.textContent = short(published);
-      labelDate('from', timing.from);
-      labelDate('until', timing.until);
-      feedback.textContent = timing.relation;
     }
     function restore() {
       const ids = location.hash.slice(1).split('~', 2);

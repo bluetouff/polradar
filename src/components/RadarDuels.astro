@@ -1,8 +1,8 @@
 ---
+import { documentedPolls, formatDate } from '../lib/data';
 import type { comparisonSurveys } from '../lib/radar/data';
 import { evidenceFor } from '../lib/radar/data';
 import { percent, reading } from '../lib/radar/graphics.mjs';
-import { formatDate } from '../lib/data';
 
 interface Props {
   duels: (typeof comparisonSurveys)[number]['duels'];
@@ -14,93 +14,83 @@ const common =
         duels.every(({ rows }) => rows.some((row) => row.id === id)),
       )
     : undefined;
-const score = (row: Props['duels'][number]['rows'][number]) =>
-  reading(row.percentage, 'non-publie', row.below ?? null);
 ---
 
 {duels.length > 0 && (
   <section class="radar-section" id="duels" aria-labelledby="titre-duels">
     <h2 id="titre-duels">Duels de second tour</h2>
-    <table class="radar-duel-table" data-common={Boolean(common) || undefined}>
-      <caption>
-        Intentions exprimées · Terrain terminé le{' '}
-        {formatDate(evidenceFor(duels[0].id).end)}
-      </caption>
-      <thead>
-        <tr>
-          {common ? (
-            <>
-              <th scope="col">Adversaire</th>
-              <th scope="col">{common.name}</th>
-              <th scope="col">Score adverse</th>
-            </>
-          ) : (
-            <>
-              <th scope="col">Duel</th>
-              <th scope="col">Scores</th>
-            </>
-          )}
-        </tr>
-      </thead>
-      {duels.map(({ id, rows, title, noIntention, usefulSample }) => {
+    <ul class="radar-duels" role="list">
+      {duels.map(({ id, rows, noIntention, usefulSample }) => {
         const evidence = evidenceFor(id);
-        const commonRow = rows.find((row) => row.id === common?.id);
-        const opponent = rows.find((row) => row.id !== common?.id);
+        const [left, right] =
+          common && rows[1].id === common.id ? [rows[1], rows[0]] : rows;
+        const exactSplit =
+          left.percentage !== null &&
+          right.percentage !== null &&
+          left.below === undefined &&
+          right.below === undefined &&
+          Math.abs(left.percentage + right.percentage - 100) < 1e-8;
+        const noIntentionNote =
+          noIntention === null
+            ? null
+            : documentedPolls.find((poll) => poll.id === id)?.noIntentionNote;
         return (
-          <tbody>
-            <tr class="radar-duel-reading">
-              {commonRow && opponent ? (
-                <>
-                  <th scope="rowgroup">{opponent.name}</th>
-                  <td>
-                    <strong class="radar-duel-score">{score(commonRow)}</strong>
-                  </td>
-                  <td>
-                    <strong class="radar-duel-score">{score(opponent)}</strong>
-                  </td>
-                </>
+          <li id={id} data-duel>
+            <dl class="radar-duel-pair">
+              {[left, right].map((row) => (
+                <div data-duel-score>
+                  <dt>{row.name}</dt>
+                  <dd>
+                    {reading(row.percentage, 'non-publie', row.below ?? null)}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            {exactSplit && (
+              <meter
+                class="radar-duel-split"
+                aria-hidden="true"
+                min="0"
+                max="100"
+                value={left.percentage}
+              />
+            )}
+            <p class="radar-duel-base">
+              {usefulSample === null ? (
+                'Scores parmi les personnes ayant exprimé un choix. Le nombre de personnes est inconnu.'
               ) : (
                 <>
-                  <th scope="rowgroup">
-                    {title.replace(/^Second tour · /, '')}
-                  </th>
-                  <td>
-                    <ul class="radar-duel-scores">
-                      {rows.map((row) => (
-                        <li>
-                          <span>{row.name}</span> <strong>{score(row)}</strong>
-                        </li>
-                      ))}
-                    </ul>
-                  </td>
+                  Scores calculés sur{' '}
+                  <strong>
+                    {`${usefulSample.toLocaleString('fr-FR')} intentions de vote exprimées.`}
+                  </strong>
                 </>
               )}
-            </tr>
-            <tr class="radar-duel-details">
-              <td colspan={common ? 3 : 2}>
-                <ul role="list">
-                  <li>
-                    {usefulSample === null
-                      ? 'Effectif utile inconnu'
-                      : `${usefulSample.toLocaleString('fr-FR')} exprimés`}
-                  </li>
-                  {noIntention !== null && (
-                    <li>{percent(noIntention)} sans intention exprimée</li>
-                  )}
-                  <li>
-                    <a href={evidence.result.url} rel="noreferrer">
-                      Résultats, p. {evidence.result.page}
-                    </a>
-                  </li>
-                  <li>
-                    <a href={evidence.url}>Détail du duel</a>
-                  </li>
-                </ul>
-              </td>
-            </tr>
-          </tbody>
+            </p>
+            {noIntention !== null && (
+              <p class="radar-duel-base">
+                <strong>{percent(noIntention)}</strong> sans intention exprimée.{' '}
+                {noIntentionNote}
+              </p>
+            )}
+            <p class="radar-duel-references">
+              <span>
+                {evidence.institute} · Terrain terminé le{' '}
+                <time datetime={evidence.end}>{formatDate(evidence.end)}</time>
+              </span>
+              <a href={evidence.result.url} rel="noreferrer">
+                Résultats, p. {evidence.result.page}
+              </a>
+              {evidence.notice.url !== evidence.result.url && (
+                <a href={evidence.notice.url} rel="noreferrer">
+                  Notice, p. {evidence.notice.page}
+                </a>
+              )}
+              <a href={evidence.url}>Détail du duel</a>
+            </p>
+          </li>
         );
       })}
-    </table>
+    </ul>
   </section>
 )}
