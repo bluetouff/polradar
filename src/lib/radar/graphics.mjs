@@ -93,21 +93,24 @@ export function chronologyFrame(terrain, event) {
     finish: position(terrain.end),
     publication: position(terrain.published),
     event: event ? position(event.date) : null,
-    relation: eventRelation(terrain, event),
+    relation: chronologyRelation(terrain, event),
   };
 }
 
-function eventRelation(terrain, event) {
+/** @param {{start: string, end: string, published: string}} terrain
+ * @param {{date: string, dateKind?: string}} [event] */
+export function chronologyRelation(terrain, event) {
   if (!event) return '';
   if (event.dateKind === 'mise-a-jour') return 'Date de mise à jour';
-  if (event.date < terrain.start) return 'Avant le terrain';
+  if (event.date < terrain.start) return 'Avant les entretiens';
   if (event.date === terrain.end) {
     return event.date === terrain.published
-      ? 'Dernier jour du terrain et jour de la publication'
-      : 'Dernier jour du terrain';
+      ? 'Dernier jour des entretiens et jour de la publication'
+      : 'Dernier jour des entretiens';
   }
-  if (event.date < terrain.end) return 'Pendant le terrain';
-  if (event.date < terrain.published) return 'Entre terrain et publication';
+  if (event.date < terrain.end) return 'Pendant les entretiens';
+  if (event.date < terrain.published)
+    return 'Après les entretiens, avant la publication';
   if (event.date === terrain.published) return 'Jour de la publication';
   return 'Après la publication';
 }

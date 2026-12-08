@@ -53,7 +53,7 @@ test('Un repère ne substitue jamais le jour de publication à une date inconnue
   assert.equal(frame.event, frame.publication);
   assert.equal(
     frame.relation,
-    'Dernier jour du terrain et jour de la publication',
+    'Dernier jour des entretiens et jour de la publication',
   );
   const update = chronologyDates({ date, dateKind: 'mise-a-jour' });
   assert.equal(update.publicationDate, null);

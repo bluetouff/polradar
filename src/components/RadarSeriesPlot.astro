@@ -30,6 +30,7 @@ const separated = ordered.every(
     mark.x - ordered[i - 1].x >= (i === 1 ? 108 : spansYears ? 96 : 59),
 );
 const dates = separated ? ordered : [ordered[0], ordered.at(-1)!];
+const latestDate = observations.at(-1)!.end;
 const connect =
   new Set(observations.map(({ institute }) => institute)).size === 1 &&
   new Set(observations.map(({ end }) => end)).size === observations.length;
@@ -37,7 +38,7 @@ const connect =
 
 <figure class="radar-follow-plot">
   <figcaption class="radar-follow-plot-caption">
-    <span>Fin du terrain</span>
+    <span>Date de fin de l’enquête</span>
     <span>
       Échelle de {percent(frame.min)} à {percent(frame.max)}
     </span>
@@ -70,11 +71,11 @@ const connect =
         points={ordered.map(({ x, y }) => `${x},${y}`).join(' ')}
       />
     )}
-    {marks.map(({ x, y, value }, i) => (
+    {marks.map(({ x, y, end, value }) => (
       <>
         <circle
           class="radar-follow-mark"
-          data-latest={i === marks.length - 1 || undefined}
+          data-latest={end === latestDate || undefined}
           cx={x}
           cy={y}
           r="4.7"
@@ -106,7 +107,7 @@ const connect =
   </svg>
   <p class="radar-follow-plot-note">
     {connect
-      ? 'Le trait pointillé relie les mesures publiées du même institut.'
+      ? 'Le trait pointillé relie les mesures du même institut pour cette hypothèse.'
       : 'Chaque point correspond à une mesure publiée.'}
   </p>
 </figure>

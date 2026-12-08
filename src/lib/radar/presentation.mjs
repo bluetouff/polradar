@@ -1,5 +1,12 @@
 import { dayDifference, radarPollTitle, recentDays } from './polls.mjs';
 
+/** @param {string} title @param {number | undefined} count */
+export function scenarioDisplayTitle(title, count) {
+  return title === 'Premier tour · offre élargie' && count
+    ? `Premier tour · ${count} noms proposés`
+    : title;
+}
+
 /** @typedef {ReturnType<typeof import('./polls.mjs').scenarioPairs>[number]} Pair */
 /** @typedef {import('../data').Poll & {surveyId: string, published: string}} Observation */
 

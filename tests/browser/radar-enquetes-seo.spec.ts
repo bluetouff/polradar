@@ -24,25 +24,44 @@ test('les enquêtes du Radar ont des pages canoniques partageables sans JavaScri
     await catalogueLink.focus();
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL('/radar/enquetes/');
-    const links = await page
-      .getByRole('list', { name: 'Enquêtes comparées' })
-      .getByRole('link')
-      .evaluateAll((anchors) =>
-        anchors.map((anchor) => ({
-          href: (anchor as HTMLAnchorElement).pathname,
-          label: anchor.textContent!.trim(),
-        })),
-      );
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+      'Les scénarios de la présidentielle 2027',
+    );
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(320);
+    const surveys = page.getByRole('list', { name: 'Enquêtes comparées' });
+    const mainLinks = surveys
+      .getByRole('heading', { level: 2 })
+      .getByRole('link');
+    await expect(
+      mainLinks.filter({ hasText: /16 noms.*Gabriel Attal/ }),
+    ).toBeVisible();
+    await expect(
+      mainLinks.filter({ hasText: /David Lisnard face à Marine Le Pen/ }),
+    ).toBeVisible();
+    await mainLinks.first().focus();
+    await expect(mainLinks.first()).toBeFocused();
+    const links = await mainLinks.evaluateAll((anchors) =>
+      anchors.map((anchor) => {
+        const { hash, pathname } = anchor as HTMLAnchorElement;
+        return { hash, pathname, label: anchor.textContent!.trim() };
+      }),
+    );
     expect(links.length).toBeGreaterThan(1);
     expect(new Set(links.map(({ label }) => label)).size).toBe(links.length);
     const descriptions = new Set<string>();
-    for (const { href, label } of links) {
-      expect(href).toMatch(/^\/radar\/enquetes\/[a-z0-9-]+\/$/);
-      expect((await page.goto(href))?.ok(), href).toBe(true);
-      const canonical = `https://polradar.fr${href}`;
-      const title = `${label} · Polradar`;
+    const titles = new Set<string>();
+    for (const { hash, pathname } of links) {
+      expect(pathname).toMatch(/^\/radar\/enquetes\/[a-z0-9-]+\/$/);
+      expect(hash).toMatch(/^#(?:paire-[a-z0-9-]+|duels)$/);
+      expect((await page.goto(pathname + hash))?.ok(), pathname).toBe(true);
+      await expect(page.locator(hash)).toBeVisible();
+      const canonical = `https://polradar.fr${pathname}`;
+      const heading = await page.getByRole('heading', { level: 1 }).innerText();
+      const title = `${heading} · Polradar`;
+      titles.add(title);
       await expect(page).toHaveTitle(title);
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText(label);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
         'href',
         canonical,
@@ -74,6 +93,7 @@ test('les enquêtes du Radar ont des pages canoniques partageables sans JavaScri
       ).toHaveCount(0);
       expect(sitemap).toContain(`<loc>${canonical}</loc>`);
     }
+    expect(titles.size).toBe(links.length);
     expect(descriptions.size).toBe(links.length);
     expect((await request.get('/og/sondages.png')).ok()).toBe(true);
   } finally {

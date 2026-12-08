@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('le Radar affiche deux lignes lisibles à 390 × 844 et reste utilisable au clavier', async ({
+test('le parcours de comparaison nomme les hypothèses, les scores et les sources à 390 px', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -18,33 +18,34 @@ test('le Radar affiche deux lignes lisibles à 390 × 844 et reste utilisable au
   await expect(
     page.getByRole('heading', { name: 'Le Radar', exact: true }),
   ).toBeVisible();
+  const paths = page.getByRole('navigation', { name: 'Parcours du Radar' });
+  await expect(
+    paths.getByRole('link', { name: 'Lire les duels du second tour' }),
+  ).toBeVisible();
+  await paths
+    .getByRole('link', { name: 'Comparer le premier tour' })
+    .press('Enter');
+  await expect(page).toHaveURL(/#hypotheses$/);
   const chart = page.locator('#hypotheses [data-radar-pair-chart]:visible');
   await expect(chart).toBeVisible();
-  const rows = chart.locator('[data-radar-pair-row]');
-  const mobile = await rows.evaluateAll((elements) =>
-    elements.slice(0, 2).map((row) => ({
-      bottom: row.getBoundingClientRect().bottom,
-      label: row.querySelector('th')?.textContent?.trim(),
-      font: parseFloat(getComputedStyle(row.querySelector('th')!).fontSize),
-      marks: Array.from(row.querySelectorAll('meter'), (meter) => ({
-        value: meter.value,
-        width: meter.getBoundingClientRect().width,
-        max: meter.max,
-      })),
-    })),
-  );
-  expect(mobile).toHaveLength(2);
-  for (const row of mobile) {
-    expect(row.bottom).toBeLessThan(786);
-    expect(row.label).toBeTruthy();
-    expect(row.font).toBeGreaterThanOrEqual(15);
-    expect(row.marks).toHaveLength(2);
-    expect(
-      row.marks.every(
-        (mark) => mark.width > 30 && mark.value >= 0 && mark.value <= mark.max,
-      ),
-    ).toBe(true);
-  }
+  const comparison = page.locator('#hypotheses .radar-comparison:visible');
+  await expect(
+    comparison.locator('.radar-hypothesis-names dd strong'),
+  ).toHaveCount(2);
+  await expect(comparison.locator('.radar-hypothesis-names a')).toHaveCount(2);
+  await expect(
+    comparison.getByRole('heading', {
+      name: 'Les écarts entre ces hypothèses',
+    }),
+  ).toBeVisible();
+  const row = chart.locator('[data-radar-pair-row]').first();
+  await expect(row.locator('th')).not.toBeEmpty();
+  await expect(row.locator('[data-score]')).toHaveCount(2);
+  for (const cell of await row.locator('[data-score]').all())
+    await expect(cell).toHaveText(/%/);
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
+    .toBe(390);
   await expect(page.locator('#hypotheses [data-radar-pair-chart]')).toHaveCount(
     1,
   );
@@ -52,11 +53,28 @@ test('le Radar affiche deux lignes lisibles à 390 × 844 et reste utilisable au
     page.locator('#hypotheses a[href="/radar/enquetes/"]').first(),
   ).toBeVisible();
   await page.goto('/radar/enquetes/ifop-2026-11-27/');
+  const featured = page.locator('#hypotheses .radar-comparison:visible');
+  await expect(
+    featured.getByText('16 noms proposés', { exact: true }),
+  ).toBeVisible();
+  await expect(
+    featured.getByText('8 noms proposés dans cette liste.'),
+  ).toBeVisible();
+  await expect(
+    featured.getByText(/8 noms proposés ici seulement/),
+  ).toContainText('Édouard Philippe');
+  const names = featured.getByText('Voir les 8 noms', { exact: true });
+  await names.press('Enter');
+  await expect(
+    featured.getByText(
+      /Bruno Retailleau, David Lisnard, Dominique de Villepin, Karim Bouamrane/,
+    ),
+  ).toBeVisible();
   const references = page.getByRole('navigation', {
-    name: 'Comparaisons à l’hypothèse de référence',
+    name: 'Comparaisons avec la liste de départ',
   });
   await expect(references.getByRole('link')).toHaveCount(6);
-  const pair = page.getByLabel('Paire A/B');
+  const pair = page.getByLabel('Hypothèses à comparer');
   await expect(pair.locator('option')).toHaveCount(21);
   await references.getByRole('link').first().press('Enter');
   const first = new URL(page.url()).hash;
@@ -152,7 +170,7 @@ test('les choix de la page et les anciens liens restent lisibles sans JavaScript
   await expect(
     page
       .locator('#' + series.id)
-      .getByRole('link', { name: /Résultats p\./ })
+      .getByRole('link', { name: /Résultats, page/ })
       .first(),
   ).toBeVisible();
   const terrain = data.chronology.terrains[1];
@@ -189,7 +207,7 @@ test('Suivre affiche les dates et les pages sources sur mobile, y compris pour u
   );
   await page.goto('/radar/#series');
   const person = page.getByLabel('Candidat', { exact: true });
-  const configuration = page.getByLabel('Configuration', { exact: true });
+  const configuration = page.getByLabel('Hypothèse testée', { exact: true });
   await person.focus();
   await page.keyboard.press('Tab');
   await expect(configuration).toBeFocused();
@@ -265,7 +283,7 @@ test('Suivre ouvre les séries historiques d’un candidat et cite chaque terrai
   await page
     .getByRole('link', { name: 'Jean-Luc Mélenchon', exact: true })
     .click();
-  const selector = page.getByLabel('Configuration', { exact: true });
+  const selector = page.getByLabel('Hypothèse testée', { exact: true });
   await selector.selectOption(series.id);
   await expect(page).toHaveURL(new RegExp(series.url + '$'));
   const panel = page.locator('#' + series.id);
@@ -313,7 +331,7 @@ test('les séries et la frise conservent leurs observations, dates et sources', 
       row.candidateId === 'philippe' && row.variation.count > 0,
   );
   const person = page.locator('#series-group');
-  const config = page.getByLabel('Configuration', { exact: true });
+  const config = page.getByLabel('Hypothèse testée', { exact: true });
   await person.selectOption('philippe');
   if (chosen) await config.selectOption(chosen.id);
   const target = page.locator(new URL(page.url()).hash);
@@ -333,30 +351,51 @@ test('les séries et la frise conservent leurs observations, dates et sources', 
   ).toBeVisible();
 
   await page.goto('/radar/#chronologie');
-  const survey = page.getByLabel('Enquête de référence');
-  const eventControl = page.getByLabel('Repère de campagne', { exact: true });
+  const survey = page.getByLabel('Sondage', { exact: true });
+  const eventControl = page.getByLabel('Événement ou document (facultatif)', {
+    exact: true,
+  });
   const terrain = data.chronology.terrains[1];
   const event = data.chronology.events.find(
     (row: { dateKind: string }) => row.dateKind !== 'mise-a-jour',
   );
+  await expect(eventControl).toHaveValue('');
+  await expect(page.locator('[data-chron-step="event"]')).toBeHidden();
   await survey.selectOption('terrain-' + terrain.id);
   await eventControl.selectOption('evenement-' + event.id);
-  await expect(page.locator('article#terrain-' + terrain.id)).toContainText(
-    'Publication',
-  );
+  await expect(
+    page
+      .locator('article#terrain-' + terrain.id)
+      .getByRole('link', { name: /Notice, page/ }),
+  ).toBeVisible();
   await expect(page.locator('article#evenement-' + event.id)).toBeVisible();
   await expect(page.locator('[data-chron-relation]')).not.toBeEmpty();
-  const plot = page.locator('.radar-timeline-plot');
-  const marker = plot.locator('[data-chron-position="event"]');
-  await expect(plot).toBeVisible();
-  await expect(marker).not.toHaveAttribute('visibility', 'hidden');
-  await expect(plot.locator('[data-chron-position="guide"]')).toHaveAttribute(
-    'x1',
-    (await marker.getAttribute('x1'))!,
+  await expect(page.locator('[data-chron-label="start"]')).toHaveAttribute(
+    'datetime',
+    terrain.start,
+  );
+  await expect(page.locator('[data-chron-label="end"]')).toHaveAttribute(
+    'datetime',
+    terrain.end,
+  );
+  await expect(
+    page.locator('[data-chron-label="publication"]'),
+  ).toHaveAttribute('datetime', terrain.published);
+  await expect(page.locator('[data-chron-label="event"]')).toHaveAttribute(
+    'datetime',
+    event.date,
+  );
+  const displayedDates = await page
+    .locator('[data-chron-dates] li:visible')
+    .evaluateAll((items) =>
+      items.map((item) => item.querySelector('time')!.dateTime),
+    );
+  expect(displayedDates).toEqual(
+    [terrain.start, terrain.published, event.date].sort(),
   );
   await eventControl.selectOption('');
-  await expect(marker).toHaveAttribute('visibility', 'hidden');
-  await expect(page.locator('[data-chron-label="event"]')).toHaveText('Aucun');
+  await expect(page.locator('[data-chron-step="event"]')).toBeHidden();
+  await expect(page.locator('[data-chron-relation]')).toBeHidden();
   await page.goBack();
   await expect(eventControl).toHaveValue('evenement-' + event.id);
   await page.reload();
@@ -425,7 +464,7 @@ test('le comparateur de sondages conserve les preuves Élabe et les états non t
   }
 });
 
-test('les duels OpinionWay conservent leurs scores, leurs bases et leurs pages', async ({
+test('chaque duel OpinionWay nomme les deux candidats à côté de leurs scores à 320 px', async ({
   browser,
   baseURL,
 }) => {
@@ -437,28 +476,41 @@ test('les duels OpinionWay conservent leurs scores, leurs bases et leurs pages',
   try {
     const page = await context.newPage();
     await page.goto('/radar/enquetes/opinionway-cnews-2026-11-25/');
-    const matrix = page.locator('#duels table.radar-duel-table');
-    await expect(matrix).toBeVisible();
-    await expect(matrix.locator('tbody')).toHaveCount(4);
+    const duels = page.locator('#duels [data-duel]');
+    await expect(duels).toHaveCount(4);
+    const philippe = page.locator('#opinionway-2026-11-26-10400-p13');
+    for (const [name, score] of [
+      ['Marine Le Pen', '59 %'],
+      ['Édouard Philippe', '41 %'],
+    ]) {
+      const reading = philippe
+        .locator('[data-duel-score]')
+        .filter({ has: page.getByText(name, { exact: true }) });
+      await expect(reading.locator('dd')).toHaveText(score);
+    }
+    await expect(philippe).toContainText('482 intentions de vote exprimées');
+    await expect(philippe).toContainText('912 inscrits interrogés');
     await expect(
-      matrix.getByRole('columnheader', { name: 'Marine Le Pen' }),
-    ).toBeVisible();
-    const lisnard = matrix
-      .locator('tbody')
-      .filter({ hasText: 'David Lisnard' });
+      philippe.getByRole('link', { name: 'Notice, p. 13' }),
+    ).toHaveAttribute(
+      'href',
+      /^https:\/\/www\.commission-des-sondages\.fr\/.*#page=13$/,
+    );
+    await expect(philippe).toContainText('29 %');
+    await expect(
+      philippe.getByRole('link', { name: 'Résultats, p. 28' }),
+    ).toHaveAttribute('href', /^https:\/\/www\.opinion-way\.com\/.*#page=28$/);
+    const lisnard = duels.filter({ hasText: 'David Lisnard' });
     await expect(lisnard).toContainText('45 %');
     await expect(lisnard).toContainText('55 %');
     await expect(lisnard).toContainText('451');
-    const report = lisnard.getByRole('link', { name: 'Résultats, p. 19' });
-    await expect(report).toBeVisible();
-    await expect(report).toHaveAttribute(
-      'href',
-      /^https:\/\/www\.opinion-way\.com\/.*#page=19$/,
-    );
     await expect(
-      matrix.locator('tbody').filter({ hasText: 'Raphaël Glucksmann' }),
-    ).toContainText('513');
-    await expect(matrix).not.toContainText('Non testé');
+      lisnard.getByRole('link', { name: 'Résultats, p. 19' }),
+    ).toBeVisible();
+    await expect(duels.filter({ hasText: 'Raphaël Glucksmann' })).toContainText(
+      '513',
+    );
+    await expect(page.locator('#duels')).not.toContainText('Score adverse');
     await expect(page.locator('main')).not.toContainText(
       'premier média inconnu',
     );

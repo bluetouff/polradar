@@ -1,39 +1,160 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import { formatDate } from '../../../lib/data';
-import { comparisonSurveys } from '../../../lib/radar/data';
+import { documentedPolls, formatDate } from '../../../lib/data';
+import { asOf, comparisonSurveys, evidenceFor } from '../../../lib/radar/data';
+import {
+  scenarioDisplayTitle,
+  selectFeaturedPair,
+} from '../../../lib/radar/presentation.mjs';
 import { surveyPage } from '../../../lib/radar/survey-page';
 import '../../../styles/radar.css';
+
+const examples: Record<
+  string,
+  { scenarios: [string, string]; question: string } | undefined
+> = {
+  'harris-2026-12-02': {
+    scenarios: ['harris-2026-12-06-10414-p41', 'harris-2026-12-06-10414-p44'],
+    question: 'Quels scores au premier tour avec ou sans Marine Tondelier ?',
+  },
+  'ifop-2026-11-27': {
+    scenarios: ['ifop-2026-12-01-10405-p9', 'ifop-2026-12-01-10405-p13'],
+    question:
+      'Quels scores avec 16 noms ou avec Gabriel Attal comme seul candidat de la droite et du centre ?',
+  },
+  'elabe-2026-11-12': {
+    scenarios: ['elabe-2026-11-14-philippe', 'elabe-2026-11-14-attal'],
+    question:
+      'Édouard Philippe ou Gabriel Attal, quels scores selon la liste testée ?',
+  },
+  'opinionway-cnews-2026-11-10': {
+    scenarios: [
+      'opinionway-2026-11-12-10371-p13',
+      'opinionway-2026-11-12-10371-p14',
+    ],
+    question: 'Quels scores au premier tour avec ou sans Teddy Riner ?',
+  },
+};
+const listNames = new Intl.ListFormat('fr-FR', { type: 'conjunction' });
+const scenarioName = (id: string) =>
+  scenarioDisplayTitle(
+    evidenceFor(id).title,
+    documentedPolls.find((poll) => poll.id === id)?.results.length,
+  ).replace(/^Premier tour · /, '');
+
+type Survey = (typeof comparisonSurveys)[number];
+function duelTitle(duels: Survey['duels']) {
+  const first = duels[0];
+  if (!first) return '';
+  if (duels.length === 1)
+    return first.rows.map(({ name }) => name).join(' face à ');
+  const common = first.rows.find(({ id }) =>
+    duels.every(({ rows }) => rows.some((row) => row.id === id)),
+  );
+  if (!common) return `${duels.length} duels publiés par l’institut`;
+  if (duels.length > 4) return `${duels.length} duels face à ${common.name}`;
+  const opponents = duels.flatMap(({ rows }) =>
+    rows.filter(({ id }) => id !== common.id).map(({ name }) => name),
+  );
+  return `${listNames.format([...new Set(opponents)])} face à ${common.name}`;
+}
+
+const entries = comparisonSurveys.map((survey) => {
+  const { href } = surveyPage(survey);
+  const example = examples[survey.id];
+  const examplePair =
+    example &&
+    survey.firstRoundPairs.find(
+      ({ aId, bId }) =>
+        example.scenarios.includes(aId) && example.scenarios.includes(bId),
+    );
+  const pair =
+    examplePair ??
+    selectFeaturedPair(
+      survey.referencePairs.length
+        ? survey.referencePairs
+        : survey.firstRoundPairs,
+      asOf,
+    ) ??
+    survey.firstRoundPairs[0];
+  const secondRound = duelTitle(survey.duels);
+  const title = pair
+    ? examplePair && example
+      ? example.question
+      : `${scenarioName(pair.aId)} ou ${scenarioName(pair.bId)} ?`
+    : secondRound;
+  const observation = evidenceFor(pair?.aId ?? survey.duels[0].id);
+  return {
+    ...survey,
+    href,
+    title,
+    destination: `${href}#${pair?.id ?? 'duels'}`,
+    secondRound,
+    commissioner: observation.commissioner,
+    date: survey.published ?? survey.end,
+    dateLabel: survey.published ? 'Publié le' : 'Terrain clos le',
+  };
+});
 ---
 
 <Base
   title="Enquêtes du Radar"
   section="/radar/"
-  description="Comparez les hypothèses de la présidentielle 2027 enquête par enquête et retrouvez les scores, les effectifs et les sources de chaque scénario."
+  description="Comparez les listes testées au premier tour et les duels du second de la présidentielle 2027, avec les résultats et les tableaux des instituts."
 >
-  <div class="radar">
+  <div class="radar radar-survey-catalogue">
     <header class="page-title">
-      <a href="/radar/">Le Radar</a>
-      <h1>Enquêtes du Radar</h1>
+      <a class="catalogue-back" href="/radar/">
+        <span aria-hidden="true">←</span> Le Radar
+      </a>
+      <h1>Les scénarios de la présidentielle 2027</h1>
+      <p>
+        Comparez les listes de candidats testées au premier tour et lisez les
+        résultats des duels du second. Chaque enquête donne accès aux tableaux
+        d’origine.
+      </p>
     </header>
-    {comparisonSurveys.length ? (
-      <ul
-        class="radar-document-list"
-        role="list"
-        aria-label="Enquêtes comparées"
-      >
-        {comparisonSurveys.map((survey) => {
-          const { href, title } = surveyPage(survey);
-          return (
-            <li>
-              <a href={href}>{title}</a>
+    {entries.length ? (
+      <ul class="survey-index" role="list" aria-label="Enquêtes comparées">
+        {entries.map((survey) => (
+          <li class="survey-entry">
+            <p class="survey-byline">
+              <strong>{survey.institute}</strong>
               <span>
-                Terrain terminé le{' '}
-                <time datetime={survey.end}>{formatDate(survey.end)}</time>
+                {survey.dateLabel}{' '}
+                <time datetime={survey.date}>
+                  {formatDate(survey.date).replace(/^1 /, '1er ')}
+                </time>
               </span>
-            </li>
-          );
-        })}
+              <span>Pour {survey.commissioner}</span>
+            </p>
+            <div class="survey-content">
+              <p
+                class:list={[
+                  'survey-round',
+                  { 'survey-round-duel': !survey.firstRoundCount },
+                ]}
+              >
+                {survey.firstRoundCount
+                  ? `Premier tour · ${survey.firstRoundCount} scénarios`
+                  : `Second tour · ${survey.duels.length} duel${survey.duels.length === 1 ? '' : 's'}`}
+              </p>
+              <h2>
+                <a href={survey.destination}>
+                  {survey.title} <span aria-hidden="true">→</span>
+                </a>
+              </h2>
+              {survey.firstRoundCount > 0 && survey.secondRound && (
+                <div class="survey-second-round">
+                  <p class="survey-round survey-round-duel">Second tour</p>
+                  <a href={`${survey.href}#duels`}>
+                    {survey.secondRound} <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              )}
+            </div>
+          </li>
+        ))}
       </ul>
     ) : (
       <p class="radar-absence">
@@ -46,3 +167,104 @@ import '../../../styles/radar.css';
     </nav>
   </div>
 </Base>
+
+<style>
+  .radar-survey-catalogue {
+    max-width: 62rem;
+    margin-inline: auto;
+  }
+  .radar-survey-catalogue .page-title {
+    max-width: 45rem;
+    border: 0;
+    margin: 0;
+    padding-block-end: 1.35rem;
+  }
+  .radar-survey-catalogue h1 {
+    margin-block-start: 0.55rem;
+    font-size: clamp(1.5rem, 3.2vw, 1.75rem);
+  }
+  .radar-survey-catalogue .page-title > p {
+    max-width: 62ch;
+    font-size: 1rem;
+  }
+  .catalogue-back {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2rem;
+    gap: 0.42rem;
+    font-size: 0.875rem;
+    font-weight: 650;
+  }
+  .survey-index {
+    padding: 0;
+    list-style: none;
+    border-block-start: 2px solid var(--radar-ink);
+  }
+  .survey-entry {
+    display: grid;
+    grid-template-columns: minmax(9rem, 1fr) minmax(0, 3fr);
+    gap: 0.6rem clamp(1rem, 4vw, 2.75rem);
+    padding-block: 1.2rem;
+    border-block-end: 1px solid var(--radar-hairline);
+  }
+  .survey-byline {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+    color: var(--radar-muted);
+    font-size: 0.85rem;
+    line-height: 1.43;
+  }
+  .survey-byline strong {
+    color: var(--radar-ink);
+    font-size: 0.96rem;
+  }
+  .survey-content {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .survey-round {
+    color: var(--radar-a);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .survey-round-duel {
+    color: var(--radar-b);
+  }
+  .survey-content h2 {
+    margin-block: 0.18rem 0;
+    font-size: clamp(1.15rem, 2.6vw, 1.4rem);
+    line-height: 1.28;
+    letter-spacing: -0.02em;
+    text-wrap: pretty;
+  }
+  .survey-content a {
+    text-decoration-color: var(--radar-a);
+  }
+  .survey-content a span {
+    display: inline;
+    color: var(--radar-a);
+  }
+  .survey-second-round {
+    margin-block-start: 0.62rem;
+    font-size: 0.94rem;
+    line-height: 1.4;
+  }
+  .radar-survey-catalogue .radar-reading {
+    margin-block-start: 1.2rem;
+  }
+  @media (max-width: 40rem) {
+    .survey-entry {
+      grid-template-columns: minmax(0, 1fr);
+      padding-block: 1.05rem;
+    }
+    .survey-byline {
+      flex-flow: row wrap;
+      align-items: baseline;
+      column-gap: 0.55rem;
+    }
+    .survey-byline span:last-child {
+      flex-basis: 100%;
+    }
+  }
+</style>
