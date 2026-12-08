@@ -7,35 +7,35 @@
       "title": "Next French Presidential Election",
       "url": "https://polymarket.com/event/next-french-presidential-election",
       "apiUrl": "https://gamma-api.polymarket.com/events/slug/next-french-presidential-election",
-      "observedAt": "2026-12-07T20:42:30.021998Z",
+      "observedAt": "2026-12-08T19:30:45.806573Z",
       "status": "available",
       "error": null,
       "volumeUnit": "dollars",
-      "volume": 197702830.083383,
+      "volume": 198773268.062925,
       "rules": "The next French presidential election is currently expected to be held around April 2027.  This market pertains to the outcome of the next French presidential election, regardless of whether it follows the scheduled end of the current term or is held earlier. \n\nThe President of France is elected via a two-round system; a candidate must secure over 50% of the vote to win outright in the first round. If no candidate achieves this, the top two contenders advance to a runoff.\n\nThis market will resolve according to the candidate who wins this election.\n\nThis market includes any potential second round. If, for any reason, the results of the election are not known by December 31, 2027, 11:59 PM ET, this market will resolve to \"Other\".\n\nThis market will resolve based on the result of the election as indicated by a consensus of credible reporting. If there is ambiguity, this market will resolve based solely on the official results as reported by the French Government, specifically the Ministry of the Interior (https://www.interieur.gouv.fr/).",
       "contracts": [
         {
           "id": "679018",
           "label": "Marine Le Pen",
           "question": "Will Marine Le Pen win the 2027 French presidential election?",
-          "bid": 0.376,
-          "ask": 0.379,
+          "bid": 0.379,
+          "ask": 0.38,
           "lastPrice": 0.379,
-          "updatedAt": "2026-12-07T20:41:07.593873Z",
-          "volume": 7376991.629783999,
-          "liquidity": 470905.57403,
+          "updatedAt": "2026-12-08T19:24:32.34149Z",
+          "volume": 7439803.231865,
+          "liquidity": 516711.66513,
           "rules": ""
         },
         {
           "id": "679019",
           "label": "Jordan Bardella",
           "question": "Will Jordan Bardella win the 2027 French presidential election?",
-          "bid": 0.012,
-          "ask": 0.013,
-          "lastPrice": 0.013,
-          "updatedAt": "2026-12-07T20:40:30.958473Z",
-          "volume": 4698913.407387,
-          "liquidity": 383930.71715,
+          "bid": 0.013,
+          "ask": 0.014,
+          "lastPrice": 0.014,
+          "updatedAt": "2026-12-08T19:24:32.34149Z",
+          "volume": 4715185.923322,
+          "liquidity": 382335.06332,
           "rules": ""
         },
         {
@@ -45,33 +45,33 @@
           "bid": 0.001,
           "ask": 0.002,
           "lastPrice": 0.001,
-          "updatedAt": "2026-12-07T20:40:30.958473Z",
-          "volume": 4360299.897399999,
-          "liquidity": 1061724.39843,
+          "updatedAt": "2026-12-08T19:24:32.34149Z",
+          "volume": 4380071.8454,
+          "liquidity": 1050589.73091,
           "rules": ""
         },
         {
           "id": "679021",
           "label": "Édouard Philippe",
           "question": "Will Édouard Philippe win the 2027 French presidential election?",
-          "bid": 0.016,
-          "ask": 0.018,
-          "lastPrice": 0.016,
-          "updatedAt": "2026-12-07T20:40:30.958473Z",
-          "volume": 4764767.539597001,
-          "liquidity": 250248.45831,
+          "bid": 0.015,
+          "ask": 0.016,
+          "lastPrice": 0.015,
+          "updatedAt": "2026-12-08T19:24:32.34149Z",
+          "volume": 4781265.819849001,
+          "liquidity": 280763.52572,
           "rules": ""
         },
         {
           "id": "679022",
           "label": "David Lisnard",
           "question": "Will David Lisnard win the 2027 French presidential election?",
-          "bid": 0.361,
-          "ask": 0.362,
-          "lastPrice": 0.361,
-          "updatedAt": "2026-12-07T20:41:08.066321Z",
-          "volume": 10716442.488007002,
-          "liquidity": 389270.79149,
+          "bid": 0.37,
+          "ask": 0.371,
+          "lastPrice": 0.371,
+          "updatedAt": "2026-12-08T19:24:32.34149Z",
+          "volume": 10874262.223462999,
+          "liquidity": 452754.05052,
           "rules": ""
         },
         {
@@ -81,9 +81,9 @@
           "bid": null,
           "ask": 0.001,
           "lastPrice": 0.001,
-          "updatedAt": "2026-12-07T20:40:30.958473Z",
-          "volume": 7582345.165821001,
-          "liquidity": 542416.32782,
+          "updatedAt": "2026-12-08T19:24:32.34149Z",
+          "volume": 7631355.165821002,
+          "liquidity": 514158.41341,
           "rules": ""
         },
         {
@@ -93,9 +93,9 @@
           "bid": null,
           "ask": 0.001,
           "lastPrice": 0.001,
-          "updatedAt": "2026-12-07T20:36:30.576686Z",
+          "updatedAt": "2026-12-08T19:22:32.321469Z",
           "volume": 3710336.4822649998,
-          "liquidity": 963711.60485,
+          "liquidity": 967823.46532,
           "rules": ""
         },
         {
@@ -105,9 +105,9 @@
           "bid": null,
           "ask": 0.001,
           "lastPrice": 0.001,
-          "updatedAt": "2026-12-07T20:36:30.576686Z",
+          "updatedAt": "2026-12-08T19:24:32.34149Z",
           "volume": 4930209.688626999,
-          "liquidity": 755540.69239,
+          "liquidity": 760121.84136,
           "rules": ""
         },
         {
@@ -117,57 +117,57 @@
           "bid": 0.002,
           "ask": 0.003,
           "lastPrice": 0.002,
-          "updatedAt": "2026-12-07T20:40:30.958473Z",
-          "volume": 4917458.018428,
-          "liquidity": 822380.47575,
+          "updatedAt": "2026-12-08T19:24:32.34149Z",
+          "volume": 4936411.138427999,
+          "liquidity": 838742.19562,
           "rules": ""
         },
         {
           "id": "679027",
           "label": "Bruno Retailleau",
           "question": "Will Bruno Retailleau win the 2027 French presidential election?",
-          "bid": null,
-          "ask": 0.001,
+          "bid": 0.001,
+          "ask": 0.002,
           "lastPrice": 0.001,
-          "updatedAt": "2026-12-07T20:40:30.958473Z",
-          "volume": 5226582.269006999,
-          "liquidity": 601978.19908,
+          "updatedAt": "2026-12-08T19:24:32.34149Z",
+          "volume": 5273069.007007001,
+          "liquidity": 639650.75984,
           "rules": ""
         },
         {
           "id": "679028",
           "label": "François Hollande",
           "question": "Will François Hollande win the 2027 French presidential election?",
-          "bid": 0.048,
-          "ask": 0.052,
-          "lastPrice": 0.048,
-          "updatedAt": "2026-12-07T20:40:30.958473Z",
-          "volume": 4936667.558692001,
-          "liquidity": 381130.0861,
+          "bid": 0.04,
+          "ask": 0.044,
+          "lastPrice": 0.04,
+          "updatedAt": "2026-12-08T19:24:32.34149Z",
+          "volume": 4979074.404594999,
+          "liquidity": 386044.81184,
           "rules": ""
         },
         {
           "id": "679029",
           "label": "Raphaël Glucksmann",
           "question": "Will Raphaël Glucksmann win the 2027 French presidential election?",
-          "bid": 0.016,
-          "ask": 0.019,
-          "lastPrice": 0.018,
-          "updatedAt": "2026-12-07T20:40:30.958473Z",
-          "volume": 5003271.928808999,
-          "liquidity": 479947.57844,
+          "bid": 0.015,
+          "ask": 0.017,
+          "lastPrice": 0.017,
+          "updatedAt": "2026-12-08T19:24:32.34149Z",
+          "volume": 5043469.8807459995,
+          "liquidity": 473402.88641,
           "rules": ""
         },
         {
           "id": "679030",
           "label": "Jean-Luc Mélenchon",
           "question": "Will Jean-Luc Mélenchon win the 2027 French presidential election?",
-          "bid": 0.14,
-          "ask": 0.15,
-          "lastPrice": 0.15,
-          "updatedAt": "2026-12-07T20:41:08.563008Z",
-          "volume": 5021561.346488001,
-          "liquidity": 699097.1219,
+          "bid": 0.1,
+          "ask": 0.11,
+          "lastPrice": 0.11,
+          "updatedAt": "2026-12-08T19:24:32.34149Z",
+          "volume": 5121287.226484,
+          "liquidity": 824895.6286,
           "rules": ""
         },
         {
@@ -177,9 +177,9 @@
           "bid": null,
           "ask": 0.001,
           "lastPrice": 0.001,
-          "updatedAt": "2026-12-07T20:40:30.958473Z",
+          "updatedAt": "2026-12-08T19:24:32.34149Z",
           "volume": 4737596.139947,
-          "liquidity": 1231632.39611,
+          "liquidity": 1235785.91451,
           "rules": ""
         },
         {
@@ -189,9 +189,9 @@
           "bid": null,
           "ask": 0.001,
           "lastPrice": 0.001,
-          "updatedAt": "2026-12-07T20:40:30.958473Z",
+          "updatedAt": "2026-12-08T19:24:32.34149Z",
           "volume": 5069956.7470080005,
-          "liquidity": 155112.09691,
+          "liquidity": 159712.81748,
           "rules": ""
         },
         {
@@ -201,21 +201,21 @@
           "bid": null,
           "ask": 0.001,
           "lastPrice": 0.001,
-          "updatedAt": "2026-12-07T20:40:30.958473Z",
+          "updatedAt": "2026-12-08T19:22:32.321469Z",
           "volume": 6435165.744355001,
-          "liquidity": 876333.91038,
+          "liquidity": 875912.5686,
           "rules": ""
         },
         {
           "id": "679034",
           "label": "Dominique de Villepin",
           "question": "Will Dominique de Villepin win the 2027 French presidential election?",
-          "bid": 0.014,
+          "bid": 0.013,
           "ask": 0.015,
-          "lastPrice": 0.015,
-          "updatedAt": "2026-12-07T20:36:30.576686Z",
-          "volume": 5271330.761674999,
-          "liquidity": 290699.60173,
+          "lastPrice": 0.014,
+          "updatedAt": "2026-12-08T19:24:32.34149Z",
+          "volume": 5366870.109514001,
+          "liquidity": 284553.34967,
           "rules": ""
         },
         {
@@ -225,9 +225,9 @@
           "bid": null,
           "ask": 0.001,
           "lastPrice": 0.001,
-          "updatedAt": "2026-12-07T20:40:30.958473Z",
-          "volume": 7066086.052871,
-          "liquidity": 429557.17714,
+          "updatedAt": "2026-12-08T19:22:32.321469Z",
+          "volume": 7267056.052871,
+          "liquidity": 217855.61129,
           "rules": ""
         },
         {
@@ -237,9 +237,9 @@
           "bid": null,
           "ask": 0.001,
           "lastPrice": 0.001,
-          "updatedAt": "2026-12-07T20:40:30.958473Z",
+          "updatedAt": "2026-12-08T19:22:32.321469Z",
           "volume": 6620364.207451,
-          "liquidity": 487390.80296,
+          "liquidity": 477912.03061,
           "rules": ""
         },
         {
@@ -249,9 +249,9 @@
           "bid": null,
           "ask": 0.001,
           "lastPrice": 0.001,
-          "updatedAt": "2026-12-07T20:36:30.576686Z",
+          "updatedAt": "2026-12-08T19:24:32.34149Z",
           "volume": 4996099.031528,
-          "liquidity": 989369.33398,
+          "liquidity": 993251.21048,
           "rules": ""
         },
         {
@@ -261,9 +261,9 @@
           "bid": null,
           "ask": 0.001,
           "lastPrice": 0.001,
-          "updatedAt": "2026-12-07T20:40:30.958473Z",
+          "updatedAt": "2026-12-08T19:24:32.34149Z",
           "volume": 5005207.895842999,
-          "liquidity": 747965.51031,
+          "liquidity": 753000.49785,
           "rules": ""
         },
         {
@@ -273,9 +273,9 @@
           "bid": null,
           "ask": 0.001,
           "lastPrice": 0.001,
-          "updatedAt": "2026-12-07T20:36:30.576686Z",
+          "updatedAt": "2026-12-08T19:22:32.321469Z",
           "volume": 5331742.287684,
-          "liquidity": 942323.91157,
+          "liquidity": 942936.40404,
           "rules": ""
         },
         {
@@ -285,9 +285,9 @@
           "bid": null,
           "ask": 0.001,
           "lastPrice": 0.001,
-          "updatedAt": "2026-12-07T20:36:30.576686Z",
+          "updatedAt": "2026-12-08T19:24:32.34149Z",
           "volume": 4074943.5542620006,
-          "liquidity": 1006754.561,
+          "liquidity": 1007830.35829,
           "rules": ""
         },
         {
@@ -297,9 +297,9 @@
           "bid": null,
           "ask": 0.001,
           "lastPrice": 0.001,
-          "updatedAt": "2026-12-07T20:36:30.576686Z",
+          "updatedAt": "2026-12-08T19:24:32.34149Z",
           "volume": 5955334.321652,
-          "liquidity": 1010964.43842,
+          "liquidity": 1011959.91489,
           "rules": ""
         },
         {
@@ -309,9 +309,9 @@
           "bid": null,
           "ask": 0.001,
           "lastPrice": 0.001,
-          "updatedAt": "2026-12-07T20:40:30.958473Z",
+          "updatedAt": "2026-12-08T19:22:32.321469Z",
           "volume": 5558940.311541,
-          "liquidity": 892891.71021,
+          "liquidity": 893028.62972,
           "rules": ""
         },
         {
@@ -321,9 +321,9 @@
           "bid": null,
           "ask": 0.001,
           "lastPrice": 0.001,
-          "updatedAt": "2026-12-07T20:38:31.007521Z",
-          "volume": 5895358.359579001,
-          "liquidity": 954441.98243,
+          "updatedAt": "2026-12-08T19:22:32.321469Z",
+          "volume": 5896498.359579001,
+          "liquidity": 959252.5745,
           "rules": ""
         },
         {
@@ -333,9 +333,9 @@
           "bid": null,
           "ask": 0.001,
           "lastPrice": 0.001,
-          "updatedAt": "2026-12-07T20:38:31.007521Z",
+          "updatedAt": "2026-12-08T19:22:32.321469Z",
           "volume": 2080985.5048840004,
-          "liquidity": 443519.50683,
+          "liquidity": 447450.89233,
           "rules": ""
         },
         {
@@ -345,9 +345,9 @@
           "bid": null,
           "ask": 0.001,
           "lastPrice": 0.001,
-          "updatedAt": "2026-12-07T20:40:30.958473Z",
-          "volume": 2209619.53079,
-          "liquidity": 628182.12245,
+          "updatedAt": "2026-12-08T19:24:32.34149Z",
+          "volume": 2215420.10079,
+          "liquidity": 643606.90722,
           "rules": ""
         },
         {
@@ -357,9 +357,9 @@
           "bid": null,
           "ask": 0.001,
           "lastPrice": 0.001,
-          "updatedAt": "2026-12-07T20:38:31.007521Z",
+          "updatedAt": "2026-12-08T19:22:32.321469Z",
           "volume": 4748693.773386999,
-          "liquidity": 1012429.08422,
+          "liquidity": 1012366.65683,
           "rules": ""
         },
         {
@@ -369,9 +369,9 @@
           "bid": null,
           "ask": 0.001,
           "lastPrice": 0.001,
-          "updatedAt": "2026-12-07T20:38:31.007521Z",
+          "updatedAt": "2026-12-08T19:24:32.34149Z",
           "volume": 2765674.048277999,
-          "liquidity": 452500.12139,
+          "liquidity": 457709.4495,
           "rules": ""
         },
         {
@@ -381,9 +381,9 @@
           "bid": null,
           "ask": 0.001,
           "lastPrice": 0.001,
-          "updatedAt": "2026-12-07T20:40:30.958473Z",
+          "updatedAt": "2026-12-08T19:24:32.34149Z",
           "volume": 5281171.483263,
-          "liquidity": 523267.81813,
+          "liquidity": 528818.9832,
           "rules": ""
         },
         {
@@ -393,9 +393,9 @@
           "bid": null,
           "ask": 0.001,
           "lastPrice": 0.001,
-          "updatedAt": "2026-12-07T20:38:31.007521Z",
+          "updatedAt": "2026-12-08T19:24:32.34149Z",
           "volume": 6458556.687722001,
-          "liquidity": 970846.98437,
+          "liquidity": 975405.87165,
           "rules": ""
         },
         {
@@ -405,9 +405,9 @@
           "bid": 0.001,
           "ask": 0.002,
           "lastPrice": 0.001,
-          "updatedAt": "2026-12-07T20:38:31.007521Z",
-          "volume": 4332318.389109001,
-          "liquidity": 788493.03355,
+          "updatedAt": "2026-12-08T19:24:32.34149Z",
+          "volume": 4368969.656109,
+          "liquidity": 766934.47848,
           "rules": ""
         },
         {
@@ -417,9 +417,9 @@
           "bid": null,
           "ask": 0.001,
           "lastPrice": 0.001,
-          "updatedAt": "2026-12-07T20:40:30.958473Z",
+          "updatedAt": "2026-12-08T19:22:32.321469Z",
           "volume": 2394454.423277,
-          "liquidity": 377693.46037,
+          "liquidity": 382038.61485,
           "rules": ""
         },
         {
@@ -429,9 +429,9 @@
           "bid": null,
           "ask": 0.001,
           "lastPrice": 0.001,
-          "updatedAt": "2026-12-07T20:40:30.958473Z",
+          "updatedAt": "2026-12-08T19:22:32.321469Z",
           "volume": 4313062.675065,
-          "liquidity": 934588.06227,
+          "liquidity": 933152.9179,
           "rules": ""
         },
         {
@@ -440,10 +440,10 @@
           "question": "Will Sébastien Lecornu win the 2027 French presidential election?",
           "bid": null,
           "ask": 0.001,
-          "lastPrice": 0.002,
-          "updatedAt": "2026-12-07T20:36:30.576686Z",
-          "volume": 3406589.3036559997,
-          "liquidity": 346507.91188,
+          "lastPrice": 0.001,
+          "updatedAt": "2026-12-08T19:22:32.321469Z",
+          "volume": 3407589.303656,
+          "liquidity": 339229.4869,
           "rules": ""
         },
         {
@@ -453,9 +453,9 @@
           "bid": null,
           "ask": 0.001,
           "lastPrice": 0.001,
-          "updatedAt": "2026-12-07T20:38:31.007521Z",
+          "updatedAt": "2026-12-08T19:24:32.34149Z",
           "volume": 1334156.599283,
-          "liquidity": 1344825.46717,
+          "liquidity": 1350070.58757,
           "rules": ""
         },
         {
@@ -465,9 +465,9 @@
           "bid": null,
           "ask": 0.001,
           "lastPrice": 0.001,
-          "updatedAt": "2026-12-07T20:38:31.007521Z",
+          "updatedAt": "2026-12-08T19:22:32.321469Z",
           "volume": 424789.41799999995,
-          "liquidity": 935609.30334,
+          "liquidity": 936568.84829,
           "rules": ""
         },
         {
@@ -477,9 +477,9 @@
           "bid": null,
           "ask": 0.001,
           "lastPrice": 0.001,
-          "updatedAt": "2026-12-07T20:40:30.958473Z",
+          "updatedAt": "2026-12-08T19:24:32.34149Z",
           "volume": 751493.243586,
-          "liquidity": 935143.79693,
+          "liquidity": 936786.06777,
           "rules": ""
         },
         {
@@ -489,9 +489,9 @@
           "bid": null,
           "ask": 0.001,
           "lastPrice": 0.001,
-          "updatedAt": "2026-12-07T20:40:30.958473Z",
+          "updatedAt": "2026-12-08T19:24:32.34149Z",
           "volume": 2148065.847783,
-          "liquidity": 396766.23073,
+          "liquidity": 415848.82377,
           "rules": ""
         },
         {
@@ -501,21 +501,21 @@
           "bid": null,
           "ask": 0.001,
           "lastPrice": 0.001,
-          "updatedAt": "2026-12-07T20:40:30.958473Z",
-          "volume": 1196730.743,
-          "liquidity": 570961.36819,
+          "updatedAt": "2026-12-08T19:22:32.321469Z",
+          "volume": 1226730.743,
+          "liquidity": 562077.93273,
           "rules": ""
         },
         {
           "id": "679060",
           "label": "Christine Lagarde",
           "question": "Will Christine Lagarde win the 2027 French presidential election?",
-          "bid": 0.006,
-          "ask": 0.007,
-          "lastPrice": 0.008,
-          "updatedAt": "2026-12-07T20:38:31.007521Z",
-          "volume": 4619375.839414,
-          "liquidity": 266641.1728,
+          "bid": 0.005,
+          "ask": 0.006,
+          "lastPrice": 0.004,
+          "updatedAt": "2026-12-08T19:22:32.321469Z",
+          "volume": 4654448.806557,
+          "liquidity": 258487.39353,
           "rules": ""
         },
         {
@@ -525,9 +525,9 @@
           "bid": null,
           "ask": 0.001,
           "lastPrice": 0.001,
-          "updatedAt": "2026-12-07T20:40:30.958473Z",
+          "updatedAt": "2026-12-08T19:24:32.34149Z",
           "volume": 293045.511,
-          "liquidity": 620801.60465,
+          "liquidity": 625026.50696,
           "rules": ""
         },
         {
@@ -537,9 +537,9 @@
           "bid": null,
           "ask": 0.001,
           "lastPrice": 0.001,
-          "updatedAt": "2026-12-07T20:38:31.007521Z",
+          "updatedAt": "2026-12-08T19:24:32.34149Z",
           "volume": 4100,
-          "liquidity": 735306.35966,
+          "liquidity": 736345.54587,
           "rules": ""
         },
         {
@@ -549,9 +549,9 @@
           "bid": null,
           "ask": 0.001,
           "lastPrice": 0.001,
-          "updatedAt": "2026-12-07T20:40:30.958473Z",
-          "volume": 749885.0959679999,
-          "liquidity": 715928.1339,
+          "updatedAt": "2026-12-08T19:24:32.34149Z",
+          "volume": 782980.1459679999,
+          "liquidity": 698588.0652,
           "rules": ""
         },
         {
@@ -560,22 +560,22 @@
           "question": "Will Teddy Riner win the 2027 French presidential election?",
           "bid": 0.001,
           "ask": 0.002,
-          "lastPrice": 0.002,
-          "updatedAt": "2026-12-07T20:40:30.958473Z",
-          "volume": 1923826.7534160002,
-          "liquidity": 705737.51752,
+          "lastPrice": 0.001,
+          "updatedAt": "2026-12-08T19:24:32.34149Z",
+          "volume": 1933963.7834160002,
+          "liquidity": 711149.41198,
           "rules": ""
         },
         {
           "id": "679065",
           "label": "Emmanuel Macron",
           "question": "Will Emmanuel Macron win the 2027 French presidential election?",
-          "bid": 0.006,
-          "ask": 0.007,
-          "lastPrice": 0.007,
-          "updatedAt": "2026-12-07T20:40:30.958473Z",
-          "volume": 1002262.3767939999,
-          "liquidity": 119689.23353,
+          "bid": 0.004,
+          "ask": 0.005,
+          "lastPrice": 0.005,
+          "updatedAt": "2026-12-08T19:24:32.34149Z",
+          "volume": 1053339.5067939998,
+          "liquidity": 133993.01017,
           "rules": ""
         }
       ]
@@ -586,11 +586,11 @@
       "title": "Next French presidential election winner?",
       "url": "https://external-api.kalshi.com/trade-api/v2/events/KXFRENCHPRES-27?with_nested_markets=true",
       "apiUrl": "https://external-api.kalshi.com/trade-api/v2/events/KXFRENCHPRES-27?with_nested_markets=true",
-      "observedAt": "2026-12-07T20:42:30.289336Z",
+      "observedAt": "2026-12-08T19:30:46.127071Z",
       "status": "available",
       "error": null,
       "volumeUnit": "contrats",
-      "volume": 11063932.22,
+      "volume": 11111345.8,
       "rules": "Chaque contrat est réglé sur la victoire de la personnalité nommée à la prochaine élection présidentielle française. Les règles propres à chaque contrat sont reproduites ci-dessous.",
       "contracts": [
         {
@@ -613,7 +613,7 @@
           "ask": 0.003,
           "lastPrice": 0.002,
           "updatedAt": "2026-11-30T23:32:18.750649Z",
-          "volume": 407598.08,
+          "volume": 407649.08,
           "liquidity": null,
           "rules": "If Éric Zemmour wins the next French presidential election, then the market resolves to Yes."
         },
@@ -621,11 +621,11 @@
           "id": "KXFRENCHPRES-27-MLEP",
           "label": "Marine Le Pen",
           "question": "Will Marine Le Pen win the 2027 French presidential election?",
-          "bid": 0.42,
-          "ask": 0.43,
-          "lastPrice": 0.42,
+          "bid": 0.39,
+          "ask": 0.4,
+          "lastPrice": 0.4,
           "updatedAt": "2026-11-30T23:32:18.750649Z",
-          "volume": 832402.74,
+          "volume": 846555.69,
           "liquidity": null,
           "rules": "If Marine Le Pen wins the next French presidential election, then the market resolves to Yes."
         },
@@ -633,11 +633,11 @@
           "id": "KXFRENCHPRES-27-JBAR",
           "label": "Jordan Bardella",
           "question": "Will Jordan Bardella win the 2027 French presidential election?",
-          "bid": 0.02,
-          "ask": 0.021,
+          "bid": 0.019,
+          "ask": 0.02,
           "lastPrice": 0.02,
           "updatedAt": "2026-11-30T23:32:18.750649Z",
-          "volume": 464647.45,
+          "volume": 464815.45,
           "liquidity": null,
           "rules": "If Jordan Bardella wins the next French presidential election, then the market resolves to Yes."
         },
@@ -649,7 +649,7 @@
           "ask": 0.004,
           "lastPrice": 0.003,
           "updatedAt": "2026-11-30T23:32:18.750649Z",
-          "volume": 371821.54,
+          "volume": 371872.54,
           "liquidity": null,
           "rules": "If Michel Barnier wins the next French presidential election, then the market resolves to Yes."
         },
@@ -661,7 +661,7 @@
           "ask": 0.003,
           "lastPrice": 0.002,
           "updatedAt": "2026-11-30T23:32:18.750649Z",
-          "volume": 430682.2,
+          "volume": 430733.2,
           "liquidity": null,
           "rules": "If Xavier Bertrand wins the next French presidential election, then the market resolves to Yes."
         },
@@ -669,11 +669,11 @@
           "id": "KXFRENCHPRES-27-DLIS",
           "label": "David Lisnard",
           "question": "Will David Lisnard win the 2027 French presidential election?",
-          "bid": 0.35,
-          "ask": 0.36,
-          "lastPrice": 0.36,
+          "bid": 0.37,
+          "ask": 0.38,
+          "lastPrice": 0.38,
           "updatedAt": "2026-11-30T23:32:18.750649Z",
-          "volume": 700453.4,
+          "volume": 723479.74,
           "liquidity": null,
           "rules": "If David Lisnard wins the next French presidential election, then the market resolves to Yes."
         },
@@ -685,7 +685,7 @@
           "ask": 0.002,
           "lastPrice": 0.001,
           "updatedAt": "2026-11-30T23:32:18.750649Z",
-          "volume": 394831.24,
+          "volume": 394882.24,
           "liquidity": null,
           "rules": "If Valérie Pécresse wins the next French presidential election, then the market resolves to Yes."
         },
@@ -709,7 +709,7 @@
           "ask": 0.002,
           "lastPrice": 0.001,
           "updatedAt": "2026-11-30T23:32:18.750649Z",
-          "volume": 192182.53,
+          "volume": 192233.53,
           "liquidity": null,
           "rules": "If Laurent Wauquiez wins the next French presidential election, then the market resolves to Yes."
         },
@@ -719,9 +719,9 @@
           "question": "Will Gabriel Attal win the 2027 French presidential election?",
           "bid": 0.002,
           "ask": 0.003,
-          "lastPrice": 0.003,
+          "lastPrice": 0.002,
           "updatedAt": "2026-11-30T23:32:18.750649Z",
-          "volume": 302769.32,
+          "volume": 302820.32,
           "liquidity": null,
           "rules": "If Gabriel Attal wins the next French presidential election, then the market resolves to Yes."
         },
@@ -733,7 +733,7 @@
           "ask": 0.002,
           "lastPrice": 0.001,
           "updatedAt": "2026-11-30T23:32:18.750649Z",
-          "volume": 142149.97,
+          "volume": 142200.97,
           "liquidity": null,
           "rules": "If Élisabeth Borne wins the next French presidential election, then the market resolves to Yes."
         },
@@ -745,7 +745,7 @@
           "ask": 0.003,
           "lastPrice": 0.002,
           "updatedAt": "2026-11-30T23:32:18.750649Z",
-          "volume": 270263.15,
+          "volume": 270314.15,
           "liquidity": null,
           "rules": "If Yaël Braun-Pivet wins the next French presidential election, then the market resolves to Yes."
         },
@@ -757,7 +757,7 @@
           "ask": 0.002,
           "lastPrice": 0.001,
           "updatedAt": "2026-11-30T23:32:18.750649Z",
-          "volume": 180254.05,
+          "volume": 180305.05,
           "liquidity": null,
           "rules": "If Jean Castex wins the next French presidential election, then the market resolves to Yes."
         },
@@ -769,7 +769,7 @@
           "ask": 0.005,
           "lastPrice": 0.004,
           "updatedAt": "2026-11-30T23:32:18.750649Z",
-          "volume": 457223.42,
+          "volume": 457274.42,
           "liquidity": null,
           "rules": "If Gérald Darmanin wins the next French presidential election, then the market resolves to Yes."
         },
@@ -781,7 +781,7 @@
           "ask": 0.002,
           "lastPrice": 0.001,
           "updatedAt": "2026-11-30T23:32:18.750649Z",
-          "volume": 173003.21,
+          "volume": 173054.21,
           "liquidity": null,
           "rules": "If Bruno Le Maire wins the next French presidential election, then the market resolves to Yes."
         },
@@ -793,7 +793,7 @@
           "ask": 0.002,
           "lastPrice": 0.001,
           "updatedAt": "2026-11-30T23:32:18.750649Z",
-          "volume": 512261.89,
+          "volume": 512312.89,
           "liquidity": null,
           "rules": "If François Bayrou wins the next French presidential election, then the market resolves to Yes."
         },
@@ -805,7 +805,7 @@
           "ask": 0.002,
           "lastPrice": 0.001,
           "updatedAt": "2026-11-30T23:32:18.750649Z",
-          "volume": 428993.92,
+          "volume": 429044.92,
           "liquidity": null,
           "rules": "If Bernard Cazeneuve wins the next French presidential election, then the market resolves to Yes."
         },
@@ -817,7 +817,7 @@
           "ask": 0.002,
           "lastPrice": 0.001,
           "updatedAt": "2026-11-30T23:32:18.750649Z",
-          "volume": 374482.44,
+          "volume": 374533.44,
           "liquidity": null,
           "rules": "If Carole Delga wins the next French presidential election, then the market resolves to Yes."
         },
@@ -829,7 +829,7 @@
           "ask": 0.002,
           "lastPrice": 0.001,
           "updatedAt": "2026-11-30T23:32:18.750649Z",
-          "volume": 317896.54,
+          "volume": 317947.54,
           "liquidity": null,
           "rules": "If Olivier Faure wins the next French presidential election, then the market resolves to Yes."
         },
@@ -841,7 +841,7 @@
           "ask": 0.002,
           "lastPrice": 0.001,
           "updatedAt": "2026-11-30T23:32:18.750649Z",
-          "volume": 479435.74,
+          "volume": 479486.74,
           "liquidity": null,
           "rules": "If Manuel Bompard wins the next French presidential election, then the market resolves to Yes."
         },
@@ -853,7 +853,7 @@
           "ask": 0.002,
           "lastPrice": 0.001,
           "updatedAt": "2026-11-30T23:32:18.750649Z",
-          "volume": 567404.06,
+          "volume": 567455.06,
           "liquidity": null,
           "rules": "If Mathilde Panot wins the next French presidential election, then the market resolves to Yes."
         },
@@ -865,7 +865,7 @@
           "ask": 0.11,
           "lastPrice": 0.11,
           "updatedAt": "2026-11-30T23:32:18.750649Z",
-          "volume": 430422.26,
+          "volume": 435165.37,
           "liquidity": null,
           "rules": "If Jean-Luc Mélenchon wins the next French presidential election, then the market resolves to Yes."
         },
@@ -877,7 +877,7 @@
           "ask": 0.002,
           "lastPrice": 0.001,
           "updatedAt": "2026-11-30T23:32:18.750649Z",
-          "volume": 497181.92,
+          "volume": 497366.92,
           "liquidity": null,
           "rules": "If François Ruffin wins the next French presidential election, then the market resolves to Yes."
         },
@@ -885,11 +885,11 @@
           "id": "KXFRENCHPRES-27-DVIL",
           "label": "Dominique de Villepin",
           "question": "Will Dominique de Villepin win the 2027 French presidential election?",
-          "bid": 0.009,
-          "ask": 0.01,
-          "lastPrice": 0.01,
+          "bid": 0.008,
+          "ask": 0.009,
+          "lastPrice": 0.009,
           "updatedAt": "2026-11-30T23:32:18.750649Z",
-          "volume": 146966.39,
+          "volume": 151166.39,
           "liquidity": null,
           "rules": "If Dominique de Villepin wins the next French presidential election, then the market resolves to Yes."
         },
@@ -897,11 +897,11 @@
           "id": "KXFRENCHPRES-27-SLEC",
           "label": "Sébastien Lecornu",
           "question": "Will Sébastien Lecornu win the 2027 French presidential election?",
-          "bid": 0.004,
+          "bid": 0.003,
           "ask": 0.005,
-          "lastPrice": 0.003,
+          "lastPrice": 0.004,
           "updatedAt": "2026-11-30T23:32:18.750649Z",
-          "volume": 410337.69,
+          "volume": 410357.87,
           "liquidity": null,
           "rules": "If Sébastien Lecornu wins the next French presidential election, then the market resolves to Yes."
         },
@@ -913,7 +913,7 @@
           "ask": 0.003,
           "lastPrice": 0.002,
           "updatedAt": "2026-11-30T23:32:18.750649Z",
-          "volume": 334012.41,
+          "volume": 334063.41,
           "liquidity": null,
           "rules": "If Sarah Knafo wins the next French presidential election, then the market resolves to Yes."
         },
