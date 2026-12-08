@@ -1,0 +1,112 @@
+---
+import {
+  percent,
+  seriesFrame,
+  seriesPlot,
+  shortTimelineDate,
+} from '../lib/radar/graphics.mjs';
+
+interface Props {
+  observations: { end: string; institute: string; value: number }[];
+  frame: NonNullable<ReturnType<typeof seriesFrame>>;
+}
+const { observations, frame } = Astro.props;
+const ticks = [frame.max, (frame.max + frame.min) / 2, frame.min];
+const marks = frame.marks.map((mark, i) => ({ ...mark, ...observations[i] }));
+const ordered = [...marks].sort((a, b) => a.x - b.x);
+const spansYears =
+  observations[0].end.slice(0, 4) !== observations.at(-1)!.end.slice(0, 4);
+const formatDate = spansYears
+  ? new Intl.DateTimeFormat('fr-FR', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      timeZone: 'UTC',
+    }).format
+  : shortTimelineDate;
+const separated = ordered.every(
+  (mark, i) =>
+    i === 0 ||
+    mark.x - ordered[i - 1].x >= (i === 1 ? 108 : spansYears ? 96 : 59),
+);
+const dates = separated ? ordered : [ordered[0], ordered.at(-1)!];
+const connect =
+  new Set(observations.map(({ institute }) => institute)).size === 1 &&
+  new Set(observations.map(({ end }) => end)).size === observations.length;
+---
+
+<figure class="radar-follow-plot">
+  <figcaption class="radar-follow-plot-caption">
+    <span>Fin du terrain</span>
+    <span>
+      Échelle de {percent(frame.min)} à {percent(frame.max)}
+    </span>
+  </figcaption>
+  <svg viewBox="0 0 360 166" aria-hidden="true">
+    {ticks.map((value, index) => {
+      const y =
+        seriesPlot.top + (index * (seriesPlot.bottom - seriesPlot.top)) / 2;
+      return (
+        <>
+          <line class="radar-follow-gridline" x1="46" x2="339" y1={y} y2={y} />
+          <text class="radar-follow-tick" x="39" y={y + 4} text-anchor="end">
+            {percent(value)}
+          </text>
+        </>
+      );
+    })}
+    {marks.map(({ x, y }) => (
+      <line
+        class="radar-follow-guide"
+        x1={x}
+        x2={x}
+        y1={y}
+        y2={seriesPlot.bottom}
+      />
+    ))}
+    {connect && (
+      <polyline
+        class="radar-follow-connection"
+        points={ordered.map(({ x, y }) => `${x},${y}`).join(' ')}
+      />
+    )}
+    {marks.map(({ x, y, value }, i) => (
+      <>
+        <circle
+          class="radar-follow-mark"
+          data-latest={i === marks.length - 1 || undefined}
+          cx={x}
+          cy={y}
+          r="4.7"
+        />
+        {separated && (
+          <text
+            class="radar-follow-value"
+            data-radar-plot-value
+            x={x === seriesPlot.left ? x + 10 : x}
+            y={y - 10}
+            text-anchor={x === seriesPlot.left ? 'start' : 'middle'}
+          >
+            {percent(value)}
+          </text>
+        )}
+      </>
+    ))}
+    {dates.map(({ x, end }) => (
+      <text
+        class="radar-follow-date"
+        data-radar-plot-date
+        x={x}
+        y="150"
+        text-anchor={spansYears && x === seriesPlot.right ? 'end' : 'middle'}
+      >
+        {formatDate(new Date(end).getTime())}
+      </text>
+    ))}
+  </svg>
+  <p class="radar-follow-plot-note">
+    {connect
+      ? 'Le trait pointillé relie les mesures publiées du même institut.'
+      : 'Chaque point correspond à une mesure publiée.'}
+  </p>
+</figure>

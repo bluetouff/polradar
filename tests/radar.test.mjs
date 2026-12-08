@@ -2,7 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import polls from '../src/data/polls.json' with { type: 'json' };
 import protocols from '../src/data/radar-protocols.json' with { type: 'json' };
-import { chronologyFrame, seriesFrame } from '../src/lib/radar/graphics.mjs';
+import {
+  chronologyFrame,
+  seriesFrame,
+  seriesPlot,
+} from '../src/lib/radar/graphics.mjs';
 import {
   analysedPolls,
   distribution,
@@ -83,7 +87,7 @@ test('Le graphique des mesures conserve les écarts de date et une échelle born
   assert.deepEqual([boundary.min, boundary.max], [0, 100]);
   assert.deepEqual(
     boundary.marks.map(({ y }) => y),
-    [94, 6],
+    [seriesPlot.bottom, seriesPlot.top],
   );
 });
 
