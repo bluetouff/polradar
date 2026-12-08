@@ -1,0 +1,48 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { formatDate } from '../../../lib/data';
+import { comparisonSurveys } from '../../../lib/radar/data';
+import { surveyPage } from '../../../lib/radar/survey-page';
+import '../../../styles/radar.css';
+---
+
+<Base
+  title="Enquêtes du Radar"
+  section="/radar/"
+  description="Comparez les hypothèses de la présidentielle 2027 enquête par enquête et retrouvez les scores, les effectifs et les sources de chaque scénario."
+>
+  <div class="radar">
+    <header class="page-title">
+      <a href="/radar/">Le Radar</a>
+      <h1>Enquêtes du Radar</h1>
+    </header>
+    {comparisonSurveys.length ? (
+      <ul
+        class="radar-document-list"
+        role="list"
+        aria-label="Enquêtes comparées"
+      >
+        {comparisonSurveys.map((survey) => {
+          const { href, title } = surveyPage(survey);
+          return (
+            <li>
+              <a href={href}>{title}</a>
+              <span>
+                Terrain terminé le{' '}
+                <time datetime={survey.end}>{formatDate(survey.end)}</time>
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    ) : (
+      <p class="radar-absence">
+        Aucune comparaison d’enquête disponible dans cette édition.
+      </p>
+    )}
+    <nav class="radar-reading" aria-label="Documentation des enquêtes">
+      <a href="/radar/#methode">Méthode du Radar</a>
+      <a href="/sondages/enquetes/">Toutes les enquêtes documentées</a>
+    </nav>
+  </div>
+</Base>

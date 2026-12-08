@@ -4,7 +4,10 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { documentedPolls, meta, formatDate } from '../lib/data';
 import { comparePollWaves } from '../lib/features.mjs';
-import { asOf as radarAsOf, displayedPairs } from '../lib/radar/data';
+import {
+  asOf as radarAsOf,
+  featuredPair as radarPair,
+} from '../lib/radar/data';
 import {
   documentaryCounts as corpus,
   documentaryHealth as quality,
@@ -33,7 +36,6 @@ const counts = corpus.themes.map(({ id, label, counts }) => ({
 const maxCount = Math.max(1, ...counts.map((theme) => theme.count));
 const number = new Intl.NumberFormat('fr-FR');
 const latestPoll = documentedPolls.slice().sort(comparePollWaves).at(-1);
-const radarPair = displayedPairs[0];
 const paths = [
   [
     '/comparer/',

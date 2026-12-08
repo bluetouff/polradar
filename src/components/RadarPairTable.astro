@@ -4,8 +4,9 @@ import type { pairs } from '../lib/radar/data';
 interface Props {
   pair: (typeof pairs)[number];
   max: number;
+  threshold: number | null;
 }
-const { pair, max } = Astro.props;
+const { pair, max, threshold } = Astro.props;
 ---
 
 <table class="radar-pair-table radar-score-table" data-radar-pair-chart>
@@ -54,7 +55,11 @@ const { pair, max } = Astro.props;
           ) : (
             <span
               class="radar-delta-mark"
-              data-direction={Math.sign(row.delta)}
+              data-subdued={
+                row.delta === 0 ||
+                (threshold !== null && Math.abs(row.delta) <= threshold) ||
+                undefined
+              }
             >
               {points(row.delta)}
             </span>

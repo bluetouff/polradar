@@ -16,7 +16,7 @@ const paths = [
     id: 'hypotheses',
     icon: 'exchange',
     label: 'Comparer',
-    detail: 'Deux hypothèses, une même enquête',
+    detail: 'Hypothèses et duels par enquête',
   },
   {
     id: 'series',
@@ -40,7 +40,7 @@ const previous = radarCore.archives.find(
 <Base
   title="Le Radar"
   section="/radar/"
-  description="Évolution des sondages, hypothèses de candidature, événements de campagne et propositions documentées avec leurs preuves et leurs éditions."
+  description="Comparez les hypothèses de premier tour et les duels de second tour par enquête, puis suivez les sondages et la campagne avec leurs sources."
 >
   <link
     slot="head"
@@ -120,6 +120,21 @@ const previous = radarCore.archives.find(
         de recueil doivent être comparables. Un résultat sous un seuil, une
         personne absente d’un scénario ou un chiffre absent apparaissent comme
         indisponibles pour le calcul.
+      </p>
+      <p>
+        La vitrine retient, parmi les paires de premier tour des quatorze
+        derniers jours, celle qui maximise la somme des écarts absolus entre
+        scores chiffrés en commun. En l’absence de paire récente, la règle
+        s’applique aux terrains disponibles. Dans chaque enquête, l’hypothèse de
+        référence est celle qui teste le plus de candidatures.
+      </p>
+      <p>
+        Le grisé s’applique jusqu’au repère visuel calculé sur la plus petite
+        base utile des deux scénarios. Le calcul divise 98 par la racine carrée
+        de cet effectif et donne un seuil en points. Il correspond à
+        l’approximation d’une proportion de 50 % en échantillonnage aléatoire
+        simple. La significativité des écarts demanderait des données appariées
+        et une estimation adaptée à la méthode de sondage.
       </p>
       <p>
         La dispersion est l’écart entre la plus haute et la plus basse mesure.

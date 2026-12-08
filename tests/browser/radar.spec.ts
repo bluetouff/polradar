@@ -45,16 +45,24 @@ test('le Radar affiche deux lignes lisibles à 390 × 844 et reste utilisable au
       ),
     ).toBe(true);
   }
-  const survey = page.getByLabel('Enquête', { exact: true });
+  await expect(page.locator('#hypotheses [data-radar-pair-chart]')).toHaveCount(
+    1,
+  );
+  await expect(
+    page.locator('#hypotheses a[href="/radar/enquetes/"]').first(),
+  ).toBeVisible();
+  await page.goto('/radar/enquetes/ifop-2026-11-27/');
+  const references = page.getByRole('navigation', {
+    name: 'Comparaisons à l’hypothèse de référence',
+  });
+  await expect(references.getByRole('link')).toHaveCount(6);
   const pair = page.getByLabel('Paire A/B');
-  await survey.focus();
-  await page.keyboard.press('Tab');
-  await expect(pair).toBeFocused();
-  await survey.selectOption({ index: 1 });
+  await expect(pair.locator('option')).toHaveCount(21);
+  await references.getByRole('link').first().press('Enter');
   const first = new URL(page.url()).hash;
-  await pair.selectOption({ index: 1 });
-  const second = new URL(page.url()).hash;
   expect(first).toMatch(/^#paire-/);
+  await pair.selectOption({ index: 20 });
+  const second = new URL(page.url()).hash;
   expect(second).not.toBe(first);
   await expect(page.locator(second)).toBeVisible();
   await page.goBack();
@@ -108,11 +116,18 @@ test('les choix de la page et les anciens liens restent lisibles sans JavaScript
   await expect(
     page.locator('#hypotheses [data-radar-pair-chart]:visible'),
   ).toBeVisible();
-  const catalogue = page.locator('#hypotheses details.radar-catalogue');
-  await catalogue.locator('summary').click();
-  const pairLink = catalogue.getByRole('link').last();
-  const href = (await pairLink.getAttribute('href'))!;
-  await pairLink.click();
+  const otherPair = data.pairs.find(
+    (row: { aId: string; bId: string }) =>
+      row.aId === 'elabe-2026-11-14-philippe' &&
+      row.bId === 'elabe-2026-11-14-attal',
+  );
+  expect(otherPair.id).not.toBe(featuredId);
+  const href = '#' + otherPair.id;
+  await page.goto('/radar/' + href);
+  const legacy = page.locator('a' + href);
+  await expect(legacy).toBeVisible();
+  await legacy.click();
+  await expect(page).toHaveURL('/radar/enquetes/elabe-2026-11-12/' + href);
   const detail = page.locator(href);
   await expect(detail).toBeVisible();
   await expect(
@@ -374,10 +389,12 @@ test('le comparateur de sondages conserve les preuves Élabe et les états non t
   );
   expect(pair).toBeTruthy();
   await page.goto('/sondages/comparer/#' + pair.id);
+  await expect(page).toHaveURL('/radar/enquetes/elabe-2026-11-12/#' + pair.id);
   const detail = page.locator('#' + pair.id);
-  await expect(
-    detail.getByRole('row', { name: /Jean-Luc Mélenchon/ }),
-  ).toContainText(/\+0,5\s*pt/);
+  const smallDelta = detail
+    .getByRole('row', { name: /Jean-Luc Mélenchon/ })
+    .locator('.radar-delta-mark[data-subdued]');
+  await expect(smallDelta).toHaveText(/\+0,5\s*pt/);
   await expect(
     detail.getByRole('row', { name: /Gabriel Attal/ }),
   ).toContainText('Non testé');
@@ -405,6 +422,51 @@ test('le comparateur de sondages conserve les preuves Élabe et les états non t
         'Aucune édition antérieure du Radar n’a encore été vérifiée en ligne.',
       ),
     ).toBeVisible();
+  }
+});
+
+test('les duels OpinionWay conservent leurs scores, leurs bases et leurs pages', async ({
+  browser,
+  baseURL,
+}) => {
+  const context = await browser.newContext({
+    baseURL,
+    javaScriptEnabled: false,
+    viewport: { width: 320, height: 900 },
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto('/radar/enquetes/opinionway-cnews-2026-11-25/');
+    const matrix = page.locator('#duels table.radar-duel-table');
+    await expect(matrix).toBeVisible();
+    await expect(matrix.locator('tbody')).toHaveCount(4);
+    await expect(
+      matrix.getByRole('columnheader', { name: 'Marine Le Pen' }),
+    ).toBeVisible();
+    const lisnard = matrix
+      .locator('tbody')
+      .filter({ hasText: 'David Lisnard' });
+    await expect(lisnard).toContainText('45 %');
+    await expect(lisnard).toContainText('55 %');
+    await expect(lisnard).toContainText('451');
+    const report = lisnard.getByRole('link', { name: 'Résultats, p. 19' });
+    await expect(report).toBeVisible();
+    await expect(report).toHaveAttribute(
+      'href',
+      /^https:\/\/www\.opinion-way\.com\/.*#page=19$/,
+    );
+    await expect(
+      matrix.locator('tbody').filter({ hasText: 'Raphaël Glucksmann' }),
+    ).toContainText('513');
+    await expect(matrix).not.toContainText('Non testé');
+    await expect(page.locator('main')).not.toContainText(
+      'premier média inconnu',
+    );
+    await expect
+      .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
+      .toBeLessThanOrEqual(320);
+  } finally {
+    await context.close();
   }
 });
 

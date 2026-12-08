@@ -30,9 +30,7 @@ const evidence = evidenceFor(id);
     </span>
   )}
   {!evidence.firstPublication && evidence.published && (
-    <span>
-      Date du registre {formatDate(evidence.published)} · premier média inconnu
-    </span>
+    <span>Date du registre {formatDate(evidence.published)}</span>
   )}
   <span>
     <a href={evidence.result.url} rel="noreferrer">
