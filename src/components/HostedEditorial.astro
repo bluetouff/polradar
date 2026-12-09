@@ -33,7 +33,11 @@ const leads = [
 ---
 
 <section class="hosted-report" aria-label="Passage sur GitHub Actions">
-  <h3>{priority ? 'Annonces officielles' : 'Veille éditoriale complète'}</h3>
+  <h3>
+    {priority
+      ? 'Annonces officielles'
+      : 'Recherche par candidature et rubrique'}
+  </h3>
   <p>
     {!priority && (
       <>
