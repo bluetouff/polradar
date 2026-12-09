@@ -38,7 +38,7 @@ export const dailyHistorySchema = z
       attempt: z.number().int().min(1),
       at: stamp,
       sourceChecks: z.array(sourceCheck).max(2000).optional(),
-      scope: z.enum(['sondages', 'arcom']).optional(),
+      scope: z.enum(['sondages', 'arcom', 'marches']).optional(),
       rows: z.array(row).min(1).max(Object.keys(families).length),
     }),
   )
@@ -49,12 +49,18 @@ export const dailyHistorySchema = z
     for (const item of history) {
       const instant = Date.parse(item.at),
         key = item.run + '/' + item.attempt;
+      const expected =
+        item.scope === 'marches'
+          ? ['polymarket', 'kalshi']
+          : item.scope
+            ? [item.scope]
+            : null;
       if (
         runs.has(key) ||
         instant > previous ||
-        (item.scope
-          ? item.rows.length !== 1 ||
-            item.rows[0].id !== item.scope ||
+        (expected
+          ? item.rows.length !== expected.length ||
+            item.rows.some(({ id }) => !expected.includes(id)) ||
             Boolean(item.sourceChecks?.length)
           : item.rows.length !== Object.keys(families).length &&
             (item.rows.length !== Object.keys(families).length - 1 ||

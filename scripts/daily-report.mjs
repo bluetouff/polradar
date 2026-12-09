@@ -51,6 +51,7 @@ export function makeDailyReport({
   history,
   pollsOnly = false,
   arcomOnly = false,
+  marketsOnly = false,
 }) {
   const previous = history.filter(
     (h) => h.run !== run || h.attempt !== attempt,
@@ -112,31 +113,33 @@ export function makeDailyReport({
     addArcom();
     return { run, attempt, at, scope: 'arcom', rows };
   }
-  const sourceNames = new Map(sources.map((s) => [s.id, s.title]));
-  const ids = updatedIds(before.polls, after.polls);
-  const noticeIds = new Set(
-    [...before.polls, ...after.polls].map((p) => p.noticeSource),
-  );
-  const notices = updatedIds(before.sources, after.sources).filter((id) =>
-    noticeIds.has(id),
-  );
-  const scenarios = byId([...before.polls, ...after.polls]);
-  add(
-    'sondages',
-    polls?.checkedAt ?? polls?.checked ?? null,
-    newest(after.polls.map((p) => p.fieldworkEnd)),
-    [
-      ...notices.map((id) => 'Notice · ' + (sourceNames.get(id) ?? id)),
-      ...ids.map((id) => {
-        const p = scenarios.get(id);
-        return p.institute + ' · ' + p.scenario + ' · ' + p.published;
-      }),
-    ],
-    (polls?.review ?? []).map((n) => 'Notice ' + n.number + ' à relire'),
-    polls?.status === 'available' ? [] : ['Index ou relevé indisponible'],
-    polls?.status === 'available',
-  );
-  if (pollsOnly) return { run, attempt, at, scope: 'sondages', rows };
+  const sourceNames = new Map(sources?.map((s) => [s.id, s.title]));
+  if (!marketsOnly) {
+    const ids = updatedIds(before.polls, after.polls);
+    const noticeIds = new Set(
+      [...before.polls, ...after.polls].map((p) => p.noticeSource),
+    );
+    const notices = updatedIds(before.sources, after.sources).filter((id) =>
+      noticeIds.has(id),
+    );
+    const scenarios = byId([...before.polls, ...after.polls]);
+    add(
+      'sondages',
+      polls?.checkedAt ?? polls?.checked ?? null,
+      newest(after.polls.map((p) => p.fieldworkEnd)),
+      [
+        ...notices.map((id) => 'Notice · ' + (sourceNames.get(id) ?? id)),
+        ...ids.map((id) => {
+          const p = scenarios.get(id);
+          return p.institute + ' · ' + p.scenario + ' · ' + p.published;
+        }),
+      ],
+      (polls?.review ?? []).map((n) => 'Notice ' + n.number + ' à relire'),
+      polls?.status === 'available' ? [] : ['Index ou relevé indisponible'],
+      polls?.status === 'available',
+    );
+    if (pollsOnly) return { run, attempt, at, scope: 'sondages', rows };
+  }
   for (const id of Object.keys(labels)) {
     const observed = markets?.providers.find((p) => p.id === id);
     const old = before.markets.providers.find((p) => p.id === id);
@@ -191,10 +194,15 @@ export function makeDailyReport({
       [],
       observed?.status === 'available'
         ? []
-        : ['Relevé de la plateforme indisponible'],
+        : [
+            marketsOnly && current?.status === 'available'
+              ? 'Relevé de la plateforme indisponible. Dernier relevé publié conservé.'
+              : 'Relevé de la plateforme indisponible',
+          ],
       observed?.status === 'available',
     );
   }
+  if (marketsOnly) return { run, attempt, at, scope: 'marches', rows };
   const seriesNames = new Map(config.map((s) => [s.id, s.title]));
   const econ = byId(before.economy.series);
   const ecoChanges = [];
@@ -293,15 +301,19 @@ async function main() {
   )
     throw new Error('Passage GitHub non identifié');
   const history = await json('src/data/daily-updates.json');
+  const marketsOnly = process.argv.includes('--markets-only');
+  const files = marketsOnly
+    ? { markets: 'prediction-markets' }
+    : {
+        polls: 'polls',
+        markets: 'prediction-markets',
+        economy: 'economy',
+        airtime: 'airtime',
+        sources: 'sources',
+      };
   const before = {},
     after = {};
-  for (const [key, file] of Object.entries({
-    polls: 'polls',
-    markets: 'prediction-markets',
-    economy: 'economy',
-    airtime: 'airtime',
-    sources: 'sources',
-  })) {
+  for (const [key, file] of Object.entries(files)) {
     const path = 'src/data/' + file + '.json';
     after[key] = await json(path);
     before[key] = JSON.parse(
@@ -310,23 +322,29 @@ async function main() {
       }),
     );
   }
+  const inputs = marketsOnly
+    ? { markets: await json('artifacts/markets-review.json') }
+    : {
+        polls: await optional('artifacts/polls-review/review.json'),
+        markets: await optional('artifacts/markets-review.json'),
+        economy: await optional('artifacts/economy-review/economy.json'),
+        economyReview: await optional('artifacts/economy-review/status.json'),
+        airtime: await optional('artifacts/airtime-review/manifest.json'),
+        watch: await optional('artifacts/watch-report.json'),
+        config: await json('src/data/economy-series.json'),
+        sources: after.sources,
+      };
   const report = makeDailyReport({
     pollsOnly: process.argv.includes('--polls-only'),
     arcomOnly: process.argv.includes('--arcom-only'),
+    marketsOnly,
     before,
     after,
     history,
     run,
     attempt,
     at: new Date().toISOString(),
-    polls: await optional('artifacts/polls-review/review.json'),
-    markets: await optional('artifacts/markets-review.json'),
-    economy: await optional('artifacts/economy-review/economy.json'),
-    economyReview: await optional('artifacts/economy-review/status.json'),
-    airtime: await optional('artifacts/airtime-review/manifest.json'),
-    watch: await optional('artifacts/watch-report.json'),
-    config: await json('src/data/economy-series.json'),
-    sources: after.sources,
+    ...inputs,
   });
   const archived = dailyHistorySchema.parse(
     [

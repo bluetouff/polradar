@@ -1,7 +1,8 @@
-from contextlib import ExitStack
+from contextlib import ExitStack, redirect_stdout
 from datetime import date
 import hashlib
 import importlib.util
+from io import StringIO
 import json
 from pathlib import Path
 import tempfile
@@ -140,6 +141,79 @@ class ConditionalRequests(unittest.TestCase):
 
 
 class ConcurrentPublication(unittest.TestCase):
+    def test_markets_only_refuses_other_families_and_preserves_base_checks(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            data, packet = root / 'src/data', root / 'transfer'
+            data.mkdir(parents=True)
+            previous = b'[]'
+            proposed = {
+                'daily-updates.json': b'[{"scope":"marches"}]',
+                'prediction-markets.json': b'{"providers":[]}',
+            }
+            for name, raw in proposed.items():
+                (data / name).write_bytes(raw)
+            (data / 'economy.json').write_bytes(b'[1]')
+            changed = [*proposed, 'economy.json']
+
+            def read_git(command, *, cwd):
+                self.assertEqual(cwd, root)
+                if command[1] == 'diff':
+                    return ''.join(f'M\0src/data/{name}\0' for name in changed).encode()
+                self.assertEqual(command[1], 'show')
+                return previous
+
+            def run_cli(mode):
+                with patch('sys.argv', ['daily-data-files.py', mode, '--markets-only']):
+                    transfer.main()
+
+            with (
+                patch.multiple(transfer, ROOT=root, DATA=data, ARTIFACT=packet),
+                patch.object(transfer.subprocess, 'check_output', side_effect=read_git),
+                patch.object(transfer.subprocess, 'run') as stage,
+            ):
+                with self.assertRaisesRegex(ValueError, 'Modification hors'):
+                    run_cli('pack')
+                self.assertFalse(packet.exists())
+
+                changed.remove('economy.json')
+                with redirect_stdout(StringIO()) as output:
+                    run_cli('pack')
+                self.assertEqual(output.getvalue(), 'true\n')
+                self.assertEqual({path.name for path in packet.iterdir()}, {*proposed, 'bases.json'})
+                for name in proposed:
+                    (data / name).write_bytes(previous)
+
+                manifest = packet / 'bases.json'
+                bases = json.loads(manifest.read_text())
+                (packet / 'economy.json').write_bytes(b'[2]')
+                manifest.write_text(json.dumps({**bases, 'economy.json': {
+                    'hash': hashlib.sha256(b'[1]').hexdigest(),
+                }}))
+                with self.assertRaisesRegex(ValueError, 'Artefact hors'):
+                    run_cli('apply')
+                self.assertEqual((data / 'economy.json').read_bytes(), b'[1]')
+                self.assertTrue(all((data / name).read_bytes() == previous for name in proposed))
+                stage.assert_not_called()
+
+                (packet / 'economy.json').unlink()
+                manifest.write_text(json.dumps(bases))
+                markets = data / 'prediction-markets.json'
+                markets.write_bytes(b'["main a avance"]')
+                with self.assertRaisesRegex(ValueError, 'modifiées durant la collecte'):
+                    run_cli('apply')
+                self.assertEqual((data / 'daily-updates.json').read_bytes(), previous)
+                self.assertEqual(markets.read_bytes(), b'["main a avance"]')
+                stage.assert_not_called()
+
+                markets.write_bytes(previous)
+                run_cli('apply')
+                self.assertEqual({name: (data / name).read_bytes() for name in proposed}, proposed)
+                stage.assert_called_once_with(
+                    ['git', 'add', '--', 'src/data/daily-updates.json',
+                     'src/data/prediction-markets.json'], cwd=root, check=True,
+                )
+
     def test_notice_append_preserves_editorial_changes_but_data_conflicts_abort_before_writes(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

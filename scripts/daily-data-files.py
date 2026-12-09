@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'src/data'
 ARTIFACT = ROOT / 'artifacts/daily-data'
 ALLOWED = {'poll-catalogue.json', 'polls.json', 'sources.json', 'prediction-markets.json', 'economy.json', 'airtime.json', 'daily-updates.json'}
+ALLOWED_MARKETS = {'prediction-markets.json', 'daily-updates.json'}
 MAX_SIZE = 2 * 1024 * 1024
 
 
@@ -23,7 +24,7 @@ def payload(path):
     return raw
 
 
-def pack():
+def pack(allowed=ALLOWED):
     changed = subprocess.check_output(
         ['git', 'diff', '--name-status', '--no-renames', '-z', 'HEAD'], cwd=ROOT,
     ).decode('utf-8').split('\0')[:-1]
@@ -33,7 +34,7 @@ def pack():
     bases = {}
     for status, name in zip(changed[::2], changed[1::2]):
         path = Path(name)
-        if status != 'M' or path.parent != Path('src/data') or path.name not in ALLOWED:
+        if status != 'M' or path.parent != Path('src/data') or path.name not in allowed:
             raise ValueError('Modification hors des fichiers quotidiens')
         raw = payload(ROOT / path)
         base = subprocess.check_output(['git', 'show', 'HEAD:' + name], cwd=ROOT)
@@ -54,12 +55,12 @@ def pack():
     return True
 
 
-def apply():
+def apply(allowed=ALLOWED):
     if ARTIFACT.is_symlink() or not ARTIFACT.is_dir():
         raise ValueError('Artefact quotidien absent ou indirect')
     files = {path.name: path for path in ARTIFACT.iterdir()}
     manifest = files.pop('bases.json', None)
-    if not manifest or not files or not files.keys() <= ALLOWED:
+    if not manifest or not files or not files.keys() <= allowed:
         raise ValueError('Artefact hors des fichiers quotidiens')
     bases = json.loads(payload(manifest))
     if not isinstance(bases, dict) or bases.keys() != files.keys():
@@ -111,11 +112,14 @@ def apply():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('mode', choices=('pack', 'apply'))
+    parser.add_argument('--markets-only', action='store_true',
+                        help='Limiter le transfert aux marchés et au journal des collectes')
     args = parser.parse_args()
+    allowed = ALLOWED_MARKETS if args.markets_only else ALLOWED
     if args.mode == 'pack':
-        print('true' if pack() else 'false')
+        print('true' if pack(allowed) else 'false')
     else:
-        apply()
+        apply(allowed)
 
 
 if __name__ == '__main__':

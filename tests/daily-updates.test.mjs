@@ -175,6 +175,89 @@ test('le passage du soir date uniquement les sondages et conserve les relevés d
   );
 });
 
+test('le passage marchés enregistre les deux contrôles et conserve le relevé de la source en panne', () => {
+  const f = fixture();
+  const ordinary = makeDailyReport(f);
+  const started = '2026-11-20T08:17:20Z';
+  const unavailableAt = '2026-11-20T08:17:30Z';
+  const contractAt = '2026-11-20T08:16:00Z';
+  const current = structuredClone(f.markets);
+  const fresh = current.providers[0];
+  fresh.observedAt = started;
+  fresh.contracts[0].bid = 0.53;
+  fresh.contracts[0].updatedAt = contractAt;
+
+  const report = makeDailyReport({
+    before: { markets: f.markets },
+    after: { markets: current },
+    markets: {
+      providers: [
+        fresh,
+        { id: 'kalshi', status: 'unavailable', observedAt: unavailableAt },
+      ],
+    },
+    marketsOnly: true,
+    history: [ordinary],
+    run: '13',
+    attempt: 2,
+    at: '2026-11-20T08:18:00Z',
+  });
+  assert.equal(report.scope, 'marches');
+  assert.equal(report.run, '13');
+  assert.equal(report.attempt, 2);
+  assert.equal('sourceChecks' in report, false);
+  assert.deepEqual(report.rows, [
+    {
+      id: 'polymarket',
+      checked: started,
+      dataDate: new Date(contractAt).toISOString(),
+      lastChange: report.at,
+      changes: ['Contrat A · contrat actualisé'],
+      review: [],
+      incidents: [],
+      status: 'verified',
+      lastSuccessAt: started,
+    },
+    {
+      id: 'kalshi',
+      checked: unavailableAt,
+      dataDate: new Date(previous).toISOString(),
+      lastChange: null,
+      changes: [],
+      review: [],
+      incidents: [
+        'Relevé de la plateforme indisponible. Dernier relevé publié conservé.',
+      ],
+      status: 'unavailable',
+      lastSuccessAt: previous,
+    },
+  ]);
+
+  const parsed = dailyHistorySchema.parse([report, ordinary]);
+  const collections = latestCollections(parsed);
+  const result = (id) => collections.find(({ row }) => row.id === id);
+  assert.equal(result('polymarket').succeeded, started);
+  assert.equal(result('kalshi').succeeded, previous);
+  for (const id of ['sondages', 'economie', 'arcom', 'veille'])
+    assert.equal(result(id).run.run, ordinary.run);
+
+  for (const rows of [
+    [report.rows[0]],
+    [report.rows[0], report.rows[0]],
+    [report.rows[0], ordinary.rows.find(({ id }) => id === 'sondages')],
+  ])
+    assert.equal(
+      dailyHistorySchema.safeParse([{ ...report, rows }]).success,
+      false,
+    );
+  assert.equal(
+    dailyHistorySchema.safeParse([
+      { ...report, sourceChecks: ordinary.sourceChecks },
+    ]).success,
+    false,
+  );
+});
+
 test('un passage sondages récent laisse les cinq contrôles vieux de 48 heures en retard', () => {
   const now = Date.parse('2026-11-24T18:15:00Z');
   const old = '2026-11-22T18:15:00Z';
