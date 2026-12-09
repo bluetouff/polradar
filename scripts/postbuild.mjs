@@ -246,7 +246,6 @@ for (const resource of [
   'sondages/index.html',
   'api/exports-v1.json',
   'api/qualite-documentaire.json',
-  'api/indicateurs-documentaires.json',
   'rss.xml',
   'breves/rss.xml',
   'sitemap.xml',
@@ -293,6 +292,11 @@ const manifest = {
   sha256: surfaces,
   radar: radarHashes,
   english: englishHashes,
+  documentary: {
+    'api/indicateurs-documentaires.json': fingerprint(
+      await readFile(path.join(root, 'api/indicateurs-documentaires.json')),
+    ),
+  },
 };
 await writeFile(
   path.join(root, 'build.json'),
