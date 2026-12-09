@@ -28,6 +28,11 @@ export function GET() {
         'dct:identifier': j.id,
         'dct:description': j.description + '. ' + j.unit + ' ' + j.limits,
         'dct:source': j.provenance,
+        'dct:creator': {
+          '@type': 'foaf:Organization',
+          'foaf:name': j.creator.name,
+          'foaf:homepage': { '@id': j.creator.url },
+        },
         'dct:publisher': publisher,
         'dct:rights': { '@id': root + '/licences/' },
         'dcat:version': sourceCommit ?? meta.edition,

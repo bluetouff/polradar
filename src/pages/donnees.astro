@@ -39,6 +39,16 @@ const archive = sourceCommit
           {j.description}. {j.unit}
         </p>
         <dl>
+          <dt>Création du jeu</dt>
+          <dd
+            itemprop="creator"
+            itemscope
+            itemtype="https://schema.org/Organization"
+          >
+            <a itemprop="url" href={j.creator.url}>
+              <span itemprop="name">{j.creator.name}</span>
+            </a>
+          </dd>
           <dt>Provenance</dt>
           <dd>{j.provenance}</dd>
           <dt>À prendre en compte</dt>
@@ -50,7 +60,7 @@ const archive = sourceCommit
                 {j.rights.label}
               </a>
             ) : (
-              j.rights.label
+              <a href="/licences/#tiers">{j.rights.label}</a>
             )}
             . {j.rights.scope}
           </dd>

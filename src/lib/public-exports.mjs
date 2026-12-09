@@ -446,8 +446,27 @@ const rightsByDataset = new Map([
   ['breves', originalWorks],
   ['graphiques', originalWorks],
 ]);
+const senateCreator = { name: 'Sénat', url: 'https://www.senat.fr/' };
+const institutionCreators = new Map([
+  [
+    'registre-assemblee',
+    {
+      name: 'Assemblée nationale',
+      url: 'https://www.assemblee-nationale.fr/',
+    },
+  ],
+  ['registre-senat', senateCreator],
+  ['textes-senat', senateCreator],
+  [
+    'registre-parlement-europeen',
+    { name: 'Parlement européen', url: 'https://www.europarl.europa.eu/' },
+  ],
+]);
+const polradarCreator = { name: 'Polradar', url: 'https://polradar.fr/' };
+
 export const publicExports = datasets.map((dataset) => ({
   ...dataset,
+  creator: institutionCreators.get(dataset.id) ?? polradarCreator,
   rights: rightsByDataset.get(dataset.id) ?? editorialIndex,
 }));
 
