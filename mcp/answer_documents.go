@@ -380,7 +380,7 @@ func (c *snapshot) answerUnspecifiedNuclear(result *documentaryAnswer) error {
 	}
 	result.Title = "Propositions sur le nucléaire"
 	result.Coverage.Scope = "Fiches courantes retrouvées pour le nucléaire, dont la production d’électricité et la dissuasion militaire"
-	result.Explanation = "Cherchez-vous la production d’électricité nucléaire ou la dissuasion militaire ? La recherche par mot-clé peut retrouver les deux sujets. L’ordre des fiches reflète la correspondance documentaire. " + result.Explanation
+	result.Explanation = "Cherchez-vous la production d’électricité nucléaire ou la dissuasion militaire ? L’aperçu couvre les deux sujets, par proximité avec le mot-clé."
 	result.Links = append(result.Links,
 		answerLink{"Production d’électricité nucléaire", site + "/questions/climat-production-nucleaire/"},
 		answerLink{"Dissuasion nucléaire et moyens de défense", site + "/questions/europe-defense-moyens/"})

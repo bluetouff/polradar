@@ -89,7 +89,7 @@ const qualification = (source: ReturnType<typeof sourceById>) =>
     : ['campagne', 'parti', 'institution'].includes(source.kind)
       ? 'primaire'
       : source.originalFormat
-        ? 'reproduction'
+        ? 'declaration-originale-dans-la-presse'
         : 'secondaire';
 
 function versionEvidence(
@@ -249,8 +249,7 @@ function stateEvidence(state: State) {
     id: state.source.id,
     title: state.source.title,
     kind: state.source.authority,
-    qualification:
-      state.scope === 'archive' ? 'reproduction-archivee' : 'primaire',
+    qualification: qualification(sourceById(state.source.id)),
     url:
       state.source.url.endsWith('.pdf') &&
       state.trackId === 'groupe-rn-aide-medicale'

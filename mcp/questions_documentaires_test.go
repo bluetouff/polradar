@@ -214,6 +214,12 @@ func TestPublishedBancDocumentaire(t *testing.T) {
 				q.Attendus[path] = "arthaud-travail-smic-v1"
 			}
 		}
+		if c.contract.major("indicateurs-documentaires") == 0 && q.Outil == "polradar_comparer" && q.Arguments["question"] == "retraites-conditions-depart" {
+			const path = "/resultats/0/reponse/positions/0/versionId"
+			if q.Attendus[path] == "attal-retraites-1-v2" {
+				q.Attendus[path] = "attal-retraites-1-v1"
+			}
+		}
 		// The pinned edition predates Glucksmann's personal proposal on Parcoursup.
 		if c.commit == answerLegacyCommit && q.Outil == "polradar_comparer" && q.Arguments["question"] == "education-acces-etudes" {
 			const current = "/resultats/1/reponse/positions/2/"

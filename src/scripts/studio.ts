@@ -412,7 +412,9 @@ function renderSelection(data: Publication) {
       : 'Édition consultable dans le Studio. Pour la conserver, téléchargez le SVG ou le HTML autonome.';
   updateTable(data);
   if (investigation && investigationButton) {
-    investigation.dataset.path = '/studio/#' + encodeURIComponent(data.id);
+    investigation.dataset.path =
+      data.documentaryIndicator?.studio ??
+      '/studio/#' + encodeURIComponent(data.id);
     investigation.dataset.title = `${data.graphic.title} · ${data.graphic.dateLabel}`;
     investigationButton.textContent = 'Ajouter ce graphique à un dossier';
     investigationButton.disabled = false;

@@ -614,7 +614,15 @@ const schemas = {
                     label: str,
                     text: str,
                     state: str,
-                    sources: array(object({ id: str, url, passage: str })),
+                    sources: array(
+                      object({
+                        id: str,
+                        url,
+                        passage: str,
+                        qualification: str,
+                        version: str,
+                      }),
+                    ),
                   }),
                 ),
                 maxItems: 2,
