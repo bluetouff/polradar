@@ -95,6 +95,36 @@ test('reviewed translations preserve the cap, eligibility and stated positions',
 test('English proposals keep the direction and scope of quantitative conditions', () => {
   const cases = [
     [
+      'villepin-rapprocher-les-factures-delectricite-du-cout-de-production-du-parc-francais',
+      2,
+      /95% of each household and business electricity bill/,
+    ],
+    [
+      'ps-viser-un-maximum-de-19-eleves-par-classe',
+      2,
+      /down from 22\.4 to 18\.2 pupils per class over ten years/,
+    ],
+    [
+      'melenchon-revenir-liquidation-fret-sncf',
+      1,
+      /^Reverse the liquidation of Fret SNCF$/,
+    ],
+    [
+      'melenchon-interdire-coupures-internet-telephonie-impayes',
+      1,
+      /^Ban internet and phone disconnections for unpaid bills$/,
+    ],
+    [
+      'melenchon-budget-2027-retablir-cvae-grandes-entreprises',
+      2,
+      /reinstating the levy for the largest companies would raise €3 billion/,
+    ],
+    [
+      'melenchon-creer-livret-epargne-production',
+      2,
+      /three, five or ten years, with a guaranteed return above inflation/,
+    ],
+    [
       'dupont-aignan-travail-commande',
       2,
       /no more than 50% higher than that of the foreign equivalent/,
