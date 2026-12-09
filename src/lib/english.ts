@@ -143,6 +143,7 @@ export function englishPolicy(measure: Measure) {
   const current =
     !editorial && translation?.[0] === key ? translation : undefined;
   return {
+    versionId: measure.id + '-v' + measure.revision,
     title: editorial?.title ?? current?.[1] ?? measure.title,
     summary: editorial?.summary ?? current?.[2] ?? measure.description,
     lang: editorial || current ? 'en' : 'fr',
@@ -156,12 +157,19 @@ export function englishPolicy(measure: Measure) {
 
 export function englishPolicyPresentations() {
   return measures.flatMap((measure) => {
-    const { lang, machineTranslated, title, summary } = englishPolicy(measure);
+    const { lang, machineTranslated, title, summary, versionId } =
+      englishPolicy(measure);
     if (lang === 'fr') return [];
+    const topic = englishTopics.find(({ id }) => id === measure.theme);
+    const url =
+      topic && measure.scope !== 'archive'
+        ? englishPolicyPath(measure.candidate, topic.slug) + '#' + versionId
+        : undefined;
     return [
       {
         id: measure.id,
-        versionId: measure.id + '-v' + measure.revision,
+        versionId,
+        ...(url ? { url } : {}),
         title,
         summary,
         review: machineTranslated ? 'machine' : 'editorial',

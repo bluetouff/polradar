@@ -359,6 +359,7 @@ const schemas = {
       indicators: array(ref('IndicateurPresentationAnglaise')),
       clarifications: array(ref('LienPresentationAnglaise')),
       comparison: array(ref('LienPresentationAnglaise')),
+      dossier: ref('LienPresentationAnglaise'),
     },
     ['language', 'title', 'guidance'],
   ),

@@ -1,0 +1,59 @@
+@layer components {
+  .en-issue-link {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .en-issue-link:hover strong {
+    text-decoration: underline;
+  }
+
+  :is(.en-issue-link, .en-question-index) small {
+    display: block;
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+
+  .en-question-index > li {
+    padding-block: 0.65rem;
+  }
+
+  .en-question-index a {
+    display: inline-block;
+    min-block-size: 1.65rem;
+  }
+
+  .en-question-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1rem;
+  }
+
+  .en-question-profiles > details + details {
+    border-block-start: 1px solid var(--en-rule);
+  }
+
+  .en-question-profiles > details > summary {
+    min-block-size: 44px;
+  }
+
+  .en-question-profiles > details > summary span {
+    display: inline-block;
+    margin-inline-start: 0.45rem;
+    font-weight: 400;
+  }
+
+  .en-question-profiles > details > p {
+    margin-block: 0.7rem;
+  }
+
+  .en-question-entries > li {
+    display: grid;
+    gap: 0.42rem;
+    padding-block: 0.65rem;
+  }
+}

@@ -34,7 +34,8 @@ const path = Astro.url.pathname;
         aria-current={
           path === href
             ? 'page'
-            : path.startsWith(href)
+            : path.startsWith(href) ||
+                (href === '/en/issues/' && path.startsWith('/en/questions/'))
               ? 'location'
               : undefined
         }
@@ -72,7 +73,7 @@ const path = Astro.url.pathname;
   }
   .english-navigation {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     max-width: 1440px;
     margin-inline: auto;
     border-top: 1px solid #52717b;
@@ -95,6 +96,9 @@ const path = Astro.url.pathname;
     border-block-end-color: #b0dbdc;
   }
   @media (max-width: 540px) {
+    .english-navigation {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
     .english-header .rail-brand {
       gap: 0.6rem;
       flex-wrap: nowrap;
