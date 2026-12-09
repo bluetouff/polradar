@@ -327,6 +327,12 @@ func (c *snapshot) answerProposals(result *documentaryAnswer, question, topic st
 			return err
 		}
 	}
+	if result.Intent == "proposition" && len(people) == 0 {
+		key := programmeWords(answerQuestionKey(topic))
+		if key == "nucleaire" || key == "nucleaires" {
+			return c.answerUnspecifiedNuclear(result)
+		}
+	}
 	if handled, err := c.answerProgrammeTopic(result, words, people); handled {
 		return err
 	}
@@ -359,6 +365,19 @@ func (c *snapshot) answerProposals(result *documentaryAnswer, question, topic st
 	if result.State == "sans-resultat" {
 		c.answerRelatedPersonalPassages(result, person, refinedTopic)
 	}
+	return nil
+}
+
+func (c *snapshot) answerUnspecifiedNuclear(result *documentaryAnswer) error {
+	if err := c.answerMatchedProposals(result, searchArgs{Query: "nucleaire", Limit: answerLimit}); err != nil {
+		return err
+	}
+	result.Title = "Propositions sur le nucléaire"
+	result.Coverage.Scope = "Fiches courantes retrouvées pour le nucléaire, dont la production d’électricité et la dissuasion militaire"
+	result.Explanation = "Cherchez-vous la production d’électricité nucléaire ou la dissuasion militaire ? La recherche par mot-clé peut retrouver les deux sujets. L’ordre des fiches reflète la correspondance documentaire. " + result.Explanation
+	result.Links = append(result.Links,
+		answerLink{"Production d’électricité nucléaire", site + "/questions/climat-production-nucleaire/"},
+		answerLink{"Dissuasion nucléaire et moyens de défense", site + "/questions/europe-defense-moyens/"})
 	return nil
 }
 
@@ -545,7 +564,7 @@ func (c *snapshot) answerComparison(result *documentaryAnswer, topic string, peo
 	}
 	result.Title = q.str("title")
 	if len(ids) <= 3 {
-		href := site + "/comparer/?" + (url.Values{"question": {q.str("id")}, "c": {strings.Join(ids, ",")}}).Encode()
+		href := site + "/comparer/#comparaison?" + (url.Values{"question": {q.str("id")}, "c": {strings.Join(ids, ",")}}).Encode()
 		result.Links = append(result.Links, answerLink{"Retrouver cette sélection dans le comparateur", href})
 	}
 	// The question page is a canonical entry independent of client state.
@@ -598,7 +617,7 @@ func (c *snapshot) answerComparison(result *documentaryAnswer, topic string, peo
 	case coverage.WithoutPosition > 0:
 		result.describe("partiel", "positions_non_documentees", "La grille indique les réponses documentées. Les propositions de contexte portent la mention « complément ».")
 	case outdated:
-		result.describe("partiel", "version_depassee", "La comparaison conserve les versions citées. Les fiches correspondantes indiquent les versions plus récentes.")
+		result.describe("partiel", "version_depassee", "Certains passages citent une version antérieure. Le lien vers chaque version courante permet de vérifier les précisions apportées depuis la citation.")
 	case otherPositions:
 		result.describe("partiel", "autres_positions", "Les passages supplémentaires sont résumés. La page de la question donne les positions, les conditions et les sources complètes.")
 	case requested == nil:
@@ -770,14 +789,18 @@ func (c *snapshot) answerQuestionPosition(question, candidateID, name, qualifica
 	if raw := position["relation"]; raw != nil {
 		var relation answerRelation
 		expectStatus := "version-courante"
+		current := history[len(history)-1]
 		if m.Revision != version.Number {
 			expectStatus = "version-depassee"
 		}
 		if json.Unmarshal(raw, &relation) != nil || relation.Qualification != qualification ||
 			relation.ID != "question-proposition:"+question+":"+version.ID ||
-			relation.CitedVersion != version.ID || relation.CurrentVersion != history[len(history)-1].ID ||
+			relation.CitedVersion != version.ID || relation.CurrentVersion != current.ID ||
 			relation.VersionRule != "version-citee" || relation.Status != expectStatus || strings.TrimSpace(relation.Justification) == "" {
 			return answerItem{}, invalidCorpus
+		}
+		if expectStatus == "version-depassee" {
+			relation.CitedObserved, relation.CurrentObserved = version.Observed, current.Observed
 		}
 		item.Relation = &relation
 	} else if qualification == "complement" {
