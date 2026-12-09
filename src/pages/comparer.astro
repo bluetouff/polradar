@@ -58,6 +58,16 @@ const readingsByTheme = new Map(
       </h2>
       <div class="compare-question-label">
         <label for="compare-question">Question précise</label>
+        <button
+          class="compare-picker-trigger"
+          type="button"
+          id="compare-question-search"
+          aria-haspopup="dialog"
+          aria-controls="compare-picker"
+          hidden
+        >
+          <Icon name="search" /> Filtrer les questions
+        </button>
         <a id="compare-question-detail" href="/questions/">
           Parcourir les questions
         </a>
@@ -72,7 +82,11 @@ const readingsByTheme = new Map(
               data-reading={readingsByTheme.get(theme.id)}
             >
               {rows.map((question) => (
-                <option value={question.id} data-theme={question.theme}>
+                <option
+                  value={question.id}
+                  data-theme={question.theme}
+                  data-search={question.terms}
+                >
                   {question.title}
                 </option>
               ))}
@@ -98,11 +112,12 @@ const readingsByTheme = new Map(
                   Candidature {index + 1}
                 </label>
                 <button
-                  class="compare-person-search"
+                  class="compare-picker-trigger"
                   type="button"
                   aria-label={`Chercher la candidature ${index + 1}`}
                   aria-haspopup="dialog"
-                  aria-controls="compare-candidate-dialog"
+                  aria-controls="compare-picker"
+                  data-candidate-search
                   hidden
                 >
                   <Icon name="search" /> Chercher
@@ -197,29 +212,26 @@ const readingsByTheme = new Map(
       </fieldset>
     </div>
   </form>
-  <dialog
-    id="compare-candidate-dialog"
-    aria-labelledby="compare-candidate-dialog-title"
-  >
-    <div class="compare-candidate-dialog-header">
-      <h2 id="compare-candidate-dialog-title">Chercher un candidat</h2>
+  <dialog id="compare-picker" aria-labelledby="compare-picker-title">
+    <div class="compare-picker-header">
+      <h2 id="compare-picker-title">Chercher un candidat</h2>
       <form method="dialog">
         <button class="button small" type="submit">
           Fermer
         </button>
       </form>
     </div>
-    <label for="compare-candidate-search">Prénom ou nom</label>
+    <label for="compare-picker-search">Prénom ou nom</label>
     <input
-      id="compare-candidate-search"
+      id="compare-picker-search"
       type="search"
       maxlength="80"
       autocomplete="off"
       spellcheck="false"
       autofocus
     />
-    <p id="compare-candidate-count" role="status"></p>
-    <ul id="compare-candidate-results"></ul>
+    <p id="compare-picker-count" role="status"></p>
+    <ul id="compare-picker-results"></ul>
   </dialog>
   <p id="comparison-selection-note" class="muted" hidden></p>
   <p
@@ -261,6 +273,10 @@ const readingsByTheme = new Map(
         </button>
       </div>
     </div>
+    <label id="comparison-share-fallback" hidden>
+      Lien de comparaison
+      <input type="text" readonly />
+    </label>
     <div id="comparison-positions" hidden></div>
     <div id="comparison-metrics" class="metric-plots"></div>
     <nav class="comparison-jumps" aria-label="Candidats comparés" hidden></nav>
@@ -515,14 +531,14 @@ const readingsByTheme = new Map(
     box-shadow: inset 0.16rem 0 #397a7c;
   }
   .compare-person-label,
-  .compare-candidate-dialog-header {
+  .compare-picker-header {
     display: flex;
     flex-wrap: wrap;
     gap: 0.45rem;
     align-items: center;
     justify-content: space-between;
   }
-  .compare-person-search {
+  .compare-picker-trigger {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
@@ -535,12 +551,12 @@ const readingsByTheme = new Map(
     font-size: 0.8rem;
     cursor: pointer;
   }
-  .compare-person-search :global(svg) {
+  .compare-picker-trigger :global(svg) {
     inline-size: 0.95rem;
     block-size: 0.95rem;
     flex: none;
   }
-  #compare-candidate-dialog {
+  #compare-picker {
     inline-size: min(30rem, calc(100% - 1.5rem));
     max-block-size: calc(100% - 1.5rem);
     padding: clamp(0.9rem, 3vw, 1.4rem);
@@ -549,38 +565,39 @@ const readingsByTheme = new Map(
     background: var(--sheet);
     color: var(--ink);
   }
-  #compare-candidate-dialog::backdrop {
+  #compare-picker::backdrop {
     background: #1425309c;
   }
-  .compare-candidate-dialog-header h2 {
+  .compare-picker-header h2 {
     margin: 0;
     font-size: 1.25rem;
   }
-  .compare-candidate-dialog-header button {
+  .compare-picker-header button {
     min-block-size: var(--target-size);
   }
-  #compare-candidate-dialog label {
+  #compare-picker label {
     display: block;
     margin-block: 0.75rem 0.25rem;
     font-weight: 650;
   }
-  #compare-candidate-search {
+  #compare-picker-search,
+  #comparison-share-fallback input {
     inline-size: 100%;
     min-block-size: var(--target-size);
   }
-  #compare-candidate-count {
+  #compare-picker-count {
     margin-block: 0.65rem 0.2rem;
     color: var(--muted);
     font-size: 0.9rem;
   }
-  #compare-candidate-results {
+  #compare-picker-results {
     max-block-size: min(22rem, 40dvh);
     margin: 0;
     padding: 0.5rem;
     overflow-y: auto;
     list-style: none;
   }
-  #compare-candidate-results :global(button) {
+  #compare-picker-results :global(button) {
     inline-size: 100%;
     min-block-size: var(--target-size);
     margin-block: 0.15rem;
@@ -592,9 +609,17 @@ const readingsByTheme = new Map(
     text-align: start;
     cursor: pointer;
   }
-  .compare-person-search:hover,
-  #compare-candidate-results :global(button:hover) {
+  .compare-picker-trigger:hover,
+  #compare-picker-results :global(button:hover) {
     background: #dcecea;
+  }
+  #comparison-share-fallback {
+    display: block;
+    max-inline-size: 34rem;
+    margin-block: 0.75rem;
+  }
+  #comparison-share-fallback[hidden] {
+    display: none;
   }
   .compare-order {
     display: none;
