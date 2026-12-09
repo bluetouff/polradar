@@ -8,6 +8,7 @@ import (
 	"net/url"
 	"path/filepath"
 	"slices"
+	"strconv"
 	"strings"
 	"sync"
 )
@@ -165,15 +166,29 @@ func (p *englishAnswerPresentation) retainItems(results []answerItem) {
 }
 
 func (edition englishEdition) attachItems(p *englishAnswerPresentation, results []answerItem) {
-	seen := make(map[string]bool)
-	add := func(id, version string) {
-		if policy, ok := edition.policies[version]; ok && policy.ID == id && !seen[version] {
-			p.Items = append(p.Items, policy)
-			seen[version] = true
+	seen := make(map[[2]string]bool)
+	add := func(id, version, link string) {
+		policy, ok := edition.policies[version]
+		key := [2]string{id, version}
+		if !ok || seen[key] {
+			return
 		}
+		if id != policy.ID {
+			// Catalogue results expose their own public ID. The cited
+			// version and fiche URL must agree before using its translation.
+			number, found := strings.CutPrefix(version, policy.ID+"-v")
+			revision, err := strconv.Atoi(number)
+			if id != "mesure-"+policy.ID || !found || err != nil || revision < 1 ||
+				link != measureURL(policy.ID, revision) {
+				return
+			}
+			policy.ID = id
+		}
+		p.Items = append(p.Items, policy)
+		seen[key] = true
 	}
 	for _, item := range results {
-		add(item.ID, item.Version)
+		add(item.ID, item.Version, item.URL)
 		law := edition.law
 		if item.Status == "droit-en-vigueur" && item.Version == "" && item.ID == law.ID &&
 			item.Title == law.OriginalTitle && item.Summary == law.OriginalSummary &&
@@ -182,7 +197,7 @@ func (edition englishEdition) attachItems(p *englishAnswerPresentation, results 
 		}
 		if item.Comparison != nil {
 			for _, extra := range item.Comparison.Supplements {
-				add(extra.ID, extra.Version)
+				add(extra.ID, extra.Version, extra.URL)
 			}
 		}
 	}
