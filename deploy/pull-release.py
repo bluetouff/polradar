@@ -97,7 +97,14 @@ def surface_hashes(manifest):
     if 'english' in manifest and (not isinstance(english, dict) or set(english) != ENGLISH_SURFACES or
             any(not isinstance(value, str) or not FINGERPRINT.fullmatch(value) for value in english.values())):
         raise ValueError('Manifeste public anglais invalide')
-    return {**values, **radar, **english}
+    documentary = manifest.get('documentary', {})
+    if 'documentary' in manifest and (not isinstance(documentary, dict)
+            or set(documentary) != {DOCUMENTARY_INDICATORS_SURFACE}
+            or DOCUMENTARY_INDICATORS_SURFACE in values
+            or any(not isinstance(value, str) or not FINGERPRINT.fullmatch(value)
+                   for value in documentary.values())):
+        raise ValueError('Manifeste des indicateurs documentaires invalide')
+    return {**values, **radar, **english, **documentary}
 
 
 def public_url(url):
