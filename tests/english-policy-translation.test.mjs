@@ -104,12 +104,21 @@ test('the French teacher pay proposal states the cumulative figure as a cap', ()
 
 test('French source corrections preserve the current measure and its documentary context', () => {
   const kazib = measures.find(({ id }) => id === 'kazib-travail-smic');
-  const referendum = measures.find(({ id }) => id === 'mlekuz-institutions-referendum-final');
+  const referendum = measures.find(
+    ({ id }) => id === 'mlekuz-institutions-referendum-final',
+  );
 
   assert.match(kazib.description, /2 000 € nets par mois.*6 novembre 2026/);
   assert.match(referendum.timing, /décembre 2028.*calendrier indicatif/);
-  assert.match(referendum.description, /En cas de rejet.*jusqu’à deux nouveaux votes/);
-  assert.ok(referendum.sourceRefs.some(({ sourceId }) => sourceId === 'mlekuz-programme-detaille'));
+  assert.match(
+    referendum.description,
+    /En cas de rejet.*jusqu’à deux nouveaux votes/,
+  );
+  assert.ok(
+    referendum.sourceRefs.some(
+      ({ sourceId }) => sourceId === 'mlekuz-programme-detaille',
+    ),
+  );
 });
 
 test('English proposals keep the direction and scope of quantitative conditions', () => {
@@ -383,5 +392,29 @@ test('English proposals keep the direction and scope of quantitative conditions'
   for (const [id, field, meaning] of cases) {
     assert.match(translations[id][field], meaning, id);
     assert.equal(translations[id][3], 'reviewed', id);
+  }
+});
+
+test('reviewed pension summaries keep thresholds and contribution conditions', () => {
+  for (const [id, summary] of [
+    [
+      'lepen-cantonner-trimestres-chomage',
+      /up to four quarters of unemployment without contributions.*an 11% contribution to qualify for more quarters.*did not specify the contribution base/,
+    ],
+    [
+      'philippe-retraites-2',
+      /disability \(55\), permanent incapacity \(60\) and invalidity \(62\).*one in three people in France could retire before 65/,
+    ],
+    [
+      'retailleau-retraites-2',
+      /alongside the pay-as-you-go scheme.*split a contribution of 1% of pay up to the social security earnings ceiling/,
+    ],
+    [
+      'lisnard-age-legal-65-ans-43-ans-et-demi-cotisation',
+      /confirmed the age of 65 and corrected the interviewer’s figure of 45 years to 43 and a half/,
+    ],
+  ]) {
+    assert.equal(translations[id][3], 'reviewed', id);
+    assert.match(translations[id][2], summary, id);
   }
 });
