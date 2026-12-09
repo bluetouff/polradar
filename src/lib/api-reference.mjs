@@ -316,13 +316,17 @@ const schemas = {
     enum: ['documente', 'partiel', 'sans-resultat', 'ambigu', 'hors-perimetre'],
   },
   LienPresentationAnglaise: object({ label: str, url }),
-  MesurePresentationAnglaise: object({
-    id: str,
-    versionId: str,
-    title: str,
-    summary: str,
-    review: { ...str, enum: ['editorial', 'machine'] },
-  }),
+  DocumentPresentationAnglaise: object(
+    {
+      id: str,
+      versionId: str,
+      title: str,
+      summary: str,
+      review: { ...str, enum: ['editorial', 'machine'] },
+      url,
+    },
+    ['id', 'title', 'summary', 'review'],
+  ),
   ReperePresentationAnglaise: object({
     id: str,
     label: str,
@@ -351,7 +355,7 @@ const schemas = {
       language: { const: 'en' },
       title: str,
       guidance: str,
-      items: array(ref('MesurePresentationAnglaise')),
+      items: array(ref('DocumentPresentationAnglaise')),
       indicators: array(ref('IndicateurPresentationAnglaise')),
       clarifications: array(ref('LienPresentationAnglaise')),
       comparison: array(ref('LienPresentationAnglaise')),

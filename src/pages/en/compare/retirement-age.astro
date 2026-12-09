@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import EnglishEvidenceSource from '../../../components/EnglishEvidenceSource.astro';
 import { englishDate } from '../../../lib/english';
+import { englishRetirementLaw as law } from '../../../lib/retirement-law-english';
 import {
   englishRetirement,
   retirementFacets,
@@ -119,6 +120,63 @@ const revisionLink = '#revision=' + sourceCommit;
       </a>
       .
     </p>
+  </section>
+
+  <section
+    class="en-panel en-stack"
+    id="current-law"
+    aria-labelledby="current-law-title"
+  >
+    <h2 id="current-law-title">Statutory retirement age under current law</h2>
+    <p>{law.record.summary}</p>
+    <p>
+      Under the general scheme, the full rate applies automatically at{' '}
+      {law.automaticAge}, regardless of the qualifying quarters accrued. The
+      pension amount can still reflect the length of the contribution record.
+    </p>
+    <table class="en-law-table">
+      <caption>
+        General pension scheme · pensions taking effect from
+        {englishDate(law.effectiveFrom)}
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Date of birth</th>
+          <th scope="col">Statutory age</th>
+          <th scope="col">Qualifying quarters for the full rate</th>
+        </tr>
+      </thead>
+      <tbody>
+        {law.cohorts.map((cohort) => (
+          <tr>
+            <th scope="row">{cohort.label}</th>
+            <td>{cohort.age}</td>
+            <td>{cohort.quarters}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <details>
+      <summary>Legal references and exceptions</summary>
+      <p class="en-note">
+        Legal references reviewed{' '}
+        <time datetime={law.checked}>{englishDate(law.checked)}</time>.
+      </p>
+      <ul class="en-sources">
+        {law.sources.map((source) => (
+          <li>
+            <a href={source.url} lang="fr" hreflang="fr">
+              {source.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p>
+        <a href={law.originalUrl} hreflang="fr">
+          Full legal comparison and exceptions (French)
+        </a>
+      </p>
+    </details>
   </section>
 
   <nav class="en-panel en-stack" aria-labelledby="pension-follow-up">
