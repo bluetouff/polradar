@@ -77,6 +77,32 @@ export function englishDate(value: string) {
   return dateFormatter.format(new Date(value));
 }
 
+const documentDateTypes = {
+  depot: 'Filed',
+  declaration: 'Statement',
+  publication: 'Published',
+  'mise-a-jour': 'Updated',
+  edition: 'Campaign edition',
+  consultation: 'Accessed',
+};
+
+export function englishDocumentDate(date: { value: string; kind: string }) {
+  const { value, kind } = date;
+  const label = documentDateTypes[kind as keyof typeof documentDateTypes];
+  if (!label) throw Error('Unknown evidence date type ' + kind);
+  const formatted =
+    value.length === 4
+      ? value
+      : value.length === 7
+        ? new Intl.DateTimeFormat('en-GB', {
+            year: 'numeric',
+            month: 'long',
+            timeZone: 'UTC',
+          }).format(new Date(value + '-01'))
+        : englishDate(value);
+  return { value, kind, label, formatted };
+}
+
 const sourceIndex = new Map(sources.map((source) => [source.id, source]));
 type Reference = Measure['sourceRefs'][number];
 

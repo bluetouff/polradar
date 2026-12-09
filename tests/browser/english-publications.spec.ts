@@ -1,0 +1,98 @@
+import { expect, test } from '@playwright/test';
+
+test.describe('English documentary publications', () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 320, height: 740 } });
+
+  test('campaign briefs preserve the sources and language switch', async ({
+    page,
+    request,
+  }) => {
+    await page.goto('/en/');
+    const briefs = page.getByRole('link', { name: /^Campaign briefs/ });
+    await briefs.focus();
+    await page.keyboard.press('Enter');
+    await expect(
+      page.getByRole('heading', { name: 'Campaign briefs', level: 1 }),
+    ).toBeVisible();
+    await page
+      .getByRole('link', {
+        name: /Roussel and Philippe set different housing plans/,
+      })
+      .click();
+    await expect(
+      page.getByText('400,000 homes a year', { exact: true }),
+    ).toBeVisible();
+    const recording = page.getByRole('link', {
+      name: 'Watch the BFM Business recording',
+    });
+    await expect(recording).toHaveAttribute(
+      'href',
+      'https://www.youtube.com/watch?v=IbGpIqlMfh0',
+    );
+    await expect(
+      page.locator('link[rel="alternate"][hreflang="fr"]'),
+    ).toHaveAttribute(
+      'href',
+      'https://polradar.fr/breves/fnaim-logement-8-decembre/',
+    );
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(320);
+
+    const publication = await (
+      await request.get('/api/presentations-en.json')
+    ).json();
+    const item = publication.briefs.find(
+      ({ id }: { id: string }) => id === 'fnaim-logement-8-decembre',
+    );
+    expect(item).toMatchObject({
+      coverage: 'full',
+      originalUrl: '/breves/fnaim-logement-8-decembre/',
+      url: '/en/briefs/fnaim-logement-8-decembre/',
+    });
+    expect(
+      item.sources.some(
+        ({ url }: { url: string }) =>
+          url === 'https://www.youtube.com/watch?v=IbGpIqlMfh0',
+      ),
+    ).toBe(true);
+    await page.getByRole('link', { name: 'Original brief (French)' }).click();
+    await expect(
+      page.locator('link[rel="alternate"][hreflang="en"]'),
+    ).toHaveAttribute('href', 'https://polradar.fr' + item.url);
+  });
+
+  test('programme timelines preserve the edition and can be downloaded', async ({
+    page,
+    request,
+  }) => {
+    await page.goto('/en/evolution/');
+    await page
+      .getByRole('link', { name: 'Browse programme timelines' })
+      .click();
+    const row = page.locator('#melenchon-smic');
+    await expect(
+      row.getByRole('heading', { name: 'Monthly take-home minimum wage' }),
+    ).toBeVisible();
+    await expect(
+      row.getByText(
+        'Raise the statutory minimum wage to €1,400 a month after deductions.',
+      ),
+    ).toBeVisible();
+    await expect(row.getByText('Campaign edition 2022')).toBeVisible();
+    await expect(
+      row.getByRole('link', { name: 'Full chronology (French)' }),
+    ).toHaveAttribute('href', '/evolution/#dossier=melenchon-smic');
+    const csv = await (
+      await request.get('/en/evolution/programme-csv.txt')
+    ).text();
+    expect(csv).toContain('melenchon-smic-2022');
+    expect(csv).toContain(
+      'Raise the statutory minimum wage to €1,400 a month after deductions.',
+    );
+    expect(csv).toContain(
+      'https://www.cnccep.fr/pdfs/Candidat-08-Jean-Luc-Melenchon-Declaration-accessible.pdf',
+    );
+  });
+});

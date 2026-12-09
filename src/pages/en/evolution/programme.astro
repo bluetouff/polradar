@@ -1,0 +1,108 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { englishCandidatePath } from '../../../lib/english';
+import { englishProgrammeTracks as tracks } from '../../../lib/english-programme-evolution';
+import '../../../styles/english.css';
+import '../../../styles/english-evidence.css';
+---
+
+<Base
+  language="en"
+  frenchPath="/evolution/"
+  title="Programme timelines"
+  description="Read earlier and later versions of French presidential election proposals, with the original wording, dates and sources."
+  mainClass="en-shell en-evidence"
+>
+  <nav aria-label="Breadcrumb">
+    <a href="/en/evolution/">Documented changes</a>
+  </nav>
+  <header class="en-heading">
+    <h1>Programme timelines</h1>
+    <p>
+      {tracks.length} documented comparisons of earlier and later proposals
+      across election cycles.
+    </p>
+    <nav class="en-evidence-actions" aria-label="Download programme timelines">
+      <a
+        class="en-action"
+        href="/en/evolution/programme-csv.txt"
+        download="polradar-programme-timelines-en.csv"
+      >
+        Download CSV
+      </a>
+      <a class="en-action" href="/api/presentations-en.json">
+        English JSON
+      </a>
+    </nav>
+  </header>
+
+  <details class="en-panel">
+    <summary>Jump to a comparison</summary>
+    <ul class="en-columns en-list" role="list">
+      {tracks.map(({ id, title, language, name }) => (
+        <li>
+          <a href={'#' + id} lang={language}>
+            {title}
+          </a>{' '}
+          <span class="en-note">· {name}</span>
+        </li>
+      ))}
+    </ul>
+  </details>
+
+  {tracks.map((track) => (
+    <article class="en-panel en-stack" id={track.id}>
+      <h2 lang={track.language}>{track.title}</h2>
+      <p class="en-note">
+        <a href={englishCandidatePath(track.candidate)}>{track.name}</a>’s
+        dossier
+      </p>
+      <p lang={track.language}>{track.note}</p>
+      <ol class="en-list en-columns en-evidence-pair" role="list">
+        {track.states.map((state) => (
+          <li class="en-stack" id={state.id}>
+            <p class="en-chips">
+              <span class="en-chip">{state.scopeLabel}</span>
+              <span>
+                {state.date.label}{' '}
+                <time datetime={state.date.value}>{state.date.formatted}</time>
+              </span>
+            </p>
+            <p lang={state.language}>{state.statement}</p>
+            <details>
+              <summary>Original source</summary>
+              <p lang="fr">
+                <a href={state.source.url}>{state.source.title}</a>
+              </p>
+              <p class="en-note" lang="fr">
+                {state.source.locator}
+              </p>
+              <blockquote lang="fr">{state.source.quote}</blockquote>
+            </details>
+          </li>
+        ))}
+      </ol>
+      <p class="en-note">
+        <a href={track.originalUrl} hreflang="fr">
+          Full chronology (French)
+        </a>
+      </p>
+    </article>
+  ))}
+</Base>
+
+<style>
+  .en-list.en-columns > li + li {
+    border-block-start: 0;
+  }
+  .en-list a {
+    display: inline-block;
+    padding-block: 0.18rem;
+  }
+  article:target {
+    outline: 2px solid var(--accent);
+  }
+  article li {
+    min-width: 0;
+  }
+</style>

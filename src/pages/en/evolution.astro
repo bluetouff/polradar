@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import EnglishEvidenceSource from '../../components/EnglishEvidenceSource.astro';
 import { englishEvolution as edition } from '../../lib/documentary-english';
 import { englishDate } from '../../lib/english';
+import { englishProgrammeEvolutionPath } from '../../lib/english-programme-evolution';
 import { englishMethodPath } from '../../lib/english-evidence-links.mjs';
 import { sourceCommit } from '../../../scripts/release-revision.mjs';
 import '../../styles/english.css';
@@ -47,6 +48,12 @@ const groups = [
     </p>
     <p class="en-edition-alert" role="status" hidden></p>
   </header>
+
+  <nav class="en-evidence-actions" aria-label="Programme timelines">
+    <a class="en-action" href={englishProgrammeEvolutionPath}>
+      Browse programme timelines
+    </a>
+  </nav>
 
   <section class="en-panel en-stack" aria-labelledby="change-coverage">
     <h2 id="change-coverage">Coverage of the review</h2>

@@ -83,6 +83,13 @@ export const collections = {
         );
       }, 'Publication antérieure au fait relaté'),
   }),
+  englishBriefs: defineCollection({
+    loader: glob({ pattern: '**/*.md', base: './src/content/briefs-en' }),
+    schema: z.strictObject({
+      from: z.string().regex(/^[a-f0-9]{64}$/),
+      alt: z.string().trim().min(1).max(250),
+    }),
+  }),
   articles: defineCollection({
     loader: glob({ pattern: '**/*.md', base: './src/content/articles' }),
     schema: z
