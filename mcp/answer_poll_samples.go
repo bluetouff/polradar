@@ -79,6 +79,60 @@ func pollCommissioners(text string) []string {
 	return names
 }
 
+var pollNoticeLabelLead = regexp.MustCompile(`\bnotice (?:porte sur|concerne|mentionne|cite|intitulee?|est intitulee?|s intitule|au libelle) `)
+var pollNoticeCommissioner = regexp.MustCompile(`\b(?:` + strings.Join(pollInstituteNames, "|") + `)(?: fiducial)? (?:pour|commandee? par) (.+?) (?:dont la notice|dont le libelle|avec la notice|dans la notice|notice|publiee?|diffusee?)\b`)
+var pollNoticePublicationMonth = regexp.MustCompile(`\b(?:publiee?s?|diffusee?s?|publication|diffusion) en ((?:` + strings.Join(answerMonths, "|") + `) [0-9]{4})\b`)
+var pollNoticeLabelDate = regexp.MustCompile(`\b(?:(?:publiee?|diffusee?) )?(?:en|de|du|le) (?:(?:` + strings.Join(answerMonths, "|") + `) [0-9]{4}|` + pollDatePattern + `|[0-9]{4})\b`)
+
+func normalizePollNoticeLabel(text string) string {
+	text = normalize(text)
+	for _, article := range []string{"les ", "des ", "la ", "le ", "l "} {
+		if label, found := strings.CutPrefix(text, article); found {
+			return label
+		}
+	}
+	return text
+}
+
+// A label quoted from a notice identifies the document, not a result table.
+// Compare it only to labels verified against that document's own PDF hash.
+type pollNoticeQuery struct {
+	label, commissioner, publicationMonth string
+}
+
+func requestedPollNoticeQuery(topic string) pollNoticeQuery {
+	lead := pollNoticeLabelLead.FindStringIndex(topic)
+	if lead == nil {
+		return pollNoticeQuery{}
+	}
+	label := topic[lead[1]:]
+	if qualifier := pollNoticeLabelDate.FindStringIndex(label); qualifier != nil {
+		label = label[:qualifier[0]]
+	}
+	query := pollNoticeQuery{label: normalizePollNoticeLabel(label)}
+	if match := pollNoticeCommissioner.FindStringSubmatch(topic); len(match) > 1 {
+		query.commissioner = match[1]
+	}
+	if match := pollNoticePublicationMonth.FindStringSubmatch(topic); len(match) > 1 {
+		query.publicationMonth = economyPeriod(match[1])
+	}
+	return query
+}
+
+func (q pollNoticeQuery) matches(c *snapshot, row record) bool {
+	if q.label == "" {
+		return true
+	}
+	if c.pollPassages == nil || q.publicationMonth != "" && !pollPeriodMatches(row, q.publicationMonth, false) {
+		return false
+	}
+	if q.commissioner != "" && normalize(row.str("commissioner")) != q.commissioner &&
+		!slices.ContainsFunc(pollCommissioners(row.str("commissioner")), func(name string) bool { return normalize(name) == q.commissioner }) {
+		return false
+	}
+	return slices.Contains(c.pollPassages.labels[c.pollPassageDocument(row)], q.label)
+}
+
 type pollSurveyFields struct {
 	start, end, commissioners, firstPublication bool
 }
@@ -92,7 +146,7 @@ func requestedPollSurveyFields(topic string) pollSurveyFields {
 		return query
 	}
 	query.start = answerHas(topic, "debut", "commence", "commencent", "commencee", "premier jour", "ont debute")
-	query.end = answerHas(topic, "fin", "termine", "terminent", "terminee", "termines", "terminees", "dernier jour", "acheves", "achevees")
+	query.end = answerHas(topic, "fin", "termine", "terminent", "terminee", "termines", "terminees", "dernier jour", "derniere journee", "acheve", "achevent", "achevee", "acheves", "achevees", "cloture")
 	if !query.start && !query.end && answerHas(topic, "date", "dates") {
 		query.start, query.end = true, true
 	}
