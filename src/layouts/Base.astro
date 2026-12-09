@@ -13,6 +13,9 @@ import BrandLogo from '../components/BrandLogo.astro';
 import Icon from '../components/Icon.astro';
 import SiteNavigation from '../components/SiteNavigation.astro';
 import SiteDirectory from '../components/SiteDirectory.astro';
+import EnglishHeader from '../components/EnglishHeader.astro';
+import EnglishFooter from '../components/EnglishFooter.astro';
+import { languagePair } from '../lib/english-routes';
 import { menuStyle } from '../lib/menu-sprite';
 import ShareLinks from '../components/ShareLinks.astro';
 import InvestigationButton from '../components/InvestigationButton.astro';
@@ -30,6 +33,7 @@ interface Props {
   publicationTool?: boolean;
   articlePublished?: string;
   lastModified?: string;
+  frenchPath?: string;
   language?: 'fr' | 'en';
 }
 const {
@@ -43,6 +47,7 @@ const {
   noindex = false,
   canonicalPath = Astro.url.pathname,
   language = 'fr',
+  frenchPath,
 } = Astro.props;
 const navigation = navigationFor(Astro.url.pathname, section);
 const Footer =
@@ -50,6 +55,7 @@ const Footer =
     ? CompactFooter
     : SiteFooter;
 const canonical = new URL(canonicalPath, Astro.site);
+const alternate = noindex ? undefined : languagePair(canonical.pathname);
 // News briefs and the dataset catalogue identify their more specific entities in the page.
 const specificSchema =
   /^\/breves\/[^/]+\//.test(canonical.pathname) ||
@@ -91,6 +97,20 @@ const socialImageUrl = new URL(social.url, Astro.site);
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex,follow" />}
     <link rel="canonical" href={canonical} />
+    {alternate && (
+      <>
+        <link
+          rel="alternate"
+          hreflang="fr"
+          href={new URL(alternate.fr, Astro.site)}
+        />
+        <link
+          rel="alternate"
+          hreflang="en"
+          href={new URL(alternate.en, Astro.site)}
+        />
+      </>
+    )}
     <slot name="head" />
     <link
       rel="icon"
@@ -160,52 +180,53 @@ const socialImageUrl = new URL(social.url, Astro.site);
       {language === 'en' ? 'Skip to content' : 'Aller au contenu'}
     </a>
     <div class="app-frame">
-      <header
-        class="publication-header"
-        lang={language === 'en' ? 'fr' : undefined}
-      >
-        <div class="masthead">
-          <div class="rail-brand">
-            <a href="/" class="wordmark" aria-label="Polradar, accueil">
-              <BrandLogo />
-            </a>
-            <p>
-              <span class="election-context">Présidentielle française</span>
-              <span class="election-year">2027</span>
-            </p>
-          </div>
-          <div class="masthead-actions">
-            {Astro.url.pathname !== '/' && (
-              <time data-polradar-date="edition" datetime={meta.edition}>
-                Édition du site
-                <br />
-                {formatDate(meta.edition)}
-              </time>
-            )}
-            {!publicationTool && <SiteDirectory />}
-            {!publicationTool && (
-              <a
-                href="/comparer/"
-                class="masthead-compare"
-                aria-current={
-                  Astro.url.pathname === '/comparer/' ? 'page' : undefined
-                }
-              >
-                <Icon name="exchange" /> Comparer
+      {language === 'en' ? (
+        <EnglishHeader frenchPath={alternate?.fr ?? frenchPath ?? '/'} />
+      ) : (
+        <header class="publication-header">
+          <div class="masthead">
+            <div class="rail-brand">
+              <a href="/" class="wordmark" aria-label="Polradar, accueil">
+                <BrandLogo />
               </a>
-            )}
-            <SupportLink compact />
-            <a
-              href="/recherche/"
-              class="masthead-search"
-              aria-label="Rechercher"
-            >
-              <span>Rechercher</span>
-            </a>
+              <p>
+                <span class="election-context">Présidentielle française</span>
+                <span class="election-year">2027</span>
+              </p>
+            </div>
+            <div class="masthead-actions">
+              {Astro.url.pathname !== '/' && (
+                <time data-polradar-date="edition" datetime={meta.edition}>
+                  Édition du site
+                  <br />
+                  {formatDate(meta.edition)}
+                </time>
+              )}
+              {!publicationTool && <SiteDirectory />}
+              {!publicationTool && (
+                <a
+                  href="/comparer/"
+                  class="masthead-compare"
+                  aria-current={
+                    Astro.url.pathname === '/comparer/' ? 'page' : undefined
+                  }
+                >
+                  <Icon name="exchange" /> Comparer
+                </a>
+              )}
+              <SupportLink compact />
+              <a
+                href="/recherche/"
+                class="masthead-search"
+                aria-label="Rechercher"
+              >
+                <span>Rechercher</span>
+              </a>
+            </div>
           </div>
-        </div>
-        {!publicationTool && <SiteNavigation current={navigation.current} />}
-      </header>
+          {!publicationTool && <SiteNavigation current={navigation.current} />}
+        </header>
+      )}
       <div class="page-column">
         <main id="contenu" class:list={['container', mainClass]} tabindex="-1">
           <slot />
@@ -217,8 +238,18 @@ const socialImageUrl = new URL(social.url, Astro.site);
           {!publicationTool && language === 'fr' && (
             <ShareLinks title={title} canonical={canonical} />
           )}
+          {language === 'fr' && alternate && alternate.fr !== '/' && (
+            <a
+              class="english-edition-link"
+              href={alternate.en}
+              lang="en"
+              hreflang="en"
+            >
+              Read in English
+            </a>
+          )}
         </main>
-        <Footer language={language === 'en' ? 'fr' : undefined} />
+        {language === 'en' ? <EnglishFooter /> : <Footer />}
       </div>
     </div>
     <script>
@@ -229,3 +260,13 @@ const socialImageUrl = new URL(social.url, Astro.site);
     </script>
   </body>
 </html>
+
+<style>
+  .english-edition-link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    margin-block-start: 0.65rem;
+    font-size: 0.88rem;
+  }
+</style>

@@ -1,0 +1,182 @@
+---
+import Base from '../../../layouts/Base.astro';
+import CandidatePortrait from '../../../components/CandidatePortrait.astro';
+import {
+  englishAffiliation,
+  englishCandidatePath,
+  englishCandidates,
+  englishStatus,
+} from '../../../lib/english';
+import '../../../styles/english.css';
+
+const groups = [
+  {
+    title: 'Current and prospective candidacies',
+    candidates: englishCandidates.filter(({ withdrawnOn }) => !withdrawnOn),
+  },
+  {
+    title: 'Withdrawn candidacies',
+    candidates: englishCandidates.filter(({ withdrawnOn }) => withdrawnOn),
+  },
+];
+---
+
+<Base
+  language="en"
+  title="French presidential candidates"
+  description="English candidate profiles for France’s 2027 presidential election, with candidacy status, background and links to original records."
+  mainClass="en-shell"
+>
+  <header class="en-heading">
+    <h1>French presidential candidates</h1>
+    <p>
+      Track declared and prospective candidacies, party nominations and
+      withdrawals. The official ballot list is published by the Constitutional
+      Council.
+    </p>
+  </header>
+
+  <div class="en-panel en-stack">
+    <label class="en-field" data-candidate-search hidden>
+      Find a candidate
+      <input type="search" autocomplete="off" placeholder="Name or party" />
+    </label>
+    <p class="en-note" role="status" data-candidate-count>
+      {englishCandidates.length} profiles
+    </p>
+
+    {groups.map((group) => (
+      <section class="en-stack" data-candidate-group>
+        <h2>{group.title}</h2>
+        <ul class="en-list en-roster" role="list">
+          {group.candidates.map((candidate) => {
+            const affiliation = englishAffiliation(candidate);
+            return (
+              <li data-candidate-name={candidate.name + ' ' + affiliation.name}>
+                <a class="en-person" href={englishCandidatePath(candidate.id)}>
+                  <div class="en-avatar">
+                    <CandidatePortrait
+                      candidate={candidate}
+                      compact
+                      language="en"
+                    />
+                  </div>
+                  <span>
+                    <strong>{candidate.name}</strong>
+                    <small lang={affiliation.lang}>{affiliation.name}</small>
+                  </span>
+                  <span class="en-status">{englishStatus(candidate)}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<script>
+  const search = document.querySelector<HTMLElement>(
+    '[data-candidate-search]',
+  )!;
+  const input = search.querySelector('input')!;
+  const count = document.querySelector<HTMLElement>('[data-candidate-count]')!;
+  const normalize = (value: string) =>
+    value
+      .toLocaleLowerCase('en')
+      .normalize('NFD')
+      .replace(/\p{M}/gu, '')
+      .trim();
+  const groups = Array.from(
+    document.querySelectorAll<HTMLElement>('[data-candidate-group]'),
+  ).map((group) => ({
+    group,
+    rows: Array.from(
+      group.querySelectorAll<HTMLElement>('[data-candidate-name]'),
+    ).map((row) => ({
+      row,
+      name: normalize(row.dataset.candidateName ?? ''),
+    })),
+  }));
+  function filter() {
+    const query = normalize(input.value);
+    let matches = 0;
+    for (const { group, rows } of groups) {
+      let visible = 0;
+      for (const { row, name } of rows) {
+        row.hidden = !name.includes(query);
+        if (!row.hidden) visible++;
+      }
+      group.hidden = visible === 0;
+      matches += visible;
+    }
+    count.textContent =
+      matches === 1
+        ? '1 profile'
+        : matches
+          ? matches + ' profiles'
+          : 'No profiles match your search.';
+  }
+  search.hidden = false;
+  input.addEventListener('input', filter);
+  window.addEventListener('pageshow', filter);
+</script>
+
+<style>
+  [hidden] {
+    display: none !important;
+  }
+  .en-roster {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    column-gap: 1.05rem;
+  }
+  .en-roster > li,
+  .en-roster > li + li {
+    border-block-start: 1px solid var(--en-rule);
+  }
+  .en-person {
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr) minmax(0, 9.5rem);
+    gap: 0.6rem;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.45rem 0.2rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .en-person:hover {
+    background: var(--en-tint);
+  }
+  .en-person:hover strong {
+    text-decoration: underline;
+  }
+  .en-avatar {
+    display: block;
+    width: 2.75rem;
+    height: 2.75rem;
+    overflow: hidden;
+    border-radius: 0.48rem;
+  }
+  .en-person small,
+  .en-status {
+    display: block;
+    color: var(--muted);
+    font-size: 0.81rem;
+  }
+  @media (max-width: 470px) {
+    .en-person {
+      grid-template-columns: 2.75rem minmax(0, 1fr);
+      column-gap: 0.65rem;
+      row-gap: 0.08rem;
+    }
+    .en-avatar {
+      grid-row: span 2;
+    }
+    .en-status {
+      grid-column: 2;
+      color: var(--accent);
+    }
+  }
+</style>

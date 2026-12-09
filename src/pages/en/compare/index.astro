@@ -1,0 +1,179 @@
+---
+import Base from '../../../layouts/Base.astro';
+import EnglishPolicy from '../../../components/EnglishPolicy.astro';
+import {
+  comparisonDefaults,
+  englishCandidatePath,
+  englishCandidates,
+  englishPolicySelection,
+  englishTopics,
+} from '../../../lib/english';
+import '../../../styles/english.css';
+import '../../../styles/comparison-tabs.css';
+
+const topic = englishTopics.find(
+  ({ slug }) => slug === comparisonDefaults.topic,
+)!;
+const defaults = [comparisonDefaults.left, comparisonDefaults.right].map(
+  (id) => ({
+    candidate: englishCandidates.find((candidate) => candidate.id === id)!,
+    ...englishPolicySelection(id, topic.id, true),
+  }),
+);
+---
+
+<Base
+  language="en"
+  title="Compare French presidential candidates"
+  description="Compare two candidates’ campaign proposals, party positions and original sources across election issues."
+  mainClass="en-shell"
+>
+  <header class="en-heading">
+    <h1>Compare candidates’ policies</h1>
+    <p>Choose two candidates and a topic. French excerpts are labelled.</p>
+  </header>
+
+  <form
+    class="en-panel en-compare-form"
+    data-en-compare
+    data-left={comparisonDefaults.left}
+    data-right={comparisonDefaults.right}
+    data-topic={comparisonDefaults.topic}
+    hidden
+  >
+    <label class="en-field en-compare-topic">
+      Topic
+      <select name="topic">
+        {englishTopics.map((item) => (
+          <option value={item.slug} selected={item.slug === topic.slug}>
+            {item.label}
+          </option>
+        ))}
+      </select>
+    </label>
+    {defaults.map(({ candidate }, i) => (
+      <label class="en-field">
+        Candidate {i + 1}
+        <select name={i === 0 ? 'left' : 'right'}>
+          {englishCandidates.map(({ id, name }) => (
+            <option value={id} selected={id === candidate.id}>
+              {name}
+            </option>
+          ))}
+        </select>
+      </label>
+    ))}
+    <button class="en-action" type="submit">
+      Compare
+    </button>
+    <p class="en-note" role="status" data-compare-status></p>
+  </form>
+
+  <section class="en-stack" aria-labelledby="en-compare-heading">
+    <h2 id="en-compare-heading">{topic.label}</h2>
+    <div
+      class="comparison-tabs"
+      role="tablist"
+      aria-label="Compared candidates"
+      hidden
+    >
+      {defaults.map(({ candidate }, i) => (
+        <button
+          id={'en-candidate-tab-' + i}
+          type="button"
+          role="tab"
+          aria-controls={'en-candidate-panel-' + i}
+          aria-selected={i === 0}
+          tabindex={i === 0 ? 0 : -1}
+        >
+          {candidate.name}
+        </button>
+      ))}
+    </div>
+    <div class="en-columns">
+      {defaults.map(({ candidate, count, excerpts }, i) => (
+        <section
+          class="en-panel en-stack"
+          id={'en-candidate-panel-' + i}
+          aria-labelledby={'en-candidate-name-' + i}
+          data-compare-panel
+        >
+          <h3 id={'en-candidate-name-' + i}>
+            <a href={englishCandidatePath(candidate.id)}>{candidate.name}</a>
+          </h3>
+          <p class="en-note" data-compare-count>
+            {count === 0
+              ? 'No current record for this topic.'
+              : `${count} current ${count === 1 ? 'record' : 'records'} in the corpus`}
+          </p>
+          <div class="en-stack" data-compare-items>
+            {excerpts.map((item) => (
+              <EnglishPolicy item={item} />
+            ))}
+          </div>
+          <p class="en-note">
+            <a
+              data-compare-original
+              href={'/candidats/' + candidate.id + '/#mesures-du-profil'}
+              hreflang="fr"
+            >
+              Full policy record (French)
+            </a>
+          </p>
+        </section>
+      ))}
+    </div>
+  </section>
+  <noscript>
+    <p class="en-note">
+      Enable JavaScript to change the selection. You can also{' '}
+      <a href="/en/candidates/">browse the candidate directory</a>.
+    </p>
+  </noscript>
+</Base>
+
+<script>
+  import '../../../scripts/english-compare';
+</script>
+
+<style>
+  .en-compare-form:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    align-items: end;
+    gap: 0.62rem;
+  }
+  .en-compare-form [role='status'] {
+    grid-column: 1 / -1;
+  }
+  .en-compare-form [role='status']:empty {
+    display: none;
+  }
+  [data-compare-panel] :global(.en-policy) {
+    padding: 0.7rem 0.75rem;
+    background: #e6eff07a;
+    border-radius: 0.54rem;
+  }
+  @media (max-width: 720px) {
+    .en-compare-form:not([hidden]) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .en-compare-topic,
+    .en-compare-form button {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 420px) {
+    .en-compare-form:not([hidden]) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.4rem;
+    }
+    .en-compare-form .en-field {
+      font-size: 0.86rem;
+    }
+    .en-compare-form select {
+      font-size: 0.91rem;
+      padding-inline: 0.28rem;
+    }
+  }
+</style>

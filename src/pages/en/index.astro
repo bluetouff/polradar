@@ -1,93 +1,153 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
+import { electionRounds, sourceById } from '../../lib/data';
+import { englishDate, englishCandidates } from '../../lib/english';
+import '../../styles/english.css';
 
 const routes = [
   {
-    label: 'Candidates and policy proposals',
+    title: 'Candidates',
     icon: 'candidats',
-    href: '/candidats/',
-    summary:
-      'Read candidate dossiers and identify the author and source of each proposal.',
+    href: '/en/candidates/',
+    summary: 'Explore candidacy status, background and sourced proposals.',
   },
   {
-    label: 'Polling and scenarios',
+    title: 'Compare policies',
+    icon: 'exchange',
+    href: '/en/compare/',
+    summary:
+      'Put two candidates side by side on Europe, immigration, the budget and other issues.',
+  },
+  {
+    title: 'Polling Radar',
     icon: 'sondages',
-    href: '/sondages/',
+    href: '/en/radar/',
     summary:
-      'Explore the fieldwork dates, candidates tested and published notices behind each figure.',
+      'Compare first-round scenarios and run-off matchups with their original notices.',
   },
   {
-    label: 'Parliamentary votes',
-    icon: 'vote',
-    href: '/votes/recherche/',
-    summary:
-      'Find official votes, reports and bills, with the positions recorded for named office holders.',
-  },
-  {
-    label: 'Open data and MCP',
+    title: 'Chart Studio',
     icon: 'source',
-    href: '/en/data/',
-    summary: 'Download datasets and connect to the public read-only service.',
+    href: '/en/studio/',
+    summary:
+      'Export charts with their source references and download the figures behind them.',
   },
 ] as const;
+const calendarSource = sourceById(electionRounds[0].sources[0]);
 ---
 
 <Base
   language="en"
   title="French presidential election 2027"
-  description="A guide to Polradar’s candidate dossiers, policy proposals, polling and open data."
+  description="Follow France’s 2027 presidential election in English. Explore the candidates, compare their proposals, and check original polling notices."
+  mainClass="en-shell"
 >
-  <header class="page-title feature-title">
-    <div>
-      <h1>French presidential election 2027</h1>
-      <p>
-        Polradar tracks candidates, proposals, polling and the election
-        calendar. The records link to their original sources.
-      </p>
-    </div>
-    <a href="/" lang="fr" hreflang="fr">
-      Voir le site en français
-    </a>
+  <header class="en-heading">
+    <h1>French presidential election 2027</h1>
+    <p>
+      Follow the candidates, compare their proposals and see how poll results
+      change with the names tested. Each record links back to its original
+      source.
+    </p>
   </header>
-  <nav aria-label="Election information" class="language-routes">
-    {routes.map((route) => (
-      <a
-        class="panel"
-        href={route.href}
-        hreflang={route.href.startsWith('/en/') ? 'en' : 'fr'}
-      >
-        <Icon name={route.icon} />
-        <div>
-          <h2>{route.label}</h2>
-          <p>{route.summary}</p>
-        </div>
-      </a>
-    ))}
-  </nav>
+
+  <div class="en-columns">
+    <nav class="en-panel en-stack" aria-labelledby="election-guide">
+      <h2 id="election-guide">Follow the election</h2>
+      <ul class="en-list" role="list">
+        {routes.map(({ title, href, icon, summary }) => (
+          <li>
+            <a class="en-route" href={href}>
+              <Icon name={icon} />
+              <span>
+                <strong>{title}</strong>
+                <small>{summary}</small>
+              </span>
+              <span class="en-route-arrow" aria-hidden="true">
+                →
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="en-note">
+        <a href="/en/data/">Download open data and access the MCP service</a>
+      </p>
+    </nav>
+
+    <section class="en-panel en-stack" aria-labelledby="election-calendar">
+      <h2 id="election-calendar">Announced election dates</h2>
+      <dl class="en-calendar">
+        {electionRounds.map(({ id, date }) => (
+          <div>
+            <dt>{id === 'premier-tour' ? 'First round' : 'Run-off'}</dt>
+            <dd>
+              <time datetime={date}>{englishDate(date)}</time>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p class="en-note">
+        In some overseas territories, voting is held the previous day.
+      </p>
+      <p class="en-note">
+        <a href={calendarSource.url}>Government announcement (French)</a>
+      </p>
+      <p class="en-note">
+        The{' '}
+        <a href="/en/candidates/">
+          {englishCandidates.length} profiles in the directory
+        </a>{' '}
+        track public declarations and party nominations. The Constitutional
+        Council publishes the official ballot list.
+        <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1940?lang=en">
+          Election rules
+        </a>
+      </p>
+    </section>
+  </div>
 </Base>
 
 <style>
-  .language-routes {
+  .en-route {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-    gap: 0.8rem;
-  }
-  .language-routes a {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
-    text-decoration: none;
+    grid-template-columns: 1.4rem minmax(0, 1fr) 0.8rem;
+    align-items: start;
+    gap: 0.65rem;
+    padding: 0.65rem 0.15rem;
     color: var(--ink);
+    text-decoration: none;
   }
-  .language-routes a:is(:hover, :focus-visible) h2 {
+  .en-route:hover strong {
     text-decoration: underline;
   }
-  .language-routes h2 {
-    font-size: 1.15rem;
-    margin: 0;
+  .en-route small {
+    display: block;
+    margin-top: 0.12rem;
+    color: var(--muted);
+    font-size: 0.86rem;
   }
-  .language-routes p {
-    margin: 0.4rem 0 0;
+  .en-route-arrow {
+    color: var(--accent);
+  }
+  .en-calendar {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .en-calendar > div {
+    padding: 0.55rem 0.75rem;
+    border-radius: 0.45rem;
+    background: var(--en-tint);
+  }
+  .en-calendar dt {
+    color: var(--accent);
+    font-size: 0.83rem;
+  }
+  .en-calendar dd {
+    margin: 0;
+    font-size: 1.12rem;
+    font-weight: 580;
+    font-variant-numeric: tabular-nums;
   }
 </style>

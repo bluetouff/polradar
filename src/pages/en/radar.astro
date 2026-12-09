@@ -1,0 +1,172 @@
+---
+import Base from '../../layouts/Base.astro';
+import EnglishPollTable from '../../components/EnglishPollTable.astro';
+import EnglishPollSources from '../../components/EnglishPollSources.astro';
+import { englishDate } from '../../lib/english';
+import {
+  englishPairs,
+  englishRunoffs,
+  fieldwork,
+} from '../../lib/english-polls';
+import { asOf } from '../../lib/radar/data';
+import '../../styles/english.css';
+---
+
+<Base
+  language="en"
+  title="French presidential polling Radar"
+  description="Read first-round voting scenarios and run-off matchups for France’s 2027 presidential election, with the original official notices."
+  mainClass="en-shell"
+>
+  <header class="en-heading">
+    <p class="en-kicker">
+      Through <time datetime={asOf}>{englishDate(asOf)}</time>
+    </p>
+    <h1>French presidential polling Radar</h1>
+    <p>
+      Compare candidate lists tested in the same survey. Check the voting
+      intentions against the original notices.
+    </p>
+    <nav class="en-chips en-radar-jumps" aria-label="On this page">
+      <a class="en-action" href="#first-round">
+        First round
+      </a>
+      <a class="en-action" href="#run-offs">
+        Run-offs
+      </a>
+      <a class="en-action" href="#method">
+        Method
+      </a>
+    </nav>
+  </header>
+
+  <div class="en-columns en-radar-columns">
+    <section class="en-panel en-stack" id="first-round">
+      <h2>First-round scenarios</h2>
+      <p class="en-note">
+        Each pair comes from one survey and compares two lists approved for
+        comparison by the Radar’s method.
+      </p>
+      {englishPairs.length ? (
+        <div class="en-stack">
+          {englishPairs.map((poll, index) => {
+            const { evidence } = poll.series[0];
+            return (
+              <details class="en-radar-survey" id={poll.id} open={index === 0}>
+                <summary>
+                  <strong>{evidence.institute}</strong>
+                  <span>{fieldwork(evidence)}</span>
+                </summary>
+                <div class="en-stack en-survey-content">
+                  <p class="en-note">
+                    Commissioned by{' '}
+                    <span lang="fr">{evidence.commissioner}</span>
+                  </p>
+                  <EnglishPollTable poll={poll} />
+                  <EnglishPollSources poll={poll} />
+                  <a
+                    href={'/radar/enquetes/' + poll.surveyId + '/#' + poll.id}
+                    hreflang="fr"
+                  >
+                    All scenarios for this survey (French)
+                  </a>
+                </div>
+              </details>
+            );
+          })}
+        </div>
+      ) : (
+        <p>No first-round pairs are available for this edition.</p>
+      )}
+    </section>
+
+    <section class="en-panel en-stack" id="run-offs">
+      <h2>Run-off matchups</h2>
+      <p class="en-note">
+        A run-off tests a named pair. Read each matchup in the context of its
+        own survey and sample.
+      </p>
+      {englishRunoffs.length ? (
+        <div class="en-stack">
+          {englishRunoffs.map((poll, index) => {
+            const { evidence } = poll.series[0];
+            const names = poll.rows.map(({ name }) => name).join(' / ');
+            return (
+              <details class="en-radar-survey" id={poll.id} open={index === 0}>
+                <summary>
+                  <strong>{names}</strong>
+                  <span>
+                    {evidence.institute} · {fieldwork(evidence)}
+                  </span>
+                </summary>
+                <div class="en-stack en-survey-content">
+                  <EnglishPollTable poll={poll} />
+                  <EnglishPollSources poll={poll} />
+                </div>
+              </details>
+            );
+          })}
+        </div>
+      ) : (
+        <p>No matched run-off observations are available for this edition.</p>
+      )}
+    </section>
+  </div>
+
+  <section class="en-panel en-stack" id="method">
+    <h2>Reading the Radar</h2>
+    <p class="en-lede">
+      The scenarios show voting intentions during fieldwork. Changes across
+      lists describe the published results. Polls do not identify how individual
+      respondents switched candidates or predict the outcome.
+    </p>
+    <div class="en-chips">
+      <a class="en-action" href="/radar/#methode" hreflang="fr">
+        Full method (French)
+      </a>
+      <a class="en-action" href="/radar/enquetes/" hreflang="fr">
+        Survey archive (French)
+      </a>
+      <a class="en-action" href="/en/studio/">
+        Export a polling chart
+      </a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .en-radar-columns {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+  .en-radar-survey {
+    border: 1px solid var(--en-rule);
+    border-radius: 0.62rem;
+    background: #e6eff057;
+  }
+  .en-radar-survey > summary {
+    padding-inline: 0.7rem;
+  }
+  .en-radar-survey summary span {
+    display: block;
+    margin-left: 1rem;
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 430;
+  }
+  .en-radar-survey[open] > summary {
+    border-block-end: 1px solid var(--en-rule);
+  }
+  .en-survey-content {
+    padding: 0.65rem 0.7rem;
+  }
+  @media (max-width: 420px) {
+    .en-radar-jumps .en-action {
+      padding-inline: 0.55rem;
+    }
+  }
+  @media (max-width: 880px) {
+    .en-radar-columns {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

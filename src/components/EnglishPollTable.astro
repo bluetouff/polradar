@@ -1,0 +1,148 @@
+---
+import { pollScale, pollValue, type EnglishPoll } from '../lib/english-polls';
+
+interface Props {
+  poll: EnglishPoll;
+}
+const { poll } = Astro.props;
+const scale = pollScale(poll.rows);
+---
+
+{poll.changes && (
+  <dl class="en-roster-change">
+    {poll.changes.added.length > 0 && (
+      <div>
+        <dt>Added in B</dt>
+        <dd>{poll.changes.added.join(', ')}</dd>
+      </div>
+    )}
+    {poll.changes.removed.length > 0 && (
+      <div>
+        <dt>Removed from B</dt>
+        <dd>{poll.changes.removed.join(', ')}</dd>
+      </div>
+    )}
+  </dl>
+)}
+<table
+  class:list={['en-poll-table', { 'en-two-series': poll.series.length === 2 }]}
+>
+  <caption>Voting intention · bars scaled from 0 to{scale}%</caption>
+  <thead>
+    <tr>
+      <th scope="col">Candidate</th>
+      {poll.series.map(({ label }) => (
+        <th scope="col">{label}</th>
+      ))}
+    </tr>
+  </thead>
+  <tbody>
+    {poll.rows.map(({ name, values }) => (
+      <tr>
+        <th scope="row">{name}</th>
+        {values.map((reading, index) => (
+          <td
+            class:list={['en-poll-reading', { 'en-second-value': index === 1 }]}
+          >
+            <span>{pollValue(reading)}</span>
+            {reading.value !== null && (
+              <meter
+                aria-hidden="true"
+                min="0"
+                max={scale}
+                value={reading.value}
+              />
+            )}
+          </td>
+        ))}
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  .en-roster-change {
+    display: grid;
+    gap: 0.3rem;
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+  .en-roster-change dt,
+  .en-roster-change dd {
+    display: inline;
+    margin: 0;
+  }
+  .en-roster-change dt {
+    margin-inline-end: 0.45rem;
+    color: var(--ink);
+    font-weight: 580;
+  }
+  .en-poll-table {
+    table-layout: fixed;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.93rem;
+    line-height: 1.24;
+  }
+  .en-poll-table caption {
+    color: var(--muted);
+    padding-block: 0 0.4rem;
+    text-align: left;
+    font-size: 0.82rem;
+  }
+  .en-poll-table :is(th, td) {
+    padding: 0.42rem 0.35rem;
+    border-block-end: 1px solid var(--en-rule);
+    vertical-align: middle;
+    text-align: left;
+  }
+  .en-poll-table :is(th, td):first-child {
+    width: 64%;
+  }
+  .en-two-series :is(th, td):first-child {
+    width: 44%;
+  }
+  .en-poll-table thead {
+    color: var(--accent);
+    background-color: var(--en-tint);
+  }
+  .en-poll-table tbody th {
+    font-weight: 560;
+  }
+  .en-poll-reading {
+    color: #295e66;
+    font-weight: 570;
+    font-variant-numeric: tabular-nums;
+  }
+  .en-second-value {
+    color: #62517a;
+  }
+  meter {
+    display: block;
+    appearance: none;
+    width: 100%;
+    height: 0.33rem;
+    margin-top: 0.24rem;
+    border: 0;
+    border-radius: 0.25rem;
+    background: var(--en-tint);
+  }
+  meter::-webkit-meter-bar {
+    border: 0;
+    border-radius: 0.25rem;
+    background: var(--en-tint);
+  }
+  meter::-webkit-meter-optimum-value {
+    border-radius: 0.25rem;
+    background: currentColor;
+  }
+  meter::-moz-meter-bar {
+    border-radius: 0.25rem;
+    background: currentColor;
+  }
+  @media (max-width: 420px) {
+    .en-poll-table {
+      font-size: 0.8rem;
+    }
+  }
+</style>

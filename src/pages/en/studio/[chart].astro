@@ -1,0 +1,21 @@
+---
+import EnglishStudio from '../../../components/EnglishStudio.astro';
+import {
+  englishStudioCharts,
+  type EnglishStudioChart,
+} from '../../../lib/english-polls';
+
+export function getStaticPaths() {
+  return englishStudioCharts.slice(1).map((chart) => ({
+    params: { chart: chart.slug },
+    props: { chart },
+  }));
+}
+
+interface Props {
+  chart: EnglishStudioChart;
+}
+const { chart } = Astro.props;
+---
+
+<EnglishStudio chart={chart} />
