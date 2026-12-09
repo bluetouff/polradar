@@ -252,3 +252,106 @@ func TestPublishedEnglishStatutoryPensionAge(t *testing.T) {
 		t.Fatal("English law presentation changed the canonical results")
 	}
 }
+
+func TestEnglishNaturalPolicyPhrases(t *testing.T) {
+	for input, want := range map[string]string{
+		"Pension reform":                     "réforme des retraites",
+		"PENSION   REFORM":                   "réforme des retraites",
+		"French pension reforms":             "réforme des retraites",
+		"retirement reforms in France":       "réforme des retraites",
+		"reforms to France’s pension system": "réforme des retraites",
+		"cost of living":                     "pouvoir d’achat",
+		"minimum wage":                       "SMIC",
+		"inheritance tax":                    "droits de succession",
+		"health care reform":                 "réforme de la santé",
+	} {
+		if got := englishQuestion(input); got != want || !isEnglishQuestion(input) {
+			t.Errorf("%q mapped to %q, want %q and recognised as English", input, got, want)
+		}
+	}
+	for _, query := range []string{
+		"réforme des retraites", "Retrouve « pension reform »", "Contexte https://example.org/pension-reform",
+	} {
+		if isEnglishQuestion(query) || englishQuestion(query) != query {
+			t.Errorf("changed an original or literal term: %q", query)
+		}
+	}
+}
+
+func TestEnglishCatalogueTranslationFollowsThePublicIdentifier(t *testing.T) {
+	const id = "policy"
+	const version = "policy-v2"
+	presentation := englishPresentation("recherche", "documente", "")
+	edition := englishEdition{policies: map[string]englishItemPresentation{
+		version: {ID: id, Version: version, Title: "Reviewed title", Review: "editorial"},
+	}}
+	base := answerItem{ID: id, Version: version, URL: measureURL(id, 2)}
+	catalogue := base
+	catalogue.ID = "mesure-" + id
+	unrelated := catalogue
+	unrelated.URL = measureURL("other", 2)
+	edition.attachItems(presentation, []answerItem{unrelated})
+	if len(presentation.Items) != 0 {
+		t.Fatal("a record with another fiche link received the translation")
+	}
+	edition.attachItems(presentation, []answerItem{base, catalogue, catalogue})
+	if len(presentation.Items) != 2 || presentation.Items[0].ID != id ||
+		presentation.Items[1].ID != catalogue.ID || presentation.Items[1].Version != version ||
+		edition.policies[version].ID != id {
+		t.Fatalf("bound records did not keep their respective IDs: %+v", presentation.Items)
+	}
+	presentation.retainItems([]answerItem{catalogue})
+	if len(presentation.Items) != 1 || presentation.Items[0].ID != catalogue.ID {
+		t.Fatalf("the catalogue record lost its translation: %+v", presentation.Items)
+	}
+}
+
+func TestPublishedEnglishPensionReformQueries(t *testing.T) {
+	store := publishedStore(t)
+	c, err := store.load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if c.contract.major("presentations-en") != dataMajor {
+		t.Skip("edition predates English evidence")
+	}
+	h := handler(store, openUsage(t.TempDir(), time.Now()))
+	for _, mode := range []string{"", "recherche"} {
+		t.Run("mode="+mode, func(t *testing.T) {
+			baseline := answerArgsThroughTransports(t, h, answerArgs{Question: "réforme des retraites", Mode: mode, ExpectedRevision: c.commit})
+			want, _ := answerAt(baseline.Data, "/resultats")
+			if len(want.([]any)) == 0 {
+				t.Fatal("the French documentary baseline has no results")
+			}
+			for _, q := range []string{"pension reform", "retirement reforms in France", "France’s pension reform"} {
+				answer := answerArgsThroughTransports(t, h, answerArgs{Question: q, Mode: mode, ExpectedRevision: c.commit})
+				got, _ := answerAt(answer.Data, "/resultats")
+				if !reflect.DeepEqual(got, want) {
+					t.Errorf("different canonical results for %q", q)
+				}
+				expectComparisonFields(t, answer.Data, map[string]any{"/presentation/language": "en"})
+			}
+		})
+	}
+	search := answerArgsThroughTransports(t, h, answerArgs{Question: "pension reform", Language: "en", Mode: "recherche", ExpectedRevision: c.commit})
+	evidence, _ := answerAt(search.Data, "/resultats")
+	presented, _ := answerAt(search.Data, "/presentation/items")
+	bound := false
+	for _, item := range evidence.([]any) {
+		id, _ := answerAt(item, "/id")
+		version, _ := answerAt(item, "/versionId")
+		if !strings.HasPrefix(id.(string), "mesure-") {
+			continue
+		}
+		for _, translation := range presented.([]any) {
+			key, _ := answerAt(translation, "/id")
+			revision, _ := answerAt(translation, "/versionId")
+			if id == key && version == revision {
+				bound = true
+			}
+		}
+	}
+	if !bound {
+		t.Fatal("none of the indexed policy results received its versioned translation")
+	}
+}
