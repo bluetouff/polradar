@@ -173,12 +173,17 @@ for (const viewport of [
         expect(svg).toContain('Polradar chart · CC BY 4.0');
         expect(svg).toMatch(/#page=\d+/);
         expect(svg).toContain('Run-off voting intentions');
+        const csvLink = page.getByRole('link', { name: 'CSV', exact: true });
+        await expect(csvLink).toHaveAttribute(
+          'href',
+          '/en/studio/run-off-csv.txt',
+        );
+        await expect(csvLink).toHaveAttribute(
+          'download',
+          /^polradar-run-off-.*\.csv$/,
+        );
         const csv = await (
-          await request.get(
-            (await page
-              .getByRole('link', { name: 'CSV', exact: true })
-              .getAttribute('href'))!,
-          )
+          await request.get((await csvLink.getAttribute('href'))!)
         ).text();
         expect(csv).toContain('"Voting intention (%)"');
         expect(csv).toMatch(/#page=\d+/);
