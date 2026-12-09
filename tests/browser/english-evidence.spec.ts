@@ -196,7 +196,7 @@ for (const viewport of [
       ).toBeVisible();
       const medicalAid = page.locator('#aide-medicale-2026-10-16');
       await expect(
-        pcf
+        medicalAid
           .getByText('The committee rejected the amendment.', { exact: false })
           .first(),
       ).toBeVisible();
