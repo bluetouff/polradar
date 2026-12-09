@@ -292,6 +292,72 @@ test('Explorer complète les liens principaux et donne accès à l’annuaire', 
     expect(catalogue).toContain(path);
 });
 
+test('l’accueil donne au Radar toute la hauteur des six accès sur grand écran', async ({
+  browser,
+  baseURL,
+}) => {
+  const context = await browser.newContext({
+    baseURL,
+    javaScriptEnabled: false,
+  });
+  const page = await context.newPage();
+  try {
+    await page.goto('/');
+    const radar = page.getByRole('region', { name: 'Le Radar', exact: true });
+    const radarLink = radar.getByRole('link');
+    const choices = page.getByRole('navigation', { name: 'Par où commencer' });
+    const links = choices.getByRole('link');
+    await expect(links).toHaveCount(6);
+    await expect(radarLink).toHaveAttribute(
+      'href',
+      /^\/radar\/(#paire-[a-z0-9-]+)?$/,
+    );
+
+    for (const [width, columns] of [
+      [320, 2],
+      [390, 2],
+      [900, 3],
+      [1280, 2],
+      [1440, 2],
+    ]) {
+      await page.setViewportSize({ width, height: 900 });
+      const radarBox = (await radarLink.boundingBox())!;
+      const choicesBox = (await choices.boundingBox())!;
+      const cards = await links.evaluateAll((elements) =>
+        elements.map((element) => {
+          const box = element.getBoundingClientRect();
+          return { x: box.x, y: box.y, width: box.width };
+        }),
+      );
+      expect(new Set(cards.map(({ x }) => x)).size).toBe(columns);
+      expect(new Set(cards.map(({ y }) => y)).size).toBe(6 / columns);
+      if (width >= 1280) {
+        expect(radarBox.x).toBeGreaterThan(choicesBox.x + choicesBox.width);
+        expect(radarBox.y).toBeCloseTo(choicesBox.y, 0);
+        expect(radarBox.height).toBeCloseTo(choicesBox.height, 0);
+        expect(radarBox.width).toBeGreaterThan(cards[0].width);
+        await expect(
+          radar.getByText('Deux listes de candidats, une même enquête'),
+        ).toBeVisible();
+      } else {
+        expect(radarBox.y + radarBox.height).toBeLessThan(choicesBox.y);
+      }
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBe(width);
+    }
+
+    await radarLink.focus();
+    await expect(radarLink).toBeFocused();
+    for (const link of await links.all()) {
+      await page.keyboard.press('Tab');
+      await expect(link).toBeFocused();
+    }
+  } finally {
+    await context.close();
+  }
+});
+
 test('l’accueil ouvre les candidatures, une question, le comparateur et le dernier scénario', async ({
   page,
 }) => {

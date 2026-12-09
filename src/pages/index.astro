@@ -88,50 +88,55 @@ const register = [
   description="Suivez la présidentielle française de 2027. Retrouvez les candidats, comparez les programmes et consultez les sondages, le calendrier et les sources."
 >
   <HomeCover />
-  <section class="home-radar" aria-labelledby="home-radar-title">
-    <a href={radarPair ? '/radar/#' + radarPair.id : '/radar/'}>
-      <span class="home-radar-icon" aria-hidden="true">
-        <Icon name="sondages" />
-      </span>
-      <div class="home-radar-copy">
-        <div class="home-radar-edition">
-          <h2 id="home-radar-title">Le Radar</h2>
-          <span>
-            Données au <time datetime={radarAsOf}>{formatDate(radarAsOf)}</time>
-          </span>
-        </div>
-        {radarPair ? (
-          <>
-            <p>Deux listes de candidats, une même enquête</p>
+  <div class="home-paths">
+    <section class="home-radar" aria-labelledby="home-radar-title">
+      <a href={radarPair ? '/radar/#' + radarPair.id : '/radar/'}>
+        <span class="home-radar-icon" aria-hidden="true">
+          <Icon name="sondages" />
+        </span>
+        <div class="home-radar-copy">
+          <div class="home-radar-edition">
+            <h2 id="home-radar-title">Le Radar</h2>
             <span>
-              {radarPair.institute} · terrain terminé le{' '}
-              <time datetime={radarPair.end}>{formatDate(radarPair.end)}</time>
+              Données au{' '}
+              <time datetime={radarAsOf}>{formatDate(radarAsOf)}</time>
             </span>
-          </>
-        ) : (
-          <p>Évolutions des sondages et chronologie de campagne</p>
-        )}
-      </div>
-      <span class="home-radar-action">
-        {radarPair ? 'Comparer les scénarios' : 'Ouvrir le Radar'}{' '}
-        <Icon name="arrow" />
-      </span>
-    </a>
-  </section>
-  <nav class="home-choices" aria-label="Par où commencer">
-    {paths.map(([url, icon, label, caption]) => (
-      <a href={url}>
-        <span class="choice-icon" aria-hidden="true">
-          <Icon name={icon} />
+          </div>
+          {radarPair ? (
+            <>
+              <p>Deux listes de candidats, une même enquête</p>
+              <span>
+                {radarPair.institute} · terrain terminé le{' '}
+                <time datetime={radarPair.end}>
+                  {formatDate(radarPair.end)}
+                </time>
+              </span>
+            </>
+          ) : (
+            <p>Évolutions des sondages et chronologie de campagne</p>
+          )}
+        </div>
+        <span class="home-radar-action">
+          {radarPair ? 'Comparer les scénarios' : 'Ouvrir le Radar'}{' '}
+          <Icon name="arrow" />
         </span>
-        <span>
-          <strong>{label}</strong>
-          <small>{caption}</small>
-        </span>
-        <Icon name="arrow" class="choice-arrow" />
       </a>
-    ))}
-  </nav>
+    </section>
+    <nav class="home-choices" aria-label="Par où commencer">
+      {paths.map(([url, icon, label, caption]) => (
+        <a href={url}>
+          <span class="choice-icon" aria-hidden="true">
+            <Icon name={icon} />
+          </span>
+          <span>
+            <strong>{label}</strong>
+            <small>{caption}</small>
+          </span>
+          <Icon name="arrow" class="choice-arrow" />
+        </a>
+      ))}
+    </nav>
+  </div>
   <section class="home-changes" aria-label="Sondages et mises à jour">
     {latestPoll && (
       <div>
@@ -621,6 +626,100 @@ const register = [
   }
   .home-layout :global(.home-explorers) {
     margin: 0;
+  }
+  @media (min-width: 68rem) {
+    .home-paths {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.18fr);
+      gap: clamp(0.75rem, 1.3vw, 1.2rem);
+      margin-block: 0.85rem 0.75rem;
+    }
+    .home-radar {
+      grid-column: 2;
+      grid-row: 1;
+      display: grid;
+      margin: 0;
+    }
+    .home-radar a {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 0.7rem;
+      padding: clamp(1rem, 1.8vw, 1.65rem);
+      border: 1px solid #416970;
+      background: linear-gradient(140deg, #19323e, #245358);
+      color: #f3fbf9;
+    }
+    .home-radar a:is(:hover, :focus-visible) {
+      background: linear-gradient(140deg, #203e4a, #2b5b5e);
+    }
+    .home-radar a:focus-visible {
+      outline: 2px solid #e8faf6;
+      outline-offset: -5px;
+    }
+    .home-radar-icon {
+      width: 2.85rem;
+      height: 2.85rem;
+      background: #d6ebe6;
+      color: #245458;
+    }
+    .home-radar-icon :global(.icon) {
+      width: 1.55rem;
+      height: 1.55rem;
+    }
+    .home-radar-edition {
+      display: grid;
+    }
+    .home-radar h2 {
+      color: inherit;
+      font-size: 1.75rem;
+      line-height: 1.12;
+    }
+    .home-radar-copy {
+      gap: 0.28rem;
+    }
+    .home-radar-copy span {
+      color: #d7edeb;
+      font-size: 0.86rem;
+    }
+    .home-radar p {
+      font-size: clamp(1.13rem, 1.55vw, 1.35rem);
+    }
+    .home-radar-action {
+      inline-size: fit-content;
+      padding: 0.42rem 0.65rem;
+      border: 1px solid #a8c9c7;
+      border-radius: var(--surface-radius);
+      color: #f3fbf9;
+      font-size: 0.94rem;
+    }
+    .home-choices {
+      grid-column: 1;
+      grid-row: 1;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
+      margin: 0;
+    }
+    .home-choices a {
+      min-block-size: 5.35rem;
+      gap: clamp(0.65rem, 1.1vw, 1rem);
+      padding: 0.8rem clamp(0.8rem, 1.3vw, 1.2rem);
+    }
+    .home-choices strong {
+      font-size: 1.03rem;
+    }
+    .home-choices small {
+      font-size: 0.86rem;
+    }
+    .choice-icon {
+      width: 3rem;
+      height: 3rem;
+    }
+    .choice-icon :global(.icon) {
+      width: 1.45rem;
+      height: 1.45rem;
+    }
   }
   @media (max-width: 760px) {
     .home-choices {
