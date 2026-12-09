@@ -89,3 +89,76 @@ func measureReferenceFact(m measure, ref reference, source answerSource) *answer
 		Condition: "Indépendance " + parts[2] + ".", SourceID: source.ID, URLSource: source.URL, SourcePassage: source.Passage,
 	}
 }
+
+var institutionalScopeQuestion = regexp.MustCompile(`\b(?:quels? (?:magistrats?|juges?|corps|organismes?)|quelles? (?:juridictions?|institutions?|autorites?))\b`)
+
+// A scoped institutional question can ask for the category itself. Match
+// the annotated subject or a verified projection, not the unknown category.
+func (c *snapshot) answerInstitutionalProgramme(result *documentaryAnswer, question, topic string, person candidate, collective *collectiveProgramme) bool {
+	if (person.ID == "" && collective == nil) || !answerHas(topic, "independance") ||
+		!institutionalScopeQuestion.MatchString(topic) || asksRetrievalArchive(topic) ||
+		!validAnswerDates(question) || (collective != nil && (collective.document == "" || collective.amount)) ||
+		answerHas(topic, "si", "sauf", "hors", "sans", "en cas de", "a condition") ||
+		negatedProgrammePosition.MatchString(topic) || len(answerQuantities(question)) > 0 {
+		return false
+	}
+	dates := answerDates(question)
+	years := programmeGapYear.FindAllString(topic, -1)
+	publication := programmeMetricRequest{publication: programmeMetricPublication.FindStringSubmatch(topic)}
+	var match answerItem
+	for _, m := range c.Measures {
+		if m.Scope == "archive" || person.ID != "" && (m.Candidate != person.ID || !programmeAuthorMatches(m, person, "personnel")) {
+			continue
+		}
+		if collective != nil {
+			var ok bool
+			m, ok = c.qualifiedCollectiveMeasure(m, *collective)
+			if !ok {
+				continue
+			}
+		}
+		for _, ref := range m.SourceRefs {
+			source := c.answerCitation(ref)
+			if source.ID == "" || source.URL == "" || source.Passage == "" || !publication.sourceMatches(source, ref.SourceID) ||
+				slices.ContainsFunc(dates, func(day string) bool { return source.Publication != day }) ||
+				slices.ContainsFunc(years, func(year string) bool { return !strings.HasPrefix(source.Publication, year) }) {
+				continue
+			}
+			if ref.Fact != nil && (ref.Fact.Unit != "" || !answerHas(normalize(ref.Fact.Subject), "independance") ||
+				!answerHas(normalize(ref.Fact.Subject+" "+ref.Fact.Label), "juge", "juges", "magistrat", "magistrats", "juridiction", "juridictions", "parquet")) {
+				continue
+			}
+			fact := measureReferenceFact(m, ref, source)
+			if fact == nil || !institutionalScopeFits(topic, *fact) {
+				continue
+			}
+			if match.ID != "" {
+				result.specificScope = true
+				result.describe("ambigu", "passages_a_preciser", "Plusieurs passages correspondent. Précisez l’institution ou le document.")
+				return true
+			}
+			match = c.measureAnswer(m)
+			match.Sources, match.Facts = []answerSource{source}, []answerFact{*fact}
+			if collective != nil {
+				match.Person = ""
+			}
+		}
+	}
+	result.specificScope = true
+	if match.ID == "" {
+		result.finish(0, "")
+		return true
+	}
+	result.Results = []answerItem{match}
+	result.finish(1, "")
+	result.Coverage.URL = match.URL
+	result.describe("partiel", "perimetre_du_passage", "Le passage documente le périmètre de l’indépendance dans le texte cité.")
+	return true
+}
+
+var institutionalCounterpart = regexp.MustCompile(`\b(?:vis a vis|a l egard|par rapport) (?:de |du |des )?(?:l |la |le )?([a-z]+)\b`)
+
+func institutionalScopeFits(topic string, fact answerFact) bool {
+	counterpart := institutionalCounterpart.FindStringSubmatch(topic)
+	return len(counterpart) == 0 || answerHas(normalize(fact.Condition), counterpart[1])
+}

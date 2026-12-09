@@ -253,6 +253,9 @@ func (c *snapshot) requestedMeasure(question string) (measure, bool) {
 
 func (c *snapshot) answerProposals(result *documentaryAnswer, question, topic string, people []candidate) error {
 	if result.Intent == "proposition" {
+		if len(people) == 0 && c.answerCollectiveFollowUp(result, question) {
+			return nil
+		}
 		if collective, ok := collectiveProgrammeQuestion(topic); ok &&
 			(len(people) == 0 || !c.collectiveProgrammeHasNamedCandidate(question)) {
 			result.specificScope = true
@@ -298,6 +301,9 @@ func (c *snapshot) answerProposals(result *documentaryAnswer, question, topic st
 		err := c.answerRefinedProgramme(result, person, programmeWords(naturalProgrammeTopic(topic, qualifier)), qualifier)
 		result.qualifyProgrammeClaims(question, topic)
 		return err
+	}
+	if person.ID != "" && c.answerInstitutionalProgramme(result, question, topic, person, nil) {
+		return nil
 	}
 	if len(people) <= 1 && c.answerReviewedProgramme(result, question, topic, person, nil) {
 		return nil
