@@ -57,6 +57,10 @@ func (c *snapshot) answerOpinion(question string) (documentaryAnswer, bool) {
 		return documentaryAnswer{}, false
 	}
 	text := normalize(question)
+	fields := requestedPollSurveyFields(text)
+	if (fields.start || fields.end) && requestedPollNoticeQuery(text).label != "" {
+		return documentaryAnswer{}, false
+	}
 	notice, validNotice := requestedRetrievalPollNotice(text)
 	ids := tokenSet(answerID.FindAllString(strings.ToLower(question), -1))
 	studies := c.pollNotices.studies

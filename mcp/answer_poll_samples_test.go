@@ -337,3 +337,50 @@ func TestPresidentialSurveyListing(t *testing.T) {
 		}
 	}
 }
+
+func TestPublishedPollNoticeLabelKeepsFieldworkScope(t *testing.T) {
+	c, err := publishedStore(t).load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if c.commit == answerLegacyCommit {
+		t.Skip("notices absentes de l’édition de compatibilité")
+	}
+	const proof = "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10392-pres-iv-ifop-sud-radio-20-novembre.pdf#page=3"
+	for _, tc := range []struct {
+		question string
+		found    bool
+	}{
+		{"Quel jour se termine le terrain de l’enquête Ifop pour Sud Radio dont la notice porte sur les indices de popularité en novembre 2026 ?", true},
+		{"Quelle est la dernière journée de collecte du sondage Ifop-Fiducial pour Sud Radio avec la notice intitulée Les indices de popularité, publiée en novembre 2026 ?", true},
+		{"Quand s’achèvent les entretiens du sondage Ifop pour Sud Radio dont la notice mentionne les indices de popularité, publiée le 20 novembre 2026 ?", true},
+		{"Quel jour se termine le terrain de l’enquête Ifop pour Sud Radio dont la notice porte sur les indices de popularité en novembre 2025 ?", false},
+		{"Quel jour se termine le terrain de l’enquête Ifop pour Sud Radio dont la notice porte sur les indices de popularité, publiée le 4 novembre 2026 ?", false},
+		{"Quel jour se termine le terrain de l’enquête Ifop pour Sud Radio dont la notice porte sur les indices de popularité, publiée en octobre 2026 ?", false},
+		{"Quel jour se termine le terrain de l’enquête Ifop pour Radio Imaginaire dont la notice porte sur les indices de popularité en novembre 2026 ?", false},
+		{"Quel jour se termine le terrain de l’enquête Ifop pour Le Figaro dont la notice porte sur les indices de popularité en novembre 2026 ?", false},
+		{"Quel jour se termine le terrain de l’enquête Ipsos pour Sud Radio dont la notice porte sur les indices de popularité en novembre 2026 ?", false},
+		{"Quel jour se termine le terrain de l’enquête Ifop pour Sud Radio dont la notice porte sur les indices de popularité du maire de Grenoble en novembre 2026 ?", false},
+	} {
+		t.Run(tc.question, func(t *testing.T) {
+			raw, empty, err := c.answer(answerArgs{Question: tc.question, Format: "court", ExpectedRevision: c.commit})
+			if err != nil {
+				t.Fatal(err)
+			}
+			reply := raw.(documentaryAnswer)
+			if !tc.found {
+				if !empty || reply.State != "sans-resultat" || len(reply.Results) != 0 {
+					t.Fatalf("filtre explicite perdu : %+v", reply)
+				}
+				return
+			}
+			if empty || reply.Intent != "sondage" || reply.State != "documente" || len(reply.Results) != 1 || len(reply.Results[0].Facts) != 1 {
+				t.Fatalf("résultat de terrain non résolu : %+v", reply)
+			}
+			fact := reply.Results[0].Facts[0]
+			if fact.Label != "Fin du terrain" || fact.Value != "2026-11-04" || fact.URLSource != proof || fact.ValeurCitable == "" {
+				t.Fatalf("fait et preuve inattendus : %+v", fact)
+			}
+		})
+	}
+}

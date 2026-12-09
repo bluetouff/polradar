@@ -46,6 +46,7 @@ type pollPassageLocation struct {
 type pollPassageRegistry struct {
 	locations map[pollPassageKey]pollPassageLocation
 	urls      map[pollPassageDocument]string
+	labels    map[pollPassageDocument][]string
 }
 
 func mustPollSourcePassages(data []byte) *pollPassageRegistry {
@@ -69,7 +70,11 @@ func decodePollSourcePassages(data []byte) (*pollPassageRegistry, error) {
 	if _, err := decoder.Token(); err != io.EOF {
 		return nil, fmt.Errorf("contenu après le registre des passages de sondage")
 	}
-	index := &pollPassageRegistry{make(map[pollPassageKey]pollPassageLocation, len(registry.Passages)), make(map[pollPassageDocument]string)}
+	index := &pollPassageRegistry{
+		locations: make(map[pollPassageKey]pollPassageLocation, len(registry.Passages)),
+		urls:      make(map[pollPassageDocument]string),
+		labels:    make(map[pollPassageDocument][]string),
+	}
 	for i, row := range registry.Passages {
 		if !pollPassageNumber.MatchString(row.Notice) || !pollPassageID.MatchString(row.SourceID) ||
 			!pollPassageSHA.MatchString(row.SHA256) || row.Page < 1 || row.Page > 1000 || !validPollPassageValue(row) {
@@ -88,6 +93,10 @@ func decodePollSourcePassages(data []byte) (*pollPassageRegistry, error) {
 				return nil, fmt.Errorf("URL officielles contradictoires à l’entrée %d du registre des passages de sondage", i+1)
 			}
 			index.urls[document] = row.URL
+		}
+		if row.Field == "noticeLabel" {
+			label := normalizePollNoticeLabel(row.Value)
+			index.labels[document] = append(index.labels[document], label)
 		}
 		index.locations[key] = pollPassageLocation{row.Page, row.ScenarioNumber}
 	}
@@ -108,7 +117,7 @@ func validPollPassageValue(row pollPassageEntry) bool {
 		return err == nil && value > 0 && strconv.FormatInt(value, 10) == row.Value
 	case "fieldworkStart", "fieldworkEnd":
 		return dayOK(row.Value)
-	case "commissioner":
+	case "commissioner", "noticeLabel":
 		return row.Value != "" && len(row.Value) <= 160 && strings.TrimSpace(row.Value) == row.Value && !strings.ContainsFunc(row.Value, unicode.IsControl)
 	default:
 		return false

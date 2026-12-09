@@ -547,6 +547,13 @@ func (c *snapshot) answerPollsWhere(result *documentaryAnswer, question, topic s
 	}
 	survey := requestedPollSurveyFields(topic)
 	terrainDates := survey.start || survey.end
+	var noticeQuery pollNoticeQuery
+	if terrainDates {
+		noticeQuery = requestedPollNoticeQuery(topic)
+		if noticeQuery.label != "" {
+			result.specificScope = true
+		}
+	}
 	terrain := terrainDates || answerHas(topic, "terrain", "realise du", "realisee du", "mene du", "menee du")
 	defaultRole := pollDateUnqualified
 	if terrain {
@@ -631,9 +638,10 @@ func (c *snapshot) answerPollsWhere(result *documentaryAnswer, question, topic s
 			bestCommissionerMatch = max(bestCommissionerMatch, matches)
 		}
 	}
+	periodIsFieldwork := terrain && (noticeQuery.publicationMonth == "" || period != noticeQuery.publicationMonth)
 	outOfPeriod := false
 	for _, r := range c.Polls {
-		if noticeScenarios != nil && !noticeScenarios[r.str("id")] ||
+		if !noticeQuery.matches(c, r) || noticeScenarios != nil && !noticeScenarios[r.str("id")] ||
 			exact != "" && r.str("id") != exact || exact == "" && len(names) != 0 && !names[r.str("institute")] ||
 			commissioners[r.str("commissioner")] < bestCommissionerMatch || round != "" && r.str("round") != round ||
 			page != "" && string(r["noticePage"]) != page {
@@ -655,7 +663,7 @@ func (c *snapshot) answerPollsWhere(result *documentaryAnswer, question, topic s
 				}
 			}
 		}
-		if publication != "" && r.str("published") != publication || !fieldwork.matches(r) || period != "" && !pollPeriodMatches(r, period, terrain) ||
+		if publication != "" && r.str("published") != publication || !fieldwork.matches(r) || period != "" && !pollPeriodMatches(r, period, periodIsFieldwork) ||
 			slices.ContainsFunc(dates, func(date pollDateConstraint) bool { return !date.matches(r) }) {
 			outOfPeriod = true
 			continue
