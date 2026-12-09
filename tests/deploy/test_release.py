@@ -61,6 +61,18 @@ def partitioned_release(payload, modify=lambda manifest, fragments: None, *, lea
                    corpus=None, prefix=(marker,) if leading else ())
 
 
+class EnglishPublicationTests(unittest.TestCase):
+    def test_versioned_english_surfaces_are_checked_without_changing_legacy_markers(self):
+        main = {path: 'a' * 64 for path in deployment.PUBLIC_SURFACES}
+        english = {path: 'b' * 64 for path in deployment.ENGLISH_SURFACES}
+        self.assertEqual(deployment.surface_hashes({'sha256': main}), main)
+        self.assertEqual(deployment.surface_hashes({'sha256': main, 'english': english}), {**main, **english})
+        with self.assertRaisesRegex(ValueError, 'anglais invalide'):
+            deployment.surface_hashes({'sha256': main, 'english': {**english, 'other.json': 'b' * 64}})
+        with self.assertRaisesRegex(ValueError, 'anglais invalide'):
+            deployment.surface_hashes({'sha256': main, 'english': {**english, 'api/presentations-en.json': 'invalid'}})
+
+
 class DeploymentTests(unittest.TestCase):
     def test_mixed_release_is_rejected(self):
         protected = {

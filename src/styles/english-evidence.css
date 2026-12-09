@@ -170,6 +170,30 @@
     padding-inline-start: 0.75rem;
     border-inline-start: 2px solid var(--en-rule);
   }
+  .en-law-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: clamp(0.82rem, 1.7vw, 0.94rem);
+    font-variant-numeric: tabular-nums;
+  }
+  .en-law-table caption {
+    text-align: start;
+    color: var(--muted);
+    padding-block-end: 0.45rem;
+  }
+  .en-law-table th,
+  .en-law-table td {
+    border-block-start: 1px solid var(--en-rule);
+    padding: 0.46rem clamp(0.2rem, 1.45vw, 0.65rem);
+    text-align: start;
+    vertical-align: top;
+  }
+  .en-law-table thead {
+    background: var(--en-tint);
+  }
+  .en-law-table tbody th {
+    font-weight: 570;
+  }
   .en-method-definitions {
     display: grid;
     gap: 0.45rem;

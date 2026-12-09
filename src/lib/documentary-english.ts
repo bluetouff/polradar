@@ -7,6 +7,7 @@ import {
   documentaryRepers,
 } from './documentary-indicators';
 import { englishDate, englishPolicyPresentations } from './english';
+import { englishRetirementLaw } from './retirement-law-english';
 import {
   englishEvolutionPath,
   englishMethodPath,
@@ -201,6 +202,7 @@ export function englishEvidencePublication() {
     language: 'en',
     sourceCommit,
     retirement: englishRetirement,
+    retirementLaw: englishRetirementLaw,
     evolution: englishEvolution,
     policies: englishPolicyPresentations(),
   };

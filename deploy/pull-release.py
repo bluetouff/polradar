@@ -73,7 +73,11 @@ PUBLIC_SURFACES = {
 DOCUMENTARY_INDICATORS_SURFACE = 'api/indicateurs-documentaires.json'
 RADAR_SURFACES = {'radar/index.html', 'api/radar/index.json', 'api/radar/registre.json',
                   'api/radar/archives.json', 'api/radar/v1.json'}
-
+ENGLISH_SURFACES = {
+    'api/presentations-en.json', 'en/search/index.html', 'en/compare/retirement-age/index.html',
+    'en/compare/retirement-age-csv.txt', 'en/evolution/index.html', 'en/evolution-csv.txt',
+    'en/method/index.html',
+}
 
 
 def surface_hashes(manifest):
@@ -89,7 +93,11 @@ def surface_hashes(manifest):
     if 'radar' in manifest and (not isinstance(radar, dict) or set(radar) != RADAR_SURFACES or
             any(not isinstance(value, str) or not FINGERPRINT.fullmatch(value) for value in radar.values())):
         raise ValueError('Manifeste public du Radar invalide')
-    return {**values, **radar}
+    english = manifest.get('english', {})
+    if 'english' in manifest and (not isinstance(english, dict) or set(english) != ENGLISH_SURFACES or
+            any(not isinstance(value, str) or not FINGERPRINT.fullmatch(value) for value in english.values())):
+        raise ValueError('Manifeste public anglais invalide')
+    return {**values, **radar, **english}
 
 
 def public_url(url):

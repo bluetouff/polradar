@@ -258,6 +258,7 @@ func (s *store) loadSnapshot(ctx context.Context, borrow bool) (result *snapshot
 	var marker struct {
 		Commit            string            `json:"sourceCommit"`
 		SHA256            map[string]string `json:"sha256"`
+		English           map[string]string `json:"english"`
 		CompiledRetrieval string            `json:"retrievalIndexSHA256"`
 		Passages          string            `json:"passagesSHA256"`
 	}
@@ -271,7 +272,7 @@ func (s *store) loadSnapshot(ctx context.Context, borrow bool) (result *snapshot
 		answerCursorSecret:      s.answerCursorSecret,
 		passagesDigest:          marker.Passages,
 		publicSearchDigest:      marker.SHA256[publicSearchPath],
-		englishDigest:           marker.SHA256[englishEditionPath],
+		englishDigest:           marker.English[englishEditionPath],
 		compiledRetrievalDigest: marker.CompiledRetrieval, byID: map[string]int{}, bySource: map[string]source{}}
 	c.contract, err = loadContract(root)
 	if err != nil {

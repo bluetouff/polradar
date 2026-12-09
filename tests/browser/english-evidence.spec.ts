@@ -1,0 +1,292 @@
+import { expect, test } from '@playwright/test';
+
+const pension =
+  'What retirement age do Marine Le Pen and Gabriel Attal propose?';
+const broad = 'What do candidates propose on nuclear policy?';
+const power = 'What are the proposals on nuclear power?';
+const revision = 'a'.repeat(40);
+
+test('the English search uses POST, offers keyboard clarification and escapes original text', async ({
+  page,
+}) => {
+  const submitted: string[] = [];
+  await page.route('**/api/v1/reponse', async (route) => {
+    const request = route.request();
+    expect(request.method()).toBe('POST');
+    expect(new URL(request.url()).search).toBe('');
+    const body = request.postDataJSON();
+    expect(body.language).toBe('en');
+    submitted.push(body.question);
+    const general = body.question === broad;
+    await route.fulfill({
+      json: {
+        revisionDuSite: revision,
+        corpusVerifieLe: '2026-12-09',
+        donnees: {
+          etat: general ? 'partiel' : 'documente',
+          couverture: { total: general ? 98 : 1 },
+          presentation: {
+            language: 'en',
+            title: general
+              ? 'Proposals on nuclear policy'
+              : 'Documented proposals',
+            guidance: general
+              ? 'Choose the subject you want to explore.'
+              : 'Check the original sources.',
+            clarifications: general
+              ? [
+                  {
+                    label: 'Nuclear power',
+                    url: '/en/search/#q-local=' + encodeURIComponent(power),
+                  },
+                  { label: 'Invalid address', url: 'javascript:alert(1)' },
+                ]
+              : undefined,
+          },
+          resultats: general
+            ? []
+            : [
+                {
+                  id: 'example',
+                  titre: '<img src=x onerror=alert(1)>',
+                  resume: 'Evidence as documented',
+                  statut: 'orientation',
+                  statutCandidatureActuel: 'Candidature retirée',
+                  dateRetrait: '2026-12-03',
+                  sourceStatut: 'https://www.youtube.com/watch?v=example',
+                  url: '/mesures/example/#version-1',
+                  sources: [
+                    {
+                      document: 'Original source',
+                      url: 'https://example.org/#page=2',
+                      passage: 'p. 2',
+                    },
+                  ],
+                  chiffres: [],
+                },
+              ],
+        },
+      },
+    });
+  });
+  await page.goto('/en/search/');
+  expect(
+    await page
+      .locator('link[rel="alternate"][hreflang="fr"]')
+      .getAttribute('href'),
+  ).toBe('https://polradar.fr/recherche/');
+  const question = page.getByRole('textbox', {
+    name: 'Question or search terms',
+  });
+  await question.fill(broad);
+  await question.press('Enter');
+  await expect(
+    page.getByRole('heading', { name: 'Proposals on nuclear policy' }),
+  ).toBeFocused();
+  await expect(page.getByRole('link', { name: 'Invalid address' })).toHaveCount(
+    0,
+  );
+  const choice = page.getByRole('link', { name: 'Nuclear power', exact: true });
+  await choice.focus();
+  await page.keyboard.press('Enter');
+  await expect(
+    page.getByRole('heading', { name: 'Documented proposals' }),
+  ).toBeFocused();
+  await expect(page.getByText('Candidacy withdrawn')).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: '<img src=x onerror=alert(1)>' }),
+  ).toHaveAttribute('lang', 'fr');
+  await expect(page.locator('main img')).toHaveCount(0);
+  await expect.poll(() => submitted).toEqual([broad, power]);
+  expect(new URL(page.url()).search).toBe('');
+});
+
+test('a pinned English answer identifies an edition change and can retry against the current edition', async ({
+  page,
+}) => {
+  const revisions: (string | undefined)[] = [];
+  await page.route('**/api/v1/reponse', async (route) => {
+    const { expectedRevision } = route.request().postDataJSON();
+    revisions.push(expectedRevision);
+    if (expectedRevision) return route.fulfill({ status: 409, json: {} });
+    return route.fulfill({
+      json: {
+        revisionDuSite: revision,
+        donnees: {
+          etat: 'sans-resultat',
+          presentation: { language: 'en', title: 'Document search' },
+          resultats: [],
+        },
+      },
+    });
+  });
+  await page.goto(
+    '/en/search/#' + new URLSearchParams({ 'q-local': pension, revision }),
+  );
+  await expect(
+    page.getByRole('heading', { name: 'Edition changed' }),
+  ).toBeFocused();
+  await page
+    .getByRole('button', { name: 'Search the current edition' })
+    .click();
+  await expect(
+    page.getByRole('heading', { name: 'Document search' }),
+  ).toBeFocused();
+  expect(revisions).toEqual([revision, undefined]);
+
+  await page.goto('/en/compare/retirement-age/#revision=' + revision);
+  await expect(
+    page.getByText('This link names an earlier or different edition.'),
+  ).toBeVisible();
+});
+
+for (const viewport of [
+  { width: 320, height: 640 },
+  { width: 1440, height: 900 },
+]) {
+  test.describe('documentary evidence at width ' + viewport.width, () => {
+    test.use({ viewport, javaScriptEnabled: false });
+
+    test('pension comparison and evolutions are legible, sourced and usable with no scripts', async ({
+      page,
+    }) => {
+      await page.goto('/en/compare/retirement-age/');
+      await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+      await expect(
+        page.getByRole('heading', { name: 'Five pension criteria' }),
+      ).toBeVisible();
+      await expect(
+        page.getByText('The campaign document gives no minimum number', {
+          exact: false,
+        }),
+      ).toBeVisible();
+      await expect(
+        page.getByText('The written plan retains automatic access', {
+          exact: false,
+        }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole('link', { name: 'Cited version (French)' }).first(),
+      ).toHaveAttribute(
+        'href',
+        '/mesures/lepen-retraites-age-carriere/#version-2',
+      );
+      await page.locator('summary').first().focus();
+      await page.keyboard.press('Enter');
+      await expect(
+        page.locator('details[open] [lang="fr"]').first(),
+      ).toBeVisible();
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBeLessThanOrEqual(viewport.width);
+
+      const law = page.getByRole('table', { name: /General pension scheme/ });
+      await expect(law.getByRole('row', { name: /1969 and later/ })).toHaveText(
+        /64 years.*172/,
+      );
+      await expect(
+        law.getByRole('row', { name: /January 1963 to March 1965/ }),
+      ).toHaveText(/62 years and 9 months.*170/);
+
+      await page.goto('/en/evolution/');
+      await expect(
+        page.getByRole('heading', {
+          name: 'Comparisons with an unresolved date',
+        }),
+      ).toBeVisible();
+      const medicalAid = page.locator('#aide-medicale-2026-10-16');
+      await expect(
+        pcf
+          .getByText('The committee rejected the amendment.', { exact: false })
+          .first(),
+      ).toBeVisible();
+      const wage = page.locator('#melenchon-smic-2022-2027');
+      await expect(wage.getByText('Accessed 18 November 2026')).toBeVisible();
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBeLessThanOrEqual(viewport.width);
+    });
+  });
+}
+
+test('the English export uses the same figures and passages as the canonical indicators', async ({
+  request,
+}) => {
+  const canonical = await (
+    await request.get('/api/indicateurs-documentaires.json')
+  ).json();
+  const en = await (await request.get('/api/presentations-en.json')).json();
+  const marker = await (await request.get('/build.json')).json();
+  expect(en.version).toBe(1);
+  expect(en.language).toBe('en');
+  expect(en.sourceCommit).toBe(marker.sourceCommit);
+  expect(en.sourceCommit).toBe(canonical.sourceCommit);
+  for (const indicator of en.retirement) {
+    const original = canonical.items.find(
+      (item: { id: string }) => item.id === indicator.id,
+    );
+    expect(indicator.numerator).toBe(original.numerator);
+    expect(indicator.denominator).toBe(original.denominator);
+    expect(indicator.versionId).toBe(original.references.version);
+    expect(
+      indicator.conditions.map(
+        (condition: { id: string; sources: unknown }) => [
+          condition.id,
+          condition.sources,
+        ],
+      ),
+    ).toEqual(
+      original.repers.map((condition: { id: string; sources: unknown }) => [
+        condition.id,
+        condition.sources,
+      ]),
+    );
+  }
+  expect(en.evolution.categories).toEqual(
+    canonical.items.find((item: { id: string }) => item.id === en.evolution.id)
+      .categories,
+  );
+  const law = await (await request.get('/api/documentation/droit.json')).json();
+  const originalLaw = law.items.find(
+    (item: { id: string }) => item.id === 'retraite-regime-general',
+  );
+  expect(en.retirementLaw.effectiveFrom).toBe(originalLaw.effectiveFrom);
+  expect(en.retirementLaw.automaticAgeMonths).toBe(
+    originalLaw.automaticAgeMonths,
+  );
+  expect(
+    en.retirementLaw.cohorts.map(
+      ({
+        id,
+        ageMonths,
+        quarters,
+      }: {
+        id: string;
+        ageMonths: number;
+        quarters: number;
+      }) => [id, ageMonths, quarters],
+    ),
+  ).toEqual(
+    originalLaw.cohorts.map(
+      ({
+        id,
+        ageMonths,
+        quarters,
+      }: {
+        id: string;
+        ageMonths: number;
+        quarters: number;
+      }) => [id, ageMonths, quarters],
+    ),
+  );
+  const csv = await (
+    await request.get('/en/compare/retirement-age-csv.txt')
+  ).text();
+  expect(csv).toMatch(/^\uFEFF?"edition","indicator_id","measure_version",/);
+  expect(csv).toContain(en.sourceCommit);
+  expect(csv).toContain('lepen-retraites-age-carriere-v2');
+  expect(csv).toContain('attal-index-retraite-duree-cotisation');
+  const evolution = await (await request.get('/en/evolution-csv.txt')).text();
+  expect(evolution).toContain('melenchon-smic-2022-2027');
+  expect(evolution).toContain('consultation');
+});
