@@ -5583,7 +5583,7 @@ const additionalAnswers: Record<string, string[]> = {
     'rn-bardella-revaloriser-salaires-enseignants-v1',
     'retailleau-lr-missions-enseignants-presence-v1',
     'melenchon-negocier-grilles-enseignants-rattraper-indice-v1',
-    'glucksmann-revaloriser-salaire-enseignants-10-25-v2',
+    'glucksmann-revaloriser-salaire-enseignants-10-25-v3',
     'polony-hausse-remuneration-enseignants-vingt-trente-v2',
     'mikolajczak-relever-le-salaire-des-professeurs-des-ecoles-de-200-euros-nets-par-mois-v1',
     'retailleau-relever-le-salaire-des-enseignants-en-debut-et-milieu-de-carriere-v1',

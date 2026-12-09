@@ -95,6 +95,41 @@ test('reviewed translations preserve the cap, eligibility and stated positions',
 test('English proposals keep the direction and scope of quantitative conditions', () => {
   const cases = [
     [
+      'glucksmann-revaloriser-salaire-enseignants-10-25',
+      2,
+      /10% pay rise for all teachers over the five-year presidential term.*mid-career primary school teacher.*up to 25%.*€6 billion/,
+    ],
+    [
+      'retailleau-lr-normes-passeport-securite-quinze-jours',
+      2,
+      /15-day training course valid for five years/,
+    ],
+    [
+      'retailleau-lr-normes-limiter-report-conges-acquis-maladie',
+      1,
+      /paid leave accrued during sick leave to 15 months/,
+    ],
+    [
+      'melenchon-atteindre-5-gw-hydrolien-2050',
+      1,
+      /5 GW of tidal-stream power by 2050/,
+    ],
+    [
+      'retailleau-lr-formation-vae-six-mois-formateurs',
+      2,
+      /at least ten years.*in six months.*mandatory placement/,
+    ],
+    [
+      'retailleau-lr-foncier-orienter-tse-vers-foncier-economique',
+      2,
+      /at least 80%.*subject to a commitment to transfer the site/,
+    ],
+    [
+      'revillon-apreval-faire-contribuer-travail-couts-detention',
+      2,
+      /solitary confinement and could leave it by returning to work/,
+    ],
+    [
       'patriotes-tva-carburants-55-sortie-ue',
       2,
       /cutting fuel VAT from 20% to 5\.5%, conditional on leaving the EU/,
