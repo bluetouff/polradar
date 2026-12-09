@@ -1,0 +1,76 @@
+---
+import { documentaryEvolution as indicator } from '../lib/documentary-indicators';
+import { formatDate } from '../lib/data';
+import '../styles/documentary-indicators.css';
+const titleId = 'ce-qui-a-change-titre';
+const dated = indicator.events.filter(
+  ({ inWindow }) => inWindow === 'dans-fenetre',
+);
+const remaining = indicator.events.filter(
+  ({ inWindow }) => inWindow !== 'dans-fenetre',
+);
+---
+
+<section
+  class="documentary-readout"
+  id="ce-qui-a-change"
+  aria-labelledby={titleId}
+>
+  <header class="documentary-header">
+    <h2 id={titleId}>{indicator.title}</h2>
+    <p>
+      <strong>{indicator.summary}</strong>
+    </p>
+    <p>
+      États comparés du {formatDate(indicator.window.start)} jusqu’au{' '}
+      {formatDate(indicator.window.end)} exclu.
+    </p>
+  </header>
+  <ol class="documentary-timeline">
+    {[...dated, ...remaining].map((event) => (
+      <li id={event.id}>
+        <p class="documentary-event-date">
+          {event.after.date.kind === 'consultation'
+            ? 'Date de publication non établie'
+            : event.after.dateLabel}
+          <span> · {event.kindLabel}</span>
+        </p>
+        <h3>
+          {event.facet} · {event.author}
+        </h3>
+        <p>{event.note}</p>
+        <div class="documentary-before-after">
+          {[event.before, event.after].map((state, index) => (
+            <div>
+              <h4>
+                {index === 0 ? 'Avant' : 'Après'}{' '}
+                <span>· {state.dateLabel}</span>
+              </h4>
+              <p>{state.text}</p>
+              <a href={state.source.url}>{state.edition} ↗</a>
+              <span class="documentary-locator">{state.source.passage}</span>
+            </div>
+          ))}
+        </div>
+        {event.deltaLabel && (
+          <p>
+            <strong>Écart nominal</strong> {event.deltaLabel}
+          </p>
+        )}
+        <p class="documentary-dossier">
+          <a href={event.url}>Voir le dossier et les autres états</a>
+        </p>
+      </li>
+    ))}
+  </ol>
+  <footer class="documentary-footer">
+    <p>{indicator.limits}</p>
+    <nav aria-label="Réutiliser les évolutions">
+      <a href={indicator.method.url}>Méthode et cohorte</a>
+      <a href={indicator.studio}>Ouvrir au Studio</a>
+      <a href="/api/indicateurs-documentaires.json" download>
+        Exporter le jeu JSON
+      </a>
+    </nav>
+  </footer>
+</section>

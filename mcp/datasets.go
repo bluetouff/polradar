@@ -37,37 +37,39 @@ type collection struct{ file, key, title, date, reference, page string }
 const publicationPageSize = 15
 
 var collections = map[string]collection{
-	"sondages":              {"", "polls", "scenario", "published", "noticeSource", "/sondages/"},
-	"radar":                 {"radar/index.json", "items", "title", "asOf", "", "/radar/"},
-	"comparaisons-sondages": {"scenarios-sondages.json", "comparisons", "label", "through", "", "/sondages/comparer/"},
-	"economie":              {"economie.json", "series", "title", "updatedAt", "", "/economie/"},
-	"agenda":                {"agenda.json", "events", "title", "date", "source", "/agenda/"},
-	"budgets":               {"budgets-programmes.json", "entries", "label", "reviewedOn", "source", "/budget-programmes/"},
-	"marches":               {"marches-predictifs.json", "providers", "title", "observedAt", "", "/marches-predictifs/"},
-	"senat":                 {"parlement/archives/index.json", "scrutins", "objet", "date", "", "/votes/archives/"},
-	"parlement-europeen":    {"parlement/archives/index.json", "scrutins", "objet", "date", "", "/votes/archives/"},
-	"parlement":             {"parlement/index.json", "scrutins", "objet", "date", "", "/votes/registre/"},
-	"sources":               {"documentation/sources.json", "items", "title", "checked", "", "/sources/"},
-	"droit":                 {"documentation/droit.json", "items", "title", "checked", "", "/numerique/ce-qui-changerait/"},
-	"verifications":         {"documentation/verifications.json", "items", "title", "date", "", "/economie/declarations/"},
-	"breves":                {"documentation/breves.json", "items", "title", "date", "", "/breves/"},
-	"financements":          {"documentation/financements.json", "items", "title", "", "", "/financements/"},
-	"arcom":                 {"documentation/arcom.json", "items", "title", "date", "", "/temps-de-parole/"},
-	"graphiques":            {"documentation/graphiques.json", "items", "title", "", "", "/mcp/documentation/"},
-	"relations":             {"relations-documentaires.json", "relations", "", "", "", "/questions/"},
-	"debats":                {"debats.json", "items", "title", "date", "", "/debats/"},
-	"simulation-budgetaire": {"simulation-budgetaire.json", "items", "title", "date", "", "/economie/simulateur-budgetaire/"},
+	"sondages":                  {"", "polls", "scenario", "published", "noticeSource", "/sondages/"},
+	"radar":                     {"radar/index.json", "items", "title", "asOf", "", "/radar/"},
+	"comparaisons-sondages":     {"scenarios-sondages.json", "comparisons", "label", "through", "", "/sondages/comparer/"},
+	"economie":                  {"economie.json", "series", "title", "updatedAt", "", "/economie/"},
+	"agenda":                    {"agenda.json", "events", "title", "date", "source", "/agenda/"},
+	"budgets":                   {"budgets-programmes.json", "entries", "label", "reviewedOn", "source", "/budget-programmes/"},
+	"marches":                   {"marches-predictifs.json", "providers", "title", "observedAt", "", "/marches-predictifs/"},
+	"senat":                     {"parlement/archives/index.json", "scrutins", "objet", "date", "", "/votes/archives/"},
+	"parlement-europeen":        {"parlement/archives/index.json", "scrutins", "objet", "date", "", "/votes/archives/"},
+	"parlement":                 {"parlement/index.json", "scrutins", "objet", "date", "", "/votes/registre/"},
+	"sources":                   {"documentation/sources.json", "items", "title", "checked", "", "/sources/"},
+	"droit":                     {"documentation/droit.json", "items", "title", "checked", "", "/numerique/ce-qui-changerait/"},
+	"verifications":             {"documentation/verifications.json", "items", "title", "date", "", "/economie/declarations/"},
+	"breves":                    {"documentation/breves.json", "items", "title", "date", "", "/breves/"},
+	"financements":              {"documentation/financements.json", "items", "title", "", "", "/financements/"},
+	"arcom":                     {"documentation/arcom.json", "items", "title", "date", "", "/temps-de-parole/"},
+	"graphiques":                {"documentation/graphiques.json", "items", "title", "", "", "/mcp/documentation/"},
+	"relations":                 {"relations-documentaires.json", "relations", "", "", "", "/questions/"},
+	"debats":                    {"debats.json", "items", "title", "date", "", "/debats/"},
+	"simulation-budgetaire":     {"simulation-budgetaire.json", "items", "title", "date", "", "/economie/simulateur-budgetaire/"},
+	"indicateurs-documentaires": {"indicateurs-documentaires.json", "items", "title", "", "", "/methode/#reperes-documentaires"},
 }
 
 var collectionSearchFields = map[string][]string{
-	"sondages":              {"id", "scenario", "institute", "commissioner"},
-	"radar":                 {"id", "title", "asOf", "status", "scenario", "institute", "candidateId"},
-	"comparaisons-sondages": {"id", "label"},
-	"economie":              {"id", "title", "description", "dataset", "group"},
-	"sources":               {"title", "url"},
-	"breves":                {"id", "title", "description", "date", "evenement", "dateDocumentaire"},
-	"financements":          {"id", "title", "candidate"},
-	"debats":                {"id", "title", "description", "author", "theme", "date"},
+	"sondages":                  {"id", "scenario", "institute", "commissioner"},
+	"radar":                     {"id", "title", "asOf", "status", "scenario", "institute", "candidateId"},
+	"comparaisons-sondages":     {"id", "label"},
+	"economie":                  {"id", "title", "description", "dataset", "group"},
+	"sources":                   {"title", "url"},
+	"breves":                    {"id", "title", "description", "date", "evenement", "dateDocumentaire"},
+	"financements":              {"id", "title", "candidate"},
+	"debats":                    {"id", "title", "description", "author", "theme", "date"},
+	"indicateurs-documentaires": {"id", "title", "definition", "family"},
 }
 
 type pollComparisonMethod struct {
@@ -172,7 +174,7 @@ func (c *snapshot) publicData(a dataArgs) (any, bool, error) {
 				result["collecteLe"] = nullable(r.str("observedAt"))
 				result["lecture"] = "Cours observés sur la plateforme à la date indiquée. Les disponibilités et les prix manquants sont fournis par le relevé."
 			}
-			if a.Collection == "radar" {
+			if a.Collection == "radar" || a.Collection == "indicateurs-documentaires" {
 				result["rubrique"] = site + r.str("url")
 			}
 			if comparison != nil {

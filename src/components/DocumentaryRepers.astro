@@ -1,0 +1,66 @@
+---
+import type { DocumentaryRepers } from '../lib/documentary-indicators';
+import '../styles/documentary-indicators.css';
+interface Props {
+  indicator: DocumentaryRepers;
+}
+const { indicator } = Astro.props;
+const { references, repers } = indicator;
+---
+
+<section
+  class="documentary-readout"
+  id="ce-que-l-engagement-precise"
+  aria-labelledby="titre-reperes"
+>
+  <header class="documentary-header">
+    <h2 id="titre-reperes">Ce que l’engagement précise</h2>
+    <p>
+      {indicator.summary}{' '}
+      <a href={references.urlVersion}>Voir la version relue</a>.
+    </p>
+    {references.currentVersion !== references.version && (
+      <p>Cette relecture porte sur une version antérieure de la fiche.</p>
+    )}
+  </header>
+  <dl class="documentary-rows">
+    {repers.map((facet) => (
+      <div>
+        <dt>{facet.label}</dt>
+        <dd>
+          <span class="documentary-state" data-state={facet.state}>
+            {facet.stateLabel}
+          </span>
+          <p>{facet.text}</p>
+          {facet.sources.length > 0 && (
+            <details class="documentary-proof">
+              <summary>
+                {facet.sources.length === 1
+                  ? 'Lire la référence'
+                  : 'Lire les références'}
+              </summary>
+              <ul>
+                {facet.sources.map((source) => (
+                  <li>
+                    <a href={source.url}>{source.passage}</a>{' '}
+                    <span>· {source.title}</span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </dd>
+      </div>
+    ))}
+  </dl>
+  <footer class="documentary-footer">
+    <p>{indicator.limits}</p>
+    <nav aria-label="Réutiliser les repères">
+      <a href={indicator.method.url}>Méthode</a>
+      <a href={indicator.studio}>Ouvrir au Studio</a>
+      <a href="/api/indicateurs-documentaires.json" download>
+        Exporter le jeu JSON
+      </a>
+    </nav>
+  </footer>
+</section>

@@ -7,6 +7,7 @@ import { documentaryKeywords } from '../lib/search-intent';
 import { savedParameters, saveView } from './saved-views';
 import { el, anchor, icon, download, publicData } from './ui';
 import { filterEntries, exportCsv } from '../lib/features.mjs';
+import { searchSelectionPath } from '../lib/selection-links.mjs';
 import {
   searchIcon,
   searchKinds,
@@ -438,12 +439,24 @@ for (const format of ['csv', 'json'] as const)
     .querySelector('#export-' + format)!
     .addEventListener('click', () => void exportSelection(format));
 document.querySelector('#search-share')!.addEventListener('click', async () => {
-  const shared = new URL('/recherche/', location.origin);
-  shared.hash = searchView().state.toString();
+  const shared = new URL(
+    searchSelectionPath(searchView().state),
+    location.origin,
+  );
+  const fallback = document.querySelector<HTMLLabelElement>(
+    '#search-share-fallback',
+  )!;
+  fallback.hidden = true;
   try {
     await navigator.clipboard.writeText(shared.href);
-    actionStatus.textContent = 'Lien de recherche copié.';
+    actionStatus.textContent =
+      'Lien de recherche copié. Il ouvre l’édition courante.';
   } catch {
-    actionStatus.textContent = 'Le lien n’a pas pu être copié.';
+    fallback.hidden = false;
+    const field = fallback.querySelector('input')!;
+    field.value = shared.href;
+    field.focus();
+    field.select();
+    actionStatus.textContent = 'Vous pouvez copier le lien affiché.';
   }
 });

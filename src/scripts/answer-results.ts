@@ -440,6 +440,13 @@ export function documentaryAnswer() {
   )!;
   const results = document.querySelector<HTMLOListElement>('#answer-results')!;
   const paths = document.querySelector<HTMLElement>('#answer-paths')!;
+  const choices = document.querySelector<HTMLElement>('#answer-choices')!;
+  const previewCoverage = document.querySelector<HTMLElement>(
+    '#answer-preview-coverage',
+  )!;
+  const comparisonSummary = document.querySelector<HTMLElement>(
+    '#answer-comparison-summary',
+  )!;
   const related = document.querySelector<HTMLElement>('#answer-related')!;
   const relatedLinks = document.querySelector<HTMLUListElement>(
     '#answer-related-links',
@@ -554,6 +561,46 @@ export function documentaryAnswer() {
       if (link && link.href !== absenceProof?.href) paths.append(link);
     }
     paths.hidden = !paths.childElementCount;
+    for (const target of rows(answer.clarifications)) {
+      const link = documentLink(text(target.libelle), target.url);
+      if (link) {
+        link.classList.add('button', 'small');
+        choices.append(link);
+      }
+    }
+    choices.hidden = !choices.childElementCount;
+    const total = record(answer.couverture).total;
+    if (!choices.hidden && typeof total === 'number' && total > items.length) {
+      previewCoverage.textContent =
+        number(items.length) + ' résultats affichés sur ' + number(total) + '.';
+      previewCoverage.hidden = false;
+    }
+    const conditions = el('div', undefined, 'documentary-conditions');
+    for (const indicator of rows(answer.indicateurs)) {
+      const column = documentaryConditionPanel(
+        text(indicator.auteur),
+        rows(indicator.conditions).map((facet) => ({
+          label: text(facet.label),
+          text: text(facet.text),
+          sources: rows(facet.sources).map((source) => ({
+            url: text(source.url),
+            passage: text(source.passage),
+          })),
+        })),
+        (label, href) => documentLink(label, href, true),
+      );
+      const details = documentLink(
+        'Lire les repères et les conditions',
+        indicator.url,
+      );
+      if (details) column.append(details);
+      conditions.append(column);
+    }
+    if (conditions.childElementCount) {
+      comparisonSummary.append(el('h3', 'Âge de départ et cotisation'));
+      comparisonSummary.append(conditions);
+      comparisonSummary.hidden = false;
+    }
     for (const target of legacyNeighbours
       ? retrieved.map(({ titre, url }) => ({ libelle: titre, url }))
       : rows(answer.pistes)) {
@@ -669,6 +716,11 @@ export function documentaryAnswer() {
     results.replaceChildren();
     paths.replaceChildren();
     paths.hidden = true;
+    choices.replaceChildren();
+    choices.hidden = true;
+    previewCoverage.hidden = true;
+    comparisonSummary.replaceChildren();
+    comparisonSummary.hidden = true;
     relatedLinks.replaceChildren();
     related.hidden = true;
     partList.replaceChildren();
@@ -868,3 +920,4 @@ export function documentaryAnswer() {
     },
   };
 }
+import { documentaryConditionPanel } from './documentary-conditions';

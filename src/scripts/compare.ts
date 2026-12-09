@@ -10,6 +10,13 @@ import {
 } from './ui';
 import { comparableMetricGroups } from '../lib/comparable-metrics.mjs';
 import { shareLinks } from '../lib/sharing.mjs';
+import {
+  comparisonFragment,
+  comparisonParameters,
+  comparisonPath,
+} from '../lib/selection-links.mjs';
+import type { DocumentaryRepers } from '../lib/documentary-indicators';
+import { documentaryConditionPanel } from './documentary-conditions';
 import { saveView } from './saved-views';
 import { initializeComparePicker } from './compare-picker';
 import { bindComparisonTabs, revealComparisonTab } from './comparison-tabs';
@@ -28,6 +35,7 @@ import {
 import type { Corpus } from '../lib/data';
 
 interface QuestionReading {
+  indicators?: DocumentaryRepers[];
   versions: string[];
   candidates: number;
   coverage: Record<string, string>;
@@ -88,7 +96,6 @@ const coverageLabels: Record<string, string> = {
   parti: 'Texte de parti',
   revue: 'Document examiné',
 };
-const selectionFragment = '#comparaison?';
 
 const form = document.querySelector<HTMLFormElement>('#compare-form')!,
   themeSelect = document.querySelector<HTMLSelectElement>('#compare-theme')!,
@@ -134,6 +141,22 @@ function start() {
     ),
     (link) => ({ link, original: link.href }),
   );
+  const pinned = document.querySelector<HTMLInputElement>('#comparison-pin')!;
+  const editionMode = document.querySelector('#comparison-edition-mode')!;
+  const editionWarning = document.querySelector<HTMLElement>(
+    '#comparison-edition-warning',
+  )!;
+  const editionCurrent = document.querySelector<HTMLAnchorElement>(
+    '#comparison-current-edition',
+  )!;
+  const brief = document.querySelector<HTMLElement>('#comparison-brief')!;
+  const nativeShare = document.querySelector<HTMLButtonElement>(
+    '#comparison-native-share',
+  )!;
+  const currentRevision = form.dataset.revision;
+  pinned.disabled = !currentRevision;
+  nativeShare.hidden = typeof navigator.share !== 'function';
+  let fixedRevision: string | null = null;
   const valid = new Set(
     Array.from(selects[0].options, (option) => option.value).filter(Boolean),
   );
@@ -221,19 +244,14 @@ function start() {
   advanced.addEventListener('toggle', showAdvancedOrder);
 
   function restore() {
-    const params = new URLSearchParams(location.search);
-    const carried = location.hash.startsWith(selectionFragment);
-    let openResults = false;
-    if (carried) {
-      const retained = new URLSearchParams(
-        location.hash.slice(selectionFragment.length),
-      );
-      openResults = retained.get('resultats') === '1';
-      for (const key of ['c', 'theme', 'question', 'archives', 'count']) {
-        const value = retained.get(key);
-        if (value) params.set(key, value);
-      }
-    }
+    const { query: params, carried } = comparisonParameters(location);
+    const openResults = carried && params.get('resultats') === '1';
+    const revision = carried ? params.get('revision') : null;
+    fixedRevision =
+      revision === null || /^[a-f0-9]{40}$/.test(revision)
+        ? revision
+        : 'invalide';
+    pinned.checked = fixedRevision === currentRevision;
     const raw = params.get('c');
     const ids = comparisonIds(raw, valid);
     const anchored = ids.find((id) => location.hash === '#comparaison-' + id);
@@ -262,7 +280,12 @@ function start() {
     });
     void render(
       openResults && ids.length >= 2,
-      carried ? 'replace' : undefined,
+      carried ||
+        ['c', 'theme', 'question', 'archives', 'count'].some((key) =>
+          params.has(key),
+        )
+        ? 'replace'
+        : undefined,
     );
   }
   let generation = 0;
@@ -333,6 +356,8 @@ function start() {
     exportButton.disabled = true;
     savedView = undefined;
     saveButton.disabled = true;
+    brief.hidden = true;
+    brief.replaceChildren();
     const query = new URLSearchParams();
     if (theme.value !== themeSelect.options[0].value)
       query.set('theme', theme.value);
@@ -344,27 +369,41 @@ function start() {
       themeQuery.set('theme', subjectTheme.value);
       themeQuery.delete('archives');
     }
-    const detailQuery = query.toString();
-    questionDetail.href =
-      questionPath +
-      (subject && detailQuery ? selectionFragment + detailQuery : '');
     questionDetail.textContent = subject
       ? 'Voir toutes les réponses'
       : 'Parcourir les questions';
     questionCoverage.hidden = true;
     questionCoverage.textContent = '';
     if (subject) query.set('question', subject.value);
-    const fragment = query.size ? selectionFragment + query : '';
-    const address = location.pathname + fragment;
-    shareUrl.hash = fragment;
+    const unavailable =
+      fixedRevision !== null && fixedRevision !== currentRevision;
+    editionWarning.hidden = !unavailable;
+    if (unavailable) {
+      editionCurrent.href = comparisonPath(query);
+      comparison.hidden = true;
+      for (const { link } of socialLinks) link.hidden = true;
+      feedback.textContent = 'Édition de la sélection indisponible.';
+      return;
+    }
+    if (fixedRevision) query.set('revision', fixedRevision);
+    questionDetail.href = subject
+      ? comparisonPath(query, questionPath)
+      : questionPath;
+    editionMode.textContent = fixedRevision
+      ? 'Sélection liée à cette édition'
+      : 'Sélection sur l’édition courante';
+    const address = comparisonPath(query);
+    shareUrl.hash = new URL(address, shareUrl).hash;
     shareFallback.hidden = true;
-    const targets = fragment
+    const targets = shareUrl.hash
       ? shareLinks(heading.textContent, shareUrl, true)
       : [];
     for (const { link, original } of socialLinks) {
-      link.href =
-        targets.find(({ id }) => id === link.dataset.sharePlatform)?.href ??
-        original;
+      const target = targets.find(
+        ({ id }) => id === link.dataset.sharePlatform,
+      );
+      link.hidden = Boolean(shareUrl.hash && !target);
+      link.href = target?.href ?? original;
     }
     if (save === 'replace') history.replaceState(null, '', address);
     if (
@@ -633,7 +672,7 @@ function start() {
           details.append(
             anchor(
               `Voir les propositions du thème « ${subjectTheme.text} »`,
-              '/comparer/' + selectionFragment + themeQuery.toString(),
+              comparisonPath(themeQuery),
             ),
           );
           body.append(details);
@@ -651,7 +690,7 @@ function start() {
       card.id = 'comparaison-' + id;
       const jump = anchor(candidate.name, '#' + card.id);
       jump.addEventListener('click', (event) => {
-        if (!location.hash.startsWith(selectionFragment)) return;
+        if (!location.hash.startsWith(comparisonFragment)) return;
         event.preventDefault();
         card.tabIndex = -1;
         card.focus({ preventScroll: true });
@@ -675,6 +714,41 @@ function start() {
     );
     if (subject)
       metrics.append(anchor('Voir toutes les réponses', questionDetail.href));
+    const indicators = active.flatMap((id) =>
+      (reading?.indicators ?? []).filter(
+        ({ filters, references, sourceCommit }) =>
+          filters.candidate === id &&
+          versionIds.has(references.version) &&
+          sourceCommit === currentRevision,
+      ),
+    );
+    if (indicators.length) {
+      const conditions = el('div', undefined, 'documentary-conditions');
+      for (const indicator of indicators) {
+        const column = documentaryConditionPanel(
+          indicator.references.author,
+          indicator.repers.filter(({ id }) => id === 'age' || id === 'duree'),
+          anchor,
+        );
+        column.append(
+          el('p', indicator.summary, 'documentary-state'),
+          anchor('Lire les repères et les conditions', indicator.url),
+          document.createTextNode(' · '),
+          anchor('Studio', indicator.studio),
+        );
+        conditions.append(column);
+      }
+      brief.append(el('h3', 'Âge de départ et cotisation'), conditions);
+      if (indicators.length < active.length)
+        brief.append(
+          el(
+            'p',
+            'La grille relue couvre une partie de la sélection. Les autres positions restent accessibles ci-dessous.',
+            'muted',
+          ),
+        );
+      brief.hidden = false;
+    }
     updateResultLayout();
     const sourceIds = new Set(
       [
@@ -700,6 +774,7 @@ function start() {
         ...(subject
           ? {
               question: subject.value,
+              ...(indicators.length ? { indicators } : {}),
               versions: [...vByMeasure.values()],
               complements,
               reviews,
@@ -768,6 +843,22 @@ function start() {
     });
   });
   window.addEventListener('popstate', restore);
+  pinned.addEventListener('change', () => {
+    fixedRevision = pinned.checked ? (currentRevision ?? null) : null;
+    void render(false, 'push');
+  });
+  nativeShare.addEventListener('click', async () => {
+    try {
+      await navigator.share({
+        title: heading.textContent ?? 'Polradar',
+        url: shareUrl.href,
+      });
+    } catch (error) {
+      if (!(error instanceof DOMException && error.name === 'AbortError'))
+        feedback.textContent =
+          'Le partage est indisponible. Vous pouvez copier le lien.';
+    }
+  });
   saveButton.addEventListener('click', async () => {
     if (savedView)
       feedback.textContent = await saveView(

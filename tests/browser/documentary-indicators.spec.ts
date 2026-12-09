@@ -1,0 +1,165 @@
+import { readFile } from 'node:fs/promises';
+import { expect, test } from '@playwright/test';
+
+const question = 'retraites-conditions-depart';
+const path = '/comparer/#comparaison?c=lepen%2Cattal&question=' + question;
+const dataPath = '/api/indicateurs-documentaires.json';
+
+test('la comparaison, l’export et le Studio conservent le même résultat et les passages', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 433, height: 850 });
+  const result = await (await page.request.get(dataPath)).json();
+  const indicator = result.items.find(
+    ({ id }: { id: string }) => id === 'reperes-attal-retraites-1',
+  );
+  expect(indicator.references.version).toBe('attal-retraites-1-v2');
+  expect(indicator.categories).toMatchObject({ D: 2, M: 3 });
+  await page.goto(path);
+  const reading = page.locator('#comparison-brief');
+  await expect(reading).toContainText('Suppression de l’âge légal');
+  await expect(reading).toContainText('40 à 42 annuités');
+  const attal = reading.locator('article').filter({ hasText: 'Gabriel Attal' });
+  const proof = attal.locator('summary').first();
+  await proof.focus();
+  await page.keyboard.press('Enter');
+  await expect(attal.locator('details').first()).toHaveAttribute('open', '');
+  await expect(proof).toBeFocused();
+  await expect(
+    attal.getByRole('link', { name: /modalités de départ/ }),
+  ).toHaveAttribute('href', /^https:\/\/attalpresident\.fr\//);
+  await proof.press('Enter');
+  const pending = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Exporter en JSON' }).click();
+  const exported = JSON.parse(
+    await readFile((await (await pending).path())!, 'utf8'),
+  );
+  expect(exported.sourceCommit).toBe(result.sourceCommit);
+  expect(
+    exported.indicators.find(({ id }: { id: string }) => id === indicator.id),
+  ).toEqual(indicator);
+  await attal
+    .getByRole('link', { name: 'Lire les repères et les conditions' })
+    .click();
+  await expect(page.locator('#ce-que-l-engagement-precise')).toContainText(
+    '2 repères documentés sur 5',
+  );
+  await expect(page.locator('#ce-que-l-engagement-precise')).toContainText(
+    'Non trouvé dans les sources examinées',
+  );
+  await page.goBack();
+  await expect(page.locator('#compare-question')).toHaveValue(question);
+  await reading
+    .locator('article')
+    .filter({ hasText: 'Gabriel Attal' })
+    .getByRole('link', { name: 'Studio', exact: true })
+    .click();
+  await expect(page.locator('#studio-item')).toHaveValue(
+    'retraites-reperes-attal-retraites-1',
+  );
+  const drawing = await (
+    await page.request.get(
+      '/graphiques/studio/retraites-reperes-attal-retraites-1.svg',
+    )
+  ).text();
+  const metadata = await page.evaluate(
+    (svg) =>
+      JSON.parse(
+        new DOMParser()
+          .parseFromString(svg, 'image/svg+xml')
+          .querySelector('#studio-data')!.textContent!,
+      ),
+    drawing,
+  );
+  expect(metadata.documentaryIndicator).toEqual(indicator);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    433,
+  );
+});
+
+test('la chronologie montre deux pièces datées, un résultat à relire et une date indéterminée', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 820 });
+  await page.goto('/evolution/#ce-qui-a-change');
+  const readout = page.locator('#ce-qui-a-change');
+  await expect(readout).toContainText(
+    '1 engagement présente une évolution datée',
+  );
+  const ame = readout.locator('#aide-medicale-2026-10-16');
+  await expect(
+    ame.getByRole('link', {
+      name: 'Proposition de loi n° 1473, article unique ↗',
+    }),
+  ).toHaveAttribute('href', /#page=6$/);
+  await expect(
+    ame.getByRole('link', {
+      name: 'Amendement II-CF681 au budget pour 2027 ↗',
+    }),
+  ).toHaveAttribute('href', /#page=2$/);
+  await expect(readout).toContainText('Date de publication non établie');
+  await expect(readout).toContainText('À relire');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    360,
+  );
+});
+
+test('un lien figé identique passe par la copie, le partage natif et X, puis refuse une autre édition', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'share', {
+      value: async ({ url }: ShareData) => {
+        document.documentElement.dataset.shared = url;
+      },
+    });
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        async writeText(url: string) {
+          document.documentElement.dataset.copied = url;
+        },
+      },
+    });
+  });
+  const { sourceCommit } = await (await page.request.get('/build.json')).json();
+  const canonical = 'https://polradar.fr' + path + '&revision=' + sourceCommit;
+  await page.goto(path);
+  await expect(page.locator('#comparison-brief')).toBeVisible();
+  await page.getByLabel('Figer l’édition dans les liens').check();
+  await page
+    .getByRole('button', { name: 'Partager le lien', exact: true })
+    .click();
+  await expect(page.locator('html')).toHaveAttribute('data-shared', canonical);
+  const copy = page.getByRole('button', {
+    name: 'Copier le lien',
+    exact: true,
+  });
+  await copy.click();
+  await expect(copy).toBeFocused();
+  await expect(page.locator('html')).toHaveAttribute('data-copied', canonical);
+  const social = new URL(
+    (await page.locator('[data-share-platform="x"]').getAttribute('href'))!,
+  );
+  expect(social.searchParams.get('url')).toBe(canonical);
+  await page.reload();
+  await expect(page.getByLabel('Figer l’édition dans les liens')).toBeChecked();
+  await expect(page.locator('#comparison-brief')).toBeVisible();
+  await page.goto(path + '&revision=' + '0'.repeat(40));
+  await expect(
+    page.getByRole('heading', { name: 'Édition indisponible' }),
+  ).toBeVisible();
+  await expect(page.locator('#comparison-brief')).toBeHidden();
+  await page
+    .getByRole('link', {
+      name: 'Ouvrir cette sélection dans l’édition courante',
+    })
+    .click();
+  await expect(page.locator('#comparison-brief')).toBeVisible();
+  expect(new URL(page.url()).search).toBe('');
+  await page.goto(
+    '/studio/#retraites-reperes-attal-retraites-1?revision=' + '0'.repeat(40),
+  );
+  await expect(page.locator('#studio-status')).toContainText(
+    'L’édition de ce résultat est indisponible',
+  );
+});

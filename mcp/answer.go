@@ -130,6 +130,8 @@ type documentaryAnswer struct {
 	Coverage        answerCoverage                  `json:"couverture"`
 	Results         []answerItem                    `json:"resultats"`
 	Links           []answerLink                    `json:"liens"`
+	Clarifications  []answerLink                    `json:"clarifications,omitempty"`
+	Indicators      []answerIndicator               `json:"indicateurs,omitempty"`
 	Leads           []answerLink                    `json:"pistes,omitempty" jsonschema:"Documents connexes à consulter. Ils n’étayent pas la demande et ne doivent pas être cités comme preuves."`
 	Parts           []answerPart                    `json:"volets,omitempty"`
 	specificScope   bool
