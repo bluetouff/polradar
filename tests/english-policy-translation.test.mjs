@@ -92,8 +92,48 @@ test('reviewed translations preserve the cap, eligibility and stated positions',
   }
 });
 
+test('the French teacher pay proposal states the cumulative figure as a cap', () => {
+  const measure = measures.find(
+    ({ id }) => id === 'glucksmann-revaloriser-salaire-enseignants-10-25',
+  );
+  assert.match(
+    measure.description,
+    /10 % pour tous les enseignants sur le quinquennat.*jusqu’à 25 % pour un professeur des écoles en milieu de carrière/,
+  );
+});
+
 test('English proposals keep the direction and scope of quantitative conditions', () => {
   const cases = [
+    [
+      'philippe-ffb-defiscaliser-transformation-bureaux-trois-ans',
+      2,
+      /three-year window.*convert office buildings into homes.*fully exempt from tax/,
+    ],
+    [
+      'dupont-aignan-objectif-400000-logements-renoves-construits',
+      2,
+      /one-euro home scheme towards the 400,000 annual target alongside new construction/,
+    ],
+    [
+      'lepen-limiter-aides-alternance-bac-plus-trois',
+      2,
+      /up to and including three years after the baccalaureate/,
+    ],
+    [
+      'glucksmann-avancer-departs-metiers-penibles',
+      2,
+      /cleaners and construction workers.*rules out a retirement age of 60 for everyone/,
+    ],
+    [
+      'tondelier-vegetalisation-300-30-3',
+      2,
+      /within 300 metres.*at least 30%.*in summer.*at least three trees/,
+    ],
+    [
+      'zemmour-ne-pas-renouveler-titres-sejour-apres-condamnation',
+      2,
+      /renew permits for people convicted in the previous ten years/,
+    ],
     [
       'glucksmann-revaloriser-salaire-enseignants-10-25',
       2,
