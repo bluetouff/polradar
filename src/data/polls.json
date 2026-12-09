@@ -41578,8 +41578,8 @@
     },
     "population": "Français de 18 ans et plus, dont 1 202 inscrits sur les listes électorales.",
     "method": "Enquête en ligne. Quotas par sexe, âge et profession après stratification par région et catégorie d’agglomération.",
-    "noticePage": 12,
-    "noticeRole": "rapport",
+    "noticePage": 1,
+    "noticeRole": "methodologie",
     "noIntention": 18,
     "noIntentionNote": "Part sans intention exprimée affichée sur la page du scénario, selon le périmètre d’Odoxa.",
     "margin": {
@@ -41588,7 +41588,7 @@
       "confidence": 95
     },
     "scenario": "Premier tour · Philippe et Lisnard",
-    "noticeSource": "odoxa-2026-12-08-rapport",
+    "noticeSource": "notice-odoxa-2026-12-08",
     "results": [
       {
         "id": "arthaud",
@@ -41646,7 +41646,9 @@
         "percentage": 3
       }
     ],
-    "uncertainty": "Le rapport présente une plage de ±1,4 à ±3,3 points pour les intentions de vote selon le score. Les bases utiles diffèrent selon le scénario."
+    "uncertainty": "Le rapport annonce ±1,4 à ±3,3 points (p. 3). La notice déposée à la Commission annonce ±1,4 à ±3,1 points (p. 6). Les bases utiles diffèrent selon l’hypothèse.",
+    "resultSource": "odoxa-2026-12-08-rapport",
+    "resultPage": 12
   },
   {
     "id": "odoxa-2026-12-02-philippe",
@@ -41671,8 +41673,8 @@
     },
     "population": "Français de 18 ans et plus, dont 1 202 inscrits sur les listes électorales.",
     "method": "Enquête en ligne. Quotas par sexe, âge et profession après stratification par région et catégorie d’agglomération.",
-    "noticePage": 16,
-    "noticeRole": "rapport",
+    "noticePage": 1,
+    "noticeRole": "methodologie",
     "noIntention": 22,
     "noIntentionNote": "Part sans intention exprimée affichée sur la page du scénario, selon le périmètre d’Odoxa.",
     "margin": {
@@ -41681,7 +41683,7 @@
       "confidence": 95
     },
     "scenario": "Premier tour · Philippe sans Lisnard",
-    "noticeSource": "odoxa-2026-12-08-rapport",
+    "noticeSource": "notice-odoxa-2026-12-08",
     "results": [
       {
         "id": "arthaud",
@@ -41734,7 +41736,9 @@
         "percentage": 3
       }
     ],
-    "uncertainty": "Le rapport présente une plage de ±1,4 à ±3,3 points pour les intentions de vote selon le score. Les bases utiles diffèrent selon le scénario."
+    "uncertainty": "Le rapport annonce ±1,4 à ±3,3 points (p. 3). La notice déposée à la Commission annonce ±1,4 à ±3,1 points (p. 6). Les bases utiles diffèrent selon l’hypothèse.",
+    "resultSource": "odoxa-2026-12-08-rapport",
+    "resultPage": 16
   },
   {
     "id": "odoxa-2026-12-02-lisnard",
@@ -41759,8 +41763,8 @@
     },
     "population": "Français de 18 ans et plus, dont 1 202 inscrits sur les listes électorales.",
     "method": "Enquête en ligne. Quotas par sexe, âge et profession après stratification par région et catégorie d’agglomération.",
-    "noticePage": 18,
-    "noticeRole": "rapport",
+    "noticePage": 1,
+    "noticeRole": "methodologie",
     "noIntention": 22,
     "noIntentionNote": "Part sans intention exprimée affichée sur la page du scénario, selon le périmètre d’Odoxa.",
     "margin": {
@@ -41769,7 +41773,7 @@
       "confidence": 95
     },
     "scenario": "Premier tour · Lisnard sans Philippe",
-    "noticeSource": "odoxa-2026-12-08-rapport",
+    "noticeSource": "notice-odoxa-2026-12-08",
     "results": [
       {
         "id": "arthaud",
@@ -41822,7 +41826,9 @@
         "percentage": 3.5
       }
     ],
-    "uncertainty": "Le rapport présente une plage de ±1,4 à ±3,3 points pour les intentions de vote selon le score. Les bases utiles diffèrent selon le scénario."
+    "uncertainty": "Le rapport annonce ±1,4 à ±3,3 points (p. 3). La notice déposée à la Commission annonce ±1,4 à ±3,1 points (p. 6). Les bases utiles diffèrent selon l’hypothèse.",
+    "resultSource": "odoxa-2026-12-08-rapport",
+    "resultPage": 18
   },
   {
     "id": "odoxa-2026-12-02-duel-melenchon",
@@ -41847,8 +41853,8 @@
     },
     "population": "Français de 18 ans et plus, dont 1 202 inscrits sur les listes électorales.",
     "method": "Enquête en ligne. Quotas par sexe, âge et profession après stratification par région et catégorie d’agglomération.",
-    "noticePage": 21,
-    "noticeRole": "rapport",
+    "noticePage": 1,
+    "noticeRole": "methodologie",
     "noIntention": 31,
     "noIntentionNote": "Part sans intention exprimée affichée sur la page du scénario, selon le périmètre d’Odoxa.",
     "margin": {
@@ -41857,7 +41863,7 @@
       "confidence": 95
     },
     "scenario": "Second tour · Mélenchon et Le Pen",
-    "noticeSource": "odoxa-2026-12-08-rapport",
+    "noticeSource": "notice-odoxa-2026-12-08",
     "results": [
       {
         "id": "melenchon",
@@ -41870,7 +41876,9 @@
         "percentage": 64
       }
     ],
-    "uncertainty": "Le rapport présente une plage de ±1,4 à ±3,3 points pour les intentions de vote selon le score. Les bases utiles diffèrent selon le scénario."
+    "uncertainty": "Le rapport annonce ±1,4 à ±3,3 points (p. 3). La notice déposée à la Commission annonce ±1,4 à ±3,1 points (p. 6). Les bases utiles diffèrent selon l’hypothèse.",
+    "resultSource": "odoxa-2026-12-08-rapport",
+    "resultPage": 21
   },
   {
     "id": "odoxa-2026-12-02-duel-lisnard",
@@ -41895,8 +41903,8 @@
     },
     "population": "Français de 18 ans et plus, dont 1 202 inscrits sur les listes électorales.",
     "method": "Enquête en ligne. Quotas par sexe, âge et profession après stratification par région et catégorie d’agglomération.",
-    "noticePage": 22,
-    "noticeRole": "rapport",
+    "noticePage": 1,
+    "noticeRole": "methodologie",
     "noIntention": 34,
     "noIntentionNote": "Part sans intention exprimée affichée sur la page du scénario, selon le périmètre d’Odoxa.",
     "margin": {
@@ -41905,7 +41913,7 @@
       "confidence": 95
     },
     "scenario": "Second tour · Lisnard et Le Pen",
-    "noticeSource": "odoxa-2026-12-08-rapport",
+    "noticeSource": "notice-odoxa-2026-12-08",
     "results": [
       {
         "id": "lisnard",
@@ -41918,7 +41926,9 @@
         "percentage": 47
       }
     ],
-    "uncertainty": "Le rapport présente une plage de ±1,4 à ±3,3 points pour les intentions de vote selon le score. Les bases utiles diffèrent selon le scénario."
+    "uncertainty": "Le rapport annonce ±1,4 à ±3,3 points (p. 3). La notice déposée à la Commission annonce ±1,4 à ±3,1 points (p. 6). Les bases utiles diffèrent selon l’hypothèse.",
+    "resultSource": "odoxa-2026-12-08-rapport",
+    "resultPage": 22
   },
   {
     "id": "odoxa-2026-12-02-duel-philippe",
@@ -41943,8 +41953,8 @@
     },
     "population": "Français de 18 ans et plus, dont 1 202 inscrits sur les listes électorales.",
     "method": "Enquête en ligne. Quotas par sexe, âge et profession après stratification par région et catégorie d’agglomération.",
-    "noticePage": 24,
-    "noticeRole": "rapport",
+    "noticePage": 1,
+    "noticeRole": "methodologie",
     "noIntention": 27,
     "noIntentionNote": "Part sans intention exprimée affichée sur la page du scénario, selon le périmètre d’Odoxa.",
     "margin": {
@@ -41953,7 +41963,7 @@
       "confidence": 95
     },
     "scenario": "Second tour · Philippe et Le Pen",
-    "noticeSource": "odoxa-2026-12-08-rapport",
+    "noticeSource": "notice-odoxa-2026-12-08",
     "results": [
       {
         "id": "philippe",
@@ -41966,7 +41976,9 @@
         "percentage": 53.5
       }
     ],
-    "uncertainty": "Le rapport présente une plage de ±1,4 à ±3,3 points pour les intentions de vote selon le score. Les bases utiles diffèrent selon le scénario."
+    "uncertainty": "Le rapport annonce ±1,4 à ±3,3 points (p. 3). La notice déposée à la Commission annonce ±1,4 à ±3,1 points (p. 6). Les bases utiles diffèrent selon l’hypothèse.",
+    "resultSource": "odoxa-2026-12-08-rapport",
+    "resultPage": 24
   },
   {
     "id": "odoxa-2026-12-02-duel-glucksmann",
@@ -41991,8 +42003,8 @@
     },
     "population": "Français de 18 ans et plus, dont 1 202 inscrits sur les listes électorales.",
     "method": "Enquête en ligne. Quotas par sexe, âge et profession après stratification par région et catégorie d’agglomération.",
-    "noticePage": 25,
-    "noticeRole": "rapport",
+    "noticePage": 1,
+    "noticeRole": "methodologie",
     "noIntention": 25,
     "noIntentionNote": "Part sans intention exprimée affichée sur la page du scénario, selon le périmètre d’Odoxa.",
     "margin": {
@@ -42001,7 +42013,7 @@
       "confidence": 95
     },
     "scenario": "Second tour · Glucksmann et Le Pen",
-    "noticeSource": "odoxa-2026-12-08-rapport",
+    "noticeSource": "notice-odoxa-2026-12-08",
     "results": [
       {
         "id": "glucksmann",
@@ -42014,6 +42026,8 @@
         "percentage": 54
       }
     ],
-    "uncertainty": "Le rapport présente une plage de ±1,4 à ±3,3 points pour les intentions de vote selon le score. Les bases utiles diffèrent selon le scénario."
+    "uncertainty": "Le rapport annonce ±1,4 à ±3,3 points (p. 3). La notice déposée à la Commission annonce ±1,4 à ±3,1 points (p. 6). Les bases utiles diffèrent selon l’hypothèse.",
+    "resultSource": "odoxa-2026-12-08-rapport",
+    "resultPage": 25
   }
 ]

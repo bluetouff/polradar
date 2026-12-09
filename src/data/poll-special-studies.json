@@ -7805,5 +7805,566 @@
         ]
       }
     ]
+  },
+  {
+    "id": "odoxa-transmission-20261207",
+    "sha256": "c1d5203d2582733e30d87cb531f66be69079d63c2eae3c2af2a726f98cc3b2a5",
+    "category": "opinion",
+    "title": "Les Français et la transmission du patrimoine",
+    "institute": "Odoxa",
+    "commissioner": "Abeille Assurances",
+    "fieldworkStart": "2026-11-10",
+    "fieldworkEnd": "2026-11-11",
+    "population": "1 005 personnes représentatives de la population française âgée de 18 ans et plus.",
+    "method": "Questionnaire en ligne. Quotas de sexe, d’âge et de profession après stratification par région et catégorie d’agglomération.",
+    "methodPage": 2,
+    "pdfUrl": "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-Abeille-Assurances-Transmission-7-decembre-2026.pdf",
+    "scope": "Préférences déclarées sur la transmission, la fiscalité et l’importance de ces propositions dans le choix électoral. L’enquête ne mesure aucune intention de vote pour un candidat.",
+    "publication": {
+      "label": "Publication et rapport Odoxa",
+      "url": "https://www.odoxa.fr/sondage/la-transmission-un-sujet-cle-pour-les-francais-mais-aussi-pour-les-candidats-a-la-presidentielle/",
+      "date": "2026-12-07"
+    },
+    "tables": [
+      {
+        "title": "La transmission dans le choix de vote à la présidentielle",
+        "page": 29,
+        "question": "Les propositions des candidats sur la succession et la transmission du patrimoine pèseront-elles dans votre choix à la présidentielle de 2027 ?",
+        "base": "Ensemble des 1 005 personnes interrogées.",
+        "results": [
+          {
+            "label": "Très important",
+            "percentage": 11
+          },
+          {
+            "label": "Assez important",
+            "percentage": 44
+          },
+          {
+            "label": "Peu important",
+            "percentage": 31
+          },
+          {
+            "label": "Pas du tout important",
+            "percentage": 13
+          },
+          {
+            "label": "Sans réponse",
+            "percentage": 1
+          }
+        ],
+        "note": "Odoxa totalise 55 % « important » et 44 % « pas important »."
+      },
+      {
+        "title": "Évolution souhaitée des droits de succession",
+        "page": 25,
+        "question": "Après présentation des taux dans la question précédente, faut-il diminuer, maintenir ou augmenter les droits de succession ?",
+        "base": "Ensemble des 1 005 personnes interrogées, après présentation du barème page 24.",
+        "results": [
+          {
+            "label": "Diminuer les droits",
+            "percentage": 67
+          },
+          {
+            "label": "Les maintenir au même niveau",
+            "percentage": 22
+          },
+          {
+            "label": "Augmenter les droits",
+            "percentage": 10
+          },
+          {
+            "label": "Sans réponse",
+            "percentage": 1
+          }
+        ]
+      },
+      {
+        "title": "Mesures prioritaires pour la transmission",
+        "page": 28,
+        "question": "Quelles mesures sur la transmission du patrimoine souhaitez-vous voir mises en place en priorité ?",
+        "base": "Ensemble des 1 005 personnes interrogées. Deux réponses possibles.",
+        "results": [
+          {
+            "label": "Réduire les droits de succession",
+            "percentage": 50
+          },
+          {
+            "label": "Faciliter les donations du vivant des parents et grands-parents",
+            "percentage": 34
+          },
+          {
+            "label": "Simplifier les démarches administratives",
+            "percentage": 31
+          },
+          {
+            "label": "Mieux informer sur les dispositifs existants",
+            "percentage": 27
+          },
+          {
+            "label": "Augmenter les droits sur les patrimoines les plus importants",
+            "percentage": 15
+          },
+          {
+            "label": "Accorder davantage d’avantages fiscaux aux donations directes aux petits-enfants",
+            "percentage": 15
+          },
+          {
+            "label": "Sans réponse",
+            "percentage": 1
+          }
+        ]
+      },
+      {
+        "title": "Transmission partielle du vivant",
+        "page": 7,
+        "question": "Est-il préférable de transmettre une partie de son patrimoine de son vivant plutôt que de tout léguer à son décès ?",
+        "base": "Ensemble des 1 005 personnes interrogées.",
+        "results": [
+          {
+            "label": "Tout à fait d’accord",
+            "percentage": 38
+          },
+          {
+            "label": "Plutôt d’accord",
+            "percentage": 47
+          },
+          {
+            "label": "Plutôt pas d’accord",
+            "percentage": 11
+          },
+          {
+            "label": "Pas du tout d’accord",
+            "percentage": 3
+          },
+          {
+            "label": "Sans réponse",
+            "percentage": 1
+          }
+        ],
+        "note": "Odoxa totalise 85 % de personnes d’accord."
+      }
+    ]
+  },
+  {
+    "id": "odoxa-securite-quotidien-20261207",
+    "sha256": "e963531ab1fe28ea885196d30e56805143cc90618b69c7a6ae740fa7eb419ec5",
+    "category": "opinion",
+    "title": "Sécurité au quotidien et crainte des risques numériques",
+    "institute": "Odoxa",
+    "commissioner": "Verisure et Le Figaro",
+    "fieldworkStart": "2026-12-02",
+    "fieldworkEnd": "2026-12-03",
+    "population": "1 005 personnes représentatives de la population française âgée de 18 ans et plus.",
+    "method": "Questionnaire en ligne. Quotas de sexe, d’âge, de diplôme et de profession après stratification par région et catégorie d’agglomération.",
+    "methodPage": 2,
+    "pdfUrl": "https://www.odoxa.fr/wp-content/uploads/2026/12/Barometre-securite-Odoxa-pour-Verisure-et-Le-Figaro.pdf",
+    "scope": "Sentiment d’insécurité, confiance envers l’action du gouvernement, actes dont les répondants disent avoir été victimes et craintes numériques. Les résultats décrivent des réponses déclarées.",
+    "publication": {
+      "label": "Publication et rapport Odoxa",
+      "url": "https://www.odoxa.fr/sondage/securite-une-majorite-de-francais-inquiets-au-quotidien-et-plus-encore-a-lapproche-des-fetes-de-fin-dannee/",
+      "date": "2026-12-07"
+    },
+    "tables": [
+      {
+        "title": "Fréquence du sentiment d’insécurité",
+        "page": 7,
+        "question": "Vous arrive-t-il de vous sentir en insécurité ?",
+        "base": "Ensemble des 1 005 personnes interrogées.",
+        "results": [
+          {
+            "label": "Souvent",
+            "percentage": 14
+          },
+          {
+            "label": "De temps en temps",
+            "percentage": 43
+          },
+          {
+            "label": "Rarement",
+            "percentage": 33
+          },
+          {
+            "label": "Jamais",
+            "percentage": 9
+          },
+          {
+            "label": "Sans réponse",
+            "percentage": 1
+          }
+        ],
+        "note": "57 % répondent « souvent » ou « de temps en temps »."
+      },
+      {
+        "title": "Confiance envers le gouvernement en matière de sécurité",
+        "page": 8,
+        "question": "Depuis ces dernières semaines, êtes-vous plutôt plus ou moins confiant dans la capacité du gouvernement à assurer la sécurité face à la délinquance, aux cambriolages et aux agressions ?",
+        "base": "Ensemble des 1 005 personnes interrogées.",
+        "results": [
+          {
+            "label": "Plutôt plus confiants",
+            "percentage": 21
+          },
+          {
+            "label": "Plutôt moins confiants",
+            "percentage": 77
+          },
+          {
+            "label": "Sans réponse",
+            "percentage": 2
+          }
+        ],
+        "note": "Les modalités du questionnaire portent sur une confiance comparative formulée « plutôt plus » ou « plutôt moins »."
+      },
+      {
+        "title": "Crainte des hypertrucages pendant la campagne présidentielle",
+        "page": 23,
+        "question": "Craignez-vous les hypertrucages qui pourraient diffuser de fausses informations et biaiser la campagne présidentielle ?",
+        "base": "Ensemble des 1 005 personnes interrogées.",
+        "results": [
+          {
+            "label": "Beaucoup",
+            "percentage": 24
+          },
+          {
+            "label": "Assez",
+            "percentage": 37
+          },
+          {
+            "label": "Peu",
+            "percentage": 26
+          },
+          {
+            "label": "Pas du tout",
+            "percentage": 12
+          },
+          {
+            "label": "Sans réponse",
+            "percentage": 1
+          }
+        ],
+        "note": "61 % déclarent les craindre beaucoup ou assez. Ce résultat porte sur la crainte déclarée."
+      },
+      {
+        "title": "Actes d’insécurité déclarés en France",
+        "page": 9,
+        "question": "Avez-vous déjà été victime des actes suivants sur le territoire français ?",
+        "base": "Ensemble des 1 005 personnes interrogées. Plusieurs actes possibles.",
+        "results": [
+          {
+            "label": "Au moins un acte parmi ceux cités",
+            "percentage": 67
+          },
+          {
+            "label": "Harcèlement ou agression verbale dans un lieu public",
+            "percentage": 37
+          },
+          {
+            "label": "Cambriolage ou tentative d’intrusion au domicile",
+            "percentage": 28
+          },
+          {
+            "label": "Agression physique",
+            "percentage": 22
+          }
+        ],
+        "note": "Sélection de résultats déclarés, sans période de rappel limitée dans la question."
+      }
+    ]
+  },
+  {
+    "id": "ifop-medef-competences-20261208",
+    "sha256": "655392b8d2253801bfbc0f33cc2136b09a91929612325518062963f9029a7429",
+    "category": "opinion",
+    "title": "Les compétences attendues par les dirigeants d’entreprise à l’horizon 2030",
+    "institute": "Ifop",
+    "commissioner": "Medef",
+    "fieldworkStart": "2026-11-09",
+    "fieldworkEnd": "2026-11-27",
+    "population": "405 dirigeants, échantillon représentatif des entreprises françaises de 10 salariés et plus.",
+    "method": "Enquête téléphonique. Quotas selon le secteur, la taille et la région. La taille des entreprises a été repondérée après un renforcement des effectifs de certaines catégories.",
+    "methodPage": 4,
+    "pdfUrl": "https://www.medef.com/uploads/media/default/0020/10/1909215-122909-ifop-pour-le-medef-enquete-aupres-des-dirigeants-sur-les-competences-de-demain-rapport.pdf",
+    "scope": "Opinions des dirigeants sur les compétences, l’alternance et la formation. Les résultats de la question sur les jeunes recrutés concernent seulement les entreprises ayant recruté des débutants dans les deux dernières années.",
+    "publication": {
+      "label": "Publication du Medef avec le rapport Ifop",
+      "url": "https://www.medef.com/actualites/le-defi-des-competences-les-chefs-d-entreprise-posent-le-diagnostic-le-medef-met-ses-propositions-sur-la-table",
+      "date": "2026-12-08"
+    },
+    "tables": [
+      {
+        "title": "Confiance dans la disponibilité des compétences en 2030",
+        "page": 8,
+        "question": "Quelle confiance avez-vous dans la capacité de votre entreprise à disposer des compétences nécessaires à son activité en 2030 ?",
+        "base": "Ensemble des 405 dirigeants interrogés.",
+        "results": [
+          {
+            "label": "Tout à fait confiants",
+            "percentage": 32
+          },
+          {
+            "label": "Plutôt confiants",
+            "percentage": 53
+          },
+          {
+            "label": "Plutôt pas confiants",
+            "percentage": 9
+          },
+          {
+            "label": "Pas du tout confiants",
+            "percentage": 6
+          }
+        ],
+        "note": "Ifop totalise 85 % de dirigeants confiants et 15 % de dirigeants peu ou pas confiants."
+      },
+      {
+        "title": "Principal enjeu lié aux compétences en 2030",
+        "page": 10,
+        "question": "Quel enjeu lié aux compétences sera le plus important pour votre entreprise en 2030 ?",
+        "base": "Ensemble des 405 dirigeants interrogés. Choix d’un enjeu.",
+        "results": [
+          {
+            "label": "Maintenir et développer les compétences tout au long des carrières",
+            "percentage": 27
+          },
+          {
+            "label": "Adapter les compétences aux évolutions technologiques, notamment à l’IA",
+            "percentage": 25
+          },
+          {
+            "label": "Recruter les compétences nécessaires",
+            "percentage": 19
+          },
+          {
+            "label": "Préserver et transmettre les savoir-faire clés",
+            "percentage": 17
+          },
+          {
+            "label": "Adapter les compétences à la transition écologique",
+            "percentage": 6
+          },
+          {
+            "label": "Développer les compétences de management",
+            "percentage": 4
+          },
+          {
+            "label": "Aucun de ces enjeux",
+            "percentage": 2
+          }
+        ]
+      },
+      {
+        "title": "Adéquation des compétences des jeunes débutants recrutés",
+        "page": 22,
+        "question": "À leur arrivée, les compétences des jeunes débutants recrutés étaient-elles adaptées aux tâches confiées ?",
+        "base": "Dirigeants ayant recruté de jeunes débutants dans les deux dernières années, y compris en alternance ou en apprentissage (77 % de l’échantillon).",
+        "results": [
+          {
+            "label": "Tout à fait adaptées",
+            "percentage": 20
+          },
+          {
+            "label": "Plutôt adaptées",
+            "percentage": 53
+          },
+          {
+            "label": "Plutôt pas adaptées",
+            "percentage": 16
+          },
+          {
+            "label": "Pas du tout adaptées",
+            "percentage": 11
+          }
+        ],
+        "note": "Ifop totalise 73 % de réponses adaptées et 27 % de réponses inadaptées sur cette base filtrée."
+      },
+      {
+        "title": "Moyens d’acquisition des compétences utiles à l’emploi actuel",
+        "page": 31,
+        "question": "Par quels moyens les salariés ont-ils principalement acquis les compétences utiles à leur emploi actuel selon leurs dirigeants ?",
+        "base": "Ensemble des 405 dirigeants interrogés, jusqu’à deux citations par personne.",
+        "results": [
+          {
+            "label": "Échanges avec collègues, managers ou tuteurs",
+            "percentage": 58
+          },
+          {
+            "label": "Pratique quotidienne dans l’entreprise",
+            "percentage": 57
+          },
+          {
+            "label": "Formation initiale, y compris l’apprentissage",
+            "percentage": 25
+          },
+          {
+            "label": "Formations suivies pendant la vie professionnelle",
+            "percentage": 24
+          },
+          {
+            "label": "Expériences professionnelles précédentes",
+            "percentage": 21
+          },
+          {
+            "label": "Autoformation",
+            "percentage": 10
+          },
+          {
+            "label": "Ne savent pas",
+            "percentage": 1
+          },
+          {
+            "label": "Aucun de ces moyens",
+            "percentage": 3
+          }
+        ],
+        "note": "Total des citations, premières et secondes réponses réunies."
+      }
+    ]
+  },
+  {
+    "downloadId": "2446",
+    "number": "10417",
+    "category": "opinion",
+    "title": "Alimentation, crédibilité des candidats et adhésion à des mesures",
+    "institute": "Ifop",
+    "commissioner": "Darwin Nutrition",
+    "fieldworkStart": "2026-10-01",
+    "fieldworkEnd": "2026-10-09",
+    "population": "10 207 adultes représentatifs de la population française pour l’ensemble de l’enquête. Les quatre questions ici reprises portent sur 1 920 personnes, selon la notice.",
+    "method": "Questionnaire auto-administré en ligne. Quotas sociodémographiques, socioprofessionnels et géographiques. La notice indique un redressement sociodémographique et politique et l’absence d’option « ne se prononce pas ».",
+    "methodPage": 3,
+    "pdfUrl": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10417-pres-observatoire-de-l-alimentation-ifop-darwin-nutrition-7-decembre.pdf",
+    "scope": "Ces tableaux portent sur l’adhésion à des mesures et la crédibilité perçue en matière d’alimentation. Publication du commanditaire début décembre, notice référencée au 7 décembre.",
+    "publication": {
+      "label": "Présentation de l’étude par Darwin Nutrition, page mise à jour le 1er décembre",
+      "url": "https://www.darwin-nutrition.fr/actualites/alimentation-politique/"
+    },
+    "tables": [
+      {
+        "title": "Logo spécifique pour les aliments ultratransformés",
+        "page": 11,
+        "question": "Approuvez-vous la création d’un logo distinct du Nutri-Score pour signaler les aliments ultratransformés ?",
+        "base": "1 920 répondants à la question, résultats redressés.",
+        "results": [
+          {
+            "label": "Oui, tout à fait",
+            "percentage": 53.6
+          },
+          {
+            "label": "Oui, plutôt",
+            "percentage": 34.4
+          },
+          {
+            "label": "Non, plutôt pas",
+            "percentage": 8.7
+          },
+          {
+            "label": "Non, pas du tout",
+            "percentage": 3.3
+          }
+        ]
+      },
+      {
+        "title": "Affichage obligatoire du Nutri-Score",
+        "page": 11,
+        "question": "Approuvez-vous l’obligation d’afficher le Nutri-Score sur tous les emballages alimentaires ?",
+        "base": "1 920 répondants à la question, résultats redressés.",
+        "results": [
+          {
+            "label": "Oui, tout à fait",
+            "percentage": 45.3
+          },
+          {
+            "label": "Oui, plutôt",
+            "percentage": 38.7
+          },
+          {
+            "label": "Non, plutôt pas",
+            "percentage": 11.3
+          },
+          {
+            "label": "Non, pas du tout",
+            "percentage": 4.6
+          }
+        ]
+      },
+      {
+        "title": "Candidature jugée la plus crédible pour la politique alimentaire",
+        "page": 13,
+        "question": "Parmi les noms proposés, qui paraît le plus crédible pour mener une bonne politique publique en matière d’alimentation ?",
+        "base": "1 920 répondants à la question, résultats redressés.",
+        "results": [
+          {
+            "label": "Marine Le Pen",
+            "percentage": 34.1
+          },
+          {
+            "label": "Jean-Luc Mélenchon",
+            "percentage": 11.2
+          },
+          {
+            "label": "Édouard Philippe",
+            "percentage": 10.6
+          },
+          {
+            "label": "Marine Tondelier",
+            "percentage": 9.3
+          },
+          {
+            "label": "Raphaël Glucksmann",
+            "percentage": 7.3
+          },
+          {
+            "label": "Gabriel Attal",
+            "percentage": 7.3
+          },
+          {
+            "label": "Nathalie Arthaud",
+            "percentage": 6
+          },
+          {
+            "label": "Bruno Retailleau",
+            "percentage": 4.9
+          },
+          {
+            "label": "Fabien Roussel",
+            "percentage": 3.8
+          },
+          {
+            "label": "Nicolas Dupont-Aignan",
+            "percentage": 3.2
+          },
+          {
+            "label": "Éric Zemmour",
+            "percentage": 2.2
+          }
+        ],
+        "note": "Question de crédibilité sur une politique publique, distincte d’une intention de vote."
+      },
+      {
+        "title": "Pouvoir du maire d’interdire l’ouverture d’un fast-food",
+        "page": 15,
+        "question": "Approuvez-vous l’octroi aux maires du pouvoir d’interdire l’ouverture d’un fast-food dans leur commune ?",
+        "base": "1 920 répondants à la question, résultats redressés.",
+        "results": [
+          {
+            "label": "Oui, tout à fait",
+            "percentage": 27.9
+          },
+          {
+            "label": "Oui, plutôt",
+            "percentage": 36
+          },
+          {
+            "label": "Non, plutôt pas",
+            "percentage": 26.6
+          },
+          {
+            "label": "Non, pas du tout",
+            "percentage": 9.5
+          }
+        ]
+      }
+    ]
   }
 ]
