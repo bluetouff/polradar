@@ -53,6 +53,39 @@ const actionStatus = document.querySelector<HTMLElement>(
 const forgetButton =
   document.querySelector<HTMLButtonElement>('#search-forget')!;
 const answer = documentaryAnswer();
+document
+  .querySelector('#answer-choices')
+  ?.addEventListener('click', (event) => {
+    if (
+      !(event instanceof MouseEvent) ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.altKey ||
+      event.shiftKey ||
+      !(event.target instanceof Element)
+    )
+      return;
+    const choice = event.target.closest<HTMLAnchorElement>('a');
+    if (!choice) return;
+    const address = new URL(choice.href);
+    if (
+      address.origin !== location.origin ||
+      address.pathname !== '/recherche/'
+    )
+      return;
+    const fragment = new URLSearchParams(address.hash.slice(1));
+    const question = fragment.get('q-local')?.trim();
+    if (
+      fragment.get('intention-locale') !== 'reponse' ||
+      !question ||
+      question.length > queryInput.maxLength
+    )
+      return;
+    event.preventDefault();
+    queryInput.value = question;
+    form.requestSubmit(answerButton);
+  });
 const context = searchContext();
 let visibleStep = '';
 let pendingScroll: { step: string; top: number } | undefined;
