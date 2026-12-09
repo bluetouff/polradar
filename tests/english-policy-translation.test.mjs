@@ -95,6 +95,41 @@ test('reviewed translations preserve the cap, eligibility and stated positions',
 test('English proposals keep the direction and scope of quantitative conditions', () => {
   const cases = [
     [
+      'retailleau-nov29-plafonner-ecart-pension-transition-reforme-retraites',
+      2,
+      /3% in either direction in 2028, 6% in 2029 and 12% in 2030/,
+    ],
+    [
+      'retailleau-rassembler-les-aides-non-contributives-sur-un-compte-individuel',
+      2,
+      /70% of the take-home minimum wage per adult.*Retirement pensions and unemployment benefits would also be left out/,
+    ],
+    [
+      'retailleau-instaurer-un-revenu-familial-de-240-euros-par-mois-et-par-enfant-mineur',
+      2,
+      /legal residence in France and at least five years of employment or self-employment/,
+    ],
+    [
+      'tondelier-livret-exonerations-cotisations-relever-bas-salaires',
+      2,
+      /raise the pay of workers earning less than €2,000 a month after deductions/,
+    ],
+    [
+      'tondelier-livret-conge-accueil-enfant-16-semaines',
+      2,
+      /100% of base monthly salary.*three months per parent, paid at 80% of income/,
+    ],
+    [
+      'pic-plafonner-saisies-bancaires',
+      2,
+      /balance on the day of the first seizure.*except for maintenance debts.*1% of the amount seized/,
+    ],
+    [
+      'retailleau-conditionner-commande-huit-epr2-avancement',
+      1,
+      /eight more EPR2 reactors if work on the first six is on track/,
+    ],
+    [
       'lisnard-economies-premiere-annee-regime',
       1,
       /€80 billion in the first year and by €200 billion a year/,
