@@ -7752,9 +7752,9 @@
     "parentId": "kazib-travail",
     "candidate": "kazib",
     "theme": "travail",
-    "revision": 2,
+    "revision": 3,
     "title": "Porter le SMIC à 2 000 € net",
-    "description": "Porter le salaire minimum mensuel à 2 000 € net. Anasse Kazib a précisé le montant en net dans une intervention publiée le 26 octobre.",
+    "description": "Anasse Kazib revendique un salaire minimum de 2 000 € nets par mois. Il précise ce montant dans son intervention publiée le 6 novembre 2026.",
     "beneficiaries": null,
     "timing": null,
     "financing": null,
@@ -7781,7 +7781,7 @@
     ],
     "scope": "campagne",
     "edition": "Campagne présidentielle 2027",
-    "checked": "2026-11-19"
+    "checked": "2026-12-09"
   },
   {
     "id": "kazib-travail-statuts",
@@ -14310,11 +14310,11 @@
     "parentId": "mlekuz-institutions",
     "candidate": "mlekuz",
     "theme": "institutions",
-    "revision": 1,
-    "title": "Soumettre la nouvelle Constitution à référendum fin 2028",
-    "description": "Organiser une campagne puis un vote sur le texte. Trajectoire annonce le départ de la présidence à l’issue du processus, quel que soit le résultat.",
+    "revision": 2,
+    "title": "Envisager un premier référendum sur la nouvelle Constitution en décembre 2028",
+    "description": "Le livre blanc situe un premier référendum en décembre 2028 à titre indicatif, après une campagne. En cas de rejet, il prévoit jusqu’à deux nouveaux votes sur des textes remaniés. Dans sa présentation publique, Trajectoire annonce qu’elle quitterait la présidence à l’issue du processus, quel qu’en soit le résultat.",
     "beneficiaries": null,
-    "timing": "Référendum envisagé en décembre 2028.",
+    "timing": "Premier référendum envisagé en décembre 2028, selon un calendrier indicatif.",
     "financing": null,
     "metrics": [],
     "amounts": [],
@@ -14322,11 +14322,15 @@
       {
         "sourceId": "mlekuz-programme-2027",
         "locator": "Calendrier, étapes 7 à 11"
+      },
+      {
+        "sourceId": "mlekuz-programme-detaille",
+        "locator": "Pages 6–7, calendrier indicatif, et page 22, procédure en cas de rejet."
       }
     ],
     "scope": "campagne",
     "edition": "Trajectoire, calendrier du processus constituant",
-    "checked": "2026-11-19"
+    "checked": "2026-12-09"
   },
   {
     "id": "mlekuz-institutions-gouvernement-transition",

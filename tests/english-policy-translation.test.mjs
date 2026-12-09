@@ -102,8 +102,43 @@ test('the French teacher pay proposal states the cumulative figure as a cap', ()
   );
 });
 
+test('French source corrections preserve the current measure and its documentary context', () => {
+  const kazib = measures.find(({ id }) => id === 'kazib-travail-smic');
+  const referendum = measures.find(({ id }) => id === 'mlekuz-institutions-referendum-final');
+
+  assert.match(kazib.description, /2 000 € nets par mois.*6 novembre 2026/);
+  assert.match(referendum.timing, /décembre 2028.*calendrier indicatif/);
+  assert.match(referendum.description, /En cas de rejet.*jusqu’à deux nouveaux votes/);
+  assert.ok(referendum.sourceRefs.some(({ sourceId }) => sourceId === 'mlekuz-programme-detaille'));
+});
+
 test('English proposals keep the direction and scope of quantitative conditions', () => {
   const cases = [
+    [
+      'attal-u2p-etudier-plafond-taux-reduit-is-petites-entreprises',
+      2,
+      /15% rate.*€100,000 as an example.*still being examined and costed/,
+    ],
+    [
+      'lepen-cotisations-supplementaires-temps-partiel-sous-mi-temps',
+      2,
+      /higher employer contributions for jobs offering less than half-time hours.*involuntary part-time work/,
+    ],
+    [
+      'retailleau-creer-quarante-mille-places-prison',
+      2,
+      /40,000 additional prison places.*interviewer asks.*within five years.*no explicit deadline/,
+    ],
+    [
+      'roussel-franceinfo-financer-rachat-energeticiens-obligations-livret-a',
+      2,
+      /over 20 years.*market price.*discounted price.*government bonds.*Livret A savings rate/,
+    ],
+    [
+      'mlekuz-institutions-referendum-final',
+      2,
+      /first referendum for December 2028.*If voters reject the text.*up to two further votes/,
+    ],
     [
       'philippe-ffb-defiscaliser-transformation-bureaux-trois-ans',
       2,
