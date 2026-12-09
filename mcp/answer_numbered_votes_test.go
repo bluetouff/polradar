@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/json"
 	"net/http"
+	"strings"
 	"testing"
 	"time"
 )
@@ -96,8 +97,8 @@ func TestPublishedNumberedVoteAnswers(t *testing.T) {
 		{"date incompatible", "Combien de voix contre au scrutin numéro 9202 du 30 octobre ?", "sans-resultat", "aucune_correspondance", ""},
 		{"date invalide", "Combien de voix contre au scrutin 9202 du 31 novembre 2026 ?", "ambigu", "date_scrutin_invalide", ""},
 		{"institution incompatible", "Combien de voix contre au scrutin 9202 au Sénat ?", "sans-resultat", "aucune_correspondance", ""},
-		{"sujet incompatible", "Combien de voix contre au scrutin 8419 sur la stratégie nationale de lutte contre l’antisémitisme ?", "sans-resultat", "aucune_correspondance", ""},
-		{"date exacte et sujet incompatible", "Combien de voix contre au scrutin 8419 du 20 juillet 2026 sur la stratégie nationale de lutte contre l’antisémitisme ?", "sans-resultat", "aucune_correspondance", ""},
+		{"numéro réutilisé et sujet incompatible", "Combien de voix pour au scrutin numéro 1 sur la gravité quantique ?", "sans-resultat", "aucune_correspondance", ""},
+		{"issue et sujet incompatible", "Quel est le résultat du scrutin 8419 sur la stratégie nationale de lutte contre l’antisémitisme ?", "sans-resultat", "aucune_correspondance", ""},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			out := answerThroughTransports(t, h, tc.question, c.commit)
@@ -111,6 +112,41 @@ func TestPublishedNumberedVoteAnswers(t *testing.T) {
 			expectComparisonFields(t, out.Data, expected)
 			if tc.state == "sans-resultat" && !out.Empty {
 				t.Fatal("le scrutin ne respecte pas le périmètre demandé")
+			}
+		})
+	}
+	for _, tc := range []struct{ name, question, number, title, count string }{
+		{"objet incompatible", "Combien de voix contre au scrutin 8419 sur la stratégie nationale de lutte contre l’antisémitisme ?", "8419", "maladies cardio-neuro-vasculaires", "0"},
+		{"date exacte et objet incompatible", "Combien de voix contre au scrutin 8419 du 20 juillet 2026 sur la stratégie nationale de lutte contre l’antisémitisme ?", "8419", "maladies cardio-neuro-vasculaires", "0"},
+		{"autre scrutin et valeur non nulle", "Le 20 juillet 2026 à l’Assemblée, combien de députés ont voté contre la souveraineté agricole au scrutin n°8420 ?", "8420", "montagne vivante et souveraine", "198"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			out := answerThroughTransports(t, h, tc.question, c.commit)
+			id := "VTANR5L17V" + tc.number
+			url := "https://www.assemblee-nationale.fr/dyn/17/scrutins/" + tc.number
+			expectComparisonFields(t, out.Data, map[string]any{
+				"/etat":                                 "documente",
+				"/motif":                                "sujet_scrutin_incompatible",
+				"/couverture/total":                     float64(1),
+				"/resultats/0/id":                       id,
+				"/resultats/0/chiffres/0/libelle":       "Voix contre",
+				"/resultats/0/chiffres/0/valeurCitable": tc.count,
+				"/resultats/0/chiffres/0/sourceId":      id,
+				"/resultats/0/chiffres/0/urlSource":     url,
+			})
+			for path, want := range map[string]string{
+				"/explication":                      "L’intitulé officiel diffère",
+				"/resultats/0/titre":                tc.title,
+				"/resultats/0/chiffres/0/condition": "Uniquement pour le scrutin n°" + tc.number,
+			} {
+				value, _ := answerAt(out.Data, path)
+				text, _ := value.(string)
+				if !strings.Contains(text, want) {
+					t.Errorf("%s : %q doit contenir %q", path, text, want)
+				}
+			}
+			if out.Empty {
+				t.Fatal("le décompte du scrutin est documenté")
 			}
 		})
 	}

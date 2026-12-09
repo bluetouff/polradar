@@ -221,10 +221,8 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 		}
 	}
 	total := 0
-	namedVoteMissing := false
-	delegationMissing := false
-	summaryMissing := false
-	var otherSubjects []answerLink
+	selected := make([]*actRow, 0, answerLimit)
+	var otherSubjects []*actRow
 	for i := range index.Actes {
 		r := &index.Actes[i]
 		if ballot != "" && r.ID != ballot || num != "" && !strings.HasSuffix(r.ID, "V"+num) ||
@@ -233,9 +231,7 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 		}
 		if !matchAct(r, a, terms) {
 			if num != "" && len(terms) > 0 && len(people) == 0 && len(otherSubjects) < 2 && matchAct(r, a, nil) {
-				if href := answerDocumentURL(r.Source); href != "" {
-					otherSubjects = append(otherSubjects, answerLink{r.Titre, href})
-				}
+				otherSubjects = append(otherSubjects, r)
 			}
 			continue
 		}
@@ -252,9 +248,24 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 			continue
 		}
 		total++
-		if len(result.Results) >= answerLimit {
-			continue
+		if len(selected) < answerLimit {
+			selected = append(selected, r)
 		}
+	}
+
+	// An unambiguous numbered reference can establish its own tally even when
+	// the question misidentifies the subject. Keep the scope on each fact.
+	condition := ""
+	if total == 0 && len(otherSubjects) == 1 && len(totals) > 0 && !wantsDecision && !asksNominal &&
+		answerDocumentURL(otherSubjects[0].Source) != "" {
+		selected = append(selected, otherSubjects[0])
+		total = 1
+		condition = "Uniquement pour le scrutin n°" + num + ", dont l’objet officiel diffère du sujet indiqué."
+	}
+	namedVoteMissing := false
+	delegationMissing := false
+	summaryMissing := false
+	for _, r := range selected {
 		item := newAnswerItem(r.ID, r.Titre, result.Coverage.URL)
 		labels := map[string]string{"assemblee": "Assemblée nationale", "senat": "Sénat", "parlement-europeen": "Parlement européen"}
 		item.Author, item.Date, item.Status, item.Kind = labels[r.Institution], r.Date, "scrutin", "scrutin"
@@ -266,7 +277,7 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 			}
 			for _, field := range totals {
 				if count := summary.counts[field.key]; count != nil && *count >= 0 {
-					item.Facts = append(item.Facts, answerFact{Label: field.label, Value: strconv.Itoa(*count), Period: r.Date, SourceID: summary.sourceID})
+					item.Facts = append(item.Facts, answerFact{Label: field.label, Value: strconv.Itoa(*count), Period: r.Date, SourceID: summary.sourceID, Condition: condition})
 				} else {
 					summaryMissing = true
 				}
@@ -326,9 +337,20 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 	}
 	result.finish(total, "Les résultats donnent l’objet du scrutin et son lien officiel.")
 	switch {
+	case condition != "":
+		state := "documente"
+		message := "L’intitulé officiel diffère du sujet de la question. Les chiffres se rapportent au scrutin n°" + num + " présenté dans le résultat."
+		if summaryMissing {
+			state = "partiel"
+			message += " Certains totaux demandés sont indisponibles dans le registre."
+		}
+		result.describe(state, "sujet_scrutin_incompatible", message)
 	case total == 0 && len(otherSubjects) == 1:
-		result.Explanation = "Le registre associe ce numéro à « " + otherSubjects[0].Label + " ». Vérifiez l’intitulé du texte recherché."
-		result.Links = append(result.Links, otherSubjects[0])
+		r := otherSubjects[0]
+		if href := answerDocumentURL(r.Source); href != "" {
+			result.Explanation = "Le registre associe ce numéro à « " + r.Titre + " ». Vérifiez l’intitulé du texte recherché."
+			result.Links = append(result.Links, answerLink{r.Titre, href})
+		}
 	case num != "" && total > 1:
 		result.describe("ambigu", "numero_reutilise", "Plusieurs scrutins portent ce numéro. Indiquez la législature avec la date ou la référence officielle.")
 	case (datedTotals || datedNominal) && total > 1:
