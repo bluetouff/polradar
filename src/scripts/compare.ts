@@ -9,8 +9,9 @@ import {
   download,
 } from './ui';
 import { comparableMetricGroups } from '../lib/comparable-metrics.mjs';
+import { shareLinks } from '../lib/sharing.mjs';
 import { saveView } from './saved-views';
-import { initializeCandidateSearch } from './compare-candidate-search';
+import { initializeComparePicker } from './compare-picker';
 import { bindComparisonTabs, revealComparisonTab } from './comparison-tabs';
 import { attributionLabel } from '../lib/attribution.mjs';
 import {
@@ -115,11 +116,24 @@ const form = document.querySelector<HTMLFormElement>('#compare-form')!,
   exportButton =
     document.querySelector<HTMLButtonElement>('#comparison-export')!,
   saveButton = document.querySelector<HTMLButtonElement>('#comparison-save')!,
+  shareFallback = document.querySelector<HTMLLabelElement>(
+    '#comparison-share-fallback',
+  )!,
+  shareFallbackInput = shareFallback.querySelector('input')!,
   selects = Array.from(
     form.querySelectorAll<HTMLSelectElement>('.compare-person select'),
   );
 function start() {
-  initializeCandidateSearch(selects);
+  initializeComparePicker(question, selects);
+  const shareUrl = new URL(
+    document.querySelector<HTMLLinkElement>('link[rel="canonical"]')!.href,
+  );
+  const socialLinks = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>(
+      '.page-share [data-share-platform]',
+    ),
+    (link) => ({ link, original: link.href }),
+  );
   const valid = new Set(
     Array.from(selects[0].options, (option) => option.value).filter(Boolean),
   );
@@ -137,7 +151,6 @@ function start() {
     )!,
   }));
   let count = 2;
-  let useFragment = true;
   const narrowScreen = matchMedia('screen and (max-width: 650px)');
   let activeCandidate = '';
   let resultPanels: {
@@ -210,7 +223,6 @@ function start() {
   function restore() {
     const params = new URLSearchParams(location.search);
     const carried = location.hash.startsWith(selectionFragment);
-    useFragment = carried || !params.has('c');
     let openResults = false;
     if (carried) {
       const retained = new URLSearchParams(
@@ -342,9 +354,18 @@ function start() {
     questionCoverage.hidden = true;
     questionCoverage.textContent = '';
     if (subject) query.set('question', subject.value);
-    const address = useFragment
-      ? location.pathname + (query.size ? selectionFragment + query : '')
-      : location.pathname + (query.size ? '?' + query : '') + location.hash;
+    const fragment = query.size ? selectionFragment + query : '';
+    const address = location.pathname + fragment;
+    shareUrl.hash = fragment;
+    shareFallback.hidden = true;
+    const targets = fragment
+      ? shareLinks(heading.textContent, shareUrl, true)
+      : [];
+    for (const { link, original } of socialLinks) {
+      link.href =
+        targets.find(({ id }) => id === link.dataset.sharePlatform)?.href ??
+        original;
+    }
     if (save === 'replace') history.replaceState(null, '', address);
     if (
       save === 'push' &&
@@ -766,15 +787,18 @@ function start() {
   document
     .querySelector('#comparison-share')!
     .addEventListener('click', async () => {
+      const url = shareUrl.href;
       try {
-        const shared = new URL(location.pathname, location.origin);
-        if (!savedView) return;
-        shared.hash = selectionFragment + savedView.parameters;
-        await navigator.clipboard.writeText(shared.href);
-        feedback.textContent = 'Lien de comparaison copié.';
+        await navigator.clipboard.writeText(url);
+        if (url === shareUrl.href)
+          feedback.textContent = 'Lien de comparaison copié.';
       } catch {
-        feedback.textContent =
-          'Copiez l’adresse pour partager cette comparaison.';
+        if (url !== shareUrl.href) return;
+        shareFallback.hidden = false;
+        shareFallbackInput.value = url;
+        shareFallbackInput.focus();
+        shareFallbackInput.select();
+        feedback.textContent = 'Copiez le lien de comparaison affiché.';
       }
     });
   document

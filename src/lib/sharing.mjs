@@ -2,13 +2,18 @@ const segmenter = new Intl.Segmenter('fr', { granularity: 'grapheme' });
 const graphemes = (value) =>
   [...segmenter.segment(value)].map((s) => s.segment);
 
-/** Static intent links. No SDK, request, cookie, or visitor state is involved. */
-export function shareLinks(title, canonical) {
+/** Intent links. No SDK, request, cookie, or visitor state is involved. */
+export function shareLinks(title, canonical, preserveComparison = false) {
   const page = new URL(String(canonical));
   if (page.origin !== 'https://polradar.fr' || page.username || page.password)
     throw new Error('Adresse de partage hors de Polradar');
   page.search = '';
-  page.hash = '';
+  if (
+    !preserveComparison ||
+    page.pathname !== '/comparer/' ||
+    !page.hash.startsWith('#comparaison?')
+  )
+    page.hash = '';
   const url = page.href;
   const clean = String(title)
     .replace(/[\u0000-\u001f\u007f]/g, ' ')

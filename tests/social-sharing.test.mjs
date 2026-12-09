@@ -44,6 +44,33 @@ test('les titres sont encodés et ne peuvent injecter d’en-tête mail', () => 
     'Économie & salaires Bcc: ex@example.org',
   );
 });
+test('seul le comparateur peut choisir de transmettre son fragment de comparaison', () => {
+  const fragment =
+    '#comparaison?c=melenchon%2Cphilippe&question=retraites-conditions-depart';
+  const base = 'https://polradar.fr/comparer/';
+  const links = shareLinks(
+    'Retraites',
+    base + '?utm_source=sans-effet' + fragment,
+    true,
+  );
+  for (const link of links) {
+    const intent = new URL(link.href);
+    assert.ok(
+      [...intent.searchParams.values()].some((value) =>
+        value.endsWith(base + fragment),
+      ),
+    );
+    assert.ok(!intent.href.includes('sans-effet'));
+  }
+  const unrelated = shareLinks(
+    'Retraites',
+    'https://polradar.fr/questions/' + fragment,
+    true,
+  );
+  assert.ok(unrelated.every(({ href }) => !href.includes('melenchon')));
+  const anchor = shareLinks('Retraites', base + '#comparaison-melenchon', true);
+  assert.ok(anchor.every(({ href }) => !href.includes('melenchon')));
+});
 test('le texte Bluesky tient en 300 graphèmes et les adresses non canoniques sont refusées', () => {
   const long = '👨‍👩‍👧‍👦 e\u0301'.repeat(150);
   const text = new URL(

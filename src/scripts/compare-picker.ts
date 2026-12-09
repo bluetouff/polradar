@@ -40,41 +40,62 @@ function nameScore(query: string[], name: string) {
   );
 }
 
-export function initializeCandidateSearch(selects: HTMLSelectElement[]) {
-  const dialog = document.querySelector<HTMLDialogElement>(
-    '#compare-candidate-dialog',
-  )!;
+function matchingQuestions(query: string[], options: HTMLOptionElement[]) {
+  return options.filter((option) => {
+    const theme = option.closest('optgroup')?.label;
+    const text = words(
+      [option.text, option.value, theme, option.dataset.search].join(' '),
+    );
+    return query.every((word) => text.some((term) => term.startsWith(word)));
+  });
+}
+
+export function initializeComparePicker(
+  question: HTMLSelectElement,
+  candidates: HTMLSelectElement[],
+) {
+  const dialog = document.querySelector<HTMLDialogElement>('#compare-picker')!;
   if (typeof dialog.showModal !== 'function') return;
   const input = dialog.querySelector<HTMLInputElement>(
-    '#compare-candidate-search',
+    '#compare-picker-search',
   )!;
-  const title = dialog.querySelector<HTMLElement>(
-    '#compare-candidate-dialog-title',
-  )!;
-  const count = dialog.querySelector<HTMLElement>('#compare-candidate-count')!;
+  const label = dialog.querySelector('label')!;
+  const title = dialog.querySelector<HTMLElement>('#compare-picker-title')!;
+  const count = dialog.querySelector<HTMLElement>('#compare-picker-count')!;
   const results = dialog.querySelector<HTMLUListElement>(
-    '#compare-candidate-results',
+    '#compare-picker-results',
   )!;
+  const questionResultsLimit = 24;
   let activeSelect: HTMLSelectElement | undefined;
   let returnFocus: HTMLElement | undefined;
 
   function renderResults() {
     if (!activeSelect) return;
     const select = activeSelect;
+    const searchingQuestions = select === question;
     const query = words(input.value.slice(0, input.maxLength));
-    const matches = Array.from(select.options)
-      .filter((option) => option.value && !option.disabled)
-      .map((option) => ({
-        option,
-        score: nameScore(query, option.dataset.name ?? option.text),
-      }))
-      .filter(({ score }) => Number.isFinite(score))
-      .sort((a, b) => a.score - b.score);
+    const options = Array.from(select.options).filter(
+      (option) => option.value && !option.disabled,
+    );
+    const matches = searchingQuestions
+      ? matchingQuestions(query, options)
+      : options
+          .map((option) => ({
+            option,
+            score: nameScore(query, option.dataset.name ?? option.text),
+          }))
+          .filter(({ score }) => Number.isFinite(score))
+          .sort((a, b) => a.score - b.score)
+          .map(({ option }) => option);
+    const visible = searchingQuestions
+      ? matches.slice(0, questionResultsLimit)
+      : matches;
 
-    const rows = matches.map(({ option }) => {
+    const rows = visible.map((option) => {
       const item = el('li');
       const choice = el('button', option.label);
       choice.type = 'button';
+      if (option.selected) choice.setAttribute('aria-current', 'true');
       choice.addEventListener('click', () => {
         if (option.disabled) return;
         returnFocus = select;
@@ -87,9 +108,12 @@ export function initializeCandidateSearch(selects: HTMLSelectElement[]) {
     });
     results.replaceChildren(...rows);
     results.scrollTop = 0;
-    count.textContent = rows.length
-      ? `${rows.length} candidature${rows.length === 1 ? '' : 's'}`
-      : 'Aucune candidature trouvée';
+    const kind = searchingQuestions ? 'question' : 'candidature';
+    if (!matches.length) count.textContent = `Aucune ${kind} trouvée`;
+    else if (matches.length > visible.length)
+      count.textContent = `${visible.length} questions affichées sur ${matches.length}. Affinez la recherche.`;
+    else
+      count.textContent = `${matches.length} ${kind}${matches.length === 1 ? '' : 's'}`;
   }
 
   input.addEventListener('input', renderResults);
@@ -112,18 +136,38 @@ export function initializeCandidateSearch(selects: HTMLSelectElement[]) {
     returnFocus = undefined;
   });
 
-  selects.forEach((select, index) => {
-    const trigger = select.parentElement!.querySelector<HTMLButtonElement>(
-      '.compare-person-search',
-    )!;
+  function bind(
+    select: HTMLSelectElement,
+    trigger: HTMLButtonElement,
+    heading: string,
+    inputLabel: string,
+  ) {
     trigger.addEventListener('click', () => {
       activeSelect = select;
       returnFocus = trigger;
-      title.textContent = `Chercher la candidature ${index + 1}`;
+      title.textContent = heading;
+      label.textContent = inputLabel;
       input.value = '';
       renderResults();
       dialog.showModal();
     });
     trigger.hidden = false;
+  }
+
+  bind(
+    question,
+    document.querySelector<HTMLButtonElement>('#compare-question-search')!,
+    'Filtrer les questions',
+    'Mot-clé ou thème',
+  );
+  candidates.forEach((select, index) => {
+    bind(
+      select,
+      select.parentElement!.querySelector<HTMLButtonElement>(
+        '[data-candidate-search]',
+      )!,
+      `Chercher la candidature ${index + 1}`,
+      'Prénom ou nom',
+    );
   });
 }
