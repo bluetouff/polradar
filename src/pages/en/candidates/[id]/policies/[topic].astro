@@ -1,0 +1,75 @@
+---
+import Base from '../../../../../layouts/Base.astro';
+import EnglishPolicy from '../../../../../components/EnglishPolicy.astro';
+import type { Candidate } from '../../../../../lib/data';
+import {
+  englishCandidatePath,
+  englishComparisonUrl,
+  englishPolicyGroups,
+  englishPolicyList,
+  type EnglishTopic,
+} from '../../../../../lib/english';
+import '../../../../../styles/english.css';
+
+export function getStaticPaths() {
+  return englishPolicyGroups().map(({ candidate, topic }) => ({
+    params: { id: candidate.id, topic: topic.slug },
+    props: { candidate, topic },
+  }));
+}
+
+interface Props {
+  candidate: Candidate;
+  topic: EnglishTopic;
+}
+const { candidate, topic } = Astro.props;
+const records = englishPolicyList(candidate.id, topic.id);
+const title = candidate.name + ' · ' + topic.label;
+---
+
+<Base
+  language="en"
+  frenchPath={'/candidats/' + candidate.id + '/#mesures-du-profil'}
+  title={title}
+  description={
+    'Current policies and original sources for ' +
+    candidate.name +
+    ' on ' +
+    topic.label.toLowerCase() +
+    '.'
+  }
+  mainClass="en-shell"
+>
+  <nav aria-label="Breadcrumb">
+    <a href={englishCandidatePath(candidate.id)}>{candidate.name}</a>
+  </nav>
+  <header class="en-heading">
+    <h1>{title}</h1>
+    <p>
+      {records.length} {records.length === 1 ? 'record' : 'records'}
+    </p>
+    <div>
+      <a
+        class="en-action"
+        href={englishComparisonUrl(candidate.id, topic.slug)}
+      >
+        Compare on this topic
+      </a>
+    </div>
+  </header>
+  <div class="en-stack en-policy-list">
+    {records.map((item) => (
+      <EnglishPolicy item={item} />
+    ))}
+  </div>
+</Base>
+
+<style>
+  .en-policy-list :global(.en-policy) {
+    padding: var(--en-pad);
+    border: 1px solid var(--en-rule);
+    border-radius: var(--en-radius);
+    background: var(--sheet);
+    min-width: 0;
+  }
+</style>

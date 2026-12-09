@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import translations from '../data/english-v1.json';
+import policyTranslations from '../data/english-policy-translations.json';
 import {
   candidates,
   measures,
@@ -102,6 +103,7 @@ const referenceKey = ({ sourceId, locator, fragment }: Reference) => [
 
 const biography = new Map(Object.entries(translations.biography));
 const policies = new Map(Object.entries(translations.policies));
+const machinePolicies = new Map(Object.entries(policyTranslations));
 const policyOrder = new Map(
   [...policies.keys()].map((id, index) => [id, index]),
 );
@@ -126,23 +128,23 @@ export function englishBackground(candidate: Candidate) {
 }
 
 function englishPolicy(measure: Measure) {
-  const translation = policies.get(measure.id);
-  // A revised claim or reference must be translated again before it appears in English.
-  const current =
-    translation?.from ===
-    fingerprint([
-      measure.revision,
-      measure.scope,
-      measure.title,
-      measure.description,
-      measure.sourceRefs.map(referenceKey),
-    ])
-      ? translation
-      : undefined;
+  // Keep the translation tied to the exact claim and its references.
+  const key = fingerprint([
+    measure.revision,
+    measure.scope,
+    measure.title,
+    measure.description,
+    measure.sourceRefs.map(referenceKey),
+  ]);
+  const curated = policies.get(measure.id);
+  const automatic = machinePolicies.get(measure.id);
+  const editorial = curated?.from === key ? curated : undefined;
+  const machine = !editorial && automatic?.[0] === key ? automatic : undefined;
   return {
-    title: current?.title ?? measure.title,
-    summary: current?.summary ?? measure.description,
-    lang: current ? 'en' : 'fr',
+    title: editorial?.title ?? machine?.[1] ?? measure.title,
+    summary: editorial?.summary ?? machine?.[2] ?? measure.description,
+    lang: editorial || machine ? 'en' : 'fr',
+    machineTranslated: Boolean(machine),
     scope: englishScope[measure.scope as keyof typeof englishScope],
     href: '/mesures/' + measure.id + '/',
     checked: englishDate(measure.checked),
@@ -157,24 +159,32 @@ const preferredOrder = (a: Measure, b: Measure) =>
   b.checked.localeCompare(a.checked) ||
   a.id.localeCompare(b.id);
 
-export function englishPolicySelection(
-  candidate: string,
-  topic: string,
-  includeOriginal = false,
-) {
-  const rows = (currentMeasures.get(candidate) ?? []).filter(
-    ({ theme }) => theme === topic,
+function policiesFor(candidate: string, topic: string) {
+  return (currentMeasures.get(candidate) ?? [])
+    .filter(({ theme }) => theme === topic)
+    .sort(preferredOrder);
+}
+
+export const englishPolicyPath = (candidate: string, topic: string) =>
+  englishCandidatePath(candidate) + 'policies/' + topic + '/';
+
+export function englishPolicyGroups() {
+  return englishCandidates.flatMap((candidate) =>
+    englishTopics
+      .filter(({ id }) =>
+        currentMeasures.get(candidate.id)?.some(({ theme }) => theme === id),
+      )
+      .map((topic) => ({ candidate, topic })),
   );
-  const excerpts = rows
-    .filter(({ id }) => policies.has(id))
-    .sort(preferredOrder)
-    .map(englishPolicy)
-    .filter(({ lang }) => lang === 'en')
-    .slice(0, 2);
-  if (includeOriginal && rows.length && !excerpts.length) {
-    excerpts.push(englishPolicy([...rows].sort(preferredOrder)[0]));
-  }
-  return { count: rows.length, excerpts };
+}
+
+export function englishPolicySelection(candidate: string, topic: string) {
+  const rows = policiesFor(candidate, topic);
+  return { count: rows.length, excerpts: rows.slice(0, 2).map(englishPolicy) };
+}
+
+export function englishPolicyList(candidate: string, topic: string) {
+  return policiesFor(candidate, topic).map(englishPolicy);
 }
 
 export const comparisonDefaults = {

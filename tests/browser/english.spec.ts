@@ -210,3 +210,50 @@ for (const viewport of [
     },
   );
 }
+
+test('all topic records remain accessible beyond the first two at 320 pixels', async ({
+  page,
+  request,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  const path = '/en/candidates/philippe/policies/europe/';
+  const response = await request.get('/en/compare/europe/philippe.json');
+  expect(response.ok()).toBe(true);
+  const records = (await response.json()) as {
+    title: string;
+    href: string;
+    sources: { url: string }[];
+  }[];
+  expect(records.length).toBeGreaterThan(2);
+
+  await page.goto('/en/candidates/philippe/');
+  await page
+    .locator('a[href="' + path + '"]')
+    .first()
+    .click();
+  await expect(page.locator('main article.en-policy')).toHaveCount(
+    records.length,
+  );
+  const third = page.locator('main article.en-policy').nth(2);
+  await expect(third.locator('h3')).toHaveText(records[2].title);
+  await third.getByText('Original sources', { exact: true }).click();
+  await expect(third.locator('details a').first()).toHaveAttribute(
+    'href',
+    records[2].sources[0].url,
+  );
+  await fits(page);
+
+  await page.goto('/en/compare/');
+  const panel = page.getByRole('tabpanel', { name: 'Édouard Philippe' });
+  await expect(panel.locator('article')).toHaveCount(2);
+  await panel.getByRole('link', { name: 'Show more policies' }).click();
+  await expect(panel.locator('article')).toHaveCount(
+    Math.min(records.length, 14),
+  );
+  await expect(panel.locator('article h3').nth(2)).toHaveText(records[2].title);
+  await page.getByRole('tab', { name: 'Jean-Luc Mélenchon' }).click();
+  await expect(
+    page.getByRole('tabpanel', { name: 'Jean-Luc Mélenchon' }),
+  ).toBeVisible();
+  await fits(page);
+});

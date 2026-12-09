@@ -11,6 +11,7 @@ import {
   englishCandidates,
   englishComparisonUrl,
   englishDate,
+  englishPolicyPath,
   englishPolicySelection,
   englishSource,
   englishStatus,
@@ -40,7 +41,7 @@ const coverage = englishTopics
     ...englishPolicySelection(candidate.id, topic.id),
   }))
   .filter(({ count }) => count > 0);
-const firstTranslated = coverage.find(({ excerpts }) => excerpts.length)?.id;
+const firstTopic = coverage.find(({ excerpts }) => excerpts.length)?.id;
 ---
 
 <Base
@@ -125,21 +126,29 @@ const firstTranslated = coverage.find(({ excerpts }) => excerpts.length)?.id;
   <section class="en-panel en-stack" aria-labelledby="topics">
     <h2 id="topics">Policy record by topic</h2>
     <p class="en-lede">
-      The English edition summarises selected records. Counts cover the
-      documented policies and positions in the French corpus.
+      Browse current policies and positions by topic. Each record links to its
+      original sources.
     </p>
     {coverage.length ? (
       <ul class="en-list en-topics" role="list">
         {coverage.map(({ id, slug, label, count, excerpts }) => (
           <li>
             {excerpts.length ? (
-              <details open={id === firstTranslated}>
+              <details open={id === firstTopic}>
                 <summary>
                   {label} <span class="en-chip">{count}</span>
                 </summary>
                 {excerpts.map((item) => (
                   <EnglishPolicy item={item} />
                 ))}
+                {count > excerpts.length && (
+                  <a
+                    class="en-action"
+                    href={englishPolicyPath(candidate.id, slug)}
+                  >
+                    All {count} records
+                  </a>
+                )}
                 <a
                   class="en-action"
                   href={englishComparisonUrl(candidate.id, slug)}
