@@ -12,6 +12,7 @@ const { item } = Astro.props;
   <p class="en-chips">
     <span class="en-chip">{item.scope}</span>
     {item.lang === 'fr' && <span class="en-note">French excerpt</span>}
+    {item.machineTranslated && <span class="en-note">Machine translation</span>}
   </p>
   <h3 lang={item.lang}>{item.title}</h3>
   <p lang={item.lang}>{item.summary}</p>

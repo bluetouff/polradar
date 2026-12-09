@@ -18,7 +18,7 @@ export const GET: APIRoute<{ topic: EnglishTopic }> = ({
   const rows = Object.fromEntries(
     englishCandidates.map(({ id }) => [
       id,
-      englishPolicySelection(id, topic.id, true),
+      englishPolicySelection(id, topic.id),
     ]),
   );
   return Response.json(rows);

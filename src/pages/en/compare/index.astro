@@ -5,6 +5,7 @@ import {
   comparisonDefaults,
   englishCandidatePath,
   englishCandidates,
+  englishPolicyPath,
   englishPolicySelection,
   englishTopics,
 } from '../../../lib/english';
@@ -17,7 +18,7 @@ const topic = englishTopics.find(
 const defaults = [comparisonDefaults.left, comparisonDefaults.right].map(
   (id) => ({
     candidate: englishCandidates.find((candidate) => candidate.id === id)!,
-    ...englishPolicySelection(id, topic.id, true),
+    ...englishPolicySelection(id, topic.id),
   }),
 );
 ---
@@ -30,7 +31,9 @@ const defaults = [comparisonDefaults.left, comparisonDefaults.right].map(
 >
   <header class="en-heading">
     <h1>Compare candidates’ policies</h1>
-    <p>Choose two candidates and a topic. French excerpts are labelled.</p>
+    <p>
+      Choose two candidates and a topic to compare their documented policies.
+    </p>
   </header>
 
   <form
@@ -111,6 +114,20 @@ const defaults = [comparisonDefaults.left, comparisonDefaults.right].map(
               <EnglishPolicy item={item} />
             ))}
           </div>
+          <p
+            class="en-more"
+            data-compare-more
+            hidden={count <= excerpts.length}
+          >
+            <a
+              class="en-action"
+              href={englishPolicyPath(candidate.id, topic.slug)}
+              hidden={count <= excerpts.length}
+            >
+              Show more policies
+            </a>
+            <span class="en-note" role="status"></span>
+          </p>
           <p class="en-note">
             <a
               data-compare-original
@@ -137,6 +154,10 @@ const defaults = [comparisonDefaults.left, comparisonDefaults.right].map(
 </script>
 
 <style>
+  .en-more [role='status']:not(:empty) {
+    display: block;
+    margin-block-start: 0.3rem;
+  }
   .en-compare-form:not([hidden]) {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr)) auto;

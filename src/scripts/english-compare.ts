@@ -4,6 +4,12 @@ import { bindComparisonTabs } from './comparison-tabs';
 
 type Selection = { left: string; right: string; topic: string };
 type Records = { count: number; excerpts: EnglishPolicy[] };
+type More = {
+  path: string;
+  records?: EnglishPolicy[];
+  loading: boolean;
+};
+const policyPageSize = 12;
 
 const form = document.querySelector<HTMLFormElement>('[data-en-compare]')!;
 const left = form.querySelector<HTMLSelectElement>('[name="left"]')!;
@@ -31,6 +37,7 @@ const defaults: Selection = {
   topic: form.dataset.topic!,
 };
 const dataByTopic = new Map<string, Record<string, Records>>();
+const moreByPanel = new Map<HTMLElement, More>();
 let active = 0;
 let request: AbortController | undefined;
 
@@ -51,6 +58,8 @@ function renderPolicy(item: EnglishPolicy) {
   badges.append(element('span', item.scope, 'en-chip'));
   if (item.lang === 'fr')
     badges.append(element('span', 'French excerpt', 'en-note'));
+  else if (item.machineTranslated)
+    badges.append(element('span', 'Machine translation', 'en-note'));
   const title = element('h3', item.title);
   const summary = element('p', item.summary);
   title.lang = summary.lang = item.lang;
@@ -85,7 +94,66 @@ function renderPolicy(item: EnglishPolicy) {
   return article;
 }
 
-function renderPanel(index: number, id: string, records: Records) {
+function setMore(panel: HTMLElement, id: string, slug: string, count: number) {
+  const box = panel.querySelector<HTMLElement>('[data-compare-more]')!;
+  const link = box.querySelector('a')!;
+  link.href = '/en/candidates/' + id + '/policies/' + slug + '/';
+  box.querySelector<HTMLElement>('[role="status"]')!.textContent = '';
+  box.hidden =
+    count <= panel.querySelector('[data-compare-items]')!.children.length;
+  moreByPanel.set(panel, {
+    path: '/en/compare/' + slug + '/' + id + '.json',
+    loading: false,
+  });
+}
+
+async function appendPolicies(panel: HTMLElement) {
+  const current = moreByPanel.get(panel)!;
+  if (current.loading) return;
+  const box = panel.querySelector<HTMLElement>('[data-compare-more]')!;
+  const items = panel.querySelector<HTMLElement>('[data-compare-items]')!;
+  const status = box.querySelector<HTMLElement>('[role="status"]')!;
+  current.loading = true;
+  status.textContent = 'Loading policies…';
+  try {
+    if (!current.records) {
+      const response = await fetch(current.path);
+      if (!response.ok) throw new Error('Policies unavailable');
+      current.records = (await response.json()) as EnglishPolicy[];
+    }
+    if (moreByPanel.get(panel) !== current) return;
+    const start = items.children.length;
+    const cards = current.records
+      .slice(start, start + policyPageSize)
+      .map(renderPolicy);
+    items.append(...cards);
+    status.textContent = '';
+    box.hidden = items.children.length >= current.records.length;
+    const first = cards[0]?.querySelector('h3');
+    if (first) {
+      first.tabIndex = -1;
+      first.focus();
+    }
+  } catch {
+    if (moreByPanel.get(panel) === current) {
+      const fallback = element(
+        'a',
+        'View the full list on the candidate profile',
+      );
+      fallback.href = box.querySelector('a')!.href;
+      status.replaceChildren('Could not load policies. ', fallback);
+    }
+  } finally {
+    current.loading = false;
+  }
+}
+
+function renderPanel(
+  index: number,
+  id: string,
+  slug: string,
+  records: Records,
+) {
   const panel = panels[index];
   const name = candidateNames.get(id)!;
   const profile = panel.querySelector<HTMLAnchorElement>('h3 a')!;
@@ -103,6 +171,7 @@ function renderPanel(index: number, id: string, records: Records) {
   panel
     .querySelector<HTMLElement>('[data-compare-items]')!
     .replaceChildren(...records.excerpts.map(renderPolicy));
+  setMore(panel, id, slug, records.count);
   tabs[index].textContent = name;
 }
 
@@ -149,8 +218,8 @@ async function compare(selection: Selection, updateLocation: boolean) {
     if (signal.aborted) return;
     if (!data[selection.left] || !data[selection.right])
       throw new Error('Candidate unavailable');
-    renderPanel(0, selection.left, data[selection.left]);
-    renderPanel(1, selection.right, data[selection.right]);
+    renderPanel(0, selection.left, selection.topic, data[selection.left]);
+    renderPanel(1, selection.right, selection.topic, data[selection.right]);
     heading.textContent = label;
     active = 0;
     syncTabs();
@@ -195,6 +264,25 @@ bindComparisonTabs(tablist, (tab) => {
 });
 mobile.addEventListener('change', syncTabs);
 window.addEventListener('popstate', () => void compare(fromLocation(), false));
+for (const [index, panel] of panels.entries()) {
+  const box = panel.querySelector<HTMLElement>('[data-compare-more]')!;
+  const link = box.querySelector('a')!;
+  moreByPanel.set(panel, {
+    path:
+      '/en/compare/' +
+      defaults.topic +
+      '/' +
+      (index === 0 ? defaults.left : defaults.right) +
+      '.json',
+    loading: false,
+  });
+  link.addEventListener('click', (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+      return;
+    event.preventDefault();
+    void appendPolicies(panel);
+  });
+}
 form.hidden = false;
 syncTabs();
 const initial = fromLocation();
