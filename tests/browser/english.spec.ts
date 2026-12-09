@@ -4,6 +4,8 @@ import sharp from 'sharp';
 import candidates from '../../src/data/candidates.json' with { type: 'json' };
 
 async function fits(page: Page) {
+  await page.waitForLoadState();
+  await page.evaluate(() => document.fonts.ready);
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(page.viewportSize()!.width);

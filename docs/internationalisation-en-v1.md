@@ -2,6 +2,8 @@
 
 Le parcours commence dans `/en/search/`. La recherche envoie une question au service documentaire existant avec `language: "en"`. Une sélection partagée utilise le fragment de l’URL. Le service reçoit la question dans le corps du POST et renvoie la révision du site. Une révision figée différente de celle du service produit un HTTP 409.
 
+Le moteur reconnaît des formulations comme « pension reform », « retirement reforms in France » et « France’s pension reform » en mode réponse et dans le catalogue. Le lexique renvoie à la notion française correspondante, sans modifier les noms, identifiants et passages cités entre guillemets. Dans les réponses du catalogue, les traductions suivent l’identifiant public et la version de la fiche.
+
 ## Versions et traductions
 
 Les passages, auteurs, statuts, dates, identifiants et versions du résultat canonique restent accessibles dans `donnees.resultats`. Le service REST et `polradar_answer` renvoient le même objet `donnees.presentation` en anglais. Le premier niveau donne le titre, le contexte et les choix de périmètre. Chaque élément de `presentation.items` correspond au couple `id` et `versionId` d’un résultat ou d’une pièce complémentaire. Le dossier du droit en vigueur est identifié par son `id` et la révision du corpus. Les applications peuvent afficher une traduction marquée `editorial` ou `machine`, puis le dossier français lorsque la version demandée n’a pas de traduction.

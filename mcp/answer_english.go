@@ -14,6 +14,22 @@ func alias(pattern, text string) englishAlias {
 	return englishAlias{regexp.MustCompile(`(?i)\b` + pattern + `\b`), text}
 }
 
+// These phrases identify English queries that lack a question word, including
+// keywords entered in the catalogue.
+var englishTopicPhrases = []englishAlias{
+	alias("(?:France['’]s |French )?(?:pension|retirement)(?: system)? (?:reforms?|overhaul)(?: in France)?", "réforme des retraites"),
+	alias("(?:reforms?|changes) (?:to|of|in) (?:France['’]s |(?:the )?French |the )?(?:pension|retirement) system", "réforme des retraites"),
+	alias("cost of living|purchasing power", "pouvoir d’achat"),
+	alias("minimum wage", "SMIC"),
+	alias("unemployment (?:benefits?|insurance)", "assurance chômage"),
+	alias("inheritance tax(?:es)?", "droits de succession"),
+	alias("health ?care (?:reforms?|overhaul)", "réforme de la santé"),
+	alias("housing (?:shortage|crisis)", "crise du logement"),
+	alias("immigration policy", "politique d’immigration"),
+	alias("public spending", "dépenses publiques"),
+	alias("defen[cs]e spending", "dépenses de défense"),
+}
+
 // Match phrases before their component words. Keep names, identifiers and
 // text quoted by the caller intact; these can be exact documentary keys.
 var englishPhrases = []englishAlias{
@@ -73,6 +89,8 @@ var englishPhrases = []englishAlias{
 	alias(`of`, "de"),
 }
 
+var englishWhitespace = regexp.MustCompile("[\\s\\p{Zs}]+")
+
 var documentaryLiteral = regexp.MustCompile(`«[^»]+»|"[^"\n]+"|https?://[^\s]+|[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+`)
 
 var englishMonthDate = regexp.MustCompile(`(?i)\b(january|february|march|april|may|june|july|august|september|october|november|december) ([0-9]{1,2})(?:st|nd|rd|th)?,? ([0-9]{4})\b`)
@@ -86,10 +104,25 @@ var englishMonths = map[string]string{
 var englishQuestionStart = regexp.MustCompile(`(?i)^\s*(?:what (?:is|are|was|were|does|do|changed|retirement age)|who (?:is|are|will)|when (?:is|are|will)|how (?:many|much|did|does)|compare (?:the )?documents)\b`)
 
 func isEnglishQuestion(question string) bool {
-	return englishQuestionStart.MatchString(question)
+	if englishQuestionStart.MatchString(question) {
+		return true
+	}
+	for _, segment := range documentaryLiteral.Split(question, -1) {
+		segment = strings.Join(strings.Fields(segment), " ")
+		for _, phrase := range englishTopicPhrases {
+			if phrase.pattern.MatchString(segment) {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 func replaceEnglishPhrases(text string) string {
+	text = englishWhitespace.ReplaceAllString(text, " ")
+	for _, phrase := range englishTopicPhrases {
+		text = phrase.pattern.ReplaceAllString(text, phrase.text)
+	}
 	text = englishMonthDate.ReplaceAllStringFunc(text, func(date string) string {
 		m := englishMonthDate.FindStringSubmatch(date)
 		return m[2] + " " + englishMonths[strings.ToLower(m[1])] + " " + m[3]
