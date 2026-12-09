@@ -1,0 +1,119 @@
+---
+import BrandLogo from './BrandLogo.astro';
+import { englishNavigation } from '../lib/english-routes';
+
+interface Props {
+  frenchPath: string;
+}
+const { frenchPath } = Astro.props;
+const path = Astro.url.pathname;
+---
+
+<header class="publication-header english-header">
+  <div class="masthead">
+    <div class="rail-brand">
+      <a href="/en/" class="wordmark" aria-label="Polradar home">
+        <BrandLogo />
+      </a>
+      <p>
+        <span class="election-context">French presidential election</span>
+        <span class="election-year">2027</span>
+      </p>
+    </div>
+    <a class="language-switch" href={frenchPath} lang="fr" hreflang="fr">
+      <span class="language-long">Français</span>
+      <span class="language-short" aria-hidden="true">
+        FR
+      </span>
+    </a>
+  </div>
+  <nav aria-label="Main navigation" class="english-navigation">
+    {englishNavigation.map(({ href, label }) => (
+      <a
+        href={href}
+        aria-current={
+          path === href
+            ? 'page'
+            : path.startsWith(href)
+              ? 'location'
+              : undefined
+        }
+      >
+        {label}
+      </a>
+    ))}
+  </nav>
+</header>
+
+<style>
+  .english-header .masthead {
+    flex-direction: row;
+    gap: 0.6rem;
+  }
+  .language-switch {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    padding-inline: 0.75rem;
+    color: #eef6f7;
+    border: 1px solid #79969e;
+    border-radius: 0.45rem;
+    text-decoration: none;
+    font-weight: 580;
+    font-size: 0.86rem;
+  }
+  .language-switch:hover {
+    background: #ffffff19;
+    color: white;
+  }
+  .language-short {
+    display: none;
+  }
+  .english-navigation {
+    display: grid;
+    grid-template-columns: 1.35fr 1.14fr repeat(3, 1fr);
+    max-width: 1440px;
+    margin-inline: auto;
+    border-top: 1px solid #52717b;
+  }
+  .english-navigation a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 0.3rem 0.16rem;
+    color: #e8f4f4;
+    font-size: clamp(0.78rem, 1.4vw, 0.96rem);
+    font-weight: 600;
+    text-decoration: none;
+    border-block-end: 2px solid transparent;
+  }
+  .english-navigation a:hover,
+  .english-navigation a[aria-current] {
+    color: white;
+    background: #b0dbdc18;
+    border-block-end-color: #b0dbdc;
+  }
+  @media (max-width: 540px) {
+    .english-header .rail-brand {
+      gap: 0.6rem;
+      flex-wrap: nowrap;
+    }
+    .english-header .rail-brand > p {
+      padding-inline-start: 0.55rem;
+    }
+    .language-switch {
+      padding-inline: 0.35rem;
+    }
+    .language-long {
+      position: absolute;
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .language-short {
+      display: inline;
+    }
+  }
+</style>

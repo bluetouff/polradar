@@ -1,0 +1,226 @@
+---
+import Base from '../../../layouts/Base.astro';
+import CandidatePortrait from '../../../components/CandidatePortrait.astro';
+import EnglishPolicy from '../../../components/EnglishPolicy.astro';
+import EnglishSource from '../../../components/EnglishSource.astro';
+import type { Candidate } from '../../../lib/data';
+import { portraitFor } from '../../../lib/portraits';
+import {
+  englishAffiliation,
+  englishBackground,
+  englishCandidates,
+  englishComparisonUrl,
+  englishDate,
+  englishPolicySelection,
+  englishSource,
+  englishStatus,
+  englishTopics,
+} from '../../../lib/english';
+import '../../../styles/english.css';
+
+export function getStaticPaths() {
+  return englishCandidates.map((candidate) => ({
+    params: { id: candidate.id },
+    props: { candidate },
+  }));
+}
+
+interface Props {
+  candidate: Candidate;
+}
+const { candidate } = Astro.props;
+const affiliation = englishAffiliation(candidate);
+const portrait = portraitFor(candidate.id);
+const status = englishSource(candidate.statusSource);
+const background = englishBackground(candidate);
+const frenchPath = '/candidats/' + candidate.id + '/';
+const coverage = englishTopics
+  .map((topic) => ({
+    ...topic,
+    ...englishPolicySelection(candidate.id, topic.id),
+  }))
+  .filter(({ count }) => count > 0);
+const firstTranslated = coverage.find(({ excerpts }) => excerpts.length)?.id;
+---
+
+<Base
+  language="en"
+  title={candidate.name + ' · French presidential election'}
+  description={
+    'Candidacy status, background and original sources for ' +
+    candidate.name +
+    ' in the 2027 French presidential election.'
+  }
+  mainClass="en-shell"
+>
+  <nav aria-label="Breadcrumb">
+    <a href="/en/candidates/">Candidates</a>
+  </nav>
+  <header class="en-heading en-profile">
+    <figure>
+      <div class="en-profile-portrait">
+        <CandidatePortrait candidate={candidate} language="en" eager />
+      </div>
+      {portrait && (
+        <figcaption class="en-note">
+          <a href={'/credits-photos/#' + candidate.id} hreflang="fr">
+            Photo credit
+          </a>
+        </figcaption>
+      )}
+    </figure>
+    <div class="en-stack">
+      <h1>{candidate.name}</h1>
+      <p class="en-profile-status">
+        <span lang={affiliation.lang}>{affiliation.name}</span>
+        <span class="en-chip">{englishStatus(candidate)}</span>
+      </p>
+      <div class="en-chips">
+        <a class="en-action" href={englishComparisonUrl(candidate.id)}>
+          Compare policies
+        </a>
+        <a class="en-action" href={frenchPath} hreflang="fr">
+          French dossier
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="en-columns">
+    <section class="en-panel en-stack">
+      <h2>Background</h2>
+      {background ? (
+        <>
+          <p lang={background.lang}>{background.text}</p>
+          <p class="en-note">
+            <EnglishSource source={background.source} />
+          </p>
+          <a href={frenchPath + '#parcours'} hreflang="fr">
+            More background (French)
+          </a>
+        </>
+      ) : (
+        <p class="en-note">A sourced background is currently unavailable.</p>
+      )}
+    </section>
+    <section class="en-panel en-stack">
+      <h2>Candidacy status</h2>
+      <p>
+        {englishStatus(candidate)}
+        {candidate.withdrawnOn && ' · ' + englishDate(candidate.withdrawnOn)}
+      </p>
+      <p class="en-note">
+        <EnglishSource source={status} />
+      </p>
+      {status.checked && (
+        <p class="en-note">Source checked {englishDate(status.checked)}</p>
+      )}
+      <details>
+        <summary>Original status note (French)</summary>
+        <p lang="fr">{candidate.note}</p>
+      </details>
+    </section>
+  </div>
+
+  <section class="en-panel en-stack" aria-labelledby="topics">
+    <h2 id="topics">Policy record by topic</h2>
+    <p class="en-lede">
+      The English edition summarises selected records. Counts cover the
+      documented policies and positions in the French corpus.
+    </p>
+    {coverage.length ? (
+      <ul class="en-list en-topics" role="list">
+        {coverage.map(({ id, slug, label, count, excerpts }) => (
+          <li>
+            {excerpts.length ? (
+              <details open={id === firstTranslated}>
+                <summary>
+                  {label} <span class="en-chip">{count}</span>
+                </summary>
+                {excerpts.map((item) => (
+                  <EnglishPolicy item={item} />
+                ))}
+                <a
+                  class="en-action"
+                  href={englishComparisonUrl(candidate.id, slug)}
+                >
+                  Compare on this topic
+                </a>
+              </details>
+            ) : (
+              <a
+                class="en-topic-link"
+                href={englishComparisonUrl(candidate.id, slug)}
+              >
+                {label} <span class="en-chip">{count}</span>
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p>
+        No current policies or positions are documented in the corpus for this
+        candidate.
+      </p>
+    )}
+    <a href={frenchPath + '#mesures-du-profil'} hreflang="fr">
+      Full policy record (French)
+    </a>
+  </section>
+</Base>
+
+<style>
+  .en-profile {
+    grid-template-columns: clamp(4.5rem, 11vw, 8rem) minmax(0, 1fr);
+    gap: clamp(0.7rem, 2vw, 1.35rem);
+  }
+  .en-profile-portrait {
+    align-self: start;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 0.55rem;
+  }
+  .en-profile > figure {
+    align-self: start;
+  }
+  .en-profile figcaption {
+    margin-top: 0.26rem;
+    font-size: 0.78rem;
+  }
+  .en-profile-portrait :global(.portrait-unavailable) {
+    justify-content: center;
+    gap: 0.25rem;
+    padding: clamp(0.35rem, 1.3vw, 0.75rem);
+    text-align: center;
+  }
+  .en-profile-portrait :global(.portrait-initials) {
+    font-size: clamp(1.3rem, 3.8vw, 2.8rem);
+  }
+  .en-profile-status,
+  .en-topic-link {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.42rem 0.6rem;
+  }
+  .en-topic-link {
+    min-block-size: 44px;
+    font-weight: 580;
+  }
+  .en-topics :global(.en-policy) {
+    padding: 0.7rem 0.8rem;
+    margin-block-end: 0.65rem;
+    background: #e6eff07a;
+    border-radius: 0.45rem;
+  }
+  .en-topics .en-action {
+    margin-block-end: 0.65rem;
+  }
+  @media (max-width: 370px) {
+    .en-profile .en-action {
+      min-height: 40px;
+      padding-inline: 0.42rem;
+    }
+  }
+</style>

@@ -7,12 +7,14 @@ interface Props {
   eager?: boolean;
   compact?: boolean;
   gallery?: boolean;
+  language?: 'fr' | 'en';
 }
 const {
   candidate,
   eager = false,
   compact = false,
   gallery = false,
+  language = 'fr',
 } = Astro.props;
 const portrait = portraitFor(candidate.id);
 const maxWidth = Math.min(portrait?.image.width ?? 640, compact ? 128 : 640);
@@ -64,7 +66,11 @@ const widths = [
       <span class="portrait-initials" aria-hidden="true">
         {initials(candidate.name)}
       </span>
-      <span class="portrait-pending">Photographie non reproduite</span>
+      <span class="portrait-pending">
+        {language === 'en'
+          ? 'Photograph unavailable'
+          : 'Photographie non reproduite'}
+      </span>
     </>
   )}
 </div>

@@ -1,0 +1,34 @@
+---
+import type { EnglishPolicy } from '../lib/english';
+import EnglishSource from './EnglishSource.astro';
+
+interface Props {
+  item: EnglishPolicy;
+}
+const { item } = Astro.props;
+---
+
+<article class="en-policy en-stack">
+  <p class="en-chips">
+    <span class="en-chip">{item.scope}</span>
+    {item.lang === 'fr' && <span class="en-note">French excerpt</span>}
+  </p>
+  <h3 lang={item.lang}>{item.title}</h3>
+  <p lang={item.lang}>{item.summary}</p>
+  <details>
+    <summary>Original sources</summary>
+    <ul class="en-sources" role="list">
+      {item.sources.map((source) => (
+        <li>
+          <EnglishSource source={source} />
+        </li>
+      ))}
+    </ul>
+  </details>
+  <p class="en-note">
+    <a href={item.href} hreflang="fr">
+      Full record (French)
+    </a>{' '}
+    · Checked {item.checked}
+  </p>
+</article>

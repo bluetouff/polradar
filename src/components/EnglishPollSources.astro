@@ -1,0 +1,106 @@
+---
+import { englishDate } from '../lib/english';
+import { fieldwork, type EnglishPoll } from '../lib/english-polls';
+
+interface Props {
+  poll: EnglishPoll;
+}
+const { poll } = Astro.props;
+const count = new Intl.NumberFormat('en-GB');
+---
+
+<div class="en-poll-sources en-stack">
+  {poll.series.map(({ label, evidence }) => (
+    <details>
+      <summary>
+        {poll.series.length === 2 ? label + ' · ' : ''}Method and original
+        sources
+      </summary>
+      <div class="en-stack">
+        <p class="en-note" lang="fr">
+          {evidence.title}
+        </p>
+        <dl>
+          <div>
+            <dt>Fieldwork</dt>
+            <dd>{fieldwork(evidence)}</dd>
+          </div>
+          <div>
+            <dt>Publication date</dt>
+            <dd>
+              {evidence.published
+                ? englishDate(evidence.published)
+                : 'Date not recorded'}
+            </dd>
+          </div>
+          <div>
+            <dt>Overall sample</dt>
+            <dd>{count.format(evidence.sample)}</dd>
+          </div>
+          <div>
+            <dt>Respondents used for this result</dt>
+            <dd>
+              {evidence.usefulSample === null
+                ? 'Not disclosed'
+                : count.format(evidence.usefulSample)}
+            </dd>
+          </div>
+        </dl>
+        <p lang="fr" class="en-note">
+          {evidence.population} {evidence.method}
+        </p>
+        {evidence.question && (
+          <p class="en-note">
+            <strong>Original question</strong>{' '}
+            <span lang="fr">{evidence.question.wording}</span>
+          </p>
+        )}
+        <ul class="en-sources" role="list">
+          <li>
+            <a href={evidence.notice.url}>
+              Official notice, page {evidence.notice.page}
+            </a>
+          </li>
+          {evidence.result.url !== evidence.notice.url && (
+            <li>
+              <a href={evidence.result.url}>
+                Published results, page {evidence.result.page}
+              </a>
+            </li>
+          )}
+          {evidence.firstPublication && (
+            <li>
+              <a href={evidence.firstPublication.url}>
+                First publication · {evidence.firstPublication.media}
+              </a>
+            </li>
+          )}
+          <li>
+            <a href={evidence.url} hreflang="fr">
+              Full poll record (French)
+            </a>
+          </li>
+        </ul>
+      </div>
+    </details>
+  ))}
+</div>
+
+<style>
+  .en-poll-sources details {
+    border-block-start: 1px solid var(--en-rule);
+  }
+  .en-poll-sources dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 0.35rem 0.8rem;
+  }
+  .en-poll-sources dt {
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+  .en-poll-sources dd {
+    margin: 0;
+    font-weight: 530;
+  }
+</style>

@@ -1,0 +1,15 @@
+---
+interface Props {
+  source: { title: string; url: string; locator?: string; lang?: string };
+}
+const { source } = Astro.props;
+---
+
+<a href={source.url} lang={source.lang}>
+  {source.title}
+</a>
+{source.locator && (
+  <span class="en-source-locator" lang="fr">
+    {source.locator}
+  </span>
+)}

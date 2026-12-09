@@ -1,0 +1,207 @@
+import { expect, test, type Page } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
+import sharp from 'sharp';
+import candidates from '../../src/data/candidates.json' with { type: 'json' };
+
+async function fits(page: Page) {
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(page.viewportSize()!.width);
+}
+
+for (const viewport of [
+  { width: 320, height: 568 },
+  { width: 1440, height: 900 },
+]) {
+  const narrow = viewport.width === 320;
+  test.describe(
+    'English edition at ' + viewport.width + ' × ' + viewport.height,
+    () => {
+      test.use({ viewport });
+
+      test('home, candidate directory and candidate dossier retain their languages and sources', async ({
+        page,
+      }) => {
+        await page.goto('/en/');
+        await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+        await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
+        await expect(
+          page.locator('link[rel="alternate"][hreflang="fr"]'),
+        ).toHaveAttribute('href', 'https://polradar.fr/');
+        const nav = page.getByRole('navigation', { name: 'Main navigation' });
+        await expect(
+          nav.getByRole('link', { name: 'Candidates' }),
+        ).toBeInViewport();
+        await expect(
+          nav.getByRole('link', { name: 'Studio' }),
+        ).toBeInViewport();
+        await expect(nav.getByRole('link', { name: 'Radar' })).toBeInViewport();
+        await fits(page);
+        await nav.getByRole('link', { name: 'Candidates' }).click();
+        await expect(page.locator('[data-candidate-name]')).toHaveCount(
+          candidates.length,
+        );
+        await page.getByRole('searchbox').fill('melenchon');
+        await expect(page.getByRole('status')).toHaveText('1 profile');
+        await fits(page);
+        await page.getByRole('link', { name: /Jean-Luc Mélenchon/ }).click();
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+          'Jean-Luc Mélenchon',
+        );
+        await expect(
+          page.getByText('Jean-Luc Mélenchon represented Essonne', {
+            exact: false,
+          }),
+        ).toBeVisible();
+        await expect(
+          page.locator('link[rel="alternate"][hreflang="fr"]'),
+        ).toHaveAttribute('href', 'https://polradar.fr/candidats/melenchon/');
+        await expect(
+          page.locator('main a[href^="https://"]').first(),
+        ).toHaveAttribute('href', /senat\.fr/);
+        await expect(
+          page.locator('main').getByRole('link', { name: 'Compare policies' }),
+        ).toHaveAttribute('href', /left=melenchon/);
+        await fits(page);
+      });
+
+      test('the comparison loads a selected topic and shows both candidates at the appropriate width', async ({
+        page,
+      }) => {
+        const errors: string[] = [];
+        page.on('pageerror', (error) => errors.push(error.message));
+        await page.goto('/en/compare/');
+        await page
+          .getByRole('combobox', { name: 'Topic', exact: true })
+          .selectOption('immigration');
+        await page
+          .getByRole('combobox', { name: 'Candidate 1', exact: true })
+          .selectOption('melenchon');
+        await page
+          .getByRole('combobox', { name: 'Candidate 2', exact: true })
+          .selectOption('attal');
+        await page
+          .getByRole('button', { name: 'Compare', exact: true })
+          .click();
+        await expect(
+          page.getByRole('heading', { name: 'Immigration', exact: true }),
+        ).toBeVisible();
+        await expect(page).toHaveURL(
+          /left=melenchon&right=attal&topic=immigration$/,
+        );
+        await expect(
+          page.getByRole('heading', {
+            name: 'Regularise workers, students and parents of children in school',
+          }),
+        ).toBeVisible();
+
+        const second = page.getByRole('heading', {
+          name: 'Introduce a points system for labour migration',
+        });
+        if (narrow) {
+          const tabs = page.getByRole('tablist');
+          await expect(tabs).toBeVisible();
+          await expect(second).toBeHidden();
+          await tabs.getByRole('tab', { name: 'Gabriel Attal' }).click();
+          await expect(second).toBeVisible();
+          await page.keyboard.press('Home');
+          await expect(
+            tabs.getByRole('tab', { name: 'Jean-Luc Mélenchon' }),
+          ).toBeFocused();
+          await expect(second).toBeHidden();
+          await tabs.getByRole('tab', { name: 'Gabriel Attal' }).click();
+        } else {
+          await expect(page.getByRole('tablist')).toBeHidden();
+          await expect(second).toBeVisible();
+          const panels = page.locator('[data-compare-panel]');
+          const first = (await panels.first().boundingBox())!;
+          const last = (await panels.last().boundingBox())!;
+          expect(last.x).toBeGreaterThan(first.x);
+          expect(last.y).toBe(first.y);
+        }
+        const policy = page
+          .locator('[data-compare-panel]')
+          .last()
+          .locator('article')
+          .first();
+        await policy.getByText('Original sources', { exact: true }).click();
+        await expect(policy.locator('details a').first()).toHaveAttribute(
+          'href',
+          /^https:\/\//,
+        );
+        await fits(page);
+        await page.reload();
+        await expect(
+          page.getByRole('heading', { name: 'Immigration', exact: true }),
+        ).toBeVisible();
+        expect(errors).toEqual([]);
+      });
+
+      test('Radar exposes the original notice and Studio exports its figures', async ({
+        page,
+        request,
+      }) => {
+        await page.goto('/en/radar/');
+        const firstRound = page.locator('#first-round');
+        await expect(firstRound.getByRole('table').first()).toBeVisible();
+        await firstRound
+          .getByText('Scenario A · Method and original sources', {
+            exact: true,
+          })
+          .first()
+          .click();
+        await expect(
+          firstRound
+            .getByRole('link', { name: /Official notice, page / })
+            .first(),
+        ).toHaveAttribute('href', /^https:\/\/.+#page=\d+$/);
+        await expect(
+          page.locator('#run-offs').getByRole('table').first(),
+        ).toBeVisible();
+        await fits(page);
+
+        await page.goto('/en/studio/');
+        await page.getByRole('link', { name: 'Run-off', exact: true }).click();
+        await expect(
+          page.getByRole('heading', { name: 'Run-off voting intentions' }),
+        ).toBeVisible();
+        const svgLink = page.getByRole('link', { name: 'SVG', exact: true });
+        const svg = await (
+          await request.get((await svgLink.getAttribute('href'))!)
+        ).text();
+        expect(svg).toContain('studio-watermark');
+        expect(svg).toContain('Polradar chart · CC BY 4.0');
+        expect(svg).toMatch(/#page=\d+/);
+        expect(svg).toContain('Run-off voting intentions');
+        const csv = await (
+          await request.get(
+            (await page
+              .getByRole('link', { name: 'CSV', exact: true })
+              .getAttribute('href'))!,
+          )
+        ).text();
+        expect(csv).toContain('"Voting intention (%)"');
+        expect(csv).toMatch(/#page=\d+/);
+        await page.getByText('Embed the live chart', { exact: true }).click();
+        await expect(page.getByLabel('HTML embed code')).toHaveValue(
+          /https:\/\/polradar\.fr\/en\/studio\/run-off\.svg/,
+        );
+        const downloaded = page.waitForEvent('download');
+        await page.getByRole('button', { name: 'PNG', exact: true }).click();
+        const download = await downloaded;
+        expect(download.suggestedFilename()).toMatch(
+          /^polradar-run-off-.*\.png$/,
+        );
+        const { format, width, hasAlpha } = await sharp(
+          await readFile((await download.path())!),
+        ).metadata();
+        expect({ format, width, hasAlpha }).toEqual({
+          format: 'png',
+          width: 896,
+          hasAlpha: true,
+        });
+        await fits(page);
+      });
+    },
+  );
+}

@@ -1,0 +1,46 @@
+---
+import BrandLogo from './BrandLogo.astro';
+---
+
+<footer class="english-footer">
+  <a class="footer-brand" href="/en/" aria-label="Polradar home">
+    <BrandLogo />
+  </a>
+  <nav aria-label="About Polradar">
+    <a href="/en/data/">Data and API</a>
+    <a href="/methode/" hreflang="fr">
+      Editorial method (French)
+    </a>
+    <a href="/licences/" hreflang="fr">
+      Licences (French)
+    </a>
+    <a href="/credits-photos/" hreflang="fr">
+      Photo credits (French)
+    </a>
+  </nav>
+</footer>
+
+<style>
+  .english-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.65rem 2rem;
+    padding: 1.1rem max(1rem, calc((100% - 88rem) / 2));
+    color: #edf5f5;
+    background: #192d38;
+  }
+  .english-footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+  }
+  .english-footer a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    color: inherit;
+    font-size: 0.88rem;
+  }
+</style>
