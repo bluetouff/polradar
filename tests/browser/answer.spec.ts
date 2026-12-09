@@ -371,6 +371,8 @@ test('la réponse documentaire indique la version citée et la version courante'
                 statut: 'version-depassee',
                 versionCitee: id + '-v1',
                 versionCourante: id + '-v2',
+                dateVersionCitee: '2026-11-17',
+                dateVersionCourante: '2026-11-25',
                 regleVersion: 'version-citee',
                 justification:
                   'Le programme donne le montant de début de carrière.',
@@ -383,6 +385,22 @@ test('la réponse documentaire indique la version citée et la version courante'
                   passage: 'Page 37 du PDF',
                 },
               ],
+              comparaison: {
+                supplementaires: [
+                  {
+                    id: 'lepen-retraites-age-carriere',
+                    titre: 'Départ selon le début de carrière',
+                    url: '/mesures/lepen-retraites-age-carriere/#version-1',
+                    statut: 'campagne',
+                    relation: {
+                      qualification: 'reponse',
+                      statut: 'version-depassee',
+                      versionCitee: 'lepen-retraites-age-carriere-v1',
+                      versionCourante: 'lepen-retraites-age-carriere-v2',
+                    },
+                  },
+                ],
+              },
             },
           ],
         },
@@ -396,21 +414,106 @@ test('la réponse documentaire indique la version citée et la version courante'
       'Compare Juan Branco et Nicolas Dupont-Aignan sur les salaires des enseignants.',
     );
   await page.getByRole('button', { name: 'Obtenir la réponse' }).click();
+  const primary = page.locator('#answer-result-0 > .answer-relation');
   await expect(
-    page.getByText('Réponse à la question', { exact: true }),
+    primary.getByText('Réponse à la question', { exact: true }),
   ).toBeVisible();
-  await expect(page.locator('.answer-relation')).toContainText(
-    'Version citée antérieure',
+  await expect(primary).toContainText(
+    'Version citée observée le 17 novembre 2026',
   );
+  await expect(primary).toContainText('observée le 25 novembre 2026');
   await expect(
     page.getByRole('link', {
       name: 'Juan Branco · Salaire de début de carrière',
     }),
   ).toHaveAttribute('href', base + '#version-1');
   await expect(
-    page.getByRole('link', { name: 'Lire la version actuelle' }),
+    primary.getByRole('link', { name: 'Lire la version actuelle' }),
   ).toHaveAttribute('href', base + '#version-2');
   await expect(page.getByText('Page 37 du PDF', { exact: true })).toBeVisible();
+  const supplements = page
+    .locator('details')
+    .filter({ hasText: 'Autres passages pour cette candidature' });
+  const summary = supplements.locator('summary');
+  await summary.focus();
+  await summary.press('Enter');
+  await expect(
+    supplements.getByText('Version citée antérieure', { exact: false }),
+  ).toBeVisible();
+  await expect(
+    supplements.getByRole('link', { name: 'Lire la version actuelle' }),
+  ).toHaveAttribute('href', '/mesures/lepen-retraites-age-carriere/#version-2');
+});
+
+test('la réponse nucléaire précise le sujet et distingue le retrait de l’orientation', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  const source = 'https://www.youtube.com/watch?v=r5lXtDVGAIg';
+  await page.route('**/api/v1/reponse', (route) =>
+    route.fulfill({
+      json: {
+        donnees: {
+          etat: 'partiel',
+          intention: 'proposition',
+          titre: 'Propositions sur le nucléaire',
+          explication:
+            'Cherchez-vous la production d’électricité nucléaire ou la dissuasion militaire ?',
+          couverture: { total: 98, limite: 3 },
+          liens: [
+            {
+              libelle: 'Production d’électricité nucléaire',
+              url: '/questions/climat-production-nucleaire/',
+            },
+          ],
+          resultats: [
+            {
+              id: 'bouamrane-nucleaire-geothermie-sortie-fossiles',
+              titre: 'Nucléaire, géothermie et sortie progressive des fossiles',
+              auteur: 'Karim Bouamrane',
+              statut: 'orientation',
+              statutCandidature: 'Candidature retirée',
+              statutCandidatureActuel: 'Candidature retirée',
+              dateRetrait: '2026-12-03',
+              sourceStatut: source,
+            },
+          ],
+        },
+      },
+    }),
+  );
+  await page.goto('/demander/');
+  const query = page.getByRole('searchbox');
+  await query.fill('Que proposent les candidats sur le nucléaire ?');
+  await query.press('Enter');
+  await expect(
+    page.getByRole('heading', { name: 'Propositions sur le nucléaire' }),
+  ).toBeFocused();
+  const panel = page.locator('#answer-panel');
+  await expect(
+    panel.getByText('Réponse partielle', { exact: true }),
+  ).toBeVisible();
+  await expect(panel.locator('#answer-explanation')).toContainText(
+    'ou la dissuasion militaire',
+  );
+  const result = panel.locator('#answer-result-0');
+  await expect(result.getByText('Karim Bouamrane · Orientation')).toBeVisible();
+  await expect(
+    result.getByText('Candidature retirée', { exact: true }),
+  ).toBeVisible();
+  await expect(result.locator('time')).toHaveAttribute(
+    'datetime',
+    '2026-12-03',
+  );
+  await expect(
+    result.getByRole('link', { name: /Source du retrait/ }),
+  ).toHaveAttribute('href', source);
+  await expect(
+    panel.getByRole('link', { name: 'Production d’électricité nucléaire' }),
+  ).toHaveAttribute('href', '/questions/climat-production-nucleaire/');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
+  );
 });
 
 test('la recherche garde le catalogue et la saisie quand le service documentaire est indisponible', async ({

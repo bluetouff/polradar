@@ -1,0 +1,180 @@
+package main
+
+import (
+	"net/url"
+	"strings"
+	"testing"
+	"time"
+)
+
+func TestPublishedAuditNuclearScopeAndAttribution(t *testing.T) {
+	data := publishedStore(t)
+	c, err := data.load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if c.people["bouamrane"].WithdrawnOn == "" {
+		t.Skip("édition antérieure au retrait documenté")
+	}
+	h := handler(data, openUsage(t.TempDir(), time.Now()))
+	const bouamrane = "bouamrane-nucleaire-geothermie-sortie-fossiles"
+	const attal = "attal-plan-messmer-2"
+	const renaissance = "renaissance-lancer-un-plan-pour-produire-industriellement-des-petits-reacteurs-nucleair"
+
+	for _, format := range []string{"court", ""} {
+		for _, question := range []string{
+			"Que proposent les candidats sur le nucléaire ?",
+			"Quelles sont les positions sur le nucléaire ?",
+		} {
+			r := answerArgsThroughTransports(t, h, answerArgs{Question: question, Format: format, ExpectedRevision: c.commit})
+			expectComparisonFields(t, r.Data, map[string]any{
+				"/etat": "partiel", "/motif": "liste_bornee", "/intention": "proposition",
+				"/liens/1/url": site + "/questions/climat-production-nucleaire/",
+				"/liens/2/url": site + "/questions/europe-defense-moyens/",
+			})
+			note, _ := answerAt(r.Data, "/explication")
+			total, _ := answerAt(r.Data, "/couverture/total")
+			group, _ := answerAt(r.Data, "/resultats")
+			items := group.([]any)
+			if size, ok := total.(float64); !ok || size <= float64(len(items)) || len(items) != answerLimit ||
+				!strings.Contains(note.(string), "production d’électricité nucléaire ou la dissuasion militaire") {
+				t.Fatalf("Périmètre incomplet pour %q, total %v : %v", question, total, note)
+			}
+			for _, row := range items {
+				if id, _ := answerAt(row, "/id"); id == bouamrane {
+					checkAuditNuclearWithdrawal(t, row)
+				}
+			}
+		}
+
+		for _, question := range []string{
+			"Que propose Gabriel Attal sur le nucléaire ?",
+			"Que prévoit Gabriel Attal pour la production d’électricité nucléaire ?",
+		} {
+			r := answerArgsThroughTransports(t, h, answerArgs{Question: question, Format: format, ExpectedRevision: c.commit})
+			expectComparisonFields(t, r.Data, map[string]any{
+				"/etat": "documente", "/intention": "proposition",
+				"/couverture/url": site + "/questions/climat-production-nucleaire/#candidat-attal",
+			})
+			found := map[any]bool{}
+			group, _ := answerAt(r.Data, "/resultats")
+			for _, row := range group.([]any) {
+				id, _ := answerAt(row, "/id")
+				found[id] = true
+				switch id {
+				case attal:
+					expectComparisonFields(t, row, map[string]any{
+						"/auteur": "Gabriel Attal", "/statut": "campagne",
+						"/sources/0/id": "attal-programme-plan-messmer-2",
+					})
+				case renaissance:
+					expectComparisonFields(t, row, map[string]any{
+						"/auteur": "Renaissance", "/statut": "parti", "/candidatureAssociee": "attal",
+						"/sources/0/url": "https://doc.parti.re/Conventions-thematiques_Nouvelle-donne.pdf#page=15",
+					})
+				}
+			}
+			if !found[attal] || !found[renaissance] {
+				t.Fatalf("Attributions documentaires manquantes : %q, %v", question, found)
+			}
+		}
+	}
+	t.Run("périmètres explicites et fiche de retrait", func(t *testing.T) {
+		for _, question := range []string{"Quelles propositions sur l’électricité nucléaire ?", "Quelles propositions sur la dissuasion nucléaire ?"} {
+			r := answerThroughTransports(t, h, question, c.commit)
+			note, _ := answerAt(r.Data, "/explication")
+			firstSource, ok := answerAt(r.Data, "/resultats/0/sources/0/url")
+			if !ok || firstSource == "" || strings.Contains(note.(string), "Cherchez-vous") {
+				t.Fatalf("Une question explicite doit rester directe : %q, %v", question, r.Data)
+			}
+		}
+		r := answerThroughTransports(t, h, "Retrouve "+bouamrane, c.commit)
+		row, _ := answerAt(r.Data, "/resultats/0")
+		checkAuditNuclearWithdrawal(t, row)
+	})
+}
+
+func checkAuditNuclearWithdrawal(t *testing.T, item any) {
+	t.Helper()
+	expectComparisonFields(t, item, map[string]any{
+		"/candidatureAssociee": "bouamrane", "/statut": "orientation",
+		"/statutCandidature": "Candidature retirée", "/statutCandidatureActuel": "Candidature retirée",
+		"/dateRetrait": "2026-12-03", "/sourceStatut": "https://www.youtube.com/watch?v=r5lXtDVGAIg",
+		"/sources/0/id": "bouamrane-entretien-oumma-2026-07-02",
+	})
+}
+
+func TestPublishedAuditRetirementRelationsAndLink(t *testing.T) {
+	data := publishedStore(t)
+	c, err := data.load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := c.byID["lepen-fixer-un-plancher-de-160-trimestres"]; !ok {
+		t.Skip("édition antérieure à la présentation écrite de la réforme")
+	}
+	h := handler(data, openUsage(t.TempDir(), time.Now()))
+	const questionID = "retraites-conditions-depart"
+	type evidence struct{ citedDay, currentDay, person, source string }
+	expected := map[string]evidence{
+		"attal-retraites-1":                         {"2026-11-16", "2026-11-29", "Gabriel Attal", "attal-work"},
+		"lepen-retraites-age-carriere":              {"2026-11-19", "2026-11-26", "Marine Le Pen", "rn-retraites-17-novembre-2026"},
+		"lepen-fixer-un-plancher-de-160-trimestres": {"2026-11-25", "2026-12-01", "Marine Le Pen", "lepen-retraites-document-24-novembre"},
+	}
+	for _, format := range []string{"court", ""} {
+		for _, question := range []string{
+			"Quel âge de départ à la retraite proposent Marine Le Pen et Gabriel Attal ?",
+			"Quelles différences entre Marine Le Pen et Gabriel Attal sur l’âge de départ et la durée de cotisation pour la retraite ?",
+		} {
+			r := answerArgsThroughTransports(t, h, answerArgs{Question: question, Format: format, ExpectedRevision: c.commit})
+			expectComparisonFields(t, r.Data, map[string]any{
+				"/etat": "partiel", "/motif": "version_depassee", "/couverture/total": float64(2),
+				"/couverture/url": site + "/questions/" + questionID + "/",
+			})
+			link, _ := answerAt(r.Data, "/liens/1/url")
+			selection, err := url.Parse(link.(string))
+			if err != nil || selection.Path != "/comparer/" || selection.RawQuery != "" ||
+				selection.EscapedFragment() != "comparaison?c=lepen%2Cattal&question="+questionID {
+				t.Fatalf("Lien de partage invalide : %v", link)
+			}
+			seen := map[string]bool{}
+			group, _ := answerAt(r.Data, "/resultats")
+			for _, item := range group.([]any) {
+				check := func(row any, sourcePath string) {
+					id, _ := answerAt(row, "/id")
+					proof, ok := expected[id.(string)]
+					if !ok {
+						return
+					}
+					seen[id.(string)] = true
+					expectComparisonFields(t, row, map[string]any{
+						"/url": measureURL(id.(string), 1), "/versionId": id.(string) + "-v1",
+						"/auteur": proof.person, "/statut": "campagne",
+						sourcePath + "/id":        proof.source,
+						"/relation/qualification": "reponse", "/relation/regleVersion": "version-citee",
+						"/relation/versionCitee": id.(string) + "-v1", "/relation/versionCourante": id.(string) + "-v2",
+						"/relation/dateVersionCitee": proof.citedDay, "/relation/dateVersionCourante": proof.currentDay,
+					})
+					source, _ := answerAt(row, sourcePath+"/url")
+					passage, _ := answerAt(row, sourcePath+"/passage")
+					if source == "" || passage == "" {
+						t.Errorf("Référence incomplète pour %s : %v, %v", id, source, passage)
+					}
+				}
+				check(item, "/sources/0")
+				extras, _ := answerAt(item, "/comparaison/supplementaires")
+				for _, item := range extras.([]any) {
+					check(item, "/source")
+				}
+			}
+			if len(seen) != len(expected) {
+				t.Fatalf("Relations à revoir, obtenu %v", seen)
+			}
+		}
+	}
+	r := answerThroughTransports(t, h, "Lire la première version de la mesure attal-retraites-1", c.commit)
+	expectComparisonFields(t, r.Data, map[string]any{
+		"/intention": "historique", "/resultats/0/versionId": "attal-retraites-1-v1",
+		"/resultats/0/url": measureURL("attal-retraites-1", 1), "/resultats/0/sources/0/id": "attal-work",
+	})
+}

@@ -179,6 +179,43 @@ function renderPassage(passage: Record<string, unknown>) {
   return section;
 }
 
+function renderRelation(entry: Record<string, unknown>, row: HTMLElement) {
+  const relation = record(entry.relation);
+  const qualification = labelFor(relationNames, relation.qualification);
+  if (!qualification) return;
+  const note = el('p', undefined, 'answer-relation');
+  note.append(el('strong', qualification));
+  if (relation.statut === 'version-depassee') {
+    const id = text(entry.id);
+    const current = text(relation.versionCourante);
+    const prefix = id + '-v';
+    const citedDay = dayText(relation.dateVersionCitee);
+    const currentDay = dayText(relation.dateVersionCourante);
+    note.append(
+      citedDay
+        ? ' · Version citée observée le ' + citedDay
+        : ' · Version citée antérieure',
+    );
+    if (
+      /^[a-z\d]+(?:-[a-z\d]+)*$/.test(id) &&
+      current.startsWith(prefix) &&
+      /^[1-9]\d*$/.test(current.slice(prefix.length))
+    ) {
+      note.append(
+        ' · ',
+        anchor(
+          'Lire la version actuelle',
+          `/mesures/${id}/#version-${current.slice(prefix.length)}`,
+        ),
+        currentDay ? ' (observée le ' + currentDay + ')' : '',
+      );
+    }
+  }
+  row.append(note);
+  if (text(relation.justification))
+    row.append(el('p', text(relation.justification), 'answer-meta'));
+}
+
 function renderResult(
   entry: Record<string, unknown>,
   index: number,
@@ -207,34 +244,19 @@ function renderResult(
       [labelFor(dateNames, entry.typeDate), recorded].filter(Boolean).join(' '),
   ].filter(Boolean);
   if (meta.length) row.append(el('p', meta.join(' · '), 'answer-meta'));
-  const relation = record(entry.relation);
-  const qualification = labelFor(relationNames, relation.qualification);
-  if (qualification) {
-    const note = el('p', undefined, 'answer-relation');
-    note.append(el('strong', qualification));
-    if (relation.statut === 'version-depassee') {
-      const id = text(entry.id);
-      const current = text(relation.versionCourante);
-      const prefix = id + '-v';
-      note.append(' · Version citée antérieure');
-      if (
-        /^[a-z\d]+(?:-[a-z\d]+)*$/.test(id) &&
-        current.startsWith(prefix) &&
-        /^[1-9]\d*$/.test(current.slice(prefix.length))
-      ) {
-        note.append(
-          ' · ',
-          anchor(
-            'Lire la version actuelle',
-            `/mesures/${id}/#version-${current.slice(prefix.length)}`,
-          ),
-        );
-      }
-    }
+  const withdrawal = dayText(entry.dateRetrait);
+  const status =
+    text(entry.statutCandidatureActuel) || text(entry.statutCandidature);
+  if (withdrawal && status) {
+    const note = el('p', undefined, 'answer-meta');
+    const day = el('time', withdrawal);
+    day.dateTime = text(entry.dateRetrait);
+    note.append(el('strong', status), ' le ', day);
+    const proof = documentLink('Source du retrait', entry.sourceStatut, true);
+    if (proof) note.append(' · ', proof);
     row.append(note);
-    if (text(relation.justification))
-      row.append(el('p', text(relation.justification), 'answer-meta'));
   }
+  renderRelation(entry, row);
   const passage = record(entry.passageIndexe);
   const primaryPassage = renderPassage(passage);
   if (primaryPassage) row.append(primaryPassage);
@@ -373,10 +395,10 @@ function renderResult(
       const context = [
         text(item.auteur),
         labelFor(scopeNames, item.statut),
-        labelFor(relationNames, record(item.relation).qualification),
       ].filter(Boolean);
       if (context.length)
         summary.append(el('p', context.join(' · '), 'answer-meta'));
+      renderRelation(item, summary);
       if (text(item.resume)) summary.append(el('p', text(item.resume)));
       const proof = record(item.source);
       if (text(proof.document))

@@ -59,13 +59,15 @@ type answerFact struct {
 }
 
 type answerRelation struct {
-	ID             string `json:"id"`
-	Qualification  string `json:"qualification"`
-	Justification  string `json:"justification"`
-	Status         string `json:"statut"`
-	CitedVersion   string `json:"versionCitee"`
-	CurrentVersion string `json:"versionCourante"`
-	VersionRule    string `json:"regleVersion"`
+	ID              string `json:"id"`
+	Qualification   string `json:"qualification"`
+	Justification   string `json:"justification"`
+	Status          string `json:"statut"`
+	CitedVersion    string `json:"versionCitee"`
+	CurrentVersion  string `json:"versionCourante"`
+	VersionRule     string `json:"regleVersion"`
+	CitedObserved   string `json:"dateVersionCitee,omitempty" jsonschema:"Date d’observation de la version citée lorsque la relation est à revoir."`
+	CurrentObserved string `json:"dateVersionCourante,omitempty" jsonschema:"Date d’observation de la version courante lorsque la relation est à revoir."`
 }
 
 type answerBiographicalFact struct {
@@ -81,6 +83,10 @@ type answerItem struct {
 	ID                string                     `json:"id"`
 	Version           string                     `json:"versionId,omitempty"`
 	Person            string                     `json:"candidatureAssociee,omitempty"`
+	CandidateStatus   string                     `json:"statutCandidature,omitempty" jsonschema:"Statut documenté du dossier associé dans le corpus servi, distinct du statut de la pièce."`
+	CurrentStatus     string                     `json:"statutCandidatureActuel,omitempty" jsonschema:"Statut actuel du dossier associé, y compris pour une pièce archivée."`
+	WithdrawnOn       string                     `json:"dateRetrait,omitempty" jsonschema:"Date documentée du retrait de la candidature."`
+	StatusSource      string                     `json:"sourceStatut,omitempty" jsonschema:"URL de la source qui atteste le statut de candidature."`
 	Title             string                     `json:"titre"`
 	Summary           string                     `json:"resume,omitempty"`
 	Author            string                     `json:"auteur,omitempty"`

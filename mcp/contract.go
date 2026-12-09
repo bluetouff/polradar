@@ -262,6 +262,13 @@ func toolOutput(name string) map[string]any {
 		props["resultats"].Items.Properties["passagesComplementaires"].MaxItems = jsonschema.Ptr(answerSupplementLimit)
 		props["resultats"].Items.Properties["chiffres"].Items.Properties["etatPreuve"].Enum = []any{"source_non_attribuee", "repere_ambigu"}
 		props["resultats"].Items.Properties["biographie"].MaxItems = jsonschema.Ptr(answerBiographyLimit)
+		item := props["resultats"].Items.Properties
+		item["dateRetrait"].Format = "date"
+		item["sourceStatut"].Format = "uri"
+		for _, relation := range []*jsonschema.Schema{item["relation"], item["comparaison"].Properties["supplementaires"].Items.Properties["relation"]} {
+			relation.Properties["dateVersionCitee"].Format = "date"
+			relation.Properties["dateVersionCourante"].Format = "date"
+		}
 		comparison := props["resultats"].Items.Properties["comparaison"].Properties
 		comparison["etat"].Enum = []any{"position", "complement-seul", "non-documente"}
 		comparison["supplementaires"].MaxItems = jsonschema.Ptr(answerComparisonSupplementLimit)
