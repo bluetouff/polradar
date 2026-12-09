@@ -148,8 +148,7 @@ import '../../styles/questions.css';
             <ul>
               {items.map((q) => (
                 <li
-                  data-search={q.title + ' ' + q.terms + ' ' + t.label}
-                  data-people={q.candidateIds.join(' ')}
+                  data-terms={q.terms}
                   data-coverage={JSON.stringify(q.coverage)}
                   data-alerts={
                     Object.keys(q.alerts).length
