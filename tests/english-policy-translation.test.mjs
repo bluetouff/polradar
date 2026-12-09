@@ -91,3 +91,62 @@ test('reviewed translations preserve the cap, eligibility and stated positions',
     assert.equal(review, 'reviewed', id);
   }
 });
+
+test('English proposals keep the direction and scope of quantitative conditions', () => {
+  const cases = [
+    [
+      'dupont-aignan-travail-commande',
+      2,
+      /no more than 50% higher than that of the foreign equivalent/,
+    ],
+    [
+      'dupont-aignan-travail-participation',
+      2,
+      /one percentage point for every five-point increase.*total tax cut of ten points/,
+    ],
+    [
+      'mikolajczak-revoir-le-remboursement-des-medicaments-selon-leur-service-medical-rendu',
+      2,
+      /stop reimbursing medicines rated as having low clinical benefit.*cut the reimbursement rate.*from 30% to 15%/,
+    ],
+    [
+      'mikolajczak-porter-a-0-5-le-taux-de-la-taxe-sur-les-transactions-financieres',
+      2,
+      /raise the rate from 0.4% to 0.5%/,
+    ],
+    [
+      'branco-voie-plafonner-aides-agricoles-par-actif',
+      1,
+      /€70,000 per agricultural worker/,
+    ],
+    [
+      'revillon-apreval-plafond-citoyennete-et-cessions',
+      2,
+      /60 million as an example ceiling, with people under 20 excluded from the count/,
+    ],
+    [
+      'renaissance-instaurer-un-conge-de-naissance-de-six-mois-mieux-remunere',
+      2,
+      /paid at 70% of the statutory social security ceiling.*could not be extended beyond six months/,
+    ],
+    [
+      'groupe-rassemblement-national-exiger-un-pointage-mensuel-a-france-travail-pour-toucher-l',
+      2,
+      /need to check in once a month with the public employment service to keep receiving payments/,
+    ],
+    [
+      'retailleau-lr-agriculture-maintenir-gazole-et-negocier-biocarburants',
+      2,
+      /wait for viable alternatives before phasing out off-road diesel.*current EU biofuel blending cap of about 7%/,
+    ],
+    [
+      'retailleau-lr-agriculture-etiqueter-origine-ingredients-10-pour-cent',
+      1,
+      /ingredients that make up at least 10%/,
+    ],
+  ];
+  for (const [id, field, meaning] of cases) {
+    assert.match(translations[id][field], meaning, id);
+    assert.equal(translations[id][3], 'reviewed', id);
+  }
+});
