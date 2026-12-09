@@ -34,6 +34,7 @@ interface Props {
   articlePublished?: string;
   lastModified?: string;
   frenchPath?: string;
+  alternatePath?: string;
   language?: 'fr' | 'en';
 }
 const {
@@ -48,6 +49,7 @@ const {
   canonicalPath = Astro.url.pathname,
   language = 'fr',
   frenchPath,
+  alternatePath,
 } = Astro.props;
 const navigation = navigationFor(Astro.url.pathname, section);
 const Footer =
@@ -55,7 +57,13 @@ const Footer =
     ? CompactFooter
     : SiteFooter;
 const canonical = new URL(canonicalPath, Astro.site);
-const alternate = noindex ? undefined : languagePair(canonical.pathname);
+const alternate = noindex
+  ? undefined
+  : alternatePath
+    ? language === 'en'
+      ? { fr: alternatePath, en: canonical.pathname }
+      : { fr: canonical.pathname, en: alternatePath }
+    : languagePair(canonical.pathname);
 // News briefs and the dataset catalogue identify their more specific entities in the page.
 const specificSchema =
   /^\/breves\/[^/]+\//.test(canonical.pathname) ||

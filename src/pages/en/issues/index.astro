@@ -1,0 +1,37 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import {
+  englishQuestions,
+  englishQuestionTopics,
+} from '../../../lib/english-questions';
+import '../../../styles/english.css';
+import '../../../styles/english-questions.css';
+---
+
+<Base
+  language="en"
+  title="Policy questions in the French presidential election"
+  description="Find documented policy questions by subject and read the candidates’ positions with their original sources."
+  mainClass="en-shell"
+>
+  <header class="en-heading">
+    <h1>Policy questions</h1>
+    <p>
+      {englishQuestions.length} questions across {englishQuestionTopics.length}{' '}
+      issues. Each dossier links to the cited versions and sources.
+    </p>
+  </header>
+  <nav class="en-columns" aria-label="Policy issues">
+    {englishQuestionTopics.map((topic) => (
+      <a class="en-panel en-issue-link" href={topic.url}>
+        <Icon name={topic.icon} />
+        <span>
+          <strong>{topic.label}</strong>
+          <small>{topic.questions.length} questions</small>
+        </span>
+        <span aria-hidden="true">→</span>
+      </a>
+    ))}
+  </nav>
+</Base>

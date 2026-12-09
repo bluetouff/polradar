@@ -7,6 +7,7 @@ import {
   documentaryRepers,
 } from './documentary-indicators';
 import { englishDate, englishPolicyPresentations } from './english';
+import { englishQuestionPresentations } from './english-questions';
 import { englishRetirementLaw } from './retirement-law-english';
 import {
   englishEvolutionPath,
@@ -205,5 +206,6 @@ export function englishEvidencePublication() {
     retirementLaw: englishRetirementLaw,
     evolution: englishEvolution,
     policies: englishPolicyPresentations(),
+    questions: englishQuestionPresentations(),
   };
 }

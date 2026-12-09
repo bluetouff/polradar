@@ -1,0 +1,64 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { activeCandidates } from '../../../lib/data';
+import {
+  englishQuestionTopics,
+  type EnglishQuestionTopic,
+} from '../../../lib/english-questions';
+import { englishRetirementPath } from '../../../lib/english-evidence-links.mjs';
+import '../../../styles/english.css';
+import '../../../styles/english-questions.css';
+
+export function getStaticPaths() {
+  return englishQuestionTopics.map((topic) => ({
+    params: { issue: topic.slug },
+    props: { topic },
+  }));
+}
+interface Props {
+  topic: EnglishQuestionTopic;
+}
+const { topic } = Astro.props;
+---
+
+<Base
+  language="en"
+  frenchPath={'/questions/#' + topic.id}
+  title={topic.label}
+  description={
+    'Policy questions and sourced positions on ' +
+    topic.label.toLowerCase() +
+    ' in the 2027 French presidential election.'
+  }
+  mainClass="en-shell"
+>
+  <nav aria-label="Breadcrumb">
+    <a href="/en/issues/">Policy questions</a>
+  </nav>
+  <header class="en-heading">
+    <h1>{topic.label}</h1>
+    <p>
+      {topic.questions.length} questions. Coverage counts the profiles with a
+      sourced answer among the {activeCandidates.length} active profiles
+      tracked.
+    </p>
+    {topic.id === 'retraites' && (
+      <p>
+        <a href={englishRetirementPath}>
+          Compare retirement ages and contribution rules
+        </a>
+      </p>
+    )}
+  </header>
+  <ul class="en-list en-panel en-question-index" role="list">
+    {topic.questions.map(({ original, title, url }) => (
+      <li>
+        <a href={url}>{title}</a>
+        <small>
+          {original.candidateIds.length} of {activeCandidates.length} with a
+          sourced answer
+        </small>
+      </li>
+    ))}
+  </ul>
+</Base>

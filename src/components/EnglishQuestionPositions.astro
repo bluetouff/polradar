@@ -1,0 +1,95 @@
+---
+import EnglishSource from './EnglishSource.astro';
+import { unspecifiedCollective } from '../lib/attribution.mjs';
+import type { Candidate } from '../lib/data';
+import {
+  englishCandidatePath,
+  englishPolicy,
+  englishScope,
+  englishSource,
+} from '../lib/english';
+import type { questions } from '../lib/questions';
+
+interface Props {
+  person: Candidate;
+  rows: (typeof questions)[number]['entries'];
+}
+const { person, rows } = Astro.props;
+const entries = rows.map(({ version, measure, author, relation }) => {
+  const current = relation.statut === 'version-courante';
+  const translation = current ? englishPolicy(measure) : undefined;
+  const { snapshot } = version;
+  return {
+    title: translation?.title ?? snapshot.title,
+    summary: translation?.summary ?? snapshot.description,
+    lang: translation?.lang ?? 'fr',
+    machine: translation?.machineTranslated,
+    href: relation.target.url,
+    id: version.id,
+    current,
+    author: author === unspecifiedCollective ? 'Party document' : author,
+    scope: englishScope[snapshot.scope as keyof typeof englishScope],
+    relation:
+      relation.qualification === 'reponse'
+        ? 'Direct answer'
+        : 'Related evidence',
+    sources: relation.sources.map(({ id, url, passage }) => ({
+      ...englishSource(id),
+      url,
+      locator: passage,
+    })),
+  };
+});
+const answers = entries.filter(
+  ({ relation }) => relation === 'Direct answer',
+).length;
+---
+
+<details>
+  <summary>
+    {person.name}
+    <span class="en-note">
+      {answers
+        ? answers + (answers === 1 ? ' answer' : ' answers')
+        : 'Related evidence only'}
+    </span>
+  </summary>
+  <ul
+    id={'candidate-' + person.id}
+    class="en-list en-stack en-question-entries"
+    role="list"
+  >
+    {entries.map((item) => (
+      <li id={item.id}>
+        <p class="en-chips">
+          <span class="en-chip">{item.relation}</span>
+          <span class="en-chip">{item.scope}</span>
+          {!item.current && <span class="en-note">Earlier version</span>}
+          {item.lang === 'fr' && <span class="en-note">French original</span>}
+          {item.machine && <span class="en-note">Machine translation</span>}
+        </p>
+        <h3 lang={item.lang}>{item.title}</h3>
+        <p class="en-note">{item.author}</p>
+        <p lang={item.lang}>{item.summary}</p>
+        <details>
+          <summary>Original sources</summary>
+          <ul class="en-sources" role="list">
+            {item.sources.map((source) => (
+              <li>
+                <EnglishSource source={source} />
+              </li>
+            ))}
+          </ul>
+        </details>
+        <p class="en-note">
+          <a href={item.href} hreflang="fr">
+            Cited version (French)
+          </a>
+        </p>
+      </li>
+    ))}
+  </ul>
+  <p class="en-note">
+    <a href={englishCandidatePath(person.id)}>Open {person.name}’s profile</a>
+  </p>
+</details>

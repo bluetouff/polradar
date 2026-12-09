@@ -32,6 +32,7 @@ import { voteCasePath } from '../../lib/legislative-votes.mjs';
 import { voteCases } from '../../lib/votes-data';
 import { proposalTracks } from '../../lib/proposal-data';
 import { retirementPath } from '../../lib/retirement-comparison.mjs';
+import { englishQuestion } from '../../lib/english-questions';
 import { comparisonPath } from '../../lib/selection-links.mjs';
 import { sourceCommit } from '../../../scripts/release-revision.mjs';
 import '../../styles/questions.css';
@@ -102,6 +103,7 @@ const checkLabels = {
 
 <Base
   title={q.title}
+  alternatePath={englishQuestion(q)?.url}
   section="/questions/"
   description={
     'Positions recensées, textes de campagne et sources sur cette question. ' +

@@ -440,6 +440,15 @@ func (c *snapshot) answerContext(ctx context.Context, a answerArgs) (any, bool, 
 		}
 		if resolved.Language == "en" {
 			resolved.Question = englishQuestion(a.Question)
+			if a.Mode == "recherche" && !strings.ContainsAny(a.Question, `"“”«»`) {
+				edition, err := c.englishEdition()
+				if err != nil {
+					return nil, false, err
+				}
+				if id := edition.questionTitles[normalize(a.Question)]; id != "" {
+					resolved.Question = "question-" + id
+				}
+			}
 		}
 	}
 	value, empty, err := c.answerQuestionContext(ctx, resolved, offset)

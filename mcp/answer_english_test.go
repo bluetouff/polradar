@@ -355,3 +355,62 @@ func TestPublishedEnglishPensionReformQueries(t *testing.T) {
 		t.Fatal("none of the indexed policy results received its versioned translation")
 	}
 }
+
+func TestPublishedEnglishPolicyQuestionDiscovery(t *testing.T) {
+	store := publishedStore(t)
+	c, err := store.load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	edition, err := c.englishEdition()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(edition.questions) == 0 {
+		t.Skip("edition predates the English question directory")
+	}
+	h := handler(store, openUsage(t.TempDir(), time.Now()))
+	const id = "logement-regulation-loyers"
+	const title = "Should rents be capped, and under what conditions?"
+	fr := answerArgsThroughTransports(t, h, answerArgs{Question: "question-" + id, Mode: "recherche", ExpectedRevision: c.commit})
+	en := answerArgsThroughTransports(t, h, answerArgs{Question: title, Mode: "recherche", Language: "en", ExpectedRevision: c.commit})
+	original, _ := answerAt(fr.Data, "/resultats")
+	localized, _ := answerAt(en.Data, "/resultats")
+	if original == nil || !reflect.DeepEqual(original, localized) {
+		t.Fatal("the translated question did not resolve to the original documentary record")
+	}
+	expectComparisonFields(t, en.Data, map[string]any{
+		"/presentation/items/0/title": title,
+		"/presentation/items/0/url":   site + "/en/questions/" + id + "/",
+		"/resultats/0/url":            site + "/questions/" + id + "/",
+	})
+	compare := answerArgsThroughTransports(t, h, answerArgs{
+		Question: "What retirement age do Marine Le Pen and Gabriel Attal propose?",
+		Language: "en", ExpectedRevision: c.commit,
+	})
+	expectComparisonFields(t, compare.Data, map[string]any{
+		"/presentation/dossier/url": site + "/en/questions/retraites-conditions-depart/",
+	})
+}
+
+func TestEnglishDossierCopyRequiresCanonicalIdentity(t *testing.T) {
+	const id = "test-question"
+	dossier := englishQuestionPresentation{
+		ID: id, Title: "Test question", URL: site + "/en/questions/" + id + "/",
+		OriginalURL: site + "/questions/" + id + "/", Review: "editorial",
+	}
+	edition := englishEdition{questions: map[string]englishQuestionPresentation{id: dossier}}
+	presentation := englishPresentation("recherche", "documente", "")
+	edition.attachItems(presentation, []answerItem{
+		{ID: "question:" + id, URL: site + "/questions/other/"},
+		{ID: "source-" + id, URL: dossier.OriginalURL},
+		{ID: "question:" + id, Version: "test-v1", URL: dossier.OriginalURL},
+	})
+	if len(presentation.Items) != 0 {
+		t.Fatal("the question was presented for a different record or version")
+	}
+	edition.attachItems(presentation, []answerItem{{ID: "question:" + id, URL: dossier.OriginalURL}})
+	if len(presentation.Items) != 1 || presentation.Items[0].URL != dossier.URL {
+		t.Fatal("the exact original question was not presented")
+	}
+}

@@ -10,6 +10,14 @@ Les passages, auteurs, statuts, dates, identifiants et versions du résultat can
 
 Les résumés existants utilisent une empreinte de la version, de la portée, du titre, du texte et des renvois aux sources. Une modification de ces données invalide la traduction correspondante. Le même registre alimente les fiches anglaises et l’export `/api/presentations-en.json`. Le serveur charge cet export une fois par édition, vérifie l’empreinte de publication et recoupe les identifiants avant utilisation. Le catalogue des exports et l’archive versionnée du corpus publient le fichier.
 
+## Questions de programme
+
+L’index anglais `/en/issues/` reprend les quatorze thèmes du répertoire des questions. Les intitulés de `src/data/english-questions.json` sont liés au thème et au titre français par une empreinte SHA-256. Une question ajoutée ou modifiée reste disponible dans le répertoire français pendant sa traduction.
+
+Le numérateur compte les profils actifs qui ont au moins une réponse directe liée au dossier. Le dénominateur est le nombre de profils actifs suivis. Les compléments et les documents examinés sans réponse figurent à part. Chaque position garde son auteur, la version citée et les sources de la relation. Une version antérieure ou une fiche sans traduction courante est affichée en français avec sa version exacte.
+
+L’export versionné `/api/presentations-en.json` ajoute `questions`. Chaque objet donne le titre, le thème, les deux adresses et les nombres de profils documentés et suivis. Les résumés des propositions reliés à une page anglaise exposent un lien `url` vers l’ancre de la version. Les résultats canoniques conservent leurs liens de preuve. Le mode catalogue résout les intitulés anglais du répertoire vers la question d’origine. Lorsque la réponse couvre un dossier de programme, `presentation.dossier` indique l’équivalent anglais. Les anciens exports chargés par le service peuvent omettre ces nouveaux champs.
+
 ## Retraites et évolutions
 
 Les textes éditoriaux anglais dans `src/data/documentary-english.json` sont liés par empreinte aux critères relus en français ou aux deux états d’une transition. La compilation réclame une nouvelle relecture si ces entrées changent. La page `/en/method/` reprend la méthode des [indicateurs documentaires v1](indicateurs-documentaires-v1.md).
