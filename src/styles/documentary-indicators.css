@@ -82,7 +82,12 @@
   padding-block: 0.9rem;
   scroll-margin-block-start: 1.25rem;
 }
-.documentary-timeline h3 {
+.documentary-timeline summary {
+  cursor: pointer;
+  padding-block: 0.15rem;
+}
+.documentary-event-title {
+  display: block;
   margin-block: 0.25rem;
   font: 650 1.15rem / 1.25 var(--serif);
 }
