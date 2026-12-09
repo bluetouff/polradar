@@ -10,7 +10,8 @@ import {
   meta,
 } from '../lib/data';
 import '../styles/watch.css';
-import { technicalFreshness } from '../lib/source-freshness';
+import { reviewStarts, technicalFreshness } from '../lib/source-freshness';
+import { bySource } from '../lib/documents';
 
 const labels: Record<string, string> = {
   accessible: 'Accessible',
@@ -48,6 +49,8 @@ const rows = [...technicalFreshness.values()].flatMap((row) => {
       host: new URL(source.url).hostname.replace(/^www\./, ''),
       message: detailed?.message,
       httpStatus: detailed?.httpStatus,
+      reportedSince: reviewStarts.get(row.sourceId),
+      linked: bySource.get(row.sourceId)?.measureCount ?? 0,
       reviewNote: previous?.reviewNote,
       reviewedAt: previous?.reviewedAt,
     },
@@ -193,8 +196,13 @@ let stateOffset = 0;
 
   <div class="watch-register-heading">
     <h2>Sources du relevé</h2>
-    <span>Les dates de contrôle figurent dans chaque fiche.</span>
+    <span>Dernier état connu par source.</span>
   </div>
+  <p>
+    Un contenu à examiner peut être accessible. Le signalement indique un écart
+    avec le contenu de référence. L’éditeur de Polradar détermine en relisant
+    les passages concernés si une fiche doit être révisée.
+  </p>
   <form id="watch-filters" class="watch-filters" hidden>
     <label>
       Rechercher
@@ -295,15 +303,42 @@ let stateOffset = 0;
                     ' (Paris).'
                   : 'Aucun accès réussi daté dans les relevés disponibles.'}
               </p>
+              {row.status === 'modifie' && row.reportedSince && (
+                <p>
+                  Premier écart dans les relevés conservés depuis le dernier
+                  contrôle sans changement :{' '}
+                  <time datetime={row.reportedSince}>
+                    {formatTimestamp(row.reportedSince)} (Paris)
+                  </time>
+                  {'.'}
+                </p>
+              )}
+              {row.status !== 'accessible' && row.linked > 0 && (
+                <p>
+                  <a href={'/documents/couverture/#document=' + row.sourceId}>
+                    {row.linked}{' '}
+                    {row.linked === 1 ? 'fiche cite' : 'fiches citent'} ce
+                    document
+                  </a>
+                  .
+                </p>
+              )}
               {row.message && <p>{row.message}</p>}
               {row.httpStatus != null && (
                 <p>Réponse HTTP : {row.httpStatus}.</p>
               )}
-              {row.reviewNote && <p>{row.reviewNote}</p>}
+              {!row.reviewedAt && row.reviewNote && <p>{row.reviewNote}</p>}
               {row.reviewedAt && (
                 <p>
-                  Relecture du contenu : {formatTimestamp(row.reviewedAt)}{' '}
-                  (Paris).
+                  {row.status === 'modifie' &&
+                  row.reportedSince &&
+                  Date.parse(row.reviewedAt) < Date.parse(row.reportedSince)
+                    ? 'Relecture antérieure au signalement :'
+                    : 'Dernière relecture éditoriale consignée :'}{' '}
+                  <time datetime={row.reviewedAt}>
+                    {formatTimestamp(row.reviewedAt)} (Paris)
+                  </time>
+                  . {row.reviewNote}
                 </p>
               )}
             </details>

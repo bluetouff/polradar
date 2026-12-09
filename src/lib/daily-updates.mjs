@@ -152,3 +152,17 @@ export function sourceFreshness(checks) {
   }
   return result;
 }
+
+/** @param {z.infer<typeof sourceCheck>[]} checks */
+export function sourceReviewStarts(checks) {
+  /** @type {Map<string, string>} */
+  const pending = new Map();
+  for (const check of [...checks].sort(
+    (a, b) => Date.parse(a.checkedAt) - Date.parse(b.checkedAt),
+  )) {
+    if (check.status === 'accessible') pending.delete(check.sourceId);
+    if (check.status === 'modifie' && !pending.has(check.sourceId))
+      pending.set(check.sourceId, check.checkedAt);
+  }
+  return pending;
+}

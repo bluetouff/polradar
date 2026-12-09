@@ -27,7 +27,7 @@ const labels = {
   indisponible: 'Source indisponible',
 };
 const controls = [
-  { label: 'Revue éditoriale complète', cadence: 'editorial' },
+  { label: 'Recherche par candidature et rubrique', cadence: 'editorial' },
   { label: 'Annonces prioritaires du matin', cadence: 'annonces' },
 ].map((control) => {
   const scope = control.cadence === 'annonces' ? 'annonces' : undefined;
@@ -57,7 +57,8 @@ const controls = [
     GitHub Actions recherche chaque jour les publications des candidats, des
     partis et des institutions. Les annonces officielles sont relevées à 8 h et
     à 18 h, heure de Paris. La recherche par candidat et par rubrique a lieu à
-    18 h.
+    18 h. Les dates de relecture et les ajouts publiés figurent dans les comptes
+    rendus.
   </p>
   {reports.length === 0 && <p>Aucune revue publiée.</p>}
   <div class="editorial-freshness">
@@ -74,14 +75,20 @@ const controls = [
           data-missed-attempt
           hidden={!timing.missedAttempt}
         >
-          Collecte en retard
+          Aucune tentative depuis le{' '}
+          <time data-required-since datetime={timing.requiredSince}>
+            {formatCollectionTime(timing.requiredSince)}
+          </time>
         </p>
         <p
           class="editorial-alert"
           data-missed-success
           hidden={timing.missedAttempt || !timing.missedSuccess}
         >
-          Aucun succès depuis l’échéance
+          Aucun contrôle sans incident depuis le{' '}
+          <time data-required-since datetime={timing.requiredSince}>
+            {formatCollectionTime(timing.requiredSince)}
+          </time>
         </p>
         <dl>
           <div>
@@ -95,7 +102,7 @@ const controls = [
             </dd>
           </div>
           <div>
-            <dt>Dernier succès</dt>
+            <dt>Dernier contrôle sans incident</dt>
             <dd>
               {success ? (
                 <time datetime={success}>{formatCollectionTime(success)}</time>
