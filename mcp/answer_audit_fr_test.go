@@ -121,6 +121,13 @@ func TestPublishedAuditRetirementRelationsAndLink(t *testing.T) {
 		"lepen-retraites-age-carriere":              {"2026-11-19", "2026-11-26", "Marine Le Pen", "rn-retraites-17-novembre-2026"},
 		"lepen-fixer-un-plancher-de-160-trimestres": {"2026-11-25", "2026-12-01", "Marine Le Pen", "lepen-retraites-document-24-novembre"},
 	}
+	legacy := c.commit == answerLegacyCommit
+	reason := "version_depassee"
+	if legacy {
+		reason = "qualification_relation_indisponible"
+		// La fiche du plancher existe déjà, mais cette grille ne la cite pas.
+		delete(expected, "lepen-fixer-un-plancher-de-160-trimestres")
+	}
 	for _, format := range []string{"court", ""} {
 		for _, question := range []string{
 			"Quel âge de départ à la retraite proposent Marine Le Pen et Gabriel Attal ?",
@@ -128,7 +135,7 @@ func TestPublishedAuditRetirementRelationsAndLink(t *testing.T) {
 		} {
 			r := answerArgsThroughTransports(t, h, answerArgs{Question: question, Format: format, ExpectedRevision: c.commit})
 			expectComparisonFields(t, r.Data, map[string]any{
-				"/etat": "partiel", "/motif": "version_depassee", "/couverture/total": float64(2),
+				"/etat": "partiel", "/motif": reason, "/couverture/total": float64(2),
 				"/couverture/url": site + "/questions/" + questionID + "/",
 			})
 			link, _ := answerAt(r.Data, "/liens/1/url")
@@ -150,14 +157,22 @@ func TestPublishedAuditRetirementRelationsAndLink(t *testing.T) {
 					expectComparisonFields(t, row, map[string]any{
 						"/url": measureURL(id.(string), 1), "/versionId": id.(string) + "-v1",
 						"/auteur": proof.person, "/statut": "campagne",
-						sourcePath + "/id":        proof.source,
-						"/relation/qualification": "reponse", "/relation/regleVersion": "version-citee",
-						"/relation/versionCitee": id.(string) + "-v1", "/relation/versionCourante": id.(string) + "-v2",
-						"/relation/dateVersionCitee": proof.citedDay, "/relation/dateVersionCourante": proof.currentDay,
+						sourcePath + "/id": proof.source,
 					})
-					source, _ := answerAt(row, sourcePath+"/url")
-					passage, _ := answerAt(row, sourcePath+"/passage")
-					if source == "" || passage == "" {
+					if legacy {
+						if relation, found := answerAt(row, "/relation"); found {
+							t.Errorf("Qualification absente du corpus ancien pour %s : %v", id, relation)
+						}
+					} else {
+						expectComparisonFields(t, row, map[string]any{
+							"/relation/qualification": "reponse", "/relation/regleVersion": "version-citee",
+							"/relation/versionCitee": id.(string) + "-v1", "/relation/versionCourante": id.(string) + "-v2",
+							"/relation/dateVersionCitee": proof.citedDay, "/relation/dateVersionCourante": proof.currentDay,
+						})
+					}
+					source, hasSource := answerAt(row, sourcePath+"/url")
+					passage, hasPassage := answerAt(row, sourcePath+"/passage")
+					if !hasSource || !hasPassage || source == "" || passage == "" {
 						t.Errorf("Référence incomplète pour %s : %v, %v", id, source, passage)
 					}
 				}
