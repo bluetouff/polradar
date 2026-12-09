@@ -128,6 +128,14 @@ const recent =
 const initial = historical
   ? selections.find(({ id }) => id === groups[0]?.items[0]?.id)
   : recent;
+
+// The catalogue keeps its candidate order. Adjacent panels from the same
+// scenario share enough evidence markup for gzip to reuse it.
+const panels = historical
+  ? selections
+  : selections.toSorted((a, b) =>
+      a.referenceObservationId.localeCompare(b.referenceObservationId, 'en'),
+    );
 ---
 
 <section id="series" class="radar-section" aria-labelledby="titre-series">
@@ -156,7 +164,7 @@ const initial = historical
     fixedGroup={historical}
   />
   <div data-radar-panels>
-    {selections.map((row) => {
+    {panels.map((row) => {
       const variation = 'variation' in row ? row.variation : null;
       const dispersion = 'dispersion' in row ? row.dispersion : null;
       const observations = row.observations.toReversed();
