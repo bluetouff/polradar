@@ -9,22 +9,26 @@ import {
   noticeUrl,
 } from '../../../lib/poll-catalogue.mjs';
 import { catalogue, noticeViews } from '../../../lib/poll-catalogue-data';
-import { pagesFor, pageRange } from '../../../lib/pagination';
+import { pagesFor, pageRange, pagePath } from '../../../lib/pagination';
 export function getStaticPaths() {
-  return noticeViews.flatMap((v) =>
-    pagesFor(v.rows.length).map((page) => ({
+  return noticeViews.flatMap((v) => {
+    const pages = pagesFor(v.rows.length);
+    // Keep the address of the former results page while the filter is shorter.
+    if (v.path === 'identifiee' && pages.length < 8) pages.push(8);
+    return pages.map((page) => ({
       params: {
         path:
           [v.path, page > 1 ? 'page/' + page : ''].filter(Boolean).join('/') ||
           undefined,
       },
       props: { v, page },
-    })),
-  );
+    }));
+  });
 }
 const { v, page } = Astro.props,
   range = pageRange(v.rows.length, page),
   base = '/sondages/notices/' + (v.path ? v.path + '/' : '');
+const destination = page > range.pages ? pagePath(base, range.page) : undefined;
 const current = catalogue.rows.filter(
   (r) => r.lastListedAt === catalogue.lastSuccessAt,
 ).length;
@@ -36,7 +40,12 @@ const current = catalogue.rows.filter(
   }
   description="Les notices du catalogue Présidentielle 2027 de la Commission des sondages et les scénarios repris par Polradar."
   section="/sondages/"
+  canonicalPath={destination}
+  noindex={Boolean(destination)}
 >
+  {destination && (
+    <meta slot="head" http-equiv="refresh" content={`0;url=${destination}`} />
+  )}
   <header class="page-title">
     <h1>Notices de la Commission des sondages</h1>
     <p>
@@ -47,6 +56,12 @@ const current = catalogue.rows.filter(
       Consulter le catalogue officiel ↗
     </a>
   </header>
+  {destination && (
+    <p>
+      Cette liste a été repaginée.{' '}
+      <a href={destination}>Voir les notices identifiées</a>.
+    </p>
+  )}
   <p>
     {catalogue.available
       ? 'Dernier relevé réussi'

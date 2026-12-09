@@ -168,3 +168,108 @@ test('la page d’accueil nomme le site et la fiche décrit sa propre URL', asyn
     /noindex/,
   );
 });
+
+test('les exports identifient le créateur du jeu et conservent les droits documentés', async ({
+  page,
+  request,
+}) => {
+  const dcatResponse = await request.get('/api/catalogue-dcat.json');
+  expect(dcatResponse.ok()).toBe(true);
+  const dcat = await dcatResponse.json();
+  await page.goto('/donnees/');
+  const datasets = page.locator(
+    'section[itemtype="https://schema.org/Dataset"]',
+  );
+  await expect(datasets).toHaveCount(dcat['dcat:dataset'].length);
+  for (const entry of dcat['dcat:dataset']) {
+    const dataset = page.locator(`#${entry['dct:identifier']}`);
+    const name = entry['dct:creator']['foaf:name'];
+    expect(name).toMatch(/\S/);
+    await expect(
+      dataset.locator('[itemprop="creator"] [itemprop="name"]'),
+    ).toHaveText(name);
+    const license = entry['dcat:distribution'][0]['dct:license'];
+    if (license)
+      await expect(dataset.locator('[itemprop="license"]')).toHaveAttribute(
+        'href',
+        license['@id'],
+      );
+    else {
+      await expect(dataset.locator('[itemprop="license"]')).toHaveCount(0);
+      await expect(
+        dataset.getByRole('link', { name: 'Conditions des producteurs' }),
+      ).toHaveAttribute('href', '/licences/#tiers');
+    }
+  }
+  await expect(
+    page.locator('#registre-assemblee [itemprop="creator"]'),
+  ).toHaveText('Assemblée nationale');
+});
+
+test('la recherche peut faire lire son noindex sans ouvrir les variantes à Googlebot', async ({
+  request,
+}) => {
+  const response = await request.get('/robots.txt');
+  expect(response.ok()).toBe(true);
+  const robots = await response.text();
+  expect(robots).toContain('Disallow: /stats/');
+  expect(robots).toContain('Disallow: /recherche/\nAllow: /recherche/$\n');
+});
+
+test('l’ancienne page de notices renvoie vers une page existante lorsqu’elle a disparu', async ({
+  request,
+}) => {
+  const previous = '/sondages/notices/identifiee/page/8/';
+  const response = await request.get(previous);
+  expect(response.ok()).toBe(true);
+  const body = await response.text();
+  const refresh = body.match(/http-equiv="refresh" content="0;url=([^"]+)"/);
+  const map = await (await request.get('/sitemap.xml')).text();
+  if (refresh) {
+    const destination = refresh[1];
+    expect(destination).toMatch(
+      /^\/sondages\/notices\/identifiee\/(?:page\/[2-7]\/)?$/,
+    );
+    expect(body).toContain(
+      'rel="canonical" href="https://polradar.fr' + destination + '"',
+    );
+    expect((await request.get(destination)).ok()).toBe(true);
+    expect(map).not.toContain('<loc>https://polradar.fr' + previous + '</loc>');
+    expect(map).toContain('<loc>https://polradar.fr' + destination + '</loc>');
+  } else {
+    expect(body).toContain(
+      'rel="canonical" href="https://polradar.fr' + previous + '"',
+    );
+    expect(map).toContain('<loc>https://polradar.fr' + previous + '</loc>');
+  }
+});
+
+test('les sondages relient le Studio au clavier sur un petit mobile', async ({
+  browser,
+  baseURL,
+}) => {
+  const context = await browser.newContext({
+    baseURL,
+    javaScriptEnabled: false,
+    viewport: { width: 320, height: 568 },
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto('/sondages/');
+    const studio = page
+      .getByRole('navigation', { name: 'Explorer les sondages' })
+      .getByRole('link', { name: 'Exporter un graphique de sondage' });
+    await expect(studio).toBeVisible();
+    await studio.focus();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL('/studio/');
+    await expect(
+      page.getByRole('heading', { name: 'Studio graphique' }),
+    ).toBeVisible();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(320);
+  } finally {
+    await context.close();
+  }
+});
