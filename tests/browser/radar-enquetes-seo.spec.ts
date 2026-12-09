@@ -100,3 +100,25 @@ test('les enquêtes du Radar ont des pages canoniques partageables sans JavaScri
     await context.close();
   }
 });
+
+test('le fragment Harris historique mène à la même paire dans le Studio', async ({
+  page,
+}) => {
+  const pair = 'paire-018e8fda7dc9111c17cbc583';
+  await page.setViewportSize({ width: 433, height: 850 });
+  const response = await page.goto('/radar/#' + pair);
+  expect(response?.status()).toBe(200);
+  await expect(page).toHaveURL('/radar/enquetes/harris-2026-12-02/#' + pair);
+  const detail = page.locator('#' + pair);
+  await expect(detail).toBeVisible();
+  await expect(detail.getByText('Voir les preuves et les bases')).toBeVisible();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(433);
+  const studio = detail.getByRole('link', { name: 'Ouvrir au Studio' });
+  await studio.focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL('/studio/#radar-' + pair);
+  await expect(page.locator('#studio-item')).toHaveValue('radar-' + pair);
+  await expect(page.locator('#studio-title')).toContainText('Harris');
+});
