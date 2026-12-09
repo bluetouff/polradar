@@ -150,4 +150,23 @@ test('le filtre des questions est utilisable avec le clavier sur petit écran', 
   );
   await page.goBack();
   await expect(question).toHaveValue(retirement);
+
+  await trigger.evaluate(async (button) => {
+    button.click();
+    const picker =
+      document.querySelector<HTMLDialogElement>('#compare-picker')!;
+    const closed = new Promise((resolve) =>
+      picker.addEventListener('close', resolve, { once: true }),
+    );
+    picker.close();
+    button.click();
+    await closed;
+  });
+  await search.fill('nucleaire production electrique');
+  await search.press('ArrowDown');
+  await expect(
+    dialog.getByRole('button', {
+      name: 'Quelle place donner au nucléaire dans la production électrique ?',
+    }),
+  ).toBeFocused();
 });

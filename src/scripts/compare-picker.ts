@@ -131,6 +131,8 @@ export function initializeComparePicker(
     first.focus();
   });
   dialog.addEventListener('close', () => {
+    // The browser can deliver this event after the picker has reopened.
+    if (dialog.open) return;
     returnFocus?.focus();
     activeSelect = undefined;
     returnFocus = undefined;
