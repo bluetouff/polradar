@@ -65,6 +65,7 @@ export const englishScope = {
   campagne: 'Campaign proposal',
   parti: 'Party position',
   orientation: 'Stated position',
+  archive: 'Historical record',
 } as const;
 
 const dateFormatter = new Intl.DateTimeFormat('en-GB', {
@@ -127,7 +128,7 @@ export function englishBackground(candidate: Candidate) {
   };
 }
 
-function englishPolicy(measure: Measure) {
+export function englishPolicy(measure: Measure) {
   // Keep the translation tied to the exact claim and its references.
   const key = fingerprint([
     measure.revision,
@@ -147,10 +148,26 @@ function englishPolicy(measure: Measure) {
     lang: editorial || current ? 'en' : 'fr',
     machineTranslated: Boolean(current && current[3] !== 'reviewed'),
     scope: englishScope[measure.scope as keyof typeof englishScope],
-    href: '/mesures/' + measure.id + '/',
+    href: '/mesures/' + measure.id + '/#version-' + measure.revision,
     checked: englishDate(measure.checked),
     sources: measure.sourceRefs.map((ref) => englishSource(ref.sourceId, ref)),
   };
+}
+
+export function englishPolicyPresentations() {
+  return measures.flatMap((measure) => {
+    const { lang, machineTranslated, title, summary } = englishPolicy(measure);
+    if (lang === 'fr') return [];
+    return [
+      {
+        id: measure.id,
+        versionId: measure.id + '-v' + measure.revision,
+        title,
+        summary,
+        review: machineTranslated ? 'machine' : 'editorial',
+      },
+    ];
+  });
 }
 
 export type EnglishPolicy = ReturnType<typeof englishPolicy>;
