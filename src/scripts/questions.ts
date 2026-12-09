@@ -17,26 +17,38 @@ if (form) {
   const empty = document.getElementById('q-empty')!;
   const groups = [
     ...document.querySelectorAll<HTMLDetailsElement>('.q-topic'),
-  ].map((group) => ({
-    group,
-    items: [...group.querySelectorAll<HTMLLIElement>('li')].map((item) => ({
-      item,
-      text: normalize(item.dataset.search),
-      people: (item.dataset.people ?? '').split(' '),
-      matrix: {
-        title: item.querySelector('a>span')!.textContent ?? '',
-        href: item.querySelector('a')!.pathname,
-        coverage: JSON.parse(item.dataset.coverage!) as Record<string, string>,
-        alerts: JSON.parse(item.dataset.alerts ?? '{}') as Record<
-          string,
-          string
-        >,
-      },
-      link: item.querySelector('a')!,
-      count: item.querySelector<HTMLElement>('.q-count')!,
-      label: item.querySelector<HTMLElement>('.q-person')!,
-    })),
-  }));
+  ].map((group) => {
+    const themeLabel =
+      group.querySelector('summary > strong')?.textContent ?? '';
+    return {
+      group,
+      items: [...group.querySelectorAll<HTMLLIElement>('li')].map((item) => {
+        const link = item.querySelector('a')!;
+        const title = link.querySelector('span')?.textContent ?? '';
+        return {
+          item,
+          text: normalize(
+            title + ' ' + (item.dataset.terms ?? '') + ' ' + themeLabel,
+          ),
+          matrix: {
+            title,
+            href: link.pathname,
+            coverage: JSON.parse(item.dataset.coverage!) as Record<
+              string,
+              string
+            >,
+            alerts: JSON.parse(item.dataset.alerts ?? '{}') as Record<
+              string,
+              string
+            >,
+          },
+          link,
+          count: item.querySelector<HTMLElement>('.q-count')!,
+          label: item.querySelector<HTMLElement>('.q-person')!,
+        };
+      }),
+    };
+  });
   const updateMatrix = questionMatrix();
   const allPeople = [...person.options]
     .filter((opt) => opt.value)
@@ -70,8 +82,9 @@ if (form) {
     const visibleQuestions: MatrixQuestion[] = [];
     for (const { group, items } of groups) {
       let shown = 0;
-      for (const { item, text, people, link, label, count, matrix } of items) {
-        const found = people.includes(person.value);
+      for (const { item, text, link, label, count, matrix } of items) {
+        const kind = matrix.coverage[person.value];
+        const found = Boolean(kind && kind !== 'revue' && kind !== 'absent');
         const matchesCoverage =
           !coverage.value ||
           (coverage.value === 'documentees' ? found : !found);
@@ -84,11 +97,11 @@ if (form) {
         label.hidden = !person.value;
         label.textContent = found
           ? 'Fiche reliée'
-          : matrix.coverage[person.value] === 'revue'
+          : kind === 'revue'
             ? 'Document examiné'
             : 'Sans fiche reliée';
         label.classList.toggle('q-documented', found);
-        link.hash = coverageAnchor(person.value, matrix.coverage[person.value]);
+        link.hash = coverageAnchor(person.value, kind);
         if (visible) {
           shown++;
           visibleQuestions.push(matrix);
