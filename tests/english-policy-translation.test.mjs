@@ -95,6 +95,41 @@ test('reviewed translations preserve the cap, eligibility and stated positions',
 test('English proposals keep the direction and scope of quantitative conditions', () => {
   const cases = [
     [
+      'lisnard-economies-premiere-annee-regime',
+      1,
+      /€80 billion in the first year and by €200 billion a year/,
+    ],
+    [
+      'ecologistes-ouvrir-la-garantie-dautonomie-des-18-ans-aux-jeunes-independants',
+      1,
+      /aged 18 and over who are independent for tax purposes/,
+    ],
+    [
+      'ecologistes-programme-maintenir-echeances-location-logements-f-et-e',
+      2,
+      /cut the rent by 30% temporarily and commit to renovations within two years/,
+    ],
+    [
+      'ecologistes-plafonner-les-depassements-des-specialistes-a-la-moitie-du-tarif-de-la-secur',
+      2,
+      /could not charge extra fees to households in the lower half of the income distribution/,
+    ],
+    [
+      'darboux-visa-travail-certification-contrat',
+      2,
+      /6 to 18 months of training, including 300 hours of French.*passing the certification and having a pre-signed contract with a French employer/,
+    ],
+    [
+      'retailleau-lr-degressivite-et-rechargement-chomage-hauts-revenus',
+      2,
+      /minimum period in work needed to renew entitlement to nine or twelve months/,
+    ],
+    [
+      'ecologistes-programmer-la-sortie-des-pesticides-de-synthese-et-des-engrais-azotes-dici-2',
+      1,
+      /^Plan to phase out synthetic pesticides and nitrogen fertilisers by 2050$/,
+    ],
+    [
       'villepin-rapprocher-les-factures-delectricite-du-cout-de-production-du-parc-francais',
       2,
       /95% of each household and business electricity bill/,
