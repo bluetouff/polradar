@@ -380,12 +380,15 @@ const initial = historical
               {!evidenceIds.length && (
                 <RadarObservation id={row.referenceObservationId} />
               )}
-              <p class="radar-citation">
-                {radarCitation(
-                  row.title,
-                  'url' in row ? row.url : '/radar/#' + row.id,
-                )}
-              </p>
+              {historical && 'url' in row ? (
+                <p class="radar-citation">
+                  {radarCitation(row.title, row.url)}
+                </p>
+              ) : (
+                <p class="radar-citation">
+                  <a href={'#' + row.id}>Lien direct vers cette série</a>
+                </p>
+              )}
             </details>
             {!historical && historicalCandidates.has(row.candidateId) && (
               <p class="radar-follow-link">
@@ -429,40 +432,40 @@ const initial = historical
   )}
 </section>
 
-<style>
-  .radar-reading-summary {
+<style is:global>
+  #series .radar-reading-summary {
     display: grid;
     gap: 0.45rem;
     margin-bottom: 0.85rem;
   }
-  .radar-latest-readings {
+  #series .radar-latest-readings {
     display: grid;
     gap: 0.3rem;
     margin: 0.25rem 0 0;
     padding: 0;
     list-style: none;
   }
-  .radar-latest-readings li {
+  #series .radar-latest-readings li {
     line-height: 1.4;
   }
-  .radar-latest-readings strong,
-  .radar-single-reading strong {
+  #series .radar-latest-readings strong,
+  #series .radar-single-reading strong {
     color: #174e47;
     font-size: 1.35rem;
   }
-  .radar-latest-readings time,
-  .radar-single-reading time {
+  #series .radar-latest-readings time,
+  #series .radar-single-reading time {
     font-weight: 650;
   }
-  .radar-single-reading p {
+  #series .radar-single-reading p {
     margin-block: 0 0.25rem;
   }
-  .radar-single-reading a {
+  #series .radar-single-reading a {
     display: inline-flex;
     align-items: center;
     min-block-size: 2.75rem;
   }
-  .radar-reading-summary .radar-follow-change {
+  #series .radar-reading-summary .radar-follow-change {
     display: block;
   }
 </style>
