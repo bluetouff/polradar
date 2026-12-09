@@ -341,6 +341,21 @@ const steps = [
         <code>resultatsTronques</code> chiffre les passages laissés de côté.
       </p>
       <p>
+        Lorsqu’une relation cite une version antérieure,{' '}
+        <code>dateVersionCitee</code> et <code>dateVersionCourante</code>{' '}
+        donnent les dates d’observation des deux versions. La relation reste
+        ancrée à la version et à la source effectivement citées. Les nouveaux
+        liens qui ouvrent une sélection dans le comparateur placent les
+        identifiants dans le fragment après <code>#</code>.
+      </p>
+      <p>
+        Un résultat rattaché à une candidature peut contenir{' '}
+        <code>statutCandidature</code>, <code>statutCandidatureActuel</code>,{' '}
+        <code>sourceStatut</code> et, en cas de retrait,{' '}
+        <code>dateRetrait</code>. Ces champs décrivent la candidature dans
+        l’édition servie. Le champ <code>statut</code> qualifie la pièce citée.
+      </p>
+      <p>
         <code>polradar_votes</code> donne le texte, le choix nominatif et la
         version rapprochée. Dans le service 1.2,{' '}
         <code>theme: "non-classe"</code>

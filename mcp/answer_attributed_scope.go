@@ -17,6 +17,13 @@ func (c *snapshot) finalizeScopedAnswer(result documentaryAnswer, format string)
 	result.Results = slices.Clone(result.Results)
 	for i := range result.Results {
 		item := &result.Results[i]
+		person := c.people[item.Person]
+		if url := answerDocumentURL(c.bySource[person.StatusSource].URL); person.Status != "" && url != "" {
+			item.CandidateStatus, item.CurrentStatus, item.StatusSource = person.Status, person.Status, url
+			if dayOK(person.WithdrawnOn) {
+				item.WithdrawnOn = person.WithdrawnOn
+			}
+		}
 		n, ok := c.byID[item.ID]
 		if !ok || item.Version == "" {
 			continue
