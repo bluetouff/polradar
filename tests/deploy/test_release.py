@@ -73,6 +73,15 @@ class EnglishPublicationTests(unittest.TestCase):
             deployment.surface_hashes({'sha256': main, 'english': {**english, 'api/presentations-en.json': 'invalid'}})
 
 
+    def test_documentary_indicator_keeps_the_legacy_surface_set_and_its_checksum(self):
+        main = {path: 'a' * 64 for path in deployment.PUBLIC_SURFACES}
+        indicators = {deployment.DOCUMENTARY_INDICATORS_SURFACE: 'b' * 64}
+        self.assertEqual(deployment.surface_hashes({'sha256': {**main, **indicators}}), {**main, **indicators})
+        self.assertEqual(deployment.surface_hashes({'sha256': main, 'documentary': indicators}), {**main, **indicators})
+        with self.assertRaisesRegex(ValueError, 'documentaires invalide'):
+            deployment.surface_hashes({'sha256': {**main, **indicators}, 'documentary': indicators})
+
+
 class DeploymentTests(unittest.TestCase):
     def test_mixed_release_is_rejected(self):
         protected = {
