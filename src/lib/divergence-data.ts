@@ -10,6 +10,10 @@ import {
 } from './data';
 import { divergenceGroups } from './divergences.mjs';
 import {
+  retirementQuestionReviews,
+  reviewedRetirementQuestion,
+} from './retirement-question-review';
+import {
   positionsSchema,
   validateDivergencePositions,
 } from './divergence-positions.mjs';
@@ -29,13 +33,20 @@ const errors = validateDivergencePositions(
 if (errors.length) throw new Error(errors.join('\n'));
 
 const versionById = new Map(versions.map((version) => [version.id, version]));
+const reviewed = new Map(
+  retirementQuestionReviews.map(({ previous, current }) => [previous, current]),
+);
 export const positionDivergences = topics.map((topic) => {
   const positions = topic.positions
     .map(({ versions: ids, ...position }) => ({
       ...position,
       entries: ids
         .map((id) => {
-          const version = versionById.get(id)!;
+          const version = versionById.get(
+            topic.id === reviewedRetirementQuestion
+              ? (reviewed.get(id) ?? id)
+              : id,
+          )!;
           const measure = measureById(version.measureId);
           const candidate = candidateById(measure.candidate);
           const author = attributionLabel(version.snapshot, candidate.name);

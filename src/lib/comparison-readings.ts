@@ -1,6 +1,10 @@
 import { createHash } from 'node:crypto';
 import { questions, questionThemes } from './questions';
 import { positionDivergences } from './divergence-data';
+import {
+  documentaryRepers,
+  retirementQuestion,
+} from './documentary-indicators';
 
 const divergences = new Map(positionDivergences.map((row) => [row.id, row]));
 export const comparisonReadings = questionThemes
@@ -14,6 +18,9 @@ export const comparisonReadings = questionThemes
         question.id,
         {
           versions: question.entries.map(({ version }) => version.id),
+          ...(question.id === retirementQuestion
+            ? { indicators: documentaryRepers }
+            : {}),
           candidates: question.candidateIds.length,
           coverage: question.coverage,
           alerts: question.alerts,

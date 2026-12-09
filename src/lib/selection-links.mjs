@@ -1,0 +1,37 @@
+export const comparisonFragment = '#comparaison?';
+const comparisonKeys = [
+  'theme',
+  'c',
+  'count',
+  'archives',
+  'question',
+  'revision',
+  'resultats',
+];
+
+/** Legacy query strings can be read. New links never place a selection in the request URL. */
+export function comparisonParameters(address) {
+  const carried = address.hash.startsWith(comparisonFragment);
+  const query = new URLSearchParams(address.search);
+  if (!carried) return { query, carried };
+  const fragment = new URLSearchParams(
+    address.hash.slice(comparisonFragment.length),
+  );
+  for (const key of comparisonKeys) {
+    if (fragment.has(key)) query.set(key, fragment.get(key) ?? '');
+  }
+  return { query, carried };
+}
+
+export function comparisonPath(parameters, path = '/comparer/') {
+  const selection = new URLSearchParams();
+  for (const key of comparisonKeys) {
+    const value = parameters.get(key);
+    if (value) selection.set(key, value);
+  }
+  return path + (selection.size ? comparisonFragment + selection : '');
+}
+
+export function searchSelectionPath(parameters) {
+  return '/recherche/' + (parameters.size ? '#' + parameters.toString() : '');
+}

@@ -349,6 +349,19 @@ const datasets = [
     fields: ['items'],
   },
   {
+    id: 'indicateurs-documentaires',
+    title: 'Repères des engagements et évolutions documentées',
+    path: '/api/indicateurs-documentaires.json',
+    description:
+      'Conditions explicites des propositions et transitions qualifiées.',
+    unit: 'Une grille par engagement et version, ou une cohorte de transitions examinées.',
+    provenance:
+      'Corpus Polradar, passages des sources et états de documents relus.',
+    limits:
+      'La couverture porte sur les grilles, auteurs, textes et dates indiqués. Une valeur null est indisponible.',
+    fields: ['items', 'sourceCommit', 'checked'],
+  },
+  {
     id: 'graphiques',
     title: 'Graphiques intégrables',
     path: '/api/documentation/graphiques.json',

@@ -70,6 +70,7 @@ PUBLIC_SURFACES = {
     'api/qualite-documentaire.json', 'data/enquetes.json',
     'data/choix-suivi.json', 'rss.xml', 'breves/rss.xml', 'sitemap.xml',
 }
+DOCUMENTARY_INDICATORS_SURFACE = 'api/indicateurs-documentaires.json'
 RADAR_SURFACES = {'radar/index.html', 'api/radar/index.json', 'api/radar/registre.json',
                   'api/radar/archives.json', 'api/radar/v1.json'}
 
@@ -79,7 +80,8 @@ def surface_hashes(manifest):
     if 'sha256' not in manifest:
         return {}  # Previous releases remain available for rollback.
     values = manifest['sha256']
-    if (not isinstance(values, dict) or set(values) != PUBLIC_SURFACES
+    if (not isinstance(values, dict)
+            or set(values) not in (PUBLIC_SURFACES, PUBLIC_SURFACES | {DOCUMENTARY_INDICATORS_SURFACE})
             or any(not isinstance(v, str) or not FINGERPRINT.fullmatch(v)
                    for v in values.values())):
         raise ValueError('Invalid public surface manifest')

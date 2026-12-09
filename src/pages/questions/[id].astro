@@ -32,6 +32,8 @@ import { voteCasePath } from '../../lib/legislative-votes.mjs';
 import { voteCases } from '../../lib/votes-data';
 import { proposalTracks } from '../../lib/proposal-data';
 import { retirementPath } from '../../lib/retirement-comparison.mjs';
+import { comparisonPath } from '../../lib/selection-links.mjs';
+import { sourceCommit } from '../../../scripts/release-revision.mjs';
 import '../../styles/questions.css';
 export function getStaticPaths() {
   return questions.map((q) => ({ params: { id: q.id }, props: { q } }));
@@ -154,7 +156,12 @@ const checkLabels = {
     </nav>
   )}
   <nav class="q-related" aria-label="Explorer cette question">
-    <a href={'/comparer/?question=' + q.id} data-compare-return>
+    <a
+      href={comparisonPath(new URLSearchParams({ question: q.id }))}
+      data-compare-return
+      data-question={q.id}
+      data-revision={sourceCommit}
+    >
       Comparer les candidats sur cette question ↗
     </a>
     {q.related && <a href={q.related.href}>{q.related.label} ↗</a>}
@@ -188,6 +195,10 @@ const checkLabels = {
     )}
     {proofRelations.length > 0 && <a href="#preuves">Dossier de preuves ↓</a>}
   </nav>
+  <p id="question-edition-note" class="muted" hidden>
+    Ce dossier affiche l’édition courante. L’édition liée à la sélection est
+    indisponible.
+  </p>
   {q.id === 'fiscalite-csg-salaires' && <DossierPaie />}
   {q.id === 'fiscalite-csg-salaires' && <CSGPaie />}
   {territory && <DossierTerritoire mode={territory} />}
@@ -463,14 +474,15 @@ const checkLabels = {
 
 <script>
   import { comparisonIds, comparisonSlots } from '../../lib/compare-selection';
+  import {
+    comparisonParameters,
+    comparisonPath,
+  } from '../../lib/selection-links.mjs';
   const link = document.querySelector<HTMLAnchorElement>(
     '[data-compare-return]',
   );
-  const selectionFragment = '#comparaison?';
-  if (link && location.hash.startsWith(selectionFragment)) {
-    const from = new URLSearchParams(
-      location.hash.slice(selectionFragment.length),
-    );
+  const { query: from, carried } = comparisonParameters(location);
+  if (link && carried) {
     const to = new URLSearchParams();
     const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
     const ids = comparisonIds(from.get('c'));
@@ -484,7 +496,18 @@ const checkLabels = {
     const slots = comparisonSlots(from.get('count'), ids.length);
     if (slots > Math.max(ids.length, 2)) to.set('count', String(slots));
     if (from.get('archives') === '1') to.set('archives', '1');
-    if (to.size) link.hash = selectionFragment + to.toString();
+    const revision = from.get('revision');
+    if (revision && /^[a-f0-9]{40}$/.test(revision)) {
+      to.set('revision', revision);
+      if (revision !== link.dataset.revision)
+        document
+          .querySelector('#question-edition-note')
+          ?.removeAttribute('hidden');
+    }
+    if (to.size && link.dataset.question) {
+      to.set('question', link.dataset.question);
+      link.href = comparisonPath(to);
+    }
   }
 </script>
 

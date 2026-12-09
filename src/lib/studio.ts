@@ -60,6 +60,11 @@ import {
 } from './campaign-visuals-view.mjs';
 import { evolution } from './proposal-data';
 import {
+  documentaryEvolution,
+  documentaryRepers,
+  type DocumentaryIndicator,
+} from './documentary-indicators';
+import {
   evidenceDate,
   evolutionKinds,
   stateValue,
@@ -111,6 +116,7 @@ interface Item {
   rows: Cell[][];
   generated?: boolean;
   radarComparison?: RadarComparison;
+  documentaryIndicator?: DocumentaryIndicator;
 }
 const items: Item[] = [];
 function publish(
@@ -122,6 +128,7 @@ function publish(
   rows: Cell[][],
   live?: string,
   radarComparison?: RadarComparison,
+  documentaryIndicator?: DocumentaryIndicator,
 ) {
   const id = family + '-' + key;
   if (!/^[a-z0-9][a-z0-9-]+$/.test(id) || items.some((i) => i.id === id))
@@ -136,6 +143,7 @@ function publish(
     live: live ?? '/graphiques/studio/' + id + '.svg',
     generated: !live,
     radarComparison,
+    documentaryIndicator,
   });
 }
 
@@ -801,6 +809,140 @@ if (radarPriorities) {
     ]),
   );
 }
+function publishDocumentaryIndicator(
+  family: 'retraites' | 'evolution',
+  key: string,
+  indicator: DocumentaryIndicator,
+  lines: { name: string; reading: string }[],
+  columns: string[],
+  rows: Cell[][],
+) {
+  publish(
+    family,
+    key,
+    indicator.title,
+    studioCard({
+      desk:
+        family === 'retraites'
+          ? 'Ce que l’engagement précise'
+          : 'Propositions · évolution',
+      title: indicator.title,
+      date:
+        'Revue du ' +
+        formatDate(indicator.dates.reviewedOn) +
+        ' · Méthode v' +
+        indicator.method.version,
+      lines,
+      note: indicator.summary + ' ' + indicator.limits,
+      sources: [
+        ...new Map(
+          indicator.sources.map((s) => [s.id, { label: s.title, url: s.url }]),
+        ).values(),
+      ],
+      page: indicator.url,
+    }),
+    ['Révision', 'Version de méthode', 'Revue', ...columns],
+    rows.map((row) => [
+      indicator.sourceCommit,
+      indicator.method.version,
+      indicator.dates.reviewedOn,
+      ...row,
+    ]),
+    undefined,
+    undefined,
+    indicator,
+  );
+}
+
+for (const indicator of documentaryRepers) {
+  publishDocumentaryIndicator(
+    'retraites',
+    indicator.id,
+    indicator,
+    indicator.repers.map((facet) => ({
+      name: facet.label,
+      reading:
+        (facet.state === 'D' ? '' : facet.stateLabel + ' · ') + facet.text,
+    })),
+    [
+      'Version relue',
+      'Auteur',
+      'Documentés',
+      'Applicables',
+      'Repère',
+      'État',
+      'Texte et conditions',
+      'Passages',
+      'Sources',
+    ],
+    indicator.repers.map((facet) => [
+      indicator.references.version,
+      indicator.references.author,
+      indicator.numerator,
+      indicator.denominator,
+      facet.label,
+      facet.stateLabel,
+      facet.text,
+      facet.sources.map(({ passage }) => passage).join(' | '),
+      facet.sources.map(({ url }) => url).join(' | '),
+    ]),
+  );
+}
+publishDocumentaryIndicator(
+  'evolution',
+  'ce-qui-a-change',
+  documentaryEvolution,
+  documentaryEvolution.events
+    .filter(
+      (event) =>
+        event.inWindow === 'dans-fenetre' &&
+        ['evolution', 'retrait'].includes(event.kind),
+    )
+    .flatMap((event) => [
+      {
+        name: 'Avant · ' + event.before.date.value,
+        reading: event.before.text,
+      },
+      { name: 'Après · ' + event.after.date.value, reading: event.after.text },
+    ]),
+  [
+    'Début inclus',
+    'Fin exclue',
+    'Cohorte N',
+    'Comparés Q',
+    'Avec évolution K',
+    'Événements E',
+    'Auteur',
+    'Qualification',
+    'Datation',
+    'Avant',
+    'Après',
+    'Écart',
+    'Unité de l’écart',
+    'Source avant',
+    'Source après',
+  ],
+  documentaryEvolution.events.map((event) => [
+    documentaryEvolution.window.start,
+    documentaryEvolution.window.end,
+    documentaryEvolution.categories.N,
+    documentaryEvolution.categories.Q,
+    documentaryEvolution.categories.K,
+    documentaryEvolution.categories.E,
+    event.author,
+    event.kindLabel,
+    event.inWindow === 'date-indeterminee'
+      ? 'Date indéterminée'
+      : event.after.dateLabel,
+    event.before.text,
+    event.after.text,
+    event.delta?.value ?? null,
+    event.delta?.unit ?? null,
+    event.before.source.url,
+    event.after.source.url,
+  ]),
+);
+
 for (const map of studioMaps())
   publish(map.family, map.id, map.title, map.graphic, map.cols, map.records);
 export const studioItems = items;
@@ -842,28 +984,39 @@ export const studioEmbedEditions = new Map(
     .filter(
       (item) =>
         (!item.generated && item.family !== 'retraites') ||
-        item.id.startsWith('radar-paire-'),
+        item.id.startsWith('radar-paire-') ||
+        item.documentaryIndicator,
     )
-    .map(({ id, live, graphic: original, columns, rows }) => {
-      const { svg, ...graphic } = original;
-      const data = {
-        version: 1,
+    .map(
+      ({
         id,
-        graphic,
-        rights: studioRights,
+        live,
+        graphic: original,
         columns,
         rows,
-      };
-      const edition = createHash('sha256')
-        .update(svg)
-        .update(JSON.stringify(data))
-        .digest('hex');
-      const frozen = {
-        ...graphic,
-        svg: withStudioData(svg, { ...data, edition }),
-      };
-      return [id, { original, live, frozen }] as const;
-    }),
+        documentaryIndicator,
+      }) => {
+        const { svg, ...graphic } = original;
+        const data = {
+          version: 1,
+          id,
+          graphic,
+          rights: studioRights,
+          columns,
+          rows,
+          ...(documentaryIndicator ? { documentaryIndicator } : {}),
+        };
+        const edition = createHash('sha256')
+          .update(svg)
+          .update(JSON.stringify(data))
+          .digest('hex');
+        const frozen = {
+          ...graphic,
+          svg: withStudioData(svg, { ...data, edition }),
+        };
+        return [id, { original, live, frozen }] as const;
+      },
+    ),
 );
 
 export function studioEmbedEdition(id: string) {

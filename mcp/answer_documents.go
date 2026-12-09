@@ -384,6 +384,12 @@ func (c *snapshot) answerUnspecifiedNuclear(result *documentaryAnswer) error {
 	result.Links = append(result.Links,
 		answerLink{"Production d’électricité nucléaire", site + "/questions/climat-production-nucleaire/"},
 		answerLink{"Dissuasion nucléaire et moyens de défense", site + "/questions/europe-defense-moyens/"})
+	result.Clarifications = []answerLink{
+		{"Production d’électricité nucléaire", searchQuestionURL("Quelles propositions sur l’électricité nucléaire ?")},
+		{"Dissuasion militaire", searchQuestionURL("Quelles propositions sur la dissuasion nucléaire ?")},
+	}
+	result.Coverage.URL = site + "/recherche/#" + url.Values{"q": {"nucléaire"}}.Encode()
+	result.Links[0] = answerLink{"Élargir la recherche sur le nucléaire", result.Coverage.URL}
 	return nil
 }
 
@@ -569,15 +575,13 @@ func (c *snapshot) answerComparison(result *documentaryAnswer, topic string, peo
 		ids[i] = person.ID
 	}
 	result.Title = q.str("title")
-	if len(ids) <= 3 {
-		href := site + "/comparer/#comparaison?" + (url.Values{"question": {q.str("id")}, "c": {strings.Join(ids, ",")}}).Encode()
-		result.Links = append(result.Links, answerLink{"Retrouver cette sélection dans le comparateur", href})
-	}
+	result.Links = append(result.Links, answerLink{"Retrouver cette sélection dans le comparateur", comparisonURL(ids, q.str("id"), "")})
 	// The question page is a canonical entry independent of client state.
 	if href := answerPageURL(q.str("url")); href != "" {
 		result.Coverage.URL = href
 		result.Links = append(result.Links, answerLink{"Lire la question et toutes ses positions", href})
 	}
+	result.Links = append(result.Links, answerLink{"Ouvrir cette sélection dans la même édition", comparisonURL(ids, q.str("id"), c.commit)})
 	claim := requestedProgrammeClaim(question, topic)
 	rows, err := c.answerComparisonRows(q.str("id"), ids)
 	if err != nil {
@@ -628,6 +632,9 @@ func (c *snapshot) answerComparison(result *documentaryAnswer, topic string, peo
 		result.describe("partiel", "autres_positions", "Les passages supplémentaires sont résumés. La page de la question donne les positions, les conditions et les sources complètes.")
 	case requested == nil:
 		result.describe("partiel", "selection_non_confirmee", "La comparaison présente les candidatures identifiées dans la question. Une liste explicite permet de confirmer la sélection.")
+	}
+	if q.str("id") == "retraites-conditions-depart" && c.contract.major("indicateurs-documentaires") == dataMajor {
+		return c.attachComparisonIndicators(result)
 	}
 	return nil
 }

@@ -10,6 +10,7 @@ import { economicScenariosPath } from '../lib/economic-scenarios';
 import { sourceCommit } from '../../scripts/release-revision.mjs';
 import '../styles/comparison-tabs.css';
 import '../styles/questions.css';
+import '../styles/documentary-indicators.css';
 
 const readingsByTheme = new Map(
   comparisonReadings.map(({ theme, digest }) => [theme, digest]),
@@ -42,6 +43,21 @@ const readingsByTheme = new Map(
       </a>
     </nav>
   </header>
+  <aside
+    id="comparison-edition-warning"
+    class="panel"
+    aria-labelledby="comparison-edition-title"
+    hidden
+  >
+    <h2 id="comparison-edition-title">Édition indisponible</h2>
+    <p>
+      Cette adresse désigne une autre édition. Vous pouvez rouvrir les mêmes
+      critères avec le corpus actuel.
+    </p>
+    <a id="comparison-current-edition" href="/comparer/">
+      Ouvrir cette sélection dans l’édition courante
+    </a>
+  </aside>
   <form
     id="compare-form"
     class="compare-builder"
@@ -263,6 +279,14 @@ const readingsByTheme = new Map(
         <button
           class="button small"
           type="button"
+          id="comparison-native-share"
+          hidden
+        >
+          Partager le lien
+        </button>
+        <button
+          class="button small"
+          type="button"
           id="comparison-export"
           disabled
         >
@@ -273,10 +297,23 @@ const readingsByTheme = new Map(
         </button>
       </div>
     </div>
+    <p class="comparison-edition">
+      <label>
+        <input id="comparison-pin" type="checkbox" /> Figer l’édition dans les
+        liens
+      </label>
+      <span id="comparison-edition-mode">Sélection sur l’édition courante</span>
+    </p>
     <label id="comparison-share-fallback" hidden>
       Lien de comparaison
       <input type="text" readonly />
     </label>
+    <section
+      id="comparison-brief"
+      class="documentary-readout"
+      aria-label="Conditions documentées"
+      hidden
+    ></section>
     <div id="comparison-positions" hidden></div>
     <div id="comparison-metrics" class="metric-plots"></div>
     <nav class="comparison-jumps" aria-label="Candidats comparés" hidden></nav>
@@ -341,6 +378,22 @@ const readingsByTheme = new Map(
 </Base>
 
 <style>
+  #comparison-native-share[hidden] {
+    display: none;
+  }
+  .comparison-edition {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.3rem 1rem;
+    margin-block: 0.65rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+  .comparison-edition label {
+    color: var(--text);
+    font-weight: 620;
+  }
   .compare-hero {
     display: flex;
     flex-wrap: wrap;

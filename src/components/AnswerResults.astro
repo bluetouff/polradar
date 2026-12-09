@@ -1,5 +1,6 @@
 ---
 import { sourceCommit } from '../../scripts/release-revision.mjs';
+import '../styles/documentary-indicators.css';
 interface Props {
   queryId: string;
   catalogueId?: string;
@@ -25,7 +26,15 @@ const { queryId, catalogueId } = Astro.props;
     <p id="answer-filters" class="answer-help" hidden></p>
     <p id="answer-saved" class="answer-help" hidden></p>
     <p id="answer-explanation"></p>
+    <nav id="answer-choices" aria-label="Préciser le sujet" hidden></nav>
+    <p id="answer-preview-coverage" class="answer-help" hidden></p>
   </header>
+  <section
+    id="answer-comparison-summary"
+    class="documentary-readout"
+    aria-label="Conditions documentées"
+    hidden
+  ></section>
   <div class="answer-actions" role="group" aria-label="Poursuivre la recherche">
     <button id="answer-refine" type="button">
       Modifier la question
@@ -65,6 +74,12 @@ const { queryId, catalogueId } = Astro.props;
 </section>
 
 <style>
+  #answer-choices:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-block-start: 0.65rem;
+  }
   #answer-panel {
     max-inline-size: 56rem;
     min-inline-size: 0;

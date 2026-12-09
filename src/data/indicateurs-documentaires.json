@@ -1,0 +1,152 @@
+{
+  "reviewedOn": "2026-12-09",
+  "repers": [
+    {
+      "version": "attal-retraites-1-v2",
+      "facets": {
+        "age": {
+          "state": "D",
+          "text": "Suppression de l’âge légal. Chacun choisirait sa date de départ.",
+          "proofs": [
+            {
+              "source": "attal-index-retraite-duree-cotisation",
+              "anchor": "supprimer l'âge légal de départ"
+            }
+          ]
+        },
+        "duree": {
+          "state": "M",
+          "text": "Le texte retient la durée de cotisation sans fixer le nombre d’années ou de trimestres.",
+          "proofs": [{ "source": "attal-index-retraite-duree-cotisation" }]
+        },
+        "acces": {
+          "state": "M",
+          "text": "La fiche annonce des règles universelles et décrit les publics visés. Elle ne donne pas les conditions détaillées de liquidation.",
+          "proofs": [{ "source": "attal-index-retraite-duree-cotisation" }]
+        },
+        "pension": {
+          "state": "D",
+          "text": "Décote pour un départ anticipé et surcote pour une carrière prolongée. Barème non publié dans la fiche.",
+          "proofs": [{ "source": "attal-index-retraite-duree-cotisation" }]
+        },
+        "calendrier": {
+          "state": "M",
+          "text": "La fiche de campagne ne donne pas de date d’application.",
+          "proofs": [{ "source": "attal-index-retraite-duree-cotisation" }]
+        }
+      }
+    },
+    {
+      "version": "lepen-retraites-age-carriere-v2",
+      "facets": {
+        "age": {
+          "state": "D",
+          "text": "Départs de 60 à 62 ans selon l’âge du premier emploi. Le document écrit maintient le taux plein automatique à 67 ans.",
+          "proofs": [
+            { "source": "rn-retraites-17-novembre-2026" },
+            {
+              "source": "lepen-retraites-document-24-novembre",
+              "anchor": "Elle maintient le taux plein automatique à 67 ans",
+              "passage": "Volet sur la répartition, après les conditions de fin de carrière"
+            }
+          ]
+        },
+        "duree": {
+          "state": "D",
+          "text": "40 à 42 annuités selon l’âge au premier emploi. Le plancher de liquidation de 160 trimestres est une règle distincte.",
+          "proofs": [
+            { "source": "rn-retraites-17-novembre-2026" },
+            {
+              "source": "lepen-retraites-document-24-novembre",
+              "version": "lepen-fixer-un-plancher-de-160-trimestres-v2"
+            }
+          ]
+        },
+        "acces": {
+          "state": "D",
+          "text": "Le premier emploi stable correspond à six mois à temps plein, apprentissage et alternance compris. Le régime des carrières longues est maintenu s’il est plus favorable.",
+          "proofs": [
+            {
+              "source": "lepen-retraites-document-24-novembre",
+              "anchor": "l’âge du premier emploi stable",
+              "passage": "Le premier emploi devient un critère pour calculer votre retraite"
+            }
+          ]
+        },
+        "pension": {
+          "state": "D",
+          "text": "Décote de 2,5 % par trimestre manquant, plafonnée à 50 %. L’articulation avec le taux plein automatique à 67 ans reste à préciser dans le document.",
+          "proofs": [
+            {
+              "source": "lepen-retraites-document-24-novembre",
+              "version": "lepen-fixer-un-plancher-de-160-trimestres-v2"
+            }
+          ]
+        },
+        "calendrier": {
+          "state": "D",
+          "text": "Abrogation annoncée au 1er janvier 2028 et déploiement progressif de la réforme globale jusqu’en 2032.",
+          "proofs": [
+            {
+              "source": "lepen-retraites-document-24-novembre",
+              "anchor": "l’abrogation de la réforme d’Emmanuel Macron au 1er janvier 2028"
+            },
+            {
+              "source": "lepen-retraites-document-24-novembre",
+              "anchor": "La réforme globale sera déployée progressivement jusqu’en 2032",
+              "passage": "Calendrier de la réforme globale, dernier paragraphe"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "evolution": {
+    "start": "2022-01-01",
+    "end": "2026-12-10",
+    "tracks": [
+      "groupe-rn-aide-medicale",
+      "philippe-retraites",
+      "melenchon-smic",
+      "melenchon-autonomie"
+    ],
+    "transitions": [
+      {
+        "id": "aide-medicale-2026-10-16",
+        "before": "groupe-rn-aide-medicale-2023",
+        "after": "groupe-rn-aide-medicale-2026",
+        "author": "Députés du groupe Rassemblement national",
+        "kind": "evolution",
+        "facet": "Soins couverts",
+        "note": "Le texte déposé en 2026 ajoute explicitement les soins liés à la maternité et à la prévention des maladies contagieuses. Les signataires et la procédure diffèrent. L’amendement a été rejeté en commission."
+      },
+      {
+        "id": "philippe-age-cotisation-2026-11-18",
+        "before": "philippe-retraites-septembre-2026",
+        "after": "philippe-retraites-novembre-2026",
+        "author": "Édouard Philippe",
+        "kind": "precision",
+        "facet": "Âge général et durée de cotisation",
+        "note": "Les deux publications indiquent 65 ans et 45 années de cotisation. La seconde précise un déploiement en moins de dix ans."
+      },
+      {
+        "id": "melenchon-smic-2022-2027",
+        "before": "melenchon-smic-2022",
+        "after": "melenchon-smic-2026",
+        "author": "Jean-Luc Mélenchon",
+        "kind": "evolution",
+        "facet": "Montant du SMIC mensuel net",
+        "note": "La cible nominale passe de 1 400 à 1 700 euros nets par mois entre les deux éditions de campagne. La date de publication du second texte reste indéterminée."
+      },
+      {
+        "id": "melenchon-garantie-autonomie-2022-2027",
+        "before": "melenchon-autonomie-2022",
+        "after": "melenchon-autonomie-2026",
+        "author": "Jean-Luc Mélenchon",
+        "kind": "a-relire",
+        "facet": "Population et base de calcul",
+        "note": "La profession de foi et le chapitre actuel décrivent différemment les publics. Il reste à établir si cette différence reflète une modification des conditions ou le niveau de détail des documents."
+      }
+    ]
+  }
+}

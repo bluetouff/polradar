@@ -2,6 +2,10 @@ import {
   comparisonSlots,
   maxComparisonCandidates,
 } from '../lib/compare-selection';
+import {
+  comparisonPath,
+  searchSelectionPath,
+} from '../lib/selection-links.mjs';
 
 export const savedViewsKey = 'polradar.follow.saved.v1';
 const limit = 40;
@@ -52,6 +56,8 @@ export function savedParameters(kind: Kind, input: URLSearchParams) {
     parameters.set('c', candidates.join(','));
     const slots = comparisonSlots(input.get('count'), candidates.length);
     if (slots > candidates.length) parameters.set('count', String(slots));
+    const revision = input.get('revision') ?? '';
+    if (/^[a-f0-9]{40}$/.test(revision)) parameters.set('revision', revision);
   }
   if (input.get('archives') === '1') parameters.set('archives', '1');
   return parameters.toString();
@@ -131,9 +137,10 @@ export async function saveView(
 }
 
 export function savedViewLink(view: SavedView) {
-  const start =
-    view.kind === 'search' ? '/recherche/#' : '/comparer/#comparaison?';
-  return start + view.parameters;
+  const selection = new URLSearchParams(view.parameters);
+  return view.kind === 'search'
+    ? searchSelectionPath(selection)
+    : comparisonPath(selection);
 }
 
 export async function removeSavedView(view: SavedView) {

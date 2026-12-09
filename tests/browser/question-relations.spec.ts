@@ -79,7 +79,10 @@ test('une proposition sur le prix de l’électricité reste un complément sur 
     .toBeLessThanOrEqual(320);
   await expect(
     page.getByRole('link', { name: /Comparer les candidats/ }),
-  ).toHaveAttribute('href', '/comparer/?question=climat-production-nucleaire');
+  ).toHaveAttribute(
+    'href',
+    '/comparer/#comparaison?question=climat-production-nucleaire',
+  );
 });
 
 test('une version à relire garde le passage cité et donne accès à la version courante', async ({

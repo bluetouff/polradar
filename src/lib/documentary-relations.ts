@@ -87,6 +87,8 @@ function buildRelations() {
 
   for (const question of questions) {
     for (const { id, ...relation } of question.relations) add(relation, id);
+    for (const { id, ...relation } of question.historicalRelations)
+      add(relation, id);
   }
 
   const endOfLife = questions.find(({ id }) => id === endOfLifeQuestion)!;

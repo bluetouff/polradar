@@ -33,7 +33,7 @@ type publishedCollection struct {
 
 func indexedCollection(name string) bool {
 	switch name {
-	case "sources", "debats", "economie", "radar":
+	case "sources", "debats", "economie", "radar", "indicateurs-documentaires":
 		return true
 	default:
 		return false
@@ -78,8 +78,20 @@ func (c *snapshot) readPublishedCollection(name string, def collection, limit in
 		json.Unmarshal(doc[def.key], &data.rows) != nil || data.rows == nil {
 		return nil, invalidCorpus
 	}
-	if (name == "debats" || name == "simulation-budgetaire" || name == "radar") && record(doc).str("sourceCommit") != c.commit {
+	if (name == "debats" || name == "simulation-budgetaire" || name == "radar" ||
+		name == "indicateurs-documentaires") && record(doc).str("sourceCommit") != c.commit {
 		return nil, invalidCorpus
+	}
+	if name == "indicateurs-documentaires" {
+		var version int
+		if json.Unmarshal(doc["version"], &version) != nil || version != dataMajor {
+			return nil, invalidCorpus
+		}
+		for _, indicator := range data.rows {
+			if indicator.str("sourceCommit") != c.commit || indicator.str("id") == "" {
+				return nil, invalidCorpus
+			}
+		}
 	}
 	if name == "comparaisons-sondages" {
 		var version, days int

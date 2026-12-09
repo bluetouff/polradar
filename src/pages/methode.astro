@@ -1,6 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import {
+  documentaryFacets,
+  documentaryStates,
+} from '../lib/documentary-indicator-method.mjs';
 
 const topics = {
   attribution: 'Attribution des propositions',
@@ -13,6 +17,8 @@ const topics = {
   sondages: 'Scénarios et échantillons',
   dates: 'Dates et flux RSS',
   marches: 'Prix des contrats et intentions de vote',
+  'reperes-documentaires': 'Ce que l’engagement précise',
+  'transitions-documentaires': 'Ce qui a changé',
 };
 ---
 
@@ -150,6 +156,92 @@ const topics = {
       <a class="method-related" href="/marches-predictifs/">
         Consulter les marchés ↗
       </a>
+    </article>
+    <article class="panel" id="reperes-documentaires" tabindex="-1">
+      <h2>{topics['reperes-documentaires']}</h2>
+      <p>
+        La grille « Règles de départ à la retraite », version 1, compte une fois
+        chaque repère, pour un engagement et une version. Elle décrit ce que les
+        textes examinés permettent de préciser. Les effets et la faisabilité de
+        la réforme demandent d’autres preuves.
+      </p>
+      <details>
+        <summary>Critères, états et calcul</summary>
+        <ul>
+          {Object.values(documentaryFacets).map(([label, criterion]) => (
+            <li>
+              <strong>{label}.</strong> {criterion}
+            </li>
+          ))}
+        </ul>
+        <ul>
+          {Object.entries(documentaryStates).map(([id, label]) => (
+            <li>
+              {id} · {label}
+            </li>
+          ))}
+        </ul>
+        <p>
+          Les repères applicables sont D + M + R + C. Le résultat vaut 100 × D /
+          A quand A est positif et que R et U valent zéro. Les contradictions
+          comptent dans A. Une exclusion N doit être motivée.
+        </p>
+        <p>
+          Exemple synthétique. Trois D, un M, un R et un N donnent cinq repères
+          applicables et un taux indisponible. Une fois R relu et classé M, la
+          part documentée atteint 60 %.
+        </p>
+      </details>
+      <p>
+        Relecture arrêtée le 9 décembre 2026. La première édition porte sur les
+        propositions de Gabriel Attal et Marine Le Pen. Chaque résultat donne la
+        version relue, les pièces et la date de calcul.
+      </p>
+      <a href="/questions/retraites-conditions-depart/">
+        Voir le dossier des retraites
+      </a>
+    </article>
+    <article class="panel" id="transitions-documentaires" tabindex="-1">
+      <h2>{topics['transitions-documentaires']}</h2>
+      <p>
+        Version 1. Les changements de fond et les retraits explicites reposent
+        sur deux états attribués, une condition citée et une date politique ou
+        de publication. Une nouvelle version de fiche peut enrichir la
+        documentation.
+      </p>
+      <details>
+        <summary>Cohorte, dates et calcul</summary>
+        <p>
+          Le lot relu comprend l’AME dans deux textes du groupe RN, les
+          conditions de retraite d’Édouard Philippe, le SMIC et la garantie
+          d’autonomie de Jean-Luc Mélenchon. Le texte collectif du NFP de 2024
+          reste hors de la trajectoire personnelle.
+        </p>
+        <p>
+          La fenêtre commence le 1er janvier 2022 et s’arrête au 10 décembre
+          2026 exclu. N compte les engagements de la cohorte, Q les engagements
+          dont au moins une transition a été qualifiée dans la fenêtre, K ceux
+          avec une évolution ou un retrait établi et E les événements distincts.
+          Q nul laisse le résultat indisponible.
+        </p>
+        <p>
+          Une date de consultation est conservée comme telle. Une date de
+          précision mensuelle qui chevauche une borne reste incertaine. Un écart
+          chiffré exige une même grandeur, unité, devise, base de prix, période
+          et population.
+        </p>
+        <p>
+          Exemple réel. Les députés du groupe RN étendent le champ des soins
+          proposés dans le texte déposé le 16 octobre 2026. Ce dépôt documente
+          une transition. Les publications reprenant ce dépôt ne créent aucun
+          événement supplémentaire.
+        </p>
+      </details>
+      <p>
+        Relecture arrêtée le 9 décembre 2026. Les dépôts, publications,
+        consultations et enregistrements se lisent séparément dans l’export.
+      </p>
+      <a href="/evolution/#ce-qui-a-change">Lire les états et les sources</a>
     </article>
   </div>
   <div class="notice section-space" id="signaler-erreur">

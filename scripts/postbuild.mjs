@@ -246,6 +246,7 @@ for (const resource of [
   'sondages/index.html',
   'api/exports-v1.json',
   'api/qualite-documentaire.json',
+  'api/indicateurs-documentaires.json',
   'rss.xml',
   'breves/rss.xml',
   'sitemap.xml',

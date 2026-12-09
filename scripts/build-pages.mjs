@@ -179,9 +179,14 @@ function assets() {
   }
   return hash(JSON.stringify(sortEntries(Object.fromEntries(walk('')))));
 }
-const radarDay = radarCutoff(new Date());
+const startedAt = new Date();
+const radarDay = radarCutoff(startedAt);
 function build(subset) {
-  const env = { ...process.env, POLRADAR_RADAR_CUTOFF: radarDay };
+  const env = {
+    ...process.env,
+    POLRADAR_RADAR_CUTOFF: radarDay,
+    POLRADAR_INDICATORS_CALCULATED_AT: startedAt.toISOString(),
+  };
   delete env.POLRADAR_FILTER_MEASURES;
   if (subset) {
     atomic(path.join(cache, 'render.json'), JSON.stringify(subset));
@@ -208,6 +213,14 @@ try {
 }
 const plan = new Map();
 const ids = Object.keys(signatures);
+const reviewedVersions = new Set(
+  data('indicateurs-documentaires').repers.map(({ version }) => version),
+);
+const reviewedMeasures = new Set(
+  data('versions')
+    .filter(({ id }) => reviewedVersions.has(id))
+    .map(({ measureId }) => measureId),
+);
 if (
   !process.argv.includes('--full') &&
   previous?.schema === 1 &&
@@ -217,6 +230,8 @@ if (
   Object.entries(previous.refs).every(([id, digest]) => refs[id] === digest)
 ) {
   for (const id of ids) {
+    // These pages carry links and indicators pinned to this build's edition.
+    if (reviewedMeasures.has(id)) continue;
     const entry = Object.hasOwn(previous.pages, id) && previous.pages[id];
     if (entry?.input !== signatures[id] || !/^[0-9a-f]{64}$/.test(entry.blob))
       continue;

@@ -3,6 +3,10 @@ import { candidates, measureById, sourceById, themes, versions } from './data';
 import { positionDivergences } from './divergence-data';
 import { digitalLawSections } from './digital-law-data';
 import { technicalFreshness } from './source-freshness';
+import {
+  retirementQuestionReviews,
+  reviewedRetirementQuestion,
+} from './retirement-question-review';
 
 export function latestSourceCheck(id: string) {
   return technicalFreshness.get(id);
@@ -4969,7 +4973,7 @@ const additionalAnswers: Record<string, string[]> = {
     'asselineau-faire-dependre-depart-retraite-duree-cotisation-v1',
     'saforcada-remplacer-age-legal-par-40-a-43-annuites-v1',
     'tinland-taux-plein-55-60-v1',
-    'lepen-fixer-un-plancher-de-160-trimestres-v1',
+    'lepen-fixer-un-plancher-de-160-trimestres-v2',
     'revillon-apreval-retraite-socle-70-puis-85-ans-v2',
     'lepen-cantonner-trimestres-chomage-v2',
     'lepen-abroger-reforme-retraites-2023-en-2028-v1',
@@ -13042,40 +13046,63 @@ export const questions = definitions.map((q) => {
         'Version déclarée comme réponse et complément : ' + versionId,
       );
   }
+  const reviewed =
+    q.id === reviewedRetirementQuestion ? retirementQuestionReviews : [];
+  function relate(
+    id: string,
+    review?: (typeof retirementQuestionReviews)[number],
+    historic = false,
+  ) {
+    const entry = resolveEntry(id);
+    const { measure, version, refs } = entry;
+    const current = versionMap.get(measure.id + '-v' + measure.revision);
+    if (!current || current.measureId !== version.measureId)
+      throw new Error('Version courante introuvable : ' + measure.id);
+    const relation: QuestionProposalRelation = {
+      id: `question-proposition:${q.id}:${id}`,
+      type: 'question-proposition',
+      origin: { id: q.id, type: 'question', url: href },
+      target: {
+        id,
+        type: 'version',
+        url: `/mesures/${measure.id}/#version-${version.number}`,
+      },
+      qualification: context.has(id) ? 'complement' : 'reponse',
+      justification: historic
+        ? (q.explanations?.[review!.current] ?? 'Réponse du dossier.')
+        : (review?.note ??
+          context.get(id) ??
+          q.explanations?.[id] ??
+          'Réponse du dossier.'),
+      date: { type: 'observation-version', value: version.observedOn },
+      statut: id === current.id ? 'version-courante' : 'version-depassee',
+      versionCitee: id,
+      versionCourante: current.id,
+      regleVersion: 'version-citee',
+      sources: refs.map(({ source, locator, fragment }) => ({
+        id: source.id,
+        url: fragment ? source.url.split('#')[0] + '#' + fragment : source.url,
+        passage: locator,
+      })),
+    };
+    return { ...entry, relation };
+  }
+  const historicalRelations = reviewed.map((review) => {
+    const { relation, version } = relate(review.previous, review, true);
+    if (
+      !answers.has(review.current) ||
+      versionMap.get(review.current)?.measureId !== version.measureId
+    )
+      throw new Error('Relation de retraite à relire : ' + review.current);
+    return relation;
+  });
   const relatedEntries = [...answers, ...context.keys()]
-    .map((id) => {
-      const entry = resolveEntry(id);
-      const { measure, version, refs } = entry;
-      const current = versionMap.get(measure.id + '-v' + measure.revision);
-      if (!current || current.measureId !== version.measureId)
-        throw new Error('Version courante introuvable : ' + measure.id);
-      const relation: QuestionProposalRelation = {
-        id: `question-proposition:${q.id}:${id}`,
-        type: 'question-proposition',
-        origin: { id: q.id, type: 'question', url: href },
-        target: {
-          id,
-          type: 'version',
-          url: `/mesures/${measure.id}/#version-${version.number}`,
-        },
-        qualification: context.has(id) ? 'complement' : 'reponse',
-        justification:
-          context.get(id) ?? q.explanations?.[id] ?? 'Réponse du dossier.',
-        date: { type: 'observation-version', value: version.observedOn },
-        statut: id === current.id ? 'version-courante' : 'version-depassee',
-        versionCitee: id,
-        versionCourante: current.id,
-        regleVersion: 'version-citee',
-        sources: refs.map(({ source, locator, fragment }) => ({
-          id: source.id,
-          url: fragment
-            ? source.url.split('#')[0] + '#' + fragment
-            : source.url,
-          passage: locator,
-        })),
-      };
-      return { ...entry, relation };
-    })
+    .map((id) =>
+      relate(
+        id,
+        reviewed.find(({ current }) => current === id),
+      ),
+    )
     .filter((entry) => !entry.candidate.withdrawnOn)
     .sort(
       (a, b) =>
@@ -13147,6 +13174,7 @@ export const questions = definitions.map((q) => {
     entries,
     complements,
     relations: relatedEntries.map(({ relation }) => relation),
+    historicalRelations,
     candidateIds,
     reviews,
     coverage,
