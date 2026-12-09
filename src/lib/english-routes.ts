@@ -12,6 +12,7 @@ const pairs = [
   { fr: '/', en: '/en/' },
   { fr: '/candidats/', en: '/en/candidates/' },
   { fr: '/questions/', en: '/en/issues/' },
+  { fr: '/breves/', en: '/en/briefs/' },
   { fr: '/recherche/', en: '/en/search/' },
   { fr: '/comparer/', en: '/en/compare/' },
   { fr: '/studio/', en: '/en/studio/' },

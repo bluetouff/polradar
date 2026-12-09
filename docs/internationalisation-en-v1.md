@@ -26,6 +26,12 @@ Le comparatif retraite rend les cinq critères, les deux comptages et les renvoi
 
 Les dossiers français complets restent accessibles depuis les résultats anglais. Le champ `hreflang` relie les pages de recherche et les autres paires d’équivalents éditoriaux. Les éditions anglaises plus ciblées lient leur dossier de référence par le sélecteur de langue.
 
+## Chronologies de programme et brèves
+
+`/en/evolution/programme/` donne accès aux chronologies de programme. Les dates, leur nature, la portée du document, les citations et les adresses des sources viennent du registre des évolutions. Le titre et la note traduits dépendent du dossier et de ses états ordonnés. La traduction de l’énoncé dépend de l’empreinte de l’état. Le CSV et `programmeEvolution` dans le JSON reprennent les mêmes énoncés. La revue des changements et ses indicateurs conservent leur fenêtre et leur périmètre.
+
+`/en/briefs/` reprend les titres et résumés des brèves publiées lorsque les libellés français et la date correspondent à leur empreinte. Les passages traduits intégralement sont aussi liés à l’empreinte de leur corps de texte. Chaque page cite les sources de la brève et lie l’original. Le champ `briefs` de l’export versionné indique la couverture `summary` ou `full`.
+
 ## Vérification
 
 Les tests navigateur couvrent le parcours clavier de recherche, les choix de périmètre, la présentation d’un écart d’édition, les points de rupture et les liens vers les passages. Les tests Go sur le paquet de sortie comparent la preuve canonique FR et EN ainsi que les enveloppes REST et MCP. Les images capturées pendant la recette montrent l’état de l’interface aux largeurs testées.

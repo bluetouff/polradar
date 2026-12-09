@@ -1,2 +1,7 @@
 import { englishEvidencePublication } from '../../lib/documentary-english';
-export const GET = () => Response.json(englishEvidencePublication());
+import { englishBriefPresentations } from '../../lib/english-briefs';
+export const GET = async () =>
+  Response.json({
+    ...englishEvidencePublication(),
+    briefs: await englishBriefPresentations(),
+  });
