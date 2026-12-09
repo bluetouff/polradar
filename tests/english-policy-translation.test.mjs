@@ -95,6 +95,31 @@ test('reviewed translations preserve the cap, eligibility and stated positions',
 test('English proposals keep the direction and scope of quantitative conditions', () => {
   const cases = [
     [
+      'patriotes-tva-carburants-55-sortie-ue',
+      2,
+      /cutting fuel VAT from 20% to 5\.5%, conditional on leaving the EU/,
+    ],
+    [
+      'groupe-rn-part-rsa-aah-reparation-degradations',
+      2,
+      /one tenth of each payment.*at least 90% of the standard RSA amount/,
+    ],
+    [
+      'polony-hausse-remuneration-enseignants-vingt-trente',
+      1,
+      /raise teachers’ pay by 20% to 30%/i,
+    ],
+    [
+      'zemmour-equilibre-budgetaire-2032',
+      2,
+      /€280 billion a year by 2032.*€140 billion to funding tax cuts and €140 billion to reducing the deficit/,
+    ],
+    [
+      'tondelier-livret-renforcer-representation-salaries-conseils',
+      2,
+      /compulsory from 250 employees.*at least one third.*more than 1,000 employees.*at least half.*more than 5,000/,
+    ],
+    [
       'retailleau-nov29-plafonner-ecart-pension-transition-reforme-retraites',
       2,
       /3% in either direction in 2028, 6% in 2029 and 12% in 2030/,
