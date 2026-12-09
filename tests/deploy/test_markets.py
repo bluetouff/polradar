@@ -1,7 +1,11 @@
+from datetime import datetime
 import importlib.util
+import json
 from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
+from unittest.mock import call, patch
 
 spec = importlib.util.spec_from_file_location('markets', Path(__file__).resolve().parents[2] / 'scripts/collect-markets.py')
 markets = importlib.util.module_from_spec(spec)
@@ -80,6 +84,58 @@ class MarketTests(unittest.TestCase):
         self.assertIsNone(row['volume'])
         self.assertNotIn('secret', str(row))
         self.assertGreater(row['observedAt'], OBSERVED)
+
+
+    def test_le_rattrapage_exige_deux_releves_du_matin_a_paris(self):
+        for avant, ouverture, controle in (
+            ('2026-12-09T06:59:59Z', '2026-12-09T07:00:00Z', '2026-12-09T08:17:00Z'),
+            ('2026-07-09T05:59:59Z', '2026-07-09T06:00:00Z', '2026-07-09T07:17:00Z'),
+        ):
+            with self.subTest(controle=controle):
+                now = datetime.fromisoformat(controle)
+                fournisseurs = [
+                    markets.parse_polymarket(poly(), OBSERVED),
+                    markets.parse_kalshi(kalshi(), OBSERVED),
+                ]
+                for row in fournisseurs:
+                    row['observedAt'] = ouverture
+                publication = {'providers': fournisseurs}
+                self.assertTrue(markets.morning_snapshot_ready(publication, now))
+                fournisseurs[1]['observedAt'] = avant
+                self.assertFalse(markets.morning_snapshot_ready(publication, now))
+                fournisseurs[1]['observedAt'] = ouverture
+                fournisseurs[1]['status'] = 'unavailable'
+                self.assertFalse(markets.morning_snapshot_ready(publication, now))
+                fournisseurs[1]['status'] = 'available'
+                fournisseurs[1]['observedAt'] = now.replace(hour=now.hour + 1).isoformat()
+                self.assertFalse(markets.morning_snapshot_ready(publication, now))
+
+    def test_le_rattrapage_economise_la_collecte_et_conserve_les_incidents(self):
+        prev = [
+            markets.parse_polymarket(poly(), OBSERVED),
+            markets.parse_kalshi(kalshi(), OBSERVED),
+        ]
+        now = datetime.fromisoformat('2026-11-18T08:17:00Z')
+        with TemporaryDirectory() as dossier:
+            racine = Path(dossier)
+            publication = racine / 'src/data/prediction-markets.json'
+            publication.parent.mkdir(parents=True)
+            releve = racine / 'artifacts/markets-review.json'
+            with patch.object(markets, 'ROOT', racine), patch.object(sys, 'argv', ['collect-markets.py', '--catchup']), patch.object(markets, 'datetime', wraps=datetime) as horloge:
+                horloge.now.return_value = now
+                frais = [{**row, 'observedAt': '2026-11-18T07:07:00Z'} for row in prev]
+                publication.write_text(json.dumps({'version': 1, 'providers': frais}), encoding='utf-8')
+                with patch.object(markets, 'collect') as collecter:
+                    self.assertEqual(markets.main(), 0)
+                    collecter.assert_not_called()
+                    self.assertFalse(releve.exists())
+
+                publication.write_text(json.dumps({'version': 1, 'providers': prev}), encoding='utf-8')
+                reponses = [frais[0], {**prev[1], 'status': 'unavailable', 'contracts': [], 'volume': None}]
+                with patch.object(markets, 'collect', side_effect=reponses) as collecter:
+                    self.assertEqual(markets.main(), 0)
+                    self.assertEqual(collecter.call_args_list, [call('polymarket'), call('kalshi')])
+                self.assertEqual(json.loads(releve.read_text(encoding='utf-8'))['providers'], reponses)
 
 
 if __name__ == '__main__':

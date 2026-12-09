@@ -1,7 +1,9 @@
 name: Veille des sources
 on:
   schedule:
-    - cron: '0 8 * * *'
+    - cron: '7 8 * * *'
+      timezone: Europe/Paris
+    - cron: '17 9 * * *'
       timezone: Europe/Paris
     - cron: '0 18 * * *'
       timezone: Europe/Paris
@@ -15,12 +17,14 @@ on:
         options: [complet, notices, arcom]
         default: complet
 permissions: {}
+env:
+  POLRADAR_MARKETS_ONLY: ${{ github.event.schedule == '17 9 * * *' }}
 concurrency:
   group: source-watch
   cancel-in-progress: false
 jobs:
   watch:
-    if: github.repository == 'bluetouff/polradar' && github.ref == 'refs/heads/main' && github.event.schedule != '0 18 * * *' && github.event.schedule != '0 20 * * 0' && inputs.passage != 'notices' && inputs.passage != 'arcom'
+    if: github.repository == 'bluetouff/polradar' && github.ref == 'refs/heads/main' && github.event.schedule != '0 18 * * *' && github.event.schedule != '0 20 * * 0' && github.event.schedule != '17 9 * * *' && inputs.passage != 'notices' && inputs.passage != 'arcom'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
@@ -73,6 +77,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ env.POLRADAR_MARKETS_ONLY == 'true' && 'main' || github.sha }}
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -81,28 +86,38 @@ jobs:
       - name: Vérifier la fenêtre sur toute la durée du job
         id: poll-gate
         run: node scripts/check-poll-publication.mjs 15
+      - name: Rattraper les relevés des marchés si nécessaire
+        id: market-catchup
+        if: env.POLRADAR_MARKETS_ONLY == 'true'
+        run: |
+          set -euo pipefail
+          python3 scripts/collect-markets.py --catchup >> "$GITHUB_STEP_SUMMARY"
+          if [[ -s artifacts/markets-review.json ]]; then
+            echo 'needed=true' >> "$GITHUB_OUTPUT"
+          fi
       - run: npm ci --ignore-scripts
+        if: env.POLRADAR_MARKETS_ONLY != 'true' || steps.market-catchup.outputs.needed == 'true'
       - name: Installer le lecteur des notices
-        if: env.POLRADAR_ARCOM_ONLY != 'true'
+        if: env.POLRADAR_ARCOM_ONLY != 'true' && env.POLRADAR_MARKETS_ONLY != 'true'
         run: |
           python3 -m venv "$RUNNER_TEMP/poll-reader"
           "$RUNNER_TEMP/poll-reader/bin/python" -m pip install --isolated --disable-pip-version-check --no-deps --require-hashes --only-binary=:all: -r scripts/requirements/poll-pdf.txt
       - name: Restaurer les validateurs HTTP (sondages)
-        if: env.POLRADAR_ARCOM_ONLY != 'true'
+        if: env.POLRADAR_ARCOM_ONLY != 'true' && env.POLRADAR_MARKETS_ONLY != 'true'
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/collecteurs/sondages.json
           key: polradar-http-main-v1-sondages-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: polradar-http-main-v1-sondages-
       - name: Relever les nouvelles notices de la Commission
-        if: env.POLRADAR_ARCOM_ONLY != 'true'
+        if: env.POLRADAR_ARCOM_ONLY != 'true' && env.POLRADAR_MARKETS_ONLY != 'true'
         run: |
           set -euo pipefail
           options=(--cache .cache/collecteurs/sondages.json)
           if [[ "$POLRADAR_NOTICES_ONLY" == true ]]; then options+=(--new-only); fi
           "$RUNNER_TEMP/poll-reader/bin/python" scripts/collect-polls.py "${options[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Conserver les validateurs HTTP (sondages)
-        if: env.POLRADAR_ARCOM_ONLY != 'true'
+        if: env.POLRADAR_ARCOM_ONLY != 'true' && env.POLRADAR_MARKETS_ONLY != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/collecteurs/sondages.json
@@ -115,7 +130,7 @@ jobs:
           key: polradar-http-main-v1-arcom-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: polradar-http-main-v1-arcom-
       - name: Relever les marchés et les séries
-        if: env.POLRADAR_NOTICES_ONLY != 'true' && env.POLRADAR_ARCOM_ONLY != 'true'
+        if: env.POLRADAR_NOTICES_ONLY != 'true' && env.POLRADAR_ARCOM_ONLY != 'true' && env.POLRADAR_MARKETS_ONLY != 'true'
         run: |
           set -euo pipefail
           python3 scripts/collect-markets.py > artifacts/markets-review.txt || [[ $? == 1 ]]
@@ -138,9 +153,14 @@ jobs:
           name: source-watch-review
           path: artifacts/
       - name: Intégrer les relevés validés
+        if: env.POLRADAR_MARKETS_ONLY != 'true' || steps.market-catchup.outputs.needed == 'true'
         run: |
           set -euo pipefail
-          if [[ "$POLRADAR_ARCOM_ONLY" == true ]]; then
+          if [[ "$POLRADAR_MARKETS_ONLY" == true ]]; then
+            node scripts/refresh-data.mjs --markets-only
+            node scripts/daily-report.mjs --markets-only
+            npx --no-install prettier --write src/data/{prediction-markets,daily-updates}.json
+          elif [[ "$POLRADAR_ARCOM_ONLY" == true ]]; then
             node scripts/import-airtime.mjs --refresh
             node scripts/daily-report.mjs --arcom-only
           elif [[ "$POLRADAR_NOTICES_ONLY" == true ]]; then
@@ -150,11 +170,13 @@ jobs:
             node scripts/refresh-data.mjs
             node scripts/daily-report.mjs
           fi
-          npx --no-install prettier --write src/data/{polls,poll-catalogue,sources,prediction-markets,economy,airtime,daily-updates}.json
+          if [[ "$POLRADAR_MARKETS_ONLY" != true ]]; then
+            npx --no-install prettier --write src/data/{polls,poll-catalogue,sources,prediction-markets,economy,airtime,daily-updates}.json
+          fi
           node scripts/validate-content.mjs
           git diff --check
       - name: Restaurer la file de contrôle des liens
-        if: env.POLRADAR_NOTICES_ONLY != 'true' && env.POLRADAR_ARCOM_ONLY != 'true'
+        if: env.POLRADAR_NOTICES_ONLY != 'true' && env.POLRADAR_ARCOM_ONLY != 'true' && env.POLRADAR_MARKETS_ONLY != 'true'
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/collecteurs/verification-liens
@@ -163,7 +185,7 @@ jobs:
       - name: Contrôler un lot de liens et préparer la synthèse
         id: source_links
         continue-on-error: true
-        if: env.POLRADAR_NOTICES_ONLY != 'true' && env.POLRADAR_ARCOM_ONLY != 'true'
+        if: env.POLRADAR_NOTICES_ONLY != 'true' && env.POLRADAR_ARCOM_ONLY != 'true' && env.POLRADAR_MARKETS_ONLY != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -198,8 +220,11 @@ jobs:
           key: polradar-liens-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Préparer les seuls fichiers de données
         id: bundle
+        if: env.POLRADAR_MARKETS_ONLY != 'true' || steps.market-catchup.outputs.needed == 'true'
         run: |
-          changed=$(python3 scripts/daily-data-files.py pack)
+          options=()
+          if [[ "$POLRADAR_MARKETS_ONLY" == true ]]; then options+=(--markets-only); fi
+          changed=$(python3 scripts/daily-data-files.py pack "${options[@]}")
           printf 'changed=%s\n' "$changed" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.bundle.outputs.changed == 'true'
@@ -209,7 +234,7 @@ jobs:
           if-no-files-found: error
           retention-days: 2
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: ${{ !cancelled() && steps.poll-gate.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.poll-gate.outcome == 'success' && env.POLRADAR_MARKETS_ONLY != 'true' }}
         with:
           name: daily-data-review
           path: |
@@ -251,7 +276,9 @@ jobs:
           path: artifacts/daily-data/
       - name: Vérifier et enregistrer les fichiers quotidiens
         run: |
-          python3 scripts/daily-data-files.py apply
+          options=()
+          if [[ "$POLRADAR_MARKETS_ONLY" == true ]]; then options+=(--markets-only); fi
+          python3 scripts/daily-data-files.py apply "${options[@]}"
           git diff --cached --check
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Actualise les données publiques de Polradar'
       - name: Déclencher la publication habituelle par un push

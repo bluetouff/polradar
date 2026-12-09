@@ -12,6 +12,11 @@ interface Props {
   latestByFamily?: ReturnType<typeof latestCollections>;
 }
 const { runs, latestByFamily = [] } = Astro.props;
+const collectionNames = {
+  sondages: 'Notices de sondage',
+  arcom: 'Relevés hebdomadaires de l’Arcom',
+  marches: 'Marchés prédictifs',
+};
 ---
 
 {runs.map((run) => (
@@ -24,12 +29,7 @@ const { runs, latestByFamily = [] } = Astro.props;
       <Icon name="historique" />
       <time datetime={run.at}>{formatTimestamp(run.at)}</time>
       <span>
-        ·{' '}
-        {run.scope === 'sondages'
-          ? 'Notices de sondage'
-          : run.scope === 'arcom'
-            ? 'Relevés hebdomadaires de l’Arcom'
-            : 'Collecte quotidienne'}
+        · {run.scope ? collectionNames[run.scope] : 'Collecte quotidienne'}
       </span>
     </summary>
     <a
