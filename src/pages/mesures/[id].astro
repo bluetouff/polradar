@@ -6,6 +6,9 @@ import {
   documentCredit,
 } from '../../lib/attribution.mjs';
 import Base from '../../layouts/Base.astro';
+import DocumentaryRepers from '../../components/DocumentaryRepers.astro';
+import { documentaryRepers } from '../../lib/documentary-indicators';
+import { comparisonPath } from '../../lib/selection-links.mjs';
 import ArticleAside from '../../components/ArticleAside.astro';
 import Icon from '../../components/Icon.astro';
 import FollowButton from '../../components/FollowButton.astro';
@@ -48,6 +51,9 @@ export function getStaticPaths() {
     }));
 }
 const { measure } = Astro.props;
+const reviewedIndicator = documentaryRepers.find(
+  ({ references }) => references.commitment === measure.id,
+);
 type MeasureReference = (typeof measure.sourceRefs)[number];
 const sourceHref = (ref: MeasureReference) => {
   const url = sourceById(ref.sourceId).url;
@@ -144,7 +150,7 @@ const related = [
       ]
     : []),
   {
-    href: `/comparer/?${comparison}`,
+    href: comparisonPath(comparison),
     label: comparisonQuestion
       ? 'Comparer sur cette question'
       : 'Comparer sur ce thème',
@@ -279,6 +285,7 @@ const related = [
           ))}
         </div>
       )}
+      {reviewedIndicator && <DocumentaryRepers indicator={reviewedIndicator} />}
       {voteRecords.length > 0 && (
         <MeasureVotes records={voteRecords} revision={measure.revision} />
       )}

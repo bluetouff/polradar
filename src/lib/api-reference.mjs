@@ -52,6 +52,7 @@ const collections = [
   'financements',
   'arcom',
   'graphiques',
+  'indicateurs-documentaires',
 ];
 const collection = segment(
   'collection',
@@ -595,6 +596,33 @@ const schemas = {
           ),
         },
         liens: array(answerLink),
+        clarifications: { ...array(answerLink), maxItems: 2 },
+        indicateurs: {
+          ...array(
+            object({
+              id: str,
+              auteur: str,
+              url,
+              resume: str,
+              limites: str,
+              methode: object({ id: str, version: count, url: str }),
+              versionId: str,
+              conditions: {
+                ...array(
+                  object({
+                    id: str,
+                    label: str,
+                    text: str,
+                    state: str,
+                    sources: array(object({ id: str, url, passage: str })),
+                  }),
+                ),
+                maxItems: 2,
+              },
+            }),
+          ),
+          maxItems: 6,
+        },
         pistes: {
           ...array(answerLink),
           description:

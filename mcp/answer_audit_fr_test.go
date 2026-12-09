@@ -2,6 +2,7 @@ package main
 
 import (
 	"net/url"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -40,6 +41,10 @@ func TestPublishedAuditNuclearScopeAndAttribution(t *testing.T) {
 				!strings.Contains(note.(string), "production d’électricité nucléaire ou la dissuasion militaire") {
 				t.Fatalf("Périmètre incomplet pour %q, total %v : %v", question, total, note)
 			}
+			expectComparisonFields(t, r.Data, map[string]any{
+				"/clarifications/0/libelle": "Production d’électricité nucléaire",
+				"/clarifications/1/libelle": "Dissuasion militaire",
+			})
 			for _, row := range items {
 				if id, _ := answerAt(row, "/id"); id == bouamrane {
 					checkAuditNuclearWithdrawal(t, row)
@@ -122,11 +127,24 @@ func TestPublishedAuditRetirementRelationsAndLink(t *testing.T) {
 		"lepen-fixer-un-plancher-de-160-trimestres": {"2026-11-25", "2026-12-01", "Marine Le Pen", "lepen-retraites-document-24-novembre"},
 	}
 	legacy := c.commit == answerLegacyCommit
+	currentReviewed := c.contract.major("indicateurs-documentaires") == dataMajor
 	reason := "version_depassee"
 	if legacy {
 		reason = "qualification_relation_indisponible"
 		// La fiche du plancher existe déjà, mais cette grille ne la cite pas.
 		delete(expected, "lepen-fixer-un-plancher-de-160-trimestres")
+	}
+	if currentReviewed {
+		reason = "autres_positions"
+		for id, value := range expected {
+			switch id {
+			case "attal-retraites-1":
+				value.source = "attal-index-retraite-duree-cotisation"
+			case "lepen-fixer-un-plancher-de-160-trimestres":
+				value.source = "lepen-retraites-document-24-novembre"
+			}
+			expected[id] = value
+		}
 	}
 	for _, format := range []string{"court", ""} {
 		for _, question := range []string{
@@ -144,6 +162,17 @@ func TestPublishedAuditRetirementRelationsAndLink(t *testing.T) {
 				selection.EscapedFragment() != "comparaison?c=lepen%2Cattal&question="+questionID {
 				t.Fatalf("Lien de partage invalide : %v", link)
 			}
+			if currentReviewed {
+				expectComparisonFields(t, r.Data, map[string]any{
+					"/indicateurs/0/id":        "reperes-lepen-retraites-age-carriere",
+					"/indicateurs/1/id":        "reperes-attal-retraites-1",
+					"/indicateurs/1/versionId": "attal-retraites-1-v2",
+				})
+				link, _ := answerAt(r.Data, "/liens/3/url")
+				if link != comparisonURL([]string{"lepen", "attal"}, questionID, c.commit) {
+					t.Fatalf("Lien d’édition invalide : %v", link)
+				}
+			}
 			seen := map[string]bool{}
 			group, _ := answerAt(r.Data, "/resultats")
 			for _, item := range group.([]any) {
@@ -154,8 +183,12 @@ func TestPublishedAuditRetirementRelationsAndLink(t *testing.T) {
 						return
 					}
 					seen[id.(string)] = true
+					cited := 1
+					if currentReviewed {
+						cited = 2
+					}
 					expectComparisonFields(t, row, map[string]any{
-						"/url": measureURL(id.(string), 1), "/versionId": id.(string) + "-v1",
+						"/url": measureURL(id.(string), cited), "/versionId": id.(string) + "-v" + strconv.Itoa(cited),
 						"/auteur": proof.person, "/statut": "campagne",
 						sourcePath + "/id": proof.source,
 					})
@@ -163,6 +196,13 @@ func TestPublishedAuditRetirementRelationsAndLink(t *testing.T) {
 						if relation, found := answerAt(row, "/relation"); found {
 							t.Errorf("Qualification absente du corpus ancien pour %s : %v", id, relation)
 						}
+					} else if currentReviewed {
+						expectComparisonFields(t, row, map[string]any{
+							"/relation/qualification": "reponse", "/relation/regleVersion": "version-citee",
+							"/relation/versionCitee":    id.(string) + "-v2",
+							"/relation/versionCourante": id.(string) + "-v2",
+							"/relation/statut":          "version-courante",
+						})
 					} else {
 						expectComparisonFields(t, row, map[string]any{
 							"/relation/qualification": "reponse", "/relation/regleVersion": "version-citee",

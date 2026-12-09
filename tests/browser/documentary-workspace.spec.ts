@@ -131,7 +131,7 @@ test('les références de comparaison conservent la sélection utile au dossier'
   const reference = page.locator('#investigation-references a');
   await expect(reference).toHaveAttribute(
     'href',
-    '/comparer/#comparaison?question=climat-production-nucleaire&c=lepen%2Clisnard',
+    '/comparer/#comparaison?c=lepen%2Clisnard&question=climat-production-nucleaire',
   );
   await reference.click();
   await expect(page.locator('.comparison-card')).toHaveCount(2);

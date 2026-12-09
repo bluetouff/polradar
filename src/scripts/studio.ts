@@ -14,6 +14,7 @@ type Publication = Pick<
   | 'columns'
   | 'rows'
   | 'radarComparison'
+  | 'documentaryIndicator'
 > & { liveUrl?: string };
 const node = <T extends HTMLElement>(id: string) =>
   document.getElementById('studio-' + id) as T;
@@ -307,6 +308,9 @@ async function refresh() {
     rights: data.rights,
     columns: data.columns,
     rows: data.rows,
+    ...(data.documentaryIndicator
+      ? { documentaryIndicator: data.documentaryIndicator }
+      : {}),
   });
   root.append(metadata);
   const svg = new XMLSerializer().serializeToString(root);
@@ -414,7 +418,7 @@ function renderSelection(data: Publication) {
     investigationButton.disabled = false;
   }
 }
-async function select(id: string) {
+async function select(id: string, revision?: string) {
   const choice = choices.get(id);
   if (!choice) return;
   const { subject, drawing, poll } = choice;
@@ -466,11 +470,26 @@ async function select(id: string) {
       ).json();
     }
     if (data.id !== id) throw Error('Identifiant invalide');
+    if (
+      revision !== undefined &&
+      data.documentaryIndicator?.sourceCommit !== revision
+    ) {
+      if (request.signal.aborted) return;
+      node('proof').removeAttribute('aria-busy');
+      node('proof').hidden = true;
+      node('prompt').hidden = false;
+      feedback(
+        'L’édition de ce résultat est indisponible. Choisissez à nouveau le graphique pour ouvrir l’édition courante.',
+      );
+      return;
+    }
     safeLinks(data);
     if (request.signal.aborted) return;
     selection = data;
     liveOption.disabled =
-      data.liveUrl === undefined || Boolean(data.radarComparison);
+      data.liveUrl === undefined ||
+      Boolean(data.radarComparison) ||
+      revision !== undefined;
     if (liveOption.disabled) mode.value = 'figee';
     await refresh();
     if (request.signal.aborted) return;
@@ -556,7 +575,19 @@ function openHash() {
     family.value = archives;
     chooseFamily();
   } else {
-    void select(choices.has(hash()) ? hash() : 'economie-inflation');
+    const [id, params] = hash().split('?', 2);
+    const revision = new URLSearchParams(params).get('revision');
+    if (revision !== null && !choices.has(id)) {
+      clearSelection();
+      node('proof').hidden = true;
+      node('prompt').hidden = false;
+      feedback('L’édition de ce graphique est indisponible.');
+      return;
+    }
+    void select(
+      choices.has(id) ? id : 'economie-inflation',
+      revision ?? undefined,
+    );
   }
 }
 family.addEventListener('change', () => {

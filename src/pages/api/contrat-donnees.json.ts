@@ -26,6 +26,7 @@ export function GET() {
       debats: 1,
       'simulation-budgetaire': 1,
       'scenarios-economiques': 1,
+      'indicateurs-documentaires': 1,
     },
   });
 }

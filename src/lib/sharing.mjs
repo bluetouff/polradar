@@ -1,3 +1,5 @@
+import { comparisonFragment } from './selection-links.mjs';
+
 const segmenter = new Intl.Segmenter('fr', { granularity: 'grapheme' });
 const graphemes = (value) =>
   [...segmenter.segment(value)].map((s) => s.segment);
@@ -11,7 +13,7 @@ export function shareLinks(title, canonical, preserveComparison = false) {
   if (
     !preserveComparison ||
     page.pathname !== '/comparer/' ||
-    !page.hash.startsWith('#comparaison?')
+    !page.hash.startsWith(comparisonFragment)
   )
     page.hash = '';
   const url = page.href;
@@ -21,9 +23,9 @@ export function shareLinks(title, canonical, preserveComparison = false) {
     .trim();
   const characters = graphemes(clean || 'Polradar');
   const available = 300 - graphemes(url).length - 1;
-  if (available < 1)
+  if (available < 1 && !preserveComparison)
     throw new Error('Adresse trop longue pour un partage Bluesky');
-  const limit = Math.min(160, available);
+  const limit = available > 0 ? Math.min(160, available) : 160;
   const text =
     characters.length > limit
       ? characters.slice(0, Math.max(0, limit - 1)).join('') + '…'
@@ -39,13 +41,17 @@ export function shareLinks(title, canonical, preserveComparison = false) {
       label: 'X',
       href: intent('https://twitter.com/intent/tweet', { text, url }),
     },
-    {
-      id: 'bluesky',
-      label: 'Bluesky',
-      href: intent('https://bsky.app/intent/compose', {
-        text: `${text}\n${url}`,
-      }),
-    },
+    ...(available > 0
+      ? [
+          {
+            id: 'bluesky',
+            label: 'Bluesky',
+            href: intent('https://bsky.app/intent/compose', {
+              text: `${text}\n${url}`,
+            }),
+          },
+        ]
+      : []),
     {
       id: 'linkedin',
       label: 'LinkedIn',
