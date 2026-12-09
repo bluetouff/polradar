@@ -35,6 +35,33 @@ def _is_https(value):
         return False
 
 
+def citation_context(document):
+    """Use turn-local references for source URLs in a structured MCP answer."""
+    aliases = {}
+
+    def collect(node):
+        if isinstance(node, dict):
+            source = node.get("urlSource")
+            if _is_https(source) and not node.get("etatPreuve"):
+                aliases.setdefault(source, f"cite-{len(aliases) + 1}")
+            for value in node.values():
+                collect(value)
+        elif isinstance(node, list):
+            for value in node:
+                collect(value)
+
+    def replace(node):
+        if isinstance(node, dict):
+            return {key: replace(value) for key, value in node.items()}
+        if isinstance(node, list):
+            return [replace(value) for value in node]
+        return aliases.get(node, node) if isinstance(node, str) else node
+
+    collect(document)
+    context = replace(document) if aliases else document
+    return context, {ref: url for url, ref in aliases.items()}
+
+
 def _same_document(citation, source):
     # An unanchored citation can identify the selected source. A different
     # fragment on the same document can be evidence for a different fact.

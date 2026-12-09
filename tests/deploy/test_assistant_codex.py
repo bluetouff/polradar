@@ -609,13 +609,14 @@ class AssistantBenchmark(unittest.TestCase):
     def test_client_sends_the_original_question_before_starting_codex(self):
         question = "Combien de jours le dispositif de garde prévoit-il ?"
         endpoint = BENCH["PUBLIC"]
-        source = "https://example.test/notice"
-        data = {"etat": "documente", "resultats": [{"chiffres": [{
+        source = "https://example.test/document/Q3aH7WxNb2vKVp4Z/notice.pdf#page=8"
+        data = {"etat": "documente", "resultats": [{"sources": [{"url": source}], "chiffres": [{
             "valeurCitable": "4 jours", "urlSource": source,
         }]}]}
         envelope = {"revisionDuSite": REVISIONS[0], "revisionDuService": REVISIONS[1], "donnees": data}
         rpc = Mock(return_value={"structuredContent": envelope})
         selected = answer("documente", ("4 jours", [source]))
+        selection = answer("documente", ("4 jours", ["cite-1"]))
 
         def run_model(command, **options):
             rpc.assert_called_once_with("tools/call", {
@@ -624,8 +625,9 @@ class AssistantBenchmark(unittest.TestCase):
                 },
             }, endpoint=endpoint)
             self.assertTrue(options["input"].endswith(question))
-            self.assertIn(source, options["input"])
-            Path(command[command.index("--output-last-message") + 1]).write_text(json.dumps(selected))
+            self.assertIn('"urlSource":"cite-1"', options["input"])
+            self.assertNotIn(source, options["input"])
+            Path(command[command.index("--output-last-message") + 1]).write_text(json.dumps(selection))
             options["stdout"].write(b'{"type":"turn.completed","usage":{}}\n')
             return subprocess.CompletedProcess(command, 0)
 
@@ -636,6 +638,7 @@ class AssistantBenchmark(unittest.TestCase):
         self.assertEqual(len(calls), 1)
         self.assertEqual(calls[0]["arguments"]["question"], question)
         self.assertEqual(calls[0]["envelope"], envelope)
+        self.assertEqual(data["resultats"][0]["chiffres"][0]["urlSource"], source)
 
     def test_base_client_chooses_tools_without_a_preflight_or_rewriting(self):
         question = "Combien de jours le dispositif de garde prévoit-il ?"
@@ -694,7 +697,7 @@ class AssistantBenchmark(unittest.TestCase):
             self.assertIn("decision", schema["required"])
             self.assertIn("Non", schema["properties"]["decision"]["properties"]["valeur"]["enum"])
             self.assertIn("Un résultat vide ne suffit pas", options["input"])
-            response = {**selected, "decision": {"valeur": "Non", "citations": [source]}}
+            response = {**selected, "decision": {"valeur": "Non", "citations": ["cite-1"]}}
             Path(command[command.index("--output-last-message") + 1]).write_text(json.dumps(response))
             options["stdout"].write(b'{"type":"turn.completed","usage":{}}\n')
             return subprocess.CompletedProcess(command, 0)
@@ -716,6 +719,18 @@ class AssistantBenchmark(unittest.TestCase):
                 path.write_text(json.dumps(response))
                 observed = [call({}, {"source": source})]
                 self.assertEqual(BENCH["read_answer"](path, decision_calls=observed), selected)
+
+    def test_client_resolves_only_references_from_this_context(self):
+        source = "https://example.test/notice.pdf#page=8"
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "answer.json"
+            path.write_text(json.dumps(answer("documente", ("4 jours", ["cite-2"]))))
+            with self.assertRaisesRegex(ValueError, "Repère de citation inconnu"):
+                BENCH["read_answer"](path, citation_urls={"cite-1": source})
+            other = "https://example.test/notice.pdf#page=9"
+            selected = answer("documente", ("4 jours", [other]))
+            path.write_text(json.dumps(selected))
+            self.assertEqual(BENCH["read_answer"](path, citation_urls={"cite-1": source}), selected)
 
     def test_turn_rejects_wrong_server_and_malformed_answers(self):
         with tempfile.TemporaryDirectory() as directory:

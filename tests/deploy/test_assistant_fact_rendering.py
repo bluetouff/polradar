@@ -5,7 +5,8 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[2]
-render_answer = runpy.run_path(str(ROOT / "scripts/assistant_fact_rendering.py"))["render_answer"]
+RENDERER = runpy.run_path(str(ROOT / "scripts/assistant_fact_rendering.py"))
+render_answer = RENDERER["render_answer"]
 SOURCE = "https://example.org/reglement.pdf#page=7"
 COVERAGE = "https://polradar.fr/mesures/majoration-garde/#version-2"
 
@@ -34,6 +35,18 @@ def absence(source=SOURCE, coverage=COVERAGE):
 
 
 class CitableFactRendering(unittest.TestCase):
+    def test_context_reuses_a_reference_only_for_the_identical_url(self):
+        other = SOURCE.replace("#page=7", "#page=11")
+        unverified = {**factor("https://example.org/annexe.pdf"), "etatPreuve": "repere_ambigu"}
+        insecure = factor("http://example.org/annexe.pdf")
+        data = {"resultats": [{"chiffres": [factor(), factor(other), unverified, insecure], "sources": [{"url": SOURCE}]}]}
+        context, urls = RENDERER["citation_context"](data)
+        item = context["resultats"][0]
+        self.assertEqual(urls, {"cite-1": SOURCE, "cite-2": other})
+        self.assertEqual(item["sources"][0]["url"], "cite-1")
+        self.assertEqual(item["chiffres"], [factor("cite-1"), factor("cite-2"), unverified, insecure])
+        self.assertEqual(data["resultats"][0]["chiffres"][0], factor())
+
     def test_detaches_an_attested_qualifier_and_keeps_its_locator(self):
         for value in ("×3 (après 22h et avant 5 h)", "×3 après 22 h et avant 5 h", "×3, après 22 h et avant 5 h"):
             with self.subTest(value=value):
