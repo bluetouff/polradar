@@ -67,8 +67,12 @@ func TestPublishedActSearchRESTAndMCP(t *testing.T) {
 		}
 	}
 	all := get(dataArgs{Recherche: true})
-	if all["total"] != 8203.0 || len(all["publications"].([]any)) != 15 {
-		t.Fatal("borne ou décompte", all["total"])
+	wantTotal := 8205.0
+	if c.commit == answerLegacyCommit {
+		wantTotal = 8203
+	}
+	if all["total"] != wantTotal || len(all["publications"].([]any)) != publicationPageSize {
+		t.Fatalf("borne ou décompte : obtenu %v, attendu %v", all["total"], wantTotal)
 	}
 	bytes, _ := json.Marshal(all)
 	t.Logf("Première page publique : %d octets, %d résultats", len(bytes), len(all["publications"].([]any)))
