@@ -1,28 +1,11 @@
 import { attributionLabel } from './attribution.mjs';
-import {
-  candidates,
-  measureById,
-  sourceById,
-  themes,
-  versions,
-  watch,
-} from './data';
+import { candidates, measureById, sourceById, themes, versions } from './data';
 import { positionDivergences } from './divergence-data';
 import { digitalLawSections } from './digital-law-data';
-import { dailyHistorySchema } from './daily-updates.mjs';
-import history from '../data/daily-updates.json';
+import { technicalFreshness } from './source-freshness';
 
-const journal = dailyHistorySchema.parse(history)[0];
-const checks = new Map(
-  (journal?.sourceChecks ?? []).map((entry) => [entry.sourceId, entry]),
-);
-for (const entry of watch) {
-  const previous = checks.get(entry.sourceId);
-  if (!previous || Date.parse(entry.checkedAt) > Date.parse(previous.checkedAt))
-    checks.set(entry.sourceId, entry);
-}
 export function latestSourceCheck(id: string) {
-  return checks.get(id);
+  return technicalFreshness.get(id);
 }
 
 const examinedDocuments: Record<

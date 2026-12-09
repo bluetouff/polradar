@@ -60,6 +60,14 @@ test('le journal publie ses six contrôles et la date réelle de la dernière ex
 }) => {
   await page.goto('/mises-a-jour/');
   await expect(page.locator('.fresh-card')).toHaveCount(6);
+  const daily = history.find((run) => !run.scope)!;
+  await expect(page.locator('.run-coverage')).toContainText(
+    `Dernier passage quotidien (${daily.rows.length} familles)`,
+  );
+  await expect(page.locator('.run-coverage time')).toHaveAttribute(
+    'datetime',
+    daily.at,
+  );
   await expect(page.locator('#last-report')).toHaveAttribute(
     'datetime',
     history[0].at,
@@ -89,6 +97,70 @@ test('le journal publie ses six contrôles et la date réelle de la dernière ex
       .getByRole('link', { name: 'Exécution GitHub ↗' }),
   ).toHaveAttribute('href', new RegExp('/' + history[0].run + '/attempts/'));
 });
+test('à 09 h 20 la veille n’est pas encore en retard au titre du passage de 8 h', async ({
+  page,
+}) => {
+  await page.clock.install({ time: new Date('2026-12-09T08:20:00Z') });
+  await page.route('**/mises-a-jour/', async (route) => {
+    const response = await route.fetch();
+    const html = await response.text();
+    const body = html.replace(
+      /<article\b[^>]*data-collection-family="veille"[^>]*>/,
+      (opening) =>
+        opening
+          .replace(
+            /data-attempted="[^"]*"/,
+            'data-attempted="2026-12-08T19:30:17Z"',
+          )
+          .replace(/ data-succeeded="[^"]*"/, ''),
+    );
+    expect(body).toContain('data-attempted="2026-12-08T19:30:17Z"');
+    await route.fulfill({ response, body });
+  });
+  await page.goto('/mises-a-jour/');
+  const card = page.locator('[data-collection-family="veille"]');
+  await expect(card).toHaveAttribute('data-evaluated-at', /^2026-12-09T08:20:/);
+  await expect(card.locator('[data-missed-attempt]')).toBeHidden();
+  await expect(card.locator('[data-missed-success] time')).toBeVisible();
+  await expect(card.locator('[data-missed-success] time')).toHaveAttribute(
+    'datetime',
+    '2026-12-08T07:00:00.000Z',
+  );
+  await page.clock.fastForward(40 * 60 * 1000);
+  await expect(card.locator('[data-missed-success]')).toBeHidden();
+  await expect(card.locator('[data-missed-attempt] time')).toBeVisible();
+  await expect(card.locator('[data-missed-attempt] time')).toHaveAttribute(
+    'datetime',
+    '2026-12-09T07:00:00.000Z',
+  );
+});
+
+test('le comparateur et la veille partagent le dernier contrôle de la source Philippe sur les retraites', async ({
+  page,
+}) => {
+  await page.goto(
+    '/comparer/#comparaison?c=philippe%2Cmelenchon&question=retraites-conditions-depart',
+  );
+  const panel = page.locator('#comparaison-philippe');
+  await expect(
+    panel.getByText('Document à relire', { exact: false }),
+  ).toBeVisible();
+  await page.goto('/veille/#watch-philippe-pension');
+  const source = page.locator('#watch-philippe-pension');
+  await expect(
+    source.getByText('Contenu à examiner', { exact: true }),
+  ).toBeVisible();
+  await source.getByText('Détail du contrôle', { exact: true }).press('Enter');
+  await expect(
+    source.getByText('Premier écart dans les relevés conservés', {
+      exact: false,
+    }),
+  ).toBeVisible();
+  await expect(
+    source.getByRole('link', { name: /fiches citent ce document/ }),
+  ).toHaveAttribute('href', '/documents/couverture/#document=philippe-pension');
+});
+
 test.describe('journal éditorial', () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 320, height: 800 } });
   test('le dernier passage donne accès aux références et publications sans JavaScript', async ({

@@ -9,8 +9,12 @@ import {
 } from '../lib/data';
 import { corpusCounts, latestRecordedVersion } from '../lib/corpus-counts.mjs';
 import { pollCoverage } from '../lib/features.mjs';
+import { technicalFreshness } from '../lib/source-freshness';
 const corpus = corpusCounts(dataset);
 const coverage = pollCoverage(dataset.polls);
+const checkedSources = dataset.sources.filter((source) =>
+  technicalFreshness.has(source.id),
+).length;
 const latestRecording = latestRecordedVersion(dataset.versions);
 const fmt = (n: number) => n.toLocaleString('fr-FR');
 ---
@@ -108,16 +112,21 @@ const fmt = (n: number) => n.toLocaleString('fr-FR');
       historique avant/après ({fmt(dataset.versions.length)} versions). La
       recherche combine candidat, thème, type de contenu, année de publication
       connue et archives, avec export CSV ou JSON. Le suivi par candidat ou
-      thème reste dans le navigateur et propose des flux RSS spécialisés. La
-      veille couvre
-      {dataset.watch.length} sources sélectionnées.
+      thème reste dans le navigateur et propose des flux RSS spécialisés. Le
+      fichier de référence contient {fmt(dataset.watch.length)} sources. La
+      <a href="/veille/">veille intégrée</a> affiche le dernier état connu pour
+      {fmt(checkedSources)} sources distinctes, en réunissant cette référence et
+      les passages automatiques conservés.
     </p>
     <h2>Données suivies</h2>
     <p>
-      Les {coverage.observations} observations de sondages proviennent de{' '}
-      {coverage.institutes.length} instituts. Elles sont regroupées en{' '}
-      {coverage.series} séries. Les dates des enquêtes, des cours de marché, des
-      séries Eurostat et des relevés de l’Arcom figurent dans le{' '}
+      Le catalogue contient {fmt(coverage.observations)} observations de
+      sondages issues de {coverage.institutes.length} instituts, regroupées en
+      {fmt(coverage.series)} séries selon la configuration et la question posée.
+      Le <a href="/radar/#methode">Radar</a> compte ses séries par candidat et
+      configuration, à partir des terrains récents admissibles à sa date
+      d’arrêt. Les dates des enquêtes, des cours de marché, des séries Eurostat
+      et des relevés de l’Arcom figurent dans le{' '}
       <a href="/mises-a-jour/">journal des mises à jour automatiques</a>.
     </p>
     <h2>Contrôles de publication</h2>
