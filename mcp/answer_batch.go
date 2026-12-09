@@ -82,7 +82,10 @@ func (c *snapshot) answerBatch(ctx context.Context, args answerArgs) (any, bool,
 		volet := &result.Parts[len(result.Parts)-1]
 		volet.ID, volet.Constraints = request.ID, part.Constraints
 		volet.HistoryAt, volet.HistoryVersions = part.HistoryAt, part.HistoryVersions
-		if language == "en" || part.Presentation != nil {
+		if part.Presentation != nil {
+			volet.Presentation = part.Presentation
+			volet.Presentation.retainItems(part.Results)
+		} else if language == "en" {
 			volet.Presentation = englishPresentation(volet.Kind, volet.State, volet.Reason)
 		}
 	}

@@ -362,6 +362,18 @@ const datasets = [
     fields: ['items', 'sourceCommit', 'checked'],
   },
   {
+    id: 'presentations-en',
+    title: 'Présentations documentaires en anglais',
+    path: '/api/presentations-en.json',
+    description: 'Traductions des propositions et des repères éditoriaux.',
+    unit: 'Une présentation par version, par grille de repères ou par évolution examinée.',
+    provenance:
+      'Corpus et indicateurs documentaires Polradar de la même édition.',
+    limits:
+      'Les traductions des mesures portent la qualification editorial ou machine. Les passages et citations restent dans leur langue originale.',
+    fields: ['language', 'sourceCommit', 'retirement', 'evolution', 'policies'],
+  },
+  {
     id: 'graphiques',
     title: 'Graphiques intégrables',
     path: '/api/documentation/graphiques.json',

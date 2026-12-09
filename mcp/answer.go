@@ -28,7 +28,7 @@ type answerArgs struct {
 	Constraints      *answerConstraints `json:"constraints,omitempty" jsonschema:"Contraintes structurées sur les résultats et leurs preuves."`
 	Requests         []answerRequest    `json:"requests,omitempty" jsonschema:"Deux à quatre questions indépendantes. Remplace question; mode et contraintes se renseignent par volet."`
 	Cursor           string             `json:"cursor,omitempty" jsonschema:"En mode recherche, debut demande un curseur. Continuez avec couverture.curseurSuivant et les mêmes paramètres, sans offset."`
-	Language         string             `json:"language,omitempty" jsonschema:"Set en for English questions and reading guidance; fr is the default. Sources remain in their original language."`
+	Language         string             `json:"language,omitempty" jsonschema:"Set en for English questions and available translations; fr is the default. Sources and exact passages remain in their original language."`
 	Include          []string           `json:"include,omitempty" jsonschema:"Ajouter funding et/ou currentLaw aux pièces documentaires. Sans pagination ni requests."`
 }
 
@@ -423,7 +423,7 @@ func (c *snapshot) answerContext(ctx context.Context, a answerArgs) (any, bool, 
 	}
 	if len(a.Requests) != 0 {
 		result, empty, err := c.answerBatch(ctx, a)
-		return presentAnswer(result, empty, err, a.Language)
+		return c.presentAnswer(result, empty, err, a.Language, true)
 	}
 	offset := a.Offset
 	if a.Cursor != "" && a.Cursor != "debut" {
@@ -450,7 +450,7 @@ func (c *snapshot) answerContext(ctx context.Context, a answerArgs) (any, bool, 
 		result.Coverage.NextCursor = c.encodeAnswerCursor(a, *result.Coverage.Next)
 		value = result
 	}
-	return presentAnswer(value, empty, err, resolved.Language)
+	return c.presentAnswer(value, empty, err, resolved.Language, false)
 }
 
 func (c *snapshot) answerQuestionContext(ctx context.Context, a answerArgs, offset int) (any, bool, error) {

@@ -141,6 +141,7 @@ type snapshot struct {
 	readers      int
 	readersDone  chan struct{}
 	publications publicationCache
+	english      englishEditionCache
 	editorial    *dossiers
 	territorial  *territories
 	parliament   parliamentCache
@@ -156,6 +157,7 @@ type snapshot struct {
 	commit                                                    string
 	root                                                      string
 	corpusDigest, compiledRetrievalDigest, publicSearchDigest string
+	englishDigest                                             string
 	passagesDigest                                            string
 	byID                                                      map[string]int
 	bySource                                                  map[string]source
@@ -269,6 +271,7 @@ func (s *store) loadSnapshot(ctx context.Context, borrow bool) (result *snapshot
 		answerCursorSecret:      s.answerCursorSecret,
 		passagesDigest:          marker.Passages,
 		publicSearchDigest:      marker.SHA256[publicSearchPath],
+		englishDigest:           marker.SHA256[englishEditionPath],
 		compiledRetrievalDigest: marker.CompiledRetrieval, byID: map[string]int{}, bySource: map[string]source{}}
 	c.contract, err = loadContract(root)
 	if err != nil {

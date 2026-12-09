@@ -1,0 +1,116 @@
+---
+import Base from '../../layouts/Base.astro';
+import {
+  englishQuestionPath,
+  englishRetirementPath,
+  nuclearQuestion,
+  retirementComparisonQuestion,
+} from '../../lib/english-evidence-links.mjs';
+import '../../styles/english.css';
+import '../../styles/english-evidence.css';
+
+const examples = [
+  retirementComparisonQuestion,
+  nuclearQuestion,
+  'What is the latest OpinionWay poll?',
+  'What is the legal retirement age under current law?',
+];
+---
+
+<Base
+  language="en"
+  title="Ask about the election"
+  description="Ask a question in English and check Polradar’s answer against versioned records and original source passages."
+  mainClass="en-shell en-evidence"
+>
+  <header class="en-heading">
+    <h1>Ask about the election</h1>
+    <p>
+      Ask what a candidate proposes, compare two positions or find a specific
+      document. Each result identifies the source and what it covers.
+    </p>
+  </header>
+
+  <section
+    class="en-panel en-stack en-document-search"
+    aria-labelledby="document-question"
+  >
+    <h2 id="document-question">Search the evidence</h2>
+    <form class="en-stack en-question-form" data-en-search hidden>
+      <label class="en-field">
+        Question or search terms
+        <input
+          id="en-question"
+          type="text"
+          name="question"
+          maxlength="300"
+          required
+          autocomplete="off"
+          spellcheck="false"
+        />
+      </label>
+      <div class="en-answer-controls">
+        <label class="en-field">
+          Search type
+          <select name="mode">
+            <option value="answer">Answer a question</option>
+            <option value="recherche">Find documents</option>
+          </select>
+        </label>
+        <button type="submit" class="en-action en-question-submit">
+          Search
+        </button>
+        <button type="button" class="en-action" data-en-cancel hidden>
+          Cancel search
+        </button>
+      </div>
+    </form>
+    <p class="en-note" role="status" data-en-search-status></p>
+    <noscript>
+      <p>
+        Live questions require JavaScript. You can read the{' '}
+        <a href={englishRetirementPath}>pension comparison</a>,{' '}
+        <a href="/en/evolution/">the review of policy changes</a> and{' '}
+        <a href="/en/radar/">polling data</a> directly.
+      </p>
+    </noscript>
+    <details open>
+      <summary>Example questions</summary>
+      <ul class="en-question-examples">
+        {examples.map((question) => (
+          <li>
+            <a href={englishQuestionPath(question)}>{question}</a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  </section>
+
+  <section
+    class="en-stack"
+    data-en-answer
+    aria-label="Search results"
+    hidden
+  ></section>
+  <nav class="en-panel en-stack" aria-labelledby="browse-evidence">
+    <h2 id="browse-evidence">Browse the evidence</h2>
+    <div class="en-evidence-actions">
+      <a class="en-action" href={englishRetirementPath}>
+        Pension comparison
+      </a>
+      <a class="en-action" href="/en/evolution/">
+        Documented changes
+      </a>
+      <a class="en-action" href="/en/radar/">
+        Polling Radar
+      </a>
+      <a class="en-action" href="/en/method/">
+        Evidence method
+      </a>
+    </div>
+  </nav>
+</Base>
+
+<script>
+  import '../../scripts/english-search';
+</script>

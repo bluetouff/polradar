@@ -1,0 +1,36 @@
+---
+interface Props {
+  source: {
+    title: string;
+    url: string;
+    passage: string;
+    qualification: string;
+    version?: string;
+    excerpt?: string;
+  };
+}
+const { source } = Astro.props;
+const qualification: Record<string, string> = {
+  primaire: 'Primary source',
+  'declaration-originale-dans-la-presse': 'Original statement in the press',
+  'reproduction-archivee': 'Archived copy',
+  secondaire: 'Secondary source',
+};
+---
+
+<a href={source.url} lang="fr" hreflang="fr">
+  {source.title}
+</a>
+<small class="en-source-locator" lang="fr">
+  {source.passage}
+</small>
+{source.excerpt && <blockquote lang="fr">{source.excerpt}</blockquote>}
+<small class="en-note">
+  {qualification[source.qualification]}
+  {source.version && (
+    <>
+      {' '}
+      · <span>{source.version}</span>
+    </>
+  )}
+</small>

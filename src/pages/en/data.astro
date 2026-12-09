@@ -55,6 +55,11 @@ const archive = sourceCommit
         </a>
       </li>
       <li>
+        <a href="/api/presentations-en.json">
+          Versioned English summaries and documentary indicators (JSON)
+        </a>
+      </li>
+      <li>
         <a href="/api/qualite-documentaire.json">
           Coverage and data freshness for this edition
         </a>
@@ -67,17 +72,25 @@ const archive = sourceCommit
     <p>
       Check <code>tools/list</code> for <code>polradar_answer</code> and the
       <code>language</code> option. Set <code>language: "en"</code> for English
-      questions and reading guidance. The service recognises English terms for
-      proposals, pensions, polling, statutes and other covered topics. Cite the
-      author's name, the versioned Polradar link and the section or page in the
-      original document. Source text stays in its original language.
+      questions and available translations. The REST endpoint at
+      <code>/api/v1/reponse</code> accepts the same option in its POST body.
+      Both return English reading guidance and translations under
+      <code>presentation</code>. Match a translation to the result’s
+      <code>id</code> and <code>versionId</code>. The original records and
+      passages are still included under <code>resultats</code>.
+      <a href="/en/method/">How translations and source versions are checked</a>
+      .
     </p>
     <p>
       For example, ask{' '}
-      <code>What is the legal retirement age under current law?</code>
-      with <code>language: "en"</code>. Read the coverage and response state
-      before using the results. Clients with resource support can discover the
-      corpus and measure templates through <code>resources/list</code> and
+      <code>
+        What retirement age do Marine Le Pen and Gabriel Attal propose?
+      </code>
+      with <code>language: "en"</code>. The full five-criterion grid is
+      available under <code>presentation.indicators</code>. Read the coverage
+      and response state before using the results. Clients with resource support
+      can discover the corpus and measure templates through{' '}
+      <code>resources/list</code> and
       <code>resources/templates/list</code>.
     </p>
     <ul>

@@ -1,0 +1,160 @@
+---
+import Base from '../../layouts/Base.astro';
+import EnglishEvidenceSource from '../../components/EnglishEvidenceSource.astro';
+import { englishEvolution as edition } from '../../lib/documentary-english';
+import { englishDate } from '../../lib/english';
+import { englishMethodPath } from '../../lib/english-evidence-links.mjs';
+import { sourceCommit } from '../../../scripts/release-revision.mjs';
+import '../../styles/english.css';
+import '../../styles/english-evidence.css';
+
+const { N, Q, K, E, datesIndeterminees } = edition.categories;
+const lastDay = new Date(Date.parse(edition.window.end) - 86_400_000)
+  .toISOString()
+  .slice(0, 10);
+const groups = [
+  {
+    title: 'Changes and clarifications with a known date',
+    items: edition.events.filter(({ inWindow }) => inWindow === 'dans-fenetre'),
+  },
+  {
+    title: 'Comparisons with an unresolved date',
+    items: edition.events.filter(
+      ({ inWindow }) => inWindow === 'date-indeterminee',
+    ),
+  },
+];
+---
+
+<Base
+  language="en"
+  title="How documented proposals changed"
+  description="Read earlier and later positions side by side, with original evidence and dates for each comparison."
+  mainClass="en-shell en-evidence"
+  frenchPath="/evolution/"
+>
+  <header class="en-heading" data-english-edition={sourceCommit}>
+    <h1>How documented proposals changed</h1>
+    <p>
+      Compare earlier and later statements on the same commitment. Publication,
+      filing and access dates have different meanings.
+    </p>
+    <p class="en-note">
+      <time datetime={edition.window.start}>
+        {englishDate(edition.window.start)}
+      </time>{' '}
+      to <time datetime={lastDay}>{englishDate(lastDay)}</time> inclusive
+    </p>
+    <p class="en-edition-alert" role="status" hidden></p>
+  </header>
+
+  <section class="en-panel en-stack" aria-labelledby="change-coverage">
+    <h2 id="change-coverage">Coverage of the review</h2>
+    <dl class="en-evidence-stats">
+      <div>
+        <dt>Commitments selected</dt>
+        <dd>{N}</dd>
+      </div>
+      <div>
+        <dt>Eligible dated comparisons</dt>
+        <dd>{Q}</dd>
+      </div>
+      <div>
+        <dt>Commitments with a dated change</dt>
+        <dd>{edition.value ?? 'Unavailable'}</dd>
+      </div>
+      <div>
+        <dt>Changes counted</dt>
+        <dd>{E}</dd>
+      </div>
+    </dl>
+    <p>
+      Of the {N} commitments chosen for review, {Q} have comparable evidence
+      dated within the window.{' '}
+      {K === 1
+        ? 'One of those showed a substantive change.'
+        : `${K} of those showed a substantive change.`}{' '}
+      {datesIndeterminees} comparisons have no established date for the later
+      position.
+    </p>
+    <p class="en-note">
+      <a href={englishMethodPath + '#documentary-changes'}>
+        Selection and counting method
+      </a>
+    </p>
+  </section>
+
+  {groups
+    .filter(({ items }) => items.length)
+    .map(({ title, items }, index) => (
+      <section class="en-stack" aria-labelledby={'change-group-' + index}>
+        <h2 id={'change-group-' + index}>{title}</h2>
+        {items.map((event) => (
+          <article class="en-panel en-stack" id={event.id}>
+            <div class="en-stack en-evidence-entry">
+              <span
+                class:list={[
+                  'en-evidence-status',
+                  {
+                    'is-evidenced':
+                      event.kind === 'evolution' &&
+                      event.inWindow === 'dans-fenetre',
+                  },
+                ]}
+              >
+                {event.kindLabel}
+              </span>
+              <h3>{event.title}</h3>
+              <p class="en-note">
+                {event.author} · {event.facet}
+              </p>
+              <p>{event.note}</p>
+            </div>
+            <div class="en-columns en-evidence-pair">
+              {[event.before, event.after].map((state, index) => (
+                <section class="en-stack">
+                  <h4>{index === 0 ? 'Earlier document' : 'Later document'}</h4>
+                  <p class="en-note">
+                    {state.date.label}{' '}
+                    <time datetime={state.date.value}>
+                      {state.date.formatted}
+                    </time>
+                  </p>
+                  <p>{state.text}</p>
+                  <details>
+                    <summary>Source passage</summary>
+                    <EnglishEvidenceSource source={state.source} />
+                  </details>
+                </section>
+              ))}
+            </div>
+            <p class="en-note">
+              <a href={event.originalUrl} hreflang="fr">
+                Full chronology and sources (French)
+              </a>
+            </p>
+          </article>
+        ))}
+      </section>
+    ))}
+
+  <nav class="en-evidence-actions" aria-label="Reuse this review">
+    <a class="en-action" href={'#revision=' + sourceCommit}>
+      Link to this edition
+    </a>
+    <a
+      class="en-action"
+      href="/en/evolution-csv.txt"
+      download="polradar-evolution-en.csv"
+    >
+      Download CSV
+    </a>
+    <a class="en-action" href="/api/presentations-en.json">
+      English JSON
+    </a>
+  </nav>
+</Base>
+
+<script>
+  import '../../scripts/english-edition';
+</script>

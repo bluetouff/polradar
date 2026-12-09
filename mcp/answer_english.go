@@ -5,12 +5,6 @@ import (
 	"strings"
 )
 
-type englishAnswerPresentation struct {
-	Language string `json:"language"`
-	Title    string `json:"title"`
-	Guidance string `json:"guidance"`
-}
-
 type englishAlias struct {
 	pattern *regexp.Regexp
 	text    string
@@ -23,9 +17,18 @@ func alias(pattern, text string) englishAlias {
 // Match phrases before their component words. Keep names, identifiers and
 // text quoted by the caller intact; these can be exact documentary keys.
 var englishPhrases = []englishAlias{
+	alias(`what retirement age (?:does|do)`, "quel âge de départ à la retraite propose"),
+	alias(`nuclear (?:power|energy|electricity(?: generation)?)`, "électricité nucléaire"),
+	alias(`nuclear deterrence`, "dissuasion nucléaire"),
+	alias(`nuclear (?:policy|proposals?)`, "nucléaire"),
+	alias(`(?:the )?pension contribution (?:period|years|requirements)`, "durée de cotisation pour la retraite"),
+	alias(`(?:the )?contribution (?:period|years)`, "durée de cotisation"),
+	alias(`(?:legal|statutory) retirement age`, "âge légal de départ à la retraite"),
+	alias(`retirement age`, "âge de départ à la retraite"),
+	alias(`(?:the )?candidates propose`, "proposent les candidats"),
+	alias(`open|find|look up`, "retrouve"),
 	alias(`compare (?:the )?documents`, "compare les documents"),
 	alias(`documentary (?:differences|discrepancies)`, "divergences documentaires"),
-	alias(`(?:legal|statutory) retirement age`, "âge légal de départ à la retraite"),
 	alias(`(?:under|according to) (?:the )?(?:current |existing )?law`, "selon le droit en vigueur"),
 	alias(`current law|law in force`, "droit en vigueur"),
 	alias(`what changed|what has changed`, "qu’est-ce qui a changé"),
@@ -80,7 +83,7 @@ var englishMonths = map[string]string{
 	"september": "septembre", "october": "octobre", "november": "novembre", "december": "décembre",
 }
 
-var englishQuestionStart = regexp.MustCompile(`(?i)^\s*(?:what (?:is|are|was|were|does|do|changed)|who (?:is|are|will)|when (?:is|are|will)|how (?:many|much|did|does)|compare (?:the )?documents)\b`)
+var englishQuestionStart = regexp.MustCompile(`(?i)^\s*(?:what (?:is|are|was|were|does|do|changed|retirement age)|who (?:is|are|will)|when (?:is|are|will)|how (?:many|much|did|does)|compare (?:the )?documents)\b`)
 
 func isEnglishQuestion(question string) bool {
 	return englishQuestionStart.MatchString(question)
@@ -135,22 +138,14 @@ func englishPresentation(intent, state, reason string) *englishAnswerPresentatio
 		guidance = "Coverage is partial. Check the original explanation and cite only the evidence each result supports."
 	}
 	switch reason {
+	case "autres_positions":
+		guidance = "This answer summarises the additional positions. Open the comparison for the conditions and passages behind each proposal."
+	case "version_depassee":
+		guidance = "Some passages cite earlier versions. Check both the cited version and the current record before describing a position today."
+	case "passages_pertinents", "passages_sur_le_sujet":
+		guidance = "These records contain passages close to your question. Check the original wording and its scope before drawing a conclusion."
 	case "valeurs_documentaires_incompatibles", "passages_contradictoires":
 		guidance = "The cited passages disagree on the same documented point. Check both sources and their scope before citing either account."
 	}
 	return &englishAnswerPresentation{Language: "en", Title: englishAnswerTitles[intent], Guidance: guidance}
-}
-
-func presentAnswer(value any, empty bool, err error, language string) (any, bool, error) {
-	if result, ok := value.(documentaryAnswer); ok && err == nil && language == "en" {
-		result.Presentation = englishPresentation(result.Intent, result.State, result.Reason)
-		for i := range result.Parts {
-			part := &result.Parts[i]
-			if part.ID == "" {
-				part.Presentation = englishPresentation(part.Kind, part.State, part.Reason)
-			}
-		}
-		value = result
-	}
-	return value, empty, err
 }

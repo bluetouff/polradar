@@ -1,0 +1,132 @@
+---
+import Base from '../../layouts/Base.astro';
+import {
+  englishEvolution,
+  englishRetirement,
+  facetStates,
+  retirementFacets,
+} from '../../lib/documentary-english';
+import '../../styles/english.css';
+import '../../styles/english-evidence.css';
+---
+
+<Base
+  language="en"
+  title="Editorial and evidence method"
+  description="How Polradar attributes claims, checks different versions and counts documentary evidence."
+  mainClass="en-shell en-evidence"
+  frenchPath="/methode/"
+>
+  <header class="en-heading">
+    <h1>Editorial and evidence method</h1>
+    <p>
+      Polradar follows public documents about the French presidential election.
+      Each record links to the source used and, when possible, to the page,
+      section or timestamp that supports it.
+    </p>
+  </header>
+
+  <nav class="en-panel" aria-label="On this page">
+    <ul class="en-method-links">
+      <li>
+        <a href="#evidence-and-translations">Evidence and translations</a>
+      </li>
+      <li>
+        <a href="#pension-criteria">Pension criteria</a>
+      </li>
+      <li>
+        <a href="#documentary-changes">Documented changes</a>
+      </li>
+    </ul>
+  </nav>
+
+  <section class="en-panel en-stack" id="evidence-and-translations">
+    <h2>Evidence and translations</h2>
+    <p>
+      Campaign proposals, party positions, public statements and historical
+      records have separate labels. A party text is attributed to the party or
+      group that issued it. Each candidate’s status is tracked separately.
+    </p>
+    <p>
+      English summaries are tied to the wording and references of a specific
+      French record. A change to the original can invalidate its translation.
+      Automatic translations are labelled. The French record is shown when a
+      matching translation is unavailable.
+    </p>
+    <p>
+      Use the exact record version and the corresponding source passage when
+      citing a proposal. A consultation date records when Polradar accessed a
+      source. Publication, filing, announcement and update dates record other
+      events.
+    </p>
+    <p>
+      An empty search describes the limits of the material covered. A partial
+      response may contain a sample of documents, a missing condition or a
+      request to narrow the subject.
+    </p>
+  </section>
+
+  <section class="en-panel en-stack" id="pension-criteria">
+    <h2>Pension criteria</h2>
+    <p class="en-note">Method version {englishRetirement[0].method.version}</p>
+    <p>
+      Reviewers read each cited campaign proposal against five criteria. The
+      numerator counts the documented criteria. The denominator counts the
+      applicable criteria, including criteria for which the sources reviewed
+      provide no answer.
+    </p>
+    <dl class="en-method-definitions">
+      {Object.values(retirementFacets).map(([label, explanation]) => (
+        <div>
+          <dt>{label}</dt>
+          <dd>{explanation}</dd>
+        </div>
+      ))}
+    </dl>
+    <p>
+      The possible states are{' '}
+      {Object.values(facetStates)
+        .map((state) => state.toLowerCase())
+        .join(', ')}
+      . Polradar withholds the percentage when applicability or review is
+      unresolved, or when there are no applicable criteria.
+    </p>
+    <p>
+      <a href="/en/compare/retirement-age/">
+        See the Le Pen and Attal comparison
+      </a>
+    </p>
+  </section>
+
+  <section class="en-panel en-stack" id="documentary-changes">
+    <h2>Documented changes</h2>
+    <p class="en-note">Method version {englishEvolution.method.version}</p>
+    <p>
+      Polradar selects named commitments with at least two source records and a
+      specific editorial review. A pair has to refer to the same political
+      author and a compatible scope. Inclusion in the count depends on the date
+      of the later record.
+    </p>
+    <p>
+      Within the window, eligible comparisons include substantive changes,
+      explicit withdrawals, clarifications and repeated conditions. Only a
+      substantive change or an explicit withdrawal adds to the change count.
+      Adding a source or correcting a record leaves that count unchanged.
+    </p>
+    <p>
+      Comparisons with an unresolved date appear separately. A collective
+      platform can document the position of its signatories as a group. For
+      example, the New Popular Front’s minimum wage figure does not date a
+      personal change by Jean-Luc Mélenchon.
+    </p>
+    <p>
+      <a href="/en/evolution/">See the four reviewed commitments</a>
+    </p>
+  </section>
+
+  <p class="en-note">
+    <a href="/methode/" hreflang="fr">
+      Read the full editorial method in French
+    </a>
+  </p>
+</Base>
