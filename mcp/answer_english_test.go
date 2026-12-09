@@ -137,8 +137,6 @@ func TestPublishedEnglishPensionEvidence(t *testing.T) {
 	expectComparisonFields(t, en.Data, map[string]any{
 		"/presentation/title":                                  "Retirement age and contribution rules",
 		"/presentation/comparison/1/url":                       site + englishRetirementPage + "#revision=" + c.commit,
-		"/presentation/items/0/versionId":                      "lepen-retraites-age-carriere-v2",
-		"/presentation/items/0/review":                         "editorial",
 		"/presentation/indicators/0/numerator":                 float64(5),
 		"/presentation/indicators/1/numerator":                 float64(2),
 		"/presentation/indicators/1/denominator":               float64(5),
@@ -146,6 +144,24 @@ func TestPublishedEnglishPensionEvidence(t *testing.T) {
 		"/presentation/indicators/1/conditions/0/sources/0/id": "attal-index-retraite-duree-cotisation",
 		"/presentation/indicators/1/conditions/4/id":           "calendrier",
 	})
+	items, _ := answerAt(en.Data, "/presentation/items")
+	translations, ok := items.([]any)
+	if !ok {
+		t.Fatal("response has no versioned translations")
+	}
+	seen := map[string]any{}
+	for _, entry := range translations {
+		if version, ok := answerAt(entry, "/versionId"); ok {
+			review, _ := answerAt(entry, "/review")
+			seen[version.(string)] = review
+		}
+	}
+	for _, version := range []string{"lepen-retraites-age-carriere-v2", "attal-retraites-1-v2"} {
+		if seen[version] != "editorial" {
+			t.Errorf("missing reviewed translation for %s: %v", version, seen)
+		}
+	}
+
 }
 
 func TestPublishedEnglishNuclearScope(t *testing.T) {
