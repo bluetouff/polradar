@@ -257,7 +257,7 @@ test('les sondages relient le Studio au clavier sur un petit mobile', async ({
     const page = await context.newPage();
     await page.goto('/sondages/');
     const studio = page
-      .getByRole('navigation', { name: 'Explorer les sondages' })
+      .getByRole('navigation', { name: 'Méthodes et archives des sondages' })
       .getByRole('link', { name: 'Exporter un graphique de sondage' });
     await expect(studio).toBeVisible();
     await studio.focus();
