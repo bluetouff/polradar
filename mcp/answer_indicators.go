@@ -5,14 +5,36 @@ import "encoding/json"
 // Keep the full edition in polradar_donnees. The answer surfaces only the
 // two facets that directly answer the question on retirement conditions.
 type answerIndicator struct {
-	ID      string   `json:"id"`
-	Author  string   `json:"auteur"`
-	URL     string   `json:"url"`
-	Summary string   `json:"resume"`
-	Limits  string   `json:"limites"`
-	Method  record   `json:"methode"`
-	Version string   `json:"versionId"`
-	Terms   []record `json:"conditions"`
+	ID      string                     `json:"id"`
+	Author  string                     `json:"auteur"`
+	URL     string                     `json:"url"`
+	Summary string                     `json:"resume"`
+	Limits  string                     `json:"limites"`
+	Method  answerIndicatorMethod      `json:"methode"`
+	Version string                     `json:"versionId"`
+	Terms   []answerIndicatorCondition `json:"conditions"`
+}
+
+type answerIndicatorMethod struct {
+	ID      string `json:"id"`
+	Version int    `json:"version"`
+	URL     string `json:"url"`
+}
+
+type answerIndicatorCondition struct {
+	ID      string                  `json:"id"`
+	Label   string                  `json:"label"`
+	Text    string                  `json:"text"`
+	State   string                  `json:"state"`
+	Sources []answerIndicatorSource `json:"sources"`
+}
+
+type answerIndicatorSource struct {
+	ID            string `json:"id"`
+	URL           string `json:"url"`
+	Passage       string `json:"passage"`
+	Qualification string `json:"qualification"`
+	Version       string `json:"version"`
 }
 
 func (c *snapshot) attachComparisonIndicators(result *documentaryAnswer) error {
@@ -37,8 +59,8 @@ func (c *snapshot) attachComparisonIndicators(result *documentaryAnswer) error {
 			if !cited {
 				continue
 			}
-			var method record
-			var facets []record
+			var method answerIndicatorMethod
+			var facets []answerIndicatorCondition
 			href := answerPageURL(indicator.str("url"))
 			if json.Unmarshal(indicator["method"], &method) != nil ||
 				json.Unmarshal(indicator["repers"], &facets) != nil || href == "" {
@@ -50,7 +72,7 @@ func (c *snapshot) attachComparisonIndicators(result *documentaryAnswer) error {
 				Method: method, Version: refs.str("version"),
 			}
 			for _, facet := range facets {
-				if key := facet.str("id"); key == "age" || key == "duree" {
+				if facet.ID == "age" || facet.ID == "duree" {
 					readout.Terms = append(readout.Terms, facet)
 				}
 			}

@@ -6,6 +6,10 @@ import {
   updateInvestigations,
 } from './investigations-store';
 import { savedParameters } from './saved-views';
+import {
+  comparisonParameters,
+  comparisonPath,
+} from '../lib/selection-links.mjs';
 import { el } from './ui';
 
 const root = document.querySelector<HTMLElement>('#investigation-action')!;
@@ -60,23 +64,19 @@ form.addEventListener('submit', async (event) => {
     const path = root.dataset.path!;
     if (path === '/studio/')
       throw Error('Choisissez un graphique à enregistrer.');
-    const comparison = '#comparaison?';
-    let hash = /^#version-[1-9]\d*$/.test(location.hash) ? location.hash : '';
-    if (path === '/comparer/' || location.hash.startsWith(comparison)) {
-      const selection = new URLSearchParams(
-        path === '/comparer/' ? location.search : '',
-      );
-      if (location.hash.startsWith(comparison))
-        for (const [key, value] of new URLSearchParams(
-          location.hash.slice(comparison.length),
-        ))
-          selection.set(key, value);
-      const saved = savedParameters('compare', selection);
-      if (saved) hash = comparison + saved;
+    const { query, carried } = comparisonParameters({
+      hash: location.hash,
+      search: path === '/comparer/' ? location.search : '',
+    });
+    let url =
+      path + (/^#version-[1-9]\d*$/.test(location.hash) ? location.hash : '');
+    if (path === '/comparer/' || carried) {
+      const saved = savedParameters('compare', query);
+      if (saved) url = comparisonPath(new URLSearchParams(saved), path);
     }
     const item = reference({
       title: root.dataset.title,
-      url: path + hash,
+      url,
       revision: root.dataset.revision ?? null,
     });
     const chosen = choice.value;
