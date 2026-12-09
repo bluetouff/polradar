@@ -3,12 +3,13 @@ import { documentaryEvolution as indicator } from '../lib/documentary-indicators
 import { formatDate } from '../lib/data';
 import '../styles/documentary-indicators.css';
 const titleId = 'ce-qui-a-change-titre';
-const dated = indicator.events.filter(
-  ({ inWindow }) => inWindow === 'dans-fenetre',
-);
-const remaining = indicator.events.filter(
-  ({ inWindow }) => inWindow !== 'dans-fenetre',
-);
+const established = (event: (typeof indicator.events)[number]) =>
+  event.inWindow === 'dans-fenetre' &&
+  ['evolution', 'retrait'].includes(event.kind);
+const ordered = [
+  ...indicator.events.filter(established),
+  ...indicator.events.filter((event) => !established(event)),
+];
 ---
 
 <section
@@ -27,39 +28,43 @@ const remaining = indicator.events.filter(
     </p>
   </header>
   <ol class="documentary-timeline">
-    {[...dated, ...remaining].map((event) => (
+    {ordered.map((event) => (
       <li id={event.id}>
-        <p class="documentary-event-date">
-          {event.after.date.kind === 'consultation'
-            ? 'Date de publication non établie'
-            : event.after.dateLabel}
-          <span> · {event.kindLabel}</span>
-        </p>
-        <h3>
-          {event.facet} · {event.author}
-        </h3>
-        <p>{event.note}</p>
-        <div class="documentary-before-after">
-          {[event.before, event.after].map((state, index) => (
-            <div>
-              <h4>
-                {index === 0 ? 'Avant' : 'Après'}{' '}
-                <span>· {state.dateLabel}</span>
-              </h4>
-              <p>{state.text}</p>
-              <a href={state.source.url}>{state.edition} ↗</a>
-              <span class="documentary-locator">{state.source.passage}</span>
-            </div>
-          ))}
-        </div>
-        {event.deltaLabel && (
-          <p>
-            <strong>Écart nominal</strong> {event.deltaLabel}
+        <details open={established(event)}>
+          <summary>
+            <span class="documentary-event-date">
+              {event.after.date.kind === 'consultation'
+                ? 'Date de publication non établie'
+                : event.after.dateLabel}
+              <span> · {event.kindLabel}</span>
+            </span>
+            <strong class="documentary-event-title">
+              {event.facet} · {event.author}
+            </strong>
+          </summary>
+          <p>{event.note}</p>
+          <div class="documentary-before-after">
+            {[event.before, event.after].map((state, index) => (
+              <div>
+                <h4>
+                  {index === 0 ? 'Avant' : 'Après'}{' '}
+                  <span>· {state.dateLabel}</span>
+                </h4>
+                <p>{state.text}</p>
+                <a href={state.source.url}>{state.edition} ↗</a>
+                <span class="documentary-locator">{state.source.passage}</span>
+              </div>
+            ))}
+          </div>
+          {event.deltaLabel && (
+            <p>
+              <strong>Écart nominal</strong> {event.deltaLabel}
+            </p>
+          )}
+          <p class="documentary-dossier">
+            <a href={event.url}>Voir le dossier et les autres états</a>
           </p>
-        )}
-        <p class="documentary-dossier">
-          <a href={event.url}>Voir le dossier et les autres états</a>
-        </p>
+        </details>
       </li>
     ))}
   </ol>

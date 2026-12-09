@@ -163,3 +163,73 @@ test('un lien figé identique passe par la copie, le partage natif et X, puis re
     'L’édition de ce résultat est indisponible',
   );
 });
+
+test('un choix de clarification relance la question par POST et garde le contexte dans Retour', async ({
+  page,
+}) => {
+  const submitted: string[] = [];
+  await page.route('**/api/v1/reponse', async (route) => {
+    const { question } = route.request().postDataJSON();
+    submitted.push(question);
+    expect(route.request().method()).toBe('POST');
+    expect(new URL(route.request().url()).search).toBe('');
+    const clarify =
+      question === 'Que proposent les candidats sur le nucléaire ?';
+    await route.fulfill({
+      json: {
+        revisionDuSite: 'a'.repeat(40),
+        donnees: {
+          etat: 'partiel',
+          motif: 'liste_bornee',
+          intention: 'proposition',
+          titre: clarify
+            ? 'Propositions sur le nucléaire'
+            : 'Propositions sur la dissuasion',
+          explication: 'Résultats partiels.',
+          couverture: { total: 98 },
+          resultats: [
+            {
+              id: 'dissuasion',
+              titre: 'Dissuasion nucléaire',
+              url: '/themes/defense/',
+              sources: [],
+              chiffres: [],
+            },
+          ],
+          liens: [],
+          ...(clarify
+            ? {
+                clarifications: [
+                  {
+                    libelle: 'Dissuasion militaire',
+                    url: '/recherche/#q-local=Quelles+propositions+sur+la+dissuasion+nucl%C3%A9aire+%3F&intention-locale=reponse',
+                  },
+                ],
+              }
+            : {}),
+        },
+      },
+    });
+  });
+  await page.goto('/recherche/');
+  await page
+    .locator('#search-query')
+    .fill('Que proposent les candidats sur le nucléaire ?');
+  await page
+    .getByRole('button', { name: 'Obtenir une réponse sourcée' })
+    .click();
+  await page
+    .getByRole('link', { name: 'Dissuasion militaire', exact: true })
+    .press('Enter');
+  await expect(page.locator('#answer-title')).toHaveText(
+    'Propositions sur la dissuasion',
+  );
+  await page.goBack();
+  await expect(page.locator('#answer-title')).toHaveText(
+    'Propositions sur le nucléaire',
+  );
+  expect(submitted).toEqual([
+    'Que proposent les candidats sur le nucléaire ?',
+    'Quelles propositions sur la dissuasion nucléaire ?',
+  ]);
+});
