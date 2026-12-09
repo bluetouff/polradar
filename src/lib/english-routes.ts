@@ -1,5 +1,6 @@
 export const englishNavigation = [
   { href: '/en/candidates/', label: 'Candidates' },
+  { href: '/en/search/', label: 'Search' },
   { href: '/en/compare/', label: 'Compare' },
   { href: '/en/studio/', label: 'Studio' },
   { href: '/en/radar/', label: 'Radar' },
@@ -9,6 +10,7 @@ export const englishNavigation = [
 const pairs = [
   { fr: '/', en: '/en/' },
   { fr: '/candidats/', en: '/en/candidates/' },
+  { fr: '/recherche/', en: '/en/search/' },
   { fr: '/comparer/', en: '/en/compare/' },
   { fr: '/studio/', en: '/en/studio/' },
   { fr: '/radar/', en: '/en/radar/' },

@@ -111,3 +111,103 @@ func TestPublishedEnglishDocumentaryQuestions(t *testing.T) {
 		t.Fatalf("common English question not recognised: %v", err)
 	}
 }
+
+func TestPublishedEnglishPensionEvidence(t *testing.T) {
+	store := publishedStore(t)
+	c, err := store.load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if c.contract.major("presentations-en") != dataMajor {
+		t.Skip("edition predates English evidence")
+	}
+	h := handler(store, openUsage(t.TempDir(), time.Now()))
+	fr := answerArgsThroughTransports(t, h, answerArgs{Question: "Quel âge de départ à la retraite proposent Marine Le Pen et Gabriel Attal ?", ExpectedRevision: c.commit})
+	en := answerArgsThroughTransports(t, h, answerArgs{
+		Question: "What retirement age do Marine Le Pen and Gabriel Attal propose?",
+		Language: "en", ExpectedRevision: c.commit,
+	})
+	for _, key := range []string{"etat", "intention", "motif", "couverture", "resultats", "indicateurs"} {
+		a, _ := answerAt(fr.Data, "/"+key)
+		b, _ := answerAt(en.Data, "/"+key)
+		if a == nil || !reflect.DeepEqual(a, b) {
+			t.Errorf("evidence differs on %s: %v / %v", key, a, b)
+		}
+	}
+	expectComparisonFields(t, en.Data, map[string]any{
+		"/presentation/title":                                  "Retirement age and contribution rules",
+		"/presentation/comparison/1/url":                       site + englishRetirementPage + "#revision=" + c.commit,
+		"/presentation/items/0/versionId":                      "lepen-retraites-age-carriere-v2",
+		"/presentation/items/0/review":                         "editorial",
+		"/presentation/indicators/0/numerator":                 float64(5),
+		"/presentation/indicators/1/numerator":                 float64(2),
+		"/presentation/indicators/1/denominator":               float64(5),
+		"/presentation/indicators/1/conditions/1/state":        "M",
+		"/presentation/indicators/1/conditions/0/sources/0/id": "attal-index-retraite-duree-cotisation",
+		"/presentation/indicators/1/conditions/4/id":           "calendrier",
+	})
+}
+
+func TestPublishedEnglishNuclearScope(t *testing.T) {
+	store := publishedStore(t)
+	c, err := store.load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if c.contract.major("presentations-en") != dataMajor {
+		t.Skip("edition predates English evidence")
+	}
+	h := handler(store, openUsage(t.TempDir(), time.Now()))
+	for _, pair := range [][2]string{
+		{"What do candidates propose on nuclear policy?", "Que proposent les candidats sur le nucléaire ?"},
+		{"What are the proposals on nuclear power?", "Quelles propositions sur l’électricité nucléaire ?"},
+		{"What are the proposals on nuclear deterrence?", "Quelles propositions sur la dissuasion nucléaire ?"},
+	} {
+		en := answerArgsThroughTransports(t, h, answerArgs{Question: pair[0], Language: "en", ExpectedRevision: c.commit})
+		fr := answerThroughTransports(t, h, pair[1], c.commit)
+		want, _ := answerAt(fr.Data, "/resultats")
+		got, _ := answerAt(en.Data, "/resultats")
+		if want == nil || !reflect.DeepEqual(want, got) {
+			t.Errorf("nuclear evidence differs for %q", pair[0])
+		}
+		if strings.Contains(pair[0], "nuclear policy") {
+			expectComparisonFields(t, en.Data, map[string]any{
+				"/presentation/clarifications/0/label": "Nuclear power",
+				"/presentation/clarifications/1/label": "Nuclear deterrence",
+			})
+		} else if _, ok := answerAt(en.Data, "/presentation/clarifications"); ok {
+			t.Errorf("scoped English question requested clarification: %s", pair[0])
+		}
+	}
+	r := answerArgsThroughTransports(t, h, answerArgs{
+		Question: "Find bouamrane-nucleaire-geothermie-sortie-fossiles",
+		Language: "en", ExpectedRevision: c.commit,
+	})
+	row, _ := answerAt(r.Data, "/resultats/0")
+	checkAuditNuclearWithdrawal(t, row)
+	expectComparisonFields(t, r.Data, map[string]any{
+		"/presentation/items/0/review": "editorial",
+		"/presentation/items/0/title":  "Combine nuclear power and geothermal energy with a fossil-fuel phase-out",
+	})
+}
+
+func TestEnglishEditionRejectsUnboundTranslation(t *testing.T) {
+	presentation := englishPresentation("proposition", "documente", "")
+	edition := englishEdition{policies: map[string]englishPolicyPresentation{
+		"policy-v1": {ID: "policy", Version: "policy-v1", Title: "Earlier translation"},
+	}}
+	edition.attachItems(presentation, []answerItem{
+		{ID: "policy", Version: "policy-v2"},
+		{ID: "other", Version: "policy-v1"},
+	})
+	if len(presentation.Items) != 0 {
+		t.Fatal("translation was attached to a different record or version")
+	}
+	edition.attachItems(presentation, []answerItem{
+		{ID: "policy", Version: "policy-v1"},
+		{ID: "policy", Version: "policy-v1"},
+	})
+	if len(presentation.Items) != 1 || presentation.Items[0].Title != "Earlier translation" {
+		t.Fatalf("valid version did not resolve exactly once: %v", presentation.Items)
+	}
+}

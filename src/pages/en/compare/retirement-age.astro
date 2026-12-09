@@ -1,0 +1,162 @@
+---
+import Base from '../../../layouts/Base.astro';
+import EnglishEvidenceSource from '../../../components/EnglishEvidenceSource.astro';
+import { englishDate } from '../../../lib/english';
+import {
+  englishRetirement,
+  retirementFacets,
+  retirementLimits,
+} from '../../../lib/documentary-english';
+import {
+  englishMethodPath,
+  englishQuestionPath,
+  retirementComparisonQuestion,
+} from '../../../lib/english-evidence-links.mjs';
+import { sourceCommit } from '../../../../scripts/release-revision.mjs';
+import '../../../styles/english.css';
+import '../../../styles/english-evidence.css';
+
+const rows = [...englishRetirement].sort((a, b) =>
+  b.candidate.localeCompare(a.candidate),
+);
+const criteria = Object.keys(retirementFacets);
+const reviewed = rows[0].dates.reviewedOn;
+const csv = '/en/compare/retirement-age-csv.txt';
+const revisionLink = '#revision=' + sourceCommit;
+---
+
+<Base
+  language="en"
+  title="Retirement age and contribution rules"
+  description="Compare Marine Le Pen and Gabriel Attal’s pension proposals across five criteria, with the original passages and exact versions."
+  mainClass="en-shell en-evidence"
+  frenchPath="/questions/retraites-conditions-depart/"
+>
+  <header class="en-heading" data-english-edition={sourceCommit}>
+    <p class="en-kicker">
+      <a href="/en/compare/">Compare</a> / Pensions
+    </p>
+    <h1>Retirement age and contribution rules</h1>
+    <p>
+      Marine Le Pen and Gabriel Attal propose different ways to decide when
+      people can draw a pension. The table follows the conditions and exceptions
+      in each campaign document.
+    </p>
+    <p class="en-note">
+      Sources reviewed <time datetime={reviewed}>{englishDate(reviewed)}</time>
+    </p>
+    <p class="en-edition-alert" role="status" hidden></p>
+  </header>
+
+  <section class="en-columns" aria-label="Document coverage">
+    {rows.map((entry) => (
+      <div class="en-panel en-stack" id={entry.candidate}>
+        <h2>{entry.author}</h2>
+        <p>
+          <strong class="en-evidence-count">
+            {entry.numerator}
+            {entry.denominator !== null && <> / {entry.denominator}</>}
+          </strong>{' '}
+          <span class="en-note">criteria documented</span>
+        </p>
+        <p class="en-note">
+          <a href={entry.originalUrl} hreflang="fr">
+            Cited version (French)
+          </a>{' '}
+          · {entry.versionId}
+        </p>
+      </div>
+    ))}
+  </section>
+
+  <section class="en-panel en-stack" aria-labelledby="pension-criteria">
+    <h2 id="pension-criteria">Five pension criteria</h2>
+    <div class="en-criterion-grid">
+      {criteria.map((criterion, index) => (
+        <section class="en-criterion" aria-labelledby={criterion}>
+          <div class="en-criterion-label">
+            <h3 id={criterion}>{rows[0].conditions[index].label}</h3>
+            <p class="en-note">{rows[0].conditions[index].criterion}</p>
+          </div>
+          {rows.map((entry) => {
+            const condition = entry.conditions[index];
+            return (
+              <div class="en-criterion-cell en-stack">
+                <p class="en-criterion-author">{entry.author}</p>
+                <span
+                  class:list={[
+                    'en-evidence-status',
+                    { 'is-evidenced': condition.state === 'D' },
+                  ]}
+                >
+                  {condition.stateLabel}
+                </span>
+                <p>{condition.text}</p>
+                <details>
+                  <summary>
+                    {condition.sources.length === 1
+                      ? 'Source passage'
+                      : 'Source passages'}
+                  </summary>
+                  <ul class="en-sources">
+                    {condition.sources.map((source) => (
+                      <li>
+                        <EnglishEvidenceSource source={source} />
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              </div>
+            );
+          })}
+        </section>
+      ))}
+    </div>
+    <p class="en-note">
+      {retirementLimits}{' '}
+      <a href={englishMethodPath + '#pension-criteria'}>
+        How the criteria are counted
+      </a>
+      .
+    </p>
+  </section>
+
+  <nav class="en-panel en-stack" aria-labelledby="pension-follow-up">
+    <h2 id="pension-follow-up">Check and reuse the evidence</h2>
+    <div class="en-evidence-actions">
+      <a
+        class="en-action"
+        href={englishQuestionPath(retirementComparisonQuestion, {
+          revision: sourceCommit ?? undefined,
+        })}
+      >
+        Ask about these proposals
+      </a>
+      <a
+        class="en-action"
+        href={englishQuestionPath(
+          'What is the legal retirement age under current law?',
+        )}
+      >
+        Check current law
+      </a>
+      <a class="en-action" href={revisionLink}>
+        Link to this edition
+      </a>
+      <a
+        class="en-action"
+        href={csv}
+        download="polradar-pension-criteria-en.csv"
+      >
+        Download CSV
+      </a>
+      <a class="en-action" href="/api/presentations-en.json">
+        English JSON
+      </a>
+    </div>
+  </nav>
+</Base>
+
+<script>
+  import '../../../scripts/english-edition';
+</script>
