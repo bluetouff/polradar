@@ -137,14 +137,15 @@ function englishPolicy(measure: Measure) {
     measure.sourceRefs.map(referenceKey),
   ]);
   const curated = policies.get(measure.id);
-  const automatic = machinePolicies.get(measure.id);
+  const translation = machinePolicies.get(measure.id);
   const editorial = curated?.from === key ? curated : undefined;
-  const machine = !editorial && automatic?.[0] === key ? automatic : undefined;
+  const current =
+    !editorial && translation?.[0] === key ? translation : undefined;
   return {
-    title: editorial?.title ?? machine?.[1] ?? measure.title,
-    summary: editorial?.summary ?? machine?.[2] ?? measure.description,
-    lang: editorial || machine ? 'en' : 'fr',
-    machineTranslated: Boolean(machine),
+    title: editorial?.title ?? current?.[1] ?? measure.title,
+    summary: editorial?.summary ?? current?.[2] ?? measure.description,
+    lang: editorial || current ? 'en' : 'fr',
+    machineTranslated: Boolean(current && current[3] !== 'reviewed'),
     scope: englishScope[measure.scope as keyof typeof englishScope],
     href: '/mesures/' + measure.id + '/',
     checked: englishDate(measure.checked),
