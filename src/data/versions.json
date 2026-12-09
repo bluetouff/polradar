@@ -352097,5 +352097,491 @@
       "edition": "Entretien présidentiel du 15 novembre 2026 au JDD",
       "checked": "2026-12-08"
     }
+  },
+  {
+    "id": "roussel-campagne-produire-200000-logements-sociaux-par-an-v2",
+    "measureId": "roussel-campagne-produire-200000-logements-sociaux-par-an",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-09",
+    "recordedAt": "2026-12-09T09:14:40+01:00",
+    "summary": "Le calendrier et l’enveloppe annuelle annoncée figurent dans les champs de la fiche avec un lien direct vers la proposition de campagne.",
+    "snapshot": {
+      "title": "Produire 200 000 logements sociaux par an",
+      "description": "Fabien Roussel fixe un objectif de deux millions de logements produits en cinq ans, dont 200 000 logements sociaux par an. Il propose de rétablir 15 milliards d’euros par an d’aides de l’État à la construction et de faire adopter une nouvelle loi SRU pour répartir les logements sociaux.",
+      "sourceRefs": [
+        {
+          "sourceId": "roussel-campagne-nos-propositions",
+          "locator": "Rubrique « Remettre 1 million de logements inoccupés », troisième paragraphe.",
+          "fragment": ":~:text=200%20000%20logements%20sociaux%20par%20an"
+        },
+        {
+          "sourceId": "roussel-campagne-fiche-logement-20261209",
+          "locator": "Dernier paragraphe, objectifs de production, horizon, aides à la construction et nouvelle loi SRU.",
+          "fragment": ":~:text=Parall%C3%A8lement%2C%20deux%20millions%20de%20logements%20seraient%20produits%20en%20cinq%20ans",
+          "fields": ["timing", "financing"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Fabien Roussel 2027 · Nos propositions",
+      "beneficiaries": null,
+      "timing": "Deux millions de logements sur cinq ans, dont 200 000 logements sociaux par an.",
+      "financing": "La campagne prévoit de rétablir 15 milliards d’euros par an d’aides de l’État à la construction.",
+      "metrics": [
+        {
+          "key": "logements-sociaux-par-an",
+          "label": "Production de logements sociaux visée",
+          "value": 200000,
+          "unit": "logements par an",
+          "sourceId": "roussel-campagne-nos-propositions"
+        },
+        {
+          "key": "production-logements-cinq-ans",
+          "label": "Production totale proposée en cinq ans",
+          "value": 2000000,
+          "unit": "logements en cinq ans",
+          "sourceId": "roussel-campagne-fiche-logement-20261209"
+        }
+      ],
+      "amounts": [],
+      "checked": "2026-12-09"
+    }
+  },
+  {
+    "id": "philippe-perenniser-pret-taux-zero-accession-v1",
+    "measureId": "philippe-perenniser-pret-taux-zero-accession",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-09",
+    "recordedAt": "2026-12-09T09:14:40+01:00",
+    "summary": "La pérennisation du prêt immobilier existant est documentée séparément de la création d’un prêt lié à chaque naissance.",
+    "snapshot": {
+      "title": "Pérenniser le prêt à taux zéro pour l’accession à la propriété",
+      "description": "Édouard Philippe veut pérenniser le prêt à taux zéro immobilier existant. Son programme traite séparément le prêt « famille » lié à chaque naissance. Il ne chiffre pas le coût de la pérennisation et ne précise pas de nouvelles conditions pour le prêt existant.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "philippe-programme-12",
+          "locator": "Volet Logement, réponse à la question sur le prêt à taux zéro des familles, première phrase.",
+          "fragment": ":~:text=veut%20p%C3%A9renniser%20le%20pr%C3%AAt%20%C3%A0%20taux%20z%C3%A9ro"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Croire en nous · Programme présidentiel 2027, volet Logement",
+      "checked": "2026-12-09"
+    }
+  },
+  {
+    "id": "philippe-construire-quatre-millions-de-logements-en-dix-ans-v2",
+    "measureId": "philippe-construire-quatre-millions-de-logements-en-dix-ans",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-09",
+    "recordedAt": "2026-12-09T09:27:17+01:00",
+    "summary": "Le débat précise que l’objectif inclut la transformation de bâtiments existants.",
+    "snapshot": {
+      "title": "Mettre quatre millions de logements sur le marché en dix ans",
+      "description": "Édouard Philippe précise que son objectif de quatre millions sur dix ans couvre les constructions neuves et la transformation de bâtiments existants en logements, notamment des bureaux. Il n’annonce pas de répartition entre ces deux leviers lors du débat.",
+      "beneficiaries": null,
+      "timing": "Dix ans.",
+      "financing": null,
+      "metrics": [
+        {
+          "key": "logements-mis-sur-le-marche",
+          "label": "Logements à mettre sur le marché, par construction ou transformation",
+          "value": 4000000,
+          "unit": "logements en dix ans",
+          "sourceId": "bfm-business-fnaim-20261208-530s"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "philippe-programme-12",
+          "locator": "Rubrique « Logement », question « Pourquoi Édouard Philippe veut-il construire 4 millions de logements en dix ans ? »."
+        },
+        {
+          "sourceId": "bfm-business-fnaim-20261208-530s",
+          "locator": "8:50–9:29 · Au sein de l’objectif sur dix ans, Édouard Philippe inclut à la fois la construction et la conversion de bâtiments, en citant les bureaux.",
+          "fields": ["timing"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Croire en nous · programme présidentiel 2027",
+      "checked": "2026-12-09"
+    }
+  },
+  {
+    "id": "philippe-affecter-aux-communes-la-tva-sur-les-logements-neufs-qui-y-sont-construits-v2",
+    "measureId": "philippe-affecter-aux-communes-la-tva-sur-les-logements-neufs-qui-y-sont-construits",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-09",
+    "recordedAt": "2026-12-09T09:27:17+01:00",
+    "summary": "La déclaration du 8 décembre précise que le versement porterait sur une part de la TVA à la première cession.",
+    "snapshot": {
+      "title": "Affecter aux communes une part de la TVA sur les logements neufs",
+      "description": "Le programme écrit prévoit de reverser aux communes la TVA sur les logements neufs construits sur leur territoire. Au congrès de la FNAIM, Édouard Philippe parle du reversement d’une part de cette taxe lors de la première cession. Il ne chiffre pas la fraction reversée.",
+      "beneficiaries": "Communes où les logements neufs sont construits.",
+      "timing": "Lors de la première cession du bien neuf.",
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "philippe-programme-12",
+          "locator": "Rubrique « Logement », question « Que veut dire affecter la TVA sur les logements neufs aux maires ? »."
+        },
+        {
+          "sourceId": "bfm-business-fnaim-20261208-689s",
+          "locator": "11:29–11:39 · La commune recevrait une partie de la TVA à la première cession d’un bien neuf.",
+          "fields": ["beneficiaries", "timing"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Croire en nous · programme présidentiel 2027",
+      "checked": "2026-12-09"
+    }
+  },
+  {
+    "id": "glucksmann-revaloriser-smic-1700-net-v2",
+    "measureId": "glucksmann-revaloriser-smic-1700-net",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-09",
+    "recordedAt": "2026-12-09T09:27:17+01:00",
+    "summary": "Sur franceinfo, le candidat isole la contribution de la baisse de CSG dans l’objectif de salaire net.",
+    "snapshot": {
+      "title": "Viser 1 700 euros nets par mois au SMIC avec la hausse du salaire minimum et la baisse de la CSG",
+      "description": "La campagne associe la hausse du SMIC et la baisse de la CSG à partir du 1er septembre 2027. Elle vise 1 700 euros nets par mois pour un salarié non-cadre à temps plein, avant impôt sur le revenu et hors prime d’activité. Sur franceinfo, Raphaël Glucksmann chiffre à 85 euros par mois le gain lié à la seule baisse de CSG au niveau du SMIC.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [
+        {
+          "key": "gain-csg-au-smic",
+          "label": "Gain annoncé au SMIC lié à la seule baisse de CSG",
+          "value": 85,
+          "unit": "€ par mois",
+          "sourceId": "glucksmann-franceinfo-20261208-564s"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "glucks-salaires-2027",
+          "locator": "Engagement salarial"
+        },
+        {
+          "sourceId": "glucksmann-franceinfo-20261208-564s",
+          "locator": "9:24–10:07 · Baisse de CSG au niveau du SMIC et exemple d’un salaire mensuel de 2 000 euros."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Plan salarial · présidentielle 2027",
+      "checked": "2026-12-09"
+    }
+  },
+  {
+    "id": "roussel-fnaim-augmenter-aides-renovation-v1",
+    "measureId": "roussel-fnaim-augmenter-aides-renovation",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-09",
+    "recordedAt": "2026-12-09T09:27:17+01:00",
+    "summary": "Première fiche documentée par un passage du débat du 8 décembre.",
+    "snapshot": {
+      "title": "Augmenter de 5 milliards d’euros par an les aides à la rénovation des logements",
+      "description": "Fabien Roussel propose d’augmenter de 5 milliards d’euros par an les aides à la rénovation des logements. Il cite les certificats d’économies d’énergie, le Fonds vert et la participation de l’État pour décrire l’enveloppe actuelle. Il ne détaille pas la ventilation de la hausse entre ces dispositifs.",
+      "beneficiaries": "Propriétaires ayant des travaux de rénovation de logements à réaliser.",
+      "timing": "Hausse annoncée chaque année.",
+      "financing": null,
+      "metrics": [
+        {
+          "key": "hausse-aides-renovation-annuelle",
+          "label": "Hausse annuelle annoncée des aides à la rénovation",
+          "value": 5,
+          "unit": "Md€ par an",
+          "sourceId": "bfm-business-fnaim-20261208-1685s"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "bfm-business-fnaim-20261208-1685s",
+          "locator": "28:05–28:46 · Périmètre de l’enveloppe et hausse de 5 milliards d’euros par an annoncée.",
+          "fields": ["beneficiaries", "timing"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Congrès de la FNAIM · BFM Business, 8 décembre 2026",
+      "checked": "2026-12-09"
+    }
+  },
+  {
+    "id": "roussel-fnaim-pole-public-bancaire-pret-taux-zero-v1",
+    "measureId": "roussel-fnaim-pole-public-bancaire-pret-taux-zero",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-09",
+    "recordedAt": "2026-12-09T09:27:17+01:00",
+    "summary": "Première fiche documentée par un passage du débat du 8 décembre.",
+    "snapshot": {
+      "title": "Faire prendre en charge une part des intérêts des prêts immobiliers par un pôle bancaire public",
+      "description": "Pour faciliter l’accès à la propriété, Fabien Roussel propose de s’appuyer sur un pôle bancaire public pour prendre en charge une part des intérêts des prêts et permettre des prêts à taux zéro. Il ne précise ni les plafonds ni les conditions d’éligibilité.",
+      "beneficiaries": "Ménages souhaitant acheter ou construire un logement.",
+      "timing": null,
+      "financing": "Prise en charge d’une part des intérêts proposée via un pôle bancaire public, sans coût global annoncé.",
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "bfm-business-fnaim-20261208-1915s",
+          "locator": "31:55–32:20 · Fabien Roussel propose un pôle bancaire public pour prendre en charge une part des intérêts.",
+          "fields": ["beneficiaries", "financing"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Congrès de la FNAIM · BFM Business, 8 décembre 2026",
+      "checked": "2026-12-09"
+    }
+  },
+  {
+    "id": "tondelier-fnaim-consigner-loyers-passoires-thermiques-v1",
+    "measureId": "tondelier-fnaim-consigner-loyers-passoires-thermiques",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-09",
+    "recordedAt": "2026-12-09T09:27:17+01:00",
+    "summary": "Première fiche documentée par un passage du débat du 8 décembre.",
+    "snapshot": {
+      "title": "Consigner les loyers de certains logements mal isolés pour financer les travaux",
+      "description": "Marine Tondelier propose que les loyers des passoires thermiques soient versés à un tiers de confiance public lorsque le bailleur peut financer les travaux mais ne les réalise pas. Les sommes seraient conservées jusqu’à leur utilisation pour payer la rénovation. Elle évoque séparément une aide renforcée pour les bailleurs qui n’ont pas les moyens de réaliser ces travaux.",
+      "beneficiaries": "Logements mal isolés dont les bailleurs peuvent financer les travaux mais ne les réalisent pas.",
+      "timing": null,
+      "financing": "Versement des loyers à un tiers de confiance public jusqu’à leur utilisation pour les travaux.",
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "bfm-business-fnaim-20261208-3127s",
+          "locator": "52:07–52:47 · Pour les bailleurs à même de financer leurs travaux qui ne les réalisent pas, elle propose le versement des loyers à un tiers de confiance public.",
+          "fields": ["beneficiaries", "financing"]
+        }
+      ],
+      "scope": "orientation",
+      "edition": "Congrès de la FNAIM · BFM Business, 8 décembre 2026",
+      "checked": "2026-12-09"
+    }
+  },
+  {
+    "id": "lepen-campagne-gratuit-services-bancaires-essentiels-v1",
+    "measureId": "lepen-campagne-gratuit-services-bancaires-essentiels",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-09",
+    "recordedAt": "2026-12-09T09:27:17+01:00",
+    "summary": "Proposition rapportée à la vidéo de campagne et à son passage minuté.",
+    "snapshot": {
+      "title": "Rendre gratuits certains services bancaires essentiels",
+      "description": "Marine Le Pen propose que la loi garantisse gratuitement un compte avec une carte à autorisation systématique, les retraits dans tous les distributeurs, les virements et les prélèvements.",
+      "beneficiaries": null,
+      "timing": "Une loi après six mois de concertation avec les banques, des associations et des commerçants.",
+      "financing": null,
+      "metrics": [
+        {
+          "key": "concertation-six-mois",
+          "label": "Durée annoncée de la concertation",
+          "value": 6,
+          "unit": "mois",
+          "condition": "Concertation avant la loi.",
+          "sourceId": "lepen-frais-bancaires-20261208-services-essentiels"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lepen-frais-bancaires-20261208-services-essentiels",
+          "locator": "2:06–2:20 · Concertation et liste des services bancaires dont la gratuité serait garantie.",
+          "fields": ["timing"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Déclaration de Marine Le Pen du 8 décembre 2026",
+      "checked": "2026-12-09"
+    }
+  },
+  {
+    "id": "lepen-campagne-encadrer-frais-bancaires-v1",
+    "measureId": "lepen-campagne-encadrer-frais-bancaires",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-09",
+    "recordedAt": "2026-12-09T09:27:17+01:00",
+    "summary": "Proposition rapportée à la vidéo de campagne et à son passage minuté.",
+    "snapshot": {
+      "title": "Encadrer les tarifs bancaires et sanctionner les frais indus",
+      "description": "Marine Le Pen propose d’interdire les frais abusifs sur les incidents mineurs, de réglementer strictement l’évolution annuelle des tarifs et de sanctionner les frais indûment facturés. Les amendes annoncées iraient de 100 % à 200 % des frais indûment facturés.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [
+        {
+          "key": "amende-basse",
+          "label": "Amende proposée, borne basse",
+          "value": 100,
+          "unit": "% des frais indûment facturés",
+          "sourceId": "lepen-frais-bancaires-20261208-sanctions"
+        },
+        {
+          "key": "amende-haute",
+          "label": "Amende proposée, borne haute",
+          "value": 200,
+          "unit": "% des frais indûment facturés",
+          "sourceId": "lepen-frais-bancaires-20261208-sanctions"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lepen-frais-bancaires-20261208-sanctions",
+          "locator": "3:24 · Fourchette annoncée des amendes, rapportée aux frais indûment facturés."
+        },
+        {
+          "sourceId": "leparisien-lepen-frais-bancaires-20261208",
+          "locator": "Section sur les frais abusifs, les incidents mineurs et les tarifs."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Déclaration de Marine Le Pen du 8 décembre 2026",
+      "checked": "2026-12-09"
+    }
+  },
+  {
+    "id": "lepen-campagne-remunerer-comptes-courants-v1",
+    "measureId": "lepen-campagne-remunerer-comptes-courants",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-09",
+    "recordedAt": "2026-12-09T09:27:17+01:00",
+    "summary": "Proposition rapportée à la vidéo de campagne et à son passage minuté.",
+    "snapshot": {
+      "title": "Obliger les banques à rémunérer les comptes courants",
+      "description": "Marine Le Pen propose d’obliger les banques à rémunérer les comptes courants. Le taux de rémunération n’est pas précisé dans la déclaration.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lepen-frais-bancaires-20261208-remuneration",
+          "locator": "3:44–4:20 · Obligation de rémunérer les comptes courants."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Déclaration de Marine Le Pen du 8 décembre 2026",
+      "checked": "2026-12-09"
+    }
+  },
+  {
+    "id": "lepen-campagne-retablir-decouvert-200-euros-v1",
+    "measureId": "lepen-campagne-retablir-decouvert-200-euros",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-09",
+    "recordedAt": "2026-12-09T09:27:17+01:00",
+    "summary": "Proposition rapportée à la vidéo de campagne et à son passage minuté.",
+    "snapshot": {
+      "title": "Rétablir le droit au petit découvert de 200 euros",
+      "description": "Marine Le Pen propose de rétablir un droit au petit découvert bancaire à hauteur de 200 euros.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [
+        {
+          "key": "montant-decouvert",
+          "label": "Montant du petit découvert visé",
+          "value": 200,
+          "unit": "euros",
+          "condition": "Droit au découvert annoncé par la candidate.",
+          "sourceId": "lepen-frais-bancaires-20261208-decouvert"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lepen-frais-bancaires-20261208-decouvert",
+          "locator": "2:38 · Retour annoncé du droit au petit découvert de 200 euros."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Déclaration de Marine Le Pen du 8 décembre 2026",
+      "checked": "2026-12-09"
+    }
+  },
+  {
+    "id": "lepen-campagne-versements-sociaux-premier-jour-v1",
+    "measureId": "lepen-campagne-versements-sociaux-premier-jour",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-09",
+    "recordedAt": "2026-12-09T09:27:17+01:00",
+    "summary": "Proposition rapportée à la vidéo de campagne et à son passage minuté.",
+    "snapshot": {
+      "title": "Verser les retraites et les prestations dès le premier jour ouvré du mois",
+      "description": "Marine Le Pen propose de verser les pensions de retraite et les prestations sociales le premier jour du mois, ainsi que de laisser choisir une date de prélèvement après la réception de ces versements.",
+      "beneficiaries": null,
+      "timing": "Premier jour ouvré de chaque mois, selon le compte rendu du Parisien.",
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lepen-frais-bancaires-20261208-versements",
+          "locator": "3:16 · Calendrier des versements et choix d’une date de prélèvement après les versements."
+        },
+        {
+          "sourceId": "leparisien-lepen-frais-bancaires-20261208",
+          "locator": "Chapeau et passage consacré à l’alignement des versements des pensions et prestations sociales.",
+          "fields": ["timing"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Déclaration de Marine Le Pen du 8 décembre 2026",
+      "checked": "2026-12-09"
+    }
+  },
+  {
+    "id": "lepen-campagne-proposer-automatiquement-livret-epargne-populaire-v1",
+    "measureId": "lepen-campagne-proposer-automatiquement-livret-epargne-populaire",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-09",
+    "recordedAt": "2026-12-09T09:27:17+01:00",
+    "summary": "Proposition rapportée à la vidéo de campagne et à son passage minuté.",
+    "snapshot": {
+      "title": "Proposer automatiquement un livret d’épargne populaire aux personnes éligibles",
+      "description": "Marine Le Pen propose que les banques offrent systématiquement l’ouverture d’un livret d’épargne populaire aux personnes qui remplissent les conditions d’éligibilité.",
+      "beneficiaries": "Personnes éligibles au livret d’épargne populaire.",
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lepen-frais-bancaires-20261208-livret",
+          "locator": "4:35–4:44 · Proposition automatique d’un livret d’épargne populaire.",
+          "fields": ["beneficiaries"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Déclaration de Marine Le Pen du 8 décembre 2026",
+      "checked": "2026-12-09"
+    }
   }
 ]

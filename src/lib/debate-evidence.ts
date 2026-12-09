@@ -48,6 +48,9 @@ const identified = new Map(
 );
 
 const campaignReplayIds = new Set([
+  'bfm-business-fnaim-20261208',
+  'glucksmann-franceinfo-20261208',
+  'lepen-frais-bancaires-20261208',
   'glucksmann-meeting-villette-20261206',
   'roussel-meeting-avion',
   'polony-grand-oral-20261206',

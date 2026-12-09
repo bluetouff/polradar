@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked": "2026-11-24",
+  "checked": "2026-12-09",
   "readingSources": [
     {
       "ballotId": "pe8-20170215-ceta",
@@ -1681,6 +1681,108 @@
       ],
       "rectification": null,
       "contextOnly": true
+    },
+    {
+      "id": "senat-2026-249",
+      "chamber": "senat",
+      "term": "Session ordinaire 2026-2027",
+      "number": 249,
+      "contextOnly": true,
+      "date": "2026-12-08",
+      "dateKind": "seance",
+      "title": "Amendement II-31 sur les crédits de la mission Recherche et enseignement supérieur du PLF 2027",
+      "shortTitle": "Transfert de crédits pour les bourses étudiantes",
+      "kind": "amendement",
+      "decision": "rejete",
+      "context": "En première lecture, la commission des finances proposait de transférer 200 millions d’euros en autorisations d’engagement et en crédits de paiement vers le programme Vie étudiante pour une réforme des bourses sur critères sociaux.",
+      "tally": {
+        "voters": 343,
+        "expressed": 329,
+        "for": 156,
+        "against": 173,
+        "abstained": 14,
+        "majority": null,
+        "nonVoters": 5
+      },
+      "source": {
+        "title": "Sénat · scrutin public n° 249 du 8 décembre 2026",
+        "url": "https://www.senat.fr/scrutin-public/2026/scr2026-249.html",
+        "sha256": "e2b0885f5c1a954745e59d7051e57c1c02d8a75978fe128ef6df123ee9fc1963",
+        "checkedAt": "2026-12-09T08:12:41+00:00",
+        "locator": "Résultat du scrutin et analyse par groupes politiques. Bruno Retailleau figure dans la liste « Pour » du groupe Les Républicains."
+      },
+      "documents": [
+        {
+          "title": "Sénat · amendement II-31 sur les bourses étudiantes",
+          "url": "https://www.senat.fr/amendements/2026-2027/155/Amdt_II-31.html"
+        },
+        {
+          "title": "Sénat · dossier législatif du PLF 2027",
+          "url": "https://www.senat.fr/dossier-legislatif/pjlf2027.html"
+        }
+      ],
+      "positions": [
+        {
+          "candidate": "retailleau",
+          "officialName": "Bruno Retailleau",
+          "officialId": "retailleau_bruno04033b",
+          "profileUrl": "https://www.senat.fr/senateur/retailleau_bruno04033b.html",
+          "choice": "pour",
+          "groupAtTime": "Les Républicains"
+        }
+      ],
+      "rectification": null
+    },
+    {
+      "id": "senat-2026-250",
+      "chamber": "senat",
+      "term": "Session ordinaire 2026-2027",
+      "number": 250,
+      "contextOnly": true,
+      "date": "2026-12-08",
+      "dateKind": "seance",
+      "title": "Amendement II-1889 rectifié bis sur les crédits de la mission Recherche et enseignement supérieur du PLF 2027",
+      "shortTitle": "Réduction de crédits visant des opérateurs de recherche",
+      "kind": "amendement",
+      "decision": "rejete",
+      "context": "En première lecture, Pauline Martin et plusieurs sénateurs proposaient de retrancher 100 millions d’euros en autorisations d’engagement et en crédits de paiement. L’exposé visait le CNES, l’Inserm, l’Inrae et l’IRD.",
+      "tally": {
+        "voters": 343,
+        "expressed": 339,
+        "for": 118,
+        "against": 221,
+        "abstained": 4,
+        "majority": null,
+        "nonVoters": 5
+      },
+      "source": {
+        "title": "Sénat · scrutin public n° 250 du 8 décembre 2026",
+        "url": "https://www.senat.fr/scrutin-public/2026/scr2026-250.html",
+        "sha256": "76cf9dcd9f45f1c2a92e23f00fdca52776d2d1cd4c2936d00f4517da7c6ff6fe",
+        "checkedAt": "2026-12-09T08:13:59+00:00",
+        "locator": "Résultat du scrutin et analyse par groupes politiques. Bruno Retailleau figure dans la liste « Pour » du groupe Les Républicains."
+      },
+      "documents": [
+        {
+          "title": "Sénat · amendement II-1889 rectifié bis sur les opérateurs de recherche",
+          "url": "https://www.senat.fr/amendements/2026-2027/155/Amdt_II-1889.html"
+        },
+        {
+          "title": "Sénat · dossier législatif du PLF 2027",
+          "url": "https://www.senat.fr/dossier-legislatif/pjlf2027.html"
+        }
+      ],
+      "positions": [
+        {
+          "candidate": "retailleau",
+          "officialName": "Bruno Retailleau",
+          "officialId": "retailleau_bruno04033b",
+          "profileUrl": "https://www.senat.fr/senateur/retailleau_bruno04033b.html",
+          "choice": "pour",
+          "groupAtTime": "Les Républicains"
+        }
+      ],
+      "rectification": null
     }
   ],
   "cases": [

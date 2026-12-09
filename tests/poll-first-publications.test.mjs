@@ -130,11 +130,22 @@ test('la publication observée, le rapport et l’horaire annoncé restent ident
     survey('harris-2026-11-03').publicationDocuments[0].url,
     survey('harris-2026-11-18').publicationDocuments[0].url,
   );
+  const recentOdoxa = survey('odoxa-2026-12-02');
+  assert.equal(recentOdoxa.firstPublication.localTime, '05:00');
+  assert.match(recentOdoxa.firstPublication.sourceUrl, /10419-.*pdf#page=1$/);
+  assert.ok(
+    recentOdoxa.publicationDocuments.some(
+      (document) => document.kind === 'rapport',
+    ),
+  );
   for (const [id, entry] of Object.entries(documents)) {
     const rows = annotated.filter((p) => p.surveyId === id);
     assert.ok(rows.length);
     for (const p of rows) {
-      assert.equal(p.firstPublication.status, 'inconnue');
+      assert.equal(
+        p.firstPublication.status,
+        Object.hasOwn(evidence, id) ? 'verifiee' : 'inconnue',
+      );
       assert.equal(p.publicationDocuments.length, entry.documents.length);
       assert.ok(
         p.publicationDocuments.every((d) => d.checked === entry.checked),

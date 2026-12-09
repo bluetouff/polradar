@@ -11,6 +11,7 @@ import { campaignBriefs } from './briefs';
 import { questions } from './questions';
 import { measureSearchText, pollReferenceDate } from './features.mjs';
 import { everydayTools } from './everyday-tools.mjs';
+import { specialStudies } from './poll-catalogue-data';
 import { measureDiscovery } from './measure-discovery';
 import {
   municipalPatrimoineUrl,
@@ -428,6 +429,27 @@ async function buildSearchIndex(): Promise<SearchEntry[]> {
       scope: '',
       date: pollReferenceDate(poll),
     })),
+    ...specialStudies.map((study) => {
+      const date = study.publication?.date ?? study.fieldworkEnd;
+      return {
+        id: `etude-${study.id}`,
+        type: 'sondage',
+        title: study.title,
+        summary: study.scope,
+        text: [
+          study.institute,
+          study.commissioner,
+          study.population,
+          ...study.tables.map((table) => table.title),
+        ].join(' '),
+        url: `/sondages/enquetes/#${study.id}`,
+        candidate: '',
+        theme: '',
+        year: date.slice(0, 4),
+        scope: '',
+        date,
+      };
+    }),
     ...everydayTools.map(({ id, href, title, searchTerms, summary }) => ({
       id: 'outil-economie-simulateurs-' + id,
       type: 'simulateur',
