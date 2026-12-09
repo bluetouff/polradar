@@ -151,7 +151,7 @@ export function initializeComparePicker(
       renderResults();
       dialog.showModal();
     });
-    trigger.hidden = false;
+    trigger.disabled = false;
   }
 
   bind(

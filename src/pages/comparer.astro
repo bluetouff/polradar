@@ -64,7 +64,7 @@ const readingsByTheme = new Map(
           id="compare-question-search"
           aria-haspopup="dialog"
           aria-controls="compare-picker"
-          hidden
+          disabled
         >
           <Icon name="search" /> Filtrer les questions
         </button>
@@ -118,7 +118,7 @@ const readingsByTheme = new Map(
                   aria-haspopup="dialog"
                   aria-controls="compare-picker"
                   data-candidate-search
-                  hidden
+                  disabled
                 >
                   <Icon name="search" /> Chercher
                 </button>
@@ -550,6 +550,9 @@ const readingsByTheme = new Map(
     color: var(--ink);
     font-size: 0.8rem;
     cursor: pointer;
+  }
+  .compare-picker-trigger:disabled {
+    visibility: hidden;
   }
   .compare-picker-trigger :global(svg) {
     inline-size: 0.95rem;
