@@ -257,7 +257,7 @@ test('lisibilité des encadrés et pictogrammes de partage', async ({ page }) =>
       .evaluateAll((nodes) =>
         nodes.map(
           (n) =>
-            n.querySelector('.eyebrow')!.getBoundingClientRect().left -
+            n.querySelector('h2')!.getBoundingClientRect().left -
             n.getBoundingClientRect().left,
         ),
       );

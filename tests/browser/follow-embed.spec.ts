@@ -441,9 +441,10 @@ test('Mon suivi importe, exporte et efface ses choix dans le navigateur', async 
       outbound.push(request.method());
   });
   await page.goto('/suivi/');
-  await page
-    .getByText('Exporter ou importer mes choix', { exact: true })
-    .press('Enter');
+  const transfer = page.locator('#follow-transfer');
+  await expect(transfer).toBeVisible();
+  await transfer.locator('summary').press('Enter');
+  await expect(transfer).toHaveAttribute('open', '');
   const file = page.getByLabel('Fichier de choix Polradar');
   const selection = {
     version: 1,
