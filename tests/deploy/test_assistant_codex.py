@@ -680,6 +680,37 @@ class AssistantBenchmark(unittest.TestCase):
         self.assertFalse(recognises("Le dispositif couvre-t-il tous les dossiers ? La note est du 12 août."))
         self.assertFalse(recognises("Le dispositif couvre-t-il tous les dossiers ?"))
 
+    def test_uses_citable_values_for_prices_and_quantity_comparisons(self):
+        source = "https://example.test/notice.pdf#page=4"
+        cases = (
+            ("Le service sera-t-il payant ? Dans quelle commune ?", ["gratuit", "Lille"]),
+            ("La mairie prévoit-elle une subvention inférieure pour les petites associations ? Donne son niveau par rapport aux grandes.",
+             ["même montant"]),
+        )
+        turn = BENCH["turn"]
+        for question, values in cases:
+            with self.subTest(question=question):
+                envelope = call({}, {"etat": "documente", "resultats": [{"chiffres": [
+                    {"valeurCitable": value, "urlSource": source} for value in values
+                ]}]})["envelope"]
+                rpc = Mock(return_value={"structuredContent": envelope})
+
+                def run_model(command, **options):
+                    format_path = command[command.index("--output-schema") + 1]
+                    schema = json.loads(Path(format_path).read_bytes())
+                    self.assertNotIn("decision", schema["properties"])
+                    self.assertIn("valeur d’une caractéristique", options["input"])
+                    selected = answer("documente", *((value, ["cite-1"]) for value in values))
+                    Path(command[command.index("--output-last-message") + 1]).write_text(json.dumps(selected))
+                    options["stdout"].write(b'{"type":"turn.completed","usage":{}}\n')
+                    return subprocess.CompletedProcess(command, 0)
+
+                with patch.dict(turn.__globals__, {"rpc": rpc}), patch.object(subprocess, "run", side_effect=run_model):
+                    result, _, _, _ = turn(question, "test", {}, BENCH["PUBLIC"], REVISIONS[0])
+                self.assertEqual(result, answer("documente", *((value, [source]) for value in values)))
+        self.assertFalse(BENCH["asks_for_attribute_value"]("L’aide nouvelle a-t-elle été adoptée ? À quel montant ?"))
+        self.assertFalse(BENCH["asks_for_attribute_value"]("La charte veut-elle donner la priorité au règlement interne ? Quel texte primerait ?"))
+
     def test_client_keeps_a_sourced_decision_and_the_detail(self):
         question = "L’arrêté ferme-t-il tous les locaux ? Quel accès reste possible ?"
         endpoint = BENCH["PUBLIC"]

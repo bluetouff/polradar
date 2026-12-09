@@ -103,6 +103,11 @@ Place chaque détail demandé dans « faits », y compris lorsque la même sourc
 et le détail. Le champ « faits » ne répète pas la décision.
 
 """
+ATTRIBUTE_PROMPT = """La première interrogation vérifie la valeur d’une caractéristique.
+Reprends la valeur citable établie par la source. Une précision qui porte sur la même caractéristique
+utilise la même ligne. Donne une ligne supplémentaire pour chaque autre caractéristique demandée.
+
+"""
 
 QUESTION_INVERSION = re.compile(r"\b[^\W\d_]+-(?:t-)?(?:elles?|ils?|on|vous|nous|tu|je|ce)\b", re.IGNORECASE)
 OPEN_QUESTION = re.compile(
@@ -113,6 +118,12 @@ DETAIL_REQUEST = re.compile(
     r"^(?:(?:et|puis) )?(?:(?:donne|indique|precise|explique|decris|detaille|cite)(?:z)?|"
     r"quel(?:le)?s?|combien|comment|quand|pourquoi|ou|qui)\b"
 )
+PRICE_ATTRIBUTE = re.compile(r"^(?:gratuit|payant|facture)(?:e|es|s)?\b")
+QUANTITY = re.compile(r"\b(?:aide|cout|duree|montant|nombre|plafond|prix|revenu|seuil|subvention|tarif|taux)\b")
+COMPARATIVE = re.compile(
+    r"\b(?:(?:inferieur|superieur|equivalent|identique)(?:e|es|s)?|"
+    r"egal(?:e|es|s|aux)?|(?:plus|moins) (?:cher|eleve)(?:e|es|s)?)\b"
+)
 
 
 def has_decision_and_details(question):
@@ -122,6 +133,15 @@ def has_decision_and_details(question):
     return (not OPEN_QUESTION.match(normal(first))
             and bool(QUESTION_INVERSION.search(first))
             and ("?" in rest or bool(DETAIL_REQUEST.match(normal(rest)))))
+
+
+def asks_for_attribute_value(question):
+    first = question.partition("?")[0]
+    inversion = QUESTION_INVERSION.search(first)
+    if not inversion:
+        return False
+    predicate = normal(first[inversion.end():])
+    return bool(PRICE_ATTRIBUTE.match(predicate) or (QUANTITY.search(normal(first)) and COMPARATIVE.search(predicate)))
 
 
 class TurnFailure(ValueError):
@@ -659,9 +679,11 @@ def check_edition(endpoint, revisions):
 def turn(question, model, env, endpoint, site_revision, *, base_client=False, trace=None):
     start = time.monotonic()
     numbered = has_explicit_ballot(question)
-    decision_required = not base_client and has_decision_and_details(question)
+    compound = not base_client and has_decision_and_details(question)
+    attribute = compound and asks_for_attribute_value(question)
+    decision_required = compound and not attribute
     exact = None
-    if not base_client and not decision_required:
+    if not base_client and not compound:
         if numbered:
             exact = exact_ballot_answer(question, endpoint, site_revision, rpc_in_edition)
         else:
@@ -711,6 +733,8 @@ def turn(question, model, env, endpoint, site_revision, *, base_client=False, tr
             prompt += FOLLOW_UP
         if decision_required:
             prompt += DECISION_PROMPT
+        elif attribute:
+            prompt += ATTRIBUTE_PROMPT
         if context:
             prompt += "Résultat public du premier appel (JSON) :\n" + context + "\n\n"
         elif not base_client:

@@ -32,8 +32,7 @@ def _single_documented_fact(data, question):
         return None
     fact = facts[0]
     value, source = fact.get("valeurCitable"), fact.get("urlSource")
-    # Keep qualifications in the ordinary documentary path.
-    if (fact.get("etatPreuve") or fact.get("condition") or fact.get("base")
+    if (fact.get("etatPreuve") or fact.get("base")
             or not isinstance(value, str) or not re.fullmatch(r"[0-9][0-9\u202f ]{0,14}", value)
             or not isinstance(source, str) or not source or len(source) > 2048):
         return None
@@ -46,7 +45,17 @@ def _single_documented_fact(data, question):
         for item in result.get("sources", []) if isinstance(item, dict)
     ):
         return None
-    return {"statut": "documente", "faits": [{"valeur": value, "citations": [source]}]}
+    answer = {"statut": "documente", "faits": [{"valeur": value, "citations": [source]}]}
+    condition = fact.get("condition")
+    if data.get("motif") == "sujet_scrutin_incompatible":
+        title = result.get("titre")
+        if (source_id != result["id"] or not isinstance(title, str) or not title.strip()
+                or not isinstance(condition, str) or not condition.strip()):
+            return None
+        answer["explication"] = f"L’intitulé officiel est « {title} ». {condition}"
+    elif condition:
+        return None
+    return answer
 
 
 def exact_ballot_answer(question, endpoint, site_revision, rpc):

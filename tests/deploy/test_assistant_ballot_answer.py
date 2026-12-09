@@ -50,6 +50,22 @@ class AssistantBallotAnswerTests(unittest.TestCase):
         self.assertIsNone(exact_ballot_answer("Quel est le résultat du vote sur le budget ?", ENDPOINT, REVISION, rpc))
         rpc.assert_not_called()
 
+    def test_scopes_an_unambiguous_tally_to_the_official_title(self):
+        reply = response()
+        data = reply["structuredContent"]["donnees"]
+        data["motif"] = "sujet_scrutin_incompatible"
+        item = data["resultats"][0]
+        item["titre"] = "Projet de loi relatif aux transports scolaires"
+        condition = "Uniquement pour ce scrutin. Son objet officiel diffère de la question."
+        item["chiffres"][0]["condition"] = condition
+        result, calls = exact_ballot_answer(QUESTION, ENDPOINT, REVISION, Mock(return_value=reply))
+        self.assertEqual(result["faits"], [{"valeur": "241", "citations": [SOURCE]}])
+        self.assertIn(item["titre"], result["explication"])
+        self.assertIn(condition, result["explication"])
+        self.assertEqual(calls[0]["envelope"], reply["structuredContent"])
+        del item["titre"]
+        self.assertIsNone(exact_ballot_answer(QUESTION, ENDPOINT, REVISION, Mock(return_value=reply)))
+
     def test_requires_matching_identity_entire_fact_and_same_edition(self):
         for kind in ("numero", "edition", "partiel", "source", "condition", "plusieurs"):
             with self.subTest(kind=kind):
