@@ -1,0 +1,54 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { englishBriefs } from '../../../lib/english-briefs';
+import { englishDate } from '../../../lib/english';
+import '../../../styles/english.css';
+
+const briefs = await englishBriefs();
+---
+
+<Base
+  language="en"
+  title="French presidential election briefs"
+  description="Read briefings on candidates, election announcements and policy developments, with original documents and sources."
+  mainClass="en-shell"
+>
+  <header class="en-heading">
+    <h1>Campaign briefs</h1>
+    <p>
+      Campaign announcements, policy proposals and parliamentary developments.
+    </p>
+  </header>
+  <ol class="en-list en-panel brief-index-en" role="list">
+    {briefs.map((brief) => (
+      <li>
+        <time class="en-note" datetime={brief.published}>
+          {englishDate(brief.published)}
+        </time>
+        <div class="en-stack">
+          <h2>
+            <a href={brief.url}>{brief.title}</a>
+          </h2>
+          <p>{brief.description}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</Base>
+
+<style>
+  .brief-index-en > li {
+    display: grid;
+    grid-template-columns: minmax(7.5rem, 0.21fr) minmax(0, 1fr);
+    gap: 0.35rem 1rem;
+    padding-block: 0.85rem;
+  }
+  .brief-index-en > li > div {
+    gap: 0.3rem;
+  }
+  @media (max-width: 550px) {
+    .brief-index-en > li {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

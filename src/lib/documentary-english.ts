@@ -6,7 +6,8 @@ import {
   documentaryEvolution,
   documentaryRepers,
 } from './documentary-indicators';
-import { englishDate, englishPolicyPresentations } from './english';
+import { englishDocumentDate, englishPolicyPresentations } from './english';
+import { englishProgrammeTracks } from './english-programme-evolution';
 import { englishQuestionPresentations } from './english-questions';
 import { englishRetirementLaw } from './retirement-law-english';
 import {
@@ -71,31 +72,6 @@ const transitionStates = {
   'non-comparable': 'Cannot be compared',
   'a-relire': 'Review pending',
 };
-const dateTypes = {
-  depot: 'Filed',
-  publication: 'Published',
-  'mise-a-jour': 'Updated',
-  edition: 'Campaign edition',
-  consultation: 'Accessed',
-};
-
-function editionDate(date: { value: string; kind: string }) {
-  const { value, kind } = date;
-  const label = dateTypes[kind as keyof typeof dateTypes];
-  if (!label) throw Error('Unknown evidence date type ' + kind);
-  const formatted =
-    value.length === 4
-      ? value
-      : value.length === 7
-        ? new Intl.DateTimeFormat('en-GB', {
-            year: 'numeric',
-            month: 'long',
-            timeZone: 'UTC',
-          }).format(new Date(value + '-01'))
-        : englishDate(value);
-  return { value, kind, label, formatted };
-}
-
 export const retirementLimits =
   'These counts describe what the cited campaign documents specify. They do not estimate pension outcomes or assess whether a reform could be implemented.';
 
@@ -166,13 +142,13 @@ const events = documentaryEvolution.events.map((event) => {
     originalUrl: event.url,
     before: {
       id: event.before.id,
-      date: editionDate(event.before.date),
+      date: englishDocumentDate(event.before.date),
       text: translation.before,
       source: event.before.source,
     },
     after: {
       id: event.after.id,
-      date: editionDate(event.after.date),
+      date: englishDocumentDate(event.after.date),
       text: translation.after,
       source: event.after.source,
     },
@@ -205,6 +181,7 @@ export function englishEvidencePublication() {
     retirement: englishRetirement,
     retirementLaw: englishRetirementLaw,
     evolution: englishEvolution,
+    programmeEvolution: englishProgrammeTracks,
     policies: englishPolicyPresentations(),
     questions: englishQuestionPresentations(),
   };

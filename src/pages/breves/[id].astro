@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import SourceLinks from '../../components/SourceLinks.astro';
 import { candidateById, formatDate } from '../../lib/data';
+import { englishBriefSummary } from '../../lib/english-briefs';
 import { campaignBriefs } from '../../lib/briefs';
 import {
   briefIllustrationWidth,
@@ -20,6 +21,7 @@ const Content = entry ? (await render(entry)).Content : null;
 
 <Base
   title={article.data.title}
+  alternatePath={englishBriefSummary(article)?.url}
   description={article.data.description}
   section="/breves/"
   articlePublished={article.data.published}

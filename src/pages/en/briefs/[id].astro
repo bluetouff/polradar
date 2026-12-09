@@ -1,0 +1,106 @@
+---
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import EnglishSource from '../../../components/EnglishSource.astro';
+import {
+  briefIllustrationWidth,
+  briefIllustrationHeight,
+} from '../../../lib/brief-illustrations.mjs';
+import { candidateById } from '../../../lib/data';
+import { englishCandidatePath, englishDate } from '../../../lib/english';
+import { englishBriefs } from '../../../lib/english-briefs';
+import '../../../styles/english.css';
+
+export async function getStaticPaths() {
+  return (await englishBriefs()).map((brief) => ({
+    params: { id: brief.id },
+    props: { brief },
+  }));
+}
+const { brief } = Astro.props;
+const Content = brief.body ? (await render(brief.body)).Content : undefined;
+---
+
+<Base
+  language="en"
+  alternatePath={brief.originalUrl}
+  title={brief.title}
+  description={brief.description}
+  articlePublished={brief.published}
+  mainClass="en-shell"
+>
+  <nav aria-label="Breadcrumb">
+    <a href="/en/briefs/">Campaign briefs</a>
+  </nav>
+  <article class="en-panel en-stack">
+    <header class="en-stack">
+      <time class="en-note" datetime={brief.published}>
+        {englishDate(brief.published)}
+      </time>
+      <h1>{brief.title}</h1>
+      <p class="en-lede">{brief.description}</p>
+    </header>
+    {brief.illustration && (
+      <img
+        class="en-brief-illustration"
+        src={brief.illustration.src}
+        alt={brief.illustration.alt}
+        width={briefIllustrationWidth}
+        height={briefIllustrationHeight}
+        decoding="async"
+      />
+    )}
+    {Content && (
+      <>
+        <div class="en-brief-body">
+          <Content />
+        </div>
+        <p class="en-note">
+          <a rel="license" href="/licences/#editions">
+            Polradar · CC BY 4.0
+          </a>
+        </p>
+      </>
+    )}
+    <p>
+      <a href={brief.originalUrl} hreflang="fr">
+        {Content ? 'Original brief (French)' : 'Read the full brief (French)'}
+      </a>
+    </p>
+  </article>
+  <section class="en-panel en-stack" aria-labelledby="brief-sources">
+    <h2 id="brief-sources">Sources</h2>
+    <ul class="en-sources" role="list">
+      {brief.sources.map((source) => (
+        <li>
+          <EnglishSource source={source} />
+        </li>
+      ))}
+    </ul>
+  </section>
+  {brief.candidates.length > 0 && (
+    <nav class="en-panel en-stack" aria-labelledby="brief-candidates">
+      <h2 id="brief-candidates">Candidate profiles</h2>
+      <ul class="en-list" role="list">
+        {brief.candidates.map((id) => (
+          <li>
+            <a href={englishCandidatePath(id)}>{candidateById(id).name}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )}
+</Base>
+
+<style>
+  .en-brief-illustration {
+    display: block;
+    width: min(100%, 33rem);
+    height: auto;
+  }
+  .en-brief-body {
+    max-width: 72ch;
+    display: grid;
+    gap: 0.9rem;
+  }
+</style>
