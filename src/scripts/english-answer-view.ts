@@ -229,7 +229,11 @@ export function evidenceCard(
     entry.url,
   );
   const englishDocument = safeAnswerLink(
-    'Open the English reference table',
+    edition
+      ? 'Open the English proposal'
+      : entry.statut === 'droit-en-vigueur'
+        ? 'Open the English reference table'
+        : 'Open the English policy dossier',
     copy?.url,
   );
   if (englishDocument) receipt.append(englishDocument, ' · ');
@@ -335,7 +339,11 @@ export function renderEnglishAnswer(payload: unknown, question: string) {
       ),
     );
   }
-  for (const values of [presentation.clarifications, presentation.comparison]) {
+  for (const values of [
+    presentation.clarifications,
+    presentation.comparison,
+    [presentation.dossier],
+  ]) {
     const area = translatedLinks(values);
     if (area.childElementCount) top.append(area);
   }

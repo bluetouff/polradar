@@ -1,0 +1,125 @@
+---
+import Base from '../../../layouts/Base.astro';
+import EnglishQuestionPositions from '../../../components/EnglishQuestionPositions.astro';
+import EnglishSource from '../../../components/EnglishSource.astro';
+import { activeCandidates } from '../../../lib/data';
+import { englishDate, englishSource } from '../../../lib/english';
+import {
+  englishQuestions,
+  englishQuestionTopics,
+  type EnglishQuestion,
+} from '../../../lib/english-questions';
+import { englishRetirementPath } from '../../../lib/english-evidence-links.mjs';
+import '../../../styles/english.css';
+import '../../../styles/english-questions.css';
+
+export function getStaticPaths() {
+  return englishQuestions.map((question) => ({
+    params: { id: question.original.id },
+    props: { question },
+  }));
+}
+interface Props {
+  question: EnglishQuestion;
+}
+const { question } = Astro.props;
+const { original, title } = question;
+const topic = englishQuestionTopics.find(({ id }) => id === original.theme)!;
+const grouped = Map.groupBy(
+  [...original.entries, ...original.complements],
+  ({ candidate }) => candidate.id,
+);
+const documented = activeCandidates.filter(({ id }) => grouped.has(id));
+---
+
+<Base
+  language="en"
+  alternatePath={original.href}
+  title={title}
+  description={
+    'Read documented positions and their original sources on this policy question. ' +
+    topic.label +
+    '.'
+  }
+  mainClass="en-shell"
+>
+  <nav class="en-question-actions" aria-label="Breadcrumb">
+    <a href="/en/issues/">Policy questions</a>
+    <a href={topic.url}>{topic.label}</a>
+  </nav>
+  <header class="en-heading">
+    <h1>{title}</h1>
+    <p data-en-question-coverage>
+      {original.candidateIds.length} of {activeCandidates.length} tracked
+      profiles have a sourced answer.
+    </p>
+    <p>
+      <a href={original.href} hreflang="fr">
+        Full dossier (French)
+      </a>
+      {original.id === 'retraites-conditions-depart' && (
+        <>
+          {' '}
+          ·{' '}
+          <a href={englishRetirementPath}>
+            Compare retirement ages and contribution rules
+          </a>
+        </>
+      )}
+    </p>
+  </header>
+
+  {documented.length > 0 && (
+    <section class="en-panel en-stack" aria-labelledby="question-positions">
+      <h2 id="question-positions">Documented positions</h2>
+      <div class="en-question-profiles">
+        {documented.map((person) => (
+          <EnglishQuestionPositions
+            person={person}
+            rows={grouped.get(person.id)!}
+          />
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section
+    class="en-panel en-stack"
+    id="coverage"
+    aria-labelledby="question-coverage"
+  >
+    <h2 id="question-coverage">About the coverage</h2>
+    <p class="en-lede">
+      Only direct answers count towards coverage. Related passages are shown
+      separately. A gap means that no direct answer has been linked in this
+      edition.
+    </p>
+    {original.reviews.length > 0 && (
+      <details>
+        <summary>Sources reviewed without a direct answer</summary>
+        <ul class="en-sources" role="list">
+          {original.reviews.map((row) => (
+            <li id={'review-' + row.candidate}>
+              <EnglishSource
+                source={englishSource(row.sourceId, {
+                  sourceId: row.sourceId,
+                  locator: row.locator,
+                })}
+              />
+              <span class="en-note">Checked {englishDate(row.checked)}</span>
+            </li>
+          ))}
+        </ul>
+      </details>
+    )}
+    <p class="en-note">
+      <a href="/api/presentations-en.json">
+        English summaries and coverage (JSON)
+      </a>
+      {' · '}
+      <a href={original.href + '#couverture'} hreflang="fr">
+        Coverage by candidate (French)
+      </a>
+    </p>
+  </section>
+</Base>
