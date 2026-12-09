@@ -152,6 +152,8 @@ test('le filtre des questions est utilisable avec le clavier sur petit écran', 
   await expect(question).toHaveValue(retirement);
 
   await trigger.evaluate(async (button) => {
+    if (!(button instanceof HTMLButtonElement))
+      throw new Error('Commande du sélecteur absente');
     button.click();
     const picker =
       document.querySelector<HTMLDialogElement>('#compare-picker')!;
