@@ -2,8 +2,13 @@
   "couverture": "extraits",
   "origine": "collecte-verifiee",
   "urlOriginal": "https://www.fabienroussel2027.fr/pages/1rwsiNi7SAI0XvTGq0MO4N/nos-propositions",
-  "sha256Original": "5dd1e8374ae55c5e73d7960afbfa786b8edc0e9e3610ffd668b7a81bd1f5203b",
+  "sha256Original": "8a1448242c8c982d39f1163b6a5eb79f0f89f7e5c1602209b904c3034098cf07",
   "passages": [
+    {
+      "texte": "Production d'un million de véhicules électriques en France, accessibles à 100 euros par mois",
+      "repere": "Rubrique « Production d’un million de véhicules électriques en France, accessibles à 100 euros par mois ».",
+      "fragment": "main"
+    },
     {
       "texte": "Diminution de 30 % des prix du gaz et de l’électricité",
       "repere": "Rubrique « Diminution de 30 % des prix du gaz et de l’électricité ».",
@@ -57,8 +62,27 @@
   ],
   "rattachements": [
     {
+      "fiche": "roussel-voitures-electriques-abordables",
+      "version": 2,
+      "repere": "Rubrique « Production d’un million de véhicules électriques en France, accessibles à 100 euros par mois ».",
+      "ancreFiche": "",
+      "fragment": "main",
+      "empreinte": "57e4e4351d6044ec042814e6c2f3ac786dd4b7d98c63949719976d96ed09b9cc",
+      "termes": [
+        "100",
+        "accessibles",
+        "euros",
+        "france",
+        "million",
+        "mois",
+        "production",
+        "véhicules",
+        "électriques"
+      ]
+    },
+    {
       "fiche": "roussel-programme-baisser-gaz-electricite-trente-pour-cent",
-      "version": 1,
+      "version": 2,
       "repere": "Rubrique « Diminution de 30 % des prix du gaz et de l’électricité ».",
       "ancreFiche": "",
       "fragment": "main",
