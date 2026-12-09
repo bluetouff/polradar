@@ -40,19 +40,19 @@ const Content = brief.body ? (await render(brief.body)).Content : undefined;
       <h1>{brief.title}</h1>
       <p class="en-lede">{brief.description}</p>
     </header>
-    {brief.illustration && (
-      <img
-        class="en-brief-illustration"
-        src={brief.illustration.src}
-        alt={brief.illustration.alt}
-        width={briefIllustrationWidth}
-        height={briefIllustrationHeight}
-        decoding="async"
-      />
-    )}
     {Content && (
       <>
         <div class="en-brief-body">
+          {brief.illustration && (
+            <img
+              class="en-brief-illustration"
+              src={brief.illustration.src}
+              alt={brief.illustration.alt}
+              width={briefIllustrationWidth}
+              height={briefIllustrationHeight}
+              decoding="async"
+            />
+          )}
           <Content />
         </div>
         <p class="en-note">
@@ -94,13 +94,17 @@ const Content = brief.body ? (await render(brief.body)).Content : undefined;
 
 <style>
   .en-brief-illustration {
-    display: block;
-    width: min(100%, 33rem);
+    float: inline-end;
+    width: clamp(5rem, 27%, 12rem);
     height: auto;
+    margin-inline-start: 0.65rem;
+    margin-block-end: 0.3rem;
   }
   .en-brief-body {
     max-width: 72ch;
-    display: grid;
-    gap: 0.9rem;
+    display: flow-root;
+  }
+  .en-brief-body :global(p + p) {
+    margin-block-start: 0.9rem;
   }
 </style>
