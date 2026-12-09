@@ -605,6 +605,13 @@ func (c *snapshot) answerQuestionContext(ctx context.Context, a answerArgs, offs
 		}
 		err = c.answerProposals(&result, a.Question, topic, people)
 	case "breve":
+		if !answerHas(text, "breve", "breves") {
+			if answer, handled, lookupErr := c.answerNamedAgenda(a.Question, text); handled || lookupErr != nil {
+				result, err = answer, lookupErr
+				result.specificScope = true
+				break
+			}
+		}
 		err = c.answerBriefs(&result, a.Question, topic, people)
 	case "calendrier":
 		err = c.answerElectionDates(&result, a.Question)
