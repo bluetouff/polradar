@@ -41,6 +41,7 @@ const scopes = {
   parti: 'Party position',
   orientation: 'Stated position',
   archive: 'Historical record',
+  'droit-en-vigueur': 'Current law',
 };
 const statuses = {
   Déclarée: 'Declared candidacy',
@@ -138,9 +139,7 @@ export function evidenceCard(
       ? 'en-compare-extra en-stack'
       : 'en-panel en-stack en-answer-document',
   );
-  const copy = text(entry.versionId)
-    ? translations.get(lookupKey(entry))
-    : undefined;
+  const copy = translations.get(lookupKey(entry));
   const tags = el('p', undefined, 'en-chips');
   const scope = copyFor(scopes, entry.statut);
   if (scope) tags.append(el('span', scope, 'en-chip'));
@@ -229,6 +228,11 @@ export function evidenceCard(
     edition ? 'Cited version (French)' : 'Open record (French)',
     entry.url,
   );
+  const englishDocument = safeAnswerLink(
+    'Open the English reference table',
+    copy?.url,
+  );
+  if (englishDocument) receipt.append(englishDocument, ' · ');
   if (document) receipt.append(document);
   if (edition) receipt.append(' · ', edition);
   if (receipt.childNodes.length) article.append(receipt);
@@ -346,16 +350,8 @@ export function renderEnglishAnswer(payload: unknown, question: string) {
     scope.lang = 'fr';
     details.append(scope);
   }
-  for (const item of [
-    ...rows(result.clarifications),
-    ...rows(result.liens),
-    ...rows(result.pistes),
-  ]) {
-    const link = safeAnswerLink(
-      text(item.libelle),
-      item.url,
-      item && rows(result.pistes).some((lead) => lead.url === item.url),
-    );
+  for (const item of [...rows(result.clarifications), ...rows(result.liens)]) {
+    const link = safeAnswerLink(text(item.libelle), item.url);
     if (!link) continue;
     const translated = generalLinks[link.pathname];
     if (translated && !link.hash && !link.search) {
@@ -363,6 +359,17 @@ export function renderEnglishAnswer(payload: unknown, question: string) {
       link.href = translated[1];
     } else link.lang = 'fr';
     details.append(link);
+  }
+  const leads = rows(result.pistes);
+  if (leads.length) {
+    details.append(el('p', 'Further reading'));
+    for (const item of leads) {
+      const link = safeAnswerLink(text(item.libelle), item.url, true);
+      if (link) {
+        link.lang = 'fr';
+        details.append(link);
+      }
+    }
   }
   if (details.childElementCount)
     top.append(resultDetails('Full scope and related records', details));
@@ -387,6 +394,5 @@ export function renderEnglishAnswer(payload: unknown, question: string) {
     heading,
     revision,
     next: text(covered.curseurSuivant),
-    count: hits.length,
   };
 }

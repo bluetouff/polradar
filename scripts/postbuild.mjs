@@ -247,12 +247,6 @@ for (const resource of [
   'api/exports-v1.json',
   'api/qualite-documentaire.json',
   'api/indicateurs-documentaires.json',
-  'api/presentations-en.json',
-  'en/search/index.html',
-  'en/compare/retirement-age/index.html',
-  'en/compare/retirement-age-csv.txt',
-  'en/evolution/index.html',
-  'en/evolution-csv.txt',
   'rss.xml',
   'breves/rss.xml',
   'sitemap.xml',
@@ -271,6 +265,20 @@ for (const resource of [
     await readFile(path.join(root, resource)),
   );
 }
+const englishHashes = {};
+for (const resource of [
+  'api/presentations-en.json',
+  'en/search/index.html',
+  'en/compare/retirement-age/index.html',
+  'en/compare/retirement-age-csv.txt',
+  'en/evolution/index.html',
+  'en/evolution-csv.txt',
+  'en/method/index.html',
+]) {
+  englishHashes[resource] = fingerprint(
+    await readFile(path.join(root, resource)),
+  );
+}
 const manifest = {
   sourceCommit,
   passagesSHA256: execFileSync(
@@ -284,6 +292,7 @@ const manifest = {
   repository: 'bluetouff/polradar',
   sha256: surfaces,
   radar: radarHashes,
+  english: englishHashes,
 };
 await writeFile(
   path.join(root, 'build.json'),

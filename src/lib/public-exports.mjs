@@ -371,7 +371,14 @@ const datasets = [
       'Corpus et indicateurs documentaires Polradar de la même édition.',
     limits:
       'Les traductions des mesures portent la qualification editorial ou machine. Les passages et citations restent dans leur langue originale.',
-    fields: ['language', 'sourceCommit', 'retirement', 'evolution', 'policies'],
+    fields: [
+      'language',
+      'sourceCommit',
+      'retirement',
+      'retirementLaw',
+      'evolution',
+      'policies',
+    ],
   },
   {
     id: 'graphiques',

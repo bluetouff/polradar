@@ -193,7 +193,7 @@ func TestPublishedEnglishNuclearScope(t *testing.T) {
 
 func TestEnglishEditionRejectsUnboundTranslation(t *testing.T) {
 	presentation := englishPresentation("proposition", "documente", "")
-	edition := englishEdition{policies: map[string]englishPolicyPresentation{
+	edition := englishEdition{policies: map[string]englishItemPresentation{
 		"policy-v1": {ID: "policy", Version: "policy-v1", Title: "Earlier translation"},
 	}}
 	edition.attachItems(presentation, []answerItem{
@@ -209,5 +209,30 @@ func TestEnglishEditionRejectsUnboundTranslation(t *testing.T) {
 	})
 	if len(presentation.Items) != 1 || presentation.Items[0].Title != "Earlier translation" {
 		t.Fatalf("valid version did not resolve exactly once: %v", presentation.Items)
+	}
+}
+
+func TestPublishedEnglishStatutoryPensionAge(t *testing.T) {
+	store := publishedStore(t)
+	c, err := store.load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if c.contract.major("presentations-en") != dataMajor {
+		t.Skip("edition predates English evidence")
+	}
+	h := handler(store, openUsage(t.TempDir(), time.Now()))
+	r := answerArgsThroughTransports(t, h, answerArgs{Question: "What is the legal retirement age under current law?", Language: "en", ExpectedRevision: c.commit})
+	expectComparisonFields(t, r.Data, map[string]any{
+		"/presentation/items/0/id":    "retraite-regime-general-1",
+		"/presentation/items/0/title": "Statutory retirement age by year of birth",
+		"/presentation/items/0/url":   site + englishRetirementPage + "#current-law",
+		"/resultats/0/sources/0/id":   "assurance-retraite-age",
+	})
+	fr := answerThroughTransports(t, h, "Quel est l’âge légal de départ à la retraite selon le droit en vigueur ?", c.commit)
+	got, _ := answerAt(r.Data, "/resultats")
+	want, _ := answerAt(fr.Data, "/resultats")
+	if !reflect.DeepEqual(got, want) {
+		t.Fatal("English law presentation changed the canonical results")
 	}
 }

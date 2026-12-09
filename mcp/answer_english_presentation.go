@@ -17,21 +17,29 @@ const englishRetirementPage = "/en/compare/retirement-age/"
 const englishMethodPage = "/en/method/"
 
 type englishAnswerPresentation struct {
-	Language       string                      `json:"language"`
-	Title          string                      `json:"title"`
-	Guidance       string                      `json:"guidance"`
-	Items          []englishPolicyPresentation `json:"items,omitempty"`
-	Indicators     []englishIndicator          `json:"indicators,omitempty"`
-	Clarifications []englishLink               `json:"clarifications,omitempty"`
-	Comparison     []englishLink               `json:"comparison,omitempty"`
+	Language       string                    `json:"language"`
+	Title          string                    `json:"title"`
+	Guidance       string                    `json:"guidance"`
+	Items          []englishItemPresentation `json:"items,omitempty"`
+	Indicators     []englishIndicator        `json:"indicators,omitempty"`
+	Clarifications []englishLink             `json:"clarifications,omitempty"`
+	Comparison     []englishLink             `json:"comparison,omitempty"`
 }
 
-type englishPolicyPresentation struct {
+type englishItemPresentation struct {
 	ID      string `json:"id"`
-	Version string `json:"versionId"`
+	Version string `json:"versionId,omitempty"`
 	Title   string `json:"title"`
 	Summary string `json:"summary"`
 	Review  string `json:"review" jsonschema:"editorial means reviewed; machine means an unreviewed translation."`
+	URL     string `json:"url,omitempty"`
+}
+
+type englishLawPresentation struct {
+	englishItemPresentation
+	OriginalTitle   string `json:"originalTitle"`
+	OriginalSummary string `json:"originalSummary"`
+	SourceID        string `json:"sourceId"`
 }
 
 type englishIndicator struct {
@@ -63,8 +71,9 @@ type englishLink struct {
 }
 
 type englishEdition struct {
-	policies   map[string]englishPolicyPresentation
+	policies   map[string]englishItemPresentation
 	indicators map[string]englishIndicator
+	law        englishLawPresentation
 }
 
 type englishEditionCache struct {
@@ -86,11 +95,14 @@ func (c *snapshot) englishEdition() (englishEdition, error) {
 
 func (c *snapshot) readEnglishEdition() (englishEdition, error) {
 	var doc struct {
-		Version    int                         `json:"version"`
-		Language   string                      `json:"language"`
-		Commit     string                      `json:"sourceCommit"`
-		Policies   []englishPolicyPresentation `json:"policies"`
-		Indicators []englishIndicator          `json:"retirement"`
+		Version       int                       `json:"version"`
+		Language      string                    `json:"language"`
+		Commit        string                    `json:"sourceCommit"`
+		Policies      []englishItemPresentation `json:"policies"`
+		Indicators    []englishIndicator        `json:"retirement"`
+		RetirementLaw struct {
+			Record englishLawPresentation `json:"record"`
+		} `json:"retirementLaw"`
 	}
 	if len(c.englishDigest) != sha256.Size*2 {
 		return englishEdition{}, invalidCorpus
@@ -111,8 +123,9 @@ func (c *snapshot) readEnglishEdition() (englishEdition, error) {
 		return englishEdition{}, invalidCorpus
 	}
 	result := englishEdition{
-		policies:   make(map[string]englishPolicyPresentation, len(doc.Policies)),
+		policies:   make(map[string]englishItemPresentation, len(doc.Policies)),
 		indicators: make(map[string]englishIndicator, len(doc.Indicators)),
+		law:        doc.RetirementLaw.Record,
 	}
 	for _, policy := range doc.Policies {
 		if policy.ID == "" || policy.Version == "" || policy.Title == "" || policy.Summary == "" ||
@@ -137,17 +150,17 @@ func (p *englishAnswerPresentation) retainItems(results []answerItem) {
 	if len(p.Items) == 0 {
 		return
 	}
-	versions := make(map[string]bool)
+	ids := make(map[[2]string]bool)
 	for _, entry := range results {
-		versions[entry.Version] = true
+		ids[[2]string{entry.ID, entry.Version}] = true
 		if entry.Comparison != nil {
 			for _, extra := range entry.Comparison.Supplements {
-				versions[extra.Version] = true
+				ids[[2]string{extra.ID, extra.Version}] = true
 			}
 		}
 	}
-	p.Items = slices.DeleteFunc(p.Items, func(item englishPolicyPresentation) bool {
-		return !versions[item.Version]
+	p.Items = slices.DeleteFunc(p.Items, func(item englishItemPresentation) bool {
+		return !ids[[2]string{item.ID, item.Version}]
 	})
 }
 
@@ -161,6 +174,12 @@ func (edition englishEdition) attachItems(p *englishAnswerPresentation, results 
 	}
 	for _, item := range results {
 		add(item.ID, item.Version)
+		law := edition.law
+		if item.Status == "droit-en-vigueur" && item.Version == "" && item.ID == law.ID &&
+			item.Title == law.OriginalTitle && item.Summary == law.OriginalSummary &&
+			slices.ContainsFunc(item.Sources, func(source answerSource) bool { return source.ID == law.SourceID }) {
+			p.Items = append(p.Items, law.englishItemPresentation)
+		}
 		if item.Comparison != nil {
 			for _, extra := range item.Comparison.Supplements {
 				add(extra.ID, extra.Version)
