@@ -5,6 +5,7 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"time"
 )
 
 func opinionFixture() *snapshot {
@@ -111,5 +112,74 @@ func TestOpinionStudyTieIndependentOfOrder(t *testing.T) {
 	if !aOK || !bOK || a.State != "ambigu" || b.State != a.State ||
 		len(a.Results) != 0 || len(b.Results) != 0 || len(a.Leads) != 2 || !slices.Equal(a.Leads, b.Leads) {
 		t.Fatalf("l’ordre a déterminé la preuve ou les pistes : %+v / %+v", a, b)
+	}
+}
+
+func TestOpinionAggregateRequiresPublishedNoteAndMatchingRows(t *testing.T) {
+	table := opinionTable{
+		Note:    "61 % déclarent les craindre beaucoup ou assez.",
+		Results: []opinionResult{{"Beaucoup", json.Number("24")}, {"Assez", json.Number("37")}},
+	}
+	if got, ok := opinionAggregate(&table); !ok || got.Label != "Beaucoup ou assez" || got.Percentage != "61" {
+		t.Fatalf("total publié non retrouvé : %+v", got)
+	}
+	for _, note := range []string{"", "60 % déclarent les craindre beaucoup ou assez.", "61 % pour l'ensemble des répondants."} {
+		table.Note = note
+		if got, ok := opinionAggregate(&table); ok {
+			t.Fatalf("note %q : total non étayé : %+v", note, got)
+		}
+	}
+	table.Note = "61 % déclarent les craindre beaucoup ou assez."
+	table.Results = append(table.Results, opinionResult{"Assez", json.Number("37")})
+	if got, ok := opinionAggregate(&table); ok {
+		t.Fatalf("composante dupliquée : total non étayé : %+v", got)
+	}
+}
+
+func TestPublishedOpinionHypertrucage(t *testing.T) {
+	data := publishedStore(t)
+	c, err := data.load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if c.commit == answerLegacyCommit {
+		t.Skip("édition antérieure à l’enquête Odoxa")
+	}
+	h := handler(data, openUsage(t.TempDir(), time.Now()))
+	const sourceURL = "https://www.odoxa.fr/wp-content/uploads/2026/12/Barometre-securite-Odoxa-pour-Verisure-et-Le-Figaro.pdf#page=23"
+	for _, question := range []string{
+		"Quel pourcentage de Français craint d’être trompé par une vidéo truquée ou un deepfake pendant la campagne, selon le sondage Odoxa sur la sécurité quotidienne du 7 décembre ?",
+		"Quelle proportion redoute beaucoup ou assez les hypertrucages pendant la présidentielle selon le baromètre Odoxa publié le 7 décembre 2026 ?",
+		"Dans le sondage Odoxa du 7 décembre sur la sécurité du quotidien, quelle part des répondants redoute les vidéos truquées pendant la campagne ?",
+		"D’après Odoxa, quel pourcentage craint les deepfakes ?",
+	} {
+		t.Run(question, func(t *testing.T) {
+			out := answerThroughTransports(t, h, question, c.commit)
+			expectComparisonFields(t, out.Data, map[string]any{
+				"/etat":                                 "documente",
+				"/resultats/0/titre":                    "Crainte des hypertrucages pendant la campagne présidentielle",
+				"/resultats/0/date":                     "2026-12-07",
+				"/resultats/0/chiffres/0/libelle":       "Beaucoup ou assez",
+				"/resultats/0/chiffres/0/valeur":        "61",
+				"/resultats/0/chiffres/0/valeurCitable": "61 %",
+				"/resultats/0/chiffres/0/urlSource":     sourceURL,
+				"/resultats/0/chiffres/0/base":          "Ensemble des 1 005 personnes interrogées.",
+				"/resultats/0/chiffres/0/repereSource":  "Page 23",
+				"/resultats/0/chiffres/1/valeur":        "24",
+				"/resultats/0/chiffres/2/valeur":        "37",
+			})
+		})
+	}
+	for _, question := range []string{
+		"Selon Odoxa le 7 décembre 2026, quel pourcentage des moins de 18 ans craint les deepfakes pendant la campagne présidentielle ?",
+		"Pour le baromètre Odoxa publié le 8 décembre 2026, quelle part des répondants craint les deepfakes en campagne ?",
+	} {
+		t.Run(question, func(t *testing.T) {
+			out := answerThroughTransports(t, h, question, c.commit)
+			expectComparisonFields(t, out.Data, map[string]any{"/etat": "sans-resultat"})
+			if result, ok := answerAt(out.Data, "/resultats/0"); ok {
+				t.Fatalf("preuve hors périmètre : %+v", result)
+			}
+		})
 	}
 }

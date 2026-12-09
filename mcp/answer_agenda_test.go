@@ -77,3 +77,77 @@ func TestPublishedNamedAgenda(t *testing.T) {
 		})
 	}
 }
+
+func TestAgendaTimeFactsDiscardInconsistentTimes(t *testing.T) {
+	edition := namedAgendaEdition{Time: "22:00", Timezone: "Europe/Paris", Source: "source"}
+	for _, note := range []string{
+		"Ouverture des portes à 15 h 30, heure locale.",
+		"Début annoncé à 17 h en Martinique (UTC−4), soit 21 h à Paris.",
+	} {
+		edition.Note = note
+		facts := edition.timeFacts()
+		if len(facts) != 1 || facts[0].Value != "22:00" || facts[0].Condition != "" {
+			t.Fatalf("horaire local non étayé : %+v", facts)
+		}
+	}
+	edition.Time = ""
+	if facts := edition.timeFacts(); len(facts) != 0 {
+		t.Fatalf("horaire déduit de la note seule : %+v", facts)
+	}
+}
+
+func TestPublishedCampaignMeetingTime(t *testing.T) {
+	data := publishedStore(t)
+	c, err := data.load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if c.commit == answerLegacyCommit {
+		t.Skip("édition antérieure à l’annonce du Robert")
+	}
+	const sourceURL = "https://lafranceinsoumise.fr/2026/12/08/meeting-de-melenchon-ce-dimanche-13-decembre-a-17h-au-robert-en-martinique/"
+	h := handler(data, openUsage(t.TempDir(), time.Now()))
+	for _, tt := range []struct {
+		question string
+		date     bool
+	}{
+		{"Quand a lieu le meeting de Jean-Luc Mélenchon au Robert en Martinique le 13 décembre 2026 ?", true},
+		{"À quelle heure commence la réunion publique de Mélenchon au Robert, en Martinique, dimanche 13 décembre ?", false},
+		{"Meeting au Robert en Martinique de Jean-Luc Mélenchon : quel jour et à quelle heure locale est-il annoncé ?", true},
+		{"Peux-tu me donner la date et l’heure du rendez-vous de Mélenchon au domaine de l’Eden, au Robert ?", true},
+	} {
+		t.Run(tt.question, func(t *testing.T) {
+			out := answerThroughTransports(t, h, tt.question, c.commit)
+			facts := map[string]any{
+				"/etat":                      "documente",
+				"/resultats/0/date":          "2026-12-13",
+				"/resultats/0/sources/0/url": sourceURL,
+			}
+			paris, local := "/resultats/0/chiffres/0", "/resultats/0/chiffres/1"
+			if tt.date {
+				facts[paris+"/valeur"] = "2026-12-13"
+				paris, local = local, "/resultats/0/chiffres/2"
+			}
+			facts[paris+"/libelle"] = "Heure de début annoncée (heure de Paris)"
+			facts[paris+"/valeur"] = "22:00"
+			facts[paris+"/urlSource"] = sourceURL
+			facts[local+"/libelle"] = "Heure de début annoncée en Martinique"
+			facts[local+"/valeur"] = "17:00"
+			facts[local+"/urlSource"] = sourceURL
+			expectComparisonFields(t, out.Data, facts)
+		})
+	}
+	for _, question := range []string{
+		"Quand et à quelle heure a lieu le meeting de Jean-Luc Mélenchon au Robert en Martinique le 15 décembre 2026 ?",
+		"À quelle heure commence la réunion publique de Mélenchon au Robert samedi 12 décembre ?",
+		"À quelle heure commence le meeting de Jean-Luc Mélenchon à Fort-de-France le 13 décembre 2026 ?",
+	} {
+		t.Run(question, func(t *testing.T) {
+			out := answerThroughTransports(t, h, question, c.commit)
+			expectComparisonFields(t, out.Data, map[string]any{"/etat": "sans-resultat"})
+			if result, ok := answerAt(out.Data, "/resultats/0"); ok {
+				t.Fatalf("agenda hors périmètre : %+v", result)
+			}
+		})
+	}
+}

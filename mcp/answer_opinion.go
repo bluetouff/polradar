@@ -2,6 +2,8 @@ package main
 
 import (
 	"cmp"
+	"encoding/json"
+	"math"
 	"regexp"
 	"slices"
 	"strconv"
@@ -15,11 +17,17 @@ var opinionQueryWords = wordSet("attribue barometre base chiffre chiffres citati
 const opinionAudienceLead = `\b(?:parmi|chez|(?:part|proportion|pourcentage|combien) (?:de|des|du|d)) (?:les |l ensemble des |des )?`
 
 var opinionAudience = regexp.MustCompile(opinionAudienceLead + `(femmes|hommes|mineurs|jeunes|seniors|sympathisants(?: [a-z]+)?|electeurs (?:de|du) [a-z]+|actifs|retraites|agents publics|fonctionnaires|usagers|personnes agees dependantes|personnes en perte d autonomie|personnes dependantes|personnes agees)\b`)
-var opinionAgeBand = regexp.MustCompile(opinionAudienceLead + `(?:ages? de |de )?([0-9]{2} (?:(?:a|et) [0-9]{2} )?ans)\b`)
+var opinionAgeBand = regexp.MustCompile(opinionAudienceLead + `(?:personnes |ages? de |de )*((?:moins de |plus de )?[0-9]{1,3} (?:(?:a|et) [0-9]{1,3} )?ans(?: et (?:plus|moins))?)\b`)
+
+const opinionHypertrucage = "hypertrucage"
+
+var opinionAlteredVideo = regexp.MustCompile(`\b(?:deep ?fakes?|hypertrucages?|videos? truquees?)\b`)
+var opinionDeclaredAggregate = regexp.MustCompile(`(?i)\b([0-9]{1,3}(?:[.,][0-9]+)?)[ \x{00a0}\x{202f}]*%[^.!?;]*\bbeaucoup ou assez\b`)
 
 func opinionKeywords(text string) map[string]bool {
 	terms := make(map[string]bool)
-	for _, word := range canonicalWords(lexicalTokens(text)) {
+	text = opinionAlteredVideo.ReplaceAllString(strings.Join(lexicalTokens(text), " "), opinionHypertrucage)
+	for _, word := range canonicalWords(strings.Fields(text)) {
 		if len(word) > 1 && !lexicon.stop[word] && !lexicon.question[word] && !opinionQueryWords[word] {
 			terms[word] = true
 		}
@@ -73,6 +81,7 @@ func (c *snapshot) answerOpinion(question string) (documentaryAnswer, bool) {
 	focus = pollNoticeNumber.ReplaceAllString(normalize(focus), " ")
 	focus = answerNoticePage.ReplaceAllString(focus, " ")
 	query := opinionKeywords(focus)
+	seeksHypertrucage := query[opinionHypertrucage]
 	hasTopic := false
 	for term := range query {
 		if term[0] < '0' || term[0] > '9' {
@@ -103,6 +112,9 @@ func (c *snapshot) answerOpinion(question string) (documentaryAnswer, bool) {
 		for j := range study.Tables {
 			table := &study.Tables[j]
 			tableTerms := opinionKeywords(table.Title + " " + table.Question)
+			if seeksHypertrucage && !tableTerms[opinionHypertrucage] {
+				continue
+			}
 			relevance := opinionOverlap(query, tableTerms)
 			labelMatch := 0
 			for _, row := range table.Results {
@@ -113,7 +125,9 @@ func (c *snapshot) answerOpinion(question string) (documentaryAnswer, bool) {
 				labelMatch = max(labelMatch, opinionOverlap(query, labelTerms))
 			}
 			minimum := 3
-			if named && relevance >= 2 {
+			if named && seeksHypertrucage {
+				minimum = 1
+			} else if named && relevance >= 2 {
 				// A named institute and two words from the question can identify the table
 				// even when the answer is paraphrased (e.g. « plus de » for « augmenter »).
 				minimum = 2
@@ -129,7 +143,7 @@ func (c *snapshot) answerOpinion(question string) (documentaryAnswer, bool) {
 			matches = append(matches, opinionMatch{study: study, table: table, tablePosition: j + 1, score: score})
 		}
 	}
-	if len(matches) == 0 && !explicit {
+	if len(matches) == 0 && !explicit && !(hasInstitute && seeksHypertrucage) {
 		return documentaryAnswer{}, false
 	}
 	result := newDocumentaryAnswer("opinion")
@@ -178,11 +192,11 @@ func (c *snapshot) answerOpinion(question string) (documentaryAnswer, bool) {
 		return result, true
 	}
 	best := scoped[0]
-	item := opinionAnswerItem(best, query)
+	item, truncated := opinionAnswerItem(best, query)
 	result.Results = append(result.Results, item)
 	result.Coverage.Scope = best.table.Base
 	result.finish(1, "Les chiffres reprennent les réponses à la question affichée, sur la base de ce tableau.")
-	if len(best.table.Results) > len(item.Facts) {
+	if truncated {
 		result.describe("partiel", "tableau_borne", "Les réponses les plus proches de la demande sont affichées. Le tableau source donne le détail complet.")
 	}
 	return result, true
@@ -201,7 +215,37 @@ func opinionBaseMatches(question, base string) bool {
 	return true
 }
 
-func opinionAnswerItem(match opinionMatch, query map[string]bool) answerItem {
+// Only surface the positive total if the published note declares it and
+// the two identically labelled rows verify its value.
+func opinionAggregate(table *opinionTable) (opinionResult, bool) {
+	matches := opinionDeclaredAggregate.FindAllStringSubmatch(table.Note, 2)
+	if len(matches) != 1 {
+		return opinionResult{}, false
+	}
+	value := strings.ReplaceAll(matches[0][1], ",", ".")
+	total, err := strconv.ParseFloat(value, 64)
+	if err != nil || total > 100 {
+		return opinionResult{}, false
+	}
+	parts := make(map[string]float64, 2)
+	for _, row := range table.Results {
+		label := normalize(row.Label)
+		if label != "beaucoup" && label != "assez" {
+			continue
+		}
+		part, err := row.Percentage.Float64()
+		if _, duplicate := parts[label]; duplicate || err != nil || part < 0 || part > 100 {
+			return opinionResult{}, false
+		}
+		parts[label] = part
+	}
+	if len(parts) != 2 || math.Abs(total-parts["beaucoup"]-parts["assez"]) > 1e-8 {
+		return opinionResult{}, false
+	}
+	return opinionResult{Label: "Beaucoup ou assez", Percentage: json.Number(value)}, true
+}
+
+func opinionAnswerItem(match opinionMatch, query map[string]bool) (answerItem, bool) {
 	study, table := match.study, match.table
 	item := newAnswerItem("enquete-"+study.ID+"-"+strconv.Itoa(match.tablePosition), table.Title, study.URL)
 	item.Summary = table.Question
@@ -226,12 +270,24 @@ func opinionAnswerItem(match opinionMatch, query map[string]bool) answerItem {
 	}
 	condition := strings.TrimSpace(table.Question + " " + table.Note)
 	rows := table.Results
-	if len(rows) > answerFactLimit {
+	aggregate, hasAggregate := opinionAggregate(table)
+	remaining := answerFactLimit
+	// A question about one component still gets the original rows.
+	if hasAggregate && query["beaucoup"] == query["assez"] {
+		remaining--
+	} else {
+		hasAggregate = false
+	}
+	truncated := len(rows) > remaining
+	if truncated {
 		rows = slices.Clone(rows)
 		slices.SortStableFunc(rows, func(a, b opinionResult) int {
 			return cmp.Compare(opinionOverlap(query, opinionKeywords(b.Label)), opinionOverlap(query, opinionKeywords(a.Label)))
 		})
-		rows = rows[:answerFactLimit]
+		rows = rows[:remaining]
+	}
+	if hasAggregate {
+		rows = append([]opinionResult{aggregate}, rows...)
 	}
 	period := study.FieldworkStart + " – " + study.FieldworkEnd
 	for _, row := range rows {
@@ -242,5 +298,5 @@ func opinionAnswerItem(match opinionMatch, query map[string]bool) answerItem {
 			SourceID: table.SourceID, URLSource: table.SourceURL, SourcePassage: ref,
 		})
 	}
-	return item
+	return item, truncated
 }
