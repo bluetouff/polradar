@@ -162,7 +162,7 @@ export const studioPage = (slug: string) =>
     ? '/en/studio/'
     : studioPath(slug) + '/';
 export const studioSvg = (slug: string) => studioPath(slug) + '.svg';
-export const studioCsv = (slug: string) => studioPath(slug) + '.csv';
+export const studioCsv = (slug: string) => studioPath(slug) + '-csv.txt';
 
 export function pollScale(rows: PollRow[]) {
   const maximum = Math.max(
