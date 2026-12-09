@@ -58,7 +58,10 @@ import '../../../styles/english-evidence.css';
         dossier
       </p>
       <p lang={track.language}>{track.note}</p>
-      <ol class="en-list en-columns en-evidence-pair" role="list">
+      <ol
+        class="en-list en-columns en-evidence-pair en-programme-states"
+        role="list"
+      >
         {track.states.map((state) => (
           <li class="en-stack" id={state.id}>
             <p class="en-chips">
@@ -98,6 +101,9 @@ import '../../../styles/english-evidence.css';
   .en-list a {
     display: inline-block;
     padding-block: 0.18rem;
+  }
+  .en-programme-states {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
   }
   article:target {
     outline: 2px solid var(--accent);

@@ -22,6 +22,11 @@ test.describe('English documentary publications', () => {
     await expect(
       page.getByText('400,000 homes a year', { exact: true }),
     ).toBeVisible();
+    const illustration = page.getByRole('img', {
+      name: 'Two microphones and building plans in front of a block of flats.',
+    });
+    await illustration.evaluate((image: HTMLImageElement) => image.decode());
+    await expect(illustration).toBeVisible();
     const recording = page.getByRole('link', {
       name: 'Watch the BFM Business recording',
     });
