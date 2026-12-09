@@ -11,7 +11,7 @@ import (
 var (
 	unspecifiedQuantity   = regexp.MustCompile(`\b(?:ne (?:chiffre|quantifie) pas (?:le|ce|son) (seuil|montant|cout|taux|plafond)|(?:le |ce |son )(seuil|montant|cout|taux|plafond) (?:n est pas chiffre|reste non chiffre))\b`)
 	quantitativeThreshold = regexp.MustCompile(`\b(?:seuil|minim(?:um|al|ale)|plancher|quorum)\b`)
-	currentEditionPrefix  = regexp.MustCompile(`^(?:dans |selon |pour )?l edition (?:de polradar )?du (` + answerAsOfCalendar + `) `)
+	answerEditionPrefix   = regexp.MustCompile(`^(?:dans |selon |pour )?l edition (?:de polradar )?du (` + answerAsOfCalendar + `) `)
 	wageFactor            = regexp.MustCompile(`\b(?:payer|paye[er]?s?|payant|remunerer|remunere[er]?s?|remunerant) (double|triple)\b`)
 )
 
@@ -131,10 +131,14 @@ func remunerationScope(m measure) string {
 	return strings.TrimRight(scope, " .") + ". " + m.Description
 }
 
+func asksArchivedRemuneration(topic string) bool {
+	return (asksRetrievalArchive(topic) || answerHas(topic, "archivee", "archivees", "archive", "archives")) &&
+		answerHas(topic, "multiplicateur", "facteur", "combien de fois", "coefficient") &&
+		answerHas(topic, "remuneration", "salaire", "paie", "payer", "paye", "payees")
+}
+
 func (c *snapshot) archivedRemuneration(person candidate, topic string) (documentaryAnswer, bool) {
-	if !asksRetrievalArchive(topic) && !answerHas(topic, "archivee", "archivees", "archive", "archives") ||
-		!answerHas(topic, "multiplicateur", "facteur", "combien de fois", "coefficient") ||
-		!answerHas(topic, "remuneration", "salaire", "paie", "payer", "paye", "payees") {
+	if !asksArchivedRemuneration(topic) {
 		return documentaryAnswer{}, false
 	}
 	m, ok := c.uniquePersonMeasure(person, topic, true)
@@ -188,16 +192,16 @@ func (c *snapshot) scopedProgrammeParts(ctx context.Context, a answerArgs) (docu
 	}
 	var left, right documentaryAnswer
 	var rightPeople []candidate
-	if status := c.editionStatus(topic); asksCandidateStatus(status) {
-		if !answerHas(tail, "sa proposition", "son programme", "sa mesure") {
+	if status, edition, pinned := candidateStatusScope(topic); asksCandidateStatus(status) {
+		if !answerHas(tail, "sa proposition", "son programme", "sa mesure") || !asksArchivedRemuneration(tail) {
 			return documentaryAnswer{}, false, nil
 		}
-		var ok bool
-		if right, ok = c.archivedRemuneration(people[0], tail); !ok {
-			return documentaryAnswer{}, false, nil
+		left = c.answerScopedCandidateStatus(people[0], status, edition, pinned)
+		var documented bool
+		if right, documented = c.archivedRemuneration(people[0], tail); !documented {
+			right = newDocumentaryAnswer("proposition")
+			right.finish(0, "")
 		}
-		left = newDocumentaryAnswer("candidature")
-		c.answerCandidateProfile(&left, people[0], status)
 		rightPeople = people
 	} else {
 		if a.Constraints != nil && a.Constraints.Archives != nil {
@@ -211,7 +215,7 @@ func (c *snapshot) scopedProgrammeParts(ctx context.Context, a answerArgs) (docu
 		if err := c.answerCollectiveProgramme(&right, second, q); err != nil {
 			return documentaryAnswer{}, true, err
 		}
-		if len(right.Results) == 0 {
+		if len(right.Results) == 0 && !right.specificScope {
 			return documentaryAnswer{}, false, nil
 		}
 		sub := a
@@ -244,7 +248,8 @@ func (c *snapshot) scopedProgrammeParts(ctx context.Context, a answerArgs) (docu
 		if err := c.answerLocatedPassages(ctx, &right, tail); err != nil {
 			return documentaryAnswer{}, true, err
 		}
-		if len(left.Results) == 0 || left.Intent != "proposition" && left.Intent != "source" {
+		if left.Intent != "proposition" && left.Intent != "source" ||
+			len(left.Results) == 0 && (!left.specificScope || len(right.Results) == 0) {
 			return documentaryAnswer{}, false, nil
 		}
 	}
@@ -258,8 +263,8 @@ func (c *snapshot) scopedProgrammeParts(ctx context.Context, a answerArgs) (docu
 }
 
 func (c *snapshot) editionStatus(topic string) string {
-	if m := currentEditionPrefix.FindStringSubmatch(topic); m != nil && documentaryDayValue(m[1]) == c.Meta.Edition {
-		return strings.TrimSpace(topic[len(m[0]):])
+	if status, edition, pinned := candidateStatusScope(topic); pinned && edition != "" && edition == c.Meta.Edition {
+		return status
 	}
 	return topic
 }

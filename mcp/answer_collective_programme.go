@@ -316,7 +316,8 @@ func (c *snapshot) answerCollectiveProgramme(result *documentaryAnswer, question
 		result.describe("ambigu", "sujet_a_preciser", "Précisez le sujet de la proposition que vous souhaitez examiner.")
 		return nil
 	}
-	if c.answerReviewedProgramme(result, question, normalize(question), candidate{}, &q) {
+	if c.answerInstitutionalProgramme(result, question, normalize(question), candidate{}, &q) ||
+		c.answerReviewedProgramme(result, question, normalize(question), candidate{}, &q) {
 		return nil
 	}
 	matches := map[string]measure{}
@@ -349,4 +350,96 @@ func (c *snapshot) appendCollectiveMeasure(result *documentaryAnswer, m measure)
 	item := c.measureAnswer(m)
 	item.Person = ""
 	result.Results = append(result.Results, item)
+}
+
+// The second clause can ask for fields of the same proposal without
+// repeating its signatories. Require a reference back to it, and keep both
+// clauses inside the exact jointly attributed document.
+func (c *snapshot) answerCollectiveFollowUp(result *documentaryAnswer, question string) bool {
+	clauses := strings.Split(strings.TrimSuffix(strings.TrimSpace(question), "?"), "?")
+	if len(clauses) != 2 || !validAnswerDates(question) {
+		return false
+	}
+	first, second := normalize(clauses[0]), normalize(clauses[1])
+	if !frontedJointProgramme.MatchString(first) || !answerHas(first, "quel age", "quel est l age") ||
+		!answerHas(second, "age") || !answerHas(second, "mensuel", "mensuelle", "mois") ||
+		!answerHas(second, "son", "sa", "ce", "cette", "cet", "celle") ||
+		collectiveNamePattern.MatchString(second) || answerHas(second, "autre document", "autre programme", "autre projet") {
+		return false
+	}
+	q, ok := frontedCollectiveQuestion(first)
+	if !ok {
+		return false
+	}
+	topic := first + " " + second
+	if asksRetrievalArchive(topic) || len(answerDates(question)) != 0 || programmeGapYear.MatchString(topic) ||
+		(answerHas(topic, "si", "sauf", "sans", "hors", "a condition") || len(answerQuantities(question)) != 0) {
+		return false
+	}
+	terms := tokenSet(reviewedSubjectTerms(q.subject))
+	var match answerItem
+	for _, m := range c.Measures {
+		if m, ok = c.qualifiedCollectiveMeasure(m, q); !ok {
+			continue
+		}
+		refs := collectiveFollowUpReferences(m.SourceRefs, terms)
+		if len(refs) == 0 {
+			continue
+		}
+		m.SourceRefs, m.Metrics, m.Amounts = refs, nil, nil
+		item := c.measureAnswer(m)
+		if len(item.Facts) != len(refs) {
+			continue
+		}
+		if match.ID != "" {
+			return false
+		}
+		item.Person = ""
+		match = item
+	}
+	if match.ID == "" {
+		return false
+	}
+	result.Results = []answerItem{match}
+	result.finish(1, "")
+	result.Coverage.Scope = "Propositions dans le document signé par " + q.author
+	result.Coverage.URL = match.URL
+	result.specificScope = true
+	result.describe("partiel", "perimetre_du_passage", "Les âges et le niveau mensuel indiqués reprennent les champs du passage cité, pour les publics et les conditions du document.")
+	return true
+}
+
+func collectiveFollowUpReferences(refs []reference, terms map[string]bool) []reference {
+	var basis reference
+	for _, ref := range refs {
+		if ref.Fact == nil || normalize(ref.Fact.Unit) != "euros par mois" || ref.Fact.Condition == "" ||
+			reviewedSubjectMatches(ref.Fact.Subject, terms) < 2 {
+			continue
+		}
+		if basis.Fact != nil {
+			return nil
+		}
+		basis = ref
+	}
+	if basis.Fact == nil {
+		return nil
+	}
+	scope := normalize(basis.Fact.Subject)
+	facts := []reference{basis}
+	for _, ref := range refs {
+		if ref.Fact == nil || normalize(ref.Fact.Unit) != "ans" || ref.SourceID != basis.SourceID ||
+			ref.Fact.Condition == "" || !strings.HasPrefix(normalize(ref.Fact.Subject), scope+" ") {
+			continue
+		}
+		if slices.ContainsFunc(facts, func(existing reference) bool {
+			return normalize(existing.Fact.Label) == normalize(ref.Fact.Label)
+		}) {
+			return nil
+		}
+		facts = append(facts, ref)
+	}
+	if len(facts) < 2 {
+		return nil
+	}
+	return facts
 }

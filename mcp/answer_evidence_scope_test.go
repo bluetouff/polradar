@@ -149,7 +149,6 @@ func TestCandidacyAndArchiveKeepSeparateScopes(t *testing.T) {
 		t.Fatalf("multiplicateur, périmètre et preuve séparés : %+v", factor)
 	}
 	for _, bad := range []answerArgs{
-		{Question: "Selon l’édition du 10 mars 2028, " + person.Name + " est-il toujours candidat ? " + second},
 		{Question: question + "Dans la proposition archivée de Marie Duval, quel coefficient de rémunération vise les astreintes nocturnes ?"},
 		{Question: question + second, Constraints: &answerConstraints{Scope: "parti"}},
 		{Question: question + second, Constraints: &answerConstraints{Edition: "2028-04-21", Archives: &include}},
