@@ -1,39 +1,12 @@
 ---
+import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import SearchQuery from './SearchQuery.astro';
-import { electionRounds } from '../lib/data';
-import photoSmall from '../assets/edition/palais-bourbon-680.webp?url';
-import photoLarge from '../assets/edition/palais-bourbon-1360.webp?url';
-import photoMobile from '../assets/edition/palais-bourbon-680.avif?url';
-
-const subjects = [
-  ['/questions/', 'Toutes les questions'],
-  ['/themes/retraites/', 'Retraites'],
-  ['/comparer/?theme=climat&question=climat-production-nucleaire', 'Nucléaire'],
-  ['/votes/recherche/', 'Votes au Parlement'],
-] as const;
-const date = new Intl.DateTimeFormat('fr-FR', {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-  timeZone: 'Europe/Paris',
-});
+import { electionRounds, formatDate } from '../lib/data';
+import palace from '../assets/edition/palais-elysee.webp';
 ---
 
 <header class="election-cover">
-  <picture class="cover-photo">
-    <source media="(max-width: 760px)" type="image/avif" srcset={photoMobile} />
-    <img
-      src={photoSmall}
-      srcset={`${photoSmall} 680w, ${photoLarge} 1360w`}
-      sizes="(max-width: 760px) 100vw, (max-width: 1400px) 66vw, 880px"
-      width="1360"
-      height="848"
-      alt=""
-      fetchpriority="high"
-      decoding="async"
-    />
-  </picture>
   <div class="cover-intro">
     <h1>
       Présidentielle <span>2027</span>
@@ -46,6 +19,7 @@ const date = new Intl.DateTimeFormat('fr-FR', {
       action="/recherche/"
       class="cover-search"
       role="search"
+      aria-labelledby="cover-query-label"
       data-cover-search
       inert
     >
@@ -53,6 +27,7 @@ const date = new Intl.DateTimeFormat('fr-FR', {
         id="cover-query"
         label="Que voulez-vous comprendre ?"
         required
+        inline
       />
     </form>
     <noscript>
@@ -60,42 +35,38 @@ const date = new Intl.DateTimeFormat('fr-FR', {
         <a href="/recherche/">Parcourir le catalogue</a>
       </p>
     </noscript>
-    <nav class="cover-subjects" aria-label="Recherches suggérées">
-      {subjects.map(([url, label]) => (
-        <a href={url}>{label}</a>
-      ))}
-    </nav>
   </div>
-  {electionRounds.length > 0 && (
-    <div class="cover-calendar">
-      <a href="/reperes/" class="calendar-link">
-        <Icon name="clock" /> Calendrier électoral
-      </a>
-      <dl>
-        {electionRounds.map((event) => (
-          <div>
-            <dt>{event.title}</dt>
-            <dd>
-              <time datetime={event.date}>
-                {date
-                  .formatToParts(new Date(event.date))
-                  .map((part) =>
-                    part.type === 'day' ? (
-                      <span class="calendar-day">{part.value}</span>
-                    ) : (
-                      part.value
-                    ),
-                  )}
-              </time>
-            </dd>
-          </div>
-        ))}
-      </dl>
+  <div class="cover-side">
+    <div class="cover-illustration">
+      <Image
+        src={palace}
+        alt=""
+        widths={[320, 560, 840, 1120]}
+        sizes="(max-width: 40rem) min(74vw, 17rem), (max-width: 80rem) 43vw, 34rem"
+        format="webp"
+        quality={88}
+        loading="eager"
+        decoding="async"
+      />
     </div>
-  )}
-  <a class="cover-credit" href="/credits-photos/#palais-bourbon">
-    Palais Bourbon · Getfunky Paris
-  </a>
+    {electionRounds.length > 0 && (
+      <div class="cover-calendar">
+        <a href="/reperes/" class="calendar-link">
+          <Icon name="clock" /> Calendrier électoral
+        </a>
+        <dl>
+          {electionRounds.map((event) => (
+            <div>
+              <dt>{event.title}</dt>
+              <dd>
+                <time datetime={event.date}>{formatDate(event.date)}</time>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    )}
+  </div>
 </header>
 <script>
   import { handoffSearch } from '../scripts/search-handoff';
@@ -128,284 +99,149 @@ const date = new Intl.DateTimeFormat('fr-FR', {
 </script>
 <style>
   .election-cover {
-    --cover-gutter: clamp(1.2rem, 4vw, 3.25rem);
-    --cover-mint: #addfd9;
-    position: relative;
-    isolation: isolate;
     display: grid;
-    grid-template-columns: minmax(0, 1.65fr) minmax(15.5rem, 1fr);
-    gap: 0.55rem clamp(1.3rem, 4vw, 4.25rem);
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
     align-items: center;
-    overflow: hidden;
-    min-height: 19rem;
-    padding: clamp(1.25rem, 3.2vw, 2.4rem) var(--cover-gutter) 0.75rem;
-    border: 1px solid #365662;
-    border-radius: 1.25rem;
-    background: #142a39;
-    color: #f6fafb;
+    gap: clamp(1.25rem, 5vw, 4.25rem);
+    padding-block: clamp(1.25rem, 2.25vw, 1.8rem);
+    border-block: 1px solid var(--line);
   }
-  .election-cover::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    background:
-      linear-gradient(0deg, #0b1b29c9, transparent 54%),
-      linear-gradient(
-        92deg,
-        #142a39 31%,
-        #142a39f2 42%,
-        #12273648 70%,
-        #12273620
-      );
-  }
-  .election-cover::after {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset-block-start: clamp(1.25rem, 3.2vw, 2.4rem);
-    inset-inline-end: var(--cover-gutter);
-    inline-size: 2.35rem;
-    block-size: 2.35rem;
-    border-block-start: 1px solid var(--cover-mint);
-    border-inline-end: 1px solid var(--cover-mint);
-    opacity: 0.7;
-    pointer-events: none;
-  }
-  .cover-photo {
-    position: absolute;
-    z-index: -2;
-    inset: 0 0 0 auto;
-    width: 68%;
-    height: 100%;
-  }
-  .cover-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 53%;
-  }
-  .cover-intro {
-    min-width: 0;
+  .cover-intro,
+  .cover-side {
+    min-inline-size: 0;
   }
   .cover-intro h1 {
     margin: 0;
-    color: inherit;
-    font: 400 clamp(1.5rem, 2.2vw, 1.75rem) / 1.14 var(--serif);
+    font: 400 clamp(1.5rem, 2.2vw, 1.75rem) / 1.15 var(--serif);
     letter-spacing: -0.025em;
-    text-wrap: balance;
-  }
-  .cover-intro h1::before {
-    display: block;
-    inline-size: 1.6rem;
-    margin-block-end: 0.45rem;
-    border-block-start: 2px solid var(--cover-mint);
-    content: '';
   }
   .cover-intro h1 span {
-    color: var(--cover-mint);
-    white-space: nowrap;
+    color: var(--accent);
   }
-  .cover-intro p {
-    max-width: 49ch;
-    margin: 0.6rem 0 1.05rem;
-    color: #e2eff1;
-    font-size: clamp(0.92rem, 1.6vw, 1.12rem);
-    line-height: 1.5;
+  .cover-intro > p {
+    max-inline-size: 55ch;
+    margin: 0.45rem 0 1.1rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.45;
   }
-  .cover-search {
-    max-width: 46rem;
-    --search-privacy-ink: #e2eff1;
+  .cover-intro .cover-noscript {
+    margin-block-end: 0;
   }
   @media not (scripting: enabled) {
     .cover-search[inert] {
       display: none;
     }
   }
-  .cover-search :global(.query-actions .button:not(.primary)) {
-    color: #f6fafb;
-    background: #193744;
-    border-color: #adc7ce;
+  .cover-illustration {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 62%, #e8f0eb, transparent 70%);
   }
-  .cover-search :global(.query-actions button:focus-visible) {
-    outline-color: #ccefe8;
+  .cover-illustration::before,
+  .cover-illustration::after {
+    position: absolute;
+    z-index: -1;
+    inset-block-start: 15%;
+    inline-size: 77%;
+    block-size: 144%;
+    border: 1px solid #b2c6c56e;
+    border-radius: 50%;
+    content: '';
+    pointer-events: none;
   }
-  .cover-subjects {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.37rem;
-    margin-top: 0.65rem;
+  .cover-illustration::after {
+    inset-block-start: 22%;
+    inline-size: 69%;
+    block-size: 132%;
+    border-color: #b2c6c542;
   }
-  .cover-subjects a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    border: 1px solid #a9d1dc68;
-    border-radius: 50vw;
-    padding: 0.12rem 0.65rem;
-    background: #0f2637bb;
-    color: #edf7f8;
-    font-size: 0.83rem;
-    text-decoration: none;
-  }
-  .cover-subjects a:hover {
-    text-decoration: underline;
-    background: #335969;
-  }
-  .cover-intro .cover-noscript {
-    margin: 0.55rem 0 0;
-    font-size: 0.86rem;
-  }
-  .cover-noscript a {
-    color: #edf7f8;
+  .cover-illustration img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    max-block-size: 14rem;
+    object-fit: contain;
   }
   .cover-calendar {
-    container-type: inline-size;
-    align-self: end;
-    padding: 0.7rem clamp(0.85rem, 2vw, 1.4rem) 0.9rem;
-    border: 1px solid #b9d8de80;
-    border-radius: 0.85rem;
-    background: #18333f;
-    overflow-wrap: anywhere;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+    align-items: center;
+    column-gap: 0.7rem;
+    margin-block-start: 0.25rem;
+    padding-block-start: 0.3rem;
+    border-block-start: 1px solid var(--line);
   }
   .calendar-link {
     display: inline-flex;
-    gap: 0.5rem;
     align-items: center;
-    min-height: 2rem;
-    max-inline-size: 100%;
-    color: #dbf4f2;
-    font-size: 0.87rem;
-    font-weight: 640;
+    gap: 0.4rem;
+    min-block-size: 2.75rem;
+    color: var(--blue);
+    font-size: 0.82rem;
+    font-weight: 650;
+    line-height: 1.25;
   }
   .calendar-link :global(.icon) {
-    width: 1rem;
-    height: 1rem;
+    flex: none;
+    inline-size: 0.95rem;
+    block-size: 0.95rem;
   }
   .cover-calendar dl {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 0.7rem;
-    margin: 0.5rem 0 0;
-    border-block-start: 1px solid #b1d0d85c;
-  }
-  .cover-calendar dl > div {
-    position: relative;
-    min-inline-size: 0;
-    padding-block-start: 0.65rem;
-  }
-  .cover-calendar dl > div::before {
-    content: '';
-    position: absolute;
-    inset-block-start: -0.2rem;
-    inset-inline-start: 0.1rem;
-    inline-size: 0.32rem;
-    block-size: 0.32rem;
-    background: var(--cover-mint);
-    transform: rotate(45deg);
+    gap: 0.4rem;
+    margin: 0;
   }
   .cover-calendar dt {
-    color: #d0e2e7;
-    font-size: 0.78rem;
+    color: var(--muted);
+    font-size: 0.72rem;
     line-height: 1.3;
   }
   .cover-calendar dd {
-    margin: 0.16rem 0 0;
-    font-size: clamp(0.86rem, 0.79rem + 0.35vw, 1.05rem);
-    font-weight: 600;
-    line-height: 1.25;
+    margin: 0.12rem 0 0;
+    font-size: 0.82rem;
+    font-weight: 650;
     font-variant-numeric: tabular-nums;
+    line-height: 1.3;
   }
-  .calendar-day {
-    color: var(--cover-mint);
-    font-family: var(--serif);
-    font-size: 1.55em;
-    font-weight: 400;
-    letter-spacing: -0.035em;
-    line-height: 1;
-    margin-inline-end: 0.12em;
-  }
-  @container (max-width: 12rem) {
-    .cover-calendar dl {
-      grid-template-columns: minmax(0, 1fr);
-      row-gap: 0.55rem;
-    }
-    .cover-calendar dl > div + div {
-      border-block-start: 1px solid #b1d0d85c;
+  @media (min-width: 40.01rem) and (max-width: 56rem) {
+    .cover-calendar {
+      grid-template-columns: 1fr;
     }
   }
-  .cover-credit {
-    grid-column: 1 / -1;
-    justify-self: end;
-    padding: 0.16rem 0.4rem;
-    border-radius: 0.25rem;
-    background: #0e2432dd;
-    color: #e3eef0;
-    font-size: 0.75rem;
-    text-underline-offset: 0.13em;
-  }
-  .cover-calendar a:focus-visible,
-  .cover-credit:focus-visible,
-  .cover-subjects a:focus-visible {
-    outline-color: #ccefe8;
-  }
-  @media (max-width: 760px) {
+  @media (max-width: 40rem) {
     .election-cover {
       grid-template-columns: minmax(0, 1fr);
-      min-height: 0;
-      gap: 0.7rem;
-      padding-top: 1.3rem;
+      gap: 0.5rem;
+      padding-block: 0.85rem 0.55rem;
     }
-    .election-cover::after {
-      inline-size: 1.15rem;
-      block-size: 1.15rem;
+    .cover-intro > p {
+      margin-block-end: 0.75rem;
+      font-size: 0.88rem;
     }
-    .election-cover::before {
-      background:
-        linear-gradient(105deg, #132b3bf7, #142a39db 57%, #182f3dac),
-        linear-gradient(0deg, #132b3b, transparent 50%);
-    }
-    .cover-photo {
-      width: 100%;
-    }
-    .cover-photo img {
-      object-position: 54% 45%;
+    .cover-illustration {
+      inline-size: min(74%, 17rem);
+      margin-inline: auto;
     }
     .cover-calendar {
-      padding-block: 0.35rem 0.65rem;
-      background: #0e2838e6;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+      column-gap: 0.45rem;
     }
     .cover-calendar dl {
-      margin-top: 0.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 4.4rem), 1fr));
     }
-    .cover-intro p {
-      margin-bottom: 0.9rem;
+    .calendar-link,
+    .cover-calendar dd {
+      font-size: 0.75rem;
+      overflow-wrap: anywhere;
     }
-  }
-  @media (max-width: 420px) {
-    .election-cover {
-      --cover-gutter: 0.85rem;
-      gap: 0.45rem;
-      padding-top: 1.05rem;
-      border-radius: 1rem;
-    }
-    .cover-intro p {
-      margin-block: 0.45rem 0.6rem;
-    }
-    .cover-subjects {
-      margin-block-start: 0.5rem;
-    }
-    .cover-search :global(.query-actions) {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .cover-search :global(.query-actions button) {
-      min-inline-size: 0;
-      padding-inline: 0.35rem;
-      white-space: normal;
-    }
-    .cover-search :global(.query-actions .icon) {
-      display: none;
+    .cover-calendar dt {
+      font-size: 0.65rem;
+      overflow-wrap: anywhere;
     }
   }
 </style>

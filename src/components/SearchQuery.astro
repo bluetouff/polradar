@@ -6,9 +6,10 @@ interface Props {
   id: string;
   label: string;
   required?: boolean;
+  inline?: boolean;
   titles?: string[];
 }
-const { id, label, required, titles = [] } = Astro.props;
+const { id, label, required, inline = false, titles = [] } = Astro.props;
 const suggestions = [
   ...new Set([
     ...candidates.map(({ name }) => name),
@@ -21,8 +22,13 @@ const suggestions = [
   .sort((a, b) => a.localeCompare(b, 'fr'));
 ---
 
-<div class="search-query-control" data-query-control>
-  <label for={id}>{label}</label>
+<div
+  class:list={['search-query-control', { 'query-inline': inline }]}
+  data-query-control
+>
+  <label id={`${id}-label`} for={id}>
+    {label}
+  </label>
   <input
     id={id}
     type="search"
@@ -44,11 +50,23 @@ const suggestions = [
     hidden
   ></ul>
   <div class="query-actions">
-    <button class="button primary" type="submit" data-search-intent="documents">
-      <Icon name="search" /> Rechercher des documents
+    <button
+      class="button primary"
+      type="submit"
+      data-search-intent="documents"
+      aria-label={inline ? 'Rechercher des documents' : undefined}
+    >
+      <Icon name="search" />
+      <span class="query-full-label">Rechercher des documents</span>
+      {inline && (
+        <span class="query-short-label" aria-hidden="true">
+          Rechercher
+        </span>
+      )}
     </button>
     <button class="button" type="submit" data-search-intent="answer">
       Obtenir une réponse sourcée
+      {inline && <Icon name="external" />}
     </button>
   </div>
   <p id={`${id}-privacy`} class="query-privacy">
@@ -158,5 +176,55 @@ const suggestions = [
     margin: 0.5rem 0 0;
     color: var(--search-privacy-ink, var(--muted));
     font-size: 0.85rem;
+  }
+
+  .query-inline {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.35rem 0.45rem;
+  }
+  .query-inline :is(label, .query-suggestions, .query-privacy) {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  .query-inline input {
+    grid-area: 2 / 1;
+  }
+  .query-inline .query-actions {
+    display: contents;
+  }
+  .query-inline .primary {
+    grid-area: 2 / 2;
+    padding-inline: 0.75rem;
+  }
+  .query-inline .primary :global(.icon),
+  .query-short-label {
+    display: none;
+  }
+  .query-inline [data-search-intent='answer'] {
+    grid-column: 1 / -1;
+    justify-self: start;
+    border-color: transparent;
+    padding-inline: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--blue);
+  }
+  .query-inline [data-search-intent='answer']:hover {
+    text-decoration: underline;
+  }
+  .query-inline .query-privacy {
+    font-size: 0.76rem;
+  }
+  @media (max-width: 56rem) {
+    .query-inline .query-full-label {
+      display: none;
+    }
+    .query-short-label {
+      display: inline;
+    }
+    .query-inline .primary {
+      padding-inline: 0.6rem;
+    }
   }
 </style>

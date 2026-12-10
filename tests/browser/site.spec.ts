@@ -234,6 +234,10 @@ for (const [path, form, input] of [
     const home = path === '/';
     if (home) await page.setViewportSize({ width: 390, height: 844 });
     const choices = page.locator('.home-choices');
+    const choicesTop = () =>
+      choices.evaluate(
+        (element) => element.getBoundingClientRect().top + scrollY,
+      );
     let choicesBefore;
     let release!: () => void;
     const scripts = new Promise<void>((resolve) => (release = resolve));
@@ -248,14 +252,22 @@ for (const [path, form, input] of [
       await page.locator(input).evaluate((element) => element.focus());
       await expect(page.locator(input)).not.toBeFocused();
       if (home) {
+        await choices.waitFor();
+        await page.waitForFunction(() =>
+          [
+            ...document.querySelectorAll<HTMLLinkElement>(
+              'link[rel="stylesheet"]',
+            ),
+          ].every((link) => link.sheet !== null),
+        );
         await page.evaluate(() => document.fonts.ready);
-        choicesBefore = await choices.boundingBox();
+        choicesBefore = await choicesTop();
       }
     } finally {
       release();
     }
     await expect(page.locator(form)).toHaveJSProperty('inert', false);
-    if (home) expect((await choices.boundingBox())?.y).toBe(choicesBefore?.y);
+    if (home) expect(await choicesTop()).toBe(choicesBefore);
     await page.locator(input).focus();
     await expect(page.locator(input)).toBeFocused();
   });

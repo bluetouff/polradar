@@ -3,6 +3,23 @@ title: 'Au congrès de la FNAIM, deux objectifs de construction et des leviers d
 description: 'Fabien Roussel veut produire deux millions de logements en cinq ans. Édouard Philippe en vise quatre millions en dix ans. Le replay permet de retrouver leurs propositions.'
 event: bfm-business-fnaim-20261208
 published: '2026-12-09'
+accueil:
+  rubrique: 'Logement'
+  titre: 'Les propositions de Roussel et Philippe sur le logement'
+  description: 'Au congrès de la FNAIM, deux objectifs qui couvrent des opérations différentes.'
+  annonces:
+    - auteur: 'Fabien Roussel'
+      chiffre: '2 millions'
+      horizon: 'en 5 ans'
+      perimetre: 'Logements à produire. Le parc vacant fait l’objet d’un objectif distinct.'
+      sourceId: roussel-campagne-fiche-logement-20261209
+      libelleSource: 'Proposition écrite'
+    - auteur: 'Édouard Philippe'
+      chiffre: '4 millions'
+      horizon: 'en 10 ans'
+      perimetre: 'Logements à mettre sur le marché, constructions et transformations comprises.'
+      sourceId: bfm-business-fnaim-20261208-530s
+      libelleSource: 'Replay BFM Business · 8 min 50'
 draft: false
 ---
 

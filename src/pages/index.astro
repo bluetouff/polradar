@@ -18,7 +18,7 @@ import HomeSignals from '../components/HomeSignals.astro';
 import HomeExplorers from '../components/HomeExplorers.astro';
 import HomeEvidence from '../components/HomeEvidence.astro';
 
-import BriefCards from '../components/BriefCards.astro';
+import HomeBriefs from '../components/HomeBriefs.astro';
 import { campaignBriefs } from '../lib/briefs';
 const briefs = await campaignBriefs();
 const articles = (
@@ -54,6 +54,12 @@ const paths = [
   ],
   ['/territoires/', 'map-pin', 'Ma commune', 'Données et résultats locaux'],
 ] as const;
+const subjects = [
+  ['/questions/', 'Toutes les questions'],
+  ['/themes/retraites/', 'Retraites'],
+  ['/comparer/?theme=climat&question=climat-production-nucleaire', 'Nucléaire'],
+  ['/votes/recherche/', 'Votes au Parlement'],
+] as const;
 const register = [
   [
     '/mesures/',
@@ -88,8 +94,8 @@ const register = [
   description="Suivez la présidentielle française de 2027. Retrouvez les candidats, comparez les programmes et consultez les sondages, le calendrier et les sources."
 >
   <HomeCover />
-  <div class="home-paths">
-    <section class="home-radar" aria-labelledby="home-radar-title">
+  <HomeBriefs items={briefs.slice(0, 3)}>
+    <section slot="radar" class="home-radar" aria-labelledby="home-radar-title">
       <a href={radarPair ? '/radar/#' + radarPair.id : '/radar/'}>
         <span class="home-radar-icon" aria-hidden="true">
           <Icon name="sondages" />
@@ -122,6 +128,9 @@ const register = [
         </span>
       </a>
     </section>
+  </HomeBriefs>
+  <section class="home-start" aria-labelledby="home-start-title">
+    <h2 id="home-start-title">Par où commencer</h2>
     <nav class="home-choices" aria-label="Par où commencer">
       {paths.map(([url, icon, label, caption]) => (
         <a href={url}>
@@ -136,7 +145,12 @@ const register = [
         </a>
       ))}
     </nav>
-  </div>
+    <nav class="home-subjects" aria-label="Recherches suggérées">
+      {subjects.map(([url, label]) => (
+        <a href={url}>{label}</a>
+      ))}
+    </nav>
+  </section>
   <section class="home-changes" aria-label="Sondages et mises à jour">
     {latestPoll && (
       <div>
@@ -184,17 +198,6 @@ const register = [
       </p>
     </div>
   </section>
-  {briefs.length > 0 && (
-    <section class="home-briefs" aria-labelledby="home-briefs-title">
-      <div class="register-heading">
-        <h2 id="home-briefs-title">Brèves de campagne</h2>
-        <a class="inline-action" href="/breves/">
-          Toutes les brèves ↗
-        </a>
-      </div>
-      <BriefCards items={briefs.slice(0, 3)} lead />
-    </section>
-  )}
   <section
     id="dossiers"
     class="home-dossiers"
@@ -295,64 +298,54 @@ const register = [
 </Base>
 
 <style>
-  .home-radar {
-    margin-block-start: 0.85rem;
-  }
   .home-radar a {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 0.45rem clamp(0.65rem, 2vw, 1.15rem);
-    padding: 0.7rem clamp(0.65rem, 2vw, 1rem);
-    border: 1px solid var(--line);
-    border-inline-start: 3px solid var(--accent);
-    border-radius: var(--surface-radius);
-    background: var(--sheet);
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.25rem 0.65rem;
+    padding-block: 0.75rem;
     color: var(--ink);
     text-decoration: none;
   }
-  .home-radar a:is(:hover, :focus-visible) {
-    background: var(--light);
-  }
   .home-radar-icon {
     display: grid;
+    grid-row: span 2;
     place-items: center;
-    width: 2rem;
-    height: 2rem;
+    width: 2.4rem;
+    height: 2.4rem;
+    border: 1px solid var(--line);
     border-radius: var(--surface-radius);
     background: var(--light);
     color: var(--accent);
   }
   .home-radar-copy {
     display: grid;
-    gap: 0.16rem;
+    gap: 0.2rem;
     line-height: 1.35;
   }
   .home-radar-edition {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.12rem 0.6rem;
+    display: grid;
+    gap: 0.25rem;
   }
   .home-radar h2 {
     margin: 0;
-    color: var(--accent);
-    font: 700 1rem / 1.3 var(--sans);
+    font: 400 1.25rem / 1.25 var(--serif);
   }
   .home-radar p {
-    font: 400 1.15rem / 1.25 var(--serif);
+    margin: 0.1rem 0 0;
+    font-size: 0.9rem;
+    font-weight: 650;
   }
   .home-radar-copy span {
     color: var(--muted);
-    font-size: 0.8rem;
+    font-size: 0.76rem;
   }
   .home-radar-action {
     display: flex;
+    grid-column: 2;
     align-items: center;
     gap: 0.35rem;
-    color: var(--accent);
-    font-size: 0.88rem;
-    font-weight: 650;
+    color: var(--blue);
+    font-size: 0.84rem;
     line-height: 1.25;
   }
   .home-radar-action :global(.icon) {
@@ -363,6 +356,27 @@ const register = [
   .home-radar a:is(:hover, :focus-visible) .home-radar-action {
     text-decoration: underline;
     text-underline-offset: 0.2em;
+  }
+  .home-start {
+    margin-block-start: clamp(1.7rem, 3vw, 2.6rem);
+  }
+  .home-start h2 {
+    margin: 0;
+    font: 400 clamp(1.45rem, 2vw, 1.6rem) / 1.25 var(--serif);
+    letter-spacing: -0.025em;
+  }
+  .home-subjects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    padding-block-end: 0.45rem;
+  }
+  .home-subjects a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    color: var(--blue);
+    font-size: 0.84rem;
   }
   .home-choices {
     display: grid;
@@ -380,7 +394,7 @@ const register = [
     align-items: center;
     gap: 0.65rem;
     padding: 0.65rem clamp(0.65rem, 1.2vw, 0.95rem);
-    min-height: 4.15rem;
+    min-height: 3.55rem;
     background: var(--sheet);
     color: var(--ink);
     text-decoration: none;
@@ -440,22 +454,22 @@ const register = [
     color: var(--muted);
     font-size: 0.78rem;
   }
-  :is(.home-briefs, .home-dossiers, .home-corpus) .register-heading {
+  :is(.home-dossiers, .home-corpus) .register-heading {
     align-items: center;
     gap: 0.45rem clamp(0.45rem, 1.5vw, 1.2rem);
     border-bottom: 0;
     padding-bottom: 0.65rem;
   }
-  :is(.home-briefs, .home-dossiers, .home-corpus) .register-heading h2 {
+  :is(.home-dossiers, .home-corpus) .register-heading h2 {
     font-size: clamp(1.18rem, 2vw, 1.6rem);
     letter-spacing: -0.028em;
   }
-  :is(.home-briefs, .home-dossiers, .home-corpus) .register-heading::after {
+  :is(.home-dossiers, .home-corpus) .register-heading::after {
     content: '';
     flex: 1 0 0.5rem;
     border-block-start: 1px solid var(--line);
   }
-  :is(.home-briefs, .home-dossiers, .home-corpus) .inline-action {
+  :is(.home-dossiers, .home-corpus) .inline-action {
     order: 1;
   }
   .home-changes {
@@ -627,100 +641,6 @@ const register = [
   .home-layout :global(.home-explorers) {
     margin: 0;
   }
-  @media (min-width: 68rem) {
-    .home-paths {
-      display: grid;
-      grid-template-columns: minmax(0, 2fr) minmax(0, 1.18fr);
-      gap: clamp(0.75rem, 1.3vw, 1.2rem);
-      margin-block: 0.85rem 0.75rem;
-    }
-    .home-radar {
-      grid-column: 2;
-      grid-row: 1;
-      display: grid;
-      margin: 0;
-    }
-    .home-radar a {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      gap: 0.7rem;
-      padding: clamp(1rem, 1.8vw, 1.65rem);
-      border: 1px solid #416970;
-      background: linear-gradient(140deg, #19323e, #245358);
-      color: #f3fbf9;
-    }
-    .home-radar a:is(:hover, :focus-visible) {
-      background: linear-gradient(140deg, #203e4a, #2b5b5e);
-    }
-    .home-radar a:focus-visible {
-      outline: 2px solid #e8faf6;
-      outline-offset: -5px;
-    }
-    .home-radar-icon {
-      width: 2.85rem;
-      height: 2.85rem;
-      background: #d6ebe6;
-      color: #245458;
-    }
-    .home-radar-icon :global(.icon) {
-      width: 1.55rem;
-      height: 1.55rem;
-    }
-    .home-radar-edition {
-      display: grid;
-    }
-    .home-radar h2 {
-      color: inherit;
-      font-size: 1.75rem;
-      line-height: 1.12;
-    }
-    .home-radar-copy {
-      gap: 0.28rem;
-    }
-    .home-radar-copy span {
-      color: #d7edeb;
-      font-size: 0.86rem;
-    }
-    .home-radar p {
-      font-size: clamp(1.13rem, 1.55vw, 1.35rem);
-    }
-    .home-radar-action {
-      inline-size: fit-content;
-      padding: 0.42rem 0.65rem;
-      border: 1px solid #a8c9c7;
-      border-radius: var(--surface-radius);
-      color: #f3fbf9;
-      font-size: 0.94rem;
-    }
-    .home-choices {
-      grid-column: 1;
-      grid-row: 1;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-auto-rows: 1fr;
-      margin: 0;
-    }
-    .home-choices a {
-      min-block-size: 5.35rem;
-      gap: clamp(0.65rem, 1.1vw, 1rem);
-      padding: 0.8rem clamp(0.8rem, 1.3vw, 1.2rem);
-    }
-    .home-choices strong {
-      font-size: 1.03rem;
-    }
-    .home-choices small {
-      font-size: 0.86rem;
-    }
-    .choice-icon {
-      width: 3rem;
-      height: 3rem;
-    }
-    .choice-icon :global(.icon) {
-      width: 1.45rem;
-      height: 1.45rem;
-    }
-  }
   @media (max-width: 760px) {
     .home-choices {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -742,26 +662,6 @@ const register = [
     }
   }
   @media (max-width: 580px) {
-    .home-radar {
-      margin-block-start: 0.55rem;
-    }
-    .home-radar a {
-      grid-template-columns: auto minmax(0, 1fr);
-      gap: 0.22rem 0.6rem;
-      padding-block: 0.48rem;
-    }
-    .home-radar-icon {
-      grid-row: span 2;
-    }
-    .home-radar-copy > :is(p, span) {
-      display: none;
-    }
-    .home-radar-action {
-      grid-column: 2;
-    }
-    .home-radar + .home-choices {
-      margin-block-start: 0.55rem;
-    }
     .home-changes {
       grid-template-columns: minmax(0, 1fr);
     }
