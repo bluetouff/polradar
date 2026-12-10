@@ -56,7 +56,7 @@ const categories: Record<CampaignBrief['event']['category'], string> = {
             </p>
           )}
           {event.sources.length > 0 && (
-            <details class="home-brief-sources">
+            <details class="home-brief-sources" open={lead}>
               <summary>
                 <Icon name="source" />
                 <span>
