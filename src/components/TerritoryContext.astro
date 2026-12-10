@@ -6,6 +6,10 @@ import sources from '../data/communes-2022-sources.json';
 import { readCommune } from '../lib/communes.mjs';
 import { aplPage, aplSource, sruPage } from '../lib/dossiers-territoriaux';
 import { localContext, territoryDepartment } from '../lib/local-context';
+const { language = 'fr' } = Astro.props as { language?: 'fr' | 'en' };
+const english = language === 'en';
+const t = (fr: string, en: string) => (english ? en : fr);
+const fragment = '#commune=';
 const code = String(elections.preview.record[0]);
 const record = readCommune(
   elections.preview.record,
@@ -17,6 +21,7 @@ const fields = localContext(
   apl[code as keyof typeof apl] ?? null,
   territoryDepartment(code, compact),
   record,
+  language,
 );
 ---
 
@@ -24,9 +29,11 @@ const fields = localContext(
   class="territory-context"
   data-local-context
   data-areas={JSON.stringify(compact)}
-  aria-label="Indicateurs de la commune"
+  aria-label={t('Indicateurs de la commune', 'Municipal indicators')}
 >
-  <h4>Soins, population et participation</h4>
+  <h4>
+    {t('Soins, population et participation', 'Care, population and turnout')}
+  </h4>
   <dl>
     {fields.map((f) => (
       <div data-context-field={f.key}>
@@ -38,50 +45,81 @@ const fields = localContext(
       </div>
     ))}
   </dl>
-  <h4>Comprendre le sujet</h4>
+  <h4>{t('Comprendre le sujet', 'Related evidence')}</h4>
   <p>
-    Les propositions portent sur des règles nationales. Les chiffres communaux
-    décrivent le territoire et leur année de mesure.
+    {t(
+      'Les propositions portent sur des règles nationales. Les chiffres communaux décrivent le territoire et leur année de mesure.',
+      'The proposals concern national rules. The municipal figures describe the local area in the stated reference year.',
+    )}
   </p>
-  <nav aria-label="Dossiers de la commune">
-    <a href={aplPage + '#commune=' + code} data-local-topic={aplPage}>
-      Propositions sur les médecins
+  <nav aria-label={t('Dossiers de la commune', 'Municipality documents')}>
+    <a
+      href={
+        english
+          ? '/en/questions/sante-installation-medecins/'
+          : aplPage + fragment + code
+      }
+      data-local-topic={english ? undefined : aplPage}
+    >
+      {t('Propositions sur les médecins', 'Proposals on access to doctors')}
     </a>
-    <a href={sruPage + '#commune=' + code} data-local-topic={sruPage}>
-      Propositions sur le logement social
+    <a
+      href={
+        english
+          ? '/en/questions/logement-obligations-parc-social/'
+          : sruPage + fragment + code
+      }
+      data-local-topic={english ? undefined : sruPage}
+    >
+      {t('Propositions sur le logement social', 'Proposals on social housing')}
     </a>
-    <a href={'/communes/#commune=' + code} data-local-election>
-      Résultats électoraux de 2022
+    <a
+      href={t('/communes/', '/en/local-results/') + fragment + code}
+      data-local-election
+    >
+      {t('Résultats électoraux de 2022', '2022 election results')}
     </a>
-    <a href="/themes/travail/">Emploi et rémunérations</a>
-    <a href="/radar/#preoccupations-programmes">Préoccupations et programmes</a>
+    <a href={t('/themes/travail/', '/en/compare/?topic=travail')}>
+      {t('Emploi et rémunérations', 'Employment and pay')}
+    </a>
+    <a href={t('/radar/#preoccupations-programmes', '/en/radar/')}>
+      {t('Préoccupations et programmes', 'Polling Radar')}
+    </a>
   </nav>
   <details>
-    <summary>Définitions et sources</summary>
+    <summary>{t('Définitions et sources', 'Definitions and sources')}</summary>
     <p>
-      L’accessibilité mesure l’offre de consultations autour du domicile. Pour
-      Paris, Lyon et Marseille, les arrondissements sont pondérés par leur
-      population standardisée. Les chiffres du recensement et la participation
-      sont rapprochés uniquement lorsque le périmètre communal de 2022
-      correspond à celui de 2026.
+      {t(
+        'L’accessibilité mesure l’offre de consultations autour du domicile. Pour Paris, Lyon et Marseille, les arrondissements sont pondérés par leur population standardisée. Les chiffres du recensement et la participation sont rapprochés uniquement lorsque le périmètre communal de 2022 correspond à celui de 2026.',
+        'The access indicator measures the availability of GP consultations near home. In Paris, Lyon and Marseille, districts are weighted by their standardised populations. Census figures and turnout are paired only where the 2022 municipal area matches the 2026 boundaries.',
+      )}
     </p>
     <p>
       <a href={aplSource} rel="noreferrer">
-        DREES · offre de soins de 2024
+        {t(
+          'DREES · offre de soins de 2024',
+          'DREES · healthcare provision in 2024',
+        )}
       </a>{' '}
       ·{' '}
       <a
         href={sources.find((s) => s.file === 'comparateur.zip')!.source}
         rel="noreferrer"
       >
-        Insee · comparateur de territoires
+        {t(
+          'Insee · comparateur de territoires',
+          'Insee · local area comparison data',
+        )}
       </a>{' '}
       ·{' '}
       <a
         href={sources.find((s) => s.file === 't2-subcom.txt')!.source}
         rel="noreferrer"
       >
-        Intérieur · résultats du second tour
+        {t(
+          'Intérieur · résultats du second tour',
+          'Interior Ministry · run-off results',
+        )}
       </a>
     </p>
   </details>

@@ -102,18 +102,23 @@ export const patrimoineDateLabels = {
   depot: 'Déclaration déposée le',
 };
 
-const euros = new Intl.NumberFormat('fr-FR', {
-  style: 'currency',
-  currency: 'EUR',
-  minimumFractionDigits: 0,
-  maximumFractionDigits: 2,
+const locales = { fr: 'fr-FR', en: 'en-GB' };
+const formatters = (locale) => ({
+  euros: new Intl.NumberFormat(locale, {
+    style: 'currency',
+    currency: 'EUR',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  }),
+  date: new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }),
 });
-export const formatPatrimoine = (cents) => euros.format(cents / 100);
-export const datePatrimoine = (date) =>
-  new Intl.DateTimeFormat('fr-FR', {
-    dateStyle: 'long',
-    timeZone: 'UTC',
-  }).format(new Date(date));
+const formats = { fr: formatters(locales.fr), en: formatters(locales.en) };
+/** @param {number} cents @param {'fr'|'en'} [language] */
+export const formatPatrimoine = (cents, language = 'fr') =>
+  formats[language].euros.format(cents / 100);
+/** @param {string} date @param {'fr'|'en'} [language] */
+export const datePatrimoine = (date, language = 'fr') =>
+  formats[language].date.format(new Date(date));
 
 /**
  * @param {{ assets?: { cents: number, observedAt?: string, perimeter?: string }, debts?: { cents: number, observedAt?: string, perimeter?: string }, net?: { cents: number } }} amounts

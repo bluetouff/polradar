@@ -1,0 +1,272 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import PatrimoineChart from './PatrimoineChart.astro';
+import { candidates } from '../lib/data';
+import {
+  datePatrimoine,
+  formatPatrimoine,
+  patrimoineNet,
+  situationDate,
+  type patrimoineProfiles,
+} from '../lib/patrimoine.mjs';
+import {
+  assetDates,
+  assetDirectory,
+  assetMetrics,
+  assetText,
+} from '../lib/asset-copy';
+import '../styles/patrimoine.css';
+
+interface Props {
+  person: (typeof patrimoineProfiles)[number];
+  language?: 'fr' | 'en';
+}
+const { person, language = 'fr' } = Astro.props;
+const english = language === 'en';
+const t = (fr: string, en: string) => (english ? en : fr);
+const candidate = candidates.find(({ id }) => id === person.id);
+const melenchon = person.id === 'melenchon';
+const lead = t(
+  'Comparez les actifs, les dettes et le patrimoine net déclarés par Jean-Luc Mélenchon en 2017 et en 2022, à partir des formulaires publiés par la HATVP.',
+  'Compare the assets, liabilities and net assets Jean-Luc Mélenchon declared in 2017 and 2022 using the forms published by the HATVP.',
+);
+const sourceKinds = {
+  officielle: t('Publication officielle', 'Official publication'),
+  'archive-hatvp': t(
+    'Archive de la publication HATVP',
+    'Archived HATVP publication',
+  ),
+  'copie-hatvp': t(
+    'Copie du formulaire publié par la HATVP',
+    'Copy of the form published by the HATVP',
+  ),
+};
+const title = t(
+  'Patrimoine déclaré de ' + person.name,
+  person.name + ' · declared assets',
+);
+const date = (value: string) => datePatrimoine(value, language);
+const metric = assetMetrics[language];
+---
+
+<Base
+  language={language}
+  title={
+    melenchon
+      ? t(
+          'Patrimoine de Jean-Luc Mélenchon : déclarations 2017 et 2022',
+          'Jean-Luc Mélenchon’s asset declarations in 2017 and 2022',
+        )
+      : title
+  }
+  description={
+    melenchon
+      ? lead
+      : t(
+          'Déclarations et évolution du patrimoine de ' +
+            person.name +
+            ', avec les pièces originales et les dates de référence.',
+          person.name +
+            '’s asset declarations and changes over time, with original documents and reference dates.',
+        )
+  }
+  section="/patrimoine/"
+>
+  <div class="patrimoine-page">
+    <nav
+      class="patrimoine-backlinks"
+      aria-label={t('Retour au registre', 'Back to the register')}
+    >
+      <a href={assetDirectory[language]}>
+        {t('Patrimoine déclaré', 'Asset declarations')}
+      </a>
+      {candidate && (
+        <a href={t('/candidats/', '/en/candidates/') + candidate.id + '/'}>
+          {t('Fiche candidat', 'Candidate dossier')}
+        </a>
+      )}
+    </nav>
+    <header class="patrimoine-heading">
+      <Icon name="source" />
+      <div>
+        <h1>{title}</h1>
+        {melenchon && <p>{lead}</p>}
+        <p>
+          {person.declarations.length}{' '}
+          {person.declarations.length === 1
+            ? t('déclaration sourcée', 'sourced declaration')
+            : t('déclarations sourcées', 'sourced declarations')}
+        </p>
+      </div>
+    </header>
+    {person.series.length > 0 ? (
+      <section class="patrimoine-section" aria-labelledby="evolution">
+        <h2 id="evolution">
+          {t('Évolution des montants déclarés', 'Declared amounts over time')}
+        </h2>
+        <p>
+          {t(
+            'Chaque point suit la date du relevé quand elle est indiquée. Sinon, la date indiquée pour la déclaration sert de repère.',
+            'Each point uses the observation date where available. Otherwise it uses the date recorded for the declaration.',
+          )}
+        </p>
+        <div class="patrimoine-charts">
+          {person.series.map((series) => (
+            <PatrimoineChart series={series} language={language} />
+          ))}
+        </div>
+      </section>
+    ) : (
+      <p class="patrimoine-note">
+        {t(
+          'Une courbe demande deux montants comparables, chacun rattaché à une date de référence.',
+          'A chart requires two comparable amounts, each with a reference date.',
+        )}
+      </p>
+    )}
+    <section class="patrimoine-section" aria-labelledby="declarations">
+      <h2 id="declarations">
+        {t('Déclarations et sources', 'Declarations and sources')}
+      </h2>
+      <ol class="patrimoine-records">
+        {person.declarations.map((row) => {
+          const net = patrimoineNet(row.amounts, situationDate(row));
+          const label = assetText('labels', row.label, language);
+          const note = row.note && assetText('notes', row.note, language);
+          const metrics = [
+            ['assets', row.amounts.assets?.cents, row.amounts.assets],
+            ['debts', row.amounts.debts?.cents, row.amounts.debts],
+            [
+              'campaignDebts',
+              row.amounts.campaignDebts?.cents,
+              row.amounts.campaignDebts,
+            ],
+            ['net', net, row.amounts.net],
+            ['property', row.amounts.property?.cents, row.amounts.property],
+            [
+              'communityProperty',
+              row.amounts.communityProperty?.cents,
+              row.amounts.communityProperty,
+            ],
+            ['sci', row.amounts.sci?.cents, row.amounts.sci],
+            ['bank', row.amounts.bank?.cents, row.amounts.bank],
+            [
+              'currentAccount',
+              row.amounts.currentAccount?.cents,
+              row.amounts.currentAccount,
+            ],
+            [
+              'lifeInsurance',
+              row.amounts.lifeInsurance?.cents,
+              row.amounts.lifeInsurance,
+            ],
+          ] as const;
+          return (
+            <li id={row.id} class="patrimoine-record">
+              <header>
+                <h3 lang={label.language}>{label.text}</h3>
+                <p>
+                  {row.referenceDate ? (
+                    <>
+                      {assetDates[language][row.dateKind ?? 'situation']}{' '}
+                      <time datetime={row.referenceDate}>
+                        {date(row.referenceDate)}
+                      </time>
+                    </>
+                  ) : (
+                    t(
+                      'Date de référence non renseignée',
+                      'Reference date unavailable',
+                    )
+                  )}
+                  {row.published && (
+                    <>
+                      {' · '}
+                      {t('Document publié le', 'Published')}{' '}
+                      <time datetime={row.published}>
+                        {date(row.published)}
+                      </time>
+                    </>
+                  )}
+                </p>
+              </header>
+              <dl class="patrimoine-values">
+                {metrics
+                  .filter(([, cents]) => cents !== null && cents !== undefined)
+                  .map(([field, cents, evidence]) => {
+                    const passage =
+                      evidence &&
+                      assetText('passages', evidence.passage, language);
+                    return (
+                      <div>
+                        <dt>
+                          {field === 'net' && !evidence
+                            ? t(
+                                'Patrimoine net calculé',
+                                'Calculated net assets',
+                              )
+                            : metric[field]}
+                        </dt>
+                        <dd>
+                          <strong>{formatPatrimoine(cents!, language)}</strong>
+                          {evidence && passage ? (
+                            <small>
+                              {evidence.observedAt && (
+                                <>
+                                  {t('Relevé au', 'Observed as at')}{' '}
+                                  <time datetime={evidence.observedAt}>
+                                    {date(evidence.observedAt)}
+                                  </time>
+                                  {' · '}
+                                </>
+                              )}
+                              <span lang={passage.language}>
+                                {passage.text}
+                              </span>
+                              {evidence.source && (
+                                <>
+                                  {' · '}
+                                  <a href={evidence.source.url} lang="fr">
+                                    {evidence.source.label} ↗
+                                  </a>
+                                </>
+                              )}
+                            </small>
+                          ) : (
+                            <small>
+                              {t(
+                                'Calcul Polradar à partir de l’actif et des dettes ci-dessus.',
+                                'Polradar calculation using the assets and liabilities listed above.',
+                              )}
+                            </small>
+                          )}
+                        </dd>
+                      </div>
+                    );
+                  })}
+              </dl>
+              {net === null && row.amounts.assets && row.amounts.debts && (
+                <p class="patrimoine-record-note">
+                  {t(
+                    'Le net ne peut pas être calculé. La déclaration ne permet pas de rapprocher un actif et des dettes de même périmètre à une même date de situation.',
+                    'Calculating net assets requires assets and liabilities that cover the same property and reference date. This declaration gives different scopes or dates.',
+                  )}
+                </p>
+              )}
+              {note && (
+                <p class="patrimoine-record-note" lang={note.language}>
+                  {note.text}
+                </p>
+              )}
+              <a class="inline-action" href={row.source.url}>
+                {sourceKinds[row.source.kind]} ·{' '}
+                <span lang="fr">{row.source.label}</span> ↗
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  </div>
+</Base>

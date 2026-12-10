@@ -609,5 +609,715 @@
         "unit": "years"
       }
     }
+  },
+  "ruffin-logement-construction-publique": {
+    "from": "243b1e60920aad1bd0883f2a2ebb1fa4baa70bc64bf112228c8c8ec99631233f",
+    "edition": "2027 presidential campaign",
+    "locators": ["Summary of proposals, construction of public housing."],
+    "metrics": {
+      "logements-abordables-annuels": {
+        "label": "Announced annual output",
+        "unit": "homes per year"
+      }
+    }
+  },
+  "ruffin-logement-renovations": {
+    "from": "25cc0b9f7839dacc93ea43cdeb5c4d70cbb6ea6acee5ec0628feeae5f42e6d5a",
+    "edition": "2027 presidential campaign",
+    "locators": ["Summary of proposals, housing renovation."],
+    "metrics": {
+      "renovations-annuelles": {
+        "label": "Announced annual renovations",
+        "unit": "homes per year"
+      },
+      "renovations-ampleur": {
+        "label": "Of which, major renovations",
+        "unit": "homes per year"
+      }
+    }
+  },
+  "roussel-logement-construction": {
+    "from": "32f0b42d0b0c7d961692d1fd7bdf27439f8322ff852eb1a47af36968fd608c40",
+    "edition": "Marseille speech of 23 November 2025, published on 26 November 2025",
+    "locators": ["Speech, passage on housing and public services."],
+    "metrics": {
+      "construction-logements-annuelle": {
+        "label": "Announced annual construction",
+        "unit": "homes per year"
+      }
+    }
+  },
+  "retailleau-logement-normes": {
+    "from": "707a0fed1f3a815395501771a6b5121f2661477c8d31e3633ea3d083cc530b5e",
+    "edition": "2027 presidential campaign",
+    "locators": [
+      "Section titled L’engagement, on the commitment.",
+      "Proposal 61, building standards."
+    ],
+    "timing": "For ten years."
+  },
+  "ruffin-logement-places-jeunes": {
+    "from": "8eaf07ca8cd450f9405c2e903d85fac3b251e463909883657bc9d1da57215e4a",
+    "edition": "2027 presidential campaign",
+    "locators": ["Booklet 11, part 3, proposals 1 and 2."],
+    "timing": "By 2032, with additional investment announced over five years.",
+    "metrics": {
+      "places-jeunes-2032": {
+        "label": "Target number of places by 2032",
+        "unit": "places"
+      }
+    }
+  },
+  "mikolajczak-logement-renovation": {
+    "from": "1589df3958d814bfed372d2d8dc732be54a86b1e1fe69d53c442060903ffa11d",
+    "edition": "Équinoxe’s 2027 alternative budget",
+    "locators": [
+      "2027 alternative budget, section on making homes comfortable."
+    ],
+    "timing": "For 2027 only.",
+    "amounts": [
+      {
+        "label": "Announced budget for 2027, excluding loans",
+        "unit": "euros"
+      }
+    ]
+  },
+  "tondelier-logement-sru": {
+    "from": "203a22739fac079fe9c1caf03e771de17ad39e5862d3b7ccb882cfb570ff6e85",
+    "edition": "The Greens’ 2027 programme",
+    "locators": ["Chapter 2, point 3, PDF p. 20."],
+    "timing": "A target of 30% by 2035."
+  },
+  "villepin-production-logements": {
+    "from": "77a0773d0892fa035f2469c1c60dbda7abd03103636ebcfabbfa2150139ca47f",
+    "edition": "Réussir à nouveau, 2027 presidential programme",
+    "locators": ["Chapter 12, proposal 107."],
+    "timing": "Gradual expansion over the five-year presidential term.",
+    "metrics": {
+      "production-annuelle": {
+        "label": "Annual housing target",
+        "unit": "homes per year"
+      },
+      "production-sociale": {
+        "label": "Social housing target",
+        "unit": "social homes per year"
+      }
+    }
+  },
+  "villepin-hebergement-logement-dabord": {
+    "from": "8d63d05e1320f4c9ff069decae298a8d8ebdf2d1d0eec59426a69bb56d7009e4",
+    "edition": "Réussir à nouveau, 2027 presidential programme",
+    "locators": ["Chapter 14, proposal 133."],
+    "metrics": {
+      "places-hebergement": {
+        "label": "Proposed accommodation places",
+        "unit": "places"
+      }
+    }
+  },
+  "melenchon-construction-renovation": {
+    "from": "fe07c1a9ffcb6922eb56e04f86e5c2b394751dddfdd3e00a93d2794cfe1d80dc",
+    "edition": "L’Avenir en commun, productive investment plans",
+    "locators": [
+      "Productive investment plan, additional investment table, State column and main measures."
+    ],
+    "financing": "The plan puts the cost to the state at an additional €12 billion a year."
+  },
+  "groupe-rn-remplacer-maprimerenov": {
+    "from": "824d435c788cedc4577ebacad6cae3091e0c555639d5df26b3ab890f2c20aeae",
+    "edition": "National Rally group’s 2027 alternative budget",
+    "locators": [
+      "National Rally group’s 2027 alternative budget, p. 5 and annex p. 12, line on replacing MaPrimeRénov’."
+    ],
+    "financing": "The group enters €5.1 billion in new revenue on this line. Its table gives no calculation for the amount."
+  },
+  "collovati-faire-recenser-les-habitants-et-logements-par-les-communes": {
+    "from": "b132f850ef84802fdafbe79f6fbc49651b5c7c560f71fd37ee99b2e932dd050c",
+    "edition": "Christian Collovati’s presidential programme",
+    "locators": [
+      "Section titled Recensement des citoyens, on the population census."
+    ],
+    "timing": "Municipalities would conduct the census over two months."
+  },
+  "ecologistes-creer-150-000-places-pour-les-etudiants-et-jeunes-travailleurs-en-cinq-ans": {
+    "from": "c4ef0b65480ccb2c8260cef95cdf8248fc4b02ae8e839f1b4387484d0f9fc220",
+    "edition": "The Greens’ 2027 programme",
+    "locators": [
+      "Chapter 35 on helping young people become independent, measure 6, PDF p. 126."
+    ],
+    "metrics": {
+      "places-logement": {
+        "label": "Additional places over the five-year presidential term",
+        "unit": "places"
+      }
+    }
+  },
+  "philippe-construire-quatre-millions-de-logements-en-dix-ans": {
+    "from": "3b15a8e68fd1ec3b99f5e4ed14a1a8f0fc40e67c68f482dffdfe1c86b577e9e1",
+    "edition": "Croire en nous, 2027 presidential programme",
+    "locators": [
+      "Housing section, question on why Édouard Philippe plans to deliver four million homes in ten years.",
+      "8:50–9:29. Édouard Philippe includes new construction and building conversions in the ten-year target and gives offices as an example."
+    ],
+    "timing": "Ten years.",
+    "metrics": {
+      "logements-mis-sur-le-marche": {
+        "label": "Homes to be brought to market through construction or conversion",
+        "unit": "homes over ten years"
+      }
+    }
+  },
+  "philippe-affecter-aux-communes-la-tva-sur-les-logements-neufs-qui-y-sont-construits": {
+    "from": "bebfd9b0f9b8804b3030981301db2318c958e43e58da96a2326dc2670ddad3ed",
+    "edition": "Croire en nous, 2027 presidential programme",
+    "locators": [
+      "Housing section, question on assigning VAT on new homes to municipalities.",
+      "11:29–11:39. The municipality would receive a share of the VAT on the first sale of a new property."
+    ],
+    "beneficiaries": "Municipalities where the new homes are built.",
+    "timing": "On the first sale of the new property."
+  },
+  "attal-loi-programmation-logement": {
+    "from": "cf394056a9d0eb3aa0294e2b1230b5b47db3f58b293e41b8182e07228d6eccc0",
+    "edition": "2027 presidential campaign",
+    "locators": ["Official campaign factsheet presenting the proposal."],
+    "metrics": {
+      "valeur-annoncee": {
+        "label": "Planning period",
+        "unit": "years"
+      }
+    }
+  },
+  "philippe-reseaux-froid-logements-sociaux": {
+    "from": "c4988d13ec324a6d5a40d553e57e9f176eafddf87bcd81e02025c7b361dc321e",
+    "edition": "Croire en nous, 2027 presidential programme",
+    "locators": ["Energy Q&A, answer on home renovation."],
+    "beneficiaries": "Social housing."
+  },
+  "dlf-pret-taux-zero-plafond": {
+    "from": "487b1062ec824e3f6e61318a103c9f852138aea8253a3f7a97b3af56f02a5873",
+    "edition": "Debout la France’s 2027 programme, housing",
+    "locators": [
+      "Section headed 3 Français sur 4 propriétaires !, point 1 on home ownership.",
+      "22:10–22:34. Raising the ceiling and extending the repayment deferral, including for middle-income households."
+    ],
+    "metrics": {
+      "hausse-plafond-ptz": {
+        "label": "Increase in the loan ceiling",
+        "unit": "euros"
+      }
+    }
+  },
+  "melenchon-construction-logements-publics-et-jeunes": {
+    "from": "53da6b2b97928e062eb6334056bd230b3097b1d0af8c5e93b303e6458ec02a9c",
+    "edition": "L’Avenir en commun, 2027 programme",
+    "locators": [
+      "Section on guaranteeing the right to housing, third proposal."
+    ],
+    "metrics": {
+      "construction-logements-publics-annuelle": {
+        "label": "Construction of public housing",
+        "unit": "homes per year"
+      }
+    }
+  },
+  "bouamrane-fonds-souverain-logement-100-milliards": {
+    "from": "d9bbc8268a488ead9ea2e25c071c7450f47f123d589b43da0ca6d474e24c57fc",
+    "edition": "2027 presidential election, statement cited",
+    "locators": [
+      "Interview of 24 June 2026, answer on housing supply and homes with very poor energy performance."
+    ],
+    "financing": "Karim Bouamrane mentions the real estate wealth tax and cooperation with banks and insurers. The structure and financing period remain open.",
+    "metrics": {
+      "enveloppe-annoncee": {
+        "label": "Announced target size of the fund",
+        "unit": "billion euros"
+      }
+    }
+  },
+  "ncho-garantie-etat-logement-etudiant": {
+    "from": "726b11c63cbad55faf408d996820d86e44f8ef6658ce523f0fa77a552bcf5875",
+    "edition": "Brigitte N’Cho’s 2027 presidential programme",
+    "locators": [
+      "Chapter IV on renewing schools and supporting pupils.",
+      "Chapter XI on the first 100 days."
+    ],
+    "timing": "Third month in office."
+  },
+  "roussel-campagne-produire-200000-logements-sociaux-par-an": {
+    "from": "066545bd240f75220d441b983345904f5e4e8435e62fc80717405a0155cf1708",
+    "edition": "Fabien Roussel 2027, campaign proposals",
+    "locators": [
+      "Section on bringing one million vacant homes back into use, third paragraph.",
+      "Final paragraph, construction targets, timetable, construction aid and a new SRU housing law."
+    ],
+    "timing": "Two million homes over five years, including 200,000 social homes a year.",
+    "financing": "The campaign plans to restore €15 billion a year in state aid for construction.",
+    "metrics": {
+      "logements-sociaux-par-an": {
+        "label": "Social housing target",
+        "unit": "homes per year"
+      },
+      "production-logements-cinq-ans": {
+        "label": "Proposed total housing output",
+        "unit": "homes over five years"
+      }
+    }
+  },
+  "roussel-fnaim-augmenter-aides-renovation": {
+    "from": "e64de971c6addf3a5db4fa5241e63885a8229f0cef953e8d523b866c06e6e320",
+    "edition": "FNAIM property industry conference, BFM Business, 8 December 2026",
+    "locators": [
+      "28:05–28:46. Scope of the funding and the announced €5 billion annual increase."
+    ],
+    "beneficiaries": "Homeowners who need to carry out renovation work.",
+    "timing": "The announced increase would apply each year.",
+    "metrics": {
+      "hausse-aides-renovation-annuelle": {
+        "label": "Announced annual increase in renovation aid",
+        "unit": "billion euros per year"
+      }
+    }
+  },
+  "roussel-fnaim-pole-public-bancaire-pret-taux-zero": {
+    "from": "876a1b332650a223f95786173f35516547f507ff52e33fa83f7691cd970b9a91",
+    "edition": "FNAIM property industry conference, BFM Business, 8 December 2026",
+    "locators": [
+      "31:55–32:20. Fabien Roussel proposes a public banking group to pay part of the interest."
+    ],
+    "beneficiaries": "Households seeking to buy or build a home.",
+    "financing": "A public banking group would cover part of the interest. The proposal gives no overall cost."
+  },
+  "tondelier-fnaim-consigner-loyers-passoires-thermiques": {
+    "from": "b4cd602488e5f062b3748e05b5df65abb6859776667e7465b43a503ed28df92f",
+    "edition": "FNAIM property industry conference, BFM Business, 8 December 2026",
+    "locators": [
+      "52:07–52:47. She proposes that a public body hold the rent where landlords can fund the work but fail to carry it out."
+    ],
+    "beneficiaries": "Poorly insulated rental homes whose landlords can pay for improvements but fail to carry them out.",
+    "financing": "A public body would hold the rent in escrow until it is used to pay for the work."
+  },
+  "lisnard-sante-exercice-supervise": {
+    "from": "556452c97f1da078ba7486648bc603ef35a22c7dc29341ea04d405775911fce4",
+    "edition": "Nouvelle Énergie’s 2027 programme",
+    "locators": [
+      "Part 3, training for healthcare professionals.",
+      "PDF p. 8, supervised practice and a wider range of placements."
+    ],
+    "metrics": {
+      "annee-supervision": {
+        "label": "Earliest year of study for eligibility",
+        "unit": "years"
+      }
+    }
+  },
+  "melenchon-sante-proximite-trente-minutes": {
+    "from": "65aca2064e220722a39e18ff9f5bbe1513d7b9f70d33b4de8f578ecfc25d63c4",
+    "edition": "2027 presidential campaign",
+    "locators": [
+      "Section on rebuilding healthcare facilities, passage on local access."
+    ],
+    "metrics": {
+      "proximite-soins": {
+        "label": "Maximum stated travel time",
+        "unit": "minutes"
+      }
+    }
+  },
+  "melenchon-sante-cannabis": {
+    "from": "9c5225432e13f23de46815efe3da9082de158e4b77d47c47a06b8276925d6b38",
+    "edition": "2027 presidential campaign",
+    "locators": ["Section on addiction and drugs, main proposal."],
+    "financing": "Cannabis tax revenue would fund efforts to prevent and address addiction."
+  },
+  "tondelier-sante-ordonnance-verte": {
+    "from": "f320d1a8b8d0897d11c2ed6fca6b006d75db365e62a9d02526f4065fceee644f",
+    "edition": "2027 presidential campaign",
+    "locators": [
+      "Pregnancy and environmental health, Ordonnance verte scheme, p. 40."
+    ],
+    "beneficiaries": "Parents and children during pregnancy and the first 1,000 days."
+  },
+  "tondelier-sante-post-partum": {
+    "from": "fd4f2df1fa989500ae1113414dd7e69a6112acecb3a71abc0ef798d729366665",
+    "edition": "2027 presidential campaign",
+    "locators": [
+      "PDF p. 41, passage on care, time and practical support after childbirth."
+    ],
+    "timing": "The first year after giving birth."
+  },
+  "ps-part-prevention-depenses-sante": {
+    "from": "e8ffcde9586c40a168a0705037c5795a52d09ec7ffad4faa48cea6b73674a910",
+    "edition": "Socialist Party programme for 2027",
+    "locators": [
+      "Chapter 6, section on making prevention a health policy priority."
+    ],
+    "metrics": {
+      "objectif-part-prevention": {
+        "label": "Target share of healthcare expenditure",
+        "unit": "%"
+      }
+    }
+  },
+  "villepin-prevention-depenses": {
+    "from": "02132cd47af20598ee21e9dddf65af758217aea0b4280f7e431696150ee00474",
+    "edition": "Réussir à nouveau, 2027 presidential programme",
+    "locators": ["Chapter 13, proposal 124."],
+    "timing": "Over the five-year presidential term.",
+    "metrics": {
+      "hausse-depenses-prevention": {
+        "label": "Increase in spending on prevention",
+        "unit": "%"
+      }
+    }
+  },
+  "equinoxe-tripler-structures-mobiles-soins": {
+    "from": "40992a82cd8f82d9d5af0c4f9dc569a5614871f9fe107d8f8ea2c57c1de973fe",
+    "edition": "Renouer, Équinoxe’s presidential programme",
+    "locators": [
+      "Renouer, PDF p. 48, passage on local consultations and mobile units."
+    ],
+    "metrics": {
+      "structures-mobiles-multiplicateur": {
+        "label": "Target number of mobile units",
+        "unit": "times the initial number"
+      }
+    }
+  },
+  "groupe-rn-effectifs-administratifs-hopitaux": {
+    "from": "3f5d7f5b6630d266f84eebaec066fd4f5ab68e5e49263ce012bf0e9536ebeb22",
+    "edition": "2027 parliamentary alternative budget, October 2026 dossier",
+    "locators": [
+      "National Rally group’s 2027 alternative budget, costing annex, PDF p. 11, line on administrative posts in public hospitals."
+    ],
+    "timing": "Over five years, at the announced rate of 2% a year.",
+    "metrics": {
+      "reduction-postes-administratifs": {
+        "label": "Target reduction over five years",
+        "unit": "%"
+      }
+    }
+  },
+  "branco-indemniser-les-victimes-des-pesticides": {
+    "from": "0957593b99e195886bf69345679eb4fadcd5f674144cd4b1b53568b5f2685bd3",
+    "edition": "La Voie, 2027 presidential programme",
+    "locators": [
+      "PDF p. 49, passage on compensating people harmed by pesticides."
+    ],
+    "beneficiaries": "People harmed by pesticides, starting with those affected by chlordecone."
+  },
+  "ps-proposer-aux-femmes-un-bilan-de-prevention-a-trois-ages-de-la-vie": {
+    "from": "ab55c3446bab6b17e604b957478b3efca514c647619849100955091486ef5275",
+    "edition": "Socialist Party programme adopted on 25 June 2026",
+    "locators": [
+      "Chapter 6 on health, proposals section, passage beginning Élaborer un plan spécifique de prévention, on a dedicated prevention plan."
+    ],
+    "timing": "Check-ups at ages 25, 45 and 65."
+  },
+  "ps-maintenir-temporairement-le-remboursement-apres-le-depart-du-medecin-traitant": {
+    "from": "9c7a57f379844991673e076794637698f337083a59b8242cc73300029b4fb6e3",
+    "edition": "Socialist Party programme adopted on 25 June 2026",
+    "locators": [
+      "Chapter 6 on health, proposals section, passage beginning Rembourser temporairement les soins de santé, on temporary reimbursement."
+    ],
+    "beneficiaries": "Patients whose regular doctor has left."
+  },
+  "ps-donner-un-statut-aux-patients-qui-accompagnent-dautres-malades": {
+    "from": "d454647e1d6977d78914d92195e310e1e53533a8ee7c1ac79304b782f7d1e3d0",
+    "edition": "Socialist Party programme adopted on 25 June 2026",
+    "locators": [
+      "Chapter 6 on health, proposals section, passage beginning Développer et généraliser le recours aux, on expanding patient peer support."
+    ],
+    "beneficiaries": "Current and former patients trained to provide peer support."
+  },
+  "ps-garantir-une-unite-de-soins-palliatifs-par-departement-ou-bassin-de-population": {
+    "from": "3eb7024c5a66374dd6696c20b9081e926c07756bb59e5a1f90e8bbacdb76e2d0",
+    "edition": "Socialist Party programme adopted on 25 June 2026",
+    "locators": [
+      "Chapter 6 on health, proposals section, passage beginning Garantir la présence d’au moins une, on availability of specialist units."
+    ],
+    "beneficiaries": "Patients who need care in a specialist palliative care unit."
+  },
+  "equinoxe-proposer-par-defaut-le-contrat-dengagement-de-service-public-aux-etudiants-en": {
+    "from": "8bec9e70e296a67a0d7cc731e092bdad310b4250b70d690089e10e282959e70e",
+    "edition": "Renouer, Équinoxe’s presidential programme",
+    "locators": [
+      "PDF p. 48, passage on offering medical students public service commitment contracts by default."
+    ],
+    "beneficiaries": "Medical students, who may accept, decline or leave the scheme."
+  },
+  "melenchon-creer-un-fonds-pour-les-victimes-du-chlordecone": {
+    "from": "33b1f0aa119a93287c2efb8bf535f2f5d36619bde3dd977d2f6ce6abd5b9f222",
+    "edition": "Health policy plan, 2027 presidential election",
+    "locators": [
+      "Section 3.2.6 on social and environmental determinants of health, passage on establishing a dedicated compensation fund."
+    ],
+    "beneficiaries": "People whose illness results from occupational or environmental exposure to chlordecone."
+  },
+  "melenchon-organiser-un-service-public-de-prevention-perinatale": {
+    "from": "3fad51a9a6d74621163bb8f8bd51f1380d650db5144a5107cba341a1b8ec408b",
+    "edition": "Health policy plan, 2027 presidential election",
+    "locators": [
+      "Section 3.2.9 on protecting health from birth and throughout school, passage on establishing a public service."
+    ],
+    "timing": "From planning a family until the child turns two."
+  },
+  "equinoxe-fixer-un-prix-minimal-de-50-centimes-pour-10-grammes-dalcool-pur": {
+    "from": "9e60fe3050a587cc078f23884d778a42e29d5aae61c203e3087af307a1fc9b1c",
+    "edition": "Renouer, Équinoxe’s presidential programme",
+    "locators": ["PDF p. 42, passage on the price of alcoholic drinks."],
+    "metrics": {
+      "prix-alcool-grammes": {
+        "label": "Minimum price per 10 grams of pure alcohol",
+        "unit": "euros"
+      }
+    }
+  },
+  "ecologistes-plafonner-les-depassements-des-specialistes-a-la-moitie-du-tarif-de-la-secur": {
+    "from": "afcbdb07aa0f6afa582d9ef85ce057df912a4fa6bba9c2bf2038b0d242e62381",
+    "edition": "The Greens’ 2027 programme",
+    "locators": [
+      "Chapter 29 on prevention and care pathways, measure 5, PDF p. 111."
+    ],
+    "metrics": {
+      "plafond-depassement": {
+        "label": "Maximum surcharge as a share of the reference fee",
+        "unit": "%"
+      }
+    }
+  },
+  "ecologistes-ouvrir-2-000-centres-de-sante-supplementaires-dici-2030": {
+    "from": "1bb33d9ca15d93e44558c25d9d8d2add7eee587785b1855e004951f0f9ced0a8",
+    "edition": "The Greens’ 2027 programme",
+    "locators": [
+      "Chapter 30 on access to quality care, measure 1, PDF p. 114."
+    ],
+    "metrics": {
+      "centres-sante": {
+        "label": "Additional health centres by 2030",
+        "unit": "centres"
+      }
+    }
+  },
+  "melenchon-relocaliser-en-cinq-ans-la-production-de-80-principes-actifs-de-medicaments": {
+    "from": "4222c9e1ed7a9e2193b9f4bd571c7ce75c19c8b0f1548a88f7fe148efeca0544",
+    "edition": "L’Avenir en commun, 2027 presidential election",
+    "locators": [
+      "Section on investment to redirect the economy, proposal 15 in the chapter."
+    ],
+    "metrics": {
+      "principes-actifs": {
+        "label": "Active pharmaceutical ingredients whose production would return to France within five years",
+        "unit": "active ingredients"
+      }
+    }
+  },
+  "lisnard-sante-prelevements-cabinets-sous-denses": {
+    "from": "b3ba9f13ce061b118f758ede862898e5772540806c4dd48d5f872b0c4021342f",
+    "edition": "Nouvelle Énergie’s health policy paper, 6 May 2026",
+    "locators": [
+      "PDF p. 8, relief for doctors in independent practice in underserved areas."
+    ],
+    "beneficiaries": "Doctors in independent practice in areas with too few doctors.",
+    "timing": "Reduced social contributions during the first five years."
+  },
+  "lisnard-sante-equipes-maladies-chroniques": {
+    "from": "2914d67b1c160431c6ff4d4444351c24732b4a14c03161f0b67381dccb18edb3",
+    "edition": "Nouvelle Énergie’s health policy paper, 6 May 2026",
+    "locators": [
+      "PDF p. 9, point on coordinated follow-up for chronic illness."
+    ],
+    "beneficiaries": "People with conditions including diabetes, cardiovascular disease or severe obesity."
+  },
+  "delmur-bilan-sante-deux-ans": {
+    "from": "fdba78f0c2115b25cd2770465fa9def73f12317aa6b8ada0c6b98a072e336db9",
+    "edition": "As de Cœur’s 2027 programme",
+    "locators": ["Health and well-being, p. 16."],
+    "metrics": {
+      "frequence": {
+        "label": "Time between check-ups",
+        "unit": "years"
+      }
+    }
+  },
+  "dlf-hopital-quarante-cinq-minutes": {
+    "from": "70c8a0bcefaf4158b4d06afb841cd274c67698a61c120e71c9415ef14e06491d",
+    "edition": "Debout la France’s 2027 programme, regional balance",
+    "locators": [
+      "Section on equality between rural and urban residents, point 18."
+    ],
+    "metrics": {
+      "trajet-maximal-hopital": {
+        "label": "Target maximum journey time by car",
+        "unit": "minutes"
+      }
+    }
+  },
+  "dlf-bourse-medecins-zones-sous-dotees": {
+    "from": "ed58eb0cfd77421ac01b389d8bb486978cb95d5a4582e6a0114784604f83e342",
+    "edition": "Debout la France’s 2027 programme, regional balance",
+    "locators": [
+      "Section on equality between rural and urban residents, point 20."
+    ],
+    "metrics": {
+      "duree-exercice-zone-sous-dotee": {
+        "label": "Length of the commitment to practise locally",
+        "unit": "years"
+      }
+    }
+  },
+  "mikolajczak-augmenter-de-100-euros-nets-par-mois-le-salaire-des-infirmiers-et-aides-soigna": {
+    "from": "4eed9d90be36950ae2ae8294c279025e2b5ee6e422e42d153799ad1112da53d4",
+    "edition": "2027 alternative budget presented by Équinoxe",
+    "locators": ["Investment section."],
+    "amounts": [
+      {
+        "label": "Announced pay increase",
+        "unit": "euros"
+      }
+    ]
+  },
+  "philippe-obligation-solidarite-medecins": {
+    "from": "1f86f2e7ab6b0532bdd30a4c9f12183f29809dc6448abe1a119d9ead97d27ea6",
+    "edition": "2027 presidential election",
+    "locators": [
+      "Question on the proposed duty for doctors to work in underserved areas."
+    ],
+    "metrics": {
+      "duree-minimale-solidarite-medecins": {
+        "label": "Minimum time each doctor would spend seeing patients or on call in an underserved area",
+        "unit": "week per year"
+      }
+    }
+  },
+  "philippe-former-medecins-assistants-infirmiers": {
+    "from": "6971e65fbc589d6d3ad214279101a279c1f8f2b66532ffdcca33a2dbaa65991c",
+    "edition": "2027 presidential election",
+    "locators": ["Question on how many doctors would be trained."],
+    "metrics": {
+      "medecins-formes-par-an": {
+        "label": "Training target for the five-year presidential term",
+        "unit": "doctors per year"
+      },
+      "assistants-medicaux-recrutes": {
+        "label": "Recruitment target",
+        "unit": "medical assistants"
+      },
+      "infirmiers-pratique-avancee-recrutes": {
+        "label": "Recruitment target",
+        "unit": "advanced practice nurses"
+      }
+    }
+  },
+  "philippot-s-opposer-obligation-vaccinale-grippe-soignants": {
+    "from": "fd5c86fa0fd99457bcc01be1b44dfb873182e63dcdfebf4ffc1cd3d128e2841d",
+    "edition": "Health programme presentation, 26 November 2026",
+    "locators": ["3:45–4:17. Opposition to new vaccination requirements."],
+    "beneficiaries": "Healthcare professionals."
+  },
+  "ncho-parcours-medecins-diplomes-hors-ue": {
+    "from": "aab8fa9c5f6bfbf45d0232580ec0e7b7c71b5264e9f01f079aec9b8649e95e38",
+    "edition": "Brigitte N’Cho’s 2027 presidential programme",
+    "locators": [
+      "Chapter III on health and areas with too few doctors.",
+      "Chapter XI on the first 100 days."
+    ],
+    "timing": "Third month in office."
+  },
+  "polony-handicap-depistage-remboursement-integral": {
+    "from": "272016f7baecfa5c48eddbefcc5abc55c93cc7aa5d93f3607c71738bbb6b9fc6",
+    "edition": "Natacha Polony’s disability plan, version 4",
+    "locators": ["P. 12, pledge 6, coverage of screening costs."],
+    "metrics": {
+      "prise-en-charge-bilan": {
+        "label": "Proposed share of screening costs covered",
+        "unit": "%"
+      }
+    }
+  },
+  "polony-psychiatrie-transition-jeunes-16-25-ans": {
+    "from": "aa7c4c882b81e5f87091a7b97eb5c5cd55c990204182dea5074329055884e7e2",
+    "edition": "Natacha Polony’s disability plan, version 4",
+    "locators": ["P. 13, pledge 7, coordinated transition."],
+    "beneficiaries": "Young people aged 16 to 25 receiving psychiatric care."
+  },
+  "polony-handicap-accelerer-livraison-fauteuils-equipements": {
+    "from": "cec803e3b80a2468730dbbfecd2e075cd237ff69e69cb7153d20f66371981264",
+    "edition": "Natacha Polony’s disability plan, version 4",
+    "locators": ["P. 14, pledge 8, consultation on waiting times."],
+    "timing": "Consultation would begin at the start of the five-year presidential term."
+  },
+  "attal-unicancer-vaccination-hpv-obligatoire": {
+    "from": "256abc8f2c2ab497d50cca3d462105b3c996bab3dfc0947c23ac68eca3b72947",
+    "edition": "Address to Unicancer, 24 November 2026",
+    "locators": [
+      "Section on making HPV vaccination compulsory, paragraph on the ages and groups covered."
+    ],
+    "beneficiaries": "Girls and boys aged 11 to 14."
+  },
+  "attal-unicancer-financer-fonds-prevention-par-taxes": {
+    "from": "71627d846bc02f2ebe74f29caad74136bfeabc7cc9569171db7b6adfd9d8e7b4",
+    "edition": "Address to Unicancer, 24 November 2026",
+    "locators": [
+      "Section on making HPV vaccination compulsory, final paragraph, on the fund."
+    ],
+    "timing": "Funding would be guaranteed for five years.",
+    "financing": "The fund would receive 10% of tobacco and alcohol tax revenue.",
+    "metrics": {
+      "part-recettes-taxes": {
+        "label": "Share of tobacco and alcohol tax revenue allocated to the fund",
+        "unit": "%"
+      }
+    }
+  },
+  "attal-unicancer-depistage-poumon-scanner-faible-dose": {
+    "from": "8ac630be1d2ec53fd1771d4d3e0bd5d4c0026c1f6aa4eda57fd93b945a946612",
+    "edition": "Address to Unicancer, 24 November 2026",
+    "locators": [
+      "Section on reaching people sooner to offer screening, final paragraph, second proposal."
+    ],
+    "timing": "By 2030."
+  },
+  "attal-unicancer-guichet-unique-essais-cliniques": {
+    "from": "5d4263648923b029c03f2fb325a511cd9b1a4957122bf7d4d6e713987eefd7a2",
+    "edition": "Address to Unicancer, 24 November 2026",
+    "locators": [
+      "Section on speeding up access to innovative treatments, paragraph on enrolling the first patient."
+    ],
+    "metrics": {
+      "delai-cible-inclusion": {
+        "label": "Target time to enrol the first patient",
+        "unit": "days"
+      }
+    }
+  },
+  "attal-unicancer-donnees-sante-chercheurs-trente-jours": {
+    "from": "fce471973276e2716d6f4cb4bc28a2c9f2a81e7af13e95398c7a90516357c496",
+    "edition": "Address to Unicancer, 24 November 2026",
+    "locators": [
+      "Section on using AI to support patients and health professionals, final paragraph, on access for researchers."
+    ],
+    "metrics": {
+      "delai-acces-donnees": {
+        "label": "Announced time for researchers to gain access to health data",
+        "unit": "days"
+      }
+    }
+  },
+  "polony-projet-garantir-equipe-traitante-six-mois": {
+    "from": "1e1f1be04dd475088498111177b7391bcb329cfdfccc112e83a681f4684fabb1",
+    "edition": "2027 campaign, presentation of remarks made on 23 November 2026",
+    "locators": [
+      "Section on finding a doctor or care team within six months, video at 1:52."
+    ],
+    "timing": "Within six months for the most vulnerable patients."
+  },
+  "polony-encadrer-publicite-alimentaire-mineurs-outre-mer": {
+    "from": "22f285894a5343f0bc0954b6f69c45ca97462652f94c95d50bef1549e6f5edff",
+    "edition": "Overseas territories programme, version 9, 29 November 2026",
+    "locators": [
+      "Section on food self-sufficiency, passage on the overseas public health law."
+    ],
+    "beneficiaries": "Children in the overseas territories and the brands and restaurant chains running the ads or promotions."
   }
 }

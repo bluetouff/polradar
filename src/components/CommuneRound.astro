@@ -1,5 +1,7 @@
 ---
 import { formatDate } from '../lib/data';
+import { englishDate } from '../lib/english';
+import { communeLabels } from '../lib/commune-labels';
 import {
   describeBallot,
   integerLabel,
@@ -10,10 +12,13 @@ interface Props {
   counts: number[];
   round: { date: string; candidates: string[]; national: number[] };
   index: number;
+  language?: 'fr' | 'en';
 }
-const { counts, round, index } = Astro.props;
-const title = index === 0 ? 'Premier tour' : 'Second tour';
-const panel = describeBallot(counts, round.candidates);
+const { counts, round, index, language = 'fr' } = Astro.props;
+const t = (fr: string, en: string) => (language === 'en' ? en : fr);
+const title =
+  index === 0 ? t('Premier tour', 'First round') : t('Second tour', 'Run-off');
+const panel = describeBallot(counts, round.candidates, language);
 const [nationalRegistered, nationalVoters] = round.national;
 const nationalWidth = percentWidth(nationalVoters, nationalRegistered);
 const sections = [panel.candidates.slice(0, 5), panel.candidates.slice(5)];
@@ -26,11 +31,13 @@ const sections = [panel.candidates.slice(0, 5), panel.candidates.slice(5)];
 >
   <header>
     <h3 id={`commune-tour-${index}`}>{title}</h3>
-    <time datetime={round.date}>{formatDate(round.date)}</time>
+    <time datetime={round.date}>
+      {(language === 'en' ? englishDate : formatDate)(round.date)}
+    </time>
   </header>
   <div class="commune-turnout">
     <div>
-      <span>Participation</span>
+      <span>{t('Participation', 'Turnout')}</span>
       <strong data-participation>{panel.participants}</strong>
     </div>
     <svg viewBox="-1 0 102 9" preserveAspectRatio="none" aria-hidden="true">
@@ -44,35 +51,42 @@ const sections = [panel.candidates.slice(0, 5), panel.candidates.slice(5)];
       <path d={`M${nationalWidth} 0v9`} class="commune-national-mark" />
     </svg>
     <span class="commune-national-label">
-      France entière · {percentLabel(nationalVoters, nationalRegistered)}
+      {t('France entière', 'Nationwide')} ·{' '}
+      {percentLabel(nationalVoters, nationalRegistered, language)}
     </span>
   </div>
   <dl class="commune-totals">
     {(
       [
-        ['registered', 'Inscrits'],
-        ['voters', 'Votants'],
-        ['abstained', 'Abstentions'],
-        ['expressed', 'Exprimés'],
-        ['blank', 'Blancs'],
-        ['invalid', 'Nuls'],
+        ['registered', t('Inscrits', 'Registered voters')],
+        ['voters', t('Votants', 'Voters')],
+        ['abstained', t('Abstentions', 'Abstentions')],
+        ['expressed', t('Exprimés', 'Valid votes')],
+        ['blank', t('Blancs', 'Blank ballots')],
+        ['invalid', t('Nuls', 'Invalid ballots')],
       ] as const
     ).map(([field, label]) => (
       <div>
         <dt>{label}</dt>
-        <dd data-total={field}>{integerLabel(panel[field])}</dd>
+        <dd data-total={field}>{integerLabel(panel[field], language)}</dd>
       </div>
     ))}
   </dl>
   <div data-expressed hidden={!panel.expressed} class="commune-counts">
-    <p class="commune-score-label">Part des suffrages exprimés</p>
+    <p class="commune-score-label">
+      {t('Part des suffrages exprimés', 'Share of valid votes')}
+    </p>
     {sections.map((section, group) => {
       if (!section.length) return null;
       const rows = (
         <ol
           class="commune-candidates"
           start={group === 0 ? 1 : 6}
-          aria-label={group === 0 ? 'Premiers résultats' : 'Autres résultats'}
+          aria-label={
+            group === 0
+              ? t('Premiers résultats', 'Leading candidates')
+              : t('Autres résultats', 'Other results')
+          }
         >
           {section.map((candidate) => (
             <li data-candidate-result>
@@ -94,7 +108,7 @@ const sections = [panel.candidates.slice(0, 5), panel.candidates.slice(5)];
                 />
               </svg>
               <span data-candidate-votes>
-                {integerLabel(candidate.count)} voix
+                {communeLabels[language].votes(candidate.count)}
               </span>
             </li>
           ))}
@@ -104,7 +118,9 @@ const sections = [panel.candidates.slice(0, 5), panel.candidates.slice(5)];
         rows
       ) : (
         <details class="commune-more">
-          <summary>Voir les 7 autres résultats</summary>
+          <summary>
+            {t('Voir les 7 autres résultats', 'Show the 7 other results')}
+          </summary>
           {rows}
         </details>
       );
@@ -115,6 +131,9 @@ const sections = [panel.candidates.slice(0, 5), panel.candidates.slice(5)];
     data-no-expressed
     hidden={Boolean(panel.expressed)}
   >
-    Aucun suffrage exprimé dans le résultat définitif de ce tour.
+    {t(
+      'Aucun suffrage exprimé dans le résultat définitif de ce tour.',
+      'The final result for this round records no valid votes.',
+    )}
   </p>
 </article>
