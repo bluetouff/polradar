@@ -179,15 +179,30 @@ test('la demande explicite conserve le lien versionné et le passage vérifiable
   const homeQuery = page.getByRole('searchbox', {
     name: 'Que voulez-vous comprendre ?',
   });
+  const homeAnswer = page.getByRole('button', {
+    name: 'Obtenir une réponse sourcée',
+  });
+  const transmissionNotice = 'Envoie la question au serveur de Polradar';
   const privacyNotice = page.getByText(
     'La recherche dans le catalogue reste dans votre navigateur.',
   );
   await expect(privacyNotice).toHaveCount(0);
   await expect(homeQuery).not.toHaveAttribute('aria-describedby');
+  for (const width of [1440, 320]) {
+    await page.setViewportSize({ width, height: 800 });
+    await expect(homeAnswer).toHaveAccessibleDescription(transmissionNotice);
+    await expect(homeAnswer.getByText(transmissionNotice)).toBeVisible();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+  }
   await homeQuery.fill(education);
+  expect(posted).toEqual([]);
   await page
-    .getByRole('button', { name: 'Obtenir une réponse sourcée' })
-    .click();
+    .getByRole('button', { name: 'Rechercher des documents' })
+    .press('Tab');
+  await expect(homeAnswer).toBeFocused();
+  await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/recherche\/$/);
   await expect(
     page.getByRole('searchbox', { name: 'Rechercher dans Polradar' }),
