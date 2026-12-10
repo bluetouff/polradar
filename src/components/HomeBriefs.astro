@@ -66,15 +66,14 @@ const categories: Record<CampaignBrief['event']['category'], string> = {
               </summary>
               {home ? (
                 <>
-                  <button
-                    class="home-brief-scope-toggle"
-                    type="button"
-                    aria-pressed="true"
-                    aria-controls={titleId + '-annonces'}
-                    hidden
-                  >
+                  <label class="home-brief-scope-toggle">
+                    <input
+                      type="checkbox"
+                      checked
+                      aria-controls={titleId + '-annonces'}
+                    />
                     Surligner les périmètres
-                  </button>
+                  </label>
                   <ul
                     id={titleId + '-annonces'}
                     class="home-brief-announcements"
@@ -120,20 +119,6 @@ const categories: Record<CampaignBrief['event']['category'], string> = {
     )}
   </div>
 </section>
-
-<script>
-  for (const button of document.querySelectorAll<HTMLButtonElement>(
-    '.home-brief-scope-toggle',
-  )) {
-    button.addEventListener('click', () => {
-      button.setAttribute(
-        'aria-pressed',
-        String(button.getAttribute('aria-pressed') !== 'true'),
-      );
-    });
-    button.hidden = false;
-  }
-</script>
 
 <style>
   .home-briefs {
@@ -251,6 +236,9 @@ const categories: Record<CampaignBrief['event']['category'], string> = {
     content: '−';
   }
   .home-brief-scope-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
     max-inline-size: 100%;
     min-block-size: 2rem;
     margin-block-end: 0.55rem;
@@ -263,7 +251,14 @@ const categories: Record<CampaignBrief['event']['category'], string> = {
     font-weight: 650;
     cursor: pointer;
   }
-  .home-brief-scope-toggle[aria-pressed='true'] {
+  .home-brief-scope-toggle input {
+    flex: none;
+    inline-size: 1rem;
+    block-size: 1rem;
+    margin: 0;
+    accent-color: var(--blue);
+  }
+  .home-brief-scope-toggle:has(:checked) {
     background: var(--light);
   }
   .home-brief-scope mark {
@@ -272,7 +267,7 @@ const categories: Record<CampaignBrief['event']['category'], string> = {
     background: transparent;
     color: inherit;
   }
-  .home-brief-scope-toggle[aria-pressed='true']
+  .home-brief-scope-toggle:has(:checked)
     + .home-brief-announcements
     .home-brief-scope
     mark {
