@@ -69,14 +69,21 @@ export const collections = {
             description: z.string().trim().min(1).max(180),
             annonces: z
               .array(
-                z.strictObject({
-                  auteur: z.string().trim().min(1).max(80),
-                  chiffre: z.string().trim().min(1).max(40),
-                  horizon: z.string().trim().min(1).max(40),
-                  perimetre: z.string().trim().min(1).max(180),
-                  sourceId: z.string(),
-                  libelleSource: z.string().trim().min(1).max(80),
-                }),
+                z
+                  .strictObject({
+                    auteur: z.string().trim().min(1).max(80),
+                    chiffre: z.string().trim().min(1).max(40),
+                    horizon: z.string().trim().min(1).max(40),
+                    perimetre: z.string().trim().min(1).max(180),
+                    precision: z.string().trim().min(1).max(180).optional(),
+                    sourceId: z.string(),
+                    libelleSource: z.string().trim().min(1).max(80),
+                  })
+                  .refine(
+                    ({ perimetre, precision = '' }) =>
+                      [perimetre, precision].join(' ').trimEnd().length <= 180,
+                    'Le périmètre et sa précision sont limités à 180 caractères',
+                  ),
               )
               .length(2),
           })

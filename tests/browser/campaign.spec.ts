@@ -298,6 +298,15 @@ test('la brève principale affiche ses sources dès le chargement sans JavaScrip
       await expect(housing.locator('summary')).toHaveText(
         'Comparer les annonces et les sources',
       );
+      await expect(housing.locator('.home-brief-scope-toggle')).toBeHidden();
+      await expect(housing.locator('.home-brief-scope mark')).toHaveText([
+        'Logements à produire.',
+        'Logements à mettre sur le marché,',
+      ]);
+      await expect(housing.locator('.home-brief-scope mark').first()).toHaveCSS(
+        'background-image',
+        /linear-gradient/,
+      );
       for (const id of [
         'roussel-campagne-fiche-logement-20261209',
         'bfm-business-fnaim-20261208-530s',
@@ -312,6 +321,43 @@ test('la brève principale affiche ses sources dès le chargement sans JavaScrip
     ).toBeLessThanOrEqual(320);
   } finally {
     await page.close();
+  }
+});
+
+test('le surlignage des périmètres se règle au clavier sur ordinateur et mobile', async ({
+  page,
+}) => {
+  const housing = page.locator('.home-briefs article').filter({
+    has: page.locator('a[href="/breves/fnaim-logement-8-decembre/"]'),
+  });
+  const button = housing.getByRole('button', {
+    name: 'Surligner les périmètres',
+  });
+  const mark = housing.locator('.home-brief-scope mark').first();
+
+  for (const width of [1440, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    test.skip(
+      (await housing.count()) === 0,
+      'La brève logement ne figure plus parmi les trois brèves de l’accueil.',
+    );
+    const details = housing.locator('details');
+    if ((await details.getAttribute('open')) === null)
+      await details.locator('summary').press('Enter');
+
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+    await expect(mark).toHaveCSS('background-image', /linear-gradient/);
+    await button.press('Space');
+    await expect(button).toBeFocused();
+    await expect(button).toHaveAttribute('aria-pressed', 'false');
+    await expect(mark).toHaveCSS('background-image', 'none');
+    await button.press('Enter');
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+    await expect(mark).toHaveCSS('background-image', /linear-gradient/);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
   }
 });
 
