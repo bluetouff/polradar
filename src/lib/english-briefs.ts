@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { getCollection } from 'astro:content';
 import copy from '../data/english-briefs.json';
+import { isBriefIllustrationAlt } from './brief-illustrations.mjs';
 import { campaignBriefs, type CampaignBrief } from './briefs';
 import { englishSource } from './english';
 
@@ -35,8 +36,24 @@ export async function englishBriefs() {
     if (!summary) return [];
     const copy = articles.get(article.id);
     const original = entry?.body?.trim();
+    const originalMilestones = entry?.data.reperes;
+    const from = digest(
+      JSON.stringify([
+        original,
+        originalMilestones?.map(({ periode, fait }) => [periode, fait]) ?? [],
+      ]),
+    );
     const body =
-      original && copy?.data.from === digest(original) ? copy : undefined;
+      original &&
+      copy?.body?.trim() &&
+      copy.data.from === from &&
+      copy.data.milestones?.length === originalMilestones?.length
+        ? copy
+        : undefined;
+    const alt = entry ? body?.data.alt : summaries.get(article.id)?.[3];
+    const translatedIllustration = isBriefIllustrationAlt(alt)
+      ? { src: illustration.src, alt }
+      : undefined;
     return [
       {
         ...summary,
@@ -45,10 +62,12 @@ export async function englishBriefs() {
         published: article.data.published,
         candidates: event.candidates,
         sources: event.sources.map((id) => ({ id, ...englishSource(id) })),
-        coverage: body ? 'full' : 'summary',
-        illustration: body
-          ? { src: illustration.src, alt: body.data.alt }
-          : undefined,
+        coverage:
+          body || (!entry && translatedIllustration) ? 'full' : 'summary',
+        illustration: translatedIllustration,
+        milestones: body?.data.milestones,
+        documentDate: entry ? undefined : event.date,
+        eventDate: event.eventDate,
         body,
       },
     ];

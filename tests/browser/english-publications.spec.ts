@@ -68,6 +68,60 @@ test.describe('English documentary publications', () => {
     ).toHaveAttribute('href', 'https://polradar.fr' + item.url);
   });
 
+  test('full briefs keep editorial notes and distinguish announcement dates', async ({
+    page,
+    request,
+  }) => {
+    const publication = await (
+      await request.get('/api/presentations-en.json')
+    ).json();
+    const estimate = publication.briefs.find(
+      ({ id }: { id: string }) =>
+        id === 'bnp-paribas-programmes-budget-retraites',
+    );
+    expect(estimate).toMatchObject({
+      coverage: 'full',
+      milestones: [
+        { period: 'Debt in 2032 · 124.5% of GDP' },
+        { period: 'Debt in 2032 · 126.5% of GDP' },
+      ],
+    });
+    await page.goto(estimate.url);
+    for (const { period, fact } of estimate.milestones) {
+      await expect(page.getByText(period, { exact: true })).toBeVisible();
+      await expect(page.getByText(fact, { exact: true })).toBeVisible();
+    }
+    await expect(
+      page.getByText(/Both debt ratios are model estimates/),
+    ).toBeVisible();
+
+    await page.goto('/breves/');
+    await expect(
+      page.locator('link[rel="alternate"][hreflang="en"]'),
+    ).toHaveAttribute('href', 'https://polradar.fr/en/briefs/');
+    const announcement = publication.briefs.find(
+      ({ id }: { id: string }) => id === 'veille-68d621ae05cf26a59faa',
+    );
+    expect(announcement).toMatchObject({
+      coverage: 'full',
+      published: '2026-12-03',
+      documentDate: '2026-12-03',
+      eventDate: '2026-12-17',
+    });
+    await page.goto(announcement.url);
+    await expect(page.locator('.en-brief-body time')).toHaveText([
+      '3 December 2026',
+      '17 December 2026',
+    ]);
+    await expect(
+      page.getByRole('img', { name: announcement.illustration.alt }),
+    ).toBeVisible();
+    await expect(page.locator('a[rel="license"]')).toHaveCount(0);
+    await expect(
+      page.getByRole('link', { name: 'Original brief (French)' }),
+    ).toHaveAttribute('href', announcement.originalUrl);
+  });
+
   test('programme timelines preserve the edition and can be downloaded', async ({
     page,
     request,
