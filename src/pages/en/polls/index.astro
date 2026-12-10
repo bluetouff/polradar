@@ -29,7 +29,7 @@ const observations = englishPollSurveys.reduce(
   description="Browse polling surveys and their scenarios, read the full tables and check the official notices and fieldwork."
   mainClass="radar en-shell"
 >
-  <header class="radar-intro">
+  <header class="radar-intro poll-register-intro">
     <h1>Polling surveys</h1>
     <p>
       {englishPollSurveys.length} surveys · {observations} published scenarios
@@ -70,6 +70,12 @@ const observations = englishPollSurveys.reduce(
 </Base>
 
 <style>
+  .poll-register-intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .poll-register-intro nav {
+    margin-block-start: 0.55rem;
+  }
   .en-survey-register {
     list-style: none;
     padding: 0;

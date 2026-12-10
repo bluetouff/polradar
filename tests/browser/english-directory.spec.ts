@@ -43,6 +43,14 @@ test.describe('English documentary directory without JavaScript', () => {
   }) => {
     const id = 'lassalle-hopital-40-minutes-2022';
     await page.goto('/en/coverage/');
+    const count = page.locator('.distribution li b').first();
+    expect(
+      await count.evaluate((element) => {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        return range.getClientRects().length;
+      }),
+    ).toBe(1);
     await page
       .getByRole('link', { name: 'Browse the 2022 policy archive' })
       .press('Enter');
@@ -80,6 +88,11 @@ test.describe('English documentary directory without JavaScript', () => {
     page,
   }) => {
     await page.goto('/en/polls/');
+    const heading = page.getByRole('heading', {
+      name: 'Polling surveys',
+      level: 1,
+    });
+    expect((await heading.boundingBox())?.width).toBeGreaterThan(220);
     const elabe = page.locator('main a[href="/en/polls/elabe-2026-08-26/"]');
     await elabe.press('Enter');
     await expect(page.getByRole('heading', { level: 1 })).toContainText(
