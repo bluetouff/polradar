@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { measureSchema } from '../src/lib/schema.mjs';
 
 const data = (file) =>
   JSON.parse(
@@ -8,6 +10,43 @@ const data = (file) =>
   );
 const translations = data('english-policy-translations.json');
 const measures = data('measures.json');
+
+test('English record details match the parsed source version', () => {
+  const details = data('english-policy-details.json');
+  const originals = new Map(measures.map((measure) => [measure.id, measure]));
+  const fingerprint = (values) =>
+    createHash('sha256').update(JSON.stringify(values)).digest('hex');
+  for (const [id, detail] of Object.entries(details)) {
+    const measure = measureSchema.parse(originals.get(id));
+    const refs = measure.sourceRefs;
+    const summary = fingerprint([
+      measure.revision,
+      measure.scope,
+      measure.title,
+      measure.description,
+      refs.map(({ sourceId, locator, fragment }) => [
+        sourceId,
+        locator,
+        fragment ?? '',
+      ]),
+    ]);
+    assert.equal(
+      detail.from,
+      fingerprint([
+        summary,
+        measure.edition,
+        measure.beneficiaries,
+        measure.timing,
+        measure.financing,
+        measure.metrics,
+        measure.amounts,
+        refs.map(({ fields }) => fields ?? []),
+      ]),
+      id,
+    );
+    assert.equal(detail.locators.length, refs.length, id);
+  }
+});
 
 test('birthright citizenship is translated in the context of nationality', () => {
   for (const measure of measures) {

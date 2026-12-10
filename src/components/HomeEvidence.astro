@@ -6,6 +6,12 @@ import law from '../data/digital-law.json';
 import { statements } from '../lib/economy-data';
 
 import ches from '../data/ches-france-2024.json';
+import { englishVoteCases } from '../lib/english-votes';
+import { englishEconomy } from '../lib/english-economy';
+import { englishProgrammeTracks } from '../lib/english-programme-evolution';
+import { englishPollSurveys } from '../lib/english-polls';
+const { language = 'fr' } = Astro.props as { language?: 'en' | 'fr' };
+const english = language === 'en';
 const tools = [
   {
     title: 'Échiquier politique',
@@ -50,12 +56,46 @@ const tools = [
     unit: 'cartes',
   },
 ];
+const entries = english
+  ? [
+      {
+        title: 'Proposals and past votes',
+        href: '/en/votes/',
+        icon: 'vote',
+        count: englishVoteCases.length,
+        unit: 'dossiers',
+      },
+      {
+        title: 'Economic indicators',
+        href: '/en/economy/',
+        icon: 'markets',
+        count: englishEconomy.length,
+        unit: 'Eurostat series',
+      },
+      {
+        title: 'Polling surveys',
+        href: '/en/polls/',
+        icon: 'sondages',
+        count: englishPollSurveys.length,
+        unit: 'surveys',
+      },
+      {
+        title: 'Programme changes',
+        href: '/en/evolution/programme/',
+        icon: 'historique',
+        count: englishProgrammeTracks.length,
+        unit: 'timelines',
+      },
+    ]
+  : tools;
 ---
 
 <section class="home-comparison-index" aria-labelledby="home-comparison-title">
-  <h2 id="home-comparison-title">Comparer et vérifier</h2>
+  <h2 id="home-comparison-title">
+    {english ? 'Compare and verify' : 'Comparer et vérifier'}
+  </h2>
   <div>
-    {tools.map((tool) => (
+    {entries.map((tool) => (
       <a href={tool.href}>
         {tool.href === '/echiquier/' ? (
           <svg

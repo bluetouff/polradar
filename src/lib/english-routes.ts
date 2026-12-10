@@ -1,3 +1,5 @@
+import economySeries from '../data/economy-series.json';
+import { englishVoteCases } from './english-votes';
 import {
   englishSimulatorPath,
   englishSimulators,
@@ -28,6 +30,13 @@ const pairs = [
   { fr: '/comparer/', en: '/en/compare/' },
   { fr: '/studio/', en: '/en/studio/' },
   { fr: '/radar/', en: '/en/radar/' },
+  { fr: '/sondages/', en: '/en/polls/' },
+  { fr: '/economie/', en: '/en/economy/' },
+  { fr: '/votes/', en: '/en/votes/' },
+  { fr: '/statistiques/', en: '/en/coverage/' },
+  { fr: '/mises-a-jour/', en: '/en/updates/' },
+  { fr: '/sources/', en: '/en/sources/' },
+  { fr: '/methode/', en: '/en/method/' },
   { fr: '/donnees/', en: '/en/data/' },
   { fr: frenchSimulatorPath, en: englishSimulatorPath },
   ...englishSimulators
@@ -38,6 +47,22 @@ const pairs = [
 export function languagePair(path: string) {
   const pair = pairs.find(({ fr, en }) => path === fr || path === en);
   if (pair) return pair;
+  const series = /^\/(?:economie|en\/economy)\/([a-z0-9-]+)\/$/.exec(path)?.[1];
+  if (series && economySeries.some(({ id }) => id === series)) {
+    return {
+      fr: '/economie/' + series + '/',
+      en: '/en/economy/' + series + '/',
+    };
+  }
+  const voteCase = /^\/(?:votes\/dossiers|en\/votes)\/([a-z0-9-]+)\/$/.exec(
+    path,
+  )?.[1];
+  if (voteCase && englishVoteCases.some(({ id }) => id === voteCase)) {
+    return {
+      fr: '/votes/dossiers/' + voteCase + '/',
+      en: '/en/votes/' + voteCase + '/',
+    };
+  }
   const candidate = /^\/(?:candidats|en\/candidates)\/([a-z0-9-]+)\/$/.exec(
     path,
   )?.[1];
