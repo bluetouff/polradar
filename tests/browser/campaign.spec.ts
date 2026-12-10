@@ -283,6 +283,20 @@ test('la brève principale affiche ses sources dès le chargement sans JavaScrip
     await summary.press('Enter');
     await expect(details).toHaveJSProperty('open', true);
     await page.keyboard.press('Tab');
+    const toggle = details.getByRole('checkbox', {
+      name: 'Surligner les périmètres',
+    });
+    if (await toggle.count()) {
+      const mark = details.locator('.home-brief-scope mark').first();
+      await expect(toggle).toBeFocused();
+      await expect(toggle).toBeChecked();
+      await page.keyboard.press('Space');
+      await expect(toggle).not.toBeChecked();
+      await expect(mark).toHaveCSS('background-image', 'none');
+      await page.keyboard.press('Space');
+      await expect(toggle).toBeChecked();
+      await page.keyboard.press('Tab');
+    }
     await expect(firstSource).toBeFocused();
 
     const secondarySummary = secondary.first().locator('summary');
@@ -298,7 +312,6 @@ test('la brève principale affiche ses sources dès le chargement sans JavaScrip
       await expect(housing.locator('summary')).toHaveText(
         'Comparer les annonces et les sources',
       );
-      await expect(housing.locator('.home-brief-scope-toggle')).toBeHidden();
       await expect(housing.locator('.home-brief-scope mark')).toHaveText([
         'Logements à produire.',
         'Logements à mettre sur le marché,',
@@ -330,7 +343,7 @@ test('le surlignage des périmètres se règle au clavier sur ordinateur et mobi
   const housing = page.locator('.home-briefs article').filter({
     has: page.locator('a[href="/breves/fnaim-logement-8-decembre/"]'),
   });
-  const button = housing.getByRole('button', {
+  const toggle = housing.getByRole('checkbox', {
     name: 'Surligner les périmètres',
   });
   const mark = housing.locator('.home-brief-scope mark').first();
@@ -346,14 +359,14 @@ test('le surlignage des périmètres se règle au clavier sur ordinateur et mobi
     if ((await details.getAttribute('open')) === null)
       await details.locator('summary').press('Enter');
 
-    await expect(button).toHaveAttribute('aria-pressed', 'true');
+    await expect(toggle).toBeChecked();
     await expect(mark).toHaveCSS('background-image', /linear-gradient/);
-    await button.press('Space');
-    await expect(button).toBeFocused();
-    await expect(button).toHaveAttribute('aria-pressed', 'false');
+    await toggle.press('Space');
+    await expect(toggle).toBeFocused();
+    await expect(toggle).not.toBeChecked();
     await expect(mark).toHaveCSS('background-image', 'none');
-    await button.press('Enter');
-    await expect(button).toHaveAttribute('aria-pressed', 'true');
+    await toggle.press('Space');
+    await expect(toggle).toBeChecked();
     await expect(mark).toHaveCSS('background-image', /linear-gradient/);
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
