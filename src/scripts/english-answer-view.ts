@@ -1,7 +1,7 @@
 import {
-  englishInheritance,
-  isInheritanceCalculatorQuery,
-} from '../lib/english-inheritance.mjs';
+  englishSimulators,
+  englishSimulatorForQuery,
+} from '../lib/english-simulators.mjs';
 import { isPublicSourceUrl } from '../lib/source-url.mjs';
 import { anchor, el } from './ui';
 
@@ -71,18 +71,14 @@ const generalLinks: Record<string, [string, string]> = {
   '/sondages/': ['Polling Radar', '/en/radar/'],
   '/methode/': ['Evidence method', '/en/method/'],
   '/donnees/': ['Open data and MCP', '/en/data/'],
-  [englishInheritance.originalUrl]: [
-    englishInheritance.title,
-    englishInheritance.url,
-  ],
 };
 
-function isInheritanceResult(entry: Record<string, unknown>) {
-  return (
-    entry.id === englishInheritance.id &&
-    entry.statut === 'simulateur' &&
-    (entry.url === englishInheritance.originalUrl ||
-      entry.url === canonical + englishInheritance.originalUrl)
+function simulatorForResult(entry: Record<string, unknown>) {
+  if (entry.statut !== 'simulateur') return undefined;
+  return englishSimulators.find(
+    ({ id, originalUrl }) =>
+      entry.id === id &&
+      (entry.url === originalUrl || entry.url === canonical + originalUrl),
   );
 }
 
@@ -156,9 +152,9 @@ export function evidenceCard(
       ? 'en-compare-extra en-stack'
       : 'en-panel en-stack en-answer-document',
   );
-  const calculator = isInheritanceResult(entry);
+  const calculator = simulatorForResult(entry);
   const translated = translations.get(lookupKey(entry));
-  const copy = calculator ? englishInheritance : translated;
+  const copy = calculator ?? translated;
   const tags = el('p', undefined, 'en-chips');
   const scope = calculator ? 'Calculator' : copyFor(scopes, entry.statut);
   if (scope) tags.append(el('span', scope, 'en-chip'));
@@ -337,14 +333,15 @@ export function renderEnglishAnswer(payload: unknown, question: string) {
     el('p', question, 'en-note'),
     el('p', text(presentation.guidance)),
   );
-  if (
-    isInheritanceCalculatorQuery(question) ||
-    hits.some(isInheritanceResult)
-  ) {
-    const link = anchor(
-      'Use the inheritance tax calculator',
-      englishInheritance.url,
-    );
+  const calculator =
+    englishSimulatorForQuery(question) ??
+    hits.map(simulatorForResult).find(Boolean);
+  if (calculator) {
+    const title =
+      calculator.id === 'outil-economie-simulateurs-successions'
+        ? 'Use the inheritance tax calculator'
+        : calculator.title;
+    const link = anchor(title, calculator.url);
     link.className = 'en-action';
     const area = el('div', undefined, 'en-evidence-actions');
     area.append(link);
@@ -395,8 +392,16 @@ export function renderEnglishAnswer(payload: unknown, question: string) {
   for (const item of [...rows(result.clarifications), ...rows(result.liens)]) {
     const link = safeAnswerLink(text(item.libelle), item.url);
     if (!link) continue;
+    const simulator =
+      !link.search &&
+      englishSimulators.find(
+        ({ originalUrl }) => originalUrl === link.pathname + link.hash,
+      );
     const translated = generalLinks[link.pathname];
-    if (translated && !link.hash && !link.search) {
+    if (simulator) {
+      link.textContent = simulator.title;
+      link.href = simulator.url;
+    } else if (translated && !link.hash && !link.search) {
       link.textContent = translated[0];
       link.href = translated[1];
     } else link.lang = 'fr';

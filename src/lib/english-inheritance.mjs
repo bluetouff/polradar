@@ -7,9 +7,3 @@ export const englishInheritance = {
   url: '/en/simulators/inheritance-tax/',
   question: 'fiscalite-transmission-patrimoine',
 };
-
-export function isInheritanceCalculatorQuery(question) {
-  return /^(?:(?:french|france['’]s) )?inheritance tax(?:es)?(?: calculator)?[?.!]?$/iu.test(
-    question.trim().replace(/\s+/gu, ' '),
-  );
-}

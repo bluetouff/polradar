@@ -1,0 +1,49 @@
+---
+import Base from '../../../layouts/Base.astro';
+import EverydayCoverage from '../../../components/EverydayCoverage.astro';
+import EverydayMissingPositions from '../../../components/EverydayMissingPositions.astro';
+import SalaryCalculator from '../../../components/SalaryCalculator.astro';
+import SimulatorProposals from '../../../components/SimulatorProposals.astro';
+import { everydayCoverageById } from '../../../lib/everyday-data';
+import {
+  englishSimulatorPath,
+  englishSimulatorTools,
+} from '../../../lib/english-simulators.mjs';
+import '../../../styles/english.css';
+
+const { presentation } = englishSimulatorTools.find(
+  ({ key }) => key === 'csg',
+)!;
+const coverage = everydayCoverageById.get('csg')!;
+---
+
+<Base
+  language="en"
+  title={presentation.title}
+  description={presentation.summary}
+  mainClass="en-shell"
+  frenchPath={presentation.originalUrl}
+>
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href={englishSimulatorPath}>Simulators</a>
+  </nav>
+  <header class="en-heading">
+    <h1>{presentation.title}</h1>
+    <p>{presentation.summary} CSG is France’s general social contribution.</p>
+    <a href="/en/simulators/csg-cuts/">Compare proposed cuts to payroll CSG</a>
+  </header>
+  <EverydayCoverage
+    {coverage}
+    language="en"
+    positionsHref="#related-proposals"
+    calculationHref="#calculer-csg"
+  />
+  <SalaryCalculator language="en" />
+  <SimulatorProposals
+    id="related-proposals"
+    heading="Proposals from candidates and parties"
+    positions={coverage.positions}
+    language="en"
+  />
+  <EverydayMissingPositions {coverage} language="en" />
+</Base>

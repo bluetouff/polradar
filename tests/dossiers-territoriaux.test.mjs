@@ -35,6 +35,9 @@ test('la paie distingue l’assiette, la CSG déductible et la part non déducti
 test('le salaire mensuel conserve les centimes et applique le plafond 2026 à la seule fraction concernée', () => {
   assert.equal(salaryCents('2 345,06'), 234506);
   assert.equal(salaryCents('0'), 0);
+  assert.equal(salaryCents('2,345.06', 'en'), 234506);
+  assert.equal(salaryCents('2,345', 'en'), 234500);
+  assert.equal(salaryCents('2,00', 'en'), null);
   for (const invalid of ['', '-1', '1e6', '2,345', '1 02', '7.00;1', '+-+-10'])
     assert.equal(salaryCents(invalid), null);
   assert.deepEqual(monthlyCsg2026(200000), csgExample(200000));

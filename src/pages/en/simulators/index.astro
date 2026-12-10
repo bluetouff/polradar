@@ -1,0 +1,95 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { everydayCoverageById } from '../../../lib/everyday-data';
+import { englishSimulatorGroups } from '../../../lib/english-simulators.mjs';
+import '../../../styles/english.css';
+---
+
+<Base
+  language="en"
+  title="French policy simulators"
+  description="Compare French rules and documented campaign proposals on pay, tax, bills and retirement."
+  mainClass="en-shell"
+>
+  <header class="en-heading">
+    <h1>French policy simulators</h1>
+    <p>
+      Compare the rules in force with documented proposals. The calculators show
+      their assumptions and link to the original sources.
+    </p>
+  </header>
+  <nav class="en-calculator-nav" aria-label="Simulator groups">
+    {englishSimulatorGroups.map(({ key, title }) => (
+      <a href={'#' + key}>{title}</a>
+    ))}
+  </nav>
+
+  <div class="en-columns">
+    {englishSimulatorGroups.map(({ key, title, tools }) => (
+      <section class="en-panel en-stack" aria-labelledby={key}>
+        <h2 id={key}>{title}</h2>
+        <ul class="en-list" role="list">
+          {tools.map(({ key, presentation }) => {
+            const coverage = everydayCoverageById.get(key);
+            return (
+              <li>
+                <a class="en-route calculator-route" href={presentation.url}>
+                  <span>
+                    <strong>{presentation.title}</strong>
+                    <small>{presentation.summary}</small>
+                    {coverage && (
+                      <small>
+                        {coverage.documented} of {coverage.total} tracked
+                        candidates with documented positions
+                      </small>
+                    )}
+                  </span>
+                  <span class="en-route-arrow" aria-hidden="true">
+                    →
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .en-calculator-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin-block: 0 1rem;
+  }
+  .en-calculator-nav a {
+    padding-block: 0.45rem;
+  }
+  .calculator-route {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 0.75rem;
+    padding: 0.7rem 0.25rem;
+    text-decoration: none;
+  }
+  .calculator-route strong,
+  .calculator-route small {
+    display: block;
+  }
+  .calculator-route small {
+    margin-block-start: 0.22rem;
+    line-height: 1.45;
+  }
+  .calculator-route small + small {
+    color: var(--muted);
+  }
+  .calculator-route:hover strong {
+    text-decoration: underline;
+  }
+  .en-list > li + li {
+    border-block-start: 1px solid var(--line);
+  }
+</style>

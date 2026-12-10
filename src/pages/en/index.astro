@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import { electionRounds, sourceById } from '../../lib/data';
 import { englishDate, englishCandidates } from '../../lib/english';
+import { englishSimulatorPath } from '../../lib/english-simulators.mjs';
 import '../../styles/english.css';
 
 const routes = [
@@ -31,6 +32,13 @@ const routes = [
     href: '/en/compare/',
     summary:
       'Put two candidates side by side on Europe, immigration, the budget and other issues.',
+  },
+  {
+    title: 'French policy simulators',
+    icon: 'fiscalite',
+    href: englishSimulatorPath,
+    summary:
+      'Check the rules and compare documented proposals on pay, tax, bills and pensions.',
   },
   {
     title: 'Campaign briefs',

@@ -1,0 +1,218 @@
+---
+import Base from '../../../layouts/Base.astro';
+import EverydayCoverage from '../../../components/EverydayCoverage.astro';
+import EverydayMissingPositions from '../../../components/EverydayMissingPositions.astro';
+import SimulatorProposals from '../../../components/SimulatorProposals.astro';
+import { everydayCoverageById } from '../../../lib/everyday-data';
+import { englishSimulatorPositions } from '../../../lib/english-simulator-positions';
+import {
+  englishSimulatorPath,
+  englishSimulatorTools,
+} from '../../../lib/english-simulators.mjs';
+import {
+  englishRetirementLaw as law,
+  statutoryAge,
+} from '../../../lib/retirement-law-english';
+import { dataset } from '../../../lib/data';
+import { englishDate } from '../../../lib/english';
+import { retirementComparison } from '../../../lib/retirement-comparison.mjs';
+import comparison from '../../../data/retirement-comparison.json';
+import '../../../styles/english.css';
+import '../../../styles/english-evidence.css';
+
+const { presentation } = englishSimulatorTools.find(
+  ({ key }) => key === 'retraite',
+)!;
+const coverage = everydayCoverageById.get('retraite')!;
+const sample = law.cohorts.at(-1)!;
+const programmes = retirementComparison(
+  comparison,
+  comparison.cohorts.at(-1),
+  dataset,
+).programmes;
+const notes: Record<string, string> = {
+  'melenchon-retraites-1-v2':
+    'Full-rate retirement at age 60 with 40 years of contributions. The programme would repeal the 2023 reform before moving to this target.',
+  'philippe-retraites-1-v3':
+    'The targets would be phased in over less than ten years. Early retirement would remain available for long careers and certain health conditions.',
+  'retailleau-retraites-1-v5':
+    'At age 63, the written programme illustrates a reduction of about 14%, based on about 7% per year before age 65. At age 65 the early retirement reduction ends, but the pension amount still reflects time contributed. Retirements in 2027 follow the current rules. In 2028, 2029 and 2030, the difference between the two calculations is capped in either direction at 3%, 6% and 12%, respectively. Full implementation is planned from 2031.',
+};
+const referenceTitles = [
+  'Social Security Code · Statutory age and qualifying periods',
+  'Social Security Code · Automatic full rate',
+  'Assurance retraite · Retirement age and qualifying periods',
+];
+---
+
+<Base
+  language="en"
+  title={presentation.title}
+  description={presentation.summary}
+  mainClass="en-shell"
+  frenchPath={presentation.originalUrl}
+>
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href={englishSimulatorPath}>Simulators</a>
+  </nav>
+  <header class="en-heading">
+    <h1>{presentation.title}</h1>
+    <p>{presentation.summary} This page covers the general pension scheme.</p>
+  </header>
+  <EverydayCoverage
+    {coverage}
+    language="en"
+    positionsHref="#related-proposals"
+    calculationHref="#cohort-title"
+  />
+  <section class="en-panel en-stack" aria-labelledby="cohort-title">
+    <h2 id="cohort-title" tabindex="-1">
+      Current rules by date of birth
+    </h2>
+    <p>
+      For pensions taking effect from {englishDate(law.effectiveFrom)}. The
+      automatic full rate removes the early retirement reduction. The amount may
+      still be prorated according to the qualifying period.
+    </p>
+    <form id="english-cohort-form" class="en-stack" hidden>
+      <div class="en-field">
+        <label for="english-cohort">Date of birth</label>
+        <select id="english-cohort">
+          {law.cohorts.map(({ id, label }) => (
+            <option value={id} selected={id === sample.id}>
+              {label}
+            </option>
+          ))}
+        </select>
+      </div>
+      <button class="button primary cohort-action" type="submit">
+        Show retirement rules
+      </button>
+    </form>
+    <p id="english-cohort-status" role="status" class="visually-hidden"></p>
+    <div class="en-law-scroll">
+      <table class="en-law-table">
+        <caption>General pension scheme</caption>
+        <thead>
+          <tr>
+            <th scope="col">Date of birth</th>
+            <th scope="col">Statutory age</th>
+            <th scope="col">Qualifying quarters for the full rate</th>
+            <th scope="col">Automatic full-rate age</th>
+          </tr>
+        </thead>
+        <tbody>
+          {law.cohorts.map((birth) => (
+            <tr data-birth-cohort={birth.id}>
+              <th scope="row">{birth.label}</th>
+              <td>{birth.age}</td>
+              <td>{birth.quarters}</td>
+              <td>{law.automaticAge}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <ul class="en-sources">
+      {law.sources.map(({ url, label }, index) => (
+        <li>
+          <a href={url} hreflang="fr">
+            {referenceTitles[index] ?? label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <section class="en-panel en-stack" aria-labelledby="campaign-targets">
+    <h2 id="campaign-targets">Three campaign proposals on retirement</h2>
+    <p>
+      These are the figures in the cited versions. Early retirement with a
+      reduction, the qualifying period and the age at which the full rate
+      applies automatically are shown separately.
+    </p>
+    <div class="en-law-scroll">
+      <table class="en-law-table">
+        <caption>Figures stated in each version</caption>
+        <thead>
+          <tr>
+            <th scope="col">Candidate</th>
+            <th scope="col">Retirement age</th>
+            <th scope="col">Contribution period</th>
+            <th scope="col">Automatic full-rate age</th>
+          </tr>
+        </thead>
+        <tbody>
+          {programmes.map(({ name, values, versionLink }) => (
+            <tr>
+              <th scope="row">
+                <a href={versionLink} hreflang="fr">
+                  {name}
+                </a>
+              </th>
+              <td>
+                {values[0] ? statutoryAge(values[0].value) : 'Unspecified'}
+              </td>
+              <td>
+                {values[1] ? values[1].value / 4 + ' years' : 'Unspecified'}
+              </td>
+              <td>
+                {values[2] ? statutoryAge(values[2].value) : 'Unspecified'}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <ul class="en-sources">
+      {programmes.map(({ name, versionId, source }) => (
+        <li>
+          <strong>{name}</strong> · {notes[versionId]}{' '}
+          <a href={source.url} hreflang="fr">
+            Original campaign document
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a href="/en/compare/retirement-age/">
+      Compare Le Pen and Attal’s retirement proposals
+    </a>
+  </section>
+  <SimulatorProposals
+    id="related-proposals"
+    heading="Proposals on retirement"
+    positions={englishSimulatorPositions('retraite', coverage)}
+    language="en"
+  />
+  <EverydayMissingPositions {coverage} language="en" />
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#english-cohort-form')!;
+  const field = document.querySelector<HTMLSelectElement>('#english-cohort')!;
+  const status = document.getElementById('english-cohort-status')!;
+  const rows = [
+    ...document.querySelectorAll<HTMLTableRowElement>('[data-birth-cohort]'),
+  ];
+  function updateCohort() {
+    for (const row of rows)
+      row.hidden = row.dataset.birthCohort !== field.value;
+    status.textContent =
+      rows.find((row) => !row.hidden)?.cells[0].textContent?.trim() ?? '';
+  }
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    updateCohort();
+  });
+  form.hidden = false;
+  updateCohort();
+</script>
+
+<style>
+  .en-law-scroll {
+    max-inline-size: 100%;
+    overflow-x: auto;
+  }
+  .cohort-action {
+    justify-self: start;
+  }
+</style>

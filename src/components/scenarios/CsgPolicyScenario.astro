@@ -1,0 +1,548 @@
+---
+import EverydayCoverage from '../EverydayCoverage.astro';
+import EverydayMissingPositions from '../EverydayMissingPositions.astro';
+import SimulatorProposals from '../SimulatorProposals.astro';
+import { everydayCoverageById } from '../../lib/everyday-data';
+import { englishSimulatorTools } from '../../lib/english-simulators.mjs';
+import EconomicScenario from '../EconomicScenario.astro';
+import Base from '../../layouts/Base.astro';
+import { euro, salaryExampleLimit, salaryPage } from '../../lib/csg-paie.mjs';
+import { scenarioDocument } from '../../lib/economic-scenarios';
+import {
+  csgPolicyExample,
+  csgPolicySources,
+  csgScenarioReference,
+  csgScenarioSalaries,
+} from '../../lib/csg-scenarios.mjs';
+
+const coverage = everydayCoverageById.get('csg')!;
+const initialGross = csgScenarioSalaries[0];
+const calculated = csgPolicyExample(initialGross);
+interface Props {
+  language?: 'fr' | 'en';
+}
+const { language = 'fr' } = Astro.props;
+const english = language === 'en';
+
+const { presentation } = englishSimulatorTools.find(
+  ({ key }) => key === 'baisses-csg',
+)!;
+const title = english ? presentation.title : 'La CSG sur le salaire';
+const description = english
+  ? presentation.summary
+  : 'Deux baisses de CSG sur un même salaire brut. Quel gain sur la paie et quel effet sur le revenu imposable ?';
+const money = (cents: number) => euro(cents, language);
+const attal = scenarioDocument(csgPolicySources.attal);
+const appel = scenarioDocument(csgPolicySources.appel);
+const glucksmann = scenarioDocument(csgPolicySources.glucksmann);
+const salaryProgram =
+  'https://attalpresident.fr/programme/mesures/droit-au-brut';
+const scenarios = [
+  {
+    key: 'attal',
+    title: english
+      ? 'Abolish employees’ CSG'
+      : 'Suppression de la CSG salariale',
+    status: english ? 'Campaign statement, 16 November 2026' : attal.status,
+    document: attal,
+  },
+  {
+    key: 'appel',
+    title: english
+      ? 'Two-tier reduction in CSG'
+      : 'Baisse progressive sur deux tranches',
+    status: english ? 'Party feasibility study, September 2026' : appel.status,
+    document: appel,
+  },
+] as const;
+---
+
+<Base {title} {description} {language} section="/economie/">
+  <EconomicScenario topic="csg" {title} {description} {language}>
+    <Fragment slot="reference">
+      <span>
+        {english
+          ? 'Monthly CSG under current rules'
+          : 'CSG mensuelle de référence'}
+      </span>
+      <strong class="scenario-number" id="csg-scenario-reference">
+        {money(calculated.reference.total)}
+      </strong>
+      <span>
+        {english
+          ? 'Private-sector employee · 2026 rates'
+          : 'Salarié du privé · barème 2026'}
+      </span>
+    </Fragment>
+
+    <EverydayCoverage
+      {coverage}
+      {language}
+      positionsHref="#propositions-csg"
+      calculationHref="#csg-scenario-choice"
+    />
+    <div class="scenario-columns">
+      <section class="scenario-controls" aria-labelledby="csg-scenario-choice">
+        <h2 id="csg-scenario-choice" tabindex="-1">
+          {english ? 'Choose a salary' : 'Votre scénario'}
+        </h2>
+        <div id="csg-scenario-picker" hidden>
+          <label for="csg-scenario-gross">
+            {english ? 'Gross monthly salary' : 'Salaire brut mensuel'}
+          </label>
+          <select id="csg-scenario-gross">
+            {csgScenarioSalaries.map((gross) => (
+              <option value={gross}>
+                {money(gross)}
+                {english ? ' gross' : ' bruts'}
+              </option>
+            ))}
+            <option value="custom">
+              {english ? 'Enter a different amount' : 'Autre montant'}
+            </option>
+          </select>
+          <div id="csg-custom" hidden>
+            <label for="csg-custom-gross">
+              {english
+                ? 'Your gross monthly salary (€)'
+                : 'Votre salaire brut mensuel'}
+            </label>
+            <input
+              id="csg-custom-gross"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              maxlength="24"
+              aria-describedby="csg-gross-help csg-gross-error"
+            />
+            <p id="csg-gross-help">
+              {english
+                ? `Enter an amount from €0 to ${money(salaryExampleLimit)}, for example 2,500.01.`
+                : `De 0 € à ${money(salaryExampleLimit)}. Exemple de saisie 2 500,01.`}
+            </p>
+            <p id="csg-gross-error" role="status" hidden></p>
+          </div>
+        </div>
+        <p>
+          {english
+            ? 'The estimate assumes twelve equal monthly payments and excludes bonuses and supplements. The calculator keeps your salary in this page until you close it.'
+            : 'Douze paies identiques, hors primes et compléments. Votre salaire reste dans cette page et disparaît quand vous la fermez.'}
+        </p>
+        <noscript>
+          <p>
+            {english
+              ? `The example uses a gross monthly salary of ${money(initialGross)}.`
+              : `Exemple affiché pour un salaire de ${money(initialGross)} bruts.`}
+          </p>
+        </noscript>
+      </section>
+
+      <section class="scenario-results" aria-labelledby="csg-scenario-results">
+        <h2 id="csg-scenario-results">
+          {english
+            ? 'Monthly gain before income tax'
+            : 'Gain mensuel avant impôt sur le revenu'}
+        </h2>
+        <p>
+          {english
+            ? 'Direct effect of a cut to the general social contribution (CSG) on the same gross salary.'
+            : 'Effet mécanique de la baisse de CSG, à salaire brut inchangé.'}
+        </p>
+        <div id="csg-scenario-rows">
+          {scenarios.map((scenario) => {
+            const relief = calculated[scenario.key];
+            return (
+              <article class="csg-result" data-csg={scenario.key}>
+                <div class="csg-result-header">
+                  <div>
+                    <h3>{scenario.document.author}</h3>
+                    <p>{scenario.title}</p>
+                  </div>
+                  <strong class="scenario-number" data-csg-gain>
+                    +{money(relief.total)}
+                  </strong>
+                </div>
+                <svg
+                  class="scenario-track csg-track"
+                  viewBox="0 0 50000 750"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <rect class="csg-track-base" width="50000" height="750" />
+                  <rect data-csg-bar width={relief.total} height="750" />
+                </svg>
+                <p class="csg-taxable">
+                  <strong data-csg-taxable>+{money(relief.deducted)}</strong>
+                  {english
+                    ? ' in monthly taxable income if deductibility rules stay the same.'
+                    : ' de revenu imposable par mois si les règles de déductibilité restent inchangées.'}
+                </p>
+                <p class="csg-source">
+                  {scenario.status} ·{' '}
+                  <a href={scenario.document.href}>
+                    {english
+                      ? `Record (French), version ${scenario.document.revision}`
+                      : `Fiche v${scenario.document.revision}`}
+                  </a>{' '}
+                  ·{' '}
+                  <a href={scenario.document.source.href} rel="noreferrer">
+                    {english ? 'Original source (French)' : 'Source originale'}
+                  </a>
+                </p>
+              </article>
+            );
+          })}
+        </div>
+        <div id="csg-scenario-axis" class="csg-axis" aria-hidden="true">
+          <span>{money(0)}</span>
+          <span data-axis-mid>{money(25000)}</span>
+          <span data-axis-max>{money(50000)}</span>
+        </div>
+        <p id="csg-scenario-announcement" class="sr-only" role="status"></p>
+      </section>
+    </div>
+
+    <aside class="scenario-effect" aria-labelledby="csg-scenario-effect">
+      <h2 id="csg-scenario-effect">
+        {english
+          ? 'Why the gain after tax can differ'
+          : 'Pourquoi le gain après impôt peut varier'}
+      </h2>
+      <p>
+        {english
+          ? 'Part of the CSG is currently deductible. If the contribution falls and deductibility rules stay the same, the smaller deduction increases taxable income. An increase of €100 in taxable income can leave tax unchanged or push it up, depending on the household. This estimate excludes tax, benefits and the in-work benefit known as prime d’activité. Under the L’Appel au Peuple proposal, the gain stops rising once gross pay reaches €4,000. The party would smooth the calculation over a year when pay varies. This example uses twelve equal monthly payments.'
+          : 'Une partie de la CSG est aujourd’hui déductible. Si elle baisse, la déduction diminue et le revenu imposable augmente à règles inchangées. Une hausse de 100 € du revenu imposable peut laisser l’impôt inchangé ou l’augmenter selon la situation du foyer. Le calcul exclut l’impôt, les prestations et la prime d’activité. Pour L’Appel au Peuple, le gain sur la paie plafonne à 4 000 € bruts. Le parti prévoit un lissage annuel pour les paies variables. L’estimation porte ici sur douze paies identiques.'}
+      </p>
+    </aside>
+
+    <section class="scenario-detail" aria-labelledby="csg-scenario-finance">
+      <h2 id="csg-scenario-finance">
+        {english ? 'Cost and funding' : 'Comptes publics et financement'}
+      </h2>
+      <ul class="csg-budget">
+        <li class="scenario-figure">
+          <h3>Gabriel Attal</h3>
+          <p class="csg-budget-number">
+            {english
+              ? 'Cost of the CSG change alone is still unknown'
+              : 'Coût de la seule CSG à chiffrer'}
+          </p>
+          <p>
+            {english ? 'The ' : 'Le '}
+            <a href={salaryProgram} rel="noreferrer">
+              Droit au brut
+            </a>
+            {english
+              ? ' plan puts the combined benefit of several payroll cuts at €250 a month on take-home pay of €2,200. The 16 November statement puts the figure for the plan at up to €270.'
+              : ' annonce 250 € de plus par mois à 2 200 € nets pour un ensemble de baisses de prélèvements. Le compte rendu du 16 novembre annonce jusqu’à 270 € pour ce projet.'}
+          </p>
+          <p>
+            {english
+              ? 'The announced savings include unemployment insurance and daily benefits. The share assigned to offsetting the CSG cut alone is still unknown.'
+              : 'Les économies annoncées portent notamment sur l’assurance chômage et les indemnités journalières. Le montant dédié à la compensation de la seule CSG reste à établir.'}
+          </p>
+        </li>
+        <li class="scenario-figure">
+          <h3>L’Appel au Peuple</h3>
+          <p class="csg-budget-number">
+            <strong>
+              {english ? '€76.5 billion to €88 billion' : '76,5 à 88 Md€'}
+            </strong>
+            {english ? ' over five years' : ' sur cinq ans'}
+          </p>
+          <p>
+            <a href={appel.source.url + '#page=6'} rel="noreferrer">
+              {english
+                ? 'The party’s preliminary cost estimate'
+                : 'Coût provisoire estimé par le parti'}
+            </a>
+            {english
+              ? '. The tax base and net receipts of the proposed levy on certain imports are still unknown.'
+              : '. L’assiette et le rendement net de la contribution sur certains produits importés restent à établir.'}
+          </p>
+          <p>
+            {english
+              ? 'The party envisages phasing in the measure or using other revenue if the levy falls short.'
+              : 'Le document prévoit un déploiement progressif ou d’autres ressources si cette contribution est insuffisante.'}
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="scenario-detail" aria-labelledby="csg-scenario-other">
+      <h2 id="csg-scenario-other">
+        {english
+          ? 'Raphaël Glucksmann’s announcement'
+          : 'L’annonce de Raphaël Glucksmann'}
+      </h2>
+      <p>
+        {english
+          ? 'Glucksmann says the gain would be €100 a month on €2,000'
+          : 'Le candidat annonce 100 € par mois à 2 000 €'}
+        <strong>{english ? 'take-home pay' : 'nets'}</strong>
+        {english
+          ? ' and proposes to fund the cut by taxing large estates. His statement uses net pay. The two calculations above use gross pay. Comparing all three on the same gross salary would require the detailed CSG rates and the treatment of income tax and prime d’activité.'
+          : ' et propose de financer la baisse par la fiscalité des grandes successions. Ce repère reprend sa déclaration et porte sur un salaire net. Les deux calculs ci-dessus partent du brut. Pour établir une comparaison au même brut, il faut le barème de baisse de CSG et préciser le traitement de l’impôt et de la prime d’activité.'}
+      </p>
+      <p>
+        <a href={glucksmann.source.href} rel="noreferrer">
+          {english
+            ? 'Interview on 17 November 2026 (French)'
+            : 'Entretien du 17 novembre 2026'}
+        </a>
+        ·{' '}
+        <a href={glucksmann.href}>
+          {english
+            ? `Polradar record (French), version ${glucksmann.revision}`
+            : `Fiche Polradar v${glucksmann.revision}`}
+        </a>
+      </p>
+    </section>
+
+    <SimulatorProposals
+      id="propositions-csg"
+      {language}
+      heading={
+        english
+          ? 'Proposals on CSG and employee contributions'
+          : 'Propositions sur la CSG et les cotisations salariales'
+      }
+      positions={coverage.positions}
+    />
+    <EverydayMissingPositions {coverage} {language} />
+    <details class="scenario-detail">
+      <summary>
+        {english
+          ? 'Sources and calculation method'
+          : 'Sources et méthode du calcul'}
+      </summary>
+      <p>
+        {english ? 'For the salaries shown here, ' : 'Le '}
+        <a href={csgScenarioReference.url} rel="noreferrer">
+          {english
+            ? 'the 2026 Service Public rates'
+            : 'barème 2026 de Service Public'}
+        </a>
+        {english
+          ? ' apply to 98.25% of gross pay. The CSG combines a deductible rate of 6.8% and a non-deductible rate of 2.4%. The calculator rounds each component to the nearest cent.'
+          : ' fixe, aux salaires illustrés ici, l’assiette à 98,25 % du brut. La CSG se décompose en 6,8 points déductibles et 2,4 points non déductibles. Le calcul arrondit chaque composante au centime.'}
+      </p>
+      <p>
+        {english
+          ? `Abolition removes all CSG on this salary. L’Appel au Peuple would cut CSG by 50% on the portion of monthly gross pay up to €2,500 and by 25% on the portion between €2,500 and €4,000. The estimate rounds the weighted salary to the nearest cent before applying the two CSG rates. CRDS and other contributions stay the same in both cases. Above ${money(salaryExampleLimit)} a month the contribution base changes, so the estimate stops at that level.`
+          : `La suppression retire toute la CSG sur ce salaire. Pour L’Appel au Peuple, la baisse est de 50 % sur la fraction de brut jusqu’à 2 500 €, puis de 25 % sur la fraction entre 2 500 € et 4 000 €. Le calcul applique ces proportions aux deux composantes de CSG, après arrondi des tranches pondérées au centime. La CRDS et les autres cotisations sont inchangées dans les deux exemples. Au-delà de ${money(salaryExampleLimit)} par mois, l’assiette change et ce scénario s’arrête.`}
+      </p>
+    </details>
+    <p>
+      <a href={english ? '/en/questions/fiscalite-csg-salaires/' : salaryPage}>
+        {english
+          ? 'Read the dossier on payroll CSG'
+          : 'Comparer les propositions sur la CSG'}
+      </a>{' '}
+      ·{' '}
+      <a
+        href={
+          english
+            ? '/en/simulators/payroll-csg/'
+            : '/economie/simulateurs/#calculer-csg'
+        }
+      >
+        {english
+          ? 'Calculate CSG under current rules'
+          : 'Calculer la CSG actuelle pour un autre salaire'}
+      </a>
+    </p>
+  </EconomicScenario>
+</Base>
+
+<script>
+  import {
+    euro,
+    salaryCents,
+    salaryExampleLimit,
+  } from '../../lib/csg-paie.mjs';
+  import {
+    csgPolicyExample,
+    csgScenarioSalaries,
+  } from '../../lib/csg-scenarios.mjs';
+
+  const language = document.documentElement.lang === 'en' ? 'en' : 'fr';
+  const english = language === 'en';
+  const money = (cents: number) => euro(cents, language);
+  const picker = document.getElementById('csg-scenario-picker');
+  const gross = document.querySelector<HTMLSelectElement>(
+    '#csg-scenario-gross',
+  );
+  const reference = document.getElementById('csg-scenario-reference');
+  const status = document.getElementById('csg-scenario-announcement');
+  const custom = document.getElementById('csg-custom');
+  const input = document.querySelector<HTMLInputElement>('#csg-custom-gross');
+  const error = document.getElementById('csg-gross-error');
+  const results = document.getElementById('csg-scenario-rows');
+  const axis = document.getElementById('csg-scenario-axis');
+  const rows = [...document.querySelectorAll<HTMLElement>('[data-csg]')];
+
+  if (
+    picker &&
+    gross &&
+    reference &&
+    status &&
+    custom &&
+    input &&
+    error &&
+    results &&
+    axis
+  ) {
+    const render = () => {
+      const isCustom = gross.value === 'custom';
+      const salary = isCustom
+        ? salaryCents(input.value, language)
+        : Number(gross.value);
+      const valid =
+        salary !== null &&
+        salary <= salaryExampleLimit &&
+        (isCustom || csgScenarioSalaries.includes(salary));
+      results.hidden = !valid;
+      axis.hidden = !valid;
+      error.hidden = valid;
+      if (!valid) {
+        reference.textContent = '—';
+        status.textContent = '';
+        if (salary !== null) {
+          error.textContent = english
+            ? `The estimate covers gross pay up to ${money(salaryExampleLimit)} a month.`
+            : 'Ce scénario s’arrête à ' +
+              money(salaryExampleLimit) +
+              ' bruts mensuels.';
+        } else if (input.value.trim()) {
+          error.textContent = english
+            ? 'Enter a non-negative amount with up to two decimal places.'
+            : 'Saisissez un montant positif ou nul, avec deux décimales au plus.';
+        } else {
+          error.textContent = english
+            ? 'Enter your gross monthly salary to see the results.'
+            : 'Saisissez votre salaire brut mensuel pour afficher les résultats.';
+        }
+        if (input.value.trim()) input.setAttribute('aria-invalid', 'true');
+        else input.removeAttribute('aria-invalid');
+        return;
+      }
+      error.textContent = '';
+      input.removeAttribute('aria-invalid');
+      const result = csgPolicyExample(salary);
+      const scale = Math.max(
+        50_000,
+        Math.ceil(result.attal.total / 50_000) * 50_000,
+      );
+      axis.querySelector('[data-axis-mid]')!.textContent = money(scale / 2);
+      axis.querySelector('[data-axis-max]')!.textContent = money(scale);
+      reference.textContent = money(result.reference.total);
+      for (const row of rows) {
+        const values =
+          row.dataset.csg === 'attal' ? result.attal : result.appel;
+        const gain = row.querySelector('[data-csg-gain]');
+        const taxable = row.querySelector('[data-csg-taxable]');
+        const bar = row.querySelector('[data-csg-bar]');
+        if (gain) gain.textContent = '+' + money(values.total);
+        if (taxable) taxable.textContent = '+' + money(values.deducted);
+        row
+          .querySelector('svg')
+          ?.setAttribute('viewBox', '0 0 ' + scale + ' 750');
+        row
+          .querySelector('.csg-track-base')
+          ?.setAttribute('width', String(scale));
+        bar?.setAttribute('width', String(values.total));
+      }
+      status.textContent = english
+        ? `On gross pay of ${money(salary)}, the gain before income tax is ${money(result.attal.total)} under Gabriel Attal’s proposal and ${money(result.appel.total)} under the L’Appel au Peuple proposal.`
+        : 'Pour ' +
+          money(salary) +
+          ' bruts. Gain avant impôt. Gabriel Attal ' +
+          money(result.attal.total) +
+          '. L’Appel au Peuple ' +
+          money(result.appel.total) +
+          '.';
+    };
+    gross.addEventListener('change', () => {
+      custom.hidden = gross.value !== 'custom';
+      render();
+    });
+    input.addEventListener('input', render);
+    custom.hidden = gross.value !== 'custom';
+    render();
+    picker.hidden = false;
+  }
+</script>
+
+<style>
+  .csg-result {
+    padding-block: 0.75rem;
+    border-block-start: 1px solid var(--line);
+  }
+  .csg-result-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .csg-result h3,
+  .csg-result p {
+    margin: 0;
+  }
+  .csg-result .scenario-number {
+    font-size: clamp(1.15rem, 3vw, 1.5rem);
+    white-space: nowrap;
+  }
+  .csg-track {
+    display: block;
+    width: 100%;
+    height: 0.64rem;
+    margin-block: 0.5rem;
+    border-radius: 0.2rem;
+    overflow: hidden;
+  }
+  .csg-track-base {
+    fill: currentColor;
+    opacity: 0.12;
+  }
+  .csg-taxable,
+  .csg-source,
+  .csg-axis {
+    font-size: 0.9rem;
+  }
+  .csg-axis[hidden] {
+    display: none;
+  }
+  #csg-custom {
+    margin-block-start: 1rem;
+  }
+  #csg-gross-error {
+    font-weight: 650;
+  }
+  .csg-source {
+    color: var(--muted);
+  }
+  .csg-axis {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    color: var(--muted);
+  }
+  .csg-budget {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 0.8rem;
+    padding: 0;
+    list-style: none;
+  }
+  .csg-budget p {
+    margin: 0.55rem 0 0;
+  }
+  .csg-budget-number {
+    color: var(--scenario-teal);
+    font-weight: 720;
+    font-size: clamp(1.05rem, 2.5vw, 1.4rem);
+  }
+</style>

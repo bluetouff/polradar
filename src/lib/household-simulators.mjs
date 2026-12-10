@@ -756,13 +756,6 @@ export function evaluateHousehold(id, input, language = 'fr') {
   return { amounts: [reference, ...alternatives] };
 }
 
-const englishEuro = new Intl.NumberFormat('en-GB', {
-  style: 'currency',
-  currency: 'EUR',
-  minimumFractionDigits: 0,
-  maximumFractionDigits: 2,
-});
-
 export function householdValue(value, unit, language = 'fr') {
   const english = language === 'en';
   if (value === null)
@@ -773,7 +766,7 @@ export function householdValue(value, unit, language = 'fr') {
   }
   if (unit === 'heures')
     return value.toLocaleString(english ? 'en-GB' : 'fr-FR') + ' h';
-  return english ? englishEuro.format(value / 100) : euro(value);
+  return euro(value, language);
 }
 
 export function householdDelta(value, reference, unit, language = 'fr') {

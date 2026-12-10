@@ -3,23 +3,47 @@ import {
   economicScenarios,
   economicScenariosPath,
 } from '../lib/economic-scenarios';
+import {
+  englishSimulatorPath,
+  englishSimulatorTools,
+} from '../lib/english-simulators.mjs';
 import '../styles/economic-scenarios.css';
 
 interface Props {
+  language?: 'fr' | 'en';
   topic?: (typeof economicScenarios)[number]['id'];
   title: string;
   description: string;
 }
 
-const { topic, title, description } = Astro.props;
+const { topic, title, description, language = 'fr' } = Astro.props;
+const english = language === 'en';
+const englishTabs = [
+  ['dette', 'dette', 'Public debt'],
+  ['impot-revenu', 'impot-revenu', 'Income tax indexation'],
+  ['solde-public', 'budget', 'Public finances'],
+  ['electricite', 'electricite', 'Electricity'],
+  ['csg', 'baisses-csg', 'CSG cuts'],
+  ['retraites', 'retraite', 'Retirement'],
+].map(([id, key, label]) => ({
+  id,
+  label,
+  href: englishSimulatorTools.find((tool) => tool.key === key)!.presentation
+    .url,
+}));
+const tabs = english ? englishTabs : economicScenarios;
+const directoryTitle = english ? 'Simulators' : 'Scénarios économiques';
 const reference = Astro.slots.has('reference');
 ---
 
 <div class="economic-scenario">
   <header class="scenario-head">
     {topic && (
-      <a class="scenario-parent" href={economicScenariosPath}>
-        Scénarios économiques
+      <a
+        class="scenario-parent"
+        href={english ? englishSimulatorPath : economicScenariosPath}
+      >
+        {directoryTitle}
       </a>
     )}
     <div
@@ -40,8 +64,11 @@ const reference = Astro.slots.has('reference');
     </div>
   </header>
   {topic && (
-    <nav class="scenario-navigation" aria-label="Scénarios économiques">
-      {economicScenarios.map((scenario) =>
+    <nav
+      class="scenario-navigation"
+      aria-label={english ? 'Economic scenarios' : directoryTitle}
+    >
+      {tabs.map((scenario) =>
         scenario.id === topic ? (
           <span aria-current="page">{scenario.label}</span>
         ) : (

@@ -62,6 +62,24 @@ const readerEntries = [
     'Calculer l’effet de variations des recettes et dépenses sur le solde public. Comptes de l’Insee et montants des programmes.',
   ],
   [
+    'simulateur',
+    '/economie/scenarios/dette/',
+    'Trajectoires de dette publique',
+    'Comparer sur dix ans le ratio dette sur PIB selon la croissance nominale, le coût moyen des intérêts et le solde primaire. Public debt scenarios, debt trajectory, debt to GDP.',
+  ],
+  [
+    'simulateur',
+    '/economie/scenarios/impot-revenu/',
+    'Impôt sur le revenu et indexation du barème',
+    'Comparer le barème voté, le gel des seuils et une indexation de 2 % à revenu imposable identique. Income tax indexation, tax bracket freeze.',
+  ],
+  [
+    'simulateur',
+    '/economie/scenarios/csg/',
+    'Comparer les baisses de CSG sur les salaires',
+    'Mesurer le gain sur la paie et le revenu imposable pour deux mesures à salaire brut identique. CSG cuts, compare CSG, payroll contribution cuts.',
+  ],
+  [
     'repere',
     '/debats/',
     'Débats et entretiens',

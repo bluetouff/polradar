@@ -1,0 +1,588 @@
+---
+import EconomicScenario from '../EconomicScenario.astro';
+import Base from '../../layouts/Base.astro';
+import { budget, formatDate, sourceById } from '../../lib/data';
+import { englishDate } from '../../lib/english';
+import { englishSimulatorTools } from '../../lib/english-simulators.mjs';
+import {
+  compareDebt,
+  debtCases,
+  debtChart,
+  debtHorizon,
+  initialDebtAssumptions,
+} from '../../lib/debt-scenario.mjs';
+
+interface Props {
+  language?: 'fr' | 'en';
+}
+const { language = 'fr' } = Astro.props;
+const english = language === 'en';
+
+const { presentation } = englishSimulatorTools.find(
+  ({ key }) => key === 'dette',
+)!;
+const title = english ? presentation.title : 'Trajectoires de dette publique';
+const description = english
+  ? presentation.summary
+  : 'Comparez dix ans de dette publique en faisant varier la croissance nominale, le coût moyen des intérêts et le solde primaire.';
+const insee = sourceById(budget.sourceId).url;
+const budgetStatus = {
+  provisional: english ? 'provisional' : 'provisoire',
+  'semi-definitive': english ? 'semi-final' : 'semi-définitive',
+  definitive: english ? 'final' : 'définitive',
+}[budget.status];
+const commission =
+  'https://economy-finance.ec.europa.eu/document/download/39b3b61d-42c1-46d7-8088-0aad82e8731e_en?filename=ip332_en.pdf#page=261';
+const openingDebt = budget.values.debt;
+const endYear = budget.year + debtHorizon;
+const { trajectories, stabilizingBalance } = compareDebt(
+  openingDebt,
+  initialDebtAssumptions,
+);
+const chart = debtChart(trajectories);
+const number = new Intl.NumberFormat(english ? 'en-GB' : 'fr-FR', {
+  maximumFractionDigits: 1,
+});
+const signed = new Intl.NumberFormat(english ? 'en-GB' : 'fr-FR', {
+  maximumFractionDigits: 1,
+  signDisplay: 'exceptZero',
+});
+const controls = [
+  {
+    key: 'growth',
+    label: english ? 'Nominal GDP growth' : 'Croissance nominale du PIB',
+    unit: '%',
+    min: 0,
+    max: 6,
+  },
+  {
+    key: 'interest',
+    label: english
+      ? 'Average interest rate on debt'
+      : 'Taux d’intérêt moyen de la dette',
+    unit: '%',
+    min: 0,
+    max: 6,
+  },
+  {
+    key: 'primaryBalance',
+    label: english ? 'Primary balance' : 'Solde primaire',
+    unit: english ? 'points of GDP' : 'pts de PIB',
+    min: -6,
+    max: 3,
+  },
+] as const;
+const columns = english
+  ? [
+      'Selected assumptions',
+      'Growth −1 pt',
+      'Interest +1 pt',
+      'Primary balance +1 pt',
+    ]
+  : ['Retenues', 'Croissance −1 pt', 'Taux +1 pt', 'Solde +1 pt'];
+const legendLabels = [
+  'Selected assumptions',
+  'Nominal growth −1 pt',
+  'Average interest rate +1 pt',
+  'Primary balance +1 pt',
+];
+---
+
+<Base {title} {description} {language} section="/economie/">
+  <EconomicScenario topic="dette" {title} {description} {language}>
+    <Fragment slot="reference">
+      <span>
+        {english ? 'Public debt at the end of' : 'Dette publique fin'}{' '}
+        {budget.year}
+      </span>
+      <strong class="scenario-number">
+        {number.format(openingDebt) + (english ? '% of GDP' : ' % du PIB')}
+      </strong>
+      <span>
+        {english
+          ? 'France · Maastricht gross debt · Insee'
+          : 'France · Dette brute au sens de Maastricht · Insee'}
+      </span>
+    </Fragment>
+
+    <div class="debt-layout">
+      <form
+        class="scenario-controls debt-controls"
+        id="debt-controls"
+        data-debt={openingDebt}
+        hidden
+      >
+        <h2>{english ? 'Annual assumptions' : 'Hypothèses annuelles'}</h2>
+        {controls.map(({ key, label, unit, min, max }) => (
+          <label>
+            {label}
+            <select name={key}>
+              {Array.from({ length: 1 + (max - min) * 2 }, (_, index) => {
+                const value = min + index / 2;
+                return (
+                  <option
+                    value={value}
+                    selected={value === initialDebtAssumptions[key]}
+                  >
+                    {(key === 'primaryBalance' ? signed : number).format(
+                      value,
+                    ) +
+                      (english && unit === '%' ? '' : ' ') +
+                      unit}
+                  </option>
+                );
+              })}
+            </select>
+          </label>
+        ))}
+        <p>
+          {english
+            ? 'A negative primary balance means a deficit before interest.'
+            : 'Un solde primaire négatif représente un déficit avant intérêts.'}
+        </p>
+        <button class="button primary" type="submit">
+          {english ? 'Update the debt scenarios' : 'Recalculer'}
+        </button>
+      </form>
+
+      <section
+        class="scenario-results debt-results"
+        aria-labelledby="debt-title"
+      >
+        <h2 id="debt-title">
+          {english
+            ? 'Public debt as a share of GDP'
+            : 'Dette publique en % du PIB'}
+        </h2>
+        <p class="debt-caption">
+          {english ? 'Nominal growth of ' : 'Croissance nominale de '}
+          <strong data-assumption="growth">
+            {number.format(initialDebtAssumptions.growth)}
+          </strong>{' '}
+          {english ? '% and an average interest rate of ' : '%, taux moyen de '}
+          <strong data-assumption="interest">
+            {number.format(initialDebtAssumptions.interest)}
+          </strong>{' '}
+          {english
+            ? '%, with a primary balance of '
+            : '% et solde primaire de '}
+          <strong data-assumption="primaryBalance">
+            {signed.format(initialDebtAssumptions.primaryBalance)}
+          </strong>{' '}
+          {english
+            ? 'points of GDP. The illustration holds these assumptions constant for ten years.'
+            : 'points de PIB. Ces hypothèses illustratives restent constantes sur dix ans.'}
+        </p>
+        <div class="debt-summary">
+          <p>
+            <span>
+              {english ? 'Simulated ratio at the end of' : 'Ratio simulé fin'}{' '}
+              {endYear}
+            </span>
+            <strong class="scenario-number">
+              <span data-end-ratio>
+                {number.format(trajectories[0][debtHorizon])}
+              </span>{' '}
+              {english ? '% of GDP' : '% du PIB'}
+            </strong>
+          </p>
+          <p>
+            <span>
+              {english
+                ? 'Primary balance that would stabilise the starting ratio'
+                : 'Solde primaire qui stabiliserait le ratio de départ'}
+            </span>
+            <strong class="scenario-number">
+              <span data-stabilizing>{signed.format(stabilizingBalance)}</span>{' '}
+              {english ? 'points of GDP' : 'pt de PIB'}
+            </strong>
+          </p>
+        </div>
+        <svg
+          class="debt-chart"
+          viewBox="0 0 640 244"
+          aria-hidden="true"
+          focusable="false"
+        >
+          {chart.ticks.map((tick, index) => {
+            const y = 22 + index * 92;
+            return (
+              <g>
+                <line x1="68" x2="610" y1={y} y2={y} />
+                <text x="58" y={y + 6} text-anchor="end" data-debt-tick={index}>
+                  {number.format(tick)}
+                </text>
+              </g>
+            );
+          })}
+          <text x="68" y="235" text-anchor="middle">
+            {budget.year}
+          </text>
+          <text x="339" y="235" text-anchor="middle">
+            {budget.year + debtHorizon / 2}
+          </text>
+          <text x="610" y="235" text-anchor="middle">
+            {endYear}
+          </text>
+          {debtCases.map(({ id }, index) => (
+            <polyline
+              class:list={['debt-series', id]}
+              points={chart.lines[index]}
+              data-debt-line={index}
+            />
+          ))}
+        </svg>
+        <ul
+          class="debt-legend"
+          aria-label={
+            english
+              ? `Debt ratios at the end of ${endYear} as a share of GDP`
+              : `Ratios de dette fin ${endYear}, en pourcentage du PIB`
+          }
+        >
+          {debtCases.map(({ id, label }, index) => (
+            <li class={id}>
+              <span>{english ? legendLabels[index] : label}</span>
+              <strong data-debt-ratio={index}>
+                {number.format(trajectories[index][debtHorizon]) +
+                  (english ? '%' : ' %')}
+              </strong>
+            </li>
+          ))}
+        </ul>
+        <p class="debt-caption">
+          {english
+            ? 'Each alternative changes one assumption.'
+            : 'Chaque variante modifie une seule hypothèse.'}
+        </p>
+        <p id="debt-announcement" class="sr-only" role="status"></p>
+      </section>
+    </div>
+
+    <details class="scenario-detail debt-table">
+      <summary>
+        {english
+          ? 'See the ratios year by year'
+          : 'Voir les ratios année par année'}
+      </summary>
+      <table>
+        <caption>
+          {english
+            ? `Maastricht debt as a percentage of GDP. Observed ratio in ${budget.year}, followed by illustrative calculations.`
+            : `Dette de Maastricht en % du PIB. Ratio observé en ${budget.year}, calculs illustratifs ensuite.`}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">{english ? 'Year' : 'Année'}</th>
+            {columns.map((label) => (
+              <th scope="col">{label}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {trajectories[0].map((_, year) => (
+            <tr>
+              <th scope="row">{budget.year + year}</th>
+              {trajectories.map((trajectory, index) => (
+                <td data-debt-cell={`${index}-${year}`}>
+                  {number.format(trajectory[year])}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </details>
+
+    <section class="scenario-detail" aria-labelledby="debt-reading">
+      <h2 id="debt-reading">
+        {english ? 'Why the ratio changes' : 'Pourquoi le ratio change'}
+      </h2>
+      <p>
+        {english
+          ? 'Nominal growth combines changes in output volumes and changes in prices as measured by the GDP deflator. When nominal GDP grows faster than the average interest rate on public debt, existing debt falls as a share of GDP. A deficit before interest can still push the ratio up.'
+          : 'La croissance nominale combine l’évolution du volume de production et celle des prix mesurés par le déflateur du PIB. Quand le PIB nominal augmente plus vite que le coût moyen de la dette, le poids de la dette héritée diminue en proportion du PIB. Un déficit avant intérêts peut suffire à faire remonter le ratio.'}
+      </p>
+      <p>
+        {english
+          ? 'The average interest rate divides the year’s interest costs by the stock of debt at the end of the previous year. A change in the rate on new bonds feeds into the average over time as governments refinance existing debt.'
+          : 'Le taux d’intérêt moyen rapporte les intérêts de l’année au stock de dette à la fin de l’année précédente. Un changement du taux sur les nouvelles obligations se transmet progressivement à ce coût moyen, au gré des refinancements.'}
+      </p>
+    </section>
+
+    <details class="scenario-detail">
+      <summary>
+        {english
+          ? 'Sources, formula and limits'
+          : 'Sources, formule et limites'}
+      </summary>
+      <p>
+        {english
+          ? 'The starting ratio comes from '
+          : 'Le ratio de départ provient des '}
+        <a href={insee}>
+          {english
+            ? 'Insee’s annual general government accounts'
+            : 'comptes annuels des administrations publiques de l’Insee'}
+        </a>
+        {english
+          ? ` (2020 base), published on ${englishDate(budget.published)}. The ${budget.year} figure is ${budgetStatus}.`
+          : ` en base 2020, édition du ${formatDate(budget.published)}. La donnée ${budget.year} est ${budgetStatus}.`}
+      </p>
+      <p>
+        {english
+          ? 'Annex A2.1 of the European Commission’s '
+          : 'L’annexe A2.1 du '}
+        <a href={commission}>
+          {english
+            ? 'Debt Sustainability Monitor 2025'
+            : 'Debt Sustainability Monitor 2025 de la Commission européenne'}
+        </a>
+        {english
+          ? ' breaks down changes in debt. Each year, the model multiplies the previous ratio by (1 + average interest rate) ÷ (1 + nominal growth), using both rates as decimals, and subtracts the primary balance in points of GDP. The stabilising primary balance exactly offsets the effect of the interest–growth gap on the starting ratio.'
+          : ' décompose la variation de la dette. Pour chaque exercice, on multiplie le ratio précédent par (1 + taux d’intérêt moyen) ÷ (1 + croissance nominale), avec les deux taux en fractions, puis on retire le solde primaire en points de PIB. Le solde stabilisant est celui qui compense exactement la contribution du différentiel taux-croissance au ratio initial.'}
+      </p>
+      <p>
+        {english
+          ? 'The model sets exchange-rate effects and stock-flow adjustments to zero. In practice, changes in cash holdings, equity purchases and valuation effects can change the debt stock independently of the government balance. The scenarios illustrate the accounting mechanics with fixed assumptions. Official forecasts and costings of political programmes use separate methods.'
+          : 'Les effets de change et les ajustements entre flux et stock sont posés à zéro. En pratique, les mouvements de trésorerie, les prises de participation et les effets de valorisation peuvent modifier le stock de dette indépendamment du solde des administrations. Les scénarios illustrent une mécanique comptable, avec des taux et un solde fixés par hypothèse. Les prévisions officielles et le chiffrage des programmes relèvent d’autres exercices.'}
+      </p>
+    </details>
+    <p>
+      <a href="/economie/finances-publiques/">
+        {english
+          ? 'See the national accounts (French)'
+          : 'Voir les comptes publics'}
+      </a>{' '}
+      ·
+      <a
+        href={
+          english
+            ? '/en/simulators/public-finances/'
+            : '/economie/simulateur-budgetaire/'
+        }
+      >
+        {english
+          ? 'Simulate revenue and spending'
+          : 'Simuler les recettes et les dépenses'}
+      </a>
+    </p>
+  </EconomicScenario>
+</Base>
+
+<script>
+  import {
+    compareDebt,
+    debtChart,
+    debtHorizon,
+  } from '../../lib/debt-scenario.mjs';
+
+  const form = document.querySelector<HTMLFormElement>('#debt-controls');
+  if (form) {
+    const english = document.documentElement.lang === 'en';
+    const number = new Intl.NumberFormat(english ? 'en-GB' : 'fr-FR', {
+      maximumFractionDigits: 1,
+    });
+    const signed = new Intl.NumberFormat(english ? 'en-GB' : 'fr-FR', {
+      maximumFractionDigits: 1,
+      signDisplay: 'exceptZero',
+    });
+    const openingDebt = Number(form.dataset.debt);
+    const announcement = document.getElementById('debt-announcement');
+    const endRatio = document.querySelector('[data-end-ratio]');
+    const stabilizing = document.querySelector('[data-stabilizing]');
+    const tickLabels = document.querySelectorAll('[data-debt-tick]');
+    const lines = document.querySelectorAll('[data-debt-line]');
+    const legend = document.querySelectorAll('[data-debt-ratio]');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const inputs = new FormData(form);
+      const assumptions = {
+        growth: Number(inputs.get('growth')),
+        interest: Number(inputs.get('interest')),
+        primaryBalance: Number(inputs.get('primaryBalance')),
+      };
+      const { trajectories, stabilizingBalance } = compareDebt(
+        openingDebt,
+        assumptions,
+      );
+      const chart = debtChart(trajectories);
+      const ratio = number.format(trajectories[0][debtHorizon]);
+
+      if (endRatio) endRatio.textContent = ratio;
+      if (stabilizing)
+        stabilizing.textContent = signed.format(stabilizingBalance);
+      for (const [key, value] of Object.entries(assumptions)) {
+        const label = document.querySelector(`[data-assumption="${key}"]`);
+        if (label)
+          label.textContent = (
+            key === 'primaryBalance' ? signed : number
+          ).format(value);
+      }
+      tickLabels.forEach((element, index) => {
+        element.textContent = number.format(chart.ticks[index]);
+      });
+      lines.forEach((element, index) => {
+        element.setAttribute('points', chart.lines[index]);
+      });
+      legend.forEach((element, index) => {
+        element.textContent = `${number.format(trajectories[index][debtHorizon]) + (english ? '%' : ' %')}`;
+      });
+      trajectories.forEach((trajectory, index) => {
+        trajectory.forEach((value, year) => {
+          const cell = document.querySelector(
+            `[data-debt-cell="${index}-${year}"]`,
+          );
+          if (cell) cell.textContent = number.format(value);
+        });
+      });
+      if (announcement) {
+        announcement.textContent = english
+          ? `The debt ratio after ten years is ${ratio}% of GDP. A primary balance of ${signed.format(stabilizingBalance)} points of GDP would stabilise the starting ratio.`
+          : `Ratio de dette au terme des dix ans, ${ratio} % du PIB. Solde primaire stabilisant, ${signed.format(stabilizingBalance)} points de PIB.`;
+      }
+    });
+    form.hidden = false;
+  }
+</script>
+
+<style>
+  .debt-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(0.9rem, 3vw, 1.6rem);
+    align-items: start;
+  }
+  @media (min-width: 53rem) {
+    .debt-layout:has(.debt-controls:not([hidden])) {
+      grid-template-columns: minmax(13rem, 0.62fr) minmax(0, 1.38fr);
+    }
+  }
+  .debt-controls label,
+  .debt-summary p {
+    display: grid;
+    gap: 0.25rem;
+  }
+  .debt-controls label + label {
+    margin-block-start: 0.75rem;
+  }
+  .debt-controls select {
+    display: block;
+    width: 100%;
+    padding-inline-start: 0.7rem;
+    border: 1px solid var(--scenario-line);
+    border-radius: 0.35rem;
+    background-color: var(--scenario-paper);
+    color: var(--scenario-ink);
+    font: inherit;
+  }
+  .debt-controls p,
+  .debt-caption {
+    color: var(--scenario-muted);
+    font-size: 0.87rem;
+  }
+  .debt-results h2,
+  .debt-caption {
+    margin-block: 0 0.55rem;
+  }
+  .debt-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 0.45rem 0.8rem;
+    margin-block: 0.9rem;
+  }
+  .debt-summary p {
+    align-content: space-between;
+    margin: 0;
+    padding: 0.5rem 0.65rem;
+    border-inline-start: 2px solid var(--scenario-teal);
+    background: var(--scenario-pale);
+    font-size: 0.87rem;
+  }
+  .debt-summary strong {
+    font-size: 1.1rem;
+  }
+  .debt-chart {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-block-end: 0.65rem;
+  }
+  .debt-chart text {
+    fill: var(--scenario-muted);
+    font-size: 21px;
+    font-variant-numeric: tabular-nums;
+  }
+  .debt-chart line {
+    stroke: var(--scenario-line);
+    vector-effect: non-scaling-stroke;
+  }
+  @media (max-width: 35rem) {
+    .debt-chart text {
+      font-size: 24px;
+    }
+  }
+  .debt-series {
+    fill: none;
+    stroke: var(--series-color);
+    stroke-width: 2;
+    stroke-dasharray: var(--series-pattern, none);
+    vector-effect: non-scaling-stroke;
+  }
+  .reference {
+    --series-color: var(--scenario-teal);
+  }
+  .growth {
+    --series-color: #895426;
+    --series-pattern: 3 2;
+  }
+  .interest {
+    --series-color: #654778;
+    --series-pattern: 7 3;
+  }
+  .primary {
+    --series-color: #365e7d;
+    --series-pattern: 9 2 2 2;
+  }
+  .debt-legend {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 0.3rem 0.8rem;
+    list-style: none;
+    margin: 0 0 0.55rem;
+    padding: 0;
+  }
+  .debt-legend li {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.25rem 0.6rem;
+    border-inline-start: 2px solid var(--series-color);
+    padding: 0.15rem 0 0.15rem 0.5rem;
+    font-size: 0.83rem;
+  }
+  .debt-legend strong {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .debt-table table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-block-start: 0.55rem;
+    font-size: clamp(0.68rem, 2.65vw, 0.92rem);
+    font-variant-numeric: tabular-nums;
+  }
+  .debt-table caption {
+    text-align: start;
+    color: var(--scenario-muted);
+    padding-block-end: 0.55rem;
+  }
+  .debt-table :is(th, td) {
+    padding: 0.3rem 0.15rem;
+    border-block-end: 1px solid var(--scenario-line);
+    text-align: end;
+  }
+  .debt-table tr > :first-child {
+    text-align: start;
+  }
+</style>
