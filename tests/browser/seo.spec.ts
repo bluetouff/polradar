@@ -273,3 +273,109 @@ test('les sondages relient le Studio au clavier sur un petit mobile', async ({
     await context.close();
   }
 });
+
+test('le calendrier anglais et son équivalent français sont accessibles sans script à 320 × 568', async ({
+  browser,
+  baseURL,
+  request,
+}) => {
+  const context = await browser.newContext({
+    baseURL,
+    javaScriptEnabled: false,
+    viewport: { width: 320, height: 568 },
+  });
+  const page = await context.newPage();
+  const url = 'https://polradar.fr/en/election-calendar/';
+  try {
+    await page.goto('/en/');
+    await page
+      .getByRole('link', {
+        name: 'Election calendar and deadlines',
+        exact: true,
+      })
+      .click();
+    await expect(page).toHaveURL(/\/en\/election-calendar\/$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      url,
+    );
+    await expect(
+      page.locator('link[rel="alternate"][hreflang="fr"]'),
+    ).toHaveAttribute('href', 'https://polradar.fr/reperes/');
+    await expect(
+      page.getByRole('region', { name: 'Polling dates' }).locator('time'),
+    ).toHaveText(['18 April 2027', '2 May 2027', '17 April', '1 May']);
+    await expect(
+      page.getByRole('link', { name: 'Government election timetable' }),
+    ).toHaveAttribute('href', /^https:\/\/www\.info\.gouv\.fr\//);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(320);
+    await page
+      .getByRole('link', { name: 'Calendrier électoral en français' })
+      .click();
+    await expect(
+      page.locator('link[rel="alternate"][hreflang="en"]'),
+    ).toHaveAttribute('href', url);
+
+    const sitemap = await request.get('/sitemap.xml');
+    expect(sitemap.ok()).toBe(true);
+    expect(await sitemap.text()).toContain(`<loc>${url}</loc>`);
+  } finally {
+    await context.close();
+  }
+});
+
+test('les lectures complémentaires relient les fiches et les outils qui les éclairent', async ({
+  page,
+}) => {
+  await page.goto('/candidats/lisnard/');
+  await page
+    .getByRole('link', {
+      name: 'La position de David Lisnard sur l’aide à l’Ukraine',
+    })
+    .click();
+  await expect(page.locator('#candidat-lisnard')).toBeVisible();
+
+  await page.goto('/mesures/lisnard-soutenir-ukraine-livraisons-materiel/');
+  await page
+    .getByRole('link', {
+      name: 'Ukraine : ce que David Lisnard dit de l’envoi de troupes au combat',
+    })
+    .click();
+  await expect(page).toHaveURL(
+    /\/mesures\/lisnard-nov29-ukraine-distinguer-soutien-troupes-combat\/$/,
+  );
+
+  await page.goto('/mesures/lisnard-age-legal-retraite-65-ans/');
+  await expect(
+    page.getByRole('link', {
+      name: 'Comparer les âges de départ et le droit en vigueur par génération',
+    }),
+  ).toHaveAttribute('href', '/comparer/retraites/');
+
+  await page.goto('/questions/logement-obligations-parc-social/');
+  await page
+    .getByRole('link', {
+      name: /Comparer les propositions sur le financement des HLM/,
+    })
+    .click();
+  await expect(
+    page.getByRole('link', {
+      name: /Vérifier les obligations de logement social et les chiffres de ma commune/,
+    }),
+  ).toHaveAttribute('href', '/questions/logement-obligations-parc-social/');
+
+  await page.goto('/radar/');
+  await page
+    .getByRole('link', {
+      name: 'Comparer les scénarios à liste de candidats identique',
+    })
+    .click();
+  await expect(
+    page.getByRole('link', {
+      name: 'Suivre l’évolution des intentions de vote dans le Radar',
+    }),
+  ).toHaveAttribute('href', '/radar/#series');
+});

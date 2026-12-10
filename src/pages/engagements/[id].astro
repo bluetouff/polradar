@@ -25,11 +25,19 @@ const { item } = Astro.props;
 const collective = collectiveLabel(item);
 const candidate = candidateById(item.candidate);
 const theme = themeById(item.theme);
+const workDossier = item.id === 'lisnard-campagne-2027-travail';
+const lead = workDossier
+  ? 'David Lisnard propose de réécrire le Code du travail, de donner davantage de place aux accords d’entreprise sur le temps de travail et de remplacer les CDI et CDD par un contrat unique à droits progressifs.'
+  : undefined;
 ---
 
 <Base
-  title={`${item.title} : ${collective ?? candidate.name}`}
-  description={item.bullets[0]}
+  title={
+    workDossier
+      ? 'David Lisnard : Code du travail, horaires et contrat unique'
+      : `${item.title} : ${collective ?? candidate.name}`
+  }
+  description={lead ?? item.bullets[0]}
 >
   <div class="breadcrumbs">
     <a href="/engagements/">Engagements</a>
@@ -47,7 +55,8 @@ const theme = themeById(item.theme);
         {scopes[item.scope]}
       </span>
     </div>
-    <h1>{item.title}</h1>
+    <h1>{workDossier ? 'Code du travail et emploi' : item.title}</h1>
+    {lead && <p>{lead}</p>}
     {collective === unspecifiedCollective && (
       <p>L’auteur des propositions reste à préciser.</p>
     )}

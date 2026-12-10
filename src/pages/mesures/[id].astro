@@ -22,6 +22,7 @@ import { relationsFor } from '../../lib/documentary-relations';
 import { budgetById, budgetIdsByMeasure } from '../../lib/visual-data';
 import { formatBudgetAmount } from '../../lib/campaign-visuals-view.mjs';
 import { questionsForMeasure } from '../../lib/questions';
+import { retirementPath } from '../../lib/retirement-comparison.mjs';
 import { digitalTopicByMeasure, digitalTopics } from '../../lib/digital-data';
 import { proposalTracks } from '../../lib/proposal-data';
 import { voteCases } from '../../lib/votes-data';
@@ -52,6 +53,44 @@ export function getStaticPaths() {
     }));
 }
 const { measure } = Astro.props;
+const presentation = new Map([
+  [
+    'lisnard-soutenir-ukraine-livraisons-materiel',
+    {
+      title: 'David Lisnard et l’Ukraine : livrer du matériel militaire',
+      lead: 'Nouvelle Énergie présente David Lisnard comme favorable à la production et à la livraison de matériel militaire à l’Ukraine. Le parti cite ses interventions de 2024 à 2026, dont un appel à passer commande à l’industrie en février 2024.',
+    },
+  ],
+  [
+    'lisnard-exonerer-transmission-entreprises-droits-succession',
+    {
+      title: 'David Lisnard : exonérer les successions d’entreprises',
+      lead: 'Au meeting de Benfeld du 25 septembre 2026, David Lisnard demande d’exonérer de droits de succession la transmission des entreprises. Nouvelle Énergie reprend sa déclaration et renvoie à l’enregistrement.',
+    },
+  ],
+  [
+    'lisnard-education-cheque',
+    {
+      title: 'Chèque éducation : la proposition de Nouvelle Énergie',
+      lead: 'Le parti de David Lisnard veut instaurer progressivement un chèque éducation. Il propose un financement public équivalent, que les familles choisissent une école publique ou privée.',
+    },
+  ],
+  [
+    'lisnard-nov29-ukraine-distinguer-soutien-troupes-combat',
+    {
+      title: 'Ukraine : David Lisnard distingue soutien et envoi de troupes',
+      lead: 'David Lisnard distingue le soutien à l’Ukraine de l’envoi de troupes françaises au combat. Au 20 heures de France 2 du 25 novembre 2026, il dit que la France est concernée par la guerre. Il ne tranche pas le cas des missions de formation évoqué dans la question.',
+    },
+  ],
+  [
+    'lisnard-age-legal-retraite-65-ans',
+    {
+      title: 'Retraite à 65 ans : la proposition de Nouvelle Énergie',
+      lead: 'Le parti de David Lisnard propose de porter l’âge légal de départ à la retraite à 65 ans. Il en fait un préalable à sa réforme mêlant répartition et capitalisation.',
+    },
+  ],
+]).get(measure.id);
+const lead = presentation?.lead ?? measure.description;
 const alternatePath = englishPolicyDetail(measure)
   ? englishPolicy(measure).detailHref
   : undefined;
@@ -138,6 +177,34 @@ const comparison = new URLSearchParams({
     ? { archives: '1' }
     : {}),
 });
+const ukraineDelivery = 'lisnard-soutenir-ukraine-livraisons-materiel';
+const ukraineTroops = 'lisnard-nov29-ukraine-distinguer-soutien-troupes-combat';
+const relatedReading = new Map([
+  [
+    ukraineDelivery,
+    {
+      href: `/mesures/${ukraineTroops}/`,
+      label:
+        'Ukraine : ce que David Lisnard dit de l’envoi de troupes au combat',
+    },
+  ],
+  [
+    ukraineTroops,
+    {
+      href: `/mesures/${ukraineDelivery}/`,
+      label:
+        'La position de David Lisnard sur les livraisons de matériel à l’Ukraine',
+    },
+  ],
+  [
+    'lisnard-age-legal-retraite-65-ans',
+    {
+      href: retirementPath,
+      label:
+        'Comparer les âges de départ et le droit en vigueur par génération',
+    },
+  ],
+]).get(measure.id);
 const related = [
   ...measureQuestions.map((question) => ({
     href: question.href,
@@ -174,8 +241,10 @@ const related = [
 ---
 
 <Base
-  title={`${measure.title} : ${collective ?? candidate.name}`}
-  description={measure.description}
+  title={
+    presentation?.title ?? `${measure.title} : ${collective ?? candidate.name}`
+  }
+  description={lead}
   alternatePath={alternatePath}
   lastModified={versions.at(-1)?.recordedAt ?? undefined}
   section="/mesures/"
@@ -206,7 +275,7 @@ const related = [
             ' · candidature retirée le ' + formatDate(candidate.withdrawnOn)}
         </span>
       </p>
-      <h1>{measure.title}</h1>
+      <h1>{presentation?.title ?? measure.title}</h1>
       {collective && (
         <p>
           {collective === unspecifiedCollective &&
@@ -224,7 +293,12 @@ const related = [
   <div class="measure-detail-layout">
     <article class="measure-record">
       <div class="measure-intro">
-        <p class="measure-lead">{measure.description}</p>
+        <p class="measure-lead">{lead}</p>
+        {relatedReading && (
+          <p>
+            <a href={relatedReading.href}>{relatedReading.label}</a>
+          </p>
+        )}
         <nav class="measure-jumps" aria-label="Accès dans cette fiche">
           <a href="#sources">
             <Icon name="source" /> Références

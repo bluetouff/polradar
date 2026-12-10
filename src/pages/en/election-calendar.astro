@@ -1,0 +1,139 @@
+---
+import Base from '../../layouts/Base.astro';
+import { electionRounds, sourceById } from '../../lib/data';
+import { englishDate } from '../../lib/english';
+import '../../styles/english.css';
+
+const announcement = sourceById(electionRounds[0].sources[0]);
+const governmentCalendar =
+  'https://www.info.gouv.fr/grand-dossier/chacun-pour-tous/election-presidentielle-2027-comment-participer-au-vote';
+const deadlines = [
+  { date: '2027-03-12', label: 'Standard voter registration deadline' },
+  { date: '2027-03-12', label: 'Nominations close at 6 pm Paris time' },
+  { date: '2027-03-26', label: 'Latest date for the official candidate list' },
+  { date: '2027-04-05', label: 'Official first-round campaign begins' },
+] as const;
+---
+
+<Base
+  language="en"
+  title="2027 French presidential election dates and deadlines"
+  description="France holds its 2027 presidential election on 18 April and 2 May. Check where voting takes place a day earlier and find the registration and nomination deadlines."
+  mainClass="en-shell"
+>
+  <header class="en-heading">
+    <h1>2027 French presidential election calendar</h1>
+    <p>
+      The first round is scheduled for Sunday 18 April 2027 and the run-off for
+      Sunday 2 May. In some overseas territories and at French polling stations
+      in the Americas, voting takes place on the Saturday before each round.
+    </p>
+  </header>
+
+  <div class="en-columns">
+    <section class="en-panel en-stack" aria-labelledby="polling-dates">
+      <h2 id="polling-dates">Polling dates</h2>
+      <dl class="calendar-dates">
+        {electionRounds.map(({ id, date }) => (
+          <div>
+            <dt>{id === 'premier-tour' ? 'First round' : 'Run-off'}</dt>
+            <dd>
+              <time datetime={date}>{englishDate(date)}</time>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p class="en-lede">
+        Voting takes place on <time datetime="2027-04-17">17 April</time> and
+        <time datetime="2027-05-01">1 May</time> in French Guiana, French
+        Polynesia, Guadeloupe, Martinique, Saint Barthélemy, Saint Martin, Saint
+        Pierre and Miquelon, and at French polling stations in the Americas.
+      </p>
+      <p class="en-note">
+        The government announced the dates on 1 July 2026. The decree formally
+        calling the election is still due.
+      </p>
+      <p>
+        <a href={announcement.url}>Cabinet announcement</a>
+        <span aria-hidden="true"> · </span>
+        <a href="https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000684037/">
+          Where voting takes place on Saturday
+        </a>
+      </p>
+    </section>
+
+    <section class="en-panel en-stack" aria-labelledby="deadlines">
+      <h2 id="deadlines">Registration and nomination deadlines</h2>
+      <dl class="calendar-dates">
+        {deadlines.map(({ date, label }) => (
+          <div>
+            <dt>{label}</dt>
+            <dd>
+              <time datetime={date}>{englishDate(date)}</time>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p>
+        Registration exceptions depend on your circumstances. The Constitutional
+        Council publishes the official candidate list after checking nominations
+        from elected officials.
+      </p>
+      <p>
+        <a href={governmentCalendar}>Government election timetable</a>
+      </p>
+    </section>
+  </div>
+
+  <section class="en-panel en-stack" aria-labelledby="voter-information">
+    <h2 id="voter-information">Voter information</h2>
+    <ul class="en-list">
+      <li>
+        <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F34240">
+          Check which registration deadline applies to you
+        </a>
+      </li>
+      <li>
+        <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/R51788">
+          Check your registration and polling station in France
+        </a>
+      </li>
+      <li>
+        <a href="https://www.diplomatie.gouv.fr/fr/services-aux-francaises-et-aux-francais/vie-administrative-et-elections/elections-a-l-etranger/liste-electorale-consulaire">
+          Register with a French consulate if you live abroad
+        </a>
+      </li>
+      <li>
+        <a href="https://www.maprocuration.gouv.fr/">Arrange a proxy vote</a>
+      </li>
+    </ul>
+  </section>
+
+  <nav class="en-panel en-stack" aria-label="More about the election">
+    <a href="/en/candidates/">Track declared and prospective candidates</a>
+    <a href="/reperes/" lang="fr" hreflang="fr">
+      Calendrier électoral en français
+    </a>
+  </nav>
+</Base>
+
+<style>
+  .calendar-dates {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .calendar-dates > div {
+    padding: 0.55rem 0.75rem;
+    border-radius: 0.45rem;
+    background: var(--en-tint);
+  }
+  .calendar-dates dt {
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+  .calendar-dates dd {
+    margin: 0;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+</style>
