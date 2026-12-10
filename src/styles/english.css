@@ -26,6 +26,12 @@
   .en-shell a {
     text-underline-offset: 0.18em;
   }
+  @media (max-width: 35rem) {
+    .en-shell .en-title-actions {
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+  }
   .en-panel {
     min-width: 0;
     border: 1px solid var(--en-rule);
