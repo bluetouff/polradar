@@ -1,0 +1,148 @@
+---
+import Base from '../../../layouts/Base.astro';
+import EverydayCoverage from '../../../components/EverydayCoverage.astro';
+import EverydayMissingPositions from '../../../components/EverydayMissingPositions.astro';
+import HouseholdCalculator from '../../../components/HouseholdCalculator.astro';
+import SimulatorProposals from '../../../components/SimulatorProposals.astro';
+import {
+  unspecifiedCollective,
+  attributionLabel,
+} from '../../../lib/attribution.mjs';
+import { candidateById, measureById } from '../../../lib/data';
+import { englishPolicy, englishScope } from '../../../lib/english';
+import { englishHousehold } from '../../../lib/english-household';
+import {
+  englishSimulatorPath,
+  englishSimulatorTools,
+} from '../../../lib/english-simulators.mjs';
+import { everydayCoverageById } from '../../../lib/everyday-data';
+import { englishSimulatorPositions } from '../../../lib/english-simulator-positions';
+import { householdSimulators } from '../../../lib/household-simulators.mjs';
+import { englishQuestions } from '../../../lib/english-questions';
+import '../../../styles/english.css';
+
+export function getStaticPaths() {
+  return englishSimulatorTools
+    .filter(({ key }) => Object.hasOwn(englishHousehold, key))
+    .map(({ key, presentation }) => ({
+      params: { tool: presentation.url.split('/')[3] },
+      props: { key, presentation },
+    }));
+}
+
+const { key, presentation } = Astro.props;
+const original = householdSimulators.find(({ id }) => id === key)!;
+const copy = englishHousehold[key];
+const coverage = everydayCoverageById.get(key)!;
+const question = englishQuestions.find(
+  ({ original }) => original.id === presentation.question,
+);
+const simulator = {
+  ...original,
+  example: copy.example,
+  resultTitle: copy.result,
+  fields: original.fields.map((field) => ({
+    ...field,
+    label: copy.fields[field.id],
+    value: field.options
+      ? field.value
+      : Number(field.value.replace(',', '.')).toLocaleString('en-GB', {
+          maximumFractionDigits: field.precision,
+        }),
+    options: field.options?.map((option) => ({
+      ...option,
+      label: copy.options?.[field.id]?.[option.value] ?? option.label,
+    })),
+  })),
+};
+const frenchLink = (title: string, url: string) => ({
+  title,
+  url,
+  language: 'fr' as const,
+});
+const [title, detail, sourceTitle] = copy.baseline;
+const rows = [
+  {
+    title,
+    detail,
+    link: frenchLink(sourceTitle, original.baseline.source.url),
+    status: 'Reference',
+  },
+  ...original.alternatives.map((row) => {
+    if (!('measure' in row)) {
+      const [title, detail, label, status] = copy.comparison!;
+      return { title, detail, link: frenchLink(label, row.source.url), status };
+    }
+    const measure = measureById(row.measure);
+    const policy = englishPolicy(measure);
+    const author = attributionLabel(
+      measure,
+      candidateById(measure.candidate).name,
+    );
+    return {
+      title: author === unspecifiedCollective ? 'Party document' : author,
+      detail: copy.policies?.[row.measure] ?? policy.summary,
+      link: policy.detailHref
+        ? { title: 'Proposal and source', url: policy.detailHref }
+        : frenchLink('Proposal and source (French)', policy.href),
+      status: englishScope[measure.scope],
+    };
+  }),
+];
+---
+
+<Base
+  language="en"
+  title={presentation.title}
+  description={presentation.summary}
+  mainClass="en-shell"
+>
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href={englishSimulatorPath}>Simulators</a>
+    {question && (
+      <>
+        <span aria-hidden="true">/</span>
+        <a href={question.url}>{question.title}</a>
+      </>
+    )}
+  </nav>
+  <header class="en-heading">
+    <h1>{presentation.title}</h1>
+    <p>{presentation.summary}</p>
+    {key === 'impot-sur-le-revenu' && (
+      <a href="/en/simulators/income-tax-indexation/">
+        Compare a freeze and indexation of the tax bands
+      </a>
+    )}
+  </header>
+  <EverydayCoverage
+    {coverage}
+    language="en"
+    positionsHref="#related-proposals"
+    calculationHref="#case-title"
+  />
+  <HouseholdCalculator {simulator} {rows} language="en" />
+  <SimulatorProposals
+    id="related-proposals"
+    heading="Proposals from candidates and parties"
+    positions={englishSimulatorPositions(key, coverage)}
+    language="en"
+  />
+  <EverydayMissingPositions {coverage} language="en" />
+  <section class="en-panel en-stack" aria-labelledby="method">
+    <h2 id="method">How the calculator works</h2>
+    <p>{copy.method}</p>
+    <p>The calculator runs in your browser.</p>
+    {original.sources && (
+      <ul class="en-sources">
+        {original.sources.map((link, index) => (
+          <li>
+            <a href={link.url} hreflang="fr">
+              {copy.sources?.[index] ?? link.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+</Base>

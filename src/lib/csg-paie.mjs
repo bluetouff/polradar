@@ -4,8 +4,8 @@ export const salaryLaw =
   'https://www.service-public.gouv.fr/particuliers/vosdroits/F2971?quest6=0';
 export const salaryPage = '/questions/fiscalite-csg-salaires/';
 export const salaryImage = '/graphiques/csg.svg';
-export const euro = (cents) =>
-  new Intl.NumberFormat('fr-FR', {
+export const euro = (cents, language = 'fr') =>
+  new Intl.NumberFormat(language === 'en' ? 'en-GB' : 'fr-FR', {
     style: 'currency',
     currency: 'EUR',
     minimumFractionDigits: cents % 100 === 0 ? 0 : 2,
@@ -39,15 +39,16 @@ export function csgExample(gross) {
   return monthlyCsg2026(gross);
 }
 
-export function salaryCents(input) {
+export function salaryCents(input, language = 'fr') {
   if (typeof input !== 'string' || input.length > 24) return null;
-  const match =
-    /^(0|[1-9]\d*|[1-9]\d{0,2}(?:[ \u00a0\u202f]\d{3})+)(?:[,.](\d{1,2}))?$/u.exec(
-      input.trim(),
-    );
+  const pattern =
+    language === 'en'
+      ? /^(0|[1-9]\d*|[1-9]\d{0,2}(?:,\d{3})+|[1-9]\d{0,2}(?:[ \u00a0\u202f]\d{3})+)(?:\.(\d{1,2}))?$/u
+      : /^(0|[1-9]\d*|[1-9]\d{0,2}(?:[ \u00a0\u202f]\d{3})+)(?:[,.](\d{1,2}))?$/u;
+  const match = pattern.exec(input.trim());
   if (!match) return null;
   const amount =
-    Number(match[1].replace(/[ \u00a0\u202f]/gu, '')) * 100 +
+    Number(match[1].replace(/[, \u00a0\u202f]/gu, '')) * 100 +
     Number((match[2] ?? '').padEnd(2, '0'));
   return Number.isSafeInteger(amount) &&
     amount <=

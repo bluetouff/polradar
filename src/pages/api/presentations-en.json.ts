@@ -1,9 +1,9 @@
 import { englishEvidencePublication } from '../../lib/documentary-english';
 import { englishBriefPresentations } from '../../lib/english-briefs';
-import { englishInheritance } from '../../lib/english-inheritance.mjs';
+import { englishSimulators } from '../../lib/english-simulators.mjs';
 export const GET = async () =>
   Response.json({
     ...englishEvidencePublication(),
     briefs: await englishBriefPresentations(),
-    simulators: [englishInheritance],
+    simulators: englishSimulators,
   });

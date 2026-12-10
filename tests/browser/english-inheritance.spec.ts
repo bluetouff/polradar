@@ -128,13 +128,13 @@ test('the example is readable without scripts and pairs with the French page and
     const published = await (
       await request.get('/api/presentations-en.json')
     ).json();
-    expect(published.simulators).toEqual([
+    expect(published.simulators).toContainEqual(
       expect.objectContaining({
         id: 'outil-economie-simulateurs-successions',
         originalUrl: original,
         url: english,
       }),
-    ]);
+    );
   } finally {
     await context.close();
   }

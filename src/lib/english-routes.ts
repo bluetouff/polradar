@@ -1,4 +1,8 @@
-import { englishInheritance } from './english-inheritance.mjs';
+import {
+  englishSimulatorPath,
+  englishSimulators,
+  frenchSimulatorPath,
+} from './english-simulators.mjs';
 
 export const englishNavigation = [
   { href: '/en/candidates/', label: 'Candidates' },
@@ -7,6 +11,7 @@ export const englishNavigation = [
   { href: '/en/compare/', label: 'Compare' },
   { href: '/en/studio/', label: 'Studio' },
   { href: '/en/radar/', label: 'Radar' },
+  { href: englishSimulatorPath, label: 'Simulators' },
   { href: '/en/data/', label: 'Data' },
 ] as const;
 
@@ -21,7 +26,10 @@ const pairs = [
   { fr: '/studio/', en: '/en/studio/' },
   { fr: '/radar/', en: '/en/radar/' },
   { fr: '/donnees/', en: '/en/data/' },
-  { fr: englishInheritance.originalUrl, en: englishInheritance.url },
+  { fr: frenchSimulatorPath, en: englishSimulatorPath },
+  ...englishSimulators
+    .filter(({ originalUrl }) => !originalUrl.includes('#'))
+    .map(({ originalUrl: fr, url: en }) => ({ fr, en })),
 ];
 
 export function languagePair(path: string) {

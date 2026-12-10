@@ -1,0 +1,383 @@
+---
+import Base from '../../../layouts/Base.astro';
+import EverydayCoverage from '../../../components/EverydayCoverage.astro';
+import EverydayMissingPositions from '../../../components/EverydayMissingPositions.astro';
+import SimulatorProposals from '../../../components/SimulatorProposals.astro';
+import { everydayCoverageById } from '../../../lib/everyday-data';
+import { englishSimulatorPositions } from '../../../lib/english-simulator-positions';
+import {
+  englishSimulatorPath,
+  englishSimulatorTools,
+} from '../../../lib/english-simulators.mjs';
+import { scenarioDocument } from '../../../lib/economic-scenarios';
+import { euro } from '../../../lib/csg-paie.mjs';
+import {
+  electricityBudget,
+  electricityCaseProfiles,
+  electricityComparison,
+  electricityPeakOffPeakProfiles,
+  electricityProfiles,
+  electricityPolicies,
+  electricitySources,
+} from '../../../lib/electricity-tax.mjs';
+import '../../../styles/english.css';
+
+const { presentation } = englishSimulatorTools.find(
+  ({ key }) => key === 'electricite',
+)!;
+const coverage = everydayCoverageById.get('electricite')!;
+const sample = electricityCaseProfiles[0];
+const number = (value: number) => value.toLocaleString('en-GB');
+const money = (cents: number) => euro(cents, 'en');
+const result = electricityComparison(sample.kva, sample.referenceKwh, 100)!;
+const limit = Math.max(
+  ...result.alternatives.map(({ fullDifference }) => fullDifference),
+);
+const basePowers = new Set(electricityProfiles.map(({ kva }) => kva));
+const copy: Record<string, [string, string, string]> = {
+  'mikolajczak-fiscalite-accise-electricite': [
+    'Excise of €12.04 per MWh',
+    'Usage only, excluding the standing charge.',
+    'Party’s 2027 alternative budget',
+  ],
+  'labib-fiscalite-tva-progressivite': [
+    'Remove VAT',
+    'Usage only, before a proposed replacement tax whose rates are unspecified.',
+    'Campaign letter published 26 October 2026',
+  ],
+  'lepen-climat-tva-energie': [
+    'VAT of 5.5%',
+    'Electricity usage only. The amendment also covered other fuels.',
+    'Amendment rejected on 2 November 2026',
+  ],
+};
+---
+
+<Base
+  language="en"
+  title={presentation.title}
+  description={presentation.summary}
+  mainClass="en-shell"
+>
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href={englishSimulatorPath}>Simulators</a>
+  </nav>
+  <header class="en-heading">
+    <h1>{presentation.title}</h1>
+    <p>
+      {presentation.summary} The example uses France’s regulated Tarif Bleu for
+      mainland households.
+    </p>
+  </header>
+  <EverydayCoverage
+    {coverage}
+    language="en"
+    positionsHref="#related-proposals"
+    calculationHref="#volume-title"
+  />
+  <div class="en-columns electricity-layout">
+    <section class="en-panel en-stack" aria-labelledby="volume-title">
+      <h2 id="volume-title" tabindex="-1">
+        Annual electricity use
+      </h2>
+      <p>
+        Use the tariff option, supply capacity and twelve months of usage shown
+        on your electricity bill.
+      </p>
+      <form
+        class="en-stack"
+        id="energy-form"
+        data-electricity-language="en"
+        hidden
+        aria-labelledby="volume-title"
+      >
+        <label class="en-field" for="tariff-option">
+          Tariff option
+          <select id="tariff-option">
+            <option value="base">Base (single rate)</option>
+            <option value="off-peak">Peak and off-peak</option>
+          </select>
+        </label>
+        <label class="en-field" for="power">
+          Contracted capacity
+          <select id="power">
+            {electricityPeakOffPeakProfiles.map(({ kva }) => (
+              <option
+                value={kva}
+                selected={kva === sample.kva}
+                data-off-peak-only={!basePowers.has(kva) ? '' : undefined}
+                disabled={!basePowers.has(kva)}
+                hidden={!basePowers.has(kva)}
+              >
+                {kva} kVA
+              </option>
+            ))}
+          </select>
+        </label>
+        <label class="en-field" for="volume">
+          Annual usage in kWh
+          <input
+            id="volume"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            maxlength="12"
+            aria-describedby="energy-error"
+            value={number(sample.referenceKwh)}
+          />
+        </label>
+        <div id="off-peak-row" hidden>
+          <label class="en-field" for="off-peak-volume">
+            Off-peak kWh included in the annual total
+            <input
+              id="off-peak-volume"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              maxlength="12"
+              aria-describedby="energy-error"
+              disabled
+            />
+          </label>
+        </div>
+        <label>
+          <input id="include-subscription" type="checkbox" /> Include the
+          standing charge
+        </label>
+        <label class="en-field" for="transmission">
+          Share of the tax cut passed through to the bill
+          <strong id="energy-rate" aria-hidden="true">
+            100%
+          </strong>
+          <input
+            type="range"
+            id="transmission"
+            min="0"
+            max="100"
+            step="1"
+            value="100"
+            aria-valuetext="100 per cent"
+            aria-describedby="energy-hypothesis"
+          />
+        </label>
+        <p id="energy-hypothesis" class="en-note">
+          At 100%, the calculation assumes the price before the changed tax
+          stays the same.
+        </p>
+        <p id="energy-error" role="alert" hidden></p>
+        <button type="submit" class="button primary">
+          Calculate electricity costs
+        </button>
+        <fieldset>
+          <legend>Energy regulator’s example profiles</legend>
+          {electricityCaseProfiles.map(({ kva, referenceKwh }) => (
+            <button type="button" class="button" data-example={kva}>
+              {number(referenceKwh)} kWh · {kva} kVA
+            </button>
+          ))}
+        </fieldset>
+      </form>
+      <noscript>
+        <p>
+          The example uses {number(sample.referenceKwh)} kWh, {sample.kva} kVA
+          and a tax cut passed through in full.
+        </p>
+      </noscript>
+    </section>
+    <section class="en-panel en-stack" aria-labelledby="bill-title">
+      <h2 id="bill-title">Annual bill and savings including tax</h2>
+      <p>
+        <strong id="energy-base">{money(result.current)}</strong> reference cost
+        · <span id="energy-base-label">Usage only · 1 August 2026 tariff</span>
+      </p>
+      <p id="energy-context" class="en-note" role="status">
+        {number(sample.referenceKwh)} kWh · {sample.kva} kVA · Base plan · 1
+        August 2026 tariff · excludes standing charge · 100% passed through
+      </p>
+      <div id="energy-output">
+        <p class="en-note">
+          Savings at the selected rate and with the full tax cut passed through
+        </p>
+        {electricityPolicies.map((policy, index) => {
+          const item = result.alternatives[index];
+          const [label, scope, status] = copy[policy.measure];
+          const document = scenarioDocument(policy);
+          return (
+            <article class="electricity-row" data-case={item.measure}>
+              <h3>
+                {policy.author} · {label}
+              </h3>
+              <p>
+                <strong data-difference>{money(item.difference)}</strong> saved
+                · <span data-amount>{money(item.amount)}</span> after the cut
+              </p>
+              <svg
+                viewBox="0 0 100 4"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <rect
+                  data-cap
+                  width={(100 * item.fullDifference) / limit}
+                  height="4"
+                />
+                <rect
+                  data-bar
+                  width={(100 * item.difference) / limit}
+                  height="4"
+                />
+              </svg>
+              <p class="en-note">
+                <span data-full>{money(item.fullDifference)}</span> at 100% ·{' '}
+                {scope}
+              </p>
+              <p class="en-note">
+                {status} ·{' '}
+                <a href={document.href} hreflang="fr">
+                  Cited proposal v{document.revision} (French)
+                </a>
+              </p>
+            </article>
+          );
+        })}
+        <div class="electricity-scale" aria-hidden="true">
+          <span>€0</span>
+          <span id="energy-limit">{money(limit)}</span>
+        </div>
+        <p id="energy-subscription-total" class="en-note" hidden></p>
+        <div class="electricity-row">
+          <h3>Excise and VAT cut together</h3>
+          <p>
+            <strong id="energy-combined-gain">
+              {money(result.combinedDifference)}
+            </strong>{' '}
+            saved ·{' '}
+            <span id="energy-combined-amount">{money(result.combined)}</span>{' '}
+            after both cuts
+          </p>
+          <p>
+            The illustration combines Équinoxe’s proposed €12.04 per MWh excise
+            and the 5.5% VAT in Marine Le Pen’s amendment.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <SimulatorProposals
+    id="related-proposals"
+    heading="Proposals on electricity prices"
+    positions={englishSimulatorPositions('electricite', coverage)}
+    language="en"
+  />
+  <EverydayMissingPositions {coverage} language="en" />
+  <section class="en-panel en-stack" aria-labelledby="calculation">
+    <h2 id="calculation">Tariffs, assumptions and sources</h2>
+    <p>
+      At the same tariff, savings in euros grow with consumption. Comparing
+      effects by income would require data on household income, contracts and
+      consumption. The calculator holds usage and any standing charge constant.
+      It excludes the energy voucher and replacement taxes and makes no forecast
+      of regulated prices.
+    </p>
+    <p>
+      The French energy regulator’s rates from 1 August 2026 are €0.2001 per kWh
+      at 6 kVA and €0.1985 at 9 kVA on the Base plan. The 9 to 15 kVA Base
+      options model existing contracts. The peak and off-peak rates are €0.2142
+      and €0.1589 per kWh respectively. Usage across both periods is totalled
+      before rounding the variable charge to cents.
+    </p>
+    <p>
+      To change VAT, the existing price is divided by 1.20 before applying the
+      proposed rate. An excise change also changes the VAT charged on that
+      excise. The combined scenario changes excise first, then applies the
+      proposed VAT. Savings are differences between amounts rounded to cents.
+    </p>
+    <p>
+      Équinoxe estimates a gross budget cost of €
+      {number(electricityBudget.grossBillions)} billion in{' '}
+      {electricityBudget.year} for its excise proposal, or €
+      {number(electricityBudget.netBillions)} billion net after effects on
+      economic activity. The party proposes financing its purchasing-power
+      programme with levies on wealth and high incomes. Final costs for the
+      other proposals depend on eligible consumption and the unspecified
+      replacement tax.
+    </p>
+    <ul class="en-sources">
+      <li>
+        <a href={electricitySources.tariffs} hreflang="fr">
+          Energy regulator · Historical regulated tariffs
+        </a>
+      </li>
+      <li>
+        <a href={electricitySources.csv} hreflang="fr">
+          Base tariff (CSV)
+        </a>{' '}
+        ·{' '}
+        <a href={electricitySources.peakOffPeakCsv} hreflang="fr">
+          Peak and off-peak tariff (CSV)
+        </a>
+      </li>
+      <li>
+        <a href={electricitySources.profiles} hreflang="fr">
+          Regulator’s typical households (PDF)
+        </a>
+      </li>
+      <li>
+        <a href={electricitySources.vat} hreflang="fr">
+          VAT on electricity
+        </a>{' '}
+        ·{' '}
+        <a href={electricitySources.excise} hreflang="fr">
+          Electricity excise from 1 August 2026
+        </a>
+      </li>
+      <li>
+        <a href={electricityBudget.source} hreflang="fr">
+          Équinoxe’s cost estimate (PDF, p. 47)
+        </a>{' '}
+        ·{' '}
+        <a href="/dossiers/electricite-tva-accise/" hreflang="fr">
+          Polradar’s worked calculation (French)
+        </a>
+      </li>
+    </ul>
+  </section>
+</Base>
+
+<script>
+  import '../../../scripts/electricity-calculator';
+</script>
+
+<style>
+  .electricity-layout {
+    align-items: start;
+  }
+  .electricity-row {
+    border-block-start: 1px solid var(--line);
+    padding-block: 0.65rem;
+  }
+  .electricity-row :is(h3, p) {
+    margin: 0 0 0.25rem;
+  }
+  .electricity-row svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 0.32rem;
+    margin-block: 0.38rem;
+    background: #e7eef0;
+  }
+  [data-cap] {
+    fill: #acc9cf;
+  }
+  [data-bar] {
+    fill: #286677;
+  }
+  .electricity-scale {
+    display: flex;
+    justify-content: space-between;
+  }
+  #energy-form .button {
+    margin-inline-end: 0.4rem;
+  }
+</style>

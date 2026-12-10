@@ -11,6 +11,7 @@ import {
 import { candidateById, measureById } from '../../../lib/data';
 import { englishPolicy, englishScope } from '../../../lib/english';
 import { englishInheritance } from '../../../lib/english-inheritance.mjs';
+import { englishSimulatorPath } from '../../../lib/english-simulators.mjs';
 import { everydayCoverageById } from '../../../lib/everyday-data';
 import { householdSimulators } from '../../../lib/household-simulators.mjs';
 import '../../../styles/english.css';
@@ -110,7 +111,7 @@ const sourceTitles = [
   mainClass="en-shell"
 >
   <nav class="breadcrumbs" aria-label="Breadcrumb">
-    <a href="/en/issues/">Policy questions</a>
+    <a href={englishSimulatorPath}>Simulators</a>
     <span aria-hidden="true">/</span>
     <a href={'/en/questions/' + englishInheritance.question + '/'}>
       Gifts and inheritances

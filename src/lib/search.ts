@@ -11,6 +11,7 @@ import { campaignBriefs } from './briefs';
 import { questions } from './questions';
 import { measureSearchText, pollReferenceDate } from './features.mjs';
 import { everydayTools } from './everyday-tools.mjs';
+import { englishSimulatorTools } from './english-simulators.mjs';
 import { specialStudies } from './poll-catalogue-data';
 import { measureDiscovery } from './measure-discovery';
 import {
@@ -36,6 +37,17 @@ export interface SearchEntry {
   scope: string;
   date: string;
 }
+const englishToolSearchTerms = new Map(
+  englishSimulatorTools.map(({ presentation, searches }) => [
+    presentation.id,
+    [presentation.title, ...searches].join('. '),
+  ]),
+);
+function simulatorSearchText(id: string, text: string) {
+  const terms = englishToolSearchTerms.get(id);
+  return terms ? `${text} Recherche en anglais : ${terms}.` : text;
+}
+
 const readerEntries = [
   [
     'repere',
@@ -60,6 +72,24 @@ const readerEntries = [
     '/economie/simulateur-budgetaire/',
     'Simulateur des finances publiques',
     'Calculer l’effet de variations des recettes et dépenses sur le solde public. Comptes de l’Insee et montants des programmes.',
+  ],
+  [
+    'simulateur',
+    '/economie/scenarios/dette/',
+    'Trajectoires de dette publique',
+    'Comparer sur dix ans le ratio dette sur PIB selon la croissance nominale, le coût moyen des intérêts et le solde primaire.',
+  ],
+  [
+    'simulateur',
+    '/economie/scenarios/impot-revenu/',
+    'Impôt sur le revenu et indexation du barème',
+    'Comparer le barème voté, le gel des seuils et une indexation de 2 % à revenu imposable identique.',
+  ],
+  [
+    'simulateur',
+    '/economie/scenarios/csg/',
+    'Comparer les baisses de CSG sur les salaires',
+    'Mesurer le gain sur la paie et le revenu imposable pour deux mesures à salaire brut identique.',
   ],
   [
     'repere',
@@ -450,31 +480,37 @@ async function buildSearchIndex(): Promise<SearchEntry[]> {
         date,
       };
     }),
-    ...everydayTools.map(({ id, href, title, searchTerms, summary }) => ({
-      id: 'outil-economie-simulateurs-' + id,
-      type: 'simulateur',
-      url: href,
-      title,
-      text: summary + ' ' + searchTerms,
-      summary,
-      candidate: '',
-      theme: '',
-      year: '',
-      scope: '',
-      date: '',
-    })),
-    ...readerEntries.map(([type, url, title, text]) => ({
-      id: 'outil' + url.replace(/[^a-z0-9]+/gi, '-').replace(/-$/, ''),
-      type,
-      url,
-      title,
-      text,
-      candidate: '',
-      theme: url.startsWith('/numerique/') ? 'numerique' : '',
-      year: '',
-      scope: '',
-      date: '',
-    })),
+    ...everydayTools.map(({ id: key, href, title, searchTerms, summary }) => {
+      const id = 'outil-economie-simulateurs-' + key;
+      return {
+        id,
+        type: 'simulateur',
+        url: href,
+        title,
+        text: simulatorSearchText(id, summary + ' ' + searchTerms + '.'),
+        summary,
+        candidate: '',
+        theme: '',
+        year: '',
+        scope: '',
+        date: '',
+      };
+    }),
+    ...readerEntries.map(([type, url, title, text]) => {
+      const id = 'outil' + url.replace(/[^a-z0-9]+/gi, '-').replace(/-$/, '');
+      return {
+        id,
+        type,
+        url,
+        title,
+        text: simulatorSearchText(id, text),
+        candidate: '',
+        theme: url.startsWith('/numerique/') ? 'numerique' : '',
+        year: '',
+        scope: '',
+        date: '',
+      };
+    }),
     ...economy.map((series) => ({
       id: 'indicateur-' + series.id,
       type: 'indicateur',
