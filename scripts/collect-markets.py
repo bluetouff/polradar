@@ -187,42 +187,53 @@ def collect(provider):
         }
 
 
-def morning_snapshot_ready(snapshot, now):
+def fresh_morning_providers(snapshot, now):
     morning = now.astimezone(ZoneInfo('Europe/Paris')).replace(
         hour=8, minute=0, second=0, microsecond=0,
     )
     if morning > now:
         morning -= timedelta(days=1)
-    providers = {row['id']: row for row in snapshot['providers']}
-    for provider in FEEDS:
-        row = providers.get(provider)
-        if not row or row['status'] != 'available' or not row['contracts']:
-            return False
+    fresh = {}
+    for row in snapshot['providers']:
+        if row['id'] not in FEEDS or row['status'] != 'available' or not row['contracts']:
+            continue
         observed = datetime.fromisoformat(row['observedAt'].replace('Z', '+00:00'))
-        if not morning <= observed <= now:
-            return False
-    return True
+        if morning <= observed <= now:
+            fresh[row['id']] = row
+    return fresh
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--publish-snapshot', action='store_true', help='Write the reviewed-site input instead of a review artifact; never pushes Git.')
-    mode.add_argument('--catchup', action='store_true', help='Relever uniquement si les deux marchés ne couvrent pas le passage du matin.')
+    mode.add_argument('--catchup', action='store_true', help='Relever les plateformes dont le passage du matin manque.')
+    mode.add_argument('--needs-catchup', action='store_true', help='Lister les plateformes à rattraper sans interroger les sources.')
     args = parser.parse_args()
-    if args.catchup:
+    fresh = {}
+    if args.catchup or args.needs_catchup:
         snapshot = json.loads((ROOT / 'src/data/prediction-markets.json').read_bytes())
-        if morning_snapshot_ready(snapshot, datetime.now(timezone.utc)):
-            print('Les deux relevés couvrent déjà le passage du matin.')
-            return 0
-    data = {'version': 1, 'providers': [collect(provider) for provider in FEEDS]}
+        fresh = fresh_morning_providers(snapshot, datetime.now(timezone.utc))
+    missing = [provider for provider in FEEDS if provider not in fresh]
+    if args.needs_catchup:
+        print(' '.join(missing))
+        return 0
+    if not missing:
+        print('Les deux relevés couvrent déjà le passage du matin.')
+        return 0
+    collected = {provider: collect(provider) for provider in missing}
+    for row in collected.values():
+        print(f"{row['id']}: {row['status']}, {len(row['contracts'])} contracts, {row['observedAt']}")
+    if args.catchup and all(row['status'] == 'unavailable' for row in collected.values()):
+        print('Aucun nouveau relevé disponible. Les données publiées sont conservées.')
+        return 0
+    providers = fresh | collected
+    data = {'version': 1, 'providers': [providers[provider] for provider in FEEDS]}
     target = ROOT / ('src/data/prediction-markets.json' if args.publish_snapshot else 'artifacts/markets-review.json')
     target.parent.mkdir(parents=True, exist_ok=True)
     temporary = target.with_suffix('.tmp')
     temporary.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     temporary.replace(target)
-    for row in data['providers']:
-        print(f"{row['id']}: {row['status']}, {len(row['contracts'])} contracts, {row['observedAt']}")
     return 0 if args.catchup or all(row['status'] == 'available' for row in data['providers']) else 1
 
 

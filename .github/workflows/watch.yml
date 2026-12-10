@@ -14,17 +14,21 @@ on:
       passage:
         description: Familles à relever
         type: choice
-        options: [complet, notices, arcom]
+        options: [complet, notices, arcom, marches]
         default: complet
 permissions: {}
 env:
-  POLRADAR_MARKETS_ONLY: ${{ github.event.schedule == '17 9 * * *' }}
+  POLRADAR_MARKETS_ONLY: ${{ github.event.schedule == '17 9 * * *' || inputs.passage == 'marches' }}
 concurrency:
   group: source-watch
   cancel-in-progress: false
 jobs:
   watch:
-    if: github.repository == 'bluetouff/polradar' && github.ref == 'refs/heads/main' && github.event.schedule != '0 18 * * *' && github.event.schedule != '0 20 * * 0' && github.event.schedule != '17 9 * * *' && inputs.passage != 'notices' && inputs.passage != 'arcom'
+    if: >-
+      github.repository == 'bluetouff/polradar' && github.ref == 'refs/heads/main' &&
+      github.event.schedule != '0 18 * * *' && github.event.schedule != '0 20 * * 0' &&
+      github.event.schedule != '17 9 * * *' && inputs.passage != 'notices' &&
+      inputs.passage != 'arcom' && inputs.passage != 'marches'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
@@ -77,18 +81,32 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ env.POLRADAR_MARKETS_ONLY == 'true' && 'main' || github.sha }}
+          ref: ${{ (env.POLRADAR_MARKETS_ONLY == 'true' || github.event.schedule == '0 18 * * *') && 'main' || github.sha }}
           persist-credentials: false
+      - name: Repérer les marchés dont le relevé manque
+        id: market-plan
+        if: env.POLRADAR_MARKETS_ONLY == 'true' || github.event.schedule == '0 18 * * *'
+        run: |
+          set -euo pipefail
+          missing=$(python3 scripts/collect-markets.py --needs-catchup)
+          if [[ -n "$missing" ]]; then
+            printf 'Relevés à rattraper : %s\n' "$missing"
+            echo 'needed=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'Les deux relevés couvrent déjà le passage du matin.'
+          fi
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: env.POLRADAR_MARKETS_ONLY != 'true' || steps.market-plan.outputs.needed == 'true'
         with:
           node-version-file: .node-version
           cache: npm
       - name: Vérifier la fenêtre sur toute la durée du job
         id: poll-gate
+        if: env.POLRADAR_MARKETS_ONLY != 'true' || steps.market-plan.outputs.needed == 'true'
         run: node scripts/check-poll-publication.mjs 15
       - name: Rattraper les relevés des marchés si nécessaire
         id: market-catchup
-        if: env.POLRADAR_MARKETS_ONLY == 'true'
+        if: steps.market-plan.outputs.needed == 'true'
         run: |
           set -euo pipefail
           python3 scripts/collect-markets.py --catchup >> "$GITHUB_STEP_SUMMARY"
@@ -154,10 +172,13 @@ jobs:
           path: artifacts/
       - name: Intégrer les relevés validés
         if: env.POLRADAR_MARKETS_ONLY != 'true' || steps.market-catchup.outputs.needed == 'true'
+        env:
+          MARKET_CATCHUP: ${{ steps.market-catchup.outputs.needed }}
         run: |
           set -euo pipefail
           if [[ "$POLRADAR_MARKETS_ONLY" == true ]]; then
             node scripts/refresh-data.mjs --markets-only
+            if git diff --quiet -- src/data/prediction-markets.json; then exit 0; fi
             node scripts/daily-report.mjs --markets-only
             npx --no-install prettier --write src/data/{prediction-markets,daily-updates}.json
           elif [[ "$POLRADAR_ARCOM_ONLY" == true ]]; then
@@ -165,7 +186,14 @@ jobs:
             node scripts/daily-report.mjs --arcom-only
           elif [[ "$POLRADAR_NOTICES_ONLY" == true ]]; then
             node scripts/refresh-data.mjs --polls-only
-            node scripts/daily-report.mjs --polls-only
+            options=(--polls-only)
+            if [[ "$MARKET_CATCHUP" == true ]]; then
+              node scripts/refresh-data.mjs --markets-only
+              if ! git diff --quiet -- src/data/prediction-markets.json; then
+                options+=(--with-market-catchup)
+              fi
+            fi
+            node scripts/daily-report.mjs "${options[@]}"
           else
             node scripts/refresh-data.mjs
             node scripts/daily-report.mjs
