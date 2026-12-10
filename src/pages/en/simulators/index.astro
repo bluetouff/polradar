@@ -1,11 +1,14 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import { everydayCoverageById } from '../../../lib/everyday-data';
+import { everydayTools } from '../../../lib/everyday-tools.mjs';
+import '../../../styles/daily-tools.css';
 import { englishSimulatorGroups } from '../../../lib/english-simulators.mjs';
 import { everydayQuestionGroups } from '../../../lib/everyday-questions';
 import { englishQuestions } from '../../../lib/english-questions';
 import Icon from '../../../components/Icon.astro';
 
+const toolIcons = new Map(everydayTools.map(({ id, icon }) => [id, icon]));
 const translations = new Map(
   englishQuestions.map((item) => [item.original.id, item]),
 );
@@ -35,51 +38,30 @@ import '../../../styles/english.css';
   description="Compare French rules and documented campaign proposals on pay, tax, bills and retirement."
   mainClass="en-shell"
 >
-  <header class="en-heading">
-    <h1>French policy simulators</h1>
-    <p>
-      Compare the rules in force with documented proposals. The calculators show
-      their assumptions and link to the original sources.
-    </p>
+  <header class="daily-hero">
+    <div>
+      <div class="daily-hero-title">
+        <span class="daily-hero-icon" aria-hidden="true">
+          <Icon name="fiscalite" />
+        </span>
+        <h1>French policy simulators</h1>
+      </div>
+      <p>
+        Compare the rules in force with documented proposals. The calculators
+        show their assumptions and link to the original sources.
+      </p>
+    </div>
+    <nav aria-label="Everyday policy questions">
+      {groups.map(({ id, title }) => (
+        <a href={'#everyday-' + id}>
+          <span>{title}</span> <Icon name="arrow" />
+        </a>
+      ))}
+      <a href="#calculators">
+        <span>Calculators</span> <Icon name="arrow" />
+      </a>
+    </nav>
   </header>
-  <nav class="en-calculator-nav" aria-label="Simulator groups">
-    <a href="#everyday-policy">Everyday policy questions</a>
-    {englishSimulatorGroups.map(({ key, title }) => (
-      <a href={'#' + key}>{title}</a>
-    ))}
-  </nav>
-
-  <div class="en-columns">
-    {englishSimulatorGroups.map(({ key, title, tools }) => (
-      <section class="en-panel en-stack" aria-labelledby={key}>
-        <h2 id={key}>{title}</h2>
-        <ul class="en-list" role="list">
-          {tools.map(({ key, presentation }) => {
-            const coverage = everydayCoverageById.get(key);
-            return (
-              <li>
-                <a class="en-route calculator-route" href={presentation.url}>
-                  <span>
-                    <strong>{presentation.title}</strong>
-                    <small>{presentation.summary}</small>
-                    {coverage && (
-                      <small>
-                        {coverage.documented} of {coverage.total} tracked
-                        candidates with documented positions
-                      </small>
-                    )}
-                  </span>
-                  <span class="en-route-arrow" aria-hidden="true">
-                    →
-                  </span>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-    ))}
-  </div>
   <section
     class="en-stack"
     id="everyday-policy"
@@ -117,6 +99,59 @@ import '../../../styles/english.css';
       ))}
     </div>
   </section>
+  <section class="daily-calculators" aria-labelledby="calculators">
+    <h2 id="calculators" tabindex="-1">
+      Calculators
+    </h2>
+    <nav class="daily-tool-navigation" aria-label="Simulator groups">
+      {englishSimulatorGroups.map(({ key, title }) => (
+        <a href={'#' + key}>{title}</a>
+      ))}
+    </nav>
+    <div class="daily-directory">
+      {englishSimulatorGroups.map(({ key, title, tools }) => (
+        <section class="daily-group" data-group={key} aria-labelledby={key}>
+          <h3 id={key} tabindex="-1">
+            {title}
+          </h3>
+          <div class="daily-tools">
+            {tools.map(({ key, presentation }) => {
+              const coverage = everydayCoverageById.get(key);
+              return (
+                <a class="daily-tool" href={presentation.url}>
+                  <span class="daily-icon" aria-hidden="true">
+                    <Icon name={toolIcons.get(key) ?? 'fiscalite'} />
+                  </span>
+                  <span class="daily-tool-text">
+                    <strong>{presentation.title}</strong>
+                    <span>{presentation.summary}</span>
+                    {coverage && (
+                      <>
+                        <span class="daily-tool-coverage">
+                          {coverage.documented} of {coverage.total} candidates
+                          with documented positions
+                        </span>
+                        <meter
+                          aria-hidden="true"
+                          min={0}
+                          max={coverage.total}
+                          value={coverage.documented}
+                        />
+                      </>
+                    )}
+                  </span>
+                  <Icon name="arrow" />
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+    </div>
+    <p class="daily-note">
+      <Icon name="chiffrement" /> Amounts you enter stay in your browser.
+    </p>
+  </section>
 </Base>
 
 <style>
@@ -125,15 +160,6 @@ import '../../../styles/english.css';
     align-items: center;
     gap: 0.45rem;
     color: var(--accent);
-  }
-  .en-calculator-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1rem;
-    margin-block: 0 1rem;
-  }
-  .en-calculator-nav a {
-    padding-block: 0.45rem;
   }
   .calculator-route {
     display: grid;

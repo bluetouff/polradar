@@ -1,0 +1,30 @@
+---
+import { activeCandidates } from '../lib/data';
+import type { EnglishQuestion } from '../lib/english-questions';
+interface Props {
+  questions: EnglishQuestion[];
+}
+const { questions } = Astro.props;
+const tracked = activeCandidates.length;
+---
+
+<ul role="list">
+  {questions.map(({ original, title, url }) => (
+    <li data-issue-question data-candidates={original.candidateIds.join(' ')}>
+      <a href={url}>
+        <span>{title}</span>
+        <span class="q-count">
+          <small>
+            {original.candidateIds.length} / {tracked}
+          </small>
+          <meter
+            min="0"
+            max={tracked}
+            value={original.candidateIds.length}
+            aria-label="Candidates with a sourced answer"
+          />
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>

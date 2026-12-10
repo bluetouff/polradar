@@ -11,6 +11,7 @@ import SearchResultCards from '../components/SearchResultCards.astro';
 import AnswerResults from '../components/AnswerResults.astro';
 import SearchQuery from '../components/SearchQuery.astro';
 import { pageRange } from '../lib/pagination';
+import '../styles/search-workbench.css';
 interface Props {
   page?: number;
 }
@@ -303,15 +304,6 @@ const recent = current
     .search-workbench[inert] {
       display: none;
     }
-  }
-  .search-workbench {
-    max-width: 56rem;
-    margin-block-start: 0.9rem;
-    padding: clamp(0.75rem, 2vw, 1.15rem);
-    border: 1px solid var(--line);
-    border-radius: var(--surface-radius);
-    background: var(--panel-gradient);
-    box-shadow: inset 0 1px 0 #ffffffba;
   }
   .search-workbench .reader-options {
     margin-block-end: 0;

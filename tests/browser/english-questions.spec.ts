@@ -116,3 +116,20 @@ test('the exported proposal address lands on the translated version', async ({
     target.getByRole('link', { name: 'Full record (French)' }),
   ).toHaveAttribute('href', '/mesures/attal-retraites-1/#version-2');
 });
+
+test('refines the English issues index and restores its filters through the URL', async ({
+  page,
+}) => {
+  await page.goto('/en/issues/');
+  const filters = page.getByRole('search');
+  await filters.getByRole('searchbox').fill('rents capped');
+  await filters
+    .getByRole('combobox', { name: 'Topic', exact: true })
+    .selectOption('logement');
+  await expect(page.getByRole('status')).toHaveText('1 question');
+  const topic = page.locator('[data-issue-topic="logement"]');
+  await expect(topic.getByRole('link', { name: title })).toBeVisible();
+  await page.reload();
+  await expect(filters.getByRole('searchbox')).toHaveValue('rents capped');
+  await expect(topic.getByRole('link', { name: title })).toBeVisible();
+});

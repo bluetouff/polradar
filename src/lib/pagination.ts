@@ -37,15 +37,17 @@ export function pageNumbers({ page, pages }: PageRange): (number | null)[] {
   }
   return result;
 }
-export function rangeText(r: PageRange) {
+export function rangeText(r: PageRange, language: 'fr' | 'en' = 'fr') {
+  if (language === 'en')
+    return r.total ? `${r.start + 1}–${r.end} of ${r.total}` : 'No results';
   return r.total ? `${r.start + 1} à ${r.end} sur ${r.total}` : '0 résultat';
 }
-export function pagerLinks(r: PageRange) {
+export function pagerLinks(r: PageRange, language: 'fr' | 'en' = 'fr') {
   return [
     {
       kind: 'prev',
       text: '‹',
-      label: 'Page précédente',
+      label: language === 'en' ? 'Previous page' : 'Page précédente',
       number: r.page > 1 ? r.page - 1 : null,
     },
     ...pageNumbers(r).map((n) => ({
@@ -57,7 +59,7 @@ export function pagerLinks(r: PageRange) {
     {
       kind: 'next',
       text: '›',
-      label: 'Page suivante',
+      label: language === 'en' ? 'Next page' : 'Page suivante',
       number: r.page < r.pages ? r.page + 1 : null,
     },
   ];

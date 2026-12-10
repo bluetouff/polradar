@@ -77,6 +77,41 @@ for (const viewport of [
         await fits(page);
       });
 
+      test('filters the candidate registry and opens the relevant policy section by keyboard', async ({
+        page,
+      }) => {
+        await page.goto('/en/candidates/');
+        const registry = page.locator('[data-candidate-controls]');
+        await registry.getByRole('searchbox').fill('melenchon');
+        await registry
+          .getByLabel('Candidacy status')
+          .selectOption({ label: 'Declared candidacy' });
+        await registry
+          .getByLabel('Show records by topic')
+          .selectOption('logement');
+        await expect(registry.getByRole('status')).toHaveText(
+          '1 profile · 1 with records on this topic',
+        );
+        const profile = page
+          .locator('.candidate-gallery')
+          .getByRole('link', { name: /Jean-Luc Mélenchon/ });
+        await expect(profile).toHaveAttribute(
+          'href',
+          '/en/candidates/melenchon/#theme-logement',
+        );
+        await page.reload();
+        await expect(registry.getByLabel('Show records by topic')).toHaveValue(
+          'logement',
+        );
+        await profile.focus();
+        await profile.press('Enter');
+        await expect(page.locator('#theme-logement > details')).toHaveAttribute(
+          'open',
+          '',
+        );
+        await fits(page);
+      });
+
       test('the comparison loads a selected topic and shows both candidates at the appropriate width', async ({
         page,
       }) => {

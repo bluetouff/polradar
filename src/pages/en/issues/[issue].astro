@@ -1,5 +1,8 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import EnglishQuestionList from '../../../components/EnglishQuestionList.astro';
+import '../../../styles/questions.css';
 import { activeCandidates } from '../../../lib/data';
 import {
   englishQuestionTopics,
@@ -43,32 +46,27 @@ const { topic, explainers } = Astro.props;
   <nav aria-label="Breadcrumb">
     <a href="/en/issues/">Policy questions</a>
   </nav>
-  <header class="en-heading">
-    <h1>{topic.label}</h1>
-    <p>
-      {topic.questions.length} questions. Coverage counts the profiles with a
-      sourced answer among the {activeCandidates.length} active profiles
-      tracked.
-    </p>
-    {topic.id === 'retraites' && (
+  <header class="q-intro">
+    <div>
+      <h1>{topic.label}</h1>
       <p>
-        <a href={englishRetirementPath}>
-          Compare retirement ages and contribution rules
-        </a>
+        {topic.questions.length} questions. Coverage counts the profiles with a
+        sourced answer among the {activeCandidates.length} active profiles
+        tracked.
       </p>
-    )}
+      {topic.id === 'retraites' && (
+        <p>
+          <a href={englishRetirementPath}>
+            Compare retirement ages and contribution rules
+          </a>
+        </p>
+      )}
+    </div>
+    <Icon name={topic.icon} />
   </header>
-  <ul class="en-list en-panel en-question-index" role="list">
-    {topic.questions.map(({ original, title, url }) => (
-      <li>
-        <a href={url}>{title}</a>
-        <small>
-          {original.candidateIds.length} of {activeCandidates.length} with a
-          sourced answer
-        </small>
-      </li>
-    ))}
-  </ul>
+  <div class="q-topic">
+    <EnglishQuestionList questions={topic.questions} />
+  </div>
   {explainers.length > 0 && (
     <section class="en-panel en-stack" aria-labelledby="topic-explainers">
       <h2 id="topic-explainers">Explainers on {topic.label.toLowerCase()}</h2>
