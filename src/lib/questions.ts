@@ -557,6 +557,7 @@ const additions: Definition[] = [
       'retailleau-stabiliser-le-prix-de-lelectricite-par-un-contrat-a-double-sens-v1',
       'retailleau-lci-baisser-electricite-equivalent-deux-mois-v1',
       'roussel-programme-baisser-gaz-electricite-trente-pour-cent-v2',
+      'roussel-novembre-tva-energie-55-v2',
       'saforcada-prix-electricite-fonde-couts-francais-v1',
       'tinland-tva-energie-5-5-v1',
       'villepin-rapprocher-les-factures-delectricite-du-cout-de-production-du-parc-francais-v2',
@@ -567,6 +568,8 @@ const additions: Definition[] = [
     relatedByVersion: {
       'attal-stabilite-prix-electricite-v1':
         'Le plan sur l’intelligence artificielle traite du prix payé par les entreprises et les centres de calcul.',
+      'roussel-sortir-marche-europeen-electricite-v2':
+        'Le texte traite de l’organisation du marché et du maintien des interconnexions. Le tarif payé par les ménages reste à préciser.',
     },
     related: {
       label: 'Simuler les mesures sur sa facture d’électricité',
@@ -2377,6 +2380,7 @@ const additions: Definition[] = [
     terms:
       'électricité marché européen soutien local renouvelables hydroélectricité stockage hydrocarbures mines',
     versions: [
+      'roussel-sortir-marche-europeen-electricite-v2',
       'branco-voie-conditionner-aides-energies-alternatives-fabrication-locale-v1',
       'branco-voie-arreter-privatisation-hydroelectricite-v1',
       'branco-voie-stocker-electricite-limiter-ecretement-v1',
@@ -2835,6 +2839,7 @@ const additions: Definition[] = [
     terms:
       'autonomie gouvernance évaluation établissements programmes carte scolaire',
     versions: [
+      'philippe-education-2-v4',
       'retailleau-lr-rh-enseignants-rectorats-v1',
       'retailleau-lr-regrouper-ecoles-autour-college-v1',
       'retailleau-lr-suppression-conseil-superieur-programmes-v1',
@@ -3247,6 +3252,7 @@ const additions: Definition[] = [
     title: 'Comment développer la mobilité électrique ?',
     terms: 'voitures électriques véhicules électriques mobilité électrique',
     versions: [
+      'roussel-rmc-aide-achat-voiture-electrique-produite-en-france-v1',
       'melenchon-conversion-vehicules-electriques-2-millions-v1',
       'melenchon-categorie-europeenne-petits-vehicules-36m-v1',
       'melenchon-flottes-entreprises-achats-electriques-90-v1',
@@ -5123,7 +5129,7 @@ const additionalAnswers: Record<string, string[]> = {
     'hatchikian-transmission-artisanat-exoneration-credit-v1',
     'retailleau-2026-baisser-droits-succession-quinquennat-v1',
     'attal-complement-gel-droit-successions-v1',
-    'ecologistes-programme-deux-tranches-fiscalite-successions-v1',
+    'ecologistes-programme-deux-tranches-fiscalite-successions-v2',
     'ecologistes-programme-affecter-droits-succession-branche-autonomie-v1',
     'branco-voie-reformer-droits-succession-grands-patrimoines-v1',
     'branco-voie-calculer-droits-heritage-selon-fortune-heritiers-v1',
@@ -5333,7 +5339,7 @@ const additionalAnswers: Record<string, string[]> = {
     'saforcada-elargir-perimetre-referendum-presidentiel-article-11-v1',
     'saforcada-remplacer-rip-petition-suivie-vote-parlementaire-v1',
     'rn-soutenir-referendum-initiative-citoyenne-v1',
-    'philippe-referendum-cadre-articles-11-et-89-v1',
+    'philippe-referendum-cadre-articles-11-et-89-v2',
     'tinland-referendum-populaire-un-pour-cent-v1',
     'lisnard-referendum-initiative-populaire-v2',
     'dubuisson-referendum-decisions-essentielles-v2',
@@ -5620,7 +5626,7 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-lr-choix-universites-criteres-transparents-v1',
     'place-publique-controle-enseignement-superieur-prive-lucratif-v1',
     'place-publique-renover-campus-energie-biodiversite-v1',
-    'philippe-nov28-laisser-chaque-universite-definir-ses-propres-regles-de-selection-v1',
+    'philippe-nov28-laisser-chaque-universite-definir-ses-propres-regles-de-selection-v2',
     'labib-garantir-place-master-apres-licence-v1',
 
     'polony-reformer-parcoursup-transparence-v2',
@@ -6258,7 +6264,9 @@ const additionalAnswers: Record<string, string[]> = {
     'roussel-loi-protection-audiovisuel-public-medias-v1',
     'lisnard-supprimer-subventions-presse-v1',
     'lisnard-nov29-refuser-label-information-public-v1',
-    'melenchon-livre-encadrer-concentration-medias-presse-reseaux-v1',
+    'melenchon-livre-encadrer-concentration-medias-presse-reseaux-v2',
+    'melenchon-renforcer-conseil-deontologie-medias-v2',
+    'melenchon-refonder-aides-presse-diversite-v2',
     'glucksmann-lutter-contre-concentration-medias-grands-actionnaires-v1',
     'hatchikian-fin-aides-medias-prives-v1',
     'hatchikian-supprimer-emissions-debat-partisanes-v1',
@@ -10003,7 +10011,7 @@ const additionalAnswers: Record<string, string[]> = {
   ],
   'fiscalite-tva-consommation': [
     'roussel-ffb-tva-materiaux-biosources-v1',
-    'roussel-novembre-tva-energie-55-v1',
+    'roussel-novembre-tva-energie-55-v2',
     'lepen-passer-tva-zero-panier-alimentation-hygiene-v1',
     'ncho-tva-necessite-energie-v1',
     'villepin-chronique-conserver-tva-reduite-produits-essentiels-v1',
@@ -11215,6 +11223,10 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'La proposition concerne le partage des informations entre les professionnels qui interviennent dans les soins.',
   },
   'institutions-declenchement-referendum': {
+    'philippe-bfmtv-referendums-lois-cadres-v1':
+      'Le vote porterait sur le cadre de la loi. Le Parlement en préciserait les dispositions.',
+    'philippe-bfmtv-votations-article-11-bis-v1':
+      'Les électeurs se prononceraient chaque année sur des questions d’orientation. Les modalités de déclenchement restent à préciser.',
     'hatchikian-referendum-national-reorganisation-territoriale-v1':
       'Il s’agit d’un référendum prévu pour ce projet territorial. Le passage ne reprend pas les règles de déclenchement des référendums nationaux.',
     'branco-voie-referendum-rupture-dans-six-mois-v1':
