@@ -1,25 +1,39 @@
 ---
 import type { EverydayCoverage } from '../lib/everyday-data';
+import { englishCandidatePath } from '../lib/english';
 
 interface Props {
   coverage: EverydayCoverage;
+  language?: 'fr' | 'en';
 }
-const { unlinked } = Astro.props.coverage;
+const {
+  coverage: { unlinked },
+  language = 'fr',
+} = Astro.props;
+const english = language === 'en';
 ---
 
 {unlinked.length > 0 && (
   <details class="unlinked-positions">
     <summary>
-      {unlinked.length} candidatures sans position individuelle reliée
+      {unlinked.length}{' '}
+      {english
+        ? 'candidates without a linked individual position'
+        : 'candidatures sans position individuelle reliée'}
     </summary>
     <p>
-      Cette liste décrit les sources reliées à ce sujet dans Polradar. D’autres
-      déclarations peuvent exister.
+      {english
+        ? 'This list covers the sources Polradar has linked to this issue. Other statements may exist.'
+        : 'Cette liste décrit les sources reliées à ce sujet dans Polradar. D’autres déclarations peuvent exister.'}
     </p>
     <ul>
       {unlinked.map(({ id, name }) => (
         <li>
-          <a href={'/candidats/' + id + '/'}>{name}</a>
+          <a
+            href={english ? englishCandidatePath(id) : '/candidats/' + id + '/'}
+          >
+            {name}
+          </a>
         </li>
       ))}
     </ul>

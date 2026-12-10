@@ -4,6 +4,7 @@ import measures from '../src/data/measures.json' with { type: 'json' };
 import {
   evaluateHousehold,
   householdSimulators,
+  householdValue,
 } from '../src/lib/household-simulators.mjs';
 
 const example = (simulator) =>
@@ -49,6 +50,23 @@ test('le barème en ligne directe reproduit l’exemple officiel avant arrondi',
   assert.equal(calculate('108073')[0], 40370);
   assert.equal(calculate('115932')[0], 138075);
   assert.equal(calculate('115933')[0], 138095);
+});
+
+test('English grouping and display use the same inheritance tax calculation', () => {
+  const evaluate = (share) => evaluateHousehold('successions', { share }, 'en');
+  assert.deepEqual(
+    evaluate('150,000'),
+    evaluateHousehold('successions', { share: '150 000' }),
+  );
+  assert.deepEqual(evaluate('100,001'), { amounts: [5, 0, null, 0] });
+  assert.deepEqual(evaluate('20,000,001'), { invalid: 'share' });
+  for (const invalid of ['150,00', '150.000', '15,00,000', '-1'])
+    assert.deepEqual(evaluate(invalid), { invalid: 'share' });
+  assert.equal(householdValue(819435, 'euros', 'en'), '€8,194.35');
+  assert.equal(householdValue(null, 'euros', 'en'), 'Cannot be quantified');
+  assert.deepEqual(evaluateHousehold('successions', { share: '150,000' }), {
+    invalid: 'share',
+  });
 });
 
 test('la révision du loyer reproduit le cas publié sans mélanger les scénarios', () => {

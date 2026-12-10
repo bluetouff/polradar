@@ -14,6 +14,10 @@ Depuis une réponse anglaise, reprenez l’identifiant de la fiche et sa version
 
 Certaines propositions disposent d’une fiche détaillée sous `/en/records/{id}/`. Leur carte dans le dossier du candidat et leurs réponses dans les questions de programme ouvrent la fiche anglaise. Les deux versions de la page se relient par le sélecteur de langue. Le titre et le résumé proviennent du même registre que les exports, REST et MCP. La version, les nombres, l’auteur, les dates et les liens de preuve sont tirés de la fiche source. Les libellés, les champs de détail et les repères de citation sont liés par empreinte aux données françaises. Un changement de version ou de contenu retire le lien détaillé jusqu’à la relecture.
 
+La recherche anglaise relie « inheritance tax » au simulateur `/en/simulators/inheritance-tax/`. L’interface reconnaît l’identifiant du simulateur dans les résultats du catalogue et présente son équivalent anglais à côté de la page originale citée. `/api/presentations-en.json` expose cette paire sous `simulators`. Les réponses REST et MCP citent l’URL canonique française du simulateur. Le formulaire accepte les séparateurs de milliers anglais. Les deux pages utilisent le même barème, les mêmes hypothèses, les mêmes propositions et un calcul exécuté dans le navigateur.
+
+Le lot 8 reprend 800 résumés automatiques dans 22 dossiers. La sélection donne la priorité aux successions, puis aux dossiers principaux en privilégiant la fiscalité, les retraites, le logement, la santé et le travail. La relecture part du titre et du résumé français associés à chaque version. Elle conserve les montants, les échéances, le périmètre et les limites indiquées. Le registre lie la traduction relue à l’empreinte des données françaises afin que les révisions suivantes conservent le même contrôle.
+
 ## Questions de programme
 
 L’index anglais `/en/issues/` reprend les quatorze thèmes du répertoire des questions. Les intitulés de `src/data/english-questions.json` sont liés au thème et au titre français par une empreinte SHA-256. Une question ajoutée ou modifiée reste disponible dans le répertoire français pendant sa traduction.

@@ -5,30 +5,47 @@ interface Props {
   coverage: EverydayCoverage;
   positionsHref: string;
   calculationHref?: string;
+  language?: 'fr' | 'en';
 }
 
-const { coverage, positionsHref, calculationHref } = Astro.props;
+const {
+  coverage,
+  positionsHref,
+  calculationHref,
+  language = 'fr',
+} = Astro.props;
+const english = language === 'en';
 const { documented, total, collectives, calculated } = coverage;
 ---
 
-<aside class="everyday-coverage" aria-label="Propositions documentées">
+<aside
+  class="everyday-coverage"
+  aria-label={english ? 'Documented proposals' : 'Propositions documentées'}
+>
   <dl>
     <div>
-      <dt>Candidatures documentées</dt>
+      <dt>
+        {english
+          ? 'Candidates with documented positions'
+          : 'Candidatures documentées'}
+      </dt>
       <dd>
-        <strong>{documented}</strong> sur {total} suivies
+        <strong>{documented}</strong> {english ? 'of' : 'sur'} {total}{' '}
+        {english ? 'tracked' : 'suivies'}
       </dd>
     </div>
     {collectives > 0 && (
       <div>
-        <dt>Attributions collectives</dt>
+        <dt>{english ? 'Collective authors' : 'Attributions collectives'}</dt>
         <dd>
           <strong>{collectives}</strong>
         </dd>
       </div>
     )}
     <div>
-      <dt>Propositions testées ici</dt>
+      <dt>
+        {english ? 'Proposals modelled here' : 'Propositions testées ici'}
+      </dt>
       <dd>
         <strong>{calculated}</strong>
       </dd>
@@ -36,11 +53,14 @@ const { documented, total, collectives, calculated } = coverage;
   </dl>
   <div class="coverage-actions">
     <a class="button" href={positionsHref}>
-      Lire les {coverage.positions.length} propositions ↓
+      {english
+        ? 'Read ' + coverage.positions.length + ' proposals'
+        : 'Lire les ' + coverage.positions.length + ' propositions'}{' '}
+      ↓
     </a>
     {calculationHref && (
       <a class="button" href={calculationHref}>
-        Faire le calcul
+        {english ? 'Use the calculator' : 'Faire le calcul'}
       </a>
     )}
   </div>

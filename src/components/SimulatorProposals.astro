@@ -1,7 +1,12 @@
 ---
 import Icon from './Icon.astro';
-import { collectiveLabel } from '../lib/attribution.mjs';
+import { collectiveLabel, unspecifiedCollective } from '../lib/attribution.mjs';
 import { candidateById, measureById, scopes } from '../lib/data';
+import {
+  englishPolicy,
+  englishPolicyPath,
+  englishTopics,
+} from '../lib/english';
 import '../styles/comparison-tabs.css';
 
 interface Props {
@@ -9,9 +14,17 @@ interface Props {
   heading: string;
   positions: { measure: string; detail?: string; calculated?: boolean }[];
   compact?: boolean;
+  language?: 'fr' | 'en';
 }
 
-const { id, heading, positions, compact = false } = Astro.props;
+const {
+  id,
+  heading,
+  positions,
+  compact = false,
+  language = 'fr',
+} = Astro.props;
+const english = language === 'en';
 const listId = id + '-liste';
 const ProposalTitle = compact ? 'h3' : 'h4';
 const groups = new Map<
@@ -21,6 +34,9 @@ const groups = new Map<
     title: string;
     detail: string;
     scope: string;
+    href: string;
+    language: 'en' | 'fr';
+    machine?: boolean;
     calculated: boolean;
     withdrawn: boolean;
   }[]
@@ -29,13 +45,29 @@ for (const position of positions) {
   const measure = measureById(position.measure);
   const candidate = candidateById(measure.candidate);
   const collective = collectiveLabel(measure);
-  const author = collective ?? candidate.name;
+  const author =
+    english && collective === unspecifiedCollective
+      ? 'Party document'
+      : (collective ?? candidate.name);
+  const translation = english ? englishPolicy(measure) : undefined;
+  const topic =
+    translation && englishTopics.find(({ id }) => id === measure.theme);
+  const href =
+    translation && topic
+      ? (translation.detailHref ??
+        englishPolicyPath(candidate.id, topic.slug) +
+          '#' +
+          translation.versionId)
+      : '/mesures/' + measure.id + '/';
   if (!groups.has(author)) groups.set(author, []);
   groups.get(author)!.push({
     id: measure.id,
-    title: measure.title,
-    detail: position.detail ?? measure.description,
-    scope: scopes[measure.scope],
+    title: translation?.title ?? measure.title,
+    detail: position.detail ?? translation?.summary ?? measure.description,
+    scope: translation?.scope ?? scopes[measure.scope],
+    href,
+    language: translation?.lang === 'en' ? 'en' : 'fr',
+    machine: translation?.machineTranslated,
     calculated: position.calculated ?? false,
     withdrawn: !collective && !!candidate.withdrawnOn,
   });
@@ -50,6 +82,7 @@ const registry = [...groups].sort(([a], [b]) => a.localeCompare(b, 'fr'));
   ]}
   aria-labelledby={id}
   data-simulator-proposals
+  data-proposal-language={language}
 >
   <header class="simulator-proposal-heading">
     <div>
@@ -57,14 +90,17 @@ const registry = [...groups].sort(([a], [b]) => a.localeCompare(b, 'fr'));
         {heading}
       </h2>
       <p data-proposal-count role="status">
-        {positions.length} proposition{positions.length === 1 ? '' : 's'}
+        {positions.length} {english ? 'proposal' : 'proposition'}
+        {positions.length === 1 ? '' : 's'}
       </p>
     </div>
     {registry.length > 1 && !compact && (
       <label class="simulator-proposal-filter" hidden>
-        Filtrer par attribution
+        {english ? 'Filter by author' : 'Filtrer par attribution'}
         <select data-proposal-filter aria-controls={listId}>
-          <option value="">Toutes les attributions</option>
+          <option value="">
+            {english ? 'All authors' : 'Toutes les attributions'}
+          </option>
           {registry.map(([author], index) => (
             <option value={index}>{author}</option>
           ))}
@@ -77,20 +113,28 @@ const registry = [...groups].sort(([a], [b]) => a.localeCompare(b, 'fr'));
         data-proposal-controls
         hidden
       >
-        <legend>Comparer les propositions par attribution</legend>
+        <legend>
+          {english
+            ? 'Compare proposals by author'
+            : 'Comparer les propositions par attribution'}
+        </legend>
         <label class="simulator-proposal-filter">
-          Première attribution
+          {english ? 'First author' : 'Première attribution'}
           <select data-proposal-filter aria-controls={listId}>
-            <option value="">Toutes les attributions</option>
+            <option value="">
+              {english ? 'All authors' : 'Toutes les attributions'}
+            </option>
             {registry.map(([author], index) => (
               <option value={index}>{author}</option>
             ))}
           </select>
         </label>
         <label class="simulator-proposal-filter">
-          Deuxième attribution (facultative)
+          {english
+            ? 'Second author (optional)'
+            : 'Deuxième attribution (facultative)'}
           <select data-proposal-compare aria-controls={listId} disabled>
-            <option value="">Aucune</option>
+            <option value="">{english ? 'None' : 'Aucune'}</option>
             {registry.map(([author], index) => (
               <option value={index}>{author}</option>
             ))}
@@ -103,7 +147,7 @@ const registry = [...groups].sort(([a], [b]) => a.localeCompare(b, 'fr'));
           aria-controls={listId}
           hidden
         >
-          Afficher toutes les attributions
+          {english ? 'Show all authors' : 'Afficher toutes les attributions'}
         </button>
       </fieldset>
     )}
@@ -112,7 +156,7 @@ const registry = [...groups].sort(([a], [b]) => a.localeCompare(b, 'fr'));
     <div
       class="comparison-tabs"
       role="tablist"
-      aria-label="Attributions comparées"
+      aria-label={english ? 'Authors compared' : 'Attributions comparées'}
       data-proposal-tabs
       hidden
     >
@@ -135,28 +179,43 @@ const registry = [...groups].sort(([a], [b]) => a.localeCompare(b, 'fr'));
             {proposals.map((proposal) => (
               <li class="simulator-proposal-detail" data-simulator-position>
                 <ProposalTitle>
-                  <a href={'/mesures/' + proposal.id + '/'}>{proposal.title}</a>
+                  <a
+                    href={proposal.href}
+                    lang={english ? proposal.language : undefined}
+                  >
+                    {proposal.title}
+                  </a>
                 </ProposalTitle>
-                <p>{proposal.detail}</p>
+                <p lang={english ? proposal.language : undefined}>
+                  {proposal.detail}
+                </p>
                 <p class="simulator-proposal-scope">
                   <span>
                     <Icon name="source" />
                     {proposal.scope}
                   </span>
                   <span>
-                    <a href={'/mesures/' + proposal.id + '/#sources'}>
-                      Sources
+                    <a
+                      href={'/mesures/' + proposal.id + '/#sources'}
+                      hreflang={english ? 'fr' : undefined}
+                    >
+                      {english ? 'Original sources' : 'Sources'}
                     </a>
                   </span>
                   {proposal.calculated && (
                     <span class="simulator-proposal-tag">
-                      Dans les résultats
+                      {english
+                        ? 'Included in the calculation'
+                        : 'Dans les résultats'}
                     </span>
                   )}
                   {proposal.withdrawn && (
                     <span class="simulator-proposal-tag">
-                      Candidature retirée
+                      {english ? 'Candidacy withdrawn' : 'Candidature retirée'}
                     </span>
+                  )}
+                  {english && proposal.machine && (
+                    <span>Machine translation</span>
                   )}
                 </p>
               </li>
@@ -172,9 +231,8 @@ const registry = [...groups].sort(([a], [b]) => a.localeCompare(b, 'fr'));
                     <span>{author}</span>
                     <span class="simulator-proposal-group-count">
                       {proposals.length +
-                        (proposals.length === 1
-                          ? ' proposition'
-                          : ' propositions')}
+                        (english ? ' proposal' : ' proposition') +
+                        (proposals.length === 1 ? '' : 's')}
                     </span>
                   </summary>
                   {items}
@@ -191,7 +249,11 @@ const registry = [...groups].sort(([a], [b]) => a.localeCompare(b, 'fr'));
       })}
     </ul>
   ) : (
-    <p>Aucune proposition reliée à ce cas dans le corpus.</p>
+    <p>
+      {english
+        ? 'The corpus includes no proposals linked to this scenario.'
+        : 'Aucune proposition reliée à ce cas dans le corpus.'}
+    </p>
   )}
 </section>
 
@@ -206,6 +268,10 @@ const registry = [...groups].sort(([a], [b]) => a.localeCompare(b, 'fr'));
     );
     const count = section.querySelector('[data-proposal-count]');
     if (!filter?.parentElement || !count) continue;
+    const noun =
+      section.getAttribute('data-proposal-language') === 'en'
+        ? 'proposal'
+        : 'proposition';
 
     const controls =
       section.querySelector<HTMLElement>('[data-proposal-controls]') ??
@@ -293,7 +359,7 @@ const registry = [...groups].sort(([a], [b]) => a.localeCompare(b, 'fr'));
           }
         }
       }
-      const countLabel = total + ' proposition' + (total === 1 ? '' : 's');
+      const countLabel = total + ' ' + noun + (total === 1 ? '' : 's');
       if (count.textContent !== countLabel) count.textContent = countLabel;
       if (returnFocus) {
         filter.focus({ preventScroll: true });

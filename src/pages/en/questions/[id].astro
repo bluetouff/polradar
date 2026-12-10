@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import EnglishQuestionPositions from '../../../components/EnglishQuestionPositions.astro';
 import EnglishSource from '../../../components/EnglishSource.astro';
+import { englishInheritance } from '../../../lib/english-inheritance.mjs';
 import { activeCandidates } from '../../../lib/data';
 import { englishDate, englishSource } from '../../../lib/english';
 import {
@@ -63,6 +64,14 @@ const documented = activeCandidates.filter(({ id }) => grouped.has(id));
           ·{' '}
           <a href={englishRetirementPath}>
             Compare retirement ages and contribution rules
+          </a>
+        </>
+      )}
+      {original.id === englishInheritance.question && (
+        <>
+          {' · '}
+          <a href={englishInheritance.url}>
+            Use the inheritance tax calculator
           </a>
         </>
       )}
