@@ -2,92 +2,116 @@
 import { euro, payrolls } from '../lib/csg-paie.mjs';
 interface Props {
   headingLevel?: 2 | 3;
+  language?: 'fr' | 'en';
 }
 const Heading = Astro.props.headingLevel === 3 ? 'h3' : 'h2';
+const { language = 'fr' } = Astro.props;
+const english = language === 'en';
 const sample = payrolls[0];
 ---
 
 <section class="pay-calc" aria-labelledby="calculer-csg">
   <div>
     <Heading id="calculer-csg" tabindex="-1">
-      Calculez la CSG sur votre salaire
+      {english
+        ? 'Calculate CSG on your salary'
+        : 'Calculez la CSG sur votre salaire'}
     </Heading>
     <p>
-      Barème 2026 pour un salarié du privé au régime général, payé douze mois à
-      l’identique. Saisissez le brut mensuel ordinaire, hors primes et
-      compléments. Le montant reste dans votre navigateur.
+      {english
+        ? 'The 2026 rates apply to a private sector employee under the general scheme with twelve equal monthly payments. Enter ordinary gross monthly pay before bonuses or supplements. The amount stays in your browser.'
+        : 'Barème 2026 pour un salarié du privé au régime général, payé douze mois à l’identique. Saisissez le brut mensuel ordinaire, hors primes et compléments. Le montant reste dans votre navigateur.'}
     </p>
-    <form id="salary-form" hidden novalidate>
-      <label for="salary-gross">Salaire brut mensuel en euros</label>
+    <form id="salary-form" data-language={language} hidden novalidate>
+      <label for="salary-gross">
+        {english ? 'Gross monthly pay (€)' : 'Salaire brut mensuel en euros'}
+      </label>
       <div>
         <input
           type="text"
           inputmode="decimal"
           id="salary-gross"
-          value="2 000"
+          value={english ? '2,000' : '2 000'}
           maxlength="24"
           autocomplete="off"
           aria-describedby="salary-feedback"
         />
         <button type="submit" class="button">
-          Calculer
+          {english ? 'Calculate' : 'Calculer'}
         </button>
       </div>
     </form>
     <p id="salary-feedback" role="status" aria-live="polite"></p>
     <noscript>
-      <p>Exemple pour 2 000 € bruts par mois.</p>
+      <p>
+        {english
+          ? 'Example for €2,000 gross monthly pay.'
+          : 'Exemple pour 2 000 € bruts par mois.'}
+      </p>
     </noscript>
-    <a href="/questions/fiscalite-csg-salaires/#couverture">
-      Comparer les propositions sur la CSG ↗
+    <a
+      href={
+        english
+          ? '/en/questions/fiscalite-csg-salaires/'
+          : '/questions/fiscalite-csg-salaires/#couverture'
+      }
+    >
+      {english
+        ? 'Compare CSG proposals'
+        : 'Comparer les propositions sur la CSG ↗'}
     </a>
   </div>
   <div>
     <dl class="pay-values" id="salary-result">
       <div>
-        <dt>CSG mensuelle</dt>
-        <dd id="salary-total">{euro(sample.total)}</dd>
+        <dt>{english ? 'Monthly CSG' : 'CSG mensuelle'}</dt>
+        <dd id="salary-total">{euro(sample.total, language)}</dd>
       </div>
       <div>
-        <dt>Assiette retenue</dt>
-        <dd id="salary-base">{euro(sample.base)}</dd>
+        <dt>{english ? 'Contribution base' : 'Assiette retenue'}</dt>
+        <dd id="salary-base">{euro(sample.base, language)}</dd>
       </div>
       <div>
-        <dt>Déductible du revenu imposable</dt>
-        <dd id="salary-deducted">{euro(sample.deducted)}</dd>
+        <dt>
+          {english
+            ? 'Deductible from taxable income'
+            : 'Déductible du revenu imposable'}
+        </dt>
+        <dd id="salary-deducted">{euro(sample.deducted, language)}</dd>
       </div>
       <div>
-        <dt>Non déductible</dt>
-        <dd id="salary-other">{euro(sample.other)}</dd>
+        <dt>{english ? 'Non-deductible' : 'Non déductible'}</dt>
+        <dd id="salary-other">{euro(sample.other, language)}</dd>
       </div>
     </dl>
   </div>
   <details>
-    <summary>Règles de calcul</summary>
+    <summary>{english ? 'Calculation rules' : 'Règles de calcul'}</summary>
     <p>
-      La base retient 98,25 % du brut jusqu’à 192 240 € par an, soit 16 020 €
-      par mois avec douze paies égales. Au-delà, l’excédent entre en totalité
-      dans la base. Sur cette base, 6,8 points de CSG sont déductibles du revenu
-      imposable et 2,4 points sont non déductibles. Chaque ligne est arrondie au
-      centime.
+      {english
+        ? 'The contribution base is 98.25% of gross pay up to €192,240 a year, or €16,020 a month with twelve equal payments. Pay above this threshold is included in full. Of the 9.2% CSG on that base, 6.8 percentage points are deductible from taxable income and 2.4 points are non-deductible. Each amount is rounded to the nearest cent.'
+        : 'La base retient 98,25 % du brut jusqu’à 192 240 € par an, soit 16 020 € par mois avec douze paies égales. Au-delà, l’excédent entre en totalité dans la base. Sur cette base, 6,8 points de CSG sont déductibles du revenu imposable et 2,4 points sont non déductibles. Chaque ligne est arrondie au centime.'}
     </p>
     <p>
-      Le calcul exclut la CRDS, les cotisations, les régimes particuliers et le
-      prélèvement à la source.
+      {english
+        ? 'The calculation excludes the CRDS levy, other contributions, special schemes and income tax withheld at source.'
+        : 'Le calcul exclut la CRDS, les cotisations, les régimes particuliers et le prélèvement à la source.'}
     </p>
     <p>
       <a
         href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2302"
         rel="noreferrer"
       >
-        Service Public · taux et assiette en 2026
+        {english
+          ? 'Service Public · 2026 rates and base'
+          : 'Service Public · taux et assiette en 2026'}
       </a>{' '}
       ·{' '}
       <a
         href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053143451"
         rel="noreferrer"
       >
-        Légifrance · plafond 2026
+        {english ? 'Légifrance · 2026 threshold' : 'Légifrance · plafond 2026'}
       </a>
     </p>
   </details>
@@ -98,13 +122,17 @@ const sample = payrolls[0];
   const field = document.querySelector<HTMLInputElement>('#salary-gross')!;
   const result = document.getElementById('salary-result')!;
   const message = document.getElementById('salary-feedback')!;
+  const language = form.dataset.language === 'en' ? 'en' : 'fr';
   function calculate() {
-    const value = salaryCents(field.value);
+    const value = salaryCents(field.value, language);
     if (value === null) {
       field.setAttribute('aria-invalid', 'true');
       result.hidden = true;
       message.textContent =
-        'Saisissez un montant positif ou nul, avec au plus deux décimales.';
+        language === 'en'
+          ? 'Enter zero or a positive amount with up to two decimal places.'
+          : 'Saisissez un montant positif ou nul, avec au plus deux décimales.';
+      field.focus();
       return;
     }
     field.removeAttribute('aria-invalid');
@@ -112,10 +140,15 @@ const sample = payrolls[0];
     for (const field of ['total', 'base', 'deducted', 'other'] as const)
       document.getElementById('salary-' + field)!.textContent = euro(
         amounts[field],
+        language,
       );
     result.hidden = false;
+    const total = euro(amounts.total, language);
+    const gross = euro(value, language);
     message.textContent =
-      euro(amounts.total) + ' de CSG pour ' + euro(value) + ' bruts par mois.';
+      language === 'en'
+        ? total + ' in CSG on ' + gross + ' gross monthly pay.'
+        : total + ' de CSG pour ' + gross + ' bruts par mois.';
   }
   form.addEventListener('submit', (e) => {
     e.preventDefault();

@@ -2,7 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import EnglishQuestionPositions from '../../../components/EnglishQuestionPositions.astro';
 import EnglishSource from '../../../components/EnglishSource.astro';
-import { englishInheritance } from '../../../lib/english-inheritance.mjs';
+import { englishSimulators } from '../../../lib/english-simulators.mjs';
 import { activeCandidates } from '../../../lib/data';
 import { englishDate, englishSource } from '../../../lib/english';
 import {
@@ -67,14 +67,14 @@ const documented = activeCandidates.filter(({ id }) => grouped.has(id));
           </a>
         </>
       )}
-      {original.id === englishInheritance.question && (
-        <>
-          {' · '}
-          <a href={englishInheritance.url}>
-            Use the inheritance tax calculator
-          </a>
-        </>
-      )}
+      {englishSimulators
+        .filter(({ question }) => question === original.id)
+        .map(({ title, url }) => (
+          <>
+            {' · '}
+            <a href={url}>{title}</a>
+          </>
+        ))}
     </p>
   </header>
 

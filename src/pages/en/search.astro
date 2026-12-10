@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { englishInheritance } from '../../lib/english-inheritance.mjs';
+import { englishSimulatorPath } from '../../lib/english-simulators.mjs';
 import {
   englishQuestionPath,
   englishRetirementPath,
@@ -13,6 +13,8 @@ import '../../styles/english-evidence.css';
 const examples = [
   'Pension reform',
   'Inheritance tax',
+  'Income tax calculator',
+  'Rent increase',
   retirementComparisonQuestion,
   nuclearQuestion,
   'What is the latest OpinionWay poll?',
@@ -73,7 +75,7 @@ const examples = [
       <p>
         Live questions require JavaScript. Browse the{' '}
         <a href="/en/issues/">policy questions</a>,{' '}
-        <a href={englishInheritance.url}>the inheritance tax calculator</a>,{' '}
+        <a href={englishSimulatorPath}>the calculators</a>,{' '}
         <a href={englishRetirementPath}>pension comparison</a>,{' '}
         <a href="/en/evolution/">the review of policy changes</a> and{' '}
         <a href="/en/radar/">polling data</a> directly.
@@ -103,8 +105,8 @@ const examples = [
       <a class="en-action" href="/en/issues/">
         Policy questions
       </a>
-      <a class="en-action" href={englishInheritance.url}>
-        Inheritance tax calculator
+      <a class="en-action" href={englishSimulatorPath}>
+        Policy simulators
       </a>
       <a class="en-action" href={englishRetirementPath}>
         Pension comparison
