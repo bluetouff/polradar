@@ -2,28 +2,32 @@
   "couverture": "extraits",
   "origine": "collecte-verifiee",
   "urlOriginal": "https://www.fabienroussel2027.fr/pages/3p7Axd7jSoaeJVDVY72OdW/remettre-1-million-de-logements-inoccupes-sur-le-marche-des-residences-principales-et-produire-2-millions-de-logements-en-5-ans",
+  "sha256Original": "8eab02aa5be654a5e2ce49e3bdb8b78039c3ebe16098de8eb7968473a785fd8f",
   "passages": [
     {
-      "texte": "deux millions de logements seraient produits en cinq ans, dont 200 000 logements sociaux par an",
-      "repere": "Dernier paragraphe, objectif total et objectif annuel pour les logements sociaux.",
-      "fragment": ":~:text=deux%20millions%20de%20logements%20seraient%20produits%20en%20cinq%20ans"
-    },
-    {
-      "texte": "15 milliards d'euros par an d'aides de l'État",
-      "repere": "Dernier paragraphe, enveloppe annuelle d’aides annoncée pour le plan de production de logements.",
-      "fragment": ":~:text=15%20milliards%20d%27euros%20par%20an"
+      "texte": "Parallèlement, deux millions de logements seraient produits en cinq ans",
+      "repere": "Dernier paragraphe, objectifs de production, horizon, aides à la construction et nouvelle loi SRU.",
+      "fragment": ":~:text=Parall%C3%A8lement%2C%20deux%20millions%20de%20logements%20seraient%20produits%20en%20cinq%20ans"
     }
   ],
-  "sha256Original": "0bafc5b78b671c7c54e6ca499c53d9a9643f9a92f4eabb0fb9810ad5b7040453",
   "rattachements": [
     {
       "fiche": "roussel-campagne-produire-200000-logements-sociaux-par-an",
       "version": 2,
       "repere": "Dernier paragraphe, objectifs de production, horizon, aides à la construction et nouvelle loi SRU.",
       "ancreFiche": ":~:text=Parall%C3%A8lement%2C%20deux%20millions%20de%20logements%20seraient%20produits%20en%20cinq%20ans",
-      "fragment": ":~:text=deux%20millions%20de%20logements%20seraient%20produits%20en%20cinq%20ans",
-      "empreinte": "b64457e022aecf1614cdadf7bef3515fee0e2e223a85f4f42e241c47951c7025",
-      "termes": ["cinq", "logements", "millions", "produits", "sociaux"]
+      "fragment": ":~:text=Parall%C3%A8lement%2C%20deux%20millions%20de%20logements%20seraient%20produits%20en%20cinq%20ans",
+      "empreinte": "e99af448dc2cda7bb2f8c8687c33bfe4b2e3c8f722c61891428bea904c0b0fd7",
+      "termes": [
+        "ans",
+        "cinq",
+        "deux",
+        "logements",
+        "millions",
+        "parallèlement",
+        "produits",
+        "seraient"
+      ]
     }
   ]
 }

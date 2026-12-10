@@ -1,5 +1,1434 @@
 [
   {
+    "checkedAt": "2026-12-10T06:35:20.854Z",
+    "collection": {
+      "run": "48212391136",
+      "attempt": 1
+    },
+    "candidates": [
+      "arthaud",
+      "asselineau",
+      "attal",
+      "bascunana",
+      "batho",
+      "becht",
+      "billetdoux",
+      "bonnal",
+      "branco",
+      "cheve",
+      "collovati",
+      "delmur",
+      "dubuisson",
+      "dupont-aignan",
+      "durif",
+      "egger",
+      "glucksmann",
+      "herlin",
+      "kazib",
+      "labib",
+      "lalanne",
+      "lassalle",
+      "legendre",
+      "lepen",
+      "lisnard",
+      "marchal",
+      "markovic",
+      "mathieu",
+      "melenchon",
+      "mikolajczak",
+      "mlekuz",
+      "philippe",
+      "philippot",
+      "platret",
+      "polony",
+      "retailleau",
+      "revillon-apreval",
+      "riner",
+      "rohou",
+      "roussel",
+      "saforcada",
+      "tinland",
+      "tondelier",
+      "villepin",
+      "zemmour",
+      "ncho",
+      "darboux",
+      "hatchikian",
+      "fauvergue",
+      "tonin",
+      "mourguy"
+    ],
+    "sections": [
+      {
+        "id": "candidatures",
+        "status": "partiel",
+        "note": "29 résultats dans l’index d’actualité. 1 sur 2 références de la rubrique accessibles.",
+        "sources": ["lcp-candidatures-novembre", "cazeneuve-lettre"],
+        "changes": []
+      },
+      {
+        "id": "propositions",
+        "status": "consulte",
+        "note": "81 résultats dans l’index d’actualité. 13 sur 13 références de la rubrique accessibles.",
+        "sources": [
+          "villepin-chapitre-12",
+          "kazib-programme-campagne",
+          "lfi-health",
+          "lfi-school",
+          "lfi-climate",
+          "attal-school",
+          "attal-budget",
+          "philippe-pension",
+          "philippe-ecole",
+          "philippe-famille",
+          "retailleau-pension",
+          "retailleau-logement",
+          "retailleau-budget"
+        ],
+        "changes": []
+      },
+      {
+        "id": "agenda",
+        "status": "consulte",
+        "note": "39 résultats dans l’index d’actualité. 2 sur 2 références de la rubrique accessibles.",
+        "sources": ["agenda-kazib-paris", "pcf-loos-avion-decembre"],
+        "changes": []
+      },
+      {
+        "id": "breves",
+        "status": "consulte",
+        "note": "96 résultats dans l’index d’actualité. 6 sur 6 références de la rubrique accessibles.",
+        "sources": [
+          "lcp-candidatures-novembre",
+          "reconquete-paroles",
+          "npar-campagne-presidentielle",
+          "lo-actualites-presidentielle",
+          "attal-actualites-campagne",
+          "philippe-index"
+        ],
+        "changes": []
+      },
+      {
+        "id": "votes",
+        "status": "consulte",
+        "note": "88 résultats dans l’index d’actualité. 2 sur 2 références de la rubrique accessibles.",
+        "sources": ["an-index-scrutins", "senat-seance-20-novembre"],
+        "changes": []
+      },
+      {
+        "id": "financements",
+        "status": "consulte",
+        "note": "52 résultats dans l’index d’actualité. 2 sur 2 références de la rubrique accessibles.",
+        "sources": ["cnccfp", "senat-budget-2027-contexte"],
+        "changes": []
+      },
+      {
+        "id": "droit",
+        "status": "consulte",
+        "note": "42 résultats dans l’index d’actualité. 4 sur 4 références de la rubrique accessibles.",
+        "sources": [
+          "service-public-dates-scrutins",
+          "cnil-actualites",
+          "assurance-retraite-age",
+          "service-public-csg-salaires"
+        ],
+        "changes": []
+      },
+      {
+        "id": "reperes",
+        "status": "consulte",
+        "note": "100 résultats dans l’index d’actualité. 2 sur 2 références de la rubrique accessibles.",
+        "sources": ["interieur-resultats-2022-t1", "ches-catalogue-europe"],
+        "changes": []
+      },
+      {
+        "id": "donnees",
+        "status": "partiel",
+        "note": "51 résultats dans l’index d’actualité. 5 sur 5 références de la rubrique accessibles.",
+        "sources": [
+          "sondages",
+          "eurostat-euro-indicateurs",
+          "arcom-hors-elections",
+          "inventaire-sru-2026",
+          "drees-apl-premier-recours-2024"
+        ],
+        "changes": []
+      },
+      {
+        "id": "declarations",
+        "status": "consulte",
+        "note": "58 résultats dans l’index d’actualité. 2 sur 2 références de la rubrique accessibles.",
+        "sources": ["insee-chomage-t3-2026", "senat-budget-2027-contexte"],
+        "changes": []
+      }
+    ],
+    "hosted": {
+      "run": "48488193825",
+      "attempt": 1,
+      "since": "2026-12-07",
+      "queries": [
+        {
+          "id": "arthaud",
+          "count": 27,
+          "engine": "google",
+          "leads": [
+            {
+              "title": "À Grenoble, Nathalie Arthaud appelle à renverser le capitalisme - Place Gre'net",
+              "date": "2026-12-09",
+              "article": "CBMihAJBVV95cUxQZkNIZnpVeUQ4UnJ1Zjl4OXJkNU1TWkRZUkYydlJQc2RFZ0lLaURTWm03N3JNSmZKSDcyMzhPelhleTdBeXNUd09JSW95SFhobGNNN2N2WGNteGRpOU5VdEVNRjlMTnlKbkdpanFNellvYkxMTllfOUhzUk1WTlRrTU94UkxDQm8yTjlhcUlaUHZRMlBrUDF5c1lfVVl2SlkyRkswM21YRjA1bmVNOW1LSm9Obm9PTWxaanJmOWtnbUNhOW1CNmpHTnd5MXVlV1FxVVNDNlF1bUV0bzFjekJKTHpnb2FJd0dXRzRiSlRSMWY2cFplaXJucG9kUUVYSzgyeTlnOQ",
+              "publisher": "www.placegrenet.fr"
+            },
+            {
+              "title": "Chambéry. En meeting, Nathalie Arthaud a mis en avant la force que représentent les travailleurs - Le Dauphiné Libéré",
+              "date": "2026-12-09",
+              "article": "CBMizgFBVV95cUxOc1Nua1R2bEk3VmxJa2lBMEsydWhwV2doN21RdHZWNFRXbVNCaWhadENrR1JJY1JkeTZ2ejJxZnhmS2FNRl9GTkpaRS1RLWtXbnp6V3JoMDJtTUM3NEl5d25yS1Vzb3FBckdmNHlVSjhsZ3VlQnNDLUtWeDhzSDdzdS1xbVVfZ2QyNV8wdEtONEdvS2wySEVwWVZjbmVmbk13bkh4TkJTSUpZN2ZVb3VSd2N0aFV4ZDREcVVqWE9HTVRhRjBzWEdibkJOVFhuZw",
+              "publisher": "www.ledauphine.com"
+            }
+          ]
+        },
+        {
+          "id": "asselineau",
+          "count": 9,
+          "engine": "google",
+          "leads": [
+            {
+              "title": "Flotte russe : FRANÇOIS ASSELINEAU révèle le MACABRE montage de ZELENSKY - Agoravox TV",
+              "date": "2026-12-09",
+              "article": "CBMijgFBVV95cUxOeVpmcGd2d1lUN09KT0Ryb0tlb1ZGOVcxRXBKQktzbnR6aUcyS3FPUHQ0cHNTRFFMWkJRVHhoQU8ybHpaRnVaQzFYb2YwclZwSXF0d1NhR0tpTFoxRG96T2NMeEhZSF9hZGtoSjhsR2x1UUFmZjBoazloN3VLRnBuUEcwYnN3dGllN0lXUVFR",
+              "publisher": "www.agoravox.tv"
+            },
+            {
+              "title": "Je mets François Asselineau en slip - Agoravox TV",
+              "date": "2026-12-09",
+              "article": "CBMiiwFBVV95cUxQR242a1lIM1pDNVo5RlROU1EtRHV5QUUzRjdFLTFrSjN5TF90UGNUSS11VkdvMWtaa25PcTRCV3J1LVJ4X2JTSHFwbmF5S29fYjVMYmNfbS1OcS0yclZZelcxck8wTVQyNmtqMV94Mkk2THBqT0dWU18yUnJOOVhpR1FDZWVETUY3Wk13",
+              "publisher": "www.agoravox.tv"
+            }
+          ]
+        },
+        {
+          "id": "attal",
+          "count": 46,
+          "engine": "google",
+          "leads": [
+            {
+              "title": "SIGNÉ CONSIGNY - Présidentielle 2027: Gabriel Attal et Édouard Philippe \"n'ont rien à dire\", estime l'avocat et essayiste - BFM",
+              "date": "2026-12-09",
+              "article": "CBMihAJBVV95cUxNVGRtZGV0TmNNdi1iaXJ4dGxuZzBjNVhaVVZ4MThyRWxlV2hKZ2dRd3dCdEpoY1kxWl9LTW1FeUVyWnMtWU5rNzZvZm9nRFhJVzd2UFRYb1ZTRG4zcFN0UVpaZjVaS1hhOENVRzQxbE9fa2g4clhfdlR1NkpZQ2FndXE3dDJ4SmxKdkFyWldWeWNXWHpjbjJXUU95ZE5jZElNZXJMelpPeWpTZ0JleHRvbXRJWlgyZnY3SHRQMnlZVjhGVURZRmhnc2ZVWjBheDFIZC1oaklfRVh6VTdFOGRTaGdsOUUxc3I0T0xWWXZ4b1N6cndxNGJQdTdFb2dDU3E4SXVKMQ",
+              "publisher": "www.bfmtv.com"
+            },
+            {
+              "title": "Présidentielle 2027. Après Granville, le candidat Gabriel Attal se rendra à Gouville-sur-Mer ce vendredi 11 décembre - Ouest-France",
+              "date": "2026-12-09",
+              "article": "CBMivgJBVV95cUxPQjV3MnhaZkQtTXZza2IxM3ZPYUNSYkJnNndDNi16ZzdWYzhXbWdxOXRBQktVbG9RLVlCWXZCRUJWR3QzR3RxMUNWWEYtZUZOczQwajA3ZkVXeGlyZVVST2Y4QmRPekhOdzVVVWRxQno0QXVWWlFOUXV4TFlYV093Q2Y4OFV1MVJoQmRYR2xlWEhoZ1h1UUt0aGJfRXk1SktEVnZxVHZtMEVpcWtWQXNaSl9fZ19IRE1wb09ORHNLanN3eHZtYTdTTjNvMWdpdU1Ccmx1dENuRGp2VlVqNGIxRGJnN3hjYVQ5UzJKVDdjM09NSFhuYS1HdHdZbmNHeTZWVG9uSHYtdXFzWlpwSDBTc3RPaWxVU0NldGpQZ21qM1Q1WFNoVGZ0NmdrZWE5SEVHR3FEcDFLeW1HLXFhX0E",
+              "publisher": "www.ouest-france.fr"
+            }
+          ]
+        },
+        {
+          "id": "bascunana",
+          "count": 0,
+          "engine": "google",
+          "leads": []
+        },
+        {
+          "id": "batho",
+          "count": 8,
+          "engine": "google",
+          "leads": [
+            {
+              "title": "Delphine BATHO : programme, biographie et parcours - Présidentielle 2027 - mesinfos - mesinfos",
+              "date": "2026-12-07",
+              "article": "CBMifkFVX3lxTE1wX1htV2JqaDFfT2Uwd2YwakJRWEVmdUtaWGNfUFNFYVZnX2Y4ejFzal9OejdFbGdLS29zRnVzN3duU3pla1V6VFlYb08xX3l6eG5VanVudUdTc0xJVVVtU2tsRFJoaWxsWHZRYVJ6TTlybDZEQTRIMlI3VHRzZw",
+              "publisher": "mesinfos.fr"
+            },
+            {
+              "title": "Bruno RETAILLEAU / Delphine BATHO : comparer les programmes - Présidentielle 2027 - mesinfos - mesinfos",
+              "date": "2026-12-07",
+              "article": "CBMimAFBVV95cUxOT1JHT2lnd3hVdGE2VHlBUjlpOHJzWkFtY09STEtpd0ptTjRNS0JBTkh6MVIwVjdBUnZWcnRGUDR5ODRYbXM2U1NqNGFFa1NmcFZfek5aNWdTbnV5NXNqSHp6RjJFeFR6T2xVdko2Q1UwekZjbEF2MUtzNnM0aC05ZzdDTUdBcTVoVDB1eXQ2cG1wZENvZktOOA",
+              "publisher": "mesinfos.fr"
+            }
+          ]
+        },
+        {
+          "id": "becht",
+          "count": 3,
+          "engine": "google",
+          "leads": [
+            {
+              "title": "Alsace : Olivier Becht relance le débat sur une séparation d’avec le Grand Est, qualifiant la fusion de 2015 d« erreur historique - https://horticulture-abadie-pyrenees.com/",
+              "date": "2026-12-09",
+              "article": "CBMibEFVX3lxTE1FRFFyd3FCc0YydE94M0UwOVQ1eGk4U2RqRG5oWUJIcXRwWWNtRGxDWGNIS0dnZ3hEeGNILW5KQjhMWEZuemFka3labDhLWUtKOGp1eDJVX2p1NUsxRmo1OGU2VmtDeUoxVkdxeQ",
+              "publisher": "horticulture-abadie-pyrenees.com"
+            },
+            {
+              "title": "Présidentielle 2027. « Bonjour, je suis Olivier Becht » : reportage dans les pas d’un « petit » candidat en campagne - Ouest-France",
+              "date": "2026-12-07",
+              "article": "CBMingJBVV95cUxPTkZWOWliakp0eHRUcFA4aURDOG5NTkQ1Q3ZSYmdTU09SZjBFZVY2eElTSU13N25UUVN6dTZPcUs1RWsxbjY4RVAxdDNyRkhXX2NPTEd3dWxwTDBlOC1MdXh3aElpaW1NSi1UWkIzLTRTOF95RmVaWDdMM1cwUVI1dFJHSUFSRlBoN3d4c1k3LXdwdjZCZzZpSTZwRkpQR3M5RGMzNnIzUnRjSTBMVmRMa0Y0T2VXeGhtTkN5T01RQmd4SHJ0amoxMHRlVl9adEd4RkxXVnpoanQzWnJqT29veDA1dXpJVlN4Skd0WEduU1BPMTJaUmtWYlBzMDY1Q1o4bDF1azhYdTdhNXY4NXN3aWI4V2hwM3J2T0hSV2t3",
+              "publisher": "www.ouest-france.fr"
+            }
+          ]
+        },
+        {
+          "id": "billetdoux",
+          "count": 0,
+          "engine": "google",
+          "leads": []
+        },
+        {
+          "id": "bonnal",
+          "count": 1,
+          "engine": "google",
+          "leads": []
+        },
+        {
+          "id": "branco",
+          "count": 4,
+          "engine": "google",
+          "leads": [
+            {
+              "title": "Le massacre de la France | Juan Branco face à OMERTA - YouTube",
+              "date": "2026-12-07",
+              "article": "CBMiQkFVX3lxTE42NnV1Yk9VQUJKTWM1RXVOenR1NnVYTE04Z2ZabFIzRjBkV1ZiSl96UU8tbDZONW9YY19CSlZEZURYdw",
+              "publisher": "youtu.be"
+            }
+          ]
+        },
+        {
+          "id": "cheve",
+          "count": 0,
+          "engine": "google",
+          "leads": []
+        },
+        {
+          "id": "collovati",
+          "count": 0,
+          "engine": "google",
+          "leads": []
+        },
+        {
+          "id": "delmur",
+          "count": 0,
+          "engine": "google",
+          "leads": []
+        },
+        {
+          "id": "dubuisson",
+          "count": 0,
+          "engine": "google",
+          "leads": []
+        },
+        {
+          "id": "dupont-aignan",
+          "count": 30,
+          "engine": "google",
+          "leads": [
+            {
+              "title": "Une maison pour 1 euro si vous la rénovez pendant dix ans : la promesse de Nicolas Dupont-Aignan - Capital.fr",
+              "date": "2026-12-09",
+              "article": "CBMi0gFBVV95cUxPWklJVmhocFk5Ty1mNTQ4WVd3VmJlZUpHV2pIOVQ0bklGaHk2M1JiYUxjN3N3aFl2cjJtcFJzTFh3RHJsaFhzazBZRENVWUdLNVQ0QVZOeF9OZkp2TlpGckc3YW5wdy1FNEkwSm1peF9NbW5xN1JKZkEwamZLUUZ1b2N1N25EZ0NYYkt4dXRhZXIxcmprNXdsSkpYYXZpeVFfbzJFMjJqWHRPS2x6TVY4dEZGRFBWMUhVd3cwWmJyMC0tWjZPV1lqRHNQSVlLaUxUaUE",
+              "publisher": "www.capital.fr"
+            },
+            {
+              "title": "Présidentielle: Nicolas Dupont-Aignan veut généraliser les maisons à 1 euro, sans chiffrer le coût du dispositif - RMC",
+              "date": "2026-12-08",
+              "article": "CBMihAJBVV95cUxNcWM2NmhuY2VzS0UyYTJnREpkTmRnX2lvLWhPR1pyLTZHdy1renNkU3N2WlEzcldORDJ5WDFOT25BemVMRlhrSXdXSXZYeERCa3pLOHJSU3l2a1dCOXYtcDFMVm5UcmdwTXpMdXBaQVVZNE5fNWJpcDJ6NVdTblNFVnZOcTZuSjdXa01PaHFXdi1lYjJHelZPZFRLZGVLcEY4Y01EMkdxOXVkOTJBY0JQS3hNeXFPU0dpczJ2N0ZiSDhSdU9pdHE3OWU3ZGJuZlpvZUQ4eTVQbFhyanZEc2h4NEZWeWE3NXBnYWhDbzdEM0dHQXl2N21rakI0OWhLdlFVNWtSSg",
+              "publisher": "rmc.bfmtv.com"
+            }
+          ]
+        },
+        {
+          "id": "durif",
+          "count": 8,
+          "engine": "google",
+          "leads": [
+            {
+              "title": "Présidentielle 2027 : après avoir observé des \"vaisseaux extraterrestres\" depuis l’autoroute, Sylvain Durif affirme avoir vu la Vierge dans l’Aude - Midi Libre",
+              "date": "2026-12-09",
+              "article": "CBMilwJBVV95cUxPU005UXhRdlpZaXYwSHFLNS1uby13Q2dxN1JSNWs1czhMbllmcXk0NmJVXzBNSXlyQk5TeTN3UFRIam5PdTRCcE9pWDc2R0RyU1JfamVBNDRQRVVGS1ZubmE4cGVGbU5DOWthLW1WN1lnRnVDRGd6MVZjbDM0WUlsbGd1UFNHNFotX2wyaXd0UmVNczJWVmdWbGpndExiZVdQNDBXelFYZ3k5bm5tc3FmMHJnU254Q3ZBQkFRZTgwM0NsUjlwandmM28xbzlwZEhfZDB3UElUYTFJemhTcVRSRDNkRWlpXzVYUFZxZHFMd2UwWXZ5d1I4M1hBWUc0UUN0LUUtMS1mOUtZZkxEYUFWMTBubEI0SE0",
+              "publisher": "www.midilibre.fr"
+            },
+            {
+              "title": "« Je vois une grande lumière blanche avec du bleuté à l’intérieur » : le candidat à la présidentielle Sylvain Durif affirme avoir vu la Vierge - Nice-Matin",
+              "date": "2026-12-09",
+              "article": "CBMilwJBVV95cUxOY2w3RXJhSWliRVQ5TlltWlUycEU4em5xbi1md2Jkc0IycVVaV09wU0NOYTduUFlJSkdlMi1wa0dVREp0RHRUczktMlcwT3Y5YXV6RWJtS3Y1X2RuZHNLbHh6b2ZpTTNQdm5LNDJQYy13YXllOWx6Zm9FVUw1SDB1QWc3YzdHOHNGOGRSWXZKWnlZTXg3MFVKTGZMODlXd2piUVpXeXg0bmstYWtxMlUtOVVZVHQ1dHdVaEtZcnE1dzdrZHNoNk1qYWxuOWNkc3FCajVVbW5LMERkMzcyVHMxMHFkVnJOU3VYUmRwUTRqd19ZRkNlazdfU1FfSkZaazNnaGYxZnRyQnVXYS1sNjNNUXg2ODEtMjA",
+              "publisher": "www.nicematin.com"
+            }
+          ]
+        },
+        {
+          "id": "egger",
+          "count": 0,
+          "engine": "google",
+          "leads": []
+        },
+        {
+          "id": "glucksmann",
+          "count": 64,
+          "engine": "google",
+          "leads": [
+            {
+              "title": "Olivier Faure coupé au meeting de Raphaël Glucksmann : le SMS de Lamia El Aaraje pour s’expliquer - La Tribune",
+              "date": "2026-12-10",
+              "article": "CBMilwJBVV95cUxNcWhaWlRtdzNueDhkOWNGb2hYVGtTTWJYT2dzU3gtWW5lR2x5Tm1PWTVfY3pkTmg3ajE2YzAwVVlmR1ppbkdKSjdQNUs2MXEzV1g0aUhtUTJOM3NJVi0wbVJBd09XWk4tdFNudGV4a1BHV1JMVGpyMzY0R0ZKT2JFSnZKUVNDNEU4MTEtRHN6QzhPWVdoMGN5bGxvbFZmdG5JSHlmQkVYUGtibWlMUzZtcms2TGpfZ0oxdThqRm5GUHlUMk9mSkNYTVBpMkZiZ1ZzQjBrN0JScDBhRXBMYUIxZ1ZVSmdoUHppUmx1amZnU3RBMUV2X3RNME55bXJsLU9CcTZwUW51M0RiVzhZVjZJejB4UTg5U00",
+              "publisher": "www.latribune.fr"
+            },
+            {
+              "title": "Dates de la présidentielle : \"Avec Raphaël Glucksmann, on est favorable à l'idée d'avancer l'élection\", explique Arthur Delaporte, porte-parole du groupe \"Parti Socialiste\" à l'Assemblée nationale - BFM",
+              "date": "2026-12-10",
+              "article": "CBMihgNBVV95cUxOd2ZSWThLdGRJSG1NbWhZc3FlTWQ3UTdTYU0zNHlqV3hnR0FtT1FPUUJXWm4wbnhDQ20xMnVCbVo0UmdYa3NHaEZKaGZzQUlyWkxYcDdyRW5tZjE5VUMwWloyNHZLeHpPVDlqN05oQlBkVTFWck9iN2tsQ29BbkV2WnhlZXdZTlMySmswcU4xWlctcHdwT2JkUXdNTW51dmJTa2FSYWoza0VuaTUtblc0TGZoR2ZNZ04yR3pqWkVTbU5XVjkzTVY4b1kxWjZmbkNYa1VvVjlVOXhCbWdOMWVocU9nWHZiaG1VdWE0RmlibndXSUUtSExuUlNjQ1gxakdVdlJUcG1RUWhHQ21pRG5HTjFNRy1fSDZ5SkRtMzBiY2V3SEIwWnlwdzBmNTdiRVMyZTBidUZfZURoM2d3TkhYNVVFbVhqTnRWbGxLVzBzMkpXenlPTnJPSHp5dFNsOGVkdVE0THllMndEMUlXM1RCM0x5dXFtMzU2ZW9MYjllTmJQeFlKZFE",
+              "publisher": "www.bfmtv.com"
+            }
+          ]
+        },
+        {
+          "id": "herlin",
+          "count": 0,
+          "engine": "google",
+          "leads": []
+        },
+        {
+          "id": "kazib",
+          "count": 9,
+          "engine": "google",
+          "leads": [
+            {
+              "title": "« Un budget 2027 contre les retraites, la Sécu et les services publics » : billet d'Anasse Kazib - Revolution Permanente",
+              "date": "2026-12-09",
+              "article": "CBMiwwFBVV95cUxNRWYydXlFcmd2TkJReFRiQldJcmRac2NVeGdyejgyckV4R1lNeEhieFVtRFZsQzRLR2dlNzVqMGF6WHI3Y1ZaLUg3cWprcmh5MHJWc2xkYzk4OE84QmpRWkUzZzViXzlGMnlWXzY0U2RDakh2RDd3dUx3RGdzTGNDcnRJaExGYUY1ZTZJa3JXQ2lxQmNQZ0pIaHJPVVRQMWtqRnRKeUZxaDZsaGdacWZWM0hsQjZNSUxzN2FyM051NkJhd2vSAcsBQVVfeXFMT19zd1k1RHhZenJSQ2ZldnFWYThmTEhuRkkwaDFCRTNobk5ES1hYcmFtWGxHd29XMUpMaThzaGw1aEVublF6d3A1LWp1QXFuOXRROFpUUDJKNms4dlR2ZUYxTnJEcWxvXzhVaXp1dm9YQkZ2Wmt4LXRnbGZsN0R3WkJOUUh6eGN5ODg4QU9adEVXTmJfTGkyclMxR21hNHZZLVRnNDRzWVhVTDdkY04tYkZwUWRlQVdoc2xvRWVMTXNWVjdvbjRGN1NrM1k",
+              "publisher": "www.revolutionpermanente.fr"
+            },
+            {
+              "title": "Vitry-sur-Seine : un premier comité pour la campagne révolutionnaire d'Anasse Kazib ce lundi dans le 94 ! - Revolution Permanente",
+              "date": "2026-12-08",
+              "article": "CBMizwFBVV95cUxPem52ekhOZDBtYTdNTFdDQndCVVk5el9UV1BSc3FHdjFSaGhZOXlVOXhCbnZWRXA4STZHZG5iME9PTjcxNXFXMWpVaVh6NndWYmdSamoxWUlHUXFwWVJhN3V6cVlaR3YtSllUbU9VdVdiMXpYaEJTRFpoSTNtTk5IUjFmOWQ3NDZvWmN4cFhFWmJmNGJRQ2xsYllVeVdMY3FSMnVQcFBpUTg2V0JfR0c4WER4US0zUEJCVEtRenBHVzl6ZFpDNDJ4LTRxT3NIeWPSAdcBQVVfeXFMUEN2dFZ4U3dpQnlhdmI1YmV4ZUluX3ZHNHlESWZpa1Fja1A4ODdrRkRHcmFrVlpaTGQzbk91cG1maEcyN1N3WTl4UldLNEJ5d3hyVTc3bGx2bHdZektKcW9DQ3BSWTZvbnFJMFd4cG9tSEpnOTZZZl84SVZraVA5c0toYlJjZDJzUjZsRzFUM3YzTWdUeU05TjhHUG55c3d5aF9nTEpnckxjVzRfWG9lcDlSemlVOHBpeXdHOXdEUHhJN2R2R1VIN01VU2wwelNuWWs4WmlfMUU",
+              "publisher": "www.revolutionpermanente.fr"
+            }
+          ]
+        },
+        {
+          "id": "labib",
+          "count": 5,
+          "engine": "google",
+          "leads": []
+        },
+        {
+          "id": "lalanne",
+          "count": 8,
+          "engine": "google",
+          "leads": [
+            {
+              "title": "Présidentielle 2027 : Francis Lalanne veut nommer Dieudonné Premier ministre en cas de victoire - Radio Actu",
+              "date": "2026-12-08",
+              "article": "CBMivAFBVV95cUxNQWVCbElpRXdveUwwUmJWTDNGOG8welV6TTFyaF93Ym5lLUpXSGlndE9wZ1pTRVRyWFR1am1kTElwaUZ4UE5EYldMZmxRQTMwbldaS2dXZkR2cUxKMWhhek81bktiUDJiWjNjcmNTdUU5NlVEd1k2dHRVVUJRNklfdlpBbUdyZ215NXJHOUZ5cFBzNHdqRUZUeXhDMlNvT29FTUQ5Zkt1RzBDNGF4RXg5Q3Q1Vk1RUlRfdG10UQ",
+              "publisher": "www.radioactu.com"
+            },
+            {
+              "title": "Candidat à l’élection présidentielle, Francis Lalanne se déplace à Bernissart pour soutenir Dany : « Je serais venu au bout du monde pour lui » - Sudinfo",
+              "date": "2026-12-07",
+              "article": "CBMixwFBVV95cUxOU2R6aFdCWjlZbzhmU0lHOTBUMTJhTG1JcDBMYkhlMEpQSUZiQXBUcENmN2QzVE95OUM4S1A5RnpTZ1JRQ3RYNWFoOTBuMmlBT21EQ0o3eE5PeFNGSUNoZDdLeTVwZV9QNnNxQjVGREY5dWozc3NudkRSVXVwTkE5a1FVN2I1SnUxbUxhLXdLRlFQU082Wnp4SHkzY0pqRmdBdEczSjB2cVpYVzdvX2lzMXVQd3NMWDZiX3BtY2RsMWQ2QTJBcnBF",
+              "publisher": "www.sudinfo.be"
+            }
+          ]
+        },
+        {
+          "id": "lassalle",
+          "count": 23,
+          "engine": "google",
+          "leads": [
+            {
+              "title": "Présidentielle 2027 : Jean Lassalle officialise sur un plateau télé - La République des Pyrénées",
+              "date": "2026-12-09",
+              "article": "CBMixgFBVV95cUxOSDEzTDNZVlRVMjBPdmFaUVJORzBNQVFTV1RCVDY1bTlhRnBzU0U3R1hZYUFyNFhsTUZrQjE5VHBVU1lhaml1bFhBRUtYaXE3MlVFVVVDVFdtVjE2VmZOaWNNM3VVSS0xN2dUbWxZcUFuSFAzT3BNWGRJYzR1SWk0MTloRGEtdWVaMjVlNXcxN0VDY0cxaldpMlc5Nnlvb0Nwd0NocFZCcVdHaHlkcGFiSV9IejNPMFJ4akl0RVJJRGRtTDA1ZFE",
+              "publisher": "www.larepubliquedespyrenees.fr"
+            },
+            {
+              "title": "Après les couscous de la république de Glucksmann, Jean Lassalle propose « les ris de veau de la nation » - Le Gorafi.fr Gorafi News Network",
+              "date": "2026-12-09",
+              "article": "CBMi0gFBVV95cUxQSnlLMEszOGFIdVdsckZudmlsT3RvS1piZDB2UER3cnI1RWo5c1Iyc2tvYmpaQWtNSEp2d05NdjlrcXBfbzJIZDJKYUt6Rm5MM2h2T3JkS0JQaTl4LXFMckpHTXd4QjctWThVYWVLQU1wNGxhUmQ1aXV4a0pIaUJ6WFVKWjlZeU9sN1gtWjZxeDF6Z2RRWThpRnZBRjh4M3F6bFNHU01HV05MMHZPSlJpeGp0QTBsd0tjM2g2V2VMbzc4WVd6c0tZcjFWOTBMeUl4U0HSAdoBQVVfeXFMTkwzMXcwTGZGbnN6RU8tNmJsR3hWc1BWaFlMNG1XNWNQcUg5akJCa2JrY09sLWI4a2pGa3lZNDhBZFBPd1hjOVlaeVdWbF9kb2RPOGNvYjE0dWhpbE5FTDRJU2dNYVVYZEp1QWNKSDloMEtEOUZHWEhyOGtPSEZPVzU4N1ZjTFE0VGYtTXlGSnBOT2tVYjUyLXhQUENuS3JtYlJuSWkzZ2lNR3h4STE3OUdzXzhKeHhJUm1JakZRaEhxbWJHODl3bnI4QU5rRjNvcjczcVFKWHdjNnc",
+              "publisher": "www.legorafi.fr"
+            }
+          ]
+        },
+        {
+          "id": "legendre",
+          "count": 0,
+          "engine": "google",
+          "leads": []
+        },
+        {
+          "id": "lepen",
+          "count": 87,
+          "engine": "google",
+          "leads": [
+            {
+              "title": "Présidentielle 2027 : pourquoi Jordan Bardella risque de ne pas être le Premier ministre de Marine Le Pen qui pourrait lui préférer une personnalité de droite - ladepeche.fr",
+              "date": "2026-12-10",
+              "article": "CBMipAJBVV95cUxOdnFnUUFuY05EWGdldk9GYVhxZDBHTkpCNmYxbENydS1mZWE4bktGMXloSWg5cGFWbHloN01PS1Y5TUVTNHQ0UGhOUF9Ld0ZqTmdjbVh1Yjl2VEJjU3J3MHQxM1VsdVliZ2J6MXlUc0ZJRTRQVzhjRG5vTy1QcWxPUFFQNXZDOTlVM2RyV3BTMEpTQWdyYjJFY2NNa0ZxbkF1bWpleUVMX21za0gyVXdJN2t5SnNPU2haVUg0SWdTYk1SNldlVkNpVm1QSkFndjFNRUtZV09pRm5xLUpBMk9TMFB0VV9mMy1lS1ZlWVpwYlU0Ym94U0FUa052a0JTOVhrMmRiZ0hGMlRRQWY5Z0lKM0ZRNE1hdlVCbnJOZEs5dTQ2YjMz",
+              "publisher": "www.ladepeche.fr"
+            },
+            {
+              "title": "Budget 2027 : face à Marine Le Pen, Sébastien Lecornu mise sur la fermeté - Europe 1",
+              "date": "2026-12-10",
+              "article": "CBMisAFBVV95cUxQaHNlcVZkcFFQS2J5a0Zyb290a255dDhjZHVDMXgtdTJhcnR1eDQ1SUNPU2R5OHFuaTlxNEtCWlJWcE85N3V4YUx3WkVjNTc3MEk1d2llQTUtUzJpTzFTSlhQVHU4ZHhEb0N2UGEzSmpqLUtRV1pva2ZQV0poRmtsZlNSVU1oSFdRVm9LcFpwU3hTenB2YlFiWldRRXAxUUowaER0N2lRZ2RmOG5iLWRycw",
+              "publisher": "www.europe1.fr"
+            }
+          ]
+        },
+        {
+          "id": "lisnard",
+          "count": 93,
+          "engine": "google",
+          "leads": [
+            {
+              "title": "Programmes de la présidentielle 2027 : l'Europe des projets de David Lisnard - Touteleurope.eu",
+              "date": "2026-12-10",
+              "article": "CBMi0AFBVV95cUxOVUlfT1ROS2xHUFhNbU1uY3JmWkxzOGN0bkFVZjVPbGFMcEU1eV9jWnlNTDN5T1QzeURpNUR3ZjFZVUJYMDM1TDBTUGdOSFktTHNDcDMxUWotUzlkOEFOWjNnUW1kZHFLSDRSa0RVYWl2V1Z1TVVDRWpNZHBnenNubGhvbldYUzBQakFYU18yWUF3dktuTVhoX2tBSkVzTF9kNWV6Z1dKaFFVaHd3Rjg0YkVwUHcxVFpVU1VYbnpURHgwMVhORjdTOE5PTFAwTEJF",
+              "publisher": "www.touteleurope.eu"
+            },
+            {
+              "title": "Présidentielle 2027: David Lisnard veut-il, ou non, privatiser la Sécurité sociale? - LCP-Assemblée nationale",
+              "date": "2026-12-10",
+              "article": "CBMisgFBVV95cUxPTTZTSzNxQ2x1Rk5PS0ZYZERvREoweTVwMVFuelpEVU5XRlFHbEczMFF2aHFxTFN3eDh1b1lDcl83b0o4MDdkbjBzSHVPY0JlbWtkc0dzRFN4NlprcEx6YjV5ZnJob0VNdE5nNURUeC15QTdYN21fZXFOaURoRkNuTTY2dWZ5aFZNbGVVRjNkLVZhYzQ5Z1pUTVZzeTQ4YXFZNllZT21BX2xTU1FHaHZZSlZ3",
+              "publisher": "lcp.fr"
+            }
+          ]
+        },
+        {
+          "id": "marchal",
+          "count": 0,
+          "engine": "google",
+          "leads": []
+        },
+        {
+          "id": "markovic",
+          "count": 2,
+          "engine": "google",
+          "leads": [
+            {
+              "title": "Le bien-être animal dans la course à l'Élysée avec la candidate du Parti animaliste Mira Markovic - La Provence",
+              "date": "2026-12-10",
+              "article": "CBMi9AFBVV95cUxQTXpYLUFiYmtWQnZTMVgxdk5uNlBvcEY0Vlc4T2xZNENrX0gwUno4bjVhMzlwTDNfb0JwN3V0LVFSVjlUTTNJbTFaMzZ2UmRNU1pSOFdUTk16UUsyNTc1cU5GZmZkNFlFLUMzSnM0Yjk2VHpJcTg5YW1TTHpiRW9fNzNHYks4UmVXWmRpdl85Ukh6QkNRbEFVTllVYjc0ekkyY1RVcTMydkhKVUtXSHZMZ1dNYl9lQ0wwNU8xMDBTMVJoc1R6aE5aYUFRQW4tTWwzYTU4eW9XX3V4ZHpRM0sxWWVuZTE4ZmJfV3pINDZPeHp3RVZF",
+              "publisher": "www.laprovence.com"
+            }
+          ]
+        },
+        {
+          "id": "mathieu",
+          "count": 1,
+          "engine": "google",
+          "leads": []
+        },
+        {
+          "id": "melenchon",
+          "count": 91,
+          "engine": "google",
+          "leads": [
+            {
+              "title": "Épinglé par Mediapart, Jean-Luc Mélenchon dénonce une «campagne d’accusation d’antisémitisme» et plaide une «erreur» - Le Figaro",
+              "date": "2026-12-10",
+              "article": "CBMigAJBVV95cUxQeGI1Q3ZLN0RjQlBBZWNUbUx2TlNLZWM1TVJSeVZ5dnhxMnVUa1pNX1BOXzVFOW9aVG1FbkxPbDFKTlVxSTdJRDFmR3pxRUNEWFU2N0hGTlpoQm0yRUlzRi1XcndGalRkZDJLa2tWUVY0WnlTWFA0SnNDZlJRMlBzYXJaVVYtSTV2Q0dKWm5sd19fdWRNVlVjS0tVRGN5NTBqeDZKOTQzdklId0YycVRJUmZwdG1GaEZtdkt2bG90WTlxSWlYdm9veXNNSWdvTXJqU2w1MkRoWGtfOFU2S0lTbWRUMm1SbnlIWlVGTjN6Y2prY3hYOTR2bjlvRlpvQmlH",
+              "publisher": "www.lefigaro.fr"
+            },
+            {
+              "title": "Présidentielle 2027. Faire campagne avec Jean-Luc Mélenchon ? Les Écologistes appelés à trancher dès ce jeudi - Le Dauphiné Libéré",
+              "date": "2026-12-10",
+              "article": "CBMizwFBVV95cUxPQTZycEN1ZS1UdE5tUmMweC1FVUhUeWl6TXhCdVdzOEkwYjU3cTBqQy1CU1hMa2pfeHd4a2s4XzNROWswRnVjbVBDZDVSdmtMZ2hjY3c5alRJZjlXcTNaenZKNEZmRzdzLXQ1aUNoNXQ2YWRzZlhuUjdyam9ZWV9LUlI4b2hxREpOMmJKQW9lT2l6a1g2dUkweTBEemQwZzdmN3JIWHlTaGlSNExGTkFrUWNmVlJpX0V0eHpnZ0tncEJvWU1mcVltS1E1akFmTVU",
+              "publisher": "www.ledauphine.com"
+            }
+          ]
+        },
+        {
+          "id": "mikolajczak",
+          "count": 0,
+          "engine": "google",
+          "leads": []
+        },
+        {
+          "id": "mlekuz",
+          "count": 1,
+          "engine": "google",
+          "leads": []
+        },
+        {
+          "id": "philippe",
+          "count": 93,
+          "engine": "google",
+          "leads": [
+            {
+              "title": "Présidentielle 2027 : David Lisnard-Edouard Philippe, le choc de deux styles - L'Express",
+              "date": "2026-12-10",
+              "article": "CBMi0AFBVV95cUxONWdkN3R0WjZ1V0lGUk1SU2s0U1FDRjNZSFJEeThNd05IWjZfaC1Rb2RRTjVTUjZKbk0xdWQxckpIOG1ONHUxeVh5aFhrLUhDYWhTR2xSNDZzVXE5dVQwdDZNal9EdVNiM1pKX1BuQm9OZFZVWEk5Q0h5am5mMjBYOHJkU091dkhjNnpqWlcwd01wWU9KUVRLT0JMQXRhd1JxM29EOEp6Z09xSGotTUc1WVd1SFJ6TFA3cVkzN1dVM3BiUkoyemdWQVA1c0FhRlZu",
+              "publisher": "www.lexpress.fr"
+            },
+            {
+              "title": "Présidentielle 2027 : quels sont les enjeux du déplacement d’Edouard Philippe à Berlin ? - CNews",
+              "date": "2026-12-10",
+              "article": "CBMivAFBVV95cUxQLVZjUlZlWEpIMGpOckpLNzVpbUdvbUtkTGh2ZmtXMkNXZlpBbzFuVC0yNF9uTzNiSFFGSXYzUnJnOVJFVTZmN2J6M0pKMmdDaENPQmpkVlpLNVFCUnk0VUpFcjVSZUJGUERqUW94Q3FENU1yM2NFekJvdE9NWEFTa1ZaU2pZaUNwcVB1UWhWX3VncDZQcVBrOEFZMUtlamRSWVBNNWp5Y2tqM2Fkbl90c2NVWVZfTHkyM2NJNA",
+              "publisher": "www.cnews.fr"
+            }
+          ]
+        },
+        {
+          "id": "philippot",
+          "count": 7,
+          "engine": "google",
+          "leads": []
+        },
+        {
+          "id": "platret",
+          "count": 3,
+          "engine": "google",
+          "leads": []
+        },
+        {
+          "id": "polony",
+          "count": 14,
+          "engine": "google",
+          "leads": [
+            {
+              "title": "Présidentielle 2027 : hausse des salaires, suppression du bac, fonds souverain… les dix mesures de Natacha Polony - Clicanoo",
+              "date": "2026-12-10",
+              "article": "CBMi8wFBVV95cUxQblVsSzhDWkdQbTlLeGJwRi1PVnFsdVRyMU1kTGN1VDdXZmNFcG5zLXlha2FvQ0g5RXNkTXZLOXFSUU83OG5rYnJBZ2JZb0hNSzg4ekVRc3IzaU9wbUg0dmZiYUNfaU9sTFd5NWhHR0FiSFd6Rm1RTVdwNlV0QlRaaWE5cjJCdFBPYUl4azhmLTExWEU3SXk5dm05aUlwWDBGeXZYTUlrOWpTUGY5ZmhBYlhVYWZ0dXMwX3JQRExoVTNEUGZ0aUhMSWR3OWsxUk9ic1ZqQmNrcjdha3poaFN0Qk5pb3ZqLTlZUXBRNnF1RVV3OW8",
+              "publisher": "www.clicanoo.re"
+            },
+            {
+              "title": "EXCLUSIF. Natacha Polony dévoile les 10 mesures phares en vue de la présidentielle - Marianne",
+              "date": "2026-12-09",
+              "article": "CBMitwFBVV95cUxPWHRLWGxEa0wzckw4a3l4ZHlzaS1ReFQ0TnRMWmxFNG1IOC1oblNsTmlUX3lzMW5sQXAtQmgyOHRWdkZ3TzJKZmhPMWFwdnUxQkpTTzktOWlQaHRELU5BbWRGenpxNkk2SlZ1b0dnMXRibU1jLU1vWDAzd3BVOEFkMTBCMVZueTQzbE5oS3Y1TWtPcDFacl96eExkYjhtSk1CYUk3NG0tRjYzQzJqd2xtdGpKVDBLdjA",
+              "publisher": "www.marianne.net"
+            }
+          ]
+        },
+        {
+          "id": "retailleau",
+          "count": 56,
+          "engine": "google",
+          "leads": [
+            {
+              "title": "Présidentielle 2027 : « On fait attention à la moindre dépense », la campagne à l’économie d’Édouard Philippe et Bruno Retailleau - Le Parisien",
+              "date": "2026-12-10",
+              "article": "CBMiuAJBVV95cUxPNHQ0OWlpVnB0VF92dkRBbVh1Rk9xbHhDM19IajZjdVhHM2JDSGZhMXZNemZDUF9iNi11S01XV0I2eXZBNjRybWNQUFdxSkJBUDFqZmRRc0xzWkVfZS1JZUdwZXNBdE5DR0VoTHcxU3hjUjJ1MmpUamswa0Z5alpxd0xZRlFVcUhxZnJNMDNrZ1lhOHVBTGVPa0pxMkVoOHI3cFlsU2RLRDBtODFUbWFMb0FqNW5LMkZnSFdCb1VPWTRIVGJNRDRYd3lOWHpPOVl3RjJFUzRxZHNBQjVDZTY5YlY5NlJod0ZRSnhpc3BxRUQ3NXFCV1Y0YldwRS0yOGdHY3dDYTNuUGxpaDRhX2hUUGlaeUFvV25EZEVxRGFGb25sVHpxNlIzTW1uNDl4SXlnNjFnUzA4Njk",
+              "publisher": "www.leparisien.fr"
+            },
+            {
+              "title": "De nouvelles consultations lancées pour la date de la présidentielle: \"Enfin!\", lâche Bruno Retailleau - RMC",
+              "date": "2026-12-10",
+              "article": "CBMi8wFBVV95cUxPZy1GNVBJcFkzdUt1U055Q0piOHNDRmlyM2pTTVRpckVtb3hiU0dQcF9lUmZ6cmh2U2xPb3BZUGV5MnZhdFYyS3BKQlJ4dWJFVzRIVDFTVFRlVTJUSVdxNXI2UlF2aUhyc2k1WFdKdXhRbTJUdlp3cUhZdl91X3VZRHIyaUJDb20tTXg1eGxOM0tCNF9LRE9HVEM3eDNLTDRhOEVwcm1iMF9qTzdjQnBNUllTaEk1X0p0ak9mTU9jc01oUWR5bGl5dUV3VG40UXJQeWlJZkttT3ZWMUF4T0FXMGNSenhkdVNoWndhMWw2aUx1bTQ",
+              "publisher": "rmc.bfmtv.com"
+            }
+          ]
+        },
+        {
+          "id": "revillon-apreval",
+          "count": 0,
+          "engine": "google",
+          "leads": []
+        },
+        {
+          "id": "riner",
+          "count": 34,
+          "engine": "google",
+          "leads": [
+            {
+              "title": "POINT DE VUE. « Ce que l’accueil en politique réservé à Teddy Riner dit de notre regard sur le sport » - Ouest-France",
+              "date": "2026-12-10",
+              "article": "CBMikgJBVV95cUxPM08yQm5kMmZCR29SU1RHaWZINHhxNUw0SXJwdXRSeHR3VlEzd2lJSG5WNUgwYi1rU0VmMWNxNmNJRTd3d0Q2THNwVGM5ZW0tQUU0cllUQUQ4UHZkWS1NWkJTa28teVg1ZGF0MUxuWVhhUGUyTERrZDJpbEtYT3VBMkZfSUJBNVBvcEVVZmt4b1hGTmlJVlF4V29aOGdEWDRBVGlBUEhxQzJ1NXN3dl9QMlRPcld2ZWdneWxGLU9MVlVTYzJBcWpQb18wTnBlZGZoWGw4Wk0tSHBseUduWU14bEhPZHAwWmtVbWpodG1zLWZEakVWMllLVGJPcWRuZGR1ck9tY0JYZHBqRFNaaE1YelRB",
+              "publisher": "www.ouest-france.fr"
+            },
+            {
+              "title": "Les premiers indices sur le programme de Teddy Riner - Sports.fr",
+              "date": "2026-12-09",
+              "article": "CBMioAFBVV95cUxPdDM5elJuZnVKdThmRzUtMVg0eEFhdExuckNDS05mQWhYM21VUGZMMEZPUEgyd0lldjZ6bFBrblJ4cTNwUUloZ041Ykd5QzYyaWZGaXdINlhnczFWYzBVRm5UOFA5Yk56S2dRLWJFSTV0WHhfb2FxTERiWGhxQmVmVXBES21IdGZ4VDZ4dmgtQ1RWQU1OblRaTERNQXJoUjNL",
+              "publisher": "www.sports.fr"
+            }
+          ]
+        },
+        {
+          "id": "rohou",
+          "count": 0,
+          "engine": "google",
+          "leads": []
+        },
+        {
+          "id": "roussel",
+          "count": 40,
+          "engine": "google",
+          "leads": [
+            {
+              "title": "« À l'EHPAD ! » : « Comment peut-on être communiste aujourd'hui ? », Fabien Roussel face aux questions des résidents - Public Sénat",
+              "date": "2026-12-10",
+              "article": "CBMi4AFBVV95cUxQT3BBbWVwSkpraEVkR2Vxcll2Y0lhWExOd1YxckxuUEtUTVVZd0pkMEpHdEFZeEFXUlI0NzdxSVFFX1lyb1BPWTBwc3JDcG1OZkN5dl9SN21EWGE5MHo2eWtjeHhERkNoV3lfQl9DZFBINFJST3NyVXBEME1Fdmtpc3R1YVhoc0FIYnk1V0pKczV6WWV3WktyVmc4TWZLXzItTlI2dE5zdnA3VzNBcFgzTTRCR1B0SUVCX2Q0MEZobF8ybDk1SWJuMll4NktLcnFWWXVjc2dVZk5wcEJwdHVLbw",
+              "publisher": "www.publicsenat.fr"
+            },
+            {
+              "title": "Maelys et Aisha, les lycéennes qui ont marqué le meeting de Fabien Roussel - Site Internet du PCF",
+              "date": "2026-12-09",
+              "article": "CBMihAFBVV95cUxOcktaTmJ1VlYtd3MyTUQtNE51ZGxoRGt5Q1FNa1NmT0ZIbkFCRGU2eWJIRHVUc0tkMmx6Ri1QWFF6bzZqYzA2U29udDNBa1piQ3FONkxGSnVxbWlvZUhYcm1kMEZSSmFvb3Nvbmc3QVZENUtjbmNLdDV3NFdCZU9nSE50M0M",
+              "publisher": "www.pcf.fr"
+            }
+          ]
+        },
+        {
+          "id": "saforcada",
+          "count": 0,
+          "engine": "google",
+          "leads": []
+        },
+        {
+          "id": "tinland",
+          "count": 1,
+          "engine": "google",
+          "leads": []
+        },
+        {
+          "id": "tondelier",
+          "count": 38,
+          "engine": "google",
+          "leads": [
+            {
+              "title": "Présidentielle 2027 : pour ou contre l’accord passé par Marine Tondelier avec LFI ? Les adhérents Écologistes votent jusqu’à dimanche - Sud Ouest",
+              "date": "2026-12-10",
+              "article": "CBMioAJBVV95cUxOR3dFS1RBMTFFVjBuaHJxa0RoU1lmTzU4X1J2TjdiZ2doSTA3VXRpVXR6MUh4U3FiY0ZPN3hsMGVYTzlDeGlxajZoNGF0N3lqc1N6a2Q0eHFGOW9OaWpEUVVlS1p3RklwclBtQklXNFQ3WC1xRzl0YWZOMFRPb1M3ck5feE1tSFo0ZDhmV3Z1b3Q1dU1USWJWb3VjZzNJeDU1V3BQUGowaU1rZ1VFbGRKbkEySnBZM2hHU2lPYUthWVB5NGg4T0hVRGliYmVhMmt3ajRxWUFiV0gtT19JR1pIbTFSRVNIYmhMT2F4VHpvd2JUNHpieHlrZDlNZjZzbDlQNGhRUXo1XzlFZVljcnBaMU9lclNnX2dxU1pJV2RmMVc",
+              "publisher": "www.sudouest.fr"
+            },
+            {
+              "title": "« Ça ne fonctionne plus » : Marine Tondelier appelle à mettre fin au 49.3 et à la « monarchie présidentielle » - Le Parisien",
+              "date": "2026-12-09",
+              "article": "CBMinAJBVV95cUxOaEpVaWY1MjlLWXZoZHFORVRRMzMxZ3Z4cTBONjZzbTVVb19XNFdmWVhOZGE0TUthYVJzaHV6OTZRU25UeFFYWlltSmlWTWF1RHBBQ20zVjUzSXFfR2lwbFdYcXpWNVlPYlFMdUlOZ1g2Z3N6bXVoTzVUVnQ5TlFoOTRzcXJ3bWVNeUdJa01CRnJoZ0hSZFVTUXREeTAzNWJUdFhpcHFiLVpKeGdFcVNIMTFuVXZCSzZFSUxabVF1MVNPbGFVbTRpQ0wtOFY5U3VhRURYVEZkN1Qxb0I0eVNNcDlnVWZyWG94UFB3QVAzODh6WDNIcDMtb1BTV2JRRzd6bC01SFZxUzRFelk1RmxvRVBpSDZDRGVpX3dDUQ",
+              "publisher": "www.leparisien.fr"
+            }
+          ]
+        },
+        {
+          "id": "villepin",
+          "count": 47,
+          "engine": "google",
+          "leads": [
+            {
+              "title": "Le grand entretien, Dominique de Villepin jeudi 10 décembre 2026 sur LCI : résumé et diffusions - Programme TV Ouest-France",
+              "date": "2026-12-10",
+              "article": "CBMiugFBVV95cUxQaWZfWnlxZHdKYUo0bmVRa0dHLW1NMXp3aHVWNm5wWEtBcWg5Y1JKWkE4M2Y2UWdXZERNX2lGVURSWm12V0dScmRsejh3MG16Z2FtQTU5R2FzY2wwczlIYmdGUkRTMEJpdmlHUXRGSmQxdmdZQlo3MjlxMnNlSmoteTBsUHVRcUthZ0lwTy1uTDZGVTdzelJZZldSVjBKUmpaN3F0cDZTeENnY1YxeEdYWU5waTFUOGtWUmc",
+              "publisher": "programmetv.ouest-france.fr"
+            },
+            {
+              "title": "Que devient Dominique de Villepin ? - L'Essentiel de l'Éco",
+              "date": "2026-12-09",
+              "article": "CBMid0FVX3lxTE1ybWdHWm1LdzROWVRmc2Y2bkl4WEJoWEk5anQ3R3R2THZ1cW1acEltb1FtSXo4YzNxZ1M1eTZlSG53Q0wwQm9vNUF5VEw1LVNNLU5JalNFbmVmNWZXMTJoRnppX2ktRkEzVEo0aUFyQUdjNE10T0sw",
+              "publisher": "lessentieldeleco.fr"
+            }
+          ]
+        },
+        {
+          "id": "zemmour",
+          "count": 38,
+          "engine": "google",
+          "leads": [
+            {
+              "title": "Présidentielle 2027 : Eric Zemmour souhaite supprimer 800 000 postes dans la fonction publique - franceinfo",
+              "date": "2026-12-09",
+              "article": "CBMi5gFBVV95cUxQS2tTNVlQTUpwX28zYzVoODFLRmlJelVUZkk2RjV1Z1NJaU9fa2QxSUU0WWdUb09QOTBRZWtUSEk5MFdERExCZmViV1Y1SFVXakRjOW9RVng3ZWxwdVV4LW8tSndHN3lJdWpUUFlWazZBbF9PNzJLZWJ3RnptMkIxcGFFbnFWLURTb0JyRlNTc2cwMG1GMmVERV9hUmI2ZEFHOWZzZE15YmZWRXhweHVkbFJvUDBQTjBXYUt1STVwUXFBU1RmX21HdVp6VEJrN01LT0lVZmhMOUwzcW9LUWI3Ylp1aUFMUQ",
+              "publisher": "www.franceinfo.fr"
+            },
+            {
+              "title": "Interrogée sur 2032, Sarah Knafo dit vouloir gouverner et poursuit la campagne d’Éric Zemmour pour 2027 - Ecostylia",
+              "date": "2026-12-09",
+              "article": "CBMiZ0FVX3lxTFAzQy1iSlFUQWF1Ui1falBlSER5NHYtRmVKYmpPMVdQUk9hWGxBNXlLdU1QeU43YkRBUWpzdHB5VTNWb0NFRTlRaG1EU1NJSWhDY19nLWZReVA4NGZhR2QyUEdvMHJsUXM",
+              "publisher": "www.ecostylia.com"
+            }
+          ]
+        },
+        {
+          "id": "ncho",
+          "count": 0,
+          "engine": "google",
+          "leads": []
+        },
+        {
+          "id": "darboux",
+          "count": 0,
+          "engine": "google",
+          "leads": []
+        },
+        {
+          "id": "hatchikian",
+          "count": 0,
+          "engine": "google",
+          "leads": []
+        },
+        {
+          "id": "fauvergue",
+          "count": 1,
+          "engine": "google",
+          "leads": []
+        },
+        {
+          "id": "tonin",
+          "count": 0,
+          "engine": "google",
+          "leads": []
+        },
+        {
+          "id": "mourguy",
+          "count": 0,
+          "engine": "google",
+          "leads": []
+        },
+        {
+          "id": "candidatures",
+          "count": 29,
+          "engine": "google",
+          "leads": [
+            {
+              "title": "Présidentielle 2027: déjà candidat à plusieurs élections, un chef d’entreprise sarthois se présente pour « faire de la politique autrement » - Ouest-France",
+              "date": "2026-12-09",
+              "article": "CBMixgJBVV95cUxOU2tWZTY3MHRFVWh0ZWx3R0hhSUYzWDlHbllHbFNzV19PYkxaWG5XMnFJakI0STFCQWVYbHJvZjctYll3aml1TVJ4Z1NVclQ4RUhxa01wR1FOZldSQXZiN2dvcnpGdWVHX0JFTjF5NTFVc1IwbXZrSDVOM2RxV25ncmtOY1R1LUs0VkR2T1JxdnN5YTdsNTBOZFpaTXpNYUw4eUtQTnlRTVJDYUMwdmFoOWs3dnFzLUtsM1hsb2pMMFVoWDFBV2JLTWpTUzJucVhHVFJMMXFTVXREbVRyWXFnaV9wU19rRFhVa0lfR29mcm1WZjJJSDFub3JxXzVLRGtXWWNjbEw3czkyVzg0SzFQV0VaT0tHU3dfOFRGLW1DeEhyTEdha204T3RMVEFHNElzT3lETjF4YURBeXhqTlRaaTVkRG9UZw",
+              "publisher": "www.ouest-france.fr"
+            },
+            {
+              "title": "Programmes de la présidentielle 2027 : l'Europe des nations de Marine Le Pen - Touteleurope.eu",
+              "date": "2026-12-09",
+              "article": "CBMi0AFBVV95cUxOaXZ5Y05kRW1qbzdHTXRJY2RqaXEwWHIxQmFjTTlvWWtuRHRVSW1iU2xHUXBNb0tTRE9JS1BFRzdWZ1g4cUs3NTNUdjdVbDNuX3REclM3QkZHSzFBQjNvaC1xakFCbkZTYmxLSzJ3cmxrNGxEOC1MQnV1c1VUQ2hfWDNnTVQ1bXhSQllobkdsQzFMaEFveGFuSnF3T1RwQnZpd29KakdjeU0ta1RhTEJZMUJ5SGU4Wnh5VUtIeVZpR09zS3VZazkwWE1yQWFja2Z1",
+              "publisher": "www.touteleurope.eu"
+            }
+          ]
+        },
+        {
+          "id": "propositions",
+          "count": 81,
+          "engine": "google",
+          "leads": [
+            {
+              "title": "Présidentielle 2027. Édouard Philippe sort un livre-programme tandis que David Lisnard affronte une séquence médiatique à haut risque - Ouest-France",
+              "date": "2026-12-10",
+              "article": "CBMixAJBVV95cUxNLTZSZVV6YVZYeV9pVEtMQW5rSVBKZzEyR05LWUxSOWd1VU1KQjR5aFpxNTVwMXVrVWNvdDJybHE2NjVha19nTUpnRkR6dTY1blVpYm5MY3ZoeWwyYU9OSTJsekZtX1lWUzNJNm9uV1dWN0pXTllMbDR2aDNORzA2UjRJUnVjOGhLNjBWc3paSG5LMXptcXpUdEFMYkp2dzk0ZGRVd0M2dENzVDJXUWFteXBFWDBNTlVLZXpBWHBHWks2NkhBTVVhYU13Ym9HZmppR0tPZmRKS2NWYklVZmI4OXpLd2ZLZzNhR1F2Si1DYkkzc0s0am8zTENHc1lsclFrYzFITnJnWlBoX2YyTmJwR3RPb0lid2JfNFhMTTJ3clBUQVVELVZMVm1XLTlvcWNfcWRRbE9tRUhWVDRZRS1FWjhGSU0",
+              "publisher": "www.ouest-france.fr"
+            },
+            {
+              "title": "Présidentielle 2027 : hausse des salaires, suppression du bac, fonds souverain… les dix mesures de Natacha Polony - Clicanoo",
+              "date": "2026-12-10",
+              "article": "CBMi8wFBVV95cUxQblVsSzhDWkdQbTlLeGJwRi1PVnFsdVRyMU1kTGN1VDdXZmNFcG5zLXlha2FvQ0g5RXNkTXZLOXFSUU83OG5rYnJBZ2JZb0hNSzg4ekVRc3IzaU9wbUg0dmZiYUNfaU9sTFd5NWhHR0FiSFd6Rm1RTVdwNlV0QlRaaWE5cjJCdFBPYUl4azhmLTExWEU3SXk5dm05aUlwWDBGeXZYTUlrOWpTUGY5ZmhBYlhVYWZ0dXMwX3JQRExoVTNEUGZ0aUhMSWR3OWsxUk9ic1ZqQmNrcjdha3poaFN0Qk5pb3ZqLTlZUXBRNnF1RVV3OW8",
+              "publisher": "www.clicanoo.re"
+            }
+          ]
+        },
+        {
+          "id": "agenda",
+          "count": 39,
+          "engine": "google",
+          "leads": [
+            {
+              "title": "Présidentielle 2027 : quels sont les enjeux du déplacement d’Edouard Philippe à Berlin ? - CNews",
+              "date": "2026-12-10",
+              "article": "CBMivAFBVV95cUxQLVZjUlZlWEpIMGpOckpLNzVpbUdvbUtkTGh2ZmtXMkNXZlpBbzFuVC0yNF9uTzNiSFFGSXYzUnJnOVJFVTZmN2J6M0pKMmdDaENPQmpkVlpLNVFCUnk0VUpFcjVSZUJGUERqUW94Q3FENU1yM2NFekJvdE9NWEFTa1ZaU2pZaUNwcVB1UWhWX3VncDZQcVBrOEFZMUtlamRSWVBNNWp5Y2tqM2Fkbl90c2NVWVZfTHkyM2NJNA",
+              "publisher": "www.cnews.fr"
+            },
+            {
+              "title": "Présidentielle 2027 : le candidat Edouard Philippe va tenir une réunion publique près de Rennes, ce samedi 12 décembre - Ouest-France",
+              "date": "2026-12-09",
+              "article": "CBMirgJBVV95cUxQTVBnOXFTbXFqcGVDV3Y0QXlVV3pVUndHcUc2ZFlpRGFBQmZvelhfZWM3U2RhYzliUFdneHdSbDE2TDljWV9xRXRxWFhsY0gzbHphUmNKRWhrWGhQdjVxLVVZZl91ZVlYZGFkTmxDb2VzY1RaQnRsN1JncEZYYzZuMU9XWUF4dWFfZGZBMUxQSXlZV0hQbHV2Qy1tSUh1VkxBeDlxQ2xFMFVxQS1maUU5b2pxZ1ZSYU0yUGtUTmxSNEtLSTUtNkxtTnVfRFNKdHRoRG1XTUFRdlBmQ2R4MFZMVkVPRDFyb2NqcGt0d3haUERvWHFudzRIQWxINnNMLVFTOHpkbXY5ZFBCaDlabjFucVNTSVU5RnpsUHU1dFdWR3ItODU3NjZBNWQ4cnhXZw",
+              "publisher": "www.ouest-france.fr"
+            }
+          ]
+        },
+        {
+          "id": "breves",
+          "count": 96,
+          "engine": "google",
+          "leads": [
+            {
+              "title": "Présidentielle 2027 : l’écologie, un débat éclipsé dans la campagne - La Croix",
+              "date": "2026-12-10",
+              "article": "CBMirAFBVV95cUxQNTBsdkZxTXY2dEhTYWNjSHNTa1VRTWExOWZyaWE4WFdwb0FDUGtMRzlpb3pwSkhaR1NNNWxLT2NIODFzQ2I5Z0hyUURObnRfR3JpeUNzOTRtSlRmUmxXNjl5dHVmOU5sS3llUVRhZkVqMmlIRl93MDFudEZrM0RmX1hacWZFbFBMeTRfQ0dVZ2RRUlpJMTczTGhjR19yVzY5OXl5RWRtaDVaQ2Ju",
+              "publisher": "www.la-croix.com"
+            },
+            {
+              "title": "Présidentielle 2027 : pourquoi les sondages sont au coeur de la campagne ? - mesinfos",
+              "date": "2026-12-10",
+              "article": "CBMipAFBVV95cUxNeTN1SUY5WjRrX3Z3QWZmNWM3YjBXQWRVR2hNOGI0VnNiZGxGdlZoc1R0cFZWYU1kUVJBWGRNZG5kckpqWkN4dzdQNWg3OGk4X25rdWJ3Zlp1MUJNcDBITVpNUm5NQl9yeFRUbGxXMHJYTzJhUnBOMVRIVFFkNXloYzFVYUVVM1ZrYm9RSHFiLXYzSzVockl3U1BvX1NSem1rR1J4dg",
+              "publisher": "mesinfos.fr"
+            }
+          ]
+        },
+        {
+          "id": "votes",
+          "count": 88,
+          "engine": "google",
+          "leads": [
+            {
+              "title": "PLF 2027 : ce que le Sénat a voté pour les médias et la publicité - CB News",
+              "date": "2026-12-10",
+              "article": "CBMiggFBVV95cUxPQWkwUm1uSS1tSk5RMjRWMW5EbWplRkdqX0ItckhQTzdqMjhWY3d4WlF6UXBjQ3JGZXJNaG1QNnVzODl0cDllNEsxTjlMZ00tbmxEUTJKZWhVSzVBT212T1RidzFxWWw3OUh5WVJoNmp2UlVsZmllcjBZZnBnSDRtZVJR",
+              "publisher": "www.cbnews.fr"
+            },
+            {
+              "title": "Le RN écarte une censure vendredi sur le budget de la Sécu, et maintient la pression sur celui de l'Etat - Bourse Direct",
+              "date": "2026-12-10",
+              "article": "CBMihgJBVV95cUxNa2c2TkQ4aEoxdEw2OE1TMGp3VWFTWWh3RlJtVFhfUlhWNmJHU2Zudy1qMnNYdEg4R01tYWhzbXdGTm9zdzdSVzdnQmcwSU1MOUUyRU1LUXQ3VXFpWGtfTWtRRnY5aUc4Zy1tdkt5QkJtX3Blc2tra0J3RWhqZ3lxUlJNQ2pZQWh1elNCc2VkM1ZzWnUwRVJ1ZzJDYzRhWWdJS1Q5cDJYekhxRnVFVl92QmkwWkpSSHBLT2V2QkxaWDNXbktGQkkyckxaWmtCZUlDWHFQLWt1dEtWdGtfdzBnVzJ6Vkg4bzdQb0xFVTVRakF0TXpjcTc0Z3pkRGZuaE5HM1VmLWF3",
+              "publisher": "www.boursedirect.fr"
+            }
+          ]
+        },
+        {
+          "id": "financements",
+          "count": 52,
+          "engine": "google",
+          "leads": [
+            {
+              "title": "Budget: MaPrimeRénov' n'aidera plus au financement des petits travaux d'économie d'énergie et voit son budget réduit - BFM",
+              "date": "2026-12-10",
+              "article": "CBMigwJBVV95cUxQTVk3V2ZraUpIYWNiMGc3aEZsbmptYmx6RWZpcjdRNDZSb05lSGdkOW1YX2ZjbVRYa1RfWmQwbFdpOUw5SHhUU01HbmRnUElpM2JZUUlZMURmVHZzZHpINVl4bU0xblFaeUZDek1LWFB2eElXSFBaZ082X1FGMTlKZUczX0lpcFRzUTBLa0JpRk9mVDZYX2NYbHdiOXB4ZkNhLUZhdXdJQnMzUkxVUEFnM2FZWXA1eVRmeU9veVpYcGpldW41U3VtU0JBb213cUFaa1BLeEtobjE1aHFHZWUwOFBRdHdmVHZIU0pQRVRNU010SlpydFFrRUd2XzZhajV1SXZZ",
+              "publisher": "www.bfmtv.com"
+            },
+            {
+              "title": "Partage de messages antisémites sur Facebook : l'équipe de Jean-Luc Mélenchon plaide \"des erreurs\" - France 24",
+              "date": "2026-12-10",
+              "article": "CBMi1wFBVV95cUxQZlpWTmRVWEdfeDM0ckJ0Y3luYlZkdXVDbzNsUnN5QWJ5M1Q5RDFBaDd4RFRNajYtd1BSYllTOXdGN2lfaVRhdklGWlZYU0dXanlxaVZqQWJaQUZjZktEZnBNdFlnTWRkcldQRndQeHlSSGdmVnJwa1FsYWNKODg3SUNEeXRvZ3AyUVJtb0oxTDhfX3NucWhkMy12akF4THNVR2Rhdlpjanp3VDl1QXdRU1lkUHU5SEQ1WXRuOEEydENZQlUzS01PYUIxUmdIdUM4c3VtMUt0TQ",
+              "publisher": "www.france24.com"
+            }
+          ]
+        },
+        {
+          "id": "droit",
+          "count": 42,
+          "engine": "google",
+          "leads": [
+            {
+              "title": "Présidentielle 2027 : quelles sont les règles concernant les 500 parrainages à obtenir avant de se présenter à l’élection ? On vous répond - Ouest-France",
+              "date": "2026-12-10",
+              "article": "CBMixgJBVV95cUxPVllrTWdkVFRoTGZiT1kwVFBrMEhGbHVaLXhqRXU1bTNCbkdhMU11dDVXazdKVEtxUU9CcGljY1N1dTUwaW5sVHJnTzgwRTkzYllQa1RPZzFMV1Vwa3dHbElkVTlvZlRnOGNINk1Wa19XR3ZBakNZYjBMNnBCSkZwZFRKYVlyZnh1cXRaQ0xGMU12NmVuN3ZoNDRRTDI5TnRac194STJUT3BfZkVuYW9xckFBdDVmTWN1VnplX1o3RUZDOUFhekhJOUVZM2loWjBjeFVwV2lMRVRwbFYtdkE0X2VPSDVLYW9ISkhxTkpxaEpENlI0ODB5NkNKV2F0dnVJTlhKNGtkOFFjWjM3S2Vka2UxUzBuZ0ZabFZYQTd0YVhwNWZZZVI4RjcwSGkwYnJrVHB4cnh4UGlhZlE1c29OUG84LUVPdw",
+              "publisher": "www.ouest-france.fr"
+            },
+            {
+              "title": "Dates de la présidentielle : le Gouvernement rouvre le dossier, mais ce sera 11 ou 18 avril et rien d’autre (sauf démission) - Landot & associés",
+              "date": "2026-12-09",
+              "article": "CBMi9AFBVV95cUxNZjRPTFNTNFRtSlRzWEFueE5YcHJOaEFWOUZWVE5vdFYzd2ZYQlFhdkh0ajhQNVpGc0tPN2h3b3BxajgyUkU5TWJDWDFBa1cyel9XX0s2SG9MTVhuX1lnVDZJN3h6TmEwNlFYQXh3czdlZ3FCYy1rYmVoTk1ITG4wREo0azVXLUtXeXBLU0VDMU9sTUtTNDhOTEVJWHhBa1l6YTJCRkQ5aVlrZDNPRVhGMjVWeVJkTzJhZTV1RVBSVV9nRFY2aFdPX2dyclh4UVBvc19pdzdNeFdCRVJmZ2x2OW03ajdqNTJKWldWdFZrd3cwZ2xO0gH6AUFVX3lxTE11VWVrZnlUS20yVnYzOWNhbmV6d3pBSDNGY1dzX1MycWZvWXJvaHBYYnctRlF4VjVfUGNXTVJDWTltam5kMTVaVUs0TTdkamlqYURYMThXeEluRTFFejI2cnNXQnRISFZyRHgzWWFaOUxkZVVGUGJtTV9jVFFNVHMyOWZXT0JqeUVBdFRLQW9aOTVDMmM3dU5mTHlxYjhvaG8xOHRxczE5ckxUVWJXVnFNTnB5Skt4OHM2eFAyMUtDNmVhd3hyeURrMGQ0czJ4cXY0OW5hOVdUbTAyZ1lKbW1aUC05TGNvb180OGZ2bW84czdzM3kxaTEzcUE",
+              "publisher": "blog.landot-avocats.net"
+            }
+          ]
+        },
+        {
+          "id": "reperes",
+          "count": 100,
+          "engine": "google",
+          "leads": [
+            {
+              "title": "Présidentielle 2027 : quelles sont les règles concernant les 500 parrainages à obtenir avant de se présenter à l’élection ? On vous répond - Ouest-France",
+              "date": "2026-12-10",
+              "article": "CBMixgJBVV95cUxPVllrTWdkVFRoTGZiT1kwVFBrMEhGbHVaLXhqRXU1bTNCbkdhMU11dDVXazdKVEtxUU9CcGljY1N1dTUwaW5sVHJnTzgwRTkzYllQa1RPZzFMV1Vwa3dHbElkVTlvZlRnOGNINk1Wa19XR3ZBakNZYjBMNnBCSkZwZFRKYVlyZnh1cXRaQ0xGMU12NmVuN3ZoNDRRTDI5TnRac194STJUT3BfZkVuYW9xckFBdDVmTWN1VnplX1o3RUZDOUFhekhJOUVZM2loWjBjeFVwV2lMRVRwbFYtdkE0X2VPSDVLYW9ISkhxTkpxaEpENlI0ODB5NkNKV2F0dnVJTlhKNGtkOFFjWjM3S2Vka2UxUzBuZ0ZabFZYQTd0YVhwNWZZZVI4RjcwSGkwYnJrVHB4cnh4UGlhZlE1c29OUG84LUVPdw",
+              "publisher": "www.ouest-france.fr"
+            },
+            {
+              "title": "Trie-sur-Baïse (65220) - Résultats de l'élection présidentielle 2027 - Le Figaro",
+              "date": "2026-12-10",
+              "article": "CBMisAFBVV95cUxPQ1hxUkE1QXJKTTUzUFhhd05xTmY4djNvTHVZU0FlTUFxdzhneUxXVDc0Y3B6QzhmTVl4U3p0dHB6NTJRU3drTEJwRGc5UjBldzZrN09rZUR6Vm9BTFFHYjhBSVFkYkczMUVtcFRtaEhoWjdETnQ2YlZUejVSa2xncXloanZjWFplVmVuUlF5MC1ocVNwS3ZVUkl2MWhkLWIxZDRKaHpMbnZyNEFVNmVvNA",
+              "publisher": "www.lefigaro.fr"
+            }
+          ]
+        },
+        {
+          "id": "donnees",
+          "count": 51,
+          "engine": "google",
+          "leads": [
+            {
+              "title": "Sondage : les attaques contre le Canon français ratent leur cible - Le Point",
+              "date": "2026-12-10",
+              "article": "CBMivwFBVV95cUxNSllGazN5a1IxMlVSNjVucUFKQVU0bnlTck1hYWdHa2FKemRsbF9CX2FyOEdKT1dTcUJaNVpEWWNPN29Seno0Z0FoaXRTSnFyNF9zMXF6UW9IT2hEVlVpT2hER1VMTlBnWTdaY0FETGJ1TXRkbmNRN1kxMUdZQlpNcTYxQ20tMXlPNXJINDhzakdQXzVkc0RXVUI3Z09vSmZySGtlUFpuX2NhcGkzRTg3VzFqSHN5dUNoWU5BcXNucw",
+              "publisher": "www.lepoint.fr"
+            },
+            {
+              "title": "Présidentielle 2027 : pourquoi les sondages sont au coeur de la campagne ? - mesinfos",
+              "date": "2026-12-10",
+              "article": "CBMipAFBVV95cUxNeTN1SUY5WjRrX3Z3QWZmNWM3YjBXQWRVR2hNOGI0VnNiZGxGdlZoc1R0cFZWYU1kUVJBWGRNZG5kckpqWkN4dzdQNWg3OGk4X25rdWJ3Zlp1MUJNcDBITVpNUm5NQl9yeFRUbGxXMHJYTzJhUnBOMVRIVFFkNXloYzFVYUVVM1ZrYm9RSHFiLXYzSzVockl3U1BvX1NSem1rR1J4dg",
+              "publisher": "mesinfos.fr"
+            }
+          ]
+        },
+        {
+          "id": "declarations",
+          "count": 58,
+          "engine": "google",
+          "leads": [
+            {
+              "title": "Apprentis : la hausse des cotisations retire 510 € par an aux ménages concernés, 8 sur 10 perdants selon l'Insee - JeChange",
+              "date": "2026-12-10",
+              "article": "CBMitAFBVV95cUxPUUdFTnJBd3RZdTNqQldhQW94b0FHLTdNU1M2eFFXWWpsRjZQbVpjMzNBNS1zVDcwMWM2OU9ob255elh6d0dLRDZoYnhJSVc3bk5oeXpEVDQ2WXVkZmJ6NmI2Q19ldDdkVlBWRHNnUERMWldLSnduRVk4NTRPVnRyejlac0pIOFNidTFkUE1OMk1TTGxCTkFkSnY4cnR1UHJOYWpmS3RMNTRSYnJabVFtak4tUDg",
+              "publisher": "www.jechange.fr"
+            },
+            {
+              "title": "185 contribuables qui ont cessé leurs activités ont continué à effectuer des transactions d'importation et d'exportation d'une valeur de plus de 4,2 billions de VND. - Vietnam.vn",
+              "date": "2026-12-10",
+              "article": "CBMiqwFBVV95cUxQbm42YnltcmFXdlNIVGlHYzR5RFloNldYU1V1cTRMMG9GdXRlWkR2bUFrV2FnRmZUeHRKdzM0bWd5MTJRWE5GeHp6Nno2RE4xOE93QVZrbFdlMlowLXQ1NGNKREItU05kekpEZmtwM0dVYnV0RXM5RV9HY3J1UUdjdVNDSGxFbGxiQUJNYlFhZHZldWNvTlJUMGU0T3IxeThOWENSWGJ4T3Q1SGs",
+              "publisher": "www.vietnam.vn"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "id": "arthaud-discours-2026",
+          "ok": true,
+          "url": "https://www.lutte-ouvriere.org/"
+        },
+        {
+          "id": "lo-actualites-presidentielle",
+          "ok": true,
+          "url": "https://www.lutte-ouvriere.org/portail/rubrique/presidentielle-2027-la-campagne-de-nathalie-arthaud.html"
+        },
+        {
+          "id": "upr",
+          "ok": true,
+          "url": "https://upr.fr/"
+        },
+        {
+          "id": "attal-work",
+          "ok": true,
+          "url": "https://attalpresident.fr/"
+        },
+        {
+          "id": "attal-actualites-campagne",
+          "ok": true,
+          "url": "https://attalpresident.fr/actualites"
+        },
+        {
+          "id": "pic-presse",
+          "ok": true,
+          "url": "https://pari-intelligence-collective.org/"
+        },
+        {
+          "id": "batho-investiture-ge",
+          "ok": true,
+          "url": "https://www.generationecologie.fr/"
+        },
+        {
+          "id": "becht-projet-france",
+          "ok": true,
+          "url": "https://becht2027.fr/"
+        },
+        {
+          "id": "billetdoux-declaration-2027",
+          "ok": true,
+          "url": "https://billetdoux2027.fr/"
+        },
+        {
+          "id": "bonnal-notice-auteur",
+          "ok": true,
+          "url": "https://www.librinova.com/librairie/sebastien-bonnal/un-chemin-2"
+        },
+        {
+          "id": "branco-projet",
+          "ok": true,
+          "url": "https://ruches.org/"
+        },
+        {
+          "id": "cheve-remontee-citoyenne",
+          "ok": false,
+          "url": "https://www.lafranceadulte.fr/"
+        },
+        {
+          "id": "collovati-projet-2027",
+          "ok": true,
+          "url": "https://www.xn--lepeuplefranais2027-hyb.fr/",
+          "issues": ["flux-indisponible"]
+        },
+        {
+          "id": "delmur-candidature-as-de-coeur",
+          "ok": true,
+          "url": "https://parti-asdecoeur.fr/"
+        },
+        {
+          "id": "dubuisson-declaration-2027",
+          "ok": true,
+          "url": "https://socialmedia-mediakit.dubuisson2027.fr/"
+        },
+        {
+          "id": "dlf-economie-2026",
+          "ok": true,
+          "url": "https://www.debout-la-france.fr/"
+        },
+        {
+          "id": "durif-elvita-programme-2027",
+          "ok": true,
+          "url": "https://elvita2027.com/"
+        },
+        {
+          "id": "egger-programme-2027",
+          "ok": true,
+          "url": "https://solutiondemocratique.fr/"
+        },
+        {
+          "id": "glucks-climate",
+          "ok": true,
+          "url": "https://glucks2027.fr/"
+        },
+        {
+          "id": "pp-home",
+          "ok": true,
+          "url": "https://place-publique.eu/"
+        },
+        {
+          "id": "ps-projet-2027-vivre-libres",
+          "ok": true,
+          "url": "https://projet-socialiste.fr/"
+        },
+        {
+          "id": "herlin-programme",
+          "ok": true,
+          "url": "https://www.herlin27.fr/"
+        },
+        {
+          "id": "herlin-declaration",
+          "ok": true,
+          "url": "https://www.herlin27.fr/"
+        },
+        {
+          "id": "kazib-programme-campagne",
+          "ok": true,
+          "url": "https://anasse2027.fr/"
+        },
+        {
+          "id": "kazib-premieres-mesures-2027",
+          "ok": true,
+          "url": "https://www.revolutionpermanente.fr/"
+        },
+        {
+          "id": "labib-campagne-2027",
+          "ok": true,
+          "url": "https://npa-revolutionnaires.org/"
+        },
+        {
+          "id": "npar-campagne-presidentielle",
+          "ok": true,
+          "url": "https://www.npa-revolutionnaires.org/campagnes-presidentielles"
+        },
+        {
+          "id": "lalanne-projet-2027",
+          "ok": true,
+          "url": "https://dieudolalanne2027.com/"
+        },
+        {
+          "id": "resistons-site",
+          "ok": true,
+          "url": "https://resistons-france.fr/"
+        },
+        {
+          "id": "legendre-projet-2027",
+          "ok": true,
+          "url": "https://www.anousmaintenant.fr/"
+        },
+        {
+          "id": "rn-ukraine-communique",
+          "ok": false,
+          "url": "https://rassemblementnational.fr/"
+        },
+        {
+          "id": "lisnard-project",
+          "ok": true,
+          "url": "https://www.unenouvelleenergie.fr/"
+        },
+        {
+          "id": "marchal-declaration-2027",
+          "ok": true,
+          "url": "https://nicolasmarchalpresident.fr/"
+        },
+        {
+          "id": "animaliste-markovic-2026",
+          "ok": true,
+          "url": "https://parti-animaliste.fr/"
+        },
+        {
+          "id": "mathieu-projet-2027",
+          "ok": true,
+          "url": "https://benoitmathieu2027.fr/"
+        },
+        {
+          "id": "lfi-social",
+          "ok": true,
+          "url": "https://melenchon2027.fr/"
+        },
+        {
+          "id": "equinoxe-programme-2027",
+          "ok": true,
+          "url": "https://parti-equinoxe.fr/"
+        },
+        {
+          "id": "mlekuz-programme-2027",
+          "ok": true,
+          "url": "https://trajectoire2027.fr/"
+        },
+        {
+          "id": "philippe-index",
+          "ok": true,
+          "url": "https://www.edouardphilippe.fr/"
+        },
+        {
+          "id": "patriotes-projet-2026-2027",
+          "ok": true,
+          "url": "https://les-patriotes.fr/",
+          "issues": ["article-indisponible"]
+        },
+        {
+          "id": "platret-sudradio-2026-11-06",
+          "ok": true,
+          "url": "https://www.sudradio.fr/emission/a-vous-de-le-dire-50"
+        },
+        {
+          "id": "polony-vision",
+          "ok": false,
+          "url": "https://natachapolony2027.fr/"
+        },
+        {
+          "id": "retailleau-index",
+          "ok": true,
+          "url": "https://www.avecretailleau.fr/"
+        },
+        {
+          "id": "revillon-apreval-declaration",
+          "ok": true,
+          "url": "https://2027.odanie.org/"
+        },
+        {
+          "id": "riner-production-locale",
+          "ok": false,
+          "url": null
+        },
+        {
+          "id": "riner-agenda-novembre-lcp",
+          "ok": true,
+          "url": "https://lcp.fr/actualites/presidentielle-2027-teddy-riner-devoile-ses-premiers-deplacements-de-campagne-445061"
+        },
+        {
+          "id": "mei-projet-2027",
+          "ok": true,
+          "url": "https://les-ecologistes-mei.org/"
+        },
+        {
+          "id": "roussel-pacte-2026",
+          "ok": false,
+          "url": "https://www.pcf.fr/"
+        },
+        {
+          "id": "saforcada-appel-aux-elus",
+          "ok": true,
+          "url": "https://www.davidsaforcada.fr/"
+        },
+        {
+          "id": "tinland-programme",
+          "ok": true,
+          "url": "https://www.sergetinland2027.fr/"
+        },
+        {
+          "id": "eco-work",
+          "ok": true,
+          "url": "https://lesecologistes.fr/"
+        },
+        {
+          "id": "villepin-chapitre-1",
+          "ok": true,
+          "url": "https://lafrancehumaniste.fr/"
+        },
+        {
+          "id": "reconquete-paroles",
+          "ok": true,
+          "url": "https://www.parti-reconquete.fr/"
+        },
+        {
+          "id": "ncho-candidature-revelation-2027",
+          "ok": true,
+          "url": "https://www.revelation2027.fr/"
+        },
+        {
+          "id": "darboux-programme-2027-declaration",
+          "ok": true,
+          "url": "https://confluence-s.fr/"
+        },
+        {
+          "id": "hatchikian-candidature-2027",
+          "ok": true,
+          "url": "https://stephane-hatchikian.fr/"
+        },
+        {
+          "id": "fauvergue-europe1-declaration-20251025",
+          "ok": true,
+          "url": "https://www.dailymotion.com/video/x9so37a"
+        },
+        {
+          "id": "tonin-totale-democratie-candidature-2027",
+          "ok": false,
+          "url": "https://www.totaledemocratie.fr/"
+        },
+        {
+          "id": "mourguy-declaration-candidature-2027",
+          "ok": true,
+          "url": "https://www.udg.fr/"
+        },
+        {
+          "id": "lcp-candidatures-novembre",
+          "ok": true,
+          "url": "https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-declares-et-potentiels-444932"
+        },
+        {
+          "id": "cazeneuve-lettre",
+          "ok": false,
+          "url": "https://www.la-convention.fr/lettre"
+        },
+        {
+          "id": "villepin-chapitre-12",
+          "ok": true,
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-12.html"
+        },
+        {
+          "id": "agenda-kazib-paris",
+          "ok": true,
+          "url": "https://www.revolutionpermanente.fr/Ceux-qui-font-tourner-le-pays-doivent-decider-meeting-le-21-novembre-a-Paris-avec-Anasse-Kazib"
+        },
+        {
+          "id": "pcf-loos-avion-decembre",
+          "ok": true,
+          "url": "https://loos.pcf.fr/?page_id=847"
+        },
+        {
+          "id": "an-index-scrutins",
+          "ok": true,
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins"
+        },
+        {
+          "id": "senat-seance-20-novembre",
+          "ok": true,
+          "url": "https://www.senat.fr/seances/s202611/s20261120/st20261120000.html"
+        },
+        {
+          "id": "cnccfp",
+          "ok": true,
+          "url": "https://cnccfp.fr/elections/election-du-president-de-la-republique-2027/"
+        },
+        {
+          "id": "senat-budget-2027-contexte",
+          "ok": true,
+          "url": "https://www.senat.fr/rap/l26-156-1/l26-156-18.html"
+        },
+        {
+          "id": "service-public-dates-scrutins",
+          "ok": true,
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1939"
+        },
+        {
+          "id": "cnil-actualites",
+          "ok": true,
+          "url": "https://www.cnil.fr/fr/actualites"
+        },
+        {
+          "id": "assurance-retraite-age",
+          "ok": true,
+          "url": "https://www.lassuranceretraite.fr/portail-info/home/actif/age-depart/age-depart-retraite.html"
+        },
+        {
+          "id": "service-public-csg-salaires",
+          "ok": true,
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2971?quest6=0"
+        },
+        {
+          "id": "interieur-resultats-2022-t1",
+          "ok": true,
+          "url": "https://www.data.gouv.fr/datasets/election-presidentielle-des-10-et-24-avril-2022-resultats-definitifs-du-1er-tour"
+        },
+        {
+          "id": "ches-catalogue-europe",
+          "ok": true,
+          "url": "https://www.chesdata.eu/ches-europe/"
+        },
+        {
+          "id": "sondages",
+          "ok": true,
+          "url": "https://www.commission-des-sondages.fr/notices/",
+          "issues": ["article-indisponible"]
+        },
+        {
+          "id": "eurostat-euro-indicateurs",
+          "ok": true,
+          "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators"
+        },
+        {
+          "id": "arcom-hors-elections",
+          "ok": true,
+          "url": "https://www.arcom.fr/temps-parole/hors-elections"
+        },
+        {
+          "id": "inventaire-sru-2026",
+          "ok": true,
+          "url": "https://www.data.gouv.fr/datasets/communes-et-inventaire-sru"
+        },
+        {
+          "id": "drees-apl-premier-recours-2024",
+          "ok": true,
+          "url": "https://drees.solidarites-sante.gouv.fr/communique-de-presse-jeux-de-donnees/jeux-de-donnees/260722-accessibilite-aux-soins-de-premier-recours-en-2024"
+        },
+        {
+          "id": "insee-chomage-t3-2026",
+          "ok": true,
+          "url": "https://www.insee.fr/fr/statistiques/9118603"
+        },
+        {
+          "id": "lfi-health",
+          "ok": true,
+          "url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre4"
+        },
+        {
+          "id": "lfi-school",
+          "ok": true,
+          "url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre2"
+        },
+        {
+          "id": "lfi-climate",
+          "ok": true,
+          "url": "https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre1"
+        },
+        {
+          "id": "attal-school",
+          "ok": true,
+          "url": "https://attalpresident.fr/programme/education"
+        },
+        {
+          "id": "attal-budget",
+          "ok": true,
+          "url": "https://attalpresident.fr/programme/dette-de-letat"
+        },
+        {
+          "id": "philippe-pension",
+          "ok": true,
+          "url": "https://www.edouardphilippe.fr/programme/retraites"
+        },
+        {
+          "id": "philippe-ecole",
+          "ok": true,
+          "url": "https://www.edouardphilippe.fr/programme/ecole"
+        },
+        {
+          "id": "philippe-famille",
+          "ok": true,
+          "url": "https://www.edouardphilippe.fr/programme/famille"
+        },
+        {
+          "id": "retailleau-pension",
+          "ok": true,
+          "url": "https://www.avecretailleau.fr/projet/theme/retraites"
+        },
+        {
+          "id": "retailleau-logement",
+          "ok": true,
+          "url": "https://www.avecretailleau.fr/projet/theme/logement"
+        },
+        {
+          "id": "retailleau-budget",
+          "ok": true,
+          "url": "https://www.avecretailleau.fr/projet/theme/comptes-publics"
+        }
+      ],
+      "publications": ["ed-src-79e05547c508f0268171"],
+      "changes": []
+    }
+  },
+  {
     "scope": "annonces",
     "checkedAt": "2026-12-09T21:58:41.039Z",
     "collection": {
