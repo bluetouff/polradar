@@ -2,7 +2,7 @@
   "couverture": "extraits",
   "origine": "collecte-verifiee",
   "urlOriginal": "https://www.edouardphilippe.fr/programme/logement",
-  "sha256Original": "ba0fc00e7c32fe79aeb3746826979c50f220b40c4689099cbec67fca2f232d0d",
+  "sha256Original": "3057923c07edb14bb1b5ba5a839338f5b7a20e83ab109505c11928ee573ac93c",
   "passages": [
     {
       "texte": "Création d’un prêt à taux zéro famille après une naissance.",
@@ -53,6 +53,11 @@
       "texte": "Les locataires qui ont des revenus très élevés par rapport à leur loyer paieront-ils plus cher dans le logement social ?",
       "repere": "Rubrique « Logement », question « Les locataires qui ont des revenus très élevés par rapport à leur loyer paieront-ils plus cher dans le logement social ? ».",
       "fragment": "les-locataires-qui-ont-des-revenus-tres-eleves-par-rapport-a"
+    },
+    {
+      "texte": "veut pérenniser le prêt à taux zéro",
+      "repere": "Volet Logement, réponse à la question sur le prêt à taux zéro des familles, première phrase.",
+      "fragment": ":~:text=veut%20p%C3%A9renniser%20le%20pr%C3%AAt%20%C3%A0%20taux%20z%C3%A9ro"
     }
   ],
   "rattachements": [
@@ -75,7 +80,7 @@
     },
     {
       "fiche": "philippe-construire-quatre-millions-de-logements-en-dix-ans",
-      "version": 1,
+      "version": 2,
       "repere": "Rubrique « Logement », question « Pourquoi Édouard Philippe veut-il construire 4 millions de logements en dix ans ? ».",
       "ancreFiche": "",
       "fragment": "pourquoi-edouard-philippe-veut-il-construire-4-millions-de-l",
@@ -152,7 +157,7 @@
     },
     {
       "fiche": "philippe-affecter-aux-communes-la-tva-sur-les-logements-neufs-qui-y-sont-construits",
-      "version": 1,
+      "version": 2,
       "repere": "Rubrique « Logement », question « Que veut dire affecter la TVA sur les logements neufs aux maires ? ».",
       "ancreFiche": "",
       "fragment": "que-veut-dire-affecter-la-tva-sur-les-logements-neufs-aux-ma",
@@ -299,6 +304,15 @@
       "fragment": ":~:text=de%20distribuer%20les%20aides%20%C3%A0%20la%20r%C3%A9novation%20%C3%A9nerg%C3%A9tique",
       "empreinte": "413b9a49c245509380a44de96841e7b8dfa1f86a96cb4f866a15fc953775d1a4",
       "termes": ["aides", "distribuer", "rénovation", "énergétique"]
+    },
+    {
+      "fiche": "philippe-perenniser-pret-taux-zero-accession",
+      "version": 1,
+      "repere": "Volet Logement, réponse à la question sur le prêt à taux zéro des familles, première phrase.",
+      "ancreFiche": ":~:text=veut%20p%C3%A9renniser%20le%20pr%C3%AAt%20%C3%A0%20taux%20z%C3%A9ro",
+      "fragment": ":~:text=veut%20p%C3%A9renniser%20le%20pr%C3%AAt%20%C3%A0%20taux%20z%C3%A9ro",
+      "empreinte": "fe6ad87c22700f4292d15fb9643e9a012867724a36f650b32cb3f17995f62878",
+      "termes": ["prêt", "pérenniser", "taux", "veut", "zéro"]
     }
   ]
 }
