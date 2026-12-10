@@ -1,0 +1,224 @@
+---
+import Base from '../../../layouts/Base.astro';
+import EnglishSource from '../../../components/EnglishSource.astro';
+import {
+  collectiveLabel,
+  unspecifiedCollective,
+} from '../../../lib/attribution.mjs';
+import { candidateById, measures, measureVersions } from '../../../lib/data';
+import {
+  englishCandidatePath,
+  englishDate,
+  englishPolicy,
+  englishPolicyDetail,
+  englishPolicyPath,
+  englishSource,
+  englishTopics,
+} from '../../../lib/english';
+import '../../../styles/english.css';
+
+export function getStaticPaths() {
+  return measures.flatMap((measure) => {
+    const detail = englishPolicyDetail(measure);
+    if (!detail) return [];
+    const policy = englishPolicy(measure);
+    return policy.detailHref
+      ? [{ params: { id: measure.id }, props: { measure, detail, policy } }]
+      : [];
+  });
+}
+
+type Props = ReturnType<typeof getStaticPaths>[number]['props'];
+const { measure, detail, policy } = Astro.props;
+const candidate = candidateById(measure.candidate);
+const collective = collectiveLabel(measure);
+const author =
+  collective === unspecifiedCollective
+    ? 'Party document'
+    : (collective ?? candidate.name);
+const topic = englishTopics.find(({ id }) => id === measure.theme);
+const frenchPath = '/mesures/' + measure.id + '/';
+const fields = [
+  { key: 'beneficiaries', label: 'Who it applies to' },
+  { key: 'timing', label: 'Announced timing' },
+  { key: 'financing', label: 'Announced funding' },
+] as const;
+const facts = fields.flatMap(({ key, label }) => {
+  if (!measure[key]) return [];
+  const value = detail[key];
+  if (!value)
+    throw new Error('Missing English ' + key + ' for ' + policy.versionId);
+  return [{ label, value }];
+});
+const amountPeriods = {
+  mois: 'per month',
+  an: 'per year',
+  mandat: 'per term',
+  ponctuel: 'one-off',
+} as const;
+const figures = [
+  ...measure.metrics.map(({ key, value, condition }) => {
+    const copy = detail.metrics?.[key];
+    if (!copy || (condition && !copy.condition))
+      throw new Error(
+        'Missing English figure for ' + policy.versionId + ' · ' + key,
+      );
+    return { ...copy, value, qualifiers: [] };
+  }),
+  ...measure.amounts.map(({ period, basis, value, condition }, index) => {
+    const copy = detail.amounts?.[index];
+    if (!copy || (condition && !copy.condition))
+      throw new Error(
+        'Missing English amount for ' + policy.versionId + ' · ' + index,
+      );
+    return {
+      ...copy,
+      value,
+      qualifiers: [
+        amountPeriods[period],
+        basis === 'brut' ? 'gross' : basis === 'net' ? 'net' : null,
+      ].filter(Boolean),
+    };
+  }),
+];
+const previousVersions = measureVersions(measure.id).filter(
+  ({ number }) => number !== measure.revision,
+);
+const sourceLinks = measure.sourceRefs.map((ref, index) => {
+  const locator = detail.locators[index];
+  if (!locator)
+    throw new Error('Missing English source location for ' + policy.versionId);
+  return { ...englishSource(ref.sourceId, ref), locator, locatorLang: 'en' };
+});
+const formatNumber = new Intl.NumberFormat('en-GB', {
+  maximumFractionDigits: 20,
+});
+---
+
+<Base
+  language="en"
+  alternatePath={frenchPath}
+  title={policy.title + ' · ' + author}
+  description={policy.summary}
+  mainClass="en-shell"
+>
+  <nav class="en-chips" aria-label="Breadcrumb">
+    <a href={englishCandidatePath(candidate.id)}>{candidate.name}</a>
+    {topic && (
+      <a href={englishPolicyPath(candidate.id, topic.slug)}>{topic.label}</a>
+    )}
+  </nav>
+  <article
+    class="en-stack en-record"
+    id={policy.versionId}
+    data-policy-version={policy.versionId}
+  >
+    <header class="en-heading">
+      <p class="en-chips">
+        <span class="en-chip">{policy.scope}</span>
+        <span>{author}</span>
+      </p>
+      <h1>{policy.title}</h1>
+      <p>{policy.summary}</p>
+      <p class="en-note">{detail.edition}</p>
+    </header>
+    {(facts.length > 0 || figures.length > 0) && (
+      <section class="en-panel en-stack" aria-labelledby="record-details">
+        <h2 id="record-details">Proposal details</h2>
+        <dl class="en-record-fields">
+          {facts.map(({ label, value }) => (
+            <div>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+          {figures.map(({ label, unit, value, condition, qualifiers }) => (
+            <div>
+              <dt>{label}</dt>
+              <dd>
+                <strong>
+                  {formatNumber.format(value)} {unit}
+                </strong>
+                {qualifiers.length > 0 && (
+                  <span> · {qualifiers.join(' · ')}</span>
+                )}
+                {condition && <p>{condition}</p>}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    )}
+    <section class="en-panel en-stack" aria-labelledby="record-sources">
+      <h2 id="record-sources">Original sources</h2>
+      <ul class="en-sources">
+        {sourceLinks.map((source) => (
+          <li>
+            <EnglishSource source={source} />
+            {source.checked && (
+              <p class="en-note">
+                Accessed{' '}
+                <time datetime={source.checked}>
+                  {englishDate(source.checked)}
+                </time>
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+    <section class="en-panel en-stack" aria-labelledby="record-versions">
+      <h2 id="record-versions">Record versions</h2>
+      <p>
+        Version {measure.revision} · Checked{' '}
+        <time datetime={measure.checked}>{policy.checked}</time>
+      </p>
+      <p>
+        <a href={policy.href} hreflang="fr">
+          Read this version in French
+        </a>
+      </p>
+      {previousVersions.length > 0 && (
+        <ul class="en-sources">
+          {previousVersions.map((version) => (
+            <li>
+              <a href={frenchPath + '#version-' + version.number} hreflang="fr">
+                Version {version.number} (French)
+              </a>
+              {' · '}
+              <time datetime={version.observedOn}>
+                {englishDate(version.observedOn)}
+              </time>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  </article>
+</Base>
+
+<style>
+  .en-record {
+    max-width: 46rem;
+  }
+
+  .en-record-fields {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+  }
+
+  .en-record-fields > div {
+    border-block-start: 1px solid var(--en-rule);
+    padding-block-start: 0.625rem;
+  }
+
+  .en-record-fields dd {
+    margin-inline-start: 0;
+    margin-block-start: 0.2rem;
+  }
+
+  .en-record-fields dt {
+    color: var(--en-muted);
+  }
+</style>

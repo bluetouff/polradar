@@ -25,6 +25,7 @@ const entries = rows.map(({ version, measure, author, relation }) => {
     lang: translation?.lang ?? 'fr',
     machine: translation?.machineTranslated,
     href: relation.target.url,
+    detailHref: translation?.detailHref,
     id: version.id,
     current,
     author: author === unspecifiedCollective ? 'Party document' : author,
@@ -82,6 +83,12 @@ const answers = entries.filter(
           </ul>
         </details>
         <p class="en-note">
+          {item.detailHref && (
+            <>
+              <a href={item.detailHref}>Read the full record in English</a>
+              {' · '}
+            </>
+          )}
           <a href={item.href} hreflang="fr">
             Cited version (French)
           </a>

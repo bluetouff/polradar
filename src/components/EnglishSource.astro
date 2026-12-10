@@ -1,6 +1,12 @@
 ---
 interface Props {
-  source: { title: string; url: string; locator?: string; lang?: string };
+  source: {
+    title: string;
+    url: string;
+    locator?: string;
+    locatorLang?: string;
+    lang?: string;
+  };
 }
 const { source } = Astro.props;
 ---
@@ -9,7 +15,7 @@ const { source } = Astro.props;
   {source.title}
 </a>
 {source.locator && (
-  <span class="en-source-locator" lang="fr">
+  <span class="en-source-locator" lang={source.locatorLang ?? 'fr'}>
     {source.locator}
   </span>
 )}

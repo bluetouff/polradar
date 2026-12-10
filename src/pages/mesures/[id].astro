@@ -26,6 +26,7 @@ import { digitalTopicByMeasure, digitalTopics } from '../../lib/digital-data';
 import { proposalTracks } from '../../lib/proposal-data';
 import { voteCases } from '../../lib/votes-data';
 import { scenariosForMeasure } from '../../lib/economic-scenarios';
+import { englishPolicy, englishPolicyDetail } from '../../lib/english';
 import '../../styles/measure-page.css';
 import {
   measures,
@@ -51,6 +52,9 @@ export function getStaticPaths() {
     }));
 }
 const { measure } = Astro.props;
+const alternatePath = englishPolicyDetail(measure)
+  ? englishPolicy(measure).detailHref
+  : undefined;
 const reviewedIndicator = documentaryRepers.find(
   ({ references }) => references.commitment === measure.id,
 );
@@ -172,6 +176,7 @@ const related = [
 <Base
   title={`${measure.title} : ${collective ?? candidate.name}`}
   description={measure.description}
+  alternatePath={alternatePath}
   lastModified={versions.at(-1)?.recordedAt ?? undefined}
   section="/mesures/"
 >

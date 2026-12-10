@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import translations from '../data/english-v1.json';
 import policyTranslations from '../data/english-policy-translations.json';
+import detailTranslations from '../data/english-policy-details.json';
 import {
   candidates,
   measures,
@@ -131,6 +132,19 @@ const referenceKey = ({ sourceId, locator, fragment }: Reference) => [
 const biography = new Map(Object.entries(translations.biography));
 const policies = new Map(Object.entries(translations.policies));
 const machinePolicies = new Map(Object.entries(policyTranslations));
+type PolicyDetail = {
+  from: string;
+  edition: string;
+  beneficiaries?: string;
+  timing?: string;
+  financing?: string;
+  locators: string[];
+  metrics?: Record<string, { label: string; unit: string; condition?: string }>;
+  amounts?: { label: string; unit: string; condition?: string }[];
+};
+const policyDetails = new Map<string, PolicyDetail>(
+  Object.entries(detailTranslations),
+);
 const policyOrder = new Map(
   [...policies.keys()].map((id, index) => [id, index]),
 );
@@ -154,20 +168,40 @@ export function englishBackground(candidate: Candidate) {
   };
 }
 
-export function englishPolicy(measure: Measure) {
-  // Keep the translation tied to the exact claim and its references.
-  const key = fingerprint([
+function policyFingerprint(measure: Measure) {
+  return fingerprint([
     measure.revision,
     measure.scope,
     measure.title,
     measure.description,
     measure.sourceRefs.map(referenceKey),
   ]);
+}
+
+export function englishPolicyDetail(measure: Measure) {
+  const translation = policyDetails.get(measure.id);
+  if (!translation || measure.scope === 'archive') return undefined;
+  const from = fingerprint([
+    policyFingerprint(measure),
+    measure.edition,
+    measure.beneficiaries,
+    measure.timing,
+    measure.financing,
+    measure.metrics,
+    measure.amounts,
+    measure.sourceRefs.map(({ fields }) => fields ?? []),
+  ]);
+  return translation.from === from ? translation : undefined;
+}
+
+export function englishPolicy(measure: Measure) {
+  const key = policyFingerprint(measure);
   const curated = policies.get(measure.id);
   const translation = machinePolicies.get(measure.id);
   const editorial = curated?.from === key ? curated : undefined;
   const current =
     !editorial && translation?.[0] === key ? translation : undefined;
+  const reviewed = editorial || current?.[3] === 'reviewed';
   return {
     versionId: measure.id + '-v' + measure.revision,
     title: editorial?.title ?? current?.[1] ?? measure.title,
@@ -175,6 +209,10 @@ export function englishPolicy(measure: Measure) {
     lang: editorial || current ? 'en' : 'fr',
     machineTranslated: Boolean(current && current[3] !== 'reviewed'),
     scope: englishScope[measure.scope as keyof typeof englishScope],
+    detailHref:
+      reviewed && englishPolicyDetail(measure)
+        ? '/en/records/' + measure.id + '/'
+        : undefined,
     href: '/mesures/' + measure.id + '/#version-' + measure.revision,
     checked: englishDate(measure.checked),
     sources: measure.sourceRefs.map((ref) => englishSource(ref.sourceId, ref)),
