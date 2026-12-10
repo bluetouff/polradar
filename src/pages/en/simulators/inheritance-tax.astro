@@ -1,0 +1,161 @@
+---
+import Base from '../../../layouts/Base.astro';
+import EverydayCoverage from '../../../components/EverydayCoverage.astro';
+import EverydayMissingPositions from '../../../components/EverydayMissingPositions.astro';
+import HouseholdCalculator from '../../../components/HouseholdCalculator.astro';
+import SimulatorProposals from '../../../components/SimulatorProposals.astro';
+import {
+  attributionLabel,
+  unspecifiedCollective,
+} from '../../../lib/attribution.mjs';
+import { candidateById, measureById } from '../../../lib/data';
+import { englishPolicy, englishScope } from '../../../lib/english';
+import { englishInheritance } from '../../../lib/english-inheritance.mjs';
+import { everydayCoverageById } from '../../../lib/everyday-data';
+import { householdSimulators } from '../../../lib/household-simulators.mjs';
+import '../../../styles/english.css';
+
+const reference = householdSimulators.find(({ id }) => id === 'successions');
+if (!reference) throw new Error('Inheritance tax simulator unavailable');
+const simulator = {
+  ...reference,
+  resultTitle: 'Estimated inheritance tax',
+  fields: reference.fields.map((field) => ({
+    ...field,
+    label: 'Net share inherited from one parent (€)',
+    value: Number(field.value).toLocaleString('en-GB'),
+  })),
+};
+const coverage = everydayCoverageById.get(reference.id)!;
+const context = new Map([
+  ['herlin-droits-succession', 'The programme would abolish inheritance tax.'],
+  [
+    'villepin-successions-ligne-directe',
+    'The proposal would exempt inheritances up to €1 million. The tax bands and the exact basis for that threshold remain open.',
+  ],
+  [
+    'zemmour-successions-directes',
+    'The proposal would abolish inheritance tax between parents and children.',
+  ],
+]);
+const notes = new Map([
+  [
+    'dupont-aignan-donation-succession-terres',
+    'Exempt the first 100 hectares of farmland or vineyards passed on by gift or inheritance.',
+  ],
+  [
+    'glucksmann-rendre-pacte-dutreil-degressif',
+    'Phase down Dutreil relief for business transfers from €50 million. This threshold applies specifically to Dutreil relief.',
+  ],
+  [
+    'villepin-exonerer-jusqua-100-000-euros-transmis-hors-de-la-famille',
+    'Transfers to someone outside the family would be exempt up to €100,000 per person. The proposal excludes transfers in relationships of professional subordination.',
+  ],
+]);
+const positions = coverage.positions.map((position) => ({
+  ...position,
+  detail: notes.get(position.measure),
+}));
+const rows = [
+  {
+    title: 'French tax bands for a child inheriting from a parent',
+    detail:
+      '€100,000 tax-free allowance per parent, followed by progressive tax bands.',
+    link: {
+      title: 'French tax authority · Inheritance tax bands',
+      url: reference.baseline.source.url,
+      language: 'fr' as const,
+    },
+    status: 'Current law',
+  },
+  ...reference.alternatives.map((row) => {
+    if (!('measure' in row)) {
+      return {
+        title: row.label,
+        detail: row.detail,
+        link: { ...row.source, language: 'fr' as const },
+        status: row.context,
+      };
+    }
+    const measure = measureById(row.measure);
+    const policy = englishPolicy(measure);
+    const author = attributionLabel(
+      measure,
+      candidateById(measure.candidate).name,
+    );
+    return {
+      title: author === unspecifiedCollective ? 'Party document' : author,
+      detail: context.get(row.measure) ?? policy.summary,
+      link: policy.detailHref
+        ? { title: 'Proposal and source', url: policy.detailHref }
+        : {
+            title: 'Proposal and source (French)',
+            url: policy.href,
+            language: 'fr' as const,
+          },
+      status: englishScope[measure.scope],
+    };
+  }),
+];
+const sourceTitles = [
+  'Service Public · Worked example',
+  'Official tax bulletin · Rounding and the minimum charge',
+];
+---
+
+<Base
+  language="en"
+  title={englishInheritance.title}
+  description={englishInheritance.summary}
+  mainClass="en-shell"
+>
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/en/issues/">Policy questions</a>
+    <span aria-hidden="true">/</span>
+    <a href={'/en/questions/' + englishInheritance.question + '/'}>
+      Gifts and inheritances
+    </a>
+  </nav>
+  <header class="en-heading">
+    <h1>{englishInheritance.title}</h1>
+    <p>{englishInheritance.summary}</p>
+  </header>
+  <EverydayCoverage
+    {coverage}
+    language="en"
+    positionsHref="#related-proposals"
+    calculationHref="#case-title"
+  />
+  <HouseholdCalculator {simulator} {rows} language="en" />
+  <SimulatorProposals
+    id="related-proposals"
+    heading="Proposals from candidates and parties"
+    {positions}
+    language="en"
+  />
+  <EverydayMissingPositions {coverage} language="en" />
+  <section class="en-panel en-stack" aria-labelledby="method">
+    <h2 id="method">How the calculator works</h2>
+    <p>
+      Enter the child’s net share from one parent before subtracting the
+      personal tax-free allowance. The calculation assumes that the full
+      allowance is available, there were no previous gifts in the last fifteen
+      years, and no special rules apply. Rates from 5% to 45% apply only to the
+      taxable amount within each band.
+    </p>
+    <p>
+      The estimate shows the tax to the cent before statutory rounding, before
+      applying any minimum tax on the legal instrument, and before estate fees.
+      The calculator runs in your browser.
+    </p>
+    <ul class="en-sources">
+      {reference.sources?.map((source, index) => (
+        <li>
+          <a href={source.url} hreflang="fr">
+            {sourceTitles[index] ?? source.title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

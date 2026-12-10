@@ -366,8 +366,8 @@ const datasets = [
     title: 'Présentations documentaires en anglais',
     path: '/api/presentations-en.json',
     description:
-      'Traductions des propositions, des questions et des repères éditoriaux.',
-    unit: 'Une présentation par version, question, grille de repères ou évolution examinée.',
+      'Traductions des propositions, des questions, des repères éditoriaux et des simulateurs disponibles.',
+    unit: 'Une présentation par version, question, grille de repères, évolution examinée ou simulateur traduit.',
     provenance:
       'Corpus et indicateurs documentaires Polradar de la même édition.',
     limits:
@@ -382,6 +382,7 @@ const datasets = [
       'briefs',
       'policies',
       'questions',
+      'simulators',
     ],
   },
   {

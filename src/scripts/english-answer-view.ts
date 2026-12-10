@@ -1,3 +1,7 @@
+import {
+  englishInheritance,
+  isInheritanceCalculatorQuery,
+} from '../lib/english-inheritance.mjs';
 import { isPublicSourceUrl } from '../lib/source-url.mjs';
 import { anchor, el } from './ui';
 
@@ -67,7 +71,20 @@ const generalLinks: Record<string, [string, string]> = {
   '/sondages/': ['Polling Radar', '/en/radar/'],
   '/methode/': ['Evidence method', '/en/method/'],
   '/donnees/': ['Open data and MCP', '/en/data/'],
+  [englishInheritance.originalUrl]: [
+    englishInheritance.title,
+    englishInheritance.url,
+  ],
 };
+
+function isInheritanceResult(entry: Record<string, unknown>) {
+  return (
+    entry.id === englishInheritance.id &&
+    entry.statut === 'simulateur' &&
+    (entry.url === englishInheritance.originalUrl ||
+      entry.url === canonical + englishInheritance.originalUrl)
+  );
+}
 
 export function safeAnswerLink(label: string, value: unknown, source = false) {
   const raw = text(value);
@@ -139,12 +156,14 @@ export function evidenceCard(
       ? 'en-compare-extra en-stack'
       : 'en-panel en-stack en-answer-document',
   );
-  const copy = translations.get(lookupKey(entry));
+  const calculator = isInheritanceResult(entry);
+  const translated = translations.get(lookupKey(entry));
+  const copy = calculator ? englishInheritance : translated;
   const tags = el('p', undefined, 'en-chips');
-  const scope = copyFor(scopes, entry.statut);
+  const scope = calculator ? 'Calculator' : copyFor(scopes, entry.statut);
   if (scope) tags.append(el('span', scope, 'en-chip'));
   if (!copy) tags.append(el('span', 'French original', 'en-note'));
-  if (copy?.review === 'machine')
+  if (!calculator && translated?.review === 'machine')
     tags.append(el('span', 'Machine translation', 'en-note'));
   if (tags.childElementCount) article.append(tags);
   const h3 = el(
@@ -229,11 +248,13 @@ export function evidenceCard(
     entry.url,
   );
   const englishDocument = safeAnswerLink(
-    edition
-      ? 'Open the English proposal'
-      : entry.statut === 'droit-en-vigueur'
-        ? 'Open the English reference table'
-        : 'Open the English policy dossier',
+    calculator
+      ? 'Open the English calculator'
+      : edition
+        ? 'Open the English proposal'
+        : entry.statut === 'droit-en-vigueur'
+          ? 'Open the English reference table'
+          : 'Open the English policy dossier',
     copy?.url,
   );
   if (englishDocument) receipt.append(englishDocument, ' · ');
@@ -316,6 +337,19 @@ export function renderEnglishAnswer(payload: unknown, question: string) {
     el('p', question, 'en-note'),
     el('p', text(presentation.guidance)),
   );
+  if (
+    isInheritanceCalculatorQuery(question) ||
+    hits.some(isInheritanceResult)
+  ) {
+    const link = anchor(
+      'Use the inheritance tax calculator',
+      englishInheritance.url,
+    );
+    link.className = 'en-action';
+    const area = el('div', undefined, 'en-evidence-actions');
+    area.append(link);
+    top.append(area);
+  }
   const total = integer(covered.total);
   const checked = answerDate(envelope.corpusVerifieLe);
   if (total !== undefined || checked) {

@@ -717,16 +717,18 @@ const calculations = {
   },
 };
 
-function parseValue(input, field) {
+function parseValue(input, field, language) {
   if (typeof input !== 'string' || input.length > 22) return null;
   if (field.options && !field.options.some(({ value }) => value === input))
     return null;
-  const match = /^(\d+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)(?:[,.](\d+))?$/u.exec(
-    input.trim(),
-  );
+  const pattern =
+    language === 'en'
+      ? /^(\d+|\d{1,3}(?:,\d{3})+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)(?:\.(\d+))?$/u
+      : /^(\d+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)(?:[,.](\d+))?$/u;
+  const match = pattern.exec(input.trim());
   if (!match || (match[2]?.length ?? 0) > field.precision) return null;
   const value = Number(
-    match[1].replace(/[ \u00a0\u202f]/gu, '') + '.' + (match[2] ?? '0'),
+    match[1].replace(/[, \u00a0\u202f]/gu, '') + '.' + (match[2] ?? '0'),
   );
   return value >= field.min && value <= field.max ? value : null;
 }
@@ -734,14 +736,15 @@ function parseValue(input, field) {
 /**
  * @param {string} id
  * @param {Record<string, unknown>} input
+ * @param {'fr' | 'en'} [language]
  * @returns {{amounts: (number | boolean | null)[]} | {invalid: string} | null}
  */
-export function evaluateHousehold(id, input) {
+export function evaluateHousehold(id, input, language = 'fr') {
   const scenario = householdSimulators.find((entry) => entry.id === id);
   if (!scenario) return null;
   const values = {};
   for (const field of scenario.fields) {
-    const value = parseValue(input[field.id], field);
+    const value = parseValue(input[field.id], field, language);
     if (value === null) return { invalid: field.id };
     values[field.id] = value;
   }
@@ -753,17 +756,33 @@ export function evaluateHousehold(id, input) {
   return { amounts: [reference, ...alternatives] };
 }
 
-export function householdValue(value, unit) {
-  if (value === null) return 'Non chiffrable';
-  if (unit === 'eligible')
-    return value ? 'Critères remplis' : 'Critères non remplis';
-  return unit === 'heures' ? value.toLocaleString('fr-FR') + ' h' : euro(value);
+const englishEuro = new Intl.NumberFormat('en-GB', {
+  style: 'currency',
+  currency: 'EUR',
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 2,
+});
+
+export function householdValue(value, unit, language = 'fr') {
+  const english = language === 'en';
+  if (value === null)
+    return english ? 'Cannot be quantified' : 'Non chiffrable';
+  if (unit === 'eligible') {
+    if (value) return english ? 'Eligible' : 'Critères remplis';
+    return english ? 'Not eligible' : 'Critères non remplis';
+  }
+  if (unit === 'heures')
+    return value.toLocaleString(english ? 'en-GB' : 'fr-FR') + ' h';
+  return english ? englishEuro.format(value / 100) : euro(value);
 }
 
-export function householdDelta(value, reference, unit) {
+export function householdDelta(value, reference, unit, language = 'fr') {
   if (typeof value !== 'number' || typeof reference !== 'number') return '';
   const difference = value - reference;
-  if (difference === 0) return 'Même résultat que la référence';
+  if (difference === 0)
+    return language === 'en'
+      ? 'Same as the baseline'
+      : 'Même résultat que la référence';
   const sign = difference > 0 ? '+' : '−';
-  return sign + householdValue(Math.abs(difference), unit);
+  return sign + householdValue(Math.abs(difference), unit, language);
 }

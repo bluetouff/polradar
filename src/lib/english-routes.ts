@@ -1,3 +1,5 @@
+import { englishInheritance } from './english-inheritance.mjs';
+
 export const englishNavigation = [
   { href: '/en/candidates/', label: 'Candidates' },
   { href: '/en/issues/', label: 'Issues' },
@@ -19,6 +21,7 @@ const pairs = [
   { fr: '/studio/', en: '/en/studio/' },
   { fr: '/radar/', en: '/en/radar/' },
   { fr: '/donnees/', en: '/en/data/' },
+  { fr: englishInheritance.originalUrl, en: englishInheritance.url },
 ];
 
 export function languagePair(path: string) {
