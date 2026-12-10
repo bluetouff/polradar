@@ -1,0 +1,140 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import Distribution from '../../../components/Distribution.astro';
+import EnglishVoteBallot from '../../../components/EnglishVoteBallot.astro';
+import { englishDate } from '../../../lib/english';
+import {
+  englishBallotRegister,
+  englishChambers,
+  englishVoteCases,
+} from '../../../lib/english-votes';
+import { legislativeVotes } from '../../../lib/votes-data';
+import '../../../styles/english.css';
+import '../../../styles/votes.css';
+
+const groups = [
+  ...Map.groupBy(englishVoteCases, ({ candidateRecord }) => candidateRecord),
+].sort(([a], [b]) => a.name.localeCompare(b.name, 'en'));
+---
+
+<Base
+  language="en"
+  title="Campaign proposals and parliamentary votes"
+  description="Read and compare French presidential proposals with documented roll-call votes in France and the European Parliament."
+  mainClass="en-shell"
+>
+  <header class="page-title votes-title">
+    <div>
+      <h1>Proposals and past votes</h1>
+      <p>
+        {englishVoteCases.length} dossiers link campaign positions to recorded
+        votes by {groups.length} candidates.
+      </p>
+    </div>
+    <a class="button" href="#register">
+      <Icon name="vote" /> Roll-call register
+    </a>
+  </header>
+
+  <Distribution
+    language="en"
+    title={englishBallotRegister.length + ' votes by chamber'}
+    note={'Register checked ' + englishDate(legislativeVotes.checked)}
+    parts={Object.entries(englishChambers).map(([id, label]) => ({
+      label,
+      count: englishBallotRegister.filter(({ ballot }) => ballot.chamber === id)
+        .length,
+    }))}
+  />
+
+  <section class="en-panel en-stack section-space" aria-labelledby="dossiers">
+    <h2 id="dossiers">Dossiers by candidate</h2>
+    <nav class="en-chips" aria-label="Candidates with voting dossiers">
+      {groups.map(([candidate]) => (
+        <a href={'#candidate-' + candidate.id}>{candidate.name}</a>
+      ))}
+    </nav>
+    <div class="en-columns">
+      {groups.map(([candidate, records]) => (
+        <section aria-labelledby={'candidate-' + candidate.id} class="en-stack">
+          <h3 id={'candidate-' + candidate.id}>{candidate.name}</h3>
+          <ul class="en-sources">
+            {records.map((record) => (
+              <li>
+                <a href={record.href}>{record.copy.title}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <section class="en-panel en-stack section-space" aria-labelledby="register">
+    <div class="register-heading">
+      <h2 id="register">Roll-call register</h2>
+      <a href="/votes/recherche/" hreflang="fr">
+        Search the parliamentary archives (French)
+      </a>
+    </div>
+    {englishBallotRegister.map(({ ballot, copy, cases, independent }) => (
+      <details id={ballot.id} class="en-vote-entry">
+        <summary>
+          <strong lang={copy.language}>{copy.title}</strong>
+          <span>
+            {englishChambers[ballot.chamber]} ·{' '}
+            <time datetime={ballot.date}>{englishDate(ballot.date)}</time>
+          </span>
+        </summary>
+        <div class="en-stack section-space">
+          <EnglishVoteBallot ballot={ballot} />
+          {cases.length > 0 && (
+            <ul class="en-sources" aria-label="Related dossiers">
+              {cases.map((record) => (
+                <li>
+                  <a href={record.href}>
+                    {record.candidateRecord.name} · {record.copy.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+          {independent.some(({ archive }) => archive) && (
+            <ul
+              class="en-sources"
+              aria-label="Archived confirmation of individual votes"
+            >
+              {independent.flatMap(({ archive, candidate }) =>
+                archive
+                  ? [
+                      <li>
+                        <a href={archive.confirmationUrl}>
+                          {candidate.name} · European Parliament confirmation
+                        </a>
+                      </li>,
+                    ]
+                  : [],
+              )}
+            </ul>
+          )}
+        </div>
+      </details>
+    ))}
+  </section>
+</Base>
+
+<style>
+  .en-vote-entry {
+    border-block-start: 1px solid var(--en-rule);
+  }
+  .en-vote-entry summary {
+    padding-block: 0.65rem;
+  }
+  .en-vote-entry summary span {
+    display: block;
+    margin-inline-start: 1rem;
+    color: var(--en-muted);
+    font-size: 0.85rem;
+  }
+</style>

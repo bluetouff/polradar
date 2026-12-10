@@ -53,5 +53,561 @@
         "unit": "euros"
       }
     ]
+  },
+  "lepen-immigration-1": {
+    "from": "525a7b106261191b699a0585d8200b8c4ee6b440fc84ee51fe35f42c5e1d7d7d",
+    "edition": "2022 presidential programme",
+    "locators": [
+      "Original campaign dossier, section on priority for French citizens"
+    ]
+  },
+  "lepen-securite-1": {
+    "from": "25855a1201542fcee9804257a6a2fe6e12734e93bc9d3460b6da9638a685e929",
+    "edition": "2022 presidential programme",
+    "locators": [
+      "Original campaign dossier, section on tougher criminal penalties"
+    ]
+  },
+  "lepen-travail-1": {
+    "from": "018a0eea33b0d831443b81d0b561f1ac8dd06bd8ea18ed6dac213dea7ac04882",
+    "edition": "2022 presidential programme",
+    "locators": ["Original campaign dossier, section on encouraging pay rises"]
+  },
+  "lepen-retraites-1": {
+    "from": "c7b3f774bd1a94a97cbf7db02b661bdcb620a068e9829d1e5c95a108858b8226",
+    "edition": "2022 presidential programme",
+    "locators": [
+      "Original campaign dossier, section on opposing a rise in the retirement age"
+    ]
+  },
+  "lepen-climat-1": {
+    "from": "ca10d10e96e9501a0d1d5ccab66a20a0701a6b1c8ed849d300a2990a3d748913",
+    "edition": "2022 presidential programme",
+    "locators": [
+      "Original campaign dossier, section on nuclear power and ending wind projects"
+    ]
+  },
+  "lepen-institutions-1": {
+    "from": "e392bdf371893b6ffe09d55f555dda9ce1317fee5faddc427cef8f74978a3dea",
+    "edition": "2022 presidential programme",
+    "locators": [
+      "Original campaign dossier, section on citizen-initiated referendums and proportional representation"
+    ]
+  },
+  "zemmour-immigration-1": {
+    "from": "dbfcd38056e4de2e544b7e37817d84029ea4efea9cf9295a735928f3e9138f5b",
+    "edition": "2022 presidential programme",
+    "locators": [
+      "Original campaign dossier, section on what the campaign called « remigration »"
+    ]
+  },
+  "zemmour-fiscalite-1": {
+    "from": "c8341f37435f2d1feb0d7d2f5ae99da9acc36052da8930efc0f573ca4f21e9cf",
+    "edition": "2022 presidential programme",
+    "locators": [
+      "Original campaign dossier, section on cutting taxes on production"
+    ]
+  },
+  "zemmour-institutions-1": {
+    "from": "72ad969bdb83316b6e85786ae880fb16f8fc5c653fc592f324bd82c32b7eb4df",
+    "edition": "2022 presidential programme",
+    "locators": ["Original campaign dossier, section on holding a referendum"]
+  },
+  "lassalle-vote-blanc-2022": {
+    "from": "fe4c398727e978c6dd4997e004d71bdf8b8885acc8e7a1af35dc12c10c56d3be",
+    "edition": "2022 presidential election · first-round election statement",
+    "locators": ["PDF, p. 2, institutions section on blank ballots"]
+  },
+  "lassalle-ric-2022": {
+    "from": "58bbb9cf889cf59d924b20271847fcbcaf42c053ed760db04e8d77cd6f3a7129",
+    "edition": "2022 presidential election · first-round election statement",
+    "locators": [
+      "PDF, p. 2, institutions section on citizen-initiated referendums"
+    ]
+  },
+  "lassalle-hopital-40-minutes-2022": {
+    "from": "f01dcc3d4729db60d0989fad001e7adf837fa7d863b6b6731bf02e73a5e0f68b",
+    "edition": "2022 presidential election · first-round election statement",
+    "locators": ["PDF, p. 2, health section on reaching a hospital by road"],
+    "metrics": {
+      "seuil-trajet-hopital": {
+        "label": "Journey must take less than",
+        "unit": "minutes"
+      }
+    }
+  },
+  "lassalle-etudes-deserts-medicaux-2022": {
+    "from": "dc3155531a0c38898dc1b47fa3b86a6535e2912455e7e5bc684d39e2733bd1f9",
+    "edition": "2022 presidential election · first-round election statement",
+    "locators": [
+      "PDF, p. 2, health section on training and areas short of healthcare professionals"
+    ],
+    "metrics": {
+      "engagement-desert-medical": {
+        "label": "Minimum service commitment",
+        "unit": "years"
+      }
+    }
+  },
+  "lassalle-pret-etudiant-2022": {
+    "from": "e397896d97e8273e4c7bd2606aafec1e820099edc91ff6cc4fcfd604425763d2",
+    "edition": "2022 presidential election · first-round election statement",
+    "locators": ["PDF, p. 1, list of proposals for students"],
+    "metrics": {
+      "pret-etudiant": {
+        "label": "Loan amount",
+        "unit": "euros"
+      }
+    }
+  },
+  "lassalle-ticket-paysan-2022": {
+    "from": "b9eb14bfb6d36d3c4a515f46fd5eb384dfc60e1271617dbf4d3db5386b80a559",
+    "edition": "2022 presidential election · first-round election statement",
+    "locators": ["PDF, p. 2, agriculture section on the farm voucher"]
+  },
+  "lassalle-indexation-retraites-2022": {
+    "from": "78097b97731e31ffac486623e0d55dd045db0a4b968e3a7ea8574294463171af",
+    "edition": "2022 presidential election · first-round election statement",
+    "locators": [
+      "Election statement, sheet 1, section on young people and pensioners"
+    ]
+  },
+  "lassalle-evasions-isf-2022": {
+    "from": "f517da212efc0b417a88b5c0ef662f544b591871f1cff78308f9d4cabddb0464",
+    "edition": "2022 presidential election · first-round election statement",
+    "locators": ["Sheet 2, tax and economic proposals"]
+  },
+  "lassalle-location-accession-2022": {
+    "from": "b3888b14791bf382638c27fd742ac094215a19622108dc8792c7471a2e3b55ab",
+    "edition": "2022 presidential election · first-round election statement",
+    "locators": [
+      "Sheet 1, section headed « Une maison pour tous » (a home for everyone)"
+    ]
+  },
+  "lassalle-rsa-jeunes-2022": {
+    "from": "7aeee713117707a0080b883ebd3763bbabd2c512c59aad8e5f03898d5c1710eb",
+    "edition": "2022 presidential election · first-round election statement",
+    "locators": ["Sheet 1, passage on extending the RSA to young people"]
+  },
+  "lassalle-lits-hopital-2022": {
+    "from": "f316c216a321cc4ab1ae4f2d37893766f6b1279631dd5990c4adf3cc66635656",
+    "edition": "2022 presidential election · first-round election statement",
+    "locators": [
+      "Sheet 2, section on hospitals and areas short of healthcare professionals"
+    ]
+  },
+  "lassalle-aah-2022": {
+    "from": "155df52367ef8f6797f0bef068422380f28fe4b92d08b62c8abd9c25afe16da9",
+    "edition": "2022 presidential election · first-round election statement",
+    "locators": ["Sheet 2, proposals on disability"]
+  },
+  "lassalle-reorientation-pac-2022": {
+    "from": "6a8bac0df0a61c4dbdddee0b4f7d5fdb5ee9c8610f1933bd13074f2390d7523a",
+    "edition": "2022 presidential election · first-round election statement",
+    "locators": [
+      "Sheet 2, agriculture section on how Common Agricultural Policy support is allocated"
+    ]
+  },
+  "markovic-controles-video-abattoirs": {
+    "from": "758ff255f1523a49c0f5cabc0e779251d588602ed9eeaecaa5717312de0829f7",
+    "edition": "2022 national programme of the Animalist Party",
+    "locators": [
+      "2022 national programme, section on strengthening the law to protect animals, video monitoring in slaughterhouses"
+    ]
+  },
+  "lepen-institutions-hebergement-2022": {
+    "from": "4d6b458b399659ac154a3a7a3e52e65287340b57993d58e0b19ca494df908891",
+    "edition": "2022 presidential programme",
+    "locators": ["2022 presidential campaign booklet on digital policy, p. 11"]
+  },
+  "lepen-securite-capacites-cyber-2022": {
+    "from": "5d2f3898b0e3e9acfe371d63018901d93bec57258dd400e343ed5ad4a92a3755",
+    "edition": "2022 presidential programme",
+    "locators": [
+      "2022 presidential campaign booklet on digital policy, pp. 12–13"
+    ]
+  },
+  "melenchon-retraites-1": {
+    "from": "ac74b10afbfd6034a31f46a389bd228c8e689301f30dddd4dd14baef9cc97eee",
+    "edition": "L’Avenir en commun, 2027 programme",
+    "locators": ["Section on guaranteeing a decent pension, key proposal"],
+    "beneficiaries": "People covered by the general pension rules.",
+    "timing": "Repeal the 2023 reform, then move back to the announced target.",
+    "metrics": {
+      "age-depart": {
+        "label": "Target retirement age",
+        "unit": "years"
+      },
+      "annuites": {
+        "label": "Contribution period",
+        "unit": "years"
+      }
+    }
+  },
+  "melenchon-retraites-2": {
+    "from": "95cd3890b2d4368126330f28c40aa99a3fa70a5d85068ca157b648f68a6167eb",
+    "edition": "L’Avenir en commun, 2027 programme",
+    "locators": ["Section on guaranteeing a decent pension, first point"],
+    "beneficiaries": "Employees, self-employed workers and farmers with a full contribution record."
+  },
+  "philippe-retraites-1": {
+    "from": "05b9a14a1a48146b1ee071bd8de08fe7f88c73eb2b7d607c50017f0aa15be670",
+    "edition": "2027 presidential campaign",
+    "locators": [
+      "Main proposals and answers on the retirement age and exceptions"
+    ],
+    "beneficiaries": "People affected by the increase, with exceptions announced for health and long careers.",
+    "timing": "Gradual increase over less than ten years.",
+    "metrics": {
+      "age-depart": {
+        "label": "Target retirement age",
+        "unit": "years"
+      },
+      "annuites": {
+        "label": "Contribution period",
+        "unit": "years"
+      }
+    }
+  },
+  "philippe-retraites-2": {
+    "from": "ab53ae99328dfc9688531c4931d1ec7fcd0333bb3cc2de1fe8d325795418e764",
+    "edition": "2027 presidential campaign",
+    "locators": [
+      "Questions about early retirement, disability and collective funded pensions.",
+      "2:46–3:10. The candidate links a balanced pay-as-you-go system to longer working lives and a new funded component. He mentions an exception to longer working for one third of employees."
+    ],
+    "beneficiaries": "Employees for the funded scheme. Early retirement would address health and long careers."
+  },
+  "retailleau-retraites-1": {
+    "from": "ca3a13d4ee9ebe4e02697ade4819b662e4fc5313c2a42cba5fa538e24159bdad",
+    "edition": "2027 campaign",
+    "locators": [
+      "Proposal 108, commitment and funding sections covering the calculation, age rules, transitional caps and estimate for 2032.",
+      "1:03:27–1:04:07, retirement at 63, pension reduction and full rate at 65.",
+      "Proposal 108, eligibility and guaranteed full rate."
+    ],
+    "beneficiaries": "Private-sector employees and public servants affected by the proposed reform.",
+    "timing": "Current law would apply to people retiring in 2027. In 2028, 2029 and 2030, the gap between the two pension calculations would be capped at 3%, 6% and 12%, in either direction. Full implementation is planned from 2031.",
+    "financing": "Proposal 108 projects a gain of nearly €9 billion by 2032 from changing the age rules. The campaign describes this as achievable without raising contributions. The programme leaves open whether the figure is annual or cumulative.",
+    "metrics": {
+      "age-depart": {
+        "label": "Age of first eligibility",
+        "unit": "years",
+        "condition": "Retirement before age 65 would be possible with a reduction of around 7% per year. The written programme gives around 14% at age 63."
+      },
+      "age-taux-plein": {
+        "label": "Age at which the full rate is guaranteed",
+        "unit": "years",
+        "condition": "The early-retirement reduction would be removed regardless of paid or credited contributions. The pension amount would still be prorated by the contribution period."
+      },
+      "plafond-transition-2028": {
+        "label": "Transitional cap in 2028",
+        "unit": "%",
+        "condition": "Maximum gap between the two pension calculations, in either direction."
+      },
+      "plafond-transition-2029": {
+        "label": "Transitional cap in 2029",
+        "unit": "%",
+        "condition": "Maximum gap between the two pension calculations, in either direction."
+      },
+      "plafond-transition-2030": {
+        "label": "Transitional cap in 2030",
+        "unit": "%",
+        "condition": "Maximum gap between the two pension calculations, in either direction."
+      },
+      "economies-reforme-ages-2032": {
+        "label": "Projected gain by 2032",
+        "unit": "billion euros",
+        "condition": "The campaign gives this approximate gain for the reform of age rules. The figure’s annual or cumulative basis is unspecified."
+      }
+    }
+  },
+  "roussel-retraites-1": {
+    "from": "7a83c828a6b8644641bb5a3e04f975fcbba3db6056a2227ca4c59613a39ae5ca",
+    "edition": "2026 positions of the French Communist Party",
+    "locators": [
+      "Original dossier, section on repealing the 2023 reform",
+      "Speech on production, social security contributions and retirement at 60"
+    ],
+    "metrics": {
+      "age-depart": {
+        "label": "Target retirement age",
+        "unit": "years"
+      }
+    }
+  },
+  "ruffin-retraites-penibilite": {
+    "from": "acf541203d4bcb26a48e6ba12b236b306f71563e63bf90ce9fe8aa5a78798e20",
+    "edition": "2027 presidential campaign",
+    "locators": ["Section on arduous working conditions, proposal 1"],
+    "beneficiaries": "Workers in physically demanding or otherwise arduous jobs."
+  },
+  "kazib-retraites-age": {
+    "from": "566d38a61f48fca57e02d05b18e032a19a3378699d98da32784b61fb4e278bfb",
+    "edition": "2027 presidential campaign",
+    "locators": ["Quel programme pour affronter le patronat, pensions section"],
+    "metrics": {
+      "age-retraite": {
+        "label": "Proposed general retirement age",
+        "unit": "years"
+      },
+      "age-retraite-penibilite": {
+        "label": "Retirement age for arduous jobs",
+        "unit": "years"
+      }
+    }
+  },
+  "dupont-aignan-retraites-age-maintien": {
+    "from": "fd5d12bbc9cf5f48847106d374104d139d1a484c6c6969405f3614211e57e1a6",
+    "edition": "Debout la France, economy and work",
+    "locators": ["Economy and work, item 14 on ensuring a decent pension"],
+    "metrics": {
+      "age-depart": {
+        "label": "Target retirement age",
+        "unit": "years"
+      }
+    }
+  },
+  "lepen-retraites-age-carriere": {
+    "from": "3d399172bdd975101649bc29334d9420d23706d17f61faf601e3f9cec5405f13",
+    "edition": "Pension reform conference, 17 November 2026",
+    "locators": [
+      "Campaign recording, chapter at 17:28",
+      "Section on using a person’s first job to calculate their pension"
+    ],
+    "timing": "Repeal of the 2023 reform planned for 1 January 2028."
+  },
+  "lepen-retraites-chiffrage-2032": {
+    "from": "daf32e3cdee3b08501b926c30be2086c6c820e398e80242758ba537ca1130be2",
+    "edition": "Pension reform conference, 17 November 2026",
+    "locators": [
+      "Campaign recording, Jean-Philippe Tanguy’s remarks, chapter at 31:34"
+    ],
+    "timing": "National Rally costing for 2032."
+  },
+  "ps-retraites-age-cotisation": {
+    "from": "e312fb825cae33fe7098e34d038bd826ae2c3befa1a78c21a021c9f3e25b9eaa",
+    "edition": "Socialist Party programme adopted on 25 June 2026",
+    "locators": [
+      "Vivre libres, chapter 1, section on enjoying retirement, first point"
+    ],
+    "metrics": {
+      "age-depart": {
+        "label": "Target retirement age",
+        "unit": "years"
+      },
+      "annuites": {
+        "label": "Contribution period",
+        "unit": "years"
+      }
+    }
+  },
+  "lisnard-etage-capitalisation": {
+    "from": "1e129b093c7bbda344608a2bd9264d2c890bf57e93545b065bff931fef51ce78",
+    "edition": "David Lisnard interview with Le Crayon, October 2026",
+    "locators": [
+      "13:50–14:41, proposed funding and eventual target share for funded pensions.",
+      "Pay-as-you-go and funded pensions.",
+      "Section on work, pensions and schools.",
+      "51:52–52:29, contributions and financing the transition."
+    ],
+    "financing": "David Lisnard proposes using annual public spending savings equal to one percentage point of GDP. The passage gives no breakdown of savings by measure."
+  },
+  "philippe-plan-epargne-premier-emploi": {
+    "from": "37a3cd614e01d72983f1510d295c44f5b357cf03a1faf0e8f578d66c40303240",
+    "edition": "2027 presidential election",
+    "locators": [
+      "Pensions, answer to the question about Édouard Philippe’s proposed €500 pension contribution."
+    ],
+    "metrics": {
+      "dotation-premier-emploi": {
+        "label": "Initial state contribution",
+        "unit": "euros"
+      }
+    }
+  },
+  "collovati-exonerer-de-cotisations-le-salaire-des-retraites-qui-travaillent": {
+    "from": "3ba902a7cb0f52d4a03c74701b2f87cff4280be46c039c5960cc1bd0caf9bcd3",
+    "edition": "Christian Collovati’s presidential programme",
+    "locators": ["Pensions, passage on people who work after retirement."],
+    "beneficiaries": "Pensioners in paid employment."
+  },
+  "ps-garantir-85-du-smic-apres-une-carriere-entiere-dans-lagriculture": {
+    "from": "f73713df5f3e379a569d7b56dd0445c9206fce9886d8f25b1f8fdedf49b32236",
+    "edition": "Socialist Party programme adopted on 25 June 2026",
+    "locators": [
+      "Chapter 14 on sustainable agriculture and a decent income for all farmers, item 13 in the income section."
+    ],
+    "metrics": {
+      "pension-smic": {
+        "label": "Minimum after a full career",
+        "unit": "% of the statutory minimum wage"
+      }
+    }
+  },
+  "herlin-capitalisation": {
+    "from": "f3d734747121705d6b08e8648ffcd1ab1690810bd6270137611d189c21ecd5dd",
+    "edition": "2027 presidential election",
+    "locators": [
+      "Economic section, pensions, first paragraph.",
+      "Pensions, first paragraph.",
+      "14:50–15:09, respective roles of pay-as-you-go and funded pensions."
+    ],
+    "financing": "The proposal anticipates revenue from shale gas, oil in French Guiana and other resources including naturally occurring hydrogen."
+  },
+  "attal-mille-euros-par-nouveau-ne": {
+    "from": "5c5e4fc2eee1ef598fa83c6133ab23242c780c8a9e6b4c7525273c3bda19bb98",
+    "edition": "2027 presidential campaign",
+    "locators": ["Official campaign factsheet presenting the proposal."],
+    "beneficiaries": "Every newborn child.",
+    "financing": "Initial state contribution, followed by optional family contributions.",
+    "metrics": {
+      "valeur-annoncee": {
+        "label": "Initial contribution per child",
+        "unit": "euros"
+      }
+    },
+    "amounts": [
+      {
+        "label": "State contribution per child",
+        "unit": "euros"
+      }
+    ]
+  },
+  "delmur-pension-minimale": {
+    "from": "9fa400c223b2a30c26efc4fb952cb5e7bf0efff784bea177ce2bc011647e716f",
+    "edition": "As de Cœur’s 2027 programme",
+    "locators": ["Page 18, section on small pensions"],
+    "metrics": {
+      "minimal-pension": {
+        "label": "Announced minimum",
+        "unit": "euros"
+      }
+    }
+  },
+  "dubuisson-capitalisation-dans-modele-paie": {
+    "from": "16eba765a4094b8d3b6fe5db2be7956133c8660dcde5b44f3a32b4eeb20e0ab5",
+    "edition": "Emmanuel Dubuisson’s programme",
+    "locators": ["Monthly payslip example, salary before tax"],
+    "metrics": {
+      "capitalisation": {
+        "label": "Contribution rate in the scenario",
+        "unit": "%"
+      }
+    }
+  },
+  "marchal-depart-60-penibilite": {
+    "from": "de33949e712b10083fbc6f56682c8858c3a25c856dc93c272c116fbb6c684340",
+    "edition": "Nicolas Marchal’s 2027 working paper",
+    "locators": ["Page 2, section 8, pensions"],
+    "metrics": {
+      "age-minimal": {
+        "label": "Possible retirement age for arduous work",
+        "unit": "years"
+      },
+      "annuites-max": {
+        "label": "Stated cap on contribution years",
+        "unit": "years"
+      }
+    }
+  },
+  "lepen-fixer-un-plancher-de-160-trimestres": {
+    "from": "53d54bdb0fdf36c585adb2b5263518d3af3e64318996a1250b85474c7660bfb0",
+    "edition": "Marine Le Pen’s 2027 presidential campaign",
+    "locators": [
+      "Pay-as-you-go pensions, last item under working life, eligibility threshold and reduction."
+    ],
+    "metrics": {
+      "retraite-minimum-trimestres": {
+        "label": "Minimum contribution quarters needed to claim a pension",
+        "unit": "quarters"
+      },
+      "decote-par-trimestre-manquant": {
+        "label": "Pension reduction per missing contribution quarter",
+        "unit": "% per missing quarter"
+      },
+      "decote-plafond-total": {
+        "label": "Maximum total pension reduction",
+        "unit": "%"
+      }
+    }
+  },
+  "becht-garantir-une-pension-mensuelle-de-1-200-euros-dans-certaines-situations": {
+    "from": "f86008aed63b248474ab330f6adf9beda1f0901410a362202e088be7f7a54e02",
+    "edition": "Olivier Becht, Le Projet France",
+    "locators": [
+      "Section titled Vivre et vieillir dans la dignité, on living and ageing with dignity."
+    ],
+    "amounts": [
+      {
+        "label": "Proposed monthly minimum pension",
+        "unit": "euros"
+      }
+    ]
+  },
+  "lisnard-envisager-sous-indexation-certaines-pensions-si-deficit-persiste": {
+    "from": "9e10543982473bba3ffd79fdf369e553f0ecb4ef9c0dcb61d028f2ef7e487792",
+    "edition": "BFMTV and Le Figaro interview, 22 November 2026",
+    "locators": [
+      "15:52–16:31, proposed threshold and priority of balancing the system.",
+      "Conditional proposal on pensions.",
+      "53:02–54:34, possibility of a partial pension uprating."
+    ],
+    "beneficiaries": "Pensions above the monthly threshold discussed, if the system remains in deficit after the reform."
+  },
+  "glucksmann-avancer-departs-metiers-penibles": {
+    "from": "a84c1a1fb91576900e5734fa61ed6671364f5ddba75a4fce385c960b72d48043",
+    "edition": "BFMTV Grand Oral, 8 November 2026",
+    "locators": ["23:52–24:21, earlier retirement for people in arduous jobs."],
+    "beneficiaries": "People in arduous jobs."
+  },
+  "attal-credit-impot-retraite-capitalisation-foyers-modestes": {
+    "from": "7734ff1e322827866e42b9bb20b981a8ecbf22131033e4c41f2e5125e8069a25",
+    "edition": "Renaissance, plan for a new pension system",
+    "locators": [
+      "First bullet under making funded pensions accessible to everyone."
+    ],
+    "beneficiaries": "Lower-income households saving into funded pensions."
+  },
+  "mourguy-udg-redistribuer-moitie-economies-reforme-regimes-speciaux": {
+    "from": "3b887aeaa15ec3caba67914dd5508bf5ea8560a3facfff6426ee547b130b2b1e",
+    "edition": "Alain Mourguy and the UDG’s 2027 presidential programme",
+    "locators": [
+      "Item 20 on social protection, pensions and housing, pensions subsection, first proposal."
+    ],
+    "metrics": {
+      "part-economies-prive": {
+        "label": "Proposed share for private-sector pensioners",
+        "unit": "%"
+      }
+    }
+  },
+  "mourguy-udg-unifier-calcul-pensions-vingt-quatre-derniers-mois": {
+    "from": "095a4b42dd0b904ec8d76f1f357fd92a1077812f0ca40ab89c230aeb90d1c697",
+    "edition": "Alain Mourguy and the UDG’s 2027 presidential programme",
+    "locators": [
+      "Item 20 on social protection, pensions and housing, first pension proposal on unifying the calculation and phasing it in over ten years.",
+      "Mon projet de société, pensions section, paragraph on the final ten years."
+    ],
+    "metrics": {
+      "periode-calcul": {
+        "label": "Calculation period in item 20",
+        "unit": "months"
+      }
+    }
+  },
+  "kazib-calculer-pension-dix-meilleures-annees": {
+    "from": "6093c7c6b3e75840b0151df05d67acc78484c7a52882b5dbc5701fd396778be2",
+    "edition": "Statement of 15 September 2026",
+    "locators": [
+      "Reproduced statement of 15 September, passage on the pension calculation.",
+      "Applicable rules, section on the 25 highest-earning years for private-sector employees."
+    ],
+    "metrics": {
+      "meilleures-annees-pension": {
+        "label": "Number of highest-earning years included",
+        "unit": "years"
+      }
+    }
   }
 }

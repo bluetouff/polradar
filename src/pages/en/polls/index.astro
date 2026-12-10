@@ -1,0 +1,98 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import { englishPollSurveys, fieldwork } from '../../../lib/english-polls';
+import '../../../styles/radar.css';
+import '../../../styles/english.css';
+
+const groups = [
+  {
+    id: 'current',
+    title: '2027 election',
+    records: englishPollSurveys.filter((survey) => !survey.archived),
+  },
+  {
+    id: 'history',
+    title: 'Historical surveys',
+    records: englishPollSurveys.filter((survey) => survey.archived),
+  },
+];
+const observations = englishPollSurveys.reduce(
+  (sum, survey) => sum + survey.polls.length,
+  0,
+);
+---
+
+<Base
+  language="en"
+  title="French presidential polling archive"
+  description="Browse polling surveys and their scenarios, read the full tables and check the official notices and fieldwork."
+  mainClass="radar en-shell"
+>
+  <header class="radar-intro">
+    <h1>Polling surveys</h1>
+    <p>
+      {englishPollSurveys.length} surveys · {observations} published scenarios
+    </p>
+    <nav class="en-chips" aria-label="Polling sections">
+      <a href="/en/radar/">Polling Radar</a>
+      <a href="#current">Current campaign</a>
+      <a href="#history">Historical surveys</a>
+      <a href="/api/scenarios-sondages.json">Scenario data (JSON)</a>
+    </nav>
+  </header>
+
+  {groups.map(({ id, title, records }) => (
+    <section class="en-panel en-stack section-space" aria-labelledby={id}>
+      <div class="register-heading">
+        <h2 id={id}>{title}</h2>
+        <span>{records.length} surveys</span>
+      </div>
+      <ul class="en-survey-register" role="list">
+        {records.map((survey) => (
+          <li>
+            <a href={survey.href}>
+              <span>
+                <strong>{survey.institute}</strong>
+                <span>{fieldwork(survey.fieldwork)}</span>
+              </span>
+              <span>
+                {survey.first > 0 && <span>{survey.first} first-round</span>}
+                {survey.second > 0 && <span>{survey.second} run-off</span>}
+              </span>
+              <Icon name="arrow" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>
+
+<style>
+  .en-survey-register {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .en-survey-register a {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) auto;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.65rem 0.35rem;
+    border-block-start: 1px solid var(--en-rule);
+    text-decoration: none;
+  }
+  .en-survey-register a:is(:hover, :focus-visible) {
+    background: var(--en-tint);
+  }
+  .en-survey-register a > span {
+    display: grid;
+    gap: 0.12rem;
+  }
+  .en-survey-register a span span {
+    color: var(--en-muted);
+    font-size: 0.85rem;
+  }
+</style>

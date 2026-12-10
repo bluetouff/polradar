@@ -104,8 +104,12 @@ const formatNumber = new Intl.NumberFormat('en-GB', {
 >
   <nav class="en-chips" aria-label="Breadcrumb">
     <a href={englishCandidatePath(candidate.id)}>{candidate.name}</a>
-    {topic && (
-      <a href={englishPolicyPath(candidate.id, topic.slug)}>{topic.label}</a>
+    {measure.scope === 'archive' ? (
+      <a href="/en/archive/">2022 policy archive</a>
+    ) : (
+      topic && (
+        <a href={englishPolicyPath(candidate.id, topic.slug)}>{topic.label}</a>
+      )
     )}
   </nav>
   <article

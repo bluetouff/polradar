@@ -253,19 +253,20 @@ export function eurostatLinks(series, since) {
   };
 }
 
-export function labelPeriod(period) {
-  if (period.includes('-Q')) return `T${period.at(-1)} ${period.slice(0, 4)}`;
+export function labelPeriod(period, locale = 'fr-FR') {
+  if (period.includes('-Q'))
+    return `${locale === 'en-GB' ? 'Q' : 'T'}${period.at(-1)} ${period.slice(0, 4)}`;
   if (period.length === 4) return period;
-  return new Intl.DateTimeFormat('fr-FR', {
+  return new Intl.DateTimeFormat(locale, {
     month: 'short',
     year: 'numeric',
     timeZone: 'UTC',
   }).format(new Date(`${period}-01T12:00:00Z`));
 }
 
-export function printedNumber(value) {
+export function printedNumber(value, locale = 'fr-FR') {
   const digits = value.split('.')[1]?.length ?? 0;
-  return Number(value).toLocaleString('fr-FR', {
+  return Number(value).toLocaleString(locale, {
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
   });

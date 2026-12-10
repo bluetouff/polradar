@@ -1,5 +1,6 @@
 import { documentedPolls } from './data';
 import { englishDate } from './english';
+import pollText from '../data/english-poll-text.json';
 import {
   asOf,
   comparisonSurveys,
@@ -26,6 +27,50 @@ export type EnglishPoll = {
 
 const polls = new Map(documentedPolls.map((poll) => [poll.id, poll]));
 const decimal = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 2 });
+const populations: Record<string, string> = pollText.populations;
+const methods: Record<string, string> = pollText.methods;
+const questions: Record<string, string> = pollText.questions;
+
+export function englishPollText(evidence: Evidence) {
+  const translated = (value: string, entries: Record<string, string>) => ({
+    text: entries[value] ?? value,
+    language: Object.hasOwn(entries, value) ? 'en' : 'fr',
+  });
+  return {
+    population: translated(evidence.population, populations),
+    method: translated(evidence.method, methods),
+    question:
+      evidence.question && translated(evidence.question.wording, questions),
+  };
+}
+
+export const englishPollSurveyPath = (surveyId: string) =>
+  '/en/polls/' + surveyId + '/';
+
+export const englishPollSurveys = [
+  ...Map.groupBy(
+    documentedPolls,
+    (poll) => poll.surveyId ?? 'observation-' + poll.id,
+  ),
+]
+  .map(([id, polls]) => {
+    const first = polls.filter((poll) => poll.round === 'premier').length;
+    return {
+      id,
+      href: englishPollSurveyPath(id),
+      institute: polls[0].institute,
+      fieldwork: { start: polls[0].fieldworkStart, end: polls[0].fieldworkEnd },
+      archived: polls.every((poll) => poll.historicalImport),
+      first,
+      second: polls.length - first,
+      polls,
+    };
+  })
+  .sort(
+    (a, b) =>
+      b.fieldwork.end.localeCompare(a.fieldwork.end) ||
+      a.institute.localeCompare(b.institute, 'en'),
+  );
 
 export function pollValue({ value, below, tested }: PollValue) {
   if (value !== null) return decimal.format(value) + '%';
@@ -33,7 +78,7 @@ export function pollValue({ value, below, tested }: PollValue) {
   return below === null ? 'Not reported' : '<' + decimal.format(below) + '%';
 }
 
-export function fieldwork({ start, end }: Evidence) {
+export function fieldwork({ start, end }: Pick<Evidence, 'start' | 'end'>) {
   return start === end
     ? englishDate(end)
     : englishDate(start) + ' – ' + englishDate(end);
@@ -77,7 +122,7 @@ function comparison(pair: Pair): EnglishPoll & { surveyId: string } {
   };
 }
 
-function observation(id: string): EnglishPoll {
+export function englishPollObservation(id: string): EnglishPoll {
   const poll = polls.get(id)!;
   const evidence = evidenceFor(id);
   const title =
@@ -119,7 +164,9 @@ export const englishPairs = [
 export const englishRunoffs = comparisonSurveys
   .filter(({ duels }) => duels.length > 0)
   .slice(0, 3)
-  .flatMap(({ duels }) => duels.slice(0, 3).map(({ id }) => observation(id)));
+  .flatMap(({ duels }) =>
+    duels.slice(0, 3).map(({ id }) => englishPollObservation(id)),
+  );
 
 const latestFirstRound = documentedPolls
   .filter(
@@ -141,7 +188,7 @@ export const englishStudioCharts = [
   ...(latestFirstRound
     ? [
         {
-          ...observation(latestFirstRound.id),
+          ...englishPollObservation(latestFirstRound.id),
           slug: 'first-round',
           label: 'First round',
         },

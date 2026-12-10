@@ -1,0 +1,98 @@
+---
+import { englishDate } from '../lib/english';
+import {
+  englishBallot,
+  englishChambers,
+  englishVoteChoices,
+  englishVoteKinds,
+  type EnglishBallot,
+} from '../lib/english-votes';
+
+interface Props {
+  ballot: EnglishBallot;
+  person?: EnglishBallot['positions'][number];
+  rollCall?: EnglishBallot['source'];
+}
+const { ballot, person, rollCall = ballot.source } = Astro.props;
+const copy = englishBallot(ballot);
+const positions = person ? [person] : ballot.positions;
+const tally = [
+  ['For', ballot.tally.for],
+  ['Against', ballot.tally.against],
+  ['Abstentions', ballot.tally.abstained],
+  ['Majority required', ballot.tally.majority],
+] as const;
+---
+
+<div class="en-stack">
+  <p class="en-note">
+    {englishChambers[ballot.chamber]} ·{' '}
+    <time datetime={ballot.date}>{englishDate(ballot.date)}</time>
+    {ballot.number && ' · Roll call ' + ballot.number}
+  </p>
+  <p lang={copy.language}>{copy.context}</p>
+  <p class="en-chips">
+    <span class="en-chip">{englishVoteKinds[ballot.kind]}</span>
+    <span class="en-chip">
+      {ballot.decision === 'adopte' ? 'Adopted' : 'Rejected'}
+    </span>
+  </p>
+  <dl class="vote-tally">
+    {tally.map(([label, count]) => (
+      <div>
+        <dt>{label}</dt>
+        <dd>
+          {count === null ? 'Not reported' : count.toLocaleString('en-GB')}
+        </dd>
+      </div>
+    ))}
+  </dl>
+  <ul class="en-sources" aria-label="Recorded individual votes">
+    {positions.map((position) => (
+      <li>
+        <strong>{position.officialName}</strong> ·{' '}
+        {englishVoteChoices[position.choice]} ·{' '}
+        <span lang="fr">{position.groupAtTime}</span>
+      </li>
+    ))}
+  </ul>
+  {copy.correction && (
+    <p class="en-note" lang={copy.language}>
+      {copy.correction}
+    </p>
+  )}
+  <ul class="en-sources" aria-label="Original documents">
+    <li>
+      <a href={rollCall.url}>Official roll call</a> ·{' '}
+      <span lang="fr">{rollCall.locator}</span>
+    </li>
+    {ballot.documents.map((document) => (
+      <li>
+        <a href={document.url} lang="fr">
+          {document.title}
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .vote-tally {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    gap: 0.65rem;
+    margin: 0;
+  }
+  .vote-tally div {
+    padding: 0.6rem;
+    background: var(--en-tint);
+    border-radius: 0.35rem;
+  }
+  .vote-tally dt {
+    color: var(--en-muted);
+  }
+  .vote-tally dd {
+    margin: 0;
+    font-weight: 650;
+  }
+</style>

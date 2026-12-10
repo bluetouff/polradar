@@ -180,7 +180,7 @@ function policyFingerprint(measure: Measure) {
 
 export function englishPolicyDetail(measure: Measure) {
   const translation = policyDetails.get(measure.id);
-  if (!translation || measure.scope === 'archive') return undefined;
+  if (!translation) return undefined;
   const from = fingerprint([
     policyFingerprint(measure),
     measure.edition,

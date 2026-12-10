@@ -1,0 +1,114 @@
+---
+import Base from '../../../layouts/Base.astro';
+import EnglishPollTable from '../../../components/EnglishPollTable.astro';
+import EnglishPollSources from '../../../components/EnglishPollSources.astro';
+import {
+  englishPollObservation,
+  englishPollSurveys,
+  fieldwork,
+} from '../../../lib/english-polls';
+import { englishDate } from '../../../lib/english';
+import '../../../styles/english.css';
+
+export function getStaticPaths() {
+  return englishPollSurveys.map((survey) => ({
+    params: { survey: survey.id },
+    props: { survey },
+  }));
+}
+const { survey } = Astro.props as ReturnType<
+  typeof getStaticPaths
+>[number]['props'];
+const title = survey.institute + ' · ' + fieldwork(survey.fieldwork);
+const scenarios = survey.polls.map((row) => ({
+  row,
+  poll: englishPollObservation(row.id),
+}));
+const groups = [
+  {
+    id: 'first-round',
+    title: 'First-round scenarios',
+    scenarios: scenarios.filter(({ row }) => row.round === 'premier'),
+  },
+  {
+    id: 'run-offs',
+    title: 'Run-off matchups',
+    scenarios: scenarios.filter(({ row }) => row.round === 'second'),
+  },
+].filter((group) => group.scenarios.length);
+---
+
+<Base
+  language="en"
+  title={title + ' · Presidential poll'}
+  description={
+    'Voting intentions, sample details and source documents for the ' +
+    survey.institute +
+    ' presidential survey.'
+  }
+  mainClass="en-shell"
+>
+  <nav class="en-chips" aria-label="Breadcrumb">
+    <a href="/en/polls/">Polling surveys</a>
+  </nav>
+  <header class="page-title feature-title">
+    <div>
+      <h1>{title}</h1>
+      <p>
+        Fieldwork from{' '}
+        <time datetime={survey.fieldwork.start}>
+          {englishDate(survey.fieldwork.start)}
+        </time>
+        to{' '}
+        <time datetime={survey.fieldwork.end}>
+          {englishDate(survey.fieldwork.end)}
+        </time>
+        .
+      </p>
+      {survey.archived && <p class="en-note">Historical survey</p>}
+    </div>
+    <a href={scenarios[0].poll.series[0].evidence.url} hreflang="fr">
+      Original register (French)
+    </a>
+  </header>
+  <nav class="en-chips" aria-label="Scenarios in this survey">
+    {groups.map(({ id, title }) => (
+      <a href={'#' + id}>{title}</a>
+    ))}
+  </nav>
+
+  {groups.map(({ id, title, scenarios: rows }) => (
+    <section class="en-panel en-stack section-space" aria-labelledby={id}>
+      <h2 id={id}>{title}</h2>
+      {rows.map(({ row, poll }, index) => (
+        <details id={poll.id} class="en-survey-row" open={rows.length === 1}>
+          <summary>
+            {row.round === 'premier'
+              ? 'Scenario ' + (index + 1)
+              : row.results.map(({ name }) => name).join(' vs ')}
+            {' · '}
+            {row.round === 'premier'
+              ? row.results.length + ' candidates'
+              : englishDate(row.fieldworkEnd)}
+          </summary>
+          <div class="en-stack en-survey-content">
+            <EnglishPollTable poll={poll} />
+            <EnglishPollSources poll={poll} />
+          </div>
+        </details>
+      ))}
+    </section>
+  ))}
+</Base>
+
+<style>
+  .en-survey-row {
+    border-block-start: 1px solid var(--en-rule);
+  }
+  .en-survey-row summary {
+    padding-block: 0.55rem;
+  }
+  .en-survey-content {
+    padding-block: 0.35rem 0.75rem;
+  }
+</style>

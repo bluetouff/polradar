@@ -79,6 +79,21 @@ function current(href: string) {
                 Editorial method
               </a>
             </li>
+            {[
+              ['/en/polls/', 'Polling surveys'],
+              ['/en/votes/', 'Proposals and past votes'],
+              ['/en/economy/', 'Economic indicators'],
+              ['/en/coverage/', 'Corpus coverage'],
+              ['/en/sources/', 'Source catalogue'],
+              ['/en/updates/', 'Data collection updates'],
+              ['/en/archive/', '2022 policy archive'],
+            ].map(([href, label]) => (
+              <li>
+                <a href={href} aria-current={current(href)}>
+                  {label}
+                </a>
+              </li>
+            ))}
           </ul>
         </nav>
       </details>

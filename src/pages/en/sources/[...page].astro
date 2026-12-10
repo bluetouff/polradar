@@ -1,0 +1,124 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { documents } from '../../../lib/documents';
+import { englishDate } from '../../../lib/english';
+import '../../../styles/english.css';
+
+const types = {
+  archive: 'Archive',
+  campagne: 'Campaign document',
+  institution: 'Public institution',
+  parti: 'Party document',
+  presse: 'Press',
+} as const;
+
+export function getStaticPaths() {
+  const size = 60;
+  const ordered = [...documents].sort(
+    (a, b) => b.measureCount - a.measureCount || a.id.localeCompare(b.id),
+  );
+  const pages = Math.ceil(ordered.length / size);
+  return Array.from({ length: pages }, (_, index) => ({
+    params: { page: index === 0 ? undefined : 'page/' + (index + 1) },
+    props: {
+      rows: ordered.slice(index * size, (index + 1) * size),
+      index: index + 1,
+      pages,
+      total: ordered.length,
+    },
+  }));
+}
+const { rows, index, pages, total } = Astro.props as ReturnType<
+  typeof getStaticPaths
+>[number]['props'];
+const href = (page: number) =>
+  '/en/sources/' + (page > 1 ? 'page/' + page + '/' : '');
+const visiblePages = [
+  ...new Set([1, index - 1, index, index + 1, pages]),
+].filter((page) => page >= 1 && page <= pages);
+const number = new Intl.NumberFormat('en-GB');
+---
+
+<Base
+  language="en"
+  title={index === 1 ? 'Source catalogue' : 'Source catalogue · page ' + index}
+  description="Find the original policy, parliamentary, statistical and press documents cited by Polradar."
+  mainClass="en-shell"
+>
+  <header class="page-title feature-title">
+    <div>
+      <h1>Source catalogue</h1>
+      <p>
+        {number.format(total)} references · Page {index} of {pages}
+      </p>
+    </div>
+    <a href="/api/documents.json">Catalogue data (JSON)</a>
+  </header>
+  <p>
+    Documents are listed by the number of policy records that cite them. Titles
+    keep the wording used in the original source.
+  </p>
+  <nav class="en-chips" aria-label="Source catalogue pages">
+    {visiblePages.map((page) => (
+      <a
+        href={href(page)}
+        aria-label={'Page ' + page}
+        aria-current={page === index ? 'page' : undefined}
+      >
+        {page}
+      </a>
+    ))}
+  </nav>
+  <ul class="en-catalogue en-stack" role="list">
+    {rows.map((entry) => (
+      <li class="en-panel en-stack">
+        <h2>
+          <a href={entry.url} lang="fr">
+            {entry.title}
+          </a>
+        </h2>
+        <p class="en-note">
+          {types[entry.kind]} · {number.format(entry.measureCount)} cited policy
+          records
+          {entry.publication.value && (
+            <>
+              {' '}
+              · Published{' '}
+              <time datetime={entry.publication.value}>
+                {entry.publication.precision === 'jour'
+                  ? englishDate(entry.publication.value)
+                  : entry.publication.value}
+              </time>
+            </>
+          )}
+          · Checked{' '}
+          <time datetime={entry.checked}>{englishDate(entry.checked)}</time>
+        </p>
+      </li>
+    ))}
+  </ul>
+  <nav class="en-chips" aria-label="Previous or next catalogue page">
+    {index > 1 && (
+      <a href={href(index - 1)} rel="prev">
+        Previous page
+      </a>
+    )}
+    {index < pages && (
+      <a href={href(index + 1)} rel="next">
+        Next page
+      </a>
+    )}
+  </nav>
+</Base>
+
+<style>
+  .en-catalogue {
+    list-style: none;
+    padding: 0;
+    margin-block: 1rem;
+  }
+  .en-catalogue h2 {
+    font-size: 1.05rem;
+    overflow-wrap: anywhere;
+  }
+</style>
