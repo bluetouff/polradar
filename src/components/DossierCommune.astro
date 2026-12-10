@@ -24,7 +24,8 @@ interface Props {
 const { mode, crosswalk = false, sruSummary = false } = Astro.props;
 const housing = mode === 'sru';
 const dossier = !housing || sruSummary;
-const ExportPanel = sruSummary ? 'details' : 'figure';
+const ExportPanel = sruSummary ? 'details' : 'div';
+const ChartPanel = sruSummary ? 'div' : 'figure';
 const ExportCaption = sruSummary ? 'p' : 'figcaption';
 const initial = sruRows['75056'];
 const initialApl = aplRows['75056'];
@@ -138,18 +139,20 @@ const sampleUrl = sruImageUrl(sample.svg);
     {housing && (
       <ExportPanel data-local-figure>
         {sruSummary && <summary>Exporter le graphique</summary>}
-        <img
-          data-chart
-          width="600"
-          height="320"
-          alt={sample.alt}
-          src={sampleUrl}
-        />
-        <ExportCaption>
-          <a href={sampleUrl} data-download download="polradar-sru-75056.svg">
-            Télécharger le SVG
-          </a>
-        </ExportCaption>
+        <ChartPanel>
+          <img
+            data-chart
+            width="600"
+            height="320"
+            alt={sample.alt}
+            src={sampleUrl}
+          />
+          <ExportCaption>
+            <a href={sampleUrl} data-download download="polradar-sru-75056.svg">
+              Télécharger le SVG
+            </a>
+          </ExportCaption>
+        </ChartPanel>
         <details>
           <summary>Intégrer ce graphique</summary>
           <p class="terrain-note">

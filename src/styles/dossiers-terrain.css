@@ -340,23 +340,39 @@
 .terrain-result {
   margin: 1rem 0;
 }
+.territory-lookup[data-territory='sru']:not([data-sru-summary]) {
+  container: sru-lookup / inline-size;
+}
 .terrain-result.has-figure {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
   gap: 1rem 1.5rem;
 }
 .terrain-result.has-figure > * {
   min-inline-size: 0;
 }
-.terrain-result.has-figure > :first-child {
-  flex: 2 1 18rem;
-}
-.terrain-result > figure {
-  flex: 3 1 25rem;
-}
-.terrain-result > figure img {
+.terrain-result.has-figure figure > img {
   inline-size: 100%;
+}
+@container sru-lookup (min-width: 44.5rem) {
+  .terrain-result.has-figure:has(> [data-local-figure]:not([hidden])) {
+    grid-template-columns: minmax(18rem, 2fr) minmax(25rem, 3fr);
+    grid-template-rows: auto 1fr;
+
+    & > [data-local-figure] {
+      display: contents;
+    }
+    & > [data-local-figure] > figure {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+    & > [data-local-figure] > details {
+      grid-column: 1;
+      grid-row: 2;
+      margin: 0;
+    }
+  }
 }
 .territory-lookup:is([data-territory='apl'], [data-sru-summary]) {
   max-inline-size: 38rem;
