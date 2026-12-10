@@ -124,6 +124,26 @@ test('French source corrections preserve the current measure and its documentary
 test('English proposals keep the direction and scope of quantitative conditions', () => {
   const cases = [
     [
+      'attal-depistage-pfas-captages',
+      2,
+      /500 networks with the worst leaks first.*one trillion litres a year by 2035.*€600 million/,
+    ],
+    [
+      'lepen-reserver-apl-aux-francais',
+      2,
+      /13 September.*reserving APL housing assistance for French nationals.*15 November.*also included foreign nationals who have worked the equivalent of five full-time years in France/,
+    ],
+    [
+      'retailleau-travail-fonds-production',
+      2,
+      /€200 million each from central government, the regions and EU funds/,
+    ],
+    [
+      'lisnard-declarer-modifications-mineures-permis',
+      2,
+      /within three months.*no reasoned objection was made within 30 days/,
+    ],
+    [
       'attal-u2p-etudier-plafond-taux-reduit-is-petites-entreprises',
       2,
       /15% rate.*€100,000 as an example.*still being examined and costed/,
