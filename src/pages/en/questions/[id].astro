@@ -97,7 +97,7 @@ const compareUrl =
     topic.label +
     '.'
   }
-  mainClass="en-shell"
+  mainClass="en-shell en-question-dossier"
 >
   <nav class="breadcrumbs" aria-label="Breadcrumb">
     <a href="/en/issues/">Policy questions</a>
@@ -257,8 +257,12 @@ const compareUrl =
 </script>
 
 <style>
-  .en-shell .q-dossier-heading,
-  .en-shell .q-related {
+  :global(.en-question-dossier) {
+    gap: clamp(0.7rem, 1.25vw, 1.15rem);
+  }
+  .breadcrumbs,
+  .q-dossier-heading,
+  .q-related {
     margin-block: 0;
   }
   .q-related a {

@@ -65,7 +65,11 @@ for (const viewport of [
           page.locator('link[rel="alternate"][hreflang="fr"]'),
         ).toHaveAttribute('href', 'https://polradar.fr/candidats/melenchon/');
         await expect(
-          page.locator('main a[href^="https://"]').first(),
+          page
+            .getByRole('heading', { name: 'Background', exact: true })
+            .locator('..')
+            .locator('a[href^="https://"]')
+            .first(),
         ).toHaveAttribute('href', /senat\.fr/);
         await expect(
           page.locator('main').getByRole('link', { name: 'Compare policies' }),
