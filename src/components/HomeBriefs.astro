@@ -65,30 +65,46 @@ const categories: Record<CampaignBrief['event']['category'], string> = {
                 <span class="home-brief-disclosure" aria-hidden="true" />
               </summary>
               {home ? (
-                <ul
-                  class="home-brief-announcements"
-                  aria-label="Annonces comparées"
-                  role="list"
-                >
-                  {home.annonces.map((announcement) => (
-                    <li data-source-id={announcement.sourceId}>
-                      <p class="home-brief-author">{announcement.auteur}</p>
-                      <p class="home-brief-number">
-                        <strong>{announcement.chiffre}</strong>{' '}
-                        <span>{announcement.horizon}</span>
-                      </p>
-                      <p class="home-brief-scope">{announcement.perimetre}</p>
-                      <a
-                        href={sourceById(announcement.sourceId).url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {announcement.libelleSource}{' '}
-                        <span aria-hidden="true">↗</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+                <>
+                  <button
+                    class="home-brief-scope-toggle"
+                    type="button"
+                    aria-pressed="true"
+                    aria-controls={titleId + '-annonces'}
+                    hidden
+                  >
+                    Surligner les périmètres
+                  </button>
+                  <ul
+                    id={titleId + '-annonces'}
+                    class="home-brief-announcements"
+                    aria-label="Annonces comparées"
+                    role="list"
+                  >
+                    {home.annonces.map((announcement) => (
+                      <li data-source-id={announcement.sourceId}>
+                        <p class="home-brief-author">{announcement.auteur}</p>
+                        <p class="home-brief-number">
+                          <strong>{announcement.chiffre}</strong>{' '}
+                          <span>{announcement.horizon}</span>
+                        </p>
+                        <p class="home-brief-scope">
+                          <mark>{announcement.perimetre}</mark>
+                          {announcement.precision &&
+                            ' ' + announcement.precision}
+                        </p>
+                        <a
+                          href={sourceById(announcement.sourceId).url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {announcement.libelleSource}{' '}
+                          <span aria-hidden="true">↗</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </>
               ) : (
                 <SourceLinks ids={event.sources} compact />
               )}
@@ -104,6 +120,20 @@ const categories: Record<CampaignBrief['event']['category'], string> = {
     )}
   </div>
 </section>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>(
+    '.home-brief-scope-toggle',
+  )) {
+    button.addEventListener('click', () => {
+      button.setAttribute(
+        'aria-pressed',
+        String(button.getAttribute('aria-pressed') !== 'true'),
+      );
+    });
+    button.hidden = false;
+  }
+</script>
 
 <style>
   .home-briefs {
@@ -219,6 +249,43 @@ const categories: Record<CampaignBrief['event']['category'], string> = {
   }
   .home-brief-sources[open] .home-brief-disclosure::after {
     content: '−';
+  }
+  .home-brief-scope-toggle {
+    max-inline-size: 100%;
+    min-block-size: 2rem;
+    margin-block-end: 0.55rem;
+    padding: 0.25rem 0.55rem;
+    border: 1px solid var(--line);
+    border-radius: var(--surface-radius);
+    background: transparent;
+    color: var(--blue);
+    font-size: 0.8rem;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .home-brief-scope-toggle[aria-pressed='true'] {
+    background: var(--light);
+  }
+  .home-brief-scope mark {
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    background: transparent;
+    color: inherit;
+  }
+  .home-brief-scope-toggle[aria-pressed='true']
+    + .home-brief-announcements
+    .home-brief-scope
+    mark {
+    background-image: linear-gradient(
+      transparent 32%,
+      color-mix(in srgb, var(--blue) 18%, transparent) 32%
+    );
+    color: var(--ink);
+  }
+  @media (pointer: coarse) {
+    .home-brief-scope-toggle {
+      min-block-size: 2.75rem;
+    }
   }
   .home-brief-announcements {
     display: grid;
