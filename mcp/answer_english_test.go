@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/json"
 	"net/http"
+	"path/filepath"
 	"reflect"
 	"strings"
 	"testing"
@@ -412,5 +413,63 @@ func TestEnglishDossierCopyRequiresCanonicalIdentity(t *testing.T) {
 	edition.attachItems(presentation, []answerItem{{ID: "question:" + id, URL: dossier.OriginalURL}})
 	if len(presentation.Items) != 1 || presentation.Items[0].URL != dossier.URL {
 		t.Fatal("the exact original question was not presented")
+	}
+}
+
+func TestPublishedEnglishSimulatorDiscovery(t *testing.T) {
+	store := publishedStore(t)
+	c, err := store.load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if c.englishDigest == "" {
+		t.Skip("edition predates English presentations")
+	}
+	publication, err := openJSONInput(filepath.Join(c.root, englishEditionPath), corpusLimit)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer publication.Close()
+	var edition struct {
+		Simulators []struct{ ID, OriginalURL string }
+	}
+	if err := json.NewDecoder(publication).Decode(&edition); err != nil {
+		t.Fatal(err)
+	}
+	if len(edition.Simulators) < 2 {
+		t.Skip("edition predates the English simulator directory")
+	}
+	originalURLs := make(map[string]string, len(edition.Simulators))
+	for _, tool := range edition.Simulators {
+		originalURLs[tool.ID] = site + tool.OriginalURL
+	}
+	h := handler(store, openUsage(t.TempDir(), time.Now()))
+	for _, test := range []struct{ question, id string }{
+		{"rent increase", "outil-economie-simulateurs-loyers"},
+		{"electricity taxes", "outil-economie-simulateurs-electricite"},
+		{"childcare cost", "outil-economie-simulateurs-creche"},
+		{"tax bracket freeze", "outil-economie-scenarios-impot-revenu"},
+		{"csg cuts", "outil-economie-scenarios-csg"},
+	} {
+		t.Run(test.question, func(t *testing.T) {
+			answer := answerArgsThroughTransports(t, h, answerArgs{
+				Question: test.question, Language: "en", Mode: "recherche", ExpectedRevision: c.commit,
+			})
+			if answer.Empty {
+				t.Fatal("expected the indexed calculator")
+			}
+			results, _ := answerAt(answer.Data, "/resultats")
+			for _, row := range results.([]any) {
+				id, _ := answerAt(row, "/id")
+				if id == test.id {
+					expectComparisonFields(t, row, map[string]any{
+						"/statut": "simulateur",
+						"/url":    originalURLs[test.id],
+					})
+					return
+				}
+			}
+			t.Errorf("the results did not include %s", test.id)
+		})
 	}
 }
