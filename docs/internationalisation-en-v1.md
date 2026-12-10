@@ -10,6 +10,8 @@ Les passages, auteurs, statuts, dates, identifiants et versions du résultat can
 
 Les résumés existants utilisent une empreinte de la version, de la portée, du titre, du texte et des renvois aux sources. Une modification de ces données invalide la traduction correspondante. Le même registre alimente les fiches anglaises et l’export `/api/presentations-en.json`. Le serveur charge cet export une fois par édition, vérifie l’empreinte de publication et recoupe les identifiants avant utilisation. Le catalogue des exports et l’archive versionnée du corpus publient le fichier.
 
+Depuis une réponse anglaise, reprenez l’identifiant de la fiche et sa version dans `polradar_measure` avec `language: "en"` ou dans `GET /api/v1/mesures/{id}?language=en`. Les deux acceptent aussi l’identifiant préfixé par `mesure-` que donne le catalogue. Passez `expectedRevision` pour poursuivre dans la même édition. Le champ `donnees.presentation` donne le titre, le résumé, l’identifiant de version, l’état de relecture et, lorsqu’il existe, le lien anglais. Pour une lecture groupée avec `ids`, le champ se trouve dans chaque `fiches[].fiche`. Les sources et le texte de la fiche restent accessibles dans leur langue d’origine. Si la version lue n’a pas de traduction, la réponse fournit la fiche dans sa langue d’origine.
+
 ## Questions de programme
 
 L’index anglais `/en/issues/` reprend les quatorze thèmes du répertoire des questions. Les intitulés de `src/data/english-questions.json` sont liés au thème et au titre français par une empreinte SHA-256. Une question ajoutée ou modifiée reste disponible dans le répertoire français pendant sa traduction.

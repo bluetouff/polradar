@@ -736,6 +736,12 @@ const schemas = {
       },
       statutCandidatureActuel: str,
       versionDemandee: maybeText,
+      presentation: {
+        allOf: [
+          ref('DocumentPresentationAnglaise'),
+          object({ language: { const: 'en' }, versionId: str }),
+        ],
+      },
     },
     [
       ...Object.keys(fiche),
@@ -948,11 +954,20 @@ export const apiRoutes = [
     title: 'Lire une proposition et toutes ses sources',
     returns: 'Fiche',
     params: [
-      id,
+      {
+        ...id,
+        description:
+          'Identifiant exact de la fiche ou identifiant préfixé par mesure- dans le catalogue documentaire.',
+      },
       filter(
         'version',
         { type: 'integer', minimum: 1 },
         'Version historique de la mesure.',
+      ),
+      filter(
+        'language',
+        answerLanguage,
+        'Avec en, ajoute le titre et le résumé anglais si la version demandée est traduite.',
       ),
     ],
   },

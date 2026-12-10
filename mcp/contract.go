@@ -144,6 +144,7 @@ func toolInput[I any](name string) *jsonschema.Schema {
 			Properties: map[string]*jsonschema.Schema{"limit": {Maximum: jsonschema.Ptr(float64(maxProofSearchLimit))}},
 		}
 	case "polradar_measure":
+		setEnum("language", "", "fr", "en")
 		props["id"].MinLength = jsonschema.Ptr(1)
 		props["id"].MaxLength = jsonschema.Ptr(160)
 		props["version"].Minimum = jsonschema.Ptr(0.0)
@@ -323,10 +324,18 @@ func toolOutput(name string) map[string]any {
 		data = searchData
 	case "polradar_measure":
 		fiche := fields(map[string]string{"id": "string", "titre": "string", "description": "string", "auteur": "string", "statutCandidatureActuel": "string", "sources": "array", "versions": "array", "liensDossierCourant": "object", "versionDemandee": "string|null", "url": "string", "urlVersion": "string|null"})
+		presentation := fields(map[string]string{"language": "string", "id": "string", "versionId": "string", "title": "string", "summary": "string", "review": "string"})
+		props := presentation["properties"].(map[string]any)
+		props["language"] = map[string]any{"const": "en"}
+		props["review"] = map[string]any{"enum": []string{"editorial", "machine"}}
+		props["url"] = map[string]any{"type": "string", "format": "uri"}
+		fiche["properties"].(map[string]any)["presentation"] = presentation
 		group := fields(map[string]string{"fiches": "array"})
 		rows := group["properties"].(map[string]any)["fiches"].(map[string]any)
 		rows["maxItems"] = measureBatchLimit
-		rows["items"] = fields(map[string]string{"id": "string", "etat": "string", "fiche": "object|null"})
+		entry := fields(map[string]string{"id": "string", "etat": "string", "fiche": "object|null"})
+		entry["properties"].(map[string]any)["fiche"] = map[string]any{"oneOf": []map[string]any{fiche, {"type": "null"}}}
+		rows["items"] = entry
 		data = alternatives(fiche, absent("fiche"), group)
 	case "polradar_donnees":
 		index := fields(map[string]string{"collection": "string", "total": "integer", "offset": "integer", "publications": "array", "suivant": "integer|null"})

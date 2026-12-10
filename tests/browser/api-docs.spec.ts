@@ -59,6 +59,22 @@ test('le guide agent et la description de l’API restent lisibles sans JavaScri
         path === '/reponse' ? ['post'] : ['get', 'head', 'parameters'],
       );
     }
+    const language = spec.paths['/mesures/{id}'].parameters.find(
+      ({ name }: { name: string }) => name === 'language',
+    );
+    expect(language).toMatchObject({
+      in: 'query',
+      schema: { type: 'string', enum: ['fr', 'en'] },
+    });
+    expect(language.required ?? false).toBe(false);
+    expect(spec.components.schemas.Fiche.properties.presentation).toMatchObject(
+      {
+        allOf: [
+          { $ref: '#/components/schemas/DocumentPresentationAnglaise' },
+          { properties: { language: { const: 'en' } } },
+        ],
+      },
+    );
     expect(spec.paths['/reponse'].post.requestBody).toMatchObject({
       required: true,
       content: {

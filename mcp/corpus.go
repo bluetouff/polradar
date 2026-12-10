@@ -616,15 +616,19 @@ func (c *snapshot) measureEvidence(m measure) map[string]any {
 }
 
 type measureArgs struct {
-	ID               string   `json:"id,omitempty" jsonschema:"Identifiant exact d’une fiche, si ids est absent."`
+	ID               string   `json:"id,omitempty" jsonschema:"Identifiant exact d’une fiche ou son identifiant mesure- dans le catalogue, si ids est absent."`
 	IDs              []string `json:"ids,omitempty" jsonschema:"Jusqu’à huit fiches courantes, dans l’ordre demandé. Omettez id et version."`
 	Version          int      `json:"version,omitempty" jsonschema:"Numéro de version. Par défaut, fiche courante."`
+	Language         string   `json:"language,omitempty" jsonschema:"en ajoute une traduction disponible pour la version lue. Les preuves restent dans la langue d’origine."`
 	ExpectedRevision string   `json:"expectedRevision,omitempty" jsonschema:"Passez la revisionDuSite de la recherche pour lire la fiche dans la même édition."`
 }
 
 func (c *snapshot) detail(a measureArgs) (any, bool, error) {
 	if err := c.checkRevision(a.ExpectedRevision); err != nil {
 		return nil, false, err
+	}
+	if a.Language != "" && a.Language != "fr" && a.Language != "en" {
+		return nil, false, errFilter
 	}
 	if a.IDs != nil {
 		return c.measureBatch(a)
@@ -633,6 +637,11 @@ func (c *snapshot) detail(a measureArgs) (any, bool, error) {
 		return nil, false, errors.New("Identifiant de fiche invalide.")
 	}
 	i, ok := c.byID[a.ID]
+	if !ok {
+		if id, catalogued := strings.CutPrefix(a.ID, "mesure-"); catalogued {
+			i, ok = c.byID[id]
+		}
+	}
 	if !ok {
 		return map[string]any{"fiche": nil}, true, nil
 	}
@@ -662,6 +671,19 @@ func (c *snapshot) detail(a measureArgs) (any, bool, error) {
 	row["statutCandidatureActuel"] = c.people[m.Candidate].Status
 	if versionID != "" {
 		row["url"] = measureURL(m.ID, a.Version)
+	}
+	if a.Language == "en" {
+		edition, err := c.englishEdition()
+		if err != nil {
+			return nil, false, err
+		}
+		translatedVersion := versionID
+		if translatedVersion == "" {
+			translatedVersion = m.ID + "-v" + strconv.Itoa(m.Revision)
+		}
+		if item, ok := edition.policies[translatedVersion]; ok && item.ID == m.ID {
+			row["presentation"] = englishMeasurePresentation{Language: "en", englishItemPresentation: item}
+		}
 	}
 	return row, false, nil
 }

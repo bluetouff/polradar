@@ -79,10 +79,10 @@ func (c *snapshot) resource(path string, q url.Values) (any, bool, error) {
 	parts := strings.Split(path, "/")
 	if len(parts) == 2 && parts[0] == "mesures" && parts[1] != "" && len(parts[1]) <= 160 {
 		version, ok := numberParam(q, "version", 0, 1, 100000)
-		if !ok || !allowedParams(q, "version") {
+		if !ok || !allowedParams(q, "version", "language") {
 			return nil, false, errFilter
 		}
-		v, empty, err := c.detail(measureArgs{ID: parts[1], Version: version})
+		v, empty, err := c.detail(measureArgs{ID: parts[1], Version: version, Language: q.Get("language")})
 		if empty {
 			return nil, false, errResource
 		}
