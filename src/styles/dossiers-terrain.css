@@ -50,8 +50,7 @@
 .terrain-subtitle {
   margin-top: 1.3rem;
 }
-.terrain-duo,
-.terrain-result.has-figure {
+.terrain-duo {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
   gap: clamp(1rem, 3.2vw, 2.5rem);
@@ -340,6 +339,24 @@
 }
 .terrain-result {
   margin: 1rem 0;
+}
+.terrain-result.has-figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1rem 1.5rem;
+}
+.terrain-result.has-figure > * {
+  min-inline-size: 0;
+}
+.terrain-result.has-figure > :first-child {
+  flex: 2 1 18rem;
+}
+.terrain-result > figure {
+  flex: 3 1 25rem;
+}
+.terrain-result > figure img {
+  inline-size: 100%;
 }
 .territory-lookup:is([data-territory='apl'], [data-sru-summary]) {
   max-inline-size: 38rem;
