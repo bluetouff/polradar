@@ -1,0 +1,603 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import PagedResults from './PagedResults.astro';
+import VisualFilters from './VisualFilters.astro';
+import CandidatePortrait from './CandidatePortrait.astro';
+import SourceLinks from './SourceLinks.astro';
+import EnglishSource from './EnglishSource.astro';
+import {
+  candidates,
+  candidateById,
+  formatDate,
+  scopes,
+  measures,
+} from '../lib/data';
+import {
+  programmeBudgets,
+  budgetById,
+  type budgetAssessments,
+} from '../lib/visual-data';
+import {
+  englishAffiliation,
+  englishDate,
+  englishPolicy,
+  englishPolicyPath,
+  englishScope,
+  englishSource,
+  englishTopics,
+} from '../lib/english';
+import translations from '../data/english-programme-budgets.json';
+import {
+  formatMoney,
+  formatBudgetAmount,
+  budgetAnnualScales,
+  budgetAllocationTotal,
+} from '../lib/campaign-visuals-view.mjs';
+import '../styles/visuals.css';
+interface Props {
+  language?: 'fr' | 'en';
+}
+const { language = 'fr' } = Astro.props;
+const english = language === 'en';
+const t = (fr: string, en: string) => (english ? en : fr);
+const dictionary: Record<string, string> = translations;
+const copy = (original: string) =>
+  english && Object.hasOwn(dictionary, original)
+    ? dictionary[original]
+    : original;
+const copyLanguage = (original: string) =>
+  english && !Object.hasOwn(dictionary, original) ? 'fr' : undefined;
+const date = english ? englishDate : formatDate;
+const money = (euros: number) => formatMoney(euros, false, language);
+const amount = (entry: Parameters<typeof formatBudgetAmount>[0]) =>
+  formatBudgetAmount(entry, language);
+const candidateHref = (id: string) =>
+  t('/candidats/', '/en/candidates/') + id + '/';
+const scopeLabel = english ? englishScope : scopes;
+const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
+function linkedRecord(
+  target: (typeof budgetAssessments)[number]['targets'][number],
+) {
+  const measure = measuresById.get(target.measureId);
+  if (english && measure?.revision === target.number) {
+    const policy = englishPolicy(measure);
+    const topic = englishTopics.find(({ id }) => id === measure.theme);
+    if (policy.lang === 'en' && topic && measure.scope !== 'archive')
+      return {
+        title: policy.title,
+        language: 'en',
+        url:
+          policy.detailHref ??
+          englishPolicyPath(measure.candidate, topic.slug) +
+            '#' +
+            policy.versionId,
+      };
+  }
+  return { title: target.title, language: 'fr', url: target.href };
+}
+const periods = {
+  annuel: t('Montant annuel', 'Annual amount'),
+  ponctuel: t('Montant ponctuel', 'One-off amount'),
+  pluriannuel: t('Montant pluriannuel', 'Multi-year amount'),
+  horizon: t('Objectif à terme', 'Target by a stated date'),
+  'non-precise': t('Période non précisée', 'Period unspecified'),
+};
+const kinds = {
+  depense: t('Dépense proposée', 'Proposed spending'),
+  economie: t('Économie annoncée', 'Announced savings'),
+  recette: t('Recette annoncée', 'Announced revenue'),
+  'baisse-recette': t(
+    'Baisse de recettes annoncée',
+    'Announced revenue reduction',
+  ),
+  financement: t('Financement proposé', 'Proposed funding'),
+  trajectoire: t('Trajectoire annoncée', 'Announced trajectory'),
+};
+const reviewLabels = {
+  reliee: t(
+    'Mesures reliées au chiffrage',
+    'Proposals covered by this estimate',
+  ),
+  'enveloppe-non-ventilee': t(
+    'Enveloppe sans ventilation par mesure',
+    'Total with no breakdown by proposal',
+  ),
+  'a-examiner': t(
+    'Correspondance avec les mesures à examiner',
+    'Links to proposals awaiting review',
+  ),
+  insuffisant: t(
+    'Information insuffisante pour relier une mesure',
+    'Insufficient evidence to link proposals',
+  ),
+};
+const originLabels = {
+  annonce: t('Chiffrage annoncé', 'Published estimate'),
+  'estimation-externe': t('Estimation extérieure', 'External estimate'),
+  'calcul-polradar': t('Calcul de Polradar', 'Polradar calculation'),
+};
+const annualScales = budgetAnnualScales(programmeBudgets.profiles);
+const count = programmeBudgets.profiles.reduce(
+  (sum, { entries }) => sum + entries.length,
+  0,
+);
+---
+
+<Base
+  language={language}
+  section="/budget-programmes/"
+  title={t(
+    'Présidentielle 2027 : budgets et financements des programmes',
+    'Programme budgets for the 2027 French presidential election',
+  )}
+  description={t(
+    'Retrouvez les dépenses, recettes et économies annoncées par les candidats à la présidentielle 2027, avec leurs échéances et les documents d’origine.',
+    'Explore spending, revenue and savings announced by candidates for the 2027 French presidential election, with their timeframes and original documents.',
+  )}
+  lastModified={programmeBudgets.checked}
+>
+  <header class="page-title feature-title">
+    <span class="feature-emblem">
+      <Icon name="euro" />
+    </span>
+    <div>
+      <h1>{t('Budgets des programmes', 'Programme budgets')}</h1>
+      <p>
+        {count}{' '}
+        {t('montants annoncés dans les programmes de', 'amounts announced by')}{' '}
+        {programmeBudgets.profiles.length}{' '}
+        {t(
+          'candidats ou de leurs partis. Relevé du',
+          'candidates or their parties. Checked',
+        )}{' '}
+        {date(programmeBudgets.checked)}.
+      </p>
+    </div>
+    <a
+      class="button"
+      href="/financements/"
+      hreflang={english ? 'fr' : undefined}
+    >
+      <Icon name="exchange" />{' '}
+      {t('Carte des financements', 'Funding diagrams (French)')}
+    </a>
+  </header>
+  <VisualFilters
+    label={t('Personnalité et période', 'Candidate and period')}
+    language={language}
+  >
+    <form id="budget-filters" class="visual-filters" hidden>
+      <label>
+        {t('Personnalité', 'Candidate')}
+        <select id="budget-candidate">
+          <option value="">{t('Tous les candidats', 'All candidates')}</option>
+          {candidates.map((c) => (
+            <option value={c.id}>{c.name}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        {t('Période', 'Period')}
+        <select id="budget-period">
+          <option value="">{t('Toutes les périodes', 'All periods')}</option>
+          {Object.entries(periods).map(([id, label]) => (
+            <option value={id}>{label}</option>
+          ))}
+        </select>
+      </label>
+      <button type="reset" class="button light">
+        {t('Réinitialiser', 'Reset')}
+      </button>
+    </form>
+  </VisualFilters>
+  <p class="visual-status" id="budget-status" role="status" aria-live="polite">
+    {programmeBudgets.profiles.length}{' '}
+    {t('candidats, par ordre alphabétique.', 'candidates covered.')}
+  </p>
+  <p>
+    <a
+      href={t(
+        '/dossiers/suppression-regions-contre-chiffrage/',
+        '/en/explainers/suppression-regions-contre-chiffrage/',
+      )}
+    >
+      {t(
+        'Suppression des régions · confronter l’annonce aux comptes publics ↗',
+        'Abolishing the regions · checking the estimate against public accounts ↗',
+      )}
+    </a>
+  </p>
+  <p class="visual-empty" id="budget-empty" hidden>
+    {t(
+      'Aucun montant intégré pour cette sélection. Le comparateur donne accès aux propositions et à leurs documents.',
+      'No documented amounts match this selection. The comparison tool lists the policies and their sources.',
+    )}
+  </p>
+  <PagedResults total={count} language={language}>
+    <div class="programme-ledger">
+      {programmeBudgets.profiles.map((profile) => {
+        const c = candidateById(profile.candidate);
+        const affiliation = english
+          ? englishAffiliation(c)
+          : { name: c.party, lang: undefined };
+        const mixedSources = profile.entries.some(
+          (e) => e.scope && e.scope !== profile.scope,
+        );
+        return (
+          <section class="budget-profile" data-budget-candidate={c.id}>
+            <header class="budget-person">
+              <a href={candidateHref(c.id)} class="budget-avatar">
+                <CandidatePortrait candidate={c} language={language} compact />
+              </a>
+              <div>
+                <span class="visual-kicker">
+                  {mixedSources
+                    ? t(
+                        'Documents de campagne et de parti',
+                        'Campaign and party documents',
+                      )
+                    : scopeLabel[profile.scope]}
+                </span>
+                <h2>
+                  <a href={candidateHref(c.id)}>{c.name}</a>
+                </h2>
+                <p lang={affiliation.lang}>{affiliation.name}</p>
+              </div>
+            </header>
+            <div class="budget-measures">
+              <p class="budget-profile-note" lang={copyLanguage(profile.note)}>
+                {copy(profile.note)}
+              </p>
+              {profile.entries.map((entry) => {
+                const assessment = budgetById.get(entry.id)!;
+                const partValue = (value: number) =>
+                  entry.allocationUnit === 'pourcentage'
+                    ? value + t(' %', '%')
+                    : money(value);
+                let x = 0;
+                const total = budgetAllocationTotal(entry);
+                const ceiling =
+                  entry.period === 'annuel'
+                    ? annualScales[entry.kind]
+                    : (entry.eurosMax ?? entry.euros);
+                return (
+                  <article
+                    class="budget-entry"
+                    id={entry.id}
+                    data-budget-period={entry.period}
+                  >
+                    <div class="budget-entry-head">
+                      <div>
+                        <span class="visual-kicker">
+                          {kinds[entry.kind]}
+                          {mixedSources
+                            ? ' · ' + scopeLabel[entry.scope ?? profile.scope]
+                            : ''}
+                        </span>
+                        <h3 lang={copyLanguage(entry.label)}>
+                          {copy(entry.label)}
+                        </h3>
+                      </div>
+                      <p class="budget-number">
+                        {amount(entry)}
+                        <span>{periods[entry.period]}</span>
+                      </p>
+                    </div>
+                    {assessment.estimator && assessment.origin && (
+                      <p class="budget-credit">
+                        {originLabels[assessment.origin]} ·{' '}
+                        {assessment.estimator}
+                      </p>
+                    )}
+                    <p class="budget-horizon">
+                      <Icon name="clock" />
+                      <span lang={copyLanguage(entry.horizon)}>
+                        {copy(entry.horizon)}
+                      </span>
+                    </p>
+                    {entry.allocation.length ? (
+                      <figure class="budget-allocation">
+                        <figcaption>
+                          {entry.allocationUnit === 'pourcentage'
+                            ? t(
+                                'Répartition annoncée de l’effort',
+                                'Announced shares of the total',
+                              )
+                            : t('Répartition annoncée', 'Announced breakdown')}
+                        </figcaption>
+                        {entry.allocationDifference && (
+                          <p class="budget-horizon">
+                            {t('Somme des postes :', 'Sum of the line items')}{' '}
+                            {money(total)}.
+                            {t('Total publié :', 'Published total')}{' '}
+                            {amount(entry)}.{' '}
+                            <span
+                              lang={copyLanguage(
+                                entry.allocationDifference.note,
+                              )}
+                            >
+                              {copy(entry.allocationDifference.note)}
+                            </span>
+                          </p>
+                        )}
+                        <svg
+                          viewBox="0 0 100 14"
+                          preserveAspectRatio="none"
+                          role="img"
+                          aria-label={
+                            t(
+                              'Répartition annoncée : ',
+                              'Announced breakdown · ',
+                            ) +
+                            entry.allocation
+                              .map(
+                                (p) =>
+                                  copy(p.label) + ', ' + partValue(p.value),
+                              )
+                              .join(t(' ; ', ', '))
+                          }
+                        >
+                          {entry.allocation.map((part, i) => {
+                            const width = (part.value / total) * 100,
+                              start = x;
+                            x += width;
+                            return (
+                              <rect
+                                x={start}
+                                width={width}
+                                height="14"
+                                class={`tone-${i % 7}`}
+                              >
+                                <title>{copy(part.label)}{t(' : ', ' · ')}{partValue(part.value)}</title>
+                              </rect>
+                            );
+                          })}
+                        </svg>
+                        <ul class="budget-allocation-key">
+                          {entry.allocation.map((part, i) => (
+                            <li>
+                              <i class={`tone-${i % 7}`} aria-hidden="true"></i>
+                              <span lang={copyLanguage(part.label)}>
+                                {copy(part.label)}
+                              </span>
+                              <strong>{partValue(part.value)}</strong>
+                            </li>
+                          ))}
+                        </ul>
+                      </figure>
+                    ) : (
+                      <figure class="budget-amount-chart">
+                        <figcaption>
+                          {entry.eurosMax !== undefined
+                            ? t('Fourchette annoncée', 'Announced range')
+                            : entry.period === 'annuel'
+                              ? t(
+                                  'Montant annuel de la mesure',
+                                  'Annual amount for this proposal',
+                                )
+                              : t(
+                                  'Montant annoncé pour la période indiquée',
+                                  'Announced amount for the stated period',
+                                )}
+                        </figcaption>
+                        <svg
+                          viewBox="0 0 100 10"
+                          preserveAspectRatio="none"
+                          role="img"
+                          aria-label={
+                            copy(entry.label) +
+                            t(' : ', ' · ') +
+                            amount(entry) +
+                            ', ' +
+                            copy(entry.horizon)
+                          }
+                        >
+                          <rect class="budget-track" width="100" height="10" />
+                          <rect
+                            class="tone-0"
+                            width={(entry.euros / ceiling) * 100}
+                            height="10"
+                          />
+                          {entry.eurosMax !== undefined && (
+                            <rect
+                              class="budget-range"
+                              x={(entry.euros / ceiling) * 100}
+                              width={
+                                ((entry.eurosMax - entry.euros) / ceiling) * 100
+                              }
+                              height="10"
+                            />
+                          )}
+                        </svg>
+                        <div class="budget-axis">
+                          <span>0</span>
+                          <span>
+                            {money(ceiling)}
+                            {entry.period === 'annuel'
+                              ? t(' / an', ' per year')
+                              : ''}
+                          </span>
+                        </div>
+                      </figure>
+                    )}
+                    {(entry.funding ||
+                      ['depense', 'financement'].includes(entry.kind)) && (
+                      <div class="budget-funding">
+                        <Icon name="exchange" />
+                        <div>
+                          <h4>
+                            {['recette', 'economie', 'baisse-recette'].includes(
+                              entry.kind,
+                            )
+                              ? t(
+                                  'Hypothèses annoncées',
+                                  'Announced assumptions',
+                                )
+                              : entry.kind === 'financement'
+                                ? t(
+                                    'Modalités annoncées',
+                                    'Announced arrangements',
+                                  )
+                                : t('Financement annoncé', 'Announced funding')}
+                          </h4>
+                          <p
+                            lang={
+                              entry.funding
+                                ? copyLanguage(entry.funding)
+                                : undefined
+                            }
+                          >
+                            {entry.funding
+                              ? copy(entry.funding)
+                              : t(
+                                  'Financement propre à cette mesure non détaillé dans la source citée.',
+                                  'The source gives no funding details for this proposal.',
+                                )}
+                          </p>
+                        </div>
+                      </div>
+                    )}
+                    <details
+                      class="budget-source"
+                      open={assessment.targets.length > 0}
+                    >
+                      <summary>{reviewLabels[assessment.status]}</summary>
+                      {assessment.publicScope && (
+                        <p lang={copyLanguage(assessment.publicScope)}>
+                          {copy(assessment.publicScope)}
+                        </p>
+                      )}
+                      {assessment.assumptions && (
+                        <p lang={copyLanguage(assessment.assumptions)}>
+                          {copy(assessment.assumptions)}
+                        </p>
+                      )}
+                      {assessment.targets.length > 0 && (
+                        <ul>
+                          {assessment.targets.map((target) => {
+                            const record = linkedRecord(target);
+                            return (
+                              <li>
+                                <a
+                                  href={record.url}
+                                  lang={english ? record.language : undefined}
+                                  hreflang={
+                                    english ? record.language : undefined
+                                  }
+                                >
+                                  {record.title}
+                                </a>{' '}
+                                · {target.author}, version {target.number}.{' '}
+                                <span lang={copyLanguage(target.locator)}>
+                                  {copy(target.locator)}
+                                </span>
+                                {target.allocationPart && (
+                                  <>
+                                    {' '}
+                                    {t(
+                                      'Poste de l’enveloppe',
+                                      'Line item',
+                                    )} ·{' '}
+                                    <span
+                                      lang={copyLanguage(target.allocationPart)}
+                                    >
+                                      {copy(target.allocationPart)}
+                                    </span>
+                                    .
+                                  </>
+                                )}
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      )}
+                      {assessment.reviewedOn && (
+                        <p>
+                          {t('Relation examinée le', 'Link checked')}{' '}
+                          {date(assessment.reviewedOn)}.
+                        </p>
+                      )}
+                    </details>
+                    <details class="budget-source">
+                      <summary>
+                        {t(
+                          'Document et emplacement',
+                          'Source document and location',
+                        )}
+                      </summary>
+                      <p lang={copyLanguage(entry.locator)}>
+                        {copy(entry.locator)}
+                      </p>
+                      {english ? (
+                        <ul class="en-sources">
+                          {[
+                            entry.source,
+                            ...(entry.additionalSources ?? []),
+                          ].map((id) => (
+                            <li>
+                              <EnglishSource source={englishSource(id)} />
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <SourceLinks
+                          ids={[
+                            entry.source,
+                            ...(entry.additionalSources ?? []),
+                          ]}
+                        />
+                      )}
+                    </details>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  </PagedResults>
+  <details class="visual-method">
+    <summary>{t('Périmètre et méthode', 'Scope and method')}</summary>
+    <p>
+      {t(
+        'Les montants sont repris des documents cités. Un investissement sans récurrence indiquée n’est pas annualisé ; un objectif à l’horizon du mandat n’est pas multiplié par cinq. Les montants approximatifs gardent le signe ≈. Les sommes versées à un bénéficiaire, comme un salaire ou une allocation, ne deviennent pas un coût budgétaire global.',
+        'Amounts come from the cited documents and retain their stated timeframes. An investment without a stated recurring period appears as published. A target for the term in office is shown once. Approximate figures carry the ≈ sign. A salary or benefit paid to one person represents an individual amount.',
+      )}
+    </p>
+    <p>
+      {t(
+        'Les barres annuelles partagent une échelle par nature de montant : dépenses, économies ou recettes. Les fourchettes gardent leurs deux bornes, sans valeur intermédiaire calculée. Les répartitions portent sur le seul montant du candidat concerné. Cette sélection couvre des mesures chiffrées ; l’absence d’un candidat ne signifie pas qu’il n’a publié aucun chiffrage.',
+        'Annual bars use a shared scale within each category of spending, savings or revenue. The charts show the two endpoints of any range. Each breakdown refers to the amount published by the named candidate or party. The register covers the costed proposals documented in this edition.',
+      )}
+    </p>
+    <ul>
+      {Object.entries(annualScales).map(([kind, max]) => (
+        <li>
+          {kinds[kind as keyof typeof kinds]}
+          {t(' : échelle de 0 à ', ' · scale from zero to ')}
+          {money(max)} {t('par an.', 'per year.')}
+        </li>
+      ))}
+    </ul>
+    <p>
+      <a href={t('/economie/finances-publiques/', '/en/economy/')}>
+        {t('Comptes publics de référence', 'Economic indicators')}
+      </a>{' '}
+      ·{' '}
+      <a href={t('/comparer/', '/en/compare/')}>
+        {t('Comparer les propositions', 'Compare proposals')}
+      </a>{' '}
+      · <a href={t('/sources/', '/en/sources/')}>{t('Documents', 'Sources')}</a>{' '}
+      ·{' '}
+      <a href="/api/budgets-programmes.json">
+        {t(
+          'Télécharger les chiffrages et leurs relations (JSON)',
+          'Download the estimates and links (French JSON)',
+        )}
+      </a>
+    </p>
+  </details>
+  <script src="../scripts/programme-budgets.ts"></script>
+</Base>

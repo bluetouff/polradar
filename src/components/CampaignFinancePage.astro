@@ -38,7 +38,7 @@ const copy = english
       promises: 'Cost of campaign proposals',
       promisesBody:
         'The programme budgets catalogue lists the amounts announced for implementing proposals.',
-      budgetLink: 'Programme budgets (French)',
+      budgetLink: 'Programme budgets',
       archive: 'Final accounts for the 2022 election',
       explanation:
         'Campaign spending and public reimbursement as determined by the commission, in euros. The bars use one scale for the approved expenditure of all twelve candidates.',
@@ -147,8 +147,8 @@ const max = Math.max(...accounts.map((entry) => entry.depensesRetenues));
       <section>
         <h3>{copy.promises}</h3>
         <p>{copy.promisesBody}</p>
-        <a href="/budget-programmes/" hreflang={english ? 'fr' : undefined}>
-          {copy.budgetLink} ↗
+        <a href={english ? '/en/programme-budgets/' : '/budget-programmes/'}>
+          {copy.budgetLink} <span aria-hidden="true">↗</span>
         </a>
       </section>
     </article>

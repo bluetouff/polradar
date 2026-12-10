@@ -40,6 +40,7 @@ const pairs = [
   { fr: '/methode/', en: '/en/method/' },
   { fr: '/donnees/', en: '/en/data/' },
   { fr: '/argent-des-campagnes/', en: '/en/campaign-finance/' },
+  { fr: '/budget-programmes/', en: '/en/programme-budgets/' },
   { fr: '/patrimoine/', en: '/en/asset-declarations/' },
   { fr: '/temps-de-parole/', en: '/en/media-airtime/' },
   { fr: '/communes/', en: '/en/local-results/' },

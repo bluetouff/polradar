@@ -810,7 +810,7 @@
     font-size: 13px;
   }
   .budget-profile {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 17px;
   }
   .budget-person {
@@ -930,6 +930,10 @@
     display: inline-block;
     margin-left: 12px;
     font-size: 10px;
+  }
+  .budget-number:lang(en) > span {
+    display: block;
+    margin-inline-start: 0;
   }
   .budget-allocation-key li {
     font-size: 11px;

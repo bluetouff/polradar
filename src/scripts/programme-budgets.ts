@@ -1,4 +1,5 @@
 import { domPager, hashSelectFilters } from './pager';
+const english = document.documentElement.lang === 'en';
 const form = document.querySelector<HTMLFormElement>('#budget-filters')!;
 const candidate =
   document.querySelector<HTMLSelectElement>('#budget-candidate')!;
@@ -43,7 +44,9 @@ function render(reset = true, target?: HTMLElement | null) {
   }
   const amounts = matches.length;
   empty.hidden = amounts > 0;
-  status.textContent = `${profiles} candidat${profiles > 1 ? 's' : ''} · ${amounts} montant${amounts > 1 ? 's' : ''} documenté${amounts > 1 ? 's' : ''}`;
+  status.textContent = english
+    ? `${profiles} candidate${profiles === 1 ? '' : 's'} · ${amounts} documented amount${amounts === 1 ? '' : 's'}`
+    : `${profiles} candidat${profiles > 1 ? 's' : ''} · ${amounts} montant${amounts > 1 ? 's' : ''} documenté${amounts > 1 ? 's' : ''}`;
   paginate(matches, { reset, target });
   for (const profile of groups)
     profile.hidden = !profile.querySelector(
