@@ -11,13 +11,15 @@ accueil:
     - auteur: 'Fabien Roussel'
       chiffre: '2 millions'
       horizon: 'en 5 ans'
-      perimetre: 'Logements à produire. Le parc vacant fait l’objet d’un objectif distinct.'
+      perimetre: 'Logements à produire.'
+      precision: 'Le parc vacant fait l’objet d’un objectif distinct.'
       sourceId: roussel-campagne-fiche-logement-20261209
       libelleSource: 'Proposition écrite'
     - auteur: 'Édouard Philippe'
       chiffre: '4 millions'
       horizon: 'en 10 ans'
-      perimetre: 'Logements à mettre sur le marché, constructions et transformations comprises.'
+      perimetre: 'Logements à mettre sur le marché,'
+      precision: 'constructions et transformations comprises.'
       sourceId: bfm-business-fnaim-20261208-530s
       libelleSource: 'Replay BFM Business · 8 min 50'
 draft: false
