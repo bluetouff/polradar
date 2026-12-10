@@ -28,6 +28,12 @@ const { item, linkable = false } = Astro.props;
     </ul>
   </details>
   <p class="en-note">
+    {item.detailHref && (
+      <>
+        <a href={item.detailHref}>Read the full record in English</a>
+        {' · '}
+      </>
+    )}
     <a href={item.href} hreflang="fr">
       Full record (French)
     </a>{' '}

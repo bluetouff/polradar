@@ -1,0 +1,57 @@
+{
+  "lepen-abroger-reforme-retraites-2023-en-2028": {
+    "from": "4929a3ca21847f96a495ab7b2b632e04905ebb0c8d012f80081ef8d9a9f9751d",
+    "edition": "2027 presidential campaign · Marine Le Pen",
+    "locators": [
+      "Written presentation of the pension reform, first job section."
+    ]
+  },
+  "philippe-ffb-renforcer-maires-attribution-hlm": {
+    "from": "b12a13d40140985126aa2f15fc73632d4e07e68b8a9ac53219bd59ced0a8f3a0",
+    "edition": "Construction Summit · 19 November 2026",
+    "locators": [
+      "28:50 to 30:26 · Édouard Philippe’s answer on housing for workers and how homes are allocated."
+    ]
+  },
+  "groupe-rn-successions-immobilier-300000": {
+    "from": "225dc7a008d3c84c26b6f50c78f0632d1bd2dc2cb7d5dbdda54d4d10cd2306a6",
+    "edition": "2027 parliamentary alternative budget · October 2026 dossier",
+    "timing": "2027 alternative budget.",
+    "locators": [
+      "Page 12 of the alternative budget table. The 2027 column uses billions of euros. Row on inherited real estate."
+    ],
+    "metrics": {
+      "exoneration-immobilier": {
+        "label": "Inheritance tax exemption for real estate",
+        "unit": "euros"
+      },
+      "chiffrage-2027": {
+        "label": "RN parliamentary group’s estimate for 2027",
+        "unit": "billion euros"
+      }
+    }
+  },
+  "lisnard-exonerer-transmission-entreprises-droits-succession": {
+    "from": "cbc77ebafaa2b63b127f9673cfb32decef3257665e0e7504c23602376de4af8b",
+    "edition": "Benfeld campaign meeting · 25 September 2026",
+    "beneficiaries": "Businesses passed on by inheritance.",
+    "locators": [
+      "Section on family businesses, David Lisnard’s statement in Benfeld on 25 September 2026."
+    ]
+  },
+  "dupont-aignan-retraites-capital-naissance": {
+    "from": "8e8d50504403b154ee2d531eb0a14708a7a6fae1ac81a071eaf4ea1242ef256b",
+    "edition": "Debout la France economic plan · version accessed on 17 November 2026",
+    "beneficiaries": "Each French newborn. The money would be locked away until retirement.",
+    "locators": [
+      "Social justice proposals, point 4. The candidate reaffirmed this pledge.",
+      "Purchasing power measures, capital for newborns."
+    ],
+    "amounts": [
+      {
+        "label": "Initial capital per French newborn",
+        "unit": "euros"
+      }
+    ]
+  }
+}
