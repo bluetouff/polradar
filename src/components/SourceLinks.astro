@@ -3,8 +3,9 @@ import { sourceById, formatDate, sourceKinds } from '../lib/data';
 interface Props {
   ids: string[];
   compact?: boolean;
+  titleLanguage?: 'fr';
 }
-const { ids, compact = false } = Astro.props;
+const { ids, compact = false, titleLanguage } = Astro.props;
 ---
 
 <ul class:list={['source-links', { compact }]}>
@@ -12,7 +13,12 @@ const { ids, compact = false } = Astro.props;
     const source = sourceById(id);
     return (
       <li data-source-id={source.id}>
-        <a href={source.url} target="_blank" rel="noopener noreferrer">
+        <a
+          href={source.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          lang={titleLanguage}
+        >
           {source.title} <span aria-hidden="true">↗</span>
         </a>
         {!compact && (

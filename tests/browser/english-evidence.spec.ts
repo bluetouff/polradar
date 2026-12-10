@@ -171,10 +171,10 @@ for (const viewport of [
         'href',
         '/mesures/lepen-retraites-age-carriere/#version-2',
       );
-      await page.locator('summary').first().focus();
+      await page.locator('main summary').first().focus();
       await page.keyboard.press('Enter');
       await expect(
-        page.locator('details[open] [lang="fr"]').first(),
+        page.locator('main details[open] [lang="fr"]').first(),
       ).toBeVisible();
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),

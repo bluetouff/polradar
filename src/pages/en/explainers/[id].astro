@@ -1,0 +1,114 @@
+---
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import ArticleAside from '../../../components/ArticleAside.astro';
+import EnglishSource from '../../../components/EnglishSource.astro';
+import { englishExplainerRoutes } from '../../../lib/english-articles';
+import { englishDate } from '../../../lib/english';
+import { englishQuestionTopics } from '../../../lib/english-questions';
+
+export async function getStaticPaths() {
+  return (await englishExplainerRoutes()).map(({ id, ...props }) => ({
+    params: { id },
+    props,
+  }));
+}
+const { item, frenchPath } = Astro.props;
+const { Content } = item ? await render(item.copy) : { Content: undefined };
+const topics = englishQuestionTopics.filter(({ id }) =>
+  item?.themes.includes(id),
+);
+---
+
+<Base
+  language="en"
+  title={item?.title ?? 'English explainer unavailable'}
+  description={
+    item?.description ??
+    'Read the original explainer or browse the English edition.'
+  }
+  articlePublished={item?.published}
+  lastModified={item?.updated}
+  alternatePath={item?.originalUrl}
+  frenchPath={frenchPath}
+  noindex={!item}
+>
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/en/explainers/">Explainers</a>
+    {item && (
+      <>
+        <span aria-hidden="true">/</span>
+        <span>{item.category}</span>
+      </>
+    )}
+  </nav>
+  {item && Content ? (
+    <>
+      <header class="page-title article-title">
+        <p class="eyebrow reading-meta">
+          {item.category} <span aria-hidden="true">·</span>{' '}
+          <time datetime={item.published}>{englishDate(item.published)}</time>
+        </p>
+        <h1>{item.title}</h1>
+        <p>{item.description}</p>
+      </header>
+      <div class="article-layout">
+        <article class="prose">
+          <Content />
+          <section class="article-sources">
+            <h2>Sources and original documents</h2>
+            <ul class="source-links">
+              {item.sources.map((source) => (
+                <li data-source-id={source.id}>
+                  <EnglishSource source={source} />
+                </li>
+              ))}
+            </ul>
+          </section>
+          <p class="editorial-note">
+            French original updated{' '}
+            <time datetime={item.updated}>{englishDate(item.updated)}</time>.
+            Polradar editorial team.{' '}
+            <a rel="license" href="/licences/#editions" hreflang="fr">
+              CC BY 4.0
+            </a>
+            .
+          </p>
+        </article>
+        <ArticleAside
+          language="en"
+          links={[
+            ...topics.map(({ url, label, icon }) => ({
+              href: url,
+              label,
+              icon,
+            })),
+            {
+              href: '/en/compare/',
+              label: 'Compare policies',
+              icon: 'exchange',
+            },
+            { href: '/en/method/', label: 'Editorial method', icon: 'source' },
+          ]}
+        />
+      </div>
+    </>
+  ) : (
+    <header class="page-title article-title">
+      <h1>English explainer unavailable</h1>
+      {frenchPath ? (
+        <p>
+          Read the{' '}
+          <a href={frenchPath} hreflang="fr">
+            current French explainer
+          </a>{' '}
+          while the translation is under review.
+        </p>
+      ) : (
+        <p>
+          <a href="/en/explainers/">Browse the available English explainers</a>.
+        </p>
+      )}
+    </header>
+  )}
+</Base>

@@ -3,37 +3,56 @@ import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import SearchQuery from './SearchQuery.astro';
 import { electionRounds, formatDate } from '../lib/data';
+import { englishDate } from '../lib/english';
+import { englishSearchPath } from '../lib/english-evidence-links.mjs';
 import palace from '../assets/edition/palais-elysee.webp';
+
+interface Props {
+  language?: 'fr' | 'en';
+}
+const { language = 'fr' } = Astro.props;
+const en = language === 'en';
+const searchPath = en ? englishSearchPath : '/recherche/';
+const calendarPath = en ? '/en/election-calendar/' : '/reperes/';
+const displayDate = en ? englishDate : formatDate;
 ---
 
 <header class="election-cover">
   <div class="cover-intro">
     <h1>
-      Présidentielle <span>2027</span>
+      {en ? 'French presidential election' : 'Présidentielle'} <span>2027</span>
     </h1>
     <p>
-      Comparez les programmes, vérifiez les votes et retrouvez les documents
-      d’origine.
+      {en
+        ? 'Compare campaign proposals, check how polls were run and read the original documents.'
+        : 'Comparez les programmes, vérifiez les votes et retrouvez les documents d’origine.'}
     </p>
     <form
-      action="/recherche/"
+      action={searchPath}
       class="cover-search"
       role="search"
       aria-labelledby="cover-query-label"
-      data-cover-search
+      data-cover-search={language}
       inert
     >
       <SearchQuery
         id="cover-query"
-        label="Que voulez-vous comprendre ?"
+        label={
+          en
+            ? 'What would you like to find out?'
+            : 'Que voulez-vous comprendre ?'
+        }
+        language={language}
         required
         inline
-        privacyNotice="compact"
+        privacyNotice={en ? 'full' : 'compact'}
       />
     </form>
     <noscript>
       <p class="cover-noscript">
-        <a href="/recherche/">Parcourir le catalogue</a>
+        <a href={en ? '/en/issues/' : searchPath}>
+          {en ? 'Browse policy questions' : 'Parcourir le catalogue'}
+        </a>
       </p>
     </noscript>
   </div>
@@ -52,15 +71,22 @@ import palace from '../assets/edition/palais-elysee.webp';
     </div>
     {electionRounds.length > 0 && (
       <div class="cover-calendar">
-        <a href="/reperes/" class="calendar-link">
-          <Icon name="clock" /> Calendrier électoral
+        <a href={calendarPath} class="calendar-link">
+          <Icon name="clock" />{' '}
+          {en ? 'Election calendar' : 'Calendrier électoral'}
         </a>
         <dl>
           {electionRounds.map((event) => (
             <div>
-              <dt>{event.title}</dt>
+              <dt>
+                {en
+                  ? event.id === 'premier-tour'
+                    ? 'First round (announced)'
+                    : 'Run-off (announced)'
+                  : event.title}
+              </dt>
               <dd>
-                <time datetime={event.date}>{formatDate(event.date)}</time>
+                <time datetime={event.date}>{displayDate(event.date)}</time>
               </dd>
             </div>
           ))}
@@ -70,6 +96,7 @@ import palace from '../assets/edition/palais-elysee.webp';
   </div>
 </header>
 <script>
+  import { englishQuestionPath } from '../lib/english-evidence-links.mjs';
   import { handoffSearch } from '../scripts/search-handoff';
 
   const form = document.querySelector<HTMLFormElement>('[data-cover-search]');
@@ -85,6 +112,12 @@ import palace from '../assets/edition/palais-elysee.webp';
       event.submitter?.dataset.searchIntent === 'answer'
         ? 'answer'
         : 'documents';
+    if (form.dataset.coverSearch === 'en') {
+      location.assign(
+        englishQuestionPath(query, { search: intent === 'documents' }),
+      );
+      return;
+    }
     if (handoffSearch(query, intent)) {
       location.assign(form.action);
     } else {
@@ -128,6 +161,10 @@ import palace from '../assets/edition/palais-elysee.webp';
   }
   .cover-intro .cover-noscript {
     margin-block-end: 0;
+  }
+  .cover-search[data-cover-search='en'] :global(.query-privacy) {
+    font-size: 0.76rem;
+    margin-block-start: 0.25rem;
   }
   @media not (scripting: enabled) {
     .cover-search[inert] {

@@ -3,7 +3,11 @@ import Base from '../../../layouts/Base.astro';
 import CandidatePortrait from '../../../components/CandidatePortrait.astro';
 import EnglishPolicy from '../../../components/EnglishPolicy.astro';
 import EnglishSource from '../../../components/EnglishSource.astro';
-import type { Candidate } from '../../../lib/data';
+import Icon from '../../../components/Icon.astro';
+import { documents } from '../../../lib/documents';
+import { englishBriefs } from '../../../lib/english-briefs';
+import { englishQuestions } from '../../../lib/english-questions';
+import { measures, type Candidate } from '../../../lib/data';
 import { portraitFor } from '../../../lib/portraits';
 import {
   englishAffiliation,
@@ -11,6 +15,7 @@ import {
   englishCandidates,
   englishComparisonUrl,
   englishDate,
+  englishPolicy,
   englishPolicyPath,
   englishPolicySelection,
   englishSource,
@@ -18,18 +23,26 @@ import {
   englishTopics,
 } from '../../../lib/english';
 import '../../../styles/english.css';
+import '../../../styles/candidates.css';
 
-export function getStaticPaths() {
+export async function getStaticPaths() {
+  const briefs = (await englishBriefs()).map(({ body, ...brief }) => brief);
   return englishCandidates.map((candidate) => ({
     params: { id: candidate.id },
-    props: { candidate },
+    props: {
+      candidate,
+      briefs: briefs.filter(({ candidates }) =>
+        candidates.includes(candidate.id),
+      ),
+    },
   }));
 }
 
 interface Props {
   candidate: Candidate;
+  briefs: Omit<Awaited<ReturnType<typeof englishBriefs>>[number], 'body'>[];
 }
-const { candidate } = Astro.props;
+const { candidate, briefs } = Astro.props;
 const affiliation = englishAffiliation(candidate);
 const portrait = portraitFor(candidate.id);
 const status = englishSource(candidate.statusSource);
@@ -42,6 +55,33 @@ const coverage = englishTopics
   }))
   .filter(({ count }) => count > 0);
 const firstTopic = coverage.find(({ excerpts }) => excerpts.length)?.id;
+const currentCount = coverage.reduce((count, topic) => count + topic.count, 0);
+const archives = measures.filter(
+  ({ candidate: id, scope }) => id === candidate.id && scope === 'archive',
+);
+const answers = englishQuestions.filter(({ original }) =>
+  original.candidateIds.includes(candidate.id),
+);
+const programme = documents
+  .filter(
+    (document) =>
+      document.coverage && document.candidates.includes(candidate.id),
+  )
+  .map(({ id, coverage }) => ({
+    source: englishSource(id),
+    coverage: coverage!,
+  }))
+  .sort(
+    (a, b) =>
+      b.coverage.total - a.coverage.total ||
+      b.coverage.checked.localeCompare(a.coverage.checked),
+  );
+const readingLabels: Record<string, string> = {
+  'sans-engagement-precis': 'No specific pledge',
+  'a-examiner': 'Awaiting review',
+  'a-completer': 'Review incomplete',
+};
+const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
 ---
 
 <Base
@@ -54,42 +94,84 @@ const firstTopic = coverage.find(({ excerpts }) => excerpts.length)?.id;
   }
   mainClass="en-shell"
 >
-  <nav aria-label="Breadcrumb">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/en/">Home</a>
+    <span aria-hidden="true">/</span>
     <a href="/en/candidates/">Candidates</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{candidate.name}</span>
   </nav>
-  <header class="en-heading en-profile">
-    <figure>
-      <div class="en-profile-portrait">
-        <CandidatePortrait candidate={candidate} language="en" eager />
+  <div class="candidate-cover">
+    <header class="candidate-hero editorial-heading">
+      <figure>
+        <div class="profile-portrait editorial-corner">
+          <CandidatePortrait candidate={candidate} language="en" eager />
+        </div>
+        {portrait && (
+          <figcaption>
+            <a href={'/credits-photos/#' + candidate.id} hreflang="fr">
+              Photo {portrait.credit.year} · credit
+            </a>
+          </figcaption>
+        )}
+      </figure>
+      <div class="profile-identity">
+        <p class="profile-party reading-meta" lang={affiliation.lang}>
+          {affiliation.name}
+        </p>
+        <h1>{candidate.name}</h1>
+        <p class="profile-status">{englishStatus(candidate)}</p>
+        <p class="profile-checked">
+          <a href="#candidacy-status">Status and source</a>
+          {' · '} Checked{' '}
+          <time datetime={status.checked}>{englishDate(status.checked)}</time>
+        </p>
       </div>
-      {portrait && (
-        <figcaption class="en-note">
-          <a href={'/credits-photos/#' + candidate.id} hreflang="fr">
-            Photo credit
+      <div class="profile-intro">
+        <div class="feature-actions">
+          <a class="button primary" href={englishComparisonUrl(candidate.id)}>
+            <Icon name="exchange" /> Compare policies
           </a>
-        </figcaption>
-      )}
-    </figure>
-    <div class="en-stack">
-      <h1>{candidate.name}</h1>
-      <p class="en-profile-status">
-        <span lang={affiliation.lang}>{affiliation.name}</span>
-        <span class="en-chip">{englishStatus(candidate)}</span>
-      </p>
-      <div class="en-chips">
-        <a class="en-action" href={englishComparisonUrl(candidate.id)}>
-          Compare policies
-        </a>
-        <a class="en-action" href={frenchPath} hreflang="fr">
-          French dossier
-        </a>
+          <a class="button" href={frenchPath} hreflang="fr">
+            French dossier
+          </a>
+        </div>
       </div>
-    </div>
-  </header>
-
+      <dl class="profile-figures" aria-label="Dossier contents">
+        <div>
+          <dt>
+            <a href="#topics">Current policy records</a>
+          </dt>
+          <dd>{currentCount}</dd>
+        </div>
+        <div>
+          <dt>Topics covered</dt>
+          <dd>
+            {coverage.length}
+            <small> / {englishTopics.length}</small>
+          </dd>
+        </div>
+        <div>
+          <dt>Archive records</dt>
+          <dd>{archives.length}</dd>
+        </div>
+      </dl>
+    </header>
+  </div>
+  <nav class="profile-jumps profile-primary-jumps" aria-label="In this dossier">
+    <a href="#topics" class="profile-primary-jump">
+      <span>Programme and proposals</span>
+      <Icon name="arrow" />
+    </a>
+    {answers.length > 0 && <a href="#candidate-answers">Policy questions</a>}
+    {programme.length > 0 && <a href="#programme-review">Programme review</a>}
+    {briefs.length > 0 && <a href="#candidate-briefs">Campaign briefs</a>}
+    <a href="#background">Background</a>
+    {archives.length > 0 && <a href="#policy-archive">Archive</a>}
+  </nav>
   <div class="en-columns">
     <section class="en-panel en-stack">
-      <h2>Background</h2>
+      <h2 id="background">Background</h2>
       {background ? (
         <>
           <p lang={background.lang}>{background.text}</p>
@@ -105,7 +187,7 @@ const firstTopic = coverage.find(({ excerpts }) => excerpts.length)?.id;
       )}
     </section>
     <section class="en-panel en-stack">
-      <h2>Candidacy status</h2>
+      <h2 id="candidacy-status">Candidacy status</h2>
       <p>
         {englishStatus(candidate)}
         {candidate.withdrawnOn && ' · ' + englishDate(candidate.withdrawnOn)}
@@ -177,45 +259,132 @@ const firstTopic = coverage.find(({ excerpts }) => excerpts.length)?.id;
       Full policy record (French)
     </a>
   </section>
+  {answers.length > 0 && (
+    <details class="en-panel" id="candidate-answers">
+      <summary>
+        Policy questions with a sourced answer ({answers.length})
+      </summary>
+      <ul class="en-question-links">
+        {answers.map(({ title, url }) => (
+          <li>
+            <a href={url + '#candidate-' + candidate.id}>{title}</a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  )}
+  {programme.length > 0 && (
+    <section
+      class="en-panel en-stack"
+      id="programme-review"
+      aria-labelledby="programme-heading"
+    >
+      <h2 id="programme-heading">Programme documents reviewed</h2>
+      <p class="en-note">
+        The counts refer to sections of each document. Open a document for the
+        passages used and their review status.
+      </p>
+      <ul class="en-list programme-list" role="list">
+        {programme.map(({ source, coverage: review }) => (
+          <li>
+            <details>
+              <summary>
+                <span lang="fr">{review.perimeter}</span>
+                <span class="en-note">
+                  {review.reviewed} of {review.total} sections reviewed
+                </span>
+              </summary>
+              <p class="en-note">
+                Last reviewed{' '}
+                <time datetime={review.checked}>
+                  {englishDate(review.checked)}
+                </time>
+                {' · '} <EnglishSource source={source} />
+              </p>
+              <ol>
+                {review.units.map((unit) => (
+                  <li>
+                    <a href={unit.sourceUrl} lang="fr">
+                      {unit.title}
+                    </a>
+                    {readingLabels[unit.review] && (
+                      <small class="en-note">
+                        {readingLabels[unit.review]}
+                      </small>
+                    )}
+                    {unit.measureIds.length > 0 && (
+                      <ul>
+                        {unit.measureIds.map((id) => {
+                          const item = englishPolicy(measuresById.get(id)!);
+                          const lang = item.detailHref ? 'en' : 'fr';
+                          return (
+                            <li>
+                              <a
+                                href={item.detailHref ?? item.href}
+                                lang={item.lang}
+                                hreflang={lang}
+                              >
+                                {item.title}
+                              </a>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </details>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+  {briefs.length > 0 && (
+    <section
+      class="en-panel en-stack"
+      id="candidate-briefs"
+      aria-labelledby="candidate-briefs-heading"
+    >
+      <h2 id="candidate-briefs-heading">Campaign briefs</h2>
+      <ul class="en-list programme-list" role="list">
+        {briefs.map(({ title, url, published }) => (
+          <li>
+            <time class="en-note" datetime={published}>
+              {englishDate(published)}
+            </time>
+            <a href={url}>{title}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+  {archives.length > 0 && (
+    <section class="en-panel en-stack" id="policy-archive">
+      <h2>Archived positions</h2>
+      <p>
+        {archives.length} earlier records. This section covers previous
+        campaigns and statements.
+      </p>
+      <a href={frenchPath + '#archives-2022'} hreflang="fr">
+        Read the French archive
+      </a>
+    </section>
+  )}
 </Base>
 
 <style>
-  .en-profile {
-    grid-template-columns: clamp(4.5rem, 11vw, 8rem) minmax(0, 1fr);
-    gap: clamp(0.7rem, 2vw, 1.35rem);
+  .en-shell .candidate-cover {
+    margin-block: 0;
   }
-  .en-profile-portrait {
-    align-self: start;
-    aspect-ratio: 4 / 5;
-    overflow: hidden;
-    border-radius: 0.55rem;
+  .en-shell .profile-intro {
+    margin-block: 0;
   }
-  .en-profile > figure {
-    align-self: start;
+  .en-shell .profile-figures {
+    margin-inline: 0;
   }
-  .en-profile figcaption {
-    margin-top: 0.26rem;
-    font-size: 0.78rem;
-  }
-  .en-profile-portrait :global(.portrait-unavailable) {
-    justify-content: center;
-    gap: 0.25rem;
-    padding: clamp(0.35rem, 1.3vw, 0.75rem);
-    text-align: center;
-  }
-  .en-profile-portrait :global(.portrait-initials) {
-    font-size: clamp(1.3rem, 3.8vw, 2.8rem);
-  }
-  .en-profile-status,
-  .en-topic-link {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.42rem 0.6rem;
-  }
-  .en-topic-link {
-    min-block-size: 44px;
-    font-weight: 580;
+  .en-shell .profile-primary-jumps {
+    margin-block: 0;
   }
   .en-topics :global(.en-policy) {
     padding: 0.7rem 0.8rem;
@@ -226,10 +395,27 @@ const firstTopic = coverage.find(({ excerpts }) => excerpts.length)?.id;
   .en-topics .en-action {
     margin-block-end: 0.65rem;
   }
-  @media (max-width: 370px) {
-    .en-profile .en-action {
-      min-height: 40px;
-      padding-inline: 0.42rem;
-    }
+  .en-topic-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-block-size: 44px;
+  }
+  .programme-list > li {
+    padding-block: 0.5rem;
+  }
+  .programme-list :is(time, summary > span, li > small) {
+    display: block;
+  }
+  .programme-list a {
+    overflow-wrap: anywhere;
+  }
+  .en-question-links {
+    columns: 2 17rem;
+    padding-inline-start: 1.35rem;
+  }
+  .en-question-links li {
+    break-inside: avoid;
+    padding-block: 0.25rem;
   }
 </style>

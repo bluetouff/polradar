@@ -1,0 +1,95 @@
+.page-title.digest-heading {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.35rem);
+  padding: clamp(1rem, 3vw, 2.2rem);
+  border: 1px solid #b0c8c7;
+  border-radius: 1rem;
+  background:
+    radial-gradient(ellipse at top right, #c5dcd9, transparent 68%),
+    linear-gradient(126deg, #f7fbf9, #e0ece9);
+}
+.digest-heading h1 {
+  margin: 0 0 0.42rem;
+  font-size: clamp(1.7rem, 3vw, 2.45rem);
+  line-height: 1.1;
+}
+.digest-heading:lang(en) h1 {
+  font-size: clamp(1.5rem, 2.2vw, 1.75rem);
+}
+.digest-heading p {
+  color: var(--muted);
+  line-height: 1.45;
+}
+.digest-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: clamp(2.6rem, 6vw, 4rem);
+  aspect-ratio: 1;
+  border: 1px solid #52767b;
+  border-radius: 0.8rem;
+  background: linear-gradient(140deg, #34636a, #183747);
+  color: #e3f6f4;
+}
+.digest-icon .icon {
+  width: 54%;
+  height: 54%;
+}
+.article-grid.digest-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.65rem, 1.35vw, 1.1rem);
+}
+.digest-grid > .article-card {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.65rem;
+  padding: clamp(0.9rem, 2vw, 1.45rem);
+  border-color: #bed0cc;
+  border-radius: 0.85rem;
+  background: linear-gradient(145deg, #fffefa, #f0f3ef);
+}
+.digest-grid > .article-card:nth-child(-n + 3) {
+  background:
+    radial-gradient(ellipse at top right, #e5eee5, transparent 68%),
+    linear-gradient(145deg, #fdfefa, #e8f2ef);
+}
+.digest-grid .article-card:hover {
+  border-color: #739794;
+}
+.digest-grid .article-card-text {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+.digest-grid .article-open {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+}
+.digest-grid .article-card .article-meta {
+  font: 500 0.8rem/1.4 var(--sans);
+}
+.digest-grid .article-card h2 {
+  font-size: clamp(1.08rem, 2vw, 1.28rem);
+}
+.digest-grid .article-card a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+.digest-tools {
+  margin-block: clamp(1.75rem, 4vw, 3rem);
+}
+.digest-tools h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+}
+@media (max-width: 960px) {
+  .article-grid.digest-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 570px) {
+  .article-grid.digest-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

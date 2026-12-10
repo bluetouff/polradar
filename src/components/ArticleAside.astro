@@ -5,16 +5,22 @@ interface Props {
   links: { href: string; label: string; icon: string }[];
   correctionHref?: string;
   class?: string;
+  language?: 'fr' | 'en';
 }
 
-const { links, correctionHref, class: className } = Astro.props;
+const {
+  links,
+  correctionHref,
+  class: className,
+  language = 'fr',
+} = Astro.props;
 ---
 
 <aside class:list={['article-aside', className]}>
   <slot name="actions" />
   <nav aria-labelledby="article-related-heading">
     <h2 id="article-related-heading" class="editorial-corner">
-      Pages associées
+      {language === 'en' ? 'Related reading' : 'Pages associées'}
     </h2>
     <ul role="list">
       {links.map(({ href, label, icon }) => (

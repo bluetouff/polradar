@@ -1,190 +1,194 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
-import { electionRounds, sourceById } from '../../lib/data';
-import { englishDate, englishCandidates } from '../../lib/english';
+import HomeCover from '../../components/HomeCover.astro';
+import HomeBriefs from '../../components/HomeBriefs.astro';
+import { englishDate } from '../../lib/english';
+import { englishExplainers } from '../../lib/english-articles';
+import { englishQuestionTopics } from '../../lib/english-questions';
+import { englishPairs } from '../../lib/english-polls';
+import { asOf as radarAsOf } from '../../lib/radar/data';
+import { englishRetirementPath } from '../../lib/english-evidence-links.mjs';
 import { englishSimulatorPath } from '../../lib/english-simulators.mjs';
-import '../../styles/english.css';
+import '../../styles/home-index.css';
 
-const routes = [
-  {
-    title: 'Candidates',
-    icon: 'candidats',
-    href: '/en/candidates/',
-    summary: 'Explore candidacy status, background and sourced proposals.',
-  },
-  {
-    title: 'Ask about the election',
-    icon: 'search',
-    href: '/en/search/',
-    summary:
-      'Ask about a proposal or find the original passages behind a documented answer.',
-  },
-  {
-    title: 'Policy questions',
-    icon: 'exchange',
-    href: '/en/issues/',
-    summary: 'Browse documented answers by issue and open the cited versions.',
-  },
-  {
-    title: 'Compare policies',
-    icon: 'exchange',
-    href: '/en/compare/',
-    summary:
-      'Put two candidates side by side on Europe, immigration, the budget and other issues.',
-  },
-  {
-    title: 'French policy simulators',
-    icon: 'fiscalite',
-    href: englishSimulatorPath,
-    summary:
-      'Check the rules and compare documented proposals on pay, tax, bills and pensions.',
-  },
-  {
-    title: 'Campaign briefs',
-    icon: 'source',
-    href: '/en/briefs/',
-    summary:
-      'Follow announcements, policy proposals and parliamentary developments.',
-  },
-  {
-    title: 'Documented changes',
-    icon: 'source',
-    href: '/en/evolution/',
-    summary:
-      'Read earlier and later positions and check when each statement was made or published.',
-  },
-  {
-    title: 'Polling Radar',
-    icon: 'sondages',
-    href: '/en/radar/',
-    summary:
-      'Compare first-round scenarios and run-off matchups with their original notices.',
-  },
-  {
-    title: 'Chart Studio',
-    icon: 'source',
-    href: '/en/studio/',
-    summary:
-      'Export charts with their source references and download the figures behind them.',
-  },
+const articles = await englishExplainers();
+const poll = englishPairs[0];
+const evidence = poll?.series[0].evidence;
+const paths = [
+  [
+    '/en/compare/',
+    'exchange',
+    'Compare policies',
+    'Two candidates side by side',
+  ],
+  ['/en/candidates/', 'people', 'Candidates', 'Profiles and candidacy status'],
+  [
+    '/en/issues/',
+    'mesures',
+    'Policy questions',
+    'Answers with their original sources',
+  ],
+  ['/en/explainers/', 'source', 'Explainers', 'French rules and public data'],
+  [
+    englishSimulatorPath,
+    'fiscalite',
+    'Policy simulators',
+    'Pay, tax, bills and retirement',
+  ],
+  ['/en/studio/', 'sondages', 'Chart Studio', 'Charts and downloadable data'],
 ] as const;
-const calendarSource = sourceById(electionRounds[0].sources[0]);
+const subjects = [
+  [englishRetirementPath, 'Pension reform'],
+  ['/en/simulators/inheritance-tax/', 'Inheritance tax'],
+  ['/en/questions/climat-prix-electricite-menages/', 'Electricity bills'],
+  ['/en/election-calendar/', 'Voting and deadlines'],
+] as const;
+const maxQuestions = Math.max(
+  1,
+  ...englishQuestionTopics.map(({ questions }) => questions.length),
+);
 ---
 
 <Base
   language="en"
   title="French presidential election 2027"
-  description="Follow France’s 2027 presidential election in English. Explore the candidates, compare their proposals, and check original polling notices."
-  mainClass="en-shell"
+  description="Follow France’s 2027 presidential election in English. Compare candidates, read the campaign briefs and explainers, and check original documents and polling notices."
 >
-  <header class="en-heading">
-    <h1>French presidential election 2027</h1>
-    <p>
-      Follow the candidates, compare their proposals and see how poll results
-      change with the names tested. Each record links back to its original
-      source.
-    </p>
-  </header>
-
-  <div class="en-columns">
-    <nav class="en-panel en-stack" aria-labelledby="election-guide">
-      <h2 id="election-guide">Follow the election</h2>
-      <ul class="en-list" role="list">
-        {routes.map(({ title, href, icon, summary }) => (
-          <li>
-            <a class="en-route" href={href}>
-              <Icon name={icon} />
-              <span>
-                <strong>{title}</strong>
-                <small>{summary}</small>
-              </span>
-              <span class="en-route-arrow" aria-hidden="true">
-                →
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <p class="en-note">
-        <a href="/en/data/">Open data and MCP</a>
-      </p>
-    </nav>
-
-    <section class="en-panel en-stack" aria-labelledby="election-calendar">
-      <h2 id="election-calendar">Announced election dates</h2>
-      <dl class="en-calendar">
-        {electionRounds.map(({ id, date }) => (
-          <div>
-            <dt>{id === 'premier-tour' ? 'First round' : 'Run-off'}</dt>
-            <dd>
-              <time datetime={date}>{englishDate(date)}</time>
-            </dd>
+  <HomeCover language="en" />
+  <HomeBriefs language="en">
+    <section slot="radar" class="home-radar" aria-labelledby="home-radar-title">
+      <a href={poll ? '/en/radar/#' + poll.id : '/en/radar/'}>
+        <span class="home-radar-icon" aria-hidden="true">
+          <Icon name="sondages" />
+        </span>
+        <div class="home-radar-copy">
+          <div class="home-radar-edition">
+            <h2 id="home-radar-title">Polling Radar</h2>
+            <span>
+              Data through{' '}
+              <time datetime={radarAsOf}>{englishDate(radarAsOf)}</time>
+            </span>
           </div>
-        ))}
-      </dl>
-      <p class="en-note">
-        In some overseas territories, voting is held the previous day.
-      </p>
-      <p class="en-note">
-        <a href="/en/election-calendar/">Election calendar and deadlines</a>
-        <span aria-hidden="true"> · </span>
-        <a href={calendarSource.url}>Government announcement (French)</a>
-      </p>
-      <p class="en-note">
-        The{' '}
-        <a href="/en/candidates/">
-          {englishCandidates.length} profiles in the directory
-        </a>{' '}
-        track public declarations and party nominations. The Constitutional
-        Council publishes the official ballot list.
-        <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1940?lang=en">
-          Election rules
-        </a>
-      </p>
+          {evidence ? (
+            <>
+              <p>Two candidate lists from the same poll</p>
+              <span>
+                {evidence.institute} · Fieldwork closed{' '}
+                <time datetime={evidence.end}>{englishDate(evidence.end)}</time>
+              </span>
+            </>
+          ) : (
+            <p>First-round polls and run-off matchups</p>
+          )}
+        </div>
+        <span class="home-radar-action">
+          {poll ? 'Compare scenarios' : 'Open the Radar'} <Icon name="arrow" />
+        </span>
+      </a>
     </section>
-  </div>
+  </HomeBriefs>
+  <section class="home-start" aria-labelledby="home-start-title">
+    <h2 id="home-start-title">Explore the election</h2>
+    <nav class="home-choices" aria-label="Explore the election">
+      {paths.map(([url, icon, label, caption]) => (
+        <a href={url}>
+          <span class="choice-icon" aria-hidden="true">
+            <Icon name={icon} />
+          </span>
+          <span>
+            <strong>{label}</strong>
+            <small>{caption}</small>
+          </span>
+          <Icon name="arrow" class="choice-arrow" />
+        </a>
+      ))}
+    </nav>
+    <nav class="home-subjects" aria-label="Suggested topics">
+      {subjects.map(([url, label]) => (
+        <a href={url}>{label}</a>
+      ))}
+    </nav>
+  </section>
+  {articles.length > 0 && (
+    <section class="home-dossiers" aria-labelledby="home-dossiers-title">
+      <div class="register-heading">
+        <h2 id="home-dossiers-title">Latest explainers</h2>
+        <a href="/en/explainers/" class="inline-action">
+          All explainers <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <div class="home-dossier-grid">
+        {articles.slice(0, 3).map(({ url, themes, title, description }) => (
+          <a href={url}>
+            <span class="dossier-icon" aria-hidden="true">
+              <Icon name={themes[0] ?? 'source'} />
+            </span>
+            <span class="dossier-copy">
+              <strong>{title}</strong>
+              <small>{description}</small>
+            </span>
+            <Icon name="arrow" class="dossier-arrow" />
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+  <section
+    class="programme-index home-index-en"
+    aria-labelledby="programme-index-title"
+  >
+    <div class="register-heading">
+      <h2 id="programme-index-title">Policy questions by topic</h2>
+      <a href="/en/issues/" class="inline-action">
+        All policy questions <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+    <p class="register-note">
+      Number of questions you can browse in English for each topic.
+    </p>
+    <div class="theme-register">
+      {englishQuestionTopics.map(({ icon, label, url, questions }) => (
+        <a href={url}>
+          <Icon name={icon} />
+          <span class="theme-entry">
+            <span>{label}</span>
+            <svg
+              viewBox="0 0 100 5"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <rect class="theme-track" width="100" height="5" />
+              <rect
+                class="theme-fill"
+                width={(questions.length / maxQuestions) * 100}
+                height="5"
+              />
+            </svg>
+          </span>
+          <span
+            class="theme-count"
+            aria-label={questions.length + ' questions'}
+          >
+            {questions.length}
+          </span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <nav class="home-subjects" aria-label="Data and editorial method">
+    <a href="/en/evolution/">Documented changes</a>
+    <a href="/en/data/">Open data and MCP</a>
+    <a href="/en/method/">Editorial method</a>
+  </nav>
 </Base>
 
 <style>
-  .en-route {
-    display: grid;
-    grid-template-columns: 1.4rem minmax(0, 1fr) 0.8rem;
-    align-items: start;
-    gap: 0.65rem;
-    padding: 0.65rem 0.15rem;
-    color: var(--ink);
-    text-decoration: none;
+  .home-start {
+    margin-block-end: 1.15rem;
   }
-  .en-route:hover strong {
-    text-decoration: underline;
-  }
-  .en-route small {
-    display: block;
-    margin-top: 0.12rem;
-    color: var(--muted);
-    font-size: 0.86rem;
-  }
-  .en-route-arrow {
-    color: var(--accent);
-  }
-  .en-calendar {
-    display: grid;
-    gap: 0.4rem;
-  }
-  .en-calendar > div {
-    padding: 0.55rem 0.75rem;
-    border-radius: 0.45rem;
-    background: var(--en-tint);
-  }
-  .en-calendar dt {
-    color: var(--accent);
-    font-size: 0.83rem;
-  }
-  .en-calendar dd {
-    margin: 0;
-    font-size: 1.12rem;
-    font-weight: 580;
-    font-variant-numeric: tabular-nums;
+  .home-index-en {
+    margin-block-end: 1.15rem;
   }
 </style>

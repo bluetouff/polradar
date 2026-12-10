@@ -2,6 +2,30 @@
 import Base from '../../../layouts/Base.astro';
 import { everydayCoverageById } from '../../../lib/everyday-data';
 import { englishSimulatorGroups } from '../../../lib/english-simulators.mjs';
+import { everydayQuestionGroups } from '../../../lib/everyday-questions';
+import { englishQuestions } from '../../../lib/english-questions';
+import Icon from '../../../components/Icon.astro';
+
+const translations = new Map(
+  englishQuestions.map((item) => [item.original.id, item]),
+);
+const everydayTitles: Record<string, string> = {
+  revenus: 'Pay, work and tax',
+  budget: 'Housing and household costs',
+  famille: 'Healthcare and family',
+  retraite: 'Pensions and inheritance',
+};
+const groups = everydayQuestionGroups
+  .map(({ id, icon, questions }) => ({
+    id,
+    icon,
+    title: everydayTitles[id],
+    questions: questions.flatMap(({ id, people }) => {
+      const item = translations.get(id);
+      return item ? [{ title: item.title, url: item.url, people }] : [];
+    }),
+  }))
+  .filter(({ questions }) => questions.length);
 import '../../../styles/english.css';
 ---
 
@@ -19,6 +43,7 @@ import '../../../styles/english.css';
     </p>
   </header>
   <nav class="en-calculator-nav" aria-label="Simulator groups">
+    <a href="#everyday-policy">Everyday policy questions</a>
     {englishSimulatorGroups.map(({ key, title }) => (
       <a href={'#' + key}>{title}</a>
     ))}
@@ -55,9 +80,52 @@ import '../../../styles/english.css';
       </section>
     ))}
   </div>
+  <section
+    class="en-stack"
+    id="everyday-policy"
+    aria-labelledby="everyday-heading"
+  >
+    <h2 id="everyday-heading">Everyday policy questions</h2>
+    <p class="en-lede">
+      Read what campaign documents say about household costs, work, care and
+      retirement. Each question gives access to the original passages.
+    </p>
+    <div class="en-columns">
+      {groups.map(({ id, icon, title, questions }) => (
+        <section class="en-panel en-stack" aria-labelledby={'everyday-' + id}>
+          <h3 id={'everyday-' + id}>
+            <Icon name={icon} /> {title}
+          </h3>
+          <ul class="en-list" role="list">
+            {questions.map(({ title, url, people }) => (
+              <li>
+                <a class="en-route calculator-route" href={url}>
+                  <span>
+                    {title}
+                    <small>
+                      {people} candidates with current, sourced answers
+                    </small>
+                  </span>
+                  <span class="en-route-arrow" aria-hidden="true">
+                    →
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
 </Base>
 
 <style>
+  #everyday-policy h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--accent);
+  }
   .en-calculator-nav {
     display: flex;
     flex-wrap: wrap;

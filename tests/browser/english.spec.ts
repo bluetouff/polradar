@@ -31,15 +31,21 @@ for (const viewport of [
           page.locator('link[rel="alternate"][hreflang="fr"]'),
         ).toHaveAttribute('href', 'https://polradar.fr/');
         const nav = page.getByRole('navigation', { name: 'Main navigation' });
-        await expect(
-          nav.getByRole('link', { name: 'Candidates' }),
-        ).toBeInViewport();
-        await expect(
-          nav.getByRole('link', { name: 'Studio' }),
-        ).toBeInViewport();
         await expect(nav.getByRole('link', { name: 'Radar' })).toBeInViewport();
+        if (narrow) {
+          const explore = page.locator('header details > summary');
+          await explore.focus();
+          await expect(explore).toBeFocused();
+          await explore.press('Enter');
+        }
+        const directory = narrow
+          ? page.getByRole('navigation', { name: 'Sections and tools' })
+          : nav;
+        await expect(
+          directory.getByRole('link', { name: 'Studio' }),
+        ).toBeVisible();
         await fits(page);
-        await nav.getByRole('link', { name: 'Candidates' }).click();
+        await directory.getByRole('link', { name: 'Candidates' }).click();
         await expect(page.locator('[data-candidate-name]')).toHaveCount(
           candidates.length,
         );
