@@ -3,10 +3,17 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import HomeCover from '../../components/HomeCover.astro';
 import HomeBriefs from '../../components/HomeBriefs.astro';
-import { englishDate } from '../../lib/english';
+import HomeSignals from '../../components/HomeSignals.astro';
+import HomeEvidence from '../../components/HomeEvidence.astro';
+import { englishDate, englishTopics } from '../../lib/english';
 import { englishExplainers } from '../../lib/english-articles';
-import { englishQuestionTopics } from '../../lib/english-questions';
-import { englishPairs } from '../../lib/english-polls';
+import { englishPairs, englishPollSurveys } from '../../lib/english-polls';
+import {
+  documentaryCounts as corpus,
+  documentaryHealth as quality,
+} from '../../lib/documentary-health';
+import { legislativeVotes } from '../../lib/votes-data';
+import { meta } from '../../lib/data';
 import { asOf as radarAsOf } from '../../lib/radar/data';
 import { englishRetirementPath } from '../../lib/english-evidence-links.mjs';
 import { englishSimulatorPath } from '../../lib/english-simulators.mjs';
@@ -15,6 +22,7 @@ import '../../styles/home-index.css';
 const articles = await englishExplainers();
 const poll = englishPairs[0];
 const evidence = poll?.series[0].evidence;
+const latestSurvey = englishPollSurveys.find(({ archived }) => !archived);
 const paths = [
   [
     '/en/compare/',
@@ -23,20 +31,20 @@ const paths = [
     'Two candidates side by side',
   ],
   ['/en/candidates/', 'people', 'Candidates', 'Profiles and candidacy status'],
+  ['/en/polls/', 'sondages', 'Polls', 'Surveys and voting scenarios'],
   [
-    '/en/issues/',
-    'mesures',
-    'Policy questions',
-    'Answers with their original sources',
+    '/en/briefs/',
+    'historique',
+    'Follow the campaign',
+    'The latest campaign briefs',
   ],
-  ['/en/explainers/', 'source', 'Explainers', 'French rules and public data'],
   [
     englishSimulatorPath,
     'fiscalite',
     'Policy simulators',
     'Pay, tax, bills and retirement',
   ],
-  ['/en/studio/', 'sondages', 'Chart Studio', 'Charts and downloadable data'],
+  ['/en/votes/', 'vote', 'Past votes', 'Campaign positions and roll calls'],
 ] as const;
 const subjects = [
   [englishRetirementPath, 'Pension reform'],
@@ -44,10 +52,47 @@ const subjects = [
   ['/en/questions/climat-prix-electricite-menages/', 'Electricity bills'],
   ['/en/election-calendar/', 'Voting and deadlines'],
 ] as const;
-const maxQuestions = Math.max(
-  1,
-  ...englishQuestionTopics.map(({ questions }) => questions.length),
-);
+const topics = englishTopics.map((topic) => {
+  const { counts } = corpus.themes.find(({ id }) => id === topic.id)!;
+  return {
+    ...topic,
+    total: counts.campagne + counts.parti + counts.orientation,
+  };
+});
+const maxCount = Math.max(1, ...topics.map(({ total }) => total));
+const number = new Intl.NumberFormat('en-GB');
+const register = [
+  [
+    '/en/coverage/#policies',
+    corpus.proposals,
+    'campaign or party proposals',
+    'mesures',
+  ],
+  [
+    '/en/candidates/',
+    quality.candidates.total - quality.candidates.withdrawn,
+    'current candidate dossiers',
+    'people',
+  ],
+  [
+    '/en/sources/',
+    quality.sources.catalogue,
+    'sources in the catalogue',
+    'source',
+  ],
+  [
+    '/en/votes/',
+    legislativeVotes.ballots.length,
+    'roll calls in the dossiers',
+    'vote',
+  ],
+  [
+    '/en/polls/',
+    quality.polls.documentedSurveys,
+    'identified surveys',
+    'sondages',
+  ],
+] as const;
 ---
 
 <Base
@@ -110,8 +155,59 @@ const maxQuestions = Math.max(
       ))}
     </nav>
   </section>
+  <section class="home-changes" aria-label="Polling, updates and voting">
+    {latestSurvey && (
+      <div>
+        <Icon name="sondages" />
+        <p>
+          <a href={latestSurvey.href}>
+            <strong>Latest documented fieldwork</strong>
+          </a>
+          <span>
+            {latestSurvey.institute} · Fieldwork closed{' '}
+            <time datetime={latestSurvey.fieldwork.end}>
+              {englishDate(latestSurvey.fieldwork.end)}
+            </time>
+          </span>
+        </p>
+      </div>
+    )}
+    <div>
+      <Icon name="historique" />
+      <p>
+        <a href="/en/updates/">
+          <strong>Latest data updates</strong>
+        </a>
+        <span>
+          Corpus through{' '}
+          <time datetime={meta.corpusUpdated}>
+            {englishDate(meta.corpusUpdated)}
+          </time>
+        </span>
+        <span>
+          Edition of{' '}
+          <time data-polradar-date="edition" datetime={meta.edition}>
+            {englishDate(meta.edition)}
+          </time>
+        </span>
+      </p>
+    </div>
+    <div>
+      <Icon name="vote" />
+      <p>
+        <a href="/en/election-calendar/">
+          <strong>Voting and deadlines</strong>
+        </a>
+        <span>Registration, polling stations and proxy voting</span>
+      </p>
+    </div>
+  </section>
   {articles.length > 0 && (
-    <section class="home-dossiers" aria-labelledby="home-dossiers-title">
+    <section
+      id="dossiers"
+      class="home-dossiers"
+      aria-labelledby="home-dossiers-title"
+    >
       <div class="register-heading">
         <h2 id="home-dossiers-title">Latest explainers</h2>
         <a href="/en/explainers/" class="inline-action">
@@ -134,61 +230,70 @@ const maxQuestions = Math.max(
       </div>
     </section>
   )}
-  <section
-    class="programme-index home-index-en"
-    aria-labelledby="programme-index-title"
-  >
+  <HomeSignals language="en" />
+  <div class="home-layout">
+    <HomeEvidence language="en" />
+    <section class="programme-index" aria-labelledby="programme-index-title">
+      <div class="register-heading">
+        <h2 id="programme-index-title">Policies by topic</h2>
+        <a href="/en/compare/" class="inline-action">
+          Compare candidates <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <p class="register-note">
+        Current campaign, party and stated positions.{' '}
+        <a href="/en/coverage/">How records are counted</a>
+      </p>
+      <div class="theme-register">
+        {topics.map(({ id, label, total }) => (
+          <a href={'/en/compare/?topic=' + id}>
+            <Icon name={id} />
+            <span class="theme-entry">
+              <span>{label}</span>
+              <svg
+                viewBox="0 0 100 5"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <rect class="theme-track" width="100" height="5" />
+                <rect
+                  class="theme-fill"
+                  width={(total / maxCount) * 100}
+                  height="5"
+                />
+              </svg>
+            </span>
+            <span class="theme-count" aria-label={total + ' records'}>
+              {number.format(total)}
+            </span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+  <section class="home-corpus" aria-labelledby="home-corpus-title">
     <div class="register-heading">
-      <h2 id="programme-index-title">Policy questions by topic</h2>
-      <a href="/en/issues/" class="inline-action">
-        All policy questions <span aria-hidden="true">↗</span>
+      <h2 id="home-corpus-title">The corpus in numbers</h2>
+      <a href="/en/coverage/" class="inline-action">
+        Corpus coverage <span aria-hidden="true">↗</span>
       </a>
     </div>
-    <p class="register-note">
-      Number of questions you can browse in English for each topic.
-    </p>
-    <div class="theme-register">
-      {englishQuestionTopics.map(({ icon, label, url, questions }) => (
+    <nav class="cover-register" aria-label="Corpus sections">
+      {register.map(([url, count, label, icon]) => (
         <a href={url}>
           <Icon name={icon} />
-          <span class="theme-entry">
-            <span>{label}</span>
-            <svg
-              viewBox="0 0 100 5"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              <rect class="theme-track" width="100" height="5" />
-              <rect
-                class="theme-fill"
-                width={(questions.length / maxQuestions) * 100}
-                height="5"
-              />
-            </svg>
-          </span>
-          <span
-            class="theme-count"
-            aria-label={questions.length + ' questions'}
-          >
-            {questions.length}
-          </span>
-          <span aria-hidden="true">↗</span>
+          <strong>{number.format(count)}</strong>
+          <span>{label}</span>
         </a>
       ))}
-    </div>
+    </nav>
+    <p>
+      Polradar is an independent project. <a href="/en/method/">Method</a>
+      {' · '}
+      <a href="/en/data/">Open data and MCP</a>
+      {' · '}
+      <a href="/en/archive/">2022 policy archive</a>
+    </p>
   </section>
-  <nav class="home-subjects" aria-label="Data and editorial method">
-    <a href="/en/evolution/">Documented changes</a>
-    <a href="/en/data/">Open data and MCP</a>
-    <a href="/en/method/">Editorial method</a>
-  </nav>
 </Base>
-
-<style>
-  .home-start {
-    margin-block-end: 1.15rem;
-  }
-  .home-index-en {
-    margin-block-end: 1.15rem;
-  }
-</style>

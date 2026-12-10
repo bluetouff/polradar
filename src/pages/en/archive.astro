@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import EnglishPolicy from '../../components/EnglishPolicy.astro';
+import { candidateById, measures } from '../../lib/data';
+import { englishCandidatePath, englishPolicy } from '../../lib/english';
+import '../../styles/english.css';
+
+const archive = measures
+  .filter(({ scope }) => scope === 'archive')
+  .map((row) => ({
+    candidate: candidateById(row.candidate),
+    policy: englishPolicy(row),
+  }));
+const groups = [...Map.groupBy(archive, ({ candidate }) => candidate)].sort(
+  ([a], [b]) => a.name.localeCompare(b.name, 'en'),
+);
+---
+
+<Base
+  language="en"
+  title="2022 presidential election policy archive"
+  description="Read the archived 2022 presidential proposals, with the original campaign sources and published versions."
+  mainClass="en-shell"
+>
+  <header class="page-title feature-title">
+    <div>
+      <h1>2022 policy archive</h1>
+      <p>
+        {archive.length} historical records from campaign documents published
+        for the 2022 election.
+      </p>
+    </div>
+    <a href="/en/candidates/">Current candidate dossiers</a>
+  </header>
+  <nav class="en-chips" aria-label="Candidates in the archive">
+    {groups.map(([candidate]) => (
+      <a href={'#' + candidate.id}>{candidate.name}</a>
+    ))}
+  </nav>
+  {groups.map(([candidate, records]) => (
+    <section
+      class="en-panel en-stack section-space"
+      aria-labelledby={candidate.id}
+    >
+      <h2 id={candidate.id}>
+        <a href={englishCandidatePath(candidate.id)}>{candidate.name}</a>
+      </h2>
+      <div class="en-columns">
+        {records.map(({ policy }) => (
+          <EnglishPolicy item={policy} linkable />
+        ))}
+      </div>
+    </section>
+  ))}
+</Base>

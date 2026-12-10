@@ -1,0 +1,200 @@
+---
+import Base from '../../layouts/Base.astro';
+import Distribution from '../../components/Distribution.astro';
+import {
+  englishDate,
+  englishPolicyPresentations,
+  englishTopics,
+} from '../../lib/english';
+import {
+  documentaryCounts as corpus,
+  documentaryHealth as quality,
+} from '../../lib/documentary-health';
+import { englishChambers } from '../../lib/english-votes';
+import { meta } from '../../lib/data';
+import '../../styles/english.css';
+
+const number = new Intl.NumberFormat('en-GB');
+const scopes = [
+  ['campagne', 'Campaign proposals'],
+  ['parti', 'Party positions'],
+  ['orientation', 'Stated positions'],
+  ['archive', 'Historical records'],
+] as const;
+const translated = englishPolicyPresentations();
+const reviewed = translated.filter(
+  ({ review }) => review === 'editorial',
+).length;
+const candidates = quality.candidates.total - quality.candidates.withdrawn;
+const themes = englishTopics.map((topic) => {
+  const match = corpus.themes.find(({ id }) => id === topic.id)!;
+  return {
+    ...topic,
+    total:
+      match.counts.campagne + match.counts.parti + match.counts.orientation,
+  };
+});
+---
+
+<Base
+  language="en"
+  title="Corpus coverage and documentary statistics"
+  description="See how Polradar counts proposals, sources, polling surveys and votes, and which records have been translated into English."
+  mainClass="en-shell"
+>
+  <header class="page-title feature-title">
+    <div>
+      <h1>Corpus coverage</h1>
+      <p>
+        Data through{' '}
+        <time datetime={meta.corpusUpdated}>
+          {englishDate(meta.corpusUpdated)}
+        </time>
+        .
+      </p>
+    </div>
+    <a href="/api/qualite-documentaire.json">Coverage data (JSON)</a>
+  </header>
+  <nav class="en-chips" aria-label="Coverage sections">
+    <a href="#policies">Policies</a>
+    <a href="#evidence">Sources and polls</a>
+    <a href="#parliament">Parliament</a>
+    <a href="/en/updates/">Collection updates</a>
+    <a href="/en/method/">Editorial method</a>
+  </nav>
+
+  <section class="en-panel en-stack section-space" aria-labelledby="policies">
+    <h2 id="policies">Policy records</h2>
+    <Distribution
+      title={number.format(corpus.total) + ' records by scope'}
+      note="One current version per record"
+      parts={scopes.map(([id, label]) => ({ label, count: corpus.counts[id] }))}
+      language="en"
+    />
+    <p>
+      The proposal count covers {number.format(corpus.proposals)} campaign and
+      party proposals. Stated positions and 2022 archives have their own
+      categories. The archive is separate from the current campaign. Archived
+      revisions are counted separately from current records.
+    </p>
+    <ul class="en-sources">
+      <li>
+        <a href="/en/candidates/">
+          {number.format(candidates)} current candidate dossiers
+        </a>{' '}
+        and {number.format(quality.candidates.withdrawn)} recorded withdrawals.
+      </li>
+      <li>
+        {number.format(quality.measures.versions)} recorded versions across the
+        corpus.
+      </li>
+      <li>
+        <a href="/api/presentations-en.json">
+          {number.format(reviewed)} English titles and summaries reviewed
+        </a>{' '}
+        out of {number.format(corpus.total)} records.
+      </li>
+      {translated.length > reviewed && (
+        <li>
+          {number.format(translated.length - reviewed)} English titles and
+          summaries awaiting editorial review.
+        </li>
+      )}
+      <li>
+        <a href="/en/archive/">Browse the 2022 policy archive</a>.
+      </li>
+    </ul>
+    <details>
+      <summary>Current records by theme</summary>
+      <ul class="en-sources">
+        {themes.map(({ id, label, total }) => (
+          <li>
+            <a href={'/en/compare/?topic=' + id}>{label}</a> ·{' '}
+            {number.format(total)} records
+          </li>
+        ))}
+      </ul>
+    </details>
+  </section>
+
+  <section class="en-panel en-stack section-space" aria-labelledby="evidence">
+    <h2 id="evidence">Sources and polling</h2>
+    <dl class="en-coverage-grid">
+      <div>
+        <dt>
+          <a href="/en/sources/">Sources in the catalogue</a>
+        </dt>
+        <dd>{number.format(quality.sources.catalogue)}</dd>
+      </div>
+      <div>
+        <dt>Sources with cited passages</dt>
+        <dd>{number.format(quality.sources.withPassages)}</dd>
+      </div>
+      <div>
+        <dt>
+          <a href="/en/polls/">Identified polling surveys</a>
+        </dt>
+        <dd>{number.format(quality.polls.documentedSurveys)}</dd>
+      </div>
+      <div>
+        <dt>Polling scenarios</dt>
+        <dd>{number.format(quality.polls.observations)}</dd>
+      </div>
+    </dl>
+    <p>
+      One survey can contain several scenarios, for example when the institute
+      tests different lists in the first round and different matchups in the
+      run-off.
+    </p>
+    <p>
+      Source counts refer to catalogue entries. A single programme can support
+      several policy records through distinct passages.
+    </p>
+  </section>
+
+  <section class="en-panel en-stack section-space" aria-labelledby="parliament">
+    <h2 id="parliament">Parliamentary coverage</h2>
+    <p>
+      The archive counts parliamentary acts separately from roll calls and from
+      roll calls with a recorded vote by a tracked person. The English vote
+      dossiers put selected campaign proposals next to their documented votes
+      and explain the scope of each comparison.
+    </p>
+    <ul class="en-sources">
+      {quality.parliament.byInstitution.map((institution) => (
+        <li>
+          <strong>
+            {englishChambers[institution.id as keyof typeof englishChambers]}
+          </strong>
+          {' · '}
+          {number.format(institution.acts)} acts in the index
+          {' · '}
+          {number.format(institution.ballots)} roll calls
+          {' · '}
+          {number.format(institution.ballotsWithTrackedVote)} with a tracked
+          individual vote
+        </li>
+      ))}
+    </ul>
+    <a href="/en/votes/">Read the vote dossiers</a>
+  </section>
+</Base>
+
+<style>
+  .en-coverage-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 0.65rem;
+    margin: 0;
+  }
+  .en-coverage-grid div {
+    padding: 0.75rem;
+    border: 1px solid var(--en-rule);
+    border-radius: 0.5rem;
+  }
+  .en-coverage-grid dd {
+    margin: 0;
+    font-weight: 650;
+    font-size: 1.25rem;
+  }
+</style>

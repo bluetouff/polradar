@@ -1,0 +1,103 @@
+---
+import Base from '../../../layouts/Base.astro';
+import EnglishVoteBallot from '../../../components/EnglishVoteBallot.astro';
+import {
+  englishCandidatePath,
+  englishDate,
+  englishPolicy,
+  englishPolicyPath,
+  englishTopics,
+} from '../../../lib/english';
+import { englishVoteCases, englishBallot } from '../../../lib/english-votes';
+import '../../../styles/english.css';
+import '../../../styles/votes.css';
+
+export function getStaticPaths() {
+  return englishVoteCases.map((record) => ({
+    params: { id: record.id },
+    props: { record },
+  }));
+}
+const { record } = Astro.props as ReturnType<
+  typeof getStaticPaths
+>[number]['props'];
+const current = record.measure.revision === record.version.number;
+const policy = englishPolicy(record.measure);
+const topic = englishTopics.find(({ id }) => id === record.measure.theme);
+const original =
+  '/mesures/' + record.measure.id + '/#version-' + record.version.number;
+const englishRecord =
+  current &&
+  (policy.detailHref ??
+    (topic && record.measure.scope !== 'archive'
+      ? englishPolicyPath(record.candidate, topic.slug) + '#' + policy.versionId
+      : undefined));
+const title = current ? policy.title : record.version.snapshot.title;
+const summary = current ? policy.summary : record.version.snapshot.description;
+const language = current ? policy.lang : 'fr';
+---
+
+<Base
+  language="en"
+  title={record.copy.title + ' · ' + record.candidateRecord.name}
+  description={record.copy.note}
+  mainClass="en-shell"
+>
+  <nav class="en-chips" aria-label="Breadcrumb">
+    <a href="/en/votes/">Proposals and past votes</a>
+    <a href={englishCandidatePath(record.candidate)}>
+      {record.candidateRecord.name}
+    </a>
+  </nav>
+  <header class="page-title votes-title">
+    <div>
+      <h1>{record.copy.title}</h1>
+      <p>{record.copy.note}</p>
+    </div>
+  </header>
+
+  <section class="en-panel en-stack section-space" aria-labelledby="proposal">
+    <h2 id="proposal">Documented proposal</h2>
+    <p lang={language}>
+      <strong>{title}</strong>
+    </p>
+    <p lang={language}>{summary}</p>
+    <p class="en-note">
+      Version {record.version.number} ·{' '}
+      <time datetime={record.version.observedOn}>
+        {englishDate(record.version.observedOn)}
+      </time>
+    </p>
+    <a href={englishRecord || original} hreflang={englishRecord ? 'en' : 'fr'}>
+      {englishRecord
+        ? 'Read the proposal'
+        : 'Read the original proposal (French)'}
+    </a>
+  </section>
+
+  <section class="en-stack section-space" aria-labelledby="roll-calls">
+    <h2 id="roll-calls">Recorded votes</h2>
+    {record.ballots.map((ballot) => {
+      const copy = englishBallot(ballot);
+      return (
+        <article class="en-panel en-stack" id={'roll-call-' + ballot.id}>
+          <h3 lang={copy.language}>{copy.title}</h3>
+          <p>
+            <strong>
+              {ballot.link.relation === 'meme-objet'
+                ? 'Same policy issue'
+                : 'Broader text'}
+            </strong>
+            {' · '}
+            {record.copy.links[ballot.id]}
+          </p>
+          <EnglishVoteBallot
+            ballot={ballot}
+            person={ballot.position}
+            rollCall={ballot.rollCall}
+          />
+        </article>
+      );
+    })}
+  </section>
+</Base>

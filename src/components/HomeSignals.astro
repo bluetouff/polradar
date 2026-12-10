@@ -2,11 +2,17 @@
 import Icon from './Icon.astro';
 import EconomyCurve from './EconomyCurve.astro';
 import { economy } from '../lib/economy-data';
+import { englishEconomy, englishObservationFlag } from '../lib/english-economy';
 import { labelPeriod, printedNumber } from '../lib/economy.mjs';
 import '../styles/economy.css';
 
+const { language = 'fr' } = Astro.props as { language?: 'fr' | 'en' };
+const english = language === 'en';
+const locale = english ? 'en-GB' : 'fr-FR';
+const href = english ? '/en/economy/' : '/economie/';
+const data = english ? englishEconomy : economy;
 const indicators = ['inflation', 'chomage', 'croissance', 'dette-publique'].map(
-  (id) => economy.find((series) => series.id === id)!,
+  (id) => data.find((series) => series.id === id)!,
 );
 const unitLabels: Record<string, string> = {
   RCH_A: '% sur un an',
@@ -23,29 +29,39 @@ const flags: Record<string, string> = { p: 'provisoire', e: 'estimation' };
   <div class="economy-group">
     <header class="home-signals-header">
       <h2 id="home-economy-title">
-        <Icon name="markets" /> Indicateurs économiques
+        <Icon name="markets" />{' '}
+        {english ? 'Economic indicators' : 'Indicateurs économiques'}
       </h2>
-      <a href="/economie/">France · Eurostat ↗</a>
+      <a href={href}>France · Eurostat ↗</a>
     </header>
     <div class="economy-grid-cards">
       {indicators.map((series) => (
         <article class="economy-card">
           <h3>
-            <a href={`/economie/${series.id}/`}>
+            <a href={href + series.id + '/'}>
               {series.title}
               <Icon name="arrow" />
             </a>
           </h3>
           <div class="economy-reading">
-            <strong>{printedNumber(series.latest[1]!)}</strong>{' '}
-            <span>{unitLabels[series.filters.unit] ?? series.unit}</span>
+            <strong>{printedNumber(series.latest[1]!, locale)}</strong>{' '}
+            <span>
+              {english
+                ? series.unit
+                : (unitLabels[series.filters.unit] ?? series.unit)}
+            </span>
           </div>
           <p>
-            {labelPeriod(series.latest[0])}
+            {labelPeriod(series.latest[0], locale)}
             {series.latest[2] &&
-              ` · ${flags[series.latest[2]] ?? 'statut Eurostat ' + series.latest[2]}`}
+              ' · ' +
+                (english
+                  ? englishObservationFlag(series.latest[2])
+                  : (flags[series.latest[2]] ??
+                    'statut Eurostat ' + series.latest[2]))}
           </p>
           <EconomyCurve
+            language={language}
             title={series.title}
             frequency={series.frequency}
             points={series.observations.slice(

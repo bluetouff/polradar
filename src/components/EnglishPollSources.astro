@@ -1,6 +1,10 @@
 ---
 import { englishDate } from '../lib/english';
-import { fieldwork, type EnglishPoll } from '../lib/english-polls';
+import {
+  englishPollText,
+  fieldwork,
+  type EnglishPoll,
+} from '../lib/english-polls';
 
 interface Props {
   poll: EnglishPoll;
@@ -10,80 +14,108 @@ const count = new Intl.NumberFormat('en-GB');
 ---
 
 <div class="en-poll-sources en-stack">
-  {poll.series.map(({ label, evidence }) => (
-    <details>
-      <summary>
-        {poll.series.length === 2 ? label + ' · ' : ''}Method and original
-        sources
-      </summary>
-      <div class="en-stack">
-        <p class="en-note" lang="fr">
-          {evidence.title}
-        </p>
-        <dl>
-          <div>
-            <dt>Fieldwork</dt>
-            <dd>{fieldwork(evidence)}</dd>
-          </div>
-          <div>
-            <dt>Publication date</dt>
-            <dd>
-              {evidence.published
-                ? englishDate(evidence.published)
-                : 'Date not recorded'}
-            </dd>
-          </div>
-          <div>
-            <dt>Overall sample</dt>
-            <dd>{count.format(evidence.sample)}</dd>
-          </div>
-          <div>
-            <dt>Respondents used for this result</dt>
-            <dd>
-              {evidence.usefulSample === null
-                ? 'Not disclosed'
-                : count.format(evidence.usefulSample)}
-            </dd>
-          </div>
-        </dl>
-        <p lang="fr" class="en-note">
-          {evidence.population} {evidence.method}
-        </p>
-        {evidence.question && (
-          <p class="en-note">
-            <strong>Original question</strong>{' '}
-            <span lang="fr">{evidence.question.wording}</span>
+  {poll.series.map(({ label, evidence }) => {
+    const copy = englishPollText(evidence);
+    return (
+      <details>
+        <summary>
+          {poll.series.length === 2 ? label + ' · ' : ''}Method and original
+          sources
+        </summary>
+        <div class="en-stack">
+          <p class="en-note" lang="fr">
+            {evidence.title}
           </p>
-        )}
-        <ul class="en-sources" role="list">
-          <li>
-            <a href={evidence.notice.url}>
-              Official notice, page {evidence.notice.page}
-            </a>
-          </li>
-          {evidence.result.url !== evidence.notice.url && (
+          <dl>
+            <div>
+              <dt>Fieldwork</dt>
+              <dd>{fieldwork(evidence)}</dd>
+            </div>
+            <div>
+              <dt>Publication date</dt>
+              <dd>
+                {evidence.published
+                  ? englishDate(evidence.published)
+                  : 'Date not recorded'}
+              </dd>
+            </div>
+            <div>
+              <dt>Overall sample</dt>
+              <dd>{count.format(evidence.sample)}</dd>
+            </div>
+            <div>
+              <dt>Respondents used for this result</dt>
+              <dd>
+                {evidence.usefulSample === null
+                  ? 'Not disclosed'
+                  : count.format(evidence.usefulSample)}
+              </dd>
+            </div>
+          </dl>
+          <p lang={copy.population.language} class="en-note">
+            {copy.population.text}
+          </p>
+          <p lang={copy.method.language} class="en-note">
+            {copy.method.text}
+          </p>
+          {evidence.margin && (
+            <p class="en-note">
+              Reported margin of error: {evidence.margin.min} to{' '}
+              {evidence.margin.max} percentage points at{' '}
+              {evidence.margin.confidence}% confidence. The range is for the
+              survey.
+            </p>
+          )}
+          {copy.question && evidence.question && (
+            <div>
+              <p class="en-note">
+                <strong>
+                  {copy.question.language === 'en'
+                    ? 'Question (English translation)'
+                    : 'Original question'}
+                </strong>{' '}
+                <span lang={copy.question.language}>{copy.question.text}</span>
+              </p>
+              {copy.question.language === 'en' && (
+                <details>
+                  <summary>Original wording</summary>
+                  <p lang="fr" class="en-note">
+                    {evidence.question.wording}
+                  </p>
+                </details>
+              )}
+            </div>
+          )}
+          <ul class="en-sources" role="list">
             <li>
-              <a href={evidence.result.url}>
-                Published results, page {evidence.result.page}
+              <a href={evidence.notice.url}>
+                Official notice, page {evidence.notice.page}
               </a>
             </li>
-          )}
-          {evidence.firstPublication && (
+            {evidence.result.url !== evidence.notice.url && (
+              <li>
+                <a href={evidence.result.url}>
+                  Published results, page {evidence.result.page}
+                </a>
+              </li>
+            )}
+            {evidence.firstPublication && (
+              <li>
+                <a href={evidence.firstPublication.url}>
+                  First publication · {evidence.firstPublication.media}
+                </a>
+              </li>
+            )}
             <li>
-              <a href={evidence.firstPublication.url}>
-                First publication · {evidence.firstPublication.media}
+              <a href={evidence.url} hreflang="fr">
+                Full poll record (French)
               </a>
             </li>
-          )}
-          <li>
-            <a href={evidence.url} hreflang="fr">
-              Full poll record (French)
-            </a>
-          </li>
-        </ul>
-      </div>
-    </details>
-  ))}
+          </ul>
+        </div>
+      </details>
+    );
+  })}
 </div>
 
 <style>

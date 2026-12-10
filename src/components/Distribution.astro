@@ -3,8 +3,10 @@ interface Props {
   title: string;
   note: string;
   parts: { label: string; count: number }[];
+  language?: 'fr' | 'en';
 }
-const { title, note, parts } = Astro.props;
+const { title, note, parts, language = 'fr' } = Astro.props;
+const locale = language === 'en' ? 'en-GB' : 'fr-FR';
 const total = parts.reduce((sum, part) => sum + part.count, 0);
 let x = 0;
 ---
@@ -30,7 +32,7 @@ let x = 0;
   <ul>
     {parts.map(({ label, count }) => (
       <li>
-        <b>{count.toLocaleString('fr-FR')}</b>
+        <b>{count.toLocaleString(locale)}</b>
         <span>{label}</span>
       </li>
     ))}

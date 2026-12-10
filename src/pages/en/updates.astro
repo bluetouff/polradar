@@ -1,0 +1,195 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import history from '../../data/daily-updates.json';
+import {
+  dailyHistorySchema,
+  latestCollections,
+} from '../../lib/daily-updates.mjs';
+import { documentaryHealth } from '../../lib/documentary-health';
+import { englishDate } from '../../lib/english';
+import { meta } from '../../lib/data';
+import '../../styles/english.css';
+
+const runs = dailyHistorySchema.parse(history);
+const latest = latestCollections(runs);
+const states = {
+  'tentative-en-retard': 'Collection attempt overdue',
+  'succes-en-retard': 'Successful collection overdue',
+  'dans-la-tolerance': 'Within the collection window',
+  'a-jour': 'Collection up to date at build time',
+} as const;
+const types = {
+  sondages: {
+    label: 'Polling notices',
+    href: '/en/polls/',
+    icon: 'sondages',
+    date: 'Most recent fieldwork end',
+  },
+  economie: {
+    label: 'Eurostat series',
+    href: '/en/economy/',
+    icon: 'markets',
+    date: 'Latest Eurostat release',
+  },
+  arcom: {
+    label: 'Arcom airtime',
+    href: '/temps-de-parole/',
+    icon: 'microphone',
+    date: 'Latest month covered',
+  },
+  polymarket: {
+    label: 'Polymarket',
+    href: '/marches-predictifs/',
+    icon: 'markets',
+    date: 'Latest contract update',
+  },
+  kalshi: {
+    label: 'Kalshi',
+    href: '/marches-predictifs/',
+    icon: 'markets',
+    date: 'Latest contract update',
+  },
+  veille: {
+    label: 'Campaign documents',
+    href: '/en/sources/',
+    icon: 'source',
+    date: 'Document date',
+  },
+} as const;
+const runTime = new Intl.DateTimeFormat('en-GB', {
+  dateStyle: 'medium',
+  timeStyle: 'short',
+  timeZone: 'Europe/Paris',
+});
+const month = new Intl.DateTimeFormat('en-GB', {
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+function dateLabel(value: string) {
+  if (value.includes('T')) return runTime.format(new Date(value));
+  if (value.length === 7)
+    return month.format(new Date(value + '-01T12:00:00Z'));
+  return englishDate(value);
+}
+const status = (row: (typeof latest)[number]['row']) =>
+  row.status === 'unavailable'
+    ? 'Unavailable'
+    : row.status === 'partial'
+      ? 'Partial check'
+      : row.changes.length
+        ? 'Updated'
+        : row.review.length
+          ? 'Review pending'
+          : 'No change';
+---
+
+<Base
+  language="en"
+  title="Data collection updates"
+  description="See the last attempt and last successful collection for each Polradar data source, along with the date of the underlying data."
+  mainClass="en-shell"
+  lastModified={runs[0]?.at}
+>
+  <header class="page-title feature-title">
+    <div>
+      <h1>Data collection updates</h1>
+      <p>
+        Corpus through{' '}
+        <time datetime={meta.corpusUpdated}>
+          {englishDate(meta.corpusUpdated)}
+        </time>
+        .
+      </p>
+    </div>
+    <a href="/api/qualite-documentaire.json">Collection status (JSON)</a>
+  </header>
+  <p>
+    Collection times are shown in Paris time. The last successful check and the
+    date of the underlying data measure different things.
+  </p>
+  <div class="en-columns section-space">
+    {latest.map(({ row, attempted, succeeded }) => {
+      const type = types[row.id as keyof typeof types];
+      const freshness = documentaryHealth.collections.find(
+        ({ id }) => id === row.id,
+      )?.freshness;
+      return (
+        <article class="en-panel en-stack">
+          <h2>
+            <Icon name={type.icon} />{' '}
+            <a
+              href={type.href}
+              hreflang={type.href.startsWith('/en/') ? 'en' : 'fr'}
+            >
+              {type.label}
+            </a>
+          </h2>
+          <p class="en-chips">
+            <span class="en-chip">{status(row)}</span>
+          </p>
+          <dl class="en-update-clock">
+            <div>
+              <dt>Last attempt</dt>
+              <dd>
+                <time datetime={attempted}>{dateLabel(attempted)}</time>
+              </dd>
+            </div>
+            <div>
+              <dt>Last successful check</dt>
+              <dd>
+                {succeeded ? (
+                  <time datetime={succeeded}>{dateLabel(succeeded)}</time>
+                ) : (
+                  'No successful check recorded'
+                )}
+              </dd>
+            </div>
+            <div>
+              <dt>{type.date}</dt>
+              <dd>
+                {row.dataDate ? (
+                  <time datetime={row.dataDate}>{dateLabel(row.dataDate)}</time>
+                ) : (
+                  'Date not recorded'
+                )}
+              </dd>
+            </div>
+          </dl>
+          {freshness && (
+            <p class="en-note">
+              {states[freshness.state as keyof typeof states]}
+            </p>
+          )}
+          {row.incidents.length > 0 && (
+            <p class="en-note">
+              {row.incidents.length} collection issues reported in the run.
+            </p>
+          )}
+        </article>
+      );
+    })}
+  </div>
+  <p>
+    <a href={meta.repository + '/actions/workflows/watch.yml'}>
+      Collection run history on GitHub
+    </a>{' '}
+    · <a href="/en/coverage/">Corpus coverage</a>
+  </p>
+</Base>
+
+<style>
+  .en-update-clock {
+    margin: 0;
+    display: grid;
+    gap: 0.45rem;
+  }
+  .en-update-clock dt {
+    color: var(--en-muted);
+  }
+  .en-update-clock dd {
+    margin: 0;
+    font-weight: 600;
+  }
+</style>
