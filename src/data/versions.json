@@ -352716,5 +352716,452 @@
       "edition": "Trajectoire, calendrier du processus constituant",
       "checked": "2026-12-09"
     }
+  },
+  {
+    "id": "philippe-bfmtv-referendums-lois-cadres-v1",
+    "measureId": "philippe-bfmtv-referendums-lois-cadres",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-10",
+    "recordedAt": "2026-12-10T17:01:10+01:00",
+    "summary": "Première fiche documentée par le passage horodaté de l’entretien.",
+    "snapshot": {
+      "title": "Organiser des référendums sur des lois-cadres",
+      "description": "Édouard Philippe propose de soumettre un cadre législatif à un référendum. Le Parlement resterait chargé de préciser ce cadre. Il cite l’école en exemple, sans arrêter le sujet d’un premier vote.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "philippe-bfmtv-20261209-601s",
+          "locator": "10:01–11:07 · Le candidat propose de faire approuver un cadre législatif que le Parlement compléterait ensuite."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Face à Face sur BFMTV et RMC · 9 décembre 2026",
+      "checked": "2026-12-10"
+    }
+  },
+  {
+    "id": "philippe-bfmtv-votations-article-11-bis-v1",
+    "measureId": "philippe-bfmtv-votations-article-11-bis",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-10",
+    "recordedAt": "2026-12-10T17:01:10+01:00",
+    "summary": "Première fiche documentée par le passage horodaté de l’entretien.",
+    "snapshot": {
+      "title": "Créer un article 11 bis pour des votations annuelles",
+      "description": "Édouard Philippe propose un nouvel article constitutionnel pour consulter les Français sur des questions d’orientation. Ces votations porteraient sur des choix de politique publique plutôt que sur l’approbation d’un projet de loi. Le candidat ne précise ni l’autorité qui fixerait les questions ni la portée juridique du résultat.",
+      "beneficiaries": null,
+      "timing": "Des consultations chaque année.",
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "philippe-bfmtv-20261209-671s",
+          "locator": "11:11–12:30 · Il propose des consultations annuelles sur des questions d’orientation qui ne seraient pas des projets de loi.",
+          "fields": ["timing"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Face à Face sur BFMTV et RMC · 9 décembre 2026",
+      "checked": "2026-12-10"
+    }
+  },
+  {
+    "id": "roussel-rmc-aide-achat-voiture-electrique-produite-en-france-v1",
+    "measureId": "roussel-rmc-aide-achat-voiture-electrique-produite-en-france",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-10",
+    "recordedAt": "2026-12-10T17:01:10+01:00",
+    "summary": "Première fiche documentée par le passage horodaté de l’entretien.",
+    "snapshot": {
+      "title": "Aider jusqu’à 10 000 € l’achat d’une voiture électrique produite en France",
+      "description": "Fabien Roussel propose de relever jusqu’à 10 000 euros l’aide de l’État à l’achat d’une voiture électrique produite en France. Il conditionne l’aide au lieu de production du véhicule. L’entretien ne détaille ni les autres conditions d’accès ni le financement de la hausse.",
+      "beneficiaries": "Acheteurs de voitures électriques produites en France.",
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [
+        {
+          "label": "Plafond de l’aide à l’achat annoncé",
+          "value": 10000,
+          "unit": "€",
+          "period": "ponctuel",
+          "basis": "non-applicable",
+          "condition": "Voiture électrique produite en France.",
+          "sourceId": "rmc-roussel-20261207-496s"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "rmc-roussel-20261207-496s",
+          "locator": "8:16–9:11 · Il propose une aide de l’État allant jusqu’à 10 000 euros pour l’achat de voitures électriques produites en France.",
+          "fields": ["beneficiaries"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Face à Face sur RMC et BFMTV · 7 décembre 2026",
+      "checked": "2026-12-10"
+    }
+  },
+  {
+    "id": "philippe-retraites-2-v5",
+    "measureId": "philippe-retraites-2",
+    "number": 5,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-10",
+    "recordedAt": "2026-12-10T17:01:10+01:00",
+    "summary": "Source vidéo ajoutée sur la capitalisation et l’exception à l’allongement du travail.",
+    "snapshot": {
+      "title": "Retraites : capitalisation collective et maintien de départs anticipés",
+      "description": "Édouard Philippe propose une capitalisation collective pour les salariés. Il veut conserver les départs anticipés pour les carrières longues et les âges qu’il indique pour le handicap (55 ans), l’incapacité permanente (60 ans) et l’invalidité (62 ans). Le programme estime qu’un Français sur trois pourra partir avant 65 ans.",
+      "beneficiaries": "Salariés pour la capitalisation ; situations de santé et carrières longues pour les départs anticipés.",
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "philippe-pension",
+          "locator": "Questions sur les départs anticipés, le handicap et la capitalisation collective.",
+          "fragment": ":~:text=un%20Fran%C3%A7ais%20sur%20trois%20pourra%20partir%20avant%2065%20ans"
+        },
+        {
+          "sourceId": "philippe-bfmtv-20261209-166s",
+          "locator": "2:46–3:10 · Le candidat associe l’équilibre de la répartition à l’allongement du travail et à la création d’un volet de capitalisation. Il évoque une exception à l’allongement pour un tiers des salariés."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Campagne présidentielle 2027",
+      "checked": "2026-12-10"
+    }
+  },
+  {
+    "id": "philippe-education-2-v4",
+    "measureId": "philippe-education-2",
+    "number": 4,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-10",
+    "recordedAt": "2026-12-10T17:01:10+01:00",
+    "summary": "Entretien du 9 décembre ajouté sur l’autonomie des établissements.",
+    "snapshot": {
+      "title": "Accroître l’autonomie des établissements",
+      "description": "Accroître l’autonomie des établissements.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "philippe-index",
+          "locator": "Dossier initial : Revaloriser les enseignants"
+        },
+        {
+          "sourceId": "philippe-ecole",
+          "locator": "Propositions phares, point 2",
+          "fragment": ":~:text=Cr%C3%A9er%20un%20nouveau%20statut%20d%E2%80%99%C3%A9cole%20publique%20autonome%20%3A%20chaque%20%C3%A9tablissement%20volontaire"
+        },
+        {
+          "sourceId": "philippe-bfmtv-20261209-619s",
+          "locator": "10:19–10:49 · Le candidat souhaite que des décisions concernant les élèves soient prises au niveau de leur établissement."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Campagne présidentielle 2027",
+      "checked": "2026-12-10"
+    }
+  },
+  {
+    "id": "philippe-referendum-cadre-articles-11-et-89-v2",
+    "measureId": "philippe-referendum-cadre-articles-11-et-89",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-10",
+    "recordedAt": "2026-12-10T17:01:10+01:00",
+    "summary": "Ajout du passage où le candidat distingue le recours aux articles 11 et 89.",
+    "snapshot": {
+      "title": "Utiliser le référendum dans le cadre des articles 11 et 89",
+      "description": "Édouard Philippe veut pouvoir proposer des référendums dans les conditions prévues par les articles 11 et 89 de la Constitution. Sur l’immigration, il n’envisage cette voie que pour un texte qui entre dans le champ de l’article 11.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "philippe-bfmtv-referendum-30-aout-2026",
+          "locator": "Entretien à Tourcoing, de 10 min 31 s à 11 min 16 s, sur le recours au référendum."
+        },
+        {
+          "sourceId": "philippe-bfmtv-20261209-575s",
+          "locator": "9:35–9:55 · Le candidat distingue le référendum de l’article 11 et la révision de la Constitution par l’article 89."
+        }
+      ],
+      "scope": "orientation",
+      "edition": "Entretien BFMTV du 30 août 2026",
+      "checked": "2026-12-10"
+    }
+  },
+  {
+    "id": "philippe-nov28-laisser-chaque-universite-definir-ses-propres-regles-de-selection-v2",
+    "measureId": "philippe-nov28-laisser-chaque-universite-definir-ses-propres-regles-de-selection",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-10",
+    "recordedAt": "2026-12-10T17:01:10+01:00",
+    "summary": "Entretien du 9 décembre ajouté sur la sélection et les prérequis.",
+    "snapshot": {
+      "title": "Laisser chaque université définir ses propres règles de sélection",
+      "description": "Édouard Philippe défend la sélection à l’entrée de l’université et propose que chaque université décide de ses critères. Il associe cette liberté aux fermetures de formations aux résultats insuffisants et à la revalorisation des filières scientifiques. Le 9 décembre, il défend davantage de sélection à l’entrée et des prérequis plus clairs pour certaines formations.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "philippe-ecole",
+          "locator": "Que propose Édouard Philippe pour l’orientation des élèves ?"
+        },
+        {
+          "sourceId": "philippe-bfmtv-20261209-758s",
+          "locator": "12:38–13:25 · Le candidat souhaite davantage de sélection à l’entrée de l’université et des prérequis plus clairs pour certaines formations."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Édouard Philippe : école",
+      "checked": "2026-12-10"
+    }
+  },
+  {
+    "id": "tondelier-climat-sortie-nucleaire-v2",
+    "measureId": "tondelier-climat-sortie-nucleaire",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-10",
+    "recordedAt": "2026-12-10T17:01:10+01:00",
+    "summary": "Marine Tondelier confirme en entretien son opposition à la construction de nouveaux réacteurs.",
+    "snapshot": {
+      "title": "Arrêter les nouveaux programmes EPR2 et SMR",
+      "description": "Préparer des fermetures progressives sur une vingtaine d’années et étudier la prolongation de certains réacteurs existants sous condition de sûreté.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "ecologistes-projet-2027-pdf",
+          "locator": "Chapitre 1, point 7, p. 17 du PDF"
+        },
+        {
+          "sourceId": "lci-tondelier-20261209-1315s",
+          "locator": "21:55–22:55 · Interrogée sur les nouveaux réacteurs, elle répond qu’elle en annulerait la création et met en avant les délais de construction."
+        }
+      ],
+      "scope": "parti",
+      "edition": "Projet 2027 des Écologistes",
+      "checked": "2026-12-10"
+    }
+  },
+  {
+    "id": "ecologistes-programme-deux-tranches-fiscalite-successions-v2",
+    "measureId": "ecologistes-programme-deux-tranches-fiscalite-successions",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-10",
+    "recordedAt": "2026-12-10T17:01:10+01:00",
+    "summary": "Ajout de l’explication de Marine Tondelier et de son estimation orale des recettes.",
+    "snapshot": {
+      "title": "Ajouter deux tranches dans un barème progressif unique des successions",
+      "description": "Le programme prévoit deux nouveaux seuils à 4 et 13 millions d’euros. Il veut supprimer l’abattement propre à l’assurance-vie et plafonner à 50 % l’abattement Dutreil au-delà de 50 millions d’euros. Sur LCI le 9 décembre, Marine Tondelier prend pour repère les héritages de plus de 4 millions d’euros et estime les recettes de cette mesure à 15 milliards d’euros par an.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "ecologistes-projet-2027-pdf",
+          "locator": "Chapitre 17, mesure 2, PDF page 66.",
+          "fragment": "page=66"
+        },
+        {
+          "sourceId": "lci-tondelier-20261209-463s",
+          "locator": "7:43–7:57 · Elle prend pour repère les héritages supérieurs à 4 millions d’euros et avance une recette de 15 milliards d’euros par an."
+        }
+      ],
+      "scope": "parti",
+      "edition": "Pour une prospérité écologique · Programme des Écologistes, juillet 2026",
+      "checked": "2026-12-10",
+      "partyAuthor": "Les Écologistes"
+    }
+  },
+  {
+    "id": "roussel-novembre-tva-energie-55-v2",
+    "measureId": "roussel-novembre-tva-energie-55",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-10",
+    "recordedAt": "2026-12-10T17:01:10+01:00",
+    "summary": "Entretien du 7 décembre ajouté sur le taux demandé pour le gaz et l’électricité.",
+    "snapshot": {
+      "title": "Ramener la TVA à 5,5 % sur l’essence, le gaz et l’électricité",
+      "description": "Fabien Roussel demande un taux de TVA de 5,5 % sur l’essence, le gaz et l’électricité. Il soutient aussi l’adoption, dans le budget 2027, du taux réduit sur l’abonnement et la consommation d’électricité.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "roussel-pcf-20261103-novembre-tva-energie-55",
+          "locator": "21 min 02 à 21 min 55, taux demandé pour les trois énergies, et distinction avec l’amendement consacré aux seules factures électriques."
+        },
+        {
+          "sourceId": "rmc-roussel-20261207-284s",
+          "locator": "4:44–5:00 · Il demande un taux de 5,5 % pour le gaz et l’électricité. Pour l’essence, il demande dans ce passage une baisse des taxes sans préciser ce taux."
+        }
+      ],
+      "scope": "orientation",
+      "edition": "Conférence de presse de Fabien Roussel du 3 novembre · Ramener la TVA à 5,5 % sur l’essence, le gaz et l’électricité",
+      "checked": "2026-12-10"
+    }
+  },
+  {
+    "id": "roussel-sortir-marche-europeen-electricite-v2",
+    "measureId": "roussel-sortir-marche-europeen-electricite",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-10",
+    "recordedAt": "2026-12-10T17:01:10+01:00",
+    "summary": "Le candidat confirme en entretien la sortie du marché et la poursuite de la coopération avec les pays frontaliers.",
+    "snapshot": {
+      "title": "Sortir du marché européen de l’électricité en gardant les interconnexions",
+      "description": "Le Conseil national du PCF propose de quitter le marché européen de l’électricité tout en poursuivant l’interconnexion des réseaux.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "pcf-pacte-avenir-france",
+          "locator": "Objectif 10 · Union européenne",
+          "fragment": ":~:text=sortir%20du%20march%C3%A9%20europ%C3%A9en%20de%20l%E2%80%99%C3%A9lectricit%C3%A9"
+        },
+        {
+          "sourceId": "rmc-roussel-20261207-351s",
+          "locator": "5:51–6:10 · Il propose de sortir du marché européen de l’énergie tout en gardant la coopération avec les pays voisins, dont les réseaux électriques sont interconnectés."
+        }
+      ],
+      "scope": "parti",
+      "partyAuthor": "Parti communiste français",
+      "edition": "Un pacte national pour l’avenir de la France",
+      "checked": "2026-12-10"
+    }
+  },
+  {
+    "id": "melenchon-renforcer-conseil-deontologie-medias-v2",
+    "measureId": "melenchon-renforcer-conseil-deontologie-medias",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-10",
+    "recordedAt": "2026-12-10T17:01:10+01:00",
+    "summary": "Ajout du passage du grand oral où le candidat défend un recours devant un conseil de déontologie.",
+    "snapshot": {
+      "title": "Donner un rôle de contre-pouvoir citoyen au conseil de déontologie des médias",
+      "description": "Le programme propose de transformer le conseil créé en 2019. Le passage ne détaille ni sa composition ni ses pouvoirs futurs.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lfi-democracy",
+          "locator": "« La Révolution citoyenne dans les médias » · proposition 4",
+          "fragment": ":~:text=Transformer%20le%20Conseil%20de%20d%C3%A9ontologie"
+        },
+        {
+          "sourceId": "melenchon-grand-oral-presse-20261207-302s",
+          "locator": "5:02–5:35 · Il défend un conseil de déontologie qui permettrait d’exercer un recours."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "L’Avenir en commun : le pouvoir au peuple",
+      "checked": "2026-12-10"
+    }
+  },
+  {
+    "id": "melenchon-refonder-aides-presse-diversite-v2",
+    "measureId": "melenchon-refonder-aides-presse-diversite",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-10",
+    "recordedAt": "2026-12-10T17:01:10+01:00",
+    "summary": "Ajout de l’intervention sur la répartition des aides à la presse et le pluralisme.",
+    "snapshot": {
+      "title": "Réformer les aides publiques à la presse pour soutenir la diversité des médias",
+      "description": "Le programme cite les nouveaux médias, les radios associatives et la presse locale indépendante parmi les bénéficiaires à mieux prendre en compte.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lfi-democracy",
+          "locator": "« La Révolution citoyenne dans les médias » · proposition 8",
+          "fragment": ":~:text=Refonder%20le%20syst%C3%A8me%20des%20aides"
+        },
+        {
+          "sourceId": "melenchon-grand-oral-presse-20261207-637s",
+          "locator": "10:37–11:08 · Il veut revoir la répartition des aides à la presse pour favoriser la pluralité des points de vue, au-delà de l’ancienneté des titres."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "L’Avenir en commun : le pouvoir au peuple",
+      "checked": "2026-12-10"
+    }
+  },
+  {
+    "id": "melenchon-livre-encadrer-concentration-medias-presse-reseaux-v2",
+    "measureId": "melenchon-livre-encadrer-concentration-medias-presse-reseaux",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-10",
+    "recordedAt": "2026-12-10T17:01:10+01:00",
+    "summary": "Ajout du grand oral où le candidat défend une réduction de la concentration et évoque des reprises en coopérative.",
+    "snapshot": {
+      "title": "Élargir les règles de concentration des médias et séparer diffusion et production",
+      "description": "Le programme prévoit des limites communes quels que soient les supports, y compris les plateformes en ligne. Il veut limiter les acquisitions entre secteurs de l’information ou d’autres industries culturelles et empêcher un groupe de posséder à la fois des infrastructures de diffusion et les contenus.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "lfi-democracy",
+          "locator": "La Révolution citoyenne dans les médias · Passage sur règles anti-concentration.",
+          "fragment": ":~:text=r%C3%A8gles%20anti%2Dconcentration"
+        },
+        {
+          "sourceId": "melenchon-grand-oral-presse-20261207-542s",
+          "locator": "9:02–9:55 · Il réitère sa volonté de mettre fin à la concentration de groupes médiatiques et évoque la reprise en coopérative en l’absence de repreneurs."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "L’Avenir en commun · programme de la Nouvelle France",
+      "checked": "2026-12-10"
+    }
   }
 ]
