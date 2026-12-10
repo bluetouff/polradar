@@ -8,7 +8,7 @@ test.describe('English documentary publications', () => {
     request,
   }) => {
     await page.goto('/en/');
-    const briefs = page.getByRole('link', { name: /^Campaign briefs/ });
+    const briefs = page.getByRole('link', { name: 'All briefs' });
     await briefs.focus();
     await page.keyboard.press('Enter');
     await expect(

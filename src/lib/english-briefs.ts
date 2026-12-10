@@ -25,6 +25,51 @@ export function englishBriefSummary(article: CampaignBrief['article']) {
   };
 }
 
+export async function englishHomeBriefs(briefs: CampaignBrief[]) {
+  const translations = new Map(
+    (await getCollection('englishBriefs', ({ data }) => !!data.home)).map(
+      (copy) => [copy.id, copy.data.home],
+    ),
+  );
+  return briefs.flatMap(({ article, entry, event }) => {
+    const summary = englishBriefSummary(article);
+    if (!summary) return [];
+    const original = entry?.data.accueil;
+    const translated = translations.get(article.id);
+    const home =
+      original && translated?.from === digest(JSON.stringify(original))
+        ? {
+            rubrique: translated.section,
+            titre: translated.title,
+            description: translated.description,
+            annonces: original.annonces.map(({ auteur, sourceId }, index) => {
+              const copy = translated.announcements[index];
+              return {
+                auteur,
+                sourceId,
+                chiffre: copy.figure,
+                horizon: copy.period,
+                perimetre: copy.scope,
+                precision: copy.detail,
+                libelleSource: copy.sourceLabel,
+              };
+            }),
+          }
+        : undefined;
+    return [
+      {
+        id: article.id,
+        title: summary.title,
+        description: summary.description,
+        published: article.data.published,
+        href: summary.url,
+        event,
+        home,
+      },
+    ];
+  });
+}
+
 export async function englishBriefs() {
   const [briefs, translated] = await Promise.all([
     campaignBriefs(),

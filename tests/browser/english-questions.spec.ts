@@ -11,8 +11,11 @@ test.describe('English issue dossiers', () => {
     request,
   }) => {
     await page.goto('/en/');
+    const explore = page.locator('header details > summary');
+    await explore.focus();
+    await explore.press('Enter');
     const issues = page
-      .getByRole('navigation', { name: 'Main navigation' })
+      .getByRole('navigation', { name: 'Sections and tools' })
       .getByRole('link', { name: 'Issues' });
     await issues.focus();
     await expect(issues).toBeFocused();
@@ -26,19 +29,27 @@ test.describe('English issue dossiers', () => {
       page.getByRole('heading', { level: 1, name: title }),
     ).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-    await expect(page.getByRole('link', { name: 'Issues' })).toHaveAttribute(
-      'aria-current',
-      'location',
-    );
+    await page.locator('header details > summary').click();
+    await expect(
+      page
+        .getByRole('navigation', { name: 'Sections and tools' })
+        .getByRole('link', { name: 'Issues' }),
+    ).toHaveAttribute('aria-current', 'location');
+    await page.locator('header details > summary').click();
     await page.evaluate(() => document.fonts.ready.then(() => undefined));
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(320);
 
     const profiles = page.getByRole('region', { name: 'Documented positions' });
-    const first = profiles.locator('details > summary').first();
+    const first = profiles
+      .locator('.en-question-profiles > details > summary')
+      .first();
     await first.focus();
-    await page.keyboard.press('Enter');
+    await expect(first).toBeFocused();
+    await first.press('Enter');
+    await expect(first.locator('..')).not.toHaveAttribute('open', '');
+    await first.press('Enter');
     const record = profiles
       .getByRole('link', { name: 'Cited version (French)' })
       .first();

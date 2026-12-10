@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import { candidates, themes } from '../lib/data';
+import { englishTopics } from '../lib/english';
 
 interface Props {
   id: string;
@@ -9,6 +10,7 @@ interface Props {
   inline?: boolean;
   privacyNotice?: 'full' | 'compact';
   titles?: string[];
+  language?: 'fr' | 'en';
 }
 const {
   id,
@@ -17,18 +19,38 @@ const {
   inline = false,
   privacyNotice = 'full',
   titles = [],
+  language = 'fr',
 } = Astro.props;
+const en = language === 'en';
+const copy = en
+  ? {
+      example: 'E.g. pension reform',
+      suggestions: 'Search suggestions',
+      search: 'Find documents',
+      shortSearch: 'Search',
+      answer: 'Get a sourced answer',
+      notice: 'Both actions send your question to Polradar.',
+    }
+  : {
+      example: 'Ex. âge légal de départ',
+      suggestions: 'Suggestions de recherche',
+      search: 'Rechercher des documents',
+      shortSearch: 'Rechercher',
+      answer: 'Obtenir une réponse sourcée',
+      notice:
+        'La recherche dans le catalogue reste dans votre navigateur. Demander une réponse sourcée envoie le texte de la question au serveur de Polradar.',
+    };
 const compactPrivacyNotice = privacyNotice === 'compact';
 const suggestions = [
   ...new Set([
     ...candidates.map(({ name }) => name),
     ...candidates.map(({ party }) => party),
-    ...themes.map(({ label }) => label),
+    ...(en ? englishTopics : themes).map(({ label }) => label),
     ...titles,
   ]),
 ]
   .filter(Boolean)
-  .sort((a, b) => a.localeCompare(b, 'fr'));
+  .sort((a, b) => a.localeCompare(b, language));
 ---
 
 <div
@@ -43,7 +65,7 @@ const suggestions = [
     type="search"
     name="q"
     maxlength="200"
-    placeholder="Ex. âge légal de départ"
+    placeholder={copy.example}
     autocomplete="off"
     aria-describedby={compactPrivacyNotice ? undefined : `${id}-privacy`}
     required={required}
@@ -53,23 +75,19 @@ const suggestions = [
       <option value={suggestion} />
     ))}
   </datalist>
-  <ul
-    class="query-suggestions"
-    aria-label="Suggestions de recherche"
-    hidden
-  ></ul>
+  <ul class="query-suggestions" aria-label={copy.suggestions} hidden></ul>
   <div class="query-actions">
     <button
       class="button primary"
       type="submit"
       data-search-intent="documents"
-      aria-label={inline ? 'Rechercher des documents' : undefined}
+      aria-label={inline ? copy.search : undefined}
     >
       <Icon name="search" />
-      <span class="query-full-label">Rechercher des documents</span>
+      <span class="query-full-label">{copy.search}</span>
       {inline && (
         <span class="query-short-label" aria-hidden="true">
-          Rechercher
+          {copy.shortSearch}
         </span>
       )}
     </button>
@@ -83,7 +101,7 @@ const suggestions = [
       }
     >
       <span class:list={{ 'query-answer-text': compactPrivacyNotice }}>
-        <span id={`${id}-answer-label`}>Obtenir une réponse sourcée</span>
+        <span id={`${id}-answer-label`}>{copy.answer}</span>
         {compactPrivacyNotice && (
           <span id={`${id}-answer-privacy`} class="query-answer-privacy">
             Envoie la question au serveur de Polradar
@@ -95,8 +113,7 @@ const suggestions = [
   </div>
   {!compactPrivacyNotice && (
     <p id={`${id}-privacy`} class="query-privacy">
-      La recherche dans le catalogue reste dans votre navigateur. Demander une
-      réponse sourcée envoie le texte de la question au serveur de Polradar.
+      {copy.notice}
     </p>
   )}
 </div>

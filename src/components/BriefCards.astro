@@ -1,21 +1,40 @@
 ---
 import type { CampaignBrief } from '../lib/briefs';
 import { formatDate } from '../lib/data';
+import { englishDate } from '../lib/english';
 import Icon from './Icon.astro';
 interface Props {
-  items: CampaignBrief[];
+  items: {
+    article: {
+      data: { title: string; description: string; published: string };
+    };
+    event: Pick<CampaignBrief['event'], 'category'>;
+    href: string;
+  }[];
+  language?: 'fr' | 'en';
   lead?: boolean;
   list?: boolean;
 }
-const { items, lead = false, list = false } = Astro.props;
-const labels: Record<string, string> = {
-  candidature: 'Candidatures',
-  programme: 'Programmes',
-  meeting: 'Réunions publiques',
-  calendrier: 'Calendrier',
-  justice: 'Justice',
-  sondage: 'Sondages',
-};
+const { items, lead = false, list = false, language = 'fr' } = Astro.props;
+const en = language === 'en';
+const date = en ? englishDate : formatDate;
+const labels: Record<string, string> = en
+  ? {
+      candidature: 'Candidacies',
+      programme: 'Policy proposals',
+      meeting: 'Campaign events',
+      calendrier: 'Calendar',
+      justice: 'Justice',
+      sondage: 'Polling',
+    }
+  : {
+      candidature: 'Candidatures',
+      programme: 'Programmes',
+      meeting: 'Réunions publiques',
+      calendrier: 'Calendrier',
+      justice: 'Justice',
+      sondage: 'Sondages',
+    };
 const icons: Record<string, string> = {
   candidature: 'people',
   programme: 'mesures',
@@ -43,9 +62,11 @@ const icons: Record<string, string> = {
           </span>
           <time
             datetime={article.data.published}
-            aria-label={'Publié le ' + formatDate(article.data.published)}
+            aria-label={
+              (en ? 'Published ' : 'Publié le ') + date(article.data.published)
+            }
           >
-            {formatDate(article.data.published)}
+            {date(article.data.published)}
           </time>
         </span>
         <strong>{article.data.title}</strong>

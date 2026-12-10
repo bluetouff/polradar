@@ -125,6 +125,25 @@ export const collections = {
     schema: z.strictObject({
       from: z.string().regex(/^[a-f0-9]{64}$/),
       alt: z.string().trim().min(1).max(250),
+      home: z
+        .strictObject({
+          from: z.string().regex(/^[a-f0-9]{64}$/),
+          section: z.string().trim().min(1).max(40),
+          title: z.string().trim().min(1).max(110),
+          description: z.string().trim().min(1).max(180),
+          announcements: z
+            .array(
+              z.strictObject({
+                figure: z.string().trim().min(1).max(40),
+                period: z.string().trim().min(1).max(40),
+                scope: z.string().trim().min(1).max(180),
+                detail: z.string().trim().min(1).max(180).optional(),
+                sourceLabel: z.string().trim().min(1).max(80),
+              }),
+            )
+            .length(2),
+        })
+        .optional(),
       milestones: z
         .array(
           z.strictObject({
@@ -135,6 +154,14 @@ export const collections = {
         .min(2)
         .max(5)
         .optional(),
+    }),
+  }),
+  englishArticles: defineCollection({
+    loader: glob({ pattern: '**/*.md', base: './src/content/articles-en' }),
+    schema: z.strictObject({
+      from: z.string().regex(/^[a-f0-9]{64}$/),
+      title: z.string().trim().min(1),
+      description: z.string().trim().min(1),
     }),
   }),
   articles: defineCollection({

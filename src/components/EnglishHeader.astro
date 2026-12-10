@@ -1,12 +1,38 @@
 ---
 import BrandLogo from './BrandLogo.astro';
+import Icon from './Icon.astro';
 import { englishNavigation } from '../lib/english-routes';
+import '../styles/site-navigation.css';
 
 interface Props {
   frenchPath: string;
 }
 const { frenchPath } = Astro.props;
 const path = Astro.url.pathname;
+const mobile = [
+  { href: '/en/radar/', label: 'Radar', icon: 'sondages' },
+  { href: '/en/search/', label: 'Search', icon: 'search' },
+  { href: '/en/compare/', label: 'Compare', icon: 'exchange' },
+  { href: '/en/briefs/', label: 'Briefs', icon: 'historique' },
+] as const;
+const entries = [
+  ...mobile.map((item) => ({ ...item, visibility: 'mobile-only' })),
+  ...englishNavigation.map((item) => ({
+    ...item,
+    icon: item.href === '/en/radar/' ? 'sondages' : undefined,
+    visibility: 'desktop-only',
+  })),
+];
+
+function current(href: string) {
+  if (path === href) return 'page';
+  if (
+    path.startsWith(href) ||
+    (href === '/en/issues/' && path.startsWith('/en/questions/'))
+  )
+    return 'location';
+  return undefined;
+}
 ---
 
 <header class="publication-header english-header">
@@ -20,27 +46,63 @@ const path = Astro.url.pathname;
         <span class="election-year">2027</span>
       </p>
     </div>
-    <a class="language-switch" href={frenchPath} lang="fr" hreflang="fr">
-      <span class="language-long">Français</span>
-      <span class="language-short" aria-hidden="true">
-        FR
-      </span>
-    </a>
+    <div class="masthead-actions">
+      <details class="site-directory">
+        <summary>
+          <span class="directory-trigger-icon" aria-hidden="true">
+            <Icon name="layers" />
+          </span>
+          <span>Explore</span>
+          <span class="directory-trigger-chevron" aria-hidden="true">
+            <Icon name="chevron" />
+          </span>
+        </summary>
+        <nav aria-label="Sections and tools">
+          <ul class="en-directory-links" role="list">
+            {englishNavigation.map(({ href, label }) => (
+              <li>
+                <a href={href} aria-current={current(href)}>
+                  {label}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a
+                href="/en/election-calendar/"
+                aria-current={current('/en/election-calendar/')}
+              >
+                Election calendar
+              </a>
+            </li>
+            <li>
+              <a href="/en/method/" aria-current={current('/en/method/')}>
+                Editorial method
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </details>
+      <a class="language-switch" href={frenchPath} lang="fr" hreflang="fr">
+        <span class="language-long">Français</span>
+        <span class="language-short" aria-hidden="true">
+          FR
+        </span>
+      </a>
+    </div>
   </div>
-  <nav aria-label="Main navigation" class="english-navigation">
-    {englishNavigation.map(({ href, label }) => (
+  <nav aria-label="Main navigation" class="site-navigation english-navigation">
+    {entries.map(({ href, label, icon, visibility }) => (
       <a
         href={href}
-        aria-current={
-          path === href
-            ? 'page'
-            : path.startsWith(href) ||
-                (href === '/en/issues/' && path.startsWith('/en/questions/'))
-              ? 'location'
-              : undefined
-        }
+        class:list={[visibility, href === '/en/radar/' && 'navigation-radar']}
+        aria-current={current(href)}
       >
-        {label}
+        {icon && (
+          <span class="navigation-icon" aria-hidden="true">
+            <Icon name={icon} />
+          </span>
+        )}
+        <span>{label}</span>
       </a>
     ))}
   </nav>
@@ -50,6 +112,10 @@ const path = Astro.url.pathname;
   .english-header .masthead {
     flex-direction: row;
     gap: 0.6rem;
+  }
+  .english-header .masthead-actions {
+    flex-wrap: nowrap;
+    gap: 0.35rem;
   }
   .language-switch {
     display: inline-grid;
@@ -71,40 +137,23 @@ const path = Astro.url.pathname;
   .language-short {
     display: none;
   }
-  .english-navigation {
+  .site-directory .en-directory-links {
     display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    max-width: 1440px;
-    margin-inline: auto;
-    border-top: 1px solid #52717b;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    gap: 0.25rem;
   }
-  .english-navigation a {
-    display: grid;
-    place-items: center;
-    min-height: 44px;
-    padding: 0.3rem 0.16rem;
-    color: #e8f4f4;
-    font-size: clamp(0.78rem, 1.4vw, 0.96rem);
-    font-weight: 600;
-    text-decoration: none;
-    border-block-end: 2px solid transparent;
-  }
-  .english-navigation a:hover,
-  .english-navigation a[aria-current] {
-    color: white;
-    background: #b0dbdc18;
-    border-block-end-color: #b0dbdc;
-  }
-  @media (max-width: 540px) {
+  @media screen and (width > 760px) {
     .english-navigation {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(10, minmax(0, 1fr));
     }
+  }
+  @media (max-width: 760px) {
     .english-header .rail-brand {
       gap: 0.6rem;
       flex-wrap: nowrap;
     }
     .english-header .rail-brand > p {
-      padding-inline-start: 0.55rem;
+      display: none;
     }
     .language-switch {
       padding-inline: 0.35rem;
