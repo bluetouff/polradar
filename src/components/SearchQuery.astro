@@ -7,7 +7,7 @@ interface Props {
   label: string;
   required?: boolean;
   inline?: boolean;
-  showPrivacyNotice?: boolean;
+  privacyNotice?: 'full' | 'compact';
   titles?: string[];
 }
 const {
@@ -15,9 +15,10 @@ const {
   label,
   required,
   inline = false,
-  showPrivacyNotice = true,
+  privacyNotice = 'full',
   titles = [],
 } = Astro.props;
+const compactPrivacyNotice = privacyNotice === 'compact';
 const suggestions = [
   ...new Set([
     ...candidates.map(({ name }) => name),
@@ -44,7 +45,7 @@ const suggestions = [
     maxlength="200"
     placeholder="Ex. âge légal de départ"
     autocomplete="off"
-    aria-describedby={showPrivacyNotice ? `${id}-privacy` : undefined}
+    aria-describedby={compactPrivacyNotice ? undefined : `${id}-privacy`}
     required={required}
   />
   <datalist id={`${id}-suggestions`}>
@@ -72,12 +73,27 @@ const suggestions = [
         </span>
       )}
     </button>
-    <button class="button" type="submit" data-search-intent="answer">
-      Obtenir une réponse sourcée
+    <button
+      class="button"
+      type="submit"
+      data-search-intent="answer"
+      aria-labelledby={compactPrivacyNotice ? `${id}-answer-label` : undefined}
+      aria-describedby={
+        compactPrivacyNotice ? `${id}-answer-privacy` : undefined
+      }
+    >
+      <span class:list={{ 'query-answer-text': compactPrivacyNotice }}>
+        <span id={`${id}-answer-label`}>Obtenir une réponse sourcée</span>
+        {compactPrivacyNotice && (
+          <span id={`${id}-answer-privacy`} class="query-answer-privacy">
+            Envoie la question au serveur de Polradar
+          </span>
+        )}
+      </span>
       {inline && <Icon name="external" />}
     </button>
   </div>
-  {showPrivacyNotice && (
+  {!compactPrivacyNotice && (
     <p id={`${id}-privacy`} class="query-privacy">
       La recherche dans le catalogue reste dans votre navigateur. Demander une
       réponse sourcée envoie le texte de la question au serveur de Polradar.
@@ -181,6 +197,16 @@ const suggestions = [
     flex: none;
     inline-size: 1rem;
     block-size: 1rem;
+  }
+  .query-answer-text {
+    min-inline-size: 0;
+    text-align: start;
+  }
+  .query-answer-privacy {
+    display: block;
+    color: var(--search-privacy-ink, var(--muted));
+    font-size: 0.76rem;
+    font-weight: 400;
   }
   .search-query-control .query-privacy {
     margin: 0.5rem 0 0;
