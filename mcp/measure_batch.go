@@ -20,7 +20,7 @@ func (c *snapshot) measureBatch(a measureArgs) (any, bool, error) {
 			return nil, false, errFilter
 		}
 		seen[id] = true
-		fiche, empty, err := c.detail(measureArgs{ID: id})
+		fiche, empty, err := c.detail(measureArgs{ID: id, Language: a.Language})
 		if err != nil {
 			return nil, false, err
 		}

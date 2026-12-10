@@ -37,6 +37,11 @@ type englishItemPresentation struct {
 	URL     string `json:"url,omitempty"`
 }
 
+type englishMeasurePresentation struct {
+	Language string `json:"language"`
+	englishItemPresentation
+}
+
 type englishLawPresentation struct {
 	englishItemPresentation
 	OriginalTitle   string `json:"originalTitle"`
