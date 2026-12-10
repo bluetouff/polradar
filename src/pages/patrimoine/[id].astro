@@ -22,6 +22,9 @@ export function getStaticPaths() {
 }
 const { person } = Astro.props;
 const candidate = candidates.find(({ id }) => id === person.id);
+const melenchon = person.id === 'melenchon';
+const lead =
+  'Comparez les actifs, les dettes et le patrimoine net déclarés par Jean-Luc Mélenchon en 2017 et en 2022, à partir des formulaires publiés par la HATVP.';
 const sourceKinds = {
   officielle: 'Publication officielle',
   'archive-hatvp': 'Archive de la publication HATVP',
@@ -30,8 +33,16 @@ const sourceKinds = {
 ---
 
 <Base
-  title={`Patrimoine déclaré de ${person.name}`}
-  description={`Déclarations et évolution du patrimoine de ${person.name}, avec les pièces originales et les dates de référence.`}
+  title={
+    melenchon
+      ? 'Patrimoine de Jean-Luc Mélenchon : déclarations 2017 et 2022'
+      : `Patrimoine déclaré de ${person.name}`
+  }
+  description={
+    melenchon
+      ? lead
+      : `Déclarations et évolution du patrimoine de ${person.name}, avec les pièces originales et les dates de référence.`
+  }
   section="/patrimoine/"
 >
   <div class="patrimoine-page">
@@ -43,6 +54,7 @@ const sourceKinds = {
       <Icon name="source" />
       <div>
         <h1>Patrimoine déclaré de {person.name}</h1>
+        {melenchon && <p>{lead}</p>}
         <p>
           {person.declarations.length}{' '}
           {person.declarations.length === 1

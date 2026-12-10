@@ -1,6 +1,6 @@
 ---
-title: 'David Lisnard annonce un meeting le 13 décembre à Eurexpo'
-description: 'Nouvelle Énergie donne rendez-vous à 15 h à Chassieu, dans la métropole lyonnaise.'
+title: 'Meeting de David Lisnard près de Lyon le 13 décembre à Eurexpo'
+description: 'Nouvelle Énergie annonce un meeting de David Lisnard le dimanche 13 décembre 2026 à 15 h à Eurexpo, à Chassieu. Entrée gratuite sur inscription.'
 event: 'lisnard-eurexpo-decembre'
 published: '2026-11-26'
 ---

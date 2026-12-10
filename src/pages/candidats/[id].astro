@@ -92,11 +92,23 @@ const candidateQuestions = questions.filter(
       ({ candidate: person }) => person.id === candidate.id,
     ),
 );
+const durif = candidate.id === 'durif';
+const lead = durif
+  ? 'Sylvain Durif a déclaré sa candidature à la présidentielle de 2027. Le 15 septembre 2026, son site ELVITA a publié les premiers axes du programme « Zéro Défaut » et indiqué que le texte complet était en cours de rédaction.'
+  : candidate.note;
 ---
 
 <Base
-  title={candidate.name}
-  description={`${candidate.party} : engagements documentés, textes consultés et sources pour la présidentielle 2027.`}
+  title={
+    durif
+      ? 'Sylvain Durif : candidature et programme Zéro Défaut'
+      : candidate.name
+  }
+  description={
+    durif
+      ? lead
+      : `${candidate.party} : engagements documentés, textes consultés et sources pour la présidentielle 2027.`
+  }
   section="/candidats/"
 >
   <nav class="breadcrumbs profile-breadcrumbs" aria-label="Fil d’Ariane">
@@ -150,7 +162,14 @@ const candidateQuestions = questions.filter(
         </p>
       </div>
       <div class="profile-intro">
-        <p class="candidate-summary">{candidate.note}</p>
+        <p class="candidate-summary">{lead}</p>
+        {candidate.id === 'lisnard' && (
+          <p>
+            <a href="/questions/aide-ukraine/#candidat-lisnard">
+              La position de David Lisnard sur l’aide à l’Ukraine
+            </a>
+          </p>
+        )}
         <div class="feature-actions">
           <a
             class="button primary"

@@ -11,6 +11,7 @@ export const englishNavigation = [
 const pairs = [
   { fr: '/', en: '/en/' },
   { fr: '/candidats/', en: '/en/candidates/' },
+  { fr: '/reperes/', en: '/en/election-calendar/' },
   { fr: '/questions/', en: '/en/issues/' },
   { fr: '/breves/', en: '/en/briefs/' },
   { fr: '/recherche/', en: '/en/search/' },
