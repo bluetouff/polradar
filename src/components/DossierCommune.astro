@@ -20,8 +20,15 @@ interface Props {
   mode: Indicator;
   crosswalk?: boolean;
   sruSummary?: boolean;
+  language?: 'fr' | 'en';
 }
-const { mode, crosswalk = false, sruSummary = false } = Astro.props;
+const {
+  mode,
+  crosswalk = false,
+  sruSummary = false,
+  language = 'fr',
+} = Astro.props;
+const t = (fr: string, en: string) => (language === 'en' ? en : fr);
 const housing = mode === 'sru';
 const dossier = !housing || sruSummary;
 const ExportPanel = sruSummary ? 'details' : 'div';
@@ -29,7 +36,7 @@ const ChartPanel = sruSummary ? 'div' : 'figure';
 const ExportCaption = sruSummary ? 'p' : 'figcaption';
 const initial = sruRows['75056'];
 const initialApl = aplRows['75056'];
-const sample = sruPicture('Paris', '75056', initial);
+const sample = sruPicture('Paris', '75056', initial, language);
 const sampleUrl = sruImageUrl(sample.svg);
 ---
 
@@ -42,26 +49,28 @@ const sampleUrl = sruImageUrl(sample.svg);
   data-values={housing ? sruUrl : aplUrl}
   data-cross-apl={crosswalk ? aplUrl : undefined}
   data-sru-summary={sruSummary ? '' : undefined}
-  aria-label="Données communales"
+  aria-label={t('Données communales', 'Municipal data')}
 >
   <form role="search" hidden data-form>
-    <label for="territory-query">Nom de commune ou code Insee</label>
+    <label for="territory-query">
+      {t('Nom de commune ou code Insee', 'Municipality name or Insee code')}
+    </label>
     <div class="territory-input">
       <input
         id="territory-query"
         type="search"
         maxlength="80"
         autocomplete="off"
-        placeholder="Ex. Paris"
+        placeholder={t('Ex. Paris', 'For example, Paris')}
         aria-controls="territory-matches"
       />
       <button class="button" type="submit">
-        Rechercher
+        {t('Rechercher', 'Search')}
       </button>
     </div>
     <ul
       id="territory-matches"
-      aria-label="Communes correspondantes"
+      aria-label={t('Communes correspondantes', 'Matching municipalities')}
       hidden
     ></ul>
   </form>
@@ -83,7 +92,7 @@ const sampleUrl = sruImageUrl(sample.svg);
             hidden
             data-share-commune
           >
-            <Icon name="share" /> Copier le lien
+            <Icon name="share" /> {t('Copier le lien', 'Copy link')}
           </button>
         )}
       </div>
@@ -95,7 +104,9 @@ const sampleUrl = sruImageUrl(sample.svg);
             data-share-status
           ></p>
           <div class="territory-share-field" hidden data-share-fallback>
-            <label for="territory-share-url">Lien de la commune</label>
+            <label for="territory-share-url">
+              {t('Lien de la commune', 'Link to this municipality')}
+            </label>
             <input id="territory-share-url" type="url" readonly />
           </div>
         </>
@@ -108,7 +119,7 @@ const sampleUrl = sruImageUrl(sample.svg);
         {sruSummary && <SruResult row={initial} />}
         {housing ? (
           <dl class="terrain-details" data-facts>
-            {sruFacts(initial, !sruSummary).map(([name, val]) => (
+            {sruFacts(initial, !sruSummary, language).map(([name, val]) => (
               <div>
                 <dt>{name}</dt>
                 <dd>{val}</dd>
@@ -130,7 +141,10 @@ const sampleUrl = sruImageUrl(sample.svg);
               data-apl-unavailable
               hidden={initialApl !== undefined}
             >
-              Aucune observation DREES pour ce code.
+              {t(
+                'Aucune observation DREES pour ce code.',
+                'DREES has no observation for this code.',
+              )}
             </p>
           </>
         )}
@@ -138,7 +152,9 @@ const sampleUrl = sruImageUrl(sample.svg);
     </div>
     {housing && (
       <ExportPanel data-local-figure>
-        {sruSummary && <summary>Exporter le graphique</summary>}
+        {sruSummary && (
+          <summary>{t('Exporter le graphique', 'Export the chart')}</summary>
+        )}
         <ChartPanel>
           <img
             data-chart
@@ -149,36 +165,43 @@ const sampleUrl = sruImageUrl(sample.svg);
           />
           <ExportCaption>
             <a href={sampleUrl} data-download download="polradar-sru-75056.svg">
-              Télécharger le SVG
+              {t('Télécharger le SVG', 'Download the SVG')}
             </a>
           </ExportCaption>
         </ChartPanel>
         <details>
-          <summary>Intégrer ce graphique</summary>
+          <summary>{t('Intégrer ce graphique', 'Embed this chart')}</summary>
           <p class="terrain-note">
-            L’image figée est incluse dans ce code. Son affichage ne déclenche
-            aucune requête vers Polradar.
+            {t(
+              'L’image figée est incluse dans ce code. Son affichage ne déclenche aucune requête vers Polradar.',
+              'The code contains a static copy of the image, so it displays without loading anything from Polradar.',
+            )}
           </p>
-          <label for="territory-embed">HTML à copier</label>
+          <label for="territory-embed">
+            {t('HTML à copier', 'HTML to copy')}
+          </label>
           <textarea
             id="territory-embed"
             readonly
             rows="3"
             spellcheck="false"
-          >{sruEmbedCode('Paris','75056',initial)}</textarea>
+          >{sruEmbedCode('Paris','75056',initial,language)}</textarea>
           <button class="button small" data-copy type="button" hidden>
-            Copier le code
+            {t('Copier le code', 'Copy code')}
           </button>
         </details>
       </ExportPanel>
     )}
-    {crosswalk && <TerritoryContext />}
+    {crosswalk && <TerritoryContext language={language} />}
   </div>
   <noscript>
     <p>
-      Paris est affiché en exemple.{' '}
+      {t('Paris est affiché en exemple.', 'Paris is shown as an example.')}{' '}
       <a href={housing ? sruFile : aplFile}>
-        Consulter toutes les communes dans le fichier officiel ↗
+        {t(
+          'Consulter toutes les communes dans le fichier officiel ↗',
+          'Browse all municipalities in the official file ↗',
+        )}
       </a>
     </p>
   </noscript>

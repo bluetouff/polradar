@@ -1,0 +1,292 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import VisualFilters from './VisualFilters.astro';
+import SourceLinks from './SourceLinks.astro';
+import { candidates, candidateById, formatDate, sourceById } from '../lib/data';
+import { englishDate } from '../lib/english';
+import { airtime } from '../lib/visual-data';
+import {
+  airtimeLabels,
+  airtimeView,
+  formatDuration,
+} from '../lib/airtime-view.mjs';
+import '../styles/visuals.css';
+
+const { language = 'fr' } = Astro.props as { language?: 'fr' | 'en' };
+const english = language === 'en';
+const labels = airtimeLabels[language];
+const t = (fr: string, en: string) => (english ? en : fr);
+const duration = (value: number | null) => formatDuration(value, language);
+const monthFormat = new Intl.DateTimeFormat(t('fr-FR', 'en-GB'), {
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'Europe/Paris',
+});
+const monthLabel = (value: string) =>
+  monthFormat.format(new Date(value + '-01T12:00:00Z'));
+const title = t('Temps de parole', 'Political airtime');
+const brief = t(
+  '/breves/arcom-calendrier-temps-de-parole/',
+  '/en/briefs/arcom-calendrier-temps-de-parole/',
+);
+const radar = t('/radar/#medias-et-sondages', '/en/radar/');
+const candidatePath = (id: string) =>
+  t('/candidats/', '/en/candidates/') + id + '/';
+---
+
+<Base
+  language={language}
+  title={title}
+  description={t(
+    'Temps de parole politique par télévision et radio. Relevés mensuels de l’Arcom, durées publiées et détail par personnalité.',
+    'Political airtime on radio and television, with Arcom’s monthly records and the published durations for each person.',
+  )}
+>
+  <header class="page-title feature-title">
+    <span class="feature-emblem">
+      <Icon name="microphone" />
+    </span>
+    <div>
+      <h1>{title}</h1>
+      <p>
+        {t('Dernier mois intégré', 'Latest month in the dataset')} ·{' '}
+        <strong>{monthLabel(airtime.months[0].month)}</strong>.{' '}
+        {t(
+          'Relevés de parole politique hors période électorale.',
+          'Political airtime recorded outside election periods.',
+        )}
+      </p>
+    </div>
+  </header>
+  <p>
+    <a href={radar}>
+      {t(
+        'Temps de parole et période des sondages dans Le Radar',
+        'Polling Radar',
+      )}
+    </a>
+  </p>
+  <VisualFilters
+    language={language}
+    label={t('Mois, médias, personnalité', 'Month, media and public figure')}
+  >
+    <form id="airtime-filters" class="visual-filters" hidden>
+      <label>
+        {t('Mois', 'Month')}
+        <select id="airtime-month">
+          {airtime.months.map((row) => (
+            <option value={row.month}>{monthLabel(row.month)}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        {t('Médias', 'Media')}
+        <select id="airtime-kind">
+          <option value="television">{t('Télévision', 'Television')}</option>
+          <option value="radio">Radio</option>
+          <option value="">
+            {t('Télévision et radio', 'Television and radio')}
+          </option>
+        </select>
+      </label>
+      <label>
+        {t('Personnalité', 'Public figure')}
+        <select id="airtime-candidate">
+          <option value="">{t('Vue d’ensemble', 'Overview')}</option>
+          {candidates.map((person) => (
+            <option value={person.id}>{person.name}</option>
+          ))}
+        </select>
+      </label>
+      <button type="reset" class="button light">
+        {t('Réinitialiser', 'Reset')}
+      </button>
+    </form>
+  </VisualFilters>
+  <p class="visual-status" id="airtime-status" role="status" aria-live="polite">
+    {airtime.months.length}{' '}
+    {t('relevés mensuels disponibles.', 'monthly records available.')}
+  </p>
+  <p class="visual-caption">
+    {t(
+      'Chaque bande représente 100 % des durées publiées pour ce média et ce mois. Gris : toutes les autres personnalités. Les tirets du fichier source signifient « non publié », jamais zéro.',
+      'Each bar shows all the published airtime for that outlet in that month. Grey represents all other public figures. A dash in the source file means the duration was unpublished.',
+    )}
+  </p>
+  <div id="airtime-legend" class="airtime-legend" hidden></div>
+
+  {airtime.months.map((month, index) => {
+    const view = airtimeView(airtime, month.month, '');
+    return (
+      <section class="airtime-month" data-airtime-month={month.month}>
+        <details open={index === 0} class="airtime-month-detail">
+          <summary>
+            <h2>{monthLabel(month.month)}</h2>
+            <span>{labels.outlets(month.services.length)}</span>
+          </summary>
+          <div class="airtime-legend airtime-static-legend">
+            {view.leaders.map((id, index) => (
+              <span>
+                <i class={`tone-${index}`} aria-hidden="true"></i>
+                {candidateById(id).name}
+              </span>
+            ))}
+            <span>
+              <i class="airtime-other" aria-hidden="true"></i>
+              {labels.others}
+            </span>
+          </div>
+          <div class="airtime-board">
+            {view.rows.map((row) => (
+              <article
+                class="airtime-row"
+                data-service={row.name}
+                data-kind={row.kind}
+              >
+                <div class="airtime-service">
+                  <h3>{row.name}</h3>
+                  <span>
+                    {row.kind === 'radio'
+                      ? 'Radio'
+                      : t('Télévision', 'Television')}
+                  </span>
+                </div>
+                <div class="airtime-chart">
+                  <svg
+                    viewBox="0 0 100 12"
+                    preserveAspectRatio="none"
+                    role="img"
+                    aria-label={labels.chart(
+                      row.name,
+                      duration(row.totalSeconds),
+                    )}
+                  >
+                    <rect
+                      class="airtime-track"
+                      width="100"
+                      height="12"
+                      rx="1"
+                    />
+                    {Array.from({ length: 5 }, (_, i) => {
+                      const part = row.segments[i];
+                      return (
+                        <rect
+                          class={`airtime-segment tone-${i}`}
+                          data-segment={i}
+                          x={part?.x ?? 0}
+                          width={part?.width ?? 0}
+                          height="12"
+                        >
+                          <title>{part ? labels.reading(candidateById(part.id).name, duration(part.seconds)) : ''}</title>
+                        </rect>
+                      );
+                    })}
+                    <rect
+                      class="airtime-other"
+                      x={row.othersX}
+                      width={row.othersWidth}
+                      height="12"
+                    >
+                      <title>{labels.reading(labels.others, duration(row.others))}</title>
+                    </rect>
+                  </svg>
+                  <p class="airtime-focus"></p>
+                </div>
+                <div class="airtime-total">
+                  <strong>{duration(row.totalSeconds)}</strong>
+                  <span>{t('total publié', 'published total')}</span>
+                </div>
+                <details class="airtime-detail">
+                  <summary>
+                    {t('Durées par personnalité', 'Airtime by public figure')}
+                  </summary>
+                  <ul>
+                    {candidates.map((person) => {
+                      const observation = row.observations.find(
+                        (item) => item.candidate === person.id,
+                      );
+                      return (
+                        <li data-airtime-person={person.id}>
+                          <a href={candidatePath(person.id)}>{person.name}</a>
+                          <span>{duration(observation?.seconds ?? null)}</span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  <p class="visual-caption">
+                    {t(
+                      'Somme des cellules renseignées des journaux, magazines et autres programmes. Une durée publiée peut être partielle lorsque d’autres cellules portent un tiret.',
+                      'Totals add the reported durations for news bulletins, magazine programmes and other broadcasts. A total can be partial when some categories are unpublished.',
+                    )}
+                  </p>
+                </details>
+              </article>
+            ))}
+          </div>
+          <p class="visual-download">
+            <a href={month.sourceUrl} rel="noopener noreferrer" target="_blank">
+              <Icon name="download" />{' '}
+              {t('Fichier CSV original Arcom', 'Original Arcom CSV')} ·{' '}
+              {monthLabel(month.month)} ↗
+            </a>
+          </p>
+        </details>
+      </section>
+    );
+  })}
+  <details class="visual-method">
+    <summary>
+      {t('Lecture des relevés et méthode', 'Method and sources')}
+    </summary>
+    <p>
+      {t(
+        'Les fichiers de personnalités de l’Arcom sont regroupés par média, personne et type d’émission : JTF, MAG et PROG. Polradar additionne les durées renseignées de ces trois catégories. Il ne complète aucune case manquante.',
+        'Arcom groups the records by outlet, person and programme type. JTF covers news bulletins, MAG covers magazine programmes and PROG covers other broadcasts. Polradar adds the reported durations from these three groups and leaves unpublished cells empty.',
+      )}
+    </p>
+    <p>
+      {t(
+        'La vue d’ensemble colore les cinq candidats suivis ayant le plus de durée publiée dans la sélection. Toutes les autres personnes du fichier, suivies ou non par Polradar, restent dans le total gris. Choisir une personnalité l’isole dans les bandes ; son absence du fichier n’établit pas une absence d’intervention.',
+        'The overview highlights the five tracked candidates with the most published airtime in the selected records. Everyone else is included in the grey total. Selecting a public figure isolates their published airtime. A missing entry leaves their actual airtime unknown.',
+      )}
+    </p>
+    <p>
+      {t(
+        'Les relevés hors période électorale ne permettent pas de conclure au respect ou au non-respect des règles de l’élection présidentielle. Aucun seuil d’équité ou d’égalité n’est calculé ici.',
+        'These records cover non-election periods. They cannot establish compliance with presidential election rules. The register measures published airtime and applies no equity or equality thresholds.',
+      )}
+    </p>
+    {english ? (
+      <p>
+        <a href={sourceById('arcom-hors-elections').url}>
+          Arcom’s airtime data outside elections
+        </a>
+      </p>
+    ) : (
+      <SourceLinks ids={['arcom-hors-elections']} />
+    )}
+  </details>
+  <script src="../scripts/airtime.ts"></script>
+  <p class="visual-caption">
+    {t('Relevé consulté le', 'Records accessed')}{' '}
+    {(english ? englishDate : formatDate)(airtime.checked)}.
+    <a
+      href="https://www.arcom.fr/temps-parole/election/open-data/presidentielle/2027-23"
+      rel="noreferrer"
+    >
+      {t(
+        'Relevés officiels de la présidentielle 2027',
+        'Official airtime records for the 2027 election',
+      )}{' '}
+      ↗
+    </a>
+    {' · '}
+    <a href={brief}>
+      {t(
+        'Calendrier des règles pour la présidentielle de 2027',
+        'Timetable for the 2027 airtime rules',
+      )}
+    </a>
+  </p>
+</Base>

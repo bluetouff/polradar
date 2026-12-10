@@ -8,6 +8,7 @@ import { documents } from '../../../lib/documents';
 import { englishBriefs } from '../../../lib/english-briefs';
 import { englishQuestions } from '../../../lib/english-questions';
 import { measures, type Candidate } from '../../../lib/data';
+import { patrimoineProfiles } from '../../../lib/patrimoine.mjs';
 import { portraitFor } from '../../../lib/portraits';
 import {
   englishAffiliation,
@@ -48,6 +49,9 @@ const portrait = portraitFor(candidate.id);
 const status = englishSource(candidate.statusSource);
 const background = englishBackground(candidate);
 const frenchPath = '/candidats/' + candidate.id + '/';
+const hasAssetDeclarations = patrimoineProfiles.some(
+  ({ id }) => id === candidate.id,
+);
 const coverage = englishTopics
   .map((topic) => ({
     ...topic,
@@ -167,6 +171,11 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
     {programme.length > 0 && <a href="#programme-review">Programme review</a>}
     {briefs.length > 0 && <a href="#candidate-briefs">Campaign briefs</a>}
     <a href="#background">Background</a>
+    {hasAssetDeclarations && (
+      <a href={'/en/asset-declarations/' + candidate.id + '/'}>
+        Declared assets
+      </a>
+    )}
     {archives.length > 0 && <a href="#policy-archive">Archive</a>}
   </nav>
   <div class="candidate-reading-en">

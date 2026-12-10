@@ -1,5 +1,12 @@
 import snapshot from '../data/airtime.json';
-import { airtimeView, formatDuration } from '../lib/airtime-view.mjs';
+import {
+  airtimeLabels,
+  airtimeView,
+  formatDuration,
+} from '../lib/airtime-view.mjs';
+const language = document.documentElement.lang === 'en' ? 'en' : 'fr';
+const labels = airtimeLabels[language];
+const duration = (value: number | null) => formatDuration(value, language);
 const form = document.querySelector<HTMLFormElement>('#airtime-filters')!;
 const month = document.querySelector<HTMLSelectElement>('#airtime-month')!;
 const kind = document.querySelector<HTMLSelectElement>('#airtime-kind')!;
@@ -20,7 +27,7 @@ function render() {
     panel.querySelector<HTMLDetailsElement>('.airtime-month-detail')!.open =
       true;
     panel.querySelector('.airtime-month-detail > summary > span')!.textContent =
-      `${view.rows.length} médias`;
+      labels.outlets(view.rows.length);
     for (const node of panel.querySelectorAll<HTMLElement>('.airtime-row')) {
       const row = view.rows.find(
         (r: { name: string }) => r.name === node.dataset.service,
@@ -30,7 +37,7 @@ function render() {
       const svg = node.querySelector('svg')!;
       svg.setAttribute(
         'aria-label',
-        `${row.name} : répartition des durées publiées, total ${formatDuration(row.totalSeconds)}`,
+        labels.chart(row.name, duration(row.totalSeconds)),
       );
       for (const [i, rect] of [
         ...svg.querySelectorAll<SVGRectElement>('[data-segment]'),
@@ -39,17 +46,25 @@ function render() {
         rect.setAttribute('x', String(part?.x ?? 0));
         rect.setAttribute('width', String(part?.width ?? 0));
         rect.querySelector('title')!.textContent = part
-          ? `${names.get(part.id)} : ${formatDuration(part.seconds)}`
+          ? labels.reading(
+              names.get(part.id) || part.id,
+              duration(part.seconds),
+            )
           : '';
       }
       const other = svg.querySelector<SVGRectElement>('.airtime-other')!;
       other.setAttribute('x', String(row.othersX));
       other.setAttribute('width', String(row.othersWidth));
-      other.querySelector('title')!.textContent =
-        `Autres personnalités : ${formatDuration(row.others)}`;
+      other.querySelector('title')!.textContent = labels.reading(
+        labels.others,
+        duration(row.others),
+      );
       node.querySelector<HTMLElement>('.airtime-focus')!.textContent =
         candidate.value
-          ? `${names.get(candidate.value)} : ${formatDuration(row.segments[0]?.seconds ?? null)}`
+          ? labels.reading(
+              names.get(candidate.value) || candidate.value,
+              duration(row.segments[0]?.seconds ?? null),
+            )
           : '';
       for (const person of node.querySelectorAll<HTMLElement>(
         '[data-airtime-person]',
@@ -72,12 +87,12 @@ function render() {
     swatch = document.createElement('i');
   swatch.className = 'airtime-other';
   swatch.setAttribute('aria-hidden', 'true');
-  other.append(swatch, document.createTextNode('Autres personnalités'));
+  other.append(swatch, document.createTextNode(labels.others));
   legend.append(other);
   const published = view.rows.filter(
     (r: { totalSeconds: number | null }) => r.totalSeconds !== null,
   ).length;
-  status.textContent = `${month.selectedOptions[0].textContent} · ${view.rows.length} médias · ${published} avec des durées publiées${candidate.value ? ` · ${names.get(candidate.value)}` : ''}`;
+  status.textContent = `${month.selectedOptions[0].textContent} · ${labels.outlets(view.rows.length)} · ${labels.published(published)}${candidate.value ? ` · ${names.get(candidate.value)}` : ''}`;
   const params = new URLSearchParams();
   params.set('mois', month.value);
   params.set('media', kind.value);

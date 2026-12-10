@@ -1,0 +1,193 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import { sourceById } from '../lib/data';
+import accounts from '../data/comptes-presidentielle-2022.json';
+import '../styles/questions.css';
+
+const { language = 'fr' } = Astro.props as { language?: 'fr' | 'en' };
+const english = language === 'en';
+const copy = english
+  ? {
+      title: 'Campaign finance',
+      description:
+        'The 2027 publication timetable from the campaign finance commission and the public transparency authority. Final spending and reimbursement for the twelve candidates in 2022.',
+      lead: 'Election spending, public reimbursement and candidate disclosures.',
+      publications: '2027 presidential election publications',
+      accounts: '2027 campaign accounts',
+      calendar: [
+        [
+          '2 July 2027',
+          'Deadline for submitting accounts to the campaign finance commission (CNCCFP).',
+        ],
+        [
+          '2 August 2027',
+          'Deadline for publishing the accounts as filed in the Official Journal.',
+        ],
+        [
+          '2 February 2028',
+          'Announced deadline for publishing the commission’s decisions and the audited accounts.',
+        ],
+      ],
+      calendarLink: 'CNCCFP timetable',
+      assets: 'Assets and interests',
+      assetBody:
+        'Browse disclosures from past elections and changes over time where the amounts are comparable.',
+      assetLink: 'Browse asset declarations',
+      transparency: 'HATVP timetable for 2027',
+      promises: 'Cost of campaign proposals',
+      promisesBody:
+        'The programme budgets catalogue lists the amounts announced for implementing proposals.',
+      budgetLink: 'Programme budgets (French)',
+      archive: 'Final accounts for the 2022 election',
+      explanation:
+        'Campaign spending and public reimbursement as determined by the commission, in euros. The bars use one scale for the approved expenditure of all twelve candidates.',
+      approved: 'Approved expenditure',
+      approvedOf: 'Approved expenditure for ',
+      reported: 'As reported',
+      reimbursement: 'Reimbursement',
+      sources: 'Sources for the 2022 accounts',
+      sourceTable: 'Original CNCCFP table, p. 33',
+      download: 'Download the twelve accounts (CSV)',
+    }
+  : {
+      title: 'L’argent des campagnes',
+      description:
+        'Calendrier des publications de la CNCCFP et de la HATVP pour 2027. Comptes et remboursements des douze candidats en 2022.',
+      lead: 'Dépenses électorales, remboursement public et déclarations des candidats.',
+      publications: 'Publications de la présidentielle 2027',
+      accounts: 'Comptes de campagne 2027',
+      calendar: [
+        [
+          '2 juillet 2027',
+          'Dépôt des comptes auprès de la CNCCFP au plus tard.',
+        ],
+        [
+          '2 août 2027',
+          'Date limite de publication des comptes déposés au Journal officiel.',
+        ],
+        [
+          '2 février 2028',
+          'Date limite annoncée pour publier les décisions de la Commission et les comptes après contrôle.',
+        ],
+      ],
+      calendarLink: 'Calendrier de la CNCCFP',
+      assets: 'Patrimoine et intérêts',
+      assetBody:
+        'Consultez les déclarations retrouvées pour les élections passées et l’évolution du patrimoine quand les montants sont comparables.',
+      assetLink: 'Consulter le patrimoine déclaré',
+      transparency: 'Calendrier 2027 de la HATVP',
+      promises: 'Combien coûtent les promesses ?',
+      promisesBody:
+        'Les montants annoncés pour appliquer les programmes sont regroupés dans une rubrique dédiée.',
+      budgetLink: 'Budgets des programmes',
+      archive: 'Présidentielle 2022 · les comptes définitifs',
+      explanation:
+        'Dépenses de campagne et remboursement arrêté par la Commission, en euros. Les barres comparent les dépenses retenues, sur la même échelle pour les douze candidats.',
+      approved: 'Dépenses retenues',
+      approvedOf: 'Dépenses retenues pour ',
+      reported: 'Déclarées',
+      reimbursement: 'Remboursement',
+      sources: 'Sources des comptes 2022',
+      sourceTable: 'Tableau original de la CNCCFP, p. 33',
+      download: 'Télécharger les douze comptes (CSV)',
+    };
+const cnccfp = sourceById('cnccfp'),
+  hatvp = sourceById('hatvp-presidentielle-2027'),
+  archive = sourceById('cnccfp-comptes-presidentielle-2022');
+const euros = new Intl.NumberFormat(english ? 'en-GB' : 'fr-FR', {
+  style: 'currency',
+  currency: 'EUR',
+  maximumFractionDigits: 0,
+});
+const max = Math.max(...accounts.map((entry) => entry.depensesRetenues));
+---
+
+<Base
+  language={language}
+  title={copy.title}
+  section="/argent-des-campagnes/"
+  description={copy.description}
+>
+  <header class="q-intro">
+    <div>
+      <h1>{copy.title}</h1>
+      <p>{copy.lead}</p>
+    </div>
+    <Icon name="euro" />
+  </header>
+  <section class="q-answers" aria-label={copy.publications}>
+    <article class="q-answer">
+      <header>
+        <Icon name="clock" />
+        <h2>{copy.accounts}</h2>
+      </header>
+      <dl class="accounts-dates">
+        {copy.calendar.map(([date, description]) => (
+          <div>
+            <dt>{date}</dt>
+            <dd>{description}</dd>
+          </div>
+        ))}
+      </dl>
+      <a href={cnccfp.url}>{copy.calendarLink} ↗</a>
+    </article>
+    <article class="q-answer">
+      <header>
+        <Icon name="source" />
+        <h2>{copy.assets}</h2>
+      </header>
+      <p>{copy.assetBody}</p>
+      <p>
+        <a href={english ? '/en/asset-declarations/' : '/patrimoine/'}>
+          {copy.assetLink} ↗
+        </a>
+      </p>
+      <a href={hatvp.url}>{copy.transparency} ↗</a>
+      <section>
+        <h3>{copy.promises}</h3>
+        <p>{copy.promisesBody}</p>
+        <a href="/budget-programmes/" hreflang={english ? 'fr' : undefined}>
+          {copy.budgetLink} ↗
+        </a>
+      </section>
+    </article>
+  </section>
+  <section class="q-coverage">
+    <h2>{copy.archive}</h2>
+    <p>{copy.explanation}</p>
+    <div class="account-directory">
+      {accounts.map((entry) => (
+        <article>
+          <h3>{entry.candidat}</h3>
+          <strong>{euros.format(entry.depensesRetenues)}</strong>
+          <small>{copy.approved}</small>
+          <meter
+            value={entry.depensesRetenues}
+            max={max}
+            aria-label={copy.approvedOf + entry.candidat}
+          ></meter>
+          <dl>
+            <div>
+              <dt>{copy.reported}</dt>
+              <dd>{euros.format(entry.depensesDeclarees)}</dd>
+            </div>
+            <div>
+              <dt>{copy.reimbursement}</dt>
+              <dd>{euros.format(entry.remboursement)}</dd>
+            </div>
+          </dl>
+        </article>
+      ))}
+    </div>
+    <nav class="q-related" aria-label={copy.sources}>
+      <a href={archive.url + '#page=35'}>{copy.sourceTable} ↗</a>
+      <a
+        href="/api/comptes-presidentielle-2022-csv.txt"
+        download="comptes-presidentielle-2022.csv"
+      >
+        {copy.download}
+      </a>
+    </nav>
+  </section>
+</Base>

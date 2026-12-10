@@ -1,0 +1,389 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import { candidates } from '../lib/data';
+import {
+  datePatrimoine,
+  patrimoine,
+  patrimoineProfiles,
+} from '../lib/patrimoine.mjs';
+import { assetDirectory, assetText } from '../lib/asset-copy';
+import '../styles/patrimoine.css';
+
+const { language = 'fr' } = Astro.props as { language?: 'fr' | 'en' };
+const english = language === 'en';
+const t = (fr: string, en: string) => (english ? en : fr);
+const date = (value: string) => datePatrimoine(value, language);
+const recordPath = (id: string) => assetDirectory[language] + id + '/';
+const byPerson = new Map(
+  patrimoineProfiles.map((person) => [person.id, person]),
+);
+const names = new Map(patrimoine.people.map(({ id, name }) => [id, name]));
+const candidateIds = new Set(candidates.map(({ id }) => id));
+const profiles = [...patrimoineProfiles].sort(
+  (a, b) =>
+    Number(Boolean(b.series.length)) - Number(Boolean(a.series.length)) ||
+    a.name.localeCompare(b.name, language),
+);
+const coverage = patrimoine.elections.map((election) => {
+  const declarations = patrimoine.declarations.filter(
+    ({ election: year }) => year === election.year,
+  );
+  return {
+    ...election,
+    count: new Set(declarations.map(({ person }) => person)).size,
+    measured: new Set(
+      declarations
+        .filter(({ amounts }) => Object.keys(amounts).length > 0)
+        .map(({ person }) => person),
+    ).size,
+  };
+});
+---
+
+<Base
+  language={language}
+  title={t('Patrimoine déclaré des candidats', 'Candidate asset declarations')}
+  description={t(
+    'Consultez les déclarations de patrimoine des présidentielles de 2017 et 2022, les archives du Journal officiel, les évolutions par personne et les sources municipales.',
+    'Read the asset declarations for the 2017 and 2022 presidential elections, Official Journal archives, changes by person and municipal sources.',
+  )}
+  section="/patrimoine/"
+>
+  <div class="patrimoine-page">
+    <header class="patrimoine-heading">
+      <Icon name="source" />
+      <div>
+        <h1>{t('Patrimoine déclaré', 'Asset declarations')}</h1>
+        <p>
+          {t(
+            'Les déclarations de patrimoine électorales et de mandat, consultables par personne avec les pièces qui les documentent.',
+            'Asset declarations filed for elections and public office, indexed by person and linked to their source documents.',
+          )}
+        </p>
+        <nav
+          class="patrimoine-jumps"
+          aria-label={t('Dans cette rubrique', 'In this section')}
+        >
+          <a href="#personnes">
+            {t('Choisir une personne', 'Choose a person')}
+          </a>
+          <a href="#presidentielles">
+            {t(
+              'Présidentielles 2017 et 2022',
+              '2017 and 2022 presidential elections',
+            )}
+          </a>
+          <a href="#municipales">
+            {t('Municipales et législatives', 'Local and parliamentary office')}
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="patrimoine-section" aria-labelledby="personnes">
+      <h2 id="personnes">
+        {t('Les déclarations par personne', 'Declarations by person')}
+      </h2>
+      <ul class="patrimoine-directory">
+        {profiles.map(({ id, name, declarations, series }) => (
+          <li>
+            <a href={recordPath(id)}>
+              <span>
+                <strong>{name}</strong>
+                <small>
+                  {declarations.length}{' '}
+                  {declarations.length === 1
+                    ? t('déclaration', 'declaration')
+                    : t('déclarations', 'declarations')}
+                  {series.length > 0 &&
+                    t(' · évolution chiffrée', ' · changes over time')}
+                </small>
+              </span>
+              <Icon name={series.length > 0 ? 'sondages' : 'arrow'} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="patrimoine-section" aria-labelledby="presidentielles">
+      <h2 id="presidentielles">
+        {t(
+          'Présidentielles de 2017 et 2022',
+          '2017 and 2022 presidential elections',
+        )}
+      </h2>
+      <p>
+        {t(
+          'La Haute Autorité pour la transparence de la vie publique (HATVP) avait publié les déclarations des candidats le temps du scrutin. Les documents retrouvés sont reliés à leur publication, à une archive ou à une copie identifiée.',
+          'The High Authority for Transparency in Public Life (HATVP) published candidate declarations during each election period. The documents we located link back to a publication, an archive or an identified copy.',
+        )}
+      </p>
+      <div class="patrimoine-coverage">
+        {coverage.map(
+          ({ year, count, measured, candidates, listUrl, publicationUrl }) => (
+            <article>
+              <header>
+                <h3>{year}</h3>
+                <span>
+                  <strong>{count}</strong> / {candidates.length}
+                </span>
+              </header>
+              <meter
+                min="0"
+                max={candidates.length}
+                value={count}
+                aria-label={t(
+                  'Déclarations retrouvées en ' + year,
+                  'Declarations located for ' + year,
+                )}
+              ></meter>
+              <p>
+                {count}{' '}
+                {count === 1
+                  ? t('formulaire retrouvé', 'form located')
+                  : t('formulaires retrouvés', 'forms located')}
+                {t(', dont ', ', including ')}
+                {measured}{' '}
+                {t('avec des montants relevés.', 'with recorded amounts.')}
+              </p>
+              <details>
+                <summary>
+                  {t(
+                    'Voir les ' + candidates.length + ' candidats du scrutin',
+                    'See all ' +
+                      candidates.length +
+                      ' candidates in this election',
+                  )}
+                </summary>
+                <ul>
+                  {candidates.map((id) => {
+                    const record = byPerson
+                      .get(id)
+                      ?.declarations.find(({ election }) => election === year);
+                    return (
+                      <li>
+                        {record ? (
+                          <a href={recordPath(id) + '#' + record.id}>
+                            {names.get(id)}
+                          </a>
+                        ) : (
+                          <span>
+                            {names.get(id)} ·{' '}
+                            {t(
+                              'pièce à retrouver',
+                              'document yet to be located',
+                            )}
+                          </span>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </details>
+              <p class="patrimoine-source-links">
+                <a href={listUrl}>
+                  {t('Liste officielle', 'Official candidate list')} ↗
+                </a>
+                <a href={publicationUrl}>
+                  {t('Publication HATVP', 'HATVP publication')} ↗
+                </a>
+              </p>
+            </article>
+          ),
+        )}
+      </div>
+      <p class="patrimoine-note">
+        {t(
+          'Pour la présidentielle 2027, la HATVP prévoit une publication dans les semaines précédant le premier tour.',
+          'For the 2027 presidential election, the HATVP plans to publish the declarations in the weeks before the first round.',
+        )}{' '}
+        <a href="https://www.hatvp.fr/presse/presidentielle-2027-le-role-de-la-haute-autorite/">
+          {t('Calendrier de la HATVP', 'HATVP timetable')} ↗
+        </a>
+      </p>
+    </section>
+
+    <section class="patrimoine-section" aria-labelledby="municipales">
+      <h2 id="municipales">
+        {t(
+          'Municipales, législatives et européennes',
+          'Municipal, national and European office',
+        )}
+      </h2>
+      <div class="patrimoine-coverage">
+        <article>
+          <h3>{t('Mandats locaux', 'Local office')}</h3>
+          <p>
+            {t(
+              'Certains élus, dont les maires des communes de plus de 20 000 habitants, déposent une déclaration de patrimoine au titre de leur mandat. La HATVP indique que les déclarations patrimoniales des élus locaux restent confidentielles. Les déclarations d’intérêts relèvent de règles de publicité distinctes.',
+              'Some local officials, including mayors of municipalities with more than 20,000 inhabitants, file an asset declaration for their office. The HATVP says the asset declarations of local elected officials are confidential. Separate publication rules apply to declarations of interests.',
+            )}
+          </p>
+          <p class="patrimoine-source-links">
+            <a href="https://www.hatvp.fr/presse/elections-municipales-et-intercommunales-2026-vos-obligations-declaratives-aupres-de-la-haute-autorite/">
+              {t(
+                'Obligations aux municipales',
+                'Municipal disclosure obligations',
+              )}{' '}
+              ↗
+            </a>
+            <a href="https://www.hatvp.fr/espacedeclarant/patrimoine-interets-instruments-financiers/ressources-responsable-public/">
+              {t('Règles de publicité', 'Publication rules')} ↗
+            </a>
+          </p>
+        </article>
+        <article>
+          <h3>{t('Parlementaires', 'Members of parliament')}</h3>
+          <p>
+            {t(
+              'Les déclarations de patrimoine des parlementaires nationaux et des députés européens élus en France sont consultables en préfecture. Les fiches ci-dessous renseignent les dates et les modalités de consultation.',
+              'Asset declarations by members of France’s Parliament and MEPs elected in France can be consulted at a prefecture. The records below give dates and access arrangements.',
+            )}
+          </p>
+          <p class="patrimoine-source-links">
+            <a href="https://www.hatvp.fr/fiche-nominative/?declarant=attal-gabriel">
+              Gabriel Attal · {t('Assemblée nationale', 'National Assembly')} ↗
+            </a>
+            <a href="https://www.hatvp.fr/fiche-nominative/?declarant=glucksmann-raphael-16012">
+              Raphaël Glucksmann ·{' '}
+              {t('Parlement européen', 'European Parliament')} ↗
+            </a>
+          </p>
+        </article>
+      </div>
+      <h3>
+        {t(
+          'Mandats municipaux et déclarations d’intérêts',
+          'Municipal office and declarations of interests',
+        )}
+      </h3>
+      <p class="patrimoine-source-links">
+        <a href="https://www.data.gouv.fr/datasets/repertoire-national-des-elus-1?resource_id=2876a346-d50c-4911-934e-19ee07b0e503">
+          {t(
+            'Dates d’entrée en fonction · Répertoire national des élus',
+            'Dates of taking office · National register of elected officials',
+          )}{' '}
+          ↗
+        </a>
+      </p>
+      <ul class="patrimoine-municipal">
+        {patrimoine.municipal.map(
+          ({
+            id,
+            name,
+            office,
+            since,
+            election,
+            register,
+            publicationNote,
+            interests,
+          }) => {
+            const officeCopy = assetText('local', office, language);
+            const note =
+              publicationNote && assetText('local', publicationNote, language);
+            return (
+              <li id={`municipales-${id}`}>
+                {candidateIds.has(id) ? (
+                  <a href={t('/candidats/', '/en/candidates/') + id + '/'}>
+                    <strong>{name}</strong>
+                  </a>
+                ) : (
+                  <strong>{name}</strong>
+                )}
+                <span>
+                  <span lang={officeCopy.language}>{officeCopy.text}</span> ·{' '}
+                  {t('entrée en fonction le', 'took office on')}{' '}
+                  <time datetime={since}>{date(since)}</time>
+                </span>
+                <div class="patrimoine-source-links">
+                  <a href={election}>
+                    {t(
+                      'Source du mandat municipal',
+                      'Source for municipal office',
+                    )}{' '}
+                    ↗
+                  </a>
+                  {register && (
+                    <a href={register}>{t('Fiche HATVP', 'HATVP record')} ↗</a>
+                  )}
+                  {byPerson.has(id) && (
+                    <a href={recordPath(id)}>
+                      {t('Déclarations patrimoniales', 'Asset declarations')} ↗
+                    </a>
+                  )}
+                  {interests.map((interest) => {
+                    const label = assetText('local', interest.label, language);
+                    return (
+                      <a href={interest.url}>
+                        <span lang={label.language}>{label.text}</span> ·{' '}
+                        <time datetime={interest.date}>
+                          {date(interest.date)}
+                        </time>{' '}
+                        ↗
+                      </a>
+                    );
+                  })}
+                </div>
+                {note && <span lang={note.language}>{note.text}</span>}
+              </li>
+            );
+          },
+        )}
+      </ul>
+    </section>
+
+    <section class="patrimoine-section" aria-labelledby="methode">
+      <h2 id="methode">
+        {t('Comment lire les montants', 'How to read the amounts')}
+      </h2>
+      <p>
+        {t(
+          'Cette rubrique porte sur le patrimoine personnel déclaré. Les dépenses électorales et les remboursements sont présentés dans',
+          'This register covers declared personal assets. Election expenditure and reimbursements are listed in',
+        )}{' '}
+        <a href={t('/argent-des-campagnes/', '/en/campaign-finance/')}>
+          {t('L’argent des campagnes', 'Campaign finance')}
+        </a>
+        .
+      </p>
+      <ul>
+        <li>
+          {t(
+            'Les montants sont présentés en euros courants. Les montants publiés en francs sont convertis au taux légal de 6,55957 F pour 1 €. Une rubrique non chiffrée reste inconnue.',
+            'Amounts are shown in current euros. Amounts published in francs use the statutory rate of 6.55957 francs per euro. An entry without a declared amount is recorded as unknown.',
+          )}
+        </li>
+        <li>
+          {t(
+            'Le patrimoine net correspond à l’actif moins les dettes quand les deux totaux sont établis. Un montant calculé et un total repris d’un avis de la HATVP sont identifiés dans la fiche.',
+            'Net assets are assets less liabilities when both comparable totals are available. Each record identifies calculated amounts and figures taken from a HATVP opinion.',
+          )}
+        </li>
+        <li>
+          {t(
+            'Une courbe relie des observations comparables pour une même personne. Une série immobilière ou bancaire garde le libellé de la catégorie suivie.',
+            'Charts link comparable observations for the same person. Property and bank series retain the category they cover.',
+          )}
+        </li>
+      </ul>
+      <p class="patrimoine-source-links">
+        <a href="https://www.legifrance.gouv.fr/loda/id/LEGITEXT000005630725/">
+          {t(
+            'Décret et formulaire de la présidentielle',
+            'Presidential election decree and form',
+          )}{' '}
+          ↗
+        </a>
+        <a href="https://www.hatvp.fr/presse/pour-la-premiere-fois-la-haute-autorite-rend-publiques-les-declarations-de-patrimoine-des-candidats-a-lelection-presidentielle/">
+          {t(
+            'Périmètre des déclarations et publication par la HATVP',
+            'HATVP disclosure scope and publication',
+          )}{' '}
+          ↗
+        </a>
+      </p>
+    </section>
+  </div>
+</Base>

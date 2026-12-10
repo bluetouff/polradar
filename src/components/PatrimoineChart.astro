@@ -3,15 +3,18 @@ import {
   datePatrimoine,
   formatPatrimoine,
   patrimoineChartKeys,
-  patrimoineMetric,
 } from '../lib/patrimoine.mjs';
+import { assetMetrics, assetText } from '../lib/asset-copy';
 interface Props {
   series: {
     key: (typeof patrimoineChartKeys)[number];
     points: { id: string; date: string; label: string; cents: number }[];
   };
+  language?: 'fr' | 'en';
 }
-const { series } = Astro.props;
+const { series, language = 'fr' } = Astro.props;
+const english = language === 'en';
+const locale = english ? 'en-GB' : 'fr-FR';
 const { key, points } = series;
 const first = points[0];
 const last = points[points.length - 1];
@@ -32,14 +35,14 @@ const y = (cents: number) =>
 const ticks = zero
   ? [0]
   : [...new Set([top, Math.round((top + bottom) / 2), bottom, 0])];
-const compact = new Intl.NumberFormat('fr-FR', {
+const compact = new Intl.NumberFormat(locale, {
   notation: 'compact',
   style: 'currency',
   currency: 'EUR',
   maximumFractionDigits: 1,
 });
 const sameMonth = first.date.slice(0, 7) === last.date.slice(0, 7);
-const axisDate = new Intl.DateTimeFormat('fr-FR', {
+const axisDate = new Intl.DateTimeFormat(locale, {
   year: 'numeric',
   month: sameMonth ? '2-digit' : 'short',
   ...(sameMonth ? { day: '2-digit' } : {}),
@@ -50,8 +53,13 @@ const titleId = `patrimoine-graphique-${key}`;
 
 <figure class="patrimoine-chart" aria-labelledby={titleId}>
   <figcaption class="patrimoine-chart-caption">
-    <h3 id={titleId}>{patrimoineMetric[key]}</h3>
-    <p>{points.length} déclarations comparables · euros courants</p>
+    <h3 id={titleId}>{assetMetrics[language][key]}</h3>
+    <p>
+      {points.length}{' '}
+      {english
+        ? 'comparable declarations · current euros'
+        : 'déclarations comparables · euros courants'}
+    </p>
   </figcaption>
   <svg
     viewBox="0 0 360 156"
@@ -95,11 +103,15 @@ const titleId = `patrimoine-graphique-${key}`;
     </text>
   </svg>
   <table class="patrimoine-observations">
-    <caption class="sr-only">Valeurs du graphique, en euros courants</caption>
+    <caption class="sr-only">
+      {english
+        ? 'Chart values, in current euros'
+        : 'Valeurs du graphique, en euros courants'}
+    </caption>
     <thead>
       <tr>
         <th scope="col">Date</th>
-        <th scope="col">Montant</th>
+        <th scope="col">{english ? 'Amount' : 'Montant'}</th>
       </tr>
     </thead>
     <tbody>
@@ -117,10 +129,15 @@ const titleId = `patrimoine-graphique-${key}`;
         }) => (
           <tr>
             <th scope="row">
-              <time datetime={date}>{datePatrimoine(date)}</time>
-              <a href={`#${id}`}>{label}</a>
+              <time datetime={date}>{datePatrimoine(date, language)}</time>
+              <a
+                href={`#${id}`}
+                lang={assetText('labels', label, language).language}
+              >
+                {assetText('labels', label, language).text}
+              </a>
             </th>
-            <td>{formatPatrimoine(cents)}</td>
+            <td>{formatPatrimoine(cents, language)}</td>
           </tr>
         ),
       )}

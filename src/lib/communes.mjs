@@ -5,23 +5,38 @@ export const communeLink = (code) => `#commune=${code}`;
 export const parseCommuneLink = (hash) =>
   /^#commune=((?:[0-9]{2}|2[AB])[0-9]{3})$/.exec(hash)?.[1] ?? null;
 
-const number = new Intl.NumberFormat('fr-FR');
-const percent = new Intl.NumberFormat('fr-FR', {
-  style: 'percent',
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-});
-const inseePercent = new Intl.NumberFormat('fr-FR', {
-  style: 'percent',
-  minimumFractionDigits: 1,
-  maximumFractionDigits: 1,
-});
+function formatters(locale, unavailable) {
+  const percent = (digits) =>
+    new Intl.NumberFormat(locale, {
+      style: 'percent',
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits,
+    });
+  return {
+    number: new Intl.NumberFormat(locale),
+    percent: percent(2),
+    vacancy: percent(1),
+    unavailable,
+  };
+}
+const labels = {
+  fr: formatters('fr-FR', 'Indisponible'),
+  en: formatters('en-GB', 'Unavailable'),
+};
 
-export const integerLabel = (value) => number.format(value);
-export const percentLabel = (count, total) =>
-  total > 0 ? percent.format(count / total) : 'Indisponible';
-export const vacancyLabel = (vacant, total) =>
-  total > 0 ? inseePercent.format(vacant / total) : 'Indisponible';
+/** @param {number} value @param {'fr'|'en'} [language] */
+export const integerLabel = (value, language = 'fr') =>
+  labels[language].number.format(value);
+/** @param {number} count @param {number} total @param {'fr'|'en'} [language] */
+export const percentLabel = (count, total, language = 'fr') =>
+  total > 0
+    ? labels[language].percent.format(count / total)
+    : labels[language].unavailable;
+/** @param {number} vacant @param {number} total @param {'fr'|'en'} [language] */
+export const vacancyLabel = (vacant, total, language = 'fr') =>
+  total > 0
+    ? labels[language].vacancy.format(vacant / total)
+    : labels[language].unavailable;
 export const percentWidth = (count, total) =>
   total > 0 ? (count / total) * 100 : 0;
 
@@ -123,8 +138,8 @@ export function readCommune(value, code, sizes) {
   ];
 }
 
-/** @param {number[]} counts @param {string[]} names */
-export function describeBallot(counts, names) {
+/** @param {number[]} counts @param {string[]} names @param {'fr'|'en'} [language] */
+export function describeBallot(counts, names, language = 'fr') {
   const [registered, voters, blank, invalid, ...votes] = counts;
   const expressed = voters - blank - invalid;
   return {
@@ -134,13 +149,13 @@ export function describeBallot(counts, names) {
     invalid,
     expressed,
     abstained: registered - voters,
-    participants: percentLabel(voters, registered),
+    participants: percentLabel(voters, registered, language),
     width: percentWidth(voters, registered),
     candidates: names
       .map((name, index) => ({
         name,
         count: votes[index],
-        score: percentLabel(votes[index], expressed),
+        score: percentLabel(votes[index], expressed, language),
         width: percentWidth(votes[index], expressed),
       }))
       .sort((left, right) => right.count - left.count),
