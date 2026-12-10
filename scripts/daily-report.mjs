@@ -52,6 +52,7 @@ export function makeDailyReport({
   pollsOnly = false,
   arcomOnly = false,
   marketsOnly = false,
+  withMarketCatchup = false,
 }) {
   const previous = history.filter(
     (h) => h.run !== run || h.attempt !== attempt,
@@ -138,7 +139,8 @@ export function makeDailyReport({
       polls?.status === 'available' ? [] : ['Index ou relevé indisponible'],
       polls?.status === 'available',
     );
-    if (pollsOnly) return { run, attempt, at, scope: 'sondages', rows };
+    if (pollsOnly && !withMarketCatchup)
+      return { run, attempt, at, scope: 'sondages', rows };
   }
   for (const id of Object.keys(labels)) {
     const observed = markets?.providers.find((p) => p.id === id);
@@ -195,7 +197,8 @@ export function makeDailyReport({
       observed?.status === 'available'
         ? []
         : [
-            marketsOnly && current?.status === 'available'
+            (marketsOnly || withMarketCatchup) &&
+            current?.status === 'available'
               ? 'Relevé de la plateforme indisponible. Dernier relevé publié conservé.'
               : 'Relevé de la plateforme indisponible',
           ],
@@ -203,6 +206,7 @@ export function makeDailyReport({
     );
   }
   if (marketsOnly) return { run, attempt, at, scope: 'marches', rows };
+  if (pollsOnly) return { run, attempt, at, scope: 'sondages-marches', rows };
   const seriesNames = new Map(config.map((s) => [s.id, s.title]));
   const econ = byId(before.economy.series);
   const ecoChanges = [];
@@ -338,6 +342,7 @@ async function main() {
     pollsOnly: process.argv.includes('--polls-only'),
     arcomOnly: process.argv.includes('--arcom-only'),
     marketsOnly,
+    withMarketCatchup: process.argv.includes('--with-market-catchup'),
     before,
     after,
     history,

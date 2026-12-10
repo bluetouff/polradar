@@ -86,7 +86,7 @@ class MarketTests(unittest.TestCase):
         self.assertGreater(row['observedAt'], OBSERVED)
 
 
-    def test_le_rattrapage_exige_deux_releves_du_matin_a_paris(self):
+    def test_le_rattrapage_verifie_la_fraicheur_par_plateforme_a_paris(self):
         for avant, ouverture, controle in (
             ('2026-12-09T06:59:59Z', '2026-12-09T07:00:00Z', '2026-12-09T08:17:00Z'),
             ('2026-07-09T05:59:59Z', '2026-07-09T06:00:00Z', '2026-07-09T07:17:00Z'),
@@ -100,15 +100,38 @@ class MarketTests(unittest.TestCase):
                 for row in fournisseurs:
                     row['observedAt'] = ouverture
                 publication = {'providers': fournisseurs}
-                self.assertTrue(markets.morning_snapshot_ready(publication, now))
+                self.assertEqual(set(markets.fresh_morning_providers(publication, now)), {'polymarket', 'kalshi'})
                 fournisseurs[1]['observedAt'] = avant
-                self.assertFalse(markets.morning_snapshot_ready(publication, now))
+                self.assertEqual(set(markets.fresh_morning_providers(publication, now)), {'polymarket'})
                 fournisseurs[1]['observedAt'] = ouverture
                 fournisseurs[1]['status'] = 'unavailable'
-                self.assertFalse(markets.morning_snapshot_ready(publication, now))
+                self.assertEqual(set(markets.fresh_morning_providers(publication, now)), {'polymarket'})
                 fournisseurs[1]['status'] = 'available'
                 fournisseurs[1]['observedAt'] = now.replace(hour=now.hour + 1).isoformat()
-                self.assertFalse(markets.morning_snapshot_ready(publication, now))
+                self.assertEqual(set(markets.fresh_morning_providers(publication, now)), {'polymarket'})
+
+    def test_le_precontrole_liste_les_plateformes_manquantes_sans_reseau(self):
+        publication = {'providers': [
+            markets.parse_polymarket(poly(), '2026-11-18T07:07:00Z'),
+            markets.parse_kalshi(kalshi(), OBSERVED),
+        ]}
+        with (
+            TemporaryDirectory() as dossier,
+            patch.object(sys, 'argv', ['collect-markets.py', '--needs-catchup']),
+            patch.object(markets, 'collect') as collecter,
+            patch.object(markets, 'datetime', wraps=datetime) as horloge,
+            patch('builtins.print') as sortie,
+        ):
+            racine = Path(dossier)
+            fichier = racine / 'src/data/prediction-markets.json'
+            fichier.parent.mkdir(parents=True)
+            fichier.write_text(json.dumps(publication), encoding='utf-8')
+            horloge.now.return_value = datetime.fromisoformat('2026-11-18T08:17:00Z')
+            with patch.object(markets, 'ROOT', racine):
+                self.assertEqual(markets.main(), 0)
+            collecter.assert_not_called()
+            sortie.assert_called_once_with('kalshi')
+            self.assertFalse((racine / 'artifacts').exists())
 
     def test_le_rattrapage_economise_la_collecte_et_conserve_les_incidents(self):
         prev = [
@@ -136,6 +159,25 @@ class MarketTests(unittest.TestCase):
                     self.assertEqual(markets.main(), 0)
                     self.assertEqual(collecter.call_args_list, [call('polymarket'), call('kalshi')])
                 self.assertEqual(json.loads(releve.read_text(encoding='utf-8'))['providers'], reponses)
+
+                publication.write_text(json.dumps({'version': 1, 'providers': [frais[0], prev[1]]}), encoding='utf-8')
+                with patch.object(markets, 'collect', return_value=frais[1]) as collecter:
+                    self.assertEqual(markets.main(), 0)
+                    collecter.assert_called_once_with('kalshi')
+                self.assertEqual(json.loads(releve.read_text(encoding='utf-8'))['providers'], frais)
+
+                releve.unlink()
+                unavailable = {**prev[1], 'status': 'unavailable', 'contracts': [], 'volume': None}
+                with patch.object(markets, 'collect', return_value=unavailable) as collecter:
+                    self.assertEqual(markets.main(), 0)
+                    collecter.assert_called_once_with('kalshi')
+                    self.assertFalse(releve.exists())
+
+                publication.write_text(json.dumps({'version': 1, 'providers': prev}), encoding='utf-8')
+                with patch.object(markets, 'collect', side_effect=lambda provider: {**unavailable, 'id': provider}) as collecter:
+                    self.assertEqual(markets.main(), 0)
+                    self.assertEqual(collecter.call_args_list, [call('polymarket'), call('kalshi')])
+                    self.assertFalse(releve.exists())
 
 
 if __name__ == '__main__':

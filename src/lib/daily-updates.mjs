@@ -7,6 +7,12 @@ export const families = {
   arcom: ['Temps de parole Arcom', '/temps-de-parole/', 'microphone'],
   veille: ['Documents de campagne', '/veille/', 'veille'],
 };
+const scopedFamilies = {
+  sondages: ['sondages'],
+  arcom: ['arcom'],
+  marches: ['polymarket', 'kalshi'],
+  'sondages-marches': ['sondages', 'polymarket', 'kalshi'],
+};
 const text = z.string().min(1).max(650);
 const stamp = z.iso.datetime({ offset: true });
 const sourceCheck = z.strictObject({
@@ -38,7 +44,9 @@ export const dailyHistorySchema = z
       attempt: z.number().int().min(1),
       at: stamp,
       sourceChecks: z.array(sourceCheck).max(2000).optional(),
-      scope: z.enum(['sondages', 'arcom', 'marches']).optional(),
+      scope: z
+        .enum(['sondages', 'arcom', 'marches', 'sondages-marches'])
+        .optional(),
       rows: z.array(row).min(1).max(Object.keys(families).length),
     }),
   )
@@ -49,12 +57,7 @@ export const dailyHistorySchema = z
     for (const item of history) {
       const instant = Date.parse(item.at),
         key = item.run + '/' + item.attempt;
-      const expected =
-        item.scope === 'marches'
-          ? ['polymarket', 'kalshi']
-          : item.scope
-            ? [item.scope]
-            : null;
+      const expected = item.scope ? scopedFamilies[item.scope] : null;
       if (
         runs.has(key) ||
         instant > previous ||

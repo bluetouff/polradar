@@ -175,6 +175,29 @@ test('le passage du soir date uniquement les sondages et conserve les relevés d
   );
 });
 
+test('le passage du soir peut publier le rattrapage sans redater le relevé déjà disponible', () => {
+  const f = fixture();
+  f.pollsOnly = true;
+  f.withMarketCatchup = true;
+  f.after.markets.providers[1].observedAt = at;
+  const report = makeDailyReport(f);
+  assert.equal(report.scope, 'sondages-marches');
+  assert.deepEqual(
+    report.rows.map(({ id, checked }) => [id, checked]),
+    [
+      ['sondages', at.slice(0, 10)],
+      ['polymarket', previous],
+      ['kalshi', at],
+    ],
+  );
+  assert.deepEqual(dailyHistorySchema.parse([report]), [report]);
+  assert.equal(
+    dailyHistorySchema.safeParse([{ ...report, rows: report.rows.slice(1) }])
+      .success,
+    false,
+  );
+});
+
 test('le passage marchés enregistre les deux contrôles et conserve le relevé de la source en panne', () => {
   const f = fixture();
   const ordinary = makeDailyReport(f);
