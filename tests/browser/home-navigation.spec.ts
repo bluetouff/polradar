@@ -215,13 +215,6 @@ test('Explorer complète les liens principaux et donne accès à l’annuaire', 
   ]) {
     await page.setViewportSize({ width, height });
     await page.goto('/');
-    if (width === 390) {
-      const radar = page.getByRole('region', { name: 'Le Radar', exact: true });
-      await expect(radar.getByRole('link')).toBeInViewport({ ratio: 1 });
-      const band = (await radar.boundingBox())!;
-      const dock = (await page.locator('.site-navigation').boundingBox())!;
-      expect(band.y + band.height).toBeLessThanOrEqual(dock.y);
-    }
     const summary = page.locator('.site-directory summary');
     const panel = page.getByRole('navigation', { name: 'Rubriques et outils' });
     await expect(panel).toBeHidden();
@@ -292,7 +285,7 @@ test('Explorer complète les liens principaux et donne accès à l’annuaire', 
     expect(catalogue).toContain(path);
 });
 
-test('l’accueil donne au Radar toute la hauteur des six accès sur grand écran', async ({
+test('l’illustration de l’Élysée et les brèves précèdent les six accès sur mobile et desktop', async ({
   browser,
   baseURL,
 }) => {
@@ -300,10 +293,14 @@ test('l’accueil donne au Radar toute la hauteur des six accès sur grand écra
     baseURL,
     javaScriptEnabled: false,
   });
-  const page = await context.newPage();
   try {
+    const page = await context.newPage();
     await page.goto('/');
-    const radar = page.getByRole('region', { name: 'Le Radar', exact: true });
+    const illustration = page.locator(
+      '.election-cover .cover-illustration img',
+    );
+    const news = page.getByRole('region', { name: 'Brèves de campagne' });
+    const radar = news.getByRole('region', { name: 'Le Radar', exact: true });
     const radarLink = radar.getByRole('link');
     const choices = page.getByRole('navigation', { name: 'Par où commencer' });
     const links = choices.getByRole('link');
@@ -312,44 +309,34 @@ test('l’accueil donne au Radar toute la hauteur des six accès sur grand écra
       'href',
       /^\/radar\/(#paire-[a-z0-9-]+)?$/,
     );
-
-    for (const [width, columns] of [
-      [320, 2],
-      [390, 2],
-      [900, 3],
-      [1280, 2],
-      [1440, 2],
-    ]) {
+    for (const width of [320, 390, 1280]) {
       await page.setViewportSize({ width, height: 900 });
-      const radarBox = (await radarLink.boundingBox())!;
-      const choicesBox = (await choices.boundingBox())!;
-      const cards = await links.evaluateAll((elements) =>
-        elements.map((element) => {
-          const box = element.getBoundingClientRect();
-          return { x: box.x, y: box.y, width: box.width };
-        }),
-      );
-      expect(new Set(cards.map(({ x }) => x)).size).toBe(columns);
-      expect(new Set(cards.map(({ y }) => y)).size).toBe(6 / columns);
-      if (width >= 1280) {
-        expect(radarBox.x).toBeGreaterThan(choicesBox.x + choicesBox.width);
-        expect(radarBox.y).toBeCloseTo(choicesBox.y, 0);
-        expect(radarBox.height).toBeCloseTo(choicesBox.height, 0);
-        expect(radarBox.width).toBeGreaterThan(cards[0].width);
-        await expect(
-          radar.getByText('Deux listes de candidats, une même enquête'),
-        ).toBeVisible();
-      } else {
-        expect(radarBox.y + radarBox.height).toBeLessThan(choicesBox.y);
-      }
+      await expect(illustration).toBeVisible();
+      await expect
+        .poll(() =>
+          illustration.evaluate((image: HTMLImageElement) => image.currentSrc),
+        )
+        .toContain('palais-elysee');
+      await expect
+        .poll(() =>
+          illustration.evaluate(
+            (image: HTMLImageElement) => image.naturalWidth,
+          ),
+        )
+        .toBeGreaterThan(0);
+      const art = (await illustration.boundingBox())!;
+      const articles = (await news.boundingBox())!;
+      const tools = (await choices.boundingBox())!;
+      expect(art.y).toBeLessThan(articles.y);
+      expect(articles.y + articles.height).toBeLessThanOrEqual(tools.y);
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
-      ).toBe(width);
+      ).toBeLessThanOrEqual(width);
     }
 
-    await radarLink.focus();
-    await expect(radarLink).toBeFocused();
-    for (const link of await links.all()) {
+    await links.first().focus();
+    await expect(links.first()).toBeFocused();
+    for (const link of (await links.all()).slice(1)) {
       await page.keyboard.press('Tab');
       await expect(link).toBeFocused();
     }
