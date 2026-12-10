@@ -179,6 +179,11 @@ test('la demande explicite conserve le lien versionné et le passage vérifiable
   const homeQuery = page.getByRole('searchbox', {
     name: 'Que voulez-vous comprendre ?',
   });
+  const privacyNotice = page.getByText(
+    'La recherche dans le catalogue reste dans votre navigateur.',
+  );
+  await expect(privacyNotice).toHaveCount(0);
+  await expect(homeQuery).not.toHaveAttribute('aria-describedby');
   await homeQuery.fill(education);
   await page
     .getByRole('button', { name: 'Obtenir une réponse sourcée' })
@@ -187,11 +192,7 @@ test('la demande explicite conserve le lien versionné et le passage vérifiable
   await expect(
     page.getByRole('searchbox', { name: 'Rechercher dans Polradar' }),
   ).toHaveValue(education);
-  await expect(
-    page.getByText(
-      'La recherche dans le catalogue reste dans votre navigateur.',
-    ),
-  ).toBeVisible();
+  await expect(privacyNotice).toBeVisible();
   await expect(
     page.getByRole('heading', { name: 'Propositions documentées' }),
   ).toBeFocused();

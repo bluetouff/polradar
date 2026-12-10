@@ -7,9 +7,17 @@ interface Props {
   label: string;
   required?: boolean;
   inline?: boolean;
+  showPrivacyNotice?: boolean;
   titles?: string[];
 }
-const { id, label, required, inline = false, titles = [] } = Astro.props;
+const {
+  id,
+  label,
+  required,
+  inline = false,
+  showPrivacyNotice = true,
+  titles = [],
+} = Astro.props;
 const suggestions = [
   ...new Set([
     ...candidates.map(({ name }) => name),
@@ -36,7 +44,7 @@ const suggestions = [
     maxlength="200"
     placeholder="Ex. âge légal de départ"
     autocomplete="off"
-    aria-describedby={`${id}-privacy`}
+    aria-describedby={showPrivacyNotice ? `${id}-privacy` : undefined}
     required={required}
   />
   <datalist id={`${id}-suggestions`}>
@@ -69,10 +77,12 @@ const suggestions = [
       {inline && <Icon name="external" />}
     </button>
   </div>
-  <p id={`${id}-privacy`} class="query-privacy">
-    La recherche dans le catalogue reste dans votre navigateur. Demander une
-    réponse sourcée envoie le texte de la question au serveur de Polradar.
-  </p>
+  {showPrivacyNotice && (
+    <p id={`${id}-privacy`} class="query-privacy">
+      La recherche dans le catalogue reste dans votre navigateur. Demander une
+      réponse sourcée envoie le texte de la question au serveur de Polradar.
+    </p>
+  )}
 </div>
 
 <script>
