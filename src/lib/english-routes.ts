@@ -7,6 +7,8 @@ import {
 export const englishNavigation = [
   { href: '/en/candidates/', label: 'Candidates' },
   { href: '/en/issues/', label: 'Issues' },
+  { href: '/en/explainers/', label: 'Explainers' },
+  { href: '/en/briefs/', label: 'Briefs' },
   { href: '/en/search/', label: 'Search' },
   { href: '/en/compare/', label: 'Compare' },
   { href: '/en/studio/', label: 'Studio' },
@@ -21,6 +23,7 @@ const pairs = [
   { fr: '/reperes/', en: '/en/election-calendar/' },
   { fr: '/questions/', en: '/en/issues/' },
   { fr: '/breves/', en: '/en/briefs/' },
+  { fr: '/dossiers/', en: '/en/explainers/' },
   { fr: '/recherche/', en: '/en/search/' },
   { fr: '/comparer/', en: '/en/compare/' },
   { fr: '/studio/', en: '/en/studio/' },

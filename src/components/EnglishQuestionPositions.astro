@@ -11,10 +11,11 @@ import {
 import type { questions } from '../lib/questions';
 
 interface Props {
-  person: Candidate;
+  person?: Candidate;
+  open?: boolean;
   rows: (typeof questions)[number]['entries'];
 }
-const { person, rows } = Astro.props;
+const { person, rows, open = false } = Astro.props;
 const entries = rows.map(({ version, measure, author, relation }) => {
   const current = relation.statut === 'version-courante';
   const translation = current ? englishPolicy(measure) : undefined;
@@ -46,20 +47,20 @@ const answers = entries.filter(
 ).length;
 ---
 
-<details>
+<details
+  class="q-answer"
+  id={person ? 'candidate-' + person.id : 'joint-platform'}
+  open={open}
+>
   <summary>
-    {person.name}
+    {person?.name ?? 'Joint draft platform from LFI and Les Écologistes'}
     <span class="en-note">
       {answers
         ? answers + (answers === 1 ? ' answer' : ' answers')
         : 'Related evidence only'}
     </span>
   </summary>
-  <ul
-    id={'candidate-' + person.id}
-    class="en-list en-stack en-question-entries"
-    role="list"
-  >
+  <ul class="en-list en-stack en-question-entries" role="list">
     {entries.map((item) => (
       <li id={item.id}>
         <p class="en-chips">
@@ -96,7 +97,9 @@ const answers = entries.filter(
       </li>
     ))}
   </ul>
-  <p class="en-note">
-    <a href={englishCandidatePath(person.id)}>Open {person.name}’s profile</a>
-  </p>
+  {person && (
+    <p class="en-note">
+      <a href={englishCandidatePath(person.id)}>Open {person.name}’s profile</a>
+    </p>
+  )}
 </details>

@@ -29,13 +29,18 @@ test('the English directory and export link every calculator to its paired examp
   try {
     await page.goto(directory);
     const links = await page
-      .locator('.calculator-route')
+      .locator('.calculator-route[href^="/en/simulators/"]')
       .evaluateAll((rows) => rows.map((row) => row.getAttribute('href')));
     const published = await (
       await request.get('/api/presentations-en.json')
     ).json();
     expect(published.simulators).toEqual(englishSimulators);
     expect(links).toEqual(englishSimulators.map(({ url }) => url));
+    await expect(
+      page.locator(
+        '#everyday-policy a[href="/en/questions/fiscalite-transmission-patrimoine/"]',
+      ),
+    ).toBeVisible();
     for (const { url, title, originalUrl } of englishSimulators) {
       expect((await page.goto(url))?.ok()).toBe(true);
       await expect(

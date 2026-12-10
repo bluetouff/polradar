@@ -5,12 +5,23 @@ import ArticleAside from '../../components/ArticleAside.astro';
 import SourceLinks from '../../components/SourceLinks.astro';
 import RetirementDossier from '../../components/RetirementDossier.astro';
 import { formatDate, themeById } from '../../lib/data';
+import { englishExplainer } from '../../lib/english-articles';
 export async function getStaticPaths() {
-  return (await getCollection('articles', ({ data }) => !data.draft)).map(
-    (article) => ({ params: { id: article.id }, props: { article } }),
-  );
+  const [articles, copies] = await Promise.all([
+    getCollection('articles', ({ data }) => !data.draft),
+    getCollection('englishArticles'),
+  ]);
+  const translations = new Map(copies.map((copy) => [copy.id, copy]));
+  return articles.map((article) => ({
+    params: { id: article.id },
+    props: {
+      article,
+      alternatePath: englishExplainer(article, translations.get(article.id))
+        ?.url,
+    },
+  }));
 }
-const { article } = Astro.props;
+const { article, alternatePath } = Astro.props;
 const { Content } = await render(article);
 const interactive = article.id === 'retraites-ages-et-conditions';
 ---
@@ -21,6 +32,7 @@ const interactive = article.id === 'retraites-ages-et-conditions';
   articlePublished={article.data.published}
   lastModified={article.data.updated}
   section="/dossiers/"
+  alternatePath={alternatePath}
 >
   <div class="breadcrumbs">
     <a href="/dossiers/">Décryptages</a>

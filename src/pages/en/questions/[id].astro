@@ -1,10 +1,18 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import { isCoalitionProjectMeasure } from '../../../lib/coalition-project';
+import { englishExplainers } from '../../../lib/english-articles';
 import EnglishQuestionPositions from '../../../components/EnglishQuestionPositions.astro';
 import EnglishSource from '../../../components/EnglishSource.astro';
 import { englishSimulators } from '../../../lib/english-simulators.mjs';
 import { activeCandidates } from '../../../lib/data';
-import { englishDate, englishSource } from '../../../lib/english';
+import {
+  englishComparisonUrl,
+  englishDate,
+  englishSource,
+  englishTopics,
+} from '../../../lib/english';
 import {
   englishQuestions,
   englishQuestionTopics,
@@ -13,24 +21,71 @@ import {
 import { englishRetirementPath } from '../../../lib/english-evidence-links.mjs';
 import '../../../styles/english.css';
 import '../../../styles/english-questions.css';
+import '../../../styles/questions.css';
 
-export function getStaticPaths() {
+export async function getStaticPaths() {
+  const explainers = new Map(
+    (await englishExplainers()).map(({ id, title, url }) => [
+      id,
+      { title, url },
+    ]),
+  );
   return englishQuestions.map((question) => ({
     params: { id: question.original.id },
-    props: { question },
+    props: { question, explainers },
   }));
 }
 interface Props {
   question: EnglishQuestion;
+  explainers: Map<string, { title: string; url: string }>;
 }
-const { question } = Astro.props;
+const { question, explainers } = Astro.props;
 const { original, title } = question;
 const topic = englishQuestionTopics.find(({ id }) => id === original.theme)!;
+const relatedIds: Record<string, string[]> = {
+  'agriculture-cantines': ['cantines-achats-menus-prix'],
+  'agriculture-remuneration-contrats': ['revenu-agricole-prix-contrats'],
+  'climat-prix-electricite-menages': ['electricite-tva-accise'],
+  'climat-prix-energie': ['electricite-tva-accise'],
+  'fiscalite-transmission-patrimoine': [
+    'droits-de-succession',
+    'successions-ce-que-mesure-odoxa-decembre-2026',
+  ],
+  'logement-obligations-parc-social': ['logement-social-communes'],
+  'logement-financement-parc-social': ['logement-social-communes'],
+  'retraites-conditions-depart': [
+    'retraites-ages-et-conditions',
+    'retraites-premier-emploi-et-chomage',
+  ],
+  'retraites-protection-revenus': ['indexation-pensions'],
+  'sante-installation-medecins': ['installation-medecins-assemblee-senat'],
+};
+const related = (relatedIds[original.id] ?? []).flatMap((id) => {
+  const item = explainers.get(id);
+  return item ? [item] : [];
+});
+const isJoint = ({ version }: (typeof original.entries)[number]) =>
+  isCoalitionProjectMeasure(version.snapshot);
+const joint = original.complements.filter(isJoint);
 const grouped = Map.groupBy(
-  [...original.entries, ...original.complements],
+  [...original.entries, ...original.complements].filter((row) => !isJoint(row)),
   ({ candidate }) => candidate.id,
 );
 const documented = activeCandidates.filter(({ id }) => grouped.has(id));
+const covered = new Set(original.candidateIds);
+const direct = documented.filter(({ id }) => covered.has(id));
+const other = documented.filter(({ id }) => !covered.has(id));
+const reviewed = new Set(original.reviews.map(({ candidate }) => candidate));
+const coverageLabel =
+  original.candidateIds.length +
+  ' of ' +
+  activeCandidates.length +
+  ' tracked profiles have a sourced answer.';
+const compareTopic = englishTopics.find(({ id }) => id === original.theme);
+const compareUrl =
+  compareTopic && direct[0]
+    ? englishComparisonUrl(direct[0].id, compareTopic.slug)
+    : undefined;
 ---
 
 <Base
@@ -44,48 +99,83 @@ const documented = activeCandidates.filter(({ id }) => grouped.has(id));
   }
   mainClass="en-shell"
 >
-  <nav class="en-question-actions" aria-label="Breadcrumb">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
     <a href="/en/issues/">Policy questions</a>
+    <span aria-hidden="true">/</span>
     <a href={topic.url}>{topic.label}</a>
   </nav>
-  <header class="en-heading">
+  <header class="q-intro q-dossier-heading">
     <h1>{title}</h1>
-    <p data-en-question-coverage>
-      {original.candidateIds.length} of {activeCandidates.length} tracked
-      profiles have a sourced answer.
-    </p>
-    <p>
-      <a href={original.href} hreflang="fr">
-        Full dossier (French)
-      </a>
-      {original.id === 'retraites-conditions-depart' && (
-        <>
-          {' '}
-          ·{' '}
-          <a href={englishRetirementPath}>
-            Compare retirement ages and contribution rules
-          </a>
-        </>
-      )}
-      {englishSimulators
-        .filter(({ question }) => question === original.id)
-        .map(({ title, url }) => (
-          <>
-            {' · '}
-            <a href={url}>{title}</a>
-          </>
-        ))}
-    </p>
+    <a class="q-dossier-coverage" href="#coverage" aria-label={coverageLabel}>
+      <span class="q-dossier-ratio" aria-hidden="true">
+        <strong>{original.candidateIds.length}</strong>
+        <span>/ {activeCandidates.length}</span>
+      </span>
+      <span class="q-dossier-coverage-text">
+        Profiles with a sourced answer
+      </span>
+      <Icon name="arrow" />
+    </a>
   </header>
+  <nav class="q-related" aria-label="Explore this question">
+    {compareUrl && (
+      <a href={compareUrl}>Compare candidates on {topic.label.toLowerCase()}</a>
+    )}
+    {original.id === 'retraites-conditions-depart' && (
+      <a href={englishRetirementPath}>
+        Compare retirement ages and contribution rules
+      </a>
+    )}
+    {englishSimulators
+      .filter(({ question }) => question === original.id)
+      .map(({ title, url }) => (
+        <a href={url}>{title}</a>
+      ))}
+    <a href={original.href} hreflang="fr">
+      Full dossier (French)
+    </a>
+  </nav>
+
+  {related.length > 0 && (
+    <section
+      class="en-panel en-stack question-reading"
+      aria-labelledby="question-reading"
+    >
+      <h2 id="question-reading">Rules and background</h2>
+      <ul class="en-list" role="list">
+        {related.map(({ title, url }) => (
+          <li>
+            <Icon name="source" /> <a href={url}>{title}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {joint.length > 0 && <EnglishQuestionPositions rows={joint} open />}
 
   {documented.length > 0 && (
-    <section class="en-panel en-stack" aria-labelledby="question-positions">
+    <section class="en-stack" aria-labelledby="question-positions">
       <h2 id="question-positions">Documented positions</h2>
+      <details class="en-panel candidate-picker">
+        <summary>Jump to a candidate ({documented.length})</summary>
+        <ul class="en-list" role="list">
+          {[...direct, ...other].map(({ id, name }) => (
+            <li>
+              <a href={'#candidate-' + id}>{name}</a>
+              {!covered.has(id) && (
+                <small class="en-note"> · Related evidence</small>
+              )}
+            </li>
+          ))}
+        </ul>
+      </details>
       <div class="en-question-profiles">
-        {documented.map((person) => (
+        {[...direct, ...other].map((person, index) => (
           <EnglishQuestionPositions
             person={person}
             rows={grouped.get(person.id)!}
+            open={index === 0}
           />
         ))}
       </div>
@@ -99,9 +189,9 @@ const documented = activeCandidates.filter(({ id }) => grouped.has(id));
   >
     <h2 id="question-coverage">About the coverage</h2>
     <p class="en-lede">
-      Only direct answers count towards coverage. Related passages are shown
-      separately. A gap means that no direct answer has been linked in this
-      edition.
+      <span data-en-question-coverage>{coverageLabel}</span> Related passages
+      and joint campaign texts are available as context. The count uses direct
+      answers assigned to the tracked profiles in this edition.
     </p>
     {original.reviews.length > 0 && (
       <details>
@@ -109,6 +199,9 @@ const documented = activeCandidates.filter(({ id }) => grouped.has(id));
         <ul class="en-sources" role="list">
           {original.reviews.map((row) => (
             <li id={'review-' + row.candidate}>
+              <strong>
+                {activeCandidates.find(({ id }) => id === row.candidate)?.name}
+              </strong>
               <EnglishSource
                 source={englishSource(row.sourceId, {
                   sourceId: row.sourceId,
@@ -121,6 +214,25 @@ const documented = activeCandidates.filter(({ id }) => grouped.has(id));
         </ul>
       </details>
     )}
+    <details>
+      <summary>Coverage by candidate</summary>
+      <ul class="en-list coverage-list" role="list">
+        {activeCandidates.map(({ id, name }) => (
+          <li>
+            {grouped.has(id) ? <a href={'#candidate-' + id}>{name}</a> : name}
+            <span class="en-note">
+              {covered.has(id)
+                ? 'Direct answer'
+                : grouped.has(id)
+                  ? 'Related evidence'
+                  : reviewed.has(id)
+                    ? 'Source reviewed without a direct answer'
+                    : 'No answer linked'}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </details>
     <p class="en-note">
       <a href="/api/presentations-en.json">
         English summaries and coverage (JSON)
@@ -132,3 +244,71 @@ const documented = activeCandidates.filter(({ id }) => grouped.has(id));
     </p>
   </section>
 </Base>
+
+<script>
+  function revealCandidate() {
+    const id = /^#(candidate-[a-z0-9-]+)$/.exec(location.hash)?.[1];
+    const current = id && document.getElementById(id);
+    if (!(current instanceof HTMLDetailsElement)) return;
+    current.open = true;
+  }
+  window.addEventListener('hashchange', revealCandidate);
+  revealCandidate();
+</script>
+
+<style>
+  .en-shell .q-dossier-heading,
+  .en-shell .q-related {
+    margin-block: 0;
+  }
+  .q-related a {
+    padding-block: 0.4rem;
+  }
+  .question-reading ul {
+    display: grid;
+    gap: 0.35rem 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  }
+  .question-reading li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 0;
+    min-height: 2rem;
+  }
+  .question-reading .icon {
+    flex: none;
+    color: var(--accent);
+  }
+  .en-question-profiles {
+    display: grid;
+    align-items: start;
+    gap: 0.7rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+  }
+  .en-question-profiles :global(.q-answer),
+  :global(#joint-platform) {
+    border-block-start: 3px solid #518590;
+    padding: 0.55rem 0.9rem;
+  }
+  .en-question-profiles :global(.q-answer > summary) {
+    font-family: var(--serif);
+    font-size: 1.16rem;
+  }
+  .en-question-profiles :global(.q-answer > summary span) {
+    font-family: var(--sans);
+  }
+  .candidate-picker ul,
+  .coverage-list {
+    columns: 2 15rem;
+  }
+  .candidate-picker li,
+  .coverage-list li {
+    break-inside: avoid;
+    padding-block: 0.25rem;
+  }
+  .coverage-list span,
+  .en-sources strong {
+    display: block;
+  }
+</style>

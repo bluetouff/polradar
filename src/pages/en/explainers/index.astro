@@ -1,0 +1,33 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ArticleCard from '../../../components/ArticleCard.astro';
+import Icon from '../../../components/Icon.astro';
+import { englishExplainers } from '../../../lib/english-articles';
+import '../../../styles/explainer-index.css';
+
+const articles = await englishExplainers();
+---
+
+<Base
+  language="en"
+  title="French election explainers"
+  description="Read French election explainers in English, with original documents on pensions, tax, health, housing and the campaign."
+>
+  <header class="page-title digest-heading">
+    <span class="digest-icon" aria-hidden="true">
+      <Icon name="source" />
+    </span>
+    <div>
+      <h1>Explainers</h1>
+      <p>
+        French law, public data and proposals for 2027, explained with their
+        original sources.
+      </p>
+    </div>
+  </header>
+  <div class="article-grid digest-grid">
+    {articles.map((item) => (
+      <ArticleCard article={item.original} translation={item} />
+    ))}
+  </div>
+</Base>

@@ -5,20 +5,28 @@ import {
   englishQuestionTopics,
   type EnglishQuestionTopic,
 } from '../../../lib/english-questions';
+import { englishExplainers } from '../../../lib/english-articles';
 import { englishRetirementPath } from '../../../lib/english-evidence-links.mjs';
 import '../../../styles/english.css';
 import '../../../styles/english-questions.css';
 
-export function getStaticPaths() {
+export async function getStaticPaths() {
+  const articles = await englishExplainers();
   return englishQuestionTopics.map((topic) => ({
     params: { issue: topic.slug },
-    props: { topic },
+    props: {
+      topic,
+      explainers: articles
+        .filter(({ themes }) => themes.includes(topic.id))
+        .map(({ title, url }) => ({ title, url })),
+    },
   }));
 }
 interface Props {
   topic: EnglishQuestionTopic;
+  explainers: { title: string; url: string }[];
 }
-const { topic } = Astro.props;
+const { topic, explainers } = Astro.props;
 ---
 
 <Base
@@ -61,4 +69,16 @@ const { topic } = Astro.props;
       </li>
     ))}
   </ul>
+  {explainers.length > 0 && (
+    <section class="en-panel en-stack" aria-labelledby="topic-explainers">
+      <h2 id="topic-explainers">Explainers on {topic.label.toLowerCase()}</h2>
+      <ul class="en-list en-question-index" role="list">
+        {explainers.map(({ title, url }) => (
+          <li>
+            <a href={url}>{title}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 </Base>

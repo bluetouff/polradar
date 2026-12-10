@@ -49,3 +49,15 @@ Chaque traduction réutilise le dessin et les sources de la brève française. L
 ## Vérification
 
 Les tests navigateur couvrent le parcours clavier de recherche, les choix de périmètre, la présentation d’un écart d’édition, les points de rupture et les liens vers les passages. Les tests Go sur le paquet de sortie comparent la preuve canonique FR et EN ainsi que les enveloppes REST et MCP. Les images capturées pendant la recette montrent l’état de l’interface aux largeurs testées.
+
+## Accueil et décryptages
+
+L’accueil anglais réemploie la composition de l’édition française, son illustration de l’Élysée, le calendrier, le journal de campagne et les liens vers le Radar. La recherche utilise le fragment `q-local` pour ouvrir `/en/search/`. Les actions anglaises envoient la question au service HTTPS par POST. Le formulaire le signale et le dossier reste navigable sans script.
+
+Les décryptages anglais vivent dans `src/content/articles-en/` et reprennent l’identifiant du Markdown français de `src/content/articles/`. Chaque texte, titre, description, graphique et légende est relu à partir de la version française et de ses sources. Les dates, thèmes et pièces citées sont lus dans le dossier français. Les liens vers un outil ou un dossier utilisent son adresse anglaise quand elle existe et indiquent la langue des ressources en français.
+
+Le champ `from` contient le SHA-256 du tableau JSON produit par `explainerVersion` dans `src/lib/english-article-version.mjs`. L’empreinte porte sur l’identifiant, le titre, la description, la catégorie, les dates de publication et de mise à jour, les identifiants de sources et thèmes dans leur ordre d’origine, puis le corps Markdown sans espaces de bord. Mettez à jour le texte, les figures et l’empreinte ensemble après relecture. Le build retire une traduction devenue obsolète du répertoire, des alternates et de l’export. L’adresse anglaise continue de donner accès à la dernière version française, avec une balise `noindex` pendant la relecture.
+
+L’export `/api/presentations-en.json` publie le tableau additif `explainers` à partir du même registre que les pages. Chaque entrée donne `id`, `url`, `originalUrl`, `originalVersion`, le titre et la description en anglais, les dates et les identifiants et URL des sources. Le tableau est inclus dans l’archive versionnée du corpus. Les fiches de propositions et leurs outils de lecture REST et MCP continuent de s’appuyer sur les identifiants et versions du corpus.
+
+Les nombres de profils avec une réponse sourcée restent issus des liens de preuve du dossier français. Les réponses complémentaires et les textes collectifs restent lisibles avec leur attribution. Les compteurs du répertoire de questions et ceux des sections de programme relues décrivent leur périmètre à côté du chiffre.

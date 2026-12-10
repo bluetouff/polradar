@@ -1,117 +1,154 @@
 ---
-import type { CampaignBrief } from '../lib/briefs';
+import { campaignBriefs, type CampaignBrief } from '../lib/briefs';
+import { englishHomeBriefs } from '../lib/english-briefs';
+import { englishDate } from '../lib/english';
 import { formatDate, sourceById } from '../lib/data';
 import Icon from './Icon.astro';
 import SourceLinks from './SourceLinks.astro';
 
 interface Props {
-  items: CampaignBrief[];
+  language?: 'fr' | 'en';
 }
-
-const { items } = Astro.props;
-const categories: Record<CampaignBrief['event']['category'], string> = {
-  candidature: 'Candidatures',
-  programme: 'Programmes',
-  meeting: 'Réunions publiques',
-  calendrier: 'Calendrier',
-  justice: 'Justice',
-  sondage: 'Sondages',
-};
+const { language = 'fr' } = Astro.props;
+const en = language === 'en';
+const briefs = await campaignBriefs();
+const items = (
+  en
+    ? await englishHomeBriefs(briefs)
+    : briefs.map(({ article, entry, event, href }) => ({
+        id: article.id,
+        ...article.data,
+        home: entry?.data.accueil,
+        event,
+        href,
+      }))
+).slice(0, 3);
+const categories: Record<CampaignBrief['event']['category'], string> = en
+  ? {
+      candidature: 'Candidacies',
+      programme: 'Policy proposals',
+      meeting: 'Campaign events',
+      calendrier: 'Calendar',
+      justice: 'Justice',
+      sondage: 'Polling',
+    }
+  : {
+      candidature: 'Candidatures',
+      programme: 'Programmes',
+      meeting: 'Réunions publiques',
+      calendrier: 'Calendrier',
+      justice: 'Justice',
+      sondage: 'Sondages',
+    };
 ---
 
 <section class="home-briefs" aria-labelledby="home-briefs-title">
   <header class="home-brief-heading">
-    <h2 id="home-briefs-title">Brèves de campagne</h2>
-    <a class="home-brief-more" href="/breves/">
-      Toutes les brèves <span aria-hidden="true">↗</span>
+    <h2 id="home-briefs-title">
+      {en ? 'Campaign briefs' : 'Brèves de campagne'}
+    </h2>
+    <a class="home-brief-more" href={en ? '/en/briefs/' : '/breves/'}>
+      {en ? 'All briefs' : 'Toutes les brèves'}{' '}
+      <span aria-hidden="true">↗</span>
     </a>
   </header>
   <div class="home-brief-grid">
-    {items.slice(0, 3).map(({ article, entry, event, href }, index) => {
-      const home = entry?.data.accueil;
-      const titleId = `home-brief-${article.id}`;
-      const lead = index === 0;
-      return (
-        <article
-          class:list={[
-            'home-brief',
-            lead ? 'home-brief-lead' : 'home-brief-secondary',
-          ]}
-          data-brief-id={article.id}
-          aria-labelledby={titleId}
-        >
-          <p class="home-brief-meta">
-            <span>{home?.rubrique ?? categories[event.category]}</span>
-            {' · '}
-            <time datetime={article.data.published}>
-              {formatDate(article.data.published)}
-            </time>
-          </p>
-          <h3 id={titleId}>
-            <a href={href}>{home?.titre ?? article.data.title}</a>
-          </h3>
-          {lead && (
-            <p class="home-brief-deck">
-              {home?.description ?? article.data.description}
+    {items.map(
+      ({ id, title, description, published, home, event, href }, index) => {
+        const titleId = `home-brief-${id}`;
+        const lead = index === 0;
+        return (
+          <article
+            class:list={[
+              'home-brief',
+              lead ? 'home-brief-lead' : 'home-brief-secondary',
+            ]}
+            data-brief-id={id}
+            aria-labelledby={titleId}
+          >
+            <p class="home-brief-meta">
+              <span>{home?.rubrique ?? categories[event.category]}</span>
+              {' · '}
+              <time datetime={published}>
+                {(en ? englishDate : formatDate)(published)}
+              </time>
             </p>
-          )}
-          {event.sources.length > 0 && (
-            <details class="home-brief-sources" open={lead}>
-              <summary>
-                <Icon name="source" />
-                <span>
-                  {home ? 'Comparer les annonces et les sources' : 'Sources'}
-                </span>
-                <span class="home-brief-disclosure" aria-hidden="true" />
-              </summary>
-              {home ? (
-                <>
-                  <label class="home-brief-scope-toggle">
-                    <input
-                      type="checkbox"
-                      checked
-                      aria-controls={titleId + '-annonces'}
-                    />
-                    Surligner les périmètres
-                  </label>
-                  <ul
-                    id={titleId + '-annonces'}
-                    class="home-brief-announcements"
-                    aria-label="Annonces comparées"
-                    role="list"
-                  >
-                    {home.annonces.map((announcement) => (
-                      <li data-source-id={announcement.sourceId}>
-                        <p class="home-brief-author">{announcement.auteur}</p>
-                        <p class="home-brief-number">
-                          <strong>{announcement.chiffre}</strong>{' '}
-                          <span>{announcement.horizon}</span>
-                        </p>
-                        <p class="home-brief-scope">
-                          <mark>{announcement.perimetre}</mark>
-                          {announcement.precision &&
-                            ' ' + announcement.precision}
-                        </p>
-                        <a
-                          href={sourceById(announcement.sourceId).url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          {announcement.libelleSource}{' '}
-                          <span aria-hidden="true">↗</span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              ) : (
-                <SourceLinks ids={event.sources} compact />
-              )}
-            </details>
-          )}
-        </article>
-      );
-    })}
+            <h3 id={titleId}>
+              <a href={href}>{home?.titre ?? title}</a>
+            </h3>
+            {lead && (
+              <p class="home-brief-deck">{home?.description ?? description}</p>
+            )}
+            {event.sources.length > 0 && (
+              <details class="home-brief-sources" open={lead}>
+                <summary>
+                  <Icon name="source" />
+                  <span>
+                    {home
+                      ? en
+                        ? 'Compare the pledges and their sources'
+                        : 'Comparer les annonces et les sources'
+                      : 'Sources'}
+                  </span>
+                  <span class="home-brief-disclosure" aria-hidden="true" />
+                </summary>
+                {home ? (
+                  <>
+                    <label class="home-brief-scope-toggle">
+                      <input
+                        type="checkbox"
+                        checked
+                        aria-controls={titleId + '-annonces'}
+                      />
+                      {en
+                        ? 'Highlight the scope of each pledge'
+                        : 'Surligner les périmètres'}
+                    </label>
+                    <ul
+                      id={titleId + '-annonces'}
+                      class="home-brief-announcements"
+                      aria-label={
+                        en ? 'Pledges compared' : 'Annonces comparées'
+                      }
+                      role="list"
+                    >
+                      {home.annonces.map((announcement) => (
+                        <li data-source-id={announcement.sourceId}>
+                          <p class="home-brief-author">{announcement.auteur}</p>
+                          <p class="home-brief-number">
+                            <strong>{announcement.chiffre}</strong>{' '}
+                            <span>{announcement.horizon}</span>
+                          </p>
+                          <p class="home-brief-scope">
+                            <mark>{announcement.perimetre}</mark>
+                            {announcement.precision &&
+                              ' ' + announcement.precision}
+                          </p>
+                          <a
+                            href={sourceById(announcement.sourceId).url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {announcement.libelleSource}{' '}
+                            <span aria-hidden="true">↗</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ) : (
+                  <SourceLinks
+                    ids={event.sources}
+                    compact
+                    titleLanguage={en ? 'fr' : undefined}
+                  />
+                )}
+              </details>
+            )}
+          </article>
+        );
+      },
+    )}
     {Astro.slots.has('radar') && (
       <div class="home-brief-radar">
         <slot name="radar" />
