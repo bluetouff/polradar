@@ -62,6 +62,25 @@ export const collections = {
           .string()
           .refine((id) => knownEvents.has(id), 'Événement inconnu'),
         published: dateSchema,
+        accueil: z
+          .strictObject({
+            rubrique: z.string().trim().min(1).max(40),
+            titre: z.string().trim().min(1).max(110),
+            description: z.string().trim().min(1).max(180),
+            annonces: z
+              .array(
+                z.strictObject({
+                  auteur: z.string().trim().min(1).max(80),
+                  chiffre: z.string().trim().min(1).max(40),
+                  horizon: z.string().trim().min(1).max(40),
+                  perimetre: z.string().trim().min(1).max(180),
+                  sourceId: z.string(),
+                  libelleSource: z.string().trim().min(1).max(80),
+                }),
+              )
+              .length(2),
+          })
+          .optional(),
         reperes: z
           .array(
             z.object({
@@ -81,7 +100,18 @@ export const collections = {
           (event.kind === 'announced' && event.dateKind === 'evenement') ||
           event.date <= b.published
         );
-      }, 'Publication antérieure au fait relaté'),
+      }, 'Publication antérieure au fait relaté')
+      .refine(
+        ({ accueil, event }) =>
+          !accueil ||
+          accueil.annonces.every(({ sourceId }) =>
+            knownEvents.get(event)?.sources.includes(sourceId),
+          ),
+        {
+          path: ['accueil', 'annonces'],
+          message: 'Chaque annonce doit citer une source de son événement',
+        },
+      ),
   }),
   englishBriefs: defineCollection({
     loader: glob({ pattern: '**/*.md', base: './src/content/briefs-en' }),

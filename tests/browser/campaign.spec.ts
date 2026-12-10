@@ -203,7 +203,7 @@ test('la home affiche les séries et les accès au corpus sans exemple nominatif
     ).toHaveCount(4);
     expect(
       await page
-        .locator('.home-briefs .brief-cards a')
+        .locator('.home-briefs article h3 a[href^="/breves/"]')
         .evaluateAll((links) => links.map((link) => link.getAttribute('href'))),
     ).toEqual(latestBriefs);
     const permanentSections = await page
@@ -246,6 +246,58 @@ test('la home affiche les séries et les accès au corpus sans exemple nominatif
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
+  }
+});
+
+test('les sources des brèves s’ouvrent au clavier sur l’accueil sans JavaScript', async ({
+  browser,
+  baseURL,
+}) => {
+  const page = await browser.newPage({
+    baseURL,
+    javaScriptEnabled: false,
+    viewport: { width: 320, height: 800 },
+  });
+  try {
+    await page.goto('/');
+    const news = page.getByRole('region', { name: 'Brèves de campagne' });
+    const housing = news.getByRole('article').filter({
+      has: page.locator('a[href="/breves/fnaim-logement-8-decembre/"]'),
+    });
+    const housingShown = (await housing.count()) > 0;
+    const details = housingShown
+      ? housing.locator('details.home-brief-sources')
+      : news.locator('article details.home-brief-sources').first();
+    const summary = details.locator('summary');
+    const firstSource = details.getByRole('link').first();
+    await expect(summary).toBeVisible();
+    await expect(details).toHaveJSProperty('open', false);
+    await expect(firstSource).toBeHidden();
+    await summary.focus();
+    await page.keyboard.press('Enter');
+    await expect(details).toHaveJSProperty('open', true);
+    await expect(firstSource).toBeVisible();
+    await page.keyboard.press('Tab');
+    await expect(firstSource).toBeFocused();
+    if (housingShown) {
+      await expect(summary).toHaveText('Comparer les annonces et les sources');
+      for (const id of [
+        'roussel-campagne-fiche-logement-20261209',
+        'bfm-business-fnaim-20261208-530s',
+      ]) {
+        await expect(
+          details.locator(`[data-source-id="${id}"]`).getByRole('link'),
+        ).toHaveAttribute('href', sourcesById.get(id)!.url);
+      }
+    }
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(320);
+    await summary.press('Enter');
+    await expect(details).toHaveJSProperty('open', false);
+    await expect(firstSource).toBeHidden();
+  } finally {
+    await page.close();
   }
 });
 
