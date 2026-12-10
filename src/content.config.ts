@@ -88,6 +88,16 @@ export const collections = {
     schema: z.strictObject({
       from: z.string().regex(/^[a-f0-9]{64}$/),
       alt: z.string().trim().min(1).max(250),
+      milestones: z
+        .array(
+          z.strictObject({
+            period: z.string().trim().min(1).max(90),
+            fact: z.string().trim().min(1).max(220),
+          }),
+        )
+        .min(2)
+        .max(5)
+        .optional(),
     }),
   }),
   articles: defineCollection({

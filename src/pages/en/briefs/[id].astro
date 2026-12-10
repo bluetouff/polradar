@@ -40,31 +40,64 @@ const Content = brief.body ? (await render(brief.body)).Content : undefined;
       <h1>{brief.title}</h1>
       <p class="en-lede">{brief.description}</p>
     </header>
+    {brief.milestones && (
+      <section class="en-stack">
+        <h2>Key details</h2>
+        <ol class="en-list" role="list">
+          {brief.milestones.map(({ period, fact }) => (
+            <li>
+              <strong>{period}</strong>
+              <p>{fact}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+    {(Content || brief.documentDate || brief.eventDate) && (
+      <div class="en-brief-body">
+        {brief.illustration && (
+          <img
+            class="en-brief-illustration"
+            src={brief.illustration.src}
+            alt={brief.illustration.alt}
+            width={briefIllustrationWidth}
+            height={briefIllustrationHeight}
+            decoding="async"
+          />
+        )}
+        {Content && <Content />}
+        {brief.documentDate && (
+          <p>
+            The original document is dated{' '}
+            <time datetime={brief.documentDate}>
+              {englishDate(brief.documentDate)}
+            </time>
+            .
+          </p>
+        )}
+        {brief.eventDate && (
+          <p>
+            Announced event date{' '}
+            <time datetime={brief.eventDate}>
+              {englishDate(brief.eventDate)}
+            </time>
+            .
+          </p>
+        )}
+      </div>
+    )}
     {Content && (
-      <>
-        <div class="en-brief-body">
-          {brief.illustration && (
-            <img
-              class="en-brief-illustration"
-              src={brief.illustration.src}
-              alt={brief.illustration.alt}
-              width={briefIllustrationWidth}
-              height={briefIllustrationHeight}
-              decoding="async"
-            />
-          )}
-          <Content />
-        </div>
-        <p class="en-note">
-          <a rel="license" href="/licences/#editions">
-            Polradar · CC BY 4.0
-          </a>
-        </p>
-      </>
+      <p class="en-note">
+        <a rel="license" href="/licences/#editions">
+          Polradar · CC BY 4.0
+        </a>
+      </p>
     )}
     <p>
       <a href={brief.originalUrl} hreflang="fr">
-        {Content ? 'Original brief (French)' : 'Read the full brief (French)'}
+        {brief.coverage === 'full'
+          ? 'Original brief (French)'
+          : 'Read the full brief (French)'}
       </a>
     </p>
   </article>

@@ -1,5 +1,5 @@
 ---
-from: 32179b224fb944c24d2984665fef9cf2896dc7336d83a460f32fa541b927f79b
+from: 6ce712dbf7ac8f64d7ecdb2c2fffcfd0fdc3fbb2e51a0fefb926ded712dc2bb2
 alt: Two microphones and building plans in front of a block of flats.
 ---
 

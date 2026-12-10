@@ -24,6 +24,7 @@ const olderEditions = editions.slice(recentEditions.length);
     page === 1 ? 'Brèves de campagne' : 'Brèves de campagne · page ' + page
   }
   section="/breves/"
+  alternatePath={page === 1 ? '/en/briefs/' : undefined}
   description="Les annonces de candidature, les programmes et les décisions des partis pour la présidentielle de 2027."
 >
   <header class="brief-index-header editorial-heading editorial-corner">
