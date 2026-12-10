@@ -29,7 +29,7 @@ test('the English directory and export link every calculator to its paired examp
   try {
     await page.goto(directory);
     const links = await page
-      .locator('.calculator-route[href^="/en/simulators/"]')
+      .locator('.daily-tool[href^="/en/simulators/"]')
       .evaluateAll((rows) => rows.map((row) => row.getAttribute('href')));
     const published = await (
       await request.get('/api/presentations-en.json')

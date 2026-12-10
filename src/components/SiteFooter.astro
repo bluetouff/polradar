@@ -2,8 +2,12 @@
 import SupportLink from './SupportLink.astro';
 import BrandLogo from './BrandLogo.astro';
 import { meta, formatDate } from '../lib/data';
-import { footerColumns as columns } from '../lib/footer-links';
-const { language } = Astro.props as { language?: 'fr' };
+import { englishFooterColumns, footerColumns } from '../lib/footer-links';
+import { englishDate } from '../lib/english';
+const { language = 'fr' } = Astro.props as { language?: 'fr' | 'en' };
+const english = language === 'en';
+const home = english ? '/en/' : '/';
+const columns = english ? englishFooterColumns : footerColumns;
 const legacySection = new Map([
   ['Explorer', ['candidats', 'programmes']],
   ['Suivre la campagne', ['campagne', 'donnees']],
@@ -15,22 +19,42 @@ const legacySection = new Map([
   <div class="footer-inner">
     <div class="footer-intro">
       <div>
-        <a href="/" class="footer-brand" aria-label="Polradar, accueil">
+        <a
+          href={home}
+          class="footer-brand"
+          aria-label={english ? 'Polradar home' : 'Polradar, accueil'}
+        >
           <BrandLogo />
         </a>
         <p>
-          Présidentielle française 2027
+          {english
+            ? '2027 French presidential election'
+            : 'Présidentielle française 2027'}
           <br />
-          Programmes, candidatures et campagne.
+          {english
+            ? 'Candidates, policies and campaign coverage.'
+            : 'Programmes, candidatures et campagne.'}
         </p>
       </div>
-      <a href="/suivi/" class="footer-follow">
-        <span>
-          Mon suivi<small>Choisir mes candidats et mes thèmes</small>
-        </span>
-      </a>
+      {english ? (
+        <a href="/en/radar/" class="footer-follow">
+          <span>
+            Polling radar<small>Read surveys and check the sources</small>
+          </span>
+        </a>
+      ) : (
+        <a href="/suivi/" class="footer-follow">
+          <span>
+            Mon suivi<small>Choisir mes candidats et mes thèmes</small>
+          </span>
+        </a>
+      )}
     </div>
-    <nav class="footer-columns" aria-label="Plan du site" id="plan-du-site">
+    <nav
+      class="footer-columns"
+      aria-label={english ? 'Site directory' : 'Plan du site'}
+      id="plan-du-site"
+    >
       {columns.map((column) => (
         <div>
           {Astro.url.pathname === '/' &&
@@ -41,8 +65,10 @@ const legacySection = new Map([
               ))}
           <h2 class={`menu-${column.icon}`}>{column.title}</h2>
           <div class="footer-links">
-            {column.links.map(([url, label]) => (
-              <a href={url}>{label}</a>
+            {column.links.map(([url, label, linkLanguage]) => (
+              <a href={url} hreflang={linkLanguage}>
+                {label}
+              </a>
             ))}
           </div>
         </div>
@@ -50,18 +76,31 @@ const legacySection = new Map([
     </nav>
     <div class="footer-meta">
       <p>
-        Corpus mis à jour le{' '}
+        {english ? 'Corpus updated' : 'Corpus mis à jour le'}{' '}
         <time datetime={meta.corpusUpdated}>
-          {formatDate(meta.corpusUpdated)}
+          {english
+            ? englishDate(meta.corpusUpdated)
+            : formatDate(meta.corpusUpdated)}
         </time>
-        <span> · Sélection non exhaustive</span>
+        <span>
+          {' '}
+          · {english ? 'Selected records' : 'Sélection non exhaustive'}
+        </span>
       </p>
       <div class="footer-resources">
-        <SupportLink />
-        <a href="/en/" hreflang="en" lang="en">
-          English
+        <SupportLink language={language} />
+        {english ? (
+          <a href="/" hreflang="fr" lang="fr">
+            Français
+          </a>
+        ) : (
+          <a href="/en/" hreflang="en" lang="en">
+            English
+          </a>
+        )}
+        <a href="/licences/" hreflang={english ? 'fr' : undefined}>
+          {english ? 'Licences and credits (French)' : 'Licences et crédits'}
         </a>
-        <a href="/licences/">Licences et crédits</a>
         <a href={meta.repository} target="_blank" rel="noopener noreferrer">
           GitHub
         </a>
@@ -77,7 +116,9 @@ const legacySection = new Map([
         <span>website by</span>
         <a href="https://bluetouff.com/">bluetouff</a>
       </span>
-      <a href="/reperes/">Calendrier électoral</a>
+      <a href={english ? '/en/election-calendar/' : '/reperes/'}>
+        {english ? 'Election calendar' : 'Calendrier électoral'}
+      </a>
     </div>
   </div>
 </footer>

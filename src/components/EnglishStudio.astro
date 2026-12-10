@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import '../styles/studio.css';
 import EnglishPollSources from './EnglishPollSources.astro';
 import EnglishPollTable from './EnglishPollTable.astro';
 import {
@@ -58,49 +60,83 @@ const embed =
   description="Preview and export English charts for the French presidential election, with original survey notices and downloadable data."
   mainClass="en-shell"
 >
-  <header class="en-heading">
-    <h1>Chart Studio</h1>
-    <p>
-      Export polling charts with the figures, dates and original notices behind
-      them.
-    </p>
-    <nav class="en-chips" aria-label="Charts">
-      {englishStudioCharts.map(({ slug, label }) => (
-        <a
-          class="en-action"
-          href={studioPage(slug)}
-          aria-current={chart?.slug === slug ? 'true' : undefined}
-        >
-          {label}
-        </a>
-      ))}
-    </nav>
+  <header class="studio-title">
+    <span class="studio-mark">
+      <Icon name="sondages" />
+    </span>
+    <div>
+      <h1>Chart Studio</h1>
+      <p>
+        Download polling charts, the figures they show and the original survey
+        notices.
+      </p>
+    </div>
+    <a href="/en/radar/">
+      Polling Radar <Icon name="arrow" />
+    </a>
   </header>
 
   {chart && graphic && chartUrl && dataset && evidence ? (
-    <div class="en-columns en-studio-columns">
-      <section class="en-panel en-stack">
-        <h2>{chart.title}</h2>
-        <p class="en-note">
-          {evidence.institute} · Fieldwork {fieldwork(evidence)}
-        </p>
-        <div class="en-chips" aria-label="Downloads">
-          <a
-            data-studio-svg
-            class="en-action"
-            download={downloadName + '.svg'}
-            href={chartUrl}
-          >
-            SVG
-          </a>
-          <a class="en-action" download={downloadName + '.csv'} href={dataset}>
-            CSV
-          </a>
-          <button data-studio-png class="en-action" type="button" hidden>
-            PNG
+    <div class="studio-desk">
+      <div class="studio-controls">
+        <section>
+          <h2>Data series</h2>
+          <nav class="en-studio-series" aria-label="Charts">
+            {englishStudioCharts.map(({ slug, label }) => (
+              <a
+                href={studioPage(slug)}
+                aria-current={chart.slug === slug ? 'page' : undefined}
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
+        </section>
+        <section class="studio-options">
+          <h2>Downloads</h2>
+          <div class="en-chips" aria-label="Downloads">
+            <a
+              data-studio-svg
+              class="en-action"
+              download={downloadName + '.svg'}
+              href={chartUrl}
+            >
+              SVG
+            </a>
+            <a
+              class="en-action"
+              download={downloadName + '.csv'}
+              href={dataset}
+            >
+              CSV
+            </a>
+            <button data-studio-png type="button" hidden>
+              PNG
+            </button>
+          </div>
+          <p class="en-note" role="status" data-studio-status></p>
+        </section>
+        <details class="studio-options">
+          <summary>Embed the live chart</summary>
+          <label>
+            HTML embed code
+            <textarea data-studio-embed readonly rows="4">{embed}</textarea>
+          </label>
+          <button data-studio-copy type="button" hidden>
+            Copy embed code
           </button>
-        </div>
-        <p class="en-note" role="status" data-studio-status></p>
+          <p class="en-note" role="status" data-studio-copy-status></p>
+        </details>
+      </div>
+      <section class="studio-proof">
+        <header class="studio-proof-head">
+          <div>
+            <h2>{chart.title}</h2>
+            <p>
+              {evidence.institute} · Fieldwork {fieldwork(evidence)}
+            </p>
+          </div>
+        </header>
         <figure>
           <img
             data-studio-preview
@@ -110,32 +146,20 @@ const embed =
             alt={alt}
           />
         </figure>
-      </section>
-
-      <section class="en-panel en-stack">
-        <h2>Data and publication</h2>
-        <p class="en-note">
-          Chart <a href={studioRights.workUrl}>CC BY 4.0</a> · Third-party data
-          and documents retain their producers’ terms.
-        </p>
-        <EnglishPollSources poll={chart} />
-        <details>
-          <summary>Show the numbers</summary>
-          <EnglishPollTable poll={chart} />
-        </details>
-        <details>
-          <summary>Embed the live chart</summary>
-          <div class="en-stack">
-            <label class="en-field">
-              HTML embed code
-              <textarea data-studio-embed readonly rows="4">{embed}</textarea>
-            </label>
-            <button data-studio-copy class="en-action" type="button" hidden>
-              Copy embed code
-            </button>
-            <p class="en-note" role="status" data-studio-copy-status></p>
-          </div>
-        </details>
+        <div class="studio-refs en-stack">
+          <h2>Sources and reuse</h2>
+          <EnglishPollSources poll={chart} />
+          <p class="en-note">
+            Chart <a href={studioRights.workUrl}>CC BY 4.0</a> · Third-party
+            data and documents retain their producers’ terms.
+          </p>
+        </div>
+        <div class="studio-table">
+          <details>
+            <summary>Show the numbers</summary>
+            <EnglishPollTable poll={chart} />
+          </details>
+        </div>
       </section>
     </div>
   ) : (
@@ -209,35 +233,28 @@ const embed =
 </script>
 
 <style>
-  .en-studio-columns {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.75fr);
+  .en-studio-series {
+    display: grid;
+    margin-block-start: 0.4rem;
   }
-  .en-action[aria-current] {
-    border-color: var(--accent);
-    background-color: #235862;
-    color: #f4f8f8;
+  .en-studio-series a {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--target-size);
+    padding: 0.35rem 0.55rem;
+    border-block-start: 1px solid var(--line);
   }
-  .en-studio-columns img {
-    width: 100%;
-    max-width: 448px;
-    height: auto;
+  .en-studio-series a[aria-current='page'] {
+    background: var(--light);
+    font-weight: 650;
+  }
+  .studio-controls .en-chips {
+    margin-block-start: 0.4rem;
+  }
+  .studio-controls [data-studio-png] {
+    margin: 0;
   }
   [role='status']:empty {
     display: none;
-  }
-  textarea {
-    min-width: 0;
-    max-width: 100%;
-    padding: 0.5rem;
-    color: var(--ink);
-    background-color: var(--en-tint);
-    border: 1px solid var(--en-rule);
-    border-radius: 0.4rem;
-    font: 0.83rem/1.5 var(--mono);
-  }
-  @media (max-width: 820px) {
-    .en-studio-columns {
-      grid-template-columns: minmax(0, 1fr);
-    }
   }
 </style>

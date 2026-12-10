@@ -64,3 +64,47 @@ export const footerColumns = [
     ],
   },
 ];
+
+export const englishFooterColumns = [
+  {
+    title: 'Explore',
+    icon: 'people',
+    links: [
+      ['/en/candidates/', 'Candidates'],
+      ['/en/issues/', 'Policy questions'],
+      ['/en/explainers/', 'Explainers'],
+      ['/en/search/', 'Search the evidence'],
+    ],
+  },
+  {
+    title: 'Compare',
+    icon: 'exchange',
+    links: [
+      ['/en/compare/', 'Candidate policies'],
+      ['/en/compare/retirement-age/', 'Retirement rules and proposals'],
+      ['/en/evolution/', 'Changes in policy positions'],
+      ['/en/simulators/', 'Policy calculators'],
+    ],
+  },
+  {
+    title: 'Follow the election',
+    icon: 'historique',
+    links: [
+      ['/en/briefs/', 'Campaign briefs'],
+      ['/en/election-calendar/', 'Election calendar'],
+      ['/en/radar/', 'Polling radar'],
+      ['/en/studio/', 'Chart studio'],
+    ],
+  },
+  {
+    title: 'About the project',
+    icon: 'source',
+    links: [
+      ['/en/data/', 'Data, API and MCP'],
+      ['/en/method/', 'Evidence method'],
+      ['/credits-photos/', 'Photo credits (French)', 'fr'],
+      ['/mentions/', 'Legal notice (French)', 'fr'],
+      ['/mentions/confidentialite/', 'Privacy policy (French)', 'fr'],
+    ],
+  },
+];

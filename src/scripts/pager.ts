@@ -8,6 +8,7 @@ import {
 
 export function bindPager(root: HTMLElement, onPage: (page: number) => void) {
   const navs = [...root.querySelectorAll<HTMLElement>(':scope > [data-pager]')];
+  const language = root.dataset.language === 'en' ? 'en' : 'fr';
   root.addEventListener('click', (event) => {
     if (
       event.defaultPrevented ||
@@ -29,8 +30,8 @@ export function bindPager(root: HTMLElement, onPage: (page: number) => void) {
   return (r: PageRange, href: (page: number) => string) => {
     for (const nav of navs) {
       nav.hidden = r.pages === 1;
-      nav.querySelector('.pager-range')!.textContent = rangeText(r);
-      const links = pagerLinks(r).map((item) => {
+      nav.querySelector('.pager-range')!.textContent = rangeText(r, language);
+      const links = pagerLinks(r, language).map((item) => {
         const clickable = item.number !== null && item.kind !== 'current';
         const el = document.createElement(clickable ? 'a' : 'span');
         el.className = 'pager-' + item.kind;
