@@ -131,7 +131,7 @@ test('les premières données sont visibles sur un téléphone sans défiler', a
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const cases = [
-    ['/', '.home-choices a[href="/comparer/"]'],
+    ['/', '.home-brief-lead h3'],
     ['/sondages/', '#poll-bars .poll-bar-row'],
     ['/mesures/', '#measure-results h3'],
     ['/numerique/ce-qui-changerait/', '.law-card h3'],
@@ -147,6 +147,13 @@ test('les premières données sont visibles sur un téléphone sans défiler', a
     await expect(page.locator(target).first(), route).toBeInViewport({
       ratio: 0.9,
     });
+    if (route === '/') {
+      await expect(
+        page
+          .getByRole('navigation', { name: 'Navigation principale' })
+          .getByRole('link', { name: 'Comparer', exact: true }),
+      ).toBeInViewport({ ratio: 0.9 });
+    }
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
       route,
