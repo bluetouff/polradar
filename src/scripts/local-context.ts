@@ -13,7 +13,11 @@ async function json(path: string) {
   if (!r.ok) throw Error('Données locales indisponibles');
   return r.json() as Promise<unknown>;
 }
-export function territoryContext(root: HTMLElement, aplUrl: string) {
+export function territoryContext(
+  root: HTMLElement,
+  aplUrl: string,
+  language: 'fr' | 'en' = 'fr',
+) {
   const areas = JSON.parse(root.dataset.areas!) as Department[];
   let health: Promise<unknown> | undefined;
   return async (code: string, current: () => boolean) => {
@@ -50,6 +54,7 @@ export function territoryContext(root: HTMLElement, aplUrl: string) {
       apl,
       territoryDepartment(code, areas),
       record,
+      language,
     )) {
       const term = root.querySelector('[data-context-field="' + f.key + '"]')!;
       term.querySelector('dt span')!.textContent = f.label;
@@ -63,6 +68,9 @@ export function territoryContext(root: HTMLElement, aplUrl: string) {
       '[data-local-election]',
     )!;
     vote.hidden = !record?.[3];
-    vote.href = '/communes/#commune=' + code;
+    vote.href =
+      (language === 'en' ? '/en/local-results/' : '/communes/') +
+      '#commune=' +
+      code;
   };
 }

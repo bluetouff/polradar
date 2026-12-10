@@ -2,14 +2,15 @@
 import Icon from './Icon.astro';
 interface Props {
   label: string;
+  language?: 'fr' | 'en';
 }
-const { label } = Astro.props;
+const { label, language = 'fr' } = Astro.props;
 ---
 
 <details class="visual-controls" hidden open>
   <summary>
     <Icon name="filter" />
-    <strong>Filtres</strong>
+    <strong>{language === 'en' ? 'Filters' : 'Filtres'}</strong>
     <span>{label}</span>
   </summary>
   <slot />

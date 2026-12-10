@@ -1,0 +1,284 @@
+---
+import DossierLinks from './DossierLinks.astro';
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import CommuneRound from './CommuneRound.astro';
+import elections from '../data/communes-2022.json';
+import provenance from '../data/communes-2022-sources.json';
+import {
+  communeLink,
+  integerLabel,
+  vacancyLabel,
+  readCommune,
+} from '../lib/communes.mjs';
+import { communeLabels } from '../lib/commune-labels';
+import '../styles/communes.css';
+
+const { language = 'fr' } = Astro.props as { language?: 'fr' | 'en' };
+const english = language === 'en';
+const t = (fr: string, en: string) => (english ? en : fr);
+const number = (value: number) => integerLabel(value, language);
+const title = t(
+  'La présidentielle dans ma commune',
+  'Presidential election results by municipality',
+);
+const labels = communeLabels[language];
+const { preview, rounds } = elections;
+const [code, first, second, housing] = readCommune(
+  preview.record,
+  String(preview.record[0]),
+  rounds.map(({ candidates }) => candidates.length),
+);
+const dates = new Intl.DateTimeFormat(t('fr-FR', 'en-GB'), {
+  dateStyle: 'long',
+  timeZone: 'Europe/Paris',
+});
+const links = [
+  [
+    't1-subcom.txt',
+    t(
+      'Ministère de l’Intérieur · résultats définitifs du premier tour',
+      'Interior Ministry · final first-round results',
+    ),
+  ],
+  [
+    't2-subcom.txt',
+    t(
+      'Ministère de l’Intérieur · résultats définitifs du second tour',
+      'Interior Ministry · final run-off results',
+    ),
+  ],
+  [
+    'comparateur.zip',
+    t(
+      'Insee · comparateur de territoires',
+      'Insee · local area comparison data',
+    ),
+  ],
+  [
+    'commune_2022.csv',
+    t(
+      'Insee · Code officiel géographique 2022',
+      'Insee · 2022 official geographic codes',
+    ),
+  ],
+  [
+    'passage.zip',
+    t(
+      'Insee · correspondance des communes 2022–2026',
+      'Insee · matching municipalities between 2022 and 2026',
+    ),
+  ],
+].map(([file, title]) => ({
+  ...provenance.find((item) => item.file === file)!,
+  title,
+}));
+const archive =
+  'https://www.archives-resultats-elections.interieur.gouv.fr/resultats/presidentielle-2022/';
+---
+
+<Base
+  language={language}
+  title={title}
+  section="/communes/"
+  description={t(
+    'Les résultats définitifs des deux tours de 2022 dans ' +
+      number(elections.count) +
+      ' communes, avec la participation et les chiffres de l’Insee.',
+    'Final results from both rounds of France’s 2022 presidential election in ' +
+      number(elections.count) +
+      ' municipalities, with turnout and Insee census figures.',
+  )}
+>
+  <header class="page-title feature-title">
+    <span class="feature-emblem">
+      <Icon name="map-pin" />
+    </span>
+    <div>
+      <h1>{title}</h1>
+      <p>
+        {number(elections.count)}{' '}
+        {t(
+          'communes · Résultats définitifs des deux tours de 2022',
+          'municipalities · Final results from both rounds in 2022',
+        )}
+      </p>
+    </div>
+  </header>
+  <DossierLinks communes language={language} />
+  <p>
+    <a href={labels.territory + communeLink(code)} id="commune-territory">
+      {t(
+        'Comprendre les chiffres locaux · logement et soins ↗',
+        'Local housing and GP figures ↗',
+      )}
+    </a>
+  </p>
+  <div class="commune-picker">
+    <form id="commune-search" role="search" hidden>
+      <label for="commune-query">
+        {t('Nom de commune ou code Insee', 'Municipality name or Insee code')}
+      </label>
+      <div class="commune-input">
+        <input
+          id="commune-query"
+          type="search"
+          autocomplete="off"
+          maxlength="80"
+          placeholder={t('Ex. ', 'For example, ') + preview.name}
+          aria-controls="commune-matches"
+        />
+        <button type="submit" class="button primary">
+          {t('Rechercher', 'Search')}
+        </button>
+      </div>
+      <ul
+        id="commune-matches"
+        aria-label={t('Communes trouvées', 'Matching municipalities')}
+        hidden
+      ></ul>
+    </form>
+    <p id="commune-status" role="status"></p>
+    <div class="commune-examples" id="commune-examples" hidden>
+      <a href="#commune=75056">Paris</a>
+      <a href="#commune=13055">Marseille</a>
+      <a href="#commune=69123">Lyon</a>
+      <a href="#commune=97120">Pointe-à-Pitre</a>
+    </div>
+    <noscript>
+      <p>
+        {t('Exemple à ', 'Example for ')}
+        {preview.name}.{' '}
+        <a href={archive}>
+          {t(
+            'Consulter les autres communes dans les archives du ministère ↗',
+            'Find other municipalities in the ministry’s archives ↗',
+          )}
+        </a>
+      </p>
+    </noscript>
+  </div>
+  <section class="commune-report" aria-labelledby="commune-name">
+    <div class="commune-heading">
+      <div>
+        <div class="commune-kicker">
+          <span>{t('Présidentielle 2022', '2022 presidential election')}</span>
+          <span>
+            {t('Code Insee', 'Insee code')}{' '}
+            <span id="commune-code">{code}</span>
+          </span>
+        </div>
+        <h2 id="commune-name">{preview.name}</h2>
+      </div>
+      <a
+        class="commune-permalink"
+        id="commune-permalink"
+        href={communeLink(code)}
+        hidden
+      >
+        {t('Lien de la commune ↗', 'Link to this municipality ↗')}
+      </a>
+    </div>
+    <div class="commune-rounds">
+      <CommuneRound
+        counts={first}
+        round={rounds[0]}
+        index={0}
+        language={language}
+      />
+      <div class="commune-later">
+        <CommuneRound
+          counts={second}
+          round={rounds[1]}
+          index={1}
+          language={language}
+        />
+        <div class="commune-context">
+          <div>
+            <h3>{t('Recensement 2023', '2023 census')}</h3>
+            <p>
+              {t(
+                'Insee · périmètre communal au 1er janvier 2026',
+                'Insee · municipal boundaries as at 1 January 2026',
+              )}
+            </p>
+          </div>
+          <dl id="commune-context-values" hidden={!housing}>
+            <div>
+              <dt>Population</dt>
+              <dd id="commune-population">
+                {housing ? number(housing[0]) : ''}
+              </dd>
+            </div>
+            <div>
+              <dt>{t('Logements vacants', 'Vacant dwellings')}</dt>
+              <dd id="commune-vacancy">
+                {housing ? vacancyLabel(housing[2], housing[1], language) : ''}
+              </dd>
+            </div>
+          </dl>
+          <p id="commune-context-unavailable" hidden={Boolean(housing)}>
+            {t(
+              'Indicateurs indisponibles pour ce périmètre.',
+              'No indicators are available for this area.',
+            )}
+          </p>
+        </div>
+        <section class="commune-upcoming" aria-labelledby="commune-2027">
+          <h3 id="commune-2027">{t('Résultats 2027', '2027 results')}</h3>
+          <p>
+            {t(
+              'À venir après leur publication officielle.',
+              'Available after official publication.',
+            )}
+          </p>
+        </section>
+      </div>
+    </div>
+  </section>
+  <details class="commune-sources">
+    <summary>{t('Sources et périmètre', 'Sources and coverage')}</summary>
+    <p>
+      {t(
+        'Les voix sont celles des résultats définitifs. La participation rapporte les votants aux inscrits. Le repère France entière inclut le vote des Français de l’étranger.',
+        'Vote counts come from the final results. Turnout is the share of registered voters who voted. The national benchmark includes votes cast by French citizens abroad.',
+      )}
+    </p>
+    <p>
+      {t(
+        'La recherche utilise les communes du scrutin de 2022. Le vote consulaire et le résultat territorial de Wallis-et-Futuna sont consultables dans les archives du ministère.',
+        'Search uses the municipalities as defined for the 2022 election. The ministry’s archives contain the consular vote and the territorial result for Wallis and Futuna.',
+      )}
+    </p>
+    <p>
+      {t(
+        'Le recensement apparaît pour ' +
+          number(elections.withContext) +
+          ' communes dont le périmètre a pu être rapproché entre 2022 et 2026. La part de logements vacants est calculée sur l’ensemble des logements.',
+        'Census figures cover ' +
+          number(elections.withContext) +
+          ' municipalities whose boundaries could be matched between 2022 and 2026. The vacancy rate is a share of all dwellings.',
+      )}
+    </p>
+    <ul>
+      {links.map(({ title, source, url, updated }) => (
+        <li>
+          <a href={source}>{title} ↗</a>
+          {' · '}
+          <a href={url}>{t('Fichier source', 'Source file')} ↗</a>
+          {updated && <span> · {dates.format(new Date(updated))}</span>}
+        </li>
+      ))}
+      <li>
+        <a href={archive}>
+          {t(
+            'Archives électorales du ministère',
+            'Interior Ministry election archives',
+          )}{' '}
+          ↗
+        </a>
+      </li>
+    </ul>
+  </details>
+  <script src="../scripts/communes.ts"></script>
+</Base>

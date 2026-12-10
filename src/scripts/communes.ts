@@ -1,4 +1,5 @@
 import elections from '../data/communes-2022.json';
+import { communeLabels } from '../lib/commune-labels';
 import {
   communeDataPath,
   communeLink,
@@ -12,6 +13,9 @@ import {
   vacancyLabel,
 } from '../lib/communes.mjs';
 
+const language = document.documentElement.lang === 'en' ? 'en' : 'fr';
+const labels = communeLabels[language];
+const number = (value: number) => integerLabel(value, language);
 const form = document.querySelector<HTMLFormElement>('#commune-search')!;
 const input = document.querySelector<HTMLInputElement>('#commune-query')!;
 const results = document.querySelector<HTMLUListElement>('#commune-matches')!;
@@ -65,7 +69,7 @@ function updateText(
 function showReport(name: string, record: ReturnType<typeof readCommune>) {
   const [code, first, final, context] = record;
   const panels = [first, final].map((counts, index) =>
-    describeBallot(counts, elections.rounds[index].candidates),
+    describeBallot(counts, elections.rounds[index].candidates, language),
   );
   updateText('#commune-code', code);
   updateText('#commune-name', name);
@@ -74,8 +78,8 @@ function showReport(name: string, record: ReturnType<typeof readCommune>) {
     document.querySelector<HTMLAnchorElement>('#commune-territory');
   if (territory)
     territory.href = context
-      ? '/territoires/' + communeLink(code)
-      : '/territoires/';
+      ? labels.territory + communeLink(code)
+      : labels.territory;
   for (const [index, card] of roundCards.entries()) {
     const panel = panels[index];
     updateText('[data-participation]', panel.participants, card);
@@ -90,7 +94,7 @@ function showReport(name: string, record: ReturnType<typeof readCommune>) {
       'blank',
       'invalid',
     ] as const)
-      updateText(`[data-total="${field}"]`, integerLabel(panel[field]), card);
+      updateText(`[data-total="${field}"]`, number(panel[field]), card);
     card.querySelector<HTMLElement>('[data-expressed]')!.hidden =
       panel.expressed === 0;
     card.querySelector<HTMLElement>('[data-no-expressed]')!.hidden =
@@ -104,7 +108,7 @@ function showReport(name: string, record: ReturnType<typeof readCommune>) {
         updateText('[data-candidate-score]', candidate.score, row);
         updateText(
           '[data-candidate-votes]',
-          `${integerLabel(candidate.count)} voix`,
+          labels.votes(candidate.count),
           row,
         );
         row
@@ -117,10 +121,10 @@ function showReport(name: string, record: ReturnType<typeof readCommune>) {
     context === null;
   document.querySelector<HTMLElement>('#commune-context-unavailable')!.hidden =
     context !== null;
-  updateText('#commune-population', context ? integerLabel(context[0]) : '');
+  updateText('#commune-population', context ? number(context[0]) : '');
   updateText(
     '#commune-vacancy',
-    context ? vacancyLabel(context[2], context[1]) : '',
+    context ? vacancyLabel(context[2], context[1], language) : '',
   );
 }
 
@@ -132,19 +136,18 @@ async function loadReport() {
   if (!code || code === preview[0]) {
     showReport(elections.preview.name, preview);
     status.textContent = code
-      ? `Résultats affichés · ${elections.preview.name} (${code}).`
+      ? labels.showing(elections.preview.name, code)
       : location.hash.startsWith('#commune=')
-        ? 'Le lien de cette commune est incomplet.'
+        ? labels.incomplete
         : '';
     return;
   }
-  status.textContent = 'Chargement des résultats…';
+  status.textContent = labels.loading;
   try {
     const entry = (await getIndex()).find((item) => item.code === code);
     if (revision !== reportRevision) return;
     if (!entry) {
-      status.textContent =
-        'Ce code Insee ne figure pas dans les résultats communaux de 2022.';
+      status.textContent = labels.missing;
       return;
     }
     const response = await fetch(
@@ -160,11 +163,9 @@ async function loadReport() {
       sizes,
     );
     showReport(entry.name, record);
-    status.textContent = `Résultats affichés · ${entry.name} (${entry.code}).`;
+    status.textContent = labels.showing(entry.name, entry.code);
   } catch {
-    if (revision === reportRevision)
-      status.textContent =
-        'Les résultats de cette commune sont momentanément indisponibles.';
+    if (revision === reportRevision) status.textContent = labels.unavailable;
   }
 }
 
@@ -179,10 +180,10 @@ async function search(submitted: boolean) {
   const query = searchKey(input.value);
   results.hidden = true;
   if (query.length < 2) {
-    status.textContent = submitted ? 'Saisissez au moins deux caractères.' : '';
+    status.textContent = submitted ? labels.minimum : '';
     return;
   }
-  status.textContent = 'Recherche…';
+  status.textContent = labels.searching;
   try {
     const matches = searchCommunes(await getIndex(), query);
     if (revision !== searchRevision) return;
@@ -220,13 +221,10 @@ async function search(submitted: boolean) {
       }),
     );
     results.hidden = matches.length === 0;
-    status.textContent = matches.length
-      ? 'Choisissez une commune.'
-      : 'Aucune commune trouvée.';
+    status.textContent = matches.length ? labels.choose : labels.empty;
   } catch {
     if (revision === searchRevision)
-      status.textContent =
-        'Le répertoire des communes est momentanément indisponible.';
+      status.textContent = labels.indexUnavailable;
   }
 }
 

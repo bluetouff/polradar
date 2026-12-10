@@ -23,6 +23,8 @@ async function loadFile(url: string) {
   return response.json();
 }
 function start(root: HTMLElement) {
+  const language = document.documentElement.lang === 'en' ? 'en' : 'fr';
+  const t = (fr: string, en: string) => (language === 'en' ? en : fr);
   const form = root.querySelector<HTMLFormElement>('[data-form]')!,
     input = form.querySelector('input')!;
   const matches = root.querySelector<HTMLUListElement>('#territory-matches')!,
@@ -48,7 +50,7 @@ function start(root: HTMLElement) {
   const extra =
     contextArea && root.dataset.crossApl
       ? import('./local-context').then(({ territoryContext }) =>
-          territoryContext(contextArea, root.dataset.crossApl!),
+          territoryContext(contextArea, root.dataset.crossApl!, language),
         )
       : undefined;
   const known = () =>
@@ -82,8 +84,10 @@ function start(root: HTMLElement) {
     matches.hidden = true;
   }
   function statusError() {
-    feedback.textContent =
-      'Chargement impossible. Vous pouvez relancer la recherche ou consulter le fichier officiel.';
+    feedback.textContent = t(
+      'Chargement impossible. Vous pouvez relancer la recherche ou consulter le fichier officiel.',
+      'The data could not be loaded. Try the search again or open the official file.',
+    );
   }
   async function show(code: string, reveal?: 'focus' | 'scroll') {
     const seq = ++sequence;
@@ -94,7 +98,10 @@ function start(root: HTMLElement) {
       const entry = list.find((e) => e.code === code);
       if (!entry) {
         result.hidden = true;
-        feedback.textContent = 'Code Insee absent de cet annuaire.';
+        feedback.textContent = t(
+          'Code Insee absent de cet annuaire.',
+          'This Insee code is absent from the directory.',
+        );
         return;
       }
       const record = Object.hasOwn(data, code) ? data[code] : undefined;
@@ -109,7 +116,7 @@ function start(root: HTMLElement) {
       const housing = record && typeof record === 'object' ? record : undefined;
       if (facts) {
         const fragment = document.createDocumentFragment();
-        for (const [label, val] of sruFacts(housing, !sruCard)) {
+        for (const [label, val] of sruFacts(housing, !sruCard, language)) {
           const div = document.createElement('div'),
             dt = document.createElement('dt'),
             dd = document.createElement('dd');
@@ -135,7 +142,7 @@ function start(root: HTMLElement) {
       if (figure) {
         figure.hidden = typeof record !== 'object' || record === null;
         if (record && typeof record === 'object') {
-          const { svg, alt } = sruPicture(entry.name, code, record),
+          const { svg, alt } = sruPicture(entry.name, code, record, language),
             url = sruImageUrl(svg);
           const img = figure.querySelector('img')!,
             download = figure.querySelector('a')!,
@@ -144,7 +151,7 @@ function start(root: HTMLElement) {
           img.alt = alt;
           download.href = url;
           download.download = 'polradar-sru-' + code + '.svg';
-          textarea.value = sruEmbedCode(entry.name, code, record);
+          textarea.value = sruEmbedCode(entry.name, code, record, language);
         }
       }
       selectedCode = code;
@@ -155,7 +162,11 @@ function start(root: HTMLElement) {
       feedback.textContent =
         aplCard || sruCard
           ? ''
-          : 'Résultats affichés pour ' + entry.name + ' (' + code + ').';
+          : t('Résultats affichés pour ', 'Showing results for ') +
+            entry.name +
+            ' (' +
+            code +
+            ').';
       if (reveal && location.hash === communeLink(code)) {
         if (reveal === 'focus') place.focus({ preventScroll: true });
         result.scrollIntoView({ block: 'start' });
@@ -184,7 +195,11 @@ function start(root: HTMLElement) {
     clear();
     feedback.textContent = '';
     if (query.length < 2) {
-      if (submit) feedback.textContent = 'Saisissez au moins deux caractères.';
+      if (submit)
+        feedback.textContent = t(
+          'Saisissez au moins deux caractères.',
+          'Enter at least two characters.',
+        );
       return;
     }
     try {
@@ -202,7 +217,10 @@ function start(root: HTMLElement) {
         return;
       }
       if (!items.length) {
-        feedback.textContent = 'Aucune commune trouvée pour cette recherche.';
+        feedback.textContent = t(
+          'Aucune commune trouvée pour cette recherche.',
+          'No municipality matches this search.',
+        );
         return;
       }
       for (const item of items) {
@@ -215,7 +233,10 @@ function start(root: HTMLElement) {
         matches.append(li);
       }
       matches.hidden = false;
-      feedback.textContent = 'Communes proposées : ' + items.length + '.';
+      feedback.textContent =
+        t('Communes proposées : ', 'Matching municipalities · ') +
+        items.length +
+        '.';
     } catch {
       if (seq === sequence) statusError();
     }
@@ -230,10 +251,13 @@ function start(root: HTMLElement) {
     const field = root.querySelector('textarea')!;
     try {
       await navigator.clipboard.writeText(field.value);
-      feedback.textContent = 'Code copié.';
+      feedback.textContent = t('Code copié.', 'Code copied.');
     } catch {
       field.select();
-      feedback.textContent = 'Le code est sélectionné pour la copie.';
+      feedback.textContent = t(
+        'Le code est sélectionné pour la copie.',
+        'The code is selected and ready to copy.',
+      );
     }
   });
   if (copy) copy.hidden = false;
@@ -241,13 +265,21 @@ function start(root: HTMLElement) {
     share.hidden = false;
     share.addEventListener('click', async () => {
       const code = selectedCode;
-      const url = new URL(aplCard ? aplPage : sruPage, location.origin);
+      const url = new URL(
+        language === 'en'
+          ? '/en/local-indicators/'
+          : aplCard
+            ? aplPage
+            : sruPage,
+        location.origin,
+      );
       url.hash = communeLink(code);
       shareStatus.textContent = '';
       shareFallback.hidden = true;
       try {
         await navigator.clipboard.writeText(url.href);
-        if (code === selectedCode) shareStatus.textContent = 'Lien copié.';
+        if (code === selectedCode)
+          shareStatus.textContent = t('Lien copié.', 'Link copied.');
       } catch {
         if (code !== selectedCode) return;
         shareUrl.value = url.href;

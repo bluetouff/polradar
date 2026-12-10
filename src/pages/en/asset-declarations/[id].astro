@@ -1,0 +1,14 @@
+---
+import AssetDeclarationPage from '../../../components/AssetDeclarationPage.astro';
+import { patrimoineProfiles } from '../../../lib/patrimoine.mjs';
+
+export function getStaticPaths() {
+  return patrimoineProfiles.map((person) => ({
+    params: { id: person.id },
+    props: { person },
+  }));
+}
+const { person } = Astro.props;
+---
+
+<AssetDeclarationPage person={person} language="en" />

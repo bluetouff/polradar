@@ -1,5 +1,25 @@
-export function formatDuration(value) {
-  if (value === null) return 'Non publié';
+export const airtimeLabels = {
+  fr: {
+    others: 'Autres personnalités',
+    outlets: (count) => count + ' médias',
+    published: (count) => count + ' avec des durées publiées',
+    chart: (name, value) =>
+      name + ' : répartition des durées publiées, total ' + value,
+    reading: (name, value) => name + ' : ' + value,
+  },
+  en: {
+    others: 'Other public figures',
+    outlets: (count) => count + (count === 1 ? ' outlet' : ' outlets'),
+    published: (count) => count + ' with published airtime',
+    chart: (name, value) =>
+      name + ' · distribution of published airtime, total ' + value,
+    reading: (name, value) => name + ' · ' + value,
+  },
+};
+
+/** @param {number|null} value @param {'fr'|'en'} [language] */
+export function formatDuration(value, language = 'fr') {
+  if (value === null) return language === 'en' ? 'Not published' : 'Non publié';
   const h = Math.floor(value / 3600),
     m = Math.floor((value % 3600) / 60),
     s = value % 60;

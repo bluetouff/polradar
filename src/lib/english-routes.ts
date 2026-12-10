@@ -1,5 +1,6 @@
 import economySeries from '../data/economy-series.json';
 import { englishVoteCases } from './english-votes';
+import { patrimoineProfiles } from './patrimoine.mjs';
 import {
   englishSimulatorPath,
   englishSimulators,
@@ -38,6 +39,11 @@ const pairs = [
   { fr: '/sources/', en: '/en/sources/' },
   { fr: '/methode/', en: '/en/method/' },
   { fr: '/donnees/', en: '/en/data/' },
+  { fr: '/argent-des-campagnes/', en: '/en/campaign-finance/' },
+  { fr: '/patrimoine/', en: '/en/asset-declarations/' },
+  { fr: '/temps-de-parole/', en: '/en/media-airtime/' },
+  { fr: '/communes/', en: '/en/local-results/' },
+  { fr: '/territoires/', en: '/en/local-indicators/' },
   { fr: frenchSimulatorPath, en: englishSimulatorPath },
   ...englishSimulators
     .filter(({ originalUrl }) => !originalUrl.includes('#'))
@@ -47,6 +53,14 @@ const pairs = [
 export function languagePair(path: string) {
   const pair = pairs.find(({ fr, en }) => path === fr || path === en);
   if (pair) return pair;
+  const person =
+    /^\/(?:patrimoine|en\/asset-declarations)\/([a-z0-9-]+)\/$/.exec(path)?.[1];
+  if (person && patrimoineProfiles.some(({ id }) => id === person)) {
+    return {
+      fr: '/patrimoine/' + person + '/',
+      en: '/en/asset-declarations/' + person + '/',
+    };
+  }
   const series = /^\/(?:economie|en\/economy)\/([a-z0-9-]+)\/$/.exec(path)?.[1];
   if (series && economySeries.some(({ id }) => id === series)) {
     return {

@@ -3,30 +3,57 @@ import Icon from './Icon.astro';
 import { aplPage, sruPage } from '../lib/dossiers-territoriaux';
 import { salaryPage } from '../lib/csg-paie.mjs';
 import '../styles/dossiers-terrain.css';
-const { communes = false } = Astro.props;
-const links = [
-  {
-    href: salaryPage,
-    title: 'CSG sur la fiche de paie',
-    text: 'Trois salaires bruts et quatre propositions.',
-    icon: 'fiscalite',
-  },
-  {
-    href: sruPage,
-    title: 'Logement social dans ma commune',
-    text: 'Part observée, objectif légal et carence.',
-    icon: 'logement',
-  },
-  {
-    href: aplPage,
-    title: 'Accès aux généralistes',
-    text: 'Carte des départements et données par commune.',
-    icon: 'sante',
-  },
-].filter((x) => !communes || x.href !== salaryPage);
+const { communes = false, language = 'fr' } = Astro.props;
+const english = language === 'en';
+const links = (
+  english
+    ? [
+        {
+          href: '/en/simulators/payroll-csg/',
+          title: 'CSG on a payslip',
+          text: 'Three gross salaries and four proposals.',
+          icon: 'fiscalite',
+        },
+        {
+          href: '/en/questions/logement-obligations-parc-social/',
+          title: 'Social housing in my municipality',
+          text: 'Published share, statutory target and formal non-compliance.',
+          icon: 'logement',
+        },
+        {
+          href: '/en/questions/sante-installation-medecins/',
+          title: 'Access to GPs',
+          text: 'Where GPs practise and how access is measured.',
+          icon: 'sante',
+        },
+      ]
+    : [
+        {
+          href: salaryPage,
+          title: 'CSG sur la fiche de paie',
+          text: 'Trois salaires bruts et quatre propositions.',
+          icon: 'fiscalite',
+        },
+        {
+          href: sruPage,
+          title: 'Logement social dans ma commune',
+          text: 'Part observée, objectif légal et carence.',
+          icon: 'logement',
+        },
+        {
+          href: aplPage,
+          title: 'Accès aux généralistes',
+          text: 'Carte des départements et données par commune.',
+          icon: 'sante',
+        },
+      ]
+).filter((x) => !communes || x.icon !== 'fiscalite');
 ---
 
-<nav class="terrain-links" aria-label="Dossiers chiffrés">
+<nav
+  class="terrain-links"
+  aria-label={english ? 'Evidence guides' : 'Dossiers chiffrés'}
+>
   {links.map((link) => (
     <a href={link.href}>
       <Icon name={link.icon} />

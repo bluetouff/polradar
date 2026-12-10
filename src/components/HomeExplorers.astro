@@ -2,61 +2,121 @@
 import Icon from './Icon.astro';
 import { airtime, programmeBudgets, agenda } from '../lib/visual-data';
 import { patrimoine } from '../lib/patrimoine.mjs';
+import accounts from '../data/comptes-presidentielle-2022.json';
+import communes from '../data/communes-2022.json';
+import { airtimeLabels } from '../lib/airtime-view.mjs';
 import '../styles/visuals.css';
-const month = new Intl.DateTimeFormat('fr-FR', {
+const { language = 'fr' } = Astro.props as { language?: 'fr' | 'en' };
+const english = language === 'en';
+const month = new Intl.DateTimeFormat(english ? 'en-GB' : 'fr-FR', {
   month: 'long',
   year: 'numeric',
   timeZone: 'Europe/Paris',
 }).format(new Date(`${airtime.months[0].month}-01T12:00:00Z`));
+const records = [
+  [
+    '/en/media-airtime/',
+    'microphone',
+    'Political airtime',
+    'Published radio and television airtime by public figure.',
+    airtimeLabels.en.outlets(airtime.months[0].services.length) + ' · ' + month,
+  ],
+  [
+    '/en/campaign-finance/',
+    'euro',
+    'Campaign finance',
+    'Election expenditure, reimbursement and publication dates.',
+    accounts.length + ' final accounts for 2022',
+  ],
+  [
+    '/en/asset-declarations/',
+    'source',
+    'Asset declarations',
+    'Election archives and comparable figures by person.',
+    patrimoine.declarations.length + ' sourced declarations',
+  ],
+  [
+    '/en/local-indicators/',
+    'map-pin',
+    'Local figures',
+    'Housing, access to GPs, census data and election turnout.',
+    communes.withContext.toLocaleString('en-GB') +
+      ' municipalities with census context',
+  ],
+] as const;
 ---
 
 <section class="home-explorers" aria-labelledby="explorers-title">
   <header>
-    <h2 id="explorers-title">Médias, budgets et campagne</h2>
-    <a class="inline-action" href="/communes/">
-      Résultats par commune ↗
+    <h2 id="explorers-title">
+      {english
+        ? 'Media, campaign finance and local figures'
+        : 'Médias, budgets et campagne'}
+    </h2>
+    <a
+      class="inline-action"
+      href={english ? '/en/local-results/' : '/communes/'}
+    >
+      {english ? 'Results by municipality' : 'Résultats par commune'} ↗
     </a>
   </header>
   <div class="explorer-index">
-    <a href="/temps-de-parole/">
-      <Icon name="microphone" />
-      <div>
-        <h3>Temps de parole ↗</h3>
-        <p>Télévision et radio, répartition par personnalité.</p>
-        <strong>
-          {airtime.months[0].services.length} médias · {month}
-        </strong>
-      </div>
-    </a>
-    <a href="/budget-programmes/">
-      <Icon name="euro" />
-      <div>
-        <h3>Budgets des programmes ↗</h3>
-        <p>Montants, échéances et financements annoncés.</p>
-        <strong>
-          {programmeBudgets.profiles.length} candidats ·{' '}
-          {programmeBudgets.profiles.flatMap((p) => p.entries).length} montants
-          sourcés
-        </strong>
-      </div>
-    </a>
-    <a href="/patrimoine/">
-      <Icon name="source" />
-      <div>
-        <h3>Patrimoine déclaré ↗</h3>
-        <p>Archives électorales et évolutions par personne.</p>
-        <strong>{patrimoine.declarations.length} déclarations sourcées</strong>
-      </div>
-    </a>
-    <a href="/agenda/">
-      <Icon name="map-pin" />
-      <div>
-        <h3>Carte des rendez-vous ↗</h3>
-        <p>Meetings, réunions publiques, lieux et horaires.</p>
-        <strong>
-          {agenda.events.length} dates · {agenda.cities.length} communes
-        </strong>
-      </div>
-    </a>
+    {english ? (
+      records.map(([href, icon, title, description, reading]) => (
+        <a href={href}>
+          <Icon name={icon} />
+          <div>
+            <h3>{title} ↗</h3>
+            <p>{description}</p>
+            <strong>{reading}</strong>
+          </div>
+        </a>
+      ))
+    ) : (
+      <>
+        <a href="/temps-de-parole/">
+          <Icon name="microphone" />
+          <div>
+            <h3>Temps de parole ↗</h3>
+            <p>Télévision et radio, répartition par personnalité.</p>
+            <strong>
+              {airtime.months[0].services.length} médias · {month}
+            </strong>
+          </div>
+        </a>
+        <a href="/budget-programmes/">
+          <Icon name="euro" />
+          <div>
+            <h3>Budgets des programmes ↗</h3>
+            <p>Montants, échéances et financements annoncés.</p>
+            <strong>
+              {programmeBudgets.profiles.length} candidats ·{' '}
+              {programmeBudgets.profiles.flatMap((p) => p.entries).length}{' '}
+              montants sourcés
+            </strong>
+          </div>
+        </a>
+        <a href="/patrimoine/">
+          <Icon name="source" />
+          <div>
+            <h3>Patrimoine déclaré ↗</h3>
+            <p>Archives électorales et évolutions par personne.</p>
+            <strong>
+              {patrimoine.declarations.length} déclarations sourcées
+            </strong>
+          </div>
+        </a>
+        <a href="/agenda/">
+          <Icon name="map-pin" />
+          <div>
+            <h3>Carte des rendez-vous ↗</h3>
+            <p>Meetings, réunions publiques, lieux et horaires.</p>
+            <strong>
+              {agenda.events.length} dates · {agenda.cities.length} communes
+            </strong>
+          </div>
+        </a>
+      </>
+    )}
   </div>
 </section>

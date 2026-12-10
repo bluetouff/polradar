@@ -20,8 +20,13 @@ export type Sru = {
   exempt: boolean | null;
 };
 export type Indicator = 'sru' | 'apl';
-export const aplNumber = (n: number, digits = 2) =>
-  n.toLocaleString('fr-FR', {
+export type TerritoryLanguage = 'fr' | 'en';
+export const aplNumber = (
+  n: number,
+  digits = 2,
+  language: TerritoryLanguage = 'fr',
+) =>
+  n.toLocaleString(language === 'en' ? 'en-GB' : 'fr-FR', {
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
   });
@@ -70,38 +75,88 @@ export function sruRateValue(rate: Sru['rate']) {
   return Number.isFinite(value) ? value : null;
 }
 
-export const sruRateLabel = (rate: Sru['rate']) =>
-  rate === '>25%'
+export function sruRateLabel(
+  rate: Sru['rate'],
+  language: TerritoryLanguage = 'fr',
+) {
+  if (language === 'en')
+    return rate === '>25%'
+      ? 'Over 25%'
+      : (rate?.replace(',', '.') ?? 'Not reported');
+  return rate === '>25%'
     ? 'Plus de 25 %'
     : (rate?.replace('%', ' %') ?? 'Non renseigné');
+}
 
 export function sruFacts(
   data: Sru | undefined,
   withComparison = true,
+  language: TerritoryLanguage = 'fr',
 ): [string, string][] {
+  const english = language === 'en';
+  const t = (fr: string, en: string) => (english ? en : fr);
   if (data === undefined)
-    return [['Inventaire SRU', 'Commune absente du fichier ministériel.']];
+    return [
+      [
+        t('Inventaire SRU', 'SRU inventory'),
+        t(
+          'Commune absente du fichier ministériel.',
+          'This municipality is absent from the ministry’s inventory.',
+        ),
+      ],
+    ];
   const bool = (v: boolean | null) =>
-    v === null ? 'Non renseigné' : v ? 'Oui' : 'Non';
+    v === null
+      ? t('Non renseigné', 'Not reported')
+      : v
+        ? t('Oui', 'Yes')
+        : t('Non', 'No');
   const details: [string, string][] = [
     [
-      'Logements sociaux inventoriés',
+      t('Logements sociaux inventoriés', 'Social dwellings in the inventory'),
       data.inventory === null
-        ? 'Inventaire non disponible'
-        : data.inventory.toLocaleString('fr-FR'),
+        ? t('Inventaire non disponible', 'Inventory unavailable')
+        : data.inventory.toLocaleString(t('fr-FR', 'en-GB')),
     ],
-    ['Commune dans le dispositif · 1ᵉʳ janvier 2026', bool(data.inScope)],
-    ['Commune déficitaire · 1ᵉʳ janvier 2025', bool(data.deficit)],
-    ['Carence · 2023 à 2025', bool(data.carence)],
-    ['Exemption · 2026 à 2028', bool(data.exempt)],
+    [
+      t(
+        'Commune dans le dispositif · 1ᵉʳ janvier 2026',
+        'Subject to the scheme · 1 January 2026',
+      ),
+      bool(data.inScope),
+    ],
+    [
+      t(
+        'Commune déficitaire · 1ᵉʳ janvier 2025',
+        'Below the requirement · 1 January 2025',
+      ),
+      bool(data.deficit),
+    ],
+    [
+      t(
+        'Carence · 2023 à 2025',
+        'Formal finding of non-compliance · 2023 to 2025',
+      ),
+      bool(data.carence),
+    ],
+    [
+      t('Exemption · 2026 à 2028', 'Exemption · 2026 to 2028'),
+      bool(data.exempt),
+    ],
   ];
   if (withComparison)
     details.unshift(
       [
-        'Part de logements sociaux · 1ᵉʳ janvier 2025',
-        sruRateLabel(data.rate).replace(' %', '\u00a0%'),
+        t(
+          'Part de logements sociaux · 1ᵉʳ janvier 2025',
+          'Share of social housing · 1 January 2025',
+        ),
+        sruRateLabel(data.rate, language).replace(' %', '\u00a0%'),
       ],
-      ['Objectif indiqué dans le fichier', data.target + '\u00a0%'],
+      [
+        t('Objectif indiqué dans le fichier', 'Target recorded in the source'),
+        data.target + t('\u00a0%', '%'),
+      ],
     );
   return details;
 }

@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import DossierCommune from '../../components/DossierCommune.astro';
+import { sruSource, aplSource } from '../../lib/dossiers-territoriaux';
+import '../../styles/dossiers-terrain.css';
+---
+
+<Base
+  language="en"
+  title="Housing and healthcare figures by municipality"
+  section="/territoires/"
+  description="Read official municipal data for France on social housing, access to GPs, census population, vacant dwellings and voter turnout."
+>
+  <header class="page-title feature-title">
+    <span class="feature-emblem">
+      <Icon name="map-pin" />
+    </span>
+    <div>
+      <h1>Local figures by municipality</h1>
+      <p>
+        Housing, access to GPs and election turnout, with the reference year and
+        area for each figure.
+      </p>
+    </div>
+  </header>
+  <nav class="reading-links" aria-label="Local data">
+    <a href="#commune">Find a municipality</a>
+    <a href="/en/local-results/">2022 election results</a>
+    <a href="/en/questions/sante-installation-medecins/">Access to GPs</a>
+  </nav>
+  <section class="terrain-panel" id="commune">
+    <DossierCommune mode="sru" crosswalk language="en" />
+    <p class="terrain-note">
+      <a href={sruSource} rel="noreferrer">
+        Ministry of Housing · SRU inventory
+      </a>
+      {' · '}
+      <a href={aplSource} rel="noreferrer">
+        DREES · access to primary care
+      </a>
+    </p>
+  </section>
+</Base>
