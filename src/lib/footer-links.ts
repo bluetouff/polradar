@@ -97,6 +97,7 @@ export const englishFooterColumns = [
       ['/en/radar/', 'Polling radar'],
       ['/en/polls/', 'Polling surveys'],
       ['/en/campaign-finance/', 'Campaign finance'],
+      ['/en/programme-budgets/', 'Programme budgets'],
       ['/en/asset-declarations/', 'Asset declarations'],
       ['/en/media-airtime/', 'Political airtime'],
       ['/en/local-results/', 'Local election results'],

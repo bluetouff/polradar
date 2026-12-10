@@ -1,13 +1,31 @@
-export function formatMoney(euros, approximate = false) {
+/** @param {number} euros @param {boolean} [approximate] @param {'fr'|'en'} [language] */
+export function formatMoney(euros, approximate = false, language = 'fr') {
   const scale = euros >= 1e9 ? 1e9 : euros >= 1e6 ? 1e6 : 1;
+  if (language === 'en')
+    return (approximate ? '≈ ' : '') + englishMoney(euros, scale);
   const unit = scale === 1e9 ? 'Md€' : scale === 1e6 ? 'M€' : '€';
   return `${approximate ? '≈ ' : ''}${(euros / scale).toLocaleString('fr-FR', { maximumFractionDigits: 9 })} ${unit}`;
 }
-/** @param {{euros:number,eurosMax?:number,approximate:boolean}} entry */
-export function formatBudgetAmount(entry) {
+function englishMoney(euros, scale) {
+  const suffix = scale === 1e9 ? 'bn' : scale === 1e6 ? 'm' : '';
+  return (
+    '€' +
+    (euros / scale).toLocaleString('en-GB', { maximumFractionDigits: 9 }) +
+    suffix
+  );
+}
+/** @param {{euros:number,eurosMax?:number,approximate:boolean}} entry @param {'fr'|'en'} [language] */
+export function formatBudgetAmount(entry, language = 'fr') {
   if (entry.eurosMax === undefined)
-    return formatMoney(entry.euros, entry.approximate);
+    return formatMoney(entry.euros, entry.approximate, language);
   const unit = entry.euros >= 1e9 ? 1e9 : entry.euros >= 1e6 ? 1e6 : 1;
+  if (language === 'en')
+    return (
+      (entry.approximate ? '≈ ' : '') +
+      englishMoney(entry.euros, unit) +
+      ' to ' +
+      englishMoney(entry.eurosMax, unit)
+    );
   const label = unit === 1e9 ? 'Md€' : unit === 1e6 ? 'M€' : '€';
   const number = (value) =>
     (value / unit).toLocaleString('fr-FR', { maximumFractionDigits: 9 });
