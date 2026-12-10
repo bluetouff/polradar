@@ -95,21 +95,32 @@ test('la comparaison SRU distingue une exemption, une entrée au dispositif et u
   await expect(status).toHaveText('Comparaison indisponible');
   await expect(card.locator('[data-sru-scale]')).toBeHidden();
 });
-test('le graphique communal remplit sa colonne et reste accessible sur mobile', async ({
+test('le volet d’intégration se place sous les chiffres sur ordinateur et sous le graphique sur mobile', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/territoires/');
   const result = page.locator('.terrain-result');
   const facts = result.locator('[data-facts]');
-  const figure = result.locator('[data-local-figure]');
-  const chart = figure.locator('img');
+  const exportPanel = result.locator('[data-local-figure]');
+  const chart = exportPanel.locator('img');
+  const disclosure = exportPanel.locator('summary');
+  const code = exportPanel.getByRole('textbox', { name: 'HTML à copier' });
   await expect(chart).toBeVisible();
-  const [desktopResult, desktopFacts, desktopChart] = await Promise.all([
-    result.boundingBox(),
-    facts.boundingBox(),
-    chart.boundingBox(),
-  ]);
+
+  await exportPanel.getByRole('link', { name: 'Télécharger le SVG' }).focus();
+  await page.keyboard.press('Tab');
+  await expect(disclosure).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(code).toBeVisible();
+
+  const [desktopResult, desktopFacts, desktopChart, desktopDisclosure] =
+    await Promise.all([
+      result.boundingBox(),
+      facts.boundingBox(),
+      chart.boundingBox(),
+      disclosure.boundingBox(),
+    ]);
   expect(desktopChart!.x).toBeGreaterThan(
     desktopFacts!.x + desktopFacts!.width,
   );
@@ -118,24 +129,25 @@ test('le graphique communal remplit sa colonne et reste accessible sur mobile', 
     desktopResult!.x + desktopResult!.width,
     0,
   );
+  expect(desktopDisclosure!.x).toBeCloseTo(desktopFacts!.x, 0);
+  const gap = desktopDisclosure!.y - desktopFacts!.y - desktopFacts!.height;
+  expect(gap).toBeGreaterThanOrEqual(0);
+  expect(gap).toBeLessThanOrEqual(24);
 
   await page.setViewportSize({ width: 320, height: 800 });
-  const [mobileFacts, mobileChart] = await Promise.all([
+  await expect(code).toBeVisible();
+  const [mobileFacts, mobileChart, mobileDisclosure] = await Promise.all([
     facts.boundingBox(),
     chart.boundingBox(),
+    disclosure.boundingBox(),
   ]);
   expect(mobileChart!.y).toBeGreaterThanOrEqual(
     mobileFacts!.y + mobileFacts!.height,
   );
   expect(mobileChart!.width).toBeCloseTo(mobileFacts!.width, 0);
-
-  const disclosure = figure.locator('summary');
-  await disclosure.focus();
-  await expect(disclosure).toBeFocused();
-  await page.keyboard.press('Enter');
-  await expect(
-    figure.getByRole('textbox', { name: 'HTML à copier' }),
-  ).toBeVisible();
+  expect(mobileDisclosure!.y).toBeGreaterThanOrEqual(
+    mobileChart!.y + mobileChart!.height,
+  );
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(320);
