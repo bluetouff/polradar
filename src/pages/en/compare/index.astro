@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
 import EnglishPolicy from '../../../components/EnglishPolicy.astro';
 import {
   comparisonDefaults,
@@ -11,6 +12,7 @@ import {
 } from '../../../lib/english';
 import '../../../styles/english.css';
 import '../../../styles/comparison-tabs.css';
+import '../../../styles/compare-heading.css';
 
 const topic = englishTopics.find(
   ({ slug }) => slug === comparisonDefaults.topic,
@@ -29,24 +31,27 @@ const defaults = [comparisonDefaults.left, comparisonDefaults.right].map(
   description="Compare two candidates’ campaign proposals, party positions and original sources across election issues."
   mainClass="en-shell"
 >
-  <header class="en-heading">
-    <h1>Compare candidates’ policies</h1>
-    <p>
-      Choose two candidates and a topic to compare their documented policies.
-    </p>
+  <header class="compare-hero editorial-heading editorial-corner">
+    <div>
+      <h1>Compare candidates’ policies</h1>
+      <p>
+        Choose two candidates and a topic to compare documented policies and
+        read the original sources.
+      </p>
+    </div>
+    <nav aria-label="Other comparisons">
+      <a href="/en/compare/retirement-age/" class="compare-hero-link">
+        <Icon name="retraites" />
+        Compare the pension rules
+        <Icon name="arrow" />
+      </a>
+      <a href="/en/evolution/" class="compare-hero-link">
+        <Icon name="historique" />
+        Follow changes over time
+        <Icon name="arrow" />
+      </a>
+    </nav>
   </header>
-
-  <nav class="en-panel en-stack" aria-labelledby="en-documentary-compare">
-    <h2 id="en-documentary-compare">Retirement age and contribution rules</h2>
-    <p>
-      Read Marine Le Pen and Gabriel Attal’s campaign documents side by side,
-      with five criteria and the original passages.
-    </p>
-    <p>
-      <a href="/en/compare/retirement-age/">Compare the pension rules</a> ·{' '}
-      <a href="/en/evolution/">Follow changes over time</a>
-    </p>
-  </nav>
 
   <form
     class="en-panel en-compare-form"
@@ -78,7 +83,7 @@ const defaults = [comparisonDefaults.left, comparisonDefaults.right].map(
         </select>
       </label>
     ))}
-    <button class="en-action" type="submit">
+    <button class="button" type="submit">
       Compare
     </button>
     <p class="en-note" role="status" data-compare-status></p>

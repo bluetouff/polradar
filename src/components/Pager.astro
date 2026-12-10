@@ -8,19 +8,20 @@ import {
 interface Props {
   range: PageRange;
   base?: string;
+  language?: 'fr' | 'en';
 }
-const { range, base } = Astro.props;
+const { range, base, language = 'fr' } = Astro.props;
 ---
 
 <nav
   class="catalog-pager"
-  aria-label="Pagination des résultats"
+  aria-label={language === 'en' ? 'Results pages' : 'Pagination des résultats'}
   hidden={!base || range.pages === 1}
   data-pager
 >
-  <span class="pager-range">{rangeText(range)}</span>
+  <span class="pager-range">{rangeText(range, language)}</span>
   <div class="pager-links">
-    {pagerLinks(range).map((link) =>
+    {pagerLinks(range, language).map((link) =>
       base && link.number && link.kind !== 'current' ? (
         <a
           class={'pager-' + link.kind}

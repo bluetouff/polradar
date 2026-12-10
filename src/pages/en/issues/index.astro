@@ -1,37 +1,187 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import Icon from '../../../components/Icon.astro';
+import EnglishQuestionList from '../../../components/EnglishQuestionList.astro';
+import { activeCandidates } from '../../../lib/data';
 import {
   englishQuestions,
   englishQuestionTopics,
 } from '../../../lib/english-questions';
-import '../../../styles/english.css';
-import '../../../styles/english-questions.css';
+import '../../../styles/questions.css';
 ---
 
 <Base
   language="en"
   title="Policy questions in the French presidential election"
   description="Find documented policy questions by subject and read the candidates’ positions with their original sources."
-  mainClass="en-shell"
 >
-  <header class="en-heading">
-    <h1>Policy questions</h1>
-    <p>
-      {englishQuestions.length} questions across {englishQuestionTopics.length}{' '}
-      issues. Each dossier links to the cited versions and sources.
-    </p>
+  <header class="q-intro">
+    <div>
+      <a href="/en/compare/">Compare candidates</a>
+      <h1>Policy questions</h1>
+      <p>
+        {englishQuestions.length} questions · {activeCandidates.length} active
+        candidate profiles
+      </p>
+    </div>
+    <Icon name="exchange" />
   </header>
-  <nav class="en-columns" aria-label="Policy issues">
+  <form class="q-filter" data-issue-filters role="search" hidden>
+    <label>
+      Find a policy question
+      <input
+        type="search"
+        name="q"
+        placeholder="Rent, pensions, income tax…"
+        maxlength="140"
+      />
+    </label>
+    <label>
+      Topic
+      <select name="topic">
+        <option value="">All topics</option>
+        {englishQuestionTopics.map(({ id, label }) => (
+          <option value={id}>{label}</option>
+        ))}
+      </select>
+    </label>
+    <label>
+      Candidates with a sourced answer
+      <select name="candidate">
+        <option value="">All candidates</option>
+        {activeCandidates.map(({ id, name }) => (
+          <option value={id}>{name}</option>
+        ))}
+      </select>
+    </label>
+    <button class="button" type="reset">
+      Clear filters
+    </button>
+  </form>
+  <p class="q-status" role="status" data-issue-results hidden></p>
+  <div class="q-themes">
     {englishQuestionTopics.map((topic) => (
-      <a class="en-panel en-issue-link" href={topic.url}>
-        <Icon name={topic.icon} />
-        <span>
-          <strong>{topic.label}</strong>
-          <small>{topic.questions.length} questions</small>
-        </span>
-        <span aria-hidden="true">→</span>
-      </a>
+      <section
+        class="q-topic issue-directory"
+        id={topic.id}
+        data-issue-topic={topic.id}
+      >
+        <div>
+          <Icon name={topic.icon} />
+          <a href={topic.url}>{topic.label}</a>
+          <small data-issue-count>{topic.questions.length} questions</small>
+        </div>
+        <details data-issue-preview>
+          <summary>Show questions</summary>
+          <EnglishQuestionList questions={topic.questions} />
+        </details>
+      </section>
     ))}
-  </nav>
+  </div>
+  <aside class="q-note">
+    <Icon name="source" />
+    <div>
+      <h2>How to read coverage</h2>
+      <p>
+        The numbers count active profiles with a sourced answer for each
+        question. Each answer identifies the candidate or party responsible for
+        the position.
+      </p>
+      <a href="/en/method/">Evidence method</a>
+    </div>
+  </aside>
+  <script>
+    import { listFilters } from '../../../scripts/pager';
+    const form = document.querySelector<HTMLFormElement>(
+      '[data-issue-filters]',
+    )!;
+    const query = form.querySelector<HTMLInputElement>('[name="q"]')!;
+    const topic = form.querySelector<HTMLSelectElement>('[name="topic"]')!;
+    const candidate =
+      form.querySelector<HTMLSelectElement>('[name="candidate"]')!;
+    const status = document.querySelector<HTMLElement>('[data-issue-results]')!;
+    const normalize = (value: string) =>
+      value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+    const topics = [
+      ...document.querySelectorAll<HTMLElement>('[data-issue-topic]'),
+    ].map((section) => ({
+      section,
+      count: section.querySelector<HTMLElement>('[data-issue-count]')!,
+      list: section.querySelector<HTMLDetailsElement>('[data-issue-preview]')!,
+      questions: [
+        ...section.querySelectorAll<HTMLElement>('[data-issue-question]'),
+      ].map((item) => ({
+        item,
+        title: normalize(item.querySelector('a > span')?.textContent ?? ''),
+        candidates: item.dataset.candidates?.split(' ') ?? [],
+      })),
+    }));
+    const restore = listFilters(
+      form,
+      [
+        [query, 'q'],
+        [topic, 'topic'],
+        [candidate, 'candidate'],
+      ],
+      () => {
+        const terms = normalize(query.value).split(/\s+/u).filter(Boolean);
+        const expand = terms.length > 0 || Boolean(candidate.value);
+        let total = 0;
+        for (const { section, count, list, questions } of topics) {
+          const matchesTopic =
+            !topic.value || section.dataset.issueTopic === topic.value;
+          let found = 0;
+          for (const row of questions) {
+            row.item.hidden =
+              !terms.every((term) => row.title.includes(term)) ||
+              Boolean(
+                candidate.value && !row.candidates.includes(candidate.value),
+              );
+            if (!row.item.hidden) found++;
+          }
+          section.hidden = !matchesTopic || found === 0;
+          count.textContent = found === 1 ? '1 question' : found + ' questions';
+          if (!section.hidden) {
+            if (expand || topic.value) list.open = true;
+            total += found;
+          }
+        }
+        status.textContent =
+          total === 1
+            ? '1 question'
+            : total
+              ? total + ' questions'
+              : 'No questions match these filters.';
+      },
+    );
+    status.hidden = false;
+    window.addEventListener('popstate', restore);
+    restore();
+  </script>
 </Base>
+
+<style>
+  .issue-directory > div {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.65rem;
+    padding: 0.65rem 1rem 0;
+  }
+  .issue-directory > div a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--target-size);
+    font-weight: 650;
+  }
+  .issue-directory > div small {
+    margin-inline-start: auto;
+    color: var(--muted);
+  }
+  .issue-directory details > summary {
+    min-block-size: var(--target-size);
+    padding-block: 0.45rem;
+    border-block-start: 1px solid var(--line);
+    font-size: 0.88rem;
+  }
+</style>

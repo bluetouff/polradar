@@ -3,6 +3,7 @@ const controls = document.querySelector<HTMLElement>(
   '[data-candidate-controls]',
 );
 if (controls) {
+  const language = document.documentElement.lang === 'en' ? 'en' : 'fr';
   const query = controls.querySelector<HTMLInputElement>(
     '[data-candidate-query]',
   )!;
@@ -34,7 +35,7 @@ if (controls) {
     value
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
-      .toLocaleLowerCase('fr');
+      .toLocaleLowerCase(language);
   const counts = new Map(
     cards.map((card) => [
       card,
@@ -61,11 +62,16 @@ if (controls) {
       if (!card.hidden && count > 0) documented++;
       card.dataset.themeMatch = selected && count > 0 ? 'yes' : 'no';
       const label = card.querySelector<HTMLElement>('[data-person-count]')!;
-      label.textContent = selected
-        ? count
-          ? `${count} fiche${count > 1 ? 's' : ''} sur ce thème`
-          : 'Thème à documenter'
-        : label.dataset.defaultLabel || '';
+      label.textContent =
+        selected && language === 'en'
+          ? count
+            ? `${count} record${count === 1 ? '' : 's'} on this topic`
+            : 'No records on this topic'
+          : selected
+            ? count
+              ? `${count} fiche${count > 1 ? 's' : ''} sur ce thème`
+              : 'Thème à documenter'
+            : label.dataset.defaultLabel || '';
       const link = card.querySelector<HTMLAnchorElement>('[data-person-link]')!;
       link.href =
         (link.dataset.baseUrl || '/candidats/') +
@@ -83,7 +89,17 @@ if (controls) {
       (item) => !item.hidden,
     ).length;
     withdrawn.hidden = shownWithdrawals === 0;
-    status.textContent = `${visible} candidature${visible > 1 ? 's' : ''} en cours${selected ? ` · ${documented} dossier${documented > 1 ? 's' : ''} documenté${documented > 1 ? 's' : ''} sur ce thème` : ''}${shownWithdrawals ? ` · ${shownWithdrawals} candidature${shownWithdrawals > 1 ? 's retirées' : ' retirée'}` : ''}`;
+    const profiles = visible + shownWithdrawals;
+    status.textContent =
+      language === 'en'
+        ? [
+            `${profiles} profile${profiles === 1 ? '' : 's'}`,
+            selected ? `${documented} with records on this topic` : '',
+            shownWithdrawals ? `${shownWithdrawals} withdrawn` : '',
+          ]
+            .filter(Boolean)
+            .join(' · ')
+        : `${visible} candidature${visible > 1 ? 's' : ''} en cours${selected ? ` · ${documented} dossier${documented > 1 ? 's' : ''} documenté${documented > 1 ? 's' : ''} sur ce thème` : ''}${shownWithdrawals ? ` · ${shownWithdrawals} candidature${shownWithdrawals > 1 ? 's retirées' : ' retirée'}` : ''}`;
     if (write) {
       const params = new URLSearchParams();
       if (selected) params.set('theme', selected);

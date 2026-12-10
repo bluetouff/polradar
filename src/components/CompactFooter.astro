@@ -1,43 +1,65 @@
 ---
 import SupportLink from './SupportLink.astro';
 import { meta, formatDate } from '../lib/data';
-const { language } = Astro.props as { language?: 'fr' };
+import { englishDate } from '../lib/english';
+const { language = 'fr' } = Astro.props as { language?: 'fr' | 'en' };
+const english = language === 'en';
+const home = english ? '/en/' : '/';
 ---
 
 <footer class="publication-footer" lang={language}>
   <div class="footer-inner">
     <nav
       class="footer-columns"
-      aria-label="Plan du site"
+      aria-label={english ? 'Site directory' : 'Plan du site'}
       id="plan-du-site"
-      data-footer-links
+      data-footer-links={language}
     >
-      <a href="/#plan-du-site">Plan du site complet</a>
-      <a href="/mentions/">Mentions légales</a>
-      <a href="/mentions/confidentialite/">Confidentialité</a>
+      <a href={home + '#plan-du-site'}>
+        {english ? 'Full site directory' : 'Plan du site complet'}
+      </a>
+      <a href="/mentions/" hreflang={english ? 'fr' : undefined}>
+        {english ? 'Legal notice (French)' : 'Mentions légales'}
+      </a>
+      <a
+        href="/mentions/confidentialite/"
+        hreflang={english ? 'fr' : undefined}
+      >
+        {english ? 'Privacy policy (French)' : 'Confidentialité'}
+      </a>
     </nav>
     <div class="footer-mini">
       <span class="footer-credit">
-        <a href="/">Polradar</a> · a
+        <a href={home}>Polradar</a> · a
         <a href="https://l0g.fr/" class="log-wordmark" aria-label="l0g_">
           l<span class="log-wordmark-zero">0</span>g
           <span class="log-wordmark-cursor">_</span>
         </a>
         website by <a href="https://bluetouff.com/">bluetouff</a>
       </span>
-      <a href="/suivi/">Mon suivi</a>
-      <a href="/reperes/">Calendrier électoral</a>
-      <SupportLink />
-      <a href="/licences/">Licences et crédits</a>
+      {english ? (
+        <a href="/en/radar/">Polling radar</a>
+      ) : (
+        <a href="/suivi/">Mon suivi</a>
+      )}
+      <a href={english ? '/en/election-calendar/' : '/reperes/'}>
+        {english ? 'Election calendar' : 'Calendrier électoral'}
+      </a>
+      <SupportLink language={language} />
+      <a href="/licences/" hreflang={english ? 'fr' : undefined}>
+        {english ? 'Licences and credits (French)' : 'Licences et crédits'}
+      </a>
       <a href={meta.repository} target="_blank" rel="noopener noreferrer">
         GitHub
       </a>
       <small>
-        Corpus du{' '}
+        {english ? 'Corpus updated' : 'Corpus du'}{' '}
         <time data-polradar-date="corpus" datetime={meta.corpusUpdated}>
-          {formatDate(meta.corpusUpdated)}
+          {english
+            ? englishDate(meta.corpusUpdated)
+            : formatDate(meta.corpusUpdated)}
         </time>{' '}
-        · Sélection non exhaustive
+        · {english ? 'Selected records' : 'Sélection non exhaustive'}
       </small>
     </div>
   </div>

@@ -4,10 +4,31 @@ import { portraitLinks } from '../lib/portrait-links.mjs';
 import { portraitFor } from '../lib/portraits';
 import CandidatePortrait from './CandidatePortrait.astro';
 import { registryStatus } from '../lib/candidature-status';
+import {
+  englishAffiliation,
+  englishCandidatePath,
+  englishStatus,
+  englishTopics,
+} from '../lib/english';
 interface Props {
   candidate: Candidate;
+  language?: 'fr' | 'en';
 }
-const { candidate } = Astro.props;
+const { candidate, language = 'fr' } = Astro.props;
+const english = language === 'en';
+const affiliation = english
+  ? englishAffiliation(candidate)
+  : { name: candidate.party, lang: undefined };
+const search = [candidate.name, candidate.party, affiliation.name].join(' ');
+const topics = english
+  ? themes.map(
+      (theme) => englishTopics.find(({ id }) => id === theme.id) ?? theme,
+    )
+  : themes;
+const status = english ? englishStatus(candidate) : candidate.status;
+const href = english
+  ? englishCandidatePath(candidate.id)
+  : `/candidats/${candidate.id}/`;
 const externalPortrait =
   !portraitFor(candidate.id) && portraitLinks[candidate.id];
 const records = measures.filter(
@@ -21,58 +42,67 @@ const counts = Object.fromEntries(
 );
 const covered = Object.values(counts).filter((count) => count > 0).length;
 const index = candidates.findIndex((item) => item.id === candidate.id) + 1;
+const countLabel = english
+  ? records.length
+    ? `${records.length} record${records.length === 1 ? '' : 's'} · ${covered} topic${covered === 1 ? '' : 's'}`
+    : 'No records in the corpus'
+  : records.length
+    ? `${records.length} fiches · ${covered} thèmes`
+    : 'Dossier à documenter';
 ---
 
 <article
   class="person"
-  data-search={`${candidate.name} ${candidate.party}`}
-  data-status={registryStatus(candidate.status)}
+  data-search={english ? search : `${candidate.name} ${candidate.party}`}
+  data-candidate-name={english ? search : undefined}
+  data-status={english ? status : registryStatus(candidate.status)}
   data-theme-counts={JSON.stringify(counts)}
 >
-  <a
-    class="person-link"
-    href={`/candidats/${candidate.id}/`}
-    data-person-link
-    data-base-url={`/candidats/${candidate.id}/`}
-  >
+  <a class="person-link" href={href} data-person-link data-base-url={href}>
     <div class="person-visual">
-      <CandidatePortrait candidate={candidate} gallery eager={index <= 2} />
+      <CandidatePortrait
+        candidate={candidate}
+        gallery
+        eager={index <= 2}
+        language={language}
+      />
       <span class="person-open" aria-hidden="true">
         ↗
       </span>
     </div>
     <div class="person-title">
       <h2>{candidate.name}</h2>
-      <p class="person-party">{candidate.party}</p>
+      <p class="person-party" lang={affiliation.lang}>
+        {affiliation.name}
+      </p>
     </div>
   </a>
   {externalPortrait && (
-    <a class="portrait-link" href={externalPortrait.url} rel="noreferrer">
-      {externalPortrait.label} ↗
+    <a
+      class="portrait-link"
+      href={externalPortrait.url}
+      hreflang={english ? 'fr' : undefined}
+      rel="noreferrer"
+    >
+      {english ? 'Portrait source (French)' : externalPortrait.label} ↗
     </a>
   )}
-  <p class="person-status">{candidate.status}</p>
+  <p class="person-status">{status}</p>
   <div class="person-topics" aria-hidden="true">
-    {themes.map((theme) => (
+    {topics.map((theme) => (
       <span
         data-theme-cell={theme.id}
         data-covered={counts[theme.id] > 0 ? 'yes' : 'no'}
-        title={`${theme.label} : ${counts[theme.id]} fiche${counts[theme.id] > 1 ? 's' : ''}`}
+        title={
+          english
+            ? `${theme.label} · ${counts[theme.id]} record${counts[theme.id] === 1 ? '' : 's'}`
+            : `${theme.label} : ${counts[theme.id]} fiche${counts[theme.id] > 1 ? 's' : ''}`
+        }
       />
     ))}
   </div>
-  <p
-    class="person-count"
-    data-person-count
-    data-default-label={
-      records.length
-        ? `${records.length} fiches · ${covered} thèmes`
-        : 'Dossier à documenter'
-    }
-  >
-    {records.length
-      ? `${records.length} fiches · ${covered} thèmes`
-      : 'Dossier à documenter'}
+  <p class="person-count" data-person-count data-default-label={countLabel}>
+    {countLabel}
   </p>
 </article>
 

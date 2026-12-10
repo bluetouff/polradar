@@ -14,7 +14,6 @@ import Icon from '../components/Icon.astro';
 import SiteNavigation from '../components/SiteNavigation.astro';
 import SiteDirectory from '../components/SiteDirectory.astro';
 import EnglishHeader from '../components/EnglishHeader.astro';
-import EnglishFooter from '../components/EnglishFooter.astro';
 import { languagePair } from '../lib/english-routes';
 import { menuStyle } from '../lib/menu-sprite';
 import ShareLinks from '../components/ShareLinks.astro';
@@ -53,7 +52,8 @@ const {
 } = Astro.props;
 const navigation = navigationFor(Astro.url.pathname, section);
 const Footer =
-  Astro.url.pathname.split('/').filter(Boolean).length > 1
+  Astro.url.pathname.split('/').filter(Boolean).length >
+  (language === 'en' ? 2 : 1)
     ? CompactFooter
     : SiteFooter;
 const canonical = new URL(canonicalPath, Astro.site);
@@ -257,7 +257,7 @@ const socialImageUrl = new URL(social.url, Astro.site);
             </a>
           )}
         </main>
-        {language === 'en' ? <EnglishFooter /> : <Footer />}
+        <Footer language={language} />
       </div>
     </div>
     <script>

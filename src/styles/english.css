@@ -1,8 +1,8 @@
 @layer components {
   .en-shell {
-    --en-rule: #bdcdd0;
-    --en-tint: #e6eff0;
-    --en-radius: 0.85rem;
+    --en-rule: var(--line);
+    --en-tint: var(--light);
+    --en-radius: var(--surface-radius);
     --en-pad: clamp(0.8rem, 2.25vw, 1.7rem);
     display: grid;
     gap: clamp(0.9rem, 2.5vw, 1.6rem);
@@ -26,7 +26,6 @@
   .en-shell a {
     text-underline-offset: 0.18em;
   }
-  .en-heading,
   .en-panel {
     min-width: 0;
     border: 1px solid var(--en-rule);
@@ -38,8 +37,8 @@
     display: grid;
     align-items: center;
     gap: 0.55rem;
-    border-inline-start: 3px solid #477681;
-    background: linear-gradient(126deg, var(--sheet) 55%, var(--en-tint));
+    padding-block-end: 1rem;
+    border-block-end: 1px solid var(--line);
   }
   .en-heading > p,
   .en-lede {
@@ -85,7 +84,7 @@
     min-block-size: 44px;
     padding: 0.38rem 0.7rem;
     border: 1px solid #91aeb2;
-    border-radius: 0.45rem;
+    border-radius: var(--surface-radius);
     color: var(--ink);
     background: var(--en-tint);
     font: 560 0.88rem/1.28 var(--sans);
@@ -111,7 +110,7 @@
     color: var(--ink);
     background-color: var(--sheet);
     border: 1px solid #91aeb2;
-    border-radius: 0.45rem;
+    border-radius: var(--surface-radius);
     padding: 0.3rem 0.55rem;
     font: 400 1rem/1.25 var(--sans);
   }

@@ -4,12 +4,20 @@ import { pageRange } from '../lib/pagination';
 import '../styles/pagination.css';
 interface Props {
   total: number;
+  language?: 'fr' | 'en';
   page?: number;
   base?: string;
   hidden?: boolean;
   paginated?: boolean;
 }
-const { total, page = 1, base, hidden = false, paginated = true } = Astro.props;
+const {
+  total,
+  page = 1,
+  base,
+  hidden = false,
+  paginated = true,
+  language = 'fr',
+} = Astro.props;
 const range = pageRange(total, page);
 ---
 
@@ -20,12 +28,13 @@ const range = pageRange(total, page);
     tabindex="-1"
     data-paged-results
     data-base={base}
+    data-language={language}
     data-initial-page={range.page}
     data-total={total}
   >
-    <Pager range={range} base={base} />
+    <Pager range={range} base={base} language={language} />
     <slot />
-    <Pager range={range} base={base} />
+    <Pager range={range} base={base} language={language} />
   </div>
 ) : (
   <slot />

@@ -179,7 +179,7 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
       {coverage.length ? (
         <ul class="en-list en-topics" role="list">
           {coverage.map(({ id, slug, label, count, excerpts }) => (
-            <li>
+            <li id={'theme-' + id}>
               {excerpts.length ? (
                 <details open={id === firstTopic}>
                   <summary>
@@ -373,6 +373,16 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
     </section>
   )}
 </Base>
+
+<script>
+  function revealTopic() {
+    const target = document.getElementById(location.hash.slice(1));
+    const details = target?.querySelector('details');
+    if (target?.id.startsWith('theme-') && details) details.open = true;
+  }
+  revealTopic();
+  window.addEventListener('hashchange', revealTopic);
+</script>
 
 <style>
   :global(.en-candidate-dossier) {

@@ -1,183 +1,147 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import CandidatePortrait from '../../../components/CandidatePortrait.astro';
+import CandidateCard from '../../../components/CandidateCard.astro';
+import PagedResults from '../../../components/PagedResults.astro';
+import Icon from '../../../components/Icon.astro';
 import {
   englishAffiliation,
   englishCandidatePath,
   englishCandidates,
+  englishDate,
   englishStatus,
+  englishTopics,
 } from '../../../lib/english';
-import '../../../styles/english.css';
+import { themes } from '../../../lib/data';
+import '../../../styles/candidates.css';
 
-const groups = [
-  {
-    title: 'Current and prospective candidacies',
-    candidates: englishCandidates.filter(({ withdrawnOn }) => !withdrawnOn),
-  },
-  {
-    title: 'Withdrawn candidacies',
-    candidates: englishCandidates.filter(({ withdrawnOn }) => withdrawnOn),
-  },
-];
+const active = englishCandidates.filter(({ withdrawnOn }) => !withdrawnOn);
+const withdrawn = englishCandidates.filter(({ withdrawnOn }) => withdrawnOn);
+const statuses = [...new Set(englishCandidates.map(englishStatus))].sort(
+  (a, b) => a.localeCompare(b, 'en'),
+);
+const topicLabels = new Map(englishTopics.map(({ id, label }) => [id, label]));
 ---
 
 <Base
   language="en"
   title="French presidential candidates"
   description="English candidate profiles for France’s 2027 presidential election, with candidacy status, background and links to original records."
-  mainClass="en-shell"
 >
-  <header class="en-heading">
-    <h1>French presidential candidates</h1>
-    <p>
-      Track declared and prospective candidacies, party nominations and
-      withdrawals. The official ballot list is published by the Constitutional
-      Council. See the{' '}
-      <a href="/en/election-calendar/">nomination and ballot deadlines</a>.
-    </p>
+  <header class="registry-heading">
+    <div>
+      <div class="registry-title-line">
+        <h1>Candidates</h1>
+        <p class="registry-count">
+          <strong>{active.length}</strong>
+          <span>active profiles tracked</span>
+        </p>
+      </div>
+      <p>Candidacy status and documented policies, programmes and votes.</p>
+      <nav class="feature-actions" aria-label="Explore the candidates">
+        <a class="button" href="/en/compare/">
+          Compare policies
+        </a>
+        <a class="button" href="/en/issues/">
+          Browse policy questions
+        </a>
+        <a class="button" href="/en/election-calendar/">
+          Election calendar
+        </a>
+      </nav>
+    </div>
+    <a class="divergence-invite" href="/en/evolution/">
+      <Icon name="exchange" />
+      <span>
+        <strong>How positions changed</strong>
+        <small>Compare dated statements and documents</small>
+      </span>
+      <span aria-hidden="true">↗</span>
+    </a>
   </header>
-
-  <div class="en-panel en-stack">
-    <label class="en-field" data-candidate-search hidden>
-      Find a candidate
-      <input type="search" autocomplete="off" placeholder="Name or party" />
+  <div class="registry-controls" data-candidate-controls hidden>
+    <label>
+      <span>Name or party</span>
+      <input
+        type="search"
+        data-candidate-query
+        placeholder="Find a candidate…"
+        autocomplete="off"
+      />
     </label>
-    <p class="en-note" role="status" data-candidate-count>
-      {englishCandidates.length} profiles
-    </p>
-
-    {groups.map((group) => (
-      <section class="en-stack" data-candidate-group>
-        <h2>{group.title}</h2>
-        <ul class="en-list en-roster" role="list">
-          {group.candidates.map((candidate) => {
-            const affiliation = englishAffiliation(candidate);
-            return (
-              <li data-candidate-name={candidate.name + ' ' + affiliation.name}>
-                <a class="en-person" href={englishCandidatePath(candidate.id)}>
-                  <div class="en-avatar">
-                    <CandidatePortrait
-                      candidate={candidate}
-                      compact
-                      language="en"
-                    />
-                  </div>
-                  <span>
-                    <strong>{candidate.name}</strong>
-                    <small lang={affiliation.lang}>{affiliation.name}</small>
-                  </span>
-                  <span class="en-status">{englishStatus(candidate)}</span>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-    ))}
+    <label>
+      <span>Candidacy status</span>
+      <select data-candidate-status-filter>
+        <option value="">All statuses</option>
+        {statuses.map((status) => (
+          <option value={status}>{status}</option>
+        ))}
+      </select>
+    </label>
+    <label>
+      <span>Show records by topic</span>
+      <select data-candidate-theme>
+        <option value="">All topics</option>
+        {themes.map(({ id, label }) => (
+          <option value={id}>{topicLabels.get(id) ?? label}</option>
+        ))}
+      </select>
+    </label>
+    <p role="status" data-candidate-status aria-live="polite"></p>
   </div>
+  <div class="registry-legend">
+    <span>Alphabetical by surname</span>
+    <p>The colour markers show which topics have records in Polradar.</p>
+    <a href="/credits-photos/" hreflang="fr">
+      Photo credits (French) ↗
+    </a>
+  </div>
+  <PagedResults total={active.length} language="en">
+    <div class="candidate-gallery" id="candidate-list">
+      {active.map((candidate) => (
+        <CandidateCard candidate={candidate} language="en" />
+      ))}
+    </div>
+  </PagedResults>
+  <section
+    class="withdrawn-registry"
+    data-withdrawn-registry
+    aria-labelledby="withdrawn-title"
+  >
+    <h2 id="withdrawn-title">Withdrawn candidacies</h2>
+    <ul>
+      {withdrawn.map((person) => {
+        const name = [
+          person.name,
+          person.party,
+          englishAffiliation(person).name,
+        ].join(' ');
+        return (
+          <li
+            data-search={name}
+            data-candidate-name={name}
+            data-status={englishStatus(person)}
+          >
+            <a href={englishCandidatePath(person.id)}>{person.name}</a> ·
+            withdrew on{' '}
+            <time datetime={person.withdrawnOn}>
+              {englishDate(person.withdrawnOn!)}
+            </time>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+  <aside class="notice section-space">
+    <strong>
+      Declaring a run, winning a nomination and qualifying for the ballot are
+      separate steps.
+    </strong>
+    <p>
+      Each profile cites the record used to establish the candidate’s status.
+      The Constitutional Council publishes the official ballot list. The depth
+      of each profile reflects the material documented in Polradar.
+    </p>
+    <a href="/en/election-calendar/">Read about the election process ↗</a>
+  </aside>
+  <script src="../../../scripts/candidates.ts"></script>
 </Base>
-
-<script>
-  const search = document.querySelector<HTMLElement>(
-    '[data-candidate-search]',
-  )!;
-  const input = search.querySelector('input')!;
-  const count = document.querySelector<HTMLElement>('[data-candidate-count]')!;
-  const normalize = (value: string) =>
-    value
-      .toLocaleLowerCase('en')
-      .normalize('NFD')
-      .replace(/\p{M}/gu, '')
-      .trim();
-  const groups = Array.from(
-    document.querySelectorAll<HTMLElement>('[data-candidate-group]'),
-  ).map((group) => ({
-    group,
-    rows: Array.from(
-      group.querySelectorAll<HTMLElement>('[data-candidate-name]'),
-    ).map((row) => ({
-      row,
-      name: normalize(row.dataset.candidateName ?? ''),
-    })),
-  }));
-  function filter() {
-    const query = normalize(input.value);
-    let matches = 0;
-    for (const { group, rows } of groups) {
-      let visible = 0;
-      for (const { row, name } of rows) {
-        row.hidden = !name.includes(query);
-        if (!row.hidden) visible++;
-      }
-      group.hidden = visible === 0;
-      matches += visible;
-    }
-    count.textContent =
-      matches === 1
-        ? '1 profile'
-        : matches
-          ? matches + ' profiles'
-          : 'No profiles match your search.';
-  }
-  search.hidden = false;
-  input.addEventListener('input', filter);
-  window.addEventListener('pageshow', filter);
-</script>
-
-<style>
-  [hidden] {
-    display: none !important;
-  }
-  .en-roster {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-    column-gap: 1.05rem;
-  }
-  .en-roster > li,
-  .en-roster > li + li {
-    border-block-start: 1px solid var(--en-rule);
-  }
-  .en-person {
-    display: grid;
-    grid-template-columns: 2.75rem minmax(0, 1fr) minmax(0, 9.5rem);
-    gap: 0.6rem;
-    align-items: center;
-    min-height: 44px;
-    padding: 0.45rem 0.2rem;
-    color: var(--ink);
-    text-decoration: none;
-  }
-  .en-person:hover {
-    background: var(--en-tint);
-  }
-  .en-person:hover strong {
-    text-decoration: underline;
-  }
-  .en-avatar {
-    display: block;
-    width: 2.75rem;
-    height: 2.75rem;
-    overflow: hidden;
-    border-radius: 0.48rem;
-  }
-  .en-person small,
-  .en-status {
-    display: block;
-    color: var(--muted);
-    font-size: 0.81rem;
-  }
-  @media (max-width: 470px) {
-    .en-person {
-      grid-template-columns: 2.75rem minmax(0, 1fr);
-      column-gap: 0.65rem;
-      row-gap: 0.08rem;
-    }
-    .en-avatar {
-      grid-row: span 2;
-    }
-    .en-status {
-      grid-column: 2;
-      color: var(--accent);
-    }
-  }
-</style>

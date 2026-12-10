@@ -1,5 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import '../../styles/radar.css';
 import EnglishPollTable from '../../components/EnglishPollTable.astro';
 import EnglishPollSources from '../../components/EnglishPollSources.astro';
 import { englishDate } from '../../lib/english';
@@ -10,33 +12,61 @@ import {
 } from '../../lib/english-polls';
 import { asOf } from '../../lib/radar/data';
 import '../../styles/english.css';
+
+const paths = [
+  {
+    href: '#first-round',
+    icon: 'exchange',
+    label: 'First round',
+    detail: 'Two candidate lists in the same survey',
+  },
+  {
+    href: '#run-offs',
+    icon: 'sondages',
+    label: 'Run-offs',
+    detail: 'Head-to-head voting intentions',
+  },
+  {
+    href: '/en/studio/',
+    icon: 'layers',
+    label: 'Chart Studio',
+    detail: 'Download graphics and their data',
+  },
+  {
+    href: '#method',
+    icon: 'source',
+    label: 'Method',
+    detail: 'Fieldwork, original notices and survey archive',
+  },
+];
 ---
 
 <Base
   language="en"
   title="French presidential polling Radar"
   description="Read first-round voting scenarios and run-off matchups for France’s 2027 presidential election, with the original official notices."
-  mainClass="en-shell"
+  mainClass="radar en-shell"
 >
-  <header class="en-heading">
-    <p class="en-kicker">
+  <header class="radar-intro">
+    <h1>Polling Radar</h1>
+    <p class="radar-cutoff">
       Through <time datetime={asOf}>{englishDate(asOf)}</time>
     </p>
-    <h1>French presidential polling Radar</h1>
-    <p>
-      Compare candidate lists tested in the same survey. Check the voting
-      intentions against the original notices.
+    <p class="radar-intro-description">
+      French presidential polls and their original notices.
     </p>
-    <nav class="en-chips en-radar-jumps" aria-label="On this page">
-      <a class="en-action" href="#first-round">
-        First round
-      </a>
-      <a class="en-action" href="#run-offs">
-        Run-offs
-      </a>
-      <a class="en-action" href="#method">
-        Method
-      </a>
+    <nav class="radar-paths" aria-label="Explore the polling Radar">
+      {paths.map(({ href, icon, label, detail }) => (
+        <a href={href}>
+          <span class="radar-path-icon" aria-hidden="true">
+            <Icon name={icon} />
+          </span>
+          <span>
+            <strong>{label}</strong>
+            <small>{detail}</small>
+          </span>
+        </a>
+      ))}
     </nav>
   </header>
 
@@ -158,11 +188,6 @@ import '../../styles/english.css';
   }
   .en-survey-content {
     padding: 0.65rem 0.7rem;
-  }
-  @media (max-width: 420px) {
-    .en-radar-jumps .en-action {
-      padding-inline: 0.55rem;
-    }
   }
   @media (max-width: 880px) {
     .en-radar-columns {

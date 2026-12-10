@@ -1,20 +1,22 @@
 ---
 interface Props {
   compact?: boolean;
+  language?: 'fr' | 'en';
 }
-const { compact = false } = Astro.props;
+const { compact = false, language = 'fr' } = Astro.props;
+const label = language === 'en' ? 'Support' : 'Soutenir';
 ---
 
 <a
   href="https://l0g.fr/soutenir/"
   class="support-link"
   rel="external noreferrer"
-  aria-label="Soutenir Polradar sur l0g.fr"
+  aria-label={
+    label + (language === 'en' ? ' Polradar on l0g.fr' : ' Polradar sur l0g.fr')
+  }
 >
   <span class="support-heart" aria-hidden="true">
     ♥︎
   </span>
-  <span class="support-label">
-    {compact ? 'Soutenir' : 'Soutenir Polradar'}
-  </span>
+  <span class="support-label">{compact ? label : label + ' Polradar'}</span>
 </a>

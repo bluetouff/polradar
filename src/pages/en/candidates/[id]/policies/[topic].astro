@@ -24,6 +24,11 @@ interface Props {
 }
 const { candidate, topic } = Astro.props;
 const records = englishPolicyList(candidate.id, topic.id);
+const draftCount = records.filter(
+  ({ machineTranslated }) => machineTranslated,
+).length;
+const frenchCount = records.filter(({ lang }) => lang === 'fr').length;
+const reviewedCount = records.length - draftCount - frenchCount;
 const title = candidate.name + ' · ' + topic.label;
 ---
 
@@ -43,10 +48,15 @@ const title = candidate.name + ' · ' + topic.label;
   <nav aria-label="Breadcrumb">
     <a href={englishCandidatePath(candidate.id)}>{candidate.name}</a>
   </nav>
-  <header class="en-heading">
+  <header class="page-title en-heading">
     <h1>{title}</h1>
     <p>
-      {records.length} {records.length === 1 ? 'record' : 'records'}
+      {records.length} {records.length === 1 ? 'record' : 'records'}·{' '}
+      {reviewedCount} reviewed in English
+      {draftCount > 0 && ` · ${draftCount} machine-translated`}
+      {frenchCount > 0 && ` · ${frenchCount} in French`}
+      {' · '}
+      <a href="/en/method/#evidence-and-translations">Translation method</a>
     </p>
     <div>
       <a

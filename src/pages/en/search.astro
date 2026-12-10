@@ -1,5 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import '../../styles/search-workbench.css';
 import { englishSimulatorPath } from '../../lib/english-simulators.mjs';
 import {
   englishQuestionPath,
@@ -28,7 +30,7 @@ const examples = [
   description="Ask a question in English and check Polradar’s answer against versioned records and original source passages."
   mainClass="en-shell en-evidence"
 >
-  <header class="en-heading">
+  <header class="page-title en-heading">
     <h1>Ask about the election</h1>
     <p>
       Ask what a candidate proposes, compare two positions or find a specific
@@ -37,22 +39,25 @@ const examples = [
   </header>
 
   <section
-    class="en-panel en-stack en-document-search"
+    class="search-workbench en-stack en-document-search"
     aria-labelledby="document-question"
   >
     <h2 id="document-question">Search the evidence</h2>
-    <form class="en-stack en-question-form" data-en-search hidden>
+    <form class="en-stack en-question-form" role="search" data-en-search hidden>
       <label class="en-field">
         Question or search terms
-        <input
-          id="en-question"
-          type="text"
-          name="question"
-          maxlength="300"
-          required
-          autocomplete="off"
-          spellcheck="false"
-        />
+        <div class="search-input">
+          <Icon name="search" />
+          <input
+            id="en-question"
+            type="text"
+            name="question"
+            maxlength="300"
+            required
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
       </label>
       <div class="en-answer-controls">
         <label class="en-field">
@@ -62,7 +67,7 @@ const examples = [
             <option value="recherche">Find documents</option>
           </select>
         </label>
-        <button type="submit" class="en-action en-question-submit">
+        <button type="submit" class="button en-question-submit">
           Search
         </button>
         <button type="button" class="en-action" data-en-cancel hidden>

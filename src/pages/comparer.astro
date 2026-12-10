@@ -9,6 +9,7 @@ import { maxComparisonCandidates } from '../lib/compare-selection';
 import { economicScenariosPath } from '../lib/economic-scenarios';
 import { sourceCommit } from '../../scripts/release-revision.mjs';
 import '../styles/comparison-tabs.css';
+import '../styles/compare-heading.css';
 import '../styles/questions.css';
 import '../styles/documentary-indicators.css';
 
@@ -393,79 +394,6 @@ const readingsByTheme = new Map(
   .comparison-edition label {
     color: var(--text);
     font-weight: 620;
-  }
-  .compare-hero {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem 2rem;
-    padding: clamp(1rem, 2.5vw, 1.9rem);
-    margin-bottom: 1.2rem;
-    border: 1px solid #315c68;
-    border-radius: 0.8rem 0.8rem 0.8rem 0.23rem;
-    background:
-      radial-gradient(ellipse at 90% 120%, #408784a6, transparent 67%),
-      linear-gradient(113deg, #112936 15%, #16444d);
-    color: #f0fafb;
-    overflow-wrap: anywhere;
-  }
-  .compare-hero > div {
-    min-inline-size: 0;
-  }
-  .compare-hero nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
-  }
-  .compare-hero h1 {
-    margin: 0;
-    font-size: clamp(1.5rem, 2.2vw, 1.75rem);
-    text-wrap: balance;
-  }
-  .compare-hero h1::before {
-    display: block;
-    inline-size: 1.6rem;
-    margin-block-end: 0.48rem;
-    border-block-start: 2px solid #84a7ab;
-    content: '';
-  }
-  .compare-hero p {
-    max-width: 56ch;
-    margin: 0.55rem 0 0;
-    color: #d5e8ec;
-  }
-  .compare-hero-link {
-    display: inline-flex;
-    gap: 0.65rem;
-    align-items: center;
-    min-height: var(--target-size);
-    max-inline-size: 100%;
-    padding: 0.55rem 0.85rem;
-    border: 1px solid #84a7ab;
-    border-radius: 0.64rem;
-    background: #cce7e41f;
-    color: #f0fafb;
-    font-weight: 650;
-    text-decoration: none;
-  }
-  .compare-hero-link:hover,
-  .compare-hero-link:focus-visible {
-    background: #cce7e443;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-    outline-color: #f0fafb;
-  }
-  .compare-hero-link :global(.icon) {
-    flex: none;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .compare-hero-link :global(.icon:last-child) {
-      transition: transform 160ms ease-out;
-    }
-    .compare-hero-link:is(:hover, :focus-visible) :global(.icon:last-child) {
-      transform: translateX(0.2rem);
-    }
   }
   .compare-builder {
     display: grid;
@@ -948,29 +876,6 @@ const readingsByTheme = new Map(
     }
   }
   @media (max-width: 560px) {
-    .compare-hero {
-      gap: 0.15rem;
-      padding: 0.9rem 1rem;
-      margin-bottom: 0.7rem;
-    }
-    .compare-hero h1 {
-      font-size: 1.55rem;
-    }
-    .compare-hero p {
-      margin-top: 0.3rem;
-      font-size: 0.92rem;
-      line-height: 1.45;
-    }
-    .compare-hero-link {
-      padding: 0;
-      border: 0;
-      background: transparent;
-      font-size: 0.94rem;
-      text-decoration: underline;
-    }
-    .compare-hero-link:is(:hover, :focus-visible) {
-      background: transparent;
-    }
     .compare-subject h2,
     .compare-candidates legend {
       margin-block-end: 0.55rem;
@@ -984,19 +889,6 @@ const readingsByTheme = new Map(
     }
   }
   @media print {
-    .compare-hero {
-      padding: 0;
-      border: 0;
-      background: transparent;
-      color: var(--ink);
-    }
-    .compare-hero p {
-      color: var(--ink);
-    }
-    .compare-hero h1::before {
-      display: none;
-    }
-    .compare-hero-link,
     .compare-builder,
     .comparison-jumps,
     #comparison-tabs,
