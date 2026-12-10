@@ -16,12 +16,17 @@ from zoneinfo import ZoneInfo
 
 LOG_DIR = Path('/var/log/polradar')
 REPORT = Path('/var/lib/polradar-stats/report.json')
-RUNTIME = Path('/run/polradar-stats')
+RUNTIME = Path('/var/tmp')
 GOACCESS = '/usr/bin/goaccess'
-MAX_BYTES = 512 * 1024 * 1024
+MAX_BYTES = 1024 * 1024 * 1024
+GOACCESS_TIMEOUT_SECONDS = 140
 PARIS = ZoneInfo('Europe/Paris')
 HISTORY_DAYS = 365
 PANELS = ('visitors', 'requests', 'static_requests', 'not_found', 'visit_time', 'referring_sites', 'browsers', 'status_codes')
+
+
+class AccessLogLimitExceeded(ValueError):
+    """The selected logs exceeded the decompressed byte limit."""
 
 
 def count(value):
@@ -81,7 +86,7 @@ def aggregate(spool, output, without_bots):
     if without_bots:
         command.append('--ignore-crawlers')
     with spool.open('rb') as incoming:
-        process = subprocess.run(command, stdin=incoming, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=120, check=False)
+        process = subprocess.run(command, stdin=incoming, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=GOACCESS_TIMEOUT_SECONDS, check=False)
     if process.returncode or not output.is_file() or output.stat().st_size > 20 * 1024 * 1024:
         raise ValueError('GoAccess generation failed; previous report retained')
     raw = json.loads(output.read_text())
@@ -127,7 +132,7 @@ def spool_logs(log_dir, files, spool):
                     while chunk := incoming.read(1024 * 1024):
                         size += len(chunk)
                         if size > MAX_BYTES:
-                            raise ValueError('Access logs exceed the reviewed generation limit')
+                            raise AccessLogLimitExceeded('Access logs exceed the reviewed generation limit')
                         output.write(chunk)
     if access_logs(log_dir) != files:
         raise ValueError('Access logs rotated during collection')

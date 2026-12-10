@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+import gzip
 import importlib.util
 import json
 from pathlib import Path
@@ -78,6 +79,29 @@ class GoAccessTests(unittest.TestCase):
             (logs / 'access.log.1.gz').touch()
             with self.assertRaisesRegex(ValueError, 'Unexpected access-log set'):
                 generator.access_logs(logs)
+
+    def test_collection_ceiling_counts_expanded_bytes_and_keeps_last_report(self):
+        self.assertEqual(generator.MAX_BYTES, 1024**3)
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            logs = root / 'logs'
+            logs.mkdir()
+            journal = logs / 'access.log'
+            journal.write_bytes(b'current\n')
+            (logs / 'access.log.1.gz').write_bytes(gzip.compress(b'archive\n' * 8))
+            spool = root / 'spool'
+            files = generator.access_logs(logs)
+            with patch.object(generator, 'MAX_BYTES', 72):
+                self.assertEqual(generator.spool_logs(logs, files, spool), 72)
+                self.assertEqual(len(spool.read_bytes()), 72)
+                journal.write_bytes(b'current\n!')
+                report = root / 'report.json'
+                report.write_bytes(b'last-valid-report')
+                with patch.object(generator, 'aggregate') as aggregate:
+                    with self.assertRaises(generator.AccessLogLimitExceeded):
+                        generator.generate(logs, report, root)
+                aggregate.assert_not_called()
+                self.assertEqual(report.read_bytes(), b'last-valid-report')
 
     def test_apache_patch_is_scoped_and_existing_routing_fails_before_change(self):
         original='<IfModule mod_ssl.c>\n<VirtualHost *:443>\nServerName polradar.fr\nDocumentRoot /var/www/html/polradar\n</VirtualHost>\n</IfModule>\n'
@@ -311,35 +335,132 @@ class GoAccessUpdateTests(unittest.TestCase):
     def test_update_is_scoped_and_failure_rolls_back_files_and_report(self):
         from contextlib import ExitStack
         from itertools import product
-        for fail_new,timer in product([False,True,'interrupt'],['active','inactive']):
+        for fail_new,timer in product([False,True,'interrupt','stale'],['active','inactive']):
             with self.subTest(fail_new=fail_new,timer=timer),tempfile.TemporaryDirectory() as temp,ExitStack() as stack:
                 root=Path(temp);bundle,targets,report,patches=self.update_fixture(root)
                 for p in patches:stack.enter_context(p)
-                starts=[];commands=[]
-                def run(args):
+                commands = []
+
+                def run(args, **kwargs):
                     commands.append(args)
                     if args==['/usr/bin/goaccess','--version']:return 'GoAccess - 1.12.'
-                    if 'ActiveState' in args:return timer+'\n'
+                    if args[1:3] == ['show', 'polradar-stats.timer']:
+                        return timer + '\n'
+                    if args[1:3] == ['show', 'polradar-stats.service']:
+                        return 'ActiveState=failed\nMainPID=0\nJob=\n'
                     if args==['/bin/systemctl','start','polradar-stats.service']:
-                        starts.append(True)
-                        if len(starts)==2:
-                            report.write_text(json.dumps({'schemaVersion':1,'status':'ready','marker':'new-report'}))
-                            if fail_new:
-                                (report.parent/'report.tmp').write_text('incomplete');(report.parent/'report.tmp').chmod(0o640)
-                            if fail_new=='interrupt':raise KeyboardInterrupt()
-                            if fail_new:raise ValueError('generation failed')
+                        self.assertEqual(targets['generate.py'].read_text(), 'new-generate.py')
+                        if fail_new == 'stale':
+                            return ''
+                        fresh = report.with_suffix('.new')
+                        fresh.write_text(json.dumps({'schemaVersion': 1, 'status': 'ready', 'marker': 'new-report'}))
+                        fresh.chmod(0o640)
+                        fresh.replace(report)
+                        if fail_new:
+                            pending = report.parent / 'report.tmp'
+                            pending.write_text('incomplete')
+                            pending.chmod(0o640)
+                        if fail_new == 'interrupt':
+                            raise KeyboardInterrupt()
+                        if fail_new:
+                            raise ValueError('generation failed')
                     return ''
                 stack.enter_context(patch.object(installer,'run',side_effect=run))
-                stack.enter_context(patch.object(installer.subprocess,'run'))
                 if fail_new:
                     with self.assertRaises(ValueError):installer.update(bundle)
                 else:installer.update(bundle)
+                self.assertEqual(commands.count(['/bin/systemctl', 'start', 'polradar-stats.service']), 1)
                 for name,path in targets.items():self.assertEqual(path.read_text(),('old-' if fail_new else 'new-')+name)
                 self.assertEqual(json.loads(report.read_text())['marker'],'old-report' if fail_new else 'new-report')
                 self.assertFalse((report.parent/'report.tmp').exists())
                 for name in ['vhost','include','auth']:self.assertEqual((root/name).read_text(),'unchanged')
                 self.assertEqual(['/bin/systemctl','start','polradar-stats.timer'] in commands,timer=='active')
                 self.assertFalse(any('daemon-reload' in a or 'enable' in a or 'reload' in a for a in commands))
+
+    def test_update_waits_for_queued_and_running_jobs_and_backs_up_last_report(self):
+        from contextlib import ExitStack
+
+        with tempfile.TemporaryDirectory() as temporary, ExitStack() as stack:
+            root = Path(temporary)
+            bundle, targets, report, patches = self.update_fixture(root)
+            for fixture_patch in patches:
+                stack.enter_context(fixture_patch)
+            commands = []
+            states = iter([
+                'ActiveState=inactive\nMainPID=0\nJob=42\n',
+                'ActiveState=activating\nMainPID=1234\nJob=42\n',
+                'ActiveState=failed\nMainPID=0\nJob=\n',
+            ])
+            latest = {'schemaVersion': 1, 'status': 'ready', 'marker': 'finished-in-flight'}
+            pending = report.with_suffix('.tmp')
+
+            def run(args, **kwargs):
+                commands.append(args)
+                if args == ['/usr/bin/goaccess', '--version']:
+                    return 'GoAccess - 1.12.'
+                if args[1:3] == ['show', 'polradar-stats.timer']:
+                    return 'active\n'
+                if args[1:3] == ['show', 'polradar-stats.service']:
+                    self.assertIn(['/bin/systemctl', 'stop', 'polradar-stats.timer'], commands)
+                    self.assertEqual(targets['generate.py'].read_text(), 'old-generate.py')
+                    self.assertLessEqual(kwargs['timeout'], 5)
+                    status = next(states)
+                    if status.startswith('ActiveState=failed'):
+                        report.write_text(json.dumps(latest))
+                        pending.write_text('incomplete before update')
+                        pending.chmod(0o640)
+                    return status
+                if args[1:3] == ['start', 'polradar-stats.service']:
+                    self.assertFalse(pending.exists())
+                    self.assertEqual(targets['generate.py'].read_text(), 'new-generate.py')
+                    pending.write_text(json.dumps({'schemaVersion': 1, 'status': 'ready'}))
+                    pending.chmod(0o640)
+                    pending.replace(report)
+                return ''
+
+            stack.enter_context(patch.object(installer, 'run', side_effect=run))
+            sleep = stack.enter_context(patch.object(installer.time, 'sleep'))
+            installer.update(bundle)
+            self.assertEqual(sleep.call_count, 2)
+            backup = next((root / 'backups').iterdir())
+            self.assertEqual(json.loads((backup / 'report.json').read_text()), latest)
+            self.assertEqual((backup / 'previous-report.tmp').read_text(), 'incomplete before update')
+            self.assertEqual(commands[-1], ['/bin/systemctl', 'start', 'polradar-stats.timer'])
+
+    def test_update_aborts_without_changes_if_writer_does_not_settle_or_report_is_invalid(self):
+        from contextlib import ExitStack
+
+        for writer_busy in (False, True):
+            with self.subTest(writer_busy=writer_busy), tempfile.TemporaryDirectory() as temporary, ExitStack() as stack:
+                bundle, targets, report, patches = self.update_fixture(Path(temporary))
+                for fixture_patch in patches:
+                    stack.enter_context(fixture_patch)
+                if not writer_busy:
+                    report.write_text(json.dumps({'schemaVersion': True, 'status': 'ready'}))
+                previous = report.read_bytes()
+                commands = []
+
+                def run(args, **kwargs):
+                    commands.append(args)
+                    if args == ['/usr/bin/goaccess', '--version']:
+                        return 'GoAccess - 1.12.'
+                    if args[1:3] == ['show', 'polradar-stats.timer']:
+                        return 'active\n'
+                    if args[1:3] == ['show', 'polradar-stats.service']:
+                        if writer_busy:
+                            return 'ActiveState=activating\nMainPID=1234\nJob=42\n'
+                        return 'ActiveState=inactive\nMainPID=0\nJob=\n'
+                    return ''
+
+                stack.enter_context(patch.object(installer, 'run', side_effect=run))
+                stack.enter_context(patch.object(installer.time, 'sleep'))
+                stack.enter_context(patch.object(installer.time, 'monotonic', side_effect=[0, 0, 1, 310]))
+                with self.assertRaisesRegex(ValueError, 'previous files retained/restored'):
+                    installer.update(bundle)
+                self.assertNotIn(['/bin/systemctl', 'start', 'polradar-stats.service'], commands)
+                self.assertEqual(targets['generate.py'].read_text(), 'old-generate.py')
+                self.assertEqual(report.read_bytes(), previous)
+                self.assertEqual(commands[-1], ['/bin/systemctl', 'start', 'polradar-stats.timer'])
 
     def test_atomic_copy_rejects_changed_source_before_replacing_target(self):
         import os
@@ -354,14 +475,17 @@ class GoAccessUpdateTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp,ExitStack() as stack:
             root=Path(temp);bundle,targets,report,patches=self.update_fixture(root)
             for p in patches:stack.enter_context(p)
-            starts=[];commands=[]
-            def run(args):
+            commands = []
+
+            def run(args, **kwargs):
                 commands.append(args)
                 if args==['/usr/bin/goaccess','--version']:return 'GoAccess - 1.12.'
-                if 'ActiveState' in args:return 'active'
+                if args[1:3] == ['show', 'polradar-stats.timer']:
+                    return 'active\n'
+                if args[1:3] == ['show', 'polradar-stats.service']:
+                    return 'ActiveState=failed\nMainPID=0\nJob=\n'
                 if args==['/bin/systemctl','start','polradar-stats.service']:
-                    starts.append(True)
-                    if len(starts)==2:raise ValueError('new generation failed')
+                    raise ValueError('new generation failed')
                 if args==['/bin/systemctl','stop','polradar-stats.service']:raise ValueError('could not stop')
                 return ''
             stack.enter_context(patch.object(installer,'run',side_effect=run))

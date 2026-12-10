@@ -24,6 +24,8 @@ sudo python3 -I ./install.py --update
 
 Cette option remplace uniquement le lecteur HTML/CSS/JS et le collecteur Python. Elle vérifie les propriétaires, permissions, unités et empreintes, sauvegarde les fichiers et le rapport dans un répertoire privé, puis relance la génération. Le timer est suspendu pendant l’opération et retrouve son état actif ou inactif. En cas d’échec, les fichiers précédents et le rapport sont restaurés. Si la restauration échoue, le timer reste arrêté et le dossier de sauvegarde est signalé. Les journaux, les identifiants, la configuration Apache, la CSP, les unités et la rotation ne sont pas modifiés. Le déploiement du site Astro publie le paquet ; il n’exécute jamais cette opération privilégiée.
 
+L’opération peut partir d’un collecteur en échec si un dernier rapport valide est disponible. L’installateur attend la fin de toute génération en cours et sauvegarde le dernier rapport avant de lancer le nouveau collecteur.
+
 ## Indicateurs et référents
 
 Le suivi d’audience présente 365 jours civils glissants en heure de Paris, journée courante comprise. Le graphique quotidien permet de choisir entre uniques et requêtes. GoAccess déduplique par IP, agent utilisateur et date. Un total sur plusieurs jours cumule les uniques journaliers. Les sources sont réconciliées avec `general.unique_visitors` et `general.valid_requests`. Une date sans observation reste indisponible.
@@ -38,7 +40,9 @@ La date Apache complète et son décalage UTC sont lus avec `%x` et `--datetime-
 
 L’installateur applique explicitement les permissions des dossiers et du journal après leur création, y compris avec un `umask 077`.
 
-Le service `polradar-stats.service`, avec une identité sans connexion, lit les seuls journaux dédiés et ne peut écrire que dans son dossier de rapport. Le timer recalcule les agrégats toutes les 15 minutes. La rotation quotidienne garde 14 archives de journaux.
+Le service `polradar-stats.service`, avec une identité sans connexion, lit les seuls journaux dédiés. Il écrit le rapport dans son dossier privé. Le timer recalcule les agrégats toutes les 15 minutes. La rotation quotidienne garde 14 archives de journaux.
+
+La génération lit jusqu’à 1 Gio de journaux décompressés. Les fichiers de travail résident dans le `/var/tmp` privé du service, dont il faut vérifier le montage et l’espace disponible avant activation. Chaque passage GoAccess est limité à 140 secondes dans le délai global de 300 secondes. Le journal du service signale un dépassement du plafond par `AccessLogLimitExceeded`.
 
 La base privée `/var/lib/polradar-stats/history/daily.sqlite3` conserve une observation par jour, avec les requêtes, les uniques et les octets pour chaque filtre. Les lectures qui se recouvrent actualisent la même journée lorsque davantage de requêtes sont observées. Lorsqu’une journée sort de la fenêtre glissante, ses agrégats passent dans la table d’archives dans la même transaction. Ils restent consultables dans le tableau privé. La base elle-même reste hors des routes Apache.
 

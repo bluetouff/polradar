@@ -12,6 +12,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import time
 
 BUNDLE = ('generate.py', 'index.html', 'viewer.mjs', 'viewer.css', 'polradar-stats.service', 'polradar-stats.timer', 'install.py')
 VHOST = Path('/etc/apache2/sites-available/polradar-le-ssl.conf')
@@ -73,8 +74,8 @@ LOGROTATE = '''/var/log/polradar/access.log {
 '''
 
 
-def run(args):
-    return subprocess.run(args, check=True, capture_output=True, text=True, timeout=320).stdout
+def run(args, *, timeout=320):
+    return subprocess.run(args, check=True, capture_output=True, text=True, timeout=timeout).stdout
 
 
 def make_directory(path, mode):
@@ -190,6 +191,45 @@ def checked_directory(path, uid=0):
         raise ValueError('Unsafe installed directory')
 
 
+def checked_report(path, uid):
+    checked_file(path, uid)
+    metadata = path.stat()
+    if metadata.st_mode & 0o007:
+        raise ValueError('Report permissions require review')
+    if metadata.st_size > 20 * 1024 * 1024:
+        raise ValueError('Report exceeds its bound')
+    report = json.loads(path.read_text(encoding='utf-8'))
+    if (not isinstance(report, dict) or type(report.get('schemaVersion')) is not int
+            or report['schemaVersion'] != 1 or report.get('status') not in ('ready', 'waiting')):
+        raise ValueError('Report format invalid')
+    return metadata
+
+
+def save_pending_report(path, destination, uid):
+    if path.exists() or path.is_symlink():
+        checked_file(path, uid)
+        if path.stat().st_size > 20 * 1024 * 1024:
+            raise ValueError('Temporary report exceeds its bound')
+        shutil.copyfile(path, destination)
+        destination.chmod(0o600)
+        path.unlink()
+
+
+def wait_for_collector():
+    # Allow for the current 300-second oneshot limit and systemd settling.
+    deadline = time.monotonic() + 310
+    while (remaining := deadline - time.monotonic()) > 0:
+        # --all prints the empty Job property when nothing is queued.
+        status = run(['/bin/systemctl', 'show', 'polradar-stats.service', '--all',
+                      '-p', 'ActiveState', '-p', 'MainPID', '-p', 'Job'], timeout=min(remaining, 5))
+        properties = dict(line.split('=', 1) for line in status.splitlines() if '=' in line)
+        if (properties.get('ActiveState') in ('inactive', 'failed')
+                and properties.get('MainPID') == '0' and properties.get('Job') == ''):
+            return
+        time.sleep(min(1, max(0, deadline - time.monotonic())))
+    raise ValueError('Timed out waiting for the current Polradar generation')
+
+
 def atomic_copy(source, target, mode=0o644, uid=0, gid=0, expected_digest=None):
     # Target directories are checked before writing; a temporary sibling is
     # replaced atomically. Never open an existing target for truncation.
@@ -245,47 +285,32 @@ def update(directory):
     (backup / 'manifest.json').write_text(json.dumps(manifest, indent=2))
     saved = False
     resume_timer = True
-    run(['/bin/systemctl', 'stop', 'polradar-stats.timer'])
     try:
-        # Let an existing generation finish (or run the old collector once)
-        # before snapshotting its report. No concurrent timer starts can occur.
-        run(['/bin/systemctl', 'start', 'polradar-stats.service'])
+        run(['/bin/systemctl', 'stop', 'polradar-stats.timer'])
+        wait_for_collector()
         report = STATE / 'report.json'
-        checked_file(report, uid)
-        previous_stat = report.stat()
-        if previous_stat.st_mode & 0o007:
-            raise ValueError('Report permissions require review')
+        pending = STATE / 'report.tmp'
+        previous_stat = checked_report(report, uid)
         for name, path in targets.items():
             shutil.copyfile(path, backup / name)
             (backup / name).chmod(0o600)
         shutil.copyfile(report, backup / 'report.json')
         (backup / 'report.json').chmod(0o600)
+        save_pending_report(pending, backup / 'previous-report.tmp', uid)
         saved = True
         for name, path in targets.items():
             atomic_copy(directory / name, path, expected_digest=manifest['files'][name])
         run(['/bin/systemctl', 'start', 'polradar-stats.service'])
-        checked_file(report, uid)
-        if report.stat().st_size > 20 * 1024 * 1024:
-            raise ValueError('Updated report exceeds its bound')
-        result = json.loads(report.read_text())
-        if result.get('schemaVersion') != 1 or result.get('status') not in ('ready', 'waiting'):
-            raise ValueError('Updated report format invalid')
+        if os.path.samestat(previous_stat, checked_report(report, uid)):
+            raise ValueError('Collector did not publish a new report')
     except BaseException:
         if saved:
             try:
                 run(['/bin/systemctl', 'stop', 'polradar-stats.service'])
-                pending = STATE / 'report.tmp'
-                if pending.exists() or pending.is_symlink():
-                    checked_file(pending, uid)
-                    if pending.stat().st_size > 20 * 1024 * 1024:
-                        raise ValueError('Temporary report exceeds its bound')
-                    shutil.copyfile(pending, backup / 'failed-report.tmp')
-                    (backup / 'failed-report.tmp').chmod(0o600)
-                    pending.unlink()
+                save_pending_report(pending, backup / 'failed-report.tmp', uid)
                 for name, path in targets.items():
                     atomic_copy(backup / name, path)
-                atomic_copy(backup / 'report.json', STATE / 'report.json', previous_stat.st_mode & 0o777, previous_stat.st_uid, previous_stat.st_gid)
-                run(['/bin/systemctl', 'start', 'polradar-stats.service'])
+                atomic_copy(backup / 'report.json', report, previous_stat.st_mode & 0o777, previous_stat.st_uid, previous_stat.st_gid)
             except BaseException:
                 resume_timer = False
                 raise ValueError(f'Update stopped; rollback requires review; timer remains stopped. Backup: {backup}') from None
