@@ -92,7 +92,7 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
     candidate.name +
     ' in the 2027 French presidential election.'
   }
-  mainClass="en-shell"
+  mainClass="en-shell en-candidate-dossier"
 >
   <nav class="breadcrumbs" aria-label="Breadcrumb">
     <a href="/en/">Home</a>
@@ -169,96 +169,97 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
     <a href="#background">Background</a>
     {archives.length > 0 && <a href="#policy-archive">Archive</a>}
   </nav>
-  <div class="en-columns">
-    <section class="en-panel en-stack">
-      <h2 id="background">Background</h2>
-      {background ? (
-        <>
-          <p lang={background.lang}>{background.text}</p>
-          <p class="en-note">
-            <EnglishSource source={background.source} />
-          </p>
-          <a href={frenchPath + '#parcours'} hreflang="fr">
-            More background (French)
-          </a>
-        </>
-      ) : (
-        <p class="en-note">A sourced background is currently unavailable.</p>
-      )}
-    </section>
-    <section class="en-panel en-stack">
-      <h2 id="candidacy-status">Candidacy status</h2>
-      <p>
-        {englishStatus(candidate)}
-        {candidate.withdrawnOn && ' · ' + englishDate(candidate.withdrawnOn)}
+  <div class="candidate-reading-en">
+    <section class="en-panel en-stack" aria-labelledby="topics">
+      <h2 id="topics">Policy record by topic</h2>
+      <p class="en-lede">
+        Browse current policies and positions by topic. Each record links to its
+        original sources.
       </p>
-      <p class="en-note">
-        <EnglishSource source={status} />
-      </p>
-      {status.checked && (
-        <p class="en-note">Source checked {englishDate(status.checked)}</p>
-      )}
-      <details>
-        <summary>Original status note (French)</summary>
-        <p lang="fr">{candidate.note}</p>
-      </details>
-    </section>
-  </div>
-
-  <section class="en-panel en-stack" aria-labelledby="topics">
-    <h2 id="topics">Policy record by topic</h2>
-    <p class="en-lede">
-      Browse current policies and positions by topic. Each record links to its
-      original sources.
-    </p>
-    {coverage.length ? (
-      <ul class="en-list en-topics" role="list">
-        {coverage.map(({ id, slug, label, count, excerpts }) => (
-          <li>
-            {excerpts.length ? (
-              <details open={id === firstTopic}>
-                <summary>
-                  {label} <span class="en-chip">{count}</span>
-                </summary>
-                {excerpts.map((item) => (
-                  <EnglishPolicy item={item} />
-                ))}
-                {count > excerpts.length && (
+      {coverage.length ? (
+        <ul class="en-list en-topics" role="list">
+          {coverage.map(({ id, slug, label, count, excerpts }) => (
+            <li>
+              {excerpts.length ? (
+                <details open={id === firstTopic}>
+                  <summary>
+                    {label} <span class="en-chip">{count}</span>
+                  </summary>
+                  {excerpts.map((item) => (
+                    <EnglishPolicy item={item} />
+                  ))}
+                  {count > excerpts.length && (
+                    <a
+                      class="en-action"
+                      href={englishPolicyPath(candidate.id, slug)}
+                    >
+                      All {count} records
+                    </a>
+                  )}
                   <a
                     class="en-action"
-                    href={englishPolicyPath(candidate.id, slug)}
+                    href={englishComparisonUrl(candidate.id, slug)}
                   >
-                    All {count} records
+                    Compare on this topic
                   </a>
-                )}
+                </details>
+              ) : (
                 <a
-                  class="en-action"
+                  class="en-topic-link"
                   href={englishComparisonUrl(candidate.id, slug)}
                 >
-                  Compare on this topic
+                  {label} <span class="en-chip">{count}</span>
                 </a>
-              </details>
-            ) : (
-              <a
-                class="en-topic-link"
-                href={englishComparisonUrl(candidate.id, slug)}
-              >
-                {label} <span class="en-chip">{count}</span>
-              </a>
-            )}
-          </li>
-        ))}
-      </ul>
-    ) : (
-      <p>
-        No current policies or positions are documented in the corpus for this
-        candidate.
-      </p>
-    )}
-    <a href={frenchPath + '#mesures-du-profil'} hreflang="fr">
-      Full policy record (French)
-    </a>
-  </section>
+              )}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>
+          No current policies or positions are documented in the corpus for this
+          candidate.
+        </p>
+      )}
+      <a href={frenchPath + '#mesures-du-profil'} hreflang="fr">
+        Full policy record (French)
+      </a>
+    </section>
+    <aside class="en-stack" aria-label="Profile and sources">
+      <section class="en-panel en-stack">
+        <h2 id="background">Background</h2>
+        {background ? (
+          <>
+            <p lang={background.lang}>{background.text}</p>
+            <p class="en-note">
+              <EnglishSource source={background.source} />
+            </p>
+            <a href={frenchPath + '#parcours'} hreflang="fr">
+              More background (French)
+            </a>
+          </>
+        ) : (
+          <p class="en-note">A sourced background is currently unavailable.</p>
+        )}
+      </section>
+      <section class="en-panel en-stack">
+        <h2 id="candidacy-status">Candidacy status</h2>
+        <p>
+          {englishStatus(candidate)}
+          {candidate.withdrawnOn && ' · ' + englishDate(candidate.withdrawnOn)}
+        </p>
+        <p class="en-note">
+          <EnglishSource source={status} />
+        </p>
+        {status.checked && (
+          <p class="en-note">Source checked {englishDate(status.checked)}</p>
+        )}
+        <details>
+          <summary>Original status note (French)</summary>
+          <p lang="fr">{candidate.note}</p>
+        </details>
+      </section>
+    </aside>
+  </div>
   {answers.length > 0 && (
     <details class="en-panel" id="candidate-answers">
       <summary>
@@ -374,17 +375,28 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
 </Base>
 
 <style>
-  .en-shell .candidate-cover {
+  :global(.en-candidate-dossier) {
+    gap: clamp(0.7rem, 1.45vw, 1.3rem);
+  }
+  .breadcrumbs,
+  .candidate-cover,
+  .profile-intro,
+  .profile-primary-jumps {
     margin-block: 0;
   }
-  .en-shell .profile-intro {
-    margin-block: 0;
-  }
-  .en-shell .profile-figures {
+  .profile-figures {
     margin-inline: 0;
   }
-  .en-shell .profile-primary-jumps {
-    margin-block: 0;
+  .candidate-reading-en {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(15rem, 1fr);
+    gap: clamp(0.7rem, 2vw, 1.55rem);
+    align-items: start;
+  }
+  @media (max-width: 760px) {
+    .candidate-reading-en {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
   .en-topics :global(.en-policy) {
     padding: 0.7rem 0.8rem;
