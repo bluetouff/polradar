@@ -85,6 +85,14 @@ test('English proposals retain the direction of their French policy', () => {
       'attal-complement-plan-transition-fossiles',
       /replacing oil and gas with electricity/,
     ],
+    [
+      'fauvergue-unites-numeriques-stupefiants',
+      /units to tackle online drug sales and work with digital platforms/,
+    ],
+    [
+      'asselineau-renforcer-effectifs-police-et-crs',
+      /increase staffing.*the 1960s for comparison.*no staffing target/,
+    ],
   ];
   for (const [id, meaning] of cases)
     assert.match(translations[id][2], meaning, id);
@@ -121,6 +129,11 @@ test('reviewed translations preserve the cap, eligibility and stated positions',
       'melenchon-logements-tres-sociaux-plai',
       /140,000 homes for very low-income households/,
       /200,000 additional public homes a year, including 140,000 social rental homes/,
+    ],
+    [
+      'retailleau-lr-formation-moduler-cpf-selon-cofinancement',
+      /^Halve the training credits/,
+      /only half the credits.*for a course the worker chose alone.*all their credits.*employer paid at least 20%/,
     ],
   ];
   for (const [id, expectedTitle, expectedSummary] of cases) {
@@ -190,7 +203,7 @@ test('English proposals keep the direction and scope of quantitative conditions'
     [
       'lepen-cotisations-supplementaires-temps-partiel-sous-mi-temps',
       2,
-      /higher employer contributions for jobs offering less than half-time hours.*involuntary part-time work/,
+      /raise employer contributions for jobs offering fewer than half the hours of a full-time job.*offer at least half the hours of a full-time job.*reduce involuntary part-time work/,
     ],
     [
       'retailleau-creer-quarante-mille-places-prison',
@@ -235,7 +248,7 @@ test('English proposals keep the direction and scope of quantitative conditions'
     [
       'zemmour-ne-pas-renouveler-titres-sejour-apres-condamnation',
       2,
-      /renew permits for people convicted in the previous ten years/,
+      /renew residence permits for people convicted in the previous ten years/,
     ],
     [
       'glucksmann-revaloriser-salaire-enseignants-10-25',
@@ -270,7 +283,7 @@ test('English proposals keep the direction and scope of quantitative conditions'
     [
       'revillon-apreval-faire-contribuer-travail-couts-detention',
       2,
-      /solitary confinement and could leave it by returning to work/,
+      /solitary confinement and could leave it by resuming work/,
     ],
     [
       'patriotes-tva-carburants-55-sortie-ue',
