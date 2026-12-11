@@ -11,13 +11,18 @@ import (
 	"strings"
 )
 
-var answerBallotNumber = regexp.MustCompile(`\bscrutin (?:n |numero )?([1-9][0-9]{0,5})\b`)
+const ballotNumber = `([1-9][0-9]{0,5})\b`
+const ballotNumberPrefix = `(?:n |n[oºᵒ]s? |numeros? )?`
+
+var answerBallotNumber = regexp.MustCompile(`\bscrutins? (?:publics? )?` + ballotNumberPrefix + ballotNumber +
+	`(?: (et|ou|puis) (?:(?:au|aux|le|du) )?(?:scrutin (?:public )?)?` + ballotNumberPrefix + ballotNumber + `)?`)
+var editorialBallotID = regexp.MustCompile(`^an(15|16|17)-` + ballotNumber + `$`)
 var answerVoteDayMonth = regexp.MustCompile(`\b(?:du|le) ([0-9]{1,2})(?:er)? (janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)\b`)
 var answerVoteLegislature = regexp.MustCompile(`\b([1-9][0-9]?)\s*(?:e|eme)? legislature\b`)
 var answerSenateBudgetArticle = regexp.MustCompile(`\b(?:sur|de) l article ([1-9][0-9]{0,2}(?: bis| ter| quater)?) (?:du|de la) (?:budget rectificatif|(?:projet de )?loi de financement rectificative) de la securite sociale\b`)
 var answerEuropeanAmendment = regexp.MustCompile(`\b(?:amendement|amendements|am) (?:n |numero )?([1-9][0-9]{0,5})\b`)
 var amendmentAnswerNoise = wordSet("chiffre chiffres deux donne donnes donnez nombre nombres nominal nominaux rapport registre total")
-var numberedVoteNoise = wordSet("aussi cherche deputes eleve eu lors obtenu reunie reunies reunis relatif relative resultat se texte total y")
+var numberedVoteNoise = wordSet("aussi cherche deputes eleve eu fallait favorables lors minimum necessaire necessaires obtenu obtenues obtenus public publics requise requis requises reunir reunie reunies reunis relatif relative resultat resultats seuil se soutenu texte total y")
 var numberedVoteTopic = strings.NewReplacer(
 	" budget ", " finances ",
 	" aesh ", " accompagnants eleves handicap ",
@@ -82,18 +87,23 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 		a.Institution = "parlement-europeen"
 	}
 	topic = withoutAnswerDates(question, topic)
-	num, legislature, dayMonth := "", "", ""
+	num, secondNum, legislature, dayMonth := "", "", "", ""
 	if matches := answerBallotNumber.FindAllStringSubmatch(topic, -1); len(matches) > 0 {
-		num = matches[0][1]
+		num, secondNum = matches[0][1], matches[0][3]
+		if secondNum == num {
+			secondNum = ""
+		}
+		ambiguous := matches[0][2] == "ou" && secondNum != ""
 		for _, match := range matches[1:] {
-			if match[1] != num {
-				result.describe("ambigu", "scrutin_a_preciser", "Indiquez le numéro du scrutin à examiner.")
-				return nil
-			}
+			ambiguous = ambiguous || match[1] != num || match[3] != "" && match[3] != num
+		}
+		if ambiguous {
+			result.describe("ambigu", "scrutin_a_preciser", "Indiquez le numéro du scrutin à examiner.")
+			return nil
 		}
 		topic = answerBallotNumber.ReplaceAllString(topic, " ")
 		if matches := answerVoteLegislature.FindAllStringSubmatch(topic, -1); len(matches) > 0 {
-			legislature = "VTANR5L" + matches[0][1] + "V"
+			legislature = matches[0][1]
 			for _, match := range matches[1:] {
 				if match[1] != matches[0][1] {
 					result.describe("ambigu", "legislature_a_preciser", "Indiquez la législature du scrutin demandé.")
@@ -103,7 +113,7 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 			topic = answerVoteLegislature.ReplaceAllString(topic, " ")
 		}
 	}
-	if num != "" || asksDatedVoteTotals(normalize(question)) || len(people) > 0 {
+	if num != "" || asksDatedVoteTotals(normalize(question)) || asksDatedCensureResult(normalize(question)) || len(people) > 0 {
 		if !validAnswerDates(question) {
 			result.describe("ambigu", "date_scrutin_invalide", "Indiquez une date valide pour le scrutin demandé.")
 			return nil
@@ -204,13 +214,17 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 	if articleTitle != "" || ballot != "" && num == "" {
 		terms = nil
 	}
+	datedCensure := asksDatedCensureResult(normalize(question)) && (a.Institution == "" || a.Institution == "assemblee")
 	datedTotals := num == "" && ballot == "" && (len(dates) == 1 || dayMonth != "") &&
-		(len(totals) > 0 || wantsDecision) && (a.Institution == "" || a.Institution == "assemblee")
+		(len(totals) > 0 || wantsDecision || datedCensure) && (a.Institution == "" || a.Institution == "assemblee")
 	var subject []string
 	var wholeBill bool
 	datedNominal := false
 	if datedTotals {
 		subject, wholeBill = datedVoteSubject(topic)
+		if datedCensure {
+			subject = slices.DeleteFunc(subject, func(word string) bool { return censureRequestNoise[word] })
+		}
 		terms = nil
 	} else if num == "" && ballot == "" && len(dates) == 1 && len(people) > 0 && articleTitle == "" && amendment == "" &&
 		(a.Institution == "" || a.Institution == "assemblee") {
@@ -220,23 +234,42 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 			terms = nil
 		}
 	}
+	twoCensureMotions := datedCensure && answerHas(topic, "deux motions")
 	total := 0
 	selected := make([]*actRow, 0, answerLimit)
 	var otherSubjects []*actRow
+	var firstMatches, secondMatches int
 	for i := range index.Actes {
 		r := &index.Actes[i]
-		if ballot != "" && r.ID != ballot || num != "" && !strings.HasSuffix(r.ID, "V"+num) ||
-			legislature != "" && !strings.HasPrefix(r.ID, legislature) || dayMonth != "" && !strings.HasSuffix(r.Date, dayMonth) {
+		if ballot != "" && r.ID != ballot || dayMonth != "" && !strings.HasSuffix(r.Date, dayMonth) {
 			continue
 		}
+		var number string
+		if num != "" {
+			ref := assemblyBallotIdentity(r.ID)
+			if r.Institution != "assemblee" || ref == nil || legislature != "" && ref[1] != legislature {
+				continue
+			}
+			number = ref[2]
+			if number != num && number != secondNum {
+				continue
+			}
+		}
 		if !matchAct(r, a, terms) {
-			if num != "" && len(terms) > 0 && len(people) == 0 && len(otherSubjects) < 2 && matchAct(r, a, nil) {
+			if num != "" && secondNum == "" && len(terms) > 0 && len(people) == 0 && len(otherSubjects) < 2 && matchAct(r, a, nil) {
 				otherSubjects = append(otherSubjects, r)
 			}
 			continue
 		}
-		if (datedTotals || datedNominal) && !matchesDatedVote(r, subject, wholeBill) {
+		if datedCensure && !isCensureMotion(r) {
 			continue
+		}
+		if (datedTotals || datedNominal) && !matchesDatedVote(r, subject, wholeBill) {
+			// A date can identify the precise Assembly sitting and a documented
+			// motion can carry the rest of the evidence.
+			if !datedCensure || len(subject) >= 2 || !matchAct(r, a, subject) {
+				continue
+			}
 		}
 		// A vote on the article itself is distinct from a motion or amendment that mentions it.
 		if articleTitle != "" && !strings.HasPrefix(normalize(r.Titre)+" ", articleTitle) {
@@ -248,6 +281,12 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 			continue
 		}
 		total++
+		switch {
+		case num != "" && number == num:
+			firstMatches++
+		case secondNum != "" && number == secondNum:
+			secondMatches++
+		}
 		if len(selected) < answerLimit {
 			selected = append(selected, r)
 		}
@@ -270,19 +309,34 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 		labels := map[string]string{"assemblee": "Assemblée nationale", "senat": "Sénat", "parlement-europeen": "Parlement européen"}
 		item.Author, item.Date, item.Status, item.Kind = labels[r.Institution], r.Date, "scrutin", "scrutin"
 		item.addSource(answerSource{ID: r.ID, Document: item.Author, URL: answerDocumentURL(r.Source), Passage: r.Titre})
-		if len(totals) > 0 || wantsDecision {
+		fields, decision := totals, wantsDecision
+		censure := isCensureMotion(r)
+		if len(people) == 0 && censure && (num != "" || ballot != "" || datedCensure) {
+			fields = append([]voteAnswerField(nil), totals...)
+			for _, required := range []voteAnswerField{{key: "pour", label: "Voix pour"}, {key: "majorite", label: "Seuil requis"}} {
+				if !slices.ContainsFunc(fields, func(field voteAnswerField) bool { return field.key == required.key }) {
+					fields = append(fields, required)
+				}
+			}
+			decision = true
+		}
+		if len(fields) > 0 || decision {
 			summary, err := c.answerRollSummary(r, &item)
 			if err != nil {
 				return err
 			}
-			for _, field := range totals {
+			for _, field := range fields {
+				label := field.label
+				if field.key == "majorite" && censure {
+					label = "Seuil requis"
+				}
 				if count := summary.counts[field.key]; count != nil && *count >= 0 {
-					item.Facts = append(item.Facts, answerFact{Label: field.label, Value: strconv.Itoa(*count), Period: r.Date, SourceID: summary.sourceID, Condition: condition})
+					item.Facts = append(item.Facts, answerFact{Label: label, Value: strconv.Itoa(*count), Period: r.Date, SourceID: summary.sourceID, Condition: condition})
 				} else {
 					summaryMissing = true
 				}
 			}
-			if wantsDecision {
+			if decision {
 				if summary.decision != "" && len(item.Facts) < answerFactLimit {
 					item.Facts = append(item.Facts, answerFact{Label: "Issue du scrutin", Value: summary.decision, Period: r.Date, SourceID: summary.sourceID})
 				} else {
@@ -351,9 +405,11 @@ func (c *snapshot) answerScrutinies(result *documentaryAnswer, question, topic s
 			result.Explanation = "Le registre associe ce numéro à « " + r.Titre + " ». Vérifiez l’intitulé du texte recherché."
 			result.Links = append(result.Links, answerLink{r.Titre, href})
 		}
-	case num != "" && total > 1:
-		result.describe("ambigu", "numero_reutilise", "Plusieurs scrutins portent ce numéro. Indiquez la législature avec la date ou la référence officielle.")
-	case (datedTotals || datedNominal) && total > 1:
+	case firstMatches > 1 || secondMatches > 1:
+		result.describe("ambigu", "numero_reutilise", "Plusieurs scrutins portent un numéro demandé. Indiquez la législature avec la date ou la référence officielle.")
+	case (secondNum != "" || twoCensureMotions) && total == 1:
+		result.describe("partiel", "scrutin_non_documente", "Un seul des deux scrutins est documenté dans le périmètre demandé.")
+	case (datedTotals || datedNominal) && total > 1 && !(twoCensureMotions && total == 2):
 		result.describe("ambigu", "scrutin_a_preciser", "Plusieurs scrutins correspondent à l’objet et à la date. Indiquez la référence officielle ou la disposition examinée.")
 	case articleTitle != "" && total > 1:
 		result.describe("ambigu", "scrutin_a_preciser", "Plusieurs scrutins portent sur cet article à cette date. Indiquez la référence officielle.")
@@ -377,7 +433,7 @@ type voteAnswerField struct {
 var voteAnswerFields = []voteAnswerField{
 	{"votants", "Nombre de votants", []string{"nombre de votants", "combien de votants", "combien y a t il eu de votants"}},
 	{"exprimes", "Suffrages exprimés", []string{"suffrages exprimes", "suffrages ont ete exprimes"}},
-	{"majorite", "Majorité absolue", []string{"majorite absolue"}},
+	{"majorite", "Majorité absolue", []string{"majorite absolue", "seuil requis", "seuil d adoption", "seuil pour adopter", "voix requises"}},
 	{"pour", "Voix pour", []string{"voix pour", "votes pour", "voix favorables", "ont vote pour", "voix se sont portees pour"}},
 	{"contre", "Voix contre", []string{"voix contre", "votes contre", "voix pour et contre", "votes pour et contre", "voix defavorables", "ont vote contre"}},
 	{"abstention", "Abstentions", []string{"abstentions", "se sont abstenus", "se sont abstenues"}},
@@ -391,6 +447,9 @@ type answerVoteSummary struct {
 
 func (c *snapshot) answerRollSummary(act *actRow, item *answerItem) (answerVoteSummary, error) {
 	summary := answerVoteSummary{sourceID: act.ID}
+	if act.Institution == "assemblee" && editorialBallotID.MatchString(act.ID) {
+		return c.editorialRollSummary(act)
+	}
 	if act.Institution != "parlement-europeen" || !euroID.MatchString(act.ID) {
 		row, err := c.answerRollRecord(act)
 		if err == nil && len(row["totaux"]) > 0 && json.Unmarshal(row["totaux"], &summary.counts) != nil {
