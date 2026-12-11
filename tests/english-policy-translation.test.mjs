@@ -215,7 +215,7 @@ test('English proposals keep the direction and scope of quantitative conditions'
     [
       'dupont-aignan-objectif-400000-logements-renoves-construits',
       2,
-      /one-euro home scheme towards the 400,000 annual target alongside new construction/,
+      /both new homes and properties renovated through his one-euro home scheme towards the annual target of 400,000/,
     ],
     [
       'lepen-limiter-aides-alternance-bac-plus-trois',
@@ -452,6 +452,26 @@ test('English proposals keep the direction and scope of quantitative conditions'
     assert.match(translations[id][field], meaning, id);
     assert.equal(translations[id][3], 'reviewed', id);
   }
+});
+
+test('English dossier summaries state the figures and their separate conditions', () => {
+  const cases = [
+    [
+      'glucksmann-ppj-tva-produits-sains-et-boissons-sucrees',
+      /reduced VAT rate.*A or B.*organic or local.*20% rate for drinks with added sugar or sweeteners/,
+    ],
+    [
+      'retailleau-retraites-1',
+      /7% for each year of retirement before 65.*14% at 63 and 7% at 64.*still be prorated.*without specifying that it was an annual rate/,
+    ],
+    [
+      'place-publique-aide-urgence-energie-carburants',
+      /€500 or €200 depending on household income.*no threshold/,
+    ],
+  ];
+  const curated = data('english-v1.json').policies;
+  for (const [id, meaning] of cases)
+    assert.match(curated[id]?.summary ?? translations[id][2], meaning, id);
 });
 
 test('reviewed pension summaries keep thresholds and contribution conditions', () => {
