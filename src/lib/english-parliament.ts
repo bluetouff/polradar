@@ -99,6 +99,14 @@ export function englishParliamentDocument(title: string) {
 
 const individualActs = new Map([
   [
+    'Motion de censure déposée par Mathilde Panot, Cyrielle Chatelain, Stéphane Peu et 115 députés après le 49.3 sur l’article liminaire et la première partie du PLFSS 2027',
+    'Motion of no confidence by Mathilde Panot, Cyrielle Chatelain, Stéphane Peu and 115 MPs after Article 49.3 was invoked on the introductory article and Part One of the 2027 social security budget bill',
+  ],
+  [
+    'Motion de censure déposée par Boris Vallaud et 59 députés après le 49.3 sur l’article liminaire et la première partie du PLFSS 2027',
+    'Motion of no confidence by Boris Vallaud and 59 MPs after Article 49.3 was invoked on the introductory article and Part One of the 2027 social security budget bill',
+  ],
+  [
     'Proposition de résolution visant à garantir un accès continu à l’eau potable dans les territoires ultramarins',
     'Draft resolution to guarantee continuous access to drinking water in France’s overseas territories',
   ],
