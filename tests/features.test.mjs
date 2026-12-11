@@ -780,6 +780,33 @@ test('la recherche retrouve les formulations ordinaires avec leur source dans le
   }
 });
 
+test('la recherche rapproche le retour et les formes de revenir sans les confondre avec les revenus', () => {
+  const brief = {
+    id: 'budget-etat-senat-retour-assemblee',
+    type: 'breve',
+    title: 'Le budget de l’État revient à l’Assemblée après le vote du Sénat',
+    text: 'Le Sénat a adopté le projet de loi de finances pour 2027.',
+  };
+  const income = {
+    id: 'revenus',
+    type: 'dossier',
+    title: 'Les revenus dans le débat sur le budget au Sénat et à l’Assemblée',
+    text: '',
+  };
+  const rows = [income, brief];
+  const compact = readCompactSearch(buildCompactSearch(rows));
+  for (const [q, expected] of [
+    ['budget Sénat retour Assemblée', brief],
+    ['budget de l’État Sénat retour Assemblée', brief],
+    ['retour du budget de l’État à l’Assemblée après le Sénat', brief],
+    ['le budget après le vote du Sénat reviendra à l’Assemblée', brief],
+    ['revenu budget Sénat Assemblée', income],
+  ]) {
+    assert.deepEqual(filterEntries(rows, { q }), [expected], q);
+    assert.deepEqual(compact({ q }), [expected], q);
+  }
+});
+
 test('l’index inversé conserve le classement, les archives et les corrections ambiguës', () => {
   const rows = [
     {
