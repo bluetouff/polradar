@@ -1,0 +1,312 @@
+---
+import Base from '../layouts/Base.astro';
+import BriefCards from './BriefCards.astro';
+import Icon from './Icon.astro';
+import Pager from './Pager.astro';
+import { campaignBriefs } from '../lib/briefs';
+import { briefEditions } from '../lib/brief-editions';
+import { formatDate } from '../lib/data';
+import { pagePath, pageRange } from '../lib/pagination';
+import { englishDate } from '../lib/english';
+import { englishBriefSummary } from '../lib/english-briefs';
+import '../styles/pagination.css';
+import '../styles/brief-index-heading.css';
+interface Props {
+  page?: number;
+  language?: 'en' | 'fr';
+}
+const { page = 1, language = 'fr' } = Astro.props;
+const en = language === 'en';
+const t = (fr: string, english: string) => (en ? english : fr);
+const formatDay = en ? englishDate : formatDate;
+const root = t('/breves/', '/en/briefs/');
+const editionPath = t('/breves/edition/', '/en/briefs/editions/');
+const original = await campaignBriefs();
+const briefs = en
+  ? original.flatMap(({ article, event }) => {
+      const copy = englishBriefSummary(article);
+      return copy
+        ? [
+            {
+              article: {
+                data: {
+                  title: copy.title,
+                  description: copy.description,
+                  published: article.data.published,
+                },
+              },
+              event,
+              href: copy.url,
+            },
+          ]
+        : [];
+    })
+  : original;
+const range = pageRange(briefs.length, page);
+const editions = page === 1 ? await briefEditions() : [];
+const recentEditions = editions.slice(0, 7);
+const olderEditions = editions.slice(recentEditions.length);
+---
+
+<Base
+  language={language}
+  title={
+    t('Brèves de campagne', 'Campaign briefs') +
+    (page > 1 ? ' · page ' + page : '')
+  }
+  section={root}
+  alternatePath={pagePath(t('/en/briefs/', '/breves/'), page)}
+  description={t(
+    'Les annonces de candidature, les programmes et les décisions des partis pour la présidentielle de 2027.',
+    'Campaign announcements, policy proposals and parliamentary developments, with original documents and recordings.',
+  )}
+>
+  <header class="brief-index-header editorial-heading editorial-corner">
+    <div>
+      <h1>{t('Brèves de campagne', 'Campaign briefs')}</h1>
+      <p>
+        {t(
+          'Les annonces de la présidentielle de 2027, avec les documents et déclarations d’origine.',
+          'Campaign announcements, policy proposals and parliamentary developments, with original documents and recordings.',
+        )}
+      </p>
+    </div>
+    <div class="brief-index-links">
+      {page === 1 ? (
+        <a href={t('/debats/', '/en/debates/')}>
+          <Icon name="arrow" />{' '}
+          {t('Débats et entretiens documentés', 'Debates and interviews')}
+        </a>
+      ) : (
+        <a href={t('/breves/#editions', '/en/briefs/editions/')}>
+          <Icon name="clock" /> {t('Éditions par date', 'Daily editions')}
+        </a>
+      )}
+      {page === 1 && (
+        <>
+          <a href={t('/campagne/', '/en/campaign/')}>
+            <Icon name="historique" /> {t('Chronologie', 'Campaign timeline')}
+          </a>
+          <a href={t('/agenda/', '/en/campaign-agenda/')}>
+            <Icon name="map-pin" />{' '}
+            {t('Rendez-vous de campagne', 'Campaign agenda')}
+          </a>
+        </>
+      )}
+      {en && page === 1 && (
+        <>
+          <a href="/en/explainers/">
+            <Icon name="source" /> Explainers
+          </a>
+          <a href="/en/election-calendar/">
+            <Icon name="clock" /> Election calendar
+          </a>
+        </>
+      )}
+      <a href="/breves/rss.xml" hreflang="fr">
+        <Icon name="rss" /> {t('Flux RSS', 'RSS feed (French)')}
+      </a>
+    </div>
+  </header>
+  <div
+    class:list={['brief-index-layout', { 'has-editions': editions.length > 0 }]}
+  >
+    {recentEditions.length > 0 && (
+      <nav
+        class="brief-days"
+        id="editions"
+        aria-labelledby="brief-days-title"
+        tabindex="-1"
+      >
+        <h2 id="brief-days-title" class="reading-meta">
+          {t('Éditions par date', 'Daily editions')}
+        </h2>
+        <ul class="brief-day-grid" role="list">
+          {recentEditions.map(({ day }, index) => {
+            const [date, ...monthAndYear] = formatDay(day).split(' ');
+            return (
+              <li class:list={{ 'brief-day-latest': index === 0 }}>
+                <a href={editionPath + day + '/'}>
+                  {index === 0 && (
+                    <span class="brief-day-label">
+                      {t('Dernière édition', 'Latest edition')}
+                    </span>
+                  )}
+                  <time datetime={day}>
+                    <strong>{date}</strong>{' '}
+                    <span>{monthAndYear.join(' ')}</span>
+                  </time>
+                  <Icon name="arrow" />
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+        {olderEditions.length > 0 && (
+          <details class="brief-earlier-days">
+            <summary>{t('Éditions précédentes', 'Earlier editions')}</summary>
+            <ul class="brief-day-grid" role="list">
+              {olderEditions.map(({ day }) => (
+                <li>
+                  <a href={editionPath + day + '/'}>
+                    <time datetime={day}>{formatDay(day)}</time>
+                    <Icon name="arrow" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+      </nav>
+    )}
+    <div id="resultats" tabindex="-1">
+      <BriefCards
+        items={briefs.slice(range.start, range.end)}
+        language={language}
+        list
+      />
+      {range.pages > 1 && (
+        <Pager range={range} base={root} language={language} />
+      )}
+    </div>
+  </div>
+</Base>
+<style>
+  .brief-index-layout {
+    display: grid;
+    gap: clamp(1rem, 2.5vw, 1.6rem);
+    align-items: start;
+  }
+  .brief-index-layout > * {
+    min-inline-size: 0;
+  }
+  #resultats > :global(.catalog-pager .pager-links) {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.3rem;
+  }
+  .brief-days {
+    padding: clamp(0.75rem, 2vw, 1rem);
+    border: 1px solid var(--line);
+    border-radius: var(--surface-radius);
+    background: var(--light);
+    overflow-wrap: anywhere;
+  }
+  .brief-days h2 {
+    font-size: 1.12rem;
+    font-family: var(--serif);
+    font-weight: 400;
+    margin-block-end: 0.65rem;
+  }
+  .brief-day-grid {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, max(7.25rem, 30%)), 1fr)
+    );
+    gap: 1px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--line);
+    border-radius: var(--surface-radius);
+    background: var(--line);
+    overflow: hidden;
+  }
+  .brief-days a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    block-size: 100%;
+    min-block-size: var(--target-size);
+    padding: 0.45rem 0.6rem;
+    background: var(--sheet);
+    color: var(--ink);
+    text-decoration: none;
+    text-underline-offset: 0.18em;
+  }
+  .brief-days a:is(:hover, :focus-visible) {
+    background: #daebe6;
+    text-decoration: underline;
+  }
+  .brief-days a:focus-visible {
+    outline-offset: -3px;
+  }
+  .brief-days time {
+    display: block;
+    font-size: 0.79rem;
+    line-height: 1.25;
+  }
+  .brief-days time strong {
+    display: block;
+    color: var(--accent);
+    font-size: 1.15rem;
+    font-weight: 620;
+    font-variant-numeric: tabular-nums;
+  }
+  .brief-day-latest {
+    grid-column: 1 / -1;
+  }
+  .brief-day-latest a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.25rem 0.5rem;
+    padding: 0.65rem 0.75rem 0.65rem 0.65rem;
+    border-inline-start: 2px solid var(--accent);
+  }
+  .brief-day-label {
+    grid-column: 1 / -1;
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.2;
+  }
+  .brief-day-latest time {
+    font-size: 0.86rem;
+  }
+  .brief-day-latest time strong {
+    display: inline;
+    margin-inline-end: 0.15rem;
+    font: 400 1.45rem / 1.05 var(--serif);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  .brief-index-links :global(.icon),
+  .brief-days :global(.icon) {
+    inline-size: 0.95rem;
+    block-size: 0.95rem;
+    flex: none;
+  }
+  .brief-days :global(.icon) {
+    color: var(--accent);
+  }
+  .brief-earlier-days summary {
+    align-content: center;
+    min-block-size: var(--target-size);
+    font-weight: 600;
+    font-size: 0.86rem;
+  }
+  @media (min-width: 60em) {
+    .has-editions {
+      grid-template-columns: minmax(12.5rem, 15rem) minmax(0, 1fr);
+    }
+    .brief-day-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .brief-days time strong {
+      display: inline;
+      margin-inline-end: 0.2rem;
+    }
+  }
+  @media print {
+    .brief-index-header {
+      background: white;
+      color: black;
+    }
+    .brief-index-header p {
+      color: inherit;
+    }
+    .brief-index-links {
+      display: none;
+    }
+  }
+</style>

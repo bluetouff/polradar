@@ -3,39 +3,65 @@ import type { ParliamentaryBallot } from '../lib/parliamentary-register';
 import { register, registerIndex } from '../lib/parliamentary-register';
 import { choiceLabel, termLabel } from '../lib/parliamentary-labels';
 import { formatDate } from '../lib/data';
+import { englishDate } from '../lib/english';
+import {
+  englishAssemblyTerm,
+  englishRecordedChoice,
+  englishVoteDecision,
+} from '../lib/english-parliament';
 interface Props {
   ballot: ParliamentaryBallot;
+  language?: 'en' | 'fr';
 }
-const { ballot: b } = Astro.props;
+const { ballot: b, language = 'fr' } = Astro.props;
+const en = language === 'en';
+const displayChoice = (vote: string | null) =>
+  en ? englishRecordedChoice(vote) : choiceLabel(vote);
 ---
 
 <article class="parl-card">
   <div class="parl-meta">
-    <time datetime={b.date}>{formatDate(b.date)}</time> ·{' '}
-    {termLabel(b.legislature)} législature · n° {b.numero}
+    <time datetime={b.date}>
+      {en ? englishDate(b.date) : formatDate(b.date)}
+    </time>{' '}
+    ·{' '}
+    {en
+      ? englishAssemblyTerm(b.legislature) + ' legislature · No.'
+      : termLabel(b.legislature) + ' législature · n°'}{' '}
+    {b.numero}
   </div>
-  <h2>{b.objet}</h2>
+  <h2 lang="fr">{b.objet}</h2>
   <p class="parl-result">
-    <strong>Texte {b.decision}</strong>
+    <strong>
+      {en
+        ? (englishVoteDecision[b.decision] ?? b.decision)
+        : 'Texte ' + b.decision}
+    </strong>
     {' · '}
-    {b.totaux.pour} pour
+    {b.totaux.pour} {en ? 'for' : 'pour'}
     {b.totaux.contre !== null &&
-      ` · ${b.totaux.contre} contre · ${b.totaux.abstention} abstentions`}
+      ` · ${b.totaux.contre} ${en ? 'against' : 'contre'} · ${b.totaux.abstention} abstentions`}
   </p>
-  <ul class="parl-positions" aria-label="Positions nominatives">
+  <ul
+    class="parl-positions"
+    aria-label={en ? 'Named votes' : 'Positions nominatives'}
+  >
     {b.positions.map((p) => (
       <li>
         <strong>{registerIndex.personnes[p.candidat].nom}</strong> ·{' '}
-        {choiceLabel(p.vote)}
-        {p.delegation && ' (par délégation)'}
-        {p.groupe && <small>{register.groupes[p.groupe].nom}</small>}
+        {displayChoice(p.vote)}
+        {p.delegation && (en ? ' (by proxy)' : ' (par délégation)')}
+        {p.groupe && <small lang="fr">{register.groupes[p.groupe].nom}</small>}
         {p.misesAuPoint.map((m) => (
-          <small>Mise au point · {choiceLabel(m.vote)}</small>
+          <small>
+            {en ? 'Voting clarification' : 'Mise au point'} ·{' '}
+            {displayChoice(m.vote)}
+          </small>
         ))}
       </li>
     ))}
   </ul>
   <a class="parl-source" href={b.source} rel="noreferrer">
-    Scrutin officiel n° {b.numero} ↗
+    {en ? 'Official roll call No.' : 'Scrutin officiel n°'} {b.numero} ↗
   </a>
 </article>

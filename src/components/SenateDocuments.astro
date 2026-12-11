@@ -1,0 +1,281 @@
+---
+import Base from '../layouts/Base.astro';
+import { formatDate } from '../lib/data';
+import { senateDocumentTitle } from '../lib/senate-document-titles';
+import { englishDate, englishCandidatePath } from '../lib/english';
+import { englishMentions } from '../lib/english-parliament';
+import { senateGroups, senateRegister } from '../lib/senate-documents';
+import '../styles/parliamentary-register.css';
+
+interface Props {
+  groupId: string;
+  page: number;
+  language?: 'en' | 'fr';
+}
+const { groupId, page, language = 'fr' } = Astro.props;
+const en = language === 'en';
+const root = en ? '/en/votes/senate-documents/' : '/votes/textes-senat/';
+const alternate = en ? '/votes/textes-senat/' : '/en/votes/senate-documents/';
+const formatDay = en ? englishDate : formatDate;
+const headings: Record<string, string> = {
+  'propositions-de-loi': 'Members’ bills',
+  'autres-textes': 'Resolutions, motions and other texts',
+  rapports: 'Reports and opinions',
+};
+const types: Record<string, string> = {
+  'proposition de loi': 'Member’s bill',
+  'proposition de loi constitutionnelle':
+    'Member’s constitutional amendment bill',
+  'proposition de loi organique': 'Member’s organic bill',
+  "proposition de loi en application de l'article 11":
+    'Member’s bill under Article 11 of the Constitution',
+  'modification réglement Sénat': 'Change to the Senate’s rules',
+  "commission d'enquête": 'Committee of inquiry',
+  'motion référendaire': 'Referendum motion',
+  'résolution européenne': 'European affairs resolution',
+  "résolution en application de l'article 34-1":
+    'Resolution under Article 34-1 of the Constitution',
+  Avis: 'Opinion',
+  Rapport: 'Report',
+  "Rapport d'information": 'Information report',
+  "Rapport de groupe interparlementaire d'amitié":
+    'Interparliamentary friendship group report',
+};
+const groupName = (group: (typeof senateGroups)[number]) =>
+  en ? (headings[group.id] ?? group.title) : group.title;
+const overallTitle = en
+  ? 'Senate texts and reports'
+  : 'Textes et rapports du Sénat';
+const current = senateGroups.find((g) => g.id === groupId);
+const total = current?.rows.length ?? 0;
+const pages = Math.ceil(total / 24);
+const rows = current?.rows.slice((page - 1) * 24, page * 24) ?? [];
+const pageLink = (n: number) =>
+  root + groupId + '/' + (n > 1 ? n + '/' : '') + '#documents';
+const first = senateRegister.documents.at(-1)!;
+const latest = senateRegister.documents[0];
+const title = current
+  ? groupName(current) + (en ? ' · Senate documents' : ' · Textes du Sénat')
+  : overallTitle;
+---
+
+<Base
+  title={page > 1 ? title + ' · page ' + page : title}
+  language={language}
+  description={
+    en
+      ? 'Browse members’ bills, resolutions and reports tabled in the French Senate, with the date, each senator’s role and the original document.'
+      : 'Retrouvez les propositions de loi, résolutions et rapports déposés au Sénat. Chaque fiche donne la date, le rôle du sénateur et le document d’origine.'
+  }
+  section={en ? '/en/votes/' : '/votes/'}
+  alternatePath={
+    alternate + (groupId ? groupId + '/' : '') + (page > 1 ? page + '/' : '')
+  }
+>
+  <header class="parl-head">
+    <a href={current ? root : en ? '/en/votes/archives/' : '/votes/archives/'}>
+      {current
+        ? en
+          ? '← All documents'
+          : '← Tous les documents'
+        : en
+          ? '← Senate and European Parliament roll calls'
+          : '← Scrutins du Sénat et du Parlement européen'}
+    </a>
+    <h1>{current ? groupName(current) : overallTitle}</h1>
+    {current ? (
+      <p>
+        {total}{' '}
+        {en
+          ? 'documents · newest first.'
+          : 'documents · du plus récent au plus ancien.'}
+      </p>
+    ) : (
+      <p>
+        {en
+          ? 'Senate documents signed by Jean-Luc Mélenchon or Bruno Retailleau, and documents for which the Senate lists either as chair.'
+          : 'Les documents déposés au Sénat que Jean-Luc Mélenchon ou Bruno Retailleau ont signés, ou pour lesquels le Sénat indique un rôle de président.'}
+      </p>
+    )}
+    {!current && (
+      <dl>
+        <div>
+          <dt>Documents</dt>
+          <dd>{senateRegister.documents.length}</dd>
+        </div>
+        <div>
+          <dt>
+            {en ? 'Earliest filing in the register' : 'Premier dépôt recensé'}
+          </dt>
+          <dd>{first.dateDepot.slice(0, 4)}</dd>
+        </div>
+        <div>
+          <dt>
+            {en ? 'Latest filing in the register' : 'Dernier dépôt recensé'}
+          </dt>
+          <dd>{latest.dateDepot.slice(0, 4)}</dd>
+        </div>
+      </dl>
+    )}
+  </header>
+  {!current ? (
+    <section class="archive-sections">
+      {(['document', 'personne'] as const).map((type) => (
+        <section>
+          <h2>
+            {type === 'document'
+              ? en
+                ? 'By document type'
+                : 'Par type de document'
+              : en
+                ? 'By senator'
+                : 'Par sénateur'}
+          </h2>
+          <div class="parl-grid">
+            {senateGroups
+              .filter((g) => g.type === type)
+              .map((g) => (
+                <article class="parl-card">
+                  <h3>
+                    <a href={root + g.id + '/'}>{groupName(g)} →</a>
+                  </h3>
+                  <p>{g.rows.length} documents</p>
+                </article>
+              ))}
+          </div>
+        </section>
+      ))}
+    </section>
+  ) : (
+    <section
+      id="documents"
+      aria-label={
+        en ? 'Documents by filing date' : 'Documents par date de dépôt'
+      }
+    >
+      <div class="parl-grid senate-documents">
+        {rows.map((doc) => {
+          const reviewed = en
+            ? senateDocumentTitle(doc.id, doc.titre)
+            : undefined;
+          const original =
+            doc.titre.charAt(0).toLocaleUpperCase('fr') + doc.titre.slice(1);
+          return (
+            <article class="parl-card">
+              <div class="parl-card-meta">
+                <time datetime={doc.dateDepot}>{formatDay(doc.dateDepot)}</time>
+                <span>
+                  {en ? (types[doc.nature] ?? doc.nature) : doc.nature}
+                </span>
+              </div>
+              <h2 lang={reviewed ? 'en' : 'fr'}>{reviewed ?? original}</h2>
+              {reviewed && (
+                <details>
+                  <summary>Original French title</summary>
+                  <p lang="fr">{original}</p>
+                </details>
+              )}
+              <ul>
+                {doc.signatures.map((s) => (
+                  <li>
+                    <strong>
+                      <a
+                        href={
+                          en
+                            ? englishCandidatePath(s.candidat)
+                            : '/candidats/' + s.candidat + '/'
+                        }
+                      >
+                        {senateRegister.personnes[s.personne].nom}
+                      </a>
+                    </strong>
+                    <span>
+                      {' '}
+                      · {en ? (englishMentions[s.role] ?? s.role) : s.role}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <a class="parl-source" href={doc.source} rel="noreferrer">
+                {en ? 'Senate document No.' : 'Document du Sénat n°'}{' '}
+                {doc.numero} ↗
+              </a>
+            </article>
+          );
+        })}
+      </div>
+      <nav
+        class="parl-nav"
+        aria-label={en ? 'Document pages' : 'Pages des documents'}
+      >
+        {page > 1 && (
+          <a class="button" href={pageLink(page - 1)}>
+            {en ? '← Previous page' : '← Page précédente'}
+          </a>
+        )}
+        <span>
+          Page {page} {en ? 'of' : 'sur'} {pages}
+        </span>
+        {page < pages && (
+          <a class="button" href={pageLink(page + 1)}>
+            {en ? 'Next page →' : 'Page suivante →'}
+          </a>
+        )}
+      </nav>
+    </section>
+  )}
+  <aside class="parl-foot">
+    <h2>{en ? 'Register sources' : 'Sources du registre'}</h2>
+    <p>
+      {en
+        ? 'The Senate links each signature to the member’s official ID. The register gives their role and term of office when the text was tabled. The database is missing the documents for'
+        : 'Le Sénat rattache chaque signature au matricule de son auteur. Le registre donne son rôle et son mandat au dépôt. Le relevé compte'}{' '}
+      {senateRegister.signaturesSansDocument.length}{' '}
+      {en
+        ? 'signatures. Presidential campaign commitments are listed in the'
+        : 'signatures dont le document manque dans la base. Les engagements de la campagne présidentielle figurent dans'}{' '}
+      <a href={en ? '/en/proposals/' : '/mesures/'}>
+        {en ? 'campaign programmes' : 'les programmes'}
+      </a>
+      .
+    </p>
+    <div>
+      <a
+        href="/api/parlement/textes-senat.json"
+        download="polradar-textes-senat.json"
+      >
+        {en
+          ? 'Download documents and signatures (JSON)'
+          : 'Télécharger les documents et leurs signatures (JSON)'}
+      </a>
+      <a href="https://data.senat.fr/dosleg/" rel="noreferrer">
+        {en ? 'Senate legislative database ↗' : 'Base des travaux du Sénat ↗'}
+      </a>
+      <a href={senateRegister.licenceSource} rel="noreferrer">
+        {en ? 'Senate data licence ↗' : 'Licence du Sénat ↗'}
+      </a>
+    </div>
+  </aside>
+</Base>
+<style>
+  .senate-documents {
+    margin-top: 1.25rem;
+  }
+  .senate-documents h2 {
+    font-size: 1.05rem;
+    line-height: 1.35;
+  }
+  .parl-card-meta {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.8rem;
+  }
+  .parl-card-meta span {
+    font-size: 0.78rem;
+    color: #405b67;
+  }
+  .archive-sections > section {
+    margin-block: 1.3rem;
+  }
+</style>

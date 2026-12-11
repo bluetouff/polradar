@@ -1,0 +1,14 @@
+---
+import RadarEdition from '../../../../components/RadarEdition.astro';
+import { radarCore } from '../../../../lib/radar/data';
+
+export function getStaticPaths() {
+  return radarCore.archives.map((row) => ({
+    params: { revision: row.id },
+    props: { row },
+  }));
+}
+const { row } = Astro.props;
+---
+
+<RadarEdition row={row} language="en" />

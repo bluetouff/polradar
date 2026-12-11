@@ -1,0 +1,205 @@
+---
+import Base from '../layouts/Base.astro';
+import Filter from './Filter.astro';
+import Icon from './Icon.astro';
+import { sourceIcons } from '../lib/labels';
+import { sources, sourceKinds, formatDate } from '../lib/data';
+import PagedResults from './PagedResults.astro';
+import { pagePath, pageRange } from '../lib/pagination';
+import { englishDate } from '../lib/english';
+import { sourceKindsEnglish } from '../lib/labels';
+interface Props {
+  page?: number;
+  language?: 'en' | 'fr';
+}
+const { page = 1, language = 'fr' } = Astro.props;
+const en = language === 'en';
+const root = en ? '/en/sources/' : '/sources/';
+const title = en ? 'Source catalogue' : 'Sources';
+const formatDay = en ? englishDate : formatDate;
+const kinds = en ? sourceKindsEnglish : sourceKinds;
+const range = pageRange(sources.length, page);
+---
+
+<Base
+  language={language}
+  title={page === 1 ? title : `${title} · page ${page}`}
+  alternatePath={pagePath(en ? '/sources/' : '/en/sources/', page)}
+>
+  <header class="page-title">
+    <h1>{title}</h1>
+    <p>
+      {en
+        ? 'Campaign documents, party publications, public data and press coverage.'
+        : 'Documents de campagne, publications des partis, données publiques et presse.'}
+    </p>
+  </header>
+  <nav
+    class="reading-links source-actions"
+    aria-label={en ? 'Explore sources' : 'Explorer les sources'}
+  >
+    <a class="inline-action" href={en ? '/en/documents/' : '/documents/'}>
+      {en
+        ? 'Browse documents by candidate, topic or author ↗'
+        : 'Explorer les documents par candidature, thème ou auteur ↗'}
+    </a>
+    <a
+      class="inline-action"
+      href="https://github.com/bluetouff/polradar/issues/new?template=source-officielle.yml"
+      rel="noreferrer"
+    >
+      {en ? 'Suggest an official source ↗' : 'Proposer une source officielle ↗'}
+    </a>
+    {en && (
+      <a class="inline-action" href="/api/documents.json">
+        Catalogue data (JSON)
+      </a>
+    )}
+  </nav>
+  <Filter
+    target="sources-list"
+    total={sources.length}
+    language={language}
+    label={
+      en
+        ? 'Find a document, author or domain'
+        : 'Rechercher un document, un auteur ou un domaine'
+    }
+  />
+  <PagedResults
+    total={sources.length}
+    page={page}
+    base={root}
+    language={language}
+  >
+    <div class="sources-grid" id="sources-list">
+      {sources.slice(range.start, range.end).map((source) => (
+        <article class="source-card">
+          <span class:list={['tag', { archive: source.kind === 'archive' }]}>
+            <Icon name={sourceIcons[source.kind]} />
+            {kinds[source.kind]}
+          </span>
+          <h2>
+            <a href={source.url} target="_blank" rel="noopener noreferrer">
+              <span lang="fr">{source.title}</span>
+              <span class="source-open" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+          </h2>
+          <p>{new URL(source.url).hostname}</p>
+          <dl>
+            <div>
+              <dt>{en ? 'Published' : 'Publication'}</dt>
+              <dd>
+                {source.published ? (
+                  <time datetime={source.published}>
+                    {formatDay(source.published)}
+                  </time>
+                ) : (
+                  (source.publishedYear ??
+                  (en ? 'Date not stated' : formatDate(null)))
+                )}
+                {source.publicationReference && (
+                  <a class="date-citation" href={source.publicationReference}>
+                    {' '}
+                    {en ? 'Publisher’s notice ↗' : 'Notice de l’éditeur ↗'}
+                  </a>
+                )}
+              </dd>
+            </div>
+            <div>
+              <dt>{en ? 'Checked' : 'Consultation'}</dt>
+              <dd>
+                <time datetime={source.checked}>
+                  {formatDay(source.checked)}
+                </time>
+              </dd>
+            </div>
+            {source.updated && (
+              <div>
+                <dt>{en ? 'Updated' : 'Mise à jour du document'}</dt>
+                <dd>
+                  <time datetime={source.updated}>
+                    {formatDay(source.updated)}
+                  </time>
+                </dd>
+              </div>
+            )}
+          </dl>
+          {source.previousUrl && (
+            <details>
+              <summary>
+                {en ? 'Previous reference' : 'Référence précédente'}
+              </summary>
+              <a
+                href={source.previousUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {new URL(source.previousUrl).hostname} ↗
+              </a>
+            </details>
+          )}
+        </article>
+      ))}
+    </div>
+  </PagedResults>
+  <script src="../scripts/directories.ts"></script>
+</Base>
+
+<style>
+  .source-actions {
+    margin-block-start: -0.5rem;
+  }
+  .sources-grid :global(.source-card) {
+    align-content: start;
+    gap: 0.35rem;
+  }
+  .sources-grid :global(.source-card h2) {
+    font: 400 1.17rem / 1.28 var(--serif);
+    letter-spacing: -0.015em;
+  }
+  .sources-grid :global(.source-card h2 > a) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 0.6rem;
+    min-block-size: var(--target-size, 2.75rem);
+    padding-block: 0.32rem;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.14em;
+    overflow-wrap: anywhere;
+  }
+  .sources-grid :global(.source-open) {
+    display: grid;
+    place-items: center;
+    inline-size: 1.45rem;
+    block-size: 1.45rem;
+    border: 1px solid var(--line);
+    border-radius: 0.3rem;
+    color: var(--accent);
+    font: 600 0.88rem / 1 var(--sans);
+  }
+  .sources-grid :global(.source-card > p) {
+    margin: 0 0 0.4rem;
+  }
+  .sources-grid :global(.source-card > dl) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.9rem), 1fr));
+    gap: 0.5rem 0.8rem;
+    padding-block-start: 0.65rem;
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+  .sources-grid :global(.source-card dd) {
+    margin-block-start: 0.15rem;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .sources-grid :global(.source-card summary) {
+    min-block-size: var(--target-size, 2.75rem);
+    padding-block: 0.6rem;
+    cursor: pointer;
+  }
+</style>

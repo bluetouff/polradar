@@ -1,0 +1,11 @@
+---
+import type { GetStaticPaths } from 'astro';
+import AssemblyRegister from '../../../../components/AssemblyRegister.astro';
+import { register } from '../../../../lib/parliamentary-register';
+
+export const getStaticPaths = (({ paginate }) =>
+  paginate(register.scrutins, { pageSize: 30 })) satisfies GetStaticPaths;
+const { page } = Astro.props;
+---
+
+<AssemblyRegister page={page} language="en" />

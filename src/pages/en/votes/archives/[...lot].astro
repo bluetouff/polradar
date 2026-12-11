@@ -1,0 +1,9 @@
+---
+import ParliamentArchives from '../../../../components/ParliamentArchives.astro';
+import { parliamentArchivePaths } from '../../../../lib/parliamentary-archives';
+
+export const getStaticPaths = parliamentArchivePaths;
+const { groupId, page } = Astro.props;
+---
+
+<ParliamentArchives groupId={groupId} page={page} language="en" />

@@ -1,0 +1,9 @@
+---
+import PollNotices from '../../../../components/PollNotices.astro';
+import { pollNoticePaths } from '../../../../lib/poll-catalogue-data';
+
+export const getStaticPaths = pollNoticePaths;
+const { v, page } = Astro.props;
+---
+
+<PollNotices v={v} page={page} language="en" />

@@ -9,14 +9,31 @@ import {
 
 interface Props {
   runs: ReturnType<typeof dailyHistorySchema.parse>;
+  language?: 'fr' | 'en';
   latestByFamily?: ReturnType<typeof latestCollections>;
 }
-const { runs, latestByFamily = [] } = Astro.props;
+const { runs, latestByFamily = [], language = 'fr' } = Astro.props;
+const en = language === 'en';
+const name = (fr: string, english: string) => (en ? english : fr);
+const kinds: Record<string, string> = {
+  sondages: 'Polling notices',
+  arcom: 'Arcom weekly airtime records',
+  polymarket: 'Polymarket',
+  kalshi: 'Kalshi',
+  economie: 'Eurostat series',
+  veille: 'Campaign documents',
+};
 const collectionNames = {
-  sondages: 'Notices de sondage',
-  arcom: 'Relevés hebdomadaires de l’Arcom',
-  marches: 'Marchés prédictifs',
-  'sondages-marches': 'Notices de sondage et marchés prédictifs',
+  sondages: name('Notices de sondage', 'Polling notices'),
+  arcom: name(
+    'Relevés hebdomadaires de l’Arcom',
+    'Arcom weekly airtime records',
+  ),
+  marches: name('Marchés prédictifs', 'Prediction markets'),
+  'sondages-marches': name(
+    'Notices de sondage et marchés prédictifs',
+    'Polling notices and prediction markets',
+  ),
 };
 ---
 
@@ -28,9 +45,12 @@ const collectionNames = {
   >
     <summary>
       <Icon name="historique" />
-      <time datetime={run.at}>{formatTimestamp(run.at)}</time>
+      <time datetime={run.at}>{formatTimestamp(run.at, language)}</time>
       <span>
-        · {run.scope ? collectionNames[run.scope] : 'Collecte quotidienne'}
+        ·{' '}
+        {run.scope
+          ? collectionNames[run.scope]
+          : name('Collecte quotidienne', 'Daily collection')}
       </span>
     </summary>
     <a
@@ -43,7 +63,7 @@ const collectionNames = {
         run.attempt
       }
     >
-      Exécution GitHub ↗
+      {name('Exécution GitHub ↗', 'GitHub run ↗')}
     </a>
     <div class="entry-list">
       {run.rows.map((row) => (
@@ -56,19 +76,25 @@ const collectionNames = {
               : undefined
           }
         >
-          <h3>{families[row.id as keyof typeof families][0]}</h3>
+          <h3>
+            {en ? kinds[row.id] : families[row.id as keyof typeof families][0]}
+          </h3>
           <p>
-            {row.changes.length} changement
-            {row.changes.length > 1 ? 's' : ''} publié
-            {row.changes.length > 1 ? 's' : ''} · {row.review.length} à relire ·{' '}
-            {row.incidents.length} incident
-            {row.incidents.length > 1 ? 's' : ''}
+            {en
+              ? `${row.changes.length} published ${row.changes.length === 1 ? 'change' : 'changes'} · ${row.review.length} awaiting review · ${row.incidents.length} ${row.incidents.length === 1 ? 'incident' : 'incidents'}`
+              : `${row.changes.length} changement${row.changes.length > 1 ? 's publiés' : ' publié'} · ${row.review.length} à relire · ${row.incidents.length} incident${row.incidents.length > 1 ? 's' : ''}`}
           </p>
           {[
-            ['Changements publiés', row.changes],
-            ['À relire', row.review],
-            ['Incidents', row.incidents],
-            ['Périodes des indicateurs publiés', row.periods ?? []],
+            [name('Changements publiés', 'Published changes'), row.changes],
+            [name('À relire', 'Awaiting review'), row.review],
+            [name('Incidents', 'Incidents'), row.incidents],
+            [
+              name(
+                'Périodes des indicateurs publiés',
+                'Periods covered by the published indicators',
+              ),
+              row.periods ?? [],
+            ],
           ].map(
             ([title, items]) =>
               Array.isArray(items) &&
@@ -79,7 +105,7 @@ const collectionNames = {
                   </summary>
                   <ul>
                     {items.map((item) => (
-                      <li>{item}</li>
+                      <li lang="fr">{item}</li>
                     ))}
                   </ul>
                 </details>

@@ -121,3 +121,16 @@ export const archivesByEditorialBallot = new Map(
     }),
   ),
 );
+
+export const parliamentArchivePaths = () => [
+  { params: { lot: undefined }, props: { groupId: null, page: 1 } },
+  ...archiveGroups.flatMap((g) =>
+    Array.from(
+      { length: Math.max(1, Math.ceil(g.rows.length / archivePageSize)) },
+      (_, p) => ({
+        params: { lot: g.id + (p ? '/' + (p + 1) : '') },
+        props: { groupId: g.id, page: p + 1 },
+      }),
+    ),
+  ),
+];

@@ -3,7 +3,12 @@ import { catalogue } from './catalogue';
 import { el, anchor, icon, date, corpus } from './ui';
 import { normalize } from '../lib/features.mjs';
 import type { Engagement, Corpus } from '../lib/data';
-import { scopes, sourceKinds, sourceIcons } from '../lib/labels';
+import {
+  scopes,
+  sourceKinds,
+  sourceKindsEnglish,
+  sourceIcons,
+} from '../lib/labels';
 function directory<T>(
   id: string,
   load: () => Promise<T[]>,
@@ -30,10 +35,33 @@ function external(label: string, url: string) {
 }
 if (document.getElementById('sources-list')) {
   type Source = Corpus['sources'][number];
+  const en = document.documentElement.lang === 'en';
+  const kinds = en ? sourceKindsEnglish : sourceKinds;
+  const labels = en
+    ? {
+        published: 'Published',
+        checked: 'Checked',
+        updated: 'Updated',
+        unknown: 'Date not stated',
+        notice: 'Publisher’s notice ↗',
+        previous: 'Previous reference',
+      }
+    : {
+        published: 'Publication',
+        checked: 'Consultation',
+        updated: 'Mise à jour du document',
+        unknown: 'Date non indiquée',
+        notice: 'Notice de l’éditeur ↗',
+        previous: 'Référence précédente',
+      };
+  const dateEN = new Intl.DateTimeFormat('en-GB', {
+    dateStyle: 'long',
+    timeZone: 'UTC',
+  });
   directory<Source>(
     'sources-list',
     async () => (await corpus()).sources,
-    (s) => [s.title, s.url, s.previousUrl, sourceKinds[s.kind]].join(' '),
+    (s) => [s.title, s.url, s.previousUrl, kinds[s.kind]].join(' '),
     (s) => {
       const card = el('article', undefined, 'source-card'),
         h = el('h2'),
@@ -41,36 +69,41 @@ if (document.getElementById('sources-list')) {
       const sourceLink = external('', s.url);
       const direction = el('span', '↗', 'source-open');
       direction.setAttribute('aria-hidden', 'true');
-      sourceLink.append(el('span', s.title), direction);
+      const title = el('span', s.title);
+      title.lang = 'fr';
+      sourceLink.append(title, direction);
       h.append(sourceLink);
       for (const [label, value] of [
-        ['Publication', s.published],
-        ['Consultation', s.checked],
-        ...(s.updated ? [['Mise à jour du document', s.updated]] : []),
+        [labels.published, s.published],
+        [labels.checked, s.checked],
+        ...(s.updated ? [[labels.updated, s.updated]] : []),
       ]) {
         const div = el('div');
         const dateValue = el('dd');
         if (value) {
-          const timestamp = el('time', date(value));
+          const timestamp = el(
+            'time',
+            en ? dateEN.format(new Date(value)) : date(value),
+          );
           timestamp.dateTime = value;
           dateValue.append(timestamp);
         } else {
           dateValue.textContent =
-            label === 'Publication' && s.publishedYear
+            label === labels.published && s.publishedYear
               ? s.publishedYear
-              : 'Date non indiquée';
+              : labels.unknown;
         }
         div.append(el('dt', label!), dateValue);
-        if (label === 'Publication' && s.publicationReference)
+        if (label === labels.published && s.publicationReference)
           div.lastElementChild?.append(
             ' · ',
-            external('Notice de l’éditeur ↗', s.publicationReference),
+            external(labels.notice, s.publicationReference),
           );
         dl.append(div);
       }
       const kind = el(
         'span',
-        sourceKinds[s.kind],
+        kinds[s.kind],
         s.kind === 'archive' ? 'tag archive' : 'tag',
       );
       kind.prepend(icon(sourceIcons[s.kind]));
@@ -78,7 +111,7 @@ if (document.getElementById('sources-list')) {
       if (s.previousUrl) {
         const details = el('details');
         details.append(
-          el('summary', 'Référence précédente'),
+          el('summary', labels.previous),
           external(new URL(s.previousUrl).hostname + ' ↗', s.previousUrl),
         );
         card.append(details);

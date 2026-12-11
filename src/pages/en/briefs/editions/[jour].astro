@@ -1,0 +1,14 @@
+---
+import BriefEdition from '../../../../components/BriefEdition.astro';
+import { briefEditions } from '../../../../lib/brief-editions';
+
+export async function getStaticPaths() {
+  return (await briefEditions()).map((edition) => ({
+    params: { jour: edition.day },
+    props: { edition },
+  }));
+}
+const { edition } = Astro.props;
+---
+
+<BriefEdition {edition} language="en" />

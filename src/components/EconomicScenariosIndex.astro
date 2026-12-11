@@ -1,0 +1,252 @@
+---
+import Base from '../layouts/Base.astro';
+import EconomicScenario from './EconomicScenario.astro';
+import Icon from './Icon.astro';
+import {
+  economicScenarios,
+  economicScenariosDataPath,
+} from '../lib/economic-scenarios';
+import { englishSimulatorTools } from '../lib/english-simulators.mjs';
+
+interface Props {
+  language?: 'fr' | 'en';
+}
+const { language = 'fr' } = Astro.props;
+const en = language === 'en';
+const t = (fr: string, english: string) => (en ? english : fr);
+const title = t('Scénarios économiques', 'Economic scenarios');
+const scenarioCopy = {
+  dette: [
+    'dette',
+    'Public debt',
+    'Compare ten years of debt under different assumptions for growth, interest rates and the primary balance.',
+  ],
+  'impot-revenu': [
+    'impot-revenu',
+    'Income tax',
+    'See how freezing or indexing tax bands affects the same taxable income.',
+  ],
+  'solde-public': [
+    'budget',
+    'Public revenue and expenditure',
+    'Compare how two changes in revenue and expenditure affect the public balance.',
+  ],
+  electricite: [
+    'electricite',
+    'Electricity',
+    'Test three tax proposals against your electricity use.',
+  ],
+  csg: [
+    'baisses-csg',
+    'CSG social levy on wages',
+    'Compare the gain before income tax and the change in taxable pay.',
+  ],
+  retraites: [
+    'retraite',
+    'Pensions',
+    'Compare retirement ages and contribution quarters by birth cohort.',
+  ],
+} as const;
+const scenarios = en
+  ? economicScenarios.map((scenario) => {
+      const [key, label, summary] = scenarioCopy[scenario.id];
+      const tool = englishSimulatorTools.find((tool) => tool.key === key)!;
+      return { label, summary, href: tool.presentation.url };
+    })
+  : economicScenarios;
+---
+
+<Base
+  language={language}
+  title={title}
+  alternatePath={t('/en/economy/scenarios/', '/economie/scenarios/')}
+  description={t(
+    'Comparez les trajectoires de dette publique, le barème de l’impôt, le solde public et les propositions sur l’électricité, la CSG et les retraites.',
+    'Compare debt paths, income tax bands, the public balance and proposals on electricity, the CSG social levy and pensions.',
+  )}
+  section={t('/economie/', '/en/economy/')}
+  lastModified="2026-12-03"
+>
+  <nav class="breadcrumbs" aria-label={t('Fil d’Ariane', 'Breadcrumb')}>
+    <a href={t('/economie/', '/en/economy/')}>{t('Économie', 'Economy')}</a>
+    <span aria-hidden="true">/</span>
+    <span>{title}</span>
+  </nav>
+  <EconomicScenario
+    {title}
+    {language}
+    description={t(
+      'Testez une trajectoire de dette, un changement de barème fiscal ou une proposition de campagne. Chaque scénario indique sa référence, ses hypothèses et ses sources.',
+      'Test a debt path, a change to tax bands or a campaign proposal. Each scenario gives the baseline, assumptions and sources.',
+    )}
+  >
+    <ul
+      class="scenario-directory"
+      aria-label={t('Choisir un scénario', 'Choose a scenario')}
+    >
+      {scenarios.map((scenario) => (
+        <li>
+          <a href={scenario.href}>
+            <span>
+              <strong>{scenario.label}</strong>
+              <span>{scenario.summary}</span>
+            </span>
+            <Icon name="arrow" />
+          </a>
+        </li>
+      ))}
+    </ul>
+    <section class="scenario-figure" aria-labelledby="scenario-programmes">
+      <h2 id="scenario-programmes">
+        {t(
+          'Relier un scénario à une mesure de campagne',
+          'Connecting a scenario to a campaign proposal',
+        )}
+      </h2>
+      <p>
+        {t(
+          'Un montant annoncé peut correspondre à une économie annuelle, à une recette ponctuelle ou à une enveloppe sur plusieurs années. Vérifiez la période et le financement avant de reporter ce montant dans un calcul de solde public ou de dette.',
+          'A published figure may refer to annual savings, one-off revenue or a budget spread across several years. Check the period and funding before using the figure in a public balance or debt calculation.',
+        )}
+      </p>
+      <nav
+        class="scenario-navigation"
+        aria-label={t('Sources des propositions', 'Proposal sources')}
+      >
+        <a href={t('/budget-programmes/', '/en/programme-budgets/')}>
+          {t('Chiffrages des programmes', 'Programme costings')}
+        </a>
+        <a href={t('/themes/fiscalite/', '/en/topics/budget/')}>
+          {t('Propositions fiscales', 'Tax proposals')}
+        </a>
+        <a href={t('/economie/finances-publiques/', '/en/economy/#finances')}>
+          {t('Comptes publics de référence', 'Public finance data')}
+        </a>
+      </nav>
+    </section>
+    <section class="scenario-figure" aria-labelledby="scenario-method">
+      <h2 id="scenario-method">
+        {t('Comment lire les résultats', 'Reading the results')}
+      </h2>
+      <dl class="scenario-methods">
+        <div>
+          <dt>{t('Chiffrage annoncé', 'Published costing')}</dt>
+          <dd>
+            {t(
+              'Montant publié par le candidat ou le parti, avec son périmètre et sa période.',
+              'The amount published by a candidate or party, with its scope and period.',
+            )}
+          </dd>
+        </div>
+        <div>
+          <dt>{t('Effet mécanique', 'Direct effect in the model')}</dt>
+          <dd>
+            {t(
+              'Calcul sur un cas défini, avec les paramètres explicites de la proposition et la même référence.',
+              'A calculation for a defined case using the proposal’s stated parameters and the same baseline.',
+            )}
+          </dd>
+        </div>
+        <div>
+          <dt>{t('Hypothèse', 'Assumption')}</dt>
+          <dd>
+            {t(
+              'Réglage de sensibilité, par exemple la part de la baisse fiscale répercutée dans un prix.',
+              'A parameter you can vary, such as the share of a tax cut passed on in prices.',
+            )}
+          </dd>
+        </div>
+        <div>
+          <dt>{t('À chiffrer', 'Costing pending')}</dt>
+          <dd>
+            {t(
+              'Donnée manquante précisée sur la page, par exemple le calendrier, le barème ou le financement.',
+              'An input still to be specified, such as the timetable, rates or funding.',
+            )}
+          </dd>
+        </div>
+      </dl>
+      <p>
+        <a href="https://www.insee.fr/fr/information/2021951">
+          {t(
+            'Insee · microsimulation Ines',
+            'Insee · Ines microsimulation model',
+          )}
+        </a>
+        ·{' '}
+        <a href="https://www.tresor.economie.gouv.fr/Articles/2019/12/17/tresor-eco-n-252-le-recours-a-la-modelisation-macroeconomique-dans-l-evaluation-des-politiques-publiques">
+          {t(
+            'Trésor · évaluation macroéconomique',
+            'French Treasury · macroeconomic evaluation',
+          )}
+        </a>
+      </p>
+    </section>
+    <nav
+      class="scenario-navigation"
+      aria-label={t('Poursuivre la comparaison', 'Continue comparing')}
+    >
+      <a href={t('/comparer/', '/en/compare/')}>
+        {t('Comparer les programmes', 'Compare programmes')}
+      </a>
+      <a href={t('/economie/simulateurs/', '/en/simulators/')}>
+        {t('Mon quotidien', 'All simulators')}
+      </a>
+      <a href={economicScenariosDataPath}>
+        {t('Registre des scénarios (JSON)', 'Scenario register (JSON)')}
+      </a>
+    </nav>
+  </EconomicScenario>
+</Base>
+
+<style>
+  .scenario-directory,
+  .scenario-methods {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 0.65rem;
+    padding: 0;
+  }
+  .scenario-directory {
+    list-style: none;
+    margin-block: 1rem;
+  }
+  .scenario-directory a {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    height: 100%;
+    padding: 0.85rem;
+    border: 1px solid var(--scenario-line);
+    border-radius: 0.72rem;
+    background: var(--scenario-pale);
+    color: var(--scenario-ink);
+    text-decoration: none;
+  }
+  .scenario-directory a:hover strong {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+  .scenario-directory a span span {
+    display: block;
+    margin-block-start: 0.25rem;
+    color: var(--scenario-muted);
+  }
+  .scenario-directory a :global(.icon) {
+    flex: none;
+  }
+  .scenario-figure + .scenario-figure {
+    margin-block-start: 1rem;
+  }
+  .scenario-methods > div {
+    padding-block-start: 0.5rem;
+    border-block-start: 1px solid var(--scenario-line);
+  }
+  .scenario-methods dt {
+    font-weight: 650;
+  }
+  .scenario-methods dd {
+    margin-inline-start: 0;
+  }
+</style>

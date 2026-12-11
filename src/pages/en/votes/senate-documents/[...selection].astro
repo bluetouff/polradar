@@ -1,0 +1,9 @@
+---
+import SenateDocuments from '../../../../components/SenateDocuments.astro';
+import { senateDocumentPaths } from '../../../../lib/senate-documents';
+
+export const getStaticPaths = senateDocumentPaths;
+const { groupId, page } = Astro.props;
+---
+
+<SenateDocuments groupId={groupId} page={page} language="en" />

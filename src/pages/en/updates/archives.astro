@@ -1,0 +1,26 @@
+---
+import CollectionHistory from '../../../components/CollectionHistory.astro';
+import Base from '../../../layouts/Base.astro';
+import history from '../../../data/daily-updates.json';
+import { dailyHistorySchema } from '../../../lib/daily-updates.mjs';
+
+const runs = dailyHistorySchema.parse(history);
+---
+
+<Base
+  language="en"
+  title="Collection history"
+  section="/en/updates/"
+  alternatePath="/mises-a-jour/archives/"
+  description="Archived collection runs, published changes, items awaiting review and collection incidents."
+  lastModified={runs[0]?.at}
+>
+  <header class="page-title">
+    <h1>Collection history</h1>
+    <p>{runs.length} archived runs</p>
+    <p>
+      <a href="/en/updates/">Back to the latest checks</a>
+    </p>
+  </header>
+  <CollectionHistory {runs} language="en" />
+</Base>

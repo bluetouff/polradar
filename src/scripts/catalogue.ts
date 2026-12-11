@@ -23,10 +23,20 @@ interface SearchStep {
   filters: URLSearchParams;
 }
 
-const progressMessage: Record<CatalogueProgress, string> = {
-  loading: 'Chargement du catalogue…',
-  preparing: 'Préparation de l’index…',
-  searching: 'Recherche en cours…',
+const progressMessage: Record<
+  'fr' | 'en',
+  Record<CatalogueProgress, string>
+> = {
+  fr: {
+    loading: 'Chargement du catalogue…',
+    preparing: 'Préparation de l’index…',
+    searching: 'Recherche en cours…',
+  },
+  en: {
+    loading: 'Loading the catalogue…',
+    preparing: 'Preparing the index…',
+    searching: 'Searching…',
+  },
 };
 
 interface Options<T> {
@@ -64,7 +74,7 @@ export function catalogue<T>({
   select,
   loadPage,
   card,
-  noun = 'résultat',
+  noun,
   empty,
   discovery,
   onResults,
@@ -77,6 +87,8 @@ export function catalogue<T>({
   initialQuery,
 }: Options<T>) {
   const root = results.closest<HTMLElement>('[data-paged-results]')!;
+  const en = root.dataset.language === 'en';
+  const unit = noun ?? (en ? 'result' : 'résultat');
   const base = root.dataset.base!;
   const initial = Number(root.dataset.initialPage);
   const initialTotal = Number(root.dataset.total);
@@ -115,8 +127,12 @@ export function catalogue<T>({
     if (retained) {
       message +=
         displayed === 'results'
-          ? ' Résultats précédents affichés.'
-          : ' Catalogue non filtré affiché.';
+          ? en
+            ? ' Showing the previous results.'
+            : ' Résultats précédents affichés.'
+          : en
+            ? ' Showing the unfiltered catalogue.'
+            : ' Catalogue non filtré affiché.';
     }
     if (next !== state) {
       state = next;
@@ -219,7 +235,7 @@ export function catalogue<T>({
         if (displayed === 'empty') results.replaceChildren();
         const progress = (phase: CatalogueProgress) => {
           if (ticket === generation)
-            setState(phase, progressMessage[phase], true);
+            setState(phase, progressMessage[en ? 'en' : 'fr'][phase], true);
         };
         if (loadPage) {
           progress('searching');
@@ -231,8 +247,12 @@ export function catalogue<T>({
             setState(
               'fallback',
               error instanceof DataEditionError
-                ? 'Index d’une autre édition. Chargement du catalogue de secours…'
-                : 'Index indisponible. Chargement du catalogue de secours…',
+                ? en
+                  ? 'The index belongs to a different edition. Loading the fallback catalogue…'
+                  : 'Index d’une autre édition. Chargement du catalogue de secours…'
+                : en
+                  ? 'The index is unavailable. Loading the fallback catalogue…'
+                  : 'Index indisponible. Chargement du catalogue de secours…',
               true,
             );
           }
@@ -250,7 +270,9 @@ export function catalogue<T>({
       if (!range.total) {
         const fallback = document.createElement('p');
         fallback.className = 'empty-results';
-        fallback.textContent = 'Aucun résultat pour ces filtres.';
+        fallback.textContent = en
+          ? 'No results match these filters.'
+          : 'Aucun résultat pour ces filtres.';
         results.replaceChildren(empty?.() ?? fallback);
       }
       displayed = range.total
@@ -259,11 +281,18 @@ export function catalogue<T>({
           : 'catalogue'
         : 'empty';
       const message = range.total
-        ? `${range.total} ${noun}${range.total > 1 ? 's' : ''}`
-        : 'Aucun résultat';
+        ? `${range.total} ${unit}${range.total > 1 ? 's' : ''}`
+        : en
+          ? 'No results'
+          : 'Aucun résultat';
       setState(
         range.total ? 'results' : 'empty',
-        message + (fallback ? ' · Catalogue de secours' : ''),
+        message +
+          (fallback
+            ? en
+              ? ' · Fallback catalogue'
+              : ' · Catalogue de secours'
+            : ''),
       );
       onResults?.(filtered ?? [], compact?.types);
       draw(range, (n) =>
@@ -293,8 +322,12 @@ export function catalogue<T>({
       setState(
         incompatible ? 'incompatible' : 'error',
         incompatible
-          ? 'Les données ne correspondent plus à cette édition. Actualisez la page ou consultez le catalogue non filtré.'
-          : 'Impossible de charger le catalogue. Le catalogue non filtré reste consultable.',
+          ? en
+            ? 'The data belongs to a different edition. Refresh the page or browse the unfiltered catalogue.'
+            : 'Les données ne correspondent plus à cette édition. Actualisez la page ou consultez le catalogue non filtré.'
+          : en
+            ? 'The catalogue could not be loaded. You can still browse the unfiltered catalogue.'
+            : 'Impossible de charger le catalogue. Le catalogue non filtré reste consultable.',
       );
     }
   }
