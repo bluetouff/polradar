@@ -353163,5 +353163,362 @@
       "edition": "L’Avenir en commun · programme de la Nouvelle France",
       "checked": "2026-12-10"
     }
+  },
+  {
+    "id": "attal-orienter-nouvelles-places-superieur-avec-partenaires-sociaux-v1",
+    "measureId": "attal-orienter-nouvelles-places-superieur-avec-partenaires-sociaux",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-11",
+    "recordedAt": "2026-12-11T09:15:29.628Z",
+    "summary": "Ajout à partir du passage indiqué dans la source.",
+    "snapshot": {
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "scope": "campagne",
+      "checked": "2026-12-11",
+      "title": "Choisir avec les partenaires sociaux les filières où ouvrir des places dans le supérieur",
+      "description": "Gabriel Attal propose de consulter les partenaires sociaux pour ouvrir de nouvelles places dans les filières qui offrent des perspectives d’emploi. Les annonces chiffrées du gouvernement sont évoquées séparément dans l’entretien.",
+      "edition": "8h30 franceinfo · 9 décembre 2026",
+      "sourceRefs": [
+        {
+          "sourceId": "attal-franceinfo-20261209-685s",
+          "locator": "11 min 25 s–11 min 51 s. Réponse sur les filières et les débouchés."
+        }
+      ]
+    }
+  },
+  {
+    "id": "retailleau-dissoudre-assemblee-15-mai-legislatives-juin-2027-v1",
+    "measureId": "retailleau-dissoudre-assemblee-15-mai-legislatives-juin-2027",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-11",
+    "recordedAt": "2026-12-11T09:15:29.628Z",
+    "summary": "Ajout à partir du passage indiqué dans la source.",
+    "snapshot": {
+      "beneficiaries": null,
+      "timing": "Les dates sont proposées pour 2027 et conditionnées à une victoire à la présidentielle dont le second tour serait le 2 mai.",
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "scope": "campagne",
+      "checked": "2026-12-11",
+      "title": "Dissoudre l’Assemblée le 15 mai et convoquer des législatives les 6 et 13 juin en cas de victoire",
+      "description": "Dans l’hypothèse d’une élection à la présidence le 2 mai, Bruno Retailleau annonce qu’il dissoudrait l’Assemblée nationale le 15 mai et organise son scénario autour d’un premier tour des législatives le 6 juin et d’un second tour le 13 juin.",
+      "edition": "Grand Entretien de LCI · 9 décembre 2026",
+      "sourceRefs": [
+        {
+          "sourceId": "retailleau-lci-20261209-1182s",
+          "locator": "19 min 42 s–20 min 17 s. Calendrier envisagé après la présidentielle.",
+          "fields": ["timing"]
+        }
+      ]
+    }
+  },
+  {
+    "id": "retailleau-former-un-gouvernement-de-quinze-ministres-v1",
+    "measureId": "retailleau-former-un-gouvernement-de-quinze-ministres",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-11",
+    "recordedAt": "2026-12-11T09:15:29.628Z",
+    "summary": "Ajout à partir du passage indiqué dans la source.",
+    "snapshot": {
+      "beneficiaries": null,
+      "timing": "Dates proposées pour mai 2027 dans l’hypothèse d’une victoire le 2 mai.",
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "scope": "campagne",
+      "checked": "2026-12-11",
+      "title": "Former un gouvernement de quinze ministres en cas de victoire",
+      "description": "Bruno Retailleau annonce un gouvernement de quinze ministres. Dans son calendrier de début de mandat, il envisage de nommer un Premier ministre le 14 mai et les ministres le lendemain.",
+      "edition": "Grand Entretien de LCI · 9 décembre 2026",
+      "sourceRefs": [
+        {
+          "sourceId": "retailleau-lci-20261209-1182s",
+          "locator": "19 min 42 s–19 min 59 s. Nomination du Premier ministre et composition du gouvernement.",
+          "fields": ["timing"]
+        }
+      ]
+    }
+  },
+  {
+    "id": "lisnard-figaro-reexaminer-decheance-binationaux-auteurs-delits-v2",
+    "measureId": "lisnard-figaro-reexaminer-decheance-binationaux-auteurs-delits",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-11",
+    "recordedAt": "2026-12-11T09:26:53.680Z",
+    "summary": "Précise le public visé et les conditions exposées par le candidat le 10 décembre.",
+    "snapshot": {
+      "title": "Étendre la déchéance de nationalité à certains binationaux récemment naturalisés",
+      "description": "Après avoir défendu un réexamen du dispositif en novembre, David Lisnard se prononce le 10 décembre sur France 2 pour la déchéance de nationalité des binationaux récemment naturalisés auteurs de délits graves et répétés. Il ne fixe ni seuil d’ancienneté ni liste détaillée d’infractions.",
+      "beneficiaries": "Binationaux récemment naturalisés auteurs de délits graves et répétés, selon le périmètre énoncé dans l’entretien.",
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "ed-src-cf651445ed12afd7e2e2",
+          "locator": "Réponse au sujet de la régularisation, paragraphe sur la perte de nationalité."
+        },
+        {
+          "sourceId": "france2-lisnard-heure-verite-20261210",
+          "locator": "Émission du 10 décembre 2026 · échange sur l’immigration et la déchéance de nationalité."
+        },
+        {
+          "sourceId": "le-monde-lisnard-heure-verite-20261211",
+          "locator": "Compte rendu de la proposition sur les binationaux récemment naturalisés."
+        }
+      ],
+      "scope": "orientation",
+      "edition": "Sécurité, immigration… David Lisnard révèle son programme présidentiel au Figaro Magazine",
+      "checked": "2026-12-11"
+    }
+  },
+  {
+    "id": "villepin-franceinfo-negocier-criteres-paix-avec-ukraine-v2",
+    "measureId": "villepin-franceinfo-negocier-criteres-paix-avec-ukraine",
+    "number": 2,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-11",
+    "recordedAt": "2026-12-11T09:26:53.695Z",
+    "summary": "Ajoute les précisions de l’entretien du 10 décembre sur le calendrier et l’architecture européenne de sécurité.",
+    "snapshot": {
+      "title": "Définir avec l’Ukraine les conditions d’une paix",
+      "description": "Dominique de Villepin propose que les pays européens et l’Ukraine préparent ensemble les conditions d’un cessez-le-feu ou d’un traité de paix. Sur LCI, il demande un calendrier et une vision commune, notamment sur l’architecture de sécurité qui concerne les Européens. Il présente cette démarche comme complémentaire du soutien à l’Ukraine.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "villepin-entretien-lg9rigqwa50-1774s",
+          "locator": "29 min 34 s–30 min 36 s. Réponse sur le soutien européen et les conditions d’une négociation."
+        },
+        {
+          "sourceId": "villepin-lci-20261210-2300s",
+          "locator": "38 min 20 s–39 min 08 s. Calendrier et architecture de sécurité dans un projet élaboré avec l’Ukraine."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Dominique de Villepin répond aux questions du 20 h de France 2 et de franceinfo",
+      "checked": "2026-12-11"
+    }
+  },
+  {
+    "id": "roussel-renover-reseaux-eau-martinique-v1",
+    "measureId": "roussel-renover-reseaux-eau-martinique",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-11",
+    "recordedAt": "2026-12-11T09:27:38.125Z",
+    "summary": "Ajout à partir du communiqué publié par le PCF.",
+    "snapshot": {
+      "title": "Rénover les réseaux d’eau de Martinique avec un financement durable de l’État",
+      "description": "Le communiqué demande de réduire les fuites et de moderniser le captage, le traitement, le stockage et la distribution de l’eau. Il présente ces travaux comme un volet d’un plan d’urgence pour la Martinique.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": "Fabien Roussel demande un financement pérenne de l’État, sans montant annoncé.",
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "pcf-roussel-eau-martinique-20261211",
+          "locator": "Liste des mesures du plan, premier point sur la rénovation des réseaux.",
+          "fields": ["financing"]
+        }
+      ],
+      "scope": "orientation",
+      "edition": "Communiqué de Fabien Roussel du 10 décembre 2026",
+      "checked": "2026-12-11"
+    }
+  },
+  {
+    "id": "roussel-prioriser-acces-eau-martinique-v1",
+    "measureId": "roussel-prioriser-acces-eau-martinique",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-11",
+    "recordedAt": "2026-12-11T09:27:38.125Z",
+    "summary": "Ajout à partir du communiqué publié par le PCF.",
+    "snapshot": {
+      "title": "Donner la priorité aux établissements et personnes vulnérables pour l’accès à l’eau en Martinique",
+      "description": "Fabien Roussel demande de garantir l’accès à l’eau potable à tous les habitants. Il définit des publics prioritaires dans le cadre du plan d’urgence.",
+      "beneficiaries": "Établissements scolaires, hôpitaux, Ehpad et personnes les plus vulnérables.",
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "pcf-roussel-eau-martinique-20261211",
+          "locator": "Liste des mesures du plan, deuxième point sur la garantie d’accès à l’eau.",
+          "fields": ["beneficiaries"]
+        }
+      ],
+      "scope": "orientation",
+      "edition": "Communiqué de Fabien Roussel du 10 décembre 2026",
+      "checked": "2026-12-11"
+    }
+  },
+  {
+    "id": "roussel-accompagner-familles-agriculteurs-eau-martinique-v1",
+    "measureId": "roussel-accompagner-familles-agriculteurs-eau-martinique",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-11",
+    "recordedAt": "2026-12-11T09:27:38.125Z",
+    "summary": "Ajout à partir du communiqué publié par le PCF.",
+    "snapshot": {
+      "title": "Aider immédiatement les familles et les agriculteurs affectés par les coupures d’eau en Martinique",
+      "description": "Fabien Roussel demande un accompagnement face aux conséquences sanitaires, sociales et économiques des restrictions et des coupures. Il ne précise pas les formes de cette aide.",
+      "beneficiaries": "Familles et agriculteurs touchés par les restrictions ou les coupures.",
+      "timing": "Accompagnement immédiat demandé le 10 décembre 2026.",
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "pcf-roussel-eau-martinique-20261211",
+          "locator": "Liste des mesures du plan, troisième point sur l’accompagnement.",
+          "fields": ["beneficiaries", "timing"]
+        }
+      ],
+      "scope": "orientation",
+      "edition": "Communiqué de Fabien Roussel du 10 décembre 2026",
+      "checked": "2026-12-11"
+    }
+  },
+  {
+    "id": "roussel-adapter-gestion-eau-martinique-au-climat-v1",
+    "measureId": "roussel-adapter-gestion-eau-martinique-au-climat",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-11",
+    "recordedAt": "2026-12-11T09:27:38.125Z",
+    "summary": "Ajout à partir du communiqué publié par le PCF.",
+    "snapshot": {
+      "title": "Adapter la gestion de l’eau en Martinique au changement climatique",
+      "description": "Fabien Roussel demande de protéger les bassins versants et les cours d’eau, de diversifier les ressources et de développer le stockage et la récupération des eaux pluviales.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "pcf-roussel-eau-martinique-20261211",
+          "locator": "Liste des mesures du plan, cinquième point sur l’adaptation au changement climatique."
+        }
+      ],
+      "scope": "orientation",
+      "edition": "Communiqué de Fabien Roussel du 10 décembre 2026",
+      "checked": "2026-12-11"
+    }
+  },
+  {
+    "id": "roussel-concerter-plan-eau-martinique-v1",
+    "measureId": "roussel-concerter-plan-eau-martinique",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-11",
+    "recordedAt": "2026-12-11T09:27:38.125Z",
+    "summary": "Ajout à partir du communiqué publié par le PCF.",
+    "snapshot": {
+      "title": "Réunir les acteurs de l’eau pour chiffrer un plan d’urgence en Martinique",
+      "description": "Fabien Roussel demande au gouvernement de réunir les élus, les collectivités, les opérateurs publics et les associations d’usagers afin de chiffrer le plan et d’établir un calendrier et un financement.",
+      "beneficiaries": null,
+      "timing": "Réunion demandée sans délai le 10 décembre 2026.",
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "pcf-roussel-eau-martinique-20261211",
+          "locator": "Paragraphe sur la réunion des collectivités, des opérateurs et des usagers.",
+          "fields": ["timing"]
+        }
+      ],
+      "scope": "orientation",
+      "edition": "Communiqué de Fabien Roussel du 10 décembre 2026",
+      "checked": "2026-12-11"
+    }
+  },
+  {
+    "id": "attal-csg-salaires-v3",
+    "measureId": "attal-csg-salaires",
+    "number": 3,
+    "kind": "enrichissement",
+    "observedOn": "2026-12-11",
+    "recordedAt": "2026-12-11T09:29:48.454Z",
+    "summary": "Ajout de l’exemple de gain mensuel présenté par Gabriel Attal le 9 décembre sur franceinfo.",
+    "snapshot": {
+      "title": "Supprimer la CSG sur les salaires",
+      "description": "Gabriel Attal propose de supprimer la CSG salariale dans le cadre du « droit au brut ». Le 9 décembre sur franceinfo, il annonce 270 € nets de gain mensuel pour un salaire de 2 200 € nets. Sa fiche de programme annonce 250 € au même salaire de référence.",
+      "beneficiaries": "Salariés. La proposition exposée porte sur les salaires.",
+      "timing": "La fiche « Droit au brut » annonce un démarrage début 2027. Le compte rendu du débat ne date pas la suppression de la ligne CSG.",
+      "financing": "La fiche « Droit au brut » cite des économies sur l’assurance chômage et les indemnités journalières. Elle ne ventile pas entre ces postes la compensation de la seule CSG.",
+      "metrics": [],
+      "amounts": [
+        {
+          "label": "Gain maximal annoncé par le candidat",
+          "value": 270,
+          "unit": "€",
+          "period": "mois",
+          "basis": "net",
+          "sourceId": "lci-restos-debat-16-novembre"
+        },
+        {
+          "label": "Gain annoncé au salaire médian de référence de la campagne",
+          "value": 250,
+          "unit": "€",
+          "period": "mois",
+          "basis": "net",
+          "sourceId": "attal-programme-droit-au-brut"
+        },
+        {
+          "label": "Gain annoncé par Gabriel Attal sur franceinfo au salaire de 2 200 € nets par mois",
+          "value": 270,
+          "unit": "€",
+          "period": "mois",
+          "basis": "net",
+          "condition": "Exemple donné dans l’entretien du 9 décembre 2026 pour 2 200 € de salaire net mensuel.",
+          "sourceId": "attal-franceinfo-20261209-222s"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "lci-restos-debat-16-novembre",
+          "locator": "Direct du 16 novembre, 20 h 30 (heure de Paris), intervention de Gabriel Attal."
+        },
+        {
+          "sourceId": "restos-paris-debat-solidarite",
+          "locator": "Partie consacrée au pouvoir d’achat, proposition de Gabriel Attal sur le salaire net."
+        },
+        {
+          "sourceId": "attal-restos-modele-social",
+          "locator": "Partie sur la rémunération du travail, suppression de la CSG sur les salaires."
+        },
+        {
+          "sourceId": "attal-programme-droit-au-brut",
+          "locator": "Gain annoncé au salaire médian et paragraphe sur le financement du choc de salaires."
+        },
+        {
+          "sourceId": "attal-franceinfo-20261209-222s",
+          "locator": "3 min 42 s–4 min 06 s. Suppression proposée de la CSG et exemple à 2 200 € nets par mois."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Présidentielle 2027 · droit au brut et débat des Restos du Cœur",
+      "checked": "2026-12-11"
+    }
   }
 ]

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked": "2026-12-09",
+  "checked": "2026-12-11",
   "cities": [
     {
       "id": "paris",
@@ -281,6 +281,20 @@
       "code": "73065",
       "coordinates": [5.9064, 45.5822],
       "sourceUrl": "https://geo.api.gouv.fr/communes/73065?fields=nom,code,centre"
+    },
+    {
+      "id": "lille",
+      "name": "Lille",
+      "code": "59350",
+      "coordinates": [3.0468, 50.6311],
+      "sourceUrl": "https://geo.api.gouv.fr/communes/59350?fields=nom,code,centre"
+    },
+    {
+      "id": "bourg-en-bresse",
+      "name": "Bourg-en-Bresse",
+      "code": "01053",
+      "coordinates": [5.2469, 46.2027],
+      "sourceUrl": "https://geo.api.gouv.fr/communes/01053?fields=nom,code,centre"
     }
   ],
   "events": [
@@ -1420,6 +1434,60 @@
       "source": "lfi-annonce-meeting-robert-20261208",
       "additionalSources": ["melenchon-direct-prevu-robert-20261213"],
       "status": "annonce"
+    },
+    {
+      "id": "labib-lille-20261211",
+      "candidate": "labib",
+      "date": "2026-12-11",
+      "time": "19:00",
+      "timezone": "Europe/Paris",
+      "city": "lille",
+      "title": "Réunion publique de Selma Labib et Gaël Quirante",
+      "venue": "Moulin de Wazemmes, 30 rue des Meuniers",
+      "note": "Le NPA Révolutionnaires annonce la participation de Selma Labib et de son porte-parole de campagne.",
+      "source": "ed-src-ff5018354e92a975326f",
+      "status": "annonce"
+    },
+    {
+      "id": "arthaud-bourg-en-bresse-20261211",
+      "candidate": "arthaud",
+      "date": "2026-12-11",
+      "time": "18:00",
+      "timezone": "Europe/Paris",
+      "city": "bourg-en-bresse",
+      "title": "Réunion publique de Nathalie Arthaud",
+      "venue": "Maison des associations, 5 avenue des Belges",
+      "note": "Réunion publique annoncée par Lutte ouvrière, entrée libre.",
+      "source": "lo-arthaud-bourg-en-bresse-20261211",
+      "status": "annonce"
+    },
+    {
+      "id": "roussel-empreintes2050-20261214",
+      "candidate": "roussel",
+      "date": "2026-12-14",
+      "time": "18:30",
+      "timezone": "Europe/Paris",
+      "city": "paris",
+      "title": "Présentation de la version enrichie du plan climat Empreintes2050",
+      "venue": "Sous la Coupole, siège national du Parti communiste français",
+      "note": "Le PCF annonce un nouveau volet sur l’adaptation au changement climatique, en présence de Fabien Roussel. Présentiel sur inscription et retransmission en direct annoncée.",
+      "source": "agenda-pcf-empreintes2050-20261214",
+      "additionalSources": ["agenda-pcf71-empreintes2050-20261214"],
+      "status": "annonce"
+    },
+    {
+      "id": "melenchon-moment-politique-paris-20261210",
+      "candidate": "melenchon",
+      "date": "2026-12-10",
+      "time": "19:00",
+      "timezone": "Europe/Paris",
+      "city": "paris",
+      "title": "Conférence de Jean-Luc Mélenchon sur le moment politique",
+      "venue": "87 rue du Faubourg Saint-Denis, Paris",
+      "note": "L’agenda de campagne donne 19 h pour la rencontre. Le replay confirme la conférence. Son annonce indique un début de diffusion à 19 h 15.",
+      "source": "agenda-melenchon-moment-politique-20261210",
+      "additionalSources": ["melenchon-moment-politique-20261210"],
+      "status": "tenu"
     }
   ],
   "sourceChecks": [

@@ -2020,15 +2020,17 @@
   {
     "id": "senat-vote-ensemble-plf-2027-9-decembre",
     "date": "2026-12-09",
-    "title": "Le Sénat inscrit le vote sur le budget de l’État à l’ordre du jour",
-    "description": "En première lecture du projet de loi de finances pour 2027, les explications de vote sur l’ensemble sont inscrites le 9 décembre à partir de 16 h 45. Un scrutin public à la tribune doit suivre.",
-    "kind": "announced",
+    "title": "Le Sénat adopte le budget de l’État pour 2027 en première lecture",
+    "description": "Le Sénat adopte l’ensemble du projet de loi de finances pour 2027 par 188 voix contre 123, avec 32 abstentions. Bruno Retailleau figure parmi les abstentions. Le texte est transmis à l’Assemblée nationale pour la suite de l’examen.",
+    "kind": "past",
     "category": "calendrier",
     "dateKind": "evenement",
-    "candidates": [],
+    "candidates": ["retailleau"],
     "sources": [
-      "senat-ordre-du-jour-plf-2027-9-decembre",
-      "senat-dossier-plf-2027"
+      "senat-scrutin-251-ensemble-plf-2027",
+      "senat-texte-40-plf-2027-9-decembre",
+      "senat-dossier-plf-2027",
+      "assemblee-texte-3609-plf-2027"
     ]
   },
   {
@@ -2124,6 +2126,244 @@
       "lci-tondelier-20261209",
       "lci-tondelier-20261209-463s",
       "lci-tondelier-20261209-1315s"
+    ]
+  },
+  {
+    "id": "plf-2027-desaccord-cmp-9-decembre",
+    "date": "2026-12-09",
+    "title": "La commission mixte paritaire sur le budget de l’État constate son désaccord",
+    "description": "Les députés et sénateurs de la commission mixte paritaire constatent qu’ils ne peuvent pas élaborer un texte commun sur le projet de loi de finances pour 2027. Le texte adopté par le Sénat est transmis à l’Assemblée nationale sous le n° 3609.",
+    "kind": "past",
+    "category": "calendrier",
+    "dateKind": "evenement",
+    "candidates": [],
+    "sources": [
+      "senat-cmp-plf-2027-9-decembre",
+      "assemblee-texte-3609-plf-2027",
+      "senat-dossier-plf-2027"
+    ]
+  },
+  {
+    "id": "assemblee-plf-2027-nouvelle-lecture-11-decembre",
+    "date": "2026-12-11",
+    "title": "Budget de l’État pour 2027 : nouvelle lecture à l’Assemblée nationale",
+    "description": "L’ordre du jour inscrit la nouvelle lecture du projet de loi de finances pour 2027 à la séance de 15 heures, après le désaccord de la commission mixte paritaire le 9 décembre.",
+    "kind": "announced",
+    "category": "calendrier",
+    "dateKind": "evenement",
+    "candidates": [],
+    "sources": [
+      "assemblee-ordre-du-jour-11-decembre-2026",
+      "assemblee-texte-3609-plf-2027",
+      "senat-cmp-plf-2027-9-decembre"
+    ]
+  },
+  {
+    "id": "assemblee-plfss-2027-motions-censure-11-decembre",
+    "date": "2026-12-11",
+    "title": "L’Assemblée inscrit à 9 heures l’examen des deux motions de censure sur les comptes sociaux de 2026",
+    "description": "Les deux motions sont inscrites au premier créneau du 11 décembre. Le 49.3 du 8 décembre porte sur l’article liminaire et la première partie du PLFSS 2027, qui rectifie les comptes sociaux de 2026. LCP retransmet la séance.",
+    "kind": "announced",
+    "category": "calendrier",
+    "dateKind": "evenement",
+    "candidates": [],
+    "sources": [
+      "assemblee-ordre-du-jour-11-decembre-2026",
+      "lcp-direct-motions-censure-plfss-2027-11-decembre",
+      "assemblee-engagement-responsabilite-plfss-2027-premiere-partie",
+      "assemblee-motion-25-plfss-2027",
+      "assemblee-motion-26-plfss-2027"
+    ]
+  },
+  {
+    "id": "villepin-lci-20261210",
+    "date": "2026-12-10",
+    "title": "Dominique de Villepin précise le rôle des Européens dans un plan de paix pour l’Ukraine",
+    "description": "Sur LCI, il propose de préparer avec l’Ukraine un calendrier et une vision commune d’un cessez-le-feu ou d’un traité de paix, dont le volet européen de sécurité. Il s’oppose, dans le contexte actuel, à une sortie du commandement intégré de l’OTAN ou de l’Alliance.",
+    "kind": "past",
+    "category": "programme",
+    "dateKind": "evenement",
+    "candidates": ["villepin"],
+    "sources": [
+      "villepin-lci-20261210",
+      "villepin-lci-20261210-2300s",
+      "villepin-lci-20261210-2175s"
+    ]
+  },
+  {
+    "id": "attal-franceinfo-20261209",
+    "date": "2026-12-09",
+    "title": "Gabriel Attal précise son chiffrage sur la CSG et le choix des nouvelles places dans le supérieur",
+    "description": "Sur franceinfo, il annonce 270 € nets de gain mensuel pour un salaire de 2 200 € nets. Pour les créations de places dans le supérieur, il propose une concertation avec les partenaires sociaux en ciblant les filières qui offrent des débouchés.",
+    "kind": "past",
+    "category": "programme",
+    "dateKind": "evenement",
+    "candidates": ["attal"],
+    "sources": [
+      "attal-franceinfo-20261209",
+      "attal-franceinfo-20261209-222s",
+      "attal-franceinfo-20261209-685s",
+      "attal-franceinfo-20261209-740s"
+    ]
+  },
+  {
+    "id": "retailleau-lci-20261209",
+    "date": "2026-12-09",
+    "title": "Bruno Retailleau détaille son calendrier de début de mandat sur LCI",
+    "description": "Dans l’hypothèse d’une victoire au second tour le 2 mai 2027, il annonce une dissolution le 15 mai et des législatives les 6 et 13 juin. Il avance le 3 octobre pour un référendum sur l’immigration et le 12 décembre pour un référendum sur la justice.",
+    "kind": "past",
+    "category": "programme",
+    "dateKind": "evenement",
+    "candidates": ["retailleau"],
+    "sources": [
+      "retailleau-lci-20261209",
+      "retailleau-lci-20261209-1182s",
+      "retailleau-lci-20261209-1217s"
+    ]
+  },
+  {
+    "id": "ecologistes-ouverture-vote-coalition-20261210",
+    "date": "2026-12-10",
+    "title": "Les adhérents écologistes commencent à voter sur le projet d’accord avec LFI",
+    "description": "Le vote se tient du 10 au 13 décembre. Marine Tondelier a annoncé sur LCI une ouverture le jeudi à 9 h et une clôture le dimanche à 9 h. Le projet prévoit un soutien à Jean-Luc Mélenchon et demeure soumis à la décision des adhérents.",
+    "kind": "past",
+    "category": "candidature",
+    "dateKind": "evenement",
+    "candidates": ["tondelier", "melenchon"],
+    "sources": [
+      "lfi-communique-projet-coalition-20261130",
+      "ecologistes-projet-protocole-lfi-20261130",
+      "tondelier-ecologistes-lci-20261209-724s"
+    ]
+  },
+  {
+    "id": "melenchon-moment-politique-20261210",
+    "date": "2026-12-10",
+    "title": "Jean-Luc Mélenchon présente les priorités communes du projet avec Les Écologistes",
+    "description": "Dans sa conférence à Paris, il présente le texte négocié comme une liste de priorités communes qui s’ajoutent aux programmes respectifs. Le projet demeure soumis au vote des adhérents écologistes.",
+    "kind": "past",
+    "category": "programme",
+    "dateKind": "evenement",
+    "candidates": ["melenchon", "tondelier"],
+    "sources": [
+      "melenchon-moment-politique-20261210",
+      "melenchon-moment-politique-20261210-3651s",
+      "ecologistes-projet-protocole-lfi-20261130"
+    ]
+  },
+  {
+    "id": "lisnard-heure-verite-10-decembre-2026",
+    "date": "2026-12-10",
+    "title": "David Lisnard précise sa proposition sur la déchéance de nationalité",
+    "description": "Sur France 2, le candidat vise les binationaux récemment naturalisés auteurs de délits graves et répétés. Le seuil d’ancienneté et la liste des infractions restent à préciser.",
+    "kind": "past",
+    "category": "programme",
+    "dateKind": "evenement",
+    "candidates": ["lisnard"],
+    "sources": [
+      "france2-lisnard-heure-verite-20261210",
+      "le-monde-lisnard-heure-verite-20261211",
+      "legifrance-code-civil-decheance-25-25-1"
+    ]
+  },
+  {
+    "id": "assemblee-eco-ptz-vote-10-decembre-2026",
+    "date": "2026-12-10",
+    "title": "L’Assemblée adopte en première lecture un remboursement de l’éco-PTZ lié aux économies prévues",
+    "description": "Le scrutin n° 10400 compte 64 voix pour, aucune contre et 54 abstentions. À la demande de l’emprunteur, le texte limite la mensualité à 90 % d’un douzième des économies annuelles prévues par un audit énergétique indépendant.",
+    "kind": "past",
+    "category": "calendrier",
+    "dateKind": "evenement",
+    "candidates": [],
+    "sources": [
+      "assemblee-scrutin-10400-eco-ptz",
+      "assemblee-texte-402-eco-ptz-2026",
+      "assemblee-dossier-eco-ptz-economies-energie"
+    ]
+  },
+  {
+    "id": "ifop-intentions-vote-10-decembre-2026",
+    "date": "2026-12-10",
+    "title": "Ifop-Fiducial publie cinq listes de premier tour et quatre duels",
+    "description": "L’enquête pour LCI et Sud Radio a été réalisée en ligne du 7 au 9 décembre. Dans la liste avec quatre candidats de droite et du centre, Marine Le Pen recueille 32 %, Jean-Luc Mélenchon 18,5 % et David Lisnard 18 %. Le duel Lisnard–Le Pen, testé séparément, donne 50 % à chacun.",
+    "kind": "past",
+    "category": "sondage",
+    "dateKind": "publication",
+    "candidates": [
+      "lepen",
+      "melenchon",
+      "lisnard",
+      "glucksmann",
+      "philippe",
+      "attal",
+      "retailleau"
+    ],
+    "sources": ["notice-commission-10423", "ifop-fiducial-rapport-2026-12-10"]
+  },
+  {
+    "id": "opinionway-presitrack-vague-5-decembre-2026",
+    "date": "2026-12-10",
+    "title": "OpinionWay publie trois hypothèses de premier tour et une question sur le budget",
+    "description": "Le PrésiTrack réalisé du 8 au 9 décembre teste trois listes. À la question sur la conduite à tenir face au projet de budget, 61 % des 944 inscrits interrogés préfèrent l’adopter malgré des mesures qu’ils désapprouvent, 37 % le rejeter pour le revoir, et 2 % ne se prononcent pas.",
+    "kind": "past",
+    "category": "sondage",
+    "dateKind": "publication",
+    "candidates": ["lepen", "lisnard", "melenchon", "glucksmann", "philippe"],
+    "sources": ["notice-commission-10424"]
+  },
+  {
+    "id": "menard-lisnard-parrainage-lci-11-decembre-2026",
+    "date": "2026-12-11",
+    "title": "Robert Ménard exprime une préférence pour David Lisnard sur LCI",
+    "description": "Le maire de Béziers dit préférer David Lisnard à Marine Le Pen à ce stade. Il indique n’avoir accordé aucun parrainage et attendre des précisions des deux candidats. Il ne fait pas d’annonce de parrainage.",
+    "kind": "past",
+    "category": "candidature",
+    "dateKind": "evenement",
+    "candidates": ["lisnard", "lepen"],
+    "sources": ["lci-menard-lisnard-11-decembre-2026"]
+  },
+  {
+    "id": "lepen-assistants-parlementaires-calendrier-decembre-2026",
+    "date": "2026-12-10",
+    "title": "La Cour de cassation précise le calendrier envisagé dans l’affaire des assistants du FN",
+    "description": "L’examen des pourvois de Marine Le Pen et de ses coprévenus est envisagé le 4 mars 2027 si la Cour ne transmet aucune question prioritaire de constitutionnalité après l’audience du 16 décembre. En cas de transmission, le début de juin 2027 est évoqué.",
+    "kind": "past",
+    "category": "justice",
+    "dateKind": "publication",
+    "candidates": ["lepen"],
+    "sources": [
+      "cour-cassation-qpc-assistants-parlementaires-octobre",
+      "tf1-afp-pourvois-assistants-parlementaires-decembre-2026"
+    ]
+  },
+  {
+    "id": "roussel-plan-urgence-eau-martinique-20261211",
+    "date": "2026-12-11",
+    "title": "Fabien Roussel demande un plan d’urgence pour l’eau en Martinique",
+    "description": "Dans un communiqué daté du 10 décembre et publié le 11, Fabien Roussel demande la rénovation des réseaux avec un financement pérenne de l’État. Il appelle à protéger en priorité l’accès à l’eau des écoles, des hôpitaux, des Ehpad et des personnes vulnérables et à chiffrer les travaux avec les acteurs locaux.",
+    "kind": "past",
+    "category": "programme",
+    "dateKind": "publication",
+    "eventDate": "2026-12-10",
+    "candidates": ["roussel"],
+    "sources": [
+      "pcf-roussel-eau-martinique-20261211",
+      "legifrance-eau-martinique-habilitation-20260630"
+    ]
+  },
+  {
+    "id": "vote-senat-eau-potable-outre-mer-20261210",
+    "date": "2026-12-10",
+    "title": "Le Sénat rejette la résolution sur l’accès continu à l’eau potable outre-mer",
+    "description": "Le Sénat rejette la résolution de l’article 34-1 par 204 voix contre et 15 pour. Le scrutin recense une abstention et 128 sénateurs qui n’ont pas pris part au vote. Il porte sur ce texte et concerne tous les territoires ultramarins.",
+    "kind": "past",
+    "category": "programme",
+    "dateKind": "evenement",
+    "candidates": [],
+    "sources": [
+      "senat-eau-outremer-scrutin-259",
+      "senat-eau-outremer-resolution-20261210",
+      "constitution-article-34-1-resolutions"
     ]
   }
 ]
