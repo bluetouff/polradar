@@ -4,6 +4,7 @@ import Icon from './Icon.astro';
 import { digitalLawAsOf, digitalLawSections } from '../lib/digital-law-data';
 import { formatDate, scopes } from '../lib/data';
 import { englishPolicyRecord, englishDate, englishScope } from '../lib/english';
+import { programmeEdition } from '../lib/english-programme-editions';
 import {
   englishDigitalCopy,
   englishDigitalComparePath,
@@ -132,22 +133,29 @@ const frenchHref = (href: string) =>
               const record = english
                 ? englishPolicyRecord(change.versionId)
                 : undefined;
+              const edition = programmeEdition(change.edition, language);
               return (
                 <article class="law-card law-change">
                   <div class="law-byline">
                     <span>{change.author}</span>
-                    <span title={change.edition}>{scope[change.scope]}</span>
+                    <span
+                      title={
+                        english && edition.lang === 'fr'
+                          ? undefined
+                          : edition.text
+                      }
+                    >
+                      {scope[change.scope]}
+                    </span>
                   </div>
                   <h3>{copy(change.title)}</h3>
                   <p>{copy(change.body)}</p>
                   {change.scope !== 'campagne' && (
-                    <small lang={english ? 'fr' : undefined}>
-                      {change.edition}
-                    </small>
+                    <small lang={edition.lang}>{edition.text}</small>
                   )}
                   <footer>
                     {change.sources.map(({ source, locator }, index) => (
-                      <a href={source.url} title={locator}>
+                      <a href={source.url} title={copy(locator)}>
                         <Icon name="source" />
                         {change.sources.length === 1
                           ? t('Texte officiel', 'Official text')
@@ -191,12 +199,8 @@ const frenchHref = (href: string) =>
                 </h3>
                 <p>
                   {measure.author} ·{' '}
-                  <a
-                    href={measure.href}
-                    hreflang={frenchHref(measure.href)}
-                    lang={frenchHref(measure.href)}
-                  >
-                    {measure.title}
+                  <a href={measure.href} hreflang={frenchHref(measure.href)}>
+                    {copy(measure.title)}
                   </a>
                   .
                 </p>

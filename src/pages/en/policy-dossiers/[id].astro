@@ -75,9 +75,15 @@ const lead = workDossier
     </h1>
     {lead && <p>{lead}</p>}
     <p>
-      <span lang={edition.lang}>{edition.text}</span> · Accessed{' '}
-      <time datetime={item.checked}>{englishDate(item.checked)}</time>
+      {edition.lang === 'en' && <>{edition.text} · </>}
+      Accessed <time datetime={item.checked}>{englishDate(item.checked)}</time>
     </p>
+    {edition.lang === 'fr' && (
+      <details>
+        <summary>Original edition label (French)</summary>
+        <p lang="fr">{edition.text}</p>
+      </details>
+    )}
   </header>
   <div class="article-layout">
     <article class="prose en-stack">

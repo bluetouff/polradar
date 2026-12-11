@@ -6,6 +6,7 @@ import { documentFacets, documents } from '../lib/documents';
 import { formatDate, sourceKinds } from '../lib/data';
 import { pageRange, pagePath } from '../lib/pagination';
 import { englishDate, englishTopics } from '../lib/english';
+import { sourceTitle } from '../lib/english-source-titles';
 import { englishSourceKinds } from '../lib/english-source-watch';
 import {
   documentDirectoryBase,
@@ -161,8 +162,12 @@ const names = new Map(
           <span>· {new URL(d.url).hostname}</span>
         </div>
         <h2>
-          <a href={d.url} rel="noreferrer" lang={english ? 'fr' : undefined}>
-            {d.title}
+          <a
+            href={d.url}
+            rel="noreferrer"
+            lang={sourceTitle(d.title, language).lang}
+          >
+            {sourceTitle(d.title, language).text}
             <span aria-hidden="true"> ↗</span>
           </a>
         </h2>
@@ -219,7 +224,7 @@ const names = new Map(
             {d.candidates.length > 3
               ? t(' et ', ' and ') +
                 (d.candidates.length - 3) +
-                t(' autres dossiers', ' other dossiers')
+                t(' autres dossiers', ' other profiles')
               : ''}
           </p>
         )}

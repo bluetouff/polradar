@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { pollCommissioner } from '../lib/poll-commissioner';
 import Icon from './Icon.astro';
 import RadarPairs from './RadarPairs.astro';
 import '../styles/radar.css';
@@ -197,7 +198,8 @@ const history = report.backtest;
                       : '/sondages/#enquete=' + input.id
                   }
                 >
-                  {input.institute} · {input.commissioner}
+                  {input.institute} ·{' '}
+                  {pollCommissioner(input.commissioner, language)}
                 </a>
                 <p>
                   {t('Terrain du', 'Fieldwork')} {date(input.fieldworkStart)}{' '}

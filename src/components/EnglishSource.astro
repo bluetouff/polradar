@@ -1,4 +1,6 @@
 ---
+import { sourceTitle } from '../lib/english-source-titles';
+
 interface Props {
   source: {
     title: string;
@@ -9,13 +11,28 @@ interface Props {
   };
 }
 const { source } = Astro.props;
+const title =
+  source.lang === 'fr'
+    ? sourceTitle(source.title, 'en')
+    : {
+        text: source.title,
+        lang: source.lang,
+      };
 ---
 
-<a href={source.url} lang={source.lang}>
-  {source.title}
+<a href={source.url} lang={title.lang}>
+  {title.text}
 </a>
-{source.locator && (
-  <span class="en-source-locator" lang={source.locatorLang ?? 'fr'}>
-    {source.locator}
-  </span>
-)}
+{source.locator &&
+  (source.locatorLang === 'en' ? (
+    <span class="en-source-locator" lang="en">
+      {source.locator}
+    </span>
+  ) : (
+    <details>
+      <summary>Source reference (French)</summary>
+      <span class="en-source-locator" lang="fr">
+        {source.locator}
+      </span>
+    </details>
+  ))}

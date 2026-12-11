@@ -1,11 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
+import { pollCommissioner } from '../lib/poll-commissioner';
 import Icon from './Icon.astro';
 import { formatDate } from '../lib/data';
 import { registryComparison as register } from '../lib/poll-register-comparison';
 
 import { englishDate } from '../lib/english';
 import { englishPollRecordPath } from '../lib/english-polls';
+import {
+  englishStudyText,
+  englishStudyWording,
+} from '../lib/english-poll-studies';
 
 interface Props {
   language?: 'en' | 'fr';
@@ -235,7 +240,8 @@ const checkedCases = [
           <div>
             <dt>Mieux Voter</dt>
             <dd>
-              {row.commissioner} · {count.format(row.respondents)}{' '}
+              {pollCommissioner(row.commissioner, language)} ·{' '}
+              {count.format(row.respondents)}{' '}
               {row.registeredAsSample
                 ? t('dans le champ « échantillon »', 'in the sample field')
                 : t('interrogés', 'respondents')}
@@ -264,7 +270,7 @@ const checkedCases = [
             {row.match ? (
               <>
                 <dd>
-                  {row.match.commissioner} ·{' '}
+                  {pollCommissioner(row.match.commissioner, language)} ·{' '}
                   {count.format(row.match.sampleSize)}{' '}
                   {t(t('interrogés', 'respondents'), 'respondents')}
                 </dd>
@@ -292,7 +298,13 @@ const checkedCases = [
             ) : row.study ? (
               <>
                 <dd>
-                  {row.study.commissioner} · {row.study.population}
+                  {pollCommissioner(row.study.commissioner, language)} ·{' '}
+                  {en
+                    ? (englishStudyWording(
+                        'population',
+                        row.study.population,
+                      ) ?? row.study.population)
+                    : row.study.population}
                 </dd>
                 <dd>
                   <a
@@ -301,7 +313,11 @@ const checkedCases = [
                       row.study.id
                     }
                   >
-                    {row.study.title} ↗
+                    {en
+                      ? (englishStudyText(row.study, 'title') ??
+                        row.study.title)
+                      : row.study.title}{' '}
+                    ↗
                   </a>
                 </dd>
                 <dd>

@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import { englishDate } from '../lib/english';
 import { englishObservationFlag } from '../lib/english-economy';
 import { archiveText } from '../lib/english-radar-archives';
+import { pollCommissioner } from '../lib/poll-commissioner';
 import type { radarCore } from '../lib/radar/data';
 import { formatDate, formatTimestamp } from '../lib/data';
 import { labelPeriod, observationFlag } from '../lib/economy.mjs';
@@ -196,7 +197,8 @@ const survey = row.preview?.priorities;
           : 'Priorités déclarées dans cette édition'}
       </h2>
       <p>
-        {survey.institute} {en ? 'for' : 'pour'} {survey.commissioner} ·{' '}
+        {survey.institute} {en ? 'for' : 'pour'}{' '}
+        {pollCommissioner(survey.commissioner, language)} ·{' '}
         <span lang={copy(survey.base).language}>{copy(survey.base).text}</span>
       </p>
       <p>

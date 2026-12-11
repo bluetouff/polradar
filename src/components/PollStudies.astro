@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import { formatDate } from '../lib/data';
 import { specialStudies } from '../lib/poll-catalogue-data';
+import { pollCommissioner } from '../lib/poll-commissioner';
 
 import { englishDate } from '../lib/english';
 import {
@@ -99,7 +100,8 @@ const categories = [
           <article class="study" id={study.id}>
             <header class="editorial-corner">
               <p>
-                {study.institute} {t('pour', 'for')} {study.commissioner}
+                {study.institute} {t('pour', 'for')}{' '}
+                {pollCommissioner(study.commissioner, language)}
               </p>
               <h3 lang={en && englishStudyText(study, 'title') ? 'en' : 'fr'}>
                 {(en ? englishStudyText(study, 'title') : undefined) ??

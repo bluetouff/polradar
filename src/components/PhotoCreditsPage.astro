@@ -48,11 +48,8 @@ const copy = (original: string) =>
       {t('Ancienne photographie de l’accueil', 'Former homepage photograph')}
     </h2>
     <p>
-      <a
-        href="https://commons.wikimedia.org/wiki/File:Assembl%C3%A9e_Nationale_%C3%A0_l%27heure_bleue,_Paris,_France.jpg"
-        lang={english ? 'fr' : undefined}
-      >
-        Assemblée Nationale à l’heure bleue, Paris, France
+      <a href="https://commons.wikimedia.org/wiki/File:Assembl%C3%A9e_Nationale_%C3%A0_l%27heure_bleue,_Paris,_France.jpg">
+        {copy('Assemblée Nationale à l’heure bleue, Paris, France')}
       </a>
       {t(
         'par Getfunky Paris, prise le 27 janvier 2012.',
@@ -109,11 +106,9 @@ const copy = (original: string) =>
             </a>
             <div>
               <h2>{candidate.name}</h2>
-              {credit.title && (
-                <p lang={english ? 'fr' : undefined}>{credit.title}</p>
-              )}
+              {credit.title && <p>{copy(credit.title)}</p>}
               <p>
-                {credit.author}
+                {copy(credit.author)}
                 {credit.year && ` · ${credit.year}`}
               </p>
               {share?.shareAlike && share.licenseUrl && (

@@ -2,6 +2,7 @@ import { attributionLabel, collectiveLabel } from '../lib/attribution.mjs';
 import { catalogue } from './catalogue';
 import { el, anchor, icon, date, corpus } from './ui';
 import { normalize } from '../lib/features.mjs';
+import { sourceTitle } from '../lib/english-source-titles';
 import type { Engagement, Corpus } from '../lib/data';
 import {
   scopes,
@@ -61,7 +62,14 @@ if (document.getElementById('sources-list')) {
   directory<Source>(
     'sources-list',
     async () => (await corpus()).sources,
-    (s) => [s.title, s.url, s.previousUrl, kinds[s.kind]].join(' '),
+    (s) =>
+      [
+        sourceTitle(s.title, en ? 'en' : 'fr').text,
+        s.title,
+        s.url,
+        s.previousUrl,
+        kinds[s.kind],
+      ].join(' '),
     (s) => {
       const card = el('article', undefined, 'source-card'),
         h = el('h2'),
@@ -69,8 +77,9 @@ if (document.getElementById('sources-list')) {
       const sourceLink = external('', s.url);
       const direction = el('span', '↗', 'source-open');
       direction.setAttribute('aria-hidden', 'true');
-      const title = el('span', s.title);
-      title.lang = 'fr';
+      const label = sourceTitle(s.title, en ? 'en' : 'fr');
+      const title = el('span', label.text);
+      title.lang = label.lang;
       sourceLink.append(title, direction);
       h.append(sourceLink);
       for (const [label, value] of [

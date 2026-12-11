@@ -3,6 +3,7 @@ import translations from '../data/english-v1.json';
 import candidateDetails from '../data/english-candidate-details.json';
 import policyTranslations from '../data/english-policy-translations.json';
 import detailTranslations from '../data/english-policy-details.json';
+import versionTranslations from '../data/english-policy-versions.json';
 import {
   candidates,
   measures,
@@ -10,6 +11,7 @@ import {
   themes,
   type Candidate,
   type Measure,
+  type MeasureVersion,
 } from './data';
 
 const topicDetails: Record<string, { slug: string; label: string }> = {
@@ -133,6 +135,7 @@ const referenceKey = ({ sourceId, locator, fragment }: Reference) => [
 const biography = new Map(Object.entries(translations.biography));
 const policies = new Map(Object.entries(translations.policies));
 const machinePolicies = new Map(Object.entries(policyTranslations));
+const earlierPolicies = new Map(Object.entries(versionTranslations));
 type PolicyDetail = {
   from: string;
   edition: string;
@@ -179,7 +182,12 @@ export function englishBackground(candidate: Candidate) {
   });
 }
 
-function policyFingerprint(measure: Measure) {
+function policyFingerprint(
+  measure: Pick<
+    Measure,
+    'revision' | 'scope' | 'title' | 'description' | 'sourceRefs'
+  >,
+) {
   return fingerprint([
     measure.revision,
     measure.scope,
@@ -227,6 +235,41 @@ export function englishPolicy(measure: Measure) {
     href: '/mesures/' + measure.id + '/#version-' + measure.revision,
     checked: englishDate(measure.checked),
     sources: measure.sourceRefs.map((ref) => englishSource(ref.sourceId, ref)),
+  };
+}
+
+export function englishPolicyVersion(
+  measure: Measure,
+  version: MeasureVersion,
+) {
+  const { snapshot, number } = version;
+  if (number === measure.revision) return englishPolicy(measure);
+
+  const copy = earlierPolicies.get(version.id);
+  if (copy?.[0] === policyFingerprint({ ...snapshot, revision: number })) {
+    return {
+      versionId: version.id,
+      title: copy[1],
+      summary: copy[2],
+      lang: 'en',
+      machineTranslated: false,
+      detailHref: undefined,
+    };
+  }
+
+  // Metadata may change while the cited wording remains identical.
+  const current =
+    snapshot.title === measure.title &&
+    snapshot.description === measure.description
+      ? englishPolicy(measure)
+      : undefined;
+  return {
+    versionId: version.id,
+    title: current?.title ?? snapshot.title,
+    summary: current?.summary ?? snapshot.description,
+    lang: current?.lang ?? 'fr',
+    machineTranslated: current?.machineTranslated ?? false,
+    detailHref: undefined,
   };
 }
 

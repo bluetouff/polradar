@@ -38,8 +38,13 @@ interface Props {
   language?: 'fr' | 'en';
 }
 const {
-  title = 'Présidentielle 2027',
-  description = 'Programmes, candidatures, calendrier et sources de la présidentielle française de 2027.',
+  language = 'fr',
+  title = language === 'en'
+    ? 'France’s 2027 presidential election'
+    : 'Présidentielle 2027',
+  description = language === 'en'
+    ? 'Candidates, policies, key dates and original sources for France’s 2027 presidential election.'
+    : 'Programmes, candidatures, calendrier et sources de la présidentielle française de 2027.',
   section = '',
   mainClass,
   publicationTool = false,
@@ -48,7 +53,6 @@ const {
   lastModified,
   noindex = false,
   canonicalPath = Astro.url.pathname,
-  language = 'fr',
   frenchPath,
   alternatePath,
 } = Astro.props;

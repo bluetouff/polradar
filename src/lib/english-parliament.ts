@@ -96,3 +96,54 @@ const documents: Record<string, string> = {
 export function englishParliamentDocument(title: string) {
   return Object.hasOwn(documents, title) ? documents[title] : undefined;
 }
+
+const individualActs = new Map([
+  [
+    'Proposition de résolution visant à garantir un accès continu à l’eau potable dans les territoires ultramarins',
+    'Draft resolution to guarantee continuous access to drinking water in France’s overseas territories',
+  ],
+  [
+    'Ensemble du projet de loi de finances pour 2027',
+    'Full text of the 2027 budget bill',
+  ],
+  [
+    'Amendement II-31 sur les crédits de la mission Recherche et enseignement supérieur du PLF 2027',
+    'Amendment II-31 to the research and higher education appropriations in the 2027 budget bill',
+  ],
+  [
+    'Amendement II-1889 rectifié bis sur les crédits de la mission Recherche et enseignement supérieur du PLF 2027',
+    'Amendment II-1889 (second revision) to the research and higher education appropriations in the 2027 budget bill',
+  ],
+  [
+    'Amendement 39 au rapport A8-0319/2017 sur le détachement des travailleurs effectué dans le cadre d’une prestation de services',
+    'Amendment 39 to report A8-0319/2017 on the posting of workers in the provision of services',
+  ],
+  [
+    'Ensemble du projet de loi relatif à la protection des données personnelles en nouvelle lecture',
+    'Full text of the personal data protection bill (further reading)',
+  ],
+  [
+    'Il conteste la procédure accélérée et le recours aux ordonnances pour réécrire la loi de 1978. Il demande un débat public sur l’utilisation des données personnelles.',
+    'Loïc Prud’homme objects to fast-tracking the bill and using government ordinances to rewrite the 1978 law. He calls for a public debate on the use of personal data.',
+  ],
+  [
+    'Il soutient le texte et met en avant la réparation des préjudices par l’action de groupe et la possibilité, pour les présidents de groupe, de saisir la CNIL.',
+    'Rémy Rebeyrotte supports the bill. He highlights compensation through group actions and the right of parliamentary group leaders to refer matters to the CNIL, France’s data protection authority.',
+  ],
+  [
+    'Approbation de l’accord économique et commercial global entre l’Union européenne et le Canada (CETA)',
+    'Approval of the Comprehensive Economic and Trade Agreement between the European Union and Canada (CETA)',
+  ],
+  [
+    "L'ensemble du projet de loi relatif à la transition énergétique pour la croissance verte (première lecture)",
+    'Full text of the bill on the energy transition for green growth (first reading)',
+  ],
+  [
+    'Ensemble du projet de loi garantissant l’avenir et la justice du système de retraites',
+    'Full text of the bill to safeguard the pension system’s future and make it fairer',
+  ],
+]);
+
+export function englishIndividualAct(original: string) {
+  return individualActs.get(original);
+}

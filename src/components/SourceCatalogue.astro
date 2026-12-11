@@ -7,6 +7,7 @@ import { sources, sourceKinds, formatDate } from '../lib/data';
 import PagedResults from './PagedResults.astro';
 import { pagePath, pageRange } from '../lib/pagination';
 import { englishDate } from '../lib/english';
+import { sourceTitle } from '../lib/english-source-titles';
 import { sourceKindsEnglish } from '../lib/labels';
 interface Props {
   page?: number;
@@ -81,7 +82,9 @@ const range = pageRange(sources.length, page);
           </span>
           <h2>
             <a href={source.url} target="_blank" rel="noopener noreferrer">
-              <span lang="fr">{source.title}</span>
+              <span lang={sourceTitle(source.title, language).lang}>
+                {sourceTitle(source.title, language).text}
+              </span>
               <span class="source-open" aria-hidden="true">
                 ↗
               </span>

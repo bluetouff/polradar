@@ -1,6 +1,7 @@
 import translations from '../data/english-policy-dossiers.json';
 import { attributionLabel, unspecifiedCollective } from './attribution.mjs';
 import { candidateById, engagements, measures, type Engagement } from './data';
+import { programmeEdition } from './english-programme-editions';
 import {
   englishPolicy,
   englishPolicyDetail,
@@ -50,10 +51,9 @@ export function englishPolicyDossier(item: Engagement) {
     records,
     scope: englishScope[item.scope],
     url: englishPolicyDossierPath(item.id),
-    edition: {
-      text: editionCopy ?? item.edition,
-      lang: editionCopy ? 'en' : 'fr',
-    },
+    edition: editionCopy
+      ? { text: editionCopy, lang: 'en' as const }
+      : programmeEdition(item.edition, 'en'),
     history: item.history.map(({ date, event, summary }) => ({
       date,
       event: lookup(translations.events, event),
