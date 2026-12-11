@@ -4,6 +4,7 @@ import Icon from './Icon.astro';
 import '../styles/studio.css';
 import EnglishPollSources from './EnglishPollSources.astro';
 import EnglishPollTable from './EnglishPollTable.astro';
+import EnglishStudioPicker from './EnglishStudioPicker.astro';
 import {
   englishStudioCharts,
   fieldwork,
@@ -79,6 +80,7 @@ const embed =
     </a>
   </header>
 
+  <EnglishStudioPicker />
   {chart && graphic && chartUrl && dataset && evidence ? (
     <div class="studio-desk">
       <div class="studio-controls">

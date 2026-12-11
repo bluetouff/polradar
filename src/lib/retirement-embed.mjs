@@ -19,12 +19,44 @@ export const archiveGraphicPath = (digest) =>
 export const frozenGraphicPath = (svg) =>
   archiveGraphicPath(createHash('sha256').update(svg).digest('hex'));
 
-export function retirementCard(comparison, cohort, dataset) {
-  const { panels, programmes, editionOn } = retirementComparison(
-    comparison,
-    cohort,
-    dataset,
-  );
+/** @param {{ copy: (text: string) => string, label: string, page: string, date: (value: string) => string }} [english] */
+export function retirementCard(comparison, cohort, dataset, english) {
+  const {
+    panels: originalPanels,
+    programmes: originalProgrammes,
+    editionOn,
+  } = retirementComparison(comparison, cohort, dataset);
+  const copy = english?.copy ?? ((value) => value);
+  const panels = english
+    ? originalPanels.map((panel) => ({
+        ...panel,
+        label: copy(panel.label),
+        rows: panel.rows.map((row) => ({
+          ...row,
+          name: copy(row.name),
+          text: copy(row.text),
+          condition: row.condition ? copy(row.condition) : null,
+          timing: row.timing ? copy(row.timing) : null,
+        })),
+      }))
+    : originalPanels;
+  const programmes = english
+    ? originalProgrammes.map((programme) => ({
+        ...programme,
+        note: copy(programme.note),
+        timing: programme.timing ? copy(programme.timing) : null,
+        values: programme.values.map(
+          (fact) =>
+            fact && {
+              ...fact,
+              text: copy(fact.text),
+              condition: fact.condition ? copy(fact.condition) : null,
+            },
+        ),
+      }))
+    : originalProgrammes;
+  const birth = english?.label ?? cohort.label;
+  const page = english?.page ?? retirementUrl(cohort.id);
   const summary = retirementSummary(panels, programmes);
   const groups = panels
     .map((panel, index) => {
@@ -38,17 +70,30 @@ export function retirementCard(comparison, cohort, dataset) {
             row.position === null
               ? ''
               : `<path d="M${trackLeft} ${y - 5}h${trackWidth}" stroke="#b3cbd1" stroke-width="2"/><circle cx="${(trackLeft + row.position * trackWidth).toFixed(2)}" cy="${y - 5}" r="4.5" fill="${i === 0 ? '#16394a' : '#15707c'}"/>`;
-          return `${i === 0 ? `<rect x="14" y="${y - 19}" width="452" height="25" rx="4" fill="#e0eef0"/>` : ''}<text x="24" y="${y}" font-size="17">${esc(row.name)}</text>${dot}<text x="455" y="${y}" text-anchor="end" font-size="17" font-weight="${row.position === null ? '400' : '650'}" fill="${row.position === null ? '#49646d' : '#17394a'}">${esc(row.text)}</text>`;
+          const value = english
+            ? row.text.replace(/ years and (\d+) months$/, 'y $1m')
+            : row.text;
+          return `${i === 0 ? `<rect x="14" y="${y - 19}" width="452" height="25" rx="4" fill="#e0eef0"/>` : ''}<text x="24" y="${y}" font-size="17">${esc(row.name)}</text>${dot}<text x="455" y="${y}" text-anchor="end" font-size="17" font-weight="${row.position === null ? '400' : '650'}" fill="${row.position === null ? '#49646d' : '#17394a'}">${esc(value)}</text>`;
         })
         .join('\n');
-      return `<g><text x="24" y="${top + 14}" fill="#0c6372" font-size="20" font-weight="650">${esc(panel.label)}</text><g fill="#486572" font-size="13"><text x="210" y="${top + 32}" text-anchor="middle">${panel.ticks[0]}</text><text x="295" y="${top + 32}" text-anchor="middle">${panel.ticks.at(-1)} ${panel.id === 'duree' ? 'trim.' : 'ans'}</text></g>${rows}</g>`;
+      const unit =
+        panel.id === 'duree'
+          ? english
+            ? 'quarters'
+            : 'trim.'
+          : english
+            ? 'years'
+            : 'ans';
+      return `<g><text x="24" y="${top + 14}" fill="#0c6372" font-size="20" font-weight="650">${esc(panel.label)}</text><g fill="#486572" font-size="13"><text x="210" y="${top + 32}" text-anchor="middle">${panel.ticks[0]}</text><text x="295" y="${top + 32}" text-anchor="middle">${panel.ticks.at(-1)} ${unit}</text></g>${rows}</g>`;
     })
     .join('\n');
-  const review = dateFr(comparison.reviewedOn);
-  const date = dateFr(editionOn);
+  const dateFormat = english?.date ?? dateFr;
+  const review = dateFormat(comparison.reviewedOn);
+  const date = dateFormat(editionOn);
   const updated = editionOn !== comparison.reviewedOn;
-  const description =
-    'Édition du ' + date + '. Droit vérifié le ' + review + '.';
+  const description = english
+    ? 'Edition as at ' + date + '. Law checked on ' + review + '.'
+    : 'Édition du ' + date + '. Droit vérifié le ' + review + '.';
   const footer = updated
     ? [
         'Régime général · droit vérifié le ' + review,
@@ -58,16 +103,20 @@ export function retirementCard(comparison, cohort, dataset) {
         'Régime général · vérifié le ' + review,
         'Légifrance · Assurance retraite · programmes des candidats',
       ];
+  if (english) {
+    footer[0] = 'General scheme · law checked ' + review;
+    footer[1] = 'Campaign proposals · edition as at ' + date;
+  }
   const notes = retirementContextSvg(programmes, { x: 24, y: 572, limit: 62 });
   const height = archivedCardHeight + notes.height;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="${height}" viewBox="0 0 480 ${height}" role="img" aria-labelledby="titre description">
-<title id="titre">Retraites · génération ${esc(cohort.label)}</title><desc id="description">${esc(summary)}. ${esc(description)}</desc>
+<title id="titre">${english ? 'Pensions · born ' : 'Retraites · génération '}${esc(birth)}</title><desc id="description">${esc(summary)}. ${esc(description)}</desc>
 <defs><linearGradient id="entete" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#122b3e"/><stop offset="1" stop-color="#155462"/></linearGradient></defs>
 <rect width="480" height="${height}" rx="13" fill="#f4f9f9"/>
 <g font-family="system-ui, sans-serif" fill="#183846"><path d="M13 0h454q13 0 13 13v80H0V13Q0 0 13 0" fill="url(#entete)"/>
 <g fill="none" stroke="#89d6d7" stroke-width="2" stroke-linecap="round"><circle cx="36" cy="27" r="10"/><path d="M36 27l11-11"/></g>
 <text x="55" y="32" fill="#d7eef0" font-size="16" letter-spacing="1.5">polradar</text>
-<text x="24" y="71" fill="white" font-size="28" font-weight="650">Retraites</text><text x="455" y="69" text-anchor="end" fill="#d7eef0" font-size="17">${esc(cohort.label)}</text>
+<text x="24" y="71" fill="white" font-size="28" font-weight="650">${english ? 'Pensions' : 'Retraites'}</text><text x="455" y="69" text-anchor="end" fill="#d7eef0" font-size="17">${esc(birth)}</text>
 ${groups}
 <path d="M24 548h432" stroke="#a8c2c7"/>${notes.svg}<text x="24" y="${572 + notes.height}" font-size="16">${esc(footer[0])}</text>
 <text x="24" y="${596 + notes.height}" font-size="14" fill="#425f6a">${esc(footer[1])}</text></g></svg>`;
@@ -79,7 +128,7 @@ ${groups}
     summary,
     date,
     editionOn,
-    page: retirementUrl(cohort.id),
+    page,
   };
 }
 

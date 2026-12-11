@@ -1,4 +1,335 @@
 import { expect, test } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
+
+test('a historical record, version comparison and export use the same reviewed copy', async ({
+  page,
+  request,
+}) => {
+  const id = 'melenchon-retraites-1';
+  const version = id + '-v1';
+  const book = await (await request.get('/api/presentations-en.json')).json();
+  const copy = book.policies.find(
+    (row: { versionId: string }) => row.versionId === version,
+  );
+  expect(copy).toMatchObject({ id, versionId: version, review: 'editorial' });
+  expect(copy.summary).toContain('40 years of contributions');
+  await page.goto('/en/records/' + id + '/#' + version);
+  const earlier = page.locator('#' + version);
+  await expect(
+    earlier.getByRole('heading', { name: copy.title }),
+  ).toHaveAttribute('lang', 'en');
+  await expect(earlier.getByText(copy.summary, { exact: true })).toBeVisible();
+  await expect(
+    earlier.getByRole('link', { name: 'Version 1 (French)' }),
+  ).toHaveAttribute('href', '/mesures/' + id + '/#version-1');
+  await page.goto(
+    '/en/history/?mesure=' + id + '&avant=1&apres=2#comparaison-historique',
+  );
+  await expect(
+    page
+      .locator('#history-result')
+      .getByRole('link', { name: 'Read version 1 in English' }),
+  ).toHaveAttribute('href', '/en/records/' + id + '/#' + version);
+  await expect(
+    page
+      .locator('#history-result .diff-before')
+      .filter({ hasText: copy.title })
+      .first(),
+  ).toBeVisible();
+});
+
+test('watchlist links open the same event in the English journal and agenda', async ({
+  page,
+  request,
+}) => {
+  const day = '2026-12-11';
+  const french = await (
+    await request.get('/api/suivi/' + day + '.json')
+  ).json();
+  const english = await (
+    await request.get('/en/watchlist/changes/' + day + '.json')
+  ).json();
+  const build = await (await request.get('/build.json')).json();
+  expect(english.sourceCommit).toBe(build.sourceCommit);
+  const identity = (entry: string | { id: string }) =>
+    typeof entry === 'string' ? entry : entry.id;
+  expect(english.entries.map(identity)).toEqual(french.map(identity));
+  const row = english.entries.find((entry: { id: string }) =>
+    entry.id.endsWith('-glucksmann-meeting-toulouse-20270131'),
+  );
+  expect(row).toMatchObject({ titleLang: 'en', contextLang: 'en' });
+  await page.goto('/en/watchlist/#changement=' + day + ':' + row.id);
+  const card = page.locator('.change-card');
+  await expect(card.getByRole('heading', { name: row.title })).toHaveAttribute(
+    'lang',
+    'en',
+  );
+  await expect(card.getByText('When')).toBeVisible();
+  await expect(
+    card.getByRole('link', { name: 'Open the event' }),
+  ).toHaveAttribute(
+    'href',
+    '/en/campaign-agenda/#glucksmann-meeting-toulouse-20270131',
+  );
+});
+
+test('English search keeps facets across the POST request, history and saved views', async ({
+  page,
+}) => {
+  const requests: unknown[] = [];
+  await page.route('**/api/v1/reponse', async (route) => {
+    requests.push(route.request().postDataJSON());
+    await route.fulfill({
+      json: {
+        revisionDuSite: 'b'.repeat(40),
+        donnees: {
+          etat: 'sans-resultat',
+          resultats: [],
+          presentation: { language: 'en', title: 'Search results' },
+        },
+      },
+    });
+  });
+  await page.goto('/en/search/');
+  await page.getByText('Filter by candidate, topic, type or year').click();
+  await page
+    .getByRole('combobox', { name: 'Candidate', exact: true })
+    .selectOption('attal');
+  await page
+    .getByRole('combobox', { name: 'Topic', exact: true })
+    .selectOption('retraites');
+  await page.getByLabel('Document type').selectOption('mesure');
+  await page.getByLabel('Publication year').selectOption('2026');
+  await page.getByLabel('Include 2022 archives').check();
+  await page.getByLabel('Search type').selectOption('recherche');
+  await page.getByLabel('Question or search terms').fill('pension reform');
+  await page
+    .getByRole('button', { name: 'Search', exact: true })
+    .press('Enter');
+  await expect(
+    page.getByRole('heading', { name: 'Search results' }),
+  ).toBeFocused();
+  expect(requests[0]).toMatchObject({
+    question: 'pension reform',
+    mode: 'recherche',
+    language: 'en',
+    constraints: {
+      candidates: ['attal'],
+      theme: 'retraites',
+      type: 'mesure',
+      catalogueYear: '2026',
+      archives: true,
+    },
+  });
+  await page.getByRole('button', { name: 'Save to my watchlist' }).click();
+  await expect(page.locator('[data-en-search-status]')).toHaveText(
+    'Search saved to My watchlist.',
+  );
+  await page.goto('/en/watchlist/');
+  await page
+    .locator('#saved-views-list')
+    .getByRole('link', { name: 'pension reform' })
+    .click();
+  await expect(
+    page.getByRole('combobox', { name: 'Candidate', exact: true }),
+  ).toHaveValue('attal');
+  await expect.poll(() => requests.length).toBe(2);
+  expect(requests[1]).toEqual(requests[0]);
+  expect(new URL(page.url()).search).toBe('');
+});
+
+test('English comparisons export matched question versions and can include 2022 records', async ({
+  page,
+  request,
+}) => {
+  const question = 'fiscalite-csg-salaires';
+  const data = await (
+    await request.get('/en/compare/questions/' + question + '.json')
+  ).json();
+  await page.goto(
+    '/en/compare/#comparaison?c=attal,glucksmann&question=' + question,
+  );
+  await expect(page.locator('#en-compare-heading')).toHaveText(data.title);
+  await expect(
+    page.getByRole('link', {
+      name: 'Open the policy question and its sources',
+    }),
+  ).toHaveAttribute('href', '/en/questions/' + question + '/');
+  const exported = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Export JSON' }).click();
+  const file = await exported;
+  const body = JSON.parse(await readFile(await file.path(), 'utf8'));
+  expect(body.question).toBe(question);
+  expect(body.candidates[0].records).toEqual(data.candidates.attal);
+  await page.goto(
+    '/en/compare/#comparaison?c=lepen,zemmour&theme=immigration&archives=1',
+  );
+  await expect(page.locator('[data-compare-count]').first()).toContainText(
+    'from the 2022 archive',
+  );
+  const historic = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Export JSON' }).click();
+  const archive = JSON.parse(
+    await readFile(await (await historic).path(), 'utf8'),
+  );
+  expect(archive.includesArchives).toBe(true);
+  expect(
+    archive.candidates[0].records.some((record: { versionId: string }) =>
+      record.versionId.startsWith('lepen-immigration-1-v'),
+    ),
+  ).toBe(true);
+  await page.goto(
+    '/en/compare/#comparaison?c=lepen,zemmour&theme=immigration&revision=' +
+      '0'.repeat(40),
+  );
+  await expect(
+    page.getByText('This link refers to a different edition.'),
+  ).toBeVisible();
+  await expect(page.locator('#comparison-export')).toBeHidden();
+});
+
+test('English polls expose selectable scenarios and standalone publication tools', async ({
+  page,
+  request,
+}) => {
+  await page.goto('/en/polls/');
+  await page
+    .getByText('Choose an election round, pollster and scenario')
+    .click();
+  await page.getByLabel('Election round').selectOption('second');
+  await expect(page.locator('#poll-status')).toContainText('Run-off');
+  const downloads = page.waitForEvent('download');
+  await page.locator('#poll-export-json').click();
+  const file = await downloads;
+  const { scenario } = JSON.parse(await readFile(await file.path(), 'utf8'));
+  expect(scenario.round).toBe('second');
+  await page.goto('/en/polls/embed/cluster17-2026-11-11-attal/');
+  const fixed = await page.locator('#code-figee').inputValue();
+  expect(fixed).toContain('<figure lang="en">');
+  const svg = Buffer.from(/base64,([^"]+)/.exec(fixed)![1], 'base64').toString(
+    'utf8',
+  );
+  expect(svg).toContain('xml:lang="en"');
+  expect(svg).toContain('First-round voting intentions');
+  const feed = await request.get('/en/radar/rss.xml');
+  expect(feed.ok()).toBe(true);
+  expect(await feed.text()).toContain('<language>en</language>');
+  await page.goto('/en/radar/');
+  await expect(page.locator('#series-group')).toBeEnabled();
+  await expect(page.locator('#chron-enquete')).toBeEnabled();
+  await expect(page.locator('#radar-media-name')).toBeVisible();
+});
+
+test('English comparison pickers and candidate order work with the keyboard', async ({
+  page,
+}) => {
+  await page.goto('/en/compare/');
+  await page.getByRole('button', { name: 'Filter questions' }).press('Enter');
+  const questions = page.getByRole('dialog', { name: 'Filter questions' });
+  const keyword = questions.getByRole('searchbox', {
+    name: 'Keyword or topic',
+  });
+  await expect(keyword).toBeFocused();
+  await keyword.fill('csg earned income');
+  const match = questions.getByRole('button', {
+    name: /cut or abolish the CSG/,
+  });
+  await match.press('Enter');
+  const subject = page.getByRole('combobox', { name: 'Policy question' });
+  await expect(subject).toBeFocused();
+  await expect(subject).toHaveValue('fiscalite-csg-salaires');
+  await page
+    .getByRole('combobox', { name: 'Candidates to compare' })
+    .selectOption('3');
+  await page.getByRole('button', { name: 'Find candidate 3' }).press('Enter');
+  const candidate = page.getByRole('searchbox', { name: 'First or last name' });
+  await candidate.fill('gluksmann');
+  await candidate.press('ArrowDown');
+  await expect(
+    page.getByRole('button', { name: 'Raphaël Glucksmann' }),
+  ).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(
+    page.getByRole('combobox', { name: 'Candidate 3', exact: true }),
+  ).toHaveValue('glucksmann');
+  const move = page.getByRole('button', { name: 'Move candidate 3 earlier' });
+  await move.focus();
+  await expect(move).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(
+    page.getByRole('combobox', { name: 'Candidate 2', exact: true }),
+  ).toHaveValue('glucksmann');
+  const remove = page.getByRole('button', { name: 'Remove candidate 3' });
+  await remove.focus();
+  await expect(remove).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(
+    page.getByRole('combobox', { name: 'Candidates to compare' }),
+  ).toHaveValue('2');
+  await page
+    .getByRole('button', { name: 'Compare', exact: true })
+    .press('Enter');
+  await expect(page.locator('#en-compare-heading')).toContainText(
+    'CSG social levy',
+  );
+});
+
+test('English Radar priorities and Studio charts retain their edition and figures', async ({
+  page,
+  request,
+}) => {
+  const radar = await (await request.get('/api/radar/v1.json')).json();
+  const chart = '/en/studio/assets/radar-priorites.svg';
+  await page.goto('/en/radar/#preoccupations-programmes');
+  await expect(
+    page.getByRole('heading', {
+      name: 'Voters’ priorities and documented proposals',
+    }),
+  ).toBeVisible();
+  await expect(
+    page.locator('#preoccupations-programmes meter').first(),
+  ).toHaveAttribute(
+    'value',
+    String(radar.priorities.survey.options[0].percentage),
+  );
+  const csv = await (await request.get('/en/radar/programmes-csv.txt')).text();
+  expect(csv).toContain(radar.sourceCommit);
+  expect(csv.trim().split('\r\n')).toHaveLength(
+    radar.priorities.proposals.length + 1,
+  );
+  await page.goto('/en/studio/catalogue/');
+  const pollingRadar = page
+    .locator('summary')
+    .filter({ hasText: /^\s*Polling Radar\s*\(/ });
+  await pollingRadar.click();
+  await expect(
+    page.getByRole('link', {
+      name: 'Priorities for the next president and government · SVG',
+    }),
+  ).toHaveAttribute('href', chart);
+  await page.goto(chart);
+  await expect(page.locator('svg').first()).toHaveAttribute('xml:lang', 'en');
+  const publication = JSON.parse(
+    (await page.locator('#polradar-data').textContent())!,
+  );
+  expect(publication.sourceCommit).toBe(radar.sourceCommit);
+  expect(publication.rows.map((row: unknown[]) => row[4])).toEqual(
+    radar.priorities.survey.options.map(
+      (option: { percentage: number }) => option.percentage,
+    ),
+  );
+});
+
+test('English simulator proposal notes preserve the conditions of the original record', async ({
+  page,
+}) => {
+  await page.goto('/en/compare/retirement-cohorts/');
+  const note = page.getByText(
+    'The platform distinguishes between ten years of contributions for a minimum pension and twenty contribution years in France for pension eligibility.',
+    { exact: false },
+  );
+  await expect(note).toHaveAttribute('lang', 'en');
+});
 
 test('the watchlist keeps the same choices across both editions', async ({
   page,

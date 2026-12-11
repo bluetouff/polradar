@@ -23,6 +23,7 @@ interface Editorial {
   theme?: string;
   sources: Graphic['sources'];
   page: string;
+  language?: 'en' | 'fr';
 }
 
 interface BudgetGraphic extends Editorial {
@@ -108,7 +109,9 @@ function editorialFooter(input: Editorial, top: number) {
   const reference =
     input.sources.length === 1
       ? 'Source · ' + input.sources[0].label
-      : 'Références détaillées dans la légende';
+      : input.language === 'en'
+        ? 'See the caption for full references'
+        : 'Références détaillées dans la légende';
   const source = textBlock(
     reference,
     inset,
@@ -186,6 +189,10 @@ function chartRows(rows: ChartRow[], scale: number, top: number) {
 }
 
 export function studioBudgetGraphic(input: BudgetGraphic): Graphic {
+  const sections =
+    input.language === 'en'
+      ? { allocation: 'Breakdown', horizon: 'Stated timeframe' }
+      : { allocation: 'Postes détaillés', horizon: 'Horizon annoncé' };
   const header = masthead(input);
   const top = header.end + 10;
   const nature = textBlock(
@@ -222,7 +229,7 @@ export function studioBudgetGraphic(input: BudgetGraphic): Graphic {
   const details = input.scale > 0 ? input.allocation : [];
   if (details.length) {
     const section = textBlock(
-      'Postes détaillés',
+      sections.allocation,
       inset,
       y,
       contentWidth,
@@ -249,11 +256,12 @@ export function studioBudgetGraphic(input: BudgetGraphic): Graphic {
     input.desk,
     input.date,
     input.nature + ' : ' + input.amount,
-    'Horizon annoncé : ' + input.horizon,
+    sections.horizon + ' : ' + input.horizon,
     input.note,
     ...(details.length
       ? [
-          'Postes détaillés. ' +
+          sections.allocation +
+            '. ' +
             details.map((item) => item.label + ' ' + item.reading).join('. '),
         ]
       : []),

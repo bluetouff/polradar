@@ -1,18 +1,23 @@
-const readerPath = '/hors-ligne/v1/';
-const workerPath = '/hors-ligne/worker-v1.js';
-const scopePath = '/hors-ligne/';
+const offlineEnglish = document.documentElement.lang === 'en';
+const t = (fr, en) => (offlineEnglish ? en : fr);
+const scopePath = t('/hors-ligne/', '/en/offline/');
+const readerPath = t('/hors-ligne/v1/', '/en/offline/');
+const workerPath = scopePath + 'worker-v1.js';
 // La construction remplace cette valeur par l’empreinte commune du lecteur.
 const cacheName = 'polradar-lecteur-v2';
-const readerCache = /^polradar-lecteur-v[1-9][0-9]*(?:-[a-f0-9]{64})?$/;
-const key = 'polradar-fiche-hors-ligne-v1';
+const readerCache = offlineEnglish
+  ? /^polradar-lecteur-en-v[1-9][0-9]*(?:-[a-f0-9]{64})?$/
+  : /^polradar-lecteur-v[1-9][0-9]*(?:-[a-f0-9]{64})?$/;
+const key = 'polradar-fiche-hors-ligne-v1' + (offlineEnglish ? '-en' : '');
 const maxBytes = 48 * 1024;
 const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const revisionPattern = /^[a-f0-9]{40}$/;
 const shell = [
   readerPath,
-  '/hors-ligne/lecteur-v1.js',
-  '/hors-ligne/lecteur-v1.css',
+  scopePath + 'lecteur-v1.js',
+  scopePath + 'lecteur-v1.css',
 ];
+const recordPath = (id) => t('/mesures/', '/en/records/') + id + '/';
 
 function text(node) {
   return node?.textContent?.replace(/\s+/g, ' ').trim() || '';
@@ -98,8 +103,12 @@ function copyExists() {
 }
 
 function capture(panel) {
-  const sources = document.querySelector('#sources')?.closest('section');
-  const credit = document.querySelector('.page-title .measure-meta');
+  const sources = document
+    .querySelector(t('#sources', '#record-sources'))
+    ?.closest('section');
+  const credit = document.querySelector(
+    t('.page-title .measure-meta', '[data-offline-author]'),
+  );
   return {
     format: 1,
     id: panel.dataset.offlineMeasure,
@@ -113,15 +122,19 @@ function capture(panel) {
     author: Array.from(credit?.childNodes ?? [], text)
       .filter(Boolean)
       .join(' · '),
-    description: text(document.querySelector('.measure-lead')),
+    description: text(
+      document.querySelector(t('.measure-lead', '[data-offline-description]')),
+    ),
     sources: [
-      ...(sources?.querySelectorAll('.precise-sources > li') ?? []),
+      ...(sources?.querySelectorAll(
+        t('.precise-sources > li', '.en-sources > li'),
+      ) ?? []),
     ].map((row) => {
       const link = row.querySelector('a[href]');
       return {
         title: text(link),
         url: link?.href,
-        passage: text(row.querySelector('p')),
+        passage: text(row.querySelector(t('p', '.en-source-locator'))),
       };
     }),
   };
@@ -199,14 +212,14 @@ function setupSave(panel) {
   panel.hidden = false;
   save.addEventListener('click', async () => {
     save.disabled = true;
-    status.textContent = 'Préparation de la copie…';
+    status.textContent = t(
+      'Préparation de la copie…',
+      'Preparing the offline copy…',
+    );
     try {
       await navigator.locks.request(key, async () => {
         const snapshot = capture(panel);
-        if (
-          !valid(snapshot) ||
-          location.pathname !== `/mesures/${snapshot.id}/`
-        )
+        if (!valid(snapshot) || location.pathname !== recordPath(snapshot.id))
           throw Error('Fiche indisponible');
         const raw = JSON.stringify({
           ...snapshot,
@@ -218,21 +231,27 @@ function setupSave(panel) {
         localStorage.setItem(key, raw);
       });
       link.hidden = false;
-      status.textContent = 'Fiche disponible hors connexion.';
+      status.textContent = t(
+        'Fiche disponible hors connexion.',
+        'Record available offline.',
+      );
     } catch {
-      status.textContent = 'La copie n’a pas pu être enregistrée.';
+      status.textContent = t(
+        'La copie n’a pas pu être enregistrée.',
+        'The offline copy could not be saved.',
+      );
     } finally {
       save.disabled = false;
     }
   });
 }
 
-const time = new Intl.DateTimeFormat('fr-FR', {
+const time = new Intl.DateTimeFormat(t('fr-FR', 'en-GB'), {
   dateStyle: 'long',
   timeStyle: 'short',
   timeZone: 'Europe/Paris',
 });
-const day = new Intl.DateTimeFormat('fr-FR', {
+const day = new Intl.DateTimeFormat(t('fr-FR', 'en-GB'), {
   dateStyle: 'long',
   timeZone: 'Europe/Paris',
 });
@@ -249,8 +268,8 @@ function setupReader(reader) {
   };
   const connection = () => {
     network.textContent = navigator.onLine
-      ? 'En ligne · copie locale'
-      : 'Hors connexion';
+      ? t('En ligne · copie locale', 'Online · local copy')
+      : t('Hors connexion', 'Offline');
   };
   let generation = 0;
   const render = async () => {
@@ -280,14 +299,15 @@ function setupReader(reader) {
     record.querySelector('[data-metadata]').replaceChildren(
       ...[
         [
-          'Date de l’édition',
+          t('Date de l’édition', 'Edition date'),
           day.format(new Date(`${snapshot.edition}T12:00:00Z`)),
         ],
-        ['Révision de l’édition', snapshot.revision],
-        ['Version de la fiche', String(snapshot.version)],
+        [t('Révision de l’édition', 'Edition revision'), snapshot.revision],
+        [t('Version de la fiche', 'Record version'), String(snapshot.version)],
         [
-          'Copie enregistrée le',
-          time.format(new Date(snapshot.savedAt)) + ' (heure de Paris)',
+          t('Copie enregistrée le', 'Copy saved on'),
+          time.format(new Date(snapshot.savedAt)) +
+            t(' (heure de Paris)', ' (Paris time)'),
         ],
       ].flatMap(([label, value]) => [make('dt', label), make('dd', value)]),
     );
@@ -301,7 +321,7 @@ function setupReader(reader) {
         return row;
       }),
     );
-    record.querySelector('[data-original]').href = `/mesures/${snapshot.id}/`;
+    record.querySelector('[data-original]').href = recordPath(snapshot.id);
   };
   erase.addEventListener('click', async () => {
     erase.disabled = true;
@@ -317,12 +337,18 @@ function setupReader(reader) {
         );
       });
       await render();
-      empty.textContent = 'Copie et cache effacés de cet appareil.';
+      empty.textContent = t(
+        'Copie et cache effacés de cet appareil.',
+        'Offline copy and cache cleared.',
+      );
       empty.setAttribute('tabindex', '-1');
       empty.focus();
     } catch {
       render();
-      network.textContent = 'L’effacement complet n’a pas abouti.';
+      network.textContent = t(
+        'L’effacement complet n’a pas abouti.',
+        'The offline copy could not be fully cleared.',
+      );
     } finally {
       erase.disabled = false;
     }
@@ -347,6 +373,8 @@ if (
     setupSave(panel);
   if (reader) setupReader(reader);
 } else if (reader) {
-  reader.querySelector('[data-empty]').textContent =
-    'Lecture locale indisponible dans ce navigateur.';
+  reader.querySelector('[data-empty]').textContent = t(
+    'Lecture locale indisponible dans ce navigateur.',
+    'Offline reading is unavailable in this browser.',
+  );
 }

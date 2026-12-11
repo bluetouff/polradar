@@ -8,6 +8,7 @@ import {
 } from './documentary-indicators';
 import { englishDocumentDate, englishPolicyPresentations } from './english';
 import { englishProgrammeTracks } from './english-programme-evolution';
+import { englishHistoryFields } from './english-policy-fields';
 import { englishQuestionPresentations } from './english-questions';
 import { englishRetirementLaw } from './retirement-law-english';
 import {
@@ -183,6 +184,7 @@ export function englishEvidencePublication() {
     evolution: englishEvolution,
     programmeEvolution: englishProgrammeTracks,
     policies: englishPolicyPresentations(),
+    historyFields: englishHistoryFields(),
     questions: englishQuestionPresentations(),
   };
 }

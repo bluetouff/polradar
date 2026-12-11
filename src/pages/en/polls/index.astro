@@ -1,10 +1,19 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import Icon from '../../../components/Icon.astro';
+import PollExplorer from '../../../components/PollExplorer.astro';
+import PollMethod from '../../../components/PollMethod.astro';
+import { documentedPolls, type DocumentedPoll } from '../../../lib/data';
+import { pollCoverage, pollSeries } from '../../../lib/features.mjs';
+import { englishPollEmbeds } from '../../../lib/english-poll-embeds';
 import { englishPollSurveys, fieldwork } from '../../../lib/english-polls';
 import '../../../styles/radar.css';
 import '../../../styles/english.css';
+import '../../../styles/polls.css';
 
+const series = pollSeries(documentedPolls) as DocumentedPoll[][];
+const initial = series.find((rows) => rows[0].round === 'premier')!;
+const { institutes } = pollCoverage(documentedPolls, series);
 const groups = [
   {
     id: 'current',
@@ -27,7 +36,7 @@ const observations = englishPollSurveys.reduce(
   language="en"
   title="French presidential polling archive"
   description="Browse polling surveys and their scenarios, read the full tables and check the official notices and fieldwork."
-  mainClass="radar en-shell"
+  mainClass="radar en-shell poll-index"
 >
   <header class="radar-intro poll-register-intro">
     <h1>Polling surveys</h1>
@@ -47,6 +56,11 @@ const observations = englishPollSurveys.reduce(
     </nav>
   </header>
 
+  <PollExplorer {initial} {institutes} language="en" />
+  <PollMethod poll={initial.at(-1)!} language="en" />
+  {englishPollEmbeds.map(({ id, latest }) => (
+    <span id={id} data-vague={latest.id} hidden></span>
+  ))}
   {groups.map(({ id, title, records }) => (
     <section class="en-panel en-stack section-space" aria-labelledby={id}>
       <div class="register-heading">
@@ -72,6 +86,7 @@ const observations = englishPollSurveys.reduce(
       </ul>
     </section>
   ))}
+  <script src="../../../scripts/polls.ts"></script>
 </Base>
 
 <style>

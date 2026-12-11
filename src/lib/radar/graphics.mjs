@@ -67,7 +67,12 @@ const timelineDate = new Intl.DateTimeFormat('fr-FR', {
 });
 export const shortTimelineDate = (day) => timelineDate.format(new Date(day));
 
-export function chronologyDateLabel(kind) {
+export function chronologyDateLabel(kind, language = 'fr') {
+  if (language === 'en') {
+    if (kind === 'publication') return 'Document published';
+    if (kind === 'mise-a-jour') return 'Document updated';
+    return kind === 'evenement' ? 'Event' : 'Campaign date';
+  }
   if (kind === 'publication') return 'Publication du document';
   if (kind === 'mise-a-jour') return 'Mise à jour';
   return kind === 'evenement' ? 'Événement' : 'Repère de campagne';
@@ -98,19 +103,31 @@ export function chronologyFrame(terrain, event) {
 }
 
 /** @param {{start: string, end: string, published: string}} terrain
- * @param {{date: string, dateKind?: string}} [event] */
-export function chronologyRelation(terrain, event) {
+ * @param {{date: string, dateKind?: string}} [event]
+ * @param {'en'|'fr'} [language] */
+export function chronologyRelation(terrain, event, language = 'fr') {
+  const t = (fr, en) => (language === 'en' ? en : fr);
   if (!event) return '';
-  if (event.dateKind === 'mise-a-jour') return 'Date de mise à jour';
-  if (event.date < terrain.start) return 'Avant les entretiens';
+  if (event.dateKind === 'mise-a-jour')
+    return t('Date de mise à jour', 'Date of the update');
+  if (event.date < terrain.start)
+    return t('Avant les entretiens', 'Before fieldwork');
   if (event.date === terrain.end) {
     return event.date === terrain.published
-      ? 'Dernier jour des entretiens et jour de la publication'
-      : 'Dernier jour des entretiens';
+      ? t(
+          'Dernier jour des entretiens et jour de la publication',
+          'Last day of fieldwork and date of publication',
+        )
+      : t('Dernier jour des entretiens', 'Last day of fieldwork');
   }
-  if (event.date < terrain.end) return 'Pendant les entretiens';
+  if (event.date < terrain.end)
+    return t('Pendant les entretiens', 'During fieldwork');
   if (event.date < terrain.published)
-    return 'Après les entretiens, avant la publication';
-  if (event.date === terrain.published) return 'Jour de la publication';
-  return 'Après la publication';
+    return t(
+      'Après les entretiens, avant la publication',
+      'After fieldwork and before publication',
+    );
+  if (event.date === terrain.published)
+    return t('Jour de la publication', 'Publication date');
+  return t('Après la publication', 'After publication');
 }

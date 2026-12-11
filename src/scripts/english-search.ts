@@ -1,6 +1,10 @@
 import { saveView } from './saved-views';
-import { englishQuestionPath } from '../lib/english-evidence-links.mjs';
+import {
+  englishQuestionPath,
+  englishSearchFacets,
+} from '../lib/english-evidence-links.mjs';
 import { renderEnglishAnswer } from './english-answer-view';
+import { englishAnswerExport, englishCatalogue } from './english-catalogue';
 import { el } from './ui';
 
 const form = document.querySelector<HTMLFormElement>('[data-en-search]');
@@ -10,13 +14,34 @@ const cancel = document.querySelector<HTMLButtonElement>('[data-en-cancel]');
 const input = form?.querySelector<HTMLInputElement>('[name="question"]');
 const modeField = form?.querySelector<HTMLSelectElement>('[name="mode"]');
 
-type Selection = { question: string; search: boolean; revision?: string };
+type Selection = {
+  question: string;
+  search: boolean;
+  filters: URLSearchParams;
+  revision?: string;
+};
 const revisionPattern = /^[a-f0-9]{40}$/;
 const cursorPattern = /^[a-zA-Z0-9_-]{48}$/;
 
 if (form && result && notice && cancel && input && modeField) {
   form.hidden = false;
   const ask = form.dataset.ask === 'true';
+  const facets = form.querySelector<HTMLDetailsElement>('[data-en-facets]');
+  const facetFields = englishSearchFacets.flatMap((name) => {
+    const field = form.elements.namedItem(name);
+    return field instanceof HTMLSelectElement ||
+      field instanceof HTMLInputElement
+      ? [field]
+      : [];
+  });
+  function filters() {
+    const values = new URLSearchParams();
+    for (const field of facetFields) {
+      if (field.value && (field instanceof HTMLSelectElement || field.checked))
+        values.set(field.name, field.value);
+    }
+    return values;
+  }
   let active: AbortController | undefined;
 
   function stop() {
@@ -64,6 +89,30 @@ if (form && result && notice && cancel && input && modeField) {
       result!.replaceChildren();
     }
     try {
+      if (!selection.question) {
+        const view = await englishCatalogue(
+          selection.filters,
+          form!.dataset.revision ?? '',
+        );
+        if (active !== current) return;
+        result!.replaceChildren(view.content);
+        result!.hidden = false;
+        notice!.textContent = '';
+        if (focus) view.heading.focus();
+        return;
+      }
+      const { candidate, theme, type, year, archives } = Object.fromEntries(
+        selection.filters,
+      );
+      const constraints = selection.filters.size
+        ? {
+            candidates: candidate ? [candidate] : undefined,
+            theme,
+            type,
+            catalogueYear: year,
+            archives: archives === '1' ? true : undefined,
+          }
+        : undefined;
       const response = await fetch('/api/v1/reponse', {
         method: 'POST',
         credentials: 'omit',
@@ -81,6 +130,7 @@ if (form && result && notice && cancel && input && modeField) {
           mode: selection.search ? 'recherche' : undefined,
           cursor: selection.search ? (cursor ?? 'debut') : undefined,
           expectedRevision: selection.revision,
+          constraints,
         }),
       });
       if (active !== current) return;
@@ -138,6 +188,7 @@ if (form && result && notice && cancel && input && modeField) {
             'The link to this edition is in the address bar.';
         }
       });
+      const exports = englishAnswerExport(payload, view.revision);
       actions.append(pin);
       if (cursorPattern.test(view.next)) {
         const more = el('button', 'Next results', 'en-action');
@@ -150,6 +201,7 @@ if (form && result && notice && cancel && input && modeField) {
         actions.append(more);
       }
       result!.replaceChildren(view.content, actions);
+      if (exports) result!.append(exports);
       result!.hidden = false;
       notice!.textContent = '';
       if (focus) view.heading.focus();
@@ -168,7 +220,19 @@ if (form && result && notice && cancel && input && modeField) {
   function restore(focus: boolean) {
     const fragment = new URLSearchParams(location.hash.slice(1));
     const question = fragment.get('q-local')?.trim() ?? '';
-    if (!question || question.length > input!.maxLength) {
+    for (const field of facetFields) {
+      const value = fragment.get(field.name);
+      if (field instanceof HTMLSelectElement) {
+        field.value = [...field.options].some(
+          (option) => option.value === value,
+        )
+          ? value!
+          : '';
+      } else field.checked = value === field.value;
+    }
+    const selection = filters();
+    if (facets && selection.size) facets.open = true;
+    if ((!question && !selection.size) || question.length > input!.maxLength) {
       stop();
       result!.hidden = true;
       notice!.textContent = '';
@@ -184,6 +248,7 @@ if (form && result && notice && cancel && input && modeField) {
       {
         question,
         search: searchMode,
+        filters: selection,
         revision: revisionPattern.test(revision) ? revision : undefined,
       },
       undefined,
@@ -194,16 +259,25 @@ if (form && result && notice && cancel && input && modeField) {
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const question = input.value.trim();
-    if (!question) {
-      notice.textContent = 'Enter a question or search terms.';
+    const selected = filters();
+    if (!question && !selected.size) {
+      notice.textContent = 'Enter search terms or choose a filter.';
       input.focus();
       return;
     }
-    const selection = { question, search: modeField.value === 'recherche' };
+    const selection = {
+      question,
+      search: modeField.value === 'recherche',
+      filters: selected,
+    };
     const path = englishQuestionPath(question, { ...selection, ask });
     if (path !== location.pathname + location.hash)
       history.pushState(null, '', path);
     void search(selection);
+  });
+  form.addEventListener('reset', () => {
+    history.pushState(null, '', englishQuestionPath('', { ask }));
+    queueMicrotask(() => restore(false));
   });
   cancel.addEventListener('click', () => {
     stop();
@@ -214,11 +288,15 @@ if (form && result && notice && cancel && input && modeField) {
   save.hidden = false;
   save.addEventListener('click', async () => {
     const question = input.value.trim();
-    const selection = new URLSearchParams({
-      q: question,
-      mode: modeField.value,
-    });
-    notice.textContent = await saveView('search', selection, question, 'en');
+    const selection = filters();
+    selection.set('q', question);
+    selection.set('mode', modeField.value);
+    notice.textContent = await saveView(
+      'search',
+      selection,
+      question || 'Filtered document catalogue',
+      'en',
+    );
   });
   window.addEventListener('hashchange', () => restore(true));
   restore(false);

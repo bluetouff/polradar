@@ -144,11 +144,23 @@ const socialImageUrl = new URL(social.url, Astro.site);
       rel="alternate"
       type="application/rss+xml"
       title={
-        section === '/breves/'
-          ? 'Brèves de campagne'
-          : 'Publications et mises à jour Polradar'
+        language === 'en'
+          ? Astro.url.pathname.startsWith('/en/briefs/')
+            ? 'Campaign briefs'
+            : 'Polradar publications and updates'
+          : section === '/breves/'
+            ? 'Brèves de campagne'
+            : 'Publications et mises à jour Polradar'
       }
-      href={section === '/breves/' ? '/breves/rss.xml' : '/rss.xml'}
+      href={
+        language === 'en'
+          ? Astro.url.pathname.startsWith('/en/briefs/')
+            ? '/en/briefs/rss.xml'
+            : '/en/rss.xml'
+          : section === '/breves/'
+            ? '/breves/rss.xml'
+            : '/rss.xml'
+      }
     />
     <meta
       property="og:type"

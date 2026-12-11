@@ -8,6 +8,7 @@ import {
   englishTopics,
 } from '../lib/english';
 import '../styles/comparison-tabs.css';
+import simulatorNotes from '../data/english-simulator-position-notes.json';
 
 interface Props {
   id: string;
@@ -27,12 +28,14 @@ const {
 const english = language === 'en';
 const listId = id + '-liste';
 const ProposalTitle = compact ? 'h3' : 'h4';
+const notes: Record<string, string> = simulatorNotes;
 const groups = new Map<
   string,
   {
     id: string;
     title: string;
     detail: string;
+    detailLanguage: 'en' | 'fr';
     scope: string;
     href: string;
     language: 'en' | 'fr';
@@ -50,6 +53,9 @@ for (const position of positions) {
       ? 'Party document'
       : (collective ?? candidate.name);
   const translation = english ? englishPolicy(measure) : undefined;
+  const note = position.detail;
+  const reviewedNote =
+    english && note && Object.hasOwn(notes, note) ? notes[note] : undefined;
   const topic =
     translation && englishTopics.find(({ id }) => id === measure.theme);
   const href =
@@ -63,7 +69,10 @@ for (const position of positions) {
   groups.get(author)!.push({
     id: measure.id,
     title: translation?.title ?? measure.title,
-    detail: position.detail ?? translation?.summary ?? measure.description,
+    detail: reviewedNote ?? note ?? translation?.summary ?? measure.description,
+    detailLanguage: (note ? reviewedNote : translation?.lang === 'en')
+      ? 'en'
+      : 'fr',
     scope: translation?.scope ?? scopes[measure.scope],
     href,
     language: translation?.lang === 'en' ? 'en' : 'fr',
@@ -186,7 +195,7 @@ const registry = [...groups].sort(([a], [b]) => a.localeCompare(b, 'fr'));
                     {proposal.title}
                   </a>
                 </ProposalTitle>
-                <p lang={english ? proposal.language : undefined}>
+                <p lang={english ? proposal.detailLanguage : undefined}>
                   {proposal.detail}
                 </p>
                 <p class="simulator-proposal-scope">

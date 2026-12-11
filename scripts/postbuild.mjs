@@ -15,32 +15,35 @@ import { socialImageFor } from '../src/lib/social-images.mjs';
 
 const root = path.resolve('dist');
 
-const readerDirectory = path.join(root, 'hors-ligne');
 const readerScripts = ['lecteur-v1.js', 'worker-v1.js'];
-const readerFiles = ['v1/index.html', 'lecteur-v1.css', ...readerScripts];
+const readerCSS = await readFile('public/hors-ligne/lecteur-v1.css');
 const readerTemplates = await Promise.all(
-  readerFiles.map((file) =>
-    readFile(
-      path.join(
-        readerScripts.includes(file) ? 'public/hors-ligne' : readerDirectory,
-        file,
-      ),
-    ),
-  ),
+  readerScripts.map((file) => readFile(path.join('public/hors-ligne', file))),
 );
-const readerHash = createHash('sha256');
-for (const part of readerTemplates)
-  readerHash.update(String(part.length) + ':').update(part);
-const readerCache = 'polradar-lecteur-v2-' + readerHash.digest('hex');
-for (const file of readerScripts) {
-  const content = readerTemplates[readerFiles.indexOf(file)].toString('utf8');
-  const marker = "const cacheName = 'polradar-lecteur-v2';";
-  if (!content.includes(marker))
-    throw Error('Génération du lecteur hors ligne absente : ' + file);
-  await writeFile(
-    path.join(readerDirectory, file),
-    content.replace(marker, `const cacheName = '${readerCache}';`),
-  );
+for (const [directory, html, cache] of [
+  ['hors-ligne', 'v1/index.html', 'polradar-lecteur-v2-'],
+  ['en/offline', 'index.html', 'polradar-lecteur-en-v2-'],
+]) {
+  const readerDirectory = path.join(root, directory);
+  const readerHash = createHash('sha256');
+  for (const part of [
+    await readFile(path.join(readerDirectory, html)),
+    readerCSS,
+    ...readerTemplates,
+  ])
+    readerHash.update(String(part.length) + ':').update(part);
+  const readerCache = cache + readerHash.digest('hex');
+  await writeFile(path.join(readerDirectory, 'lecteur-v1.css'), readerCSS);
+  for (const [index, file] of readerScripts.entries()) {
+    const content = readerTemplates[index].toString('utf8');
+    const marker = "const cacheName = 'polradar-lecteur-v2';";
+    if (!content.includes(marker))
+      throw Error('Génération du lecteur hors ligne absente : ' + file);
+    await writeFile(
+      path.join(readerDirectory, file),
+      content.replace(marker, `const cacheName = '${readerCache}';`),
+    );
+  }
 }
 
 async function walk(dir) {
@@ -102,14 +105,31 @@ const corpusRoutes = new Set([
   'sources',
   'suivi',
 ]);
+const englishResources = {
+  '/en/history/': [corpusPath, 'api/presentations-en.json'],
+  '/en/search/': ['api/recherche.json', 'api/presentations-en.json'],
+  '/en/polls/': ['data/enquetes.json'],
+  '/en/watchlist/': [
+    corpusPath,
+    'api/presentations-en.json',
+    'data/choix-suivi.json',
+  ],
+};
+const publicResources = [
+  corpusPath,
+  ...interactive.map(([, resource]) => resource),
+];
 const hashes = Object.fromEntries(
   await Promise.all(
-    [corpusPath, ...interactive.map(([, resource]) => resource)].map(
-      async (resource) => [
-        resource,
-        fingerprint(await readFile(path.join(root, resource))),
-      ],
-    ),
+    [
+      ...new Set([
+        ...publicResources,
+        ...Object.values(englishResources).flat(),
+      ]),
+    ].map(async (resource) => [
+      resource,
+      fingerprint(await readFile(path.join(root, resource))),
+    ]),
   ),
 );
 for (const file of pages) {
@@ -118,8 +138,12 @@ for (const file of pages) {
     .relative(root, file)
     .replaceAll(path.sep, '/')
     .replace(/index\.html$/, '')}`;
-  const [, section, subpage] = route.split('/');
-  if (section === 'mesures' && subpage && subpage !== 'page' && sourceCommit) {
+  const [, section, subpage, enRecord] = route.split('/');
+  if (
+    ((section === 'mesures' && subpage && subpage !== 'page') ||
+      (section === 'en' && subpage === 'records' && enRecord)) &&
+    sourceCommit
+  ) {
     const stamped = html
       .replace(
         /<meta name="polradar-copy-revision" content="[a-f0-9]{40}">/g,
@@ -134,10 +158,13 @@ for (const file of pages) {
       await writeFile(file, html);
     }
   }
-  if (!subpage || subpage === 'page') {
-    const resources = interactive
-      .filter(([owner]) => section === owner)
-      .map(([, resource]) => resource);
+  const sharedResources = englishResources[route];
+  if (!subpage || subpage === 'page' || sharedResources) {
+    const resources = sharedResources
+      ? [...sharedResources]
+      : interactive
+          .filter(([owner]) => section === owner)
+          .map(([, resource]) => resource);
     if (corpusRoutes.has(section)) resources.push(corpusPath);
     if (resources.length) {
       const tags = resources
@@ -235,9 +262,12 @@ await writeFile(
   path.join(root, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${sitemap.join('')}</urlset>\n`,
 );
-const surfaces = { ...hashes };
 // The optional capsule is covered by its page stamp and the release package.
-delete surfaces[compactSearchPath];
+const surfaces = Object.fromEntries(
+  publicResources
+    .filter((resource) => resource !== compactSearchPath)
+    .map((resource) => [resource, hashes[resource]]),
+);
 for (const resource of [
   'index.html',
   'statistiques/index.html',

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import ComparePicker from '../components/ComparePicker.astro';
 import Icon from '../components/Icon.astro';
 import { candidates, themes } from '../lib/data';
 import { questions, questionThemes } from '../lib/questions';
@@ -229,27 +230,7 @@ const readingsByTheme = new Map(
       </fieldset>
     </div>
   </form>
-  <dialog id="compare-picker" aria-labelledby="compare-picker-title">
-    <div class="compare-picker-header">
-      <h2 id="compare-picker-title">Chercher un candidat</h2>
-      <form method="dialog">
-        <button class="button small" type="submit">
-          Fermer
-        </button>
-      </form>
-    </div>
-    <label for="compare-picker-search">Prénom ou nom</label>
-    <input
-      id="compare-picker-search"
-      type="search"
-      maxlength="80"
-      autocomplete="off"
-      spellcheck="false"
-      autofocus
-    />
-    <p id="compare-picker-count" role="status"></p>
-    <ul id="compare-picker-results"></ul>
-  </dialog>
+  <ComparePicker />
   <p id="comparison-selection-note" class="muted" hidden></p>
   <p
     id="comparison-feedback"
@@ -511,91 +492,16 @@ const readingsByTheme = new Map(
     border-color: #397a7c;
     box-shadow: inset 0.16rem 0 #397a7c;
   }
-  .compare-person-label,
-  .compare-picker-header {
+  .compare-person-label {
     display: flex;
     flex-wrap: wrap;
     gap: 0.45rem;
     align-items: center;
     justify-content: space-between;
   }
-  .compare-picker-trigger {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    min-block-size: var(--target-size);
-    padding: 0.2rem 0.5rem;
-    border: 1px solid var(--line);
-    border-radius: 0.45rem;
-    background: var(--sheet);
-    color: var(--ink);
-    font-size: 0.8rem;
-    cursor: pointer;
-  }
-  .compare-picker-trigger:disabled {
-    visibility: hidden;
-  }
-  .compare-picker-trigger :global(svg) {
-    inline-size: 0.95rem;
-    block-size: 0.95rem;
-    flex: none;
-  }
-  #compare-picker {
-    inline-size: min(30rem, calc(100% - 1.5rem));
-    max-block-size: calc(100% - 1.5rem);
-    padding: clamp(0.9rem, 3vw, 1.4rem);
-    border: 1px solid var(--line);
-    border-radius: 0.9rem;
-    background: var(--sheet);
-    color: var(--ink);
-  }
-  #compare-picker::backdrop {
-    background: #1425309c;
-  }
-  .compare-picker-header h2 {
-    margin: 0;
-    font-size: 1.25rem;
-  }
-  .compare-picker-header button {
-    min-block-size: var(--target-size);
-  }
-  #compare-picker label {
-    display: block;
-    margin-block: 0.75rem 0.25rem;
-    font-weight: 650;
-  }
-  #compare-picker-search,
   #comparison-share-fallback input {
     inline-size: 100%;
     min-block-size: var(--target-size);
-  }
-  #compare-picker-count {
-    margin-block: 0.65rem 0.2rem;
-    color: var(--muted);
-    font-size: 0.9rem;
-  }
-  #compare-picker-results {
-    max-block-size: min(22rem, 40dvh);
-    margin: 0;
-    padding: 0.5rem;
-    overflow-y: auto;
-    list-style: none;
-  }
-  #compare-picker-results :global(button) {
-    inline-size: 100%;
-    min-block-size: var(--target-size);
-    margin-block: 0.15rem;
-    padding: 0.35rem 0.65rem;
-    border: 1px solid var(--line);
-    border-radius: 0.4rem;
-    background: var(--sheet);
-    color: var(--ink);
-    text-align: start;
-    cursor: pointer;
-  }
-  .compare-picker-trigger:hover,
-  #compare-picker-results :global(button:hover) {
-    background: #dcecea;
   }
   #comparison-share-fallback {
     display: block;

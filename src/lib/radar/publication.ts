@@ -227,7 +227,8 @@ export const radarCitation = (
 ) =>
   `Polradar, « ${title} », données au ${cutoff}, méthode ${method}, révision ${revision ?? 'locale'}. https://polradar.fr${href}`;
 
-export function editionFeed() {
+export function editionFeed(language: 'en' | 'fr' = 'fr') {
+  const english = language === 'en';
   const current =
     sourceCommit && !radarCore.archives.some(({ id }) => id === sourceCommit)
       ? [
@@ -245,9 +246,17 @@ export function editionFeed() {
   const elements = [...current, ...radarCore.archives].map(
     (row) =>
       '<item><title>' +
-      escapeXml(row.title) +
+      escapeXml(
+        english ? 'Radar edition · data as of ' + row.asOf : row.title,
+      ) +
       '</title><link>https://polradar.fr' +
-      escapeXml(row.url) +
+      escapeXml(
+        english
+          ? row.url === '/radar/'
+            ? '/en/radar/'
+            : '/en/radar/editions/' + row.id + '/'
+          : row.url,
+      ) +
       '</link><guid isPermaLink="false">polradar:radar:' +
       row.id +
       '</guid>' +
@@ -258,19 +267,26 @@ export function editionFeed() {
         : '') +
       '<description>' +
       escapeXml(
-        row.withdrawal
-          ? 'Édition retirée. ' + row.withdrawal.reason
-          : row.observedAt
-            ? 'Édition vérifiée en ligne le ' + row.observedAt
-            : 'Édition disponible avec le site qui sert ce flux · données arrêtées au ' +
-              row.asOf,
+        english
+          ? row.withdrawal
+            ? 'Withdrawn edition. See the edition page for details'
+            : row.observedAt
+              ? 'Edition verified online on ' + row.observedAt
+              : 'Edition served by this site · data as of ' + row.asOf
+          : row.withdrawal
+            ? 'Édition retirée. ' + row.withdrawal.reason
+            : row.observedAt
+              ? 'Édition vérifiée en ligne le ' + row.observedAt
+              : 'Édition disponible avec le site qui sert ce flux · données arrêtées au ' +
+                row.asOf,
       ) +
       '.</description></item>',
   );
   return (
     '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel>' +
-    '<title>Les éditions du Radar · Polradar</title><link>https://polradar.fr/radar/editions/</link>' +
-    '<description>L’édition du Radar disponible sur le site et les éditions dont la publication a été vérifiée.</description>' +
+    (english
+      ? '<title>Polling Radar editions · Polradar</title><link>https://polradar.fr/en/radar/editions/</link><description>The current Polling Radar edition and verified previous editions.</description><language>en</language>'
+      : '<title>Les éditions du Radar · Polradar</title><link>https://polradar.fr/radar/editions/</link><description>L’édition du Radar disponible sur le site et les éditions dont la publication a été vérifiée.</description>') +
     elements.join('') +
     '</channel></rss>'
   );

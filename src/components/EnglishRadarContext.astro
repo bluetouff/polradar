@@ -1,0 +1,154 @@
+---
+import { englishDate } from '../lib/english';
+import {
+  englishRadarChanges,
+  englishRadarPriorities as priorities,
+} from '../lib/english-radar-context';
+
+const number = new Intl.NumberFormat('en-GB');
+const scale = Math.max(
+  1,
+  ...(priorities?.topics.map(({ count }) => count) ?? []),
+);
+---
+
+<section
+  id="preoccupations-programmes"
+  class="radar-section"
+  aria-labelledby="radar-priorities-title"
+>
+  <h2 id="radar-priorities-title">
+    Voters’ priorities and documented proposals
+  </h2>
+  {priorities ? (
+    <>
+      <p>
+        {priorities.survey.institute} for {priorities.survey.commissioner},
+        published on {englishDate(priorities.date)}. Campaign documents dated{' '}
+        {englishDate(priorities.range.from)} to{' '}
+        {englishDate(priorities.range.to)}.
+      </p>
+      <div class="radar-result">
+        <section>
+          <h3>Share of respondents who named each issue</h3>
+          <p class="small">
+            <span lang={priorities.survey.baseLanguage}>
+              {priorities.survey.base}
+            </span>{' '}
+            Each person could give up to {priorities.survey.optionsAllowed}{' '}
+            answers.
+          </p>
+          <ul class="radar-lanes">
+            {priorities.survey.options.map(
+              ({ label, language, percentage, themeId }) => (
+                <li>
+                  <span>
+                    <span lang={language}>{label}</span>
+                    {!themeId && <small> · No matching topic</small>}
+                  </span>
+                  <meter
+                    min="0"
+                    max="100"
+                    value={percentage}
+                    aria-hidden="true"
+                  ></meter>
+                  <strong>{number.format(percentage)}%</strong>
+                </li>
+              ),
+            )}
+          </ul>
+          <p>
+            <a href={priorities.survey.source} rel="noreferrer" hreflang="fr">
+              Original survey question and results
+            </a>
+          </p>
+        </section>
+        <section>
+          <h3>Proposals by topic in the corpus</h3>
+          <p class="small">
+            {number.format(priorities.proposals.length)} proposal records cite
+            an original document dated within the period. For{' '}
+            {number.format(priorities.undated)} first versions in scope, a
+            publication date could not be verified.
+          </p>
+          <ul class="radar-lanes">
+            {priorities.topics.map((row) => (
+              <li>
+                <a href={row.url}>{row.label}</a>
+                <meter
+                  min="0"
+                  max={scale}
+                  value={row.count}
+                  class="radar-b"
+                  aria-hidden="true"
+                ></meter>
+                <strong>{number.format(row.count)}</strong>
+              </li>
+            ))}
+          </ul>
+          <p class="small">
+            The CSV lists each source and its date. The Radar JSON identifies
+            older sources indexed during the period.
+          </p>
+          <a
+            href="/en/radar/programmes-csv.txt"
+            download="polradar-radar-programmes-en.csv"
+          >
+            Download proposals and sources (CSV)
+          </a>
+        </section>
+      </div>
+    </>
+  ) : (
+    <p class="radar-absence">
+      This edition has no survey of priorities or matching document period.
+    </p>
+  )}
+</section>
+
+<section
+  id="modifications"
+  class="radar-section"
+  aria-labelledby="radar-changes-title"
+>
+  <h2 id="radar-changes-title">Documented programme changes</h2>
+  {englishRadarChanges.length === 0 && (
+    <p class="radar-absence">
+      No new comparison of dated documents is available.
+    </p>
+  )}
+  {englishRadarChanges.length > 0 && (
+    <ul class="radar-document-list">
+      {englishRadarChanges.map(
+        ({ name, title, language, before, after, url }) => (
+          <li>
+            <strong>
+              <a href={url}>
+                {name} · <span lang={language}>{title}</span>
+              </a>
+            </strong>
+            <div class="radar-result">
+              {(
+                [
+                  [before, 'Earlier source'],
+                  [after, 'Later source'],
+                ] as const
+              ).map(([record, label]) => (
+                <div>
+                  {record.date.label} · {record.date.formatted}
+                  <p lang={record.language}>{record.statement}</p>
+                  <a href={record.source.url} rel="noreferrer" hreflang="fr">
+                    {label}
+                  </a>
+                </div>
+              ))}
+            </div>
+          </li>
+        ),
+      )}
+    </ul>
+  )}
+  <p>
+    <a href="/en/evolution/programme/">View programme versions and sources</a>
+  </p>
+</section>

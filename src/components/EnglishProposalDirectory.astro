@@ -2,13 +2,14 @@
 import EnglishPolicy from './EnglishPolicy.astro';
 import Icon from './Icon.astro';
 import PagedResults from './PagedResults.astro';
-import { candidateById, type Measure } from '../lib/data';
+import { candidateById, candidates, type Measure } from '../lib/data';
 import {
   attributionLabel,
   unspecifiedCollective,
 } from '../lib/attribution.mjs';
-import { englishPolicy } from '../lib/english';
+import { englishPolicy, englishScope, englishTopics } from '../lib/english';
 import { pageRange } from '../lib/pagination';
+import { sourceCommit } from '../../scripts/release-revision.mjs';
 import '../styles/english.css';
 
 interface Props {
@@ -50,10 +51,73 @@ const visible = records.slice(range.start, range.end).map((measure) => {
   <a href="/en/topics/">Browse by topic</a>
   <a href="/en/archive/">2022 policy archive</a>
 </nav>
+{base === '/en/proposals/' && (
+  <>
+    <form
+      class="facet-filters"
+      id="en-proposal-filters"
+      data-revision={sourceCommit}
+      role="search"
+      hidden
+    >
+      <label>
+        Candidate
+        <select name="candidate">
+          <option value="">All candidates</option>
+          {candidates.map(({ id, name }) => (
+            <option value={id}>{name}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Topic
+        <select name="theme">
+          <option value="">All topics</option>
+          {englishTopics.map(({ id, label }) => (
+            <option value={id}>{label}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Search proposals
+        <input type="search" name="q" maxlength="200" />
+      </label>
+      <label>
+        Record type
+        <select name="scope">
+          <option value="">All types</option>
+          {Object.entries(englishScope).map(([id, label]) => (
+            <option value={id}>
+              {id === 'archive' ? '2022 archives only' : label}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label class="check-label">
+        <input type="checkbox" name="archives" value="1" />
+        Include 2022 archives
+      </label>
+      <button type="submit" class="button">
+        Filter
+      </button>
+      <button type="reset" class="en-action">
+        Clear filters
+      </button>
+    </form>
+    <p id="en-proposal-count" class="en-note" role="status"></p>
+  </>
+)}
 <PagedResults base={base} page={page} total={records.length} language="en">
-  <div class="en-columns">
+  <div
+    class="en-columns"
+    id={base === '/en/proposals/' ? 'en-proposal-results' : undefined}
+  >
     {visible.map(({ policy, author }) => (
       <EnglishPolicy item={policy} author={author} linkable />
     ))}
   </div>
 </PagedResults>
+
+<script>
+  import '../scripts/english-proposals';
+</script>

@@ -245,6 +245,7 @@ const documents = new Map(
           const translated = english
             ? englishDivergenceRecord(version)
             : undefined;
+          const recordHref = translated?.href ?? policy?.recordHref;
           const heading =
             translated?.title ??
             currentTitle?.title ??
@@ -278,11 +279,10 @@ const documents = new Map(
                 <h3>
                   <a
                     href={
-                      translated?.href ??
-                      `${measurePath}#version-${version.number}`
+                      recordHref ?? `${measurePath}#version-${version.number}`
                     }
                     lang={titleLang}
-                    hreflang={english && !translated?.href ? 'fr' : undefined}
+                    hreflang={english && !recordHref ? 'fr' : undefined}
                   >
                     {heading}
                   </a>

@@ -1,0 +1,112 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import GraphicWorkbench from '../../../../components/GraphicWorkbench.astro';
+import { englishDate } from '../../../../lib/english';
+import { englishPollScenario } from '../../../../lib/english-poll-labels';
+import {
+  englishPollText,
+  englishPollObservation,
+  englishPollRecordPath,
+} from '../../../../lib/english-polls';
+import {
+  englishPollChartPath,
+  englishPollEmbeds,
+  englishPollGraphic,
+} from '../../../../lib/english-poll-embeds';
+import { publicationCode } from '../../../../lib/chart-publication';
+import { studioDataPath } from '../../../../lib/studio';
+
+export function getStaticPaths() {
+  return englishPollEmbeds.flatMap(({ id, waves, latest }) =>
+    waves.map((wave) => ({
+      params: { enquete: wave.id },
+      props: { wave, id, latest },
+    })),
+  );
+}
+const { wave, id, latest } = Astro.props;
+const observation = englishPollObservation(wave.id);
+const evidence = observation.series[0].evidence;
+const question = englishPollText(evidence).question;
+const live = englishPollGraphic(latest.id);
+const snapshot = englishPollGraphic(wave.id);
+const livePath = englishPollChartPath('series', id);
+const snapshotPath = englishPollChartPath('waves', wave.id);
+const livePage = '/en/polls/#' + id;
+const liveAlt =
+  'Voting intentions · ' + wave.institute + ' · ' + englishPollScenario(wave);
+const modes = [
+  {
+    id: 'actualisee',
+    title: 'Live chart',
+    description:
+      'Shows the latest published observation in this series, from the same pollster, round and comparable scenario.',
+    preview: livePath,
+    width: live.width,
+    height: live.height,
+    alt: live.alt,
+    code: publicationCode(
+      live,
+      livePath,
+      livePage,
+      liveAlt,
+      false,
+      { href: '/data/enquetes.json', label: 'Poll register (JSON)' },
+      'en',
+    ),
+  },
+  {
+    id: 'figee',
+    title: 'Fixed edition',
+    description:
+      'Keeps this observation and its references. The HTML code includes the image, so it remains usable offline.',
+    preview: snapshotPath,
+    width: snapshot.width,
+    height: snapshot.height,
+    alt: snapshot.alt,
+    code: publicationCode(
+      snapshot,
+      livePath,
+      livePage,
+      liveAlt,
+      true,
+      {
+        href: studioDataPath({ id: 'sondages-' + wave.id }),
+        label: 'Observation data (JSON)',
+      },
+      'en',
+    ),
+    download: {
+      href: snapshotPath,
+      filename: 'polradar-' + wave.id + '-en.svg',
+    },
+  },
+];
+---
+
+<Base
+  language="en"
+  alternatePath={'/sondages/integrer/' + wave.id + '/'}
+  title={'Embed the ' + wave.institute + ' poll'}
+  description={englishPollScenario(wave)}
+  noindex
+  publicationTool
+>
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href={englishPollRecordPath(wave.id)}>← Open the survey record</a>
+  </nav>
+  <header class="page-title">
+    <h1>
+      {wave.institute} · {englishDate(wave.published ?? wave.fieldworkEnd)}
+    </h1>
+    <p>{englishPollScenario(wave)}</p>
+    {question && <p lang={question.language}>{question.text}</p>}
+  </header>
+  <GraphicWorkbench
+    language="en"
+    {modes}
+    expanded
+    selected={latest.id === wave.id ? 0 : 1}
+    intro="Copy the HTML into your article. The chart works without scripts or tracking."
+  />
+</Base>

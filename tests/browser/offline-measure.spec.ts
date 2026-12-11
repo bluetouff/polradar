@@ -6,6 +6,45 @@ const reader = '/hors-ligne/v1/';
 const marker = 'meta[name="polradar-copy-revision"]';
 const key = 'polradar-fiche-hors-ligne-v1';
 
+test('English offline reading keeps the selected edition and leaves the French copy available', async ({
+  context,
+  page,
+  request,
+}) => {
+  const record = '/en/records/attal-csg-salaires/';
+  const build = await (await request.get('/build.json')).json();
+  await page.goto(first);
+  await page.getByRole('button', { name: 'Garder hors ligne' }).click();
+  await expect(
+    page.getByText('Fiche disponible hors connexion.'),
+  ).toBeVisible();
+  await page.goto(record);
+  const title = await page.locator('h1').innerText();
+  await page.getByRole('button', { name: 'Keep offline' }).click();
+  await expect(page.getByText('Record available offline.')).toBeVisible();
+  await context.setOffline(true);
+  const response = await page.goto('/en/offline/');
+  expect(response?.fromServiceWorker()).toBe(true);
+  await expect(page.getByRole('heading', { name: title })).toBeVisible();
+  await expect(
+    page.getByText(build.sourceCommit, { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('link', { name: 'Open the online record ↗' }),
+  ).toHaveAttribute('href', record);
+  await page
+    .getByRole('button', { name: 'Clear the offline copy and cache' })
+    .click();
+  await expect(page.getByText('Offline copy and cache cleared.')).toBeFocused();
+  expect(
+    await page.evaluate((name) => localStorage.getItem(name + '-en'), key),
+  ).toBeNull();
+  expect(
+    await page.evaluate((name) => localStorage.getItem(name), key),
+  ).not.toBeNull();
+  expect((await page.goto(reader))?.fromServiceWorker()).toBe(true);
+});
+
 test('une fiche choisie reste lisible après réouverture hors connexion et peut être effacée', async ({
   context,
   page,

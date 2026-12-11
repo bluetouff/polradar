@@ -4,6 +4,10 @@ import Icon from '../../components/Icon.astro';
 import '../../styles/radar.css';
 import EnglishPollTable from '../../components/EnglishPollTable.astro';
 import EnglishPollSources from '../../components/EnglishPollSources.astro';
+import RadarSeries from '../../components/RadarSeries.astro';
+import RadarChronology from '../../components/RadarChronology.astro';
+import RadarMediaTimeline from '../../components/RadarMediaTimeline.astro';
+import EnglishRadarContext from '../../components/EnglishRadarContext.astro';
 import { englishDate } from '../../lib/english';
 import { pollCommissioner } from '../../lib/poll-commissioner';
 import {
@@ -24,6 +28,18 @@ const exclusions: Record<string, string> = {
 };
 const excluded = Object.entries(radarCore.coverage.exclusions);
 const paths = [
+  {
+    href: '#series',
+    icon: 'people',
+    label: 'Candidate polling trends',
+    detail: 'Compare readings from the same scenario',
+  },
+  {
+    href: '#chronologie',
+    icon: 'clock',
+    label: 'Poll and campaign dates',
+    detail: 'Compare fieldwork, publication and events',
+  },
   {
     href: '#first-round',
     icon: 'exchange',
@@ -156,6 +172,17 @@ const paths = [
     </section>
   </div>
 
+  <RadarSeries language="en" />
+  <RadarChronology language="en" />
+  <section class="radar-section" aria-labelledby="radar-airtime">
+    <h2 id="radar-airtime">Media airtime</h2>
+    <p>
+      <a href="/en/media-airtime/">Read the Arcom records and method</a>
+    </p>
+    <RadarMediaTimeline language="en" />
+  </section>
+
+  <EnglishRadarContext />
   <section class="en-panel en-stack radar-method" id="method">
     <h2>Method and data reuse</h2>
     <p>
@@ -238,8 +265,8 @@ const paths = [
       <a class="en-action" href="/en/mcp/documentation/#radar">
         MCP
       </a>
-      <a class="en-action" href="/radar/rss.xml" hreflang="fr">
-        Edition feed (French)
+      <a class="en-action" href="/en/radar/rss.xml">
+        Edition feed
       </a>
     </nav>
     <p class="radar-citation">

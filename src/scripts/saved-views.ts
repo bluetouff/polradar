@@ -43,18 +43,18 @@ export function savedParameters(
       language === 'en' ? 300 : 200,
     );
     if (query) parameters.set('q', query);
-    if (language === 'en') {
-      if (!query) return '';
-      if (input.get('mode') === 'recherche')
-        parameters.set('mode', 'recherche');
-      return parameters.toString();
-    }
     for (const name of ['candidate', 'theme', 'type']) {
       const value = input.get(name) ?? '';
       if (slug(value)) parameters.set(name, value);
     }
     const year = input.get('year') ?? '';
     if (/^\d{4}$/.test(year)) parameters.set('year', year);
+    if (
+      language === 'en' &&
+      (parameters.size || input.get('archives') === '1') &&
+      input.get('mode') === 'recherche'
+    )
+      parameters.set('mode', 'recherche');
   } else {
     const candidates = (input.get('c') ?? '').split(',');
     if (
@@ -180,6 +180,7 @@ export function savedViewLink(view: SavedView) {
     return view.kind === 'search'
       ? englishQuestionPath(selection.get('q') ?? '', {
           search: selection.get('mode') === 'recherche',
+          filters: selection,
         })
       : comparisonPath(selection, '/en/compare/');
   }

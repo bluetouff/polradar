@@ -71,6 +71,9 @@ import '../../../styles/english-evidence.css';
                 <time datetime={state.date.value}>{state.date.formatted}</time>
               </span>
             </p>
+            <p class="en-note" lang={state.editionCopy.lang}>
+              {state.editionCopy.text}
+            </p>
             <p lang={state.language}>{state.statement}</p>
             <details>
               <summary>Original source</summary>

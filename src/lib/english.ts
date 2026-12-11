@@ -4,11 +4,14 @@ import candidateDetails from '../data/english-candidate-details.json';
 import policyTranslations from '../data/english-policy-translations.json';
 import detailTranslations from '../data/english-policy-details.json';
 import versionTranslations from '../data/english-policy-versions.json';
+import { matchesComparisonTheme } from './compare-selection';
+import { isCoalitionProjectMeasure } from './coalition-project';
 import {
   candidates,
   measures,
   sources,
   themes,
+  versions,
   type Candidate,
   type Measure,
   type MeasureVersion,
@@ -243,7 +246,11 @@ export function englishPolicyVersion(
   version: MeasureVersion,
 ) {
   const { snapshot, number } = version;
-  if (number === measure.revision) return englishPolicy(measure);
+  const current = englishPolicy(measure);
+  if (number === measure.revision) return current;
+
+  const recordHref =
+    current.recordHref && current.recordHref + '#' + version.id;
 
   const copy = earlierPolicies.get(version.id);
   if (copy?.[0] === policyFingerprint({ ...snapshot, revision: number })) {
@@ -253,28 +260,28 @@ export function englishPolicyVersion(
       summary: copy[2],
       lang: 'en',
       machineTranslated: false,
+      recordHref,
       detailHref: undefined,
     };
   }
 
   // Metadata may change while the cited wording remains identical.
-  const current =
+  const sameText =
     snapshot.title === measure.title &&
-    snapshot.description === measure.description
-      ? englishPolicy(measure)
-      : undefined;
+    snapshot.description === measure.description;
   return {
     versionId: version.id,
-    title: current?.title ?? snapshot.title,
-    summary: current?.summary ?? snapshot.description,
-    lang: current?.lang ?? 'fr',
-    machineTranslated: current?.machineTranslated ?? false,
+    title: sameText ? current.title : snapshot.title,
+    summary: sameText ? current.summary : snapshot.description,
+    lang: sameText ? current.lang : 'fr',
+    machineTranslated: sameText && current.machineTranslated,
+    recordHref: sameText ? recordHref : undefined,
     detailHref: undefined,
   };
 }
 
 export function englishPolicyPresentations() {
-  return measures.flatMap((measure) => {
+  const current = measures.flatMap((measure) => {
     const { lang, machineTranslated, title, summary, versionId, recordHref } =
       englishPolicy(measure);
     if (lang === 'fr') return [];
@@ -295,6 +302,24 @@ export function englishPolicyPresentations() {
       },
     ];
   });
+  const byId = new Map(measures.map((measure) => [measure.id, measure]));
+  const earlier = versions.flatMap((version) => {
+    const measure = byId.get(version.measureId);
+    if (!measure || version.number >= measure.revision) return [];
+    const copy = englishPolicyVersion(measure, version);
+    if (copy.lang !== 'en' || copy.machineTranslated) return [];
+    // Older service binaries accept exact-version translations without a dossier URL.
+    return [
+      {
+        id: measure.id,
+        versionId: version.id,
+        title: copy.title,
+        summary: copy.summary,
+        review: 'editorial',
+      },
+    ];
+  });
+  return [...current, ...earlier];
 }
 
 export type EnglishPolicy = ReturnType<typeof englishPolicy>;
@@ -349,6 +374,16 @@ export function englishPolicySelection(candidate: string, topic: string) {
 
 export function englishPolicyList(candidate: string, topic: string) {
   return policiesFor(candidate, topic).map(englishPolicy);
+}
+
+export function englishComparisonRecords(candidate: string, topic: string) {
+  return (currentMeasures.get(candidate) ?? [])
+    .filter(
+      (measure) =>
+        matchesComparisonTheme(measure, topic) &&
+        !isCoalitionProjectMeasure(measure),
+    )
+    .sort(preferredOrder);
 }
 
 export const comparisonDefaults = {

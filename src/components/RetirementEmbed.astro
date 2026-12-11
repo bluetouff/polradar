@@ -5,6 +5,8 @@ import { retirementUrl } from '../lib/retirement-comparison.mjs';
 import { englishDate } from '../lib/english';
 import { retirementBirthLabel } from '../lib/english-retirement-comparison';
 import GraphicWorkbench from './GraphicWorkbench.astro';
+import EnglishStudioEmbed from './EnglishStudioEmbed.astro';
+import { studioItems } from '../lib/studio';
 import { studioCreditHeight } from '../lib/studio-rights';
 import {
   archivedRetirement,
@@ -21,6 +23,9 @@ const { cohort, language = 'fr' } = Astro.props;
 const en = language === 'en';
 const t = (fr: string, english: string) => (en ? english : fr);
 const label = en ? retirementBirthLabel(cohort.id) : cohort.label;
+const translatedChart = en
+  ? studioItems.find(({ id }) => id === 'retraites-' + cohort.id)
+  : undefined;
 const archive = archivedRetirement(cohort.id);
 const actualisee = retirementCard(comparison, cohort, dataset);
 const page = new URL(retirementUrl(cohort.id), meta.site).href;
@@ -55,42 +60,46 @@ const modes = [
 ];
 ---
 
-<GraphicWorkbench
-  {language}
-  intro={t(
-    `Une image avec sa source, sans script ni traceur. Génération sélectionnée · ${label}.`,
-    `A chart with its sources for the birth cohort ${label}. The embed uses an image and source links.`,
-  )}
-  modes={modes.map((mode, index) => ({
-    ...mode,
-    width: 480,
-    preview: index === 0 ? live : archive.image,
-    alt:
-      t(
-        'Aperçu du graphique pour la génération ',
-        'Chart preview for births in ',
-      ) + label,
-    code: retirementSnippet({
-      image: mode.image,
-      page,
-      cohort: cohort.label,
-      frozen: index === 1,
-      date: archive.date,
-      sources,
-      summary: archive.summary,
-      height: mode.height,
-    }),
-    download:
-      index === 1
-        ? {
-            href: archive.image,
-            filename:
-              'polradar-retraites-' +
-              cohort.id +
-              '-' +
-              archive.editionOn +
-              '.svg',
-          }
-        : undefined,
-  }))}
-/>
+{translatedChart ? (
+  <EnglishStudioEmbed item={translatedChart} />
+) : (
+  <GraphicWorkbench
+    {language}
+    intro={t(
+      `Une image avec sa source, sans script ni traceur. Génération sélectionnée · ${label}.`,
+      `A chart with its sources for the birth cohort ${label}. The embed uses an image and source links.`,
+    )}
+    modes={modes.map((mode, index) => ({
+      ...mode,
+      width: 480,
+      preview: index === 0 ? live : archive.image,
+      alt:
+        t(
+          'Aperçu du graphique pour la génération ',
+          'Chart preview for births in ',
+        ) + label,
+      code: retirementSnippet({
+        image: mode.image,
+        page,
+        cohort: cohort.label,
+        frozen: index === 1,
+        date: archive.date,
+        sources,
+        summary: archive.summary,
+        height: mode.height,
+      }),
+      download:
+        index === 1
+          ? {
+              href: archive.image,
+              filename:
+                'polradar-retraites-' +
+                cohort.id +
+                '-' +
+                archive.editionOn +
+                '.svg',
+            }
+          : undefined,
+    }))}
+  />
+)}

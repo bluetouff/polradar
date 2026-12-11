@@ -1,12 +1,16 @@
 /* Ce worker ne sert que les ressources versionnées du lecteur. */
 // La construction remplace cette valeur par l’empreinte commune du lecteur.
 const cacheName = 'polradar-lecteur-v2';
-const readerCache = /^polradar-lecteur-v[1-9][0-9]*(?:-[a-f0-9]{64})?$/;
+const workerEnglish = self.location.pathname.startsWith('/en/offline/');
+const root = workerEnglish ? '/en/offline/' : '/hors-ligne/';
+const readerCache = workerEnglish
+  ? /^polradar-lecteur-en-v[1-9][0-9]*(?:-[a-f0-9]{64})?$/
+  : /^polradar-lecteur-v[1-9][0-9]*(?:-[a-f0-9]{64})?$/;
 const budget = 64 * 1024;
 const assets = new Map([
-  ['/hors-ligne/v1/', ['text/html']],
-  ['/hors-ligne/lecteur-v1.js', ['text/javascript', 'application/javascript']],
-  ['/hors-ligne/lecteur-v1.css', ['text/css']],
+  [workerEnglish ? root : root + 'v1/', ['text/html']],
+  [root + 'lecteur-v1.js', ['text/javascript', 'application/javascript']],
+  [root + 'lecteur-v1.css', ['text/css']],
 ]);
 
 async function installReader() {

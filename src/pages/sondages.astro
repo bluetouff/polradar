@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import PollChart from '../components/PollChart.astro';
+import PollExplorer from '../components/PollExplorer.astro';
 import PollMethod from '../components/PollMethod.astro';
 import '../styles/polls.css';
 import PollPublicationDocuments from '../components/PollPublicationDocuments.astro';
@@ -17,9 +17,6 @@ import {
   pollCoverage,
   pollNoticeLabel,
   pollReferenceDate,
-  pollColor,
-  pollScoreLabel,
-  rankedPollResults,
 } from '../lib/features.mjs';
 const catalog = pollEmbeds(polls);
 const legacy = legacyPollGraphics(polls, catalog);
@@ -27,10 +24,6 @@ const currentSeries = new Map(catalog.map(({ id, latest }) => [latest.id, id]));
 const groups = pollSeries(polls) as DocumentedPoll[][];
 const initial = groups.find((rows) => rows[0].round === 'premier')!;
 const latest = initial.at(-1)!;
-const initialHasHistory = initial.length > 1;
-const selected = rankedPollResults(latest)
-  .filter((result) => result.percentage !== null)
-  .map((row) => row.id);
 const coverage = pollCoverage(polls, groups);
 const { institutes } = coverage;
 const surveyed = [
@@ -119,174 +112,7 @@ const monthName = new Intl.DateTimeFormat('fr-FR', {
       <Icon name="arrow" />
     </a>
   </nav>
-  <details id="poll-options" class="reader-options">
-    <summary>Choisir un tour, un institut et un scénario</summary>
-    <form id="poll-filters" class="facet-filters">
-      <label>
-        Tour
-        <select id="poll-round">
-          <option value="premier">Premier tour</option>
-          <option value="second">Second tour</option>
-        </select>
-      </label>
-      <label>
-        Institut
-        <select id="poll-institute">
-          <option value="">Tous les instituts</option>
-          {institutes.map((name) => (
-            <option value={name}>{name}</option>
-          ))}
-        </select>
-      </label>
-      <label class="wide-field">
-        Scénario
-        <select id="poll-scenario" disabled>
-          <option value={initial[0].id}>
-            {initial[0].institute} · {initial[0].scenario}
-          </option>
-        </select>
-      </label>
-    </form>
-  </details>
-  <section
-    class="poll-workspace"
-    data-mode={initialHasHistory ? 'history' : 'snapshot'}
-  >
-    <section class="poll-breakdown" aria-labelledby="poll-results-heading">
-      <div class="register-heading">
-        <h2 id="poll-results-heading" tabindex="-1">
-          Intentions de vote
-        </h2>
-        <button type="button" class="button small" id="poll-export">
-          <Icon name="download" />
-          CSV
-        </button>
-        <button type="button" class="button small" id="poll-export-json">
-          JSON
-        </button>
-      </div>
-      <p id="poll-bar-date" class="poll-context">
-        {latest.institute} · {latest.scenario}
-        <br />
-        Du {formatDate(latest.fieldworkStart)} au{' '}
-        {formatDate(latest.fieldworkEnd)}
-      </p>
-      <div class="poll-reading-key">
-        <span>% des intentions exprimées</span>
-        <a
-          id="poll-quick-source"
-          href={
-            sourceById(latest.noticeSource).url + '#page=' + latest.noticePage
-          }
-        >
-          {pollNoticeLabel(latest)} ↗
-        </a>
-      </div>
-      <div id="poll-bars">
-        {rankedPollResults(latest).map((result) => (
-          <div class="poll-bar-row">
-            <span>{result.name}</span>
-            <strong>{pollScoreLabel(result)}</strong>
-            {result.percentage !== null && (
-              <svg
-                viewBox="0 0 300 8"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <rect
-                  class="poll-bar-track"
-                  width="300"
-                  height="6"
-                  y="1"
-                  rx="3"
-                />
-                <rect
-                  class={`poll-bar-fill series-${pollColor(result.id)}`}
-                  width={(result.percentage / 100) * 300}
-                  height="6"
-                  y="1"
-                  rx="3"
-                />
-              </svg>
-            )}
-          </div>
-        ))}
-      </div>
-      <p id="poll-no-intention" class="small muted">
-        {latest.noIntention === null
-          ? 'Part sans intention exprimée : non renseignée.'
-          : `Sans intention exprimée : ${latest.noIntention.toLocaleString('fr-FR')} % ${latest.noIntentionNote || '(donnée distincte des pourcentages de candidats).'}`}
-      </p>
-      <a
-        class="button small"
-        id="poll-embed-link"
-        hidden={latest.historicalImport}
-        href={
-          latest.historicalImport
-            ? undefined
-            : '/sondages/integrer/' + latest.id + '/'
-        }
-      >
-        <Icon name="source" /> Intégrer ce graphique
-      </a>
-    </section>
-    <div id="poll-trend" class="poll-trend" hidden={!initialHasHistory}>
-      <div class="register-heading">
-        <h2>Évolution à scénario identique</h2>
-        <span id="poll-wave-total" class="small muted">
-          {initial.length} observation{initial.length > 1 ? 's' : ''}
-        </span>
-      </div>
-      <div id="poll-plot">
-        {initialHasHistory && <PollChart rows={initial} selected={selected} />}
-      </div>
-      <p class="small muted">
-        Choisissez une date pour lire le classement. Cochez un nom pour isoler
-        sa courbe.
-      </p>
-      <div id="poll-legend" class="poll-legend">
-        {latest.results.map((result) => (
-          <label>
-            <input type="checkbox" value={result.id} />
-            <span class={`legend-color series-${pollColor(result.id)}`}></span>
-            <span>{result.name}</span>
-          </label>
-        ))}
-      </div>
-      <div class="poll-wave-picker">
-        <label for="poll-wave">
-          <Icon name="clock" />
-          Enquête du{' '}
-          <strong id="poll-selected-date">
-            {formatDate(latest.fieldworkEnd)}
-          </strong>
-        </label>
-        <input
-          id="poll-wave"
-          type="range"
-          min="0"
-          max={initial.length - 1}
-          value={initial.length - 1}
-          step="1"
-          disabled={!initialHasHistory}
-          aria-label="Choisir une vague de sondage"
-        />
-        <div>
-          <span id="poll-first-date">
-            {formatDate(initial[0].fieldworkEnd)}
-          </span>
-          <span id="poll-last-date">{formatDate(latest.fieldworkEnd)}</span>
-        </div>
-      </div>
-      <p class="chart-caption">
-        Les courbes relient uniquement des observations dont la question, la
-        base de répondants et le scénario sont comparables au sein du même
-        institut. L’axe horizontal correspond à la fin du terrain. Les marges
-        publiées figurent dans la méthode ci-dessous.
-      </p>
-    </div>
-  </section>
-  <p id="poll-status" class="results-meta" role="status" aria-live="polite"></p>
+  <PollExplorer {initial} {institutes} />
   <details class="reader-options">
     <summary>Combien d’enquêtes et de scénarios ?</summary>
     <p>

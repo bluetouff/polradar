@@ -266,7 +266,6 @@ const themeLabel = (theme: (typeof themes)[number]) =>
   </noscript>
   <details class="reader-options">
     <summary>{t('Tous les flux disponibles', 'All RSS feeds')}</summary>
-    {en && <p>The RSS feeds are in French.</p>}
     <PagedResults
       {language}
       id="follow-feed-pages"
@@ -277,13 +276,25 @@ const themeLabel = (theme: (typeof themes)[number]) =>
     >
       <div class="feed-list">
         {candidates.map((candidate) => (
-          <a data-follow-feed href={`/rss/candidats/${candidate.id}.xml`}>
+          <a
+            data-follow-feed
+            href={t(
+              `/rss/candidats/${candidate.id}.xml`,
+              `/en/rss/candidates/${candidate.id}.xml`,
+            )}
+          >
             <Icon name="rss" />
             {candidate.name}
           </a>
         ))}
         {themes.map((theme) => (
-          <a data-follow-feed href={`/rss/themes/${theme.id}.xml`}>
+          <a
+            data-follow-feed
+            href={t(
+              `/rss/themes/${theme.id}.xml`,
+              `/en/rss/topics/${theme.id}.xml`,
+            )}
+          >
             <Icon name="rss" />
             {themeLabel(theme)}
           </a>

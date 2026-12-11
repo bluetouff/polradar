@@ -5,7 +5,12 @@ interface Props {
   poll: EnglishPoll;
 }
 const { poll } = Astro.props;
-const scale = pollScale(poll.rows);
+const scale = poll.scale ?? pollScale(poll.rows);
+const comparison = poll.series.length === 2;
+const points = new Intl.NumberFormat('en-GB', {
+  maximumFractionDigits: 2,
+  signDisplay: 'exceptZero',
+});
 ---
 
 {poll.changes && (
@@ -27,17 +32,21 @@ const scale = pollScale(poll.rows);
 <table
   class:list={['en-poll-table', { 'en-two-series': poll.series.length === 2 }]}
 >
-  <caption>Voting intention · bars scaled from 0 to{scale}%</caption>
+  <caption>
+    Voting intention · scale 0–{scale}%
+    {comparison && ' · Change is B minus A in percentage points'}
+  </caption>
   <thead>
     <tr>
       <th scope="col">Candidate</th>
       {poll.series.map(({ label }) => (
         <th scope="col">{label}</th>
       ))}
+      {comparison && <th scope="col">Change</th>}
     </tr>
   </thead>
   <tbody>
-    {poll.rows.map(({ name, values }) => (
+    {poll.rows.map(({ name, values, delta }) => (
       <tr>
         <th scope="row">{name}</th>
         {values.map((reading, index) => (
@@ -55,6 +64,15 @@ const scale = pollScale(poll.rows);
             )}
           </td>
         ))}
+        {comparison && (
+          <td>
+            {delta == null ? (
+              <abbr title="Unavailable">—</abbr>
+            ) : (
+              points.format(delta) + ' pp'
+            )}
+          </td>
+        )}
       </tr>
     ))}
   </tbody>

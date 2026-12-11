@@ -59,15 +59,26 @@ export function salaryCents(input, language = 'fr') {
     : null;
 }
 export const payrolls = [200000, 300000, 400000].map(csgExample);
-export function salaryGraphic() {
+export function salaryGraphic(language = 'fr') {
+  const english = language === 'en';
+  const t = (fr, en) => (english ? en : fr);
+  const display = (amount) => euro(amount, language);
   const width = 600,
     height = 378;
-  const title = 'La CSG sur trois salaires bruts';
+  const title = t(
+    'La CSG sur trois salaires bruts',
+    'CSG on three gross salaries',
+  );
   const alt =
-    'CSG mensuelle sur un salaire ordinaire en 2026. ' +
+    t(
+      'CSG mensuelle sur un salaire ordinaire en 2026. ',
+      'Monthly CSG on standard employment income in 2026. ',
+    ) +
     payrolls
-      .map((p) => euro(p.gross) + ' bruts : ' + euro(p.total))
-      .join(' ; ') +
+      .map(
+        (p) => display(p.gross) + t(' bruts : ', ' gross: ') + display(p.total),
+      )
+      .join(t(' ; ', '; ')) +
     '.';
   const max = payrolls.at(-1).total;
   const rows = payrolls
@@ -79,7 +90,7 @@ export function salaryGraphic() {
         '<text x="28" y="' +
         y +
         '" fill="#183241" font-size="21">' +
-        euro(p.gross) +
+        display(p.gross) +
         '</text><rect x="171" y="' +
         (y - 15) +
         '" width="' +
@@ -91,7 +102,7 @@ export function salaryGraphic() {
         '" height="16" rx="2" fill="#21777f"/><text x="565" y="' +
         y +
         '" text-anchor="end" font-size="21" fill="#123943">' +
-        euro(p.total) +
+        display(p.total) +
         '</text>'
       );
     })
@@ -103,18 +114,42 @@ export function salaryGraphic() {
     escapeHtml(alt) +
     '</desc><rect width="600" height="378" rx="16" fill="#edf4f3"/><g font-family="system-ui,sans-serif"><text x="28" y="42" font-size="26" font-weight="600" fill="#123541">' +
     title +
-    '</text><g fill="#405968" font-size="15"><text x="28" y="78">Brut mensuel</text><text x="565" y="78" text-anchor="end">CSG prélevée</text></g>' +
+    '</text><g fill="#405968" font-size="15"><text x="28" y="78">' +
+    t('Brut mensuel', 'Gross monthly pay') +
+    '</text><text x="565" y="78" text-anchor="end">' +
+    t('CSG prélevée', 'CSG withheld') +
+    '</text></g>' +
     rows +
-    '<rect x="28" y="266" width="13" height="13" fill="#21777f"/><text x="48" y="278" font-size="15">Déductible du revenu imposable</text><rect x="350" y="266" width="13" height="13" fill="#b46538"/><text x="370" y="278" font-size="15">Non déductible</text><path d="M28 300H572" stroke="#b9cdcd"/><g fill="#354f5c" font-size="15"><text x="28" y="327">CSG de 9,2 % sur 98,25 % du brut. Hors CRDS et compléments.</text><text x="28" y="354">Source : Service Public · règles 2026 · Polradar, 23 novembre 2026.</text></g></g></svg>';
+    '<rect x="28" y="266" width="13" height="13" fill="#21777f"/><text x="48" y="278" font-size="15">' +
+    t('Déductible du revenu imposable', 'Deductible from taxable income') +
+    '</text><rect x="350" y="266" width="13" height="13" fill="#b46538"/><text x="370" y="278" font-size="15">' +
+    t('Non déductible', 'Non-deductible') +
+    '</text><path d="M28 300H572" stroke="#b9cdcd"/><g fill="#354f5c" font-size="15"><text x="28" y="327">' +
+    t(
+      'CSG de 9,2 % sur 98,25 % du brut. Hors CRDS et compléments.',
+      'CSG at 9.2% on 98.25% of gross pay. Excludes CRDS and extras.',
+    ) +
+    '</text><text x="28" y="354">' +
+    t(
+      'Source : Service Public · règles 2026 · Polradar, 23 novembre 2026.',
+      'Source: Service Public · 2026 rules · Polradar, 23 November 2026.',
+    ) +
+    '</text></g></g></svg>';
   return {
     svg,
     width,
     height,
     title,
     alt,
-    dateLabel: '23 novembre 2026',
+    dateLabel: t('23 novembre 2026', '23 November 2026'),
     sources: [
-      { label: 'Service Public · CSG sur les salaires', url: salaryLaw },
+      {
+        label: t(
+          'Service Public · CSG sur les salaires',
+          'Service Public · CSG on pay',
+        ),
+        url: salaryLaw,
+      },
     ],
     page: salaryPage,
   };

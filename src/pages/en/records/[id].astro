@@ -13,6 +13,7 @@ import {
   englishPolicy,
   englishPolicyDetail,
   englishPolicyPath,
+  englishPolicyVersion,
   englishSource,
   englishTopics,
 } from '../../../lib/english';
@@ -99,6 +100,7 @@ const requiresDetail =
 const versions = measureVersions(measure.id).map((version) => ({
   ...version,
   note: policyRevisionNote(version.summary, 'en'),
+  translation: englishPolicyVersion(measure, version),
 }));
 const previousVersions = versions.filter(
   ({ number }) => number !== measure.revision,
@@ -148,10 +150,10 @@ const edition = detail
     <header class="page-title en-heading">
       <p class="en-chips">
         <span class="en-chip">{policy.scope}</span>
-        <span>{author}</span>
+        <span data-offline-author>{author}</span>
       </p>
       <h1>{policy.title}</h1>
-      <p>{policy.summary}</p>
+      <p data-offline-description>{policy.summary}</p>
       {edition.lang === 'en' ? (
         <p class="en-note">{edition.text}</p>
       ) : (
@@ -241,15 +243,44 @@ const edition = detail
       {previousVersions.length > 0 && (
         <ul class="en-sources">
           {previousVersions.map((version) => (
-            <li>
-              <a href={frenchPath + '#version-' + version.number} hreflang="fr">
-                Version {version.number} (French)
-              </a>
-              {' · '}
-              <time datetime={version.observedOn}>
-                {englishDate(version.observedOn)}
-              </time>
+            <li
+              id={version.id}
+              data-historical-version={version.id}
+              class="en-stack"
+            >
+              <p class="en-note">
+                Version {version.number} · {englishVersionKinds[version.kind]} ·{' '}
+                <time datetime={version.observedOn}>
+                  {englishDate(version.observedOn)}
+                </time>
+              </p>
+              <h3 lang={version.translation.lang}>
+                {version.translation.title}
+              </h3>
+              <p lang={version.translation.lang}>
+                {version.translation.summary}
+              </p>
               <p lang={version.note.lang}>{version.note.text}</p>
+              <details>
+                <summary>Sources for version {version.number}</summary>
+                <ul class="en-sources">
+                  {version.snapshot.sourceRefs.map((ref) => (
+                    <li>
+                      <EnglishSource
+                        source={englishSource(ref.sourceId, ref)}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </details>
+              <p>
+                <a
+                  href={frenchPath + '#version-' + version.number}
+                  hreflang="fr"
+                >
+                  Version {version.number} (French)
+                </a>
+              </p>
             </li>
           ))}
         </ul>
@@ -266,7 +297,23 @@ const edition = detail
         </p>
       )}
     </section>
+    <div
+      data-offline-measure={measure.id}
+      data-fiche-version={measure.revision}
+      class="en-panel en-stack"
+      hidden
+    >
+      <button class="en-action" type="button">
+        Keep offline
+      </button>
+      <p class="en-note">Keep one English record on this device.</p>
+      <p class="en-note" role="status"></p>
+      <a href="/en/offline/" hidden>
+        Open the saved copy ↗
+      </a>
+    </div>
   </article>
+  <script is:inline type="module" src="/en/offline/lecteur-v1.js"></script>
 </Base>
 
 <style>

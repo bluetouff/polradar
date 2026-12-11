@@ -448,7 +448,7 @@ async function start() {
         .then(({ sourceCommit, policies }) => {
           if (sourceCommit !== app.dataset.revision)
             throw Error('Translation edition changed');
-          return new Map(policies.map((row) => [row.id, row]));
+          return new Map(policies.map((row) => [row.versionId, row]));
         })
         .catch(() => {
           englishRecords = undefined;
@@ -468,7 +468,7 @@ async function start() {
                 ? englishCard(
                     measure,
                     names.get(measure.candidate)!,
-                    translations?.get(measure.id),
+                    translations?.get(measure.id + '-v' + measure.revision),
                   )
                 : measureCard(measure, data, true),
             ),
@@ -502,8 +502,11 @@ async function start() {
                   )?.dataset.followName
                 : undefined) ??
               data.themes.find((row) => row.id === id)!.label);
-        const link = anchor(name, `/rss/${kind}/${id}.xml`);
-        link.hreflang = 'fr';
+        const englishKind = kind === 'candidats' ? 'candidates' : 'topics';
+        const link = anchor(
+          name,
+          t(`/rss/${kind}/${id}.xml`, `/en/rss/${englishKind}/${id}.xml`),
+        );
         link.prepend(icon('rss'));
         selectedFeeds.push(link);
       }

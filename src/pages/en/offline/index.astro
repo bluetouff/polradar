@@ -1,0 +1,53 @@
+---
+import { socialImageFor } from '../../../lib/social-images.mjs';
+const social = socialImageFor(Astro.url.pathname);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,follow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Offline record · Polradar</title>
+    <meta property="og:image" content={new URL(social.url, Astro.site)} />
+    <meta property="og:image:alt" content={social.alt} />
+    <meta name="twitter:image" content={new URL(social.url, Astro.site)} />
+    <meta name="twitter:image:alt" content={social.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/en/offline/lecteur-v1.css" />
+  </head>
+  <body>
+    <main data-offline-reader>
+      <a class="brand" href="/en/">
+        Polradar
+      </a>
+      <header>
+        <p data-network role="status">
+          Local copy
+        </p>
+        <h1>Offline record</h1>
+      </header>
+      <p data-empty role="status">
+        Open a policy record and select “Keep offline”.
+      </p>
+      <section data-record hidden aria-labelledby="offline-title">
+        <h2 id="offline-title"></h2>
+        <p data-author></p>
+        <p data-description></p>
+        <dl data-metadata></dl>
+        <h3>References</h3>
+        <ul data-sources></ul>
+        <a data-original>Open the online record ↗</a>
+      </section>
+      <div class="actions">
+        <button type="button" data-erase hidden>
+          Clear the offline copy and cache
+        </button>
+      </div>
+      <noscript>Offline reading uses this browser’s local storage.</noscript>
+    </main>
+    <script is:inline type="module" src="/en/offline/lecteur-v1.js"></script>
+  </body>
+</html>

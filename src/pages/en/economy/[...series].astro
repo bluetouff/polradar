@@ -3,6 +3,8 @@ import Base from '../../../layouts/Base.astro';
 import Icon from '../../../components/Icon.astro';
 import EconomyCurve from '../../../components/EconomyCurve.astro';
 import EconomyObservations from '../../../components/EconomyObservations.astro';
+import EnglishStudioEmbed from '../../../components/EnglishStudioEmbed.astro';
+import { studioItems } from '../../../lib/studio';
 import {
   englishEconomy,
   englishEconomyCollected,
@@ -32,6 +34,7 @@ const description =
   row?.description ??
   'France’s official Eurostat series on prices, employment, incomes, activity and public finances.';
 const periods = { M: 36, Q: 20, A: 12 } as const;
+const chart = row && studioItems.find(({ id }) => id === 'economie-' + row.id);
 ---
 
 <Base language="en" title={title} description={description}>
@@ -123,6 +126,7 @@ const periods = { M: 36, Q: 20, A: 12 } as const;
           observations={row.observations}
           language="en"
         />
+        {chart && <EnglishStudioEmbed item={chart} />}
       </>
     ) : (
       <>

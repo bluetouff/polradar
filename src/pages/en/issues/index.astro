@@ -54,6 +54,14 @@ import '../../../styles/questions.css';
         ))}
       </select>
     </label>
+    <label>
+      Coverage
+      <select name="coverage">
+        <option value="">All questions</option>
+        <option value="documented">With a documented answer</option>
+        <option value="missing">Without a documented answer</option>
+      </select>
+    </label>
     <button class="button" type="reset">
       Clear filters
     </button>
@@ -99,6 +107,8 @@ import '../../../styles/questions.css';
     const topic = form.querySelector<HTMLSelectElement>('[name="topic"]')!;
     const candidate =
       form.querySelector<HTMLSelectElement>('[name="candidate"]')!;
+    const coverage =
+      form.querySelector<HTMLSelectElement>('[name="coverage"]')!;
     const status = document.querySelector<HTMLElement>('[data-issue-results]')!;
     const normalize = (value: string) =>
       value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
@@ -113,7 +123,7 @@ import '../../../styles/questions.css';
       ].map((item) => ({
         item,
         title: normalize(item.querySelector('a > span')?.textContent ?? ''),
-        candidates: item.dataset.candidates?.split(' ') ?? [],
+        candidates: item.dataset.candidates?.split(' ').filter(Boolean) ?? [],
       })),
     }));
     const restore = listFilters(
@@ -122,21 +132,27 @@ import '../../../styles/questions.css';
         [query, 'q'],
         [topic, 'topic'],
         [candidate, 'candidate'],
+        [coverage, 'coverage'],
       ],
       () => {
         const terms = normalize(query.value).split(/\s+/u).filter(Boolean);
-        const expand = terms.length > 0 || Boolean(candidate.value);
+        const expand =
+          terms.length > 0 || Boolean(candidate.value || coverage.value);
         let total = 0;
         for (const { section, count, list, questions } of topics) {
           const matchesTopic =
             !topic.value || section.dataset.issueTopic === topic.value;
           let found = 0;
           for (const row of questions) {
+            const documented = candidate.value
+              ? row.candidates.includes(candidate.value)
+              : row.candidates.length > 0;
             row.item.hidden =
               !terms.every((term) => row.title.includes(term)) ||
-              Boolean(
-                candidate.value && !row.candidates.includes(candidate.value),
-              );
+              (coverage.value === 'missing'
+                ? documented
+                : Boolean(coverage.value === 'documented' || candidate.value) &&
+                  !documented);
             if (!row.item.hidden) found++;
           }
           section.hidden = !matchesTopic || found === 0;

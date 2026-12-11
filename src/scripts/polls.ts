@@ -1,4 +1,16 @@
-import { publicData, el, svg, number, date, download } from './ui';
+import {
+  publicData,
+  el,
+  svg,
+  number as frenchNumber,
+  date as frenchDate,
+  download,
+} from './ui';
+import { english, t } from './browser-copy';
+import {
+  englishPollScenario,
+  englishPollScore,
+} from '../lib/english-poll-labels';
 import {
   pollSeries,
   pollColor,
@@ -22,8 +34,21 @@ const round = document.querySelector<HTMLSelectElement>('#poll-round')!,
   method = document.querySelector<HTMLElement>('#poll-method')!,
   embedLink = document.querySelector<HTMLAnchorElement>('#poll-embed-link')!,
   status = document.querySelector<HTMLElement>('#poll-status')!;
+const locale = t('fr-FR', 'en-GB');
+const number = english
+  ? (value: number) => value.toLocaleString(locale)
+  : frenchNumber;
+const dateFormatter = new Intl.DateTimeFormat(locale, {
+  dateStyle: 'long',
+  timeZone: 'Europe/Paris',
+});
+const date = english
+  ? (value: string) => dateFormatter.format(new Date(value + 'T12:00:00Z'))
+  : frenchDate;
+const label = (poll: DocumentedPoll) =>
+  english ? englishPollScenario(poll) : poll.scenario;
 const shortDate = (value: string) =>
-  new Intl.DateTimeFormat('fr-FR', {
+  new Intl.DateTimeFormat(locale, {
     day: 'numeric',
     month: 'short',
     year: 'numeric',
@@ -49,7 +74,8 @@ async function start() {
       ...available.map((group) => {
         const option = el(
           'option',
-          `${group[0].institute} · ${group[0].scenario}`,
+          `${group[0].institute} · ${label(group[0])}` +
+            (english ? ' · ' + shortDate(group[0].fieldworkEnd) : ''),
         );
         option.value = group[0].id;
         return option;
@@ -104,14 +130,16 @@ async function start() {
         class: 'poll-chart',
         viewBox: `0 0 ${geometry.width} 320`,
         role: 'group',
-        'aria-label':
+        'aria-label': t(
           'Intentions de vote dans le scénario sélectionné, par date de fin de terrain',
+          'Voting intentions in the selected scenario by fieldwork end date',
+        ),
       });
     chart.append(
       svg(
         'text',
         { x: String(geometry.left), y: '24', class: 'chart-unit' },
-        '% des intentions exprimées',
+        t('% des intentions exprimées', '% of expressed voting intentions'),
       ),
     );
     for (const tick of geometry.ticks) {
@@ -167,7 +195,10 @@ async function start() {
       chart.append(group);
     }
     for (const wave of geometry.waves) {
-      const label = `Afficher les résultats du ${date(wave.date)}`;
+      const label = t(
+        `Afficher les résultats du ${date(wave.date)}`,
+        `Show results for ${date(wave.date)}`,
+      );
       const marker = svg('g', {
         class: `plot-wave${wave.index === index ? ' selected' : ''}`,
         'data-index': String(wave.index),
@@ -229,13 +260,18 @@ async function start() {
         'poll-no-intention',
       ])
         document.getElementById(id)!.textContent = '';
-      status.textContent = 'Aucun scénario correspondant.';
+      status.textContent = t(
+        'Aucun scénario correspondant.',
+        'No scenarios match this selection.',
+      );
       return;
     }
     const poll = rows[index];
     embedLink.hidden = Boolean(poll.historicalImport);
     if (poll.historicalImport) embedLink.removeAttribute('href');
-    else embedLink.href = `/sondages/integrer/${poll.id}/`;
+    else
+      embedLink.href =
+        t('/sondages/integrer/', '/en/polls/embed/') + poll.id + '/';
     document.querySelector('#poll-wave-total')!.textContent =
       `${rows.length} observation${rows.length > 1 ? 's' : ''}`;
     document.querySelector('#poll-selected-date')!.textContent = date(
@@ -244,9 +280,12 @@ async function start() {
     document
       .querySelector('#poll-bar-date')!
       .replaceChildren(
-        `${poll.institute} · ${poll.scenario}`,
+        `${poll.institute} · ${label(poll)}`,
         el('br'),
-        `Du ${date(poll.fieldworkStart)} au ${date(poll.fieldworkEnd)}`,
+        t(
+          `Du ${date(poll.fieldworkStart)} au ${date(poll.fieldworkEnd)}`,
+          `${date(poll.fieldworkStart)} to ${date(poll.fieldworkEnd)}`,
+        ),
       );
     document.querySelector('#poll-first-date')!.textContent = date(
       rows[0].fieldworkEnd,
@@ -257,7 +296,13 @@ async function start() {
     range.setAttribute('aria-valuetext', date(poll.fieldworkEnd));
     for (const result of rankedPollResults(poll)) {
       const row = el('div', undefined, 'poll-bar-row');
-      row.append(el('span', result.name), el('strong', pollScoreLabel(result)));
+      row.append(
+        el('span', result.name),
+        el(
+          'strong',
+          english ? englishPollScore(result) : pollScoreLabel(result),
+        ),
+      );
       bars.append(row);
       if (result.percentage === null) continue;
       const bar = svg('svg', {
@@ -285,12 +330,23 @@ async function start() {
     }
     document.querySelector('#poll-no-intention')!.textContent =
       poll.noIntention === null
-        ? 'Part sans intention exprimée : non renseignée.'
-        : `Sans intention exprimée : ${number(poll.noIntention)} % ${poll.noIntentionNote || '(donnée distincte des pourcentages de candidats).'}`;
+        ? t(
+            'Part sans intention exprimée : non renseignée.',
+            'Share without an expressed voting intention: not reported.',
+          )
+        : t(
+            `Sans intention exprimée : ${number(poll.noIntention)} % ${poll.noIntentionNote || '(donnée distincte des pourcentages de candidats).'}`,
+            `Without an expressed voting intention: ${number(poll.noIntention)}%. See the survey source for the respondent base.`,
+          );
     quickSource.href = renderPollMethod(method, poll, data.sources);
-    quickSource.textContent = pollNoticeLabel(poll) + ' ↗';
-    status.textContent = `${poll.institute} · ${poll.scenario} · ${date(poll.fieldworkEnd)}`;
-    history.replaceState(null, '', `/sondages/#enquete=${poll.id}`);
+    quickSource.textContent =
+      t(pollNoticeLabel(poll), 'Official source') + ' ↗';
+    status.textContent = `${poll.institute} · ${label(poll)} · ${date(poll.fieldworkEnd)}`;
+    history.replaceState(
+      null,
+      '',
+      t('/sondages/', '/en/polls/') + '#enquete=' + poll.id,
+    );
   }
   document
     .querySelector('#poll-filters')!
@@ -310,34 +366,63 @@ async function start() {
       status: 'inconnue' as const,
     };
     const csv = [
-      [
-        'Institut',
-        'Tour',
-        'Scénario',
-        'Terrain début',
-        'Terrain fin',
-        'Publication',
-        'Candidat',
-        'Pourcentage exprimé',
-        'Source des résultats',
-        'Borne supérieure exclusive (%)',
-        'Enquête',
-        'Question originale',
-        'Base',
-        'Source de la question',
-        'Vérification du libellé',
-        'Statut documentaire',
-        'Première diffusion vérifiée',
-        'Média de première diffusion',
-        'Date de première diffusion',
-        'Heure locale indiquée',
-        'Source de la première diffusion',
-        'Documents retrouvés (type, éditeur, date, heure de Paris, URL)',
-      ],
+      english
+        ? [
+            'Pollster',
+            'Round',
+            'Scenario',
+            'Fieldwork start',
+            'Fieldwork end',
+            'Publication date',
+            'Candidate',
+            'Expressed voting intention (%)',
+            'Results source',
+            'Exclusive upper bound (%)',
+            'Survey',
+            'Original question',
+            'Respondent base',
+            'Question source',
+            'Question checked',
+            'Documentary status',
+            'First publication verified',
+            'First outlet',
+            'First publication date',
+            'Local time stated',
+            'First publication source',
+            'Documented publications (type, publisher, date, Paris time, URL)',
+          ]
+        : [
+            'Institut',
+            'Tour',
+            'Scénario',
+            'Terrain début',
+            'Terrain fin',
+            'Publication',
+            'Candidat',
+            'Pourcentage exprimé',
+            'Source des résultats',
+            'Borne supérieure exclusive (%)',
+            'Enquête',
+            'Question originale',
+            'Base',
+            'Source de la question',
+            'Vérification du libellé',
+            'Statut documentaire',
+            'Première diffusion vérifiée',
+            'Média de première diffusion',
+            'Date de première diffusion',
+            'Heure locale indiquée',
+            'Source de la première diffusion',
+            'Documents retrouvés (type, éditeur, date, heure de Paris, URL)',
+          ],
       ...poll.results.map((result) => [
         poll.institute,
-        poll.round,
-        poll.scenario,
+        english
+          ? poll.round === 'premier'
+            ? 'First round'
+            : 'Run-off'
+          : poll.round,
+        label(poll),
         poll.fieldworkStart,
         poll.fieldworkEnd,
         poll.published ?? '',
@@ -358,18 +443,18 @@ async function start() {
                 '#page=' +
                 question.page,
               question.checked,
-              'vérifiée',
+              t('vérifiée', 'Verified'),
             ]
-          : ['', '', '', '', 'à relire']),
+          : ['', '', '', '', t('à relire', 'Unverified')]),
         ...(publication.status === 'verifiee'
           ? [
-              'Oui',
+              t('Oui', 'Yes'),
               publication.media,
               publication.date,
               publication.localTime ?? '',
               publication.sourceUrl,
             ]
-          : ['Non établie', '', '', '', '']),
+          : [t('Non établie', 'Unverified'), '', '', '', '']),
         (poll.publicationDocuments ?? [])
           .map((doc) =>
             [doc.label, doc.publisher, doc.date, doc.localTime, doc.url]
@@ -379,7 +464,7 @@ async function start() {
           .join(' | '),
       ]),
     ]
-      .map((row) => row.map(csvValue).join(';'))
+      .map((row) => row.map(csvValue).join(t(';', ',')))
       .join('\r\n');
     download(
       '\uFEFF' + csv,
@@ -435,6 +520,8 @@ async function start() {
   }).observe(plot);
 }
 start().catch(() => {
-  status.textContent =
-    'Les contrôles interactifs n’ont pas pu être chargés. Le graphique initial et les notices restent consultables.';
+  status.textContent = t(
+    'Les contrôles interactifs n’ont pas pu être chargés. Le graphique initial et les notices restent consultables.',
+    'The interactive controls could not be loaded. The initial chart and official records are still available.',
+  );
 });

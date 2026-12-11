@@ -6,8 +6,9 @@ import {
   comparisonSurveys,
   evidenceFor,
   featuredPair,
+  pairs,
 } from './radar/data';
-import { orderedPairRows } from './radar/graphics.mjs';
+import { comparisonScale, orderedPairRows } from './radar/graphics.mjs';
 
 export type Evidence = ReturnType<typeof evidenceFor>;
 type Pair = NonNullable<typeof featuredPair>;
@@ -16,17 +17,23 @@ export type PollValue = {
   below: number | null;
   tested: boolean;
 };
-export type PollRow = { name: string; values: PollValue[] };
+export type PollRow = {
+  name: string;
+  values: PollValue[];
+  delta?: number | null;
+};
 export type EnglishPoll = {
   id: string;
   title: string;
   series: { label: string; evidence: Evidence }[];
   rows: PollRow[];
+  scale?: number;
   changes?: { added: string[]; removed: string[] };
 };
 
 const polls = new Map(documentedPolls.map((poll) => [poll.id, poll]));
 const decimal = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 2 });
+const sharedScale = comparisonScale(pairs);
 const populations: Record<string, string> = pollText.populations;
 const methods: Record<string, string> = pollText.methods;
 const questions: Record<string, string> = pollText.questions;
@@ -108,6 +115,7 @@ export function englishPollComparison(
     id: pair.id,
     surveyId: pair.surveyId,
     title: 'First-round scenarios',
+    scale: sharedScale,
     changes: { added: pair.added, removed: pair.removed },
     series: [
       { label: 'Scenario A', evidence: evidenceFor(pair.aId) },
@@ -115,6 +123,7 @@ export function englishPollComparison(
     ],
     rows: orderedPairRows(pair.results).map((row) => ({
       name: row.name,
+      delta: row.delta,
       values: [
         {
           value: row.a,

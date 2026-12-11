@@ -4,12 +4,20 @@ import PollPublicationDocuments from './PollPublicationDocuments.astro';
 import { type DocumentedPoll, formatDate, sourceById } from '../lib/data';
 import { pollNoticeLabel } from '../lib/features.mjs';
 import { pollMethodFacts, pollUncertainty } from '../lib/poll-method';
+import { englishDate } from '../lib/english';
+import { englishPollCopy } from '../lib/english-poll-labels';
 
 interface Props {
   poll: DocumentedPoll;
+  language?: 'en' | 'fr';
 }
-const { poll } = Astro.props;
+const { poll, language = 'fr' } = Astro.props;
+const english = language === 'en';
+const t = (fr: string, en: string) => (english ? en : fr);
+const date = english ? englishDate : formatDate;
 const question = poll.question?.status === 'verifiee' ? poll.question : null;
+const wording =
+  question && english && englishPollCopy(question.wording, 'questions');
 const documents = poll.publicationDocuments;
 ---
 
@@ -22,7 +30,9 @@ const documents = poll.publicationDocuments;
     <span class="poll-file-icon" aria-hidden="true">
       <Icon name="source" />
     </span>
-    <h2 id="poll-method-title">Enquête et méthode</h2>
+    <h2 id="poll-method-title">
+      {t('Enquête et méthode', 'Survey and method')}
+    </h2>
     <a
       class="poll-file-notice"
       data-poll-notice
@@ -31,17 +41,21 @@ const documents = poll.publicationDocuments;
       rel="noopener noreferrer"
     >
       <span>
-        {pollNoticeLabel(poll)}, page {poll.noticePage} ↗
+        {t(pollNoticeLabel(poll), 'Official source')}, page {poll.noticePage} ↗
       </span>
     </a>
   </header>
   <div class="poll-file-body">
     <div class="poll-file-main">
       <div class="poll-file-question">
-        <h3>Question posée</h3>
+        <h3>{t('Question posée', 'Survey question')}</h3>
         <div data-poll-question hidden={!question}>
-          <blockquote>{question?.wording}</blockquote>
-          <p data-poll-base>{question?.base}</p>
+          <blockquote lang={wording ? wording.language : 'fr'}>
+            {wording ? wording.text : question?.wording}
+          </blockquote>
+          <p lang="fr" data-poll-base>
+            {question?.base}
+          </p>
           <p class="poll-file-reference">
             <a
               data-poll-question-link
@@ -54,24 +68,31 @@ const documents = poll.publicationDocuments;
               {question && `Questionnaire, p. ${question.page}`}
             </a>
             <span data-poll-checked>
-              {question && `Vérifié le ${formatDate(question.checked)}.`}
+              {question &&
+                t(
+                  `Vérifié le ${date(question.checked)}.`,
+                  `Verified on ${date(question.checked)}.`,
+                )}
             </span>
           </p>
-          <p data-poll-equivalence hidden={!question?.equivalence}>
+          <p data-poll-equivalence lang="fr" hidden={!question?.equivalence}>
             {question?.equivalence?.reason}
           </p>
         </div>
         <p data-poll-unverified hidden={Boolean(question)}>
-          Libellé original à vérifier. Cette observation reste affichée seule.
+          {t(
+            'Libellé original à vérifier. Cette observation reste affichée seule.',
+            'The original question has yet to be verified. This result is shown on its own.',
+          )}
         </p>
       </div>
       <dl class="poll-method-grid">
-        {pollMethodFacts(poll, formatDate).map(
-          ({ label, value, link, wide }) => (
+        {pollMethodFacts(poll, date, language).map(
+          ({ label, value, link, wide, lang }) => (
             <div class:list={{ 'poll-fact-wide': wide }}>
               <dt>{label}</dt>
               <dd>
-                {value}
+                <span lang={lang}>{value}</span>
                 {link && (
                   <>
                     {' '}
@@ -86,15 +107,23 @@ const documents = poll.publicationDocuments;
         )}
       </dl>
       <p class="poll-file-uncertainty" data-poll-uncertainty>
-        {pollUncertainty(poll)}
+        {pollUncertainty(poll, language)}
       </p>
+      {english && (
+        <details>
+          <summary>Original methodology note in French</summary>
+          <p lang="fr" data-poll-original>
+            {poll.uncertainty}
+          </p>
+        </details>
+      )}
     </div>
     <div
       class="poll-file-sources"
       hidden={!documents.length && !poll.resultSource}
     >
       <div data-poll-documents hidden={!documents.length}>
-        <h3>Publications retrouvées</h3>
+        <h3>{t('Publications retrouvées', 'Documented publications')}</h3>
         <PollPublicationDocuments documents={documents} />
       </div>
       <a
@@ -110,7 +139,10 @@ const documents = poll.publicationDocuments;
         rel="noopener noreferrer"
       >
         {poll.resultSource &&
-          `Résultats de l’institut, page ${poll.resultPage} ↗`}
+          t(
+            `Résultats de l’institut, page ${poll.resultPage} ↗`,
+            `Pollster’s results, page ${poll.resultPage} ↗`,
+          )}
       </a>
     </div>
   </div>
