@@ -1,60 +1,98 @@
 import type { DocumentedPoll } from './data';
+import { englishPollCopy } from './english-poll-labels';
 
 type Fact = {
   label: string;
   value: string;
   link?: { label: string; href: string };
   wide?: boolean;
+  lang?: string;
 };
 
 export function pollMethodFacts(
   poll: DocumentedPoll,
   date: (value: string) => string,
+  language: 'en' | 'fr' = 'fr',
 ): Fact[] {
+  const en = language === 'en';
+  const t = (fr: string, enText: string) => (en ? enText : fr);
+  const locale = t('fr-FR', 'en-GB');
   const publication = poll.firstPublication;
   const first = publication?.status === 'verifiee' ? publication : null;
+  const method = englishPollCopy(poll.method, 'methods');
+  const population = englishPollCopy(poll.population, 'populations');
   return [
     {
-      label: 'Institut / commanditaire',
+      label: t('Institut / commanditaire', 'Pollster / commissioner'),
       value: `${poll.institute} / ${poll.commissioner}`,
     },
     {
-      label: 'Terrain',
-      value: `Du ${date(poll.fieldworkStart)} au ${date(poll.fieldworkEnd)}`,
+      label: t('Terrain', 'Fieldwork'),
+      value: t(
+        `Du ${date(poll.fieldworkStart)} au ${date(poll.fieldworkEnd)}`,
+        `${date(poll.fieldworkStart)} to ${date(poll.fieldworkEnd)}`,
+      ),
     },
     {
-      label: 'Date de référence de l’enquête',
-      value: poll.published ? date(poll.published) : 'Publication non datée',
+      label: t('Date de référence de l’enquête', 'Publication date'),
+      value: poll.published
+        ? date(poll.published)
+        : t('Publication non datée', 'Date not recorded'),
     },
     {
-      label: 'Première diffusion',
+      label: t('Première diffusion', 'First publication'),
       value: first
-        ? `${first.media} · ${date(first.date)}${first.localTime ? ' à ' + first.localTime : ''}`
-        : 'Média et date non établis.',
+        ? `${first.media} · ${date(first.date)}${first.localTime ? t(' à ', ' at ') + first.localTime : ''}`
+        : t('Média et date non établis.', 'Outlet and date unverified.'),
       link: first
         ? { label: `Notice, p. ${first.page}`, href: first.sourceUrl }
         : undefined,
     },
     {
-      label: 'Échantillon global',
-      value: `${poll.sampleSize.toLocaleString('fr-FR')} personnes, dont ${poll.registeredSample.toLocaleString('fr-FR')} inscrits`,
+      label: t('Échantillon global', 'Overall sample'),
+      value: t(
+        `${poll.sampleSize.toLocaleString(locale)} personnes, dont ${poll.registeredSample.toLocaleString(locale)} inscrits`,
+        `${poll.sampleSize.toLocaleString(locale)} respondents, including ${poll.registeredSample.toLocaleString(locale)} registered voters`,
+      ),
     },
     {
-      label: 'Effectif utile exprimé',
+      label: t('Effectif utile exprimé', 'Respondents used for this result'),
       value:
-        poll.usefulSample?.toLocaleString('fr-FR') ??
-        'Non précisé pour cette question',
+        poll.usefulSample?.toLocaleString(locale) ??
+        t('Non précisé pour cette question', 'Not disclosed for this question'),
     },
     {
-      label: 'Collecte et population',
-      value: `${poll.method} ${poll.population}`,
+      label: t('Collecte et population', 'Method and population'),
+      value: en
+        ? `${method.text} ${population.text}`
+        : `${poll.method} ${poll.population}`,
+      lang:
+        en && (method.language === 'fr' || population.language === 'fr')
+          ? 'fr'
+          : undefined,
       wide: true,
     },
   ];
 }
 
-export function pollUncertainty(poll: DocumentedPoll) {
+export function pollUncertainty(
+  poll: DocumentedPoll,
+  language: 'en' | 'fr' = 'fr',
+) {
   const confidence = poll.margin.confidence;
+  if (language === 'en') {
+    const { min, max } = poll.margin;
+    const range =
+      min != null && max != null
+        ? `Reported margin of error: ${min} to ${max} percentage points. `
+        : '';
+    return (
+      range +
+      (confidence === null
+        ? 'Confidence level not stated.'
+        : `Reported confidence level: ${confidence}%.`)
+    );
+  }
   return [
     poll.uncertainty,
     confidence === null

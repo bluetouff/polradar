@@ -1,0 +1,130 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import EnglishStudioEmbed from '../../../../components/EnglishStudioEmbed.astro';
+import { studioItems } from '../../../../lib/studio';
+import {
+  englishStudioAssetPath,
+  englishStudioPublication,
+} from '../../../../lib/english-chart-publication';
+import '../../../../styles/studio.css';
+import '../../../../styles/english.css';
+
+export function getStaticPaths() {
+  return studioItems.map((item) => ({
+    params: { id: item.id },
+    props: { item },
+  }));
+}
+const { item } = Astro.props;
+const publication = englishStudioPublication(item);
+const chart =
+  publication.language === 'en'
+    ? englishStudioAssetPath(item.id)
+    : publication.live;
+const filename =
+  'polradar-' + item.id + (publication.language === 'en' ? '-en' : '');
+---
+
+<Base
+  language="en"
+  mainClass="en-shell"
+  title={publication.label + ' · Chart Studio'}
+  alternatePath="/studio/"
+  noindex
+  publicationTool
+>
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/en/studio/">Chart Studio</a> ·{' '}
+    <a href="/en/studio/catalogue/">Chart catalogue</a>
+  </nav>
+  <header class="page-title">
+    <h1>{publication.label}</h1>
+    <p>{publication.graphic.dateLabel}</p>
+    <a href={publication.page}>Record and sources</a>
+  </header>
+  <div
+    class="en-evidence-actions"
+    data-studio-downloads
+    data-filename={filename}
+  >
+    <a class="en-action" href={chart} download={filename + '.svg'}>
+      SVG
+    </a>
+    <a
+      class="en-action"
+      href={'/en/studio/assets/' + item.id + '-csv.txt'}
+      download={filename + '.csv'}
+    >
+      CSV
+    </a>
+    <button class="en-action" type="button" data-chart-png hidden>
+      PNG
+    </button>
+    <button class="en-action" type="button" data-chart-html hidden>
+      HTML
+    </button>
+    <p class="en-note" role="status"></p>
+  </div>
+  <EnglishStudioEmbed {item} expanded />
+</Base>
+
+<script>
+  import { download } from '../../../../scripts/ui';
+  const tools = document.querySelector<HTMLElement>('[data-studio-downloads]');
+  const png = tools?.querySelector<HTMLButtonElement>('[data-chart-png]');
+  const html = tools?.querySelector<HTMLButtonElement>('[data-chart-html]');
+  const image = document.querySelector<HTMLImageElement>(
+    '.embed-preview .preview-fixed img',
+  );
+  const code = document.querySelector<HTMLTextAreaElement>('#code-figee');
+  if (tools && png && html && image && code) {
+    const status = tools.querySelector('[role=status]')!;
+    const filename = tools.dataset.filename!;
+    png.hidden = html.hidden = false;
+    png.addEventListener('click', async () => {
+      png.disabled = true;
+      try {
+        await image.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = image.naturalWidth * 2;
+        canvas.height = image.naturalHeight * 2;
+        const context = canvas.getContext('2d');
+        if (!context) throw Error('Canvas unavailable');
+        context.drawImage(image, 0, 0, canvas.width, canvas.height);
+        const file = await new Promise<Blob>((resolve, reject) =>
+          canvas.toBlob(
+            (blob) => (blob ? resolve(blob) : reject(Error('PNG unavailable'))),
+            'image/png',
+          ),
+        );
+        const url = URL.createObjectURL(file);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename + '.png';
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+        status.textContent = 'PNG ready.';
+      } catch {
+        status.textContent =
+          'PNG export is unavailable. The SVG is still available.';
+      } finally {
+        png.disabled = false;
+      }
+    });
+    html.addEventListener('click', () => {
+      const body = code.value.replace(
+        ' style="max-width:100%;height:auto"',
+        '',
+      );
+      const style =
+        'body{font-family:system-ui,sans-serif;margin:1rem}img{max-width:100%;height:auto}figure{margin:0}figcaption{margin-block:.5rem}';
+      const file =
+        '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; style-src \'sha256-vt4kAGNm31b23xKPbkiTaxUkFgJ6h/5hRQwBbjIfFMQ=\'"><title>Polradar chart</title><style>' +
+        style +
+        '</style></head><body>' +
+        body +
+        '</body></html>';
+      download(file, 'text/html;charset=utf-8', filename + '.html');
+    });
+  }
+</script>

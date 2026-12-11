@@ -5,6 +5,8 @@ import { positionLabel, chambers, voteCasePath } from './legislative-votes.mjs';
 import { civilDateInParis, publicUrlSchema } from './schema.mjs';
 
 const statuses = { annonce: 'Annoncé', tenu: 'Tenu', annule: 'Annulé' };
+// Documentary metadata is used by the build and is outside the French journal's payload.
+export const followEvidence = new WeakMap();
 
 export function agendaStates(data, sources) {
   const cities = new Map(data.cities.map((c) => [c.id, c.name]));
@@ -42,6 +44,7 @@ export function agendaStates(data, sources) {
             .join(' · '),
           href: '/agenda/#' + e.id,
           state: { fields, sources: sourceLinks(refs, sources) },
+          event: { ...e, town: cities.get(e.city) },
         },
       ];
     }),
@@ -75,6 +78,7 @@ export function ballotStates(data, measures) {
           ' · scrutin du ' +
           agendaDateLabel(ballot.date),
         href: voteCasePath(dossier.id),
+        ballot,
         state: {
           fields: [
             {
@@ -130,7 +134,7 @@ export function revisionChanges(kind, previous, current, sha, at) {
             ? 'Vote corrigé'
             : 'Vote documenté'
           : 'Vote retiré du corpus';
-    changes.push({
+    const change = {
       id: kind + '-' + sha.slice(0, 12) + '-' + key,
       day: civilDateInParis(new Date(at)),
       at,
@@ -144,7 +148,9 @@ export function revisionChanges(kind, previous, current, sha, at) {
       href: b ? row.href : kind === 'agenda' ? '/agenda/' : '/votes/',
       before: state(a),
       after: state(b),
-    });
+    };
+    followEvidence.set(change, { before: a, after: b });
+    changes.push(change);
   }
   return changes;
 }
@@ -182,7 +188,7 @@ export function comparisonChanges(data, seen, at) {
       const id = 'evolution-' + from.id + '-' + to.id;
       if (seen.has(id)) continue;
       seen.add(id);
-      changes.push({
+      const change = {
         id,
         day: civilDateInParis(new Date(at)),
         at,
@@ -196,7 +202,9 @@ export function comparisonChanges(data, seen, at) {
         href: '/evolution/#dossier=' + track.id,
         before: view(from),
         after: view(to),
-      });
+      };
+      followEvidence.set(change, { from, to, track });
+      changes.push(change);
     }
   }
   return changes;

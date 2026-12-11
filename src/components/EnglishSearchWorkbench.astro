@@ -1,6 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
+import { candidates } from '../lib/data';
+import { englishQuestionTopics } from '../lib/english-questions';
+import { searchEntries } from '../lib/search';
+import { englishSearchKinds } from '../lib/search-kinds';
+import { sourceCommit } from '../../scripts/release-revision.mjs';
 import '../styles/search-workbench.css';
 import { englishSimulatorPath } from '../lib/english-simulators.mjs';
 import {
@@ -17,6 +22,15 @@ interface Props {
 }
 const { ask = false } = Astro.props;
 const title = ask ? 'Ask Polradar' : 'Ask about the election';
+const years = ask
+  ? []
+  : [
+      ...new Set(
+        (await searchEntries()).map(({ year }) => year).filter(Boolean),
+      ),
+    ]
+      .sort()
+      .reverse();
 const examples = [
   'Pension reform',
   'Inheritance tax',
@@ -53,6 +67,7 @@ const examples = [
       role="search"
       data-en-search
       data-ask={ask ? 'true' : undefined}
+      data-revision={sourceCommit ?? undefined}
       hidden
     >
       <label class="en-field">
@@ -64,12 +79,65 @@ const examples = [
             type="text"
             name="question"
             maxlength="300"
-            required
+            required={ask}
             autocomplete="off"
             spellcheck="false"
           />
         </div>
       </label>
+      {!ask && (
+        <details class="reader-options" data-en-facets>
+          <summary>Filter by candidate, topic, type or year</summary>
+          <div class="facet-filters">
+            <label>
+              Candidate
+              <select name="candidate">
+                <option value="">All candidates</option>
+                {candidates.map(({ id, name, withdrawnOn }) => (
+                  <option value={id}>
+                    {name}
+                    {withdrawnOn ? ' · withdrawn' : ''}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Topic
+              <select name="theme">
+                <option value="">All topics</option>
+                {englishQuestionTopics.map(({ id, label }) => (
+                  <option value={id}>{label}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Document type
+              <select name="type">
+                <option value="">All types</option>
+                {Object.entries(englishSearchKinds).map(([id, label]) => (
+                  <option value={id}>{label}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Publication year
+              <select name="year">
+                <option value="">All years</option>
+                {years.map((year) => (
+                  <option value={year}>{year}</option>
+                ))}
+              </select>
+            </label>
+            <label class="check-label">
+              <input type="checkbox" name="archives" value="1" />
+              Include 2022 archives
+            </label>
+            <button type="reset" class="en-action">
+              Clear filters
+            </button>
+          </div>
+        </details>
+      )}
       <div class="en-answer-controls">
         <label class="en-field" hidden={ask}>
           Search type

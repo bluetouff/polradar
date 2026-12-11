@@ -2,13 +2,17 @@
 import Base from '../../../layouts/Base.astro';
 import Icon from '../../../components/Icon.astro';
 import EnglishPolicy from '../../../components/EnglishPolicy.astro';
+import ComparePicker from '../../../components/ComparePicker.astro';
 import { maxComparisonCandidates } from '../../../lib/compare-selection';
+import { englishQuestionTopics } from '../../../lib/english-questions';
+import { sourceCommit } from '../../../../scripts/release-revision.mjs';
 import {
   comparisonDefaults,
   englishCandidatePath,
   englishCandidates,
+  englishComparisonRecords,
+  englishPolicy,
   englishPolicyPath,
-  englishPolicySelection,
   englishTopics,
 } from '../../../lib/english';
 import '../../../styles/english.css';
@@ -19,10 +23,14 @@ const topic = englishTopics.find(
   ({ slug }) => slug === comparisonDefaults.topic,
 )!;
 const defaults = [comparisonDefaults.left, comparisonDefaults.right].map(
-  (id) => ({
-    candidate: englishCandidates.find((candidate) => candidate.id === id)!,
-    ...englishPolicySelection(id, topic.id),
-  }),
+  (id) => {
+    const records = englishComparisonRecords(id, topic.id);
+    return {
+      candidate: englishCandidates.find((candidate) => candidate.id === id)!,
+      count: records.length,
+      excerpts: records.slice(0, 2).map(englishPolicy),
+    };
+  },
 );
 const slots = Array.from(
   { length: maxComparisonCandidates },
@@ -40,8 +48,8 @@ const slots = Array.from(
     <div>
       <h1>Compare candidates’ policies</h1>
       <p>
-        Choose a topic and up to six candidates. Each proposal links to the
-        original sources.
+        Choose a topic or a specific policy question, then compare up to six
+        candidates with links to their original sources.
       </p>
     </div>
     <nav aria-label="Other comparisons">
@@ -59,59 +67,190 @@ const slots = Array.from(
   </header>
 
   <form
-    class="en-panel en-compare-form"
+    class="en-compare-form"
     data-en-compare
     data-left={comparisonDefaults.left}
     data-right={comparisonDefaults.right}
     data-topic={comparisonDefaults.topic}
+    data-revision={sourceCommit ?? undefined}
     hidden
   >
-    <label class="en-field en-compare-topic">
-      Topic
-      <select name="topic">
-        {englishTopics.map((item) => (
-          <option value={item.slug} selected={item.slug === topic.slug}>
-            {item.label}
-          </option>
-        ))}
-      </select>
-    </label>
-    <label class="en-field">
-      Candidates to compare
-      <select name="count">
-        {slots.slice(1).map((_, i) => (
-          <option value={i + 2}>{i + 2}</option>
-        ))}
-      </select>
-    </label>
-    {slots.map((entry, i) => (
-      <label class="en-field" hidden={!entry}>
-        Candidate {i + 1}
-        <select
-          name={['left', 'right'][i] ?? 'candidate-' + (i + 1)}
-          data-compare-choice
-          disabled={!entry}
+    <section class="en-compare-subject" aria-labelledby="compare-subject-title">
+      <h2 id="compare-subject-title">
+        <span class="compare-panel-icon">
+          <Icon name="layers" />
+        </span>{' '}
+        Comparison subject
+      </h2>
+      <div class="compare-picker-label">
+        <label for="compare-question">Policy question</label>
+        <button
+          class="compare-picker-trigger"
+          type="button"
+          id="compare-question-search"
+          aria-haspopup="dialog"
+          aria-controls="compare-picker"
+          disabled
         >
-          {!entry && <option value="">Choose a candidate</option>}
-          {englishCandidates.map(({ id, name }) => (
-            <option value={id} selected={id === entry?.candidate.id}>
-              {name}
+          <Icon name="search" /> Filter questions
+        </button>
+      </div>
+      <a class="en-note" href="/en/issues/">
+        Browse policy questions
+      </a>
+      <select id="compare-question" name="question">
+        <option value="">All proposals on a topic</option>
+        {englishQuestionTopics.map(({ label, questions }) => (
+          <optgroup label={label}>
+            {questions.map(({ original, title }) => (
+              <option value={original.id}>{title}</option>
+            ))}
+          </optgroup>
+        ))}
+      </select>
+      <label class="en-field">
+        Topic
+        <select name="topic">
+          {englishQuestionTopics.map((item) => (
+            <option
+              value={item.slug}
+              data-theme={item.id}
+              selected={item.slug === topic.slug}
+            >
+              {item.label}
             </option>
           ))}
         </select>
       </label>
-    ))}
+      <label class="check-label">
+        <input
+          id="compare-archives"
+          type="checkbox"
+          name="archives"
+          value="1"
+        />
+        Include 2022 archives
+      </label>
+    </section>
+    <fieldset class="en-compare-candidates">
+      <legend>
+        <span class="compare-panel-icon">
+          <Icon name="people" />
+        </span>{' '}
+        Candidates
+      </legend>
+      <div class="compare-pick">
+        {slots.map((entry, i) => (
+          <div class="compare-person" hidden={!entry}>
+            <div class="compare-picker-label">
+              <label for={'compare-candidate-' + i}>Candidate {i + 1}</label>
+              <button
+                class="compare-picker-trigger"
+                type="button"
+                aria-label={'Find candidate ' + (i + 1)}
+                aria-haspopup="dialog"
+                aria-controls="compare-picker"
+                data-candidate-search
+                disabled
+              >
+                <Icon name="search" /> Find
+              </button>
+            </div>
+            <select
+              id={'compare-candidate-' + i}
+              name={['left', 'right'][i] ?? 'candidate-' + (i + 1)}
+              data-compare-choice
+              disabled={!entry}
+            >
+              <option value="">Choose a candidate</option>
+              {englishCandidates.map(({ id, name }) => (
+                <option value={id} selected={id === entry?.candidate.id}>
+                  {name}
+                </option>
+              ))}
+            </select>
+            <div class="compare-order" hidden>
+              <button
+                class="button small"
+                type="button"
+                data-order="earlier"
+                aria-label={'Move candidate ' + (i + 1) + ' earlier'}
+              >
+                ↑
+              </button>
+              <button
+                class="button small"
+                type="button"
+                data-order="later"
+                aria-label={'Move candidate ' + (i + 1) + ' later'}
+              >
+                ↓
+              </button>
+              <button
+                class="button small"
+                type="button"
+                data-order="remove"
+                aria-label={'Remove candidate ' + (i + 1)}
+              >
+                Remove
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+      <label class="en-field compare-count">
+        Candidates to compare
+        <select name="count">
+          {slots.slice(1).map((_, i) => (
+            <option value={i + 2}>{i + 2}</option>
+          ))}
+        </select>
+      </label>
+    </fieldset>
     <button class="button" type="submit">
       Compare
     </button>
     <button class="button" type="button" data-compare-save>
       Save to my watchlist
     </button>
+    {sourceCommit && (
+      <label class="check-label">
+        <input type="checkbox" name="pin" />
+        Pin this edition in the link
+      </label>
+    )}
+    <div class="en-evidence-actions" data-compare-actions>
+      <button class="en-action" type="button" id="comparison-export">
+        Export JSON
+      </button>
+      <button class="en-action" type="button" data-compare-copy>
+        Copy comparison link
+      </button>
+      <button class="en-action" type="button" data-compare-share hidden>
+        Share
+      </button>
+      <button class="en-action" type="button" data-compare-print>
+        Print comparison
+      </button>
+    </div>
+    <label class="en-field" data-compare-share-fallback hidden>
+      Comparison link
+      <input readonly />
+    </label>
     <p class="en-note" role="status" data-compare-status></p>
+    <a class="en-action" data-compare-current href="/en/compare/" hidden>
+      Open this comparison in the current edition
+    </a>
   </form>
+  <ComparePicker language="en" />
 
-  <section class="en-stack" aria-labelledby="en-compare-heading">
+  <section
+    class="en-stack"
+    aria-labelledby="en-compare-heading"
+    data-compare-output
+  >
     <h2 id="en-compare-heading">{topic.label}</h2>
+    <p class="en-note" data-compare-summary hidden></p>
     <div
       class="comparison-tabs"
       role="tablist"
@@ -205,13 +344,96 @@ const slots = Array.from(
     margin-block-start: 0.3rem;
   }
   .en-compare-form:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7rem;
+    background: var(--sheet);
+    border: 1px solid var(--line);
+    border-radius: var(--surface-radius);
+    padding: 1rem;
+  }
+  .en-compare-subject,
+  .en-compare-candidates {
+    flex: 0 0 100%;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .en-compare-subject {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
-    align-items: end;
-    gap: 0.62rem;
+    gap: 0.5rem;
+    padding-block-end: 0.75rem;
+    border-block-end: 1px solid var(--line);
+  }
+  .en-compare-subject h2,
+  .en-compare-candidates legend {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0 0 0.4rem;
+    padding: 0;
+    color: var(--ink);
+    font: 520 1.22rem/1.3 var(--serif);
+  }
+  .en-compare-candidates {
+    border: 0;
+  }
+  .compare-panel-icon {
+    display: grid;
+    place-items: center;
+    width: 2.3rem;
+    height: 2.3rem;
+    flex: none;
+    border: 1px solid #a3c5c0;
+    border-radius: 0.45rem 0.18rem 0.45rem 0.45rem;
+    background: #dbefea;
+    color: #205457;
+  }
+  .compare-panel-icon :global(.icon) {
+    width: 1.16rem;
+    height: 1.16rem;
+  }
+  .compare-pick {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.75rem), 1fr));
+    gap: 0.6rem;
+  }
+  .compare-person:not([hidden]) {
+    display: grid;
+    gap: 0.4rem;
+    min-width: 0;
+    padding: 0.75rem;
+    border: 1px solid #b6cac9;
+    border-radius: var(--surface-radius);
+    background: #edf6f3;
+  }
+  .compare-person:focus-within {
+    border-color: #397a7c;
+    box-shadow: inset 0.16rem 0 #397a7c;
+  }
+  .compare-picker-label,
+  .compare-order:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    align-items: center;
+  }
+  .compare-picker-label {
+    justify-content: space-between;
+    font-weight: 650;
+  }
+  .en-compare-form select {
+    width: 100%;
+    min-width: 0;
+    min-block-size: var(--target-size);
+  }
+  .compare-count {
+    max-width: 13rem;
+    margin-block-start: 0.7rem;
   }
   .en-compare-form [role='status'] {
-    grid-column: 1 / -1;
+    flex-basis: 100%;
   }
   .en-compare-form [role='status']:empty {
     display: none;
@@ -221,19 +443,12 @@ const slots = Array.from(
     background: #e6eff07a;
     border-radius: 0.54rem;
   }
-  @media (max-width: 720px) {
-    .en-compare-form:not([hidden]) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .en-compare-topic,
-    .en-compare-form button {
-      grid-column: 1 / -1;
-    }
-  }
   @media (max-width: 420px) {
     .en-compare-form:not([hidden]) {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0.4rem;
+      padding: 0.75rem;
+    }
+    .en-compare-form > .button {
+      flex-basis: 100%;
     }
     .en-compare-form .en-field {
       font-size: 0.86rem;

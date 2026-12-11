@@ -10,6 +10,12 @@ Les passages, auteurs, statuts, dates, identifiants et versions du résultat can
 
 Les résumés existants utilisent une empreinte de la version, de la portée, du titre, du texte et des renvois aux sources. Une modification de ces données invalide la traduction correspondante. Le même registre alimente les fiches anglaises et l’export `/api/presentations-en.json`. Le serveur charge cet export une fois par édition, vérifie l’empreinte de publication et recoupe les identifiants avant utilisation. Le catalogue des exports et l’archive versionnée du corpus publient le fichier.
 
+Le tableau `policies` contient les versions courantes puis les versions antérieures relues. Plusieurs lignes peuvent partager un même `id`. Pour retrouver un titre ou un résumé, joindre la traduction sur `id` et `versionId`. Les fiches anglaises affichent les textes historiques à l’ancre de la version citée. `historyFields` fournit les champs structurés utiles à la comparaison, avec leur langue. Les citations, pages de référence et chiffres proviennent de l’instantané correspondant. La traduction courante n’est réutilisée que lorsque le titre et le résumé français sont identiques.
+
+Le journal de suivi anglais utilise le même calendrier, les mêmes identifiants et les mêmes choix locaux que le journal français. Le fichier `/en/watchlist/changes/{jour}.json` porte la révision du site. Une page déjà ouverte refuse les entrées d’une autre édition. Le journal des propositions joint chaque état à sa version. Les références et les citations donnent accès à la pièce d’origine.
+
+Les filtres de `/en/search/` reprennent les identifiants du catalogue et les contraintes de `/api/v1/reponse`. Sans terme de recherche, le navigateur filtre le catalogue de l’édition et peut exporter les documents sélectionnés. Les termes et filtres d’un lien partagé figurent dans son fragment. Les questions du comparateur utilisent les versions citées par chaque dossier. Le mode thématique peut inclure les archives de 2022 et l’export JSON identifie l’édition ainsi que les versions comparées.
+
 Depuis une réponse anglaise, reprenez l’identifiant de la fiche et sa version dans `polradar_measure` avec `language: "en"` ou dans `GET /api/v1/mesures/{id}?language=en`. Les deux acceptent aussi l’identifiant préfixé par `mesure-` que donne le catalogue. Passez `expectedRevision` pour poursuivre dans la même édition. Le champ `donnees.presentation` donne le titre, le résumé, l’identifiant de version, l’état de relecture et, lorsqu’il existe, le lien anglais. Pour une lecture groupée avec `ids`, le champ se trouve dans chaque `fiches[].fiche`. Les sources et le texte de la fiche restent accessibles dans leur langue d’origine. Si la version lue n’a pas de traduction, la réponse fournit la fiche dans sa langue d’origine.
 
 Certaines propositions disposent d’une fiche détaillée sous `/en/records/{id}/`. Leur carte dans le dossier du candidat et leurs réponses dans les questions de programme ouvrent la fiche anglaise. Les deux versions de la page se relient par le sélecteur de langue. Le titre et le résumé proviennent du même registre que les exports, REST et MCP. La version, les nombres, l’auteur, les dates et les liens de preuve sont tirés de la fiche source. Les libellés, les champs de détail et les repères de citation sont liés par empreinte aux données françaises. Un changement de version ou de contenu retire le lien détaillé jusqu’à la relecture.
@@ -134,10 +140,15 @@ Les deux éditions partagent le suivi, le journal des changements et les
 dossiers d’enquête. Les choix, les notes et les références restent dans le
 stockage du navigateur. Les références conservent la langue et la révision
 de la page enregistrée. Les libellés de l’interface et des exports de
-dossiers suivent la langue de la page. Les passages d’origine indiquent
-leur langue et les flux RSS gardent leur libellé de langue française.
+dossiers suivent la langue de la page. Les citations gardent la langue de
+la pièce d’origine. Les pages anglaises proposent leur propre flux RSS.
+Le lecteur hors ligne anglais utilise son propre cache et les fichiers
+de la même édition que les fiches enregistrées.
 
-Le comparateur anglais accepte de deux à six candidatures. Les liens créés
-depuis le comparateur portent la sélection dans le fragment. Les anciens
-liens avec paramètres restent lisibles. Le suivi peut retrouver la
-comparaison ou la recherche enregistrée dans sa langue d’origine.
+Le comparateur anglais accepte de deux à six candidatures. Les deux éditions partagent le filtre par mot-clé des questions et la recherche par nom des candidatures. L’ordre choisi dans le formulaire se retrouve dans le lien et dans l’export. Les liens créés depuis le comparateur portent la sélection dans le fragment. Les anciens liens avec paramètres restent lisibles. Le suivi peut retrouver la comparaison ou la recherche enregistrée dans sa langue d’origine.
+
+## Radar et graphiques réutilisables
+
+Les deux éditions du Radar appliquent la même échelle à toutes les comparaisons de premier tour. Les écarts proviennent des deux observations sources et s’expriment en points de pourcentage. Les priorités mesurées par enquête et les propositions documentées gardent chacune leur dénominateur, leur période et leurs références. Le CSV anglais des propositions reprend leurs identifiants et dates de la même édition.
+
+Le Studio applique des libellés et des formats anglais aux mêmes données que les graphiques français. Les SVG et CSV de chaque outil suivent la version courante. L’intégration figée conserve le SVG, son identifiant de révision, le tableau associé et les adresses des sources. Les copies PNG et HTML sont exportables depuis la fiche du graphique. Les termes des producteurs et les références aux documents originaux figurent dans les métadonnées.

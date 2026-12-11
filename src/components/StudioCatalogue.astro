@@ -9,7 +9,12 @@ import {
 } from '../lib/studio';
 import { studioArchiveLimits } from '../lib/studio-archive.mjs';
 import '../styles/studio.css';
-import { englishChartLabel } from '../lib/english-chart-catalogue';
+import {
+  englishStudioAssetPath,
+  englishStudioPublication,
+  englishStudioPublicationPath,
+  englishStudioFamilyLabels,
+} from '../lib/english-chart-publication';
 
 interface Props {
   language?: 'en' | 'fr';
@@ -18,30 +23,17 @@ const { language = 'fr' } = Astro.props;
 const en = language === 'en';
 const t = (fr: string, english: string) => (en ? english : fr);
 const title = t('Catalogue des graphiques', 'Chart catalogue');
-const familyNames: Record<string, string> = {
-  economie: 'Economic indicators',
-  sondages: 'Polls',
-  radar: 'Polling Radar',
-  retraites: 'Pensions',
-  fiscalite: 'Taxation',
-  scrutins: 'Parliamentary votes',
-  budgets: 'Published programme costings',
-  evolution: 'Changes to proposals',
-  arcom: 'Airtime',
-  marches: 'Prediction markets',
-  logement: 'Social housing',
-  soins: 'Access to healthcare',
-  elections: 'Election maps',
-};
-const families = Object.entries(studioFamilies)
-  .map(([id, name]) => ({
-    name: en ? familyNames[id] : name,
+const families = (
+  Object.keys(studioFamilies) as (keyof typeof studioFamilies)[]
+)
+  .map((id) => ({
+    name: en ? englishStudioFamilyLabels[id] : studioFamilies[id],
     items: studioItems
       .filter((item) => item.family === id)
       .map((item) => ({
         item,
         view: en
-          ? englishChartLabel(item)
+          ? englishStudioPublication(item)
           : { label: item.label, language: 'fr', page: item.graphic.page },
       }))
       .sort((a, b) => a.view.label.localeCompare(b.view.label, language)),
@@ -145,12 +137,28 @@ const families = Object.entries(studioFamilies)
         <ul>
           {f.items.map(({ item: i, view }) => (
             <li>
-              <a href={i.live} download>
+              <a
+                href={
+                  en && view.language === 'en'
+                    ? englishStudioAssetPath(i.id)
+                    : i.live
+                }
+                download
+              >
                 <span lang={view.language}>{view.label}</span> ·{' '}
-                {i.generated
-                  ? t('SVG avec les données', 'SVG with data (French)')
-                  : t('SVG actualisé', 'Live SVG (French)')}
+                {en
+                  ? view.language === 'en'
+                    ? 'SVG'
+                    : 'Original SVG (French)'
+                  : i.generated
+                    ? 'SVG avec les données'
+                    : 'SVG actualisé'}
               </a>{' '}
+              {en && (
+                <a href={englishStudioPublicationPath(i.id)}>
+                  Publication tools
+                </a>
+              )}{' '}
               {!i.generated && (
                 <a href={studioDataPath(i)} download>
                   {t('Données JSON', 'Data (JSON)')}

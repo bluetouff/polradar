@@ -42,7 +42,9 @@ export function publicationCode(
   liveAlt: string,
   frozen: boolean,
   data: GraphicDataLink,
+  language: 'en' | 'fr' = 'fr',
 ) {
+  const english = language === 'en';
   const image = frozen
     ? 'data:image/svg+xml;base64,' + Buffer.from(graphic.svg).toString('base64')
     : httpsUrl(livePath, true);
@@ -58,25 +60,33 @@ export function publicationCode(
       )
     : [];
   const caption = [
-    '<a href="' + page + '" rel="noreferrer">Polradar · données et méthode</a>',
+    '<a href="' +
+      page +
+      '" rel="noreferrer">Polradar · ' +
+      (english ? 'data and method' : 'données et méthode') +
+      '</a>',
     '<a href="' +
       httpsUrl(data.href, true) +
       '" rel="noreferrer">' +
       escapeHtml(data.label) +
       '</a>',
     ...(frozen ? [escapeHtml(graphic.dateLabel), ...sources] : []),
-    'Graphique ' + escapeHtml(studioRights.author),
+    (english ? 'Chart by ' : 'Graphique ') + escapeHtml(studioRights.author),
     '<a href="' +
       httpsUrl(studioRights.workUrl) +
       '" rel="noreferrer">' +
       escapeHtml(studioRights.work) +
       '</a>',
     '<a href="' +
-      httpsUrl(studioRights.policy, true) +
-      '" rel="noreferrer">Conditions des données et sources</a>',
+      httpsUrl(english ? '/en/licences/' : studioRights.policy, true) +
+      '" rel="noreferrer">' +
+      (english
+        ? 'Data and source terms'
+        : 'Conditions des données et sources') +
+      '</a>',
   ].join(' · ');
   return (
-    '<figure>\n  <img src="' +
+    (english ? '<figure lang="en">\n  <img src="' : '<figure>\n  <img src="') +
     image +
     '" alt="' +
     escapeHtml(frozen ? graphic.alt : liveAlt) +

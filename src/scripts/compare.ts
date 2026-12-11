@@ -30,6 +30,7 @@ import {
 import {
   comparisonIds,
   comparisonSlots,
+  matchesComparisonTheme as matchesTheme,
   maxComparisonCandidates,
 } from '../lib/compare-selection';
 import type { Corpus } from '../lib/data';
@@ -75,20 +76,6 @@ async function subjectReading(option: HTMLOptionElement) {
   if (!Object.hasOwn(rows, option.value))
     throw Error('Question absente de cette édition');
   return rows[option.value];
-}
-function matchesTheme(
-  measure: {
-    theme: string;
-    secondaryThemes?: string[];
-    digitalTopic?: string;
-  },
-  theme: string,
-) {
-  return (
-    measure.theme === theme ||
-    measure.secondaryThemes?.includes(theme) ||
-    (theme === 'numerique' && Boolean(measure.digitalTopic))
-  );
 }
 const coverageLabels: Record<string, string> = {
   mesure: 'Proposition de campagne',

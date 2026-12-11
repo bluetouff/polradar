@@ -1,0 +1,78 @@
+---
+import { studioItems } from '../lib/studio';
+import {
+  englishStudioPublication,
+  englishStudioFamilyLabels,
+  englishStudioPublicationPath,
+} from '../lib/english-chart-publication';
+const groups = [...Map.groupBy(studioItems, ({ family }) => family)].map(
+  ([family, items]) => ({
+    family,
+    label: englishStudioFamilyLabels[family],
+    items: items
+      .map((item) => {
+        const { label, language } = englishStudioPublication(item);
+        return { id: item.id, label, language };
+      })
+      .sort((a, b) => a.label.localeCompare(b.label, 'en')),
+  }),
+);
+---
+
+<section class="en-panel en-stack">
+  <h2>Choose a chart from the catalogue</h2>
+  <form class="facet-filters" data-studio-picker hidden>
+    <label>
+      Subject
+      <select name="family">
+        <option value="">All subjects</option>
+        {groups.map(({ family, label }) => (
+          <option value={family}>{label}</option>
+        ))}
+      </select>
+    </label>
+    <label>
+      Chart
+      <select name="chart" required>
+        <option value="">Choose a chart</option>
+        {groups.map(({ family, label, items }) => (
+          <optgroup label={label} data-family={family}>
+            {items.map(({ id, label, language }) => (
+              <option value={englishStudioPublicationPath(id)} lang={language}>
+                {label}
+              </option>
+            ))}
+          </optgroup>
+        ))}
+      </select>
+    </label>
+    <button type="submit" class="button">
+      Open publication tools
+    </button>
+  </form>
+  <noscript>
+    <a href="/en/studio/catalogue/">Browse the chart catalogue</a>
+  </noscript>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-studio-picker]');
+  const family = form?.querySelector<HTMLSelectElement>('[name=family]');
+  const chart = form?.querySelector<HTMLSelectElement>('[name=chart]');
+  if (form && family && chart) {
+    const groups = [...chart.querySelectorAll('optgroup')];
+    family.addEventListener('change', () => {
+      chart.value = '';
+      for (const group of groups)
+        group.disabled = Boolean(
+          family.value && group.dataset.family !== family.value,
+        );
+    });
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (/^\/en\/studio\/chart\/[a-z\d-]+\/$/.test(chart.value))
+        location.assign(chart.value);
+    });
+    form.hidden = false;
+  }
+</script>

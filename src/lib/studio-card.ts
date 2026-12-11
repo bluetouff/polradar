@@ -27,6 +27,7 @@ interface Card {
   page: string;
   scale?: number;
   comparison?: { a: string; b: string; max: number };
+  language?: 'en' | 'fr';
 }
 
 export function studioCard({
@@ -39,7 +40,28 @@ export function studioCard({
   page,
   scale,
   comparison,
+  language = 'fr',
 }: Card): Graphic {
+  const english = language === 'en';
+  const number = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 2 });
+  const difference = new Intl.NumberFormat('en-GB', {
+    maximumFractionDigits: 2,
+    signDisplay: 'exceptZero',
+  });
+  const comparisonScale = (max: number) =>
+    english ? `Shared scale: 0–${max}%` : `Échelle commune de 0 à ${max} %`;
+  const compareReading = (
+    value: number | null,
+    status: string,
+    threshold: number | null,
+  ) => {
+    if (!english) return reading(value, status, threshold);
+    if (value !== null) return number.format(value) + '%';
+    if (status === 'non-teste') return 'Not tested';
+    return threshold === null
+      ? 'Not reported'
+      : '<' + number.format(threshold) + '%';
+  };
   const width = comparison ? 360 : 640;
   const inset = comparison ? 20 : 34;
   const plotWidth = width - 2 * inset;
@@ -87,12 +109,7 @@ export function studioCard({
   if (comparison) {
     body += linesAt(comparison.a, 58, rowSize, '#226e64', 650);
     body += linesAt(comparison.b, 58, rowSize, '#6f4f83', 650);
-    body += linesAt(
-      'Échelle commune de 0 à ' + comparison.max + ' %',
-      58,
-      rowSize,
-      '#3c5c68',
-    );
+    body += linesAt(comparisonScale(comparison.max), 58, rowSize, '#3c5c68');
     y += 12;
   }
   for (const line of lines) {
@@ -105,13 +122,13 @@ export function studioCard({
         {
           side: 'A',
           value: a,
-          label: reading(a, aStatus, aBelow),
+          label: compareReading(a, aStatus, aBelow),
           color: '#226e64',
         },
         {
           side: 'B',
           value: b,
-          label: reading(b, bStatus, bBelow),
+          label: compareReading(b, bStatus, bBelow),
           color: '#6f4f83',
         },
       ];
@@ -125,12 +142,11 @@ export function studioCard({
         body += `<text x="${width - inset}" y="${y}" fill="#19333e" font-size="17" text-anchor="end">${esc(label)}</text>`;
         y += 25;
       }
-      body += linesAt(
-        'Écart ' + (delta === null ? 'indisponible' : points(delta)),
-        58,
-        16,
-        '#365864',
-      );
+      const gap = english
+        ? 'Difference: ' +
+          (delta === null ? 'unavailable' : difference.format(delta) + ' pp')
+        : 'Écart ' + (delta === null ? 'indisponible' : points(delta));
+      body += linesAt(gap, 58, 16, '#365864');
     } else {
       body += linesAt(line.reading, 58, rowSize, '#3c5c68');
     }
@@ -164,7 +180,9 @@ export function studioCard({
     'Polradar · ' +
       (sources.length === 1
         ? sources[0].label
-        : 'Références détaillées dans la légende'),
+        : english
+          ? 'See the caption for full references'
+          : 'Références détaillées dans la légende'),
     61,
     15,
     '#245b68',
@@ -176,7 +194,13 @@ export function studioCard({
     desk,
     date,
     ...(comparison
-      ? [comparison.a, comparison.b, 'Échelle 0 à ' + comparison.max + ' %']
+      ? [
+          comparison.a,
+          comparison.b,
+          english
+            ? comparisonScale(comparison.max)
+            : 'Échelle 0 à ' + comparison.max + ' %',
+        ]
       : []),
     ...lines.map((line) => line.name + ' : ' + line.reading),
     note,

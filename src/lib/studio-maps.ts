@@ -7,6 +7,7 @@ import areas from '../data/territoires/departements.json';
 import sru from '../data/territoires/sru.json';
 import elections from '../data/communes-2022.json';
 import sources from '../data/communes-2022-sources.json';
+import { languagePair } from './english-routes';
 import {
   aplSource,
   aplPage,
@@ -36,7 +37,8 @@ interface MapInput {
   thresholds: number[];
   labels: string[];
 }
-function draw(m: MapInput): Graphic {
+function draw(m: MapInput, language: 'en' | 'fr'): Graphic {
+  const english = language === 'en';
   const group = (n: number | null) =>
     n == null
       ? 4
@@ -69,7 +71,10 @@ function draw(m: MapInput): Graphic {
         '</text>',
     )
     .join('');
-  const legend = [...m.labels, 'Indisponible ou hors champ']
+  const legend = [
+    ...m.labels,
+    english ? 'Unavailable or out of scope' : 'Indisponible ou hors champ',
+  ]
     .map((name, i) => {
       const x = 28 + 290 * (i % 2),
         y = 526 + 25 * Math.floor(i / 2);
@@ -123,11 +128,18 @@ function draw(m: MapInput): Graphic {
       m.definition +
       ' ' +
       m.note +
-      ' Valeurs départementales dans le tableau associé.',
+      (english
+        ? ' Department-level figures appear in the accompanying table.'
+        : ' Valeurs départementales dans le tableau associé.'),
     width,
     height,
     dateLabel: m.date,
-    sources: [m.source, contour],
+    sources: [
+      m.source,
+      english
+        ? { ...contour, label: 'Etalab · Department boundaries, 2026' }
+        : contour,
+    ],
     page: m.page,
   };
 }
@@ -173,7 +185,7 @@ function electionTotals() {
     throw Error('Périmètre communal électoral incomplet');
   return sums;
 }
-export function studioMaps() {
+export function studioMaps(language: 'en' | 'fr' = 'fr') {
   const health: MapInput = {
     family: 'soins',
     id: 'generalistes',
@@ -310,8 +322,96 @@ export function studioMaps() {
       ],
     };
   });
-  return [health, housing, ...electoral].map((m) => ({
+  const figures =
+    language === 'fr'
+      ? [health, housing, ...electoral]
+      : [
+          {
+            ...health,
+            title: 'Access to general practitioners',
+            definition: 'Appointments per year per standardised resident.',
+            note: 'Weighted department averages. Overseas insets use different scales.',
+            source: {
+              ...health.source,
+              label: 'DREES · local access to healthcare, 2024',
+            },
+            cols: [
+              'Department',
+              'Name',
+              'Accessible appointments per year per standardised resident',
+              'Data year',
+              'Source',
+            ],
+            labels: ['Below 3', '3 to under 4', '4 to under 5', '5 or above'],
+          },
+          {
+            ...housing,
+            title: 'Municipalities below their social housing target',
+            date: 'Housing Ministry · inventory at 1 January 2025',
+            definition:
+              'Share of municipalities with a known status in the SRU register.',
+            note: 'Unspecified statuses excluded. Ministry coverage as at 1 January 2026.',
+            source: {
+              ...housing.source,
+              label: 'Housing Ministry · SRU municipal register',
+            },
+            cols: [
+              'Department',
+              'Name',
+              'Municipalities in the register',
+              'Known statuses',
+              'Municipalities below target',
+              'Share below target among known statuses (%)',
+              'Source',
+            ],
+            labels: [
+              'Below 25%',
+              '25% to under 50%',
+              '50% to under 75%',
+              '75% or above',
+            ],
+          },
+          ...electoral.map((map, index) => ({
+            ...map,
+            title:
+              index === 0
+                ? 'First-round turnout in 2022'
+                : 'Second-round turnout in 2022',
+            date:
+              'Interior Ministry · ' +
+              (index === 0 ? '10' : '24') +
+              ' April 2022',
+            definition: 'Percentage of registered voters who cast a ballot.',
+            note: 'Votes cast divided by registered voters across the department’s municipalities.',
+            source: {
+              ...map.source,
+              label:
+                'Interior Ministry · final results for round ' + (index + 1),
+            },
+            cols: [
+              'Department',
+              'Name',
+              'Date',
+              'Registered voters',
+              'Votes cast',
+              'Turnout (%)',
+              'Source',
+            ],
+            labels: [
+              'Below 60%',
+              '60% to under 70%',
+              '70% to under 80%',
+              '80% or above',
+            ],
+          })),
+        ];
+  return figures.map((m) => ({
     ...m,
-    graphic: draw(m),
+    graphic: draw(
+      language === 'en'
+        ? { ...m, page: languagePair(m.page)?.en ?? m.page }
+        : m,
+      language,
+    ),
   }));
 }

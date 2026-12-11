@@ -13,15 +13,33 @@ const paths = new Map([
   ['/hors-ligne/lecteur-v1.css', 'text/css'],
 ]);
 
-function workerLifecycle(failPath) {
+function workerLifecycle(failPath, english = false) {
+  const shell = english
+    ? new Map([
+        ['/en/offline/', 'text/html'],
+        ['/en/offline/lecteur-v1.js', 'text/javascript'],
+        ['/en/offline/lecteur-v1.css', 'text/css'],
+      ])
+    : paths;
   const handlers = new Map();
   const stored = new Map([
     ['polradar-lecteur-v1', new Map(paths)],
     ['autre-cache', new Map()],
   ]);
   const calls = [];
-  runInNewContext(worker, {
+  const script = english
+    ? worker.replace(
+        "const cacheName = 'polradar-lecteur-v2';",
+        "const cacheName = 'polradar-lecteur-en-v2';",
+      )
+    : worker;
+  runInNewContext(script, {
     self: {
+      location: {
+        pathname: english
+          ? '/en/offline/worker-v1.js'
+          : '/hors-ligne/worker-v1.js',
+      },
       addEventListener(name, callback) {
         handlers.set(name, callback);
       },
@@ -57,9 +75,9 @@ function workerLifecycle(failPath) {
     async fetch(path, options) {
       assert.equal(options.credentials, 'omit');
       assert.equal(options.redirect, 'error');
-      assert.ok(paths.has(path));
+      assert.ok(shell.has(path));
       return new Response(path, {
-        headers: { 'Content-Type': paths.get(path) },
+        headers: { 'Content-Type': shell.get(path) },
         status: path === failPath ? 503 : 200,
       });
     },
@@ -88,6 +106,17 @@ test('le cache précédent reste disponible jusqu’à l’activation du nouveau
   await run('activate');
   assert.deepEqual(calls, ['skipWaiting', 'claim']);
   assert.deepEqual([...stored.keys()], ['autre-cache', 'polradar-lecteur-v2']);
+});
+
+test('English activation leaves the French reader cache available', async () => {
+  const { run, stored } = workerLifecycle(undefined, true);
+  await run('install');
+  await run('activate');
+  assert.ok(stored.has('polradar-lecteur-v1'));
+  assert.deepEqual(
+    [...stored.get('polradar-lecteur-en-v2').keys()],
+    ['/en/offline/', '/en/offline/lecteur-v1.js', '/en/offline/lecteur-v1.css'],
+  );
 });
 
 test('un téléchargement interrompu conserve le cache précédent', async () => {

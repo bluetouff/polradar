@@ -4,14 +4,17 @@ import type { Poll } from '../lib/data';
 interface Props {
   rows: Poll[];
   selected: string[];
+  language?: 'en' | 'fr';
 }
-const { rows, selected } = Astro.props;
+const { rows, selected, language = 'fr' } = Astro.props;
+const english = language === 'en';
+const locale = english ? 'en-GB' : 'fr-FR';
 const geometries = [
   chartGeometry(rows, selected, 760),
   chartGeometry(rows, selected, 320),
 ];
 const shortDate = (value: string) =>
-  new Intl.DateTimeFormat('fr-FR', {
+  new Intl.DateTimeFormat(locale, {
     day: 'numeric',
     month: 'short',
     year: 'numeric',
@@ -24,10 +27,16 @@ const shortDate = (value: string) =>
     class:list={['poll-chart', index === 0 ? 'chart-wide' : 'chart-narrow']}
     viewBox={`0 0 ${geometry.width} 320`}
     role="img"
-    aria-label="Évolution des intentions de vote, en pourcentage des intentions exprimées, selon le scénario sélectionné"
+    aria-label={
+      english
+        ? 'Voting intentions over time for the selected scenario'
+        : 'Évolution des intentions de vote, en pourcentage des intentions exprimées, selon le scénario sélectionné'
+    }
   >
     <text x={geometry.left} y="24" class="chart-unit">
-      % des intentions exprimées
+      {english
+        ? '% of expressed voting intentions'
+        : '% des intentions exprimées'}
     </text>
     {geometry.ticks.map((tick) => (
       <g>
@@ -44,7 +53,7 @@ const shortDate = (value: string) =>
           y={tick.y + 4}
           text-anchor="end"
         >
-          {tick.value.toLocaleString('fr-FR')}
+          {tick.value.toLocaleString(locale)}
         </text>
       </g>
     ))}

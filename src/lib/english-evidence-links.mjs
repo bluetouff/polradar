@@ -10,9 +10,27 @@ export const nuclearPowerQuestion = 'What are the proposals on nuclear power?';
 export const nuclearDeterrenceQuestion =
   'What are the proposals on nuclear deterrence?';
 
-export function englishQuestionPath(question, { revision, search, ask } = {}) {
-  const values = new URLSearchParams({ 'q-local': question });
+export const englishSearchFacets = [
+  'candidate',
+  'theme',
+  'type',
+  'year',
+  'archives',
+];
+
+export function englishQuestionPath(
+  question,
+  { revision, search, ask, filters } = {},
+) {
+  const values = new URLSearchParams();
+  if (question) values.set('q-local', question);
   if (revision) values.set('revision', revision);
   if (search) values.set('mode', 'recherche');
-  return (ask ? '/en/ask/' : englishSearchPath) + '#' + values.toString();
+  for (const key of englishSearchFacets) {
+    const value = filters?.get(key);
+    if (value) values.set(key, value);
+  }
+  return (
+    (ask ? '/en/ask/' : englishSearchPath) + (values.size ? '#' + values : '')
+  );
 }

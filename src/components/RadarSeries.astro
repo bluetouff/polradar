@@ -3,21 +3,34 @@ import RadarChooser from './RadarChooser.astro';
 import RadarObservation from './RadarObservation.astro';
 import RadarSeriesPlot from './RadarSeriesPlot.astro';
 import { evidenceFor, historicalCandidates, series } from '../lib/radar/data';
-import { percent, points, seriesFrame } from '../lib/radar/graphics.mjs';
+import {
+  percent as frenchPercent,
+  points as frenchPoints,
+  seriesFrame,
+} from '../lib/radar/graphics.mjs';
 import { scenarioDisplayTitle } from '../lib/radar/presentation.mjs';
 import { radarCitation } from '../lib/radar/publication';
-import { documentedPolls, formatDate } from '../lib/data';
+import { documentedPolls, formatDate as frenchDate } from '../lib/data';
+import { englishDate } from '../lib/english';
+import { englishPollScenario } from '../lib/english-poll-labels';
+import { englishPollObservation } from '../lib/english-polls';
+import EnglishPollSources from './EnglishPollSources.astro';
 
 interface Props {
   historicalCandidate?: string;
+  language?: 'en' | 'fr';
 }
-const { historicalCandidate } = Astro.props;
+const { historicalCandidate, language = 'fr' } = Astro.props;
+const english = language === 'en';
+const t = (fr: string, en: string) => (english ? en : fr);
+const locale = t('fr-FR', 'en-GB');
+const formatDate = english ? englishDate : frenchDate;
 const historical = historicalCandidate !== undefined;
 const selections = historical
   ? (historicalCandidates.get(historicalCandidate) ?? [])
   : series;
 
-const readingDate = new Intl.DateTimeFormat('fr-FR', {
+const readingDate = new Intl.DateTimeFormat(locale, {
   day: 'numeric',
   month: 'short',
   year: 'numeric',
@@ -25,16 +38,24 @@ const readingDate = new Intl.DateTimeFormat('fr-FR', {
 });
 
 const pollsById = new Map(documentedPolls.map((poll) => [poll.id, poll]));
-const pointNumber = new Intl.NumberFormat('fr-FR', {
+const pointNumber = new Intl.NumberFormat(locale, {
   maximumFractionDigits: 2,
 });
+const percent = (value: number) =>
+  english ? pointNumber.format(value) + '%' : frenchPercent(value);
+const points = (value: number) =>
+  english
+    ? `${value > 0 ? '+' : ''}${pointNumber.format(value)} pp`
+    : frenchPoints(value);
 const pointCount = (value: number) => {
   const count = Math.abs(value);
   return pointNumber.format(count) + (count > 1 ? ' points' : ' point');
 };
 
 const scenario = (row: (typeof selections)[number]) => {
-  const candidates = pollsById.get(row.referenceObservationId)?.results;
+  const poll = pollsById.get(row.referenceObservationId);
+  const candidates = poll?.results;
+  if (english && poll) return englishPollScenario(poll);
   if (row.round !== 'second')
     return scenarioDisplayTitle(row.scenario, candidates?.length);
   const opponents = candidates?.filter(({ id }) => id !== row.candidateId);
@@ -48,11 +69,20 @@ const directReading = (change: Change) => {
   const from = formatDate(evidenceFor(change.previousId).end);
   const to = formatDate(evidenceFor(change.observationId).end);
   if (change.belowResolution)
-    return `Chez ${change.institute}, l’écart entre le ${from} et le ${to} est inférieur à la précision des chiffres publiés.`;
+    return t(
+      `Chez ${change.institute}, l’écart entre le ${from} et le ${to} est inférieur à la précision des chiffres publiés.`,
+      `The change between ${from} and ${to} is smaller than the precision of ${change.institute}’s published figures.`,
+    );
   if (change.delta === 0)
-    return `${change.institute} mesure ${percent(change.current)} le ${from}, puis de nouveau le ${to}.`;
+    return t(
+      `${change.institute} mesure ${percent(change.current)} le ${from}, puis de nouveau le ${to}.`,
+      `${change.institute} reported ${percent(change.current)} on both ${from} and ${to}.`,
+    );
   const direction = change.delta > 0 ? 'de plus' : 'de moins';
-  return `${change.institute} passe de ${percent(change.previous)} le ${from} à ${percent(change.current)} le ${to}, soit ${pointCount(change.delta)} ${direction} pour la même hypothèse.`;
+  return t(
+    `${change.institute} passe de ${percent(change.previous)} le ${from} à ${percent(change.current)} le ${to}, soit ${pointCount(change.delta)} ${direction} pour la même hypothèse.`,
+    `${change.institute} went from ${percent(change.previous)} on ${from} to ${percent(change.current)} on ${to}, a change of ${points(change.delta)} for the same scenario.`,
+  );
 };
 
 function comparisonReading(row: (typeof selections)[number]) {
@@ -62,17 +92,26 @@ function comparisonReading(row: (typeof selections)[number]) {
     if (median !== null) {
       const direction =
         median === 0 ? '' : median > 0 ? ' de plus' : ' de moins';
-      return `L’écart médian dans les enquêtes comparables de ${count} instituts est de ${pointCount(median)}${direction}.`;
+      return t(
+        `L’écart médian dans les enquêtes comparables de ${count} instituts est de ${pointCount(median)}${direction}.`,
+        `The median change across comparable surveys from ${count} pollsters was ${points(median)}.`,
+      );
     }
     if (pairs.length > 1)
-      return `${pairs.length} instituts ont publié chacun deux enquêtes comparables. Le détail de leurs évolutions figure dans les sources.`;
+      return t(
+        `${pairs.length} instituts ont publié chacun deux enquêtes comparables. Le détail de leurs évolutions figure dans les sources.`,
+        `${pairs.length} pollsters each published two comparable surveys. The sources list the changes for each pollster.`,
+      );
     return null;
   }
 
   const [latest, previous] = row.observations;
   // The documented historical series groups separate surveys of one institute.
   return previous && previous.end !== latest.end
-    ? `Lors de la précédente enquête du même institut, terminée le ${formatDate(previous.end)}, le score publié était de ${percent(previous.value)}.`
+    ? t(
+        `Lors de la précédente enquête du même institut, terminée le ${formatDate(previous.end)}, le score publié était de ${percent(previous.value)}.`,
+        `The same pollster reported ${percent(previous.value)} in its previous survey, which ended on ${formatDate(previous.end)}.`,
+      )
     : null;
 }
 
@@ -141,24 +180,39 @@ const panels = historical
 <section id="series" class="radar-section" aria-labelledby="titre-series">
   <div class="radar-follow-nav">
     <h2 id="titre-series">
-      {historical ? 'Choisir une hypothèse' : 'Suivre un candidat'}
+      {historical
+        ? t('Choisir une hypothèse', 'Choose a scenario')
+        : t('Suivre un candidat', 'Follow a candidate in the polls')}
     </h2>
     {!historical && historicalCandidates.size > 0 && (
-      <a href="/radar/suivre/" aria-label="Historique des sondages comparables">
-        Historique
+      <a
+        href={t('/radar/suivre/', '/en/radar/poll-history/')}
+        aria-label={t(
+          'Historique des sondages comparables',
+          'Comparable polling history',
+        )}
+      >
+        {t('Historique', 'Polling history')}
       </a>
     )}
   </div>
   {!selections.length && (
     <p class="radar-absence">
-      Aucune mesure documentée pour cette période.{' '}
-      <a href="/sondages/">Voir les enquêtes antérieures</a>.
+      {t(
+        'Aucune mesure documentée pour cette période.',
+        'There are no documented readings for this period.',
+      )}{' '}
+      <a href={t('/sondages/', '/en/polls/')}>
+        {t('Voir les enquêtes antérieures', 'Browse earlier surveys')}
+      </a>
+      .
     </p>
   )}
   <RadarChooser
     scope="series"
-    groupLabel="Candidat"
-    itemLabel="Hypothèse testée"
+    groupLabel={t('Candidat', 'Candidate')}
+    itemLabel={t('Hypothèse testée', 'Scenario tested')}
+    {language}
     groups={groups}
     selectedId={initial?.id}
     fixedGroup={historical}
@@ -203,25 +257,38 @@ const panels = historical
           <div class="radar-panel-body">
             {observations.length === 0 ? (
               <p class="radar-absence">
-                Aucun score précis publié pour cette hypothèse sur la période.{' '}
+                {t(
+                  'Aucun score précis publié pour cette hypothèse sur la période.',
+                  'There is no exact published score for this scenario in the period.',
+                )}{' '}
                 <a
                   href={evidenceFor(row.referenceObservationId).result.url}
                   rel="noreferrer"
                 >
-                  Consulter les résultats
+                  {t('Consulter les résultats', 'Read the results')}
                 </a>
                 .
               </p>
             ) : single && singleSource ? (
               <div class="radar-single-reading" data-radar-follow-reading>
-                <p>Une seule mesure sur la période.</p>
                 <p>
-                  <strong>{percent(single.value)}</strong> des intentions
-                  exprimées, selon {single.institute}. Enquête terminée le{' '}
+                  {t(
+                    'Une seule mesure sur la période.',
+                    'One published reading in this period.',
+                  )}
+                </p>
+                <p>
+                  <strong>{percent(single.value)}</strong>{' '}
+                  {t(
+                    'des intentions exprimées, selon',
+                    'of expressed voting intentions, according to',
+                  )}{' '}
+                  {single.institute}.{' '}
+                  {t('Enquête terminée le', 'Fieldwork ended on')}{' '}
                   <time datetime={single.end}>{formatDate(single.end)}</time>.
                 </p>
                 <a href={singleSource.url} rel="noreferrer">
-                  Résultats, page {singleSource.page}
+                  {t('Résultats, page', 'Results, page')} {singleSource.page}
                 </a>
               </div>
             ) : (
@@ -230,16 +297,20 @@ const panels = historical
                   <div>
                     <h4>
                       {latest.length === 1
-                        ? 'Dernière mesure'
-                        : 'Dernières mesures'}
+                        ? t('Dernière mesure', 'Latest reading')
+                        : t('Dernières mesures', 'Latest readings')}
                     </h4>
                     <ul class="radar-latest-readings" role="list">
                       {latest.map(({ value, institute, end }) => (
                         <li>
                           <strong>{percent(value)}</strong>{' '}
                           <span>
-                            des intentions exprimées, selon {institute}. Enquête
-                            terminée le{' '}
+                            {t(
+                              'des intentions exprimées, selon',
+                              'of expressed voting intentions, according to',
+                            )}{' '}
+                            {institute}.{' '}
+                            {t('Enquête terminée le', 'Fieldwork ended on')}{' '}
                             <time datetime={end}>{formatDate(end)}</time>.
                           </span>
                         </li>
@@ -254,9 +325,11 @@ const panels = historical
                   class="radar-follow-layout"
                   data-plot={!!frame || undefined}
                 >
-                  {frame && <RadarSeriesPlot {observations} {frame} />}
+                  {frame && (
+                    <RadarSeriesPlot {observations} {frame} {language} />
+                  )}
                   <section class="radar-follow-readings">
-                    <h4>Mesures et sources</h4>
+                    <h4>{t('Mesures et sources', 'Readings and sources')}</h4>
                     <ol role="list">
                       {observations.map((observation) => {
                         const { result } = evidenceFor(
@@ -274,7 +347,8 @@ const panels = historical
                             )}
                             <strong>{percent(observation.value)}</strong>
                             <a href={result.url} rel="noreferrer">
-                              Résultats, page {result.page}
+                              {t('Résultats, page', 'Results, page')}{' '}
+                              {result.page}
                             </a>
                           </li>
                         );
@@ -285,36 +359,64 @@ const panels = historical
               </div>
             )}
             <details class="radar-evidence">
-              <summary>Voir les données et les notices</summary>
+              <summary>
+                {t(
+                  'Voir les données et les notices',
+                  'Read the data and official notices',
+                )}
+              </summary>
               {scenario(row) !== row.scenario && (
-                <p>Hypothèse publiée · {row.scenario}</p>
+                <p>
+                  {t('Hypothèse publiée', 'Original scenario label')} ·{' '}
+                  <span lang="fr">{row.scenario}</span>
+                </p>
               )}
               {nominees.length > 0 && (
                 <p>
-                  Personnes testées ·{' '}
+                  {t('Personnes testées', 'Candidates tested')} ·{' '}
                   {nominees.map(({ name }) => name).join(', ')}
                 </p>
               )}
-              <p>
-                {row.population} · {row.base} · {row.method}
-              </p>
+              {!english && (
+                <p>
+                  {row.population} · {row.base} · {row.method}
+                </p>
+              )}
               {observations.length > 1 && variation && dispersion && (
                 <div class="radar-result radar-statistics">
-                  <section aria-label="Variation entre terrains comparables">
-                    <h3>Variation à périmètre constant</h3>
+                  <section
+                    aria-label={t(
+                      'Variation entre terrains comparables',
+                      'Change between comparable surveys',
+                    )}
+                  >
+                    <h3>
+                      {t(
+                        'Variation à périmètre constant',
+                        'Change within the same scenario',
+                      )}
+                    </h3>
                     {variation.median === null ? (
                       <p>
-                        {variation.count} institut(s) avec deux terrains
-                        comparables. Médiane à partir de trois.
+                        {t(
+                          `${variation.count} institut(s) avec deux terrains comparables. Médiane à partir de trois.`,
+                          `${variation.count} pollster(s) with two comparable surveys. The median requires at least three.`,
+                        )}
                       </p>
                     ) : (
                       <p class="radar-value">
                         {points(variation.median)}{' '}
-                        <small>sur {variation.count} instituts</small>
+                        <small>
+                          {t('sur', 'across')} {variation.count}{' '}
+                          {t('instituts', 'pollsters')}
+                        </small>
                       </p>
                     )}
                     {variation.iqr !== null && (
-                      <p>Écart interquartile {points(variation.iqr)}.</p>
+                      <p>
+                        {t('Écart interquartile', 'Interquartile range')}{' '}
+                        {points(variation.iqr)}.
+                      </p>
                     )}
                     {variation.pairs.length > 0 && (
                       <ul class="radar-observed-deltas">
@@ -324,37 +426,54 @@ const panels = historical
                               {point.institute} · {points(point.delta)}
                             </strong>
                             {' · '}
-                            {percent(point.previous)} le{' '}
+                            {percent(point.previous)} {t('le', 'on')}{' '}
                             {formatDate(evidenceFor(point.previousId).end)}
                             {' → '}
-                            {percent(point.current)} le{' '}
+                            {percent(point.current)} {t('le', 'on')}{' '}
                             {formatDate(evidenceFor(point.observationId).end)}
                             {point.belowResolution &&
-                              ' · écart inférieur à la précision publiée'}
+                              t(
+                                ' · écart inférieur à la précision publiée',
+                                ' · change below the precision of the published figures',
+                              )}
                           </li>
                         ))}
                       </ul>
                     )}
                   </section>
-                  <section aria-label="Dispersion entre instituts">
-                    <h3>Écart entre instituts</h3>
+                  <section
+                    aria-label={t(
+                      'Dispersion entre instituts',
+                      'Spread across pollsters',
+                    )}
+                  >
+                    <h3>
+                      {t('Écart entre instituts', 'Spread across pollsters')}
+                    </h3>
                     {dispersion.median === null ? (
                       <p>
-                        {dispersion.count} institut(s) dans les 14 derniers
-                        jours. Médiane et amplitude à partir de trois.
+                        {t(
+                          `${dispersion.count} institut(s) dans les 14 derniers jours. Médiane et amplitude à partir de trois.`,
+                          `${dispersion.count} pollster(s) in the past 14 days. The median and spread require at least three.`,
+                        )}
                       </p>
                     ) : (
                       <>
                         <p class="radar-value">
                           {percent(dispersion.median)}{' '}
                           <small>
-                            médiane sur {dispersion.count} instituts
+                            {t('médiane sur', 'median across')}{' '}
+                            {dispersion.count} {t('instituts', 'pollsters')}
                           </small>
                         </p>
                         <p>
-                          Amplitude {points(dispersion.amplitude!)}
+                          {t('Amplitude', 'Spread')}{' '}
+                          {points(dispersion.amplitude!)}
                           {dispersion.iqr !== null &&
-                            ' · écart interquartile ' + points(dispersion.iqr)}
+                            t(
+                              ' · écart interquartile ',
+                              ' · interquartile range ',
+                            ) + points(dispersion.iqr)}
                           .
                         </p>
                       </>
@@ -373,7 +492,10 @@ const panels = historical
                     return (
                       <li>
                         <a href={href} rel="noreferrer">
-                          Justification du rapprochement
+                          {t(
+                            'Justification du rapprochement',
+                            'Evidence for grouping these surveys',
+                          )}
                           {number && ' · ' + number}
                           {page && ' · p. ' + page}
                         </a>
@@ -382,11 +504,15 @@ const panels = historical
                   })}
                 </ul>
               )}
-              {evidenceIds.map((id) => (
-                <RadarObservation id={id} />
-              ))}
-              {!evidenceIds.length && (
-                <RadarObservation id={row.referenceObservationId} />
+              {(evidenceIds.length
+                ? evidenceIds
+                : [row.referenceObservationId]
+              ).map((id) =>
+                english ? (
+                  <EnglishPollSources poll={englishPollObservation(id)} />
+                ) : (
+                  <RadarObservation id={id} />
+                ),
               )}
               {historical && 'url' in row ? (
                 <p class="radar-citation">
@@ -394,14 +520,25 @@ const panels = historical
                 </p>
               ) : (
                 <p class="radar-citation">
-                  <a href={'#' + row.id}>Lien direct vers cette série</a>
+                  <a href={'#' + row.id}>
+                    {t(
+                      'Lien direct vers cette série',
+                      'Direct link to this series',
+                    )}
+                  </a>
                 </p>
               )}
             </details>
             {!historical && historicalCandidates.has(row.candidateId) && (
               <p class="radar-follow-link">
-                <a href={'/radar/suivre/' + row.candidateId + '/'}>
-                  Historique · {row.name}
+                <a
+                  href={
+                    t('/radar/suivre/', '/en/radar/poll-history/') +
+                    row.candidateId +
+                    '/'
+                  }
+                >
+                  {t('Historique', 'Polling history')} · {row.name}
                 </a>
               </p>
             )}
@@ -414,8 +551,11 @@ const panels = historical
     <details class="radar-catalogue" id="series-catalogue">
       <summary>
         {historical
-          ? 'Toutes les hypothèses testées'
-          : 'Toutes les hypothèses testées par candidat'}
+          ? t('Toutes les hypothèses testées', 'All scenarios tested')
+          : t(
+              'Toutes les hypothèses testées par candidat',
+              'All scenarios by candidate',
+            )}
       </summary>
       {groups.map(({ id, label, items }) => (
         <details open={historical} data-radar-option-group={id}>
@@ -433,9 +573,10 @@ const panels = historical
   )}
   {!historical && (
     <p class="radar-note">
-      Pour mesurer l’évolution, le Radar compare la dernière enquête des 14
-      derniers jours de chaque institut à une enquête comparable menée environ
-      un mois plus tôt.
+      {t(
+        'Pour mesurer l’évolution, le Radar compare la dernière enquête des 14 derniers jours de chaque institut à une enquête comparable menée environ un mois plus tôt.',
+        'The Radar measures change by comparing each pollster’s latest survey in the past 14 days with a comparable survey from about a month earlier.',
+      )}
     </p>
   )}
 </section>

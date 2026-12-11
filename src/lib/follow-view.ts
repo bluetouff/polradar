@@ -1,6 +1,11 @@
 export interface ChangeState {
-  fields: { label: string; text: string }[];
-  sources: { label: string; url: string; locator?: string }[];
+  fields: { label: string; text: string; lang?: 'en' | 'fr' }[];
+  sources: {
+    label: string;
+    url: string;
+    locator?: string;
+    lang?: 'en' | 'fr';
+  }[];
 }
 export interface Change {
   id: string;
@@ -13,6 +18,8 @@ export interface Change {
   label: string;
   title: string;
   context: string;
+  titleLang?: 'en' | 'fr';
+  contextLang?: 'en' | 'fr';
   href: string;
   before: ChangeState | null;
   after: ChangeState | null;

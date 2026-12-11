@@ -56,6 +56,7 @@ export function initializeComparePicker(
 ) {
   const dialog = document.querySelector<HTMLDialogElement>('#compare-picker')!;
   if (typeof dialog.showModal !== 'function') return;
+  const english = document.documentElement.lang === 'en';
   const input = dialog.querySelector<HTMLInputElement>(
     '#compare-picker-search',
   )!;
@@ -108,10 +109,19 @@ export function initializeComparePicker(
     });
     results.replaceChildren(...rows);
     results.scrollTop = 0;
-    const kind = searchingQuestions ? 'question' : 'candidature';
-    if (!matches.length) count.textContent = `Aucune ${kind} trouvée`;
+    const kind = searchingQuestions
+      ? 'question'
+      : english
+        ? 'candidate'
+        : 'candidature';
+    if (!matches.length)
+      count.textContent = english
+        ? `No matching ${kind}s`
+        : `Aucune ${kind} trouvée`;
     else if (matches.length > visible.length)
-      count.textContent = `${visible.length} questions affichées sur ${matches.length}. Affinez la recherche.`;
+      count.textContent = english
+        ? `Showing ${visible.length} of ${matches.length} questions. Narrow your search to see more.`
+        : `${visible.length} questions affichées sur ${matches.length}. Affinez la recherche.`;
     else
       count.textContent = `${matches.length} ${kind}${matches.length === 1 ? '' : 's'}`;
   }
@@ -159,8 +169,8 @@ export function initializeComparePicker(
   bind(
     question,
     document.querySelector<HTMLButtonElement>('#compare-question-search')!,
-    'Filtrer les questions',
-    'Mot-clé ou thème',
+    english ? 'Filter questions' : 'Filtrer les questions',
+    english ? 'Keyword or topic' : 'Mot-clé ou thème',
   );
   candidates.forEach((select, index) => {
     bind(
@@ -168,8 +178,10 @@ export function initializeComparePicker(
       select.parentElement!.querySelector<HTMLButtonElement>(
         '[data-candidate-search]',
       )!,
-      `Chercher la candidature ${index + 1}`,
-      'Prénom ou nom',
+      english
+        ? `Find candidate ${index + 1}`
+        : `Chercher la candidature ${index + 1}`,
+      english ? 'First or last name' : 'Prénom ou nom',
     );
   });
 }

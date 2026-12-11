@@ -27,11 +27,10 @@ const topic = englishTopics.find(({ id }) => id === record.measure.theme);
 const original =
   '/mesures/' + record.measure.id + '/#version-' + record.version.number;
 const englishRecord =
-  current &&
-  (policy.detailHref ??
-    (topic && record.measure.scope !== 'archive'
-      ? englishPolicyPath(record.candidate, topic.slug) + '#' + policy.versionId
-      : undefined));
+  policy.recordHref ??
+  (current && topic && record.measure.scope !== 'archive'
+    ? englishPolicyPath(record.candidate, topic.slug) + '#' + policy.versionId
+    : undefined);
 ---
 
 <Base

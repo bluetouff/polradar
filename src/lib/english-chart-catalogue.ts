@@ -3,7 +3,7 @@ import { englishDate } from './english';
 import { englishEconomy } from './english-economy';
 import { englishProgrammeTracks } from './english-programme-evolution';
 import { englishBallotRegister, englishChambers } from './english-votes';
-import { candidateById } from './data';
+import { candidateById, documentedPolls, polls } from './data';
 import { budgetById } from './visual-data';
 import {
   retirementBirthLabel,
@@ -11,6 +11,10 @@ import {
 } from './english-retirement-comparison';
 import { languagePair } from './english-routes';
 import type { studioItems } from './studio';
+import { englishPollScenario } from './english-poll-labels';
+import { englishPollRecordPath } from './english-polls';
+import { pairs, evidenceFor } from './radar/data';
+import { englishRetirement } from './documentary-english';
 
 type Item = (typeof studioItems)[number];
 
@@ -22,6 +26,13 @@ const tracks = new Map(
   englishProgrammeTracks.map((track) => [track.id, track]),
 );
 const budgetCopy: Record<string, string> = budgets;
+const observations = new Map(
+  [...polls, ...documentedPolls].map((row) => [row.id, row]),
+);
+const comparisons = new Map(pairs.map((pair) => [pair.id, pair]));
+const retirementCriteria = new Map(
+  englishRetirement.map((row) => [row.id, row]),
+);
 const individual: Record<string, string> = {
   'fiscalite-csg': 'CSG social levy on three gross salaries',
   'logement-deficit-sru': 'Municipalities below their social housing target',
@@ -62,6 +73,21 @@ export function englishChartLabel(item: Item): {
         (id.endsWith('-periode-recente') ? window : 'Full series');
       page = '/en/economy/' + row.id + '/';
     }
+  } else if (item.family === 'sondages') {
+    const poll = observations.get(id);
+    if (poll) {
+      translated = poll.institute + ' · ' + englishPollScenario(poll);
+      page = englishPollRecordPath(id);
+    }
+  } else if (item.family === 'radar') {
+    const pair = id === 'configurations' ? pairs[0] : comparisons.get(id);
+    if (pair) {
+      translated = `${pair.institute} · ${englishDate(evidenceFor(pair.aId).published!)} · Scenarios ${pair.aNumber} and ${pair.bNumber}`;
+      page = '/en/radar/surveys/' + pair.surveyId + '/#' + pair.id;
+    } else if (id === 'priorites') {
+      translated = 'Priorities for the next president and government';
+      page = '/en/radar/#preoccupations-programmes';
+    }
   } else if (item.family === 'scrutins') {
     const row = ballots.get(id);
     if (row?.copy.language === 'en') {
@@ -86,13 +112,22 @@ export function englishChartLabel(item: Item): {
       translated = row.name + ' · ' + row.title;
       page = row.url;
     }
+    if (id === 'ce-qui-a-change') {
+      translated = 'Documented programme changes';
+      page = '/en/evolution/';
+    }
   } else if (item.family === 'retraites') {
     const cohort = /^\/graphiques\/retraites\/([a-z0-9-]+)\.svg$/u.exec(
       item.live,
     )?.[1];
     if (cohort) {
-      translated = 'Date of birth · ' + retirementBirthLabel(cohort);
+      translated = 'Pensions · ' + retirementBirthLabel(cohort);
       page = englishRetirementCohortUrl(cohort);
+    }
+    const criteria = retirementCriteria.get(id);
+    if (criteria) {
+      translated = 'Retirement conditions · ' + criteria.author;
+      page = criteria.url;
     }
   } else if (item.family === 'arcom') {
     const month = /^(\d{4}-\d{2})-/u.exec(id)?.[1];
@@ -112,6 +147,12 @@ export function englishChartLabel(item: Item): {
     translated = item.label;
     page = '/en/prediction-markets/';
   }
+  if (
+    item.family === 'soins' ||
+    item.family === 'logement' ||
+    item.family === 'fiscalite'
+  )
+    page = '/en' + path + (fragment ? '#' + fragment : '');
   return {
     label: translated ?? item.label,
     language: translated ? 'en' : 'fr',

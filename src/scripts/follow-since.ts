@@ -11,8 +11,8 @@ import { english, t } from './browser-copy';
 
 type Prefs = { candidates: string[]; themes: string[] };
 type Period = '24' | '168' | 'visit';
-function original<T extends HTMLElement>(node: T) {
-  if (english) node.lang = 'fr';
+function localized<T extends HTMLElement>(node: T, lang?: 'fr' | 'en') {
+  if (english && lang) node.lang = lang;
   return node;
 }
 
@@ -38,8 +38,8 @@ function statePanel(side: 'before' | 'after', state: ChangeState | null) {
   const info = el('dl');
   for (const field of state.fields)
     info.append(
-      original(el('dt', field.label)),
-      original(el('dd', field.text)),
+      el('dt', field.label),
+      localized(el('dd', field.text), field.lang),
     );
   panel.append(info);
   if (state.sources.length) {
@@ -55,8 +55,8 @@ function statePanel(side: 'before' | 'after', state: ChangeState | null) {
     );
     for (const ref of state.sources) {
       const item = el('li');
-      item.append(original(anchor(ref.label, ref.url)));
-      if (ref.locator) item.append(original(el('small', ref.locator)));
+      item.append(localized(anchor(ref.label, ref.url), ref.lang ?? 'fr'));
+      if (ref.locator) item.append(localized(el('small', ref.locator), 'fr'));
       list.append(item);
     }
     sources.append(list);
@@ -80,13 +80,13 @@ function changeCard(row: Change, names: Map<string, string>) {
   meta.append(el('span', kind, 'since-kind'), time);
   const person = names.get(row.candidate) ?? row.candidate;
   const author = row.author
-    ? row.author + t(' · dossier ', ' · candidate file for ') + person
+    ? row.author + t(' · dossier ', ' · in the dossier for ') + person
     : person;
   card.append(
     meta,
     el('p', author, 'change-author'),
-    original(el('h3', row.title)),
-    original(el('p', row.context, 'change-context')),
+    localized(el('h3', row.title), row.titleLang),
+    localized(el('p', row.context, 'change-context'), row.contextLang),
   );
   const states = el('div', undefined, 'change-states');
   states.append(
@@ -112,7 +112,6 @@ function changeCard(row: Change, names: Map<string, string>) {
           : t('Consulter la fiche', 'Open the record'),
     row.href,
   );
-  if (english) source.hreflang = 'fr';
   links.append(source, permalink);
   card.append(states, links);
   return card;
@@ -174,15 +173,26 @@ export function mountChangeFeed(
   const loadDay = (day: string) => {
     let data = cache.get(day);
     if (!data) {
-      data = fetch('/api/suivi/' + day + '.json', {
+      data = fetch(t('/api/suivi/', '/en/watchlist/changes/') + day + '.json', {
         credentials: 'omit',
         redirect: 'error',
       })
-        .then((r) => {
+        .then(async (r) => {
           if (!r.ok) throw Error('Journal indisponible');
-          return r.json() as Promise<(Change | string)[]>;
+          if (!english)
+            return expand((await r.json()) as (Change | string)[], day);
+          const journal = (await r.json()) as {
+            sourceCommit: string | null;
+            entries: Change[];
+          };
+          if (
+            journal.sourceCommit !==
+            document.getElementById('follow-app')?.dataset.revision
+          )
+            throw Error('Journal edition changed');
+          await expand(journal.entries, day);
+          return journal.entries;
         })
-        .then((entries) => expand(entries, day))
         .catch((err) => {
           cache.delete(day);
           throw err;

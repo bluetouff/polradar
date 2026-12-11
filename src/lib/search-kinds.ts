@@ -18,6 +18,26 @@ export const searchKinds: Record<string, string> = {
   indicateur: 'Indicateur économique',
   simulateur: 'Simulateur',
 };
+export const englishSearchKinds: Record<string, string> = {
+  breve: 'Campaign brief',
+  question: 'Policy question',
+  mesure: 'Proposal',
+  candidat: 'Candidate',
+  theme: 'Topic',
+  dossier: 'Dossier',
+  source: 'Source',
+  sondage: 'Poll',
+  evenement: 'Timeline entry',
+  vote: 'Vote dossier',
+  evolution: 'Programme change',
+  agenda: 'Campaign event',
+  verification: 'Documented claim',
+  repere: 'Institutional guide',
+  droit: 'Current law',
+  territoire: 'Local data',
+  indicateur: 'Economic indicator',
+  simulateur: 'Calculator',
+};
 const icons: Record<string, string> = {
   breve: 'source',
   vote: 'vote',

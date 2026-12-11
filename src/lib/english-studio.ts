@@ -6,7 +6,7 @@ import {
   pollValue,
   shortFieldwork,
   studioPage,
-  type EnglishStudioChart,
+  type EnglishPoll,
 } from './english-polls';
 import { creditStudioGraphic, studioRights } from './studio-rights';
 import { pollCommissioner } from './poll-commissioner';
@@ -32,10 +32,10 @@ function chartText(
   return `<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${color}"${end ? ' text-anchor="end"' : ''}${constrain ? ` textLength="${room}" lengthAdjust="spacingAndGlyphs"` : ''}>${escapeXml(value)}</text>`;
 }
 
-export function englishGraphic(chart: EnglishStudioChart): Graphic {
+export function englishGraphic(chart: EnglishPoll, page?: string): Graphic {
   const { evidence } = chart.series[0];
   const count = chart.series.length;
-  const scale = pollScale(chart.rows);
+  const scale = chart.scale ?? pollScale(chart.rows);
   const step = count === 2 ? 55 : 38;
   const roster = [
     ...(chart.changes?.added.length
@@ -92,7 +92,12 @@ ${chartText(sourceLine, inset, height - 19, 13, { color: '#365f69' })}
     title: chart.title,
     alt: chart.title + ' · ' + evidence.institute + ', fieldwork ' + dates,
     dateLabel: 'Fieldwork ' + dates,
-    page: 'https://polradar.fr' + studioPage(chart.slug),
+    page:
+      'https://polradar.fr' +
+      (page ??
+        studioPage(
+          'slug' in chart && typeof chart.slug === 'string' ? chart.slug : '',
+        )),
     sources: chart.series.flatMap(({ label, evidence: item }) => [
       {
         label: label + ' · Official notice, p. ' + item.notice.page,
@@ -107,7 +112,7 @@ ${chartText(sourceLine, inset, height - 19, 13, { color: '#365f69' })}
   return creditStudioGraphic(data, count === 2 ? 'radar' : 'sondages', 'en');
 }
 
-export function englishGraphicCsv(chart: EnglishStudioChart) {
+export function englishGraphicCsv(chart: EnglishPoll) {
   const header = [
     'Candidate',
     'Scenario',

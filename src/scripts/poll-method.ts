@@ -1,7 +1,18 @@
 import { pollNoticeLabel } from '../lib/features.mjs';
 import { pollMethodFacts, pollUncertainty } from '../lib/poll-method';
 import type { DocumentedPoll } from '../lib/data';
-import { anchor, date, el } from './ui';
+import { anchor, date as frenchDate, el } from './ui';
+import { english, t } from './browser-copy';
+import { englishPollCopy } from '../lib/english-poll-labels';
+
+const locale = english ? 'en' : 'fr';
+const formatter = new Intl.DateTimeFormat('en-GB', {
+  dateStyle: 'long',
+  timeZone: 'UTC',
+});
+const date = english
+  ? (value: string) => formatter.format(new Date(value + 'T12:00:00Z'))
+  : frenchDate;
 
 export function renderPollMethod(
   frame: HTMLElement,
@@ -13,7 +24,7 @@ export function renderPollMethod(
     sources.find((source) => source.id === id)!.url;
   notice.href = sourceUrl(poll.noticeSource) + '#page=' + poll.noticePage;
   notice.querySelector('span')!.textContent =
-    `${pollNoticeLabel(poll)}, page ${poll.noticePage} ↗`;
+    `${t(pollNoticeLabel(poll), 'Official source')}, page ${poll.noticePage} ↗`;
 
   const question = poll.question?.status === 'verifiee' ? poll.question : null;
   const verified = frame.querySelector<HTMLElement>('[data-poll-question]')!;
@@ -21,15 +32,22 @@ export function renderPollMethod(
   frame.querySelector<HTMLElement>('[data-poll-unverified]')!.hidden =
     Boolean(question);
   if (question) {
-    verified.querySelector('blockquote')!.textContent = question.wording;
+    const blockquote = verified.querySelector('blockquote')!;
+    const copy = english
+      ? englishPollCopy(question.wording, 'questions')
+      : { text: question.wording, language: 'fr' };
+    blockquote.textContent = copy.text;
+    blockquote.lang = copy.language;
     verified.querySelector('[data-poll-base]')!.textContent = question.base;
     const link = verified.querySelector<HTMLAnchorElement>(
       '[data-poll-question-link]',
     )!;
     link.href = sourceUrl(question.sourceId) + '#page=' + question.page;
     link.textContent = `Questionnaire, p. ${question.page}`;
-    verified.querySelector('[data-poll-checked]')!.textContent =
-      `Vérifié le ${date(question.checked)}.`;
+    verified.querySelector('[data-poll-checked]')!.textContent = t(
+      `Vérifié le ${date(question.checked)}.`,
+      `Verified on ${date(question.checked)}.`,
+    );
     const equivalence = verified.querySelector<HTMLElement>(
       '[data-poll-equivalence]',
     )!;
@@ -37,10 +55,13 @@ export function renderPollMethod(
     equivalence.textContent = question.equivalence?.reason ?? '';
   }
 
-  const facts = pollMethodFacts(poll, date).map(
-    ({ label, value, link, wide }) => {
+  const facts = pollMethodFacts(poll, date, locale).map(
+    ({ label, value, link, wide, lang }) => {
       const row = el('div', undefined, wide ? 'poll-fact-wide' : undefined);
-      const detail = el('dd', value);
+      const detail = el('dd');
+      const copy = el('span', value);
+      if (lang) copy.lang = lang;
+      detail.append(copy);
       if (link) {
         const reference = anchor(link.label, link.href);
         reference.rel = 'noreferrer';
@@ -51,8 +72,12 @@ export function renderPollMethod(
     },
   );
   frame.querySelector('.poll-method-grid')!.replaceChildren(...facts);
-  frame.querySelector('[data-poll-uncertainty]')!.textContent =
-    pollUncertainty(poll);
+  frame.querySelector('[data-poll-uncertainty]')!.textContent = pollUncertainty(
+    poll,
+    locale,
+  );
+  const original = frame.querySelector('[data-poll-original]');
+  if (original) original.textContent = poll.uncertainty;
 
   const publications = frame.querySelector<HTMLElement>(
     '[data-poll-documents]',
@@ -62,6 +87,7 @@ export function renderPollMethod(
   const rows = documents.map((doc) => {
     const row = el('li');
     const link = anchor(`${doc.label} · ${doc.publisher}`, doc.url);
+    link.lang = 'fr';
     link.rel = 'noreferrer';
     const stamp = el('span');
     if (doc.date) {
@@ -69,7 +95,7 @@ export function renderPollMethod(
       time.dateTime = doc.date;
       stamp.append(time);
     }
-    if (doc.localTime) stamp.append(' à ' + doc.localTime);
+    if (doc.localTime) stamp.append(t(' à ', ' at ') + doc.localTime);
     if (doc.page) stamp.append((doc.date ? ' · ' : '') + 'p. ' + doc.page);
     row.append(link, stamp);
     return row;
@@ -79,7 +105,10 @@ export function renderPollMethod(
   report.hidden = !poll.resultSource;
   if (poll.resultSource) {
     report.href = sourceUrl(poll.resultSource) + '#page=' + poll.resultPage;
-    report.textContent = `Résultats de l’institut, page ${poll.resultPage} ↗`;
+    report.textContent = t(
+      `Résultats de l’institut, page ${poll.resultPage} ↗`,
+      `Pollster’s results, page ${poll.resultPage} ↗`,
+    );
   } else {
     report.removeAttribute('href');
   }

@@ -1,0 +1,77 @@
+---
+import GraphicWorkbench from './GraphicWorkbench.astro';
+import {
+  englishStudioPublication,
+  englishStudioAssetPath,
+  englishStudioSvg,
+} from '../lib/english-chart-publication';
+import { publicationCode } from '../lib/chart-publication';
+import { studioDataPath, type studioItems } from '../lib/studio';
+interface Props {
+  item: (typeof studioItems)[number];
+  expanded?: boolean;
+}
+const { item, expanded = false } = Astro.props;
+const publication = englishStudioPublication(item);
+const { graphic, live } = publication;
+const isEnglish = publication.language === 'en';
+const frozen = {
+  ...graphic,
+  svg: isEnglish ? englishStudioSvg(item) : graphic.svg,
+};
+const downloadUrl = isEnglish ? englishStudioAssetPath(item.id) : live;
+const data = { href: studioDataPath(item), label: 'Original data' };
+const modes = [
+  {
+    id: 'actualisee',
+    title: 'Live chart',
+    description:
+      'Uses a stable address. The chart follows the latest Polradar edition.',
+    preview: live,
+    width: graphic.width,
+    height: graphic.height,
+    alt: graphic.alt,
+    code: publicationCode(
+      graphic,
+      live,
+      publication.page,
+      publication.label,
+      false,
+      data,
+      'en',
+    ),
+  },
+  {
+    id: 'figee',
+    title: 'Fixed edition',
+    description:
+      'Keeps this edition as an image contained in the HTML code, with links to the original data and sources.',
+    preview: downloadUrl,
+    width: frozen.width,
+    height: frozen.height,
+    alt: frozen.alt,
+    code: publicationCode(
+      frozen,
+      live,
+      publication.page,
+      publication.label,
+      true,
+      data,
+      'en',
+    ),
+    download: isEnglish
+      ? { href: downloadUrl, filename: 'polradar-' + item.id + '-en.svg' }
+      : undefined,
+  },
+];
+---
+
+{!isEnglish && (
+  <p class="en-note">The original chart and its data labels are in French.</p>
+)}
+<GraphicWorkbench
+  language="en"
+  {modes}
+  {expanded}
+  intro="Copy the HTML into your article. The chart works without scripts or tracking."
+/>

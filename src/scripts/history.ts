@@ -1,4 +1,5 @@
-import { corpus, el, anchor, date, icon } from './ui';
+import { corpus, el, anchor, date, icon, publicData } from './ui';
+import type { LocalText } from '../lib/english-policy-fields';
 import { snapshotChanges, lineDiff } from '../lib/features.mjs';
 import {
   historyRecordingDay,
@@ -17,6 +18,12 @@ const english = language === 'en';
 const t = (fr: string, en: string) => (english ? en : fr);
 const kinds = english ? englishVersionKinds : versionKinds;
 const locale = t('fr-FR', 'en-GB');
+const translations = new Map<
+  string,
+  { versionId: string; title: string; summary: string; detailUrl?: string }
+>();
+const recordLinks = new Map<string, string>();
+let historyFields: Record<string, Record<string, LocalText>> = {};
 const dayFormatter = new Intl.DateTimeFormat(locale, {
   dateStyle: 'long',
   timeZone: 'Europe/Paris',
@@ -132,7 +139,23 @@ function versionColumn(state: State, path: string, showValue: boolean) {
       `${path}#version-${version.number}`,
     ),
   );
-  if (showValue) side.append(sourceText(el('p', version.snapshot.description)));
+  const translation = translations.get(version.id);
+  const recordLink = recordLinks.get(version.measureId);
+  if (english && translation && recordLink) {
+    side.append(
+      anchor(
+        'Read version ' + version.number + ' in English',
+        translation.detailUrl ?? recordLink + '#' + version.id,
+      ),
+    );
+  }
+  if (showValue)
+    side.append(
+      sourceText(
+        el('p', translation?.summary ?? version.snapshot.description),
+        translation ? 'en' : 'fr',
+      ),
+    );
   return side;
 }
 
@@ -152,14 +175,6 @@ function renderComparison(measure: Measure, states: [State, State]) {
   for (const state of states)
     strip.append(versionColumn(state, path, !a || !b || a === b));
   result.replaceChildren(heading, strip);
-  if (english)
-    result.append(
-      el(
-        'p',
-        'Original French wording is shown for each changed field.',
-        'small muted',
-      ),
-    );
   if (!a || !b) return;
 
   const changes = snapshotChanges(a.snapshot, b.snapshot);
@@ -186,10 +201,28 @@ function renderComparison(measure: Measure, states: [State, State]) {
     const columns = el('div', undefined, 'diff-columns');
     const left = el('div', undefined, 'diff-before'),
       right = el('div', undefined, 'diff-after');
-    const lines = lineDiff(
-      value(change.key, change.before),
-      value(change.key, change.after),
-    );
+    function wording(version: MeasureVersion, raw: unknown): LocalText {
+      const copy = translations.get(version.id);
+      if (copy && change.key === 'title')
+        return { text: copy.title, lang: 'en' };
+      if (copy && change.key === 'description')
+        return { text: copy.summary, lang: 'en' };
+      return (
+        historyFields[version.id]?.[change.key] ?? {
+          text: value(change.key, raw),
+          lang:
+            change.key === 'checked' ||
+            raw == null ||
+            raw === '' ||
+            (Array.isArray(raw) && !raw.length)
+              ? 'en'
+              : 'fr',
+        }
+      );
+    }
+    const earlier = wording(a, change.before);
+    const later = wording(b, change.after);
+    const lines = lineDiff(earlier.text, later.text);
     for (const line of lines) {
       if (line.kind !== 'added')
         left.append(
@@ -208,9 +241,9 @@ function renderComparison(measure: Measure, states: [State, State]) {
           ),
         );
     }
-    if (english && change.key !== 'checked') {
-      left.lang = 'fr';
-      right.lang = 'fr';
+    if (english) {
+      left.lang = earlier.lang;
+      right.lang = later.lang;
     }
     columns.append(left, right);
     row.append(columns);
@@ -234,7 +267,29 @@ async function start() {
     'Chargement des versions…',
     'Loading record versions…',
   );
-  const data = await corpus();
+  const [data, book] = await Promise.all([
+    corpus(),
+    english
+      ? publicData<{
+          sourceCommit: string;
+          policies: Array<{
+            id: string;
+            versionId: string;
+            title: string;
+            summary: string;
+            detailUrl?: string;
+          }>;
+          historyFields?: Record<string, Record<string, LocalText>>;
+        }>('/api/presentations-en.json').catch(() => undefined)
+      : undefined,
+  ]);
+  if (book && book.sourceCommit === revision) {
+    for (const copy of book.policies) {
+      translations.set(copy.versionId, copy);
+      if (copy.detailUrl) recordLinks.set(copy.id, copy.detailUrl);
+    }
+    historyFields = book.historyFields ?? {};
+  }
   const params = new URLSearchParams(location.search);
   if (data.measures.some((measure) => measure.id === params.get('mesure')))
     choice.value = params.get('mesure')!;
