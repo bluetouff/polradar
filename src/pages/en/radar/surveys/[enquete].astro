@@ -1,5 +1,6 @@
 ---
 import Base from '../../../../layouts/Base.astro';
+import { pollCommissioner } from '../../../../lib/poll-commissioner';
 import EnglishPollTable from '../../../../components/EnglishPollTable.astro';
 import EnglishPollSources from '../../../../components/EnglishPollSources.astro';
 import { comparisonSurveys, evidenceFor } from '../../../../lib/radar/data';
@@ -44,8 +45,8 @@ const title = survey.institute + ' · ' + fieldwork(reference);
     <a href="/en/radar/surveys/">← Radar survey comparisons</a>
     <h1>{title}</h1>
     <p>
-      {survey.institute} for {reference.commissioner} · Fieldwork{' '}
-      {fieldwork(reference)}
+      {survey.institute} for {pollCommissioner(reference.commissioner, 'en')} ·
+      Fieldwork {fieldwork(reference)}
     </p>
     <a href={englishPollSurveyPath(survey.id)}>
       All scenarios and original notices

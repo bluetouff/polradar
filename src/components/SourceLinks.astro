@@ -1,13 +1,13 @@
 ---
 import { sourceById, formatDate, sourceKinds } from '../lib/data';
 import { englishDate } from '../lib/english';
+import { sourceTitle } from '../lib/english-source-titles';
 interface Props {
   ids: string[];
   compact?: boolean;
-  titleLanguage?: 'fr';
   language?: 'fr' | 'en';
 }
-const { ids, compact = false, titleLanguage, language = 'fr' } = Astro.props;
+const { ids, compact = false, language = 'fr' } = Astro.props;
 const english = language === 'en';
 const t = (fr: string, en: string) => (english ? en : fr);
 const date = english ? englishDate : formatDate;
@@ -25,15 +25,16 @@ const kinds = english
 <ul class:list={['source-links', { compact }]}>
   {ids.map((id) => {
     const source = sourceById(id);
+    const title = sourceTitle(source.title, language);
     return (
       <li data-source-id={source.id}>
         <a
           href={source.url}
           target="_blank"
           rel="noopener noreferrer"
-          lang={titleLanguage ?? (english ? 'fr' : undefined)}
+          lang={english ? title.lang : undefined}
         >
-          {source.title} <span aria-hidden="true">↗</span>
+          {title.text} <span aria-hidden="true">↗</span>
         </a>
         {!compact && (
           <p>

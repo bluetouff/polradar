@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { campaignReplaySources, debateEvidence } from '../lib/debate-evidence';
+import { sourceTitle } from '../lib/english-source-titles';
 import {
   formatDate,
   measures,
@@ -175,12 +176,42 @@ const evidenceGroups = Map.groupBy(
         english && first.event && Object.hasOwn(eventTitles, first.event.id)
           ? eventTitles[first.event.id]
           : undefined;
+      const originalTitle = first.event?.title ?? document.title;
+      const copy = sourceTitle(originalTitle, language);
+      const kind =
+        first.format === 'debat'
+          ? 'Debate'
+          : first.format === 'entretien'
+            ? 'Interview'
+            : 'Statement';
+      const speakers = [...new Set(rows.map(({ author }) => author))];
+      const subjects = [
+        ...new Set(
+          rows.map(({ theme }) => topicsById.get(theme)?.label).filter(Boolean),
+        ),
+      ];
+      const heading = english
+        ? (eventTitle ??
+          (copy.lang === 'en'
+            ? copy.text
+            : [kind, ...speakers, ...subjects].join(' · ')))
+        : originalTitle;
       return (
         <section class="debate-group" id={first.event?.id} data-debate-group>
           <header>
-            <h2 lang={english && !eventTitle ? 'fr' : undefined}>
-              {eventTitle ?? first.event?.title ?? document.title}
-            </h2>
+            <h2>{heading}</h2>
+            {english && (
+              <details>
+                <summary>Original source title</summary>
+                <a
+                  lang="fr"
+                  href={replay?.url ?? document.url}
+                  rel="noreferrer"
+                >
+                  {originalTitle} ↗
+                </a>
+              </details>
+            )}
             {first.date && (
               <p>
                 {first.dateType === 'intervention'

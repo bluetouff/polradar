@@ -15,7 +15,11 @@ import { historyRecordingDay } from '../lib/history-dates.mjs';
 import { versionKinds } from '../lib/labels';
 import { evolution } from '../lib/proposal-data';
 import { sourceCommit } from '../../scripts/release-revision.mjs';
-import { englishDate, englishPolicy } from '../lib/english';
+import {
+  englishDate,
+  englishPolicy,
+  englishPolicyVersion,
+} from '../lib/english';
 import { englishDivergenceRecord } from '../lib/english-divergences';
 import {
   englishVersionKinds,
@@ -229,8 +233,13 @@ const documents = new Map(
           const author =
             version.snapshot.partyAuthor ??
             candidateById(measure.candidate).name;
-          const current =
-            english && version.snapshot.title === measure.title
+          const policy = english
+            ? englishPolicyVersion(measure, version)
+            : undefined;
+          const currentTitle =
+            english &&
+            policy?.lang !== 'en' &&
+            version.snapshot.title === measure.title
               ? englishPolicy(measure)
               : undefined;
           const translated = english
@@ -238,8 +247,12 @@ const documents = new Map(
             : undefined;
           const heading =
             translated?.title ??
-            (current?.lang === 'en' ? current.title : version.snapshot.title);
-          const titleLang = translated || current?.lang === 'en' ? 'en' : 'fr';
+            currentTitle?.title ??
+            policy?.title ??
+            version.snapshot.title;
+          const titleLang = translated
+            ? 'en'
+            : (currentTitle?.lang ?? policy?.lang ?? 'fr');
           const summary = policyRevisionNote(version.summary, language);
           const document = documents.get(version.id);
           const recordingDay = historyRecordingDay(version.recordedAt);

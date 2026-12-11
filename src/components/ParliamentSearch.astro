@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import { formatDate } from '../lib/data';
-import { senateDocumentTitle } from '../lib/senate-document-titles';
 import { englishDate, englishTopics } from '../lib/english';
 import { englishVoteCases } from '../lib/english-votes';
 import {
@@ -177,11 +176,7 @@ const total = number.format(searchIndex.actes.length);
     </p>
     <div class="parl-grid" data-act-list>
       {searchIndex.actes.slice(0, pageSize).map((row) => {
-        const reviewed = en
-          ? row.nature === 'vote'
-            ? row.titreEn
-            : senateDocumentTitle(row.id, row.titre)
-          : undefined;
+        const reviewed = en ? row.titreEn : undefined;
         return (
           <article class="parl-card">
             <div class="parl-meta">

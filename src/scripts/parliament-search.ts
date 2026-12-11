@@ -8,7 +8,6 @@ import {
   officialParliamentURL,
   pageSize,
 } from '../lib/parliament-search-types';
-import { senateDocumentTitle } from '../lib/senate-document-titles';
 import type {
   ActFilters,
   ActIndex,
@@ -82,12 +81,6 @@ const dossierURL = (value: string) => {
   }
   throw Error('Lien invalide');
 };
-function reviewedTitle(row: ParliamentaryAct) {
-  if (!en) return;
-  return row.nature === 'vote'
-    ? row.titreEn
-    : senateDocumentTitle(row.id, row.titre);
-}
 function card(row: ParliamentaryAct, data: ActIndex) {
   const item = text('article', '', 'parl-card'),
     meta = text('div', '', 'parl-meta'),
@@ -97,7 +90,7 @@ function card(row: ParliamentaryAct, data: ActIndex) {
     day,
     ' · ' + chambers[row.institution] + ' · ' + kinds[row.nature],
   );
-  const reviewed = reviewedTitle(row);
+  const reviewed = en ? row.titreEn : undefined;
   const heading = text('h2', reviewed ?? row.intitule ?? row.titre);
   heading.lang = reviewed ? 'en' : 'fr';
   item.append(meta, heading);
@@ -229,7 +222,7 @@ async function show(q: URLSearchParams, write: boolean) {
     if (s !== seq) return;
     const terms = archiveSearchTerms(filters.query || '', en);
     const hits = data.actes.filter((row) =>
-      findAct(row, filters, terms, reviewedTitle(row)),
+      findAct(row, filters, terms, en ? row.titreEn : undefined),
     );
     const pages = Math.max(1, Math.ceil(hits.length / pageSize));
     const changed = q.has('edition') && q.get('edition') !== data.empreinte;

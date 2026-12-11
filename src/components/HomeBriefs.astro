@@ -137,11 +137,7 @@ const categories: Record<CampaignBrief['event']['category'], string> = en
                     </ul>
                   </>
                 ) : (
-                  <SourceLinks
-                    ids={event.sources}
-                    compact
-                    titleLanguage={en ? 'fr' : undefined}
-                  />
+                  <SourceLinks ids={event.sources} compact {language} />
                 )}
               </details>
             )}

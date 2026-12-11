@@ -190,4 +190,10 @@ test('English source search filters the full catalogue', async ({ page }) => {
   await expect(page.locator('#sources-list article').first()).toContainText(
     'assemblee-nationale.fr',
   );
+  await page
+    .getByRole('searchbox', { name: 'Find a document, author or domain' })
+    .fill('revoking French citizenship');
+  await expect(
+    page.getByRole('link', { name: /Civil Code Articles 25 and 25-1/ }),
+  ).toHaveAttribute('href', /^https:\/\/www\.legifrance\.gouv\.fr\//);
 });

@@ -4,7 +4,7 @@ import EnglishVoteBallot from '../../../components/EnglishVoteBallot.astro';
 import {
   englishCandidatePath,
   englishDate,
-  englishPolicy,
+  englishPolicyVersion,
   englishPolicyPath,
   englishTopics,
 } from '../../../lib/english';
@@ -22,7 +22,7 @@ const { record } = Astro.props as ReturnType<
   typeof getStaticPaths
 >[number]['props'];
 const current = record.measure.revision === record.version.number;
-const policy = englishPolicy(record.measure);
+const policy = englishPolicyVersion(record.measure, record.version);
 const topic = englishTopics.find(({ id }) => id === record.measure.theme);
 const original =
   '/mesures/' + record.measure.id + '/#version-' + record.version.number;
@@ -32,9 +32,6 @@ const englishRecord =
     (topic && record.measure.scope !== 'archive'
       ? englishPolicyPath(record.candidate, topic.slug) + '#' + policy.versionId
       : undefined));
-const title = current ? policy.title : record.version.snapshot.title;
-const summary = current ? policy.summary : record.version.snapshot.description;
-const language = current ? policy.lang : 'fr';
 ---
 
 <Base
@@ -58,10 +55,10 @@ const language = current ? policy.lang : 'fr';
 
   <section class="en-panel en-stack section-space" aria-labelledby="proposal">
     <h2 id="proposal">Documented proposal</h2>
-    <p lang={language}>
-      <strong>{title}</strong>
+    <p lang={policy.lang}>
+      <strong>{policy.title}</strong>
     </p>
-    <p lang={language}>{summary}</p>
+    <p lang={policy.lang}>{policy.summary}</p>
     <p class="en-note">
       Version {record.version.number} ·{' '}
       <time datetime={record.version.observedOn}>

@@ -4,7 +4,7 @@ import { unspecifiedCollective } from '../lib/attribution.mjs';
 import type { Candidate } from '../lib/data';
 import {
   englishCandidatePath,
-  englishPolicy,
+  englishPolicyVersion,
   englishScope,
   englishSource,
 } from '../lib/english';
@@ -18,15 +18,15 @@ interface Props {
 const { person, rows, open = false } = Astro.props;
 const entries = rows.map(({ version, measure, author, relation }) => {
   const current = relation.statut === 'version-courante';
-  const translation = current ? englishPolicy(measure) : undefined;
+  const translation = englishPolicyVersion(measure, version);
   const { snapshot } = version;
   return {
-    title: translation?.title ?? snapshot.title,
-    summary: translation?.summary ?? snapshot.description,
-    lang: translation?.lang ?? 'fr',
-    machine: translation?.machineTranslated,
+    title: translation.title,
+    summary: translation.summary,
+    lang: translation.lang,
+    machine: translation.machineTranslated,
     href: relation.target.url,
-    detailHref: translation?.detailHref,
+    detailHref: translation.detailHref,
     id: version.id,
     current,
     author: author === unspecifiedCollective ? 'Party document' : author,

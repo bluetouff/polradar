@@ -4,7 +4,12 @@ import BriefCards from './BriefCards.astro';
 import Icon from './Icon.astro';
 import type { briefEditions } from '../lib/brief-editions';
 import { englishBriefSummary } from '../lib/english-briefs';
-import { englishDate, englishPolicyRecord } from '../lib/english';
+import {
+  englishDate,
+  englishPolicyRecord,
+  englishPolicyVersion,
+} from '../lib/english';
+import { sourceTitle } from '../lib/english-source-titles';
 import { englishCampaignEvent } from '../lib/english-campaign';
 import { englishPollSurveyPath } from '../lib/english-polls';
 import { languagePair } from '../lib/english-routes';
@@ -13,7 +18,14 @@ import {
   editorialIssueLabels,
   editorialSections,
 } from '../lib/editorial-reviews.mjs';
-import { formatDate, formatTimestamp, meta, sourceById } from '../lib/data';
+import {
+  formatDate,
+  formatTimestamp,
+  measureById,
+  meta,
+  sourceById,
+  versions,
+} from '../lib/data';
 interface Props {
   edition: Awaited<ReturnType<typeof briefEditions>>[number];
   language?: 'fr' | 'en';
@@ -195,13 +207,16 @@ const contents = [
         {t('Documents de programme publiés', 'Programme documents published')}
       </h2>
       <ul role="list">
-        {edition.documents.map((doc) => (
-          <li>
-            <a href={doc.url} rel="noreferrer">
-              <span lang="fr">{doc.title}</span> ↗
-            </a>
-          </li>
-        ))}
+        {edition.documents.map((doc) => {
+          const label = sourceTitle(doc.title, language);
+          return (
+            <li>
+              <a href={doc.url} rel="noreferrer">
+                <span lang={label.lang}>{label.text}</span> ↗
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </section>
   )}
@@ -211,13 +226,21 @@ const contents = [
       <ul role="list">
         {rows.slice(0, 5).map((measure) => {
           const policy = en ? englishPolicyRecord(measure.id) : undefined;
+          const version =
+            en && !policy
+              ? versions.find((row) => row.id === measure.id)
+              : undefined;
+          const earlier =
+            version &&
+            englishPolicyVersion(measureById(version.measureId), version);
           return (
             <li>
               <a
                 href={policy?.href ?? measure.href}
-                lang={policy ? 'en' : 'fr'}
+                lang={policy ? 'en' : (earlier?.lang ?? 'fr')}
+                hreflang={en && !policy ? 'fr' : undefined}
               >
-                {policy?.title ?? measure.title}
+                {policy?.title ?? earlier?.title ?? measure.title}
               </a>{' '}
               {measure.author && <span>· {measure.author}</span>}{' '}
               {measure.after?.sources[0] && (

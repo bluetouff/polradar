@@ -12,6 +12,7 @@ import {
   formatDate,
   scopes,
   measures,
+  measureVersions,
 } from '../lib/data';
 import {
   programmeBudgets,
@@ -21,7 +22,7 @@ import {
 import {
   englishAffiliation,
   englishDate,
-  englishPolicy,
+  englishPolicyVersion,
   englishPolicyPath,
   englishScope,
   englishSource,
@@ -60,21 +61,37 @@ function linkedRecord(
   target: (typeof budgetAssessments)[number]['targets'][number],
 ) {
   const measure = measuresById.get(target.measureId);
-  if (english && measure?.revision === target.number) {
-    const policy = englishPolicy(measure);
+  const version = english
+    ? measureVersions(target.measureId).find(
+        ({ number }) => number === target.number,
+      )
+    : undefined;
+  if (measure && version) {
+    const policy = englishPolicyVersion(measure, version);
     const topic = englishTopics.find(({ id }) => id === measure.theme);
-    if (policy.lang === 'en' && topic && measure.scope !== 'archive')
-      return {
-        title: policy.title,
-        language: 'en',
-        url:
-          policy.detailHref ??
+    const englishPath =
+      policy.lang === 'en' &&
+      target.number === measure.revision &&
+      topic &&
+      measure.scope !== 'archive'
+        ? (policy.detailHref ??
           englishPolicyPath(measure.candidate, topic.slug) +
             '#' +
-            policy.versionId,
-      };
+            policy.versionId)
+        : undefined;
+    return {
+      title: policy.title,
+      language: policy.lang,
+      url: englishPath ?? target.href,
+      hrefLanguage: englishPath ? 'en' : 'fr',
+    };
   }
-  return { title: target.title, language: 'fr', url: target.href };
+  return {
+    title: target.title,
+    language: 'fr',
+    url: target.href,
+    hrefLanguage: 'fr',
+  };
 }
 const periods = {
   annuel: t('Montant annuel', 'Annual amount'),
@@ -282,7 +299,9 @@ const count = programmeBudgets.profiles.reduce(
                     {assessment.estimator && assessment.origin && (
                       <p class="budget-credit">
                         {originLabels[assessment.origin]} ·{' '}
-                        {assessment.estimator}
+                        <span lang={copyLanguage(assessment.estimator)}>
+                          {copy(assessment.estimator)}
+                        </span>
                       </p>
                     )}
                     <p class="budget-horizon">
@@ -478,7 +497,7 @@ const count = programmeBudgets.profiles.reduce(
                                   href={record.url}
                                   lang={english ? record.language : undefined}
                                   hreflang={
-                                    english ? record.language : undefined
+                                    english ? record.hrefLanguage : undefined
                                   }
                                 >
                                   {record.title}

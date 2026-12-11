@@ -9,6 +9,7 @@ import {
   type EnglishStudioChart,
 } from './english-polls';
 import { creditStudioGraphic, studioRights } from './studio-rights';
+import { pollCommissioner } from './poll-commissioner';
 
 const width = 448;
 const inset = 18;
@@ -138,7 +139,7 @@ export function englishGraphicCsv(chart: EnglishStudioChart) {
               ? 'Below threshold'
               : 'Not reported',
         evidence.institute,
-        evidence.commissioner,
+        pollCommissioner(evidence.commissioner, 'en'),
         evidence.start,
         evidence.end,
         evidence.published,

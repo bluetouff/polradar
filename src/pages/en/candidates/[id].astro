@@ -244,9 +244,9 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
             {background.map((entry) => (
               <li>
                 <p lang={entry.lang}>{entry.text}</p>
-                <p class="en-note">
+                <div class="en-note">
                   <EnglishSource source={entry.source} />
-                </p>
+                </div>
               </li>
             ))}
           </ul>

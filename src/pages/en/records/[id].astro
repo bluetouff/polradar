@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import { programmeEdition } from '../../../lib/english-programme-editions';
 import EnglishSource from '../../../components/EnglishSource.astro';
 import {
   collectiveLabel,
@@ -116,6 +117,9 @@ const sourceLinks = measure.sourceRefs.map((ref, index) => {
 const formatNumber = new Intl.NumberFormat('en-GB', {
   maximumFractionDigits: 20,
 });
+const edition = detail
+  ? { text: detail.edition, lang: 'en' }
+  : programmeEdition(measure.edition, 'en');
 ---
 
 <Base
@@ -148,11 +152,14 @@ const formatNumber = new Intl.NumberFormat('en-GB', {
       </p>
       <h1>{policy.title}</h1>
       <p>{policy.summary}</p>
-      <p class="en-note">
-        <span lang={detail ? 'en' : 'fr'}>
-          {detail?.edition ?? measure.edition}
-        </span>
-      </p>
+      {edition.lang === 'en' ? (
+        <p class="en-note">{edition.text}</p>
+      ) : (
+        <details class="en-note">
+          <summary>Original edition label (French)</summary>
+          <p lang="fr">{edition.text}</p>
+        </details>
+      )}
     </header>
     {!detail && requiresDetail && (
       <p class="en-note">

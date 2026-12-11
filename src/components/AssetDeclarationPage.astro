@@ -133,6 +133,11 @@ const metric = assetMetrics[language];
         {person.declarations.map((row) => {
           const net = patrimoineNet(row.amounts, situationDate(row));
           const label = assetText('labels', row.label, language);
+          const sourceLabel = assetText(
+            'references',
+            row.source.label,
+            language,
+          );
           const note = row.note && assetText('notes', row.note, language);
           const metrics = [
             ['assets', row.amounts.assets?.cents, row.amounts.assets],
@@ -198,6 +203,10 @@ const metric = assetMetrics[language];
                     const passage =
                       evidence &&
                       assetText('passages', evidence.passage, language);
+                    const reference = evidence?.source;
+                    const referenceLabel =
+                      reference &&
+                      assetText('references', reference.label, language);
                     return (
                       <div>
                         <dt>
@@ -224,11 +233,14 @@ const metric = assetMetrics[language];
                               <span lang={passage.language}>
                                 {passage.text}
                               </span>
-                              {evidence.source && (
+                              {reference && referenceLabel && (
                                 <>
                                   {' · '}
-                                  <a href={evidence.source.url} lang="fr">
-                                    {evidence.source.label} ↗
+                                  <a
+                                    href={reference.url}
+                                    lang={referenceLabel.language}
+                                  >
+                                    {referenceLabel.text} ↗
                                   </a>
                                 </>
                               )}
@@ -261,7 +273,7 @@ const metric = assetMetrics[language];
               )}
               <a class="inline-action" href={row.source.url}>
                 {sourceKinds[row.source.kind]} ·{' '}
-                <span lang="fr">{row.source.label}</span> ↗
+                <span lang={sourceLabel.language}>{sourceLabel.text}</span> ↗
               </a>
             </li>
           );

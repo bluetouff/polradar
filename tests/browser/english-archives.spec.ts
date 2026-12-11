@@ -1,5 +1,45 @@
 import { expect, test } from '@playwright/test';
 
+test('English archives translate the cited edition of a policy and a parliamentary vote', async ({
+  page,
+}) => {
+  await page.goto('/en/questions/travail-formation-professionnelle/');
+  const cited = page.locator('#attal-vingt-millions-salaries-ia-v2');
+  const disclosure = cited
+    .locator('xpath=ancestor::details[1]')
+    .locator('summary')
+    .first();
+  if ((await disclosure.locator('..').getAttribute('open')) === null)
+    await disclosure.press('Enter');
+  await expect(cited.getByRole('heading', { level: 3 })).toHaveText(
+    'Train 20 million employees to use AI by 2030',
+  );
+  await expect(cited.getByText('Earlier version')).toBeVisible();
+  await expect(
+    cited.getByRole('link', { name: 'Cited version (French)' }),
+  ).toHaveAttribute(
+    'href',
+    '/mesures/attal-vingt-millions-salaries-ia/#version-2',
+  );
+
+  await page.goto('/en/votes/search/');
+  await page
+    .getByLabel('Topic or record ID')
+    .fill('continuous access to drinking water');
+  await page
+    .getByRole('button', { name: 'Search', exact: true })
+    .press('Enter');
+  const heading = page.getByRole('heading', {
+    name: 'Draft resolution to guarantee continuous access to drinking water in France’s overseas territories',
+  });
+  await expect(heading).toBeVisible();
+  const vote = page.locator('.parl-card').filter({ has: heading });
+  await vote.getByText('Original French title', { exact: true }).press('Enter');
+  await expect(vote.locator('details[open] [lang="fr"]')).toContainText(
+    'accès continu à l’eau potable',
+  );
+});
+
 test('English parliamentary search finds a pension reform vote and keeps the filters', async ({
   page,
 }) => {

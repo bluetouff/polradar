@@ -4,6 +4,8 @@ import { archiveBallots, archiveMetadata } from './parliamentary-archives';
 import { complementXVII, register } from './parliamentary-register';
 import { senateRegister } from './senate-documents';
 import { legislativeVotes, voteCases } from './votes-data';
+import { senateDocumentTitle } from './senate-document-titles';
+import { englishIndividualAct } from './english-parliament';
 import { foldAct, officialParliamentURL } from './parliament-search-types';
 import type {
   ActIndex,
@@ -16,6 +18,11 @@ const primarySources = new Map<string, string>();
 function add(row: ParliamentaryAct) {
   officialParliamentURL(row.source);
   if (rows.has(row.id)) throw new Error('Acte en double : ' + row.id);
+  const translation =
+    row.titreEn ??
+    englishIndividualAct(row.titre) ??
+    senateDocumentTitle(row.id, row.titre);
+  if (translation) row.titreEn = translation;
   rows.set(row.id, row);
 }
 const detailedIDs = new Set(register.scrutins.map((b) => b.id));
