@@ -1,0 +1,37 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import { briefEditions } from '../../../../lib/brief-editions';
+import { englishDate } from '../../../../lib/english';
+import '../../../../styles/radar.css';
+
+const editions = await briefEditions();
+---
+
+<Base
+  language="en"
+  title="Daily campaign editions"
+  section="/en/briefs/"
+  description="Read the daily campaign briefs, published proposals, new polls and source checks in each edition."
+>
+  <div class="radar">
+    <header class="page-title">
+      <a href="/en/briefs/">← Campaign briefs</a>
+      <h1>Daily campaign editions</h1>
+    </header>
+    <ul class="radar-document-list" role="list">
+      {editions.map(({ day, briefs, measures, surveys }) => (
+        <li>
+          <a href={'/en/briefs/editions/' + day + '/'}>
+            <time datetime={day}>{englishDate(day)}</time>
+          </a>
+          <span>
+            {briefs.length} {briefs.length === 1 ? 'brief' : 'briefs'} ·
+            {measures.length} proposal{' '}
+            {measures.length === 1 ? 'entry' : 'entries'} ·{surveys.length}{' '}
+            {surveys.length === 1 ? 'survey' : 'surveys'}
+          </span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>

@@ -122,7 +122,12 @@ export const foldAct = (text: string) =>
     .replace(/æ/gu, 'ae')
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim();
-export function findAct(row: ParliamentaryAct, f: ActFilters, terms: string[]) {
+export function findAct(
+  row: ParliamentaryAct,
+  f: ActFilters,
+  terms: (string | readonly string[])[],
+  reviewedTitle?: string,
+) {
   if (
     (f.institution && row.institution !== f.institution) ||
     (f.debut && row.date < f.debut) ||
@@ -152,11 +157,15 @@ export function findAct(row: ParliamentaryAct, f: ActFilters, terms: string[]) {
     return false;
   if (!terms.length) return true;
   const text = foldAct(
-    [row.titre, row.intitule, row.intervenant, row.id]
+    [row.titre, row.intitule, row.intervenant, row.id, reviewedTitle]
       .filter(Boolean)
       .join(' '),
   );
-  return terms.every((term) => text.includes(term));
+  return terms.every((term) =>
+    typeof term === 'string'
+      ? text.includes(term)
+      : term.some((alternative) => text.includes(alternative)),
+  );
 }
 export function coverage(
   index: Pick<ActIndex, 'seancesEurope' | 'sessionsSenat'>,

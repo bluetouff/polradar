@@ -69,3 +69,33 @@ Les répertoires de candidats partagent les portraits, les cartes, la légende d
 La relecture s’effectue sur la fiche française de la même version. Le titre et le résumé anglais doivent conserver l’auteur de la proposition, son statut documentaire, les chiffres et les unités, les conditions, l’échéance et les incertitudes de la pièce. Les abréviations propres à une institution ou à un dispositif français sont explicitées quand elles sont nécessaires à la compréhension. Une déclaration, un texte de parti et un engagement de campagne gardent leur portée respective. Le gain budgétaire ou l’économie annoncée sont attribués à leur auteur.
 
 Après cette reprise, le registre anglais ajoute `reviewed` à la ligne correspondant à l’empreinte française. L’export, la fiche et les réponses REST et MCP partagent le statut `editorial` de cette traduction. Les résumés dont la reprise est en attente gardent le statut `machine`. L’empreinte et les renvois conservent le lien avec la version française qu’un lecteur peut consulter.
+
+## Registres historiques
+
+Les pages anglaises des votes partagent les mêmes enregistrements et les mêmes
+limites de pagination que le registre de l’Assemblée, les archives du Sénat et
+du Parlement européen, et les textes déposés au Sénat. Les traductions des
+titres des documents du Sénat sont rattachées à l’identifiant du document et
+au libellé officiel exact. Si celui-ci évolue, la page affiche le titre
+d’origine jusqu’à relecture de la nouvelle version. Chaque titre traduit donne
+accès au texte français et au document de référence. Les intitulés de scrutins
+affichés dans la langue de la source portent l’attribut de langue correspondant.
+
+La recherche parlementaire anglaise accepte les identifiants, les mots du
+document et les titres anglais relus. Elle rapproche certains termes usuels
+du vocabulaire des relevés officiels, par exemple « pension reform » et
+« réforme des retraites ». Elle applique ensuite les mêmes filtres par
+institution, mandat, mention et date que le registre français.
+
+Les pages anglaises des archives du Radar présentent les données et le
+périmètre propres à chaque révision. Elles conservent le même fichier JSON,
+la même empreinte SHA-256, la même méthode et les mêmes dates d’arrêt et de
+vérification que la page française. L’historique des instituts et les
+comparaisons par enquête utilisent les observations déjà documentées pour
+le Radar. Les libellés relus des notices restent associés au texte de la
+vérification d’origine et au numéro de notice.
+
+Les pages des catalogues de sources, des notices et des brèves relient chaque
+page à son équivalent par `hreflang`. Les éditions quotidiennes reprennent
+les brèves, propositions et sondages de leur date, avec les liens vers les
+sources de l’édition.

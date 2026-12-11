@@ -1,0 +1,21 @@
+---
+import BriefIndex from '../../../../components/BriefIndex.astro';
+import { campaignBriefs } from '../../../../lib/briefs';
+import { englishBriefSummary } from '../../../../lib/english-briefs';
+import { pagesFor } from '../../../../lib/pagination';
+
+export async function getStaticPaths() {
+  const size = (await campaignBriefs()).filter(({ article }) =>
+    englishBriefSummary(article),
+  ).length;
+  return pagesFor(size)
+    .slice(1)
+    .map((page) => ({
+      params: { page: String(page) },
+      props: { page },
+    }));
+}
+const { page } = Astro.props;
+---
+
+<BriefIndex page={page} language="en" />

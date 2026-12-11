@@ -1,0 +1,122 @@
+---
+import Base from '../layouts/Base.astro';
+import { radarCore } from '../lib/radar/data';
+import { formatDate, formatTimestamp } from '../lib/data';
+import { englishDate } from '../lib/english';
+import '../styles/radar.css';
+
+interface Props {
+  language?: 'fr' | 'en';
+}
+const { language = 'fr' } = Astro.props;
+const en = language === 'en';
+const formatDay = en ? englishDate : formatDate;
+const title = en ? 'Radar editions' : 'Éditions du Radar';
+---
+
+<Base
+  language={language}
+  title={title}
+  section={en ? '/en/radar/' : '/radar/'}
+  alternatePath={en ? '/radar/editions/' : '/en/radar/editions/'}
+  description={
+    en
+      ? 'Browse Radar editions verified on the live site, with their original data, methodology and revision.'
+      : 'Retrouvez une édition du Radar effectivement vérifiée en ligne avec la révision, la méthode et les données de l’époque.'
+  }
+>
+  <header class="page-title">
+    <h1>{title}</h1>
+  </header>
+  <p>
+    <a href={en ? '/en/radar/' : '/radar/'}>
+      {en ? 'Latest edition' : 'Dernière édition'}
+    </a>{' '}
+    ·{' '}
+    <a href="/radar/rss.xml" hreflang="fr">
+      {en ? 'RSS feed (French)' : 'Flux RSS'}
+    </a>{' '}
+    · <a href="/api/radar/archives.json">{en ? 'JSON index' : 'Index JSON'}</a>
+  </p>
+  {radarCore.archives.length === 0 ? (
+    <p class="radar-absence">
+      {en
+        ? 'No earlier Radar edition has been verified on the live site yet.'
+        : 'Aucune édition antérieure du Radar n’a encore été vérifiée en ligne.'}
+    </p>
+  ) : (
+    <div>
+      <p>
+        {en
+          ? 'The earliest verified edition was observed on '
+          : 'Archives vérifiées à partir du '}
+        {formatTimestamp(radarCore.archives.at(-1)!.observedAt, language)}.{' '}
+        {en
+          ? 'The verification date records when the edition was confirmed to be live.'
+          : 'La date de vérification indique à partir de quel instant la présence de l’édition est attestée.'}
+      </p>
+      <div data-radar-date hidden class="radar-selector">
+        <label for="archive-date">
+          {en
+            ? 'Edition live on or before'
+            : 'Édition attestée au plus tard le'}
+        </label>
+        <input id="archive-date" type="date" />
+        <p
+          data-radar-date-result
+          data-empty={
+            en
+              ? 'No edition was verified on or before that date.'
+              : 'Aucune édition vérifiée à cette date.'
+          }
+          role="status"
+        ></p>
+      </div>
+      <ol class="radar-document-list">
+        {radarCore.archives.map((row) => (
+          <li data-archive-at={row.publishedAt ?? row.observedAt}>
+            <a href={en ? '/en' + row.url : row.url}>
+              {en ? 'Data as of' : 'Données arrêtées au'} {formatDay(row.asOf)}
+            </a>
+            <span>
+              {en ? 'Verified live on' : 'Vérifiée en ligne le'}{' '}
+              {formatTimestamp(row.observedAt, language)} ·{' '}
+              {en ? 'method' : 'méthode'} {row.methodVersion} ·{' '}
+              {row.sourceCommit.slice(0, 12)}
+              {row.withdrawal && (en ? ' · withdrawn' : ' · retirée')}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )}
+</Base>
+<script>
+  const control = document.querySelector<HTMLElement>('[data-radar-date]');
+  const input = document.querySelector<HTMLInputElement>('#archive-date');
+  const result = document.querySelector<HTMLElement>(
+    '[data-radar-date-result]',
+  );
+  if (control && input && result) {
+    const dates = new Intl.DateTimeFormat('sv-SE', {
+      timeZone: 'Europe/Paris',
+    });
+    const rows = [
+      ...document.querySelectorAll<HTMLLIElement>('[data-archive-at]'),
+    ];
+    const available = rows.map((row) => ({
+      row,
+      date: dates.format(new Date(row.dataset.archiveAt!)),
+    }));
+    control.hidden = false;
+    input.addEventListener('change', () => {
+      const match = input.value
+        ? available.find(({ date }) => date <= input.value)?.row
+        : undefined;
+      for (const row of rows)
+        row.hidden = Boolean(input.value) && row !== match;
+      result.textContent =
+        input.value && !match ? (result.dataset.empty ?? '') : '';
+    });
+  }
+</script>

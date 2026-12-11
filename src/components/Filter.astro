@@ -4,11 +4,15 @@ interface Props {
   label?: string;
   placeholder?: string;
   total: number;
+  language?: 'fr' | 'en';
 }
 const {
   target,
   label = 'Rechercher',
-  placeholder = 'Un mot-clé, un nom, un sujet…',
+  language = 'fr',
+  placeholder = language === 'en'
+    ? 'A keyword, name or topic…'
+    : 'Un mot-clé, un nom, un sujet…',
   total,
 } = Astro.props;
 ---
@@ -25,6 +29,6 @@ const {
     />
   </label>
   <p id={target + '-count'} class="filter-count" role="status">
-    {total} résultats
+    {total} {language === 'en' ? 'results' : 'résultats'}
   </p>
 </form>

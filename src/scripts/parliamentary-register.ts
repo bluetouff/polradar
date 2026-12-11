@@ -1,4 +1,10 @@
 import { choiceLabel, termLabel } from '../lib/parliamentary-labels';
+import {
+  archiveSearchTerms,
+  englishAssemblyTerm,
+  englishRecordedChoice,
+  englishVoteDecision,
+} from '../lib/english-parliament';
 import type { ParliamentaryBallot } from '../lib/parliamentary-register';
 
 interface Register {
@@ -6,6 +12,9 @@ interface Register {
   groupes: Record<string, { nom: string }>;
   scrutins: ParliamentaryBallot[];
 }
+const en = document.documentElement.lang === 'en';
+const locale = en ? 'en-GB' : 'fr-FR';
+const displayChoice = en ? englishRecordedChoice : choiceLabel;
 const form = document.querySelector<HTMLFormElement>('[data-parl-search]');
 const status = document.querySelector<HTMLElement>('[data-parl-status]')!;
 const original = document.querySelector<HTMLElement>('[data-parl-static]')!;
@@ -16,11 +25,11 @@ const current = document.querySelector<HTMLElement>('[data-parl-current]')!;
 const prev = document.querySelector<HTMLButtonElement>('[data-parl-prev]')!;
 const next = document.querySelector<HTMLButtonElement>('[data-parl-next]')!;
 const initialStatus = status.textContent;
-const dateFormat = new Intl.DateTimeFormat('fr-FR', {
+const dateFormat = new Intl.DateTimeFormat(locale, {
   dateStyle: 'long',
   timeZone: 'UTC',
 });
-const countFormat = new Intl.NumberFormat('fr-FR');
+const countFormat = new Intl.NumberFormat(locale);
 const fold = (v: string) =>
   v
     .normalize('NFD')
@@ -48,34 +57,56 @@ function ballotCard(b: ParliamentaryBallot, register: Register) {
   date.dateTime = b.date;
   meta.append(
     date,
-    ` · ${termLabel(b.legislature)} législature · n° ${b.numero}`,
+    en
+      ? ` · ${englishAssemblyTerm(b.legislature)} legislature · No. ${b.numero}`
+      : ` · ${termLabel(b.legislature)} législature · n° ${b.numero}`,
   );
   const result = element('p', '', 'parl-result');
   result.append(
-    element('strong', `Texte ${b.decision}`),
-    ` · ${b.totaux.pour} pour`,
+    element(
+      'strong',
+      en
+        ? (englishVoteDecision[b.decision] ?? b.decision)
+        : `Texte ${b.decision}`,
+    ),
+    ` · ${b.totaux.pour} ${en ? 'for' : 'pour'}`,
   );
   if (b.totaux.contre !== null)
     result.append(
-      ` · ${b.totaux.contre} contre · ${b.totaux.abstention} abstentions`,
+      ` · ${b.totaux.contre} ${en ? 'against' : 'contre'} · ${b.totaux.abstention} abstentions`,
     );
   const list = element('ul', '', 'parl-positions');
-  list.setAttribute('aria-label', 'Positions nominatives');
+  list.setAttribute('aria-label', en ? 'Named votes' : 'Positions nominatives');
   for (const p of b.positions) {
     const row = element('li', '');
     row.append(
       element('strong', register.personnes[p.candidat].nom),
-      ` · ${choiceLabel(p.vote)}${p.delegation ? ' (par délégation)' : ''}`,
+      ` · ${displayChoice(p.vote)}${p.delegation ? (en ? ' (by proxy)' : ' (par délégation)') : ''}`,
     );
-    if (p.groupe) row.append(element('small', register.groupes[p.groupe].nom));
+    if (p.groupe) {
+      const group = element('small', register.groupes[p.groupe].nom);
+      group.lang = 'fr';
+      row.append(group);
+    }
     for (const m of p.misesAuPoint)
-      row.append(element('small', `Mise au point · ${choiceLabel(m.vote)}`));
+      row.append(
+        element(
+          'small',
+          `${en ? 'Voting clarification' : 'Mise au point'} · ${displayChoice(m.vote)}`,
+        ),
+      );
     list.append(row);
   }
-  const link = element('a', `Scrutin officiel n° ${b.numero} ↗`, 'parl-source');
+  const link = element(
+    'a',
+    `${en ? 'Official roll call No.' : 'Scrutin officiel n°'} ${b.numero} ↗`,
+    'parl-source',
+  );
   link.href = `https://www.assemblee-nationale.fr/dyn/${Number(b.legislature)}/scrutins/${Number(b.numero)}`;
   link.rel = 'noreferrer';
-  card.append(meta, element('h2', b.objet), result, list, link);
+  const heading = element('h2', b.objet);
+  heading.lang = 'fr';
+  card.append(meta, heading, result, list, link);
   return card;
 }
 let request: Promise<Register> | null = null;
@@ -96,11 +127,13 @@ function render(announce: boolean) {
   nav.hidden = pages < 2;
   prev.disabled = page === 0;
   next.disabled = page + 1 >= pages;
-  current.textContent = `Page ${page + 1} sur ${pages}`;
+  current.textContent = `Page ${page + 1} ${en ? 'of' : 'sur'} ${pages}`;
   status.textContent =
     results.length === 0
-      ? 'Aucun scrutin pour cette recherche.'
-      : `${countFormat.format(results.length)} scrutin${results.length > 1 ? 's' : ''} · page ${page + 1} sur ${pages}`;
+      ? en
+        ? 'No votes match these filters.'
+        : 'Aucun scrutin pour cette recherche.'
+      : `${countFormat.format(results.length)} ${en ? 'vote' : 'scrutin'}${results.length > 1 ? 's' : ''} · page ${page + 1} ${en ? 'of' : 'sur'} ${pages}`;
   if (announce) status.scrollIntoView({ block: 'start' });
 }
 function reset() {
@@ -116,9 +149,13 @@ if (form) {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const values = new FormData(form);
-    const terms = fold(String(values.get('objet') || ''))
-      .split(/\s+/u)
-      .filter(Boolean);
+    const query = String(values.get('objet') || '');
+    const terms = en
+      ? archiveSearchTerms(query, true)
+      : fold(query)
+          .split(/\s+/u)
+          .filter(Boolean)
+          .map((token) => [token]);
     const candidate = String(values.get('depute') || '');
     const term = String(values.get('legislature') || '');
     if (!terms.length && !candidate && !term) {
@@ -126,7 +163,9 @@ if (form) {
       return;
     }
     const token = ++sequence;
-    status.textContent = 'Recherche dans le registre…';
+    status.textContent = en
+      ? 'Searching the register…'
+      : 'Recherche dans le registre…';
     try {
       request ??= fetch('/api/parlement/assemblee.json', {
         credentials: 'omit',
@@ -148,10 +187,13 @@ if (form) {
         if (candidate && !b.positions.some((p) => p.candidat === candidate))
           return false;
         const title = fold(b.objet);
-        return terms.every((t) =>
-          /^\d+$/u.test(t)
-            ? String(b.numero) === t || title.split(/\D+/u).includes(t)
-            : title.includes(t),
+        return terms.every((alternatives) =>
+          alternatives.some((token) =>
+            /^\d+$/u.test(token)
+              ? String(b.numero) === token ||
+                title.split(/\D+/u).includes(token)
+              : title.includes(token),
+          ),
         );
       });
       page = 0;
@@ -160,8 +202,9 @@ if (form) {
       if (token === sequence) {
         original.hidden = false;
         filtered.hidden = true;
-        status.textContent =
-          'Recherche indisponible. Les scrutins restent consultables ci-dessous.';
+        status.textContent = en
+          ? 'Search is unavailable. You can still browse the votes below.'
+          : 'Recherche indisponible. Les scrutins restent consultables ci-dessous.';
       }
     }
   });

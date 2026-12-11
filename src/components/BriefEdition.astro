@@ -1,0 +1,676 @@
+---
+import Base from '../layouts/Base.astro';
+import BriefCards from './BriefCards.astro';
+import Icon from './Icon.astro';
+import type { briefEditions } from '../lib/brief-editions';
+import { englishBriefSummary } from '../lib/english-briefs';
+import { englishDate, englishPolicyRecord } from '../lib/english';
+import { englishCampaignEvent } from '../lib/english-campaign';
+import { englishPollSurveyPath } from '../lib/english-polls';
+import { languagePair } from '../lib/english-routes';
+import agendaTitles from '../data/english-agenda.json';
+import {
+  editorialIssueLabels,
+  editorialSections,
+} from '../lib/editorial-reviews.mjs';
+import { formatDate, formatTimestamp, meta, sourceById } from '../lib/data';
+interface Props {
+  edition: Awaited<ReturnType<typeof briefEditions>>[number];
+  language?: 'fr' | 'en';
+}
+const { edition, language = 'fr' } = Astro.props;
+const en = language === 'en';
+const t = (fr: string, english: string) => (en ? english : fr);
+const formatDay = en ? englishDate : formatDate;
+const status = {
+  annonce: t('Annoncé', 'Announced'),
+  tenu: t('Tenu', 'Event took place'),
+  annule: t('Annulé', 'Cancelled'),
+};
+const titlePrefix = t('Le point de campagne du', 'Campaign briefing for');
+const title = titlePrefix + ' ' + formatDay(edition.day);
+const translatedAgenda: Record<string, string> = agendaTitles;
+const items = en
+  ? edition.briefs.flatMap(({ article, event }) => {
+      const copy = englishBriefSummary(article);
+      return copy
+        ? [
+            {
+              article: {
+                data: {
+                  title: copy.title,
+                  description: copy.description,
+                  published: article.data.published,
+                },
+              },
+              event,
+              href: copy.url,
+            },
+          ]
+        : [];
+    })
+  : edition.briefs;
+const sectionLabels: Record<string, string> = {
+  candidatures: 'Candidates and nominations',
+  propositions: 'Proposals, comparisons and changes',
+  agenda: 'Rallies and visits',
+  breves: 'Briefs, campaign timeline and dossiers',
+  votes: 'Parliamentary votes',
+  financements: 'Budgets and funding',
+  droit: 'Laws in force and election calendar',
+  reperes: 'Local election results, archives and political positions',
+  donnees: 'Polls, economy, markets and airtime',
+  declarations: 'Checking public claims',
+};
+const issueLabels = {
+  'flux-indisponible': 'feed unavailable',
+  'article-indisponible': 'article unavailable',
+  'limite-editeur': 'publisher asked us to wait',
+};
+const collections = [
+  {
+    id: 'nouvelles-mesures',
+    title: t('Mesures ajoutées', 'New proposals'),
+    rows: edition.measures.filter((row) => !row.before),
+  },
+  {
+    id: 'propositions-modifiees',
+    title: t('Propositions modifiées', 'Revised proposals'),
+    rows: edition.measures.filter((row) => row.before),
+  },
+].filter(({ rows }) => rows.length > 0);
+const hasAgenda = edition.surveys.length > 0 || edition.meetings.length > 0;
+const contents = [
+  { id: 'edition-briefs', label: t('Brèves de campagne', 'Campaign briefs') },
+  ...(edition.documents.length
+    ? [
+        {
+          id: 'programmes',
+          label: t('Documents de programme', 'Programme documents'),
+        },
+      ]
+    : []),
+  ...collections.map(({ id, title }) => ({ id, label: title })),
+  ...(hasAgenda
+    ? [
+        {
+          id: 'sondages-agenda',
+          label: t('Sondages et agenda', 'Polls and campaign events'),
+        },
+      ]
+    : []),
+  ...(edition.deadlines.length
+    ? [{ id: 'echeances', label: t('Dates du scrutin', 'Election dates') }]
+    : []),
+  ...(edition.passages.length
+    ? [
+        {
+          id: 'edition-checks',
+          label: t('Vérification des sources', 'Source checks'),
+        },
+      ]
+    : []),
+];
+---
+
+<Base
+  title={title}
+  language={language}
+  section={en ? '/en/briefs/' : '/breves/'}
+  alternatePath={
+    t('/en/briefs/editions/', '/breves/edition/') + edition.day + '/'
+  }
+  description={
+    t(
+      'Brèves, enquêtes et rendez-vous documentés dans l’édition du ',
+      'Campaign briefs, surveys and events documented on ',
+    ) +
+    formatDay(edition.day) +
+    '.'
+  }
+>
+  <nav class="breadcrumbs" aria-label={t('Fil d’Ariane', 'Breadcrumb')}>
+    <a href={t('/breves/', '/en/briefs/')}>
+      {t('Toutes les brèves', 'All briefs')}
+    </a>
+    {en && <a href="/en/briefs/editions/">Daily editions</a>}
+  </nav>
+  <header class="edition-header editorial-heading editorial-corner">
+    <h1>
+      {titlePrefix} <time datetime={edition.day}>{formatDay(edition.day)}</time>
+    </h1>
+    <nav
+      class="edition-actions"
+      aria-label={t('Suivre les brèves', 'Follow the briefs')}
+    >
+      <a href="/breves/rss.xml" hreflang="fr">
+        <Icon name="rss" />{' '}
+        {t('Suivre les brèves par RSS', 'RSS feed (French)')}
+      </a>
+      <a href="/suivi/" hreflang="fr">
+        <Icon name="suivi" /> {t('Mon suivi', 'My watchlist (French)')}
+      </a>
+    </nav>
+  </header>
+  {contents.length > 1 && (
+    <nav
+      class="edition-sections"
+      aria-label={t('Dans cette édition', 'In this edition')}
+    >
+      <ul role="list">
+        {contents.map(({ id, label }) => (
+          <li>
+            <a href={'#' + id}>
+              <span>{label}</span>
+              <Icon name="arrow" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )}
+  <section
+    class="edition-briefs"
+    id="edition-briefs"
+    aria-labelledby="edition-briefs-title"
+    tabindex="-1"
+  >
+    <h2 id="edition-briefs-title" class="reading-meta">
+      {t('Brèves de campagne', 'Campaign briefs')}
+    </h2>
+    {items.length > 0 ? (
+      <BriefCards items={items} language={language} lead />
+    ) : (
+      <p>
+        {t(
+          'Aucune nouvelle brève confirmée dans cette édition.',
+          'No new campaign brief was confirmed for this edition.',
+        )}
+      </p>
+    )}
+  </section>
+  {edition.documents.length > 0 && (
+    <section class="day-facts" id="programmes" tabindex="-1">
+      <h2 class="reading-meta">
+        {t('Documents de programme publiés', 'Programme documents published')}
+      </h2>
+      <ul role="list">
+        {edition.documents.map((doc) => (
+          <li>
+            <a href={doc.url} rel="noreferrer">
+              <span lang="fr">{doc.title}</span> ↗
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+  {collections.map(({ id, title, rows }) => (
+    <section class="day-facts" id={id} tabindex="-1">
+      <h2 class="reading-meta">{title}</h2>
+      <ul role="list">
+        {rows.slice(0, 5).map((measure) => {
+          const policy = en ? englishPolicyRecord(measure.id) : undefined;
+          return (
+            <li>
+              <a
+                href={policy?.href ?? measure.href}
+                lang={policy ? 'en' : 'fr'}
+              >
+                {policy?.title ?? measure.title}
+              </a>{' '}
+              {measure.author && <span>· {measure.author}</span>}{' '}
+              {measure.after?.sources[0] && (
+                <a href={measure.after.sources[0].url} rel="noreferrer">
+                  {t('Document d’origine ↗', 'Original document ↗')}
+                </a>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      {rows.length > 5 && (
+        <a href={t('/mises-a-jour/', '/en/updates/')}>
+          {rows.length}{' '}
+          {t(
+            'fiches dans le journal des mises à jour',
+            'records in the update log',
+          )}
+        </a>
+      )}
+    </section>
+  ))}
+  {hasAgenda && (
+    <section class="day-facts" id="sondages-agenda" tabindex="-1">
+      <h2 class="reading-meta">
+        {t('Sondages et agenda du jour', 'Polls and campaign events')}
+      </h2>
+      <ul role="list">
+        {edition.surveys.map((p) => (
+          <li>
+            <strong>
+              {t('Enquête publiée', 'Survey published')} · {p.institute}
+            </strong>{' '}
+            <a
+              href={
+                en
+                  ? englishPollSurveyPath(p.surveyId ?? 'observation-' + p.id) +
+                    '#' +
+                    p.id
+                  : '/sondages/#enquete=' + p.id
+              }
+            >
+              {t('Voir les scénarios', 'View the scenarios')}
+            </a>{' '}
+            ·{' '}
+            <a href={sourceById(p.noticeSource).url}>
+              {t('Notice officielle', 'Official notice')}
+            </a>
+          </li>
+        ))}
+        {edition.meetings.map((e) => (
+          <li>
+            <strong>
+              {status[e.status]} ·{' '}
+              <span
+                lang={
+                  en && Object.hasOwn(translatedAgenda, e.title) ? 'en' : 'fr'
+                }
+              >
+                {en ? (translatedAgenda[e.title] ?? e.title) : e.title}
+              </span>
+            </strong>{' '}
+            <a href={t('/agenda/#', '/en/campaign-agenda/#') + e.id}>
+              {t('Agenda', 'Campaign agenda')}
+            </a>{' '}
+            · <a href={sourceById(e.source).url}>Source</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+  {edition.deadlines.length > 0 && (
+    <section class="day-facts" id="echeances" tabindex="-1">
+      <h2 class="reading-meta">
+        {t('Prochaines dates du scrutin', 'Upcoming election dates')}
+      </h2>
+      <ul role="list">
+        {edition.deadlines.map((event) => (
+          <li>
+            <time datetime={event.date}>{formatDay(event.date)}</time> ·{' '}
+            {en
+              ? (englishCampaignEvent(event)?.title ?? event.title)
+              : event.title}{' '}
+            ·{' '}
+            <a href={sourceById(event.sources[0]).url} rel="noreferrer">
+              {t('Annonce officielle ↗', 'Official announcement ↗')}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+  {edition.passages.length > 0 && (
+    <section class="day-facts" aria-labelledby="edition-checks">
+      <h2 id="edition-checks" class="reading-meta" tabindex="-1">
+        {t('Vérification des sources', 'Source checks')}
+      </h2>
+      {edition.passages.length > 1 && edition.access.checked > 0 && (
+        <p>
+          {edition.access.checked}{' '}
+          {t(
+            'sources distinctes contrôlées, dont',
+            'distinct sources checked, with',
+          )}{' '}
+          {edition.access.accessible}{' '}
+          {t(
+            'accessibles au moins une fois dans la journée.',
+            'available at least once during the day.',
+          )}
+        </p>
+      )}
+      <div class="edition-passes">
+        {edition.passages.map((passage) => {
+          const checks = passage.hosted?.checks ?? [];
+          const incidents = checks.filter(
+            (check) => !check.ok || check.issues?.length,
+          );
+          const manualIncidents = passage.hosted
+            ? []
+            : passage.sections.filter((item) => item.status !== 'consulte');
+          const changes = [
+            ...new Map(
+              [
+                ...passage.sections.flatMap((section) => section.changes),
+                ...(passage.hosted?.changes ?? []),
+              ].map((item) => [item.path, item]),
+            ).values(),
+          ];
+          return (
+            <article class="edition-pass">
+              <h3>
+                {passage.scope === 'annonces'
+                  ? t(
+                      'Annonces officielles prioritaires',
+                      'Priority official announcements',
+                    )
+                  : t('Revue éditoriale complète', 'Full editorial review')}
+              </h3>
+              <time datetime={passage.checkedAt}>
+                {formatTimestamp(passage.checkedAt, language)} · Paris
+              </time>
+              {passage.hosted ? (
+                <p>
+                  <strong>
+                    {checks.filter((check) => check.ok).length} {t('sur', 'of')}{' '}
+                    {checks.length}
+                  </strong>{' '}
+                  {t('sources accessibles.', 'sources available.')}
+                </p>
+              ) : (
+                <p>
+                  {passage.sections.length}{' '}
+                  {t('rubriques examinées.', 'areas reviewed.')}
+                </p>
+              )}
+              {incidents.length + manualIncidents.length > 0 && (
+                <details>
+                  <summary>
+                    {t('Incidents', 'Source access issues')} (
+                    {incidents.length + manualIncidents.length})
+                  </summary>
+                  <ul>
+                    {incidents.map((check) => {
+                      const source = sourceById(check.id);
+                      return (
+                        <li>
+                          {check.url ? (
+                            <a href={check.url} lang="fr">
+                              {source.title}
+                            </a>
+                          ) : (
+                            <span lang="fr">{source.title}</span>
+                          )}
+                          {' · '}
+                          {check.issues?.length
+                            ? check.issues
+                                .map((issue) =>
+                                  en
+                                    ? issueLabels[issue]
+                                    : editorialIssueLabels[issue],
+                                )
+                                .join(', ')
+                            : t('source indisponible', 'source unavailable')}
+                        </li>
+                      );
+                    })}
+                    {manualIncidents.map((row) => (
+                      <li>
+                        {en
+                          ? sectionLabels[row.id]
+                          : editorialSections[
+                              row.id as keyof typeof editorialSections
+                            ]}{' '}
+                        · <span lang="fr">{row.note}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+              {changes.length > 0 && (
+                <details>
+                  <summary>
+                    {t(
+                      'Publications dans Polradar',
+                      'Publications on Polradar',
+                    )}{' '}
+                    ({changes.length})
+                  </summary>
+                  <ul>
+                    {changes.map((item) => (
+                      <li>
+                        <a
+                          href={
+                            (en ? languagePair(item.path)?.en : undefined) ??
+                            item.path
+                          }
+                          lang="fr"
+                        >
+                          {item.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+              {passage.hosted && (
+                <a
+                  href={
+                    meta.repository +
+                    '/actions/runs/' +
+                    passage.hosted.run +
+                    '/attempts/' +
+                    passage.hosted.attempt
+                  }
+                >
+                  {t('Rapport du passage ↗', 'Review log ↗')}
+                </a>
+              )}
+            </article>
+          );
+        })}
+      </div>
+      <a href={t('/mises-a-jour/#revue-editoriale', '/en/updates/')}>
+        {t('Consulter le journal de veille', 'Read the source monitoring log')}
+      </a>
+    </section>
+  )}
+</Base>
+<style>
+  .edition-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem 1.5rem;
+    margin-block-end: clamp(1.15rem, 2.5vw, 1.9rem);
+    padding: clamp(0.95rem, 2.5vw, 1.8rem);
+    border: 1px solid #315c68;
+    border-radius: var(--surface-radius);
+    background: linear-gradient(113deg, #112936, #16444d);
+    color: #f0fafb;
+    overflow-wrap: anywhere;
+  }
+  .edition-header h1 {
+    min-width: 0;
+    padding-inline-end: 0.45rem;
+    font-size: clamp(1.5rem, 2.2vw, 1.75rem);
+    text-wrap: balance;
+  }
+  .edition-header h1::before {
+    display: block;
+    inline-size: 1.6rem;
+    margin-block-end: 0.55rem;
+    border-block-start: 2px solid #addfd9;
+    content: '';
+  }
+  .edition-header time {
+    color: #addfd9;
+  }
+  .edition-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.15rem;
+    min-width: 0;
+  }
+  .edition-actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    min-height: var(--target-size);
+    color: #f0fafb;
+    font-size: 0.86rem;
+  }
+  .edition-actions a :global(.icon) {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    color: #addfd9;
+  }
+  .edition-actions a:focus-visible {
+    outline-color: #addfd9;
+  }
+  .edition-sections {
+    margin-block-end: clamp(1.1rem, 2.6vw, 1.9rem);
+  }
+  .edition-sections ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    gap: 0.3rem;
+    margin: 0;
+    padding: 0;
+  }
+  .edition-sections li {
+    min-inline-size: 0;
+    list-style: none;
+  }
+  .edition-sections a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.35rem;
+    block-size: 100%;
+    min-block-size: var(--target-size);
+    padding: 0.42rem 0.58rem;
+    border: 1px solid var(--line);
+    border-radius: var(--surface-radius);
+    background: var(--sheet);
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 620;
+    line-height: 1.28;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+  .edition-sections a:hover {
+    background: var(--light);
+    text-decoration: underline;
+  }
+  .edition-sections :global(.icon) {
+    inline-size: 0.9rem;
+    block-size: 0.9rem;
+    rotate: 90deg;
+  }
+  .edition-briefs,
+  .day-facts,
+  #edition-checks {
+    scroll-margin-block-start: 1rem;
+  }
+  .edition-briefs h2 {
+    margin-block-end: 0.65rem;
+    font-size: 1.3rem;
+  }
+  .edition-briefs > p,
+  .day-facts {
+    margin-block: 1.4rem;
+    padding: clamp(0.85rem, 2vw, 1.35rem);
+    border: 1px solid var(--line);
+    border-radius: var(--surface-radius);
+    background: var(--light);
+    overflow-wrap: anywhere;
+  }
+  .edition-briefs > p {
+    margin-block-start: 0;
+  }
+  .edition-briefs :global(.brief-cards:not(.brief-led)) {
+    gap: 1px;
+    border: 1px solid var(--line);
+    border-radius: var(--surface-radius);
+    background: var(--line);
+    overflow: hidden;
+  }
+  .edition-briefs :global(.brief-cards:not(.brief-led) li > a) {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--sheet);
+    overflow-wrap: anywhere;
+  }
+  .edition-briefs :global(.brief-cards:not(.brief-led) a:focus-visible) {
+    outline-offset: -3px;
+  }
+  .day-facts h2 {
+    font-size: 1.16rem;
+  }
+  .day-facts > ul {
+    margin-block: 0.65rem;
+    padding: 0;
+    list-style: none;
+  }
+  .day-facts > ul > li {
+    margin: 0;
+    padding-block: 0.55rem;
+    border-block-start: 1px solid var(--line);
+  }
+  .day-facts h2 + p {
+    margin-block-start: 0.65rem;
+  }
+  .edition-pass li {
+    margin: 0.65rem 0;
+  }
+  .day-facts p,
+  .day-facts li {
+    line-height: 1.5;
+  }
+  .day-facts a {
+    color: var(--ink);
+    text-underline-offset: 0.18em;
+  }
+  .edition-passes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 0.75rem;
+    margin-block: 0.85rem;
+  }
+  .edition-pass {
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.55rem;
+    background: var(--sheet);
+    overflow-wrap: anywhere;
+  }
+  .edition-pass h3 {
+    margin: 0 0 0.3rem;
+    font-size: 1rem;
+  }
+  .edition-pass time {
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+  .edition-pass p {
+    margin-block: 0.5rem;
+  }
+  .edition-pass summary {
+    cursor: pointer;
+    padding-block: 0.4rem;
+    min-block-size: var(--target-size);
+  }
+  .edition-pass > a {
+    display: inline-block;
+    margin-top: 0.55rem;
+  }
+  @media print {
+    .edition-header {
+      background: white;
+      color: black;
+      border-color: var(--line);
+    }
+    .edition-header time {
+      color: inherit;
+    }
+    .edition-actions,
+    .edition-sections {
+      display: none;
+    }
+  }
+</style>

@@ -153,11 +153,18 @@ test.describe('English documentary directory without JavaScript', () => {
     page,
   }) => {
     await page.goto('/en/sources/');
-    await page.getByRole('link', { name: 'Next page' }).press('Enter');
-    await expect(page).toHaveURL(/\/en\/sources\/page\/2\/$/);
+    await page.getByRole('link', { name: 'Next page' }).first().press('Enter');
+    await expect(page).toHaveURL(/\/en\/sources\/page\/2\//);
     await expect(
-      page.getByRole('link', { name: 'Page 2', exact: true }),
-    ).toHaveAttribute('aria-current', 'page');
+      page
+        .getByRole('navigation', { name: 'Results pages' })
+        .first()
+        .locator('[aria-current="page"]'),
+    ).toHaveText('2');
+    await expect(page.locator('head link[hreflang="fr"]')).toHaveAttribute(
+      'href',
+      'https://polradar.fr/sources/page/2/',
+    );
     await page.goto('/en/updates/');
     await expect(
       page.getByRole('heading', { name: 'Eurostat series' }),
@@ -169,4 +176,18 @@ test.describe('English documentary directory without JavaScript', () => {
       page.getByRole('link', { name: 'Collection status (JSON)' }),
     ).toHaveAttribute('href', '/api/qualite-documentaire.json');
   });
+});
+
+test('English source search filters the full catalogue', async ({ page }) => {
+  await page.goto('/en/sources/');
+  const count = page.locator('#sources-list-count');
+  const before = await count.textContent();
+  await page
+    .getByRole('searchbox', { name: 'Find a document, author or domain' })
+    .fill('assemblee-nationale.fr');
+  await expect(count).not.toHaveText(before ?? '');
+  await expect(count).toHaveText(/\d+ results?/);
+  await expect(page.locator('#sources-list article').first()).toContainText(
+    'assemblee-nationale.fr',
+  );
 });

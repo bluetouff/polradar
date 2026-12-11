@@ -1,0 +1,40 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import { comparisonSurveys, evidenceFor } from '../../../../lib/radar/data';
+import { fieldwork } from '../../../../lib/english-polls';
+import '../../../../styles/radar.css';
+---
+
+<Base
+  language="en"
+  title="Radar survey comparisons"
+  section="/en/radar/"
+  alternatePath="/radar/enquetes/"
+  description="Compare first-round candidate lists and read published run-off matchups for France’s presidential election."
+>
+  <div class="radar">
+    <header class="page-title">
+      <a href="/en/radar/">← Polling Radar</a>
+      <h1>Presidential polling scenarios</h1>
+      <p>
+        Compare candidate lists tested in the same survey and read its published
+        run-off matchups.
+      </p>
+    </header>
+    <ul class="radar-document-list" role="list">
+      {comparisonSurveys.map(({ id, institute, firstRoundPairs, duels }) => (
+        <li>
+          <a href={'/en/radar/surveys/' + id + '/'}>
+            {institute} ·{' '}
+            {fieldwork(evidenceFor(firstRoundPairs[0]?.aId ?? duels[0].id))}
+          </a>
+          <span>
+            {firstRoundPairs.length} first-round{' '}
+            {firstRoundPairs.length === 1 ? 'comparison' : 'comparisons'}·{' '}
+            {duels.length} {duels.length === 1 ? 'run-off' : 'run-offs'}
+          </span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>

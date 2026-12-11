@@ -1,0 +1,106 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import EnglishPollTable from '../../../../components/EnglishPollTable.astro';
+import EnglishPollSources from '../../../../components/EnglishPollSources.astro';
+import { comparisonSurveys, evidenceFor } from '../../../../lib/radar/data';
+import { pairNoiseThreshold } from '../../../../lib/radar/presentation.mjs';
+import {
+  englishPollComparison,
+  englishPollObservation,
+  englishPollSurveyPath,
+  fieldwork,
+} from '../../../../lib/english-polls';
+import '../../../../styles/radar.css';
+import '../../../../styles/english.css';
+
+export function getStaticPaths() {
+  return comparisonSurveys.map((survey) => ({
+    params: { enquete: survey.id },
+    props: { survey },
+  }));
+}
+
+const { survey } = Astro.props;
+const reference = evidenceFor(
+  survey.firstRoundPairs[0]?.aId ?? survey.duels[0].id,
+);
+const number = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 2 });
+const title = survey.institute + ' · ' + fieldwork(reference);
+---
+
+<Base
+  language="en"
+  title={title + ' · Scenario comparisons'}
+  section="/en/radar/"
+  alternatePath={'/radar/enquetes/' + survey.id + '/'}
+  description={
+    'Comparable first-round scenarios and run-offs published by ' +
+    survey.institute +
+    ', with original results and fieldwork details.'
+  }
+  mainClass="radar en-shell"
+>
+  <header class="page-title">
+    <a href="/en/radar/surveys/">← Radar survey comparisons</a>
+    <h1>{title}</h1>
+    <p>
+      {survey.institute} for {reference.commissioner} · Fieldwork{' '}
+      {fieldwork(reference)}
+    </p>
+    <a href={englishPollSurveyPath(survey.id)}>
+      All scenarios and original notices
+    </a>
+  </header>
+  {survey.firstRoundPairs.length > 0 && (
+    <section
+      class="en-panel en-stack section-space"
+      aria-labelledby="first-round"
+    >
+      <h2 id="first-round">First-round comparisons</h2>
+      {survey.firstRoundPairs.map((pair, index) => {
+        const poll = englishPollComparison(pair);
+        const evidence = poll.series.map(({ evidence }) => evidence);
+        const cue = pairNoiseThreshold(
+          evidence[0].usefulSample,
+          evidence[1].usefulSample,
+        );
+        return (
+          <details id={pair.id} open={index === 0}>
+            <summary>
+              Comparison {index + 1}
+              {' · '}
+              pages {evidence.map(({ result }) => result.page).join(' and ')}
+            </summary>
+            <EnglishPollTable {poll} />
+            {cue !== null && (
+              <p>
+                The smaller effective sample gives an indicative threshold of{' '}
+                {number.format(cue)} percentage points.
+              </p>
+            )}
+            <EnglishPollSources {poll} />
+          </details>
+        );
+      })}
+    </section>
+  )}
+  {survey.duels.length > 0 && (
+    <section class="en-panel en-stack section-space" aria-labelledby="duels">
+      <h2 id="duels">Run-off matchups</h2>
+      {survey.duels.map(({ id, rows }) => {
+        const poll = englishPollObservation(id);
+        return (
+          <details id={id} open={survey.duels.length === 1}>
+            <summary>{rows.map(({ name }) => name).join(' vs ')}</summary>
+            <EnglishPollTable {poll} />
+            <EnglishPollSources {poll} />
+          </details>
+        );
+      })}
+    </section>
+  )}
+  <nav class="radar-reading" aria-label="Survey documentation">
+    <a href="/en/radar/#method">Radar method</a>
+    <a href="/api/radar/v1.json">Results and sources (JSON)</a>
+  </nav>
+</Base>

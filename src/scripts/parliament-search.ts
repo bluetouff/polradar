@@ -4,17 +4,32 @@ import {
   mentionLabels,
   coverage,
   coverageLabels,
-  foldAct,
   findAct,
   officialParliamentURL,
   pageSize,
 } from '../lib/parliament-search-types';
+import { senateDocumentTitle } from '../lib/senate-document-titles';
 import type {
   ActFilters,
   ActIndex,
   ParliamentaryAct,
 } from '../lib/parliament-search-types';
 
+import {
+  archiveSearchTerms,
+  englishActKinds,
+  englishArchiveCoverage,
+  englishMentions,
+  englishParliamentChambers,
+  englishParliamentDocument,
+} from '../lib/english-parliament';
+
+const en = document.documentElement.lang === 'en';
+const chambers = en ? englishParliamentChambers : chamberLabels;
+const kinds = en ? englishActKinds : kindLabels;
+const mentionsLabel = en ? englishMentions : mentionLabels;
+const coverageText = en ? englishArchiveCoverage : coverageLabels;
+const locale = en ? 'en-GB' : 'fr-FR';
 const form = document.querySelector<HTMLFormElement>('[data-act-form]')!;
 const status = document.querySelector<HTMLElement>('[data-act-status]')!;
 const list = document.querySelector<HTMLElement>('[data-act-list]')!;
@@ -22,11 +37,11 @@ const nav = document.querySelector<HTMLElement>('[data-act-nav]')!;
 const pageLabel = document.querySelector<HTMLElement>('[data-act-page]')!;
 const previous = document.querySelector<HTMLButtonElement>('[data-act-prev]')!;
 const next = document.querySelector<HTMLButtonElement>('[data-act-next]')!;
-const dates = new Intl.DateTimeFormat('fr-FR', {
+const dates = new Intl.DateTimeFormat(locale, {
   dateStyle: 'long',
   timeZone: 'UTC',
 });
-const count = new Intl.NumberFormat('fr-FR');
+const count = new Intl.NumberFormat(locale);
 const keys = [
   'query',
   'candidat',
@@ -49,13 +64,22 @@ const text = <T extends keyof HTMLElementTagNameMap>(
   if (cl) item.className = cl;
   return item;
 };
+const translatedDossiers = new Set(
+  (form.dataset.translatedDossiers ?? '').split(' '),
+);
 const dossierURL = (value: string) => {
   const url = new URL(value, location.origin);
   if (
     url.origin === location.origin &&
     url.pathname.startsWith('/votes/dossiers/')
-  )
-    return url.href;
+  ) {
+    const id = url.pathname.split('/')[3];
+    if (en && translatedDossiers.has(id)) {
+      url.pathname = '/en/votes/' + id + '/';
+      url.hash = url.hash.replace(/^#scrutin-/u, '#roll-call-');
+    }
+    return url;
+  }
   throw Error('Lien invalide');
 };
 function card(row: ParliamentaryAct, data: ActIndex) {
@@ -65,10 +89,17 @@ function card(row: ParliamentaryAct, data: ActIndex) {
   day.dateTime = row.date;
   meta.append(
     day,
-    ' · ' + chamberLabels[row.institution] + ' · ' + kindLabels[row.nature],
+    ' · ' + chambers[row.institution] + ' · ' + kinds[row.nature],
   );
-  item.append(meta, text('h2', row.intitule ?? row.titre));
-  if (row.intitule) item.append(text('p', row.titre));
+  const reviewed = en ? senateDocumentTitle(row.id, row.titre) : undefined;
+  const heading = text('h2', reviewed ?? row.intitule ?? row.titre);
+  heading.lang = reviewed ? 'en' : 'fr';
+  item.append(meta, heading);
+  if (row.intitule) {
+    const original = text('p', row.titre);
+    original.lang = 'fr';
+    item.append(original);
+  }
   if (row.intervenant) item.append(text('p', row.intervenant));
   if (row.mentions.length) {
     const mentions = text('ul', '', 'parl-positions');
@@ -78,8 +109,8 @@ function card(row: ParliamentaryAct, data: ActIndex) {
           'li',
           data.candidats[p] +
             ' · ' +
-            (k === 'note' ? 'Mise au point ou intention · ' : '') +
-            (mentionLabels[v] ?? v),
+            (k === 'note' ? kinds['mise-au-point'] + ' · ' : '') +
+            (mentionsLabel[v] ?? v),
         ),
       );
     item.append(mentions);
@@ -87,24 +118,40 @@ function card(row: ParliamentaryAct, data: ActIndex) {
     item.append(
       text(
         'p',
-        'Aucune mention nominative pour les candidats suivis dans ce relevé.',
+        en
+          ? 'This roll call has no named vote for the candidates covered.'
+          : 'Aucune mention nominative pour les candidats suivis dans ce relevé.',
       ),
     );
-  const source = text('a', 'Document officiel ↗', 'parl-source');
+  const source = text(
+    'a',
+    en ? 'Official record ↗' : 'Document officiel ↗',
+    'parl-source',
+  );
   source.href = officialParliamentURL(row.source);
   source.rel = 'noreferrer';
   item.append(source);
   if (row.dossier) {
-    const a = text('a', 'Dossier et scrutin', 'parl-source');
-    a.href = dossierURL(row.dossier);
+    const url = dossierURL(row.dossier);
+    const inEnglish = url.pathname.startsWith('/en/');
+    const label = en
+      ? 'Dossier and vote' + (inEnglish ? '' : ' (French)')
+      : 'Dossier et scrutin';
+    const a = text('a', label, 'parl-source');
+    a.href = url.href;
+    a.hreflang = inEnglish ? 'en' : 'fr';
     item.append(a);
   }
   if (row.documents?.length) {
     const documents = text('details', '', 'parl-documents');
-    documents.append(text('summary', 'Textes et procès-verbaux'));
+    documents.append(
+      text('summary', en ? 'Texts and minutes' : 'Textes et procès-verbaux'),
+    );
     const links = text('ul', '');
     for (const doc of row.documents) {
-      const link = text('a', doc.title);
+      const title = en ? englishParliamentDocument(doc.title) : undefined;
+      const link = text('a', title ?? doc.title);
+      link.lang = title ? 'en' : 'fr';
       link.href = officialParliamentURL(doc.url);
       link.rel = 'noreferrer';
       const li = text('li', '');
@@ -137,11 +184,15 @@ async function show(q: URLSearchParams, write: boolean) {
     keys.filter((k) => q.get(k)).map((k) => [k, q.get(k)!]),
   ) as ActFilters;
   if (filters.debut && filters.fin && filters.debut > filters.fin) {
-    status.textContent = 'La date de fin précède la date de début.';
+    status.textContent = en
+      ? 'The end date is before the start date.'
+      : 'La date de fin précède la date de début.';
     return;
   }
   if (write) history.pushState(null, '', href(q));
-  status.textContent = 'Lecture de l’index parlementaire…';
+  status.textContent = en
+    ? 'Loading the parliamentary index…'
+    : 'Lecture de l’index parlementaire…';
   try {
     request ??= fetch('/api/parlement/recherche.json', {
       credentials: 'omit',
@@ -164,10 +215,15 @@ async function show(q: URLSearchParams, write: boolean) {
       });
     const data = await request;
     if (s !== seq) return;
-    const terms = foldAct(filters.query || '')
-      .split(' ')
-      .filter(Boolean);
-    const hits = data.actes.filter((row) => findAct(row, filters, terms));
+    const terms = archiveSearchTerms(filters.query || '', en);
+    const hits = data.actes.filter((row) =>
+      findAct(
+        row,
+        filters,
+        terms,
+        en ? senateDocumentTitle(row.id, row.titre) : undefined,
+      ),
+    );
     const pages = Math.max(1, Math.ceil(hits.length / pageSize));
     const changed = q.has('edition') && q.get('edition') !== data.empreinte;
     const asked = Number(q.get('page') || 1);
@@ -185,17 +241,17 @@ async function show(q: URLSearchParams, write: boolean) {
         .slice((page - 1) * pageSize, page * pageSize)
         .map((row) => card(row, data)),
     );
+    const pageStatus = en
+      ? `${count.format(hits.length)} result${hits.length === 1 ? '' : 's'} · page ${page} of ${pages}`
+      : `${count.format(hits.length)} résultat${hits.length === 1 ? '' : 's'} · page ${page} sur ${pages}`;
+    const empty =
+      (en ? 'No results. ' : 'Aucun résultat. ') +
+      coverageText[coverage(data, filters)];
+    const updated = en
+      ? 'The index has been updated. '
+      : 'L’index a été actualisé. ';
     status.textContent =
-      (changed ? 'L’index a été actualisé. ' : '') +
-      (hits.length
-        ? count.format(hits.length) +
-          ' résultat' +
-          (hits.length > 1 ? 's' : '') +
-          ' · page ' +
-          page +
-          ' sur ' +
-          pages
-        : 'Aucun résultat. ' + coverageLabels[coverage(data, filters)]);
+      (changed ? updated : '') + (hits.length ? pageStatus : empty);
     nav.hidden = pages <= 1;
     previous.disabled = page === 1;
     next.disabled = page === pages;
@@ -211,8 +267,9 @@ async function show(q: URLSearchParams, write: boolean) {
   } catch {
     if (s === seq) {
       nav.hidden = true;
-      status.textContent =
-        'Recherche indisponible. Les registres par institution restent consultables ci-dessous.';
+      status.textContent = en
+        ? 'Search is unavailable. You can still browse the registers by institution below.'
+        : 'Recherche indisponible. Les registres par institution restent consultables ci-dessous.';
     }
   }
 }

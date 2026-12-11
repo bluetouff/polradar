@@ -20,7 +20,12 @@ const observation = evidenceFor(
 );
 ---
 
-<Base title={title} section="/radar/" description={description}>
+<Base
+  title={title}
+  section="/radar/"
+  description={description}
+  alternatePath={'/en/radar/surveys/' + survey.id + '/'}
+>
   <div class="radar">
     <header class="page-title">
       <a href="/radar/enquetes/">Enquêtes du Radar</a>

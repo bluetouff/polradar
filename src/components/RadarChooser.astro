@@ -10,9 +10,17 @@ interface Props {
   scope: string;
   selectedId?: string;
   fixedGroup?: boolean;
+  language?: 'fr' | 'en';
 }
-const { groupLabel, itemLabel, groups, scope, selectedId, fixedGroup } =
-  Astro.props;
+const {
+  groupLabel,
+  itemLabel,
+  groups,
+  scope,
+  selectedId,
+  fixedGroup,
+  language = 'fr',
+} = Astro.props;
 const selectedGroup = groups.find(({ items }) =>
   items.some(({ id }) => id === selectedId),
 );
@@ -46,7 +54,9 @@ const selectedItem = selectedGroup?.items.find(({ id }) => id === selectedId);
     </div>
     <noscript>
       <a class="radar-fallback" href={'#' + scope + '-catalogue'}>
-        Ouvrir les autres choix du catalogue
+        {language === 'en'
+          ? 'Browse the other scenarios'
+          : 'Ouvrir les autres choix du catalogue'}
       </a>
     </noscript>
   </>

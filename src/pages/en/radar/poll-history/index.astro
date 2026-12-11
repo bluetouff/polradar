@@ -1,0 +1,49 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import {
+  historicalCandidates,
+  historicalSeries,
+} from '../../../../lib/radar/data';
+import '../../../../styles/radar.css';
+
+const configurations = new Set(
+  historicalSeries.map(({ scopeId, institute }) => scopeId + '|' + institute),
+).size;
+const candidates = [...historicalCandidates]
+  .map(([id, rows]) => ({ id, name: rows[0].name, count: rows.length }))
+  .sort((a, b) => a.name.localeCompare(b.name, 'en'));
+---
+
+<Base
+  language="en"
+  title="Polling history"
+  section="/en/radar/"
+  alternatePath="/radar/suivre/"
+  description="Follow comparable readings from the same pollster, with fieldwork dates, results and original notices."
+>
+  <div class="radar">
+    <header class="page-title">
+      <a href="/en/radar/">The Radar · Latest readings</a>
+      <h1>Polling history</h1>
+      <p>
+        The series cover {configurations} scenarios matched against pollsters’
+        reports and notices. Each series uses the same pollster, question,
+        candidate list and respondent base.
+      </p>
+    </header>
+    <ul class="radar-document-list" role="list">
+      {candidates.map(({ id, name, count }) => (
+        <li>
+          <a href={'/en/radar/poll-history/' + id + '/'}>{name}</a>
+          <span>
+            {count} {count === 1 ? 'scenario' : 'scenarios'}
+          </span>
+        </li>
+      ))}
+    </ul>
+    <p>
+      <a href="/en/radar/#method">Radar method</a> ·{' '}
+      <a href="/api/radar/v1.json">Data and sources (JSON)</a>
+    </p>
+  </div>
+</Base>

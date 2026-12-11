@@ -94,7 +94,9 @@ export function shortFieldwork({ start, end }: Evidence) {
   return rangeFormatter.formatRange(new Date(start), new Date(end));
 }
 
-function comparison(pair: Pair): EnglishPoll & { surveyId: string } {
+export function englishPollComparison(
+  pair: Pair,
+): EnglishPoll & { surveyId: string } {
   return {
     id: pair.id,
     surveyId: pair.surveyId,
@@ -156,7 +158,7 @@ export const englishPairs = [
   ...new Map(
     [...(featuredPair ? [featuredPair] : []), ...recentPairs].map((pair) => [
       pair.id,
-      comparison(pair),
+      englishPollComparison(pair),
     ]),
   ).values(),
 ];

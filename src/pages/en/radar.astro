@@ -10,9 +10,18 @@ import {
   englishRunoffs,
   fieldwork,
 } from '../../lib/english-polls';
-import { asOf } from '../../lib/radar/data';
+import { asOf, radarCore } from '../../lib/radar/data';
 import '../../styles/english.css';
 
+const exclusions: Record<string, string> = {
+  'publication-inconnue': 'Publication date unknown',
+  'publication-apres-arret': 'Published after cutoff',
+  'question-a-relire': 'Question awaiting review',
+  'relecture-apres-arret': 'Reviewed after cutoff',
+  'terrain-incomplet': 'Incomplete fieldwork record',
+  'perimetre-incomplet': 'Incomplete scenario documentation',
+};
+const excluded = Object.entries(radarCore.coverage.exclusions);
 const paths = [
   {
     href: '#first-round',
@@ -147,15 +156,63 @@ const paths = [
   </div>
 
   <section class="en-panel en-stack" id="method">
-    <h2>Reading the Radar</h2>
-    <p class="en-lede">
-      The scenarios show voting intentions during fieldwork. Changes across
-      lists describe the published results. Polls do not identify how individual
-      respondents switched candidates or predict the outcome.
+    <h2>Method and data reuse</h2>
+    <p>
+      Every calculation keeps a record of the observations, question wording,
+      fieldwork dates, respondents included and page of the original report. The
+      cutoff is the end of the last completed calendar day in Paris. The edition
+      data records the date on which the comparisons were reviewed and includes
+      the first publication date where it could be verified.
     </p>
-    <div class="en-chips">
-      <a class="en-action" href="/radar/#methode" hreflang="fr">
-        Full method (French)
+    <p>
+      The Radar compares scenarios with matching candidates, election round,
+      question, population, respondent base and survey mode. Scores below a
+      reporting threshold, missing figures and untested candidates are
+      unavailable for calculation. Voting intentions describe the fieldwork
+      period. Polls do not establish how individual respondents switched
+      candidates or predict the result.
+    </p>
+    <p>
+      The featured first-round pair is the one with the largest sum of absolute
+      differences between scores reported in both lists over the past 14 days.
+      If no recent pair is available, the same rule applies to earlier surveys.
+      Within each survey, the reference scenario tests the largest candidate
+      list.
+    </p>
+    <p>
+      The shaded band uses the smaller effective respondent base of the two
+      scenarios. Its width in percentage points is 98 divided by the square root
+      of that base, the simple random sampling approximation for a 50% share.
+      Testing statistical significance would require paired responses and an
+      estimate tailored to the survey design.
+    </p>
+    <p>
+      The spread is the highest reading minus the lowest. Each pollster has
+      equal weight in the median. The interquartile range requires at least five
+      pollsters. Changes are expressed in percentage points.
+    </p>
+    <p>
+      <a href="/en/radar/poll-history/">Polling history</a> includes comparable
+      readings from the same pollster outside the recent window. Earlier
+      editions record both the data cutoff and the date their presence on the
+      live site was verified.
+    </p>
+    {excluded.length > 0 && (
+      <details>
+        <summary>Exclusions and coverage</summary>
+        <dl>
+          {excluded.map(([code, count]) => (
+            <div>
+              <dt>{exclusions[code] ?? code}</dt>
+              <dd>{count}</dd>
+            </div>
+          ))}
+        </dl>
+      </details>
+    )}
+    <nav class="en-chips" aria-label="Reuse Radar data">
+      <a class="en-action" href="/en/radar/editions/">
+        Earlier editions
       </a>
       <a class="en-action" href="/en/polls/">
         Survey archive
@@ -163,7 +220,30 @@ const paths = [
       <a class="en-action" href="/en/studio/">
         Export a polling chart
       </a>
-    </div>
+      <a class="en-action" href="/api/radar/v1.json">
+        Data and evidence (JSON)
+      </a>
+      <a
+        class="en-action"
+        href="/api/radar/sondages-csv.txt"
+        download="polradar-radar-polls.csv"
+      >
+        Polls (CSV)
+      </a>
+      <a class="en-action" href="/en/api/">
+        API
+      </a>
+      <a class="en-action" href="/en/mcp/documentation/#radar">
+        MCP
+      </a>
+      <a class="en-action" href="/radar/rss.xml" hreflang="fr">
+        Edition feed (French)
+      </a>
+    </nav>
+    <p class="radar-citation">
+      Polradar, “Polling Radar”, data as of {englishDate(asOf)} ·
+      {radarCore.methodVersion} · {radarCore.sourceCommit ?? 'local build'}
+    </p>
   </section>
 </Base>
 

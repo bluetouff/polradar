@@ -32,8 +32,8 @@ const groups = [
         votes by {groups.length} candidates.
       </p>
     </div>
-    <a class="button" href="#register">
-      <Icon name="vote" /> Roll-call register
+    <a class="button" href="/en/votes/search/">
+      <Icon name="vote" /> Search parliamentary records
     </a>
   </header>
 
@@ -74,9 +74,11 @@ const groups = [
   <section class="en-panel en-stack section-space" aria-labelledby="register">
     <div class="register-heading">
       <h2 id="register">Roll-call register</h2>
-      <a href="/votes/recherche/" hreflang="fr">
-        Search the parliamentary archives (French)
-      </a>
+      <nav class="en-chips" aria-label="Parliamentary archives">
+        <a href="/en/votes/register/">National Assembly</a>
+        <a href="/en/votes/archives/">Senate and European Parliament</a>
+        <a href="/en/votes/senate-documents/">Senate texts and reports</a>
+      </nav>
     </div>
     {englishBallotRegister.map(({ ballot, copy, cases, independent }) => (
       <details id={ballot.id} class="en-vote-entry">

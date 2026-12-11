@@ -1,0 +1,284 @@
+---
+import Base from '../layouts/Base.astro';
+import Pager from './Pager.astro';
+import { documentedPolls, formatTimestamp, formatDate } from '../lib/data';
+import { englishDate } from '../lib/english';
+import { englishPollSurveyPath } from '../lib/english-polls';
+import {
+  englishNoticeAudit,
+  englishNoticeBackfill,
+  englishNoticeCoverage,
+} from '../lib/english-poll-notices';
+import {
+  coverageLabels,
+  backfillLabels,
+  commissionIndex,
+  noticeUrl,
+} from '../lib/poll-catalogue.mjs';
+import { catalogue, noticeViews } from '../lib/poll-catalogue-data';
+import { pageRange, pagePath } from '../lib/pagination';
+interface Props {
+  v: (typeof noticeViews)[number];
+  page: number;
+  language?: 'en' | 'fr';
+}
+const { v, page, language = 'fr' } = Astro.props;
+const en = language === 'en';
+const range = pageRange(v.rows.length, page);
+const root = en ? '/en/polls/notices/' : '/sondages/notices/';
+const alternate = en ? '/sondages/notices/' : '/en/polls/notices/';
+const url = (prefix: string, view: string) => prefix + (view ? view + '/' : '');
+const base = url(root, v.path);
+const title = en
+  ? 'Polling Commission notices'
+  : 'Notices de la Commission des sondages';
+const statuses: Record<string, string> = en
+  ? englishNoticeCoverage
+  : coverageLabels;
+const backfill: Record<string, string> = en
+  ? englishNoticeBackfill
+  : backfillLabels;
+const viewLabel = (view: Props['v']) =>
+  en
+    ? view.path
+      ? statuses[view.path.replaceAll('-', '_')]
+      : 'All notices'
+    : view.label;
+const formatDay = en ? englishDate : formatDate;
+const scenarioPath = new Map(
+  documentedPolls.map((poll) => [
+    poll.id,
+    englishPollSurveyPath(poll.surveyId ?? 'observation-' + poll.id) +
+      '#' +
+      poll.id,
+  ]),
+);
+const destination = page > range.pages ? pagePath(base, range.page) : undefined;
+const current = catalogue.rows.filter(
+  (r) => r.lastListedAt === catalogue.lastSuccessAt,
+).length;
+---
+
+<Base
+  language={language}
+  title={
+    (en ? title : 'Notices des sondages') +
+    ' · ' +
+    viewLabel(v) +
+    (page > 1 ? ' · page ' + page : '')
+  }
+  description={
+    en
+      ? 'Read official notices from the French Polling Commission’s 2027 presidential catalogue and find the corresponding scenarios on Polradar.'
+      : 'Les notices du catalogue Présidentielle 2027 de la Commission des sondages et les scénarios repris par Polradar.'
+  }
+  section={en ? '/en/polls/' : '/sondages/'}
+  alternatePath={pagePath(url(alternate, v.path), page)}
+  canonicalPath={destination}
+  noindex={Boolean(destination)}
+>
+  {destination && (
+    <meta slot="head" http-equiv="refresh" content={`0;url=${destination}`} />
+  )}
+  <header class="page-title">
+    <h1>{title}</h1>
+    <p>
+      {current}{' '}
+      {en
+        ? 'entries in the latest snapshot of the 2027 presidential catalogue, including opinion surveys.'
+        : 'références dans le dernier relevé du catalogue « 2027 Présidentielle ». Il comprend aussi des enquêtes d’opinion.'}
+    </p>
+    <a href={commissionIndex} class="inline-action" rel="noreferrer">
+      {en
+        ? 'Open the official catalogue ↗'
+        : 'Consulter le catalogue officiel ↗'}
+    </a>
+  </header>
+  {destination && (
+    <p>
+      {en
+        ? 'The pagination of this list has changed.'
+        : 'Cette liste a été repaginée.'}{' '}
+      <a href={destination}>
+        {en ? 'Browse the identified notices' : 'Voir les notices identifiées'}
+      </a>
+      .
+    </p>
+  )}
+  <p>
+    {catalogue.available
+      ? en
+        ? 'Latest successful collection'
+        : 'Dernier relevé réussi le'
+      : en
+        ? 'Most recent check failed on'
+        : 'Dernière tentative sans résultat le'}{' '}
+    {formatTimestamp(catalogue.checkedAt, language)} (Paris).
+    {!catalogue.available && catalogue.lastSuccessAt && (
+      <span>
+        {' '}
+        {en
+          ? 'Latest available catalogue dated'
+          : 'Dernier catalogue disponible du'}{' '}
+        {formatTimestamp(catalogue.lastSuccessAt, language)}.
+      </span>
+    )}
+  </p>
+  <nav aria-label={en ? 'Notice status' : 'État des notices'} class="filters">
+    {noticeViews
+      .filter((t) => t.rows.length > 0 || t.path === v.path)
+      .map((t) => (
+        <a
+          href={url(root, t.path)}
+          aria-current={v.path === t.path ? 'page' : undefined}
+        >
+          {viewLabel(t)} <b>{t.rows.length}</b>
+        </a>
+      ))}
+  </nav>
+  <section id="resultats" aria-label="Notices" class="notices">
+    {v.rows.slice(range.start, range.end).map((r) => {
+      const audit =
+        r.audit && en
+          ? englishNoticeAudit(r.downloadId, r.audit.reason)
+          : undefined;
+      return (
+        <article>
+          <small>{statuses[r.status]}</small>
+          <h2>
+            <a href={noticeUrl(r.downloadId)} rel="noreferrer" lang="fr">
+              {r.label} ↗
+            </a>
+          </h2>
+          <p>
+            {r.listedMonth
+              ? (en ? 'Catalogue month · ' : 'Mois au catalogue · ') +
+                r.listedMonth
+              : en
+                ? 'Filing month unknown'
+                : 'Mois du dépôt inconnu'}
+            {r.lastListedAt !== catalogue.lastSuccessAt
+              ? en
+                ? ' · Absent from the latest snapshot'
+                : ' · Absente du dernier relevé'
+              : ''}
+          </p>
+          {r.audit && (
+            <p>
+              <span lang={audit ? 'en' : 'fr'}>{audit ?? r.audit.reason}</span>{' '}
+              {en ? 'Checked on' : 'Vérifié le'} {formatDay(r.audit.checked)}.
+            </p>
+          )}
+          {r.status === 'hors_series' && (
+            <p>
+              <a
+                href={'/sondages/enquetes/#notice-' + r.downloadId}
+                hreflang="fr"
+              >
+                {en
+                  ? 'Results and survey scope (French)'
+                  : 'Voir les résultats et leur périmètre'}
+              </a>
+            </p>
+          )}
+          {r.scenarios.length > 0 && (
+            <details class="reader-options">
+              <summary>
+                {r.scenarios.length}{' '}
+                {en ? 'published scenarios' : 'scénarios publiés'}
+              </summary>
+              <ul>
+                {r.scenarios.map((s: { id: string; page: number }) => (
+                  <li>
+                    <a
+                      href={
+                        (en ? scenarioPath.get(s.id) : undefined) ??
+                        '/sondages/#enquete=' + s.id
+                      }
+                    >
+                      {en ? 'Scenario' : 'Scénario'} · page {s.page}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+          {r.backfill && (
+            <p>
+              {en ? 'Follow-up on' : 'Rattrapage du'}{' '}
+              {formatTimestamp(r.backfill.at, language)} ·{' '}
+              {backfill[r.backfill.status]}.
+            </p>
+          )}
+          {r.issue && (
+            <p>
+              {en ? 'File checked on' : 'Vérification du fichier le'}{' '}
+              {formatTimestamp(r.issue.at, language)}.
+            </p>
+          )}
+        </article>
+      );
+    })}
+  </section>
+  <Pager range={range} base={base} language={language} />
+  <p>
+    <a href={en ? '/en/polls/' : '/sondages/'}>
+      {en ? 'Browse voting intentions →' : 'Lire les intentions de vote →'}
+    </a>
+  </p>
+</Base>
+<style>
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 1rem 0 1.4rem;
+  }
+  .filters a {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--panel-edge, #aec4cb);
+    border-radius: 0.5rem;
+    background: var(--panel-gradient, #f6fafb);
+    font-size: 0.87rem;
+  }
+  .filters a[aria-current] {
+    background: #164857;
+    color: white;
+  }
+  .notices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+  }
+  .notices article {
+    min-width: 0;
+    padding: 1.1rem;
+    border: 1px solid var(--panel-edge, #aec4cb);
+    border-inline-start: 2px solid var(--accent);
+    background: var(--panel-gradient, #f6fafb);
+    border-radius: 0.65rem;
+    overflow-wrap: anywhere;
+  }
+  .notices h2 {
+    font-size: 1.06rem;
+    margin: 0.55rem 0;
+  }
+  .notices p,
+  .notices details {
+    font-size: 0.87rem;
+  }
+  .notices small {
+    font-weight: 650;
+    color: #205565;
+  }
+  .notices details {
+    background: var(--paper);
+  }
+  .notices details ul {
+    padding-inline-end: 0.7rem;
+  }
+</style>

@@ -9,21 +9,27 @@ import {
 interface Props {
   observations: { end: string; institute: string; value: number }[];
   frame: NonNullable<ReturnType<typeof seriesFrame>>;
+  language?: 'en' | 'fr';
 }
-const { observations, frame } = Astro.props;
+const { observations, frame, language = 'fr' } = Astro.props;
+const en = language === 'en';
+const number = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 2 });
+const valueLabel = (value: number) =>
+  en ? number.format(value) + '%' : percent(value);
 const ticks = [frame.max, (frame.max + frame.min) / 2, frame.min];
 const marks = frame.marks.map((mark, i) => ({ ...mark, ...observations[i] }));
 const ordered = [...marks].sort((a, b) => a.x - b.x);
 const spansYears =
   observations[0].end.slice(0, 4) !== observations.at(-1)!.end.slice(0, 4);
-const formatDate = spansYears
-  ? new Intl.DateTimeFormat('fr-FR', {
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric',
-      timeZone: 'UTC',
-    }).format
-  : shortTimelineDate;
+const formatDate =
+  spansYears || en
+    ? new Intl.DateTimeFormat(en ? 'en-GB' : 'fr-FR', {
+        day: 'numeric',
+        month: 'short',
+        year: spansYears ? 'numeric' : undefined,
+        timeZone: 'UTC',
+      }).format
+    : shortTimelineDate;
 const separated = ordered.every(
   (mark, i) =>
     i === 0 ||
@@ -38,9 +44,10 @@ const connect =
 
 <figure class="radar-follow-plot">
   <figcaption class="radar-follow-plot-caption">
-    <span>Date de fin de l’enquête</span>
+    <span>{en ? 'Last day of fieldwork' : 'Date de fin de l’enquête'}</span>
     <span>
-      Échelle de {percent(frame.min)} à {percent(frame.max)}
+      {en ? 'Scale from' : 'Échelle de'} {valueLabel(frame.min)}{' '}
+      {en ? 'to' : 'à'} {valueLabel(frame.max)}
     </span>
   </figcaption>
   <svg viewBox="0 0 360 166" aria-hidden="true">
@@ -51,7 +58,7 @@ const connect =
         <>
           <line class="radar-follow-gridline" x1="46" x2="339" y1={y} y2={y} />
           <text class="radar-follow-tick" x="39" y={y + 4} text-anchor="end">
-            {percent(value)}
+            {valueLabel(value)}
           </text>
         </>
       );
@@ -88,7 +95,7 @@ const connect =
             y={y - 10}
             text-anchor={x === seriesPlot.left ? 'start' : 'middle'}
           >
-            {percent(value)}
+            {valueLabel(value)}
           </text>
         )}
       </>
@@ -107,7 +114,11 @@ const connect =
   </svg>
   <p class="radar-follow-plot-note">
     {connect
-      ? 'Le trait pointillé relie les mesures du même institut pour cette hypothèse.'
-      : 'Chaque point correspond à une mesure publiée.'}
+      ? en
+        ? 'The dotted line connects readings from the same pollster for this scenario.'
+        : 'Le trait pointillé relie les mesures du même institut pour cette hypothèse.'
+      : en
+        ? 'Each dot represents a published reading.'
+        : 'Chaque point correspond à une mesure publiée.'}
   </p>
 </figure>

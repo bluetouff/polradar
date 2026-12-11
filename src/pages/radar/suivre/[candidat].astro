@@ -17,6 +17,7 @@ const { name } = Astro.props;
 <Base
   title={name + ' · Historique des sondages'}
   section="/radar/"
+  alternatePath={'/en/radar/poll-history/' + Astro.params.candidat + '/'}
   description={
     'Retrouvez les terrains comparables pour ' +
     name +

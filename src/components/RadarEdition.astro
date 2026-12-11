@@ -1,0 +1,281 @@
+---
+import Base from '../layouts/Base.astro';
+import { englishDate } from '../lib/english';
+import { englishObservationFlag } from '../lib/english-economy';
+import { archiveText } from '../lib/english-radar-archives';
+import type { radarCore } from '../lib/radar/data';
+import { formatDate, formatTimestamp } from '../lib/data';
+import { labelPeriod, observationFlag } from '../lib/economy.mjs';
+import { radarCitation } from '../lib/radar/publication';
+import '../styles/radar.css';
+
+interface Props {
+  row: (typeof radarCore.archives)[number];
+  language?: 'fr' | 'en';
+}
+const { row, language = 'fr' } = Astro.props;
+const en = language === 'en';
+const locale = en ? 'en-GB' : 'fr-FR';
+const n = new Intl.NumberFormat(locale);
+const formatDay = en ? englishDate : formatDate;
+const observation = en ? englishObservationFlag : observationFlag;
+const copy = (value: string) => archiveText(value, language);
+const title =
+  (en ? 'Data as of ' : 'Édition arrêtée au ') + formatDay(row.asOf);
+const survey = row.preview?.priorities;
+---
+
+<Base
+  language={language}
+  title={
+    en
+      ? 'The Radar · ' + title
+      : `Le Radar · édition arrêtée au ${formatDay(row.asOf)}`
+  }
+  section={en ? '/en/radar/' : '/radar/'}
+  alternatePath={en ? row.url : '/en' + row.url}
+  description={
+    en
+      ? 'An archived Radar edition with its verifiable revision and original data.'
+      : 'Archive Radar dont la révision et les données ont été vérifiées en ligne.'
+  }
+>
+  <header class="radar-intro">
+    <h1>{title}</h1>
+    <p>
+      {en ? 'Radar archive · method' : 'Archive du Radar · méthode'}{' '}
+      {row.methodVersion} ·{' '}
+      {en ? 'verified live on' : 'vérification en ligne le'}{' '}
+      {formatTimestamp(row.observedAt, language)}
+    </p>
+    {row.preview?.reviewedThrough && (
+      <p>
+        {en ? 'Comparisons reviewed through' : 'Rapprochements relus jusqu’au'}{' '}
+        {formatDay(row.preview.reviewedThrough)}.
+      </p>
+    )}
+    {!row.withdrawal && (
+      <dl>
+        <div>
+          <dt>
+            {en ? 'Survey fieldwork periods identified' : 'Terrains identifiés'}
+          </dt>
+          <dd>{n.format(row.counts.surveys)}</dd>
+        </div>
+        <div>
+          <dt>
+            {en
+              ? 'Reviewed scenarios eligible for comparison'
+              : 'Scénarios relus admissibles'}
+          </dt>
+          <dd>{n.format(row.counts.observations)}</dd>
+        </div>
+        <div>
+          <dt>{en ? 'Proposals' : 'Propositions'}</dt>
+          <dd>{n.format(row.counts.proposals)}</dd>
+        </div>
+      </dl>
+    )}
+  </header>
+  <nav
+    class="radar-reading"
+    aria-label={en ? 'Radar archives' : 'Dans les archives'}
+  >
+    <a href={en ? '/en/radar/' : '/radar/'}>
+      {en ? 'Back to the latest edition' : 'Revenir à la dernière édition'}
+    </a>
+    <a href={en ? '/en/radar/editions/' : '/radar/editions/'}>
+      {en ? 'All editions' : 'Toutes les éditions'}
+    </a>
+    {row.data && (
+      <a href={row.data} rel="noreferrer">
+        {en
+          ? 'Data for this revision (JSON)'
+          : 'Données de cette révision (JSON)'}
+      </a>
+    )}
+  </nav>
+  {row.withdrawal && (
+    <p class="radar-absence">
+      {en ? 'Edition withdrawn on' : 'Édition retirée le'}{' '}
+      {formatDay(row.withdrawal.on)}.{' '}
+      <span lang={copy(row.withdrawal.reason).language}>
+        {copy(row.withdrawal.reason).text}
+      </span>
+    </p>
+  )}
+  {row.context && (
+    <div class="radar-result">
+      <section>
+        <h2>
+          {en
+            ? 'Candidacies in this edition'
+            : 'Candidatures dans cette édition'}
+        </h2>
+        <ul class="radar-document-list">
+          {row.context.candidacies.map(({ status, count }) => (
+            <li>
+              <span lang={copy(status).language}>{copy(status).text}</span> ·{' '}
+              {n.format(count)}
+            </li>
+          ))}
+        </ul>
+        <h2>
+          {en
+            ? 'Events scheduled at the time'
+            : 'Événements à venir dans cette édition'}
+        </h2>
+        {row.context.announced.length ? (
+          <ul class="radar-document-list">
+            {row.context.announced.map(({ date, source, title }) => (
+              <li>
+                <strong>
+                  {formatDay(date)} ·{' '}
+                  <span lang={copy(title).language}>{copy(title).text}</span>
+                </strong>
+                <a href={source} rel="noreferrer">
+                  {en ? 'Original announcement' : 'Annonce d’origine'}
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>
+            {en
+              ? 'The register listed no upcoming events in this edition.'
+              : 'Aucune annonce à venir dans le registre de cette édition.'}
+          </p>
+        )}
+      </section>
+      <section>
+        <h2>{en ? 'Economic indicators' : 'Indicateurs économiques'}</h2>
+        {row.context.economy.length ? (
+          <ul class="radar-document-list">
+            {row.context.economy.map(
+              ({ title, period, value, unit, flag, source, updatedAt }) => (
+                <li>
+                  <strong>
+                    <span lang={copy(title).language}>{copy(title).text}</span>{' '}
+                    · {en ? value : value.replace('.', ',')}{' '}
+                    {en
+                      ? {
+                          '%': '%',
+                          '% du PIB': '% of GDP',
+                          'M€': 'million euros',
+                        }[unit]
+                      : unit}
+                  </strong>
+                  <span>
+                    {labelPeriod(period, locale)} ·{' '}
+                    {en ? 'revised' : 'révision du'}{' '}
+                    {formatTimestamp(updatedAt, language)}
+                  </span>
+                  {flag && <span>{observation(flag)}</span>}
+                  <a href={source} rel="noreferrer">
+                    {en ? 'Current Eurostat series' : 'Série Eurostat actuelle'}
+                  </a>
+                </li>
+              ),
+            )}
+          </ul>
+        ) : (
+          <p>
+            {en
+              ? 'No economic observations were available at the cutoff.'
+              : 'Aucun relevé économique disponible à la date d’arrêt.'}
+          </p>
+        )}
+      </section>
+    </div>
+  )}
+  {survey && (
+    <section>
+      <h2>
+        {en
+          ? 'Voter priorities in this edition'
+          : 'Priorités déclarées dans cette édition'}
+      </h2>
+      <p>
+        {survey.institute} {en ? 'for' : 'pour'} {survey.commissioner} ·{' '}
+        <span lang={copy(survey.base).language}>{copy(survey.base).text}</span>
+      </p>
+      <p>
+        <span lang={copy(survey.question).language}>
+          {copy(survey.question).text}
+        </span>{' '}
+        ·{' '}
+        {en
+          ? `Up to ${n.format(survey.optionsAllowed)} choices.`
+          : `${n.format(survey.optionsAllowed)} choix permis.`}
+      </p>
+      <table>
+        <caption>
+          {en
+            ? 'Survey responses in the archived JSON'
+            : 'Réponses de l’enquête conservées dans le JSON figé'}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">{en ? 'Response' : 'Réponse'}</th>
+            <th scope="col">{en ? 'Share' : 'Part'}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {survey.options.map(({ label, percentage }) => (
+            <tr>
+              <th scope="row" lang={copy(label).language}>
+                {copy(label).text}
+              </th>
+              <td>
+                {percentage === null
+                  ? en
+                    ? 'Unpublished'
+                    : 'Non publiée'
+                  : n.format(percentage) + (en ? '%' : ' %')}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p>
+        <a href={survey.source} rel="noreferrer">
+          {en ? 'Pollster’s report' : 'Rapport de l’institut'}
+        </a>{' '}
+        ·{' '}
+        <a href={survey.notice} rel="noreferrer">
+          {en
+            ? 'French Polling Commission disclosure'
+            : 'Notice de la Commission des sondages'}
+        </a>
+      </p>
+    </section>
+  )}
+  {row.data && (
+    <p>
+      {en
+        ? 'The archived JSON preserves the edition’s figures, evidence and coverage. External sources may have been updated since publication.'
+        : 'Le JSON de cette révision conserve les valeurs, les preuves et les périmètres de l’édition. Les sources externes peuvent avoir été mises à jour.'}
+    </p>
+  )}
+  <details>
+    <summary>
+      {en ? 'Citation and data integrity' : 'Référence et intégrité'}
+    </summary>
+    <p class="radar-citation">
+      {en
+        ? `${title} · https://polradar.fr/en${row.url} · ${row.methodVersion} · ${row.sourceCommit}`
+        : radarCitation(
+            row.title,
+            row.url,
+            row.asOf,
+            row.methodVersion,
+            row.sourceCommit,
+          )}
+    </p>
+    {row.data && (
+      <p class="radar-citation">
+        {en ? 'JSON SHA-256' : 'SHA-256 du JSON'} · <code>{row.sha256}</code>
+      </p>
+    )}
+  </details>
+</Base>
