@@ -147,6 +147,7 @@ test('l’accueil et toutes les rubriques ont un PNG distinct et les sous-pages 
     ...data('candidates.json').map(({ id }) => `/candidats/${id}/`),
     ...data('economy-series.json').map(({ id }) => `/economie/${id}/`),
   );
+  paths.push('/en/');
   assert.equal(socialImages.length, paths.length);
   const agenda = JSON.parse(
     readFileSync(

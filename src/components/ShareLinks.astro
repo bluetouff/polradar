@@ -4,15 +4,20 @@ import '../styles/sharing.css';
 interface Props {
   title: string;
   canonical: URL;
+  language?: 'fr' | 'en';
 }
-const { title, canonical } = Astro.props;
+const { title, canonical, language = 'fr' } = Astro.props;
 const links = shareLinks(title, canonical);
+const en = language === 'en';
 ---
 
-<nav class="page-share" aria-label="Partager cette page">
-  <span class="page-share-label">Partager</span>
+<nav
+  class="page-share"
+  aria-label={en ? 'Share this page' : 'Partager cette page'}
+>
+  <span class="page-share-label">{en ? 'Share' : 'Partager'}</span>
   <span id="partage-onglet" hidden>
-    Ouvre un nouvel onglet.
+    {en ? 'Opens in a new tab.' : 'Ouvre un nouvel onglet.'}
   </span>
   <ul>
     {links.map((link) => (
@@ -25,7 +30,7 @@ const links = shareLinks(title, canonical);
           referrerpolicy="no-referrer"
           aria-describedby={link.id === 'mail' ? undefined : 'partage-onglet'}
         >
-          {link.label}
+          {en && link.id === 'mail' ? 'Email' : link.label}
         </a>
       </li>
     ))}

@@ -20,7 +20,7 @@ interface HouseholdCopy {
 
 export const englishHousehold: Record<string, HouseholdCopy> = {
   'temps-de-travail': {
-    result: 'Hours over the selected period',
+    result: 'Total hours worked',
     fields: { weeks: 'Weeks worked' },
     baseline: [
       'Statutory working week',
@@ -37,7 +37,7 @@ export const englishHousehold: Record<string, HouseholdCopy> = {
       'Weekly hours are multiplied by the number of weeks worked. The statutory 35-hour week is used as the reference for an adult in full-time private sector employment. Collective agreements, overtime and holidays require a separate calculation.',
   },
   smic: {
-    result: 'Take-home pay over the selected period',
+    result: 'Total take-home pay',
     fields: { months: 'Months at the same rate of pay' },
     baseline: [
       'Statutory minimum wage',
@@ -57,7 +57,7 @@ export const englishHousehold: Record<string, HouseholdCopy> = {
       'The comparison uses the indicative take-home pay for a full-time worker under the standard rules from 1 December 2026. Each scenario multiplies a constant monthly amount by the months selected. Benefits, tax and effects on other wages are outside the calculation.',
   },
   carburants: {
-    result: 'Price including tax for the selected volume',
+    result: 'Total fuel cost including tax',
     fields: {
       litres: 'Volume in litres',
       price: 'Price per litre including tax (€)',
@@ -89,18 +89,18 @@ export const englishHousehold: Record<string, HouseholdCopy> = {
     ],
     sources: ['DGEC · Pump prices on 20 November 2026, page 6'],
     method:
-      'Each proposal is applied separately to the same volume. The €0.40 cut assumes the full reduction reaches the pump. The VAT calculation divides the entered price by 1.20 and applies 5.5% to that base. A cap applies in full and keeps the entered price if it is already lower. For the proposed price range, the calculation assumes excise brings prices outside the range to its nearest limit.',
+      'Each proposal is applied separately to the same volume. The €0.40 cut assumes the full reduction reaches the pump. The VAT calculation divides the entered price by 1.20 and applies 5.5% to that base. The cap lowers prices above it. For the proposed price range, the calculation assumes the fuel duty would bring any price outside the range to the nearest limit.',
   },
   loyers: {
     result: 'Monthly rent excluding service charges',
     fields: {
       rent: 'Current rent excluding service charges (€)',
-      previous: 'Previous year’s rent reference index (IRL)',
-      next: 'New year’s rent reference index (IRL)',
+      previous: 'Rent reference index for the previous year (IRL)',
+      next: 'Rent reference index for the current year (IRL)',
     },
     baseline: [
       'Rent adjustment using the IRL',
-      'For a private tenancy with a rent review clause that can be used.',
+      'Applies to a private tenancy with a valid rent review clause.',
       'Service Public · Rent reference index',
     ],
     example:
@@ -119,12 +119,12 @@ export const englishHousehold: Record<string, HouseholdCopy> = {
     result: 'Eligibility under each rule',
     fields: {
       children: 'Dependent children under 20',
-      nationality: 'Household nationality in the scenario',
+      nationality: 'Nationality of the parents and children',
     },
     options: {
       nationality: {
         '2': 'The children and the parents claiming are French nationals',
-        '1': 'At least one parent is French and another household member covered is not',
+        '1': 'At least one parent is French and at least one family member in the claim is not',
         '0': 'Neither parent is a French national',
       },
     },
@@ -137,7 +137,7 @@ export const englishHousehold: Record<string, HouseholdCopy> = {
       'becht-allocations-premier-enfant':
         'Family allowances from the first child.',
       'philippe-social-1':
-        'A single allowance from the first child, with payments tapering as income rises.',
+        'A single allowance from the first child, with smaller payments as household income rises.',
       'ecologistes-verser-des-allocations-familiales-de-meme-montant-des-le-premier-enfant':
         'The same amount per child from the first child.',
       'groupe-rn-reserver-les-allocations-familiales-aux-foyers-dont-un-parent-est-francais':
@@ -152,7 +152,7 @@ export const englishHousehold: Record<string, HouseholdCopy> = {
     result: 'Gross tax under the 2026 bands',
     fields: {
       income: 'Household net taxable income for 2025 (€)',
-      shares: 'Shares for the household tax calculation',
+      shares: 'Number of tax shares',
     },
     options: {
       shares: {
@@ -172,18 +172,18 @@ export const englishHousehold: Record<string, HouseholdCopy> = {
     result: 'Out-of-pocket cost before supplementary insurance',
     fields: { fee: 'Fee charged for the appointment (€)' },
     baseline: [
-      'Sector 2 GP signed up to OPTAM',
+      'Sector 2 GP in the OPTAM fee scheme',
       'National health insurance uses a €30 reference fee and reimburses €19 after the €2 patient charge.',
       'Assurance Maladie · Reimbursement for consultations',
     ],
     comparison: [
-      'Sector 2 GP outside OPTAM',
+      'Sector 2 GP outside the OPTAM fee scheme',
       'National health insurance uses a €23 reference fee and reimburses €14.10 after the €2 patient charge.',
       'Assurance Maladie · Reimbursement for consultations',
       'Metropolitan France rates from 1 January 2026',
     ],
     method:
-      'The same fee is charged in both cases for an office appointment with your registered GP in metropolitan France. The calculation applies reimbursement under the general scheme for an adult liable for the flat €2 patient charge. Supplementary insurance and special schemes depend on your circumstances.',
+      'Both examples use the same fee for an appointment at the practice of your registered GP in metropolitan France. The calculation applies reimbursement under the general scheme for an adult liable for the flat €2 patient charge. Supplementary insurance and special schemes depend on your circumstances.',
   },
   'abonnement-transports': {
     result: 'Monthly cost after the employer contribution',
@@ -200,14 +200,14 @@ export const englishHousehold: Record<string, HouseholdCopy> = {
       'Optional contribution',
     ],
     method:
-      'The case is a private sector employee who works at least half-time and uses an eligible season ticket for commuting. The calculation subtracts the employer contribution, rounded to the nearest cent, from the monthly price. Below half-time, the contribution depends on the hours worked.',
+      'The example is for a private sector employee who works at least half-time and commutes with an eligible season ticket. The calculation subtracts the employer contribution, rounded to the nearest cent, from the monthly price. Below half-time, the contribution depends on the hours worked.',
   },
   creche: {
     result: 'Estimated monthly nursery charge',
     fields: {
       resources: 'Monthly resources assessed by the Caf (€)',
       children: 'Dependent children in the household',
-      hours: 'Hours billed this month for the place',
+      hours: 'Childcare hours billed this month',
     },
     baseline: [
       '2026 Caf scale for group childcare',

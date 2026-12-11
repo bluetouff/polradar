@@ -70,11 +70,13 @@ test('the English search uses POST, offers keyboard clarification and escapes or
     });
   });
   await page.goto('/en/search/');
-  expect(
-    await page
-      .locator('link[rel="alternate"][hreflang="fr"]')
-      .getAttribute('href'),
-  ).toBe('https://polradar.fr/recherche/');
+  await expect(page.locator('.language-switch')).toHaveAttribute(
+    'href',
+    '/recherche/',
+  );
+  await expect(
+    page.locator('link[rel="alternate"][hreflang="fr"]'),
+  ).toHaveCount(0);
   const question = page.getByRole('textbox', {
     name: 'Question or search terms',
   });

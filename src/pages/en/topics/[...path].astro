@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import FollowButton from '../../../components/FollowButton.astro';
 import EnglishProposalDirectory from '../../../components/EnglishProposalDirectory.astro';
 import { englishTopicDirectories } from '../../../lib/english-topic-directories';
 import { pagePath, pagesFor } from '../../../lib/pagination';
@@ -35,6 +36,7 @@ const frenchPath = pagePath('/themes/' + topic.id + '/', page);
     <a href={'/en/compare/?topic=' + topic.slug}>
       Compare candidates on this topic
     </a>
+    <FollowButton kind="theme" id={topic.id} name={topic.label} language="en" />
     {topic.id === 'retraites' && (
       <a href="/en/compare/retirement-age/">
         Compare retirement ages under current law and proposed rules

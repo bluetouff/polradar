@@ -32,6 +32,8 @@ const pairs = [
   { fr: '/debats/', en: '/en/debates/' },
   { fr: '/dossiers/', en: '/en/explainers/' },
   { fr: '/recherche/', en: '/en/search/' },
+  { fr: '/suivi/', en: '/en/watchlist/' },
+  { fr: '/suivi/enquetes/', en: '/en/watchlist/research-folders/' },
   { fr: '/demander/', en: '/en/ask/' },
   { fr: '/themes/', en: '/en/topics/' },
   { fr: '/mesures/', en: '/en/proposals/' },

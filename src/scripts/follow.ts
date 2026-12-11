@@ -22,8 +22,59 @@ import {
 } from './saved-views';
 import { localPager } from './pager';
 import type { PageRange } from '../lib/pagination';
+import { english, t } from './browser-copy';
+import { collectiveLabel, unspecifiedCollective } from '../lib/attribution.mjs';
 
 const key = 'polradar.follow.v1';
+type EnglishRecord = {
+  id: string;
+  versionId: string;
+  summary: string;
+  title: string;
+  detailUrl?: string;
+};
+
+function englishCard(
+  measure: Awaited<ReturnType<typeof corpus>>['measures'][number],
+  name: string,
+  record?: EnglishRecord,
+) {
+  const article = el('article', undefined, 'measure-row compact');
+  const content = el('div', undefined, 'measure-content');
+  const heading = el('h3');
+  const author = collectiveLabel(measure);
+  const scope = {
+    campagne: '2027 campaign',
+    parti: 'Party programme',
+    orientation: 'Policy position',
+    archive: '2022 archive',
+  }[measure.scope];
+  const frenchPath = '/mesures/' + measure.id + '/';
+  const englishPath = '/en/records/' + measure.id + '/';
+  const translated =
+    record?.versionId === measure.id + '-v' + measure.revision
+      ? record
+      : undefined;
+  const link = translated?.detailUrl === englishPath ? englishPath : frenchPath;
+  const title = anchor(translated?.title ?? measure.title, link);
+  if (!translated) title.lang = 'fr';
+  if (link === frenchPath) title.hreflang = 'fr';
+  heading.append(title);
+  const details = el('div', undefined, 'measure-meta');
+  details.append(
+    author
+      ? el(
+          'strong',
+          author === unspecifiedCollective ? 'Party document' : author,
+        )
+      : anchor(name, '/en/candidates/' + measure.candidate + '/'),
+    el('span', scope, 'tag'),
+  );
+  content.append(details, heading);
+  if (translated) content.append(el('p', translated.summary));
+  article.append(content);
+  return article;
+}
 
 function mountSavedViews(clearButton: HTMLButtonElement) {
   const section = document.querySelector<HTMLElement>('#saved-views')!;
@@ -50,12 +101,21 @@ function mountSavedViews(clearButton: HTMLButtonElement) {
       for (const view of views) {
         const item = el('li');
         const link = anchor(view.title, savedViewLink(view));
+        link.hreflang = view.language ?? 'fr';
         link.prepend(
-          el('span', view.kind === 'search' ? 'Recherche' : 'Comparaison'),
+          el(
+            'span',
+            view.kind === 'search'
+              ? t('Recherche', 'Search')
+              : t('Comparaison', 'Comparison'),
+          ),
         );
-        const button = el('button', 'Retirer', 'button small');
+        const button = el('button', t('Retirer', 'Remove'), 'button small');
         button.type = 'button';
-        button.setAttribute('aria-label', 'Retirer ' + view.title);
+        button.setAttribute(
+          'aria-label',
+          t('Retirer ', 'Remove ') + view.title,
+        );
         button.addEventListener('click', async () => {
           if (button.disabled) return;
           button.disabled = true;
@@ -65,11 +125,16 @@ function mountSavedViews(clearButton: HTMLButtonElement) {
             if (section.hidden) clearButton.focus();
             else {
               title.focus();
-              status.textContent = 'Sélection retirée.';
+              status.textContent = t(
+                'Sélection retirée.',
+                'Saved view removed.',
+              );
             }
           } catch {
-            status.textContent =
-              'La sélection est toujours enregistrée. Réessayez.';
+            status.textContent = t(
+              'La sélection est toujours enregistrée. Réessayez.',
+              'The view is still saved. Try removing it again.',
+            );
             button.disabled = false;
             button.focus();
           }
@@ -81,8 +146,10 @@ function mountSavedViews(clearButton: HTMLButtonElement) {
     } catch {
       paginate(0);
       section.hidden = false;
-      status.textContent =
-        'Le stockage local des recherches et comparaisons est indisponible.';
+      status.textContent = t(
+        'Le stockage local des recherches et comparaisons est indisponible.',
+        'Saved searches and comparisons are unavailable in this browser.',
+      );
     }
   }
   window.addEventListener('storage', (event) => {
@@ -95,7 +162,7 @@ async function start() {
   const buttons = Array.from(
     document.querySelectorAll<HTMLButtonElement>('[data-follow-kind]'),
   );
-  const app = document.querySelector('#follow-app');
+  const app = document.querySelector<HTMLElement>('#follow-app');
   if (!buttons.length && !app) return;
   const openedAt = Date.now();
   const status = document.querySelector<HTMLElement>('#follow-status');
@@ -124,10 +191,13 @@ async function start() {
       clear.disabled = false;
       renderSavedViews();
       if (failed && status)
-        status.textContent =
-          'L’effacement du stockage a échoué. Effacez les données du site dans les réglages de votre navigateur.';
+        status.textContent = t(
+          'L’effacement du stockage a échoué. Effacez les données du site dans les réglages de votre navigateur.',
+          'The watchlist could not be cleared. Clear this site’s data in your browser settings.',
+        );
     });
   }
+  let englishRecords: Promise<Map<string, EnglishRecord>> | undefined;
   const choices = await publicData<{ candidates: string[]; themes: string[] }>(
     '/data/choix-suivi.json',
   );
@@ -156,14 +226,20 @@ async function start() {
         'application/json;charset=utf-8',
         'polradar-suivi.json',
       );
-      transferStatus.textContent = 'Fichier de choix exporté.';
+      transferStatus.textContent = t(
+        'Fichier de choix exporté.',
+        'Watchlist file exported.',
+      );
     });
     importForm.addEventListener('submit', async (event) => {
       event.preventDefault();
       const file = fileInput.files?.[0];
       if (!file || clearing || importButton.disabled) return;
       if (file.size > followFileLimit) {
-        transferStatus.textContent = 'Le fichier dépasse la limite de 8 Kio.';
+        transferStatus.textContent = t(
+          'Le fichier dépasse la limite de 8 Kio.',
+          'The file exceeds the 8 KiB limit.',
+        );
         return;
       }
       const before = generation;
@@ -171,26 +247,35 @@ async function start() {
       try {
         const selected = importFollowChoices(await file.text(), choices);
         if (clearing || generation !== before) {
-          transferStatus.textContent =
-            'Les choix ont changé. Validez de nouveau l’import.';
+          transferStatus.textContent = t(
+            'Les choix ont changé. Validez de nouveau l’import.',
+            'Your watchlist changed. Submit the import again.',
+          );
           return;
         }
         const replacement = { ...selected, lastVisit: prefs.lastVisit };
         try {
           localStorage.setItem(key, JSON.stringify(replacement));
         } catch {
-          transferStatus.textContent =
-            'Le navigateur n’a pas pu enregistrer les choix importés.';
+          transferStatus.textContent = t(
+            'Le navigateur n’a pas pu enregistrer les choix importés.',
+            'The browser could not save the imported choices.',
+          );
           return;
         }
         available = true;
         prefs = replacement;
         importForm.reset();
-        transferStatus.textContent = 'Les choix ont été remplacés.';
+        transferStatus.textContent = t(
+          'Les choix ont été remplacés.',
+          'Your watchlist choices were replaced.',
+        );
         void render();
       } catch {
-        transferStatus.textContent =
-          'Ce fichier ne contient pas une sélection Polradar valide.';
+        transferStatus.textContent = t(
+          'Ce fichier ne contient pas une sélection Polradar valide.',
+          'This file does not contain a valid Polradar watchlist.',
+        );
       } finally {
         importButton.disabled = false;
       }
@@ -219,7 +304,10 @@ async function start() {
       .catch(() => {
         const notice = document.getElementById('since-status');
         if (notice)
-          notice.textContent = 'Le journal des changements est indisponible.';
+          notice.textContent = t(
+            'Le journal des changements est indisponible.',
+            'The change log is unavailable.',
+          );
       });
   function save() {
     try {
@@ -280,9 +368,11 @@ async function start() {
       const span = button.querySelector('span')!;
       span.textContent = active
         ? available
-          ? 'Suivi activé'
-          : 'Suivi temporaire'
-        : `Suivre ${kind === 'candidates' ? 'ce candidat' : 'ce thème'}`;
+          ? t('Suivi activé', 'Following')
+          : t('Suivi temporaire', 'Following on this page')
+        : kind === 'candidates'
+          ? t('Suivre ce candidat', 'Follow this candidate')
+          : t('Suivre ce thème', 'Follow this topic');
       button.setAttribute(
         'aria-label',
         `${span.textContent} · ${button.dataset.followName}`,
@@ -298,27 +388,49 @@ async function start() {
     paginateFeeds?.(0);
     if (!prefs.candidates.length && !prefs.themes.length) {
       result.replaceChildren(
-        el('p', 'Sélectionnez un candidat ou un thème.', 'notice'),
+        el(
+          'p',
+          t(
+            'Sélectionnez un candidat ou un thème.',
+            'Choose a candidate or topic.',
+          ),
+          'notice',
+        ),
       );
       feeds.replaceChildren(
-        el('p', 'Les flux apparaîtront selon votre sélection.'),
+        el(
+          'p',
+          t(
+            'Les flux apparaîtront selon votre sélection.',
+            'Your selected feeds will appear here.',
+          ),
+        ),
       );
       if (status)
         status.textContent = available
-          ? '0 fiche dans votre suivi'
-          : 'Le stockage local est indisponible. Votre sélection fonctionne pour cette page uniquement.';
+          ? t('0 fiche dans votre suivi', 'No followed records')
+          : t(
+              'Le stockage local est indisponible. Votre sélection fonctionne pour cette page uniquement.',
+              'Browser storage is unavailable. Your choices apply to this page only.',
+            );
       return;
     }
     let data;
     result.replaceChildren();
     feeds.replaceChildren();
-    if (status) status.textContent = 'Chargement des fiches suivies…';
+    if (status)
+      status.textContent = t(
+        'Chargement des fiches suivies…',
+        'Loading followed records…',
+      );
     try {
       data = await corpus();
     } catch {
       if (turn === generation && status)
-        status.textContent =
-          'Les fiches suivies sont indisponibles. Réessayez en rechargeant cette page.';
+        status.textContent = t(
+          'Les fiches suivies sont indisponibles. Réessayez en rechargeant cette page.',
+          'Followed records are unavailable. Reload the page to try again.',
+        );
       return;
     }
     if (turn !== generation) return;
@@ -327,18 +439,52 @@ async function start() {
         prefs.candidates.includes(measure.candidate) ||
         prefs.themes.includes(measure.theme),
     );
+    let translations: Map<string, EnglishRecord> | undefined;
+    if (english && rows.length) {
+      englishRecords ??= publicData<{
+        sourceCommit: string;
+        policies: EnglishRecord[];
+      }>('/api/presentations-en.json')
+        .then(({ sourceCommit, policies }) => {
+          if (sourceCommit !== app.dataset.revision)
+            throw Error('Translation edition changed');
+          return new Map(policies.map((row) => [row.id, row]));
+        })
+        .catch(() => {
+          englishRecords = undefined;
+          return new Map();
+        });
+      translations = await englishRecords;
+      if (turn !== generation) return;
+    }
+    const names = new Map(data.candidates.map(({ id, name }) => [id, name]));
     if (rows.length) {
       drawMeasures = ({ start, end }) => {
         result.replaceChildren(
           ...rows
             .slice(start, end)
-            .map((measure) => measureCard(measure, data, true)),
+            .map((measure) =>
+              english
+                ? englishCard(
+                    measure,
+                    names.get(measure.candidate)!,
+                    translations?.get(measure.id),
+                  )
+                : measureCard(measure, data, true),
+            ),
         );
       };
       paginateMeasures?.(rows.length);
     } else
       result.append(
-        el('p', 'Aucune fiche disponible pour votre sélection.', 'notice'),
+        el(
+          'p',
+          t(
+            'Aucune fiche disponible pour votre sélection.',
+            'There are no records for the current selection.',
+          ),
+          'notice',
+        ),
       );
     for (const [kind, ids] of [
       ['candidats', prefs.candidates],
@@ -348,8 +494,16 @@ async function start() {
         const name =
           kind === 'candidats'
             ? data.candidates.find((row) => row.id === id)!.name
-            : data.themes.find((row) => row.id === id)!.label;
+            : ((english
+                ? buttons.find(
+                    (button) =>
+                      button.dataset.followId === id &&
+                      button.dataset.followKind === 'theme',
+                  )?.dataset.followName
+                : undefined) ??
+              data.themes.find((row) => row.id === id)!.label);
         const link = anchor(name, `/rss/${kind}/${id}.xml`);
+        link.hreflang = 'fr';
         link.prepend(icon('rss'));
         selectedFeeds.push(link);
       }
@@ -358,8 +512,15 @@ async function start() {
     paginateFeeds?.(selectedFeeds.length);
     if (status)
       status.textContent = available
-        ? `${rows.length} fiche${rows.length > 1 ? 's' : ''} dans votre suivi`
-        : 'Le stockage local est indisponible. Votre sélection fonctionne pour cette page uniquement.';
+        ? english
+          ? String(rows.length) +
+            ' followed record' +
+            (rows.length === 1 ? '' : 's')
+          : `${rows.length} fiche${rows.length > 1 ? 's' : ''} dans votre suivi`
+        : t(
+            'Le stockage local est indisponible. Votre sélection fonctionne pour cette page uniquement.',
+            'Browser storage is unavailable. Your choices apply to this page only.',
+          );
   }
   for (const button of buttons)
     button.addEventListener('click', () => {
@@ -388,13 +549,21 @@ start().catch(() => {
     .querySelectorAll<HTMLButtonElement>('[data-follow-kind]')
     .forEach((button) => {
       button.disabled = true;
-      button.title = 'Suivi indisponible. Les flux RSS restent accessibles.';
+      button.title = t(
+        'Suivi indisponible. Les flux RSS restent accessibles.',
+        'The watchlist is unavailable. RSS feeds are still available.',
+      );
     });
   const journal = document.getElementById('since-status');
   if (journal)
-    journal.textContent = 'Le journal des changements est indisponible.';
+    journal.textContent = t(
+      'Le journal des changements est indisponible.',
+      'The change log is unavailable.',
+    );
   const status = document.querySelector('#follow-status');
   if (status)
-    status.textContent =
-      'Le suivi n’a pas pu être chargé. Les dossiers et les flux RSS restent accessibles.';
+    status.textContent = t(
+      'Le suivi n’a pas pu être chargé. Les dossiers et les flux RSS restent accessibles.',
+      'The watchlist failed to load. Research folders and RSS feeds are still available.',
+    );
 });

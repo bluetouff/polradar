@@ -102,6 +102,7 @@ export const englishFooterColumns = [
     links: [
       ['/en/briefs/', 'Campaign briefs'],
       ['/en/campaign/', 'Campaign timeline'],
+      ['/en/watchlist/', 'My watchlist'],
       ['/en/debates/', 'Debates, interviews and rallies'],
       ['/en/campaign-agenda/', 'Campaign agenda'],
       ['/en/election-calendar/', 'Election calendar'],

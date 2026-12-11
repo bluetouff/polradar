@@ -22,7 +22,7 @@ const formatDay = en ? englishDate : formatDate;
 const observation = en ? englishObservationFlag : observationFlag;
 const copy = (value: string) => archiveText(value, language);
 const title =
-  (en ? 'Data as of ' : 'Édition arrêtée au ') + formatDay(row.asOf);
+  (en ? 'Data through ' : 'Édition arrêtée au ') + formatDay(row.asOf);
 const survey = row.preview?.priorities;
 ---
 
@@ -30,14 +30,14 @@ const survey = row.preview?.priorities;
   language={language}
   title={
     en
-      ? 'The Radar · ' + title
+      ? 'Radar archive · ' + title
       : `Le Radar · édition arrêtée au ${formatDay(row.asOf)}`
   }
   section={en ? '/en/radar/' : '/radar/'}
   alternatePath={en ? row.url : '/en' + row.url}
   description={
     en
-      ? 'An archived Radar edition with its verifiable revision and original data.'
+      ? 'An archived edition of the French election Radar, with its source data and revision.'
       : 'Archive Radar dont la révision et les données ont été vérifiées en ligne.'
   }
 >
@@ -59,14 +59,14 @@ const survey = row.preview?.priorities;
       <dl>
         <div>
           <dt>
-            {en ? 'Survey fieldwork periods identified' : 'Terrains identifiés'}
+            {en ? 'Documented survey fieldwork periods' : 'Terrains identifiés'}
           </dt>
           <dd>{n.format(row.counts.surveys)}</dd>
         </div>
         <div>
           <dt>
             {en
-              ? 'Reviewed scenarios eligible for comparison'
+              ? 'Scenarios reviewed for comparison'
               : 'Scénarios relus admissibles'}
           </dt>
           <dd>{n.format(row.counts.observations)}</dd>
@@ -91,7 +91,7 @@ const survey = row.preview?.priorities;
     {row.data && (
       <a href={row.data} rel="noreferrer">
         {en
-          ? 'Data for this revision (JSON)'
+          ? 'Download the data for this edition (JSON)'
           : 'Données de cette révision (JSON)'}
       </a>
     )}
@@ -143,7 +143,7 @@ const survey = row.preview?.priorities;
         ) : (
           <p>
             {en
-              ? 'The register listed no upcoming events in this edition.'
+              ? 'This edition lists no upcoming events.'
               : 'Aucune annonce à venir dans le registre de cette édition.'}
           </p>
         )}

@@ -3,8 +3,10 @@ import { sourceCommit } from '../../scripts/release-revision.mjs';
 interface Props {
   title: string;
   path: string;
+  language?: 'fr' | 'en';
 }
-const { title, path } = Astro.props;
+const { title, path, language = 'fr' } = Astro.props;
+const t = (fr: string, en: string) => (language === 'en' ? en : fr);
 ---
 
 <div
@@ -16,27 +18,33 @@ const { title, path } = Astro.props;
   hidden
 >
   <button class="button small" type="button" id="investigation-open">
-    Ajouter à un dossier
+    {t('Ajouter à un dossier', 'Add to a research folder')}
   </button>
   <dialog
     id="investigation-dialog"
     aria-labelledby="investigation-dialog-title"
   >
     <form id="investigation-add">
-      <h2 id="investigation-dialog-title">Ajouter à un dossier</h2>
-      <label for="investigation-choice">Dossier</label>
+      <h2 id="investigation-dialog-title">
+        {t('Ajouter à un dossier', 'Add to a research folder')}
+      </h2>
+      <label for="investigation-choice">{t('Dossier', 'Folder')}</label>
       <select id="investigation-choice"></select>
-      <label for="investigation-new-name">Nom du nouveau dossier</label>
+      <label for="investigation-new-name">
+        {t('Nom du nouveau dossier', 'New folder name')}
+      </label>
       <input id="investigation-new-name" maxlength="120" autocomplete="off" />
       <p id="investigation-feedback" role="status"></p>
       <div class="investigation-controls">
         <button type="submit" class="button primary">
-          Ajouter
+          {t('Ajouter', 'Add')}
         </button>
         <button type="button" class="button" id="investigation-cancel">
-          Fermer
+          {t('Fermer', 'Close')}
         </button>
-        <a href="/suivi/enquetes/">Mes dossiers</a>
+        <a href={t('/suivi/enquetes/', '/en/watchlist/research-folders/')}>
+          {t('Mes dossiers', 'My research folders')}
+        </a>
       </div>
     </form>
   </dialog>

@@ -40,6 +40,7 @@ const groups = [
 
 <Base
   language="en"
+  frenchPath={'/sondages/#enquete=' + scenarios[0].row.id}
   title={title + ' · Presidential poll'}
   description={
     'Voting intentions, sample details and source documents for the ' +
@@ -68,7 +69,7 @@ const groups = [
       {survey.archived && <p class="en-note">Historical survey</p>}
     </div>
     <a href={scenarios[0].poll.series[0].evidence.url} hreflang="fr">
-      Original register (French)
+      Open the French polling record
     </a>
   </header>
   <nav class="en-chips" aria-label="Scenarios in this survey">

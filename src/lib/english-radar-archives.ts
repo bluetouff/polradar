@@ -1,6 +1,6 @@
 const translations: Record<string, string> = {
   'Candidate en attente du vote des adhérents':
-    'Candidacy pending a vote by party members',
+    'Awaiting a vote by party members',
   'Candidature envisagée': 'Considering a run',
   'Candidature retirée': 'Candidacy withdrawn',
   Déclarée: 'Declared',
@@ -13,6 +13,8 @@ const translations: Record<string, string> = {
     'Jean-Luc Mélenchon rally in Le Robert, Martinique',
   'Rencontre de campagne': 'Campaign meeting',
   'Réunion publique': 'Public meeting',
+  'Réunion publique de Selma Labib et Gaël Quirante':
+    'Public meeting with Selma Labib and Gaël Quirante',
   'Réunion publique de Nathalie Arthaud': 'Nathalie Arthaud public meeting',
   'Réunion publique à Chambéry': 'Public meeting in Chambéry',
   'Croissance du PIB': 'GDP growth',
@@ -35,7 +37,7 @@ const translations: Record<string, string> = {
   Fiscalité: 'Taxation',
   Logement: 'Housing',
   'Conflits internationaux': 'International conflicts',
-  'Menace terroriste': 'The threat of terrorism',
+  'Menace terroriste': 'Terrorist threats',
   'Sans réponse': 'No answer',
 };
 

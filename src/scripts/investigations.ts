@@ -1,3 +1,5 @@
+import { english, t } from './browser-copy';
+import { investigationError } from './investigation-error';
 import { csvValue } from '../lib/features.mjs';
 import { anchor, download, el } from './ui';
 import { localPager } from './pager';
@@ -38,10 +40,13 @@ let current: Investigation | undefined;
 let referencePage = 1;
 
 function changeNotice(error: unknown) {
-  status.textContent =
-    error instanceof Error && error.name === 'Error'
-      ? error.message
-      : 'L’opération a échoué. Vérifiez le fichier ou le stockage du navigateur.';
+  status.textContent = investigationError(
+    error,
+    t(
+      'L’opération a échoué. Vérifiez le fichier ou le stockage du navigateur.',
+      'The operation failed. Check the file or your browser storage.',
+    ),
+  );
 }
 function render(rows: Investigation[], selected?: string, page = 1) {
   current = rows.find(({ id }) => id === selected) ?? rows[0];
@@ -49,7 +54,7 @@ function render(rows: Investigation[], selected?: string, page = 1) {
   choiceRow.hidden = !current;
   empty.hidden = Boolean(current);
   if (!current) {
-    choice.append(el('option', 'Aucun dossier'));
+    choice.append(el('option', t('Aucun dossier', 'No research folders')));
     choice.disabled = true;
     folder.hidden = true;
     return;
@@ -66,7 +71,8 @@ function render(rows: Investigation[], selected?: string, page = 1) {
   notes.value = current.notes;
   includeNotes.checked = false;
   const count = current.items.length;
-  referenceCount.textContent = `${count} référence${count === 1 ? '' : 's'}`;
+  referenceCount.textContent =
+    String(count) + t(' référence', ' reference') + (count === 1 ? '' : 's');
   paginate(count, page);
 }
 const paginate = localPager(
@@ -77,7 +83,13 @@ const paginate = localPager(
     const entries = current?.items ?? [];
     if (!entries.length) {
       list.append(
-        el('li', 'Ajoutez des références depuis les pages que vous consultez.'),
+        el(
+          'li',
+          t(
+            'Ajoutez des références depuis les pages que vous consultez.',
+            'Add references from the pages you visit.',
+          ),
+        ),
       );
       return;
     }
@@ -88,12 +100,17 @@ const paginate = localPager(
       link.rel = 'noreferrer';
       line.append(link);
       if (entry.revision)
-        line.append(el('small', 'Révision ' + entry.revision.slice(0, 12)));
+        line.append(
+          el(
+            'small',
+            t('Révision ', 'Revision ') + entry.revision.slice(0, 12),
+          ),
+        );
       const actions = el('div');
       for (const [label, shift, disabled] of [
-        ['Remonter', -1, index === 0],
-        ['Descendre', 1, index === entries.length - 1],
-        ['Retirer', 0, false],
+        [t('Remonter', 'Move up'), -1, index === 0],
+        [t('Descendre', 'Move down'), 1, index === entries.length - 1],
+        [t('Retirer', 'Remove'), 0, false],
       ] as const) {
         const button = el('button', label, 'button small');
         button.type = 'button';
@@ -102,19 +119,22 @@ const paginate = localPager(
         button.addEventListener(
           'click',
           () =>
-            void editCurrent((dossier) => {
-              const at = dossier.items.findIndex(
-                (item) => keyFor(item) === keyFor(entry),
-              );
-              if (
-                at < 0 ||
-                at + shift < 0 ||
-                at + shift >= dossier.items.length
-              )
-                return;
-              const [item] = dossier.items.splice(at, 1);
-              if (shift) dossier.items.splice(at + shift, 0, item);
-            }, 'Dossier mis à jour.'),
+            void editCurrent(
+              (dossier) => {
+                const at = dossier.items.findIndex(
+                  (item) => keyFor(item) === keyFor(entry),
+                );
+                if (
+                  at < 0 ||
+                  at + shift < 0 ||
+                  at + shift >= dossier.items.length
+                )
+                  return;
+                const [item] = dossier.items.splice(at, 1);
+                if (shift) dossier.items.splice(at + shift, 0, item);
+              },
+              t('Dossier mis à jour.', 'Folder updated.'),
+            ),
         );
         actions.append(button);
       }
@@ -174,7 +194,12 @@ function format(dossier: Investigation, kind: string, privateNotes: boolean) {
           (item.revision ? ' · ' + item.revision : ''),
       ),
       ...(itemNotes
-        ? ['', '## Notes personnelles', '', escape(itemNotes)]
+        ? [
+            '',
+            t('## Notes personnelles', '## Personal notes'),
+            '',
+            escape(itemNotes),
+          ]
         : []),
     ].join('\n');
   }
@@ -182,20 +207,22 @@ function format(dossier: Investigation, kind: string, privateNotes: boolean) {
     return (
       '\uFEFF' +
       [
-        ['Titre', 'URL', 'Révision'],
+        [t('Titre', 'Title'), 'URL', t('Révision', 'Revision')],
         ...dossier.items.map((item) => [
           item.title,
           full(item.url),
           item.revision,
         ]),
-        ...(itemNotes ? [['Notes personnelles', itemNotes, null]] : []),
+        ...(itemNotes
+          ? [[t('Notes personnelles', 'Personal notes'), itemNotes, null]]
+          : []),
       ]
         .map((line) => line.map(csvValue).join(';'))
         .join('\r\n')
     );
   }
   const doc = document.implementation.createHTMLDocument(dossier.title);
-  doc.documentElement.lang = 'fr';
+  doc.documentElement.lang = english ? 'en' : 'fr';
   const charset = doc.createElement('meta');
   charset.setAttribute('charset', 'utf-8');
   const policy = doc.createElement('meta');
@@ -211,7 +238,10 @@ function format(dossier: Investigation, kind: string, privateNotes: boolean) {
     link.href = full(item.url);
     link.rel = 'noreferrer';
     link.textContent = item.title;
-    line.append(link, item.revision ? ' · Révision ' + item.revision : '');
+    line.append(
+      link,
+      item.revision ? t(' · Révision ', ' · Revision ') + item.revision : '',
+    );
     refs.append(line);
   }
   doc.body.append(heading, refs);
@@ -241,7 +271,7 @@ root
         dossier.id,
       );
       name.value = '';
-      status.textContent = 'Dossier créé.';
+      status.textContent = t('Dossier créé.', 'Folder created.');
     } catch (error) {
       changeNotice(error);
     }
@@ -252,10 +282,13 @@ root
     event.preventDefault();
     const title = rename.value.trim();
     const text = notes.value;
-    void editCurrent((dossier) => {
-      dossier.title = title;
-      dossier.notes = text;
-    }, 'Nom et notes enregistrés.');
+    void editCurrent(
+      (dossier) => {
+        dossier.title = title;
+        dossier.notes = text;
+      },
+      t('Nom et notes enregistrés.', 'Folder name and notes saved.'),
+    );
   });
 root
   .querySelector('#delete-investigation')!
@@ -263,7 +296,12 @@ root
     const selected = current?.id;
     if (
       !selected ||
-      !window.confirm('Supprimer ce dossier et ses notes de ce navigateur ?')
+      !window.confirm(
+        t(
+          'Supprimer ce dossier et ses notes de ce navigateur ?',
+          'Delete this folder and its notes from this browser?',
+        ),
+      )
     )
       return;
     try {
@@ -272,7 +310,7 @@ root
           rows.filter(({ id }) => id !== selected),
         ),
       );
-      status.textContent = 'Dossier supprimé.';
+      status.textContent = t('Dossier supprimé.', 'Folder deleted.');
     } catch (error) {
       changeNotice(error);
     }
@@ -317,7 +355,10 @@ root
         copied[0].id,
       );
       input.value = '';
-      status.textContent = 'Dossier importé dans ce navigateur.';
+      status.textContent = t(
+        'Dossier importé dans ce navigateur.',
+        'Folder imported to this browser.',
+      );
     } catch (error) {
       changeNotice(error);
     }

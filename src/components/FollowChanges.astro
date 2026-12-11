@@ -3,6 +3,8 @@ import { dataset } from '../lib/data';
 import Icon from './Icon.astro';
 import PagedResults from './PagedResults.astro';
 import { followJournal } from '../lib/follow-journal.mjs';
+const { language = 'fr' } = Astro.props as { language?: 'fr' | 'en' };
+const t = (fr: string, en: string) => (language === 'en' ? en : fr);
 const { days, complete } = followJournal(dataset);
 ---
 
@@ -17,36 +19,43 @@ const { days, complete } = followJournal(dataset);
     <div>
       <div class="since-heading">
         <Icon name="historique" />
-        <h2 id="since-title">Changements récents</h2>
+        <h2 id="since-title">{t('Changements récents', 'Recent changes')}</h2>
       </div>
       <p>
-        Les mesures, rendez-vous et votes consignés dans Polradar pour votre
-        sélection.
+        {t(
+          'Les mesures, rendez-vous et votes consignés dans Polradar pour votre sélection.',
+          'Proposals, campaign events and votes that Polradar recorded for your selection.',
+        )}
       </p>
     </div>
     <fieldset>
-      <legend>Période du suivi</legend>
+      <legend>{t('Période du suivi', 'Time period')}</legend>
       <label id="since-visit-period" hidden>
         <input type="radio" name="since-hours" value="visit" disabled />
-        Depuis votre dernière visite
+        {t('Depuis votre dernière visite', 'Since your last visit')}
       </label>
       <label>
         <input type="radio" name="since-hours" value="24" checked />
-        24 heures
+        {t('24 heures', '24 hours')}
       </label>
       <label>
-        <input type="radio" name="since-hours" value="168" />7 jours
+        <input type="radio" name="since-hours" value="168" />
+        {t('7 jours', '7 days')}
       </label>
     </fieldset>
   </header>
   {!complete && (
     <p class="notice">
-      L’historique des comparaisons de programmes, des rendez-vous et des votes
-      est indisponible pour cette édition.
+      {t(
+        'L’historique des comparaisons de programmes, des rendez-vous et des votes est indisponible pour cette édition.',
+        'Programme comparisons, events and votes are unavailable for this edition.',
+      )}
     </p>
   )}
   <div id="since-actions">
-    <a href="#choisir-suivi">Choisir mes candidats et thèmes</a>
+    <a href="#choisir-suivi">
+      {t('Choisir mes candidats et thèmes', 'Choose candidates and topics')}
+    </a>
     <button
       type="button"
       class="button small"
@@ -54,29 +63,38 @@ const { days, complete } = followJournal(dataset);
       aria-pressed="false"
       hidden
     >
-      Toute la campagne
+      {t('Toute la campagne', 'Entire campaign')}
     </button>
-    <a href="/mises-a-jour/#revue-editoriale">
-      Journal public des mises à jour
+    <a href={t('/mises-a-jour/#revue-editoriale', '/en/updates/')}>
+      {t('Journal public des mises à jour', 'Public update log')}
     </a>
     <a href="#depuis-hier" id="since-return" hidden>
-      Revenir à mon suivi
+      {t('Revenir à mon suivi', 'Back to my watchlist')}
     </a>
   </div>
   <p id="since-status" role="status">
-    Choisissez un candidat ou un thème pour afficher ses changements.
+    {t(
+      'Choisissez un candidat ou un thème pour afficher ses changements.',
+      'Choose a candidate or topic to see what changed.',
+    )}
   </p>
   <PagedResults
+    {language}
     id="since-pages"
     editorial
     footerOnly
-    label="Pages des changements récents"
+    label={t('Pages des changements récents', 'Recent change pages')}
     total={0}
   >
     <div id="since-cards"></div>
   </PagedResults>
   <noscript>
-    <p>Le suivi personnalisé utilise JavaScript.</p>
+    <p>
+      {t(
+        'Le suivi personnalisé utilise JavaScript.',
+        'The watchlist needs JavaScript.',
+      )}
+    </p>
   </noscript>
 </section>
 <style is:global>

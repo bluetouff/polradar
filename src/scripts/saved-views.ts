@@ -6,6 +6,7 @@ import {
   comparisonPath,
   searchSelectionPath,
 } from '../lib/selection-links.mjs';
+import { englishQuestionPath } from '../lib/english-evidence-links.mjs';
 
 export const savedViewsKey = 'polradar.follow.saved.v1';
 const limit = 40;
@@ -16,6 +17,7 @@ export interface SavedView {
   kind: Kind;
   parameters: string;
   title: string;
+  language?: 'en';
 }
 
 function slug(value: string) {
@@ -29,11 +31,24 @@ function plainText(value: string, maximum: number) {
     .slice(0, maximum);
 }
 
-export function savedParameters(kind: Kind, input: URLSearchParams) {
+export function savedParameters(
+  kind: Kind,
+  input: URLSearchParams,
+  language: 'fr' | 'en' = 'fr',
+) {
   const parameters = new URLSearchParams();
   if (kind === 'search') {
-    const query = plainText(input.get('q') ?? '', 200);
+    const query = plainText(
+      input.get('q') ?? '',
+      language === 'en' ? 300 : 200,
+    );
     if (query) parameters.set('q', query);
+    if (language === 'en') {
+      if (!query) return '';
+      if (input.get('mode') === 'recherche')
+        parameters.set('mode', 'recherche');
+      return parameters.toString();
+    }
     for (const name of ['candidate', 'theme', 'type']) {
       const value = input.get(name) ?? '';
       if (slug(value)) parameters.set(name, value);
@@ -64,7 +79,7 @@ export function savedParameters(kind: Kind, input: URLSearchParams) {
 }
 
 function identity(view: SavedView) {
-  return view.kind + ' ' + view.parameters;
+  return (view.language ?? 'fr') + ' ' + view.kind + ' ' + view.parameters;
 }
 
 export function readSavedViews(): SavedView[] {
@@ -85,13 +100,16 @@ export function readSavedViews(): SavedView[] {
       typeof item.title !== 'string'
     )
       continue;
+    const english = item.language === 'en';
     const parameters = savedParameters(
       item.kind,
       new URLSearchParams(item.parameters),
+      english ? 'en' : 'fr',
     );
     const title = plainText(item.title, 400);
     if (!parameters || !title) continue;
     const view: SavedView = { kind: item.kind, parameters, title };
+    if (english) view.language = 'en';
     views.set(identity(view), view);
   }
   return [...views.values()];
@@ -106,23 +124,40 @@ export async function saveView(
   kind: Kind,
   input: URLSearchParams,
   title: string,
+  language: 'fr' | 'en' = 'fr',
 ) {
-  const parameters = savedParameters(kind, input);
+  const t = (fr: string, en: string) => (language === 'en' ? en : fr);
+  const parameters = savedParameters(kind, input, language);
   const view: SavedView = { kind, parameters, title: plainText(title, 400) };
+  if (language === 'en') view.language = 'en';
   if (!parameters || !view.title)
-    return 'Sélectionnez des critères à enregistrer.';
+    return t(
+      'Sélectionnez des critères à enregistrer.',
+      'Choose a search or comparison to save.',
+    );
   let message =
     kind === 'search'
-      ? 'Recherche enregistrée dans Mon suivi.'
-      : 'Comparaison enregistrée dans Mon suivi.';
+      ? t(
+          'Recherche enregistrée dans Mon suivi.',
+          'Search saved to My watchlist.',
+        )
+      : t(
+          'Comparaison enregistrée dans Mon suivi.',
+          'Comparison saved to My watchlist.',
+        );
   try {
     await updateSavedViews(() => {
       const previous = readSavedViews();
       if (previous.some((item) => identity(item) === identity(view))) {
-        message = 'Cette sélection est déjà dans Mon suivi.';
+        message = t(
+          'Cette sélection est déjà dans Mon suivi.',
+          'This view is already in My watchlist.',
+        );
       } else if (previous.length >= limit) {
-        message =
-          'Mon suivi est plein. Retirez une sélection pour en ajouter une autre.';
+        message = t(
+          'Mon suivi est plein. Retirez une sélection pour en ajouter une autre.',
+          'My watchlist is full. Remove a saved view to add another.',
+        );
       } else {
         localStorage.setItem(
           savedViewsKey,
@@ -132,12 +167,22 @@ export async function saveView(
     });
     return message;
   } catch {
-    return 'Le stockage local est indisponible. La sélection n’a pas été enregistrée.';
+    return t(
+      'Le stockage local est indisponible. La sélection n’a pas été enregistrée.',
+      'Browser storage is unavailable. The view was not saved.',
+    );
   }
 }
 
 export function savedViewLink(view: SavedView) {
   const selection = new URLSearchParams(view.parameters);
+  if (view.language === 'en') {
+    return view.kind === 'search'
+      ? englishQuestionPath(selection.get('q') ?? '', {
+          search: selection.get('mode') === 'recherche',
+        })
+      : comparisonPath(selection, '/en/compare/');
+  }
   return view.kind === 'search'
     ? searchSelectionPath(selection)
     : comparisonPath(selection);

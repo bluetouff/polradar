@@ -17,16 +17,22 @@ export interface Change {
   before: ChangeState | null;
   after: ChangeState | null;
 }
-const dateTime = new Intl.DateTimeFormat('fr-FR', {
-  timeZone: 'Europe/Paris',
-  dateStyle: 'medium',
-  timeStyle: 'short',
-});
-const day = new Intl.DateTimeFormat('fr-FR', {
-  timeZone: 'Europe/Paris',
-  dateStyle: 'medium',
-});
-export const detailDate = (row: Change) =>
-  row.at
+const format = (locale: string, timeStyle?: 'short') =>
+  new Intl.DateTimeFormat(locale, {
+    timeZone: 'Europe/Paris',
+    dateStyle: 'medium',
+    timeStyle,
+  });
+
+const formats = {
+  fr: { dateTime: format('fr-FR', 'short'), day: format('fr-FR') },
+  en: { dateTime: format('en-GB', 'short'), day: format('en-GB') },
+};
+
+export function detailDate(row: Change, language: 'fr' | 'en' = 'fr') {
+  const { dateTime, day } = formats[language];
+  return row.at
     ? dateTime.format(new Date(row.at)) + ' · Paris'
-    : day.format(new Date(row.day + 'T12:00:00Z')) + ' · heure non consignée';
+    : day.format(new Date(row.day + 'T12:00:00Z')) +
+        (language === 'en' ? ' · time not recorded' : ' · heure non consignée');
+}

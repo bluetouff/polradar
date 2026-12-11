@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import FollowButton from '../../../components/FollowButton.astro';
 import CandidatePortrait from '../../../components/CandidatePortrait.astro';
 import EnglishPolicy from '../../../components/EnglishPolicy.astro';
 import EnglishSource from '../../../components/EnglishSource.astro';
@@ -139,6 +140,14 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
           <a class="button primary" href={englishComparisonUrl(candidate.id)}>
             <Icon name="exchange" /> Compare policies
           </a>
+          {!candidate.withdrawnOn && (
+            <FollowButton
+              kind="candidate"
+              id={candidate.id}
+              name={candidate.name}
+              language="en"
+            />
+          )}
           <a class="button" href={frenchPath} hreflang="fr">
             French dossier
           </a>

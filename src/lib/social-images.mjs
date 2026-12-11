@@ -117,6 +117,18 @@ const generation1969 = retirement.cohorts.find(
 /** @type {Array<[string, string, string, string, string, string, Record<string, any>]>} */
 const defs = [
   [
+    'edition-en',
+    '/en/',
+    'France · 2027 presidential election',
+    'Candidates, proposals\nand polls',
+    'Compare the candidates’ plans and check the original sources.',
+    'navy',
+    {
+      kind: 'document',
+      rows: ['Candidate profiles', 'Campaign proposals', 'Polling sources'],
+    },
+  ],
+  [
     'echiquier',
     '/echiquier/',
     'France · Chapel Hill Expert Survey',
