@@ -29,6 +29,7 @@ test('English archives translate the cited edition of a policy and a parliamenta
   await page
     .getByRole('button', { name: 'Search', exact: true })
     .press('Enter');
+  await expect(page.locator('[data-act-status]')).toContainText(/\d+ results?/);
   const heading = page.getByRole('heading', {
     name: 'Draft resolution to guarantee continuous access to drinking water in France’s overseas territories',
   });

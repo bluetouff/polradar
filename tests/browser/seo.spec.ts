@@ -313,7 +313,7 @@ test('le calendrier anglais et son équivalent français sont accessibles sans s
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(320);
     await page
-      .getByRole('link', { name: 'Calendrier électoral en français' })
+      .getByRole('link', { name: 'Election calendar in French' })
       .click();
     await expect(
       page.locator('link[rel="alternate"][hreflang="en"]'),
