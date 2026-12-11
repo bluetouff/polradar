@@ -157,6 +157,7 @@ test('le suivi part sans candidat, affiche un vrai changement et partage ses sou
   await expect(
     page.getByRole('link', { name: 'Journal public des mises à jour' }),
   ).toBeVisible();
+  await page.getByLabel('Rechercher un candidat').fill('kazib');
   await page.locator('[data-follow-id=kazib]').click();
   const entry = page
     .locator('#since-cards article')
@@ -294,6 +295,7 @@ test('le suivi hebdomadaire distingue séance et consignation, pagine et signale
 }) => {
   await page.clock.setFixedTime(snapshotDay);
   await page.goto('/suivi/');
+  await page.getByLabel('Rechercher un candidat').fill('lassalle');
   await page.locator('[data-follow-id=lassalle]').click();
   await expect(page.locator('#since-status')).toContainText('24 heures');
   await expect(
@@ -307,11 +309,10 @@ test('le suivi hebdomadaire distingue séance et consignation, pagine et signale
   const vote = page.locator('#since-cards article').filter({
     has: page.locator('a[href$="vote-48ba981444d0-an15-1814-lassalle"]'),
   });
-  while (
-    !(await vote.count()) &&
-    (await page.locator('#since-more').isVisible())
-  )
-    await page.locator('#since-more').click();
+  const next = page
+    .locator('#since-pages')
+    .getByRole('button', { name: 'Page suivante' });
+  while (!(await vote.count()) && (await next.isVisible())) await next.click();
   await expect(vote.locator('.change-context')).toContainText('26 mars 2019');
   await expect(vote.locator('.change-before')).toContainText(
     'Première inscription',
@@ -322,8 +323,14 @@ test('le suivi hebdomadaire distingue séance et consignation, pagine et signale
   );
   await page.locator('#since-all').click();
   await expect(page.locator('#since-cards article')).toHaveCount(6);
-  await page.locator('#since-more').click();
-  await expect(page.locator('#since-cards article')).toHaveCount(12);
+  await expect(page.locator('#since-pages [aria-current=page]')).toHaveText(
+    '1',
+  );
+  await next.press('Enter');
+  await expect(page.locator('#since-pages [aria-current=page]')).toHaveText(
+    '2',
+  );
+  await expect(page.locator('#since-cards article')).toHaveCount(6);
   await page.route('**/api/suivi/2026-11-22.json', (route) =>
     route.fulfill({ status: 503, body: '' }),
   );
@@ -393,6 +400,7 @@ test('les loupes de recherche et le bouton de suivi conservent leurs pictogramme
     ),
   ).toBeGreaterThanOrEqual(16);
   const follow = page.locator('[data-follow-id=kazib]');
+  await page.getByLabel('Rechercher un candidat').fill('kazib');
   await expect(follow).toHaveAccessibleName(/Suivre.*Kazib/);
   expect(
     await follow.evaluate((el) => getComputedStyle(el, '::before').maskImage),
@@ -416,6 +424,7 @@ test('un chargement en cours ne restaure pas une sélection effacée', async ({
   );
   const candidate = page.locator('[data-follow-id=philippe]');
   try {
+    await page.getByLabel('Rechercher un candidat').fill('philippe');
     await candidate.click();
     await expect(page.locator('#follow-status')).toHaveText(
       'Chargement des fiches suivies…',
@@ -466,9 +475,14 @@ test('Mon suivi importe, exporte et efface ses choix dans le navigateur', async 
   await expect(
     page.locator('#follow-feeds a[href="/rss/themes/retraites.xml"]'),
   ).toBeVisible();
-  await expect(page.locator('#follow-results .measure-row')).toHaveCount(24);
-  await page.getByRole('button', { name: 'Afficher plus de fiches' }).click();
-  await expect(page.locator('#follow-results .measure-row')).toHaveCount(48);
+  const measures = page.locator('#follow-results .measure-row');
+  await expect(measures).toHaveCount(12);
+  const firstMeasure = await measures.first().textContent();
+  const pages = page.locator('#follow-measure-pages');
+  await pages.getByRole('button', { name: 'Page suivante' }).press('Enter');
+  await expect(measures).toHaveCount(12);
+  await expect(measures.first()).not.toHaveText(firstMeasure!);
+  await expect(pages.locator('[aria-current=page]')).toHaveText('2');
 
   await upload({ ...selection, themes: ['sante', 'inconnu'] });
   await replace.click();

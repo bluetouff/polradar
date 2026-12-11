@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import Icon from '../../../components/Icon.astro';
 import EconomyCurve from '../../../components/EconomyCurve.astro';
+import EconomyObservations from '../../../components/EconomyObservations.astro';
 import {
   englishEconomy,
   englishEconomyCollected,
@@ -113,34 +114,12 @@ const periods = { M: 36, Q: 20, A: 12 } as const;
             <a href={row.links.api}>Filtered source data ↗</a>
           </div>
         </section>
-        <details class="economy-table" id="observations">
-          <summary>All observations</summary>
-          <table>
-            <caption>
-              {row.title} · {row.unit}
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">Period</th>
-                <th scope="col">Value</th>
-                <th scope="col">Eurostat status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {[...row.observations].reverse().map(([period, value, flag]) => (
-                <tr>
-                  <th scope="row">{labelPeriod(period, 'en-GB')}</th>
-                  <td>
-                    {value === null
-                      ? 'Unavailable'
-                      : printedNumber(value, 'en-GB')}
-                  </td>
-                  <td>{flag ? englishObservationFlag(flag) : ''}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </details>
+        <EconomyObservations
+          title={row.title}
+          unit={row.unit}
+          observations={row.observations}
+          language="en"
+        />
       </>
     ) : (
       <>

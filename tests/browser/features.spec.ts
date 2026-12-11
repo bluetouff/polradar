@@ -282,6 +282,7 @@ test('l’historique montre les champs ajoutés entre deux versions', async ({
 
 test('le suivi persiste localement puis s’efface', async ({ page }) => {
   await page.goto('/suivi/');
+  await page.getByLabel('Rechercher un candidat').fill('philippe');
   const button = page.locator(
     '[data-follow-kind=candidate][data-follow-id=philippe]',
   );
@@ -321,6 +322,7 @@ test('le suivi reste utilisable lorsque le stockage est bloqué', async ({
   );
   await page.goto('/suivi/');
   await expect(page.locator('#follow-status')).toContainText('indisponible');
+  await page.getByLabel('Rechercher un candidat').fill('philippe');
   await page.locator('[data-follow-id=philippe]').click();
   await expect(page.locator('[data-follow-id=philippe]')).toHaveAttribute(
     'aria-pressed',
@@ -343,6 +345,7 @@ test('un refus d’écriture du stockage est signalé', async ({ page }) => {
   await expect(page.locator('#follow-status')).toHaveText(
     '0 fiche dans votre suivi',
   );
+  await page.getByLabel('Rechercher un candidat').fill('philippe');
   await page.locator('[data-follow-id=philippe]').click();
   await expect(page.locator('[data-follow-id=philippe]')).toContainText(
     'Suivi temporaire',

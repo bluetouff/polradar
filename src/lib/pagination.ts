@@ -3,14 +3,15 @@ export const pageSize = 12;
 export function pageRange(
   total: number,
   requested: string | number | null = 1,
+  size = pageSize,
 ) {
-  const pages = Math.max(1, Math.ceil(total / pageSize));
+  const pages = Math.max(1, Math.ceil(total / size));
   const raw = String(requested ?? '');
   const page = /^\d+$/.test(raw)
     ? Math.min(pages, Math.max(1, Number(raw)))
     : 1;
-  const start = (page - 1) * pageSize;
-  return { page, pages, start, end: Math.min(total, start + pageSize), total };
+  const start = (page - 1) * size;
+  return { page, pages, start, end: Math.min(total, start + size), total };
 }
 export type PageRange = ReturnType<typeof pageRange>;
 

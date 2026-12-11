@@ -464,6 +464,52 @@ test('le comparateur de sondages conserve les preuves Élabe et les états non t
   }
 });
 
+test('les archives regroupent les versions d’une date et préservent la recherche historique', async ({
+  page,
+  request,
+}) => {
+  const rows = (await (
+    await request.get('/api/radar/archives.json')
+  ).json()) as {
+    asOf: string;
+    url: string;
+    publishedAt: string | null;
+    observedAt: string;
+  }[];
+  test.skip(!rows.length, 'Aucune édition conservée dans ce corpus');
+  const byDay = Map.groupBy(rows, (row) => row.asOf);
+  await page.goto('/radar/editions/');
+  await expect(page.locator('[data-archive-day]')).toHaveCount(byDay.size);
+  const day = [...byDay]
+    .sort(([a], [b]) => b.localeCompare(a))
+    .slice(0, 8)
+    .find(([, editions]) => editions.length > 7)?.[0];
+  if (day) {
+    const group = page
+      .locator('[data-archive-day]')
+      .filter({ has: page.locator('h3 time[datetime="' + day + '"]') });
+    await group.locator('summary').press('Enter');
+    await expect(group.locator('[data-archive-older]:visible')).toHaveCount(6);
+    await group.getByRole('button', { name: 'Page suivante' }).press('Enter');
+    await expect(group.locator('[aria-current=page]')).toHaveText('2');
+  }
+  const date = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Paris' });
+  const cutoff = date.format(new Date(rows.at(-1)!.observedAt));
+  const expected = rows.find(
+    (row) => date.format(new Date(row.publishedAt ?? row.observedAt)) <= cutoff,
+  )!;
+  await page.getByLabel('Édition attestée au plus tard le').fill(cutoff);
+  await expect(page.locator('#archive-match a')).toHaveAttribute(
+    'href',
+    expected.url,
+  );
+  await expect(page.locator('#editions-resultats')).toBeHidden();
+  await page
+    .getByRole('button', { name: 'Effacer', exact: true })
+    .press('Enter');
+  await expect(page.locator('#editions-resultats')).toBeVisible();
+});
+
 test('chaque duel OpinionWay nomme les deux candidats à côté de leurs scores à 320 px', async ({
   browser,
   baseURL,

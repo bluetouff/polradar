@@ -1,6 +1,7 @@
 ---
 import CollectionHistory from '../../../components/CollectionHistory.astro';
 import Base from '../../../layouts/Base.astro';
+import PagedResults from '../../../components/PagedResults.astro';
 import history from '../../../data/daily-updates.json';
 import { dailyHistorySchema } from '../../../lib/daily-updates.mjs';
 
@@ -22,5 +23,18 @@ const runs = dailyHistorySchema.parse(history);
       <a href="/en/updates/">Back to the latest checks</a>
     </p>
   </header>
-  <CollectionHistory {runs} language="en" />
+  <PagedResults
+    editorial
+    footerOnly
+    language="en"
+    label="Pages of archived collections"
+    total={runs.length}
+  >
+    <div data-document-list>
+      <CollectionHistory {runs} language="en" />
+    </div>
+  </PagedResults>
+  <script>
+    import '../../../scripts/document-pages';
+  </script>
 </Base>

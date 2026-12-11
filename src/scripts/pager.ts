@@ -9,6 +9,7 @@ import {
 export function bindPager(root: HTMLElement, onPage: (page: number) => void) {
   const navs = [...root.querySelectorAll<HTMLElement>(':scope > [data-pager]')];
   const language = root.dataset.language === 'en' ? 'en' : 'fr';
+  const editorial = root.classList.contains('editorial-results');
   root.addEventListener('click', (event) => {
     if (
       event.defaultPrevented ||
@@ -19,34 +20,58 @@ export function bindPager(root: HTMLElement, onPage: (page: number) => void) {
       event.shiftKey
     )
       return;
-    const a =
+    const control =
       event.target instanceof Element
-        ? event.target.closest<HTMLAnchorElement>('[data-pager] a[data-page]')
+        ? event.target.closest<HTMLElement>('[data-pager] [data-page]')
         : null;
-    if (!a || !navs.some((nav) => nav.contains(a))) return;
+    if (!control || !navs.some((nav) => nav.contains(control))) return;
     event.preventDefault();
-    onPage(Number(a.dataset.page));
+    onPage(Number(control.dataset.page));
   });
-  return (r: PageRange, href: (page: number) => string) => {
+  return (r: PageRange, href?: (page: number) => string) => {
     for (const nav of navs) {
       nav.hidden = r.pages === 1;
       nav.querySelector('.pager-range')!.textContent = rangeText(r, language);
       const links = pagerLinks(r, language).map((item) => {
         const clickable = item.number !== null && item.kind !== 'current';
-        const el = document.createElement(clickable ? 'a' : 'span');
+        const el = document.createElement(
+          clickable ? (href ? 'a' : 'button') : 'span',
+        );
         el.className = 'pager-' + item.kind;
         el.textContent = item.text;
-        if (el instanceof HTMLAnchorElement && item.number !== null) {
-          el.href = href(item.number);
+        if (clickable) {
+          if (el instanceof HTMLAnchorElement) el.href = href!(item.number!);
+          if (el instanceof HTMLButtonElement) el.type = 'button';
           el.dataset.page = String(item.number);
           el.setAttribute('aria-label', item.label);
         } else if (item.kind === 'current') {
           el.setAttribute('aria-current', 'page');
           el.setAttribute('aria-label', item.label);
         } else el.setAttribute('aria-hidden', 'true');
+        if (editorial && (item.kind === 'prev' || item.kind === 'next')) {
+          const word = document.createElement('span');
+          word.className = 'pager-step-label';
+          word.textContent =
+            language === 'en'
+              ? item.kind === 'prev'
+                ? 'Previous'
+                : 'Next'
+              : item.kind === 'prev'
+                ? 'Précédent'
+                : 'Suivant';
+          if (item.kind === 'prev') el.append(word);
+          else el.prepend(word);
+          if (el instanceof HTMLAnchorElement) el.rel = item.kind;
+        }
         return el;
       });
-      nav.querySelector('.pager-links')!.replaceChildren(...links);
+      const container = nav.querySelector('.pager-links')!;
+      if (editorial) {
+        const numbers = document.createElement('span');
+        numbers.className = 'pager-numbers';
+        numbers.append(...links.slice(1, -1));
+        container.replaceChildren(links[0], numbers, links.at(-1)!);
+      } else container.replaceChildren(...links);
     }
   };
 }
@@ -57,12 +82,16 @@ export function focusResults(root: HTMLElement) {
 }
 
 // Lists with native anchors keep their fragment for the targeted event, month or source.
-export function domPager(root: HTMLElement, restore: () => void) {
+export function domPager(
+  root: HTMLElement,
+  restore: () => void,
+  { size = pageSize, fragment = '' } = {},
+) {
   const href = (page: number, keepAnchor = false) => {
     const url = new URL(location.href);
     if (page > 1) url.searchParams.set('page', String(page));
     else url.searchParams.delete('page');
-    if (!keepAnchor && !url.hash.includes('=')) url.hash = '';
+    if (!keepAnchor && !url.hash.includes('=')) url.hash = fragment;
     return url.pathname + url.search + url.hash;
   };
   const draw = bindPager(root, (page) => {
@@ -79,11 +108,11 @@ export function domPager(root: HTMLElement, restore: () => void) {
     const pos = options.target ? matches.indexOf(options.target) : -1;
     const wanted =
       pos >= 0
-        ? Math.floor(pos / pageSize) + 1
+        ? Math.floor(pos / size) + 1
         : options.reset
           ? 1
           : new URLSearchParams(location.search).get('page');
-    const range = pageRange(matches.length, wanted);
+    const range = pageRange(matches.length, wanted, size);
     matches.forEach(
       (row, i) => (row.hidden = i < range.start || i >= range.end),
     );
@@ -95,6 +124,25 @@ export function domPager(root: HTMLElement, restore: () => void) {
     draw(range, href);
     return range;
   };
+}
+
+export function localPager(
+  root: HTMLElement,
+  show: (range: PageRange) => void,
+  size = pageSize,
+) {
+  let total = 0;
+  const draw = bindPager(root, (page) => {
+    update(total, page);
+    focusResults(root);
+  });
+  function update(count: number, page = 1) {
+    total = count;
+    const range = pageRange(total, page, size);
+    show(range);
+    draw(range);
+  }
+  return update;
 }
 
 export function listFilters(

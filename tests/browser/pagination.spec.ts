@@ -245,13 +245,82 @@ test('un repère de veille ouvre sa source, même au-delà des douze premières 
   const cells = page.locator('[data-watch-cell]');
   const last = await cells.last().getAttribute('href');
   expect(last).toMatch(/^#watch-/);
+  const finalPage = Math.ceil((await cells.count()) / pageSize);
+  await page
+    .getByRole('navigation', { name: 'Pages des sources de veille' })
+    .first()
+    .getByRole('link', { name: 'Page ' + finalPage, exact: true })
+    .click();
+  await page.locator('#watch-map summary').click();
   await cells.last().click();
   await expect(page.locator(last!)).toBeVisible();
   await expect(page.locator(last!)).toBeInViewport();
   await expect(page.locator('[data-pager]').first()).toContainText('sur');
-  await page.reload();
+  await page.goto('/veille/' + last);
   await expect(page.locator(last!)).toBeVisible();
 });
+
+test('Mon suivi rend les thèmes accessibles et pagine huit candidats à la fois', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 840 });
+  await page.goto('/suivi/');
+  const rows = page.locator('[data-follow-candidate]:visible');
+  const results = page.locator('#follow-candidate-pages');
+  await expect(rows).toHaveCount(8);
+  const first = await rows.first().textContent();
+  await results.getByRole('button', { name: 'Page suivante' }).press('Enter');
+  await expect(results).toBeFocused();
+  await expect(results.locator('[aria-current=page]')).toHaveText('2');
+  await expect(rows.first()).not.toHaveText(first!);
+
+  await page.getByLabel('Rechercher un candidat').fill('edouard philippe');
+  await expect(rows).toHaveCount(1);
+  await expect(rows.first()).toContainText('Édouard Philippe');
+  await expect(results.locator('[data-pager]')).toBeHidden();
+  await page
+    .getByRole('navigation', { name: 'Dans Mon suivi' })
+    .getByRole('link', { name: 'Thèmes' })
+    .press('Enter');
+  await expect(page).toHaveURL(/#themes-suivis$/);
+  await expect(
+    page.getByRole('heading', { name: 'Thèmes', exact: true }),
+  ).toBeInViewport();
+});
+
+test('les observations économiques conservent la page et filtrent les années sur mobile', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 840 });
+  for (const [path, summary, next, yearField] of [
+    [
+      '/economie/inflation/',
+      'Toutes les observations',
+      'Page suivante',
+      'Année',
+    ],
+    ['/en/economy/inflation/', 'All observations', 'Next page', 'Year'],
+  ]) {
+    await page.goto(path);
+    const table = page.locator('#observations');
+    await table.locator('summary').filter({ hasText: summary }).press('Enter');
+    const rows = table.locator('tbody tr:visible');
+    await expect(rows).toHaveCount(pageSize);
+    await table.getByRole('link', { name: next }).press('Enter');
+    await expect(page).toHaveURL(/\?page=2#observations$/);
+    await page.reload();
+    await expect(table.locator('[aria-current=page]')).toHaveText('2');
+    await table.getByLabel(yearField, { exact: true }).selectOption('2025');
+    await expect(page).toHaveURL(/\?annee=2025$/);
+    await expect(rows).toHaveCount(12);
+    await expect(rows.filter({ hasText: '2025' })).toHaveCount(12);
+    await expect(table.locator('[data-pager]')).toBeHidden();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(320);
+  }
+});
+
 test('les pictogrammes partagés gardent leur tracé sous la CSP de la page', async ({
   page,
 }) => {

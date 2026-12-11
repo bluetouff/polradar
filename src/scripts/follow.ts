@@ -20,6 +20,8 @@ import {
   savedViewLink,
   savedViewsKey,
 } from './saved-views';
+import { localPager } from './pager';
+import type { PageRange } from '../lib/pagination';
 
 const key = 'polradar.follow.v1';
 
@@ -28,8 +30,18 @@ function mountSavedViews(clearButton: HTMLButtonElement) {
   const title = document.querySelector<HTMLElement>('#saved-views-title')!;
   const list = document.querySelector<HTMLUListElement>('#saved-views-list')!;
   const status = document.querySelector<HTMLElement>('#saved-views-status')!;
+  let page = 1;
+  const paginate = localPager(
+    document.getElementById('saved-view-pages')!,
+    (range) => {
+      page = range.page;
+      [...list.children].forEach((row, i) => {
+        (row as HTMLElement).hidden = i < range.start || i >= range.end;
+      });
+    },
+  );
 
-  function render() {
+  function render(requested = 1) {
     list.replaceChildren();
     status.textContent = '';
     try {
@@ -49,7 +61,7 @@ function mountSavedViews(clearButton: HTMLButtonElement) {
           button.disabled = true;
           try {
             await removeSavedView(view);
-            render();
+            render(page);
             if (section.hidden) clearButton.focus();
             else {
               title.focus();
@@ -65,7 +77,9 @@ function mountSavedViews(clearButton: HTMLButtonElement) {
         item.append(link, button);
         list.append(item);
       }
+      paginate(views.length, requested);
     } catch {
+      paginate(0);
       section.hidden = false;
       status.textContent =
         'Le stockage local des recherches et comparaisons est indisponible.';
@@ -241,6 +255,19 @@ async function start() {
       available = false;
     }
   }
+  let drawMeasures: ((range: PageRange) => void) | undefined;
+  const measurePages = document.getElementById('follow-measure-pages');
+  const paginateMeasures =
+    measurePages && localPager(measurePages, (range) => drawMeasures?.(range));
+  const feedPages = document.getElementById('follow-selected-feed-pages');
+  let selectedFeeds: HTMLAnchorElement[] = [];
+  const paginateFeeds =
+    feedPages &&
+    localPager(feedPages, ({ start, end }) => {
+      selectedFeeds.forEach(
+        (link, index) => (link.hidden = index < start || index >= end),
+      );
+    });
   async function render() {
     const turn = ++generation;
     for (const button of buttons) {
@@ -264,10 +291,11 @@ async function start() {
     if (!app) return;
     updateFeed?.(prefs, previousVisit);
     const result = document.querySelector<HTMLElement>('#follow-results')!,
-      feeds = document.querySelector<HTMLElement>('#follow-feeds')!,
-      more = document.querySelector<HTMLButtonElement>('#follow-more')!;
-    more.hidden = true;
-    more.onclick = null;
+      feeds = document.querySelector<HTMLElement>('#follow-feeds')!;
+    drawMeasures = undefined;
+    paginateMeasures?.(0);
+    selectedFeeds = [];
+    paginateFeeds?.(0);
     if (!prefs.candidates.length && !prefs.themes.length) {
       result.replaceChildren(
         el('p', 'Sélectionnez un candidat ou un thème.', 'notice'),
@@ -282,6 +310,8 @@ async function start() {
       return;
     }
     let data;
+    result.replaceChildren();
+    feeds.replaceChildren();
     if (status) status.textContent = 'Chargement des fiches suivies…';
     try {
       data = await corpus();
@@ -297,26 +327,19 @@ async function start() {
         prefs.candidates.includes(measure.candidate) ||
         prefs.themes.includes(measure.theme),
     );
-    result.replaceChildren();
     if (rows.length) {
-      const pageSize = 24;
-      let shown = 0;
-      const appendPage = (focus: boolean) => {
-        const cards = rows
-          .slice(shown, shown + pageSize)
-          .map((measure) => measureCard(measure, data, true));
-        result.append(...cards);
-        shown += cards.length;
-        more.hidden = shown >= rows.length;
-        if (focus) cards[0]?.querySelector('a')?.focus();
+      drawMeasures = ({ start, end }) => {
+        result.replaceChildren(
+          ...rows
+            .slice(start, end)
+            .map((measure) => measureCard(measure, data, true)),
+        );
       };
-      appendPage(false);
-      more.onclick = () => appendPage(true);
+      paginateMeasures?.(rows.length);
     } else
       result.append(
         el('p', 'Aucune fiche disponible pour votre sélection.', 'notice'),
       );
-    feeds.replaceChildren();
     for (const [kind, ids] of [
       ['candidats', prefs.candidates],
       ['themes', prefs.themes],
@@ -328,9 +351,11 @@ async function start() {
             : data.themes.find((row) => row.id === id)!.label;
         const link = anchor(name, `/rss/${kind}/${id}.xml`);
         link.prepend(icon('rss'));
-        feeds.append(link);
+        selectedFeeds.push(link);
       }
     }
+    feeds.append(...selectedFeeds);
+    paginateFeeds?.(selectedFeeds.length);
     if (status)
       status.textContent = available
         ? `${rows.length} fiche${rows.length > 1 ? 's' : ''} dans votre suivi`

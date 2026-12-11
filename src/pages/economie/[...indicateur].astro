@@ -5,6 +5,7 @@ import DataGraphicEmbed from '../../components/DataGraphicEmbed.astro';
 import { economyGraphic } from '../../lib/economy-graphic.mjs';
 import { studioDataPath } from '../../lib/studio';
 import EconomyCurve from '../../components/EconomyCurve.astro';
+import EconomyObservations from '../../components/EconomyObservations.astro';
 import {
   economy,
   economyCollectedAt,
@@ -172,34 +173,11 @@ const flaggedLatest = series?.latest[2];
           />
         )}
 
-        <details class="economy-table" data-search-body id="observations">
-          <summary>Toutes les observations</summary>
-          <table>
-            <caption>
-              {series.title} · {series.unit}
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">Période</th>
-                <th scope="col">Valeur</th>
-                <th scope="col">Statut Eurostat</th>
-              </tr>
-            </thead>
-            <tbody>
-              {[...series.observations]
-                .reverse()
-                .map(([period, value, flag]) => (
-                  <tr>
-                    <th scope="row">{labelPeriod(period)}</th>
-                    <td>
-                      {value === null ? 'Indisponible' : printedNumber(value)}
-                    </td>
-                    <td>{flag ? observationFlag(flag) : ' '}</td>
-                  </tr>
-                ))}
-            </tbody>
-          </table>
-        </details>
+        <EconomyObservations
+          title={series.title}
+          unit={series.unit}
+          observations={series.observations}
+        />
       </>
     ) : (
       <>

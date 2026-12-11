@@ -9,13 +9,16 @@ interface Props {
   range: PageRange;
   base?: string;
   language?: 'fr' | 'en';
+  label?: string;
 }
-const { range, base, language = 'fr' } = Astro.props;
+const { range, base, language = 'fr', label } = Astro.props;
 ---
 
 <nav
   class="catalog-pager"
-  aria-label={language === 'en' ? 'Results pages' : 'Pagination des résultats'}
+  aria-label={
+    label ?? (language === 'en' ? 'Results pages' : 'Pagination des résultats')
+  }
   hidden={!base || range.pages === 1}
   data-pager
 >

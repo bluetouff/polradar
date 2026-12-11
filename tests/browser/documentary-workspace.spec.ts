@@ -48,7 +48,8 @@ test('un dossier d’enquête garde des versions, des notes locales et un export
   const print = (await downloaded(await html)).toString('utf8');
   expect(print).toContain('Texte &lt;section&gt; confidentiel');
   expect(print).toContain('Content-Security-Policy');
-  const picker = page.getByLabel('Importer un dossier Polradar en JSON');
+  await page.locator('#investigation-import-panel summary').press('Enter');
+  const picker = page.getByLabel('Fichier Polradar (.json)');
   const importer = page.getByRole('button', {
     name: 'Importer sur cet appareil',
   });

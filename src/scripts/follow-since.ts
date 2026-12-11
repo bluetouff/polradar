@@ -6,6 +6,7 @@ import {
   sharedChange,
 } from '../lib/follow-window.mjs';
 import { el, anchor, corpus } from './ui';
+import { localPager } from './pager';
 
 type Prefs = { candidates: string[]; themes: string[] };
 type Period = '24' | '168' | 'visit';
@@ -123,7 +124,6 @@ export function mountChangeFeed(
   const cards = document.getElementById('since-cards')!,
     status = document.getElementById('since-status')!;
   const all = document.querySelector<HTMLButtonElement>('#since-all')!,
-    more = document.querySelector<HTMLButtonElement>('#since-more')!,
     back = document.getElementById('since-return')!,
     visitOption = document.getElementById('since-visit-period')!,
     inputs = root.querySelectorAll<HTMLInputElement>('input[name=since-hours]');
@@ -131,10 +131,20 @@ export function mountChangeFeed(
   let prefs: Prefs | undefined,
     previousVisit: number | null = null,
     period: Period = '24',
-    limit = 6,
     generation = 0,
     everyone = false;
   let shown: Change[] = [];
+  let visiblePage = 1;
+  const paginate = localPager(
+    document.getElementById('since-pages')!,
+    ({ start, end, page }) => {
+      visiblePage = page;
+      cards.replaceChildren(
+        ...shown.slice(start, end).map((row) => changeCard(row, names)),
+      );
+    },
+    6,
+  );
   const loadDay = (day: string) => {
     let data = cache.get(day);
     if (!data) {
@@ -155,13 +165,7 @@ export function mountChangeFeed(
     }
     return data;
   };
-  function appendCards(start: number) {
-    cards.append(
-      ...shown.slice(start, limit).map((row) => changeCard(row, names)),
-    );
-    more.hidden = shown.length <= limit;
-  }
-  async function render() {
+  async function render(requestedPage = 1) {
     if (!prefs) return;
     const { candidates, themes } = prefs;
     const turn = ++generation,
@@ -179,9 +183,8 @@ export function mountChangeFeed(
       activePeriod === 'visit'
         ? visitRange
         : followWindow(now, Number(activePeriod));
-    cards.replaceChildren();
     shown = [];
-    more.hidden = true;
+    paginate(0);
     back.hidden = !shared;
     all.hidden = Boolean(shared);
     all.setAttribute('aria-pressed', String(everyone));
@@ -248,7 +251,7 @@ export function mountChangeFeed(
           (includesUndatedHours
             ? ' Les éléments du jour de votre visite dont l’heure est inconnue sont inclus.'
             : '');
-      appendCards(0);
+      paginate(shown.length, requestedPage);
       if (
         !shared &&
         !everyone &&
@@ -264,30 +267,22 @@ export function mountChangeFeed(
   }
   all.addEventListener('click', () => {
     everyone = !everyone;
-    limit = 6;
     void render();
-  });
-  more.addEventListener('click', () => {
-    const previous = limit;
-    limit += 6;
-    appendCards(previous);
   });
   for (const input of inputs)
     input.addEventListener('change', () => {
       period =
         input.value === '168' || input.value === 'visit' ? input.value : '24';
-      limit = 6;
       void render();
     });
   const onHash = () => {
-    limit = 6;
     void render();
     if (location.hash.startsWith('#changement='))
       root.scrollIntoView({ block: 'start' });
   };
   window.addEventListener('hashchange', onHash);
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) void render();
+    if (!document.hidden) void render(visiblePage);
   });
   if (location.hash.startsWith('#changement='))
     root.scrollIntoView({ block: 'start' });
@@ -301,7 +296,6 @@ export function mountChangeFeed(
     prefs = value;
     previousVisit = visit;
     everyone = false;
-    limit = 6;
     void render();
   };
 }
