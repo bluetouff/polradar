@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import BriefCards from './BriefCards.astro';
 import Icon from './Icon.astro';
 import type { briefEditions } from '../lib/brief-editions';
+import { campaignBriefs } from '../lib/briefs';
 import { englishBriefSummary } from '../lib/english-briefs';
 import {
   englishDate,
@@ -12,6 +13,7 @@ import {
 import { sourceTitle } from '../lib/english-source-titles';
 import { englishCampaignEvent } from '../lib/english-campaign';
 import { englishPollSurveyPath } from '../lib/english-polls';
+import { englishDocumentRecord } from '../lib/english-document-register';
 import { languagePair } from '../lib/english-routes';
 import agendaTitles from '../data/english-agenda.json';
 import {
@@ -22,6 +24,7 @@ import {
   formatDate,
   formatTimestamp,
   measureById,
+  measures,
   meta,
   sourceById,
   versions,
@@ -42,6 +45,88 @@ const status = {
 const titlePrefix = t('Le point de campagne du', 'Campaign briefing for');
 const title = titlePrefix + ' ' + formatDay(edition.day);
 const translatedAgenda: Record<string, string> = agendaTitles;
+const publicationTitles = new Map([
+  ['Paris · Anasse Kazib', 'Paris · Anasse Kazib'],
+  ['Avion · Fabien Roussel', 'Avion · Fabien Roussel'],
+  ['Toulon · Éric Zemmour', 'Toulon · Éric Zemmour'],
+  ['Anasse Kazib à Paris', 'Anasse Kazib in Paris'],
+  [
+    'Réunion publique de François Asselineau à Carros (06) le 28/11/2026',
+    'François Asselineau’s public meeting in Carros, Alpes-Maritimes, on 28 November 2026',
+  ],
+  [
+    'Meeting de Jean-Luc Mélenchon à Montpellier',
+    'Jean-Luc Mélenchon’s rally in Montpellier',
+  ],
+  [
+    'Meeting de Jean-Luc Mélenchon au Robert',
+    'Jean-Luc Mélenchon’s rally in Le Robert',
+  ],
+  [
+    'Meeting de lancement de campagne de Selma Labib, conductrice de bus et candidate du NPA-R',
+    'Campaign launch rally for Selma Labib, bus driver and NPA-R candidate',
+  ],
+  [
+    'Samedi 28 novembre, conférence de presse et meeting du NPA-R de lancement de campagne : Selma Labib, une candidate ouvrière et révolutionnaire pour en finir avec le capitalisme !',
+    'NPA-R campaign launch on Saturday 28 November: Selma Labib pitches a working-class, revolutionary campaign to end capitalism',
+  ],
+  [
+    'Sécurité, immigration… David Lisnard révèle son programme présidentiel au Figaro Magazine',
+    'David Lisnard sets out his presidential plans on security, immigration and more in Le Figaro Magazine',
+  ],
+  [
+    'Réunion publique à Lille, avec Selma Labib et Gaël Quirante',
+    'Public meeting in Lille with Selma Labib and Gaël Quirante',
+  ],
+  ['Éric Zemmour à Toulon', 'Éric Zemmour in Toulon'],
+  [
+    'Cinq candidats débattent de l’intelligence artificielle sur BFMTV',
+    'Five candidates debate artificial intelligence on BFMTV',
+  ],
+  [
+    'Replay · Le module 20.27 du 7 décembre 2026',
+    'Replay · 20.27 segment from 7 December 2026',
+  ],
+  [
+    'Report · Le Grand Oral de la Jeunesse',
+    'Postponement of the Grand Oral de la Jeunesse',
+  ],
+  [
+    'Dominique de Villepin · banque publique du logement',
+    'Dominique de Villepin · Public housing bank',
+  ],
+  [
+    'Dominique de Villepin · logement social coopératif',
+    'Dominique de Villepin · Co-operative social housing',
+  ],
+  [
+    'Dominique de Villepin · production de logements',
+    'Dominique de Villepin · Housebuilding',
+  ],
+  ['Éric Zemmour · suppression de l’Arcom', 'Éric Zemmour · Abolishing Arcom'],
+]);
+const briefPaths =
+  en && edition.passages.length
+    ? new Map(
+        (await campaignBriefs()).map(({ href, article }) => [
+          href,
+          englishBriefSummary(article)?.url,
+        ]),
+      )
+    : new Map<string, string | undefined>();
+const measurePaths = new Map(
+  measures.map(({ id }) => ['/mesures/' + id + '/', id]),
+);
+const publicationLink = (path: string) => {
+  if (!en) return { href: path, lang: 'fr' };
+  const [base, anchor] = path.split('#');
+  const id = measurePaths.get(base);
+  if (id && !anchor) return englishDocumentRecord(id);
+  const href = briefPaths.get(base) ?? languagePair(base)?.en;
+  return href
+    ? { href: anchor ? href + '#' + anchor : href, lang: 'en' }
+    : { href: path, lang: 'fr' };
+};
 const items = en
   ? edition.briefs.flatMap(({ article, event }) => {
       const copy = englishBriefSummary(article);
@@ -155,12 +240,11 @@ const contents = [
       class="edition-actions"
       aria-label={t('Suivre les brèves', 'Follow the briefs')}
     >
-      <a href="/breves/rss.xml" hreflang="fr">
-        <Icon name="rss" />{' '}
-        {t('Suivre les brèves par RSS', 'RSS feed (French)')}
+      <a href={t('/breves/rss.xml', '/en/briefs/rss.xml')} hreflang={language}>
+        <Icon name="rss" /> {t('Suivre les brèves par RSS', 'RSS feed')}
       </a>
-      <a href="/suivi/" hreflang="fr">
-        <Icon name="suivi" /> {t('Mon suivi', 'My watchlist (French)')}
+      <a href={t('/suivi/', '/en/watchlist/')} hreflang={language}>
+        <Icon name="suivi" /> {t('Mon suivi', 'My watchlist')}
       </a>
     </nav>
   </header>
@@ -236,9 +320,11 @@ const contents = [
           return (
             <li>
               <a
-                href={policy?.href ?? measure.href}
+                href={policy?.href ?? earlier?.recordHref ?? measure.href}
                 lang={policy ? 'en' : (earlier?.lang ?? 'fr')}
-                hreflang={en && !policy ? 'fr' : undefined}
+                hreflang={
+                  en ? (policy || earlier?.recordHref ? 'en' : 'fr') : undefined
+                }
               >
                 {policy?.title ?? earlier?.title ?? measure.title}
               </a>{' '}
@@ -404,15 +490,18 @@ const contents = [
                   </summary>
                   <ul>
                     {incidents.map((check) => {
-                      const source = sourceById(check.id);
+                      const source = sourceTitle(
+                        sourceById(check.id).title,
+                        language,
+                      );
                       return (
                         <li>
                           {check.url ? (
-                            <a href={check.url} lang="fr">
-                              {source.title}
+                            <a href={check.url} lang={source.lang}>
+                              {source.text}
                             </a>
                           ) : (
-                            <span lang="fr">{source.title}</span>
+                            <span lang={source.lang}>{source.text}</span>
                           )}
                           {' · '}
                           {check.issues?.length
@@ -450,19 +539,23 @@ const contents = [
                     ({changes.length})
                   </summary>
                   <ul>
-                    {changes.map((item) => (
-                      <li>
-                        <a
-                          href={
-                            (en ? languagePair(item.path)?.en : undefined) ??
-                            item.path
-                          }
-                          lang="fr"
-                        >
-                          {item.title}
-                        </a>
-                      </li>
-                    ))}
+                    {changes.map((item) => {
+                      const link = publicationLink(item.path);
+                      const title = en
+                        ? publicationTitles.get(item.title)
+                        : undefined;
+                      return (
+                        <li>
+                          <a
+                            href={link.href}
+                            hreflang={link.lang}
+                            lang={title ? 'en' : 'fr'}
+                          >
+                            {title ?? item.title}
+                          </a>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </details>
               )}

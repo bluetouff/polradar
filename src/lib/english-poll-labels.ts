@@ -1,7 +1,9 @@
 import texts from '../data/english-poll-text.json';
+import scenarios from '../data/english-poll-scenarios.json';
 import type { Poll } from './data';
 
 const families: Record<string, Record<string, string>> = texts;
+const scenarioTitles: Record<string, string> = scenarios;
 export function englishPollCopy(
   value: string,
   group: 'methods' | 'questions' | 'populations',
@@ -12,7 +14,15 @@ export function englishPollCopy(
     : { text: value, language: 'fr' };
 }
 
+export function englishPollScenarioTitle(original: string) {
+  return Object.hasOwn(scenarioTitles, original)
+    ? scenarioTitles[original]
+    : undefined;
+}
+
 export function englishPollScenario(poll: Poll) {
+  const reviewed = englishPollScenarioTitle(poll.scenario);
+  if (reviewed) return reviewed;
   const names = poll.results
     .map(({ name }) => name)
     .sort((a, b) => a.localeCompare(b, 'en'));

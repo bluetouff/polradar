@@ -15,7 +15,9 @@ import { englishDivergenceCopy } from '../lib/english-divergences';
 import {
   englishCoveragePerimeter,
   englishCoverageUnit,
+  englishDocumentSection,
 } from '../lib/english-document-register';
+import { sourceTitle } from '../lib/english-source-titles';
 import { sourceKindsEnglish } from '../lib/labels';
 
 interface Props {
@@ -90,9 +92,12 @@ const measuresByScope = [
         <option value="">{t('Tous les documents', 'All documents')}</option>
         {documents
           .filter((d) => d.measureCount)
-          .sort((a, b) => a.title.localeCompare(b.title, 'fr'))
-          .map((d) => (
-            <option value={d.id}>{d.title}</option>
+          .map((d) => ({ id: d.id, ...sourceTitle(d.title, language) }))
+          .sort((a, b) => a.text.localeCompare(b.text, language))
+          .map(({ id, text, lang }) => (
+            <option value={id} lang={lang}>
+              {text}
+            </option>
           ))}
       </select>
     </label>
@@ -250,8 +255,12 @@ const measuresByScope = [
                 ? englishCoveragePerimeter(d.coverage.perimeter).text
                 : d.coverage.perimeter}
             </h3>
-            <a href={d.url} rel="noreferrer" lang="fr">
-              {d.title} ↗
+            <a
+              href={d.url}
+              rel="noreferrer"
+              lang={sourceTitle(d.title, language).lang}
+            >
+              {sourceTitle(d.title, language).text} ↗
             </a>
             <p>
               <strong>
@@ -277,9 +286,12 @@ const measuresByScope = [
                 <ul>
                   {d.coverage.units
                     .filter((u) => !u.measureIds.length)
-                    .map((u) => (
-                      <li lang="fr">{u.title}</li>
-                    ))}
+                    .map((u) => {
+                      const copy = en
+                        ? englishDocumentSection(u)
+                        : { text: u.title, lang: 'fr' };
+                      return <li lang={copy.lang}>{copy.text}</li>;
+                    })}
                 </ul>
               </details>
             )}

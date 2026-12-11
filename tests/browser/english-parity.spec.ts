@@ -488,3 +488,78 @@ test('the English share card and archive language links stay in context without 
     await context.close();
   }
 });
+
+test('English Radar dates and poll evidence keep their reviewed wording', async ({
+  page,
+}) => {
+  await page.goto('/en/radar/');
+  const event = 'evenement-parrainages-presidentielle-transmission-en-ligne';
+  const title =
+    'Elected officials will be able to submit presidential endorsements online';
+  const events = page.locator('#chron-evenement');
+  await expect(events.locator(`[value="${event}"]`)).toHaveText(
+    new RegExp(title),
+  );
+  await events.selectOption(event);
+  await expect(
+    page.locator('#' + event).getByRole('heading', { name: title }),
+  ).toBeVisible();
+  await page.goto('/en/polls/ifop-2026-11-27/#ifop-2026-12-01-10405-p13');
+  const poll = page.locator('#ifop-2026-12-01-10405-p13');
+  if (!(await poll.evaluate((element) => (element as HTMLDetailsElement).open)))
+    await poll.locator(':scope > summary').click();
+  await poll.getByText('Method and original sources', { exact: true }).click();
+  await expect(
+    poll.getByText(
+      'First round · Gabriel Attal as the sole candidate of the right and centre',
+      { exact: true },
+    ),
+  ).toBeVisible();
+});
+
+test('English archives keep navigation and documentary passages in context', async ({
+  browser,
+  baseURL,
+}) => {
+  const context = await browser.newContext({
+    baseURL,
+    javaScriptEnabled: false,
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto('/en/briefs/editions/2026-11-22/');
+    await expect(
+      page.getByRole('link', { name: 'RSS feed', exact: true }).first(),
+    ).toHaveAttribute('href', '/en/briefs/rss.xml');
+    await expect(
+      page
+        .locator('.edition-actions')
+        .getByRole('link', { name: 'My watchlist' }),
+    ).toHaveAttribute('href', '/en/watchlist/');
+
+    await page.goto('/en/updates/archives/');
+    const change = page
+      .getByText('Marine Le Pen · Contract updated', { exact: true })
+      .first();
+    const items = page.locator('.entry-items').filter({ has: change }).first();
+    const run = page.locator('.daily-run').filter({ has: items }).first();
+    if (
+      !(await run.evaluate((element) => (element as HTMLDetailsElement).open))
+    )
+      await run.locator(':scope > summary').click();
+    await items.locator(':scope > summary').click();
+    await expect(change).toBeVisible();
+
+    await page.goto('/en/documents/');
+    const passages = page.locator('.doc-passages:has(details)').first();
+    await passages.locator(':scope > summary').click();
+    const remaining = passages.locator(':scope > details');
+    await remaining.locator('summary').press('Enter');
+    const record = remaining.locator('a[href^="/en/records/"]').first();
+    await expect(record).toBeVisible();
+    const target = await record.getAttribute('href');
+    expect(await page.request.get(target!)).toBeOK();
+  } finally {
+    await context.close();
+  }
+});

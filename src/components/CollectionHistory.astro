@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import { formatTimestamp, meta } from '../lib/data';
+import { englishCollectionItem } from '../lib/english-collection-log';
 import {
   dailyHistorySchema,
   families,
@@ -105,9 +106,19 @@ const collectionNames = {
                     {title} ({items.length})
                   </summary>
                   <ul>
-                    {items.map((item) => (
-                      <li lang="fr">{item}</li>
-                    ))}
+                    {items.map((item) => {
+                      const copy = en
+                        ? englishCollectionItem(row.id, item)
+                        : null;
+                      return copy ? (
+                        <li>
+                          <span lang={copy.label.lang}>{copy.label.text}</span>
+                          {copy.detail && ' · ' + copy.detail}
+                        </li>
+                      ) : (
+                        <li>{item}</li>
+                      );
+                    })}
                   </ul>
                 </details>
               ),

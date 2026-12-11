@@ -17,7 +17,11 @@ import {
   englishDocumentReuse,
   englishCoverageUnit,
   englishCoveragePerimeter,
+  englishDocumentAuthor,
+  englishDocumentRecord,
+  englishDocumentSection,
 } from '../lib/english-document-register';
+import DocumentPassage from './DocumentPassage.astro';
 
 interface Props {
   facet: DocumentFacet;
@@ -39,11 +43,16 @@ const alternate = pagePath(
   page,
 );
 const range = pageRange(facet.rows.length, page);
-const facetLabel = (item: DocumentFacet) =>
-  english && item.group === 'Thèmes'
-    ? (englishTopics.find(({ id }) => item.path === 'themes/' + id)?.label ??
-      item.label)
-    : item.label;
+const facetLabel = (item: DocumentFacet) => {
+  if (english && item.group === 'Thèmes')
+    return (
+      englishTopics.find(({ id }) => item.path === 'themes/' + id)?.label ??
+      item.label
+    );
+  if (english && item.group === 'Auteurs vérifiés')
+    return englishDocumentAuthor(item.label);
+  return item.label;
+};
 const title = facet.path
   ? 'Documents · ' + facetLabel(facet)
   : t('Registre des documents', 'Document register');
@@ -187,7 +196,11 @@ const names = new Map(
           {d.author && (
             <div>
               <dt>{t('Auteur', 'Author')}</dt>
-              <dd>{d.author.author}</dd>
+              <dd>
+                {english
+                  ? englishDocumentAuthor(d.author.author)
+                  : d.author.author}
+              </dd>
             </div>
           )}
           {d.organization && (
@@ -253,41 +266,52 @@ const names = new Map(
               . {t('Lecture du', 'Reviewed on')} {date(d.coverage.checked)}.
             </p>
             <ol>
-              {d.coverage.units.map((u) => (
-                <li>
-                  <a
-                    href={u.sourceUrl}
-                    rel="noreferrer"
-                    lang={english ? 'fr' : undefined}
-                  >
-                    {u.title} ↗
-                  </a>{' '}
-                  {u.measureIds.length ? (
-                    u.measureIds.map((id, i) => (
-                      <a
-                        href={'/mesures/' + id + '/'}
-                        hreflang={english ? 'fr' : undefined}
-                      >
-                        {t('Fiche', 'Original record')}{' '}
-                        {u.measureIds.length > 1 ? i + 1 : ''}
-                      </a>
-                    ))
-                  ) : u.review === 'a-examiner' ? (
-                    <em>{t('À documenter', 'Awaiting documentation')}</em>
-                  ) : null}
-                  {u.review === 'sans-engagement-precis' && (
-                    <em>
-                      {t(
-                        'Relue, sans engagement précis',
-                        'Reviewed, with no specific commitment',
-                      )}
-                    </em>
-                  )}
-                  {u.review === 'a-completer' && (
-                    <em>{t('Relecture à compléter', 'Review incomplete')}</em>
-                  )}
-                </li>
-              ))}
+              {d.coverage.units.map((u) => {
+                const heading = english
+                  ? englishDocumentSection(u)
+                  : { text: u.title, lang: 'fr' };
+                return (
+                  <li>
+                    <a href={u.sourceUrl} rel="noreferrer" lang={heading.lang}>
+                      {heading.text} ↗
+                    </a>{' '}
+                    {u.measureIds.length ? (
+                      u.measureIds.map((id, i) => {
+                        const record = english
+                          ? englishDocumentRecord(id)
+                          : null;
+                        return (
+                          <a
+                            href={record?.href ?? '/mesures/' + id + '/'}
+                            hreflang={record?.lang}
+                          >
+                            {t(
+                              'Fiche',
+                              record?.lang === 'en'
+                                ? 'Policy record'
+                                : 'Policy record (French)',
+                            )}{' '}
+                            {u.measureIds.length > 1 ? i + 1 : ''}
+                          </a>
+                        );
+                      })
+                    ) : u.review === 'a-examiner' ? (
+                      <em>{t('À documenter', 'Awaiting documentation')}</em>
+                    ) : null}
+                    {u.review === 'sans-engagement-precis' && (
+                      <em>
+                        {t(
+                          'Relue, sans engagement précis',
+                          'Reviewed, with no specific commitment',
+                        )}
+                      </em>
+                    )}
+                    {u.review === 'a-completer' && (
+                      <em>{t('Relecture à compléter', 'Review incomplete')}</em>
+                    )}
+                  </li>
+                );
+              })}
             </ol>
           </details>
         )}
@@ -316,22 +340,26 @@ const names = new Map(
             </p>
             <ul data-passages>
               {d.passages.slice(0, 2).map((p) => (
-                <li>
-                  <a
-                    href={'/mesures/' + p.measureId + '/'}
-                    lang={english ? 'fr' : undefined}
-                    hreflang={english ? 'fr' : undefined}
-                  >
-                    {p.locator}
-                  </a>
-                </li>
+                <DocumentPassage source={d.id} passage={p} {language} />
               ))}
             </ul>
-            {d.passages.length > 2 && (
-              <button type="button" class="button" data-all hidden>
-                {t('Afficher tous les passages', 'Show all passages')}
-              </button>
-            )}
+            {d.passages.length > 2 &&
+              (english ? (
+                <details>
+                  <summary>
+                    Show the other {d.passages.length - 2} passages
+                  </summary>
+                  <ul>
+                    {d.passages.slice(2).map((p) => (
+                      <DocumentPassage source={d.id} passage={p} {language} />
+                    ))}
+                  </ul>
+                </details>
+              ) : (
+                <button type="button" class="button" data-all hidden>
+                  Afficher tous les passages
+                </button>
+              ))}
           </details>
         )}
       </article>
@@ -340,7 +368,6 @@ const names = new Map(
   <Pager range={range} base={base} {language} />
   <script>
     import type { RegisteredDocument } from '../lib/document-register';
-    const english = document.documentElement.lang === 'en';
     let request: Promise<Map<string, RegisteredDocument>> | undefined;
     for (const details of document.querySelectorAll<HTMLElement>(
       '.doc-passages',
@@ -368,10 +395,6 @@ const names = new Map(
             const link = document.createElement('a');
             link.href = '/mesures/' + encodeURIComponent(p.measureId) + '/';
             link.textContent = p.locator;
-            if (english) {
-              link.hreflang = 'fr';
-              link.lang = 'fr';
-            }
             li.append(link);
             return li;
           });
@@ -379,9 +402,7 @@ const names = new Map(
           button.hidden = true;
         } catch {
           request = undefined;
-          button.textContent = english
-            ? 'Try loading the passages again'
-            : 'Réessayer le chargement des passages';
+          button.textContent = 'Réessayer le chargement des passages';
           button.disabled = false;
         }
       });

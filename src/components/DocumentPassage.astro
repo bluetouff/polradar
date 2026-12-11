@@ -1,0 +1,30 @@
+---
+import type { RegisteredDocument } from '../lib/document-register';
+import { englishDocumentPassage } from '../lib/english-document-register';
+
+interface Props {
+  source: string;
+  passage: RegisteredDocument['passages'][number];
+  language: 'en' | 'fr';
+}
+const { source, passage, language } = Astro.props;
+const copy = language === 'en' ? englishDocumentPassage(source, passage) : null;
+---
+
+<li>
+  {copy ? (
+    <>
+      <a
+        href={copy.record.href}
+        lang={copy.record.titleLang}
+        hreflang={copy.record.lang}
+      >
+        {copy.record.title}
+      </a>
+      {' · '}
+      <span lang={copy.locatorLang}>{copy.locator}</span>
+    </>
+  ) : (
+    <a href={'/mesures/' + passage.measureId + '/'}>{passage.locator}</a>
+  )}
+</li>
