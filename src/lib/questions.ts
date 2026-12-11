@@ -6730,6 +6730,7 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-doubler-budget-entretien-monuments-v1',
   ],
   'travail-industrie-et-innovation': [
+    'glucksmann-viser-12-pourcent-poids-industrie-v1',
     'polony-travail-etat-stratege-v2',
     'dupont-aignan-20261112-cibler-part-manufacturiere-pib-v1',
     'dupont-aignan-20261112-retablir-commissariat-plan-nouvelles-filieres-v1',
@@ -8332,6 +8333,7 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-ia-fonctions-administratives-v1',
   ],
   'institutions-representation-publique': [
+    'asselineau-supprimer-ceser-v1',
     'mourguy-udg-envisager-limiter-candidatures-successives-meme-circonscription-v1',
     'mourguy-udg-quota-elus-situation-handicap-v1',
     'mourguy-udg-proportionnelle-totale-v2',
@@ -8548,6 +8550,7 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-objectif-deux-millions-etrangers-en-moins-v1',
   ],
   'fiscalite-commerce': [
+    'glucksmann-taxer-petits-colis-chinois-v1',
     'melenchon-programme-mesures-antidumping-industries-strategiques-v1',
     'glucksmann-imposer-normes-producteurs-europeens-produits-importes-v1',
     'zemmour-droits-douane-textiles-chinois-v1',
