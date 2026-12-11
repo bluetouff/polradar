@@ -2,9 +2,11 @@
 import { englishDate } from '../lib/english';
 import {
   englishPollText,
+  englishPollRecordPath,
   fieldwork,
   type EnglishPoll,
 } from '../lib/english-polls';
+import { englishPollScenarioTitle } from '../lib/english-poll-labels';
 
 interface Props {
   poll: EnglishPoll;
@@ -16,6 +18,9 @@ const count = new Intl.NumberFormat('en-GB');
 <div class="en-poll-sources en-stack">
   {poll.series.map(({ label, evidence }) => {
     const copy = englishPollText(evidence);
+    const scenario = englishPollScenarioTitle(evidence.title);
+    const record = englishPollRecordPath(evidence.id);
+    const englishRecord = record.startsWith('/en/');
     return (
       <details>
         <summary>
@@ -23,8 +28,8 @@ const count = new Intl.NumberFormat('en-GB');
           sources
         </summary>
         <div class="en-stack">
-          <p class="en-note" lang="fr">
-            {evidence.title}
+          <p class="en-note" lang={scenario ? 'en' : 'fr'}>
+            {scenario ?? evidence.title}
           </p>
           <dl>
             <div>
@@ -106,11 +111,15 @@ const count = new Intl.NumberFormat('en-GB');
                 </a>
               </li>
             )}
-            <li>
-              <a href={evidence.url} hreflang="fr">
-                Full poll record (French)
-              </a>
-            </li>
+            {record.split('#')[0] !== Astro.url.pathname && (
+              <li>
+                <a href={record} hreflang={englishRecord ? 'en' : 'fr'}>
+                  {englishRecord
+                    ? 'Full poll record'
+                    : 'Full poll record (French)'}
+                </a>
+              </li>
+            )}
           </ul>
         </div>
       </details>

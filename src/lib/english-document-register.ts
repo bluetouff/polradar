@@ -1,6 +1,128 @@
 import coverageCopy from '../data/english-document-coverage.json';
+import sectionCopy from '../data/english-document-sections.json';
+import { measures } from './data';
+import type { RegisteredDocument } from './document-register';
+import { englishPolicy, englishPolicyDetail } from './english';
+import { sourceTitle } from './english-source-titles';
 
 const perimeters: Record<string, string> = coverageCopy;
+const sectionTitles: Record<string, string> = sectionCopy;
+const measureById = new Map(measures.map((measure) => [measure.id, measure]));
+const policies = new Map<string, ReturnType<typeof englishPolicy>>();
+const details = new Map<string, ReturnType<typeof englishPolicyDetail>>();
+
+export function englishDocumentRecord(id: string) {
+  const measure = measureById.get(id)!;
+  const policy = policies.get(id) ?? englishPolicy(measure);
+  policies.set(id, policy);
+  return {
+    href: policy.recordHref ?? '/mesures/' + id + '/',
+    lang: policy.recordHref ? 'en' : 'fr',
+    title: policy.title,
+    titleLang: policy.lang,
+  };
+}
+
+function translatedLocator(id: string, index: number) {
+  if (index < 0) return undefined;
+  if (!details.has(id))
+    details.set(id, englishPolicyDetail(measureById.get(id)!));
+  return details.get(id)?.locators[index];
+}
+
+export function englishDocumentPassage(
+  sourceId: string,
+  passage: RegisteredDocument['passages'][number],
+) {
+  const { measureId, locator, fragment } = passage;
+  const measure = measureById.get(measureId)!;
+  const index = measure.sourceRefs.findIndex(
+    (ref) =>
+      ref.sourceId === sourceId &&
+      ref.locator === locator &&
+      (ref.fragment ?? null) === fragment,
+  );
+  const translated = translatedLocator(measureId, index);
+  return {
+    record: englishDocumentRecord(measureId),
+    locator: translated ?? locator,
+    locatorLang: translated ? 'en' : 'fr',
+  };
+}
+
+export function englishDocumentSection(
+  unit: NonNullable<RegisteredDocument['coverage']>['units'][number],
+) {
+  const original = unit.title;
+  if (Object.hasOwn(sectionTitles, original))
+    return { text: sectionTitles[original], lang: 'en' };
+  for (const id of unit.measureIds) {
+    if (measureById.get(id)?.title === original) {
+      const { title, titleLang } = englishDocumentRecord(id);
+      if (titleLang === 'en') return { text: title, lang: titleLang };
+    }
+  }
+  return sourceTitle(original, 'en');
+}
+
+const authorLabels = new Map([
+  [
+    'Antoine Waechter, Bruno Ladsous et Erwan Rohou, pour le Mouvement Écologiste Indépendant',
+    'Antoine Waechter, Bruno Ladsous and Erwan Rohou, for the Mouvement Écologiste Indépendant',
+  ],
+  ['Campagne de Benoît Mathieu', 'Benoît Mathieu’s campaign'],
+  ['Campagne de Bruno Retailleau', 'Bruno Retailleau’s campaign'],
+  [
+    'David Saforcada et L’Appel au Peuple',
+    'David Saforcada and L’Appel au Peuple',
+  ],
+  [
+    'Délégation française du groupe Patriotes pour l’Europe',
+    'French delegation of the Patriots for Europe group',
+  ],
+  [
+    'Démocratie Ouverte (ouvrage collectif coordonné par Armel Le Coz)',
+    'Démocratie Ouverte (collective work edited by Armel Le Coz)',
+  ],
+  ['Francis Lalanne et Dieudonné', 'Francis Lalanne and Dieudonné'],
+  [
+    'Groupe Rassemblement national',
+    'Rassemblement national parliamentary group',
+  ],
+  [
+    'La France insoumise et Les Écologistes',
+    'La France insoumise and Les Écologistes',
+  ],
+  [
+    'Linda Kebbab, Bruno Pomart et Jean-Michel Fauvergue',
+    'Linda Kebbab, Bruno Pomart and Jean-Michel Fauvergue',
+  ],
+  ['Marine Le Pen et Jordan Bardella', 'Marine Le Pen and Jordan Bardella'],
+  [
+    'Marine Le Pen et Jordan Bardella · Rassemblement national',
+    'Marine Le Pen and Jordan Bardella · Rassemblement national',
+  ],
+  [
+    'Nicolas Dupont-Aignan et Debout la France',
+    'Nicolas Dupont-Aignan and Debout la France',
+  ],
+  [
+    'Raphaël Glucksmann et Yannick Jadot',
+    'Raphaël Glucksmann and Yannick Jadot',
+  ],
+  ['Reconquête, fédération des Deux-Sèvres', 'Reconquête, Deux-Sèvres branch'],
+  ['Section PCF de la RATP', 'French Communist Party branch at the RATP'],
+  [
+    'Signataires Place publique et Place publique Jeunes',
+    'Signatories from Place publique and Place publique Jeunes',
+  ],
+  ['Éric Darboux et Confluences', 'Éric Darboux and Confluences'],
+  ['Éric Zemmour · CNews et Europe 1', 'Éric Zemmour · CNews and Europe 1'],
+]);
+
+export function englishDocumentAuthor(original: string) {
+  return authorLabels.get(original) ?? original;
+}
 
 const types: Record<string, string> = {
   Communiqué: 'Press release',

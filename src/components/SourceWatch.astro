@@ -12,6 +12,7 @@ import {
 import '../styles/watch.css';
 import { reviewStarts, technicalFreshness } from '../lib/source-freshness';
 import { bySource } from '../lib/documents';
+import { sourceTitle } from '../lib/english-source-titles';
 import {
   englishSourceKinds,
   sourceWatchCopy,
@@ -57,6 +58,7 @@ const rows = [...technicalFreshness.values()].flatMap((row) => {
     {
       ...row,
       source,
+      title: sourceTitle(source.title, language),
       format,
       host: new URL(source.url).hostname.replace(/^www\./, ''),
       message: detailed?.message && sourceWatchCopy(detailed.message, language),
@@ -233,8 +235,8 @@ let stateOffset = 0;
               href={`#watch-${row.sourceId}`}
               class={`watch-cell watch-cell-${row.status}`}
               data-watch-cell={row.sourceId}
-              title={`${row.source.title} · ${labels[row.status]}`}
-              aria-label={`${row.source.title}, ${labels[row.status]}`}
+              title={row.title.text}
+              aria-labelledby={`watch-title-${row.sourceId} watch-status-${row.sourceId}`}
             >
               {String(index + 1).padStart(2, '0')}
             </a>
@@ -256,7 +258,7 @@ let stateOffset = 0;
             data-watch-source={row.sourceId}
             data-watch-status={row.status}
             data-watch-format={row.format}
-            data-watch-search={`${row.source.title} ${row.host}`}
+            data-watch-search={`${row.source.title} ${row.title.text} ${row.host}`}
           >
             <div class="watch-card-heading">
               <span class="watch-document-icon">
@@ -281,15 +283,19 @@ let stateOffset = 0;
                 href={row.source.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                lang="fr"
+                id={`watch-title-${row.sourceId}`}
+                lang={row.title.lang}
               >
-                {row.source.title}
+                {row.title.text}
                 <Icon name="external" />
               </a>
             </h3>
             <p class="watch-source-host">{row.host}</p>
             <div class="watch-card-footer">
-              <span class={`watch-card-status status-${row.status}`}>
+              <span
+                id={`watch-status-${row.sourceId}`}
+                class={`watch-card-status status-${row.status}`}
+              >
                 <Icon
                   name={
                     row.status === 'accessible'
