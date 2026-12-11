@@ -30,6 +30,7 @@ function questionPosition(
   const { measure, version, author } = entry;
   const { sources: evidence, ...relation } = entry.relation;
   return {
+    ...(entry.productionTarget ? { productionTarget: true } : {}),
     title: version.snapshot.title,
     description: version.snapshot.description,
     author,
@@ -69,6 +70,7 @@ export function GET() {
       id: q.id,
       title: q.title,
       theme: q.theme,
+      comparisonContext: q.comparisonContext,
       url: 'https://polradar.fr' + q.href,
       ...(questionAnswerAliases[q.id]
         ? { answerAliases: questionAnswerAliases[q.id] }

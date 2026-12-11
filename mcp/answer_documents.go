@@ -500,7 +500,7 @@ func (c *snapshot) comparisonSelection(question string) ([]candidate, *int, stri
 	names := map[string]bool{}
 	for _, entry := range parts {
 		name := strings.TrimPrefix(normalize(entry), "et ")
-		for _, prefix := range []string{"les propositions de ", "les positions de ", "les mesures de "} {
+		for _, prefix := range []string{"les objectifs de ", "les engagements de ", "les propositions de ", "les positions de ", "les mesures de "} {
 			name = strings.TrimPrefix(name, prefix)
 		}
 		if name == "" {
@@ -547,6 +547,11 @@ func (c *snapshot) answerComparison(result *documentaryAnswer, topic string, peo
 		requested != nil && *requested > answerComparisonLimit || len(answerTerms(topic)) == 0 {
 		result.describe("ambigu", "comparaison_a_preciser", "Indiquez un sujet et les deux à six candidatures à comparer.")
 		return nil
+	}
+	if housingSupplyScope(topic, people) && (requested == nil || *requested == len(people)) {
+		if handled, err := c.answerHousingScope(result, people); handled || err != nil {
+			return err
+		}
 	}
 	d, err := c.dossiers()
 	if err != nil {

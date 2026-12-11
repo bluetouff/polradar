@@ -102,6 +102,7 @@ export function measureCard(
   compact = false,
   level: 'h3' | 'h4' = 'h3',
   version?: Corpus['versions'][number],
+  scopeNote?: string,
 ) {
   const candidate = data.candidates.find(
       (row) => row.id === measure.candidate,
@@ -204,6 +205,7 @@ export function measureCard(
     source.replaceWith(citations);
   }
   if (quantities.childElementCount) content.append(quantities);
+  if (scopeNote) content.append(el('p', scopeNote));
   content.append(links);
   article.append(symbol, content);
   return article;

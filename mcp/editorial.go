@@ -169,7 +169,11 @@ func (c *snapshot) compare(a compareArgs) (any, bool, error) {
 		rows = append(rows, row)
 	}
 	result := page(rows, a.Offset, 3)
-	result["question"] = questionSummary(q)
+	summary := questionSummary(q)
+	if context := q.str("comparisonContext"); context != "" {
+		summary["perimetre"] = context
+	}
+	result["question"] = summary
 	return result, a.Offset >= len(rows), nil
 }
 

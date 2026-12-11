@@ -21,6 +21,18 @@ export const comparisonReadings = questionThemes
           ...(question.id === retirementQuestion
             ? { indicators: documentaryRepers }
             : {}),
+          ...(question.id === 'logement-offre-bati'
+            ? {
+                scopeNotes: Object.fromEntries(
+                  question.entries
+                    .filter(({ productionTarget }) => productionTarget)
+                    .map(({ version, relation }) => [
+                      version.id,
+                      relation.justification,
+                    ]),
+                ),
+              }
+            : {}),
           candidates: question.candidateIds.length,
           coverage: question.coverage,
           alerts: question.alerts,

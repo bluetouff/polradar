@@ -47,6 +47,7 @@ interface QuestionReading {
     locator: string;
     checked: string;
   }[];
+  scopeNotes?: Record<string, string>;
   context?: string;
   positions?: { label: string; versions: string[] }[];
   related?: { label: string; href: string };
@@ -605,7 +606,14 @@ function start() {
         available++;
         for (const measure of items)
           body.append(
-            measureCard(measure, data, true, 'h4', vByMeasure.get(measure.id)),
+            measureCard(
+              measure,
+              data,
+              true,
+              'h4',
+              vByMeasure.get(measure.id),
+              reading?.scopeNotes?.[vByMeasure.get(measure.id)?.id ?? ''],
+            ),
           );
       } else {
         const reviews =
