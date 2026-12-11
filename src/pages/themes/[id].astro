@@ -8,7 +8,8 @@ import FollowButton from '../../components/FollowButton.astro';
 import Icon from '../../components/Icon.astro';
 import { themes, measures } from '../../lib/data';
 import PagedResults from '../../components/PagedResults.astro';
-import { pageRange } from '../../lib/pagination';
+import { englishTopics } from '../../lib/english';
+import { pagePath, pageRange } from '../../lib/pagination';
 import { retirementPath } from '../../lib/retirement-comparison.mjs';
 import { questions } from '../../lib/questions';
 interface Props {
@@ -26,6 +27,7 @@ const records = measures.filter(
   (e) => e.theme === theme.id && e.scope !== 'archive',
 );
 const range = pageRange(records.length, page);
+const englishTopic = englishTopics.find(({ id }) => id === theme.id);
 const retirementOverview = theme.id === 'retraites' && page === 1;
 const selectedQuestions: Record<string, string[]> = {
   europe: ['aide-ukraine', 'france-otan', 'europe-participation-union'],
@@ -75,6 +77,9 @@ const everydayTool = everydayTools[theme.id];
 ---
 
 <Base
+  alternatePath={
+    englishTopic && pagePath('/en/topics/' + englishTopic.slug + '/', page)
+  }
   title={
     retirementOverview
       ? 'Retraites : les propositions pour la présidentielle 2027'

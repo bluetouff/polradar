@@ -1,0 +1,63 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PagedResults from '../../../components/PagedResults.astro';
+import EnglishDossierCard from '../../../components/EnglishDossierCard.astro';
+import { engagements } from '../../../lib/data';
+import { englishPolicyDossier } from '../../../lib/english-policy-dossiers';
+import { pagePath, pageRange, pagesFor } from '../../../lib/pagination';
+
+const current = engagements.filter(({ scope }) => scope !== 'archive');
+const archives = engagements.filter(({ scope }) => scope === 'archive');
+export function getStaticPaths() {
+  const count = engagements.filter(({ scope }) => scope !== 'archive').length;
+  return pagesFor(count).map((page) => ({
+    params: { page: page === 1 ? undefined : 'page/' + page },
+    props: { page },
+  }));
+}
+const { page } = Astro.props;
+const range = pageRange(current.length, page);
+const visible = current.slice(range.start, range.end).map(englishPolicyDossier);
+---
+
+<Base
+  language="en"
+  alternatePath={pagePath('/engagements/', page)}
+  title={'Candidate commitments' + (page > 1 ? ' · page ' + page : '')}
+  description="Read groups of documented campaign proposals and party positions, and browse the 2022 archive separately."
+>
+  <header class="page-title feature-title">
+    <div>
+      <h1>Candidate commitments</h1>
+      <p>
+        Campaign proposals, party platforms and documented positions. The 2022
+        dossiers are listed separately.
+      </p>
+    </div>
+    <a class="button" href="/en/search/">
+      Search proposals and sources
+    </a>
+  </header>
+  <PagedResults
+    total={current.length}
+    {page}
+    base="/en/policy-dossiers/"
+    language="en"
+  >
+    <div class="engagement-grid three">
+      {visible.map((item) => (
+        <EnglishDossierCard {item} />
+      ))}
+    </div>
+  </PagedResults>
+  {page === 1 && (
+    <details class="archive-folder section-space">
+      <summary>Browse {archives.length} archived 2022 dossiers</summary>
+      <div class="engagement-grid three">
+        {archives.map((row) => (
+          <EnglishDossierCard item={englishPolicyDossier(row)} archived />
+        ))}
+      </div>
+    </details>
+  )}
+</Base>

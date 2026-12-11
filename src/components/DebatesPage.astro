@@ -1,0 +1,365 @@
+---
+import Base from '../layouts/Base.astro';
+import { campaignReplaySources, debateEvidence } from '../lib/debate-evidence';
+import {
+  formatDate,
+  measures,
+  sourceById,
+  themeById,
+  themes,
+} from '../lib/data';
+import {
+  englishDate,
+  englishPolicy,
+  englishPolicyDetail,
+  englishPolicyPath,
+  englishTopics,
+} from '../lib/english';
+
+interface Props {
+  language?: 'fr' | 'en';
+}
+const { language = 'fr' } = Astro.props;
+const english = language === 'en';
+const t = (fr: string, en: string) => (english ? en : fr);
+const heading = t(
+  'Débats, entretiens et meetings',
+  'Debates, interviews and rallies',
+);
+const date = english ? englishDate : formatDate;
+const topicsById = new Map(englishTopics.map((topic) => [topic.id, topic]));
+const measuresByVersion = new Map(
+  measures.map((measure) => [`${measure.id}-v${measure.revision}`, measure]),
+);
+const eventTitles: Record<string, string> = {
+  'bfmtv-ia-2026-12-04': 'BFMTV presidential debate on AI',
+  'lci-restos-2026-11-16': 'LCI debate with Les Restos du Cœur',
+  'lepen-reims-2026-11-25':
+    'Marine Le Pen takes questions from business owners in Reims',
+  'philippe-bfmtv-2026-08-30': 'Édouard Philippe interview on BFMTV',
+  'roussel-meeting-avion': 'Fabien Roussel holds a rally in Avion',
+  'melenchon-meeting-havre-5-decembre':
+    'Jean-Luc Mélenchon holds a rally in Le Havre',
+  'glucksmann-meeting-villette-20261206':
+    'Raphaël Glucksmann launches his campaign at La Villette',
+  'polony-grand-oral-20261206':
+    'Natacha Polony takes questions from BFMTV and Le Figaro',
+  'durif-legend-20261206':
+    'Sylvain Durif outlines parts of his programme on LEGEND',
+  'bfm-business-fnaim-20261208':
+    'Candidates and their representatives debate housing at the FNAIM congress',
+  'glucksmann-franceinfo-20261208':
+    'Raphaël Glucksmann answers questions from the public on franceinfo',
+  'lepen-frais-bancaires-20261208':
+    'Marine Le Pen sets out her proposals on bank fees and accounts',
+};
+function presentation(row: (typeof debateEvidence)[number]) {
+  const topic = topicsById.get(row.theme);
+  const measure = measuresByVersion.get(row.version);
+  const policy = english && measure ? englishPolicy(measure) : undefined;
+  const index =
+    measure?.sourceRefs.findIndex(
+      (ref) =>
+        ref.sourceId === row.source.id && ref.locator === row.source.passage,
+    ) ?? -1;
+  const locator =
+    english && measure && index >= 0
+      ? englishPolicyDetail(measure)?.locators[index]
+      : undefined;
+  return {
+    title: policy?.title ?? row.title,
+    summary: policy?.summary ?? row.description,
+    language: policy?.lang,
+    href:
+      policy?.lang === 'en' && topic
+        ? (policy.detailHref ??
+          englishPolicyPath(row.candidate, topic.slug) + '#' + row.version)
+        : row.url,
+    topic:
+      english && topic
+        ? { href: '/en/issues/' + topic.slug + '/', label: topic.label }
+        : {
+            href: '/themes/' + row.theme + '/',
+            label: themeById(row.theme).label,
+          },
+    locator,
+  };
+}
+const authors = [...new Set(debateEvidence.map((row) => row.author))].sort(
+  (a, b) => a.localeCompare(b, language),
+);
+const topics = themes.filter(({ id }) =>
+  debateEvidence.some((row) => row.theme === id),
+);
+const evidenceGroups = Map.groupBy(
+  debateEvidence,
+  (row) => row.event?.id ?? row.source.id,
+);
+---
+
+<Base
+  title={t(
+    'Débats, entretiens et meetings de la présidentielle 2027',
+    'Debates, interviews and rallies in the 2027 French election',
+  )}
+  language={language}
+  section="/breves/"
+  description={t(
+    'Retrouvez les propositions relevées dans les prises de parole de campagne avec leur auteur, leur date et le passage original.',
+    'Find proposals made on the campaign trail, along with who made them, when they were made and the relevant passage in the original source.',
+  )}
+>
+  <nav class="breadcrumbs" aria-label={t('Fil d’Ariane', 'Breadcrumb')}>
+    <a href={t('/breves/', '/en/briefs/')}>
+      {t('La campagne', 'Campaign briefs')}
+    </a>
+  </nav>
+  <header class="page-title">
+    <h1>{heading}</h1>
+    <p>
+      {t(
+        'Les prises de parole documentées dans le corpus, avec la date, l’auteur et le passage à retrouver dans la source.',
+        'Read what candidates said on the campaign trail, organised by speaker, date and source.',
+      )}
+    </p>
+  </header>
+  <form id="debate-filter" class="debate-filter" role="search" hidden>
+    <label>
+      {t('Mot-clé', 'Keyword')}{' '}
+      <input
+        name="words"
+        type="search"
+        placeholder={t('Ex. retraites', 'E.g. pension reform')}
+        maxlength="120"
+        autocomplete="off"
+      />
+    </label>
+    <label>
+      {t('Auteur', 'Speaker')}{' '}
+      <select name="author">
+        <option value="">{t('Tous', 'All speakers')}</option>
+        {authors.map((author) => (
+          <option>{author}</option>
+        ))}
+      </select>
+    </label>
+    <label>
+      {t('Thème', 'Topic')}{' '}
+      <select name="theme">
+        <option value="">{t('Tous', 'All topics')}</option>
+        {topics.map(({ id, label }) => (
+          <option value={id}>
+            {english ? (topicsById.get(id)?.label ?? label) : label}
+          </option>
+        ))}
+      </select>
+    </label>
+    <button class="button small" type="reset">
+      {t('Effacer les filtres', 'Clear filters')}
+    </button>
+  </form>
+  <div class="debate-register">
+    <div class="debate-count">
+      <p id="debate-count" role="status">
+        {debateEvidence.length} {t('passages reliés', 'sourced passages')}
+      </p>
+      <a href="/api/debats.json" download="polradar-debats.json">
+        {t('Exporter en JSON', 'Download original records (JSON)')}
+      </a>
+    </div>
+    {[...evidenceGroups.values()].map((rows) => {
+      const first = rows[0];
+      const document = sourceById(first.source.id);
+      const replay = first.event && campaignReplaySources.get(first.event.id);
+      const eventTitle =
+        english && first.event && Object.hasOwn(eventTitles, first.event.id)
+          ? eventTitles[first.event.id]
+          : undefined;
+      return (
+        <section class="debate-group" id={first.event?.id} data-debate-group>
+          <header>
+            <h2 lang={english && !eventTitle ? 'fr' : undefined}>
+              {eventTitle ?? first.event?.title ?? document.title}
+            </h2>
+            {first.date && (
+              <p>
+                {first.dateType === 'intervention'
+                  ? t('Intervention du', 'Appearance on')
+                  : t('Publication du', 'Published on')}{' '}
+                <time datetime={first.date}>{date(first.date)}</time>
+              </p>
+            )}
+            {replay && (
+              <p>
+                <a href={replay.url} rel="noreferrer">
+                  {t('Regarder le replay intégral', 'Watch the full replay')} ↗
+                </a>
+              </p>
+            )}
+          </header>
+          <ul>
+            {rows.map((row) => {
+              const record = presentation(row);
+              return (
+                <li
+                  class="debate-row"
+                  data-author={row.author}
+                  data-theme={row.theme}
+                >
+                  <p class="muted">
+                    {row.author} ·{' '}
+                    <a href={record.topic.href}>{record.topic.label}</a> ·{' '}
+                    {row.nature === 'campagne'
+                      ? t('Proposition de campagne', 'Campaign proposal')
+                      : t('Orientation', 'Stated position')}
+                  </p>
+                  <h3 lang={record.language}>
+                    <a href={record.href}>{record.title}</a>
+                  </h3>
+                  <p lang={record.language}>{record.summary}</p>
+                  <p>
+                    <a href={row.source.url} rel="noreferrer">
+                      {t(
+                        'Ouvrir le passage dans la source',
+                        'Open the original passage',
+                      )}{' '}
+                      ↗
+                    </a>{' '}
+                    {(!english || record.locator) && (
+                      <> · {record.locator ?? row.source.passage}</>
+                    )}
+                  </p>
+                  {english && !record.locator && (
+                    <details>
+                      <summary>Source reference in French</summary>
+                      <p lang="fr">{row.source.passage}</p>
+                    </details>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      );
+    })}
+  </div>
+  <p>
+    <a href={t('/economie/declarations/', '/en/economy/claims/')}>
+      {t(
+        'Vérifications de déclarations chiffrées',
+        'Checks on numerical claims',
+      )}{' '}
+      ↗
+    </a>
+  </p>
+</Base>
+<script>
+  import { normalize } from '../lib/features.mjs';
+  const form = document.querySelector<HTMLFormElement>('#debate-filter')!;
+  const english = document.documentElement.lang === 'en';
+  const count = document.querySelector('#debate-count')!;
+  const groups = [
+    ...document.querySelectorAll<HTMLElement>('[data-debate-group]'),
+  ].map((group) => ({
+    group,
+    rows: [...group.querySelectorAll<HTMLElement>('.debate-row')].map(
+      (row) => ({
+        row,
+        text: normalize(row.textContent),
+      }),
+    ),
+  }));
+  function filter() {
+    const data = new FormData(form);
+    const terms = normalize(data.get('words')).split(' ').filter(Boolean);
+    let passages = 0;
+    for (const { group, rows } of groups) {
+      let matched = 0;
+      for (const { row, text } of rows) {
+        row.hidden = Boolean(
+          (data.get('author') && data.get('author') !== row.dataset.author) ||
+          (data.get('theme') && data.get('theme') !== row.dataset.theme) ||
+          !terms.every((word) => text.includes(word)),
+        );
+        if (!row.hidden) matched++;
+      }
+      group.hidden = !matched;
+      passages += matched;
+    }
+    count.textContent = english
+      ? `${passages} sourced ${passages === 1 ? 'passage' : 'passages'}`
+      : `${passages} passage${passages > 1 ? 's reliés' : ' relié'}`;
+  }
+  form.addEventListener('input', filter);
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    filter();
+  });
+  form.addEventListener('reset', () => setTimeout(filter, 0));
+  form.hidden = false;
+</script>
+<style>
+  .debate-filter,
+  .debate-count {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.65rem 1rem;
+  }
+  .debate-filter {
+    padding: 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 0.65rem;
+    background: var(--sheet);
+  }
+  .debate-filter label {
+    display: grid;
+    flex: 1 1 12rem;
+    min-inline-size: 0;
+    gap: 0.35rem;
+  }
+  .debate-filter :is(input, select, button) {
+    min-block-size: 44px;
+    inline-size: 100%;
+  }
+  .debate-filter button {
+    inline-size: auto;
+  }
+  .debate-count {
+    align-items: center;
+    justify-content: space-between;
+  }
+  .debate-group {
+    margin-block: 1.15rem;
+    border: 1px solid var(--line);
+    border-radius: 0.68rem;
+    background: var(--sheet);
+    overflow-wrap: anywhere;
+  }
+  .debate-group header {
+    padding: 0.85rem 1rem;
+    background: linear-gradient(130deg, #dfece9, #f4f7f6);
+    border-radius: 0.68rem 0.68rem 0 0;
+  }
+  .debate-group header > * {
+    margin: 0;
+  }
+  .debate-group header p {
+    margin-block-start: 0.35rem;
+  }
+  .debate-group ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .debate-row {
+    padding: 0.9rem 1rem;
+    border-block-start: 1px solid var(--line);
+  }
+  .debate-row :is(h3, p) {
+    margin-block: 0.25rem;
+  }
+  .debate-row .muted {
+    font-size: 0.87rem;
+  }
+</style>

@@ -2,14 +2,27 @@
 import CandidatePortrait from './CandidatePortrait.astro';
 import Icon from './Icon.astro';
 import type { Candidate } from '../lib/data';
+import { englishAffiliation } from '../lib/english';
 interface Props {
   candidate: Candidate;
   theme: { id: string; label: string };
   title: string;
   id: string;
   pageTitle?: boolean;
+  language?: 'fr' | 'en';
 }
-const { candidate, theme, title, id, pageTitle = false } = Astro.props;
+const {
+  candidate,
+  theme,
+  title,
+  id,
+  pageTitle = false,
+  language = 'fr',
+} = Astro.props;
+const english = language === 'en';
+const affiliation = english
+  ? englishAffiliation(candidate)
+  : { name: candidate.party };
 const Heading = pageTitle ? 'h1' : 'h2';
 ---
 
@@ -22,13 +35,16 @@ const Heading = pageTitle ? 'h1' : 'h2';
     <Heading id={id}>{title}</Heading>
     <slot />
   </div>
-  <a class="record-author" href={`/candidats/${candidate.id}/`}>
+  <a
+    class="record-author"
+    href={`${english ? '/en/candidates' : '/candidats'}/${candidate.id}/`}
+  >
     <span class="record-portrait">
-      <CandidatePortrait candidate={candidate} compact />
+      <CandidatePortrait candidate={candidate} compact language={language} />
     </span>
     <span>
       <strong>{candidate.name}</strong>
-      <small>{candidate.party}</small>
+      <small lang={affiliation.lang}>{affiliation.name}</small>
     </span>
     <Icon name="arrow" />
   </a>

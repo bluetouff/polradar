@@ -15,6 +15,7 @@ const cursorPattern = /^[a-zA-Z0-9_-]{48}$/;
 
 if (form && result && notice && cancel && input && modeField) {
   form.hidden = false;
+  const ask = form.dataset.ask === 'true';
   let active: AbortController | undefined;
 
   function stop() {
@@ -53,7 +54,7 @@ if (form && result && notice && cancel && input && modeField) {
       history.replaceState(
         null,
         '',
-        englishQuestionPath(selection.question, currentSelection),
+        englishQuestionPath(selection.question, { ...currentSelection, ask }),
       );
       void search(currentSelection);
     };
@@ -122,6 +123,7 @@ if (form && result && notice && cancel && input && modeField) {
       pin.addEventListener('click', async () => {
         const path = englishQuestionPath(selection.question, {
           ...selection,
+          ask,
           revision: view.revision,
         });
         const link = new URL(path, location.origin).href;
@@ -174,7 +176,7 @@ if (form && result && notice && cancel && input && modeField) {
       return;
     }
     const revision = fragment.get('revision') ?? '';
-    const searchMode = fragment.get('mode') === 'recherche';
+    const searchMode = !ask && fragment.get('mode') === 'recherche';
     input!.value = question;
     modeField!.value = searchMode ? 'recherche' : 'answer';
     void search(
@@ -197,7 +199,7 @@ if (form && result && notice && cancel && input && modeField) {
       return;
     }
     const selection = { question, search: modeField.value === 'recherche' };
-    const path = englishQuestionPath(question, selection);
+    const path = englishQuestionPath(question, { ...selection, ask });
     if (path !== location.pathname + location.hash)
       history.pushState(null, '', path);
     void search(selection);

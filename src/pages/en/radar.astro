@@ -100,11 +100,8 @@ const paths = [
                   </p>
                   <EnglishPollTable poll={poll} />
                   <EnglishPollSources poll={poll} />
-                  <a
-                    href={'/radar/enquetes/' + poll.surveyId + '/#' + poll.id}
-                    hreflang="fr"
-                  >
-                    All scenarios for this survey (French)
+                  <a href={'/en/polls/' + poll.surveyId + '/'}>
+                    All scenarios for this survey
                   </a>
                 </div>
               </details>
@@ -160,8 +157,8 @@ const paths = [
       <a class="en-action" href="/radar/#methode" hreflang="fr">
         Full method (French)
       </a>
-      <a class="en-action" href="/radar/enquetes/" hreflang="fr">
-        Survey archive (French)
+      <a class="en-action" href="/en/polls/">
+        Survey archive
       </a>
       <a class="en-action" href="/en/studio/">
         Export a polling chart

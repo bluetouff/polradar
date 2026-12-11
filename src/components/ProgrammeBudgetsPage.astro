@@ -154,13 +154,8 @@ const count = programmeBudgets.profiles.reduce(
         {date(programmeBudgets.checked)}.
       </p>
     </div>
-    <a
-      class="button"
-      href="/financements/"
-      hreflang={english ? 'fr' : undefined}
-    >
-      <Icon name="exchange" />{' '}
-      {t('Carte des financements', 'Funding diagrams (French)')}
+    <a class="button" href={t('/financements/', '/en/funding/')}>
+      <Icon name="exchange" /> {t('Carte des financements', 'Funding diagrams')}
     </a>
   </header>
   <VisualFilters

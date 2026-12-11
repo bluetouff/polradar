@@ -4,7 +4,7 @@ import EngagementCard from '../../components/EngagementCard.astro';
 import Filter from '../../components/Filter.astro';
 import { engagements } from '../../lib/data';
 import PagedResults from '../../components/PagedResults.astro';
-import { pageRange } from '../../lib/pagination';
+import { pagePath, pageRange } from '../../lib/pagination';
 interface Props {
   page?: number;
 }
@@ -15,6 +15,7 @@ const archives = engagements.filter((item) => item.scope === 'archive');
 ---
 
 <Base
+  alternatePath={pagePath('/en/policy-dossiers/', page)}
   title={
     page === 1
       ? 'Engagements des candidats'

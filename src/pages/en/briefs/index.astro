@@ -46,6 +46,15 @@ const items = (await campaignBriefs()).flatMap(({ article, event }) => {
       <a href="/en/election-calendar/">
         <Icon name="clock" /> Election calendar
       </a>
+      <a href="/en/campaign-agenda/">
+        <Icon name="map-pin" /> Campaign agenda
+      </a>
+      <a href="/en/campaign/">
+        <Icon name="historique" /> Campaign timeline
+      </a>
+      <a href="/en/debates/">
+        <Icon name="microphone" /> Debates and interviews
+      </a>
     </div>
   </header>
   <BriefCards items={items} language="en" list />

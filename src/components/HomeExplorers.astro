@@ -2,8 +2,6 @@
 import Icon from './Icon.astro';
 import { airtime, programmeBudgets, agenda } from '../lib/visual-data';
 import { patrimoine } from '../lib/patrimoine.mjs';
-import accounts from '../data/comptes-presidentielle-2022.json';
-import communes from '../data/communes-2022.json';
 import { airtimeLabels } from '../lib/airtime-view.mjs';
 import '../styles/visuals.css';
 const { language = 'fr' } = Astro.props as { language?: 'fr' | 'en' };
@@ -22,11 +20,14 @@ const records = [
     airtimeLabels.en.outlets(airtime.months[0].services.length) + ' · ' + month,
   ],
   [
-    '/en/campaign-finance/',
+    '/en/programme-budgets/',
     'euro',
-    'Campaign finance',
-    'Election expenditure, reimbursement and publication dates.',
-    accounts.length + ' final accounts for 2022',
+    'Programme budgets',
+    'Published estimates, timeframes and funding sources.',
+    programmeBudgets.profiles.length +
+      ' candidates, ' +
+      programmeBudgets.profiles.flatMap((p) => p.entries).length +
+      ' figures with sources',
   ],
   [
     '/en/asset-declarations/',
@@ -36,12 +37,14 @@ const records = [
     patrimoine.declarations.length + ' sourced declarations',
   ],
   [
-    '/en/local-indicators/',
+    '/en/campaign-agenda/',
     'map-pin',
-    'Local figures',
-    'Housing, access to GPs, census data and election turnout.',
-    communes.withContext.toLocaleString('en-GB') +
-      ' municipalities with census context',
+    'Campaign events map',
+    'Rallies, public meetings, locations and times.',
+    agenda.events.length +
+      ' events in ' +
+      agenda.cities.length +
+      ' towns and cities',
   ],
 ] as const;
 ---

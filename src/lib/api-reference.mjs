@@ -872,6 +872,7 @@ export const apiRoutes = [
     path: '/',
     key: 'index',
     title: 'Découvrir les ressources',
+    titleEn: 'Discover available resources',
     returns: 'Index',
     params: [],
   },
@@ -880,6 +881,7 @@ export const apiRoutes = [
     key: 'reponse',
     method: 'post',
     title: 'Question documentaire avec preuves et périmètre',
+    titleEn: 'Ask a question and retrieve its evidence and scope',
     returns: 'ReponseDocumentaire',
     params: [],
   },
@@ -887,6 +889,7 @@ export const apiRoutes = [
     path: '/corpus',
     key: 'corpus',
     title: 'Compter les fiches par statut et retrouver les thèmes',
+    titleEn: 'Count records by status and discover topic identifiers',
     returns: 'Corpus',
     params: [],
   },
@@ -894,6 +897,7 @@ export const apiRoutes = [
     path: '/candidats',
     key: 'candidats',
     title: 'Lister les candidatures et leur statut',
+    titleEn: 'List candidacies and their status',
     returns: 'Candidatures',
     params: [
       filter(
@@ -907,6 +911,7 @@ export const apiRoutes = [
     path: '/mesures',
     key: 'mesures',
     title: 'Chercher des propositions',
+    titleEn: 'Find proposals',
     returns: 'Mesures',
     params: [
       filter(
@@ -952,6 +957,7 @@ export const apiRoutes = [
     path: '/mesures/{id}',
     key: 'mesure',
     title: 'Lire une proposition et toutes ses sources',
+    titleEn: 'Read a proposal and its original sources',
     returns: 'Fiche',
     params: [
       {
@@ -975,6 +981,7 @@ export const apiRoutes = [
     path: '/donnees/{collection}',
     key: 'publications',
     title: 'Parcourir un jeu de données, 15 entrées par page',
+    titleEn: 'Browse a dataset, 15 entries per page',
     returns: 'Publications',
     params: [
       collection,
@@ -1042,6 +1049,7 @@ export const apiRoutes = [
     path: '/donnees/{collection}/{id}',
     key: 'publication',
     title: 'Lire un relevé et ses références',
+    titleEn: 'Read a record and its references',
     returns: 'Publication',
     params: [collection, { ...id, schema: { ...id.schema, maxLength: 300 } }],
   },

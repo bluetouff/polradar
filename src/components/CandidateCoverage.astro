@@ -7,9 +7,22 @@ import {
   formatDate,
 } from '../lib/data';
 import { positionLabel } from '../lib/legislative-votes.mjs';
+import { englishDate, englishCandidatePath } from '../lib/english';
+import { englishBallot, englishVoteChoices } from '../lib/english-votes';
+import agendaCopy from '../data/english-agenda.json';
 import { legislativeVotes } from '../lib/votes-data';
 import { agenda } from '../lib/visual-data';
 import { agendaDateLabel } from '../lib/campaign-visuals-view.mjs';
+interface Props {
+  language?: 'en' | 'fr';
+}
+const { language = 'fr' } = Astro.props;
+const english = language === 'en';
+const t = (fr: string, en: string) => (english ? en : fr);
+const date = english ? englishDate : formatDate;
+const translatedAgenda: Record<string, string> = agendaCopy;
+const candidateHref = (id: string) =>
+  english ? englishCandidatePath(id) : '/candidats/' + id + '/';
 const rows = candidates.map((person) => {
   const records = measures.filter(
     (m) => m.candidate === person.id && m.scope !== 'archive',
@@ -18,6 +31,8 @@ const rows = candidates.map((person) => {
     .filter((b) => b.positions.some((p) => p.candidate === person.id))
     .sort((a, b) => b.date.localeCompare(a.date));
   const latest = ballots[0];
+  const selection = latest?.positions.find((p) => p.candidate === person.id);
+  const localVote = english && latest ? englishBallot(latest) : undefined;
   const dates = agenda.events
     .filter((e) => e.candidate === person.id)
     .sort(
@@ -44,12 +59,20 @@ const rows = candidates.map((person) => {
     themes: new Set(records.map((m) => m.theme)).size,
     ballots: ballots.length,
     latest,
-    vote: latest
-      ? positionLabel(
-          latest.positions.find((p) => p.candidate === person.id)!,
-          latest,
-        )
-      : null,
+    vote:
+      selection && latest
+        ? english
+          ? englishVoteChoices[selection.choice]
+          : positionLabel(selection, latest)
+        : null,
+    ballotTitle: localVote?.title ?? latest?.shortTitle,
+    ballotLang: localVote?.language,
+    appointmentTitle:
+      appointment &&
+      english &&
+      Object.hasOwn(translatedAgenda, appointment.title)
+        ? translatedAgenda[appointment.title]
+        : undefined,
     dates: dates.length,
     appointment,
     timeline: events.filter(
@@ -65,65 +88,87 @@ const rows = candidates.map((person) => {
 <section class="sheet-atlas" aria-labelledby="sheets-title">
   <header class="issue-head">
     <div>
-      <p class="atlas-kicker">Couverture de Polradar</p>
-      <h2 id="sheets-title">Les données par candidature</h2>
+      <p class="atlas-kicker">
+        {t('Couverture de Polradar', 'Polradar coverage')}
+      </p>
+      <h2 id="sheets-title">
+        {t('Les données par candidature', 'Records by candidate')}
+      </h2>
     </div>
-    <span>{rows.length} candidats</span>
+    <span>
+      {rows.length} {t('candidats', 'candidates')}
+    </span>
   </header>
   <p>
-    Le nombre indique les éléments recensés dans Polradar. Un tiret signale une
-    donnée encore absente du corpus.
+    {t(
+      'Le nombre indique les éléments recensés dans Polradar. Un tiret signale une donnée encore absente du corpus.',
+      'The figures show records in Polradar. A dash means the corpus has no records of that type for the candidate.',
+    )}
   </p>
   <details>
-    <summary>Consulter les {rows.length} candidats</summary>
+    <summary>
+      {t('Consulter les', 'Browse all')} {rows.length}{' '}
+      {t('candidats', 'candidates')}
+    </summary>
     <div class="sheet-grid">
       {rows.map((r) => (
         <article id={`couverture-${r.person.id}`}>
           <h3>
-            <a href={`/candidats/${r.person.id}/`}>{r.person.name} ↗</a>
+            <a href={candidateHref(r.person.id)}>{r.person.name} ↗</a>
           </h3>
           <div class="theme-meter">
             <meter
               value={r.themes}
               min="0"
               max={themes.length}
-              aria-label={`${r.themes} thèmes sur ${themes.length}`}
+              aria-label={`${r.themes} ${t('thèmes sur', 'topics out of')} ${themes.length}`}
             ></meter>
             <span>
-              {r.themes}/{themes.length} thèmes
+              {r.themes}/{themes.length} {t('thèmes', 'topics')}
             </span>
           </div>
           <dl>
             {[
               {
                 count: r.own,
-                label: 'Propositions personnelles',
-                href: `/candidats/${r.person.id}/#mesures-du-candidat`,
+                label: t('Propositions personnelles', 'Personal proposals'),
+                href: english
+                  ? candidateHref(r.person.id) + '#topics'
+                  : candidateHref(r.person.id) + '#mesures-du-candidat',
               },
               {
                 count: r.party,
-                label: 'Fiches de parti',
-                href: `/candidats/${r.person.id}/#mesures-du-candidat`,
+                label: t('Fiches de parti', 'Party records'),
+                href: english
+                  ? candidateHref(r.person.id) + '#topics'
+                  : candidateHref(r.person.id) + '#mesures-du-candidat',
               },
               {
                 count: r.ballots,
-                label: 'Scrutins nominatifs',
-                href: `/candidats/${r.person.id}/#scrutins`,
+                label: t('Scrutins nominatifs', 'Roll-call votes'),
+                href: english
+                  ? '/en/votes/'
+                  : candidateHref(r.person.id) + '#scrutins',
               },
               {
                 count: r.dates,
-                label: 'Rendez-vous',
-                href: `/candidats/${r.person.id}/#rendez-vous`,
+                label: t('Rendez-vous', 'Campaign events'),
+                href: english
+                  ? '/en/campaign-agenda/#personnalite=' + r.person.id
+                  : candidateHref(r.person.id) + '#rendez-vous',
               },
               {
                 count: r.archives,
-                label: 'Archives de 2022',
-                href: `/candidats/${r.person.id}/#archives-2022`,
+                label: t('Archives de 2022', '2022 archive'),
+                href: english
+                  ? '/en/archive/#' + r.person.id
+                  : candidateHref(r.person.id) + '#archives-2022',
               },
               {
                 count: r.timeline,
-                label: 'Repères de campagne',
-                href: `/campagne/#candidat=${r.person.id}`,
+                label: t('Repères de campagne', 'Campaign timeline'),
+                href:
+                  t('/campagne/', '/en/campaign/') + '#candidat=' + r.person.id,
               },
             ].map(({ count, label, href }) => (
               <div>
@@ -146,13 +191,11 @@ const rows = candidates.map((person) => {
           {r.latest && (
             <p class="sheet-sample">
               <small>
-                Dernier scrutin du dossier ·{' '}
-                <time datetime={r.latest.date}>
-                  {formatDate(r.latest.date)}
-                </time>
+                {t('Dernier scrutin du dossier', 'Latest vote in the dossier')}{' '}
+                · <time datetime={r.latest.date}>{date(r.latest.date)}</time>
               </small>
               <a href={r.latest.source.url}>
-                {r.vote} · {r.latest.shortTitle} ↗
+                {r.vote} · <span lang={r.ballotLang}>{r.ballotTitle}</span> ↗
               </a>
             </p>
           )}
@@ -165,16 +208,24 @@ const rows = candidates.map((person) => {
                     {agendaDateLabel(
                       r.appointment.date,
                       r.appointment.latestPossibleDate,
+                      language,
                     )}
                   </span>
                 ) : (
                   <time datetime={r.appointment.date}>
-                    {formatDate(r.appointment.date)}
+                    {date(r.appointment.date)}
                   </time>
                 )}
               </small>
-              <a href={`/agenda/#${r.appointment.id}`}>
-                {r.appointment.title} ↗
+              <a
+                href={
+                  t('/agenda/', '/en/campaign-agenda/') + '#' + r.appointment.id
+                }
+              >
+                <span lang={english && !r.appointmentTitle ? 'fr' : undefined}>
+                  {r.appointmentTitle ?? r.appointment.title}
+                </span>{' '}
+                ↗
               </a>
             </p>
           )}

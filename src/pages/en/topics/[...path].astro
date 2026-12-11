@@ -1,0 +1,44 @@
+---
+import Base from '../../../layouts/Base.astro';
+import EnglishProposalDirectory from '../../../components/EnglishProposalDirectory.astro';
+import { englishTopicDirectories } from '../../../lib/english-topic-directories';
+import { pagePath, pagesFor } from '../../../lib/pagination';
+
+export function getStaticPaths() {
+  return englishTopicDirectories.flatMap((topic) =>
+    pagesFor(topic.records.length).map((page) => ({
+      params: { path: topic.slug + (page > 1 ? '/page/' + page : '') },
+      props: { topic, page },
+    })),
+  );
+}
+const { topic, page } = Astro.props;
+const base = '/en/topics/' + topic.slug + '/';
+const frenchPath = pagePath('/themes/' + topic.id + '/', page);
+---
+
+<Base
+  language="en"
+  alternatePath={frenchPath}
+  title={topic.label + (page > 1 ? ' · page ' + page : ' · Campaign proposals')}
+  description={topic.note}
+  mainClass="en-shell"
+>
+  <EnglishProposalDirectory
+    title={topic.label}
+    description={topic.note}
+    icon={topic.id}
+    base={base}
+    page={page}
+    records={topic.records}
+  >
+    <a href={'/en/compare/?topic=' + topic.slug}>
+      Compare candidates on this topic
+    </a>
+    {topic.id === 'retraites' && (
+      <a href="/en/compare/retirement-age/">
+        Compare retirement ages under current law and proposed rules
+      </a>
+    )}
+  </EnglishProposalDirectory>
+</Base>

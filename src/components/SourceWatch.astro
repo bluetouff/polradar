@@ -1,0 +1,467 @@
+---
+import PagedResults from './PagedResults.astro';
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import {
+  watch,
+  sources,
+  sourceKinds,
+  formatTimestamp,
+  meta,
+} from '../lib/data';
+import '../styles/watch.css';
+import { reviewStarts, technicalFreshness } from '../lib/source-freshness';
+import { bySource } from '../lib/documents';
+import {
+  englishSourceKinds,
+  sourceWatchCopy,
+} from '../lib/english-source-watch';
+
+interface Props {
+  language?: 'fr' | 'en';
+}
+const { language = 'fr' } = Astro.props;
+const t = (fr: string, en: string) => (language === 'en' ? en : fr);
+const date = (value: string) => formatTimestamp(value, language);
+const title = t('Veille des programmes', 'Programme source checks');
+
+const labels: Record<string, string> = {
+  accessible: t('Accessible', 'Accessible'),
+  modifie: t('Contenu à examiner', 'Awaiting review'),
+  indisponible: t('Indisponible', 'Unavailable'),
+  bloque: t('Accès non exploitable', 'Access failed'),
+};
+const formats: Record<string, string> = {
+  web: 'Web',
+  pdf: 'PDF',
+  video: t('Vidéo', 'Video'),
+  autre: t('Autre', 'Other'),
+};
+const baselines = new Map(watch.map((row) => [row.sourceId, row]));
+const sourceMap = new Map(sources.map((s) => [s.id, s]));
+const rows = [...technicalFreshness.values()].flatMap((row) => {
+  const source = sourceMap.get(row.sourceId);
+  if (!source) return [];
+  const previous = baselines.get(row.sourceId);
+  const detailed = previous?.checkedAt === row.checkedAt ? previous : null;
+  const path = new URL(source.url).pathname;
+  const format =
+    source.watchFormat === 'youtube-oembed'
+      ? 'video'
+      : /\.pdf$/i.test(path) || previous?.contentType.includes('pdf')
+        ? 'pdf'
+        : previous?.contentType.includes('html')
+          ? 'web'
+          : 'autre';
+  return [
+    {
+      ...row,
+      source,
+      format,
+      host: new URL(source.url).hostname.replace(/^www\./, ''),
+      message: detailed?.message && sourceWatchCopy(detailed.message, language),
+      httpStatus: detailed?.httpStatus,
+      reportedSince: reviewStarts.get(row.sourceId),
+      linked: bySource.get(row.sourceId)?.measureCount ?? 0,
+      reviewNote:
+        previous?.reviewNote && sourceWatchCopy(previous.reviewNote, language),
+      reviewedAt: previous?.reviewedAt,
+    },
+  ];
+});
+const states = [
+  {
+    id: 'accessible',
+    label: t('Accessibles', 'Accessible'),
+    icon: 'check',
+    count: rows.filter((row) => row.status === 'accessible').length,
+  },
+  {
+    id: 'modifie',
+    label: t('À examiner', 'Awaiting review'),
+    icon: 'historique',
+    count: rows.filter((row) => row.status === 'modifie').length,
+  },
+  {
+    id: 'indisponible',
+    label: t('Accès non exploitables', 'Unavailable or blocked'),
+    icon: 'warning',
+    count: rows.filter(
+      (row) => row.status === 'indisponible' || row.status === 'bloque',
+    ).length,
+  },
+];
+const formatCounts = Object.entries(formats)
+  .map(([id, label]) => ({
+    id,
+    label,
+    count: rows.filter((row) => row.format === id).length,
+  }))
+  .filter((format) => format.count > 0);
+const checked = rows
+  .map((row) => row.checkedAt)
+  .sort()
+  .at(-1);
+let stateOffset = 0;
+---
+
+<Base {title} {language} section="/veille/">
+  <header class="page-title feature-title">
+    <span class="feature-emblem">
+      <Icon name="veille" />
+    </span>
+    <div>
+      <h1>{title}</h1>
+      <p>
+        {t(
+          'Accessibilité des sources et changements à examiner.',
+          'Which sources are available and which changes still need review.',
+        )}
+      </p>
+    </div>
+    <a
+      class="button"
+      href={`${meta.repository}/actions/workflows/watch.yml`}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <Icon name="clock" /> {t('Dernières exécutions', 'Latest checks')} ↗
+    </a>
+  </header>
+
+  <p class="evidence-related">
+    <a class="inline-action" href={t('/mises-a-jour/', '/en/updates/')}>
+      {t(
+        'Derniers contrôles automatiques et incidents',
+        'Recent automated checks and incidents',
+      )}{' '}
+      ↗
+    </a>
+  </p>
+  <div class="watch-dashboard">
+    <section class="watch-health" aria-labelledby="watch-health-title">
+      <div class="watch-health-heading">
+        <span>{t('Relevé intégré', 'Checks in this edition')}</span>
+        <Icon name="veille" />
+      </div>
+      <h2 id="watch-health-title">
+        <strong>{rows.length}</strong>
+        <span>{t('sources contrôlées', 'sources checked')}</span>
+      </h2>
+      {checked && (
+        <p class="watch-checked">
+          {t('Dernier contrôle intégré :', 'Latest check in this edition')}{' '}
+          <time datetime={checked}>{date(checked)} (Paris)</time>
+        </p>
+      )}
+      <svg
+        class="watch-state-bar"
+        viewBox="0 0 100 8"
+        preserveAspectRatio="none"
+        role="img"
+        aria-label={states
+          .map((state) => `${state.label} : ${state.count}`)
+          .join(' ; ')}
+      >
+        {states.map((state) => {
+          const start = stateOffset;
+          const width = rows.length ? (state.count / rows.length) * 100 : 0;
+          stateOffset += width;
+          return (
+            <rect
+              class={`watch-bar-${state.id}`}
+              x={start}
+              width={width}
+              height="8"
+            />
+          );
+        })}
+      </svg>
+      <div class="watch-state-totals">
+        {states.map((state) => (
+          <div class={`watch-total-${state.id}`}>
+            <Icon name={state.icon} />
+            <strong>{state.count}</strong>
+            <span>{state.label}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+    <section class="watch-source-map" aria-labelledby="watch-map-title">
+      <div class="watch-map-heading">
+        <h2 id="watch-map-title">{t('Accès aux fiches', 'Find a source')}</h2>
+        <span id="watch-map-count">{rows.length} sources</span>
+      </div>
+      <p>
+        {t(
+          'Chaque case ouvre la fiche de sa source.',
+          'Each square opens a source record.',
+        )}
+      </p>
+      <div class="watch-matrix">
+        {rows.map((row, index) => (
+          <a
+            href={`#watch-${row.sourceId}`}
+            class={`watch-cell watch-cell-${row.status}`}
+            data-watch-cell={row.sourceId}
+            title={`${row.source.title} · ${labels[row.status]}`}
+            aria-label={`${row.source.title} : ${labels[row.status]}`}
+          >
+            {String(index + 1).padStart(2, '0')}
+          </a>
+        ))}
+      </div>
+      <div class="watch-format-totals">
+        {formatCounts.map((format) => (
+          <span>
+            <b>{format.count}</b> {format.label}
+          </span>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <div class="watch-register-heading">
+    <h2>{t('Sources du relevé', 'Checked sources')}</h2>
+    <span>
+      {t(
+        'Dernier état connu par source.',
+        'Latest known status for each source.',
+      )}
+    </span>
+  </div>
+  <p>
+    {t(
+      'Un contenu à examiner peut être accessible. Le signalement indique un écart avec le contenu de référence. L’éditeur de Polradar détermine en relisant les passages concernés si une fiche doit être révisée.',
+      'A source awaiting review may still be accessible. The check has detected a difference from the reference copy. Polradar reviews the affected passages before deciding whether to update the record.',
+    )}
+  </p>
+  <form id="watch-filters" class="watch-filters" hidden>
+    <label>
+      {t('Rechercher', 'Search')}
+      <input
+        id="watch-search"
+        type="search"
+        maxlength="200"
+        placeholder={t('Une source, un domaine…', 'A source or domain…')}
+        autocomplete="off"
+      />
+    </label>
+    <label>
+      {t('État', 'Status')}
+      <select id="watch-state">
+        <option value="">{t('Tous les états', 'All statuses')}</option>
+        {Object.entries(labels).map(([id, label]) => (
+          <option value={id}>{label}</option>
+        ))}
+      </select>
+    </label>
+    <label>
+      Format
+      <select id="watch-format">
+        <option value="">{t('Tous les formats', 'All formats')}</option>
+        {formatCounts.map((format) => (
+          <option value={format.id}>{format.label}</option>
+        ))}
+      </select>
+    </label>
+    <button type="reset" class="button">
+      {t('Réinitialiser', 'Reset')}
+    </button>
+  </form>
+  <p
+    class="results-meta"
+    id="watch-filter-status"
+    role="status"
+    aria-live="polite"
+  >
+    {rows.length} sources
+  </p>
+  <PagedResults total={rows.length} {language}>
+    <div class="watch-source-grid">
+      {rows.map((row, index) => (
+        <article
+          class={`watch-card watch-card-${row.status}`}
+          id={`watch-${row.sourceId}`}
+          data-watch-source={row.sourceId}
+          data-watch-status={row.status}
+          data-watch-format={row.format}
+          data-watch-search={`${row.source.title} ${row.host}`}
+        >
+          <div class="watch-card-heading">
+            <span class="watch-document-icon">
+              <Icon name={row.format === 'video' ? 'veille' : 'source'} />
+            </span>
+            <span class="watch-document-format">
+              {formats[row.format]}
+              <small>
+                {
+                  (language === 'en' ? englishSourceKinds : sourceKinds)[
+                    row.source.kind
+                  ]
+                }
+              </small>
+            </span>
+            <span class="watch-source-number">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+          </div>
+          <h3>
+            <a
+              href={row.source.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              lang="fr"
+            >
+              {row.source.title}
+              <Icon name="external" />
+            </a>
+          </h3>
+          <p class="watch-source-host">{row.host}</p>
+          <div class="watch-card-footer">
+            <span class={`watch-card-status status-${row.status}`}>
+              <Icon
+                name={
+                  row.status === 'accessible'
+                    ? 'check'
+                    : row.status === 'modifie'
+                      ? 'historique'
+                      : 'warning'
+                }
+              />
+              {labels[row.status]}
+            </span>
+            <p class="watch-card-time">
+              <Icon name="clock" />
+              {t('Dernière tentative', 'Last checked')}{' '}
+              <time datetime={row.checkedAt}>
+                {date(row.checkedAt)} (Paris)
+              </time>
+            </p>
+            <details class="watch-card-details">
+              <summary>{t('Détail du contrôle', 'Check details')}</summary>
+              <p>
+                {row.lastSuccessAt
+                  ? t('Dernier accès réussi le ', 'Last successful check ') +
+                    date(row.lastSuccessAt) +
+                    ' (Paris).'
+                  : t(
+                      'Aucun accès réussi daté dans les relevés disponibles.',
+                      'The available checks give no date for a successful visit.',
+                    )}
+              </p>
+              {row.status === 'modifie' && row.reportedSince && (
+                <p>
+                  {t(
+                    'Premier écart dans les relevés conservés depuis le dernier contrôle sans changement :',
+                    'First change recorded since the last matching check',
+                  )}{' '}
+                  <time datetime={row.reportedSince}>
+                    {date(row.reportedSince)} (Paris)
+                  </time>
+                  {'.'}
+                </p>
+              )}
+              {row.status !== 'accessible' && row.linked > 0 && (
+                <p>
+                  <a
+                    href={
+                      language === 'en'
+                        ? '/en/coverage/'
+                        : '/documents/couverture/#document=' + row.sourceId
+                    }
+                  >
+                    {row.linked}{' '}
+                    {row.linked === 1
+                      ? t('fiche cite ce document', 'record cites this source')
+                      : t(
+                          'fiches citent ce document',
+                          'records cite this source',
+                        )}
+                  </a>
+                  .
+                </p>
+              )}
+              {row.message && <p lang={row.message.lang}>{row.message.text}</p>}
+              {row.httpStatus != null && (
+                <p>
+                  {t('Réponse HTTP :', 'HTTP response')} {row.httpStatus}.
+                </p>
+              )}
+              {!row.reviewedAt && row.reviewNote && (
+                <p lang={row.reviewNote.lang}>{row.reviewNote.text}</p>
+              )}
+              {row.reviewedAt && (
+                <p>
+                  {row.status === 'modifie' &&
+                  row.reportedSince &&
+                  Date.parse(row.reviewedAt) < Date.parse(row.reportedSince)
+                    ? t(
+                        'Relecture antérieure au signalement :',
+                        'Editorial review before the change was flagged',
+                      )
+                    : t(
+                        'Dernière relecture éditoriale consignée :',
+                        'Last recorded editorial review',
+                      )}{' '}
+                  <time datetime={row.reviewedAt}>
+                    {date(row.reviewedAt)} (Paris)
+                  </time>
+                  .{' '}
+                  {row.reviewNote && (
+                    <span lang={row.reviewNote.lang}>
+                      {row.reviewNote.text}
+                    </span>
+                  )}
+                </p>
+              )}
+            </details>
+          </div>
+        </article>
+      ))}
+    </div>
+  </PagedResults>
+  <p class="notice" id="watch-empty" hidden>
+    {t(
+      'Aucune source pour cette sélection.',
+      'No sources match these filters.',
+    )}
+  </p>
+  <details class="watch-process">
+    <summary>
+      <Icon name="layers" />{' '}
+      {t('Fonctionnement de la veille', 'How monitoring works')}
+    </summary>
+    <ol>
+      <li>
+        <b>01</b> {t('Collecte quotidienne', 'Daily checks')}
+      </li>
+      <li>
+        <b>02</b> {t('Relecture du rapport', 'Review the report')}
+      </li>
+      <li>
+        <b>03</b> {t('Mise à jour des fiches', 'Update the records')}
+      </li>
+    </ol>
+    <p>
+      {t(
+        'Un changement de page est signalé pour examen. Les fiches éditoriales sont mises à jour après vérification. La date du contrôle est distincte de la consultation éditoriale.',
+        'Changes to a page are flagged for review. Editorial records are updated after verification. Automated checks and editorial reviews have separate dates.',
+      )}
+    </p>
+    <p>
+      {t(
+        'Pour une vidéo, le relevé vérifie sa disponibilité et ses métadonnées. Le son et les images ne sont pas comparés.',
+        'For videos, the check covers availability and metadata. Video frames and audio are outside its scope.',
+      )}
+    </p>
+    <a
+      href={`${meta.repository}/actions/workflows/watch.yml`}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {t('Consulter les rapports', 'Read the reports')} ↗
+    </a>
+  </details>
+  <script src="../scripts/watch.ts"></script>
+</Base>

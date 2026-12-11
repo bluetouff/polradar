@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import translations from '../data/english-v1.json';
+import candidateDetails from '../data/english-candidate-details.json';
 import policyTranslations from '../data/english-policy-translations.json';
 import detailTranslations from '../data/english-policy-details.json';
 import {
@@ -153,19 +154,29 @@ const currentMeasures = Map.groupBy(
   ({ candidate }) => candidate,
 );
 
+const candidateNotes: Record<string, string> = candidateDetails.status;
+const candidateBiographies: Record<string, string> = candidateDetails.biography;
+
+export function englishCandidateNote(candidate: Candidate) {
+  return Object.hasOwn(candidateNotes, candidate.note)
+    ? { text: candidateNotes[candidate.note], lang: 'en' }
+    : { text: candidate.note, lang: 'fr' };
+}
+
 export function englishBackground(candidate: Candidate) {
-  const translation = biography.get(candidate.id);
-  const entry = candidate.biography?.find(
-    ({ text, reference }) =>
-      translation?.from === fingerprint([text, referenceKey(reference)]),
-  );
-  const original = entry ?? candidate.biography?.[0];
-  if (!original) return null;
-  return {
-    text: entry && translation ? translation.summary : original.text,
-    lang: entry ? 'en' : 'fr',
-    source: englishSource(original.reference.sourceId, original.reference),
-  };
+  const prior = biography.get(candidate.id);
+  return (candidate.biography ?? []).map(({ text, reference }) => {
+    const translated = Object.hasOwn(candidateBiographies, text)
+      ? candidateBiographies[text]
+      : prior?.from === fingerprint([text, referenceKey(reference)])
+        ? prior.summary
+        : undefined;
+    return {
+      text: translated ?? text,
+      lang: translated ? 'en' : 'fr',
+      source: englishSource(reference.sourceId, reference),
+    };
+  });
 }
 
 function policyFingerprint(measure: Measure) {
@@ -202,6 +213,7 @@ export function englishPolicy(measure: Measure) {
   const current =
     !editorial && translation?.[0] === key ? translation : undefined;
   const reviewed = editorial || current?.[3] === 'reviewed';
+  const recordHref = reviewed ? '/en/records/' + measure.id + '/' : undefined;
   return {
     versionId: measure.id + '-v' + measure.revision,
     title: editorial?.title ?? current?.[1] ?? measure.title,
@@ -209,10 +221,9 @@ export function englishPolicy(measure: Measure) {
     lang: editorial || current ? 'en' : 'fr',
     machineTranslated: Boolean(current && current[3] !== 'reviewed'),
     scope: englishScope[measure.scope as keyof typeof englishScope],
+    recordHref,
     detailHref:
-      reviewed && englishPolicyDetail(measure)
-        ? '/en/records/' + measure.id + '/'
-        : undefined,
+      recordHref && englishPolicyDetail(measure) ? recordHref : undefined,
     href: '/mesures/' + measure.id + '/#version-' + measure.revision,
     checked: englishDate(measure.checked),
     sources: measure.sourceRefs.map((ref) => englishSource(ref.sourceId, ref)),
@@ -221,7 +232,7 @@ export function englishPolicy(measure: Measure) {
 
 export function englishPolicyPresentations() {
   return measures.flatMap((measure) => {
-    const { lang, machineTranslated, title, summary, versionId } =
+    const { lang, machineTranslated, title, summary, versionId, recordHref } =
       englishPolicy(measure);
     if (lang === 'fr') return [];
     const topic = englishTopics.find(({ id }) => id === measure.theme);
@@ -234,6 +245,7 @@ export function englishPolicyPresentations() {
         id: measure.id,
         versionId,
         ...(url ? { url } : {}),
+        ...(recordHref ? { detailUrl: recordHref } : {}),
         title,
         summary,
         review: machineTranslated ? 'machine' : 'editorial',
@@ -257,6 +269,25 @@ function policiesFor(candidate: string, topic: string) {
 
 export const englishPolicyPath = (candidate: string, topic: string) =>
   englishCandidatePath(candidate) + 'policies/' + topic + '/';
+
+const measuresByVersion = new Map(
+  measures.map((measure) => [`${measure.id}-v${measure.revision}`, measure]),
+);
+
+export function englishPolicyRecord(version: string) {
+  const measure = measuresByVersion.get(version);
+  if (!measure) return undefined;
+  const policy = englishPolicy(measure);
+  const topic = englishTopics.find(({ id }) => id === measure.theme);
+  if (policy.lang !== 'en' || !topic || measure.scope === 'archive')
+    return undefined;
+  return {
+    ...policy,
+    href:
+      policy.recordHref ??
+      englishPolicyPath(measure.candidate, topic.slug) + '#' + version,
+  };
+}
 
 export function englishPolicyGroups() {
   return englishCandidates.flatMap((candidate) =>

@@ -27,7 +27,7 @@ import { digitalTopicByMeasure, digitalTopics } from '../../lib/digital-data';
 import { proposalTracks } from '../../lib/proposal-data';
 import { voteCases } from '../../lib/votes-data';
 import { scenariosForMeasure } from '../../lib/economic-scenarios';
-import { englishPolicy, englishPolicyDetail } from '../../lib/english';
+import { englishPolicy } from '../../lib/english';
 import '../../styles/measure-page.css';
 import {
   measures,
@@ -91,9 +91,7 @@ const presentation = new Map([
   ],
 ]).get(measure.id);
 const lead = presentation?.lead ?? measure.description;
-const alternatePath = englishPolicyDetail(measure)
-  ? englishPolicy(measure).detailHref
-  : undefined;
+const alternatePath = englishPolicy(measure).recordHref;
 const reviewedIndicator = documentaryRepers.find(
   ({ references }) => references.commitment === measure.id,
 );

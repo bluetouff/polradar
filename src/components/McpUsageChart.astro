@@ -1,18 +1,36 @@
-<section class="mcp-usage" data-mcp-usage aria-label="Appels aux outils">
+---
+interface Props {
+  language?: 'fr' | 'en';
+}
+const { language = 'fr' } = Astro.props;
+const t = (fr: string, en: string) => (language === 'en' ? en : fr);
+---
+
+<section
+  class="mcp-usage"
+  data-mcp-usage
+  aria-label={t('Appels aux outils', 'Tool calls')}
+>
   <header class="mcp-usage-head">
     <div>
-      <h2>Appels aux outils</h2>
+      <h2>{t('Appels aux outils', 'Tool calls')}</h2>
       <p data-period role="status">
-        Le relevé est accessible au format JSON.
+        {t(
+          'Le relevé est accessible au format JSON.',
+          'The report is available as JSON.',
+        )}
       </p>
     </div>
-    <a href="/api/mcp-stats.json">Données JSON</a>
+    <a href="/api/mcp-stats.json">{t('Données JSON', 'JSON data')}</a>
   </header>
   <template data-panels-template>
     <div class="mcp-usage-panels" data-panels>
-      <section class="mcp-days" aria-label="Activité quotidienne">
+      <section
+        class="mcp-days"
+        aria-label={t('Activité quotidienne', 'Daily activity')}
+      >
         <header class="mcp-days-head">
-          <h3>Appels par jour</h3>
+          <h3>{t('Appels par jour', 'Calls per day')}</h3>
           <p>
             <strong data-total></strong> <span data-total-label></span>
           </p>
@@ -31,32 +49,42 @@
         <ul
           class="mcp-legend"
           data-legend
-          aria-label="Appels par résultat"
+          aria-label={t('Appels par résultat', 'Calls by outcome')}
         ></ul>
         <details class="mcp-history" data-errors hidden>
-          <summary>Détail des erreurs enregistrées</summary>
+          <summary>
+            {t('Détail des erreurs enregistrées', 'Recorded errors')}
+          </summary>
           <dl data-error-counts></dl>
         </details>
         <details class="mcp-history">
-          <summary>Voir les chiffres par jour</summary>
+          <summary>
+            {t('Voir les chiffres par jour', 'View daily figures')}
+          </summary>
           <table>
             <caption class="mcp-sr">
-              Nombre d’appels par jour UTC et par résultat
+              {t(
+                'Nombre d’appels par jour UTC et par résultat',
+                'Calls by UTC day and outcome',
+              )}
             </caption>
             <thead>
               <tr>
                 <th scope="col">Date</th>
-                <th scope="col">Avec résultat</th>
-                <th scope="col">Sans résultat</th>
-                <th scope="col">Erreurs</th>
+                <th scope="col">{t('Avec résultat', 'With results')}</th>
+                <th scope="col">{t('Sans résultat', 'No results')}</th>
+                <th scope="col">{t('Erreurs', 'Errors')}</th>
               </tr>
             </thead>
             <tbody data-history></tbody>
           </table>
         </details>
       </section>
-      <section class="mcp-tools" aria-label="Appels par outil">
-        <h3>Par outil</h3>
+      <section
+        class="mcp-tools"
+        aria-label={t('Appels par outil', 'Calls by tool')}
+      >
+        <h3>{t('Par outil', 'By tool')}</h3>
         <ul data-tools></ul>
       </section>
     </div>
@@ -64,32 +92,48 @@
 </section>
 
 <script>
+  const english = document.documentElement.lang === 'en';
+  const t = (fr: string, en: string) => (english ? en : fr);
+  const locale = t('fr-FR', 'en-GB');
+
   const outcomes = [
-    { key: 'success', label: 'Avec résultat' },
-    { key: 'empty', label: 'Sans résultat' },
-    { key: 'error', label: 'Erreurs' },
+    { key: 'success', label: t('Avec résultat', 'With results') },
+    { key: 'empty', label: t('Sans résultat', 'No results') },
+    { key: 'error', label: t('Erreurs', 'Errors') },
   ] as const;
   const errorOutcomes = [
-    ['invalidArguments', 'Arguments invalides'],
-    ['revisionChanged', 'Révision ou curseur à reprendre'],
-    ['dataUnavailable', 'Données indisponibles'],
-    ['responseTooLarge', 'Réponse trop volumineuse'],
+    ['invalidArguments', t('Arguments invalides', 'Invalid arguments')],
+    [
+      'revisionChanged',
+      t('Révision ou curseur à reprendre', 'Stale revision or cursor'),
+    ],
+    ['dataUnavailable', t('Données indisponibles', 'Data unavailable')],
+    ['responseTooLarge', t('Réponse trop volumineuse', 'Response too large')],
   ] as const;
   const optionalTools = new Set(['polradar_answer', 'polradar_scenario']);
   const names = new Map([
-    ['polradar_answer', 'Réponse avec preuves'],
-    ['polradar_scenario', 'Explorer les scénarios'],
-    ['polradar_search', 'Recherche dans le corpus'],
-    ['polradar_measure', 'Fiche d’une mesure'],
-    ['polradar_candidates', 'Liste des candidats'],
-    ['polradar_corpus', 'Vue d’ensemble du corpus'],
-    ['polradar_donnees', 'Sondages, économie, agenda et budgets'],
-    ['polradar_question', 'Explorer les questions'],
-    ['polradar_comparer', 'Comparer les candidats'],
-    ['polradar_votes', 'Retrouver un vote'],
-    ['polradar_changements', 'Consulter un avant et un après'],
-    ['polradar_territoires', 'Consulter une commune'],
-    ['polradar_methodologie', 'Comprendre la méthode'],
+    ['polradar_answer', t('Réponse avec preuves', 'Sourced answers')],
+    ['polradar_scenario', t('Explorer les scénarios', 'Economic scenarios')],
+    ['polradar_search', t('Recherche dans le corpus', 'Corpus search')],
+    ['polradar_measure', t('Fiche d’une mesure', 'Proposal record')],
+    ['polradar_candidates', t('Liste des candidats', 'Candidate list')],
+    ['polradar_corpus', t('Vue d’ensemble du corpus', 'Corpus overview')],
+    [
+      'polradar_donnees',
+      t(
+        'Sondages, économie, agenda et budgets',
+        'Polls, economy, agenda and budgets',
+      ),
+    ],
+    ['polradar_question', t('Explorer les questions', 'Policy questions')],
+    ['polradar_comparer', t('Comparer les candidats', 'Candidate comparison')],
+    ['polradar_votes', t('Retrouver un vote', 'Find a vote')],
+    [
+      'polradar_changements',
+      t('Consulter un avant et un après', 'Changes over time'),
+    ],
+    ['polradar_territoires', t('Consulter une commune', 'Municipal records')],
+    ['polradar_methodologie', t('Comprendre la méthode', 'Evidence method')],
   ]);
   type Counts = Record<(typeof outcomes)[number]['key'], number>;
   type ErrorBreakdown = Partial<
@@ -100,14 +144,14 @@
   const dayMs = 86400000;
   const maxReportTools = 128;
   const toolNamePattern = /^[A-Za-z0-9_.-]{1,128}$/;
-  const number = new Intl.NumberFormat('fr-FR');
-  const compact = new Intl.NumberFormat('fr-FR', { notation: 'compact' });
-  const shortDate = new Intl.DateTimeFormat('fr-FR', {
+  const number = new Intl.NumberFormat(locale);
+  const compact = new Intl.NumberFormat(locale, { notation: 'compact' });
+  const shortDate = new Intl.DateTimeFormat(locale, {
     day: 'numeric',
     month: 'short',
     timeZone: 'UTC',
   });
-  const longDate = new Intl.DateTimeFormat('fr-FR', {
+  const longDate = new Intl.DateTimeFormat(locale, {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
@@ -258,7 +302,13 @@
     const dates = panel.querySelector<HTMLElement>('[data-dates]')!;
     const peak = Math.max(...days.map(total));
     if (!peak) {
-      const message = html('p', 'Aucun appel enregistré sur cette période.');
+      const message = html(
+        'p',
+        t(
+          'Aucun appel enregistré sur cette période.',
+          'No calls recorded during this period.',
+        ),
+      );
       message.className = 'mcp-zero';
       message.dataset.zero = '';
       panel.querySelector<HTMLElement>('[data-graph]')!.replaceWith(message);
@@ -337,16 +387,25 @@
         row = byName.get(name);
       if (!row) {
         const missing = html('p');
-        missing.append(html('span', label), html('small', 'Non renseigné'));
+        missing.append(
+          html('span', label),
+          html('small', t('Non renseigné', 'Not reported')),
+        );
         item.append(missing);
       } else {
         const detail = html('details'),
           summary = html('summary'),
           tally = html('strong', number.format(total(row)));
         tally.append(
-          Object.assign(html('span', total(row) === 1 ? ' appel' : ' appels'), {
-            className: 'mcp-sr',
-          }),
+          Object.assign(
+            html(
+              'span',
+              total(row) === 1 ? t(' appel', ' call') : t(' appels', ' calls'),
+            ),
+            {
+              className: 'mcp-sr',
+            },
+          ),
         );
         const bar = svg('svg', {
           viewBox: '0 0 100 4',
@@ -392,13 +451,20 @@
       rows.push([label, count]);
       remaining -= count;
     }
-    if (remaining) rows.push(['Sans catégorie publiée', remaining]);
+    if (remaining)
+      rows.push([
+        t('Sans catégorie publiée', 'Category not reported'),
+        remaining,
+      ]);
     return rows;
   }
 
   async function loadReport(panel: HTMLElement) {
     const status = panel.querySelector<HTMLElement>('[data-period]')!;
-    status.textContent = 'Chargement des statistiques…';
+    status.textContent = t(
+      'Chargement des statistiques…',
+      'Loading statistics…',
+    );
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 8000);
     try {
@@ -422,7 +488,9 @@
       view.querySelector<HTMLElement>('[data-total]')!.textContent =
         number.format(n);
       view.querySelector<HTMLElement>('[data-total-label]')!.textContent =
-        n === 1 ? 'appel sur la période' : 'appels sur la période';
+        n === 1
+          ? t('appel sur la période', 'call during this period')
+          : t('appels sur la période', 'calls during this period');
       const legend = view.querySelector<HTMLElement>('[data-legend]')!;
       for (const { key, label } of outcomes) {
         const item = html('li');
@@ -462,13 +530,17 @@
         longDate
           .formatRangeToParts(since, through)
           .map((part) =>
-            part.type === 'day' && part.value === '1' ? '1er' : part.value,
+            !english && part.type === 'day' && part.value === '1'
+              ? '1er'
+              : part.value,
           )
           .join('') + ' · UTC';
       template.replaceWith(view);
     } catch {
-      status.textContent =
-        'Les statistiques d’usage sont momentanément indisponibles.';
+      status.textContent = t(
+        'Les statistiques d’usage sont momentanément indisponibles.',
+        'Usage statistics are temporarily unavailable.',
+      );
     } finally {
       window.clearTimeout(timer);
     }

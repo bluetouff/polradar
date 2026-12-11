@@ -1,3 +1,4 @@
+const english = document.documentElement.lang === 'en';
 const atlas = document.querySelector<HTMLElement>('.party-atlas');
 const issue = document.querySelector<HTMLSelectElement>('#issue-choice');
 const person = document.querySelector<HTMLSelectElement>('#profile-choice');
@@ -27,7 +28,9 @@ function focusParty(id: string | undefined) {
     const values = Array.from(row.querySelectorAll('td'), (cell) =>
       cell.textContent.trim(),
     );
-    output.textContent = `${name} · ${family}. Économie ${values[0]}/10 · Société ${values[1]}/10 · Europe ${values[2]}/7.`;
+    output.textContent = english
+      ? `${name} · ${family}. Economy ${values[0]}/10 · Social values ${values[1]}/10 · European integration ${values[2]}/7.`
+      : `${name} · ${family}. Économie ${values[0]}/10 · Société ${values[1]}/10 · Europe ${values[2]}/7.`;
   }
 }
 atlas?.addEventListener('click', (event) => {
@@ -69,8 +72,14 @@ function filterIssues() {
     shortcuts.hidden = !person.value;
     if (person.value) {
       const profile = document.createElement('a');
-      profile.href = `/candidats/${encodeURIComponent(person.value)}/#activite`;
-      profile.textContent = `Votes et rendez-vous de ${person.selectedOptions[0].textContent}`;
+      const id = encodeURIComponent(person.value);
+      const name = person.selectedOptions[0].textContent;
+      profile.href = english
+        ? `/en/candidates/${id}/`
+        : `/candidats/${id}/#activite`;
+      profile.textContent = english
+        ? `${name}’s dossier`
+        : `Votes et rendez-vous de ${name}`;
       shortcuts.append(profile);
       for (const panel of panels) {
         const id = panel.dataset.issue;
@@ -121,10 +130,15 @@ function filterIssues() {
     if (note) {
       note.hidden = !person.value || own > 0;
       const name =
-        person.selectedOptions[0]?.textContent ?? 'cette candidature';
+        person.selectedOptions[0]?.textContent ??
+        (english ? 'this candidate' : 'cette candidature');
       note.textContent = party
-        ? `Seul le texte du parti est documenté ici pour ${name}.`
-        : `Aucune position documentée sur cette question pour ${name}.`;
+        ? english
+          ? `The available evidence for ${name} on this question is a party document.`
+          : `Seul le texte du parti est documenté ici pour ${name}.`
+        : english
+          ? `Polradar has no documented position for ${name} on this question.`
+          : `Aucune position documentée sur cette question pour ${name}.`;
     }
   }
 }

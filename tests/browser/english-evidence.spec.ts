@@ -290,3 +290,53 @@ test('the English export uses the same figures and passages as the canonical ind
   expect(evolution).toContain('melenchon-smic-2022-2027');
   expect(evolution).toContain('consultation');
 });
+
+test('an English response opens the individual record of the cited version', async ({
+  page,
+  request,
+}) => {
+  const exportResult = await request.get('/api/presentations-en.json');
+  const catalogue = await exportResult.json();
+  const id = 'lisnard-age-legal-retraite-65-ans';
+  const policy = catalogue.policies.find(
+    (entry: { id: string }) => entry.id === id,
+  );
+  expect(policy.review).toBe('editorial');
+  await page.route('**/api/v1/reponse', (route) =>
+    route.fulfill({
+      json: {
+        revisionDuSite: catalogue.sourceCommit,
+        donnees: {
+          etat: 'documente',
+          presentation: {
+            language: 'en',
+            title: 'Pension proposals',
+            items: [policy],
+          },
+          resultats: [
+            {
+              id,
+              versionId: policy.versionId,
+              statut: 'parti',
+              url:
+                '/mesures/' +
+                id +
+                '/#version-' +
+                policy.versionId.split('-v').at(-1),
+            },
+          ],
+        },
+      },
+    }),
+  );
+  await page.goto('/en/ask/#q-local=Pension+reform');
+  const displayed = page.getByRole('link', {
+    name: 'Open the English proposal',
+  });
+  await expect(displayed).toHaveAttribute('href', policy.detailUrl);
+  await displayed.click();
+  await expect(page.locator('[data-policy-version]')).toHaveAttribute(
+    'data-policy-version',
+    policy.versionId,
+  );
+});

@@ -1,11 +1,25 @@
 ---
 import { sourceById, formatDate, sourceKinds } from '../lib/data';
+import { englishDate } from '../lib/english';
 interface Props {
   ids: string[];
   compact?: boolean;
   titleLanguage?: 'fr';
+  language?: 'fr' | 'en';
 }
-const { ids, compact = false, titleLanguage } = Astro.props;
+const { ids, compact = false, titleLanguage, language = 'fr' } = Astro.props;
+const english = language === 'en';
+const t = (fr: string, en: string) => (english ? en : fr);
+const date = english ? englishDate : formatDate;
+const kinds = english
+  ? {
+      campagne: 'Campaign document',
+      parti: 'Party document',
+      institution: 'Official institution',
+      presse: 'Media source',
+      archive: 'Archive',
+    }
+  : sourceKinds;
 ---
 
 <ul class:list={['source-links', { compact }]}>
@@ -17,42 +31,40 @@ const { ids, compact = false, titleLanguage } = Astro.props;
           href={source.url}
           target="_blank"
           rel="noopener noreferrer"
-          lang={titleLanguage}
+          lang={titleLanguage ?? (english ? 'fr' : undefined)}
         >
           {source.title} <span aria-hidden="true">↗</span>
         </a>
         {!compact && (
           <p>
             {source.publisher && <>{source.publisher} · </>}
-            {sourceKinds[source.kind]} ·{' '}
+            {kinds[source.kind]} ·{' '}
             {source.published ? (
               <>
-                Publié le{' '}
+                {t('Publié le', 'Published')}{' '}
                 <time datetime={source.published}>
-                  {formatDate(source.published)}
+                  {date(source.published)}
                 </time>
               </>
             ) : source.publishedYear ? (
               <>
-                Publié en{' '}
+                {t('Publié en', 'Published in')}{' '}
                 <time datetime={source.publishedYear}>
                   {source.publishedYear}
                 </time>
               </>
             ) : (
-              'Publication non datée'
+              t('Publication non datée', 'Publication date unknown')
             )}
             {source.updated && (
               <>
                 {' '}
-                · mis à jour le{' '}
-                <time datetime={source.updated}>
-                  {formatDate(source.updated)}
-                </time>
+                · {t('mis à jour le', 'updated')}{' '}
+                <time datetime={source.updated}>{date(source.updated)}</time>
               </>
             )}{' '}
-            · consulté le{' '}
-            <time datetime={source.checked}>{formatDate(source.checked)}</time>
+            · {t('consulté le', 'accessed')}{' '}
+            <time datetime={source.checked}>{date(source.checked)}</time>
           </p>
         )}
       </li>

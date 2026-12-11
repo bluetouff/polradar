@@ -1,19 +1,35 @@
 ---
 import { digitalParliament } from '../lib/digital-compare-data';
 import { formatDate, sourceById } from '../lib/data';
+import { englishDate } from '../lib/english';
+import { englishDigitalCopy } from '../lib/english-digital';
+
+interface Props {
+  language?: 'fr' | 'en';
+}
+const { language = 'fr' } = Astro.props;
+const english = language === 'en';
+const t = (fr: string, en: string) => (english ? en : fr);
+const copy = english ? englishDigitalCopy : (text: string) => text;
+const date = english ? englishDate : formatDate;
 
 const { vote, statements, earlier } = digitalParliament;
 const segments = [
-  { count: vote.for, label: 'Pour le retrait', start: 0, key: 'for' },
+  {
+    count: vote.for,
+    label: t('Pour le retrait', 'For removal'),
+    start: 0,
+    key: 'for',
+  },
   {
     count: vote.against,
-    label: 'Contre le retrait',
+    label: t('Contre le retrait', 'Against removal'),
     start: vote.for,
     key: 'against',
   },
   {
     count: vote.abstained,
-    label: 'Abstention',
+    label: t('Abstention', 'Abstained'),
     start: vote.expressed,
     key: 'abstained',
   },
@@ -23,20 +39,26 @@ const scale = (count: number) => (count / vote.voters) * 100;
 
 <section class="encryption-parliament" aria-labelledby="encryption-vote-title">
   <header>
-    <time datetime={vote.date}>{formatDate(vote.date)}</time>
+    <time datetime={vote.date}>{date(vote.date)}</time>
     <h2 id="encryption-vote-title">
-      Accès aux communications · article 16 bis
+      {t(
+        'Accès aux communications · article 16 bis',
+        'Access to communications · Article 16 bis',
+      )}
     </h2>
   </header>
   <p>
-    L’article 16 bis du projet de loi Résilience prévoyait d’interdire d’imposer
-    aux fournisseurs de chiffrement un dispositif affaiblissant la sécurité ou
-    donnant un accès non consenti aux données protégées. L’Assemblée a voté
-    <strong>le retrait de cet article</strong> en première lecture.
+    {t(
+      'L’article 16 bis du projet de loi Résilience prévoyait d’interdire d’imposer aux fournisseurs de chiffrement un dispositif affaiblissant la sécurité ou donnant un accès non consenti aux données protégées. L’Assemblée a voté',
+      'Article 16 bis of the resilience bill would have barred requirements for encryption providers to use mechanisms that weaken security or give access to protected data without consent. At first reading, the National Assembly voted to',
+    )}{' '}
+    <strong>{t('le retrait de cet article', 'remove the article')}</strong>
+    {t(' en première lecture.', '.')}
   </p>
   <figure class="encryption-ballot" aria-labelledby="encryption-ballot-legend">
     <figcaption id="encryption-ballot-legend">
-      Scrutin n° {vote.number} · {vote.voters} votants
+      {t('Scrutin n°', 'Roll call No.')} {vote.number} · {vote.voters}{' '}
+      {t('votants', 'voters')}
     </figcaption>
     <svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">
       {segments.map(({ count, start, key }) => (
@@ -57,41 +79,53 @@ const scale = (count: number) => (count / vote.voters) * 100;
       ))}
     </ul>
     <div class="encryption-reference">
-      <a href={sourceById(vote.sourceId).url}>Scrutin officiel ↗</a>
+      <a href={sourceById(vote.sourceId).url}>
+        {t('Scrutin officiel', 'Official vote')} ↗
+      </a>
       <a href={sourceById(vote.textSourceId).url}>
-        Amendement de suppression ↗
+        {t('Amendement de suppression', 'Amendment to remove the article')} ↗
       </a>
     </div>
   </figure>
   <div class="encryption-statements">
     {statements.map((statement) => (
       <article>
-        <p class="encryption-group">{statement.group}</p>
-        <h3>{statement.position}</h3>
-        <p class="encryption-byline">
-          {statement.author} · Débat à l’Assemblée
+        <p class="encryption-group" lang={english ? 'fr' : undefined}>
+          {statement.group}
         </p>
-        <p>{statement.description}</p>
+        <h3>{copy(statement.position)}</h3>
+        <p class="encryption-byline">
+          {statement.author} ·{' '}
+          {t('Débat à l’Assemblée', 'National Assembly debate')}
+        </p>
+        <p>{copy(statement.description)}</p>
       </article>
     ))}
   </div>
   <a class="inline-action" href={sourceById(vote.debateSourceId).url}>
-    Compte rendu de la séance ↗
+    {t('Compte rendu de la séance', 'Official debate transcript')} ↗
   </a>
   <details class="encryption-earlier">
     <summary>
-      Débat du {formatDate(earlier.date)} · Article 8 ter sur le narcotrafic
+      {t('Débat du', 'Debate on')} {date(earlier.date)} ·{' '}
+      {t(
+        'Article 8 ter sur le narcotrafic',
+        'Article 8 ter of the drug trafficking bill',
+      )}
     </summary>
     <p>
-      {earlier.description} Le Parlement a écarté cette disposition du texte
-      promulgué.
+      {copy(earlier.description)}{' '}
+      {t(
+        'Le Parlement a écarté cette disposition du texte promulgué.',
+        'Parliament removed that provision from the final law.',
+      )}
     </p>
     <div class="encryption-reference">
       <a href={sourceById(earlier.sourceId).url}>
-        Intervention de Bruno Retailleau ↗
+        {t('Intervention de Bruno Retailleau', 'Bruno Retailleau’s speech')} ↗
       </a>
       <a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051734851">
-        Loi promulguée ↗
+        {t('Loi promulguée', 'Text of the enacted law')} ↗
       </a>
     </div>
   </details>

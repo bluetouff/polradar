@@ -35,7 +35,9 @@ function render() {
   const matches = cards.filter((c) => !c.hidden);
   paginate(matches, { target });
   if (target && matches.includes(target)) target.scrollIntoView();
-  const label = `${visible} source${visible > 1 ? 's' : ''}`;
+  const plural =
+    document.documentElement.lang === 'en' ? visible !== 1 : visible > 1;
+  const label = `${visible} source${plural ? 's' : ''}`;
   status.textContent = label;
   mapCount.textContent = label;
   empty.hidden = visible > 0;

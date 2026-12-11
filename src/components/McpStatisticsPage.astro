@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import McpUsageChart from './McpUsageChart.astro';
+
+interface Props {
+  language?: 'fr' | 'en';
+}
+const { language = 'fr' } = Astro.props;
+const t = (fr: string, en: string) => (language === 'en' ? en : fr);
+---
+
+<Base
+  language={language}
+  title={t(
+    'Statistiques publiques du serveur MCP',
+    'Public MCP server statistics',
+  )}
+  description={t(
+    'Appels traités par les outils MCP de Polradar sur les 30 derniers jours, par jour et par outil.',
+    'Calls processed by Polradar’s MCP tools over the past 30 days, by day and tool.',
+  )}
+>
+  <header class="page-title">
+    <h1>{t('Activité du serveur MCP', 'MCP server activity')}</h1>
+    <p>
+      {t(
+        'Appels aux outils de Polradar sur les 30 derniers jours, en temps universel (UTC).',
+        'Calls to Polradar tools over the past 30 days, in UTC.',
+      )}
+    </p>
+    <a class="inline-action" href={t('/mcp/', '/en/mcp/')}>
+      {t('Connecter un client MCP', 'Connect an MCP client')} ↗
+    </a>
+  </header>
+  <McpUsageChart language={language} />
+  <section class="method" aria-labelledby="counted">
+    <h2 id="counted">
+      {t('Que compte le graphique ?', 'How calls are counted')}
+    </h2>
+    <p>
+      {t(
+        'Chaque appel traité par un outil connu compte une fois, y compris les tests techniques. Un même client peut effectuer plusieurs appels. Les visites du site et les demandes de connexion au serveur sont exclues.',
+        'Each call processed by a recognised tool counts once, including test calls. A client can make multiple calls. Visits to the website and requests to connect to the server are excluded.',
+      )}
+    </p>
+    <p>
+      {t(
+        'Les compteurs conservent le jour, le nom de l’outil et l’issue de l’appel. Les recherches, les identifiants de fiches et les adresses IP ne figurent pas dans les statistiques.',
+        'The counters keep the day, the tool name and the outcome. The statistics contain no search terms, record IDs or IP addresses.',
+      )}
+    </p>
+    <p>
+      {t('Le détail des erreurs et le', 'The error breakdown and the')}{' '}
+      <a href="/api/mcp-stats.json">{t('relevé JSON', 'JSON report')}</a>{' '}
+      {t(
+        'distinguent les arguments refusés par l’outil, les révisions ou les curseurs à reprendre, les données indisponibles et les réponses trop volumineuses. Une recherche sans résultat est comptée séparément.',
+        'distinguish arguments rejected by the tool, stale revisions or cursors, unavailable data and responses that exceed the size limit. A search with no results counts separately.',
+      )}
+    </p>
+  </section>
+</Base>
+<style>
+  .method {
+    margin-block: 1.35rem;
+    padding: clamp(1rem, 2vw, 1.6rem);
+    border-inline-start: 3px solid var(--accent);
+    background: var(--panel-gradient);
+    border-radius: 0.45rem;
+  }
+  .method h2 {
+    font-size: 1.12rem;
+    margin: 0 0 0.55rem;
+  }
+  .method p {
+    max-width: 86ch;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .method p + p {
+    margin-top: 0.45rem;
+  }
+</style>

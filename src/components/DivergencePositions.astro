@@ -4,28 +4,45 @@ import CandidatePortrait from './CandidatePortrait.astro';
 import SourceLinks from './SourceLinks.astro';
 import { initials, scopes } from '../lib/data';
 import type { positionDivergences } from '../lib/divergence-data';
+import { englishScope, englishTopics } from '../lib/english';
+import {
+  englishDivergenceCopy,
+  englishDivergenceRecord,
+} from '../lib/english-divergences';
+import { unspecifiedCollective } from '../lib/attribution.mjs';
 
 interface Props {
   topic: (typeof positionDivergences)[number];
+  language?: 'fr' | 'en';
 }
-const { topic } = Astro.props;
+const { topic, language = 'fr' } = Astro.props;
+const english = language === 'en';
+const copy = english ? englishDivergenceCopy : (text: string) => text;
+const topicLabel = copy(topic.label);
+const t = (fr: string, en: string) => (english ? en : fr);
+const scope = english ? englishScope : scopes;
+const themeLabel = english
+  ? (englishTopics.find(({ id }) => id === topic.theme)?.label ??
+    topic.themeLabel)
+  : topic.themeLabel;
 ---
 
 <section
   class="divergence-panel divergence-positions"
   id={topic.id}
   data-divergence-panel
-  data-axis-label={topic.label}
+  data-axis-label={topicLabel}
   aria-labelledby={`heading-${topic.id}`}
 >
   <header class="divergence-panel-heading">
-    <p>{topic.themeLabel}</p>
-    <h2 id={`heading-${topic.id}`}>{topic.label}</h2>
+    <p>{themeLabel}</p>
+    <h2 id={`heading-${topic.id}`}>{topicLabel}</h2>
     <span>
-      {topic.total} candidats et partis · {topic.positions.length} positions
+      {topic.total} {t('candidats et partis', 'candidates and parties')} ·{' '}
+      {topic.positions.length} positions
     </span>
   </header>
-  <p class="divergence-context">{topic.context}</p>
+  <p class="divergence-context">{copy(topic.context)}</p>
   <div class="divergence-position-grid">
     {topic.positions.map((position) => (
       <section
@@ -33,52 +50,78 @@ const { topic } = Astro.props;
         aria-labelledby={`${topic.id}-${position.id}`}
       >
         <header>
-          <h3 id={`${topic.id}-${position.id}`}>{position.label}</h3>
+          <h3 id={`${topic.id}-${position.id}`}>{copy(position.label)}</h3>
           <span>{position.entries.length}</span>
         </header>
         <div class="divergence-position-records">
-          {position.entries.map(({ candidate, measure, version, author }) => (
-            <article
-              class="divergence-position-record"
-              data-position-profile={candidate.id}
-            >
-              <header class="position-byline">
-                <div class="position-portrait">
-                  {version.snapshot.scope === 'parti' ? (
-                    <span class="position-party" aria-hidden="true">
-                      {initials(author)}
-                    </span>
-                  ) : (
-                    <CandidatePortrait candidate={candidate} compact />
-                  )}
-                </div>
-                <div>
-                  {version.snapshot.scope === 'parti' ? (
-                    <strong>{author}</strong>
-                  ) : (
-                    <a href={`/candidats/${candidate.id}/`}>{author}</a>
-                  )}
-                  <p>{scopes[version.snapshot.scope]}</p>
-                </div>
-              </header>
-              <h4>
-                <a href={`/mesures/${measure.id}/#version-${version.number}`}>
-                  {version.snapshot.title} <Icon name="external" />
-                </a>
-              </h4>
-              {version.snapshot.description !== version.snapshot.title && (
-                <p>{version.snapshot.description}</p>
-              )}
-              <SourceLinks
-                ids={[
-                  ...new Set(
-                    version.snapshot.sourceRefs.map((ref) => ref.sourceId),
-                  ),
-                ]}
-                compact
-              />
-            </article>
-          ))}
+          {position.entries.map(({ candidate, measure, version, author }) => {
+            const record = english
+              ? englishDivergenceRecord(version)
+              : undefined;
+            const title = record?.title ?? version.snapshot.title;
+            const summary = record?.summary ?? version.snapshot.description;
+            const lang = english && !record ? 'fr' : undefined;
+            return (
+              <article
+                class="divergence-position-record"
+                data-position-profile={candidate.id}
+              >
+                <header class="position-byline">
+                  <div class="position-portrait">
+                    {version.snapshot.scope === 'parti' ? (
+                      <span class="position-party" aria-hidden="true">
+                        {initials(author)}
+                      </span>
+                    ) : (
+                      <CandidatePortrait
+                        candidate={candidate}
+                        compact
+                        language={language}
+                      />
+                    )}
+                  </div>
+                  <div>
+                    {version.snapshot.scope === 'parti' ? (
+                      <strong>
+                        {english && author === unspecifiedCollective
+                          ? 'Party document'
+                          : author}
+                      </strong>
+                    ) : (
+                      <a
+                        href={`${t('/candidats/', '/en/candidates/')}${candidate.id}/`}
+                      >
+                        {author}
+                      </a>
+                    )}
+                    <p>{scope[version.snapshot.scope]}</p>
+                  </div>
+                </header>
+                <h4>
+                  <a
+                    href={
+                      record?.href ??
+                      `/mesures/${measure.id}/#version-${version.number}`
+                    }
+                    lang={lang}
+                    hreflang={english && !record?.href ? 'fr' : undefined}
+                  >
+                    {title} <Icon name="external" />
+                  </a>
+                </h4>
+                {summary !== title && <p lang={lang}>{summary}</p>}
+                <SourceLinks
+                  ids={[
+                    ...new Set(
+                      version.snapshot.sourceRefs.map((ref) => ref.sourceId),
+                    ),
+                  ]}
+                  compact
+                  language={language}
+                />
+              </article>
+            );
+          })}
         </div>
       </section>
     ))}

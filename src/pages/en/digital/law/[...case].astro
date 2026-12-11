@@ -1,0 +1,15 @@
+---
+import DigitalLawPage from '../../../../components/DigitalLawPage.astro';
+import { digitalLawSections } from '../../../../lib/digital-law-data';
+
+export function getStaticPaths() {
+  return digitalLawSections.flatMap((section) =>
+    section.cases.map((item) => ({
+      params: { case: item.slug || undefined },
+      props: { section, item },
+    })),
+  );
+}
+---
+
+<DigitalLawPage {...Astro.props} language="en" />

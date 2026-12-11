@@ -1,0 +1,485 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import '../../../styles/developer-docs.css';
+
+const endpoint = 'https://polradar.fr/api/mcp';
+const example = {
+  jsonrpc: '2.0',
+  id: 1,
+  method: 'tools/call',
+  params: {
+    name: 'polradar_answer',
+    arguments: {
+      question: 'pension reform',
+      language: 'en',
+      mode: 'recherche',
+      cursor: 'debut',
+    },
+  },
+};
+const curl = [
+  'curl -fsS ' + endpoint,
+  "  -H 'Content-Type: application/json'",
+  "  -H 'Accept: application/json, text/event-stream'",
+  "  --data '" + JSON.stringify(example) + "'",
+].join(' ' + String.fromCharCode(92) + '\n');
+const steps = [
+  [
+    'search',
+    'Search by subject or candidate',
+    'polradar_search',
+    'Use a keyword, theme, candidate or record status. Results identify who made the proposal, its scope and the main source passage.',
+  ],
+  [
+    'mesures',
+    'Read the exact record',
+    'polradar_measure',
+    'Use the record ID to see its history. Pass the original revisionDuSite as expectedRevision to keep the same edition.',
+  ],
+  [
+    'source',
+    'Cite the record and original source',
+    'sources',
+    'Use urlVersion when available, otherwise url. Include the source document and the page, section or timestamp given in passage.',
+  ],
+];
+---
+
+<Base
+  language="en"
+  title="Polradar MCP client guide"
+  description="Find proposals, read the exact version, ask sourced questions in English and cite the original documents using the Polradar MCP service."
+>
+  <header class="page-title">
+    <h1>Using Polradar with an MCP client</h1>
+    <p>
+      Connect to <code>{endpoint}</code> over Streamable HTTP to read the public
+      corpus.
+    </p>
+  </header>
+  <div class="dev-guide">
+    <section aria-labelledby="source">
+      <h2 id="source">From a search to the original document</h2>
+      <ol class="dev-steps">
+        {steps.map(([icon, title, name, description]) => (
+          <li>
+            <Icon name={icon} />
+            <h3>{title}</h3>
+            <code>{name}</code>
+            <p>{description}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="dev-note" aria-labelledby="reponse">
+      <h2 id="reponse">Ask an evidence-based question</h2>
+      <p>
+        Where <code>tools/list</code> advertises <code>polradar_answer</code>,
+        pass a <code>question</code> of up to 300 characters.
+        <code>POST /api/v1/reponse</code> returns the same answer over REST. Set{' '}
+        <code>language: "en"</code> for English reading guidance and reviewed
+        translations where available. <code>presentation</code> contains the
+        English copy. Match it to the evidence by ID and version. Original
+        passages are retained in <code>resultats</code>.
+      </p>
+      <p>
+        Read <code>donnees.etat</code> and <code>donnees.couverture</code>{' '}
+        before citing the answer. <code>partiel</code> means coverage is
+        incomplete,
+        <code>ambigu</code> asks you to narrow the question,
+        <code>sans-resultat</code> means no matches in the stated scope, and
+        <code>hors-perimetre</code> means the question is outside the available
+        data. Start an independent search without <code>expectedRevision</code>.
+        To continue a search, use the full <code>revisionDuSite</code> from its
+        first answer.
+      </p>
+      <ul>
+        <li>
+          If the schema offers <code>requests</code>, send two to four
+          independent questions in one call. Give each a distinct{' '}
+          <code>id</code>,<code>question</code> and any constraints. Each entry
+          in <code>volets</code>
+          has its own state and points to its results through
+          <code>indicesResultats</code>.
+        </li>
+        <li>
+          <code>polradar_measure</code> reads up to eight current records using
+          <code>ids</code> and the site revision. It preserves the input order
+          and gives the state of each record. Where present,
+          <code>presentation.detailUrl</code> opens the reviewed English record.
+        </li>
+        <li>
+          <code>polradar_donnees</code> accepts <code>reads</code> for exact
+          lookups across collections. Use <code>mesures</code> for a policy
+          record,
+          <code>catalogue</code> for an entry and <code>preuves</code> for facts
+          and their passages. Use <code>version</code> to read a historical
+          record and <code>expectedRevision</code> to keep the edition fixed.
+        </li>
+        <li>
+          Add <code>include: ["funding", "currentLaw"]</code> to a simple
+          question to see proposed funding and the applicable law. Funding
+          evidence comes from the cited policy versions. The law comes from the
+          texts linked to the documented question. Each part reports its own
+          coverage.
+        </li>
+      </ul>
+      <p>
+        You can ask for an event’s announced date and the date the brief was
+        published in a single request. Both values are in <code>chiffres</code>,
+        each with its own <code>sourceId</code>. For an economic indicator, ask
+        for its unit and frequency together and use the series code to identify
+        it.
+      </p>
+      <p>
+        If the schema offers <code>biographie</code>, a question about Teddy
+        Riner’s background returns biographical entries. Each entry links
+        <code>texte</code> to a <code>source</code> containing the URL and
+        <code>passage</code>. Candidacy status has its own references under
+        <code>sources</code>.
+      </p>
+    </section>
+
+    <section class="dev-note" aria-labelledby="dossiers-mcp">
+      <h2 id="dossiers-mcp">Cross-check evidence in a single answer</h2>
+      <p>
+        Try “Compare Gabriel Attal and David Lisnard on payroll CSG.” In a
+        dossier, each entry in <code>volets</code> describes one part of the
+        request. <code>indicesResultats</code> gives zero-based references into{' '}
+        <code>resultats</code>. A documented vote and an unavailable amount can
+        appear in the same dossier. <code>format: "dossier"</code> retains the
+        detail, and <code>pistes</code> points to related reading.
+      </p>
+      <p>
+        Use <code>mode: "recherche"</code> with a title, a few words or a
+        catalogue ID to find a specific record. Set <code>cursor: "debut"</code>
+        to start cursor pagination, then pass{' '}
+        <code>couverture.curseurSuivant</code>
+        as <code>cursor</code> with the same parameters and without an
+        <code>offset</code>.
+      </p>
+      <p>
+        To compare a record as it stood on two dates, give its title or ID and
+        both dates in full. <code>historiqueDate</code> uses dates in the Paris
+        time zone to identify what was in Polradar’s register. The source
+        publication date is a separate field. To compare two exact versions,
+        give the record ID and both version numbers.{' '}
+        <code>historiqueVersions</code>
+        lists which fields changed, with the sources in the results.
+      </p>
+      <p>
+        For example, “Compare documents lci-restos-debat-16-novembre and
+        attal-programme-droit-au-brut.” distinguishes a maximum increase from
+        the increase for someone on the median wage.
+      </p>
+    </section>
+
+    <section class="dev-note" aria-labelledby="scenario-mcp">
+      <h2 id="scenario-mcp">Run an economic scenario</h2>
+      <p>
+        <code>polradar_scenario</code> applies the same calculations as the
+        <a href="/en/simulators/">public simulators</a>. Use
+        <code>revisionDuSite</code> as <code>expectedRevision</code> to use the
+        same edition.
+      </p>
+      <ul>
+        <li>
+          Electricity uses <code>scenario: "electricite"</code>. For example,
+          pass <code>puissanceKva: 6</code>, <code>consommationKwh: 2200</code>{' '}
+          and
+          <code>transmissionPourcent: 50</code>. The <code>budget-annonce</code>
+          mode reads Équinoxe’s published cost estimate.
+        </li>
+        <li>
+          Set <code>consommationHeuresCreusesKwh</code> for peak and off-peak
+          tariffs. <code>inclureAbonnement</code> includes the fixed charge in
+          the benchmark. The <code>combinaison</code> mode models excise duty
+          and VAT together on a common base.
+        </li>
+        <li>
+          Payroll CSG uses <code>scenario: "csg"</code>. Pass
+          <code>salaireBrutMensuelCentimes: 200000</code>, for example. It
+          reports the mechanical change before income tax and the change in
+          taxable income.
+        </li>
+        <li>
+          Pensions use <code>scenario: "retraites"</code> with cohorts such as
+          <code>cohortes: ["1963-mars-1965", "1965-avril"]</code>. Read the
+          eligibility rules and dates before citing an outcome.
+        </li>
+        <li>
+          Income tax uses <code>scenario: "impot-revenu"</code> and
+          <code>revenuNetImposableAnnuelEuros</code>. It applies the 2026 tax
+          bands to 2025 income for a single person with one tax share.
+        </li>
+      </ul>
+    </section>
+
+    <section class="dev-note" aria-labelledby="troubleshooting">
+      <h2 id="troubleshooting">Troubleshoot a request</h2>
+      <p>
+        Send a JSON POST and accept both <code>application/json</code> and
+        <code>text/event-stream</code>. Clients using <code>2025-11-25</code>
+        start with <code>initialize</code>. Clients using{' '}
+        <code>2026-07-28</code>
+        use <code>server/discover</code> and that revision’s protocol headers.
+        See the{' '}
+        <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http">
+          Streamable HTTP specification
+        </a>
+        .
+      </p>
+      <p>
+        Within HTTP 200, <code>result.isError</code> signals a failed or
+        rejected request. <code>sansResultat</code> means a search completed
+        with no results. If you receive HTTP 429, wait for the interval in
+        <code>Retry-After</code>.
+      </p>
+      <p>
+        <code>_meta["polradar.fr/erreur"]</code> gives the error code and
+        recovery step. On <code>revision_changee</code> or
+        <code>curseur_invalide</code>, drop the current results and retry from
+        the first page once with the same filters. Use{' '}
+        <code>revisionDuSite</code>
+        from the error or look it up with <code>polradar_corpus</code>. Restart
+        cursor pagination with <code>cursor: "debut"</code>.
+      </p>
+    </section>
+    <section class="dev-example" aria-labelledby="mcp-example">
+      <div class="dev-heading">
+        <Icon name="layers" />
+        <h2 id="mcp-example">Search for pension reform</h2>
+      </div>
+      <pre><code>{curl}</code></pre>
+      <p>
+        The data is in <code>result.structuredContent</code>. Check
+        <code>tools/list</code> for the arguments available in the active
+        service.
+      </p>
+    </section>
+
+    <section class="dev-note" aria-labelledby="citations">
+      <h2 id="citations">Read and cite evidence</h2>
+      <p>
+        Where a fact has <code>valeurCitable</code> and <code>urlSource</code>,
+        cite that value, the source, the unit, the reference period and the
+        conditions stated in the passage. <code>absence</code> identifies the
+        missing fact, what was checked and which source to consult.
+      </p>
+      <p>
+        For eligibility, timing or funding, <code>urlSource</code> opens the
+        passage when it has been linked to that field. If the wording is
+        attributed to the record, the link opens the version cited. To see the
+        available evidence in one search, add <code>mode: "preuves"</code> to
+        <code>polradar_search</code>. It returns three records by default and up
+        to five, including passages under <code>preuves.sources</code>. Pass{' '}
+        <code>suivant</code> as <code>offset</code> to continue with the same{' '}
+        <code>expectedRevision</code>.
+      </p>
+    </section>
+
+    <section class="dev-note" aria-labelledby="comparison">
+      <h2 id="comparison">Compare candidates and trace changes</h2>
+      <p>
+        Choose a question with <code>polradar_question</code>, then send its ID
+        and two to six candidate IDs to <code>polradar_comparer</code>. Each
+        position cites both author and version. Comparison pages include three
+        candidates at a time and question pages include four answers at a time.
+        Use <code>suivant</code> as <code>offset</code> with the same revision
+        for the next page, or restart if the revision changes.
+      </p>
+      <p>
+        <code>polradar_answer</code> can compare up to six identified candidates
+        at once. <code>couverture.comparaison</code> reports how many were
+        requested, identified and processed, and how many have a documented
+        position. A requested count of <code>null</code> means the question does
+        not name a countable list.
+      </p>
+      <p>
+        For the main answer, Polradar prioritises a cited version that is still
+        current, then a campaign proposal, party proposal or stated position.
+        The version ID breaks ties. Supplementary summaries preserve their own
+        attribution and source. <code>resultatsTronques</code> counts the
+        passages omitted from the answer. Open the linked dossier for more.
+      </p>
+      <p>
+        A relation that cites an earlier version remains tied to that version
+        and source. <code>dateVersionCitee</code> and
+        <code>dateVersionCourante</code> give both observation dates. New
+        comparison links put the selected IDs in the URL fragment after
+        <code>#</code>.
+      </p>
+      <p>
+        <code>statutCandidature</code>, <code>statutCandidatureActuel</code>,
+        <code>sourceStatut</code> and <code>dateRetrait</code> describe the
+        candidacy. <code>statut</code> describes the cited record.
+        <code>polradar_candidates</code> provides candidate IDs and statuses.
+        Use <code>includeWithdrawn</code> to include known withdrawals.
+      </p>
+      <p>
+        <code>polradar_votes</code> gives the text put to a vote, individual
+        choices and the linked version. Use <code>theme: "non-classe"</code>
+        for uncategorised votes. <code>polradar_changements</code> distinguishes
+        programme changes, imports, corrections and added evidence.
+        <code>redaction</code> covers the last two. Set
+        <code>dateBasis: "document"</code> for the document date or
+        <code>dateBasis: "observation"</code> for when Polradar recorded it. A
+        document dated only to a year can overlap the requested period.
+      </p>
+    </section>
+
+    <section class="dev-note" aria-labelledby="collections">
+      <h2 id="collections">Query documentary collections</h2>
+      <p>
+        <code>polradar_corpus</code> lists the available collections in
+        <code>contratsCollections</code>. Browse them with
+        <code>polradar_donnees</code> or the REST endpoints under
+        <code>/api/v1/donnees/</code>, then pass the exact <code>id</code>.
+      </p>
+      <ul>
+        <li>
+          <code>indicateurs-documentaires</code> supplies reviewed criteria and
+          classified changes. Cite the version, sources and limits. See the
+          <a href="/en/method/">methods</a>.
+        </li>
+        <li>
+          <code>sondages</code> and <code>economie</code> accept
+          <code>query</code>. Search polls by pollster, sponsor, scenario or an
+          exact date in <code>YYYY-MM-DD</code> format. Check publication and
+          fieldwork separately. For an indicator, use its title or series code.
+        </li>
+        <li>
+          <code>parlement</code> includes National Assembly roll calls.
+          <code>VTANR5L16V3213</code> opens the 19 December 2023 vote on
+          immigration, including individual choices, groups and the official
+          record.
+          <code>theme: "numerique"</code> searches digital policy across the
+          three institutions.
+        </li>
+        <li>
+          <code>senat</code> accepts a session’s starting year in
+          <code>periode</code>. Roll call <code>senat-2022-233</code> is on
+          Article 7 of the pension reform. It includes the vote, the senator’s
+          ID and published clarifications.
+        </li>
+        <li>
+          <code>parlement-europeen</code> accepts a sitting date. The 12 March
+          2024 register has 33 named votes, with no entry for the MEP tracked.
+          Dates outside the register are marked{' '}
+          <code>periode-non-couverte</code>
+          under <code>couverture</code>.
+        </li>
+        <li>
+          <code>sources</code> accepts <code>query</code> for a document title
+          or URL. Each entry gives publication and access dates.
+        </li>
+        <li>
+          <code>droit</code> covers current digital and pension law.
+          <code>verifications</code> links a numerical claim to the official
+          statistic for the same period. Read the
+          <a href="/en/economy/claims/">checks on numerical claims</a>.
+        </li>
+        <li>
+          <code>breves</code> gives a separate publication date and event date.
+          <code>arcom</code> gives the published number of seconds for a station
+          and month. Missing cells retain <code>null</code>.
+        </li>
+        <li>
+          <code>financements</code> gives amounts and their assumptions.
+          <code>graphiques</code> links to fixed and updated chart versions,
+          with sources.
+        </li>
+        <li>
+          <code>relations</code> accepts the exact question, proposal or version
+          ID as <code>query</code>. It includes the relation’s classification,
+          explanation and cited passages.{' '}
+          <a href="/api/relations-documentaires.json">
+            Download relations and sources
+          </a>
+          .
+        </li>
+        <li>
+          <code>debats</code> includes one passage per reference, with author,
+          version and date of appearance when established. See the
+          <a href="/en/debates/">debates and interviews register</a>.
+        </li>
+        <li>
+          <code>simulation-budgetaire</code> gives the scope of the public
+          accounts, units, formula and a reproducible scenario. See the
+          <a href="/en/simulators/public-finances/">
+            public finances simulator
+          </a>
+          .
+        </li>
+      </ul>
+    </section>
+
+    <section class="dev-note" id="radar">
+      <h2>Read the polling radar</h2>
+      <p>
+        Use <code>collection: "radar"</code> in <code>polradar_donnees</code> to
+        list series, polling pairs and archived editions. The records give
+        values, units, observations and sources from the same edition. You can
+        ask <code>polradar_answer</code> for the latest Radar edition or the
+        range of comparable observations for a named candidate and
+        configuration.
+      </p>
+      <p>
+        Use the version ID with <code>relations</code> to find the sources.
+        <code>relationType: "comparaison-versions"</code> limits the results to
+        evidence linked to comparisons.
+        <a href="/en/radar/">Open the polling radar</a>.
+      </p>
+    </section>
+
+    <section class="dev-note" aria-labelledby="empty">
+      <h2 id="empty">Check attribution, dates and coverage</h2>
+      <p>
+        A <code>parti</code> record names its collective author in
+        <code>auteur</code>. The associated candidacy is in
+        <code>candidatureAssociee</code>. <code>verifieLe</code> is when the
+        record was checked, a separate date from document publication and source
+        access. <code>passage</code> locates the evidence.
+      </p>
+      <p>
+        Search prioritises phrases in titles and then exact words and prefixes.
+        It recognises terms such as CSG, SMIC, HLM and PAC as well as common
+        English policy phrases. The <code>alphabetique</code> sort orders by
+        title and then ID.
+      </p>
+      <p>
+        Use <code>scope: "archive"</code> for past programmes. Historical
+        records link to their edition, while <code>liensDossierCourant</code>{' '}
+        and
+        <code>statutCandidatureActuel</code> describe the current dossier.
+        <code>candidateStatus</code> accepts <code>toutes</code> (the default),
+        <code>actives</code> or <code>retirees</code>. Check <code>total</code>
+        to tell an empty search from a page after the end of the results.
+      </p>
+      <p>
+        <code>polradar_territoires</code> accepts an INSEE municipality code.
+        <code>polradar_methodologie</code> explains the project’s reading rules.
+      </p>
+    </section>
+    <section class="dev-note" aria-labelledby="benchmark-mcp">
+      <h2 id="benchmark-mcp">How the tools and answers are evaluated</h2>
+      <p>
+        Structured tests check facts and their sources using known requests.
+        Search tests check which records rank first. In the free-form French
+        benchmark, a client is given a question, discovers the tools and chooses
+        which requests to make.
+      </p>
+    </section>
+    <nav class="dev-links dev-related" aria-label="Related documentation">
+      <a href="/en/mcp/">MCP setup</a>
+      <a href="/en/data/">Data and REST API</a>
+      <a href="/en/mcp/statistics/">MCP activity</a>
+      <a href="/en/method/">Editorial method</a>
+      <a href="/llms.txt" hreflang="fr">
+        Plain text guide (French)
+      </a>
+    </nav>
+  </div>
+</Base>

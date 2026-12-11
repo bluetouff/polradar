@@ -1,5 +1,6 @@
 import { divergenceLayout, formatMetricValue } from '../lib/divergences.mjs';
 import { svg } from './ui';
+const language = document.documentElement.lang === 'en' ? 'en' : 'fr';
 const panels = [
   ...document.querySelectorAll<HTMLElement>('[data-divergence-panel]'),
 ];
@@ -62,7 +63,7 @@ function draw(panel: HTMLElement) {
                   ? 'end'
                   : 'middle',
           },
-          formatMetricValue(tick.value),
+          formatMetricValue(tick.value, language),
         ),
       );
       return group;
@@ -128,11 +129,17 @@ if (controls && select && panels.length) {
         const url = new URL(location.href);
         url.hash = select.value;
         await navigator.clipboard.writeText(url.href);
-        if (status) status.textContent = 'Lien de la carte copié.';
+        if (status)
+          status.textContent =
+            language === 'en'
+              ? 'Comparison link copied.'
+              : 'Lien de la carte copié.';
       } catch {
         if (status)
           status.textContent =
-            'Copiez l’adresse de cette page pour partager la carte.';
+            language === 'en'
+              ? 'Copy the address of this page to share the comparison.'
+              : 'Copiez l’adresse de cette page pour partager la carte.';
       }
     });
   panels.forEach((panel) => {

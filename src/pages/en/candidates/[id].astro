@@ -5,6 +5,7 @@ import EnglishPolicy from '../../../components/EnglishPolicy.astro';
 import EnglishSource from '../../../components/EnglishSource.astro';
 import Icon from '../../../components/Icon.astro';
 import { documents } from '../../../lib/documents';
+import { englishCoveragePerimeter } from '../../../lib/english-document-register';
 import { englishBriefs } from '../../../lib/english-briefs';
 import { englishQuestions } from '../../../lib/english-questions';
 import { measures, type Candidate } from '../../../lib/data';
@@ -13,6 +14,7 @@ import { portraitFor } from '../../../lib/portraits';
 import {
   englishAffiliation,
   englishBackground,
+  englishCandidateNote,
   englishCandidates,
   englishComparisonUrl,
   englishDate,
@@ -48,6 +50,7 @@ const affiliation = englishAffiliation(candidate);
 const portrait = portraitFor(candidate.id);
 const status = englishSource(candidate.statusSource);
 const background = englishBackground(candidate);
+const note = englishCandidateNote(candidate);
 const frenchPath = '/candidats/' + candidate.id + '/';
 const hasAssetDeclarations = patrimoineProfiles.some(
   ({ id }) => id === candidate.id,
@@ -113,7 +116,7 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
         </div>
         {portrait && (
           <figcaption>
-            <a href={'/credits-photos/#' + candidate.id} hreflang="fr">
+            <a href={'/en/photo-credits/#' + candidate.id}>
               Photo {portrait.credit.year} · credit
             </a>
           </figcaption>
@@ -236,16 +239,17 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
     <aside class="en-stack" aria-label="Profile and sources">
       <section class="en-panel en-stack">
         <h2 id="background">Background</h2>
-        {background ? (
-          <>
-            <p lang={background.lang}>{background.text}</p>
-            <p class="en-note">
-              <EnglishSource source={background.source} />
-            </p>
-            <a href={frenchPath + '#parcours'} hreflang="fr">
-              More background (French)
-            </a>
-          </>
+        {background.length ? (
+          <ul class="en-list">
+            {background.map((entry) => (
+              <li>
+                <p lang={entry.lang}>{entry.text}</p>
+                <p class="en-note">
+                  <EnglishSource source={entry.source} />
+                </p>
+              </li>
+            ))}
+          </ul>
         ) : (
           <p class="en-note">A sourced background is currently unavailable.</p>
         )}
@@ -262,10 +266,14 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
         {status.checked && (
           <p class="en-note">Source checked {englishDate(status.checked)}</p>
         )}
-        <details>
-          <summary>Original status note (French)</summary>
-          <p lang="fr">{candidate.note}</p>
-        </details>
+        {note.lang === 'en' ? (
+          <p>{note.text}</p>
+        ) : (
+          <details>
+            <summary>Original status note (French)</summary>
+            <p lang="fr">{note.text}</p>
+          </details>
+        )}
       </section>
     </aside>
   </div>
@@ -299,7 +307,9 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
           <li>
             <details>
               <summary>
-                <span lang="fr">{review.perimeter}</span>
+                <span lang={englishCoveragePerimeter(review.perimeter).lang}>
+                  {englishCoveragePerimeter(review.perimeter).text}
+                </span>
                 <span class="en-note">
                   {review.reviewed} of {review.total} sections reviewed
                 </span>
@@ -326,11 +336,11 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
                       <ul>
                         {unit.measureIds.map((id) => {
                           const item = englishPolicy(measuresById.get(id)!);
-                          const lang = item.detailHref ? 'en' : 'fr';
+                          const lang = item.recordHref ? 'en' : 'fr';
                           return (
                             <li>
                               <a
-                                href={item.detailHref ?? item.href}
+                                href={item.recordHref ?? item.href}
                                 lang={item.lang}
                                 hreflang={lang}
                               >

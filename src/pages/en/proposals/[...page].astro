@@ -1,0 +1,40 @@
+---
+import Base from '../../../layouts/Base.astro';
+import EnglishProposalDirectory from '../../../components/EnglishProposalDirectory.astro';
+import { currentProgrammeRecords } from '../../../lib/english-topic-directories';
+import { measures } from '../../../lib/data';
+import { pagePath, pagesFor } from '../../../lib/pagination';
+
+export function getStaticPaths() {
+  return pagesFor(currentProgrammeRecords.length).map((page) => ({
+    params: { page: page === 1 ? undefined : 'page/' + page },
+    props: { page },
+  }));
+}
+const { page } = Astro.props;
+const n = new Intl.NumberFormat('en-GB');
+const description =
+  n.format(currentProgrammeRecords.length) +
+  ' current records and ' +
+  n.format(measures.length - currentProgrammeRecords.length) +
+  ' archived records from 2022.';
+---
+
+<Base
+  language="en"
+  alternatePath={pagePath('/mesures/', page)}
+  title={
+    'Campaign proposals and positions' + (page > 1 ? ' · page ' + page : '')
+  }
+  description="Read French presidential campaign proposals and party positions in English, with original sources and edition dates."
+  mainClass="en-shell"
+>
+  <EnglishProposalDirectory
+    title="Campaign proposals and positions"
+    description={description}
+    icon="mesures"
+    base="/en/proposals/"
+    page={page}
+    records={currentProgrammeRecords}
+  />
+</Base>

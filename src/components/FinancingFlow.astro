@@ -7,15 +7,32 @@ import {
 } from '../lib/campaign-visuals-view.mjs';
 interface Props {
   map: (typeof financingMaps)[number];
+  language?: 'fr' | 'en';
 }
-const { map } = Astro.props;
+const { map, language = 'fr' } = Astro.props;
+const t = (fr: string, en: string) => (language === 'en' ? en : fr);
 const { entry } = map;
-const flow = financingLayout(map, entry);
+const flow = financingLayout(map, entry, language);
 const rootLines = wrapLabel(entry.label, 28);
 const sourceId = `finance-source-${map.id}`;
+const publishedAmount = formatBudgetAmount(entry, language);
 const rootAmount = entry.allocationDifference
-  ? formatMoney(flow.denominator)
-  : formatBudgetAmount(entry);
+  ? formatMoney(flow.denominator, false, language)
+  : publishedAmount;
+const announced = t('Montant annoncé', 'Published amount');
+const lineTotal = t('Somme des postes', 'Sum of the line items');
+const assumption = t('Hypothèse du projet', 'Assumption in the plan');
+const readSource = t('Consulter la source', 'Read the source');
+const leafReading = (leaf: (typeof flow.leaves)[number]) =>
+  `${leaf.label}${t(' : ', ': ')}${leaf.amount}`;
+const rootReading = `${entry.label}${t(' : ', ': ')}${rootAmount}${entry.allocationDifference ? ', ' + lineTotal.toLocaleLowerCase(language) : ''}`;
+const periods = {
+  annuel: t('PAR AN', 'PER YEAR'),
+  pluriannuel: t('MONTANT PLURIANNUEL', 'MULTI-YEAR TOTAL'),
+  horizon: t('À L’HORIZON ANNONCÉ', 'AT THE STATED DEADLINE'),
+  ponctuel: t('PONCTUEL', 'ONE-OFF'),
+  'non-precise': t('PÉRIODE NON PRÉCISÉE', 'PERIOD UNSPECIFIED'),
+};
 ---
 
 <figure class="financing-figure">
@@ -28,16 +45,24 @@ const rootAmount = entry.allocationDifference
   >
     <title id={`flow-title-${map.id}`}>{map.title}</title>
     <desc id={`flow-desc-${map.id}`}>
-      Montant annoncé : {formatBudgetAmount(entry)}. {entry.horizon}.{' '}
+      {announced}
+      {t(' : ', ': ')}
+      {publishedAmount}. {entry.horizon}.{' '}
       {entry.allocationDifference &&
-        `Somme des postes : ${rootAmount}. ${entry.allocationDifference.note}`}
+        `${lineTotal}${t(' : ', ': ')}${rootAmount}. ${entry.allocationDifference.note}`}
       {map.relation === 'non-chiffree'
-        ? 'La liaison en pointillés représente une contribution dont le montant n’est pas précisé.'
-        : `L’épaisseur des liens représente ${flow.percent ? 'les pourcentages publiés' : 'les montants annoncés'} dans ce seul schéma.`}
+        ? t(
+            'La liaison en pointillés représente une contribution dont le montant n’est pas précisé.',
+            'A dotted link shows a contribution of an unspecified amount.',
+          )
+        : t(
+            `L’épaisseur des liens représente ${flow.percent ? 'les pourcentages publiés' : 'les montants annoncés'} dans ce seul schéma.`,
+            `The width of each link shows its share of the ${flow.percent ? 'published percentages' : 'published amounts'} within this diagram.`,
+          )}
       {flow.leaves
         .map(
           (leaf) =>
-            `${leaf.label} : ${leaf.amount}${leaf.assumed ? ', hypothèse du projet' : ''}`,
+            `${leafReading(leaf)}${leaf.assumed ? ', ' + assumption.toLocaleLowerCase(language) : ''}`,
         )
         .join(' ; ')}
       .
@@ -46,7 +71,8 @@ const rootAmount = entry.allocationDifference
       <a
         href={`#${sourceId}`}
         data-flow-node={leaf.i}
-        aria-label={`${leaf.label} : ${leaf.amount}. Consulter la source`}
+        data-flow-reading={leafReading(leaf)}
+        aria-label={`${leafReading(leaf)}. ${readSource}`}
       >
         <path
           d={leaf.path}
@@ -63,7 +89,8 @@ const rootAmount = entry.allocationDifference
     ))}
     <a
       href={`#${sourceId}`}
-      aria-label={`${entry.label} : ${rootAmount}${entry.allocationDifference ? ', somme des postes' : ''}. Consulter la source`}
+      data-flow-reading={rootReading}
+      aria-label={`${rootReading}. ${readSource}`}
     >
       <rect
         x={flow.root.x}
@@ -75,10 +102,10 @@ const rootAmount = entry.allocationDifference
       />
       <text x={flow.root.x + 24} y={flow.root.y + 42} class="flow-root-kicker">
         {entry.allocationDifference
-          ? 'SOMME DES POSTES'
+          ? lineTotal.toLocaleUpperCase(language)
           : flow.percent
-            ? 'CIBLE APPROXIMATIVE'
-            : 'MONTANT ANNONCÉ'}
+            ? t('CIBLE APPROXIMATIVE', 'APPROXIMATE TARGET')
+            : announced.toLocaleUpperCase(language)}
       </text>
       <text x={flow.root.x + 24} y={flow.root.y + 90} class="flow-total">
         {rootAmount}
@@ -91,22 +118,15 @@ const rootAmount = entry.allocationDifference
         ))}
       </text>
       <text x={flow.root.x + 24} y={flow.root.y + 201} class="flow-root-kicker">
-        {
-          {
-            annuel: 'PAR AN',
-            pluriannuel: 'MONTANT PLURIANNUEL',
-            horizon: 'À L’HORIZON ANNONCÉ',
-            ponctuel: 'PONCTUEL',
-            'non-precise': 'PÉRIODE NON PRÉCISÉE',
-          }[entry.period]
-        }
+        {periods[entry.period]}
       </text>
     </a>
     {flow.leaves.map((leaf) => (
       <a
         href={`#${sourceId}`}
         data-flow-node={leaf.i}
-        aria-label={`${leaf.label} : ${leaf.amount}. Consulter la source`}
+        data-flow-reading={leafReading(leaf)}
+        aria-label={`${leafReading(leaf)}. ${readSource}`}
       >
         <rect
           x={leaf.x}
@@ -136,7 +156,7 @@ const rootAmount = entry.allocationDifference
           ]}
         >
           {leaf.amount}
-          {leaf.assumed ? ' · hypothèse' : ''}
+          {leaf.assumed ? t(' · hypothèse', ' · assumption') : ''}
         </text>
       </a>
     ))}
@@ -144,12 +164,14 @@ const rootAmount = entry.allocationDifference
   <div class:list={['flow-mobile', { 'flow-mobile-reverse': flow.reverse }]}>
     <div class="flow-mobile-total">
       <span>{entry.label}</span>
-      {entry.allocationDifference && <small>Somme des postes</small>}
+      {entry.allocationDifference && <small>{lineTotal}</small>}
       <strong>{rootAmount}</strong>
       <small>{entry.horizon}</small>
     </div>
     <p class="flow-mobile-direction">
-      {flow.reverse ? 'Origines annoncées' : 'Affectations annoncées'}{' '}
+      {flow.reverse
+        ? t('Origines annoncées', 'Proposed sources of funding')
+        : t('Affectations annoncées', 'Proposed allocations')}{' '}
       <span aria-hidden="true">↓</span>
     </p>
     <ol>
@@ -163,10 +185,14 @@ const rootAmount = entry.allocationDifference
             },
           ]}
         >
-          <a href={`#${sourceId}`} data-flow-node={leaf.i}>
+          <a
+            href={`#${sourceId}`}
+            data-flow-node={leaf.i}
+            data-flow-reading={leafReading(leaf)}
+          >
             <span>{leaf.label}</span>
             <strong>{leaf.amount}</strong>
-            {leaf.assumed && <small>Hypothèse du projet</small>}
+            {leaf.assumed && <small>{assumption}</small>}
             {leaf.value !== null && (
               <svg viewBox="0 0 240 6" aria-hidden="true">
                 <rect width="240" height="6" rx="3" class="flow-track" />
@@ -186,12 +212,21 @@ const rootAmount = entry.allocationDifference
   <figcaption>
     {entry.allocationDifference && (
       <p class="flow-source-difference">
-        Total publié : {formatBudgetAmount(entry)}. Somme des postes :{' '}
+        {t('Total publié :', 'Published total:')} {publishedAmount}. {lineTotal}
+        {t(' : ', ': ')}
         {rootAmount}. {entry.allocationDifference.note}
       </p>
     )}
     {map.relation === 'non-chiffree'
-      ? 'Pointillés : montant du financement non précisé. Le coût du dispositif reste affiché séparément.'
-      : `Échelle propre à cette enveloppe · ${flow.percent ? 'parts publiées en pourcentage' : 'liens proportionnels aux montants annoncés'}.`}
+      ? t(
+          'Pointillés : montant du financement non précisé. Le coût du dispositif reste affiché séparément.',
+          'The dotted link shows a funding source with no stated amount. The cost of the proposal is shown separately.',
+        )
+      : t(
+          `Échelle propre à cette enveloppe · ${flow.percent ? 'parts publiées en pourcentage' : 'liens proportionnels aux montants annoncés'}.`,
+          flow.percent
+            ? 'This chart uses the percentages published in the source.'
+            : 'Link widths are proportional to the amounts within this diagram.',
+        )}
   </figcaption>
 </figure>

@@ -10,9 +10,9 @@ export const nuclearPowerQuestion = 'What are the proposals on nuclear power?';
 export const nuclearDeterrenceQuestion =
   'What are the proposals on nuclear deterrence?';
 
-export function englishQuestionPath(question, { revision, search } = {}) {
+export function englishQuestionPath(question, { revision, search, ask } = {}) {
   const values = new URLSearchParams({ 'q-local': question });
   if (revision) values.set('revision', revision);
   if (search) values.set('mode', 'recherche');
-  return englishSearchPath + '#' + values.toString();
+  return (ask ? '/en/ask/' : englishSearchPath) + '#' + values.toString();
 }

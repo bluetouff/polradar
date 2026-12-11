@@ -25,6 +25,7 @@ var englishTopicPhrases = []englishAlias{
 	alias("inheritance tax(?:es)?", "droits de succession"),
 	alias("health ?care (?:reforms?|overhaul)", "réforme de la santé"),
 	alias("housing (?:shortage|crisis)", "crise du logement"),
+	alias("housing (?:supply|production)", "production de logements"),
 	alias("immigration policy", "politique d’immigration"),
 	alias("public spending", "dépenses publiques"),
 	alias("defen[cs]e spending", "dépenses de défense"),

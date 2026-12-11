@@ -1,0 +1,165 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import { meta } from '../../../lib/data';
+import { englishDate } from '../../../lib/english';
+import {
+  pressDescriptionEn,
+  pressFigures,
+  englishPartnerMail,
+  englishCorrectionMail,
+  pressAddress,
+} from '../../../lib/press';
+import '../../../styles/presse.css';
+
+const resources = [
+  {
+    icon: 'sondages',
+    title: 'Illustrate a story',
+    text: 'Use the chart of inflation in France, with its unit, period and Eurostat source. Choose a fixed edition for your archive or the updating version to track the series.',
+    url: '/en/studio/',
+    link: 'Open the chart studio',
+  },
+  {
+    icon: 'donnees',
+    title: 'Build a reporting dataset',
+    text: 'The exports include each proposal’s identifier, author and source references. Save the versioned archive to retrieve the edition used in your reporting.',
+    url: '/en/api/',
+    link: 'Access the data',
+  },
+  {
+    icon: 'vote',
+    title: 'Check a vote',
+    text: 'Find the subject of the text, positions recorded by name and the institution’s official record. Related dossiers compare votes with programme commitments.',
+    url: '/en/votes/',
+    link: 'Browse the vote records',
+  },
+];
+const logos = [
+  {
+    url: '/marque/polradar.svg',
+    label: 'For light backgrounds',
+    surface: 'light',
+  },
+  {
+    url: '/marque/polradar-clair.svg',
+    label: 'For dark backgrounds',
+    surface: 'dark',
+  },
+];
+---
+
+<Base
+  language="en"
+  title="Press and media partnerships"
+  description="Polradar’s media kit, corpus figures, charts, licensing terms and editorial contacts."
+>
+  <div class="press-desk">
+    <header class="press-lead">
+      <div class="press-lead-copy">
+        <h1>Press and media partnerships</h1>
+        <p>{pressDescriptionEn}</p>
+        <div class="press-actions">
+          <a href="#partenariat" class="press-primary">
+            <Icon name="mail" /> Propose a partnership
+          </a>
+          <a href="/en/press/media-kit.txt" download="polradar-media-kit.txt">
+            <Icon name="download" /> Download the media kit <small>TXT</small>
+          </a>
+        </div>
+      </div>
+      <div class="press-snapshot">
+        <p>
+          Corpus as of{' '}
+          <time datetime={meta.corpusUpdated}>
+            {englishDate(meta.corpusUpdated)}
+          </time>
+        </p>
+        <dl>
+          {pressFigures.map(({ value, labelEn }) => (
+            <div>
+              <dt>{labelEn}</dt>
+              <dd>{value.toLocaleString('en-GB')}</dd>
+            </div>
+          ))}
+        </dl>
+        <a href="/en/coverage/">
+          See the figures and their scope <Icon name="arrow" />
+        </a>
+      </div>
+    </header>
+    <section class="press-tools" aria-labelledby="formats-presse">
+      <h2 id="formats-presse">For your newsroom</h2>
+      <div class="press-formats">
+        {resources.map(({ icon, title, text, url, link }) => (
+          <article>
+            <Icon name={icon} />
+            <h3>{title}</h3>
+            <p>{text}</p>
+            <a href={url}>
+              {link} <Icon name="arrow" />
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+    <div class="press-split">
+      <section class="press-contact" aria-labelledby="partenariat">
+        <h2 id="partenariat">Media partnerships</h2>
+        <p>
+          If you’re planning local coverage, a data column or a regular look at
+          campaign proposals, tell us the subject and format. We can work with
+          you on a selection of sources, an embeddable chart or a data export
+          for your publication.
+        </p>
+        <p>
+          Include your outlet, schedule and contact person. Each newsroom
+          retains editorial control over its own coverage.
+        </p>
+        <a class="press-primary" href={englishPartnerMail}>
+          <Icon name="mail" /> Email us about a partnership
+        </a>
+        <small>{pressAddress}</small>
+      </section>
+      <section class="press-material" aria-labelledby="mediakit">
+        <h2 id="mediakit">Logos and reuse</h2>
+        <div class="press-assets">
+          {logos.map(({ url, label, surface }) => (
+            <a href={url} download={'polradar-' + surface + '-background.svg'}>
+              <span class:list={['brand-proof', surface]}>
+                <img src={url} width="208" height="48" alt="" />
+              </span>
+              <span>
+                {label} <small>SVG</small>
+                <Icon name="download" />
+              </span>
+            </a>
+          ))}
+        </div>
+        <p>
+          Original articles and charts are available under CC BY 4.0. Rights to
+          the Polradar name, logo and visual identity are reserved. Contact the
+          editorial team about using the logo in your publication.
+        </p>
+        <p>
+          <a href="/en/licences/">Reuse terms</a> ·{' '}
+          <a href="/en/method/">Editorial method</a> ·{' '}
+          <a href="/en/mcp/documentation/">MCP client guide</a>
+        </p>
+      </section>
+    </div>
+    <section class="press-corrections">
+      <div>
+        <h2>Report a correction</h2>
+        <p>
+          Include the URL, the passage to check and the original source. See{' '}
+          <a href="/en/evolution/">the published comparisons</a> for documented
+          changes in proposals.
+        </p>
+      </div>
+      <a href={englishCorrectionMail}>
+        Email the editorial team <Icon name="arrow" />
+      </a>
+    </section>
+  </div>
+</Base>

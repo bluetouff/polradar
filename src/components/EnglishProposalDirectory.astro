@@ -1,0 +1,59 @@
+---
+import EnglishPolicy from './EnglishPolicy.astro';
+import Icon from './Icon.astro';
+import PagedResults from './PagedResults.astro';
+import { candidateById, type Measure } from '../lib/data';
+import {
+  attributionLabel,
+  unspecifiedCollective,
+} from '../lib/attribution.mjs';
+import { englishPolicy } from '../lib/english';
+import { pageRange } from '../lib/pagination';
+import '../styles/english.css';
+
+interface Props {
+  title: string;
+  description: string;
+  icon: string;
+  base: string;
+  page: number;
+  records: Measure[];
+}
+const { title, description, icon, base, page, records } = Astro.props;
+const range = pageRange(records.length, page);
+const visible = records.slice(range.start, range.end).map((measure) => {
+  const author = attributionLabel(
+    measure,
+    candidateById(measure.candidate).name,
+  );
+  return {
+    policy: englishPolicy(measure),
+    author: author === unspecifiedCollective ? 'Party document' : author,
+  };
+});
+---
+
+<header class="page-title feature-title">
+  <span class="feature-emblem">
+    <Icon name={icon} />
+  </span>
+  <div>
+    <h1>{title}</h1>
+    <p>{description}</p>
+  </div>
+  <a class="button" href="/en/search/">
+    Search proposals and sources
+  </a>
+</header>
+<nav class="feature-actions" aria-label="Explore the corpus">
+  <slot />
+  <a href="/en/topics/">Browse by topic</a>
+  <a href="/en/archive/">2022 policy archive</a>
+</nav>
+<PagedResults base={base} page={page} total={records.length} language="en">
+  <div class="en-columns">
+    {visible.map(({ policy, author }) => (
+      <EnglishPolicy item={policy} author={author} linkable />
+    ))}
+  </div>
+</PagedResults>

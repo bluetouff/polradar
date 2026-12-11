@@ -1,0 +1,426 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import MarketRow from './MarketRow.astro';
+import { predictionMarkets } from '../lib/market-data';
+import {
+  leadingMarketQuotes,
+  marketPercent,
+  rankedContracts,
+} from '../lib/markets.mjs';
+import { formatTimestamp } from '../lib/data';
+import '../styles/markets.css';
+
+interface Props {
+  language?: 'fr' | 'en';
+}
+const { language = 'fr' } = Astro.props;
+const english = language === 'en';
+const t = (fr: string, en: string) => (english ? en : fr);
+const title = t('Marchés prédictifs', 'Prediction markets');
+const path = t('/marches-predictifs/', '/en/prediction-markets/');
+const frenchKalshiRules =
+  'Chaque contrat est réglé sur la victoire de la personnalité nommée à la prochaine élection présidentielle française. Les règles propres à chaque contrat sont reproduites ci-dessous.';
+const rules = (original: string) =>
+  original === frenchKalshiRules && english
+    ? 'Each contract settles on whether the person named wins the next French presidential election. The terms of each contract are reproduced below.'
+    : original;
+const providers = predictionMarkets.providers;
+const leading = leadingMarketQuotes(providers);
+const venueNames: Record<string, string> = {
+  polymarket: 'Polymarket',
+  kalshi: 'Kalshi',
+};
+const ticks = [0, 25, 50, 75, 100];
+---
+
+<Base
+  title={title}
+  language={language}
+  section="/marches-predictifs/"
+  description={t(
+    'Contrats sur la prochaine présidentielle française : relevés Polymarket et Kalshi, prix achat/vente, volumes et règles.',
+    'Polymarket and Kalshi contracts on the next French presidential election, with dated quotes, bids, asks, volumes and rules.',
+  )}
+>
+  <header class="page-title feature-title">
+    <span class="feature-emblem">
+      <Icon name="markets" />
+    </span>
+    <div>
+      <h1>{title}</h1>
+      <p>
+        {t(
+          'Suivez les prix des contrats « Oui » sur la victoire à la présidentielle 2027. Ces prix reflètent les échanges sur chaque marché.',
+          'See the prices of “Yes” contracts on who will win France’s 2027 presidential election, as quoted on each exchange.',
+        )}
+      </p>
+    </div>
+  </header>
+  <nav
+    class="section-switch"
+    aria-label={t('Sondages et marchés', 'Polls and markets')}
+  >
+    <a href={t('/sondages/', '/en/polls/')}>
+      {t('Intentions de vote', 'Voting intention polls')}
+    </a>
+    <a href={path} aria-current="page">
+      {title}
+    </a>
+  </nav>
+  {leading.length > 0 && (
+    <figure class="market-overview" aria-labelledby="market-overview-title">
+      <figcaption class="market-overview-heading">
+        <div>
+          <h2 id="market-overview-title">
+            {t('Les prix les plus élevés', 'Highest contract prices')}
+          </h2>
+          <p>
+            {t(
+              'Prix des contrats « Oui », en % du dollar versé si le contrat gagne.',
+              '“Yes” contract prices as a percentage of the $1 paid out if the contract wins.',
+            )}
+          </p>
+        </div>
+        <a href="#market-method">
+          {t('Lire les prix', 'How to read the prices')}
+        </a>
+      </figcaption>
+      <ul class="market-overview-legend">
+        {providers.map((platform) => (
+          <li class={`market-series market-series-${platform.id}`}>
+            <span class="market-series-code" aria-hidden="true">
+              {venueNames[platform.id][0]}
+            </span>
+            <strong>{venueNames[platform.id]}</strong>
+            {platform.status === 'available' ? (
+              <time datetime={platform.observedAt}>
+                {formatTimestamp(platform.observedAt, language)} (Paris)
+              </time>
+            ) : (
+              <span>{t('Flux indisponible', 'Feed unavailable')}</span>
+            )}
+          </li>
+        ))}
+      </ul>
+      <div class="market-overview-axis" aria-hidden="true">
+        <div class="market-axis-numbers">
+          {ticks.map((tick) => (
+            <span>
+              {tick}
+              {t(' %', '%')}
+            </span>
+          ))}
+        </div>
+      </div>
+      <ol class="market-overview-rows">
+        {leading.map(({ label, quotes }) => (
+          <li class="market-overview-row">
+            <strong class="market-overview-name">{label}</strong>
+            <div class="market-overview-quotes">
+              {quotes.map(({ provider, price }) => (
+                <div
+                  class={`market-overview-quote market-series-${provider}`}
+                  role="group"
+                  aria-label={venueNames[provider]}
+                >
+                  <span class="market-series-code" aria-hidden="true">
+                    {venueNames[provider][0]}
+                  </span>
+                  {price === null ? (
+                    <span class="market-overview-unavailable">
+                      {t('Cotation indisponible', 'Quote unavailable')}
+                    </span>
+                  ) : (
+                    <>
+                      <svg
+                        class="market-overview-bar"
+                        viewBox="0 0 100 8"
+                        preserveAspectRatio="none"
+                        aria-hidden="true"
+                      >
+                        <rect
+                          class="market-overview-track"
+                          width="100"
+                          height="8"
+                        />
+                        {ticks.slice(1, -1).map((tick) => (
+                          <line
+                            class="market-overview-tick"
+                            x1={tick}
+                            x2={tick}
+                            y1="0"
+                            y2="8"
+                            vector-effect="non-scaling-stroke"
+                          />
+                        ))}
+                        <rect
+                          class="market-overview-fill"
+                          width={price * 100}
+                          height="8"
+                        />
+                      </svg>
+                      <strong class="market-overview-value">
+                        {marketPercent(price, language)}
+                      </strong>
+                    </>
+                  )}
+                </div>
+              ))}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </figure>
+  )}
+  <div class="market-section-heading">
+    <h2 id="market-contracts">{t('Tous les contrats', 'All contracts')}</h2>
+    <a href="/api/marches-predictifs.json" download>
+      {t('Relevé JSON', 'Download snapshot (JSON)')} ↓
+    </a>
+  </div>
+  <form id="market-filters" class="facet-filters" hidden>
+    <label class="wide-field">
+      {t('Chercher un contrat', 'Find a contract')}
+      <input
+        type="search"
+        id="market-search"
+        placeholder={t('Nom de la personnalité', 'Person’s name')}
+        autocomplete="off"
+      />
+    </label>
+    <label>
+      {t('Plateforme', 'Exchange')}
+      <select id="market-provider">
+        <option value="">{t('Les deux plateformes', 'Both exchanges')}</option>
+        <option value="polymarket">Polymarket</option>
+        <option value="kalshi">Kalshi</option>
+      </select>
+    </label>
+  </form>
+  <p
+    id="market-status"
+    role="status"
+    aria-live="polite"
+    class="results-meta"
+  ></p>
+  <div class="market-boards">
+    {providers.map((provider) => {
+      const rows = rankedContracts(provider.contracts);
+      const available = rows.filter(
+        (row) => row.bid !== null && row.ask !== null,
+      ).length;
+      return (
+        <section
+          class={`market-board venue-${provider.id}`}
+          data-provider={provider.id}
+          data-observed-at={provider.observedAt}
+          aria-labelledby={`venue-${provider.id}`}
+        >
+          <header class="market-board-header">
+            <span class="venue-mark" aria-hidden="true">
+              <Icon
+                name={provider.id === 'polymarket' ? 'markets' : 'exchange'}
+              />
+            </span>
+            <div>
+              <h2 id={`venue-${provider.id}`}>{venueNames[provider.id]}</h2>
+              <p class="market-observed">
+                {t('Relevé du', 'Snapshot from')}{' '}
+                <time datetime={provider.observedAt}>
+                  {formatTimestamp(provider.observedAt, language)} (Paris)
+                </time>
+              </p>
+            </div>
+          </header>
+          <p class="market-freshness small" hidden></p>
+          {provider.status === 'unavailable' ? (
+            <p class="notice">
+              {t(
+                'Flux indisponible lors de ce relevé. Aucune cotation affichée.',
+                'The feed was unavailable when the snapshot was taken. There are no quotes to display.',
+              )}
+            </p>
+          ) : (
+            <>
+              <dl class="market-stats">
+                <div>
+                  <dt>
+                    {t('Carnets complets', 'Contracts with both bid and ask')}
+                  </dt>
+                  <dd>
+                    {available}
+                    <span>
+                      {' '}
+                      / {rows.length} {t('contrats actifs', 'active contracts')}
+                    </span>
+                  </dd>
+                </div>
+                <div>
+                  <dt>
+                    {provider.id === 'polymarket'
+                      ? t(
+                          'Volume total de l’événement',
+                          'Total volume for this event',
+                        )
+                      : t(
+                          'Volume des contrats actifs',
+                          'Volume for active contracts',
+                        )}
+                  </dt>
+                  <dd>
+                    {provider.volume === null ? (
+                      t('Non fourni', 'Not reported')
+                    ) : (
+                      <>
+                        {english && provider.volumeUnit === 'dollars'
+                          ? 'US$'
+                          : ''}
+                        {provider.volume.toLocaleString(t('fr-FR', 'en-GB'), {
+                          maximumFractionDigits: 0,
+                        })}
+                        <span>
+                          {provider.volumeUnit === 'dollars'
+                            ? t(' $', '')
+                            : t(' contrats', ' contracts')}
+                        </span>
+                      </>
+                    )}
+                  </dd>
+                </div>
+              </dl>
+              <ol
+                class="market-list"
+                aria-label={t(
+                  'Contrats des plus cotés aux cotations indisponibles',
+                  'Contracts by price, with unavailable quotes last',
+                )}
+              >
+                {rows.slice(0, 10).map((row) => (
+                  <MarketRow
+                    row={row}
+                    volumeUnit={provider.volumeUnit}
+                    language={language}
+                  />
+                ))}
+              </ol>
+              {rows.length > 10 && (
+                <details class="market-more">
+                  <summary>
+                    {t(
+                      `Les ${rows.length - 10} autres contrats`,
+                      `${rows.length - 10} more contracts`,
+                    )}
+                  </summary>
+                  <ol class="market-list" start="11">
+                    {rows.slice(10).map((row) => (
+                      <MarketRow
+                        row={row}
+                        volumeUnit={provider.volumeUnit}
+                        language={language}
+                      />
+                    ))}
+                  </ol>
+                </details>
+              )}
+              <p class="market-empty notice" hidden>
+                {t(
+                  'Aucun contrat correspondant à ce nom.',
+                  'No contracts match that name.',
+                )}
+              </p>
+            </>
+          )}
+          {provider.status === 'available' && (
+            <details class="market-common-rules">
+              <summary>
+                {t('Règlement commun', 'General rules')}
+                {provider.id === 'polymarket'
+                  ? t(' (texte original)', ' (original text)')
+                  : ''}
+              </summary>
+              <p class="market-rules" lang="en">
+                <strong>{provider.title}</strong>
+              </p>
+              <p
+                class="market-rules"
+                lang={
+                  provider.id === 'polymarket' ||
+                  (english && provider.rules !== rules(provider.rules))
+                    ? 'en'
+                    : 'fr'
+                }
+              >
+                {rules(provider.rules)}
+              </p>
+            </details>
+          )}
+          <footer class="market-board-footer">
+            <a href={provider.url} target="_blank" rel="noopener noreferrer">
+              {provider.id === 'polymarket'
+                ? t('Marché et règles', 'Market and rules')
+                : t('Flux officiel et règles', 'Official feed and rules')}{' '}
+              ↗
+            </a>
+            <a href={provider.apiUrl} target="_blank" rel="noopener noreferrer">
+              {t('API source', 'Source API')} ↗
+            </a>
+          </footer>
+        </section>
+      );
+    })}
+  </div>
+  <section class="poll-method section-space" id="market-method">
+    <div class="register-heading">
+      <h2>{t('Lecture des prix', 'How to read the prices')}</h2>
+      <Icon name="source" />
+    </div>
+    <p>
+      {t(
+        'Le graphique présente au plus cinq intitulés, classés selon le prix le plus élevé observé sur l’une des deux plateformes. Chaque prix indique le milieu entre le meilleur prix acheteur et le meilleur prix vendeur du contrat « Oui ». L’échelle va de 0 à 100 % du remboursement nominal de 1 $. Dans la liste, le segment autour du point représente l’écart achat / vente. Chaque plateforme a son propre relevé horodaté.',
+        'The chart shows up to five names, ranked by the highest price observed on either exchange. Each figure is the midpoint between the best bid and the best ask for the “Yes” contract, expressed as 0–100% of the $1 payout. In the list, the line around each dot shows the bid–ask spread. Each exchange has its own snapshot and timestamp.',
+      )}
+    </p>
+    <p>
+      {t(
+        'Le prix d’un contrat ne mesure pas la part des électeurs soutenant une candidature. Les volumes, la liquidité et les règles diffèrent selon la plateforme ; les prix ne sont ni moyennés ni ramenés à un total de 100 %. La présence d’un nom sur un marché n’établit pas sa candidature.',
+        'The figures show market prices. Voter support comes from polling, and candidacies are documented separately. The exchanges differ in volume, liquidity and rules. We show prices for each exchange separately, without averaging them or scaling them to add up to 100%.',
+      )}
+    </p>
+    <details>
+      <summary>{t('Règlement des contrats', 'How contracts settle')}</summary>
+      <p>
+        {t(
+          'Polymarket inclut un éventuel second tour et prévoit une résolution « Other » si le résultat reste inconnu au 31 décembre 2027 à 23 h 59, heure de l’Est des États-Unis. Sa règle renvoie au consensus de sources crédibles, puis aux résultats du ministère de l’Intérieur en cas d’ambiguïté. Kalshi règle chaque contrat sur la victoire de la personnalité nommée. Les libellés originaux figurent dans chaque ligne.',
+          'Polymarket covers any second round. It resolves to “Other” if the result is still unknown at 11:59 pm US Eastern time on 31 December 2027. Its rules use a consensus of credible reports and defer to the French Interior Ministry’s results if these are ambiguous. Each Kalshi contract settles on whether the person named wins. The list includes the original contract wording.',
+        )}
+      </p>
+      <p>
+        {t(
+          'Les volumes Polymarket sont exprimés en dollars par le fournisseur. Ceux de Kalshi comptent des contrats et ne sont pas des montants investis. La date de modification d’une fiche ne correspond pas nécessairement à sa dernière transaction.',
+          'Polymarket reports volume in US dollars. Kalshi reports the number of contracts. The date when a contract listing was updated can differ from the date of the last trade.',
+        )}
+      </p>
+    </details>
+    <p class="small">
+      <a
+        href="https://docs.polymarket.com/concepts/prices-orderbook"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {t('Prix et carnets Polymarket', 'Polymarket prices and order books')} ↗
+      </a>{' '}
+      ·{' '}
+      <a
+        href="https://docs.kalshi.com/getting_started/quick_start_market_data"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {t('Données publiques Kalshi', 'Kalshi public market data')} ↗
+      </a>
+    </p>
+  </section>
+</Base>
+<script>
+  import '../scripts/markets';
+</script>

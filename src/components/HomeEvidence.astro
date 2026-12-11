@@ -7,7 +7,6 @@ import { statements } from '../lib/economy-data';
 
 import ches from '../data/ches-france-2024.json';
 import { englishVoteCases } from '../lib/english-votes';
-import { englishEconomy } from '../lib/english-economy';
 import { englishProgrammeTracks } from '../lib/english-programme-evolution';
 import { englishPollSurveys } from '../lib/english-polls';
 const { language = 'fr' } = Astro.props as { language?: 'en' | 'fr' };
@@ -66,11 +65,11 @@ const entries = english
         unit: 'dossiers',
       },
       {
-        title: 'Economic indicators',
-        href: '/en/economy/',
+        title: 'Public claims and official figures',
+        href: '/en/economy/claims/',
         icon: 'markets',
-        count: englishEconomy.length,
-        unit: 'Eurostat series',
+        count: statements.length,
+        unit: 'claims checked',
       },
       {
         title: 'Polling surveys',
@@ -85,6 +84,23 @@ const entries = english
         icon: 'historique',
         count: englishProgrammeTracks.length,
         unit: 'timelines',
+      },
+      {
+        title: 'Funding diagrams',
+        href: '/en/funding/',
+        icon: 'exchange',
+        count: financingMaps.length,
+        unit: 'diagrams',
+      },
+      {
+        title: 'Digital policy and current law',
+        href: '/en/digital/law/',
+        icon: 'chiffrement',
+        count: law.sections.reduce(
+          (sum, section) => sum + section.cases.length,
+          0,
+        ),
+        unit: 'cases',
       },
     ]
   : tools;
