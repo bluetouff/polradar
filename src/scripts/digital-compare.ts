@@ -1,5 +1,6 @@
 export {};
 
+const english = document.documentElement.lang === 'en';
 const controls = document.querySelector<HTMLFieldSetElement>(
   '#digital-profile-controls',
 )!;
@@ -49,7 +50,9 @@ function render(requested: string[], save: boolean) {
       '',
       location.pathname + (active.length ? '#' + selection : ''),
     );
-    feedback.textContent = 'Comparaison mise à jour.';
+    feedback.textContent = english
+      ? 'Comparison updated.'
+      : 'Comparaison mise à jour.';
   }
 }
 
@@ -76,9 +79,12 @@ document.querySelector('#digital-copy')!.addEventListener('click', async () => {
     await navigator.clipboard.writeText(
       location.origin + location.pathname + location.hash,
     );
-    feedback.textContent = 'Lien de comparaison copié.';
+    feedback.textContent = english
+      ? 'Comparison link copied.'
+      : 'Lien de comparaison copié.';
   } catch {
-    feedback.textContent =
-      'Vous pouvez copier l’adresse depuis la barre du navigateur.';
+    feedback.textContent = english
+      ? 'Copy the address from your browser’s address bar.'
+      : 'Vous pouvez copier l’adresse depuis la barre du navigateur.';
   }
 });

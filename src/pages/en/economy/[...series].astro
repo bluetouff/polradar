@@ -59,6 +59,9 @@ const periods = { M: 36, Q: 20, A: 12 } as const;
 
   <div class:list={['economy', { 'economy-atlas': !row }]}>
     <nav class="economy-nav" aria-label="Economic data">
+      <a href="/en/economy/claims/">
+        <Icon name="exchange" /> Checks on numerical claims
+      </a>
       <a href="/en/economy/" aria-current={row ? undefined : 'page'}>
         <Icon name="markets" /> Indicators
       </a>

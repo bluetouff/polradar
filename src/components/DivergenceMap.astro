@@ -1,5 +1,5 @@
 ---
-import { collectiveLabel } from '../lib/attribution.mjs';
+import { collectiveLabel, unspecifiedCollective } from '../lib/attribution.mjs';
 import { getImage } from 'astro:assets';
 import {
   divergenceLayout,
@@ -7,6 +7,13 @@ import {
   formatMetricValue,
 } from '../lib/divergences.mjs';
 import { initials, scopes } from '../lib/data';
+import {
+  englishPolicyDetail,
+  englishPolicyRecord,
+  englishScope,
+  englishTopics,
+} from '../lib/english';
+import { englishDivergenceCopy } from '../lib/english-divergences';
 import { portraitFor } from '../lib/portraits';
 import SourceLinks from './SourceLinks.astro';
 import Icon from './Icon.astro';
@@ -15,8 +22,25 @@ interface Props {
     typeof import('../lib/divergences.mjs').divergenceGroups
   >[number];
   related?: { id: string; label: string; total: number };
+  language?: 'fr' | 'en';
 }
-const { group, related } = Astro.props;
+const { group, related, language = 'fr' } = Astro.props;
+const english = language === 'en';
+const t = (fr: string, en: string) => (english ? en : fr);
+const copy = english ? englishDivergenceCopy : (text: string) => text;
+const title = copy(group.label);
+const unit = copy(group.unit);
+const name = (label: string) =>
+  english && label === unspecifiedCollective ? 'Party document' : label;
+const scope = english ? englishScope : scopes;
+const themeLabel = english
+  ? (englishTopics.find(({ id }) => id === group.theme)?.label ??
+    group.themeLabel)
+  : group.themeLabel;
+const translation = (measure: (typeof group.values)[number]['measure']) =>
+  english
+    ? englishPolicyRecord(`${measure.id}-v${measure.revision}`)
+    : undefined;
 const layout = divergenceLayout(group.values, 720);
 const faces = new Map(
   await Promise.all(
@@ -45,27 +69,29 @@ const faces = new Map(
     }),
   ),
 );
-const format = (value: number) => formatMetricValue(value);
-const exact = (value: number) => formatDivergenceValue(value, group.unit);
+const format = (value: number) => formatMetricValue(value, language);
+const exact = (value: number) =>
+  formatDivergenceValue(value, group.unit, language, unit);
 ---
 
 <section
   class="divergence-panel"
   id={group.id}
   data-divergence-panel
-  data-axis-label={group.label}
+  data-axis-label={title}
 >
   <header class="divergence-panel-heading">
-    <p>{group.themeLabel}</p>
-    <h2>{group.label}</h2>
+    <p>{themeLabel}</p>
+    <h2>{title}</h2>
     <span>
-      {group.values.length} candidats et partis · {group.unit}
+      {group.values.length} {t('candidats et partis', 'candidates and parties')}{' '}
+      · {unit}
     </span>
   </header>
   {related && (
     <a class="divergence-related" href={`#${related.id}`}>
-      {related.label} · {related.total} candidats et partis{' '}
-      <Icon name="arrow" />
+      {copy(related.label)} · {related.total}{' '}
+      {t('candidats et partis', 'candidates and parties')} <Icon name="arrow" />
     </a>
   )}
   <figure class="divergence-figure">
@@ -75,7 +101,7 @@ const exact = (value: number) => formatDivergenceValue(value, group.unit);
       height={layout.height}
       viewBox={`0 0 ${layout.width} ${layout.height}`}
       role="img"
-      aria-label={`${group.label} en ${group.unit}. ${group.values.map((row) => `${row.name} : ${exact(row.value)}`).join('. ')}`}
+      aria-label={`${title} ${t('en', 'in')} ${unit}. ${group.values.map((row) => `${name(row.name)}${t(' : ', ': ')}${exact(row.value)}`).join('. ')}`}
     >
       <g data-axis-ticks>
         {layout.ticks.map((tick, index) => (
@@ -113,6 +139,7 @@ const exact = (value: number) => formatDivergenceValue(value, group.unit);
       {group.values.map((row, index) => {
         const point = layout.points[index],
           face = faces.get(row.measureId);
+        const record = translation(row.measure);
         return (
           <g
             data-divergence-point
@@ -129,10 +156,10 @@ const exact = (value: number) => formatDivergenceValue(value, group.unit);
               y2={layout.axisY}
             />
             <a
-              href={`/mesures/${row.measureId}/`}
-              aria-label={`${row.name}, ${exact(row.value)} : lire la proposition`}
+              href={record?.href ?? `/mesures/${row.measureId}/`}
+              aria-label={`${name(row.name)}, ${exact(row.value)}${t(' : lire la proposition', '. Read the proposal')}`}
             >
-              <title>{row.name} : {exact(row.value)}</title>
+              <title>{name(row.name)}{t(' : ', ': ')}{exact(row.value)}</title>
               <circle
                 data-halo
                 class="divergence-halo"
@@ -143,6 +170,8 @@ const exact = (value: number) => formatDivergenceValue(value, group.unit);
               {face ? (
                 <svg
                   data-face
+                  aria-hidden="true"
+                  focusable="false"
                   x={point.x - 25}
                   y={point.y - 25}
                   width="50"
@@ -168,7 +197,7 @@ const exact = (value: number) => formatDivergenceValue(value, group.unit);
                   y={point.y + 4}
                   text-anchor="middle"
                 >
-                  {initials(row.name)}
+                  {initials(name(row.name))}
                 </text>
               )}
               <text
@@ -186,13 +215,23 @@ const exact = (value: number) => formatDivergenceValue(value, group.unit);
       })}
     </svg>
     <figcaption>
-      Cibles annoncées en {group.unit}. Les modalités de chaque proposition
-      figurent ci-dessous.
+      {t(
+        `Cibles annoncées en ${unit}. Les modalités de chaque proposition figurent ci-dessous.`,
+        `Published targets in ${unit}. The conditions for each proposal are listed below.`,
+      )}
       {group.key === 'smic-mensuel-net' &&
-        ' Cet axe compare les montants mensuels nets. Les annonces brutes ou sans base précisée figurent dans les dossiers.'}
+        t(
+          ' Cet axe compare les montants mensuels nets. Les annonces brutes ou sans base précisée figurent dans les dossiers.',
+          ' This chart compares monthly amounts after deductions. Gross amounts and figures with an unspecified basis are listed in the dossiers.',
+        )}
       {group.key === 'places-prison-supplementaires' && (
-        <a href="/questions/places-prison/">
-          Comparer les calendriers et les propositions sans nombre de places.
+        <a
+          href={t('/questions/places-prison/', '/en/questions/places-prison/')}
+        >
+          {t(
+            'Comparer les calendriers et les propositions sans nombre de places.',
+            'Compare schedules and proposals where no number of places is given.',
+          )}
         </a>
       )}
     </figcaption>
@@ -200,6 +239,9 @@ const exact = (value: number) => formatDivergenceValue(value, group.unit);
   <div class="divergence-records">
     {group.values.map((row) => {
       const { measure } = row;
+      const record = translation(measure);
+      const detail = english ? englishPolicyDetail(measure) : undefined;
+      const fallback = english && !record ? 'fr' : undefined;
       return (
         <article
           class="divergence-record"
@@ -208,7 +250,7 @@ const exact = (value: number) => formatDivergenceValue(value, group.unit);
           }
         >
           <header>
-            <span class="divergence-record-name">{row.name}</span>
+            <span class="divergence-record-name">{name(row.name)}</span>
             <strong>
               {group.unit === 'ans' &&
               !Number.isInteger(row.value) &&
@@ -216,27 +258,39 @@ const exact = (value: number) => formatDivergenceValue(value, group.unit);
                 exact(row.value)
               ) : (
                 <>
-                  {format(row.value)} <small>{group.unit}</small>
+                  {format(row.value)} <small>{unit}</small>
                 </>
               )}
             </strong>
           </header>
           <p class="divergence-scope">
-            {scopes[measure.scope]} · {measure.edition}
+            {scope[measure.scope]} ·{' '}
+            <span lang={english && !detail ? 'fr' : undefined}>
+              {detail?.edition ?? measure.edition}
+            </span>
           </p>
           <h3>
-            <a href={`/mesures/${measure.id}/`}>{measure.title} ↗</a>
+            <a
+              href={record?.href ?? `/mesures/${measure.id}/`}
+              lang={fallback}
+              hreflang={fallback}
+            >
+              {record?.title ?? measure.title} ↗
+            </a>
           </h3>
-          <p>{measure.description}</p>
+          <p lang={fallback}>{record?.summary ?? measure.description}</p>
           {measure.timing && (
             <p class="divergence-detail">
               <Icon name="clock" />
-              <span>{measure.timing}</span>
+              <span lang={english && !detail?.timing ? 'fr' : undefined}>
+                {detail?.timing ?? measure.timing}
+              </span>
             </p>
           )}
           <SourceLinks
             ids={[...new Set(measure.sourceRefs.map((ref) => ref.sourceId))]}
             compact
+            language={language}
           />
         </article>
       );

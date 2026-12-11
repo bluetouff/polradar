@@ -103,3 +103,36 @@ func TestHousingScopePreservesOtherQuestions(t *testing.T) {
 		}
 	}
 }
+
+func TestPublishedEnglishHousingScopes(t *testing.T) {
+	store := publishedStore(t)
+	c, err := store.load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if c.commit == answerLegacyCommit {
+		t.Skip("edition predates the reviewed housing scopes")
+	}
+	h := handler(store, openUsage(t.TempDir(), time.Now()))
+	response := answerArgsThroughTransports(t, h, answerArgs{
+		Question:         "Compare Fabien Roussel and Édouard Philippe on housing production at the FNAIM congress.",
+		ExpectedRevision: c.commit,
+		Language:         "en",
+	})
+	expectComparisonFields(t, response.Data, map[string]any{
+		"/etat":                  "documente",
+		"/presentation/language": "en",
+	})
+	raw, err := json.Marshal(response.Data)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, path := range []string{
+		"/en/records/roussel-campagne-produire-200000-logements-sociaux-par-an/",
+		"/en/records/philippe-construire-quatre-millions-de-logements-en-dix-ans/",
+	} {
+		if !strings.Contains(string(raw), path) {
+			t.Errorf("missing reviewed source link %s", path)
+		}
+	}
+}

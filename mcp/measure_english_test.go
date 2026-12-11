@@ -82,6 +82,9 @@ func TestPublishedEnglishMeasureReadsMatchEdition(t *testing.T) {
 			if want.URL != "" {
 				fields["/url"] = want.URL
 			}
+			if want.DetailURL != "" {
+				fields["/detailUrl"] = site + "/en/records/" + sample.id + "/"
+			}
 			expectComparisonFields(t, translation, fields)
 		}
 		delete(record, "presentation")

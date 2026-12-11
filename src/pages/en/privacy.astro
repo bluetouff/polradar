@@ -1,0 +1,261 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+
+<Base
+  language="en"
+  title="Privacy policy"
+  description="How Polradar handles personal data in its search, public records and browser storage, and how to exercise your GDPR rights."
+>
+  <header class="page-title">
+    <h1>Privacy policy</h1>
+    <p>
+      Last updated <time datetime="2026-12-07">7 December 2026</time>
+    </p>
+  </header>
+  <article class="prose">
+    <p>
+      This notice covers polradar.fr, its API and MCP server, and the personal
+      data published in its corpus. The data controller is Olivier Laurelli, a
+      registered French sole trader (EI), SIREN 809 005 010. Contact him at
+      <a href="mailto:olivier@l0g.fr">olivier@l0g.fr</a> or use the details in
+      the
+      <a href="/en/legal/#editeur">legal notice</a>.
+    </p>
+    <nav aria-label="Privacy policy contents">
+      <ul>
+        <li>
+          <a href="#navigation">Browsing and logs</a>
+        </li>
+        <li>
+          <a href="#recherche">Search, API and MCP</a>
+        </li>
+        <li>
+          <a href="#stockage-local">Browser storage</a>
+        </li>
+        <li>
+          <a href="#corpus">Data about people named in our records</a>
+        </li>
+        <li>
+          <a href="#contacts">
+            Correspondence, contributions and third-party services
+          </a>
+        </li>
+        <li>
+          <a href="#vos-droits">Your rights</a>
+        </li>
+      </ul>
+    </nav>
+
+    <h2 id="navigation">Browsing and logs</h2>
+    <p>
+      Anyone can browse the site without an account. Public pages set no cookies
+      and carry no advertising, tracking pixels or third-party analytics
+      scripts. Polradar hosts its own fonts.
+    </p>
+    <p>
+      Access logs may include the IP address, date and time, request method and
+      path, HTTP status, amount of data transferred, user agent and, when sent,
+      the referrer. The publisher’s legitimate interest under Article 6(1)(f) of
+      the GDPR is to keep the service secure, diagnose errors and understand
+      usage so the site can operate. Only service administrators can access
+      these logs and private reports.
+    </p>
+    <p>
+      Polradar’s dedicated access log rotates daily, keeping the current log and
+      14 archives. GoAccess analyses usage on the server from those logs. The
+      private report omits IP addresses, raw user agents, full referrers and URL
+      parameters. Daily totals may be kept in aggregate. The host’s rotation
+      policy governs error and security logs, which may contain technical
+      details of a request or response during an incident.
+    </p>
+    <p>
+      The publisher may consult a private Google Search Console report to
+      monitor visibility in Google results. It includes impressions, clicks,
+      pages and Google search queries over 28 days. Each valid new report
+      replaces the previous one. Google collects the data through its search
+      engine.
+    </p>
+
+    <h2 id="recherche">Search, API and MCP</h2>
+    <p>
+      Catalogue search and standard filters run in your browser. If you request
+      a sourced answer or search for passages on the server, your text and
+      filters are sent to Polradar in the body of an HTTPS POST request. The
+      service uses the data to query the corpus and return the result. It keeps
+      no application history of questions and makes no calls to an external
+      model. This feature is optional. Avoid entering contact details or private
+      information about yourself or others.
+    </p>
+    <p>
+      IP addresses are also used to temporarily limit requests and keep the API
+      and MCP server available. The per-address counters are held in memory and
+      reset on the first request in a new minute. The legal basis is the
+      publisher’s legitimate interest in providing documentary search and
+      preventing abuse. The distributed configuration excludes dynamic API and
+      MCP routes from the dedicated access log. For a free-text question from an
+      API client, use the POST request set out in the
+      <a href="/api/" hreflang="fr">
+        API documentation
+      </a>
+      . Parameters in a GET request are part of its URL and may be retained by
+      the client or an intermediary.
+    </p>
+    <p>
+      The <a href="/en/mcp/statistics/">public MCP statistics</a>
+      count calls by day and tool over a rolling 30-day window. They contain no
+      IP addresses, question text or answer contents. If you use a third-party
+      MCP client, its own policy applies to the data you give it.
+    </p>
+    <p>
+      New shared search and comparison links use the part of the address after
+      the “#”, which stays in the browser when you open the link. Older
+      comparison links may still contain parameters sent to the server. Anyone
+      you share a link with can read what it contains.
+    </p>
+
+    <h2 id="stockage-local">Browser storage</h2>
+    <p>
+      The following features store items you choose in your browser. This
+      storage sends no data to Polradar. To clear it, use the control in the
+      relevant feature or delete the site’s data in your browser settings.
+    </p>
+    <ul>
+      <li>
+        <a href="/suivi/" hreflang="fr">
+          My tracking
+        </a>{' '}
+        stores the candidates and topics you follow and the date of your last
+        visit to that section. The “Effacer mon suivi” button resets those
+        choices. Saved searches and comparisons remain there until you remove
+        them.
+      </li>
+      <li>
+        <a href="/suivi/enquetes/" hreflang="fr">
+          Investigation dossiers
+        </a>{' '}
+        store your titles, notes and references locally until you delete the
+        dossier. You retain control of the files you export.
+      </li>
+      <li>
+        Search can keep filters and answers in the current tab for up to 30
+        minutes. The control for clearing the tab’s context removes them sooner.
+        Where a question is transferred between pages in the same tab, it is
+        stored temporarily and removed once read.
+      </li>
+      <li>
+        “Garder hors ligne” saves a record and caches the reader files at your
+        request. Each new save replaces the previous one. Use “Effacer la copie
+        et le cache” in the{' '}
+        <a href="/hors-ligne/v1/" hreflang="fr">
+          offline reader
+        </a>
+        to remove both.
+      </li>
+    </ul>
+    <p>Your chosen feed reader manages RSS subscriptions.</p>
+
+    <h2 id="corpus">Data about people named in our records</h2>
+    <p>
+      Polradar gathers data from other sources to document the campaign and
+      allow the public to check commitments, votes and statements. The corpus
+      mostly covers candidates, elected officials, campaign staff and others
+      named for their public role. Records may contain names, roles, stated
+      affiliations, portraits, public positions, named votes or information from
+      published presidential asset declarations.
+    </p>
+    <p>
+      Sources include campaign websites, parties, legislatures, the French
+      public ethics authority (HATVP), official publications and the media
+      outlets cited. Dates and references are listed in each record and in the
+      <a href="/en/sources/">source catalogue</a>. The publisher relies on a
+      legitimate interest in informing the public about politics and preserving
+      a traceable record of commitments and decisions, weighed against the
+      rights of those concerned. Data revealing political opinions may be
+      processed under Article 9(2)(e) of the GDPR where the person has
+      manifestly made it public, for example by publishing a position in their
+      own programme.
+    </p>
+    <p>
+      Selected information is publicly available in the records and, depending
+      on the dataset, through <a href="/en/data/">open data</a>, the API, MCP or
+      versioned releases. The publisher retains it while its documentary and
+      historical value justifies publication, taking its nature and context into
+      account. Polradar can correct copies it controls. Third parties may still
+      hold previously downloaded, indexed or republished copies. Reuse of
+      exports remains subject to personal data rules and the
+      <a href="/en/licences/">applicable licences</a>.
+    </p>
+
+    <h2 id="contacts">
+      Correspondence, contributions and third-party services
+    </h2>
+    <p>
+      When you write to the publisher, the publisher receives your email
+      address, message, any information you include and any attachments.
+      Handling enquiries, reports and corrections is in the publisher’s
+      legitimate interest. Requests to exercise rights are handled under the
+      obligations of the GDPR. The publisher and the service providers needed to
+      deliver and host email can access these messages. OVHcloud receives mail
+      for l0g.fr. Messages are kept while the request is dealt with and followed
+      up, and afterwards when needed to satisfy a legal obligation or defend a
+      right.
+    </p>
+    <p>
+      The option to suggest an official source opens a public GitHub form. Your
+      GitHub username and submission are visible on that service. Send only a
+      link to an official document. Polradar reviews it for inclusion in the
+      source catalogue and records its decision in the issue, which remains
+      visible after closure. GitHub also hosts the repository and public corpus
+      releases. Its
+      <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement#international-data-transfers">
+        privacy policy
+      </a>
+      sets out how GitHub processes data outside the European Economic Area,
+      including in the United States. It describes the safeguards it uses,
+      including standard contractual clauses and the EU–US Data Privacy
+      Framework.
+    </p>
+    <p>
+      The support link opens l0g.fr, whose
+      <a href="https://l0g.fr/rgpd/" hreflang="fr">
+        GDPR notice
+      </a>{' '}
+      explains how it handles contributions. When you open an external source,
+      the site you visit applies its own privacy policy.
+    </p>
+
+    <h2 id="vos-droits">Your rights</h2>
+    <p>
+      You can request access to your data, rectification, erasure or restriction
+      of processing. The right to data portability applies in the circumstances
+      set out in the GDPR. You can also give directions on what should happen to
+      your data after your death.
+    </p>
+    <p>
+      <strong>Right to object.</strong> You can object to processing based on
+      legitimate interests on grounds relating to your particular situation.
+    </p>
+    <p>
+      These activities involve no solely automated decisions that have legal or
+      similarly significant effects.
+    </p>
+    <p>
+      Send your request to <a href="mailto:olivier@l0g.fr">olivier@l0g.fr</a>.
+      If it concerns a record or export, include the URL and the data concerned.
+      The publisher may ask for proof of identity if there is reasonable doubt
+      and will respond within one month. That period can be extended by up to
+      two further months due to the complexity or number of requests. The
+      publisher will explain any extension within the first month.
+    </p>
+    <p>
+      If you believe the processing infringes your rights, you can
+      <a href="https://www.cnil.fr/fr/adresser-une-plainte" hreflang="fr">
+        lodge a complaint with the CNIL
+      </a>
+      online or by post. The{' '}
+      <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng">GDPR</a> sets
+      out the conditions for exercising those rights.
+    </p>
+  </article>
+</Base>

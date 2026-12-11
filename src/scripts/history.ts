@@ -7,6 +7,32 @@ import {
 } from '../lib/history-dates.mjs';
 import type { Measure, MeasureVersion } from '../lib/data';
 import { versionKinds } from '../lib/labels';
+import {
+  englishVersionKinds,
+  policyRevisionNote,
+} from '../lib/english-policy-history';
+
+const language = document.documentElement.lang === 'en' ? 'en' : 'fr';
+const english = language === 'en';
+const t = (fr: string, en: string) => (english ? en : fr);
+const kinds = english ? englishVersionKinds : versionKinds;
+const locale = t('fr-FR', 'en-GB');
+const dayFormatter = new Intl.DateTimeFormat(locale, {
+  dateStyle: 'long',
+  timeZone: 'Europe/Paris',
+});
+const dayLabel = (value: string) =>
+  english ? dayFormatter.format(new Date(value + 'T12:00:00Z')) : date(value);
+
+function sourceText<T extends HTMLElement>(node: T, lang: 'en' | 'fr' = 'fr') {
+  if (english) node.lang = lang;
+  return node;
+}
+function originalLink(label: string, href: string) {
+  const link = anchor(label, href);
+  if (english) link.hreflang = 'fr';
+  return link;
+}
 const form = document.querySelector<HTMLFormElement>('#history-form')!,
   choice = document.querySelector<HTMLSelectElement>('#history-measure')!,
   mode = document.querySelector<HTMLSelectElement>('#history-mode')!,
@@ -18,42 +44,42 @@ const form = document.querySelector<HTMLFormElement>('#history-form')!,
   result = document.querySelector<HTMLElement>('#history-result')!,
   status = document.querySelector<HTMLElement>('#history-status')!;
 const labels: Record<string, string> = {
-  title: 'Titre',
-  description: 'Proposition',
-  beneficiaries: 'Bénéficiaires',
-  timing: 'Calendrier',
-  financing: 'Financement',
-  metrics: 'Paramètres chiffrés',
-  amounts: 'Montants',
-  sourceRefs: 'Références',
-  scope: 'Nature du document',
-  partyAuthor: 'Auteur collectif',
-  edition: 'Édition',
-  checked: 'Date de consultation',
+  title: t('Titre', 'Title'),
+  description: t('Proposition', 'Proposal'),
+  beneficiaries: t('Bénéficiaires', 'Who it applies to'),
+  timing: t('Calendrier', 'Timing'),
+  financing: t('Financement', 'Funding'),
+  metrics: t('Paramètres chiffrés', 'Figures'),
+  amounts: t('Montants', 'Amounts'),
+  sourceRefs: t('Références', 'References'),
+  scope: t('Nature du document', 'Type of document'),
+  partyAuthor: t('Auteur collectif', 'Collective author'),
+  edition: t('Édition', 'Edition'),
+  checked: t('Date de consultation', 'Access date'),
 };
 function value(key: string, input: any) {
   if (input === null || input === undefined || input.length === 0)
-    return 'Non renseigné';
+    return t('Non renseigné', 'Unspecified');
   if (key === 'metrics')
     return input
       .map(
         (row: any) =>
-          `${row.label} : ${row.value.toLocaleString('fr-FR')} ${row.unit}`,
+          `${row.label} : ${row.value.toLocaleString(locale)} ${row.unit}`,
       )
       .join('\n');
   if (key === 'amounts')
     return input
       .map(
         (row: any) =>
-          `${row.label} : ${row.value.toLocaleString('fr-FR')} ${row.unit} / ${row.period} ${row.basis === 'non-applicable' ? '' : row.basis}`,
+          `${row.label} : ${row.value.toLocaleString(locale)} ${row.unit} / ${row.period} ${row.basis === 'non-applicable' ? '' : row.basis}`,
       )
       .join('\n');
   if (key === 'sourceRefs')
     return input.map((row: any) => row.locator).join('\n');
-  if (key === 'checked') return date(input);
+  if (key === 'checked') return dayLabel(input);
   return String(input);
 }
-const timestamp = new Intl.DateTimeFormat('fr-FR', {
+const timestamp = new Intl.DateTimeFormat(locale, {
   dateStyle: 'long',
   timeStyle: 'short',
   timeZone: 'Europe/Paris',
@@ -66,7 +92,7 @@ type State = { version: MeasureVersion | null; day?: string };
 function versionColumn(state: State, path: string, showValue: boolean) {
   const side = el('div');
   if (state.day) {
-    const day = el('time', date(state.day));
+    const day = el('time', dayLabel(state.day));
     day.dateTime = state.day;
     const label = el('strong');
     label.append(day);
@@ -75,28 +101,38 @@ function versionColumn(state: State, path: string, showValue: boolean) {
   const version = state.version;
   if (!version) {
     side.append(
-      el('p', 'Aucune version datée à cette date dans cette édition.'),
+      el(
+        'p',
+        t(
+          'Aucune version datée à cette date dans cette édition.',
+          'This edition has no recorded version by that date.',
+        ),
+      ),
     );
     return side;
   }
   const recording = version.recordedAt;
+  const note = policyRevisionNote(version.summary, language);
   side.append(
     el('span', `V${version.number}`, 'version-pill'),
-    el('span', versionKinds[version.kind]),
-    el('p', `Observation du ${date(version.observedOn)}`),
+    el('span', kinds[version.kind]),
+    el(
+      'p',
+      `${t('Observation du', 'Observed on')} ${dayLabel(version.observedOn)}`,
+    ),
     el(
       'p',
       recording
-        ? `Enregistrement le ${timestamp.format(new Date(recording))}`
-        : 'Date d’enregistrement inconnue',
+        ? `${t('Enregistrement le', 'Recorded on')} ${timestamp.format(new Date(recording))}`
+        : t('Date d’enregistrement inconnue', 'Recording date unknown'),
     ),
-    el('p', version.summary),
-    anchor(
-      `Voir la version ${version.number} ↗`,
+    sourceText(el('p', note.text), note.lang),
+    originalLink(
+      `${t('Voir la version', 'Open the original version')} ${version.number} ↗`,
       `${path}#version-${version.number}`,
     ),
   );
-  if (showValue) side.append(el('p', version.snapshot.description));
+  if (showValue) side.append(sourceText(el('p', version.snapshot.description)));
   return side;
 }
 
@@ -105,14 +141,25 @@ function renderComparison(measure: Measure, states: [State, State]) {
   const heading = el('div', undefined, 'history-heading');
   heading.append(
     icon('historique'),
-    el('h3', measure.title),
-    anchor('Voir la fiche ↗', path),
+    sourceText(
+      el('h3', choice.selectedOptions[0]?.dataset.title ?? measure.title),
+      choice.selectedOptions[0]?.dataset.language === 'en' ? 'en' : 'fr',
+    ),
+    originalLink(t('Voir la fiche ↗', 'Open the original record ↗'), path),
   );
   const [a, b] = states.map((state) => state.version);
   const strip = el('div', undefined, 'version-strip');
   for (const state of states)
     strip.append(versionColumn(state, path, !a || !b || a === b));
   result.replaceChildren(heading, strip);
+  if (english)
+    result.append(
+      el(
+        'p',
+        'Original French wording is shown for each changed field.',
+        'small muted',
+      ),
+    );
   if (!a || !b) return;
 
   const changes = snapshotChanges(a.snapshot, b.snapshot);
@@ -122,8 +169,14 @@ function renderComparison(measure: Measure, states: [State, State]) {
       el(
         'p',
         a.number === b.number
-          ? 'Une seule version est sélectionnée.'
-          : 'Aucune différence de contenu dans cette sélection.',
+          ? t(
+              'Une seule version est sélectionnée.',
+              'The same version is selected on both sides.',
+            )
+          : t(
+              'Aucune différence de contenu dans cette sélection.',
+              'These versions have identical content.',
+            ),
         'notice',
       ),
     );
@@ -155,23 +208,32 @@ function renderComparison(measure: Measure, states: [State, State]) {
           ),
         );
     }
+    if (english && change.key !== 'checked') {
+      left.lang = 'fr';
+      right.lang = 'fr';
+    }
     columns.append(left, right);
     row.append(columns);
     diff.append(row);
   }
   result.append(diff);
-  status.textContent = `${changes.length} champ${changes.length > 1 ? 's' : ''} différent${changes.length > 1 ? 's' : ''} · versions ${a.number} et ${b.number}`;
+  status.textContent = english
+    ? `${changes.length} ${changes.length === 1 ? 'field' : 'fields'} changed · versions ${a.number} and ${b.number}`
+    : `${changes.length} champ${changes.length > 1 ? 's' : ''} différent${changes.length > 1 ? 's' : ''} · versions ${a.number} et ${b.number}`;
 }
 
 function archiveLink(sha: string) {
   return anchor(
-    `Archive de l’édition ${sha.slice(0, 12)} ↗`,
+    `${t('Archive de l’édition', 'Edition archive')} ${sha.slice(0, 12)} ↗`,
     `https://github.com/bluetouff/polradar/releases/download/site-${sha}/corpus-v1.tar.gz`,
   );
 }
 
 async function start() {
-  status.textContent = 'Chargement des versions…';
+  status.textContent = t(
+    'Chargement des versions…',
+    'Loading record versions…',
+  );
   const data = await corpus();
   const params = new URLSearchParams(location.search);
   if (data.measures.some((measure) => measure.id === params.get('mesure')))
@@ -189,7 +251,7 @@ async function start() {
         ...rows.map((version) => {
           const option = el(
             'option',
-            `Version ${version.number} · ${date(version.observedOn)}`,
+            `Version ${version.number} · ${dayLabel(version.observedOn)}`,
           );
           option.value = String(version.number);
           return option;
@@ -225,18 +287,29 @@ async function start() {
     }
     result.replaceChildren();
     if (dated && requestedRevision !== null && requestedRevision !== revision) {
-      status.textContent =
-        'L’édition demandée diffère de celle servie actuellement.';
+      status.textContent = t(
+        'L’édition demandée diffère de celle servie actuellement.',
+        'This link refers to a different edition.',
+      );
       if (validRevision.test(requestedRevision))
         result.append(archiveLink(requestedRevision));
       if (choice.value)
         result.append(
-          el('p', 'Le bouton Comparer utilise l’édition actuelle.'),
+          el(
+            'p',
+            t(
+              'Le bouton Comparer utilise l’édition actuelle.',
+              'The Compare button uses the current edition.',
+            ),
+          ),
         );
       return;
     }
     if (!choice.value) {
-      status.textContent = 'Choisissez une fiche pour comparer ses versions.';
+      status.textContent = t(
+        'Choisissez une fiche pour comparer ses versions.',
+        'Choose a record to compare its versions.',
+      );
       return;
     }
     const measure = data.measures.find((item) => item.id === choice.value)!;
@@ -253,11 +326,17 @@ async function start() {
     url.searchParams.set('mesure', measure.id);
     if (dated) {
       if (!validHistoryDate(first.value) || !validHistoryDate(last.value)) {
-        status.textContent = 'Renseignez les deux dates.';
+        status.textContent = t(
+          'Renseignez les deux dates.',
+          'Enter both dates.',
+        );
         return;
       }
       if (first.value > last.value) {
-        status.textContent = 'La première date doit précéder la deuxième.';
+        status.textContent = t(
+          'La première date doit précéder la deuxième.',
+          'Enter the earlier date first.',
+        );
         first.setAttribute('aria-invalid', 'true');
         last.setAttribute('aria-invalid', 'true');
         return;
@@ -269,12 +348,14 @@ async function start() {
         { version: b, day: last.value },
       ]);
       if (!a || !b)
-        status.textContent =
-          'La comparaison reste incomplète faute de version datée.';
+        status.textContent = t(
+          'La comparaison reste incomplète faute de version datée.',
+          'The comparison is incomplete because a recorded version is missing.',
+        );
       const undated = rows.filter((version) => !version.recordedAt).length;
       const edition = el(
         'p',
-        `Édition du ${date(data.meta.edition)}`,
+        `${t('Édition du', 'Edition of')} ${dayLabel(data.meta.edition)}`,
         'results-meta',
       );
       if (revision)
@@ -284,7 +365,9 @@ async function start() {
         result.append(
           el(
             'p',
-            `Date d’enregistrement inconnue pour ${undated} version${undated > 1 ? 's' : ''}. Ces versions restent consultables par numéro.`,
+            english
+              ? `${undated} ${undated === 1 ? 'version has no recording date and can' : 'versions have no recording dates and can'} be opened by version number.`
+              : `Date d’enregistrement inconnue pour ${undated} version${undated > 1 ? 's' : ''}. Ces versions restent consultables par numéro.`,
             'notice',
           ),
         );
@@ -298,7 +381,10 @@ async function start() {
       const a = rows.find((version) => version.number === low);
       const b = rows.find((version) => version.number === high);
       if (!a || !b) {
-        status.textContent = 'Versions de cette fiche indisponibles.';
+        status.textContent = t(
+          'Versions de cette fiche indisponibles.',
+          'Versions of this record are unavailable.',
+        );
         return;
       }
       before.value = String(low);
@@ -332,6 +418,8 @@ async function start() {
   form.hidden = false;
 }
 start().catch(() => {
-  status.textContent =
-    'La comparaison des versions n’a pas pu être chargée. Le journal ci-dessous reste consultable.';
+  status.textContent = t(
+    'La comparaison des versions n’a pas pu être chargée. Le journal ci-dessous reste consultable.',
+    'The version comparison could not be loaded. The change log is still available below.',
+  );
 });

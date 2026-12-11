@@ -1,0 +1,279 @@
+---
+import { collectiveLabel, unspecifiedCollective } from '../lib/attribution.mjs';
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import EncryptionParliament from './EncryptionParliament.astro';
+import { digitalAxes } from '../lib/digital-compare-data';
+import { digitalComparePath } from '../lib/digital-comparison.mjs';
+import { digitalLawPath } from '../lib/digital-law.mjs';
+import { formatDate, scopes } from '../lib/data';
+import { englishPolicyRecord, englishDate, englishScope } from '../lib/english';
+import {
+  englishDigitalCopy,
+  englishDigitalComparePath,
+  englishDigitalLawPath,
+} from '../lib/english-digital';
+import { formatMoney } from '../lib/campaign-visuals-view.mjs';
+import '../styles/digital-comparison.css';
+
+interface Props {
+  axis: (typeof digitalAxes)[number];
+  language?: 'fr' | 'en';
+}
+const { axis, language = 'fr' } = Astro.props;
+const english = language === 'en';
+const t = (fr: string, en: string) => (english ? en : fr);
+const copy = english ? englishDigitalCopy : (text: string) => text;
+const date = english ? englishDate : formatDate;
+const scope = english ? englishScope : scopes;
+const comparePath = english ? englishDigitalComparePath : digitalComparePath;
+const lawPath = english ? englishDigitalLawPath : digitalLawPath;
+const profiles = axis.profiles;
+const amountPeriods = {
+  mois: t('par mois', 'per month'),
+  an: t('sur un an', 'over one year'),
+  mandat: t('sur le mandat', 'over the term'),
+  ponctuel: t('ponctuel', 'one-off'),
+};
+const number = new Intl.NumberFormat(t('fr-FR', 'en-GB'));
+const languageOf = (text: string) =>
+  english && copy(text) === text ? 'fr' : undefined;
+---
+
+<Base
+  title={`${copy(axis.title)} · ${t('Comparatif des programmes', 'Programme comparison')}`}
+  description={copy(axis.description)}
+  language={language}
+  alternatePath={
+    english ? digitalComparePath(axis.id) : englishDigitalComparePath(axis.id)
+  }
+  section="/numerique/"
+>
+  <div class="breadcrumbs">
+    <a href={t('/numerique/', '/en/digital/')}>
+      {t('Numérique', 'Digital policy')}
+    </a>
+    <span>/</span>
+    <span>{t('Comparer', 'Compare')}</span>
+  </div>
+  <header class="page-title feature-title">
+    <span class="feature-emblem">
+      <Icon name={axis.icon} />
+    </span>
+    <div>
+      <h1>
+        {t(
+          'Comparer les propositions numériques',
+          'Compare digital policy proposals',
+        )}
+      </h1>
+      <p>{copy(axis.description)}</p>
+    </div>
+  </header>
+  <nav
+    class="digital-axis-tabs"
+    aria-label={t('Axes de comparaison', 'Comparison topics')}
+  >
+    {digitalAxes.map((item) => (
+      <a
+        href={comparePath(item.id)}
+        aria-current={item.id === axis.id ? 'page' : undefined}
+      >
+        <Icon name={item.icon} />
+        <span>{copy(item.title)}</span>
+      </a>
+    ))}
+  </nav>
+  <p class="digital-law-crosslink">
+    <a
+      class="inline-action"
+      href={lawPath(axis.id === 'chiffrement' ? '' : axis.id)}
+    >
+      {t(
+        'Ce qui changerait face au droit en vigueur',
+        'Compare the proposals with current law',
+      )}{' '}
+      ↗
+    </a>
+  </p>
+  <fieldset
+    class="digital-profile-controls"
+    id="digital-profile-controls"
+    hidden
+  >
+    <legend>{t('Candidats à comparer', 'Candidates to compare')}</legend>
+    <div>
+      {[0, 1, 2].map((index) => (
+        <label>
+          {t('Candidat', 'Candidate')} {index + 1}
+          <select data-digital-select>
+            <option value="">
+              {t('Choisir un candidat', 'Choose a candidate')}
+            </option>
+            {profiles.map((candidate) => (
+              <option value={candidate.id}>{candidate.name}</option>
+            ))}
+          </select>
+        </label>
+      ))}
+      <button class="button" type="button" id="digital-copy">
+        {t('Copier le lien', 'Copy link')}
+      </button>
+    </div>
+  </fieldset>
+  <p
+    class="digital-profile-status"
+    id="digital-profile-status"
+    role="status"
+  ></p>
+  <div class="digital-decision-board" data-axis={axis.id}>
+    {axis.rows.map((row) => (
+      <section
+        class="digital-decision-row"
+        aria-labelledby={`digital-question-${row.id}`}
+      >
+        <h2 id={`digital-question-${row.id}`}>{copy(row.label)}</h2>
+        <div class="digital-decision-cells" data-digital-cells>
+          {profiles.map((candidate) => {
+            const entry = row.entries.find(
+              (choice) => choice.candidate.id === candidate.id,
+            );
+            const snapshot = entry?.version.snapshot;
+            const record =
+              english && entry
+                ? englishPolicyRecord(entry.version.id)
+                : undefined;
+            const author = snapshot && collectiveLabel(snapshot);
+            return (
+              <article
+                class:list={[
+                  'digital-decision',
+                  { 'digital-undocumented': !entry },
+                ]}
+                data-digital-profile={candidate.id}
+                hidden={!entry}
+                data-documented={Boolean(entry)}
+              >
+                <div class="digital-decision-byline">
+                  {author ? (
+                    <strong>
+                      {english && author === unspecifiedCollective
+                        ? 'Party document'
+                        : author}
+                    </strong>
+                  ) : (
+                    <a
+                      href={`${t('/candidats/', '/en/candidates/')}${candidate.id}/`}
+                    >
+                      {candidate.name}
+                    </a>
+                  )}
+                  {snapshot && <span>{scope[snapshot.scope]}</span>}
+                </div>
+                {entry && snapshot ? (
+                  <>
+                    <h3>{copy(entry.repere)}</h3>
+                    {!entry.amountOnly && (
+                      <p
+                        lang={
+                          record ? undefined : languageOf(snapshot.description)
+                        }
+                      >
+                        {record?.summary ?? copy(snapshot.description)}
+                      </p>
+                    )}
+                    {snapshot.timing && !entry.amountOnly && (
+                      <p
+                        class="digital-decision-timing"
+                        lang={languageOf(snapshot.timing)}
+                      >
+                        {copy(snapshot.timing)}
+                      </p>
+                    )}
+                    {(snapshot.metrics.length > 0 ||
+                      (entry.amountOnly && snapshot.amounts.length > 0)) && (
+                      <dl class="digital-decision-numbers">
+                        {snapshot.metrics.map((metric) => (
+                          <div>
+                            <dt lang={languageOf(metric.label)}>
+                              {copy(metric.label)}
+                            </dt>
+                            <dd>
+                              {number.format(metric.value)} {copy(metric.unit)}
+                            </dd>
+                          </div>
+                        ))}
+                        {entry.amountOnly &&
+                          snapshot.amounts.map((amount) => {
+                            const value =
+                              amount.unit === '€'
+                                ? formatMoney(amount.value, false, language)
+                                : `${number.format(amount.value)} ${copy(amount.unit)}`;
+                            return (
+                              <div>
+                                <dt lang={languageOf(amount.label)}>
+                                  {copy(amount.label)}
+                                </dt>
+                                <dd>{`${value} ${amountPeriods[amount.period]}`}</dd>
+                              </div>
+                            );
+                          })}
+                      </dl>
+                    )}
+                    <footer>
+                      <a href={entry.source.url}>
+                        {snapshot.scope === 'orientation'
+                          ? t('Entretien officiel', 'Official interview')
+                          : entry.source.kind === 'parti'
+                            ? t('Document du parti', 'Party document')
+                            : t(
+                                'Programme officiel',
+                                'Official programme',
+                              )}{' '}
+                        ↗
+                      </a>
+                      <a
+                        href={
+                          record?.href ??
+                          `/mesures/${entry.version.measureId}/#version-${entry.version.number}`
+                        }
+                        hreflang={english && !record ? 'fr' : undefined}
+                      >
+                        {t(
+                          'Fiche et références',
+                          'Read the record and sources',
+                        )}{' '}
+                        ↗
+                      </a>
+                      {entry.source.published && (
+                        <time datetime={entry.source.published}>
+                          {t('Publié le', 'Published')}{' '}
+                          {date(entry.source.published)}
+                        </time>
+                      )}
+                      {entry.source.updated && (
+                        <time datetime={entry.source.updated}>
+                          {t('Mis à jour le', 'Updated')}{' '}
+                          {date(entry.source.updated)}
+                        </time>
+                      )}
+                    </footer>
+                  </>
+                ) : (
+                  <p>
+                    {t(
+                      'Non documenté pour ce sujet',
+                      'No documented position on this topic',
+                    )}
+                  </p>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    ))}
+  </div>
+  {axis.id === 'chiffrement' && <EncryptionParliament language={language} />}
+  <script src="../scripts/digital-compare.ts"></script>
+</Base>

@@ -1,0 +1,35 @@
+---
+import Base from '../../../layouts/Base.astro';
+import TopicAtlas from '../../../components/TopicAtlas.astro';
+import { englishTopicDirectories } from '../../../lib/english-topic-directories';
+
+const entries = englishTopicDirectories.map(
+  ({ id, label, short, records, slug }) => ({
+    id,
+    label,
+    short,
+    count: records.length,
+    href: '/en/topics/' + slug + '/',
+  }),
+);
+---
+
+<Base
+  language="en"
+  title="French presidential programmes by topic"
+  description="Browse documented proposals by topic, including pensions, housing, climate and public finances."
+>
+  <header class="page-title">
+    <h1>Programmes by topic</h1>
+    <p>Number of current records by topic, on the same scale.</p>
+    <nav class="feature-actions" aria-label="Related subjects">
+      <a class="inline-action" href="/en/digital/">
+        Digital policy
+      </a>
+      <a class="inline-action" href="/en/digital/liberte-expression/">
+        Freedom of expression
+      </a>
+    </nav>
+  </header>
+  <TopicAtlas entries={entries} language="en" />
+</Base>

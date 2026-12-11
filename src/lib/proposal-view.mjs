@@ -95,8 +95,9 @@ export function wrapLabel(label, limit = 29) {
  * Each map has its own denominator; approximate euros are never converted to percentages.
  * @param {(typeof import('./proposal-data').financingMaps)[number]} map
  * @param {(typeof import('./visual-data').programmeBudgets.profiles)[number]['entries'][number]} entry
+ * @param {'fr'|'en'} [language]
  */
-export function financingLayout(map, entry) {
+export function financingLayout(map, entry, language = 'fr') {
   const percent = entry.allocationUnit === 'pourcentage';
   const denominator = budgetAllocationTotal(entry);
   const allocations = entry.allocation.length
@@ -128,8 +129,10 @@ export function financingLayout(map, entry) {
         a.value === null
           ? map.origin.qualifier
           : percent
-            ? `${a.value.toLocaleString('fr-FR')} %`
-            : formatMoney(a.value),
+            ? language === 'en'
+              ? a.value.toLocaleString('en-GB') + '%'
+              : a.value.toLocaleString('fr-FR') + ' %'
+            : formatMoney(a.value, false, language),
     };
     y += height + 18;
     return node;

@@ -1,0 +1,10 @@
+---
+import DocumentRegisterPage from '../../../components/DocumentRegisterPage.astro';
+import { documentDirectoryPaths } from '../../../lib/document-directory';
+
+export function getStaticPaths() {
+  return documentDirectoryPaths('en');
+}
+---
+
+<DocumentRegisterPage {...Astro.props} language="en" />

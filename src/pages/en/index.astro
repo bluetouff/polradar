@@ -246,8 +246,8 @@ const register = [
         <a href="/en/coverage/">How records are counted</a>
       </p>
       <div class="theme-register">
-        {topics.map(({ id, label, total }) => (
-          <a href={'/en/compare/?topic=' + id}>
+        {topics.map(({ id, slug, label, total }) => (
+          <a href={'/en/topics/' + slug + '/'}>
             <Icon name={id} />
             <span class="theme-entry">
               <span>{label}</span>

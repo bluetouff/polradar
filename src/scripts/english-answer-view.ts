@@ -243,16 +243,19 @@ export function evidenceCard(
     edition ? 'Cited version (French)' : 'Open record (French)',
     entry.url,
   );
-  const englishDocument = safeAnswerLink(
-    calculator
-      ? 'Open the English calculator'
-      : edition
-        ? 'Open the English proposal'
-        : entry.statut === 'droit-en-vigueur'
-          ? 'Open the English reference table'
-          : 'Open the English policy dossier',
-    copy?.url,
-  );
+  const englishLabel = calculator
+    ? 'Open the English calculator'
+    : edition
+      ? 'Open the English proposal'
+      : entry.statut === 'droit-en-vigueur'
+        ? 'Open the English reference table'
+        : 'Open the English policy dossier';
+  const exactEnglishRecord =
+    !calculator && edition && translated?.review === 'editorial'
+      ? safeAnswerLink(englishLabel, translated.detailUrl)
+      : null;
+  const englishDocument =
+    exactEnglishRecord ?? safeAnswerLink(englishLabel, copy?.url);
   if (englishDocument) receipt.append(englishDocument, ' · ');
   if (document) receipt.append(document);
   if (edition) receipt.append(' · ', edition);

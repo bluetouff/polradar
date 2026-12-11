@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import copy from '../data/english-questions.json';
 import { activeCandidates } from './data';
 import { englishTopics } from './english';
+import { englishDivergenceCopy } from './english-divergences';
 import { questions, questionThemes } from './questions';
 
 type Question = (typeof questions)[number];
@@ -23,7 +24,17 @@ export function englishQuestion(q: Pick<Question, 'id' | 'theme' | 'title'>) {
 
 export const englishQuestions = questions.flatMap((original) => {
   const translation = englishQuestion(original);
-  return translation ? [{ original, ...translation }] : [];
+  const originalContext = original.comparisonContext;
+  const context = originalContext && englishDivergenceCopy(originalContext);
+  return translation
+    ? [
+        {
+          original,
+          ...translation,
+          comparisonContext: context !== originalContext ? context : undefined,
+        },
+      ]
+    : [];
 });
 export type EnglishQuestion = (typeof englishQuestions)[number];
 
@@ -40,16 +51,19 @@ export const englishQuestionTopics = questionThemes.map(({ id, icon }) => {
 export type EnglishQuestionTopic = (typeof englishQuestionTopics)[number];
 
 export function englishQuestionPresentations() {
-  return englishQuestions.map(({ original, title, url }) => ({
-    id: original.id,
-    title,
-    theme: original.theme,
-    url,
-    originalUrl: original.href,
-    review: 'editorial',
-    coverage: {
-      documented: original.candidateIds.length,
-      tracked: activeCandidates.length,
-    },
-  }));
+  return englishQuestions.map(
+    ({ original, title, url, comparisonContext }) => ({
+      id: original.id,
+      title,
+      theme: original.theme,
+      url,
+      originalUrl: original.href,
+      review: 'editorial',
+      ...(comparisonContext ? { comparisonContext } : {}),
+      coverage: {
+        documented: original.candidateIds.length,
+        tracked: activeCandidates.length,
+      },
+    }),
+  );
 }

@@ -69,7 +69,14 @@ export function weekStart(date) {
   d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
   return d.toISOString().slice(0, 10);
 }
-export function agendaStatusLabel(event, today) {
+export function agendaStatusLabel(event, today, language = 'fr') {
+  if (language === 'en') {
+    if (event.status === 'tenu') return 'Event took place';
+    if (event.status === 'annule') return 'Cancelled';
+    return (event.latestPossibleDate ?? event.date) < today
+      ? 'Past event · occurrence unconfirmed'
+      : 'Announced event';
+  }
   if (event.status === 'tenu') return 'Rendez-vous tenu';
   if (event.status === 'annule') return 'Annulé';
   return (event.latestPossibleDate ?? event.date) < today
@@ -99,14 +106,22 @@ export function agendaWeeks(event) {
   }
   return weeks;
 }
-const agendaFormatter = new Intl.DateTimeFormat('fr-FR', {
-  dateStyle: 'long',
-  timeZone: 'Europe/Paris',
-});
-export function agendaDateLabel(date, latestPossibleDate) {
-  const format = (s) => agendaFormatter.format(new Date(`${s}T12:00:00Z`));
+const agendaFormatters = Object.fromEntries(
+  ['fr', 'en'].map((lang) => [
+    lang,
+    new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'fr-FR', {
+      dateStyle: 'long',
+      timeZone: 'Europe/Paris',
+    }),
+  ]),
+);
+export function agendaDateLabel(date, latestPossibleDate, language = 'fr') {
+  const format = (s) =>
+    agendaFormatters[language].format(new Date(`${s}T12:00:00Z`));
   return latestPossibleDate
-    ? `Entre le ${format(date)} et le ${format(latestPossibleDate)}`
+    ? language === 'en'
+      ? `Between ${format(date)} and ${format(latestPossibleDate)}`
+      : `Entre le ${format(date)} et le ${format(latestPossibleDate)}`
     : format(date);
 }
 // The outline and every marker share this projection and the same padded viewBox.

@@ -1,0 +1,142 @@
+---
+import Base from '../../layouts/Base.astro';
+import { sourceCommit } from '../../../scripts/release-revision.mjs';
+import {
+  activeCandidates,
+  dataset,
+  meta,
+  formatTimestamp,
+} from '../../lib/data';
+import {
+  corpusCounts,
+  latestRecordedVersion,
+} from '../../lib/corpus-counts.mjs';
+import { pollCoverage } from '../../lib/features.mjs';
+import { technicalFreshness } from '../../lib/source-freshness';
+
+const corpus = corpusCounts(dataset);
+const coverage = pollCoverage(dataset.polls);
+const checkedSources = dataset.sources.filter(({ id }) =>
+  technicalFreshness.has(id),
+).length;
+const latestRecording = latestRecordedVersion(dataset.versions);
+const number = new Intl.NumberFormat('en-GB');
+const count = (value: number) => number.format(value);
+---
+
+<Base
+  language="en"
+  title="About Polradar"
+  description="What Polradar covers, which data it tracks and what it checks before publication."
+>
+  <header class="page-title">
+    <h1>About Polradar</h1>
+    <p>
+      A project by bluetouff. The code is licensed under AGPLv3 and the original
+      database under ODbL 1.0.
+      <a href="/en/licences/">How to reuse the code and data</a>.
+    </p>
+  </header>
+  <div class="two-col">
+    <article class="panel">
+      <h2>What the corpus contains</h2>
+      <p>
+        <a href="/en/coverage/">Coverage by topic and candidate</a>
+      </p>
+      <ul class="reading-list">
+        <li>{activeCandidates.length} selected candidacies.</li>
+        <li>{corpus.themes.length} policy topics.</li>
+        <li>
+          <strong data-proposal-total={corpus.proposals}>
+            {count(corpus.proposals)}
+          </strong>{' '}
+          campaign or party proposals.
+        </li>
+        <li>
+          {count(corpus.current)} current records, including stated positions.
+        </li>
+        <li>{count(corpus.counts.archive)} records from the 2022 archive.</li>
+        <li>
+          {count(dataset.sources.length)} references, including sources for
+          institutional context.
+        </li>
+      </ul>
+      {latestRecording?.recordedAt && (
+        <p>
+          Latest version recorded{' '}
+          <time
+            data-latest-recording={latestRecording.id}
+            datetime={latestRecording.recordedAt}
+          >
+            {formatTimestamp(latestRecording.recordedAt, 'en')}
+          </time>{' '}
+          (Paris).
+        </p>
+      )}
+      <p>
+        Each source includes an access date. The
+        <a href="/build.json" data-edition-revision={sourceCommit ?? undefined}>
+          edition manifest{' '}
+          {sourceCommit && (
+            <>
+              · <code>{sourceCommit.slice(0, 12)}</code>
+            </>
+          )}
+        </a>
+        gives the build time and revision for the site being served.
+      </p>
+    </article>
+    <aside class="panel">
+      <h2>GitHub repository</h2>
+      <p>
+        The public repository contains the code, data and change history.
+        Third-party documents retain their original licences.
+      </p>
+      <a href={meta.repository} target="_blank" rel="noopener noreferrer">
+        bluetouff/polradar ↗
+      </a>
+    </aside>
+  </div>
+  <section class="prose section-space">
+    <h2>Coverage of programmes</h2>
+    <p>
+      The <a href="/en/issues/">policy questions</a> show which proposals are
+      documented and where coverage is incomplete. The
+      <a href="/en/updates/">daily update log</a> lists data collection, changes
+      and sources awaiting review.
+    </p>
+    <h2>Finding and following records</h2>
+    <p>
+      Proposals have individual records, references and a change history of
+      {count(dataset.versions.length)} versions. Search can combine filters for
+      candidate, topic, content type, known publication year and archive status.
+      CSV and JSON exports are available. Following a candidate or topic stores
+      your choices in the browser and offers dedicated RSS feeds.
+    </p>
+    <p>
+      The reference file contains {count(dataset.watch.length)} sources. The
+      <a href="/veille/" hreflang="fr">
+        source monitoring register
+      </a>{' '}
+      shows the latest state of {count(checkedSources)} distinct sources,
+      combining the reference file and saved automated checks.
+    </p>
+    <h2>Data we track</h2>
+    <p>
+      The catalogue contains {count(coverage.observations)} poll observations
+      from {coverage.institutes.length} pollsters, grouped into
+      {count(coverage.series)} series by scenario and question.{' '}
+      <a href="/en/radar/">Radar</a>
+      counts series by candidate and configuration, using recent eligible
+      fieldwork as of its cut-off date. Dates for polls, market quotes, Eurostat
+      series and Arcom releases appear in the
+      <a href="/en/updates/">automated update log</a>.
+    </p>
+    <h2>Publication checks</h2>
+    <p>
+      The build checks identifiers, references, dates, how archives are kept
+      separate and whether budget figures are consistent within the common
+      framework. The editorial review separately checks what the documents say.
+    </p>
+  </section>
+</Base>

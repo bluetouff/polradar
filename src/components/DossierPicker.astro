@@ -6,6 +6,7 @@ import type { voteCases } from '../lib/votes-data';
 import type { Candidate } from '../lib/data';
 interface Props {
   type: 'votes' | 'evolution' | 'financements';
+  language?: 'fr' | 'en';
   choices: {
     id: string;
     title: string;
@@ -20,24 +21,28 @@ interface Props {
     amount?: { value: string; horizon: string };
   }[];
 }
-const { type, choices } = Astro.props;
+const { type, choices, language = 'fr' } = Astro.props;
+const english = language === 'en';
 const votes = type === 'votes';
 const key = type === 'financements' ? 'carte' : 'dossier';
 const ordered = [...choices].sort(
   (a, b) =>
-    a.title.localeCompare(b.title, 'fr') ||
-    a.candidate.name.localeCompare(b.candidate.name, 'fr'),
+    a.title.localeCompare(b.title, language) ||
+    a.candidate.name.localeCompare(b.candidate.name, language),
 );
 ---
 
-<nav class="dossier-picker" aria-label="Choisir un dossier">
+<nav
+  class="dossier-picker"
+  aria-label={english ? 'Choose a dossier' : 'Choisir un dossier'}
+>
   <label class="dossier-select">
-    Accès direct
+    {english ? 'Jump to a dossier' : 'Accès direct'}
     <select
       data-vote-select={votes || undefined}
       data-evidence-select={!votes || undefined}
     >
-      <option value="">Tous les dossiers</option>
+      <option value="">{english ? 'All dossiers' : 'Tous les dossiers'}</option>
       {ordered.map((choice) => (
         <option value={choice.id}>
           {choice.title} · {choice.candidate.name}
@@ -48,10 +53,12 @@ const ordered = [...choices].sort(
   <details open class="dossier-directory">
     <summary>
       <Icon name="layers" />
-      Les {choices.length} dossiers
+      {english
+        ? `${choices.length} dossiers`
+        : `Les ${choices.length} dossiers`}
       <Icon name="chevron" />
     </summary>
-    <PagedResults total={ordered.length}>
+    <PagedResults total={ordered.length} language={language}>
       <div class="subject-directory" data-document-list>
         {ordered.map((choice) => (
           <a

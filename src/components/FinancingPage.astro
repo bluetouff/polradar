@@ -1,0 +1,254 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import DossierPicker from './DossierPicker.astro';
+import DossierHeading from './DossierHeading.astro';
+import FinancingFlow from './FinancingFlow.astro';
+import { financing, financingMaps } from '../lib/proposal-data';
+import { candidateById, sourceById, formatDate } from '../lib/data';
+import { englishDate } from '../lib/english';
+import { relationKinds } from '../lib/proposal-view.mjs';
+import { formatBudgetAmount } from '../lib/campaign-visuals-view.mjs';
+import mapTranslations from '../data/english-financing-maps.json';
+import budgetTranslations from '../data/english-programme-budgets.json';
+import '../styles/proposals.css';
+
+interface Props {
+  language?: 'fr' | 'en';
+}
+const { language = 'fr' } = Astro.props;
+const english = language === 'en';
+const t = (fr: string, en: string) => (english ? en : fr);
+const dictionary: Record<string, string> = {
+  ...mapTranslations,
+  ...budgetTranslations,
+};
+const copy = (original: string) =>
+  Object.hasOwn(dictionary, original) ? dictionary[original] : original;
+const maps = english
+  ? financingMaps.map((map) => ({
+      ...map,
+      title: copy(map.title),
+      note: copy(map.note),
+      origin: map.origin && {
+        ...map.origin,
+        label: copy(map.origin.label),
+        qualifier: map.origin.qualifier && copy(map.origin.qualifier),
+      },
+      assumptions: map.assumptions.map(copy),
+      entry: {
+        ...map.entry,
+        label: copy(map.entry.label),
+        horizon: copy(map.entry.horizon),
+        locator: copy(map.entry.locator),
+        funding: map.entry.funding && copy(map.entry.funding),
+        allocation: map.entry.allocation.map((part) => ({
+          ...part,
+          label: copy(part.label),
+        })),
+        allocationDifference: map.entry.allocationDifference && {
+          ...map.entry.allocationDifference,
+          note: copy(map.entry.allocationDifference.note),
+        },
+      },
+    }))
+  : financingMaps;
+const relations = english
+  ? {
+      affectation: 'Proposed allocations',
+      composition: 'Published breakdown',
+      financement: 'Proposed funding',
+      'non-chiffree': 'Funding partly documented',
+    }
+  : relationKinds;
+const topic = (scope: string) =>
+  scope === 'parti'
+    ? t('Projet de parti', 'Party proposal')
+    : t('Campagne 2027', '2027 campaign');
+const date = english ? englishDate : formatDate;
+const title = t('Carte des financements', 'Funding diagrams');
+---
+
+<Base
+  title={title}
+  language={language}
+  section="/financements/"
+  lastModified={financing.checked}
+  description={t(
+    'Voir les origines, les affectations et les hypothèses des chiffrages annoncés dans les documents officiels des candidats et partis.',
+    'Trace how French presidential candidates and their parties propose to raise and allocate money, and check the assumptions in their published figures.',
+  )}
+>
+  <header class="page-title evidence-page-title">
+    <div>
+      <h1>{title}</h1>
+      <p>
+        {t(
+          'Les montants, leurs origines et leurs affectations dans les projets publiés.',
+          'How candidates and parties would fund their plans and where the money would go.',
+        )}
+      </p>
+    </div>
+    <a class="button" href={t('/budget-programmes/', '/en/programme-budgets/')}>
+      <Icon name="euro" />
+      {t('Tous les chiffrages', 'All programme estimates')}
+    </a>
+  </header>
+  <div class="evidence-overview">
+    <span>
+      <strong>{maps.length}</strong>{' '}
+      {t('schémas documentés', 'funding diagrams')}
+    </span>
+    <span>
+      <strong>{new Set(maps.map((m) => m.candidate)).size}</strong>{' '}
+      {t('candidats couverts', 'candidates covered')}
+    </span>
+    <span class="flow-legend">
+      <i aria-hidden="true"></i> {t('montant annoncé', 'Published amount')}{' '}
+      <i class="dashed" aria-hidden="true"></i>{' '}
+      {t('part non chiffrée', 'Amount unspecified')}
+    </span>
+    <a href="#financing-method">
+      {t('Lire les flux', 'How to read the diagrams')} <Icon name="arrow" />
+    </a>
+  </div>
+  <div
+    class:list={[
+      'evidence-workspace',
+      { 'evidence-workspace-full': maps.length > 6 },
+    ]}
+    data-financing
+  >
+    <DossierPicker
+      type="financements"
+      language={language}
+      choices={maps.map((map) => ({
+        id: map.id,
+        title: map.title,
+        candidate: candidateById(map.candidate),
+        icon: 'euro',
+        topic: topic(map.scope),
+        detail: relations[map.relation],
+        amount: {
+          value: formatBudgetAmount(map.entry, language),
+          horizon: map.entry.horizon,
+        },
+      }))}
+    />
+    <div class="evidence-stage">
+      {maps.map((map) => (
+        <section
+          data-financing-map={map.id}
+          id={`carte=${map.id}`}
+          class="financing-dossier"
+          aria-labelledby={`title-${map.id}`}
+        >
+          <DossierHeading
+            candidate={candidateById(map.candidate)}
+            theme={{ id: 'euro', label: topic(map.scope) }}
+            language={language}
+            id={`title-${map.id}`}
+            title={map.title}
+          />
+          <div class="financing-context">
+            <span class="evolution-badge">{relations[map.relation]}</span>
+            <p>{map.entry.horizon}</p>
+          </div>
+          <FinancingFlow map={map} language={language} />
+          <div class="flow-reading">
+            <Icon
+              name={map.relation === 'non-chiffree' ? 'warning' : 'source'}
+            />
+            <p>{map.note}</p>
+          </div>
+          <details
+            id={`finance-source-${map.id}`}
+            class="proposal-source finance-source"
+          >
+            <summary>
+              <Icon name="source" />{' '}
+              {t('Documents et détail des montants', 'Sources and breakdown')}{' '}
+              <Icon name="chevron" />
+            </summary>
+            <div>
+              <p data-flow-selection aria-live="polite">
+                {map.entry.label}
+              </p>
+              <p>{map.entry.locator}</p>
+              {map.entry.funding && <p>{map.entry.funding}</p>}
+              <ul>
+                {[map.entry.source, ...(map.entry.additionalSources ?? [])].map(
+                  (id) => {
+                    const source = sourceById(id);
+                    return (
+                      <li>
+                        <a
+                          href={source.url}
+                          lang={english ? 'fr' : undefined}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {source.title} ↗
+                        </a>
+                        <small>
+                          {t('Consulté le', 'Accessed')} {date(source.checked)}
+                        </small>
+                      </li>
+                    );
+                  },
+                )}
+              </ul>
+            </div>
+          </details>
+          <p class="evidence-related">
+            <a href={`${t('/candidats/', '/en/candidates/')}${map.candidate}/`}>
+              {english
+                ? `${candidateById(map.candidate).name}’s programme`
+                : `Programme de ${candidateById(map.candidate).name}`}{' '}
+              <Icon name="arrow" />
+            </a>
+          </p>
+        </section>
+      ))}
+    </div>
+  </div>
+  <aside id="financing-method" class="evidence-method">
+    <Icon name="layers" />
+    <div>
+      <h2>
+        {t(
+          'Ce que représente chaque schéma',
+          'How to read the funding diagrams',
+        )}
+      </h2>
+      <p>
+        {t(
+          'Les liens reprennent les chiffrages et affectations des candidats ou de leurs partis. Les parts reposant sur une hypothèse sont signalées. Une contribution sans montant reste en pointillés.',
+          'Each link represents an amount or allocation published by a candidate or party. The diagrams flag figures based on assumptions and use a dotted link where the source gives no amount.',
+        )}
+      </p>
+      <p>
+        {t(
+          'Chaque enveloppe garde son unité et son horizon : montant annuel, financement sur cinq ans ou objectif à terme. Les parts en pourcentage restent en pourcentage. Les schémas présentent des annonces, sans constituer une évaluation indépendante de leur rendement ni un solde complet des programmes.',
+          'The charts keep the published units and timeframes, including annual amounts, five-year totals, long-term targets and percentages. They show individual announcements. An independent assessment of their yields or the budget impact of an entire programme would require more evidence.',
+        )}
+      </p>
+      <a href={t('/evolution/', '/en/evolution/programme/')}>
+        {t(
+          'Comparer les propositions dans le temps',
+          'Compare proposals over time',
+        )}{' '}
+        <Icon name="arrow" />
+      </a>
+    </div>
+  </aside>
+  <noscript>
+    <p>
+      {t(
+        'Tous les schémas sont affichés. Chaque nœud renvoie aux documents officiels.',
+        'All diagrams are visible. Each node links to the official documents.',
+      )}
+    </p>
+  </noscript>
+</Base>
+<script src="../scripts/proposals.ts"></script>

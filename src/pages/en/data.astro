@@ -36,9 +36,7 @@ const archive = sourceCommit
     <p>
       The original database is available under ODbL 1.0. The catalogue records
       the terms for each dataset and the rights of source publishers.{' '}
-      <a href="/licences/" hreflang="fr">
-        Licences and credits in French
-      </a>
+      <a href="/en/licences/">Licences and credits</a>
     </p>
   </section>
   <section class="panel section-space" aria-labelledby="public-records">
@@ -74,12 +72,12 @@ const archive = sourceCommit
     </h2>
     <ul>
       <li>
-        <a href="/api/openapi.json">REST API specification</a>
+        <a href="/en/api/">REST API guide</a> ·{' '}
+        <a href="/api/openapi.json">OpenAPI specification</a>
       </li>
       <li>
-        <a href="/mcp/" hreflang="fr">
-          MCP setup and references in French
-        </a>
+        <a href="/en/mcp/">MCP setup</a>·{' '}
+        <a href="/en/mcp/documentation/">Client guide</a>
       </li>
       <li>
         <a href="/api/presentations-en.json">
@@ -103,8 +101,11 @@ const archive = sourceCommit
       <code>/api/v1/reponse</code> accepts the same option in its POST body.
       Both return English reading guidance and translations under
       <code>presentation</code>. Match a translation to the result’s
-      <code>id</code> and <code>versionId</code>. The original records and
-      passages are still included under <code>resultats</code>.
+      <code>id</code> and <code>versionId</code>. When present,
+      <code>detailUrl</code> opens that English record and its original sources.
+      Where the record has structured figures, it also gives their conditions,
+      units and source locations. The original records and passages are still
+      included under <code>resultats</code>.
       <a href="/en/method/">How translations and source versions are checked</a>
       .
     </p>
@@ -127,7 +128,8 @@ const archive = sourceCommit
         </a>
       </li>
       <li>
-        <a href="/api/debats.json">Debate and interview passages</a>
+        <a href="/en/debates/">Debate and interview register</a>·{' '}
+        <a href="/api/debats.json">Source data (JSON)</a>
       </li>
       <li>
         <a href="/api/simulation-budgetaire.json">

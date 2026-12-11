@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import SectionDirectory from '../../components/SectionDirectory.astro';
+import { englishFooterColumns } from '../../lib/footer-links';
+
+const sections = englishFooterColumns.map(({ title, icon, links }) => ({
+  id: icon,
+  label: title,
+  icon,
+  links: links.map(([url, label]) => ({ url, label })),
+}));
+---
+
+<Base
+  language="en"
+  title="All Polradar sections"
+  description="Browse Polradar’s coverage of the French presidential election, its comparison tools and data for reuse."
+>
+  <header class="page-title">
+    <h1>All sections</h1>
+  </header>
+  <SectionDirectory sections={sections} />
+</Base>

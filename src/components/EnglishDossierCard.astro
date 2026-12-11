@@ -1,0 +1,34 @@
+---
+import Icon from './Icon.astro';
+import { englishCandidatePath } from '../lib/english';
+import type { englishPolicyDossier } from '../lib/english-policy-dossiers';
+
+interface Props {
+  item: ReturnType<typeof englishPolicyDossier>;
+  archived?: boolean;
+}
+const { item, archived = false } = Astro.props;
+---
+
+<article class="engagement-card">
+  <div class="card-meta">
+    <a href={'/en/topics/' + item.topic.slug + '/'}>
+      <Icon name={item.topic.id} /> {item.topic.label}
+    </a>
+    <span class:list={['tag', { archive: archived }]}>{item.scope}</span>
+  </div>
+  <h3 lang={item.title.lang}>
+    <a href={item.url}>{item.title.text}</a>
+  </h3>
+  {item.lead && <p lang={item.lead.lang}>{item.lead.text}</p>}
+  <div class="engagement-author">
+    {item.author === item.candidate.name ? (
+      <a href={englishCandidatePath(item.candidate.id)}>{item.author}</a>
+    ) : (
+      <strong>{item.author}</strong>
+    )}
+    <a href={item.url} aria-label={'Read the dossier · ' + item.title.text}>
+      Read dossier ↗
+    </a>
+  </div>
+</article>

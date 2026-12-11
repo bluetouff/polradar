@@ -98,8 +98,8 @@ const legacySection = new Map([
             English
           </a>
         )}
-        <a href="/licences/" hreflang={english ? 'fr' : undefined}>
-          {english ? 'Licences and credits (French)' : 'Licences et crédits'}
+        <a href={english ? '/en/licences/' : '/licences/'}>
+          {english ? 'Licences and credits' : 'Licences et crédits'}
         </a>
         <a href={meta.repository} target="_blank" rel="noopener noreferrer">
           GitHub

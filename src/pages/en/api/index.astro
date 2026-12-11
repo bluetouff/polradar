@@ -1,0 +1,211 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import { apiRoutes } from '../../../lib/api-reference.mjs';
+import { englishQuestionPath } from '../../../lib/english-evidence-links.mjs';
+import { sourceCommit } from '../../../../scripts/release-revision.mjs';
+import '../../../styles/developer-docs.css';
+
+const endpoint = 'https://polradar.fr/api/v1';
+const example =
+  'curl -fsS ' +
+  endpoint +
+  '/reponse \\\n  -H \'Content-Type: application/json\' \\\n  -d \'{"question":"Pension reform","language":"en"}\'';
+const exports = [
+  ['English presentations', '/api/presentations-en.json'],
+  ['Full source corpus', '/api/corpus.json'],
+  ['Catalogue of exports and licences', '/api/exports-v1.json'],
+  ['Questions, votes and changes over time', '/api/dossiers.json'],
+  ['Local indicators and their definitions', '/api/territoires.json'],
+  ['Proposal index', '/api/recherche.json'],
+  ['Economic indicators', '/api/economie.json'],
+  ['Polling Radar', '/api/radar/v1.json'],
+  ['Economic scenarios', '/api/scenarios-economiques.json'],
+  ['Campaign agenda', '/api/agenda.json'],
+  ['Programme budgets', '/api/budgets-programmes.json'],
+  ['Prediction markets', '/api/marches-predictifs.json'],
+];
+---
+
+<Base
+  language="en"
+  title="Polradar public REST API"
+  description="Query the French presidential election corpus in English and retrieve versioned proposals, original evidence and public data."
+>
+  <header class="page-title">
+    <h1>Polradar public REST API</h1>
+    <p>
+      The campaign corpus is available in JSON. The API is read-only and
+      requires no account or key.
+    </p>
+  </header>
+  <nav class="reading-links" aria-label="On this page">
+    <a href="#try-api">Example</a>
+    <a href="#routes">Endpoints</a>
+    <a href="#reading">Responses and versions</a>
+    <a href="#exports">Downloads</a>
+  </nav>
+  <div class="dev-guide">
+    <section class="dev-example" aria-labelledby="try-api">
+      <div class="dev-heading">
+        <Icon name="mesures" />
+        <h2 id="try-api">Ask about pension reform in English</h2>
+      </div>
+      <pre><code>{example}</code></pre>
+      <div class="dev-links">
+        <a href={englishQuestionPath('Pension reform')}>
+          Try this question on Polradar <Icon name="arrow" />
+        </a>
+        <a href="/api/openapi.json" download="polradar-openapi.json">
+          Download the OpenAPI specification
+        </a>
+      </div>
+    </section>
+    <section aria-labelledby="routes">
+      <h2 id="routes">Endpoints</h2>
+      <p>
+        Append the path to <code>{endpoint}</code>. Use <code>POST</code> for
+        questions and <code>GET</code> or <code>HEAD</code> for the other
+        endpoints.
+      </p>
+      <dl class="dev-routes">
+        {apiRoutes.map(({ path, titleEn }) => (
+          <div>
+            <dt>
+              <code>{path}</code>
+            </dt>
+            <dd>{titleEn}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+    <section id="radar" class="dev-note">
+      <h2>Polling Radar</h2>
+      <p>
+        Use <code>GET /api/v1/donnees/radar</code> to find record identifiers.
+        Each record includes its revision, data cut-off, method and evidence.
+        Missing values are returned as <code>null</code>.
+      </p>
+      <p>
+        <a href="/api/radar/v1.json">Observations</a> ·{' '}
+        <a href="/api/radar/archives.json">Verified editions</a> ·{' '}
+        <a href="/en/radar/">Read the Radar</a>
+      </p>
+    </section>
+    <section class="dev-note" id="indicateurs-documentaires">
+      <h2>Commitments and documented changes</h2>
+      <p>
+        The <code>indicateurs-documentaires</code> collection lists the
+        commitments reviewed and the comparisons made. Each record identifies
+        its scope, source versions, evidence and method. If evidence is
+        unavailable, the response gives the reason. Send{' '}
+        <code>expectedRevision</code> to stay on the same edition.
+      </p>
+      <p>
+        <a href="/api/indicateurs-documentaires.json">Download JSON</a> ·{' '}
+        <a href="/en/method/#documentary-changes">Read the method</a>
+      </p>
+    </section>
+    <div class="dev-pair">
+      <section class="dev-note">
+        <div class="dev-heading">
+          <Icon name="search" />
+          <h2>Filters and pagination</h2>
+        </div>
+        <p>
+          On <code>/mesures</code>, combine <code>query</code>,{' '}
+          <code>candidate</code>, <code>theme</code> and <code>scope</code>.
+          Retrieve valid identifiers from <code>/candidats</code> and{' '}
+          <code>/corpus</code>.
+        </p>
+        <p>
+          The search returns 10 records by default. Use <code>limit</code> to
+          request up to 25 and increase <code>offset</code> by the number of
+          results read. Select <code>scope=archive</code> to search archived
+          programmes separately.
+        </p>
+      </section>
+      <section class="dev-note">
+        <div class="dev-heading">
+          <Icon name="donnees" />
+          <h2>Surveys and public data</h2>
+        </div>
+        <p>
+          Collections include <code>sondages</code>, <code>economie</code>,{' '}
+          <code>agenda</code>, <code>budgets</code> and <code>marches</code>.
+          The list returns 15 identifiers at a time, newest first where the date
+          is known. Each record preserves its source dates and units.
+        </p>
+        <p>
+          Use <code>comparaisons-sondages</code> for reviewed poll comparisons.
+          Each record includes the comparison window, reported scores,
+          assumptions and the disclosure pages used in charts.
+        </p>
+      </section>
+    </div>
+    <section aria-labelledby="reading">
+      <h2 id="reading">Read a response</h2>
+      <p>
+        The result is in <code>donnees</code>. A proposal record lists its
+        author, status and original references in <code>sources</code>.{' '}
+        <code>corpusVerifieLe</code> gives the published corpus date.{' '}
+        <code>revisionDuSite</code> is the data edition and{' '}
+        <code>revisionDuService</code> identifies the application that
+        responded.
+      </p>
+      <p>
+        For <code>/mesures/{'{id}'}</code>, send <code>version</code> to
+        retrieve a particular revision. <code>urlVersion</code> opens it. Pass
+        the first response’s <code>revisionDuSite</code> as{' '}
+        <code>expectedRevision</code> on further requests. A mismatch returns
+        HTTP <code>409</code>.
+      </p>
+      <p>
+        Send <code>question</code> (up to 300 characters) to{' '}
+        <code>/reponse</code> with <code>language: "en"</code>. The{' '}
+        <code>etat</code> field marks a documented, partial, ambiguous, empty or
+        out-of-scope answer. Read available English copy in{' '}
+        <code>presentation</code> and match its <code>versionId</code> to the
+        cited result. A <code>detailUrl</code> links to the reviewed English
+        record. Original citations retain their source language.
+      </p>
+      <p>
+        Zero matches return <code>200</code> with{' '}
+        <code>sansResultat: true</code>. Unknown identifiers return{' '}
+        <code>404</code>, and invalid input returns <code>400</code>. When the
+        server returns <code>429</code>, wait the number of seconds in{' '}
+        <code>Retry-After</code>. For bulk access, download an edition.
+      </p>
+    </section>
+    <section aria-labelledby="exports">
+      <h2 id="exports">Download the data</h2>
+      {sourceCommit && (
+        <p>
+          <a
+            href={`https://github.com/bluetouff/polradar/releases/download/site-${sourceCommit}/corpus-v1.tar.gz`}
+          >
+            Download this corpus edition (.tar.gz)
+          </a>
+        </p>
+      )}
+      <p>
+        <a href="/en/data/">Read the dataset guide</a> ·{' '}
+        <a href="https://github.com/bluetouff/polradar/tree/main/integrations/javascript">
+          JavaScript client and MIT-licensed examples
+        </a>
+      </p>
+      <div class="dev-files">
+        {exports.map(([label, href]) => (
+          <a href={href}>
+            <Icon name="source" />
+            {label}
+            <span>JSON</span>
+          </a>
+        ))}
+      </div>
+    </section>
+    <a class="dev-next" href="/en/mcp/documentation/">
+      Use the same edition through MCP <Icon name="arrow" />
+    </a>
+  </div>
+</Base>

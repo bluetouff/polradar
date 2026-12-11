@@ -1,0 +1,668 @@
+---
+import { collectiveLabel, unspecifiedCollective } from '../lib/attribution.mjs';
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import PagedResults from './PagedResults.astro';
+import {
+  digitalCandidates,
+  digitalCount,
+  digitalTopics,
+} from '../lib/digital-data';
+import { digitalAxes } from '../lib/digital-compare-data';
+import { digitalComparePath } from '../lib/digital-comparison.mjs';
+import { candidates, scopes } from '../lib/data';
+import {
+  englishPolicyRecord,
+  englishPolicyDetail,
+  englishScope,
+} from '../lib/english';
+import {
+  englishDigitalCopy,
+  englishDigitalComparePath,
+  englishDigitalLawPath,
+} from '../lib/english-digital';
+import { formatMoney } from '../lib/campaign-visuals-view.mjs';
+import '../styles/digital.css';
+import { digitalLawSections } from '../lib/digital-law-data';
+import '../styles/digital-comparison.css';
+
+interface Props {
+  selection?: (typeof digitalTopics)[number];
+  language?: 'fr' | 'en';
+}
+const { selection, language = 'fr' } = Astro.props;
+const english = language === 'en';
+const t = (fr: string, en: string) => (english ? en : fr);
+const copy = english ? englishDigitalCopy : (text: string) => text;
+const basePath = t('/numerique/', '/en/digital/');
+const sectionTitle = t('Numérique', 'Digital policy');
+const indexTitle = t(
+  'Propositions sur le numérique',
+  'Digital policy proposals',
+);
+const scope = english ? englishScope : scopes;
+const count = (n: number, singular: string, plural: string) =>
+  `${n} ${n === 1 ? singular : plural}`;
+const records = (n: number) =>
+  t(count(n, 'fiche', 'fiches'), count(n, 'record', 'records'));
+const profiles = (n: number) =>
+  t(count(n, 'candidat', 'candidats'), count(n, 'candidate', 'candidates'));
+const selectedPath = selection ? selection.id + '/' : '';
+const number = new Intl.NumberFormat(t('fr-FR', 'en-GB'));
+const isExpression = selection?.id === 'liberte-expression';
+const visible = !selection
+  ? []
+  : selection.groups.length
+    ? selection.groups
+    : [
+        {
+          id: selection.id,
+          label: t('Propositions recensées', 'Documented proposals'),
+          entries: selection.entries,
+        },
+      ];
+const regulatorySource =
+  'https://www.arcom.fr/espace-professionnel/reglement-sur-les-services-numeriques-ou-dsa-obligations-et-services-concernes';
+const maxCount = Math.max(
+  ...digitalTopics.map(({ entries }) => entries.length),
+);
+const expressionCandidates = isExpression
+  ? [
+      ...new Map(
+        selection.entries.map(({ candidate }) => [candidate.id, candidate]),
+      ).values(),
+    ].sort((a, b) => a.name.localeCompare(b.name, language))
+  : [];
+---
+
+<Base
+  title={selection ? `${copy(selection.label)} · ${sectionTitle}` : indexTitle}
+  description={
+    selection
+      ? copy(selection.example)
+      : t(
+          'Liberté d’expression, logiciels libres, données, formation à l’IA et centres de calcul dans les programmes de 2027.',
+          'Freedom of expression, open-source software, data, AI training and computing infrastructure in the 2027 programmes.',
+        )
+  }
+  language={language}
+  alternatePath={t('/en/digital/', '/numerique/') + selectedPath}
+  section="/numerique/"
+>
+  {selection && (
+    <div class="breadcrumbs">
+      <a href={basePath}>{sectionTitle}</a>
+      <span>/</span>
+      <span>{copy(selection.label)}</span>
+    </div>
+  )}
+  <header class="page-title feature-title">
+    <span class="feature-emblem">
+      <Icon name="layers" />
+    </span>
+    <div>
+      <h1>{selection ? copy(selection.label) : indexTitle}</h1>
+      <p>
+        {selection
+          ? copy(selection.example)
+          : t(
+              `${digitalCount} fiches numériques dans les dossiers de ${digitalCandidates} candidats, projets de parti compris.`,
+              `${digitalCount} digital policy records across ${digitalCandidates} candidate dossiers, including party proposals.`,
+            )}
+      </p>
+      {!selection && (
+        <div class="feature-actions">
+          <a
+            class="button"
+            href={t(
+              '/recherche/#type=mesure&theme=numerique',
+              '/en/search/#q-local=digital+policy',
+            )}
+          >
+            {t(
+              'Rechercher les propositions sur le numérique',
+              'Search for digital policy proposals',
+            )}
+          </a>
+          <a
+            class="button"
+            href={t(
+              '/comparer/?theme=numerique',
+              englishDigitalComparePath('cybersecurite'),
+            )}
+          >
+            {t(
+              'Comparer les propositions sur le numérique',
+              'Compare digital policy proposals',
+            )}
+          </a>
+        </div>
+      )}
+    </div>
+  </header>
+  {isExpression ? (
+    <div class="expression-overview">
+      <form class="expression-filter" data-expression-filter hidden>
+        <label for="expression-candidate">
+          {t('Filtrer par candidature', 'Filter by candidate')}
+        </label>
+        <select id="expression-candidate" name="candidat">
+          <option value="">
+            {t('Toutes les candidatures', 'All candidates')}
+          </option>
+          {expressionCandidates.map(({ id, name }) => (
+            <option value={id}>{name}</option>
+          ))}
+        </select>
+        <output data-expression-total />
+      </form>
+      <nav aria-label={t('Comparer par sujet', 'Compare by subject')}>
+        {visible.map((group) => (
+          <a href={'#digital-' + group.id} data-expression-anchor>
+            <span>{copy(group.label)}</span>
+            <small>{records(group.entries.length)}</small>
+          </a>
+        ))}
+      </nav>
+      <details>
+        <summary>
+          {t(
+            'Repères sur le DSA et la liberté d’expression',
+            'The Digital Services Act and freedom of expression',
+          )}
+        </summary>
+        <dl>
+          <div>
+            <dt>{t('Liberté d’expression', 'Freedom of expression')}</dt>
+            <dd>
+              {t(
+                'La Déclaration de 1789 protège le droit de parler, d’écrire et de publier. La loi définit les abus dont il faut répondre.',
+                'The 1789 Declaration protects the right to speak, write and publish. The law defines the abuses for which people may be held responsible.',
+              )}
+              <a href="https://www.elysee.fr/la-presidence/la-declaration-des-droits-de-l-homme-et-du-citoyen">
+                {t(
+                  'Déclaration de 1789, article 11',
+                  '1789 Declaration, Article 11',
+                )}{' '}
+                ↗
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt>{t('Modération et recours', 'Moderation and appeals')}</dt>
+            <dd>
+              {t(
+                'Le DSA demande aux hébergeurs de motiver certaines restrictions. Les plateformes soumises à l’article 20 doivent permettre de contester les décisions visées par cet article.',
+                'The DSA requires hosting services to explain certain restrictions. Platforms subject to Article 20 must allow users to challenge the decisions covered by that article.',
+              )}
+              <a
+                href={t(
+                  'https://eur-lex.europa.eu/eli/reg/2022/2065/oj?locale=fr',
+                  'https://eur-lex.europa.eu/eli/reg/2022/2065/oj/eng',
+                )}
+              >
+                {t(
+                  'Règlement européen, articles 17, 20 et 21',
+                  'EU regulation, Articles 17, 20 and 21',
+                )}{' '}
+                ↗
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt>{t('Qui en contrôle l’application ?', 'Who enforces it?')}</dt>
+            <dd>
+              {t(
+                'L’Arcom est le coordinateur français du DSA. Les compétences sont réparties entre autorités nationales et Commission européenne.',
+                'Arcom is France’s Digital Services Coordinator. National authorities and the European Commission share responsibility for enforcing the DSA.',
+              )}
+              <a href={regulatorySource}>
+                {t(
+                  'Arcom · obligations et services concernés',
+                  'Arcom · obligations and services covered',
+                )}{' '}
+                ↗
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </details>
+    </div>
+  ) : (
+    <>
+      <p class="digital-law-crosslink">
+        <a
+          class="inline-action"
+          href={basePath + t('candidats/', 'candidates/')}
+        >
+          <Icon name="people" />{' '}
+          {t(
+            `Le numérique chez les ${candidates.length} candidats`,
+            `Digital policy across ${candidates.length} candidate dossiers`,
+          )}{' '}
+          ↗
+        </a>
+      </p>
+      <section
+        class="digital-law-entry"
+        aria-labelledby="digital-law-entry-title"
+      >
+        <div>
+          <h2 id="digital-law-entry-title">
+            {t('Ce qui changerait', 'Current law and proposed changes')}
+          </h2>
+          <p>
+            {t(
+              'Les propositions face au droit en vigueur.',
+              'Compare the proposals with the rules in force.',
+            )}
+          </p>
+        </div>
+        <nav
+          aria-label={t(
+            'Droit en vigueur et propositions',
+            'Current law and proposals',
+          )}
+        >
+          {digitalLawSections.map((section) => (
+            <a
+              href={
+                english
+                  ? englishDigitalLawPath(section.cases[0].slug)
+                  : section.cases[0].href
+              }
+            >
+              <Icon name={section.icon} />
+              <span>{copy(section.title)}</span>
+              <Icon name="arrow" />
+            </a>
+          ))}
+        </nav>
+      </section>
+      <section
+        class="digital-compare-entry"
+        aria-labelledby="digital-compare-entry-title"
+      >
+        <h2 id="digital-compare-entry-title">
+          {t('Comparer les propositions', 'Compare proposals')}
+        </h2>
+        <nav
+          aria-label={t(
+            'Comparatif du numérique',
+            'Digital policy comparisons',
+          )}
+        >
+          {digitalAxes.map((axis) => (
+            <a
+              href={
+                english
+                  ? englishDigitalComparePath(axis.id)
+                  : digitalComparePath(axis.id)
+              }
+            >
+              <Icon name={axis.icon} />
+              {copy(axis.title)} ↗
+            </a>
+          ))}
+        </nav>
+      </section>
+    </>
+  )}
+  {!isExpression && (
+    <nav
+      class="digital-topics"
+      aria-label={t('Sujets du numérique', 'Digital policy topics')}
+    >
+      {digitalTopics.map((topic) => (
+        <a
+          href={`${basePath}${topic.id}/`}
+          data-topic={topic.id}
+          aria-current={selection?.id === topic.id ? 'page' : undefined}
+        >
+          <span class="digital-topics-label">
+            <Icon name={topic.icon} />
+            <span>{copy(topic.label)}</span>
+          </span>
+          <svg
+            class="digital-coverage"
+            viewBox={`0 0 ${maxCount * 12} 8`}
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            {Array.from({ length: maxCount }, (_, index) => (
+              <rect
+                x={index * 12}
+                width="10"
+                height="8"
+                rx="1"
+                class:list={{
+                  'digital-recorded': index < topic.entries.length,
+                }}
+              />
+            ))}
+          </svg>
+          <span class="digital-topic-count">
+            {records(topic.entries.length)} · {profiles(topic.candidateCount)}
+          </span>
+        </a>
+      ))}
+    </nav>
+  )}
+
+  <div
+    class="digital-dossiers"
+    class:list={{ 'digital-selected': Boolean(selection) }}
+  >
+    {visible.map((topic) => (
+      <section
+        class="digital-dossier"
+        data-topic={topic.id}
+        data-expression-group={isExpression ? true : undefined}
+        aria-labelledby={`digital-${topic.id}`}
+      >
+        <header>
+          <div>
+            <h2 id={`digital-${topic.id}`}>{copy(topic.label)}</h2>
+            <p data-expression-coverage={isExpression ? true : undefined}>
+              {records(topic.entries.length)} ·{' '}
+              {t(
+                count(
+                  new Set(topic.entries.map(({ candidate }) => candidate.id))
+                    .size,
+                  'candidature',
+                  'candidatures',
+                ),
+                profiles(
+                  new Set(topic.entries.map(({ candidate }) => candidate.id))
+                    .size,
+                ),
+              )}
+            </p>
+          </div>
+        </header>
+        <PagedResults
+          total={topic.entries.length}
+          paginated={!isExpression}
+          language={language}
+        >
+          <div
+            class="digital-measures"
+            data-document-list={isExpression ? undefined : true}
+          >
+            {topic.entries.map(({ measure, candidate, source }) => {
+              const record = english
+                ? englishPolicyRecord(`${measure.id}-v${measure.revision}`)
+                : undefined;
+              const detail = english ? englishPolicyDetail(measure) : undefined;
+              const author = collectiveLabel(measure);
+              const frenchRecord = `/mesures/${measure.id}/`;
+              const fallback = english && !record ? 'fr' : undefined;
+              return (
+                <article
+                  class="digital-card"
+                  data-page-item
+                  data-expression-candidate={
+                    isExpression ? candidate.id : undefined
+                  }
+                >
+                  <div class="digital-byline">
+                    {author ? (
+                      <strong>
+                        {english && author === unspecifiedCollective
+                          ? 'Party document'
+                          : author}
+                      </strong>
+                    ) : (
+                      <a
+                        href={`${t('/candidats/', '/en/candidates/')}${candidate.id}/`}
+                      >
+                        {candidate.name}
+                      </a>
+                    )}
+                    <span>{scope[measure.scope]}</span>
+                  </div>
+                  <h3>
+                    <a
+                      href={record?.href ?? frenchRecord}
+                      lang={fallback}
+                      hreflang={fallback}
+                    >
+                      {record?.title ?? measure.title}
+                    </a>
+                  </h3>
+                  {selection && (
+                    <p class="digital-description" lang={fallback}>
+                      {record?.summary ?? measure.description}
+                    </p>
+                  )}
+                  {(measure.metrics.length > 0 ||
+                    measure.amounts.length > 0) && (
+                    <dl class="digital-quantities">
+                      {measure.metrics.map((metric) => (
+                        <div>
+                          <dt
+                            lang={
+                              english && !detail?.metrics?.[metric.key]
+                                ? 'fr'
+                                : undefined
+                            }
+                          >
+                            {detail?.metrics?.[metric.key]?.label ??
+                              metric.label}
+                          </dt>
+                          <dd>
+                            {number.format(metric.value)}{' '}
+                            {detail?.metrics?.[metric.key]?.unit ?? metric.unit}
+                          </dd>
+                        </div>
+                      ))}
+                      {measure.amounts.map((amount, index) => (
+                        <div>
+                          <dt
+                            lang={
+                              english && !detail?.amounts?.[index]
+                                ? 'fr'
+                                : undefined
+                            }
+                          >
+                            {detail?.amounts?.[index]?.label ?? amount.label}
+                          </dt>
+                          <dd>
+                            {amount.unit === '€'
+                              ? formatMoney(amount.value, false, language)
+                              : `${number.format(amount.value)} ${detail?.amounts?.[index]?.unit ?? amount.unit}`}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  )}
+                  {selection && measure.timing && (
+                    <p
+                      class="digital-timing"
+                      lang={english && !detail?.timing ? 'fr' : undefined}
+                    >
+                      {detail?.timing ?? measure.timing}
+                    </p>
+                  )}
+                  <footer>
+                    <a
+                      href={
+                        measure.sourceRefs[0].fragment &&
+                        !source.url.includes('#')
+                          ? source.url + '#' + measure.sourceRefs[0].fragment
+                          : source.url
+                      }
+                    >
+                      {source.kind === 'parti'
+                        ? t('Document du parti', 'Party document')
+                        : isExpression
+                          ? t('Publication d’origine', 'Original publication')
+                          : t('Programme officiel', 'Official programme')}{' '}
+                      ↗
+                    </a>
+                    {selection && (
+                      <a
+                        href={
+                          record?.href ??
+                          `${frenchRecord}#version-${measure.revision}`
+                        }
+                        hreflang={fallback}
+                      >
+                        {t('Version datée', 'Versioned record')} ↗
+                      </a>
+                    )}
+                  </footer>
+                </article>
+              );
+            })}
+          </div>
+        </PagedResults>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<script src="../scripts/document-pages.ts"></script>
+<script>
+  import { listFilters } from '../scripts/pager';
+
+  const form = document.querySelector<HTMLFormElement>(
+    '[data-expression-filter]',
+  );
+  if (form) {
+    const english = document.documentElement.lang === 'en';
+    const record = english ? 'record' : 'fiche';
+    const profile = english ? 'candidate' : 'candidature';
+    const select = form.querySelector('select')!;
+    const total = form.querySelector('output')!;
+    const anchors = [
+      ...document.querySelectorAll<HTMLAnchorElement>(
+        '[data-expression-anchor]',
+      ),
+    ];
+    const groups = [
+      ...document.querySelectorAll<HTMLElement>('[data-expression-group]'),
+    ].map((section) => ({
+      section,
+      cards: [
+        ...section.querySelectorAll<HTMLElement>('[data-expression-candidate]'),
+      ],
+      coverage: section.querySelector('[data-expression-coverage]')!,
+      anchor: anchors.find(
+        (anchor) =>
+          anchor.hash.slice(1) === section.getAttribute('aria-labelledby'),
+      )!,
+    }));
+    const labelledCount = (count: number, label: string) =>
+      `${count} ${label}${count === 1 ? '' : 's'}`;
+    const restore = listFilters(form, [[select, 'candidat']], () => {
+      let visible = 0;
+      for (const { section, cards, coverage, anchor } of groups) {
+        const candidatures = new Set<string>();
+        let count = 0;
+        for (const card of cards) {
+          const candidate = card.dataset.expressionCandidate!;
+          card.hidden = Boolean(select.value && candidate !== select.value);
+          if (card.hidden) continue;
+          count++;
+          candidatures.add(candidate);
+        }
+        section.hidden = anchor.hidden = count === 0;
+        anchor.querySelector('small')!.textContent = labelledCount(
+          count,
+          record,
+        );
+        coverage.textContent = `${labelledCount(count, record)} · ${labelledCount(candidatures.size, profile)}`;
+        visible += count;
+      }
+      total.textContent = labelledCount(visible, record);
+    });
+    window.addEventListener('popstate', restore);
+    restore();
+  }
+</script>
+
+<style>
+  .expression-overview {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+  }
+  .expression-overview nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.7rem;
+  }
+  .expression-filter {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.8rem;
+  }
+  .expression-filter label {
+    font-weight: 650;
+  }
+  .expression-filter select {
+    max-width: 100%;
+    min-height: 2.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--surface-radius);
+    padding-inline: 0.65rem;
+    background: var(--sheet);
+    color: var(--ink);
+  }
+  .expression-filter output {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .expression-overview nav a {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.8rem 0.95rem;
+    border: 1px solid var(--line);
+    border-radius: var(--surface-radius);
+    background: linear-gradient(135deg, var(--sheet), #e4efed);
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 650;
+  }
+  .expression-overview nav a:hover,
+  .expression-overview nav a:focus-visible {
+    border-color: var(--accent);
+    text-decoration: underline;
+  }
+  .expression-overview nav small {
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .expression-overview details {
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: var(--surface-radius);
+    background: var(--sheet);
+  }
+  .expression-overview summary {
+    cursor: pointer;
+    padding: 0.25rem 0;
+    font-weight: 650;
+  }
+  .expression-overview dl {
+    display: grid;
+    gap: 0.85rem;
+    margin: 0.6rem 0;
+  }
+  .expression-overview dt {
+    font-weight: 650;
+  }
+  .expression-overview dd {
+    margin: 0.2rem 0 0;
+  }
+  .expression-overview dd a {
+    display: block;
+  }
+  @media (max-width: 670px) {
+    .expression-overview nav {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

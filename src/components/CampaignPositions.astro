@@ -1,33 +1,54 @@
 ---
 import { activeCandidates as candidates } from '../lib/data';
+import {
+  englishDivergenceCopy,
+  englishDivergenceRecord,
+} from '../lib/english-divergences';
 import { positionDivergences } from '../lib/divergence-data';
+interface Props {
+  language?: 'en' | 'fr';
+}
+const { language = 'fr' } = Astro.props;
+const t = (fr: string, en: string) => (language === 'en' ? en : fr);
+const copy = (text: string) =>
+  language === 'en' ? englishDivergenceCopy(text) : text;
+const countAuthors = (count: number) =>
+  t(count + ' auteurs', count === 1 ? '1 author' : count + ' authors');
 ---
 
 <section class="issue-atlas" aria-labelledby="issues-title">
   <header class="issue-head">
     <div>
-      <p class="atlas-kicker">Présidentielle 2027</p>
-      <h2 id="issues-title">Les positions par question</h2>
+      <p class="atlas-kicker">
+        {t('Présidentielle 2027', '2027 presidential election')}
+      </p>
+      <h2 id="issues-title">
+        {t('Les positions par question', 'Campaign positions by question')}
+      </h2>
     </div>
     <span>{positionDivergences.length} questions</span>
   </header>
   <p>
-    Pour chaque question, les textes sont regroupés par choix proposé. Ouvrir un
-    nom donne accès à la mesure et à sa source.
+    {t(
+      'Pour chaque question, les textes sont regroupés par choix proposé. Ouvrir un nom donne accès à la mesure et à sa source.',
+      'For each question, proposals are grouped by the option they support. Select a name to read the proposal and its source.',
+    )}
   </p>
   <div class="issue-selectors" hidden>
     <label>
       Question
       <select id="issue-choice">
         {positionDivergences.map((t) => (
-          <option value={t.id}>{t.label}</option>
+          <option value={t.id}>{copy(t.label)}</option>
         ))}
       </select>
     </label>
     <label>
-      Candidature
+      {t('Candidature', 'Candidate')}
       <select id="profile-choice">
-        <option value="">Toutes les candidatures</option>
+        <option value="">
+          {t('Toutes les candidatures', 'All candidates')}
+        </option>
         {candidates.map((c) => (
           <option value={c.id}>{c.name}</option>
         ))}
@@ -35,17 +56,21 @@ import { positionDivergences } from '../lib/divergence-data';
     </label>
   </div>
   <nav
-    aria-label="Autres questions documentées pour cette candidature"
+    aria-label={t(
+      'Autres questions documentées pour cette candidature',
+      'Other questions with evidence for this candidate',
+    )}
     class="issue-shortcuts"
     data-issue-shortcuts
     hidden
   ></nav>
   <div class="issue-key">
     <span>
-      <b aria-hidden="true">●</b> Déclaration personnelle
+      <b aria-hidden="true">●</b>{' '}
+      {t('Déclaration personnelle', 'Personal statement')}
     </span>
     <span>
-      <b aria-hidden="true">◇</b> Texte du parti
+      <b aria-hidden="true">◇</b> {t('Texte du parti', 'Party document')}
     </span>
   </div>
   {positionDivergences.map((topic, i) => (
@@ -56,10 +81,11 @@ import { positionDivergences } from '../lib/divergence-data';
       open={i === 0}
       data-issue={topic.id}
     >
-      <summary>{topic.label}</summary>
+      <summary>{copy(topic.label)}</summary>
       <figure class="issue-balance" data-issue-balance>
         <figcaption>
-          {topic.total} auteurs documentés sur cette question
+          {countAuthors(topic.total)}{' '}
+          {t('documentés sur cette question', 'with evidence on this question')}
         </figcaption>
         <svg
           viewBox={`0 0 ${topic.total} 1`}
@@ -81,46 +107,64 @@ import { positionDivergences } from '../lib/divergence-data';
         {topic.positions.map((position) => (
           <div class="issue-lane">
             <h3>
-              {position.label}{' '}
+              {copy(position.label)}{' '}
               <span
                 data-lane-count
-                aria-label={`${position.entries.length} auteurs`}
+                aria-label={countAuthors(position.entries.length)}
               >
                 {position.entries.length}
               </span>
             </h3>
             <div>
               {position.entries.map(
-                ({ candidate, measure, version, author }) => (
-                  <a
-                    data-issue-person={candidate.id}
-                    data-author={
-                      version.snapshot.scope === 'parti' ? 'parti' : 'personne'
-                    }
-                    href={`/mesures/${measure.id}/#version-${version.number}`}
-                    title={version.snapshot.title}
-                  >
-                    <span aria-hidden="true">
-                      {version.snapshot.scope === 'parti' ? '◇' : '●'}
-                    </span>
-                    <span>
-                      {author}
-                      <small>
-                        {version.snapshot.scope === 'parti'
-                          ? 'Texte du parti'
-                          : ''}
-                      </small>
-                    </span>
-                  </a>
-                ),
+                ({ candidate, measure, version, author }) => {
+                  const local =
+                    language === 'en'
+                      ? englishDivergenceRecord(version)
+                      : undefined;
+                  return (
+                    <a
+                      data-issue-person={candidate.id}
+                      data-author={
+                        version.snapshot.scope === 'parti'
+                          ? 'parti'
+                          : 'personne'
+                      }
+                      href={
+                        local?.href ??
+                        `/mesures/${measure.id}/#version-${version.number}`
+                      }
+                      title={local?.title ?? version.snapshot.title}
+                    >
+                      <span aria-hidden="true">
+                        {version.snapshot.scope === 'parti' ? '◇' : '●'}
+                      </span>
+                      <span>
+                        {author}
+                        <small>
+                          {version.snapshot.scope === 'parti'
+                            ? t('Texte du parti', 'Party document')
+                            : ''}
+                        </small>
+                      </span>
+                    </a>
+                  );
+                },
               )}
             </div>
           </div>
         ))}
       </div>
       <p class="issue-remaining" data-issue-missing hidden></p>
-      <a class="issue-detail" href={`/divergences/#${topic.id}`}>
-        Lire les propositions sur cette question ↗
+      <a
+        class="issue-detail"
+        href={t('/divergences/', '/en/policy-comparisons/') + '#' + topic.id}
+      >
+        {t(
+          'Lire les propositions sur cette question',
+          'Read the proposals on this question',
+        )}{' '}
+        ↗
       </a>
     </details>
   ))}

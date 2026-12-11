@@ -4,7 +4,7 @@ import Icon from '../../components/Icon.astro';
 import MeasureCard from '../../components/MeasureCard.astro';
 import { measures, candidates, themes } from '../../lib/data';
 import PagedResults from '../../components/PagedResults.astro';
-import { pageRange } from '../../lib/pagination';
+import { pagePath, pageRange } from '../../lib/pagination';
 interface Props {
   page?: number;
 }
@@ -19,6 +19,7 @@ const max = Math.max(
 ---
 
 <Base
+  alternatePath={pagePath('/en/proposals/', page)}
   title={
     page === 1
       ? 'Présidentielle 2027 : mesures et orientations des candidats'

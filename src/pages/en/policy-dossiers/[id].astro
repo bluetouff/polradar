@@ -1,0 +1,123 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ArticleAside from '../../../components/ArticleAside.astro';
+import EnglishPolicy from '../../../components/EnglishPolicy.astro';
+import EnglishSource from '../../../components/EnglishSource.astro';
+import { engagements } from '../../../lib/data';
+import {
+  englishCandidatePath,
+  englishComparisonUrl,
+  englishDate,
+  englishPolicy,
+  englishSource,
+} from '../../../lib/english';
+import { englishPolicyDossier } from '../../../lib/english-policy-dossiers';
+import '../../../styles/english.css';
+
+export function getStaticPaths() {
+  return engagements.map((item) => ({
+    params: { id: item.id },
+    props: { item },
+  }));
+}
+const { item } = Astro.props;
+const dossier = englishPolicyDossier(item);
+const { author, candidate, topic, title, note, history, edition, records } =
+  dossier;
+const candidateHref = englishCandidatePath(candidate.id);
+const topicHref = '/en/topics/' + topic.slug + '/';
+const links = [
+  { href: candidateHref, label: candidate.name + '’s dossier', icon: 'people' },
+  { href: topicHref, label: topic.label + ' proposals', icon: topic.id },
+  {
+    href: englishComparisonUrl(candidate.id, topic.slug),
+    label: 'Compare on this topic',
+    icon: 'exchange',
+  },
+];
+const correction =
+  'mailto:admin@toonux.com?subject=' +
+  encodeURIComponent('Polradar correction · ' + item.id);
+const workDossier = item.id === 'lisnard-campagne-2027-travail';
+const lead = workDossier
+  ? 'David Lisnard proposes rewriting the Labour Code, giving company-level agreements more scope to set working hours and replacing permanent and fixed-term contracts with a single contract that grants more rights over time.'
+  : undefined;
+---
+
+<Base
+  language="en"
+  alternatePath={'/engagements/' + item.id + '/'}
+  title={
+    workDossier
+      ? 'David Lisnard · Labour Code, working hours and a single contract'
+      : title.text + ' · ' + author
+  }
+  description={lead ?? dossier.lead?.text}
+>
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/en/policy-dossiers/">Candidate commitments</a>
+    <span aria-hidden="true">/</span>
+    <a href={topicHref}>{topic.label}</a>
+  </nav>
+  <header class="page-title article-title">
+    <div class="card-meta">
+      {author === candidate.name ? (
+        <a href={candidateHref}>{author}</a>
+      ) : (
+        <strong>{author}</strong>
+      )}
+      <span class:list={['tag', { archive: item.scope === 'archive' }]}>
+        {dossier.scope}
+      </span>
+    </div>
+    <h1 lang={workDossier ? 'en' : title.lang}>
+      {workDossier ? 'Labour Code and employment' : title.text}
+    </h1>
+    {lead && <p>{lead}</p>}
+    <p>
+      <span lang={edition.lang}>{edition.text}</span> · Accessed{' '}
+      <time datetime={item.checked}>{englishDate(item.checked)}</time>
+    </p>
+  </header>
+  <div class="article-layout">
+    <article class="prose en-stack">
+      {item.scope === 'archive' && (
+        <p class="archive-warning">
+          This dossier records proposals from 2022. A commitment for 2027 needs
+          separate evidence.
+        </p>
+      )}
+      <h2>Proposals in this dossier</h2>
+      <div class="en-stack">
+        {records.map((record) => (
+          <EnglishPolicy item={englishPolicy(record)} linkable />
+        ))}
+      </div>
+      {note && (
+        <aside class="notice">
+          <strong>Scope and context</strong>
+          <p lang={note.lang}>{note.text}</p>
+        </aside>
+      )}
+      <h2>Sources</h2>
+      <ul class="en-sources">
+        {item.sources.map((id) => (
+          <li>
+            <EnglishSource source={englishSource(id)} />
+          </li>
+        ))}
+      </ul>
+      <h2>Dossier history</h2>
+      <ol class="version-list">
+        {history.map(({ date, event, summary }) => (
+          <li>
+            <time datetime={date}>{englishDate(date)}</time>
+            <h3 lang={event.lang}>{event.text}</h3>
+            <p lang={summary.lang}>{summary.text}</p>
+          </li>
+        ))}
+      </ol>
+    </article>
+    <ArticleAside {links} correctionHref={correction} language="en" />
+  </div>
+</Base>

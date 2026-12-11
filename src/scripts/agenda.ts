@@ -1,5 +1,14 @@
 import { domPager, hashSelectFilters } from './pager';
 import { agendaMatches, parisToday } from '../lib/campaign-visuals-view.mjs';
+const english = document.documentElement.lang === 'en';
+const events = (count: number) =>
+  english
+    ? `${count} ${count === 1 ? 'event' : 'events'}`
+    : `${count} rendez-vous`;
+const cities = (count: number) =>
+  english
+    ? `${count} ${count === 1 ? 'town' : 'towns'}`
+    : `${count} ville${count > 1 ? 's' : ''}`;
 const form = document.querySelector<HTMLFormElement>('#agenda-filters')!;
 const candidate =
   document.querySelector<HTMLSelectElement>('#agenda-candidate')!;
@@ -49,7 +58,7 @@ function render(reset = true, target?: HTMLElement) {
   }
   const count = matches.length;
   const towns = new Set(matches.map((n) => n.dataset.city).filter(Boolean));
-  status.textContent = `${count} rendez-vous · ${towns.size} ville${towns.size > 1 ? 's' : ''}`;
+  status.textContent = `${events(count)} · ${cities(towns.size)}`;
   let hasSourceNote = false;
   for (const note of document.querySelectorAll<HTMLElement>(
     '[data-agenda-check]',
@@ -78,11 +87,11 @@ function render(reset = true, target?: HTMLElement) {
       .filter(Boolean)
       .join(', ');
     marker.querySelector('.map-label')!.textContent =
-      activeIds.length === 1 ? names : `${activeIds.length} villes`;
+      activeIds.length === 1 ? names : cities(activeIds.length);
     marker.querySelector('title')!.textContent = names;
     marker.setAttribute(
       'aria-label',
-      `${names} : ${visible.length} rendez-vous`,
+      `${names}${english ? ': ' : ' : '}${events(visible.length)}`,
     );
   }
   paginate(matches, { reset, target });

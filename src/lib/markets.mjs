@@ -99,7 +99,12 @@ export const marketSnapshotSchema = z
 export function marketMidpoint(row) {
   return row.bid === null || row.ask === null ? null : (row.bid + row.ask) / 2;
 }
-export function marketPercent(value) {
+export function marketPercent(value, language = 'fr') {
+  if (language === 'en') {
+    if (value === null) return 'Unavailable';
+    if (value > 0 && value < 0.0001) return '< 0.01%';
+    return `${(value * 100).toLocaleString('en-GB', { maximumFractionDigits: 2 })}%`;
+  }
   if (value === null) return 'Indisponible';
   if (value > 0 && value < 0.0001) return '< 0,01 %';
   return `${(value * 100).toLocaleString('fr-FR', { maximumFractionDigits: 2 })} %`;

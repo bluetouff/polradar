@@ -169,11 +169,9 @@ if (root) {
             n.getAttribute('data-flow-node') === index,
           ),
         );
-      const text =
-        target.getAttribute('aria-label') || target.textContent?.trim();
+      const text = target.getAttribute('data-flow-reading');
       if (text)
-        section.querySelector('[data-flow-selection]')!.textContent =
-          text.replace('. Consulter la source', '');
+        section.querySelector('[data-flow-selection]')!.textContent = text;
       details.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
   });

@@ -5,13 +5,15 @@ import EnglishSource from './EnglishSource.astro';
 interface Props {
   item: EnglishPolicy;
   linkable?: boolean;
+  author?: string;
 }
-const { item, linkable = false } = Astro.props;
+const { item, linkable = false, author } = Astro.props;
 ---
 
 <article class="en-policy en-stack" id={linkable ? item.versionId : undefined}>
   <p class="en-chips">
     <span class="en-chip">{item.scope}</span>
+    {author && <span>{author}</span>}
     {item.lang === 'fr' && <span class="en-note">French excerpt</span>}
     {item.machineTranslated && <span class="en-note">Machine translation</span>}
   </p>
@@ -28,9 +30,13 @@ const { item, linkable = false } = Astro.props;
     </ul>
   </details>
   <p class="en-note">
-    {item.detailHref && (
+    {item.recordHref && (
       <>
-        <a href={item.detailHref}>Read the full record in English</a>
+        <a href={item.recordHref}>
+          {item.detailHref
+            ? 'Read the full record in English'
+            : 'Read the English record'}
+        </a>
         {' · '}
       </>
     )}

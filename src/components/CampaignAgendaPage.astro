@@ -1,0 +1,489 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import PagedResults from './PagedResults.astro';
+import VisualFilters from './VisualFilters.astro';
+import CandidatePortrait from './CandidatePortrait.astro';
+import SourceLinks from './SourceLinks.astro';
+import { candidates, candidateById, formatDate, sourceById } from '../lib/data';
+import { englishDate } from '../lib/english';
+import { agenda, franceMap } from '../lib/visual-data';
+import translations from '../data/english-agenda.json';
+import {
+  weekStart,
+  agendaDateLabel,
+  agendaWeeks,
+  parisToday,
+  agendaStatusLabel,
+  francePath,
+  clusterCities,
+} from '../lib/campaign-visuals-view.mjs';
+import '../styles/visuals.css';
+
+interface Props {
+  language?: 'fr' | 'en';
+}
+const { language = 'fr' } = Astro.props;
+const english = language === 'en';
+const t = (fr: string, en: string) => (english ? en : fr);
+const dictionary: Record<string, string> = translations;
+const translated = (original: string) =>
+  english && Object.hasOwn(dictionary, original);
+const copy = (original: string) =>
+  translated(original) ? dictionary[original] : original;
+const copyLanguage = (original: string) =>
+  english && !translated(original) ? 'fr' : undefined;
+const dateLabel = english ? englishDate : formatDate;
+const title = t('Agenda de campagne', 'Campaign agenda');
+const related = candidates.filter(
+  (c) =>
+    agenda.events.some((e) => e.candidate === c.id) ||
+    agenda.sourceChecks.some((entry) => entry.candidate === c.id),
+);
+const today = parisToday();
+const pending = agenda.events.filter(
+  (e) => e.status === 'annonce' && (e.latestPossibleDate ?? e.date) < today,
+);
+const weeks = [...new Set(agenda.events.flatMap(agendaWeeks))].sort();
+const clusters = clusterCities(agenda.cities);
+const dateParts = (date: string) => ({
+  day: date.slice(8),
+  month: new Intl.DateTimeFormat(t('fr-FR', 'en-GB'), {
+    month: 'short',
+    timeZone: 'Europe/Paris',
+  }).format(new Date(`${date}T12:00:00Z`)),
+});
+---
+
+<Base
+  title={title}
+  language={language}
+  lastModified={agenda.checked}
+  description={t(
+    'Carte des réunions publiques et meetings annoncés par les candidats et leurs partis, avec horaires, adresses et liens officiels.',
+    'Find rallies and public meetings announced by French presidential candidates and their parties, with times, venues and official sources.',
+  )}
+>
+  <header class="page-title feature-title">
+    <span class="feature-emblem">
+      <Icon name="map-pin" />
+    </span>
+    <div>
+      <h1>{title}</h1>
+      <p>
+        {t(
+          'Réunions publiques, déplacements et interventions annoncés.',
+          'Public meetings, campaign visits and scheduled appearances.',
+        )}{' '}
+        <a href="#carte-agenda">{t('Voir la carte', 'View the map')}</a>
+      </p>
+    </div>
+  </header>
+  <VisualFilters
+    label={t('Personnalité, ville, semaine', 'Candidate, town and week')}
+    language={language}
+  >
+    <form id="agenda-filters" class="visual-filters agenda-filters" hidden>
+      <label>
+        {t('Personnalité', 'Candidate')}
+        <select id="agenda-candidate">
+          <option value="">
+            {t('Tous les candidats présents', 'All candidates with events')}
+          </option>
+          {related.map((c) => (
+            <option value={c.id}>{c.name}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        {t('Ville', 'Town')}
+        <select id="agenda-city">
+          <option value="">
+            {t('Toutes les villes', 'All towns and cities')}
+          </option>
+          {[...agenda.cities]
+            .sort((a, b) => a.name.localeCompare(b.name, language))
+            .map((c) => (
+              <option value={c.id}>{c.name}</option>
+            ))}
+        </select>
+      </label>
+      <label>
+        {t('Semaine', 'Week')}
+        <select id="agenda-week">
+          <option value="">{t('Toutes les semaines', 'All weeks')}</option>
+          {weeks.map((w) => (
+            <option value={w}>
+              {t('Du', 'From')} {dateLabel(w)}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label>
+        {t('Période', 'Period')}
+        <select id="agenda-period">
+          <option value="a-venir">
+            {t('À venir et aujourd’hui', 'Today and upcoming')}
+          </option>
+          <option value="passes">{t('Dates passées', 'Past dates')}</option>
+          <option value="tous">{t('Toutes les dates', 'All dates')}</option>
+        </select>
+      </label>
+      <button type="reset" class="button light">
+        {t('Réinitialiser', 'Reset')}
+      </button>
+    </form>
+  </VisualFilters>
+  <div class="agenda-layout">
+    <section
+      class="agenda-journal"
+      aria-labelledby="agenda-list-title"
+      id="agenda-events"
+    >
+      <div class="register-heading">
+        <h2 id="agenda-list-title">{t('Les rendez-vous', 'Events')}</h2>
+        <span id="agenda-status" role="status" aria-live="polite">
+          {agenda.events.length} {t('dates intégrées', 'events listed')}
+        </span>
+      </div>
+      <p class="visual-caption">
+        {t(
+          'Horaires en heure de Paris. Une date passée conserve son statut d’annonce tant que sa tenue n’a pas été vérifiée.',
+          'Times are shown in Paris time. Events that were announced remain unconfirmed until their occurrence can be verified.',
+        )}
+      </p>
+      <p id="agenda-empty" class="visual-empty" hidden>
+        {t(
+          'Aucun rendez-vous dans cette sélection. Élargissez la période, la ville ou la personnalité.',
+          'No events match these filters. Try changing the date range, town or candidate.',
+        )}
+      </p>
+      {agenda.sourceChecks.map((entry) => (
+        <p class="visual-empty" data-agenda-check={entry.candidate} hidden>
+          <span lang={copyLanguage(entry.note)}>{copy(entry.note)}</span>{' '}
+          <a href={sourceById(entry.source).url}>
+            {t('Source consultée le', 'Source accessed')}{' '}
+            {dateLabel(entry.checked)} ↗
+          </a>
+        </p>
+      ))}
+      <PagedResults total={agenda.events.length} language={language}>
+        <ol class="agenda-events">
+          {agenda.events.map((event) => {
+            const c = candidateById(event.candidate),
+              city = agenda.cities.find((v) => v.id === event.city),
+              parts = dateParts(event.date);
+            return (
+              <li
+                class="agenda-event"
+                id={event.id}
+                data-agenda-id={event.id}
+                data-candidate={c.id}
+                data-city={event.city ?? ''}
+                data-date={event.date}
+                data-latest-possible-date={event.latestPossibleDate}
+                data-week={weekStart(event.date)}
+              >
+                {event.latestPossibleDate ? (
+                  <div class="agenda-date" aria-hidden="true">
+                    <Icon name="clock" />
+                    <small>{t('Période', 'Period')}</small>
+                  </div>
+                ) : (
+                  <time
+                    class="agenda-date"
+                    datetime={`${event.date}${event.time ? `T${event.time}` : ''}`}
+                  >
+                    <b>{parts.day}</b>
+                    <span>{parts.month}</span>
+                    <small>{event.date.slice(0, 4)}</small>
+                  </time>
+                )}
+                <article>
+                  <div class="agenda-event-meta">
+                    <span class="agenda-announcement">
+                      {agendaStatusLabel(event, today, language)}
+                    </span>
+                    <span>
+                      {event.latestPossibleDate
+                        ? agendaDateLabel(
+                            event.date,
+                            event.latestPossibleDate,
+                            language,
+                          )
+                        : (event.time?.replace(':', t(' h ', ':')) ??
+                          t('Horaire non précisé', 'Time unspecified'))}
+                    </span>
+                  </div>
+                  <h3 lang={copyLanguage(event.title)}>{copy(event.title)}</h3>
+                  <a
+                    class="agenda-person"
+                    href={`${t('/candidats/', '/en/candidates/')}${c.id}/`}
+                  >
+                    <span class="agenda-avatar">
+                      <CandidatePortrait
+                        candidate={c}
+                        compact
+                        language={language}
+                      />
+                    </span>
+                    {c.name}
+                  </a>
+                  <p class="agenda-place">
+                    <Icon name="map-pin" />
+                    <strong>
+                      {city?.name ??
+                        t('Lieu non précisé', 'Location unspecified')}
+                    </strong>
+                  </p>
+                  <p lang={event.venue ? copyLanguage(event.venue) : undefined}>
+                    {event.venue
+                      ? copy(event.venue)
+                      : t(
+                          'Adresse non précisée dans l’annonce',
+                          'The announcement gives no address',
+                        )}
+                  </p>
+                  {event.note && (
+                    <p class="agenda-note" lang={copyLanguage(event.note)}>
+                      {copy(event.note)}
+                    </p>
+                  )}
+                  {event.status === 'tenu' &&
+                    sourceById(event.source).originalFormat ===
+                      'declaration' && (
+                      <p>
+                        <a href={sourceById(event.source).url} rel="noreferrer">
+                          {t('Regarder le replay', 'Watch the replay')} ↗
+                        </a>
+                      </p>
+                    )}
+                  <details class="agenda-source">
+                    <summary>
+                      {t('Annonce et source', 'Announcement and sources')}
+                    </summary>
+                    <SourceLinks
+                      ids={[event.source, ...(event.additionalSources ?? [])]}
+                      language={language}
+                    />
+                  </details>
+                </article>
+              </li>
+            );
+          })}
+        </ol>
+      </PagedResults>
+    </section>
+    <aside class="agenda-geography" id="carte-agenda">
+      <figure class="campaign-map">
+        <figcaption>
+          <Icon name="map-pin" />
+          <span>
+            {t('France métropolitaine', 'Metropolitan France')}
+            <small>
+              {t(
+                'Repères regroupés par proximité',
+                'Nearby locations are grouped',
+              )}
+            </small>
+          </span>
+        </figcaption>
+        <svg
+          viewBox="0 0 500 500"
+          class="agenda-map"
+          aria-label={t(
+            'Communes des rendez-vous intégrés à l’agenda',
+            'Towns and cities with campaign events',
+          )}
+        >
+          <defs>
+            <pattern
+              id="map-grid"
+              width="25"
+              height="25"
+              patternUnits="userSpaceOnUse"
+            >
+              <circle cx="1" cy="1" r="0.7" />
+            </pattern>
+          </defs>
+          <rect width="500" height="500" fill="url(#map-grid)" />
+          <path class="map-land" d={francePath(franceMap.rings)} />
+          {clusters.map((cluster) => {
+            const ids = cluster.cities.map((c) => c.id),
+              count = agenda.events.filter((e) =>
+                ids.includes(e.city ?? ''),
+              ).length;
+            return (
+              <a
+                href="#agenda-events"
+                data-map-cities={ids.join(' ')}
+                aria-label={`${cluster.cities.map((c) => c.name).join(', ')}${t(' : ', ': ')}${count} ${t('rendez-vous intégrés', count === 1 ? 'event listed' : 'events listed')}`}
+              >
+                <circle class="map-hit" cx={cluster.x} cy={cluster.y} r="21" />
+                <circle class="map-halo" cx={cluster.x} cy={cluster.y} r="17" />
+                <circle
+                  class="map-marker"
+                  cx={cluster.x}
+                  cy={cluster.y}
+                  r="12"
+                />
+                <text
+                  class="map-count"
+                  x={cluster.x}
+                  y={cluster.y + 4}
+                  text-anchor="middle"
+                >
+                  {count}
+                </text>
+                <text
+                  class="map-label"
+                  x={cluster.x}
+                  y={cluster.y - 23}
+                  text-anchor="middle"
+                >
+                  {cluster.cities.length === 1
+                    ? cluster.cities[0].name
+                    : `${cluster.cities.length} ${t('villes', 'towns')}`}
+                </text>
+                <title>{cluster.cities.map(c=>c.name).join(', ')}</title>
+              </a>
+            );
+          })}
+        </svg>
+        <p>
+          {t(
+            'Les repères indiquent les centres de communes, regroupés lorsqu’ils sont proches. L’adresse du rendez-vous figure dans sa fiche.',
+            'Markers show town centres, with nearby towns grouped together. See each event for its address.',
+          )}
+        </p>
+        <div
+          id="map-city-choices"
+          class="map-city-choices"
+          hidden
+          role="group"
+          aria-label={t(
+            'Choisir une ville du repère',
+            'Choose a town from this marker',
+          )}
+        ></div>
+      </figure>
+      <div class="agenda-coverage">
+        <strong>
+          {related.length} {t('candidats', 'candidates')} ·{' '}
+          {agenda.cities.length} {t('communes', 'towns and cities')}
+        </strong>
+        <p>
+          {t(
+            'Sélection non exhaustive. Agenda mis à jour le',
+            'Selected events. Agenda updated',
+          )}{' '}
+          {dateLabel(agenda.checked)}.
+        </p>
+        <p>
+          <a href={t('/campagne/', '/en/campaign/')}>
+            {t('Voir la chronologie de campagne', 'Read the campaign timeline')}{' '}
+            ↗
+          </a>
+        </p>
+      </div>
+    </aside>
+  </div>
+  <details class="visual-method">
+    <summary>
+      {t(
+        'Sources de l’agenda et de la carte',
+        'Sources for the agenda and map',
+      )}
+    </summary>
+    <p>
+      {t(
+        'Seules des annonces où la présence de la personnalité est explicite sont intégrées. Les dates d’événement sont séparées des dates de publication et de consultation. Avant un déplacement, consultez l’annonce de l’organisateur pour vérifier le lieu et les éventuels changements.',
+        'The agenda includes only announcements that explicitly say the candidate will attend. The event date is recorded separately from publication and access dates. Check the organiser’s announcement for the venue and any changes before travelling.',
+      )}
+    </p>
+    <p>
+      {t('Fond cartographique :', 'Base map:')}{' '}
+      <a href={franceMap.sourceUrl} target="_blank" rel="noopener noreferrer">
+        {t(
+          'Natural Earth, pays au 1:50 millions',
+          'Natural Earth, countries at 1:50 million scale',
+        )}
+      </a>
+      ,{' '}
+      <a href={franceMap.licenseUrl} target="_blank" rel="noopener noreferrer">
+        {t('domaine public', 'public domain')}
+      </a>
+      .{' '}
+      {t(
+        'Le contour affiché est limité à la métropole. Centres des communes :',
+        'The outline shows metropolitan France. Town centres:',
+      )}{' '}
+      <a
+        href="https://geo.api.gouv.fr/decoupage-administratif/communes"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {t('API géographique de l’État', 'French government geographical API')}
+      </a>
+      .{' '}
+      {t(
+        'Aucune géolocalisation du lecteur ni chargement de tuiles externes.',
+        'The map uses no visitor location data or external map tiles.',
+      )}
+    </p>
+    <p>
+      <a href="/api/agenda.json">
+        {t(
+          'Télécharger les rendez-vous intégrés (JSON)',
+          'Download the source event records (JSON)',
+        )}
+      </a>
+    </p>
+  </details>
+  {pending.length > 0 && (
+    <details class="visual-method">
+      <summary>
+        {t('Annonces passées à vérifier', 'Past events awaiting confirmation')}{' '}
+        ({pending.length})
+      </summary>
+      <p>
+        {t(
+          'Une confirmation de l’organisateur permet de mettre à jour le statut.',
+          'Confirmation from the organiser allows us to update the event’s status.',
+        )}
+      </p>
+      <ul>
+        {pending.map((e) => (
+          <li>
+            {dateLabel(e.date)} · {candidateById(e.candidate).name} ·{' '}
+            <a
+              href={sourceById(e.source).url}
+              lang={copyLanguage(e.title)}
+              rel="noopener noreferrer"
+            >
+              {copy(e.title)}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  )}
+  <script src="../scripts/agenda.ts"></script>
+  <nav
+    class="visual-tabs"
+    aria-label={t('Explorer la campagne', 'Explore the campaign')}
+  >
+    <a href={t('/temps-de-parole/', '/en/media-airtime/')}>
+      <Icon name="microphone" /> {t('Médias', 'Media airtime')}
+    </a>
+    <a href={t('/budget-programmes/', '/en/programme-budgets/')}>
+      <Icon name="euro" /> {t('Budgets', 'Programme budgets')}
+    </a>
+    <a href={t('/agenda/', '/en/campaign-agenda/')} aria-current="page">
+      <Icon name="map-pin" /> {t('Agenda', 'Campaign agenda')}
+    </a>
+    <a href={t('/communes/', '/en/local-results/')}>
+      <Icon name="vote" /> {t('Résultats par commune', 'Local results')}
+    </a>
+  </nav>
+</Base>

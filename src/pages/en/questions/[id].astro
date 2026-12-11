@@ -136,6 +136,16 @@ const compareUrl =
     </a>
   </nav>
 
+  {question.comparisonContext && (
+    <section class="en-panel en-stack" aria-labelledby="comparison-scope">
+      <h2 id="comparison-scope">What the targets cover</h2>
+      <p>{question.comparisonContext}</p>
+      <a href={'/en/policy-comparisons/#' + original.id}>
+        See the proposals and sources
+      </a>
+    </section>
+  )}
+
   {related.length > 0 && (
     <section
       class="en-panel en-stack question-reading"

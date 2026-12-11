@@ -1,0 +1,94 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  sections: {
+    id: string;
+    label: string;
+    icon: string;
+    links: { url: string; label: string }[];
+  }[];
+}
+const { sections } = Astro.props;
+---
+
+<div class="rubrique-index">
+  {sections.map(({ id, label, icon, links }) => (
+    <section id={id} aria-labelledby={id + '-rubriques'}>
+      <h2 id={id + '-rubriques'}>
+        <Icon name={icon} /> {label}
+      </h2>
+      <ul>
+        {links.map(({ url, label }) => (
+          <li>
+            <a href={url}>{label}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>
+<style>
+  .rubrique-index {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+    align-items: start;
+    gap: 0.85rem;
+  }
+  .rubrique-index section {
+    min-inline-size: 0;
+    padding: 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: var(--surface-radius);
+    background: var(--sheet);
+    overflow-wrap: anywhere;
+  }
+  .rubrique-index #professionnels {
+    background: var(--light);
+  }
+  .rubrique-index h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0 0 0.35rem;
+    padding: 0.55rem 0.65rem;
+    border-inline-start: 2px solid var(--accent);
+    border-radius: 0.25rem;
+    background: var(--light);
+    color: var(--accent);
+    font: 400 1.18rem/1.25 var(--serif);
+    text-wrap: wrap;
+  }
+  .rubrique-index h2 :global(.icon) {
+    flex: none;
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+  .rubrique-index ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .rubrique-index a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.55rem;
+    min-height: var(--target-size);
+    padding: 0.33rem 0.65rem;
+    border-radius: 0.3rem;
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+  .rubrique-index a::after {
+    content: '';
+    flex: 0 0 0.35rem;
+    block-size: 0.35rem;
+    border: solid var(--accent);
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(-45deg);
+  }
+  .rubrique-index a:is(:hover, :focus-visible) {
+    background: var(--paper);
+    text-decoration: underline;
+  }
+</style>

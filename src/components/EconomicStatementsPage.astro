@@ -1,0 +1,302 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import { statements } from '../lib/economy-data';
+import { economicStatementTools, printedNumber } from '../lib/economy.mjs';
+import { candidateById, formatDate, measureById, themeById } from '../lib/data';
+import {
+  englishDate,
+  englishPolicyRecord,
+  englishTopics,
+} from '../lib/english';
+import {
+  englishEconomicResult,
+  englishEconomicStatement,
+  englishEconomicUnit,
+} from '../lib/english-economic-statements';
+import { englishSimulators } from '../lib/english-simulators.mjs';
+import '../styles/economy.css';
+
+interface Props {
+  language?: 'fr' | 'en';
+}
+const { language = 'fr' } = Astro.props;
+const english = language === 'en';
+const t = (fr: string, en: string) => (english ? en : fr);
+const locale = t('fr-FR', 'en-GB');
+const number = (value: string) => printedNumber(value, locale);
+const title = t(
+  'Déclarations et chiffres publics',
+  'Checking claims against official figures',
+);
+const root = t('/economie/', '/en/economy/');
+const unit = english ? englishEconomicUnit : (value: string) => value;
+const publicationDate = (date: string) =>
+  date.length === 7
+    ? new Intl.DateTimeFormat(locale, {
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'UTC',
+      }).format(new Date(date + '-01T12:00:00Z'))
+    : english
+      ? englishDate(date)
+      : formatDate(date);
+const cases = [...statements].sort((a, b) =>
+  (b.statement.date ?? '').localeCompare(a.statement.date ?? ''),
+);
+---
+
+<Base
+  title={title}
+  language={language}
+  description={t(
+    'Déclarations politiques comparées aux publications de l’Insee, d’Eurostat et des producteurs de statistiques publiques.',
+    'Political claims compared with figures from Insee, Eurostat and other official statistical producers.',
+  )}
+  section="/economie/"
+>
+  <div class="breadcrumbs">
+    <a href={root}>{t('Indicateurs économiques', 'Economic indicators')}</a>
+    <span>/</span>
+    <span>{t('Déclarations', 'Claims')}</span>
+  </div>
+  <header class="page-title feature-title">
+    <span class="feature-emblem">
+      <Icon name="exchange" />
+    </span>
+    <div>
+      <h1>{title}</h1>
+      <p>
+        {t(
+          'Chaque vérification donne le passage cité, sa source et les conditions de comparaison.',
+          'Each check gives the quotation, its source and what can be compared.',
+        )}
+      </p>
+    </div>
+  </header>
+  <div class="economy">
+    <nav
+      class="economy-nav"
+      aria-label={t('Données et déclarations', 'Data and claims')}
+    >
+      <a href={root}>
+        <Icon name="markets" /> {t('Indicateurs', 'Indicators')}
+      </a>
+      <a
+        href={t('/economie/declarations/', '/en/economy/claims/')}
+        aria-current="page"
+      >
+        <Icon name="exchange" /> {t('Déclarations', 'Claims')}
+      </a>
+      <a
+        href={t(
+          '/api/documentation/verifications.json',
+          '/api/presentations-en.json',
+        )}
+      >
+        <Icon name="source" />{' '}
+        {t('Vérifications en JSON', 'English checks (JSON)')}
+      </a>
+    </nav>
+    <div class="economy-claims">
+      {cases.map((row) => {
+        const copy = english ? englishEconomicStatement(row) : undefined;
+        const fallback = english && !copy ? 'fr' : undefined;
+        const topic =
+          english && row.theme
+            ? englishTopics.find(({ id }) => id === row.theme)
+            : undefined;
+        return (
+          <article
+            class="economy-claim"
+            data-result={row.result.tone}
+            id={row.id}
+            aria-labelledby={`${row.id}-titre`}
+            tabindex="-1"
+          >
+            <header>
+              <div>
+                <span lang={fallback}>{copy?.speaker ?? row.speaker}</span>
+                <h2 id={`${row.id}-titre`} lang={fallback}>
+                  <a href={`#${row.id}`}>{copy?.title ?? row.title}</a>
+                </h2>
+              </div>
+              <span class="economy-result">
+                {
+                  (english ? englishEconomicResult(row.result) : row.result)
+                    .label
+                }
+              </span>
+            </header>
+            <p class="economy-meta" lang={fallback}>
+              {copy?.period ?? row.period}
+            </p>
+            <blockquote cite={row.statement.url} lang={fallback}>
+              {copy ? `“${copy.quote}”` : `« ${row.quote} »`}
+            </blockquote>
+            {copy && (
+              <details class="economy-quotation">
+                <summary>Original quotation in French</summary>
+                <blockquote cite={row.statement.url} lang="fr">
+                  « {row.quote} »
+                </blockquote>
+              </details>
+            )}
+            <p class="economy-meta economy-statement-source">
+              <a
+                href={row.statement.url}
+                rel="noreferrer"
+                lang={english ? 'fr' : undefined}
+              >
+                {row.statement.title} ↗
+              </a>
+              {' · '}
+              {row.statement.date ? (
+                <time datetime={row.statement.date}>
+                  {publicationDate(row.statement.date)}
+                </time>
+              ) : (
+                t(
+                  'Date de publication à préciser',
+                  'Publication date unconfirmed',
+                )
+              )}
+            </p>
+            <div class="economy-condition">
+              <h3>{t('Conditions de comparaison', 'Basis for comparison')}</h3>
+              <p lang={fallback}>{copy?.context ?? row.context}</p>
+            </div>
+            <dl class="economy-values">
+              <div>
+                <dt>{t('Chiffre cité', 'Figure cited')}</dt>
+                <dd>
+                  {number(row.claimed)} <small>{unit(row.unit)}</small>
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  {row.result.tone === 'scope'
+                    ? t('Repère statistique', 'Statistical benchmark')
+                    : t('Chiffre de référence', 'Reference figure')}
+                </dt>
+                <dd>
+                  {number(row.observed)} <small>{unit(row.unit)}</small>
+                </dd>
+              </div>
+              {row.result.delta !== null && Number(row.result.delta) !== 0 && (
+                <div>
+                  <dt>
+                    {t(
+                      'Écart cité moins référence',
+                      'Difference from reference',
+                    )}
+                  </dt>
+                  <dd>
+                    {number(row.result.delta)}{' '}
+                    <small>
+                      {row.unit.startsWith('%')
+                        ? row.unit === '%'
+                          ? t('pt', 'percentage points')
+                          : unit('pt de PIB')
+                        : unit(row.unit)}
+                    </small>
+                  </dd>
+                </div>
+              )}
+            </dl>
+            <footer class="economy-links">
+              <a href={row.reference.url} rel="noreferrer">
+                <span lang={english ? 'fr' : undefined}>
+                  {row.reference.title}
+                </span>
+                {row.reference.date &&
+                  ` · ${publicationDate(row.reference.date)}`}{' '}
+                ↗
+              </a>
+              {row.priorReference && (
+                <a
+                  href={row.priorReference.url}
+                  lang={english ? 'fr' : undefined}
+                >
+                  {row.priorReference.title} ↗
+                </a>
+              )}
+              {row.indicatorId && (
+                <a href={`${root}${row.indicatorId}/`}>
+                  {t('Série complète', 'Full series')} ↗
+                </a>
+              )}
+              {row.candidate && (
+                <a
+                  href={`${t('/candidats/', '/en/candidates/')}${row.candidate}/`}
+                >
+                  {candidateById(row.candidate).name}
+                </a>
+              )}
+              {row.theme && (
+                <a
+                  href={
+                    topic
+                      ? `/en/issues/${topic.slug}/`
+                      : `/themes/${row.theme}/`
+                  }
+                >
+                  {topic?.label ?? themeById(row.theme).label}
+                </a>
+              )}
+              {row.relatedMeasures?.map((id) => {
+                const measure = measureById(id);
+                const record = english
+                  ? englishPolicyRecord(`${id}-v${measure.revision}`)
+                  : undefined;
+                return (
+                  <a
+                    href={record?.href ?? `/mesures/${id}/`}
+                    lang={english && !record ? 'fr' : undefined}
+                  >
+                    {record?.title ?? measure.title}
+                  </a>
+                );
+              })}
+              {economicStatementTools
+                .filter(({ id }) => row.relatedTools?.includes(id))
+                .map(({ href, title }) => {
+                  const tool = english
+                    ? englishSimulators.find(
+                        ({ originalUrl }) => originalUrl === href,
+                      )
+                    : undefined;
+                  return (
+                    <a
+                      href={tool?.url ?? href}
+                      lang={english && !tool ? 'fr' : undefined}
+                    >
+                      {tool?.title ?? title}
+                    </a>
+                  );
+                })}
+            </footer>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</Base>
+
+<style>
+  .economy-statement-source {
+    overflow-wrap: anywhere;
+  }
+  .economy-condition {
+    padding: 0.6rem 0.7rem;
+    border-inline-start: 3px solid var(--claim-color);
+    background: #edf2eb;
+  }
+  [data-result='scope'] .economy-condition {
+    background: #e7eef3;
+  }
+  .economy-condition h3 {
+    margin: 0 0 0.3rem;
+    font-size: 0.95rem;
+  }
+</style>

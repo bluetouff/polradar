@@ -1,0 +1,181 @@
+---
+import { Image } from 'astro:assets';
+import PagedResults from './PagedResults.astro';
+import Base from '../layouts/Base.astro';
+import { candidates } from '../lib/data';
+import { portraits, portraitFor } from '../lib/portraits';
+import {
+  portraitForShare,
+  portraitPermissions,
+} from '../lib/portrait-schema.mjs';
+import { portraitLinks } from '../lib/portrait-links.mjs';
+import translations from '../data/english-photo-credits.json';
+import '../styles/candidates.css';
+
+interface Props {
+  language?: 'fr' | 'en';
+}
+const { language = 'fr' } = Astro.props;
+const english = language === 'en';
+const t = (fr: string, en: string) => (english ? en : fr);
+const title = t('Crédits photographiques', 'Photo credits');
+const dictionary: Record<string, string> = translations;
+const copy = (original: string) =>
+  english && Object.hasOwn(dictionary, original)
+    ? dictionary[original]
+    : original;
+---
+
+<Base title={title} language={language} section="/candidats/">
+  <header class="page-title">
+    <h1>{title}</h1>
+    <p>
+      {portraits.length} portraits.{' '}
+      {t(
+        'Chaque fiche indique la publication d’origine, le crédit disponible et le statut des droits de reproduction.',
+        'Each entry lists the original publication, the available credit and the status of reproduction rights.',
+      )}
+    </p>
+  </header>
+  <p class="section-description">
+    {t(
+      'Polradar héberge les images et les adapte aux vignettes. Les photographies conservent leurs droits propres. Une licence de réutilisation, lorsqu’elle est publiée, figure à côté de la source. L’année indiquée est celle du cliché lorsqu’elle est connue.',
+      'Polradar hosts the photographs and adapts them for thumbnails. Each retains its original rights. When a reuse licence has been published, it appears alongside the source. Where known, the year shown is the year the photograph was taken.',
+    )}
+  </p>
+  <section id="palais-bourbon" class="section-description">
+    <h2>
+      {t('Ancienne photographie de l’accueil', 'Former homepage photograph')}
+    </h2>
+    <p>
+      <a
+        href="https://commons.wikimedia.org/wiki/File:Assembl%C3%A9e_Nationale_%C3%A0_l%27heure_bleue,_Paris,_France.jpg"
+        lang={english ? 'fr' : undefined}
+      >
+        Assemblée Nationale à l’heure bleue, Paris, France
+      </a>
+      {t(
+        'par Getfunky Paris, prise le 27 janvier 2012.',
+        'by Getfunky Paris, taken on 27 January 2012.',
+      )}
+    </p>
+    <p>
+      {t(
+        'Image redimensionnée, convertie en WebP et AVIF, puis recadrée à l’affichage.',
+        'The image was resized, converted to WebP and AVIF, and cropped for display.',
+      )}
+      <a href="https://creativecommons.org/licenses/by/2.0/" rel="license">
+        {t('Licence CC BY 2.0', 'CC BY 2.0 licence')}
+      </a>
+    </p>
+  </section>
+  <PagedResults total={portraits.length} language={language}>
+    <div class="photo-credit-list" data-document-list>
+      {portraits.map((credit) => {
+        const candidate = candidates.find(
+          (row) => row.id === credit.candidate,
+        )!;
+        const portrait = portraitFor(candidate.id)!;
+        const share = portraitForShare(credit);
+        const publication = portraitLinks[candidate.id];
+        const permission = portraitPermissions.find(
+          (item) => item.candidate === candidate.id,
+        );
+        return (
+          <article data-page-item class="photo-credit-row" id={candidate.id}>
+            <a
+              href={`${t('/candidats/', '/en/candidates/')}${candidate.id}/`}
+              aria-label={candidate.name}
+            >
+              {portrait.preserveOriginal ? (
+                <img
+                  src={portrait.image.src}
+                  width={portrait.image.width}
+                  height={portrait.image.height}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <Image
+                  src={portrait.image}
+                  alt=""
+                  width={128}
+                  format="avif"
+                  quality={65}
+                  loading="lazy"
+                />
+              )}
+            </a>
+            <div>
+              <h2>{candidate.name}</h2>
+              {credit.title && (
+                <p lang={english ? 'fr' : undefined}>{credit.title}</p>
+              )}
+              <p>
+                {credit.author}
+                {credit.year && ` · ${credit.year}`}
+              </p>
+              {share?.shareAlike && share.licenseUrl && (
+                <p>
+                  {t(
+                    'Aperçu de partage sous',
+                    'Social sharing preview licensed under',
+                  )}{' '}
+                  <a href={share.licenseUrl} rel="license">
+                    {share.license}
+                  </a>
+                  .
+                </p>
+              )}
+              {permission && <p>{copy(permission.note)}</p>}
+              {publication?.contactNote && (
+                <p>{copy(publication.contactNote)}</p>
+              )}
+              <p>
+                <a
+                  href={credit.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t('Source du portrait', 'Portrait source')} ↗
+                </a>
+                {credit.licenseUrl ? (
+                  <a
+                    href={credit.licenseUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {copy(credit.license)} ↗
+                  </a>
+                ) : (
+                  <span>{copy(credit.license)}</span>
+                )}
+                {publication?.sourceUrl &&
+                  publication.url !== credit.sourceUrl && (
+                    <a
+                      href={publication.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {copy(publication.label)} ↗
+                    </a>
+                  )}
+                {permission && permission.identityUrl !== credit.sourceUrl && (
+                  <a
+                    href={permission.identityUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {t('Fiche officielle', 'Official profile')} ↗
+                  </a>
+                )}
+              </p>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </PagedResults>
+  <script src="../scripts/document-pages.ts"></script>
+</Base>

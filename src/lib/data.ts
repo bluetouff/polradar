@@ -90,12 +90,13 @@ export type DocumentedPoll = (typeof documentedPolls)[number];
 export type Corpus = typeof dataset;
 export const measureById = (id: string) =>
   measures.find((measure) => measure.id === id)!;
+const versionsByMeasure = Map.groupBy(versions, ({ measureId }) => measureId);
+for (const entries of versionsByMeasure.values())
+  entries.sort((a, b) => a.number - b.number);
 export const measureVersions = (id: string) =>
-  versions
-    .filter((version) => version.measureId === id)
-    .sort((a, b) => a.number - b.number);
-export function formatTimestamp(value: string) {
-  return new Intl.DateTimeFormat('fr-FR', {
+  versionsByMeasure.get(id)?.slice() ?? [];
+export function formatTimestamp(value: string, language: 'fr' | 'en' = 'fr') {
+  return new Intl.DateTimeFormat(language === 'en' ? 'en-GB' : 'fr-FR', {
     dateStyle: 'long',
     timeStyle: 'short',
     timeZone: 'Europe/Paris',

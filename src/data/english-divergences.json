@@ -1,0 +1,368 @@
+{
+  "labels": {
+    "Âge de départ cible": "Target retirement age",
+    "Durée de cotisation": "Contribution period",
+    "SMIC mensuel net": "Net monthly minimum wage",
+    "Durée proposée": "Proposed working hours",
+    "Seuil d’exonération annoncé": "Announced exemption threshold",
+    "EPR2 à construire": "EPR2 reactors to build",
+    "Plafond du prix à la pompe par litre": "Cap on fuel prices per litre",
+    "Places de prison à construire": "Prison places to build",
+    "ans": "years",
+    "annuités": "years of contributions",
+    "€ nets / mois": "net euros per month",
+    "heures par semaine": "hours per week",
+    "réacteurs": "reactors",
+    "places": "places",
+    "Retraites · âge et conditions de départ": "Pensions · retirement age and eligibility",
+    "Âge minimal, taux plein, durée de cotisation et pénibilité changent les conditions du départ. Les propositions sont regroupées selon la règle qu’elles mettent en avant.": "Minimum age, full-rate entitlement, contribution periods and arduous work all affect when people can retire. The groups reflect the rules each proposal emphasises.",
+    "Ouvrir des départs plus tôt": "Allow people to retire earlier",
+    "Fixer des règles d’âge ou de cotisation": "Set age or contribution rules",
+    "Faire dépendre la réforme d’un vote": "Put the reform to a vote",
+    "Retraites · niveau des pensions": "Pensions · retirement income",
+    "Les minima, l’indexation et l’abattement fiscal agissent sur des composantes différentes du revenu des retraités.": "Minimum pensions, indexation and income tax allowances affect different parts of retirement income.",
+    "Relever les pensions les plus modestes": "Raise the lowest pensions",
+    "Indexer les pensions": "Index pensions",
+    "Maintenir l’abattement fiscal des pensions": "Keep the tax allowance on pensions",
+    "Supprimer l’abattement fiscal des pensions": "Remove the tax allowance on pensions",
+    "Retraites · répartition et capitalisation": "Pensions · pay-as-you-go and funded schemes",
+    "Les propositions portent sur le financement de la répartition, l’ajout d’un complément par capitalisation ou le remplacement progressif de la répartition.": "The proposals change how the pay-as-you-go system is funded, add a funded component or gradually replace pay-as-you-go pensions.",
+    "Ajouter un complément par capitalisation": "Add a funded pension supplement",
+    "Réformer le financement de la répartition": "Change how pay-as-you-go pensions are financed",
+    "Passer progressivement à la capitalisation": "Move gradually to a funded system",
+    "SMIC · montants et mécanismes": "Minimum wage · rates and rules",
+    "Le cadre de fixation du SMIC, la base brute ou nette et l’indexation font partie des propositions.": "The proposals differ in how the minimum wage is set, whether it is stated gross or net, and how it would be indexed.",
+    "Un montant national en net": "Set a national net amount",
+    "Un montant national en brut": "Set a national gross amount",
+    "Un plancher national pour des SMIC locaux": "Set a national floor for local minimum wages",
+    "Une hausse et une indexation": "Raise and index the minimum wage",
+    "Durée et organisation du temps de travail": "Working hours and how they are organised",
+    "La durée du travail peut être modifiée pour tous les salariés, selon le métier ou par accord d’entreprise. Une semaine répartie sur quatre jours peut conserver la même durée.": "Hours can change for all employees, by occupation or by agreement within a company. The same hours can also be spread over four days.",
+    "Réduire la durée du travail": "Reduce working hours",
+    "Cibler la pénibilité et le travail de nuit": "Focus on arduous jobs and night work",
+    "Laisser adapter la durée ou le calendrier": "Allow hours or schedules to be adapted",
+    "Augmenter la durée de travail": "Increase working hours",
+    "Référendums · qui peut les déclencher ?": "Referendums · who can call one?",
+    "L’initiative citoyenne, le champ des questions et la fréquence des consultations sont trois leviers distincts.": "A citizens’ initiative, the subjects open to referendum and how often votes are held are three distinct choices.",
+    "Autoriser une initiative citoyenne": "Allow citizens to initiate a referendum",
+    "Élargir le champ ou fixer une fréquence": "Extend the scope or set a schedule",
+    "Consulter le peuple sur les choix nationaux": "Put national policy choices to a public vote",
+    "Électricité · place du nucléaire": "Electricity · the role of nuclear power",
+    "Les projets portent sur la construction, l’allongement de la durée de vie du parc ou la procédure de décision. Le nombre de centrales et celui de réacteurs désignent des équipements différents.": "Proposals cover new construction, extending the life of existing facilities and how to make the decision. A nuclear power station can contain several reactors.",
+    "Relancer ou développer la filière": "Restart or expand the industry",
+    "Prolonger le parc et accélérer les renouvelables": "Extend the life of existing plants and speed up renewables",
+    "Soumettre le choix à référendum": "Put the decision to a referendum",
+    "Renouveler une partie du parc": "Replace part of the existing fleet",
+    "Programmer la sortie": "Plan a phase-out",
+    "Admettre une contribution sous condition de sûreté": "Allow a role for nuclear subject to safety conditions",
+    "Donner la priorité au nucléaire et à l’hydraulique": "Prioritise nuclear and hydropower",
+    "Maintenir la production nucléaire dans le mix": "Keep nuclear in the electricity mix",
+    "Loyers · prix et encadrement": "Rents · prices and regulation",
+    "Les règles du parc privé et du parc social s’appliquent à des logements différents. La fiche de chaque proposition indique le périmètre visé.": "The private rental sector and social housing are governed by different rules. Each record specifies which homes a proposal would affect.",
+    "Étendre ou renforcer l’encadrement": "Extend or strengthen rent controls",
+    "Supprimer l’encadrement": "Abolish rent controls",
+    "Moduler le loyer dans le parc social": "Adjust rents in social housing",
+    "Fixer une baisse des loyers": "Set a rent reduction",
+    "Geler et plafonner les loyers": "Freeze and cap rents",
+    "Déserts médicaux · installation et offre de soins": "Areas with limited healthcare · where care is available",
+    "Les propositions jouent sur la répartition des cabinets, les conditions d’exercice ou le maintien de soignants en activité.": "The proposals address where practices are located, the rules under which they operate or whether retired health workers may keep practising.",
+    "Réguler l’installation et l’exercice": "Regulate where and how clinicians practise",
+    "Différencier le conventionnement selon le territoire": "Vary agreements with public health insurance by area",
+    "Faciliter l’activité des soignants retraités": "Make it easier for retired clinicians to practise",
+    "Attribuer les postes par classement": "Assign posts by ranking",
+    "Études supérieures · accès et admission": "Higher education · entry and admissions",
+    "Les propositions précisent le sort de Parcoursup et les règles envisagées pour attribuer les places.": "The proposals specify what would happen to Parcoursup and how places would be allocated.",
+    "Supprimer la plateforme et la sélection universitaire": "Abolish the platform and university selection",
+    "Remplacer la procédure d’admission": "Replace the admissions procedure",
+    "Logiciels publics · libre, préférence et contrôle": "Public-sector software · open source, procurement and control",
+    "Plusieurs leviers sont proposés pour les logiciels publics, de la commande commune aux exigences de code ouvert et aux critères des marchés.": "The proposals range from joint procurement to open-source requirements and new criteria for public contracts.",
+    "Généraliser ou imposer le logiciel libre": "Make open source standard or mandatory",
+    "Mutualiser les logiciels ou les achats": "Share software or buy jointly",
+    "Évaluer la souveraineté ou l’auditabilité": "Assess sovereignty or auditability",
+    "Financer les alternatives européennes": "Fund European alternatives",
+    "Successions · abattements et patrimoine transmis": "Inheritance · allowances and assets",
+    "Le montant total transmis, le type de bien et la concentration sur les plus grandes successions déterminent des assiettes différentes.": "The total transferred, the type of asset and whether a proposal targets the largest estates determine what is taxed.",
+    "Exonérer sous un seuil et taxer davantage les transmissions élevées": "Exempt estates below a threshold and raise tax on larger transfers",
+    "Exonérer certains biens et relever les plafonds des dons": "Exempt some assets and raise gift allowances",
+    "Accroître la contribution des plus grandes fortunes et successions": "Increase taxes on the largest fortunes and estates",
+    "Annoncer une réforme sans en préciser le barème": "Announce a reform without specifying rates or thresholds",
+    "Énergie · fiscalité et prix": "Energy · tax and prices",
+    "Les mesures agissent sur des composantes différentes de la facture, dont la TVA, les prix réglementés, les heures creuses et le barème de consommation.": "The measures affect different parts of energy bills, including VAT, regulated tariffs, off-peak rates and charges based on consumption.",
+    "Modifier la taxation de l’énergie": "Change how energy is taxed",
+    "Réguler les prix ou leur évolution": "Regulate prices or price changes",
+    "Fixer un objectif de baisse du prix": "Set a target for lower prices",
+    "Logements sociaux · obligations des communes": "Social housing · duties of municipalities",
+    "Le quota SRU fixe une part de logements sociaux dans certaines communes. Les propositions changent le seuil, le mécanisme de sanction ou l’existence de cette obligation.": "The SRU law sets a minimum share of social housing in certain municipalities. Proposals change the threshold, the penalties or the duty itself.",
+    "Relever les obligations et renforcer les sanctions": "Raise requirements and strengthen penalties",
+    "Supprimer les obligations de la loi SRU": "Repeal the SRU requirements",
+    "Constitution · qui écrit et qui décide ?": "The Constitution · who drafts it and who decides?",
+    "L’assemblée constituante, le tirage au sort et le référendum interviennent à des étapes différentes de la rédaction ou de la révision du texte.": "Constituent assemblies, selection by lot and referendums can play different roles in drafting or amending the Constitution.",
+    "Confier la rédaction à une assemblée constituante": "Have a constituent assembly draft a new text",
+    "Ouvrir la révision à l’initiative citoyenne": "Allow citizens to initiate amendments",
+    "Europe · place de la France dans l’Union": "Europe · France’s place in the EU",
+    "Les textes précisent qui déciderait d’une sortie, proposent de suspendre des traités ou défendent une souveraineté exercée à l’échelle européenne.": "The documents set out who would decide whether to leave, propose suspending treaties, or argue for exercising sovereignty at European level.",
+    "Engager la sortie de l’Union": "Start the process of leaving the EU",
+    "Soumettre la sortie au vote des citoyens": "Put withdrawal to a public vote",
+    "Suspendre l’application des traités": "Suspend application of the treaties",
+    "Renforcer la souveraineté européenne": "Strengthen European sovereignty",
+    "Entreprises · quelles démarches simplifier ?": "Businesses · which procedures would be simplified?",
+    "Les textes distinguent l’allègement pour les producteurs, les petites structures et un objectif global de réduction des normes.": "The texts distinguish lighter rules for producers, measures for smaller organisations, and a broader target for cutting regulation.",
+    "Alléger les contraintes de la production locale": "Reduce the burden on local producers",
+    "Cibler les artisans, TPE et PME": "Focus on tradespeople, microbusinesses and SMEs",
+    "Réduire le volume des normes administratives": "Cut the volume of administrative rules",
+    "Participation · que devient une proposition citoyenne ?": "Public participation · what happens to a citizen’s proposal?",
+    "Le citoyen peut déposer une proposition, contribuer à une convention ou demander un référendum. La suite donnée à sa demande dépend du mécanisme.": "People could submit proposals, contribute to a convention or request a referendum. What happens next depends on the procedure.",
+    "Faire examiner un dossier argumenté": "Have a proposal reviewed with its supporting evidence",
+    "Ouvrir les travaux d’une convention aux contributions": "Invite public contributions to a convention",
+    "Soumettre une initiative au vote des citoyens": "Put a citizen’s initiative to a vote",
+    "Éolien · que faire des parcs et des nouveaux projets ?": "Wind power · existing farms and new projects",
+    "Les documents portent sur des décisions différentes : ajout de capacités, aides publiques ou devenir des installations existantes.": "The documents address different decisions, including new capacity, public support and what to do with existing installations.",
+    "Suspendre les capacités supplémentaires": "Pause new capacity",
+    "Supprimer les aides aux installations": "End support for installations",
+    "Organiser le démantèlement des parcs": "Plan to dismantle wind farms",
+    "Restreindre les implantations dans les espaces protégés": "Restrict installations in protected areas",
+    "Accélérer les installations éoliennes": "Speed up wind power development",
+    "CSG sur les salaires": "CSG on wages",
+    "La CSG est évoquée ici pour les revenus du travail. Chaque position renvoie au périmètre annoncé par son auteur.": "These positions cover the CSG levy on earned income. Each links to the scope announced by the author.",
+    "Supprimer la CSG sur les salaires ou les revenus d’activité": "Abolish CSG on wages or earned income",
+    "Baisser progressivement la CSG sur les salaires": "Gradually reduce CSG on wages",
+    "Financer une partie des cotisations par la CSG": "Use CSG revenue to cover part of social contributions",
+    "Séjour · critères de régularisation": "Residence permits · eligibility for regularisation",
+    "Les documents précisent qui pourrait obtenir un titre de séjour. Les règles de travail, les motifs familiaux et le refus d’une régularisation automatique répondent à des situations différentes.": "The documents specify who could obtain a residence permit. Employment, family circumstances and limits on automatic regularisation cover different situations.",
+    "Régulariser toutes les personnes sans papiers": "Regularise everyone without legal status",
+    "Ouvrir des droits selon la situation professionnelle, scolaire ou familiale": "Grant rights based on work, education or family circumstances",
+    "Ouvrir un droit après six mois sous contrat": "Qualify after six months under contract",
+    "Écarter les régularisations automatiques": "Rule out automatic regularisation",
+    "Santé · remboursement des soins": "Health · reimbursement for treatment",
+    "La couverture générale, le plafond annuel par patient et le remboursement d’un type de soin portent sur des périmètres différents. Chaque fiche indique les dépenses et les patients concernés.": "The proposals differ in scope, from overall coverage to annual limits on patient costs and reimbursement for specific care. Each record identifies the expenses and people covered.",
+    "Prendre en charge les soins sans reste à charge": "Cover treatment without out-of-pocket costs",
+    "Plafonner le reste à charge selon les revenus": "Cap out-of-pocket costs according to income",
+    "Proposer une mutuelle publique pour les soins essentiels": "Offer public supplementary insurance for essential care",
+    "Rembourser les soins dentaires au tarif de la Sécurité sociale": "Reimburse dental care at the social security rate",
+    "Petite enfance · places en crèche et coût de la garde": "Early years · nursery places and the cost of childcare",
+    "Les propositions portent sur le nombre de places, les tarifs, les personnes prioritaires et la garantie d’un mode de garde.": "The proposals cover the supply of places, fees, priority for some families and whether childcare would be guaranteed.",
+    "Financer de nouvelles places par un livret d’épargne": "Use a savings account to fund new nursery places",
+    "Aider les familles à payer plusieurs modes de garde": "Help families pay for different kinds of childcare",
+    "Donner une priorité en crèche aux familles monoparentales": "Give lone-parent families priority for nursery places",
+    "Rendre les crèches publiques gratuites": "Make public nurseries free",
+    "Garantir une solution de garde à chaque enfant": "Guarantee childcare for every child",
+    "Immigration · regroupement familial": "Immigration · family reunification",
+    "Les documents portent sur les conditions posées aux familles, la révision du dispositif ou sa suppression. Les critères et le statut du texte figurent dans chaque fiche.": "The documents propose changing the rules for families, reviewing the scheme or ending it. Each record gives the criteria and the status of the source.",
+    "Durcir les conditions de l’immigration familiale": "Tighten the rules for family immigration",
+    "Suspendre le regroupement familial par un moratoire": "Suspend family reunification under a moratorium",
+    "Remettre en cause le dispositif": "Reconsider the scheme",
+    "Supprimer le regroupement familial": "Abolish family reunification",
+    "Soins · accès de proximité": "Healthcare · access close to home",
+    "Les textes précisent comment rapprocher les soins des habitants. Un délai de trajet, une structure de soins et un lieu de formation correspondent à des engagements distincts.": "The proposals offer different ways to bring care closer to residents: travel time limits, new facilities and places to train.",
+    "Fixer un temps d’accès aux urgences et maternités": "Set a maximum travel time to emergency and maternity services",
+    "Développer les maisons de santé": "Expand multidisciplinary health centres",
+    "Former les médecins dans les territoires sous-dotés": "Train doctors in underserved areas",
+    "Transports · déplacements en milieu rural": "Transport · getting around in rural areas",
+    "Les programmes interviennent sur des dépenses ou des services différents. Chaque proposition indique les habitants ou les territoires concernés.": "The programmes address different costs and services. Each proposal specifies the residents or areas it covers.",
+    "Ouvrir les lignes scolaires aux autres habitants": "Open school bus routes to other residents",
+    "Relier les territoires de proximité au rail": "Connect local areas to the rail network",
+    "Aider les déplacements en voiture selon les ressources": "Offer means-tested support for car journeys",
+    "Handicap · accompagnement à l’école": "Disability · support in schools",
+    "Les projets portent sur les recrutements, les salaires et le statut des accompagnants. Le projet du PS propose de sécuriser leur statut. D’autres textes prévoient leur intégration à la fonction publique.": "The proposals cover recruitment, pay and the status of school support workers. The Socialist Party proposes more secure employment status, while other texts would bring these staff into the civil service.",
+    "Reconnaître le métier et faire intervenir les professionnels à l’école": "Recognise the profession and bring specialists into schools",
+    "Intégrer les AESH à la fonction publique": "Give school support workers civil service status",
+    "Recruter des AESH et revaloriser leur métier": "Recruit more school support workers and improve pay and status",
+    "Outre-mer · choix du statut": "Overseas territories · choice of status",
+    "Les documents distinguent la consultation sur un statut, la possibilité de devenir département et le référendum sur l’indépendance. La décision visée varie selon les propositions.": "The proposals cover different decisions, from consultation on a territory’s status to becoming a department or holding a referendum on independence.",
+    "Consulter les territoires sur leur statut": "Consult the territories on their status",
+    "Proposer la départementalisation aux territoires volontaires": "Allow territories to become departments if they wish",
+    "Soumettre l’indépendance à référendum": "Put independence to a referendum",
+    "Logement · accroître l’offre et réutiliser le bâti": "Housing · increasing supply and reusing buildings",
+    "Production de logements, remise en usage d’immeubles et partage d’habitats couvrent différents moyens de loger les habitants. Au congrès de la FNAIM du 8 décembre, les objectifs de Roussel et Philippe correspondent chacun à une moyenne calculée de 400 000 par an sur des périmètres différents. Aucun rythme annuel de construction neuve ne se déduit de ces moyennes. La fourchette annoncée par Roussel au Grand oral de la FFB date du 19 novembre.": "The proposals cover building homes, bringing existing stock back into use and sharing housing. At the FNAIM congress on 8 December, both Roussel’s and Philippe’s targets worked out at an average of 400,000 homes a year, but they covered different types of housing output. Neither average gives an annual rate of new construction. Roussel’s separate range from the French Building Federation forum dates to 19 November.",
+    "Programmer une production annuelle de logements": "Set an annual housebuilding target",
+    "Remettre des logements vacants ou abandonnés en usage": "Bring empty or abandoned homes back into use",
+    "Faciliter la colocation et l’habitat inclusif": "Make shared and inclusive housing easier",
+    "Eau potable · accès, réseaux et gestion": "Drinking water · access, networks and management",
+    "Les mesures portent sur l’accès à l’eau potable, la réparation des réseaux et l’organisation du service. Certains passages concernent spécifiquement les outre-mer.": "The measures address access to drinking water, repairs to networks and how the service is managed. Some concern the overseas territories specifically.",
+    "Rénover les réseaux et réduire les fuites": "Renew the network and reduce leaks",
+    "Remettre en état les réseaux ultramarins": "Repair water networks in the overseas territories",
+    "Renforcer la gestion publique de l’eau": "Strengthen public management of water"
+  },
+  "history": {
+    "lepen-retraites-age-carriere-v1": {
+      "from": "cea293e71bf210253ba954ecd5cd5d5cc1fae3d7af800ed66e052dd40ea5a86c",
+      "title": "Retirement between 60 and 62 depending on when work began",
+      "summary": "Require 40 to 42 years of contributions depending on when someone first took a job. Retirement at 60 would be for people who entered the labour market early."
+    },
+    "retailleau-retraites-1-v4": {
+      "from": "7bd5e3d7e5a55d27b8203acb9bfc61d26ea0a1e94ca5bd96857826b33efe69a5",
+      "title": "Pension eligibility at 63, full rate at 65",
+      "summary": "Bruno Retailleau would let people retire at 63 and end the early-retirement reduction at 65. The written programme gives a reduction of around 7% per year before 65, or around 14% at 63 and 7% at 64. Pensions would still be prorated according to contribution history. In his LCI interview he mentions 7% in connection with retirement from 63, without saying it is an annual rate."
+    },
+    "attal-retraites-1-v1": {
+      "from": "4b102ddd09129b1f61276b2e594250955a7cc78f699eec0069655c81ef97bcc7",
+      "title": "Base the reform on contribution history instead of age alone",
+      "summary": "Base the reform on contribution history instead of age alone."
+    },
+    "lepen-retraites-capitalisation-v1": {
+      "from": "daa0a41195535f3d5154ae21567ddcc590f8365e59c753eabc5d1439a0842d15",
+      "title": "Add a compulsory funded pension pillar",
+      "summary": "Add a funded scheme alongside pay-as-you-go pensions, with an individual account and the option of a lump sum or an annuity."
+    },
+    "retailleau-retraites-2-v1": {
+      "from": "8a8a54736642dae43e4a256c0ff270292656ae002bbadad6a48715b8801a07b7",
+      "title": "Create retirement savings for each employee",
+      "summary": "Create retirement savings for each employee."
+    },
+    "dupont-aignan-retraites-capital-naissance-v1": {
+      "from": "f956b402a117a077eab07aa7a789d2eae427833d648e895f64cdd7a1568f4129",
+      "title": "Give each newborn €10,000 in retirement savings",
+      "summary": "Give each French newborn a sum locked until retirement, managed by a French public fund to supplement the pay-as-you-go system."
+    },
+    "lisnard-etage-capitalisation-v3": {
+      "from": "8bc033cbe8b8a7c4c977f41bff0ca2228b5bda27c5cbeedac06eff353cf94b18",
+      "title": "Introduce a compulsory funded pension supplement",
+      "summary": "David Lisnard proposes a gradual transition to a mixed system. In his plan, 24 percentage points of contributions would still go to the pay-as-you-go system and three would go to funded pensions. He would also put 1% of GDP into funded pensions each year, paid for through proposed public spending cuts."
+    },
+    "kazib-travail-smic-v2": {
+      "from": "95746108aa5b4a9849fa2e89d60fd03011fe639978bd58ece91e30741df91a0e",
+      "title": "Raise the net minimum wage to €2,000",
+      "summary": "Raise the monthly minimum wage to €2,000 after deductions. Anasse Kazib clarified that the amount was net in remarks published on 26 October."
+    },
+    "philippe-travail-1-v2": {
+      "from": "41b36b91050248f5a1669f015f79ab0abcbf9eafe8cd5e313f1110719faf95ab",
+      "title": "Allow working hours to be set by company agreement",
+      "summary": "Allow working hours to be set by company agreement."
+    },
+    "egger-institutions-ric-v1": {
+      "from": "0b640dd29219cf5dec56f56be3988c6161a5378c7147d8265c34104d722865fb",
+      "title": "Let 700,000 signatures trigger a constitutional referendum",
+      "summary": "Amend Article 89 by referendum under Article 11. The proposal requires 700,000 signatures in 18 months and a mandatory vote on constitutional amendments."
+    },
+    "asselineau-institutions-ric-v1": {
+      "from": "386742dee9c1cb020bb1671e1f9e2e3e3251552fee9ea45ee0923772214c9dd8",
+      "title": "Introduce citizens’ initiative referendums",
+      "summary": "Create a procedure for citizens to call a referendum. The speech summary gives no signature threshold or scope."
+    },
+    "retailleau-institutions-1-v1": {
+      "from": "0948cd9cf5b2a0f43d19cf07d59f307e1a5975c8a3d4fac5bca9ad88aeec2026",
+      "title": "Allow referendums across all areas of legislation",
+      "summary": "Allow referendums across all areas of legislation."
+    },
+    "attal-institutions-1-v1": {
+      "from": "d03e9adef8689fa0185a4966bbb7089ec6600c3152ef8876166877698a03402c",
+      "title": "Hold a nationwide referendum day every year",
+      "summary": "Hold a nationwide referendum day every year."
+    },
+    "philippe-climat-1-v2": {
+      "from": "3c35d8d2ec1d2b5ebab883e5776c6b8f617ecef884b36a31fa8f94674cfb0610",
+      "title": "Revive the nuclear industry",
+      "summary": "Revive the nuclear industry."
+    },
+    "retailleau-logement-loyers-v1": {
+      "from": "24b9e8e778aae84226527658262cab6e8db7a4e4e0a0842b4b501dbf1ebd0243",
+      "title": "Abolish rent controls",
+      "summary": "End the rent control scheme."
+    },
+    "lisnard-sante-1-v1": {
+      "from": "ad57e4686be0358cce0503f534b76d1e6f3ce590ff0e73ff8bf645b278de28bc",
+      "title": "Preserve clinicians’ freedom to practise and vary public insurance agreements by area",
+      "summary": "Preserve clinicians’ freedom to practise and vary public insurance agreements by area."
+    },
+    "melenchon-education-admission-superieur-v1": {
+      "from": "408cc16fe49debaa1e09b90bc381fa5ad99409fcd2bab310b03170c34cd8693b",
+      "title": "Let all school leavers with the baccalauréat enter their chosen course",
+      "summary": "Abolish Parcoursup, guarantee access to the chosen course without selection and restore the right to continue to a master’s degree."
+    },
+    "roussel-fiscalite-heritages-v1": {
+      "from": "fe9f1f7a0c28b1e71261a43eddd6930ca63df83cda5168037bebf7598b5dca41",
+      "title": "Exempt inheritances below €200,000",
+      "summary": "Raise taxes on the largest inheritances and exempt those below the announced threshold."
+    },
+    "dupont-aignan-climat-electricite-v1": {
+      "from": "48b0e6c6e8841a395924020af152339172eadb0f402552f98d51cf693adc2022",
+      "title": "Halve electricity prices in the first year",
+      "summary": "Leave the European market that sets prices, restore EDF’s monopoly on generation and distribution, and guarantee a national tariff of €0.11 per kWh."
+    },
+    "lepen-logement-sru-v1": {
+      "from": "25ca48ce4b09813f6870ececd07dfd44dca7b15cfb04ca17e8a2c29d98230322",
+      "title": "Repeal the SRU law",
+      "summary": "Abolish minimum social housing requirements and associated fines, leaving the decision to municipalities."
+    },
+    "herlin-abroger-obligation-logement-social-v1": {
+      "from": "59eb28571130d00c7af3802bc68332fd73e72841687f00836c63ad8ed2bc138a",
+      "title": "Repeal the social housing requirement in the SRU law",
+      "summary": "The candidate lists this requirement among the provisions he wants to repeal."
+    },
+    "melenchon-institutions-1-v1": {
+      "from": "2f199dbfa01d1250e6b8d7027ad46852a8c83470a24fc8c6e432fa112fc1b301",
+      "title": "Have a constituent assembly draft a new Constitution",
+      "summary": "Have a constituent assembly draft a new Constitution."
+    },
+    "asselineau-europe-article-50-v1": {
+      "from": "4965ae8a58da9ac009a3221b80f05aeb637fab32b1174fd74ebe83872d3758b5",
+      "title": "Give notice of leaving the EU in the first week",
+      "summary": "Trigger Article 50 of the Treaty on European Union in the first week of the term. François Asselineau says his election would give him a mandate to start the process."
+    },
+    "dupont-aignan-travail-normes-v1": {
+      "from": "4e100e07347a401ac819e93c1282011ad500e99193344b383ed44cc6bb42dbdc",
+      "title": "Halve the number of administrative rules",
+      "summary": "Abolish low-emission zones and the minimum energy performance rating for rental homes. Introduce no new taxes or rules for microbusinesses and SMEs."
+    },
+    "cheve-proposition-argumentee-v1": {
+      "from": "71492c33a462a7f3b0521e98110fdf2c9110ac3ef66e5deaa8018259fbd79d09",
+      "title": "Let citizens submit proposals to the government",
+      "summary": "A one-page summary and a referenced dossier would trigger a review. The deciding authority could adopt it, put it to the assembly, consult experts or reject it."
+    },
+    "rohou-capacites-intermittentes-v1": {
+      "from": "9df30a3d0ded0a160eb3d03c9461a06f2215bec576f46d3b2f8eb6f48753cd41",
+      "title": "Pause new intermittent electricity generation",
+      "summary": "Rohou argues that installed and planned wind farms can cover needs until future EPR2 reactors come online. He treats solar panels on already developed land that cannot be restored to nature separately."
+    },
+    "philippot-eolien-demantelement-v1": {
+      "from": "e28ed17fd39ee246ca48fb854b512eabc348d45869c47a72059a88a337903cf6",
+      "title": "Stop onshore and offshore wind development and dismantle existing installations",
+      "summary": "Les Patriotes propose a halt to new wind farms and a plan to dismantle existing turbines."
+    },
+    "glucksmann-csg-salaires-v2": {
+      "from": "07fffd4d9e6ede91f07b0b41a56f6aaf79f0c21968289c18862f53bb3026c48d",
+      "title": "Gradually reduce CSG on wages",
+      "summary": "Raphaël Glucksmann proposes cutting the CSG levy for workers earning from the minimum wage to €4,000 net a month. In his EBRA interview, he gives the example of someone earning €2,000 net gaining €100 a month. The detailed schedule has yet to be published."
+    },
+    "retailleau-immigration-regularisations-v1": {
+      "from": "6d348c7c0cbfd9e9e5b750ce1aaf7451ad3a90d0d2cf2359ca5bada25e17dd25",
+      "title": "Prohibit automatic regularisation",
+      "summary": "Abolish the automatic regularisation schemes covered by the proposal."
+    },
+    "attal-social-livret-creches-v1": {
+      "from": "7f95c45f0b5aa844459052448ea39535c67449cd87db24cc5222f8bdbaa7e0da",
+      "title": "Create a savings account to fund nurseries",
+      "summary": "Channel savings into new childcare places using the Livret A savings account as a model."
+    },
+    "glucksmann-statut-meres-seules-v1": {
+      "from": "7a5eaff4351d694392410e09aa901f1b12c147de447f732080cd6b287b2beaf4",
+      "title": "Create a legal status for mothers raising children on their own",
+      "summary": "The status would offer more flexible childcare hours and priority for nursery places. Raphaël Glucksmann also proposes having child maintenance deducted at source."
+    },
+    "philippe-immigration-1-v2": {
+      "from": "55a845102a9a7ff9433218bc9a125105ccde4f3c13967dc4bc988a7a9e9527eb",
+      "title": "Halve immigration flows",
+      "summary": "Announce a moratorium on family reunification."
+    },
+    "melenchon-aesh-categorie-b-v1": {
+      "from": "10fc4b87b2060d1fbd647e70c80dc5f1e95713b44ce412db6c36508cc34a3ac7",
+      "title": "Create a category B civil service corps for school support workers",
+      "summary": "The childhood plan grants that status to staff who support pupils with disabilities. The programme also proposes ending the sharing of support staff among pupils."
+    },
+    "roussel-campagne-produire-200000-logements-sociaux-par-an-v1": {
+      "from": "43e988fb80e0eaf683d0c1c634260658b1147b487c6197f85d09c9e0d5baede3",
+      "title": "Build 200,000 social homes a year",
+      "summary": "Fabien Roussel targets two million homes over five years, including 200,000 social homes each year. He proposes restoring €15 billion a year in state aid for construction and passing a new SRU law on where social housing is provided."
+    },
+    "melenchon-logement-vacance-v1": {
+      "from": "61cd44b9fb6554754701603ae2beb4ecd92c2ec7a6d0fa8670d2aeb5c81e711d",
+      "title": "Tax vacant housing and requisition empty homes",
+      "summary": "Introduce a single progressive tax based on the number of empty homes and use requisition to bring homes back into use in decent condition."
+    },
+    "attal-depistage-pfas-captages-v1": {
+      "from": "50cc7d0a0094459a30a6ded2cb37866b01332ab7a6dca1653b71b17563d57d82",
+      "title": "Test drinking water for PFAS and repair the networks with the biggest leaks",
+      "summary": "He would test all drinking water catchments for persistent pollutants and penalise polluters. He targets repairs to the 500 distribution networks with the most water loss."
+    }
+  }
+}

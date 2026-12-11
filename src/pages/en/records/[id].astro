@@ -15,15 +15,23 @@ import {
   englishSource,
   englishTopics,
 } from '../../../lib/english';
+import {
+  englishVersionKinds,
+  policyRevisionNote,
+} from '../../../lib/english-policy-history';
+import { englishPolicyDossierPath } from '../../../lib/english-policy-dossiers';
 import '../../../styles/english.css';
 
 export function getStaticPaths() {
   return measures.flatMap((measure) => {
-    const detail = englishPolicyDetail(measure);
-    if (!detail) return [];
     const policy = englishPolicy(measure);
-    return policy.detailHref
-      ? [{ params: { id: measure.id }, props: { measure, detail, policy } }]
+    return policy.recordHref
+      ? [
+          {
+            params: { id: measure.id },
+            props: { measure, detail: englishPolicyDetail(measure), policy },
+          },
+        ]
       : [];
   });
 }
@@ -44,7 +52,7 @@ const fields = [
   { key: 'financing', label: 'Announced funding' },
 ] as const;
 const facts = fields.flatMap(({ key, label }) => {
-  if (!measure[key]) return [];
+  if (!measure[key] || !detail) return [];
   const value = detail[key];
   if (!value)
     throw new Error('Missing English ' + key + ' for ' + policy.versionId);
@@ -56,39 +64,54 @@ const amountPeriods = {
   mandat: 'per term',
   ponctuel: 'one-off',
 } as const;
-const figures = [
-  ...measure.metrics.map(({ key, value, condition }) => {
-    const copy = detail.metrics?.[key];
-    if (!copy || (condition && !copy.condition))
-      throw new Error(
-        'Missing English figure for ' + policy.versionId + ' · ' + key,
-      );
-    return { ...copy, value, qualifiers: [] };
-  }),
-  ...measure.amounts.map(({ period, basis, value, condition }, index) => {
-    const copy = detail.amounts?.[index];
-    if (!copy || (condition && !copy.condition))
-      throw new Error(
-        'Missing English amount for ' + policy.versionId + ' · ' + index,
-      );
-    return {
-      ...copy,
-      value,
-      qualifiers: [
-        amountPeriods[period],
-        basis === 'brut' ? 'gross' : basis === 'net' ? 'net' : null,
-      ].filter(Boolean),
-    };
-  }),
-];
-const previousVersions = measureVersions(measure.id).filter(
+const figures = detail
+  ? [
+      ...measure.metrics.map(({ key, value, condition }) => {
+        const copy = detail.metrics?.[key];
+        if (!copy || (condition && !copy.condition))
+          throw new Error(
+            'Missing English figure for ' + policy.versionId + ' · ' + key,
+          );
+        return { ...copy, value, qualifiers: [] };
+      }),
+      ...measure.amounts.map(({ period, basis, value, condition }, index) => {
+        const copy = detail.amounts?.[index];
+        if (!copy || (condition && !copy.condition))
+          throw new Error(
+            'Missing English amount for ' + policy.versionId + ' · ' + index,
+          );
+        return {
+          ...copy,
+          value,
+          qualifiers: [
+            amountPeriods[period],
+            basis === 'brut' ? 'gross' : basis === 'net' ? 'net' : null,
+          ].filter(Boolean),
+        };
+      }),
+    ]
+  : [];
+const requiresDetail =
+  fields.some(({ key }) => measure[key]) ||
+  measure.metrics.length > 0 ||
+  measure.amounts.length > 0;
+const versions = measureVersions(measure.id).map((version) => ({
+  ...version,
+  note: policyRevisionNote(version.summary, 'en'),
+}));
+const previousVersions = versions.filter(
   ({ number }) => number !== measure.revision,
 );
+const currentVersion = versions.find(
+  ({ number }) => number === measure.revision,
+);
 const sourceLinks = measure.sourceRefs.map((ref, index) => {
+  const source = englishSource(ref.sourceId, ref);
+  if (!detail) return source;
   const locator = detail.locators[index];
   if (!locator)
     throw new Error('Missing English source location for ' + policy.versionId);
-  return { ...englishSource(ref.sourceId, ref), locator, locatorLang: 'en' };
+  return { ...source, locator, locatorLang: 'en' };
 });
 const formatNumber = new Intl.NumberFormat('en-GB', {
   maximumFractionDigits: 20,
@@ -116,6 +139,7 @@ const formatNumber = new Intl.NumberFormat('en-GB', {
     class="en-stack en-record"
     id={policy.versionId}
     data-policy-version={policy.versionId}
+    data-policy-detail={detail ? '' : undefined}
   >
     <header class="page-title en-heading">
       <p class="en-chips">
@@ -124,8 +148,21 @@ const formatNumber = new Intl.NumberFormat('en-GB', {
       </p>
       <h1>{policy.title}</h1>
       <p>{policy.summary}</p>
-      <p class="en-note">{detail.edition}</p>
+      <p class="en-note">
+        <span lang={detail ? 'en' : 'fr'}>
+          {detail?.edition ?? measure.edition}
+        </span>
+      </p>
     </header>
+    {!detail && requiresDetail && (
+      <p class="en-note">
+        See the{' '}
+        <a href={policy.href} hreflang="fr">
+          original record
+        </a>{' '}
+        for detailed terms and figures.
+      </p>
+    )}
     {(facts.length > 0 || figures.length > 0) && (
       <section class="en-panel en-stack" aria-labelledby="record-details">
         <h2 id="record-details">Proposal details</h2>
@@ -181,7 +218,19 @@ const formatNumber = new Intl.NumberFormat('en-GB', {
         <a href={policy.href} hreflang="fr">
           Read this version in French
         </a>
+        {' · '}
+        <a href={englishPolicyDossierPath(measure.parentId)}>
+          See the related dossier
+        </a>
       </p>
+      {currentVersion && (
+        <p>
+          <strong>{englishVersionKinds[currentVersion.kind]}</strong> ·{' '}
+          <span lang={currentVersion.note.lang}>
+            {currentVersion.note.text}
+          </span>
+        </p>
+      )}
       {previousVersions.length > 0 && (
         <ul class="en-sources">
           {previousVersions.map((version) => (
@@ -193,9 +242,21 @@ const formatNumber = new Intl.NumberFormat('en-GB', {
               <time datetime={version.observedOn}>
                 {englishDate(version.observedOn)}
               </time>
+              <p lang={version.note.lang}>{version.note.text}</p>
             </li>
           ))}
         </ul>
+      )}
+      {previousVersions.length > 0 && (
+        <p>
+          <a
+            href={
+              '/en/history/?mesure=' + measure.id + '#comparaison-historique'
+            }
+          >
+            Compare record versions
+          </a>
+        </p>
       )}
     </section>
   </article>

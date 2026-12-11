@@ -1,0 +1,150 @@
+---
+import Base from '../layouts/Base.astro';
+import DivergenceMap from './DivergenceMap.astro';
+import DivergencePositions from './DivergencePositions.astro';
+import Icon from './Icon.astro';
+import { themes } from '../lib/data';
+import {
+  numericDivergences,
+  positionDivergences,
+} from '../lib/divergence-data';
+import '../styles/divergences.css';
+import { englishDivergenceCopy } from '../lib/english-divergences';
+import { englishTopics } from '../lib/english';
+
+interface Props {
+  language?: 'fr' | 'en';
+}
+const { language = 'fr' } = Astro.props;
+const english = language === 'en';
+const t = (fr: string, en: string) => (english ? en : fr);
+const copy = english ? englishDivergenceCopy : (text: string) => text;
+const title = t('Carte des divergences', 'Where policy proposals differ');
+const topics = themes.flatMap((theme) => {
+  const comparisons = [
+    ...positionDivergences.filter((topic) => topic.theme === theme.id),
+    ...numericDivergences
+      .filter((group) => group.theme === theme.id)
+      .map((group) => ({ ...group, total: group.values.length })),
+  ];
+  const label = english
+    ? (englishTopics.find(({ id }) => id === theme.id)?.label ?? theme.label)
+    : theme.label;
+  return comparisons.length ? [{ label, comparisons }] : [];
+});
+const total = numericDivergences.length + positionDivergences.length;
+const relatedTopics: Record<string, string> = {
+  'retraites-age-depart': 'retraites-conditions-depart',
+  'retraites-annuites': 'retraites-conditions-depart',
+  'travail-smic-mensuel-net': 'travail-salaire-minimum',
+  'fiscalite-seuil-exoneration-heritage': 'fiscalite-transmission-patrimoine',
+  'climat-nouveaux-epr2': 'climat-production-nucleaire',
+};
+const profiles = new Set([
+  ...numericDivergences.flatMap((group) =>
+    group.values.map(({ name }) => name),
+  ),
+  ...positionDivergences.flatMap((topic) =>
+    topic.positions.flatMap((position) =>
+      position.entries.map(({ author }) => author),
+    ),
+  ),
+]).size;
+---
+
+<Base
+  title={title}
+  language={language}
+  section="/divergences/"
+  description={t(
+    'Comparer les règles proposées, les montants annoncés et leurs conditions.',
+    'Compare the rules proposed by candidates and parties, published figures and the conditions they attach to them.',
+  )}
+>
+  <header class="divergence-heading">
+    <div>
+      <h1>{title}</h1>
+      <p>
+        {t(
+          'Comparez les règles proposées, les montants annoncés et leurs conditions.',
+          'Compare the rules, figures and conditions proposed by candidates and parties.',
+        )}
+      </p>
+    </div>
+    <div class="divergence-count">
+      <strong>{total}</strong>
+      <span>
+        {t('sujets', 'topics')}
+        <br />
+        {profiles} {t('candidats et partis', 'candidates and parties')}
+      </span>
+    </div>
+  </header>
+  <div class="divergence-toolbar" data-divergence-controls hidden>
+    <label>
+      {t('Sujet à comparer', 'Topic to compare')}
+      <select data-divergence-select>
+        {topics.map(({ label, comparisons }) => (
+          <optgroup label={label}>
+            {comparisons.map((topic) => (
+              <option value={topic.id}>
+                {copy(topic.label)} ({topic.total})
+              </option>
+            ))}
+          </optgroup>
+        ))}
+      </select>
+    </label>
+    <button type="button" class="button" data-divergence-share>
+      <Icon name="external" />
+      {t('Copier le lien', 'Copy link')}
+    </button>
+    <p role="status" data-divergence-status></p>
+  </div>
+  <nav
+    class="divergence-tabs"
+    aria-label={t('Sujets comparés', 'Topics compared')}
+    data-divergence-index
+  >
+    {topics
+      .flatMap(({ comparisons }) => comparisons)
+      .map((topic) => (
+        <a href={`#${topic.id}`} data-axis-link={topic.id}>
+          <Icon name={topic.theme} />
+          <span>{copy(topic.label)}</span>
+          <small>{topic.total}</small>
+        </a>
+      ))}
+  </nav>
+  <div class="divergence-panels">
+    {positionDivergences.map((topic) => (
+      <DivergencePositions topic={topic} language={language} />
+    ))}
+    {numericDivergences.map((group) => (
+      <DivergenceMap
+        group={group}
+        language={language}
+        related={positionDivergences.find(
+          (topic) => topic.id === relatedTopics[group.id],
+        )}
+      />
+    ))}
+  </div>
+  <aside class="divergence-method">
+    <h2>{t('Lire cette carte', 'How to read these comparisons')}</h2>
+    <p>
+      {t(
+        'Les cartes regroupent les propositions par mesure ou mode d’application. Les axes chiffrés rapprochent les valeurs d’un même paramètre exprimées dans la même unité. Chaque fiche précise la source et le contexte de l’annonce. Le corpus couvre la campagne 2027 et les orientations documentées pour cette échéance.',
+        'The comparisons group proposals by policy or by how they would be put into practice. A chart compares values for the same parameter and only when they use the same unit. Each record gives the source and context of the announcement. The corpus covers the 2027 campaign and positions documented for that election.',
+      )}
+    </p>
+    <a href={t('/candidats/', '/en/candidates/')}>
+      {t('Explorer les candidatures', 'Browse candidates')} ↗
+    </a>
+    <a href={t('/comparer/', '/en/compare/')}>
+      {t('Comparateur par thème', 'Compare by topic')} ↗
+    </a>
+    <a href={t('/methode/', '/en/method/')}>{t('Méthode', 'Method')} ↗</a>
+  </aside>
+  <script src="../scripts/divergences.ts"></script>
+</Base>

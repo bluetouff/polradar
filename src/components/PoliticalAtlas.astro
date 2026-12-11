@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import PartyMap from './PartyMap.astro';
+import CampaignPositions from './CampaignPositions.astro';
+import CandidateCoverage from './CandidateCoverage.astro';
+import '../styles/echiquier.css';
+
+interface Props {
+  language?: 'fr' | 'en';
+}
+const { language = 'fr' } = Astro.props;
+const t = (fr: string, en: string) => (language === 'en' ? en : fr);
+const title = t('Échiquier politique', 'French political atlas');
+---
+
+<Base
+  {title}
+  {language}
+  description={t(
+    'Les positions de dix partis français sur l’économie, la société et l’Europe dans l’enquête CHES 2024, puis les positions documentées des candidatures pour 2027.',
+    'Compare ten French parties on the economy, social values and Europe in the 2024 CHES survey. Read the documented positions of 2027 presidential candidates separately.',
+  )}
+  section="/echiquier/"
+>
+  <div class="echiquier-content">
+    <header class="atlas-title">
+      <h1>{title}</h1>
+      <nav aria-label={t('Sur cette page', 'On this page')}>
+        <a href="#atlas-title">{t('Partis en 2024', 'Parties in 2024')}</a>
+        <a href="#issues-title">
+          {t('Positions en 2027', 'Positions in 2027')}
+        </a>
+        <a href="#sheets-title">
+          {t('Données par candidature', 'Records by candidate')}
+        </a>
+      </nav>
+    </header>
+    <PartyMap {language} />
+    <CampaignPositions {language} />
+    <CandidateCoverage {language} />
+  </div>
+  <script src="../scripts/echiquier.ts"></script>
+</Base>

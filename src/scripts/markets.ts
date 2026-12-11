@@ -4,6 +4,7 @@ const search = document.querySelector<HTMLInputElement>('#market-search')!;
 const provider = document.querySelector<HTMLSelectElement>('#market-provider')!;
 const status = document.querySelector<HTMLElement>('#market-status')!;
 const boards = [...document.querySelectorAll<HTMLElement>('.market-board')];
+const english = document.documentElement.lang === 'en';
 function render() {
   const query = normalize(search.value);
   let count = 0;
@@ -23,7 +24,9 @@ function render() {
     if (!board.hidden) count += visible;
   }
   status.textContent = query
-    ? `${count} contrat${count > 1 ? 's' : ''} correspondant${count > 1 ? 's' : ''}`
+    ? english
+      ? `${count} matching ${count === 1 ? 'contract' : 'contracts'}`
+      : `${count} contrat${count > 1 ? 's' : ''} correspondant${count > 1 ? 's' : ''}`
     : '';
 }
 function freshness() {
@@ -31,8 +34,9 @@ function freshness() {
     const notice = board.querySelector<HTMLElement>('.market-freshness')!;
     const age = Date.now() - Date.parse(board.dataset.observedAt || '');
     notice.hidden = !Number.isFinite(age) || age <= 6 * 60 * 60 * 1000;
-    notice.textContent =
-      'Relevé de plus de six heures. Les prix ont pu évoluer depuis.';
+    notice.textContent = english
+      ? 'This snapshot is more than six hours old. Prices may have changed.'
+      : 'Relevé de plus de six heures. Les prix ont pu évoluer depuis.';
   }
 }
 filters.hidden = false;

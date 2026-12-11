@@ -1,0 +1,492 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import Pager from './Pager.astro';
+import { documentFacets, documents } from '../lib/documents';
+import { formatDate, sourceKinds } from '../lib/data';
+import { pageRange, pagePath } from '../lib/pagination';
+import { englishDate, englishTopics } from '../lib/english';
+import { englishSourceKinds } from '../lib/english-source-watch';
+import {
+  documentDirectoryBase,
+  type DocumentFacet,
+} from '../lib/document-directory';
+import {
+  englishDocumentType,
+  englishDocumentReuse,
+  englishCoverageUnit,
+  englishCoveragePerimeter,
+} from '../lib/english-document-register';
+
+interface Props {
+  facet: DocumentFacet;
+  page: number;
+  language?: 'en' | 'fr';
+}
+const { facet, page, language = 'fr' } = Astro.props;
+const english = language === 'en';
+const t = (fr: string, en: string) => (english ? en : fr);
+const date = (value: string | null) =>
+  value
+    ? english
+      ? englishDate(value)
+      : formatDate(value)
+    : t('Date inconnue', 'Date unknown');
+const base = documentDirectoryBase(facet.path, language);
+const alternate = pagePath(
+  documentDirectoryBase(facet.path, english ? 'fr' : 'en'),
+  page,
+);
+const range = pageRange(facet.rows.length, page);
+const facetLabel = (item: DocumentFacet) =>
+  english && item.group === 'Thèmes'
+    ? (englishTopics.find(({ id }) => item.path === 'themes/' + id)?.label ??
+      item.label)
+    : item.label;
+const title = facet.path
+  ? 'Documents · ' + facetLabel(facet)
+  : t('Registre des documents', 'Document register');
+const groupLabels: Record<string, string> = {
+  Candidatures: 'Candidates',
+  Thèmes: 'Topics',
+  'Auteurs vérifiés': 'Verified authors',
+};
+const audited = documents.filter((d) => d.coverage);
+const names = new Map(
+  documentFacets
+    .filter((f) => f.group === 'Candidatures')
+    .map((f) => [f.path.slice(10), f.label]),
+);
+---
+
+<Base
+  title={title + (page > 1 ? ' · page ' + page : '')}
+  {language}
+  alternatePath={alternate}
+  description={t(
+    'Retrouvez les documents cités, les passages utilisés et les sections de programme examinées.',
+    'Find cited documents, the passages used as evidence and the parts of each programme reviewed.',
+  )}
+>
+  <header class="page-title">
+    <h1>{title}</h1>
+    <p>
+      {facet.path
+        ? facet.rows.length +
+          t(
+            ' références rattachées à ce dossier.',
+            ' source references in this selection.',
+          )
+        : documents.length +
+          t(
+            ' références. Retrouvez qui a publié un document, quand et quelles fiches le citent.',
+            ' references. See who published each document, when it appeared and which records cite it.',
+          )}
+    </p>
+    <a class="inline-action" href="/api/documents.json">
+      <Icon name="download" />{' '}
+      {t('Télécharger le registre (JSON)', 'Download the register (JSON)')}
+    </a>
+  </header>
+  <p>
+    <a href={t('/documents/couverture/', '/en/coverage/')}>
+      {t(
+        'Mesurer la couverture des propositions',
+        'Check the coverage of proposals',
+      )}{' '}
+      ↗
+    </a>{' '}
+    ·
+    <a href={t('/documents/echantillon/', '/en/compare/')}>
+      {t('Trois propositions dans dix comparateurs', 'Compare proposals')} ↗
+    </a>
+  </p>
+  {english && (
+    <p>Source titles and passage labels follow the original documents.</p>
+  )}
+  <nav
+    class="document-facets"
+    aria-label={t('Explorer le registre', 'Browse the register')}
+  >
+    {['Candidatures', 'Thèmes', 'Auteurs vérifiés'].map((group) => (
+      <details>
+        <summary>{english ? groupLabels[group] : group}</summary>
+        <ul>
+          {documentFacets
+            .filter((f) => f.group === group)
+            .map((f) => (
+              <li>
+                <a
+                  aria-current={facet.path === f.path ? 'page' : undefined}
+                  href={documentDirectoryBase(f.path, language)}
+                >
+                  {facetLabel(f)} <small>{f.rows.length}</small>
+                </a>
+              </li>
+            ))}
+        </ul>
+      </details>
+    ))}
+  </nav>
+  <div class="section-heading" id="resultats">
+    <h2>
+      {facet.path
+        ? facetLabel(facet)
+        : t('Documents du corpus', 'Corpus documents')}
+    </h2>
+    {facet.path ? (
+      <a href={documentDirectoryBase('', language)}>
+        {t('Tout le registre', 'Full register')}
+      </a>
+    ) : (
+      <span>
+        {audited.length}{' '}
+        {t('sections dépouillées', 'document coverage reviews')}
+      </span>
+    )}
+  </div>
+  <section class="document-cards" aria-label="Documents">
+    {facet.rows.slice(range.start, range.end).map((d) => (
+      <article id={d.id} class="document-card">
+        <div class="doc-kind">
+          {english
+            ? d.documentType
+              ? englishDocumentType(d.documentType)
+              : englishSourceKinds[d.kind]
+            : (d.documentType ?? sourceKinds[d.kind])}{' '}
+          <span>· {new URL(d.url).hostname}</span>
+        </div>
+        <h2>
+          <a href={d.url} rel="noreferrer" lang={english ? 'fr' : undefined}>
+            {d.title}
+            <span aria-hidden="true"> ↗</span>
+          </a>
+        </h2>
+        <dl>
+          <div>
+            <dt>{t('Publication', 'Published')}</dt>
+            <dd>
+              {d.publication.precision === 'jour'
+                ? date(d.publication.value)
+                : (d.publication.value ?? t('Date inconnue', 'Date unknown'))}
+            </dd>
+          </div>
+          <div>
+            <dt>{t('Consultation', 'Accessed')}</dt>
+            <dd>{date(d.checked)}</dd>
+          </div>
+          {d.author && (
+            <div>
+              <dt>{t('Auteur', 'Author')}</dt>
+              <dd>{d.author.author}</dd>
+            </div>
+          )}
+          {d.organization && (
+            <div>
+              <dt>{t('Organisation', 'Organisation')}</dt>
+              <dd>{d.organization}</dd>
+            </div>
+          )}
+          {d.publisher && d.publisher !== d.organization && (
+            <div>
+              <dt>{t('Éditeur', 'Publisher')}</dt>
+              <dd>{d.publisher}</dd>
+            </div>
+          )}
+        </dl>
+        {d.reuse && (
+          <details>
+            <summary>{t('Conditions de réutilisation', 'Reuse terms')}</summary>
+            <p>
+              {english ? englishDocumentReuse(d.reuse.label) : d.reuse.label}{' '}
+              <a href={d.reuse.url} rel="noreferrer">
+                {t('Mention de l’éditeur', 'Publisher’s notice')} ↗
+              </a>
+            </p>
+          </details>
+        )}
+        {d.candidates.length > 0 && (
+          <p class="doc-candidates">
+            {d.candidates
+              .map((c) => names.get(c))
+              .filter(Boolean)
+              .slice(0, 3)
+              .join(' · ')}
+            {d.candidates.length > 3
+              ? t(' et ', ' and ') +
+                (d.candidates.length - 3) +
+                t(' autres dossiers', ' other dossiers')
+              : ''}
+          </p>
+        )}
+        {d.coverage && (
+          <details class="doc-coverage">
+            <summary>
+              {d.coverage.linked}/{d.coverage.total}{' '}
+              {english
+                ? englishCoverageUnit(d.coverage.unit, d.coverage.total)
+                : d.coverage.unit + 's'}{' '}
+              {t('avec au moins une fiche', 'with at least one linked record')}
+            </summary>
+            <p>
+              {english ? (
+                <span
+                  lang={englishCoveragePerimeter(d.coverage.perimeter).lang}
+                >
+                  {englishCoveragePerimeter(d.coverage.perimeter).text.replace(
+                    /\.$/,
+                    '',
+                  )}
+                </span>
+              ) : (
+                d.coverage.perimeter
+              )}
+              . {t('Lecture du', 'Reviewed on')} {date(d.coverage.checked)}.
+            </p>
+            <ol>
+              {d.coverage.units.map((u) => (
+                <li>
+                  <a
+                    href={u.sourceUrl}
+                    rel="noreferrer"
+                    lang={english ? 'fr' : undefined}
+                  >
+                    {u.title} ↗
+                  </a>{' '}
+                  {u.measureIds.length ? (
+                    u.measureIds.map((id, i) => (
+                      <a
+                        href={'/mesures/' + id + '/'}
+                        hreflang={english ? 'fr' : undefined}
+                      >
+                        {t('Fiche', 'Original record')}{' '}
+                        {u.measureIds.length > 1 ? i + 1 : ''}
+                      </a>
+                    ))
+                  ) : u.review === 'a-examiner' ? (
+                    <em>{t('À documenter', 'Awaiting documentation')}</em>
+                  ) : null}
+                  {u.review === 'sans-engagement-precis' && (
+                    <em>
+                      {t(
+                        'Relue, sans engagement précis',
+                        'Reviewed, with no specific commitment',
+                      )}
+                    </em>
+                  )}
+                  {u.review === 'a-completer' && (
+                    <em>{t('Relecture à compléter', 'Review incomplete')}</em>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </details>
+        )}
+        {d.measureCount > 0 && (
+          <details class="doc-passages" data-source={d.id}>
+            <summary>
+              {d.measureCount}{' '}
+              {d.measureCount === 1
+                ? t('fiche cite ce document', 'record cites this document')
+                : t('fiches citent ce document', 'records cite this document')}
+            </summary>
+            <p>
+              <a
+                href={
+                  english
+                    ? '/en/coverage/#policies'
+                    : '/documents/couverture/#document=' + d.id
+                }
+              >
+                {t(
+                  'Répartition des fiches par thème',
+                  'Policy coverage by topic',
+                )}{' '}
+                →
+              </a>
+            </p>
+            <ul data-passages>
+              {d.passages.slice(0, 2).map((p) => (
+                <li>
+                  <a
+                    href={'/mesures/' + p.measureId + '/'}
+                    lang={english ? 'fr' : undefined}
+                    hreflang={english ? 'fr' : undefined}
+                  >
+                    {p.locator}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            {d.passages.length > 2 && (
+              <button type="button" class="button" data-all hidden>
+                {t('Afficher tous les passages', 'Show all passages')}
+              </button>
+            )}
+          </details>
+        )}
+      </article>
+    ))}
+  </section>
+  <Pager range={range} base={base} {language} />
+  <script>
+    import type { RegisteredDocument } from '../lib/document-register';
+    const english = document.documentElement.lang === 'en';
+    let request: Promise<Map<string, RegisteredDocument>> | undefined;
+    for (const details of document.querySelectorAll<HTMLElement>(
+      '.doc-passages',
+    )) {
+      const button = details.querySelector<HTMLButtonElement>('[data-all]');
+      const list = details.querySelector<HTMLUListElement>('[data-passages]');
+      if (!button || !list) continue;
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        button.disabled = true;
+        try {
+          request ??= fetch('/api/documents.json', {
+            credentials: 'omit',
+          }).then(async (r) => {
+            if (!r.ok) throw new Error();
+            const data = (await r.json()) as {
+              documents: RegisteredDocument[];
+            };
+            return new Map(data.documents.map((d) => [d.id, d]));
+          });
+          const row = (await request).get(details.dataset.source || '');
+          if (!row) throw new Error();
+          const nodes = row.passages.map((p) => {
+            const li = document.createElement('li');
+            const link = document.createElement('a');
+            link.href = '/mesures/' + encodeURIComponent(p.measureId) + '/';
+            link.textContent = p.locator;
+            if (english) {
+              link.hreflang = 'fr';
+              link.lang = 'fr';
+            }
+            li.append(link);
+            return li;
+          });
+          list.replaceChildren(...nodes);
+          button.hidden = true;
+        } catch {
+          request = undefined;
+          button.textContent = english
+            ? 'Try loading the passages again'
+            : 'Réessayer le chargement des passages';
+          button.disabled = false;
+        }
+      });
+    }
+  </script>
+</Base>
+<style>
+  .document-facets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 1.5rem 0;
+    align-items: start;
+  }
+  .document-facets details {
+    padding: 0.55rem 0.9rem;
+    border: 1px solid var(--rule, #a4bbc4);
+    border-radius: 0.55rem;
+    background: var(--surface, #fff);
+  }
+  .document-facets summary,
+  .document-card summary {
+    cursor: pointer;
+    font-weight: 650;
+  }
+  .document-facets ul {
+    list-style: none;
+    margin: 0.7rem 0;
+    padding: 0;
+    columns: 2;
+  }
+  .document-facets li {
+    break-inside: avoid;
+    padding: 0.25rem 0.75rem 0.25rem 0;
+  }
+  .document-facets small {
+    font-variant-numeric: tabular-nums;
+  }
+  .document-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+  .document-card {
+    min-width: 0;
+    padding: clamp(1rem, 2.2vw, 1.5rem);
+    background: var(--panel-gradient, #f5fafb);
+    border: 1px solid var(--panel-edge, #a4bbc4);
+    border-radius: 0.8rem;
+    overflow-wrap: anywhere;
+  }
+  .document-card .doc-kind {
+    font-size: 0.8rem;
+    color: #235565;
+  }
+  .document-card .doc-kind span {
+    color: #4a6170;
+  }
+  .document-card h2 {
+    font-size: 1.12rem;
+    line-height: 1.35;
+    margin: 0.55rem 0 1rem;
+  }
+  .document-card dl {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0;
+  }
+  .document-card dl div {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: space-between;
+    border-bottom: 1px solid #cfdee2;
+    padding-bottom: 0.3rem;
+  }
+  .document-card dd {
+    text-align: right;
+    margin: 0;
+  }
+  .doc-candidates,
+  .document-card dl,
+  .document-card details {
+    font-size: 0.87rem;
+  }
+  .document-card details {
+    margin-top: 0.8rem;
+  }
+  .document-card li {
+    margin: 0.35rem 0;
+  }
+  .document-card li a + a {
+    margin-left: 0.5rem;
+  }
+  .doc-coverage {
+    padding: 0.65rem;
+    background: #dfefed;
+    border-radius: 0.4rem;
+  }
+  .doc-candidates {
+    color: #375664;
+  }
+  .document-card [hidden] {
+    display: none;
+  }
+  @media (max-width: 35rem) {
+    .document-facets ul {
+      columns: 1;
+    }
+    .document-facets {
+      gap: 0.4rem;
+    }
+    .document-card {
+      padding: 1rem;
+    }
+  }
+</style>

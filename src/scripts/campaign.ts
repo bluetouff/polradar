@@ -1,5 +1,6 @@
 import { domPager, listFilters } from './pager';
 import { normalize } from '../lib/features.mjs';
+const english = document.documentElement.lang === 'en';
 
 const form = document.querySelector<HTMLFormElement>('#campaign-filters')!;
 const search = document.querySelector<HTMLInputElement>('#campaign-search')!;
@@ -63,7 +64,9 @@ function render() {
       (month.hidden = !month.querySelector('.campaign-entry:not([hidden])')),
   );
   if (row && target) target.scrollIntoView();
-  status.textContent = `${total} événement${total > 1 ? 's' : ''}`;
+  status.textContent = english
+    ? `${total} ${total === 1 ? 'event' : 'events'}`
+    : `${total} événement${total > 1 ? 's' : ''}`;
   document.querySelector<HTMLElement>('#campaign-empty')!.hidden = total > 0;
 }
 const restore = listFilters(

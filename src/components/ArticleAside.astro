@@ -45,10 +45,14 @@ const {
       </span>
       <div>
         <a href={correctionHref} aria-describedby="article-correction-help">
-          Signaler une correction
+          {language === 'en'
+            ? 'Report a correction'
+            : 'Signaler une correction'}
         </a>
         <p id="article-correction-help">
-          Indiquez la fiche et le document qui permet de la corriger.
+          {language === 'en'
+            ? 'Include the record and the source document for the proposed correction.'
+            : 'Indiquez la fiche et le document qui permet de la corriger.'}
         </p>
       </div>
     </div>

@@ -1,0 +1,258 @@
+---
+import {
+  attributionLabel,
+  unspecifiedCollective,
+} from '../lib/attribution.mjs';
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import PagedResults from './PagedResults.astro';
+import {
+  activeCandidates as candidates,
+  formatDate,
+  measureById,
+  scopes,
+  sourceById,
+} from '../lib/data';
+import { digitalTopics } from '../lib/digital-data';
+import {
+  englishPolicyRecord,
+  englishDate,
+  englishPolicy,
+  englishScope,
+} from '../lib/english';
+import review from '../data/digital-reviews.json';
+
+interface Props {
+  language?: 'fr' | 'en';
+}
+const { language = 'fr' } = Astro.props;
+const english = language === 'en';
+const t = (fr: string, en: string) => (english ? en : fr);
+const scope = english ? englishScope : scopes;
+const date = english ? englishDate : formatDate;
+const title = t('Le numérique par candidat', 'Digital policy by candidate');
+const docs: Record<string, string[]> = review.documents;
+const measures = digitalTopics.flatMap((t) => t.entries);
+const archives = review.archives.map(measureById);
+const cards = candidates.map((candidate) => ({
+  candidate,
+  sources: (docs[candidate.id] ?? []).map(sourceById),
+  entries: measures.filter((x) => x.candidate.id === candidate.id),
+  archives: archives.filter((x) => x.candidate === candidate.id),
+}));
+const covered = cards.filter((c) => c.entries.length).length;
+const reviewed = cards.filter((c) => c.sources.length > 0).length;
+---
+
+<Base
+  title={title}
+  language={language}
+  lastModified={review.checked}
+  alternatePath={t('/en/digital/candidates/', '/numerique/candidats/')}
+  description={t(
+    'Propositions personnelles, projets de parti, archives et documents consultés pour chaque candidat.',
+    'Individual proposals, party programmes, archives and sources checked for each presidential candidate.',
+  )}
+  section="/numerique/"
+>
+  <nav class="breadcrumbs" aria-label={t('Fil d’Ariane', 'Breadcrumb')}>
+    <a href={t('/numerique/', '/en/digital/')}>
+      {t('Numérique', 'Digital policy')}
+    </a>
+    <span>/</span>
+    <span>{t('Candidats', 'Candidates')}</span>
+  </nav>
+  <header class="page-title feature-title">
+    <span class="feature-emblem">
+      <Icon name="people" />
+    </span>
+    <div>
+      <h1>{title}</h1>
+      <p>
+        {t(
+          `${reviewed} dossiers examinés sur ${cards.length} · ${covered} avec des fiches numériques · Revue du`,
+          `${reviewed} of ${cards.length} dossiers reviewed · ${covered} with digital policy records · Reviewed`,
+        )}{' '}
+        <time datetime={review.checked}>{date(review.checked)}</time>.
+      </p>
+    </div>
+  </header>
+  <PagedResults total={cards.length} language={language}>
+    <div class="review-grid" data-document-list>
+      {cards.map(({ candidate, sources, entries, archives }) => (
+        <article class="review-card" id={candidate.id} data-page-item>
+          <h2>
+            <a href={`${t('/candidats/', '/en/candidates/')}${candidate.id}/`}>
+              {candidate.name}
+            </a>
+          </h2>
+          {entries.length > 0 ? (
+            <details>
+              <summary>
+                {entries.length}{' '}
+                {entries.length === 1
+                  ? t('fiche numérique', 'digital policy record')
+                  : t('fiches numériques', 'digital policy records')}
+              </summary>
+              <ul>
+                {entries.map(({ measure }) => {
+                  const record = english
+                    ? englishPolicyRecord(`${measure.id}-v${measure.revision}`)
+                    : undefined;
+                  const author = attributionLabel(measure, candidate.name);
+                  return (
+                    <li>
+                      <a
+                        href={record?.href ?? `/mesures/${measure.id}/`}
+                        lang={english && !record ? 'fr' : undefined}
+                      >
+                        {record?.title ?? measure.title}
+                      </a>
+                      <small>
+                        {scope[measure.scope]} ·{' '}
+                        {english && author === unspecifiedCollective
+                          ? 'Party document'
+                          : author}
+                      </small>
+                    </li>
+                  );
+                })}
+              </ul>
+            </details>
+          ) : sources.length > 0 ? (
+            <p>
+              {t(
+                'Aucune mesure numérique précise repérée dans les documents ci-dessous.',
+                'The documents below contain no specific digital policy proposals.',
+              )}
+            </p>
+          ) : (
+            <p>
+              {t(
+                'Revue documentaire à faire.',
+                'Sources still to be reviewed.',
+              )}
+            </p>
+          )}
+          {entries.length > 0 && (
+            <p>
+              <a
+                href={
+                  t('/demander/#', '/en/search/#') +
+                  new URLSearchParams({
+                    [t('q', 'q-local')]: t(
+                      `Quelles sont les propositions numériques de ${candidate.name} ?`,
+                      `What digital policies does ${candidate.name} propose?`,
+                    ),
+                  })
+                }
+              >
+                {t(
+                  'Poser une question sur ce dossier',
+                  'Ask about these proposals',
+                )}
+              </a>
+            </p>
+          )}
+          {archives.length > 0 && (
+            <details>
+              <summary>
+                {t('Archives de 2022', '2022 archive')} ({archives.length})
+              </summary>
+              <ul>
+                {archives.map((m) => {
+                  const policy = english ? englishPolicy(m) : undefined;
+                  return (
+                    <li>
+                      <a
+                        href={policy?.detailHref ?? `/mesures/${m.id}/`}
+                        lang={policy?.lang}
+                        hreflang={
+                          english && !policy?.detailHref ? 'fr' : undefined
+                        }
+                      >
+                        {policy?.title ?? m.title}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </details>
+          )}
+          {sources.length > 0 && (
+            <details class="review-docs">
+              <summary>
+                {t('Documents examinés', 'Documents reviewed')} (
+                {sources.length})
+              </summary>
+              <ul>
+                {sources.map((s) => (
+                  <li>
+                    <a href={s.url} lang={english ? 'fr' : undefined}>
+                      {s.title} ↗
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </article>
+      ))}
+    </div>
+  </PagedResults>
+</Base>
+<script src="../scripts/document-pages.ts"></script>
+<style>
+  .review-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: 0.85rem;
+    margin-block: 1rem;
+  }
+  .review-card {
+    align-self: start;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid #afc4ca;
+    border-top: 3px solid #367384;
+    border-radius: 0.65rem;
+    background: linear-gradient(135deg, #fff, #e9f1f3);
+    color: #163440;
+    overflow-wrap: anywhere;
+  }
+  .review-card h2 {
+    font-size: 1.05rem;
+    margin: 0 0 0.65rem;
+  }
+  .review-card h2 a {
+    text-decoration: none;
+  }
+  .review-card h2 a:hover {
+    text-decoration: underline;
+  }
+  .review-card p,
+  .review-card li,
+  .review-card summary {
+    font-size: 0.87rem;
+    line-height: 1.45;
+  }
+  .review-card summary {
+    padding: 0.5rem 0;
+    cursor: pointer;
+    color: #14566a;
+    font-weight: 640;
+  }
+  .review-card details + details {
+    border-top: 1px solid #ccd9dc;
+  }
+  .review-card ul {
+    margin: 0 0 0.5rem;
+    padding-inline-start: 1.1rem;
+  }
+  .review-card li + li {
+    margin-top: 0.4rem;
+  }
+  .review-card small {
+    display: block;
+    color: #46616d;
+  }
+</style>

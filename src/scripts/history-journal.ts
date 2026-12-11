@@ -2,6 +2,7 @@ import { domPager, listFilters } from './pager';
 
 const journal = document.querySelector<HTMLElement>('#journal-des-fiches');
 if (journal) {
+  const english = document.documentElement.lang === 'en';
   const form = journal.querySelector<HTMLFormElement>('#journal-filters')!;
   const kind = form.querySelector<HTMLSelectElement>('[name="nature"]')!;
   const candidate = form.querySelector<HTMLSelectElement>(
@@ -26,8 +27,11 @@ if (journal) {
         return visible;
       });
       paginate(matches);
-      total.textContent =
-        matches.length > 0
+      total.textContent = english
+        ? matches.length
+          ? `${matches.length} change${matches.length === 1 ? '' : 's'}`
+          : 'No changes match these filters'
+        : matches.length
           ? `${matches.length} modification${matches.length === 1 ? '' : 's'}`
           : 'Aucune modification dans cette sélection';
     },

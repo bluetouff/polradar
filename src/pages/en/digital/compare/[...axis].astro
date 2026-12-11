@@ -1,0 +1,13 @@
+---
+import DigitalComparePage from '../../../../components/DigitalComparePage.astro';
+import { digitalAxes } from '../../../../lib/digital-compare-data';
+
+export function getStaticPaths() {
+  return digitalAxes.map((axis) => ({
+    params: { axis: axis.id === 'cybersecurite' ? undefined : axis.id },
+    props: { axis },
+  }));
+}
+---
+
+<DigitalComparePage {...Astro.props} language="en" />

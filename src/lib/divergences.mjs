@@ -77,16 +77,25 @@ export function divergenceGroups(measures, candidates, themes) {
   });
 }
 
-/** @param {number} value @returns {string} */
-export const formatMetricValue = (value) =>
-  value.toLocaleString('fr-FR', { maximumSignificantDigits: 21 });
+/** @param {number} value @param {'fr'|'en'} [language] @returns {string} */
+export const formatMetricValue = (value, language = 'fr') =>
+  value.toLocaleString(language === 'en' ? 'en-GB' : 'fr-FR', {
+    maximumSignificantDigits: 21,
+  });
 
-/** @param {number} value @param {string} unit @returns {string} */
-export function formatDivergenceValue(value, unit) {
+/** @param {number} value @param {string} unit @param {'fr'|'en'} [language] @param {string} [unitLabel] @returns {string} */
+export function formatDivergenceValue(
+  value,
+  unit,
+  language = 'fr',
+  unitLabel = unit,
+) {
   const months = value * 12;
   if (unit === 'ans' && !Number.isInteger(value) && Number.isInteger(months))
-    return `${Math.floor(value)} ans et ${months % 12} mois`;
-  return `${formatMetricValue(value)} ${unit}`;
+    return language === 'en'
+      ? `${Math.floor(value)} years and ${months % 12} ${months % 12 === 1 ? 'month' : 'months'}`
+      : `${Math.floor(value)} ans et ${months % 12} mois`;
+  return `${formatMetricValue(value, language)} ${unitLabel}`;
 }
 
 /** @param {Array<{value:number}>} values @param {number} width */

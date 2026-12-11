@@ -15,17 +15,14 @@ const home = english ? '/en/' : '/';
       id="plan-du-site"
       data-footer-links={language}
     >
-      <a href={home + '#plan-du-site'}>
+      <a href={english ? '/en/directory/' : home + '#plan-du-site'}>
         {english ? 'Full site directory' : 'Plan du site complet'}
       </a>
-      <a href="/mentions/" hreflang={english ? 'fr' : undefined}>
-        {english ? 'Legal notice (French)' : 'Mentions légales'}
+      <a href={english ? '/en/legal/' : '/mentions/'}>
+        {english ? 'Legal notice' : 'Mentions légales'}
       </a>
-      <a
-        href="/mentions/confidentialite/"
-        hreflang={english ? 'fr' : undefined}
-      >
-        {english ? 'Privacy policy (French)' : 'Confidentialité'}
+      <a href={english ? '/en/privacy/' : '/mentions/confidentialite/'}>
+        {english ? 'Privacy policy' : 'Confidentialité'}
       </a>
     </nav>
     <div class="footer-mini">
@@ -46,8 +43,8 @@ const home = english ? '/en/' : '/';
         {english ? 'Election calendar' : 'Calendrier électoral'}
       </a>
       <SupportLink language={language} />
-      <a href="/licences/" hreflang={english ? 'fr' : undefined}>
-        {english ? 'Licences and credits (French)' : 'Licences et crédits'}
+      <a href={english ? '/en/licences/' : '/licences/'}>
+        {english ? 'Licences and credits' : 'Licences et crédits'}
       </a>
       <a href={meta.repository} target="_blank" rel="noopener noreferrer">
         GitHub

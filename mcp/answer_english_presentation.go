@@ -29,12 +29,13 @@ type englishAnswerPresentation struct {
 }
 
 type englishItemPresentation struct {
-	ID      string `json:"id"`
-	Version string `json:"versionId,omitempty"`
-	Title   string `json:"title"`
-	Summary string `json:"summary"`
-	Review  string `json:"review" jsonschema:"editorial means reviewed; machine means an unreviewed translation."`
-	URL     string `json:"url,omitempty"`
+	ID        string `json:"id"`
+	Version   string `json:"versionId,omitempty"`
+	Title     string `json:"title"`
+	Summary   string `json:"summary"`
+	Review    string `json:"review" jsonschema:"editorial means reviewed; machine means an unreviewed translation."`
+	URL       string `json:"url,omitempty"`
+	DetailURL string `json:"detailUrl,omitempty"`
 }
 
 type englishMeasurePresentation struct {
@@ -152,19 +153,29 @@ func (c *snapshot) readEnglishEdition() (englishEdition, error) {
 			policy.Review != "editorial" && policy.Review != "machine" || result.policies[policy.Version].ID != "" {
 			return englishEdition{}, invalidCorpus
 		}
-		if policy.URL != "" {
+		if policy.URL != "" || policy.DetailURL != "" {
 			index, ok := c.byID[policy.ID]
-			if !ok {
+			if !ok || !documentaryNodeID.MatchString(policy.ID) {
 				return englishEdition{}, invalidCorpus
 			}
 			measure := c.Measures[index]
-			slug, prefix := strings.CutPrefix(policy.URL, "/en/candidates/"+measure.Candidate+"/policies/")
-			slug, suffix := strings.CutSuffix(slug, "/#"+policy.Version)
-			if !prefix || !suffix || !documentaryNodeID.MatchString(slug) ||
-				measure.Scope == "archive" || policy.Version != measure.ID+"-v"+strconv.Itoa(measure.Revision) {
+			if policy.Version != measure.ID+"-v"+strconv.Itoa(measure.Revision) {
 				return englishEdition{}, invalidCorpus
 			}
-			policy.URL = site + policy.URL
+			if policy.URL != "" {
+				slug, prefix := strings.CutPrefix(policy.URL, "/en/candidates/"+measure.Candidate+"/policies/")
+				slug, suffix := strings.CutSuffix(slug, "/#"+policy.Version)
+				if !prefix || !suffix || !documentaryNodeID.MatchString(slug) || measure.Scope == "archive" {
+					return englishEdition{}, invalidCorpus
+				}
+				policy.URL = site + policy.URL
+			}
+			if policy.DetailURL != "" {
+				if policy.Review != "editorial" || policy.DetailURL != "/en/records/"+measure.ID+"/" {
+					return englishEdition{}, invalidCorpus
+				}
+				policy.DetailURL = site + policy.DetailURL
+			}
 		}
 		result.policies[policy.Version] = policy
 	}

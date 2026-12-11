@@ -1,0 +1,41 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  entries: {
+    id: string;
+    label: string;
+    short: string;
+    count: number;
+    href: string;
+  }[];
+  language?: 'en' | 'fr';
+}
+const { entries, language = 'fr' } = Astro.props;
+const maximum = Math.max(1, ...entries.map(({ count }) => count));
+---
+
+<div class="topic-grid topic-atlas">
+  {entries.map(({ id, label, short, count, href }) => (
+    <a class="topic-card" href={href}>
+      <div class="atlas-heading">
+        <Icon name={id} />
+        <h2>{label}</h2>
+      </div>
+      <p>{short}</p>
+      <span class="atlas-count">
+        <b>{count}</b>{' '}
+        {language === 'en' ? (count === 1 ? 'record' : 'records') : 'fiches'}
+      </span>
+      <svg
+        viewBox={`0 0 ${maximum} 4`}
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <rect class="atlas-track" width={maximum} height="4" />
+        <rect class="atlas-value" width={count} height="4" />
+      </svg>
+    </a>
+  ))}
+</div>
