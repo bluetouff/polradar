@@ -4299,5 +4299,113 @@
     "reason": "Tables d’adhésion à des mesures et crédibilité sur l’alimentation. La notice précise une base de 1 920 personnes pour ces questions. Aucun de ces tableaux n’est une mesure autonome des intentions de vote nationales.",
     "evidencePages": [3, 11, 13, 15],
     "outsideSeries": true
+  },
+  "2454": {
+    "number": "10423",
+    "checked": "2026-12-11",
+    "sha256": "12c1e7158759bf6b9fd4cee89bf3488d2736d4dabf74884420207d23b699405b",
+    "pages": [2, 3, 4, 5, 6],
+    "scenarios": [
+      {
+        "id": "ifop-2026-12-10-10423-p2",
+        "page": 2
+      },
+      {
+        "id": "ifop-2026-12-10-10423-p3",
+        "page": 3
+      },
+      {
+        "id": "ifop-2026-12-10-10423-p4-philippe-lisnard",
+        "page": 4
+      },
+      {
+        "id": "ifop-2026-12-10-10423-p4-philippe",
+        "page": 4
+      },
+      {
+        "id": "ifop-2026-12-10-10423-p5-lisnard",
+        "page": 5
+      },
+      {
+        "id": "ifop-2026-12-10-10423-p5-melenchon",
+        "page": 5
+      },
+      {
+        "id": "ifop-2026-12-10-10423-p6-glucksmann",
+        "page": 6
+      },
+      {
+        "id": "ifop-2026-12-10-10423-p6-philippe",
+        "page": 6
+      },
+      {
+        "id": "ifop-2026-12-10-10423-p6-lisnard",
+        "page": 6
+      }
+    ],
+    "reason": "Cinq hypothèses du premier tour et quatre duels du second rapprochés du rapport Ifop. Les bases utiles, le tiret d’Arthaud et les marges par score proviennent de la notice.",
+    "evidencePages": [1, 2, 3, 4, 5, 6]
+  },
+  "2455": {
+    "number": "10424",
+    "checked": "2026-12-11",
+    "sha256": "ba04df330e2e380ec422682759fbf315a818bccf59f945bed4b11294ea500d1c",
+    "pages": [13, 14, 15],
+    "scenarios": [
+      {
+        "id": "opinionway-2026-12-10-10424-p13",
+        "page": 13
+      },
+      {
+        "id": "opinionway-2026-12-10-10424-p14",
+        "page": 14
+      },
+      {
+        "id": "opinionway-2026-12-10-10424-p15",
+        "page": 15
+      }
+    ],
+    "reason": "Les trois hypothèses de premier tour reprennent la colonne « Publié ». Les bases de suffrages exprimés et les taux de non-expression sont documentés séparément. La page 23 contient une question distincte sur le projet de budget.",
+    "evidencePages": [1, 3, 4, 5, 6, 13, 14, 15, 23]
+  },
+  "2451": {
+    "number": "10421",
+    "checked": "2026-12-11",
+    "sha256": "34dfe1f2e69500f83f1a003ad0e121bd1268042e885363439d60c9d479ad18f9",
+    "pages": [],
+    "scenarios": [],
+    "reason": "L’enquête documente une question d’opinion. Les résultats repris viennent de la colonne pondérée page 7.",
+    "evidencePages": [2, 3, 4, 7],
+    "outsideSeries": true
+  },
+  "2452": {
+    "number": "10422",
+    "checked": "2026-12-11",
+    "sha256": "a366f38458b42d215a0783cf08c2b0e41aad8358d06cf3d2fd0cdbb885c2846b",
+    "pages": [],
+    "scenarios": [],
+    "reason": "La notice documente la méthode et les quatre questions de perception. Les résultats figurent aux pages 11, 13, 15 et 17 du rapport de l’institut.",
+    "evidencePages": [1, 2, 3],
+    "outsideSeries": true
+  },
+  "2453": {
+    "number": "10420",
+    "checked": "2026-12-11",
+    "sha256": "31d7c8f515672aa0da9b35c6b14649edc0ee18c7b5378efa25f888b45a3b49ce",
+    "pages": [],
+    "scenarios": [],
+    "reason": "Le potentiel électoral autorise plusieurs réponses positives indépendantes. Les 38 noms sont repris du tableau d’ensemble page 12.",
+    "evidencePages": [3, 5, 9, 12],
+    "outsideSeries": true
+  },
+  "2456": {
+    "number": "10425",
+    "checked": "2026-12-11",
+    "sha256": "4789aab036df7b3d50aae91752067171b323b2dc34187369cd9840b0057fb12a",
+    "pages": [],
+    "scenarios": [],
+    "reason": "Baromètre sur l’intérêt pour l’élection et l’image de neuf personnalités. Les tableaux vérifiés évaluent quatre attributs à part.",
+    "evidencePages": [2, 4, 8, 54],
+    "outsideSeries": true
   }
 }

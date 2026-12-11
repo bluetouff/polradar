@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked": "2026-12-09",
+  "checked": "2026-12-11",
   "readingSources": [
     {
       "ballotId": "pe8-20170215-ceta",
@@ -1779,6 +1779,112 @@
           "officialId": "retailleau_bruno04033b",
           "profileUrl": "https://www.senat.fr/senateur/retailleau_bruno04033b.html",
           "choice": "pour",
+          "groupAtTime": "Les Républicains"
+        }
+      ],
+      "rectification": null
+    },
+    {
+      "id": "senat-2026-251",
+      "chamber": "senat",
+      "term": "Session ordinaire 2026-2027",
+      "number": 251,
+      "contextOnly": true,
+      "date": "2026-12-09",
+      "dateKind": "seance",
+      "title": "Ensemble du projet de loi de finances pour 2027",
+      "shortTitle": "Budget de l’État 2027 en première lecture au Sénat",
+      "kind": "ensemble",
+      "decision": "adopte",
+      "context": "Ce scrutin porte sur l’ensemble du projet de loi de finances pour 2027 en première lecture au Sénat. La commission mixte paritaire réunie le même jour constate ensuite un désaccord.",
+      "tally": {
+        "voters": 343,
+        "expressed": 311,
+        "for": 188,
+        "against": 123,
+        "abstained": 32,
+        "majority": null,
+        "nonVoters": 5
+      },
+      "source": {
+        "title": "Sénat · scrutin public n° 251 du 9 décembre 2026",
+        "url": "https://www.senat.fr/scrutin-public/2026/scr2026-251.html",
+        "sha256": "f9d5eafcdc5b1590d2ab1033b1e6aa896b67da5a7a1f7bc6f4e33aec1d883254",
+        "checkedAt": "2026-12-11T10:10:31+01:00",
+        "locator": "Résultat du scrutin et analyse par groupes politiques. Bruno Retailleau figure dans la liste « Abstention » du groupe Les Républicains."
+      },
+      "documents": [
+        {
+          "title": "Sénat · texte n° 40 adopté en première lecture",
+          "url": "https://www.senat.fr/leg/tas26-040.pdf"
+        },
+        {
+          "title": "Sénat · résultat des travaux de la commission mixte paritaire",
+          "url": "https://www.senat.fr/leg/pjl26-263.html"
+        },
+        {
+          "title": "Sénat · dossier législatif du PLF 2027",
+          "url": "https://www.senat.fr/dossier-legislatif/pjlf2027.html"
+        }
+      ],
+      "positions": [
+        {
+          "candidate": "retailleau",
+          "officialName": "Bruno Retailleau",
+          "officialId": "retailleau_bruno04033b",
+          "profileUrl": "https://www.senat.fr/senateur/retailleau_bruno04033b.html",
+          "choice": "abstention",
+          "groupAtTime": "Les Républicains"
+        }
+      ],
+      "rectification": null
+    },
+    {
+      "id": "senat-2026-259",
+      "chamber": "senat",
+      "term": "Session ordinaire 2026-2027",
+      "number": 259,
+      "contextOnly": true,
+      "date": "2026-12-10",
+      "dateKind": "seance",
+      "title": "Proposition de résolution visant à garantir un accès continu à l’eau potable dans les territoires ultramarins",
+      "shortTitle": "Accès à l’eau potable outre-mer",
+      "kind": "ensemble",
+      "decision": "rejete",
+      "context": "Le scrutin porte sur l’ensemble de la résolution déposée au titre de l’article 34-1 de la Constitution par Edwige Diaz et plusieurs sénateurs. Le relevé officiel sépare les 128 non-participations de l’unique abstention.",
+      "tally": {
+        "voters": 220,
+        "expressed": 219,
+        "for": 15,
+        "against": 204,
+        "abstained": 1,
+        "majority": null,
+        "nonVoters": 128
+      },
+      "source": {
+        "title": "Sénat · scrutin public n° 259 du 10 décembre 2026",
+        "url": "https://www.senat.fr/scrutin-public/2026/scr2026-259.html",
+        "sha256": "99084ed0fee9852f67ff035cb07626f2a91280c916ec22756ddb755736214dbe",
+        "checkedAt": "2026-12-11T09:17:36.744Z",
+        "locator": "Résultat du scrutin et analyse par groupes politiques. Bruno Retailleau figure dans la liste « N’ont pas pris part au vote » du groupe Les Républicains."
+      },
+      "documents": [
+        {
+          "title": "Sénat · dossier de la proposition de résolution",
+          "url": "https://www.senat.fr/dossier-legislatif/ppr26-154.html"
+        },
+        {
+          "title": "Sénat · texte n° 154",
+          "url": "https://www.senat.fr/leg/ppr26-154.html"
+        }
+      ],
+      "positions": [
+        {
+          "candidate": "retailleau",
+          "officialName": "Bruno Retailleau",
+          "officialId": "retailleau_bruno04033b",
+          "profileUrl": "https://www.senat.fr/senateur/retailleau_bruno04033b.html",
+          "choice": "non-votant",
           "groupAtTime": "Les Républicains"
         }
       ],

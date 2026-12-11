@@ -67,7 +67,7 @@ func TestPublishedActSearchRESTAndMCP(t *testing.T) {
 		}
 	}
 	all := get(dataArgs{Recherche: true})
-	wantTotal := 8205.0
+	wantTotal := 8207.0
 	if c.commit == answerLegacyCommit {
 		wantTotal = 8203
 	}

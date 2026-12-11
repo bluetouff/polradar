@@ -1319,5 +1319,105 @@
       "Section on food self-sufficiency, passage on the overseas public health law."
     ],
     "beneficiaries": "Children in the overseas territories and the brands and restaurant chains running the ads or promotions."
+  },
+  "attal-orienter-nouvelles-places-superieur-avec-partenaires-sociaux": {
+    "from": "fdec9df1a5338faf261435df1c2d340e1577f81b11444413793a5a6c50cb88bb",
+    "edition": "franceinfo 8:30 interview · 9 December 2026",
+    "locators": [
+      "11 min 25 sec–11 min 51 sec. Choice of fields and employment prospects."
+    ]
+  },
+  "retailleau-dissoudre-assemblee-15-mai-legislatives-juin-2027": {
+    "from": "c0c4da5505baa4ba35613c7e5aca152a24d7153444c14fac32c996ea5207c6e7",
+    "edition": "LCI Grand Entretien · 9 December 2026",
+    "locators": [
+      "19 min 42 sec–20 min 17 sec. Proposed timetable after the presidential election."
+    ],
+    "timing": "The proposed dates are in 2027 and assume he wins the presidential runoff on 2 May."
+  },
+  "retailleau-former-un-gouvernement-de-quinze-ministres": {
+    "from": "538c8222effa177772bbdae6cef2777371d8d63f6efa90996a1a2d8fe546bb88",
+    "edition": "LCI Grand Entretien · 9 December 2026",
+    "locators": [
+      "19 min 42 sec–19 min 59 sec. Appointment of the prime minister and composition of the government."
+    ],
+    "timing": "The proposed dates are in May 2027 and assume he wins on 2 May."
+  },
+  "lisnard-figaro-reexaminer-decheance-binationaux-auteurs-delits": {
+    "from": "5a8e233cce102cc4d60c72eaacee8a2ea0027686ea7f4031d522bf0e1c78e9da",
+    "edition": "Figaro Magazine interview, expanded in the France 2 interview on 10 December 2026",
+    "beneficiaries": "Recently naturalised dual nationals who commit serious and repeated offences, as described in the interview.",
+    "locators": [
+      "Reply on regularisation, paragraph discussing revocation of citizenship.",
+      "10 December programme, discussion on immigration and citizenship revocation.",
+      "Account of the proposal concerning recently naturalised dual nationals."
+    ]
+  },
+  "roussel-renover-reseaux-eau-martinique": {
+    "from": "fe5a29285a56eb705e97388f41f8707bba114cbac1625c0a39bc2ed1a7c56437",
+    "edition": "Fabien Roussel’s statement of 10 December 2026",
+    "locators": ["First item in the proposed plan, on repairing networks."],
+    "financing": "Fabien Roussel calls for sustained funding from the state and gives no figure."
+  },
+  "roussel-prioriser-acces-eau-martinique": {
+    "from": "1f1eb46e02c1bcf2e7090bca2d2e8aad7c1d30bb6efe9414b8ab06ec4a0aad62",
+    "edition": "Fabien Roussel’s statement of 10 December 2026",
+    "locators": [
+      "Second item in the proposed plan, on guaranteeing access to drinking water."
+    ],
+    "beneficiaries": "Schools, hospitals, residential care homes for older people and the most vulnerable residents."
+  },
+  "roussel-accompagner-familles-agriculteurs-eau-martinique": {
+    "from": "d8ba51da0e72106bf94e8a6dc458ab4212cb6466c33060f24d5a8a8fa7d51d55",
+    "edition": "Fabien Roussel’s statement of 10 December 2026",
+    "locators": [
+      "Third item in the proposed plan, on support for affected groups."
+    ],
+    "beneficiaries": "Families and farmers affected by restrictions or cuts.",
+    "timing": "Immediate assistance requested on 10 December 2026."
+  },
+  "roussel-adapter-gestion-eau-martinique-au-climat": {
+    "from": "d157524fa90b5b0bb25f1afdb6bbbc6647326d3b0c9b3055cdff4dfc5f61218f",
+    "edition": "Fabien Roussel’s statement of 10 December 2026",
+    "locators": [
+      "Fifth item in the proposed plan, on adapting to climate change."
+    ]
+  },
+  "roussel-concerter-plan-eau-martinique": {
+    "from": "c22ab17e77e7cfbb556f5cad30ea7d9a6f5da4ecf341848454e8c32d790ce7a6",
+    "edition": "Fabien Roussel’s statement of 10 December 2026",
+    "locators": [
+      "Paragraph on a meeting with local authorities, operators and users."
+    ],
+    "timing": "A meeting was requested without delay on 10 December 2026."
+  },
+  "attal-csg-salaires": {
+    "from": "041bb46b21d55fffec63efc256af9151c8d5ad88a447ffa1be0d46a0fff537a2",
+    "edition": "Presidential campaign 2027 · wages and the Restos du Cœur debate",
+    "beneficiaries": "Employees. The proposal concerns wages.",
+    "timing": "The campaign’s policy sheet sets a start in early 2027. Its account of the debate gives no start date for abolishing the levy.",
+    "financing": "The campaign policy sheet cites savings on unemployment insurance and statutory sick pay. It does not break down how much each saving would contribute to replacing CSG revenue.",
+    "locators": [
+      "Live broadcast of 16 November at 8:30 pm Paris time, remarks by Gabriel Attal.",
+      "Discussion of household purchasing power, Gabriel Attal’s proposal on take-home pay.",
+      "Discussion of pay, abolition of the CSG levy on wages.",
+      "Estimated gain at the campaign’s benchmark salary and paragraph on financing the plan.",
+      "3 min 42 sec–4 min 06 sec. Proposed abolition of CSG and example at €2,200 monthly take-home pay."
+    ],
+    "amounts": [
+      {
+        "label": "Maximum gain stated by the candidate",
+        "unit": "€"
+      },
+      {
+        "label": "Gain shown at the campaign’s benchmark salary",
+        "unit": "€"
+      },
+      {
+        "label": "Gain stated on franceinfo at €2,200 monthly take-home pay",
+        "unit": "€",
+        "condition": "Example given in the 9 December 2026 interview for €2,200 monthly take-home pay."
+      }
+    ]
   }
 }

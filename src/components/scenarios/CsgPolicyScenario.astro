@@ -8,6 +8,7 @@ import EconomicScenario from '../EconomicScenario.astro';
 import Base from '../../layouts/Base.astro';
 import { euro, salaryExampleLimit, salaryPage } from '../../lib/csg-paie.mjs';
 import { scenarioDocument } from '../../lib/economic-scenarios';
+import { sourceById } from '../../lib/data';
 import {
   csgPolicyExample,
   csgPolicySources,
@@ -37,6 +38,7 @@ const appel = scenarioDocument(csgPolicySources.appel);
 const glucksmann = scenarioDocument(csgPolicySources.glucksmann);
 const salaryProgram =
   'https://attalpresident.fr/programme/mesures/droit-au-brut';
+const salaryInterview = sourceById('attal-franceinfo-20261209-222s').url;
 const scenarios = [
   {
     key: 'attal',
@@ -236,6 +238,17 @@ const scenarios = [
             {english
               ? ' plan puts the combined benefit of several payroll cuts at €250 a month on take-home pay of €2,200. The 16 November statement puts the figure for the plan at up to €270.'
               : ' annonce 250 € de plus par mois à 2 200 € nets pour un ensemble de baisses de prélèvements. Le compte rendu du 16 novembre annonce jusqu’à 270 € pour ce projet.'}
+          </p>
+          <p>
+            {english
+              ? 'On 9 December, Attal gave a different estimate of €270 a month on the same €2,200 take-home pay.'
+              : 'Le 9 décembre, Gabriel Attal a donné une autre estimation, à 270 € par mois pour le même salaire de 2 200 € nets.'}{' '}
+            <a href={salaryInterview} rel="noreferrer">
+              {english
+                ? 'franceinfo interview at 3:42'
+                : 'Entretien franceinfo à 3 min 42 s'}
+            </a>
+            .
           </p>
           <p>
             {english

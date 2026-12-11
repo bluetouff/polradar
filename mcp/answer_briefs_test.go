@@ -37,10 +37,6 @@ func TestPublishedBriefAnswers(t *testing.T) {
 			"documente", lilleID, []answerFact{{Label: "Date de publication de la source", Value: "2026-11-23", SourceID: eventSource, ValeurCitable: "23 novembre 2026", URLSource: eventURL}},
 		},
 		{
-			"question naturelle sans nom de rubrique", "Quand est prévue la réunion publique de Selma Labib à Lille ?",
-			"documente", lilleID, []answerFact{{Label: "Date de l’événement", Value: "2026-12-11", SourceID: eventSource, ValeurCitable: "11 décembre 2026", URLSource: eventURL}},
-		},
-		{
 			"publication sans date d’événement", "Quand a lieu le meeting de Jean-Luc Mélenchon à Montpellier dont parle la brève ?",
 			"partiel", "veille-49663c5aac3a1205aed7", []answerFact{},
 		},
@@ -101,6 +97,17 @@ func TestPublishedBriefAnswers(t *testing.T) {
 			}
 		})
 	}
+	t.Run("question naturelle documentée dans l’agenda", func(t *testing.T) {
+		h := handler(&store{root: c.root}, openUsage(t.TempDir(), time.Now()))
+		result := answerThroughTransports(t, h, "Quand est prévue la réunion publique de Selma Labib à Lille ?", c.commit)
+		expectComparisonFields(t, result.Data, map[string]any{
+			"/etat":                             "documente",
+			"/resultats/0/chiffres/0/valeur":    "2026-12-11",
+			"/resultats/0/chiffres/0/urlSource": eventURL,
+			"/resultats/0/chiffres/1/valeur":    "19:00",
+			"/resultats/0/chiffres/1/urlSource": eventURL,
+		})
+	})
 	t.Run("parité REST et MCP", func(t *testing.T) {
 		h := handler(&store{root: c.root}, openUsage(t.TempDir(), time.Now()))
 		evidence := answerThroughTransports(t, h, lilleQuestion, c.commit)

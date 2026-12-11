@@ -1742,6 +1742,8 @@ const additions: Definition[] = [
       'organisation du gouvernement composition du gouvernement nombre de ministres premiers jours du mandat méthode de gouvernement session extraordinaire du Parlement',
     versions: [
       'lisnard-gouvernement-quinze-ministres-v1',
+      'retailleau-former-un-gouvernement-de-quinze-ministres-v1',
+      'retailleau-dissoudre-assemblee-15-mai-legislatives-juin-2027-v1',
       'lisnard-session-extraordinaire-parlement-ete-2027-v1',
       'tonin-prevoir-mandat-unique-executif-v1',
     ],
@@ -3173,6 +3175,7 @@ const additions: Definition[] = [
     versions: [
       'renaissance-renforcer-le-controle-des-formations-privees-lucratives-de-lenseignement-su-v1',
       'renaissance-renforcer-lautonomie-universitaire-avec-des-contrats-de-financement-de-cinq-v1',
+      'attal-orienter-nouvelles-places-superieur-avec-partenaires-sociaux-v1',
     ],
   },
   {
@@ -4224,6 +4227,9 @@ const additions: Definition[] = [
     versions: [
       'polony-suivre-egalite-reelle-outre-mer-v1',
       'polony-loi-rattrapage-outre-mer-v2',
+      'roussel-renover-reseaux-eau-martinique-v1',
+      'roussel-prioriser-acces-eau-martinique-v1',
+      'roussel-concerter-plan-eau-martinique-v1',
       'polony-octroi-mer-produits-sans-equivalent-v2',
       'polony-contrats-performance-reseaux-eau-outre-mer-v2',
       'polony-outre-mer-geothermie-stockage-sortie-fioul-v1',
@@ -6103,6 +6109,9 @@ const additionalAnswers: Record<string, string[]> = {
     'tondelier-education-sobriete-ecrans-v1',
   ],
   'climat-eau-potable': [
+    'roussel-renover-reseaux-eau-martinique-v1',
+    'roussel-accompagner-familles-agriculteurs-eau-martinique-v1',
+    'roussel-adapter-gestion-eau-martinique-au-climat-v1',
     'mourguy-udg-volume-minimal-eau-electricite-gratuit-v2',
     'mourguy-udg-gestion-publique-eau-electricite-v1',
     'melenchon-alimentation-traiter-concentres-depollution-eaux-comme-dechets-dangereux-v1',
@@ -7079,7 +7088,7 @@ const additionalAnswers: Record<string, string[]> = {
     'villepin-backseat-consulter-ensemble-des-ukrainiens-en-cas-changement-territoire-v1',
     'attal-verdun-conditionner-entretien-poutine-ukraine-mandat-europeen-v1',
     'glucksmann-ecarter-nouveau-referendum-donbass-occupe-v1',
-    'villepin-franceinfo-negocier-criteres-paix-avec-ukraine-v1',
+    'villepin-franceinfo-negocier-criteres-paix-avec-ukraine-v2',
     'roussel-faire-participer-france-europe-negociations-ukraine-v1',
     'villepin-chronique-defendre-cessez-feu-durable-ukraine-v1',
     'villepin-chronique-voies-adhesion-ukraine-garanties-v1',
@@ -8577,7 +8586,7 @@ const additionalAnswers: Record<string, string[]> = {
   ],
   'immigration-nationalite': [
     'philippe-supprimer-lautomaticite-de-lacquisition-de-la-nationalite-v1',
-    'lisnard-figaro-reexaminer-decheance-binationaux-auteurs-delits-v1',
+    'lisnard-figaro-reexaminer-decheance-binationaux-auteurs-delits-v2',
     'retailleau-nov29-conserver-double-nationalite-v1',
     'zemmour-decheance-nationalite-binationaux-crimes-v1',
     'lepen-renoncer-interdiction-binationalite-v1',

@@ -1,0 +1,29 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://www.senat.fr/leg/tas26-040.pdf",
+  "sha256Original": "bb1de339418b3ff93c243e9a8e8e809f377541d0eca220147cf8b79da1d34610",
+  "passages": [
+    {
+      "texte": "Solde effectif (1 + 2 + 3) -5,1 -5,4 -5,1 -2,7",
+      "repere": "Article liminaire, tableau de l’ensemble des administrations publiques, page 3 du PDF. Solde effectif en points de PIB, colonnes réalisation 2025, prévision 2026, prévision 2027 du texte sénatorial, prévision 2027 de la LPFP.",
+      "fragment": "page=3"
+    },
+    {
+      "texte": "Solde effectif (en milliards d’euros) (ligne nouvelle) -151,6 -166,2 -159,9 -84,8",
+      "repere": "Article liminaire, tableau de l’ensemble des administrations publiques, page 3 du PDF. Colonnes 2025, 2026, 2027 dans le texte adopté par le Sénat puis 2027 dans la LPFP.",
+      "fragment": "page=3"
+    },
+    {
+      "texte": "Solde général -145 956",
+      "repere": "Article 57, I, ligne Solde général du budget de l’État pour 2027 en millions d’euros, page 273 du PDF.",
+      "fragment": "page=273"
+    },
+    {
+      "texte": "Solde (en milliards d’euros) (ligne nouvelle) -5,8 -2,9 4,4 31,4",
+      "repere": "Article liminaire, tableau des administrations de sécurité sociale en comptabilité nationale, page 4 du PDF. Colonnes 2025, 2026, 2027 dans le texte adopté par le Sénat puis 2027 dans la LPFP.",
+      "fragment": "page=4"
+    }
+  ],
+  "rattachements": []
+}

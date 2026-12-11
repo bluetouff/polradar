@@ -1,5 +1,743 @@
 [
   {
+    "downloadId": "2456",
+    "number": "10425",
+    "category": "opinion",
+    "title": "Stature présidentielle et intérêt pour l’élection, vague 8",
+    "institute": "Verian",
+    "commissioner": "Le Figaro Magazine",
+    "fieldworkStart": "2026-11-28",
+    "fieldworkEnd": "2026-11-29",
+    "population": "Échantillon représentatif de 1 000 personnes âgées de 18 ans et plus.",
+    "method": "Questionnaire en ligne sur panel, quotas de sexe, âge, profession de la personne de référence et région, puis redressement sociodémographique.",
+    "methodPage": 2,
+    "pdfUrl": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10425-pres-barometre-stature-presidentielle-vague-8-verian-10-decembre.pdf",
+    "scope": "L’enquête mesure l’intérêt déclaré pour la présidentielle et l’image de neuf personnalités. Des répondants peuvent attribuer une même qualité à plusieurs personnalités.",
+    "publication": {
+      "label": "Notice Verian remise à la Commission",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10425-pres-barometre-stature-presidentielle-vague-8-verian-10-decembre.pdf",
+      "date": "2026-12-11"
+    },
+    "tables": [
+      {
+        "title": "Intérêt déclaré pour l’élection présidentielle",
+        "page": 4,
+        "question": "Les répondants s’intéressent-ils à l’élection présidentielle annoncée pour avril et mai 2027 ?",
+        "base": "Ensemble des 1 000 répondants âgés de 18 ans et plus. Résultats redressés.",
+        "results": [
+          {
+            "label": "Beaucoup",
+            "percentage": 45
+          },
+          {
+            "label": "Assez",
+            "percentage": 33
+          },
+          {
+            "label": "Peu",
+            "percentage": 14
+          },
+          {
+            "label": "Pas du tout",
+            "percentage": 8
+          }
+        ]
+      },
+      {
+        "title": "Compétences perçues pour exercer la présidence",
+        "page": 8,
+        "question": "Pour chaque personnalité, les répondants estiment-ils qu’elle possède cette qualité ?",
+        "base": "Ensemble des 1 000 répondants âgés de 18 ans et plus. Résultats redressés.",
+        "note": "Chaque personnalité est évaluée séparément. Total des réponses positives.",
+        "results": [
+          {
+            "label": "Jean-Luc Mélenchon",
+            "percentage": 16
+          },
+          {
+            "label": "Raphaël Glucksmann",
+            "percentage": 19
+          },
+          {
+            "label": "François Hollande",
+            "percentage": 24
+          },
+          {
+            "label": "Teddy Riner",
+            "percentage": 7
+          },
+          {
+            "label": "Gabriel Attal",
+            "percentage": 19
+          },
+          {
+            "label": "Édouard Philippe",
+            "percentage": 28
+          },
+          {
+            "label": "David Lisnard",
+            "percentage": 31
+          },
+          {
+            "label": "Bruno Retailleau",
+            "percentage": 24
+          },
+          {
+            "label": "Marine Le Pen",
+            "percentage": 41
+          }
+        ]
+      },
+      {
+        "title": "Capacité perçue à représenter la France et les Français",
+        "page": 8,
+        "question": "Pour chaque personnalité, les répondants estiment-ils qu’elle possède cette qualité ?",
+        "base": "Ensemble des 1 000 répondants âgés de 18 ans et plus. Résultats redressés.",
+        "note": "Chaque personnalité est évaluée séparément. Total des réponses positives.",
+        "results": [
+          {
+            "label": "Jean-Luc Mélenchon",
+            "percentage": 16
+          },
+          {
+            "label": "Raphaël Glucksmann",
+            "percentage": 18
+          },
+          {
+            "label": "François Hollande",
+            "percentage": 22
+          },
+          {
+            "label": "Teddy Riner",
+            "percentage": 22
+          },
+          {
+            "label": "Gabriel Attal",
+            "percentage": 19
+          },
+          {
+            "label": "Édouard Philippe",
+            "percentage": 23
+          },
+          {
+            "label": "David Lisnard",
+            "percentage": 31
+          },
+          {
+            "label": "Bruno Retailleau",
+            "percentage": 25
+          },
+          {
+            "label": "Marine Le Pen",
+            "percentage": 41
+          }
+        ]
+      },
+      {
+        "title": "Vision claire pour l’avenir du pays",
+        "page": 8,
+        "question": "Pour chaque personnalité, les répondants estiment-ils qu’elle possède cette qualité ?",
+        "base": "Ensemble des 1 000 répondants âgés de 18 ans et plus. Résultats redressés.",
+        "note": "Chaque personnalité est évaluée séparément. Total des réponses positives.",
+        "results": [
+          {
+            "label": "Jean-Luc Mélenchon",
+            "percentage": 22
+          },
+          {
+            "label": "Raphaël Glucksmann",
+            "percentage": 19
+          },
+          {
+            "label": "François Hollande",
+            "percentage": 21
+          },
+          {
+            "label": "Teddy Riner",
+            "percentage": 10
+          },
+          {
+            "label": "Gabriel Attal",
+            "percentage": 21
+          },
+          {
+            "label": "Édouard Philippe",
+            "percentage": 24
+          },
+          {
+            "label": "David Lisnard",
+            "percentage": 31
+          },
+          {
+            "label": "Bruno Retailleau",
+            "percentage": 25
+          },
+          {
+            "label": "Marine Le Pen",
+            "percentage": 43
+          }
+        ]
+      },
+      {
+        "title": "Capacité perçue à prendre les décisions dont le pays a besoin",
+        "page": 8,
+        "question": "Pour chaque personnalité, les répondants estiment-ils qu’elle possède cette qualité ?",
+        "base": "Ensemble des 1 000 répondants âgés de 18 ans et plus. Résultats redressés.",
+        "note": "Chaque personnalité est évaluée séparément. Total des réponses positives.",
+        "results": [
+          {
+            "label": "Jean-Luc Mélenchon",
+            "percentage": 17
+          },
+          {
+            "label": "Raphaël Glucksmann",
+            "percentage": 17
+          },
+          {
+            "label": "François Hollande",
+            "percentage": 21
+          },
+          {
+            "label": "Teddy Riner",
+            "percentage": 9
+          },
+          {
+            "label": "Gabriel Attal",
+            "percentage": 18
+          },
+          {
+            "label": "Édouard Philippe",
+            "percentage": 24
+          },
+          {
+            "label": "David Lisnard",
+            "percentage": 30
+          },
+          {
+            "label": "Bruno Retailleau",
+            "percentage": 26
+          },
+          {
+            "label": "Marine Le Pen",
+            "percentage": 41
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "opinionway-presitrack-budget-2026-12-10",
+    "sha256": "ba04df330e2e380ec422682759fbf315a818bccf59f945bed4b11294ea500d1c",
+    "category": "opinion",
+    "title": "Budget, dette et priorités de vote dans le PrésiTrack, vague 5",
+    "institute": "OpinionWay",
+    "commissioner": "Les Échos et Radio Classique",
+    "fieldworkStart": "2026-12-08",
+    "fieldworkEnd": "2026-12-09",
+    "population": "944 inscrits sur les listes électorales, extraits d’un échantillon de 1 014 personnes âgées de 18 ans et plus.",
+    "method": "Questionnaire auto-administré en ligne, méthode des quotas et redressement sociodémographique et électoral. Volet auprès de l’ensemble des inscrits.",
+    "methodPage": 3,
+    "pdfUrl": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10424-pres-presitrack-vague-5-opinionway-10-decembre.pdf",
+    "scope": "Le volet d’opinion de la vague 5 porte sur le projet de budget du gouvernement, les enjeux du premier tour et l’intérêt pour la campagne. Les intentions de vote du même terrain figurent dans les scénarios du PrésiTrack.",
+    "publication": {
+      "label": "Notice PrésiTrack, vague 5",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10424-pres-presitrack-vague-5-opinionway-10-decembre.pdf",
+      "date": "2026-12-10"
+    },
+    "tables": [
+      {
+        "title": "Adopter ou rejeter le projet de budget du gouvernement",
+        "page": 23,
+        "question": "Laquelle des options sur le projet de budget du gouvernement se rapproche le plus de la position des répondants ?",
+        "base": "Les 944 inscrits interrogés, colonne publiée après redressement.",
+        "questionPage": 8,
+        "note": "La question n’identifie pas un article ni une version parlementaire du texte.",
+        "results": [
+          {
+            "label": "Adopter malgré des mesures désapprouvées",
+            "percentage": 61
+          },
+          {
+            "label": "Rejeter pour qu’il soit revu, même sans budget adopté",
+            "percentage": 37
+          },
+          {
+            "label": "Ne se prononce pas",
+            "percentage": 2
+          }
+        ]
+      },
+      {
+        "title": "Enjeux qui compteront au premier tour",
+        "page": 17,
+        "question": "Quels enjeux pèseront le plus dans le vote au premier tour ?",
+        "base": "Les 944 inscrits interrogés, colonne publiée après redressement.",
+        "questionPage": 7,
+        "note": "Plusieurs réponses possibles.",
+        "results": [
+          {
+            "label": "Pouvoir d’achat",
+            "percentage": 65
+          },
+          {
+            "label": "Système de santé",
+            "percentage": 52
+          },
+          {
+            "label": "Sécurité",
+            "percentage": 50
+          },
+          {
+            "label": "Dette et déficits",
+            "percentage": 49
+          },
+          {
+            "label": "Retraites",
+            "percentage": 44
+          },
+          {
+            "label": "Immigration",
+            "percentage": 39
+          },
+          {
+            "label": "Éducation et formation",
+            "percentage": 33
+          },
+          {
+            "label": "Environnement",
+            "percentage": 30
+          },
+          {
+            "label": "Inégalités sociales",
+            "percentage": 30
+          },
+          {
+            "label": "Emploi",
+            "percentage": 29
+          },
+          {
+            "label": "Fiscalité",
+            "percentage": 27
+          },
+          {
+            "label": "Logement",
+            "percentage": 25
+          },
+          {
+            "label": "Rôle de la France dans le monde",
+            "percentage": 18
+          },
+          {
+            "label": "Intelligence artificielle",
+            "percentage": 13
+          },
+          {
+            "label": "Construction européenne",
+            "percentage": 12
+          },
+          {
+            "label": "Aucun de ces enjeux",
+            "percentage": 2
+          }
+        ]
+      },
+      {
+        "title": "Intérêt pour la campagne présidentielle",
+        "page": 16,
+        "question": "Les inscrits suivent-ils déjà la campagne et ce que disent les candidats ?",
+        "base": "Les 944 inscrits interrogés, colonne publiée après redressement.",
+        "questionPage": 7,
+        "results": [
+          {
+            "label": "Suit déjà attentivement la campagne",
+            "percentage": 62
+          },
+          {
+            "label": "Ne s’intéresse pas encore à la campagne",
+            "percentage": 37
+          },
+          {
+            "label": "Ne se prononce pas",
+            "percentage": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "downloadId": "2452",
+    "number": "10422",
+    "category": "opinion",
+    "title": "Réactions à un éventuel duel Le Pen–Mélenchon et chances perçues au second tour",
+    "institute": "Odoxa",
+    "commissioner": "Le Figaro et Backbone",
+    "fieldworkStart": "2026-12-09",
+    "fieldworkEnd": "2026-12-10",
+    "population": "Échantillon de 1 005 Français représentatif de la population française âgée de 18 ans et plus.",
+    "method": "Questionnaire en ligne, quotas de sexe, âge et profession après stratification par région et taille d’agglomération. Le rapport indique des marges comprises entre ±1,4 et ±3,1 points.",
+    "methodPage": 1,
+    "pdfUrl": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10422-pres-rapports-de-force-2nd-tour-odoxa-10-decembre.pdf",
+    "scope": "Les répondants évaluent un duel hypothétique et les chances qu’ils prêtent à plusieurs candidats. Les résultats décrivent des perceptions, distinctes des intentions de vote de second tour.",
+    "publication": {
+      "label": "Publication et résultats Odoxa",
+      "url": "https://www.odoxa.fr/sondage/les-francais-plebiscitent-le-ni-ni-66-ne-veulent-pas-dun-duel-le-pen-melenchon-au-second-tour/",
+      "date": "2026-12-10",
+      "pdfUrl": "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-Le-Figaro-et-Backbone-Perspective-dun-duel-Melenchon-Le-Pen-au-2nd-tour.pdf"
+    },
+    "tables": [
+      {
+        "title": "Réaction à une qualification de Le Pen et Mélenchon",
+        "page": 2,
+        "question": "Quel serait le degré de satisfaction si Marine Le Pen et Jean-Luc Mélenchon se qualifiaient au second tour ?",
+        "base": "Ensemble des 1 005 Français interrogés, 18 ans et plus. Résultats redressés.",
+        "resultPage": 11,
+        "note": "Le total publié est de 34 % de satisfaits et 66 % de non-satisfaits.",
+        "results": [
+          {
+            "label": "Tout à fait satisfait",
+            "percentage": 9
+          },
+          {
+            "label": "Plutôt satisfait",
+            "percentage": 25
+          },
+          {
+            "label": "Plutôt pas satisfait",
+            "percentage": 23
+          },
+          {
+            "label": "Pas du tout satisfait",
+            "percentage": 43
+          }
+        ]
+      },
+      {
+        "title": "Candidature perçue comme la plus susceptible d’éviter ce duel",
+        "page": 2,
+        "question": "Quel candidat a le plus de chances, selon les répondants, de se qualifier et d’empêcher ce duel ?",
+        "base": "Ensemble des 1 005 Français interrogés, 18 ans et plus. Résultats redressés.",
+        "resultPage": 13,
+        "note": "La liste de réponse contenait cinq personnalités.",
+        "results": [
+          {
+            "label": "David Lisnard",
+            "percentage": 46
+          },
+          {
+            "label": "Raphaël Glucksmann",
+            "percentage": 18
+          },
+          {
+            "label": "Édouard Philippe",
+            "percentage": 16
+          },
+          {
+            "label": "Gabriel Attal",
+            "percentage": 11
+          },
+          {
+            "label": "Bruno Retailleau",
+            "percentage": 6
+          },
+          {
+            "label": "Ne se prononce pas",
+            "percentage": 3
+          }
+        ]
+      },
+      {
+        "title": "Chances perçues de battre Jean-Luc Mélenchon",
+        "page": 2,
+        "question": "Chaque personnalité pourrait-elle battre Jean-Luc Mélenchon au second tour ?",
+        "base": "Ensemble des 1 005 Français interrogés, 18 ans et plus. Résultats redressés.",
+        "resultPage": 15,
+        "note": "Réponses positives par personnalité, évaluée séparément.",
+        "results": [
+          {
+            "label": "Marine Le Pen",
+            "percentage": 74
+          },
+          {
+            "label": "David Lisnard",
+            "percentage": 58
+          },
+          {
+            "label": "Édouard Philippe",
+            "percentage": 39
+          },
+          {
+            "label": "Raphaël Glucksmann",
+            "percentage": 34
+          },
+          {
+            "label": "Gabriel Attal",
+            "percentage": 34
+          },
+          {
+            "label": "Bruno Retailleau",
+            "percentage": 31
+          }
+        ]
+      },
+      {
+        "title": "Chances perçues de battre Marine Le Pen",
+        "page": 2,
+        "question": "Chaque personnalité pourrait-elle battre Marine Le Pen au second tour ?",
+        "base": "Ensemble des 1 005 Français interrogés, 18 ans et plus. Résultats redressés.",
+        "resultPage": 17,
+        "note": "Réponses positives par personnalité, évaluée séparément.",
+        "results": [
+          {
+            "label": "David Lisnard",
+            "percentage": 51
+          },
+          {
+            "label": "Jean-Luc Mélenchon",
+            "percentage": 37
+          },
+          {
+            "label": "Édouard Philippe",
+            "percentage": 32
+          },
+          {
+            "label": "Raphaël Glucksmann",
+            "percentage": 27
+          },
+          {
+            "label": "Gabriel Attal",
+            "percentage": 24
+          },
+          {
+            "label": "Bruno Retailleau",
+            "percentage": 23
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "downloadId": "2453",
+    "number": "10420",
+    "category": "opinion",
+    "title": "Potentiel électoral de 38 personnalités, vague 11",
+    "institute": "Toluna Harris Interactive",
+    "commissioner": "CommStrat et L’Opinion",
+    "fieldworkStart": "2026-11-25",
+    "fieldworkEnd": "2026-11-26",
+    "population": "1 030 personnes représentatives de la population française de 18 ans et plus, dont 959 inscrites sur les listes électorales.",
+    "method": "En ligne, quotas et redressement sur le sexe, l’âge, la catégorie socioprofessionnelle et la région. La notice annonce une marge d’erreur de ±1,4 à ±3,1 points pour les résultats d’ensemble.",
+    "methodPage": 3,
+    "pdfUrl": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10420-pres-potentiel-electoral-toluna-harris-interactive-10-decembre.pdf",
+    "scope": "L’enquête mesure si les inscrits pourraient voter pour chacune des personnalités proposées. Plusieurs noms peuvent recevoir une réponse positive d’un même répondant.",
+    "tables": [
+      {
+        "title": "Personnalités pour lesquelles un vote serait possible",
+        "page": 12,
+        "question": "Les inscrits pourraient-ils voter pour chaque personnalité si l’élection avait lieu dimanche prochain ?",
+        "base": "959 personnes inscrites sur les listes électorales. Pour chaque nom, total « Oui, certainement » et « Oui, probablement ».",
+        "questionPage": 9,
+        "note": "Le potentiel électoral ne mesure ni un choix exclusif entre candidats ni une intention de vote.",
+        "results": [
+          {
+            "label": "Marine Le Pen",
+            "percentage": 40
+          },
+          {
+            "label": "David Lisnard",
+            "percentage": 29
+          },
+          {
+            "label": "Raphaël Glucksmann",
+            "percentage": 25
+          },
+          {
+            "label": "Édouard Philippe",
+            "percentage": 25
+          },
+          {
+            "label": "Bruno Retailleau",
+            "percentage": 23
+          },
+          {
+            "label": "Gabriel Attal",
+            "percentage": 22
+          },
+          {
+            "label": "Jean-Louis Borloo",
+            "percentage": 21
+          },
+          {
+            "label": "François Hollande",
+            "percentage": 21
+          },
+          {
+            "label": "Christine Lagarde",
+            "percentage": 21
+          },
+          {
+            "label": "Sarah Knafo",
+            "percentage": 19
+          },
+          {
+            "label": "Jean-Luc Mélenchon",
+            "percentage": 19
+          },
+          {
+            "label": "Xavier Bertrand",
+            "percentage": 17
+          },
+          {
+            "label": "Jean Castex",
+            "percentage": 17
+          },
+          {
+            "label": "Éric Zemmour",
+            "percentage": 16
+          },
+          {
+            "label": "Sébastien Lecornu",
+            "percentage": 16
+          },
+          {
+            "label": "Fabien Roussel",
+            "percentage": 16
+          },
+          {
+            "label": "Philippe de Villiers",
+            "percentage": 15
+          },
+          {
+            "label": "Élisabeth Borne",
+            "percentage": 15
+          },
+          {
+            "label": "Dominique de Villepin",
+            "percentage": 14
+          },
+          {
+            "label": "Laurent Wauquiez",
+            "percentage": 14
+          },
+          {
+            "label": "Nicolas Dupont-Aignan",
+            "percentage": 13
+          },
+          {
+            "label": "Thierry Breton",
+            "percentage": 13
+          },
+          {
+            "label": "Natacha Polony",
+            "percentage": 13
+          },
+          {
+            "label": "Marine Tondelier",
+            "percentage": 13
+          },
+          {
+            "label": "Teddy Riner",
+            "percentage": 13
+          },
+          {
+            "label": "Florian Philippot",
+            "percentage": 11
+          },
+          {
+            "label": "Vincent Lindon",
+            "percentage": 10
+          },
+          {
+            "label": "Nathalie Arthaud",
+            "percentage": 9
+          },
+          {
+            "label": "Xavier Niel",
+            "percentage": 8
+          },
+          {
+            "label": "Aurore Bergé",
+            "percentage": 8
+          },
+          {
+            "label": "Delphine Batho",
+            "percentage": 8
+          },
+          {
+            "label": "François Asselineau",
+            "percentage": 7
+          },
+          {
+            "label": "Francis Lalanne",
+            "percentage": 6
+          },
+          {
+            "label": "Matthieu Pigasse",
+            "percentage": 6
+          },
+          {
+            "label": "Juan Branco",
+            "percentage": 6
+          },
+          {
+            "label": "Selma Labib",
+            "percentage": 6
+          },
+          {
+            "label": "Anasse Kazib",
+            "percentage": 5
+          },
+          {
+            "label": "Olivier Becht",
+            "percentage": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "downloadId": "2451",
+    "number": "10421",
+    "category": "opinion",
+    "title": "L’opinion des Français sur les crèches de Noël sur les places publiques",
+    "institute": "CSA",
+    "commissioner": "CNews, Europe 1 et Le Journal du Dimanche",
+    "fieldworkStart": "2026-12-08",
+    "fieldworkEnd": "2026-12-09",
+    "population": "Échantillon national représentatif de 1 012 personnes âgées de 18 ans et plus.",
+    "method": "Questionnaire sur panel en ligne, méthode des quotas, stratification et redressements sociodémographique et électoral.",
+    "methodPage": 2,
+    "pdfUrl": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10421-pres-creches-dans-les-espaces-publics-csa-europe-1-10-decembre.pdf",
+    "scope": "Question d’opinion sur les crèches de Noël sur les places publiques. La question ne porte pas sur les bâtiments de l’administration ni sur le régime juridique des installations.",
+    "publication": {
+      "label": "Notice CSA remise à la Commission",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10421-pres-creches-dans-les-espaces-publics-csa-europe-1-10-decembre.pdf",
+      "date": "2026-12-10"
+    },
+    "tables": [
+      {
+        "title": "Présence de crèches de Noël sur les places publiques",
+        "page": 7,
+        "question": "Les répondants sont-ils favorables ou opposés à des crèches de Noël sur les places publiques ?",
+        "base": "Ensemble des 1 012 répondants majeurs, résultats redressés.",
+        "questionPage": 4,
+        "results": [
+          {
+            "label": "Pour",
+            "percentage": 85.1
+          },
+          {
+            "label": "Contre",
+            "percentage": 14.6
+          },
+          {
+            "label": "Ne se prononce pas",
+            "percentage": 0.3
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "toluna-harris-bien-vieillir-decembre-2026",
     "sha256": "04917b825de1d541c52ed1eec6271e23d35c02890c5c67c174ebf524d2973070",
     "category": "opinion",

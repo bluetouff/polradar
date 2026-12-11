@@ -21,7 +21,7 @@
         },
         {
           "people": 1500,
-          "margins": [1.5, 2.0, 2.5]
+          "margins": [1.5, 2, 2.5]
         },
         {
           "people": 2000,
@@ -48,11 +48,11 @@
         },
         {
           "people": 828,
-          "margins": [2.0, 2.7, 3.4]
+          "margins": [2, 2.7, 3.4]
         },
         {
           "people": 852,
-          "margins": [2.0, 2.7, 3.4]
+          "margins": [2, 2.7, 3.4]
         }
       ]
     },
@@ -67,7 +67,7 @@
       "rows": [
         {
           "people": 600,
-          "margins": [2.4, 3.2, 4.0]
+          "margins": [2.4, 3.2, 4]
         },
         {
           "people": 800,
@@ -79,7 +79,7 @@
         },
         {
           "people": 1079,
-          "margins": [1.8, 2.4, 3.0]
+          "margins": [1.8, 2.4, 3]
         }
       ]
     },
@@ -106,11 +106,34 @@
         },
         {
           "people": 1065,
-          "margins": [1.8, 2.4, 3.0]
+          "margins": [1.8, 2.4, 3]
         },
         {
           "people": 1092,
-          "margins": [1.8, 2.4, 3.0]
+          "margins": [1.8, 2.4, 3]
+        }
+      ]
+    },
+    {
+      "notice": "10424",
+      "institute": "OpinionWay",
+      "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10424-pres-presitrack-vague-5-opinionway-10-decembre.pdf",
+      "page": 4,
+      "sha256": "ba04df330e2e380ec422682759fbf315a818bccf59f945bed4b11294ea500d1c",
+      "confidence": 95,
+      "description": "Repères indicatifs publiés pour 600 personnes, 663 inscrits certains d’aller voter et 944 inscrits. Les bases de vote exprimé du PrésiTrack varient de 598 à 614 selon l’hypothèse.",
+      "rows": [
+        {
+          "people": 600,
+          "margins": [2.4, 3.2, 4]
+        },
+        {
+          "people": 663,
+          "margins": [2.3, 3, 3.8]
+        },
+        {
+          "people": 944,
+          "margins": [1.9, 2.6, 3.2]
         }
       ]
     }

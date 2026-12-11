@@ -17,6 +17,9 @@ export const csgPolicySources = {
   attal: {
     measure: 'attal-csg-salaires',
     revision: 2,
+    // Revision 3 adds a second campaign estimate. The model still uses the
+    // November statement on abolishing employees’ CSG.
+    reviewedRevision: 3,
     source: 'attal-restos-modele-social',
     status: 'Déclaration de campagne du 16 novembre 2026',
     treatment: 'simule',

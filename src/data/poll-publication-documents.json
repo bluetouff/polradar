@@ -1102,5 +1102,51 @@
         "localTime": "05:00"
       }
     ]
+  },
+  "ifop-2026-12-07": {
+    "noticeSource": "notice-commission-10423",
+    "checked": "2026-12-11",
+    "documents": [
+      {
+        "kind": "article",
+        "publisher": "Sud Radio",
+        "url": "https://www.sudradio.fr/ifop/exclu-presidentielle-2027-david-lisnard-toujours-plus-haut",
+        "date": "2026-12-10",
+        "localTime": "18:56"
+      },
+      {
+        "kind": "publication-institut",
+        "publisher": "Ifop",
+        "url": "https://www.ifopgroup.com/article/les-intentions-de-vote-a-lelection-presidentielle-6/",
+        "date": "2026-12-10"
+      },
+      {
+        "kind": "rapport",
+        "publisher": "Ifop-Fiducial",
+        "url": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf",
+        "date": "2026-12-10",
+        "page": 8
+      },
+      {
+        "kind": "notice",
+        "publisher": "Commission des sondages",
+        "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10423-pres-iv-ifop-lci-10-decembre.pdf",
+        "date": "2026-12-10",
+        "page": 1
+      }
+    ]
+  },
+  "opinionway-presitrack-2026-12-08": {
+    "noticeSource": "notice-commission-10424",
+    "checked": "2026-12-11",
+    "documents": [
+      {
+        "kind": "notice",
+        "publisher": "Commission des sondages",
+        "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10424-pres-presitrack-vague-5-opinionway-10-decembre.pdf",
+        "date": "2026-12-10",
+        "page": 3
+      }
+    ]
   }
 }
