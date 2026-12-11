@@ -1,5 +1,6 @@
 ---
 import { englishDate } from '../lib/english';
+import { relatedProposalsByBallot } from '../lib/votes-data';
 import {
   englishBallot,
   englishChambers,
@@ -16,6 +17,7 @@ interface Props {
 const { ballot, person, rollCall = ballot.source } = Astro.props;
 const copy = englishBallot(ballot);
 const positions = person ? [person] : ballot.positions;
+const related = relatedProposalsByBallot.get(ballot.id);
 const tally = [
   ['For', ballot.tally.for],
   ['Against', ballot.tally.against],
@@ -47,15 +49,32 @@ const tally = [
       </div>
     ))}
   </dl>
-  <ul class="en-sources" aria-label="Recorded individual votes">
-    {positions.map((position) => (
-      <li>
-        <strong>{position.officialName}</strong> ·{' '}
-        {englishVoteChoices[position.choice]} ·{' '}
-        <span lang="fr">{position.groupAtTime}</span>
-      </li>
-    ))}
-  </ul>
+  {positions.length > 0 && (
+    <ul class="en-sources" aria-label="Recorded individual votes">
+      {positions.map((position) => (
+        <li>
+          <strong>{position.officialName}</strong> ·{' '}
+          {englishVoteChoices[position.choice]} ·{' '}
+          <span lang="fr">{position.groupAtTime}</span>
+        </li>
+      ))}
+    </ul>
+  )}
+  {related && (
+    <ul class="en-sources" aria-label="Campaign proposals on this topic">
+      {related.map(({ version }) => (
+        <li>
+          <a
+            lang="fr"
+            hreflang="fr"
+            href={`/mesures/${version.measureId}/#version-${version.number}`}
+          >
+            {version.snapshot.title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
   {copy.correction && (
     <p class="en-note" lang={copy.language}>
       {copy.correction}

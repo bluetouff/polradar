@@ -11,6 +11,8 @@ sources:
     senat-cmp-plf-2027-9-decembre,
     assemblee-texte-3609-plf-2027,
     assemblee-ordre-du-jour-11-decembre-2026,
+    assemblee-video-seance-plf-2027-11-decembre,
+    lcp-video-49-3-recettes-plf-2027-11-decembre,
     lcp-direct-motions-censure-plfss-2027-11-decembre,
     assemblee-scrutin-10419-censure-plfss-2027,
     assemblee-scrutin-10420-censure-plfss-2027,
@@ -43,7 +45,7 @@ sources:
 themes: [fiscalite, institutions, sante, retraites]
 ---
 
-Le **11 décembre**, l’Assemblée nationale a rejeté les deux motions de censure sur les comptes sociaux de 2026. Sébastien Lecornu a ensuite utilisé de nouveau le 49.3 sur les recettes et l’équilibre de la Sécurité sociale pour 2027. La nouvelle lecture du **budget de l’État**, examinée séparément, est inscrite à l’ordre du jour de la séance de **15 heures**. Le Sénat avait adopté ce projet de loi le 9 décembre par **188 voix contre 123**, avec **32 abstentions**, avant un désaccord entre les deux chambres en commission mixte paritaire. [Déroulement de la séance du matin](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/depot-d-une-motion-de-censure-suite-a-l-engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-la-2eme-partie-et-l-article-liminaire-coordi) · [Ordre du jour de l’Assemblée](https://www.assemblee-nationale.fr/dyn/seance-publique) · [Scrutin n° 251 du Sénat](https://www.senat.fr/scrutin-public/2026/scr2026-251.html) · [Résultat de la commission mixte paritaire](https://www.senat.fr/leg/pjl26-263.html).
+Le **11 décembre**, l’Assemblée nationale a rejeté les deux motions de censure sur les comptes sociaux de 2026. Sébastien Lecornu a ensuite utilisé de nouveau le 49.3 sur les recettes et l’équilibre de la Sécurité sociale pour 2027. Dans l’après-midi, le Premier ministre a engagé la responsabilité du gouvernement sur les recettes du **budget de l’État**, lors de sa nouvelle lecture. Le Sénat avait adopté ce projet de loi le 9 décembre par **188 voix contre 123**, avec **32 abstentions**, avant un désaccord entre les deux chambres en commission mixte paritaire. [Déroulement de la séance du matin](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/depot-d-une-motion-de-censure-suite-a-l-engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-la-2eme-partie-et-l-article-liminaire-coordi) · [Ordre du jour de l’Assemblée](https://www.assemblee-nationale.fr/dyn/seance-publique) · [Scrutin n° 251 du Sénat](https://www.senat.fr/scrutin-public/2026/scr2026-251.html) · [Résultat de la commission mixte paritaire](https://www.senat.fr/leg/pjl26-263.html).
 
 ## Le budget de l’État repart à l’Assemblée
 
@@ -52,6 +54,8 @@ Le projet de loi de finances, ou PLF, prévoit les recettes de l’État et auto
 Bruno Retailleau figure parmi les abstentions sur l’ensemble du texte. Le vote du Sénat a fixé la version transmise à l’Assemblée nationale sous le **n° 3609**. La nouvelle lecture se fait après le désaccord de la commission mixte paritaire. [Vote nominatif de Bruno Retailleau](/votes/#senat-2026-251--retailleau) · [Texte n° 3609 à l’Assemblée](https://www.assemblee-nationale.fr/dyn/17/textes/l17b3609_projet-loi).
 
 Le **8 décembre**, le Sénat a rejeté par **173 voix contre 156** le transfert de **200 millions d’euros** que la commission des finances proposait d’opérer, au sein de la mission Recherche et enseignement supérieur, des formations supérieures et de la recherche universitaire vers la vie étudiante. L’amendement visait à financer une réforme des bourses sur critères sociaux. Le relevé de première délibération inscrit **32,16 milliards d’euros de crédits de paiement** pour l’ensemble de la mission. Ce niveau correspond aux crédits examinés au Sénat à ce stade. [Scrutin n° 249](https://www.senat.fr/scrutin-public/2026/scr2026-249.html) · [Amendement II-31](https://www.senat.fr/amendements/2026-2027/155/Amdt_II-31.html) · [Relevé des crédits](https://extranet.senat.fr/leg/annexes/pjlf2027_credits_senat_partiel.html).
+
+Le **11 décembre**, à la reprise de l’examen du PLF, Sébastien Lecornu a utilisé le 49.3 sur la **première partie du budget de l’État**, consacrée aux recettes. [Replay de la séance de l’Assemblée](https://www.youtube.com/watch?v=-V8-VqP9UW4) · [Extrait de l’annonce sur LCP](https://www.youtube.com/watch?v=DOTMrm4PgDM).
 
 ## Les comptes sociaux de 2026 franchissent la nouvelle lecture
 

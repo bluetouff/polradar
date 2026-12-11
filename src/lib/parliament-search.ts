@@ -3,7 +3,12 @@ import { candidates, themes } from './data';
 import { archiveBallots, archiveMetadata } from './parliamentary-archives';
 import { complementXVII, register } from './parliamentary-register';
 import { senateRegister } from './senate-documents';
-import { legislativeVotes, voteCases } from './votes-data';
+import {
+  ballotThemes,
+  contextualBallotPath,
+  legislativeVotes,
+  voteCases,
+} from './votes-data';
 import { englishBallot } from './english-votes';
 import { senateDocumentTitle } from './senate-document-titles';
 import { englishIndividualAct } from './english-parliament';
@@ -143,7 +148,10 @@ for (const b of legislativeVotes.ballots) {
   )
     throw new Error('Attribution discordante : ' + b.id);
   row.intitule = b.shortTitle;
-  row.themes = references.get(b.id)?.sort();
+  const themes = [
+    ...new Set([...(references.get(b.id) ?? []), ...ballotThemes(b.id)]),
+  ];
+  row.themes = themes.length ? themes.sort() : undefined;
   if (b.documents?.length) {
     row.documents = [
       ...new Map(
@@ -153,6 +161,7 @@ for (const b of legislativeVotes.ballots) {
   }
   const link = voteCases.find((c) => c.links.some((l) => l.ballotId === b.id));
   if (link) row.dossier = '/votes/dossiers/' + link.id + '/#scrutin-' + b.id;
+  else if (b.relatedProposals?.length) row.dossier = contextualBallotPath(b.id);
   if (!linkedID) add(row);
   for (const speech of b.speeches ?? []) {
     const person = speakers[speech.speaker];

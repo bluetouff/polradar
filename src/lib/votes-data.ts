@@ -11,6 +11,35 @@ export const legislativeVotes = legislativeVotesSchema.parse(
   withArchivedEuropeanPositions(rows, ceta),
 );
 export const cetaArchive = ceta;
+export const contextualBallots = legislativeVotes.ballots.filter(
+  (ballot) => ballot.contextOnly && !ballot.positions.length,
+);
+export const relatedProposalsByBallot = new Map(
+  legislativeVotes.ballots.flatMap((ballot) =>
+    ballot.relatedProposals?.length
+      ? [
+          [
+            ballot.id,
+            ballot.relatedProposals.map(({ versionId, context }) => ({
+              version: dataset.versions.find(({ id }) => id === versionId)!,
+              context,
+            })),
+          ] as const,
+        ]
+      : [],
+  ),
+);
+const measuresById = new Map(
+  dataset.measures.map((measure) => [measure.id, measure]),
+);
+export function ballotThemes(ballotId: string) {
+  return (relatedProposalsByBallot.get(ballotId) ?? []).map(
+    ({ version }) => measuresById.get(version.measureId)!.theme,
+  );
+}
+export function contextualBallotPath(id: string) {
+  return `/votes/#scrutin-${id}`;
+}
 export function historicReceipt(id: string, candidate: string) {
   if (id !== ceta.ballotId) return null;
   return ceta.positions.find((p) => p.candidate === candidate) ?? null;

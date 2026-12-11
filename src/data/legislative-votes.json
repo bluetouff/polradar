@@ -1991,6 +1991,298 @@
         }
       ],
       "rectification": null
+    },
+    {
+      "id": "senat-2026-252",
+      "chamber": "senat",
+      "term": "Session ordinaire 2026-2027",
+      "number": 252,
+      "contextOnly": true,
+      "date": "2026-12-09",
+      "dateKind": "seance",
+      "title": "Ensemble de la proposition de loi relative à la charge fiscale de la pension alimentaire",
+      "shortTitle": "Pensions alimentaires : abattement fiscal voté au Sénat",
+      "kind": "ensemble",
+      "decision": "adopte",
+      "context": "En première lecture, le Sénat a voté un abattement allant jusqu’à 2 410 € par enfant et par an sur les pensions alimentaires reçues pour un enfant mineur ou à charge. Le revenu net global du foyer fiscal doit être au plus de 36 000 €. Le texte a été transmis à l’Assemblée pour deuxième lecture le 10 décembre.",
+      "tally": {
+        "voters": 343,
+        "expressed": 343,
+        "for": 343,
+        "against": 0,
+        "abstained": 0,
+        "majority": null,
+        "nonVoters": 5
+      },
+      "source": {
+        "title": "Sénat · scrutin public n° 252 du 9 décembre 2026",
+        "url": "https://www.senat.fr/scrutin-public/2026/scr2026-252.html",
+        "sha256": "138ffdecb5478f89ba5e2080b5d81fb62c489cdab9fe9a57adf6f23cd2bffbd1",
+        "checkedAt": "2026-12-11T18:02:47+01:00",
+        "locator": "Résultat du scrutin et analyse par groupes. Bruno Retailleau figure dans la liste « Pour » du groupe Les Républicains."
+      },
+      "documents": [
+        {
+          "title": "Sénat · texte voté le 9 décembre",
+          "url": "https://www.senat.fr/petite-loi-ameli/2022-2023/31.html"
+        },
+        {
+          "title": "Sénat · dossier législatif",
+          "url": "https://www.senat.fr/dossier-legislatif/ppl22-031.html"
+        }
+      ],
+      "positions": [
+        {
+          "candidate": "retailleau",
+          "officialName": "Bruno Retailleau",
+          "officialId": "retailleau_bruno04033b",
+          "profileUrl": "https://www.senat.fr/senateur/retailleau_bruno04033b.html",
+          "choice": "pour",
+          "groupAtTime": "Les Républicains"
+        }
+      ],
+      "relatedProposals": [
+        {
+          "versionId": "ps-egalite-sortir-pension-alimentaire-revenu-imposable-parents-isoles-v1",
+          "context": "La proposition du PS vise le revenu imposable des familles monoparentales. Le texte voté au Sénat prévoit un abattement plafonné et soumis à un plafond de revenu du foyer."
+        }
+      ],
+      "rectification": null
+    },
+    {
+      "id": "an17-10382",
+      "chamber": "assemblee",
+      "term": "17e législature",
+      "number": 10382,
+      "contextOnly": true,
+      "date": "2026-12-09",
+      "dateKind": "seance",
+      "title": "Ensemble du projet de loi relatif à la protection des enfants, texte de la commission mixte paritaire",
+      "shortTitle": "Protection des enfants : vote sur le compromis parlementaire",
+      "kind": "ensemble",
+      "decision": "adopte",
+      "context": "L’Assemblée a voté sur l’ensemble du texte issu de la commission mixte paritaire. Le scrutin couvre plusieurs dispositions de protection de l’enfance, dont les mesures de placement judiciaire et le suivi des enfants confiés.",
+      "tally": {
+        "voters": 464,
+        "expressed": 326,
+        "for": 321,
+        "against": 5,
+        "abstained": 138,
+        "majority": 164,
+        "nonVoters": null
+      },
+      "source": {
+        "title": "Assemblée nationale · scrutin public n° 10382 du 9 décembre 2026",
+        "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10382",
+        "sha256": "617ad327e01f2534c5c6ca32a334942e0856945f3fb9d6edb239234c3769d861",
+        "checkedAt": "2026-12-11T18:02:47+01:00",
+        "locator": "Synthèse du vote et répartition nominative. Marine Le Pen, Gabriel Attal et Olivier Becht figurent parmi les votes pour."
+      },
+      "documents": [
+        {
+          "title": "Assemblée nationale · dossier législatif",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/dossiers/projet_de_loi_relatif_a_la_protection_des_enfants"
+        }
+      ],
+      "positions": [
+        {
+          "candidate": "lepen",
+          "officialName": "Marine Le Pen",
+          "officialId": "PA720614",
+          "profileUrl": "https://www.assemblee-nationale.fr/dyn/deputes/PA720614",
+          "choice": "pour",
+          "groupAtTime": "Rassemblement National"
+        },
+        {
+          "candidate": "attal",
+          "officialName": "Gabriel Attal",
+          "officialId": "PA722190",
+          "profileUrl": "https://www.assemblee-nationale.fr/dyn/deputes/PA722190",
+          "choice": "pour",
+          "groupAtTime": "Ensemble pour la République"
+        },
+        {
+          "candidate": "becht",
+          "officialName": "Olivier Becht",
+          "officialId": "PA642935",
+          "profileUrl": "https://www.assemblee-nationale.fr/dyn/deputes/PA642935",
+          "choice": "pour",
+          "groupAtTime": "Ensemble pour la République"
+        }
+      ],
+      "relatedProposals": [
+        {
+          "versionId": "melenchon-rendre-a-letat-la-responsabilite-de-la-protection-de-lenfance-v1",
+          "context": "La fiche porte sur le partage des compétences en protection de l’enfance. Le vote couvre l’ensemble du compromis parlementaire."
+        },
+        {
+          "versionId": "roussel-congres-service-public-unifie-protection-enfance-v1",
+          "context": "La fiche porte sur l’organisation du service public de la protection de l’enfance. Le vote couvre l’ensemble du compromis parlementaire."
+        }
+      ],
+      "rectification": "Les mises au point publiées par l’Assemblée expriment des intentions de vote. Les chiffres affichés reprennent le décompte du scrutin."
+    },
+    {
+      "id": "senat-2026-254",
+      "chamber": "senat",
+      "term": "Session ordinaire 2026-2027",
+      "number": 254,
+      "contextOnly": true,
+      "date": "2026-12-10",
+      "dateKind": "seance",
+      "title": "Article premier constituant l’ensemble de la proposition de loi de nationalisation d’ArcelorMittal France, deuxième lecture",
+      "shortTitle": "Nationalisation d’ArcelorMittal France : rejet au Sénat",
+      "kind": "ensemble",
+      "decision": "rejete",
+      "context": "Le Sénat a rejeté en deuxième lecture l’article premier, qui constituait l’ensemble de la proposition de loi. L’Assemblée avait adopté le texte en deuxième lecture le 11 juin 2026, par 106 voix contre 49 et 47 abstentions, au scrutin n° 7380.",
+      "tally": {
+        "voters": 344,
+        "expressed": 344,
+        "for": 114,
+        "against": 230,
+        "abstained": 0,
+        "majority": null,
+        "nonVoters": 4
+      },
+      "source": {
+        "title": "Sénat · scrutin public n° 254 du 10 décembre 2026",
+        "url": "https://www.senat.fr/scrutin-public/2026/scr2026-254.html",
+        "sha256": "1b95a2b3dc6337a6573d1753d643b26280edf582014acf3cbf225355a18d34e4",
+        "checkedAt": "2026-12-11T18:02:47+01:00",
+        "locator": "Résultat du scrutin et analyse par groupes. Bruno Retailleau figure dans la liste « Contre » du groupe Les Républicains."
+      },
+      "documents": [
+        {
+          "title": "Sénat · dossier législatif et navette",
+          "url": "https://www.senat.fr/dossier-legislatif/ppl25-170.html"
+        }
+      ],
+      "positions": [
+        {
+          "candidate": "retailleau",
+          "officialName": "Bruno Retailleau",
+          "officialId": "retailleau_bruno04033b",
+          "profileUrl": "https://www.senat.fr/senateur/retailleau_bruno04033b.html",
+          "choice": "contre",
+          "groupAtTime": "Les Républicains"
+        }
+      ],
+      "relatedProposals": [
+        {
+          "versionId": "roussel-pcf-nationaliser-arcelormittal-france-v1",
+          "context": "La fiche du PCF et le texte soumis au vote concernent la nationalisation d’ArcelorMittal France. Le relevé du Sénat documente le vote de ses membres."
+        },
+        {
+          "versionId": "melenchon-nationaliser-arcelormittal-france-v1",
+          "context": "La proposition documentée de Jean-Luc Mélenchon porte sur la même entreprise. Le relevé du Sénat documente le vote de ses membres."
+        }
+      ],
+      "rectification": "Le Sénat publie une mise au point distincte du relevé. Les chiffres affichés reprennent le décompte du scrutin."
+    },
+    {
+      "id": "senat-2026-260",
+      "chamber": "senat",
+      "term": "Session ordinaire 2026-2027",
+      "number": 260,
+      "contextOnly": true,
+      "date": "2026-12-10",
+      "dateKind": "seance",
+      "title": "Amendements supprimant l’article unique sur les peines planchers pour les infractions commises contre les forces de l’ordre et les pompiers",
+      "shortTitle": "Peines planchers : suppression de l’article unique",
+      "kind": "amendement",
+      "decision": "adopte",
+      "context": "Les sénateurs ont adopté quatre amendements identiques supprimant l’article unique de la proposition. Les voix pour sont donc favorables à la suppression de la disposition.",
+      "tally": {
+        "voters": 344,
+        "expressed": 344,
+        "for": 326,
+        "against": 18,
+        "abstained": 0,
+        "majority": null,
+        "nonVoters": 4
+      },
+      "source": {
+        "title": "Sénat · scrutin public n° 260 du 10 décembre 2026",
+        "url": "https://www.senat.fr/scrutin-public/2026/scr2026-260.html",
+        "sha256": "01f61067d1621869448014db2c4ea6deed07e9ce4323e0676ada98deed7800a5",
+        "checkedAt": "2026-12-11T18:02:47+01:00",
+        "locator": "Résultat du scrutin et analyse par groupes. Bruno Retailleau figure dans la liste « Pour » des amendements de suppression du groupe Les Républicains."
+      },
+      "documents": [
+        {
+          "title": "Sénat · dossier de la proposition de loi",
+          "url": "https://www.senat.fr/dossier-legislatif/ppl26-124.html"
+        }
+      ],
+      "positions": [
+        {
+          "candidate": "retailleau",
+          "officialName": "Bruno Retailleau",
+          "officialId": "retailleau_bruno04033b",
+          "profileUrl": "https://www.senat.fr/senateur/retailleau_bruno04033b.html",
+          "choice": "pour",
+          "groupAtTime": "Les Républicains"
+        }
+      ],
+      "relatedProposals": [
+        {
+          "versionId": "dlf-peines-planchers-missions-publiques-v1",
+          "context": "Cette fiche couvre les agressions contre certains professionnels. Le scrutin portait sur la suppression d’une disposition concernant les forces de l’ordre et les pompiers."
+        }
+      ],
+      "rectification": null
+    },
+    {
+      "id": "an17-10400",
+      "chamber": "assemblee",
+      "term": "17e législature",
+      "number": 10400,
+      "contextOnly": true,
+      "date": "2026-12-10",
+      "dateKind": "seance",
+      "title": "Ensemble de la proposition de loi sur le financement de la rénovation énergétique par les économies d’énergie, première lecture",
+      "shortTitle": "Éco-PTZ : financement par les économies d’énergie",
+      "kind": "ensemble",
+      "decision": "adopte",
+      "context": "L’Assemblée a adopté le texte en première lecture. À la demande de l’emprunteur, certaines mensualités d’éco-PTZ seraient plafonnées à 90 % d’un douzième des économies d’énergie annuelles prévues par un audit indépendant.",
+      "tally": {
+        "voters": 118,
+        "expressed": 64,
+        "for": 64,
+        "against": 0,
+        "abstained": 54,
+        "majority": 33,
+        "nonVoters": null
+      },
+      "source": {
+        "title": "Assemblée nationale · scrutin public n° 10400 du 10 décembre 2026",
+        "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10400",
+        "sha256": "00e3398b7b5ffe9c61059454d31f5d7cc0f0e35b1d9d36d78aeda4e2f3e4ca42",
+        "checkedAt": "2026-12-11T18:02:47+01:00",
+        "locator": "Synthèse du vote et liste nominative par groupe, première séance du 10 décembre 2026."
+      },
+      "documents": [
+        {
+          "title": "Assemblée nationale · texte adopté provisoire, pages 2 et 3",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17t0402_texte-adopte-provisoire.pdf#page=2"
+        },
+        {
+          "title": "Assemblée nationale · dossier législatif",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/dossiers/faciliter_financement_renovation_energetique_economies_energies_17e"
+        }
+      ],
+      "positions": [],
+      "relatedProposals": [
+        {
+          "versionId": "lepen-logement-renovation-ptz-v1",
+          "context": "La fiche de Marine Le Pen propose un prêt à taux zéro à la place de MaPrimeRénov’. Le texte voté aménage le remboursement d’éco-prêts existants."
+        },
+        {
+          "versionId": "melenchon-programme-creer-service-public-renovation-energetique-v1",
+          "context": "La fiche de Jean-Luc Mélenchon porte sur un service public de rénovation. Le texte voté traite des conditions de remboursement de certains prêts."
+        }
+      ],
+      "rectification": null
     }
   ],
   "cases": [

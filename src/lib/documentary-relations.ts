@@ -2,7 +2,11 @@ import { sourceById, versions } from './data';
 import { digitalLawAsOf, digitalLawSections } from './digital-law-data';
 import { voteCasePath } from './legislative-votes.mjs';
 import { budgetAssessments } from './visual-data';
-import { voteCases } from './votes-data';
+import {
+  contextualBallotPath,
+  legislativeVotes,
+  voteCases,
+} from './votes-data';
 import { questions, type QuestionProposalRelation } from './questions';
 import { proposalTracks } from './proposal-data';
 
@@ -191,6 +195,30 @@ function buildRelations() {
     }
   }
 
+  for (const ballot of legislativeVotes.ballots) {
+    for (const { versionId, context } of ballot.relatedProposals ?? []) {
+      add({
+        type: 'rapprochement-scrutin',
+        origin: versionNode(versionId),
+        target: {
+          id: ballot.id,
+          type: 'scrutin',
+          url: contextualBallotPath(ballot.id),
+        },
+        qualification: 'lien-thematique',
+        justification: context,
+        date: { type: 'seance', value: ballot.date },
+        sources: [
+          {
+            id: ballot.id,
+            url: ballot.source.url,
+            passage: ballot.source.locator,
+          },
+        ],
+      });
+    }
+  }
+
   for (const section of digitalLawSections) {
     for (const item of section.cases) {
       const references = new Map(
@@ -315,8 +343,8 @@ const labels = new Map<string, string>([
   ],
   ...questions.map((question) => [question.id, question.title] as const),
   ...versions.map((version) => [version.id, version.snapshot.title] as const),
-  ...voteCases.flatMap((dossier) =>
-    dossier.ballots.map((ballot) => [ballot.id, ballot.title] as const),
+  ...legislativeVotes.ballots.map(
+    (ballot) => [ballot.id, ballot.title] as const,
   ),
   ...digitalLawSections.flatMap((section) =>
     section.cases.map((item) => [item.id, item.label] as const),

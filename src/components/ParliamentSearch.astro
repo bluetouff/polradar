@@ -203,16 +203,19 @@ const total = number.format(searchIndex.actes.length);
               <a
                 class="parl-source"
                 href={
-                  en && reviewedDossiers.has(row.dossier.split('/')[3])
-                    ? row.dossier
-                        .replace('/votes/dossiers/', '/en/votes/')
-                        .replace('#scrutin-', '#roll-call-')
-                    : row.dossier
+                  en && row.dossier.startsWith('/votes/#scrutin-')
+                    ? row.dossier.replace('/votes/#scrutin-', '/en/votes/#')
+                    : en && reviewedDossiers.has(row.dossier.split('/')[3])
+                      ? row.dossier
+                          .replace('/votes/dossiers/', '/en/votes/')
+                          .replace('#scrutin-', '#roll-call-')
+                      : row.dossier
                 }
               >
                 {en
                   ? 'Dossier and vote' +
-                    (reviewedDossiers.has(row.dossier.split('/')[3])
+                    (row.dossier.startsWith('/votes/#scrutin-') ||
+                    reviewedDossiers.has(row.dossier.split('/')[3])
                       ? ''
                       : ' (French)')
                   : 'Dossier et scrutin'}

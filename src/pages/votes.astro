@@ -10,12 +10,15 @@ import {
   cetaArchive,
   voteCases,
   independentVotes,
+  relatedProposalsByBallot,
 } from '../lib/votes-data';
 import { chambers, positionLabel } from '../lib/legislative-votes.mjs';
 import '../styles/votes.css';
 const independentGroups = legislativeVotes.ballots.flatMap((ballot) => {
   const records = independentVotes.filter((v) => v.ballot.id === ballot.id);
-  return records.length ? [{ ballot, records }] : [];
+  return records.length || !ballot.positions.length
+    ? [{ ballot, records, proposals: relatedProposalsByBallot.get(ballot.id) }]
+    : [];
 });
 ---
 
@@ -127,30 +130,71 @@ const independentGroups = legislativeVotes.ballots.flatMap((ballot) => {
       </nav>
     </div>
   </aside>
-  {independentVotes.length > 0 && (
+  {independentGroups.length > 0 && (
     <section class="section-space">
-      <h2>Autres votes nominatifs documentés</h2>
+      <h2>Autres scrutins documentés</h2>
       <p>
-        Ces scrutins ont une source nominative. Le rapprochement avec une mesure
-        reste à établir.
+        Consultez les résultats, les listes nominatives et les propositions de
+        campagne qui éclairent le même sujet.
       </p>
       <div class="roll-cards">
-        {independentGroups.map(({ ballot, records }) => (
-          <article class="panel" id={records[0].id}>
+        {independentGroups.map(({ ballot, records, proposals }) => (
+          <article class="panel" id={records[0]?.id ?? `scrutin-${ballot.id}`}>
             <small>
               {chambers[ballot.chamber]} ·{' '}
               <time datetime={ballot.date}>{formatDate(ballot.date)}</time>
             </small>
-            <h3>{ballot.shortTitle}</h3>
+            <h3 id={records.length ? `scrutin-${ballot.id}` : undefined}>
+              {ballot.shortTitle}
+            </h3>
+            {proposals && (
+              <>
+                <p>
+                  {ballot.decision === 'adopte' ? 'Adopté' : 'Rejeté'} ·{' '}
+                  {ballot.tally.for} pour, {ballot.tally.against} contre,{' '}
+                  {ballot.tally.abstained} abstentions
+                </p>
+                <p>{ballot.context}</p>
+              </>
+            )}
             {records.map(({ id, position, candidate }, i) => (
               <p id={i > 0 ? id : undefined}>
                 {candidate.name} ·{' '}
                 <strong>{positionLabel(position, ballot)}</strong>
               </p>
             ))}
-            <a href={records[0].source.url} rel="noreferrer">
+            <a
+              href={records[0]?.source.url ?? ballot.source.url}
+              rel="noreferrer"
+            >
               Liste nominative officielle ↗
             </a>
+            {proposals && (
+              <>
+                <ul aria-label="Propositions sur ce sujet">
+                  {proposals.map(({ version, context }) => (
+                    <li>
+                      <a
+                        href={`/mesures/${version.measureId}/#version-${version.number}`}
+                      >
+                        {version.snapshot.title}
+                      </a>
+                      <small>{context}</small>
+                    </li>
+                  ))}
+                </ul>
+                <p>
+                  <a href={ballot.documents[0].url}>
+                    {ballot.documents[0].title}
+                  </a>
+                </p>
+                {ballot.rectification && (
+                  <p>
+                    <small>{ballot.rectification}</small>
+                  </p>
+                )}
+              </>
+            )}
             {ballot.id === cetaArchive.ballotId && (
               <p>
                 <a href="/votes/dossiers/philippot-commerce-ceta/#votes-ceta">
@@ -189,5 +233,8 @@ const independentGroups = legislativeVotes.ballots.flatMap((ballot) => {
   }
   .roll-cards h3 {
     margin-block: 0.6rem;
+  }
+  .roll-cards li small {
+    display: block;
   }
 </style>

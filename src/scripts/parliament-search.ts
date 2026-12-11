@@ -70,6 +70,18 @@ const dossierURL = (value: string) => {
   const url = new URL(value, location.origin);
   if (
     url.origin === location.origin &&
+    url.pathname === '/votes/' &&
+    !url.search &&
+    /^#scrutin-(?:an17-\d+|senat-\d{4}-\d+)$/u.test(url.hash)
+  ) {
+    if (en) {
+      url.pathname = '/en/votes/';
+      url.hash = url.hash.replace(/^#scrutin-/u, '#');
+    }
+    return url;
+  }
+  if (
+    url.origin === location.origin &&
     url.pathname.startsWith('/votes/dossiers/')
   ) {
     const id = url.pathname.split('/')[3];
