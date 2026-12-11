@@ -79,6 +79,7 @@ export interface ParliamentaryAct {
   mentions: Mention[];
   themes?: string[];
   intitule?: string;
+  sujetsReponse?: string[][];
   intervenant?: string;
   dossier?: string;
   documents?: { title: string; url: string }[];

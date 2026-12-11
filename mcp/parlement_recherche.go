@@ -13,20 +13,21 @@ import (
 // Reading the immutable search index once avoids opening hundreds of monthly
 // files for each request. Only the first fifteen matching rows are retained.
 type actRow struct {
-	Releve      json.RawMessage `json:"releve,omitempty"`
-	ID          string          `json:"id"`
-	Date        string          `json:"date"`
-	Institution string          `json:"institution"`
-	Nature      string          `json:"nature"`
-	Titre       string          `json:"titre"`
-	TitreEn     string          `json:"titreEn,omitempty"`
-	Source      string          `json:"source"`
-	Mentions    [][3]string     `json:"mentions"`
-	Themes      []string        `json:"themes,omitempty"`
-	Intitule    string          `json:"intitule,omitempty"`
-	Intervenant string          `json:"intervenant,omitempty"`
-	Dossier     string          `json:"dossier,omitempty"`
-	text        string
+	Releve         json.RawMessage `json:"releve,omitempty"`
+	ID             string          `json:"id"`
+	Date           string          `json:"date"`
+	Institution    string          `json:"institution"`
+	Nature         string          `json:"nature"`
+	Titre          string          `json:"titre"`
+	TitreEn        string          `json:"titreEn,omitempty"`
+	Source         string          `json:"source"`
+	Mentions       [][3]string     `json:"mentions"`
+	Themes         []string        `json:"themes,omitempty"`
+	Intitule       string          `json:"intitule,omitempty"`
+	Intervenant    string          `json:"intervenant,omitempty"`
+	Dossier        string          `json:"dossier,omitempty"`
+	AnswerSubjects [][]string      `json:"sujetsReponse,omitempty"`
+	text           string
 }
 type actIndex struct {
 	Version                      int
@@ -67,6 +68,9 @@ func (c *snapshot) actIndex() (*actIndex, error) {
 			if p.Date < b.Date || (p.Date == b.Date && p.ID >= b.ID) {
 				return nil, invalidCorpus
 			}
+		}
+		if len(b.AnswerSubjects) != 0 && (b.Nature != "vote" || !normalizeRollCallSubjects(b.AnswerSubjects)) {
+			return nil, invalidCorpus
 		}
 		ids[b.ID] = true
 		for _, m := range b.Mentions {
