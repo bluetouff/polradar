@@ -70,8 +70,18 @@ func (c *snapshot) answerOpinion(question string) (documentaryAnswer, bool) {
 	if !validNotice || notice != "" && !explicit {
 		return documentaryAnswer{}, false
 	}
-	if !explicit && (!answerHas(text, "etude", "enquete", "sondage", "barometre", "pourcentage", "proportion", "quelle part", "quel part", "combien de personnes") ||
+	hasOpinionCue := answerHas(text, "etude", "enquete", "sondage", "barometre", "pourcentage", "proportion", "quelle part", "quel part", "combien de personnes")
+	if !explicit && ((!hasOpinionCue && !answerHas(text, "combien")) ||
 		answerHas(text, "intentions de vote", "intention de vote", "premier tour", "second tour", "deuxieme tour", "1er tour", "2e tour")) {
+		return documentaryAnswer{}, false
+	}
+	hasInstitute := slices.ContainsFunc(studies, func(study opinionStudy) bool {
+		return namedPollField(text, study.Institute)
+	})
+	// A named institute lets a count request reach the table matcher.
+	// Explicit ballot questions still use the parliamentary route.
+	if !explicit && !hasOpinionCue &&
+		(!hasInstitute || answerIntent(text, nil, answerBallot.FindString(question)) == "scrutin") {
 		return documentaryAnswer{}, false
 	}
 	// Identifiers locate an edition, not the subject of its question.
@@ -94,9 +104,6 @@ func (c *snapshot) answerOpinion(question string) (documentaryAnswer, bool) {
 		}
 	}
 	dates, validDates := pollDateConstraints(question, pollDateUnqualified)
-	hasInstitute := slices.ContainsFunc(studies, func(study opinionStudy) bool {
-		return namedPollField(text, study.Institute)
-	})
 	if !explicit && !hasInstitute && answerHas(text, pollInstituteNames...) {
 		return documentaryAnswer{}, false
 	}

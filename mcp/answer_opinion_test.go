@@ -100,6 +100,94 @@ func TestOpinionStudyNamedParaphrase(t *testing.T) {
 	}
 }
 
+func TestOpinionStudyNamedQuantitativeQuestion(t *testing.T) {
+	c := opinionFixture()
+	question := "Selon CSA du 12 octobre 2026, combien soutiennent une aide publique aux trains de nuit ?"
+	got, empty, err := c.answer(answerArgs{Question: question})
+	if err != nil || empty {
+		t.Fatalf("le tableau d’opinion est introuvable : %v (%+v)", err, got)
+	}
+	result := got.(documentaryAnswer)
+	if result.Intent != "opinion" || result.State != "documente" || len(result.Results) != 1 || len(result.Results[0].Facts) != 2 {
+		t.Fatalf("le tableau d’opinion n’a pas été retrouvé : %+v", result)
+	}
+	fact := result.Results[0].Facts[0]
+	if fact.Value != "54.2" || fact.URLSource != "https://example.org/resultats.pdf#page=7" {
+		t.Fatalf("preuve inattendue : %+v", fact)
+	}
+	for _, query := range []string{
+		"Combien soutiennent une aide publique aux trains de nuit ?",
+		"Selon CSA, combien d’intentions de vote au premier tour ?",
+		"Selon CSA, combien veulent décentraliser la santé ?",
+		"Selon CSA, combien de sénateurs ont voté pour une aide publique aux trains de nuit au scrutin 361 ?",
+	} {
+		if _, handled := c.answerOpinion(query); handled {
+			t.Errorf("routage d’opinion hors périmètre : %q", query)
+		}
+	}
+}
+
+func TestPublishedOpinionBudgetWithoutSurveyCue(t *testing.T) {
+	data := publishedStore(t)
+	c, err := data.load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if c.Meta.Updated < "2026-12-11" {
+		t.Skip("édition antérieure au volet budget PrésiTrack")
+	}
+	h := handler(data, openUsage(t.TempDir(), time.Now()))
+	const sourceURL = "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10424-pres-presitrack-vague-5-opinionway-10-decembre.pdf#page=23"
+	for _, question := range []string{
+		"Dans le PrésiTrack OpinionWay des 8 et 9 décembre 2026, combien préfèrent adopter le projet de budget malgré des mesures désapprouvées ?",
+		"Dans le PrésiTrack OpinionWay du 10 décembre 2026, combien veulent que le projet de budget du gouvernement soit adopté ?",
+		"D’après OpinionWay et son PrésiTrack publié le 10 décembre 2026, combien choisissent de rejeter le projet de budget du gouvernement ?",
+	} {
+		t.Run(question, func(t *testing.T) {
+			out := answerThroughTransports(t, h, question, c.commit)
+			payload, err := json.Marshal(out.Data)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var answer documentaryAnswer
+			if err := json.Unmarshal(payload, &answer); err != nil {
+				t.Fatal(err)
+			}
+			if answer.Intent != "opinion" || answer.State != "documente" || len(answer.Results) != 1 {
+				t.Fatalf("réponse d’opinion attendue, obtenu %+v", answer)
+			}
+			labels := map[string]string{
+				"61": "Adopter malgré des mesures désapprouvées",
+				"37": "Rejeter pour qu’il soit revu, même sans budget adopté",
+				"2":  "Ne se prononce pas",
+			}
+			for _, fact := range answer.Results[0].Facts {
+				if labels[fact.Value] != fact.Label || fact.ValeurCitable != fact.Value+"\u00a0%" ||
+					fact.URLSource != sourceURL || fact.Basis != "Les 944 inscrits interrogés, colonne publiée après redressement." ||
+					fact.Period != "2026-12-08 – 2026-12-09" || fact.SourcePassage != "Page 23" {
+					t.Fatalf("fait inattendu : %+v", fact)
+				}
+				delete(labels, fact.Value)
+			}
+			if len(labels) != 0 {
+				t.Errorf("faits manquants : %v", labels)
+			}
+		})
+	}
+	for _, test := range []struct {
+		question, intent, state string
+	}{
+		{"Dans le PrésiTrack OpinionWay des 8 et 9 décembre 2026, quelles intentions de vote mesure le premier tour ?", "sondage", "documente"},
+		{"Dans le PrésiTrack OpinionWay des 8 et 9 novembre 2026, combien préfèrent adopter le projet de budget malgré des mesures désapprouvées ?", "opinion", "sans-resultat"},
+		{"Selon OpinionWay du 10 décembre 2026, parmi les moins de 18 ans, combien veulent adopter le projet de budget ?", "opinion", "sans-resultat"},
+	} {
+		t.Run(test.question, func(t *testing.T) {
+			out := answerThroughTransports(t, h, test.question, c.commit)
+			expectComparisonFields(t, out.Data, map[string]any{"/intention": test.intent, "/etat": test.state})
+		})
+	}
+}
+
 func TestOpinionStudyTieIndependentOfOrder(t *testing.T) {
 	c := opinionFixture()
 	second := c.pollNotices.studies[0]
