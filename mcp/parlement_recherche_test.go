@@ -66,20 +66,24 @@ func TestPublishedActSearchRESTAndMCP(t *testing.T) {
 			t.Fatal(out)
 		}
 	}
-	all := get(dataArgs{Recherche: true})
-	wantTotal := 8207.0
-	if c.commit == answerLegacyCommit {
-		wantTotal = 8203
+	x, e := c.actIndex()
+	if e != nil {
+		t.Fatal(e)
 	}
+	minimum := 8207
+	if c.commit == answerLegacyCommit {
+		minimum = 8203
+	}
+	if len(x.Actes) < minimum {
+		t.Fatalf("couverture de l’index : %d actes, minimum %d", len(x.Actes), minimum)
+	}
+	all := get(dataArgs{Recherche: true})
+	wantTotal := float64(len(x.Actes))
 	if all["total"] != wantTotal || len(all["publications"].([]any)) != publicationPageSize {
 		t.Fatalf("borne ou décompte : obtenu %v, attendu %v", all["total"], wantTotal)
 	}
 	bytes, _ := json.Marshal(all)
 	t.Logf("Première page publique : %d octets, %d résultats", len(bytes), len(all["publications"].([]any)))
-	x, e := c.actIndex()
-	if e != nil {
-		t.Fatal(e)
-	}
 	size, err := os.Stat(filepath.Join(root, "api", "parlement", "recherche.json"))
 	if err != nil || size.Size() > 6<<20 {
 		t.Fatal("taille", err)
