@@ -4,6 +4,7 @@ import { archiveBallots, archiveMetadata } from './parliamentary-archives';
 import { complementXVII, register } from './parliamentary-register';
 import { senateRegister } from './senate-documents';
 import { legislativeVotes, voteCases } from './votes-data';
+import { englishBallot } from './english-votes';
 import { senateDocumentTitle } from './senate-document-titles';
 import { englishIndividualAct } from './english-parliament';
 import { foldAct, officialParliamentURL } from './parliament-search-types';
@@ -112,6 +113,7 @@ for (const b of legislativeVotes.ballots) {
     'https://www.assemblee-nationale.fr/dyn/',
   );
   const linkedID = attached.get(b.id) ?? primarySources.get(source);
+  const editorial = linkedID ? undefined : englishBallot(b);
   const row = linkedID
     ? rows.get(linkedID)!
     : {
@@ -120,6 +122,9 @@ for (const b of legislativeVotes.ballots) {
         institution: b.chamber,
         nature: 'vote',
         titre: b.title,
+        titreEn:
+          englishIndividualAct(b.title) ??
+          (editorial?.language === 'en' ? editorial.title : undefined),
         source: b.source.url,
         mentions: b.positions.map(
           (p) => [p.candidate, p.choice, 'vote'] as Mention,
