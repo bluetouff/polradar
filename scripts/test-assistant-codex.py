@@ -468,12 +468,25 @@ def describe_call(case, call, order=None):
     return report
 
 
+def answer_probe_rpc(arguments, *, endpoint):
+    params = {"name": ANSWER_TOOL, "arguments": arguments}
+    try:
+        return rpc_in_edition("tools/call", params, endpoint=endpoint), {}
+    except PROTOCOL["ProbeFailure"] as error:
+        if error.status not in (429, 503) or error.retry_after is None or error.retry_after > 60:
+            raise
+        delay = max(1, error.retry_after)
+        time.sleep(delay)
+        result = rpc_in_edition("tools/call", params, endpoint=endpoint)
+        return result, {"reprise_http": error.status, "attente_s": delay}
+
+
 def direct_probe(case, endpoint, revisions, trace_directory=None):
     start = time.monotonic()
     try:
-        result = rpc_in_edition("tools/call", {"name": ANSWER_TOOL, "arguments": {
+        result, retry = answer_probe_rpc({
             "question": case["question"], "format": "court", "expectedRevision": revisions[0],
-        }}, endpoint=endpoint)
+        }, endpoint=endpoint)
         envelope = result["structuredContent"]
         if (envelope["revisionDuSite"], envelope["revisionDuService"]) != revisions:
             return {"appel": "edition_changee"}
@@ -481,9 +494,12 @@ def direct_probe(case, endpoint, revisions, trace_directory=None):
         if trace_directory is not None:
             with (trace_directory / (case["id"] + ".json")).open("x", encoding="utf-8") as output:
                 json.dump({"cas": case["id"], "duree_s": elapsed, "reponse": envelope}, output, ensure_ascii=False)
-        return {**describe_call(case, {"tool": ANSWER_TOOL, "envelope": envelope}), "duree_s": elapsed}
+        return {**describe_call(case, {"tool": ANSWER_TOOL, "envelope": envelope}), "duree_s": elapsed, **retry}
     except EditionChanged:
         return {"appel": "edition_changee"}
+    except PROTOCOL["ProbeFailure"] as error:
+        return {"appel": "sonde_indisponible", "motif": error.cause, "statut_http": error.status,
+                "retry_after_s": error.retry_after}
     except (OSError, ValueError, KeyError, TypeError):
         return {"appel": "sonde_indisponible"}
 

@@ -84,6 +84,37 @@ class AssistantBenchmark(unittest.TestCase):
             self.assertEqual(BENCH["direct_probe"](case, BENCH["PUBLIC"], REVISIONS),
                              {"appel": "sonde_indisponible"})
 
+    def test_answer_probe_retries_once_after_the_advertised_delay(self):
+        request = BENCH["answer_probe_rpc"]
+        failure = BENCH["PROTOCOL"]["ProbeFailure"]
+        arguments = {"question": "Question de test", "expectedRevision": REVISIONS[0]}
+        reply = {"structuredContent": {}}
+        for status, delay in [(429, 60), (503, 2)]:
+            with self.subTest(status=status):
+                rpc = Mock(side_effect=[failure("http", status, delay), reply])
+                sleep = Mock()
+                with patch.dict(request.__globals__, {"rpc_in_edition": rpc, "time": Mock(sleep=sleep)}):
+                    self.assertEqual(request(arguments, endpoint=BENCH["PUBLIC"]),
+                                     (reply, {"reprise_http": status, "attente_s": delay}))
+                sleep.assert_called_once_with(delay)
+                self.assertEqual(len(rpc.call_args_list), 2)
+                self.assertEqual(rpc.call_args_list[0], rpc.call_args_list[1])
+
+    def test_answer_probe_records_refusals_and_bounds_retries(self):
+        request = BENCH["answer_probe_rpc"]
+        failure = BENCH["PROTOCOL"]["ProbeFailure"]
+        probe = BENCH["direct_probe"]
+        for status, delay, attempts in [(429, 60, 2), (429, 61, 1), (503, None, 1), (403, 2, 1)]:
+            with self.subTest(status=status, delay=delay):
+                rpc = Mock(side_effect=failure("http", status, delay))
+                sleep = Mock()
+                with patch.dict(request.__globals__, {"rpc_in_edition": rpc, "time": Mock(sleep=sleep, monotonic=lambda: 0)}):
+                    report = probe(CASES["vote-cyber"], BENCH["PUBLIC"], REVISIONS)
+                self.assertEqual(rpc.call_count, attempts)
+                self.assertEqual(sleep.call_count, attempts - 1)
+                self.assertEqual(report, {"appel": "sonde_indisponible", "motif": "http",
+                                          "statut_http": status, "retry_after_s": delay})
+
     def test_version_refusal_in_model_trace_cancels_the_turn_without_an_envelope(self):
         read = BENCH["read_turn"]
         trace = {"type": "item.completed", "item": {
