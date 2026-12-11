@@ -1,5 +1,5 @@
 ---
-from: 5c1cb962a08c0764a32be66010d99a80c262bee570f4d8e003c45c1eed6beea3
+from: 08dd2a8aa101a8c8e4d8ce2b583f49943e91c54e3207b8b3a372709a566af958
 title: 'How elected officials’ signatures get a candidate onto the French ballot'
 description: 'What 4,489 mayors told AMF and Cevipof, how the 500-signature rule works and when validated signatures are published.'
 ---
@@ -28,3 +28,5 @@ The Constitutional Council compiles the official list. Each candidacy requires a
 A tally given by a campaign may include contacts or pledges it has received. For signatures that have been validated, consult the Constitutional Council’s register. During the collection period the law requires it to publish the names and offices of officials whose signatures it has approved at least twice a week. The 2022 lists show how each validated signature is assigned to a candidate. [Act of 6 November 1962, Article 3](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000684037/) · [Constitutional Council’s 2022 registers](https://presidentielle2022.conseil-constitutionnel.fr/les-parrainages.html)
 
 [Follow candidacies on Polradar](/en/candidates/) · [Read the survey brief](/en/briefs/parrainages-enquete-amf-cevipof/) · [Election calendar and deadlines](/en/election-calendar/)
+
+Under the decree of 9 December 2026, eligible elected officials can also submit a copy of their signed form online from **1 January 2027**, using certified electronic identification. They can still send the form by post. [The procedure and its source](/en/briefs/parrainages-presidentielle-transmission-en-ligne/).

@@ -3,12 +3,13 @@ title: 'Parrainages présidentiels, du choix des maires à la liste officielle'
 description: 'Les réponses de 4 489 maires à l’enquête AMF-Cevipof, les règles des 500 signatures et la publication des parrainages validés.'
 category: Comprendre
 published: '2026-11-25'
-updated: '2026-11-25'
+updated: '2026-12-11'
 sources:
   [
     amf-cevipof-maires-novembre-2026,
     legifrance-election-presidentielle-presentations,
     cc,
+    jorf-decret-2026-1137,
   ]
 themes: [institutions]
 ---
@@ -37,3 +38,5 @@ Le Conseil constitutionnel établit la liste des candidats à partir d’au moin
 Un chiffre de campagne peut refléter les contacts ou les promesses recensés par une équipe. Pour attester une signature, le document à consulter est le relevé du Conseil constitutionnel. La loi prévoit qu’il rende publics, au moins deux fois par semaine pendant la période de recueil, le nom et la qualité des signataires dont il a validé la présentation. Les listes publiées lors du scrutin de 2022 montrent comment chaque présentation validée est rattachée à une candidature. [Loi du 6 novembre 1962, article 3](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000684037/) · [Conseil constitutionnel, relevés de 2022](https://presidentielle2022.conseil-constitutionnel.fr/les-parrainages.html)
 
 [Suivre les candidatures sur Polradar](/candidats/) · [Lire la brève sur l’enquête AMF-Cevipof](/breves/parrainages-enquete-amf-cevipof/)
+
+Depuis le décret du 9 décembre 2026, une seconde voie est prévue à partir du **1er janvier 2027**. Un élu habilité pourra transmettre une copie de son formulaire rempli et signé au Conseil constitutionnel via son téléservice, après identification électronique certifiée. L’envoi postal reste possible. [Le détail de la procédure et sa source](/breves/parrainages-presidentielle-transmission-en-ligne/).

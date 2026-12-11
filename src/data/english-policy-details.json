@@ -5712,5 +5712,36 @@
         "unit": "cents per litre"
       }
     }
+  },
+  "asselineau-supprimer-ceser": {
+    "from": "3aceddd2492b04cb68968218f6339b95e68f6ac67ac9e88d8ead3731389411ec",
+    "edition": "UPR live Q&A No. 138, 9 December 2026",
+    "locators": [
+      "First question, from 17 min 12 sec. In the answer, look for the discussion of local authorities and public spending after the passage on debt servicing.",
+      "General Code of Local Authorities, article L. 4134-1. Current advisory status and responsibilities."
+    ]
+  },
+  "glucksmann-viser-12-pourcent-poids-industrie": {
+    "from": "8e3c0f012683b228ffa82055f138abd79ed0ff73bda9dfdc9979ac4c8b69896f",
+    "edition": "La parole est à vous, France 3, 8 December 2026",
+    "locators": [
+      "2 min 44 sec to 6 min 03 sec in the Socialist Party replay. Reindustrialisation measures and the target for the end of the term."
+    ],
+    "timing": "By the end of the presidential term if elected.",
+    "metrics": {
+      "objectif-poids-industrie": {
+        "label": "Announced target",
+        "unit": "%",
+        "condition": "By the end of the presidential term. The interview does not define the indicator."
+      }
+    }
+  },
+  "glucksmann-taxer-petits-colis-chinois": {
+    "from": "b412320c39f269f0dcb74649e204c707b50924ea855919c31020f79349743cac",
+    "edition": "La parole est à vous, France 3, 8 December 2026",
+    "locators": [
+      "34 min 21 sec to 36 min 21 sec in the Socialist Party replay. Early in the answer, he discusses customs and small parcels.",
+      "Sections on customs duty and EU handling fees on small parcels. Current European charges."
+    ]
   }
 }

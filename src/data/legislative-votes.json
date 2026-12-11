@@ -1889,6 +1889,108 @@
         }
       ],
       "rectification": null
+    },
+    {
+      "id": "an17-10419",
+      "chamber": "assemblee",
+      "term": "17e législature",
+      "number": 10419,
+      "contextOnly": true,
+      "date": "2026-12-11",
+      "dateKind": "seance",
+      "title": "Motion de censure déposée par Mathilde Panot, Cyrielle Chatelain, Stéphane Peu et 115 députés après le 49.3 sur l’article liminaire et la première partie du PLFSS 2027",
+      "shortTitle": "Motion de censure Panot, Chatelain et Peu sur les comptes sociaux de 2026",
+      "kind": "motion-censure",
+      "decision": "rejete",
+      "context": "Motion de censure déposée le 8 décembre à 16 h 45 après le recours au 49.3 sur l’article liminaire et la première partie du PLFSS 2027, qui rectifie les comptes sociaux de 2026. Seules les voix favorables sont recensées.",
+      "tally": {
+        "voters": 125,
+        "expressed": 125,
+        "for": 125,
+        "against": null,
+        "abstained": null,
+        "majority": 288,
+        "nonVoters": null
+      },
+      "source": {
+        "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10419",
+        "title": "Assemblée nationale · scrutin public n° 10419 du 11 décembre 2026",
+        "sha256": "953528f43adaefe9fd6532aa1a654111d26741561610dae95567ab92ed08487c",
+        "checkedAt": "2026-12-11T14:41:43+01:00",
+        "locator": "Synthèse du vote et répartition nominative, rubrique « Pour » du groupe Écologiste et Social."
+      },
+      "documents": [
+        {
+          "title": "Assemblée nationale · texte de la motion",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17b3488-n25_motion-censure"
+        },
+        {
+          "title": "Assemblée nationale · résultat des deux motions et suites du PLFSS",
+          "url": "https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/depot-d-une-motion-de-censure-suite-a-l-engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-la-2eme-partie-et-l-article-liminaire-coordi"
+        }
+      ],
+      "positions": [
+        {
+          "candidate": "ruffin",
+          "officialName": "François Ruffin",
+          "officialId": "PA722142",
+          "profileUrl": "https://www.assemblee-nationale.fr/dyn/deputes/PA722142",
+          "choice": "pour",
+          "groupAtTime": "Écologiste et Social"
+        }
+      ],
+      "rectification": null
+    },
+    {
+      "id": "an17-10420",
+      "chamber": "assemblee",
+      "term": "17e législature",
+      "number": 10420,
+      "contextOnly": true,
+      "date": "2026-12-11",
+      "dateKind": "seance",
+      "title": "Motion de censure déposée par Boris Vallaud et 59 députés après le 49.3 sur l’article liminaire et la première partie du PLFSS 2027",
+      "shortTitle": "Motion de censure Vallaud sur les comptes sociaux de 2026",
+      "kind": "motion-censure",
+      "decision": "rejete",
+      "context": "Motion de censure déposée le 8 décembre à 19 h 45 après le recours au 49.3 sur l’article liminaire et la première partie du PLFSS 2027, qui rectifie les comptes sociaux de 2026. Seules les voix favorables sont recensées.",
+      "tally": {
+        "voters": 172,
+        "expressed": 172,
+        "for": 172,
+        "against": null,
+        "abstained": null,
+        "majority": 288,
+        "nonVoters": null
+      },
+      "source": {
+        "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10420",
+        "title": "Assemblée nationale · scrutin public n° 10420 du 11 décembre 2026",
+        "sha256": "e9f927785dbb4d384f467b9aa76f4379c881858d02b92d88dd2afdded19d0743",
+        "checkedAt": "2026-12-11T14:41:43+01:00",
+        "locator": "Synthèse du vote et répartition nominative, rubrique « Pour » du groupe Écologiste et Social."
+      },
+      "documents": [
+        {
+          "title": "Assemblée nationale · texte de la motion",
+          "url": "https://www.assemblee-nationale.fr/dyn/opendata/MIONANR5L17B3488-N26.html"
+        },
+        {
+          "title": "Assemblée nationale · résultat des deux motions et suites du PLFSS",
+          "url": "https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/depot-d-une-motion-de-censure-suite-a-l-engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-la-2eme-partie-et-l-article-liminaire-coordi"
+        }
+      ],
+      "positions": [
+        {
+          "candidate": "ruffin",
+          "officialName": "François Ruffin",
+          "officialId": "PA722142",
+          "profileUrl": "https://www.assemblee-nationale.fr/dyn/deputes/PA722142",
+          "choice": "pour",
+          "groupAtTime": "Écologiste et Social"
+        }
+      ],
+      "rectification": null
     }
   ],
   "cases": [

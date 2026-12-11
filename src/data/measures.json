@@ -286214,5 +286214,92 @@
     "scope": "orientation",
     "edition": "Communiqué de Fabien Roussel du 10 décembre 2026",
     "checked": "2026-12-11"
+  },
+  {
+    "revision": 1,
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "scope": "campagne",
+    "checked": "2026-12-11",
+    "id": "asselineau-supprimer-ceser",
+    "parentId": "asselineau-institutions-discours-2026",
+    "candidate": "asselineau",
+    "theme": "institutions",
+    "title": "Supprimer les conseils économiques, sociaux et environnementaux régionaux",
+    "description": "François Asselineau propose de supprimer les CESER, assemblées consultatives des régions. Il cite cette suppression parmi les réformes territoriales qu’il juge propres à réduire les dépenses publiques. Il ne chiffre pas les économies propres aux CESER dans ce passage.",
+    "edition": "Direct n° 138 de l’UPR, 9 décembre 2026",
+    "sourceRefs": [
+      {
+        "sourceId": "asselineau-upr-direct-138-20261209-1032s",
+        "locator": "Question n° 1 du direct, à partir de 17 min 12 s. Dans la réponse, passer au développement sur les collectivités et les dépenses publiques, après le passage sur la charge de la dette."
+      },
+      {
+        "sourceId": "cgct-article-l4134-1-ceser",
+        "locator": "Article L. 4134-1 du code général des collectivités territoriales. Statut consultatif et missions actuelles."
+      }
+    ]
+  },
+  {
+    "revision": 1,
+    "beneficiaries": null,
+    "timing": "À la fin du quinquennat, dans l’hypothèse où il serait élu.",
+    "financing": null,
+    "metrics": [
+      {
+        "key": "objectif-poids-industrie",
+        "label": "Objectif annoncé",
+        "value": 12,
+        "unit": "%",
+        "condition": "À la fin du quinquennat. La définition de l’indicateur n’est pas donnée dans l’entretien.",
+        "sourceId": "glucksmann-france3-cambrai-20261208-164s"
+      }
+    ],
+    "amounts": [],
+    "scope": "campagne",
+    "checked": "2026-12-11",
+    "id": "glucksmann-viser-12-pourcent-poids-industrie",
+    "parentId": "glucksmann-travail",
+    "candidate": "glucksmann",
+    "theme": "travail",
+    "title": "Viser 12 % pour le poids de l’industrie à la fin du quinquennat",
+    "description": "Sur France 3 à Cambrai, Raphaël Glucksmann donne un objectif de 12 % pour le poids de l’industrie en France en fin de quinquennat, à partir de 10 % selon lui. Il évoque la commande européenne et les secteurs stratégiques parmi ses leviers. Il ne définit pas la série statistique ni le périmètre de l’indicateur dans cette réponse.",
+    "edition": "La parole est à vous, France 3, 8 décembre 2026",
+    "sourceRefs": [
+      {
+        "sourceId": "glucksmann-france3-cambrai-20261208-164s",
+        "locator": "2 min 44 s à 6 min 03 s du replay du Parti socialiste. Réponse sur les outils de réindustrialisation et l’objectif de fin de quinquennat.",
+        "fields": ["timing"]
+      }
+    ]
+  },
+  {
+    "revision": 1,
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "scope": "campagne",
+    "checked": "2026-12-11",
+    "id": "glucksmann-taxer-petits-colis-chinois",
+    "parentId": "glucksmann-campagne-2027-europe",
+    "candidate": "glucksmann",
+    "theme": "europe",
+    "title": "Taxer les petits colis en provenance de Chine à l’entrée du marché",
+    "description": "Interrogé sur la concurrence des plateformes de commerce en ligne pour les commerces indépendants, Raphaël Glucksmann défend une taxation à l’entrée du marché des petits colis en provenance de Chine. Il ne fixe ni montant ni seuil et ne précise pas comment sa proposition s’articulerait avec les prélèvements européens déjà en vigueur.",
+    "edition": "La parole est à vous, France 3, 8 décembre 2026",
+    "sourceRefs": [
+      {
+        "sourceId": "glucksmann-france3-cambrai-20261208-2061s",
+        "locator": "34 min 21 s à 36 min 21 s du replay du Parti socialiste, au début de la réponse sur la douane et les petits colis."
+      },
+      {
+        "sourceId": "conseil-ue-petits-colis-droits-frais-2026",
+        "locator": "Sections Droits de douane sur les petits colis et Nouveaux frais de traitement de l’UE. Prélèvements européens en vigueur."
+      }
+    ]
   }
 ]

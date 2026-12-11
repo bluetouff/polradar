@@ -2161,18 +2161,19 @@
   {
     "id": "assemblee-plfss-2027-motions-censure-11-decembre",
     "date": "2026-12-11",
-    "title": "L’Assemblée inscrit à 9 heures l’examen des deux motions de censure sur les comptes sociaux de 2026",
-    "description": "Les deux motions sont inscrites au premier créneau du 11 décembre. Le 49.3 du 8 décembre porte sur l’article liminaire et la première partie du PLFSS 2027, qui rectifie les comptes sociaux de 2026. LCP retransmet la séance.",
-    "kind": "announced",
+    "title": "L’Assemblée rejette les deux motions de censure sur les comptes sociaux de 2026",
+    "description": "La motion de Mathilde Panot, Cyrielle Chatelain et Stéphane Peu recueille 125 voix. Celle de Boris Vallaud en recueille 172. Les deux restent sous le seuil de 288 voix. L’article liminaire et la première partie du PLFSS 2027 sont considérés comme adoptés à ce stade.",
+    "kind": "past",
     "category": "calendrier",
     "dateKind": "evenement",
-    "candidates": [],
+    "candidates": ["ruffin"],
     "sources": [
-      "assemblee-ordre-du-jour-11-decembre-2026",
-      "lcp-direct-motions-censure-plfss-2027-11-decembre",
-      "assemblee-engagement-responsabilite-plfss-2027-premiere-partie",
-      "assemblee-motion-25-plfss-2027",
-      "assemblee-motion-26-plfss-2027"
+      "assemblee-scrutin-10419-censure-plfss-2027",
+      "assemblee-scrutin-10420-censure-plfss-2027",
+      "assemblee-depot-motion-apres-49-3-plfss-2027-deuxieme-partie",
+      "assemblee-video-seance-plfss-2027-11-decembre",
+      "lcp-seuil-censure-11-decembre-2026",
+      "legifrance-constitution-49"
     ]
   },
   {
@@ -2364,6 +2365,84 @@
       "senat-eau-outremer-scrutin-259",
       "senat-eau-outremer-resolution-20261210",
       "constitution-article-34-1-resolutions"
+    ]
+  },
+  {
+    "id": "assemblee-plfss-2027-49-3-recettes-11-decembre",
+    "date": "2026-12-11",
+    "title": "Le gouvernement engage sa responsabilité sur les recettes de la Sécurité sociale pour 2027",
+    "description": "Par un deuxième recours au 49.3 sur le PLFSS 2027, le gouvernement vise la deuxième partie, consacrée aux recettes et à l’équilibre de 2027, et l’article liminaire pour coordination. Une motion est déposée le même jour par Cyrielle Chatelain, Mathilde Panot, Stéphane Peu et 115 autres députés.",
+    "kind": "past",
+    "category": "calendrier",
+    "dateKind": "evenement",
+    "candidates": [],
+    "sources": [
+      "assemblee-depot-motion-apres-49-3-plfss-2027-deuxieme-partie",
+      "assemblee-engagement-responsabilite-plfss-2027-deuxieme-partie",
+      "assemblee-texte-49-3-deuxieme-partie-plfss-2027",
+      "assemblee-motion-27-plfss-2027",
+      "assemblee-video-49-3-recettes-plfss-2027-11-decembre"
+    ]
+  },
+  {
+    "id": "parrainages-presidentielle-transmission-en-ligne",
+    "date": "2026-12-10",
+    "title": "Les élus pourront transmettre un parrainage présidentiel en ligne",
+    "description": "À partir du 1er janvier 2027, les élus habilités peuvent envoyer au Conseil constitutionnel une copie du formulaire signé par téléservice, après identification électronique certifiée. La voie postale reste possible.",
+    "kind": "past",
+    "category": "calendrier",
+    "dateKind": "publication",
+    "candidates": [],
+    "sources": [
+      "jorf-decret-2026-1137",
+      "elysee-decret-election-20261209",
+      "legifrance-election-presidentielle-presentations"
+    ],
+    "publicationBrief": "2026-12-11"
+  },
+  {
+    "id": "cluster17-popularite-barometre-10-decembre-2026",
+    "date": "2026-12-10",
+    "title": "Cluster17 publie son baromètre des personnalités et deux tests à gauche",
+    "description": "L’enquête pour Le Point mesure la popularité de 37 personnalités et pose des questions distinctes sur François Hollande et Raphaël Glucksmann. Elle a été réalisée auprès de 1 884 adultes du 30 novembre au 2 décembre. Les scores de popularité additionnent soutien et appréciation.",
+    "kind": "past",
+    "category": "sondage",
+    "dateKind": "publication",
+    "candidates": ["glucksmann"],
+    "sources": [
+      "notice-commission-10426",
+      "cluster17-lepoint-popularite-2026-12-10"
+    ]
+  },
+  {
+    "id": "asselineau-upr-direct-138-20261209",
+    "date": "2026-12-09",
+    "title": "François Asselineau propose de supprimer les CESER",
+    "description": "Dans le direct de l’UPR, il ajoute la suppression des assemblées consultatives des régions à ses propositions sur les dépenses publiques et réitère sa volonté de supprimer les régions et de diviser par deux le nombre de conseillers départementaux.",
+    "kind": "past",
+    "category": "programme",
+    "dateKind": "evenement",
+    "candidates": ["asselineau"],
+    "sources": [
+      "asselineau-upr-direct-138-20261209",
+      "asselineau-upr-direct-138-20261209-1032s",
+      "cgct-article-l4134-1-ceser"
+    ]
+  },
+  {
+    "id": "glucksmann-france3-cambrai-20261208",
+    "date": "2026-12-08",
+    "title": "À Cambrai, Raphaël Glucksmann répond sur l’industrie et les petits colis",
+    "description": "Sur France 3, le candidat annonce un objectif de 12 % pour le poids de l’industrie en fin de quinquennat sans définir l’indicateur. Il défend une taxation des petits colis en provenance de Chine, sans en préciser le montant. Le Parti socialiste publie le replay le 9 décembre.",
+    "kind": "past",
+    "category": "programme",
+    "dateKind": "evenement",
+    "candidates": ["glucksmann"],
+    "sources": [
+      "glucksmann-france3-cambrai-20261208",
+      "france3-grille-cambrai-20261208",
+      "glucksmann-france3-cambrai-20261208-164s",
+      "glucksmann-france3-cambrai-20261208-2061s"
     ]
   }
 ]

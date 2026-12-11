@@ -1,5 +1,337 @@
 [
   {
+    "downloadId": "2457",
+    "number": "10426",
+    "category": "opinion",
+    "title": "Popularité des personnalités et potentiel de rassemblement à gauche",
+    "institute": "Cluster17",
+    "commissioner": "Le Point",
+    "fieldworkStart": "2026-11-30",
+    "fieldworkEnd": "2026-12-02",
+    "population": "1 884 adultes représentatifs de la population française.",
+    "method": "Questionnaire en ligne, échantillon par quotas, redressements sociodémographique et politique. La marge indicative publiée va de ±1,0 à ±2,3 points pour l’échantillon total (95 %).",
+    "methodPage": 2,
+    "pdfUrl": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10426-pres-barometre-des-personnalites-politiques-cluster17-le-point-8-decembre.pdf",
+    "scope": "Le baromètre distingue la popularité de 37 personnalités, les qualités perçues, le vote envisageable et la capacité perçue à rassembler pour François Hollande et Raphaël Glucksmann.",
+    "publication": {
+      "label": "Publication et résultats Cluster17",
+      "url": "https://cluster17.com/barometre-des-personnalites-le-point-cluster17-decembre-2026-david-lisnard-sur-le-podium-leger-rebond-pour-lexecutif/",
+      "date": "2026-12-10",
+      "pdfUrl": "https://cluster17.com/wp-content/uploads/2026/12/Barometre_des_personnalites_politiques_Decembre_2026_Cluster17.pdf"
+    },
+    "tables": [
+      {
+        "title": "Popularité de 37 personnalités, soutien et appréciation cumulés",
+        "page": 21,
+        "questionPage": 5,
+        "question": "Pour chaque personnalité, quelle part des répondants dit la soutenir ou l’apprécier ?",
+        "base": "Ensemble national, sur les réponses valides à cette question. Échantillon total de 1 884 adultes. Résultats redressés publiés.",
+        "note": "Chaque personnalité est évaluée séparément. La popularité additionne le soutien et l’appréciation. La marge publiée sur l’échantillon total va de ±1,0 à ±2,3 points pour les pourcentages de référence.",
+        "results": [
+          {
+            "label": "Marine Le Pen",
+            "percentage": 35
+          },
+          {
+            "label": "Jordan Bardella",
+            "percentage": 32
+          },
+          {
+            "label": "David Lisnard",
+            "percentage": 28
+          },
+          {
+            "label": "Jean-Luc Mélenchon",
+            "percentage": 27
+          },
+          {
+            "label": "Sarah Knafo",
+            "percentage": 26
+          },
+          {
+            "label": "Dominique de Villepin",
+            "percentage": 26
+          },
+          {
+            "label": "Marion Maréchal",
+            "percentage": 25
+          },
+          {
+            "label": "Sébastien Lecornu",
+            "percentage": 25
+          },
+          {
+            "label": "Jean-Philippe Tanguy",
+            "percentage": 24
+          },
+          {
+            "label": "François-Xavier Bellamy",
+            "percentage": 24
+          },
+          {
+            "label": "Bruno Retailleau",
+            "percentage": 24
+          },
+          {
+            "label": "Éric Ciotti",
+            "percentage": 23
+          },
+          {
+            "label": "Raphaël Glucksmann",
+            "percentage": 22
+          },
+          {
+            "label": "François Ruffin",
+            "percentage": 22
+          },
+          {
+            "label": "Manuel Bompard",
+            "percentage": 21
+          },
+          {
+            "label": "Édouard Philippe",
+            "percentage": 20
+          },
+          {
+            "label": "Bernard Cazeneuve",
+            "percentage": 20
+          },
+          {
+            "label": "Michel Barnier",
+            "percentage": 20
+          },
+          {
+            "label": "Gérald Darmanin",
+            "percentage": 20
+          },
+          {
+            "label": "Éric Zemmour",
+            "percentage": 18
+          },
+          {
+            "label": "Valérie Pécresse",
+            "percentage": 18
+          },
+          {
+            "label": "Fabien Roussel",
+            "percentage": 18
+          },
+          {
+            "label": "Sandrine Rousseau",
+            "percentage": 17
+          },
+          {
+            "label": "Clémentine Autain",
+            "percentage": 17
+          },
+          {
+            "label": "Marine Tondelier",
+            "percentage": 17
+          },
+          {
+            "label": "Xavier Bertrand",
+            "percentage": 17
+          },
+          {
+            "label": "Gabriel Attal",
+            "percentage": 16
+          },
+          {
+            "label": "Yaël Braun-Pivet",
+            "percentage": 16
+          },
+          {
+            "label": "Yannick Jadot",
+            "percentage": 15
+          },
+          {
+            "label": "François Hollande",
+            "percentage": 15
+          },
+          {
+            "label": "Rachida Dati",
+            "percentage": 15
+          },
+          {
+            "label": "Emmanuel Macron",
+            "percentage": 14
+          },
+          {
+            "label": "Carole Delga",
+            "percentage": 14
+          },
+          {
+            "label": "François Bayrou",
+            "percentage": 13
+          },
+          {
+            "label": "Olivier Faure",
+            "percentage": 12
+          },
+          {
+            "label": "Christian Estrosi",
+            "percentage": 10
+          },
+          {
+            "label": "Laurent Wauquiez",
+            "percentage": 10
+          }
+        ],
+        "resultPage": 15
+      },
+      {
+        "title": "Qualités perçues pour présider la République · Raphaël Glucksmann",
+        "page": 32,
+        "questionPage": 13,
+        "question": "Les répondants jugent-ils que Raphaël Glucksmann a les qualités nécessaires pour présider la République ?",
+        "base": "Ensemble national, sur les réponses valides à cette question. Échantillon total de 1 884 adultes. Résultats redressés publiés.",
+        "note": "Les totaux publiés sont de 21 % de oui et 77 % de non.",
+        "results": [
+          {
+            "label": "Oui, tout à fait",
+            "percentage": 6
+          },
+          {
+            "label": "Oui, plutôt",
+            "percentage": 15
+          },
+          {
+            "label": "Non, plutôt pas",
+            "percentage": 22
+          },
+          {
+            "label": "Non, pas du tout",
+            "percentage": 55
+          },
+          {
+            "label": "Sans opinion",
+            "percentage": 2
+          }
+        ]
+      },
+      {
+        "title": "Vote envisageable si la personnalité est candidate · Raphaël Glucksmann",
+        "page": 34,
+        "questionPage": 14,
+        "question": "Les répondants pourraient-ils envisager de voter pour Raphaël Glucksmann si cette personnalité se présentait en 2027 ?",
+        "base": "Ensemble national, sur les réponses valides à cette question. Échantillon total de 1 884 adultes. Résultats redressés publiés.",
+        "note": "Les totaux publiés sont de 20 % de oui et 79 % de non. Les personnalités sont testées séparément.",
+        "results": [
+          {
+            "label": "Oui, tout à fait",
+            "percentage": 11
+          },
+          {
+            "label": "Oui, plutôt",
+            "percentage": 9
+          },
+          {
+            "label": "Non, plutôt pas",
+            "percentage": 19
+          },
+          {
+            "label": "Non, pas du tout",
+            "percentage": 60
+          },
+          {
+            "label": "Sans opinion",
+            "percentage": 1
+          }
+        ]
+      },
+      {
+        "title": "Qualités perçues pour présider la République · François Hollande",
+        "page": 33,
+        "questionPage": 13,
+        "question": "Les répondants jugent-ils que François Hollande a les qualités nécessaires pour présider la République ?",
+        "base": "Ensemble national, sur les réponses valides à cette question. Échantillon total de 1 884 adultes. Résultats redressés publiés.",
+        "note": "Les totaux publiés sont de 29 % de oui et 68 % de non.",
+        "results": [
+          {
+            "label": "Oui, tout à fait",
+            "percentage": 12
+          },
+          {
+            "label": "Oui, plutôt",
+            "percentage": 17
+          },
+          {
+            "label": "Non, plutôt pas",
+            "percentage": 23
+          },
+          {
+            "label": "Non, pas du tout",
+            "percentage": 45
+          },
+          {
+            "label": "Sans opinion",
+            "percentage": 3
+          }
+        ]
+      },
+      {
+        "title": "Vote envisageable si la personnalité est candidate · François Hollande",
+        "page": 35,
+        "questionPage": 14,
+        "question": "Les répondants pourraient-ils envisager de voter pour François Hollande si cette personnalité se présentait en 2027 ?",
+        "base": "Ensemble national, sur les réponses valides à cette question. Échantillon total de 1 884 adultes. Résultats redressés publiés.",
+        "note": "Les totaux publiés sont de 18 % de oui et 80 % de non. Les personnalités sont testées séparément.",
+        "results": [
+          {
+            "label": "Oui, tout à fait",
+            "percentage": 9
+          },
+          {
+            "label": "Oui, plutôt",
+            "percentage": 9
+          },
+          {
+            "label": "Non, plutôt pas",
+            "percentage": 18
+          },
+          {
+            "label": "Non, pas du tout",
+            "percentage": 62
+          },
+          {
+            "label": "Sans opinion",
+            "percentage": 2
+          }
+        ]
+      },
+      {
+        "title": "Capacité perçue à rassembler au-delà de son camp politique",
+        "page": 36,
+        "questionPage": 15,
+        "question": "Qui, de Raphaël Glucksmann ou de François Hollande, paraît le plus en mesure de rassembler au-delà de son camp en 2027 ?",
+        "base": "Ensemble national, sur les réponses valides à cette question. Échantillon total de 1 884 adultes. Résultats redressés publiés.",
+        "note": "Les deux noms ont été proposés dans une même question.",
+        "results": [
+          {
+            "label": "Raphaël Glucksmann",
+            "percentage": 12
+          },
+          {
+            "label": "François Hollande",
+            "percentage": 14
+          },
+          {
+            "label": "Les deux autant",
+            "percentage": 6
+          },
+          {
+            "label": "Ni l’un ni l’autre",
+            "percentage": 65
+          },
+          {
+            "label": "Sans opinion",
+            "percentage": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
     "downloadId": "2456",
     "number": "10425",
     "category": "opinion",

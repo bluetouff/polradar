@@ -295,6 +295,20 @@
       "code": "01053",
       "coordinates": [5.2469, 46.2027],
       "sourceUrl": "https://geo.api.gouv.fr/communes/01053?fields=nom,code,centre"
+    },
+    {
+      "id": "fleury-merogis",
+      "name": "Fleury-Mérogis",
+      "code": "91235",
+      "coordinates": [2.3712, 48.6327],
+      "sourceUrl": "https://geo.api.gouv.fr/communes/91235?fields=nom,code,centre"
+    },
+    {
+      "id": "cambrai",
+      "name": "Cambrai",
+      "code": "59122",
+      "coordinates": [3.2413, 50.1722],
+      "sourceUrl": "https://geo.api.gouv.fr/communes/59122?fields=nom,code,centre"
     }
   ],
   "events": [
@@ -1488,6 +1502,47 @@
       "source": "agenda-melenchon-moment-politique-20261210",
       "additionalSources": ["melenchon-moment-politique-20261210"],
       "status": "tenu"
+    },
+    {
+      "id": "melenchon-soutien-fleury-merogis-20261211",
+      "candidate": "melenchon",
+      "date": "2026-12-11",
+      "time": "19:00",
+      "timezone": "Europe/Paris",
+      "city": "fleury-merogis",
+      "title": "Réunion publique de soutien à Jean-Luc Mélenchon",
+      "venue": "Salle André Malraux, 57 rue André-Malraux",
+      "note": "La campagne annonce Antoine Léaument, Farida Amrani, Bérenger Cernon et Claire Lejeune. La présence de Jean-Luc Mélenchon n’est pas indiquée.",
+      "source": "agenda-melenchon-fleury-merogis-20261211",
+      "status": "annonce"
+    },
+    {
+      "id": "glucksmann-france3-cambrai-20261208",
+      "candidate": "glucksmann",
+      "date": "2026-12-08",
+      "time": "19:45",
+      "timezone": "Europe/Paris",
+      "city": "cambrai",
+      "title": "Raphaël Glucksmann répond au public sur France 3",
+      "venue": "La Manutention",
+      "note": "Diffusion à l’horaire de la grille de France 3. Le Parti socialiste a publié le replay le 9 décembre.",
+      "source": "glucksmann-france3-cambrai-20261208",
+      "additionalSources": ["france3-grille-cambrai-20261208"],
+      "status": "tenu"
+    },
+    {
+      "id": "glucksmann-meeting-toulouse-20270131",
+      "candidate": "glucksmann",
+      "date": "2027-01-31",
+      "time": "14:00",
+      "timezone": "Europe/Paris",
+      "city": "toulouse",
+      "title": "Meeting de Raphaël Glucksmann à Toulouse",
+      "venue": "Zénith Toulouse Métropole, 11 avenue Raymond-Badiou",
+      "note": "Le candidat prévoit d’y présenter son projet. Ouverture des portes à 12 h 30 et début du meeting à 14 h.",
+      "source": "agenda-glucksmann-toulouse-20270131",
+      "additionalSources": ["glucksmann-toulouse-horaire-20270131"],
+      "status": "annonce"
     }
   ],
   "sourceChecks": [
