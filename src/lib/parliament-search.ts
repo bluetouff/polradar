@@ -31,6 +31,7 @@ for (const b of [...register.scrutins, ...complementXVII]) {
     institution: 'assemblee',
     nature: 'vote',
     titre: b.objet,
+    ...(b.objetEn ? { titreEn: b.objetEn } : {}),
     source: b.source,
     mentions,
     ...(!detailedIDs.has(b.id)
@@ -67,6 +68,7 @@ for (const b of archiveBallots) {
     institution: b.institution,
     nature: 'vote',
     titre: b.objet,
+    ...(b.objetEn ? { titreEn: b.objetEn } : {}),
     source: b.source,
     mentions,
     ...(documents.length ? { documents } : {}),

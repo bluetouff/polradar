@@ -16,14 +16,22 @@ interface Props {
   intro: string;
   expanded?: boolean;
   selected?: number;
+  language?: 'en' | 'fr';
 }
-const { modes, intro, expanded = false, selected = 0 } = Astro.props;
+const {
+  modes,
+  intro,
+  expanded = false,
+  selected = 0,
+  language = 'fr',
+} = Astro.props;
+const t = (fr: string, en: string) => (language === 'en' ? en : fr);
 ---
 
 <details class="retirement-embed" id="integrer" open={expanded}>
   <summary>
     <Icon name="source" />
-    <strong>Intégrer ce graphique</strong>
+    <strong>{t('Intégrer ce graphique', 'Embed this chart')}</strong>
     <span>HTML</span>
   </summary>
   <div class="embed-workbench">
@@ -40,14 +48,19 @@ const { modes, intro, expanded = false, selected = 0 } = Astro.props;
           />
           {mode.preview.startsWith('/') && (
             <a class="preview-enlarge" href={mode.preview}>
-              Agrandir le graphique
+              {t('Agrandir le graphique', 'Enlarge the chart')}
             </a>
           )}
         </div>
       ))}
     </div>
     <div>
-      <h2>Publier le graphique sur votre site</h2>
+      <h2>
+        {t(
+          'Publier le graphique sur votre site',
+          'Publish the chart on your site',
+        )}
+      </h2>
       <p>{intro}</p>
       {modes.map((mode, index) => (
         <details
@@ -59,7 +72,7 @@ const { modes, intro, expanded = false, selected = 0 } = Astro.props;
           <summary>{mode.title}</summary>
           <p>{mode.description}</p>
           <label for={'code-' + mode.id}>
-            Code HTML · {mode.title.toLowerCase()}
+            {t('Code HTML', 'HTML code')} · {mode.title.toLowerCase()}
           </label>
           <textarea
             id={'code-' + mode.id}
@@ -74,11 +87,11 @@ const { modes, intro, expanded = false, selected = 0 } = Astro.props;
               data-copy-chart={'code-' + mode.id}
               hidden
             >
-              Copier le code
+              {t('Copier le code', 'Copy the code')}
             </button>
             {mode.download && (
               <a href={mode.download.href} download={mode.download.filename}>
-                Télécharger cette édition
+                {t('Télécharger cette édition', 'Download this edition')}
               </a>
             )}
           </div>
@@ -108,12 +121,17 @@ const { modes, intro, expanded = false, selected = 0 } = Astro.props;
           .querySelector('[role=status]')!;
         try {
           await navigator.clipboard.writeText(code.value);
-          feedback.textContent = 'Code HTML copié.';
+          feedback.textContent =
+            document.documentElement.lang === 'en'
+              ? 'HTML copied.'
+              : 'Code HTML copié.';
         } catch {
           code.focus();
           code.select();
           feedback.textContent =
-            'Code sélectionné. Utilisez la commande Copier de votre navigateur.';
+            document.documentElement.lang === 'en'
+              ? 'The code is selected. Use your browser’s copy command.'
+              : 'Code sélectionné. Utilisez la commande Copier de votre navigateur.';
         }
       });
     });

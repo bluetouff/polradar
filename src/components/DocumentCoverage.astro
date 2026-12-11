@@ -1,0 +1,480 @@
+---
+import Base from '../layouts/Base.astro';
+import { dataset, scopes, sourceKinds, formatDate } from '../lib/data';
+import {
+  matrixEditions,
+  matrixRows,
+  matrixSourceYears,
+  matrixTopics,
+} from '../lib/coverage-data';
+import { documents } from '../lib/documents';
+import { countCoverage } from '../lib/coverage-matrix';
+import { englishDate, englishTopics } from '../lib/english';
+import { englishDigitalCopy } from '../lib/english-digital';
+import { englishDivergenceCopy } from '../lib/english-divergences';
+import {
+  englishCoveragePerimeter,
+  englishCoverageUnit,
+} from '../lib/english-document-register';
+import { sourceKindsEnglish } from '../lib/labels';
+
+interface Props {
+  language?: 'en' | 'fr';
+}
+const { language = 'fr' } = Astro.props;
+const en = language === 'en';
+const t = (fr: string, english: string) => (en ? english : fr);
+const date = en ? englishDate : formatDate;
+const kinds = en ? sourceKindsEnglish : sourceKinds;
+const scopeNames = en
+  ? {
+      campagne: '2027 campaign',
+      parti: 'Party proposal',
+      orientation: 'Policy position',
+      archive: '2022 archive',
+    }
+  : scopes;
+const themeNames = new Map(englishTopics.map(({ id, label }) => [id, label]));
+const themeLabel = (theme: (typeof dataset.themes)[number]) =>
+  en ? (themeNames.get(theme.id) ?? theme.label) : theme.label;
+const topicLabel = (name: string) =>
+  en ? englishDivergenceCopy(englishDigitalCopy(name)) : name;
+const totals = countCoverage(matrixRows);
+const max = Math.max(1, ...Object.values(totals.byTheme));
+const audits = documents.filter((d) => d.coverage);
+const measuresByScope = [
+  ['campagne', t('Campagne', 'Campaign')],
+  ['parti', t('Parti', 'Party')],
+  ['orientation', t('Orientations', 'Policy positions')],
+  ['archive', t('Archives', 'Archives')],
+] as const;
+---
+
+<Base
+  {language}
+  title={t(
+    'Couverture des propositions et des programmes',
+    'Coverage of proposals and programmes',
+  )}
+  alternatePath={t('/en/documents/coverage/', '/documents/couverture/')}
+  description={t(
+    'Explorez les fiches par candidature, sujet, type et édition. Consultez les passages déjà traités et les unités à documenter.',
+    'Explore records by candidate, topic, scope and edition, including the programme passages reviewed and those awaiting documentation.',
+  )}
+  section={t('/sources/', '/en/sources/')}
+>
+  <header class="page-title">
+    <h1>{t('Couverture des propositions', 'Proposal coverage')}</h1>
+    <p>
+      {t(
+        'Fiches, références et passages vérifiés par candidature, thème et édition du programme.',
+        'Policy records, citations and passages reviewed by candidate, policy area and programme edition.',
+      )}
+    </p>
+  </header>
+  <form id="matrix-filters" class="matrix-filters" hidden>
+    <label>
+      {t('Candidature', 'Candidate')}
+      <select name="candidate">
+        <option value="">
+          {t('Toutes les candidatures', 'All candidates')}
+        </option>
+        {dataset.candidates.map((c) => (
+          <option value={c.id}>{c.name}</option>
+        ))}
+      </select>
+    </label>
+    <label>
+      {t('Document cité', 'Cited document')}
+      <select name="document">
+        <option value="">{t('Tous les documents', 'All documents')}</option>
+        {documents
+          .filter((d) => d.measureCount)
+          .sort((a, b) => a.title.localeCompare(b.title, 'fr'))
+          .map((d) => (
+            <option value={d.id}>{d.title}</option>
+          ))}
+      </select>
+    </label>
+    <label>
+      {t('Thème', 'Policy area')}
+      <select name="theme">
+        <option value="">{t('Tous les thèmes', 'All policy areas')}</option>
+        {dataset.themes.map((t) => (
+          <option value={t.id}>{themeLabel(t)}</option>
+        ))}
+      </select>
+    </label>
+    <label>
+      {t('Sous-thème', 'Topic')}
+      <select name="topic">
+        <option value="">{t('Tous les sous-thèmes', 'All topics')}</option>
+        {matrixTopics.map((t) => (
+          <option
+            value={t.id}
+            lang={en && topicLabel(t.label) === t.label ? 'fr' : undefined}
+          >
+            {topicLabel(t.label)}
+          </option>
+        ))}
+        <option value="sans-classement">
+          {t('Sans sous-thème renseigné', 'No topic assigned')}
+        </option>
+      </select>
+    </label>
+    <label>
+      {t('Nature de la source', 'Source type')}
+      <select name="sourceKind">
+        <option value="">{t('Toutes les sources', 'All sources')}</option>
+        {Object.entries(kinds).map(([id, label]) => (
+          <option value={id}>{label}</option>
+        ))}
+      </select>
+    </label>
+    <label>
+      {t('Année de publication de la source', 'Source publication year')}
+      <select name="sourceYear">
+        <option value="">{t('Toutes les années', 'All years')}</option>
+        {matrixSourceYears.map((year) => (
+          <option>{year}</option>
+        ))}
+        <option value="inconnue">
+          {t('Année de publication inconnue', 'Publication year unknown')}
+        </option>
+      </select>
+    </label>
+    <label>
+      {t('Type de fiche', 'Record scope')}
+      <select name="scope">
+        <option value="">{t('Tous les types', 'All scopes')}</option>
+        {Object.entries(scopeNames).map(([id, label]) => (
+          <option value={id}>{label}</option>
+        ))}
+      </select>
+    </label>
+    <label>
+      {t('Édition du document', 'Document edition')}
+      <select name="edition">
+        <option value="">{t('Toutes les éditions', 'All editions')}</option>
+        {matrixEditions.map((e) => (
+          <option lang="fr">{e}</option>
+        ))}
+      </select>
+    </label>
+    <button type="reset" class="button">
+      {t('Tout afficher', 'Clear filters')}
+    </button>
+  </form>
+  <p id="matrix-error" role="status" hidden></p>
+  <div class="matrix-summary" role="status" aria-live="polite">
+    <span>
+      <b data-count="measures">{totals.measures}</b> {t('fiches', 'records')}
+    </span>
+    <span>
+      <b data-count="documents">{totals.documents}</b>{' '}
+      {t('références citées', 'cited references')}
+    </span>
+    <span>
+      <b data-count="candidates">{totals.candidates}</b>{' '}
+      {t('candidatures', 'candidates')}
+    </span>
+  </div>
+  <section
+    aria-label={t(
+      'Nombre de fiches par thème',
+      'Number of records by policy area',
+    )}
+    class="matrix-bars"
+  >
+    {dataset.themes.map((theme) => (
+      <div data-theme={theme.id}>
+        <strong>{themeLabel(theme)}</strong>
+        <meter
+          aria-label={themeLabel(theme)}
+          min="0"
+          max={max}
+          value={totals.byTheme[theme.id] ?? 0}
+        ></meter>
+        <output data-theme-total>{totals.byTheme[theme.id] ?? 0}</output>
+        <dl class="matrix-detail">
+          {measuresByScope.map(([id, label]) => (
+            <div>
+              <dt>{label}</dt>
+              <dd data-theme-count={id}>
+                {totals.scopesByTheme[theme.id]?.[id] ?? 0}
+              </dd>
+            </div>
+          ))}
+          <div>
+            <dt>{t('Sources citées', 'Cited sources')}</dt>
+            <dd data-theme-count="documents">
+              {totals.documentsByTheme.get(theme.id)?.size ?? 0}
+            </dd>
+          </div>
+        </dl>
+      </div>
+    ))}
+  </section>
+  <p>
+    {t(
+      'Une fiche compte une fois, y compris lorsqu’elle relève de plusieurs sous-thèmes. Les sources sont comptées par référence distincte dans chaque thème. Les filtres de période et de nature portent sur une même source citée. Zéro fiche indique un sujet à documenter dans la sélection.',
+      'Each record counts once, including records assigned to multiple topics. Each distinct source counts once per policy area. If you select both a source type and a year, the same citation must match both filters. A count of zero marks a documentation gap within the current selection.',
+    )}
+  </p>
+  <h2>
+    {t(
+      'Sections vérifiées et passages restant à traiter',
+      'Sections reviewed and passages awaiting documentation',
+    )}
+  </h2>
+  <p>
+    {t(
+      'Le total porte sur les étapes ou demandes énumérées dans chaque section. Une unité est reliée si une fiche en documente le sujet.',
+      'The total counts the items listed in each section. An item counts as linked when at least one record documents its subject.',
+    )}
+  </p>
+  <section
+    class="audit-cards"
+    aria-label={t('Sections décomptées', 'Sections counted')}
+  >
+    {audits.map(
+      (d) =>
+        d.coverage && (
+          <article>
+            <h3
+              lang={
+                en ? englishCoveragePerimeter(d.coverage.perimeter).lang : 'fr'
+              }
+            >
+              {en
+                ? englishCoveragePerimeter(d.coverage.perimeter).text
+                : d.coverage.perimeter}
+            </h3>
+            <a href={d.url} rel="noreferrer" lang="fr">
+              {d.title} ↗
+            </a>
+            <p>
+              <strong>
+                {d.coverage.linked}/{d.coverage.total}
+              </strong>{' '}
+              {en
+                ? englishCoverageUnit(d.coverage.unit, d.coverage.total)
+                : d.coverage.unit + 's'}{' '}
+              {t(
+                'avec au moins une fiche · Lecture du',
+                'with at least one record · Reviewed on',
+              )}{' '}
+              {date(d.coverage.checked)}
+            </p>
+            {d.coverage.linked < d.coverage.total && (
+              <details>
+                <summary>
+                  {t(
+                    'Passages à documenter',
+                    'Passages awaiting documentation',
+                  )}
+                </summary>
+                <ul>
+                  {d.coverage.units
+                    .filter((u) => !u.measureIds.length)
+                    .map((u) => (
+                      <li lang="fr">{u.title}</li>
+                    ))}
+                </ul>
+              </details>
+            )}
+          </article>
+        ),
+    )}
+  </section>
+  <p>
+    <a href="/api/couverture-documentaire.json">
+      {t(
+        'Télécharger les liens entre fiches, documents et sous-thèmes (JSON)',
+        'Download links between records, documents and topics (JSON)',
+      )}
+    </a>
+  </p>
+  <script>
+    import {
+      countCoverage,
+      type MatrixRecord,
+      type MatrixFilter,
+      type MatrixReferences,
+    } from '../lib/coverage-matrix';
+    const form = document.querySelector<HTMLFormElement>('#matrix-filters')!;
+    const error = document.querySelector<HTMLElement>('#matrix-error')!;
+    let data:
+      | Promise<{ records: MatrixRecord[]; references: MatrixReferences }>
+      | undefined;
+    async function update() {
+      try {
+        data ??= fetch('/api/couverture-documentaire.json', {
+          credentials: 'omit',
+        }).then(async (r) => {
+          if (!r.ok) throw Error();
+          const d = await r.json();
+          if (d.version !== 1 || !Array.isArray(d.records)) throw Error();
+          return { records: d.records, references: d.references ?? {} };
+        });
+        const { records, references } = await data;
+        const filters = Object.fromEntries(new FormData(form)) as MatrixFilter;
+        const stat = countCoverage(records, filters, references);
+        for (const k of ['measures', 'documents', 'candidates'] as const)
+          document.querySelector('[data-count="' + k + '"]')!.textContent =
+            String(stat[k]);
+        const max = Math.max(1, ...Object.values(stat.byTheme));
+        for (const item of document.querySelectorAll<HTMLElement>(
+          '[data-theme]',
+        )) {
+          const theme = item.dataset.theme ?? '';
+          const value = stat.byTheme[theme] ?? 0,
+            meter = item.querySelector('meter')!;
+          meter.max = max;
+          meter.value = value;
+          item.querySelector('[data-theme-total]')!.textContent = String(value);
+          for (const cell of item.querySelectorAll<HTMLElement>(
+            '[data-theme-count]',
+          )) {
+            const key = cell.dataset.themeCount!;
+            const count =
+              key === 'documents'
+                ? stat.documentsByTheme.get(theme)?.size
+                : stat.scopesByTheme[theme]?.[key];
+            cell.textContent = String(count ?? 0);
+          }
+        }
+        error.hidden = true;
+      } catch {
+        data = undefined;
+        error.textContent =
+          document.documentElement.lang === 'en'
+            ? 'The data is unavailable. Try applying a filter again.'
+            : 'Données indisponibles. Réessayez avec un filtre.';
+        error.hidden = false;
+      }
+    }
+    form.hidden = false;
+    function applyHash() {
+      const selected = new URLSearchParams(location.hash.slice(1));
+      for (const select of form.querySelectorAll('select')) {
+        const value = selected.get(select.name) ?? '';
+        select.value = Array.from(select.options).some((o) => o.value === value)
+          ? value
+          : '';
+      }
+      update();
+    }
+    function syncHash() {
+      const params = new URLSearchParams();
+      for (const select of form.querySelectorAll('select'))
+        if (select.value) params.set(select.name, select.value);
+      const hash = params.toString();
+      history.replaceState(
+        null,
+        '',
+        location.pathname + location.search + (hash ? '#' + hash : ''),
+      );
+      update();
+    }
+    if (location.hash) applyHash();
+    window.addEventListener('hashchange', applyHash);
+    form.addEventListener('change', syncHash);
+    form.addEventListener('reset', () => setTimeout(syncHash, 0));
+  </script>
+</Base>
+<style>
+  .matrix-filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 0.85rem;
+    margin: 1.1rem 0;
+    align-items: end;
+  }
+  .matrix-filters[hidden] {
+    display: none;
+  }
+  .matrix-filters label {
+    display: grid;
+    gap: 0.3rem;
+    font-weight: 650;
+    font-size: 0.87rem;
+  }
+  .matrix-filters select {
+    min-width: 0;
+    width: 100%;
+    padding: 0.6rem 2.1rem 0.6rem 0.7rem;
+  }
+  .matrix-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.6rem;
+    margin: 1.4rem 0;
+    padding: 1.2rem;
+    border-radius: 0.7rem;
+    background: linear-gradient(105deg, #102d3b, #23565c);
+    color: #f0fbfc;
+  }
+  .matrix-summary span {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+  }
+  .matrix-summary b {
+    font-size: 1.65rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .matrix-bars,
+  .audit-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 0.6rem 1rem;
+  }
+  .matrix-bars > div {
+    display: grid;
+    grid-template-columns: minmax(8rem, 1fr) minmax(2rem, 0.7fr) 3ch;
+    gap: 0.55rem;
+    align-items: center;
+    padding: 0.6rem 0.2rem;
+    border-bottom: 1px solid #a9bec4;
+  }
+  .matrix-detail {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(3.7rem, 1fr));
+    gap: 0.35rem 0.55rem;
+    margin: 0;
+    font-size: 0.78rem;
+  }
+  .matrix-detail dd {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+  .matrix-bars meter {
+    width: 100%;
+    accent-color: #32778b;
+  }
+  .matrix-bars output {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .audit-cards article {
+    padding: 1rem;
+    border-radius: 0.65rem;
+    border: 1px solid var(--panel-edge, #abc3cc);
+    background: var(--panel-gradient, #f6fafb);
+  }
+  .audit-cards h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.04rem;
+  }
+  .audit-cards p,
+  .audit-cards details {
+    font-size: 0.87rem;
+  }
+  .audit-cards summary {
+    cursor: pointer;
+  }
+</style>

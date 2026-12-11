@@ -1,0 +1,26 @@
+.research-guide section + section {
+  margin-block-start: 1.75rem;
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--line);
+}
+.research-guide section h3 {
+  margin-block: 1rem 0.4rem;
+}
+.research-guide ol {
+  padding-inline-start: 1.4rem;
+}
+.research-guide details {
+  margin-block: 1.25rem 0;
+  padding-inline: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--panel-gradient);
+}
+.research-guide summary {
+  padding-block: 0.65rem;
+  cursor: pointer;
+  font-weight: 650;
+}
+.research-guide details p {
+  margin-block: 0.75rem;
+}

@@ -5,8 +5,12 @@ interface Props {
     values: { spending: number; revenue: number; debt: number };
   }[];
   kind: 'flows' | 'debt';
+  language?: 'fr' | 'en';
 }
-const { rows, kind } = Astro.props;
+const { rows, kind, language = 'fr' } = Astro.props;
+const en = language === 'en';
+const t = (fr: string, english: string) => (en ? english : fr);
+const unit = t('% du PIB', '% of GDP');
 const keys =
   kind === 'flows' ? (['spending', 'revenue'] as const) : (['debt'] as const);
 const values = rows.flatMap((row) => keys.map((key) => row.values[key]));
@@ -27,12 +31,15 @@ const traces = keys.map((key) => ({
 }));
 const title =
   kind === 'flows'
-    ? 'Dépenses et recettes publiques'
-    : 'Dette publique brute en fin d’année';
+    ? t('Dépenses et recettes publiques', 'Public spending and revenue')
+    : t('Dette publique brute en fin d’année', 'Year-end gross public debt');
 ---
 
-<figure class="accounts-chart" aria-label={title + ', en pourcentage du PIB'}>
-  <span class="chart-unit">% du PIB</span>
+<figure
+  class="accounts-chart"
+  aria-label={title + t(', en pourcentage du PIB', ', as a share of GDP')}
+>
+  <span class="chart-unit">{unit}</span>
   <div class="chart-field">
     <div class="chart-scale" aria-hidden="true">
       {ticks.map((tick) => (
@@ -45,11 +52,14 @@ const title =
       role="img"
       aria-label={
         title +
-        ' de ' +
+        t(' de ', ' from ') +
         rows[0].year +
-        ' à ' +
+        t(' à ', ' to ') +
         rows[rows.length - 1].year +
-        '. Valeurs dans le tableau des comptes annuels.'
+        t(
+          '. Valeurs dans le tableau des comptes annuels.',
+          '. Figures are in the annual accounts table.',
+        )
       }
     >
       {ticks.map((tick) => (

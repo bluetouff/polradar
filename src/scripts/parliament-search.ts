@@ -82,6 +82,12 @@ const dossierURL = (value: string) => {
   }
   throw Error('Lien invalide');
 };
+function reviewedTitle(row: ParliamentaryAct) {
+  if (!en) return;
+  return row.nature === 'vote'
+    ? row.titreEn
+    : senateDocumentTitle(row.id, row.titre);
+}
 function card(row: ParliamentaryAct, data: ActIndex) {
   const item = text('article', '', 'parl-card'),
     meta = text('div', '', 'parl-meta'),
@@ -91,14 +97,20 @@ function card(row: ParliamentaryAct, data: ActIndex) {
     day,
     ' · ' + chambers[row.institution] + ' · ' + kinds[row.nature],
   );
-  const reviewed = en ? senateDocumentTitle(row.id, row.titre) : undefined;
+  const reviewed = reviewedTitle(row);
   const heading = text('h2', reviewed ?? row.intitule ?? row.titre);
   heading.lang = reviewed ? 'en' : 'fr';
   item.append(meta, heading);
-  if (row.intitule) {
+  if (reviewed || row.intitule) {
     const original = text('p', row.titre);
     original.lang = 'fr';
-    item.append(original);
+    if (reviewed) {
+      const details = text('details', '', 'parl-original');
+      details.append(text('summary', 'Original French title'), original);
+      item.append(details);
+    } else {
+      item.append(original);
+    }
   }
   if (row.intervenant) item.append(text('p', row.intervenant));
   if (row.mentions.length) {
@@ -217,12 +229,7 @@ async function show(q: URLSearchParams, write: boolean) {
     if (s !== seq) return;
     const terms = archiveSearchTerms(filters.query || '', en);
     const hits = data.actes.filter((row) =>
-      findAct(
-        row,
-        filters,
-        terms,
-        en ? senateDocumentTitle(row.id, row.titre) : undefined,
-      ),
+      findAct(row, filters, terms, reviewedTitle(row)),
     );
     const pages = Math.max(1, Math.ceil(hits.length / pageSize));
     const changed = q.has('edition') && q.get('edition') !== data.empreinte;

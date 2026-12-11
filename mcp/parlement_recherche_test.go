@@ -107,6 +107,33 @@ func TestPublishedActSearchRESTAndMCP(t *testing.T) {
 		}
 		return decoded(t, response.Result.StructuredContent.Data)
 	}
+	const translatedTitle = "Full text of the bill to strengthen the resilience of critical infrastructure and improve cybersecurity (first reading)."
+	for _, row := range x.Actes {
+		if row.TitreEn != translatedTitle {
+			continue
+		}
+		const query = "resilience of critical infrastructure"
+		want := get(dataArgs{Query: query, Institution: "assemblee", ExpectedRevision: c.commit})
+		value, _, err := c.resource("donnees/parlement", url.Values{"query": {query}, "institution": {"assemblee"}})
+		if err != nil || !reflect.DeepEqual(want, decoded(t, value)) ||
+			!reflect.DeepEqual(want, mcpList(map[string]any{"collection": "parlement", "query": query, "institution": "assemblee", "expectedRevision": c.commit})) {
+			t.Fatalf("désaccord entre REST et MCP sur un intitulé anglais : %v", err)
+		}
+		found := false
+		for _, raw := range want["publications"].([]any) {
+			result := raw.(map[string]any)
+			if result["id"] == row.ID && result["titreEn"] == row.TitreEn && result["titre"] == row.Titre {
+				found = true
+				break
+			}
+		}
+		if !found || get(dataArgs{ID: row.ID})["publication"].(map[string]any)["objetEn"] != row.TitreEn {
+			t.Fatal("désaccord entre l’index anglais et le relevé de scrutin")
+		}
+		t.Logf("Intitulé anglais et relevé concordants pour %s", row.ID)
+		break
+	}
+
 	digital := get(dataArgs{Theme: "numerique"})
 	pageTwo := get(dataArgs{Theme: "numerique", Offset: publicationPageSize, ExpectedRevision: c.commit})
 	if digital["suivant"] != float64(publicationPageSize) || pageTwo["offset"] != digital["suivant"] ||

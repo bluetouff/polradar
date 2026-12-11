@@ -15,6 +15,7 @@ interface Props {
 }
 const { ballot: b, language = 'fr' } = Astro.props;
 const en = language === 'en';
+const heading = en ? b.objetEn : undefined;
 const displayChoice = (vote: string | null) =>
   en ? englishRecordedChoice(vote) : choiceLabel(vote);
 ---
@@ -30,7 +31,13 @@ const displayChoice = (vote: string | null) =>
       : termLabel(b.legislature) + ' législature · n°'}{' '}
     {b.numero}
   </div>
-  <h2 lang="fr">{b.objet}</h2>
+  <h2 lang={heading ? 'en' : 'fr'}>{heading ?? b.objet}</h2>
+  {heading && (
+    <details class="parl-original">
+      <summary>Original French title</summary>
+      <p lang="fr">{b.objet}</p>
+    </details>
+  )}
   <p class="parl-result">
     <strong>
       {en

@@ -19,6 +19,7 @@ type actRow struct {
 	Institution string          `json:"institution"`
 	Nature      string          `json:"nature"`
 	Titre       string          `json:"titre"`
+	TitreEn     string          `json:"titreEn,omitempty"`
 	Source      string          `json:"source"`
 	Mentions    [][3]string     `json:"mentions"`
 	Themes      []string        `json:"themes,omitempty"`
@@ -58,7 +59,7 @@ func (c *snapshot) actIndex() (*actIndex, error) {
 		b := &raw.Actes[i]
 		u, e := url.Parse(b.Source)
 		if e != nil || u.Scheme != "https" || u.User != nil || !slices.Contains(actHosts, u.Host) || b.ID == "" || len(b.ID) > 160 || ids[b.ID] || !dayOK(b.Date) ||
-			b.Titre == "" || len(b.Titre) > 5000 || len(b.Mentions) > 40 || !slices.Contains(actChambers, b.Institution) || !slices.Contains(actNatures[:4], b.Nature) {
+			b.Titre == "" || len(b.Titre) > 5000 || len(b.TitreEn) > 5000 || len(b.Mentions) > 40 || !slices.Contains(actChambers, b.Institution) || !slices.Contains(actNatures[:4], b.Nature) {
 			return nil, invalidCorpus
 		}
 		if i > 0 {
@@ -73,7 +74,7 @@ func (c *snapshot) actIndex() (*actIndex, error) {
 				return nil, invalidCorpus
 			}
 		}
-		b.text = normalize(b.Titre + " " + b.Intitule + " " + b.Intervenant + " " + b.ID)
+		b.text = normalize(b.Titre + " " + b.TitreEn + " " + b.Intitule + " " + b.Intervenant + " " + b.ID)
 	}
 	c.parliament.search = &raw
 	return &raw, nil
@@ -196,6 +197,9 @@ func (c *snapshot) supplementaryAct(id string, index *parliamentIndex) (any, boo
 		}
 		n, _ := strconv.Atoi(strings.TrimPrefix(id, "VTANR5L17V"))
 		pub := map[string]any{"id": id, "date": row.Date, "legislature": 17, "numero": n, "objet": row.Titre, "source": row.Source, "decision": detail["decision"], "type": detail["type"], "totaux": detail["totaux"], "positions": detail["positions"], "censure": detail.str("type") == "motion de censure"}
+		if row.TitreEn != "" {
+			pub["objetEn"] = row.TitreEn
+		}
 		return map[string]any{"collection": "parlement", "publication": pub, "rubrique": site + "/votes/recherche/", "personnes": names, "mandats": mandates, "groupes": groups, "jeuVerifieLe": index.Consultation, "licenceSource": index.LicenceSource}, false, nil
 	}
 	return map[string]any{"collection": "parlement", "publication": nil}, true, nil

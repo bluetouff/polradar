@@ -53,6 +53,25 @@ test('English registers keep pagination, reciprocal links and official records w
       .getByRole('link', { name: 'Senate and European Parliament roll calls' })
       .click();
     await page.getByRole('link', { name: '21 October 2026' }).click();
+    const vote = page.locator('#MTG-PL-2026-10-21-DEC-199339');
+    await expect(vote.getByRole('heading', { level: 2 })).toHaveText(
+      'A10-0260/2026 · Li Andersson · Amendments from the committee responsible · Separate votes · Amendment 17/3',
+    );
+    await vote
+      .getByText('Original French title', { exact: true })
+      .press('Enter');
+    await expect(vote.locator('details[open] [lang="fr"]')).toContainText(
+      'votes séparés - Am 17/3',
+    );
+    const archived = await page.request.get(
+      '/api/parlement/archives/europe-2026-10-21.json',
+    );
+    const rollCall = (await archived.json()).scrutins.find(
+      (row: { id: string }) => row.id === 'MTG-PL-2026-10-21-DEC-199339',
+    );
+    expect(rollCall.objetEn).toBe(
+      await vote.getByRole('heading', { level: 2 }).textContent(),
+    );
     await expect(
       page
         .locator('.parl-card')
@@ -199,4 +218,42 @@ test('English parliamentary search indexes a reviewed Senate title', async ({
       name: 'Resolution under Article 34-1 on combating all forms of antisemitism',
     }),
   ).toBeVisible();
+});
+
+test('Other campaign surveys include the translated question and its original wording', async ({
+  browser,
+  baseURL,
+}) => {
+  const context = await browser.newContext({
+    baseURL,
+    javaScriptEnabled: false,
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto('/en/polls/other-studies/#notice-2456');
+    const study = page.locator('#notice-2456');
+    await study
+      .getByText('Reported interest in the presidential election', {
+        exact: true,
+      })
+      .press('Enter');
+    await expect(
+      study.getByText(
+        'Are respondents interested in the presidential election announced for April and May 2027?',
+        { exact: true },
+      ),
+    ).toBeVisible();
+    await study
+      .getByText('Original French wording', { exact: true })
+      .first()
+      .press('Enter');
+    await expect(
+      study.locator('.study-wording[open] [lang="fr"]'),
+    ).toContainText('pour avril et mai 2027');
+    await expect(
+      study.getByRole('link', { name: /Results, p\./ }).first(),
+    ).toHaveAttribute('href', /^https:\/\/[^#]+#page=\d+$/);
+  } finally {
+    await context.close();
+  }
 });

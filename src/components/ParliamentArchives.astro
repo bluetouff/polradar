@@ -223,101 +223,110 @@ const format = new Intl.NumberFormat(en ? 'en-GB' : 'fr-FR');
         </p>
       )}
       <div class="parl-grid">
-        {rows.map((b) => (
-          <article class="parl-card" id={b.id}>
-            <div class="parl-meta">
-              <time datetime={b.date}>{formatDay(b.date)}</time> ·{' '}
-              {en ? 'No.' : 'n°'} {b.numero}
-            </div>
-            <h2 lang="fr">{b.objet}</h2>
-            <p class="parl-result">
-              {b.decision && (
-                <strong>
-                  {en
-                    ? (englishVoteDecision[b.decision] ?? b.decision)
-                    : b.decision}{' '}
-                  ·{' '}
-                </strong>
+        {rows.map((b) => {
+          const heading = en ? b.objetEn : undefined;
+          return (
+            <article class="parl-card" id={b.id}>
+              <div class="parl-meta">
+                <time datetime={b.date}>{formatDay(b.date)}</time> ·{' '}
+                {en ? 'No.' : 'n°'} {b.numero}
+              </div>
+              <h2 lang={heading ? 'en' : 'fr'}>{heading ?? b.objet}</h2>
+              {heading && (
+                <details class="parl-original">
+                  <summary>Original French title</summary>
+                  <p lang="fr">{b.objet}</p>
+                </details>
               )}
-              {b.pour} {en ? 'for' : 'pour'} · {b.contre}{' '}
-              {en ? 'against' : 'contre'} · {b.abstentions} abstentions
-            </p>
-            {b.totauxComptes?.length && (
-              <small>
-                {en
-                  ? 'Votes against were counted from the full roll call.'
-                  : 'Voix contre comptées dans la liste nominative complète.'}
-              </small>
-            )}
-            <ul class="parl-positions">
-              {b.positions.map((p) => (
-                <li>
-                  <strong>{archiveIndex.personnes[p.personne].nom}</strong> ·{' '}
-                  {displayChoice(p.vote)}
-                  {p.groupe && (
-                    <small>
-                      {b.institution === 'senat' ? (
-                        (en
-                          ? 'Senate directory group code · '
-                          : 'Code du groupe dans l’annuaire du Sénat · ') +
-                        p.groupe
-                      ) : (
-                        <a
-                          href={'https://data.europarl.europa.eu/' + p.groupe}
-                          rel="noreferrer"
-                        >
-                          {en
-                            ? 'European Parliament group ↗'
-                            : 'Groupe au Parlement européen ↗'}
+              <p class="parl-result">
+                {b.decision && (
+                  <strong>
+                    {en
+                      ? (englishVoteDecision[b.decision] ?? b.decision)
+                      : b.decision}{' '}
+                    ·{' '}
+                  </strong>
+                )}
+                {b.pour} {en ? 'for' : 'pour'} · {b.contre}{' '}
+                {en ? 'against' : 'contre'} · {b.abstentions} abstentions
+              </p>
+              {b.totauxComptes?.length && (
+                <small>
+                  {en
+                    ? 'Votes against were counted from the full roll call.'
+                    : 'Voix contre comptées dans la liste nominative complète.'}
+                </small>
+              )}
+              <ul class="parl-positions">
+                {b.positions.map((p) => (
+                  <li>
+                    <strong>{archiveIndex.personnes[p.personne].nom}</strong> ·{' '}
+                    {displayChoice(p.vote)}
+                    {p.groupe && (
+                      <small>
+                        {b.institution === 'senat' ? (
+                          (en
+                            ? 'Senate directory group code · '
+                            : 'Code du groupe dans l’annuaire du Sénat · ') +
+                          p.groupe
+                        ) : (
+                          <a
+                            href={'https://data.europarl.europa.eu/' + p.groupe}
+                            rel="noreferrer"
+                          >
+                            {en
+                              ? 'European Parliament group ↗'
+                              : 'Groupe au Parlement européen ↗'}
+                          </a>
+                        )}
+                      </small>
+                    )}
+                    {p.intentions.map((i) => (
+                      <small>
+                        {en
+                          ? 'Voting intention stated after the vote'
+                          : 'Intention déclarée après le vote'}{' '}
+                        · {displayChoice(i)}
+                      </small>
+                    ))}
+                  </li>
+                ))}
+              </ul>
+              {b.misesAuPoint.length > 0 && (
+                <details>
+                  <summary>
+                    {en ? 'Voting clarifications' : 'Mises au point du scrutin'}{' '}
+                    ({b.misesAuPoint.length})
+                  </summary>
+                  {b.misesAuPoint.map((m) => (
+                    <p>
+                      <span lang="fr">{m.notice}</span>{' '}
+                      {m.source && (
+                        <a href={m.source} rel="noreferrer">
+                          {en ? 'Sitting report ↗' : 'Compte rendu ↗'}
                         </a>
                       )}
-                    </small>
-                  )}
-                  {p.intentions.map((i) => (
-                    <small>
-                      {en
-                        ? 'Voting intention stated after the vote'
-                        : 'Intention déclarée après le vote'}{' '}
-                      · {displayChoice(i)}
-                    </small>
+                    </p>
                   ))}
-                </li>
+                </details>
+              )}
+              <a class="parl-source" href={b.source} rel="noreferrer">
+                {en ? 'Official roll call No.' : 'Relevé officiel n°'}{' '}
+                {b.numero} ↗
+              </a>
+              {editorialLinks(b.scrutinEditorial).map((link) => (
+                <a class="parl-source" href={link.url}>
+                  {link.title} {en ? 'on Polradar' : 'sur Polradar'} →
+                </a>
               ))}
-            </ul>
-            {b.misesAuPoint.length > 0 && (
-              <details>
-                <summary>
-                  {en ? 'Voting clarifications' : 'Mises au point du scrutin'} (
-                  {b.misesAuPoint.length})
-                </summary>
-                {b.misesAuPoint.map((m) => (
-                  <p>
-                    <span lang="fr">{m.notice}</span>{' '}
-                    {m.source && (
-                      <a href={m.source} rel="noreferrer">
-                        {en ? 'Sitting report ↗' : 'Compte rendu ↗'}
-                      </a>
-                    )}
-                  </p>
-                ))}
-              </details>
-            )}
-            <a class="parl-source" href={b.source} rel="noreferrer">
-              {en ? 'Official roll call No.' : 'Relevé officiel n°'} {b.numero}{' '}
-              ↗
-            </a>
-            {editorialLinks(b.scrutinEditorial).map((link) => (
-              <a class="parl-source" href={link.url}>
-                {link.title} {en ? 'on Polradar' : 'sur Polradar'} →
-              </a>
-            ))}
-            {b.procesVerbal?.map((url) => (
-              <a class="parl-source" href={url} rel="noreferrer">
-                {en ? 'Item in the minutes ↗' : 'Point du procès-verbal ↗'}
-              </a>
-            ))}
-          </article>
-        ))}
+              {b.procesVerbal?.map((url) => (
+                <a class="parl-source" href={url} rel="noreferrer">
+                  {en ? 'Item in the minutes ↗' : 'Point du procès-verbal ↗'}
+                </a>
+              ))}
+            </article>
+          );
+        })}
       </div>
       {count > 1 && (
         <nav

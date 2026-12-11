@@ -1,0 +1,544 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import PublicAccountsChart from './PublicAccountsChart.astro';
+import { budget, measures, formatDate, sourceById } from '../lib/data';
+import { englishDate } from '../lib/english';
+
+interface Props {
+  language?: 'en' | 'fr';
+}
+const { language = 'fr' } = Astro.props;
+const en = language === 'en';
+const t = (fr: string, english: string) => (en ? english : fr);
+const date = en ? englishDate : formatDate;
+const title = t(
+  'Finances publiques et programmes',
+  'Public finances and campaign programmes',
+);
+const number = (value: number) => value.toLocaleString(t('fr-FR', 'en-GB'));
+const statuses: Record<string, string> = {
+  provisional: t('Provisoires', 'Provisional'),
+  'semi-definitive': t('Semi-définitives', 'Semi-final'),
+  definitive: t('Définitives', 'Final'),
+};
+const years = [...budget.history, budget];
+const source = sourceById(budget.sourceId);
+const count = measures.filter(
+  (measure) => measure.theme === 'fiscalite' && measure.scope !== 'archive',
+).length;
+const balanceLabel =
+  budget.values.deficit < 0
+    ? t('Excédent public', 'Public surplus')
+    : t('Déficit public', 'Public deficit');
+---
+
+<Base
+  {title}
+  {language}
+  alternatePath={t(
+    '/en/economy/public-finances/',
+    '/economie/finances-publiques/',
+  )}
+  section={t('/economie/', '/en/economy/')}
+  description={t(
+    'Dépenses, recettes, déficit et dette de la France selon l’Insee. Consultez les comptes annuels et les propositions fiscales des candidats.',
+    'Insee data on French public spending, revenue, the budget balance and debt, alongside candidates’ tax proposals.',
+  )}
+>
+  <header class="accounts-heading">
+    <div>
+      <p class="accounts-place">
+        {t('France · Comptes nationaux', 'France · National accounts')}
+      </p>
+      <h1>{title}</h1>
+    </div>
+    <a class="accounts-source" href={source.url}>
+      <Icon name="source" /> {t('Tableau de l’Insee ↗', 'Insee data table ↗')}
+    </a>
+  </header>
+  <p class="section-space">
+    <a
+      href={t(
+        '/economie/simulateur-budgetaire/',
+        '/en/simulators/public-finances/',
+      )}
+    >
+      {t('Simulateur des finances publiques ↗', 'Public finances calculator ↗')}
+    </a>
+    ·{' '}
+    <a href={t('/economie/scenarios/dette/', '/en/simulators/public-debt/')}>
+      {t('Trajectoires de dette publique ↗', 'Public debt scenarios ↗')}
+    </a>
+  </p>
+  <p class="section-space">
+    <a href="/dossiers/suppression-regions-contre-chiffrage/" hreflang="fr">
+      {t(
+        'Suppression des régions · annonce et comptes de l’OFGL ↗',
+        'Abolishing the regions · proposal and local government accounts (French) ↗',
+      )}
+    </a>
+  </p>
+  <section class="accounts" aria-labelledby="accounts-title">
+    <div class="accounts-sub">
+      <h2 id="accounts-title">
+        {t('Comptes publics de', 'Public accounts for')} {budget.year}
+      </h2>
+      <p>
+        Insee ·{' '}
+        {en
+          ? statuses[budget.status] + ' data'
+          : 'Données ' +
+            statuses[budget.status].toLocaleLowerCase('fr-FR')}{' '}
+        · <time datetime={budget.published}>{date(budget.published)}</time>
+      </p>
+    </div>
+    <div class="accounts-pair">
+      <article class="accounts-flows">
+        <header>
+          <span class="account-icon">
+            <Icon name="exchange" />
+          </span>
+          <h3>
+            {t(
+              'Recettes et dépenses de l’année',
+              'Annual revenue and spending',
+            )}
+          </h3>
+        </header>
+        <div class="flow-numbers">
+          <div>
+            <span>
+              <i class="sample spending-sample"></i>
+              {t('Dépenses', 'Spending')}
+            </span>
+            <strong>
+              {number(budget.values.spending)}{' '}
+              <small>{t('% du PIB', '% of GDP')}</small>
+            </strong>
+          </div>
+          <div>
+            <span>
+              <i class="sample revenue-sample"></i>
+              {t('Recettes', 'Revenue')}
+            </span>
+            <strong>
+              {number(budget.values.revenue)}{' '}
+              <small>{t('% du PIB', '% of GDP')}</small>
+            </strong>
+          </div>
+        </div>
+        <PublicAccountsChart rows={years} kind="flows" {language} />
+        <div class="flow-balance">
+          <Icon name="fiscalite" />
+          <span>
+            {balanceLabel} {t('en', 'in')} {budget.year}
+          </span>
+          <strong>
+            {number(Math.abs(budget.values.deficit))}{' '}
+            {t('% du PIB', '% of GDP')}
+          </strong>
+        </div>
+      </article>
+      <article class="accounts-debt">
+        <header>
+          <span class="account-icon">
+            <Icon name="layers" />
+          </span>
+          <h3>{t('Dette en fin d’année', 'Year-end debt')}</h3>
+        </header>
+        <div class="debt-number">
+          <span>
+            {t(
+              'Dette brute au sens de Maastricht',
+              'Gross debt under the Maastricht definition',
+            )}
+          </span>
+          <strong>
+            {number(budget.values.debt)}{' '}
+            <small>{t('% du PIB', '% of GDP')}</small>
+          </strong>
+        </div>
+        <PublicAccountsChart rows={years} kind="debt" {language} />
+        <p>
+          {t(
+            'Encours de dette des administrations publiques à la fin de',
+            'Outstanding general government debt at the end of',
+          )}{' '}
+          {budget.year}.
+        </p>
+      </article>
+    </div>
+    <details class="accounts-values">
+      <summary>
+        {t('Tableau des comptes annuels', 'Annual accounts table')} ·{' '}
+        {years[0].year} {t('à', 'to')} {budget.year}
+      </summary>
+      <p>
+        {t(
+          budget.scope,
+          'France, general government, annual national accounts, 2020 base year.',
+        )}
+        {t(
+          'Chaque valeur est exprimée en pourcentage du PIB. Un solde négatif correspond à un déficit.',
+          'All figures are percentages of GDP. A negative balance indicates a deficit.',
+        )}
+      </p>
+      <div
+        class="accounts-scroll"
+        role="region"
+        aria-label={t('Valeurs des comptes annuels', 'Annual accounts figures')}
+        tabindex="0"
+      >
+        <table>
+          <caption>
+            {t(
+              'Finances publiques françaises · % du PIB',
+              'French public finances · % of GDP',
+            )}
+          </caption>
+          <thead>
+            <tr>
+              {[
+                t('Année', 'Year'),
+                t('Dépenses', 'Spending'),
+                t('Recettes', 'Revenue'),
+                t('Solde', 'Balance'),
+                t('Dette brute', 'Gross debt'),
+                t('Données', 'Status'),
+              ].map((label) => (
+                <th scope="col">{label}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {years.map((row) => (
+              <tr>
+                <th scope="row">{row.year}</th>
+                <td>{number(row.values.spending)}</td>
+                <td>{number(row.values.revenue)}</td>
+                <td>{number(-row.values.deficit)}</td>
+                <td>{number(row.values.debt)}</td>
+                <td>{statuses[row.status]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+  <section aria-labelledby="tax-links" class="accounts-programmes">
+    <h2 id="tax-links">
+      {t(
+        'Fiscalité et budgets des programmes',
+        'Tax policy and programme costings',
+      )}
+    </h2>
+    <nav
+      aria-label={t(
+        'Explorer les propositions fiscales',
+        'Explore tax proposals',
+      )}
+    >
+      <a href={t('/themes/fiscalite/', '/en/topics/budget/')}>
+        <Icon name="mesures" />
+        <span>
+          <strong>{t('Propositions fiscales', 'Tax proposals')}</strong>
+          <small>
+            {number(count)} {t('fiches hors archives', 'non-archived records')}
+          </small>
+        </span>
+        <Icon name="arrow" />
+      </a>
+      <a href={t('/comparer/?theme=fiscalite', '/en/compare/?topic=budget')}>
+        <Icon name="exchange" />
+        <span>
+          <strong>{t('Comparer les programmes', 'Compare programmes')}</strong>
+          <small>{t('Choisir les candidats', 'Choose the candidates')}</small>
+        </span>
+        <Icon name="arrow" />
+      </a>
+      <a href={t('/budget-programmes/', '/en/programme-budgets/')}>
+        <Icon name="euro" />
+        <span>
+          <strong>
+            {t('Chiffrages des programmes', 'Programme costings')}
+          </strong>
+          <small>
+            {t(
+              'Montants, périodes et financements annoncés',
+              'Published amounts, periods and funding',
+            )}
+          </small>
+        </span>
+        <Icon name="arrow" />
+      </a>
+    </nav>
+    <a
+      class="accounts-method"
+      href="/dossiers/lire-un-programme/"
+      hreflang="fr"
+    >
+      {t(
+        'Comment lire un engagement économique ↗',
+        'How to read an economic proposal (French) ↗',
+      )}
+    </a>
+  </section>
+</Base>
+<style>
+  .accounts-heading,
+  .accounts-sub,
+  .accounts article header,
+  .accounts-source,
+  .accounts-programmes a {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  .accounts-heading,
+  .accounts-sub {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .accounts-heading {
+    padding: 0.3rem 0 1rem;
+    border-bottom: 1px solid #9bb0b7;
+  }
+  .accounts-place {
+    margin: 0 0 0.15rem;
+    font: 0.83rem/1.5 var(--mono);
+    color: #325e6c;
+  }
+  .accounts-heading h1 {
+    font-size: clamp(1.5rem, 2.1vw, 1.75rem);
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+  }
+  .accounts-source {
+    min-height: 2.6rem;
+    border: 1px solid #9ab6bb;
+    border-radius: 0.55rem;
+    padding: 0.38rem 0.75rem;
+    font-size: 0.85rem;
+    background: #f7faf9;
+    font-weight: 620;
+    text-decoration: none;
+  }
+  .accounts-source:hover {
+    color: #084c56;
+    text-decoration: underline;
+  }
+  .accounts {
+    margin: 1.3rem 0;
+  }
+  .accounts-sub {
+    align-items: baseline;
+    margin-bottom: 0.7rem;
+  }
+  .accounts-sub h2,
+  .accounts-programmes h2 {
+    font-size: 1.17rem;
+  }
+  .accounts-sub p,
+  .accounts-method {
+    color: #425e6a;
+    font-size: 0.84rem;
+  }
+  .accounts-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+  .accounts article {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: clamp(1rem, 2.2vw, 1.65rem);
+    border-radius: 0.95rem;
+  }
+  .accounts-flows {
+    --spending: #0a6568;
+    --revenue: #2b527c;
+    --chart-muted: #405d68;
+    --chart-grid: #aabfc2;
+    border: 1px solid #a9bfc5;
+    background: linear-gradient(135deg, #fbfdfb, #eef5f4);
+    color: #183847;
+  }
+  .accounts-flows .account-icon {
+    color: #105e62;
+    background: #d7ece6;
+  }
+  .accounts-debt {
+    --debt-line: #8de3d2;
+    --chart-muted: #cbdde0;
+    --chart-grid: #52717f;
+    border: 1px solid #33545d;
+    background: linear-gradient(125deg, #112d3a 12%, #1c4650);
+    color: #f1f8f7;
+  }
+  .accounts-debt .account-icon {
+    color: #ace8dc;
+    background: #285461;
+  }
+  .account-icon {
+    padding: 0.42rem;
+    display: grid;
+    border-radius: 0.5rem;
+  }
+  .account-icon .icon {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+  .accounts article h3 {
+    font-size: 1.08rem;
+    font-weight: 630;
+    line-height: 1.25;
+  }
+  .flow-numbers {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: clamp(1rem, 4vw, 3rem);
+    row-gap: 0.3rem;
+  }
+  .flow-numbers div,
+  .debt-number {
+    display: grid;
+    gap: 0.1rem;
+  }
+  .flow-numbers span,
+  .debt-number span {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+    font-size: 0.86rem;
+  }
+  .flow-numbers strong,
+  .debt-number strong {
+    color: inherit;
+    font-size: clamp(1.85rem, 3.4vw, 2.8rem);
+    line-height: 1.12;
+    font-weight: 580;
+    letter-spacing: -0.045em;
+    font-variant-numeric: tabular-nums;
+  }
+  .flow-numbers strong small,
+  .debt-number strong small {
+    font-size: 0.87rem;
+    font-weight: 550;
+    letter-spacing: 0;
+  }
+  .debt-number strong {
+    color: var(--debt-line);
+  }
+  .sample {
+    width: 1rem;
+    border-top: 3px solid var(--spending);
+  }
+  .revenue-sample {
+    border-color: var(--revenue);
+    border-top-style: dashed;
+  }
+  .flow-balance,
+  .accounts-debt > p {
+    margin-top: auto;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--chart-grid);
+    font-size: 0.86rem;
+  }
+  .flow-balance {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .flow-balance strong {
+    margin-inline-start: auto;
+    font-variant-numeric: tabular-nums;
+  }
+  .accounts-values {
+    margin-top: 0.65rem;
+    padding: 0.35rem 0.85rem;
+    background: #f3f7f6;
+    border: 1px solid #b6c7cb;
+    border-radius: 0.55rem;
+  }
+  .accounts-values summary {
+    cursor: pointer;
+    padding: 0.45rem 0;
+    font-size: 0.89rem;
+    font-weight: 600;
+  }
+  .accounts-values p,
+  .accounts-values caption {
+    font-size: 0.85rem;
+    color: #3b5965;
+    text-align: left;
+  }
+  .accounts-scroll {
+    overflow-x: auto;
+  }
+  .accounts-values table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .accounts-values :is(th, td, caption) {
+    padding: 0.4rem 0.45rem;
+  }
+  .accounts-values :is(th, td) {
+    border-bottom: 1px solid #cad6d8;
+    text-align: right;
+  }
+  .accounts-values :is(th, td):first-child,
+  .accounts-values :is(th, td):last-child {
+    text-align: left;
+  }
+  .accounts-programmes nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 0.6rem;
+    margin: 0.6rem 0;
+  }
+  .accounts-programmes nav a {
+    padding: 0.85rem;
+    background: #f7faf9;
+    border: 1px solid #abc0c6;
+    border-radius: 0.65rem;
+    text-decoration: none;
+  }
+  .accounts-programmes a span {
+    display: grid;
+  }
+  .accounts-programmes a small {
+    color: #435d69;
+    line-height: 1.35;
+  }
+  .accounts-programmes a .icon {
+    flex: none;
+    color: #22616a;
+  }
+  .accounts-programmes a .icon:last-child {
+    margin-left: auto;
+  }
+  .accounts-programmes a:hover strong {
+    text-decoration: underline;
+  }
+  @media (max-width: 46rem) {
+    .accounts-pair {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media print {
+    .accounts-debt {
+      --debt-line: #124253;
+      --chart-muted: #243d42;
+      --chart-grid: #8a9aa1;
+      color: #142e3b;
+      background: white;
+    }
+  }
+</style>

@@ -172,11 +172,14 @@ const current = catalogue.rows.filter(
           {r.status === 'hors_series' && (
             <p>
               <a
-                href={'/sondages/enquetes/#notice-' + r.downloadId}
-                hreflang="fr"
+                href={
+                  (en ? '/en/polls/other-studies/' : '/sondages/enquetes/') +
+                  '#notice-' +
+                  r.downloadId
+                }
               >
                 {en
-                  ? 'Results and survey scope (French)'
+                  ? 'Results and survey scope'
                   : 'Voir les résultats et leur périmètre'}
               </a>
             </p>

@@ -89,7 +89,7 @@ const names = new Map(
     </a>
   </header>
   <p>
-    <a href={t('/documents/couverture/', '/en/coverage/')}>
+    <a href={t('/documents/couverture/', '/en/documents/coverage/')}>
       {t(
         'Mesurer la couverture des propositions',
         'Check the coverage of proposals',
@@ -97,8 +97,12 @@ const names = new Map(
       ↗
     </a>{' '}
     ·
-    <a href={t('/documents/echantillon/', '/en/compare/')}>
-      {t('Trois propositions dans dix comparateurs', 'Compare proposals')} ↗
+    <a href={t('/documents/echantillon/', '/en/documents/sample/')}>
+      {t(
+        'Trois propositions dans dix comparateurs',
+        'Three proposals across ten election trackers',
+      )}{' '}
+      ↗
     </a>
   </p>
   {english && (

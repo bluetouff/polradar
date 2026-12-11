@@ -47,6 +47,13 @@ export function englishPollText(evidence: Evidence) {
 export const englishPollSurveyPath = (surveyId: string) =>
   '/en/polls/' + surveyId + '/';
 
+export function englishPollRecordPath(id: string) {
+  const poll = polls.get(id);
+  return poll
+    ? englishPollSurveyPath(poll.surveyId ?? 'observation-' + id) + '#' + id
+    : '/sondages/#enquete=' + id;
+}
+
 export const englishPollSurveys = [
   ...Map.groupBy(
     documentedPolls,
