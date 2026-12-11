@@ -3,9 +3,9 @@
   --radar-muted: #405d64;
   --radar-a: #226e64;
   --radar-b: #6f4f83;
-  --radar-hairline: #c4d6d3;
-  --radar-paper: #fffcf6;
-  --radar-tint: #e7f2ef;
+  --radar-hairline: var(--line);
+  --radar-paper: var(--sheet);
+  --radar-tint: var(--light);
   --radar-event: #9c471d;
   font-size: 1rem;
   font-variant-numeric: tabular-nums;
@@ -16,25 +16,20 @@
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 0.25rem 0.8rem;
   margin-bottom: 1.1rem;
-  padding: clamp(0.75rem, 2vw, 1.3rem) clamp(0.8rem, 3vw, 1.6rem);
-  border: 1px solid #33565f;
-  border-radius: 0.95rem;
-  color: #f7fbfa;
-  background:
-    radial-gradient(ellipse at top right, #386262, transparent 70%),
-    linear-gradient(115deg, #172f3d, #193c43);
-  box-shadow: inset 0 1px #ffffff18;
+  padding: 0 0 0.9rem;
+  color: var(--ink);
+  border-bottom: 1px solid var(--ink);
 }
 .radar-intro h1 {
   margin: 0;
   color: inherit;
-  font-size: 1.75rem;
+  font: 570 clamp(1.5rem, 2.2vw, 1.75rem)/1.15 var(--serif);
   line-height: 1.1;
   letter-spacing: -0.035em;
 }
 .radar-intro p {
   margin: 0;
-  color: #e3f2ef;
+  color: var(--muted);
 }
 .radar-intro .radar-cutoff {
   font-size: 0.86rem;
@@ -57,23 +52,23 @@
   gap: 0.65rem;
   min-width: 0;
   padding: 0.55rem 0.7rem;
-  border-block-start: 1px solid #87b0af70;
-  color: #f7fbfa;
+  border-block-start: 1px solid var(--line);
+  color: var(--ink);
   line-height: 1.2;
   text-decoration: none;
 }
 .radar-paths a:hover,
 .radar-paths a:focus-visible {
-  border-color: #b8e4da;
-  background: #e2fffa20;
+  border-color: var(--ink);
+  background: var(--light);
 }
 .radar .radar-paths a:focus-visible {
-  outline-color: #e1fbf3;
+  outline-color: var(--blue);
 }
 .radar-paths small {
   display: block;
   margin-top: 0.16rem;
-  color: #d3ebe6;
+  color: var(--muted);
   font-size: 0.85rem;
 }
 .radar-path-icon {
@@ -82,17 +77,9 @@
   place-items: center;
   inline-size: 2rem;
   block-size: 2rem;
-  color: #194844;
-  background: #b9e2d7;
-  border-radius: 0.45rem;
-}
-.radar-paths a:nth-child(2) .radar-path-icon {
-  background: #dcd0eb;
-  color: #53386d;
-}
-.radar-paths a:nth-child(3) .radar-path-icon {
-  background: #f1d8b8;
-  color: #744120;
+  color: var(--blue);
+  background: var(--light);
+  border-radius: 50%;
 }
 .radar-section {
   scroll-margin-top: 1.1rem;
@@ -106,7 +93,7 @@
 }
 .radar-section h2 {
   margin: 0 0 0.55rem;
-  font-size: 1.5rem;
+  font: 560 1.5rem/1.16 var(--serif);
   line-height: 1.16;
   letter-spacing: -0.029em;
 }
@@ -122,14 +109,14 @@
   min-width: 0;
   overflow-wrap: anywhere;
   border: 1px solid var(--radar-hairline);
-  border-radius: 1rem;
+  border-radius: var(--surface-radius);
   background: var(--radar-paper);
   scroll-margin-top: 1rem;
 }
 .radar-panel-header {
   padding: 0.85rem clamp(0.7rem, 2.6vw, 1.35rem) 0.75rem;
   border-radius: 1rem 1rem 0 0;
-  background: linear-gradient(110deg, #eaf3ed, #e3edf0);
+  background: var(--light);
 }
 .radar-panel-header p {
   margin: 0;
@@ -183,7 +170,7 @@
   overflow-wrap: anywhere;
   border: 1px solid var(--line);
   border-radius: 0.65rem;
-  background: #fcfcf8;
+  background: var(--sheet);
   padding: 0.75rem clamp(0.7rem, 2vw, 1.1rem);
 }
 .radar-detail + .radar-detail {

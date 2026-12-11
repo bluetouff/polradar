@@ -1,5 +1,11 @@
 ---
-import { mobileNavigation, primaryNavigation } from '../lib/navigation';
+import SupportLink from './SupportLink.astro';
+import {
+  frontNavigation,
+  frontShortcuts,
+  mobileNavigation,
+  primaryNavigation,
+} from '../lib/navigation';
 import Icon from './Icon.astro';
 import '../styles/site-navigation.css';
 
@@ -11,12 +17,16 @@ const path = Astro.url.pathname;
 const active = primaryNavigation.find(({ sections }) =>
   sections.some((section) => current === section || path.startsWith(section)),
 );
+const front = path === '/';
 const entries = [
-  ...mobileNavigation.map((item) => ({ ...item, visibility: 'mobile-only' })),
-  ...primaryNavigation.map((item) => ({
+  ...(front ? frontShortcuts : mobileNavigation).map((item) => ({
+    ...item,
+    visibility: 'mobile-only',
+  })),
+  ...(front ? frontNavigation : primaryNavigation).map((item) => ({
     url: item.url,
     label: item.label,
-    icon: item.url === '/radar/' ? 'sondages' : undefined,
+    icon: undefined,
     visibility: 'desktop-only',
   })),
 ];
@@ -48,4 +58,5 @@ const entries = [
       <span>{item.label}</span>
     </a>
   ))}
+  {front && <SupportLink compact />}
 </nav>

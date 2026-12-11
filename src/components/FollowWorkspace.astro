@@ -360,11 +360,11 @@ const themeLabel = (theme: (typeof themes)[number]) =>
     align-items: center;
     justify-content: space-between;
     gap: 0.35rem 1rem;
-    padding: 0.6rem 0.85rem;
+    padding: 0 0 0.55rem;
     margin-block-end: 1rem;
-    border-radius: 0.62rem;
-    color: #e8f4ef;
-    background: var(--night-gradient, #173746);
+    border-block-end: 1px solid var(--line);
+    color: var(--ink);
+    background: var(--sheet);
   }
   .follow-workspace-bar nav {
     display: flex;
@@ -384,7 +384,7 @@ const themeLabel = (theme: (typeof themes)[number]) =>
     font-size: 0.86rem;
   }
   .follow-workspace-bar nav a:is(:hover, :focus-visible) {
-    background: #e8f4ef;
+    background: var(--light);
     color: #173746;
   }
   .follow-workspace-bar .icon {
@@ -394,7 +394,7 @@ const themeLabel = (theme: (typeof themes)[number]) =>
   }
   #follow-status {
     margin: 0;
-    color: #c4dfd9;
+    color: var(--muted);
   }
   #follow-status:empty {
     display: none;
@@ -413,8 +413,8 @@ const themeLabel = (theme: (typeof themes)[number]) =>
   .follow-index {
     min-width: 0;
     border: 1px solid var(--line);
-    border-radius: 0.68rem;
-    background: #fffefa;
+    border-radius: var(--surface-radius);
+    background: var(--sheet);
     padding: 0 clamp(0.65rem, 2vw, 1.15rem) 0.7rem;
   }
   .follow-index-heading {
@@ -432,7 +432,7 @@ const themeLabel = (theme: (typeof themes)[number]) =>
   }
   .follow-index-heading h2 {
     margin: 0;
-    font-size: 1.2rem;
+    font: 560 1.4rem/1.2 var(--serif);
   }
   .follow-index-heading span {
     margin-inline-start: auto;
@@ -454,7 +454,7 @@ const themeLabel = (theme: (typeof themes)[number]) =>
     min-height: 2.75rem;
     border: 1px solid #9bb3b0;
     border-radius: 0.42rem;
-    background: #f6f9f6;
+    background: var(--light);
     color: var(--ink);
     font: inherit;
   }

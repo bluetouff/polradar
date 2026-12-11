@@ -5,17 +5,17 @@
   justify-content: space-between;
   gap: 0.55rem 1.5rem;
   margin-block-end: clamp(1rem, 2.5vw, 1.6rem);
-  padding: clamp(0.95rem, 2.5vw, 1.8rem);
-  border: 1px solid #315c68;
-  border-radius: var(--surface-radius);
-  background: linear-gradient(113deg, #112936, #16444d);
-  color: #f0fafb;
+  padding: 0.25rem 0 1rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
   overflow-wrap: anywhere;
 }
 .brief-index-header > div {
   min-inline-size: 0;
 }
 .brief-index-header h1 {
+  font-family: var(--serif);
+  font-weight: 560;
   font-size: clamp(1.5rem, 2.2vw, 1.75rem);
   text-wrap: balance;
 }
@@ -23,13 +23,13 @@
   display: block;
   inline-size: 1.6rem;
   margin-block-end: 0.55rem;
-  border-block-start: 2px solid #addfd9;
+  border-block-start: 2px solid var(--carmine);
   content: '';
 }
 .brief-index-header p {
   max-inline-size: 63ch;
   margin-block-start: 0.4rem;
-  color: #d5e8ec;
+  color: var(--muted);
   font-size: 0.95rem;
 }
 .brief-index-links {
@@ -44,15 +44,15 @@
   gap: 0.4rem;
   min-block-size: var(--target-size);
   max-inline-size: 100%;
-  color: #f0fafb;
+  color: var(--blue);
   font-size: 0.86rem;
 }
 .brief-index-links .icon {
-  color: #addfd9;
+  color: var(--blue);
 }
 .brief-index-links a:hover {
-  color: #addfd9;
+  color: var(--blue);
 }
 .brief-index-links a:focus-visible {
-  outline-color: #addfd9;
+  outline-color: var(--blue);
 }

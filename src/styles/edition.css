@@ -414,7 +414,7 @@
     gap: 0.7rem;
     padding: 0.85rem 1rem;
     color: #1e414e;
-    background: linear-gradient(110deg, #eaf2f4, #d2e2e7);
+    background: var(--light);
     border-radius: 0.58rem;
     cursor: pointer;
     font-weight: 650;

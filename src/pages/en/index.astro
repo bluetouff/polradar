@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
-import HomeCover from '../../components/HomeCover.astro';
 import HomeBriefs from '../../components/HomeBriefs.astro';
 import HomeSignals from '../../components/HomeSignals.astro';
 import HomeEvidence from '../../components/HomeEvidence.astro';
@@ -101,7 +100,6 @@ const register = [
   title="French presidential election 2027"
   description="Follow France’s 2027 presidential election in English. Compare candidates, read the campaign briefs and explainers, and check original documents and polling notices."
 >
-  <HomeCover language="en" />
   <HomeBriefs language="en">
     <section slot="radar" class="home-radar" aria-labelledby="home-radar-title">
       <a href={poll ? '/en/radar/#' + poll.id : '/en/radar/'}>

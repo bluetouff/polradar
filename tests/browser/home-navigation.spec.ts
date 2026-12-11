@@ -59,9 +59,9 @@ test('les accès mobiles restent disponibles après défilement', async ({
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Navigation principale' });
   await expect(nav.getByRole('link')).toHaveText([
-    'Le Radar',
-    'Recherche',
+    'Explorer',
     'Comparer',
+    'Sondages',
     'Mon suivi',
   ]);
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
@@ -69,6 +69,8 @@ test('les accès mobiles restent disponibles après défilement', async ({
   expect(dock).not.toBeNull();
   expect(dock!.height).toBeGreaterThanOrEqual(44);
   expect(dock!.y + dock!.height).toBeCloseTo(800, 0);
+  await nav.getByRole('link', { name: 'Explorer' }).press('Enter');
+  await expect(page).toHaveURL(/\/rubriques\/$/);
   const radar = nav.getByRole('link', { name: 'Le Radar' });
   await radar.focus();
   await page.keyboard.press('Enter');
@@ -78,7 +80,8 @@ test('les accès mobiles restent disponibles après défilement', async ({
   await page.locator('.masthead .wordmark').press('Enter');
   await expect(page.locator('main h1')).toContainText('Présidentielle');
 
-  const search = nav.getByRole('link', { name: 'Recherche' });
+  const search = page.locator('.masthead-search');
+  await expect(search).toBeVisible();
   await search.focus();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/recherche\/$/);
@@ -133,6 +136,9 @@ test('le calendrier reste lisible avec des caractères agrandis sur mobile', asy
     );
   expect(overflow).toBe(false);
   await expect(calendar.locator('time[datetime]')).toHaveCount(2);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(320);
   await expect(
     calendar.getByRole('link', { name: 'Calendrier électoral' }),
   ).toHaveAttribute('href', '/reperes/');
@@ -226,18 +232,28 @@ test('Explorer complète les liens principaux et donne accès à l’annuaire', 
         .evaluateAll((links) => links.map((link) => link.getAttribute('href')));
     const primary = await hrefs('.site-navigation a:visible');
     if (width > 760) {
-      expect(primary.slice(1, 4)).toEqual([
+      expect(primary).toEqual([
+        '/',
+        '/candidats/',
+        '/comparer/',
         '/sondages/',
         '/radar/',
-        '/breves/',
+        '/votes/',
+        '/territoires/',
+        'https://l0g.fr/soutenir/',
       ]);
+      await expect(page.locator('.home-brief-more')).toHaveAttribute(
+        'href',
+        '/breves/',
+      );
     }
     const explorer = await hrefs('.site-directory nav a:visible');
     expect(new Set(explorer).size).toBe(explorer.length);
     expect(explorer.filter((link) => primary.includes(link))).toEqual([]);
     expect(explorer.length).toBeLessThanOrEqual(15);
-    for (const path of ['/api/', '/mcp/', '/sources/', '/rubriques/'])
+    for (const path of ['/api/', '/mcp/', '/sources/'])
       expect(explorer).toContain(path);
+    expect([...primary, ...explorer]).toContain('/rubriques/');
     const bounds = (await panel.boundingBox())!;
     const dock =
       width <= 760
@@ -300,7 +316,7 @@ test('l’illustration de l’Élysée et les brèves précèdent les six accès
       '.election-cover .cover-illustration img',
     );
     const news = page.getByRole('region', { name: 'Brèves de campagne' });
-    const radar = news.getByRole('region', { name: 'Le Radar', exact: true });
+    const radar = page.getByRole('region', { name: 'Le Radar', exact: true });
     const radarLink = radar.getByRole('link');
     const choices = page.getByRole('navigation', { name: 'Par où commencer' });
     const links = choices.getByRole('link');
@@ -327,7 +343,15 @@ test('l’illustration de l’Élysée et les brèves précèdent les six accès
       const art = (await illustration.boundingBox())!;
       const articles = (await news.boundingBox())!;
       const tools = (await choices.boundingBox())!;
-      expect(art.y).toBeLessThan(articles.y);
+      if (width > 760) {
+        expect(art.x + art.width).toBeLessThan(articles.x);
+        expect(Math.abs(art.y - articles.y)).toBeLessThan(3);
+      } else {
+        expect(art.y + art.height).toBeLessThanOrEqual(articles.y);
+      }
+      await expect(news.locator('article img')).toHaveCount(3);
+      await expect(illustration).toHaveAttribute('fetchpriority', 'high');
+      await expect(page.locator('img[fetchpriority=high]')).toHaveCount(1);
       expect(articles.y + articles.height).toBeLessThanOrEqual(tools.y);
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
@@ -452,4 +476,37 @@ test('la fiche ouvre le comparateur sur la bonne question et la bonne candidatur
     'fiscalite-csg-salaires',
   );
   await expect(page.locator('#compare-candidate-0')).toHaveValue('lisnard');
+});
+
+test('la Une conserve le papier blanc, ses pictogrammes et les liens vers les données', async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  for (const path of ['/', '/en/']) {
+    await page.goto(path);
+    for (const width of [320, 390, 768, 1280]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.evaluate(() => document.fonts.ready);
+      await expect(page.locator('.page-column')).toHaveCSS(
+        'background-color',
+        'rgb(255, 255, 255)',
+      );
+      await expect(page.locator('.directory-trigger-icon .icon')).toHaveCSS(
+        'mask-image',
+        /pictos-menu/,
+      );
+      const brand = await page.locator('.masthead .wordmark').boundingBox();
+      expect(Math.abs(brand!.x + brand!.width / 2 - width / 2)).toBeLessThan(2);
+      await expect(page.locator('.pledges a')).toHaveCount(2);
+      await expect(page.locator('.focus-poll a')).toHaveAttribute(
+        'href',
+        /\.pdf#page=17$/,
+      );
+      await expect(page.locator('.focus-poll')).toContainText('OpinionWay');
+      await expect(page.locator('.focus-poll')).toContainText('944');
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBeLessThanOrEqual(width);
+    }
+  }
 });
