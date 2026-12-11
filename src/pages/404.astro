@@ -1,10 +1,103 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
 ---
 
-<Base title="Page introuvable" noindex>
-  <header class="page-title">
-    <h1>Page introuvable</h1>
-    <p>Cette adresse ne correspond à aucune page du site.</p>
-  </header>
+<Base title="Page introuvable" noindex share={false}>
+  <section class="missing-page" aria-labelledby="missing-page-title">
+    <p class="missing-code">404</p>
+    <div class="missing-body">
+      <h1 id="missing-page-title">Page introuvable</h1>
+      <p>
+        Si vous cherchez une fiche, un candidat ou un chiffre, lancez une
+        recherche dans Polradar.
+      </p>
+      <div class="missing-actions">
+        <a class="button primary" href="/recherche/">
+          <Icon name="search" /> Rechercher
+        </a>
+        <a class="button" href="/">
+          Retour à l’accueil
+        </a>
+      </div>
+      <nav class="missing-direct" aria-label="Rubriques de Polradar">
+        <a href="/radar/">
+          Le Radar <Icon name="arrow" />
+        </a>
+        <a href="/candidats/">
+          Candidats <Icon name="arrow" />
+        </a>
+        <a href="/economie/">
+          Indicateurs économiques <Icon name="arrow" />
+        </a>
+      </nav>
+    </div>
+  </section>
 </Base>
+<style>
+  .missing-page {
+    max-width: 64rem;
+    margin: clamp(1rem, 5vw, 4rem) auto;
+    display: grid;
+    grid-template-columns: minmax(10rem, 0.52fr) minmax(0, 1fr);
+    border: 1px solid var(--line);
+    border-radius: 0.8rem;
+    overflow: hidden;
+    background: #fffefa;
+  }
+  .missing-code {
+    display: grid;
+    place-items: center;
+    margin: 0;
+    padding: 1rem;
+    background: var(--night-gradient, #173746);
+    color: #d3ebe0;
+    font: 530 clamp(3.75rem, 8vw, 7rem)/1 var(--mono);
+    letter-spacing: -0.07em;
+    font-variant-numeric: tabular-nums;
+  }
+  .missing-body {
+    min-width: 0;
+    padding: clamp(1rem, 4vw, 2.5rem);
+  }
+  .missing-body h1 {
+    margin: 0;
+    font: 550 clamp(1.5rem, 2.3vw, 1.75rem)/1.18 var(--serif);
+  }
+  .missing-body p {
+    max-width: 46ch;
+    margin: 0.65rem 0 0;
+    color: var(--muted);
+  }
+  .missing-actions,
+  .missing-direct {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.7rem;
+    margin-block-start: 1rem;
+  }
+  .missing-actions .icon,
+  .missing-direct .icon {
+    width: 1em;
+    height: 1em;
+    margin-inline-start: 0.25em;
+  }
+  .missing-direct {
+    padding-block-start: 0.6rem;
+    border-block-start: 1px solid var(--line);
+  }
+  .missing-direct a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: 0.86rem;
+  }
+  @media (max-width: 43rem) {
+    .missing-page {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .missing-code {
+      justify-items: start;
+    }
+  }
+</style>

@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import history from '../../src/data/daily-updates.json' with { type: 'json' };
+import { pageSize } from '../../src/lib/pagination';
 
 test.use({ javaScriptEnabled: false });
 
@@ -35,4 +36,28 @@ test('les derniers passages restent liés et les anciens justificatifs sont lisi
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(365);
+});
+
+test.describe('Pagination des collectes archivées', () => {
+  test.use({ javaScriptEnabled: true });
+
+  test('un lien vers un ancien passage restaure la page correspondante', async ({
+    page,
+  }) => {
+    test.skip(
+      history.length <= pageSize,
+      'Le journal tient sur une seule page',
+    );
+    const oldest = history.at(-1)!;
+    const anchor = '#passage-' + oldest.run + '-' + oldest.attempt;
+    await page.goto('/mises-a-jour/archives/');
+    await expect(page.locator('.daily-run:visible')).toHaveCount(pageSize);
+    await page.getByRole('link', { name: 'Page suivante' }).press('Enter');
+    await expect(page.locator('[aria-current=page]')).toHaveText('2');
+    await page.goto('/mises-a-jour/archives/' + anchor);
+    await expect(page.locator(anchor)).toBeInViewport();
+    await expect(page.locator('[aria-current=page]')).toHaveText(
+      String(Math.ceil(history.length / pageSize)),
+    );
+  });
 });

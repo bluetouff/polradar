@@ -30,6 +30,7 @@ interface Props {
   noindex?: boolean;
   canonicalPath?: string;
   publicationTool?: boolean;
+  share?: boolean;
   articlePublished?: string;
   lastModified?: string;
   frenchPath?: string;
@@ -42,6 +43,7 @@ const {
   section = '',
   mainClass,
   publicationTool = false,
+  share = true,
   articlePublished,
   lastModified,
   noindex = false,
@@ -243,7 +245,7 @@ const socialImageUrl = new URL(social.url, Astro.site);
             investigationPage(canonical.pathname) && (
               <InvestigationButton title={title} path={canonical.pathname} />
             )}
-          {!publicationTool && language === 'fr' && (
+          {share && !publicationTool && language === 'fr' && (
             <ShareLinks title={title} canonical={canonical} />
           )}
           {language === 'fr' && alternate && alternate.fr !== '/' && (

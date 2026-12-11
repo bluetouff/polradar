@@ -1,122 +1,485 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import PagedResults from './PagedResults.astro';
 import { radarCore } from '../lib/radar/data';
 import { formatDate, formatTimestamp } from '../lib/data';
 import { englishDate } from '../lib/english';
-import '../styles/radar.css';
 
 interface Props {
   language?: 'fr' | 'en';
 }
 const { language = 'fr' } = Astro.props;
 const en = language === 'en';
+const t = (fr: string, english: string) => (en ? english : fr);
 const formatDay = en ? englishDate : formatDate;
-const title = en ? 'Radar editions' : 'Éditions du Radar';
+const verifiedAt = (value: string) => formatTimestamp(value, language);
+const archiveLink = (url: string) => (en ? '/en' + url : url);
+const title = t('Éditions du Radar', 'Radar editions');
+
+const archives = radarCore.archives.map((row, rank) => ({ ...row, rank }));
+const byDate = Map.groupBy(archives, (row) => row.asOf);
+const days = [...byDate.entries()].sort(([a], [b]) => b.localeCompare(a));
 ---
 
 <Base
-  language={language}
-  title={title}
-  section={en ? '/en/radar/' : '/radar/'}
-  alternatePath={en ? '/radar/editions/' : '/en/radar/editions/'}
-  description={
-    en
-      ? 'Browse Radar editions verified on the live site, with their original data, methodology and revision.'
-      : 'Retrouvez une édition du Radar effectivement vérifiée en ligne avec la révision, la méthode et les données de l’époque.'
-  }
+  {language}
+  {title}
+  section={t('/radar/', '/en/radar/')}
+  alternatePath={t('/en/radar/editions/', '/radar/editions/')}
+  description={t(
+    'Retrouvez une édition du Radar effectivement vérifiée en ligne avec la révision, la méthode et les données de l’époque.',
+    'Browse Radar editions verified on the live site, with their original data, methodology and revision.',
+  )}
 >
-  <header class="page-title">
-    <h1>{title}</h1>
+  <header class="page-title feature-title">
+    <span class="feature-emblem">
+      <Icon name="historique" />
+    </span>
+    <div>
+      <h1>{title}</h1>
+      <p>
+        {t(
+          'Archives des données, des séries et de la méthode du Radar.',
+          'Archived Radar data, series and methodology.',
+        )}
+      </p>
+    </div>
+    <a class="button" href={t('/radar/', '/en/radar/')}>
+      {t('Dernière édition', 'Latest edition')} <Icon name="arrow" />
+    </a>
   </header>
-  <p>
-    <a href={en ? '/en/radar/' : '/radar/'}>
-      {en ? 'Latest edition' : 'Dernière édition'}
-    </a>{' '}
-    ·{' '}
-    <a href="/radar/rss.xml" hreflang="fr">
-      {en ? 'RSS feed (French)' : 'Flux RSS'}
-    </a>{' '}
-    · <a href="/api/radar/archives.json">{en ? 'JSON index' : 'Index JSON'}</a>
-  </p>
-  {radarCore.archives.length === 0 ? (
-    <p class="radar-absence">
-      {en
-        ? 'No earlier Radar edition has been verified on the live site yet.'
-        : 'Aucune édition antérieure du Radar n’a encore été vérifiée en ligne.'}
+  {archives.length === 0 ? (
+    <p class="notice">
+      {t(
+        'Aucune édition antérieure du Radar n’a encore été vérifiée en ligne.',
+        'No earlier Radar edition has been verified on the live site yet.',
+      )}
     </p>
   ) : (
-    <div>
-      <p>
-        {en
-          ? 'The earliest verified edition was observed on '
-          : 'Archives vérifiées à partir du '}
-        {formatTimestamp(radarCore.archives.at(-1)!.observedAt, language)}.{' '}
-        {en
-          ? 'The verification date records when the edition was confirmed to be live.'
-          : 'La date de vérification indique à partir de quel instant la présence de l’édition est attestée.'}
-      </p>
-      <div data-radar-date hidden class="radar-selector">
-        <label for="archive-date">
-          {en
-            ? 'Edition live on or before'
-            : 'Édition attestée au plus tard le'}
-        </label>
-        <input id="archive-date" type="date" />
-        <p
-          data-radar-date-result
-          data-empty={
-            en
-              ? 'No edition was verified on or before that date.'
-              : 'Aucune édition vérifiée à cette date.'
-          }
-          role="status"
-        ></p>
+    <>
+      <div class="archive-overview">
+        <p>
+          <strong>{archives.length}</strong>{' '}
+          {t('éditions archivées', 'archived editions')}
+        </p>
+        <p>
+          <strong>{days.length}</strong>{' '}
+          {days.length === 1
+            ? t('date d’arrêt', 'cut-off date')
+            : t('dates d’arrêt', 'cut-off dates')}
+        </p>
+        <div>
+          <a href="/radar/rss.xml" hreflang="fr">
+            <Icon name="rss" /> {t('Flux RSS', 'RSS feed (French)')}
+          </a>
+          <a href="/api/radar/archives.json">
+            <Icon name="source" /> {t('Index JSON', 'JSON index')}
+          </a>
+        </div>
       </div>
-      <ol class="radar-document-list">
-        {radarCore.archives.map((row) => (
-          <li data-archive-at={row.publishedAt ?? row.observedAt}>
-            <a href={en ? '/en' + row.url : row.url}>
-              {en ? 'Data as of' : 'Données arrêtées au'} {formatDay(row.asOf)}
-            </a>
-            <span>
-              {en ? 'Verified live on' : 'Vérifiée en ligne le'}{' '}
-              {formatTimestamp(row.observedAt, language)} ·{' '}
-              {en ? 'method' : 'méthode'} {row.methodVersion} ·{' '}
-              {row.sourceCommit.slice(0, 12)}
-              {row.withdrawal && (en ? ' · withdrawn' : ' · retirée')}
-            </span>
-          </li>
-        ))}
-      </ol>
-    </div>
+      <div class="archive-layout">
+        <aside
+          class="archive-query"
+          aria-label={t('Rechercher une édition', 'Find an edition')}
+        >
+          <form id="archive-date-form" hidden>
+            <label for="archive-date">
+              {t(
+                'Édition attestée au plus tard le',
+                'Edition live on or before',
+              )}
+            </label>
+            <div class="archive-date-controls">
+              <input id="archive-date" type="date" />
+              <button type="reset" class="button small">
+                {t('Effacer', 'Clear')}
+              </button>
+            </div>
+          </form>
+          <p>
+            {t(
+              'Première vérification conservée le',
+              'The earliest verified edition was observed on',
+            )}{' '}
+            <time datetime={archives.at(-1)!.observedAt}>
+              {verifiedAt(archives.at(-1)!.observedAt)}
+            </time>
+            .
+          </p>
+          <p>
+            {t(
+              'La date de vérification indique quand l’édition a été constatée en ligne.',
+              'The verification date records when the edition was confirmed to be live.',
+            )}
+          </p>
+        </aside>
+        <section aria-labelledby="archive-index-title">
+          <h2 id="archive-index-title">
+            {t('Éditions par date d’arrêt', 'Editions by cut-off date')}
+          </h2>
+          <div id="archive-match" hidden>
+            <p
+              id="archive-match-status"
+              role="status"
+              data-found={t('Données arrêtées au', 'Data as of')}
+              data-empty={t(
+                'Aucune édition vérifiée à cette date.',
+                'No edition was verified on or before that date.',
+              )}
+            ></p>
+            <div id="archive-match-entry"></div>
+          </div>
+          <PagedResults
+            id="editions-resultats"
+            editorial
+            footerOnly
+            {language}
+            label={t('Pages des dates d’arrêt', 'Pages of cut-off dates')}
+            total={days.length}
+          >
+            <ol class="archive-days" role="list">
+              {days.map(([day, versions]) => (
+                <li class="archive-day" data-archive-day>
+                  <h3>
+                    <time datetime={day}>{formatDay(day)}</time>
+                  </h3>
+                  <div
+                    class="archive-version archive-primary-version"
+                    data-archive-at={
+                      versions[0].publishedAt ?? versions[0].observedAt
+                    }
+                    data-archive-rank={versions[0].rank}
+                    data-archive-date={formatDay(day)}
+                  >
+                    <a
+                      href={archiveLink(versions[0].url)}
+                      aria-label={
+                        t('Ouvrir l’édition du ', 'Open the edition for ') +
+                        formatDay(day)
+                      }
+                    >
+                      {t('Ouvrir l’édition', 'Open edition')}{' '}
+                      <Icon name="arrow" />
+                    </a>
+                    <p>
+                      {t('Vérifiée le', 'Verified live on')}{' '}
+                      <time datetime={versions[0].observedAt}>
+                        {verifiedAt(versions[0].observedAt)}
+                      </time>
+                      {versions[0].withdrawal && (
+                        <strong> · {t('Retirée', 'Withdrawn')}</strong>
+                      )}
+                    </p>
+                    <p class="archive-method">
+                      {versions[0].methodVersion}{' '}
+                      <code>{versions[0].sourceCommit.slice(0, 12)}</code>
+                    </p>
+                  </div>
+                  {versions.length > 1 && (
+                    <details class="archive-history">
+                      <summary>
+                        {versions.length - 1}{' '}
+                        {versions.length === 2
+                          ? t('version antérieure', 'previous version')
+                          : t('versions antérieures', 'previous versions')}
+                      </summary>
+                      <PagedResults
+                        id={'editions-' + day}
+                        editorial
+                        footerOnly
+                        {language}
+                        label={
+                          t('Pages des versions du ', 'Version pages for ') +
+                          formatDay(day)
+                        }
+                        total={versions.length - 1}
+                      >
+                        <ol class="archive-versions" role="list">
+                          {versions.slice(1).map((row) => (
+                            <li data-archive-older>
+                              <div
+                                class="archive-version"
+                                data-archive-at={
+                                  row.publishedAt ?? row.observedAt
+                                }
+                                data-archive-rank={row.rank}
+                                data-archive-date={formatDay(day)}
+                              >
+                                <a
+                                  href={archiveLink(row.url)}
+                                  aria-label={
+                                    t('Édition du ', 'Edition for ') +
+                                    formatDay(day) +
+                                    t(', vérifiée le ', ', verified live on ') +
+                                    verifiedAt(row.observedAt)
+                                  }
+                                >
+                                  <time datetime={row.observedAt}>
+                                    {verifiedAt(row.observedAt)}
+                                  </time>
+                                </a>
+                                <p class="archive-method">
+                                  {row.methodVersion}{' '}
+                                  <code>{row.sourceCommit.slice(0, 12)}</code>
+                                  {row.withdrawal && (
+                                    <strong>{t('Retirée', 'Withdrawn')}</strong>
+                                  )}
+                                </p>
+                              </div>
+                            </li>
+                          ))}
+                        </ol>
+                      </PagedResults>
+                    </details>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </PagedResults>
+        </section>
+      </div>
+    </>
   )}
 </Base>
+
 <script>
-  const control = document.querySelector<HTMLElement>('[data-radar-date]');
+  import { domPager, listFilters, localPager } from '../scripts/pager';
+
+  const form = document.querySelector<HTMLFormElement>('#archive-date-form');
   const input = document.querySelector<HTMLInputElement>('#archive-date');
-  const result = document.querySelector<HTMLElement>(
-    '[data-radar-date-result]',
-  );
-  if (control && input && result) {
+  const index = document.getElementById('editions-resultats');
+  const matchPanel = document.getElementById('archive-match');
+  if (form && input && index && matchPanel) {
     const dates = new Intl.DateTimeFormat('sv-SE', {
       timeZone: 'Europe/Paris',
     });
-    const rows = [
-      ...document.querySelectorAll<HTMLLIElement>('[data-archive-at]'),
+    const versions = [
+      ...index.querySelectorAll<HTMLElement>('[data-archive-at]'),
+    ]
+      .sort(
+        (a, b) => Number(a.dataset.archiveRank) - Number(b.dataset.archiveRank),
+      )
+      .map((row) => ({
+        row,
+        date: dates.format(new Date(row.dataset.archiveAt!)),
+      }));
+    const groups = [
+      ...index.querySelectorAll<HTMLElement>('[data-archive-day]'),
     ];
-    const available = rows.map((row) => ({
-      row,
-      date: dates.format(new Date(row.dataset.archiveAt!)),
-    }));
-    control.hidden = false;
-    input.addEventListener('change', () => {
-      const match = input.value
-        ? available.find(({ date }) => date <= input.value)?.row
-        : undefined;
-      for (const row of rows)
-        row.hidden = Boolean(input.value) && row !== match;
-      result.textContent =
-        input.value && !match ? (result.dataset.empty ?? '') : '';
+    const status = matchPanel.querySelector<HTMLElement>(
+      '#archive-match-status',
+    )!;
+    const content = matchPanel.querySelector<HTMLElement>(
+      '#archive-match-entry',
+    )!;
+
+    for (const root of index.querySelectorAll<HTMLElement>(
+      '[data-paged-results]',
+    )) {
+      const rows = [
+        ...root.querySelectorAll<HTMLElement>('[data-archive-older]'),
+      ];
+      const show = localPager(
+        root,
+        ({ start, end }) => {
+          rows.forEach((row, i) => (row.hidden = i < start || i >= end));
+        },
+        6,
+      );
+      show(rows.length);
+    }
+
+    const paginate = domPager(index, () => restore(), {
+      size: 8,
+      fragment: 'editions-resultats',
     });
+    const restore = listFilters(form, [[input, 'attestee']], () => {
+      const value = input.value;
+      index.hidden = Boolean(value);
+      matchPanel.hidden = !value;
+      content.replaceChildren();
+      status.textContent = '';
+      if (value) {
+        const match = versions.find(({ date }) => date <= value)?.row;
+        if (match) {
+          status.textContent =
+            status.dataset.found + ' ' + match.dataset.archiveDate;
+          content.append(match.cloneNode(true));
+        } else status.textContent = status.dataset.empty ?? '';
+      } else paginate(groups);
+    });
+    restore();
   }
 </script>
+
+<style>
+  .archive-overview {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem clamp(0.9rem, 3vw, 2.8rem);
+    padding: 0.75rem clamp(0.9rem, 2vw, 1.5rem);
+    margin-block-end: 1.25rem;
+    color: #e9f4ed;
+    border-radius: 0.65rem;
+    background: linear-gradient(110deg, #193442, #20484b);
+  }
+  .archive-overview p {
+    margin: 0;
+    font-size: 0.85rem;
+  }
+  .archive-overview strong {
+    margin-inline-end: 0.3em;
+    font: 550 clamp(1.45rem, 3vw, 2.05rem)/1.2 var(--mono);
+  }
+  .archive-overview div {
+    display: flex;
+    flex-wrap: wrap;
+    margin-inline-start: auto;
+    gap: 0 1.1rem;
+  }
+  .archive-overview a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    min-height: 2.75rem;
+    color: inherit;
+    font-size: 0.86rem;
+  }
+  .archive-overview .icon,
+  .archive-version a .icon {
+    width: 0.9em;
+    height: 0.9em;
+  }
+  .archive-layout {
+    display: grid;
+    grid-template-columns: minmax(14rem, 0.38fr) minmax(0, 1fr);
+    gap: clamp(0.9rem, 3vw, 2.4rem);
+    align-items: start;
+  }
+  .archive-query {
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.58rem;
+    background: #eaf1ec;
+  }
+  .archive-query label {
+    font-size: 0.88rem;
+    font-weight: 650;
+  }
+  .archive-date-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-block: 0.55rem 0.8rem;
+  }
+  .archive-date-controls input {
+    flex: 1 1 10rem;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0.45rem 0.55rem;
+    border: 1px solid #9db4b1;
+    border-radius: 0.38rem;
+    background: #fffefa;
+    color: var(--ink);
+    font: inherit;
+  }
+  .archive-query p {
+    font-size: 0.86rem;
+    color: var(--muted);
+    margin: 0.45rem 0 0;
+  }
+  #archive-index-title {
+    margin: 0 0 0.62rem;
+    font-size: 1.18rem;
+  }
+  .archive-days,
+  .archive-versions {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .archive-days {
+    display: grid;
+    gap: 0.58rem;
+  }
+  .archive-day,
+  #archive-match {
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.56rem;
+    background: #fffefa;
+  }
+  .archive-day {
+    display: grid;
+    grid-template-columns: minmax(10rem, 0.63fr) minmax(0, 1fr);
+    gap: 0.35rem 1rem;
+    align-items: start;
+  }
+  .archive-day:first-child {
+    border-inline-start: 3px solid #297677;
+  }
+  .archive-day h3 {
+    margin: 0;
+    font: 550 1.14rem/1.3 var(--serif);
+  }
+  .archive-version a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    color: #21585b;
+    font-weight: 650;
+  }
+  .archive-version p {
+    margin: 0.15rem 0 0;
+    color: var(--muted);
+    font-size: 0.83rem;
+  }
+  .archive-version .archive-method {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 0.6rem;
+    font: 0.75rem/1.45 var(--mono);
+    overflow-wrap: anywhere;
+  }
+  .archive-history {
+    grid-column: 2;
+    min-width: 0;
+  }
+  .archive-history[open] {
+    grid-column: 1 / -1;
+  }
+  .archive-history summary {
+    min-height: 2.75rem;
+    align-content: center;
+    color: #21585b;
+    cursor: pointer;
+    font-size: 0.85rem;
+  }
+  .archive-versions > li {
+    padding-block: 0.55rem;
+    border-block-start: 1px solid var(--line);
+  }
+  #archive-match-status {
+    margin: 0 0 0.5rem;
+    font-weight: 650;
+  }
+  @media (max-width: 54rem) {
+    .archive-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 38rem) {
+    .archive-overview div {
+      flex-basis: 100%;
+      margin-inline-start: 0;
+    }
+    .archive-day {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .archive-history {
+      grid-column: 1;
+    }
+  }
+</style>

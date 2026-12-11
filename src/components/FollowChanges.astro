@@ -1,6 +1,7 @@
 ---
 import { dataset } from '../lib/data';
 import Icon from './Icon.astro';
+import PagedResults from './PagedResults.astro';
 import { followJournal } from '../lib/follow-journal.mjs';
 const { days, complete } = followJournal(dataset);
 ---
@@ -65,10 +66,15 @@ const { days, complete } = followJournal(dataset);
   <p id="since-status" role="status">
     Choisissez un candidat ou un thème pour afficher ses changements.
   </p>
-  <div id="since-cards"></div>
-  <button type="button" class="button small" id="since-more" hidden>
-    Afficher la suite
-  </button>
+  <PagedResults
+    id="since-pages"
+    editorial
+    footerOnly
+    label="Pages des changements récents"
+    total={0}
+  >
+    <div id="since-cards"></div>
+  </PagedResults>
   <noscript>
     <p>Le suivi personnalisé utilise JavaScript.</p>
   </noscript>
@@ -263,9 +269,6 @@ const { days, complete } = followJournal(dataset);
     border-top: 1px solid var(--line);
     padding-top: 0.6rem;
     font-size: 0.86rem;
-  }
-  #since-more {
-    margin-top: 0.8rem;
   }
   @media (max-width: 620px) {
     .change-states {

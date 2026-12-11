@@ -9,6 +9,10 @@ interface Props {
   base?: string;
   hidden?: boolean;
   paginated?: boolean;
+  id?: string;
+  editorial?: boolean;
+  footerOnly?: boolean;
+  label?: string;
 }
 const {
   total,
@@ -17,6 +21,10 @@ const {
   hidden = false,
   paginated = true,
   language = 'fr',
+  id = 'resultats',
+  editorial = false,
+  footerOnly = false,
+  label,
 } = Astro.props;
 const range = pageRange(total, page);
 ---
@@ -24,7 +32,8 @@ const range = pageRange(total, page);
 {paginated ? (
   <div
     hidden={hidden}
-    id="resultats"
+    id={id}
+    class:list={{ 'editorial-results': editorial }}
     tabindex="-1"
     data-paged-results
     data-base={base}
@@ -32,9 +41,11 @@ const range = pageRange(total, page);
     data-initial-page={range.page}
     data-total={total}
   >
-    <Pager range={range} base={base} language={language} />
+    {!footerOnly && (
+      <Pager range={range} base={base} language={language} label={label} />
+    )}
     <slot />
-    <Pager range={range} base={base} language={language} />
+    <Pager range={range} base={base} language={language} label={label} />
   </div>
 ) : (
   <slot />

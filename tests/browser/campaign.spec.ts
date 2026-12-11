@@ -119,13 +119,20 @@ test('la veille filtre les formats et les états en gardant sa matrice cohérent
   await expect(page.locator('.watch-card:visible')).toHaveCount(
     Math.min(pageSize, watch.length),
   );
-  await expect(page.locator('.watch-cell:visible')).toHaveCount(watch.length);
+  const map = page.locator('#watch-map');
+  await expect(map).not.toHaveAttribute('open', '');
+  await map.locator('summary').press('Enter');
+  await expect(page.locator('.watch-cell:visible')).toHaveCount(
+    Math.min(pageSize, watch.length),
+  );
   await page.locator('#watch-format').selectOption('pdf');
   const pdfCount = watch.filter((row) => pdfSources.has(row.sourceId)).length;
   await expect(page.locator('.watch-card:visible')).toHaveCount(
     Math.min(pageSize, pdfCount),
   );
-  await expect(page.locator('.watch-cell:visible')).toHaveCount(pdfCount);
+  await expect(page.locator('.watch-cell:visible')).toHaveCount(
+    Math.min(pageSize, pdfCount),
+  );
   await page.locator('#watch-search').fill('CommunisteS');
   await expect(page.locator('.watch-card:visible')).toHaveCount(1);
   await page.locator('.watch-cell:visible').click();
@@ -144,7 +151,7 @@ test('la veille filtre les formats et les états en gardant sa matrice cohérent
     Math.min(pageSize, watch.filter((row) => row.status === 'modifie').length),
   );
   await expect(page.locator('.watch-cell:visible')).toHaveCount(
-    watch.filter((row) => row.status === 'modifie').length,
+    Math.min(pageSize, watch.filter((row) => row.status === 'modifie').length),
   );
   await expect(page.locator('.watch-checked time')).toHaveAttribute(
     'datetime',
@@ -163,6 +170,7 @@ test('les fiches et la matrice de veille restent consultables sans JavaScript', 
   await page.goto(`${testOrigin}/veille/`);
   await expect(page.locator('#watch-filters')).toBeHidden();
   await expect(page.locator('.watch-card:visible')).toHaveCount(watch.length);
+  await page.locator('#watch-map summary').click();
   await expect(page.locator('.watch-cell:visible')).toHaveCount(watch.length);
   await page.locator('[data-watch-cell="pcf-status"]').click();
   await expect(page.locator('#watch-pcf-status')).toBeInViewport();
@@ -171,6 +179,31 @@ test('les fiches et la matrice de veille restent consultables sans JavaScript', 
     'PDF officiel relu',
   );
   await context.close();
+});
+
+test('English source checks keep translated controls and paginate the same source records', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 840 });
+  await page.goto('/en/source-watch/');
+  await expect(
+    page.getByRole('heading', { name: 'Checked sources' }),
+  ).toBeVisible();
+  const cards = page.locator('.watch-card:visible');
+  await expect(cards).toHaveCount(pageSize);
+  const first = await cards.first().getAttribute('id');
+  const pagination = page.getByRole('navigation', {
+    name: 'Pages of checked sources',
+  });
+  await pagination.getByRole('link', { name: 'Next page' }).press('Enter');
+  await expect(page).toHaveURL(/\?page=2$/);
+  await expect(cards.first()).not.toHaveAttribute('id', first!);
+  await page.locator('#watch-map summary').press('Enter');
+  await expect(page.locator('.watch-cell:visible')).toHaveCount(pageSize);
+  await expect(page.locator('#watch-format')).toContainText('All formats');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
+  );
 });
 
 test('la home affiche les séries et les accès au corpus sans exemple nominatif', async ({

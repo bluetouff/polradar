@@ -28,18 +28,19 @@ function render() {
       (format.value && card.dataset.watchFormat !== format.value) ||
       (query && !normalize(card.dataset.watchSearch || '').includes(query)),
     );
-    cells.get(card.dataset.watchSource)!.hidden = card.hidden;
     if (!card.hidden) visible++;
   }
   const target = document.getElementById(location.hash.slice(1));
   const matches = cards.filter((c) => !c.hidden);
-  paginate(matches, { target });
+  const range = paginate(matches, { target });
+  for (const card of cards)
+    cells.get(card.dataset.watchSource)!.hidden = card.hidden;
   if (target && matches.includes(target)) target.scrollIntoView();
   const plural =
     document.documentElement.lang === 'en' ? visible !== 1 : visible > 1;
   const label = `${visible} source${plural ? 's' : ''}`;
   status.textContent = label;
-  mapCount.textContent = label;
+  mapCount.textContent = String(range.end - range.start);
   empty.hidden = visible > 0;
 }
 const restore = listFilters(

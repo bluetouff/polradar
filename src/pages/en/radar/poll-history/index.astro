@@ -1,5 +1,6 @@
 ---
 import Base from '../../../../layouts/Base.astro';
+import PagedResults from '../../../../components/PagedResults.astro';
 import {
   historicalCandidates,
   historicalSeries,
@@ -31,19 +32,30 @@ const candidates = [...historicalCandidates]
         candidate list and respondent base.
       </p>
     </header>
-    <ul class="radar-document-list" role="list">
-      {candidates.map(({ id, name, count }) => (
-        <li>
-          <a href={'/en/radar/poll-history/' + id + '/'}>{name}</a>
-          <span>
-            {count} {count === 1 ? 'scenario' : 'scenarios'}
-          </span>
-        </li>
-      ))}
-    </ul>
+    <PagedResults
+      editorial
+      footerOnly
+      language="en"
+      label="Pages of polling histories"
+      total={candidates.length}
+    >
+      <ul class="radar-document-list" role="list" data-document-list>
+        {candidates.map(({ id, name, count }) => (
+          <li data-page-item>
+            <a href={'/en/radar/poll-history/' + id + '/'}>{name}</a>
+            <span>
+              {count} {count === 1 ? 'scenario' : 'scenarios'}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </PagedResults>
     <p>
       <a href="/en/radar/#method">Radar method</a> ·{' '}
       <a href="/api/radar/v1.json">Data and sources (JSON)</a>
     </p>
   </div>
+  <script>
+    import '../../../../scripts/document-pages';
+  </script>
 </Base>

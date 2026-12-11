@@ -98,7 +98,9 @@ Après une bascule validée par les contrôles HTTPS, le déployeur conserve la 
 
 La configuration actuelle utilise `AllowOverride None`. Le site n’essaie pas de contourner ce réglage avec un `.htaccess`. La CSP est construite dans chaque document HTML. Les en-têtes Apache existants (HSTS, `nosniff`, protection de l’intégration en frame et restrictions de permissions) doivent être préservés.
 
-Pour une évolution d’exploitation, l’opérateur peut faire appliquer dans le vhost HTTPS, après revue et test `apache2ctl configtest`, un `ErrorDocument 404 /404.html`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY` et `Content-Security-Policy: frame-ancestors 'none'`. Cette dernière politique d’en-tête complète la CSP du document. Les ressources `_astro` identifiées par leur contenu peuvent recevoir un cache immuable, tandis que HTML, JSON et XML doivent être revalidés.
+Pour afficher la page « Page introuvable » de la version servie, l’opérateur peut inclure `apache-error-document.conf` dans le seul vhost HTTPS de Polradar. Vérifier `apache2ctl configtest` avant le rechargement. Un GET vers une adresse inexistante doit renvoyer le statut 404 avec la page Polradar et ses liens de navigation.
+
+L’opérateur peut aussi appliquer dans le vhost, après revue, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY` et `Content-Security-Policy: frame-ancestors 'none'`. Cette dernière politique d’en-tête complète la CSP du document. Les ressources `_astro` identifiées par leur contenu peuvent recevoir un cache immuable, tandis que HTML, JSON et XML doivent être revalidés.
 
 Ces réglages privilégiés ne sont pas appliqués par le déployeur. Ils ne sont pas nécessaires à la récupération des nouvelles versions.
 

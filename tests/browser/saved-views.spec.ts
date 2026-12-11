@@ -58,6 +58,7 @@ test('une comparaison privée conserve la question et les choix puis s’efface 
 }) => {
   const follow = await context.newPage();
   await follow.goto('/suivi/');
+  await follow.getByLabel('Rechercher un candidat').fill('attal');
   const followed = follow.locator(
     '[data-follow-kind=candidate][data-follow-id=attal]',
   );

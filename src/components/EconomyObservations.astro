@@ -1,0 +1,262 @@
+---
+import Icon from './Icon.astro';
+import PagedResults from './PagedResults.astro';
+import {
+  labelPeriod,
+  observationFlag,
+  printedNumber,
+} from '../lib/economy.mjs';
+import { englishObservationFlag } from '../lib/english-economy';
+import type { economy } from '../lib/economy-data';
+
+interface Props {
+  title: string;
+  unit: string;
+  observations: (typeof economy)[number]['observations'];
+  language?: 'fr' | 'en';
+}
+
+const { title, unit, observations, language = 'fr' } = Astro.props;
+const english = language === 'en';
+const locale = english ? 'en-GB' : 'fr-FR';
+const rows = [...observations].reverse();
+const years = [...new Set(rows.map(([period]) => period.slice(0, 4)))];
+const labels = english
+  ? {
+      all: 'All observations',
+      year: 'Year',
+      years: 'All years',
+      period: 'Period',
+      value: 'Value',
+      status: 'Eurostat status',
+      missing: 'Unavailable',
+      pages: 'Pages of observations',
+    }
+  : {
+      all: 'Toutes les observations',
+      year: 'Année',
+      years: 'Toutes les années',
+      period: 'Période',
+      value: 'Valeur',
+      status: 'Statut Eurostat',
+      missing: 'Indisponible',
+      pages: 'Pages des observations',
+    };
+---
+
+<details
+  class="economy-table economy-observations"
+  data-search-body={english ? undefined : true}
+  id="observations"
+>
+  <summary>
+    <Icon name="source" />
+    <span>{labels.all}</span>
+    <small>{observations.length}</small>
+  </summary>
+  <div class="observation-panel">
+    <form class="observation-filter" id="observation-filter" hidden>
+      <label for="observation-year">{labels.year}</label>
+      <select id="observation-year">
+        <option value="">{labels.years}</option>
+        {years.map((year) => (
+          <option value={year}>{year}</option>
+        ))}
+      </select>
+      <p class="observation-count" id="observation-count" role="status"></p>
+    </form>
+    <PagedResults
+      id="observation-pages"
+      editorial
+      footerOnly
+      label={labels.pages}
+      total={rows.length}
+      language={language}
+    >
+      <table>
+        <caption>
+          {title}·{unit}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">{labels.period}</th>
+            <th scope="col">{labels.value}</th>
+            <th scope="col">{labels.status}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([period, value, flag]) => (
+            <tr data-observation-year={period.slice(0, 4)}>
+              <th scope="row">{labelPeriod(period, locale)}</th>
+              <td>
+                {value === null ? labels.missing : printedNumber(value, locale)}
+              </td>
+              <td>
+                {flag && (
+                  <span class="observation-flag">
+                    {english
+                      ? englishObservationFlag(flag)
+                      : observationFlag(flag)}
+                  </span>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </PagedResults>
+  </div>
+</details>
+
+<script>
+  import { domPager, listFilters } from '../scripts/pager';
+
+  const details = document.querySelector<HTMLDetailsElement>('#observations');
+  const root = document.getElementById('observation-pages');
+  const form = document.querySelector<HTMLFormElement>('#observation-filter');
+  const year = document.querySelector<HTMLSelectElement>('#observation-year');
+  const count = document.getElementById('observation-count');
+  if (details && root && form && year && count) {
+    const rows = [
+      ...root.querySelectorAll<HTMLTableRowElement>('[data-observation-year]'),
+    ];
+    const paginate = domPager(root, () => restore(), {
+      fragment: 'observations',
+    });
+    const restore = listFilters(form, [[year, 'annee']], () => {
+      const params = new URLSearchParams(location.search);
+      if (location.hash === '#observations' || params.has('page') || year.value)
+        details.open = true;
+      for (const row of rows)
+        row.hidden = Boolean(
+          year.value && row.dataset.observationYear !== year.value,
+        );
+      const matches = rows.filter((row) => !row.hidden);
+      paginate(matches);
+      count.textContent =
+        matches.length +
+        (matches.length === 1 ? ' observation' : ' observations');
+    });
+    restore();
+  }
+</script>
+
+<style>
+  .economy-observations {
+    margin-block: 0.9rem 1.65rem;
+    border: 1px solid var(--line);
+    border-radius: 0.65rem;
+    background: #fffefa;
+  }
+  .economy-observations > summary {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 3.2rem;
+    padding: 0.65rem clamp(0.7rem, 2vw, 1.25rem);
+    border-radius: 0.6rem;
+    background: #e8f0ea;
+    color: #214f51;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .economy-observations > summary .icon {
+    width: 1.1rem;
+    height: 1.1rem;
+    flex: none;
+  }
+  .economy-observations > summary small {
+    margin-inline-start: auto;
+    font: 0.78rem/1 var(--mono);
+  }
+  .economy-observations > summary::after {
+    content: '⌄';
+    margin-inline-start: 0.35rem;
+  }
+  .economy-observations[open] > summary::after {
+    transform: rotate(180deg);
+  }
+  .observation-panel {
+    padding: clamp(0.6rem, 2vw, 1.1rem);
+  }
+  .observation-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.75rem;
+    margin-block-end: 0.55rem;
+  }
+  .observation-filter label {
+    font-size: 0.88rem;
+    font-weight: 650;
+  }
+  .observation-filter select {
+    width: auto;
+    min-height: 2.75rem;
+    max-width: 100%;
+    padding: 0.35rem 0.55rem;
+    border: 1px solid #a2b9b4;
+    border-radius: 0.38rem;
+    color: var(--ink);
+    background: #fffefa;
+    font: inherit;
+  }
+  .observation-count {
+    margin: 0;
+    margin-inline-start: auto;
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+  .economy-observations table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  .economy-observations caption {
+    padding: 0.3rem 0.35rem 0.65rem;
+    color: var(--muted);
+    font-size: 0.86rem;
+    text-align: start;
+  }
+  .economy-observations th,
+  .economy-observations td {
+    padding: 0.5rem clamp(0.33rem, 1.6vw, 0.9rem);
+    text-align: start;
+    overflow-wrap: anywhere;
+    border-block-end: 1px solid #dce5df;
+    font-size: 0.88rem;
+  }
+  .economy-observations thead th {
+    position: sticky;
+    inset-block-start: 0;
+    background: #21494c;
+    color: #fff;
+    font-weight: 650;
+  }
+  .economy-observations thead th:nth-child(2) {
+    width: 25%;
+  }
+  .economy-observations :is(th, td):nth-child(2) {
+    text-align: end;
+  }
+  .economy-observations tbody th {
+    font-weight: 570;
+  }
+  .economy-observations tbody tr:nth-child(even) {
+    background: #f0f5f0;
+  }
+  .observation-flag {
+    display: inline-block;
+    padding-inline: 0.35rem;
+    border-radius: 0.24rem;
+    color: #654812;
+    background: #f7ebd0;
+    font-size: 0.77rem;
+  }
+  @media (max-width: 34rem) {
+    .economy-observations :is(th, td) {
+      font-size: 0.81rem;
+    }
+  }
+</style>

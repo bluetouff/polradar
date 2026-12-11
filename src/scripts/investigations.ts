@@ -1,5 +1,6 @@
 import { csvValue } from '../lib/features.mjs';
 import { anchor, download, el } from './ui';
+import { localPager } from './pager';
 import {
   createInvestigation,
   investigations,
@@ -24,8 +25,17 @@ const includeNotes = root.querySelector<HTMLInputElement>(
   '#export-investigation-notes',
 )!;
 const list = root.querySelector<HTMLElement>('#investigation-references')!;
+const choiceRow = document.getElementById('investigation-choice-row')!;
+const empty = document.getElementById('investigation-empty')!;
+const referenceCount = document.getElementById(
+  'investigation-reference-count',
+)!;
+const referencePages = document.getElementById(
+  'investigation-reference-pages',
+)!;
 const origin = 'https://polradar.fr';
 let current: Investigation | undefined;
+let referencePage = 1;
 
 function changeNotice(error: unknown) {
   status.textContent =
@@ -33,9 +43,11 @@ function changeNotice(error: unknown) {
       ? error.message
       : 'L’opération a échoué. Vérifiez le fichier ou le stockage du navigateur.';
 }
-function render(rows: Investigation[], selected?: string) {
+function render(rows: Investigation[], selected?: string, page = 1) {
   current = rows.find(({ id }) => id === selected) ?? rows[0];
   choice.replaceChildren();
+  choiceRow.hidden = !current;
+  empty.hidden = Boolean(current);
   if (!current) {
     choice.append(el('option', 'Aucun dossier'));
     choice.disabled = true;
@@ -53,49 +65,65 @@ function render(rows: Investigation[], selected?: string) {
   folderTitle.textContent = rename.value = current.title;
   notes.value = current.notes;
   includeNotes.checked = false;
-  list.replaceChildren();
-  if (!current.items.length) {
-    list.append(
-      el('li', 'Ajoutez des références depuis les pages que vous consultez.'),
-    );
-    return;
-  }
-  current.items.forEach((entry, index, entries) => {
-    const line = el('li');
-    const link = anchor(entry.title, entry.url);
-    link.rel = 'noreferrer';
-    line.append(link);
-    if (entry.revision)
-      line.append(el('small', 'Révision ' + entry.revision.slice(0, 12)));
-    const actions = el('div');
-    for (const [label, shift, disabled] of [
-      ['Remonter', -1, index === 0],
-      ['Descendre', 1, index === entries.length - 1],
-      ['Retirer', 0, false],
-    ] as const) {
-      const button = el('button', label, 'button small');
-      button.type = 'button';
-      button.disabled = disabled;
-      button.setAttribute('aria-label', label + ' ' + entry.title);
-      button.addEventListener(
-        'click',
-        () =>
-          void editCurrent((dossier) => {
-            const at = dossier.items.findIndex(
-              (item) => keyFor(item) === keyFor(entry),
-            );
-            if (at < 0 || at + shift < 0 || at + shift >= dossier.items.length)
-              return;
-            const [item] = dossier.items.splice(at, 1);
-            if (shift) dossier.items.splice(at + shift, 0, item);
-          }, 'Dossier mis à jour.'),
-      );
-      actions.append(button);
-    }
-    line.append(actions);
-    list.append(line);
-  });
+  const count = current.items.length;
+  referenceCount.textContent = `${count} référence${count === 1 ? '' : 's'}`;
+  paginate(count, page);
 }
+const paginate = localPager(
+  referencePages,
+  ({ start, end, page }) => {
+    referencePage = page;
+    list.replaceChildren();
+    const entries = current?.items ?? [];
+    if (!entries.length) {
+      list.append(
+        el('li', 'Ajoutez des références depuis les pages que vous consultez.'),
+      );
+      return;
+    }
+    entries.slice(start, end).forEach((entry, offset) => {
+      const index = start + offset;
+      const line = el('li');
+      const link = anchor(entry.title, entry.url);
+      link.rel = 'noreferrer';
+      line.append(link);
+      if (entry.revision)
+        line.append(el('small', 'Révision ' + entry.revision.slice(0, 12)));
+      const actions = el('div');
+      for (const [label, shift, disabled] of [
+        ['Remonter', -1, index === 0],
+        ['Descendre', 1, index === entries.length - 1],
+        ['Retirer', 0, false],
+      ] as const) {
+        const button = el('button', label, 'button small');
+        button.type = 'button';
+        button.disabled = disabled;
+        button.setAttribute('aria-label', label + ' ' + entry.title);
+        button.addEventListener(
+          'click',
+          () =>
+            void editCurrent((dossier) => {
+              const at = dossier.items.findIndex(
+                (item) => keyFor(item) === keyFor(entry),
+              );
+              if (
+                at < 0 ||
+                at + shift < 0 ||
+                at + shift >= dossier.items.length
+              )
+                return;
+              const [item] = dossier.items.splice(at, 1);
+              if (shift) dossier.items.splice(at + shift, 0, item);
+            }, 'Dossier mis à jour.'),
+        );
+        actions.append(button);
+      }
+      line.append(actions);
+      list.append(line);
+    });
+  },
+  8,
+);
 
 async function editCurrent(
   edit: (dossier: Investigation) => void,
@@ -103,6 +131,7 @@ async function editCurrent(
 ) {
   const selected = current?.id;
   if (!selected) return;
+  const fromReferences = list.contains(document.activeElement);
   try {
     const rows = await updateInvestigations((list) => {
       const dossier = list.find(({ id }) => id === selected);
@@ -110,7 +139,8 @@ async function editCurrent(
       edit(dossier);
       return list;
     });
-    render(rows, selected);
+    render(rows, selected, referencePage);
+    if (fromReferences) referencePages.focus({ preventScroll: true });
     status.textContent = message;
   } catch (error) {
     changeNotice(error);

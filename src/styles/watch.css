@@ -1,51 +1,55 @@
 @layer components {
-  .watch-dashboard {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    gap: 18px;
-    margin-bottom: 30px;
-  }
   .watch-health {
-    padding: 24px;
-    background: var(--ink);
-    color: var(--paper);
-  }
-  .watch-health-heading {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(1.05rem, 3vw, 3rem);
     align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    color: #c6d5d6;
-    font: 11px var(--mono);
+    margin-block-end: 1.2rem;
+    padding: clamp(1rem, 2.4vw, 2rem);
+    border: 1px solid #33565b;
+    border-radius: 0.7rem;
+    background: linear-gradient(112deg, #182f3d 15%, #20484d);
+    color: #f5faf7;
+  }
+  .watch-reading {
+    min-width: 0;
   }
   .watch-health h2 {
     display: flex;
-    align-items: center;
-    gap: 18px;
-    margin-top: 14px;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.24rem 1rem;
+    margin: 0;
   }
   .watch-health h2 strong {
-    font: 550 54px/1 var(--mono);
+    font: 550 clamp(2.85rem, 5vw, 4.5rem)/0.98 var(--mono);
     letter-spacing: -0.07em;
+    font-variant-numeric: tabular-nums;
   }
   .watch-health h2 > span {
-    max-width: 12ch;
-    font-size: 17px;
-    line-height: 1.4;
+    font: 620 1.06rem/1.35 var(--sans);
   }
   .watch-checked {
-    margin-top: 18px;
-    color: #c6d5d6;
-    font-size: 11px;
-    line-height: 1.7;
+    margin: 0.68rem 0 0;
+    color: #cee3df;
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+  .watch-distribution {
+    display: grid;
+    gap: 0.75rem;
+    min-width: 0;
   }
   .watch-state-bar {
+    display: block;
     width: 100%;
-    height: 12px;
-    margin-block: 22px;
+    height: 0.63rem;
+    border-radius: 0.4rem;
+    background: #537077;
+    overflow: hidden;
   }
   .watch-bar-accessible {
-    fill: #9ac6ad;
+    fill: #a4d0b4;
   }
   .watch-bar-modifie {
     fill: #e4bf79;
@@ -56,29 +60,35 @@
   .watch-state-totals {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
+    gap: 0.6rem;
   }
   .watch-state-totals > div {
-    display: grid;
-    grid-template-columns: 16px minmax(0, 1fr);
-    gap: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.5rem;
     align-items: center;
+    padding: 0.62rem 0.72rem;
+    border: 1px solid #658082;
+    border-radius: 0.42rem;
+    background: #e8f4eb0e;
   }
   .watch-state-totals .icon {
-    width: 16px;
-    height: 16px;
+    width: 0.85rem;
+    height: 0.85rem;
+    flex: none;
   }
   .watch-state-totals strong {
-    font: 25px/1 var(--mono);
+    font: 550 clamp(1.18rem, 2vw, 1.65rem)/1 var(--mono);
   }
   .watch-state-totals span {
-    grid-column: 1 / -1;
-    color: #d0dddc;
-    font-size: 11px;
-    line-height: 1.5;
+    flex-basis: 100%;
+    color: #e5eeeb;
+    font-size: 0.77rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
   }
   .watch-total-accessible {
-    color: #9ac6ad;
+    color: #a4d0b4;
   }
   .watch-total-modifie {
     color: #e4bf79;
@@ -86,44 +96,112 @@
   .watch-total-indisponible {
     color: #eea086;
   }
-  .watch-source-map {
-    padding: 24px;
-    border: 1px solid var(--line);
-    background: #fffdf7;
-  }
-  .watch-map-heading {
+  .watch-register-heading,
+  .watch-tools {
     display: flex;
-    align-items: baseline;
-    justify-content: space-between;
     flex-wrap: wrap;
-    gap: 8px 16px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.35rem 1rem;
   }
-  .watch-map-heading h2 {
-    font-size: 17px;
+  .watch-register-heading {
+    padding-block: 0.6rem;
+    border-block-start: 1px solid var(--line);
   }
-  .watch-map-heading > span {
+  .watch-register-heading h2 {
+    margin: 0;
+    font-size: 1.22rem;
+  }
+  .watch-register-heading a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    font-size: 0.84rem;
+  }
+  .watch-register-heading .icon,
+  .watch-source-map .icon {
+    inline-size: 0.92rem;
+    block-size: 0.92rem;
+    flex: none;
+  }
+  .watch-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 0.6rem 1rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.64rem;
+    background: #fffefa;
+  }
+  .watch-filters label {
+    display: grid;
+    gap: 0.32rem;
+    min-width: 0;
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+  .watch-filters input,
+  .watch-filters select {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.75rem;
+    font: inherit;
+    font-weight: 400;
+  }
+  .watch-tools {
+    margin-block: 0.5rem;
+  }
+  .watch-tools > p {
+    margin: 0;
+  }
+  .watch-tools .watch-source-map {
+    margin-inline-start: auto;
+    max-width: 100%;
+    padding: 0 0.65rem;
+    border: 1px solid var(--line);
+    border-radius: 0.45rem;
+    background: #fffefa;
+  }
+  .watch-source-map[open] {
+    flex-basis: 100%;
+  }
+  .watch-source-map summary {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.45rem;
+    cursor: pointer;
+    font-size: 0.84rem;
+    font-weight: 610;
+  }
+  .watch-source-map summary::after {
+    content: '⌄';
+    margin-inline-start: auto;
+  }
+  .watch-source-map[open] summary::after {
+    transform: rotate(180deg);
+  }
+  #watch-map-count {
     color: var(--muted);
-    font: 10px var(--mono);
-  }
-  .watch-source-map > p {
-    margin-top: 8px;
-    font-size: 12px;
-    color: var(--muted);
+    font: 0.75rem/1 var(--mono);
   }
   .watch-matrix {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(28px, 1fr));
-    gap: 5px;
-    margin-block: 18px;
+    grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr));
+    gap: 0.35rem;
+    margin-block: 0.2rem 0.65rem;
   }
   .watch-cell {
     display: grid;
     place-items: center;
-    min-height: 28px;
+    min-height: 2.75rem;
     border: 1px solid #bfd2c4;
+    border-radius: 0.35rem;
     background: #e0ece2;
     color: #285a41;
-    font: 9px var(--mono);
+    font: 0.78rem var(--mono);
     text-decoration: none;
   }
   .watch-cell-modifie {
@@ -142,56 +220,6 @@
     background: var(--ink);
     border-color: var(--ink);
   }
-  .watch-format-totals {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 20px;
-    padding-top: 14px;
-    border-top: 1px solid var(--line);
-    font-size: 11px;
-    color: var(--muted);
-  }
-  .watch-format-totals b {
-    margin-right: 5px;
-    color: var(--ink);
-    font: 12px var(--mono);
-  }
-  .watch-register-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 10px 18px;
-    padding-block: 14px;
-    border-block: 2px solid var(--ink);
-  }
-  .watch-register-heading h2 {
-    font-size: 19px;
-  }
-  .watch-register-heading > span {
-    font-size: 11px;
-    color: var(--muted);
-  }
-  .watch-filters {
-    display: grid;
-    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr) auto;
-    align-items: end;
-    gap: 14px;
-    padding-block: 22px;
-    border-bottom: 1px solid var(--line);
-  }
-  .watch-filters label {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    font-size: 12px;
-    font-weight: 600;
-  }
-  .watch-filters input,
-  .watch-filters select {
-    width: 100%;
-    font-weight: 400;
-  }
   .watch-source-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
@@ -205,6 +233,7 @@
     background: #fffdf7;
     border: 1px solid var(--line);
     border-top: 3px solid #447b5b;
+    border-radius: 0.58rem;
     scroll-margin-top: 20px;
   }
   .watch-card-modifie {
@@ -374,18 +403,12 @@
   }
 }
 @layer responsive {
-  @media (max-width: 1000px) {
-    .watch-dashboard {
+  @media (max-width: 650px) {
+    .watch-health {
       grid-template-columns: minmax(0, 1fr);
     }
-  }
-  @media (max-width: 650px) {
-    .watch-health,
-    .watch-source-map {
-      padding: 20px;
-    }
-    .watch-health h2 strong {
-      font-size: 48px;
+    .watch-state-totals > div {
+      padding: 0.55rem 0.38rem;
     }
     .watch-filters {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -406,14 +429,17 @@
     .watch-filters {
       display: none;
     }
-    .watch-dashboard {
-      grid-template-columns: 1fr 1fr;
-    }
     .watch-card {
       break-inside: avoid;
     }
     .watch-health {
       print-color-adjust: exact;
     }
+  }
+}
+
+@media (max-width: 650px) {
+  .watch-register > .editorial-results > .catalog-pager:first-child {
+    display: none;
   }
 }
