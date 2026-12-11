@@ -155,7 +155,7 @@ const paths = [
     </section>
   </div>
 
-  <section class="en-panel en-stack" id="method">
+  <section class="en-panel en-stack radar-method" id="method">
     <h2>Method and data reuse</h2>
     <p>
       Every calculation keeps a record of the observations, question wording,
@@ -165,12 +165,13 @@ const paths = [
       the first publication date where it could be verified.
     </p>
     <p>
-      The Radar compares scenarios with matching candidates, election round,
-      question, population, respondent base and survey mode. Scores below a
-      reporting threshold, missing figures and untested candidates are
-      unavailable for calculation. Voting intentions describe the fieldwork
-      period. Polls do not establish how individual respondents switched
-      candidates or predict the result.
+      Comparisons over time require comparable candidate lists, election rounds,
+      questions, populations, respondent bases and survey modes. Within a
+      survey, the Radar also shows how published scores differ across candidate
+      lists. Scores below a reporting threshold, missing figures and untested
+      candidates are unavailable for calculation. Polls describe voting
+      intentions during fieldwork. Individual changes of mind and election
+      outcomes are outside their scope.
     </p>
     <p>
       The featured first-round pair is the one with the largest sum of absolute
@@ -180,11 +181,11 @@ const paths = [
       list.
     </p>
     <p>
-      The shaded band uses the smaller effective respondent base of the two
-      scenarios. Its width in percentage points is 98 divided by the square root
-      of that base, the simple random sampling approximation for a 50% share.
-      Testing statistical significance would require paired responses and an
-      estimate tailored to the survey design.
+      The shaded reading guide uses a threshold in percentage points equal to 98
+      divided by the square root of the smaller effective respondent base. This
+      is the simple random sampling approximation for a 50% share. Testing
+      statistical significance would require paired responses and an estimate
+      tailored to the survey design.
     </p>
     <p>
       The spread is the highest reading minus the lowest. Each pollster has
@@ -248,6 +249,12 @@ const paths = [
 </Base>
 
 <style>
+  .radar-method p {
+    max-inline-size: 78ch;
+  }
+  .radar-method .radar-citation {
+    overflow-wrap: anywhere;
+  }
   .en-radar-columns {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   }
