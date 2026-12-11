@@ -1,5 +1,39 @@
 import { expect, test } from '@playwright/test';
 
+test('le catalogue Radar garde les preuves et renvoie à la formulation complète', async ({
+  request,
+}) => {
+  const [index, full] = await Promise.all([
+    request.get('/api/radar/index.json'),
+    request.get('/api/radar/v1.json'),
+  ]);
+  expect(index.ok()).toBe(true);
+  expect(full.ok()).toBe(true);
+  expect((await index.body()).length).toBeLessThanOrEqual(2 << 20);
+  const [catalogue, exportData] = await Promise.all([
+    index.json(),
+    full.json(),
+  ]);
+  expect(catalogue.sourceCommit).toBe(exportData.sourceCommit);
+  const references = new Map<string, { id: string; question: unknown }>(
+    exportData.evidence.map((entry: { id: string; question: unknown }) => [
+      entry.id,
+      entry,
+    ]),
+  );
+  let documentedQuestions = 0;
+  for (const item of catalogue.items) {
+    if (!item.evidence) continue;
+    expect(item.export).toBe('/api/radar/v1.json');
+    for (const entry of item.evidence) {
+      const { question, ...reference } = references.get(entry.id)!;
+      if (question) documentedQuestions++;
+      expect(entry).toEqual(reference);
+    }
+  }
+  expect(documentedQuestions).toBeGreaterThan(0);
+});
+
 test('le parcours de comparaison nomme les hypothèses, les scores et les sources à 390 px', async ({
   page,
 }) => {
