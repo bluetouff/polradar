@@ -138,7 +138,7 @@ for (const viewport of [
         );
         await expect(
           page.getByRole('heading', {
-            name: 'Regularise workers, students and parents of children in school',
+            name: 'Give undocumented workers, students and parents of schoolchildren legal status',
           }),
         ).toBeVisible();
 
