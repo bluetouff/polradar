@@ -242,7 +242,10 @@ test('le retrait quitte les candidatures en cours et conserve le dossier et la b
     await expect(page.locator('.profile-status')).toHaveText(
       'Candidature retirée',
     );
-    await page.locator('.candidate-briefs a').click();
+    await page
+      .locator('.candidate-briefs')
+      .getByRole('link', { name: /François Ruffin retire sa candidature/ })
+      .click();
     await expect(page.locator('article header time')).toHaveAttribute(
       'datetime',
       '2026-11-22',
