@@ -104,9 +104,18 @@ function ballotCard(b: ParliamentaryBallot, register: Register) {
   );
   link.href = `https://www.assemblee-nationale.fr/dyn/${Number(b.legislature)}/scrutins/${Number(b.numero)}`;
   link.rel = 'noreferrer';
-  const heading = element('h2', b.objet);
-  heading.lang = 'fr';
-  card.append(meta, heading, result, list, link);
+  const reviewed = en ? b.objetEn : undefined;
+  const heading = element('h2', reviewed ?? b.objet);
+  heading.lang = reviewed ? 'en' : 'fr';
+  card.append(meta, heading);
+  if (reviewed) {
+    const details = element('details', '', 'parl-original');
+    const original = element('p', b.objet);
+    original.lang = 'fr';
+    details.append(element('summary', 'Original French title'), original);
+    card.append(details);
+  }
+  card.append(result, list, link);
   return card;
 }
 let request: Promise<Register> | null = null;
@@ -186,7 +195,8 @@ if (form) {
         if (term && String(b.legislature) !== term) return false;
         if (candidate && !b.positions.some((p) => p.candidat === candidate))
           return false;
-        const title = fold(b.objet);
+        const reviewed = en ? b.objetEn : undefined;
+        const title = fold(reviewed ? b.objet + ' ' + reviewed : b.objet);
         return terms.every((alternatives) =>
           alternatives.some((token) =>
             /^\d+$/u.test(token)

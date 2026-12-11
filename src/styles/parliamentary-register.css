@@ -92,6 +92,19 @@
     margin: 0;
   }
   .parl-meta,
+  .parl-original {
+    margin: 0.35rem 0;
+    font-size: 0.875rem;
+  }
+
+  .parl-original summary {
+    cursor: pointer;
+  }
+
+  .parl-original p {
+    margin: 0.4rem 0;
+  }
+
   .parl-card small {
     color: #415d66;
     font-size: 0.78rem;

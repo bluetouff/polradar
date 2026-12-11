@@ -1,0 +1,155 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { sourceCommit } from '../../../../scripts/release-revision.mjs';
+import '../../../styles/research-guide.css';
+
+const checksum = sourceCommit
+  ? `https://github.com/bluetouff/polradar/releases/download/site-${sourceCommit}/corpus-v1.sha256`
+  : null;
+---
+
+<Base
+  language="en"
+  title="Polradar for research"
+  alternatePath="/donnees/recherche/"
+  description="Assess corpus coverage, cite original sources and identify the edition of the data used in an analysis."
+>
+  <header class="page-title">
+    <h1>Polradar for research</h1>
+    <p>
+      Check a citation, understand the limits of the corpus and keep a copy of
+      the data used in your analysis.
+    </p>
+  </header>
+
+  <article class="prose research-guide">
+    <section aria-labelledby="coverage">
+      <h2 id="coverage">Assess corpus coverage</h2>
+      <p>
+        Polradar draws on a selection of documents. Coverage varies by
+        candidate, topic and period. “Needs documentation” marks a gap in the
+        corpus. When counting proposals, distinguish campaign commitments, party
+        texts, policy positions and archived records. One record can cite
+        multiple sources and have several revisions.
+      </p>
+      <p>
+        The <a href="/en/issues/">question-by-question comparison</a> shows
+        documented positions. The{' '}
+        <a href="/api/qualite-documentaire.json">coverage report (JSON)</a>{' '}
+        counts unavailable sources, reviewed sections and polling notices
+        awaiting review. The <a href="/en/updates/">collection log</a> gives the
+        dates for each dataset.
+      </p>
+    </section>
+
+    <section aria-labelledby="citation">
+      <h2 id="citation">Cite a finding and its source</h2>
+      <h3>A proposal</h3>
+      <p>
+        Record the author, the proposal’s status, its identifier and its
+        version. Cite the original page or timestamp and keep the figure with
+        any conditions attached to it. Record the source’s publication and
+        access dates separately from the date Polradar recorded the revision.
+      </p>
+      <p>
+        Version 3 of the AI training record distinguishes two announcements by
+        Gabriel Attal. His written programme calls for training 20 million
+        employees by 2030. In the BFMTV debate on 4 December 2026, he set a
+        target of training 20 million people in France’s labour force in three
+        years.
+      </p>
+      <p>
+        <a href="/en/records/attal-vingt-millions-salaries-ia/">
+          English record
+        </a>
+        ·{' '}
+        <a
+          href="/mesures/attal-vingt-millions-salaries-ia/#version-3"
+          hreflang="fr"
+        >
+          Version 3 in French
+        </a>
+        ·{' '}
+        <a href="https://attalpresident.fr/programme/mesures/vingt-millions-salaries-ia">
+          Written programme
+        </a>
+        ·{' '}
+        <a href="https://www.youtube.com/watch?v=eXnkqbg4id0&amp;t=676s">
+          Debate at 11:16
+        </a>
+      </p>
+
+      <h3>A poll</h3>
+      <p>
+        Record the pollster, commissioner, fieldwork dates, election round,
+        scenario tested and respondent base used for the percentages. In the
+        Ifop-Fiducial tracker for LCI, Le Figaro and Sud Radio, fielded from 27
+        to 30 November 2026, first-round results for the expanded candidate list
+        are on numbered page 7, the ninth page of the PDF.
+      </p>
+      <p>
+        <a href="https://www.ifopgroup.com/wp-content/uploads/2026/12/122961-resultats-ensemble.pdf#page=9">
+          Ifop results table
+        </a>
+        ·{' '}
+        <a href="https://www.commission-des-sondages.fr/medias/fichiers/open/2431">
+          Notice No. 10405
+        </a>
+        · <a href="/en/radar/#method">Rules for comparisons</a>
+      </p>
+    </section>
+
+    <section aria-labelledby="reproduce">
+      <h2 id="reproduce">Reproduce an extraction</h2>
+      <ol>
+        <li>
+          Download the edition archive from <a href="/en/data/">Open data</a>.
+          Keep the archive, its address and the download date.
+          <code>manifest.json</code> lists file checksums and identifies the Git
+          revision in <code>sourceCommit</code>.
+        </li>
+        <li>
+          Record the filters and unit of analysis. Keep identifiers, versions
+          and missing values. The export catalogue documents each dataset’s
+          source, unit and limits.
+        </li>
+        <li>
+          When publishing an analysis or a derived database, identify the
+          edition and describe the transformations. The original database is
+          available under ODbL 1.0. Third-party documents retain their own
+          terms.
+          <a href="/en/licences/">Read the licences</a>
+        </li>
+      </ol>
+      <details>
+        <summary>
+          Verify the archive and record the versions used in a query
+        </summary>
+        <p>
+          Put <code>corpus-v1.tar.gz</code> and <code>corpus-v1.sha256</code>{' '}
+          from the same edition in the same folder. Run
+          <code>sha256sum --check corpus-v1.sha256</code> or
+          <code>shasum -a 256 -c corpus-v1.sha256</code> on macOS.
+          {checksum && <a href={checksum}>Download the edition checksum</a>}
+        </p>
+        <p>
+          The parameter <code>?version=3</code> selects revision 3. In MCP, pass
+          <code>id</code> and <code>version</code> to{' '}
+          <code>polradar_measure</code>. Keep the query parameters and result
+          alongside <code>revisionDuSite</code>
+          for the corpus edition and <code>revisionDuService</code> for the
+          service build.
+          <a href="https://polradar.fr/api/v1/mesures/attal-vingt-millions-salaries-ia?version=3&amp;language=en">
+            Open the versioned record (JSON)
+          </a>
+        </p>
+        <p>
+          <a href="/en/api/">HTTP API guide</a> ·
+          <a href="/api/openapi.json">OpenAPI specification</a> ·
+          <a href="/en/mcp/documentation/">MCP guide</a> ·
+          <a href="/api/catalogue-dcat.json">DCAT catalogue</a>
+        </p>
+      </details>
+    </section>
+  </article>
+</Base>

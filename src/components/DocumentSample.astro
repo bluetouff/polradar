@@ -1,0 +1,180 @@
+---
+import Base from '../layouts/Base.astro';
+import sample from '../data/document-sample.json';
+import { formatDate } from '../lib/data';
+import { englishDate } from '../lib/english';
+
+interface Props {
+  language?: 'en' | 'fr';
+}
+const { language = 'fr' } = Astro.props;
+const en = language === 'en';
+const t = (fr: string, english: string) => (en ? english : fr);
+const date = en ? englishDate : formatDate;
+const title = t(
+  'Trois propositions dans dix comparateurs',
+  'Three proposals across ten election trackers',
+);
+const questions: Record<string, string> = {
+  philippe: 'Gradually raise the statutory retirement age to 65',
+  mathieu: 'Have 500 randomly selected citizens draft a constitution',
+  markovic:
+    'Create a standalone animal welfare ministry, as proposed in the statement introducing Mira Markovic',
+};
+const notes: Record<string, string> = {
+  'La fiche renvoie à un entretien sur des conventions de 150 personnes. Ce passage porte sur des conventions citoyennes en général.':
+    'The record links to an interview about assemblies of 150 people. The passage discusses citizens’ assemblies in general.',
+  'La rubrique cite une opposition au retour à la retraite à 60 ans.':
+    'The section reports opposition to restoring a retirement age of 60.',
+};
+const statuses: Record<string, string> = {
+  trouve: t('Mention explicite', 'Explicit mention'),
+  autre_formulation: t('Autre proposition', 'Different proposal'),
+  non_retrouve: t('Non repéré', 'Not found on the pages checked'),
+  inaccessible: t('Page inaccessible', 'Page unavailable'),
+};
+---
+
+<Base
+  language={language}
+  {title}
+  alternatePath={t('/en/documents/sample/', '/documents/echantillon/')}
+  description={t(
+    'Comment trois propositions vérifiables sont présentées dans les pages publiques de dix sites de suivi de la présidentielle.',
+    'See how ten election trackers present three verifiable proposals on their public pages.',
+  )}
+  section={t('/sources/', '/en/sources/')}
+>
+  <header class="page-title">
+    <h1>{title}</h1>
+    <p>
+      {t('Relevé du', 'Public pages checked on')} {date(sample.checked)}.
+      {t(
+        'Chaque cellule ouvre la page consultée.',
+        'Each result links to the page checked.',
+      )}
+    </p>
+  </header>
+  <div class="questions">
+    {sample.cases.map((c) => (
+      <article>
+        <h2>{c.label}</h2>
+        <p>{en ? (questions[c.id] ?? c.question) : c.question}.</p>
+        <a href={c.source} rel="noreferrer">
+          {t('Document d’origine ↗', 'Original document ↗')}
+        </a>{' '}
+        ·{' '}
+        <a href={t('/mesures/', '/en/records/') + c.measureId + '/'}>
+          {t('Fiche Polradar', 'Polradar record')}
+        </a>
+      </article>
+    ))}
+  </div>
+  <section
+    aria-label={t(
+      'Résultats sur les pages comparées',
+      'Results from the pages checked',
+    )}
+    class="sites"
+  >
+    {sample.rows.map((site) => (
+      <article>
+        <h2>
+          <a href={site.url} rel="noreferrer">
+            {site.name} ↗
+          </a>
+        </h2>
+        <dl>
+          {site.checks.map((check) => (
+            <div>
+              <dt>{sample.cases.find((c) => c.id === check.caseId)!.label}</dt>
+              <dd>
+                <a
+                  data-status={check.status}
+                  href={check.page}
+                  rel="noreferrer"
+                >
+                  {statuses[check.status]}
+                </a>
+                {check.note && (
+                  <small lang={en && notes[check.note] ? 'en' : 'fr'}>
+                    {en ? (notes[check.note] ?? check.note) : check.note}
+                  </small>
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </article>
+    ))}
+  </section>
+  <details class="reader-options">
+    <summary>{t('Comment lire ce relevé', 'How to read this sample')}</summary>
+    <p>
+      {t(
+        'Nous avons cherché les trois mêmes propositions dans le comparateur public, son répertoire de candidatures et les pages de programme accessibles depuis ces entrées. Nous avons vérifié le sujet, l’auteur et la valeur annoncée. Un lien vers un programme sans mention de la proposition compte comme « non repéré ».',
+        'We looked for the same three proposals on each public comparison tool, its candidate directory and the programme pages accessible from there. We checked the subject, attribution and stated figure. A programme link with no mention of the proposal counts as “not found on the pages checked”.',
+      )}
+    </p>
+    <p>
+      {t(
+        '« Non repéré » porte sur les pages consultées. Une page inaccessible serait indiquée séparément. Les trois exemples couvrent une retraite, un projet de convention constitutionnelle et une proposition de parti. L’échantillon ne mesure pas la couverture totale d’un site.',
+        'The sample covers the pages checked, with unavailable pages recorded separately. The examples concern pensions, a proposed constitutional assembly and a party proposal. The findings apply to these three proposals.',
+      )}
+    </p>
+  </details>
+  <p>
+    <a href={t('/documents/', '/en/documents/')}>
+      {t('Retour au registre des documents', 'Back to the document register')}
+    </a>
+  </p>
+</Base>
+<style>
+  .questions,
+  .sites {
+    display: grid;
+    gap: 0.85rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    margin: 1.5rem 0;
+  }
+  .questions article,
+  .sites article {
+    padding: 1.1rem;
+    border-radius: 0.65rem;
+    border: 1px solid var(--panel-edge, #abc3cc);
+    background: var(--panel-gradient, #f6fafb);
+    overflow-wrap: anywhere;
+  }
+  .questions h2,
+  .sites h2 {
+    font-size: 1.15rem;
+    margin: 0 0 0.5rem;
+  }
+  .questions article {
+    border-top: 3px solid #307980;
+  }
+  .sites dl {
+    margin: 0;
+  }
+  .sites dl div {
+    padding: 0.45rem 0;
+    border-top: 1px solid #cedce0;
+  }
+  .sites dt {
+    font-weight: 650;
+  }
+  .sites dd {
+    margin: 0;
+  }
+  .sites dd a,
+  .sites small {
+    font-size: 0.85rem;
+  }
+  .sites small {
+    display: block;
+    line-height: 1.5;
+  }
+  .sites a[data-status='trouve'] {
+    color: #105849;
+  }
+</style>

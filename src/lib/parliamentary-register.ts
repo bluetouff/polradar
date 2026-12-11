@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { candidateById } from './data';
+import { englishRollCallTitle } from './english-roll-call-headings.mjs';
 
 export interface ParliamentaryPosition {
   candidat: string;
@@ -15,6 +16,7 @@ export interface ParliamentaryBallot {
   numero: number;
   date: string;
   objet: string;
+  objetEn?: string;
   type: string;
   decision: string;
   censure: boolean;
@@ -62,6 +64,9 @@ interface Register {
 const source: Register & { complementXVII: ParliamentaryBallot[] } = JSON.parse(
   readFileSync('src/data/parlement/assemblee.json', 'utf8'),
 );
+for (const ballot of [...source.scrutins, ...source.complementXVII]) {
+  ballot.objetEn = englishRollCallTitle('assemblee', ballot.objet);
+}
 export const { complementXVII, ...register } = source;
 export const ballotsByMonth = new Map<string, ParliamentaryBallot[]>();
 for (const b of register.scrutins) {

@@ -178,7 +178,9 @@ const total = number.format(searchIndex.actes.length);
     <div class="parl-grid" data-act-list>
       {searchIndex.actes.slice(0, pageSize).map((row) => {
         const reviewed = en
-          ? senateDocumentTitle(row.id, row.titre)
+          ? row.nature === 'vote'
+            ? row.titreEn
+            : senateDocumentTitle(row.id, row.titre)
           : undefined;
         return (
           <article class="parl-card">
@@ -191,7 +193,13 @@ const total = number.format(searchIndex.actes.length);
             <h2 lang={reviewed ? 'en' : 'fr'}>
               {reviewed ?? row.intitule ?? row.titre}
             </h2>
-            {row.intitule && <p lang="fr">{row.titre}</p>}
+            {reviewed && (
+              <details class="parl-original">
+                <summary>Original French title</summary>
+                <p lang="fr">{row.titre}</p>
+              </details>
+            )}
+            {!reviewed && row.intitule && <p lang="fr">{row.titre}</p>}
             <p>{kinds[row.nature]}</p>
             <a class="parl-source" href={row.source} rel="noreferrer">
               {en ? 'Official record ↗' : 'Document officiel ↗'}

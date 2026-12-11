@@ -1,0 +1,472 @@
+---
+import Base from '../layouts/Base.astro';
+import EverydayMissingPositions from './EverydayMissingPositions.astro';
+import { everydayCoverageById } from '../lib/everyday-data';
+import EconomicScenario from './EconomicScenario.astro';
+import Icon from './Icon.astro';
+import RetirementBoard from './RetirementBoard.astro';
+import RetirementEmbed from './RetirementEmbed.astro';
+import RetirementTargets from './RetirementTargets.astro';
+import SimulatorProposals from './SimulatorProposals.astro';
+import comparison from '../data/retirement-comparison.json';
+import { dataset, formatDate } from '../lib/data';
+import {
+  formatAge,
+  retirementComparison,
+  retirementPath,
+  retirementUrl,
+} from '../lib/retirement-comparison.mjs';
+import '../styles/retirement-comparison.css';
+
+import { englishDate } from '../lib/english';
+import { statutoryAge } from '../lib/retirement-law-english';
+import {
+  englishRetirementCohortUrl,
+  englishRetirementCopy,
+  englishRetirementVersionLink,
+  retirementBirthLabel,
+} from '../lib/english-retirement-comparison';
+
+interface Props {
+  cohort: (typeof comparison.cohorts)[number];
+  language?: 'en' | 'fr';
+}
+const { cohort, language = 'fr' } = Astro.props;
+const en = language === 'en';
+const t = (fr: string, english: string) => (en ? english : fr);
+const ageLabel = en ? statutoryAge : formatAge;
+const date = en ? englishDate : formatDate;
+const url = en ? englishRetirementCohortUrl : retirementUrl;
+const label = (item: Props['cohort']) =>
+  en ? retirementBirthLabel(item.id) : item.label;
+const versionLink = (path: string) =>
+  en ? englishRetirementVersionLink(path) : path;
+const copy = (original: string) =>
+  en ? englishRetirementCopy(original) : original;
+const title = t(
+  'Comparer les propositions sur les retraites',
+  'Compare pension proposals',
+);
+const coverage = everydayCoverageById.get('retraite')!;
+const { programmes, panels, editionOn } = retirementComparison(
+  comparison,
+  cohort,
+  dataset,
+);
+const early1965 = comparison.cohorts.find(({ id }) => id === '1963-mars-1965')!;
+const late1965 = comparison.cohorts.find(({ id }) => id === '1965-avril')!;
+const pensionReference = 1800;
+const pensionExamples = [
+  { age: 63, pension: 1548 },
+  { age: 64, pension: 1674 },
+  { age: 65, pension: 1800 },
+];
+const euros = new Intl.NumberFormat(t('fr-FR', 'en-GB'), {
+  style: 'currency',
+  currency: 'EUR',
+  maximumFractionDigits: 0,
+});
+const retailleau = programmes.find(({ versionId }) =>
+  versionId.startsWith('retailleau-retraites-1-'),
+)!;
+---
+
+<Base
+  {language}
+  title={title + ' · ' + label(cohort)}
+  description={t(
+    'Comparez les propositions des candidats et des partis sur les retraites. Retrouvez les âges et durées annoncés, les sources et le droit applicable par génération.',
+    'Compare candidates’ and parties’ pension proposals, with the ages and contribution periods they propose, their sources and the law by birth cohort.',
+  )}
+  alternatePath={
+    en ? retirementUrl(cohort.id) : englishRetirementCohortUrl(cohort.id)
+  }
+  section={t('/comparer/', '/en/compare/')}
+>
+  <div class="breadcrumbs">
+    <a href={t('/comparer/', '/en/compare/')}>{t('Comparer', 'Compare')}</a>
+    <span>/</span>
+    <span>{t('Retraites', 'Pensions')}</span>
+  </div>
+  <EconomicScenario
+    topic="retraites"
+    {title}
+    {language}
+    description={t(
+      'Propositions sourcées sur le départ, les cotisations, la pénibilité et les pensions.',
+      'Source-backed proposals on retirement ages, contributions, physically demanding work and pensions.',
+    )}
+  >
+    <Fragment slot="reference">
+      <div class="retirement-overview">
+        <p>
+          <strong>
+            {coverage.documented} {t('sur', 'of')} {coverage.total}
+          </strong>
+          {t(
+            'candidatures avec une position individuelle reliée',
+            'candidates with a documented individual position',
+          )}
+        </p>
+        <a
+          class="retirement-overview-primary"
+          href="#autres-propositions-retraites"
+        >
+          {t('Voir les propositions', 'Browse the proposals')}{' '}
+          <Icon name="arrow" class="retirement-jump-icon" />
+        </a>
+        <nav
+          class="retirement-overview-links"
+          aria-label={t('Comparer les retraites', 'Compare pensions')}
+        >
+          <a href="#reperes-retraites">
+            {t('Âges et durées', 'Ages and contributions')}
+          </a>
+          <a href="#retirement-generation">
+            {t('Droit par génération', 'Law by birth cohort')}
+          </a>
+        </nav>
+      </div>
+    </Fragment>
+
+    <RetirementTargets {language} />
+
+    <section class="retirement-cohorts" aria-labelledby="retirement-generation">
+      <div>
+        <h2 id="retirement-generation" tabindex="-1">
+          {t('Comparatif par génération', 'Compare by birth cohort')}
+        </h2>
+        <p>
+          {t(
+            'Sélectionnez une période de naissance pour afficher le droit en vigueur. Le graphique reprend le cas général et les objectifs chiffrés de',
+            'Select a birth cohort to see the current law. The chart compares the general rules with the targets in',
+          )}
+          {programmes.length}{' '}
+          {t(
+            'programmes. Le droit s’applique aux pensions prenant effet depuis le',
+            'programmes. The law applies to pensions taking effect from',
+          )}{' '}
+          {date(comparison.effectiveFrom)}.
+        </p>
+      </div>
+      <ul>
+        {comparison.cohorts.map((option) => (
+          <li>
+            <a
+              href={url(option.id)}
+              aria-current={option.id === cohort.id ? 'page' : undefined}
+            >
+              {label(option)}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <RetirementBoard
+      cohort={cohort}
+      panels={panels}
+      programmes={programmes}
+      embed
+      {language}
+    />
+
+    <SimulatorProposals
+      id="autres-propositions-retraites"
+      heading={t('Propositions par attribution', 'Proposals by author')}
+      {language}
+      positions={coverage.positions}
+      compact
+    />
+    <EverydayMissingPositions {coverage} {language} />
+
+    <section class="scenario-effect retirement-cohort-effect">
+      <h2>{t('Le seuil d’avril 1965', 'The April 1965 threshold')}</h2>
+      <p>
+        {t(
+          'Une personne née en mars atteint l’âge légal à',
+          'Someone born in March reaches statutory retirement age at',
+        )}{' '}
+        <strong>{ageLabel(early1965.ageMonths)}</strong>{' '}
+        {t('et doit réunir', 'and needs')}{' '}
+        <strong>
+          {early1965.quarters} {t('trimestres', 'quarters')}
+        </strong>
+        {t(
+          'pour le taux plein à cet âge. Pour une naissance en avril, ces seuils passent à',
+          'for the full rate at that age. For births in April, these thresholds rise to',
+        )}{' '}
+        <strong>{ageLabel(late1965.ageMonths)}</strong> {t('et', 'and')}{' '}
+        <strong>
+          {late1965.quarters} {t('trimestres', 'quarters')}
+        </strong>
+        .
+        {t(
+          'Le calendrier d’application par génération compte autant que l’âge visé par un programme.',
+          'To compare proposals, check when they take effect for each birth cohort as well as the target age.',
+        )}
+        <a href={comparison.legalSources[0].url}>
+          {t('Code de la sécurité sociale', 'Social Security Code')}
+        </a>
+      </p>
+    </section>
+
+    <section
+      class="retirement-scenario-detail"
+      aria-labelledby="retirement-pension-effect"
+    >
+      <div class="scenario-figure">
+        <h2 id="retirement-pension-effect">
+          {t(
+            'Ce que change l’âge choisi',
+            'How retirement age affects the pension',
+          )}
+        </h2>
+        <p>
+          {t('Dans l’exemple de', 'In the example published by')}{' '}
+          <a href={versionLink(retailleau.versionLink)}>Bruno Retailleau</a>,
+          {t('la pension de référence est de', 'the baseline pension is')}{' '}
+          {euros.format(pensionReference)}.
+          {t(
+            'Voici les montants donnés par la campagne selon l’âge de départ.',
+            'The table shows the campaign’s amounts at each retirement age.',
+          )}
+        </p>
+        <dl class="retirement-pension-bars">
+          {pensionExamples.map(({ age, pension }) => (
+            <div>
+              <dt>
+                {age} {t('ans', 'years')}
+              </dt>
+              <dd>
+                <meter
+                  min="0"
+                  max={pensionReference}
+                  value={pension}
+                  aria-hidden="true"
+                />
+                <strong>{euros.format(pension)}</strong>
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p>
+          {t(
+            'Barème cible prévu à partir de 2031. Le projet applique une décote avant 65 ans et conserve une règle de calcul proportionnelle à la durée cotisée.',
+            'The target scale would apply from 2031. The proposal reduces pensions before age 65 and keeps the calculation proportional to contribution history.',
+          )}
+          <a href={retailleau.source.url}>
+            {t(
+              'Exemple et calendrier de la campagne',
+              'Campaign example and timetable',
+            )}
+          </a>
+        </p>
+      </div>
+      <div class="scenario-figure">
+        <h2>
+          {t(
+            'Taux plein et montant de la pension',
+            'The full rate and pension amounts',
+          )}
+        </h2>
+        <p>
+          {t(
+            'Dans le droit actuel, attendre 67 ans dispense de la décote dans le cas général. La pension de base peut rester réduite au prorata des trimestres validés dans le régime. Comparer les montants suppose de connaître la carrière, les salaires et les droits en complémentaire.',
+            'Under current law, people in the general scheme can avoid the pension reduction by waiting until age 67. The basic pension can still be prorated by the number of credited quarters. Comparing amounts requires the individual’s work history, earnings and supplementary pension entitlements.',
+          )}
+          <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F21552">
+            {t(
+              'Calcul de la pension, Service Public',
+              'Service Public guide to pension calculations',
+            )}
+          </a>
+        </p>
+        <h2>
+          {t('Effets sur les finances publiques', 'Effects on public finances')}
+        </h2>
+        <p>
+          {t(
+            'Bruno Retailleau annonce près de',
+            'Bruno Retailleau projects nearly',
+          )}{' '}
+          <strong>{t('9 Md€ à l’horizon 2032', '€9 billion by 2032')}</strong>
+          {t(
+            'pour sa réforme des âges. Le caractère annuel ou cumulé de ce montant reste à préciser.',
+            'from his changes to retirement ages. The campaign has yet to specify whether the figure is annual or cumulative.',
+          )}
+          <a href={retailleau.source.url}>
+            {t('Chiffrage de la campagne', 'Campaign costing')}
+          </a>
+        </p>
+        <p>
+          {t(
+            'L’Insee estime qu’au moins un tiers des économies de pension liées au recul de 65 à 66 ans de l’âge d’annulation de la décote lors de la réforme de 2010 a été compensé par des dépenses de chômage. Pour chiffrer un projet actuel, il faut son calendrier par génération et des hypothèses sur les départs, l’emploi et le chômage.',
+            'Insee estimates that higher unemployment spending offset at least a third of the pension savings from raising the automatic full-rate age from 65 to 66 under the 2010 reform. Costing a proposal today requires its timetable by birth cohort and assumptions about retirement, employment and unemployment.',
+          )}
+          <a href="https://www.insee.fr/fr/statistiques/9158612">
+            {t(
+              'Étude Insee du 24 novembre 2026',
+              'Insee study of 24 November 2026',
+            )}
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <nav
+      class="feature-actions"
+      aria-label={t('Approfondir les retraites', 'Explore pensions')}
+    >
+      <a
+        class="button retirement-download"
+        href={`${retirementPath}${cohort.id}.svg`}
+        download={`polradar-retraites-${cohort.id}-${editionOn}.svg`}
+      >
+        {t('Télécharger le graphique', 'Download the French chart')}{' '}
+        <small>SVG</small>
+      </a>
+      <a
+        class="button"
+        href="/dossiers/retraites-ages-et-conditions/"
+        hreflang="fr"
+      >
+        {t(
+          'Règles, financement et votes ↗',
+          'Rules, funding and votes (French) ↗',
+        )}
+      </a>
+      <a class="button" href={t('/themes/retraites/', '/en/topics/pensions/')}>
+        {t('Dossier thématique sur les retraites ↗', 'Pensions dossier ↗')}
+      </a>
+      <a
+        class="button"
+        href={t(
+          '/questions/retraites-conditions-depart/',
+          '/en/compare/retirement-age/',
+        )}
+      >
+        {t(
+          'Âge de départ et durée de cotisation ↗',
+          'Retirement age and contribution periods ↗',
+        )}
+      </a>
+    </nav>
+  </EconomicScenario>
+  <RetirementEmbed cohort={cohort} {language} />
+  <section
+    class="retirement-references section-space"
+    aria-labelledby="retirement-references"
+  >
+    <div class="register-heading">
+      <h2 id="retirement-references">
+        {t('Conditions et sources', 'Conditions and sources')}
+      </h2>
+      <Icon name="source" />
+    </div>
+    <div class="retirement-reference-grid">
+      <article>
+        <h3>{t('Droit en vigueur', 'Current law')}</h3>
+        <p>
+          {t(
+            'À 67 ans, la décote est annulée dans le cas général. Le montant peut rester proratisé selon la durée d’assurance. Des règles particulières s’appliquent aux départs anticipés.',
+            'In the general case, the pension reduction ceases at age 67. The amount may still be prorated by the insurance period. Separate rules apply to early retirement.',
+          )}
+        </p>
+        <ul>
+          {comparison.legalSources.map(({ label, url }) => (
+            <li>
+              <a href={url} lang="fr">
+                {label} ↗
+              </a>
+            </li>
+          ))}
+        </ul>
+      </article>
+      {programmes.map((programme) => (
+        <article>
+          <h3>{programme.name}</h3>
+          <p>{copy(programme.note)}</p>
+          <ul>
+            <li>
+              <a href={programme.source.url}>
+                {t('Programme officiel ↗', 'Official programme ↗')}
+              </a>
+            </li>
+            {programme.detailSource && (
+              <li>
+                <a href={programme.detailSource.url}>
+                  {copy(programme.detailSource.label)} ↗
+                </a>
+              </li>
+            )}
+            <li>
+              <a href={versionLink(programme.versionLink)}>
+                {t('Version comparée ↗', 'Version compared ↗')}
+              </a>
+            </li>
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .retirement-overview {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .retirement-overview p {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.4;
+  }
+  .retirement-overview p strong {
+    color: #f1fbf4;
+    font-size: 1.08rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .retirement-overview-primary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.7rem;
+    min-block-size: var(--target-size);
+    padding: 0.5rem 0.72rem;
+    border: 1px solid var(--scenario-trail);
+    border-radius: 0.45rem;
+    background: var(--scenario-trail);
+    color: var(--scenario-ink);
+    font-weight: 720;
+    text-decoration: none;
+  }
+  .retirement-overview-primary:hover {
+    background: var(--scenario-paper);
+    color: var(--scenario-ink);
+    text-decoration: underline;
+  }
+  .retirement-overview-primary :global(.retirement-jump-icon) {
+    flex: none;
+    transform: rotate(90deg);
+  }
+  .retirement-overview-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.85rem;
+  }
+  .retirement-overview-links a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2rem;
+    color: #d3eee3;
+    font-size: 0.86rem;
+    text-underline-offset: 0.2em;
+  }
+  .retirement-cohorts h2 {
+    font-size: 1.15rem;
+  }
+  .retirement-cohorts p {
+    max-inline-size: 67ch;
+    line-height: 1.5;
+  }
+</style>

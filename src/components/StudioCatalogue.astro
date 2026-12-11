@@ -1,0 +1,169 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import {
+  studioItems,
+  studioFamilies,
+  studioDataPath,
+  studioPollArchives,
+} from '../lib/studio';
+import { studioArchiveLimits } from '../lib/studio-archive.mjs';
+import '../styles/studio.css';
+import { englishChartLabel } from '../lib/english-chart-catalogue';
+
+interface Props {
+  language?: 'en' | 'fr';
+}
+const { language = 'fr' } = Astro.props;
+const en = language === 'en';
+const t = (fr: string, english: string) => (en ? english : fr);
+const title = t('Catalogue des graphiques', 'Chart catalogue');
+const familyNames: Record<string, string> = {
+  economie: 'Economic indicators',
+  sondages: 'Polls',
+  radar: 'Polling Radar',
+  retraites: 'Pensions',
+  fiscalite: 'Taxation',
+  scrutins: 'Parliamentary votes',
+  budgets: 'Published programme costings',
+  evolution: 'Changes to proposals',
+  arcom: 'Airtime',
+  marches: 'Prediction markets',
+  logement: 'Social housing',
+  soins: 'Access to healthcare',
+  elections: 'Election maps',
+};
+const families = Object.entries(studioFamilies)
+  .map(([id, name]) => ({
+    name: en ? familyNames[id] : name,
+    items: studioItems
+      .filter((item) => item.family === id)
+      .map((item) => ({
+        item,
+        view: en
+          ? englishChartLabel(item)
+          : { label: item.label, language: 'fr', page: item.graphic.page },
+      }))
+      .sort((a, b) => a.view.label.localeCompare(b.view.label, language)),
+  }))
+  .filter((f) => f.items.length);
+---
+
+<Base
+  {title}
+  {language}
+  section={t('/studio/', '/en/studio/')}
+  alternatePath={t('/en/studio/catalogue/', '/studio/catalogue/')}
+  description={t(
+    'Télécharger les graphiques de Polradar en SVG et retrouver les sources documentaires de chaque édition.',
+    'Download Polradar charts as SVG and find the sources for each edition.',
+  )}
+>
+  <header class="studio-title">
+    <span class="studio-mark">
+      <Icon name="sondages" />
+    </span>
+    <div>
+      <h1>{title}</h1>
+      <p>
+        {t(
+          'Choisissez un sujet pour télécharger le SVG ou consulter ses sources.',
+          'Choose a subject to download the SVG or read its sources.',
+        )}
+      </p>
+    </div>
+    <a href={t('/studio/', '/en/studio/')}>
+      {t('Ouvrir le Studio', 'Open Chart Studio')} <Icon name="arrow" />
+    </a>
+  </header>
+  <section id="conservation" aria-labelledby="conservation-titre">
+    <h2 id="conservation-titre">
+      {t('Conservation des graphiques', 'How Polradar preserves charts')}
+    </h2>
+    <ul>
+      <li>
+        <strong>{t('Dynamique.', 'Live.')}</strong>{' '}
+        {t(
+          'L’adresse de la série reste stable. Les données et la date affichée évoluent avec les publications.',
+          'The series URL is stable. The data and date on the chart update with each edition.',
+        )}
+      </li>
+      <li>
+        <strong>{t('Autonome.', 'Standalone.')}</strong>{' '}
+        {t(
+          'Le fichier SVG ou HTML téléchargé conserve le graphique, ses données et ses références. Vous pouvez l’ouvrir hors connexion ou l’héberger sur votre site. Une adresse par empreinte proposée pour un téléchargement peut disparaître après une mise à jour.',
+          'A downloaded SVG or HTML file preserves the chart, data and references. You can open it offline or host it on your site. A download URL identified by its checksum may become unavailable after an update.',
+        )}
+      </li>
+      <li>
+        <strong>{t('Archivée.', 'Archived.')}</strong>{' '}
+        {t(
+          'Polradar versionne une sélection de SVG et les conserve aux mêmes adresses par empreinte dans les éditions suivantes. Les SVG conservent leurs données, unités, conditions et références. Pour les nouvelles archives du Studio, un fichier de provenance associe le SVG à la révision et à l’empreinte du corpus.',
+          'Polradar keeps selected SVGs at the same checksum-based URLs across editions. The files retain the data, units, conditions and references. For new Studio archives, a provenance record links the SVG to its source revision and corpus checksum.',
+        )}
+      </li>
+    </ul>
+    <p>
+      {t(
+        'La sélection du Studio est limitée à',
+        'The Studio archive is limited to',
+      )}{' '}
+      {studioArchiveLimits.count} {t('SVG, à', 'SVGs, at')}{' '}
+      {studioArchiveLimits.svgBytes / 1024 ** 2}{' '}
+      {t('Mio par SVG et à', 'MiB per file and')}{' '}
+      {studioArchiveLimits.totalBytes / 1024 ** 2}{' '}
+      {t('Mio au total.', 'MiB in total.')}
+      {t(
+        'Une fois la limite atteinte, les nouveaux ajouts sont refusés. Les graphiques de retraite ont leur propre série archivée.',
+        'The archive stops accepting additions when it reaches the limit. Pension charts have a separate archive.',
+      )}
+    </p>
+  </section>
+  <section class="studio-noscript">
+    {studioPollArchives.length > 0 && (
+      <p>
+        <a href={t('/studio/#sondages-archives', '/en/radar/surveys/')}>
+          {t(
+            'Graphiques de sondage dans le Studio',
+            'Poll results and charts by survey',
+          )}
+        </a>
+        {' · '}
+        {studioPollArchives.length}{' '}
+        {t('scénarios d’archives', 'archived scenarios')}
+        {' · '}
+        <a href={t('/sondages/notices/', '/en/polls/notices/')}>
+          {t('Consulter les notices officielles', 'Browse official notices')}
+        </a>
+      </p>
+    )}
+    {families.map((f) => (
+      <details>
+        <summary>
+          {f.name} ({f.items.length})
+        </summary>
+        <ul>
+          {f.items.map(({ item: i, view }) => (
+            <li>
+              <a href={i.live} download>
+                <span lang={view.language}>{view.label}</span> ·{' '}
+                {i.generated
+                  ? t('SVG avec les données', 'SVG with data (French)')
+                  : t('SVG actualisé', 'Live SVG (French)')}
+              </a>{' '}
+              {!i.generated && (
+                <a href={studioDataPath(i)} download>
+                  {t('Données JSON', 'Data (JSON)')}
+                </a>
+              )}{' '}
+              ·{' '}
+              <a href={view.page}>
+                {t('Dossier et sources', 'Record and sources')}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    ))}
+  </section>
+</Base>

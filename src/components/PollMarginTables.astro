@@ -1,7 +1,27 @@
 ---
 import references from '../data/poll-margin-tables.json';
 
-const format = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 });
+interface Props {
+  language?: 'en' | 'fr';
+}
+const { language = 'fr' } = Astro.props;
+const en = language === 'en';
+const t = (fr: string, english: string) => (en ? english : fr);
+const format = new Intl.NumberFormat(t('fr-FR', 'en-GB'), {
+  maximumFractionDigits: 1,
+});
+const descriptions: Record<string, string> = {
+  'Extrait du tableau indicatif publié dans la notice Ifop pour Sud Radio.':
+    'Extract from the indicative table in the Ifop notice for Sud Radio.',
+  'Effectifs utiles pondérés des cinq hypothèses de premier tour testées pour Le Point.':
+    'Effective weighted respondent bases for the five first-round scenarios tested for Le Point.',
+  'Extrait du tableau publié pour Le Parisien. La base de 1 079 correspond à une hypothèse de premier tour.':
+    'Extract from the table published for Le Parisien. The base of 1,079 refers to one first-round scenario.',
+  'Effectifs utiles après redressement et pondération selon la probabilité de vote, pour les cinq hypothèses de premier tour testées pour Politico.':
+    'Effective sample sizes after adjustment and weighting by likelihood of voting, for the five first-round scenarios tested for Politico.',
+  'Repères indicatifs publiés pour 600 personnes, 663 inscrits certains d’aller voter et 944 inscrits. Les bases de vote exprimé du PrésiTrack varient de 598 à 614 selon l’hypothèse.':
+    'Published benchmarks for 600 people, 663 registered voters certain to vote, and 944 registered voters. The base of respondents who give a voting intention in PrésiTrack ranges from 598 to 614 by scenario.',
+};
 const scale = Math.ceil(
   Math.max(
     ...references.tables.flatMap((table) =>
@@ -13,10 +33,18 @@ const scale = Math.ceil(
 
 <section class="margin-references" aria-labelledby="marges">
   <header>
-    <h2 id="marges">Marges publiées par les instituts</h2>
+    <h2 id="marges">
+      {t(
+        'Marges publiées par les instituts',
+        'Margins reported by the pollsters',
+      )}
+    </h2>
     <p>
-      Pour un score de 10 %, 20 % ou 50 %, lire la marge en points de
-      pourcentage. Les barres partagent une échelle de 0 à {scale} points.
+      {t(
+        'Pour un score de 10 %, 20 % ou 50 %, lire la marge en points de pourcentage. Les barres partagent une échelle de 0 à',
+        'For a score of 10%, 20% or 50%, read the margin in percentage points. The bars use a shared scale from 0 to',
+      )}{' '}
+      {scale} {t('points.', 'points.')}
     </p>
   </header>
   <div class="margin-grid">
@@ -26,14 +54,21 @@ const scale = Math.ceil(
           <caption>
             <strong>{reference.institute}</strong>
             {reference.confidence !== null && (
-              <span>Référence à {reference.confidence} % de confiance</span>
+              <span>
+                {en
+                  ? `Benchmark at ${reference.confidence}% confidence`
+                  : `Référence à ${reference.confidence} % de confiance`}
+              </span>
             )}
           </caption>
           <thead>
             <tr>
-              <th scope="col">Effectif</th>
+              <th scope="col">{t('Effectif', 'Sample size')}</th>
               {references.scores.map((score) => (
-                <th scope="col">{score} %</th>
+                <th scope="col">
+                  {score}
+                  {t(' %', '%')}
+                </th>
               ))}
             </tr>
           </thead>
@@ -69,7 +104,11 @@ const scale = Math.ceil(
             ))}
           </tbody>
         </table>
-        <p>{reference.description}</p>
+        <p lang={en && descriptions[reference.description] ? 'en' : 'fr'}>
+          {en
+            ? (descriptions[reference.description] ?? reference.description)
+            : reference.description}
+        </p>
         <a href={reference.url + '#page=' + reference.page} rel="noreferrer">
           Notice {reference.notice}, p. {reference.page} ↗
         </a>
@@ -77,8 +116,10 @@ const scale = Math.ceil(
     ))}
   </div>
   <p class="margin-footnote">
-    Dans les enquêtes par quotas, ces marges sont des repères statistiques.
-    Elles varient selon le score observé et la base retenue.
+    {t(
+      'Dans les enquêtes par quotas, ces marges sont des repères statistiques. Elles varient selon le score observé et la base retenue.',
+      'For quota samples, these margins are statistical benchmarks. They vary with the reported vote share and the respondent base.',
+    )}
   </p>
 </section>
 

@@ -1,0 +1,14 @@
+---
+import RetirementCohort from '../../../../components/RetirementCohort.astro';
+import comparison from '../../../../data/retirement-comparison.json';
+
+export function getStaticPaths() {
+  return comparison.cohorts.map((cohort) => ({
+    params: { cohorte: cohort.id === '1969-et-apres' ? undefined : cohort.id },
+    props: { cohort },
+  }));
+}
+const { cohort } = Astro.props;
+---
+
+<RetirementCohort {cohort} language="en" />

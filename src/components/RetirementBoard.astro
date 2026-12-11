@@ -1,5 +1,11 @@
 ---
 import { formatDate } from '../lib/data';
+import { englishDate } from '../lib/english';
+import {
+  englishRetirementCopy,
+  retirementBirthLabel,
+  englishRetirementVersionLink,
+} from '../lib/english-retirement-comparison';
 import { retirementComparison } from '../lib/retirement-comparison.mjs';
 import comparison from '../data/retirement-comparison.json';
 import '../styles/retirement-comparison.css';
@@ -9,6 +15,7 @@ interface Props {
   programmes: ReturnType<typeof retirementComparison>['programmes'];
   embed?: boolean;
   titleLevel?: 'h2' | 'h3';
+  language?: 'en' | 'fr';
 }
 const {
   cohort,
@@ -16,16 +23,29 @@ const {
   programmes,
   embed = false,
   titleLevel: PanelTitle = 'h2',
+  language = 'fr',
 } = Astro.props;
+const en = language === 'en';
+const t = (fr: string, english: string) => (en ? english : fr);
+const copy = (original: string) =>
+  en ? englishRetirementCopy(original) : original;
 ---
 
 <figure class="retirement-board" aria-labelledby="retirement-graph">
   <figcaption id="retirement-graph">
-    <span>Naissance · {cohort.label}</span>
-    <span>Droit vérifié le {formatDate(comparison.reviewedOn)}</span>
+    <span>
+      {t('Naissance', 'Date of birth')} ·{' '}
+      {en ? retirementBirthLabel(cohort.id) : cohort.label}
+    </span>
+    <span>
+      {t('Droit vérifié le', 'Law reviewed on')}{' '}
+      {en
+        ? englishDate(comparison.reviewedOn)
+        : formatDate(comparison.reviewedOn)}
+    </span>
     {embed && (
       <a class="retirement-integrer" href="#integrer">
-        Intégrer le graphique
+        {t('Intégrer le graphique', 'Embed this chart')}
       </a>
     )}
   </figcaption>
@@ -36,8 +56,10 @@ const {
         aria-labelledby={`retirement-${panel.id}`}
       >
         <header>
-          <PanelTitle id={`retirement-${panel.id}`}>{panel.label}</PanelTitle>
-          <p>{panel.detail}</p>
+          <PanelTitle id={`retirement-${panel.id}`}>
+            {copy(panel.label)}
+          </PanelTitle>
+          <p>{copy(panel.detail)}</p>
         </header>
         <div class="retirement-axis" aria-hidden="true">
           {panel.marks.map(({ value }) => (
@@ -53,8 +75,8 @@ const {
                 { 'retirement-missing': row.position === null },
               ]}
             >
-              <dt>{row.name}</dt>
-              <dd>{row.text}</dd>
+              <dt>{copy(row.name)}</dt>
+              <dd>{copy(row.text)}</dd>
               <dd class="retirement-track" aria-hidden="true">
                 <svg viewBox="-1 0 102 12" preserveAspectRatio="none">
                   <path d="M0 6h100" />
@@ -70,7 +92,7 @@ const {
                 </svg>
               </dd>
               {row.condition && (
-                <dd class="retirement-condition">{row.condition}</dd>
+                <dd class="retirement-condition">{copy(row.condition)}</dd>
               )}
             </div>
           ))}
@@ -79,22 +101,34 @@ const {
     ))}
   </div>
   {programmes.some(({ timing }) => timing) && (
-    <dl class="retirement-calendars" aria-label="Calendrier des programmes">
+    <dl
+      class="retirement-calendars"
+      aria-label={t('Calendrier des programmes', 'Programme timetables')}
+    >
       {programmes
         .filter(({ timing }) => timing)
         .map((programme) => (
           <div>
             <dt>
-              <a href={programme.versionLink}>{programme.name}</a>
+              <a
+                href={
+                  en
+                    ? englishRetirementVersionLink(programme.versionLink)
+                    : programme.versionLink
+                }
+              >
+                {programme.name}
+              </a>
             </dt>
-            <dd>{programme.timing}</dd>
+            <dd>{copy(programme.timing ?? '')}</dd>
           </div>
         ))}
     </dl>
   )}
   <p class="retirement-key">
-    Une annuité est placée à quatre trimestres sur l’axe de durée. Le droit
-    actuel indique la durée d’assurance requise pour le taux plein. Les
-    programmes indiquent les durées de cotisation qu’ils proposent.
+    {t(
+      'Une annuité est placée à quatre trimestres sur l’axe de durée. Le droit actuel indique la durée d’assurance requise pour le taux plein. Les programmes indiquent les durées de cotisation qu’ils proposent.',
+      'A contribution year is plotted as four quarters. The current-law row shows the insurance period needed for the full rate. The programme rows show the contribution periods proposed by each campaign.',
+    )}
   </p>
 </figure>

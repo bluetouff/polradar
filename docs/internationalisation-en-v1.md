@@ -99,3 +99,31 @@ Les pages des catalogues de sources, des notices et des brèves relient chaque
 page à son équivalent par `hreflang`. Les éditions quotidiennes reprennent
 les brèves, propositions et sondages de leur date, avec les liens vers les
 sources de l’édition.
+
+## Pages de méthode et intitulés des scrutins
+
+Les cohortes de retraite, les deux pages de couverture et d’échantillon
+documentaires, le guide de recherche, les comptes publics, les pages de
+comparaison et de rapprochement des sondages, les autres enquêtes et le
+catalogue graphique ont un équivalent anglais relié à la page française.
+Les deux éditions utilisent les mêmes données, repères, barèmes et liens
+vers les pièces. Un extrait de source ou un graphique consultable dans
+sa langue d’origine est signalé comme tel.
+
+Les notes de vérification des notices de sondages et la présentation des
+enquêtes ponctuelles utilisent le texte français exact comme clé de
+validation. Les questionnaires, leurs bases et les précisions de méthode
+sont disponibles en anglais. Le libellé original de chaque question peut
+être ouvert sous sa traduction. Le numéro de notice, les dates de terrain
+et les chiffres proviennent de la notice et des tableaux d’origine.
+
+Les intitulés de scrutins reprennent les noms propres et les références
+officielles des amendements, articles et textes. Les éléments récurrents
+utilisent les libellés relus dans les modules anglais des scrutins. Les
+cas particuliers relient la traduction au libellé intégral du relevé
+dans le registre des exceptions. Un intitulé est publié en anglais
+lorsque tous ses éléments sont couverts.
+Le titre français reste consultable avec le lien vers le relevé officiel.
+Les exports détaillés ajoutent le champ facultatif `objetEn` aux relevés
+traduits. L’index de recherche expose le même texte dans `titreEn`. L’API
+et le MCP lisent ces champs dans le corpus de l’édition installée.

@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { formatDate } from './data';
+import { englishRollCallTitle } from './english-roll-call-headings.mjs';
 
 interface Position {
   candidat: string;
@@ -16,6 +17,7 @@ export interface ArchiveBallot {
   date: string;
   numero: string;
   objet: string;
+  objetEn?: string;
   decision: string | null;
   pour: number;
   contre: number;
@@ -62,6 +64,9 @@ interface Archive {
 const data: Archive = JSON.parse(
   readFileSync('src/data/parlement/senat-europe.json', 'utf8'),
 );
+for (const ballot of data.scrutins) {
+  ballot.objetEn = englishRollCallTitle(ballot.institution, ballot.objet);
+}
 export const { scrutins: archiveBallots, ...archiveMetadata } = data;
 export const archiveGroups = [
   ...data.sessionsSenat.map((y) => ({

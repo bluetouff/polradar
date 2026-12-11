@@ -1,5 +1,20 @@
 ---
 import { dataset } from '../lib/data';
+import {
+  englishRetirementCopy,
+  englishRetirementVersionLink,
+} from '../lib/english-retirement-comparison';
+
+interface Props {
+  language?: 'en' | 'fr';
+}
+const { language = 'fr' } = Astro.props;
+const en = language === 'en';
+const t = (fr: string, english: string) => (en ? english : fr);
+const copy = (original: string) =>
+  en ? englishRetirementCopy(original) : original;
+const linkName = (name: string, label?: string) =>
+  label ? name + ' · ' + copy(label).toLowerCase() : name;
 import { retirementTargetRows } from '../lib/retirement-comparison.mjs';
 
 const rows = retirementTargetRows(dataset);
@@ -8,12 +23,17 @@ const rows = retirementTargetRows(dataset);
 <section class="retirement-targets" aria-labelledby="reperes-retraites">
   <header class="retirement-target-heading">
     <h2 id="reperes-retraites" tabindex="-1">
-      Âges et durées annoncés
+      {t('Âges et durées annoncés', 'Proposed ages and contribution periods')}
     </h2>
     <p>
-      Ces repères reprennent les objectifs de campagne et leurs conditions. Pour
-      les règles en vigueur selon votre année de naissance, consultez le
-      <a href="#retirement-graph">graphique par génération</a>.
+      {t(
+        'Ces repères reprennent les objectifs de campagne et leurs conditions. Pour les règles en vigueur selon votre année de naissance, consultez le',
+        'These figures and conditions come from campaign sources. For the law that applies to your date of birth, see the',
+      )}
+      <a href="#retirement-graph">
+        {t('graphique par génération', 'comparison by birth cohort')}
+      </a>
+      .
     </p>
   </header>
   <ul class="retirement-target-list" role="list">
@@ -21,15 +41,15 @@ const rows = retirementTargetRows(dataset);
       <li class="retirement-target">
         <header>
           <h3>{name}</h3>
-          <p>{scope}</p>
+          <p>{copy(scope)}</p>
         </header>
         <dl class="retirement-target-values">
           {fields.map(({ heading, label, detail, textual }) => (
             <div>
-              <dt>{heading}</dt>
+              <dt>{copy(heading)}</dt>
               <dd>
-                <strong class:list={{ textual }}>{label}</strong>
-                {detail && <span>{detail}</span>}
+                <strong class:list={{ textual }}>{copy(label)}</strong>
+                {detail && <span>{copy(detail)}</span>}
               </dd>
             </div>
           ))}
@@ -38,17 +58,18 @@ const rows = retirementTargetRows(dataset);
           {links.map(({ versionUrl, sourceUrl, label }) => (
             <div>
               <a
-                href={versionUrl}
-                aria-label={`Fiche ${label ? label.toLowerCase() + ' · ' : ''}${name}`}
+                href={
+                  en ? englishRetirementVersionLink(versionUrl) : versionUrl
+                }
+                aria-label={`${t('Fiche', 'Record')} ${label ? copy(label).toLowerCase() + ' · ' : ''}${name}`}
               >
-                {label ? 'Fiche · ' + label.toLowerCase() : 'Fiche'}
+                {linkName(t('Fiche', 'Record'), label)}
               </a>
               <a
                 href={sourceUrl}
-                aria-label={`Source ${label ? label.toLowerCase() + ' · ' : ''}${name}`}
+                aria-label={`Source ${label ? copy(label).toLowerCase() + ' · ' : ''}${name}`}
               >
-                {label ? 'Source · ' + label.toLowerCase() : 'Source'}{' '}
-                <span aria-hidden="true">↗</span>
+                {linkName('Source', label)} <span aria-hidden="true">↗</span>
               </a>
             </div>
           ))}

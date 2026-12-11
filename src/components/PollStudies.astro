@@ -1,0 +1,346 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import { formatDate } from '../lib/data';
+import { specialStudies } from '../lib/poll-catalogue-data';
+
+import { englishDate } from '../lib/english';
+import {
+  englishStudyText,
+  englishStudyWording,
+} from '../lib/english-poll-studies';
+
+interface Props {
+  language?: 'en' | 'fr';
+}
+const { language = 'fr' } = Astro.props;
+const en = language === 'en';
+const t = (fr: string, english: string) => (en ? english : fr);
+const date = en ? englishDate : formatDate;
+function wording(
+  field: Parameters<typeof englishStudyWording>[0],
+  source: string,
+) {
+  const english = en ? englishStudyWording(field, source) : undefined;
+  return { text: english ?? source, lang: english ? 'en' : 'fr' };
+}
+const fmt = new Intl.NumberFormat(t('fr-FR', 'en-GB'), {
+  maximumFractionDigits: 2,
+});
+const title = t('Autres enquêtes de campagne', 'Other campaign surveys');
+const categories = [
+  {
+    id: 'choix-de-vote',
+    title: t('Choix de vote et préférences', 'Voting choices and preferences'),
+  },
+  {
+    id: 'opinion',
+    title: t(
+      'Participation et sujets de campagne',
+      'Turnout and campaign issues',
+    ),
+  },
+];
+---
+
+<Base
+  {title}
+  {language}
+  alternatePath={t('/en/polls/other-studies/', '/sondages/enquetes/')}
+  description={t(
+    'Vote blanc, préférences électorales, participation et sujets de campagne. Résultats, questions, méthodes et liens vers les documents d’origine.',
+    'Read surveys on blank ballots, voter preferences, participation and campaign issues, with the original questions, methods and sources.',
+  )}
+  section={t('/sondages/', '/en/polls/')}
+>
+  <header class="page-title feature-title">
+    <span class="feature-emblem">
+      <Icon name="sondages" />
+    </span>
+    <div>
+      <h1>{title}</h1>
+      <p>
+        {t(
+          'Vote blanc, choix de vote par population, participation et sujets de campagne.',
+          'Blank ballots, voting choices by population, turnout and campaign issues.',
+        )}
+      </p>
+    </div>
+    <a class="button" href="/api/notices-sondages.json">
+      {t('Données JSON', 'Data (JSON)')}
+    </a>
+  </header>
+  <nav class="section-switch" aria-label={t('Sondages', 'Polling')}>
+    <a href={t('/sondages/', '/en/polls/')}>
+      {t('Intentions de vote', 'Voting intentions')}
+    </a>
+    <a
+      href={t(
+        '/sondages/notices/hors-series/',
+        '/en/polls/notices/hors-series/',
+      )}
+    >
+      {t('Notices du registre', 'Official notices')}
+    </a>
+    {categories.map((c) => (
+      <a href={'#' + c.id}>{c.title}</a>
+    ))}
+  </nav>
+  {categories.map((category) => (
+    <section
+      id={category.id}
+      class="study-list"
+      aria-labelledby={category.id + '-titre'}
+    >
+      <h2 id={category.id + '-titre'}>{category.title}</h2>
+      {specialStudies
+        .filter((s) => s.category === category.id)
+        .map((study) => (
+          <article class="study" id={study.id}>
+            <header class="editorial-corner">
+              <p>
+                {study.institute} {t('pour', 'for')} {study.commissioner}
+              </p>
+              <h3 lang={en && englishStudyText(study, 'title') ? 'en' : 'fr'}>
+                {(en ? englishStudyText(study, 'title') : undefined) ??
+                  study.title}
+              </h3>
+              <p>
+                {t('Terrain du', 'Fieldwork')} {date(study.fieldworkStart)}{' '}
+                {t('au', 'to')} {date(study.fieldworkEnd)}.{' '}
+                <span lang={wording('population', study.population).lang}>
+                  {wording('population', study.population).text}
+                </span>
+              </p>
+            </header>
+            <p
+              class="study-method"
+              lang={en && englishStudyText(study, 'scope') ? 'en' : 'fr'}
+            >
+              {(en ? englishStudyText(study, 'scope') : undefined) ??
+                study.scope}
+            </p>
+            <div class="study-grid">
+              {study.tables.map((table, index) => {
+                const heading = wording('title', table.title);
+                const question = wording('question', table.question);
+                const base = wording('base', table.base);
+                const note = table.note
+                  ? wording('note', table.note)
+                  : undefined;
+                return (
+                  <details
+                    class="reader-options"
+                    open={
+                      category.id === 'choix-de-vote' &&
+                      (study.tables.length <= 3 || index === 0)
+                    }
+                  >
+                    <summary lang={heading.lang}>{heading.text}</summary>
+                    <div class="study-table">
+                      <p lang={question.lang}>
+                        {question.lang === 'fr'
+                          ? question.text.replaceAll(' ?', '\u202f?')
+                          : question.text}
+                      </p>
+                      {en && question.lang === 'en' && (
+                        <details class="study-wording">
+                          <summary>Original French wording</summary>
+                          <p lang="fr">
+                            {table.question.replaceAll(' ?', '\u202f?')}
+                          </p>
+                        </details>
+                      )}
+                      <p class="study-base" lang={base.lang}>
+                        {base.text}
+                      </p>
+                      <ul
+                        aria-label={t(
+                          'Résultats en pourcentage',
+                          'Results in percent',
+                        )}
+                      >
+                        {table.results.map((row) => {
+                          const answer = wording('label', row.label);
+                          return (
+                            <li>
+                              <span lang={answer.lang}>{answer.text}</span>
+                              <strong>
+                                {fmt.format(row.percentage)}
+                                {t(' %', '%')}
+                              </strong>
+                              <svg
+                                viewBox="0 0 100 4"
+                                preserveAspectRatio="none"
+                                aria-hidden="true"
+                                focusable="false"
+                              >
+                                <rect
+                                  class="study-track"
+                                  width="100"
+                                  height="4"
+                                  rx="1"
+                                />
+                                <rect
+                                  width={row.percentage}
+                                  height="4"
+                                  rx="1"
+                                />
+                              </svg>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                      {note && (
+                        <p class="study-base" lang={note.lang}>
+                          {note.text}
+                        </p>
+                      )}
+                      <div class="study-sources">
+                        <a
+                          href={
+                            (table.resultPage && study.publication?.pdfUrl
+                              ? study.publication.pdfUrl
+                              : study.pdfUrl) +
+                            '#page=' +
+                            (table.resultPage ?? table.page)
+                          }
+                          rel="noreferrer"
+                        >
+                          {t('Résultats, p.', 'Results, p.')}{' '}
+                          {table.resultPage ?? table.page}
+                        </a>
+                        {(table.resultPage ||
+                          (table.questionPage &&
+                            table.questionPage !== table.page)) && (
+                          <a
+                            href={
+                              study.pdfUrl +
+                              '#page=' +
+                              (table.questionPage ?? table.page)
+                            }
+                            rel="noreferrer"
+                          >
+                            {t('Question, p.', 'Question, p.')}{' '}
+                            {table.questionPage ?? table.page}
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </details>
+                );
+              })}
+            </div>
+            <div class="study-sources">
+              <span lang={wording('method', study.method).lang}>
+                {wording('method', study.method).text}
+              </span>
+              <a
+                href={study.pdfUrl + '#page=' + study.methodPage}
+                rel="noreferrer"
+              >
+                {('number' in study
+                  ? 'Notice ' + study.number
+                  : t('Rapport de l’institut', 'Pollster’s report')) +
+                  t(', méthode p. ', ', method p. ') +
+                  study.methodPage}
+              </a>
+              {study.publication && (
+                <a href={study.publication.url} rel="noreferrer">
+                  <span
+                    lang={wording('publication', study.publication.label).lang}
+                  >
+                    {wording('publication', study.publication.label).text}
+                  </span>
+                  {study.publication.date &&
+                    ' · ' + date(study.publication.date)}
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+    </section>
+  ))}
+</Base>
+
+<style>
+  .study-list {
+    display: grid;
+    gap: clamp(1rem, 3vw, 1.75rem);
+    margin-block: 1.2rem 2rem;
+  }
+  .study {
+    padding: clamp(0.85rem, 2.5vw, 1.6rem);
+    border: 1px solid var(--line);
+    border-radius: 0.8rem;
+    background: var(--panel-gradient);
+  }
+  .study h3 {
+    margin: 0.3rem 0;
+    font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+    color: inherit;
+  }
+  .study header {
+    padding: clamp(0.8rem, 2vw, 1.25rem);
+    padding-inline-end: 1.9rem;
+    border-radius: 0.55rem;
+    color: #f3fafb;
+    background: linear-gradient(130deg, #192d38, #29494f);
+  }
+  .study header p {
+    margin: 0;
+  }
+  .study-method {
+    margin: 0.75rem 0;
+  }
+  .study-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 0.65rem;
+    align-items: start;
+  }
+  .study-grid details {
+    min-width: 0;
+    margin: 0;
+    background: var(--paper);
+  }
+  .study-table {
+    padding: 0 0.75rem 0.85rem;
+  }
+  .study-table p {
+    margin-block: 0.25rem 0.6rem;
+  }
+  .study-base,
+  .study-sources {
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+  .study ul {
+    list-style: none;
+    padding: 0;
+  }
+  .study li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 0.15rem 0.5rem;
+    padding-block: 0.35rem;
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .study li svg {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 0.28rem;
+    fill: #176474;
+  }
+  .study-track {
+    fill: #dbe7e9;
+  }
+  .study-sources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    margin-top: 0.9rem;
+  }
+</style>

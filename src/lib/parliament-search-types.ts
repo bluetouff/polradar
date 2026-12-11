@@ -73,6 +73,7 @@ export interface ParliamentaryAct {
   institution: string;
   nature: string;
   titre: string;
+  titreEn?: string;
   source: string;
   releve?: AssemblyDetail;
   mentions: Mention[];
