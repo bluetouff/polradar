@@ -1,4 +1,6 @@
 import { createHash } from 'node:crypto';
+import { z } from 'astro/zod';
+import rollCallSubjects from '../data/legislative-vote-subjects.json';
 import { candidates, themes } from './data';
 import { archiveBallots, archiveMetadata } from './parliamentary-archives';
 import { complementXVII, register } from './parliamentary-register';
@@ -18,6 +20,22 @@ import type {
   Mention,
   ParliamentaryAct,
 } from './parliament-search-types';
+
+// Each group describes one required part of the subject. Its entries are alternatives.
+const answerSubjects = z
+  .record(
+    z.string(),
+    z
+      .array(z.array(z.string().trim().min(2).max(80)).min(1).max(8))
+      .min(2)
+      .max(4),
+  )
+  .parse(rollCallSubjects);
+const editorialBallotIDs = new Set(legislativeVotes.ballots.map((b) => b.id));
+for (const id of Object.keys(answerSubjects)) {
+  if (!editorialBallotIDs.has(id))
+    throw new Error('Sujet de réponse associé à un scrutin inconnu : ' + id);
+}
 
 const rows = new Map<string, ParliamentaryAct>();
 const primarySources = new Map<string, string>();
@@ -148,6 +166,8 @@ for (const b of legislativeVotes.ballots) {
   )
     throw new Error('Attribution discordante : ' + b.id);
   row.intitule = b.shortTitle;
+  const subjects = answerSubjects[b.id];
+  if (subjects) row.sujetsReponse = subjects;
   const themes = [
     ...new Set([...(references.get(b.id) ?? []), ...ballotThemes(b.id)]),
   ];

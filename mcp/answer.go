@@ -374,6 +374,7 @@ func answerIntent(text string, people []candidate, ballot string) string {
 	case ballot == "" && len(people) == 0 && (asksEuropeanLaw(text) || asksElectionMediaRules(text)):
 		return "juridique"
 	case ballot != "" || answerHas(text, "scrutin", "scrutins", "a vote", "ont vote", "quels votes", "vote nominatif", "votes nominatifs", "vote personnel") || asksDatedVoteTotals(text) || asksDatedCensureResult(text) ||
+		!poll && asksRollCallTally(text) ||
 		answerHas(text, "senat", "parlement europeen") && answerHas(text, "archive", "archives", "releve") &&
 			answerHas(text, "position", "positions", "vote", "votes", "seance") &&
 			(answerLongDate.MatchString(text) || answerISOWords.MatchString(text)) ||
