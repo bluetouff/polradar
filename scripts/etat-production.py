@@ -56,10 +56,11 @@ opener = build_opener(DirectHTTPS())
 
 
 class ProbeFailure(ValueError):
-    def __init__(self, cause, status=None):
+    def __init__(self, cause, status=None, retry_after=None):
         super().__init__(cause)
         self.cause = cause
         self.status = status
+        self.retry_after = retry_after
 
 
 def now():
@@ -93,7 +94,10 @@ def fetch(address, envelope=None, extra=None, expected=200, *, timeout=15, limit
                 raise ProbeFailure('taille')
             return json.loads(raw) if expected == 200 else None
     except HTTPError as exc:
-        raise ProbeFailure('http', exc.code) from None
+        with exc:
+            value = exc.headers.get('Retry-After', '').strip() if exc.headers else ''
+        retry_after = int(value) if re.fullmatch(r'[0-9]{1,6}', value) else None
+        raise ProbeFailure('http', exc.code, retry_after) from None
     except (UnicodeError, json.JSONDecodeError, RecursionError):
         raise ProbeFailure('json-invalide') from None
     except (OSError, HTTPException) as exc:

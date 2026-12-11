@@ -73,6 +73,18 @@ class PublicEditionTests(unittest.TestCase):
                     rpc('tools/list', {})
                 self.assertEqual(str(failure.exception), expected)
 
+    def test_fetch_keeps_the_numeric_retry_after_without_the_response_body(self):
+        for header, expected in [('60', 60), ('9999999', None), ('invalid', None), ('', None)]:
+            with self.subTest(header=header):
+                error = HTTPError(public['SITE'], 429, 'quota', {'Retry-After': header},
+                                  io.BytesIO(b'corps de reponse prive'))
+                with patch.object(public['opener'], 'open', side_effect=error):
+                    with self.assertRaises(public['ProbeFailure']) as failure:
+                        public['fetch'](public['SITE'])
+                self.assertEqual((failure.exception.cause, failure.exception.status,
+                                  failure.exception.retry_after), ('http', 429, expected))
+                self.assertEqual(str(failure.exception), 'http')
+
     def verify_bodies(self, bodies):
         def open_response(request, timeout):
             name = request.full_url.removeprefix(public['SITE'] + '/')
