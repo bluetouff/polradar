@@ -382,6 +382,9 @@ func answerIntent(text string, people []candidate, ballot string) string {
 		return "sondage"
 	case answerHas(text, "archive", "archives", "version", "evolution", "evolutions", "qu est ce qui a change", "qu est ce qui change", "ont change"):
 		return "historique"
+	case len(people) == 2 && answerHas(text, "compare", "comparez", "comparer", "comparaison", "comparatif", "tous deux", "tous les deux") &&
+		housingSupplyScope(text, people):
+		return "comparaison"
 	case answerHas(text, "source", "sources", "texte original", "document original", "preuve", "preuves"):
 		return "source"
 	case answerHas(text, "compare", "comparer", "comparaison", "comparatif") || len(people) > 1:
@@ -612,6 +615,12 @@ func (c *snapshot) answerQuestionContext(ctx context.Context, a answerArgs, offs
 		if handled, lookupErr := c.answerFicheFields(&result, a.Question); handled {
 			err = lookupErr
 			break
+		}
+		if len(people) == 1 && housingSupplyScope(topic, people) {
+			if handled, lookupErr := c.answerHousingScope(&result, people); handled || lookupErr != nil {
+				err = lookupErr
+				break
+			}
 		}
 		if len(people) == 0 {
 			if answer, handled, lookupErr := c.answerNamedAgenda(a.Question, text); handled || lookupErr != nil {

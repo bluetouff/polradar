@@ -1627,7 +1627,7 @@ const additions: Definition[] = [
     versions: [
       'retailleau-lr-logement-interdire-vente-a-perte-chaque-logement-social-v1',
       'retailleau-lr-logement-financer-hlm-foncieres-titres-subordonnes-v1',
-      'roussel-campagne-produire-200000-logements-sociaux-par-an-v1',
+      'roussel-campagne-produire-200000-logements-sociaux-par-an-v2',
     ],
   },
   {
@@ -5578,7 +5578,7 @@ const additionalAnswers: Record<string, string[]> = {
     'dlf-conversion-bureaux-plu-v1',
     'melenchon-construction-logements-publics-et-jeunes-v1',
     'glucksmann-construction-sociale-v3',
-    'philippe-construire-quatre-millions-de-logements-en-dix-ans-v1',
+    'philippe-construire-quatre-millions-de-logements-en-dix-ans-v2',
   ],
   'salaires-enseignants': [
     'retailleau-primes-enseignants-affectations-difficiles-v1',
@@ -13040,6 +13040,25 @@ export type QuestionProposalRelation = {
   sources: { id: string; url: string; passage: string }[];
 };
 
+const housingProductionReview = {
+  previous: 'roussel-campagne-produire-200000-logements-sociaux-par-an-v1',
+  current: 'roussel-campagne-produire-200000-logements-sociaux-par-an-v2',
+  note: 'La production de deux millions en cinq ans comprend 200 000 logements sociaux par an. La remise sur le marché d’un million de logements inoccupés est un objectif distinct.',
+};
+const housingSupplyReviews = [
+  housingProductionReview,
+  {
+    previous: 'philippe-construire-quatre-millions-de-logements-en-dix-ans-v1',
+    current: 'philippe-construire-quatre-millions-de-logements-en-dix-ans-v2',
+    note: 'Au congrès de la FNAIM du 8 décembre, les quatre millions sur dix ans comprennent les constructions neuves et les conversions de bâtiments, notamment de bureaux, sans ventilation annoncée.',
+  },
+];
+const reviewsByQuestion: Record<string, typeof retirementQuestionReviews> = {
+  [reviewedRetirementQuestion]: retirementQuestionReviews,
+  'logement-offre-bati': housingSupplyReviews,
+  'logement-financement-parc-social': [housingProductionReview],
+};
+
 export const questions = definitions.map((q) => {
   if (!questionThemes.some((t) => t.id === q.theme))
     throw new Error('Thème inconnu : ' + q.theme);
@@ -13058,8 +13077,7 @@ export const questions = definitions.map((q) => {
         'Version déclarée comme réponse et complément : ' + versionId,
       );
   }
-  const reviewed =
-    q.id === reviewedRetirementQuestion ? retirementQuestionReviews : [];
+  const reviewed = reviewsByQuestion[q.id] ?? [];
   function relate(
     id: string,
     review?: (typeof retirementQuestionReviews)[number],
@@ -13097,7 +13115,9 @@ export const questions = definitions.map((q) => {
         passage: locator,
       })),
     };
-    return { ...entry, relation };
+    const productionTarget =
+      q.id === 'logement-offre-bati' && review?.current === id;
+    return { ...entry, relation, productionTarget };
   }
   const historicalRelations = reviewed.map((review) => {
     const { relation, version } = relate(review.previous, review, true);
@@ -13105,7 +13125,7 @@ export const questions = definitions.map((q) => {
       !answers.has(review.current) ||
       versionMap.get(review.current)?.measureId !== version.measureId
     )
-      throw new Error('Relation de retraite à relire : ' + review.current);
+      throw new Error('Relation à relire : ' + review.current);
     return relation;
   });
   const relatedEntries = [...answers, ...context.keys()]
@@ -13119,6 +13139,7 @@ export const questions = definitions.map((q) => {
     .sort(
       (a, b) =>
         candidates.indexOf(a.candidate) - candidates.indexOf(b.candidate) ||
+        Number(b.productionTarget) - Number(a.productionTarget) ||
         a.version.snapshot.title.localeCompare(b.version.snapshot.title, 'fr'),
     );
   const entries = relatedEntries.filter(
@@ -13186,6 +13207,10 @@ export const questions = definitions.map((q) => {
     entries,
     complements,
     relations: relatedEntries.map(({ relation }) => relation),
+    comparisonContext:
+      q.id === 'logement-offre-bati'
+        ? positionDivergences.find((d) => d.id === q.id)?.context
+        : undefined,
     historicalRelations,
     candidateIds,
     reviews,
