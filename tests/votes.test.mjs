@@ -24,6 +24,39 @@ const valid = (d = data) =>
     dataset,
     new Date(`${data.checked}T23:59:59Z`),
   );
+
+test('les liens thématiques conservent la distinction entre proposition et vote nominatif', () => {
+  const eco = data.ballots.find((b) => b.id === 'an17-10400');
+  assert.equal(eco.contextOnly, true);
+  assert.deepEqual(eco.positions, []);
+  assert.equal(eco.tally.for, 64);
+  assert.equal(eco.tally.abstained, 54);
+  const steel = data.ballots.find((b) => b.id === 'senat-2026-254');
+  assert.deepEqual(
+    steel.positions.map((p) => [p.candidate, p.choice]),
+    [['retailleau', 'contre']],
+  );
+  assert(
+    steel.relatedProposals.some(
+      ({ versionId }) =>
+        versionId === 'roussel-pcf-nationaliser-arcelormittal-france-v1',
+    ),
+  );
+  assert(
+    !data.cases.some(({ links }) =>
+      links.some(({ ballotId }) => ballotId === eco.id),
+    ),
+  );
+  const invalid = structuredClone(data);
+  invalid.ballots.find(
+    ({ id }) => id === eco.id,
+  ).relatedProposals[0].versionId = 'version-inconnue';
+  assert(
+    valid(invalid).some((error) =>
+      error.includes('version de proposition associée inconnue'),
+    ),
+  );
+});
 test('les anciens identifiants du CETA complètent le même scrutin sans créer de dossier de campagne', () => {
   const archive = read('parlement/ceta-2017');
   const result = withArchivedEuropeanPositions(data, archive);

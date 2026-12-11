@@ -1,10 +1,10 @@
 ---
-from: 19000e04bf75e76f4d2d432cd3874c94521b8baf6836f00f0d523ab299829270
+from: b8efc544d3442f8fe3ad87ff7bc80151d219dcb3c9437ae0a16f880d34d9844e
 title: 'France’s 2027 state and social security budgets in Parliament'
 description: 'The Senate passed the 2027 state budget bill on 9 December and the joint committee failed to agree. The Assembly rejected two no-confidence motions on the 2026 social security accounts. A second use of Article 49.3 covers 2027 revenue and the introductory article.'
 ---
 
-On **11 December**, the National Assembly rejected two no-confidence motions on the 2026 social security accounts. Sébastien Lecornu then used Article 49.3 again on social security revenue and the balance of the accounts for 2027. A new reading of the **state budget**, a separate bill, is on the agenda for the **3 p.m.** sitting. The Senate passed that bill on 9 December by **188 votes to 123**, with **32 abstentions**, before the joint committee failed to agree on a common text. [Assembly’s account of the morning sitting](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/depot-d-une-motion-de-censure-suite-a-l-engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-la-2eme-partie-et-l-article-liminaire-coordi) · [Assembly agenda](https://www.assemblee-nationale.fr/dyn/seance-publique) · [Senate vote 251](https://www.senat.fr/scrutin-public/2026/scr2026-251.html) · [Joint committee outcome](https://www.senat.fr/leg/pjl26-263.html)
+On **11 December**, the National Assembly rejected two no-confidence motions on the 2026 social security accounts. Sébastien Lecornu then used Article 49.3 again on social security revenue and the balance of the accounts for 2027. That afternoon, during a further reading of the **state budget**, the prime minister invoked Article 49.3 on its revenue section. The Senate passed that bill on 9 December by **188 votes to 123**, with **32 abstentions**, before the joint committee failed to agree on a common text. [Assembly’s account of the morning sitting](https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/depot-d-une-motion-de-censure-suite-a-l-engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-la-2eme-partie-et-l-article-liminaire-coordi) · [Assembly agenda](https://www.assemblee-nationale.fr/dyn/seance-publique) · [Senate vote 251](https://www.senat.fr/scrutin-public/2026/scr2026-251.html) · [Joint committee outcome](https://www.senat.fr/leg/pjl26-263.html)
 
 ## The state budget returns to the Assembly
 
@@ -13,6 +13,8 @@ The finance bill (_projet de loi de finances_, or PLF) sets out state revenue an
 Bruno Retailleau was among the senators who abstained on the whole bill. The text passed by the Senate went to the National Assembly as **bill 3609** for a new reading after the joint committee failed to reach agreement. [Recorded Senate vote](https://www.senat.fr/scrutin-public/2026/scr2026-251.html) · [Assembly bill 3609](https://www.assemblee-nationale.fr/dyn/17/textes/l17b3609_projet-loi)
 
 On **8 December**, senators voted **173 to 156** against a Finance Committee proposal to transfer **€200 million** within the Research and Higher Education mission, from higher education and university research to student services. The amendment sought to fund reform of means-tested grants. The first-round budget table lists **€32.16 billion in payment appropriations** for the mission as a whole. That is the level under consideration in the Senate at that stage. [Vote 249](https://www.senat.fr/scrutin-public/2026/scr2026-249.html) · [Amendment II-31](https://www.senat.fr/amendements/2026-2027/155/Amdt_II-31.html) · [Appropriations table](https://extranet.senat.fr/leg/annexes/pjlf2027_credits_senat_partiel.html)
+
+On **11 December**, when debate on the finance bill resumed, Sébastien Lecornu invoked Article 49.3 on the **first part of the state budget**, which covers revenue. [Full Assembly sitting](https://www.youtube.com/watch?v=-V8-VqP9UW4) · [LCP clip of the announcement](https://www.youtube.com/watch?v=DOTMrm4PgDM)
 
 ## The revised 2026 social security accounts pass this stage
 

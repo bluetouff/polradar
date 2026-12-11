@@ -4,6 +4,8 @@ import { voteCasePath } from '../../lib/legislative-votes.mjs';
 import {
   voteCases,
   independentVotes,
+  contextualBallots,
+  contextualBallotPath,
   historicReceipt,
 } from '../../lib/votes-data';
 import { proposalTracks, evolution } from '../../lib/proposal-data';
@@ -142,6 +144,9 @@ export function GET() {
           speeches: b.speeches ?? [],
           source: archive ? source : b.source,
           rollCall: source,
+          ...(b.relatedProposals
+            ? { relatedProposals: b.relatedProposals }
+            : {}),
           ...archiveFields(archive),
           relation: null,
           measureId: null,
@@ -150,6 +155,22 @@ export function GET() {
           url: 'https://polradar.fr/votes/#' + id,
         }),
       ),
+      ...contextualBallots.map((ballot) => ({
+        id: ballot.id,
+        ballotId: ballot.id,
+        candidate: null,
+        position: null,
+        title: ballot.title,
+        date: ballot.date,
+        chamber: ballot.chamber,
+        context: ballot.context,
+        decision: ballot.decision,
+        tally: ballot.tally,
+        relatedProposals: ballot.relatedProposals ?? [],
+        source: ballot.source,
+        rollCall: ballot.source,
+        url: 'https://polradar.fr' + contextualBallotPath(ballot.id),
+      })),
     ],
     evolutions: proposalTracks.flatMap((t) =>
       t.states.slice(1).map((after, i) => ({

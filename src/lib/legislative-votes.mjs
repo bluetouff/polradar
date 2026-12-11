@@ -33,6 +33,10 @@ export const legislativeVotesSchema = z.strictObject({
         term: text,
         number: z.number().int().positive().nullable(),
         contextOnly: z.boolean().optional(),
+        relatedProposals: z
+          .array(z.strictObject({ versionId: idSchema, context: text }))
+          .max(8)
+          .optional(),
         speeches: z
           .array(
             z.strictObject({
@@ -84,7 +88,6 @@ export const legislativeVotesSchema = z.strictObject({
               groupAtTime: text,
             }),
           )
-          .min(1)
           .max(40),
         rectification: text.nullable(),
       }),
@@ -253,6 +256,16 @@ export function validateLegislativeReferences(data, dataset, now = new Date()) {
   }
   const assigned = new Set();
   for (const b of data.ballots) {
+    if (!b.positions.length && !b.contextOnly)
+      fail(`${b.id} : scrutin sans position nominative éditoriale`);
+    const related = b.relatedProposals ?? [];
+    unique(
+      related.map(({ versionId }) => versionId),
+      b.id,
+    );
+    for (const { versionId } of related)
+      if (!versions.has(versionId))
+        fail(`${b.id} : version de proposition associée inconnue`);
     if (b.number === null && b.chamber !== 'parlement-europeen')
       fail(`${b.id} : numéro de scrutin national manquant`);
     if (b.kind === 'motion-censure') {
