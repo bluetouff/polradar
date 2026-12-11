@@ -99,10 +99,14 @@ export function initializeComparePicker(
       if (option.selected) choice.setAttribute('aria-current', 'true');
       choice.addEventListener('click', () => {
         if (option.disabled) return;
-        returnFocus = select;
+        // Restore focus during the selection, before a queued close event
+        // can take focus back from the next keyboard action.
+        returnFocus = undefined;
+        activeSelect = undefined;
         select.value = option.value;
         dialog.close();
         select.dispatchEvent(new Event('change', { bubbles: true }));
+        select.focus();
       });
       item.append(choice);
       return item;
