@@ -26,6 +26,11 @@ const outline = {
 const url = (id: string) => '/radar/#' + id;
 const getEvidence = (ids: string[]) =>
   [...new Set(ids)].sort().map(evidenceFor);
+const fullExport = '/api/radar/v1.json';
+// The full export keeps the original question wording once per observation.
+// The catalogue repeats source references for each series and pair.
+const catalogueEvidence = (ids: string[]) =>
+  getEvidence(ids).map(({ question, ...reference }) => reference);
 
 export const radarPublication = {
   ...radarCore,
@@ -82,7 +87,8 @@ export const radarEntries = {
         dispersion: 'pourcentage',
         amplitude: 'points-de-pourcentage',
       },
-      evidence: getEvidence([
+      export: fullExport,
+      evidence: catalogueEvidence([
         ...row.observations.map(({ observationId }) => observationId),
         ...row.variation.pairs.flatMap(({ observationId, previousId }) => [
           observationId,
@@ -104,7 +110,8 @@ export const radarEntries = {
         b: 'pourcentage',
         delta: 'points-de-pourcentage',
       },
-      evidence: getEvidence([pair.aId, pair.bId]),
+      export: fullExport,
+      evidence: catalogueEvidence([pair.aId, pair.bId]),
     })),
     {
       ...outline,
