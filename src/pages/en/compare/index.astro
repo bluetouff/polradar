@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import Icon from '../../../components/Icon.astro';
 import EnglishPolicy from '../../../components/EnglishPolicy.astro';
+import { maxComparisonCandidates } from '../../../lib/compare-selection';
 import {
   comparisonDefaults,
   englishCandidatePath,
@@ -23,20 +24,24 @@ const defaults = [comparisonDefaults.left, comparisonDefaults.right].map(
     ...englishPolicySelection(id, topic.id),
   }),
 );
+const slots = Array.from(
+  { length: maxComparisonCandidates },
+  (_, i) => defaults[i],
+);
 ---
 
 <Base
   language="en"
   title="Compare French presidential candidates"
-  description="Compare two candidates’ campaign proposals, party positions and original sources across election issues."
+  description="Compare up to six candidates’ proposals and party positions by topic, with links to the original sources."
   mainClass="en-shell"
 >
   <header class="compare-hero editorial-heading editorial-corner">
     <div>
       <h1>Compare candidates’ policies</h1>
       <p>
-        Choose two candidates and a topic to compare documented policies and
-        read the original sources.
+        Choose a topic and up to six candidates. Each proposal links to the
+        original sources.
       </p>
     </div>
     <nav aria-label="Other comparisons">
@@ -71,12 +76,25 @@ const defaults = [comparisonDefaults.left, comparisonDefaults.right].map(
         ))}
       </select>
     </label>
-    {defaults.map(({ candidate }, i) => (
-      <label class="en-field">
+    <label class="en-field">
+      Candidates to compare
+      <select name="count">
+        {slots.slice(1).map((_, i) => (
+          <option value={i + 2}>{i + 2}</option>
+        ))}
+      </select>
+    </label>
+    {slots.map((entry, i) => (
+      <label class="en-field" hidden={!entry}>
         Candidate {i + 1}
-        <select name={i === 0 ? 'left' : 'right'}>
+        <select
+          name={['left', 'right'][i] ?? 'candidate-' + (i + 1)}
+          data-compare-choice
+          disabled={!entry}
+        >
+          {!entry && <option value="">Choose a candidate</option>}
           {englishCandidates.map(({ id, name }) => (
-            <option value={id} selected={id === candidate.id}>
+            <option value={id} selected={id === entry?.candidate.id}>
               {name}
             </option>
           ))}
@@ -85,6 +103,9 @@ const defaults = [comparisonDefaults.left, comparisonDefaults.right].map(
     ))}
     <button class="button" type="submit">
       Compare
+    </button>
+    <button class="button" type="button" data-compare-save>
+      Save to my watchlist
     </button>
     <p class="en-note" role="status" data-compare-status></p>
   </form>
@@ -97,49 +118,54 @@ const defaults = [comparisonDefaults.left, comparisonDefaults.right].map(
       aria-label="Compared candidates"
       hidden
     >
-      {defaults.map(({ candidate }, i) => (
+      {slots.map((entry, i) => (
         <button
           id={'en-candidate-tab-' + i}
           type="button"
           role="tab"
           aria-controls={'en-candidate-panel-' + i}
           aria-selected={i === 0}
+          hidden={!entry}
           tabindex={i === 0 ? 0 : -1}
         >
-          {candidate.name}
+          {entry?.candidate.name}
         </button>
       ))}
     </div>
     <div class="en-columns">
-      {defaults.map(({ candidate, count, excerpts }, i) => (
+      {slots.map((entry, i) => (
         <section
           class="en-panel en-stack"
           id={'en-candidate-panel-' + i}
           aria-labelledby={'en-candidate-name-' + i}
-          data-compare-panel
+          data-compare-slot
+          data-compare-panel={entry ? '' : undefined}
+          hidden={!entry}
         >
           <h3 id={'en-candidate-name-' + i}>
-            <a href={englishCandidatePath(candidate.id)}>{candidate.name}</a>
+            <a href={entry && englishCandidatePath(entry.candidate.id)}>
+              {entry?.candidate.name}
+            </a>
           </h3>
           <p class="en-note" data-compare-count>
-            {count === 0
+            {!entry?.count
               ? 'No current record for this topic.'
-              : `${count} current ${count === 1 ? 'record' : 'records'} in the corpus`}
+              : `${entry.count} current ${entry.count === 1 ? 'record' : 'records'} in the corpus`}
           </p>
           <div class="en-stack" data-compare-items>
-            {excerpts.map((item) => (
+            {entry?.excerpts.map((item) => (
               <EnglishPolicy item={item} />
             ))}
           </div>
           <p
             class="en-more"
             data-compare-more
-            hidden={count <= excerpts.length}
+            hidden={!entry || entry.count <= entry.excerpts.length}
           >
             <a
               class="en-action"
-              href={englishPolicyPath(candidate.id, topic.slug)}
-              hidden={count <= excerpts.length}
+              href={entry && englishPolicyPath(entry.candidate.id, topic.slug)}
+              hidden={!entry || entry.count <= entry.excerpts.length}
             >
               Show more policies
             </a>
@@ -148,7 +174,10 @@ const defaults = [comparisonDefaults.left, comparisonDefaults.right].map(
           <p class="en-note">
             <a
               data-compare-original
-              href={'/candidats/' + candidate.id + '/#mesures-du-profil'}
+              href={
+                entry &&
+                '/candidats/' + entry.candidate.id + '/#mesures-du-profil'
+              }
               hreflang="fr"
             >
               Full policy record (French)

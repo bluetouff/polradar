@@ -156,7 +156,7 @@ test('An archived English Radar edition preserves the French source and checksum
   }
   await first.click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText(
-    'Data as of',
+    'Data through',
   );
   const french = await page
     .locator('head link[hreflang="fr"]')
@@ -165,7 +165,7 @@ test('An archived English Radar edition preserves the French source and checksum
     /^https:\/\/polradar\.fr\/radar\/editions\/[a-f0-9]{40}\/$/,
   );
   const source = await page
-    .getByRole('link', { name: 'Data for this revision (JSON)' })
+    .getByRole('link', { name: 'Download the data for this edition (JSON)' })
     .getAttribute('href');
   await page.getByText('Citation and data integrity', { exact: true }).click();
   const sha = await page.locator('.radar-citation code').textContent();

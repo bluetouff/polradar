@@ -1,5 +1,6 @@
 ---
-import { englishDate } from '../lib/english';
+import { englishDate, englishPolicyVersion } from '../lib/english';
+import { measureById } from '../lib/data';
 import { relatedProposalsByBallot } from '../lib/votes-data';
 import {
   englishBallot,
@@ -17,7 +18,16 @@ interface Props {
 const { ballot, person, rollCall = ballot.source } = Astro.props;
 const copy = englishBallot(ballot);
 const positions = person ? [person] : ballot.positions;
-const related = relatedProposalsByBallot.get(ballot.id);
+const related = relatedProposalsByBallot.get(ballot.id)?.map(({ version }) => {
+  const policy = englishPolicyVersion(measureById(version.measureId), version);
+  return {
+    ...policy,
+    href:
+      policy.detailHref ??
+      '/mesures/' + version.measureId + '/#version-' + version.number,
+    linkLanguage: policy.detailHref ? 'en' : 'fr',
+  };
+});
 const tally = [
   ['For', ballot.tally.for],
   ['Against', ballot.tally.against],
@@ -55,21 +65,21 @@ const tally = [
         <li>
           <strong>{position.officialName}</strong> ·{' '}
           {englishVoteChoices[position.choice]} ·{' '}
-          <span lang="fr">{position.groupAtTime}</span>
+          {position.groupAtTime === 'Non inscrit' ? (
+            'Unaffiliated'
+          ) : (
+            <span lang="fr">{position.groupAtTime}</span>
+          )}
         </li>
       ))}
     </ul>
   )}
   {related && (
     <ul class="en-sources" aria-label="Campaign proposals on this topic">
-      {related.map(({ version }) => (
+      {related.map(({ title, href, lang, linkLanguage }) => (
         <li>
-          <a
-            lang="fr"
-            hreflang="fr"
-            href={`/mesures/${version.measureId}/#version-${version.number}`}
-          >
-            {version.snapshot.title}
+          <a lang={lang} hreflang={linkLanguage} href={href}>
+            {title}
           </a>
         </li>
       ))}

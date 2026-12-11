@@ -1,6 +1,9 @@
 ---
 import BrandLogo from './BrandLogo.astro';
 import Icon from './Icon.astro';
+import SupportLink from './SupportLink.astro';
+import { meta } from '../lib/data';
+import { englishDate } from '../lib/english';
 import { englishNavigation } from '../lib/english-routes';
 import '../styles/site-navigation.css';
 
@@ -13,11 +16,19 @@ const mobile = [
   { href: '/en/radar/', label: 'Radar', icon: 'sondages' },
   { href: '/en/search/', label: 'Search', icon: 'search' },
   { href: '/en/compare/', label: 'Compare', icon: 'exchange' },
-  { href: '/en/briefs/', label: 'Briefs', icon: 'historique' },
+  { href: '/en/watchlist/', label: 'Watchlist', icon: 'suivi' },
+] as const;
+const primary = [
+  { href: '/en/candidates/', label: 'Candidates' },
+  { href: '/en/polls/', label: 'Polls' },
+  { href: '/en/radar/', label: 'Radar' },
+  { href: '/en/briefs/', label: 'Campaign' },
+  { href: '/en/votes/', label: 'Votes and evidence' },
+  { href: '/en/watchlist/', label: 'My watchlist' },
 ] as const;
 const entries = [
   ...mobile.map((item) => ({ ...item, visibility: 'mobile-only' })),
-  ...englishNavigation.map((item) => ({
+  ...primary.map((item) => ({
     ...item,
     icon: item.href === '/en/radar/' ? 'sondages' : undefined,
     visibility: 'desktop-only',
@@ -47,6 +58,13 @@ function current(href: string) {
       </p>
     </div>
     <div class="masthead-actions">
+      {path !== '/en/' && (
+        <time data-polradar-date="edition" datetime={meta.edition}>
+          Site edition
+          <br />
+          {englishDate(meta.edition)}
+        </time>
+      )}
       <details class="site-directory">
         <summary>
           <span class="directory-trigger-icon" aria-hidden="true">
@@ -93,6 +111,7 @@ function current(href: string) {
               ['/en/sources/', 'Source catalogue'],
               ['/en/updates/', 'Data collection updates'],
               ['/en/directory/', 'All sections'],
+              ['/en/watchlist/', 'My watchlist'],
               ['/en/archive/', '2022 policy archive'],
               ['/en/campaign-finance/', 'Campaign finance'],
               ['/en/asset-declarations/', 'Asset declarations'],
@@ -109,6 +128,17 @@ function current(href: string) {
           </ul>
         </nav>
       </details>
+      <a
+        href="/en/compare/"
+        class="masthead-compare"
+        aria-current={current('/en/compare/')}
+      >
+        <Icon name="exchange" /> Compare
+      </a>
+      <SupportLink compact language="en" />
+      <a href="/en/search/" class="masthead-search" aria-label="Search">
+        <span>Search</span>
+      </a>
       <a class="language-switch" href={frenchPath} lang="fr" hreflang="fr">
         <span class="language-long">Français</span>
         <span class="language-short" aria-hidden="true">
@@ -168,11 +198,6 @@ function current(href: string) {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
     gap: 0.25rem;
-  }
-  @media screen and (width > 760px) {
-    .english-navigation {
-      grid-template-columns: repeat(10, minmax(0, 1fr));
-    }
   }
   @media (max-width: 760px) {
     .english-header .rail-brand {

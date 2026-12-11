@@ -4,7 +4,10 @@ import BrandLogo from './BrandLogo.astro';
 import { meta, formatDate } from '../lib/data';
 import { englishFooterColumns, footerColumns } from '../lib/footer-links';
 import { englishDate } from '../lib/english';
-const { language = 'fr' } = Astro.props as { language?: 'fr' | 'en' };
+const { language = 'fr', frenchPath = '/' } = Astro.props as {
+  language?: 'fr' | 'en';
+  frenchPath?: string;
+};
 const english = language === 'en';
 const home = english ? '/en/' : '/';
 const columns = english ? englishFooterColumns : footerColumns;
@@ -37,9 +40,9 @@ const legacySection = new Map([
         </p>
       </div>
       {english ? (
-        <a href="/en/radar/" class="footer-follow">
+        <a href="/en/watchlist/" class="footer-follow">
           <span>
-            Polling radar<small>Read surveys and check the sources</small>
+            My watchlist<small>Choose candidates and topics to follow</small>
           </span>
         </a>
       ) : (
@@ -90,7 +93,7 @@ const legacySection = new Map([
       <div class="footer-resources">
         <SupportLink language={language} />
         {english ? (
-          <a href="/" hreflang="fr" lang="fr">
+          <a href={frenchPath} hreflang="fr" lang="fr">
             Français
           </a>
         ) : (

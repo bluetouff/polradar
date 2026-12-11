@@ -63,13 +63,13 @@ const Footer =
     ? CompactFooter
     : SiteFooter;
 const canonical = new URL(canonicalPath, Astro.site);
-const alternate = noindex
-  ? undefined
-  : alternatePath
-    ? language === 'en'
-      ? { fr: alternatePath, en: canonical.pathname }
-      : { fr: canonical.pathname, en: alternatePath }
-    : languagePair(canonical.pathname);
+const pair = alternatePath
+  ? language === 'en'
+    ? { fr: alternatePath, en: canonical.pathname }
+    : { fr: canonical.pathname, en: alternatePath }
+  : languagePair(canonical.pathname);
+// French search is deliberately noindex. Both versions still offer a language switch.
+const alternate = noindex || pair?.fr === '/recherche/' ? undefined : pair;
 // News briefs and the dataset catalogue identify their more specific entities in the page.
 const specificSchema =
   /^\/breves\/[^/]+\//.test(canonical.pathname) ||
@@ -195,7 +195,7 @@ const socialImageUrl = new URL(social.url, Astro.site);
     </a>
     <div class="app-frame">
       {language === 'en' ? (
-        <EnglishHeader frenchPath={alternate?.fr ?? frenchPath ?? '/'} />
+        <EnglishHeader frenchPath={pair?.fr ?? frenchPath ?? '/'} />
       ) : (
         <header class="publication-header">
           <div class="masthead">
@@ -244,18 +244,20 @@ const socialImageUrl = new URL(social.url, Astro.site);
       <div class="page-column">
         <main id="contenu" class:list={['container', mainClass]} tabindex="-1">
           <slot />
-          {!publicationTool &&
-            language === 'fr' &&
-            investigationPage(canonical.pathname) && (
-              <InvestigationButton title={title} path={canonical.pathname} />
-            )}
-          {share && !publicationTool && language === 'fr' && (
-            <ShareLinks title={title} canonical={canonical} />
+          {!publicationTool && investigationPage(canonical.pathname) && (
+            <InvestigationButton
+              title={title}
+              path={canonical.pathname}
+              {language}
+            />
           )}
-          {language === 'fr' && alternate && alternate.fr !== '/' && (
+          {share && !publicationTool && (
+            <ShareLinks title={title} canonical={canonical} {language} />
+          )}
+          {language === 'fr' && pair && pair.fr !== '/' && (
             <a
               class="english-edition-link"
-              href={alternate.en}
+              href={pair.en}
               lang="en"
               hreflang="en"
             >
@@ -263,7 +265,7 @@ const socialImageUrl = new URL(social.url, Astro.site);
             </a>
           )}
         </main>
-        <Footer language={language} />
+        <Footer {language} frenchPath={pair?.fr ?? frenchPath} />
       </div>
     </div>
     <script>

@@ -3,8 +3,9 @@ interface Props {
   kind: 'candidate' | 'theme';
   id: string;
   name: string;
+  language?: 'fr' | 'en';
 }
-const { kind, id, name } = Astro.props;
+const { kind, id, name, language = 'fr' } = Astro.props;
 ---
 
 <button
@@ -16,5 +17,13 @@ const { kind, id, name } = Astro.props;
   aria-pressed="false"
   disabled
 >
-  <span>Suivre {kind === 'candidate' ? 'ce candidat' : 'ce thème'}</span>
+  <span>
+    {language === 'en'
+      ? kind === 'candidate'
+        ? 'Follow this candidate'
+        : 'Follow this topic'
+      : kind === 'candidate'
+        ? 'Suivre ce candidat'
+        : 'Suivre ce thème'}
+  </span>
 </button>

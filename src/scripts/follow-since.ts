@@ -7,26 +7,40 @@ import {
 } from '../lib/follow-window.mjs';
 import { el, anchor, corpus } from './ui';
 import { localPager } from './pager';
+import { english, t } from './browser-copy';
 
 type Prefs = { candidates: string[]; themes: string[] };
 type Period = '24' | '168' | 'visit';
+function original<T extends HTMLElement>(node: T) {
+  if (english) node.lang = 'fr';
+  return node;
+}
+
 function statePanel(side: 'before' | 'after', state: ChangeState | null) {
   const panel = el('section', undefined, 'change-side change-' + side);
-  panel.append(el('h4', side === 'before' ? 'Avant' : 'Après'));
+  panel.append(
+    el('h4', side === 'before' ? t('Avant', 'Before') : t('Après', 'After')),
+  );
   if (!state) {
     panel.append(
       el(
         'p',
         side === 'before'
-          ? 'Première inscription dans Polradar.'
-          : 'Fiche retirée du corpus.',
+          ? t(
+              'Première inscription dans Polradar.',
+              'First recorded in Polradar.',
+            )
+          : t('Fiche retirée du corpus.', 'Record withdrawn from the corpus.'),
       ),
     );
     return panel;
   }
   const info = el('dl');
   for (const field of state.fields)
-    info.append(el('dt', field.label), el('dd', field.text));
+    info.append(
+      original(el('dt', field.label)),
+      original(el('dd', field.text)),
+    );
   panel.append(info);
   if (state.sources.length) {
     const sources = el('details', undefined, 'change-sources'),
@@ -41,8 +55,8 @@ function statePanel(side: 'before' | 'after', state: ChangeState | null) {
     );
     for (const ref of state.sources) {
       const item = el('li');
-      item.append(anchor(ref.label, ref.url));
-      if (ref.locator) item.append(el('small', ref.locator));
+      item.append(original(anchor(ref.label, ref.url)));
+      if (ref.locator) item.append(original(el('small', ref.locator)));
       list.append(item);
     }
     sources.append(list);
@@ -53,16 +67,26 @@ function statePanel(side: 'before' | 'after', state: ChangeState | null) {
 function changeCard(row: Change, names: Map<string, string>) {
   const card = el('article', undefined, 'change-card');
   const meta = el('div', undefined, 'change-meta'),
-    time = el('time', detailDate(row), 'since-time');
+    time = el('time', detailDate(row, english ? 'en' : 'fr'), 'since-time');
   time.dateTime = row.at || row.day;
-  meta.append(el('span', row.label, 'since-kind'), time);
+  const kind = english
+    ? {
+        mesure: 'Policy record',
+        agenda: 'Campaign event',
+        vote: 'Vote',
+        evolution: 'Programme change',
+      }[row.kind]
+    : row.label;
+  meta.append(el('span', kind, 'since-kind'), time);
   const person = names.get(row.candidate) ?? row.candidate;
-  const author = row.author ? row.author + ' · dossier ' + person : person;
+  const author = row.author
+    ? row.author + t(' · dossier ', ' · candidate file for ') + person
+    : person;
   card.append(
     meta,
     el('p', author, 'change-author'),
-    el('h3', row.title),
-    el('p', row.context, 'change-context'),
+    original(el('h3', row.title)),
+    original(el('p', row.context, 'change-context')),
   );
   const states = el('div', undefined, 'change-states');
   states.append(
@@ -71,23 +95,25 @@ function changeCard(row: Change, names: Map<string, string>) {
   );
   const links = el('div', undefined, 'change-links');
   const permalink = anchor(
-    'Lien permanent',
-    '/suivi/#changement=' + row.day + ':' + row.id,
+    t('Lien permanent', 'Permanent link'),
+    t('/suivi/', '/en/watchlist/') + '#changement=' + row.day + ':' + row.id,
   );
-  permalink.setAttribute('aria-label', 'Lien permanent · ' + row.title);
-  links.append(
-    anchor(
-      row.kind === 'agenda'
-        ? 'Ouvrir le rendez-vous'
-        : row.kind === 'vote'
-          ? 'Consulter le scrutin'
-          : row.kind === 'evolution'
-            ? 'Comparer les documents'
-            : 'Consulter la fiche',
-      row.href,
-    ),
-    permalink,
+  permalink.setAttribute(
+    'aria-label',
+    t('Lien permanent · ', 'Permanent link · ') + row.title,
   );
+  const source = anchor(
+    row.kind === 'agenda'
+      ? t('Ouvrir le rendez-vous', 'Open the event')
+      : row.kind === 'vote'
+        ? t('Consulter le scrutin', 'Open the vote')
+        : row.kind === 'evolution'
+          ? t('Comparer les documents', 'Compare the documents')
+          : t('Consulter la fiche', 'Open the record'),
+    row.href,
+  );
+  if (english) source.hreflang = 'fr';
+  links.append(source, permalink);
   card.append(states, links);
   return card;
 }
@@ -188,7 +214,9 @@ export function mountChangeFeed(
     back.hidden = !shared;
     all.hidden = Boolean(shared);
     all.setAttribute('aria-pressed', String(everyone));
-    all.textContent = everyone ? 'Afficher mon suivi' : 'Toute la campagne';
+    all.textContent = everyone
+      ? t('Afficher mon suivi', 'Show my watchlist')
+      : t('Toute la campagne', 'Entire campaign');
     visitOption.hidden = !canUseVisit;
     for (const input of inputs) {
       input.disabled =
@@ -196,15 +224,20 @@ export function mountChangeFeed(
       input.checked = input.value === activePeriod;
     }
     if (shared && !shared.day) {
-      status.textContent = 'Ce lien ne correspond à aucun changement publié.';
+      status.textContent = t(
+        'Ce lien ne correspond à aucun changement publié.',
+        'This link does not match a published change.',
+      );
       return;
     }
     if (!shared && !selection && !everyone) {
-      status.textContent =
-        'Choisissez un candidat ou un thème, ou consultez toute la campagne.';
+      status.textContent = t(
+        'Choisissez un candidat ou un thème, ou consultez toute la campagne.',
+        'Choose a candidate or topic, or show the entire campaign.',
+      );
       return;
     }
-    status.textContent = 'Chargement des changements…';
+    status.textContent = t('Chargement des changements…', 'Loading changes…');
     const days = shared
       ? [shared.day as string]
       : dates.filter((day) => day >= range.first && day <= range.last);
@@ -234,22 +267,33 @@ export function mountChangeFeed(
       const periodLabel =
         activePeriod === 'visit'
           ? range.usesVisit
-            ? ' depuis votre dernière visite.'
-            : ' sur les 7 derniers jours. Votre dernière visite est plus ancienne.'
+            ? t(' depuis votre dernière visite.', ' since your last visit.')
+            : t(
+                ' sur les 7 derniers jours. Votre dernière visite est plus ancienne.',
+                ' in the past seven days. Your last visit was earlier.',
+              )
           : activePeriod === '24'
-            ? ' sur les dernières 24 heures.'
-            : ' sur les 7 derniers jours.';
+            ? t(' sur les dernières 24 heures.', ' in the past 24 hours.')
+            : t(' sur les 7 derniers jours.', ' in the past seven days.');
       status.textContent = shared
         ? count
-          ? 'Changement partagé.'
-          : 'Ce changement est introuvable.'
+          ? t('Changement partagé.', 'Shared change.')
+          : t(
+              'Ce changement est introuvable.',
+              'This change could not be found.',
+            )
         : (count
-            ? count + ' changement' + (count > 1 ? 's' : '')
-            : 'Aucun changement') +
-          (everyone ? ' pour toute la campagne' : ' dans votre sélection') +
+            ? count + t(' changement', ' change') + (count > 1 ? 's' : '')
+            : t('Aucun changement', 'No changes')) +
+          (everyone
+            ? t(' pour toute la campagne', ' across the campaign')
+            : t(' dans votre sélection', ' in your selection')) +
           periodLabel +
           (includesUndatedHours
-            ? ' Les éléments du jour de votre visite dont l’heure est inconnue sont inclus.'
+            ? t(
+                ' Les éléments du jour de votre visite dont l’heure est inconnue sont inclus.',
+                ' Entries from the day of your visit with no recorded time are included.',
+              )
             : '');
       paginate(shown.length, requestedPage);
       if (
@@ -261,8 +305,10 @@ export function mountChangeFeed(
         recordVisit();
     } catch {
       if (turn === generation)
-        status.textContent =
-          'Le journal de cette période est indisponible. Rechargez la page pour réessayer.';
+        status.textContent = t(
+          'Le journal de cette période est indisponible. Rechargez la page pour réessayer.',
+          'The log for this period is unavailable. Reload the page to try again.',
+        );
     }
   }
   all.addEventListener('click', () => {

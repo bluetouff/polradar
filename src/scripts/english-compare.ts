@@ -1,8 +1,14 @@
 import type { EnglishPolicy } from '../lib/english';
 import { isPublicSourceUrl } from '../lib/source-url.mjs';
 import { bindComparisonTabs } from './comparison-tabs';
+import { maxComparisonCandidates } from '../lib/compare-selection';
+import {
+  comparisonParameters,
+  comparisonPath,
+} from '../lib/selection-links.mjs';
+import { saveView } from './saved-views';
 
-type Selection = { left: string; right: string; topic: string };
+type Selection = { candidates: string[]; topic: string };
 type Records = { count: number; excerpts: EnglishPolicy[] };
 type More = {
   path: string;
@@ -12,8 +18,10 @@ type More = {
 const policyPageSize = 12;
 
 const form = document.querySelector<HTMLFormElement>('[data-en-compare]')!;
-const left = form.querySelector<HTMLSelectElement>('[name="left"]')!;
-const right = form.querySelector<HTMLSelectElement>('[name="right"]')!;
+const choices = Array.from(
+  form.querySelectorAll<HTMLSelectElement>('[data-compare-choice]'),
+);
+const count = form.querySelector<HTMLSelectElement>('[name="count"]')!;
 const topic = form.querySelector<HTMLSelectElement>('[name="topic"]')!;
 const message = form.querySelector<HTMLElement>('[data-compare-status]')!;
 const heading = document.querySelector<HTMLElement>('#en-compare-heading')!;
@@ -22,23 +30,23 @@ const tabs = Array.from(
   tablist.querySelectorAll<HTMLButtonElement>('[role="tab"]'),
 );
 const panels = Array.from(
-  document.querySelectorAll<HTMLElement>('[data-compare-panel]'),
+  document.querySelectorAll<HTMLElement>('[data-compare-slot]'),
 );
 const mobile = window.matchMedia('(max-width: 720px)');
 const candidateNames = new Map(
-  Array.from(left.options, (option) => [option.value, option.text]),
+  Array.from(choices[0].options, (option) => [option.value, option.text]),
 );
 const topicNames = new Map(
   Array.from(topic.options, (option) => [option.value, option.text]),
 );
 const defaults: Selection = {
-  left: form.dataset.left!,
-  right: form.dataset.right!,
+  candidates: [form.dataset.left!, form.dataset.right!],
   topic: form.dataset.topic!,
 };
 const dataByTopic = new Map<string, Record<string, Records>>();
 const moreByPanel = new Map<HTMLElement, More>();
 let active = 0;
+let visible = defaults.candidates.length;
 let request: AbortController | undefined;
 
 function element<K extends keyof HTMLElementTagNameMap>(
@@ -179,10 +187,13 @@ function syncTabs() {
   const narrow = mobile.matches;
   tablist.hidden = !narrow;
   for (const [index, panel] of panels.entries()) {
-    const selected = index === active;
+    const enabled = index < visible;
+    const selected = enabled && index === active;
+    tabs[index].hidden = !enabled;
+    panel.toggleAttribute('data-compare-panel', enabled);
     tabs[index].setAttribute('aria-selected', String(selected));
     tabs[index].tabIndex = selected ? 0 : -1;
-    panel.hidden = narrow && !selected;
+    panel.hidden = !enabled || (narrow && !selected);
     if (narrow) {
       panel.setAttribute('role', 'tabpanel');
       panel.setAttribute('aria-labelledby', tabs[index].id);
@@ -193,12 +204,34 @@ function syncTabs() {
   }
 }
 
+function parameters({ candidates, topic }: Selection) {
+  return new URLSearchParams({ c: candidates.join(','), theme: topic });
+}
+
+function updateChoices() {
+  const capacity = Number(count.value);
+  for (const [index, select] of choices.entries()) {
+    select.disabled = index >= capacity;
+    select.closest('label')!.hidden = select.disabled;
+  }
+}
+
+function selected(): Selection | null {
+  const candidates = choices
+    .filter((field) => !field.disabled)
+    .map((field) => field.value);
+  if (
+    !candidates.every((candidate) => candidateNames.has(candidate)) ||
+    new Set(candidates).size !== candidates.length
+  ) {
+    message.textContent = 'Choose a different candidate in each slot.';
+    return null;
+  }
+  return { candidates, topic: topic.value };
+}
+
 async function compare(selection: Selection, updateLocation: boolean) {
   request?.abort();
-  if (selection.left === selection.right) {
-    message.textContent = 'Choose two different candidates.';
-    return;
-  }
   const controller = new AbortController();
   request = controller;
   const { signal } = controller;
@@ -216,22 +249,23 @@ async function compare(selection: Selection, updateLocation: boolean) {
       dataByTopic.set(selection.topic, data);
     }
     if (signal.aborted) return;
-    if (!data[selection.left] || !data[selection.right])
+    const candidates = selection.candidates;
+    if (candidates.some((id) => !data[id]))
       throw new Error('Candidate unavailable');
-    renderPanel(0, selection.left, selection.topic, data[selection.left]);
-    renderPanel(1, selection.right, selection.topic, data[selection.right]);
+    for (const [index, id] of candidates.entries())
+      renderPanel(index, id, selection.topic, data[id]);
     heading.textContent = label;
+    visible = candidates.length;
     active = 0;
     syncTabs();
-    message.textContent =
-      'Showing ' +
-      candidateNames.get(selection.left) +
-      ' and ' +
-      candidateNames.get(selection.right) +
-      '.';
+    const names = new Intl.ListFormat('en-GB').format(
+      candidates.map((id) => candidateNames.get(id)!),
+    );
+    message.textContent = 'Showing ' + names + '.';
     if (updateLocation) {
-      const query = '?' + new URLSearchParams(selection);
-      if (query !== window.location.search) history.pushState(null, '', query);
+      const url = comparisonPath(parameters(selection), '/en/compare/');
+      if (url !== location.pathname + location.search + location.hash)
+        history.pushState(null, '', url);
     }
   } catch {
     if (!signal.aborted)
@@ -241,23 +275,48 @@ async function compare(selection: Selection, updateLocation: boolean) {
 }
 
 function fromLocation() {
-  const params = new URLSearchParams(window.location.search);
-  const first = params.get('left') ?? '';
-  const second = params.get('right') ?? '';
-  const selectedTopic = params.get('topic') ?? '';
-  left.value = candidateNames.has(first) ? first : defaults.left;
-  right.value = candidateNames.has(second) ? second : defaults.right;
+  const { query } = comparisonParameters(new URL(location.href));
+  const supplied = query.get('c')?.split(',') ?? [
+    query.get('left') ?? '',
+    query.get('right') ?? '',
+  ];
+  const candidates =
+    supplied.length >= 2 &&
+    supplied.length <= maxComparisonCandidates &&
+    supplied.every((id) => candidateNames.has(id)) &&
+    new Set(supplied).size === supplied.length
+      ? supplied
+      : defaults.candidates;
+  const selectedTopic = query.get('theme') ?? query.get('topic') ?? '';
+  count.value = String(candidates.length);
+  for (const [index, select] of choices.entries())
+    select.value = candidates[index] ?? '';
+  updateChoices();
   topic.value = topicNames.has(selectedTopic) ? selectedTopic : defaults.topic;
-  return { left: left.value, right: right.value, topic: topic.value };
+  return { candidates, topic: topic.value };
 }
 
+count.addEventListener('change', updateChoices);
 form.addEventListener('submit', (event) => {
   event.preventDefault();
-  void compare(
-    { left: left.value, right: right.value, topic: topic.value },
-    true,
-  );
+  const choice = selected();
+  if (choice) void compare(choice, true);
 });
+form
+  .querySelector('[data-compare-save]')!
+  .addEventListener('click', async () => {
+    const choice = selected();
+    if (!choice) return;
+    const names = new Intl.ListFormat('en-GB').format(
+      choice.candidates.map((id) => candidateNames.get(id)!),
+    );
+    message.textContent = await saveView(
+      'compare',
+      parameters(choice),
+      topicNames.get(choice.topic) + ' · ' + names,
+      'en',
+    );
+  });
 bindComparisonTabs(tablist, (tab) => {
   active = tabs.indexOf(tab);
   syncTabs();
@@ -272,7 +331,7 @@ for (const [index, panel] of panels.entries()) {
       '/en/compare/' +
       defaults.topic +
       '/' +
-      (index === 0 ? defaults.left : defaults.right) +
+      (defaults.candidates[index] ?? '') +
       '.json',
     loading: false,
   });
@@ -287,8 +346,7 @@ form.hidden = false;
 syncTabs();
 const initial = fromLocation();
 if (
-  initial.left !== defaults.left ||
-  initial.right !== defaults.right ||
+  initial.candidates.join(',') !== defaults.candidates.join(',') ||
   initial.topic !== defaults.topic
 )
   void compare(initial, false);

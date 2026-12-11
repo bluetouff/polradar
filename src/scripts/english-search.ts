@@ -1,3 +1,4 @@
+import { saveView } from './saved-views';
 import { englishQuestionPath } from '../lib/english-evidence-links.mjs';
 import { renderEnglishAnswer } from './english-answer-view';
 import { el } from './ui';
@@ -208,6 +209,16 @@ if (form && result && notice && cancel && input && modeField) {
     stop();
     notice.textContent = 'Search cancelled.';
     input.focus();
+  });
+  const save = form.querySelector<HTMLButtonElement>('[data-en-save]')!;
+  save.hidden = false;
+  save.addEventListener('click', async () => {
+    const question = input.value.trim();
+    const selection = new URLSearchParams({
+      q: question,
+      mode: modeField.value,
+    });
+    notice.textContent = await saveView('search', selection, question, 'en');
   });
   window.addEventListener('hashchange', () => restore(true));
   restore(false);

@@ -127,3 +127,17 @@ Le titre français reste consultable avec le lien vers le relevé officiel.
 Les exports détaillés ajoutent le champ facultatif `objetEn` aux relevés
 traduits. L’index de recherche expose le même texte dans `titreEn`. L’API
 et le MCP lisent ces champs dans le corpus de l’édition installée.
+
+## Interface et suivi local
+
+Les deux éditions partagent le suivi, le journal des changements et les
+dossiers d’enquête. Les choix, les notes et les références restent dans le
+stockage du navigateur. Les références conservent la langue et la révision
+de la page enregistrée. Les libellés de l’interface et des exports de
+dossiers suivent la langue de la page. Les passages d’origine indiquent
+leur langue et les flux RSS gardent leur libellé de langue française.
+
+Le comparateur anglais accepte de deux à six candidatures. Les liens créés
+depuis le comparateur portent la sélection dans le fragment. Les anciens
+liens avec paramètres restent lisibles. Le suivi peut retrouver la
+comparaison ou la recherche enregistrée dans sa langue d’origine.

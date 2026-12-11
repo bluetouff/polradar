@@ -32,15 +32,13 @@ for (const viewport of [
         ).toHaveAttribute('href', 'https://polradar.fr/');
         const nav = page.getByRole('navigation', { name: 'Main navigation' });
         await expect(nav.getByRole('link', { name: 'Radar' })).toBeInViewport();
-        if (narrow) {
-          const explore = page.locator('header details > summary');
-          await explore.focus();
-          await expect(explore).toBeFocused();
-          await explore.press('Enter');
-        }
-        const directory = narrow
-          ? page.getByRole('navigation', { name: 'Sections and tools' })
-          : nav;
+        const explore = page.locator('header details > summary');
+        await explore.focus();
+        await expect(explore).toBeFocused();
+        await explore.press('Enter');
+        const directory = page.getByRole('navigation', {
+          name: 'Sections and tools',
+        });
         await expect(
           directory.getByRole('link', { name: 'Studio' }),
         ).toBeVisible();
@@ -134,7 +132,7 @@ for (const viewport of [
           page.getByRole('heading', { name: 'Immigration', exact: true }),
         ).toBeVisible();
         await expect(page).toHaveURL(
-          /left=melenchon&right=attal&topic=immigration$/,
+          /#comparaison\?theme=immigration&c=melenchon%2Cattal$/,
         );
         await expect(
           page.getByRole('heading', {

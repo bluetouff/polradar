@@ -1,3 +1,5 @@
+import { t } from './browser-copy';
+import { investigationError } from './investigation-error';
 import {
   createInvestigation,
   investigations,
@@ -41,12 +43,14 @@ opener.addEventListener('click', () => {
       option.value = dossier.id;
       choice.append(option);
     }
-    const option = el('option', 'Nouveau dossier');
+    const option = el('option', t('Nouveau dossier', 'New research folder'));
     option.value = '';
     choice.append(option);
   } catch {
-    message.textContent =
-      'Le stockage local est indisponible. Consultez vos dossiers depuis Mon suivi.';
+    message.textContent = t(
+      'Le stockage local est indisponible. Consultez vos dossiers depuis Mon suivi.',
+      'Browser storage is unavailable. Open your folders from My watchlist.',
+    );
     submit.disabled = true;
   }
   renderChoice();
@@ -90,12 +94,18 @@ form.addEventListener('submit', async (event) => {
         folder.items.push(item);
       return chosen ? rows : [...rows, folder];
     });
-    message.textContent = 'Référence enregistrée dans ce navigateur.';
+    message.textContent = t(
+      'Référence enregistrée dans ce navigateur.',
+      'Reference saved in this browser.',
+    );
   } catch (error) {
-    message.textContent =
-      error instanceof Error && error.name === 'Error'
-        ? error.message
-        : 'La référence n’a pas pu être enregistrée.';
+    message.textContent = investigationError(
+      error,
+      t(
+        'La référence n’a pas pu être enregistrée.',
+        'The reference could not be saved.',
+      ),
+    );
   } finally {
     submit.disabled = false;
   }

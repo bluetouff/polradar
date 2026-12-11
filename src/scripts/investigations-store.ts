@@ -7,7 +7,7 @@ const site = 'https://polradar.fr';
 const revision = /^[a-f0-9]{40}$/;
 const id = /^[a-f0-9-]{36}$/;
 const sections =
-  /^\/(?:candidats|mesures|questions|comparer|votes|sondages|economie|studio|numerique|dossiers|breves|debats|budget-programmes|financements|sources|historique)\//;
+  /^\/(?:candidats|mesures|questions|comparer|votes|sondages|economie|studio|numerique|dossiers|breves|debats|budget-programmes|financements|sources|historique|en\/(?:candidates|records|policy-dossiers|questions|compare|votes|polls|economy|simulators|studio|digital|explainers|briefs|debates|programme-budgets|funding|sources|history))\//;
 const maxDossiers = 12;
 const maxItems = 40;
 export const investigationPage = (path: string) => sections.test(path);
