@@ -1,9 +1,6 @@
 ---
-import BrandLogo from './BrandLogo.astro';
+import Masthead from './Masthead.astro';
 import Icon from './Icon.astro';
-import SupportLink from './SupportLink.astro';
-import { meta } from '../lib/data';
-import { englishDate } from '../lib/english';
 import { englishNavigation } from '../lib/english-routes';
 import '../styles/site-navigation.css';
 
@@ -15,8 +12,8 @@ const path = Astro.url.pathname;
 const mobile = [
   { href: '/en/radar/', label: 'Radar', icon: 'sondages' },
   { href: '/en/search/', label: 'Search', icon: 'search' },
-  { href: '/en/compare/', label: 'Compare', icon: 'exchange' },
-  { href: '/en/watchlist/', label: 'Watchlist', icon: 'suivi' },
+  { href: '/en/compare/', label: 'Compare', icon: 'columns' },
+  { href: '/en/watchlist/', label: 'Watchlist', icon: 'bookmark' },
 ] as const;
 const primary = [
   { href: '/en/candidates/', label: 'Candidates' },
@@ -47,106 +44,71 @@ function current(href: string) {
 ---
 
 <header class="publication-header english-header">
-  <div class="masthead">
-    <div class="rail-brand">
-      <a href="/en/" class="wordmark" aria-label="Polradar home">
-        <BrandLogo />
-      </a>
-      <p>
-        <span class="election-context">French presidential election</span>
-        <span class="election-year">2027</span>
-      </p>
-    </div>
-    <div class="masthead-actions">
-      {path !== '/en/' && (
-        <time data-polradar-date="edition" datetime={meta.edition}>
-          Site edition
-          <br />
-          {englishDate(meta.edition)}
-        </time>
-      )}
-      <details class="site-directory">
-        <summary>
-          <span class="directory-trigger-icon" aria-hidden="true">
-            <Icon name="layers" />
-          </span>
-          <span>Explore</span>
-          <span class="directory-trigger-chevron" aria-hidden="true">
-            <Icon name="chevron" />
-          </span>
-        </summary>
-        <nav aria-label="Sections and tools">
-          <ul class="en-directory-links" role="list">
-            {englishNavigation.map(({ href, label }) => (
-              <li>
-                <a href={href} aria-current={current(href)}>
-                  {label}
-                </a>
-              </li>
-            ))}
-            <li>
-              <a
-                href="/en/election-calendar/"
-                aria-current={current('/en/election-calendar/')}
-              >
-                Election calendar
-              </a>
-            </li>
-            <li>
-              <a href="/en/method/" aria-current={current('/en/method/')}>
-                Editorial method
-              </a>
-            </li>
-            {[
-              ['/en/polls/', 'Polling surveys'],
-              ['/en/prediction-markets/', 'Prediction markets'],
-              ['/en/campaign-agenda/', 'Campaign agenda'],
-              ['/en/campaign/', 'Campaign timeline'],
-              ['/en/debates/', 'Debates and interviews'],
-              ['/en/funding/', 'Funding diagrams'],
-              ['/en/digital/', 'Digital policy'],
-              ['/en/votes/', 'Proposals and past votes'],
-              ['/en/economy/', 'Economic indicators'],
-              ['/en/coverage/', 'Corpus coverage'],
-              ['/en/sources/', 'Source catalogue'],
-              ['/en/updates/', 'Data collection updates'],
-              ['/en/directory/', 'All sections'],
-              ['/en/watchlist/', 'My watchlist'],
-              ['/en/archive/', '2022 policy archive'],
-              ['/en/campaign-finance/', 'Campaign finance'],
-              ['/en/asset-declarations/', 'Asset declarations'],
-              ['/en/media-airtime/', 'Political airtime'],
-              ['/en/local-results/', 'Local election results'],
-              ['/en/local-indicators/', 'Local figures'],
-            ].map(([href, label]) => (
-              <li>
-                <a href={href} aria-current={current(href)}>
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </details>
-      <a
-        href="/en/compare/"
-        class="masthead-compare"
-        aria-current={current('/en/compare/')}
-      >
-        <Icon name="exchange" /> Compare
-      </a>
-      <SupportLink compact language="en" />
-      <a href="/en/search/" class="masthead-search" aria-label="Search">
-        <span>Search</span>
-      </a>
-      <a class="language-switch" href={frenchPath} lang="fr" hreflang="fr">
-        <span class="language-long">Français</span>
-        <span class="language-short" aria-hidden="true">
-          FR
+  <Masthead {frenchPath}>
+    <details class="site-directory">
+      <summary>
+        <span class="directory-trigger-icon" aria-hidden="true">
+          <Icon name="menu" />
         </span>
-      </a>
-    </div>
-  </div>
+        <span>Explore</span>
+        <span class="directory-trigger-chevron" aria-hidden="true">
+          <Icon name="chevron" />
+        </span>
+      </summary>
+      <nav aria-label="Sections and tools">
+        <ul class="en-directory-links" role="list">
+          {englishNavigation.map(({ href, label }) => (
+            <li>
+              <a href={href} aria-current={current(href)}>
+                {label}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a
+              href="/en/election-calendar/"
+              aria-current={current('/en/election-calendar/')}
+            >
+              Election calendar
+            </a>
+          </li>
+          <li>
+            <a href="/en/method/" aria-current={current('/en/method/')}>
+              Editorial method
+            </a>
+          </li>
+          {[
+            ['/en/polls/', 'Polling surveys'],
+            ['/en/prediction-markets/', 'Prediction markets'],
+            ['/en/campaign-agenda/', 'Campaign agenda'],
+            ['/en/campaign/', 'Campaign timeline'],
+            ['/en/debates/', 'Debates and interviews'],
+            ['/en/funding/', 'Funding diagrams'],
+            ['/en/digital/', 'Digital policy'],
+            ['/en/votes/', 'Proposals and past votes'],
+            ['/en/economy/', 'Economic indicators'],
+            ['/en/coverage/', 'Corpus coverage'],
+            ['/en/sources/', 'Source catalogue'],
+            ['/en/updates/', 'Data collection updates'],
+            ['/en/directory/', 'All sections'],
+            ['/en/watchlist/', 'My watchlist'],
+            ['/en/archive/', '2022 policy archive'],
+            ['/en/campaign-finance/', 'Campaign finance'],
+            ['/en/asset-declarations/', 'Asset declarations'],
+            ['/en/media-airtime/', 'Political airtime'],
+            ['/en/local-results/', 'Local election results'],
+            ['/en/local-indicators/', 'Local figures'],
+          ].map(([href, label]) => (
+            <li>
+              <a href={href} aria-current={current(href)}>
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </details>
+  </Masthead>
   <nav aria-label="Main navigation" class="site-navigation english-navigation">
     {entries.map(({ href, label, icon, visibility }) => (
       <a
@@ -166,59 +128,9 @@ function current(href: string) {
 </header>
 
 <style>
-  .english-header .masthead {
-    flex-direction: row;
-    gap: 0.6rem;
-  }
-  .english-header .masthead-actions {
-    flex-wrap: nowrap;
-    gap: 0.35rem;
-  }
-  .language-switch {
-    display: inline-grid;
-    place-items: center;
-    min-inline-size: 44px;
-    min-block-size: 44px;
-    padding-inline: 0.75rem;
-    color: #eef6f7;
-    border: 1px solid #79969e;
-    border-radius: 0.45rem;
-    text-decoration: none;
-    font-weight: 580;
-    font-size: 0.86rem;
-  }
-  .language-switch:hover {
-    background: #ffffff19;
-    color: white;
-  }
-  .language-short {
-    display: none;
-  }
   .site-directory .en-directory-links {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
     gap: 0.25rem;
-  }
-  @media (max-width: 760px) {
-    .english-header .rail-brand {
-      gap: 0.6rem;
-      flex-wrap: nowrap;
-    }
-    .english-header .rail-brand > p {
-      display: none;
-    }
-    .language-switch {
-      padding-inline: 0.35rem;
-    }
-    .language-long {
-      position: absolute;
-      clip-path: inset(50%);
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-    }
-    .language-short {
-      display: inline;
-    }
   }
 </style>

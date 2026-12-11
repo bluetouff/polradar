@@ -1,10 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import SearchQuery from './SearchQuery.astro';
-import { electionRounds, formatDate } from '../lib/data';
-import { englishDate } from '../lib/english';
-import { englishSearchPath } from '../lib/english-evidence-links.mjs';
+import { electionRounds } from '../lib/data';
 import palace from '../assets/edition/palais-elysee.webp';
 
 interface Props {
@@ -12,274 +9,280 @@ interface Props {
 }
 const { language = 'fr' } = Astro.props;
 const en = language === 'en';
-const searchPath = en ? englishSearchPath : '/recherche/';
-const calendarPath = en ? '/en/election-calendar/' : '/reperes/';
-const displayDate = en ? englishDate : formatDate;
+const displayDate = new Intl.DateTimeFormat(en ? 'en-GB' : 'fr-FR', {
+  day: 'numeric',
+  month: 'long',
+  timeZone: 'Europe/Paris',
+});
 ---
 
 <header class="election-cover">
-  <div class="cover-intro">
+  <div class="cover-illustration">
+    <Image
+      src={palace}
+      alt=""
+      widths={[320, 560, 840, 1120]}
+      sizes="(max-width: 760px) 90vw, (max-width: 90rem) 57vw, 51rem"
+      format="webp"
+      quality={88}
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+  </div>
+  <div class="cover-title">
     <h1>
       {en ? 'French presidential election' : 'Présidentielle'} <span>2027</span>
     </h1>
-    <p>
-      {en
-        ? 'Compare campaign proposals, check how polls were run and read the original documents.'
-        : 'Comparez les programmes, vérifiez les votes et retrouvez les documents d’origine.'}
-    </p>
-    <form
-      action={searchPath}
-      class="cover-search"
-      role="search"
-      aria-labelledby="cover-query-label"
-      data-cover-search={language}
-      inert
-    >
-      <SearchQuery
-        id="cover-query"
-        label={
-          en
-            ? 'What would you like to find out?'
-            : 'Que voulez-vous comprendre ?'
-        }
-        language={language}
-        required
-        inline
-        privacyNotice={en ? 'full' : 'compact'}
-      />
-    </form>
-    <noscript>
-      <p class="cover-noscript">
-        <a href={en ? '/en/issues/' : searchPath}>
-          {en ? 'Browse policy questions' : 'Parcourir le catalogue'}
-        </a>
-      </p>
-    </noscript>
+    <a class="cover-compare" href={en ? '/en/compare/' : '/comparer/'}>
+      {en ? 'Compare platforms' : 'Comparer les programmes'}{' '}
+      <Icon name="arrow" />
+    </a>
   </div>
-  <div class="cover-side">
-    <div class="cover-illustration">
-      <Image
-        src={palace}
-        alt=""
-        widths={[320, 560, 840, 1120]}
-        sizes="(max-width: 40rem) min(74vw, 17rem), (max-width: 80rem) 43vw, 34rem"
-        format="webp"
-        quality={88}
-        loading="eager"
-        decoding="async"
-      />
-    </div>
-    {electionRounds.length > 0 && (
-      <div class="cover-calendar">
-        <a href={calendarPath} class="calendar-link">
-          <Icon name="clock" />{' '}
-          {en ? 'Election calendar and deadlines' : 'Calendrier électoral'}
-        </a>
-        <dl>
-          {electionRounds.map((event) => (
-            <div>
-              <dt>
+  {electionRounds.length > 0 && (
+    <div class="cover-calendar">
+      <a
+        href={en ? '/en/election-calendar/' : '/reperes/'}
+        aria-label={
+          en ? 'Election calendar and deadlines' : 'Calendrier électoral'
+        }
+      >
+        <Icon name="calendar" />
+        {en ? 'Announced dates' : 'Dates annoncées'}
+        <span class="calendar-arrow">
+          <Icon name="arrow" />
+        </span>
+      </a>
+      <dl>
+        {electionRounds.map(({ id, date, title }) => (
+          <div>
+            <dt>
+              <span class="round-label">
                 {en
-                  ? event.id === 'premier-tour'
+                  ? id === 'premier-tour'
                     ? 'First round (announced)'
                     : 'Run-off (announced)'
-                  : event.title}
-              </dt>
-              <dd>
-                <time datetime={event.date}>{displayDate(event.date)}</time>
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    )}
-  </div>
+                  : title}
+              </span>
+              <span aria-hidden="true">
+                {en
+                  ? id === 'premier-tour'
+                    ? 'First round'
+                    : 'Run-off'
+                  : id === 'premier-tour'
+                    ? '1ᵉʳ tour'
+                    : '2ᵉ tour'}
+              </span>
+            </dt>
+            <dd>
+              <time datetime={date}>
+                {displayDate.format(new Date(date + 'T12:00:00Z'))}
+              </time>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  )}
 </header>
-<script>
-  import { englishQuestionPath } from '../lib/english-evidence-links.mjs';
-  import { handoffSearch } from '../scripts/search-handoff';
-
-  const form = document.querySelector<HTMLFormElement>('[data-cover-search]');
-  form?.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const input = form.querySelector<HTMLInputElement>('input');
-    const query = input?.value.trim().slice(0, 200);
-    if (!query) {
-      input?.focus();
-      return;
-    }
-    const intent =
-      event.submitter?.dataset.searchIntent === 'answer'
-        ? 'answer'
-        : 'documents';
-    if (form.dataset.coverSearch === 'en') {
-      location.assign(
-        englishQuestionPath(query, { search: intent === 'documents' }),
-      );
-      return;
-    }
-    if (handoffSearch(query, intent)) {
-      location.assign(form.action);
-    } else {
-      const target = new URL(form.action);
-      target.hash = new URLSearchParams({
-        'q-local': query,
-        ...(intent === 'answer' ? { 'intention-locale': 'reponse' } : {}),
-      }).toString();
-      location.assign(target);
-    }
-  });
-  if (form) form.inert = false;
-</script>
 <style>
   .election-cover {
-    display: grid;
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-    align-items: center;
-    gap: clamp(1.25rem, 5vw, 4.25rem);
-    padding-block: clamp(1.25rem, 2.25vw, 1.8rem);
-    border-block: 1px solid var(--line);
-  }
-  .cover-intro,
-  .cover-side {
     min-inline-size: 0;
-  }
-  .cover-intro h1 {
-    margin: 0;
-    font: 400 clamp(1.5rem, 2.2vw, 1.75rem) / 1.15 var(--serif);
-    letter-spacing: -0.025em;
-  }
-  .cover-intro h1 span {
-    color: var(--accent);
-  }
-  .cover-intro > p {
-    max-inline-size: 55ch;
-    margin: 0.45rem 0 1.1rem;
-    color: var(--muted);
-    font-size: 0.95rem;
-    line-height: 1.45;
-  }
-  .cover-intro .cover-noscript {
-    margin-block-end: 0;
-  }
-  .cover-search[data-cover-search='en'] :global(.query-privacy) {
-    font-size: 0.76rem;
-    margin-block-start: 0.25rem;
-  }
-  @media not (scripting: enabled) {
-    .cover-search[inert] {
-      display: none;
-    }
+    align-self: start;
   }
   .cover-illustration {
     position: relative;
-    isolation: isolate;
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-    background: radial-gradient(ellipse at 50% 62%, #e8f0eb, transparent 70%);
-  }
-  .cover-illustration::before,
-  .cover-illustration::after {
-    position: absolute;
-    z-index: -1;
-    inset-block-start: 15%;
-    inline-size: 77%;
-    block-size: 144%;
-    border: 1px solid #b2c6c56e;
-    border-radius: 50%;
-    content: '';
-    pointer-events: none;
-  }
-  .cover-illustration::after {
-    inset-block-start: 22%;
-    inline-size: 69%;
-    block-size: 132%;
-    border-color: #b2c6c542;
   }
   .cover-illustration img {
+    width: 100%;
+    height: auto;
+    filter: saturate(0.42) contrast(1.14);
+    mask-image: linear-gradient(
+      90deg,
+      transparent 1%,
+      #000 8%,
+      #000 92%,
+      transparent 99%
+    );
+  }
+  .cover-illustration::after {
+    content: '';
     display: block;
-    inline-size: 100%;
-    block-size: auto;
-    max-block-size: 14rem;
-    object-fit: contain;
+    position: absolute;
+    z-index: 2;
+    top: 5.82%;
+    left: 50.5%;
+    width: 4.7%;
+    height: 11.08%;
+    background: linear-gradient(
+      95deg,
+      #153248,
+      #2d536d 33%,
+      #f0f3f6 34%,
+      #ffffff 47%,
+      #ebedef 65%,
+      #a0373a 66%,
+      #c14c4c 88%,
+      #913132
+    );
+    clip-path: polygon(
+      0 0,
+      28% 12%,
+      46% 21%,
+      70% 29%,
+      99% 40%,
+      100% 100%,
+      74% 94%,
+      48% 85%,
+      27% 79%,
+      0% 77%
+    );
+  }
+  .cover-title,
+  .cover-calendar,
+  .cover-calendar dl,
+  .cover-calendar dl div,
+  .cover-calendar a,
+  .cover-compare {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .cover-title {
+    justify-content: space-between;
+    gap: 0.65rem 1rem;
+    margin-block: clamp(0.65rem, 1.3vw, 1.2rem);
+  }
+  .cover-title h1 {
+    margin: 0;
+    font: 590 clamp(1.5rem, 2.2vw, 1.75rem)/1.13 var(--serif);
+    letter-spacing: -0.03em;
+    overflow-wrap: anywhere;
+  }
+  .cover-title h1 span {
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .cover-compare {
+    justify-content: center;
+    padding: 0.7rem 1rem;
+    gap: 0.9rem;
+    min-block-size: var(--target-size);
+    font-size: 0.88rem;
+    font-weight: 570;
+    line-height: 1.3;
+    background: var(--ink);
+    border-radius: 0.23rem;
+    color: white;
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+  .cover-compare :global(.icon) {
+    rotate: -45deg;
+    width: 1rem;
+    height: 1rem;
+  }
+  .cover-compare:is(:hover, :focus-visible) {
+    background: var(--blue);
+    color: white;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
   }
   .cover-calendar {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
-    align-items: center;
-    column-gap: 0.7rem;
-    margin-block-start: 0.25rem;
-    padding-block-start: 0.3rem;
     border-block-start: 1px solid var(--line);
+    position: relative;
+    padding: 0.7rem 1.4rem 0 0;
+    line-height: 1.35;
+    font-size: clamp(0.8rem, 1.07vw, 0.93rem);
+    gap: 0.4rem clamp(0.8rem, 2.1vw, 1.5rem);
+    min-height: 44px;
   }
-  .calendar-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    min-block-size: 2.75rem;
-    color: var(--blue);
-    font-size: 0.82rem;
-    font-weight: 650;
-    line-height: 1.25;
+  .cover-calendar a {
+    color: var(--muted);
+    gap: 0.65rem;
+    text-decoration: none;
   }
-  .calendar-link :global(.icon) {
+  .cover-calendar a::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+  }
+  .cover-calendar a:is(:hover, :focus-visible) {
+    color: var(--ink);
+    text-decoration: underline;
+  }
+  .cover-calendar :global(.icon) {
     flex: none;
-    inline-size: 0.95rem;
-    block-size: 0.95rem;
+    color: var(--ink);
+    width: 1.14em;
+    height: 1.14em;
+  }
+  .calendar-arrow {
+    position: absolute;
+    right: 0;
+    display: grid;
+    place-items: center;
   }
   .cover-calendar dl {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.4rem;
+    gap: 0.4rem clamp(0.75rem, 1.8vw, 1.4rem);
     margin: 0;
   }
-  .cover-calendar dt {
-    color: var(--muted);
-    font-size: 0.72rem;
-    line-height: 1.3;
+  .cover-calendar dl div {
+    gap: 0.25rem 0.4rem;
+  }
+  .cover-calendar dl div + div {
+    border-left: 1px solid var(--line);
+    padding-left: clamp(0.75rem, 1.8vw, 1.4rem);
+  }
+  .round-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   .cover-calendar dd {
-    margin: 0.12rem 0 0;
-    font-size: 0.82rem;
-    font-weight: 650;
-    font-variant-numeric: tabular-nums;
-    line-height: 1.3;
+    font-weight: 680;
+    margin: 0;
   }
-  @media (min-width: 40.01rem) and (max-width: 56rem) {
-    .cover-calendar {
-      grid-template-columns: 1fr;
+  @media (max-width: 760px) {
+    .cover-title {
+      margin-block: 0.85rem 0.25rem;
     }
-  }
-  @media (max-width: 40rem) {
-    .election-cover {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0.5rem;
-      padding-block: 0.85rem 0.55rem;
-    }
-    .cover-intro > p {
-      margin-block-end: 0.75rem;
-      font-size: 0.88rem;
-    }
-    .cover-illustration {
-      inline-size: min(74%, 17rem);
-      margin-inline: auto;
+    .cover-compare {
+      display: none;
     }
     .cover-calendar {
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
-      column-gap: 0.45rem;
+      gap: 0.2rem 0.55rem;
+      padding: 0 1.2rem 0 0;
+      border: 0;
+      font-size: clamp(0.75rem, 3.2vw, 0.9rem);
+    }
+    .cover-calendar a {
+      gap: 0.45rem;
     }
     .cover-calendar dl {
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 4.4rem), 1fr));
+      gap: 0.5rem;
     }
-    .calendar-link,
-    .cover-calendar dd {
-      font-size: 0.75rem;
-      overflow-wrap: anywhere;
+    .cover-calendar dl div {
+      gap: 0.25rem;
     }
-    .cover-calendar dt {
-      font-size: 0.65rem;
-      overflow-wrap: anywhere;
+    .cover-calendar dl div + div {
+      padding-left: 0.5rem;
+    }
+  }
+  @media (max-width: 365px) {
+    .cover-calendar {
+      row-gap: 0.32rem;
+      margin-top: 0.5rem;
+    }
+    .cover-calendar dl {
+      flex-basis: 100%;
+    }
+    .calendar-arrow {
+      top: 50%;
+      transform: translateY(-50%);
     }
   }
 </style>

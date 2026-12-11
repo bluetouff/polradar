@@ -180,6 +180,22 @@ export const primaryNavigation = [
 export const mobileNavigation = [
   { url: '/radar/', label: 'Le Radar', icon: 'sondages' },
   { url: '/recherche/', label: 'Recherche', icon: 'search' },
-  { url: '/comparer/', label: 'Comparer', icon: 'exchange' },
-  { url: '/suivi/', label: 'Mon suivi', icon: 'suivi' },
+  { url: '/comparer/', label: 'Comparer', icon: 'columns' },
+  { url: '/suivi/', label: 'Mon suivi', icon: 'bookmark' },
+];
+
+export const frontNavigation = [
+  { url: '/', label: 'À la une' },
+  { url: '/candidats/', label: 'Candidats' },
+  { url: '/comparer/', label: 'Comparer les programmes' },
+  { url: '/sondages/', label: 'Sondages' },
+  { url: '/radar/', label: 'Le Radar' },
+  { url: '/votes/', label: 'Votes' },
+  { url: '/territoires/', label: 'Ma commune' },
+];
+export const frontShortcuts = [
+  { url: '/rubriques/', label: 'Explorer', icon: 'sections' },
+  { url: '/comparer/', label: 'Comparer', icon: 'columns' },
+  { url: '/sondages/', label: 'Sondages', icon: 'bars' },
+  { url: '/suivi/', label: 'Mon suivi', icon: 'bookmark' },
 ];

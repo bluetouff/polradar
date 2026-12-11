@@ -1,0 +1,91 @@
+---
+import SearchQuery from './SearchQuery.astro';
+import { englishSearchPath } from '../lib/english-evidence-links.mjs';
+
+interface Props {
+  language?: 'fr' | 'en';
+}
+const { language = 'fr' } = Astro.props;
+const en = language === 'en';
+const searchPath = en ? englishSearchPath : '/recherche/';
+---
+
+<div class="home-search">
+  <form
+    action={searchPath}
+    class="cover-search"
+    role="search"
+    aria-labelledby="cover-query-label"
+    data-cover-search={language}
+    inert
+  >
+    <SearchQuery
+      id="cover-query"
+      label={
+        en ? 'What would you like to find out?' : 'Que voulez-vous comprendre ?'
+      }
+      language={language}
+      required
+      inline
+      privacyNotice={en ? 'full' : 'compact'}
+    />
+  </form>
+  <noscript>
+    <p class="cover-noscript">
+      <a href={en ? '/en/issues/' : searchPath}>
+        {en ? 'Browse policy questions' : 'Parcourir le catalogue'}
+      </a>
+    </p>
+  </noscript>
+</div>
+<script>
+  import { englishQuestionPath } from '../lib/english-evidence-links.mjs';
+  import { handoffSearch } from '../scripts/search-handoff';
+
+  const form = document.querySelector<HTMLFormElement>('[data-cover-search]');
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const input = form.querySelector<HTMLInputElement>('input');
+    const query = input?.value.trim().slice(0, 200);
+    if (!query) {
+      input?.focus();
+      return;
+    }
+    const intent =
+      event.submitter?.dataset.searchIntent === 'answer'
+        ? 'answer'
+        : 'documents';
+    if (form.dataset.coverSearch === 'en') {
+      location.assign(
+        englishQuestionPath(query, { search: intent === 'documents' }),
+      );
+      return;
+    }
+    if (handoffSearch(query, intent)) {
+      location.assign(form.action);
+    } else {
+      const target = new URL(form.action);
+      target.hash = new URLSearchParams({
+        'q-local': query,
+        ...(intent === 'answer' ? { 'intention-locale': 'reponse' } : {}),
+      }).toString();
+      location.assign(target);
+    }
+  });
+  if (form) form.inert = false;
+</script>
+<style>
+  .home-search {
+    align-self: center;
+    min-inline-size: 0;
+  }
+  .cover-search[data-cover-search='en'] :global(.query-privacy) {
+    font-size: 0.76rem;
+    margin-block-start: 0.25rem;
+  }
+  @media not (scripting: enabled) {
+    .cover-search[inert] {
+      display: none;
+    }
+  }
+</style>

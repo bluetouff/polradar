@@ -401,23 +401,15 @@ const monthName = new Intl.DateTimeFormat('fr-FR', {
       align-items: center;
       gap: 0.75rem;
       padding: clamp(0.8rem, 2vw, 1.15rem);
-      border: 1px solid #a7c4c5;
-      border-radius: 0.85rem;
-      background: linear-gradient(125deg, #dfefed, #f3f9f6);
-      color: #173b42;
-      box-shadow: 0 2px 7px #173b4210;
+      border: 1px solid var(--line);
+      border-radius: var(--surface-radius);
+      background: var(--light);
+      color: var(--ink);
       text-decoration: none;
     }
     .poll-discovery-card:hover,
     .poll-discovery-card:focus-visible {
       border-color: #386c71;
-    }
-    .poll-discovery-markets {
-      border-color: #40696f;
-      background:
-        radial-gradient(ellipse at 105% 120%, #427b7bb3, transparent 66%),
-        linear-gradient(120deg, #16313e, #1c4952);
-      color: #f5fbfb;
     }
     .poll-discovery-markets:focus-visible {
       outline: 3px solid #28585e;
@@ -428,13 +420,10 @@ const monthName = new Intl.DateTimeFormat('fr-FR', {
       place-items: center;
       width: clamp(2.25rem, 4vw, 3rem);
       aspect-ratio: 1;
-      border: 1px solid #a7c4c5;
-      border-radius: 0.7rem;
-      background: #f0f9f6;
-    }
-    .poll-discovery-markets .poll-discovery-icon {
-      border-color: #82a8a9;
-      background: #e2fffc19;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--sheet);
+      color: var(--blue);
     }
     .poll-discovery-text {
       display: grid;
@@ -443,7 +432,7 @@ const monthName = new Intl.DateTimeFormat('fr-FR', {
       line-height: 1.36;
     }
     .poll-discovery-text strong {
-      font-size: clamp(1rem, 2vw, 1.18rem);
+      font: 580 clamp(1.06rem, 2vw, 1.28rem)/1.15 var(--serif);
     }
     .poll-discovery-text > span {
       font-size: 0.88rem;
@@ -517,19 +506,16 @@ const monthName = new Intl.DateTimeFormat('fr-FR', {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .poll-discovery {
-        gap: 0.45rem;
+        grid-template-columns: 1fr;
+        gap: 0.4rem;
       }
       .poll-discovery-card {
-        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-columns: auto minmax(0, 1fr) auto;
         gap: 0.4rem;
         padding: 0.65rem;
       }
       .poll-discovery-icon {
         width: 1.85rem;
-      }
-      .poll-discovery-text > span,
-      .poll-discovery-card > :global(.i-arrow) {
-        display: none;
       }
     }
   }

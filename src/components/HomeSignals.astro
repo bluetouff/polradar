@@ -96,7 +96,7 @@ const flags: Record<string, string> = { p: 'provisoire', e: 'estimation' };
   .home-signals-header h2 {
     margin: 0;
     color: var(--ink);
-    font-size: 1.17rem;
+    font: 560 1.45rem/1.2 var(--serif);
   }
   .home-signals-header a {
     color: var(--accent);
@@ -109,25 +109,24 @@ const flags: Record<string, string> = { p: 'provisoire', e: 'estimation' };
   }
   .home-economic-signals .economy-card {
     --economy-line: #245f61;
+    grid-template-columns: minmax(0, 1fr);
     min-width: 0;
-    background: linear-gradient(145deg, #fcfdfc, #e8f1ed);
-    border: 1px solid #b9ccc8;
-    border-radius: 0.84rem;
+    background: var(--sheet);
+    border: 1px solid var(--line);
+    border-radius: var(--surface-radius);
     padding: 0.85rem clamp(0.6rem, 1.35vw, 1.15rem) 0.75rem;
   }
   .home-economic-signals .economy-card:nth-child(2) {
     --economy-line: #355d7e;
-    background: linear-gradient(145deg, #fcfdfc, #e6eef4);
   }
   .home-economic-signals .economy-card:nth-child(3) {
     --economy-line: #845139;
-    background: linear-gradient(145deg, #fffdf9, #f1eadd);
   }
   .home-economic-signals .economy-card:nth-child(4) {
     --economy-line: #6c5b32;
-    background: linear-gradient(145deg, #fffefa, #f0ede2);
   }
   .home-economic-signals h3 a {
+    overflow-wrap: anywhere;
     color: var(--ink);
     font-size: 0.96rem;
     text-decoration: none;
@@ -167,6 +166,11 @@ const flags: Record<string, string> = { p: 'provisoire', e: 'estimation' };
   @media (max-width: 420px) {
     .home-economic-signals h3 a {
       font-size: 0.88rem;
+    }
+  }
+  @container (max-width:17rem) {
+    .home-economic-signals .economy-grid-cards {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

@@ -4,14 +4,11 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem 2rem;
-  padding: clamp(1rem, 2.5vw, 1.9rem);
+  padding: 0.25rem 0 1rem;
   margin-bottom: 1.2rem;
-  border: 1px solid #315c68;
-  border-radius: 0.8rem 0.8rem 0.8rem 0.23rem;
-  background:
-    radial-gradient(ellipse at 90% 120%, #408784a6, transparent 67%),
-    linear-gradient(113deg, #112936 15%, #16444d);
-  color: #f0fafb;
+  border-bottom: 1px solid var(--line);
+  background: var(--sheet);
+  color: var(--ink);
   overflow-wrap: anywhere;
 }
 .compare-hero > div {
@@ -23,6 +20,8 @@
   gap: 0.35rem;
 }
 .compare-hero h1 {
+  font-family: var(--serif);
+  font-weight: 560;
   margin: 0;
   font-size: clamp(1.5rem, 2.2vw, 1.75rem);
   text-wrap: balance;
@@ -31,13 +30,13 @@
   display: block;
   inline-size: 1.6rem;
   margin-block-end: 0.48rem;
-  border-block-start: 2px solid #84a7ab;
+  border-block-start: 2px solid var(--carmine);
   content: '';
 }
 .compare-hero p {
   max-width: 56ch;
   margin: 0.55rem 0 0;
-  color: #d5e8ec;
+  color: var(--muted);
 }
 .compare-hero-link {
   display: inline-flex;
@@ -46,19 +45,19 @@
   min-height: var(--target-size);
   max-inline-size: 100%;
   padding: 0.55rem 0.85rem;
-  border: 1px solid #84a7ab;
-  border-radius: 0.64rem;
-  background: #cce7e41f;
-  color: #f0fafb;
+  border: 1px solid var(--line);
+  border-radius: var(--surface-radius);
+  background: var(--sheet);
+  color: var(--blue);
   font-weight: 650;
   text-decoration: none;
 }
 .compare-hero-link:hover,
 .compare-hero-link:focus-visible {
-  background: #cce7e443;
+  background: var(--light);
   text-decoration: underline;
   text-underline-offset: 0.2em;
-  outline-color: #f0fafb;
+  outline-color: var(--blue);
 }
 .compare-hero-link .icon {
   flex: none;
@@ -75,7 +74,7 @@
 @media (max-width: 560px) {
   .compare-hero {
     gap: 0.15rem;
-    padding: 0.9rem 1rem;
+    padding: 0.25rem 0 0.6rem;
     margin-bottom: 0.7rem;
   }
   .compare-hero h1 {

@@ -1,4 +1,11 @@
 export const iconPaths = {
+  menu: 'M3 5h18M3 12h18M3 19h18',
+  bookmark: 'M6 3h12v18l-6-4-6 4Z',
+  calendar:
+    'M3 5h18v16H3ZM3 10h18M8 3v4m8-4v4M8 14h.2m3.8 0h.2m3.8 0h.2M8 17h.2m3.8 0h.2',
+  sections: 'M3 3h7v7H3Zm11 0h7v7h-7ZM3 14h7v7H3Zm11 0h7v7h-7Z',
+  columns: 'M3 4h18v16H3ZM12 4v16',
+  bars: 'M5 20V10m7 10V4m7 16V8',
   chevron: 'm6 9 6 6 6-6',
   share:
     'M15 5a3 3 0 1 0 6 0 3 3 0 0 0-6 0ZM3 12a3 3 0 1 0 6 0 3 3 0 0 0-6 0Zm12 7a3 3 0 1 0 6 0 3 3 0 0 0-6 0ZM9 10l6-4M9 14l6 4',

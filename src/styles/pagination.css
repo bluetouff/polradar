@@ -40,7 +40,7 @@
   display: grid;
   place-items: center;
   padding-inline: 0.33rem;
-  border-radius: 0.4rem;
+  border-radius: var(--surface-radius);
   font: 540 0.9rem/1 var(--sans);
   font-variant-numeric: tabular-nums;
 }
@@ -49,11 +49,11 @@
   color: var(--ink);
 }
 .pager-links a:is(:hover, :focus-visible) {
-  background: #d5e4e9;
+  background: var(--light);
   color: #163d50;
 }
 .pager-links .pager-current {
-  background: var(--night-gradient);
+  background: var(--ink);
   color: #fff;
 }
 .pager-links :is(.pager-next, .pager-prev) {
@@ -93,7 +93,7 @@
   gap: 0.4rem;
   margin-block: 0.65rem;
   padding: 0.65rem clamp(0.55rem, 2vw, 1rem);
-  background: #fffefa;
+  background: var(--sheet);
   border: 1px solid var(--line);
   border-radius: 0.6rem;
 }

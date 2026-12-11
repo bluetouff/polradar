@@ -400,7 +400,7 @@ const readingsByTheme = new Map(
   .compare-subject {
     border-start-start-radius: inherit;
     border-end-start-radius: inherit;
-    background: linear-gradient(135deg, #edf6f3, #fdfdf9 80%);
+    background: var(--light);
   }
   .compare-people {
     border-inline-start: 1px solid var(--line);
@@ -425,7 +425,7 @@ const readingsByTheme = new Map(
     flex: none;
     border: 1px solid #a3c5c0;
     border-radius: 0.45rem 0.18rem 0.45rem 0.45rem;
-    background: #dbefea;
+    background: var(--sheet);
     color: #205457;
   }
   .compare-panel-icon :global(.icon) {
@@ -486,7 +486,7 @@ const readingsByTheme = new Map(
     padding: 0.75rem;
     border: 1px solid #b6cac9;
     border-radius: var(--surface-radius);
-    background: #edf6f3;
+    background: var(--light);
   }
   .compare-person:focus-within {
     border-color: #397a7c;
@@ -576,9 +576,9 @@ const readingsByTheme = new Map(
     justify-content: center;
     min-height: var(--target-size);
     margin-inline-start: auto;
-    background: #194c54;
+    background: var(--ink);
     color: #fff;
-    border-color: #194c54;
+    border-color: var(--ink);
   }
   .compare-controls .primary:hover {
     background: #16333e;
@@ -597,7 +597,7 @@ const readingsByTheme = new Map(
     border: 1px solid #b1c7ca;
     border-inline-start: 3px solid #427c80;
     border-radius: 0.3rem 0.7rem 0.7rem 0.3rem;
-    background: linear-gradient(120deg, #dceeea, #f6f8f6);
+    background: var(--light);
   }
   .comparison-title h2 {
     font-family: var(--serif);
@@ -621,7 +621,7 @@ const readingsByTheme = new Map(
     padding: 1rem;
     border: 1px solid var(--line);
     border-radius: 0.85rem;
-    background: #f0f6f4;
+    background: var(--light);
   }
   #comparison-positions :global(ul) {
     display: grid;
@@ -674,7 +674,7 @@ const readingsByTheme = new Map(
     border-radius: 0.86rem 0.86rem 0 0;
     border-top: 1px solid #427c80;
     border-bottom: 1px solid var(--line);
-    background: linear-gradient(130deg, #dcecea, #f0f5f3);
+    background: var(--light);
   }
   .comparison-grid :global(.comparison-card header h3) {
     font-family: var(--serif);
@@ -728,7 +728,7 @@ const readingsByTheme = new Map(
     padding: 0.35rem 0.65rem;
     border: 1px solid #adc5c7;
     border-radius: 0.5rem;
-    background: #eef5f3;
+    background: var(--light);
     text-underline-offset: 0.17em;
     font-size: 0.88rem;
   }
@@ -752,7 +752,7 @@ const readingsByTheme = new Map(
     padding: 0.85rem;
     border: 1px solid var(--line);
     border-radius: 0.8rem;
-    background: linear-gradient(120deg, var(--sheet), #eaf3f0);
+    background: var(--light);
     text-decoration: none;
   }
   .retirement-entry:hover,

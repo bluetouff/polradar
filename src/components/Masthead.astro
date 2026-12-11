@@ -1,0 +1,89 @@
+---
+import BrandLogo from './BrandLogo.astro';
+import Icon from './Icon.astro';
+import SupportLink from './SupportLink.astro';
+import { meta, formatDate } from '../lib/data';
+import { englishDate } from '../lib/english';
+
+interface Props {
+  frenchPath?: string;
+  publicationTool?: boolean;
+}
+const { frenchPath, publicationTool } = Astro.props;
+const en = Boolean(frenchPath);
+const root = en ? '/en/' : '/';
+const front = Astro.url.pathname === root;
+const compare = en ? '/en/compare/' : '/comparer/';
+const searchLabel = en ? 'Search' : 'Rechercher';
+const date = new Intl.DateTimeFormat(en ? 'en-GB' : 'fr-FR', {
+  dateStyle: 'full',
+  timeZone: 'Europe/Paris',
+}).format(new Date(meta.edition + 'T12:00:00Z'));
+---
+
+<div class="masthead">
+  <div class="masthead-start">
+    <slot />
+    {front ? (
+      <time
+        datetime={meta.edition}
+        title={en ? 'Site edition' : 'Édition du site'}
+      >
+        {date}
+      </time>
+    ) : (
+      <time data-polradar-date="edition" datetime={meta.edition}>
+        {en ? 'Site edition' : 'Édition du site'}
+        <br />
+        {(en ? englishDate : formatDate)(meta.edition)}
+      </time>
+    )}
+  </div>
+  <div class="rail-brand">
+    <a
+      class="wordmark"
+      href={root}
+      aria-label={en ? 'Polradar home' : 'Polradar, accueil'}
+    >
+      <BrandLogo />
+    </a>
+  </div>
+  <div class="masthead-actions">
+    {front && !en ? (
+      <a class="masthead-follow" href="/suivi/">
+        <Icon name="bookmark" /> Mon suivi
+      </a>
+    ) : (
+      <>
+        {!publicationTool && (
+          <a
+            class="masthead-compare"
+            href={compare}
+            aria-current={Astro.url.pathname === compare ? 'page' : undefined}
+          >
+            <Icon name="exchange" /> {en ? 'Compare' : 'Comparer'}
+          </a>
+        )}
+        <SupportLink compact language={en ? 'en' : 'fr'} />
+      </>
+    )}
+    <a
+      class="masthead-search"
+      aria-label={searchLabel}
+      href={en ? '/en/search/' : '/recherche/'}
+    >
+      <span>{searchLabel}</span>
+    </a>
+    {frenchPath && (
+      <a
+        class="language-switch"
+        href={frenchPath}
+        lang="fr"
+        hreflang="fr"
+        aria-label="Français"
+      >
+        FR
+      </a>
+    )}
+  </div>
+</div>

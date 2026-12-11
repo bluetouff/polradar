@@ -8,9 +8,6 @@ import '../styles/reading.css';
 import { navigationFor } from '../lib/navigation';
 import SiteFooter from '../components/SiteFooter.astro';
 import CompactFooter from '../components/CompactFooter.astro';
-import SupportLink from '../components/SupportLink.astro';
-import BrandLogo from '../components/BrandLogo.astro';
-import Icon from '../components/Icon.astro';
 import SiteNavigation from '../components/SiteNavigation.astro';
 import SiteDirectory from '../components/SiteDirectory.astro';
 import EnglishHeader from '../components/EnglishHeader.astro';
@@ -21,7 +18,8 @@ import InvestigationButton from '../components/InvestigationButton.astro';
 import { investigationPage } from '../scripts/investigations-store';
 import { socialImageFor } from '../lib/social-images.mjs';
 import archivoFont from '../assets/fonts/archivo-latin.woff2?url';
-import { meta, formatDate } from '../lib/data';
+import Masthead from '../components/Masthead.astro';
+import newsreaderFont from '../assets/fonts/newsreader-latin.woff2?url';
 interface Props {
   title?: string;
   description?: string;
@@ -96,10 +94,17 @@ const socialImageUrl = new URL(social.url, Astro.site);
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
     <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#192d38" />
+    <meta name="theme-color" content="#ffffff" />
     <link
       rel="preload"
       href={archivoFont}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      href={newsreaderFont}
       as="font"
       type="font/woff2"
       crossorigin="anonymous"
@@ -201,7 +206,10 @@ const socialImageUrl = new URL(social.url, Astro.site);
     <meta name="twitter:image" content={socialImageUrl} />
     <meta name="twitter:image:alt" content={social.alt} />
   </head>
-  <body data-desk={Astro.url.pathname === '/' ? 'accueil' : navigation.desk}>
+  <body
+    data-front={['/', '/en/'].includes(Astro.url.pathname) ? 'true' : undefined}
+    data-desk={Astro.url.pathname === '/' ? 'accueil' : navigation.desk}
+  >
     <a class="skip-link" href="#contenu">
       {language === 'en' ? 'Skip to content' : 'Aller au contenu'}
     </a>
@@ -210,46 +218,9 @@ const socialImageUrl = new URL(social.url, Astro.site);
         <EnglishHeader frenchPath={pair?.fr ?? frenchPath ?? '/'} />
       ) : (
         <header class="publication-header">
-          <div class="masthead">
-            <div class="rail-brand">
-              <a href="/" class="wordmark" aria-label="Polradar, accueil">
-                <BrandLogo />
-              </a>
-              <p>
-                <span class="election-context">Présidentielle française</span>
-                <span class="election-year">2027</span>
-              </p>
-            </div>
-            <div class="masthead-actions">
-              {Astro.url.pathname !== '/' && (
-                <time data-polradar-date="edition" datetime={meta.edition}>
-                  Édition du site
-                  <br />
-                  {formatDate(meta.edition)}
-                </time>
-              )}
-              {!publicationTool && <SiteDirectory />}
-              {!publicationTool && (
-                <a
-                  href="/comparer/"
-                  class="masthead-compare"
-                  aria-current={
-                    Astro.url.pathname === '/comparer/' ? 'page' : undefined
-                  }
-                >
-                  <Icon name="exchange" /> Comparer
-                </a>
-              )}
-              <SupportLink compact />
-              <a
-                href="/recherche/"
-                class="masthead-search"
-                aria-label="Rechercher"
-              >
-                <span>Rechercher</span>
-              </a>
-            </div>
-          </div>
+          <Masthead {publicationTool}>
+            {!publicationTool && <SiteDirectory />}
+          </Masthead>
           {!publicationTool && <SiteNavigation current={navigation.current} />}
         </header>
       )}

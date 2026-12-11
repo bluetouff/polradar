@@ -13,7 +13,6 @@ import {
   documentaryHealth as quality,
 } from '../lib/documentary-health';
 import { legislativeVotes } from '../lib/votes-data';
-import HomeCover from '../components/HomeCover.astro';
 import HomeSignals from '../components/HomeSignals.astro';
 import HomeExplorers from '../components/HomeExplorers.astro';
 import HomeEvidence from '../components/HomeEvidence.astro';
@@ -92,7 +91,6 @@ const register = [
   title="Présidentielle 2027 : candidats, programmes et sondages"
   description="Suivez la présidentielle française de 2027. Retrouvez les candidats, comparez les programmes et consultez les sondages, le calendrier et les sources."
 >
-  <HomeCover />
   <HomeBriefs>
     <section slot="radar" class="home-radar" aria-labelledby="home-radar-title">
       <a href={radarPair ? '/radar/#' + radarPair.id : '/radar/'}>

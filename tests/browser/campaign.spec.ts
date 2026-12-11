@@ -228,8 +228,8 @@ test('la home affiche les séries et les accès au corpus sans exemple nominatif
       .locator('.home-economic-signals')
       .boundingBox())!;
     const briefs = (await page.locator('.home-briefs').boundingBox())!;
-    expect(search.y).toBeLessThan(briefs.y);
-    expect(briefs.y).toBeLessThan(dossiers.y);
+    expect(briefs.y + briefs.height).toBeLessThanOrEqual(search.y);
+    expect(search.y).toBeLessThan(dossiers.y);
     expect(dossiers.y).toBeLessThan(signals.y);
     await expect(
       page.locator('.home-economic-signals svg[role="img"]'),
@@ -282,7 +282,7 @@ test('la home affiche les séries et les accès au corpus sans exemple nominatif
   }
 });
 
-test('la brève principale affiche ses sources dès le chargement sans JavaScript', async ({
+test('les sources du fil se déplient au clavier sans JavaScript', async ({
   browser,
   baseURL,
 }) => {
@@ -301,6 +301,9 @@ test('la brève principale affiche ses sources dès le chargement sans JavaScrip
     for (const width of [1440, 320]) {
       await page.setViewportSize({ width, height: 800 });
       await page.goto('/');
+      await expect(details).toHaveJSProperty('open', false);
+      await expect(firstSource).toBeHidden();
+      await details.locator('summary').press('Enter');
       await expect(details).toHaveJSProperty('open', true);
       await expect(firstSource).toBeVisible();
       await expect(secondary.locator('a').first()).toBeHidden();
@@ -430,13 +433,12 @@ test('les icônes et les compteurs de thèmes gardent leur taille et leur aligne
     await page.goto('/');
     await page.evaluate(() => document.fonts.ready);
     const brand = (await page.locator('.wordmark').boundingBox())!;
-    const caption = await page.locator('.rail-brand > p').boundingBox();
+    const caption = await page.locator('.masthead-start time').boundingBox();
     const actions = (await page.locator('.masthead-actions').boundingBox())!;
     expect(brand.x + brand.width + 8).toBeLessThanOrEqual(actions.x);
     if (caption)
       expect(
-        caption.x >= brand.x + brand.width + 8 ||
-          caption.y >= brand.y + brand.height + 8,
+        caption.x + caption.width + 8 <= brand.x,
         `signature à ${width}px`,
       ).toBe(true);
     for (const link of await page.locator('.theme-register > a').all()) {

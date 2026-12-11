@@ -1,18 +1,23 @@
 ---
 import Icon from './Icon.astro';
 import { directorySections } from '../lib/directory-navigation';
-import { mobileNavigation, primaryNavigation } from '../lib/navigation';
+import {
+  frontShortcuts,
+  mobileNavigation,
+  primaryNavigation,
+} from '../lib/navigation';
 
 const path = Astro.url.pathname;
+const shortcuts = path === '/' ? frontShortcuts : mobileNavigation;
 const mobileSections = primaryNavigation.filter(
-  ({ url }) => !mobileNavigation.some((item) => item.url === url),
+  ({ url }) => !shortcuts.some((item) => item.url === url),
 );
 ---
 
 <details class="site-directory">
   <summary>
     <span class="directory-trigger-icon" aria-hidden="true">
-      <Icon name="layers" />
+      <Icon name="menu" />
     </span>
     <span>Explorer</span>
     <span class="directory-trigger-chevron" aria-hidden="true">
@@ -35,7 +40,11 @@ const mobileSections = primaryNavigation.filter(
           <p id={'navigation-directory-' + index}>{label}</p>
           <ul role="list" aria-labelledby={'navigation-directory-' + index}>
             {links.map(({ url, label }) => (
-              <li>
+              <li
+                class:list={{
+                  'territory-in-nav': path === '/' && url === '/territoires/',
+                }}
+              >
                 <a href={url} aria-current={path === url ? 'page' : undefined}>
                   {label}
                 </a>
