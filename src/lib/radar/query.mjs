@@ -27,9 +27,34 @@ export function parseQuestion(text, people, institutes) {
     sans = [];
   let target = avec;
   for (let i = 0; i < tokens.length; i++) {
-    if (['sans', 'hors', 'absence', 'retrait'].includes(tokens[i]))
+    if (
+      [
+        'sans',
+        'hors',
+        'absence',
+        'retrait',
+        'without',
+        'excluding',
+        'exclude',
+        'except',
+        'minus',
+      ].includes(tokens[i])
+    )
       target = sans;
-    if (['avec', 'presence', 'face', 'contre'].includes(tokens[i]))
+    if (
+      [
+        'avec',
+        'presence',
+        'face',
+        'contre',
+        'with',
+        'including',
+        'include',
+        'against',
+        'versus',
+        'vs',
+      ].includes(tokens[i])
+    )
       target = avec;
     const hit = names.find((n) => n.words.every((w, j) => tokens[i + j] === w));
     if (hit) {
@@ -46,7 +71,11 @@ export function parseQuestion(text, people, institutes) {
   if (institute) params.institut = institute;
   const date = text.match(/\b\d{4}-\d{2}-\d{2}\b/)?.[0];
   if (date) params.date = date;
-  if (/\b(sensibilite|sensibles?|variations?|changement|effet)\b/.test(query)) {
+  if (
+    /\b(sensibilite|sensibles?|variations?|changement|effet|sensitive|sensitivity|varies|vary|changes?|impact)\b/.test(
+      query,
+    )
+  ) {
     if (avec.length > 1 || sans.length > 1) return null;
     return {
       ...params,
@@ -55,9 +84,12 @@ export function parseQuestion(text, people, institutes) {
       ...(sans.length ? { retrait: sans[0], type: 'retrait' } : {}),
     };
   }
-  const duel = /\b(duels?|face a|contre|vs)\b/.test(query);
+  const duel =
+    /\b(duels?|face a|contre|vs|versus|against|head to head|matchups?)\b/.test(
+      query,
+    );
   const qualification =
-    /\b(qualifi\w*|classement|rang|deux premiers|arrive\w*|accede\w*|passe\w*|deuxieme place|tete)\b/.test(
+    /\b(qualifi\w*|classement|rang|deux premiers|arrive\w*|accede\w*|passe\w*|deuxieme place|tete|rank(?:s|ing|ings|ed)?|top (?:two|2)|second place|(?:makes?|reach(?:es)?|progress to|advance to|get to|through to) (?:it (?:to |into )?)?(?:the )?(?:run ?off|second round))\b/.test(
       query,
     );
   if (!duel && qualification && avec.length === 1)
@@ -70,7 +102,10 @@ export function parseQuestion(text, people, institutes) {
   if (!avec.length && !sans.length && !date && !institute) return null;
   if (avec.length) params.avec = avec.join(',');
   if (sans.length) params.sans = sans.join(',');
-  if (duel || /\b(second|deuxieme|2e) tour\b/.test(query))
+  if (
+    duel ||
+    /\b((?:second|deuxieme|2e) tour|second round|run ?offs?)\b/.test(query)
+  )
     params.tour = 'second';
   return {
     ...params,

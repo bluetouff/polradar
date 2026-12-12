@@ -166,3 +166,42 @@ test('Les trois questions types, les noms ambigus et les duels ont des parcours 
   assert.equal(parse('Philippe sans Philippe'), null);
   assert.equal(parse('Un terme absent'), null);
 });
+
+test('English poll searches distinguish rankings, lists and actual run-off polls', () => {
+  const people = [
+    { id: 'attal', name: 'Gabriel Attal' },
+    { id: 'philippe', name: 'Édouard Philippe' },
+    { id: 'lepen', name: 'Marine Le Pen' },
+    { id: 'sonde-philippe-poutou', name: 'Philippe Poutou' },
+  ];
+  const parse = (q) => parseQuestion(q, people, ['Odoxa']);
+  assert.deepEqual(
+    parse('Which polls tested Attal without Philippe?'),
+    parse('Qui a testé Attal sans Philippe ?'),
+  );
+  assert.deepEqual(parse('Does Philippe make the run-off?'), {
+    vue: 'classement',
+    candidat: 'philippe',
+  });
+  assert.deepEqual(
+    parse('Was Edouard Philippe in the top two without Attal?'),
+    { vue: 'classement', candidat: 'philippe', sans: 'attal' },
+  );
+  assert.deepEqual(
+    parse('Whose polling numbers are most sensitive to the candidate list?'),
+    { vue: 'sensibilite' },
+  );
+  assert.deepEqual(parse('Philippe against Le Pen in Odoxa polls'), {
+    vue: 'scenarios',
+    tour: 'second',
+    avec: 'philippe,lepen',
+    institut: 'Odoxa',
+  });
+  assert.deepEqual(parse('Philippe Poutou in the second round'), {
+    vue: 'scenarios',
+    tour: 'second',
+    avec: 'sonde-philippe-poutou',
+  });
+  assert.equal(parse('Attal without Gabriel Attal'), null);
+  assert.equal(parse('How do I read a poll?'), null);
+});

@@ -102,23 +102,27 @@ const archives = radarCore.archives
     (a, b) =>
       b.available.localeCompare(a.available) || b.asOf.localeCompare(a.asOf),
   );
-const events = radarCore.chronology.events.flatMap((event) => {
-  const source = event.sources
-    .filter((s) => s.published)
-    .sort((a, b) => a.published!.localeCompare(b.published!))[0];
-  if (!source?.published) return [];
-  return [
-    {
-      date: event.date,
-      dateKind: event.dateKind,
-      title: event.title,
-      category: event.category,
-      status: event.status,
-      published: source.published,
-      source: source.url,
-    },
-  ];
-});
+export function explorerEvents(
+  titleFor: (event: (typeof radarCore.chronology.events)[number]) => string,
+) {
+  return radarCore.chronology.events.flatMap((event) => {
+    const source = event.sources
+      .filter((s) => s.published)
+      .sort((a, b) => a.published!.localeCompare(b.published!))[0];
+    if (!source?.published) return [];
+    return [
+      {
+        date: event.date,
+        dateKind: event.dateKind,
+        title: titleFor(event),
+        category: event.category,
+        status: event.status,
+        published: source.published,
+        source: source.url,
+      },
+    ];
+  });
+}
 export const explorer = {
   version: 1,
   sourceCommit,
@@ -131,7 +135,7 @@ export const explorer = {
   pairs,
   changes,
   archives,
-  events,
+  events: explorerEvents((event) => event.title),
   eventStart: radarCore.chronology.start,
 };
 export type Explorer = typeof explorer;

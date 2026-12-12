@@ -45,6 +45,7 @@ const pairs = [
   { fr: '/historique/', en: '/en/history/' },
   { fr: '/studio/', en: '/en/studio/' },
   { fr: '/radar/', en: '/en/radar/' },
+  { fr: '/radar/explorer/', en: '/en/radar/explorer/' },
   { fr: '/sondages/', en: '/en/polls/' },
   { fr: '/marches-predictifs/', en: '/en/prediction-markets/' },
   { fr: '/economie/', en: '/en/economy/' },

@@ -46,15 +46,18 @@ const themeLabel = (theme: (typeof themes)[number]) =>
       {t('Mes dossiers d’enquête', 'My research folders')} <Icon name="arrow" />
     </a>
   </header>
-  {!en && (
-    <p class="follow-radar">
-      <a href="/radar/explorer/#vue=veille">
-        <strong>Ma veille Radar</strong> <span data-radar-count></span>{' '}
-        <Icon name="arrow" />
-      </a>{' '}
-      Candidats, duels et changements de liste sur cet appareil.
-    </p>
-  )}
+  <p class="follow-radar">
+    <a
+      href={t('/radar/explorer/#vue=veille', '/en/radar/explorer/#vue=veille')}
+    >
+      <strong>{t('Ma veille Radar', 'My poll watchlist')}</strong>{' '}
+      <span data-radar-count></span> <Icon name="arrow" />
+    </a>{' '}
+    {t(
+      'Candidats, duels et changements de liste sur cet appareil.',
+      'Candidates, run-offs and changes to candidate lists saved on this device.',
+    )}
+  </p>
   <div id="follow-app" data-revision={sourceCommit}>
     <div class="follow-workspace-bar">
       <nav aria-label={t('Dans Mon suivi', 'My watchlist sections')}>

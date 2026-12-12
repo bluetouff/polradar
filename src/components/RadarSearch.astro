@@ -1,48 +1,72 @@
 ---
 import Icon from './Icon.astro';
-const { home = false } = Astro.props as { home?: boolean };
+import { explorerViews } from '../lib/radar/explorer-views';
+const { home = false, language = 'fr' } = Astro.props as {
+  home?: boolean;
+  language?: 'fr' | 'en';
+};
+const en = language === 'en';
+const path = en ? '/en/radar/explorer/' : '/radar/explorer/';
+const t = (fr: string, english: string) => (en ? english : fr);
 ---
 
 <div class="radar-search">
   <form
     role="search"
-    aria-label="Interroger le Radar"
+    aria-label={t('Interroger le Radar', 'Search opinion polls')}
+    data-explorer-home={home || undefined}
     data-radar-question
     hidden
   >
     <label for="radar-question">
       <Icon name="search" />
-      <span>Question sur les sondages</span>
+      <span>
+        {t('Question sur les sondages', 'Ask a question about the polls')}
+      </span>
     </label>
     <input
       id="radar-question"
       type="search"
       maxlength="220"
       required
-      placeholder={home ? 'Attal sans Philippe ?' : 'Ex. Attal sans Philippe'}
+      placeholder={
+        en
+          ? 'Attal without Philippe?'
+          : home
+            ? 'Attal sans Philippe ?'
+            : 'Ex. Attal sans Philippe'
+      }
       autocomplete="off"
     />
-    <button type="submit">{home ? 'Explorer' : 'Chercher'}</button>
+    <button type="submit">
+      {home ? t('Explorer', 'Explore') : t('Chercher', 'Search')}
+    </button>
   </form>
   {home && (
-    <nav aria-label="Explorer les sondages">
-      <a href="/radar/explorer/">Scénarios</a>
-      <a href="/radar/explorer/#vue=sensibilite">Sensibilité</a>
-      <a href="/radar/explorer/#vue=classement">Classement</a>
-      <a href="/radar/explorer/#vue=date">Rejouer</a>
-      <a href="/radar/explorer/#vue=veille">Ma veille</a>
+    <nav aria-label={t('Explorer les sondages', 'Explore the polls')}>
+      {explorerViews.map(([view, fr, english]) => (
+        <a href={path + (view === 'scenarios' ? '' : '#vue=' + view)}>
+          {t(fr, english)}
+        </a>
+      ))}
     </nav>
   )}
 </div>
 {home && <script>
   const form = document.querySelector<HTMLFormElement>(
-    '.radar-overview [data-radar-question]',
+    '[data-radar-question][data-explorer-home]',
   );
   if (form) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const q = form.querySelector('input')!.value.trim();
-      if (q) location.assign('/radar/explorer/#' + new URLSearchParams({ q }));
+      if (q) {
+        const path =
+          document.documentElement.lang === 'en'
+            ? '/en/radar/explorer/'
+            : '/radar/explorer/';
+        location.assign(path + '#' + new URLSearchParams({ q }));
+      }
     });
     form.hidden = false;
   }

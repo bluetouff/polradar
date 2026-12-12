@@ -55,6 +55,7 @@ export async function publicData<T>(
     | '/api/corpus.json'
     | '/api/recherche.json'
     | '/api/radar/explorer.json'
+    | '/en/radar/explorer/data.json'
     | '/api/presentations-en.json'
     | `/data/comparaisons/${string}.json`,
   expectedDigest?: string,

@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { englishDate } from '../../lib/english';
 import {
   englishEvolution,
   englishRetirement,
@@ -12,17 +13,21 @@ import '../../styles/english-evidence.css';
 
 <Base
   language="en"
-  title="Editorial and evidence method"
+  title="How Polradar reviews sources and proposals"
   description="How Polradar attributes claims, checks different versions and counts documentary evidence."
   mainClass="en-shell en-evidence"
   frenchPath="/methode/"
 >
   <header class="page-title en-heading">
-    <h1>Editorial and evidence method</h1>
+    <h1>How Polradar reviews sources and proposals</h1>
     <p>
       Polradar follows public documents about the French presidential election.
       Each record links to the source used and, when possible, to the page,
       section or timestamp that supports it.
+    </p>
+    <p>
+      For instructions on citing a specific version or reproducing an analysis,
+      see the <a href="/en/data/research/">research guide</a>.
     </p>
   </header>
 
@@ -46,6 +51,9 @@ import '../../styles/english-evidence.css';
       <li>
         <a href="#documentary-changes">Documented changes</a>
       </li>
+      <li>
+        <a href="#report-an-error">Report an error</a>
+      </li>
     </ul>
   </nav>
 
@@ -65,8 +73,9 @@ import '../../styles/english-evidence.css';
     <p>
       We keep the <a href="/en/archive/">2022 archive</a> separate from the
       default comparison. Declaring a new candidacy does not renew every
-      previous commitment. A gap means that we lack documentation. A record
-      count alone says nothing about programme quality.
+      previous commitment. A gap means that we lack documentation. Candidates
+      may have taken a position elsewhere. A record count alone says nothing
+      about programme quality.
     </p>
     <p>
       For <a href="/en/programme-budgets/">programme budgets</a> we distinguish
@@ -125,6 +134,13 @@ import '../../styles/english-evidence.css';
       projecting an outcome. Margins come from the notice. If it gives no sample
       size for the respondents who answered a question, we leave that field
       blank.
+    </p>
+    <p>
+      The <a href="/en/radar/explorer/">poll explorer</a> compares candidate
+      lists within the same survey. A change in support is the difference in
+      percentage points between two scenarios. It cannot tell us how individual
+      voters switched. If a tie or missing result leaves a place in the top two
+      in doubt, we mark the outcome as inconclusive.
     </p>
     <h3>Dates and RSS feeds</h3>
     <p>
@@ -193,13 +209,39 @@ import '../../styles/english-evidence.css';
         </div>
       ))}
     </dl>
+    <details>
+      <summary>How we calculate the percentage</summary>
+      <p>
+        We count each criterion once for each version of a proposal, regardless
+        of how many sources cover it. The codes in the data mean the following.
+      </p>
+      <ul>
+        {Object.entries(facetStates).map(([code, label]) => (
+          <li>
+            <strong>{code}</strong> · {label}
+          </li>
+        ))}
+      </ul>
+      <p>
+        The number of applicable criteria is A = D + M + R + C. Conflicting
+        evidence counts towards this total. Reviewers must explain each
+        exclusion (N). We report 100 × D / A only when A is positive and both R
+        and U are zero.
+      </p>
+      <p>
+        For example, suppose a proposal has three documented criteria, one
+        missing, one awaiting review and one that does not apply. Five criteria
+        apply, but we withhold the percentage until the review is complete. If
+        the reviewer classifies the pending criterion as missing, three out of
+        five are documented, or 60%.
+      </p>
+    </details>
     <p>
-      The possible states are{' '}
-      {Object.values(facetStates)
-        .map((state) => state.toLowerCase())
-        .join(', ') + '.'}
-      Polradar withholds the percentage when applicability or review is
-      unresolved, or when there are no applicable criteria.
+      The first review covered Gabriel Attal and Marine Le Pen and ran through{' '}
+      {englishDate(englishRetirement[0].dates.reviewedOn)}. Each result
+      identifies the version reviewed, the sources and the calculation date.
+      Assessing the effects or feasibility of a reform requires separate
+      evidence.
     </p>
     <p>
       <a href="/en/compare/retirement-age/">
@@ -244,14 +286,73 @@ import '../../styles/english-evidence.css';
       example, the New Popular Front’s minimum wage figure does not date a
       personal change by Jean-Luc Mélenchon.
     </p>
+    <details>
+      <summary>Which commitments, dates and changes count?</summary>
+      <p>
+        The review covers state medical assistance (AME) in two texts from the
+        Rassemblement national parliamentary group, Édouard Philippe’s
+        retirement rules and Jean-Luc Mélenchon’s proposals for the minimum wage
+        and a minimum-income guarantee. The New Popular Front’s 2024 platform is
+        a collective commitment.
+      </p>
+      <p>
+        The review period starts on {englishDate(englishEvolution.window.start)}{' '}
+        and ends just before {englishDate(englishEvolution.window.end)}. For
+        each change or withdrawal, we identify both positions, the condition at
+        issue and the date of the political event or publication.
+      </p>
+      <ul>
+        <li>
+          <strong>N</strong> counts all commitments in the review.
+        </li>
+        <li>
+          <strong>Q</strong> counts commitments with at least one eligible
+          comparison in that period.
+        </li>
+        <li>
+          <strong>K</strong> counts commitments with a confirmed substantive
+          change or explicit withdrawal. We withhold this figure if Q is zero.
+        </li>
+        <li>
+          <strong>E</strong> counts distinct changes and withdrawals. Multiple
+          reports of the same event count once.
+        </li>
+      </ul>
+      <p>
+        A source access date records when we consulted it. If we know only the
+        month and it straddles the boundary of the review period, the date
+        remains uncertain. We calculate a numerical difference only when both
+        figures measure the same quantity and share the same unit, currency,
+        price basis, period and population.
+      </p>
+      <p>
+        For example, on 16 October 2026, MPs from the Rassemblement national
+        group tabled an amendment proposing to broaden the care covered by AME.
+        The filing counts as one change in the group’s proposal. The committee
+        rejected the amendment.
+      </p>
+    </details>
+    <p>
+      The review ran through {englishDate(englishEvolution.dates.reviewedOn)}.
+      The export distinguishes filing, publication, source access and record
+      creation dates.
+    </p>
     <p>
       <a href="/en/evolution/">See the four reviewed commitments</a>
     </p>
   </section>
 
+  <section class="en-panel en-stack" id="report-an-error">
+    <h2>Report an error</h2>
+    <p>
+      Please include the record URL, the passage you want us to check and a
+      source that supports the correction.
+    </p>
+    <a href="mailto:admin@toonux.com">Contact the editorial team</a>
+  </section>
   <p class="en-note">
     <a href="/methode/" hreflang="fr">
-      Read the full editorial method in French
+      Read this page in French
     </a>
   </p>
 </Base>

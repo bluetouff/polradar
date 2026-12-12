@@ -6,18 +6,11 @@ import {
   chronologyFrame,
   shortTimelineDate,
 } from '../lib/radar/graphics.mjs';
-import {
-  documentedPolls,
-  events as campaignEvents,
-  formatDate as frenchDate,
-} from '../lib/data';
+import { documentedPolls, formatDate as frenchDate } from '../lib/data';
 import { englishDate } from '../lib/english';
 import { englishPollRecordPath } from '../lib/english-polls';
 import { englishPollScenario } from '../lib/english-poll-labels';
-import { archiveText } from '../lib/english-radar-archives';
-import { englishCampaignEvent } from '../lib/english-campaign';
-import { agenda } from '../lib/visual-data';
-import agendaCopy from '../data/english-agenda.json';
+import { chronologyTitle } from '../lib/radar/chronology-title';
 import { sourceTitle } from '../lib/english-source-titles';
 
 interface Props {
@@ -44,36 +37,8 @@ const terrainTitle = (terrain: (typeof terrains)[number]) => {
     ? poll.institute + ' · ' + englishPollScenario(poll)
     : terrain.title;
 };
-const dictionary: Record<string, string> = agendaCopy;
-const campaignById = new Map(campaignEvents.map((event) => [event.id, event]));
-const meetingsById = new Map(
-  agenda.events.map((meeting) => [meeting.id, meeting]),
-);
-const citiesById = new Map(agenda.cities.map((city) => [city.id, city.name]));
 const eventLabels = new Map(
-  events.map(({ id, title }) => {
-    if (english) {
-      const event = campaignById.get(id);
-      if (event?.title === title) {
-        const copy = englishCampaignEvent(event);
-        if (copy) return [id, { text: copy.title, language: 'en' }];
-      }
-      const meeting = meetingsById.get(id);
-      if (meeting && Object.hasOwn(dictionary, meeting.title)) {
-        const city = meeting.city ? citiesById.get(meeting.city) : undefined;
-        const location = city ? ' · ' + city : '';
-        if (title === meeting.title + location) {
-          return [
-            id,
-            { text: dictionary[meeting.title] + location, language: 'en' },
-          ];
-        }
-      }
-      if (Object.hasOwn(dictionary, title))
-        return [id, { text: dictionary[title], language: 'en' }];
-    }
-    return [id, archiveText(title, language)];
-  }),
+  events.map((event) => [event.id, chronologyTitle(event, language)]),
 );
 const status = {
   annonce: t('Annoncé', 'Announced'),

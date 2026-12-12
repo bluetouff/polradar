@@ -1,0 +1,151 @@
+---
+import Base from '../layouts/Base.astro';
+import RadarSearch from './RadarSearch.astro';
+import { explorer as frExplorer } from '../lib/radar/explorer-data';
+import { digest } from '../lib/radar/polls.mjs';
+import { formatDate } from '../lib/data';
+import '../styles/radar-explorer.css';
+import { englishExplorer } from '../lib/radar/english-explorer';
+import { englishDate } from '../lib/english';
+import { explorerViews } from '../lib/radar/explorer-views';
+const { language } = Astro.props as { language: 'fr' | 'en' };
+const en = language === 'en';
+const t = (fr: string, english: string) => (en ? english : fr);
+const explorer = en ? englishExplorer : frExplorer;
+const date = en ? englishDate : formatDate;
+const percent = (value: number) =>
+  value.toLocaleString(en ? 'en-GB' : 'fr-FR') + t(' %', '%');
+const questions = en
+  ? [
+      'Which polls tested Attal without Philippe?',
+      'Does Philippe make the run-off?',
+      'Whose polling numbers are most sensitive to the candidate list?',
+    ]
+  : [
+      'Qui a testé Attal sans Philippe ?',
+      'Philippe arrive-t-il au second tour ?',
+      'Quels scores sont les plus sensibles ?',
+    ];
+const names = new Map(explorer.people.map(({ id, name }) => [id, name]));
+---
+
+<Base
+  {language}
+  title={t(
+    'Explorer les sondages du Radar',
+    'Explore French presidential polls',
+  )}
+  section={t('/radar/', '/en/radar/')}
+  description={t(
+    'Retrouvez les listes testées, les écarts entre hypothèses d’une même enquête et les rangs aux premier et second tours.',
+    'Explore candidate lists, compare scenarios within a survey and see who places in the top two in first-round polls.',
+  )}
+>
+  <div class="rx" id="radar-explorer" data-digest={digest(explorer)}>
+    <div class="rx-head">
+      <a href={t('/radar/', '/en/radar/')}>
+        ← {t('Le Radar', 'Polling Radar')}
+      </a>
+      <span>
+        {t('Au', 'As of')} {date(explorer.asOf)}
+      </span>
+    </div>
+    <h1>{t('Explorer les sondages', 'Explore the polls')}</h1>
+    <RadarSearch {language} />
+    <details class="rx-help" hidden>
+      <summary>{t('Exemples de questions', 'Sample questions')}</summary>
+      <div class="rx-examples">
+        {questions.map((q) => (
+          <a href={'#' + new URLSearchParams({ q })}>{q}</a>
+        ))}
+      </div>
+    </details>
+    <p role="alert" id="rx-alert" hidden></p>
+    <nav
+      class="rx-views"
+      aria-label={t('Vues des sondages', 'Poll views')}
+      hidden
+    >
+      {explorerViews.map(([id, fr, english]) => (
+        <a href={'#vue=' + id} data-view={id}>
+          {t(fr, english)}
+        </a>
+      ))}
+    </nav>
+    <p role="status" id="rx-status" class="rx-status"></p>
+    <div class="rx-space" hidden>
+      <details class="rx-panel" open>
+        <summary></summary>
+        <div id="rx-controls"></div>
+      </details>
+      <section
+        aria-label={t('Résultats de l’exploration', 'Poll results')}
+        id="rx-results"
+        tabindex="-1"
+      ></section>
+    </div>
+    <section id="rx-static">
+      <h2>{t('Dernières hypothèses publiées', 'Latest polling scenarios')}</h2>
+      <p>
+        {t(
+          'Les filtres interactifs utilisent JavaScript.',
+          'Interactive filters require JavaScript.',
+        )}{' '}
+        <a href={t('/radar/enquetes/', '/en/radar/surveys/')}>
+          {t(
+            'Toutes les comparaisons par enquête',
+            'All comparisons by survey',
+          )}
+        </a>{' '}
+        ·{' '}
+        <a href={t('/radar/editions/', '/en/radar/editions/')}>
+          {t('Éditions archivées', 'Archived editions')}
+        </a>
+      </p>
+      {explorer.rows.slice(0, 8).map((row) => (
+        <details>
+          <summary>
+            {row.institute} · {date(row.published)} · {row.title}
+          </summary>
+          <ul>
+            {row.results.map(
+              (s: {
+                id: string;
+                value: number | null;
+                below: number | null;
+              }) => (
+                <li>
+                  {names.get(s.id)} ·{' '}
+                  {s.value !== null
+                    ? percent(s.value)
+                    : s.below != null
+                      ? t('moins de ', 'below ') + percent(s.below)
+                      : t('score non publié', 'not reported')}
+                </li>
+              ),
+            )}
+          </ul>
+          <a href={row.source}>
+            {t('Tableau publié', 'Original results table')}
+          </a>
+        </details>
+      ))}
+    </section>
+    <footer class="rx-foot">
+      <a href={t('/radar/#methode', '/en/radar/#method')}>
+        {t('Méthode du Radar', 'Polling methodology')}
+      </a>{' '}
+      ·{' '}
+      <a href={t('/api/radar/explorer.json', '/en/radar/explorer/data.json')}>
+        {t('Données de l’explorateur (JSON)', 'Download polling data (JSON)')}
+      </a>{' '}
+      ·{' '}
+      <a href={t('/mcp/documentation/', '/en/mcp/documentation/')}>
+        {t('Accès pour les agents', 'MCP documentation')}
+      </a>
+    </footer>
+  </div>
+</Base>
+<script>
+  import '../scripts/radar-explorer.mjs';
+</script>

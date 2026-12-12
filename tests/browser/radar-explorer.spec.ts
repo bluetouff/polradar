@@ -144,5 +144,127 @@ test('les tableaux paginés restent accessibles sans JavaScript', async ({
   await expect(
     page.locator('#rx-static details').first().getByRole('link'),
   ).toBeVisible();
+  await page.goto('/en/radar/explorer/');
+  await page.locator('#rx-static summary').first().press('Enter');
+  await expect(
+    page
+      .locator('#rx-static details')
+      .first()
+      .getByRole('link', { name: 'Original results table' }),
+  ).toBeVisible();
   await page.close();
+});
+
+test('English Radar supports keyboard searches, survey links and all five views at narrow widths', async ({
+  page,
+}) => {
+  const requests: string[] = [];
+  page.on('request', (req) => requests.push(req.url()));
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.goto('/en/radar/');
+  const field = page.getByRole('searchbox', {
+    name: 'Ask a question about the polls',
+  });
+  await field.fill('Which polls tested Attal without Philippe?');
+  await field.press('Enter');
+  await expect(page).toHaveURL(
+    /\/en\/radar\/explorer\/#vue=scenarios&avec=attal&sans=philippe/,
+  );
+  expect(requests.filter((url) => url.includes('?q='))).toEqual([]);
+  const first = page.locator('.rx-item details').first();
+  await first.locator('summary').press('Enter');
+  await expect(
+    first.getByRole('link', { name: 'Poll details' }),
+  ).toHaveAttribute('href', /^\/en\/polls\/[^/]+\/#/);
+  await expect(first.locator('.rx-scores')).toContainText('Gabriel Attal');
+  await expect(first.locator('.rx-scores')).not.toContainText(
+    'Édouard Philippe',
+  );
+  await field.fill('Does Philippe make the run-off?');
+  await field.press('Enter');
+  await expect(page.locator('.rx-summary')).toContainText('inconclusive');
+  await page.locator('#rx-top').selectOption('incertain');
+  await expect(page.locator('.rx-rank').first()).toContainText('Inconclusive');
+  await page.locator('[data-view=sensibilite]').click();
+  const link = page.getByRole('link', {
+    name: /Édouard Philippe · − David Lisnard/,
+  });
+  await expect(link).toHaveText('+6.5');
+  await expect(link).toHaveAttribute(
+    'href',
+    /^\/en\/radar\/surveys\/.+\/#paire-/,
+  );
+  await page.locator('[data-view=date]').click();
+  await page.locator('#rx-date').fill('2026-12-07');
+  const slider = page.locator('#rx-slider');
+  await slider.press('ArrowRight');
+  await expect(slider).toHaveAttribute('aria-valuetext', '8 Dec 2026');
+  await expect(page.locator('.rx-frozen a')).toHaveAttribute(
+    'href',
+    /^\/en\/radar\/editions\//,
+  );
+  for (const view of [
+    'scenarios',
+    'sensibilite',
+    'classement',
+    'veille',
+    'date',
+  ]) {
+    await page.locator('[data-view=' + view + ']').click();
+    await expect(page.locator('[data-view=' + view + ']')).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(320);
+  }
+  await field.fill('How do I read a poll?');
+  await field.press('Enter');
+  await expect(page.locator('#rx-alert')).toContainText('couldn’t interpret');
+  await expect(field).toBeFocused();
+});
+test('Saved poll searches retain their read status across languages', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1200, height: 850 });
+  await page.goto(
+    '/en/radar/explorer/#vue=scenarios&tour=second&avec=philippe,lepen',
+  );
+  await page.getByRole('button', { name: 'Follow this matchup' }).click();
+  await expect(page.locator('.rx-watch')).toContainText(
+    '0 new or updated results',
+  );
+  await page.goto('/en/watchlist/');
+  await expect(page.locator('[data-radar-count]')).toHaveText('(1)');
+  await page.goto('/radar/explorer/#vue=veille');
+  await expect(page.locator('.rx-watch')).toContainText('0 résultat nouveau');
+  await page.goto('/en/radar/explorer/#vue=veille');
+  await page.getByRole('button', { name: 'Remove from watchlist' }).click();
+  await expect(page.locator('#rx-results')).toContainText(
+    'Your poll watchlist is empty',
+  );
+});
+test('English poll data keep the same results, cutoffs and tracked changes', async ({
+  request,
+}) => {
+  const fr = await (await request.get('/api/radar/explorer.json')).json();
+  const en = await (await request.get('/en/radar/explorer/data.json')).json();
+  expect(en.asOf).toBe(fr.asOf);
+  for (const key of ['rows', 'changes', 'archives', 'pairs', 'events']) {
+    expect(en[key]).toHaveLength(fr[key].length);
+    for (const [i, row] of en[key].entries()) {
+      const original = fr[key][i];
+      const expected = { ...original };
+      if ('title' in original) {
+        expect(row.title).toBeTruthy();
+        expected.title = row.title;
+      }
+      if ('url' in original) {
+        expect(row.url).toMatch(/^\/en\//);
+        expected.url = row.url;
+      }
+      expect(row).toEqual(expected);
+    }
+  }
 });
