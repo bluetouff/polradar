@@ -167,3 +167,27 @@ test('English source labels preserve the meaning of French policy terms', () => 
     /broadcasts.*constituent assembly/i,
   );
 });
+
+test('English source references use the same terminology in programme headings and individual records', () => {
+  const [, , sections, notes] = labels;
+  const details = data('english-policy-details');
+  const measures = data('measures');
+  for (const id of [
+    'lepen-limiter-aides-alternance-bac-plus-trois',
+    'lepen-ouvrir-voies-professionnelle-technologique-des-la-quatrieme',
+  ]) {
+    const measure = measures.find((row) => row.id === id);
+    assert.ok(measure, id);
+    const original = measure.sourceRefs[0].locator;
+    assert.ok(notes[original], original);
+    assert.equal(sections[original], notes[original], original);
+    assert.equal(details[id].locators[0], notes[original], id);
+  }
+  assert.match(sections['Entretien · Économie et dette'], /interview/i);
+  assert.match(
+    notes[
+      'Dernières demandes, passage sur le maintien du financement pour les actifs.'
+    ],
+    /workers and jobseekers/i,
+  );
+});
