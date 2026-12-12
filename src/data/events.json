@@ -700,7 +700,11 @@
     "category": "candidature",
     "dateKind": "evenement",
     "candidates": ["ruffin"],
-    "sources": ["ruffin-retrait-communique", "lcp-ruffin-retrait"]
+    "sources": [
+      "ruffin-retrait-communique",
+      "lcp-ruffin-retrait",
+      "ruffin-bfmtv-retrait-20261122-85s"
+    ]
   },
   {
     "id": "tondelier-proposition-coalition",
@@ -1354,7 +1358,11 @@
     "category": "programme",
     "dateKind": "evenement",
     "candidates": ["lisnard"],
-    "sources": ["nouvelle-energie-lisnard-cavous-26-novembre"]
+    "sources": [
+      "nouvelle-energie-lisnard-cavous-26-novembre",
+      "novelli-franceinfo-20261212-768s",
+      "novelli-franceinfo-20261212-955s"
+    ]
   },
   {
     "id": "cese-convention-finances-publiques",
@@ -2522,9 +2530,37 @@
       "franceinfo-mayotte-martinique-20261212",
       "europe1-mayotte-20261212",
       "melenchon-martinique-20261212",
-      "lfi-annonce-meeting-robert-20261208"
+      "lfi-annonce-meeting-robert-20261208",
+      "lepen-mayotte-premiere-20261212-733s",
+      "lepen-mayotte-presse-20261212-318s",
+      "lepen-mayotte-premiere-20261212-823s"
     ],
     "title": "Marine Le Pen à Mayotte et Jean-Luc Mélenchon en Martinique",
     "description": "Europe 1 présente les étapes prévues à Mayotte autour de la maternité de Mamoudzou et de la reconstruction. En Martinique, Jean-Luc Mélenchon évoque la vie chère et le chlordécone avant son meeting annoncé au Robert."
+  },
+  {
+    "id": "lepen-mayotte-eau-budget-20261212",
+    "date": "2026-12-12",
+    "kind": "past",
+    "category": "programme",
+    "dateKind": "publication",
+    "candidates": ["lepen"],
+    "sources": [
+      "lepen-mayotte-premiere-20261212",
+      "lepen-mayotte-presse-20261212"
+    ],
+    "title": "Marine Le Pen propose un plan pour les canalisations de Mayotte",
+    "description": "Sur Mayotte la 1ère, Marine Le Pen demande à l’État de distribuer de l’eau en bouteille et de préparer la réparation du réseau. Devant la presse, elle chiffre à 40 milliards d’euros le budget annuel qu’elle vise pour l’ensemble des outre-mer au bout de cinq ans."
+  },
+  {
+    "id": "lisnard-novelli-missions-etat-20261212",
+    "date": "2026-12-12",
+    "kind": "past",
+    "category": "programme",
+    "dateKind": "publication",
+    "candidates": ["lisnard"],
+    "sources": ["novelli-franceinfo-20261212-768s"],
+    "title": "Hervé Novelli détaille la méthode de David Lisnard pour réorganiser les services de l’État",
+    "description": "Sur franceinfo, Hervé Novelli, qui coordonne le projet présidentiel de David Lisnard, explique que le nombre de postes supprimés dépendrait des missions conservées par l’État. Il évoque des délégations de service public, des externalisations et des privatisations."
   }
 ]

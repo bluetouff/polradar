@@ -6111,5 +6111,171 @@
         "condition": "Below this threshold by 2032."
       }
     }
+  },
+  "lepen-mayotte-deuxieme-prison": {
+    "from": "c09b0d4db184a404dfa33f1f9b18a88382555e32276b3a6fa493a9e5b144809b",
+    "edition": "Marine Le Pen on Le 19 h, Mayotte la 1ère’s evening news, 12 December 2026",
+    "locators": ["2:10 to 2:32 · A second prison in Mayotte"]
+  },
+  "lepen-mayotte-entretien-canalisations": {
+    "from": "935484bceeebd214b4eedde518e21913853be46f041585b8a545b5e6c6aa3aa4",
+    "edition": "Marine Le Pen on Le 19 h, Mayotte la 1ère’s evening news, 12 December 2026",
+    "locators": [
+      "12:13 to 12:28 · Maintaining and repairing water pipes in Mayotte"
+    ]
+  },
+  "lepen-mayotte-dessalement-usine-supplementaire": {
+    "from": "f30e610c31303b10e290f8d38b226f0a649a2fb65f5585a7bb191b0c0fdf386d",
+    "edition": "Marine Le Pen on Le 19 h, Mayotte la 1ère’s evening news, 12 December 2026",
+    "locators": ["12:26 to 13:01 · Plans for desalination plants in Mayotte"]
+  },
+  "lepen-mayotte-distribution-eau-bouteilles": {
+    "from": "baacd37c47305a6f3158e65eaa50a6a97c7fc2dd431f93b32783f6935f7054e4",
+    "edition": "Marine Le Pen on Le 19 h, Mayotte la 1ère’s evening news, 12 December 2026",
+    "locators": [
+      "13:02 to 13:40 · Emergency water supplies and the role of the French government"
+    ],
+    "timing": "Immediately, while water is in short supply."
+  },
+  "lepen-mayotte-traitement-dechets": {
+    "from": "05d4b7e33593d9b788627049ab38a0ed4231861906094c162a35e56bc3cade08",
+    "edition": "Marine Le Pen on Le 19 h, Mayotte la 1ère’s evening news, 12 December 2026",
+    "locators": ["26:58 to 27:26 · A proposed waste treatment plant in Mayotte"]
+  },
+  "lepen-comores-readmission-visas-aides-transferts": {
+    "from": "830195ee8846deb701c6ccb0425dd5d0b4c81979bf904642566e7f8aab7ed2b0",
+    "edition": "Marine Le Pen on Le 19 h, Mayotte la 1ère’s evening news, 12 December 2026",
+    "locators": [
+      "19:16 to 19:56 · Measures if Comoros refuses to take back its nationals"
+    ]
+  },
+  "lepen-outremer-budget-annuel-cinq-ans": {
+    "from": "99af1e94d8c8b9005c0ee053ee6f5f872057474d7d9b0e2d294ded8d480317f4",
+    "edition": "Marine Le Pen in Mayotte · Two recordings published on 12 December 2026",
+    "locators": [
+      "5:18 to 5:55 · Annual funding and a multi-year spending law for the overseas territories",
+      "13:43 to 14:25 · Funding for the overseas territories after five years"
+    ],
+    "timing": "By the end of the five-year term.",
+    "amounts": [
+      {
+        "label": "Target annual budget for all overseas territories",
+        "unit": "euros",
+        "condition": "Total funding for the final year of the five-year term."
+      }
+    ]
+  },
+  "lisnard-squat-preuve-droit-occupation": {
+    "from": "5279457aad37362591569dfd921330bc1c89a655e954d15ed6155685083ce8ca",
+    "edition": "David Lisnard on Igloo On Air, 23 October 2026",
+    "locators": ["5:00 to 5:20 · Burden of proof in suspected squatting cases"]
+  },
+  "lisnard-vente-logements-sociaux-locataires-sru": {
+    "from": "9490414fecf4d0962fc3354303827158fb5c5fb54931ca93e0b6c36578f7eb98",
+    "edition": "David Lisnard on Igloo On Air, 23 October 2026",
+    "locators": [
+      "5:30 to 5:48 · Tenant purchases and the local social housing ratio"
+    ],
+    "beneficiaries": "Social housing tenants who want to buy their homes."
+  },
+  "philippot-supprimer-dpe": {
+    "from": "c0ff64c7a1c987d0d22168d2bf7de2fb9856972375c1d2005bda4042cb796b8c",
+    "edition": "Florian Philippot on Igloo On Air · Interview published on 8 December 2026",
+    "locators": [
+      "1:40 to 2:09 · Energy performance certificates and the goal of no net land take",
+      "17:31 to 17:55 · How energy efficiency rules affect the rental market"
+    ]
+  },
+  "philippot-abandonner-zan": {
+    "from": "28f1ccd756b623405ff46d71931ed5346fd2515f2eb88c65c7117d3bc22eee9b",
+    "edition": "Florian Philippot on Igloo On Air · Interview published on 8 December 2026",
+    "locators": [
+      "1:40 to 2:09 · Energy performance certificates and the goal of no net land take"
+    ]
+  },
+  "philippot-casernes-logements-etudiants": {
+    "from": "e48b7acf591528c59acc3cb72b7383e456502841432e35e308de6857b0255f97",
+    "edition": "Florian Philippot on Igloo On Air · Interview published on 8 December 2026",
+    "locators": [
+      "2:08 to 2:27 · Converting empty barracks into student housing"
+    ],
+    "beneficiaries": "Students looking for accommodation."
+  },
+  "philippot-supprimer-intercommunalites": {
+    "from": "b56693a0b4367671f2cbb6171d6766b59d229c0682f0f2bf745faee8f688abb2",
+    "edition": "Florian Philippot on Igloo On Air · Interview published on 8 December 2026",
+    "locators": [
+      "6:29 to 7:01 · Abolishing intermunicipal authorities",
+      "8:35 to 9:05 · How departments could help municipalities coordinate"
+    ]
+  },
+  "philippot-permis-construire-communes": {
+    "from": "7ceb5b450f080d435e366156f16eb94778c2f992695eac191b16a8d1f85c01a8",
+    "edition": "Florian Philippot on Igloo On Air · Interview published on 8 December 2026",
+    "locators": ["7:23 to 8:09 · Building permits and local land use"]
+  },
+  "philippot-supprimer-ceser": {
+    "from": "a4924673f075be43a0e52a124e001bb5d64161301341f8778d558c1f40504238",
+    "edition": "Florian Philippot on Igloo On Air · Interview published on 8 December 2026",
+    "locators": [
+      "9:17 to 9:38 · The future of regional economic, social and environmental councils"
+    ]
+  },
+  "philippot-renovation-aides-besoins-locaux": {
+    "from": "b3820624bdd5dc62a1b28cba72ed8a9808c3464fcaaa4ec73766a1bff9f5f197",
+    "edition": "Florian Philippot on Igloo On Air · Interview published on 8 December 2026",
+    "locators": ["17:54 to 18:30 · Tailoring renovation grants to local needs"]
+  },
+  "philippot-logement-social-besoins-locaux": {
+    "from": "f74584bce3958bbcff6d8ac62a5f9406dac15ced0033bfab6349b8ee13cea3cb",
+    "edition": "Florian Philippot on Igloo On Air · Interview published on 8 December 2026",
+    "locators": [
+      "18:57 to 19:46 · Local building needs and social housing quotas"
+    ]
+  },
+  "philippot-referent-jeunes-sortie-ase": {
+    "from": "7be56a0f8590e93d08903450d4a9ce2bc07c5e054df127b4fa7fb81611b5f879",
+    "edition": "Florian Philippot on Igloo On Air · Interview published on 8 December 2026",
+    "locators": [
+      "20:02 to 20:41 · Help with housing, training and work for young people leaving care"
+    ],
+    "beneficiaries": "Young people leaving care."
+  },
+  "tondelier-renovations-thermiques-successions": {
+    "from": "4f0b6332504841fefe3ffa1148b57443b911e3a49e1f26019b6bf2b682fd5fe5",
+    "edition": "Marine Tondelier takes questions on housing on BFMTV, 19 November 2026",
+    "locators": [
+      "6:40 to 6:58 · Annual target for home energy upgrades",
+      "7:24 to 8:09 · Inheritance tax and funding for home energy upgrades"
+    ],
+    "financing": "A share of the extra revenue Tondelier expects from changes to inheritance tax.",
+    "metrics": {
+      "renovations": {
+        "label": "Annual target for energy upgrades",
+        "unit": "homes per year"
+      }
+    }
+  },
+  "tondelier-zan-adaptation-territoires": {
+    "from": "35a2381c1cc2e55a5371903c6e192359a4139c6dd9c8fb60b63ba872117d9135",
+    "edition": "Marine Tondelier takes questions on housing on BFMTV, 19 November 2026",
+    "locators": [
+      "13:47 to 15:12 · The national land use target and local exemptions"
+    ]
+  },
+  "tondelier-accompagner-petites-entreprises-smic": {
+    "from": "e22011f83bbaf48a30ccf6baccd07f5202af1818a7bd329c5c1470651fa458f0",
+    "edition": "Marine Tondelier takes questions on housing on BFMTV, 19 November 2026",
+    "locators": [
+      "16:57 to 18:10 · Support for small businesses as the minimum wage rises"
+    ],
+    "beneficiaries": "Small and medium-sized firms that would struggle to afford the wage increase."
+  },
+  "philippe-foncieres-publiques-sol-bati": {
+    "from": "3a3ee32dd9a10b3286cfac456b4d72b57c4cca120cb633dbf84166af48710583",
+    "edition": "Édouard Philippe takes questions on housing on BFMTV, 19 November 2026",
+    "locators": [
+      "9:49 to 10:45 · Public ownership of land and the right to build on it"
+    ]
   }
 }

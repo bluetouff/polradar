@@ -55016,5 +55016,203 @@
         "review": "a-completer"
       }
     ]
+  },
+  {
+    "sourceId": "lepen-mayotte-premiere-20261212",
+    "perimeter": "Sélection de passages du 19 h de Mayotte la 1ère sur les projets de Marine Le Pen pour Mayotte et les outre-mer",
+    "unit": "passage",
+    "checked": "2026-12-12",
+    "units": [
+      {
+        "id": "lepen-mayotte-premiere-20261212-130s",
+        "title": "2:10 à 2:32 · Construction d’une deuxième prison à Mayotte",
+        "sourceId": "lepen-mayotte-premiere-20261212-130s",
+        "measureIds": ["lepen-mayotte-deuxieme-prison"]
+      },
+      {
+        "id": "lepen-mayotte-premiere-20261212-733s",
+        "title": "12:13 à 12:28 · Entretien et réparation des canalisations à Mayotte",
+        "sourceId": "lepen-mayotte-premiere-20261212-733s",
+        "measureIds": ["lepen-mayotte-entretien-canalisations"]
+      },
+      {
+        "id": "lepen-mayotte-premiere-20261212-746s",
+        "title": "12:26 à 13:01 · Calendrier des usines de dessalement à Mayotte",
+        "sourceId": "lepen-mayotte-premiere-20261212-746s",
+        "measureIds": ["lepen-mayotte-dessalement-usine-supplementaire"]
+      },
+      {
+        "id": "lepen-mayotte-premiere-20261212-782s",
+        "title": "13:02 à 13:40 · Distribution d’eau en urgence et responsabilité de l’État",
+        "sourceId": "lepen-mayotte-premiere-20261212-782s",
+        "measureIds": ["lepen-mayotte-distribution-eau-bouteilles"]
+      },
+      {
+        "id": "lepen-mayotte-premiere-20261212-1618s",
+        "title": "26:58 à 27:26 · Projet d’usine de traitement des déchets à Mayotte",
+        "sourceId": "lepen-mayotte-premiere-20261212-1618s",
+        "measureIds": ["lepen-mayotte-traitement-dechets"]
+      },
+      {
+        "id": "lepen-mayotte-premiere-20261212-1156s",
+        "title": "19:16 à 19:56 · Réponse en cas de refus de réadmission par les Comores",
+        "sourceId": "lepen-mayotte-premiere-20261212-1156s",
+        "measureIds": ["lepen-comores-readmission-visas-aides-transferts"]
+      },
+      {
+        "id": "lepen-mayotte-premiere-20261212-823s",
+        "title": "13:43 à 14:25 · Budget des outre-mer au bout de cinq ans",
+        "sourceId": "lepen-mayotte-premiere-20261212-823s",
+        "measureIds": ["lepen-outremer-budget-annuel-cinq-ans"]
+      }
+    ]
+  },
+  {
+    "sourceId": "lepen-mayotte-presse-20261212",
+    "perimeter": "Réponse de Marine Le Pen sur le budget et la loi de programmation pour les outre-mer",
+    "unit": "passage",
+    "checked": "2026-12-12",
+    "units": [
+      {
+        "id": "lepen-mayotte-presse-20261212-318s",
+        "title": "5:18 à 5:55 · Budget annuel et loi de programmation pour les outre-mer",
+        "sourceId": "lepen-mayotte-presse-20261212-318s",
+        "measureIds": ["lepen-outremer-budget-annuel-cinq-ans"]
+      }
+    ]
+  },
+  {
+    "sourceId": "lisnard-igloo-logement-20261023",
+    "perimeter": "Deux passages de l’entretien de David Lisnard sur les squats et la vente de logements sociaux",
+    "unit": "passage",
+    "checked": "2026-12-12",
+    "units": [
+      {
+        "id": "lisnard-igloo-logement-20261023-300s",
+        "title": "5:00 à 5:20 · Charge de la preuve en cas de squat présumé",
+        "sourceId": "lisnard-igloo-logement-20261023-300s",
+        "measureIds": ["lisnard-squat-preuve-droit-occupation"]
+      },
+      {
+        "id": "lisnard-igloo-logement-20261023-330s",
+        "title": "5:30 à 5:48 · Achat du logement social par son locataire et calcul du taux communal",
+        "sourceId": "lisnard-igloo-logement-20261023-330s",
+        "measureIds": ["lisnard-vente-logements-sociaux-locataires-sru"]
+      }
+    ]
+  },
+  {
+    "sourceId": "philippot-igloo-logement-20261208",
+    "perimeter": "Passages de l’entretien de Florian Philippot sur le logement, les compétences locales et la sortie de l’aide sociale à l’enfance",
+    "unit": "passage",
+    "checked": "2026-12-12",
+    "units": [
+      {
+        "id": "philippot-igloo-logement-20261208-100s",
+        "title": "1:40 à 2:09 · Diagnostic de performance énergétique et objectif de zéro artificialisation nette",
+        "sourceId": "philippot-igloo-logement-20261208-100s",
+        "measureIds": ["philippot-supprimer-dpe", "philippot-abandonner-zan"]
+      },
+      {
+        "id": "philippot-igloo-logement-20261208-1051s",
+        "title": "17:31 à 17:55 · Effet des règles de performance énergétique sur la location",
+        "sourceId": "philippot-igloo-logement-20261208-1051s",
+        "measureIds": ["philippot-supprimer-dpe"]
+      },
+      {
+        "id": "philippot-igloo-logement-20261208-128s",
+        "title": "2:08 à 2:27 · Réemploi des casernes vacantes pour loger les étudiants",
+        "sourceId": "philippot-igloo-logement-20261208-128s",
+        "measureIds": ["philippot-casernes-logements-etudiants"]
+      },
+      {
+        "id": "philippot-igloo-logement-20261208-389s",
+        "title": "6:29 à 7:01 · Suppression des intercommunalités",
+        "sourceId": "philippot-igloo-logement-20261208-389s",
+        "measureIds": ["philippot-supprimer-intercommunalites"]
+      },
+      {
+        "id": "philippot-igloo-logement-20261208-515s",
+        "title": "8:35 à 9:05 · Coordination des communes par les départements",
+        "sourceId": "philippot-igloo-logement-20261208-515s",
+        "measureIds": ["philippot-supprimer-intercommunalites"]
+      },
+      {
+        "id": "philippot-igloo-logement-20261208-443s",
+        "title": "7:23 à 8:09 · Permis de construire et répartition des activités dans la commune",
+        "sourceId": "philippot-igloo-logement-20261208-443s",
+        "measureIds": ["philippot-permis-construire-communes"]
+      },
+      {
+        "id": "philippot-igloo-logement-20261208-557s",
+        "title": "9:17 à 9:38 · Avenir des conseils économiques, sociaux et environnementaux régionaux",
+        "sourceId": "philippot-igloo-logement-20261208-557s",
+        "measureIds": ["philippot-supprimer-ceser"]
+      },
+      {
+        "id": "philippot-igloo-logement-20261208-1074s",
+        "title": "17:54 à 18:30 · Ciblage des aides à la rénovation selon les besoins locaux",
+        "sourceId": "philippot-igloo-logement-20261208-1074s",
+        "measureIds": ["philippot-renovation-aides-besoins-locaux"]
+      },
+      {
+        "id": "philippot-igloo-logement-20261208-1137s",
+        "title": "18:57 à 19:46 · Besoins de construction et quotas de logements sociaux",
+        "sourceId": "philippot-igloo-logement-20261208-1137s",
+        "measureIds": ["philippot-logement-social-besoins-locaux"]
+      },
+      {
+        "id": "philippot-igloo-logement-20261208-1202s",
+        "title": "20:02 à 20:41 · Aide au logement, à la formation et à l’emploi à la sortie de l’ASE",
+        "sourceId": "philippot-igloo-logement-20261208-1202s",
+        "measureIds": ["philippot-referent-jeunes-sortie-ase"]
+      }
+    ]
+  },
+  {
+    "sourceId": "tondelier-bfmtv-logement-20261119",
+    "perimeter": "Interventions de Marine Tondelier sur la rénovation, l’artificialisation des sols et les aides aux petites entreprises",
+    "unit": "passage",
+    "checked": "2026-12-12",
+    "units": [
+      {
+        "id": "tondelier-bfmtv-logement-20261119-400s",
+        "title": "6:40 à 6:58 · Objectif annuel de rénovation thermique des logements",
+        "sourceId": "tondelier-bfmtv-logement-20261119-400s",
+        "measureIds": ["tondelier-renovations-thermiques-successions"]
+      },
+      {
+        "id": "tondelier-bfmtv-logement-20261119-444s",
+        "title": "7:24 à 8:09 · Droits de succession et financement de la rénovation des logements",
+        "sourceId": "tondelier-bfmtv-logement-20261119-444s",
+        "measureIds": ["tondelier-renovations-thermiques-successions"]
+      },
+      {
+        "id": "tondelier-bfmtv-logement-20261119-827s",
+        "title": "13:47 à 15:12 · Objectif de zéro artificialisation nette et dérogations communales",
+        "sourceId": "tondelier-bfmtv-logement-20261119-827s",
+        "measureIds": ["tondelier-zan-adaptation-territoires"]
+      },
+      {
+        "id": "tondelier-bfmtv-logement-20261119-1017s",
+        "title": "16:57 à 18:10 · Accompagnement des petites entreprises lors de la hausse du SMIC",
+        "sourceId": "tondelier-bfmtv-logement-20261119-1017s",
+        "measureIds": ["tondelier-accompagner-petites-entreprises-smic"]
+      }
+    ]
+  },
+  {
+    "sourceId": "philippe-bfmtv-logement-20261119",
+    "perimeter": "Passage du grand oral d’Édouard Philippe sur le rôle des foncières publiques",
+    "unit": "passage",
+    "checked": "2026-12-12",
+    "units": [
+      {
+        "id": "philippe-bfmtv-logement-20261119-589s",
+        "title": "9:49 à 10:45 · Portage du terrain par une foncière publique et droits à construire",
+        "sourceId": "philippe-bfmtv-logement-20261119-589s",
+        "measureIds": ["philippe-foncieres-publiques-sol-bati"]
+      }
+    ]
   }
 ]

@@ -287248,5 +287248,552 @@
     "scope": "campagne",
     "edition": "Natacha Polony · 15 mesures pour changer la France",
     "checked": "2026-12-12"
+  },
+  {
+    "id": "lepen-mayotte-deuxieme-prison",
+    "parentId": "lepen-programme-2027-securite",
+    "candidate": "lepen",
+    "theme": "securite",
+    "revision": 1,
+    "title": "Accélérer la construction d’une deuxième prison à Mayotte",
+    "description": "Interrogée sur la deuxième prison attendue à Mayotte, Marine Le Pen demande que sa construction avance rapidement. Elle ne donne ni date d’ouverture ni nombre de places.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "lepen-mayotte-premiere-20261212-130s",
+        "locator": "2:10 à 2:32 · Construction d’une deuxième prison à Mayotte"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Marine Le Pen · 19 h de Mayotte la 1ère du 12 décembre 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "lepen-mayotte-entretien-canalisations",
+    "parentId": "lepen-climat-2027",
+    "candidate": "lepen",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Confier à l’État un plan d’entretien et de réparation des canalisations à Mayotte",
+    "description": "Marine Le Pen demande à l’État d’organiser l’entretien du réseau d’eau de Mayotte et la réparation des conduites. Elle ne chiffre pas les travaux dans cet entretien.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "lepen-mayotte-premiere-20261212-733s",
+        "locator": "12:13 à 12:28 · Entretien et réparation des canalisations à Mayotte"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Marine Le Pen · 19 h de Mayotte la 1ère du 12 décembre 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "lepen-mayotte-dessalement-usine-supplementaire",
+    "parentId": "lepen-climat-2027",
+    "candidate": "lepen",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Accélérer le projet de dessalement à Mayotte et préparer une usine supplémentaire",
+    "description": "Marine Le Pen craint que l’usine de dessalement prévue ne suffise pas à couvrir les besoins de l’île. Elle propose de préparer dès maintenant une usine supplémentaire, avant même la mise en service de celle qui est déjà prévue.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "lepen-mayotte-premiere-20261212-746s",
+        "locator": "12:26 à 13:01 · Calendrier des usines de dessalement à Mayotte"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Marine Le Pen · 19 h de Mayotte la 1ère du 12 décembre 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "lepen-mayotte-distribution-eau-bouteilles",
+    "parentId": "lepen-climat-2027",
+    "candidate": "lepen",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Faire distribuer de l’eau en bouteille par l’État à Mayotte",
+    "description": "Pour répondre aux pénuries à Mayotte, Marine Le Pen demande à l’État de prendre en charge la distribution d’eau en bouteille. Elle envisage aussi de lui confier durablement la gestion de l’eau, mais laisse cette question ouverte.",
+    "beneficiaries": null,
+    "timing": "Dans l’immédiat, face à la pénurie.",
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "lepen-mayotte-premiere-20261212-782s",
+        "locator": "13:02 à 13:40 · Distribution d’eau en urgence et responsabilité de l’État",
+        "fields": ["timing"]
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Marine Le Pen · 19 h de Mayotte la 1ère du 12 décembre 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "lepen-mayotte-traitement-dechets",
+    "parentId": "lepen-climat-2027",
+    "candidate": "lepen",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Construire une usine de traitement des déchets à Mayotte",
+    "description": "Marine Le Pen souhaite que la décision de construire une usine de traitement des déchets à Mayotte soit prise rapidement si elle est élue en 2027. Elle ne précise ni la technique retenue ni la capacité de l’installation.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "lepen-mayotte-premiere-20261212-1618s",
+        "locator": "26:58 à 27:26 · Projet d’usine de traitement des déchets à Mayotte"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Marine Le Pen · 19 h de Mayotte la 1ère du 12 décembre 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "lepen-comores-readmission-visas-aides-transferts",
+    "parentId": "lepen-campagne-2027-immigration",
+    "candidate": "lepen",
+    "theme": "immigration",
+    "revision": 1,
+    "title": "Conditionner les visas des dirigeants comoriens, les aides et les transferts privés à la réadmission des ressortissants",
+    "description": "Si les Comores refusent de reprendre leurs ressortissants, Marine Le Pen envisage de ne plus délivrer de visas aux dirigeants comoriens, de couper les aides et de bloquer les transferts privés d’argent vers le pays. Elle dit espérer éviter ces mesures.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "lepen-mayotte-premiere-20261212-1156s",
+        "locator": "19:16 à 19:56 · Réponse en cas de refus de réadmission par les Comores"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Marine Le Pen · 19 h de Mayotte la 1ère du 12 décembre 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "lepen-outremer-budget-annuel-cinq-ans",
+    "parentId": "lepen-programme-2027-fiscalite",
+    "candidate": "lepen",
+    "theme": "fiscalite",
+    "revision": 1,
+    "title": "Porter le budget annuel des outre-mer à 40 milliards d’euros au bout de cinq ans",
+    "description": "Marine Le Pen vise 40 milliards d’euros par an pour l’ensemble des outre-mer à la fin du quinquennat. Elle demande une loi de programmation. Pour le budget de départ, elle cite 20 milliards d’euros devant la presse et 22 milliards sur Mayotte la 1ère, sans expliquer la différence.",
+    "beneficiaries": null,
+    "timing": "À la fin du quinquennat.",
+    "financing": null,
+    "metrics": [],
+    "amounts": [
+      {
+        "label": "Budget annuel visé pour l’ensemble des outre-mer",
+        "value": 40000000000,
+        "unit": "euros",
+        "period": "an",
+        "basis": "non-applicable",
+        "condition": "Montant total pour la dernière année du quinquennat.",
+        "sourceId": "lepen-mayotte-presse-20261212-318s"
+      }
+    ],
+    "sourceRefs": [
+      {
+        "sourceId": "lepen-mayotte-presse-20261212-318s",
+        "locator": "5:18 à 5:55 · Budget annuel et loi de programmation pour les outre-mer",
+        "fields": ["timing"]
+      },
+      {
+        "sourceId": "lepen-mayotte-premiere-20261212-823s",
+        "locator": "13:43 à 14:25 · Budget des outre-mer au bout de cinq ans"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Marine Le Pen · Deux interventions à Mayotte publiées le 12 décembre 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "lisnard-squat-preuve-droit-occupation",
+    "parentId": "lisnard-propositions-2027-logement",
+    "candidate": "lisnard",
+    "theme": "logement",
+    "revision": 1,
+    "title": "Demander à l’occupant de justifier son droit à rester dans un logement en cas de squat présumé",
+    "description": "En cas de litige sur un squat, David Lisnard veut que l’occupant justifie son droit d’occuper le logement. Le propriétaire n’aurait plus à démontrer que l’occupation est illégale. Il ne détaille pas la procédure.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "lisnard-igloo-logement-20261023-300s",
+        "locator": "5:00 à 5:20 · Charge de la preuve en cas de squat présumé"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "David Lisnard · Entretien du 23 octobre 2026 sur Igloo On Air",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "lisnard-vente-logements-sociaux-locataires-sru",
+    "parentId": "lisnard-propositions-2027-logement",
+    "candidate": "lisnard",
+    "theme": "logement",
+    "revision": 1,
+    "title": "Permettre aux locataires d’acheter leur HLM sans faire baisser le taux de logements sociaux de la commune",
+    "description": "David Lisnard veut faciliter la vente de logements sociaux à leurs locataires. Il propose que la vente préserve le taux de logements sociaux retenu pour la commune au titre de la loi SRU. Il ne précise pas combien de temps le logement vendu compterait dans ce calcul.",
+    "beneficiaries": "Locataires qui souhaitent acheter leur logement social.",
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "lisnard-igloo-logement-20261023-330s",
+        "locator": "5:30 à 5:48 · Achat du logement social par son locataire et calcul du taux communal",
+        "fields": ["beneficiaries"]
+      }
+    ],
+    "scope": "campagne",
+    "edition": "David Lisnard · Entretien du 23 octobre 2026 sur Igloo On Air",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "philippot-supprimer-dpe",
+    "parentId": "philippot-logement-2027",
+    "candidate": "philippot",
+    "theme": "logement",
+    "revision": 1,
+    "title": "Supprimer le diagnostic de performance énergétique des logements",
+    "description": "Florian Philippot souhaite supprimer le diagnostic de performance énergétique (DPE). Il estime que les contraintes sur la location des logements classés F ou G poussent des propriétaires à retirer leur bien du marché.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "philippot-igloo-logement-20261208-100s",
+        "locator": "1:40 à 2:09 · Diagnostic de performance énergétique et objectif de zéro artificialisation nette"
+      },
+      {
+        "sourceId": "philippot-igloo-logement-20261208-1051s",
+        "locator": "17:31 à 17:55 · Effet des règles de performance énergétique sur la location"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Florian Philippot · Igloo On Air, entretien publié le 8 décembre 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "philippot-abandonner-zan",
+    "parentId": "philippot-logement-2027",
+    "candidate": "philippot",
+    "theme": "logement",
+    "revision": 1,
+    "title": "Abandonner l’objectif de zéro artificialisation nette",
+    "description": "Florian Philippot propose de renoncer à l’objectif de zéro artificialisation nette (ZAN) pour permettre davantage de constructions. Il cite les besoins en logements sociaux et intermédiaires.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "philippot-igloo-logement-20261208-100s",
+        "locator": "1:40 à 2:09 · Diagnostic de performance énergétique et objectif de zéro artificialisation nette"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Florian Philippot · Igloo On Air, entretien publié le 8 décembre 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "philippot-casernes-logements-etudiants",
+    "parentId": "philippot-logement-2027",
+    "candidate": "philippot",
+    "theme": "logement",
+    "revision": 1,
+    "title": "Transformer des casernes désaffectées en logements étudiants",
+    "description": "Dans son plan pour le logement étudiant, Florian Philippot propose de reconvertir des casernes et d’autres bâtiments inoccupés. Il ne précise ni le nombre de logements ni les sites concernés.",
+    "beneficiaries": "Étudiants à la recherche d’un logement.",
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "philippot-igloo-logement-20261208-128s",
+        "locator": "2:08 à 2:27 · Réemploi des casernes vacantes pour loger les étudiants",
+        "fields": ["beneficiaries"]
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Florian Philippot · Igloo On Air, entretien publié le 8 décembre 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "philippot-supprimer-intercommunalites",
+    "parentId": "philippot-institutions-presidentielle",
+    "candidate": "philippot",
+    "theme": "institutions",
+    "revision": 1,
+    "title": "Supprimer les intercommunalités et confier la coordination aux départements",
+    "description": "Florian Philippot propose de supprimer les intercommunalités. Les départements aideraient les communes à coordonner leurs projets. Les maires pourraient aussi s’entendre directement entre eux.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "philippot-igloo-logement-20261208-389s",
+        "locator": "6:29 à 7:01 · Suppression des intercommunalités"
+      },
+      {
+        "sourceId": "philippot-igloo-logement-20261208-515s",
+        "locator": "8:35 à 9:05 · Coordination des communes par les départements"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Florian Philippot · Igloo On Air, entretien publié le 8 décembre 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "philippot-permis-construire-communes",
+    "parentId": "philippot-logement-2027",
+    "candidate": "philippot",
+    "theme": "logement",
+    "revision": 1,
+    "title": "Redonner aux communes la main sur les permis de construire et l’usage des terrains",
+    "description": "Florian Philippot veut que la commune décide où implanter des logements, des commerces et des activités industrielles. Il souhaite renforcer le rôle des maires dans la délivrance des permis de construire.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "philippot-igloo-logement-20261208-443s",
+        "locator": "7:23 à 8:09 · Permis de construire et répartition des activités dans la commune"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Florian Philippot · Igloo On Air, entretien publié le 8 décembre 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "philippot-supprimer-ceser",
+    "parentId": "philippot-institutions-presidentielle",
+    "candidate": "philippot",
+    "theme": "institutions",
+    "revision": 1,
+    "title": "Supprimer les conseils économiques, sociaux et environnementaux régionaux",
+    "description": "Florian Philippot propose de supprimer les CESER, les instances qui conseillent les élus régionaux. Il juge leurs rapports peu utiles et dit vouloir simplifier l’organisation régionale.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "philippot-igloo-logement-20261208-557s",
+        "locator": "9:17 à 9:38 · Avenir des conseils économiques, sociaux et environnementaux régionaux"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Florian Philippot · Igloo On Air, entretien publié le 8 décembre 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "philippot-renovation-aides-besoins-locaux",
+    "parentId": "philippot-logement-2027",
+    "candidate": "philippot",
+    "theme": "logement",
+    "revision": 1,
+    "title": "Adapter les aides à la rénovation aux besoins locaux",
+    "description": "Florian Philippot souhaite adapter les aides à la rénovation au contexte local. Il cite les travaux qui protègent les habitants du froid en hiver et des fortes chaleurs en été.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "philippot-igloo-logement-20261208-1074s",
+        "locator": "17:54 à 18:30 · Ciblage des aides à la rénovation selon les besoins locaux"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Florian Philippot · Igloo On Air, entretien publié le 8 décembre 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "philippot-logement-social-besoins-locaux",
+    "parentId": "philippot-logement-2027",
+    "candidate": "philippot",
+    "theme": "logement",
+    "revision": 1,
+    "title": "Définir les besoins en logements sociaux avec les maires, les offices HLM et les préfets",
+    "description": "Florian Philippot souhaite construire davantage de logements sociaux et intermédiaires. Il propose que les maires, les organismes HLM et les préfets évaluent ensemble les besoins de chaque ville pour éviter un quota uniforme.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "philippot-igloo-logement-20261208-1137s",
+        "locator": "18:57 à 19:46 · Besoins de construction et quotas de logements sociaux"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Florian Philippot · Igloo On Air, entretien publié le 8 décembre 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "philippot-referent-jeunes-sortie-ase",
+    "parentId": "philippot-accompagnement-sortie-ase",
+    "candidate": "philippot",
+    "theme": "social",
+    "revision": 1,
+    "title": "Désigner un référent pour les jeunes qui quittent l’aide sociale à l’enfance",
+    "description": "Florian Philippot propose qu’un référent aide les jeunes qui sortent de l’aide sociale à l’enfance (ASE) à se loger, à rédiger un CV et à trouver un emploi ou une formation. Une même personne pourrait accompagner plusieurs jeunes.",
+    "beneficiaries": "Jeunes qui quittent l’aide sociale à l’enfance.",
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "philippot-igloo-logement-20261208-1202s",
+        "locator": "20:02 à 20:41 · Aide au logement, à la formation et à l’emploi à la sortie de l’ASE",
+        "fields": ["beneficiaries"]
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Florian Philippot · Igloo On Air, entretien publié le 8 décembre 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "tondelier-renovations-thermiques-successions",
+    "parentId": "tondelier-logement",
+    "candidate": "tondelier",
+    "theme": "logement",
+    "revision": 1,
+    "title": "Financer 500 000 rénovations thermiques par an en taxant davantage les grandes successions",
+    "description": "Marine Tondelier vise 500 000 rénovations thermiques par an. Elle propose d’augmenter les droits sur les héritages de plus de 4 millions d’euros, avec une hausse plus forte au-delà de 13 millions, et de supprimer certaines niches fiscales. Elle estime les recettes à 15 milliards d’euros par an et en réserverait une large part à la rénovation, sans en préciser le montant.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": "Une part des recettes supplémentaires que Marine Tondelier attend de la réforme des droits de succession.",
+    "metrics": [
+      {
+        "key": "renovations",
+        "label": "Objectif annuel de rénovation thermique",
+        "value": 500000,
+        "unit": "logements par an",
+        "sourceId": "tondelier-bfmtv-logement-20261119-400s"
+      }
+    ],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "tondelier-bfmtv-logement-20261119-400s",
+        "locator": "6:40 à 6:58 · Objectif annuel de rénovation thermique des logements"
+      },
+      {
+        "sourceId": "tondelier-bfmtv-logement-20261119-444s",
+        "locator": "7:24 à 8:09 · Droits de succession et financement de la rénovation des logements",
+        "fields": ["financing"]
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Marine Tondelier · Grand oral sur le logement, BFMTV, 19 novembre 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "tondelier-zan-adaptation-territoires",
+    "parentId": "tondelier-logement",
+    "candidate": "tondelier",
+    "theme": "logement",
+    "revision": 1,
+    "title": "Adapter le zéro artificialisation nette aux territoires en gardant l’objectif national",
+    "description": "Marine Tondelier veut maintenir l’objectif de zéro artificialisation nette (ZAN) et assouplir son application selon les territoires. Elle cite la Guyane pour illustrer les limites d’une dérogation calculée à raison d’un hectare par commune.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "tondelier-bfmtv-logement-20261119-827s",
+        "locator": "13:47 à 15:12 · Objectif de zéro artificialisation nette et dérogations communales"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Marine Tondelier · Grand oral sur le logement, BFMTV, 19 novembre 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "tondelier-accompagner-petites-entreprises-smic",
+    "parentId": "tondelier-travail",
+    "candidate": "tondelier",
+    "theme": "travail",
+    "revision": 1,
+    "title": "Aider les petites entreprises à absorber la hausse du SMIC",
+    "description": "Marine Tondelier propose de cibler les aides sur les très petites, petites et moyennes entreprises qui auraient du mal à porter le SMIC à 2 000 euros brut par mois. Elle veut aussi tenir compte de critères écologiques et cite les travaux de rénovation dans le bâtiment.",
+    "beneficiaries": "TPE et PME qui peinent à absorber la hausse du SMIC.",
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "tondelier-bfmtv-logement-20261119-1017s",
+        "locator": "16:57 à 18:10 · Accompagnement des petites entreprises lors de la hausse du SMIC",
+        "fields": ["beneficiaries"]
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Marine Tondelier · Grand oral sur le logement, BFMTV, 19 novembre 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "philippe-foncieres-publiques-sol-bati",
+    "parentId": "philippe-logement-programme",
+    "candidate": "philippe",
+    "theme": "logement",
+    "revision": 1,
+    "title": "Séparer la propriété du terrain de celle du bâtiment grâce à des foncières publiques",
+    "description": "Édouard Philippe propose que des foncières publiques gardent la maîtrise des terrains et accordent des droits à construire. La propriété du sol, celle du bâtiment et, dans certains cas, le droit d’habiter le logement seraient distincts. Il envisage cette formule pour le logement social comme pour le marché privé.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "philippe-bfmtv-logement-20261119-589s",
+        "locator": "9:49 à 10:45 · Portage du terrain par une foncière publique et droits à construire"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Édouard Philippe · Grand oral sur le logement, BFMTV, 19 novembre 2026",
+    "checked": "2026-12-12"
   }
 ]

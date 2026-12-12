@@ -1,5 +1,5 @@
 ---
-from: 851af70b5dd8b5847beea0134723f98c470aaf78a2f4eba2cf0ddc29502e12f3
+from: 1162a9b1e0834cb0ec9b3c1b1b90aed39f82913aa0021b8a893cc0ecd45308e1
 alt: 'A ballot envelope above a transparent ballot box, with palm trees and houses along the coast.'
 ---
 
@@ -8,5 +8,9 @@ alt: 'A ballot envelope above a transparent ballot box, with palm trees and hous
 In Mayotte, [Europe 1 reported plans for Le Pen to visit Mamoudzou hospital and its maternity ward](https://www.youtube.com/watch?v=ARVWhFx9mB0&t=18s). Rebuilding after Cyclone Chido is also on the agenda. Jordan Bardella previously outlined a National Rally proposal to [speed up reconstruction and compensation for those affected](/en/records/lepen-mayotte-reconstruction-indemnisation-chido/).
 
 In Martinique, [asked about the cost of living](https://www.youtube.com/watch?v=qElkTczcPJ0&t=128s), Mélenchon raised concerns about chlordecone, unemployment and infant mortality. He also discussed [sargassum seaweed](https://www.youtube.com/watch?v=qElkTczcPJ0&t=405s). [La France Insoumise announced a rally in Le Robert](https://lafranceinsoumise.fr/2026/12/08/meeting-de-melenchon-ce-dimanche-13-decembre-a-17h-au-robert-en-martinique/) for Sunday 13 December at 5 pm.
+
+On [Mayotte la 1ère](https://www.youtube.com/watch?v=novxmhcFFJA&t=733s), Le Pen called on the French government to [repair the island’s water pipes](/en/records/lepen-mayotte-entretien-canalisations/) and start planning [another desalination plant](/en/records/lepen-mayotte-dessalement-usine-supplementaire/). In the meantime, she wants the government to [distribute bottled water](/en/records/lepen-mayotte-distribution-eau-bouteilles/).
+
+Her [annual funding target of €40 billion](/en/records/lepen-outremer-budget-annuel-cinq-ans/) by the end of a five-year term covers all of France’s overseas territories. She put the current budget at [€20 billion when speaking to reporters](https://www.youtube.com/watch?v=Gwr4bKbU0Jg&t=318s) and [€22 billion on Mayotte la 1ère](https://www.youtube.com/watch?v=novxmhcFFJA&t=823s). She gave no explanation for the difference.
 
 [The proposed fund for victims of chlordecone exposure](/en/records/melenchon-creer-un-fonds-pour-les-victimes-du-chlordecone/) · [The sargassum plan](/en/records/melenchon-plan-sargasses-antilles/) · [How the two territories voted in 2022](/en/explainers/martinique-mayotte-deux-tours-2022/)

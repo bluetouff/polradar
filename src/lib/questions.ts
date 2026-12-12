@@ -4972,6 +4972,9 @@ interface Definition {
   relatedByVersion?: Record<string, string>;
 }
 const additionalAnswers: Record<string, string[]> = {
+  'logement-accession-propriete': [
+    'lisnard-vente-logements-sociaux-locataires-sru-v1',
+  ],
   'europe-organisation-mondiale-commerce': [
     'mourguy-udg-accords-agricoles-preferentiels-pays-du-sud-v1',
     'mourguy-udg-concerter-omc-fmi-banque-mondiale-ong-v1',
@@ -4995,6 +4998,7 @@ const additionalAnswers: Record<string, string[]> = {
     'platret-depart-65-ans-retour-39-heures-v1',
   ],
   'travail-salaire-minimum': [
+    'tondelier-accompagner-petites-entreprises-smic-v1',
     'roussel-travail-1-v2',
     'hatchikian-salaire-minimum-independance-v1',
     'darboux-augmenter-progressivement-smic-v1',
@@ -5130,6 +5134,7 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-fusionner-les-cotisations-sociales-et-la-csg-v1',
   ],
   'fiscalite-transmission-patrimoine': [
+    'tondelier-renovations-thermiques-successions-v1',
     'polony-hauts-patrimoines-heritages-v1',
     'lepen-jeunes-abattement-parent-enfant-150000-v1',
     'lepen-jeunes-proteger-maisons-famille-jusqua-850000-v1',
@@ -5520,6 +5525,8 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-cantines-bio-local-option-vegetarienne-v1',
   ],
   'logement-obligations-parc-social': [
+    'lisnard-vente-logements-sociaux-locataires-sru-v1',
+    'philippot-logement-social-besoins-locaux-v1',
     'roussel-franceinfo-augmenter-amendes-communes-loi-sru-v1',
     'hatchikian-abroger-quotas-logements-sociaux-et-amendes-sru-v1',
     'hatchikian-soumettre-tout-projet-logement-social-referendum-communal-v1',
@@ -5898,6 +5905,7 @@ const additionalAnswers: Record<string, string[]> = {
     'villepin-renforcer-statut-parent-isole-v1',
   ],
   'places-prison': [
+    'lepen-mayotte-deuxieme-prison-v1',
     'darboux-nouveaux-etablissements-penitentiaires-v1',
     'renaissance-regalien-specialisation-prisons-v1',
     'renaissance-regalien-protection-personnels-penitentiaires-v1',
@@ -6118,6 +6126,9 @@ const additionalAnswers: Record<string, string[]> = {
     'tondelier-education-sobriete-ecrans-v1',
   ],
   'climat-eau-potable': [
+    'lepen-mayotte-entretien-canalisations-v1',
+    'lepen-mayotte-dessalement-usine-supplementaire-v1',
+    'lepen-mayotte-distribution-eau-bouteilles-v1',
     'polony-eau-potable-outre-mer-2032-v1',
     'roussel-renover-reseaux-eau-martinique-v1',
     'roussel-accompagner-familles-agriculteurs-eau-martinique-v1',
@@ -6337,6 +6348,7 @@ const additionalAnswers: Record<string, string[]> = {
     'herlin-referendum-loi-euthanasie-v1',
   ],
   'travail-conditions-aides-entreprises': [
+    'tondelier-accompagner-petites-entreprises-smic-v1',
     'mourguy-udg-moduler-cotisations-employeurs-selon-creations-emplois-v1',
     'roussel-programme-interdire-delocalisations-entreprises-aidees-v1',
     'roussel-pcf-rembourser-aides-si-entreprise-ne-tient-pas-engagements-v1',
@@ -6599,6 +6611,10 @@ const additionalAnswers: Record<string, string[]> = {
     'roussel-creer-un-plan-de-places-en-centres-dhebergement-durgence-v1',
   ],
   'logement-foncier-et-quartiers': [
+    'philippot-abandonner-zan-v1',
+    'philippot-casernes-logements-etudiants-v1',
+    'tondelier-zan-adaptation-territoires-v1',
+    'philippe-foncieres-publiques-sol-bati-v1',
     'melenchon-livre-remplacer-anru-office-logement-cadre-de-vie-v1',
     'equinoxe-detail-amenager-espaces-publics-rencontres-v1',
     'retailleau-lr-logement-qualifier-friches-logement-interet-public-majeur-v1',
@@ -6624,6 +6640,9 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-plafonner-contentieux-urbanisme-deux-ans-v1',
   ],
   'logement-performance-energetique': [
+    'philippot-supprimer-dpe-v1',
+    'philippot-renovation-aides-besoins-locaux-v1',
+    'tondelier-renovations-thermiques-successions-v1',
     'melenchon-budget-2027-viser-700000-renovations-annuelles-v1',
     'melenchon-programme-faire-appliquer-interdiction-location-passoires-v1',
     'roussel-ffb-sortir-chauffage-gaz-fioul-v1',
@@ -6661,6 +6680,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-logement-renovation-ptz-v2',
   ],
   'climat-economie-circulaire': [
+    'lepen-mayotte-traitement-dechets-v1',
     'dupont-aignan-renforcer-les-controles-et-les-sanctions-contre-lobsolescence-programmee-v1',
     'philippe-ffb-revoir-responsabilite-producteurs-batiment-v1',
     'melenchon-programme-rendre-obligatoires-reemploi-compostage-recyclage-v1',
@@ -7440,6 +7460,8 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-retirer-mission-placement-france-travail-v2',
   ],
   'institutions-competences-territoires': [
+    'philippot-supprimer-intercommunalites-v1',
+    'philippot-permis-construire-communes-v1',
     'lepen-rendre-adhesion-intercommunale-facultative-v3',
     'lepen-clarifier-competences-locales-place-commune-v1',
     'attal-big-bang-territorial-v1',
@@ -7801,6 +7823,11 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-supprimer-amenagements-automatiques-prison-v1',
   ],
   'institutions-services-outre-mer': [
+    'lepen-mayotte-entretien-canalisations-v1',
+    'lepen-mayotte-dessalement-usine-supplementaire-v1',
+    'lepen-mayotte-distribution-eau-bouteilles-v1',
+    'lepen-mayotte-traitement-dechets-v1',
+    'lepen-outremer-budget-annuel-cinq-ans-v1',
     'polony-eau-potable-outre-mer-2032-v1',
     'lepen-outremer-plan-eau-infrastructures-v1',
     'melenchon-livre-plan-pluriannuel-services-publics-outre-mer-v1',
@@ -8354,6 +8381,7 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-ia-fonctions-administratives-v1',
   ],
   'institutions-representation-publique': [
+    'philippot-supprimer-ceser-v1',
     'asselineau-supprimer-ceser-v1',
     'mourguy-udg-envisager-limiter-candidatures-successives-meme-circonscription-v1',
     'mourguy-udg-quota-elus-situation-handicap-v1',
@@ -8549,6 +8577,7 @@ const additionalAnswers: Record<string, string[]> = {
     'dubuisson-critiquer-taxe-patrimoines-deux-pour-cent-v1',
   ],
   'immigration-eloignement': [
+    'lepen-comores-readmission-visas-aides-transferts-v1',
     'philippe-utiliser-centres-retour-etranger-v1',
     'roussel-pcf-cesser-expulsions-femmes-exilees-v1',
     'zemmour-septembre-pas-force-dediee-eloignements-v1',
@@ -9897,6 +9926,7 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-lr-logement-surloyer-solidarite-premier-euro-depassement-v1',
   ],
   'logement-protection-contre-squats': [
+    'lisnard-squat-preuve-droit-occupation-v1',
     'lisnard-nov29-pouvoir-maires-expulsion-squat-trafic-v1',
     'hatchikian-loi-expulsion-immediate-squats-v1',
     'retailleau-lr-logement-suspendre-eau-electricite-occupation-illegale-v1',
@@ -9971,6 +10001,7 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-taxer-commerce-en-ligne-pour-soutien-tpe-v1',
   ],
   'social-protection-enfance': [
+    'philippot-referent-jeunes-sortie-ase-v1',
     'renaissance-regalien-recentraliser-aide-sociale-enfance-v1',
     'retailleau-campagne-referent-protection-enfance-structure-v1',
     'melenchon-plan-perenniser-campagne-prevention-violences-enfants-v1',
@@ -10016,6 +10047,7 @@ const additionalAnswers: Record<string, string[]> = {
     'villepin-synthese-demander-vote-confiance-chaque-gouvernement-v1',
   ],
   'logement-financement-propriete': [
+    'philippe-foncieres-publiques-sol-bati-v1',
     'philippe-exonerer-de-droits-de-mutation-le-premier-achat-immobilier-avant-35-ans-v1',
     'attal-ffb-organisme-logement-relais-part-exconjoint-v1',
     'glucksmann-renforcer-pret-a-taux-zero-acces-propriete-v1',
@@ -10235,6 +10267,7 @@ const additionalAnswers: Record<string, string[]> = {
     'attal-lci-privilegier-le-travail-dans-les-services-essentiels-pour-lattribution-de-no-v1',
   ],
   'logement-urbanisme-et-permis': [
+    'philippot-permis-construire-communes-v1',
     'attal-ffb-recrire-regles-construction-v1',
     'roussel-ffb-adapter-normes-btp-outre-mer-v1',
   ],
@@ -10510,6 +10543,8 @@ const additionalAnswers: Record<string, string[]> = {
     'tinland-mix-renouvelable-v1',
   ],
   'climat-urbanisation-sols': [
+    'philippot-abandonner-zan-v1',
+    'tondelier-zan-adaptation-territoires-v1',
     'villepin-echanger-entre-communes-des-droits-a-artificialiser-v1',
     'becht-prevoir-des-derogations-au-zero-artificialisation-nette-pour-certaines-implant-v1',
     'bonnal-maintenir-zero-artificialisation-nette-v1',
@@ -10557,6 +10592,7 @@ const additionalAnswers: Record<string, string[]> = {
     'saforcada-recenser-habitat-indigne-et-accelerer-travaux-office-v1',
   ],
   'logement-logement-etudiant': [
+    'philippot-casernes-logements-etudiants-v1',
     'attal-garantie-loyers-residences-universitaires-v1',
     'melenchon-construire-30000-logements-jeunes-par-an-v1',
     'melenchon-retablir-egalite-aides-logement-etudiants-v1',
@@ -10615,6 +10651,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-nov29-decaler-second-tour-apres-premier-mai-v1',
   ],
   'logement-regles-parc-locatif-prive': [
+    'philippot-supprimer-dpe-v1',
     'roussel-programme-compenser-surfaces-locations-touristiques-v1',
     'attal-lci-creer-un-statut-fiscal-du-bailleur-prive-qui-favorise-linvestissement-locat-v1',
   ],
