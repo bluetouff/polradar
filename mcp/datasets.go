@@ -25,7 +25,7 @@ type dataArgs struct {
 	Nature           string     `json:"nature,omitempty" jsonschema:"vote, depot, cosignature, rapport, intervention ou mise-au-point."`
 	Theme            string     `json:"theme,omitempty" jsonschema:"Thème du registre parlementaire. Numérique inclut le classement par objet de l’acte."`
 	Periode          string     `json:"periode,omitempty" jsonschema:"Sénat : année de début de session ; Parlement européen : date de la séance. Une liste sans période donne toutes les périodes couvertes."`
-	Query            string     `json:"query,omitempty" jsonschema:"Sondages : institut, commanditaire, scénario, identifiant ou date AAAA-MM-JJ. Comparaisons de sondages et Radar : identifiant ou intitulé. Économie : titre, description ou code de série. Sources : titre ou URL. Parlement : texte ou identifiant. Relations : identifiant exact de question, mesure ou version."`
+	Query            string     `json:"query,omitempty" jsonschema:"Consultations : organisation, candidat, sujet ou changement. Sondages : institut, commanditaire, scénario, identifiant ou date AAAA-MM-JJ. Comparaisons de sondages et Radar : identifiant ou intitulé. Économie : titre, description ou code de série. Sources : titre ou URL. Parlement : texte ou identifiant. Relations : identifiant exact de question, mesure ou version."`
 	Collection       string     `json:"collection,omitempty" jsonschema:"Collection publique à consulter. Omettre pour une liste reads."`
 	Reads            []dataRead `json:"reads,omitempty" jsonschema:"Lectures de deux à huit entrées exactes dans la même édition, dans l’ordre demandé."`
 	ID               string     `json:"id,omitempty" jsonschema:"Identifiant exact retourné par la liste. Sans identifiant, retourne jusqu’à 15 entrées."`
@@ -55,6 +55,7 @@ var collections = map[string]collection{
 	"arcom":                     {"documentation/arcom.json", "items", "title", "date", "", "/temps-de-parole/"},
 	"graphiques":                {"documentation/graphiques.json", "items", "title", "", "", "/mcp/documentation/"},
 	"relations":                 {"relations-documentaires.json", "relations", "", "", "", "/questions/"},
+	"consultations":             {"consultations.json", "items", "title", "", "", "/consultations/"},
 	"debats":                    {"debats.json", "items", "title", "date", "", "/debats/"},
 	"simulation-budgetaire":     {"simulation-budgetaire.json", "items", "title", "date", "", "/economie/simulateur-budgetaire/"},
 	"indicateurs-documentaires": {"indicateurs-documentaires.json", "items", "title", "", "", "/methode/#reperes-documentaires"},
@@ -68,6 +69,7 @@ var collectionSearchFields = map[string][]string{
 	"sources":                   {"title", "url"},
 	"breves":                    {"id", "title", "description", "date", "evenement", "dateDocumentaire"},
 	"financements":              {"id", "title", "candidate"},
+	"consultations":             {"id", "title", "theme", "change", "stance", "subject", "question", "short", "position", "impact"},
 	"debats":                    {"id", "title", "description", "author", "theme", "date"},
 	"indicateurs-documentaires": {"id", "title", "definition", "family"},
 }
@@ -174,7 +176,7 @@ func (c *snapshot) publicData(a dataArgs) (any, bool, error) {
 				result["collecteLe"] = nullable(r.str("observedAt"))
 				result["lecture"] = "Cours observés sur la plateforme à la date indiquée. Les disponibilités et les prix manquants sont fournis par le relevé."
 			}
-			if a.Collection == "radar" || a.Collection == "indicateurs-documentaires" {
+			if a.Collection == "radar" || a.Collection == "consultations" || a.Collection == "indicateurs-documentaires" {
 				result["rubrique"] = site + r.str("url")
 			}
 			if comparison != nil {
@@ -186,16 +188,20 @@ func (c *snapshot) publicData(a dataArgs) (any, bool, error) {
 		return map[string]any{"collection": a.Collection, "publication": nil}, true, nil
 	}
 	type entry struct {
-		ID            string `json:"id"`
-		Title         string `json:"titre"`
-		Date          string `json:"date,omitempty"`
-		Status        string `json:"disponibilite,omitempty"`
-		Institute     string `json:"institut,omitempty"`
-		Commissioner  string `json:"commanditaire,omitempty"`
-		FieldworkFrom string `json:"terrainDu,omitempty"`
-		FieldworkTo   string `json:"terrainAu,omitempty"`
-		Notice        string `json:"notice,omitempty"`
-		row           record
+		ID             string          `json:"id"`
+		Title          string          `json:"titre"`
+		Date           string          `json:"date,omitempty"`
+		Status         string          `json:"disponibilite,omitempty"`
+		Institute      string          `json:"institut,omitempty"`
+		Commissioner   string          `json:"commanditaire,omitempty"`
+		FieldworkFrom  string          `json:"terrainDu,omitempty"`
+		FieldworkTo    string          `json:"terrainAu,omitempty"`
+		Notice         string          `json:"notice,omitempty"`
+		Short          json.RawMessage `json:"short,omitempty"`
+		Change         string          `json:"change,omitempty"`
+		Stance         string          `json:"stance,omitempty"`
+		EvidenceSHA256 string          `json:"evidenceSha256,omitempty"`
+		row            record
 	}
 	var words, dates []string
 	for _, word := range strings.Fields(a.Query) {
@@ -239,6 +245,15 @@ rowLoop:
 	start := min(a.Offset, len(list))
 	end := min(start+publicationPageSize, len(list))
 	publications := list[start:end]
+	if a.Collection == "consultations" {
+		for i := range publications {
+			item := &publications[i]
+			item.Short = item.row["short"]
+			item.Change = item.row.str("change")
+			item.Stance = item.row.str("stance")
+			item.EvidenceSHA256 = item.row.str("evidenceSha256")
+		}
+	}
 	if a.Collection == "sondages" {
 		for i := range publications {
 			item := &publications[i]

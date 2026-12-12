@@ -1,3 +1,4 @@
+import { consultationData } from './consultation-data';
 import { attributionLabel } from './attribution.mjs';
 import { getCollection } from 'astro:content';
 import { candidates, themes, measures, sources, polls, events } from './data';
@@ -496,6 +497,25 @@ async function buildSearchIndex(): Promise<SearchEntry[]> {
         date: '',
       };
     }),
+    ...consultationData.items.map((item) => ({
+      id: 'consultation-' + item.id,
+      type: 'consultation',
+      title: item.title,
+      url: item.url,
+      text: [
+        item.position.fr,
+        item.impact.fr,
+        item.followUp.fr,
+        item.question.en,
+        item.position.en,
+      ].join(' '),
+      summary: item.position.fr,
+      candidate: item.candidate,
+      theme: item.theme,
+      year: '',
+      scope: '',
+      date: '',
+    })),
     ...readerEntries.map(([type, url, title, text]) => {
       const id = 'outil' + url.replace(/[^a-z0-9]+/gi, '-').replace(/-$/, '');
       return {

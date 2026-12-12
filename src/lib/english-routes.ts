@@ -30,6 +30,7 @@ const pairs = [
   { fr: '/questions/', en: '/en/issues/' },
   { fr: '/breves/', en: '/en/briefs/' },
   { fr: '/debats/', en: '/en/debates/' },
+  { fr: '/consultations/', en: '/en/consultations/' },
   { fr: '/dossiers/', en: '/en/explainers/' },
   { fr: '/recherche/', en: '/en/search/' },
   { fr: '/suivi/', en: '/en/watchlist/' },

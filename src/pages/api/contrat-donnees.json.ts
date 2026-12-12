@@ -24,6 +24,7 @@ export function GET() {
       graphiques: 1,
       relations: 1,
       debats: 1,
+      consultations: 1,
       'simulation-budgetaire': 1,
       'scenarios-economiques': 1,
       'indicateurs-documentaires': 1,

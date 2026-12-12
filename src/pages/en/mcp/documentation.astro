@@ -338,6 +338,22 @@ const steps = [
         <code>/api/v1/donnees/</code>, then pass the exact <code>id</code>.
       </p>
       <ul>
+        <li id="consultations">
+          Search <code>polradar_donnees</code> with{' '}
+          <code>
+            {JSON.stringify({
+              collection: 'consultations',
+              query: 'OTRE recharge',
+            })}
+          </code>
+          . Use <code>suivant</code> to page with <code>offset</code>. Replace
+          the query with the returned <code>id</code> and pin{' '}
+          <code>expectedRevision</code>. Cite <code>source.url</code> and{' '}
+          <code>baseline.sources</code>. Use <code>position.en</code> for the
+          reply, <code>impact.en</code> for the editorial reading.{' '}
+          <code>followUp</code> is a suggested question.{' '}
+          <a href="/en/consultations/">Explore the comparisons</a>.
+        </li>
         <li>
           <code>indicateurs-documentaires</code> supplies reviewed criteria and
           classified changes. Cite the version, sources and limits. See the

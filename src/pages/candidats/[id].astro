@@ -19,6 +19,7 @@ import {
   themes,
 } from '../../lib/data';
 import { documents } from '../../lib/documents';
+import { consultationData } from '../../lib/consultation-data';
 import { portraitLinks } from '../../lib/portrait-links.mjs';
 import { portraitFor } from '../../lib/portraits';
 import { proposalTracks, financingMaps } from '../../lib/proposal-data';
@@ -212,6 +213,11 @@ const lead = durif
       <span>Programme et propositions</span>
       <Icon name="arrow" />
     </a>
+    {consultationData.items.some((item) => item.candidate === candidate.id) && (
+      <a href={'/consultations/#candidat=' + candidate.id}>
+        Réponses aux organisations
+      </a>
+    )}
     {votesLink && <a href={voteCasePath(votesLink.id)}>Votes passés</a>}
     {evolutionLink && (
       <a href={`/evolution/#dossier=${evolutionLink.id}`}>Évolutions</a>

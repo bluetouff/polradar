@@ -43,6 +43,7 @@ export const groups = [
     links: [
       ['/breves/', 'Brèves de campagne', 'source'],
       ['/debats/', 'Débats et entretiens', 'microphone'],
+      ['/consultations/', 'Réponses aux organisations', 'exchange'],
       ['/campagne/', 'Chronologie', 'historique'],
       ['/agenda/', 'Carte des rendez-vous', 'map-pin'],
       ['/argent-des-campagnes/', 'Argent des campagnes', 'euro'],
@@ -163,6 +164,7 @@ export const primaryNavigation = [
     sections: [
       '/breves/',
       '/campagne/',
+      '/consultations/',
       '/agenda/',
       '/reperes/',
       '/argent-des-campagnes/',

@@ -545,6 +545,34 @@ const defs = [
     },
   ],
   [
+    'consultations',
+    '/consultations/',
+    'Présidentielle 2027',
+    'Réponses aux\norganisations',
+    'Les propositions des candidats face aux politiques déjà prévues.',
+    'navy',
+    {
+      kind: 'document',
+      rows: [
+        'Règle ou objectif public',
+        'Réponse de campagne',
+        'Ce qui changerait',
+      ],
+    },
+  ],
+  [
+    'consultations-en',
+    '/en/consultations/',
+    'French presidential election',
+    'Replies to\norganisations',
+    'Campaign responses compared with existing rules and plans.',
+    'navy',
+    {
+      kind: 'document',
+      rows: ['Existing policy', 'Campaign reply', 'What would change'],
+    },
+  ],
+  [
     'debats',
     '/debats/',
     'Présidentielle 2027',

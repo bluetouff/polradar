@@ -1,3 +1,5 @@
+import consultations from '../src/data/consultations.json' with { type: 'json' };
+import { consultationEdition } from '../src/lib/consultations.mjs';
 import { checkPollPublication } from '../src/lib/poll-publication.mjs';
 import { withFirstPublications } from '../src/lib/poll-first-publications.mjs';
 import firstPublications from '../src/data/poll-first-publications.json' with { type: 'json' };
@@ -94,6 +96,7 @@ const entries = await Promise.all(
 );
 const dataset = Object.fromEntries(entries);
 everydayCoverage(dataset);
+consultationEdition(consultations, dataset, null);
 const today = new Intl.DateTimeFormat('sv-SE', {
   timeZone: 'Europe/Paris',
 }).format(new Date());
