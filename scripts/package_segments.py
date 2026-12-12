@@ -50,7 +50,7 @@ def package_segmented(files, generated, target, expected_sha):
     largest = ('', -1)
     largest_general = 0
     search_size = 0
-    dossiers_size = 0
+    reader_sizes = Counter()
     totals = Counter()
     for family, members in sorted(groups.items()):
         members.sort(key=lambda member: member[0])
@@ -82,8 +82,8 @@ def package_segmented(files, generated, target, expected_sha):
                     sizes[group] += size
                     if member == DEPLOY['SEARCH_INDEX']:
                         search_size = size
-                    elif member == DEPLOY['DOSSIERS']:
-                        dossiers_size = size
+                    elif member in DEPLOY['READER_BUDGETS']:
+                        reader_sizes[member] = size
                     else:
                         largest_general = max(largest_general, size)
                     if size > largest[1]:
@@ -112,7 +112,9 @@ def package_segmented(files, generated, target, expected_sha):
         ('Fichiers', totals['files'], DEPLOY['SEGMENTED_MAX_FILES']),
         ('Plus grand fichier (octets)', largest[1], DEPLOY['file_limit'](largest[0], segmented=True)),
         ('Plus grand fichier courant (octets)', largest_general, DEPLOY['MAX_FILE']),
-        ('Dossiers éditoriaux (octets)', dossiers_size, DEPLOY['PARTITIONED_DOSSIERS_LIMIT']),
+        ('Dossiers éditoriaux (octets)', reader_sizes[DEPLOY['DOSSIERS']], DEPLOY['file_limit'](DEPLOY['DOSSIERS'], segmented=True)),
+        ('Relations documentaires (octets)', reader_sizes[DEPLOY['RELATIONS']], DEPLOY['file_limit'](DEPLOY['RELATIONS'], segmented=True)),
+        ('Présentations anglaises (octets)', reader_sizes[DEPLOY['ENGLISH']], DEPLOY['file_limit'](DEPLOY['ENGLISH'], segmented=True)),
         ('Index statique de recherche (octets)', search_size, DEPLOY['SEGMENTED_MAX_SEARCH']),
         ('Segments', len(segments), DEPLOY['MAX_SEGMENTS']),
         ('Plus grand segment gzip (octets)', max(entry['bytes'] for entry in segments), budget.compressed),

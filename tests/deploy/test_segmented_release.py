@@ -51,6 +51,37 @@ def github_asset(name, data):
 
 
 class SegmentedReleaseTests(unittest.TestCase):
+    def test_reader_exceptions_only_apply_to_named_segmented_exports(self):
+        for path, limit in [('api/dossiers.json', 20 << 20), ('api/presentations-en.json', 12 << 20),
+                            ('api/relations-documentaires.json', 12 << 20)]:
+            with self.subTest(path=path):
+                self.assertEqual(deployment.file_limit(path), 10 << 20)
+                self.assertEqual(deployment.file_limit(path, partitioned=True),
+                                 (16 if path == deployment.DOSSIERS else 10) << 20)
+                self.assertEqual(deployment.file_limit('autre/' + path, segmented=True), 10 << 20)
+                member = tarfile.TarInfo(path)
+                member.size = limit
+                self.assertIn(path, deployment.static_members([member], deployment.segment_budget(), segmented=True))
+                member.size += 1
+                with self.assertRaisesRegex(ValueError, 'Static file too large'):
+                    deployment.static_members([member], deployment.segment_budget(), segmented=True)
+
+    def test_aggregate_limits_are_inclusive_without_changing_segment_limits(self):
+        entry, _ = segment('api', [('api/data.json', b'{}')])
+        self.assertEqual(deployment.segment_budget().expanded, 32 << 20)
+        self.assertEqual(deployment.segment_budget().compressed, 33 << 20)
+        entries = [dict(entry, file=deployment.segment_name('api', i), bytes=4 << 20, expandedBytes=32 << 20)
+                   for i in range(64)]
+        self.assertEqual(deployment.parse_segments(encoded_manifest(*entries), SHA), entries)
+        extra = dict(entry, file=deployment.segment_name('api', len(entries)))
+        for field in ('bytes', 'expandedBytes'):
+            with self.subTest(field=field):
+                over = entries + [extra]
+                other = 'bytes' if field == 'expandedBytes' else 'expandedBytes'
+                over[0] = dict(over[0], **{other: over[0][other] - extra[other]})
+                with self.assertRaisesRegex(ValueError, 'Aggregate'):
+                    deployment.parse_segments(encoded_manifest(*over), SHA)
+
     def test_packaging_roundtrip_and_unchanged_families(self):
         corpus = b'{"meta":{"edition":"essai"},"mesures":[]}'
         with tempfile.TemporaryDirectory() as temporary:

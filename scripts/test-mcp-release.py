@@ -22,12 +22,15 @@ def main():
     sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     with tempfile.TemporaryDirectory(prefix="polradar-contrat-") as directory:
         deploy["extract_release"](args.archive, Path(directory), sha)
-        corpus_limit = deploy['MAX_CORPUS'] if (Path(directory) / deploy['CORPUS_PARTS_MANIFEST']).is_file() else deploy['MAX_FILE']
-        for name, limit in [('corpus', corpus_limit),
-                            ('dossiers', deploy['PARTITIONED_DOSSIERS_LIMIT']),
-                            ('territoires', 5 << 20),
-                            ('relations-documentaires', deploy['file_limit']('api/relations-documentaires.json'))]:
-            used = (Path(directory) / 'api' / (name + '.json')).stat().st_size
+        segmented = args.archive.name == deploy['SEGMENTS_MANIFEST']
+        partitioned = (Path(directory) / deploy['CORPUS_PARTS_MANIFEST']).is_file()
+        corpus_limit = deploy['MAX_CORPUS'] if partitioned else deploy['MAX_FILE']
+        limits = {deploy['CORPUS']: corpus_limit, 'api/territoires.json': 5 << 20}
+        for path in deploy['READER_BUDGETS']:
+            limits[path] = deploy['file_limit'](path, segmented=segmented, partitioned=partitioned)
+        for path, limit in limits.items():
+            name = Path(path).stem
+            used = (Path(directory) / path).stat().st_size
             print(f'{name}: {used} / {limit} octets ({used/limit:.1%})', flush=True)
             if used >= limit*0.8: print(f'::warning::{name} occupe au moins 80 % de son plafond')
             if used > limit: raise ValueError('Limite de lecture MCP dépassée : '+name)

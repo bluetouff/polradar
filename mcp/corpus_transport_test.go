@@ -22,6 +22,48 @@ func writeCorpusFixtureFile(t *testing.T, root, name string, data []byte) {
 	}
 }
 
+func TestAnnouncedReaderBudgetsMatchFileReaders(t *testing.T) {
+	c := &snapshot{root: fixture(t), commit: strings.Repeat("a", 40)}
+	counts, _, err := c.counts(struct{}{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for field, limit := range map[string]int{
+		"limiteDossiersOctets": 20 << 20, "limiteRelationsOctets": 12 << 20, "limitePresentationsEnOctets": 12 << 20,
+	} {
+		if got := counts.(map[string]any)[field]; got != limit {
+			t.Fatalf("%s : %v au lieu de %d", field, got, limit)
+		}
+	}
+	// Relations have a dedicated span and boundary test in TestProofRelationsReadLimit.
+	for _, file := range []struct {
+		name, body string
+		limit      int
+		read       func() error
+	}{
+		{"api/dossiers.json", `{"questions":[],"votes":[],"evolutions":[]}`, dossiersLimit, func() error {
+			_, err := readDossiers(filepath.Join(c.root, "api/dossiers.json"))
+			return err
+		}},
+		{englishEditionPath, fmt.Sprintf(`{"version":1,"language":"en","sourceCommit":%q,
+			"policies":[{"id":"policy","versionId":"policy-v1","title":"Title","summary":"Summary","review":"editorial"}],
+			"retirement":[{"id":"age","versionId":"age-v1","url":"/en/","conditions":[{}],"method":{"url":"/en/method/#pension-criteria"}}]}`, c.commit),
+			englishEditionLimit, func() error {
+				_, err := c.readEnglishEdition()
+				return err
+			}},
+	} {
+		payload := append([]byte(file.body), bytes.Repeat([]byte{' '}, file.limit+1-len(file.body))...)
+		for _, size := range []int{file.limit, file.limit + 1} {
+			writeCorpusFixtureFile(t, c.root, file.name, payload[:size])
+			c.englishDigest = fmt.Sprintf("%x", sha256.Sum256(payload[:size]))
+			if err := file.read(); (err != nil) != (size > file.limit) {
+				t.Fatalf("%s (%d octets) : %v", file.name, size, err)
+			}
+		}
+	}
+}
+
 func markCorpusFixture(t *testing.T, root, revision string, corpus []byte) {
 	t.Helper()
 	digest := fmt.Sprintf("%x", sha256.Sum256(corpus))

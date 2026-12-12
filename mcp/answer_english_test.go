@@ -425,7 +425,7 @@ func TestPublishedEnglishSimulatorDiscovery(t *testing.T) {
 	if c.englishDigest == "" {
 		t.Skip("edition predates English presentations")
 	}
-	publication, err := openJSONInput(filepath.Join(c.root, englishEditionPath), corpusLimit)
+	publication, err := openJSONInput(filepath.Join(c.root, englishEditionPath), englishEditionLimit)
 	if err != nil {
 		t.Fatal(err)
 	}
