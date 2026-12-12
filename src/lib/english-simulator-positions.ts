@@ -66,7 +66,7 @@ const notes: Record<string, Record<string, string>> = {
   },
   'consultation-medicale': {
     'becht-porter-progressivement-la-consultation-du-generaliste-a-40-euros':
-      'Raise the GP appointment fee gradually to €40, including preventive care. Reimbursement by GP category remains open.',
+      'Gradually raise the fee for a GP visit to €40, including preventive care. The proposal does not say how much patients would get back under each fee arrangement.',
     'villepin-reste-charge-selon-revenu':
       'Cap annual out-of-pocket spending according to income. The programme does not say how the cap would vary with income.',
     'branco-referendum-depassements-honoraires':
@@ -76,7 +76,7 @@ const notes: Record<string, Record<string, string>> = {
     'batho-ppl-deserts-medicaux-sans-majoration-medecin-traitant':
       'Delphine Batho co-sponsored and voted for removing the reimbursement penalty for patients who report that no doctor will take them on.',
     'durif-soins-gratuits':
-      'Support free healthcare. The scope and reimbursement terms remain open.',
+      'The programme backs free healthcare without saying which treatments it would cover or how patients would be reimbursed.',
     'roussel-secu-generaliser-tiers-payant':
       'Expand direct billing to reduce what patients have to pay upfront. The change concerns when the patient pays.',
     'bonnal-augmenter-franchises-medicales-participations':
@@ -92,7 +92,7 @@ const notes: Record<string, Record<string, string>> = {
     'ecologistes-creer-un-abonnement-climat-mensuel-pour-les-transports-collectifs':
       'An income-related monthly or annual pass would cover trains, metro, buses and bike sharing. No prices are given.',
     'place-publique-ticket-climat-transports-quotidiens':
-      'Offer a fixed-price national ticket for everyday travel, initially for young people and people on low or insecure incomes. The amount remains open.',
+      'Offer a national travel pass at a flat rate, initially for young people and those in financial hardship. The plan does not set a price.',
     'attal-social-2':
       'The single-parent card would offer transport benefits. The programme does not say how much cardholders would save.',
     'glucksmann-pass-mobilite-jeunes':
@@ -100,7 +100,7 @@ const notes: Record<string, Record<string, string>> = {
     'villepin-relier-chaque-prefecture-a-ses-sous-prefectures-par-un-service-quotidien':
       'Provide daily services between prefectures and subprefectures at a common price per kilometre. The programme does not specify the fare per kilometre.',
     'saforcada-charte-tarification-sociale-services-parents-isoles':
-      'Expand reduced transport fares for single parents. The prices and eligibility rules remain open.',
+      'Extend fare discounts for single parents. The proposal does not say how much they would pay.',
     'renaissance-climat-titre-transport-unique-regional':
       'Introduce a single ticket for travel across each region. The document does not say how much a travel pass would cost.',
     'hatchikian-participation-transports-cantines-cumul-aides':
@@ -132,7 +132,7 @@ const notes: Record<string, Record<string, string>> = {
   },
   'premier-achat-immobilier': {
     'dupont-aignan-financement-supprimer-droits-mutation-premier-achat':
-      'Waive transfer taxes for first-time buyers. Income and purchase-price caps remain open.',
+      'Waive property transfer taxes for first-time buyers. The text does not say whether limits on income or purchase price would apply.',
     'lepen-tenir-compte-des-loyers-pour-rachat-hlm':
       'Let social tenants count rent they have already paid towards the deposit if they buy their home.',
     'philippe-simplifier-la-vente-des-hlm-aux-locataires-occupants':
