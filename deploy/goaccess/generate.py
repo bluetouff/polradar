@@ -214,10 +214,11 @@ def generate(log_dir=LOG_DIR, report=REPORT, runtime=RUNTIME, *, now=None):
             payload['lastDate'] = payload['all']['panels']['visitors'][-1]['label']
         observed = daily_observations(payload['all'], payload['withoutKnownBots'], today.isoformat())
         payload['history'] = preserve_history(report, today, observed)
-        temporary_report = report.with_suffix('.tmp')
-        output = temporary_report.open('x', encoding='utf-8')
-        try:
-            with output:
+        # Stage each run on the report's filesystem. A file left by an
+        # interrupted generation must not block later publications.
+        with tempfile.TemporaryDirectory(dir=report.parent, prefix='.publish-') as staging:
+            temporary_report = Path(staging) / report.name
+            with temporary_report.open('x', encoding='utf-8') as output:
                 json.dump(payload, output, ensure_ascii=False, allow_nan=False, separators=(',', ':'))
                 output.write('\n')
                 output.flush()
@@ -225,8 +226,6 @@ def generate(log_dir=LOG_DIR, report=REPORT, runtime=RUNTIME, *, now=None):
             if temporary_report.stat().st_size > 20 * 1024 * 1024:
                 raise ValueError('Generated report exceeds its bound')
             os.replace(temporary_report, report)
-        finally:
-            temporary_report.unlink(missing_ok=True)
     return payload
 
 
