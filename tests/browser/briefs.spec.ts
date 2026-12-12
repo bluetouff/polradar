@@ -250,7 +250,21 @@ test('le retrait quitte les candidatures en cours et conserve le dossier et la b
       'datetime',
       '2026-11-22',
     );
-    await expect(page.locator('.article-sources a')).toHaveCount(2);
+    const sources = page.locator('.article-sources');
+    await expect(sources.locator('a')).toHaveCount(3);
+    await expect(
+      sources.locator(
+        'a[href^="https://fr.linkedin.com/posts/francois-ruffin_"]',
+      ),
+    ).toHaveCount(1);
+    await expect(
+      sources.locator('a[href^="https://lcp.fr/actualites/francois-ruffin-"]'),
+    ).toHaveCount(1);
+    await expect(
+      sources.locator(
+        'a[href="https://www.youtube.com/watch?v=I7yZcMRwLAQ&t=85s"]',
+      ),
+    ).toBeVisible();
     await expect(page.locator('meta[property="og:type"]')).toHaveAttribute(
       'content',
       'article',
