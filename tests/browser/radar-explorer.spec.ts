@@ -45,9 +45,9 @@ test('la matrice donne accès aux deux listes et le classement distingue égalit
 }) => {
   await page.setViewportSize({ width: 1280, height: 840 });
   await page.goto(path + '#vue=sensibilite');
-  const link = page.getByRole('link', {
-    name: /Édouard Philippe · − David Lisnard/,
-  });
+  const link = page
+    .getByRole('link', { name: /Édouard Philippe · − David Lisnard/ })
+    .and(page.locator('a[href*="/odoxa-2026-12-02/"]'));
   await expect(link).toHaveText('+6,5');
   await expect(link).toHaveAttribute(
     'href',
@@ -186,13 +186,13 @@ test('English Radar supports keyboard searches, survey links and all five views 
   await page.locator('#rx-top').selectOption('incertain');
   await expect(page.locator('.rx-rank').first()).toContainText('Inconclusive');
   await page.locator('[data-view=sensibilite]').click();
-  const link = page.getByRole('link', {
-    name: /Édouard Philippe · − David Lisnard/,
-  });
+  const link = page
+    .getByRole('link', { name: /Édouard Philippe · − David Lisnard/ })
+    .and(page.locator('a[href*="/odoxa-2026-12-02/"]'));
   await expect(link).toHaveText('+6.5');
   await expect(link).toHaveAttribute(
     'href',
-    /^\/en\/radar\/surveys\/.+\/#paire-/,
+    '/en/radar/surveys/odoxa-2026-12-02/#paire-89b8f095286ad54e9a566945',
   );
   await page.locator('[data-view=date]').click();
   await page.locator('#rx-date').fill('2026-12-07');

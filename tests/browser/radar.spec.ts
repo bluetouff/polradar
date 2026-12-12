@@ -15,6 +15,21 @@ test('le catalogue Radar garde les preuves et renvoie à la formulation complèt
     full.json(),
   ]);
   expect(catalogue.sourceCommit).toBe(exportData.sourceCommit);
+  for (const point of catalogue.emptyHistory) {
+    expect(point.median).toBeNull();
+    expect(point.institutes).toBe(0);
+  }
+  const histories = new Map(
+    catalogue.items
+      .filter((row: { history?: unknown[] }) => Array.isArray(row.history))
+      .map((row: { id: string; history: unknown[] }) => [
+        row.id,
+        row.history.length ? row.history : catalogue.emptyHistory,
+      ]),
+  );
+  expect(histories.size).toBe(exportData.series.length);
+  for (const series of exportData.series)
+    expect(histories.get(series.id)).toEqual(series.history);
   const references = new Map<string, { id: string; question: unknown }>(
     exportData.evidence.map((entry: { id: string; question: unknown }) => [
       entry.id,

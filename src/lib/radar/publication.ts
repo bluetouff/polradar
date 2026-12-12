@@ -49,9 +49,20 @@ export const radarPublication = {
   ]),
 };
 
+// Only the index shares identical weeks with no observations. The full
+// export retains every date, including gaps in otherwise populated series.
+const emptyHistory =
+  series.find(({ history }) =>
+    history.every(
+      ({ median, institutes }) => median === null && institutes === 0,
+    ),
+  )?.history ?? [];
+const emptyHistoryKey = JSON.stringify(emptyHistory);
+
 export const radarEntries = {
   version: 1,
   ...outline,
+  emptyHistory,
   items: [
     {
       ...outline,
@@ -77,6 +88,8 @@ export const radarEntries = {
     ...series.map((row) => ({
       ...outline,
       ...row,
+      history:
+        JSON.stringify(row.history) === emptyHistoryKey ? [] : row.history,
       url: url(row.id),
       status:
         row.variation.median !== null || row.dispersion.median !== null

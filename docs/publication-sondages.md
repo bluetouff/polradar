@@ -68,4 +68,6 @@ Le registre `src/data/radar-poll-equivalences.json` conserve les configurations 
 
 Chaque institut canonique contribue une fois. Le dernier terrain dans les 14 jours reste le point de départ d’une variation, avec un terrain non recouvrant de référence à 30 jours ± 7 jours. Une valeur indisponible sur le dernier terrain ne fait pas remonter une ancienne mesure dans l’agrégat. La médiane demande trois instituts et l’écart interquartile cinq, avec interpolation de type 7. Le Radar affiche les observations datées séparément.
 
+Dans `/api/radar/index.json`, une série dont le tableau `history` est vide reprend le calendrier commun `emptyHistory` à la racine de l’index. Chaque semaine de ce calendrier compte zéro institut et une médiane indisponible (`null`). Dès qu’une semaine comporte une observation, la série conserve tout son calendrier. L’export `/api/radar/v1.json` fournit toujours les historiques complets dans `series[].history`.
+
 Le registre de disponibilité historique se base sur l’instant de publication attestée ou, à défaut, le premier constat public. L’arrêt des données et la disponibilité de l’édition sont conservés séparément. Le Studio publie des SVG par empreinte pour les paires qualifiées. La commande de conservation peut les archiver avec leurs données et leur provenance dans les limites déjà fixées.
