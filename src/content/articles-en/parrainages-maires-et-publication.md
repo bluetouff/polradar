@@ -4,7 +4,7 @@ title: 'How elected officials’ signatures get a candidate onto the French ball
 description: 'What 4,489 mayors told AMF and Cevipof, how the 500-signature rule works and when validated signatures are published.'
 ---
 
-**27.6%** of mayors who responded to an AMF and Cevipof survey said they were willing to sponsor a candidacy. The questionnaire ran from **5 October to 13 November 2026** and asked what elected officials would do if approached by a campaign. The table covers **4,489 mayors who responded** and gives no breakdown by candidate. [AMF–Cevipof survey, table on page 7](https://www.sciencespo.fr/cevipof/sites/sciencespo.fr.cevipof/files/SyntheseEnquete%20AMF_CEVIPOF_nov2026.pdf#page=7)
+**27.6%** of mayors who responded to an AMF and Cevipof survey said they were willing to sponsor a candidacy. The questionnaire ran from **5 October to 13 November 2026** and asked what elected officials would do if approached by a campaign. The table presents the responses of **4,489 mayors**, without breaking them down by candidate. [AMF–Cevipof survey, table on page 7](https://www.sciencespo.fr/cevipof/sites/sciencespo.fr.cevipof/files/SyntheseEnquete%20AMF_CEVIPOF_nov2026.pdf#page=7)
 
 <figure class="dossier-chart">
   <figcaption><strong>Would you sponsor a candidate if asked?</strong><span>Share of mayors who responded · AMF–Cevipof survey, November 2026</span></figcaption>

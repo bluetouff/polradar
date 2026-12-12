@@ -8,7 +8,7 @@ Fabien Roussel wants the French government to provide long-term funding to repai
 
 ## The proposed plan and the powers already in law
 
-Roussel wants the government to bring together local elected officials, local authorities, public operators and user associations to cost the works, set a timetable and determine how to pay for them. His statement calls for reducing leaks and upgrading water abstraction, treatment, storage and distribution. It gives no budget or completion date. [Fabien Roussel’s statement](https://www.pcf.fr/en_martinique_l_eau_n_est_pas_un_privilege_cest_un_droit)
+Roussel wants the government to bring together local elected officials, local authorities, public operators and user associations to cost the works, set a timetable and determine how to pay for them. His statement calls for reducing leaks and upgrading water abstraction, treatment, storage and distribution. Roussel does not say how much the work would cost or when it would be finished. [Fabien Roussel’s statement](https://www.pcf.fr/en_martinique_l_eau_n_est_pas_un_privilege_cest_un_droit)
 
 Martinique’s Assembly already has legal authority to act. Article 2 of the law of **30 June 2026** allows it to create and run a single water and sanitation authority until the next general renewal of the Assembly. The article sets out the Assembly’s powers. The network repairs Roussel calls for still need to be costed. [Law of 30 June, Article 2](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000054360967) · [French Communist Party statement](https://www.pcf.fr/en_martinique_l_eau_n_est_pas_un_privilege_cest_un_droit)
 
