@@ -4,6 +4,7 @@ import PollChart from './PollChart.astro';
 import { type DocumentedPoll, formatDate, sourceById } from '../lib/data';
 import { englishDate } from '../lib/english';
 import {
+  englishPollChoice,
   englishPollScenario,
   englishPollScore,
 } from '../lib/english-poll-labels';
@@ -118,7 +119,7 @@ const noIntention =
     <div id="poll-bars">
       {rankedPollResults(latest).map((result) => (
         <div class="poll-bar-row">
-          <span>{result.name}</span>
+          <span>{english ? englishPollChoice(result.name) : result.name}</span>
           <strong>{score(result)}</strong>
           {result.percentage !== null && (
             <svg
@@ -194,7 +195,7 @@ const noIntention =
         <label>
           <input type="checkbox" value={result.id} />
           <span class={`legend-color series-${pollColor(result.id)}`}></span>
-          <span>{result.name}</span>
+          <span>{english ? englishPollChoice(result.name) : result.name}</span>
         </label>
       ))}
     </div>

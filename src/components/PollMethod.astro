@@ -18,6 +18,7 @@ const date = english ? englishDate : formatDate;
 const question = poll.question?.status === 'verifiee' ? poll.question : null;
 const wording =
   question && english && englishPollCopy(question.wording, 'questions');
+const base = question && english && englishPollCopy(question.base, 'bases');
 const documents = poll.publicationDocuments;
 ---
 
@@ -53,8 +54,8 @@ const documents = poll.publicationDocuments;
           <blockquote lang={wording ? wording.language : 'fr'}>
             {wording ? wording.text : question?.wording}
           </blockquote>
-          <p lang="fr" data-poll-base>
-            {question?.base}
+          <p lang={base ? base.language : 'fr'} data-poll-base>
+            {base ? base.text : question?.base}
           </p>
           <p class="poll-file-reference">
             <a
@@ -124,7 +125,7 @@ const documents = poll.publicationDocuments;
     >
       <div data-poll-documents hidden={!documents.length}>
         <h3>{t('Publications retrouvées', 'Documented publications')}</h3>
-        <PollPublicationDocuments documents={documents} />
+        <PollPublicationDocuments documents={documents} {language} />
       </div>
       <a
         class="poll-file-report"

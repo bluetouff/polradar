@@ -320,7 +320,8 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
                   {englishCoveragePerimeter(review.perimeter).text}
                 </span>
                 <span class="en-note">
-                  {review.reviewed} of {review.total} sections reviewed
+                  {review.reviewed} of {review.total}{' '}
+                  {review.total === 1 ? 'section' : 'sections'} reviewed
                 </span>
               </summary>
               <p class="en-note">
@@ -392,8 +393,9 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
     <section class="en-panel en-stack" id="policy-archive">
       <h2>Archived positions</h2>
       <p>
-        {archives.length} earlier records. This section covers previous
-        campaigns and statements.
+        {archives.length}
+        {archives.length === 1 ? ' record' : ' records'} from previous campaigns
+        and statements
       </p>
       <a href={frenchPath + '#archives-2022'} hreflang="fr">
         Read the French archive

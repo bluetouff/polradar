@@ -73,7 +73,7 @@ function ballotCard(b: ParliamentaryBallot, register: Register) {
   );
   if (b.totaux.contre !== null)
     result.append(
-      ` · ${b.totaux.contre} ${en ? 'against' : 'contre'} · ${b.totaux.abstention} abstentions`,
+      ` · ${b.totaux.contre} ${en ? 'against' : 'contre'} · ${b.totaux.abstention} ${en && b.totaux.abstention === 1 ? 'abstention' : 'abstentions'}`,
     );
   const list = element('ul', '', 'parl-positions');
   list.setAttribute('aria-label', en ? 'Named votes' : 'Positions nominatives');

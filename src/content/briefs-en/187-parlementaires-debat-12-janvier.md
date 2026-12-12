@@ -7,4 +7,4 @@ alt: 'Four microphones on a curved debate table.'
 
 The parliamentarians propose applying the same rules as they question each candidate about their priorities, how they would pay for them and how they would put them into practice. On 6 December, Édouard Philippe agreed in principle to the meeting on _Franc-jeu_, broadcast by France 2 and France Inter. The open letter calls for a debate on the candidates’ programmes. The candidates have yet to agree on a selection process. [Interview at 12 min 10 sec](https://www.youtube.com/watch?v=bZfori3hMI4&t=730s) · [Public Sénat’s analysis](https://www.youtube.com/watch?v=fy7dL2V-hZ0)
 
-[Compare the programmes](/comparer/) · [See the December Odoxa scenarios](/dossiers/odoxa-lisnard-premier-et-second-tour-decembre-2026/) · [Follow the campaign timeline](/campagne/)
+[Compare the programmes](/en/compare/) · [See the December Odoxa scenarios](/en/explainers/odoxa-lisnard-premier-et-second-tour-decembre-2026/) · [Follow the campaign timeline](/en/campaign/)

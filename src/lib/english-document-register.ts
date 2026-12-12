@@ -66,6 +66,81 @@ export function englishDocumentSection(
 }
 
 const authorLabels = new Map([
+  ['Campagne Mélenchon 2027', 'Mélenchon’s 2027 campaign'],
+  ['Campagne Francis Lalanne', 'Francis Lalanne’s campaign'],
+  ['Campagne Anasse Kazib 2027', 'Anasse Kazib’s 2027 campaign'],
+  [
+    'Éric Zemmour · vidéo CNews et Europe 1',
+    'Éric Zemmour · video from CNews and Europe 1',
+  ],
+  ['Marine Le Pen, reprise de LCI', 'Marine Le Pen · clip from LCI'],
+  [
+    'LCI · vidéo publiée par Gabriel Attal',
+    'LCI · video posted by Gabriel Attal',
+  ],
+  [
+    'LCI (rediffusion par le Rassemblement national)',
+    'LCI (rebroadcast by Rassemblement national)',
+  ],
+  [
+    'LCI · Restos du Cœur (rediffusion par le RN)',
+    'LCI · Restos du Cœur (rebroadcast by the RN)',
+  ],
+  [
+    'Jean-Luc Mélenchon, reprise de franceinfo',
+    'Jean-Luc Mélenchon · clip from franceinfo',
+  ],
+  ['Équipe de campagne de Delphine Batho', 'Delphine Batho’s campaign team'],
+  ['Équipe de campagne d’Édouard Philippe', 'Édouard Philippe’s campaign team'],
+  ['Assemblée nationale', 'National Assembly'],
+  ['Commission des sondages', 'French Polling Commission'],
+  ['Études économiques de BNP Paribas', 'BNP Paribas Economic Research'],
+  [
+    'Parti communiste français, section de Loos',
+    'French Communist Party, Loos branch',
+  ],
+  [
+    'Fayard, extrait diffusé par Numilog',
+    'Fayard, excerpt distributed by Numilog',
+  ],
+  ['Ministère de l’Intérieur', 'Ministry of the Interior'],
+  ['LCI et Les Restos du Cœur', 'LCI and Les Restos du Cœur'],
+  ['BFMTV et RMC', 'BFMTV and RMC'],
+  ['BFMTV et Le Figaro', 'BFMTV and Le Figaro'],
+  ['SQOOL TV et Les Indécis', 'SQOOL TV and Les Indécis'],
+  [
+    'ADN Tourisme, ANETT, CAT et INNTO France',
+    'ADN Tourisme, ANETT, CAT and INNTO France',
+  ],
+  ['Site de campagne de David Saforcada', 'David Saforcada’s campaign website'],
+  ['Éric Zemmour · chaîne de campagne', 'Éric Zemmour’s campaign channel'],
+  ['Campagne de Francis Lalanne', 'Francis Lalanne’s campaign'],
+  [
+    'Site de campagne de Rémi Revillon d’Apreval',
+    'Rémi Revillon d’Apreval’s campaign website',
+  ],
+  ['Site de campagne de Serge Tinland', 'Serge Tinland’s campaign website'],
+  ['Campagne de Raphaël Glucksmann', 'Raphaël Glucksmann’s campaign'],
+  ['Campagne de Marine Le Pen', 'Marine Le Pen’s campaign'],
+  ['Marine Le Pen · chaîne officielle', 'Marine Le Pen’s official channel'],
+  ['Campagne de Fabien Roussel', 'Fabien Roussel’s campaign'],
+  ['Marine Le Pen · chaîne de campagne', 'Marine Le Pen’s campaign channel'],
+  ['Marine Le Pen · site de campagne', 'Marine Le Pen’s campaign website'],
+  [
+    'Jean-Luc Mélenchon · chaîne officielle',
+    'Jean-Luc Mélenchon’s official channel',
+  ],
+  ['Campagne de Natacha Polony', 'Natacha Polony’s campaign'],
+  [
+    'Site de campagne de Bruno Retailleau',
+    'Bruno Retailleau’s campaign website',
+  ],
+  [
+    'Bruno Retailleau · site de campagne',
+    'Bruno Retailleau’s campaign website',
+  ],
+  ['Campagne de Teddy Riner', 'Teddy Riner’s campaign'],
+  ['Campagne de Jean-Luc Mélenchon', 'Jean-Luc Mélenchon’s campaign'],
   [
     'Antoine Waechter, Bruno Ladsous et Erwan Rohou, pour le Mouvement Écologiste Indépendant',
     'Antoine Waechter, Bruno Ladsous and Erwan Rohou, for the Mouvement Écologiste Indépendant',
@@ -136,6 +211,9 @@ const types: Record<string, string> = {
   'Programme synthétique': 'Programme summary',
   'Page du programme': 'Programme page',
   'Livret thématique': 'Thematic booklet',
+  entretien: 'Interview',
+  debat: 'Debate',
+  declaration: 'Statement',
   Entretien: 'Interview',
   'Livre blanc': 'White paper',
   'Livret de campagne · PDF': 'Campaign booklet (PDF)',

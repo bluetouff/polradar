@@ -67,7 +67,7 @@ const controls = [
   {
     key: 'primaryBalance',
     label: english ? 'Primary balance' : 'Solde primaire',
-    unit: english ? 'points of GDP' : 'pts de PIB',
+    unit: english ? '% of GDP' : 'pts de PIB',
     min: -6,
     max: 3,
   },
@@ -127,7 +127,7 @@ const legendLabels = [
                     {(key === 'primaryBalance' ? signed : number).format(
                       value,
                     ) +
-                      (english && unit === '%' ? '' : ' ') +
+                      (english && unit.startsWith('%') ? '' : ' ') +
                       unit}
                   </option>
                 );
@@ -170,7 +170,7 @@ const legendLabels = [
             {signed.format(initialDebtAssumptions.primaryBalance)}
           </strong>{' '}
           {english
-            ? 'points of GDP. The illustration holds these assumptions constant for ten years.'
+            ? '% of GDP. These assumptions stay the same for ten years.'
             : 'points de PIB. Ces hypothèses illustratives restent constantes sur dix ans.'}
         </p>
         <div class="debt-summary">
@@ -194,7 +194,7 @@ const legendLabels = [
             </span>
             <strong class="scenario-number">
               <span data-stabilizing>{signed.format(stabilizingBalance)}</span>{' '}
-              {english ? 'points of GDP' : 'pt de PIB'}
+              {english ? '% of GDP' : 'pt de PIB'}
             </strong>
           </p>
         </div>
@@ -439,7 +439,7 @@ const legendLabels = [
       });
       if (announcement) {
         announcement.textContent = english
-          ? `The debt ratio after ten years is ${ratio}% of GDP. A primary balance of ${signed.format(stabilizingBalance)} points of GDP would stabilise the starting ratio.`
+          ? `The debt ratio after ten years is ${ratio}% of GDP. A primary balance of ${signed.format(stabilizingBalance)}% of GDP would stabilise the starting ratio.`
           : `Ratio de dette au terme des dix ans, ${ratio} % du PIB. Solde primaire stabilisant, ${signed.format(stabilizingBalance)} points de PIB.`;
       }
     });

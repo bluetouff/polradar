@@ -5,7 +5,7 @@ const notes: Record<string, Record<string, string>> = {
     'attal-semaine-quatre-jours-heures-mensuelles':
       'Spread the same monthly hours over four days a week where the work allows it.',
     'arthaud-reduire-journees-cadences-canicule':
-      'Shorten the working day and slow the pace during extreme heat. The proposal gives no weekly hours.',
+      'Shorten the working day and slow the pace during extreme heat. The proposal does not specify how many hours people would work each week.',
     'melenchon-travail-2':
       'Keep the general 35-hour week, move arduous and night work to 32 hours and then extend the shorter week by collective agreement.',
     'philippe-travail-1':
@@ -18,7 +18,7 @@ const notes: Record<string, Record<string, string>> = {
   smic: {
     'tondelier-travail-1': 'A target of €2,000 gross a month from 2027.',
     'becht-contrat-travail-unique-transferable':
-      'The portable employment contract would guarantee at least the minimum wage. The passage uses the statutory rate as the benchmark and gives no replacement figure.',
+      'The portable employment contract would guarantee at least the minimum wage. The statutory rate would remain the benchmark.',
     'villepin-reserver-aux-partenaires-sociaux-certains-choix-sur-les-salaires-et-le-temps-de':
       'Give unions and employers responsibility for the annual minimum wage adjustment under a constitutional charter yet to be defined.',
     'philippe-travail-2':
@@ -58,7 +58,7 @@ const notes: Record<string, Record<string, string>> = {
   },
   'impot-sur-le-revenu': {
     'durif-supprimer-fiscalite':
-      'The programme would remove all taxes and gives no replacement tax rates.',
+      'The programme proposes abolishing all taxes. It does not specify rates for any replacement taxes.',
     'retailleau-moduler-la-deduction-des-interets-immobiliers-selon-le-nombre-denfants':
       'Deduct 50% of mortgage interest on the main home with one dependent child under 18, 75% with two and 100% with three or more. Eligible interest would be capped using an official reference rate.',
     'retailleau-instaurer-un-revenu-familial-de-240-euros-par-mois-et-par-enfant-mineur':
@@ -68,9 +68,9 @@ const notes: Record<string, Record<string, string>> = {
     'becht-porter-progressivement-la-consultation-du-generaliste-a-40-euros':
       'Raise the GP appointment fee gradually to €40, including preventive care. Reimbursement by GP category remains open.',
     'villepin-reste-charge-selon-revenu':
-      'Cap annual out-of-pocket spending according to income. The programme gives no scale.',
+      'Cap annual out-of-pocket spending according to income. The programme does not say how the cap would vary with income.',
     'branco-referendum-depassements-honoraires':
-      'Tighten limits on extra medical fees and hold a referendum on abolishing them. The programme gives no amount.',
+      'Tighten limits on extra medical fees and hold a referendum on abolishing them. The proposed limit is unspecified.',
     'ecologistes-plafonner-les-depassements-des-specialistes-a-la-moitie-du-tarif-de-la-secur':
       'Cap specialists’ extra fees at half the statutory reimbursement rate and prohibit them for the lower-income half of households.',
     'batho-ppl-deserts-medicaux-sans-majoration-medecin-traitant':
@@ -80,7 +80,7 @@ const notes: Record<string, Record<string, string>> = {
     'roussel-secu-generaliser-tiers-payant':
       'Expand direct billing to reduce what patients have to pay upfront. The change concerns when the patient pays.',
     'bonnal-augmenter-franchises-medicales-participations':
-      'Increase medical deductibles and flat patient charges. The proposal gives no new amounts.',
+      'Increase medical deductibles and flat patient charges. The proposal does not say how much patients would pay.',
     'tinland-soins-gratuits':
       'Aim for free healthcare, explicitly including unemployed, older and vulnerable people. The rates have yet to be specified.',
     'saforcada-charte-evaluer-franchises-et-tiers-payant-cible':
@@ -88,27 +88,27 @@ const notes: Record<string, Record<string, string>> = {
   },
   'abonnement-transports': {
     'roussel-mobilites-renforcer-prise-en-charge-abonnements':
-      'Increase employer support for travel passes. The booklet cites cases at 75% and gives no general rate.',
+      'Increase employer support for travel passes. The booklet cites examples of employers covering 75% of the cost but proposes no standard rate.',
     'ecologistes-creer-un-abonnement-climat-mensuel-pour-les-transports-collectifs':
       'An income-related monthly or annual pass would cover trains, metro, buses and bike sharing. No prices are given.',
     'place-publique-ticket-climat-transports-quotidiens':
       'Offer a fixed-price national ticket for everyday travel, initially for young people and people on low or insecure incomes. The amount remains open.',
     'attal-social-2':
-      'The single-parent card would offer transport benefits. The programme gives no amount.',
+      'The single-parent card would offer transport benefits. The programme does not say how much cardholders would save.',
     'glucksmann-pass-mobilite-jeunes':
       'A sustainable mobility pass would cost €1 a day for under-25s. Raphaël Glucksmann and Yannick Jadot’s booklet leaves open which networks would be covered.',
     'villepin-relier-chaque-prefecture-a-ses-sous-prefectures-par-un-service-quotidien':
-      'Provide daily services between prefectures and subprefectures at a common price per kilometre. The programme gives no price.',
+      'Provide daily services between prefectures and subprefectures at a common price per kilometre. The programme does not specify the fare per kilometre.',
     'saforcada-charte-tarification-sociale-services-parents-isoles':
       'Expand reduced transport fares for single parents. The prices and eligibility rules remain open.',
     'renaissance-climat-titre-transport-unique-regional':
-      'Make one ticket standard in each region to simplify journeys. The document gives no subscription price.',
+      'Introduce a single ticket for travel across each region. The document does not say how much a travel pass would cost.',
     'hatchikian-participation-transports-cantines-cumul-aides':
       'End free transport and school meals in the schemes covered when total support exceeds €2,000 a month. Households would contribute towards the actual cost.',
   },
   creche: {
     'attal-social-livret-creches':
-      'Use a savings account to finance additional nursery places. The campaign gives no change to the fees parents pay.',
+      'Use a savings account to finance additional nursery places. The campaign does not say whether parents would pay different fees.',
     'attal-social-2':
       'Use the single-parent card to make it easier to obtain childcare. The details are still open.',
     'retailleau-relever-les-aides-de-lemployeur-pour-la-garde-denfants':
@@ -122,7 +122,7 @@ const notes: Record<string, Record<string, string>> = {
     'glucksmann-creer-statut-familles-monoparentales-garde-et-pensions':
       'Raphaël Glucksmann would give single-parent families priority for nursery places and offer them more flexible childcare hours.',
     'tinland-conge-parental-et-garde':
-      'Raise childcare support and increase public childcare provision. The programme gives no amount or number of places.',
+      'Raise childcare support and increase public childcare provision. The programme does not say how much support families would receive or how many places would be available.',
     'attal-social-professionnels-enfance':
       'Train 200,000 early years workers by 2030 to enable nurseries to add places. The figure counts workers trained.',
     'retailleau-ouvrir-avance-immediate-petite-enfance-apa-pch':
@@ -160,11 +160,11 @@ const notes: Record<string, Record<string, string>> = {
     'mikolajczak-social-cheque-energie':
       'Équinoxe’s alternative budget estimates about seven million recipient households and an average voucher of about €285.',
     'hatchikian-supprimer-cheque-energie':
-      'Replace the voucher with a price cut that the programme expects from renationalising the energy sector. It gives no rate for individual households.',
+      'Replace the voucher with a price cut that the programme expects from renationalising the energy sector. It does not estimate how much households would save.',
   },
   retraite: {
     'hatchikian-retraites-planchers-cotisation':
-      'The programme distinguishes ten contribution years for a minimum pension from twenty years contributed in France for pension eligibility. It leaves the interaction of those rules open.',
+      'The programme sets two conditions, ten years of contributions for a minimum pension and twenty years of contributions in France to qualify for a pension. It does not explain how the two rules would work together.',
   },
 };
 
@@ -175,5 +175,6 @@ export function englishSimulatorPositions(
   return coverage.positions.map((position) => ({
     ...position,
     detail: notes[key]?.[position.measure],
+    detailLanguage: 'en' as const,
   }));
 }

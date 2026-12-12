@@ -121,14 +121,19 @@ const format = new Intl.NumberFormat(en ? 'en-GB' : 'fr-FR');
       <p>
         {format.format(group.rows.length)}{' '}
         {en
-          ? 'roll calls with a named vote or a voting clarification in the register.'
+          ? (group.rows.length === 1 ? 'roll call' : 'roll calls') +
+            ' with a recorded individual vote or a clarification in the register.'
           : 'scrutins avec une position ou une mise au point nominative dans le registre.'}
         {europeDay && (
           <>
             {' '}
             {en ? 'The sitting included' : 'La séance compte'}{' '}
             {format.format(europeDay.nominaux)}{' '}
-            {en ? 'roll-call votes in total.' : 'scrutins par appel nominal.'}
+            {en
+              ? europeDay.nominaux === 1
+                ? 'roll-call vote in total.'
+                : 'roll-call votes in total.'
+              : 'scrutins par appel nominal.'}
           </>
         )}
       </p>
@@ -248,7 +253,8 @@ const format = new Intl.NumberFormat(en ? 'en-GB' : 'fr-FR');
                   </strong>
                 )}
                 {b.pour} {en ? 'for' : 'pour'} · {b.contre}{' '}
-                {en ? 'against' : 'contre'} · {b.abstentions} abstentions
+                {en ? 'against' : 'contre'} · {b.abstentions}{' '}
+                {en && b.abstentions === 1 ? 'abstention' : 'abstentions'}
               </p>
               {b.totauxComptes?.length && (
                 <small>

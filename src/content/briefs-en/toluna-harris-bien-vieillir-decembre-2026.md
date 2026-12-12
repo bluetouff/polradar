@@ -9,4 +9,4 @@ alt: 'A walking stick against an armchair beside a reading lamp.'
 
 The online survey ran from 20 to 23 November among a representative sample of **1,039 people** in France aged 18 and over, using quotas and weighting. [Method, page 3](https://tolunacorporate.com/wp-content/uploads/2026/12/Rapport-Toluna-Harris-Observatoire-de-la-sante-Le-bien-vieillir-Vague-38-RTL-PRO-BTP.pdf#page=3)
 
-[Compare proposals on support with daily life](/en/questions/social-handicap-et-autonomie/) · [See the proposed safeguards in nursing homes](/en/questions/sante-ehpad-qualite/) · [Browse health policy](/themes/sante/) · [View the Toluna Harris Interactive survey record](/sondages/enquetes/#toluna-harris-bien-vieillir-decembre-2026)
+[Compare proposals on support with daily life](/en/questions/social-handicap-et-autonomie/) · [See the proposed safeguards in nursing homes](/en/questions/sante-ehpad-qualite/) · [Browse health policy](/en/topics/health/) · [View the Toluna Harris Interactive survey record](/en/polls/other-studies/#toluna-harris-bien-vieillir-decembre-2026)

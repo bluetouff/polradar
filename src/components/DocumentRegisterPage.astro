@@ -85,7 +85,9 @@ const names = new Map(
         ? facet.rows.length +
           t(
             ' références rattachées à ce dossier.',
-            ' source references in this selection.',
+            facet.rows.length === 1
+              ? ' source in this selection.'
+              : ' sources in this selection.',
           )
         : documents.length +
           t(
@@ -116,7 +118,10 @@ const names = new Map(
     </a>
   </p>
   {english && (
-    <p>Source titles and passage labels follow the original documents.</p>
+    <p>
+      Open a policy record to read the proposal in English. Source references
+      show where to find the passage in the original document.
+    </p>
   )}
   <nav
     class="document-facets"
@@ -206,13 +211,19 @@ const names = new Map(
           {d.organization && (
             <div>
               <dt>{t('Organisation', 'Organisation')}</dt>
-              <dd>{d.organization}</dd>
+              <dd>
+                {english
+                  ? englishDocumentAuthor(d.organization)
+                  : d.organization}
+              </dd>
             </div>
           )}
           {d.publisher && d.publisher !== d.organization && (
             <div>
               <dt>{t('Éditeur', 'Publisher')}</dt>
-              <dd>{d.publisher}</dd>
+              <dd>
+                {english ? englishDocumentAuthor(d.publisher) : d.publisher}
+              </dd>
             </div>
           )}
         </dl>
@@ -237,7 +248,12 @@ const names = new Map(
             {d.candidates.length > 3
               ? t(' et ', ' and ') +
                 (d.candidates.length - 3) +
-                t(' autres dossiers', ' other profiles')
+                t(
+                  ' autres dossiers',
+                  d.candidates.length === 4
+                    ? ' other profile'
+                    : ' other profiles',
+                )
               : ''}
           </p>
         )}
@@ -347,7 +363,9 @@ const names = new Map(
               (english ? (
                 <details>
                   <summary>
-                    Show the other {d.passages.length - 2} passages
+                    {d.passages.length === 3
+                      ? 'Show the remaining passage'
+                      : `Show the other ${d.passages.length - 2} passages`}
                   </summary>
                   <ul>
                     {d.passages.slice(2).map((p) => (

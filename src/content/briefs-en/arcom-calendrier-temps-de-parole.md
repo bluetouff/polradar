@@ -7,4 +7,4 @@ From 4 January to 15 March 2027, radio and television broadcasters must allocate
 
 From 16 March to 4 April, the fairness requirement also applies to airtime devoted to the candidates on the official list, under comparable scheduling conditions. The tally includes items devoted mainly to one candidate, with an exception for items explicitly unfavourable to that candidate.
 
-Equal airtime applies from 5 to 16 April for the first round and from 19 to 30 April for the two runoff candidates. [Polradar’s monthly broadcasts data](/temps-de-parole/) cover the period before this timetable takes effect.
+Equal airtime applies from 5 to 16 April for the first round and from 19 to 30 April for the two runoff candidates. [Polradar’s monthly broadcasts data](/en/media-airtime/) cover the period before this timetable takes effect.

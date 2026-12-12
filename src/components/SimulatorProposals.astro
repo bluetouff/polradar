@@ -13,7 +13,12 @@ import simulatorNotes from '../data/english-simulator-position-notes.json';
 interface Props {
   id: string;
   heading: string;
-  positions: { measure: string; detail?: string; calculated?: boolean }[];
+  positions: {
+    measure: string;
+    detail?: string;
+    detailLanguage?: 'en' | 'fr';
+    calculated?: boolean;
+  }[];
   compact?: boolean;
   language?: 'fr' | 'en';
 }
@@ -55,7 +60,13 @@ for (const position of positions) {
   const translation = english ? englishPolicy(measure) : undefined;
   const note = position.detail;
   const reviewedNote =
-    english && note && Object.hasOwn(notes, note) ? notes[note] : undefined;
+    english && note
+      ? position.detailLanguage === 'en'
+        ? note
+        : Object.hasOwn(notes, note)
+          ? notes[note]
+          : undefined
+      : undefined;
   const topic =
     translation && englishTopics.find(({ id }) => id === measure.theme);
   const href =
@@ -99,8 +110,9 @@ const registry = [...groups].sort(([a], [b]) => a.localeCompare(b, 'fr'));
         {heading}
       </h2>
       <p data-proposal-count role="status">
-        {positions.length} {english ? 'proposal' : 'proposition'}
-        {positions.length === 1 ? '' : 's'}
+        {positions.length}{' '}
+        {(english ? 'proposal' : 'proposition') +
+          (positions.length === 1 ? '' : 's')}
       </p>
     </div>
     {registry.length > 1 && !compact && (

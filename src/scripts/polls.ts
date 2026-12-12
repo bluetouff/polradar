@@ -8,6 +8,8 @@ import {
 } from './ui';
 import { english, t } from './browser-copy';
 import {
+  englishPollCopy,
+  englishPollChoice,
   englishPollScenario,
   englishPollScore,
 } from '../lib/english-poll-labels';
@@ -107,7 +109,7 @@ async function start() {
       label.append(
         input,
         el('span', undefined, `legend-color series-${pollColor(result.id)}`),
-        el('span', result.name),
+        el('span', english ? englishPollChoice(result.name) : result.name),
       );
       input.addEventListener('change', () => {
         active = input.checked
@@ -297,7 +299,7 @@ async function start() {
     for (const result of rankedPollResults(poll)) {
       const row = el('div', undefined, 'poll-bar-row');
       row.append(
-        el('span', result.name),
+        el('span', english ? englishPollChoice(result.name) : result.name),
         el(
           'strong',
           english ? englishPollScore(result) : pollScoreLabel(result),
@@ -426,7 +428,7 @@ async function start() {
         poll.fieldworkStart,
         poll.fieldworkEnd,
         poll.published ?? '',
-        result.name,
+        english ? englishPollChoice(result.name) : result.name,
         result.percentage === null ? '' : String(result.percentage),
         data.sources.find(
           (source) => source.id === (poll.resultSource ?? poll.noticeSource),
@@ -438,7 +440,9 @@ async function start() {
         ...(question?.status === 'verifiee'
           ? [
               question.wording,
-              question.base,
+              english
+                ? englishPollCopy(question.base, 'bases').text
+                : question.base,
               data.sources.find((s) => s.id === question.sourceId)!.url +
                 '#page=' +
                 question.page,
@@ -457,7 +461,15 @@ async function start() {
           : [t('Non établie', 'Unverified'), '', '', '', '']),
         (poll.publicationDocuments ?? [])
           .map((doc) =>
-            [doc.label, doc.publisher, doc.date, doc.localTime, doc.url]
+            [
+              english
+                ? englishPollCopy(doc.label, 'publications').text
+                : doc.label,
+              doc.publisher,
+              doc.date,
+              doc.localTime,
+              doc.url,
+            ]
               .filter(Boolean)
               .join(' · '),
           )

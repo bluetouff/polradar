@@ -9,4 +9,4 @@ Short-term borrowing follows a separate schedule. On 30 November, the AFT auctio
 
 Maastricht public debt measures outstanding debt across general government, including central government, local authorities and social security administrations. Insee reported debt of €3,595.5 billion at the end of June 2026, equivalent to 119.0% of GDP. The end-September figure is due on 18 December. [Insee release](https://www.insee.fr/fr/statistiques/9053525)
 
-[Compare public debt scenarios](/economie/scenarios/dette/).
+[Compare public debt scenarios](/en/simulators/public-debt/).

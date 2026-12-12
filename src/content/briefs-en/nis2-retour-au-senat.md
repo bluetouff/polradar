@@ -10,4 +10,4 @@ milestones:
 
 The bill amended by the deputies is now in the Senate’s legislative file. It includes provisions on securing essential services, on IT service providers and on informing users of certain incidents. The bill is still going through Parliament.
 
-[Read the bill sent to the Senate](https://www.senat.fr/leg/pjl26-189.html) · [Analysis and voting breakdown](/dossiers/nis2-vote-assemblee-senat/)
+[Read the bill sent to the Senate](https://www.senat.fr/leg/pjl26-189.html) · [Analysis and voting breakdown](/en/explainers/nis2-vote-assemblee-senat/)

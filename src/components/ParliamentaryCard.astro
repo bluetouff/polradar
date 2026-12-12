@@ -47,7 +47,7 @@ const displayChoice = (vote: string | null) =>
     {' · '}
     {b.totaux.pour} {en ? 'for' : 'pour'}
     {b.totaux.contre !== null &&
-      ` · ${b.totaux.contre} ${en ? 'against' : 'contre'} · ${b.totaux.abstention} abstentions`}
+      ` · ${b.totaux.contre} ${en ? 'against' : 'contre'} · ${b.totaux.abstention} ${en && b.totaux.abstention === 1 ? 'abstention' : 'abstentions'}`}
   </p>
   <ul
     class="parl-positions"

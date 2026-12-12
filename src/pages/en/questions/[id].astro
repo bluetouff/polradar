@@ -76,11 +76,11 @@ const covered = new Set(original.candidateIds);
 const direct = documented.filter(({ id }) => covered.has(id));
 const other = documented.filter(({ id }) => !covered.has(id));
 const reviewed = new Set(original.reviews.map(({ candidate }) => candidate));
+const answerCount = original.candidateIds.length;
 const coverageLabel =
-  original.candidateIds.length +
-  ' of ' +
-  activeCandidates.length +
-  ' tracked profiles have a sourced answer.';
+  answerCount === 0
+    ? `We found no direct answer for any of the ${activeCandidates.length} candidates we track.`
+    : `We found a direct answer for ${answerCount === 1 ? 'one' : answerCount} of the ${activeCandidates.length} candidates we track.`;
 const compareTopic = englishTopics.find(({ id }) => id === original.theme);
 const compareUrl =
   compareTopic && direct[0]
@@ -199,9 +199,9 @@ const compareUrl =
   >
     <h2 id="question-coverage">About the coverage</h2>
     <p class="en-lede">
-      <span data-en-question-coverage>{coverageLabel}</span> Related passages
-      and joint campaign texts are available as context. The count uses direct
-      answers assigned to the tracked profiles in this edition.
+      <span data-en-question-coverage>{coverageLabel}</span> We include related
+      passages and joint campaign statements for context, but they do not count
+      as direct answers.
     </p>
     {original.reviews.length > 0 && (
       <details>

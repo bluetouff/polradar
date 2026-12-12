@@ -38,7 +38,12 @@ export function renderPollMethod(
       : { text: question.wording, language: 'fr' };
     blockquote.textContent = copy.text;
     blockquote.lang = copy.language;
-    verified.querySelector('[data-poll-base]')!.textContent = question.base;
+    const base = verified.querySelector<HTMLElement>('[data-poll-base]')!;
+    const respondents = english
+      ? englishPollCopy(question.base, 'bases')
+      : { text: question.base, language: 'fr' };
+    base.textContent = respondents.text;
+    base.lang = respondents.language;
     const link = verified.querySelector<HTMLAnchorElement>(
       '[data-poll-question-link]',
     )!;
@@ -86,8 +91,11 @@ export function renderPollMethod(
   publications.hidden = !documents.length;
   const rows = documents.map((doc) => {
     const row = el('li');
-    const link = anchor(`${doc.label} · ${doc.publisher}`, doc.url);
-    link.lang = 'fr';
+    const copy = english
+      ? englishPollCopy(doc.label, 'publications')
+      : { text: doc.label, language: 'fr' };
+    const link = anchor(`${copy.text} · ${doc.publisher}`, doc.url);
+    link.lang = copy.language;
     link.rel = 'noreferrer';
     const stamp = el('span');
     if (doc.date) {

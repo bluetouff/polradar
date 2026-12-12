@@ -5,4 +5,4 @@ alt: 'A television and a control box represent broadcasting regulation.'
 
 At his rally at the Zénith de Toulon on Saturday 21 November, Éric Zemmour said he would abolish Arcom, France’s regulator for audiovisual and digital communications, if elected. In his speech, he argued for the measure on freedom of expression grounds.
 
-Sarah Knafo, a Reconquête MEP, spoke before him. Zemmour posted his full speech online. [Read the proposal to abolish Arcom](/mesures/zemmour-suppression-arcom/).
+Sarah Knafo, a Reconquête MEP, spoke before him. Zemmour posted his full speech online. [Read the proposal to abolish Arcom](/en/records/zemmour-suppression-arcom/).

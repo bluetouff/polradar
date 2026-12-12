@@ -6,7 +6,10 @@ import {
   fieldwork,
   type EnglishPoll,
 } from '../lib/english-polls';
-import { englishPollScenarioTitle } from '../lib/english-poll-labels';
+import {
+  englishPollScenarioTitle,
+  englishPollMargin,
+} from '../lib/english-poll-labels';
 
 interface Props {
   poll: EnglishPoll;
@@ -65,10 +68,10 @@ const count = new Intl.NumberFormat('en-GB');
           </p>
           {evidence.margin && (
             <p class="en-note">
-              Reported margin of error: {evidence.margin.min} to{' '}
-              {evidence.margin.max} percentage points at{' '}
-              {evidence.margin.confidence}% confidence. The range is for the
-              survey.
+              Reported margin of error:{' '}
+              {englishPollMargin(evidence.margin.min, evidence.margin.max)} at{' '}
+              {evidence.margin.confidence}% confidence for the survey as a
+              whole.
             </p>
           )}
           {copy.question && evidence.question && (

@@ -342,3 +342,37 @@ test('an English response opens the individual record of the cited version', asy
     policy.versionId,
   );
 });
+
+test('the English Studio aligns revision, time window, evidence and links', async ({
+  request,
+}) => {
+  const revision = (await (await request.get('/build.json')).json())
+    .sourceCommit;
+  const csv = await (
+    await request.get('/en/studio/assets/evolution-ce-qui-a-change-csv.txt')
+  ).text();
+  const [header, ...rows] = csv
+    .trim()
+    .split(/\r?\n/)
+    .map((line) => line.slice(1, -1).split('","'));
+  expect(header.slice(0, 5)).toEqual([
+    'Revision',
+    'Method version',
+    'Reviewed',
+    'Window start (inclusive)',
+    'Window end (exclusive)',
+  ]);
+  expect(header.slice(-3)).toEqual([
+    'Earlier source',
+    'Later source',
+    'Polradar record',
+  ]);
+  expect(rows.length).toBeGreaterThan(0);
+  for (const row of rows) {
+    expect(row).toHaveLength(header.length);
+    expect(row[0]).toBe(revision);
+    for (const date of row.slice(2, 5))
+      expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    for (const source of row.slice(-3)) expect(source).toMatch(/^https:\/\//);
+  }
+});
