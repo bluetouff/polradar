@@ -1,4 +1,9 @@
 ---
+import { evidenceTarget } from '../lib/english-evidence';
+import { readingNote } from '../lib/english-reference';
+import { englishPolicyFields } from '../lib/english-policy-fields';
+import { englishDate } from '../lib/english';
+import { measureById } from '../lib/data';
 import { formatDate, type MeasureVersion } from '../lib/data';
 import {
   documentaryLabel,
@@ -7,9 +12,13 @@ import {
 import { digitalLawProofAnchor } from '../lib/digital-law.mjs';
 
 interface Props {
+  language?: 'en' | 'fr';
   paths: { relation: DocumentaryRelation; version: MeasureVersion }[];
 }
-const { paths } = Astro.props;
+const { paths, language = 'fr' } = Astro.props;
+const english = language === 'en';
+const t = (fr: string, en: string) => (english ? en : fr);
+const copy = (s: string) => (english ? readingNote(s).text : s);
 ---
 
 <section
@@ -18,63 +27,98 @@ const { paths } = Astro.props;
   aria-labelledby="titre-parcours-juridique"
   tabindex="-1"
 >
-  <h3 id="titre-parcours-juridique">Parcours juridique</h3>
+  <h3 id="titre-parcours-juridique">
+    {t('Parcours juridique', 'Legal steps')}
+  </h3>
   {paths.map(({ relation, version }) => {
     const anchor = digitalLawProofAnchor(relation.target.id, version.id);
+    const fields = english
+      ? englishPolicyFields(measureById(version.measureId), version, [
+          'timing',
+          'financing',
+        ])
+      : null;
     return (
       <section id={anchor} aria-labelledby={anchor + '-titre'} tabindex="-1">
-        <h4 id={anchor + '-titre'}>{documentaryLabel(relation.target)}</h4>
+        <h4 id={anchor + '-titre'}>
+          {english
+            ? evidenceTarget(relation.target).text
+            : documentaryLabel(relation.target)}
+        </h4>
         <ol class="legal-steps">
           <li>
-            <h5>Proposition sourcée</h5>
-            <p>{relation.justification}</p>
-            <a href={relation.origin.url}>
-              Version {version.number} de la fiche
+            <h5>{t('Proposition sourcée', 'Documented proposal')}</h5>
+            <p>{copy(relation.justification)}</p>
+            <a href={english ? '#' + version.id : relation.origin.url}>
+              {t(
+                'Version ' + version.number + ' de la fiche',
+                'Record version ' + version.number,
+              )}
             </a>
           </li>
           <li>
-            <h5>Droit applicable</h5>
+            <h5>{t('Droit applicable', 'Applicable law')}</h5>
             {relation.date && (
               <p>
-                Vérifié le{' '}
+                {t('Vérifié le', 'Checked on')}{' '}
                 <time datetime={relation.date.value}>
-                  {formatDate(relation.date.value)}
+                  {(english ? englishDate : formatDate)(relation.date.value)}
                 </time>
                 .
               </p>
             )}
-            <a href={relation.target.url + '#law-current'}>
-              Lire les règles applicables
+            <a
+              href={
+                (english
+                  ? evidenceTarget(relation.target).url
+                  : relation.target.url) + '#law-current'
+              }
+            >
+              {t('Lire les règles applicables', 'Read the current rules')}
             </a>
             <ul>
               {relation.sources.map(({ url, passage }) => (
                 <li>
-                  <a href={url}>{passage} ↗</a>
+                  <a href={url}>{copy(passage)} ↗</a>
                 </li>
               ))}
             </ul>
           </li>
           <li>
-            <h5>Mise en œuvre</h5>
+            <h5>{t('Mise en œuvre', 'Implementation')}</h5>
             {version.snapshot.timing || version.snapshot.financing ? (
               <dl>
                 {version.snapshot.timing && (
                   <div>
-                    <dt>Calendrier annoncé</dt>
-                    <dd>{version.snapshot.timing}</dd>
+                    <dt>{t('Calendrier annoncé', 'Announced timing')}</dt>
+                    <dd lang={fields?.[0].lang}>
+                      {fields?.[0].text ?? version.snapshot.timing}
+                    </dd>
                   </div>
                 )}
                 {version.snapshot.financing && (
                   <div>
-                    <dt>Financement annoncé</dt>
-                    <dd>{version.snapshot.financing}</dd>
+                    <dt>{t('Financement annoncé', 'Announced funding')}</dt>
+                    <dd lang={fields?.[1].lang}>
+                      {fields?.[1].text ?? version.snapshot.financing}
+                    </dd>
                   </div>
                 )}
               </dl>
             ) : (
-              <p>Calendrier et financement à documenter pour cette version.</p>
+              <p>
+                {t(
+                  'Calendrier et financement à documenter pour cette version.',
+                  'Timing and funding remain undocumented for this version.',
+                )}
+              </p>
             )}
-            <p>Étapes institutionnelles et date d’effet à établir.</p>
+            <p>
+              {t(
+                'Étapes institutionnelles et date d’effet à établir.',
+                'The institutional steps and effective date remain to be established.',
+              )}
+            </p>
           </li>
         </ol>
       </section>

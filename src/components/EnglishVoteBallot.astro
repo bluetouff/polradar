@@ -1,4 +1,6 @@
 ---
+import EnglishReference from './EnglishReference.astro';
+import { readingNote } from '../lib/english-reference';
 import { englishDate, englishPolicyVersion } from '../lib/english';
 import { measureById } from '../lib/data';
 import { relatedProposalsByBallot } from '../lib/votes-data';
@@ -93,12 +95,16 @@ const tally = [
   <ul class="en-sources" aria-label="Original documents">
     <li>
       <a href={rollCall.url}>Official roll call</a> ·{' '}
-      <span lang="fr">{rollCall.locator}</span>
+      <EnglishReference original={rollCall.locator} />
     </li>
     {ballot.documents.map((document) => (
       <li>
-        <a href={document.url} lang="fr">
-          {document.title}
+        <a
+          href={document.url}
+          lang={readingNote(document.title).lang}
+          title={document.title}
+        >
+          {readingNote(document.title).text}
         </a>
       </li>
     ))}

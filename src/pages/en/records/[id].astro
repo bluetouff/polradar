@@ -1,4 +1,7 @@
 ---
+import EvidenceLinks from '../../../components/EvidenceLinks.astro';
+import MeasureLegalPath from '../../../components/MeasureLegalPath.astro';
+import { relationsFor } from '../../../lib/documentary-relations';
 import Base from '../../../layouts/Base.astro';
 import { programmeEdition } from '../../../lib/english-programme-editions';
 import EnglishSource from '../../../components/EnglishSource.astro';
@@ -102,6 +105,20 @@ const versions = measureVersions(measure.id).map((version) => ({
   note: policyRevisionNote(version.summary, 'en'),
   translation: englishPolicyVersion(measure, version),
 }));
+const versionIds = versions.map((v) => v.id);
+const evidence = relationsFor(versionIds);
+const paths = versions
+  .toReversed()
+  .flatMap((version) =>
+    evidence
+      .filter(
+        (r) =>
+          r.type === 'comparaison-droit' &&
+          r.origin.id === version.id &&
+          r.date?.type === 'droit-verifie-le',
+      )
+      .map((relation) => ({ relation, version })),
+  );
 const previousVersions = versions.filter(
   ({ number }) => number !== measure.revision,
 );
@@ -217,6 +234,15 @@ const edition = detail
         ))}
       </ul>
     </section>
+    {evidence.length > 0 && (
+      <EvidenceLinks
+        language="en"
+        relations={evidence.filter((r) => !paths.some((p) => p.relation === r))}
+        perspectives={versionIds}
+      >
+        {paths.length > 0 && <MeasureLegalPath paths={paths} language="en" />}
+      </EvidenceLinks>
+    )}
     <section class="en-panel en-stack" aria-labelledby="record-versions">
       <h2 id="record-versions">Record versions</h2>
       <p>

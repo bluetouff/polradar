@@ -319,21 +319,22 @@ const retailleau = programmes.find(({ versionId }) =>
     >
       <a
         class="button retirement-download"
-        href={`${retirementPath}${cohort.id}.svg`}
+        href={t(
+          retirementPath + cohort.id + '.svg',
+          '/en/studio/assets/retraites-' + cohort.id + '.svg',
+        )}
         download={`polradar-retraites-${cohort.id}-${editionOn}.svg`}
       >
-        {t('Télécharger le graphique', 'Download the French chart')}{' '}
-        <small>SVG</small>
+        {t('Télécharger le graphique', 'Download chart')} <small>SVG</small>
       </a>
       <a
         class="button"
-        href="/dossiers/retraites-ages-et-conditions/"
-        hreflang="fr"
-      >
-        {t(
-          'Règles, financement et votes ↗',
-          'Rules, funding and votes (French) ↗',
+        href={t(
+          '/dossiers/retraites-ages-et-conditions/',
+          '/en/explainers/retraites-ages-et-conditions/',
         )}
+      >
+        {t('Règles, financement et votes ↗', 'Rules, funding and votes ↗')}
       </a>
       <a class="button" href={t('/themes/retraites/', '/en/topics/pensions/')}>
         {t('Dossier thématique sur les retraites ↗', 'Pensions dossier ↗')}

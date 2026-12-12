@@ -7,6 +7,8 @@ const translations: Record<string, string> = {
   'Désigné par une primaire': 'Selected in a primary',
   'Investi par son parti': 'Nominated by their party',
   'Investie par son parti': 'Nominated by their party',
+  'Présentation de la version enrichie du plan climat Empreintes2050':
+    'Presentation of the expanded Empreintes2050 climate plan',
   'Meeting de campagne': 'Campaign rally',
   'Meeting de campagne à Avion': 'Campaign rally in Avion',
   'Meeting de Jean-Luc Mélenchon au Robert (Martinique)':

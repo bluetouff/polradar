@@ -1,4 +1,6 @@
 ---
+import { readingNote } from '../lib/english-reference';
+import EnglishSource from './EnglishSource.astro';
 interface Props {
   source: {
     title: string;
@@ -10,6 +12,7 @@ interface Props {
   };
 }
 const { source } = Astro.props;
+const passage = readingNote(source.passage);
 const qualification: Record<string, string> = {
   primaire: 'Primary source',
   'declaration-originale-dans-la-presse': 'Original statement in the press',
@@ -18,9 +21,12 @@ const qualification: Record<string, string> = {
 };
 ---
 
-<a href={source.url} lang="fr" hreflang="fr">
-  {source.title}
-</a>
+<EnglishSource source={{ ...source, lang: 'fr' }} />
+{passage.lang === 'en' && (
+  <small class="en-source-locator" lang="en">
+    {passage.text}
+  </small>
+)}
 <small class="en-source-locator" lang="fr">
   {source.passage}
 </small>

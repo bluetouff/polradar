@@ -46,7 +46,7 @@ h1 { margin: 0; font-size: 58px; line-height: 1.07; letter-spacing: -.037em; fon
 .keep { white-space: nowrap; }
 `;
 
-function cardHtml(title) {
+function cardHtml(title, language = 'fr') {
   // Keep the canonical characters, including the spaces around French punctuation.
   const heading = title
     .split(
@@ -57,7 +57,7 @@ function cardHtml(title) {
       return index % 2 ? '<span class="keep">' + text + '</span>' : text;
     })
     .join('');
-  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="/card.css"><title>${escapeHtml(title)}</title></head><body><img class="brand" alt="Polradar" src="/logo.svg"><img class="art" alt="" src="/art.png"><div class="copy"><h1>${heading}</h1></div></body></html>`;
+  return `<!doctype html><html lang="${language}"><head><meta charset="utf-8"><link rel="stylesheet" href="/card.css"><title>${escapeHtml(title)}</title></head><body><img class="brand" alt="Polradar" src="/logo.svg"><img class="art" alt="" src="/art.png"><div class="copy"><h1>${heading}</h1></div></body></html>`;
 }
 
 async function pngBytes(file) {
@@ -214,10 +214,10 @@ async function renderCards(root, pending) {
       return route.fulfill({ contentType, body, headers });
     });
     const page = await context.newPage();
-    for (const { id, title, image, target } of pending) {
+    for (const { id, title, image, target, language } of pending) {
       pages.set(origin + '/card', [
         'text/html; charset=utf-8',
-        cardHtml(title),
+        cardHtml(title, language),
       ]);
       pages.set(origin + '/art.png', ['image/png', await cropArtwork(image)]);
       const response = await page.goto(origin + '/card');
@@ -284,9 +284,10 @@ async function renderCards(root, pending) {
 export async function renderBriefSocialImages(root = projectRoot) {
   const readJson = async (file) =>
     JSON.parse(await readFile(path.join(root, file), 'utf8'));
-  const [catalogue, pins] = await Promise.all([
+  const [catalogue, pins, presentations] = await Promise.all([
     readJson('dist/api/documentation/breves.json'),
     readJson('src/data/brief-og-baseline.json'),
+    readJson('dist/api/presentations-en.json'),
   ]);
   if (
     catalogue.version !== 1 ||
@@ -328,6 +329,34 @@ export async function renderBriefSocialImages(root = projectRoot) {
       }
     }
     pending.push({ id, title, image, target });
+  }
+  if (!Array.isArray(presentations.briefs))
+    throw Error('Catalogue anglais des brèves invalide');
+  const englishDirectory = await directoryChain(root, [
+    'dist',
+    'partage',
+    'briefs',
+  ]);
+  for (const { id, title, url } of presentations.briefs) {
+    if (
+      !isBriefId(id) ||
+      !seen.delete(id) ||
+      typeof title !== 'string' ||
+      !title.trim() ||
+      title.includes(String.fromCharCode(0)) ||
+      url !== '/en/briefs/' + id + '/'
+    )
+      throw Error('Brève anglaise invalide');
+    const illustration = briefIllustration(id);
+    const body = await pngBytes(path.join(root, 'dist', illustration.src));
+    const image = await checkedPng(body, inputWidth, inputHeight, true);
+    pending.push({
+      id,
+      title,
+      image,
+      target: path.join(englishDirectory, id + '.png'),
+      language: 'en',
+    });
   }
   if (pending.length) await renderCards(root, pending);
   return { preserved, rendered: pending.length };

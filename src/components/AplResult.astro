@@ -1,22 +1,27 @@
 ---
-import { aplBins, aplReading } from '../lib/dossiers-territoriaux';
+import { aplScale, aplReading } from '../lib/dossiers-territoriaux';
 interface Props {
   value?: number;
+  language?: 'en' | 'fr';
 }
-const { value } = Astro.props;
-const reading = value === undefined ? undefined : aplReading(value);
+const { value, language = 'fr' } = Astro.props;
+const reading = value === undefined ? undefined : aplReading(value, language);
 ---
 
 <span class="terrain-map-value" data-apl-result hidden={!reading}>
   <span class="terrain-map-value-main">
     <strong data-apl-number>{reading?.number}</strong>
-    <span>consultations accessibles par an et par habitant standardisé</span>
+    <span>
+      {language === 'en'
+        ? 'accessible consultations per year per standardised resident'
+        : 'consultations accessibles par an et par habitant standardisé'}
+    </span>
   </span>
   <span class="terrain-map-class" data-apl-class>
     {reading?.category}
   </span>
   <span class="terrain-map-scale" aria-hidden="true">
-    {aplBins.map(({ short, fill }, index) => (
+    {aplScale(language).map(({ short, fill }, index) => (
       <span class:list={{ 'is-active': reading?.index === index }}>
         <svg
           viewBox="0 0 60 8"
@@ -31,6 +36,9 @@ const reading = value === undefined ? undefined : aplReading(value);
     ))}
   </span>
   <span class="terrain-map-reference">
-    Moyenne nationale en 2024 <strong>3,3</strong>
+    {language === 'en'
+      ? 'National average in 2024'
+      : 'Moyenne nationale en 2024'}{' '}
+    <strong>{language === 'en' ? '3.3' : '3,3'}</strong>
   </span>
 </span>

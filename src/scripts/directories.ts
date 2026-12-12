@@ -116,7 +116,15 @@ if (document.getElementById('sources-list')) {
         s.kind === 'archive' ? 'tag archive' : 'tag',
       );
       kind.prepend(icon(sourceIcons[s.kind]));
-      card.append(kind, h, el('p', new URL(s.url).hostname), dl);
+      card.append(kind, h);
+      if (en && label.text !== s.title) {
+        const original = el('details');
+        const text = el('span', s.title);
+        text.lang = 'fr';
+        original.append(el('summary', 'Original title'), text);
+        card.append(original);
+      }
+      card.append(el('p', new URL(s.url).hostname), dl);
       if (s.previousUrl) {
         const details = el('details');
         details.append(

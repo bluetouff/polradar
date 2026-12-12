@@ -1,0 +1,76 @@
+---
+import SalaryCalculator from './SalaryCalculator.astro';
+import { euro, payrolls, salaryGraphic, salaryLaw } from '../lib/csg-paie.mjs';
+import { studioCreditHeight } from '../lib/studio-rights';
+const graphic = salaryGraphic('en');
+const example = payrolls[0];
+---
+
+<section class="terrain-panel" aria-labelledby="paie-titre">
+  <header class="terrain-head">
+    <span>Private sector payslip · 2026 rates</span>
+    <h2 id="paie-titre">How much CSG comes out of gross pay?</h2>
+  </header>
+  <div class="terrain-duo">
+    <div>
+      <p>
+        On monthly gross pay of {euro(example.gross, 'en')}, the general social
+        contribution (CSG) applies to{' '}
+        <strong>{euro(example.base, 'en')}</strong>. At 9.2%, the monthly
+        deduction is <strong>{euro(example.total, 'en')}</strong>.
+      </p>
+      <dl class="terrain-details">
+        <div>
+          <dt>Deductible from taxable income</dt>
+          <dd>{euro(example.deducted, 'en')} · 6.8%</dd>
+        </div>
+        <div>
+          <dt>Non-deductible</dt>
+          <dd>{euro(example.other, 'en')} · 2.4%</dd>
+        </div>
+      </dl>
+      <p class="terrain-note">
+        This example assumes twelve equal payments under the general scheme,
+        with no bonuses, benefits or employer contributions in the base. The
+        separate 0.5% CRDS levy on the same base is entirely non-deductible. The
+        example excludes CRDS, other contributions and income tax.{' '}
+        <a href={salaryLaw}>Service Public rates ↗</a>
+      </p>
+    </div>
+    <figure>
+      <img
+        src="/en/studio/assets/fiscalite-csg.svg"
+        width={graphic.width}
+        height={graphic.height + studioCreditHeight}
+        alt={graphic.alt}
+      />
+      <figcaption>
+        The coloured part of each bar shows the two CSG deductions.{' '}
+        <a href="/en/studio/chart/fiscalite-csg/">
+          Download the chart and data
+        </a>
+      </figcaption>
+    </figure>
+  </div>
+  <SalaryCalculator language="en" headingLevel={3} />
+  <details class="terrain-table">
+    <summary>How would the social security system be funded?</summary>
+    <p>
+      France’s social security administration estimates that one percentage
+      point of CSG allocated to the general scheme raised €17.9 billion in 2025.
+      That figure covers earnings, replacement income, investment income and
+      gambling. To cost a cut limited to salaries, we need to know which
+      earnings qualify, the rates and ceilings, the start date and how the lost
+      revenue would be replaced each year.{' '}
+      <a href="https://evaluation.securite-sociale.fr/home/financement/1-4-1-valeur-du-point-de-csg-et.html">
+        Social security evaluation report ↗
+      </a>
+    </p>
+  </details>
+</section>
+<h2 class="terrain-subtitle">What could change on a payslip?</h2>
+<p class="terrain-note">
+  Candidates use different benchmarks. A gain at the average wage, an example
+  based on €2,000 net pay and a maximum gain describe different situations. The
+  estimates below come from the authors of the proposals.
+</p>

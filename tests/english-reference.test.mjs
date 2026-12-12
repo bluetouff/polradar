@@ -1,0 +1,82 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { readFileSync } from 'node:fs';
+import { socialImageFor } from '../src/lib/social-images.mjs';
+
+const data = (name) =>
+  JSON.parse(readFileSync('src/data/' + name + '.json', 'utf8'));
+const labels = [
+  'source-labels',
+  'edition-labels',
+  'section-labels',
+  'reading-notes',
+].map((name) => data('english-' + name));
+const numbers = (s) => (s.match(/\d+/g) ?? []).sort();
+test('English reading aids keep all numbers, timestamps and candidate names', () => {
+  const names = data('candidates').map(({ name }) => name);
+  for (const dictionary of labels) {
+    for (const [original, translated] of Object.entries(dictionary)) {
+      assert.ok(
+        translated.trim() &&
+          !/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/u.test(translated),
+        original,
+      );
+      assert.deepEqual(numbers(translated), numbers(original), original);
+      for (const time of original.match(/(?<!\d)(?:\d{1,2}:){1,2}\d{2}/g) ?? [])
+        assert.ok(translated.includes(time), original);
+      for (const name of names)
+        if (original.includes(name))
+          assert.ok(translated.includes(name), original);
+    }
+  }
+});
+test('source labels and reading notes cover the documentary register and all cited versions', () => {
+  const [sources, editions, sections, notes] = labels;
+  const titles = {
+    ...sources,
+    ...data('english-source-titles'),
+    ...data('english-programme-editions'),
+  };
+  const locators = {
+    ...notes,
+    ...data('english-programme-budgets'),
+    ...data('english-digital'),
+  };
+  const measures = new Map(data('measures').map((row) => [row.id, row]));
+  for (const { title } of data('sources'))
+    assert.ok(Object.hasOwn(titles, title), title);
+  for (const { edition } of [...measures.values(), ...data('engagements')])
+    assert.ok(
+      Object.hasOwn(titles, edition) || Object.hasOwn(editions, edition),
+      edition,
+    );
+  for (const { snapshot } of data('versions'))
+    for (const { locator } of snapshot.sourceRefs)
+      assert.ok(Object.hasOwn(locators, locator), locator);
+  const headings = {
+    ...titles,
+    ...sections,
+    ...data('english-document-sections'),
+  };
+  for (const { units } of data('document-coverage'))
+    for (const { title, measureIds } of units)
+      assert.ok(
+        Object.hasOwn(headings, title) ||
+          measureIds.some((id) => measures.get(id)?.title === title),
+        title,
+      );
+});
+test('English and French brief cards share the drawing and carry separate headlines', () => {
+  const id = 'lisnard-industrie-france-industrie-decembre-2026';
+  const en = socialImageFor('/en/briefs/' + id + '/');
+  const fr = socialImageFor('/breves/' + id + '/');
+  assert.equal(en.src, fr.src);
+  assert.equal(en.url, '/partage/briefs/' + id + '.png');
+  assert.equal(en.alt, 'Polradar · ' + data('english-briefs')[id][1]);
+  for (const path of ['../foo', 'constructor', '%2e%2e', 'editions/2026-12-05'])
+    assert.ok(
+      !socialImageFor('/en/briefs/' + path + '/').url.startsWith(
+        '/partage/briefs/',
+      ),
+    );
+});

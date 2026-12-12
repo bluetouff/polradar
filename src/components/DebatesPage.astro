@@ -1,4 +1,5 @@
 ---
+import EnglishReference from './EnglishReference.astro';
 import Base from '../layouts/Base.astro';
 import { campaignReplaySources, debateEvidence } from '../lib/debate-evidence';
 import { sourceTitle } from '../lib/english-source-titles';
@@ -269,10 +270,7 @@ const evidenceGroups = Map.groupBy(
                     )}
                   </p>
                   {english && !record.locator && (
-                    <details>
-                      <summary>Source reference in French</summary>
-                      <p lang="fr">{row.source.passage}</p>
-                    </details>
+                    <EnglishReference original={row.source.passage} />
                   )}
                 </li>
               );

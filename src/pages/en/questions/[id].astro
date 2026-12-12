@@ -1,4 +1,11 @@
 ---
+import EvidenceLinks from '../../../components/EvidenceLinks.astro';
+import { relationsFor } from '../../../lib/documentary-relations';
+import { questionFollowups } from '../../../lib/question-followups';
+import { readingNote } from '../../../lib/english-reference';
+import DossierTerritoire from '../../../components/DossierTerritoire.astro';
+import EnglishPayroll from '../../../components/EnglishPayroll.astro';
+import '../../../styles/dossiers-terrain.css';
 import Base from '../../../layouts/Base.astro';
 import Icon from '../../../components/Icon.astro';
 import { isCoalitionProjectMeasure } from '../../../lib/coalition-project';
@@ -41,12 +48,23 @@ interface Props {
 }
 const { question, explainers } = Astro.props;
 const { original, title } = question;
+const proofNodes = [
+  original.id,
+  ...[...original.entries, ...original.complements].map(
+    (row) => row.version.id,
+  ),
+];
+const evidence = relationsFor(proofNodes).filter(
+  (r) => r.type !== 'question-proposition',
+);
+const followup = questionFollowups.find(({ id }) => id === original.id);
 const topic = englishQuestionTopics.find(({ id }) => id === original.theme)!;
 const relatedIds: Record<string, string[]> = {
   'agriculture-cantines': ['cantines-achats-menus-prix'],
   'agriculture-remuneration-contrats': ['revenu-agricole-prix-contrats'],
   'climat-prix-electricite-menages': ['electricite-tva-accise'],
   'climat-prix-energie': ['electricite-tva-accise'],
+  'fiscalite-csg-salaires': ['polony-salaire-net-csg-financement'],
   'fiscalite-transmission-patrimoine': [
     'droits-de-succession',
     'successions-ce-que-mesure-odoxa-decembre-2026',
@@ -162,7 +180,16 @@ const compareUrl =
     </section>
   )}
 
-  {joint.length > 0 && <EnglishQuestionPositions rows={joint} open />}
+  {original.id === 'sante-installation-medecins' && (
+    <DossierTerritoire mode="apl" language="en" />
+  )}
+  {original.id === 'logement-obligations-parc-social' && (
+    <DossierTerritoire mode="sru" language="en" />
+  )}
+  {original.id === 'fiscalite-csg-salaires' && <EnglishPayroll />}
+  {joint.length > 0 && (
+    <EnglishQuestionPositions question={original.id} rows={joint} open />
+  )}
 
   {documented.length > 0 && (
     <section class="en-stack" aria-labelledby="question-positions">
@@ -183,6 +210,7 @@ const compareUrl =
       <div class="en-question-profiles">
         {[...direct, ...other].map((person, index) => (
           <EnglishQuestionPositions
+            question={original.id}
             person={person}
             rows={grouped.get(person.id)!}
             open={index === 0}
@@ -192,6 +220,60 @@ const compareUrl =
     </section>
   )}
 
+  <EvidenceLinks language="en" relations={evidence} perspectives={proofNodes} />
+  {followup && (
+    <section
+      class="en-panel en-stack"
+      id="suivi-documentaire"
+      aria-labelledby="followup-heading"
+    >
+      <h2 id="followup-heading">From debate to implementation</h2>
+      <dl>
+        <dt>Proposals and positions</dt>
+        <dd>
+          <a href="#question-positions">Read the positions and sources</a>
+        </dd>
+        <dt>Legal decision</dt>
+        {followup.decisions.map((decision) => (
+          <dd>
+            <time datetime={decision.date}>{englishDate(decision.date)}</time>{' '}
+            <a href={decision.url} lang={readingNote(decision.title).lang}>
+              {readingNote(decision.title).text} ↗
+            </a>
+          </dd>
+        ))}
+        {[
+          {
+            label: 'Institutional recommendations',
+            notes: followup.recommandations,
+          },
+          {
+            label: 'Observed implementation',
+            notes: followup.applicationsConstatees,
+          },
+        ].map(({ label, notes }) => (
+          <>
+            <dt>{label}</dt>
+            {notes.length ? (
+              notes.map((note) => (
+                <dd>
+                  <time datetime={note.date}>{englishDate(note.date)}</time>{' '}
+                  <a
+                    href={note.source.url}
+                    lang={readingNote(note.summary).lang}
+                  >
+                    {readingNote(note.summary).text} ↗
+                  </a>
+                </dd>
+              ))
+            ) : (
+              <dd>No observation in the documents reviewed.</dd>
+            )}
+          </>
+        ))}
+      </dl>
+    </section>
+  )}
   <section
     class="en-panel en-stack"
     id="coverage"

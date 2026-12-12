@@ -7,7 +7,7 @@ export function renderSruResult(card: HTMLElement, row?: Sru) {
     return;
   }
   const { rate, exact, status, below, scale, target, targetLabel, exempt } =
-    sruReading(row);
+    sruReading(row, document.documentElement.lang === 'en' ? 'en' : 'fr');
   card.toggleAttribute('data-below', below);
   card.toggleAttribute('data-exact', exact);
   card.querySelector('[data-sru-rate]')!.textContent = rate;

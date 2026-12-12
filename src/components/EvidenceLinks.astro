@@ -1,34 +1,56 @@
 ---
 import type { DocumentaryRelation } from '../lib/documentary-relations';
 import { documentaryLabel } from '../lib/documentary-relations';
+import { evidenceTarget } from '../lib/english-evidence';
+import { readingNote } from '../lib/english-reference';
 import Icon from './Icon.astro';
 
 interface Props {
+  language?: 'en' | 'fr';
   relations: DocumentaryRelation[];
   perspectives: readonly string[];
 }
-const { relations, perspectives } = Astro.props;
+const { relations, perspectives, language = 'fr' } = Astro.props;
+const english = language === 'en';
+const t = (fr: string, en: string) => (english ? en : fr);
+const copy = (s: string) =>
+  english ? readingNote(s) : { text: s, lang: 'fr' };
 const selected = new Set(perspectives);
 const families = {
-  'question-proposition': 'Questions et propositions',
-  'rapprochement-scrutin': 'Scrutins et votes',
-  'comparaison-droit': 'Droit en vigueur',
-  'poste-budgetaire': 'Chiffrages et financements',
-  'version-precedente': 'Versions de la fiche',
-  'comparaison-versions': 'Documents comparés',
+  'question-proposition': t(
+    'Questions et propositions',
+    'Questions and proposals',
+  ),
+  'rapprochement-scrutin': t('Scrutins et votes', 'Roll calls and votes'),
+  'comparaison-droit': t('Droit en vigueur', 'Current law'),
+  'poste-budgetaire': t(
+    'Chiffrages et financements',
+    'Cost estimates and funding',
+  ),
+  'version-precedente': t('Versions de la fiche', 'Record versions'),
+  'comparaison-versions': t('Documents comparés', 'Documents compared'),
 };
 const names: Record<string, string> = {
-  reponse: 'Réponse documentée',
-  complement: 'Complément de contexte',
+  reponse: t('Réponse documentée', 'Documented answer'),
+  complement: t('Complément de contexte', 'Related evidence'),
   correction: 'Correction',
-  enrichissement: 'Enrichissement',
-  programme: 'Nouvelle publication de programme',
-  'meme-objet': 'Même objet',
-  'texte-plus-large': 'Texte au périmètre plus large',
-  'lien-thematique': 'Lien thématique',
-  'mise-en-regard-editoriale': 'Comparaison avec les règles en vigueur',
-  reliee: 'Chiffrage relié',
-  'document-de-comparaison': 'Pièce du dossier comparatif',
+  enrichissement: t('Enrichissement', 'Additional information'),
+  programme: t(
+    'Nouvelle publication de programme',
+    'New programme publication',
+  ),
+  'meme-objet': t('Même objet', 'Same subject'),
+  'texte-plus-large': t('Texte au périmètre plus large', 'Broader scope'),
+  'lien-thematique': t('Lien thématique', 'Related topic'),
+  'mise-en-regard-editoriale': t(
+    'Comparaison avec les règles en vigueur',
+    'Comparison with current rules',
+  ),
+  reliee: t('Chiffrage relié', 'Related estimate'),
+  'document-de-comparaison': t(
+    'Pièce du dossier comparatif',
+    'Source used for comparison',
+  ),
 };
 const groups = Object.entries(families)
   .map(([type, name]) => ({
@@ -44,9 +66,9 @@ const groups = Object.entries(families)
       <span class="proof-icon" aria-hidden="true">
         <Icon name="layers" />
       </span>
-      <h2 id="proof-title">Dossier de preuves</h2>
+      <h2 id="proof-title">{t('Dossier de preuves', 'Supporting evidence')}</h2>
       <a href="/api/relations-documentaires.json">
-        Graphe documentaire en JSON
+        {t('Graphe documentaire en JSON', 'Evidence links (JSON)')}
       </a>
     </header>
     <slot />
@@ -63,18 +85,35 @@ const groups = Object.entries(families)
               !selected.has(relation.origin.id)
                 ? relation.origin
                 : relation.target;
+            const link = english
+              ? evidenceTarget(target)
+              : { url: target.url, text: documentaryLabel(target), lang: 'fr' };
+            const reason = copy(relation.justification);
             return (
               <li>
                 <p class="proof-qualification">
                   {names[relation.qualification] ?? relation.qualification}
                 </p>
-                <a href={target.url}>{documentaryLabel(target)}</a>
-                <p>{relation.justification}</p>
+                <a href={link.url} lang={link.lang}>
+                  {link.text}
+                </a>
+                <p lang={reason.lang}>{reason.text}</p>
+                {english && reason.text !== relation.justification && (
+                  <details>
+                    <summary>Original wording</summary>
+                    <p lang="fr">{relation.justification}</p>
+                  </details>
+                )}
                 <ul>
                   {relation.sources.map((source) => (
                     <li>
-                      <a href={source.url} rel="noreferrer">
-                        {source.passage} ↗
+                      <a
+                        href={source.url}
+                        rel="noreferrer"
+                        lang={copy(source.passage).lang}
+                        title={english ? source.passage : undefined}
+                      >
+                        {copy(source.passage).text} ↗
                       </a>
                     </li>
                   ))}

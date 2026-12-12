@@ -1,3 +1,4 @@
+import editions from '../data/english-edition-labels.json';
 import titles from '../data/english-programme-editions.json';
 import { measures } from './data';
 import { englishPolicyDetail } from './english';
@@ -21,5 +22,11 @@ export function programmeEdition(original: string, language: 'en' | 'fr') {
     if (copies?.size === 1)
       return { text: [...copies][0], lang: 'en' as const };
   }
-  return sourceTitle(original, language);
+  const title = sourceTitle(original, language);
+  const extra: Record<string, string> = editions;
+  return language === 'en' &&
+    title.lang === 'fr' &&
+    Object.hasOwn(extra, original)
+    ? { text: extra[original], lang: 'en' as const }
+    : title;
 }

@@ -4,7 +4,10 @@ import { francePath, projectFrance } from './campaign-visuals-view.mjs';
 import { divergenceGroups } from './divergences.mjs';
 import { householdSimulators } from './household-simulators.mjs';
 import { digitalMeasureIds } from './digital-topics.mjs';
-import { briefIllustrationFor } from './brief-illustrations.mjs';
+import {
+  briefIllustrationFor,
+  briefIllustration,
+} from './brief-illustrations.mjs';
 import { parsePortraits, portraitForShare } from './portrait-schema.mjs';
 import { economyUnitLabel, labelPeriod } from './economy.mjs';
 import {
@@ -20,6 +23,18 @@ if (
   JSON.parse(readFileSync(resolve('package.json'), 'utf8')).name !== 'polradar'
 )
   throw Error('Exécuter la génération OG depuis la racine de Polradar');
+const englishBriefs = read('english-briefs');
+function englishBriefImage(path) {
+  const id = /^\/en\/briefs\/([a-z0-9-]+)\/$/.exec(path)?.[1];
+  if (!id || !Object.hasOwn(englishBriefs, id)) return;
+  const illustration = briefIllustration(id);
+  if (!illustration) return;
+  return {
+    ...illustration,
+    url: '/partage/briefs/' + id + '.png',
+    alt: 'Polradar · ' + englishBriefs[id][1],
+  };
+}
 const people = read('candidates');
 const measures = read('measures'),
   candidates = people.filter((person) => !person.withdrawnOn),
@@ -1212,6 +1227,7 @@ export function socialImageFor(pathname) {
   const path = pathname.endsWith('/') ? pathname : `${pathname}/`;
   const socialPath = path.startsWith('/radar/enquetes/') ? '/sondages/' : path;
   const image =
+    englishBriefImage(path) ??
     briefIllustrationFor(path) ??
     socialBySpecificity.find((image) => socialPath.startsWith(image.path));
   if (!image) throw Error('Image de partage par défaut absente');

@@ -38,6 +38,9 @@ import '../../styles/english-evidence.css';
         <a href="#explainer-translations">Explainer translations</a>
       </li>
       <li>
+        <a href="#polls-and-markets">Polls, publication dates and markets</a>
+      </li>
+      <li>
         <a href="#pension-criteria">Pension criteria</a>
       </li>
       <li>
@@ -54,11 +57,36 @@ import '../../styles/english-evidence.css';
       group that issued it. Each candidate’s status is tracked separately.
     </p>
     <p>
+      A campaign source establishes what its author proposes. Assessing the
+      economic or social outcome calls for separate evidence, with the evaluator
+      and assumptions identified. A document awaiting review stays in the
+      register until a reader can identify an explicit proposal.
+    </p>
+    <p>
+      We keep the <a href="/en/archive/">2022 archive</a> separate from the
+      default comparison. Declaring a new candidacy does not renew every
+      previous commitment. A gap means that we lack documentation. A record
+      count alone says nothing about programme quality.
+    </p>
+    <p>
+      For <a href="/en/programme-budgets/">programme budgets</a> we distinguish
+      gross and net figures, annual costs and totals over a term, and stocks and
+      flows. We only add amounts that share a compatible scope.
+    </p>
+    <p>
       Each English summary follows a specific version of the French record. A
       reviewed English summary has been edited against that version, including
       its figures, conditions and attribution. Labels identify drafts produced
       by machine translation. If the French wording or references change, the
       record is available in French pending review.
+    </p>
+    <p>
+      We use local machine translation for some document titles, programme
+      headings, reading notes and explanations of why two records are linked.
+      These translations are guides to the source. Check the original French
+      reference, linked document and dated record before quoting a passage. The
+      source catalogue includes the original titles. Page numbers and timestamps
+      refer to the original document or recording.
     </p>
     <p>
       Use the exact record version and the corresponding source passage when
@@ -87,6 +115,34 @@ import '../../styles/english-evidence.css';
     </p>
   </section>
 
+  <section class="en-panel en-stack" id="polls-and-markets">
+    <h2>Poll scenarios and samples</h2>
+    <p>
+      Each <a href="/en/polls/">poll</a> identifies the pollster, sponsor,
+      fieldwork dates, election round, candidates tested and published notice. A
+      trend line connects surveys only when these conditions and the stated
+      method match. We show the reported results without averaging them or
+      projecting an outcome. Margins come from the notice. If it gives no sample
+      size for the respondents who answered a question, we leave that field
+      blank.
+    </p>
+    <h3>Dates and RSS feeds</h3>
+    <p>
+      We distinguish publication, editorial review, automated checks and the
+      date a version was recorded. When a time is known, we display it in Paris
+      time. If the source gives only a date, we keep that precision in the{' '}
+      <a href="/en/briefs/rss.xml">briefs feed</a> too.
+    </p>
+    <h3>Contract prices and voting intentions</h3>
+    <p>
+      The <a href="/en/prediction-markets/">Polymarket and Kalshi contracts</a>{' '}
+      cover who will win the election. We show the midpoint of the best bid and
+      ask, the spread, the time of the check and the settlement rules. If either
+      side is missing, the midpoint is unavailable. Each platform’s volumes keep
+      their original units. The implied probability of winning is distinct from
+      the share of voters who say they plan to vote for a candidate.
+    </p>
+  </section>
   <section class="en-panel en-stack" id="explainer-translations">
     <h2>Explainer translations</h2>
     <p>
@@ -155,6 +211,21 @@ import '../../styles/english-evidence.css';
   <section class="en-panel en-stack" id="documentary-changes">
     <h2>Documented changes</h2>
     <p class="en-note">Method version {englishEvolution.method.version}</p>
+    <p>
+      We keep complete record versions. The initial import, an editorial
+      clarification, a correction and a new programme statement each have their
+      own label. Adding metadata counts as a clarification. Repository checks
+      protect previously recorded versions against deletion or rewriting.
+    </p>
+    <p>
+      The <a href="/en/source-watch/">daily source check</a> compares normalised
+      text from party and campaign pages and the register of polling notices
+      against a saved, reviewed copy. It also reports blocked or unavailable
+      pages. Editors review differences before updating records, because a
+      technical change can leave the policy unchanged. The{' '}
+      <a href="/en/data/research/">research guide</a> explains how to cite a
+      version and reproduce a comparison.
+    </p>
     <p>
       Polradar selects named commitments with at least two source records and a
       specific editorial review. A pair has to refer to the same political

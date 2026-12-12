@@ -1,4 +1,5 @@
 ---
+import EnglishSource from '../../../components/EnglishSource.astro';
 import Base from '../../../layouts/Base.astro';
 import { englishCandidatePath } from '../../../lib/english';
 import { englishProgrammeTracks as tracks } from '../../../lib/english-programme-evolution';
@@ -77,12 +78,7 @@ import '../../../styles/english-evidence.css';
             <p lang={state.language}>{state.statement}</p>
             <details>
               <summary>Original source</summary>
-              <p lang="fr">
-                <a href={state.source.url}>{state.source.title}</a>
-              </p>
-              <p class="en-note" lang="fr">
-                {state.source.locator}
-              </p>
+              <EnglishSource source={{ ...state.source, lang: 'fr' }} />
               <blockquote lang="fr">{state.source.quote}</blockquote>
             </details>
           </li>

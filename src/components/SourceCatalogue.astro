@@ -90,6 +90,12 @@ const range = pageRange(sources.length, page);
               </span>
             </a>
           </h2>
+          {en && sourceTitle(source.title, language).text !== source.title && (
+            <details>
+              <summary>Original title</summary>
+              <span lang="fr">{source.title}</span>
+            </details>
+          )}
           <p>{new URL(source.url).hostname}</p>
           <dl>
             <div>
