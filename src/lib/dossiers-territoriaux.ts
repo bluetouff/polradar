@@ -52,22 +52,44 @@ export function aplBand(value: number) {
   return value < 3 ? 0 : value < 4 ? 1 : value < 5 ? 2 : 3;
 }
 
-export function aplReading(value: number) {
+export function aplScale(language: TerritoryLanguage) {
+  if (language === 'fr') return aplBins;
+  const labels = [
+    ['Below 3', '< 3', 'Low access'],
+    ['3 to under 4', '3 to < 4', 'Lower intermediate access'],
+    ['4 to under 5', '4 to < 5', 'Upper intermediate access'],
+    ['5 or more', '≥ 5', 'High access'],
+  ];
+  return aplBins.map(({ fill }, i) => ({
+    fill,
+    label: labels[i][0],
+    short: labels[i][1],
+    level: labels[i][2],
+  }));
+}
+export function aplReading(value: number, language: TerritoryLanguage = 'fr') {
   const index = aplBand(value);
-  const { label, level } = aplBins[index];
+  const { label, level } = aplScale(language)[index];
   // Garder le millième lorsqu’un arrondi au centième franchit un seuil.
   const digits = index < 3 && value >= 3 + index - 0.005 ? 3 : 2;
   return {
     index,
-    number: aplNumber(value, digits),
+    number: aplNumber(value, digits, language),
     category: level + ' · ' + label.toLowerCase(),
   };
 }
 
-export const aplTerritoryLabel = (code: string) =>
-  ['75056', '13055', '69123'].includes(code)
-    ? 'Moyenne des arrondissements, pondérée par la population standardisée.'
-    : 'Valeur communale ou d’arrondissement publiée par la DREES.';
+export const aplTerritoryLabel = (
+  code: string,
+  language: TerritoryLanguage = 'fr',
+) =>
+  language === 'en'
+    ? ['75056', '13055', '69123'].includes(code)
+      ? 'District average weighted by standardised population.'
+      : 'Municipal or district value published by DREES.'
+    : ['75056', '13055', '69123'].includes(code)
+      ? 'Moyenne des arrondissements, pondérée par la population standardisée.'
+      : 'Valeur communale ou d’arrondissement publiée par la DREES.';
 
 export function sruRateValue(rate: Sru['rate']) {
   const numeric = rate?.match(/^(\d+(?:,\d+)?)%$/);

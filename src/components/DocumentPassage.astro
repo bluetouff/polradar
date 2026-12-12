@@ -1,4 +1,5 @@
 ---
+import EnglishReference from './EnglishReference.astro';
 import type { RegisteredDocument } from '../lib/document-register';
 import { englishDocumentPassage } from '../lib/english-document-register';
 
@@ -24,10 +25,7 @@ const copy = language === 'en' ? englishDocumentPassage(source, passage) : null;
       {copy.locatorLang === 'en' ? (
         <span lang="en"> · {copy.locator}</span>
       ) : (
-        <details>
-          <summary>Source reference (French)</summary>
-          <span lang="fr">{copy.locator}</span>
-        </details>
+        <EnglishReference original={copy.locator} />
       )}
     </>
   ) : (

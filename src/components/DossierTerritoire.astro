@@ -3,7 +3,7 @@ import AplResult from './AplResult.astro';
 import DossierCommune from './DossierCommune.astro';
 import {
   aplBand,
-  aplBins,
+  aplScale,
   aplFile,
   aplSource,
   sruFile,
@@ -15,10 +15,13 @@ import {
 import areas from '../data/territoires/departements.json';
 interface Props {
   mode: Indicator;
+  language?: 'en' | 'fr';
 }
-const { mode } = Astro.props;
+const { mode, language = 'fr' } = Astro.props;
+const t = (fr: string, en: string) => (language === 'en' ? en : fr);
+const aplBins = aplScale(language);
 const health = mode === 'apl';
-const outside = { label: 'Hors champ', fill: '#dadcda' };
+const outside = { label: t('Hors champ', 'Outside scope'), fill: '#dadcda' };
 const islands = ['Guadeloupe', 'Martinique', 'Guyane', 'La Réunion', 'Mayotte'];
 ---
 
@@ -26,13 +29,25 @@ const islands = ['Guadeloupe', 'Martinique', 'Guyane', 'La Réunion', 'Mayotte']
   <header class="terrain-head">
     <span>
       {health
-        ? 'DREES · offre de soins en 2024'
-        : 'Inventaire ministériel · logement social'}
+        ? t(
+            'DREES · offre de soins en 2024',
+            'DREES · healthcare provision in 2024',
+          )
+        : t(
+            'Inventaire ministériel · logement social',
+            'Ministry inventory · social housing',
+          )}
     </span>
     <h2 id="terrain-title">
       {health
-        ? 'L’accès aux généralistes selon le territoire'
-        : 'Quelle part de logements sociaux dans ma commune ?'}
+        ? t(
+            'L’accès aux généralistes selon le territoire',
+            'Access to general practitioners by area',
+          )
+        : t(
+            'Quelle part de logements sociaux dans ma commune ?',
+            'What share of housing in my municipality is social housing?',
+          )}
     </h2>
   </header>
   {health ? (
@@ -40,9 +55,13 @@ const islands = ['Guadeloupe', 'Martinique', 'Guyane', 'La Réunion', 'Mayotte']
       <div class="terrain-map" id="carte-soins" tabindex="-1">
         <div class="terrain-map-reading">
           <div class="terrain-map-lookup" hidden>
-            <label for="territory-department">Consulter un département</label>
+            <label for="territory-department">
+              {t('Consulter un département', 'Look up a department')}
+            </label>
             <select id="territory-department">
-              <option value="">Choisir un département</option>
+              <option value="">
+                {t('Choisir un département', 'Choose a department')}
+              </option>
               {areas.map((d) => (
                 <option value={d.code} data-value={d.value ?? undefined}>
                   {d.code} · {d.name}
@@ -54,28 +73,41 @@ const islands = ['Guadeloupe', 'Martinique', 'Guyane', 'La Réunion', 'Mayotte']
               for="territory-department"
               aria-atomic="true"
             >
-              <AplResult />
+              <AplResult {language} />
               <span class="terrain-map-value terrain-map-outside" hidden>
-                <strong>Hors du champ de la DREES</strong>
+                <strong>
+                  {t('Hors du champ de la DREES', 'Outside the DREES survey')}
+                </strong>
                 <span>
-                  Aucune valeur pour ce département dans le millésime 2024.
+                  {t(
+                    'Aucune valeur pour ce département dans le millésime 2024.',
+                    'No observation for this department in the 2024 data.',
+                  )}
                 </span>
               </span>
             </output>
           </div>
           <details class="terrain-map-method">
-            <summary>Comment lire l’indicateur ?</summary>
+            <summary>
+              {t('Comment lire l’indicateur ?', 'How to read this indicator')}
+            </summary>
             <p>
-              La DREES rapproche l’activité des généralistes de la population,
-              de son âge et des distances à parcourir. L’indicateur estime les
-              consultations, visites et téléconsultations accessibles par an et
-              par habitant standardisé.
+              {t(
+                'La DREES rapproche l’activité des généralistes de la population, de son âge et des distances à parcourir. L’indicateur estime les consultations, visites et téléconsultations accessibles par an et par habitant standardisé.',
+                'DREES compares GP activity with the size and age of the population and the distances patients need to travel. It estimates the number of office appointments, home visits and remote consultations accessible each year per standardised resident.',
+              )}
             </p>
             <p>
-              La moyenne départementale pondère chaque commune par sa population
-              standardisée. L’indicateur ne mesure ni le délai de rendez-vous ni
-              le nombre de consultations réellement effectuées.{' '}
-              <a href={aplSource}>Méthode et moyenne nationale de la DREES ↗</a>
+              {t(
+                'La moyenne départementale pondère chaque commune par sa population standardisée. L’indicateur ne mesure ni le délai de rendez-vous ni le nombre de consultations réellement effectuées.',
+                'The departmental average weights each municipality by its standardised population. This indicator tells us neither how long patients wait for appointments nor how many consultations actually take place.',
+              )}{' '}
+              <a href={aplSource}>
+                {t(
+                  'Méthode et moyenne nationale de la DREES ↗',
+                  'DREES methodology and national average ↗',
+                )}
+              </a>
             </p>
           </details>
         </div>
@@ -87,11 +119,12 @@ const islands = ['Guadeloupe', 'Martinique', 'Guyane', 'La Réunion', 'Mayotte']
             role="img"
             aria-labelledby="carte-title carte-desc"
           >
-            <title id="carte-title">Accessibilité aux généralistes par département en 2024</title>
+            <title id="carte-title">{t('Accessibilité aux généralistes par département en 2024','Access to GPs by department in 2024')}</title>
             <desc id="carte-desc">
-              Consultations accessibles par an et par habitant standardisé. Les
-              valeurs figurent aussi dans le tableau des départements. Mayotte
-              est hors du champ de l’enquête.
+              {t(
+                'Consultations accessibles par an et par habitant standardisé. Les valeurs figurent aussi dans le tableau des départements. Mayotte est hors du champ de l’enquête.',
+                'Accessible consultations per year per standardised resident. The table lists the figures for each department. The survey excludes Mayotte.',
+              )}
             </desc>
             <g
               stroke="#fcfdfc"
@@ -109,7 +142,7 @@ const islands = ['Guadeloupe', 'Martinique', 'Guyane', 'La Réunion', 'Mayotte']
                   }
                   d={d.path}
                 >
-                  <title>{d.name} · {d.value===null?'hors champ':aplNumber(d.value)}</title>
+                  <title>{d.name} · {d.value===null?t('hors champ','outside scope'):aplNumber(d.value,2,language)}</title>
                 </path>
               ))}
             </g>
@@ -126,7 +159,10 @@ const islands = ['Guadeloupe', 'Martinique', 'Guyane', 'La Réunion', 'Mayotte']
             ))}
           </svg>
           <figcaption>
-            <ul class="terrain-legend" aria-label="Classes de la carte">
+            <ul
+              class="terrain-legend"
+              aria-label={t('Classes de la carte', 'Map legend')}
+            >
               {[...aplBins, outside].map(({ label, fill }) => (
                 <li>
                   <svg
@@ -141,19 +177,33 @@ const islands = ['Guadeloupe', 'Martinique', 'Guyane', 'La Réunion', 'Mayotte']
                 </li>
               ))}
             </ul>
-            Les départements d’outre-mer figurent en médaillons à des échelles
-            distinctes.
+            {t(
+              'Les départements d’outre-mer figurent en médaillons à des échelles distinctes.',
+              'The insets show overseas departments at different scales.',
+            )}
           </figcaption>
         </figure>
       </div>
       <details class="terrain-table">
-        <summary>Valeurs des {areas.length} départements</summary>
+        <summary>
+          {t(
+            'Valeurs des ' + areas.length + ' départements',
+            'Figures for all ' + areas.length + ' departments',
+          )}
+        </summary>
         <table>
-          <caption>Accessibilité potentielle localisée en 2024</caption>
+          <caption>
+            {t(
+              'Accessibilité potentielle localisée en 2024',
+              'Potential local access to care in 2024',
+            )}
+          </caption>
           <thead>
             <tr>
-              <th scope="col">Département</th>
-              <th scope="col">Consultations accessibles</th>
+              <th scope="col">{t('Département', 'Department')}</th>
+              <th scope="col">
+                {t('Consultations accessibles', 'Accessible consultations')}
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -162,50 +212,76 @@ const islands = ['Guadeloupe', 'Martinique', 'Guyane', 'La Réunion', 'Mayotte']
                 <th scope="row">
                   {d.code} · {d.name}
                 </th>
-                <td>{d.value === null ? 'Hors champ' : aplNumber(d.value)}</td>
+                <td>
+                  {d.value === null
+                    ? t('Hors champ', 'Outside scope')
+                    : aplNumber(d.value, 2, language)}
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
       </details>
       <h3 class="terrain-subtitle">
-        Chercher une commune ou un arrondissement
+        {t(
+          'Chercher une commune ou un arrondissement',
+          'Search for a municipality or district',
+        )}
       </h3>
-      <DossierCommune mode="apl" />
+      <DossierCommune {language} mode="apl" />
       <p class="terrain-note">
-        Millésime 2024 publié le 22 juillet 2026. Le classeur comprend 34 890
-        observations communales ou d’arrondissement. Pour Paris, Lyon et
-        Marseille, Polradar calcule également la moyenne de la ville à partir de
-        tous ses arrondissements. Mayotte est hors champ.{' '}
-        <a href={aplFile}>Classeur de la DREES ↗</a>
+        {t(
+          'Millésime 2024 publié le 22 juillet 2026. Le classeur comprend 34 890 observations communales ou d’arrondissement. Pour Paris, Lyon et Marseille, Polradar calcule également la moyenne de la ville à partir de tous ses arrondissements. Mayotte est hors champ.',
+          'DREES published the 2024 data on 22 July 2026. The workbook contains 34,890 municipal and district observations. For Paris, Lyon and Marseille, Polradar also calculates a citywide average from all districts. Mayotte is outside the survey.',
+        )}{' '}
+        <a href={aplFile}>{t('Classeur de la DREES ↗', 'DREES workbook ↗')}</a>
       </p>
     </>
   ) : (
     <>
       <p>
-        Le ministère rapporte les logements sociaux aux résidences principales.
-        Selon la commune, la cible inscrite au fichier est de 20 % ou 25 %.
-        L’inventaire porte sur le <strong>1ᵉʳ janvier 2025</strong>, le
-        périmètre du dispositif sur le <strong>1ᵉʳ janvier 2026</strong>.
+        {language === 'en' ? (
+          <>
+            The ministry calculates the share of social housing among main
+            residences. The target in the file is 20% or 25%, depending on the
+            municipality. The inventory date is <strong>1 January 2025</strong>.
+            The list of municipalities covered applies on{' '}
+            <strong>1 January 2026</strong>.
+          </>
+        ) : (
+          <>
+            Le ministère rapporte les logements sociaux aux résidences
+            principales. Selon la commune, la cible inscrite au fichier est de
+            20 % ou 25 %. L’inventaire porte sur le{' '}
+            <strong>1ᵉʳ janvier 2025</strong>, le périmètre du dispositif sur le{' '}
+            <strong>1ᵉʳ janvier 2026</strong>.
+          </>
+        )}
       </p>
-      <DossierCommune mode="sru" sruSummary />
+      <DossierCommune {language} mode="sru" sruSummary />
       <details class="terrain-table">
-        <summary>Lire les statuts SRU</summary>
+        <summary>
+          {t('Lire les statuts SRU', 'How to read SRU housing status')}
+        </summary>
         <p>
-          Une commune déficitaire est sous son objectif de logements sociaux. La
-          carence relève d’une décision préfectorale après examen des résultats
-          de rattrapage. L’exemption porte sur la période indiquée. Ces trois
-          statuts sont repris séparément du fichier officiel.{' '}
-          <a href={sruLaw}>Article 55 et procédure de carence ↗</a>
+          {t(
+            'Une commune déficitaire est sous son objectif de logements sociaux. La carence relève d’une décision préfectorale après examen des résultats de rattrapage. L’exemption porte sur la période indiquée. Ces trois statuts sont repris séparément du fichier officiel.',
+            'A municipality has a shortfall when its share of social housing falls below target. The prefect may formally declare non-compliance after reviewing progress. An exemption applies for the period stated. The official file records each status separately.',
+          )}{' '}
+          <a href={sruLaw}>
+            {t(
+              'Article 55 et procédure de carence ↗',
+              'Article 55 and the non-compliance procedure ↗',
+            )}
+          </a>
         </p>
         <p>
-          Le CSV du 11 août 2026 contient 2 206 codes distincts, dont 2 203
-          signalés dans le périmètre au 1ᵉʳ janvier 2026. Sa notice annonce 2
-          208 communes. Une commune absente ou un inventaire manquant reste
-          signalé comme tel. Un seuil ouvert ou une valeur atypique est
-          reproduit tel que le ministère le publie.{' '}
-          <a href={sruSource}>Notice ↗</a> ·{' '}
-          <a href={sruFile}>Télécharger le CSV ↗</a>
+          {t(
+            'Le CSV du 11 août 2026 contient 2 206 codes distincts, dont 2 203 signalés dans le périmètre au 1ᵉʳ janvier 2026. Sa notice annonce 2 208 communes. Une commune absente ou un inventaire manquant reste signalé comme tel. Un seuil ouvert ou une valeur atypique est reproduit tel que le ministère le publie.',
+            'The CSV of 11 August 2026 contains 2,206 distinct codes. Of these, 2,203 were in scope on 1 January 2026. The accompanying notice lists 2,208 municipalities. We flag missing municipalities and missing inventories separately and keep the ministry’s open-ended thresholds and unusual values.',
+          )}{' '}
+          <a href={sruSource}>{t('Notice ↗', 'Data notes ↗')}</a> ·{' '}
+          <a href={sruFile}>{t('Télécharger le CSV ↗', 'Download CSV ↗')}</a>
         </p>
       </details>
     </>
@@ -213,20 +289,28 @@ const islands = ['Guadeloupe', 'Martinique', 'Guyane', 'La Réunion', 'Mayotte']
 </section>
 <h2 class="terrain-subtitle">
   {health
-    ? 'Qui déciderait de l’installation des médecins ?'
-    : 'Quelles obligations les candidats changeraient-ils ?'}
+    ? t(
+        'Qui déciderait de l’installation des médecins ?',
+        'Who would decide where doctors can practise?',
+      )
+    : t(
+        'Quelles obligations les candidats changeraient-ils ?',
+        'Which requirements would the candidates change?',
+      )}
 </h2>
 {health ? (
   <p class="terrain-note">
-    Les textes ci-dessous ne donnent pas de date commune d’entrée en vigueur. La
-    carte présente l’offre observée en 2024. Elle ne prédit pas l’effet des
-    propositions.
+    {t(
+      'Les textes ci-dessous ne donnent pas de date commune d’entrée en vigueur. La carte présente l’offre observée en 2024. Elle ne prédit pas l’effet des propositions.',
+      'The documents below give no common start date. The map shows access to care in 2024. The effects of the proposals remain unknown.',
+    )}
   </p>
 ) : (
   <p class="terrain-note">
-    Les fiches distinguent le territoire où le seuil s’appliquerait, le niveau
-    visé et les sanctions proposées. Un programme de parti porte le nom de son
-    auteur collectif.
+    {t(
+      'Les fiches distinguent le territoire où le seuil s’appliquerait, le niveau visé et les sanctions proposées. Un programme de parti porte le nom de son auteur collectif.',
+      'The records identify the areas covered, the targets and the proposed penalties. Party programmes are attributed to the group that published them.',
+    )}
   </p>
 )}
 <script>

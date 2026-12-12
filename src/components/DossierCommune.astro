@@ -116,7 +116,7 @@ const sampleUrl = sruImageUrl(sample.svg);
         aria-atomic={dossier ? 'true' : undefined}
         aria-labelledby={dossier ? 'commune-result-name' : undefined}
       >
-        {sruSummary && <SruResult row={initial} />}
+        {sruSummary && <SruResult {language} row={initial} />}
         {housing ? (
           <dl class="terrain-details" data-facts>
             {sruFacts(initial, !sruSummary, language).map(([name, val]) => (
@@ -128,13 +128,13 @@ const sampleUrl = sruImageUrl(sample.svg);
           </dl>
         ) : (
           <>
-            <AplResult value={initialApl} />
+            <AplResult {language} value={initialApl} />
             <p
               class="terrain-note"
               data-apl-territory
               hidden={initialApl === undefined}
             >
-              {aplTerritoryLabel('75056')}
+              {aplTerritoryLabel('75056', language)}
             </p>
             <p
               class="terrain-map-value terrain-map-outside"

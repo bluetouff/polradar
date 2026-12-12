@@ -31,6 +31,29 @@ import Icon from '../components/Icon.astro';
           Indicateurs économiques <Icon name="arrow" />
         </a>
       </nav>
+      <section lang="en" aria-labelledby="english-missing">
+        <h2 id="english-missing">Page not found</h2>
+        <p>Search for a candidate, a policy record or a figure on Polradar.</p>
+        <div class="missing-actions">
+          <a class="button primary" href="/en/search/">
+            <Icon name="search" /> Search
+          </a>
+          <a class="button" href="/en/">
+            English home
+          </a>
+        </div>
+        <nav class="missing-direct" aria-label="Polradar sections">
+          <a href="/en/radar/">
+            Radar <Icon name="arrow" />
+          </a>
+          <a href="/en/candidates/">
+            Candidates <Icon name="arrow" />
+          </a>
+          <a href="/en/economy/">
+            Economic indicators <Icon name="arrow" />
+          </a>
+        </nav>
+      </section>
     </div>
   </section>
 </Base>
@@ -60,7 +83,10 @@ import Icon from '../components/Icon.astro';
     min-width: 0;
     padding: clamp(1rem, 4vw, 2.5rem);
   }
-  .missing-body h1 {
+  .missing-body section {
+    margin-block-start: 1.5rem;
+  }
+  .missing-body :is(h1, h2) {
     margin: 0;
     font: 550 clamp(1.5rem, 2.3vw, 1.75rem)/1.18 var(--serif);
   }

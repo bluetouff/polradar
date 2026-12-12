@@ -1,4 +1,10 @@
 ---
+import { readingNote } from '../lib/english-reference';
+import {
+  healthReadings,
+  payrollReadings,
+} from '../lib/english-question-readings';
+import { englishPolicyFields } from '../lib/english-policy-fields';
 import EnglishSource from './EnglishSource.astro';
 import { unspecifiedCollective } from '../lib/attribution.mjs';
 import type { Candidate } from '../lib/data';
@@ -11,16 +17,43 @@ import {
 import type { questions } from '../lib/questions';
 
 interface Props {
+  question: string;
   person?: Candidate;
   open?: boolean;
   rows: (typeof questions)[number]['entries'];
 }
-const { person, rows, open = false } = Astro.props;
+const { question, person, rows, open = false } = Astro.props;
 const entries = rows.map(({ version, measure, author, relation }) => {
   const current = relation.statut === 'version-courante';
   const translation = englishPolicyVersion(measure, version);
   const { snapshot } = version;
   return {
+    health:
+      question === 'sante-installation-medecins'
+        ? healthReadings[version.id]
+        : undefined,
+    payroll:
+      question === 'fiscalite-csg-salaires'
+        ? payrollReadings[version.id]
+        : undefined,
+    facts: [
+      'fiscalite-csg-salaires',
+      'sante-installation-medecins',
+      'logement-obligations-parc-social',
+    ].includes(question)
+      ? englishPolicyFields(
+          measure,
+          version,
+          (['beneficiaries', 'timing', 'financing'] as const).filter(
+            (key) =>
+              question === 'fiscalite-csg-salaires' ||
+              (question === 'sante-installation-medecins' &&
+                key === 'timing' &&
+                !!healthReadings[version.id]) ||
+              !!snapshot[key],
+          ),
+        )
+      : [],
     title: translation.title,
     summary: translation.summary,
     lang: translation.lang,
@@ -35,6 +68,11 @@ const entries = rows.map(({ version, measure, author, relation }) => {
       relation.qualification === 'reponse'
         ? 'Direct answer'
         : 'Related evidence',
+    original: relation.justification,
+    reason:
+      relation.qualification === 'complement'
+        ? readingNote(relation.justification)
+        : null,
     sources: relation.sources.map(({ id, url, passage }) => ({
       ...englishSource(id),
       url,
@@ -73,8 +111,42 @@ const answers = entries.filter(
         <h3 lang={item.lang}>{item.title}</h3>
         <p class="en-note">{item.author}</p>
         <p lang={item.lang}>{item.summary}</p>
+        {item.health && (
+          <dl class="terrain-details">
+            <div>
+              <dt>Who is affected?</dt>
+              <dd>{item.health[0]}</dd>
+            </div>
+            <div>
+              <dt>Who would decide?</dt>
+              <dd>{item.health[1]}</dd>
+            </div>
+          </dl>
+        )}
+        {item.payroll && (
+          <p>
+            <strong>Payslip example</strong> {item.payroll}
+          </p>
+        )}
+        {item.facts.length > 0 && (
+          <dl class="terrain-details">
+            {item.facts.map((field) => (
+              <div>
+                <dt>{field.label}</dt>
+                <dd lang={field.lang}>{field.text}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        {item.reason && (
+          <p class="en-note">
+            <strong>Why this is related</strong>{' '}
+            <span lang={item.reason.lang}>{item.reason.text}</span>
+          </p>
+        )}
         <details>
           <summary>Original sources</summary>
+          {item.reason?.lang === 'en' && <p lang="fr">{item.original}</p>}
           <ul class="en-sources" role="list">
             {item.sources.map((source) => (
               <li>

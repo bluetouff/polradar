@@ -37,6 +37,7 @@ export const digitalLawSections = law.sections.map((section) => ({
     contextMeasures: (item.relatedMeasures ?? []).map((id) => {
       const version = versionById.get(id)!;
       return {
+        versionId: version.id,
         title: version.snapshot.title,
         author: attributionLabel(
           version.snapshot,

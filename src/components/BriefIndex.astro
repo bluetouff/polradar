@@ -103,8 +103,8 @@ const olderEditions = editions.slice(recentEditions.length);
           </a>
         </>
       )}
-      <a href="/breves/rss.xml" hreflang="fr">
-        <Icon name="rss" /> {t('Flux RSS', 'RSS feed (French)')}
+      <a href={t('/breves/rss.xml', '/en/briefs/rss.xml')} hreflang={language}>
+        <Icon name="rss" /> {t('Flux RSS', 'RSS feed')}
       </a>
     </div>
   </header>

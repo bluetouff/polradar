@@ -1,5 +1,7 @@
 ---
 import PagedResults from './PagedResults.astro';
+import { readingNote } from '../lib/english-reference';
+import { sourceTitle } from '../lib/english-source-titles';
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import {
@@ -327,11 +329,23 @@ const documents = new Map(
                   )}
                   <a
                     href={sourceUrl}
-                    title={reference.locator}
-                    lang={english ? 'fr' : undefined}
+                    title={
+                      english
+                        ? readingNote(reference.locator).text
+                        : reference.locator
+                    }
+                    lang={sourceTitle(source.title, language).lang}
                   >
-                    {source.title}
+                    {sourceTitle(source.title, language).text}
                   </a>
+                  {english && (
+                    <details>
+                      <summary>Original reference</summary>
+                      <span lang="fr">
+                        {source.title} · {reference.locator}
+                      </span>
+                    </details>
+                  )}
                 </div>
               </div>
               <Icon name="historique" />

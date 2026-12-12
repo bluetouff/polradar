@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import { digitalLawAsOf, digitalLawSections } from '../lib/digital-law-data';
 import { formatDate, scopes } from '../lib/data';
-import { englishPolicyRecord, englishDate, englishScope } from '../lib/english';
+import { evidenceTarget } from '../lib/english-evidence';
+import { englishDate, englishScope } from '../lib/english';
 import { programmeEdition } from '../lib/english-programme-editions';
 import {
   englishDigitalCopy,
@@ -130,9 +131,13 @@ const frenchHref = (href: string) =>
           </header>
           <div class="law-cards">
             {item.changes.map((change) => {
-              const record = english
-                ? englishPolicyRecord(change.versionId)
-                : undefined;
+              const href = english
+                ? evidenceTarget({
+                    id: change.versionId,
+                    type: 'version',
+                    url: change.detailHref,
+                  }).url
+                : change.detailHref;
               const edition = programmeEdition(change.edition, language);
               return (
                 <article class="law-card law-change">
@@ -165,55 +170,69 @@ const frenchHref = (href: string) =>
                             )}
                       </a>
                     ))}
-                    <a
-                      href={record?.href ?? change.detailHref}
-                      hreflang={frenchHref(record?.href ?? change.detailHref)}
-                    >
+                    <a href={href} hreflang={frenchHref(href)}>
                       <Icon name="historique" />
                       {t('Fiche datée', 'Versioned record')}
                     </a>
                     <a
-                      hreflang={english ? 'fr' : undefined}
+                      hreflang={frenchHref(href)}
                       href={
-                        change.detailHref.split('#')[0] +
+                        href.split('#')[0] +
                         '#' +
                         digitalLawProofAnchor(item.id, change.versionId)
                       }
                     >
                       <Icon name="institutions" />
-                      {t('Parcours juridique', 'Legal steps (French)')}
+                      {t(
+                        'Parcours juridique',
+                        href.startsWith('/en/')
+                          ? 'Legal steps'
+                          : 'Legal steps (French)',
+                      )}
                     </a>
                   </footer>
                 </article>
               );
             })}
-            {item.contextMeasures.map((measure) => (
-              <article class="law-card">
-                <h3>
-                  {item.id === 'signalement-cyber'
-                    ? t('Signalement par les victimes', 'Reporting by victims')
-                    : t(
-                        'Protection des communications',
-                        'Protecting communications',
-                      )}
-                </h3>
-                <p>
-                  {measure.author} ·{' '}
-                  <a href={measure.href} hreflang={frenchHref(measure.href)}>
-                    {copy(measure.title)}
-                  </a>
-                  .
-                </p>
-                {item.id === 'signalement-cyber' && (
+            {item.contextMeasures.map((measure) => {
+              const href = english
+                ? evidenceTarget({
+                    id: measure.versionId,
+                    type: 'version',
+                    url: measure.href,
+                  }).url
+                : measure.href;
+              return (
+                <article class="law-card">
+                  <h3>
+                    {item.id === 'signalement-cyber'
+                      ? t(
+                          'Signalement par les victimes',
+                          'Reporting by victims',
+                        )
+                      : t(
+                          'Protection des communications',
+                          'Protecting communications',
+                        )}
+                  </h3>
                   <p>
-                    {t(
-                      'Ce projet de guichet concerne les victimes. Les délais de notification des organismes relèvent des textes cités ci-contre.',
-                      'The proposed help desk is for victims. The laws cited under current law set the reporting deadlines for organisations.',
-                    )}
+                    {measure.author} ·{' '}
+                    <a href={href} hreflang={frenchHref(href)}>
+                      {copy(measure.title)}
+                    </a>
+                    .
                   </p>
-                )}
-              </article>
-            ))}
+                  {item.id === 'signalement-cyber' && (
+                    <p>
+                      {t(
+                        'Ce projet de guichet concerne les victimes. Les délais de notification des organismes relèvent des textes cités ci-contre.',
+                        'The proposed help desk is for victims. The laws cited under current law set the reporting deadlines for organisations.',
+                      )}
+                    </p>
+                  )}
+                </article>
+              );
+            })}
             {item.parliament && (
               <article class="law-card law-change law-parliament">
                 {item.changes.length > 0 && (

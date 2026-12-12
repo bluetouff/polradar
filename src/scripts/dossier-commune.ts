@@ -134,7 +134,7 @@ function start(root: HTMLElement) {
             ? record
             : undefined;
         renderAplResult(aplCard, value);
-        aplTerritory.textContent = aplTerritoryLabel(code);
+        aplTerritory.textContent = aplTerritoryLabel(code, language);
         aplTerritory.hidden = value === undefined;
         aplUnavailable.hidden = value !== undefined;
       }
@@ -267,7 +267,7 @@ function start(root: HTMLElement) {
       const code = selectedCode;
       const url = new URL(
         language === 'en'
-          ? '/en/local-indicators/'
+          ? '/en' + (aplCard ? aplPage : sruPage)
           : aplCard
             ? aplPage
             : sruPage,

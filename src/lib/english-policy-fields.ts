@@ -1,3 +1,5 @@
+import { sourceTitle } from './english-source-titles';
+import { readingNote } from './english-reference';
 import { snapshotLabels } from './follow-measures.mjs';
 import {
   englishDate,
@@ -85,15 +87,23 @@ export function englishPolicyFields(
         return englishText(englishScope[snapshot.scope]);
       case 'checked':
         return englishText(englishDate(snapshot.checked));
-      case 'sourceRefs':
-        return originalText(
-          snapshot.sourceRefs
-            .map((ref) => {
-              const source = englishSource(ref.sourceId, ref);
-              return [source.title, source.locator].filter(Boolean).join(' · ');
-            })
-            .join('\n'),
+      case 'sourceRefs': {
+        const refs = snapshot.sourceRefs.map((ref) => {
+          const source = englishSource(ref.sourceId, ref);
+          return [sourceTitle(source.title, 'en'), readingNote(ref.locator)];
+        });
+        if (refs.flat().some((row) => row.lang === 'fr'))
+          return originalText(
+            snapshot.sourceRefs
+              .map((ref) =>
+                [englishSource(ref.sourceId).title, ref.locator].join(' · '),
+              )
+              .join('\n'),
+          );
+        return englishText(
+          refs.map((row) => row.map(({ text }) => text).join(' · ')).join('\n'),
         );
+      }
       case 'metrics':
       case 'amounts': {
         let translated = true;
@@ -170,6 +180,7 @@ export function englishHistoryFields() {
     'scope',
     'partyAuthor',
     'edition',
+    'sourceRefs',
   ] as const;
   const repeated = new Set(
     versions

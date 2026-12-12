@@ -1,4 +1,5 @@
 import coverageCopy from '../data/english-document-coverage.json';
+import additionalSections from '../data/english-section-labels.json';
 import sectionCopy from '../data/english-document-sections.json';
 import { measures } from './data';
 import type { RegisteredDocument } from './document-register';
@@ -62,7 +63,11 @@ export function englishDocumentSection(
       if (titleLang === 'en') return { text: title, lang: titleLang };
     }
   }
-  return sourceTitle(original, 'en');
+  const title = sourceTitle(original, 'en');
+  const extra: Record<string, string> = additionalSections;
+  return title.lang === 'fr' && Object.hasOwn(extra, original)
+    ? { text: extra[original], lang: 'en' }
+    : title;
 }
 
 const authorLabels = new Map([

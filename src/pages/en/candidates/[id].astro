@@ -7,7 +7,11 @@ import EnglishPolicy from '../../../components/EnglishPolicy.astro';
 import EnglishSource from '../../../components/EnglishSource.astro';
 import Icon from '../../../components/Icon.astro';
 import { documents } from '../../../lib/documents';
-import { englishCoveragePerimeter } from '../../../lib/english-document-register';
+import CandidateActivity from '../../../components/CandidateActivity.astro';
+import {
+  englishDocumentSection,
+  englishCoveragePerimeter,
+} from '../../../lib/english-document-register';
 import { englishBriefs } from '../../../lib/english-briefs';
 import { englishQuestions } from '../../../lib/english-questions';
 import { measures, type Candidate } from '../../../lib/data';
@@ -189,6 +193,7 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
       </a>
     )}
     {answers.length > 0 && <a href="#candidate-answers">Policy questions</a>}
+    <a href="#activite">Votes and events</a>
     {programme.length > 0 && <a href="#programme-review">Programme review</a>}
     {briefs.length > 0 && <a href="#candidate-briefs">Campaign briefs</a>}
     <a href="#background">Background</a>
@@ -309,6 +314,7 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
       </ul>
     </details>
   )}
+  <CandidateActivity {candidate} language="en" />
   {programme.length > 0 && (
     <section
       class="en-panel en-stack"
@@ -343,8 +349,12 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
               <ol>
                 {review.units.map((unit) => (
                   <li>
-                    <a href={unit.sourceUrl} lang="fr">
-                      {unit.title}
+                    <a
+                      href={unit.sourceUrl}
+                      lang={englishDocumentSection(unit).lang}
+                      title={unit.title}
+                    >
+                      {englishDocumentSection(unit).text}
                     </a>
                     {readingLabels[unit.review] && (
                       <small class="en-note">

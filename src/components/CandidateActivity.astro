@@ -11,10 +11,27 @@ import { agenda } from '../lib/visual-data';
 import { agendaDateLabel } from '../lib/campaign-visuals-view.mjs';
 import { positionDivergences } from '../lib/divergence-data';
 
+import {
+  englishBallot,
+  englishChambers,
+  englishVoteChoices,
+  englishVoteCasePath,
+  englishVoteKinds,
+} from '../lib/english-votes';
+import { englishCampaignEvent } from '../lib/english-campaign';
+import { englishDate } from '../lib/english';
+import translations from '../data/english-agenda.json';
 interface Props {
+  language?: 'en' | 'fr';
   candidate: Candidate;
 }
-const { candidate } = Astro.props;
+const { candidate, language = 'fr' } = Astro.props;
+const english = language === 'en';
+const t = (fr: string, en: string) => (english ? en : fr);
+const date = english ? englishDate : formatDate;
+const dictionary: Record<string, string> = translations;
+const copy = (text: string) =>
+  english && Object.hasOwn(dictionary, text) ? dictionary[text] : text;
 const sourceById = new Map(sources.map((source) => [source.id, source]));
 const byLatest = (left: { date: string }, right: { date: string }) =>
   right.date.localeCompare(left.date);
@@ -39,13 +56,17 @@ const ballots = legislativeVotes.ballots
     );
     return {
       date: b.date,
-      title: b.shortTitle,
+      title: english ? englishBallot(b).title : b.shortTitle,
       href: dossier
-        ? `${voteCasePath(dossier.id)}#scrutin-${b.id}`
+        ? english
+          ? englishVoteCasePath(dossier.id) + '#roll-call-' + b.id
+          : `${voteCasePath(dossier.id)}#scrutin-${b.id}`
         : b.source.url,
-      label: positionLabel(position, b),
+      label: english
+        ? englishVoteChoices[position.choice] + ' · ' + englishVoteKinds[b.kind]
+        : positionLabel(position, b),
       kind: position.choice,
-      detail: chambers[b.chamber],
+      detail: english ? englishChambers[b.chamber] : chambers[b.chamber],
       source: b.source.url,
     };
   });
@@ -54,15 +75,19 @@ const dates = agenda.events
   .sort((a, b) => byLatest(a, b) || (a.time ?? '').localeCompare(b.time ?? ''))
   .map((e) => {
     const city = agenda.cities.find((c) => c.id === e.city);
-    const label = { tenu: 'Tenu', annonce: 'Annoncé', annule: 'Annulé' }[
-      e.status
-    ];
+    const label = {
+      tenu: t('Tenu', 'Held'),
+      annonce: t('Annoncé', 'Announced'),
+      annule: t('Annulé', 'Cancelled'),
+    }[e.status];
     return {
       date: e.date,
       latestPossibleDate: e.latestPossibleDate,
-      title: e.title,
-      href: `/agenda/#${e.id}`,
-      label: [label, e.time?.replace(':', ' h ')].filter(Boolean).join(' · '),
+      title: copy(e.title),
+      href: t('/agenda/#', '/en/campaign-agenda/#') + e.id,
+      label: [label, english ? e.time : e.time?.replace(':', ' h ')]
+        .filter(Boolean)
+        .join(' · '),
       kind: 'date',
       detail: city?.name ?? e.venue ?? '',
       source: sourceById.get(e.source)!.url,
@@ -83,35 +108,47 @@ const first =
       ),
     ),
   ) ?? questions[0];
+const atlasPath = t('/echiquier/', '/en/political-atlas/');
 const atlas = first
-  ? `/echiquier/?question=${first.id}&candidature=${candidate.id}#issues-title`
-  : `/echiquier/#couverture-${candidate.id}`;
+  ? `${atlasPath}?question=${first.id}&candidature=${candidate.id}#issues-title`
+  : candidate.withdrawnOn
+    ? atlasPath + '#sheets-title'
+    : `${atlasPath}#couverture-${candidate.id}`;
 const agendaCheck = agenda.sourceChecks.find(
   (entry) => entry.candidate === candidate.id,
 );
 const groups = [
   {
     id: 'scrutins',
-    name: 'Votes nominatifs',
+    name: t('Votes nominatifs', 'Roll-call votes'),
     icon: 'vote',
     rows: ballots,
-    empty: 'Aucun vote nominatif recensé dans ce dossier.',
+    empty: t(
+      'Aucun vote nominatif recensé dans ce dossier.',
+      'No roll-call vote recorded in this file.',
+    ),
   },
   {
     id: 'rendez-vous',
-    name: 'Rendez-vous de campagne',
+    name: t('Rendez-vous de campagne', 'Campaign events'),
     icon: 'map-pin',
     rows: dates,
-    empty: 'Aucun rendez-vous daté dans les sources de ce dossier.',
+    empty: t(
+      'Aucun rendez-vous daté dans les sources de ce dossier.',
+      'The sources in this file list no dated campaign events.',
+    ),
   },
 ];
 ---
 
 <section aria-labelledby="activite" class="profile-activity">
   <header>
-    <h2 id="activite">Votes et rendez-vous</h2>
+    <h2 id="activite">
+      {t('Votes et rendez-vous', 'Votes and campaign events')}
+    </h2>
     <a href={atlas}>
-      Voir dans l’échiquier <Icon name="arrow" />
+      {t('Voir dans l’échiquier', 'View in the political atlas')}{' '}
+      <Icon name="arrow" />
     </a>
   </header>
   <div class="activity-grid">
@@ -129,9 +166,10 @@ const groups = [
         {group.rows.length === 0 &&
           (group.id === 'rendez-vous' && agendaCheck ? (
             <p class="activity-empty">
-              {agendaCheck.note}{' '}
+              {copy(agendaCheck.note)}{' '}
               <a href={sourceById.get(agendaCheck.source)!.url}>
-                Source consultée le {formatDate(agendaCheck.checked)} ↗
+                {t('Source consultée le', 'Source checked on')}{' '}
+                {date(agendaCheck.checked)} ↗
               </a>
             </p>
           ) : (
@@ -140,12 +178,16 @@ const groups = [
         {group.id === 'rendez-vous' && !dates.length && publication && (
           <p class="activity-publication">
             <small>
-              Publication du{' '}
-              <time datetime={publication.date}>
-                {formatDate(publication.date)}
-              </time>
+              {t('Publication du', 'Published on')}{' '}
+              <time datetime={publication.date}>{date(publication.date)}</time>
             </small>
-            <a href={`/campagne/#${publication.id}`}>{publication.title} ↗</a>
+            <a href={t('/campagne/#', '/en/campaign/#') + publication.id}>
+              {english
+                ? (englishCampaignEvent(publication)?.title ??
+                  publication.title)
+                : publication.title}{' '}
+              ↗
+            </a>
           </p>
         )}
         {[group.rows.slice(0, 3), group.rows.slice(3)].map((entries, index) => {
@@ -153,7 +195,14 @@ const groups = [
           const Wrapper = index === 0 ? 'div' : 'details';
           return (
             <Wrapper>
-              {index > 0 && <summary>Voir les {entries.length} autres</summary>}
+              {index > 0 && (
+                <summary>
+                  {t(
+                    'Voir les ' + entries.length + ' autres',
+                    'Show ' + entries.length + ' more',
+                  )}
+                </summary>
+              )}
               <ol>
                 {entries.map((entry) => (
                   <li>
@@ -164,12 +213,11 @@ const groups = [
                           {agendaDateLabel(
                             entry.date,
                             entry.latestPossibleDate,
+                            language,
                           )}
                         </span>
                       ) : (
-                        <time datetime={entry.date}>
-                          {formatDate(entry.date)}
-                        </time>
+                        <time datetime={entry.date}>{date(entry.date)}</time>
                       )}
                       {entry.label && (
                         <span data-choice={entry.kind}>{entry.label}</span>
@@ -182,7 +230,10 @@ const groups = [
                       {entry.detail && <span>{entry.detail}</span>}
                       <a
                         href={entry.source}
-                        aria-label={`Source de « ${entry.title} »`}
+                        aria-label={t(
+                          `Source de « ${entry.title} »`,
+                          'Source for ' + entry.title,
+                        )}
                       >
                         Source ↗
                       </a>

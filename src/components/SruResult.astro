@@ -3,8 +3,10 @@ import { type Sru } from '../lib/dossiers-territoriaux';
 import { sruReading } from '../lib/sru-result';
 interface Props {
   row: Sru;
+  language?: 'en' | 'fr';
 }
-const reading = sruReading(Astro.props.row);
+const { language = 'fr' } = Astro.props;
+const reading = sruReading(Astro.props.row, language);
 ---
 
 <div
@@ -16,8 +18,9 @@ const reading = sruReading(Astro.props.row);
   <div class="terrain-map-value-main">
     <strong data-sru-rate>{reading.rate}</strong>
     <span>
-      Part des logements sociaux dans les résidences principales · 1ᵉʳ janvier
-      2025
+      {language === 'en'
+        ? 'Social housing as a share of main residences · 1 January 2025'
+        : 'Part des logements sociaux dans les résidences principales · 1ᵉʳ janvier 2025'}
     </span>
   </div>
   <span class="terrain-map-class" data-sru-status>
@@ -60,7 +63,7 @@ const reading = sruReading(Astro.props.row);
         vector-effect="non-scaling-stroke"
       />
     </svg>
-    <span>0 %</span>
+    <span>{language === 'en' ? '0%' : '0 %'}</span>
     <span data-sru-end>{reading.scale?.end}</span>
   </div>
   <div class="terrain-map-reference">
@@ -68,6 +71,8 @@ const reading = sruReading(Astro.props.row);
     <strong data-sru-target>{reading.target}</strong>
   </div>
   <span class="terrain-note" data-sru-exemption hidden={!reading.exempt}>
-    Exemption signalée pour 2026–2028
+    {language === 'en'
+      ? 'Exemption reported for 2026–2028'
+      : 'Exemption signalée pour 2026–2028'}
   </span>
 </div>
