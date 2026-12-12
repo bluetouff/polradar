@@ -181,8 +181,11 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
       <Icon name="arrow" />
     </a>
     {consultationData.items.some((item) => item.candidate === candidate.id) && (
-      <a href={'/en/consultations/#candidat=' + candidate.id}>
-        Replies to organisations
+      <a
+        href={'/en/consultations/#candidat=' + candidate.id}
+        aria-label="Questionnaires and replies to organisations"
+      >
+        Questionnaires
       </a>
     )}
     {answers.length > 0 && <a href="#candidate-answers">Policy questions</a>}
