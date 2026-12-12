@@ -8,7 +8,7 @@ import {
   studioPage,
   type EnglishPoll,
 } from './english-polls';
-import { creditStudioGraphic, studioRights } from './studio-rights';
+import { creditStudioGraphic, englishStudioPolicy } from './studio-rights';
 import { pollCommissioner } from './poll-commissioner';
 
 const width = 448;
@@ -150,7 +150,7 @@ export function englishGraphicCsv(chart: EnglishPoll) {
         evidence.published,
         evidence.notice.url,
         evidence.result.url,
-        studioRights.policy,
+        englishStudioPolicy,
       ];
     }),
   );
