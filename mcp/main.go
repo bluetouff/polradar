@@ -13,6 +13,7 @@ import (
 	"net/netip"
 	"os"
 	"os/signal"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"sync"
@@ -25,7 +26,6 @@ import (
 const endpoint = "/api/mcp"
 const statsPath = "/api/mcp-stats.json"
 const restPrefix = "/api/v1/"
-const socketPath = "@@SOCKET@@"
 const maxBody = 16 << 10
 const maxOutput = 192 << 10
 
@@ -374,7 +374,19 @@ func handler(data *store, activity *usage) http.Handler {
 	})
 }
 
+func installationPath(name string) (string, error) {
+	path := os.Getenv(name)
+	if !filepath.IsAbs(path) || path == "/" || filepath.Clean(path) != path || strings.ContainsAny(path, ":\r\n") {
+		return "", errors.New("Configuration du service invalide.")
+	}
+	return path, nil
+}
+
 func inherited() (net.Listener, error) {
+	socketPath, err := installationPath("POLRADAR_SOCKET")
+	if err != nil {
+		return nil, err
+	}
 	if os.Getenv("LISTEN_PID") != strconv.Itoa(os.Getpid()) || os.Getenv("LISTEN_FDS") != "1" {
 		return nil, errors.New("Socket systemd requise.")
 	}
@@ -447,12 +459,19 @@ func main() {
 	if err != nil {
 		log.Fatal("Socket systemd indisponible.")
 	}
-	const stateDir = "@@MCP_STATE@@"
+	stateDir, err := installationPath("STATE_DIRECTORY")
+	if err != nil {
+		log.Fatal(err)
+	}
+	site, err := installationPath("POLRADAR_SITE")
+	if err != nil {
+		log.Fatal(err)
+	}
 	cursorKey, err := loadOrCreateAnswerCursorKey(stateDir)
 	if err != nil {
 		log.Print("Clé des curseurs non persistée.")
 	}
-	data := &store{root: "@@SITE@@", answerCursorSecret: cursorKey}
+	data := &store{root: site, answerCursorSecret: cursorKey}
 	activity := openUsage(stateDir, time.Now())
 	if activity.unavailable {
 		log.Print("Compteurs indisponibles.")

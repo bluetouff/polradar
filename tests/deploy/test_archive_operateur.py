@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 LAUNCHER = (ROOT / 'deploy/operations/activer.sh').read_text()
 EXTRACT = LAUNCHER.split("<<'PYTHON_ARCHIVE'\n", 1)[1].split('\nPYTHON_ARCHIVE', 1)[0]
-FILES = ('manifest.json','LICENSE','install.py','apache.conf','polradar-mcp','polradar-mcp.service','polradar-mcp.socket')
+FILES = ('manifest.json','LICENSE','install.py','layout.py','apache.conf','polradar-mcp','polradar-mcp.service','polradar-mcp.socket')
 
 class OperatorArchive(unittest.TestCase):
     def unpack(self, names):

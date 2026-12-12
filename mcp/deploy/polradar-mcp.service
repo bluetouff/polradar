@@ -32,6 +32,8 @@ UMask=0077
 StateDirectory=polradar-mcp
 StateDirectoryMode=0700
 InaccessiblePaths=-@@APACHE@@ -@@STATS_STATE@@ -@@CREDENTIAL_DIR@@ -@@GSC_STATE@@ -@@GSC_OUTPUT@@ -@@LOG@@
+Environment=POLRADAR_SOCKET=@@SOCKET@@
+Environment=POLRADAR_SITE=@@SITE@@
 Environment=GOMEMLIMIT=136MiB
 MemoryMax=192M
 TasksMax=64

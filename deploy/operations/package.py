@@ -39,7 +39,7 @@ def launcher(out):
 
 def package(kind, out, binary=None, arch=None):
     sha = source_commit()
-    files = {'install.py': Path(__file__).with_name('install.py'), 'LICENSE': ROOT / 'LICENSE'}
+    files = {'layout.py': ROOT / 'deploy/layout.py', 'install.py': Path(__file__).with_name('install.py'), 'LICENSE': ROOT / 'LICENSE'}
     if kind == 'mcp':
         if arch not in ('amd64', 'arm64') or not binary:
             raise ValueError('A Linux MCP executable is required')

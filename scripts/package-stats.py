@@ -7,7 +7,7 @@ import subprocess
 import tarfile
 import tempfile
 
-FILES = ('generate.py', 'index.html', 'viewer.mjs', 'viewer.css', 'polradar-stats.service', 'polradar-stats.timer', 'install.py')
+FILES = ('generate.py', 'index.html', 'viewer.mjs', 'viewer.css', 'polradar-stats.service', 'polradar-stats.timer', 'install.py', 'layout.py')
 
 
 def package(root=Path('.')):
@@ -15,7 +15,8 @@ def package(root=Path('.')):
     if not re.fullmatch(r'[a-f0-9]{40}', sha):
         raise ValueError('Invalid source revision')
     directory = root / 'deploy/goaccess'
-    manifest = {'sourceCommit': sha, 'files': {name: hashlib.sha256((directory / name).read_bytes()).hexdigest() for name in FILES}}
+    sources = {name: (directory.parent if name == 'layout.py' else directory) / name for name in FILES}
+    manifest = {'sourceCommit': sha, 'files': {name: hashlib.sha256(sources[name].read_bytes()).hexdigest() for name in FILES}}
     output = root / 'artifacts'; output.mkdir(exist_ok=True)
     archive = output / 'polradar-goaccess.tar.gz'
     with tempfile.TemporaryDirectory() as temporary:
@@ -27,8 +28,8 @@ def package(root=Path('.')):
                 info.mode = 0o644
                 return info
             for name in FILES:
-                if (directory / name).is_symlink(): raise ValueError('Symlink in installation bundle')
-                tar.add(directory / name, arcname=name, recursive=False, filter=metadata)
+                if sources[name].is_symlink(): raise ValueError('Symlink in installation bundle')
+                tar.add(sources[name], arcname=name, recursive=False, filter=metadata)
             tar.add(manifest_path, arcname='manifest.json', recursive=False, filter=metadata)
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
     (output / 'polradar-goaccess.sha256').write_text(f'{digest}  polradar-goaccess.tar.gz\n')

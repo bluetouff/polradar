@@ -14,6 +14,7 @@ on:
         'scripts/test-mcp-release.py',
         'tests/deploy/test_socket_handover.py',
         'deploy/operations/**',
+        'deploy/layout.py',
         'deploy/goaccess/**',
         '.github/workflows/services.yml',
         'tests/deploy/test_private_services.py',

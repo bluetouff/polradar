@@ -16,21 +16,18 @@ Le résumé du job de publication indique la marge sur le gzip, le TAR, le nombr
 
 L’opérateur vérifie la configuration Apache, le propriétaire des répertoires et les deux scripts avant installation. Le serveur doit disposer de Python 3.10+, curl, cron et d’un certificat HTTPS valide pour `polradar.fr`.
 
-- Racine Apache : `@@SITE@@`.
-- Versions : `@@RELEASES@@/<commit>`.
-- Script, verrou et journaux : `~/.local/share/polradar/`, mode 0700.
-- Sauvegarde du site initial : `~/.local/share/polradar/original-document-root`.
+Les chemins d’installation sont définis par le profil privé de l’opérateur. Le fichier `layout.json` doit rester hors du dépôt et de la racine publique, en mode 0600. Seule son empreinte est incluse dans les outils. Une modification du profil impose une nouvelle revue et la mise à jour des empreintes de contrôle avant la publication des paquets. Les publications ordinaires du site utilisent le déployeur déjà installé.
 
 Le répertoire parent de la racine Apache et le dossier initial lui-même doivent être inscriptibles par le compte de déploiement, sans être ouverts aux autres comptes. Si ce dossier appartient à root, l’opérateur doit d’abord en transférer la propriété au compte du site, sans modification récursive. La sauvegarde et la racine doivent se trouver sur le même système de fichiers. Apache doit déjà autoriser le suivi des liens symboliques dans cette arborescence. L’installation ne modifie ni Apache, ni TLS, ni les permissions d’autres sites.
 
-Copier `pull-release.py` et `install-user.py` dans un répertoire privé temporaire du compte de déploiement. Puis, après revue :
+Réunir le profil privé, `layout.py`, `pull-release.py` et `install-user.py` dans un répertoire privé temporaire du compte de déploiement. Après vérification, exécuter les deux commandes suivantes.
 
 ```sh
 python3 install-user.py
 python3 "$HOME/.local/share/polradar/pull-release.py"
 ```
 
-L’installateur préserve les lignes existantes de la crontab. Au format historique, le déployeur accepte un TAR de 256 Mio décompressés, en-têtes et bourrage compris. L’archive gzip est limitée à 36 Mio, le nombre de fichiers à 10 000 et chaque fichier à 10 Mio. La décompression se fait par blocs dans un fichier temporaire privé. Pour mettre à jour le déployeur, exécuter `python3 -I install-user.py --update-only` depuis la copie privée des deux scripts vérifiés. Cette opération est indépendante des publications du site et se vérifie avec les tests `tests/deploy/`.
+L’installateur préserve les lignes existantes de la crontab. Au format historique, le déployeur accepte un TAR de 256 Mio décompressés, en-têtes et bourrage compris. L’archive gzip est limitée à 36 Mio, le nombre de fichiers à 10 000 et chaque fichier à 10 Mio. La décompression se fait par blocs dans un fichier temporaire privé. Pour mettre à jour le déployeur, exécuter `python3 -I install-user.py --update-only` depuis la copie privée des scripts vérifiés et du profil. Cette opération est indépendante des publications du site et se vérifie avec les tests `tests/deploy/`.
 
 Le format partitionné accepte 96 Mio compressés et 768 Mio de TAR. Dans ce format, le fichier `api/dossiers.json` dispose de son propre plafond de 16 Mio. Pour un dossier qui dépasse la limite des anciennes versions du MCP (8 Mio), la bascule exige la capacité annoncée par le service actif dans `donnees.limiteDossiersOctets`.
 
@@ -117,3 +114,7 @@ nombre d’occurrences, le journal et l’intervalle contrôlé. La configuratio
 distribuée exclut les requêtes API et MCP de GoAccess. Un module d’audit ou
 un proxy indépendant requiert son propre contrôle. Vérifier avec l’opérateur
 les accès et durées de conservation des journaux, y compris les sauvegardes.
+
+## Archives antérieures à la migration
+
+Les identifiants historiques des éditions restent dans les liens du Radar et des exports de données. Le code associé à ces éditions a été expurgé des paramètres locaux. L’identifiant d’une archive antérieure à la migration désigne donc la publication d’origine. Pour tout nouveau déploiement, utiliser exclusivement une publication signée dont le tag, la révision, le manifeste et les attestations concordent. Les anciens paquets d’exploitation ont été retirés.

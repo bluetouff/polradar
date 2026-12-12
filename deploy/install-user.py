@@ -3,7 +3,7 @@
 import argparse
 import os
 from pathlib import Path
-import shutil
+import runpy
 import shlex
 import subprocess
 import tempfile
@@ -26,7 +26,9 @@ fd, staging_name = tempfile.mkstemp(prefix='.pull-release-', dir=root)
 staging = Path(staging_name)
 try:
     with os.fdopen(fd, 'wb') as output, Path(__file__).with_name('pull-release.py').open('rb') as src:
-        shutil.copyfileobj(src, output)
+        directory = Path(__file__).resolve().parent
+        render = runpy.run_path(str(directory / 'layout.py'))['load'](directory / 'layout.json')
+        output.write(render(src.read()))
         output.flush()
         os.fsync(output.fileno())
     os.replace(staging, script)

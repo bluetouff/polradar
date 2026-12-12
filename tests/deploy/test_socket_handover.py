@@ -33,7 +33,7 @@ class SocketHandoverTest(unittest.TestCase):
             snapshot={p:p.read_bytes() for p in [*paths,vhost,marker]}
             system=[]
             def route(path):
-                return {'@@MCP_LIB@@':lib,'@@BACKUPS@@':back}.get(str(path),Path(path))
+                return {'@@MCP_LIB@@':lib,'@@BACKUPS@@':back,'@@MCP_CONF@@':paths[0]}.get(str(path),Path(path))
             def control(*args,**kwargs):
                 system.append(args)
                 return SimpleNamespace(returncode=0)

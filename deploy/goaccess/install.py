@@ -9,22 +9,33 @@ import os
 from pathlib import Path
 import pwd
 import re
+import runpy
 import shutil
 import subprocess
 import tempfile
 import time
 
-BUNDLE = ('generate.py', 'index.html', 'viewer.mjs', 'viewer.css', 'polradar-stats.service', 'polradar-stats.timer', 'install.py')
-VHOST = Path('@@VHOST@@')
-INCLUDE = Path('@@STATS_CONF@@')
-AUTH = Path('@@AUTH@@')
-STATE = Path('@@STATS_STATE@@')
-SHARE = Path('@@VIEW@@')
-LIB = Path('@@STATS_LIB@@')
-UNITS = Path('@@UNITS@@')
-BACKUPS = Path('@@BACKUPS@@')
+
+if __name__ == '__main__':
+    directory = Path(__file__).resolve().parent
+    render = runpy.run_path(str(directory / 'layout.py'))['load'](directory / 'layout.json')
+else:
+    # The test suite checks the public templates without installation settings.
+    def render(template):
+        return template
+
+
+BUNDLE = ('generate.py', 'index.html', 'viewer.mjs', 'viewer.css', 'polradar-stats.service', 'polradar-stats.timer', 'install.py', 'layout.py')
+VHOST = Path(render('@@VHOST@@'))
+INCLUDE = Path(render('@@STATS_CONF@@'))
+AUTH = Path(render('@@AUTH@@'))
+STATE = Path(render('@@STATS_STATE@@'))
+SHARE = Path(render('@@VIEW@@'))
+LIB = Path(render('@@STATS_LIB@@'))
+UNITS = Path(render('@@UNITS@@'))
+BACKUPS = Path(render('@@BACKUPS@@'))
 CSP = "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
-APACHE = '''# Private GoAccess viewer. Root-owned. Included only in Polradar HTTPS.
+APACHE = render('''# Private GoAccess viewer. Root-owned. Included only in Polradar HTTPS.
 LogFormat "%h %l %u %t \\"%m %U %H\\" %>s %b \\"%{Referer}i\\" \\"%{User-Agent}i\\"" polradar_stats_combined
 SetEnvIf Request_URI "^/stats(?:/|$)" polradar_stats_request
 CustomLog @@STATS_LOG@@/access.log polradar_stats_combined env=!polradar_stats_request
@@ -57,8 +68,8 @@ Alias /stats/ @@VIEW@@/
     Header always set Content-Security-Policy "CSP_PLACEHOLDER"
 </LocationMatch>
 RedirectMatch 302 ^/stats$ /stats/
-'''.replace('CSP_PLACEHOLDER', CSP)
-LOGROTATE = '''@@STATS_LOG@@/access.log {
+''').replace('CSP_PLACEHOLDER', CSP)
+LOGROTATE = render('''@@STATS_LOG@@/access.log {
     daily
     rotate 14
     compress
@@ -71,7 +82,7 @@ LOGROTATE = '''@@STATS_LOG@@/access.log {
         /usr/sbin/apache2ctl graceful > /dev/null
     endscript
 }
-'''
+''')
 
 
 def run(args, *, timeout=320):
@@ -90,9 +101,9 @@ def patched_vhost(text):
         raise ValueError('Expected one HTTPS vhost; manual review required')
     if not re.search(r'^\s*ServerName\s+polradar\.fr\s*$', text, re.M):
         raise ValueError('Unexpected vhost identity')
-    if re.search(r'(?im)^\s*(?:CustomLog|Alias|ScriptAlias)\b', text) or 'polradar-stats' in text or re.search(r'<Location', text, re.I):
+    if re.search(r'(?im)^\s*(?:CustomLog|Alias|ScriptAlias)\b', text) or str(INCLUDE) in text or 'polradar-stats' in text or re.search(r'<Location', text, re.I):
         raise ValueError('Existing routing or logging requires manual review')
-    return re.sub(r'</VirtualHost>', '    Include @@STATS_CONF@@\n</VirtualHost>', text, count=1, flags=re.I)
+    return re.sub(r'</VirtualHost>', render('    Include @@STATS_CONF@@\n</VirtualHost>'), text, count=1, flags=re.I)
 
 
 def verify_bundle(directory):
@@ -115,7 +126,7 @@ def install(directory):
     for path in (VHOST, AUTH):
         if path.stat().st_uid != 0 or path.stat().st_mode & 0o022:
             raise ValueError('Apache configuration or authentication permissions require review')
-    if any(p.exists() for p in [INCLUDE, STATE, SHARE, LIB, Path('@@STATS_LOG@@'), Path('@@ROTATE@@'), Path('@@UNITS@@/polradar-stats.service'), Path('@@UNITS@@/polradar-stats.timer')]):
+    if any(p.exists() for p in [INCLUDE, STATE, SHARE, LIB, Path(render('@@STATS_LOG@@')), Path(render('@@ROTATE@@')), Path(render('@@UNITS@@/polradar-stats.service')), Path(render('@@UNITS@@/polradar-stats.timer'))]):
         raise ValueError('Installation already exists; do not overwrite it')
     if not all(Path(p).is_file() for p in ['/usr/sbin/nologin', '/usr/bin/goaccess', '/usr/sbin/logrotate']):
         raise ValueError('Required Debian executable unavailable')
@@ -134,7 +145,7 @@ def install(directory):
         raise ValueError('Required Apache modules unavailable')
     original = VHOST.read_text()
     replacement = patched_vhost(original)
-    backup = Path('@@BACKUPS@@') / ('polradar-stats-' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ'))
+    backup = BACKUPS / ('polradar-stats-' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ'))
     make_directory(backup, 0o700)
     (backup / 'vhost.conf').write_text(original)
     (backup / 'manifest.json').write_text(json.dumps(manifest, indent=2))
@@ -155,16 +166,16 @@ systemctl reload apache2
     for path in [STATE, SHARE, LIB]:
         make_directory(path, 0o750 if path == STATE else 0o755)
     os.chown(STATE, uid, www)
-    logdir = Path('@@STATS_LOG@@'); make_directory(logdir, 0o750); os.chown(logdir, 0, log_group)
+    logdir = Path(render('@@STATS_LOG@@')); make_directory(logdir, 0o750); os.chown(logdir, 0, log_group)
     logfile = logdir / 'access.log'; logfile.touch(mode=0o640); logfile.chmod(0o640); os.chown(logfile, 0, log_group)
     for name in ['index.html', 'viewer.mjs', 'viewer.css']:
         shutil.copyfile(directory / name, SHARE / name); (SHARE / name).chmod(0o644)
-    shutil.copyfile(directory / 'generate.py', LIB / 'generate.py'); (LIB / 'generate.py').chmod(0o644)
+    atomic_copy(directory / 'generate.py', LIB / 'generate.py', expected_digest=manifest['files']['generate.py'])
     for name in ['polradar-stats.service', 'polradar-stats.timer']:
-        destination = Path('@@UNITS@@') / name
-        shutil.copyfile(directory / name, destination); destination.chmod(0o644)
+        destination = UNITS / name
+        atomic_copy(directory / name, destination, expected_digest=manifest['files'][name])
     INCLUDE.write_text(APACHE); INCLUDE.chmod(0o644)
-    Path('@@ROTATE@@').write_text(LOGROTATE)
+    Path(render('@@ROTATE@@')).write_text(LOGROTATE)
     try:
         VHOST.write_text(replacement)
         run(['/usr/sbin/apache2ctl', 'configtest'])
@@ -240,6 +251,8 @@ def atomic_copy(source, target, mode=0o644, uid=0, gid=0, expected_digest=None):
             content = source.read_bytes()
             if expected_digest is not None and hashlib.sha256(content).hexdigest() != expected_digest:
                 raise ValueError('Bundle changed after verification')
+            if expected_digest is not None and source.name in ('generate.py', 'polradar-stats.service'):
+                content = render(content)
             output.write(content)
             output.flush()
             os.fsync(output.fileno())
@@ -272,7 +285,7 @@ def update(directory):
     for name in ('polradar-stats.service', 'polradar-stats.timer'):
         installed = UNITS / name
         checked_file(installed)
-        if installed.read_bytes() != (directory / name).read_bytes():
+        if installed.read_bytes() != render((directory / name).read_bytes()):
             raise ValueError('Modified service unit requires manual review')
     if 'GoAccess - 1.12.' not in run(['/usr/bin/goaccess', '--version']):
         raise ValueError('This update was validated for GoAccess 1.12')

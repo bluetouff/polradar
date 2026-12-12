@@ -1066,6 +1066,8 @@ def main():
     parser.add_argument('--state-root', default=str(Path.home() / '.local/share/polradar'))
     parser.add_argument('--releases-root', default='@@RELEASES@@')
     args = parser.parse_args()
+    if not all(Path(p).is_absolute() for p in (args.document_root, args.releases_root)):
+        parser.error('Configure the document and release directories before installation.')
     try:
         synchronize(args)
     except Exception as error:

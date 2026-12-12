@@ -10,7 +10,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 PREVIOUS_SITE = 'abc3846fc6c17d7e894e6a0add20d0611c2328e6'
-PREVIOUS_SERVICE = '867cd0601aa35c3dd18b62ef554cf76b2624b433'
+PREVIOUS_SERVICE = '084eb98257310623723c9ae222f697af5937da6d'
 DIGEST = '130f74d8822aeebaec79f0c5802df5bd09155531630537edfadb966dc0abbef0'
 DEPLOY = runpy.run_path(str(ROOT/'deploy/pull-release.py'))
 

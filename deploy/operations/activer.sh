@@ -10,7 +10,7 @@ component=${1:-}
 revision=${2:-$release_commit}
 digest=${3:-}
 if { [ "$#" -ne 1 ] && [ "$#" -ne 3 ]; } || [ "$(id -u)" -eq 0 ]; then
-  echo "Usage sur le serveur, depuis le compte opérateur : sh activer.sh gsc|mcp [COMMIT SHA256_DU_PAQUET]" >&2
+  echo "Depuis le compte opérateur, lancer sh activer.sh gsc|mcp [COMMIT SHA256_DU_PAQUET]" >&2
   exit 2
 fi
 case "$component" in
@@ -27,6 +27,21 @@ case "$component" in
 esac
 case "$revision$digest" in *[!0123456789abcdef]*) exit 2 ;; esac
 [ "${#revision}" -eq 40 ] && [ "${#digest}" -eq 64 ] || exit 2
+
+profile="$PWD/layout.json"
+reader=$(/usr/bin/python3 -I - "$profile" <<'PYTHON_PROFILE'
+import hashlib, json, os, stat, sys
+from urllib.parse import quote
+with os.fdopen(os.open(sys.argv[1], os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), 'rb') as stream:
+    info = os.fstat(stream.fileno())
+    if not stat.S_ISREG(info.st_mode) or info.st_mode & 0o077:
+        raise SystemExit('Profil privé requis')
+    data = stream.read(16385)
+if len(data) > 16384 or hashlib.sha256(data).hexdigest() != 'fd576db7651c655b15e92500668d0b0d8e5c03f1f1acff7865ef13919524d816':
+    raise SystemExit('Profil incompatible')
+print(quote(json.loads(data)['settings']['READER'], safe=''))
+PYTHON_PROFILE
+)
 
 work=$(mktemp -d /tmp/polradar-operateur.XXXXXXXX)
 root_stage=''
@@ -60,7 +75,7 @@ gh attestation verify "$package" --bundle services.sigstore.json --repo bluetouf
 stage="$HOME/.polradar-gsc-enrollment"
 if [ "$component" = gsc ] && [ -f "$stage/reader.json" ]; then
   curl --fail --silent --show-error --proto '=https' --max-time 20 --output certificates.json \
-    'https://www.googleapis.com/service_accounts/v1/metadata/x509/@@READER_URL@@'
+    "https://www.googleapis.com/service_accounts/v1/metadata/x509/$reader"
   kid=$(/usr/bin/python3 -I - "$stage/public-cert.pem" certificates.json <<'PY'
 import json, re, ssl, sys
 from pathlib import Path
@@ -81,7 +96,7 @@ sudo /usr/bin/python3 -I - "$root_stage" "$component" <<'PYTHON_ARCHIVE'
 import gzip, io, sys, tarfile
 from pathlib import Path
 root = Path(sys.argv[1])
-expected = {'manifest.json', 'LICENSE', 'install.py'}
+expected = {'manifest.json', 'LICENSE', 'install.py', 'layout.py'}
 expected.update({'apache.conf', 'polradar-mcp', 'polradar-mcp.service', 'polradar-mcp.socket'} if sys.argv[2] == 'mcp'
                 else {'gsc_collect.py', 'gsc_view.py', 'polradar-gsc.service', 'polradar-gsc.timer', 'index.html', 'viewer.css', 'viewer.mjs'})
 cap = 32 << 20
@@ -103,6 +118,11 @@ with tarfile.open(fileobj=io.BytesIO(raw), mode='r:') as archive:
         with (root / name).open('xb') as out:
             out.write(archive.extractfile(name).read())
 PYTHON_ARCHIVE
+# Read as the operator. The installer checks the private copy again as root.
+sudo /usr/bin/python3 -I -c 'import os, sys
+with open(sys.argv[1], "xb") as target:
+    os.fchmod(target.fileno(), 0o600)
+    target.write(sys.stdin.buffer.read(16385))' "$root_stage/layout.json" < "$profile"
 if [ "$component" = gsc ]; then
   if ! /usr/bin/python3 -I -c 'from google.auth import crypt, jwt' 2>/dev/null; then
     sudo apt-get install --no-install-recommends -y python3-google-auth

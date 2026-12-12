@@ -9,24 +9,35 @@ from pathlib import Path
 import platform
 import pwd
 import re
+import runpy
 import stat
 import subprocess
 import sys
 import tempfile
 from datetime import datetime, timezone
 
-APACHE = Path('@@APACHE@@')
-VHOST = APACHE/'sites-available/polradar-le-ssl.conf'
-STATS = APACHE/'polradar-stats.conf'
-AUTH = APACHE/'polradar-stats.htpasswd'
-UNITS = Path('@@UNITS@@')
-VIEW = Path('@@VIEW@@')
+
+if __name__ == '__main__':
+    directory = Path(__file__).resolve().parent
+    render = runpy.run_path(str(directory / 'layout.py'))['load'](directory / 'layout.json')
+else:
+    # The test suite checks the public templates without installation settings.
+    def render(template):
+        return template
+
+
+APACHE = Path(render('@@APACHE@@'))
+VHOST = Path(render('@@VHOST@@'))
+STATS = Path(render('@@STATS_CONF@@'))
+AUTH = Path(render('@@AUTH@@'))
+UNITS = Path(render('@@UNITS@@'))
+VIEW = Path(render('@@VIEW@@'))
 MCP = ('apache.conf','polradar-mcp.service','polradar-mcp.socket','polradar-mcp')
 GSC = ('gsc_collect.py','gsc_view.py','polradar-gsc.service','polradar-gsc.timer','index.html','viewer.css','viewer.mjs')
-CREDENTIAL = Path('@@CREDENTIAL@@')
-READER = '@@READER@@'
-ALIAS = 'AliasMatch "^/stats/google[.]html$" @@GSC_REPORT@@'
-MCP_INCLUDE = 'Include @@MCP_CONF@@'
+CREDENTIAL = Path(render('@@CREDENTIAL@@'))
+READER = render('@@READER@@')
+ALIAS = render('AliasMatch "^/stats/google[.]html$" @@GSC_REPORT@@')
+MCP_INCLUDE = render('Include @@MCP_CONF@@')
 SAFE_ENV = {'PATH':'/usr/sbin:/usr/bin:/sbin:/bin','LANG':'C','LC_ALL':'C'}
 
 
@@ -72,7 +83,7 @@ def write(path, data, mode=0o644, uid=0, gid=0):
 
 def bundle(directory, kind):
     manifest = json.loads((directory/'manifest.json').read_bytes())
-    names = set((MCP if kind=='mcp' else GSC) + ('LICENSE','install.py'))
+    names = set((MCP if kind=='mcp' else GSC) + ('LICENSE','install.py','layout.py'))
     if (manifest.get('component') != kind or not re.fullmatch('[a-f0-9]{40}',manifest.get('sourceCommit','')) or
             set(manifest.get('files',{})) != names):
         raise ValueError('Manifeste inattendu')
@@ -87,7 +98,8 @@ def bundle(directory, kind):
         data = p.read_bytes()
         if hashlib.sha256(data).hexdigest()!=manifest['files'][name]:
             raise ValueError('Empreinte invalide')
-        contents[name]=data
+        contents[name] = render(data) if name in ('apache.conf', 'polradar-mcp.service', 'polradar-mcp.socket',
+                                                 'gsc_collect.py', 'polradar-gsc.service') else data
     return manifest,contents
 
 
@@ -98,7 +110,7 @@ def patched_vhost(text):
     existing_logs = re.findall(r'(?im)^\s*CustomLog\s+[^\n]+', text)
     if any(not line.rstrip().endswith(' env=!polradar_stats_request') for line in existing_logs):
         raise ValueError('Le CustomLog de Polradar doit exclure polradar_stats_request')
-    has_stats = bool(re.search(r'(?im)^\s*Include\s+@@STATS_CONF@@\s*$',text))
+    has_stats = bool(re.search(r'(?im)^\s*Include\s+'+re.escape(str(STATS))+r'\s*$',text))
     if not existing_logs and not has_stats:
         text = re.sub(r'(?i)</VirtualHost>', '    CustomLog ${APACHE_LOG_DIR}/access.log combined env=!polradar_stats_request\n</VirtualHost>', text, count=1)
     if MCP_INCLUDE in text:
@@ -111,11 +123,11 @@ def patched_vhost(text):
 def private_alias(text):
     opener = '<LocationMatch "^/stats(?:/|$)">'
     match = re.search(re.escape(opener)+r'([\s\S]*?)</LocationMatch>', text)
-    required = ['AuthType Basic','AuthUserFile @@AUTH@@','Require valid-user']
+    required = ['AuthType Basic',render('AuthUserFile @@AUTH@@'),'Require valid-user']
     if not match or any(x not in [s.strip() for s in match[1].splitlines()] for x in required):
         raise ValueError('Protection existante de /stats/ non reconnue')
-    anchor = 'Alias /stats/report.json @@STATS_STATE@@/report.json'
-    if text.count(anchor)!=1 or text.count('Alias /stats/ @@VIEW@@/')!=1:
+    anchor = render('Alias /stats/report.json @@STATS_STATE@@/report.json')
+    if text.count(anchor)!=1 or text.count(render('Alias /stats/ @@VIEW@@/'))!=1:
         raise ValueError('Alias GoAccess inattendus')
     if ALIAS in text:
         if text.count(ALIAS)!=1 or text.index(ALIAS)>text.index(anchor):
@@ -123,7 +135,7 @@ def private_alias(text):
         return text
     if 'polradar-gsc-report' in text or '/stats/google' in text:
         raise ValueError('Route Google déjà occupée')
-    return text.replace(anchor,ALIAS+'\n<Directory @@GSC_OUTPUT@@>\n    Options None\n    AllowOverride None\n    Require all denied\n</Directory>\n'+anchor)
+    return text.replace(anchor,ALIAS+render('\n<Directory @@GSC_OUTPUT@@>\n    Options None\n    AllowOverride None\n    Require all denied\n</Directory>\n')+anchor)
 
 
 def systemctl(*args,check=True):
@@ -195,7 +207,7 @@ def provision_google():
         account=pwd.getpwnam('polradargsc')
     if account.pw_uid==0 or account.pw_gid!=grp.getgrnam('polradargsc').gr_gid or account.pw_shell!='/usr/sbin/nologin' or len(os.getgrouplist(account.pw_name,account.pw_gid))!=1:
         raise ValueError('Identité de service Google inattendue')
-    target=Path('@@GSC_OUTPUT@@')
+    target=Path(render('@@GSC_OUTPUT@@'))
     group=grp.getgrnam('www-data').gr_gid
     safe_dir(target.parent)
     if not target.exists():
@@ -212,10 +224,10 @@ def activate(directory, kind, key_id=None):
         raise ValueError('Exécuter sur le serveur avec sudo')
     os.umask(0o077)
     manifest,files=bundle(directory,kind)
-    for d in (UNITS,Path('@@BACKUPS@@'),APACHE): safe_dir(d)
+    for d in (UNITS,Path(render('@@BACKUPS@@')),APACHE): safe_dir(d)
     safe_file(VHOST)
     cmd(['/usr/sbin/apache2ctl','configtest'])
-    lib=Path('@@LIB_PREFIX@@'+kind)
+    lib=Path(render('@@MCP_LIB@@' if kind == 'mcp' else '@@GSC_LIB@@'))
     root_dir(lib)
     marker=lib/'installed.json'
     previous={}
@@ -232,7 +244,7 @@ def activate(directory, kind, key_id=None):
         needed=('proxy_module','proxy_http_module','headers_module','setenvif_module')
         active='polradar-mcp.socket'
         worker='polradar-mcp.service'
-        changes={lib/'polradar-mcp':(files['polradar-mcp'],0o755),APACHE/'polradar-mcp.conf':(files['apache.conf'],0o644),
+        changes={lib/'polradar-mcp':(files['polradar-mcp'],0o755),Path(render('@@MCP_CONF@@')):(files['apache.conf'],0o644),
                  VHOST:(patched_vhost(VHOST.read_text()).encode(),safe_file(VHOST).st_mode&0o777)}
         unit_names=(worker,active)
         shared={VHOST}
@@ -260,7 +272,7 @@ def activate(directory, kind, key_id=None):
     managed={str(p):hashlib.sha256(v[0]).hexdigest() for p,v in changes.items() if p not in shared}
     changes[marker]=(json.dumps({'sourceCommit':manifest['sourceCommit'],'managed':managed}).encode(),0o644)
     snapshots={}
-    backup=Path(tempfile.mkdtemp(prefix='polradar-'+kind+'-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'-',dir='@@BACKUPS@@'))
+    backup=Path(tempfile.mkdtemp(prefix='polradar-'+kind+'-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'-',dir=render('@@BACKUPS@@')))
     for idx,p in enumerate(changes):
         safe_dir(p.parent)
         if p.is_symlink(): raise ValueError('Lien symbolique inattendu : '+str(p))
@@ -296,7 +308,7 @@ def activate(directory, kind, key_id=None):
         if kind=='gsc':
             require_private('/stats/')
             require_private('/stats/google.html')
-            report=Path('@@GSC_REPORT@@')
+            report=Path(render('@@GSC_REPORT@@'))
             st = report.lstat()
             if (not stat.S_ISREG(st.st_mode) or st.st_size < 500 or st.st_mode & 0o777 != 0o640
                     or st.st_uid != pwd.getpwnam('polradargsc').pw_uid or st.st_gid != grp.getgrnam('www-data').gr_gid):
@@ -355,7 +367,7 @@ if __name__=='__main__':
         parser.error('--enroll exige le composant gsc et l’identifiant public Google de 40 caractères hexadécimaux')
     if os.geteuid()!=0: raise SystemExit('Exécuter sur le serveur avec sudo')
     # Both installers may touch Apache. Serialize privileged activations.
-    with open('@@LOCK@@','a+b') as lock:
+    with open(render('@@LOCK@@'),'a+b') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
         try: activate(Path(__file__).resolve().parent,args.component,args.enroll)
         except Exception as exc: raise SystemExit(str(exc)) from None

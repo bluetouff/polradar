@@ -2,17 +2,17 @@
 
 Le moteur GoAccess 1.12 agrège les journaux côté serveur. L’interface fournie lit uniquement son JSON qualifié. Elle évite les templates exécutés dynamiquement du rapport HTML natif : scripts et styles locaux, aucune permission CSP `unsafe-inline` ou `unsafe-eval`, aucun script ajouté au site public.
 
-Le diagnostic du 18 novembre 2026 a trouvé GoAccess 1.12. Le vhost HTTPS Polradar n’avait aucun `CustomLog` déclaré. Ce paquet crée donc un journal HTTPS dédié, sans paramètres d’URL dans la ligne de requête. La collecte commence à son activation. Les anciennes requêtes non attribuables ne sont pas réaffectées à Polradar.
+Le paquet crée un journal HTTPS dédié, sans paramètres d’URL dans la ligne de requête. La collecte commence à son activation. Les anciennes requêtes non attribuables ne sont pas réaffectées à Polradar.
 
 ## Paquet et activation par l’opérateur
 
-La version GitHub `site-<commit complet>` contient `polradar-goaccess.tar.gz` et son SHA-256. Le manifeste embarqué référence ce commit et les empreintes des sept fichiers du paquet. Télécharger le paquet de la version vérifiée, comparer son SHA-256, l’extraire dans un répertoire temporaire neuf, puis examiner `install.py`, `generate.py` et les unités. L’opérateur exécute lui-même :
+La version GitHub `site-<commit complet>` contient `polradar-goaccess.tar.gz` et son SHA-256. Le manifeste embarqué référence ce commit et les empreintes des huit fichiers du paquet. Télécharger le paquet de la version vérifiée, comparer son SHA-256, l’extraire dans un répertoire temporaire neuf, puis examiner `install.py`, `generate.py` et les unités. Placer le profil privé `layout.json` en mode 0600 à côté des scripts vérifiés dans un dossier privé. Ce profil est également nécessaire pour les mises à jour. L’opérateur lance la commande suivante.
 
 ```sh
 sudo python3 -I ./install.py
 ```
 
-Sans option, première installation seulement : les fichiers, l’identité et les dossiers préexistants provoquent un arrêt. L’installateur vérifie le vhost, GoAccess, l’authentification et les modules Apache avant modification. Il garde la configuration et une commande de retour arrière dans un dossier privé de `@@BACKUPS@@/`. Il ajoute un seul `Include` au vhost HTTPS Polradar, teste Apache, génère le rapport, recharge Apache et active le timer. Un échec de configuration ou de lancement restaure le vhost d’origine. Les autres sites restent inchangés.
+Sans option, première installation seulement : les fichiers, l’identité et les dossiers préexistants provoquent un arrêt. L’installateur vérifie le vhost, GoAccess, l’authentification et les modules Apache avant modification. Il garde la configuration et une commande de retour arrière dans un dossier de sauvegarde privé. Il ajoute un seul `Include` au vhost HTTPS Polradar, teste Apache, génère le rapport, recharge Apache et active le timer. Un échec de configuration ou de lancement restaure le vhost d’origine. Les autres sites restent inchangés.
 
 ## Mise à jour d’une installation existante
 
@@ -36,15 +36,15 @@ La date Apache complète et son décalage UTC sont lus avec `%x` et `--datetime-
 
 ## Accès, confidentialité et périmètre
 
-`https://polradar.fr/stats/` et tous ses fichiers exigent les identifiants propres à Polradar, stockés dans `@@AUTH@@` (root:www-data, 0640), hors de toute racine web. L’opérateur crée ce fichier avant la première installation avec `htpasswd`, en mode interactif et avec bcrypt ; l’option de création `-c` ne s’utilise que si le fichier n’existe pas. Les changements suivants mettent à jour le compte sans recréer le fichier. Les mots de passe des autres sites restent dans leurs propres fichiers. Le HTML, le JSON et les assets sont privés, non indexables et sans cache. Aucun mot de passe n’entre dans le dépôt ou le paquet.
+`https://polradar.fr/stats/` et tous ses fichiers exigent les identifiants propres à Polradar, stockés dans un fichier dédié (root:www-data, 0640), hors de toute racine web. L’opérateur crée ce fichier avant la première installation avec `htpasswd`, en mode interactif et avec bcrypt ; l’option de création `-c` ne s’utilise que si le fichier n’existe pas. Les changements suivants mettent à jour le compte sans recréer le fichier. Les mots de passe des autres sites restent dans leurs propres fichiers. Le HTML, le JSON et les assets sont privés, non indexables et sans cache. Aucun mot de passe n’entre dans le dépôt ou le paquet.
 
 L’installateur applique explicitement les permissions des dossiers et du journal après leur création, y compris avec un `umask 077`.
 
 Le service `polradar-stats.service`, avec une identité sans connexion, lit les seuls journaux dédiés. Il écrit le rapport dans son dossier privé. Le timer recalcule les agrégats toutes les 15 minutes. La rotation quotidienne garde 14 archives de journaux.
 
-La génération lit jusqu’à 1 Gio de journaux décompressés. Les fichiers de travail résident dans le `@@RUNTIME@@` privé du service, dont il faut vérifier le montage et l’espace disponible avant activation. Chaque passage GoAccess est limité à 140 secondes dans le délai global de 300 secondes. Le journal du service signale un dépassement du plafond par `AccessLogLimitExceeded`.
+La génération lit jusqu’à 1 Gio de journaux décompressés. Les fichiers de travail résident dans le répertoire temporaire privé du service, dont il faut vérifier le montage et l’espace disponible avant activation. Chaque passage GoAccess est limité à 140 secondes dans le délai global de 300 secondes. Le journal du service signale un dépassement du plafond par `AccessLogLimitExceeded`.
 
-La base privée `@@STATS_STATE@@/history/daily.sqlite3` conserve une observation par jour, avec les requêtes, les uniques et les octets pour chaque filtre. Les lectures qui se recouvrent actualisent la même journée lorsque davantage de requêtes sont observées. Lorsqu’une journée sort de la fenêtre glissante, ses agrégats passent dans la table d’archives dans la même transaction. Ils restent consultables dans le tableau privé. La base elle-même reste hors des routes Apache.
+La base privée conserve une observation par jour, avec les requêtes, les uniques et les octets pour chaque filtre. Les lectures qui se recouvrent actualisent la même journée lorsque davantage de requêtes sont observées. Lorsqu’une journée sort de la fenêtre glissante, ses agrégats passent dans la table d’archives dans la même transaction. Ils restent consultables dans le tableau privé. La base elle-même reste hors des routes Apache.
 
 La première génération reprend les jours encore disponibles dans les journaux dédiés. L’historique s’allonge au fil de la collecte. Un échec conserve le dernier rapport, dont l’ancienneté est signalée après 35 minutes.
 
