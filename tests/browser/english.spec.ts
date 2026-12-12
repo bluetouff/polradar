@@ -216,6 +216,8 @@ for (const viewport of [
         ).text();
         expect(svg).toContain('studio-watermark');
         expect(svg).toContain('Polradar chart · CC BY 4.0');
+        expect(svg).toContain('Data and credits · polradar.fr/en/licences/');
+        expect(svg).toContain('https://polradar.fr/en/licences/');
         expect(svg).toMatch(/#page=\d+/);
         expect(svg).toContain('Run-off voting intentions');
         const csvLink = page.getByRole('link', { name: 'CSV', exact: true });
@@ -231,6 +233,7 @@ for (const viewport of [
           await request.get((await csvLink.getAttribute('href'))!)
         ).text();
         expect(csv).toContain('"Voting intention (%)"');
+        expect(csv).toContain('"https://polradar.fr/en/licences/"');
         expect(csv).toMatch(/#page=\d+/);
         await page.getByText('Embed the live chart', { exact: true }).click();
         await expect(page.getByLabel('HTML embed code')).toHaveValue(

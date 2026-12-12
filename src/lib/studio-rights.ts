@@ -11,6 +11,7 @@ export const studioRights = {
   identity: 'Nom, logo et identité de Polradar : droits réservés.',
   policy: 'https://polradar.fr/licences/',
 };
+export const englishStudioPolicy = 'https://polradar.fr/en/licences/';
 export const studioCreditHeight = 52;
 
 export function creditStudioGraphic(
@@ -25,6 +26,7 @@ export function creditStudioGraphic(
   const rights = english
     ? {
         ...studioRights,
+        policy: englishStudioPolicy,
         database: 'ODbL 1.0 · Polradar original database',
         thirdParty:
           'Third-party documents and data retain their producers’ terms.',
@@ -59,7 +61,7 @@ export function creditStudioGraphic(
 <path d="M0 ${footer + 0.5}H${width}" stroke="${separator}"/>
 ${pictogram}<g font-family="system-ui,sans-serif" fill="#254e59">
 <text x="${creditX}" y="${footer + 21}" font-size="14" font-weight="500">${english ? 'Polradar chart' : 'Graphique Polradar'} · CC BY 4.0</text>
-<text x="${creditX}" y="${footer + 39}" font-size="12">${english ? 'Data and credits' : 'Données et crédits'} · polradar.fr/licences/</text>
+<text x="${creditX}" y="${footer + 39}" font-size="12">${english ? 'Data and credits' : 'Données et crédits'} · ${rights.policy.slice('https://'.length)}</text>
 </g>${mark}</svg>`;
   return { ...graphic, svg, height };
 }

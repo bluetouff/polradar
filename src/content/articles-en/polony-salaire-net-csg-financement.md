@@ -28,7 +28,7 @@ Polony previously proposed [an agreement between the state, employers and unions
 
 ## Which income would face higher charges?
 
-[Page 19 of the booklet](https://www.npolony.fr/projet/mesures/programme-mesures.pdf#page=19) proposes collecting more from investment income through France’s general social contribution (CSG). Two people on the same salary could therefore see different changes in disposable income if one also has investment income. Polony gives no new rates with which to calculate that difference.
+[Page 19 of the booklet](https://www.npolony.fr/projet/mesures/programme-mesures.pdf#page=19) proposes collecting more from investment income through France’s general social contribution (CSG). Two people on the same salary could therefore see different changes in disposable income if one also has investment income. The booklet does not specify the new rates needed to calculate that difference.
 
 [At 8:45](https://www.youtube.com/watch?v=Gz4I9laePOw&t=525s), she puts the cost of the pay increase at **€50 billion**. She gives neither a time frame nor the number of employees covered. The €3,000 in our example covers a full year. Dividing €50 billion by that amount would assume the very time frame we need to establish.
 

@@ -30,6 +30,34 @@ test('English reading aids keep all numbers, timestamps and candidate names', ()
     }
   }
 });
+test('pension notes distinguish demanding work, pension credits and prison policy', () => {
+  const notes = labels[3];
+  const workingConditions = Object.entries(notes).filter(([original]) =>
+    /pénibilité/i.test(original),
+  );
+  assert.ok(workingConditions.length > 0);
+  for (const [original, english] of workingConditions) {
+    assert.match(english, /arduous|demanding/i, original);
+    assert.doesNotMatch(english, /peniten|penitib/i, original);
+  }
+  const contribution =
+    notes[
+      'La pénibilité entrerait dans le calcul de la durée cotisée dans un système sans âge légal. Le nombre de trimestres reste à préciser.'
+    ];
+  assert.match(contribution, /statutory retirement age/);
+  assert.match(contribution, /does not say how many extra quarters/);
+  for (const key of [
+    'Âge légal et durée de cotisation',
+    '47:50 à 48:05 · Âge légal de départ et durée de cotisation',
+  ]) {
+    assert.match(notes[key], /retirement age and required contribution period/);
+    assert.equal(labels[2][key], notes[key]);
+  }
+  assert.match(
+    labels[2]['RECONSTRUIRE LE SYSTÈME PÉNITENTIAIRE'],
+    /prison system/i,
+  );
+});
 test('a roll call distinguishes voting against, abstaining and not taking part', () => {
   const notes = labels[3];
   const votes = Object.entries(notes).filter(([original]) =>

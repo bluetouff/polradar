@@ -163,10 +163,14 @@ test('English presentations cover every public version and historical field', as
     policies,
     historyFields,
   }: {
-    policies: { versionId: string }[];
+    policies: { versionId: string; review: string }[];
     historyFields: Record<string, Record<string, { lang: string }>>;
   } = await response.json();
-  const translated = new Set(policies.map(({ versionId }) => versionId));
+  const translated = new Set(
+    policies
+      .filter(({ review }) => review === 'editorial')
+      .map(({ versionId }) => versionId),
+  );
   expect(
     versions.map(({ id }) => id).filter((id) => !translated.has(id)),
   ).toEqual([]);

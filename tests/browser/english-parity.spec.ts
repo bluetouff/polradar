@@ -1,5 +1,42 @@
 import { expect, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
+import type { Change } from '../../src/lib/follow-view';
+
+test('the journal retains earlier English titles, editions and funding after a programme update', async ({
+  request,
+}) => {
+  const journal = async (day: string): Promise<Change[]> =>
+    (await (await request.get('/en/watchlist/changes/' + day + '.json')).json())
+      .entries;
+  const first = (await journal('2026-11-27')).find(
+    (row) =>
+      row.id === 'polony-evaluations-nationales-certifications-anonymes-v1',
+  );
+  expect(first).toMatchObject({
+    titleLang: 'en',
+    href: expect.stringContaining('#' + first?.id),
+  });
+  expect(first?.after?.fields).toContainEqual(
+    expect.objectContaining({ label: 'Proposal', lang: 'en' }),
+  );
+  const second = (await journal('2026-12-06')).find(
+    (row) => row.id === 'polony-orienter-epargne-fonds-souverain-v2',
+  );
+  expect(second).toMatchObject({
+    contextLang: 'en',
+    context: expect.stringContaining('6 December 2026'),
+  });
+  expect(second?.after?.fields).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({ label: 'Edition', lang: 'en' }),
+      {
+        label: 'Funding',
+        lang: 'en',
+        text: expect.stringMatching(/household savings/i),
+      },
+    ]),
+  );
+});
 
 test('a historical record, version comparison and export use the same reviewed copy', async ({
   page,
