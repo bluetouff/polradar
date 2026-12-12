@@ -189,6 +189,18 @@ for (const viewport of [
       await expect(
         law.getByRole('row', { name: /January 1963 to March 1965/ }),
       ).toHaveText(/62 years and 9 months.*170/);
+      const legal = page.getByText('Legal references and exceptions');
+      await legal.press('Enter');
+      await expect(legal).toBeFocused();
+      const reference = page.getByRole('link', {
+        name: /Social Security Code · Articles L\. 161-17-2 and L\. 161-17-3/,
+      });
+      await expect(reference).toBeVisible();
+      await expect(reference).toHaveAttribute('lang', 'en');
+      await expect(reference).toHaveAttribute('hreflang', 'fr');
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBeLessThanOrEqual(viewport.width);
 
       await page.goto('/en/evolution/');
       await expect(
@@ -253,6 +265,16 @@ test('the English export uses the same figures and passages as the canonical ind
     (item: { id: string }) => item.id === 'retraite-regime-general',
   );
   expect(en.retirementLaw.effectiveFrom).toBe(originalLaw.effectiveFrom);
+  expect(en.retirementLaw.sources.map((s: { url: string }) => s.url)).toEqual(
+    originalLaw.sources.map((s: { url: string }) => s.url),
+  );
+  expect(
+    en.retirementLaw.sources.map((s: { label: string }) => s.label),
+  ).toEqual([
+    expect.stringContaining('Articles L. 161-17-2 and L. 161-17-3'),
+    expect.stringContaining('Article L. 351-8, 1°'),
+    expect.stringContaining('Retirement age and qualifying periods'),
+  ]);
   expect(en.retirementLaw.automaticAgeMonths).toBe(
     originalLaw.automaticAgeMonths,
   );

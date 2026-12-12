@@ -38,11 +38,6 @@ const notes: Record<string, string> = {
   'retailleau-retraites-1-v5':
     'At age 63, the written programme illustrates a reduction of about 14%, based on about 7% per year before age 65. At age 65 the early retirement reduction ends, but the pension amount still reflects time contributed. Retirements in 2027 follow the current rules. In 2028, 2029 and 2030, the difference between the two calculations is capped in either direction at 3%, 6% and 12%, respectively. Full implementation is planned from 2031.',
 };
-const referenceTitles = [
-  'Social Security Code · Statutory age and qualifying periods',
-  'Social Security Code · Automatic full rate',
-  'Assurance retraite · Retirement age and qualifying periods',
-];
 ---
 
 <Base
@@ -114,10 +109,10 @@ const referenceTitles = [
       </table>
     </div>
     <ul class="en-sources">
-      {law.sources.map(({ url, label }, index) => (
+      {law.sources.map(({ url, label }) => (
         <li>
-          <a href={url} hreflang="fr">
-            {referenceTitles[index] ?? label}
+          <a href={url} lang="en" hreflang="fr">
+            {label}
           </a>
         </li>
       ))}

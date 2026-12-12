@@ -16,7 +16,7 @@ test.describe('English documentary publications', () => {
     ).toBeVisible();
     await page
       .getByRole('link', {
-        name: /Roussel and Philippe set different housing plans/,
+        name: /Roussel and Philippe outline their housing plans at the FNAIM congress/,
       })
       .click();
     await expect(

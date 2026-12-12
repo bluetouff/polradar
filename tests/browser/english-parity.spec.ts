@@ -364,7 +364,7 @@ test('English simulator proposal notes preserve the conditions of the original r
 }) => {
   await page.goto('/en/compare/retirement-cohorts/');
   const note = page.getByText(
-    'The platform distinguishes between ten years of contributions for a minimum pension and twenty contribution years in France for pension eligibility.',
+    'The programme would require ten years of contributions for a minimum pension and twenty years of contributions in France to qualify for a pension. It does not explain how the two rules would work together.',
     { exact: false },
   );
   await expect(note).toHaveAttribute('lang', 'en');

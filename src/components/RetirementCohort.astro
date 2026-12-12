@@ -19,7 +19,10 @@ import {
 import '../styles/retirement-comparison.css';
 
 import { englishDate } from '../lib/english';
-import { statutoryAge } from '../lib/retirement-law-english';
+import {
+  englishRetirementLaw,
+  statutoryAge,
+} from '../lib/retirement-law-english';
 import {
   englishRetirementCohortUrl,
   englishRetirementCopy,
@@ -33,6 +36,9 @@ interface Props {
 }
 const { cohort, language = 'fr' } = Astro.props;
 const en = language === 'en';
+const legalSources = en
+  ? englishRetirementLaw.sources
+  : comparison.legalSources;
 const t = (fr: string, english: string) => (en ? english : fr);
 const ageLabel = en ? statutoryAge : formatAge;
 const date = en ? englishDate : formatDate;
@@ -374,9 +380,9 @@ const retailleau = programmes.find(({ versionId }) =>
           )}
         </p>
         <ul>
-          {comparison.legalSources.map(({ label, url }) => (
+          {legalSources.map(({ label, url }) => (
             <li>
-              <a href={url} lang="fr">
+              <a href={url} lang={language} hreflang="fr">
                 {label} ↗
               </a>
             </li>

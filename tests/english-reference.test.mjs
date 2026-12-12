@@ -372,3 +372,68 @@ test('English announcements distinguish a decision to run from a party nominatio
   );
   assert.equal(englishDocumentAuthor('Les Écologistes'), 'Les Écologistes');
 });
+
+test('English source titles distinguish parliamentary votes, polling and no-confidence motions', () => {
+  const sources = { ...labels[0], ...data('english-source-titles') };
+  for (const [fr, en] of Object.entries(sources)) {
+    if (/^Sénat · scrutin /i.test(fr)) {
+      assert.match(en, /vote|roll call/i, fr);
+      assert.doesNotMatch(en, /\bpoll(?:ing)?\b|\belection\b/i, fr);
+    }
+    if (/PLFSS 2027/.test(fr)) assert.match(en, /2027 social security/i, fr);
+    if (/\bGuyane\b/.test(fr)) assert.match(en, /French Guiana/, fr);
+    if (/\bAvion\b/.test(fr)) assert.match(en, /\bAvion\b/, fr);
+    if (/\bCGCT\b/.test(fr)) assert.match(en, /\bCGCT\b/, fr);
+  }
+  assert.match(
+    sources['Raphaël Glucksmann · le vote de confiance, la censure et le 49.3'],
+    /no confidence.*49\.3/i,
+  );
+  assert.match(
+    sources[
+      'Assemblée nationale · dossier des deux motions de censure déposées le 8 décembre'
+    ],
+    /8 December/,
+  );
+});
+
+test('English programme sections preserve policy meaning and local references', () => {
+  const headings = labels[2];
+  for (const [fr, meaning] of [
+    ['Accès à l’alimentation', /food/],
+    ['Produits réunionnais dans les cantines publiques', /Réunion/],
+    ['Vie chère et monopoles', /high cost of living/],
+    ['Statut et formation des AESH', /pupils with disabilities.*AESH/],
+    ['Renvoyer l’ambassadeur d’Iran en France', /expel/i],
+    [
+      'Proposition phare 3 · Créer un livret pour financer les entreprises technologiques françaises',
+      /savings account/,
+    ],
+    [
+      'Proposition phare 4 · Trois jours de carence dans le public et le privé',
+      /three-day wait for sick pay/,
+    ],
+    [
+      'Proposition phare 4 · Suspendre les nouvelles demandes d’asile à Mayotte et en Guyane pendant le quinquennat',
+      /Mayotte and French Guiana/,
+    ],
+  ])
+    assert.match(headings[fr], meaning, fr);
+  for (const [fr, en] of Object.entries(headings)) {
+    const number = /^Proposition phare (\d+) · /.exec(fr)?.[1];
+    if (number)
+      assert.ok(en.startsWith('Flagship proposal ' + number + ' · '), fr);
+  }
+});
+
+test('programme editions and financing labels agree wherever they recur', () => {
+  const editions = { ...labels[1], ...data('english-programme-editions') };
+  const details = data('english-policy-details');
+  for (const { id, edition } of data('measures')) {
+    if (details[id] && Object.hasOwn(editions, edition))
+      assert.equal(details[id].edition, editions[edition], id);
+  }
+  const budgets = data('english-programme-budgets');
+  for (const [fr, en] of Object.entries(data('english-financing-maps')))
+    if (Object.hasOwn(budgets, fr)) assert.equal(en, budgets[fr], fr);
+});

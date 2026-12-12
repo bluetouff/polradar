@@ -12,12 +12,13 @@ const translations: Record<string, string> = {
   'Meeting de campagne': 'Campaign rally',
   'Meeting de campagne à Avion': 'Campaign rally in Avion',
   'Meeting de Jean-Luc Mélenchon au Robert (Martinique)':
-    'Jean-Luc Mélenchon rally in Le Robert, Martinique',
+    'Jean-Luc Mélenchon’s rally in Le Robert, Martinique',
   'Rencontre de campagne': 'Campaign meeting',
   'Réunion publique': 'Public meeting',
   'Réunion publique de Selma Labib et Gaël Quirante':
     'Public meeting with Selma Labib and Gaël Quirante',
-  'Réunion publique de Nathalie Arthaud': 'Nathalie Arthaud public meeting',
+  'Réunion publique de Nathalie Arthaud':
+    'Public meeting with Nathalie Arthaud',
   'Réunion publique à Chambéry': 'Public meeting in Chambéry',
   'Croissance du PIB': 'GDP growth',
   'Inflation harmonisée': 'Harmonised inflation',

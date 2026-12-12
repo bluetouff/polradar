@@ -267,19 +267,19 @@ const names = new Map(
               {t('avec au moins une fiche', 'with at least one linked record')}
             </summary>
             <p>
-              {english ? (
-                <span
-                  lang={englishCoveragePerimeter(d.coverage.perimeter).lang}
-                >
-                  {englishCoveragePerimeter(d.coverage.perimeter).text.replace(
-                    /\.$/,
-                    '',
-                  )}
-                </span>
-              ) : (
-                d.coverage.perimeter
-              )}
-              . {t('Lecture du', 'Reviewed on')} {date(d.coverage.checked)}.
+              <span
+                lang={
+                  english
+                    ? englishCoveragePerimeter(d.coverage.perimeter).lang
+                    : 'fr'
+                }
+              >
+                {(english
+                  ? englishCoveragePerimeter(d.coverage.perimeter).text
+                  : d.coverage.perimeter
+                ).replace(/\.?$/, '.')}
+              </span>
+              {t('Lecture du', 'Reviewed on')} {date(d.coverage.checked)}.
             </p>
             <ol>
               {d.coverage.units.map((u) => {

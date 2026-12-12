@@ -26,13 +26,33 @@ const cohorts = retirementLaw.cohorts.map((row) => {
 });
 const latest = cohorts.at(-1)!;
 const rule = retirementLaw.rules[0];
+const referenceTitles = new Map([
+  [
+    'Code de la sécurité sociale · art. L. 161-17-2 et L. 161-17-3',
+    'Social Security Code · Articles L. 161-17-2 and L. 161-17-3 on retirement age and qualifying periods',
+  ],
+  [
+    'Code de la sécurité sociale · art. L. 351-8, 1°',
+    'Social Security Code · Article L. 351-8, 1° on automatic entitlement to the full rate',
+  ],
+  [
+    'Assurance retraite · âge et durée d’assurance',
+    'Assurance retraite · Retirement age and qualifying periods',
+  ],
+]);
+const sources = retirementLaw.sources.map((source) => {
+  const label = referenceTitles.get(source.label);
+  if (!label) throw Error('Missing English pension reference: ' + source.label);
+  return { ...source, label };
+});
+
 export const englishRetirementLaw = {
   effectiveFrom: retirementLaw.effectiveFrom,
   checked: retirementLaw.checked,
   cohorts,
   automaticAge: statutoryAge(retirementLaw.automaticAgeMonths),
   automaticAgeMonths: retirementLaw.automaticAgeMonths,
-  sources: retirementLaw.sources,
+  sources,
   originalUrl: retirementLaw.page,
   record: {
     id: retirementLaw.id + '-1',
