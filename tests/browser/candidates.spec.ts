@@ -211,9 +211,14 @@ test('la carte distingue les conditions et conserve les chiffres lors des change
   await topics.selectOption('retraites-annuites');
   await expect(page).toHaveURL(/#retraites-annuites/);
   await expect(age).toBeHidden();
-  await expect(
-    page.locator('#retraites-annuites .divergence-record'),
-  ).toHaveCount(3);
+  const years = page.locator('#retraites-annuites .divergence-record');
+  await expect(years).toHaveCount(4);
+  const mikolajczak = years.filter({ hasText: 'Antoine Mikolajczak' });
+  await expect(mikolajczak).toContainText('42 annuités');
+  await expect(mikolajczak.locator('h3 a')).toHaveAttribute(
+    'href',
+    '/mesures/mikolajczak-annuites-penibilite/',
+  );
   await page.reload();
   await expect(page.locator('#retraites-annuites')).toBeVisible();
   await topics.selectOption('fiscalite-seuil-exoneration-heritage');
@@ -223,7 +228,10 @@ test('la carte distingue les conditions et conserve les chiffres lors des change
   await page.goto('/divergences/#inconnu');
   const conditions = page.locator('#retraites-conditions-depart');
   await expect(conditions).toBeVisible();
-  await expect(conditions.locator('[data-position-profile]')).toHaveCount(17);
+  await expect(conditions.locator('[data-position-profile]')).toHaveCount(18);
+  await expect(
+    conditions.locator('[data-position-profile="mikolajczak"]'),
+  ).toContainText('la réduire selon la pénibilité');
   await expect(conditions).toContainText('Marine Le Pen');
   await expect(conditions).toContainText('Parti socialiste');
   await expect(conditions).toContainText('Olivier Becht');

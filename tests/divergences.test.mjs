@@ -64,6 +64,17 @@ test('les axes reprennent les chiffres et leurs fiches, sans archives ni mélang
       ['Nicolas Dupont-Aignan', 40000],
     ],
   );
+  const years = groups.find((group) => group.id === 'retraites-annuites');
+  assert.equal(years.unit, 'annuités');
+  assert.deepEqual(
+    years.values.map((row) => [row.measureId, row.value]),
+    [
+      ['melenchon-retraites-1', 40],
+      ['mikolajczak-annuites-penibilite', 42],
+      ['ps-retraites-age-cotisation', 43],
+      ['philippe-retraites-1', 45],
+    ],
+  );
   const age = groups.find((group) => group.id === 'retraites-age-depart');
   assert.equal(age.values.length, 7);
   assert.equal(
@@ -286,7 +297,12 @@ test('les comparaisons par mesure gardent les conditions et l’auteur du docume
   const entries = retirements.positions.flatMap(
     (position) => position.versions,
   );
-  assert.equal(entries.length, 18);
+  assert.equal(entries.length, 19);
+  assert.ok(
+    retirements.positions
+      .find((position) => position.id === 'age-cotisation')
+      .versions.includes('mikolajczak-annuites-penibilite-v1'),
+  );
   assert.ok(
     retirements.positions
       .find((position) => position.id === 'age-cotisation')

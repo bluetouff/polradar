@@ -4980,7 +4980,6 @@ const additionalAnswers: Record<string, string[]> = {
     'mourguy-udg-concerter-omc-fmi-banque-mondiale-ong-v1',
   ],
   'retraites-conditions-depart': [
-    'mikolajczak-annuites-penibilite-v1',
     'glucksmann-prevoir-travail-plus-long-pour-carrieres-peu-penibles-v1',
     'retailleau-lci-indexer-age-retraite-esperance-de-vie-v1',
     'arthaud-retraites-tarbes-60-ans-37-5-annuites-v1',
@@ -5332,7 +5331,6 @@ const additionalAnswers: Record<string, string[]> = {
     'dupont-aignan-retablir-le-remboursement-de-lhomeopathie-v1',
   ],
   'institutions-declenchement-referendum': [
-    'mathieu-petition-seuil-ric-verdun-v1',
     'polony-institutions-referendums-v2',
     'mourguy-udg-referendum-initiative-populaire-v1',
     'mourguy-udg-consultations-le-jour-presidentielle-v1',

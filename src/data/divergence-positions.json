@@ -29,7 +29,8 @@
           "dupont-aignan-retraites-age-maintien-v1",
           "collovati-retraites-duree-depart-v1",
           "rohou-retraites-duree-situation-v1",
-          "bonnal-age-legal-retraite-64-ans-v1"
+          "bonnal-age-legal-retraite-64-ans-v1",
+          "mikolajczak-annuites-penibilite-v1"
         ]
       },
       {
@@ -212,13 +213,18 @@
           "lalanne-institutions-ric-v1",
           "villepin-referendum-citoyen-v1",
           "herlin-ric-v1",
-          "bonnal-referendum-initiative-citoyenne-legislatif-v1"
+          "bonnal-referendum-initiative-citoyenne-legislatif-v1",
+          "mathieu-petition-seuil-ric-verdun-v1"
         ]
       },
       {
         "id": "frequence-champ",
         "label": "Élargir le champ ou fixer une fréquence",
-        "versions": ["retailleau-institutions-1-v1", "attal-institutions-1-v1"]
+        "versions": [
+          "retailleau-institutions-1-v1",
+          "attal-institutions-1-v1",
+          "bascunana-referendums-trimestriels-v1"
+        ]
       },
       {
         "id": "consultation",
