@@ -151,3 +151,30 @@ test('English install, credits, RSS and retirement downloads stay in English', a
     '/en/studio/assets/retraites-1962.svg',
   );
 });
+
+test('English presentations cover every public version and historical field', async ({
+  request,
+}) => {
+  const corpus = await request.get('/api/corpus.json');
+  const { versions }: { versions: { id: string }[] } = await corpus.json();
+  await corpus.dispose();
+  const response = await request.get('/api/presentations-en.json');
+  const {
+    policies,
+    historyFields,
+  }: {
+    policies: { versionId: string }[];
+    historyFields: Record<string, Record<string, { lang: string }>>;
+  } = await response.json();
+  const translated = new Set(policies.map(({ versionId }) => versionId));
+  expect(
+    versions.map(({ id }) => id).filter((id) => !translated.has(id)),
+  ).toEqual([]);
+  expect(policies).toHaveLength(versions.length);
+  const missing = Object.entries(historyFields).flatMap(([version, fields]) =>
+    Object.entries(fields)
+      .filter(([key, field]) => key !== 'partyAuthor' && field.lang !== 'en')
+      .map(([key]) => [version, key]),
+  );
+  expect(missing).toEqual([]);
+});
