@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import budgets from '../../src/data/programme-budgets.json' with { type: 'json' };
 
 test('English programme budgets retain the full ledger and source chart proportions without JavaScript', async ({
   browser,
@@ -11,7 +12,10 @@ test('English programme budgets retain the full ledger and source chart proporti
     const page = await context.newPage();
     await page.goto('/budget-programmes/');
     const amounts = page.locator('.budget-entry');
-    await expect(amounts).toHaveCount(65);
+    const entryIds = budgets.profiles.flatMap(({ entries }) =>
+      entries.map(({ id }) => id),
+    );
+    await expect(amounts).toHaveCount(entryIds.length);
     const bars = await amounts.evaluateAll((elements) =>
       elements.map((entry) => ({
         id: entry.id,
@@ -20,6 +24,7 @@ test('English programme budgets retain the full ledger and source chart proporti
         ),
       })),
     );
+    expect(bars.map(({ id }) => id).sort()).toEqual(entryIds.sort());
     await page
       .locator('a[hreflang="en"][href="/en/programme-budgets/"]')
       .first()
@@ -37,6 +42,9 @@ test('English programme budgets retain the full ledger and source chart proporti
         })),
       ),
     ).toEqual(bars);
+    await expect(page.locator('#polony-fonds-investissements')).toContainText(
+      'Each year for 15 years',
+    );
     const construction = page.locator('#melenchon-investissement-btp');
     await expect(construction.getByRole('heading', { level: 3 })).toHaveText(
       'Construction and housing plan, state share',

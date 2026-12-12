@@ -153,7 +153,36 @@ test('le journal sépare les modifications de programme des corrections et conse
   const entries = journal.locator('[data-page-item]:visible');
   const first = entries.first();
   await expect(first).toHaveAttribute('data-kind', 'programme');
-  await expect(first.getByText('Document du')).toBeVisible();
+  const programmeEntry = (href: string) =>
+    journal.locator('[data-page-item][data-kind="programme"]').filter({
+      has: page.locator('a[href="' + href + '"]'),
+    });
+  const undated = programmeEntry(
+    '/mesures/polony-orienter-epargne-fonds-souverain/#version-3',
+  );
+  await expect(undated).toHaveCount(1);
+  await expect(undated.getByText('Document du')).toHaveCount(0);
+  await expect(undated.getByText('Relevé le').locator('time')).toHaveAttribute(
+    'datetime',
+    '2026-12-12',
+  );
+  await expect(
+    undated.locator('.journal-links a[href^="https://"]'),
+  ).toHaveAttribute(
+    'href',
+    'https://www.npolony.fr/projet/mesures/programme-mesures.pdf#page=5',
+  );
+  const dated = programmeEntry(
+    '/mesures/polony-repit-pour-aidants-familiaux/#version-2',
+  );
+  await expect(dated.getByText('Document du').locator('time')).toHaveAttribute(
+    'datetime',
+    '2026-12-01',
+  );
+  await expect(dated.getByText('Relevé le').locator('time')).toHaveAttribute(
+    'datetime',
+    '2026-12-02',
+  );
   await expect(first.getByText('Relevé le')).toBeVisible();
   await expect(first.getByText('Intégré le')).toBeVisible();
   await expect(first.locator('a[href^="https://"]')).toBeVisible();

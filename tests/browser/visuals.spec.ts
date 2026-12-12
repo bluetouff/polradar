@@ -103,8 +103,33 @@ test('les montants annuels et les objectifs à terme se filtrent et se réinitia
   await expect(page.locator('.budget-profile:visible')).toHaveCount(
     profileCount(budgetRows),
   );
-  await page.locator('#budget-candidate').selectOption('polony');
+  const withoutBudget = await page
+    .locator('#budget-candidate option')
+    .evaluateAll(
+      (options, covered) =>
+        options
+          .map((option) => option.getAttribute('value'))
+          .find((id) => id && !covered.includes(id)),
+      budgets.profiles.map(({ candidate }) => candidate),
+    );
+  if (!withoutBudget) throw new Error('Aucun candidat sans montant documenté');
+  await page.locator('#budget-candidate').selectOption(withoutBudget);
   await expect(page.locator('#budget-empty')).toBeVisible();
+  await page.locator('#budget-candidate').selectOption('polony');
+  await expect(page.locator('.budget-entry:visible')).toHaveCount(3);
+  await page.locator('#budget-period').selectOption('annuel');
+  await expect(page.locator('.budget-entry:visible')).toHaveCount(1);
+  await expect(page.locator('#polony-fonds-investissements')).toContainText(
+    '27 Md€',
+  );
+  await page.locator('#budget-period').selectOption('non-precise');
+  await expect(page.locator('.budget-entry:visible')).toHaveCount(2);
+  await expect(page.locator('#polony-economies-niches')).toContainText(
+    '30 Md€',
+  );
+  await expect(page.locator('#polony-recettes-patrimoine')).toContainText(
+    '5 Md€',
+  );
   await page.locator('#budget-candidate').selectOption('branco');
   await page.locator('#budget-period').selectOption('non-precise');
   await expect(page.locator('.budget-number:visible')).toContainText(
