@@ -1,66 +1,237 @@
 ---
-import { orderedPairRows, points, reading } from '../lib/radar/graphics.mjs';
-import type { pairs } from '../lib/radar/data';
+import CandidatePortrait from './CandidatePortrait.astro';
+import { candidates } from '../lib/data';
+import {
+  comparisonScale,
+  orderedPairRows,
+  points,
+  reading,
+} from '../lib/radar/graphics.mjs';
+import { comparisonSurveys, series, type pairs } from '../lib/radar/data';
 interface Props {
   pair: (typeof pairs)[number];
   names: [string, string];
   threshold: number | null;
 }
 const { pair, names, threshold } = Astro.props;
+const rows = orderedPairRows(pair.results);
+const exact = rows.filter(({ delta }) => delta !== null).length;
+const scale = comparisonScale(
+  comparisonSurveys.flatMap(({ firstRoundPairs }) => firstRoundPairs),
+);
+const divisions = Math.min(5, scale / 10);
+const ticks = Array.from(
+  { length: divisions + 1 },
+  (_, index) => (index * scale) / divisions,
+);
+const labels = [pair.aNumber, pair.bNumber];
+const related = series.filter(
+  ({ referenceObservationId }) =>
+    referenceObservationId === pair.aId || referenceObservationId === pair.bId,
+);
 ---
 
-<table class="radar-hypothesis-table" data-radar-pair-chart>
-  <caption>Scores parmi les intentions de vote exprimées</caption>
-  <thead>
-    <tr>
-      <th scope="col">Personne</th>
-      <th scope="col" aria-label={`Hypothèse ${pair.aNumber} · ${names[0]}`}>
-        Hyp. {pair.aNumber}
-      </th>
-      <th scope="col" aria-label={`Hypothèse ${pair.bNumber} · ${names[1]}`}>
-        Hyp. {pair.bNumber}
-      </th>
-      <th scope="col">
-        Écart <small>en points</small>
-      </th>
-    </tr>
-  </thead>
-  <tbody>
-    {orderedPairRows(pair.results).map((row) => (
-      <tr data-radar-pair-row>
-        <th scope="row">{row.name}</th>
-        <td
-          data-score
-          data-numeric={row.a !== null || row.aBelow !== null || undefined}
-        >
-          {reading(row.a, row.aStatus, row.aBelow)}
-        </td>
-        <td
-          data-score
-          data-numeric={row.b !== null || row.bBelow !== null || undefined}
-        >
-          {reading(row.b, row.bStatus, row.bBelow)}
-        </td>
-        <td>
-          {row.delta === null ? (
-            <span class="radar-delta-empty">
-              <span aria-hidden="true">—</span>
-              <span class="radar-sr">Écart indisponible</span>
+<div class="radar-scores" data-radar-scores>
+  <div class="radar-table-controls" hidden>
+    <label>
+      <span>Trier par</span>
+      <select data-radar-sort>
+        <option value="top">Meilleur score</option>
+        <option value="gap">Écart absolu</option>
+        <option value="first">Hypothèse {pair.aNumber}</option>
+        <option value="second">Hypothèse {pair.bNumber}</option>
+        <option value="name">Nom</option>
+      </select>
+    </label>
+    {exact > 0 && exact < rows.length && (
+      <label class="radar-two-scores">
+        <input type="checkbox" data-radar-exact />
+        <span>
+          Deux scores publiés <span class="radar-exact-count">({exact})</span>
+        </span>
+      </label>
+    )}
+    <span role="status" class="radar-sr"></span>
+  </div>
+  <table class="radar-hypothesis-table" data-radar-pair-chart>
+    <caption class="radar-sr">
+      {`Scores parmi les intentions de vote exprimées. Écart en points entre l’hypothèse ${pair.bNumber} et l’hypothèse ${pair.aNumber}.`}
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">
+          <div class="radar-score-grid">
+            <span>Personne</span>
+            <small class="radar-mobile-scale" aria-hidden="true">
+              0 à {scale} %
+            </small>
+            <span class="radar-scale" aria-hidden="true">
+              {ticks.map((tick) => (
+                <span>
+                  {tick}
+                  {tick === scale && ' %'}
+                </span>
+              ))}
             </span>
-          ) : (
-            <span
-              class="radar-delta-mark"
-              data-subdued={
-                row.delta === 0 ||
-                (threshold !== null && Math.abs(row.delta) <= threshold) ||
-                undefined
-              }
-            >
-              {points(row.delta)}
+          </div>
+        </th>
+        {labels.map((n, index) => (
+          <th scope="col" aria-label={`Hypothèse ${n} · ${names[index]}`}>
+            <span class={index === 0 ? 'radar-key-a' : 'radar-key-b'}>
+              Hyp. {n}
             </span>
-          )}
-        </td>
+          </th>
+        ))}
+        <th scope="col">
+          Écart <small>en points</small>
+        </th>
       </tr>
-    ))}
-  </tbody>
-</table>
+    </thead>
+    <tbody>
+      {rows.map((row) => {
+        const candidate = candidates.find(({ id }) => id === row.id);
+        const follow =
+          related.find(
+            (s) =>
+              s.candidateId === row.id &&
+              s.referenceObservationId === pair.aId &&
+              row.a !== null,
+          ) ??
+          related.find(
+            (s) =>
+              s.candidateId === row.id &&
+              s.referenceObservationId === pair.bId &&
+              row.b !== null,
+          );
+        const followNumber =
+          follow?.referenceObservationId === pair.aId
+            ? pair.aNumber
+            : pair.bNumber;
+        return (
+          <tr
+            data-radar-pair-row
+            data-first={row.a ?? undefined}
+            data-second={row.b ?? undefined}
+            data-gap={row.delta === null ? undefined : Math.abs(row.delta)}
+          >
+            <th scope="row">
+              <div class="radar-score-grid">
+                <div class="radar-person">
+                  {candidate && (
+                    <div class="radar-portrait">
+                      <CandidatePortrait candidate={candidate} compact />
+                    </div>
+                  )}
+                  {follow ? (
+                    <a
+                      href={'/radar/#' + follow.id}
+                      aria-label={`${row.name} · Suivre l’hypothèse ${followNumber}`}
+                    >
+                      {row.name}
+                    </a>
+                  ) : (
+                    <span>{row.name}</span>
+                  )}
+                </div>
+                <svg
+                  class="radar-score-bars"
+                  viewBox={`0 0 ${scale} 20`}
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  {ticks.map((x) => (
+                    <line x1={x} x2={x} y1="0" y2="20" />
+                  ))}
+                  {row.a !== null && (
+                    <rect
+                      class="radar-score-a"
+                      x="0"
+                      y="2"
+                      width={row.a}
+                      height="7"
+                    />
+                  )}
+                  {row.b !== null && (
+                    <rect
+                      class="radar-score-b"
+                      x="0"
+                      y="11"
+                      width={row.b}
+                      height="7"
+                    />
+                  )}
+                </svg>
+              </div>
+            </th>
+            <td
+              data-score
+              data-numeric={row.a !== null || row.aBelow !== null || undefined}
+            >
+              {reading(row.a, row.aStatus, row.aBelow)}
+            </td>
+            <td
+              data-score
+              data-numeric={row.b !== null || row.bBelow !== null || undefined}
+            >
+              {reading(row.b, row.bStatus, row.bBelow)}
+            </td>
+            <td>
+              {row.delta === null ? (
+                <span class="radar-delta-empty">
+                  <span aria-hidden="true">–</span>
+                  <span class="radar-sr">Écart indisponible</span>
+                </span>
+              ) : (
+                <span
+                  class="radar-delta-mark"
+                  data-subdued={
+                    row.delta === 0 ||
+                    (threshold !== null && Math.abs(row.delta) <= threshold) ||
+                    undefined
+                  }
+                >
+                  {points(row.delta)}
+                </span>
+              )}
+            </td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+</div>
+
+<script>
+  const names = new Intl.Collator('fr');
+  for (const chart of document.querySelectorAll<HTMLElement>(
+    '[data-radar-scores]',
+  )) {
+    const controls = chart.querySelector<HTMLElement>('.radar-table-controls')!;
+    const sort = controls.querySelector('select')!;
+    const exact = controls.querySelector('input');
+    const status = controls.querySelector('[role="status"]')!;
+    const body = chart.querySelector('tbody')!;
+    const rows = [...body.rows];
+    function update() {
+      const field = sort.value;
+      const ordered = rows.toSorted((left, right) => {
+        if (field === 'top') return 0;
+        if (field === 'name')
+          return names.compare(
+            left.cells[0].textContent!.trim(),
+            right.cells[0].textContent!.trim(),
+          );
+        return (
+          Number(right.dataset[field] ?? -1) - Number(left.dataset[field] ?? -1)
+        );
+      });
+      const selected = ordered.filter(
+        (row) => !exact?.checked || row.hasAttribute('data-gap'),
+      );
+      body.replaceChildren(...selected);
+      status.textContent = `${selected.length} sur ${rows.length} personnes. Tri par ${sort.selectedOptions[0].textContent}.`;
+    }
+    controls.addEventListener('change', update);
+    controls.hidden = false;
+  }
+</script>

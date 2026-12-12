@@ -117,19 +117,17 @@ function comparisonReading(row: (typeof selections)[number]) {
 
 const comparable = (row: (typeof selections)[number]) =>
   'variation' in row && row.variation.pairs.length > 0;
+type Selection = (typeof selections)[number];
+const byEvidence = (a: Selection, b: Selection) =>
+  Number(comparable(b)) - Number(comparable(a)) ||
+  b.observations.length - a.observations.length ||
+  (b.observations[0]?.end ?? '').localeCompare(a.observations[0]?.end ?? '');
 const groups = [
   ...new Set(selections.map(({ candidateId }) => candidateId)),
 ].map((id) => {
   const rows = selections
     .filter(({ candidateId }) => candidateId === id)
-    .sort(
-      (a, b) =>
-        Number(comparable(b)) - Number(comparable(a)) ||
-        b.observations.length - a.observations.length ||
-        (historical
-          ? b.observations[0].end.localeCompare(a.observations[0].end)
-          : 0),
-    );
+    .sort(byEvidence);
   const options = rows.map((row) => {
     const { institute, end, notice } = evidenceFor(row.referenceObservationId);
     const label = scenario(row).replace('Second tour · face à ', 'Face à ');
@@ -150,23 +148,21 @@ const groups = [
     label: rows[0].name,
     items: options.map(({ id, label, end, page }) => {
       const twins = byLabel.get(label)!;
-      if (twins.length === 1) return { id, label };
+      if (historical && twins.length === 1) return { id, label };
       const date = readingDate.format(new Date(end));
       const sameDay = twins.some(
         (option) => option.id !== id && option.end === end,
       );
       return {
         id,
-        label: label + ' · ' + date + (sameDay ? ' · page ' + page : ''),
+        label: date + ' · ' + label + (sameDay ? ' · page ' + page : ''),
       };
     }),
   };
 });
-const recent =
-  series.find((row) => row.variation.pairs.length > 0) ?? series[0];
 const initial = historical
   ? selections.find(({ id }) => id === groups[0]?.items[0]?.id)
-  : recent;
+  : series.toSorted(byEvidence)[0];
 
 // The catalogue keeps its candidate order. Adjacent panels from the same
 // scenario share enough evidence markup for gzip to reuse it.
@@ -272,12 +268,6 @@ const panels = historical
             ) : single && singleSource ? (
               <div class="radar-single-reading" data-radar-follow-reading>
                 <p>
-                  {t(
-                    'Une seule mesure sur la période.',
-                    'One published reading in this period.',
-                  )}
-                </p>
-                <p>
                   <strong>{percent(single.value)}</strong>{' '}
                   {t(
                     'des intentions exprimées, selon',
@@ -286,6 +276,12 @@ const panels = historical
                   {single.institute}.{' '}
                   {t('Enquête terminée le', 'Fieldwork ended on')}{' '}
                   <time datetime={single.end}>{formatDate(single.end)}</time>.
+                </p>
+                <p class="radar-note">
+                  {t(
+                    'Une seule mesure sur la période.',
+                    'One published reading in this period.',
+                  )}
                 </p>
                 <a href={singleSource.url} rel="noreferrer">
                   {t('Résultats, page', 'Results, page')} {singleSource.page}
@@ -597,8 +593,13 @@ const panels = historical
   #series .radar-latest-readings li {
     line-height: 1.4;
   }
-  #series .radar-latest-readings strong,
   #series .radar-single-reading strong {
+    display: block;
+    font: 580 2.15rem/1.1 var(--serif);
+    color: #174e47;
+    margin-bottom: 0.3rem;
+  }
+  #series .radar-latest-readings strong {
     color: #174e47;
     font-size: 1.35rem;
   }
