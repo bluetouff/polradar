@@ -353619,5 +353619,125 @@
         }
       ]
     }
+  },
+  {
+    "id": "attal-imposition-minimale-grandes-fortunes-v1",
+    "measureId": "attal-imposition-minimale-grandes-fortunes",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-12",
+    "recordedAt": "2026-12-12T10:30:57.766Z",
+    "summary": "Ajout à partir du compte rendu de campagne.",
+    "snapshot": {
+      "title": "Négocier une imposition minimale des grandes fortunes au niveau international",
+      "description": "Gabriel Attal prend pour modèle l’accord international sur les multinationales. Il conteste le fait de traiter la valeur d’une entreprise comme un patrimoine personnel. Il ne propose aucun taux ni seuil dans cet entretien. Les 2 % évoqués à propos de la taxe Zucman illustrent son objection.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "ed-src-98af94c5b58721df6558",
+          "locator": "Entretien du 2 décembre, section sur les grandes fortunes et les start-up, dernier paragraphe."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Gabriel Attal, compte rendu du 11 décembre 2026",
+      "checked": "2026-12-12"
+    }
+  },
+  {
+    "id": "attal-requisitions-prison-ferme-crimes-enfants-v1",
+    "measureId": "attal-requisitions-prison-ferme-crimes-enfants",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-12",
+    "recordedAt": "2026-12-12T10:30:57.766Z",
+    "summary": "Ajout à partir de la vidéo et du compte rendu de campagne.",
+    "snapshot": {
+      "title": "Demander aux procureurs de requérir de la prison ferme pour tout crime contre un enfant",
+      "description": "Gabriel Attal veut obliger les procureurs à demander une peine de prison ferme pour tout crime commis contre un enfant. L’obligation porterait sur la demande du parquet. La juridiction resterait chargée de prononcer la peine.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "attal-justice-20261125-613s",
+          "locator": "De 10 min 13 s à 10 min 18 s, sur la demande des procureurs."
+        },
+        {
+          "sourceId": "attal-justice-enfants-20261211",
+          "locator": "Paragraphe sur les peines, première phrase sur les réquisitions du parquet."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Gabriel Attal, vidéo sur la justice du 25 novembre 2026",
+      "checked": "2026-12-12"
+    }
+  },
+  {
+    "id": "attal-peine-viol-mineur-meurtre-v1",
+    "measureId": "attal-peine-viol-mineur-meurtre",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-12",
+    "recordedAt": "2026-12-12T10:30:57.766Z",
+    "summary": "Ajout à partir de la vidéo et du compte rendu de campagne.",
+    "snapshot": {
+      "title": "Aligner la peine pour viol sur mineur sur celle du meurtre",
+      "description": "Gabriel Attal propose de fixer pour le viol d’un mineur la même peine que pour un meurtre. Il ne précise pas dans ce passage le nombre d’années encourues ni le traitement des circonstances aggravantes.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "attal-justice-20261125-618s",
+          "locator": "De 10 min 18 s à 10 min 30 s, sur la peine encourue pour le viol d’un enfant."
+        },
+        {
+          "sourceId": "attal-justice-enfants-20261211",
+          "locator": "Paragraphe sur les peines, deuxième phrase, « La peine pour un viol sur mineur sera alignée sur celle d’un meurtre »."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Gabriel Attal, vidéo sur la justice du 25 novembre 2026",
+      "checked": "2026-12-12"
+    }
+  },
+  {
+    "id": "attal-controle-sortie-prison-crimes-sexuels-enfants-v1",
+    "measureId": "attal-controle-sortie-prison-crimes-sexuels-enfants",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-12",
+    "recordedAt": "2026-12-12T10:30:57.766Z",
+    "summary": "Ajout à partir de la vidéo et du compte rendu de campagne.",
+    "snapshot": {
+      "title": "Encadrer les contacts avec les enfants et les déplacements après la prison",
+      "description": "Gabriel Attal veut interdire aux personnes condamnées pour des crimes sexuels sur enfants d’approcher un enfant sans surveillance à leur sortie de prison. Il propose aussi de limiter leur accès à Internet, de leur imposer de déclarer leurs téléphones et ordinateurs et d’encadrer les voyages à l’étranger. Il ne fixe pas de durée dans ce passage.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "attal-justice-20261125-659s",
+          "locator": "De 10 min 59 s à 11 min 15 s, sur les contrôles à la libération."
+        },
+        {
+          "sourceId": "attal-justice-enfants-20261211",
+          "locator": "Dernier paragraphe sur les mesures de surveillance à la sortie de prison."
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Gabriel Attal, vidéo sur la justice du 25 novembre 2026",
+      "checked": "2026-12-12"
+    }
   }
 ]

@@ -1,0 +1,76 @@
+{
+  "couverture": "extraits",
+  "origine": "collecte-verifiee",
+  "urlOriginal": "https://attalpresident.fr/actualites/gabriel-attal-justice-violences-sexuelles-enfants",
+  "sha256Original": "adcb2a28f5415ec085a19d8518c9be0bd16c068b2d3d99da644b1e8692a0816d",
+  "passages": [
+    {
+      "texte": "Les procureurs devront requérir de la prison ferme pour tout crime commis contre un enfant.",
+      "repere": "Paragraphe sur les peines, première phrase sur les réquisitions du parquet.",
+      "fragment": "main"
+    },
+    {
+      "texte": "La peine pour un viol sur mineur sera alignée sur celle d'un meurtre et les violeurs en série encourront la perpétuité réelle.",
+      "repere": "Paragraphe sur les peines, deuxième phrase, « La peine pour un viol sur mineur sera alignée sur celle d’un meurtre ».",
+      "fragment": "main"
+    },
+    {
+      "texte": "d'approcher un enfant sans surveillance",
+      "repere": "Dernier paragraphe sur les mesures de surveillance à la sortie de prison.",
+      "fragment": "main"
+    }
+  ],
+  "rattachements": [
+    {
+      "fiche": "attal-requisitions-prison-ferme-crimes-enfants",
+      "version": 1,
+      "repere": "Paragraphe sur les peines, première phrase sur les réquisitions du parquet.",
+      "ancreFiche": "",
+      "fragment": "main",
+      "empreinte": "bd82752385c5f622418a4adb7a6ec3645f51e28cc55447ddc54fbd789e28ab61",
+      "termes": [
+        "commis",
+        "contre",
+        "crime",
+        "devront",
+        "enfant",
+        "ferme",
+        "prison",
+        "procureurs",
+        "requérir",
+        "tout"
+      ]
+    },
+    {
+      "fiche": "attal-peine-viol-mineur-meurtre",
+      "version": 1,
+      "repere": "Paragraphe sur les peines, deuxième phrase, « La peine pour un viol sur mineur sera alignée sur celle d’un meurtre ».",
+      "ancreFiche": "",
+      "fragment": "main",
+      "empreinte": "df4be85cf75f98a15542eaa34f52de28dc86e18bbe3d1bc2585ed981b715afd2",
+      "termes": [
+        "alignée",
+        "celle",
+        "encourront",
+        "meurtre",
+        "mineur",
+        "peine",
+        "perpétuité",
+        "réelle",
+        "sera",
+        "série",
+        "viol",
+        "violeurs"
+      ]
+    },
+    {
+      "fiche": "attal-controle-sortie-prison-crimes-sexuels-enfants",
+      "version": 1,
+      "repere": "Dernier paragraphe sur les mesures de surveillance à la sortie de prison.",
+      "ancreFiche": "",
+      "fragment": "main",
+      "empreinte": "1b84bbdbd712dbc38ba10b07ea619d0ce9cbbd15259ef319bfcd3d1bf3893c75",
+      "termes": ["approcher", "enfant", "sans", "surveillance"]
+    }
+  ]
+}

@@ -8495,6 +8495,7 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-exonerer-cfe-part-industrielle-v1',
   ],
   'fiscalite-patrimoine-et-revenus': [
+    'attal-imposition-minimale-grandes-fortunes-v1',
     'retailleau-nov29-rescrit-fiscal-rapide-gains-actionnariat-salarie-v1',
     'hatchikian-plafond-impot-revenu-quatre-tranches-40-v1',
     'hatchikian-contribution-actions-milliardaires-5-v1',
@@ -10266,6 +10267,9 @@ const additionalAnswers: Record<string, string[]> = {
     'ecologistes-financer-des-experiences-de-securite-sociale-de-lalimentation-v1',
   ],
   'securite-protection-enfance': [
+    'attal-requisitions-prison-ferme-crimes-enfants-v1',
+    'attal-peine-viol-mineur-meurtre-v1',
+    'attal-controle-sortie-prison-crimes-sexuels-enfants-v1',
     'philippe-rendre-imprescriptibles-les-crimes-commis-sur-des-mineurs-v1',
     'retailleau-campagne-interdiction-definitive-activite-contact-enfants-v1',
     'melenchon-livre-plan-violences-sexuelles-enfants-preconisations-ciivise-v1',
