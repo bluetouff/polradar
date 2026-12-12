@@ -4,7 +4,20 @@ import comptes from '../../src/data/comptes-presidentielle-2022.json' with { typ
 import candidateRows from '../../src/data/candidates.json' with { type: 'json' };
 
 const candidates = candidateRows.filter((candidate) => !candidate.withdrawnOn);
-const csgDossiers = 10;
+const csgCandidates = [
+  'attal',
+  'glucksmann',
+  'lisnard',
+  'melenchon',
+  'polony',
+  'retailleau',
+  'roussel',
+  'saforcada',
+  'tondelier',
+  'villepin',
+  'zemmour',
+].filter((id) => candidates.some((candidate) => candidate.id === id));
+const csgDossiers = csgCandidates.length;
 
 test('le repère de couverture mène aux dossiers examinés au clavier à 320 × 568', async ({
   browser,
@@ -190,9 +203,14 @@ test('la recherche CSG, les documents examinés et les absences sont distincts',
   await expect(page).toHaveURL(
     /\/questions\/fiscalite-csg-salaires\/#candidat-attal$/,
   );
-  await expect(
-    page.locator('#reponses > .q-answers > article.q-answer'),
-  ).toHaveCount(csgDossiers);
+  const answers = page.locator('#reponses > .q-answers > article.q-answer');
+  await expect(answers).toHaveCount(csgDossiers);
+  expect(
+    await answers.evaluateAll((rows) => rows.map((row) => row.id).sort()),
+  ).toEqual(csgCandidates.map((id) => 'candidat-' + id).sort());
+  await expect(page.locator('#candidat-polony')).toContainText(
+    /250\s*€.*4\s*500\s*€/,
+  );
   await expect(page.locator('#candidat-roussel')).toContainText(
     'Remplacer progressivement la CSG par des cotisations sociales',
   );
