@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import RadarSearch from '../../components/RadarSearch.astro';
 import RadarSeries from '../../components/RadarSeries.astro';
+import RadarSignals from '../../components/RadarSignals.astro';
 import RadarPairs from '../../components/RadarPairs.astro';
 import RadarChronology from '../../components/RadarChronology.astro';
 import RadarContext from '../../components/RadarContext.astro';
@@ -74,6 +75,10 @@ const previous = radarCore.archives.find(
           Au <time datetime={asOf}>{formatDate(asOf)}</time>
         </a>
       </p>
+      <RadarSearch home />
+    </header>
+    <RadarSignals />
+    <div class="radar-overview">
       <nav class="radar-paths" aria-label="Parcours du Radar">
         {paths.map(({ href, icon, label, short }) => (
           <a href={href} aria-label={label}>
@@ -85,8 +90,7 @@ const previous = radarCore.archives.find(
           </a>
         ))}
       </nav>
-      <RadarSearch home />
-    </header>
+    </div>
     <RadarPairs />
     <RadarSeries />
     <RadarChronology />
@@ -124,6 +128,15 @@ const previous = radarCore.archives.find(
     <RadarContext />
     <section class="radar-section" id="methode">
       <h2>Méthode et réutilisation</h2>
+      <p>
+        La carte décompte les hypothèses par enquête, selon la fin du terrain.
+        Le journal date chaque signal de la publication des résultats. Les
+        égalités à la limite du second tour restent indéterminées.{' '}
+        <a href="/radar/signaux/#methode">
+          Critères, périodes et limites des signaux
+        </a>
+        .
+      </p>
       <p>
         <a href="/sondages/comparer/">
           Comparer les scénarios à liste de candidats identique
@@ -193,6 +206,7 @@ const previous = radarCore.archives.find(
       )}
       <nav class="radar-reading" aria-label="Réutiliser les données du Radar">
         <a href="/api/radar/v1.json">Données et preuves (JSON)</a>
+        <a href="/api/radar/signaux.json">Journal des signaux (JSON)</a>
         <a
           href="/api/radar/sondages-csv.txt"
           download="polradar-radar-sondages.csv"

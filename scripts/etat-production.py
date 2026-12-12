@@ -238,6 +238,9 @@ def service_probes(version):
             "radar_replay": {"date": "2026-12-08", "limit": 1},
             "radar_watch": {"mode": "candidat", "candidat": "philippe", "depuis": "2026-12-01", "limit": 1},
         })
+    if revision >= (1, 10, 0):
+        tools["radar_watch"] = {"mode": "signaux", "depuis": "2026-12-01", "limit": 1}
+        tools["radar_qualification"]["base"] = "terrain"
     return tools
 
 

@@ -1,0 +1,231 @@
+---
+import { explorer } from '../lib/radar/explorer-data';
+import { feed } from '../lib/radar/signals';
+import {
+  qualificationMap,
+  selectRows,
+  cellText,
+  symbols,
+  periodStart,
+  dateLabel,
+  types,
+} from '../lib/radar/signal-model.mjs';
+import { formatDate, candidates } from '../lib/data';
+import CandidatePortrait from './CandidatePortrait.astro';
+import '../styles/radar-board.css';
+
+const { asOf } = explorer;
+const matrix = qualificationMap(
+  selectRows(explorer, 30, 'end'),
+  explorer.people,
+);
+const latest = matrix.surveys.slice(0, 5);
+const people = new Map(candidates.map((p) => [p.id, p]));
+const venues = new Map([
+  ['Toluna Harris Interactive', 'Harris'],
+  ['Ipsos BVA', 'Ipsos'],
+]);
+const link = (vue: string, opts: Record<string, string> = {}) =>
+  '/radar/signaux/#' + new URLSearchParams({ vue, ...opts });
+const periods = [1, 7, 30].map((days) => ({
+  days,
+  items: feed.signals.filter((item) => item.date >= periodStart(asOf, days)),
+}));
+const initial = periods[1].items.length ? 7 : 30;
+const paths = [
+  ['basculements', 'Basculements'],
+  ['conditions', 'Selon les candidatures'],
+  ['instituts', 'Convergences'],
+  ['couverture', 'Angles morts'],
+];
+---
+
+<div class="rb" id="qualifications">
+  <section aria-labelledby="rb-title" class="rb-map">
+    <div class="rb-heading">
+      <h2 id="rb-title">Carte des qualifications</h2>
+      <a href={link('carte')}>Tout voir ↗</a>
+    </div>
+    <p>
+      Présences dans les deux premiers / listes testées. Dates de fin de
+      terrain.
+    </p>
+    {latest.length ? (
+      <div
+        class="rb-table-wrap"
+        role="region"
+        aria-label="Qualifications par enquête récente"
+        tabindex="0"
+      >
+        <table class="rb-table">
+          <caption class="rb-sr">
+            Premier tour, cinq terrains récents au maximum. Chaque fraction
+            compte les listes où la candidature figure parmi les deux premières,
+            sur les listes la testant.
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Candidature</th>
+              {latest.map((s) => (
+                <th scope="col" title={s.institute}>
+                  <span>{venues.get(s.institute) ?? s.institute}</span>
+                  <time datetime={s.end}>{dateLabel(s.end)}</time>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {matrix.lines.slice(0, 6).map((line) => {
+              const person = people.get(line.id);
+              return (
+                <tr>
+                  <th scope="row">
+                    <a href={link('carte', { candidat: line.id })}>
+                      {person && (
+                        <CandidatePortrait candidate={person} compact />
+                      )}
+                      <span>{line.name}</span>
+                    </a>
+                  </th>
+                  {latest.map((s, i) => {
+                    const cell = line.cells[i];
+                    const label =
+                      line.name +
+                      ' · ' +
+                      s.institute +
+                      ' · ' +
+                      formatDate(s.end) +
+                      ' · ' +
+                      symbols[cell.status] +
+                      (cell.total
+                        ? ' · ' +
+                          cell.yes +
+                          ' sur ' +
+                          cell.total +
+                          (cell.unresolved
+                            ? ', ' + cell.unresolved + ' indécis'
+                            : '')
+                        : '');
+                    return (
+                      <td>
+                        {cell.total ? (
+                          <a
+                            class={'rb-cell rb-' + cell.status}
+                            aria-label={label}
+                            title={label}
+                            href={link('carte', {
+                              candidat: line.id,
+                              enquete: s.id,
+                            })}
+                          >
+                            {cellText(cell)}
+                          </a>
+                        ) : (
+                          <span
+                            class="rb-cell rb-absent"
+                            aria-label="Non testé"
+                          >
+                            ·
+                          </span>
+                        )}
+                      </td>
+                    );
+                  })}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    ) : (
+      <p>Aucun terrain documenté sur les 30 derniers jours.</p>
+    )}
+    <div class="rb-key">
+      {Object.entries(symbols).map(([k, v]) => (
+        <span>
+          <i class={'rb-' + k}></i>
+          {v}
+        </span>
+      ))}
+      <span>* Au moins une liste indéterminée</span>
+    </div>
+    <a class="rb-more" href={link('carte')}>
+      Les {matrix.surveys.length} enquêtes des 30 derniers jours →
+    </a>
+  </section>
+  <section class="rb-log" id="journal" aria-labelledby="rb-log-title">
+    <div class="rb-heading">
+      <h2 id="rb-log-title">Journal des signaux</h2>
+    </div>
+    <div class="rb-days" aria-label="Période du journal" role="group">
+      {periods.map(({ days }) => (
+        <a
+          href={link('journal', { jours: String(days) })}
+          aria-current={days === initial ? 'true' : undefined}
+          data-rb-days={days}
+        >
+          {days === 1 ? '24 h' : days + ' jours'}
+        </a>
+      ))}
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      {periods.map(({ days, items }) => (
+        <div hidden={days !== initial} data-rb-log={days}>
+          {items.length ? (
+            <ol>
+              {items.slice(0, 3).map((item) => (
+                <li>
+                  <a
+                    href={link('journal', {
+                      signal: item.id,
+                      jours: String(days),
+                    })}
+                  >
+                    <span>
+                      <time datetime={item.date}>{dateLabel(item.date)}</time> ·{' '}
+                      {types[item.kind as keyof typeof types]}
+                    </span>
+                    <strong>{item.headline}</strong>
+                    <small>{item.detail}</small>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <p>
+              Aucun signal pour{' '}
+              {days === 1
+                ? 'la journée du ' + formatDate(asOf)
+                : 'cette période'}
+              .
+            </p>
+          )}
+          <a class="rb-more" href={link('journal', { jours: String(days) })}>
+            Ouvrir le journal{items.length ? ' (' + items.length + ')' : ''} →
+          </a>
+        </div>
+      ))}
+    </div>
+  </section>
+</div>
+<nav class="rb-paths" aria-label="Analyses du premier tour">
+  {paths.map(([id, label]) => (
+    <a href={link(id)}>{label} ↗</a>
+  ))}
+</nav>
+<script>
+  const options =
+    document.querySelectorAll<HTMLAnchorElement>('[data-rb-days]');
+  for (const a of options)
+    a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+      e.preventDefault();
+      for (const node of options)
+        if (a === node) node.setAttribute('aria-current', 'true');
+        else node.removeAttribute('aria-current');
+      for (const panel of document.querySelectorAll<HTMLElement>(
+        '[data-rb-log]',
+      ))
+        panel.hidden = panel.dataset.rbLog !== a.dataset.rbDays;
+    });
+</script>

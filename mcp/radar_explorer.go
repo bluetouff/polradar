@@ -26,7 +26,7 @@ var radarDescriptions = map[string]string{
 	radarFind:          "Trouver les listes et les duels testés, avec ou sans certaines personnes. Distinguer les résultats exacts des configurations proches. Les identifiants sont dans personnes.",
 	radarSensitivity:   "Mesurer les écarts entre deux listes publiées dans une même enquête, séparément par type de modification. Un écart ne démontre aucun transfert de voix.",
 	radarQualification: "Lire les rangs observés au premier tour, les écarts au deuxième score, les franchissements et les duels testés. Ne pas en déduire une probabilité.",
-	radarWatch:         "Relever depuis une date les publications, les changements de liste ou les variations absolues de plus de deux points à périmètre comparable. Sans abonnement ni accès au navigateur.",
+	radarWatch:         "Relever les publications, les changements de liste ou les variations absolues de plus de deux points à périmètre comparable. Pour le journal, mode signaux avec depuis, puis repere pour les ajouts et retraits.",
 	radarReplay:        "Reconstituer les publications à une date et retrouver la dernière édition vérifiée alors disponible. Les événements voisins ne prouvent aucun lien causal.",
 	radarCompare:       "Lire deux listes d’une même enquête avec leurs effectifs, écarts et pages sources. Fournir l’identifiant paire renvoyé par radar_candidate_sensitivity.",
 }
@@ -40,9 +40,11 @@ type radarArgs struct {
 	Type             string   `json:"type,omitempty" jsonschema:"Type de changement de liste, retrait par défaut."`
 	Retrait          string   `json:"retrait,omitempty" jsonschema:"Personne retirée pour un retrait isolé."`
 	Paire            string   `json:"paire,omitempty" jsonschema:"Identifiant exact de la paire."`
-	Mode             string   `json:"mode,omitempty" jsonschema:"candidat, liste ou variation exigent candidat. scenarios accepte avec, sans, institut et tour."`
+	Mode             string   `json:"mode,omitempty" jsonschema:"Depuis est requis sauf en reprise. candidat, liste et variation exigent candidat. scenarios accepte avec, sans, institut et tour. signaux accepte candidat et repere."`
+	Base             string   `json:"base,omitempty" jsonschema:"Qualification par publication (défaut) ou fin de terrain (terrain)."`
 	Date             string   `json:"date,omitempty" jsonschema:"Dernière date de publication incluse, AAAA-MM-JJ."`
 	Depuis           string   `json:"depuis,omitempty" jsonschema:"Première date de publication incluse, AAAA-MM-JJ."`
+	Repere           string   `json:"repere,omitempty" jsonschema:"Mode signaux uniquement. Renvoyer resume.repere de la dernière page au relevé suivant avec le même candidat, sans expectedRevision."`
 	Offset           int      `json:"offset,omitempty" jsonschema:"Valeur de suivant avec expectedRevision."`
 	Limit            int      `json:"limit,omitempty" jsonschema:"Taille de page de 1 à 12, 6 par défaut."`
 	ExpectedRevision string   `json:"expectedRevision,omitempty" jsonschema:"Révision complète renvoyée par la première requête."`
@@ -52,8 +54,8 @@ func radarSchema(name string, s *jsonschema.Schema) {
 	allowed := map[string][]string{
 		radarFind:          {"avec", "sans", "tour", "institut", "date", "depuis"},
 		radarSensitivity:   {"candidat", "type", "retrait", "institut", "date", "depuis"},
-		radarQualification: {"candidat", "institut", "date", "depuis"},
-		radarWatch:         {"candidat", "mode", "depuis", "date", "avec", "sans", "tour", "institut"},
+		radarQualification: {"candidat", "institut", "date", "depuis", "base"},
+		radarWatch:         {"candidat", "mode", "depuis", "date", "avec", "sans", "tour", "institut", "repere"},
 		radarReplay:        {"date"},
 		radarCompare:       {"paire"},
 	}[name]
@@ -69,12 +71,17 @@ func radarSchema(name string, s *jsonschema.Schema) {
 			p.MaxItems = jsonschema.Ptr(12)
 			p.UniqueItems = true
 			p.Items.MaxLength = jsonschema.Ptr(100)
+		case "base":
+			p.Enum = []any{"publication", "terrain"}
 		case "tour":
 			p.Enum = []any{"premier", "second"}
 		case "type":
 			p.Enum = []any{"retrait", "ajout", "substitution", "multiple"}
 		case "mode":
-			p.Enum = []any{"scenarios", "candidat", "liste", "variation"}
+			p.Enum = []any{"scenarios", "candidat", "liste", "variation", "signaux"}
+		case "repere":
+			p.MinLength = jsonschema.Ptr(1)
+			p.MaxLength = jsonschema.Ptr(signalMarkerLimit)
 		case "depuis", "date":
 			p.Format = "date"
 		case "limit":
@@ -84,7 +91,7 @@ func radarSchema(name string, s *jsonschema.Schema) {
 			p.MaxLength = jsonschema.Ptr(100)
 		}
 	}
-	s.Required = map[string][]string{radarWatch: {"mode", "depuis"}, radarQualification: {"candidat"}, radarReplay: {"date"}, radarCompare: {"paire"}}[name]
+	s.Required = map[string][]string{radarWatch: {"mode"}, radarQualification: {"candidat"}, radarReplay: {"date"}, radarCompare: {"paire"}}[name]
 }
 
 type explorerScore struct {
@@ -270,6 +277,9 @@ func (d *explorerData) person(raw string) string {
 	return ""
 }
 func (d *explorerData) filters(tool string, a *radarArgs) bool {
+	if a.Repere != "" && (tool != radarWatch || a.Mode != "signaux") {
+		return false
+	}
 	if a.Offset < 0 || a.Offset > maxPageOffset || a.Offset > 0 && a.ExpectedRevision == "" || a.Limit < 0 || a.Limit > radarPageLimit || len(a.Avec) > 12 || len(a.Sans) > 12 {
 		return false
 	}
@@ -295,8 +305,17 @@ func (d *explorerData) filters(tool string, a *radarArgs) bool {
 			list[i] = id
 		}
 	}
+	earliest := d.Rows[len(d.Rows)-1].Published
+	if a.Base != "" && (tool != radarQualification || a.Base != "terrain" && a.Base != "publication") {
+		return false
+	}
+	if a.Base == "terrain" {
+		for i := range d.Rows {
+			earliest = min(earliest, d.Rows[i].End)
+		}
+	}
 	for _, day := range []string{a.Date, a.Depuis} {
-		if day != "" && (!validExplorerDay(day) || day > d.AsOf || day < d.Rows[len(d.Rows)-1].Published) {
+		if day != "" && (!validExplorerDay(day) || day > d.AsOf || day < earliest) {
 			return false
 		}
 	}
@@ -315,6 +334,9 @@ func (d *explorerData) filters(tool string, a *radarArgs) bool {
 	}
 	switch tool {
 	case radarWatch:
+		if a.Mode == "signaux" {
+			return (a.Depuis != "" || a.Repere != "") && a.Date == "" && a.Tour == "" && a.Institut == "" && len(seen) == 0
+		}
 		if a.Depuis == "" {
 			return false
 		}
@@ -340,7 +362,11 @@ func (d *explorerData) filters(tool string, a *radarArgs) bool {
 }
 
 func (a radarArgs) matches(r *explorerRow) bool {
-	return (a.Date == "" || r.Published <= a.Date) && r.Published >= a.Depuis && (a.Institut == "" || r.Institute == a.Institut)
+	day := r.Published
+	if a.Base == "terrain" {
+		day = r.End
+	}
+	return (a.Date == "" || day <= a.Date) && day >= a.Depuis && (a.Institut == "" || r.Institute == a.Institut)
 }
 
 type explorerFields map[string]any
@@ -400,6 +426,7 @@ func (d *explorerData) find(a radarArgs, summary explorerFields, near bool) []ex
 func (d *explorerData) qualify(a radarArgs, summary explorerFields) []explorerFields {
 	results := []explorerFields{}
 	best, worst, top, known := 0, 0, 0, 0
+	surveys := map[string]bool{}
 	opponents := map[string]int{}
 	crossings := []string{}
 	for i := range d.Rows {
@@ -416,6 +443,7 @@ func (d *explorerData) qualify(a radarArgs, summary explorerFields) []explorerFi
 			}
 			continue
 		}
+		surveys[r.Survey] = surveys[r.Survey] || s.TopTwo != nil && *s.TopTwo
 		if s.Rank != nil {
 			if best == 0 || *s.Rank < best {
 				best = *s.Rank
@@ -440,6 +468,18 @@ func (d *explorerData) qualify(a radarArgs, summary explorerFields) []explorerFi
 	if best > 0 {
 		summary["meilleurRang"] = best
 		summary["pireRang"] = worst
+	}
+	qualified := 0
+	for _, yes := range surveys {
+		if yes {
+			qualified++
+		}
+	}
+	summary["enquetesTestees"] = len(surveys)
+	summary["enquetesDeuxPremiers"] = qualified
+	summary["base"] = "publication"
+	if a.Base == "terrain" {
+		summary["base"] = a.Base
 	}
 	summary["deuxPremiers"] = top
 	summary["tranches"] = known
@@ -557,6 +597,9 @@ func (c *snapshot) explore(tool string, a radarArgs) (any, bool, error) {
 	if !d.filters(tool, &a) {
 		return nil, false, errFilter
 	}
+	if tool == radarWatch && a.Mode == "signaux" {
+		return c.exploreSignals(d, a)
+	}
 	summary := explorerFields{}
 	var items []explorerFields
 	view, limit := "scenarios", "Les listes proches ne sont pas des réponses exactes. Seuls les scores publiés sont présentés."
@@ -593,6 +636,9 @@ func (c *snapshot) explore(tool string, a radarArgs) (any, bool, error) {
 		params.Set("mode", a.Mode)
 	}
 	link := site + "/radar/explorer/#" + params.Encode()
+	if a.Base == "terrain" {
+		link = site + "/radar/signaux/#vue=carte&candidat=" + url.QueryEscape(a.Candidat)
+	}
 	if tool == radarCompare {
 		link = items[0]["paire"].(explorerPair).URL
 	}

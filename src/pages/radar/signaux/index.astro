@@ -1,0 +1,181 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { explorer } from '../../../lib/radar/explorer-data';
+import { feed } from '../../../lib/radar/signals';
+import { digest } from '../../../lib/radar/polls.mjs';
+import { formatDate } from '../../../lib/data';
+import {
+  dateLabel,
+  cellText,
+  selectRows,
+  qualificationMap,
+  periodStart,
+  symbols,
+  types,
+} from '../../../lib/radar/signal-model.mjs';
+import '../../../styles/radar-board.css';
+import '../../../styles/radar-signals.css';
+
+const sections = [
+  ['carte', 'Qualifications'],
+  ['journal', 'Journal'],
+  ['basculements', 'Basculements'],
+  ['conditions', 'Selon les candidatures'],
+  ['instituts', 'Convergences'],
+  ['couverture', 'Angles morts'],
+];
+const { asOf } = explorer;
+const recent = qualificationMap(
+  selectRows(explorer, 30, 'end'),
+  explorer.people,
+);
+const latest = feed.signals.filter((s) => s.date >= periodStart(asOf, 30));
+---
+
+<Base
+  title="Qualifications et signaux du Radar"
+  section="/radar/"
+  description="Retrouvez les rangs par liste, les basculements, les variations comparables et les duels absents des sondages de la présidentielle de 2027."
+>
+  <div
+    class="rb rs"
+    id="radar-signals"
+    data-explorer={digest(explorer)}
+    data-journal={digest(feed)}
+  >
+    <div class="rs-head">
+      <a href="/radar/">← Le Radar</a>
+      <span>Au {formatDate(asOf)}</span>
+    </div>
+    <h1>Qualifications et signaux</h1>
+    <nav class="rs-tabs" aria-label="Analyses du Radar" hidden>
+      {sections.map(([key, label]) => (
+        <a data-rs-tab={key} href={'#vue=' + key}>
+          {label}
+        </a>
+      ))}
+    </nav>
+    <p id="rs-alert" role="alert" hidden></p>
+    <div id="rs-filters" hidden></div>
+    <div id="rs-status" class="rb-sr" role="status"></div>
+    <div id="rs-content" hidden></div>
+    <section id="rs-static">
+      <h2>Carte des qualifications sur 30 jours</h2>
+      <p>
+        Pour chaque fin de terrain, nombre de listes où la candidature figure
+        aux deux premières places sur celles qui la testent. Le point marque une
+        absence, le point d’interrogation une incertitude et l’astérisque un
+        résultat partiellement indéterminé.
+      </p>
+      <div
+        class="rs-scroll"
+        role="region"
+        aria-label="Classements par enquête"
+        tabindex="0"
+      >
+        <table class="rs-map">
+          <caption class="rb-sr">
+            Premier tour par date de fin de terrain
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Candidature</th>
+              {recent.surveys.map((s) => (
+                <th scope="col">
+                  <a href={s.rows[0].url}>
+                    {s.institute}
+                    <br />
+                    {dateLabel(s.end)}
+                  </a>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {recent.lines.map((l) => (
+              <tr>
+                <th scope="row">{l.name}</th>
+                {l.cells.map(
+                  (c: { status: keyof typeof symbols; total: number }) => (
+                    <td>
+                      <span
+                        class={'rb-cell rb-' + c.status}
+                        title={symbols[c.status]}
+                      >
+                        {cellText(c)}
+                      </span>
+                    </td>
+                  ),
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <h2>Journal des 30 derniers jours</h2>
+      {!latest.length && <p>Aucun signal dans cette période.</p>}
+      {latest.map((item) => (
+        <p>
+          <time datetime={item.date}>{formatDate(item.date)}</time> ·{' '}
+          {types[item.kind as keyof typeof types]} ·{' '}
+          <a href={item.link}>{item.headline}</a> · {item.detail}
+        </p>
+      ))}
+      <p>
+        Activez JavaScript pour filtrer les périodes et examiner chaque
+        configuration.
+      </p>
+    </section>
+    <section id="methode" class="rs-method">
+      <h2>Comment lire les signaux</h2>
+      <p>
+        Chaque colonne de la carte représente une enquête. Seules les listes qui
+        proposent le nom entrent au dénominateur. Une candidature peut figurer
+        dans les deux premiers sur toutes ces listes, sur certaines ou sur
+        aucune. Ces décomptes ne mesurent pas une probabilité.
+      </p>
+      <p>
+        Une égalité qui empêche de départager la deuxième place reste
+        indéterminée. Si deux scores publiés sont strictement supérieurs, la
+        candidature est hors des deux premières places, même si son rang précis
+        manque. Les réponses combinées ne sont pas attribuées à une personne.
+      </p>
+      <p>
+        La carte peut suivre les dates de terrain ou de publication. Le journal
+        retient le jour de publication des résultats, sur des journées civiles
+        closes à Paris. Une fenêtre de 24 h correspond à la dernière journée
+        close. Les publications tardives peuvent porter sur un terrain
+        antérieur.
+      </p>
+      <p>
+        Entre deux vagues comparables d’un institut, le journal signale d’abord
+        les entrées et sorties des deux premières places, puis les changements
+        de rang qui touchent les trois premières places. À défaut, il relève les
+        écarts strictement supérieurs à deux points en valeur absolue. Un signal
+        décrit une observation, sans test de significativité.
+      </p>
+      <p>
+        Les bascules selon la liste reposent sur les comparaisons documentées
+        d’une même enquête. Elles ne démontrent aucun transfert de voix. Les
+        duels inédits sont les premières occurrences dans le corpus. Une absence
+        peut tenir aux limites de sa couverture.
+      </p>
+      <p>
+        Pour une convergence, chaque institut compte une fois, avec ses
+        dernières vagues comparables. Tous les écarts doivent avoir le même
+        signe non nul, à liste identique. Les fins des terrains actuels doivent
+        se situer dans un intervalle de 14 jours, de même pour les terrains
+        précédents. Aucun score n’est agrégé entre instituts.
+      </p>
+      <p>
+        <a href="/radar/#methode">Méthode du Radar</a> ·{' '}
+        <a href="/api/radar/signaux.json">Signaux JSON</a> ·{' '}
+        <a href="/api/radar/explorer.json">Données sources</a> ·{' '}
+        <a href="/mcp/documentation/#radar-mcp">Veille MCP</a>
+      </p>
+    </section>
+  </div>
+</Base>
+<script>
+  import '../../../scripts/radar-signals.mjs';
+</script>

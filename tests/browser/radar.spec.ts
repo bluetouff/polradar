@@ -149,6 +149,12 @@ test('le sélecteur limite les listes à une enquête et ouvre la paire dans son
   const target = pairs.find((p) => p.aNumber === 1 && p.bNumber === 4)!;
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/radar/');
+  await expect(
+    page.locator('#qualifications .rb-cell').first(),
+  ).toBeInViewport();
+  await page
+    .getByRole('link', { name: 'Comparer le premier tour', exact: true })
+    .press('Enter');
   await expect(page.locator('[data-radar-pair-row]').first()).toBeInViewport();
   const menu = page.locator('[data-comparison-menu]');
   await menu.locator(':scope > summary').press('Enter');

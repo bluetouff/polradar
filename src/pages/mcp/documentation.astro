@@ -238,7 +238,10 @@ const steps = [
         <li>
           <code>radar_qualification</code> avec{' '}
           <code>candidat: "philippe"</code> donne les rangs et les écarts avec
-          le deuxième score, sans prédire le résultat.
+          le deuxième score et le nombre d’enquêtes où la personne figure parmi
+          les deux premiers au moins une fois. Le paramètre{' '}
+          <code>base: "terrain"</code> applique les dates à la fin de terrain au
+          lieu de la publication.
         </li>
         <li>
           <code>radar_replay</code> avec <code>date: "2026-12-08"</code> sépare
@@ -252,6 +255,20 @@ const steps = [
           <code>scenarios</code> couvrent les nouvelles publications et les
           changements de liste. La veille de l’agent fonctionne par
           interrogation, sans accès au stockage du navigateur.
+        </li>
+        <li>
+          Pour le <a href="/radar/signaux/#vue=journal">journal des signaux</a>{' '}
+          (MCP 1.10), appelez <code>radar_watch</code> avec{' '}
+          <code>mode: "signaux"</code> et <code>depuis: "2026-12-01"</code>.
+          Vous pouvez préciser <code>candidat</code>. À la dernière page, gardez{' '}
+          <code>resume.repere</code>. Au relevé suivant, envoyez ce{' '}
+          <code>repere</code> avec le même mode et la même candidature, sans
+          fixer la révision précédente. Vous recevez les nouveaux signaux et les
+          identifiants retirés. Une correction retire l’ancienne version et
+          ajoute la nouvelle. Le{' '}
+          <a href="/api/radar/signaux.json">journal JSON</a> donne les
+          identifiants des <a href="/api/radar/explorer.json">listes sources</a>
+          .
         </li>
       </ul>
       <p>

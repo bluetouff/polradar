@@ -1,0 +1,325 @@
+.rb,
+.rb-paths {
+  --rb-green: #165f57;
+  --rb-ink: #193843;
+  --rb-quiet: #475f67;
+  --rb-edge: #d6dfdc;
+  color: var(--rb-ink);
+  font-variant-numeric: tabular-nums;
+}
+.rb {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(17rem, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.7rem);
+  margin-block: 1.2rem 0.8rem;
+}
+.rb > section {
+  min-width: 0;
+  border-top: 2px solid var(--rb-ink);
+  padding-top: 0.78rem;
+}
+.rb :is(a, button):focus-visible,
+.rb-paths a:focus-visible,
+.rb-table-wrap:focus-visible {
+  outline: 2px solid #91411e;
+  outline-offset: 2px;
+}
+.rb-heading,
+.rb-days,
+.rb-key,
+.rb-key span,
+.rb-paths {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  align-items: center;
+}
+.rb-heading {
+  justify-content: space-between;
+}
+.rb h2 {
+  color: inherit;
+  margin: 0;
+  font: 580 clamp(1.3rem, 2.1vw, 1.55rem)/1.16 var(--serif);
+  letter-spacing: -0.026em;
+}
+.rb p {
+  font-size: 0.92rem;
+  margin: 0.5rem 0 0.75rem;
+  line-height: 1.42;
+  color: var(--rb-quiet);
+}
+.rb-heading a,
+.rb-more,
+.rb-paths a {
+  font-size: 0.91rem;
+  font-weight: 580;
+  text-underline-offset: 0.18em;
+  color: var(--rb-green);
+}
+.rb-more {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.24rem 0;
+}
+.rb-table-wrap {
+  max-width: 100%;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 0.1rem;
+}
+.rb-table {
+  width: 100%;
+  border-spacing: 3px;
+  border-collapse: separate;
+  table-layout: fixed;
+  margin: 0;
+  font-size: 0.92rem;
+}
+.rb-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.rb-table :is(td, th) {
+  border: 0;
+  padding: 0;
+  vertical-align: middle;
+  line-height: 1.18;
+}
+.rb-table thead th {
+  padding: 0 0 0.32rem;
+  color: var(--rb-quiet);
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.rb-table thead th:first-child {
+  text-align: left;
+}
+.rb-table th:first-child {
+  width: 32%;
+  text-align: left;
+}
+.rb-table time {
+  display: block;
+  color: var(--rb-ink);
+  font-weight: 620;
+  font-size: 0.88rem;
+  margin-top: 0.17rem;
+}
+.rb-table tbody th a {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  color: var(--rb-ink);
+  text-decoration: none;
+  font-size: 0.93rem;
+  font-weight: 550;
+  min-height: 2.55rem;
+}
+.rb-table tbody th a:hover {
+  text-decoration: underline;
+}
+.rb-table .portrait.portrait-compact {
+  width: 1.85rem;
+  height: 1.85rem;
+  flex: 0 0 1.85rem;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0;
+}
+.rb-table .portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.rb-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.55rem;
+  border-radius: 0.16rem;
+  font-weight: 620;
+  text-decoration: none;
+}
+.rb-cell:is(:hover, :focus-visible) {
+  box-shadow: inset 0 0 0 2px var(--rb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.18rem;
+}
+.rb .rb-all {
+  background: #1b6c61;
+  color: #fff;
+}
+.rb .rb-mixed {
+  background: #f3d09f;
+  color: #643514;
+}
+.rb .rb-none {
+  background: #e2ebef;
+  color: #304e59;
+}
+.rb .rb-unknown {
+  color: #593c71;
+  background: repeating-linear-gradient(130deg, #f3eef5 0 4px, #e6daed 4px 6px);
+}
+.rb .rb-absent {
+  color: var(--rb-quiet);
+  background: #fafbf9;
+  box-shadow: inset 0 0 0 1px var(--rb-edge);
+}
+.rb-key {
+  margin-top: 0.7rem;
+  gap: 0.3rem 0.85rem;
+  font-size: 0.8rem;
+  color: var(--rb-quiet);
+}
+.rb-key span {
+  gap: 0.35rem;
+}
+.rb-key i {
+  width: 0.74rem;
+  aspect-ratio: 1;
+  border-radius: 0.15rem;
+}
+.rb-days {
+  gap: 0.3rem;
+  margin: 0.38rem 0 0;
+}
+.rb-days a {
+  font-size: 0.9rem;
+  font-weight: 560;
+  text-decoration: none;
+  color: var(--rb-quiet);
+  padding: 0.5rem 0.86rem 0.35rem;
+  border-bottom: 3px solid transparent;
+}
+.rb-days a:is([aria-current], :hover) {
+  color: var(--rb-green);
+  border-color: currentColor;
+}
+.rb-log ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.rb-log li {
+  border-top: 1px solid var(--rb-edge);
+  padding: 0;
+  margin: 0;
+}
+.rb-log li a {
+  display: grid;
+  color: inherit;
+  text-decoration: none;
+  gap: 0.25rem;
+  padding: 0.85rem 0;
+}
+.rb-log li a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.rb-log li span,
+.rb-log li small {
+  font-size: 0.86rem;
+  color: var(--rb-quiet);
+  line-height: 1.35;
+}
+.rb-log li span {
+  color: var(--rb-green);
+  font-weight: 580;
+}
+.rb-log li strong {
+  font: 565 1.18rem/1.26 var(--serif);
+}
+.rb-paths {
+  border-block-start: 1px solid var(--rb-edge);
+  gap: 0 1.5rem;
+}
+.rb-paths a {
+  padding: 0.68rem 0;
+}
+@media (max-width: 70rem) {
+  .rb-table thead th:nth-child(n + 6),
+  .rb-table td:nth-child(n + 6) {
+    display: none;
+  }
+  .rb-table th:first-child {
+    width: 34%;
+  }
+}
+@media (max-width: 56rem) {
+  .rb {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: 0.75rem;
+  }
+  .rb-log li a {
+    padding: 0.66rem 0;
+  }
+  .rb-table tbody tr:nth-child(n + 6) {
+    display: none;
+  }
+  .rb-table th:first-child {
+    width: 35%;
+  }
+}
+@media (max-width: 37rem) {
+  .rb-table tbody tr:nth-child(n + 5) {
+    display: none;
+  }
+  .rb-more {
+    margin-top: 0.45rem;
+  }
+  .rb-log li a {
+    padding: 0.52rem 0;
+  }
+  .rb-table thead th:nth-child(n + 5),
+  .rb-table td:nth-child(n + 5) {
+    display: none;
+  }
+  .rb-table th:first-child {
+    width: 40%;
+  }
+  .rb-table tbody th a {
+    font-size: 0.85rem;
+    gap: 0.32rem;
+  }
+  .rb-table .portrait.portrait-compact {
+    width: 1.55rem;
+    height: 1.55rem;
+    flex-basis: 1.55rem;
+  }
+  .rb-table thead th {
+    font-size: 0.74rem;
+  }
+  .rb-key {
+    gap: 0.3rem 0.52rem;
+    font-size: 0.77rem;
+  }
+  .rb p {
+    font-size: 0.87rem;
+  }
+  .rb-paths {
+    gap: 0.1rem 1rem;
+  }
+  .rb-paths a {
+    font-size: 0.87rem;
+  }
+}
+@media (max-width: 23rem) {
+  .rb-table .portrait {
+    display: none;
+  }
+  .rb-table th:first-child {
+    width: 33%;
+  }
+  .rb-table thead th {
+    font-size: 0.69rem;
+    letter-spacing: -0.02em;
+  }
+}

@@ -81,7 +81,13 @@ const t = (fr: string, english: string) => (en ? english : fr);
     margin-top: 0.35rem;
     width: 100%;
   }
-  .radar-search form:not([hidden]) {
+  @media (scripting: enabled) {
+    .radar-search form[hidden] {
+      display: flex !important;
+      visibility: hidden;
+    }
+  }
+  .radar-search form {
     display: flex;
     flex: 1 1 19rem;
     align-items: center;

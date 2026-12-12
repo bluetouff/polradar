@@ -32,7 +32,9 @@ export function rankedResults(results, round) {
       : null;
     const gap =
       second == null || e.value == null ? null : points(second, e.value);
-    let topTwo = null;
+    // Even when a missing value prevents an exact rank, two strictly
+    // higher published scores suffice to rule out either of the first seats.
+    let topTwo = e.value != null && exact[1]?.value > e.value ? false : null;
     if (gap !== null) {
       if (gap < 0) topTwo = false;
       else if (gap > 0 || exact[2]?.value !== second) topTwo = true;
