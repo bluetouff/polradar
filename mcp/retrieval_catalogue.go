@@ -187,6 +187,22 @@ func (c *snapshot) discoverFilteredDocuments(ctx context.Context, question, key 
 			return result, err
 		}
 	}
+	// The law is indexed by birth intervals. Return the cited row even when
+	// the year is inside an interval and never appears in its label.
+	if !exact && filters == nil && len(people) == 0 && shortRetirementQuery(question, topic) {
+		row, handled, err := c.answerEconomicScenario(answerArgs{Question: question}, topic)
+		if err != nil {
+			return result, err
+		}
+		if handled {
+			row.Intent = result.Intent
+			if offset > 0 {
+				row.Results = []answerItem{}
+				row.describe("sans-resultat", "aucune_correspondance", "Aucune autre génération pour cette recherche.")
+			}
+			return row, nil
+		}
+	}
 	if exact {
 		people = nil
 	}

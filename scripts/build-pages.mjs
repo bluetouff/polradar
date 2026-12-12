@@ -85,6 +85,7 @@ function sharedSignature() {
     'public',
     'scripts',
     'mcp/lexique-recherche.json',
+    'mcp/retirement-query.json',
     'package.json',
     'package-lock.json',
     'astro.config.mjs',

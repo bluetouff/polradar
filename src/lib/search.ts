@@ -11,6 +11,8 @@ import { candidateById, formatDate, themeById } from './data';
 import { campaignBriefs } from './briefs';
 import { questions } from './questions';
 import { measureSearchText, pollReferenceDate } from './features.mjs';
+import retirement from '../data/retirement-comparison.json';
+import { formatAge, retirementUrl } from './retirement-comparison.mjs';
 import { everydayTools } from './everyday-tools.mjs';
 import { englishSimulatorTools } from './english-simulators.mjs';
 import { specialStudies } from './poll-catalogue-data';
@@ -30,6 +32,8 @@ export interface SearchEntry {
   url: string;
   candidate: string;
   withdrawnOn?: string;
+  birthFrom?: string;
+  birthUntil?: string;
   candidates?: string[];
   author?: string;
   theme: string;
@@ -136,12 +140,6 @@ const readerEntries = [
   ],
   [
     'droit',
-    '/comparer/retraites/',
-    'Retraites et droit en vigueur',
-    'Âge légal de départ selon la génération, seuil de 64 ans pour les générations concernées, durée de cotisation, annuités, ouverture des droits et annulation de la décote à l’âge du taux plein.',
-  ],
-  [
-    'droit',
     '/numerique/ce-qui-changerait/',
     'Chiffrement et données personnelles',
     'Droit en vigueur, secret des communications, messageries chiffrées, RGPD et conservation des données.',
@@ -159,6 +157,66 @@ const readerEntries = [
     'Cloud, données et commande publique, hébergement et dépendances numériques.',
   ],
 ] as const;
+function readerEntryId(url: string) {
+  return 'outil' + url.replace(/[^a-z0-9]+/gi, '-').replace(/-$/, '');
+}
+
+// Give every complete year in an interval its own place in the heading.
+function birthYears(from: string, until: string) {
+  const month = new Intl.DateTimeFormat('fr-FR', {
+    month: 'long',
+    timeZone: 'UTC',
+  });
+  const first = new Date(from + '-01');
+  const end = new Date(until + '-01');
+  end.setUTCDate(0);
+  const years = [];
+  for (
+    let year = first.getUTCFullYear();
+    year <= end.getUTCFullYear();
+    year++
+  ) {
+    const start = year === first.getUTCFullYear() ? first.getUTCMonth() : 0;
+    const stop = year === end.getUTCFullYear() ? end.getUTCMonth() : 11;
+    const name = (m: number) => month.format(new Date(Date.UTC(year, m)));
+    if (start === 0 && stop === 11) years.push(`en ${year}`);
+    else if (start === stop) years.push(`en ${name(start)} ${year}`);
+    else {
+      const prefix = /^[ao]/.test(name(start)) ? 'd’' : 'de ';
+      years.push(`${prefix}${name(start)} à ${name(stop)} ${year}`);
+    }
+  }
+  return new Intl.ListFormat('fr-FR', { type: 'disjunction' }).format(years);
+}
+
+// The last cohort already has the overview URL. Keep its catalogue ID.
+function retirementEntries(): SearchEntry[] {
+  const starts = formatDate(retirement.effectiveFrom).replace(/^1 /, '1er ');
+  return retirement.cohorts.map((cohort, index) => {
+    const url = retirementUrl(cohort.id);
+    const birthUntil = retirement.cohorts[index + 1]?.birthFrom;
+    const summary = `${birthUntil ? '' : 'Naissance en ' + cohort.label + '. '}Régime général, pensions prenant effet à partir du ${starts}. Âge légal de ${formatAge(cohort.ageMonths)}, ${cohort.quarters} trimestres pour le taux plein avant ${formatAge(retirement.automaticAgeMonths)}. Hors départs anticipés et régimes particuliers.`;
+    return {
+      id: readerEntryId(url),
+      type: 'droit',
+      title: birthUntil
+        ? `Retraite des personnes nées ${birthYears(cohort.birthFrom, birthUntil)}`
+        : 'Retraites et droit en vigueur',
+      url,
+      text: birthUntil
+        ? summary
+        : 'Âge légal de départ selon la génération, seuil de 64 ans pour les générations concernées, durée de cotisation, annuités, ouverture des droits et annulation de la décote à l’âge du taux plein.',
+      ...(birthUntil ? {} : { summary }),
+      birthFrom: cohort.birthFrom,
+      birthUntil,
+      theme: 'retraites',
+      candidate: '',
+      scope: '',
+      year: '',
+      date: '',
+    };
+  });
+}
 const publicationYear = (s: (typeof sources)[number]) =>
   s.published?.slice(0, 4) ?? s.publishedYear ?? '';
 let builtIndex: Promise<SearchEntry[]> | undefined;
@@ -516,8 +574,9 @@ async function buildSearchIndex(): Promise<SearchEntry[]> {
       scope: '',
       date: '',
     })),
+    ...retirementEntries(),
     ...readerEntries.map(([type, url, title, text]) => {
-      const id = 'outil' + url.replace(/[^a-z0-9]+/gi, '-').replace(/-$/, '');
+      const id = readerEntryId(url);
       return {
         id,
         type,

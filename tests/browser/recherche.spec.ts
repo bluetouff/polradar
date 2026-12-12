@@ -236,3 +236,54 @@ test('le catalogue HTML reste accessible sans JavaScript', async ({
     await context.close();
   }
 });
+
+test('une année de naissance mène à la bonne grille de retraite sans envoyer la requête', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  const requests: string[] = [];
+  page.on('request', (r) => requests.push(r.url()));
+  await page.goto('/recherche/');
+  const search = page.locator('#search-query');
+  const results = page.locator('#search-results article');
+  const first = '/comparer/retraites/1963-mars-1965/';
+  const second = '/comparer/retraites/1965-avril/';
+  for (const query of [
+    'retraites 1964',
+    'âge légal 1964',
+    'née en 1964 retraite',
+    'trimestres 1964',
+  ]) {
+    await search.fill(query);
+    await expect(results).toHaveCount(1);
+    await expect(results.locator('a')).toHaveAttribute('href', first);
+    await expect(results).toContainText('1964');
+    await expect(results).toContainText('62 ans et 9 mois');
+    await expect(results).toContainText('170 trimestres');
+    await expect(results).toContainText('1er septembre 2026');
+  }
+  await search.fill('retraite 1965');
+  await expect(results).toHaveCount(2);
+  await expect(results.last().locator('a')).toHaveAttribute('href', second);
+  await search.fill('retraite avril 1965');
+  await expect(results).toHaveCount(1);
+  await expect(results).toContainText('171 trimestres');
+  await search.fill('retraite mars 1965');
+  await expect(results.locator('a')).toHaveAttribute('href', first);
+  await expect(search).toBeFocused();
+  expect(
+    requests.some(
+      (url) =>
+        url.includes('1964') ||
+        url.includes('1965') ||
+        url.includes('/api/v1/reponse'),
+    ),
+  ).toBe(false);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+  await results.locator('a').press('Enter');
+  await expect(page).toHaveURL(first);
+});

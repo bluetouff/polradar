@@ -1,4 +1,5 @@
 import { attributionLabel, collectiveLabel } from './attribution.mjs';
+import retirementTerms from '../../mcp/retirement-query.json' with { type: 'json' };
 import lexicon from '../../mcp/lexique-recherche.json' with { type: 'json' };
 /** Shared, dependency-free rules for charts, history and local search. */
 export function normalize(value) {
@@ -299,8 +300,41 @@ function candidateSpelling(rows, tokens) {
   return candidates.length === 1 ? candidates : [];
 }
 
-export function matchesSearchFilters(entry, filters) {
+const retirementWords = new Set(retirementTerms.words.split(' '));
+const birthMonths = retirementTerms.months.split(' ');
+
+// Only a short, unqualified French cohort query can select a birth range.
+// A pension effective date, a programme or a special scheme stays a text search.
+function retirementBirth(input) {
+  if (!/\b19[6-9]\d\b/.test(input) || /[€%$]/.test(input)) return;
+  const words = input.match(/[\p{L}\p{N}]+/gu) ?? [];
+  const text = ' ' + words.join(' ') + ' ';
+  if (
+    !retirementTerms.topics.some((topic) => text.includes(' ' + topic + ' ')) ||
+    / (?:retraites?|depart|partir|pension) en /.test(text)
+  )
+    return;
+  let year = '',
+    month = '';
+  for (const word of words) {
+    if (retirementWords.has(word)) continue;
+    if (!year && /^19[6-9]\d$/.test(word)) year = word;
+    else if (!month && birthMonths.includes(word))
+      month = String(birthMonths.indexOf(word) + 1).padStart(2, '0');
+    else return;
+  }
+  if (year)
+    return {
+      start: year + '-' + (month || '01'),
+      end: year + '-' + (month || '12'),
+    };
+}
+
+export function matchesSearchFilters(entry, filters, byBirth = false) {
   return (
+    (!entry.birthUntil ||
+      byBirth ||
+      normalize(entry.title) === normalize(filters.q)) &&
     (!filters.candidate ||
       entry.candidate === filters.candidate ||
       entry.candidates?.includes(filters.candidate)) &&
@@ -346,7 +380,13 @@ export function parseSearchQuery(value) {
       ),
     ),
   ];
-  return { input, query, tokens, literal: literal || !tokens.length };
+  return {
+    input,
+    query,
+    tokens,
+    literal: literal || !tokens.length,
+    birth: literal ? undefined : retirementBirth(input),
+  };
 }
 
 export function scoreSearchRow(
@@ -373,11 +413,27 @@ export function scoreSearchRow(
 }
 
 /** @template T @param {T[]} entries @returns {T[]} */
+export function matchingCohorts(entries, filters, birth) {
+  return entries.filter(
+    (entry) =>
+      entry.birthFrom &&
+      entry.birthFrom <= birth.end &&
+      (!entry.birthUntil || birth.start < entry.birthUntil) &&
+      matchesSearchFilters(entry, filters, true),
+  );
+}
+
+/** @template T @param {T[]} entries @returns {T[]} */
 export function filterEntries(entries, filters) {
+  const { input, query, tokens, literal, birth } = parseSearchQuery(filters.q);
+  if (birth) {
+    // The measures catalogue also uses this function but has no legal cohorts.
+    const cohorts = matchingCohorts(entries, filters, birth);
+    if (cohorts.length) return cohorts;
+  }
   const selection = entries.filter((entry) =>
     matchesSearchFilters(entry, filters),
   );
-  const { input, query, tokens, literal } = parseSearchQuery(filters.q);
   if (!input) return selection;
   if (literal)
     return selection.filter((row) =>

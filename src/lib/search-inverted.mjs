@@ -4,6 +4,7 @@ import {
   filterEntries,
   indexedSearchEntry,
   matchesSearchFilters,
+  matchingCohorts,
   normalize,
   oneTypo,
   parseSearchQuery,
@@ -280,6 +281,7 @@ export function readCompactSearch({ version: format, rows, words, deltas }) {
   ) {
     throw Error('Format d’index inconnu');
   }
+  const cohorts = rows.filter((entry) => entry.birthFrom);
   const headings = rows.map((row) => normalize(row.title));
   const exact = new Map(words.map((word, i) => [word, i]));
   const typoWords = words
@@ -303,8 +305,14 @@ export function readCompactSearch({ version: format, rows, words, deltas }) {
     return from;
   }
   return function select(filters) {
-    const { input, query, tokens, literal } = parseSearchQuery(filters.q);
+    const { input, query, tokens, literal, birth } = parseSearchQuery(
+      filters.q,
+    );
     if (!input || literal) return filterEntries(rows, filters);
+    if (birth) {
+      const matching = matchingCohorts(cohorts, filters, birth);
+      if (matching.length) return matching;
+    }
     const matched = new Uint16Array(rows.length);
     const title = new Uint16Array(rows.length);
     const whole = new Uint16Array(rows.length);
