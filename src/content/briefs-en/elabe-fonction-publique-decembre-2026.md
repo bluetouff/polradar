@@ -9,4 +9,4 @@ Asked about the total number of civil servants in France over the next five year
 
 On pay, **61%** would increase the portion tied to merit, commitment or results. **37%** would keep pay based on the civil service pay index, supplemented by bonuses. **2%** gave no answer. [Pay, page 9](https://elabe.fr/fichier-pdf/13440-les-francais-et-la-fonction-publique.pdf#page=9)
 
-[Browse tax and budget proposals](/themes/fiscalite/) · [See the positions on running local public services](/en/questions/institutions-services-mode-gestion/) · [View the Elabe survey record](/sondages/enquetes/#elabe-fonction-publique-decembre-2026)
+[Browse tax and budget proposals](/en/topics/budget/) · [See the positions on running local public services](/en/questions/institutions-services-mode-gestion/) · [View the Elabe survey record](/en/polls/other-studies/#elabe-fonction-publique-decembre-2026)

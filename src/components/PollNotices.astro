@@ -188,7 +188,11 @@ const current = catalogue.rows.filter(
             <details class="reader-options">
               <summary>
                 {r.scenarios.length}{' '}
-                {en ? 'published scenarios' : 'scénarios publiés'}
+                {en
+                  ? r.scenarios.length === 1
+                    ? 'published scenario'
+                    : 'published scenarios'
+                  : 'scénarios publiés'}
               </summary>
               <ul>
                 {r.scenarios.map((s: { id: string; page: number }) => (

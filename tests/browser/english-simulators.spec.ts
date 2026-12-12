@@ -47,6 +47,17 @@ test('the English directory and export link every calculator to its paired examp
         page.getByRole('heading', { level: 1, name: title }),
       ).toBeVisible();
       const slug = url.split('/')[3];
+      if (slug === 'inheritance-tax') {
+        await expect(page.locator('[data-proposal-count]')).toHaveText(
+          /^\s*\d+\s+proposals\s*$/,
+        );
+        await expect(
+          page.getByText(
+            'The exemption would not apply if one person works under the other’s authority.',
+            { exact: false },
+          ),
+        ).toHaveAttribute('lang', 'en');
+      }
       if (sampleAmounts[slug]) {
         await expect(
           page.locator('[data-simulator-amount]').first(),

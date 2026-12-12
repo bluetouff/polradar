@@ -50,12 +50,13 @@ const notes = new Map([
   ],
   [
     'villepin-exonerer-jusqua-100-000-euros-transmis-hors-de-la-famille',
-    'Transfers to someone outside the family would be exempt up to €100,000 per person. The proposal excludes transfers in relationships of professional subordination.',
+    'Transfers to someone outside the family would be exempt up to €100,000 per person. The exemption would not apply if one person works under the other’s authority.',
   ],
 ]);
 const positions = coverage.positions.map((position) => ({
   ...position,
   detail: notes.get(position.measure),
+  detailLanguage: 'en' as const,
 }));
 const rows = [
   {

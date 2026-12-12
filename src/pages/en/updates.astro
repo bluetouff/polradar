@@ -96,11 +96,10 @@ const status = (row: (typeof latest)[number]['row']) =>
     <div>
       <h1>Data collection updates</h1>
       <p>
-        Corpus through{' '}
+        Data through{' '}
         <time datetime={meta.corpusUpdated}>
           {englishDate(meta.corpusUpdated)}
         </time>
-        .
       </p>
     </div>
     <a href="/api/qualite-documentaire.json">Collection status (JSON)</a>

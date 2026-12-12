@@ -356,7 +356,7 @@ export function renderEnglishAnswer(payload: unknown, question: string) {
     const scope = [
       total === undefined
         ? ''
-        : `${hits.length} displayed · ${total} in the covered results`,
+        : `Showing ${hits.length} of ${total} ${total === 1 ? 'result' : 'results'} in the records searched`,
       checked && 'Corpus checked ' + checked,
     ];
     top.append(el('p', scope.filter(Boolean).join(' · '), 'en-note'));

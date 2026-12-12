@@ -10,4 +10,4 @@ milestones:
 
 The 24 November publication specifies that a quarter of pension contributions could be credited after three months of half-time work. It also proposes a cap on quarters credited during unemployment and additional options for older workers. These are the terms set out in the campaign’s proposal.
 
-[Campaign publication](https://www.marinelepen.com/actualites/marine-le-pen-presente-sa-reforme-pour-reparer-le-systeme-de-retraites) · [Compare the proposal with existing pension rights](/dossiers/retraites-premier-emploi-et-chomage/) · [Pension proposals in English](/en/issues/pensions/)
+[Campaign publication](https://www.marinelepen.com/actualites/marine-le-pen-presente-sa-reforme-pour-reparer-le-systeme-de-retraites) · [Compare the proposal with existing pension rights](/en/explainers/retraites-premier-emploi-et-chomage/) · [Pension proposals in English](/en/issues/pensions/)

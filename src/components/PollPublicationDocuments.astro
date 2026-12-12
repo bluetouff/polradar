@@ -1,20 +1,26 @@
 ---
 import { formatDate, type DocumentedPoll } from '../lib/data';
+import { englishDate } from '../lib/english';
+import { englishPollCopy } from '../lib/english-poll-labels';
 interface Props {
+  language?: 'en' | 'fr';
   documents: DocumentedPoll['publicationDocuments'];
 }
-const { documents } = Astro.props;
+const { documents, language = 'fr' } = Astro.props;
+const english = language === 'en';
+const date = english ? englishDate : formatDate;
 ---
 
 <ul class="poll-document-links" role="list">
   {documents.map((doc) => (
     <li>
       <a href={doc.url} rel="noreferrer">
-        {doc.label} · {doc.publisher}
+        {english ? englishPollCopy(doc.label, 'publications').text : doc.label}{' '}
+        · {doc.publisher}
       </a>
       <span>
-        {doc.date && <time datetime={doc.date}>{formatDate(doc.date)}</time>}
-        {doc.localTime && ' à ' + doc.localTime}
+        {doc.date && <time datetime={doc.date}>{date(doc.date)}</time>}
+        {doc.localTime && (english ? ' at ' : ' à ') + doc.localTime}
         {doc.page && (doc.date ? ' · ' : '') + 'p. ' + doc.page}
       </span>
     </li>

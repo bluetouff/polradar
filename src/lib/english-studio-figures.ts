@@ -25,7 +25,8 @@ import { englishEvolution, englishRetirement } from './documentary-english';
 import { englishRadarPriorities } from './english-radar-context';
 import { asOf, evidenceFor, methodVersion, pairs } from './radar/data';
 import { pollValue } from './english-polls';
-import { englishPollScenario } from './english-poll-labels';
+import { pollCommissioner } from './poll-commissioner';
+import { englishPollChoice, englishPollScenario } from './english-poll-labels';
 import { documentedPolls } from './data';
 import { salaryGraphic } from './csg-paie.mjs';
 import { retirementCard } from './retirement-embed.mjs';
@@ -433,7 +434,7 @@ function radarFigure(item: Item, id: string): Copy | undefined {
       exact: 'Exact',
       'non-publie': 'Not reported',
     })[String(value)] ?? value;
-  const note = `${a.institute} for ${a.commissioner}. Fieldwork ended ${englishDate(a.end)}. Respondent base: A ${numberOf(a.usefulSample)}, B ${numberOf(b.usefulSample)}. Differences are B minus A in percentage points.`;
+  const note = `${a.institute} for ${pollCommissioner(a.commissioner, 'en')}. Fieldwork ended ${englishDate(a.end)}. Respondent base: A ${numberOf(a.usefulSample)}, B ${numberOf(b.usefulSample)}. Differences are B minus A in percentage points.`;
   return {
     label: `${pair.institute} · ${englishDate(a.published!)} · Scenarios ${pair.aNumber} and ${pair.bNumber}`,
     graphic: studioCard({
@@ -447,7 +448,7 @@ function radarFigure(item: Item, id: string): Copy | undefined {
         max: data.scale,
       },
       lines: data.rows.map((row) => ({
-        name: row.name,
+        name: englishPollChoice(row.name),
         pair: row,
         reading:
           'A ' +
@@ -499,7 +500,11 @@ function radarFigure(item: Item, id: string): Copy | undefined {
     ],
     rows: item.rows.map((row) =>
       row.map((value, column) =>
-        column === 7 || column === 8 ? status(value) : value,
+        column === 3 && typeof value === 'string'
+          ? englishPollChoice(value)
+          : column === 7 || column === 8
+            ? status(value)
+            : value,
       ),
     ),
   };
@@ -632,6 +637,9 @@ function changesFigure(item: Item): Copy {
       page: report.url,
     }),
     columns: [
+      'Revision',
+      'Method version',
+      'Reviewed',
       'Window start (inclusive)',
       'Window end (exclusive)',
       'Selected (N)',
@@ -658,7 +666,7 @@ function changesFigure(item: Item): Copy {
             ? 'euros per month'
             : (delta?.unit ?? null);
       return [
-        ...row.slice(0, 6),
+        ...row.slice(0, 9),
         author,
         kindLabel,
         inWindow === 'date-indeterminee'
@@ -668,7 +676,7 @@ function changesFigure(item: Item): Copy {
         after.text,
         delta?.value ?? null,
         unit,
-        ...row.slice(13),
+        ...row.slice(16),
       ];
     }),
   };

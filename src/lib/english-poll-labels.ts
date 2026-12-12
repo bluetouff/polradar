@@ -4,14 +4,23 @@ import type { Poll } from './data';
 
 const families: Record<string, Record<string, string>> = texts;
 const scenarioTitles: Record<string, string> = scenarios;
-export function englishPollCopy(
-  value: string,
-  group: 'methods' | 'questions' | 'populations',
-) {
+export function englishPollCopy(value: string, group: keyof typeof texts) {
   const dictionary = families[group];
   return Object.hasOwn(dictionary, value)
     ? { text: dictionary[value], language: 'en' }
     : { text: value, language: 'fr' };
+}
+
+export function englishPollChoice(name: string) {
+  return name === 'Marine Le Pen ou Jordan Bardella'
+    ? 'Marine Le Pen or Jordan Bardella'
+    : name;
+}
+
+export function englishPollMargin(min: number, max: number) {
+  if (min === max)
+    return min + (min === 1 ? ' percentage point' : ' percentage points');
+  return `${min} to ${max} percentage points`;
 }
 
 export function englishPollScenarioTitle(original: string) {
@@ -24,7 +33,7 @@ export function englishPollScenario(poll: Poll) {
   const reviewed = englishPollScenarioTitle(poll.scenario);
   if (reviewed) return reviewed;
   const names = poll.results
-    .map(({ name }) => name)
+    .map(({ name }) => englishPollChoice(name))
     .sort((a, b) => a.localeCompare(b, 'en'));
   const list =
     names.length > 4

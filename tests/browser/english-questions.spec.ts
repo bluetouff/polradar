@@ -82,10 +82,7 @@ test.describe('English issue dossiers', () => {
       },
     });
     await expect(page.locator('[data-en-question-coverage]')).toHaveText(
-      q.coverage.documented +
-        ' of ' +
-        q.coverage.tracked +
-        ' tracked profiles have a sourced answer.',
+      `We found a direct answer for ${q.coverage.documented} of the ${q.coverage.tracked} candidates we track.`,
     );
     await expect(
       page.locator('link[rel="alternate"][hreflang="fr"]'),

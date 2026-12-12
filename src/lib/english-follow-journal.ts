@@ -82,7 +82,7 @@ const scopeTexts: Record<string, string> = {
   'Chaque personne ; montant cité pour une personne seule':
     'Everyone. The quoted amount applies to a single person.',
   'Train de vie de l’État ; période non précisée dans cette reprise':
-    'Government running costs. The account gives no time frame.',
+    'Government running costs. The report does not specify the period covered.',
   'Dépense publique ; montant annuel en rythme de croisière':
     'Public spending. Annual amount once fully in effect.',
   'Âge légal général ; départs anticipés maintenus':
@@ -198,7 +198,27 @@ type AgendaState = (typeof agenda.events)[number] & { town?: string };
 type EvolutionTrack = (typeof proposalTracks)[number];
 type EvolutionState = EvolutionTrack['states'][number];
 
+const changeLabels = new Map([
+  ['Mesure ajoutée', 'Proposal added'],
+  ['Fiche précisée', 'Details added to the record'],
+  ['Fiche corrigée', 'Record corrected'],
+  ['Proposition modifiée', 'Proposal revised'],
+  ['Rendez-vous ajouté', 'Event added'],
+  ['Rendez-vous modifié', 'Event updated'],
+  ['Rendez-vous retiré du corpus', 'Event removed from the register'],
+  ['Vote documenté', 'Vote recorded'],
+  ['Vote corrigé', 'Vote record corrected'],
+  ['Vote retiré du corpus', 'Vote removed from the register'],
+  ['Comparaison documentée', 'Comparison added'],
+]);
+
 export function englishFollowChange(row: Change): Change {
+  const label = changeLabels.get(row.label);
+  if (!label) throw new Error('Untranslated change label for ' + row.id);
+  return { ...translatedChange(row), label };
+}
+
+function translatedChange(row: Change): Change {
   if (row.kind === 'mesure') return policyChange(row);
   const evidence = followEvidence.get(row);
   if (!evidence) throw new Error('Missing documentary metadata ' + row.id);

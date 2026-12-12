@@ -10,4 +10,4 @@ milestones:
 
 The Nous sommes la France movement announced the visit on 23 November. In Château-Chinon, it also plans a discussion at the town hall on public services, industry and agriculture.
 
-In Decize, Natacha Polony is due to meet Mayor Justine Guyot, visit the health centre construction site and travel to the railway station to discuss train services and access to ticket offices. [Times and venues in the calendar](/agenda/).
+In Decize, Natacha Polony is due to meet Mayor Justine Guyot, visit the health centre construction site and travel to the railway station to discuss train services and access to ticket offices. [Times and venues in the calendar](/en/campaign-agenda/).

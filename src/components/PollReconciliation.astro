@@ -272,7 +272,7 @@ const checkedCases = [
                 <dd>
                   {pollCommissioner(row.match.commissioner, language)} ·{' '}
                   {count.format(row.match.sampleSize)}{' '}
-                  {t(t('interrogés', 'respondents'), 'respondents')}
+                  {t('interrogés', 'respondents')}
                 </dd>
                 <dd>
                   {count.format(row.match.registeredSample)}{' '}
@@ -280,7 +280,9 @@ const checkedCases = [
                 </dd>
                 <dd>
                   Notice {row.localNotices.join(', ')} · {row.localScenarios}{' '}
-                  {t(t('scénarios', 'scenarios'), 'scenarios')}
+                  {row.localScenarios === 1
+                    ? t('scénario', 'scenario')
+                    : t('scénarios', 'scenarios')}
                 </dd>
                 <dd>
                   <a href={record(row.match.id)}>

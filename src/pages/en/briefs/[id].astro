@@ -68,11 +68,10 @@ const Content = brief.body ? (await render(brief.body)).Content : undefined;
         {Content && <Content />}
         {brief.documentDate && (
           <p>
-            The original document is dated{' '}
+            Original document dated{' '}
             <time datetime={brief.documentDate}>
               {englishDate(brief.documentDate)}
             </time>
-            .
           </p>
         )}
         {brief.eventDate && (
@@ -81,14 +80,13 @@ const Content = brief.body ? (await render(brief.body)).Content : undefined;
             <time datetime={brief.eventDate}>
               {englishDate(brief.eventDate)}
             </time>
-            .
           </p>
         )}
       </div>
     )}
     {Content && (
       <p class="en-note">
-        <a rel="license" href="/licences/#editions">
+        <a rel="license" href="/en/licences/#editions">
           Polradar · CC BY 4.0
         </a>
       </p>

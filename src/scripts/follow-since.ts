@@ -69,15 +69,7 @@ function changeCard(row: Change, names: Map<string, string>) {
   const meta = el('div', undefined, 'change-meta'),
     time = el('time', detailDate(row, english ? 'en' : 'fr'), 'since-time');
   time.dateTime = row.at || row.day;
-  const kind = english
-    ? {
-        mesure: 'Policy record',
-        agenda: 'Campaign event',
-        vote: 'Vote',
-        evolution: 'Programme change',
-      }[row.kind]
-    : row.label;
-  meta.append(el('span', kind, 'since-kind'), time);
+  meta.append(el('span', row.label, 'since-kind'), time);
   const person = names.get(row.candidate) ?? row.candidate;
   const author = row.author
     ? row.author + t(' · dossier ', ' · in the dossier for ') + person

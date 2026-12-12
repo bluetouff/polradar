@@ -1,5 +1,6 @@
 import type { DocumentedPoll } from './data';
-import { englishPollCopy } from './english-poll-labels';
+import { pollCommissioner } from './poll-commissioner';
+import { englishPollCopy, englishPollMargin } from './english-poll-labels';
 
 type Fact = {
   label: string;
@@ -24,13 +25,15 @@ export function pollMethodFacts(
   return [
     {
       label: t('Institut / commanditaire', 'Pollster / commissioner'),
-      value: `${poll.institute} / ${poll.commissioner}`,
+      value: `${poll.institute} / ${pollCommissioner(poll.commissioner, language)}`,
     },
     {
       label: t('Terrain', 'Fieldwork'),
       value: t(
         `Du ${date(poll.fieldworkStart)} au ${date(poll.fieldworkEnd)}`,
-        `${date(poll.fieldworkStart)} to ${date(poll.fieldworkEnd)}`,
+        poll.fieldworkStart === poll.fieldworkEnd
+          ? date(poll.fieldworkEnd)
+          : `${date(poll.fieldworkStart)} to ${date(poll.fieldworkEnd)}`,
       ),
     },
     {
@@ -84,7 +87,7 @@ export function pollUncertainty(
     const { min, max } = poll.margin;
     const range =
       min != null && max != null
-        ? `Reported margin of error: ${min} to ${max} percentage points. `
+        ? `Reported margin of error: ${englishPollMargin(min, max)}. `
         : '';
     return (
       range +

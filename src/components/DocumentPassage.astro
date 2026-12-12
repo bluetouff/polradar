@@ -21,8 +21,14 @@ const copy = language === 'en' ? englishDocumentPassage(source, passage) : null;
       >
         {copy.record.title}
       </a>
-      {' · '}
-      <span lang={copy.locatorLang}>{copy.locator}</span>
+      {copy.locatorLang === 'en' ? (
+        <span lang="en"> · {copy.locator}</span>
+      ) : (
+        <details>
+          <summary>Source reference (French)</summary>
+          <span lang="fr">{copy.locator}</span>
+        </details>
+      )}
     </>
   ) : (
     <a href={'/mesures/' + passage.measureId + '/'}>{passage.locator}</a>

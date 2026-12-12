@@ -1,3 +1,4 @@
+import { englishPollChoice } from './english-poll-labels';
 import { documentedPolls } from './data';
 import { englishDate } from './english';
 import pollText from '../data/english-poll-text.json';
@@ -122,7 +123,7 @@ export function englishPollComparison(
       { label: 'Scenario B', evidence: evidenceFor(pair.bId) },
     ],
     rows: orderedPairRows(pair.results).map((row) => ({
-      name: row.name,
+      name: englishPollChoice(row.name),
       delta: row.delta,
       values: [
         {
@@ -154,7 +155,7 @@ export function englishPollObservation(id: string): EnglishPoll {
     rows: [...poll.results]
       .sort((a, b) => (b.percentage ?? -1) - (a.percentage ?? -1))
       .map((row) => ({
-        name: row.name,
+        name: englishPollChoice(row.name),
         values: [
           { value: row.percentage, below: row.below ?? null, tested: true },
         ],

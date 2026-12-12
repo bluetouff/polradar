@@ -60,6 +60,8 @@ test('watchlist links open the same event in the English journal and agenda', as
   expect(row).toMatchObject({ titleLang: 'en', contextLang: 'en' });
   await page.goto('/en/watchlist/#changement=' + day + ':' + row.id);
   const card = page.locator('.change-card');
+  expect(row.label).toMatch(/^Event (added|updated)$/);
+  await expect(card.locator('.since-kind')).toHaveText(row.label);
   await expect(card.getByRole('heading', { name: row.title })).toHaveAttribute(
     'lang',
     'en',
@@ -551,15 +553,59 @@ test('English archives keep navigation and documentary passages in context', asy
     await expect(change).toBeVisible();
 
     await page.goto('/en/documents/');
-    const passages = page.locator('.doc-passages:has(details)').first();
+    const passages = page.locator('.doc-passages:has(> details)').first();
     await passages.locator(':scope > summary').click();
     const remaining = passages.locator(':scope > details');
-    await remaining.locator('summary').press('Enter');
+    await remaining.locator(':scope > summary').press('Enter');
     const record = remaining.locator('a[href^="/en/records/"]').first();
     await expect(record).toBeVisible();
     const target = await record.getAttribute('href');
     expect(await page.request.get(target!)).toBeOK();
+
+    await page.setViewportSize({ width: 320, height: 740 });
+    await page.goto('/en/documents/authors/cnews/');
+    const cited = page
+      .locator('.doc-passages')
+      .filter({ hasText: 'Give courts the means to punish unlawful speech' })
+      .first();
+    await cited.locator(':scope > summary').press('Enter');
+    const reference = cited
+      .locator('li details')
+      .filter({ hasText: '01:44 à 01:54' })
+      .first();
+    const label = reference.locator('summary');
+    await expect(label).toHaveText('Source reference (French)');
+    const original = reference.locator('[lang="fr"]');
+    await expect(original).toBeHidden();
+    await label.press('Enter');
+    await expect(label).toBeFocused();
+    await expect(original).toBeVisible();
+    await expect(original).toContainText('01:44 à 01:54');
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(320);
   } finally {
     await context.close();
   }
+});
+
+test('polling methodology and the CSV follow the selected scenario in English', async ({
+  page,
+}) => {
+  await page.goto('/en/polls/#enquete=opinionway-2026-12-10-10424-p15');
+  const base = page.locator('[data-poll-base]');
+  await expect(page.locator('#poll-scenario')).toBeEnabled();
+  await expect(base).toHaveAttribute('lang', 'en');
+  await expect(base).toContainText('9 or 10 out of 10');
+  const download = page.waitForEvent('download');
+  await page.locator('#poll-export').click();
+  const csv = await readFile(await (await download).path(), 'utf8');
+  expect(csv).toContain('"Original question","Respondent base"');
+  expect(csv).toContain('"' + (await base.innerText()).trim() + '"');
+  await page.goto('/en/polls/#enquete=harris-2026-11-09-duel-glucksmann');
+  await expect(base).toHaveAttribute('lang', 'en');
+  await expect(base).toContainText('certain to vote and named a candidate');
+  await expect(page.locator('[data-poll-uncertainty]')).toContainText(
+    'Reported margin of error: 3 percentage points.',
+  );
 });
