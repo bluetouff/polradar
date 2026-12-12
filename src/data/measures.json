@@ -287795,5 +287795,905 @@
     "scope": "campagne",
     "edition": "Édouard Philippe · Grand oral sur le logement, BFMTV, 19 novembre 2026",
     "checked": "2026-12-12"
+  },
+  {
+    "id": "bascunana-referendums-trimestriels",
+    "parentId": "bascunana-institutions",
+    "candidate": "bascunana",
+    "theme": "institutions",
+    "revision": 1,
+    "title": "Organiser quatre référendums par an, avec jusqu’à douze questions à chaque fois",
+    "description": "Si les électeurs adoptent sa Constitution d’urgence, Frédéric Bascuñana propose un vote tous les trois mois. Il présente le plafond de douze questions par scrutin comme une règle que les citoyens pourraient modifier.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [
+      {
+        "key": "scrutins-annuels",
+        "label": "Fréquence proposée",
+        "value": 4,
+        "unit": "scrutins par an",
+        "sourceId": "bascunana-politoscope-20261126-955s"
+      },
+      {
+        "key": "questions-par-scrutin",
+        "label": "Plafond initial",
+        "value": 12,
+        "unit": "questions par scrutin",
+        "sourceId": "bascunana-politoscope-20261126-1264s"
+      }
+    ],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "bascunana-politoscope-20261126-955s",
+        "locator": "15:55 à 16:14 · Fréquence des votes après l’adoption de la Constitution"
+      },
+      {
+        "sourceId": "bascunana-politoscope-20261126-1264s",
+        "locator": "21:04 à 21:16 · Nombre maximal de questions par scrutin"
+      },
+      {
+        "sourceId": "bascunana-politoscope-20261126-1580s",
+        "locator": "26:20 à 26:39 · Possibilité de modifier le nombre de sujets"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Frédéric Bascuñana · Déclaration publiée sur Politoscope TV le 26 novembre 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "bascunana-tirage-sort-questions",
+    "parentId": "bascunana-institutions",
+    "candidate": "bascunana",
+    "theme": "institutions",
+    "revision": 1,
+    "title": "Confier à deux groupes de citoyens tirés au sort la préparation des référendums",
+    "description": "Avant chaque vote, 7 777 personnes tirées au sort décriraient librement les problèmes qu’elles souhaitent voir traités. Un second groupe de 777 autres citoyens, lui aussi tiré au sort, rédigerait les questions à partir de ces contributions.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [
+      {
+        "key": "premier-tirage",
+        "label": "Premier tirage",
+        "value": 7777,
+        "unit": "personnes",
+        "sourceId": "bascunana-politoscope-20261126-992s"
+      },
+      {
+        "key": "second-tirage",
+        "label": "Second tirage",
+        "value": 777,
+        "unit": "personnes",
+        "sourceId": "bascunana-politoscope-20261126-1177s"
+      }
+    ],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "bascunana-politoscope-20261126-992s",
+        "locator": "16:32 à 17:00 · Recueil des préoccupations par tirage au sort"
+      },
+      {
+        "sourceId": "bascunana-politoscope-20261126-1177s",
+        "locator": "19:37 à 19:55 · Second tirage pour rédiger les questions"
+      },
+      {
+        "sourceId": "bascunana-politoscope-20261126-1251s",
+        "locator": "20:51 à 21:05 · Rédaction à partir du cahier de doléances"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Frédéric Bascuñana · Déclaration publiée sur Politoscope TV le 26 novembre 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "bascunana-vote-distance-papier",
+    "parentId": "bascunana-institutions",
+    "candidate": "bascunana",
+    "theme": "institutions",
+    "revision": 1,
+    "title": "Permettre de voter de chez soi tout en conservant le bulletin papier en mairie",
+    "description": "Frédéric Bascuñana propose une application de vote anonyme dont chacun pourrait examiner le code. Plusieurs opérateurs indépendants la feraient fonctionner hors du contrôle de l’État. Un audit public précéderait chaque scrutin.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "bascunana-politoscope-20261126-1270s",
+        "locator": "21:10 à 21:50 · Bulletin papier, application à code ouvert et audit avant chaque vote"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Frédéric Bascuñana · Déclaration publiée sur Politoscope TV le 26 novembre 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "bascunana-conseil-sept-collegial",
+    "parentId": "bascunana-institutions",
+    "candidate": "bascunana",
+    "theme": "institutions",
+    "revision": 1,
+    "title": "Confier l’exécutif à un conseil de sept membres à égalité",
+    "description": "Les sept membres dirigeraient le pays ensemble, sans chef parmi eux. Ils débattraient à huis clos puis défendraient publiquement la position commune. Frédéric Bascuñana prévoit l’exclusion du membre qui divulguerait les échanges internes.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [
+      {
+        "key": "membres-conseil",
+        "label": "Composition du conseil",
+        "value": 7,
+        "unit": "membres",
+        "sourceId": "bascunana-politoscope-20261126-1707s"
+      }
+    ],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "bascunana-politoscope-20261126-1707s",
+        "locator": "28:27 à 29:29 · Égalité des membres et confidentialité des délibérations"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Frédéric Bascuñana · Déclaration publiée sur Politoscope TV le 26 novembre 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "bascunana-conseil-sept-composition",
+    "parentId": "bascunana-institutions",
+    "candidate": "bascunana",
+    "theme": "institutions",
+    "revision": 1,
+    "title": "Proposer les sièges du premier Conseil des sept aux candidats arrivés derrière lui",
+    "description": "S’il gagne, Frédéric Bascuñana proposerait aux sept candidats suivants, dans l’ordre des résultats, de gouverner sans lui. Chacun devrait accepter les règles du Conseil et laisser les électeurs trancher le projet de Constitution et la sortie des traités européens. En cas de refus, le siège serait proposé au candidat suivant.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "bascunana-politoscope-20261126-1805s",
+        "locator": "30:05 à 31:30 · Invitations dans l’ordre des résultats et suite donnée aux refus"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Frédéric Bascuñana · Déclaration publiée sur Politoscope TV le 26 novembre 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "bascunana-revocation-conseil",
+    "parentId": "bascunana-institutions",
+    "candidate": "bascunana",
+    "theme": "institutions",
+    "revision": 1,
+    "title": "Permettre aux électeurs de révoquer un membre du Conseil des sept",
+    "description": "Frédéric Bascuñana veut lier les membres du Conseil au mandat confié par les électeurs. Si l’un d’eux s’en écarte, les citoyens pourraient le révoquer dès le scrutin trimestriel suivant.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "bascunana-politoscope-20261126-1768s",
+        "locator": "29:28 à 30:10 · Révocation au scrutin suivant et mandat impératif"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Frédéric Bascuñana · Déclaration publiée sur Politoscope TV le 26 novembre 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "bascunana-confidentialite-parrainages",
+    "parentId": "bascunana-institutions",
+    "candidate": "bascunana",
+    "theme": "institutions",
+    "revision": 1,
+    "title": "Garder confidentiel le nom des maires qui parrainent une candidature",
+    "description": "Si le système des parrainages est maintenu, Frédéric Bascuñana souhaite que le nom des maires signataires ne soit plus publié. Il assimile le choix de parrainer un candidat à un vote personnel.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "bascunana-politoscope-20261126-2136s",
+        "locator": "35:36 à 36:21 · Hypothèse du maintien des signatures sans publication des noms"
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Frédéric Bascuñana · Déclaration publiée sur Politoscope TV le 26 novembre 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "mikolajczak-impot-unique-patrimoine",
+    "parentId": "mikolajczak-fiscalite-entretien-2027",
+    "candidate": "mikolajczak",
+    "theme": "fiscalite",
+    "revision": 1,
+    "title": "Créer un impôt unique sur le patrimoine et les successions en remplacement de la taxe foncière",
+    "description": "Interrogé sur les successions, Antoine Mikolajczak propose de regrouper la fiscalité de l’héritage et du patrimoine. Il évoque un seuil de 200 000 euros de patrimoine et un taux allant de 0 à 2 % selon la fortune détenue. Il ne détaille pas le calcul au moment d’une succession.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [
+      {
+        "key": "seuil-patrimoine",
+        "label": "Seuil de patrimoine évoqué",
+        "value": 200000,
+        "unit": "euros",
+        "sourceId": "mikolajczak-nopopol-20260716-550s"
+      },
+      {
+        "key": "taux-maximum",
+        "label": "Taux maximal évoqué",
+        "value": 2,
+        "unit": "%",
+        "sourceId": "mikolajczak-nopopol-20260716-550s"
+      }
+    ],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "mikolajczak-nopopol-20260716-550s",
+        "locator": "9:10 à 10:04 · Assiette, seuil et taux de l’impôt envisagé"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Antoine Mikolajczak · Entretien avec nopopol publié le 16 juillet 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "mikolajczak-lieux-frais-canicule",
+    "parentId": "mikolajczak-climat-entretien-2027",
+    "candidate": "mikolajczak",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Ouvrir gratuitement des lieux frais pendant les canicules",
+    "description": "Antoine Mikolajczak propose que l’État généralise les initiatives de communes qui ouvrent des bibliothèques ou des musées pour permettre aux habitants de se mettre au frais. Il cite les écoliers et les personnes dont le logement surchauffe.",
+    "beneficiaries": "Tous les habitants, en particulier les écoliers et les personnes qui vivent dans un logement surchauffé.",
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "mikolajczak-nopopol-20260716-1287s",
+        "locator": "21:27 à 22:24 · Ouverture de lieux frais dans les communes pendant les canicules",
+        "fields": ["beneficiaries"]
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Antoine Mikolajczak · Entretien avec nopopol publié le 16 juillet 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "mikolajczak-recherche-cycle-combustible",
+    "parentId": "mikolajczak-climat-entretien-2027",
+    "candidate": "mikolajczak",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Financer la recherche sur le recyclage du combustible nucléaire",
+    "description": "Antoine Mikolajczak défend de nouveaux investissements dans le nucléaire en conservant les exigences de sûreté et de protection de la santé. Il veut financer la recherche sur la réutilisation du combustible pour limiter la quantité de déchets.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "mikolajczak-nopopol-20260716-2284s",
+        "locator": "38:04 à 38:53 · Investissement nucléaire et recherche sur le devenir du combustible"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Antoine Mikolajczak · Entretien avec nopopol publié le 16 juillet 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "mikolajczak-budget-carbone-individuel",
+    "parentId": "mikolajczak-climat-entretien-2027",
+    "candidate": "mikolajczak",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Attribuer à chacun le même quota carbone pour le chauffage et les déplacements",
+    "description": "Chaque personne choisirait comment répartir son quota entre le chauffage et ses déplacements, en voiture ou en avion par exemple. Une fois le quota épuisé, elle paierait pour les émissions supplémentaires.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "mikolajczak-nopopol-20260716-2333s",
+        "locator": "38:53 à 39:56 · Chauffage, déplacements et dépassement du budget carbone"
+      },
+      {
+        "sourceId": "mikolajczak-nopopol-20260716-2411s",
+        "locator": "40:11 à 40:32 · Même quota pour chacun"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Antoine Mikolajczak · Entretien avec nopopol publié le 16 juillet 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "mikolajczak-agence-marche-carbone",
+    "parentId": "mikolajczak-climat-entretien-2027",
+    "candidate": "mikolajczak",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Confier la régulation des quotas individuels à une agence du carbone",
+    "description": "Pour gérer les dépassements des quotas individuels, Antoine Mikolajczak envisage un marché encadré par une agence du carbone. Il propose de consacrer une partie des recettes à des investissements et d’en faire bénéficier les ménages modestes.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "mikolajczak-nopopol-20260716-2384s",
+        "locator": "39:44 à 40:15 · Marché du carbone et utilisation possible des recettes"
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Antoine Mikolajczak · Entretien avec nopopol publié le 16 juillet 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "mikolajczak-salaires-enseignants",
+    "parentId": "mikolajczak-education",
+    "candidate": "mikolajczak",
+    "theme": "education",
+    "revision": 1,
+    "title": "Relever les salaires des enseignants",
+    "description": "Antoine Mikolajczak défend une hausse de la rémunération des enseignants et des moyens supplémentaires pour l’Éducation nationale. Il renvoie au contre-budget d’Équinoxe sans avancer de montant dans cet entretien.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "mikolajczak-nopopol-20260716-2115s",
+        "locator": "35:15 à 35:50 · Rémunération des enseignants et moyens de l’école"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Antoine Mikolajczak · Entretien avec nopopol publié le 16 juillet 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "mikolajczak-formation-esprit-critique-ia",
+    "parentId": "mikolajczak-education",
+    "candidate": "mikolajczak",
+    "theme": "education",
+    "revision": 1,
+    "title": "Apprendre à examiner les réponses de l’IA et à les présenter à l’oral",
+    "description": "Antoine Mikolajczak prend l’exemple d’une présentation préparée par une intelligence artificielle. Il souhaite que l’école apprenne davantage aux élèves à vérifier le contenu, à prendre la parole et à échanger avec un public.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "mikolajczak-nopopol-20260716-1551s",
+        "locator": "25:51 à 26:48 · Compétences à développer face aux usages professionnels de l’IA"
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Antoine Mikolajczak · Entretien avec nopopol publié le 16 juillet 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "mikolajczak-regime-unique-repartition",
+    "parentId": "mikolajczak-retraites-entretien-2027",
+    "candidate": "mikolajczak",
+    "theme": "retraites",
+    "revision": 1,
+    "title": "Réunir les régimes de retraite en un seul et conserver la répartition",
+    "description": "Antoine Mikolajczak veut unifier les régimes pour rendre les règles plus faciles à comprendre. Interrogé sur l’introduction d’une part de capitalisation, il l’écarte.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "mikolajczak-nopopol-20260716-2652s",
+        "locator": "44:12 à 44:51 · Régime unique, répartition et prise en compte de la pénibilité"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Antoine Mikolajczak · Entretien avec nopopol publié le 16 juillet 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "mikolajczak-annuites-penibilite",
+    "parentId": "mikolajczak-retraites-entretien-2027",
+    "candidate": "mikolajczak",
+    "theme": "retraites",
+    "revision": 1,
+    "title": "Fixer la durée de cotisation à 42 ans et la réduire selon la pénibilité",
+    "description": "Antoine Mikolajczak propose une durée de référence de 42 ans. Pour déterminer les réductions, il souhaite établir avec les syndicats et les employeurs une grille qui tienne compte des conditions de travail.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [
+      {
+        "key": "annuites",
+        "label": "Durée de cotisation de référence",
+        "value": 42,
+        "unit": "annuités",
+        "sourceId": "mikolajczak-nopopol-20260716-2652s"
+      }
+    ],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "mikolajczak-nopopol-20260716-2652s",
+        "locator": "44:12 à 44:51 · Régime unique, répartition et prise en compte de la pénibilité"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Antoine Mikolajczak · Entretien avec nopopol publié le 16 juillet 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "mikolajczak-baisse-hautes-pensions",
+    "parentId": "mikolajczak-retraites-entretien-2027",
+    "candidate": "mikolajczak",
+    "theme": "retraites",
+    "revision": 1,
+    "title": "Réduire les pensions les plus élevées pour financer des investissements",
+    "description": "En présentant le contre-budget d’Équinoxe, Antoine Mikolajczak évoque une baisse de 10 % au-dessus de 3 000 euros par mois et de 20 % au-dessus de 4 000 euros. Il mentionne aussi une baisse plus faible dès 2 500 euros puis se reprend sur le seuil d’exonération. L’entretien ne permet pas de reconstituer le barème complet.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "mikolajczak-nopopol-20260716-2515s",
+        "locator": "41:55 à 42:16 · Référence au contre-budget d’Équinoxe"
+      },
+      {
+        "sourceId": "mikolajczak-nopopol-20260716-2569s",
+        "locator": "42:49 à 44:14 · Baisses envisagées et hésitations sur le seuil des pensions épargnées"
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Antoine Mikolajczak · Entretien avec nopopol publié le 16 juillet 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "batho-sortie-fossiles-usages",
+    "parentId": "batho-climat-programme-2027",
+    "candidate": "batho",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Sortir des énergies fossiles sauf pour des usages particuliers",
+    "description": "Delphine Batho veut réserver les énergies fossiles à quelques usages particuliers qu’elle ne précise pas ici. Pour réduire la dépendance de la France, elle donne la priorité aux économies d’énergie et de matières premières.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "batho-terra-nova-energie-20260625-258s",
+        "locator": "4:18 à 4:58 · Sortie des énergies fossiles et exceptions envisagées"
+      },
+      {
+        "sourceId": "batho-terra-nova-energie-20260625-622s",
+        "locator": "10:22 à 10:43 · Priorité aux économies d’énergie et de matières premières"
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Delphine Batho · Entretiens de Terra Nova, vidéo publiée le 25 juin 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "batho-reseaux-energie-adaptation",
+    "parentId": "batho-climat-programme-2027",
+    "candidate": "batho",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Adapter les réseaux énergétiques aux effets du changement climatique",
+    "description": "Delphine Batho veut renforcer la capacité des installations de production et des réseaux de transport et de distribution à faire face aux aléas climatiques. Elle propose de partager l’énergie produite localement pour couvrir les besoins essentiels en cas de rupture d’un réseau.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "batho-terra-nova-energie-20260625-645s",
+        "locator": "10:45 à 11:36 · Adaptation des infrastructures et partage de l’énergie produite localement"
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Delphine Batho · Entretiens de Terra Nova, vidéo publiée le 25 juin 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "batho-reseaux-chaleur-froid",
+    "parentId": "batho-climat-programme-2027",
+    "candidate": "batho",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Développer les réseaux de chaleur et de froid renouvelables",
+    "description": "Dans ses recommandations à Terra Nova, Delphine Batho souhaite donner une plus grande place aux réseaux qui desservent plusieurs bâtiments en chaleur ou en froid. Elle cite notamment la géothermie.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "batho-terra-nova-energie-20260625-703s",
+        "locator": "11:43 à 12:06 · Géothermie et réseaux de chaleur et de froid"
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Delphine Batho · Entretiens de Terra Nova, vidéo publiée le 25 juin 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "batho-implantation-parcs-eoliens",
+    "parentId": "batho-climat-programme-2027",
+    "candidate": "batho",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Mieux répartir les parcs éoliens en associant les habitants aux choix d’implantation",
+    "description": "Delphine Batho souhaite poursuivre le développement de l’éolien en évitant de concentrer les projets dans les mêmes territoires. Elle demande de tenir compte des paysages et des avis des habitants et des élus locaux.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "batho-terra-nova-energie-20260625-833s",
+        "locator": "13:53 à 14:47 · Concentration des éoliennes, paysages et choix des communes"
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Delphine Batho · Entretiens de Terra Nova, vidéo publiée le 25 juin 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "batho-ligne-aerienne-camargue",
+    "parentId": "batho-climat-programme-2027",
+    "candidate": "batho",
+    "theme": "climat",
+    "revision": 1,
+    "title": "S’opposer au passage d’une ligne à très haute tension aérienne en Camargue",
+    "description": "Delphine Batho invoque les effets du projet sur la zone humide et les oiseaux qui la fréquentent. Interrogée sur la ligne, elle précise que son opposition porte sur le passage en aérien.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "batho-terra-nova-energie-20260625-588s",
+        "locator": "9:48 à 10:18 · Projet de ligne électrique en Camargue et protection des zones humides"
+      },
+      {
+        "sourceId": "batho-terra-nova-energie-20260625-779s",
+        "locator": "12:59 à 13:23 · Précision sur le tracé aérien"
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Delphine Batho · Entretiens de Terra Nova, vidéo publiée le 25 juin 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "batho-rapprocher-domicile-travail",
+    "parentId": "batho-climat-programme-2027",
+    "candidate": "batho",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Rapprocher les lieux de travail des logements pour réduire les trajets quotidiens",
+    "description": "Pour réduire les déplacements imposés aux salariés, Delphine Batho veut agir sur la localisation des emplois et des logements en complément du passage à la voiture électrique. Elle cite la possibilité pour deux salariés d’échanger leurs postes afin de travailler plus près de chez eux.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "batho-terra-nova-energie-20260625-943s",
+        "locator": "15:43 à 16:37 · Aménagement du territoire et trajets contraints"
+      },
+      {
+        "sourceId": "batho-terra-nova-energie-20260625-999s",
+        "locator": "16:39 à 17:10 · Exemple des échanges de postes entre salariés"
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Delphine Batho · Entretiens de Terra Nova, vidéo publiée le 25 juin 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "batho-centres-donnees-ressources",
+    "parentId": "batho-climat-programme-2027",
+    "candidate": "batho",
+    "theme": "climat",
+    "revision": 1,
+    "title": "Évaluer les usages de l’IA et les ressources nécessaires avant d’implanter des centres de données",
+    "description": "Avant d’accueillir de nouveaux centres de données, Delphine Batho souhaite débattre des usages de l’intelligence artificielle qu’ils serviraient. Elle demande d’identifier qui en aurait la maîtrise et d’examiner les besoins en eau, en énergie et en terres agricoles.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "batho-terra-nova-energie-20260625-555s",
+        "locator": "9:15 à 9:46 · Besoins des centres de données en eau et en énergie"
+      },
+      {
+        "sourceId": "batho-terra-nova-energie-20260625-1629s",
+        "locator": "27:09 à 28:15 · Débat sur les usages de l’IA, la souveraineté et les terres agricoles"
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Delphine Batho · Entretiens de Terra Nova, vidéo publiée le 25 juin 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "rohou-responsabilite-degats-manifestations",
+    "parentId": "rohou-institutions-manifestations",
+    "candidate": "rohou",
+    "theme": "institutions",
+    "revision": 1,
+    "title": "Refuser de faire payer à des manifestants les dégâts causés par d’autres",
+    "description": "Erwan Rohou conteste la responsabilité solidaire prévue par le texte qu’il commente. Selon lui, devoir indemniser des dégâts que l’on n’a pas soi-même commis pourrait dissuader de manifester. Il souhaite que le Conseil constitutionnel écarte cette disposition.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "rohou-limites-20261101-219s",
+        "locator": "3:39 à 5:01 · Responsabilité solidaire et risque de dissuader les manifestants"
+      },
+      {
+        "sourceId": "rohou-limites-20261101-381s",
+        "locator": "6:21 à 6:41 · Position sur le contrôle de constitutionnalité"
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Erwan Rohou · Vidéo du 1er novembre 2026 sur la liberté de manifester",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "egger-engagement-notarie-biens",
+    "parentId": "egger-institutions",
+    "candidate": "egger",
+    "theme": "institutions",
+    "revision": 1,
+    "title": "Engager ses biens personnels devant notaire sur le respect des promesses de campagne",
+    "description": "Clara Egger propose aux candidats de signer devant notaire un contrat privé qui les exposerait à perdre des biens personnels en cas de promesses non tenues. Interrogée sur la possibilité d’exécuter le contrat, elle reconnaît que sa portée juridique fait débat et souligne sa valeur symbolique.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "egger-praxis-20260704-198s",
+        "locator": "3:18 à 4:35 · Engagement sur les biens personnels et incertitude sur sa portée juridique"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Clara Egger · Entretien avec PRAXIS publié le 4 juillet 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "egger-initiative-texte-detaille",
+    "parentId": "egger-institutions",
+    "candidate": "egger",
+    "theme": "institutions",
+    "revision": 1,
+    "title": "Faire voter les citoyens sur un texte qui précise comment appliquer leur décision",
+    "description": "Pour un référendum constituant d’initiative citoyenne, Clara Egger demande aux auteurs de rédiger un texte assez précis pour encadrer la mise en œuvre du vote. Elle prend comme exemple une éventuelle initiative sur la sortie de l’euro, sans se prononcer elle-même pour cette sortie.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "egger-praxis-20260704-1437s",
+        "locator": "23:57 à 25:03 · Exemple hypothétique d’une initiative sur la sortie de l’euro"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Clara Egger · Entretien avec PRAXIS publié le 4 juillet 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "arthaud-remuneration-elus-salaire-moyen",
+    "parentId": "arthaud-institutions",
+    "candidate": "arthaud",
+    "theme": "institutions",
+    "revision": 1,
+    "title": "Aligner la rémunération des élus sur le salaire moyen",
+    "description": "Nathalie Arthaud défend un principe du mouvement ouvrier qu’elle applique aux élus. Elle estime que leurs fonctions ne devraient pas leur assurer un niveau de vie supérieur à celui de la majorité de la population et propose le salaire moyen comme référence.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "arthaud-egger-democratie-20260629-3669s",
+        "locator": "1:01:09 à 1:01:32 · Niveau de vie et rémunération des représentants"
+      },
+      {
+        "sourceId": "arthaud-egger-democratie-20260629-3726s",
+        "locator": "1:02:06 à 1:02:16 · Précision sur le salaire des élus"
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Nathalie Arthaud · Entretien avec Clara Egger du 29 juin 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "arthaud-revocation-elus",
+    "parentId": "arthaud-institutions",
+    "candidate": "arthaud",
+    "theme": "institutions",
+    "revision": 1,
+    "title": "Permettre aux électeurs de révoquer leurs représentants à tout moment",
+    "description": "Pour Nathalie Arthaud, les personnes qui ont élu un représentant devraient pouvoir lui retirer son mandat s’il ne respecte pas ses engagements ou les décisions prises en commun. Elle ne fixe pas de seuil de signatures dans cet échange.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "arthaud-egger-democratie-20260629-3688s",
+        "locator": "1:01:28 à 1:02:11 · Possibilité pour les électeurs de révoquer leur représentant"
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Nathalie Arthaud · Entretien avec Clara Egger du 29 juin 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "mathieu-petition-seuil-ric-verdun",
+    "parentId": "mathieu-institutions",
+    "candidate": "mathieu",
+    "theme": "institutions",
+    "revision": 1,
+    "title": "Envisager un référendum national à partir de 700 000 soutiens à une pétition",
+    "description": "À Verdun, Benoît Mathieu prend l’exemple d’une pétition en ligne contre le recours au 49.3. Avec 700 000 soutiens, elle serait soumise au vote national sans que le gouvernement ait à donner son accord. Il présente ce seuil comme un exemple de fonctionnement.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [
+      {
+        "key": "seuil-petition",
+        "label": "Seuil donné en exemple",
+        "value": 700000,
+        "unit": "soutiens",
+        "sourceId": "mathieu-meuzinfo-verdun-20260517-1322s"
+      }
+    ],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "mathieu-meuzinfo-verdun-20260517-1322s",
+        "locator": "22:02 à 22:50 · Exemple d’une pétition visant à supprimer le recours au 49.3"
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Benoît Mathieu · Entretien à Verdun publié le 17 mai 2026 par Meuz’info",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "mathieu-citoyens-saisine-conventions",
+    "parentId": "mathieu-institutions",
+    "candidate": "mathieu",
+    "theme": "institutions",
+    "revision": 1,
+    "title": "Laisser les citoyens choisir les sujets à confier à une convention",
+    "description": "Benoît Mathieu envisage que les électeurs puissent modifier la Constitution par référendum à leur initiative pour réserver certains sujets à une convention citoyenne. Ils décideraient ainsi eux-mêmes quand recourir à cette procédure.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "mathieu-meuzinfo-verdun-20260517-1702s",
+        "locator": "28:22 à 28:54 · Choix des sujets confiés à une convention citoyenne"
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Benoît Mathieu · Entretien à Verdun publié le 17 mai 2026 par Meuz’info",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "mlekuz-ecarter-nouvelle-dissolution",
+    "parentId": "mlekuz-institutions",
+    "candidate": "mlekuz",
+    "theme": "institutions",
+    "revision": 1,
+    "title": "Écarter une nouvelle dissolution pour régler un conflit entre gouvernement et députés",
+    "description": "Manolo Mlekuz prévoit de dissoudre l’Assemblée nationale à son arrivée à l’Élysée. Si les députés élus à cette occasion s’opposent ensuite au Premier ministre, il dit qu’il les laissera régler leur différend sans renvoyer le chef du gouvernement ni dissoudre de nouveau l’Assemblée.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "mlekuz-egger-democratie-20260517-1036s",
+        "locator": "17:16 à 17:59 · Dissolution initiale et conflit ultérieur entre gouvernement et députés"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Manolo Mlekuz · Entretien avec Clara Egger du 17 mai 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "mlekuz-gestion-crise-transition",
+    "parentId": "mlekuz-institutions",
+    "candidate": "mlekuz",
+    "theme": "institutions",
+    "revision": 1,
+    "title": "Confier la gestion d’une crise majeure au Premier ministre et au Parlement pendant la transition",
+    "description": "Interrogé sur les pouvoirs exceptionnels du président pendant la rédaction de la Constitution, Manolo Mlekuz dit qu’il resterait en retrait. Il demande que les décisions passent par le Premier ministre et le Parlement, même si cela prend davantage de temps.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "mlekuz-egger-democratie-20260517-3098s",
+        "locator": "51:38 à 52:39 · Répartition des responsabilités en cas de crise majeure"
+      }
+    ],
+    "scope": "campagne",
+    "edition": "Manolo Mlekuz · Entretien avec Clara Egger du 17 mai 2026",
+    "checked": "2026-12-12"
+  },
+  {
+    "id": "legendre-reouverture-maternites-rurales",
+    "parentId": "legendre-sante-soins",
+    "candidate": "legendre",
+    "theme": "sante",
+    "revision": 1,
+    "title": "Envisager la réouverture de maternités en milieu rural",
+    "description": "Jean-François Legendre souhaite que les maires pilotent la revitalisation de leurs villages. Pour illustrer les services qui pourraient accompagner l’arrivée de nouveaux habitants, il cite la réouverture d’une maternité, sans désigner d’établissement.",
+    "beneficiaries": null,
+    "timing": null,
+    "financing": null,
+    "metrics": [],
+    "amounts": [],
+    "sourceRefs": [
+      {
+        "sourceId": "legendre-presentation-20260820-350s",
+        "locator": "5:50 à 6:48 · Installation à la campagne, rôle des maires et exemple d’une maternité"
+      }
+    ],
+    "scope": "orientation",
+    "edition": "Jean-François Legendre · Présentation publiée le 20 août 2026 par À nous maintenant",
+    "checked": "2026-12-12"
   }
 ]

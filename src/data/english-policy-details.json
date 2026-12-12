@@ -6277,5 +6277,298 @@
     "locators": [
       "9:49 to 10:45 · Public ownership of land and the right to build on it"
     ]
+  },
+  "bascunana-referendums-trimestriels": {
+    "from": "9942d8072564ac3c03c40528307f0d0d460886787d42f0e2b600bedd297b26bc",
+    "edition": "Frédéric Bascuñana on Politoscope TV · Statement published on 26 November 2026",
+    "locators": [
+      "15:55 to 16:14 · How often people would vote under the proposed constitution",
+      "21:04 to 21:16 · Maximum number of questions on each ballot",
+      "26:20 to 26:39 · Scope for changing the number of questions"
+    ],
+    "metrics": {
+      "scrutins-annuels": {
+        "label": "Proposed frequency",
+        "unit": "votes per year"
+      },
+      "questions-par-scrutin": {
+        "label": "Initial limit",
+        "unit": "questions per ballot"
+      }
+    }
+  },
+  "bascunana-tirage-sort-questions": {
+    "from": "a045a9e6e45db387c9f903125ccd95ed5299a1b852cb189acfdbdf7b6aa1d921",
+    "edition": "Frédéric Bascuñana on Politoscope TV · Statement published on 26 November 2026",
+    "locators": [
+      "16:32 to 17:00 · A random sample of citizens would identify issues",
+      "19:37 to 19:55 · A second draw to select the people who draft the questions",
+      "20:51 to 21:05 · Turning the issues raised into ballot questions"
+    ],
+    "metrics": {
+      "premier-tirage": {
+        "label": "First draw",
+        "unit": "people"
+      },
+      "second-tirage": {
+        "label": "Second draw",
+        "unit": "people"
+      }
+    }
+  },
+  "bascunana-vote-distance-papier": {
+    "from": "2d41576ab2083f97976a15e40c7f2bfe8f7708f6960540cc35e283d974777ea1",
+    "edition": "Frédéric Bascuñana on Politoscope TV · Statement published on 26 November 2026",
+    "locators": [
+      "21:10 to 21:50 · Paper ballots, open-source voting software and an audit before each vote"
+    ]
+  },
+  "bascunana-conseil-sept-collegial": {
+    "from": "d990da111ef68fd2c2155d05371e64c24fe883307dcb5b52dbd178ababe853f5",
+    "edition": "Frédéric Bascuñana on Politoscope TV · Statement published on 26 November 2026",
+    "locators": [
+      "28:27 to 29:29 · Equal standing for council members and confidentiality of deliberations"
+    ],
+    "metrics": {
+      "membres-conseil": {
+        "label": "Size of the council",
+        "unit": "members"
+      }
+    }
+  },
+  "bascunana-conseil-sept-composition": {
+    "from": "de41b9f9be36ffe4040bcaecbcb61379e596312d032a45929ef435ae36315363",
+    "edition": "Frédéric Bascuñana on Politoscope TV · Statement published on 26 November 2026",
+    "locators": [
+      "30:05 to 31:30 · Invitations in order of votes received and how to fill a seat if someone declines"
+    ]
+  },
+  "bascunana-revocation-conseil": {
+    "from": "9f6669a34987b0b9a98ba90fe02b86f646c9cb36f735967de7cbd022e3989ff0",
+    "edition": "Frédéric Bascuñana on Politoscope TV · Statement published on 26 November 2026",
+    "locators": [
+      "29:28 to 30:10 · Recall at the next vote and a binding mandate"
+    ]
+  },
+  "bascunana-confidentialite-parrainages": {
+    "from": "bdec663a32691538fca3f014c98915e82bdc80b5209049f26ce2a8474878f807",
+    "edition": "Frédéric Bascuñana on Politoscope TV · Statement published on 26 November 2026",
+    "locators": [
+      "35:36 to 36:21 · Keeping the sponsorship requirement without publishing sponsors’ names"
+    ]
+  },
+  "mikolajczak-impot-unique-patrimoine": {
+    "from": "7ac1f0b0528743024a8973fb4c476ae5c714c543d60ea9ae4cbd72d1abc29af1",
+    "edition": "Antoine Mikolajczak on nopopol · Interview published on 16 July 2026",
+    "locators": [
+      "9:10 to 10:04 · What the tax would cover, when it would apply and the proposed rates"
+    ],
+    "metrics": {
+      "seuil-patrimoine": {
+        "label": "Suggested wealth threshold",
+        "unit": "euros"
+      },
+      "taux-maximum": {
+        "label": "Suggested top rate",
+        "unit": "%"
+      }
+    }
+  },
+  "mikolajczak-lieux-frais-canicule": {
+    "from": "4e06c22c7b6d087b9eac2e37ff81e7ad01cb708903d0904cb70d069db7ec707b",
+    "edition": "Antoine Mikolajczak on nopopol · Interview published on 16 July 2026",
+    "locators": [
+      "21:27 to 22:24 · Opening cool public spaces during heatwaves"
+    ],
+    "beneficiaries": "All residents, especially schoolchildren and people whose homes overheat."
+  },
+  "mikolajczak-recherche-cycle-combustible": {
+    "from": "b926deffad45d28311a56e614fdb5aebc63c311bb11689dfc19fedca0fc2e551",
+    "edition": "Antoine Mikolajczak on nopopol · Interview published on 16 July 2026",
+    "locators": [
+      "38:04 to 38:53 · Investment in nuclear power and research into reusing spent fuel"
+    ]
+  },
+  "mikolajczak-budget-carbone-individuel": {
+    "from": "ceec5610c613ca5dfdf7781861241454df07803beaa382ccd02be99d948d33f7",
+    "edition": "Antoine Mikolajczak on nopopol · Interview published on 16 July 2026",
+    "locators": [
+      "38:53 to 39:56 · Heating, travel and the cost of exceeding the allowance",
+      "40:11 to 40:32 · An equal allowance for everyone"
+    ]
+  },
+  "mikolajczak-agence-marche-carbone": {
+    "from": "93bd5c38a6f1eb9e5a6804fde15a31854c70f29b6dca9d582bf4bd943911fb34",
+    "edition": "Antoine Mikolajczak on nopopol · Interview published on 16 July 2026",
+    "locators": [
+      "39:44 to 40:15 · A carbon market and possible uses for the revenue"
+    ]
+  },
+  "mikolajczak-salaires-enseignants": {
+    "from": "ed5407a686a9e146a13417178d0960ebf47a7d8f3a6a031c265192bcccff98df",
+    "edition": "Antoine Mikolajczak on nopopol · Interview published on 16 July 2026",
+    "locators": ["35:15 to 35:50 · Teacher pay and school funding"]
+  },
+  "mikolajczak-formation-esprit-critique-ia": {
+    "from": "8212bdbfea887a62ef0891c41d0a1f2a991353ec2cde6e76df90d4520c438dec",
+    "edition": "Antoine Mikolajczak on nopopol · Interview published on 16 July 2026",
+    "locators": ["25:51 to 26:48 · Skills for working with AI"]
+  },
+  "mikolajczak-regime-unique-repartition": {
+    "from": "dcf5b03dbc0c1750f5158f8151933513b9286363937ada531f46eceb24face81",
+    "edition": "Antoine Mikolajczak on nopopol · Interview published on 16 July 2026",
+    "locators": [
+      "44:12 to 44:51 · A single pay-as-you-go scheme and allowances for physically demanding work"
+    ]
+  },
+  "mikolajczak-annuites-penibilite": {
+    "from": "47bfcf58c6ea245d0b1683ef40b564b50b65dc55ff4779b5f62fd59f2c5b133b",
+    "edition": "Antoine Mikolajczak on nopopol · Interview published on 16 July 2026",
+    "locators": [
+      "44:12 to 44:51 · A single pay-as-you-go scheme and allowances for physically demanding work"
+    ],
+    "metrics": {
+      "annuites": {
+        "label": "Standard contribution period",
+        "unit": "years of contributions"
+      }
+    }
+  },
+  "mikolajczak-baisse-hautes-pensions": {
+    "from": "9a05d06e495501b48e010c1b8028a38d1b9c6687c705f2b0fa76f2ae7b47ac88",
+    "edition": "Antoine Mikolajczak on nopopol · Interview published on 16 July 2026",
+    "locators": [
+      "41:55 to 42:16 · Reference to Équinoxe’s alternative budget",
+      "42:49 to 44:14 · Proposed cuts and uncertainty over which pensions would be exempt"
+    ]
+  },
+  "batho-sortie-fossiles-usages": {
+    "from": "2db20602d9c75d1503c8a420d30a66098d40802d0036133a08f8f82fc1973b24",
+    "edition": "Delphine Batho at Terra Nova · Video published on 25 June 2026",
+    "locators": [
+      "4:18 to 4:58 · Phasing out fossil fuels and possible exceptions",
+      "10:22 to 10:43 · Priority for reducing energy and raw material use"
+    ]
+  },
+  "batho-reseaux-energie-adaptation": {
+    "from": "0faabede88fddec14311a8d7d4d2cb203dcf46bf3c7112d8b79919a150cc86c5",
+    "edition": "Delphine Batho at Terra Nova · Video published on 25 June 2026",
+    "locators": [
+      "10:45 to 11:36 · Adapting infrastructure and sharing locally produced energy"
+    ]
+  },
+  "batho-reseaux-chaleur-froid": {
+    "from": "3598a81df805205204f8bfa346f68746532e4da5f6231ffb97830cf8ce4f4b5b",
+    "edition": "Delphine Batho at Terra Nova · Video published on 25 June 2026",
+    "locators": [
+      "11:43 to 12:06 · Geothermal energy and district heating and cooling"
+    ]
+  },
+  "batho-implantation-parcs-eoliens": {
+    "from": "357f4cfcb125452d3817209ec9ef0f95499da5f023a6d3f4a6b5be9cf86438d5",
+    "edition": "Delphine Batho at Terra Nova · Video published on 25 June 2026",
+    "locators": [
+      "13:53 to 14:47 · Wind farm concentration, landscapes and local decisions"
+    ]
+  },
+  "batho-ligne-aerienne-camargue": {
+    "from": "d14ed6f65943280dea920524868faa99c4031169578ef9944cdc01ff384cd6f3",
+    "edition": "Delphine Batho at Terra Nova · Video published on 25 June 2026",
+    "locators": [
+      "9:48 to 10:18 · The proposed power line in the Camargue and wetland protection",
+      "12:59 to 13:23 · Clarification that the objection concerns an overhead line"
+    ]
+  },
+  "batho-rapprocher-domicile-travail": {
+    "from": "e01fa4239bc7124c322a911c2b69081dd4eac9348cad8a14b5fcf442b162363e",
+    "edition": "Delphine Batho at Terra Nova · Video published on 25 June 2026",
+    "locators": [
+      "15:43 to 16:37 · Land use and journeys people have little choice about making",
+      "16:39 to 17:10 · Job swaps as a way to shorten commutes"
+    ]
+  },
+  "batho-centres-donnees-ressources": {
+    "from": "366ebf6da775c6e7014bb34ac9dec4d98aaffe74fabb977606e205ca0e941ade",
+    "edition": "Delphine Batho at Terra Nova · Video published on 25 June 2026",
+    "locators": [
+      "9:15 to 9:46 · Water and energy demand from data centres",
+      "27:09 to 28:15 · Debate on AI uses, national control and farmland"
+    ]
+  },
+  "rohou-responsabilite-degats-manifestations": {
+    "from": "1942bd3f99c946b26695318adf288b7e766ad9e6c8d08a9a40ef54be08c987ac",
+    "edition": "Erwan Rohou on the freedom to protest · Video published on 1 November 2026",
+    "locators": [
+      "3:39 to 5:01 · Joint liability and its potential to deter protesters",
+      "6:21 to 6:41 · View on constitutional review of the bill"
+    ]
+  },
+  "egger-engagement-notarie-biens": {
+    "from": "83833afd863c27aa435960f3d422cf35c313adee068655b34ca1eff9853378a8",
+    "edition": "Clara Egger on PRAXIS · Interview published on 4 July 2026",
+    "locators": [
+      "3:18 to 4:35 · Pledging personal assets and doubts about enforceability"
+    ]
+  },
+  "egger-initiative-texte-detaille": {
+    "from": "254c27022105826717b6d9cc1bf9a7b22030e1bd7060c848dd4080916f25e4b0",
+    "edition": "Clara Egger on PRAXIS · Interview published on 4 July 2026",
+    "locators": [
+      "23:57 to 25:03 · Hypothetical example of an initiative to leave the euro"
+    ]
+  },
+  "arthaud-remuneration-elus-salaire-moyen": {
+    "from": "b5b4d4b78727e0f164169da01ed1eb210203a161f4bf6995d096dc58d9626d13",
+    "edition": "Nathalie Arthaud in conversation with Clara Egger on 29 June 2026",
+    "locators": [
+      "1:01:09 to 1:01:32 · Representatives’ standard of living and pay",
+      "1:02:06 to 1:02:16 · How the principle would apply to elected officials"
+    ]
+  },
+  "arthaud-revocation-elus": {
+    "from": "5d930e186b6364822e85f385dc85c6b840a2703cb793c396b3d8cca0d2fcaeec",
+    "edition": "Nathalie Arthaud in conversation with Clara Egger on 29 June 2026",
+    "locators": [
+      "1:01:28 to 1:02:11 · Voters’ power to recall their representative"
+    ]
+  },
+  "mathieu-petition-seuil-ric-verdun": {
+    "from": "55e07fd50cf9ae216f484e8aa5411bf7075b8c30fa20044211007fdfa7277727",
+    "edition": "Benoît Mathieu in Verdun · Interview published by Meuz’info on 17 May 2026",
+    "locators": [
+      "22:02 to 22:50 · Example of a petition to end the use of Article 49.3"
+    ],
+    "metrics": {
+      "seuil-petition": {
+        "label": "Illustrative threshold",
+        "unit": "supporters"
+      }
+    }
+  },
+  "mathieu-citoyens-saisine-conventions": {
+    "from": "3c21d406e581f8f00a46c564960e8e6ea285e0d34e2ad97c015bbafedc6d3de3",
+    "edition": "Benoît Mathieu in Verdun · Interview published by Meuz’info on 17 May 2026",
+    "locators": [
+      "28:22 to 28:54 · Choosing which issues to refer to a citizens’ assembly"
+    ]
+  },
+  "mlekuz-ecarter-nouvelle-dissolution": {
+    "from": "14ee22fea4b068e0d5b7318e1b62f46b0411741336c55908b6e5ff80336e7dd2",
+    "edition": "Manolo Mlekuz in conversation with Clara Egger on 17 May 2026",
+    "locators": [
+      "17:16 to 17:59 · Initial dissolution and subsequent disputes between the government and MPs"
+    ]
+  },
+  "mlekuz-gestion-crise-transition": {
+    "from": "93a279cb3bfc73aab895342d88f3e78c9c5c55511c6acb1e39046ee48b14e960",
+    "edition": "Manolo Mlekuz in conversation with Clara Egger on 17 May 2026",
+    "locators": ["51:38 to 52:39 · Who would take charge in a major crisis"]
+  },
+  "legendre-reouverture-maternites-rurales": {
+    "from": "76b74a06bb7070ee54f51cecb5bd62730f5fddb50309b93746ab2f69935aecde",
+    "edition": "Jean-François Legendre · Talk published by À nous maintenant on 20 August 2026",
+    "locators": [
+      "5:50 to 6:48 · Moving to the countryside, the role of mayors and the example of a maternity unit"
+    ]
   }
 }

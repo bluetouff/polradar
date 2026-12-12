@@ -55214,5 +55214,350 @@
         "measureIds": ["philippe-foncieres-publiques-sol-bati"]
       }
     ]
+  },
+  {
+    "sourceId": "bascunana-politoscope-20261126",
+    "perimeter": "Passages de la déclaration sur la préparation des référendums, le vote, le Conseil des sept et les parrainages",
+    "unit": "passage",
+    "checked": "2026-12-12",
+    "units": [
+      {
+        "id": "bascunana-politoscope-20261126-955s",
+        "title": "15:55 à 16:14 · Fréquence des votes après l’adoption de la Constitution",
+        "sourceId": "bascunana-politoscope-20261126-955s",
+        "measureIds": ["bascunana-referendums-trimestriels"]
+      },
+      {
+        "id": "bascunana-politoscope-20261126-1264s",
+        "title": "21:04 à 21:16 · Nombre maximal de questions par scrutin",
+        "sourceId": "bascunana-politoscope-20261126-1264s",
+        "measureIds": ["bascunana-referendums-trimestriels"]
+      },
+      {
+        "id": "bascunana-politoscope-20261126-1580s",
+        "title": "26:20 à 26:39 · Possibilité de modifier le nombre de sujets",
+        "sourceId": "bascunana-politoscope-20261126-1580s",
+        "measureIds": ["bascunana-referendums-trimestriels"]
+      },
+      {
+        "id": "bascunana-politoscope-20261126-992s",
+        "title": "16:32 à 17:00 · Recueil des préoccupations par tirage au sort",
+        "sourceId": "bascunana-politoscope-20261126-992s",
+        "measureIds": ["bascunana-tirage-sort-questions"]
+      },
+      {
+        "id": "bascunana-politoscope-20261126-1177s",
+        "title": "19:37 à 19:55 · Second tirage pour rédiger les questions",
+        "sourceId": "bascunana-politoscope-20261126-1177s",
+        "measureIds": ["bascunana-tirage-sort-questions"]
+      },
+      {
+        "id": "bascunana-politoscope-20261126-1251s",
+        "title": "20:51 à 21:05 · Rédaction à partir du cahier de doléances",
+        "sourceId": "bascunana-politoscope-20261126-1251s",
+        "measureIds": ["bascunana-tirage-sort-questions"]
+      },
+      {
+        "id": "bascunana-politoscope-20261126-1270s",
+        "title": "21:10 à 21:50 · Bulletin papier, application à code ouvert et audit avant chaque vote",
+        "sourceId": "bascunana-politoscope-20261126-1270s",
+        "measureIds": ["bascunana-vote-distance-papier"]
+      },
+      {
+        "id": "bascunana-politoscope-20261126-1707s",
+        "title": "28:27 à 29:29 · Égalité des membres et confidentialité des délibérations",
+        "sourceId": "bascunana-politoscope-20261126-1707s",
+        "measureIds": ["bascunana-conseil-sept-collegial"]
+      },
+      {
+        "id": "bascunana-politoscope-20261126-1805s",
+        "title": "30:05 à 31:30 · Invitations dans l’ordre des résultats et suite donnée aux refus",
+        "sourceId": "bascunana-politoscope-20261126-1805s",
+        "measureIds": ["bascunana-conseil-sept-composition"]
+      },
+      {
+        "id": "bascunana-politoscope-20261126-1768s",
+        "title": "29:28 à 30:10 · Révocation au scrutin suivant et mandat impératif",
+        "sourceId": "bascunana-politoscope-20261126-1768s",
+        "measureIds": ["bascunana-revocation-conseil"]
+      },
+      {
+        "id": "bascunana-politoscope-20261126-2136s",
+        "title": "35:36 à 36:21 · Hypothèse du maintien des signatures sans publication des noms",
+        "sourceId": "bascunana-politoscope-20261126-2136s",
+        "measureIds": ["bascunana-confidentialite-parrainages"]
+      }
+    ]
+  },
+  {
+    "sourceId": "mikolajczak-nopopol-20260716",
+    "perimeter": "Réponses d’Antoine Mikolajczak sur le patrimoine, la canicule, l’école, le nucléaire, les quotas carbone et les retraites",
+    "unit": "passage",
+    "checked": "2026-12-12",
+    "units": [
+      {
+        "id": "mikolajczak-nopopol-20260716-550s",
+        "title": "9:10 à 10:04 · Assiette, seuil et taux de l’impôt envisagé",
+        "sourceId": "mikolajczak-nopopol-20260716-550s",
+        "measureIds": ["mikolajczak-impot-unique-patrimoine"]
+      },
+      {
+        "id": "mikolajczak-nopopol-20260716-1287s",
+        "title": "21:27 à 22:24 · Ouverture de lieux frais dans les communes pendant les canicules",
+        "sourceId": "mikolajczak-nopopol-20260716-1287s",
+        "measureIds": ["mikolajczak-lieux-frais-canicule"]
+      },
+      {
+        "id": "mikolajczak-nopopol-20260716-2284s",
+        "title": "38:04 à 38:53 · Investissement nucléaire et recherche sur le devenir du combustible",
+        "sourceId": "mikolajczak-nopopol-20260716-2284s",
+        "measureIds": ["mikolajczak-recherche-cycle-combustible"]
+      },
+      {
+        "id": "mikolajczak-nopopol-20260716-2333s",
+        "title": "38:53 à 39:56 · Chauffage, déplacements et dépassement du budget carbone",
+        "sourceId": "mikolajczak-nopopol-20260716-2333s",
+        "measureIds": ["mikolajczak-budget-carbone-individuel"]
+      },
+      {
+        "id": "mikolajczak-nopopol-20260716-2411s",
+        "title": "40:11 à 40:32 · Même quota pour chacun",
+        "sourceId": "mikolajczak-nopopol-20260716-2411s",
+        "measureIds": ["mikolajczak-budget-carbone-individuel"]
+      },
+      {
+        "id": "mikolajczak-nopopol-20260716-2384s",
+        "title": "39:44 à 40:15 · Marché du carbone et utilisation possible des recettes",
+        "sourceId": "mikolajczak-nopopol-20260716-2384s",
+        "measureIds": ["mikolajczak-agence-marche-carbone"]
+      },
+      {
+        "id": "mikolajczak-nopopol-20260716-2115s",
+        "title": "35:15 à 35:50 · Rémunération des enseignants et moyens de l’école",
+        "sourceId": "mikolajczak-nopopol-20260716-2115s",
+        "measureIds": ["mikolajczak-salaires-enseignants"]
+      },
+      {
+        "id": "mikolajczak-nopopol-20260716-1551s",
+        "title": "25:51 à 26:48 · Compétences à développer face aux usages professionnels de l’IA",
+        "sourceId": "mikolajczak-nopopol-20260716-1551s",
+        "measureIds": ["mikolajczak-formation-esprit-critique-ia"]
+      },
+      {
+        "id": "mikolajczak-nopopol-20260716-2652s",
+        "title": "44:12 à 44:51 · Régime unique, répartition et prise en compte de la pénibilité",
+        "sourceId": "mikolajczak-nopopol-20260716-2652s",
+        "measureIds": [
+          "mikolajczak-regime-unique-repartition",
+          "mikolajczak-annuites-penibilite"
+        ]
+      },
+      {
+        "id": "mikolajczak-nopopol-20260716-2515s",
+        "title": "41:55 à 42:16 · Référence au contre-budget d’Équinoxe",
+        "sourceId": "mikolajczak-nopopol-20260716-2515s",
+        "measureIds": ["mikolajczak-baisse-hautes-pensions"]
+      },
+      {
+        "id": "mikolajczak-nopopol-20260716-2569s",
+        "title": "42:49 à 44:14 · Baisses envisagées et hésitations sur le seuil des pensions épargnées",
+        "sourceId": "mikolajczak-nopopol-20260716-2569s",
+        "measureIds": ["mikolajczak-baisse-hautes-pensions"]
+      }
+    ]
+  },
+  {
+    "sourceId": "batho-terra-nova-energie-20260625",
+    "perimeter": "Intervention et réponses de Delphine Batho sur les énergies fossiles, les réseaux, l’éolien, les déplacements et les centres de données",
+    "unit": "passage",
+    "checked": "2026-12-12",
+    "units": [
+      {
+        "id": "batho-terra-nova-energie-20260625-258s",
+        "title": "4:18 à 4:58 · Sortie des énergies fossiles et exceptions envisagées",
+        "sourceId": "batho-terra-nova-energie-20260625-258s",
+        "measureIds": ["batho-sortie-fossiles-usages"]
+      },
+      {
+        "id": "batho-terra-nova-energie-20260625-622s",
+        "title": "10:22 à 10:43 · Priorité aux économies d’énergie et de matières premières",
+        "sourceId": "batho-terra-nova-energie-20260625-622s",
+        "measureIds": ["batho-sortie-fossiles-usages"]
+      },
+      {
+        "id": "batho-terra-nova-energie-20260625-645s",
+        "title": "10:45 à 11:36 · Adaptation des infrastructures et partage de l’énergie produite localement",
+        "sourceId": "batho-terra-nova-energie-20260625-645s",
+        "measureIds": ["batho-reseaux-energie-adaptation"]
+      },
+      {
+        "id": "batho-terra-nova-energie-20260625-703s",
+        "title": "11:43 à 12:06 · Géothermie et réseaux de chaleur et de froid",
+        "sourceId": "batho-terra-nova-energie-20260625-703s",
+        "measureIds": ["batho-reseaux-chaleur-froid"]
+      },
+      {
+        "id": "batho-terra-nova-energie-20260625-833s",
+        "title": "13:53 à 14:47 · Concentration des éoliennes, paysages et choix des communes",
+        "sourceId": "batho-terra-nova-energie-20260625-833s",
+        "measureIds": ["batho-implantation-parcs-eoliens"]
+      },
+      {
+        "id": "batho-terra-nova-energie-20260625-588s",
+        "title": "9:48 à 10:18 · Projet de ligne électrique en Camargue et protection des zones humides",
+        "sourceId": "batho-terra-nova-energie-20260625-588s",
+        "measureIds": ["batho-ligne-aerienne-camargue"]
+      },
+      {
+        "id": "batho-terra-nova-energie-20260625-779s",
+        "title": "12:59 à 13:23 · Précision sur le tracé aérien",
+        "sourceId": "batho-terra-nova-energie-20260625-779s",
+        "measureIds": ["batho-ligne-aerienne-camargue"]
+      },
+      {
+        "id": "batho-terra-nova-energie-20260625-943s",
+        "title": "15:43 à 16:37 · Aménagement du territoire et trajets contraints",
+        "sourceId": "batho-terra-nova-energie-20260625-943s",
+        "measureIds": ["batho-rapprocher-domicile-travail"]
+      },
+      {
+        "id": "batho-terra-nova-energie-20260625-999s",
+        "title": "16:39 à 17:10 · Exemple des échanges de postes entre salariés",
+        "sourceId": "batho-terra-nova-energie-20260625-999s",
+        "measureIds": ["batho-rapprocher-domicile-travail"]
+      },
+      {
+        "id": "batho-terra-nova-energie-20260625-555s",
+        "title": "9:15 à 9:46 · Besoins des centres de données en eau et en énergie",
+        "sourceId": "batho-terra-nova-energie-20260625-555s",
+        "measureIds": ["batho-centres-donnees-ressources"]
+      },
+      {
+        "id": "batho-terra-nova-energie-20260625-1629s",
+        "title": "27:09 à 28:15 · Débat sur les usages de l’IA, la souveraineté et les terres agricoles",
+        "sourceId": "batho-terra-nova-energie-20260625-1629s",
+        "measureIds": ["batho-centres-donnees-ressources"]
+      }
+    ]
+  },
+  {
+    "sourceId": "rohou-limites-20261101",
+    "perimeter": "Passages sur la réparation des dégâts et la liberté de manifester",
+    "unit": "passage",
+    "checked": "2026-12-12",
+    "units": [
+      {
+        "id": "rohou-limites-20261101-219s",
+        "title": "3:39 à 5:01 · Responsabilité solidaire et risque de dissuader les manifestants",
+        "sourceId": "rohou-limites-20261101-219s",
+        "measureIds": ["rohou-responsabilite-degats-manifestations"]
+      },
+      {
+        "id": "rohou-limites-20261101-381s",
+        "title": "6:21 à 6:41 · Position sur le contrôle de constitutionnalité",
+        "sourceId": "rohou-limites-20261101-381s",
+        "measureIds": ["rohou-responsabilite-degats-manifestations"]
+      }
+    ]
+  },
+  {
+    "sourceId": "egger-praxis-20260704",
+    "perimeter": "Réponses de Clara Egger sur les promesses électorales et la rédaction des textes soumis à référendum",
+    "unit": "passage",
+    "checked": "2026-12-12",
+    "units": [
+      {
+        "id": "egger-praxis-20260704-198s",
+        "title": "3:18 à 4:35 · Engagement sur les biens personnels et incertitude sur sa portée juridique",
+        "sourceId": "egger-praxis-20260704-198s",
+        "measureIds": ["egger-engagement-notarie-biens"]
+      },
+      {
+        "id": "egger-praxis-20260704-1437s",
+        "title": "23:57 à 25:03 · Exemple hypothétique d’une initiative sur la sortie de l’euro",
+        "sourceId": "egger-praxis-20260704-1437s",
+        "measureIds": ["egger-initiative-texte-detaille"]
+      }
+    ]
+  },
+  {
+    "sourceId": "arthaud-egger-democratie-20260629",
+    "perimeter": "Réponses de Nathalie Arthaud à Clara Egger sur les principes de représentation du mouvement ouvrier",
+    "unit": "passage",
+    "checked": "2026-12-12",
+    "units": [
+      {
+        "id": "arthaud-egger-democratie-20260629-3669s",
+        "title": "1:01:09 à 1:01:32 · Niveau de vie et rémunération des représentants",
+        "sourceId": "arthaud-egger-democratie-20260629-3669s",
+        "measureIds": ["arthaud-remuneration-elus-salaire-moyen"]
+      },
+      {
+        "id": "arthaud-egger-democratie-20260629-3726s",
+        "title": "1:02:06 à 1:02:16 · Précision sur le salaire des élus",
+        "sourceId": "arthaud-egger-democratie-20260629-3726s",
+        "measureIds": ["arthaud-remuneration-elus-salaire-moyen"]
+      },
+      {
+        "id": "arthaud-egger-democratie-20260629-3688s",
+        "title": "1:01:28 à 1:02:11 · Possibilité pour les électeurs de révoquer leur représentant",
+        "sourceId": "arthaud-egger-democratie-20260629-3688s",
+        "measureIds": ["arthaud-revocation-elus"]
+      }
+    ]
+  },
+  {
+    "sourceId": "mathieu-meuzinfo-verdun-20260517",
+    "perimeter": "Passages de l’entretien à Verdun sur les pétitions et le choix des sujets soumis aux conventions citoyennes",
+    "unit": "passage",
+    "checked": "2026-12-12",
+    "units": [
+      {
+        "id": "mathieu-meuzinfo-verdun-20260517-1322s",
+        "title": "22:02 à 22:50 · Exemple d’une pétition visant à supprimer le recours au 49.3",
+        "sourceId": "mathieu-meuzinfo-verdun-20260517-1322s",
+        "measureIds": ["mathieu-petition-seuil-ric-verdun"]
+      },
+      {
+        "id": "mathieu-meuzinfo-verdun-20260517-1702s",
+        "title": "28:22 à 28:54 · Choix des sujets confiés à une convention citoyenne",
+        "sourceId": "mathieu-meuzinfo-verdun-20260517-1702s",
+        "measureIds": ["mathieu-citoyens-saisine-conventions"]
+      }
+    ]
+  },
+  {
+    "sourceId": "mlekuz-egger-democratie-20260517",
+    "perimeter": "Réponses de Manolo Mlekuz sur les rapports entre le président, le Premier ministre et le Parlement pendant les travaux de la constituante",
+    "unit": "passage",
+    "checked": "2026-12-12",
+    "units": [
+      {
+        "id": "mlekuz-egger-democratie-20260517-1036s",
+        "title": "17:16 à 17:59 · Dissolution initiale et conflit ultérieur entre gouvernement et députés",
+        "sourceId": "mlekuz-egger-democratie-20260517-1036s",
+        "measureIds": ["mlekuz-ecarter-nouvelle-dissolution"]
+      },
+      {
+        "id": "mlekuz-egger-democratie-20260517-3098s",
+        "title": "51:38 à 52:39 · Répartition des responsabilités en cas de crise majeure",
+        "sourceId": "mlekuz-egger-democratie-20260517-3098s",
+        "measureIds": ["mlekuz-gestion-crise-transition"]
+      }
+    ]
+  },
+  {
+    "sourceId": "legendre-presentation-20260820",
+    "perimeter": "Passage sur le rôle des maires et les services de proximité dans les campagnes",
+    "unit": "passage",
+    "checked": "2026-12-12",
+    "units": [
+      {
+        "id": "legendre-presentation-20260820-350s",
+        "title": "5:50 à 6:48 · Installation à la campagne, rôle des maires et exemple d’une maternité",
+        "sourceId": "legendre-presentation-20260820-350s",
+        "measureIds": ["legendre-reouverture-maternites-rurales"]
+      }
+    ]
   }
 ]

@@ -4980,6 +4980,7 @@ const additionalAnswers: Record<string, string[]> = {
     'mourguy-udg-concerter-omc-fmi-banque-mondiale-ong-v1',
   ],
   'retraites-conditions-depart': [
+    'mikolajczak-annuites-penibilite-v1',
     'glucksmann-prevoir-travail-plus-long-pour-carrieres-peu-penibles-v1',
     'retailleau-lci-indexer-age-retraite-esperance-de-vie-v1',
     'arthaud-retraites-tarbes-60-ans-37-5-annuites-v1',
@@ -5039,6 +5040,7 @@ const additionalAnswers: Record<string, string[]> = {
     'riner-travail-volontaire-v2',
   ],
   'climat-production-nucleaire': [
+    'mikolajczak-recherche-cycle-combustible-v1',
     'roussel-programme-construire-douze-petits-reacteurs-2050-v1',
     'roussel-lci-financer-nucleaire-sans-bailleurs-etrangers-v1',
     'retailleau-nov29-fixer-horizon-exploitation-reacteurs-80-ans-v1',
@@ -5134,6 +5136,7 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-fusionner-les-cotisations-sociales-et-la-csg-v1',
   ],
   'fiscalite-transmission-patrimoine': [
+    'mikolajczak-impot-unique-patrimoine-v1',
     'tondelier-renovations-thermiques-successions-v1',
     'polony-hauts-patrimoines-heritages-v1',
     'lepen-jeunes-abattement-parent-enfant-150000-v1',
@@ -5212,6 +5215,7 @@ const additionalAnswers: Record<string, string[]> = {
     'groupe-rn-creer-une-taxe-a-lembauche-dun-salarie-extra-europeen-v2',
   ],
   'soins-de-proximite': [
+    'legendre-reouverture-maternites-rurales-v1',
     'attal-elargir-contribution-professions-soins-proximite-v1',
     'polony-projet-garantir-equipe-traitante-six-mois-v1',
     'melenchon-livre-retablir-permanence-soins-medecins-obligatoire-v1',
@@ -5328,6 +5332,7 @@ const additionalAnswers: Record<string, string[]> = {
     'dupont-aignan-retablir-le-remboursement-de-lhomeopathie-v1',
   ],
   'institutions-declenchement-referendum': [
+    'mathieu-petition-seuil-ric-verdun-v1',
     'polony-institutions-referendums-v2',
     'mourguy-udg-referendum-initiative-populaire-v1',
     'mourguy-udg-consultations-le-jour-presidentielle-v1',
@@ -5599,6 +5604,7 @@ const additionalAnswers: Record<string, string[]> = {
     'philippe-construire-quatre-millions-de-logements-en-dix-ans-v2',
   ],
   'salaires-enseignants': [
+    'mikolajczak-salaires-enseignants-v1',
     'retailleau-primes-enseignants-affectations-difficiles-v1',
     'melenchon-livre-abroger-pacte-enseignant-v1',
     'hatchikian-salaires-enseignants-20-v1',
@@ -5655,6 +5661,8 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-abroger-parcoursup-etats-generaux-orientation-v1',
   ],
   'institutions-ecrire-constitution': [
+    'egger-initiative-texte-detaille-v1',
+    'mathieu-citoyens-saisine-conventions-v1',
     'glucksmann-confiance-censure-constructive-49-3-v1',
     'durif-monarchie-v2',
     'marchal-respecter-procedure-revision-article-89-v1',
@@ -5713,6 +5721,7 @@ const additionalAnswers: Record<string, string[]> = {
     'cheve-deposer-soutenir-avis-v1',
   ],
   'retraites-protection-revenus': [
+    'mikolajczak-baisse-hautes-pensions-v1',
     'polony-desindexer-pensions-2500-euros-v1',
     'kazib-calculer-pension-dix-meilleures-annees-v1',
     'villepin-fixer-valeur-point-retraite-annuellement-v1',
@@ -5742,6 +5751,7 @@ const additionalAnswers: Record<string, string[]> = {
     'pic-socle-solidarite-nationale-v1',
   ],
   'retraites-financement-regimes': [
+    'mikolajczak-regime-unique-repartition-v1',
     'polony-contribution-automatisation-dividendes-v1',
     'mourguy-udg-concerter-repartition-capitalisation-retraites-v1',
     'lisnard-nov29-capital-retraite-au-choix-v1',
@@ -5832,6 +5842,7 @@ const additionalAnswers: Record<string, string[]> = {
     'marchal-agir-regimes-speciaux-pensions-hautes-v1',
   ],
   'retraites-penibilite': [
+    'mikolajczak-annuites-penibilite-v1',
     'tondelier-penibilite-marins-mentorat-v1',
     'tondelier-sante-environnementale-declaration-exposition-retraite-v1',
     'marchal-depart-60-penibilite-v1',
@@ -5844,6 +5855,7 @@ const additionalAnswers: Record<string, string[]> = {
     'asselineau-faire-dependre-depart-retraite-duree-cotisation-v1',
   ],
   'climat-avenir-eolien': [
+    'batho-implantation-parcs-eoliens-v1',
     'asselineau-moratoire-immediat-eoliennes-v1',
     'mourguy-udg-developper-eolien-et-solaire-raisonnes-v1',
     'dupont-aignan-programme-stopper-projets-eoliens-v1',
@@ -6161,6 +6173,8 @@ const additionalAnswers: Record<string, string[]> = {
     'ps-rendre-les-pollueurs-legalement-redevables-des-couts-de-depollution-de-leau-v1',
   ],
   'institutions-revocation-elus': [
+    'bascunana-revocation-conseil-v1',
+    'arthaud-revocation-elus-v1',
     'hatchikian-revoquer-maires-presidents-departement-v1',
     'hatchikian-suspendre-mandat-apres-trois-avertissements-v1',
     'hatchikian-revoquer-elus-activite-privee-cachee-v1',
@@ -6381,6 +6395,7 @@ const additionalAnswers: Record<string, string[]> = {
     'collovati-supprimer-subventions-entreprises-v1',
   ],
   'institutions-dissolution-assemblee': [
+    'mlekuz-ecarter-nouvelle-dissolution-v1',
     'villepin-synthese-dissoudre-assemblee-apres-cent-jours-sans-investiture-v1',
     'darboux-dissolution-unilaterale-v1',
     'collovati-dissolution-assemblee-2027-v1',
@@ -6511,6 +6526,7 @@ const additionalAnswers: Record<string, string[]> = {
     'tinland-revenu-universel-v1',
   ],
   'sante-organisation-hospitaliere': [
+    'legendre-reouverture-maternites-rurales-v1',
     'polony-remuneration-internes-medecine-v1',
     'roussel-programme-creer-cent-mille-emplois-hopital-public-v1',
     'groupe-rn-moratoire-fermetures-lits-hopitaux-v1',
@@ -7200,6 +7216,9 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-frais-etudes-etudiants-etrangers-v1',
   ],
   'climat-pilotage-transition': [
+    'mikolajczak-budget-carbone-individuel-v1',
+    'mikolajczak-agence-marche-carbone-v1',
+    'batho-rapprocher-domicile-travail-v1',
     'melenchon-pole-bancaire-exclure-les-projets-polluants-v1',
     'melenchon-livre-associer-communes-investissements-transition-v1',
     'hatchikian-supprimer-ademe-transferer-missions-v1',
@@ -7246,6 +7265,8 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-supprimer-ademe-v1',
   ],
   'climat-risques-naturels': [
+    'mikolajczak-lieux-frais-canicule-v1',
+    'batho-reseaux-energie-adaptation-v1',
     'melenchon-bourget-etat-urgence-ecologique-requisitions-cata-v1',
     'philippe-produire-en-france-des-avions-de-lutte-contre-les-feux-de-foret-v1',
     'melenchon-programme-renover-infrastructures-climat-v1',
@@ -7339,6 +7360,7 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-repartir-quotas-peche-artisanale-v1',
   ],
   'climat-protection-biodiversite': [
+    'batho-ligne-aerienne-camargue-v1',
     'mourguy-udg-enrayer-declin-des-abeilles-v1',
     'mourguy-udg-appliquer-convention-washington-especes-menacees-v1',
     'mourguy-udg-proteger-zones-humides-urbanisation-v1',
@@ -8085,6 +8107,7 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-fonds-europeen-organisations-feministes-v1',
   ],
   'institutions-associations-et-libertes': [
+    'rohou-responsabilite-degats-manifestations-v1',
     'place-publique-acte-i-soutenir-interventions-associatives-discriminations-ecole-v1',
     'hatchikian-subventions-associations-interventions-scolaires-v1',
     'hatchikian-fin-aides-ong-hors-france-v1',
@@ -8108,6 +8131,7 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-fin-subventions-associations-politisees-v1',
   ],
   'education-enseignements': [
+    'mikolajczak-formation-esprit-critique-ia-v1',
     'polony-ouvrir-disciplines-technologiques-lycee-v1',
     'mourguy-udg-enseigner-histoire-genocides-tout-parcours-scolaire-v1',
     'mourguy-udg-enseigner-grands-principes-religions-ecole-v1',
@@ -8544,6 +8568,7 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-exonerer-cfe-part-industrielle-v1',
   ],
   'fiscalite-patrimoine-et-revenus': [
+    'mikolajczak-impot-unique-patrimoine-v1',
     'polony-hauts-patrimoines-heritages-v1',
     'attal-imposition-minimale-grandes-fortunes-v1',
     'retailleau-nov29-rescrit-fiscal-rapide-gains-actionnariat-salarie-v1',
@@ -8990,6 +9015,7 @@ const additionalAnswers: Record<string, string[]> = {
     'renaissance-regalien-arcom-analyse-biais-plateformes-v1',
   ],
   'climat-mobilite-electrique': [
+    'batho-rapprocher-domicile-travail-v1',
     'villepin-leasing-social-electrique-v1',
     'melenchon-programme-diffuser-voitures-electriques-legeres-v1',
     'ps-securites-leasing-electriques-occasion-zfe-v1',
@@ -9202,6 +9228,7 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-lr-doctrine-continuite-services-isolement-v1',
   ],
   'numerique-regulation-ia': [
+    'batho-centres-donnees-ressources-v1',
     'melenchon-bourget-rejoindre-regulation-mondiale-ia-v1',
     'ps-societe-presumer-entrainement-ia-oeuvres-droit-auteur-v1',
     'villepin-chronique-renoncer-modeles-ia-hors-seuils-danger-v1',
@@ -9505,6 +9532,9 @@ const additionalAnswers: Record<string, string[]> = {
     'branco-voie-restreindre-publicite-espace-public-v1',
   ],
   'institutions-mandat-et-remuneration': [
+    'bascunana-revocation-conseil-v1',
+    'egger-engagement-notarie-biens-v1',
+    'arthaud-remuneration-elus-salaire-moyen-v1',
     'roussel-lci-envisager-non-cumul-indemnites-mandats-v1',
     'hatchikian-fixer-indemnite-parlementaire-6000-francs-v1',
     'hatchikian-supprimer-retraites-a-vie-avantages-anciens-elus-v1',
@@ -9564,6 +9594,7 @@ const additionalAnswers: Record<string, string[]> = {
     'villepin-programme-proposition-17-v1',
   ],
   'retraites-organisation-regimes-solidarite': [
+    'mikolajczak-regime-unique-repartition-v1',
     'mourguy-udg-unifier-calcul-pensions-vingt-quatre-derniers-mois-v1',
     'mourguy-udg-envisager-retraite-points-plutot-annuites-v2',
     'mourguy-udg-dix-dernieres-annees-calcul-pension-v2',
@@ -9620,6 +9651,7 @@ const additionalAnswers: Record<string, string[]> = {
     'villepin-programme-proposition-192-v1',
   ],
   'climat-ressource-en-eau': [
+    'batho-centres-donnees-ressources-v1',
     'ps-securites-vegetaliser-zones-tampons-moitie-rivieres-v1',
     'retailleau-2026-reutiliser-eaux-usees-adaptation-v1',
     'tondelier-montagne-reserver-retenues-collinaires-usages-agricoles-v1',
@@ -9834,6 +9866,7 @@ const additionalAnswers: Record<string, string[]> = {
     'dupont-aignan-constituer-des-stocks-publics-permanents-dequipements-sanitaires-v1',
   ],
   'institutions-transparence-probite': [
+    'egger-engagement-notarie-biens-v1',
     'retailleau-2026-ministres-rendre-compte-trimestriellement-v1',
     'tondelier-durcir-prise-illegale-interets-v1',
     'tondelier-sante-environnementale-rendez-vous-lobby-ministres-v1',
@@ -10037,6 +10070,10 @@ const additionalAnswers: Record<string, string[]> = {
     'dupont-aignan-financement-creer-label-participation-gaullienne-v1',
   ],
   'institutions-organisation-gouvernement': [
+    'bascunana-conseil-sept-collegial-v1',
+    'bascunana-conseil-sept-composition-v1',
+    'mlekuz-ecarter-nouvelle-dissolution-v1',
+    'mlekuz-gestion-crise-transition-v1',
     'mourguy-udg-elire-premier-ministre-suffrage-universel-v2',
     'lepen-outremer-ministere-domaine-maritime-v1',
     'lepen-outremer-conseil-interministeriel-v1',
@@ -10213,6 +10250,7 @@ const additionalAnswers: Record<string, string[]> = {
     'hatchikian-sanctionner-censure-politique-plateformes-v1',
   ],
   'institutions-parrainages-presidentiels': [
+    'bascunana-confidentialite-parrainages-v1',
     'hatchikian-parrainage-presidentielle-100000-electeurs-v1',
   ],
   'numerique-identite-numerique': [
@@ -10451,6 +10489,9 @@ const additionalAnswers: Record<string, string[]> = {
     'becht-construire-des-partenariats-technologiques-et-energetiques-dans-lindo-pacifiqu-v1',
   ],
   'climat-politique-energetique': [
+    'batho-sortie-fossiles-usages-v1',
+    'batho-reseaux-energie-adaptation-v1',
+    'batho-ligne-aerienne-camargue-v1',
     'glucksmann-contrats-etat-regions-production-renouvelable-v1',
     'zemmour-supprimer-subventions-eoliennes-v1',
     'zemmour-relever-prix-vente-electricite-nucleaire-partenaires-v1',
@@ -10482,6 +10523,7 @@ const additionalAnswers: Record<string, string[]> = {
     'renaissance-regalien-transposer-pacte-europeen-asile-v1',
   ],
   'institutions-organisation-scrutin': [
+    'bascunana-vote-distance-papier-v1',
     'mourguy-udg-maintenir-le-vote-facultatif-v1',
     'villepin-recommencer-une-election-si-le-vote-blanc-atteint-50-v1',
     'place-publique-inscrire-automatiquement-electeurs-v1',
@@ -10535,6 +10577,7 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-moderniser-abattoirs-et-experimenter-unites-mobiles-v1',
   ],
   'climat-production-chaleur-renouvelable': [
+    'batho-reseaux-chaleur-froid-v1',
     'batho-geothermie-autoconsommation-v1',
     'bouamrane-nucleaire-geothermie-sortie-fossiles-v1',
     'philippe-geothermie-biomethane-v1',
@@ -10664,7 +10707,13 @@ const additionalAnswers: Record<string, string[]> = {
   'justice-familiale': [
     'villepin-informer-le-juge-aux-affaires-familiales-en-cas-de-violences-dun-parent-sur-son-v1',
   ],
-  'institutions-modes-de-scrutin-citoyen': ['villepin-referendum-citoyen-v1'],
+  'institutions-modes-de-scrutin-citoyen': [
+    'bascunana-referendums-trimestriels-v1',
+    'bascunana-tirage-sort-questions-v1',
+    'bascunana-vote-distance-papier-v1',
+    'egger-initiative-texte-detaille-v1',
+    'villepin-referendum-citoyen-v1',
+  ],
   'institutions-nationalisations-secteurs-strategiques': [
     'roussel-pcf-nationaliser-arcelormittal-france-v1',
     'roussel-nationalisation-total-v1',
@@ -10701,6 +10750,7 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-nationalite-logement-social-v1',
   ],
   'institutions-concertation-reformes': [
+    'mathieu-citoyens-saisine-conventions-v1',
     'retailleau-lr-regles-commissions-reforme-avant-projets-publics-v1',
   ],
   'social-lutte-fraude-et-erreur': [
