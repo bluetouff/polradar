@@ -1,6 +1,7 @@
 .press-desk {
   --press-night: #102735;
   --press-green: #b4e3d8;
+  overflow-wrap: anywhere;
   display: grid;
   gap: clamp(1.2rem, 3vw, 2.3rem);
   color: var(--ink);
@@ -206,7 +207,7 @@
 }
 .press-assets {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
   gap: 0.7rem;
 }
 .press-assets a {
@@ -234,6 +235,7 @@
 }
 .brand-proof {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   min-height: 6rem;
   padding: 0.9rem;
@@ -247,7 +249,7 @@
 }
 .brand-proof img {
   max-width: 100%;
-  width: 8.5rem;
+  width: 11rem;
   height: auto;
 }
 .press-material p {
@@ -273,8 +275,9 @@
   outline-color: #c3f1e6;
 }
 @media (max-width: 810px) {
-  .press-lead {
-    grid-template-columns: 1fr;
+  .press-lead,
+  .press-split {
+    grid-template-columns: minmax(0, 1fr);
   }
   .press-snapshot {
     border-inline-start: none;
@@ -290,9 +293,6 @@
     flex-direction: column-reverse;
     justify-content: flex-end;
     padding-block-end: 0.45rem;
-  }
-  .press-split {
-    grid-template-columns: 1fr;
   }
 }
 @media (max-width: 650px) {

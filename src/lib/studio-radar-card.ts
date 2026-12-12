@@ -36,14 +36,13 @@ const colors = { a: '#216761', b: '#62517a' };
 const serif = 'Georgia, Times New Roman, serif';
 const brand = logo
   .replace(
-    'width="208" height="48"',
-    `x="${inset}" y="9" width="104" height="24"`,
+    'width="252" height="48"',
+    `x="${inset}" y="9" width="126" height="24"`,
   )
   .replace(
     'role="img" aria-labelledby="titre"',
     'data-studio-logo="polradar" aria-hidden="true"',
-  )
-  .replaceAll('var(--logo-signal, currentColor)', colors.a);
+  );
 
 function label(
   value: string,

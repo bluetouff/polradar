@@ -78,18 +78,6 @@
   .publication-header .wordmark:hover {
     color: #f5f8f9;
   }
-  .wordmark .brand-signature,
-  .footer-brand .brand-signature {
-    display: block;
-    width: clamp(8rem, 17vw, 12.9rem);
-    height: auto;
-    aspect-ratio: 208 / 48;
-    background: url('/marque/polradar-clair.svg') left center / contain
-      no-repeat;
-    overflow: hidden;
-    text-indent: -100vw;
-    white-space: nowrap;
-  }
   .publication-header .rail-brand .election-year {
     color: var(--ice);
   }
@@ -151,7 +139,7 @@
   }
   @media (max-width: 540px) {
     .masthead-actions > a {
-      width: 2.75rem;
+      width: 44px;
       padding-inline: 0.35rem;
     }
     .masthead-actions .support-label,
@@ -741,16 +729,6 @@
 .evidence-stage:not(:has(section:not([hidden]))),
 .vote-stage:not(:has(section:not([hidden]))) {
   display: none;
-}
-
-@media (forced-colors: active) {
-  .wordmark .brand-signature,
-  .footer-brand .brand-signature {
-    background: none;
-    text-indent: 0;
-    width: auto;
-    aspect-ratio: auto;
-  }
 }
 
 /* Shared page rhythm keeps the first result close to the heading. */
