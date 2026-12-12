@@ -173,6 +173,14 @@ test('French source corrections preserve the current measure and its documentary
   );
 });
 
+test('The previous teacher pay range remains available in the English history', () => {
+  const versions = data('english-policy-versions.json');
+  assert.match(
+    versions['polony-hausse-remuneration-enseignants-vingt-trente-v2'][1],
+    /raise teachers’ pay by 20% to 30%/i,
+  );
+});
+
 test('English proposals keep the direction and scope of quantitative conditions', () => {
   const cases = [
     [
@@ -298,7 +306,12 @@ test('English proposals keep the direction and scope of quantitative conditions'
     [
       'polony-hausse-remuneration-enseignants-vingt-trente',
       1,
-      /raise teachers’ pay by 20% to 30%/i,
+      /raise teachers’ pay by at least 20%/i,
+    ],
+    [
+      'polony-hausse-remuneration-enseignants-vingt-trente',
+      2,
+      /mid-career teachers.*previously suggested a range of 20% to 30%.*no upper limit/i,
     ],
     [
       'zemmour-equilibre-budgetaire-2032',

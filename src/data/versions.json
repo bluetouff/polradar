@@ -353739,5 +353739,1165 @@
       "edition": "Gabriel Attal, vidéo sur la justice du 25 novembre 2026",
       "checked": "2026-12-12"
     }
+  },
+  {
+    "id": "polony-salaires-250-euros-nets-v1",
+    "measureId": "polony-salaires-250-euros-nets",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-12",
+    "recordedAt": "2026-12-12T10:54:44.280Z",
+    "summary": "Ajout à partir du livret des quinze mesures de Natacha Polony.",
+    "snapshot": {
+      "title": "Augmenter le salaire net de 250 € par mois jusqu’à 4 500 € brut",
+      "description": "Natacha Polony veut transférer une partie des cotisations salariales et patronales vers la contribution sociale généralisée (CSG). Sur franceinfo, elle estime le coût à 50 milliards d’euros sans préciser la période couverte. Elle prévoit de détailler ses calculs en janvier 2027.",
+      "beneficiaries": "Salariés jusqu’à 4 500 € brut par mois.",
+      "timing": null,
+      "financing": "Élargir les revenus soumis à la CSG pour compenser une partie des cotisations.",
+      "metrics": [],
+      "amounts": [
+        {
+          "label": "Hausse mensuelle",
+          "value": 250,
+          "unit": "euros",
+          "period": "mois",
+          "basis": "net",
+          "condition": "Jusqu’à 4 500 € brut par mois.",
+          "sourceId": "polony-quinze-mesures-2027"
+        },
+        {
+          "label": "Plafond salarial",
+          "value": 4500,
+          "unit": "euros",
+          "period": "mois",
+          "basis": "brut",
+          "condition": "Seuil pour la hausse de 250 € nets.",
+          "sourceId": "polony-quinze-mesures-2027"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "polony-quinze-mesures-2027",
+          "locator": "Page 4 · Mesure 1",
+          "fragment": "page=4",
+          "fields": ["beneficiaries", "financing"]
+        },
+        {
+          "sourceId": "polony-quinze-mesures-2027",
+          "locator": "Page 19 · Calendrier du chiffrage et financement de la protection sociale",
+          "fragment": "page=19"
+        },
+        {
+          "sourceId": "polony-franceinfo-20261212-salaires",
+          "locator": "7 min 59 s à 9 min 42 s · Cotisations, CSG et estimation du coût"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Natacha Polony · 15 mesures pour changer la France",
+      "checked": "2026-12-12"
+    }
+  },
+  {
+    "id": "polony-orienter-epargne-fonds-souverain-v3",
+    "measureId": "polony-orienter-epargne-fonds-souverain",
+    "number": 3,
+    "kind": "programme",
+    "observedOn": "2026-12-12",
+    "recordedAt": "2026-12-12T10:54:44.280Z",
+    "summary": "Précisions du livret des quinze mesures de Natacha Polony.",
+    "snapshot": {
+      "title": "Doter un fonds souverain d’au moins 400 milliards d’euros pour l’industrie",
+      "description": "Le fonds investirait 27 milliards d’euros par an pendant quinze ans. Une loi de programmation orienterait les investissements vers sept filières. Natacha Polony vise un million d’emplois industriels directs d’ici 2040.",
+      "beneficiaries": null,
+      "timing": "Investissements sur quinze ans. Objectif d’emploi à l’horizon 2040.",
+      "financing": "Incitations fiscales pour attirer notamment l’épargne des ménages français.",
+      "metrics": [
+        {
+          "key": "dotation",
+          "label": "Dotation minimale",
+          "value": 400,
+          "unit": "milliards d’euros",
+          "condition": "Capital du fonds, distinct des investissements annuels.",
+          "sourceId": "polony-quinze-mesures-2027"
+        },
+        {
+          "key": "emplois",
+          "label": "Objectif industriel",
+          "value": 1000000,
+          "unit": "emplois directs",
+          "condition": "D’ici 2040.",
+          "sourceId": "polony-quinze-mesures-2027"
+        }
+      ],
+      "amounts": [
+        {
+          "label": "Investissement annuel",
+          "value": 27000000000,
+          "unit": "euros",
+          "period": "an",
+          "basis": "non-applicable",
+          "condition": "Pendant quinze ans dans sept filières stratégiques.",
+          "sourceId": "polony-quinze-mesures-2027"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "polony-quinze-mesures-2027",
+          "locator": "Page 5 · Mesure 2",
+          "fragment": "page=5",
+          "fields": ["timing", "financing"]
+        },
+        {
+          "sourceId": "polony-bfm-business-2026-11-09",
+          "locator": "05:30–05:52 · Épargne des ménages, filières industrielles et fonds souverain"
+        },
+        {
+          "sourceId": "polony-grand-oral-20261206-1351s",
+          "locator": "22 min 31 s à 22 min 45 s · Épargne des Français et financement en fonds propres"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Natacha Polony · 15 mesures pour changer la France",
+      "checked": "2026-12-12"
+    }
+  },
+  {
+    "id": "polony-commande-production-v4",
+    "measureId": "polony-commande-production",
+    "number": 4,
+    "kind": "programme",
+    "observedOn": "2026-12-12",
+    "recordedAt": "2026-12-12T10:54:44.280Z",
+    "summary": "Précisions du livret des quinze mesures de Natacha Polony.",
+    "snapshot": {
+      "title": "Donner la priorité à la production française puis européenne dans la commande publique",
+      "description": "Natacha Polony propose cet ordre de préférence à l’État, aux collectivités et aux établissements publics. Pour les achats agricoles, elle a également défendu une priorité locale, notamment dans les cantines de La Réunion.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "polony-quinze-mesures-2027",
+          "locator": "Page 6 · Mesure 3",
+          "fragment": "page=6"
+        },
+        {
+          "sourceId": "polony-inter-production-octobre",
+          "locator": "Compte rendu de l’entretien à France Inter, mesures sur la production."
+        },
+        {
+          "sourceId": "polony-food-2026-11-19-achats",
+          "locator": "28:43–29:15 · Achats publics de produits agricoles"
+        },
+        {
+          "sourceId": "polony-zinfos-reunion-2026",
+          "locator": "Question sur la priorité aux produits réunionnais dans les cantines publiques."
+        },
+        {
+          "sourceId": "polony-projet-paysans",
+          "locator": "Acheter français dans les cantines publiques · vidéo à 10:20",
+          "fragment": ":~:text=Acheter%20fran%C3%A7ais%20dans%20les%20cantines%20publiques"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Natacha Polony · 15 mesures pour changer la France",
+      "checked": "2026-12-12"
+    }
+  },
+  {
+    "id": "polony-plafonner-geler-loyers-v1",
+    "measureId": "polony-plafonner-geler-loyers",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-12",
+    "recordedAt": "2026-12-12T10:54:44.280Z",
+    "summary": "Ajout à partir du livret des quinze mesures de Natacha Polony.",
+    "snapshot": {
+      "title": "Geler cinq ans les loyers nouvellement plafonnés, sauf amélioration du logement",
+      "description": "Un barème national de points déterminerait le loyer maximal selon la surface, le confort, l’énergie et l’état du logement. Le gel concernerait les logements soumis au nouveau plafond.",
+      "beneficiaries": null,
+      "timing": "Cinq ans à compter du plafonnement, sauf amélioration du logement.",
+      "financing": null,
+      "metrics": [
+        {
+          "key": "gel",
+          "label": "Gel du loyer",
+          "value": 5,
+          "unit": "ans",
+          "condition": "Loyers nouvellement plafonnés, sauf amélioration du logement.",
+          "sourceId": "polony-quinze-mesures-2027"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "polony-quinze-mesures-2027",
+          "locator": "Page 7 · Mesure 4",
+          "fragment": "page=7",
+          "fields": ["timing"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Natacha Polony · 15 mesures pour changer la France",
+      "checked": "2026-12-12"
+    }
+  },
+  {
+    "id": "polony-contribution-automatisation-dividendes-v1",
+    "measureId": "polony-contribution-automatisation-dividendes",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-12",
+    "recordedAt": "2026-12-12T10:54:44.280Z",
+    "summary": "Ajout à partir du livret des quinze mesures de Natacha Polony.",
+    "snapshot": {
+      "title": "Taxer les gains de l’IA et de la robotisation versés en dividendes",
+      "description": "La contribution sociale porterait sur les gains d’automatisation qui alimentent les dividendes. Elle servirait à financer les retraites, la reconversion des salariés concernés et une baisse des prélèvements sur le travail. Le taux reste à définir.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "polony-quinze-mesures-2027",
+          "locator": "Page 8 · Mesure 5",
+          "fragment": "page=8"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Natacha Polony · 15 mesures pour changer la France",
+      "checked": "2026-12-12"
+    }
+  },
+  {
+    "id": "polony-ecoles-normales-formation-enseignants-v2",
+    "measureId": "polony-ecoles-normales-formation-enseignants",
+    "number": 2,
+    "kind": "programme",
+    "observedOn": "2026-12-12",
+    "recordedAt": "2026-12-12T10:54:44.280Z",
+    "summary": "Précisions du livret des quinze mesures de Natacha Polony.",
+    "snapshot": {
+      "title": "Prévoir 100 heures annuelles de formation sur le temps de service des enseignants",
+      "description": "Natacha Polony veut recréer des écoles normales pour la formation initiale et continue. De l’école au lycée, elle fixe un objectif de 100 heures par an intégrées au service, notamment pour l’apprentissage des savoirs fondamentaux.",
+      "beneficiaries": "Professeurs de l’école au lycée.",
+      "timing": null,
+      "financing": null,
+      "metrics": [
+        {
+          "key": "formation",
+          "label": "Objectif de formation continue",
+          "value": 100,
+          "unit": "heures par an",
+          "condition": "Temps compris dans le service des enseignants.",
+          "sourceId": "polony-quinze-mesures-2027"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "polony-quinze-mesures-2027",
+          "locator": "Page 9 · Mesure 6",
+          "fragment": "page=9",
+          "fields": ["beneficiaries"]
+        },
+        {
+          "sourceId": "polony-bfmtv-2026-11-24-formation",
+          "locator": "18:26–18:59 · Formation des enseignants"
+        },
+        {
+          "sourceId": "polony-ecole-2026-11-05-formation",
+          "locator": "0:59–1:05 · Présentation des écoles normales et de la formation"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Natacha Polony · 15 mesures pour changer la France",
+      "checked": "2026-12-12"
+    }
+  },
+  {
+    "id": "polony-hausse-remuneration-enseignants-vingt-trente-v3",
+    "measureId": "polony-hausse-remuneration-enseignants-vingt-trente",
+    "number": 3,
+    "kind": "programme",
+    "observedOn": "2026-12-12",
+    "recordedAt": "2026-12-12T10:54:44.280Z",
+    "summary": "Précisions du livret des quinze mesures de Natacha Polony.",
+    "snapshot": {
+      "title": "Augmenter d’au moins 20 % la rémunération des enseignants",
+      "description": "Le livret fixe un minimum de 20 % et donne la priorité aux milieux de carrière. Natacha Polony avait évoqué une fourchette de 20 à 30 % dans un entretien antérieur. Le livret ne reprend pas de plafond.",
+      "beneficiaries": "Enseignants, en particulier en milieu de carrière.",
+      "timing": null,
+      "financing": null,
+      "metrics": [
+        {
+          "key": "hausse",
+          "label": "Hausse minimale",
+          "value": 20,
+          "unit": "%",
+          "condition": "Effort particulier en milieu de carrière.",
+          "sourceId": "polony-quinze-mesures-2027"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "polony-quinze-mesures-2027",
+          "locator": "Page 9 · Mesure 6",
+          "fragment": "page=9",
+          "fields": ["beneficiaries"]
+        },
+        {
+          "sourceId": "polony-zinfos-reunion-2026",
+          "locator": "Rémunération des enseignants",
+          "fragment": ":~:text=c%E2%80%99est%20pour%20les%20enseignants"
+        },
+        {
+          "sourceId": "polony-ecole-2026-11-05-enseignants",
+          "locator": "2:18–2:24 · Annonce d’une hausse de 20 % pour les enseignants"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Natacha Polony · 15 mesures pour changer la France",
+      "checked": "2026-12-12"
+    }
+  },
+  {
+    "id": "polony-evaluations-nationales-certifications-anonymes-v3",
+    "measureId": "polony-evaluations-nationales-certifications-anonymes",
+    "number": 3,
+    "kind": "programme",
+    "observedOn": "2026-12-12",
+    "recordedAt": "2026-12-12T10:54:44.280Z",
+    "summary": "Précisions du livret des quinze mesures de Natacha Polony.",
+    "snapshot": {
+      "title": "Créer des certifications anonymes de la sixième à la terminale",
+      "description": "Un organisme public indépendant préparerait les épreuves de lecture, d’écriture ou de calcul. Chaque élève pourrait les repasser à volonté. Les niveaux atteints serviraient de repères pour accéder aux études supérieures, sans règle de sélection précisée.",
+      "beneficiaries": null,
+      "timing": "De la sixième à la terminale, au rythme de chaque élève.",
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "polony-quinze-mesures-2027",
+          "locator": "Page 10 · Mesure 7",
+          "fragment": "page=10",
+          "fields": ["timing"]
+        },
+        {
+          "sourceId": "polony-bfmtv-2026-11-24-evaluations",
+          "locator": "19:32–19:43 · Évaluations et certifications anonymes"
+        },
+        {
+          "sourceId": "polony-grand-oral-20261206-2257s",
+          "locator": "37 min 37 s à 37 min 49 s · Certifications anonymes pour situer le niveau des élèves"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Natacha Polony · 15 mesures pour changer la France",
+      "checked": "2026-12-12"
+    }
+  },
+  {
+    "id": "polony-ouvrir-disciplines-technologiques-lycee-v1",
+    "measureId": "polony-ouvrir-disciplines-technologiques-lycee",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-12",
+    "recordedAt": "2026-12-12T10:54:44.280Z",
+    "summary": "Ajout à partir du livret des quinze mesures de Natacha Polony.",
+    "snapshot": {
+      "title": "Ouvrir les disciplines technologiques à tous les lycéens et supprimer les séries dédiées",
+      "description": "Natacha Polony propose de supprimer les voies technologiques du bac. Tous les lycéens pourraient étudier notamment la gestion, les techniques industrielles et les sciences médico-sociales.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "polony-quinze-mesures-2027",
+          "locator": "Page 11 · Mesure 8",
+          "fragment": "page=11"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Natacha Polony · 15 mesures pour changer la France",
+      "checked": "2026-12-12"
+    }
+  },
+  {
+    "id": "polony-places-superieur-metiers-prioritaires-v1",
+    "measureId": "polony-places-superieur-metiers-prioritaires",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-12",
+    "recordedAt": "2026-12-12T10:54:44.280Z",
+    "summary": "Ajout à partir du livret des quinze mesures de Natacha Polony.",
+    "snapshot": {
+      "title": "Planifier les places dans le supérieur sur quinze ans et renforcer les bourses des filières prioritaires",
+      "description": "L’État orienterait les ouvertures de places en fonction des besoins de recrutement, notamment en santé, en ingénierie et dans l’enseignement. Les étudiants des filières retenues auraient aussi priorité pour le logement étudiant.",
+      "beneficiaries": "Étudiants des formations jugées prioritaires.",
+      "timing": "Loi de programmation sur quinze ans.",
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "polony-quinze-mesures-2027",
+          "locator": "Page 11 · Mesure 8",
+          "fragment": "page=11",
+          "fields": ["beneficiaries", "timing"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Natacha Polony · 15 mesures pour changer la France",
+      "checked": "2026-12-12"
+    }
+  },
+  {
+    "id": "polony-institutions-referendums-v2",
+    "measureId": "polony-institutions-referendums",
+    "number": 2,
+    "kind": "programme",
+    "observedOn": "2026-12-12",
+    "recordedAt": "2026-12-12T10:54:44.280Z",
+    "summary": "Précisions du livret des quinze mesures de Natacha Polony.",
+    "snapshot": {
+      "title": "Instaurer trois référendums d’initiative citoyenne hors lois budgétaires",
+      "description": "Pour modifier la Constitution, il faudrait réunir un million de signatures en dix-huit mois. Avec 500 000 signatures, les citoyens pourraient proposer une loi en un an ou demander l’abrogation d’une loi récemment votée en cent jours. Les lois budgétaires seraient exclues.",
+      "beneficiaries": null,
+      "timing": "Dix-huit mois pour la Constitution, un an pour proposer une loi, cent jours pour demander une abrogation.",
+      "financing": null,
+      "metrics": [
+        {
+          "key": "constitution",
+          "label": "Révision de la Constitution",
+          "value": 1000000,
+          "unit": "signatures",
+          "condition": "En dix-huit mois.",
+          "sourceId": "polony-quinze-mesures-2027"
+        },
+        {
+          "key": "loi",
+          "label": "Proposition de loi",
+          "value": 500000,
+          "unit": "signatures",
+          "condition": "En un an, hors lois budgétaires.",
+          "sourceId": "polony-quinze-mesures-2027"
+        },
+        {
+          "key": "abrogation",
+          "label": "Demande d’abrogation",
+          "value": 500000,
+          "unit": "signatures",
+          "condition": "En cent jours pour une loi nouvellement votée, hors lois budgétaires.",
+          "sourceId": "polony-quinze-mesures-2027"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "polony-quinze-mesures-2027",
+          "locator": "Page 12 · Mesure 9",
+          "fragment": "page=12",
+          "fields": ["timing"]
+        },
+        {
+          "sourceId": "polony-vision",
+          "locator": "Ma vision : consultation du peuple et respect du résultat des référendums"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Natacha Polony · 15 mesures pour changer la France",
+      "checked": "2026-12-12"
+    }
+  },
+  {
+    "id": "polony-prison-ferme-premiere-condamnation-v1",
+    "measureId": "polony-prison-ferme-premiere-condamnation",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-12",
+    "recordedAt": "2026-12-12T10:54:44.280Z",
+    "summary": "Ajout à partir du livret des quinze mesures de Natacha Polony.",
+    "snapshot": {
+      "title": "Appliquer des peines planchers de prison dès la première condamnation pour certaines infractions",
+      "description": "Natacha Polony vise les violences physiques volontaires, les infractions commises avec une arme et le narcotrafic. Les peines de prison seraient courtes, immédiates et incompressibles. Le texte ne fixe pas leur durée.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "polony-quinze-mesures-2027",
+          "locator": "Page 13 · Mesure 10",
+          "fragment": "page=13"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Natacha Polony · 15 mesures pour changer la France",
+      "checked": "2026-12-12"
+    }
+  },
+  {
+    "id": "polony-regroupement-familial-residence-revenus-v1",
+    "measureId": "polony-regroupement-familial-residence-revenus",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-12",
+    "recordedAt": "2026-12-12T10:54:44.280Z",
+    "summary": "Ajout à partir du livret des quinze mesures de Natacha Polony.",
+    "snapshot": {
+      "title": "Exiger cinq ans de résidence et deux SMIC bruts de revenus pour le regroupement familial",
+      "description": "La candidate cumule deux conditions pour le regroupement familial. Il faudrait à la fois justifier de cinq années de résidence et de revenus professionnels équivalant à deux SMIC bruts.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [
+        {
+          "key": "residence",
+          "label": "Résidence",
+          "value": 5,
+          "unit": "ans",
+          "condition": "Avec des revenus professionnels de deux SMIC bruts.",
+          "sourceId": "polony-quinze-mesures-2027"
+        },
+        {
+          "key": "revenus",
+          "label": "Revenus professionnels",
+          "value": 2,
+          "unit": "SMIC bruts",
+          "condition": "Avec cinq ans de résidence.",
+          "sourceId": "polony-quinze-mesures-2027"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "polony-quinze-mesures-2027",
+          "locator": "Page 14 · Mesure 11",
+          "fragment": "page=14"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Natacha Polony · 15 mesures pour changer la France",
+      "checked": "2026-12-12"
+    }
+  },
+  {
+    "id": "polony-retablir-delit-sejour-irregulier-v1",
+    "measureId": "polony-retablir-delit-sejour-irregulier",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-12",
+    "recordedAt": "2026-12-12T10:54:44.280Z",
+    "summary": "Ajout à partir du livret des quinze mesures de Natacha Polony.",
+    "snapshot": {
+      "title": "Rétablir le délit de séjour irrégulier",
+      "description": "La mesure vise le fait de séjourner en France sans droit au séjour. Le livret ne précise pas les peines envisagées.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "polony-quinze-mesures-2027",
+          "locator": "Page 14 · Mesure 11",
+          "fragment": "page=14"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Natacha Polony · 15 mesures pour changer la France",
+      "checked": "2026-12-12"
+    }
+  },
+  {
+    "id": "polony-immigration-etudiante-besoins-economiques-v1",
+    "measureId": "polony-immigration-etudiante-besoins-economiques",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-12",
+    "recordedAt": "2026-12-12T10:54:44.280Z",
+    "summary": "Ajout à partir du livret des quinze mesures de Natacha Polony.",
+    "snapshot": {
+      "title": "Adapter l’immigration étudiante aux besoins économiques et stratégiques",
+      "description": "Natacha Polony propose de tenir compte des besoins du pays pour l’immigration étudiante. Elle ne détaille ni les disciplines concernées ni les critères d’admission.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "polony-quinze-mesures-2027",
+          "locator": "Page 14 · Mesure 11",
+          "fragment": "page=14"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Natacha Polony · 15 mesures pour changer la France",
+      "checked": "2026-12-12"
+    }
+  },
+  {
+    "id": "polony-service-territorial-medecins-v1",
+    "measureId": "polony-service-territorial-medecins",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-12",
+    "recordedAt": "2026-12-12T10:54:44.280Z",
+    "summary": "Ajout à partir du livret des quinze mesures de Natacha Polony.",
+    "snapshot": {
+      "title": "Imposer trois ans de service territorial aux nouveaux médecins des spécialités en tension",
+      "description": "Dans les déserts médicaux, Natacha Polony vise 10 000 généralistes et 10 000 spécialistes supplémentaires. L’obligation de trois ans concernerait les nouveaux médecins des spécialités en tension.",
+      "beneficiaries": "Habitants des territoires sous-dotés en médecins.",
+      "timing": "Trois ans pour les nouveaux médecins des spécialités en tension.",
+      "financing": null,
+      "metrics": [
+        {
+          "key": "generalistes",
+          "label": "Généralistes supplémentaires",
+          "value": 10000,
+          "unit": "médecins",
+          "condition": "Dans les territoires sous-dotés.",
+          "sourceId": "polony-quinze-mesures-2027"
+        },
+        {
+          "key": "specialistes",
+          "label": "Spécialistes supplémentaires",
+          "value": 10000,
+          "unit": "médecins",
+          "condition": "Dans les territoires sous-dotés.",
+          "sourceId": "polony-quinze-mesures-2027"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "polony-quinze-mesures-2027",
+          "locator": "Page 15 · Mesure 12",
+          "fragment": "page=15",
+          "fields": ["beneficiaries", "timing"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Natacha Polony · 15 mesures pour changer la France",
+      "checked": "2026-12-12"
+    }
+  },
+  {
+    "id": "polony-places-medecine-v1",
+    "measureId": "polony-places-medecine",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-12",
+    "recordedAt": "2026-12-12T10:54:44.280Z",
+    "summary": "Ajout à partir du livret des quinze mesures de Natacha Polony.",
+    "snapshot": {
+      "title": "Ouvrir 4 000 places de plus par an en médecine",
+      "description": "Natacha Polony associe la hausse des capacités de formation au déploiement de médecins dans les zones sous-dotées. Elle ne précise pas la répartition des places entre universités.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [
+        {
+          "key": "places",
+          "label": "Places supplémentaires en médecine",
+          "value": 4000,
+          "unit": "places par an",
+          "sourceId": "polony-quinze-mesures-2027"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "polony-quinze-mesures-2027",
+          "locator": "Page 15 · Mesure 12",
+          "fragment": "page=15"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Natacha Polony · 15 mesures pour changer la France",
+      "checked": "2026-12-12"
+    }
+  },
+  {
+    "id": "polony-remuneration-internes-medecine-v1",
+    "measureId": "polony-remuneration-internes-medecine",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-12",
+    "recordedAt": "2026-12-12T10:54:44.280Z",
+    "summary": "Ajout à partir du livret des quinze mesures de Natacha Polony.",
+    "snapshot": {
+      "title": "Fixer la rémunération des internes entre 2 500 et 3 000 € nets par mois",
+      "description": "Le livret indique une fourchette pour les internes sans préciser les critères de progression. Il prévoit aussi une hausse pour les généralistes sans avancer de montant pour eux.",
+      "beneficiaries": "Internes en médecine.",
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [
+        {
+          "label": "Bas de la fourchette",
+          "value": 2500,
+          "unit": "euros",
+          "period": "mois",
+          "basis": "net",
+          "condition": "Rémunération mensuelle des internes.",
+          "sourceId": "polony-quinze-mesures-2027"
+        },
+        {
+          "label": "Haut de la fourchette",
+          "value": 3000,
+          "unit": "euros",
+          "period": "mois",
+          "basis": "net",
+          "condition": "Rémunération mensuelle des internes.",
+          "sourceId": "polony-quinze-mesures-2027"
+        }
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "polony-quinze-mesures-2027",
+          "locator": "Page 15 · Mesure 12",
+          "fragment": "page=15",
+          "fields": ["beneficiaries"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Natacha Polony · 15 mesures pour changer la France",
+      "checked": "2026-12-12"
+    }
+  },
+  {
+    "id": "polony-droit-garde-six-mois-creches-v1",
+    "measureId": "polony-droit-garde-six-mois-creches",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-12",
+    "recordedAt": "2026-12-12T10:54:44.280Z",
+    "summary": "Ajout à partir du livret des quinze mesures de Natacha Polony.",
+    "snapshot": {
+      "title": "Garantir un mode de garde dès six mois et créer 200 000 places en crèche",
+      "description": "Natacha Polony veut rendre opposable le droit à une solution de garde dès l’âge de six mois. Elle prévoit 200 000 places supplémentaires d’ici 2032 et une priorité pour les familles monoparentales.",
+      "beneficiaries": "Enfants dès six mois, avec priorité aux familles monoparentales.",
+      "timing": "Création de places d’ici 2032.",
+      "financing": null,
+      "metrics": [
+        {
+          "key": "creches",
+          "label": "Places supplémentaires",
+          "value": 200000,
+          "unit": "places",
+          "condition": "D’ici 2032, priorité aux familles monoparentales.",
+          "sourceId": "polony-quinze-mesures-2027"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "polony-quinze-mesures-2027",
+          "locator": "Page 16 · Mesure 13",
+          "fragment": "page=16",
+          "fields": ["beneficiaries", "timing"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Natacha Polony · 15 mesures pour changer la France",
+      "checked": "2026-12-12"
+    }
+  },
+  {
+    "id": "polony-reutiliser-stocker-eau-renover-reseaux-v3",
+    "measureId": "polony-reutiliser-stocker-eau-renover-reseaux",
+    "number": 3,
+    "kind": "programme",
+    "observedOn": "2026-12-12",
+    "recordedAt": "2026-12-12T10:54:44.280Z",
+    "summary": "Précisions du livret des quinze mesures de Natacha Polony.",
+    "snapshot": {
+      "title": "Multiplier par dix la réutilisation des eaux usées traitées d’ici 2030",
+      "description": "Natacha Polony associe la réutilisation des eaux usées traitées à la rénovation des canalisations et à la protection des nappes. Le livret ne donne ni volume de départ ni année de référence. Elle avait aussi proposé d’adapter le stockage aux conditions locales.",
+      "beneficiaries": null,
+      "timing": "Objectif de réutilisation pour 2030.",
+      "financing": null,
+      "metrics": [
+        {
+          "key": "reutilisation",
+          "label": "Volume réutilisé visé",
+          "value": 10,
+          "unit": "fois",
+          "condition": "Eaux usées traitées d’ici 2030, volume de départ non précisé.",
+          "sourceId": "polony-quinze-mesures-2027"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "polony-quinze-mesures-2027",
+          "locator": "Page 17 · Mesure 14",
+          "fragment": "page=17",
+          "fields": ["timing"]
+        },
+        {
+          "sourceId": "polony-food-2026-11-19-eau",
+          "locator": "52:20–52:52 · Réseaux, eaux grises et stockage"
+        },
+        {
+          "sourceId": "polony-projet-eau",
+          "locator": "Politique par bassin versant et stratégie de réutilisation · vidéo de 1:48 à 1:59",
+          "fragment": ":~:text=adapt%C3%A9e%20%C3%A0%20chaque%20bassin%20versant"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Natacha Polony · 15 mesures pour changer la France",
+      "checked": "2026-12-12"
+    }
+  },
+  {
+    "id": "polony-eau-potable-outre-mer-2032-v1",
+    "measureId": "polony-eau-potable-outre-mer-2032",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-12",
+    "recordedAt": "2026-12-12T10:54:44.280Z",
+    "summary": "Ajout à partir du livret des quinze mesures de Natacha Polony.",
+    "snapshot": {
+      "title": "Garantir l’eau potable 24 heures sur 24 en outre-mer d’ici 2032",
+      "description": "Natacha Polony propose un plan d’urgence financé par l’État pour assurer la continuité de l’accès à l’eau potable dans tous les territoires ultramarins. Le livret ne ventile pas les travaux par territoire.",
+      "beneficiaries": "Tous les Français d’outre-mer.",
+      "timing": "Accès permanent d’ici 2032.",
+      "financing": "Plan d’urgence financé par l’État, sans montant indiqué.",
+      "metrics": [
+        {
+          "key": "continuite",
+          "label": "Accès à l’eau potable",
+          "value": 24,
+          "unit": "heures sur 24",
+          "condition": "En outre-mer d’ici 2032.",
+          "sourceId": "polony-quinze-mesures-2027"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "polony-quinze-mesures-2027",
+          "locator": "Page 17 · Mesure 14",
+          "fragment": "page=17",
+          "fields": ["beneficiaries", "timing", "financing"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Natacha Polony · 15 mesures pour changer la France",
+      "checked": "2026-12-12"
+    }
+  },
+  {
+    "id": "polony-imprescriptibilite-violences-sexuelles-mineurs-v1",
+    "measureId": "polony-imprescriptibilite-violences-sexuelles-mineurs",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-12",
+    "recordedAt": "2026-12-12T10:54:44.280Z",
+    "summary": "Ajout à partir du livret des quinze mesures de Natacha Polony.",
+    "snapshot": {
+      "title": "Supprimer la prescription pour les viols et agressions sexuelles sur mineurs",
+      "description": "Natacha Polony souhaite permettre les poursuites sans limite de temps pour ces deux catégories de faits lorsque la victime était mineure. Le livret ne précise pas les règles de transition.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "polony-quinze-mesures-2027",
+          "locator": "Page 18 · Mesure 15",
+          "fragment": "page=18"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Natacha Polony · 15 mesures pour changer la France",
+      "checked": "2026-12-12"
+    }
+  },
+  {
+    "id": "polony-ordonnance-surete-enfant-v1",
+    "measureId": "polony-ordonnance-surete-enfant",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-12",
+    "recordedAt": "2026-12-12T10:54:44.280Z",
+    "summary": "Ajout à partir du livret des quinze mesures de Natacha Polony.",
+    "snapshot": {
+      "title": "Créer une ordonnance de sûreté pour protéger un enfant en danger en 24 heures",
+      "description": "La candidate propose une ordonnance de sûreté de l’enfant. Elle ne précise ni l’autorité qui la délivrerait ni à partir de quel acte le délai courrait.",
+      "beneficiaries": "Enfants en danger.",
+      "timing": "Protection dans les vingt-quatre heures.",
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "polony-quinze-mesures-2027",
+          "locator": "Page 18 · Mesure 15",
+          "fragment": "page=18",
+          "fields": ["beneficiaries", "timing"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Natacha Polony · 15 mesures pour changer la France",
+      "checked": "2026-12-12"
+    }
+  },
+  {
+    "id": "polony-interdire-travail-contact-enfants-v1",
+    "measureId": "polony-interdire-travail-contact-enfants",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-12",
+    "recordedAt": "2026-12-12T10:54:44.280Z",
+    "summary": "Ajout à partir du livret des quinze mesures de Natacha Polony.",
+    "snapshot": {
+      "title": "Interdire le travail auprès d’enfants après une condamnation pour violences sexuelles sur mineur",
+      "description": "Natacha Polony veut aussi systématiser la vérification des antécédents judiciaires des professionnels et des bénévoles au contact des enfants.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "polony-quinze-mesures-2027",
+          "locator": "Page 18 · Mesure 15",
+          "fragment": "page=18"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Natacha Polony · 15 mesures pour changer la France",
+      "checked": "2026-12-12"
+    }
+  },
+  {
+    "id": "polony-doubler-unites-accueil-pediatrique-v1",
+    "measureId": "polony-doubler-unites-accueil-pediatrique",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-12",
+    "recordedAt": "2026-12-12T10:54:44.280Z",
+    "summary": "Ajout à partir du livret des quinze mesures de Natacha Polony.",
+    "snapshot": {
+      "title": "Doubler le nombre d’unités d’accueil pédiatrique de l’enfance en danger",
+      "description": "La candidate veut étendre le réseau des unités pédiatriques qui accueillent les enfants en danger. Le texte ne donne ni effectif initial ni répartition territoriale.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [
+        {
+          "key": "unites",
+          "label": "Nombre d’unités visé",
+          "value": 2,
+          "unit": "fois",
+          "condition": "Par rapport au nombre initial, non indiqué.",
+          "sourceId": "polony-quinze-mesures-2027"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "polony-quinze-mesures-2027",
+          "locator": "Page 18 · Mesure 15",
+          "fragment": "page=18"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Natacha Polony · 15 mesures pour changer la France",
+      "checked": "2026-12-12"
+    }
+  },
+  {
+    "id": "polony-soins-avocat-enfants-victimes-v1",
+    "measureId": "polony-soins-avocat-enfants-victimes",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-12",
+    "recordedAt": "2026-12-12T10:54:44.280Z",
+    "summary": "Ajout à partir du livret des quinze mesures de Natacha Polony.",
+    "snapshot": {
+      "title": "Garantir aux enfants victimes des soins du psychotraumatisme et un avocat spécialisé gratuits",
+      "description": "La mesure sur la protection des mineurs prévoit un accès gratuit à ces deux formes d’accompagnement. La candidate propose aussi de renforcer la prévention dès la maternelle.",
+      "beneficiaries": "Chaque enfant victime de violences sexuelles.",
+      "timing": null,
+      "financing": null,
+      "metrics": [],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "polony-quinze-mesures-2027",
+          "locator": "Page 18 · Mesure 15",
+          "fragment": "page=18",
+          "fields": ["beneficiaries"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Natacha Polony · 15 mesures pour changer la France",
+      "checked": "2026-12-12"
+    }
+  },
+  {
+    "id": "polony-desindexer-pensions-2500-euros-v1",
+    "measureId": "polony-desindexer-pensions-2500-euros",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-12",
+    "recordedAt": "2026-12-12T10:54:44.280Z",
+    "summary": "Ajout à partir du livret des quinze mesures de Natacha Polony.",
+    "snapshot": {
+      "title": "Désindexer les pensions supérieures à 2 500 € par mois",
+      "description": "Le seuil proposé est strictement supérieur à 2 500 € mensuels. Le livret ne précise pas si le montant est brut ou net, si la désindexation vise la pension entière ou sa fraction au-delà du seuil, ni combien de temps elle durerait.",
+      "beneficiaries": "Retraités dont la pension dépasse 2 500 € par mois.",
+      "timing": null,
+      "financing": null,
+      "metrics": [
+        {
+          "key": "seuil",
+          "label": "Seuil de désindexation",
+          "value": 2500,
+          "unit": "euros par mois",
+          "condition": "Strictement au-dessus du seuil. Brut ou net non précisé.",
+          "sourceId": "polony-quinze-mesures-2027"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "polony-quinze-mesures-2027",
+          "locator": "Page 19 · Financement",
+          "fragment": "page=19",
+          "fields": ["beneficiaries"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Natacha Polony · 15 mesures pour changer la France",
+      "checked": "2026-12-12"
+    }
+  },
+  {
+    "id": "polony-reduire-niches-fiscales-v1",
+    "measureId": "polony-reduire-niches-fiscales",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-12",
+    "recordedAt": "2026-12-12T10:54:44.280Z",
+    "summary": "Ajout à partir du livret des quinze mesures de Natacha Polony.",
+    "snapshot": {
+      "title": "Viser 30 milliards d’euros d’économies sur les niches fiscales",
+      "description": "Natacha Polony supprimerait les avantages fiscaux qu’elle juge inefficaces et recentrerait les autres selon leur utilité économique et sociale. Elle ne fournit ni liste exhaustive ni période de calcul.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [
+        {
+          "key": "economies",
+          "label": "Économies visées",
+          "value": 30,
+          "unit": "milliards d’euros",
+          "condition": "Période de calcul non précisée.",
+          "sourceId": "polony-quinze-mesures-2027"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "polony-quinze-mesures-2027",
+          "locator": "Page 19 · Financement",
+          "fragment": "page=19"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Natacha Polony · 15 mesures pour changer la France",
+      "checked": "2026-12-12"
+    }
+  },
+  {
+    "id": "polony-hauts-patrimoines-heritages-v1",
+    "measureId": "polony-hauts-patrimoines-heritages",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-12",
+    "recordedAt": "2026-12-12T10:54:44.280Z",
+    "summary": "Ajout à partir du livret des quinze mesures de Natacha Polony.",
+    "snapshot": {
+      "title": "Lever 5 milliards d’euros sur les très hauts patrimoines et les gros héritages",
+      "description": "Le livret vise les patrimoines les plus élevés et les héritages de plusieurs millions d’euros, en préservant les actifs industriels et productifs. Il ne détaille ni barème ni période de perception.",
+      "beneficiaries": null,
+      "timing": null,
+      "financing": null,
+      "metrics": [
+        {
+          "key": "recettes",
+          "label": "Recettes supplémentaires visées",
+          "value": 5,
+          "unit": "milliards d’euros",
+          "condition": "Actifs industriels et productifs préservés, période non précisée.",
+          "sourceId": "polony-quinze-mesures-2027"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "polony-quinze-mesures-2027",
+          "locator": "Page 19 · Financement",
+          "fragment": "page=19"
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Natacha Polony · 15 mesures pour changer la France",
+      "checked": "2026-12-12"
+    }
+  },
+  {
+    "id": "polony-deficit-public-2032-v1",
+    "measureId": "polony-deficit-public-2032",
+    "number": 1,
+    "kind": "import",
+    "observedOn": "2026-12-12",
+    "recordedAt": "2026-12-12T10:54:44.280Z",
+    "summary": "Ajout à partir du livret des quinze mesures de Natacha Polony.",
+    "snapshot": {
+      "title": "Ramener le déficit public sous 3 % du PIB d’ici 2032",
+      "description": "Natacha Polony annonce un objectif de déficit public pour 2032. Elle prévoit de présenter en janvier 2027 la trajectoire budgétaire et le chiffrage d’ensemble.",
+      "beneficiaries": null,
+      "timing": "Objectif pour 2032, trajectoire annoncée pour janvier 2027.",
+      "financing": null,
+      "metrics": [
+        {
+          "key": "deficit",
+          "label": "Seuil de déficit public",
+          "value": 3,
+          "unit": "% du PIB",
+          "condition": "Déficit inférieur à ce seuil d’ici 2032.",
+          "sourceId": "polony-quinze-mesures-2027"
+        }
+      ],
+      "amounts": [],
+      "sourceRefs": [
+        {
+          "sourceId": "polony-quinze-mesures-2027",
+          "locator": "Page 3 · Cadre budgétaire",
+          "fragment": "page=3",
+          "fields": ["timing"]
+        }
+      ],
+      "scope": "campagne",
+      "edition": "Natacha Polony · 15 mesures pour changer la France",
+      "checked": "2026-12-12"
+    }
   }
 ]

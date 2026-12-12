@@ -3984,13 +3984,34 @@
     "timing": "Proposed planning law for 2027–37."
   },
   "polony-orienter-epargne-fonds-souverain": {
-    "from": "3a174cbf897e434130d0cdd9dfbb59cacd283cc9ac2d1060eff51575e88b927a",
-    "edition": "BFMTV–Le Figaro Grand Oral, 6 December 2026",
+    "from": "e2941a7c40b63be5229de38c02d2884321ca8a43528bce7fe4bdfbc01ff66250",
+    "edition": "Natacha Polony · 15 proposals for France",
     "locators": [
+      "Page 5 · Proposal 2",
       "05:30–05:52, household savings, industrial sectors and the sovereign fund.",
       "22:31–22:45, French household savings and equity funding."
     ],
-    "financing": "Household savings. Collection arrangements and the amount are unspecified."
+    "timing": "Investment over 15 years. Jobs target for 2040.",
+    "financing": "Tax incentives to attract funds, including French household savings.",
+    "metrics": {
+      "dotation": {
+        "label": "Minimum fund size",
+        "unit": "billion euros",
+        "condition": "Capital held by the fund, distinct from annual investment."
+      },
+      "emplois": {
+        "label": "Industrial jobs target",
+        "unit": "direct jobs",
+        "condition": "By 2040."
+      }
+    },
+    "amounts": [
+      {
+        "label": "Annual investment",
+        "unit": "euros",
+        "condition": "Over 15 years across seven strategic sectors."
+      }
+    ]
   },
   "polony-outre-mer-alleger-cotisations-heures-supplementaires": {
     "from": "a28f9dfc09203a835e15e06831dfc2a17fbff32ce7354cf7e71159ce8f9540a8",
@@ -5774,5 +5795,350 @@
       "10:59 to 11:15, on restrictions after release.",
       "Final paragraph on supervision after release from prison."
     ]
+  },
+  "polony-salaires-250-euros-nets": {
+    "from": "bade954b4f42e8f7751c2a8428649761ed489b2434dd62fc7565171a8ca772ad",
+    "edition": "Natacha Polony · 15 proposals for France",
+    "locators": [
+      "Page 4 · Proposal 1",
+      "Page 19 · Timetable for full costings and funding social protection",
+      "7:59 to 9:42 · Contributions, CSG and estimated cost"
+    ],
+    "beneficiaries": "Employees earning up to €4,500 gross a month.",
+    "financing": "Extend the CSG to more sources of income to replace some payroll contributions.",
+    "amounts": [
+      {
+        "label": "Monthly increase",
+        "unit": "euros",
+        "condition": "For gross monthly pay up to €4,500."
+      },
+      {
+        "label": "Earnings ceiling",
+        "unit": "euros",
+        "condition": "Eligibility limit for the €250 net increase."
+      }
+    ]
+  },
+  "polony-commande-production": {
+    "from": "f6688498ae1fc7a0f97a912250a8c1c83772ef1bc2242bdbab197ef746f3acb0",
+    "edition": "Natacha Polony · 15 proposals for France",
+    "locators": [
+      "Page 6 · Proposal 3",
+      "France Inter interview account on production",
+      "28:43 to 29:15 · Public purchases of agricultural goods",
+      "Priority for Réunion produce in public canteens",
+      "French sourcing for public canteens, video at 10:20"
+    ]
+  },
+  "polony-plafonner-geler-loyers": {
+    "from": "b50eef7cd38793d90cac2612a00838c8ce4fbcee51aa9e28fa0ed417250a178a",
+    "edition": "Natacha Polony · 15 proposals for France",
+    "locators": ["Page 7 · Proposal 4"],
+    "timing": "Five years from the date of the cap unless the home is improved.",
+    "metrics": {
+      "gel": {
+        "label": "Rent freeze",
+        "unit": "years",
+        "condition": "Newly capped rents unless the home is improved."
+      }
+    }
+  },
+  "polony-contribution-automatisation-dividendes": {
+    "from": "8bb8a1ab488b1164c1232662b56f87a018082ea92f6e474175d3da5a1feffc51",
+    "edition": "Natacha Polony · 15 proposals for France",
+    "locators": ["Page 8 · Proposal 5"]
+  },
+  "polony-ecoles-normales-formation-enseignants": {
+    "from": "5412ebf13e108952584998ab84725cc931e128a241f118d063df67a0388f12c8",
+    "edition": "Natacha Polony · 15 proposals for France",
+    "locators": [
+      "Page 9 · Proposal 6",
+      "18:26 to 18:59 · Teacher training",
+      "0:59 to 1:05 · Teacher training colleges"
+    ],
+    "beneficiaries": "Primary and secondary school teachers.",
+    "metrics": {
+      "formation": {
+        "label": "Continuing education target",
+        "unit": "hours a year",
+        "condition": "Within teachers’ working hours."
+      }
+    }
+  },
+  "polony-hausse-remuneration-enseignants-vingt-trente": {
+    "from": "ebadf048657dbae8faf06025578a656c3f10aba70a6c0cab69ce8488fe8fb5bd",
+    "edition": "Natacha Polony · 15 proposals for France",
+    "locators": [
+      "Page 9 · Proposal 6",
+      "Teachers’ pay",
+      "2:18 to 2:24 · Proposed 20% increase for teachers"
+    ],
+    "beneficiaries": "Teachers, particularly those in mid-career.",
+    "metrics": {
+      "hausse": {
+        "label": "Minimum increase",
+        "unit": "%",
+        "condition": "Special emphasis on mid-career teachers."
+      }
+    }
+  },
+  "polony-evaluations-nationales-certifications-anonymes": {
+    "from": "8c3e31bac22477987519641c69cb2b235b2b6242b26d4ea2ff8295b6fe6471f5",
+    "edition": "Natacha Polony · 15 proposals for France",
+    "locators": [
+      "Page 10 · Proposal 7",
+      "19:32 to 19:43 · Assessment and anonymous certification",
+      "37:37 to 37:49 · Assessing students’ progress"
+    ],
+    "timing": "Throughout secondary school, at each student’s own pace."
+  },
+  "polony-ouvrir-disciplines-technologiques-lycee": {
+    "from": "e8fceb1798d6c088a8b5b0e7028f555d23018ed9d88858892c6c2333bf25593b",
+    "edition": "Natacha Polony · 15 proposals for France",
+    "locators": ["Page 11 · Proposal 8"]
+  },
+  "polony-places-superieur-metiers-prioritaires": {
+    "from": "7ca677e4ac22042de00ff4801ea85fafcbdd9dd7489de0d69f2bd4d8a3f58bee",
+    "edition": "Natacha Polony · 15 proposals for France",
+    "locators": ["Page 11 · Proposal 8"],
+    "beneficiaries": "Students in designated priority courses.",
+    "timing": "A 15-year planning law."
+  },
+  "polony-institutions-referendums": {
+    "from": "2085913941507a5e6874ab15e1cc6e6ed756193628791ffcc415b8b6905b9bd6",
+    "edition": "Natacha Polony · 15 proposals for France",
+    "locators": [
+      "Page 12 · Proposal 9",
+      "Campaign statement on consulting voters and respecting referendum outcomes"
+    ],
+    "timing": "18 months for a constitutional amendment, one year for legislation and 100 days for repeal.",
+    "metrics": {
+      "constitution": {
+        "label": "Constitutional amendment",
+        "unit": "signatures",
+        "condition": "Within 18 months."
+      },
+      "loi": {
+        "label": "New legislation",
+        "unit": "signatures",
+        "condition": "Within one year, excluding budget laws."
+      },
+      "abrogation": {
+        "label": "Repeal request",
+        "unit": "signatures",
+        "condition": "Within 100 days for a newly passed law, excluding budget laws."
+      }
+    }
+  },
+  "polony-prison-ferme-premiere-condamnation": {
+    "from": "36296dff5b354803dd4b22e357999e8aefb21a44f7f04f93046faf5399b85b28",
+    "edition": "Natacha Polony · 15 proposals for France",
+    "locators": ["Page 13 · Proposal 10"]
+  },
+  "polony-regroupement-familial-residence-revenus": {
+    "from": "3e6a5af7ad6133cd8c699bf3e10ede408145bd22f271ef3f356d7137d4f375de",
+    "edition": "Natacha Polony · 15 proposals for France",
+    "locators": ["Page 14 · Proposal 11"],
+    "metrics": {
+      "residence": {
+        "label": "Residence",
+        "unit": "years",
+        "condition": "Also requires earnings of twice the gross minimum wage."
+      },
+      "revenus": {
+        "label": "Earnings",
+        "unit": "gross minimum wages",
+        "condition": "Also requires five years of residence."
+      }
+    }
+  },
+  "polony-retablir-delit-sejour-irregulier": {
+    "from": "5c6534194a722ba44497b9c3abb678e776f1d40d7c3317bb95baacdaf0f632ee",
+    "edition": "Natacha Polony · 15 proposals for France",
+    "locators": ["Page 14 · Proposal 11"]
+  },
+  "polony-immigration-etudiante-besoins-economiques": {
+    "from": "fe3e0a953e6f25c089d5c04769df9130b7a62313afc307f528de8ed8c90e26f9",
+    "edition": "Natacha Polony · 15 proposals for France",
+    "locators": ["Page 14 · Proposal 11"]
+  },
+  "polony-service-territorial-medecins": {
+    "from": "271a726e14b95e9a951eda2ec00f908a5e4436e4ddc6363bb3c25daff0c4e3eb",
+    "edition": "Natacha Polony · 15 proposals for France",
+    "locators": ["Page 15 · Proposal 12"],
+    "beneficiaries": "People living in areas with too few doctors.",
+    "timing": "Three years for new doctors in shortage specialties.",
+    "metrics": {
+      "generalistes": {
+        "label": "Additional GPs",
+        "unit": "doctors",
+        "condition": "In underserved areas."
+      },
+      "specialistes": {
+        "label": "Additional specialists",
+        "unit": "doctors",
+        "condition": "In underserved areas."
+      }
+    }
+  },
+  "polony-places-medecine": {
+    "from": "7c2b3b1785f22d5d19d732a90f4fe6094262068e64f8405e4136772ae41b99be",
+    "edition": "Natacha Polony · 15 proposals for France",
+    "locators": ["Page 15 · Proposal 12"],
+    "metrics": {
+      "places": {
+        "label": "Additional medical school places",
+        "unit": "places a year"
+      }
+    }
+  },
+  "polony-remuneration-internes-medecine": {
+    "from": "5088b311f3564dfce59351eb0e08426612cf19e713fb139ae40b452ea855b3b7",
+    "edition": "Natacha Polony · 15 proposals for France",
+    "locators": ["Page 15 · Proposal 12"],
+    "beneficiaries": "Doctors in specialist training.",
+    "amounts": [
+      {
+        "label": "Lower end of the range",
+        "unit": "euros",
+        "condition": "Monthly pay for doctors in training."
+      },
+      {
+        "label": "Upper end of the range",
+        "unit": "euros",
+        "condition": "Monthly pay for doctors in training."
+      }
+    ]
+  },
+  "polony-droit-garde-six-mois-creches": {
+    "from": "a79a13cdf7334eea5141088a88e4cdf74c34838ddf3be3d6e7375f828fd03312",
+    "edition": "Natacha Polony · 15 proposals for France",
+    "locators": ["Page 16 · Proposal 13"],
+    "beneficiaries": "Children from six months old, with priority for single-parent families.",
+    "timing": "New places by 2032.",
+    "metrics": {
+      "creches": {
+        "label": "Additional nursery places",
+        "unit": "places",
+        "condition": "By 2032, with priority for single parents."
+      }
+    }
+  },
+  "polony-reutiliser-stocker-eau-renover-reseaux": {
+    "from": "500708f69d329c5b1dca7ac5b4466f98002887858462a7a918df04c5f5657035",
+    "edition": "Natacha Polony · 15 proposals for France",
+    "locators": [
+      "Page 17 · Proposal 14",
+      "52:20 to 52:52 · Networks, greywater and storage",
+      "Watershed management and water reuse, video from 1:48 to 1:59"
+    ],
+    "timing": "Reuse target for 2030.",
+    "metrics": {
+      "reutilisation": {
+        "label": "Target reuse multiple",
+        "unit": "times",
+        "condition": "Treated wastewater by 2030, baseline unspecified."
+      }
+    }
+  },
+  "polony-eau-potable-outre-mer-2032": {
+    "from": "a945adc0099f3a6bc9d1f2bfda3cc3211db1d6c6cff201873df4763220b04850",
+    "edition": "Natacha Polony · 15 proposals for France",
+    "locators": ["Page 17 · Proposal 14"],
+    "beneficiaries": "All French citizens living in overseas France.",
+    "timing": "Continuous access by 2032.",
+    "financing": "Central government funding, amount unspecified.",
+    "metrics": {
+      "continuite": {
+        "label": "Drinking water supply",
+        "unit": "hours a day",
+        "condition": "In overseas France by 2032."
+      }
+    }
+  },
+  "polony-imprescriptibilite-violences-sexuelles-mineurs": {
+    "from": "883846930eb23fffded8e8c8a1523b2159a9908cc1b196345febe566136354e3",
+    "edition": "Natacha Polony · 15 proposals for France",
+    "locators": ["Page 18 · Proposal 15"]
+  },
+  "polony-ordonnance-surete-enfant": {
+    "from": "23b0203aba2f3e37f87a2a52903829ebfec1f2111fc8db007f038c24f7e9bd4f",
+    "edition": "Natacha Polony · 15 proposals for France",
+    "locators": ["Page 18 · Proposal 15"],
+    "beneficiaries": "Children at risk.",
+    "timing": "Protection within 24 hours."
+  },
+  "polony-interdire-travail-contact-enfants": {
+    "from": "fbbdb49cbefe2c056354d3700b1f019399b9315ee09fd22ee371f0feedc98f00",
+    "edition": "Natacha Polony · 15 proposals for France",
+    "locators": ["Page 18 · Proposal 15"]
+  },
+  "polony-doubler-unites-accueil-pediatrique": {
+    "from": "44f7f995bbbeb05173e7e1e059667762acb10c551028e6dea2151bbcb1d8937b",
+    "edition": "Natacha Polony · 15 proposals for France",
+    "locators": ["Page 18 · Proposal 15"],
+    "metrics": {
+      "unites": {
+        "label": "Target number of units",
+        "unit": "times",
+        "condition": "Relative to an unspecified starting number."
+      }
+    }
+  },
+  "polony-soins-avocat-enfants-victimes": {
+    "from": "12ff0a819c5861428f03e1c627e933115fd441c3e670c434d0139ce6a8f5fc11",
+    "edition": "Natacha Polony · 15 proposals for France",
+    "locators": ["Page 18 · Proposal 15"],
+    "beneficiaries": "Every child who has experienced sexual violence."
+  },
+  "polony-desindexer-pensions-2500-euros": {
+    "from": "9c52c20dd066f1d222ccd34f9303f6b448ae9795e650bc7154bb08fd52a52d48",
+    "edition": "Natacha Polony · 15 proposals for France",
+    "locators": ["Page 19 · Funding"],
+    "beneficiaries": "Pensioners receiving more than €2,500 a month.",
+    "metrics": {
+      "seuil": {
+        "label": "Indexation threshold",
+        "unit": "euros a month",
+        "condition": "Strictly above this level. Gross or net unspecified."
+      }
+    }
+  },
+  "polony-reduire-niches-fiscales": {
+    "from": "90fe245cba0ebe506260f4f56ec213d6df20cb841463d1e6df13379e4574bcb3",
+    "edition": "Natacha Polony · 15 proposals for France",
+    "locators": ["Page 19 · Funding"],
+    "metrics": {
+      "economies": {
+        "label": "Savings target",
+        "unit": "billion euros",
+        "condition": "No time frame given."
+      }
+    }
+  },
+  "polony-hauts-patrimoines-heritages": {
+    "from": "061859632569a6d9bf947219463f715dcdf6a9e5e2c28fc3543cd811e59d9f14",
+    "edition": "Natacha Polony · 15 proposals for France",
+    "locators": ["Page 19 · Funding"],
+    "metrics": {
+      "recettes": {
+        "label": "Additional revenue target",
+        "unit": "billion euros",
+        "condition": "Industrial and productive assets protected, period unspecified."
+      }
+    }
+  },
+  "polony-deficit-public-2032": {
+    "from": "99b96276035ba07ae48d42e6ea2976bfee2fdbaf34fd6afa412ede3078781b13",
+    "edition": "Natacha Polony · 15 proposals for France",
+    "locators": ["Page 3 · Fiscal targets"],
+    "timing": "Target for 2032, fiscal path due in January 2027.",
+    "metrics": {
+      "deficit": {
+        "label": "Deficit threshold",
+        "unit": "% of GDP",
+        "condition": "Below this threshold by 2032."
+      }
+    }
   }
 }

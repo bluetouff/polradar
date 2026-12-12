@@ -11008,18 +11008,28 @@
     "id": "polony-medicaments-essentiels",
     "candidate": "polony",
     "theme": "sante",
-    "title": "Production de médicaments essentiels",
-    "bullets": ["Produire en France les médicaments essentiels"],
-    "sources": ["polony-vision"],
+    "title": "Médicaments, formation et accès aux soins",
+    "bullets": [
+      "Produire en France les médicaments essentiels",
+      "Imposer trois ans de service territorial aux nouveaux médecins des spécialités en tension",
+      "Ouvrir 4 000 places de plus par an en médecine",
+      "Fixer la rémunération des internes entre 2 500 et 3 000 € nets par mois"
+    ],
+    "sources": ["polony-vision", "polony-quinze-mesures-2027"],
     "scope": "orientation",
     "edition": "Déclaration de candidature · Ma vision",
     "note": "",
-    "checked": "2026-11-23",
+    "checked": "2026-12-12",
     "history": [
       {
         "date": "2026-11-23",
         "event": "Lecture du document",
         "summary": "Intégration des propositions détaillées dans les fiches de ce dossier."
+      },
+      {
+        "date": "2026-12-12",
+        "event": "Lecture du document",
+        "summary": "Ajout des engagements sur les déserts médicaux et la formation des médecins."
       }
     ]
   },
@@ -27375,6 +27385,25 @@
         "date": "2026-12-02",
         "event": "Lecture des sources",
         "summary": "Ajout après lecture de la source originale et vérification de l’attribution."
+      }
+    ]
+  },
+  {
+    "id": "polony-campagne-2027-retraites",
+    "candidate": "polony",
+    "theme": "retraites",
+    "title": "Indexation des pensions",
+    "bullets": ["Désindexer les pensions supérieures à 2 500 € par mois"],
+    "sources": ["polony-quinze-mesures-2027"],
+    "scope": "campagne",
+    "edition": "Natacha Polony · 15 mesures pour changer la France",
+    "note": "",
+    "checked": "2026-12-12",
+    "history": [
+      {
+        "date": "2026-12-12",
+        "event": "Lecture du document",
+        "summary": "Intégration des propositions détaillées dans les fiches de ce dossier."
       }
     ]
   }
