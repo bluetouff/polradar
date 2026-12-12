@@ -696,6 +696,9 @@ func (d retirementScenarioData) answer(result *documentaryAnswer, a economicScen
 		return nil
 	}
 	if len(a.births) != 0 {
+		if len(a.births) == 1 && len(a.births[0]) == 4 && len(a.Candidates) == 0 && a.Candidate == "" {
+			result.Title = "Retraite des personnes nées en " + a.births[0]
+		}
 		for _, birth := range a.births {
 			cohort := d.cohortForBirth(birth)
 			if cohort == "" {
@@ -982,9 +985,10 @@ func (c *snapshot) answerEconomicScenario(a answerArgs, text string) (documentar
 		if answerHas(text, "appel au peuple") && !slices.Contains(authors, "L’Appel au Peuple") {
 			authors = append(authors, "L’Appel au Peuple")
 		}
-	case (simulation || answerHas(text, "quel age", "age legal", "combien de trimestres", "taux plein", "duree d assurance")) &&
-		(answerHas(text, "retraite", "retraites") || answerHas(text, "age legal") && answerHas(text, "trimestres", "duree d assurance")) &&
-		answerHas(text, "ne", "nee", "nes", "nees", "naissance", "cohorte", "generation"):
+	case shortRetirementQuery(a.Question, text) ||
+		(simulation || answerHas(text, "quel age", "age legal", "combien de trimestres", "taux plein", "duree d assurance")) &&
+			(answerHas(text, "retraite", "retraites") || answerHas(text, "age legal") && answerHas(text, "trimestres", "duree d assurance")) &&
+			answerHas(text, "ne", "nee", "nes", "nees", "naissance", "cohorte", "generation"):
 		if answerHas(text, "fonction publique", "fonctionnaire", "militaire", "regime special", "carriere longue", "handicap", "inaptitude") {
 			return documentaryAnswer{}, false, nil
 		}

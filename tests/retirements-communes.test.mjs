@@ -17,6 +17,11 @@ import {
   retirementTargetFields,
   retirementUrl,
 } from '../src/lib/retirement-comparison.mjs';
+import { filterEntries } from '../src/lib/features.mjs';
+import {
+  buildCompactSearch,
+  readCompactSearch,
+} from '../src/lib/search-inverted.mjs';
 import { retirementSvg } from '../src/lib/retirement-svg.mjs';
 
 const json = (path) =>
@@ -302,4 +307,44 @@ test('les repères suivent la métrique versionnée, sa condition et sa source',
   );
   snapshot.metrics[0].unit = 'trimestres';
   assert.throws(() => retirementTargetFields(snapshot, 'a'), /Unité/);
+});
+
+test('la recherche de retraite utilise les bornes par mois dans les deux index et respecte les filtres', () => {
+  const rows = retirement.cohorts.map((c, i) => ({
+    id: c.id,
+    type: 'droit',
+    title: c.label,
+    text: 'Retraites',
+    url: retirementUrl(c.id),
+    birthFrom: c.birthFrom,
+    birthUntil: retirement.cohorts[i + 1]?.birthFrom,
+    theme: 'retraites',
+    candidate: '',
+    scope: '',
+    year: '',
+    date: '',
+  }));
+  const compact = readCompactSearch(buildCompactSearch(rows));
+  for (const select of [(filters) => filterEntries(rows, filters), compact]) {
+    const ids = (q, extra = {}) => select({ q, ...extra }).map((row) => row.id);
+    assert.deepEqual(ids('1964 retraite'), ['1963-mars-1965']);
+    assert.deepEqual(ids('retraite 1965'), ['1963-mars-1965', '1965-avril']);
+    assert.deepEqual(ids('retraite février 1965'), ['1963-mars-1965']);
+    assert.deepEqual(ids('retraite juin 1965'), ['1965-avril']);
+    assert.deepEqual(ids('âge légal 1970'), ['1969-et-apres']);
+    assert.deepEqual(ids('retraite 1964', { type: 'mesure' }), []);
+    assert.deepEqual(ids('retraite 1964', { year: '1964' }), []);
+    assert.deepEqual(ids('retraite 1964', { candidate: 'retailleau' }), []);
+    assert.deepEqual(ids('retraites'), ['1969-et-apres']);
+    for (const text of [
+      'retraite 2027',
+      'retraite en 1964',
+      '1964 euros',
+      'retraite 1964 carrière longue',
+      'retraite 1964 Belgique',
+      'retraite 1964 et 1965',
+    ]) {
+      assert.deepEqual(ids(text), []);
+    }
+  }
 });
