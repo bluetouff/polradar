@@ -25,6 +25,7 @@ import type { PageRange } from '../lib/pagination';
 import { english, t } from './browser-copy';
 import { collectiveLabel, unspecifiedCollective } from '../lib/attribution.mjs';
 
+import { watchKey } from '../lib/radar/watch-key.mjs';
 const key = 'polradar.follow.v1';
 type EnglishRecord = {
   id: string;
@@ -176,6 +177,23 @@ async function start() {
   let clearing = false;
   if (app && clear) {
     const renderSavedViews = mountSavedViews(clear);
+    const radarCount = document.querySelector('[data-radar-count]');
+    const showRadarCount = () => {
+      if (!radarCount) return;
+      try {
+        const raw = localStorage.getItem(watchKey);
+        const saved = raw && raw.length <= 1000000 ? JSON.parse(raw) : [];
+        radarCount.textContent =
+          Array.isArray(saved) && saved.length && saved.length <= 16
+            ? '(' + saved.length + ')'
+            : '';
+      } catch {
+        radarCount.textContent = '';
+      }
+    };
+    showRadarCount();
+    window.addEventListener('pageshow', showRadarCount);
+    window.addEventListener('storage', showRadarCount);
     clear.disabled = false;
     clear.addEventListener('click', async () => {
       clearing = true;
@@ -183,6 +201,8 @@ async function start() {
       let failed = false;
       try {
         localStorage.removeItem(key);
+        localStorage.removeItem(watchKey);
+        showRadarCount();
       } catch {
         failed = true;
       }

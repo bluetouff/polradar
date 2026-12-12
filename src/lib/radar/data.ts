@@ -640,6 +640,7 @@ export const radarCore = {
   },
 };
 export {
+  observations,
   series,
   historicalSeries,
   pairs,

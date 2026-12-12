@@ -1,0 +1,146 @@
+---
+import Icon from './Icon.astro';
+const { home = false } = Astro.props as { home?: boolean };
+---
+
+<div class="radar-search">
+  <form
+    role="search"
+    aria-label="Interroger le Radar"
+    data-radar-question
+    hidden
+  >
+    <label for="radar-question">
+      <Icon name="search" />
+      <span>Question sur les sondages</span>
+    </label>
+    <input
+      id="radar-question"
+      type="search"
+      maxlength="220"
+      required
+      placeholder={home ? 'Attal sans Philippe ?' : 'Ex. Attal sans Philippe'}
+      autocomplete="off"
+    />
+    <button type="submit">{home ? 'Explorer' : 'Chercher'}</button>
+  </form>
+  {home && (
+    <nav aria-label="Explorer les sondages">
+      <a href="/radar/explorer/">Scénarios</a>
+      <a href="/radar/explorer/#vue=sensibilite">Sensibilité</a>
+      <a href="/radar/explorer/#vue=classement">Classement</a>
+      <a href="/radar/explorer/#vue=date">Rejouer</a>
+      <a href="/radar/explorer/#vue=veille">Ma veille</a>
+    </nav>
+  )}
+</div>
+{home && <script>
+  const form = document.querySelector<HTMLFormElement>(
+    '.radar-overview [data-radar-question]',
+  );
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = form.querySelector('input')!.value.trim();
+      if (q) location.assign('/radar/explorer/#' + new URLSearchParams({ q }));
+    });
+    form.hidden = false;
+  }
+</script>}
+<style>
+  .radar-search {
+    grid-column: 1/-1;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem 1.15rem;
+    flex-wrap: wrap;
+    margin-top: 0.35rem;
+    width: 100%;
+  }
+  .radar-search form:not([hidden]) {
+    display: flex;
+    flex: 1 1 19rem;
+    align-items: center;
+    gap: 0.48rem;
+    background: var(--sheet);
+    border: 1px solid #728e91;
+    border-radius: 0.32rem;
+    padding: 0.19rem 0.2rem 0.19rem 0.66rem;
+    min-width: 0;
+  }
+  form:focus-within {
+    outline: 2px solid #226e64;
+    outline-offset: 2px;
+  }
+  label {
+    display: flex;
+    color: #226e64;
+  }
+  label span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .radar-search input {
+    font: inherit;
+    font-size: 1rem;
+    min-width: 0;
+    flex: 1 1 auto;
+    padding: 0.28rem 0;
+    color: var(--ink);
+    background: none;
+    border: 0;
+    outline: 0;
+  }
+  button {
+    color: white;
+    background: #1a615b;
+    border: none;
+    border-radius: 0.2rem;
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    min-height: 2.2rem;
+    padding: 0.32rem 0.8rem;
+    cursor: pointer;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0 0.9rem;
+  }
+  nav a {
+    font-size: 0.92rem;
+    color: #175c59;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    padding-block: 0.42rem;
+  }
+  @media (max-width: 50rem) {
+    nav {
+      width: 100%;
+      gap: 0 0.5rem;
+    }
+    nav a {
+      font-size: 0.84rem;
+    }
+  }
+  @media (max-width: 26rem) {
+    nav a {
+      font-size: 0.79rem;
+    }
+    nav {
+      column-gap: 0.38rem;
+    }
+    .radar-search {
+      gap: 0.15rem;
+    }
+    button {
+      padding-inline: 0.55rem;
+    }
+  }
+</style>
