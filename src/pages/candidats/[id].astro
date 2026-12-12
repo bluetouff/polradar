@@ -214,8 +214,11 @@ const lead = durif
       <Icon name="arrow" />
     </a>
     {consultationData.items.some((item) => item.candidate === candidate.id) && (
-      <a href={'/consultations/#candidat=' + candidate.id}>
-        Réponses aux organisations
+      <a
+        href={'/consultations/#candidat=' + candidate.id}
+        aria-label="Questionnaires des organisations et réponses"
+      >
+        Questionnaires
       </a>
     )}
     {votesLink && <a href={voteCasePath(votesLink.id)}>Votes passés</a>}

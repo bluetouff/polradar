@@ -138,6 +138,24 @@ test('les catalogues français et anglais renvoient à la fiche dans la langue c
   }
 });
 
+test('le raccourci des questionnaires laisse le titre des mesures au-dessus de la barre mobile', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/candidats/attal/');
+  await page.evaluate(() => document.fonts.ready);
+  const title = await page.locator('#mesures-du-candidat').boundingBox();
+  const bar = await page
+    .locator('.publication-header .site-navigation')
+    .boundingBox();
+  expect(title!.y + title!.height).toBeLessThanOrEqual(bar!.y);
+  const link = page.getByRole('link', {
+    name: 'Questionnaires des organisations et réponses',
+  });
+  await expect(link).toHaveAttribute('href', '/consultations/#candidat=attal');
+  expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+});
+
 test('les paramètres inconnus sont ignorés et le dossier mène aux seules réponses du candidat', async ({
   page,
 }) => {
