@@ -36,6 +36,8 @@ export const englishPolicyFieldLabels: Record<Key, string> = {
 };
 
 const older: Record<string, string> = {
+  'Épargne des ménages. Modalités de collecte et montant non précisés.':
+    'Household savings. The proposal does not specify how the money would be collected or how much would be raised.',
   'Assurés concernés par le projet de réforme des retraites.':
     'People covered by the proposed pension reform.',
   'Enseignants.': 'Teachers.',
