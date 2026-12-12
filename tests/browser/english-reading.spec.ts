@@ -182,3 +182,43 @@ test('English presentations cover every public version and historical field', as
   );
   expect(missing).toEqual([]);
 });
+
+test('English policy headings and source references retain the French originals without scripts', async ({
+  browser,
+}) => {
+  const page = await browser.newPage({
+    javaScriptEnabled: false,
+    viewport: { width: 320, height: 740 },
+  });
+  try {
+    await page.goto('/en/candidates/philippe/');
+    await expect(
+      page.locator(
+        '#programme-review a[title="Proposition phare 1 · Retraite à 65 ans et 45 annuités"]',
+      ),
+    ).toContainText('45 years of contributions');
+
+    await page.goto('/en/records/roussel-interdire-vente-hlm/');
+    const note = page
+      .locator('[data-reading-note][lang="en"]')
+      .filter({
+        hasText: 'Social housing stock · Sales · p. 15',
+      })
+      .first();
+    await expect(note).toBeVisible();
+    const reference = page
+      .locator('details')
+      .filter({ hasText: 'Parc HLM · Cessions · p. 15' });
+    const toggle = reference.locator('summary');
+    await toggle.press('Enter');
+    await expect(toggle).toBeFocused();
+    await expect(reference.locator('[lang="fr"]')).toHaveText(
+      'Parc HLM · Cessions · p. 15',
+    );
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(320);
+  } finally {
+    await page.close();
+  }
+});
