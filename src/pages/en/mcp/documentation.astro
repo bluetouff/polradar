@@ -217,6 +217,30 @@ const steps = [
           stateless query with no access to browser preferences.
         </li>
         <li>
+          For <a href="/en/radar/analysis/">polling analysis</a> (MCP 1.12), use{' '}
+          <code>radar_watch</code> with <code>mode: "analyses"</code>. Choose{' '}
+          <code>vue</code> of <code>face</code>, <code>ecarts</code> or{' '}
+          <code>robustesse</code> with <code>candidat</code> and{' '}
+          <code>adversaire</code>. The fieldwork window <code>jours</code> is 7,
+          30 or 90 days (0 for all). Robustness can exclude an{' '}
+          <code>institut</code> or <code>enquete</code> and restrict by roster{' '}
+          <code>ref</code> or <code>repetee</code>. Use <code>instituts</code>{' '}
+          for identical lists, <code>lecture</code> with a survey ID for a
+          briefing, <code>solidite</code> for voting certainty or{' '}
+          <code>questions</code> for coverage gaps.
+        </li>
+        <li>
+          For <code>origine</code> send only exact <code>scores</code>, e.g.{' '}
+          <code>["lisnard=23", "melenchon=21"]</code>. For <code>alertes</code>{' '}
+          send a <code>regle</code> and optional inclusive publication date{' '}
+          <code>depuis</code>. Use <code>lead</code> (at least two pollsters,{' '}
+          <code>minimum</code>) or <code>duel</code> with both candidates,{' '}
+          <code>gap</code> with a strict threshold <code>seuil</code> in points,
+          or <code>claim</code> with <code>candidat</code> and{' '}
+          <code>frequence</code>. Agents keep their own history. No server
+          subscriptions.
+        </li>
+        <li>
           For <a href="/en/radar/paths/">run-off paths</a> (MCP 1.11), call{' '}
           <code>radar_watch</code> with <code>mode: "parcours"</code> and a{' '}
           <code>vue</code>. Choose <code>chemins</code> to match run-offs in the

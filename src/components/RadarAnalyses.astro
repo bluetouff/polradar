@@ -1,0 +1,191 @@
+---
+import Base from '../layouts/Base.astro';
+import { explorer } from '../lib/radar/explorer-data';
+import { englishExplorer } from '../lib/radar/english-explorer';
+import { analysisIndex, englishAnalysisIndex } from '../lib/radar/analyses';
+import { pathData } from '../lib/radar/path-index';
+import { digest } from '../lib/radar/polls.mjs';
+import { scope, pairStats } from '../lib/radar/analysis.mjs';
+import { formatDate } from '../lib/data';
+import { englishDate } from '../lib/english';
+import '../styles/radar-board.css';
+import '../styles/radar-signals.css';
+import '../styles/radar-analyses.css';
+const { language } = Astro.props as { language: 'fr' | 'en' };
+const en = language === 'en';
+const t = (fr: string, english: string) => (en ? english : fr);
+const date = en ? englishDate : formatDate;
+const data = en ? englishExplorer : explorer;
+const doc = en ? englishAnalysisIndex : analysisIndex;
+const title = t('Analyses du Radar', 'Polling analysis');
+const groups = [
+  [
+    t('Observer', 'Explore'),
+    [
+      ['lecture', t('Lecture d’une enquête', 'Survey briefing')],
+      ['solidite', t('Solidité du vote', 'Vote certainty')],
+    ],
+  ],
+  [
+    t('Comparer', 'Compare'),
+    [
+      ['face', t('Face-à-face', 'Head to head')],
+      ['ecarts', t('Évolution des écarts', 'Changing gaps')],
+      ['instituts', t('Instituts', 'Pollsters')],
+    ],
+  ],
+  [
+    t('Vérifier', 'Check'),
+    [
+      ['origine', t('Retrouver un chiffre', 'Trace a figure')],
+      ['robustesse', t('Robustesse', 'Robustness')],
+    ],
+  ],
+  [
+    t('Surveiller', 'Monitor'),
+    [
+      ['questions', t('Questions ouvertes', 'Open questions')],
+      ['alertes', t('Alertes', 'Alerts')],
+    ],
+  ],
+] as const;
+const initial = pairStats(
+  scope(data.rows, data.asOf, 30),
+  'melenchon',
+  'lisnard',
+);
+---
+
+<Base
+  {language}
+  title={title}
+  section={t('/radar/', '/en/radar/')}
+  description={t(
+    'Comparez deux candidatures de premier tour, vérifiez un chiffre, lisez les hypothèses de chaque enquête et surveillez les changements de classement.',
+    'Compare two first-round candidates, trace a polling figure, review the scenarios tested and track changes in ranking.',
+  )}
+>
+  <div
+    class="rb rs ra"
+    id="radar-analyses"
+    data-index={digest(doc)}
+    data-explorer={digest(data)}
+    data-paths={digest(pathData)}
+  >
+    <div class="rs-head">
+      <div class="rs-links">
+        <a href={t('/radar/', '/en/radar/')}>
+          ← {t('Le Radar', 'Polling Radar')}
+        </a>
+        <a href={t('/radar/signaux/', '/en/radar/signals/')}>
+          {t('Carte et journal', 'Top two and signal log')}
+        </a>
+        <a href={t('/radar/parcours/', '/en/radar/paths/')}>
+          {t('Chemins du second tour', 'Run-off paths')}
+        </a>
+      </div>
+      <span>
+        {t('Au', 'As of')} {date(doc.asOf)}
+      </span>
+    </div>
+    <h1>{title}</h1>
+    <details id="ra-menu" hidden open>
+      <summary>{t('Changer d’analyse', 'Change analysis')}</summary>
+      <nav class="ra-nav" aria-label={title}>
+        {groups.map(([group, items]) => (
+          <div>
+            <strong>{group}</strong>
+            {items.map(([id, label]) => (
+              <a href={'#vue=' + id} data-ra={id}>
+                {label}
+              </a>
+            ))}
+          </div>
+        ))}
+      </nav>
+    </details>
+    <p hidden id="ra-error" role="alert"></p>
+    <div id="ra-update" role="status" hidden></div>
+    <search
+      hidden
+      id="ra-controls"
+      aria-label={t('Paramètres de lecture', 'Analysis settings')}
+    ></search>
+    <div id="ra-status" class="rb-sr" role="status"></div>
+    <div hidden id="ra-body"></div>
+    <section id="ra-static">
+      <h2>
+        {t(
+          'Face-à-face de premier tour sur 30 jours',
+          'First-round comparison over 30 days',
+        )}
+      </h2>
+      <p>
+        {t(
+          'Listes testant à la fois Jean-Luc Mélenchon et David Lisnard, par fin de terrain. Une enquête peut tester plusieurs listes.',
+          'Lists testing both Jean-Luc Mélenchon and David Lisnard, by fieldwork end date. A poll can include several lists.',
+        )}
+      </p>
+      <p>
+        {initial.surveys.length} {t('enquêtes', 'polls')} ·{' '}
+        {initial.items.length} {t('listes', 'lists')}
+      </p>
+      {initial.items.map(
+        ({
+          row,
+          gap,
+        }: {
+          row: (typeof data.rows)[number];
+          gap: number | null;
+        }) => (
+          <p>
+            <a href={row.url}>
+              {row.institute} · {date(row.end)} · {row.title}
+            </a>{' '}
+            ·{' '}
+            {gap == null
+              ? t('Écart inconnu', 'Unknown gap')
+              : gap === 0
+                ? t('Égalité', 'Tied')
+                : (gap > 0 ? 'Mélenchon' : 'Lisnard') +
+                  ' +' +
+                  Math.abs(gap).toLocaleString(language) +
+                  ' pt'}{' '}
+            · <a href={row.source}>{t('Source', 'Source')}</a>
+          </p>
+        ),
+      )}
+    </section>
+    <section class="rs-method">
+      <h2>{t('Méthode et données', 'Method and data')}</h2>
+      <p>
+        {t(
+          'Les périodes incluent le dernier jour de terrain. Plusieurs hypothèses peuvent interroger les mêmes personnes. Une égalité publiée reste une égalité. Les écarts décrivent les scores publiés et ne mesurent ni une probabilité ni une différence statistiquement significative.',
+          'Windows use the last fieldwork day. Several lists may be put to the same respondents. Published ties remain ties. Gaps describe reported figures and provide no estimate of probability or statistical significance.',
+        )}
+      </p>
+      <div class="rs-links">
+        <a href={t('/api/radar/analyses.json', '/en/radar/analysis/data.json')}>
+          {t('Analyses (JSON)', 'Analysis (JSON)')}
+        </a>
+        <a href={t('/api/radar/explorer.json', '/en/radar/explorer/data.json')}>
+          {t('Listes et sources', 'Lists and sources')}
+        </a>
+        <a href="/api/radar/parcours.json">
+          {t('Parcours (JSON)', 'Paths (JSON)')}
+        </a>
+        <a
+          href={t(
+            '/mcp/documentation/#radar-mcp',
+            '/en/mcp/documentation/#radar-mcp',
+          )}
+        >
+          {t('Interroger le Radar par MCP', 'Use the Radar via MCP')}
+        </a>
+      </div>
+    </section>
+  </div>
+</Base>
+<script>
+  import '../scripts/radar-analyses.mjs';
+</script>

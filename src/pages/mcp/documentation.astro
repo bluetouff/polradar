@@ -257,6 +257,32 @@ const steps = [
           interrogation, sans accès au stockage du navigateur.
         </li>
         <li>
+          Pour les <a href="/radar/analyses/">analyses</a> (MCP 1.12), utilisez{' '}
+          <code>radar_watch</code> en <code>mode: "analyses"</code>. Les vues{' '}
+          <code>face</code>, <code>ecarts</code> et <code>robustesse</code>{' '}
+          comparent <code>candidat</code> et <code>adversaire</code> sur 7, 30
+          ou 90 <code>jours</code> de terrain (0 pour tout). En robustesse,
+          écartez un <code>institut</code> ou une <code>enquete</code>, limitez
+          à la liste de <code>ref</code> ou activez <code>repetee</code>. La vue{' '}
+          <code>instituts</code> regroupe les listes identiques. Utilisez{' '}
+          <code>lecture</code> avec l’identifiant d’enquête,{' '}
+          <code>solidite</code> pour les tableaux documentés et{' '}
+          <code>questions</code> pour les tests manquants.
+        </li>
+        <li>
+          Avec <code>vue: "origine"</code>, envoyez uniquement des{' '}
+          <code>scores</code> exacts, par exemple{' '}
+          <code>["lisnard=23", "melenchon=21"]</code>. Pour <code>alertes</code>
+          , donnez une <code>regle</code> et éventuellement une date de
+          publication inclusive dans <code>depuis</code>. Les règles{' '}
+          <code>lead</code> (au moins deux instituts, paramètre{' '}
+          <code>minimum</code>) et <code>duel</code> demandent deux noms.
+          Utilisez <code>gap</code> avec un <code>seuil</code> strict en points
+          ou <code>claim</code> avec <code>candidat</code> et{' '}
+          <code>frequence</code>. L’agent conserve l’historique localement. Le
+          serveur ne crée aucun abonnement.
+        </li>
+        <li>
           Pour les <a href="/radar/parcours/">parcours du second tour</a> (MCP
           1.11), appelez <code>radar_watch</code> avec{' '}
           <code>mode: "parcours"</code> et <code>vue</code>. Choisissez{' '}

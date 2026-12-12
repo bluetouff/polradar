@@ -51,6 +51,9 @@ const title = survey.institute + ' · ' + fieldwork(reference);
     <a href={englishPollSurveyPath(survey.id)}>
       All scenarios and original notices
     </a>
+    <a href={'/en/radar/analysis/#vue=lecture&enquete=' + survey.id}>
+      Read this poll in six questions
+    </a>
   </header>
   {survey.firstRoundPairs.length > 0 && (
     <section

@@ -16,11 +16,7 @@ import '../styles/radar-board.css';
 
 import { englishDate } from '../lib/english';
 import { englishExplorer } from '../lib/radar/english-explorer';
-import {
-  englishSymbols,
-  englishTypes,
-  englishSections,
-} from '../lib/radar/signal-english.mjs';
+import { englishSymbols, englishTypes } from '../lib/radar/signal-english.mjs';
 const { language = 'fr' } = Astro.props as { language?: 'fr' | 'en' };
 const en = language === 'en';
 const t = (fr: string, english: string) => (en ? english : fr);
@@ -48,11 +44,58 @@ const periods = [1, 7, 30].map((days) => ({
   items: feed.signals.filter((item) => item.date >= periodStart(asOf, days)),
 }));
 const initial = periods[1].items.length ? 7 : 30;
-const paths = [
-  ['basculements', 'Basculements'],
-  ['conditions', 'Selon les candidatures'],
-  ['instituts', 'Convergences'],
-  ['couverture', 'Angles morts'],
+const analyse = (view: string) =>
+  t('/radar/analyses/#vue=', '/en/radar/analysis/#vue=') + view;
+const menu = [
+  [
+    t('Observer', 'Explore'),
+    [
+      [t('Lecture d’une enquête', 'Survey briefing'), analyse('lecture')],
+      [
+        t('Chemins du second tour', 'Run-off paths'),
+        t('/radar/parcours/', '/en/radar/paths/'),
+      ],
+      [t('Solidité du vote', 'Vote certainty'), analyse('solidite')],
+      [
+        t('Reports de voix', 'Vote transfers'),
+        t('/radar/parcours/#vue=reports', '/en/radar/paths/#vue=reports'),
+      ],
+    ],
+  ],
+  [
+    t('Comparer', 'Compare'),
+    [
+      [t('Face-à-face', 'Head to head'), analyse('face')],
+      [t('Évolution des écarts', 'Changing gaps'), analyse('ecarts')],
+      [t('À liste identique', 'Identical lists'), analyse('instituts')],
+      [
+        t('Deuxième place', 'Second place'),
+        t('/radar/parcours/#vue=ecarts', '/en/radar/paths/#vue=ecarts'),
+      ],
+      [t('Selon les candidatures', 'Candidate lists'), link('conditions')],
+    ],
+  ],
+  [
+    t('Vérifier', 'Check'),
+    [
+      [t('Retrouver un chiffre', 'Trace a figure'), analyse('origine')],
+      [t('Tester la robustesse', 'Test robustness'), analyse('robustesse')],
+      [
+        t('Vérifier une déclaration', 'Check a claim'),
+        t('/radar/parcours/#vue=verifier', '/en/radar/paths/#vue=verifier'),
+      ],
+      [t('Angles morts', 'Coverage gaps'), link('couverture')],
+    ],
+  ],
+  [
+    t('Surveiller', 'Monitor'),
+    [
+      [t('Alertes conditionnelles', 'Conditional alerts'), analyse('alertes')],
+      [t('Questions ouvertes', 'Open questions'), analyse('questions')],
+      [t('Basculements', 'Rank changes'), link('basculements')],
+      [t('Convergences', 'Across pollsters'), link('instituts')],
+    ],
+  ],
 ] as const;
 ---
 
@@ -259,25 +302,49 @@ const paths = [
   </section>
 </div>
 <nav
-  class="rb-paths"
-  aria-label={t('Analyses du premier tour', 'First-round analysis')}
+  class="rb-paths rb-index"
+  aria-label={t('Analyses du Radar', 'Polling analysis')}
 >
-  <a href={t('/radar/parcours/', '/en/radar/paths/')}>
-    {t('Chemins du second tour', 'Run-off paths')} ↗
-  </a>
-  <a href={t('/radar/parcours/#vue=ecarts', '/en/radar/paths/#vue=ecarts')}>
-    {t('Deuxième place', 'Second place')} ↗
-  </a>
-  <a href={t('/radar/parcours/#vue=reports', '/en/radar/paths/#vue=reports')}>
-    {t('Reports de voix', 'Vote transfers')} ↗
-  </a>
-  <a href={t('/radar/parcours/#vue=verifier', '/en/radar/paths/#vue=verifier')}>
-    {t('Vérifier une déclaration', 'Check a claim')} ↗
-  </a>
-  {paths.map(([id, label]) => (
-    <a href={link(id)}>{t(label, englishSections[id])} ↗</a>
+  {menu.map(([title, items]) => (
+    <div>
+      <strong>{title}</strong>
+      {items.map(([label, href]) => (
+        <a href={href}>{label}</a>
+      ))}
+    </div>
   ))}
 </nav>
+<style>
+  .rb-index {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    align-items: start;
+    gap: 1.15rem;
+  }
+  .rb-index div {
+    display: grid;
+    gap: 0.22rem;
+  }
+  .rb-index strong {
+    font: 580 1.16rem/1.3 var(--serif);
+    margin-bottom: 0.24rem;
+  }
+  .rb-index a {
+    padding: 0.17rem 0;
+    font-weight: 500;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 34rem) {
+    .rb-index {
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem 0.7rem;
+    }
+    .rb-index a {
+      padding: 0.34rem 0;
+    }
+  }
+</style>
 <script>
   const options =
     document.querySelectorAll<HTMLAnchorElement>('[data-rb-days]');

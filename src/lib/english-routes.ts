@@ -48,6 +48,7 @@ const pairs = [
   { fr: '/radar/explorer/', en: '/en/radar/explorer/' },
   { fr: '/radar/signaux/', en: '/en/radar/signals/' },
   { fr: '/radar/parcours/', en: '/en/radar/paths/' },
+  { fr: '/radar/analyses/', en: '/en/radar/analysis/' },
   { fr: '/sondages/', en: '/en/polls/' },
   { fr: '/marches-predictifs/', en: '/en/prediction-markets/' },
   { fr: '/economie/', en: '/en/economy/' },

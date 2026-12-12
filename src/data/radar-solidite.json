@@ -1,0 +1,240 @@
+{
+  "firm": [
+    {
+      "id": "ifop-2026-12-10-10423-p3",
+      "resultPage": 10,
+      "page": 11,
+      "sample": 1196,
+      "total": [70, 30],
+      "values": {
+        "melenchon": [85, 15],
+        "roussel": [37, 63],
+        "glucksmann": [54, 46],
+        "attal": [55, 45],
+        "philippe": [44, 56],
+        "villepin": [40, 60],
+        "retailleau": [53, 47],
+        "lisnard": [53, 47],
+        "dupont-aignan": [84, 16],
+        "lepen": [86, 14],
+        "zemmour": [82, 18]
+      }
+    },
+    {
+      "id": "odoxa-2026-12-02-philippe-lisnard",
+      "resultPage": 12,
+      "page": 13,
+      "sample": 929,
+      "total": null,
+      "values": {
+        "arthaud": [43, 57],
+        "roussel": [53, 47],
+        "melenchon": [82, 18],
+        "tondelier": [45, 55],
+        "glucksmann": [61, 39],
+        "riner": [37, 63],
+        "philippe": [57, 43],
+        "lisnard": [61, 39],
+        "dupont-aignan": [55, 45],
+        "lepen": [90, 10],
+        "zemmour": [90, 10]
+      }
+    },
+    {
+      "id": "ifop-2026-12-01-10405-p10",
+      "resultPage": 10,
+      "page": 11,
+      "sample": 1096,
+      "total": [65, 35],
+      "values": {
+        "melenchon": [78, 22],
+        "roussel": [41, 59],
+        "tondelier": [52, 48],
+        "glucksmann": [45, 55],
+        "attal": [44, 56],
+        "philippe": [47, 53],
+        "villepin": [40, 60],
+        "retailleau": [35, 65],
+        "lisnard": [46, 54],
+        "dupont-aignan": [23, 77],
+        "lepen": [85, 15],
+        "zemmour": [77, 23]
+      }
+    }
+  ],
+  "loyalty": [
+    {
+      "id": "harris-2026-12-06-10414-p41",
+      "resultPage": 41,
+      "page": 43,
+      "sample": 1415,
+      "values": {
+        "melenchon": [74, 5, 1],
+        "glucksmann": [7, 13, 1],
+        "attal": [null, 15, 2],
+        "philippe": [3, 16, 1],
+        "lisnard": [3, 31, 5],
+        "retailleau": [1, 7, null],
+        "lepen": [3, 7, 89],
+        "zemmour": [null, 1, 1]
+      }
+    },
+    {
+      "id": "harris-2026-12-06-10414-p44",
+      "resultPage": 44,
+      "page": 45,
+      "sample": 1414,
+      "values": {
+        "melenchon": [75, 5, 1],
+        "glucksmann": [9, 13, 1],
+        "attal": [1, 14, null],
+        "philippe": [3, 17, 1],
+        "lisnard": [2, 30, 7],
+        "retailleau": [1, 7, null],
+        "lepen": [4, 7, 88],
+        "zemmour": [null, 2, 1]
+      }
+    },
+    {
+      "id": "harris-2026-12-06-10414-p46",
+      "resultPage": 46,
+      "page": 48,
+      "sample": 1409,
+      "values": {
+        "melenchon": [77, 6, 2],
+        "glucksmann": [7, 16, 1],
+        "philippe": [4, 23, 1],
+        "lisnard": [2, 36, 6],
+        "retailleau": [null, 5, null],
+        "lepen": [4, 8, 88],
+        "zemmour": [null, 1, 2]
+      }
+    },
+    {
+      "id": "harris-2026-12-06-10414-p49",
+      "resultPage": 49,
+      "page": 50,
+      "sample": 1402,
+      "values": {
+        "melenchon": [76, 4, 2],
+        "glucksmann": [9, 16, 3],
+        "philippe": [5, 24, null],
+        "lisnard": [2, 34, 6],
+        "retailleau": [null, 7, null],
+        "lepen": [3, 8, 88],
+        "zemmour": [null, 1, 1]
+      }
+    },
+    {
+      "id": "harris-2026-12-06-10414-p51",
+      "resultPage": 51,
+      "page": 53,
+      "sample": 1407,
+      "values": {
+        "melenchon": [75, 4, 2],
+        "glucksmann": [6, 21, null],
+        "attal": [2, 18, null],
+        "lisnard": [2, 31, 5],
+        "retailleau": [null, 11, 1],
+        "lepen": [5, 7, 88],
+        "zemmour": [null, 1, 2]
+      }
+    },
+    {
+      "id": "harris-2026-12-06-10414-p54",
+      "resultPage": 54,
+      "page": 55,
+      "sample": 1393,
+      "values": {
+        "melenchon": [76, 6, 2],
+        "glucksmann": [9, 18, 1],
+        "attal": [1, 20, null],
+        "lisnard": [2, 36, 4],
+        "retailleau": [null, 8, null],
+        "lepen": [5, 5, 90],
+        "zemmour": [null, 1, 1]
+      }
+    }
+  ],
+  "abstention": [
+    {
+      "id": "harris-2026-12-06-10414-p41",
+      "resultPage": 41,
+      "page": 10,
+      "sample": 2103,
+      "values": [4, 8, 0]
+    },
+    {
+      "id": "harris-2026-12-06-10414-p44",
+      "resultPage": 44,
+      "page": 10,
+      "sample": 2103,
+      "values": [4, 8, 0]
+    },
+    {
+      "id": "harris-2026-12-06-10414-p46",
+      "resultPage": 46,
+      "page": 11,
+      "sample": 2103,
+      "values": [4, 8, 0]
+    },
+    {
+      "id": "harris-2026-12-06-10414-p49",
+      "resultPage": 49,
+      "page": 11,
+      "sample": 2103,
+      "values": [5, 8, 0]
+    },
+    {
+      "id": "harris-2026-12-06-10414-p51",
+      "resultPage": 51,
+      "page": 11,
+      "sample": 2103,
+      "values": [4, 8, 0]
+    },
+    {
+      "id": "harris-2026-12-06-10414-p54",
+      "resultPage": 54,
+      "page": 11,
+      "sample": 2103,
+      "values": [5, 8, 0]
+    }
+  ],
+  "turnout": [
+    {
+      "id": "ipsos-enef-2026-12-06-p28",
+      "resultPage": 28,
+      "page": 24,
+      "sample": 12490,
+      "values": [8, 12, 13, 67]
+    }
+  ],
+  "preference": {
+    "source": "https://www.commission-des-sondages.fr/medias/fichiers/open/2398#page=152",
+    "published": "2026-11-16",
+    "start": "2026-10-30",
+    "end": "2026-11-03",
+    "sample": 3000,
+    "none": 24,
+    "values": {
+      "Nathalie Arthaud": [1, 2],
+      "Jean-Luc Mélenchon": [12, 15],
+      "Fabien Roussel": [1, 3],
+      "François Ruffin": [2, 6],
+      "Marine Tondelier": [1, 5],
+      "François Hollande": [1, 6],
+      "Ségolène Royal": [1, 3],
+      "Raphaël Glucksmann": [6, 12],
+      "Natacha Polony": [1, 3],
+      "Gabriel Attal": [2, 6],
+      "Édouard Philippe": [8, 13],
+      "Xavier Bertrand": [1, 3],
+      "David Lisnard": [6, 10],
+      "Bruno Retailleau": [3, 8],
+      "Marine Le Pen": [18, 27],
+      "Jordan Bardella": [6, 20],
+      "Sarah Knafo": [3, 6],
+      "Éric Zemmour": [1, 1]
+    }
+  }
+}

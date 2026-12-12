@@ -162,6 +162,9 @@ test('Sans JavaScript la lecture des résultats et les liens de preuves restent 
     'href',
     /^\/sondages\//,
   );
+  // This is a full navigation without JS. Wait for the stylesheet that
+  // confines the wide table to its own scroll container.
+  await page.waitForLoadState('load');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
     320,
   );
@@ -172,6 +175,10 @@ test('Sans JavaScript la lecture des résultats et les liens de preuves restent 
   await expect(page.locator('#rs-static th a').first()).toHaveAttribute(
     'href',
     /^\/en\/polls\//,
+  );
+  await page.waitForLoadState('load');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
   );
   await page.close();
 });
