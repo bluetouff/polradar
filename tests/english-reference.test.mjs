@@ -269,3 +269,66 @@ test('the same French locator has the same English reading note across records a
         assert.equal(details[id].locators[index], notes[locator], id);
   }
 });
+
+test('English citations keep source identities and distinguish elections, exams and savings accounts', () => {
+  const sources = labels[0];
+  for (const [fr, en] of Object.entries(sources)) {
+    if (/\bnotice\b/i.test(fr)) assert.doesNotMatch(en, /\bleaflet\b/i, fr);
+    for (const name of [
+      'FNCCR',
+      'Le Crayon',
+      'Deux-Sèvres',
+      'La Tribune Dimanche',
+      'ICI Béarn Bigorre',
+      'La Dépêche du Midi',
+      'L’Hémicycle',
+      'C à vous',
+      'Pleinchamp',
+      'PCF',
+      'Les Écologistes',
+    ]) {
+      if (fr.includes(name)) assert.ok(en.includes(name), fr);
+    }
+    assert.doesNotMatch(
+      en,
+      /[a-z](?:Éric Zemmour|Édouard Philippe)|Éric Zemmour[a-z]/u,
+      fr,
+    );
+    if (fr.includes('primaire du PS'))
+      assert.match(en, /primary\b(?! school)/i, fr);
+    if (fr.includes('journal de 20 heures'))
+      assert.match(en, /evening news/i, fr);
+  }
+  assert.match(
+    sources[
+      'BFMTV · Sarah Knafo · Droits de succession entre parents et enfants'
+    ],
+    /inheritance tax/,
+  );
+  assert.match(
+    sources[
+      'Gabriel Attal · Dépister automatiquement les polluants éternels dans les captages d’eau potable'
+    ],
+    /screening for/,
+  );
+  assert.match(
+    sources[
+      'Assemblée nationale · Débat sur l’article 8 ter de la proposition de loi Narcotrafic'
+    ],
+    /Article 8 ter/,
+  );
+  assert.match(
+    sources['Gabriel Attal · Rétablir le redoublement'],
+    /repeat a school year/,
+  );
+  assert.match(
+    sources['Gabriel Attal · Le brevet obligatoire pour entrer au lycée'],
+    /brevet exam/,
+  );
+  assert.match(
+    sources[
+      'Programme de Gabriel Attal · Un livret pour financer des places en crèche'
+    ],
+    /savings account/,
+  );
+});
