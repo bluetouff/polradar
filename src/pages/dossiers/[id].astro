@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { surveyLinks } from '../../lib/radar/survey-page';
 import ArticleAside from '../../components/ArticleAside.astro';
 import SourceLinks from '../../components/SourceLinks.astro';
 import RetirementDossier from '../../components/RetirementDossier.astro';
@@ -69,6 +70,7 @@ const interactive = article.id === 'retraites-ages-et-conditions';
     {!interactive && (
       <ArticleAside
         links={[
+          ...surveyLinks(article.data.sources, 'fr'),
           ...article.data.themes.map((id) => ({
             href: `/themes/${id}/`,
             label: `${themeById(id).label} : les propositions`,

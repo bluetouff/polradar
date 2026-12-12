@@ -97,7 +97,7 @@ const count = new Intl.NumberFormat('en-GB');
           <ul class="en-sources" role="list">
             <li>
               <a href={evidence.notice.url}>
-                Official notice, page {evidence.notice.page}
+                {copy.noticeLabel}, page {evidence.notice.page}
               </a>
             </li>
             {evidence.result.url !== evidence.notice.url && (

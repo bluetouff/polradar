@@ -59,6 +59,7 @@ const englishNames = new Map([
     'Razel-Bec Fayat, en partenariat avec Régions Magazine',
     'Razel-Bec Fayat, in partnership with Régions Magazine',
   ],
+  ['Région Occitanie', 'Occitanie regional council'],
   ['Sud Radio et Le Figaro', 'Sud Radio and Le Figaro'],
   ['Sud Radio et Le Figaro Magazine', 'Sud Radio and Le Figaro Magazine'],
   ['TF1-LCI, Le Figaro et Sud Radio', 'TF1-LCI, Le Figaro and Sud Radio'],

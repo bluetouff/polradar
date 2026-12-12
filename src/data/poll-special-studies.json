@@ -1,5 +1,112 @@
 [
   {
+    "downloadId": "2458",
+    "number": "10428",
+    "category": "opinion",
+    "title": "Les Occitans et la laïcité",
+    "institute": "Ifop",
+    "commissioner": "Région Occitanie",
+    "fieldworkStart": "2026-11-20",
+    "fieldworkEnd": "2026-11-26",
+    "population": "1 205 personnes de 18 ans et plus résidant en Occitanie.",
+    "method": "Questionnaire en ligne par quotas de sexe, d’âge et de profession après stratification par département et taille d’agglomération. Les départements surreprésentés retrouvent leur poids régional après pondération. Redressements sociodémographique et politique.",
+    "methodPage": 3,
+    "pdfUrl": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10428-pres-les-occitans-et-la-laicite-ifop-le-midi-libre-11-decembre.pdf",
+    "scope": "Les mêmes habitants d’Occitanie donnent leur avis sur l’application de la laïcité dans leur région et dans le pays. La question sur la France reste une mesure de l’opinion régionale.",
+    "tables": [
+      {
+        "title": "Soutien à cinq initiatives régionales",
+        "page": 18,
+        "question": "Quelle proportion des personnes interrogées est plutôt favorable à chaque action de la Région ?",
+        "base": "Les 1 205 adultes de l’échantillon régional. Résultats redressés.",
+        "note": "Chaque action est évaluée séparément. La Région a demandé que seules deux réponses soient proposées, plutôt favorable ou plutôt défavorable.",
+        "results": [
+          {
+            "label": "Réponses simples aux questions fréquentes du public",
+            "percentage": 89,
+            "rawPercentage": 88.5
+          },
+          {
+            "label": "Explication des règles au lycée à partir de cas concrets",
+            "percentage": 86,
+            "rawPercentage": 85.9
+          },
+          {
+            "label": "Formation des agents régionaux en contact avec le public",
+            "percentage": 84.9,
+            "rawPercentage": 83.9
+          },
+          {
+            "label": "Rencontres avec les habitants sur la laïcité au quotidien",
+            "percentage": 81.1,
+            "rawPercentage": 80.8
+          },
+          {
+            "label": "Ressources pour les associations",
+            "percentage": 80.9,
+            "rawPercentage": 79.8
+          }
+        ]
+      },
+      {
+        "title": "Application de la laïcité en Occitanie",
+        "page": 17,
+        "question": "Comment les habitants d’Occitanie jugent-ils l’application de la laïcité par les autorités publiques en Occitanie ?",
+        "base": "Les 1 205 adultes de l’échantillon régional. Résultats redressés.",
+        "results": [
+          {
+            "label": "Globalement bien appliquée",
+            "percentage": 23.4,
+            "rawPercentage": 23.9
+          },
+          {
+            "label": "Application variable selon les autorités",
+            "percentage": 52.1,
+            "rawPercentage": 50
+          },
+          {
+            "label": "Globalement mal appliquée",
+            "percentage": 17.9,
+            "rawPercentage": 18.8
+          },
+          {
+            "label": "Ne savent pas",
+            "percentage": 6.6,
+            "rawPercentage": 7.2
+          }
+        ]
+      },
+      {
+        "title": "Application de la laïcité en France",
+        "page": 16,
+        "question": "Comment les habitants d’Occitanie jugent-ils l’application de la laïcité par les autorités publiques en France ?",
+        "base": "Les 1 205 adultes de l’échantillon régional. Résultats redressés.",
+        "results": [
+          {
+            "label": "Globalement bien appliquée",
+            "percentage": 22.2,
+            "rawPercentage": 21.8
+          },
+          {
+            "label": "Application variable selon les autorités",
+            "percentage": 51.2,
+            "rawPercentage": 50.3
+          },
+          {
+            "label": "Globalement mal appliquée",
+            "percentage": 22.3,
+            "rawPercentage": 23.3
+          },
+          {
+            "label": "Ne savent pas",
+            "percentage": 4.3,
+            "rawPercentage": 4.6
+          }
+        ]
+      }
+    ]
+  },
+  {
     "downloadId": "2457",
     "number": "10426",
     "category": "opinion",

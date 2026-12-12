@@ -238,6 +238,33 @@ test('Paires attestées : substitutions, inversion et personnes absentes seuleme
   assert.equal(scenarioPairs([a, b], [], asOf).length, 0);
 });
 
+test('Elabe du 12 décembre entre après la clôture avec cinq listes et quatre duels distincts', () => {
+  const survey = 'elabe-2026-12-10';
+  const surveyPolls = polls.filter((p) => p.surveyId === survey);
+  const review = '2026-12-12';
+  const before = analysedPolls(surveyPolls, '2026-12-11', review);
+  assert.equal(before.observations.length, 0);
+  const { observations } = analysedPolls(surveyPolls, review, review);
+  assert.equal(observations.length, 9);
+  const comparisons = scenarioPairs(observations, protocols, review);
+  assert.equal(comparisons.length, 10);
+  const pair = comparisons.find((row) => row.aPage === 11 && row.bPage === 15);
+  assert.equal(pair.kind, 'retrait');
+  assert.deepEqual(pair.removed, ['Édouard Philippe']);
+  const delta = (id) => pair.results.find((row) => row.id === id).delta;
+  assert.equal(delta('philippe'), null);
+  assert.equal(delta('glucksmann'), 4);
+  assert.equal(delta('lisnard'), 3);
+  assert.equal(delta('melenchon'), 0.5);
+  const duel = observations.find((row) => row.id === survey + '-p26');
+  assert.equal(duel.round, 'second');
+  assert.equal(duel.noIntention, 31);
+  assert.deepEqual(
+    duel.results.map((r) => r.percentage),
+    [50.5, 49.5],
+  );
+});
+
 test('Élabe, tableau original page 8 : six scénarios, quinze paires, un seul institut', () => {
   const data = analysedPolls(polls, asOf);
   const pairs = scenarioPairs(data.observations, protocols, asOf);

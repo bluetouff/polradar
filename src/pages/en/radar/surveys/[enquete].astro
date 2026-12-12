@@ -1,4 +1,5 @@
 ---
+import SurveyReadings from '../../../../components/SurveyReadings.astro';
 import Base from '../../../../layouts/Base.astro';
 import { pollCommissioner } from '../../../../lib/poll-commissioner';
 import EnglishPollTable from '../../../../components/EnglishPollTable.astro';
@@ -104,6 +105,10 @@ const title = survey.institute + ' · ' + fieldwork(reference);
     </section>
   )}
   <nav class="radar-reading" aria-label="Survey documentation">
+    <SurveyReadings
+      sources={[reference.notice.id, reference.result.id]}
+      language="en"
+    />
     <a href="/en/radar/#method">Radar method</a>
     <a href="/api/radar/v1.json">Results and sources (JSON)</a>
   </nav>

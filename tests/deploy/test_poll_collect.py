@@ -55,6 +55,21 @@ class PollCollectorTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             polls.catalogue_rows(body + row('/notices/medias/fichiers/add/2419','Contradictoire','').encode())
 
+    def test_short_notice_links_remain_relative_with_a_single_numeric_id(self):
+        def row(path):
+            return (f'<p class="download-line-alt"><a class="pdf_download" href="{path}">'
+                    '10428 Pres Les Occitans et la laïcité</a> - Décembre 2026</p>').encode()
+
+        valid = row('/notices/add/2458')
+        self.assertEqual(polls.catalogue_rows(valid), [{
+            'downloadId': '2458', 'number': '10428',
+            'label': '10428 Pres Les Occitans et la laïcité', 'listedMonth': '2026-12',
+        }])
+        for path in ('//example.org/notices/add/2458', '/notices/add/2458?x=1',
+                     '/notices/add/0', '/notices/add/2458/extra', '/notices/add/../2458'):
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                polls.catalogue_rows(valid + row(path))
+
     def test_published_notices_keep_the_same_identity_across_commission_paths(self):
         rows = [
             {'id': 'ancienne', 'url': polls.ORIGIN + '/notices/medias/fichiers/add/2410'},

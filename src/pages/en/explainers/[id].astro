@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
+import { surveyLinks } from '../../../lib/radar/survey-page';
 import ArticleAside from '../../../components/ArticleAside.astro';
 import EnglishSource from '../../../components/EnglishSource.astro';
 import { englishExplainerRoutes } from '../../../lib/english-articles';
@@ -77,6 +78,7 @@ const topics = englishQuestionTopics.filter(({ id }) =>
         <ArticleAside
           language="en"
           links={[
+            ...surveyLinks(item.original.data.sources, 'en'),
             ...topics.map(({ url, label, icon }) => ({
               href: url,
               label,

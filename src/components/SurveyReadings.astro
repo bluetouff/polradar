@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import { englishExplainer } from '../lib/english-articles';
+
+interface Props {
+  sources: string[];
+  language?: 'fr' | 'en';
+}
+
+const { sources, language = 'fr' } = Astro.props;
+const articles = await getCollection(
+  'articles',
+  ({ data }) => !data.draft && data.sources.some((id) => sources.includes(id)),
+);
+const copies = new Map(
+  language === 'en' && articles.length
+    ? (await getCollection('englishArticles')).map(
+        (copy) => [copy.id, copy] as const,
+      )
+    : [],
+);
+const links = articles.flatMap((article) => {
+  if (language === 'fr')
+    return [
+      { url: '/dossiers/' + article.id + '/', title: article.data.title },
+    ];
+  const copy = englishExplainer(article, copies.get(article.id));
+  return copy ? [{ url: copy.url, title: copy.title }] : [];
+});
+---
+
+{links.map(({ url, title }) => (
+  <a href={url}>{title}</a>
+))}

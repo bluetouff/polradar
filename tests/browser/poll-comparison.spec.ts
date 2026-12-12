@@ -96,3 +96,60 @@ test('les comparaisons se lisent sans JavaScript et partagent la révision des s
     await context.close();
   }
 });
+
+test('les études renvoient à leur lecture et réciproquement sans JavaScript', async ({
+  browser,
+  baseURL,
+}) => {
+  const context = await browser.newContext({
+    baseURL,
+    javaScriptEnabled: false,
+    viewport: { width: 320, height: 800 },
+  });
+  try {
+    const page = await context.newPage();
+    for (const [study, brief] of [
+      ['/sondages/enquetes/', '/breves/ifop-laicite-lycees-occitanie/'],
+      ['/en/polls/other-studies/', '/en/briefs/ifop-laicite-lycees-occitanie/'],
+    ]) {
+      const url = study + '#notice-2458';
+      await page.goto(url);
+      const link = page.locator('#notice-2458 a[href="' + brief + '"]');
+      await link.focus();
+      await page.keyboard.press('Enter');
+      await expect(page).toHaveURL(brief);
+      await expect(
+        page.locator('main article a[href="' + url + '"]'),
+      ).toBeVisible();
+    }
+    const survey = 'elabe-2026-12-10';
+    const explainer = '/en/explainers/elabe-deuxieme-place-decembre-2026/';
+    await page.goto('/en/polls/' + survey + '/');
+    await page.locator('main a[href="' + explainer + '"]').click();
+    await expect(page).toHaveURL(explainer);
+    await expect(
+      page.locator('figure.dossier-chart svg[role="img"]'),
+    ).toHaveCount(2);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(320);
+    await expect(
+      page.locator(
+        'main article a[href="/en/polls/' + survey + '/#' + survey + '-p15"]',
+      ),
+    ).toBeVisible();
+    const radar = '/en/radar/surveys/' + survey + '/';
+    const edition = await (await page.request.get('/api/radar/v1.json')).json();
+    const comparison = page.locator('main a[href="' + radar + '"]');
+    if (edition.asOf >= '2026-12-12') {
+      await comparison.click();
+      await expect(
+        page.locator('main a[href="' + explainer + '"]'),
+      ).toBeVisible();
+    } else {
+      await expect(comparison).toHaveCount(0);
+    }
+  } finally {
+    await context.close();
+  }
+});

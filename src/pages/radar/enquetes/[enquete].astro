@@ -1,4 +1,5 @@
 ---
+import SurveyReadings from '../../../components/SurveyReadings.astro';
 import Base from '../../../layouts/Base.astro';
 import RadarPairs from '../../../components/RadarPairs.astro';
 import { formatDate } from '../../../lib/data';
@@ -48,6 +49,9 @@ const observation = evidenceFor(
     </header>
     <RadarPairs survey={survey} />
     <nav class="radar-reading" aria-label="Documentation de l’enquête">
+      <SurveyReadings
+        sources={[observation.notice.id, observation.result.id]}
+      />
       <a href="/radar/#methode">Méthode du Radar</a>
       <a href="/api/radar/v1.json">Résultats et sources (JSON)</a>
     </nav>

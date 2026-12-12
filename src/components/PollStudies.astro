@@ -2,7 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import PollStudyFocus from './PollStudyFocus.astro';
-import { formatDate } from '../lib/data';
+import { formatDate, sourceById } from '../lib/data';
+import { campaignBriefs } from '../lib/briefs';
+import { englishBriefSummary } from '../lib/english-briefs';
 import { specialStudies } from '../lib/poll-catalogue-data';
 import { pollCommissioner } from '../lib/poll-commissioner';
 
@@ -25,6 +27,18 @@ function wording(
 ) {
   const english = en ? englishStudyWording(field, source) : undefined;
   return { text: english ?? source, lang: english ? 'en' : 'fr' };
+}
+const briefsByReport = new Map<string, { url: string; title: string }>();
+for (const { article, event, href } of await campaignBriefs()) {
+  if (event.category !== 'sondage') continue;
+  const link = en
+    ? englishBriefSummary(article)
+    : { url: href, title: article.data.title };
+  if (!link) continue;
+  for (const id of event.sources) {
+    const url = sourceById(id).url;
+    if (!briefsByReport.has(url)) briefsByReport.set(url, link);
+  }
 }
 const fmt = new Intl.NumberFormat(t('fr-FR', 'en-GB'), {
   maximumFractionDigits: 2,
@@ -249,6 +263,11 @@ const categories = [
                   t(', méthode p. ', ', method p. ') +
                   study.methodPage}
               </a>
+              {briefsByReport.has(study.pdfUrl) && (
+                <a href={briefsByReport.get(study.pdfUrl)!.url}>
+                  {briefsByReport.get(study.pdfUrl)!.title}
+                </a>
+              )}
               {study.publication && (
                 <a href={study.publication.url} rel="noreferrer">
                   <span

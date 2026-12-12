@@ -45,6 +45,10 @@ export function englishPollText(evidence: Evidence) {
     language: Object.hasOwn(entries, value) ? 'en' : 'fr',
   });
   return {
+    noticeLabel:
+      polls.get(evidence.id)?.noticeRole === 'rapport'
+        ? 'Pollster’s report'
+        : 'Official notice',
     population: translated(evidence.population, populations),
     method: translated(evidence.method, methods),
     question:

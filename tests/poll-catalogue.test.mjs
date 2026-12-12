@@ -20,6 +20,26 @@ const snapshot = catalogueSchema.parse(read('poll-catalogue')),
   sources = read('sources'),
   audits = read('poll-notice-audits');
 
+test('la notice 10428 garde le périmètre occitan pour les deux territoires évalués', () => {
+  const coverage = catalogueCoverage(snapshot, polls, sources, audits);
+  const row = coverage.find((n) => n.downloadId === '2458');
+  assert.equal(row.status, 'hors_series');
+  assert.equal(row.scenarios.length, 0);
+  const study = documentedSpecialStudies(
+    read('poll-special-studies'),
+    coverage,
+  ).find((s) => s.id === 'notice-2458');
+  assert.equal(study.commissioner, 'Région Occitanie');
+  const table = (page) => study.tables.find((t) => t.page === page);
+  assert.equal(table(16).base, table(17).base);
+  assert.equal(table(17).results[1].rawPercentage, 50);
+  assert.equal(table(17).results[1].percentage, 52.1);
+  assert.deepEqual(
+    table(18).results.map((r) => r.percentage),
+    [89, 86, 84.9, 81.1, 80.9],
+  );
+});
+
 test('Présitrack page 17 distingue les réponses brutes des résultats publiés', () => {
   const raw = read('poll-special-studies');
   const coverage = catalogueCoverage(snapshot, polls, sources, audits);
