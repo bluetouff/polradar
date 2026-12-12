@@ -3072,7 +3072,7 @@ const additions: Definition[] = [
       'attal-nov28-sanctions-alertes-secheresse-v1',
       'lisnard-entretien-ouvrages-seuils-vannes-v1',
       'lisnard-accelerer-autorisations-retenues-agricoles-v1',
-      'polony-reutiliser-stocker-eau-renover-reseaux-v2',
+      'polony-reutiliser-stocker-eau-renover-reseaux-v3',
       'polony-projet-securiser-eau-potable-prioritaire-v1',
     ],
   },
@@ -4301,7 +4301,7 @@ const additions: Definition[] = [
       'markovic-contrats-debouches-filieres-vegetales-v1',
       'lisnard-commande-publique-champions-technologiques-v1',
       'roussel-salon-flechage-commande-publique-produits-france-60-v1',
-      'polony-commande-production-v3',
+      'polony-commande-production-v4',
     ],
   },
   {
@@ -5120,6 +5120,7 @@ const additionalAnswers: Record<string, string[]> = {
     'bonnal-augmenter-taxes-carburants-v1',
   ],
   'fiscalite-csg-salaires': [
+    'polony-salaires-250-euros-nets-v1',
     'roussel-pcf-remplacer-progressivement-csg-v1',
     'retailleau-lci-preserver-csg-crds-v1',
     'villepin-chronique-instaurer-taux-unique-csg-v1',
@@ -5129,6 +5130,7 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-fusionner-les-cotisations-sociales-et-la-csg-v1',
   ],
   'fiscalite-transmission-patrimoine': [
+    'polony-hauts-patrimoines-heritages-v1',
     'lepen-jeunes-abattement-parent-enfant-150000-v1',
     'lepen-jeunes-proteger-maisons-famille-jusqua-850000-v1',
     'hatchikian-succession-art-10-v1',
@@ -5254,6 +5256,8 @@ const additionalAnswers: Record<string, string[]> = {
     'dupont-aignan-organiser-des-consultations-itinerantes-vers-les-zones-sous-dotees-v1',
   ],
   'sante-installation-medecins': [
+    'polony-places-medecine-v1',
+    'polony-service-territorial-medecins-v1',
     'attal-former-medecins-liberte-installation-v1',
     'retailleau-faciliter-reprise-exercice-medecins-retraites-v1',
     'retailleau-payer-deplacements-medecins-en-desert-medical-v1',
@@ -5319,6 +5323,7 @@ const additionalAnswers: Record<string, string[]> = {
     'dupont-aignan-retablir-le-remboursement-de-lhomeopathie-v1',
   ],
   'institutions-declenchement-referendum': [
+    'polony-institutions-referendums-v2',
     'mourguy-udg-referendum-initiative-populaire-v1',
     'mourguy-udg-consultations-le-jour-presidentielle-v1',
     'roussel-referendum-initiative-populaire-v1',
@@ -5506,7 +5511,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lepen-outremer-cantines-hopitaux-produits-locaux-v1',
     'saforcada-priorite-produits-francais-restauration-publique-v1',
     'groupe-rn-restauration-collective-criteres-locaux-v1',
-    'polony-commande-production-v3',
+    'polony-commande-production-v4',
     'tinland-restauration-collective-locale-v1',
     'delmur-cantines-locales-bio-v1',
     'pic-prix-plancher-agricole-v1',
@@ -5600,7 +5605,7 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-lr-missions-enseignants-presence-v1',
     'melenchon-negocier-grilles-enseignants-rattraper-indice-v1',
     'glucksmann-revaloriser-salaire-enseignants-10-25-v4',
-    'polony-hausse-remuneration-enseignants-vingt-trente-v2',
+    'polony-hausse-remuneration-enseignants-vingt-trente-v3',
     'mikolajczak-relever-le-salaire-des-professeurs-des-ecoles-de-200-euros-nets-par-mois-v1',
     'retailleau-relever-le-salaire-des-enseignants-en-debut-et-milieu-de-carriere-v1',
     'becht-formation-remuneration-enseignants-v2',
@@ -5701,6 +5706,7 @@ const additionalAnswers: Record<string, string[]> = {
     'cheve-deposer-soutenir-avis-v1',
   ],
   'retraites-protection-revenus': [
+    'polony-desindexer-pensions-2500-euros-v1',
     'kazib-calculer-pension-dix-meilleures-annees-v1',
     'villepin-fixer-valeur-point-retraite-annuellement-v1',
     'lisnard-nov29-fiscalite-pensions-abattement-dix-pour-cent-v1',
@@ -5729,6 +5735,7 @@ const additionalAnswers: Record<string, string[]> = {
     'pic-socle-solidarite-nationale-v1',
   ],
   'retraites-financement-regimes': [
+    'polony-contribution-automatisation-dividendes-v1',
     'mourguy-udg-concerter-repartition-capitalisation-retraites-v1',
     'lisnard-nov29-capital-retraite-au-choix-v1',
     'roussel-retraites-capitalisation-facultative-complement-v1',
@@ -5758,6 +5765,7 @@ const additionalAnswers: Record<string, string[]> = {
     'riner-retraites-repartition-v2',
   ],
   'logement-regulation-loyers': [
+    'polony-plafonner-geler-loyers-v1',
     'roussel-novembre-geler-loyers-charges-hiver-v1',
     'dupont-aignan-reticence-encadrement-loyers-v1',
     'place-publique-extension-visale-public-duree-v1',
@@ -5769,6 +5777,7 @@ const additionalAnswers: Record<string, string[]> = {
     'philippe-donner-aux-maires-la-decision-sur-lencadrement-des-loyers-v1',
   ],
   'social-garde-jeunes-enfants': [
+    'polony-droit-garde-six-mois-creches-v1',
     'hatchikian-renforcer-reseau-creches-publiques-v1',
     'darboux-developper-structures-accueil-petite-enfance-v1',
     'darboux-garde-enfants-gratuite-v1',
@@ -6109,6 +6118,7 @@ const additionalAnswers: Record<string, string[]> = {
     'tondelier-education-sobriete-ecrans-v1',
   ],
   'climat-eau-potable': [
+    'polony-eau-potable-outre-mer-2032-v1',
     'roussel-renover-reseaux-eau-martinique-v1',
     'roussel-accompagner-familles-agriculteurs-eau-martinique-v1',
     'roussel-adapter-gestion-eau-martinique-au-climat-v1',
@@ -6134,7 +6144,7 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-financer-canalisations-eau-guadeloupe-v1',
     'melenchon-declencher-orsec-eau-plafonner-bouteilles-v1',
     'melenchon-ne-pas-repercuter-dette-eau-investissements-v1',
-    'polony-reutiliser-stocker-eau-renover-reseaux-v2',
+    'polony-reutiliser-stocker-eau-renover-reseaux-v3',
     'ecologistes-renover-les-reseaux-deau-en-particulier-outre-mer-v1',
     'batho-conseils-citoyens-eau-v1',
     'ps-rendre-les-pollueurs-legalement-redevables-des-couts-de-depollution-de-leau-v1',
@@ -6195,6 +6205,7 @@ const additionalAnswers: Record<string, string[]> = {
     'arthaud-sopposer-interdiction-voile-espace-public-v1',
   ],
   'travail-automatisation-intelligence-artificielle': [
+    'polony-contribution-automatisation-dividendes-v1',
     'glucksmann-confier-taches-administratives-hopital-police-ia-souveraine-v1',
     'zemmour-septembre-investir-robotique-aide-personnes-agees-v1',
     'ncho-licenciements-automatisation-v1',
@@ -6488,6 +6499,7 @@ const additionalAnswers: Record<string, string[]> = {
     'tinland-revenu-universel-v1',
   ],
   'sante-organisation-hospitaliere': [
+    'polony-remuneration-internes-medecine-v1',
     'roussel-programme-creer-cent-mille-emplois-hopital-public-v1',
     'groupe-rn-moratoire-fermetures-lits-hopitaux-v1',
     'lepen-outremer-moderniser-infrastructures-hopital-v1',
@@ -6730,6 +6742,7 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-doubler-budget-entretien-monuments-v1',
   ],
   'travail-industrie-et-innovation': [
+    'polony-orienter-epargne-fonds-souverain-v3',
     'glucksmann-viser-12-pourcent-poids-industrie-v1',
     'polony-travail-etat-stratege-v2',
     'dupont-aignan-20261112-cibler-part-manufacturiere-pib-v1',
@@ -7136,6 +7149,7 @@ const additionalAnswers: Record<string, string[]> = {
     'lisnard-mediateur-dossiers-bloques-cinq-ans-v1',
   ],
   'education-financement-des-etudes': [
+    'polony-places-superieur-metiers-prioritaires-v1',
     'dupont-aignan-limoges-priorite-etudiants-francais-aides-universitaires-v1',
     'ncho-repas-crous-un-euro-v1',
     'darboux-bourses-etudiants-classes-moyennes-v1',
@@ -7329,6 +7343,7 @@ const additionalAnswers: Record<string, string[]> = {
     'place-publique-encadrer-achats-forets-financiers-v1',
   ],
   'travail-cotisations-salaires': [
+    'polony-salaires-250-euros-nets-v1',
     'zemmour-csg-activite-v3',
     'melenchon-budget-2027-achever-exonerations-au-dessus-de-deux-smic-v1',
     'roussel-novembre-conference-hausse-generale-salaires-v1',
@@ -7738,6 +7753,7 @@ const additionalAnswers: Record<string, string[]> = {
     'tinland-cannabis-therapeutique-v1',
   ],
   'securite-detention-et-peines': [
+    'polony-prison-ferme-premiere-condamnation-v1',
     'mourguy-udg-revoir-bareme-prison-ferme-sursis-v1',
     'riner-construire-places-prison-v4',
     'lepen-executer-peines-prononcees-sans-delai-v1',
@@ -7785,6 +7801,7 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-supprimer-amenagements-automatiques-prison-v1',
   ],
   'institutions-services-outre-mer': [
+    'polony-eau-potable-outre-mer-2032-v1',
     'lepen-outremer-plan-eau-infrastructures-v1',
     'melenchon-livre-plan-pluriannuel-services-publics-outre-mer-v1',
     'ncho-monopoles-commerciaux-outre-mer-v1',
@@ -7929,6 +7946,9 @@ const additionalAnswers: Record<string, string[]> = {
     'villepin-rattacher-la-coordination-de-laccueil-et-de-lintegration-au-premier-ministre-v1',
   ],
   'immigration-entree-sejour': [
+    'polony-immigration-etudiante-besoins-economiques-v1',
+    'polony-retablir-delit-sejour-irregulier-v1',
+    'polony-regroupement-familial-residence-revenus-v1',
     'mourguy-udg-immigration-limitee-criteres-v2',
     'lepen-reserver-libre-circulation-schengen-ressortissants-etats-v1',
     'lepen-lci-reims-depart-expiration-droits-chomage-travailleurs-etrangers-v1',
@@ -8061,6 +8081,7 @@ const additionalAnswers: Record<string, string[]> = {
     'zemmour-knafo-fin-subventions-associations-politisees-v1',
   ],
   'education-enseignements': [
+    'polony-ouvrir-disciplines-technologiques-lycee-v1',
     'mourguy-udg-enseigner-histoire-genocides-tout-parcours-scolaire-v1',
     'mourguy-udg-enseigner-grands-principes-religions-ecole-v1',
     'mourguy-udg-afficher-declaration-droits-homme-et-citoyen-v1',
@@ -8495,6 +8516,7 @@ const additionalAnswers: Record<string, string[]> = {
     'retailleau-exonerer-cfe-part-industrielle-v1',
   ],
   'fiscalite-patrimoine-et-revenus': [
+    'polony-hauts-patrimoines-heritages-v1',
     'attal-imposition-minimale-grandes-fortunes-v1',
     'retailleau-nov29-rescrit-fiscal-rapide-gains-actionnariat-salarie-v1',
     'hatchikian-plafond-impot-revenu-quatre-tranches-40-v1',
@@ -8612,6 +8634,7 @@ const additionalAnswers: Record<string, string[]> = {
     'melenchon-developper-armements-cooperatifs-peche-v1',
   ],
   'education-universites': [
+    'polony-places-superieur-metiers-prioritaires-v1',
     'roussel-pcf-ouvrir-trois-cent-mille-places-superieur-public-v1',
     'hatchikian-evaluation-independante-filieres-v1',
     'hatchikian-plan-moderniser-universites-v1',
@@ -8866,6 +8889,7 @@ const additionalAnswers: Record<string, string[]> = {
     'renaissance-climat-experimenter-fiscalite-carbone-menages-v1',
   ],
   'fiscalite-depenses-publiques': [
+    'polony-reduire-niches-fiscales-v1',
     'philippe-finances-moitie-effort-depenses-sociales-v1',
     'melenchon-budget-2027-restaurer-les-credits-services-publics-v1',
     'attal-nov29-annee-blanche-depenses-etat-v1',
@@ -8955,6 +8979,7 @@ const additionalAnswers: Record<string, string[]> = {
     'renaissance-climat-contrats-achat-matieres-recyclees-v1',
   ],
   'education-evaluation-diplomes': [
+    'polony-evaluations-nationales-certifications-anonymes-v3',
     'lisnard-instance-independante-evaluation-ecoles-v1',
     'lisnard-rendre-accessibles-evaluations-ecoles-trois-criteres-v1',
     'lisnard-evaluations-cm2-sixieme-troisieme-v2',
@@ -9298,6 +9323,7 @@ const additionalAnswers: Record<string, string[]> = {
     'philippe-former-population-premiers-secours-v1',
   ],
   'fiscalite-epargne': [
+    'polony-orienter-epargne-fonds-souverain-v3',
     'melenchon-pole-bancaire-centraliser-80-pour-cent-epargne-reglementee-v1',
     'melenchon-pole-bancaire-porter-plafond-livret-a-a-30000-v1',
     'melenchon-pole-bancaire-garantir-remuneration-livrets-pas-sous-inflation-v1',
@@ -9688,7 +9714,7 @@ const additionalAnswers: Record<string, string[]> = {
     'dlf-enseignants-primaire-profils-scientifiques-v1',
     'philippot-revaloriser-formation-enseignants-v1',
     'becht-donner-aux-etablissements-scolaires-la-faculte-de-recruter-leurs-enseignants-v1',
-    'polony-ecoles-normales-formation-enseignants-v1',
+    'polony-ecoles-normales-formation-enseignants-v2',
     'dubuisson-formation-enseignants-filieres-v1',
     'roussel-former-les-enseignants-a-intelligence-artificielle-v1',
     'lepen-former-enseignants-aux-filieres-professionnelles-orientation-v1',
@@ -10192,6 +10218,7 @@ const additionalAnswers: Record<string, string[]> = {
     'attal-video-union-marches-capitaux-v1',
   ],
   'fiscalite-objectifs-dette-publique': [
+    'polony-deficit-public-2032-v1',
     'riner-reorienter-depenses-publiques-v2',
     'melenchon-budget-2027-reduire-deficit-de-24-7-milliards-v1',
   ],
@@ -10267,6 +10294,11 @@ const additionalAnswers: Record<string, string[]> = {
     'ecologistes-financer-des-experiences-de-securite-sociale-de-lalimentation-v1',
   ],
   'securite-protection-enfance': [
+    'polony-soins-avocat-enfants-victimes-v1',
+    'polony-doubler-unites-accueil-pediatrique-v1',
+    'polony-interdire-travail-contact-enfants-v1',
+    'polony-ordonnance-surete-enfant-v1',
+    'polony-imprescriptibilite-violences-sexuelles-mineurs-v1',
     'attal-requisitions-prison-ferme-crimes-enfants-v1',
     'attal-peine-viol-mineur-meurtre-v1',
     'attal-controle-sortie-prison-crimes-sexuels-enfants-v1',
@@ -10929,7 +10961,7 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'Ce plafonnement cible les prix alimentaires et les marges des intermédiaires. Il complète les propositions sur la rémunération des producteurs.',
     'ecologistes-programme-faciliter-remplacement-conges-agricoles-v1':
       'La mesure concerne les conditions de travail et d’exercice des exploitants.',
-    'polony-commande-production-v3':
+    'polony-commande-production-v4':
       'La priorité dans les achats publics vise à garantir des débouchés aux producteurs. Le prix payé aux exploitations reste à préciser.',
   },
   'education-acces-etudes': {
@@ -10951,8 +10983,8 @@ const scopedComplements: Record<string, Record<string, string>> = {
       'La mesure change les conditions financières d’accès aux études. Elle ne prévoit pas de règle d’admission.',
     'labib-sopposer-selection-parcoursup-v1':
       'Selma Labib s’oppose à la sélection dans Parcoursup. Elle ne précise pas quelles règles d’admission lui succéderaient.',
-    'polony-evaluations-nationales-certifications-anonymes-v2':
-      'Les évaluations visent à aider les élèves à situer leur niveau. Le rôle de ces résultats dans les admissions reste à préciser.',
+    'polony-evaluations-nationales-certifications-anonymes-v3':
+      'Les niveaux atteints serviraient de repères à l’entrée dans le supérieur. Le livret ne précise pas leur poids dans les admissions.',
     'polony-reorganiser-filieres-insertion-v2':
       'La proposition porte sur l’offre de formations. Les règles de sélection des candidats sont traitées dans sa proposition sur Parcoursup.',
   },

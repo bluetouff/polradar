@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked": "2026-11-24",
+  "checked": "2026-12-12",
   "profiles": [
     {
       "candidate": "asselineau",
@@ -2495,6 +2495,97 @@
               {
                 "versionId": "villepin-budget-transformation-agriculture-v1",
                 "locator": "Chapitre 22, proposition 222, enveloppe annuelle supplémentaire et contrats territoriaux."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "polony",
+      "scope": "campagne",
+      "note": "Premiers montants annoncés par Natacha Polony. Le livret distingue les investissements du fonds souverain des pistes de financement du programme. Le chiffrage complet est annoncé pour janvier 2027.",
+      "entries": [
+        {
+          "id": "polony-fonds-investissements",
+          "label": "Investissements du fonds souverain dans sept filières",
+          "euros": 27000000000,
+          "kind": "financement",
+          "period": "annuel",
+          "horizon": "Chaque année pendant quinze ans",
+          "approximate": false,
+          "funding": null,
+          "source": "polony-quinze-mesures-2027",
+          "locator": "Page 5, mesure 2, investissement annuel du fonds souverain.",
+          "allocationUnit": null,
+          "allocation": [],
+          "review": {
+            "status": "reliee",
+            "checked": "2026-12-12",
+            "estimator": "Natacha Polony",
+            "origin": "annonce",
+            "publicScope": "Financement industriel mobilisant notamment l’épargne des ménages.",
+            "assumptions": "Le fonds serait doté d’au moins 400 milliards d’euros. La part publique des 27 milliards investis chaque année reste à préciser.",
+            "targets": [
+              {
+                "versionId": "polony-orienter-epargne-fonds-souverain-v3",
+                "locator": "Page 5, mesure 2, investissement annuel du fonds souverain."
+              }
+            ]
+          }
+        },
+        {
+          "id": "polony-economies-niches",
+          "label": "Réduction des niches fiscales",
+          "euros": 30000000000,
+          "kind": "economie",
+          "period": "non-precise",
+          "horizon": "Le livret ne précise pas la période de calcul.",
+          "approximate": false,
+          "funding": null,
+          "source": "polony-quinze-mesures-2027",
+          "locator": "Page 19, premier poste d’économies sur les niches fiscales.",
+          "allocationUnit": null,
+          "allocation": [],
+          "review": {
+            "status": "reliee",
+            "checked": "2026-12-12",
+            "estimator": "Natacha Polony",
+            "origin": "annonce",
+            "publicScope": "Suppression ou recentrage d’avantages fiscaux.",
+            "assumptions": "La candidate ne ventile pas le montant par dispositif et ne précise pas quelle part irait aux salaires.",
+            "targets": [
+              {
+                "versionId": "polony-reduire-niches-fiscales-v1",
+                "locator": "Page 19, premier poste d’économies sur les niches fiscales."
+              }
+            ]
+          }
+        },
+        {
+          "id": "polony-recettes-patrimoine",
+          "label": "Fiscalité des très hauts patrimoines et des héritages de plusieurs millions",
+          "euros": 5000000000,
+          "kind": "recette",
+          "period": "non-precise",
+          "horizon": "Le livret ne précise pas la période de calcul.",
+          "approximate": false,
+          "funding": null,
+          "source": "polony-quinze-mesures-2027",
+          "locator": "Page 19, deuxième poste, fiscalité du patrimoine et des héritages.",
+          "allocationUnit": null,
+          "allocation": [],
+          "review": {
+            "status": "reliee",
+            "checked": "2026-12-12",
+            "estimator": "Natacha Polony",
+            "origin": "annonce",
+            "publicScope": "Recettes supplémentaires en préservant les actifs industriels et productifs.",
+            "assumptions": "Le livret ne ventile pas les recettes entre les patrimoines et les successions et ne fixe pas de barème.",
+            "targets": [
+              {
+                "versionId": "polony-hauts-patrimoines-heritages-v1",
+                "locator": "Page 19, deuxième poste, fiscalité du patrimoine et des héritages."
               }
             ]
           }

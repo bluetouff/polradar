@@ -16976,10 +16976,9 @@
       },
       {
         "id": "polony-food-2026-11-19-achats",
-        "title": "28:43–29:15 · Achats publics de produits agricoles",
+        "title": "28:43–29:15 · Priorité locale pour les achats agricoles, orientation précisée ensuite dans le livret de campagne",
         "sourceId": "polony-food-2026-11-19-achats",
-        "measureIds": ["polony-commande-production"],
-        "review": "sans-engagement-precis"
+        "measureIds": ["polony-commande-production"]
       }
     ]
   },
@@ -54905,6 +54904,116 @@
         "id": "lepen-atreju-alliance-france-italie-espagne",
         "title": "Proposer une alliance entre la France, l’Italie et l’Espagne pour réformer l’Union européenne",
         "measureIds": ["lepen-atreju-alliance-france-italie-espagne"]
+      }
+    ]
+  },
+  {
+    "sourceId": "polony-quinze-mesures-2027",
+    "perimeter": "Les quinze mesures numérotées du livret de Natacha Polony, pages 4 à 18",
+    "unit": "mesure",
+    "checked": "2026-12-12",
+    "units": [
+      {
+        "id": "mesure-1",
+        "title": "Salaires et cotisations",
+        "measureIds": ["polony-salaires-250-euros-nets"]
+      },
+      {
+        "id": "mesure-2",
+        "title": "Fonds souverain et emploi industriel",
+        "measureIds": ["polony-orienter-epargne-fonds-souverain"]
+      },
+      {
+        "id": "mesure-3",
+        "title": "Priorité dans la commande publique",
+        "measureIds": ["polony-commande-production"]
+      },
+      {
+        "id": "mesure-4",
+        "title": "Plafonnement et gel des loyers",
+        "measureIds": ["polony-plafonner-geler-loyers"],
+        "review": "a-completer"
+      },
+      {
+        "id": "mesure-5",
+        "title": "Contribution sur les gains d’automatisation",
+        "measureIds": ["polony-contribution-automatisation-dividendes"]
+      },
+      {
+        "id": "mesure-6",
+        "title": "Formation et rémunération des enseignants",
+        "measureIds": [
+          "polony-hausse-remuneration-enseignants-vingt-trente",
+          "polony-ecoles-normales-formation-enseignants"
+        ]
+      },
+      {
+        "id": "mesure-7",
+        "title": "Certifications anonymes",
+        "measureIds": ["polony-evaluations-nationales-certifications-anonymes"]
+      },
+      {
+        "id": "mesure-8",
+        "title": "Lycées et formations du supérieur",
+        "measureIds": [
+          "polony-ouvrir-disciplines-technologiques-lycee",
+          "polony-places-superieur-metiers-prioritaires"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "mesure-9",
+        "title": "Référendums d’initiative citoyenne",
+        "measureIds": ["polony-institutions-referendums"]
+      },
+      {
+        "id": "mesure-10",
+        "title": "Peines planchers dès la première condamnation",
+        "measureIds": ["polony-prison-ferme-premiere-condamnation"]
+      },
+      {
+        "id": "mesure-11",
+        "title": "Séjour et regroupement familial",
+        "measureIds": [
+          "polony-regroupement-familial-residence-revenus",
+          "polony-retablir-delit-sejour-irregulier",
+          "polony-immigration-etudiante-besoins-economiques"
+        ],
+        "review": "a-completer"
+      },
+      {
+        "id": "mesure-12",
+        "title": "Service territorial et formation des médecins",
+        "measureIds": [
+          "polony-service-territorial-medecins",
+          "polony-places-medecine",
+          "polony-remuneration-internes-medecine"
+        ]
+      },
+      {
+        "id": "mesure-13",
+        "title": "Droit à une solution de garde",
+        "measureIds": ["polony-droit-garde-six-mois-creches"]
+      },
+      {
+        "id": "mesure-14",
+        "title": "Eaux usées et accès à l’eau potable",
+        "measureIds": [
+          "polony-reutiliser-stocker-eau-renover-reseaux",
+          "polony-eau-potable-outre-mer-2032"
+        ]
+      },
+      {
+        "id": "mesure-15",
+        "title": "Protection des enfants victimes de violences sexuelles",
+        "measureIds": [
+          "polony-imprescriptibilite-violences-sexuelles-mineurs",
+          "polony-ordonnance-surete-enfant",
+          "polony-interdire-travail-contact-enfants",
+          "polony-doubler-unites-accueil-pediatrique",
+          "polony-soins-avocat-enfants-victimes"
+        ],
+        "review": "a-completer"
       }
     ]
   }
