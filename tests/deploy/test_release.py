@@ -282,23 +282,40 @@ class DeploymentTests(unittest.TestCase):
                     deployment.extract_static(bundle, staging, SHA)
                 self.assertEqual(list(staging.iterdir()), [])
 
-    def test_dossiers_size_must_be_supported_before_and_after_activation(self):
+    def test_reader_sizes_must_be_supported_before_and_after_activation(self):
         response = {'donnees': {'versionTransportCorpus': 1},
                     'revisionDuSite': SHA, 'revisionDuService': 'b' * 40, 'sansResultat': False}
-        legacy = deployment.LEGACY_MCP_DOSSIERS_LIMIT
-        with patch.object(deployment, 'local_request', side_effect=lambda *_: json.dumps(response)):
-            self.assertEqual(deployment.partition_reader_revision(legacy), SHA)
-            for value in (None, True, str(legacy + 1), legacy):
-                response['donnees']['limiteDossiersOctets'] = value
-                with self.assertRaisesRegex(ValueError, 'cannot read the larger dossiers'):
-                    deployment.partition_reader_revision(legacy + 1)
-            response['donnees']['limiteDossiersOctets'] = legacy + 1
-            self.assertEqual(deployment.partition_reader_revision(legacy + 1), SHA)
+        with tempfile.TemporaryDirectory() as directory, patch.object(
+            deployment, 'local_request', side_effect=lambda *_: json.dumps(response)
+        ):
+            root = Path(directory)
+            (root / 'api').mkdir()
+            for name, budget in deployment.READER_BUDGETS.items():
+                with (root / name).open('wb') as target:
+                    target.truncate(budget.legacy)
+            self.assertEqual(deployment.reader_requirements(root), {})
+            self.assertEqual(deployment.partition_reader_revision({}), SHA)
+            for name, budget in deployment.READER_BUDGETS.items():
+                with (root / name).open('wb') as target:
+                    target.truncate(budget.legacy + 1)
+                required = deployment.reader_requirements(root)
+                self.assertEqual(required[name], budget.legacy + 1)
+                for value in (None, True, str(budget.legacy + 1), budget.legacy):
+                    response['donnees'][budget.capability] = value
+                    with self.assertRaisesRegex(ValueError, 'cannot read ' + name):
+                        deployment.partition_reader_revision(required)
+                response['donnees'][budget.capability] = budget.legacy + 1
+                self.assertEqual(deployment.partition_reader_revision(required), SHA)
             with patch.object(deployment, 'check_live'):
-                deployment.check_live_partitioned(SHA, dossiers_size=legacy + 1)
+                deployment.check_live_partitioned(SHA, required=required, segmented=True)
+                for budget in deployment.READER_BUDGETS.values():
+                    value = response['donnees'].pop(budget.capability)
+                    with self.assertRaisesRegex(ValueError, 'cannot read'):
+                        deployment.check_live_partitioned(SHA, required=required, segmented=True)
+                    response['donnees'][budget.capability] = value
                 response['revisionDuSite'] = 'c' * 40
                 with self.assertRaisesRegex(ValueError, 'different edition'):
-                    deployment.check_live_partitioned(SHA, dossiers_size=legacy + 1)
+                    deployment.check_live_partitioned(SHA, required=required)
 
     def test_partitioned_release_needs_staging_disk_before_extraction(self):
         with tempfile.TemporaryDirectory() as temporary, patch.object(

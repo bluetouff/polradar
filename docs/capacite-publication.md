@@ -6,12 +6,12 @@ Chaque famille correspond au premier répertoire d’une URL ou aux fichiers à 
 
 | Budget          | Par segment | Édition complète |
 | --------------- | ----------: | ---------------: |
-| Gzip            |      33 Mio |          192 Mio |
-| TAR décompressé |      32 Mio |        1 536 Mio |
+| Gzip            |      33 Mio |          256 Mio |
+| TAR décompressé |      32 Mio |        2 048 Mio |
 | Membres         |       4 000 |           60 000 |
 | Segments        |             |              192 |
 
-Le plafond de 10 Mio par fichier s’applique à tous les chemins sauf `api/recherche.json`, limité à 24 Mio dans ce profil. Cette enveloppe prépare la croissance du site et borne la vérification HTTPS de l’index. Le plafond de 64 Mio du corpus reconstitué et les limites du service sont indépendants de ces budgets de transport.
+Le plafond de 10 Mio par fichier comporte quatre exceptions dans ce profil. L’index `api/recherche.json` est limité à 24 Mio, `api/dossiers.json` à 20 Mio, `api/relations-documentaires.json` et `api/presentations-en.json` à 12 Mio chacun. Le corpus reconstitué conserve son plafond de 64 Mio. Le [contrôle de compatibilité du lecteur](../deploy/README.md#transport-par-segments) reste obligatoire avant et après le changement d’édition au-delà des capacités historiques.
 
 Le manifeste associe chaque segment à sa famille, à son empreinte SHA-256, à ses tailles gzip et TAR et à son nombre de fichiers. L’attestation lie l’inventaire complet au workflow de publication. Le déployeur extrait chaque segment dans la même édition privée et vérifie l’absence de doublons entre segments. Les fragments du corpus sont retirés après reconstitution. La bascule est effectuée après les contrôles de l’édition complète.
 

@@ -714,7 +714,13 @@ func (c *snapshot) counts(_ struct{}) (any, bool, error) {
 	for _, m := range c.Measures {
 		n[m.Scope]++
 	}
-	data := map[string]any{"campagne": n["campagne"], "parti": n["parti"], "orientations": n["orientation"], "archives": n["archive"], "editionDocumentaire": c.Meta.Edition, "sources": len(c.Sources), "themes": c.Themes, "contratsCollections": c.contract.status(), "versionTransportCorpus": corpusTransportVersion, "limiteDossiersOctets": dossiersLimit, "url": site + "/statistiques/"}
+	data := map[string]any{
+		"campagne": n["campagne"], "parti": n["parti"], "orientations": n["orientation"], "archives": n["archive"],
+		"editionDocumentaire": c.Meta.Edition, "sources": len(c.Sources), "themes": c.Themes,
+		"contratsCollections": c.contract.status(), "versionTransportCorpus": corpusTransportVersion,
+		"limiteDossiersOctets": dossiersLimit, "limiteRelationsOctets": relationsLimit,
+		"limitePresentationsEnOctets": englishEditionLimit, "url": site + "/statistiques/",
+	}
 	if len(c.SearchThemes) > 0 {
 		data["themesRecherche"] = c.SearchThemes
 	}

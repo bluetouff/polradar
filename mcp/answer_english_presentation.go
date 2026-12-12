@@ -14,6 +14,7 @@ import (
 )
 
 const englishEditionPath = "api/presentations-en.json"
+const englishEditionLimit = 12 << 20
 const englishRetirementPage = "/en/compare/retirement-age/"
 const englishMethodPage = "/en/method/"
 
@@ -126,13 +127,13 @@ func (c *snapshot) readEnglishEdition() (englishEdition, error) {
 	if len(c.englishDigest) != sha256.Size*2 {
 		return englishEdition{}, invalidCorpus
 	}
-	f, err := openJSONInput(filepath.Join(c.root, englishEditionPath), corpusLimit)
+	f, err := openJSONInput(filepath.Join(c.root, englishEditionPath), englishEditionLimit)
 	if err != nil {
 		return englishEdition{}, invalidCorpus
 	}
 	defer f.Close()
-	data, err := io.ReadAll(io.LimitReader(f, corpusLimit+1))
-	if err != nil || len(data) > corpusLimit {
+	data, err := io.ReadAll(io.LimitReader(f, englishEditionLimit+1))
+	if err != nil || len(data) > englishEditionLimit {
 		return englishEdition{}, invalidCorpus
 	}
 	digest := sha256.Sum256(data)

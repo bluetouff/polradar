@@ -32,8 +32,8 @@ PARTITIONED_MAX_FILES = 20000
 SEGMENT_MAX_ARCHIVE = 33 * 1024 * 1024
 SEGMENT_MAX_EXPANDED = 32 * 1024 * 1024
 SEGMENT_MAX_FILES = 4000
-SEGMENTED_MAX_ARCHIVE = 192 * 1024 * 1024
-SEGMENTED_MAX_EXPANDED = 1536 * 1024 * 1024
+SEGMENTED_MAX_ARCHIVE = 256 * 1024 * 1024
+SEGMENTED_MAX_EXPANDED = 2048 * 1024 * 1024
 SEGMENTED_MAX_FILES = 60000
 SEGMENTED_MAX_SEARCH = 24 * 1024 * 1024
 MAX_SEGMENTS = 192
@@ -46,6 +46,23 @@ SEGMENT_ASSET_PREFIX = 'site-segment-'
 DOSSIERS = 'api/dossiers.json'
 LEGACY_MCP_DOSSIERS_LIMIT = 8 * 1024 * 1024
 PARTITIONED_DOSSIERS_LIMIT = 16 * 1024 * 1024
+RELATIONS = 'api/relations-documentaires.json'
+ENGLISH = 'api/presentations-en.json'
+
+
+class ReaderBudget(NamedTuple):
+    segmented: int
+    legacy: int
+    capability: str
+
+
+# Only these specific files can use the extended MCP reader budgets. The
+# installed service may be older than the packager or the site deployer.
+READER_BUDGETS = {
+    DOSSIERS: ReaderBudget(20 << 20, LEGACY_MCP_DOSSIERS_LIMIT, 'limiteDossiersOctets'),
+    RELATIONS: ReaderBudget(12 << 20, MAX_FILE, 'limiteRelationsOctets'),
+    ENGLISH: ReaderBudget(12 << 20, MAX_FILE, 'limitePresentationsEnOctets'),
+}
 CORPUS = 'api/corpus.json'
 SEARCH_INDEX = 'api/recherche.json'
 CORPUS_PARTS_MANIFEST = 'api/corpus-parts.json'
@@ -300,7 +317,9 @@ def installed_space(sizes, destination):
 
 
 def file_limit(name, *, segmented=False, partitioned=False):
-    if name == DOSSIERS and (segmented or partitioned):
+    if segmented and name in READER_BUDGETS:
+        return READER_BUDGETS[name].segmented
+    if name == DOSSIERS and partitioned:
         return PARTITIONED_DOSSIERS_LIMIT
     return SEGMENTED_MAX_SEARCH if segmented and name == SEARCH_INDEX else MAX_FILE
 
@@ -527,7 +546,18 @@ def local_request(path, limit, output=subprocess.PIPE):
     ], stdout=output, stderr=subprocess.PIPE, check=True, timeout=12).stdout
 
 
-def partition_reader_revision(dossiers_size=0):
+def reader_requirements(release):
+    required = {}
+    for name, budget in READER_BUDGETS.items():
+        path = release / name
+        if path.is_file():
+            size = path.stat().st_size
+            if size > budget.legacy:
+                required[name] = size
+    return required
+
+
+def partition_reader_revision(required):
     response = json.loads(local_request('api/v1/corpus', 32768))
     data = response.get('donnees')
     revision = response.get('revisionDuSite')
@@ -537,19 +567,19 @@ def partition_reader_revision(dossiers_size=0):
             or not isinstance(service, str) or not SHA.fullmatch(service)
             or not isinstance(revision, str) or not SHA.fullmatch(revision)):
         raise ValueError('Active service has no partitioned corpus reader')
-    if dossiers_size > LEGACY_MCP_DOSSIERS_LIMIT:
-        limit = data.get('limiteDossiersOctets')
-        if type(limit) is not int or limit < dossiers_size:
-            raise ValueError('Active service cannot read the larger dossiers collection')
+    for name, size in required.items():
+        limit = data.get(READER_BUDGETS[name].capability)
+        if type(limit) is not int or limit < size:
+            raise ValueError(f'Active service cannot read {name}')
     return revision
 
 
-def check_live_partitioned(sha, *, segmented=False, dossiers_size=0):
+def check_live_partitioned(sha, *, required, segmented=False):
     if segmented:
         check_live(sha, segmented=True)
     else:
         check_live(sha)
-    if partition_reader_revision(dossiers_size) != sha:
+    if partition_reader_revision(required) != sha:
         raise ValueError('Live service reads a different edition')
 
 
@@ -997,19 +1027,17 @@ def synchronize(args):
             else:
                 extract_static(archive, temporary, sha)
             temporary.chmod(0o755)
-            dossiers = temporary / DOSSIERS
-            dossiers_size = dossiers.stat().st_size if dossiers.is_file() else 0
-            needs_reader = ((temporary / CORPUS).stat().st_size > MAX_FILE
-                            or dossiers_size > LEGACY_MCP_DOSSIERS_LIMIT)
+            required = reader_requirements(temporary)
+            needs_reader = (temporary / CORPUS).stat().st_size > MAX_FILE or bool(required)
             check_activation_window(document_root, temporary, state)
             if api(args.repository, 'commits/main')['sha'] != sha:
                 print('Main changed during preparation. Waiting for the current release.')
                 return
             if needs_reader:
-                if not current.is_file() or partition_reader_revision(dossiers_size) != json.loads(current.read_text()).get('sourceCommit'):
+                if not current.is_file() or partition_reader_revision(required) != json.loads(current.read_text()).get('sourceCommit'):
                     raise ValueError('Active service reads a different edition')
             os.rename(temporary, target)
-            verify = partial(check_live_partitioned, dossiers_size=dossiers_size) if needs_reader else check_live
+            verify = partial(check_live_partitioned, required=required) if needs_reader else check_live
             if segmented:
                 verify = partial(verify, segmented=True)
             try:

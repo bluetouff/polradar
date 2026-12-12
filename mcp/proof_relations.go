@@ -12,7 +12,7 @@ var documentaryNodeID = regexp.MustCompile("^[a-zA-Z0-9]+(?:-[a-zA-Z0-9]+)*$")
 var snapshotID = regexp.MustCompile("-v[1-9][0-9]*$")
 
 // Match the deployment's per-file limit for the public relations export.
-const relationsLimit = 10 << 20
+const relationsLimit = 12 << 20
 
 type documentaryNode struct {
 	ID   string `json:"id"`

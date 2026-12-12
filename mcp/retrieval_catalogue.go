@@ -218,6 +218,10 @@ func (c *snapshot) discoverFilteredDocuments(ctx context.Context, question, key 
 			ranked = slices.DeleteFunc(slices.Clone(ranked), func(id int) bool { return !index.inScope(id, *filters) })
 		}
 		ranked = index.distinctPassages(ranked)
+		if !exact && openingParent < 0 {
+			index.preferEditorialKind(ranked, question)
+			index.spreadDocuments(ranked)
+		}
 		if len(people) > 1 {
 			first := make([]int, 0, len(people))
 			for _, person := range people {
@@ -294,6 +298,79 @@ func (index *retrievalIndex) distinctPassages(rows []int) []int {
 		seen[key] = true
 		return false
 	})
+}
+
+// A leading format request is a preference among already matched documents.
+// Only an explicit catalogue filter may exclude other kinds of evidence.
+func (index *retrievalIndex) preferEditorialKind(rows []int, question string) {
+	word, _, _ := strings.Cut(normalize(question), " ")
+	var kind string
+	switch word {
+	case "analyse", "analyses", "dossier", "dossiers", "analysis", "explainer", "explainers":
+		kind = "dossier"
+	case "breve", "breves", "brief", "briefs":
+		kind = "breve"
+	default:
+		return
+	}
+	for pos, id := range rows {
+		if index.inScope(id, answerConstraints{Type: kind}) {
+			copy(rows[1:pos+1], rows[:pos])
+			rows[0] = id
+			return
+		}
+	}
+}
+
+// Schedule the strongest hits first, keeping the remaining evidence available
+// through the same offsets and cursors. A fiche, its references and its excerpts
+// can have different IDs but share a versioned URL. The source catalogue can
+// also index the very same quotation at a different destination.
+func (index *retrievalIndex) spreadDocuments(rows []int) {
+	if len(rows) < answerLimit {
+		return
+	}
+	type page struct {
+		ids [answerLimit]int
+		n   int
+	}
+	type quote struct{ source, url, locator, text string }
+	var pages []page
+	nextURL := make(map[string]int)
+	nextQuote := make(map[quote]int)
+	first := 0
+	for _, id := range rows {
+		item := &index.items[id].item
+		at := max(first, nextURL[item.URL])
+		var key quote
+		if p := item.Passage; p != nil && p.Nature == "citation-originale" {
+			key = quote{p.Source.ID, p.Source.URL, p.Source.Passage, p.Text}
+			at = max(at, nextQuote[key])
+		}
+		// Different URLs can share a quotation, filling a later page first.
+		for at < len(pages) && pages[at].n == answerLimit {
+			at++
+		}
+		if key != (quote{}) {
+			nextQuote[key] = at + 1
+		}
+		nextURL[item.URL] = at + 1
+		if at == len(pages) {
+			pages = append(pages, page{})
+		}
+		p := &pages[at]
+		p.ids[p.n] = id
+		p.n++
+		for first < len(pages) && pages[first].n == answerLimit {
+			first++
+		}
+	}
+	// With too few distinct documents, pack the remaining passages without
+	// inventing gaps or changing the total number of hits.
+	for _, p := range pages {
+		copy(rows, p.ids[:p.n])
+		rows = rows[p.n:]
+	}
 }
 
 // A name by itself has no remaining topic terms after entity resolution.

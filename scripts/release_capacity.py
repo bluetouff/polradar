@@ -13,6 +13,7 @@ SEGMENT_FILL = {
 }
 SEGMENTED_CAPACITY = SEGMENT_FILL | {
     'Segments', 'Index statique de recherche (octets)', 'Plus grand fichier courant (octets)', 'Dossiers éditoriaux (octets)',
+    'Relations documentaires (octets)', 'Présentations anglaises (octets)',
 }
 
 
