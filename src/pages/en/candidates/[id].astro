@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import FollowButton from '../../../components/FollowButton.astro';
 import CandidatePortrait from '../../../components/CandidatePortrait.astro';
+import { consultationData } from '../../../lib/consultation-data';
 import EnglishPolicy from '../../../components/EnglishPolicy.astro';
 import EnglishSource from '../../../components/EnglishSource.astro';
 import Icon from '../../../components/Icon.astro';
@@ -179,6 +180,11 @@ const measuresById = new Map(measures.map((measure) => [measure.id, measure]));
       <span>Programme and proposals</span>
       <Icon name="arrow" />
     </a>
+    {consultationData.items.some((item) => item.candidate === candidate.id) && (
+      <a href={'/en/consultations/#candidat=' + candidate.id}>
+        Replies to organisations
+      </a>
+    )}
     {answers.length > 0 && <a href="#candidate-answers">Policy questions</a>}
     {programme.length > 0 && <a href="#programme-review">Programme review</a>}
     {briefs.length > 0 && <a href="#candidate-briefs">Campaign briefs</a>}

@@ -1,0 +1,839 @@
+{
+  "checked": "2026-12-12",
+  "organizations": [
+    {
+      "id": "otre",
+      "name": "OTRE",
+      "label": {
+        "fr": "Organisation des transporteurs routiers européens",
+        "en": "Organisation des transporteurs routiers européens (road transport federation)"
+      },
+      "publication": "https://www.otre.org/presidentielle-2027-otre-representants-candidats/",
+      "published": "2026-12-01",
+      "documents": [
+        {
+          "candidate": "attal",
+          "url": "https://www.otre.org/wp-content/uploads/2026/11/Attal-Gabriel_question_OTRE_presidentielle_2027.pdf",
+          "pages": 8,
+          "sha256": "ee5a842d632a8c061d4c1f056eec130e8ba7c796d017f5f014ef9860890a300e"
+        },
+        {
+          "candidate": "glucksmann",
+          "url": "https://www.otre.org/wp-content/uploads/2026/11/Glucksmann-Raphael_question_OTRE_presidentelle_2027.pdf",
+          "pages": 6,
+          "sha256": "45605fa62207d20de16e5e4b1f0224f69d82bf47d30ddb25503d84f85535ea0c"
+        },
+        {
+          "candidate": "lepen",
+          "url": "https://www.otre.org/wp-content/uploads/2026/11/Le-Pen-Marine_question_OTRE_presidentielle_2027.pdf",
+          "pages": 10,
+          "sha256": "8dd44b0541ca7ac6d3635da11dc8c191d5cecc726d3d0139453f5de884957cfb"
+        },
+        {
+          "candidate": "philippe",
+          "url": "https://www.otre.org/wp-content/uploads/2026/11/Philippe-Edouard_question_OTRE_presidentielles_2027.pdf",
+          "pages": 3,
+          "sha256": "b93a85c9247e556da270bfe89f5d56f60e5833a50d2675aae935d96a854dac0d"
+        },
+        {
+          "candidate": "retailleau",
+          "url": "https://www.otre.org/wp-content/uploads/2026/11/Bruno_Retailleau_question_OTRE_presidentielle_2027.pdf",
+          "pages": 10,
+          "sha256": "a0c92fa8ea1ec61533069e26d168d6428d78675b49b2d9e6b597a02575b515fb"
+        }
+      ]
+    },
+    {
+      "id": "singa",
+      "name": "SINGA",
+      "label": {
+        "fr": "Association pour l’inclusion des personnes migrantes",
+        "en": "Migrant inclusion association"
+      },
+      "publication": "https://wearesinga.org/blog/presidentielle-2027-les-candidat%C2%B7es-devoilent-a-singa-leurs-propositions-sur-les-migrations/",
+      "published": null,
+      "documents": [
+        {
+          "candidate": "glucksmann",
+          "url": "https://wearesinga.org/blog/presidentielle-2027-les-reponses-de-raphael-glucksmann-au-questionnaire-singa/"
+        },
+        {
+          "candidate": "melenchon",
+          "url": "https://wearesinga.org/blog/presidentielle-2027-les-reponses-de-jean-luc-melenchon-au-questionnaire-singa/"
+        }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "recharge",
+      "organization": "otre",
+      "theme": "climat",
+      "question": {
+        "fr": "Quand les poids lourds pourront-ils compter sur 8 000 points de recharge ?",
+        "en": "When could lorries have access to 8,000 charging points?"
+      },
+      "baseline": {
+        "kind": "plan",
+        "summary": {
+          "fr": "Le plan de l’État du 17 avril 2026 prévoit environ 8 000 points de recharge pour poids lourds sur près de 560 aires du réseau routier national en 2035.",
+          "en": "The government’s 17 April 2026 plan envisages about 8,000 lorry charging points across nearly 560 rest and service areas on the national road network by 2035."
+        },
+        "sources": [
+          {
+            "title": "Ministère des Transports · Plan électrification, horizon 2035",
+            "url": "https://www.ecologie.gouv.fr/presse/plan-electrification-bornes-tous-grands-trajets-dici-2035"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "candidate": "philippe",
+          "locator": 3,
+          "change": "acceleration",
+          "stance": "proposition",
+          "summary": {
+            "fr": "Il vise 8 000 points de recharge sur les grands axes à la fin du quinquennat, soit en 2032.",
+            "en": "He aims for 8,000 charging points on major routes by the end of the presidential term in 2032."
+          },
+          "impact": {
+            "fr": "L’objectif serait avancé de trois ans si les deux plans couvrent les mêmes axes. La réponse ne donne ni la liste des aires ni la puissance des bornes.",
+            "en": "The deadline would move forward three years if both plans cover the same roads. The reply lists neither sites nor power ratings."
+          },
+          "followUp": {
+            "fr": "Quelles aires seraient équipées avant 2032 et qui financerait le raccordement au réseau ?",
+            "en": "Which sites would be equipped before 2032 and who would fund the grid connections?"
+          },
+          "comparison": {
+            "unit": "points-de-recharge-poids-lourds",
+            "baseline": {
+              "value": 8000,
+              "approximate": true,
+              "year": 2035
+            },
+            "proposal": {
+              "value": 8000,
+              "approximate": false,
+              "year": 2032
+            },
+            "scopeMatch": "unconfirmed"
+          },
+          "short": {
+            "fr": "Objectif avancé à 2032",
+            "en": "Target brought forward to 2032"
+          }
+        }
+      ],
+      "label": {
+        "fr": "Recharge des camions",
+        "en": "Lorry charging"
+      }
+    },
+    {
+      "id": "cumul",
+      "organization": "otre",
+      "theme": "retraites",
+      "question": {
+        "fr": "Un conducteur retraité pourra-t-il garder toute sa pension ?",
+        "en": "Could a retired driver keep their full pension while working?"
+      },
+      "baseline": {
+        "kind": "adopte",
+        "summary": {
+          "fr": "Pour les premières pensions à partir de 2027, le cumul dépend de l’âge et des revenus. Le décret du 2 novembre 2026 exclut déjà du calcul certains revenus, dont ceux du transport scolaire et de certains conducteurs accompagnant des personnes à mobilité réduite.",
+          "en": "For people first drawing a pension from 2027, the rules depend on age and income. The decree of 2 November 2026 already exempts earnings from school transport and certain jobs assisting passengers with reduced mobility."
+        },
+        "sources": [
+          {
+            "title": "Service Public · Premières pensions à compter de 2027",
+            "url": "https://www.service-public.gouv.fr/particuliers/actualites/A18914"
+          },
+          {
+            "title": "Décret 2026-1016 · Art. 2, R. 161-19, 12° et 19°",
+            "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055047286"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "candidate": "attal",
+          "locator": 3,
+          "change": "indetermine",
+          "stance": "ouverture",
+          "summary": {
+            "fr": "Il envisage des exceptions ciblées pour les métiers qui peinent à recruter, y compris dans le transport de marchandises.",
+            "en": "He is open to targeted exemptions where recruitment is difficult, including in freight transport."
+          },
+          "impact": {
+            "fr": "Le ramassage scolaire figure déjà dans le décret. La réponse ne précise pas quels emplois du fret s’ajouteraient à la liste.",
+            "en": "School transport is already covered. The reply does not identify which freight jobs would be added."
+          },
+          "followUp": {
+            "fr": "Quels indicateurs de pénurie ouvriraient ce droit à un chauffeur routier ?",
+            "en": "How would a shortage be established for a lorry driver to qualify?"
+          },
+          "short": {
+            "fr": "Ouvert à des dérogations ciblées",
+            "en": "Open to targeted exemptions"
+          }
+        },
+        {
+          "candidate": "glucksmann",
+          "locator": 4,
+          "change": "indetermine",
+          "stance": "reserve",
+          "summary": {
+            "fr": "Il demande une concertation sur l’efficacité et l’équité des dérogations entre professions.",
+            "en": "He calls for talks about the effectiveness and fairness of sector-specific exemptions."
+          },
+          "impact": {
+            "fr": "La réponse laisse ouverte la demande de dérogation pour le transport de voyageurs.",
+            "en": "The reply leaves the request for a passenger transport exemption open."
+          },
+          "followUp": {
+            "fr": "Quelles activités ajouteriez-vous à la liste du décret de novembre ?",
+            "en": "Which activities would you add to the November decree?"
+          },
+          "short": {
+            "fr": "Consultation avant de trancher",
+            "en": "Consultation before deciding"
+          }
+        },
+        {
+          "candidate": "lepen",
+          "locator": 5,
+          "change": "extension",
+          "stance": "proposition",
+          "summary": {
+            "fr": "Elle soutient une dérogation pour les conducteurs qui assurent une mission de service public, y compris le transport à la demande.",
+            "en": "She backs an exemption for drivers providing a public service, including on-demand transport."
+          },
+          "impact": {
+            "fr": "Le critère de mission de service public pourrait couvrir des trajets au-delà des cas énumérés dans le décret. Le périmètre exact reste ouvert.",
+            "en": "The proposed public service test could cover journeys beyond those listed in the decree. Its precise scope remains open."
+          },
+          "followUp": {
+            "fr": "Une ligne rurale à la demande ouverte à tous donnerait-elle droit à la dérogation ?",
+            "en": "Would a rural on-demand route open to all qualify for the exemption?"
+          },
+          "short": {
+            "fr": "Dérogation pour le service public",
+            "en": "Exemption for public services"
+          }
+        },
+        {
+          "candidate": "retailleau",
+          "locator": 4,
+          "change": "revision",
+          "stance": "proposition",
+          "summary": {
+            "fr": "Il propose une règle commune qui associerait une pension partielle au salaire. Il supprimerait le délai de six mois pour retravailler chez le même employeur.",
+            "en": "He proposes a general rule combining a partial pension with wages. He would remove the six-month wait to return to the same employer."
+          },
+          "impact": {
+            "fr": "La réforme irait au-delà du transport. La part de pension conservée selon le revenu reste à préciser, comme le sort des exceptions de 2027.",
+            "en": "The reform would reach beyond transport. The share of the pension retained at each income level and the fate of the 2027 exemptions remain unclear."
+          },
+          "followUp": {
+            "fr": "Un conducteur de car scolaire conserverait-il le bénéfice de son exception ?",
+            "en": "Would school bus drivers keep their exemption?"
+          },
+          "short": {
+            "fr": "Pension partielle et salaire",
+            "en": "Partial pension plus wages"
+          }
+        }
+      ],
+      "label": {
+        "fr": "Emploi et retraite",
+        "en": "Work and pensions"
+      }
+    },
+    {
+      "id": "attente",
+      "organization": "otre",
+      "theme": "travail",
+      "question": {
+        "fr": "Qui paie quand un camion attend au quai ?",
+        "en": "Who pays when a lorry waits at a loading bay?"
+      },
+      "baseline": {
+        "kind": "droit",
+        "summary": {
+          "fr": "Le contrat type général du transport routier de marchandises fixe des durées de chargement et de déchargement. Si le transporteur n’est pas responsable du dépassement, celui qui l’a causé lui doit un complément de rémunération.",
+          "en": "The standard general road freight contract sets loading and unloading time limits. If the carrier is not at fault, the party responsible for the delay owes the carrier extra payment."
+        },
+        "sources": [
+          {
+            "title": "Code des transports · Annexe II, art. 11.2 et 11.3",
+            "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043864485"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "candidate": "attal",
+          "locator": 4,
+          "change": "indetermine",
+          "stance": "ouverture",
+          "summary": {
+            "fr": "Il veut réunir transporteurs, chargeurs et plateformes pour prévenir les attentes et étudier leur indemnisation.",
+            "en": "He wants carriers, shippers and logistics platforms to discuss preventing delays and compensating for them."
+          },
+          "impact": {
+            "fr": "Il vise les retards causés par le donneur d’ordre ou le site de chargement. La réponse ne fixe ni seuil ni tarif supplémentaire.",
+            "en": "He focuses on delays caused by the customer or loading site. The reply sets no additional threshold or rate."
+          },
+          "followUp": {
+            "fr": "En cas de désaccord, quelle preuve du retard s’imposerait au chargeur ?",
+            "en": "In a dispute, what evidence of the delay would bind the shipper?"
+          },
+          "short": {
+            "fr": "Négocier la prise en charge",
+            "en": "Negotiate compensation"
+          }
+        },
+        {
+          "candidate": "glucksmann",
+          "locator": 3,
+          "change": "indetermine",
+          "stance": "ouverture",
+          "summary": {
+            "fr": "Il veut négocier la répartition des coûts et des responsabilités avec les professionnels, les salariés et les donneurs d’ordre.",
+            "en": "He wants industry, workers and customers to negotiate how costs and responsibilities are shared."
+          },
+          "impact": {
+            "fr": "Le partage des frais d’attente reste à négocier. La réponse ne désigne pas de nouveau débiteur.",
+            "en": "How the cost of waiting would be shared remains open. The reply does not identify a new party liable for payment."
+          },
+          "followUp": {
+            "fr": "Comment un transporteur sous-traitant ferait-il valoir ses heures d’attente ?",
+            "en": "How could a subcontracted carrier claim for time spent waiting?"
+          },
+          "short": {
+            "fr": "Répartir les coûts",
+            "en": "Share the costs"
+          }
+        },
+        {
+          "candidate": "lepen",
+          "locator": 6,
+          "change": "indetermine",
+          "stance": "proposition",
+          "summary": {
+            "fr": "Elle demande que le transporteur soit indemnisé au-delà d’un délai raisonnable.",
+            "en": "She calls for compensation when waiting time exceeds a reasonable period."
+          },
+          "impact": {
+            "fr": "Le contrat type prévoit déjà une indemnisation sous conditions. La réponse ne précise pas si les délais ou les bénéficiaires changeraient.",
+            "en": "The standard contract already provides for compensation under certain conditions. It is unclear whether the time limits or beneficiaries would change."
+          },
+          "followUp": {
+            "fr": "Quel délai remplacerait ceux du contrat type pour un camion qui arrive à l’heure ?",
+            "en": "What time limit would replace the existing ones for a lorry that arrives on time?"
+          },
+          "short": {
+            "fr": "Indemniser les retards excessifs",
+            "en": "Compensate for excessive delays"
+          }
+        },
+        {
+          "candidate": "philippe",
+          "locator": 2,
+          "change": "revision",
+          "stance": "proposition",
+          "summary": {
+            "fr": "Il propose que le Comité national routier publie des durées et des tarifs par filière. Ils s’appliqueraient si le contrat ne prévoit rien de particulier.",
+            "en": "He proposes industry-specific times and rates from the French road transport committee. They would apply unless the contract provides otherwise."
+          },
+          "impact": {
+            "fr": "Le changement porte sur le barème utilisé en l’absence de clause spécifique. Le principe d’indemnisation existe déjà.",
+            "en": "The change concerns the default rate schedule. The principle of compensation already exists."
+          },
+          "followUp": {
+            "fr": "Comment calculeriez-vous le tarif horaire pour un camion frigorifique ?",
+            "en": "How would you calculate the hourly rate for a refrigerated lorry?"
+          },
+          "short": {
+            "fr": "Créer un barème par filière",
+            "en": "Set rates by industry"
+          }
+        },
+        {
+          "candidate": "retailleau",
+          "locator": 5,
+          "change": "application",
+          "stance": "proposition",
+          "summary": {
+            "fr": "Il veut généraliser les rendez-vous numériques et l’horodatage des arrivées et des départs.",
+            "en": "He wants wider use of digital bookings and time stamps for arrivals and departures."
+          },
+          "impact": {
+            "fr": "Ces relevés aideraient à prouver la durée d’attente, sans nouveau barème annoncé.",
+            "en": "The records could substantiate waiting times. No new rates are specified."
+          },
+          "followUp": {
+            "fr": "Le transporteur aurait-il accès aux horaires enregistrés par la plateforme ?",
+            "en": "Would the carrier have access to the times recorded by the platform?"
+          },
+          "short": {
+            "fr": "Horodater les passages",
+            "en": "Time-stamp arrivals and departures"
+          }
+        }
+      ],
+      "label": {
+        "fr": "Attente au quai",
+        "en": "Loading delays"
+      }
+    },
+    {
+      "id": "cabotage",
+      "organization": "otre",
+      "theme": "europe",
+      "question": {
+        "fr": "Un autocar venu d’un autre pays de l’UE peut-il assurer des trajets en France ?",
+        "en": "Can a coach from another EU country operate domestic routes in France?"
+      },
+      "baseline": {
+        "kind": "droit",
+        "summary": {
+          "fr": "Le cabotage consiste ici à transporter des voyageurs à l’intérieur d’un pays où le transporteur n’est pas établi. Le règlement européen l’autorise sous conditions, notamment pour des services occasionnels avec une licence communautaire.",
+          "en": "Cabotage means carrying passengers within a country where the operator is not established. EU rules allow it under conditions, including occasional services by operators with a Community licence."
+        },
+        "sources": [
+          {
+            "title": "Règlement (CE) 1073/2009 · Art. 14 et 15",
+            "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/PDF/?uri=CELEX%3A32009R1073"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "candidate": "attal",
+          "locator": 1,
+          "change": "indetermine",
+          "stance": "ouverture",
+          "summary": {
+            "fr": "Il est ouvert à une révision européenne qui préserverait la liberté de prestation tout en empêchant les contournements durables des règles sociales et fiscales.",
+            "en": "He is open to EU changes that preserve freedom to provide services while preventing lasting evasion of social and tax rules."
+          },
+          "impact": {
+            "fr": "La réponse ne fixe pas de limite de durée ou de nombre de trajets.",
+            "en": "The reply sets no limit on duration or number of journeys."
+          },
+          "followUp": {
+            "fr": "À partir de quand un service deviendrait-il une activité permanente ?",
+            "en": "When would a service count as a permanent operation?"
+          },
+          "short": {
+            "fr": "Ouvert à une révision européenne",
+            "en": "Open to an EU review"
+          }
+        },
+        {
+          "candidate": "lepen",
+          "locator": 2,
+          "change": "revision",
+          "stance": "proposition",
+          "summary": {
+            "fr": "Elle veut durcir les règles européennes et les sanctions pour que les trajets intérieurs restent ponctuels et liés au transport international.",
+            "en": "She wants stricter EU rules and penalties so that domestic journeys remain occasional and linked to international transport."
+          },
+          "impact": {
+            "fr": "Le durcissement est annoncé. La liste des services qui resteraient autorisés reste à établir.",
+            "en": "The intended restrictions are clear, but the list of services that would remain eligible is open."
+          },
+          "followUp": {
+            "fr": "Quelles excursions aujourd’hui autorisées deviendraient interdites ?",
+            "en": "Which excursions currently allowed would become prohibited?"
+          },
+          "short": {
+            "fr": "Durcir les sanctions",
+            "en": "Tougher penalties"
+          }
+        },
+        {
+          "candidate": "philippe",
+          "locator": 1,
+          "change": "application",
+          "stance": "proposition",
+          "summary": {
+            "fr": "Il juge les règles suffisantes pour les autocars et donne la priorité aux contrôles.",
+            "en": "He considers the rules for coaches sufficient and prioritises enforcement."
+          },
+          "impact": {
+            "fr": "Les conditions d’accès resteraient les mêmes. L’effort porterait sur les contrôles et les sanctions.",
+            "en": "Market access conditions would stay the same. The focus would be on checks and penalties."
+          },
+          "followUp": {
+            "fr": "Quels contrôles supplémentaires seraient organisés pendant la saison touristique ?",
+            "en": "What extra checks would take place during the tourist season?"
+          },
+          "short": {
+            "fr": "Appliquer les règles existantes",
+            "en": "Enforce current rules"
+          }
+        },
+        {
+          "candidate": "retailleau",
+          "locator": 1,
+          "change": "revision",
+          "stance": "proposition",
+          "summary": {
+            "fr": "Il veut réviser les règles en s’appuyant sur les appareils embarqués, notamment en haute saison et dans les zones rurales.",
+            "en": "He wants to revise the rules using on-board equipment, particularly in high season and in rural areas."
+          },
+          "impact": {
+            "fr": "Il précise comment cibler les contrôles, mais laisse ouverts les nouveaux critères d’autorisation des trajets.",
+            "en": "He describes how checks would be targeted but leaves eligibility criteria for journeys open."
+          },
+          "followUp": {
+            "fr": "Quelle donnée embarquée permettrait de distinguer une excursion d’une ligne régulière ?",
+            "en": "What on-board data would distinguish an excursion from a regular service?"
+          },
+          "short": {
+            "fr": "Cibler les contrôles numériques",
+            "en": "Target digital checks"
+          }
+        }
+      ],
+      "label": {
+        "fr": "Cabotage en autocar",
+        "en": "Coach cabotage"
+      }
+    },
+    {
+      "id": "ets2",
+      "organization": "otre",
+      "theme": "climat",
+      "question": {
+        "fr": "Qu’adviendrait-il du prix du carbone sur les carburants ?",
+        "en": "What would change for carbon pricing on fuel?"
+      },
+      "baseline": {
+        "kind": "adopte",
+        "summary": {
+          "fr": "Le nouveau marché européen du carbone, appelé ETS2, doit être pleinement opérationnel en 2028. Pour le transport routier, ce sont les fournisseurs de carburant qui devront couvrir les émissions par des quotas.",
+          "en": "The new EU emissions trading system, ETS2, is due to be fully operational in 2028. In road transport, fuel suppliers will have to cover emissions with allowances."
+        },
+        "sources": [
+          {
+            "title": "Commission européenne · ETS2, road transport",
+            "url": "https://climate.ec.europa.eu/areas-action/carbon-markets/ets2-buildings-road-transport-and-additional-sectors_en"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "candidate": "attal",
+          "locator": 5,
+          "change": "indetermine",
+          "stance": "ouverture",
+          "summary": {
+            "fr": "Il veut revoir le cumul des prélèvements sur les carburants et consacrer une partie des recettes du carbone à la transition des transports.",
+            "en": "He wants a review of overlapping fuel levies and some carbon revenue set aside for the transport transition."
+          },
+          "impact": {
+            "fr": "Il évoque les véhicules propres et la recharge, sans chiffrer la part des recettes ni promettre une baisse de taxe.",
+            "en": "He mentions clean vehicles and charging infrastructure without specifying a revenue share or promising a tax cut."
+          },
+          "followUp": {
+            "fr": "Quelle part des recettes irait aux transporteurs et selon quels critères ?",
+            "en": "What share would go to hauliers and who would qualify?"
+          },
+          "short": {
+            "fr": "Étudier le cumul des taxes",
+            "en": "Review overlapping levies"
+          }
+        },
+        {
+          "candidate": "lepen",
+          "locator": 7,
+          "change": "suppression",
+          "stance": "proposition",
+          "summary": {
+            "fr": "Elle demanderait la suppression de l’ETS2 au niveau européen.",
+            "en": "She would ask the EU to scrap ETS2."
+          },
+          "impact": {
+            "fr": "La démarche dépendrait d’une décision européenne. La réponse ne prévoit pas de solution de repli si le dispositif est maintenu.",
+            "en": "This would require an EU decision. There is no fallback in the reply if the system goes ahead."
+          },
+          "followUp": {
+            "fr": "Que feriez-vous en France si les autres États refusaient la suppression ?",
+            "en": "What would you do in France if other countries rejected repeal?"
+          },
+          "short": {
+            "fr": "Demander la fin de l’ETS2",
+            "en": "Seek repeal of ETS2"
+          }
+        },
+        {
+          "candidate": "philippe",
+          "locator": 3,
+          "change": "maintien",
+          "stance": "proposition",
+          "summary": {
+            "fr": "Il s’engage à ne pas relever la composante carbone française pour les transporteurs une fois l’ETS2 en vigueur.",
+            "en": "He pledges not to raise the domestic carbon component for hauliers once ETS2 takes effect."
+          },
+          "impact": {
+            "fr": "Le gel annoncé porte sur la part nationale. Les coûts européens pourraient encore se répercuter à la pompe.",
+            "en": "The freeze concerns the domestic component. European costs could still feed through to pump prices."
+          },
+          "followUp": {
+            "fr": "Comment traiteriez-vous un transporteur dont le remboursement d’accise neutralise déjà une baisse de taxe ?",
+            "en": "How would you treat a haulier whose duty refund already offsets a tax cut?"
+          },
+          "short": {
+            "fr": "Geler la part française",
+            "en": "Freeze the domestic rate"
+          }
+        },
+        {
+          "candidate": "retailleau",
+          "locator": 7,
+          "change": "revision",
+          "stance": "proposition",
+          "summary": {
+            "fr": "Il veut réduire la composante carbone française à hauteur du coût européen si l’ETS2 entre en vigueur.",
+            "en": "He would cut the French carbon component to offset the European cost if ETS2 takes effect."
+          },
+          "impact": {
+            "fr": "Il prévoit de remplacer les recettes nationales perdues par les recettes européennes. Le mécanisme de compensation par litre reste à préciser.",
+            "en": "He would use European proceeds to replace lost domestic revenue. The adjustment per litre remains unspecified."
+          },
+          "followUp": {
+            "fr": "À quelle fréquence ajusteriez-vous la taxe si le prix du quota varie ?",
+            "en": "How often would you adjust the tax as allowance prices change?"
+          },
+          "short": {
+            "fr": "Baisser la part française",
+            "en": "Cut the domestic rate"
+          }
+        }
+      ],
+      "label": {
+        "fr": "Carbone et carburants",
+        "en": "Carbon and fuel"
+      }
+    },
+    {
+      "id": "regularisation",
+      "organization": "singa",
+      "theme": "immigration",
+      "question": {
+        "fr": "Quels travailleurs sans papiers pourraient obtenir un titre de séjour ?",
+        "en": "Which undocumented workers could obtain a residence permit?"
+      },
+      "baseline": {
+        "kind": "droit",
+        "summary": {
+          "fr": "Parmi les voies existantes, l’article L. 435-4 prévoit une admission exceptionnelle pour certains métiers et territoires en tension. Cette voie, prévue jusqu’au 31 décembre 2026, suppose notamment trois ans de résidence et douze mois de travail sur les deux dernières années. La décision reste individuelle.",
+          "en": "One route, Article L. 435-4, allows exceptional admission in certain occupations and areas with labour shortages until 31 December 2026. Conditions include three years of residence and twelve months of work in the previous two years. Decisions are individual."
+        },
+        "sources": [
+          {
+            "title": "CESEDA · Art. L. 435-4, version de décembre 2026",
+            "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049044146"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "candidate": "glucksmann",
+          "locator": "2.1",
+          "change": "extension",
+          "stance": "proposition",
+          "summary": {
+            "fr": "Il propose une régularisation de droit à la demande du salarié, sans intervention de l’employeur.",
+            "en": "He proposes a right to regularisation on the employee’s own application, without employer involvement."
+          },
+          "impact": {
+            "fr": "La réponse ne se limite pas aux métiers en tension. La durée d’un an est suivie d’un point d’interrogation dans le document publié. Ce seuil demande confirmation.",
+            "en": "The reply goes beyond shortage occupations. A question mark follows the one-year period in the published answer, so that threshold needs confirmation."
+          },
+          "followUp": {
+            "fr": "Confirmez-vous la durée d’un an et comment compteriez-vous les contrats discontinus ?",
+            "en": "Can you confirm the one-year period and explain how gaps between contracts would count?"
+          },
+          "short": {
+            "fr": "Droit sur demande du salarié",
+            "en": "Right on employee request"
+          }
+        },
+        {
+          "candidate": "melenchon",
+          "locator": "2.1",
+          "change": "extension",
+          "stance": "proposition",
+          "summary": {
+            "fr": "Il propose de régulariser tous les travailleurs sans papiers dès son arrivée au pouvoir.",
+            "en": "He proposes regularising all undocumented workers on taking office."
+          },
+          "impact": {
+            "fr": "Le public visé dépasse les métiers en tension. La réponse ne précise pas les preuves de travail requises.",
+            "en": "Eligibility would extend beyond shortage occupations. The reply does not specify what proof of work would be required."
+          },
+          "followUp": {
+            "fr": "Comment un travailleur payé sans fiche de paie prouverait-il son activité ?",
+            "en": "How could someone working without payslips document their employment?"
+          },
+          "short": {
+            "fr": "Tous les travailleurs sans papiers",
+            "en": "All undocumented workers"
+          }
+        }
+      ],
+      "label": {
+        "fr": "Régularisation",
+        "en": "Work and residency"
+      }
+    },
+    {
+      "id": "ame",
+      "organization": "singa",
+      "theme": "sante",
+      "question": {
+        "fr": "Quels soins l’aide médicale de l’État couvrirait-elle ?",
+        "en": "What care would state medical aid cover?"
+      },
+      "baseline": {
+        "kind": "droit",
+        "summary": {
+          "fr": "En France hors Mayotte, l’aide médicale de l’État (AME) couvre sous conditions les soins de personnes en situation irrégulière. Pour les adultes, il faut en général plus de trois mois de résidence et certains soins sont exclus. Les mineurs bénéficient de l’aide sans ce délai.",
+          "en": "In France outside Mayotte, state medical aid (AME) covers eligible people without regular immigration status. Adults generally need over three months of residence and some treatments are excluded. Children have no such waiting period."
+        },
+        "sources": [
+          {
+            "title": "Service Public · F3079, accès et frais pris en charge",
+            "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F3079"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "candidate": "glucksmann",
+          "locator": "5.2",
+          "change": "maintien",
+          "stance": "proposition",
+          "summary": {
+            "fr": "Il défend le maintien de l’AME au nom de la prévention et de la prise en charge précoce.",
+            "en": "He supports keeping AME to prevent illness and provide early care."
+          },
+          "impact": {
+            "fr": "Il confirme le principe du dispositif sans détailler les soins couverts ni le délai d’accès.",
+            "en": "He endorses the scheme without detailing coverage or waiting periods."
+          },
+          "followUp": {
+            "fr": "Garderiez-vous la condition de résidence pour les adultes ?",
+            "en": "Would you retain the residence requirement for adults?"
+          },
+          "short": {
+            "fr": "Préserver l’AME",
+            "en": "Keep state medical aid"
+          }
+        },
+        {
+          "candidate": "melenchon",
+          "locator": "5.2",
+          "change": "extension",
+          "stance": "proposition",
+          "summary": {
+            "fr": "Il veut ouvrir les soins dès l’arrivée en France et aligner la liste des soins couverts sur celle de la Sécurité sociale.",
+            "en": "He wants access on arrival in France and the same range of care as under the regular social security scheme."
+          },
+          "impact": {
+            "fr": "Le changement concernerait à la fois le délai d’accès des adultes et les actes pris en charge.",
+            "en": "Both the waiting period for adults and the range of treatments would change."
+          },
+          "followUp": {
+            "fr": "Quelle serait la première date de prise en charge pour une personne sans justificatif de domicile ?",
+            "en": "When would cover start for someone without proof of address?"
+          },
+          "short": {
+            "fr": "Élargir les soins dès l’arrivée",
+            "en": "Wider cover on arrival"
+          }
+        }
+      ],
+      "label": {
+        "fr": "Aide médicale",
+        "en": "Medical aid"
+      }
+    },
+    {
+      "id": "loi-immigration",
+      "organization": "singa",
+      "theme": "immigration",
+      "question": {
+        "fr": "Que deviendrait la loi immigration de 2024 ?",
+        "en": "What would happen to the 2024 immigration law?"
+      },
+      "baseline": {
+        "kind": "droit",
+        "summary": {
+          "fr": "La loi du 26 janvier 2024 a notamment modifié les règles de séjour, d’éloignement et d’asile. La comparaison porte sur la loi promulguée, après le contrôle du Conseil constitutionnel.",
+          "en": "The law of 26 January 2024 changed rules on residence, removal and asylum. The comparison uses the enacted text following Constitutional Council review."
+        },
+        "sources": [
+          {
+            "title": "Loi 2024-42 du 26 janvier 2024 · Texte promulgué",
+            "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049040245"
+          }
+        ]
+      },
+      "responses": [
+        {
+          "candidate": "glucksmann",
+          "locator": "3.2",
+          "change": "revision",
+          "stance": "proposition",
+          "summary": {
+            "fr": "Il veut revoir la procédure d’asile et conserver notamment des dispositions sur l’expulsion des personnes ayant commis des délits.",
+            "en": "He would review asylum procedures while retaining provisions on expelling people who have committed offences."
+          },
+          "impact": {
+            "fr": "Il propose une révision sélective. Les articles concernés restent à identifier.",
+            "en": "He proposes selective changes. The specific articles remain to be identified."
+          },
+          "followUp": {
+            "fr": "Quelles étapes de la procédure devant la Cour nationale du droit d’asile changeriez-vous ?",
+            "en": "What steps in proceedings before the National Court of Asylum would change?"
+          },
+          "short": {
+            "fr": "Réviser certains articles",
+            "en": "Amend selected provisions"
+          }
+        },
+        {
+          "candidate": "melenchon",
+          "locator": "3.2",
+          "change": "suppression",
+          "stance": "proposition",
+          "summary": {
+            "fr": "Il veut abroger la loi de 2024 et faire de la carte de séjour de dix ans le titre de référence.",
+            "en": "He would repeal the 2024 law and make a ten-year residence card the standard permit."
+          },
+          "impact": {
+            "fr": "La réponse porte sur l’ensemble de la loi. Les dispositions transitoires pour les dossiers en cours restent inconnues.",
+            "en": "The reply covers the whole law. Transitional arrangements for pending applications are unspecified."
+          },
+          "followUp": {
+            "fr": "Quel régime appliqueriez-vous aux demandes déjà déposées en préfecture ?",
+            "en": "Which rules would apply to applications already filed with a prefecture?"
+          },
+          "short": {
+            "fr": "Abroger la loi de 2024",
+            "en": "Repeal the 2024 law"
+          }
+        }
+      ],
+      "label": {
+        "fr": "Loi immigration",
+        "en": "Immigration law"
+      }
+    }
+  ]
+}

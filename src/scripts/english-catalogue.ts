@@ -22,6 +22,7 @@ type Book = {
   explainers: CatalogueCopy[];
   briefs: CatalogueCopy[];
   simulators: CatalogueCopy[];
+  consultations?: CatalogueCopy[];
 };
 type Entry = Pick<
   SearchEntry,
@@ -124,7 +125,13 @@ export async function englishCatalogue(
     if (!currentPolicies.has(copy.id)) currentPolicies.set(copy.id, copy);
   }
   const byUrl = new Map(
-    [...book.questions, ...book.explainers, ...book.briefs, ...book.simulators]
+    [
+      ...book.questions,
+      ...book.explainers,
+      ...book.briefs,
+      ...book.simulators,
+      ...(book.consultations ?? []),
+    ]
       .filter(({ originalUrl }) => originalUrl)
       .map((copy) => [copy.originalUrl, copy]),
   );

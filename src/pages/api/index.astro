@@ -100,6 +100,25 @@ const exports = [
         <a href="/radar/#methode">Méthode</a>
       </p>
     </section>
+    <section class="dev-note" id="consultations">
+      <h2>Réponses aux organisations</h2>
+      <p>
+        Avec{' '}
+        <code>GET /api/v1/donnees/consultations?query=OTRE%20recharge</code>,
+        comparez les résumés <code>short</code> et les empreintes{' '}
+        <code>evidenceSha256</code>. Pour relire une fiche modifiée, ajoutez son
+        identifiant à la fin du chemin avec <code>expectedRevision</code>. Le
+        champ <code>position</code> résume la réponse de campagne. Distinguez la
+        référence publique <code>baseline</code>, l’analyse <code>impact</code>{' '}
+        et la relance <code>followUp</code>. Citez les deux sources. L’écart de
+        calendrier suppose un périmètre comparable.
+      </p>
+      <p>
+        <a href="/consultations/">Comparer les réponses</a> ·{' '}
+        <a href="/api/consultations.json">Télécharger le JSON</a> ·{' '}
+        <a href="/mcp/documentation/#consultations">Exemple MCP</a>
+      </p>
+    </section>
     <section class="dev-note" id="indicateurs-documentaires">
       <h2>Engagements et évolutions</h2>
       <p>

@@ -1,0 +1,362 @@
+---
+import Base from '../layouts/Base.astro';
+import CandidatePortrait from './CandidatePortrait.astro';
+import Icon from './Icon.astro';
+import {
+  consultationData,
+  consultationGroups,
+  consultationOrganizations,
+} from '../lib/consultation-data';
+import { candidateById } from '../lib/data';
+import '../styles/consultations.css';
+interface Props {
+  language?: 'fr' | 'en';
+}
+const { language = 'fr' } = Astro.props;
+const t = (fr: string, en: string) => (language === 'en' ? en : fr);
+const { items, checked } = consultationData;
+const people = [...new Set(items.map((item) => item.candidate))]
+  .map(candidateById)
+  .sort((a, b) => a.name.localeCompare(b.name, language));
+const groups = [...consultationGroups.values()];
+const date = (v: string) =>
+  new Intl.DateTimeFormat(t('fr-FR', 'en-GB'), {
+    dateStyle: 'long',
+    timeZone: 'Europe/Paris',
+  }).format(new Date(v + 'T12:00:00Z'));
+const heading = t(
+  'Les réponses des candidats aux organisations',
+  'Candidates’ replies to organisations',
+);
+const labels = {
+  acceleration: t('Calendrier avancé', 'Earlier deadline'),
+  extension: t('Périmètre élargi', 'Wider scope'),
+  maintien: t('Maintien', 'Retained'),
+  revision: t('Règles modifiées', 'Rule change'),
+  suppression: t('Suppression', 'Repeal'),
+  application: t('Mise en pratique', 'Enforcement'),
+  indetermine: t('Écart à préciser', 'Change unclear'),
+};
+const stances = {
+  ouverture: t('Piste envisagée', 'Under consideration'),
+  reserve: t('Position ouverte', 'Undecided'),
+  proposition: t('Proposition', 'Proposal'),
+};
+const kinds = {
+  droit: t('Droit en vigueur', 'Current law'),
+  adopte: t('Dispositif adopté', 'Adopted rules'),
+  plan: t('Objectif public', 'Public target'),
+};
+const subtitle = t(
+  'Transport routier et immigration. Que changeraient les propositions adressées à l’OTRE et à SINGA ?',
+  'Road transport and immigration. What would change under the proposals submitted to OTRE and SINGA?',
+);
+---
+
+<Base
+  title={heading}
+  description={subtitle}
+  language={language}
+  section="/consultations/"
+  lastModified={checked}
+>
+  <div
+    class="consultations"
+    data-url={
+      new URL(t('/consultations/', '/en/consultations/'), Astro.site).href
+    }
+  >
+    <header class="cq-heading">
+      <div>
+        <h1>{heading}</h1>
+        <p>{subtitle}</p>
+      </div>
+      <nav aria-label={t('Données et méthode', 'Data and method')}>
+        <button hidden type="button" class="cq-export">
+          {t('Fiche d’entretien (TXT)', 'Interview notes (TXT)')}
+        </button>
+        <a href="#methode">{t('Méthode', 'Method')}</a>
+        <a
+          href="/api/consultations.json"
+          download="polradar-consultations.json"
+        >
+          <Icon name="donnees" /> JSON
+        </a>
+      </nav>
+    </header>
+    <div class="cq-scale">
+      <span>
+        {groups.length} {t('questions', 'questions')}
+      </span>
+      <span>
+        {people.length} {t('candidats', 'candidates')}
+      </span>
+      <span>
+        {consultationOrganizations.length} {t('organisations', 'organisations')}
+      </span>
+      <span>
+        {t('Vérification du', 'Checked on')}{' '}
+        <time datetime={checked}>{date(checked)}</time>
+      </span>
+    </div>
+    <form
+      class="cq-tools"
+      data-consultations
+      hidden
+      aria-label={t('Filtrer les réponses', 'Filter replies')}
+    >
+      <details>
+        <summary>
+          {t('Filtrer les réponses', 'Filter replies')}{' '}
+          <output aria-live="polite"></output>
+        </summary>
+        <div class="cq-form">
+          <label>
+            {t('Organisation', 'Organisation')}
+            <select name="org">
+              <option value="">{t('Toutes', 'All')}</option>
+              {consultationOrganizations.map((org) => (
+                <option value={org.id}>{org.name}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            {t('Candidat', 'Candidate')}
+            <select name="candidat">
+              <option value="">{t('Tous', 'All')}</option>
+              {people.map((person) => (
+                <option value={person.id}>{person.name}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            {t('Question', 'Question')}
+            <select name="sujet">
+              <option value="">
+                {t('Toutes les questions', 'All questions')}
+              </option>
+              {groups.map(([first]) => (
+                <option value={first.topic}>{first.subject[language]}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            {t('Ce qui changerait', 'What would change')}
+            <select name="effet">
+              <option value="">{t('Tous les cas', 'All outcomes')}</option>
+              {Object.entries(labels).map(([id, name]) => (
+                <option value={id}>{name}</option>
+              ))}
+            </select>
+          </label>
+          <button type="reset">{t('Tout afficher', 'Show all')}</button>
+        </div>
+      </details>
+    </form>
+    <p class="cq-empty" hidden>
+      {t(
+        'Aucune réponse dans cette sélection. Élargissez vos filtres. Un sujet absent du relevé ne renseigne pas sur la position du candidat.',
+        'No replies match these filters. Try a broader selection. Missing coverage tells us nothing about a candidate’s views.',
+      )}
+    </p>
+    <noscript>
+      <ul>
+        {groups.map(([first]) => (
+          <li>
+            <a href={'#sujet-' + first.topic}>{first.question[language]}</a>
+          </li>
+        ))}
+      </ul>
+    </noscript>
+    {groups.map((rows, index) => {
+      const first = rows[0];
+      const ref = first.baseline;
+      const topicId = 'sujet-' + first.topic;
+      return (
+        <section
+          class="cq-group"
+          data-topic={first.topic}
+          data-org={first.organization}
+          aria-labelledby={topicId}
+        >
+          <div class="cq-reference">
+            <div class="cq-meta">
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              {first.organizationName}
+            </div>
+            <h2 id={topicId}>{first.question[language]}</h2>
+            <div class="cq-baseline">
+              <h3>{kinds[ref.kind]}</h3>
+              <p>{ref.summary[language]}</p>
+              {ref.sources.map((s) => (
+                <a href={s.url} lang="fr" rel="noreferrer">
+                  {s.title} ↗
+                </a>
+              ))}
+            </div>
+            {rows.length > 1 && (
+              <nav
+                class="cq-overview"
+                aria-label={
+                  t('Comparer les réponses', 'Compare replies') +
+                  ' · ' +
+                  first.subject[language]
+                }
+              >
+                {rows.map((row) => (
+                  <a href={'#' + row.id} data-change={row.change}>
+                    <span class="cq-effect">{row.author}</span>
+                    <span>{row.short[language]}</span>
+                  </a>
+                ))}
+              </nav>
+            )}
+          </div>
+          <div class="cq-replies">
+            {rows.map((row) => {
+              const person = candidateById(row.candidate);
+              const years = row.comparison;
+              const source = row.source;
+              const passage = source.page
+                ? 'PDF p. ' + source.page
+                : 'Question ' + source.question;
+              return (
+                <article
+                  id={row.id}
+                  data-person={row.candidate}
+                  data-digest={row.evidenceSha256}
+                  data-change={row.change}
+                  aria-labelledby={'nom-' + row.id}
+                  tabindex="-1"
+                >
+                  <a class="cq-context" href={'#' + topicId}>
+                    <span aria-hidden="true">↑</span>
+                    {first.question[language]}
+                  </a>
+                  <div class="cq-person">
+                    <CandidatePortrait
+                      candidate={person}
+                      compact
+                      language={language}
+                    />
+                    <h3 id={'nom-' + row.id}>
+                      <a
+                        href={
+                          t('/candidats/', '/en/candidates/') +
+                          row.candidate +
+                          '/'
+                        }
+                      >
+                        {row.author}
+                      </a>
+                    </h3>
+                    <span class="cq-effect">{labels[row.change]}</span>
+                  </div>
+                  <p class="cq-statement">
+                    {row.stance !== 'proposition' && (
+                      <strong>{stances[row.stance]} · </strong>
+                    )}
+                    <span>{row.position[language]}</span>
+                  </p>
+                  {years && (
+                    <figure class="cq-time">
+                      <div>
+                        <span>
+                          <b>{years.proposal.year}</b>
+                          {t('Proposition', 'Proposal')}
+                        </span>
+                        <span class="cq-gap">
+                          {t(
+                            years.yearsEarlier + ' ans plus tôt',
+                            years.yearsEarlier + ' years earlier',
+                          )}
+                        </span>
+                        <span>
+                          <b>{years.baseline.year}</b>
+                          {t('Plan de l’État', 'State plan')}
+                        </span>
+                      </div>
+                      <figcaption>
+                        {t(
+                          'Écart entre les dates cibles, à périmètre comparable.',
+                          'Difference between target dates, assuming comparable coverage.',
+                        )}
+                      </figcaption>
+                    </figure>
+                  )}
+                  <p class="cq-impact">{row.impact[language]}</p>
+                  <div class="cq-links">
+                    <a href={source.url} rel="noreferrer" hreflang="fr">
+                      {first.organizationName} · {passage} ↗
+                    </a>
+                    <a
+                      class="cq-permalink"
+                      href={'#' + row.id}
+                      aria-label={
+                        t('Lien permanent', 'Permanent link') +
+                        ' · ' +
+                        row.author +
+                        ' · ' +
+                        first.question[language]
+                      }
+                    >
+                      {t('Lien permanent', 'Permanent link')}
+                    </a>
+                  </div>
+                  <details class="cq-follow">
+                    <summary>
+                      {t('La question à poser', 'Suggested follow-up')}
+                    </summary>
+                    <p>{row.followUp[language]}</p>
+                  </details>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      );
+    })}
+    <section id="methode" class="cq-method">
+      <h2>{t('Comment lire ces réponses', 'How to read the replies')}</h2>
+      <p>
+        {t(
+          'Chaque ligne résume une réponse écrite publiée par l’organisation. Polradar formule les questions, rapproche les textes et propose les relances. La sélection est partielle. L’absence d’une fiche ne signifie ni refus de répondre ni opposition.',
+          'Each entry summarises a written reply published by the organisation. Polradar wrote the questions, comparisons and suggested follow-ups. This selection is incomplete. An absent entry indicates neither refusal nor opposition.',
+        )}
+      </p>
+      <p>
+        {t(
+          'Les comparaisons utilisent les textes disponibles à la date de vérification. La date de publication du questionnaire ne date pas la réponse de chaque campagne. Un objectif public peut encore changer. Un calendrier avancé ne garantit ni le financement ni la réalisation.',
+          'Comparisons use documents available at the review date. The publication date of the collection is not the date of each reply. A government target can change. An earlier deadline guarantees neither funding nor delivery.',
+        )}
+      </p>
+      <ul>
+        {consultationOrganizations.map((org) => (
+          <li>
+            <a href={org.publication} hreflang="fr" rel="noreferrer">
+              {org.name} ↗
+            </a>{' '}
+            · {org.label[language]} ·{' '}
+            {org.published
+              ? t('Recueil publié le ', 'Collection published on ') +
+                date(org.published)
+              : t(
+                  'Date de publication non établie',
+                  'Publication date unconfirmed',
+                )}
+          </li>
+        ))}
+      </ul>
+      <p>
+        <a href={t('/api/', '/en/api/') + '#consultations'}>
+          {t('API et utilisation par un agent', 'API and agent access')}
+        </a>{' '}
+        ·{' '}
+        <a href={t('/debats/', '/en/debates/')}>
+          {t('Débats et entretiens', 'Debates and interviews')}
+        </a>
+      </p>
+    </section>
+  </div>
+  <script src="../scripts/consultations.ts"></script>
+</Base>

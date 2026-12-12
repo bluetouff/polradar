@@ -92,6 +92,24 @@ const exports = [
         <a href="/en/radar/">Read the Radar</a>
       </p>
     </section>
+    <section class="dev-note" id="consultations">
+      <h2>Replies to organisations</h2>
+      <p>
+        Use <code>GET /api/v1/donnees/consultations?query=OTRE%20recharge</code>{' '}
+        to compare summaries (<code>short</code>) and fingerprints (
+        <code>evidenceSha256</code>). For a changed entry, pass its exact ID as
+        the last path segment with <code>expectedRevision</code>. The{' '}
+        <code>position</code> field summarises the campaign’s reply. Read{' '}
+        <code>baseline</code>, <code>impact</code> and <code>followUp</code>{' '}
+        separately. Cite both sources. A possible change of timetable assumes
+        comparable scope.
+      </p>
+      <p>
+        <a href="/en/consultations/">Compare replies</a> ·{' '}
+        <a href="/api/consultations.json">Download JSON</a> ·{' '}
+        <a href="/en/mcp/documentation/#consultations">MCP example</a>
+      </p>
+    </section>
     <section class="dev-note" id="indicateurs-documentaires">
       <h2>Commitments and documented changes</h2>
       <p>

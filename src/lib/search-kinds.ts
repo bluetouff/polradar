@@ -1,4 +1,5 @@
 export const searchKinds: Record<string, string> = {
+  consultation: 'Réponse à une organisation',
   breve: 'Brève de campagne',
   question: 'Question de programme',
   mesure: 'Mesure',
@@ -19,6 +20,7 @@ export const searchKinds: Record<string, string> = {
   simulateur: 'Simulateur',
 };
 export const englishSearchKinds: Record<string, string> = {
+  consultation: 'Reply to an organisation',
   breve: 'Campaign brief',
   question: 'Policy question',
   mesure: 'Proposal',
@@ -39,6 +41,7 @@ export const englishSearchKinds: Record<string, string> = {
   simulateur: 'Calculator',
 };
 const icons: Record<string, string> = {
+  consultation: 'exchange',
   breve: 'source',
   vote: 'vote',
   evolution: 'historique',

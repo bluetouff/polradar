@@ -37,6 +37,7 @@ const collections = [
   'radar',
   'relations',
   'debats',
+  'consultations',
   'simulation-budgetaire',
   'economie',
   'agenda',
@@ -212,6 +213,7 @@ const schemas = {
             'agenda',
             'breve',
             'candidat',
+            'consultation',
             'dossier',
             'droit',
             'evenement',
@@ -994,7 +996,7 @@ export const apiRoutes = [
       filter(
         'query',
         { ...str, maxLength: 160 },
-        'Titre ou adresse pour sources, texte ou identifiant pour parlement. Institut, commanditaire, scénario, identifiant ou date AAAA-MM-JJ pour sondages. Titre, description ou code pour economie. Intitulé ou identifiant pour comparaisons-sondages et radar. Identifiant exact de question, mesure ou version pour relations.',
+        'Organisation, candidat, sujet ou changement pour consultations. Titre ou adresse pour sources, texte ou identifiant pour parlement. Institut, commanditaire, scénario, identifiant ou date AAAA-MM-JJ pour sondages. Titre, description ou code pour economie. Intitulé ou identifiant pour comparaisons-sondages et radar. Identifiant exact de question, mesure ou version pour relations.',
       ),
       filter(
         'recherche',

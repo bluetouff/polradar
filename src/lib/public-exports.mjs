@@ -349,6 +349,19 @@ const datasets = [
     fields: ['items'],
   },
   {
+    id: 'consultations',
+    title: 'Réponses des candidats aux organisations',
+    path: '/api/consultations.json',
+    description:
+      'Réponses écrites comparées au droit, aux textes adoptés et aux objectifs publics.',
+    unit: 'Une position par candidature, organisation et sujet.',
+    provenance:
+      'Questionnaires publiés par les organisations et références institutionnelles citées.',
+    limits:
+      'Sélection relue. Les changements et questions de relance sont des analyses de Polradar. Une réponse manquante ne vaut ni refus ni opposition.',
+    fields: ['items', 'sourceCommit', 'checked'],
+  },
+  {
     id: 'indicateurs-documentaires',
     title: 'Repères des engagements et évolutions documentées',
     path: '/api/indicateurs-documentaires.json',
@@ -383,6 +396,7 @@ const datasets = [
       'policies',
       'questions',
       'simulators',
+      'consultations',
     ],
   },
   {

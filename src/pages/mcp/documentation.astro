@@ -421,6 +421,22 @@ const steps = [
         <code>/api/v1/donnees/</code>.
       </p>
       <ul>
+        <li id="consultations">
+          Interrogez <code>polradar_donnees</code> avec{' '}
+          <code>
+            {JSON.stringify({
+              collection: 'consultations',
+              query: 'OTRE recharge',
+            })}
+          </code>
+          . Reportez <code>suivant</code> dans <code>offset</code> pour la
+          suite. Remplacez la recherche par l’<code>id</code> obtenu et
+          conservez <code>expectedRevision</code>. Citez <code>source.url</code>{' '}
+          et <code>baseline.sources</code>. La réponse résumée figure dans{' '}
+          <code>position.fr</code>, l’analyse dans <code>impact.fr</code>. La
+          relance <code>followUp</code> est une suggestion.{' '}
+          <a href="/consultations/">Explorer les comparaisons</a>.
+        </li>
         <li>
           <code>indicateurs-documentaires</code> expose les conditions relues et
           les évolutions qualifiées. Commencez par la liste, puis utilisez

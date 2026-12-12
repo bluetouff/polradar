@@ -33,7 +33,7 @@ type publishedCollection struct {
 
 func indexedCollection(name string) bool {
 	switch name {
-	case "sources", "debats", "economie", "radar", "indicateurs-documentaires":
+	case "sources", "debats", "consultations", "economie", "radar", "indicateurs-documentaires":
 		return true
 	default:
 		return false
@@ -78,11 +78,11 @@ func (c *snapshot) readPublishedCollection(name string, def collection, limit in
 		json.Unmarshal(doc[def.key], &data.rows) != nil || data.rows == nil {
 		return nil, invalidCorpus
 	}
-	if (name == "debats" || name == "simulation-budgetaire" || name == "radar" ||
+	if (name == "debats" || name == "consultations" || name == "simulation-budgetaire" || name == "radar" ||
 		name == "indicateurs-documentaires") && record(doc).str("sourceCommit") != c.commit {
 		return nil, invalidCorpus
 	}
-	if name == "indicateurs-documentaires" {
+	if name == "indicateurs-documentaires" || name == "consultations" {
 		var version int
 		if json.Unmarshal(doc["version"], &version) != nil || version != dataMajor {
 			return nil, invalidCorpus
@@ -166,7 +166,14 @@ func (d *publishedCollection) publication(id string) record {
 func searchablePublication(row record, fields []string) string {
 	parts := make([]string, 0, len(fields))
 	for _, field := range fields {
-		parts = append(parts, row.str(field))
+		value := row.str(field)
+		if value == "" && (field == "question" || field == "position" || field == "impact" || field == "short" || field == "subject") {
+			var labels struct{ Fr, En string }
+			if json.Unmarshal(row[field], &labels) == nil {
+				value = labels.Fr + " " + labels.En
+			}
+		}
+		parts = append(parts, value)
 	}
 	return normalize(strings.Join(parts, " "))
 }

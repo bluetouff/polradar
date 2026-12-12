@@ -1,3 +1,4 @@
+import { consultationData } from '../../lib/consultation-data';
 import { englishEvidencePublication } from '../../lib/documentary-english';
 import { englishExplainerPresentations } from '../../lib/english-articles';
 import { englishBriefPresentations } from '../../lib/english-briefs';
@@ -13,5 +14,13 @@ export const GET = async () =>
     economicStatements: englishEconomicStatementPresentations(),
     explainers: await englishExplainerPresentations(),
     policyDossiers: englishPolicyDossierPresentations(),
+    consultations: consultationData.items.map((item) => ({
+      id: item.id,
+      title:
+        item.author + ' · ' + item.organizationName + ' · ' + item.question.en,
+      summary: item.position.en,
+      originalUrl: item.url,
+      url: item.urlEn,
+    })),
     simulators: englishSimulators,
   });

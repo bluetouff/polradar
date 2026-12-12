@@ -64,6 +64,8 @@ Dans Mon suivi, « Depuis hier » rapproche les versions de mesures et les compa
 
 ## Propositions, votes et partage
 
+Les [réponses aux organisations](docs/consultations.md) rapprochent chaque position écrite du droit, des mesures adoptées ou des objectifs publics. Les pages `/consultations/` et `/en/consultations/`, la fiche d’entretien, le JSON et la collection REST et MCP partagent les mêmes passages et références.
+
 La frise des votes relie les propositions à des scrutins nominatifs de l’Assemblée nationale, du Sénat et du Parlement européen. Chaque fiche indique le texte soumis au vote, le rôle de la personne à la séance et le relevé officiel. [Méthode de sélection](docs/votes.md)
 
 L’accueil et chaque rubrique disposent d’une image OG PNG de 1200 × 630, générée à la construction avec Chromium et la police locale. Les graphiques reprennent les données du corpus, sans requête distante ni photographie synthétique. Les noms de fichiers changent avec le contenu et le rendu. Les pages détaillées héritent du visuel de leur rubrique. `npm run og:render` permet de les régénérer ; Chromium doit être installé avant `build` ou `dev`. Les PNG générés sont ignorés par Git et intégrés à la livraison statique.

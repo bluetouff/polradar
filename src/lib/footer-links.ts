@@ -32,6 +32,7 @@ export const footerColumns = [
     links: [
       ['/breves/', 'Brèves de campagne'],
       ['/campagne/', 'Chronologie'],
+      ['/consultations/', 'Réponses aux organisations'],
       ['/agenda/', 'Carte des rendez-vous'],
       ['/communes/', 'Résultats par commune'],
       ['/territoires/', 'Les chiffres de ma commune'],
@@ -104,6 +105,7 @@ export const englishFooterColumns = [
       ['/en/campaign/', 'Campaign timeline'],
       ['/en/watchlist/', 'My watchlist'],
       ['/en/debates/', 'Debates, interviews and rallies'],
+      ['/en/consultations/', 'Replies to organisations'],
       ['/en/campaign-agenda/', 'Campaign agenda'],
       ['/en/election-calendar/', 'Election calendar'],
       ['/en/radar/', 'Polling radar'],

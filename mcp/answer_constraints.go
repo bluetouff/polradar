@@ -14,7 +14,7 @@ const answerConstraintLabelLimit = 120
 const answerConstraintVersionLimit = 100000
 
 var answerConstraintTypes = []string{
-	"agenda", "breve", "candidat", "dossier", "droit", "evenement", "evolution",
+	"agenda", "breve", "candidat", "consultation", "dossier", "droit", "evenement", "evolution",
 	"indicateur", "mesure", "question", "repere", "simulateur", "sondage",
 	"source", "territoire", "theme", "verification", "vote",
 }
