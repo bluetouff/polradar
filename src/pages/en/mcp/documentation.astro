@@ -176,6 +176,52 @@ const steps = [
       </p>
     </section>
 
+    <section class="dev-note" aria-labelledby="radar-mcp">
+      <h2 id="radar-mcp">Explore opinion polls</h2>
+      <p>
+        Starting with service 1.9, check <code>tools/list</code> for
+        availability. These tools share the{' '}
+        <a href="/radar/explorer/" lang="fr">
+          Radar explorer
+        </a>{' '}
+        dataset. Use candidate IDs from <code>personnes</code>, cite the page in{' '}
+        <code>source</code> and link to <code>url</code>.
+      </p>
+      <ul>
+        <li>
+          <code>radar_find_scenarios</code> accepts <code>avec: ["attal"]</code>
+          , <code>sans: ["philippe"]</code> and <code>tour: "premier"</code> or{' '}
+          <code>"second"</code>. With no exact matches, <code>proches</code>{' '}
+          lists unmet criteria.
+        </li>
+        <li>
+          <code>radar_candidate_sensitivity</code> with{' '}
+          <code>candidat: "philippe"</code> groups changes by <code>type</code>{' '}
+          (retrait, ajout, substitution or multiple). Pass a pair ID to{' '}
+          <code>radar_compare</code> in <code>paire</code>.
+        </li>
+        <li>
+          <code>radar_qualification</code> returns observed first-round ranks
+          and gaps for a <code>candidat</code>. Counts are descriptive.
+        </li>
+        <li>
+          <code>radar_replay</code> with <code>date: "2026-12-08"</code>{' '}
+          distinguishes reconstruction from verified archives.
+        </li>
+        <li>
+          <code>radar_watch</code> with <code>depuis: "2026-12-01"</code>,{' '}
+          <code>mode: "variation"</code> and <code>candidat: "philippe"</code>{' '}
+          finds absolute changes greater than two points across comparable
+          waves. Additional modes are candidat, liste and scenarios. This is a
+          stateless query with no access to browser preferences.
+        </li>
+      </ul>
+      <p>
+        Publication dates are inclusive. For pagination use <code>suivant</code>{' '}
+        as <code>offset</code> and <code>revisionDuSite</code> as{' '}
+        <code>expectedRevision</code>.
+      </p>
+    </section>
     <section class="dev-note" aria-labelledby="scenario-mcp">
       <h2 id="scenario-mcp">Run an economic scenario</h2>
       <p>

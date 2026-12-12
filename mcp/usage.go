@@ -15,10 +15,16 @@ var legacyToolNames = []string{"polradar_search", "polradar_measure", "polradar_
 
 const scenarioTool = "polradar_scenario"
 
-var toolNames = append([]string{answerTool, scenarioTool}, legacyToolNames...)
+var toolNames = slices.Concat([]string{answerTool, scenarioTool}, legacyToolNames, radarNames)
 var separateUsageFiles = map[string]string{
-	answerTool:   "usage-answer.json",
-	scenarioTool: "usage-scenario.json",
+	answerTool:         "usage-answer.json",
+	scenarioTool:       "usage-scenario.json",
+	radarFind:          "usage-radar-find-scenarios.json",
+	radarSensitivity:   "usage-radar-candidate-sensitivity.json",
+	radarQualification: "usage-radar-qualification.json",
+	radarWatch:         "usage-radar-watch.json",
+	radarReplay:        "usage-radar-replay.json",
+	radarCompare:       "usage-radar-compare.json",
 }
 
 type counts struct {
