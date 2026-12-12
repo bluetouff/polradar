@@ -64,6 +64,31 @@ class GoAccessTests(unittest.TestCase):
             (logs/'access.log').symlink_to(root/'report.json')
             with self.assertRaises(ValueError):generator.generate(logs,root/'report.json',runtime)
 
+    def test_interrupted_publication_does_not_block_the_next_report(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            logs = root / 'logs'
+            logs.mkdir()
+            report = root / 'report.json'
+            report.write_text('last complete report')
+            old_pending = report.with_suffix('.tmp')
+            old_pending.write_text('interrupted legacy report')
+            abandoned = root / '.publish-interrupted'
+            abandoned.mkdir(mode=0o700)
+            (abandoned / report.name).write_text('interrupted staging')
+
+            with patch.object(generator.os, 'replace', side_effect=OSError('publish failed')):
+                with self.assertRaises(OSError):
+                    generator.generate(logs, report, root)
+            self.assertEqual(report.read_text(), 'last complete report')
+            self.assertEqual(list(root.glob('.publish-*')), [abandoned])
+
+            payload = generator.generate(logs, report, root)
+            self.assertEqual(json.loads(report.read_text()), payload)
+            self.assertEqual(report.stat().st_mode & 0o777, 0o640)
+            self.assertEqual(old_pending.read_text(), 'interrupted legacy report')
+            self.assertEqual(list(root.glob('.publish-*')), [abandoned])
+
     def test_log_compression_or_rotation_during_capture_is_refused(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
