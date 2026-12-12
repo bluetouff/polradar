@@ -30,6 +30,25 @@ test('English reading aids keep all numbers, timestamps and candidate names', ()
     }
   }
 });
+test('a roll call distinguishes voting against, abstaining and not taking part', () => {
+  const notes = labels[3];
+  const votes = Object.entries(notes).filter(([original]) =>
+    original.includes('Bruno Retailleau figure dans la liste'),
+  );
+  for (const [label, meaning] of [
+    ['Contre', 'voted against'],
+    ['Abstention', 'abstained'],
+    ['N’ont pas pris part au vote', 'did not take part in the vote'],
+    ['Pour', 'voted in favour'],
+  ]) {
+    const matches = votes.filter(([text]) =>
+      text.includes('« ' + label + ' »'),
+    );
+    assert.ok(matches.length > 0, label);
+    for (const [, translation] of matches)
+      assert.ok(translation.includes(meaning), translation);
+  }
+});
 test('source labels and reading notes cover the documentary register and all cited versions', () => {
   const [sources, editions, sections, notes] = labels;
   const titles = {
