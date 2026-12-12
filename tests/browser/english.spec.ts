@@ -171,6 +171,10 @@ for (const viewport of [
           .first();
         await policy.getByText('Original sources', { exact: true }).click();
         await expect(policy.locator('details a').first()).toHaveAttribute(
+          'lang',
+          'en',
+        );
+        await expect(policy.locator('details a').first()).toHaveAttribute(
           'href',
           /^https:\/\//,
         );
@@ -304,4 +308,51 @@ test('all topic records remain accessible beyond the first two at 320 pixels', a
     page.getByRole('tabpanel', { name: 'Jean-Luc Mélenchon' }),
   ).toBeVisible();
   await fits(page);
+});
+
+test('Filtered proposals retain English citations with the French wording available on request', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.goto('/en/proposals/');
+  await page
+    .locator('#en-proposal-filters select[name=candidate]')
+    .selectOption('attal');
+  const list = page.locator('#en-proposal-results .en-policy').first();
+  await expect(list.locator('h3 a')).toHaveAttribute(
+    'href',
+    /^\/en\/records\//,
+    { timeout: 15000 },
+  );
+  const summary = list.locator('details > summary').first();
+  await summary.press('Enter');
+  const ref = list.locator('.en-sources li').first();
+  await expect(ref.locator('a')).toHaveAttribute('lang', 'en');
+  await expect(ref.locator('[lang=en].en-source-locator')).toBeVisible();
+  await ref.getByText('Source reference (French)').press('Enter');
+  await expect(ref.locator('[lang=fr].en-source-locator')).toBeVisible();
+  await fits(page);
+});
+
+test('A mismatched translation index leaves the original references accessible', async ({
+  page,
+}) => {
+  await page.route('**/en/proposals/references.json', (route) =>
+    route.fulfill({ json: { titles: {}, locators: {} } }),
+  );
+  await page.goto(
+    '/en/compare/#comparaison?theme=immigration&c=melenchon%2Cattal',
+  );
+  await expect(
+    page.getByRole('heading', { name: 'Immigration', exact: true }),
+  ).toBeVisible();
+  const policy = page.locator('[data-compare-panel] article.en-policy').first();
+  await policy.getByText('Original sources', { exact: true }).press('Enter');
+  await expect(policy.getByRole('status')).toContainText(
+    'English references are unavailable',
+  );
+  await expect(policy.locator('.en-sources a').first()).toHaveAttribute(
+    'lang',
+    'fr',
+  );
 });

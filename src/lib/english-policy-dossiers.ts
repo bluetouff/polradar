@@ -1,5 +1,6 @@
+import { englishDocumentAuthor } from './english-document-author.mjs';
 import translations from '../data/english-policy-dossiers.json';
-import { attributionLabel, unspecifiedCollective } from './attribution.mjs';
+import { attributionLabel } from './attribution.mjs';
 import { candidateById, engagements, measures, type Engagement } from './data';
 import { programmeEdition } from './english-programme-editions';
 import {
@@ -24,8 +25,7 @@ export function englishPolicyDossier(item: Engagement) {
   const candidate = candidateById(item.candidate);
   const topic = englishTopics.find(({ id }) => id === item.theme)!;
   const attributed = attributionLabel(item, candidate.name);
-  const author =
-    attributed === unspecifiedCollective ? 'Party document' : attributed;
+  const author = englishDocumentAuthor(attributed);
   const records = byDossier.get(item.id) ?? [];
   const first =
     records.find(

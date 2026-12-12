@@ -1,5 +1,5 @@
+import { englishSourceList } from './english-source-list';
 import type { ComparisonPolicy } from '../lib/english-compare';
-import { isPublicSourceUrl } from '../lib/source-url.mjs';
 import { bindComparisonTabs } from './comparison-tabs';
 import { initializeComparePicker } from './compare-picker';
 import { maxComparisonCandidates } from '../lib/compare-selection';
@@ -125,24 +125,7 @@ function renderPolicy(item: ComparisonPolicy) {
   const title = element('h3', item.title);
   const summary = element('p', item.summary);
   title.lang = summary.lang = item.lang;
-  const details = element('details');
-  const sources = element('ul', '', 'en-sources');
-  sources.setAttribute('role', 'list');
-  for (const source of item.sources) {
-    if (!isPublicSourceUrl(source.url)) continue;
-    const link = element('a', source.title);
-    link.href = source.url;
-    link.lang = source.lang;
-    const row = element('li');
-    row.append(link);
-    if (source.locator) {
-      const locator = element('span', source.locator, 'en-source-locator');
-      locator.lang = 'fr';
-      row.append(locator);
-    }
-    sources.append(row);
-  }
-  details.append(element('summary', 'Original sources'), sources);
+  const details = englishSourceList(item.sources, form.dataset.references);
 
   const record = element('p', '', 'en-note');
   if (

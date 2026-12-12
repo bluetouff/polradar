@@ -1,4 +1,5 @@
 ---
+import { englishDocumentAuthor } from '../lib/english-document-author.mjs';
 import { sourceById, formatDate, sourceKinds } from '../lib/data';
 import { englishDate } from '../lib/english';
 import { sourceTitle } from '../lib/english-source-titles';
@@ -38,7 +39,14 @@ const kinds = english
         </a>
         {!compact && (
           <p>
-            {source.publisher && <>{source.publisher} · </>}
+            {source.publisher && (
+              <>
+                {english
+                  ? englishDocumentAuthor(source.publisher)
+                  : source.publisher}{' '}
+                ·{' '}
+              </>
+            )}
             {kinds[source.kind]} ·{' '}
             {source.published ? (
               <>

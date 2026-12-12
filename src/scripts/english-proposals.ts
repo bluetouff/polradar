@@ -1,12 +1,11 @@
+import { englishSourceList } from './english-source-list';
+import { englishDocumentAuthor } from '../lib/english-document-author.mjs';
 import { catalogue } from './catalogue';
 import { corpus, el, anchor, publicData } from './ui';
 import { filterEntries } from '../lib/features.mjs';
 import { DataEditionError } from './data-edition-error';
 import { isPublicSourceUrl } from '../lib/source-url.mjs';
-import {
-  attributionLabel,
-  unspecifiedCollective,
-} from '../lib/attribution.mjs';
+import { attributionLabel } from '../lib/attribution.mjs';
 
 type Copy = {
   versionId: string;
@@ -53,7 +52,7 @@ if (form)
           type: 'mesure',
           title: local?.title ?? measure.title,
           text: local?.summary ?? measure.description,
-          author: author === unspecifiedCollective ? 'Party document' : author,
+          author: englishDocumentAuthor(author),
           language: local ? 'en' : 'fr',
           url:
             local?.detailUrl ??
@@ -80,18 +79,10 @@ if (form)
       heading.append(title);
       const summary = el('p', record.text);
       summary.lang = record.language;
-      const details = el('details');
-      const sources = el('ul', undefined, 'en-sources');
-      for (const source of record.sources) {
-        const item = el('li');
-        const link = anchor(source.title, source.url);
-        link.lang = 'fr';
-        const locator = el('span', source.locator, 'en-source-locator');
-        locator.lang = 'fr';
-        item.append(link, locator);
-        sources.append(item);
-      }
-      details.append(el('summary', 'Original sources'), sources);
+      const details = englishSourceList(
+        record.sources,
+        form.dataset.references,
+      );
       article.append(
         el('p', scopes[record.scope] + ' · ' + record.author, 'en-note'),
         heading,

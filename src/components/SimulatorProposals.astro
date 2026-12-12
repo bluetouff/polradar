@@ -1,6 +1,7 @@
 ---
+import { englishDocumentAuthor } from '../lib/english-document-author.mjs';
 import Icon from './Icon.astro';
-import { collectiveLabel, unspecifiedCollective } from '../lib/attribution.mjs';
+import { collectiveLabel } from '../lib/attribution.mjs';
 import { candidateById, measureById, scopes } from '../lib/data';
 import {
   englishPolicy,
@@ -53,10 +54,9 @@ for (const position of positions) {
   const measure = measureById(position.measure);
   const candidate = candidateById(measure.candidate);
   const collective = collectiveLabel(measure);
-  const author =
-    english && collective === unspecifiedCollective
-      ? 'Party document'
-      : (collective ?? candidate.name);
+  const author = english
+    ? englishDocumentAuthor(collective ?? candidate.name)
+    : (collective ?? candidate.name);
   const translation = english ? englishPolicy(measure) : undefined;
   const note = position.detail;
   const reviewedNote =

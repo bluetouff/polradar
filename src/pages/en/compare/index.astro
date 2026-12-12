@@ -1,4 +1,5 @@
 ---
+import { referenceDigest } from '../../../lib/english-source-index';
 import Base from '../../../layouts/Base.astro';
 import Icon from '../../../components/Icon.astro';
 import EnglishPolicy from '../../../components/EnglishPolicy.astro';
@@ -73,6 +74,7 @@ const slots = Array.from(
     data-right={comparisonDefaults.right}
     data-topic={comparisonDefaults.topic}
     data-revision={sourceCommit ?? undefined}
+    data-references={referenceDigest}
     hidden
   >
     <section class="en-compare-subject" aria-labelledby="compare-subject-title">

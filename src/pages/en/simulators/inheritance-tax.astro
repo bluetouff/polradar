@@ -1,13 +1,11 @@
 ---
+import { englishDocumentAuthor } from '../../../lib/english-document-author.mjs';
 import Base from '../../../layouts/Base.astro';
 import EverydayCoverage from '../../../components/EverydayCoverage.astro';
 import EverydayMissingPositions from '../../../components/EverydayMissingPositions.astro';
 import HouseholdCalculator from '../../../components/HouseholdCalculator.astro';
 import SimulatorProposals from '../../../components/SimulatorProposals.astro';
-import {
-  attributionLabel,
-  unspecifiedCollective,
-} from '../../../lib/attribution.mjs';
+import { attributionLabel } from '../../../lib/attribution.mjs';
 import { candidateById, measureById } from '../../../lib/data';
 import { englishPolicy, englishScope } from '../../../lib/english';
 import { englishInheritance } from '../../../lib/english-inheritance.mjs';
@@ -86,7 +84,7 @@ const rows = [
       candidateById(measure.candidate).name,
     );
     return {
-      title: author === unspecifiedCollective ? 'Party document' : author,
+      title: englishDocumentAuthor(author),
       detail: context.get(row.measure) ?? policy.summary,
       link: policy.detailHref
         ? { title: 'Proposal and source', url: policy.detailHref }

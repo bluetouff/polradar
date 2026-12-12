@@ -1,4 +1,5 @@
-import { collectiveLabel, unspecifiedCollective } from './attribution.mjs';
+import { englishDocumentAuthor } from './english-document-author.mjs';
+import { collectiveLabel } from './attribution.mjs';
 import { measures, type Measure, type MeasureVersion } from './data';
 import { matchesComparisonTheme } from './compare-selection';
 import {
@@ -23,9 +24,7 @@ const archive = Map.groupBy(
 
 function documentAuthor(record: MeasureVersion['snapshot']) {
   const author = collectiveLabel(record);
-  return author === unspecifiedCollective
-    ? 'Party document'
-    : (author ?? undefined);
+  return author ? englishDocumentAuthor(author) : undefined;
 }
 
 export function englishComparisonArchive(candidate: string, topic: string) {

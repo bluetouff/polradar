@@ -1,4 +1,5 @@
 ---
+import { englishDocumentAuthor } from '../lib/english-document-author.mjs';
 import Icon from './Icon.astro';
 import CandidatePortrait from './CandidatePortrait.astro';
 import SourceLinks from './SourceLinks.astro';
@@ -9,7 +10,6 @@ import {
   englishDivergenceCopy,
   englishDivergenceRecord,
 } from '../lib/english-divergences';
-import { unspecifiedCollective } from '../lib/attribution.mjs';
 
 interface Props {
   topic: (typeof positionDivergences)[number];
@@ -83,9 +83,7 @@ const themeLabel = english
                   <div>
                     {version.snapshot.scope === 'parti' ? (
                       <strong>
-                        {english && author === unspecifiedCollective
-                          ? 'Party document'
-                          : author}
+                        {english ? englishDocumentAuthor(author) : author}
                       </strong>
                     ) : (
                       <a

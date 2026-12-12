@@ -1,4 +1,5 @@
 ---
+import { englishDocumentAuthor } from '../lib/english-document-author.mjs';
 import { readingNote } from '../lib/english-reference';
 import {
   healthReadings,
@@ -6,7 +7,6 @@ import {
 } from '../lib/english-question-readings';
 import { englishPolicyFields } from '../lib/english-policy-fields';
 import EnglishSource from './EnglishSource.astro';
-import { unspecifiedCollective } from '../lib/attribution.mjs';
 import type { Candidate } from '../lib/data';
 import {
   englishCandidatePath,
@@ -62,7 +62,7 @@ const entries = rows.map(({ version, measure, author, relation }) => {
     detailHref: translation.recordHref,
     id: version.id,
     current,
-    author: author === unspecifiedCollective ? 'Party document' : author,
+    author: englishDocumentAuthor(author),
     scope: englishScope[snapshot.scope as keyof typeof englishScope],
     relation:
       relation.qualification === 'reponse'

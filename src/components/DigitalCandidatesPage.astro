@@ -1,8 +1,6 @@
 ---
-import {
-  attributionLabel,
-  unspecifiedCollective,
-} from '../lib/attribution.mjs';
+import { englishDocumentAuthor } from '../lib/english-document-author.mjs';
+import { attributionLabel } from '../lib/attribution.mjs';
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import PagedResults from './PagedResults.astro';
@@ -110,9 +108,7 @@ const reviewed = cards.filter((c) => c.sources.length > 0).length;
                       </a>
                       <small>
                         {scope[measure.scope]} ·{' '}
-                        {english && author === unspecifiedCollective
-                          ? 'Party document'
-                          : author}
+                        {english ? englishDocumentAuthor(author) : author}
                       </small>
                     </li>
                   );

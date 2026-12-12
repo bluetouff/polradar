@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
+import { englishDocumentAuthor } from '../src/lib/english-document-author.mjs';
 import { socialImageFor } from '../src/lib/social-images.mjs';
 
 const data = (name) =>
@@ -331,4 +332,43 @@ test('English citations keep source identities and distinguish elections, exams 
     ],
     /savings account/,
   );
+});
+
+test('English announcements distinguish a decision to run from a party nomination', () => {
+  const titles = labels[0];
+  for (const [fr, en] of Object.entries(titles)) {
+    if (/candidature/i.test(fr))
+      assert.doesNotMatch(en, /\b(nominations?|nominees?|candidature)\b/i, fr);
+    for (const name of [
+      'Les Patriotes',
+      'Légifrance',
+      'L’Appel au Peuple',
+      'Le Grand Continent',
+      'Les Vraies Voix',
+      'L’Opinion',
+      'Génération Écologie',
+    ]) {
+      if (fr.includes(name)) assert.ok(en.includes(name), fr);
+    }
+  }
+  assert.match(
+    titles['Génération Écologie · Investiture de Delphine Batho'],
+    /nomination/i,
+  );
+  assert.match(
+    titles[
+      'Arcom · données brutes des temps de parole et d’antenne pour la présidentielle 2027'
+    ],
+    /speaking time and airtime/,
+  );
+  assert.equal(
+    englishDocumentAuthor('AFP, publiée par TV5MONDE'),
+    'AFP, published by TV5MONDE',
+  );
+  assert.equal(englishDocumentAuthor('Document de parti'), 'Party document');
+  assert.equal(
+    englishDocumentAuthor('La France insoumise et Les Écologistes'),
+    'La France insoumise and Les Écologistes',
+  );
+  assert.equal(englishDocumentAuthor('Les Écologistes'), 'Les Écologistes');
 });

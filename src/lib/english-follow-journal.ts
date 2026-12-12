@@ -1,3 +1,4 @@
+import { englishDocumentAuthor } from './english-document-author.mjs';
 import agendaCopy from '../data/english-agenda.json';
 import { agendaDateLabel } from './campaign-visuals-view.mjs';
 import { measureById, versions } from './data';
@@ -181,7 +182,7 @@ function policyChange(row: Change): Change {
   };
   return {
     ...row,
-    author: row.author === 'Document de parti' ? 'Party document' : row.author,
+    author: row.author === null ? null : englishDocumentAuthor(row.author),
     title: copy.title,
     titleLang,
     context: englishScope[version.snapshot.scope] + ' · ' + edition.text,

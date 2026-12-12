@@ -1,5 +1,6 @@
 ---
-import { collectiveLabel, unspecifiedCollective } from '../lib/attribution.mjs';
+import { englishDocumentAuthor } from '../lib/english-document-author.mjs';
+import { collectiveLabel } from '../lib/attribution.mjs';
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import EncryptionParliament from './EncryptionParliament.astro';
@@ -157,9 +158,7 @@ const languageOf = (text: string) =>
                 <div class="digital-decision-byline">
                   {author ? (
                     <strong>
-                      {english && author === unspecifiedCollective
-                        ? 'Party document'
-                        : author}
+                      {english ? englishDocumentAuthor(author) : author}
                     </strong>
                   ) : (
                     <a

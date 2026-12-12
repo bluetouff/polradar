@@ -1,3 +1,4 @@
+import { englishDocumentAuthor } from './english-document-author.mjs';
 import { sourceTitle } from './english-source-titles';
 import { readingNote } from './english-reference';
 import { snapshotLabels } from './follow-measures.mjs';
@@ -162,8 +163,10 @@ export function englishPolicyFields(
               });
         return { text: local.join('\n'), lang: translated ? 'en' : 'fr' };
       }
-      case 'partyAuthor':
-        return originalText(String(raw));
+      case 'partyAuthor': {
+        const name = englishDocumentAuthor(String(raw));
+        return name === raw ? originalText(name) : englishText(name);
+      }
     }
   }
   return keys.map((key) => ({

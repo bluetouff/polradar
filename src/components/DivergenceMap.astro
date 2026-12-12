@@ -1,5 +1,6 @@
 ---
-import { collectiveLabel, unspecifiedCollective } from '../lib/attribution.mjs';
+import { englishDocumentAuthor } from '../lib/english-document-author.mjs';
+import { collectiveLabel } from '../lib/attribution.mjs';
 import { getImage } from 'astro:assets';
 import {
   divergenceLayout,
@@ -31,7 +32,7 @@ const copy = english ? englishDivergenceCopy : (text: string) => text;
 const title = copy(group.label);
 const unit = copy(group.unit);
 const name = (label: string) =>
-  english && label === unspecifiedCollective ? 'Party document' : label;
+  english ? englishDocumentAuthor(label) : label;
 const scope = english ? englishScope : scopes;
 const themeLabel = english
   ? (englishTopics.find(({ id }) => id === group.theme)?.label ??
