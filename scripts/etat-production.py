@@ -241,6 +241,8 @@ def service_probes(version):
     if revision >= (1, 10, 0):
         tools["radar_watch"] = {"mode": "signaux", "depuis": "2026-12-01", "limit": 1}
         tools["radar_qualification"]["base"] = "terrain"
+    if revision >= (1, 11, 0):
+        tools["radar_watch"] = {"mode": "parcours", "vue": "reports", "limit": 1}
     return tools
 
 

@@ -262,6 +262,18 @@ const paths = [
   class="rb-paths"
   aria-label={t('Analyses du premier tour', 'First-round analysis')}
 >
+  <a href={t('/radar/parcours/', '/en/radar/paths/')}>
+    {t('Chemins du second tour', 'Run-off paths')} ↗
+  </a>
+  <a href={t('/radar/parcours/#vue=ecarts', '/en/radar/paths/#vue=ecarts')}>
+    {t('Deuxième place', 'Second place')} ↗
+  </a>
+  <a href={t('/radar/parcours/#vue=reports', '/en/radar/paths/#vue=reports')}>
+    {t('Reports de voix', 'Vote transfers')} ↗
+  </a>
+  <a href={t('/radar/parcours/#vue=verifier', '/en/radar/paths/#vue=verifier')}>
+    {t('Vérifier une déclaration', 'Check a claim')} ↗
+  </a>
   {paths.map(([id, label]) => (
     <a href={link(id)}>{t(label, englishSections[id])} ↗</a>
   ))}

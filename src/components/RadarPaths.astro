@@ -1,0 +1,250 @@
+---
+import Base from '../layouts/Base.astro';
+import { explorer as french } from '../lib/radar/explorer-data';
+import { englishExplorer } from '../lib/radar/english-explorer';
+import { feed, englishFeed } from '../lib/radar/signals';
+import { pathData } from '../lib/radar/path-index';
+import { digest } from '../lib/radar/polls.mjs';
+import { pathGraphics } from '../lib/radar/path-graphics';
+import { formatDate } from '../lib/data';
+import { englishDate } from '../lib/english';
+import '../styles/radar-board.css';
+import '../styles/radar-signals.css';
+import '../styles/radar-paths.css';
+
+const { language } = Astro.props as { language: 'fr' | 'en' };
+const en = language === 'en';
+const t = (fr: string, english: string) => (en ? english : fr);
+const data = en ? englishExplorer : french;
+const log = en ? englishFeed : feed;
+const date = en ? englishDate : formatDate;
+const graphics = pathGraphics(language);
+const summary = pathData.coverage;
+const title = t('Du premier au second tour', 'From first round to run-off');
+const views = [
+  ['chemins', t('Chemins du second tour', 'Run-off paths')],
+  ['ecarts', t('Deuxième place', 'Second place')],
+  ['verifier', t('Vérifier une déclaration', 'Check a claim')],
+  ['suivi', t('Suivi des signaux', 'Signal tracking')],
+  ['reports', t('Reports de voix', 'Vote transfers')],
+  ['retrait', t('Retraits', 'Withdrawals')],
+  ['integrer', t('Intégrer', 'Embed')],
+];
+---
+
+<Base
+  {language}
+  title={title}
+  section={t('/radar/', '/en/radar/')}
+  description={t(
+    'Reliez chaque liste de premier tour aux duels testés dans la même enquête. Vérifiez les écarts, les reports de voix et la suite des signaux.',
+    'Match first-round lists to run-offs tested in the same poll. Check the gaps, voting intentions across rounds and subsequent surveys.',
+  )}
+>
+  <div
+    class="rb rs rp"
+    id="radar-paths"
+    data-paths={digest(pathData)}
+    data-explorer={digest(data)}
+    data-signals={digest(log)}
+  >
+    <div class="rs-head">
+      <div class="rs-links">
+        <a href={t('/radar/', '/en/radar/')}>
+          ← {t('Le Radar', 'Polling Radar')}
+        </a>
+        <a href={t('/radar/signaux/', '/en/radar/signals/')}>
+          {t('Carte et journal', 'Top two and signal log')}
+        </a>
+      </div>
+      <span>
+        {t('Au', 'As of')} {date(pathData.asOf)}
+      </span>
+    </div>
+    <h1>{title}</h1>
+    <nav
+      class="rs-tabs"
+      hidden
+      aria-label={t('Explorer les deux tours', 'Explore both rounds')}
+    >
+      {views.map(([key, label]) => (
+        <a href={'#vue=' + key} data-view={key}>
+          {label}
+        </a>
+      ))}
+    </nav>
+    <p id="rp-alert" role="alert" hidden></p>
+    <div id="rs-filters" hidden></div>
+    <div class="rb-sr" id="rp-status" role="status"></div>
+    <div id="rp-result" hidden></div>
+    <section id="rp-coverage">
+      <h2>
+        {t('Duels et listes sur 30 jours', 'Matchups and lists over 30 days')}
+      </h2>
+      <p>
+        {date(summary.start)} → {date(summary.end)} ·{' '}
+        {t('Fin de terrain', 'Fieldwork end')}
+      </p>
+      <p>
+        {t(
+          `Sur ${summary.surveys} enquêtes de premier tour, ${summary.withRunoffs} testent aussi le second tour. Chaque duel compte une fois par enquête, même si plusieurs listes conduisent au même duo.`,
+          `Of ${summary.surveys} first-round surveys, ${summary.withRunoffs} also test run-offs. We count each pairing once per survey, even when several lists give the same leading pair.`,
+        )}
+      </p>
+      {summary.tested > 0 && (
+        <div class="rp-coverage-counts">
+          <p>
+            <strong>
+              {summary.linked} / {summary.tested}
+            </strong>{' '}
+            {t(
+              'duels testés reproduisent un duo de tête établi dans la même enquête.',
+              'tested matchups reflect a clear top two in the same survey.',
+            )}
+          </p>
+          <p>
+            <strong>
+              {summary.other} / {summary.tested}
+            </strong>{' '}
+            {t(
+              'explorent d’autres hypothèses, y compris lorsque la deuxième place reste incertaine.',
+              'explore other scenarios, including cases with no clear second place.',
+            )}
+          </p>
+        </div>
+      )}
+      <a href={t('/radar/enquetes/', '/en/radar/surveys/')}>
+        {t('Consulter les enquêtes', 'Browse surveys')}
+      </a>
+    </section>
+    <section id="rp-charts">
+      <h2>{t('Graphiques du Radar', 'Polling charts')}</h2>
+      <p>
+        {t(
+          'Le premier graphique montre la dernière liste publiée dont le duel a été testé. Le second retient la dernière liste où un point au plus sépare la deuxième place de la troisième, hors égalités. À date égale, la fin de terrain puis l’identifiant départagent les listes.',
+          'The latest published survey with a matching run-off and the latest with a gap above zero and up to one point between a single second and third place. Ties in publication date are resolved by fieldwork end date and then record ID.',
+        )}
+      </p>
+      <p>
+        {t(
+          'Le graphique actualisé suit les nouvelles publications. La copie figée inclut le SVG dans le code HTML. Le lien de contrôle permet de vérifier les données d’origine à votre retour.',
+          'Live images follow new releases. Frozen copies include the SVG in the HTML. Use the check link to review the original data when you return.',
+        )}
+      </p>
+      {graphics.map(
+        ({
+          graphic: g,
+          context,
+          livePath,
+          page,
+          live,
+          frozen,
+          key,
+          id,
+          stamp,
+        }) => (
+          <article class="rp-publication" data-chart={key}>
+            <div>
+              <img
+                src={livePath}
+                alt={g.alt}
+                width={g.width}
+                height={g.height}
+              />
+              <p>{context}</p>
+              <div class="rs-links">
+                <a href={data.rows.find((r) => r.id === id)!.url}>
+                  {t('Liste', 'List')}
+                </a>
+                {g.sources.map((s) => (
+                  <a href={s.url}>{s.label} (PDF)</a>
+                ))}
+              </div>
+            </div>
+            <div>
+              <h3>{g.title}</h3>
+              <div class="rs-links">
+                <a href={livePath} download>
+                  {t('Télécharger le SVG', 'Download SVG')}
+                </a>
+                <a href={page}>
+                  {t('Vérifier cette édition', 'Check this edition')}
+                </a>
+              </div>
+              <button
+                type="button"
+                class="rp-watch"
+                data-ref={id}
+                data-stamp={stamp}
+                hidden
+              >
+                {t('Suivre sur cet appareil', 'Track on this device')}
+              </button>
+              {[live, frozen].map((snippet, i) => (
+                <details>
+                  <summary>
+                    {i
+                      ? t('HTML figé', 'Frozen HTML')
+                      : t('HTML actualisé', 'Live HTML')}
+                  </summary>
+                  <textarea
+                    aria-label={
+                      g.title +
+                      ' · ' +
+                      (i ? t('Figé', 'Frozen') : t('Actualisé', 'Live'))
+                    }
+                    readonly
+                    rows="4"
+                    spellcheck="false"
+                  >{snippet}</textarea>
+                  <button type="button" class="rp-copy" hidden>
+                    {t('Copier le code', 'Copy code')}
+                  </button>
+                </details>
+              ))}
+            </div>
+          </article>
+        ),
+      )}
+      {!graphics.length && (
+        <p>
+          {t(
+            'Aucun graphique disponible pour cette édition.',
+            'No charts are available for this edition.',
+          )}
+        </p>
+      )}
+    </section>
+    <section class="rs-method">
+      <h2>{t('Sources et réutilisation', 'Sources and reuse')}</h2>
+      <p>
+        {t(
+          'Chaque liste correspond à une question. Une même enquête peut en tester plusieurs auprès d’un même échantillon. Les rangs décrivent les scores publiés. Ils ne donnent aucune probabilité de qualification.',
+          'Each list represents a survey question. Pollsters may test several lists on the same sample. Rankings describe published figures and do not estimate the probability of reaching the run-off.',
+        )}
+      </p>
+      <div class="rs-links">
+        <a href="/api/radar/parcours.json">
+          {t('Parcours et reports (JSON)', 'Paths and transfers (JSON)')}
+        </a>
+        <a href={t('/api/radar/explorer.json', '/en/radar/explorer/data.json')}>
+          {t('Listes et sources (JSON)', 'Lists and sources (JSON)')}
+        </a>
+        <a href={t('/api/radar/signaux.json', '/en/radar/signals/data.json')}>
+          {t('Signaux (JSON)', 'Signals (JSON)')}
+        </a>
+        <a
+          href={t(
+            '/mcp/documentation/#radar-mcp',
+            '/en/mcp/documentation/#radar-mcp',
+          )}
+        >
+          {t('Interroger le Radar par MCP', 'Use the Radar via MCP')}
+        </a>
+      </div>
+    </section>
+  </div>
+</Base>
+<script>
+  import '../scripts/radar-paths.mjs';
+</script>

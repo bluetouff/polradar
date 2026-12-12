@@ -257,6 +257,31 @@ const steps = [
           interrogation, sans accès au stockage du navigateur.
         </li>
         <li>
+          Pour les <a href="/radar/parcours/">parcours du second tour</a> (MCP
+          1.11), appelez <code>radar_watch</code> avec{' '}
+          <code>mode: "parcours"</code> et <code>vue</code>. Choisissez{' '}
+          <code>chemins</code> pour les duels de la même enquête ou{' '}
+          <code>ecarts</code> pour les deuxième et troisième scores. La vue{' '}
+          <code>verifier</code> attend une candidature dans{' '}
+          <code>candidat</code> et une <code>frequence</code> parmi toujours,
+          jamais ou parfois (au moins une fois). Pour les écarts et la
+          vérification, précisez <code>jours</code> (7, 30 par défaut, 90 ou 0
+          pour tout le corpus) et <code>base</code> (terrain par défaut ou
+          publication).
+        </li>
+        <li>
+          Avec le même mode, <code>suivi</code> accepte l’identifiant du signal
+          dans <code>ref</code>. Pour <code>reports</code>, indiquez le duel
+          dans <code>ref</code>. Les colonnes reprennent les deux finalistes
+          puis les réponses regroupées par Odoxa. La vue <code>retrait</code>{' '}
+          accepte la liste de départ dans <code>ref</code> et les identifiants
+          retirés dans <code>sans</code>. Pour contrôler un graphique, reprenez{' '}
+          <code>id</code> et <code>stamp</code> du{' '}
+          <a href="/api/radar/parcours.json">fichier des parcours</a> dans{' '}
+          <code>ref</code> et <code>empreinte</code> avec la vue{' '}
+          <code>integrer</code>.
+        </li>
+        <li>
           Pour le <a href="/radar/signaux/#vue=journal">journal des signaux</a>{' '}
           (MCP 1.10), appelez <code>radar_watch</code> avec{' '}
           <code>mode: "signaux"</code> et <code>depuis: "2026-12-01"</code>.

@@ -508,6 +508,12 @@ function mount(data, feed) {
               : t('Lire la série', 'View polling history'),
           e.link,
         ),
+        anchor(
+          t('Évolution du signal', 'Follow-up'),
+          t('/radar/parcours/', '/en/radar/paths/') +
+            '#vue=suivi&signal=' +
+            e.id,
+        ),
         view(t('Lien du signal', 'Link to this signal'), 'journal', {
           signal: e.id,
         }),

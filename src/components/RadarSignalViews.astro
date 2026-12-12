@@ -71,7 +71,10 @@ const latest = feed.signals.filter((s) => s.date >= periodStart(asOf, 30));
         ← {t('Le Radar', 'Polling Radar')}
       </a>
       <span>
-        {t('Au', 'As of')} {formatDate(asOf)}
+        <a href={t('/radar/parcours/', '/en/radar/paths/')}>
+          {t('Chemins du second tour', 'Run-off paths')} ↗
+        </a>{' '}
+        · {t('Au', 'As of')} {formatDate(asOf)}
       </span>
     </div>
     <h1>

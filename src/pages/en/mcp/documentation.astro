@@ -217,6 +217,29 @@ const steps = [
           stateless query with no access to browser preferences.
         </li>
         <li>
+          For <a href="/en/radar/paths/">run-off paths</a> (MCP 1.11), call{' '}
+          <code>radar_watch</code> with <code>mode: "parcours"</code> and a{' '}
+          <code>vue</code>. Choose <code>chemins</code> to match run-offs in the
+          same survey or <code>ecarts</code> for the gap between second and
+          third place. For <code>verifier</code>, supply a <code>candidat</code>{' '}
+          and <code>frequence</code> of toujours (always), jamais (never) or
+          parfois (at least once). Gap and claim queries accept{' '}
+          <code>jours</code> (7, 30 by default, 90 or 0 for all records) and{' '}
+          <code>base</code> (terrain for fieldwork end by default or
+          publication).
+        </li>
+        <li>
+          In the same mode, <code>suivi</code> accepts a signal ID in{' '}
+          <code>ref</code>. For <code>reports</code>, use the matchup ID in{' '}
+          <code>ref</code>. Columns show both finalists followed by Odoxa’s
+          combined other responses. For <code>retrait</code>, specify the
+          starting list in <code>ref</code> and removed candidates in{' '}
+          <code>sans</code>. To check an embedded chart use{' '}
+          <code>integrer</code> with <code>ref</code> and <code>empreinte</code>{' '}
+          set to the original <code>id</code> and <code>stamp</code> from the{' '}
+          <a href="/api/radar/parcours.json">paths file</a>.
+        </li>
+        <li>
           For the <a href="/en/radar/signals/#vue=journal">signal log</a> (MCP
           1.10), call <code>radar_watch</code> with <code>mode: "signaux"</code>
           , <code>depuis: "2026-12-01"</code> and optionally{' '}
