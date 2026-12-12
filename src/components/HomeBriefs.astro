@@ -82,6 +82,17 @@ const categories: Record<CampaignBrief['event']['category'], string> = en
       </a>
     </header>
     <div class="home-brief-grid">
+      <div class="home-brief is-current" data-number="01">
+        <p class="home-brief-meta">{en ? 'Front page' : 'La Une'}</p>
+        <h3>
+          <a href={en ? '/en/election-calendar/' : '/reperes/'}>
+            {en
+              ? 'The presidential election calendar'
+              : 'Le calendrier de la présidentielle'}
+          </a>
+          <button type="button" hidden></button>
+        </h3>
+      </div>
       {items.map(
         ({ id, title, description, published, home, event, href }, index) => {
           const titleId = 'home-brief-' + id;
@@ -89,6 +100,7 @@ const categories: Record<CampaignBrief['event']['category'], string> = en
           return (
             <article
               data-brief-id={id}
+              data-number={'0' + (index + 2)}
               class:list={[
                 'home-brief',
                 index === 0 ? 'home-brief-lead' : 'home-brief-secondary',
@@ -100,16 +112,8 @@ const categories: Record<CampaignBrief['event']['category'], string> = en
               </p>
               <h3 id={titleId}>
                 <a href={href}>{home?.titre ?? title}</a>
+                <button type="button" hidden></button>
               </h3>
-              {drawing && (
-                <img
-                  src={drawing.src}
-                  alt=""
-                  width={briefIllustrationWidth}
-                  height={briefIllustrationHeight}
-                  decoding="async"
-                />
-              )}
               {event.sources.length > 0 && (
                 <details class="home-brief-sources">
                   <summary>
@@ -123,11 +127,21 @@ const categories: Record<CampaignBrief['event']['category'], string> = en
                     </span>
                     <span class="home-brief-disclosure" aria-hidden="true" />
                   </summary>
+                  {drawing && (
+                    <img
+                      src={drawing.src}
+                      alt={en ? '' : drawing.alt}
+                      width={briefIllustrationWidth}
+                      height={briefIllustrationHeight}
+                      decoding="async"
+                      fetchpriority="low"
+                    />
+                  )}
                   <p class="home-brief-deck">
                     <time datetime={published}>
                       {(en ? englishDate : formatDate)(published)}
                     </time>{' '}
-                    · {home?.description ?? description}
+                    · <span>{home?.description ?? description}</span>
                   </p>
                   {home ? (
                     <>
@@ -187,6 +201,9 @@ const categories: Record<CampaignBrief['event']['category'], string> = en
     </div>
   </section>
 </div>
+<script>
+  import '../scripts/front-page';
+</script>
 <HomeFocus
   {language}
   announcements={housing?.home?.annonces}
@@ -265,68 +282,105 @@ const categories: Record<CampaignBrief['event']['category'], string> = en
     display: grid;
     grid-auto-rows: auto;
   }
-
   .home-brief {
     display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.25rem clamp(0.7rem, 1.1vw, 1.1rem);
     position: relative;
-    grid-template-columns: minmax(0, 1fr) 29%;
-    gap: 0.3rem 0.6rem;
-    align-content: start;
+    align-content: center;
+    padding: 0.8rem 0 0.8rem 0.85rem;
+    border-bottom: 1px solid var(--line);
     min-inline-size: 0;
-    --brief-inset: clamp(0.65rem, 1.15vw, 1.2rem);
-    padding-block: var(--brief-inset);
     overflow-wrap: anywhere;
   }
-  .home-brief-secondary {
-    border-top: 1px solid var(--line);
+  .home-brief::before {
+    content: attr(data-number);
+    grid-row: 1/3;
+    align-self: center;
+    font: 440 1.08rem/1 var(--serif);
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .home-brief::after {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    background: #10b6df;
+    content: '';
+    transform: scaleY(0);
+  }
+  .home-brief.is-current::after {
+    transform: scaleY(1);
   }
   .home-brief .home-brief-meta {
     margin: 0;
     display: flex;
     align-items: center;
-    min-height: 1.6rem;
+    min-height: 1.55rem;
+    padding-inline-end: 4.7rem;
     color: var(--muted);
-    font-size: clamp(0.66rem, 0.84vw, 0.75rem);
-    font-weight: 680;
-    line-height: 1.3;
+    font: 680 clamp(0.68rem, 0.84vw, 0.75rem)/1.3 var(--sans);
     text-transform: uppercase;
-    letter-spacing: 0.115em;
+    letter-spacing: 0.105em;
+  }
+  .is-current .home-brief-meta {
+    color: #983d36;
   }
   .home-brief h3 {
     margin: 0;
-    grid-column: 1;
-    font: 560 clamp(1.08rem, 1.45vw, 1.29rem)/1.18 var(--serif);
+    grid-column: 2;
+    font: 560 clamp(1.09rem, 1.45vw, 1.29rem)/1.15 var(--serif);
     letter-spacing: -0.02em;
     text-wrap: pretty;
   }
-  .home-brief h3 a {
+  .home-brief h3 :is(a, button) {
+    display: block;
+    background: transparent;
+    border: 0;
     color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    padding: 0;
+    text-align: start;
     text-decoration: none;
+    cursor: pointer;
+    overflow-wrap: anywhere;
   }
-  .home-brief h3 a::after {
+  .home-brief:not(:has(details[open])) h3 :is(a, button)::after {
     position: absolute;
     inset: 0;
     content: '';
   }
-  .home-brief:has(details[open]) h3 a::after {
-    display: none;
+  .home-brief:has(h3 :is(a, button):focus-visible) {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
   }
-  .home-brief h3 a:is(:hover, :focus-visible) {
-    text-decoration: underline;
-    text-underline-offset: 0.18em;
-    text-decoration-thickness: 1px;
+  @media (hover: hover) {
+    .home-brief:has(h3 :is(a, button):hover) {
+      background: #f3f9fa;
+    }
   }
-  .home-brief img {
-    grid-area: 2/2/3/3;
-    width: 100%;
-    height: auto;
-    align-self: center;
-    filter: saturate(0.51) contrast(1.12);
-    pointer-events: none;
+  @media (prefers-reduced-motion: no-preference) {
+    .home-brief::after {
+      transition: transform 0.28s ease;
+    }
+    .home-brief {
+      transition: background 0.18s ease;
+    }
   }
   .home-brief-sources {
     grid-column: 1/-1;
     min-width: 0;
+  }
+  .home-brief-sources:not([open]) {
+    height: 0;
+    margin-top: -0.25rem;
+  }
+  .home-brief-sources img {
+    width: min(42%, 10rem);
+    height: auto;
+    float: right;
+    margin: 0.5rem 0 0.5rem 0.5rem;
   }
   .home-brief-sources summary :global(.icon) {
     display: none;
@@ -351,7 +405,7 @@ const categories: Record<CampaignBrief['event']['category'], string> = en
   }
   .home-brief-sources summary {
     position: absolute;
-    inset-block-start: var(--brief-inset);
+    inset-block-start: var(--source-top, 0.8rem);
     inset-inline-end: 0;
     z-index: 1;
     display: flex;
@@ -496,24 +550,20 @@ const categories: Record<CampaignBrief['event']['category'], string> = en
     min-block-size: 1.75rem;
   }
 
-  @media (760px < width <= 1000px) {
+  @media (max-width: 1000px) {
     .home-brief {
-      grid-template-columns: minmax(0, 1fr) 4rem;
-      gap: 0.22rem 0.35rem;
-      --brief-inset: 0.55rem;
+      padding: 0.62rem 0 0.62rem 0.72rem;
+      --source-top: 0.62rem;
+      grid-template-columns: minmax(0, 1fr);
     }
-    .home-brief h3 {
-      grid-column: 1/-1;
-      font-size: 1.06rem;
-    }
-    .home-brief img {
+    .home-brief::before {
       display: none;
     }
-    .home-brief-meta {
+    .home-brief h3 {
       grid-column: 1;
     }
-    .home-brief-sources {
-      grid-row: 3;
+    .home-brief .home-brief-meta {
+      letter-spacing: 0.065em;
     }
   }
   @media (max-width: 760px) {
@@ -526,26 +576,59 @@ const categories: Record<CampaignBrief['event']['category'], string> = en
     .home-brief-radar {
       border: 0;
       border-top: 1px solid var(--ink);
-      padding: 0.85rem 0 0;
-      margin-top: 0.5rem;
+      padding: 0;
+      margin-top: 1rem;
     }
     .home-brief-heading {
       border-color: var(--line);
       padding: 0;
     }
     .home-brief-heading h2 {
-      font-size: 1.45rem;
+      font-size: 1.27rem;
     }
-    .home-brief h3 {
-      font-size: 1.14rem;
+    .home-brief-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .home-brief {
-      --brief-inset: 0.98rem;
-      grid-template-columns: minmax(0, 1fr) 30%;
+      align-content: start;
+      padding: 0.75rem 0.45rem 0.8rem 0.63rem;
+      --source-top: 0.75rem;
+    }
+    .home-brief h3 {
+      font-size: 1.04rem;
+      line-height: 1.17;
+    }
+    .home-brief .home-brief-meta {
+      font-size: 0.68rem;
+      letter-spacing: 0.04em;
+      padding: 0;
+    }
+    .home-brief-sources:not([open]) {
+      height: auto;
+      margin: 0;
+    }
+    .home-brief-sources summary {
+      position: relative;
+      inset: auto;
+      max-width: 100%;
+      min-height: 44px;
+      font-size: 0.81rem;
+    }
+    .home-brief-grid:has(details[open]) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .home-brief:not(:has(details[open])) {
+      padding-bottom: 0.25rem;
     }
     .home-brief-radar {
       border-color: var(--line);
       margin-top: 1.25rem;
+      padding-top: 0.85rem;
+    }
+  }
+  @media (max-width: 355px) {
+    .home-brief h3 {
+      font-size: 1rem;
     }
   }
 </style>

@@ -26,6 +26,7 @@ const noticePdfUrl = publicUrlSchema
     );
     return url.href;
   });
+const percentage = z.number().min(0).max(100);
 const table = z.strictObject({
   title: label,
   page,
@@ -35,7 +36,13 @@ const table = z.strictObject({
   base: label,
   note: label.optional(),
   results: z
-    .array(z.strictObject({ label, percentage: z.number().min(0).max(100) }))
+    .array(
+      z.strictObject({
+        label,
+        percentage,
+        rawPercentage: percentage.optional(),
+      }),
+    )
     .min(2)
     .max(40)
     .refine((rows) => new Set(rows.map((r) => r.label)).size === rows.length),
