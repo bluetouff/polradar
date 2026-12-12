@@ -42,7 +42,10 @@ test('le médiakit et les deux demandes restent utilisables sans JavaScript', as
     for (const link of await page.locator('.press-assets a[download]').all()) {
       const asset = await request.get((await link.getAttribute('href'))!);
       expect(asset.ok()).toBeTruthy();
-      expect(await asset.text()).toContain('viewBox="0 0 208 48"');
+      const signature = await asset.text();
+      expect(signature).toContain('viewBox="0 0 252 48"');
+      expect(signature).toContain('stroke="#10b6df"');
+      expect(signature).toContain('<title id="titre">Polradar France</title>');
     }
     const og = await request.get('/og/presse.png');
     expect(og.ok()).toBeTruthy();

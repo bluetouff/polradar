@@ -8,7 +8,7 @@ const n = (value) => value.toLocaleString('fr-FR');
 const heading = (text) => `<p class="og-chart-heading">${e(text)}</p>`;
 const note = (text) => `<p class="og-chart-note">${e(text)}</p>`;
 const logo =
-  '<svg viewBox="0 0 208 48" role="img" aria-label="Polradar"><use href="/marque/polradar.svg#signature"/></svg>';
+  '<svg viewBox="0 0 252 48" role="img" aria-label="Polradar" fill="var(--logo-signal, currentColor)"><use href="/marque/polradar.svg#signature"/></svg>';
 
 function bars(g) {
   // A social preview is a selection. Keep the source order and scale all marks from zero.

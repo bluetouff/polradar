@@ -13,6 +13,13 @@
   --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
 }
 
+@media (forced-colors: active) {
+  .brand-signature {
+    forced-color-adjust: none;
+    background: white;
+  }
+}
+
 @media screen {
   :root {
     color-scheme: only light;
@@ -100,35 +107,16 @@
   }
   .masthead .wordmark,
   .masthead .wordmark:hover {
+    min-height: 44px;
     color: inherit;
     text-decoration: none;
   }
-  .masthead .wordmark .brand-signature,
-  .publication-footer .footer-brand .brand-signature {
-    display: inline-block;
-    width: auto;
+  .brand-signature {
+    width: clamp(184px, 20vw, 222px);
     height: auto;
-    aspect-ratio: auto;
-    background: none;
-    overflow: visible;
-    text-indent: 0;
-    color: var(--ink);
-    text-transform: lowercase;
-    font: 800 clamp(32px, 3.2vw, 44px)/1.04 var(--sans);
-    -webkit-text-stroke: 0.014em;
-    letter-spacing: -0.061em;
   }
-  [data-front] .masthead .wordmark .brand-signature {
-    font-size: clamp(38px, 4.5vw, 64px);
-  }
-  .brand-signature::after {
-    display: inline-block;
-    width: 0.183em;
-    height: 0.183em;
-    margin-inline-start: 0.055em;
-    border-radius: 50%;
-    content: '';
-    background: var(--carmine);
+  [data-front] .masthead .brand-signature {
+    width: clamp(218px, 23vw, 324px);
   }
   .masthead .masthead-actions {
     justify-content: flex-end;
@@ -203,19 +191,16 @@
     .masthead .masthead-actions .masthead-search {
       margin-inline: 0;
     }
-    .masthead .wordmark .brand-signature,
-    [data-front] .masthead .wordmark .brand-signature {
-      font-size: clamp(30px, 9vw, 39px);
+    .publication-header .masthead .brand-signature {
+      width: min(47vw, 212px);
+    }
+    .english-header .masthead .brand-signature {
+      /* Keep the centred mark clear of both the support and language links. */
+      width: min(47vw, 212px, 100vw - 2 * var(--content-gutter) - 172px);
     }
     .publication-header .site-navigation {
       max-width: none;
       margin-inline: 0;
-    }
-  }
-  @media (max-width: 370px) {
-    .english-header .masthead .wordmark .brand-signature,
-    [data-front] .english-header .masthead .wordmark .brand-signature {
-      font-size: 26px;
     }
   }
   main > :is(.page-title, .registry-heading, .divergence-heading) {

@@ -72,6 +72,7 @@ test('les accès mobiles restent disponibles après défilement', async ({
   await nav.getByRole('link', { name: 'Explorer' }).press('Enter');
   await expect(page).toHaveURL(/\/rubriques\/$/);
   const radar = nav.getByRole('link', { name: 'Le Radar' });
+  await expect(radar).toHaveCount(1);
   await radar.focus();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/radar\/$/);
@@ -478,12 +479,49 @@ test('la fiche ouvre le comparateur sur la bonne question et la bonne candidatur
   await expect(page.locator('#compare-candidate-0')).toHaveValue('lisnard');
 });
 
+test('le logo reste centré entre les commandes quand le texte double', async ({
+  page,
+}) => {
+  for (const path of ['/', '/en/', '/presse/', '/en/press/']) {
+    await page.goto(path);
+    await page.evaluate(async () => {
+      document.documentElement.style.setProperty(
+        'font-size',
+        '200%',
+        'important',
+      );
+      await document.fonts.ready;
+    });
+    for (const width of [320, 390, 768]) {
+      await page.setViewportSize({ width, height: 844 });
+      const mark = (await page.locator('.masthead .wordmark').boundingBox())!;
+      expect(Math.abs(mark.x + mark.width / 2 - width / 2)).toBeLessThan(2);
+      for (const button of await page
+        .locator('.masthead-actions a:visible')
+        .all()) {
+        expect((await button.boundingBox())!.x).toBeGreaterThanOrEqual(
+          mark.x + mark.width,
+        );
+      }
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBeLessThanOrEqual(width);
+    }
+  }
+});
+
 test('la Une conserve le papier blanc, ses pictogrammes et les liens vers les données', async ({
   page,
 }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   for (const path of ['/', '/en/']) {
     await page.goto(path);
+    for (const link of ['.masthead .wordmark', '.footer-brand']) {
+      const signature = page.locator(link + ' img.brand-signature');
+      await expect(signature).toHaveAttribute('src', '/marque/polradar.svg');
+      await expect(signature).toHaveJSProperty('naturalWidth', 252);
+      await expect(signature).toHaveJSProperty('naturalHeight', 48);
+    }
     for (const width of [320, 390, 768, 1280]) {
       await page.setViewportSize({ width, height: 844 });
       await page.evaluate(() => document.fonts.ready);

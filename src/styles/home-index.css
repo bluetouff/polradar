@@ -57,6 +57,7 @@ body[data-front] {
 }
 .home-radar-action {
   display: flex;
+  flex-wrap: wrap;
   grid-column: 2;
   align-items: center;
   gap: 0.35rem;
